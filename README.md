@@ -20,9 +20,16 @@ Steuerung über Touch-UI oder Hardware-Tastatur:
 - **Joystick horizontal / A/D:** Gier und Kurskorrektur
 - **Joystick vertikal / R/F:** Nick und Höhenkurs
 - **DOCKEN / UNDOCKEN oder E:** nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen
-- **Esc:** Fenster schließen
+- **MENU:** Einstellungsfenster mit Log-Export öffnen
+- **Esc:** Einstellungsfenster schließen beziehungsweise Anwendung beenden
 
 Android verwendet `sensorLandscape`: Porträt ist gesperrt, die Drehung zwischen beiden Querformaten bleibt erlaubt.
+
+## Logging und Export
+
+`MENU` öffnet das modale Einstellungsfenster. **LOG EXPORTIEREN** schreibt die aktuell gespeicherten Ereignisse in eine timestamped `.log`-Datei. Navpoint-eigene Ereignisse werden mit `TRACE` erfasst; für externe Ziele gilt Bevys Standardfilter, damit wgpu/Naga nicht den Puffer und die Laufzeit dominieren. Die Konsole zeigt `INFO`, der Export enthält auch die erfassten detaillierteren Ereignisse. Der Ringpuffer ist auf 50.000 Einträge beziehungsweise 16 MiB begrenzt und weist verworfene Einträge im Exportkopf aus.
+
+Unter Android liegt der Export in `Android/data/dev.navpoint.prototype/files/logs`, auf Linux unter `$XDG_STATE_HOME/navpoint/logs` oder `~/.local/state/navpoint/logs`. `NAVPOINT_LOG_DIR` überschreibt das Verzeichnis für Tests und Diagnose.
 
 ## Dokumentation
 

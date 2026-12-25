@@ -18,13 +18,14 @@ Die Mechaniken aus Interstellar Pilot bilden die Grundlage: modulare Schiffe und
 - Die Geschwindigkeit ist ein nichtnegativer Skalar. Ohne Schub bremst das Schiff automatisch bis zum Stillstand. Ein negativer Slider-Wert aktiviert eine stärkere Bremse.
 - Links/Rechts verändert den Gierwinkel, Steigen/Sinken den Nickwinkel. Dadurch sind Kurven und Höhenwechsel möglich, ohne seitlich zu driften.
 - Simulation und Darstellung bleiben getrennt. Der feste Simulationsschritt beträgt 60 Hz.
+- Navpoint-Ereignisse werden mit `TRACE` captured; externe Ziele nutzen Bevys Standardfilter. Ein modales Einstellungsfenster exportiert den begrenzten Log-Ringpuffer als `.log`-Datei.
 - Nahe Objekte können später voll simuliert werden; entfernte Sektoren verwenden vereinfachte Bewegung, Gefechtsauflösung und statistische Wirtschaft.
 
 ## Meilensteine
 
 | Meilenstein | Umfang | Status |
 | --- | --- | --- |
-| **M1 – Spielbarer 3D-Sektor** | `Vec3`-Simulation, Low-poly-Schiffe und Stationen, perspektivische Verfolgerkamera, Vorwärtsflug mit Bremsung, Gier und Nick, drei Stationen auf verschiedenen Höhen, 3D-Docking, Touch und Tastatur | **Implementiert und build-verifiziert in diesem Branch; Gerätetest offen** |
+| **M1 – Spielbarer 3D-Sektor** | `Vec3`-Simulation, Low-poly-Schiffe und Stationen, perspektivische Verfolgerkamera, Vorwärtsflug mit Bremsung, Gier und Nick, drei Stationen auf verschiedenen Höhen, 3D-Docking, Touch und Tastatur | **Implementiert; Nutzer-Test der Version 3 erfolgreich ohne Crash; Logging-/Settings-Version Gerätetest offen** |
 | **M2 – Modulare Schiffe und Stationen** | Schiffsklassen, Hardpoints, Turrets, Energie und Frachtraum; Stationsmodule für Handel, Reparatur, Produktion und Verteidigung | Geplant |
 | **M3 – Handel und Passagiere** | Stationsangebote, dynamische Preise, Frachtkauf und -verkauf, Passagieraufträge, Ruf und fraktionsabhängige Bedingungen | Geplant |
 | **M4 – Taktische Flottenführung** | Gruppenauswahl, Waypoints, Formationen, Fokusfeuer, Zielmodule, Verstärkungen und Wechsel zwischen Flotten- und Direktkontrolle | Geplant |
@@ -69,7 +70,8 @@ Die Mechaniken aus Interstellar Pilot bilden die Grundlage: modulare Schiffe und
 | `Joystick horizontal` / `A` / `D` | Gier nach links/rechts |
 | `Joystick vertikal` / `R` / `F` | Nick nach oben/unten und damit Höhenkurs |
 | `DOCKEN` / `UNDOCKEN` oder `E` | Nächste Station in 3D-Reichweite anfliegen beziehungsweise verlassen |
-| `Esc` | Anwendung beenden |
+| `MENU` | Einstellungsfenster mit Log-Export öffnen |
+| `Esc` | Einstellungsfenster schließen beziehungsweise Anwendung beenden |
 
 Android verwendet `sensorLandscape`: Porträt ist gesperrt, beide Querformate bleiben erlaubt.
 
@@ -81,21 +83,22 @@ Android verwendet `sensorLandscape`: Porträt ist gesperrt, beide Querformate bl
 - Flottenbefehle, Formationen, Fokusfeuer und Strategiekarte.
 - Forschung, Diplomatie, Savegames und Multiplayer.
 - Vollständige NPC-Neugenerierung und persistente Offscreen-Gefechte.
-- Laufzeitnachweis auf einem physischen Android-Gerät oder Emulator.
 
 ## Verifikation und Statusbegriffe
 
 - **Implementiert:** Der Code und die Headless-Tests sind vorhanden.
 - **Build-verifiziert:** Desktop- und APK-Builds sowie statische Paketprüfungen sind erfolgreich.
-- **Laufzeit-verifiziert:** Das tatsächliche Flug- und Touch-Verhalten wurde auf einem unterstützten Gerät getestet. Dieser Nachweis ist für M1 noch offen.
+- **Laufzeit-verifiziert:** Das tatsächliche Flug- und Touch-Verhalten wurde auf einem unterstützten Gerät getestet. Für Version 3 liegt ein erfolgreiches Nutzerfeedback ohne Crash vor; die neue Logging-/Settings-Version ist davon getrennt noch nicht auf Android getestet.
 
 ### M1-Nachweise in diesem Branch
 
 - `cargo fmt --all -- --check`, `cargo build --workspace --locked` und Clippy mit `-D warnings` erfolgreich.
-- `cargo test --workspace --locked`: **14 Tests bestanden** – zehn 3D-Integrationstests und vier Eingabe-/Joystick-Unit-Tests.
-- Visueller Desktop-Laufzeittest mit Screenshot durchgeführt; Low-poly-Modelle, Materialien und Joystick-Layout wurden geprüft.
+- `cargo test --workspace --locked`: **19 Tests bestanden** – zehn 3D-Integrationstests, vier Eingabe-/Joystick-Unit-Tests und fünf Logging-/Export-Unit-Tests.
+- Visueller Desktop-Laufzeittest mit Screenshot durchgeführt; Low-poly-Modelle, Materialien, Joystick-Layout und Einstellungsfenster wurden geprüft.
+- Desktop-Smoke-Test des echten Export-Observers erfolgreich; eine `.log`-Datei mit Navpoint-, Simulations-, Settings- und Renderer-Ereignissen wurde erzeugt und ihr Inhalt geprüft.
+- **Nutzerfeedback:** Test der installierten Joystick-/Modell-Version 3 erfolgreich und ohne Crash.
 - `./scripts/build-apk.sh`: debug-signiertes `arm64-v8a`-APK erfolgreich gebaut; Signatur, Zipalign und SHA-256 geprüft.
 - Im APK-Manifest ist `screenOrientation=6` (`sensorLandscape`) enthalten. Die native Bibliothek benötigt nur Android-Systembibliotheken.
-- **Nicht durchgeführt:** Laufzeittest dieser Joystick-/Modell-Version auf einem Android-Gerät oder Emulator.
+- **Noch offen:** Laufzeittest der neuen Logging-/Settings-Version auf einem physischen Android-Gerät oder Emulator, einschließlich Exportpfad und Touch-Bedienung.
 
 Die aktuellen Kommando- und Testergebnisse werden nach jedem Build in den Pull-Request-Beschreibungen festgehalten. Ein erfolgreicher APK-Bau allein ist kein Laufzeitnachweis.

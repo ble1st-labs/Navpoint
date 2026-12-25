@@ -1,5 +1,7 @@
 mod controls;
+mod logging;
 mod models;
+mod settings;
 
 use bevy::prelude::*;
 use bevy::render::view::{DebandDither, Tonemapping};
@@ -13,24 +15,37 @@ use navpoint_simulation::{
 #[bevy_main]
 pub fn main() {
     App::new()
-        .add_plugins(DefaultPlugins.set(WindowPlugin {
-            primary_window: Some(Window {
-                title: format!(
-                    "Navpoint {}",
-                    option_env!("NAVPOINT_BUILD_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"))
-                ),
-                resolution: WindowResolution::new(1100, 700),
-                ..default()
-            }),
-            ..default()
-        }))
+        .add_plugins(
+            DefaultPlugins
+                .set(WindowPlugin {
+                    primary_window: Some(Window {
+                        title: format!(
+                            "Navpoint {}",
+                            option_env!("NAVPOINT_BUILD_VERSION")
+                                .unwrap_or(env!("CARGO_PKG_VERSION"))
+                        ),
+                        resolution: WindowResolution::new(1100, 700),
+                        ..default()
+                    }),
+                    ..default()
+                })
+                .set(logging::log_plugin()),
+        )
         .add_plugins(controls::ControlPlugin)
+        .add_plugins(settings::SettingsPlugin)
         .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
-        .add_systems(Startup, setup)
+        .add_systems(Startup, (setup, logging::log_startup).chain())
         .add_systems(FixedUpdate, step_simulation)
         .add_systems(
             Update,
-            (follow_player, models::sync_models, draw_sector, log_events).chain(),
+            (
+                follow_player,
+                models::sync_models,
+                logging::log_simulation_state,
+                draw_sector,
+                log_events,
+            )
+                .chain(),
         )
         .run();
 }

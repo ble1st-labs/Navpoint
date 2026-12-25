@@ -11,7 +11,9 @@ Navpoint
 └── crates/game
     ├── Bevy-App und Fenster
     ├── Tastatur-, Touch-UI- und Kamera-Systeme
-    └── 3D-Mesh- und Gizmo-Darstellung ohne externe Assets
+    ├── 3D-Mesh- und Gizmo-Darstellung ohne externe Assets
+    ├── Logging-Capture und Log-Export
+    └── modales Einstellungsfenster
 ```
 
 Die Simulations-Crate hängt nur von `bevy_ecs` und `bevy_math` ab. Positionen, Geschwindigkeiten, Wegpunkte und Sektorgrenzen verwenden `Vec3`; Y bildet die Höhe ab. Die Game-Crate nutzt die vorhandene Bevy-Core-Pipeline mit `Camera3d`, prozeduralen Low-poly-Meshes mit `StandardMaterial` und 3D-Gizmos. Externe GLTF-Modelle sind nicht erforderlich. Bevy UI, UI-Widgets, Picking und die Standardschrift bleiben für die Touch-Steuerung aktiviert. Audio, Wayland und Gamepad sind nicht aktiviert.
@@ -49,6 +51,14 @@ Die Game-App ruft dieselbe Funktion aus `FixedUpdate` auf. `Time<Fixed>` und `FI
 ## Darstellung und Eingabe
 
 Tastatureingaben, der Touch-Schieberegler, der virtuelle Joystick für Gier und Nick sowie die Docking-Taste werden im normalen `Update` in `ControlInput` geschrieben. Die Bevy-UI-Widgets und Pointer-Capture-Verarbeitung verarbeiten Maus und Touch über Picking. Eine perspektivische `Camera3d` folgt hinter und über dem Spielerschiff. `models.rs` erzeugt die Low-poly-Meshes und synchronisiert Position, Flugrichtung und Materialfarben mit dem Simulationszustand. Gizmos zeichnen Bodenraster, Sektorwürfel, Reichweitenkugeln, Höhenlinien und NPC-Wegpunkte.
+
+## Logging und Export
+
+`logging.rs` ergänzt Bevys `LogPlugin` um eine eigene Capture-Schicht. Sie speichert strukturierte Ereignisse mit Unix-Zeitstempel, Level, Target, Span, Feldern und Quellort in einem Ringpuffer aus maximal 50.000 Einträgen und 16 MiB. Navpoint-Ziele verwenden `TRACE`; für externe Ziele bleibt Bevys `DEFAULT_FILTER` aktiv, weil ungefilterte wgpu-/Naga-Traces sonst binnen weniger Sekunden den Puffer füllen und die Anwendung ausbremsen. Die Konsole ist separat auf `INFO` begrenzt. Ein Panic-Hook ergänzt Panikmeldung und Quellort vor dem bisherigen Hook.
+
+Eingabeänderungen, Docking, Settings- und Export-Ereignisse werden ereignisgesteuert protokolliert. Spieler- und NPC-Snapshots schreibt die Game-Crate höchstens einmal pro Sekunde in `Update`, nicht in `FixedUpdate`; dadurch bleibt die Simulations-Crate unabhängig vom Logging und ein Catch-up-Lauf kann keine Logging-Spirale auslösen.
+
+`settings.rs` öffnet ein modales Fenster über `MENU`. Während es geöffnet ist, werden Flug-Eingaben neutralisiert und `Esc` schließt es. **LOG EXPORTIEREN** schreibt einen Snapshot mit Versions-, Plattform-, Zähler- und Verwurf-Informationen in eine neue `.log`-Datei. Unter Android wird das app-eigene externe Datenverzeichnis über `bevy::android::ANDROID_APP` verwendet; auf Desktop gelten die in der README genannten Benutzerpfade. `NAVPOINT_LOG_DIR` überschreibt das Ziel.
 
 ## Determinismus und Grenzen
 

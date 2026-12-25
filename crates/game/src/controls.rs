@@ -1,3 +1,4 @@
+use crate::settings::SettingsState;
 use bevy::{
     picking::{
         hover::{Hovered, PointerCaptureMap},
@@ -161,6 +162,7 @@ fn dock_button() -> impl Bundle {
 
 fn dock_on_activate(_activate: On<Activate>, mut control: ResMut<ControlInput>) {
     control.dock_requested = true;
+    bevy::log::info!(target: "navpoint::input", "Dock button activated");
 }
 
 fn flight_joystick() -> impl Bundle {
@@ -380,8 +382,21 @@ fn read_input(
     sliders: Query<&SliderValue, With<ThrottleSlider>>,
     joysticks: Query<&JoystickState, With<FlightJoystick>>,
     mut control: ResMut<ControlInput>,
+    mut settings: ResMut<SettingsState>,
     mut exit: MessageWriter<AppExit>,
 ) {
+    if settings.open {
+        control.throttle = 0.0;
+        control.turn = 0.0;
+        control.pitch = 0.0;
+        control.dock_requested = false;
+        if keys.just_pressed(KeyCode::Escape) {
+            settings.open = false;
+            bevy::log::info!(target: "navpoint::settings", "Settings closed with Escape");
+        }
+        return;
+    }
+
     let forward = keys.pressed(KeyCode::KeyW) || keys.pressed(KeyCode::ArrowUp);
     let brake = keys.pressed(KeyCode::KeyS) || keys.pressed(KeyCode::ArrowDown);
     let keyboard_throttle = match (forward, brake) {
@@ -419,11 +434,27 @@ fn read_input(
         keyboard_pitch,
         joystick_pitch,
     );
+    let previous = *control;
     control.throttle = throttle;
     control.turn = turn;
     control.pitch = pitch;
     control.dock_requested |= keys.just_pressed(KeyCode::KeyE);
+    if previous.throttle != control.throttle
+        || previous.turn != control.turn
+        || previous.pitch != control.pitch
+        || previous.dock_requested != control.dock_requested
+    {
+        bevy::log::trace!(
+            target: "navpoint::input",
+            throttle = control.throttle,
+            turn = control.turn,
+            pitch = control.pitch,
+            dock_requested = control.dock_requested,
+            "Control input changed"
+        );
+    }
     if keys.just_pressed(KeyCode::Escape) {
+        bevy::log::info!(target: "navpoint::lifecycle", "Escape requested application exit");
         exit.write(AppExit::Success);
     }
 }

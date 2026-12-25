@@ -22,6 +22,7 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 - **Schieberegler:** Schub, Neutral oder Bremse
 - **Virtueller Joystick:** Gier und Nick per Touch oder Maus
 - **Taste `DOCKEN`/`UNDOCKEN`:** Docking-Manöver
+- **Taste `MENU`:** modales Einstellungsfenster mit Pufferstatus und Log-Export
 
 ## Steuerung
 
@@ -33,7 +34,8 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 | `Joystick horizontal` oder `A`/`D` | Gier nach links/rechts |
 | `Joystick vertikal` oder `R`/`F` | Nick nach oben/unten und damit Höhenkurs |
 | `DOCKEN`/`UNDOCKEN` oder `E` | Nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen |
-| `Esc` | Anwendung beenden |
+| `MENU` | Einstellungsfenster und Log-Export öffnen |
+| `Esc` | Einstellungsfenster schließen beziehungsweise Anwendung beenden |
 
 ## Implementierte Regeln
 
@@ -59,8 +61,12 @@ M1 enthält noch keine externen GLTF-Modelle, Texturen, Schatten, Fraktionen, Wa
 cargo test --workspace --locked
 ```
 
-Die zehn Integrationstests decken Beschleunigung, automatisches Bremsen, Bremsen ohne Rückwärtsfahrt, Gier und Nick, Sektorgrenzen, 3D-Docking und Undocking, unterschiedliche Stationshöhen, inaktiven NPC-Drift und Reproduzierbarkeit ab. Vier zusätzliche Unit-Tests prüfen die Eingabemischung, Joystick-Achsen, Deadzone und Radialbegrenzung sowie Press/Drag/Release mit Pointer-Capture.
+Die zehn Integrationstests decken Beschleunigung, automatisches Bremsen, Bremsen ohne Rückwärtsfahrt, Gier und Nick, Sektorgrenzen, 3D-Docking und Undocking, unterschiedliche Stationshöhen, inaktiven NPC-Drift und Reproduzierbarkeit ab. Vier weitere Unit-Tests prüfen die Eingabemischung, Joystick-Achsen, Deadzone und Radialbegrenzung sowie Press/Drag/Release mit Pointer-Capture. Fünf Logging-Tests decken strukturierte Ereignisse, Ringpuffer-Verdrängung, Byte-Limit, UTF-8-Grenzen und den tatsächlichen Datei-Export ab: **19 Tests insgesamt**.
+
+## Logging und Export
+
+`MENU` öffnet das Einstellungsfenster. Der Export enthält Navpoint-Ereignisse mit `TRACE` sowie externe Ereignisse nach Bevys `DEFAULT_FILTER`; die Konsole bleibt auf `INFO` begrenzt. Der Ringpuffer fasst 50.000 Einträge oder 16 MiB und dokumentierte Verdrängung im Exportkopf. Unter Android wird nach `Android/data/dev.navpoint.prototype/files/logs` exportiert, auf Linux in das Benutzer-Datenverzeichnis. Ein Desktop-Smoke-Test hat Fenster, Export-Observer und eine echte Exportdatei geprüft.
 
 ## Android-Hinweis
 
-Das APK paketiert denselben Spielstand für `arm64-v8a` ab Android 12/API 31. Slider, Joystick und Docking-Taste unterstützen Touch und Maus; `sensorLandscape` lässt beide Querformate zu und sperrt Porträt. Für diese Joystick-/Modell-Version ist ein Laufzeittest auf einem physischen Gerät oder Emulator noch nicht erfolgt. Bau und Installation sind unter [Android-APK](android-apk.md) beschrieben.
+Das APK paketiert denselben Spielstand für `arm64-v8a` ab Android 12/API 31. Slider, Joystick, Docking-Taste und Einstellungsfenster unterstützen Touch und Maus; `sensorLandscape` lässt beide Querformate zu und sperrt Porträt. Der Nutzer-Test der vorherigen Joystick-/Modell-Version war erfolgreich und ohne Crash. Für die neue Logging-/Settings-Version steht der Android-Laufzeittest noch aus. Bau und Installation sind unter [Android-APK](android-apk.md) beschrieben.
