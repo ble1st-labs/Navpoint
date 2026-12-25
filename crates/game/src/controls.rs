@@ -8,9 +8,8 @@ use bevy::{
     text::FontSize,
     ui::Pressed,
     ui_widgets::{
-        Activate, ActivateOnPress, Button, Slider, SliderDragState, SliderOrientation,
-        SliderPrecision, SliderRange, SliderStep, SliderThumb, SliderValue, TrackClick, observe,
-        slider_self_update,
+        Activate, Button, Slider, SliderDragState, SliderOrientation, SliderPrecision, SliderRange,
+        SliderStep, SliderThumb, SliderValue, TrackClick, observe, slider_self_update,
     },
 };
 use navpoint_simulation::{ControlInput, DockedTo, PlayerShip};
@@ -154,7 +153,6 @@ fn action_button(label: &str) -> impl Bundle {
 fn dock_button() -> impl Bundle {
     (
         DockButton,
-        ActivateOnPress,
         observe(dock_on_activate),
         action_button("DOCKEN"),
     )
@@ -558,17 +556,21 @@ fn update_dock_label(
 #[cfg(test)]
 mod tests {
     use super::{
-        FlightJoystick, JOYSTICK_SIZE, JoystickState, joystick_control, joystick_on_drag,
-        joystick_on_press, joystick_on_release, merge_control, normalize_joystick,
+        ControlInput, FlightJoystick, JOYSTICK_SIZE, JoystickState, dock_button, joystick_control,
+        joystick_on_drag, joystick_on_press, joystick_on_release, merge_control,
+        normalize_joystick,
     };
     use bevy::{
         camera::NormalizedRenderTarget,
         picking::{
             backend::HitData,
+            events::PointerClick,
             hover::PointerCaptureMap,
             pointer::{Location, PointerId},
         },
         prelude::*,
+        ui::Pressed,
+        ui_widgets::ButtonPlugin,
     };
 
     #[test]
@@ -585,6 +587,47 @@ mod tests {
             merge_control(0.0, 2.0, 0.0, 2.0, 0.0, -2.0),
             (1.0, 1.0, -1.0)
         );
+    }
+
+    #[test]
+    fn dock_button_activates_on_click_and_clears_pressed_state() {
+        let mut app = App::new();
+        app.init_resource::<ControlInput>()
+            .add_plugins(ButtonPlugin);
+        let camera = app.world_mut().spawn_empty().id();
+        let button = app.world_mut().spawn(dock_button()).id();
+        let pointer = pointer(Vec2::ZERO);
+
+        app.world_mut().trigger(PointerPress {
+            entity: button,
+            pointer: pointer.clone(),
+            button: PointerButton::Primary,
+            hit: hit(camera),
+            count: 1,
+        });
+        app.update();
+
+        assert!(!app.world().resource::<ControlInput>().dock_requested);
+        assert!(app.world().entity(button).contains::<Pressed>());
+
+        app.world_mut().trigger(PointerClick {
+            entity: button,
+            pointer: pointer.clone(),
+            button: PointerButton::Primary,
+            hit: hit(camera),
+            duration: core::time::Duration::from_millis(10),
+            count: 1,
+        });
+        app.world_mut().trigger(PointerRelease {
+            entity: button,
+            pointer: pointer.clone(),
+            button: PointerButton::Primary,
+            hit: hit(camera),
+        });
+        app.update();
+
+        assert!(app.world().resource::<ControlInput>().dock_requested);
+        assert!(!app.world().entity(button).contains::<Pressed>());
     }
 
     #[test]

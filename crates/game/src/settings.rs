@@ -4,7 +4,7 @@ use bevy::{
     prelude::*,
     text::{FontSize, Justify, LineBreak, TextLayout},
     ui::Pressed,
-    ui_widgets::{Activate, ActivateOnPress, Button, observe},
+    ui_widgets::{Activate, Button, observe},
 };
 
 const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
@@ -62,7 +62,6 @@ fn spawn_settings(
     menu_node.left = px(16);
     commands.spawn((
         OpenSettingsButton,
-        ActivateOnPress,
         observe(open_settings),
         action_button("MENU", menu_node),
     ));
@@ -126,13 +125,11 @@ fn spawn_settings(
                     children![
                         (
                             ExportLogsButton,
-                            ActivateOnPress,
                             observe(export_logs),
                             action_button("LOG EXPORTIEREN", button_node(250.0, 64.0)),
                         ),
                         (
                             CloseSettingsButton,
-                            ActivateOnPress,
                             observe(close_settings),
                             action_button("SCHLIESSEN", button_node(180.0, 64.0)),
                         ),
