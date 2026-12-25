@@ -27,7 +27,7 @@ Android verwendet `sensorLandscape`: Porträt ist gesperrt, die Drehung zwischen
 
 ## Logging und Export
 
-`MENU` öffnet das modale Einstellungsfenster. **LOG EXPORTIEREN** schreibt die aktuell gespeicherten Ereignisse in eine timestamped `.log`-Datei. Navpoint-eigene Ereignisse werden mit `TRACE` erfasst; für externe Ziele gilt Bevys Standardfilter, damit wgpu/Naga nicht den Puffer und die Laufzeit dominieren. Die Konsole zeigt `INFO`, der Export enthält auch die erfassten detaillierteren Ereignisse. Der Ringpuffer ist auf 50.000 Einträge beziehungsweise 16 MiB begrenzt und weist verworfene Einträge im Exportkopf aus.
+`MENU` öffnet das modale Einstellungsfenster. **LOG EXPORTIEREN** schreibt die aktuell gespeicherten Ereignisse in eine `.log`-Datei mit Zeitstempel. Navpoint-eigene Ereignisse werden mit `TRACE` erfasst. Externe Ziele verwenden standardmäßig `INFO` sowie die spezifischen Ausnahmen aus Bevys `DEFAULT_FILTER`, damit wgpu/Naga nicht den Puffer und die Laufzeit dominieren. Die Konsole zeigt `INFO`, der Export enthält auch die erfassten detaillierteren Ereignisse. Der Ringpuffer ist auf 50.000 Einträge beziehungsweise 16 MiB begrenzt und weist verworfene Einträge im Exportkopf aus.
 
 Unter Android liegt der Export in `Android/data/dev.navpoint.prototype/files/logs`, auf Linux unter `$XDG_STATE_HOME/navpoint/logs` oder `~/.local/state/navpoint/logs`. `NAVPOINT_LOG_DIR` überschreibt das Verzeichnis für Tests und Diagnose.
 

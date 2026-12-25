@@ -54,11 +54,11 @@ Tastatureingaben, der Touch-Schieberegler, der virtuelle Joystick für Gier und 
 
 ## Logging und Export
 
-`logging.rs` ergänzt Bevys `LogPlugin` um eine eigene Capture-Schicht. Sie speichert strukturierte Ereignisse mit Unix-Zeitstempel, Level, Target, Span, Feldern und Quellort in einem Ringpuffer aus maximal 50.000 Einträgen und 16 MiB. Navpoint-Ziele verwenden `TRACE`; für externe Ziele bleibt Bevys `DEFAULT_FILTER` aktiv, weil ungefilterte wgpu-/Naga-Traces sonst binnen weniger Sekunden den Puffer füllen und die Anwendung ausbremsen. Die Konsole ist separat auf `INFO` begrenzt. Ein Panic-Hook ergänzt Panikmeldung und Quellort vor dem bisherigen Hook.
+`logging.rs` ergänzt Bevys `LogPlugin` um eine eigene Capture-Schicht. Sie speichert strukturierte Ereignisse mit Unix-Zeitstempel, Level, Target, Span, Feldern und Quellort in einem Ringpuffer aus maximal 50.000 Einträgen und 16 MiB. Navpoint-Ziele verwenden `TRACE`. Externe Ziele verwenden standardmäßig `INFO` sowie die spezifischen Ausnahmen aus Bevys `DEFAULT_FILTER`, weil ungefilterte wgpu-/Naga- und Android-Traces sonst binnen weniger Sekunden den Puffer füllen und die Anwendung ausbremsen. Die Konsole ist separat auf `INFO` begrenzt. Ein Panic-Hook ergänzt Panikmeldung und Quellort vor dem bisherigen Hook.
 
 Eingabeänderungen, Docking, Settings- und Export-Ereignisse werden ereignisgesteuert protokolliert. Spieler- und NPC-Snapshots schreibt die Game-Crate höchstens einmal pro Sekunde in `Update`, nicht in `FixedUpdate`; dadurch bleibt die Simulations-Crate unabhängig vom Logging und ein Catch-up-Lauf kann keine Logging-Spirale auslösen.
 
-`settings.rs` öffnet ein modales Fenster über `MENU`. Während es geöffnet ist, werden Flug-Eingaben neutralisiert und `Esc` schließt es. **LOG EXPORTIEREN** schreibt einen Snapshot mit Versions-, Plattform-, Zähler- und Verwurf-Informationen in eine neue `.log`-Datei. Unter Android wird das app-eigene externe Datenverzeichnis über `bevy::android::ANDROID_APP` verwendet; auf Desktop gelten die in der README genannten Benutzerpfade. `NAVPOINT_LOG_DIR` überschreibt das Ziel.
+`settings.rs` öffnet ein modales Fenster über `MENU` oben links, damit die Taste auf schmalen Querformaten nicht mit Docking und Joystick überlappt. Während das Fenster geöffnet ist, werden Flug-Eingaben neutralisiert und `Esc` schließt es. **LOG EXPORTIEREN** schreibt einen Snapshot mit Informationen zu Version, Plattform, Zählern und verworfenen Einträgen in eine neue `.log`-Datei. Unter Android wird das app-eigene externe Datenverzeichnis über `bevy::android::ANDROID_APP` verwendet; auf Desktop gelten die in der README genannten Benutzerpfade. `NAVPOINT_LOG_DIR` überschreibt das Ziel.
 
 ## Determinismus und Grenzen
 
