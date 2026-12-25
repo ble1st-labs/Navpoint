@@ -11,54 +11,56 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ANDROID_CLI_VERSION: "13114758"
-  ANDROID_CLI_SHA256: "7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee"
-  ANDROID_NDK_VERSION: "27.0.12077973"
-  GRADLE_VERSION: "8.10.2"
-  GRADLE_SHA256: "31c55713e40233a8303827ceb42ca48a47267a0ad4bab9177123121e71524c26"
+  ANDROID_CLI_VERSION: "1.1.17205650"
+  ANDROID_CLI_SHA256: "b212fd14721f4d8eb384da72901230546bc67277a211eb1f41ef32f964896981"
+  ANDROID_NDK_VERSION: "30.0.16248370"
+  GRADLE_VERSION: "9.9.4"
+  GRADLE_SHA256: "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
 
 jobs:
   prerelease:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: Set up JDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Install Rust
         run: |
-          rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
-          rustup target add --toolchain 1.100.1 aarch64-linux-android
+          rustup toolchain install 1.101.0 --profile minimal --component clippy,rustfmt
+          rustup target add --toolchain 1.101.0 aarch64-linux-android
 
       - name: Install Android SDK and NDK
         shell: bash
         run: |
           set -euo pipefail
           : "${ANDROID_HOME:?ANDROID_HOME fehlt}"
-          cli_archive="$RUNNER_TEMP/commandlinetools-linux-${ANDROID_CLI_VERSION}_latest.zip"
-          curl --proto '=https' --proto-redir '=https' -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_CLI_VERSION}_latest.zip" -o "$cli_archive"
-          echo "$ANDROID_CLI_SHA256  $cli_archive" | sha256sum -c -
-          rm -rf "$RUNNER_TEMP/android-cli"
-          mkdir -p "$RUNNER_TEMP/android-cli"
-          unzip -q "$cli_archive" -d "$RUNNER_TEMP/android-cli"
-          sdkmanager="$RUNNER_TEMP/android-cli/cmdline-tools/bin/sdkmanager"
-          yes | "$sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
-          "$sdkmanager" --sdk_root="$ANDROID_HOME" \
+          cli_binary="$RUNNER_TEMP/android-cli"
+          cli_metadata="$RUNNER_TEMP/android-cli-METADATA"
+          curl --proto '=https' --proto-redir '=https' -fsSL "https://dl.google.com/android/cli/latest/linux_x86_64/METADATA" -o "$cli_metadata"
+          grep -q "^version=${ANDROID_CLI_VERSION}$" "$cli_metadata"
+          curl --proto '=https' --proto-redir '=https' -fsSL "https://dl.google.com/android/cli/latest/linux_x86_64/android-cli" -o "$cli_binary"
+          echo "$ANDROID_CLI_SHA256  $cli_binary" | sha256sum -c -
+          chmod +x "$cli_binary"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/android-user-home"
+          mkdir -p "$ANDROID_USER_HOME" "$ANDROID_HOME/licenses"
+          printf '%s\n' '24333f8a63b6825ea9c5514f83c2829b004d1fee' > "$ANDROID_HOME/licenses/android-sdk-license"
+          "$cli_binary" --no-metrics --sdk="$ANDROID_HOME" sdk install \
             "platform-tools" \
-            "platforms;android-35" \
-            "build-tools;35.0.0" \
-            "ndk;$ANDROID_NDK_VERSION"
+            "platforms/android-37.0" \
+            "build-tools/37.0.0" \
+            "ndk/$ANDROID_NDK_VERSION"
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
-          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/build-tools/37.0.0" >> "$GITHUB_PATH"
           printf 'sdk.dir=%s\n' "$ANDROID_HOME" > android/local.properties
 
       - name: Install cargo-ndk and Gradle

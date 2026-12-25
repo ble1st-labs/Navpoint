@@ -6,13 +6,13 @@ def runNumber = System.getenv('GITHUB_RUN_NUMBER')?.toInteger() ?: 1
 
 android {
     namespace 'dev.navpoint.prototype'
-    compileSdk 35
-    buildToolsVersion '35.0.0'
+    compileSdk 37
+    buildToolsVersion '37.0.0'
 
     defaultConfig {
         applicationId 'dev.navpoint.prototype'
         minSdk 31
-        targetSdk 35
+        targetSdk 37
         versionCode runNumber
         versionName System.getenv('NAVPOINT_BUILD_VERSION') ?: '0.1.0-local'
 
@@ -50,7 +50,7 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.10.0'
-    implementation 'androidx.games:games-activity:4.4.0'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.games:games-activity:4.4.2'
 }

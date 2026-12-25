@@ -4,7 +4,7 @@ Ein sektorbasierter 3D-Space-Sandbox-Prototyp in Rust mit Bevy. Der aktuelle Sta
 
 ## Schnellstart
 
-Vorausgesetzt werden Rust 1.100.1 gemäß `rust-toolchain.toml` sowie unter Linux ein X11-Desktop und ein von Bevy/wgpu unterstützter Grafiktreiber.
+Vorausgesetzt werden Rust 1.101.0 gemäß `rust-toolchain.toml` sowie unter Linux ein X11-Desktop und ein von Bevy/wgpu unterstützter Grafiktreiber.
 
 ```bash
 cargo build --workspace --locked

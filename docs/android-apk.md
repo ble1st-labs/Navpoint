@@ -2,41 +2,44 @@
 
 ## Ziel und Grenzen
 
-Das Skript erzeugt ein debug-signiertes APK für `arm64-v8a` mit Android 12/API 31 oder neuer. Es paketiert den aktuellen 3D-Testsektor mit `GameActivity`, einem Touch-Schieberegler für Schub und Bremse sowie Touch-Tasten für Gier, Nick und Docking/Undocking. Stationen liegen auf verschiedenen Höhen und werden über den vollen 3D-Abstand angedockt. `sensorLandscape` sperrt Porträt, erlaubt aber die Drehung zwischen beiden Querformaten. Docking ist zusätzlich über die Hardware-Taste `E` möglich. Ein Bau auf dem Entwicklungsrechner ist kein Ersatz für einen Test auf einem unterstützten Gerät.
+Das Skript erzeugt ein debug-signiertes APK für `arm64-v8a` mit Android 12/API 31 oder neuer. Es paketiert den aktuellen 3D-Testsektor mit `GameActivity`, Touch-Schieberegler, virtuellem Joystick, Docking-Taste und einem Einstellungsfenster mit Log-Export. Stationen liegen auf verschiedenen Höhen und werden über den vollen 3D-Abstand angedockt. `sensorLandscape` sperrt Porträt, erlaubt aber die Drehung zwischen beiden Querformaten. Docking ist zusätzlich über die Hardware-Taste `E` möglich. Ein Bau auf dem Entwicklungsrechner ist kein Ersatz für einen Test auf einem unterstützten Gerät.
 
 ## Voraussetzungen
 
 - Linux mit JDK 17 (`java`, `keytool`)
-- Android SDK Platform 35, Build Tools 35.0.0 und Platform Tools
-- Android NDK 27.0.12077973
-- Rust 1.100.1 und Ziel `aarch64-linux-android`
+- Android SDK Platform 37.0, Build Tools 37.0.0 und aktuelle Platform Tools
+- Android NDK 30.0.16248370
+- Rust 1.101.0 und Ziel `aarch64-linux-android`
 - `cargo-ndk` 4.1.2
-- Gradle 8.10.2
+- Gradle 9.9.4
+- Android CLI 1.1.17205650 für die SDK-Installation
 - `zipalign` und `apksigner` aus den Android Build Tools
 
-Die Lizenzbestimmungen zuerst lesen und mit dem vorhandenen `sdkmanager` akzeptieren, danach die SDK-Pakete installieren:
-
-```bash
-sdkmanager --licenses
-sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.0.12077973"
-```
-
-Danach die Pfade an die eigene Installation anpassen:
+Zuerst die Pfade an die eigene Installation anpassen:
 
 ```bash
 export ANDROID_SDK_ROOT="/pfad/zum/android-sdk"
-export ANDROID_NDK_ROOT="$ANDROID_SDK_ROOT/ndk/27.0.12077973"
+export ANDROID_NDK_ROOT="$ANDROID_SDK_ROOT/ndk/30.0.16248370"
 export ANDROID_NDK_HOME="$ANDROID_NDK_ROOT"
-export PATH="$ANDROID_SDK_ROOT/build-tools/35.0.0:$PATH"
+export PATH="$ANDROID_SDK_ROOT/build-tools/37.0.0:$PATH"
 
-rustup target add --toolchain 1.100.1 aarch64-linux-android
+rustup target add --toolchain 1.101.0 aarch64-linux-android
 cargo install cargo-ndk --version 4.1.2 --locked
 ```
 
-Gradle 8.10.2 muss ebenfalls auf `PATH` liegen. Der Prerelease-Workflow lädt dieselbe Version und prüft sie gegen diesen SHA-256-Wert:
+Danach die Lizenzbestimmungen lesen und die erforderlichen Lizenzen akzeptieren. Mit der aktuellen Android CLI werden die SDK-Pakete anschließend mit deaktivierter Metrics-Erfassung installiert:
+
+```bash
+android-cli --no-metrics --sdk="$ANDROID_SDK_ROOT" sdk install \
+  platform-tools platforms/android-37.0 build-tools/37.0.0 ndk/30.0.16248370
+```
+
+Der Prerelease-Workflow lädt das CLI-Binary in Version 1.1.17205650 direkt von Google und prüft METADATA sowie SHA-256, statt den veralteten `sdkmanager`-Wrapper zu verwenden.
+
+Gradle 9.9.4 muss ebenfalls auf `PATH` liegen. Der Prerelease-Workflow lädt dieselbe Version und prüft sie gegen diesen SHA-256-Wert:
 
 ```text
-31c55713e40233a8303827ceb42ca48a47267a0ad4bab9177123121e71524c26
+b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
 ```
 
 ## Bauen

@@ -11,7 +11,7 @@ cargo test --workspace --locked
 cargo clippy --workspace --all-targets --locked -- -D warnings
 ```
 
-Die Workflow-Berechtigung ist auf `contents: read` begrenzt. Rust 1.100.1 ist über `rust-toolchain.toml` gepinnt; `Cargo.lock` macht die Abhängigkeitsauflösung reproduzierbar.
+Die Workflow-Berechtigung ist auf `contents: read` begrenzt. Rust 1.101.0 ist über `rust-toolchain.toml` gepinnt; `Cargo.lock` macht die Abhängigkeitsauflösung reproduzierbar.
 
 ## Manuelles APK-Prerelease
 
@@ -23,7 +23,9 @@ Bedienung:
 2. Den gewünschten Branch beziehungsweise Commit als Ref auswählen.
 3. Den Lauf starten und Version, Tests, Android-Build, Signaturprüfung und Release-Protokoll kontrollieren.
 
-Der Workflow installiert JDK 17, die gepinnten Commandline Tools 13114758, das Android SDK 35, Build Tools 35.0.0, NDK 27.0.12077973, das Rust-Ziel `aarch64-linux-android`, `cargo-ndk` 4.1.2 und Gradle 8.10.2. Die Commandline Tools und die Gradle-Distribution werden gegen hinterlegte SHA-256-Werte geprüft. Nach den Workspace-Tests ruft er `scripts/build-apk.sh` auf; der Gradle-Bau verwendet `dependencyLocking` mit der committed `android/app/gradle.lockfile` und prüft im strikten Modus alle Abhängigkeiten gegen die SHA-256-Werte in `android/gradle/verification-metadata.xml`. Veröffentlicht wird erst bei Erfolg. Die Berechtigung `contents: write` wird nur für diesen manuellen Workflow benötigt.
+Der Workflow verwendet `actions/checkout` 7.0.1 und `actions/setup-java` 6.3.0 und installiert JDK 17, Android CLI 1.1.17205650, Android SDK Platform 37.0, Build Tools 37.0.0, NDK 30.0.16248370, Rust 1.101.0 mit Ziel `aarch64-linux-android`, `cargo-ndk` 4.1.2 und Gradle 9.9.4. Android CLI und Gradle werden gegen METADATA beziehungsweise hinterlegte SHA-256-Werte geprüft. Die SDK-Installation erfolgt über `android-cli --no-metrics sdk install` mit isoliertem `ANDROID_USER_HOME`, nicht über den veralteten `sdkmanager`-Wrapper. Nach den Workspace-Tests ruft der Workflow `scripts/build-apk.sh` auf; der Gradle-Bau verwendet `dependencyLocking` mit der committed `android/app/gradle.lockfile` und prüft im strikten Modus alle Abhängigkeiten gegen die SHA-256-Werte in `android/gradle/verification-metadata.xml`. Veröffentlicht wird erst bei Erfolg. Die Berechtigung `contents: write` wird nur für diesen manuellen Workflow benötigt.
+
+AGP 9.5.3 ist der verwendete Stable-Stand. AGP 9.6.0 war am 25.12.2026 laut Google-Maven-Metadaten noch als RC verfügbar; ein finales `9.6.0`-Artefakt existierte nicht und wird deshalb nicht als stabile Abhängigkeit übernommen.
 
 ## Autoversionierung
 
@@ -50,7 +52,7 @@ Das Prerelease enthält:
 - `navpoint-<version>-arm64-v8a.apk`
 - die zugehörige `.apk.sha256`-Datei
 
-Das APK richtet sich an 64-bit-ARM-Geräte ab Android 12/API 31 und verwendet `GameActivity` 4.4.0. Vor dem Upload prüft das Build-Skript die Signatur mit `apksigner verify` und das Alignment mit `zipalign -c`.
+Das APK richtet sich an 64-bit-ARM-Geräte ab Android 12/API 31, verwendet `GameActivity` 4.4.2 und wird mit `compileSdk`/`targetSdk` 37 gebaut. Vor dem Upload prüft das Build-Skript die Signatur mit `apksigner verify` und das Alignment mit `zipalign -c`.
 
 Jeder Lauf erzeugt einen neuen lokalen Debug-Keystore. Das APK ist dadurch für direktes Sideloading signiert, aber **nicht** für den Play Store oder Produktion freigegeben. Die Signatur wechselt zwischen Läufen; bei einer Installationskonfliktmeldung muss die vorherige Debug-Version deinstalliert werden. Dabei gehen ihre lokalen App-Daten verloren. Keystores werden nicht committed.
 
