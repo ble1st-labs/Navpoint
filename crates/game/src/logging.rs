@@ -268,8 +268,8 @@ impl Layer<Registry> for CaptureLayer {
 
 pub(crate) fn log_plugin() -> LogPlugin {
     LogPlugin {
-        level: Level::TRACE,
-        filter: bevy::log::DEFAULT_FILTER.to_string(),
+        level: Level::INFO,
+        filter: format!("navpoint=trace,{}", bevy::log::DEFAULT_FILTER),
         custom_layer: capture_layer,
         fmt_layer: console_layer,
     }
@@ -477,10 +477,10 @@ pub(crate) fn log_simulation_state(
 
 #[cfg(test)]
 mod tests {
-    use super::{CaptureLayer, LogBuffer, append_to_state};
+    use super::{CaptureLayer, LogBuffer, append_to_state, log_plugin};
     use bevy::log::{
         info,
-        tracing_subscriber::{prelude::*, registry::Registry},
+        tracing_subscriber::{EnvFilter, prelude::*, registry::Registry},
     };
 
     #[test]
@@ -497,6 +497,30 @@ mod tests {
         assert!(snapshot.entries[0].contains("navpoint::test"));
         assert!(snapshot.entries[0].contains("answer=42"));
         assert!(snapshot.entries[0].contains("structured message"));
+    }
+
+    #[test]
+    fn log_filter_keeps_navpoint_trace_without_external_trace() {
+        let plugin = log_plugin();
+        let filter =
+            EnvFilter::builder().parse_lossy(format!("{},{}", plugin.level, plugin.filter));
+        let buffer = LogBuffer::default();
+        let subscriber = Registry::default()
+            .with(CaptureLayer {
+                buffer: buffer.clone(),
+            })
+            .with(filter);
+        bevy::log::tracing::subscriber::with_default(subscriber, || {
+            bevy::log::trace!(target: "navpoint::test", "navpoint trace");
+            bevy::log::trace!(target: "external::test", "external trace");
+            bevy::log::debug!(target: "external::test", "external debug");
+            info!(target: "external::test", "external info");
+        });
+
+        let snapshot = buffer.snapshot();
+        assert_eq!(snapshot.entries.len(), 2);
+        assert!(snapshot.entries[0].contains("navpoint trace"));
+        assert!(snapshot.entries[1].contains("external info"));
     }
 
     #[test]
