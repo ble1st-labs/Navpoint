@@ -59,7 +59,7 @@ fn spawn_settings(
     let mut menu_node = button_node(148.0, 56.0);
     menu_node.position_type = PositionType::Absolute;
     menu_node.top = px(16);
-    menu_node.right = px(16);
+    menu_node.left = px(16);
     commands.spawn((
         OpenSettingsButton,
         ActivateOnPress,
