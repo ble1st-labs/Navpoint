@@ -12,15 +12,16 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 
 ## Sichtbare Elemente
 
-- **Cyanes Dreieck:** freies Spielerschiff
-- **Gelbes Dreieck:** angedocktes Spielerschiff
-- **Grüne Dreiecke:** aktive NPCs mit sichtbarer Wegpunktlinie
-- **Violette Dreiecke:** inaktive NPCs ohne Wegpunktsteuerung
-- **Oranger Stationswürfel auf Y = 0**, **pinker Würfel auf Y = +120**, **blauer Würfel auf Y = −100**
+- **Cyanes Low-poly-Schiff:** freies Spielerschiff
+- **Gelbes Low-poly-Schiff:** angedocktes Spielerschiff
+- **Grüne Low-poly-Schiffe:** aktive NPCs mit sichtbarer Wegpunktlinie
+- **Violette Low-poly-Schiffe:** inaktive NPCs ohne Wegpunktsteuerung
+- **Low-poly-Stationen auf Y = 0, Y = +120 und Y = −100** in Orange, Pink und Blau
 - **Reichweitenkugeln und Höhenlinien:** Dockingradius und räumliche Position der Stationen
 - **Bodenraster und Sektorwürfel:** Orientierung im 1200 × 500 × 1200 Einheiten großen Volumen
 - **Schieberegler:** Schub, Neutral oder Bremse
-- **Tasten `STEIGEN`, `SINKEN`, `LINKS`, `RECHTS` und `DOCKEN`/`UNDOCKEN`:** Touch-Steuerung
+- **Virtueller Joystick:** Gier und Nick per Touch oder Maus
+- **Taste `DOCKEN`/`UNDOCKEN`:** Docking-Manöver
 
 ## Steuerung
 
@@ -29,8 +30,8 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 | Slider oben / `W` oder Pfeil hoch | Vorwärtsschub |
 | Slider Mitte | Automatische Bremsung |
 | Slider unten / `S` oder Pfeil runter | Verstärkte Bremsung, kein Rückwärtsgang |
-| `LINKS`/`RECHTS` oder `A`/`D` | Gier nach links/rechts |
-| `STEIGEN`/`SINKEN` oder `R`/`F` | Nick nach oben/unten und damit Höhenkurs |
+| `Joystick horizontal` oder `A`/`D` | Gier nach links/rechts |
+| `Joystick vertikal` oder `R`/`F` | Nick nach oben/unten und damit Höhenkurs |
 | `DOCKEN`/`UNDOCKEN` oder `E` | Nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen |
 | `Esc` | Anwendung beenden |
 
@@ -50,7 +51,7 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 
 ## Bewusste Nicht-Ziele
 
-M1 enthält noch keine PBR-Modelle, Fraktionen, Waffen, Module, Fracht, Passagiere, Stationsbau, Flottenbefehle, Strategiekarte, NPC-Neugenerierung, Savegames, Sound oder ein vollständiges HUD. Die spätere Reihenfolge ist in [mvp.MD](../mvp.MD) festgelegt.
+M1 enthält noch keine externen GLTF-Modelle, Texturen, Schatten, Fraktionen, Waffen, Module, Fracht, Passagiere, Stationsbau, Flottenbefehle, Strategiekarte, NPC-Neugenerierung, Savegames, Sound oder ein vollständiges HUD. Die spätere Reihenfolge ist in [mvp.MD](../mvp.MD) festgelegt.
 
 ## Tests
 
@@ -58,8 +59,8 @@ M1 enthält noch keine PBR-Modelle, Fraktionen, Waffen, Module, Fracht, Passagie
 cargo test --workspace --locked
 ```
 
-Die zehn Integrationstests decken Beschleunigung, automatisches Bremsen, Bremsen ohne Rückwärtsfahrt, Gier und Nick, Sektorgrenzen, 3D-Docking und Undocking, unterschiedliche Stationshöhen, inaktiven NPC-Drift und Reproduzierbarkeit ab. Ein zusätzlicher Unit-Test prüft die Mischung aus Tastatur- und Touch-Eingaben.
+Die zehn Integrationstests decken Beschleunigung, automatisches Bremsen, Bremsen ohne Rückwärtsfahrt, Gier und Nick, Sektorgrenzen, 3D-Docking und Undocking, unterschiedliche Stationshöhen, inaktiven NPC-Drift und Reproduzierbarkeit ab. Vier zusätzliche Unit-Tests prüfen die Eingabemischung, Joystick-Achsen, Deadzone und Radialbegrenzung sowie Press/Drag/Release mit Pointer-Capture.
 
 ## Android-Hinweis
 
-Das APK paketiert denselben Spielstand für `arm64-v8a` ab Android 12/API 31. Alle Flug- und Docking-Tasten unterstützen Touch und Maus; `sensorLandscape` lässt beide Querformate zu und sperrt Porträt. Ein Laufzeittest auf einem physischen Gerät oder Emulator ist noch nicht erfolgt. Bau und Installation sind unter [Android-APK](android-apk.md) beschrieben.
+Das APK paketiert denselben Spielstand für `arm64-v8a` ab Android 12/API 31. Slider, Joystick und Docking-Taste unterstützen Touch und Maus; `sensorLandscape` lässt beide Querformate zu und sperrt Porträt. Für diese Joystick-/Modell-Version ist ein Laufzeittest auf einem physischen Gerät oder Emulator noch nicht erfolgt. Bau und Installation sind unter [Android-APK](android-apk.md) beschrieben.

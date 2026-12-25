@@ -11,10 +11,10 @@ Navpoint
 └── crates/game
     ├── Bevy-App und Fenster
     ├── Tastatur-, Touch-UI- und Kamera-Systeme
-    └── 3D-Gizmo-Darstellung ohne externe Assets
+    └── 3D-Mesh- und Gizmo-Darstellung ohne externe Assets
 ```
 
-Die Simulations-Crate hängt nur von `bevy_ecs` und `bevy_math` ab. Positionen, Geschwindigkeiten, Wegpunkte und Sektorgrenzen verwenden `Vec3`; Y bildet die Höhe ab. Die Game-Crate nutzt die vorhandene Bevy-Core-Pipeline mit `Camera3d` und 3D-Gizmos. Für M1 sind weder GLTF noch PBR-Materialien erforderlich. Bevy UI, UI-Widgets, Picking und die Standardschrift bleiben für die Touch-Steuerung aktiviert. Audio, Wayland und Gamepad sind nicht aktiviert.
+Die Simulations-Crate hängt nur von `bevy_ecs` und `bevy_math` ab. Positionen, Geschwindigkeiten, Wegpunkte und Sektorgrenzen verwenden `Vec3`; Y bildet die Höhe ab. Die Game-Crate nutzt die vorhandene Bevy-Core-Pipeline mit `Camera3d`, prozeduralen Low-poly-Meshes mit `StandardMaterial` und 3D-Gizmos. Externe GLTF-Modelle sind nicht erforderlich. Bevy UI, UI-Widgets, Picking und die Standardschrift bleiben für die Touch-Steuerung aktiviert. Audio, Wayland und Gamepad sind nicht aktiviert.
 
 `crates/game/src/lib.rs` enthält den gemeinsamen Entry Point mit `#[bevy_main]` und wird als `lib` sowie `cdylib` gebaut. `src/main.rs` nutzt denselben Entry Point für den Desktop. Das Android-Projekt unter `android/` paketiert die von `cargo-ndk` erzeugte `libnavpoint.so`; `scripts/build-apk.sh` verbindet Rust-, Gradle-, Alignment- und Signierschritte.
 
@@ -48,10 +48,10 @@ Die Game-App ruft dieselbe Funktion aus `FixedUpdate` auf. `Time<Fixed>` und `FI
 
 ## Darstellung und Eingabe
 
-Tastatureingaben, der Touch-Schieberegler und die Touch-Tasten für Gier, Nick sowie Docking werden im normalen `Update` in `ControlInput` geschrieben. Die Bevy-UI-Widgets verarbeiten Maus und Touch über Picking. Eine perspektivische `Camera3d` folgt hinter und über dem Spielerschiff. Gizmos lesen ausschließlich den Simulationszustand und zeichnen Bodenraster, Sektorwürfel, Stationen, Reichweitenkugeln, Höhenlinien, Spieler und NPCs. Schiffe werden als farbige Dreiecke entlang ihrer jeweiligen Flugrichtung gezeichnet.
+Tastatureingaben, der Touch-Schieberegler, der virtuelle Joystick für Gier und Nick sowie die Docking-Taste werden im normalen `Update` in `ControlInput` geschrieben. Die Bevy-UI-Widgets und Pointer-Capture-Verarbeitung verarbeiten Maus und Touch über Picking. Eine perspektivische `Camera3d` folgt hinter und über dem Spielerschiff. `models.rs` erzeugt die Low-poly-Meshes und synchronisiert Position, Flugrichtung und Materialfarben mit dem Simulationszustand. Gizmos zeichnen Bodenraster, Sektorwürfel, Reichweitenkugeln, Höhenlinien und NPC-Wegpunkte.
 
 ## Determinismus und Grenzen
 
-Der aktuelle Slice enthält keine Zufallsquelle und wird mit identischen Eingaben auf Gleichheit getestet. Das ist keine Zusage für bitidentische Float-Ergebnisse über verschiedene Ziele, Compiler oder Bevy-Versionen hinweg. Netzwerk, Savegames, prozedurale Generierung und ein vollständiges Aktiv-/Offscreen-Budget wie im Original sind noch nicht implementiert.
+Der aktuelle Slice enthält keine Zufallsquelle und wird mit identischen Eingaben auf Gleichheit getestet. Das ist keine Zusage für bitidentische Float-Ergebnisse über verschiedene Ziele, Compiler oder Bevy-Versionen hinweg. Netzwerk, Savegames, prozedurale Universumgenerierung und ein vollständiges Aktiv-/Offscreen-Budget wie im Original sind noch nicht implementiert.
 
 Weitere Mechaniken sollen diese Grenze beibehalten: Regelzustand und Formeln in `simulation`, Darstellung und physische Eingabegeräte in `game`. Die zukünftigen MVP-Schritte sind in [mvp.MD](../mvp.MD) definiert.

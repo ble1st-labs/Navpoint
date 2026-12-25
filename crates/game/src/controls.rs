@@ -1,5 +1,8 @@
 use bevy::{
-    picking::hover::Hovered,
+    picking::{
+        hover::{Hovered, PointerCaptureMap},
+        pointer::PointerId,
+    },
     prelude::*,
     text::FontSize,
     ui::Pressed,
@@ -20,6 +23,10 @@ const BUTTON_HOVERED: Color = Color::srgb(0.12, 0.28, 0.38);
 const BUTTON_PRESSED: Color = Color::srgb(0.2, 0.55, 0.65);
 const BORDER: Color = Color::srgb(0.25, 0.45, 0.6);
 const TEXT: Color = Color::srgb(0.85, 0.95, 1.0);
+const JOYSTICK_SIZE: f32 = 220.0;
+const JOYSTICK_THUMB_SIZE: f32 = 72.0;
+const JOYSTICK_TRAVEL: f32 = (JOYSTICK_SIZE - JOYSTICK_THUMB_SIZE) / 2.0;
+const JOYSTICK_DEADZONE: f32 = 0.05;
 
 #[derive(Component)]
 struct ThrottleSlider;
@@ -31,10 +38,16 @@ struct ThrottleThumb;
 struct ThrottleLabel;
 
 #[derive(Component)]
-struct TurnButton(f32);
+struct FlightJoystick;
 
 #[derive(Component)]
-struct PitchButton(f32);
+struct JoystickThumb;
+
+#[derive(Component, Default)]
+struct JoystickState {
+    pointer: Option<PointerId>,
+    value: Vec2,
+}
 
 #[derive(Component)]
 struct ActionButton;
@@ -46,10 +59,22 @@ pub(crate) struct ControlPlugin;
 
 impl Plugin for ControlPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Startup, spawn_controls).add_systems(
-            Update,
-            (read_input, update_slider, update_buttons, update_dock_label).chain(),
-        );
+        app.add_systems(Startup, spawn_controls)
+            .add_observer(joystick_on_press)
+            .add_observer(joystick_on_drag)
+            .add_observer(joystick_on_release)
+            .add_observer(joystick_on_cancel)
+            .add_systems(
+                Update,
+                (
+                    read_input,
+                    update_slider,
+                    update_joystick,
+                    update_buttons,
+                    update_dock_label,
+                )
+                    .chain(),
+            );
     }
 }
 
@@ -84,29 +109,11 @@ fn spawn_controls(mut commands: Commands) {
             (
                 Node {
                     flex_direction: FlexDirection::Column,
-                    align_items: AlignItems::FlexEnd,
+                    align_items: AlignItems::Center,
                     row_gap: px(16),
                     ..default()
                 },
-                children![
-                    (
-                        Node {
-                            flex_direction: FlexDirection::Row,
-                            column_gap: px(16),
-                            ..default()
-                        },
-                        children![pitch_button("STEIGEN", 1.0), pitch_button("SINKEN", -1.0)],
-                    ),
-                    dock_button(),
-                    (
-                        Node {
-                            flex_direction: FlexDirection::Row,
-                            column_gap: px(16),
-                            ..default()
-                        },
-                        children![turn_button("LINKS", 1.0), turn_button("RECHTS", -1.0)],
-                    ),
-                ],
+                children![text("GIER / NICK", 18.0), dock_button(), flight_joystick()],
             ),
         ],
     ));
@@ -143,14 +150,6 @@ fn action_button(label: &str) -> impl Bundle {
     )
 }
 
-fn turn_button(label: &str, direction: f32) -> impl Bundle {
-    (TurnButton(direction), action_button(label))
-}
-
-fn pitch_button(label: &str, direction: f32) -> impl Bundle {
-    (PitchButton(direction), action_button(label))
-}
-
 fn dock_button() -> impl Bundle {
     (
         DockButton,
@@ -162,6 +161,40 @@ fn dock_button() -> impl Bundle {
 
 fn dock_on_activate(_activate: On<Activate>, mut control: ResMut<ControlInput>) {
     control.dock_requested = true;
+}
+
+fn flight_joystick() -> impl Bundle {
+    let inset = JOYSTICK_TRAVEL;
+    (
+        Node {
+            width: px(JOYSTICK_SIZE),
+            height: px(JOYSTICK_SIZE),
+            border: UiRect::all(px(2)),
+            border_radius: BorderRadius::all(px(JOYSTICK_SIZE / 2.0)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BackgroundColor(PANEL),
+        BorderColor::all(BORDER),
+        FlightJoystick,
+        JoystickState::default(),
+        Pickable::default(),
+        Hovered::default(),
+        children![(
+            JoystickThumb,
+            Node {
+                position_type: PositionType::Absolute,
+                left: px(inset),
+                top: px(inset),
+                width: px(JOYSTICK_THUMB_SIZE),
+                height: px(JOYSTICK_THUMB_SIZE),
+                border_radius: BorderRadius::all(px(JOYSTICK_THUMB_SIZE / 2.0)),
+                ..default()
+            },
+            BackgroundColor(THUMB),
+        )],
+    )
 }
 
 fn throttle_slider() -> impl Bundle {
@@ -225,11 +258,127 @@ fn throttle_slider() -> impl Bundle {
     )
 }
 
+fn joystick_point(
+    node: &ComputedNode,
+    target: &ComputedUiRenderTargetInfo,
+    transform: &UiGlobalTransform,
+    ui_scale: &UiScale,
+    pointer_position: Vec2,
+) -> Option<Vec2> {
+    let normalized = node.normalize_point(
+        *transform,
+        pointer_position * target.scale_factor() / ui_scale.0,
+    )?;
+    Some(normalize_joystick(normalized * 2.0))
+}
+
+fn normalize_joystick(value: Vec2) -> Vec2 {
+    let length = value.length();
+    if length <= JOYSTICK_DEADZONE {
+        Vec2::ZERO
+    } else if length > 1.0 {
+        value / length
+    } else {
+        value
+    }
+}
+
+fn joystick_control(value: Vec2) -> (f32, f32) {
+    let value = normalize_joystick(value);
+    (-value.x, -value.y)
+}
+
+fn joystick_on_press(
+    mut press: On<PointerPress>,
+    mut joysticks: Query<
+        (
+            &ComputedNode,
+            &ComputedUiRenderTargetInfo,
+            &UiGlobalTransform,
+            &mut JoystickState,
+        ),
+        With<FlightJoystick>,
+    >,
+    mut capture_map: ResMut<PointerCaptureMap>,
+    ui_scale: Res<UiScale>,
+) {
+    let Ok((node, target, transform, mut state)) = joysticks.get_mut(press.entity) else {
+        return;
+    };
+    press.propagate(false);
+    if state.pointer.is_some() {
+        return;
+    }
+    let Some(value) = joystick_point(node, target, transform, &ui_scale, press.pointer.position)
+    else {
+        return;
+    };
+    state.pointer = Some(press.pointer.id);
+    state.value = value;
+    capture_map.capture(press.pointer.id, press.entity, press.hit.clone());
+}
+
+fn joystick_on_drag(
+    mut drag: On<PointerDrag>,
+    mut joysticks: Query<
+        (
+            &ComputedNode,
+            &ComputedUiRenderTargetInfo,
+            &UiGlobalTransform,
+            &mut JoystickState,
+        ),
+        With<FlightJoystick>,
+    >,
+    ui_scale: Res<UiScale>,
+) {
+    let Ok((node, target, transform, mut state)) = joysticks.get_mut(drag.entity) else {
+        return;
+    };
+    if state.pointer != Some(drag.pointer.id) {
+        return;
+    }
+    drag.propagate(false);
+    if let Some(value) = joystick_point(node, target, transform, &ui_scale, drag.pointer.position) {
+        state.value = value;
+    }
+}
+
+fn joystick_on_release(
+    mut release: On<PointerRelease>,
+    mut joysticks: Query<&mut JoystickState, With<FlightJoystick>>,
+    mut capture_map: ResMut<PointerCaptureMap>,
+) {
+    let Ok(mut state) = joysticks.get_mut(release.entity) else {
+        return;
+    };
+    if state.pointer == Some(release.pointer.id) {
+        release.propagate(false);
+        state.pointer = None;
+        state.value = Vec2::ZERO;
+        capture_map.release(release.pointer.id);
+    }
+}
+
+fn joystick_on_cancel(
+    mut cancel: On<PointerCancel>,
+    mut joysticks: Query<&mut JoystickState, With<FlightJoystick>>,
+    mut capture_map: ResMut<PointerCaptureMap>,
+) {
+    let Ok(mut state) = joysticks.get_mut(cancel.entity) else {
+        return;
+    };
+    if state.pointer == Some(cancel.pointer.id) {
+        cancel.propagate(false);
+        state.pointer = None;
+        state.value = Vec2::ZERO;
+        capture_map.release(cancel.pointer.id);
+    }
+}
+
 fn read_input(
     keys: Res<ButtonInput<KeyCode>>,
     sliders: Query<&SliderValue, With<ThrottleSlider>>,
-    buttons: Query<(&TurnButton, Has<Pressed>)>,
-    pitch_buttons: Query<(&PitchButton, Has<Pressed>)>,
+    joysticks: Query<&JoystickState, With<FlightJoystick>>,
     mut control: ResMut<ControlInput>,
     mut exit: MessageWriter<AppExit>,
 ) {
@@ -249,12 +398,6 @@ fn read_input(
         (false, true) => -1.0,
         _ => 0.0,
     };
-    let mut button_turn = 0.0;
-    for (button, pressed) in &buttons {
-        if pressed {
-            button_turn += button.0;
-        }
-    }
 
     let raise = keys.pressed(KeyCode::KeyR);
     let lower = keys.pressed(KeyCode::KeyF);
@@ -263,20 +406,18 @@ fn read_input(
         (false, true) => -1.0,
         _ => 0.0,
     };
-    let mut button_pitch = 0.0;
-    for (button, pressed) in &pitch_buttons {
-        if pressed {
-            button_pitch += button.0;
-        }
-    }
+    let (joystick_turn, joystick_pitch) = joysticks
+        .iter()
+        .next()
+        .map_or((0.0, 0.0), |state| joystick_control(state.value));
 
     let (throttle, turn, pitch) = merge_control(
         keyboard_throttle,
         slider_throttle,
         keyboard_turn,
-        button_turn,
+        joystick_turn,
         keyboard_pitch,
-        button_pitch,
+        joystick_pitch,
     );
     control.throttle = throttle;
     control.turn = turn;
@@ -291,9 +432,9 @@ fn merge_control(
     keyboard_throttle: f32,
     slider_throttle: f32,
     keyboard_turn: f32,
-    button_turn: f32,
+    joystick_turn: f32,
     keyboard_pitch: f32,
-    button_pitch: f32,
+    joystick_pitch: f32,
 ) -> (f32, f32, f32) {
     let throttle = if keyboard_throttle == 0.0 {
         slider_throttle
@@ -302,8 +443,8 @@ fn merge_control(
     };
     (
         throttle.clamp(-1.0, 1.0),
-        (keyboard_turn + button_turn).clamp(-1.0, 1.0),
-        (keyboard_pitch + button_pitch).clamp(-1.0, 1.0),
+        (keyboard_turn + joystick_turn).clamp(-1.0, 1.0),
+        (keyboard_pitch + joystick_pitch).clamp(-1.0, 1.0),
     )
 }
 
@@ -329,6 +470,23 @@ fn update_slider(
                 format!("BREMSE {:.0} %", -percentage)
             } else {
                 "NEUTRAL".to_string()
+            };
+        }
+    }
+}
+
+fn update_joystick(
+    joysticks: Query<&JoystickState, With<FlightJoystick>>,
+    mut thumbs: Query<(&mut Node, &mut BackgroundColor), With<JoystickThumb>>,
+) {
+    for state in &joysticks {
+        for (mut node, mut color) in &mut thumbs {
+            node.left = px(JOYSTICK_TRAVEL + state.value.x * JOYSTICK_TRAVEL);
+            node.top = px(JOYSTICK_TRAVEL + state.value.y * JOYSTICK_TRAVEL);
+            color.0 = if state.pointer.is_some() {
+                THUMB_ACTIVE
+            } else {
+                THUMB
             };
         }
     }
@@ -368,7 +526,19 @@ fn update_dock_label(
 
 #[cfg(test)]
 mod tests {
-    use super::merge_control;
+    use super::{
+        FlightJoystick, JOYSTICK_SIZE, JoystickState, joystick_control, joystick_on_drag,
+        joystick_on_press, joystick_on_release, merge_control, normalize_joystick,
+    };
+    use bevy::{
+        camera::NormalizedRenderTarget,
+        picking::{
+            backend::HitData,
+            hover::PointerCaptureMap,
+            pointer::{Location, PointerId},
+        },
+        prelude::*,
+    };
 
     #[test]
     fn touch_and_keyboard_inputs_are_merged() {
@@ -383,6 +553,128 @@ mod tests {
         assert_eq!(
             merge_control(0.0, 2.0, 0.0, 2.0, 0.0, -2.0),
             (1.0, 1.0, -1.0)
+        );
+    }
+
+    #[test]
+    fn joystick_axes_match_the_previous_direction_buttons() {
+        assert_eq!(joystick_control(Vec2::new(-1.0, 0.0)), (1.0, 0.0));
+        assert_eq!(joystick_control(Vec2::new(0.0, -1.0)), (0.0, 1.0));
+        assert_eq!(joystick_control(Vec2::new(1.0, 0.0)), (-1.0, 0.0));
+        assert_eq!(joystick_control(Vec2::new(0.0, 1.0)), (0.0, -1.0));
+        assert_eq!(joystick_control(Vec2::ZERO), (0.0, 0.0));
+    }
+
+    #[test]
+    fn joystick_has_a_deadzone_and_a_radial_limit() {
+        assert_eq!(normalize_joystick(Vec2::new(0.01, 0.0)), Vec2::ZERO);
+        assert_eq!(normalize_joystick(Vec2::new(2.0, 0.0)), Vec2::X);
+        let diagonal = normalize_joystick(Vec2::new(2.0, 2.0));
+        assert!((diagonal.length() - 1.0).abs() < 0.0001);
+    }
+
+    fn pointer(position: Vec2) -> Pointer {
+        Pointer::new(
+            PointerId::Mouse,
+            Location {
+                target: NormalizedRenderTarget::None {
+                    width: 1100,
+                    height: 700,
+                },
+                position,
+            },
+        )
+    }
+
+    fn hit(camera: Entity) -> HitData {
+        HitData {
+            camera,
+            depth: 0.0,
+            position: None,
+            normal: None,
+            extra: None,
+        }
+    }
+
+    fn joystick_app() -> (App, Entity, Entity) {
+        let mut app = App::new();
+        app.init_resource::<PointerCaptureMap>()
+            .init_resource::<UiScale>()
+            .add_observer(joystick_on_press)
+            .add_observer(joystick_on_drag)
+            .add_observer(joystick_on_release);
+        let camera = app.world_mut().spawn_empty().id();
+        let node = ComputedNode {
+            size: Vec2::splat(JOYSTICK_SIZE),
+            ..default()
+        };
+        let joystick = app
+            .world_mut()
+            .spawn((
+                FlightJoystick,
+                JoystickState::default(),
+                node,
+                ComputedUiRenderTargetInfo::default(),
+                UiGlobalTransform::default(),
+            ))
+            .id();
+        (app, joystick, camera)
+    }
+
+    #[test]
+    fn press_drag_and_release_update_and_reset_the_joystick() {
+        let (mut app, joystick, camera) = joystick_app();
+        app.world_mut().trigger(PointerPress {
+            entity: joystick,
+            pointer: pointer(Vec2::new(-55.0, -55.0)),
+            button: PointerButton::Primary,
+            hit: hit(camera),
+            count: 1,
+        });
+        {
+            let state = app.world().entity(joystick).get::<JoystickState>().unwrap();
+            assert_eq!(state.pointer, Some(PointerId::Mouse));
+            assert_eq!(state.value, Vec2::new(-0.5, -0.5));
+        }
+        assert!(
+            app.world()
+                .resource::<PointerCaptureMap>()
+                .get(&PointerId::Mouse)
+                .is_some()
+        );
+
+        app.world_mut().trigger(PointerDrag {
+            entity: joystick,
+            pointer: pointer(Vec2::new(110.0, 0.0)),
+            button: PointerButton::Primary,
+            distance: Vec2::new(165.0, 55.0),
+            delta: Vec2::new(165.0, 55.0),
+        });
+        assert_eq!(
+            app.world()
+                .entity(joystick)
+                .get::<JoystickState>()
+                .unwrap()
+                .value,
+            Vec2::X
+        );
+
+        app.world_mut().trigger(PointerRelease {
+            entity: joystick,
+            pointer: pointer(Vec2::new(110.0, 0.0)),
+            button: PointerButton::Primary,
+            hit: hit(camera),
+        });
+        {
+            let state = app.world().entity(joystick).get::<JoystickState>().unwrap();
+            assert_eq!(state.pointer, None);
+            assert_eq!(state.value, Vec2::ZERO);
+        }
+        assert!(
+            app.world()
+                .resource::<PointerCaptureMap>()
+                .get(&PointerId::Mouse)
+                .is_none()
         );
     }
 }

@@ -1,6 +1,6 @@
 # Navpoint
 
-Ein sektorbasierter 3D-Space-Sandbox-Prototyp in Rust mit Bevy. Der aktuelle Stand ist **M1: ein spielbarer 3D-Sektor mit Drahtgitter-Dreiecken und Stationen auf verschiedenen Höhen**, noch keine vollständige Neuimplementierung von Interstellar Pilot.
+Ein sektorbasierter 3D-Space-Sandbox-Prototyp in Rust mit Bevy. Der aktuelle Stand ist **M1: ein spielbarer 3D-Sektor mit prozeduralen Low-poly-Modellen und Stationen auf verschiedenen Höhen**, noch keine vollständige Neuimplementierung von Interstellar Pilot.
 
 ## Schnellstart
 
@@ -17,8 +17,8 @@ Steuerung über Touch-UI oder Hardware-Tastatur:
 - **Schieberegler oben / W oder Pfeil hoch:** Vorwärtsschub
 - **Schieberegler Mitte:** automatische Bremsung bis zum Stillstand
 - **Schieberegler unten / S oder Pfeil runter:** verstärkte Bremse, kein Rückwärtsgang
-- **LINKS / RECHTS oder A/D:** Gier und Kurskorrektur
-- **STEIGEN / SINKEN oder R/F:** Nick und Höhenkurs
+- **Joystick horizontal / A/D:** Gier und Kurskorrektur
+- **Joystick vertikal / R/F:** Nick und Höhenkurs
 - **DOCKEN / UNDOCKEN oder E:** nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen
 - **Esc:** Fenster schließen
 

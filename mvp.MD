@@ -13,7 +13,7 @@ Die Mechaniken aus Interstellar Pilot bilden die Grundlage: modulare Schiffe und
 ## Verbindliche Entscheidungen
 
 - Der aktiv gespielte Sektor verwendet echte 3D-Positionen. **Y ist die Höhe.**
-- Schiffe werden zunächst als farbige Drahtgitter-Dreiecke dargestellt. Stationen verwenden Wireframe-Würfel, Reichweitenkugeln und Höhenlinien. Externe Modelle sind für M1 nicht erforderlich.
+- Schiffe und Stationen werden als prozedurale Low-poly-3D-Meshes ohne externe Assets dargestellt. Reichweitenkugeln und Höhenlinien bleiben Gizmos.
 - Die Spielerbewegung erfolgt ausschließlich entlang der Schiffsnase. Es gibt keine Seitwärtsbewegung und keinen Rückwärtsgang.
 - Die Geschwindigkeit ist ein nichtnegativer Skalar. Ohne Schub bremst das Schiff automatisch bis zum Stillstand. Ein negativer Slider-Wert aktiviert eine stärkere Bremse.
 - Links/Rechts verändert den Gierwinkel, Steigen/Sinken den Nickwinkel. Dadurch sind Kurven und Höhenwechsel möglich, ohne seitlich zu driften.
@@ -24,7 +24,7 @@ Die Mechaniken aus Interstellar Pilot bilden die Grundlage: modulare Schiffe und
 
 | Meilenstein | Umfang | Status |
 | --- | --- | --- |
-| **M1 – Spielbarer 3D-Sektor** | `Vec3`-Simulation, Dreiecksschiffe, perspektivische Verfolgerkamera, Vorwärtsflug mit Bremsung, Gier und Nick, drei Stationen auf verschiedenen Höhen, 3D-Docking, Touch und Tastatur | **Implementiert und build-verifiziert in diesem Branch; Gerätetest offen** |
+| **M1 – Spielbarer 3D-Sektor** | `Vec3`-Simulation, Low-poly-Schiffe und Stationen, perspektivische Verfolgerkamera, Vorwärtsflug mit Bremsung, Gier und Nick, drei Stationen auf verschiedenen Höhen, 3D-Docking, Touch und Tastatur | **Implementiert und build-verifiziert in diesem Branch; Gerätetest offen** |
 | **M2 – Modulare Schiffe und Stationen** | Schiffsklassen, Hardpoints, Turrets, Energie und Frachtraum; Stationsmodule für Handel, Reparatur, Produktion und Verteidigung | Geplant |
 | **M3 – Handel und Passagiere** | Stationsangebote, dynamische Preise, Frachtkauf und -verkauf, Passagieraufträge, Ruf und fraktionsabhängige Bedingungen | Geplant |
 | **M4 – Taktische Flottenführung** | Gruppenauswahl, Waypoints, Formationen, Fokusfeuer, Zielmodule, Verstärkungen und Wechsel zwischen Flotten- und Direktkontrolle | Geplant |
@@ -39,8 +39,8 @@ Die Mechaniken aus Interstellar Pilot bilden die Grundlage: modulare Schiffe und
 - Sektorvolumen: 1200 × 500 × 1200 Einheiten; die Halbachsen betragen 600 × 250 × 600.
 - Drei Stationen auf **Y = 0, Y = +120 und Y = −100**.
 - Eine perspektivische Kamera folgt hinter und über dem Spielerschiff.
-- Bodenraster, Sektorwürfel, Stationswürfel, Reichweitenkugeln und vertikale Linien machen Höhe und Entfernung sichtbar.
-- Spieler, aktive NPCs und inaktive NPCs erscheinen als unterschiedlich farbige Dreiecke.
+- Bodenraster, Sektorwürfel, Reichweitenkugeln und vertikale Linien machen Höhe und Entfernung sichtbar.
+- Spieler, aktive NPCs und inaktive NPCs erscheinen als unterschiedlich farbige Low-poly-Schiffe; Stationen verwenden eigene Low-poly-Modelle.
 
 ### Flugmodell
 
@@ -66,8 +66,8 @@ Die Mechaniken aus Interstellar Pilot bilden die Grundlage: modulare Schiffe und
 | Slider oben / `W` oder Pfeil hoch | Vorwärtsschub |
 | Slider Mitte | Automatische Bremsung |
 | Slider unten / `S` oder Pfeil runter | Verstärkte Bremsung, kein Rückwärtsgang |
-| `LINKS` / `RECHTS` oder `A` / `D` | Gier nach links/rechts |
-| `STEIGEN` / `SINKEN` oder `R` / `F` | Nick nach oben/unten und damit Höhenkurs |
+| `Joystick horizontal` / `A` / `D` | Gier nach links/rechts |
+| `Joystick vertikal` / `R` / `F` | Nick nach oben/unten und damit Höhenkurs |
 | `DOCKEN` / `UNDOCKEN` oder `E` | Nächste Station in 3D-Reichweite anfliegen beziehungsweise verlassen |
 | `Esc` | Anwendung beenden |
 
@@ -75,7 +75,7 @@ Android verwendet `sensorLandscape`: Porträt ist gesperrt, beide Querformate bl
 
 ## Nicht Bestandteil von M1
 
-- PBR-Materialien, GLTF-Modelle, Texturen, Schatten und aufwendige Partikeleffekte.
+- Externe GLTF-Modelle, Texturen, Schatten und aufwendige Partikeleffekte.
 - Modulare Schiff- und Stationskonstruktion.
 - Handel, Passagiere, Preise und Fraktionswirtschaft.
 - Flottenbefehle, Formationen, Fokusfeuer und Strategiekarte.
@@ -92,9 +92,10 @@ Android verwendet `sensorLandscape`: Porträt ist gesperrt, beide Querformate bl
 ### M1-Nachweise in diesem Branch
 
 - `cargo fmt --all -- --check`, `cargo build --workspace --locked` und Clippy mit `-D warnings` erfolgreich.
-- `cargo test --workspace --locked`: **11 Tests bestanden** – zehn 3D-Integrationstests und ein Eingabe-Unit-Test.
+- `cargo test --workspace --locked`: **14 Tests bestanden** – zehn 3D-Integrationstests und vier Eingabe-/Joystick-Unit-Tests.
+- Visueller Desktop-Laufzeittest mit Screenshot durchgeführt; Low-poly-Modelle, Materialien und Joystick-Layout wurden geprüft.
 - `./scripts/build-apk.sh`: debug-signiertes `arm64-v8a`-APK erfolgreich gebaut; Signatur, Zipalign und SHA-256 geprüft.
 - Im APK-Manifest ist `screenOrientation=6` (`sensorLandscape`) enthalten. Die native Bibliothek benötigt nur Android-Systembibliotheken.
-- **Nicht durchgeführt:** visueller Laufzeittest auf einem Android-Gerät, Emulator oder X11-Desktop.
+- **Nicht durchgeführt:** Laufzeittest dieser Joystick-/Modell-Version auf einem Android-Gerät oder Emulator.
 
 Die aktuellen Kommando- und Testergebnisse werden nach jedem Build in den Pull-Request-Beschreibungen festgehalten. Ein erfolgreicher APK-Bau allein ist kein Laufzeitnachweis.
