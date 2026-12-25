@@ -6,15 +6,15 @@
 Navpoint
 ├── crates/simulation
 │   ├── ECS-Komponenten und Ressourcen
-│   ├── Testsektor-Erzeugung
+│   ├── 3D-Testsektor-Erzeugung
 │   └── feste Regelschritte ohne Rendering
 └── crates/game
     ├── Bevy-App und Fenster
     ├── Tastatur-, Touch-UI- und Kamera-Systeme
-    └── Gizmo-Darstellung ohne externe Assets
+    └── 3D-Gizmo-Darstellung ohne externe Assets
 ```
 
-Die Simulations-Crate hängt nur von `bevy_ecs` und `bevy_math` ab. Die Game-Crate aktiviert den benötigten Bevy-2D-Renderpfad mit X11 für den Desktop und `GameActivity` für Android. Bevy UI, UI-Widgets, Picking und die Standardschrift sind für den Schubregler und die Drehtasten aktiviert. Audio, Wayland, Gamepad und 3D sind in diesem Slice nicht aktiviert.
+Die Simulations-Crate hängt nur von `bevy_ecs` und `bevy_math` ab. Positionen, Geschwindigkeiten, Wegpunkte und Sektorgrenzen verwenden `Vec3`; Y bildet die Höhe ab. Die Game-Crate nutzt die vorhandene Bevy-Core-Pipeline mit `Camera3d` und 3D-Gizmos. Für M1 sind weder GLTF noch PBR-Materialien erforderlich. Bevy UI, UI-Widgets, Picking und die Standardschrift bleiben für die Touch-Steuerung aktiviert. Audio, Wayland und Gamepad sind nicht aktiviert.
 
 `crates/game/src/lib.rs` enthält den gemeinsamen Entry Point mit `#[bevy_main]` und wird als `lib` sowie `cdylib` gebaut. `src/main.rs` nutzt denselben Entry Point für den Desktop. Das Android-Projekt unter `android/` paketiert die von `cargo-ndk` erzeugte `libnavpoint.so`; `scripts/build-apk.sh` verbindet Rust-, Gradle-, Alignment- und Signierschritte.
 
@@ -22,35 +22,36 @@ Die Simulations-Crate hängt nur von `bevy_ecs` und `bevy_math` ab. Die Game-Cra
 
 | Typ | Aufgabe |
 | --- | --- |
-| `Position`, `Velocity` | Bewegung und Sektorposition |
-| `Heading` | Ausrichtung des Spielerschiffs |
+| `Position`, `Velocity` | 3D-Bewegung und Sektorposition |
+| `Heading` | Gier- und Nickwinkel des Spielerschiffs |
 | `PlayerShip`, `Station`, `NpcShip` | Einheitenarten |
 | `Activity` | `Active` oder `Inactive` für NPCs |
 | `DockedTo` | Aktuelle Docking-Beziehung des Spielers |
-| `TestSector` | Entity-Referenzen des kleinen Szenarios |
-| `SectorBounds` | Halbachsen des rechteckigen Sektors |
-| `SimulationConfig` | Festwerte für Schrittweite, Tempo und Reichweiten |
-| `ControlInput` | Vom Rendering entkoppelte Eingabe |
+| `TestSector` | Entity-Referenzen für Spieler, drei Stationen und zwei NPCs |
+| `SectorBounds` | 3D-Halbachsen des Sektors |
+| `SimulationConfig` | Festwerte für Schrittweite, Tempo, Bremsung und Reichweiten |
+| `ControlInput` | Schub/Bremse, Gier, Nick und Docking-Anfrage ohne Rendering-Abhängigkeit |
 | `SimulationEvents` | Docking-Ereignisse für Logging und Tests |
 
 ## Schrittfolge
 
 `navpoint_simulation::step(world)` führt pro festem Schritt aus:
 
-1. Docking- oder Undocking-Anfrage auswerten.
-2. Spieler-Ausrichtung, Schub, Geschwindigkeit, Position und Sektorgrenzen aktualisieren.
-3. NPC-Aktivität anhand der Distanz zum Spieler neu bestimmen.
-4. Aktive NPCs zu Wegpunkten steuern; inaktive NPCs nur abgeschwächt mit ihrer letzten Geschwindigkeit driften lassen.
-5. Die einmalige Docking-Anfrage zurücksetzen.
+1. Docking- oder Undocking-Anfrage gegen die nächste Station im vollen 3D-Radius auswerten.
+2. Gier und Nick aktualisieren, Geschwindigkeit als nichtnegativen Skalar berechnen und die Position entlang der Schiffsnase bewegen.
+3. Bei neutralem Schub automatisch bremsen; bei negativem Schubwert stärker bremsen, jedoch niemals rückwärts beschleunigen.
+4. NPC-Aktivität anhand der 3D-Distanz zum Spieler neu bestimmen.
+5. Aktive NPCs zu 3D-Wegpunkten steuern; inaktive NPCs nur abgeschwächt mit ihrer letzten Geschwindigkeit driften lassen.
+6. Sektorgrenzen auf allen drei Achsen durchsetzen und die einmalige Docking-Anfrage zurücksetzen.
 
 Die Game-App ruft dieselbe Funktion aus `FixedUpdate` auf. `Time<Fixed>` und `FIXED_DELTA_SECONDS` sind auf 60 Hz ausgelegt. Die Integrationstests rufen `step` direkt auf und benötigen deshalb weder Fenster noch GPU.
 
 ## Darstellung und Eingabe
 
-Tastatureingaben, der Touch-Schieberegler und die Touch-Tasten für Drehung sowie Docking werden im normalen `Update` in `ControlInput` geschrieben. Die Bevy-UI-Widgets verarbeiten Maus und Touch über Picking. Gizmos lesen ausschließlich den Simulationszustand und zeichnen Sektorraster, Station, Dockingradius, Spieler und NPCs; das Schiff folgt dabei seiner `Heading`-Ausrichtung. Die Kamera folgt der Spielerposition. Es gibt noch keine Transform-Synchronisation für Sprite-Entities und keine externe Asset-Pipeline.
+Tastatureingaben, der Touch-Schieberegler und die Touch-Tasten für Gier, Nick sowie Docking werden im normalen `Update` in `ControlInput` geschrieben. Die Bevy-UI-Widgets verarbeiten Maus und Touch über Picking. Eine perspektivische `Camera3d` folgt hinter und über dem Spielerschiff. Gizmos lesen ausschließlich den Simulationszustand und zeichnen Bodenraster, Sektorwürfel, Stationen, Reichweitenkugeln, Höhenlinien, Spieler und NPCs. Schiffe werden als farbige Dreiecke entlang ihrer jeweiligen Flugrichtung gezeichnet.
 
 ## Determinismus und Grenzen
 
 Der aktuelle Slice enthält keine Zufallsquelle und wird mit identischen Eingaben auf Gleichheit getestet. Das ist keine Zusage für bitidentische Float-Ergebnisse über verschiedene Ziele, Compiler oder Bevy-Versionen hinweg. Netzwerk, Savegames, prozedurale Generierung und ein vollständiges Aktiv-/Offscreen-Budget wie im Original sind noch nicht implementiert.
 
-Weitere Mechaniken sollen diese Grenze beibehalten: Regelzustand und Formeln in `simulation`, Darstellung und physische Eingabegeräte in `game`.
+Weitere Mechaniken sollen diese Grenze beibehalten: Regelzustand und Formeln in `simulation`, Darstellung und physische Eingabegeräte in `game`. Die zukünftigen MVP-Schritte sind in [mvp.MD](../mvp.MD) definiert.
