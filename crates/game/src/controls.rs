@@ -34,6 +34,9 @@ struct ThrottleLabel;
 struct TurnButton(f32);
 
 #[derive(Component)]
+struct PitchButton(f32);
+
+#[derive(Component)]
 struct ActionButton;
 
 #[derive(Component)]
@@ -73,7 +76,7 @@ fn spawn_controls(mut commands: Commands) {
                 },
                 BackgroundColor(PANEL),
                 children![
-                    text("SCHUB", 18.0),
+                    text("GAS / BREMSE", 18.0),
                     (ThrottleLabel, text("0 %", 24.0)),
                     throttle_slider(),
                 ],
@@ -86,6 +89,14 @@ fn spawn_controls(mut commands: Commands) {
                     ..default()
                 },
                 children![
+                    (
+                        Node {
+                            flex_direction: FlexDirection::Row,
+                            column_gap: px(16),
+                            ..default()
+                        },
+                        children![pitch_button("STEIGEN", 1.0), pitch_button("SINKEN", -1.0)],
+                    ),
                     dock_button(),
                     (
                         Node {
@@ -134,6 +145,10 @@ fn action_button(label: &str) -> impl Bundle {
 
 fn turn_button(label: &str, direction: f32) -> impl Bundle {
     (TurnButton(direction), action_button(label))
+}
+
+fn pitch_button(label: &str, direction: f32) -> impl Bundle {
+    (PitchButton(direction), action_button(label))
 }
 
 fn dock_button() -> impl Bundle {
@@ -214,12 +229,13 @@ fn read_input(
     keys: Res<ButtonInput<KeyCode>>,
     sliders: Query<&SliderValue, With<ThrottleSlider>>,
     buttons: Query<(&TurnButton, Has<Pressed>)>,
+    pitch_buttons: Query<(&PitchButton, Has<Pressed>)>,
     mut control: ResMut<ControlInput>,
     mut exit: MessageWriter<AppExit>,
 ) {
     let forward = keys.pressed(KeyCode::KeyW) || keys.pressed(KeyCode::ArrowUp);
-    let reverse = keys.pressed(KeyCode::KeyS) || keys.pressed(KeyCode::ArrowDown);
-    let keyboard_throttle = match (forward, reverse) {
+    let brake = keys.pressed(KeyCode::KeyS) || keys.pressed(KeyCode::ArrowDown);
+    let keyboard_throttle = match (forward, brake) {
         (true, false) => 1.0,
         (false, true) => -1.0,
         _ => 0.0,
@@ -239,14 +255,32 @@ fn read_input(
             button_turn += button.0;
         }
     }
-    let (throttle, turn) = merge_control(
+
+    let raise = keys.pressed(KeyCode::KeyR);
+    let lower = keys.pressed(KeyCode::KeyF);
+    let keyboard_pitch = match (raise, lower) {
+        (true, false) => 1.0,
+        (false, true) => -1.0,
+        _ => 0.0,
+    };
+    let mut button_pitch = 0.0;
+    for (button, pressed) in &pitch_buttons {
+        if pressed {
+            button_pitch += button.0;
+        }
+    }
+
+    let (throttle, turn, pitch) = merge_control(
         keyboard_throttle,
         slider_throttle,
         keyboard_turn,
         button_turn,
+        keyboard_pitch,
+        button_pitch,
     );
     control.throttle = throttle;
     control.turn = turn;
+    control.pitch = pitch;
     control.dock_requested |= keys.just_pressed(KeyCode::KeyE);
     if keys.just_pressed(KeyCode::Escape) {
         exit.write(AppExit::Success);
@@ -258,7 +292,9 @@ fn merge_control(
     slider_throttle: f32,
     keyboard_turn: f32,
     button_turn: f32,
-) -> (f32, f32) {
+    keyboard_pitch: f32,
+    button_pitch: f32,
+) -> (f32, f32, f32) {
     let throttle = if keyboard_throttle == 0.0 {
         slider_throttle
     } else {
@@ -267,6 +303,7 @@ fn merge_control(
     (
         throttle.clamp(-1.0, 1.0),
         (keyboard_turn + button_turn).clamp(-1.0, 1.0),
+        (keyboard_pitch + button_pitch).clamp(-1.0, 1.0),
     )
 }
 
@@ -285,7 +322,14 @@ fn update_slider(
             };
         }
         for mut label in &mut labels {
-            **label = format!("{:.0} %", value.0 * 100.0);
+            let percentage = value.0 * 100.0;
+            **label = if percentage > 0.0 {
+                format!("SCHUB {percentage:.0} %")
+            } else if percentage < 0.0 {
+                format!("BREMSE {:.0} %", -percentage)
+            } else {
+                "NEUTRAL".to_string()
+            };
         }
     }
 }
@@ -328,8 +372,17 @@ mod tests {
 
     #[test]
     fn touch_and_keyboard_inputs_are_merged() {
-        assert_eq!(merge_control(0.0, -0.5, 0.0, 1.0), (-0.5, 1.0));
-        assert_eq!(merge_control(1.0, -0.5, -1.0, 1.0), (1.0, 0.0));
-        assert_eq!(merge_control(0.0, 2.0, 0.0, 2.0), (1.0, 1.0));
+        assert_eq!(
+            merge_control(0.0, -0.5, 0.0, 1.0, 0.0, 1.0),
+            (-0.5, 1.0, 1.0)
+        );
+        assert_eq!(
+            merge_control(1.0, -0.5, -1.0, 1.0, 1.0, -1.0),
+            (1.0, 0.0, 0.0)
+        );
+        assert_eq!(
+            merge_control(0.0, 2.0, 0.0, 2.0, 0.0, -2.0),
+            (1.0, 1.0, -1.0)
+        );
     }
 }

@@ -1,8 +1,8 @@
 use bevy_ecs::prelude::*;
-use bevy_math::Vec2;
+use bevy_math::Vec3;
 use navpoint_simulation::{
     Activity, ControlInput, DockedTo, Heading, NpcShip, Position, SectorBounds, SimulationConfig,
-    SimulationEvent, SimulationEvents, TestSector, Velocity, spawn_test_sector, step,
+    SimulationEvent, SimulationEvents, Station, TestSector, Velocity, spawn_test_sector, step,
 };
 
 fn test_sector() -> (World, TestSector) {
@@ -12,16 +12,16 @@ fn test_sector() -> (World, TestSector) {
     (world, sector)
 }
 
-fn position(world: &World, entity: Entity) -> Vec2 {
+fn position(world: &World, entity: Entity) -> Vec3 {
     world.get::<Position>(entity).unwrap().0
 }
 
-fn velocity(world: &World, entity: Entity) -> Vec2 {
+fn velocity(world: &World, entity: Entity) -> Vec3 {
     world.get::<Velocity>(entity).unwrap().0
 }
 
-fn heading(world: &World, entity: Entity) -> f32 {
-    world.get::<Heading>(entity).unwrap().0
+fn heading(world: &World, entity: Entity) -> Heading {
+    *world.get::<Heading>(entity).unwrap()
 }
 
 fn request_dock(world: &mut World) {
@@ -33,13 +33,58 @@ fn player_accelerates_with_fixed_step() {
     let (mut world, sector) = test_sector();
     let config = *world.resource::<SimulationConfig>();
     let initial_position = position(&world, sector.player);
+    let forward = heading(&world, sector.player).forward();
     world.resource_mut::<ControlInput>().throttle = 1.0;
 
     step(&mut world);
 
-    let expected_velocity = config.player_acceleration * config.fixed_delta_seconds;
-    assert!((velocity(&world, sector.player).y - expected_velocity).abs() < 1e-5);
-    assert!(position(&world, sector.player).y > initial_position.y);
+    let expected_speed = config.player_acceleration * config.fixed_delta_seconds;
+    let velocity = velocity(&world, sector.player);
+    assert!((velocity.length() - expected_speed).abs() < 1e-5);
+    assert!(velocity.dot(forward) > 0.0);
+    assert!((position(&world, sector.player) - initial_position).dot(forward) > 0.0);
+}
+
+#[test]
+fn player_brakes_to_stop_without_thrust() {
+    let (mut world, sector) = test_sector();
+    let config = *world.resource::<SimulationConfig>();
+    let forward = heading(&world, sector.player).forward();
+    world.get_mut::<Velocity>(sector.player).unwrap().0 = forward * 100.0;
+
+    step(&mut world);
+
+    let expected_speed = 100.0 - config.player_brake_deceleration * config.fixed_delta_seconds;
+    assert!((velocity(&world, sector.player).length() - expected_speed).abs() < 1e-4);
+
+    for _ in 0..180 {
+        step(&mut world);
+    }
+    assert_eq!(velocity(&world, sector.player), Vec3::ZERO);
+    let stopped_position = position(&world, sector.player);
+    step(&mut world);
+    assert_eq!(position(&world, sector.player), stopped_position);
+}
+
+#[test]
+fn negative_throttle_brakes_without_reversing() {
+    let (mut world, sector) = test_sector();
+    let config = *world.resource::<SimulationConfig>();
+    let initial_position = position(&world, sector.player);
+    let forward = heading(&world, sector.player).forward();
+    world.get_mut::<Velocity>(sector.player).unwrap().0 = forward * 20.0;
+    world.resource_mut::<ControlInput>().throttle = -1.0;
+
+    step(&mut world);
+
+    let expected_speed = 20.0 - config.player_brake_input_deceleration * config.fixed_delta_seconds;
+    assert!((velocity(&world, sector.player).length() - expected_speed).abs() < 1e-4);
+
+    for _ in 0..60 {
+        step(&mut world);
+    }
+    assert_eq!(velocity(&world, sector.player), Vec3::ZERO);
+    assert!((position(&world, sector.player) - initial_position).dot(forward) >= 0.0);
 }
 
 #[test]
@@ -47,9 +92,10 @@ fn player_is_clamped_at_sector_bounds() {
     let (mut world, sector) = test_sector();
     let bounds = world.resource::<SectorBounds>().half_extents;
     let config = *world.resource::<SimulationConfig>();
-    world.get_mut::<Position>(sector.player).unwrap().0 = Vec2::new(bounds.x - 0.5, 0.0);
-    world.get_mut::<Velocity>(sector.player).unwrap().0 = Vec2::new(config.player_max_speed, 0.0);
-    world.get_mut::<Heading>(sector.player).unwrap().0 = 0.0;
+    let forward = Vec3::X;
+    world.get_mut::<Position>(sector.player).unwrap().0 = Vec3::new(bounds.x - 0.5, 0.0, 0.0);
+    world.get_mut::<Velocity>(sector.player).unwrap().0 = forward * config.player_max_speed;
+    world.get_mut::<Heading>(sector.player).unwrap().yaw = -core::f32::consts::FRAC_PI_2;
     world.resource_mut::<ControlInput>().throttle = 1.0;
 
     step(&mut world);
@@ -59,21 +105,22 @@ fn player_is_clamped_at_sector_bounds() {
 }
 
 #[test]
-fn docking_requires_range_and_can_be_reversed() {
+fn docking_requires_range_and_can_be_undone() {
     let (mut world, sector) = test_sector();
-    let station_position = position(&world, sector.station);
+    let station_entity = sector.stations[0];
+    let station_position = position(&world, station_entity);
 
     request_dock(&mut world);
     step(&mut world);
     assert!(world.get::<DockedTo>(sector.player).is_none());
 
-    world.get_mut::<Position>(sector.player).unwrap().0 = station_position + Vec2::new(20.0, 0.0);
+    world.get_mut::<Position>(sector.player).unwrap().0 = station_position + Vec3::X * 20.0;
     request_dock(&mut world);
     step(&mut world);
 
     assert_eq!(
         world.get::<DockedTo>(sector.player).unwrap().station,
-        sector.station
+        station_entity
     );
     assert_eq!(position(&world, sector.player), station_position);
     assert!(
@@ -81,16 +128,20 @@ fn docking_requires_range_and_can_be_reversed() {
             .resource::<SimulationEvents>()
             .items
             .contains(&SimulationEvent::Docked {
-                station: sector.station,
+                station: station_entity,
             })
     );
 
+    let docked_heading = heading(&world, sector.player);
     world.resource_mut::<ControlInput>().throttle = 1.0;
+    world.resource_mut::<ControlInput>().turn = 1.0;
+    world.resource_mut::<ControlInput>().pitch = 1.0;
     step(&mut world);
     assert_eq!(position(&world, sector.player), station_position);
-    assert_eq!(velocity(&world, sector.player), Vec2::ZERO);
+    assert_eq!(velocity(&world, sector.player), Vec3::ZERO);
+    assert_eq!(heading(&world, sector.player), docked_heading);
 
-    world.resource_mut::<ControlInput>().throttle = 0.0;
+    *world.resource_mut::<ControlInput>() = ControlInput::default();
     request_dock(&mut world);
     step(&mut world);
 
@@ -98,65 +149,77 @@ fn docking_requires_range_and_can_be_reversed() {
     assert!(world.get::<DockedTo>(sector.player).is_none());
     assert_eq!(
         position(&world, sector.player),
-        station_position + Vec2::Y * config.undock_offset
+        station_position + Vec3::Y * config.undock_offset
     );
     assert!(
         world
             .resource::<SimulationEvents>()
             .items
             .contains(&SimulationEvent::Undocked {
-                station: sector.station,
+                station: station_entity,
             })
     );
 }
 
 #[test]
-fn player_rotates_without_needing_thrust() {
+fn docking_uses_full_3d_distance() {
     let (mut world, sector) = test_sector();
-    let config = *world.resource::<SimulationConfig>();
-    let initial_heading = heading(&world, sector.player);
-    world.resource_mut::<ControlInput>().turn = 1.0;
+    let station_entity = sector.stations[1];
+    let station_position = position(&world, station_entity);
+    let radius = world.get::<Station>(station_entity).unwrap().docking_radius;
 
+    world.get_mut::<Position>(sector.player).unwrap().0 =
+        station_position + Vec3::Y * (radius + 1.0);
+    request_dock(&mut world);
     step(&mut world);
+    assert!(world.get::<DockedTo>(sector.player).is_none());
 
-    let expected = (initial_heading + config.player_turn_speed * config.fixed_delta_seconds)
-        .rem_euclid(core::f32::consts::TAU);
-    assert!((heading(&world, sector.player) - expected).abs() < 1e-5);
-    assert_eq!(velocity(&world, sector.player), Vec2::ZERO);
+    world.get_mut::<Position>(sector.player).unwrap().0 =
+        station_position + Vec3::Y * (radius - 1.0);
+    request_dock(&mut world);
+    step(&mut world);
+    assert_eq!(
+        world.get::<DockedTo>(sector.player).unwrap().station,
+        station_entity
+    );
 }
 
 #[test]
-fn reverse_has_a_lower_speed_cap_than_forward() {
-    let (mut forward_world, forward_sector) = test_sector();
-    let (mut reverse_world, reverse_sector) = test_sector();
-    forward_world.resource_mut::<ControlInput>().throttle = 1.0;
-    reverse_world.resource_mut::<ControlInput>().throttle = -1.0;
+fn player_turns_and_pitches_with_aligned_velocity() {
+    let (mut world, sector) = test_sector();
+    let config = *world.resource::<SimulationConfig>();
+    let initial_heading = heading(&world, sector.player);
+    world.get_mut::<Velocity>(sector.player).unwrap().0 = initial_heading.forward() * 60.0;
+    world.resource_mut::<ControlInput>().turn = 1.0;
+    world.resource_mut::<ControlInput>().pitch = 1.0;
 
-    for _ in 0..60 {
-        step(&mut forward_world);
-        step(&mut reverse_world);
-    }
+    step(&mut world);
 
-    let config = *reverse_world.resource::<SimulationConfig>();
-    let forward_speed = velocity(&forward_world, forward_sector.player).length();
-    let reverse_velocity = velocity(&reverse_world, reverse_sector.player);
-    let reverse_forward = reverse_world
-        .get::<Heading>(reverse_sector.player)
-        .unwrap()
-        .forward();
-    assert!(forward_speed > reverse_velocity.length());
-    assert!(reverse_velocity.dot(reverse_forward) < 0.0);
+    let next_heading = heading(&world, sector.player);
     assert!(
-        reverse_velocity.length() <= config.player_max_speed * config.player_reverse_scale + 1e-4
+        (next_heading.yaw - config.player_turn_speed * config.fixed_delta_seconds).abs() < 1e-5
     );
+    assert!(
+        (next_heading.pitch - config.player_pitch_speed * config.fixed_delta_seconds).abs() < 1e-5
+    );
+    let velocity = velocity(&world, sector.player);
+    assert!(velocity.length() < 60.0);
+    assert!(velocity.normalize().dot(next_heading.forward()) > 0.999);
+}
+
+#[test]
+fn stations_have_distinct_heights() {
+    let (world, sector) = test_sector();
+    let heights = sector.stations.map(|station| position(&world, station).y);
+    assert_eq!(heights, [0.0, 120.0, -100.0]);
 }
 
 #[test]
 fn inactive_npc_drifts_without_changing_its_target() {
     let (mut world, sector) = test_sector();
     let npc = sector.npcs[1];
-    world.get_mut::<Position>(npc).unwrap().0 = Vec2::new(500.0, 300.0);
-    world.get_mut::<Velocity>(npc).unwrap().0 = Vec2::new(12.0, 0.0);
+    world.get_mut::<Position>(npc).unwrap().0 = Vec3::new(500.0, 100.0, 300.0);
+    world.get_mut::<Velocity>(npc).unwrap().0 = Vec3::new(12.0, 0.0, 0.0);
     *world.get_mut::<Activity>(npc).unwrap() = Activity::Inactive;
     let initial_target = world.get::<NpcShip>(npc).unwrap().target_index;
 
@@ -164,13 +227,14 @@ fn inactive_npc_drifts_without_changing_its_target() {
 
     assert_eq!(*world.get::<Activity>(npc).unwrap(), Activity::Inactive);
     assert!(position(&world, npc).x > 500.0);
+    assert_eq!(position(&world, npc).y, 100.0);
     assert_eq!(
         world.get::<NpcShip>(npc).unwrap().target_index,
         initial_target
     );
 
     let player_position = position(&world, sector.player);
-    world.get_mut::<Position>(npc).unwrap().0 = player_position + Vec2::new(20.0, 0.0);
+    world.get_mut::<Position>(npc).unwrap().0 = player_position + Vec3::X * 20.0;
     step(&mut world);
     assert_eq!(*world.get::<Activity>(npc).unwrap(), Activity::Active);
 }
@@ -181,8 +245,10 @@ fn identical_inputs_produce_identical_states() {
     let (mut second, second_sector) = test_sector();
     first.resource_mut::<ControlInput>().throttle = 0.5;
     first.resource_mut::<ControlInput>().turn = 0.25;
+    first.resource_mut::<ControlInput>().pitch = -0.2;
     second.resource_mut::<ControlInput>().throttle = 0.5;
     second.resource_mut::<ControlInput>().turn = 0.25;
+    second.resource_mut::<ControlInput>().pitch = -0.2;
 
     for _ in 0..180 {
         step(&mut first);

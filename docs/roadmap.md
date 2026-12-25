@@ -1,6 +1,6 @@
 # Roadmap
 
-Die Reihenfolge ist ein technischer Vorschlag auf Basis der vorhandenen statischen Analyse, keine Zusage zur Vollständigkeit des Originalwissens.
+Die produktnahe MVP-Reihenfolge steht in [mvp.MD](../mvp.MD). Diese Liste bleibt eine technische Vertiefungsroadmap auf Basis der vorhandenen statischen Analyse und keine Zusage zur Vollständigkeit des Originalwissens.
 
 ## 1. Datengetriebene Schiffe, Stationen, Module und Turrets
 

@@ -1,6 +1,6 @@
 # Navpoint
 
-Ein sektorbasierter Space-Sandbox-Prototyp in Rust mit Bevy. Der aktuelle Stand ist ein kleiner technischer Testsektor, noch keine vollständige Neuimplementierung von Interstellar Pilot.
+Ein sektorbasierter 3D-Space-Sandbox-Prototyp in Rust mit Bevy. Der aktuelle Stand ist **M1: ein spielbarer 3D-Sektor mit Drahtgitter-Dreiecken und Stationen auf verschiedenen Höhen**, noch keine vollständige Neuimplementierung von Interstellar Pilot.
 
 ## Schnellstart
 
@@ -12,23 +12,26 @@ cargo test --workspace --locked
 cargo run -p navpoint --locked
 ```
 
-Steuerung im Testsektor über Touch-UI oder Hardware-Tastatur:
+Steuerung über Touch-UI oder Hardware-Tastatur:
 
-- **Schieberegler links:** Vorwärts- und Rückwärtsschub; Rückwärts ist auf 35 % begrenzt
-- **LINKS / RECHTS:** Schiff drehen
-- **W/S oder Auf/Ab:** Schub, **A/D oder Links/Rechts:** Drehen
-- **DOCKEN / UNDOCKEN oder E:** in Reichweite der Station docken oder wieder ablegen
+- **Schieberegler oben / W oder Pfeil hoch:** Vorwärtsschub
+- **Schieberegler Mitte:** automatische Bremsung bis zum Stillstand
+- **Schieberegler unten / S oder Pfeil runter:** verstärkte Bremse, kein Rückwärtsgang
+- **LINKS / RECHTS oder A/D:** Gier und Kurskorrektur
+- **STEIGEN / SINKEN oder R/F:** Nick und Höhenkurs
+- **DOCKEN / UNDOCKEN oder E:** nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen
 - **Esc:** Fenster schließen
 
 Android verwendet `sensorLandscape`: Porträt ist gesperrt, die Drehung zwischen beiden Querformaten bleibt erlaubt.
 
 ## Dokumentation
 
+- [MVP-Zielbild, Meilensteine und M1-Umfang](mvp.MD)
 - [Architektur und Simulationsgrenze](docs/architecture.md)
-- [Testsektor, Mechaniken und Steuerung](docs/testsektor.md)
+- [3D-Testsektor, Mechaniken und Steuerung](docs/testsektor.md)
 - [Android-APK lokal bauen und installieren](docs/android-apk.md)
 - [CI und versionierte Prereleases](docs/ci-release.md)
-- [Roadmap](docs/roadmap.md)
+- [Analyse-Roadmap](docs/roadmap.md)
 - [Statische Interstellar-Pilot-Analyse als Wissensgrundlage](docs/analysis/README.md)
 - [Regeln für Agentinnen, Agenten und Contributor](AGENTS.md)
 
