@@ -2,7 +2,7 @@
 
 ## Ziel und Grenzen
 
-Das Skript erzeugt ein debug-signiertes APK für `arm64-v8a` mit Android 12/API 31 oder neuer. Es paketiert den aktuellen 3D-Testsektor mit `GameActivity`, Touch-Schieberegler, virtuellem Joystick, Docking-Taste und einem Einstellungsfenster mit dynamischer und persistent gespeicherter UI-Skalierung, optionaler FPS-Anzeige und Log-Export. Stationen liegen auf verschiedenen Höhen und werden über den vollen 3D-Abstand angedockt. `sensorLandscape` sperrt Porträt, erlaubt aber die Drehung zwischen beiden Querformaten. Docking ist zusätzlich über die Hardware-Taste `E` möglich. Ein Bau auf dem Entwicklungsrechner ist kein Ersatz für einen Test auf einem unterstützten Gerät.
+Das Skript erzeugt ein debug-signiertes APK für `arm64-v8a` mit Android 12/API 31 oder neuer. Es paketiert den aktuellen 3D-Sektor mit `GameActivity`, Touch-Schieberegler, virtuellem Joystick, Docking, M2-HUD/Aktionsbuttons, sichtbaren Hardpoints und Turrets, Energie-/Massen-/Frachtlogik sowie einem Einstellungsfenster mit dynamischer und persistent gespeicherter UI-Skalierung, optionaler FPS-Anzeige und Log-Export. Stationen liegen auf verschiedenen Höhen und werden über den vollen 3D-Abstand angedockt. `sensorLandscape` sperrt Porträt, erlaubt aber die Drehung zwischen beiden Querformaten. Docking ist zusätzlich über die Hardware-Taste `E` möglich. Ein Bau auf dem Entwicklungsrechner ist kein Ersatz für einen Test auf einem unterstützten Gerät.
 
 ## Voraussetzungen
 

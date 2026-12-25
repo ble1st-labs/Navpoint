@@ -26,7 +26,7 @@ Die Mechaniken aus Interstellar Pilot bilden die Grundlage: modulare Schiffe und
 | Meilenstein | Umfang | Status |
 | --- | --- | --- |
 | **M1 – Spielbarer 3D-Sektor** | `Vec3`-Simulation, Low-poly-Schiffe und Stationen, perspektivische Verfolgerkamera, Vorwärtsflug mit Bremsung, Gier und Nick, drei Stationen auf verschiedenen Höhen, 3D-Docking, Touch und Tastatur | **Implementiert; Geräte-Regressionstests von Version 6 und der Settings-Version 13 auf dem Galaxy A15 ohne Crash bestanden** |
-| **M2 – Modulare Schiffe und Stationen** | Schiffsklassen, Hardpoints, Turrets, Energie und Frachtraum; Stationsmodule für Handel, Reparatur, Produktion und Verteidigung | Geplant |
+| **M2 – Modulare Schiffe und Stationen** | Schiffsklassen, Hardpoints, Turrets, Energie und Frachtraum; Stationsmodule für Handel, Reparatur, Produktion und Verteidigung | **Implementiert:** 160 Workspace-Tests sowie Desktop- und APK-Build-Prüfungen bestanden; finale Galaxy-A15-Abnahme (M2.7) offen |
 | **M3 – Handel und Passagiere** | Stationsangebote, dynamische Preise, Frachtkauf und -verkauf, Passagieraufträge, Ruf und fraktionsabhängige Bedingungen | Geplant |
 | **M4 – Taktische Flottenführung** | Gruppenauswahl, Waypoints, Formationen, Fokusfeuer, Zielmodule, Verstärkungen und Wechsel zwischen Flotten- und Direktkontrolle | Geplant |
 | **M5 – Strategische Ebene** | Sektorkarte, Forschung, Diplomatie, Außenposten, Handelsrouten, Flottenkapazität und persistente Fraktionsfolgen | Geplant |
@@ -102,5 +102,11 @@ Android verwendet `sensorLandscape`: Porträt ist gesperrt, beide Querformate bl
 - `./scripts/build-apk.sh`: debug-signiertes `arm64-v8a`-APK erfolgreich gebaut; Signatur, Zipalign und SHA-256 geprüft.
 - Im APK-Manifest ist `screenOrientation=6` (`sensorLandscape`) enthalten. Die native Bibliothek benötigt nur Android-Systembibliotheken.
 - **Für M7 offen:** Touch-Layout auf weiteren Formaten, LOD, Unit-Caps und Akku-Messungen. Control-Skalierung, FPS-Logging/-Anzeige und deren Persistenz sind dagegen auf dem Galaxy A15 mit Version 13 laufzeit-verifiziert; die vollständigen M1-Regressionstests der Versionen 6 und 13 sind bestanden.
+
+### M2-Nachweise in diesem Branch
+
+- `cargo test --workspace --locked`: **160 Tests bestanden** (48 Game und 112 Simulation), einschließlich der unveränderten ursprünglichen M1-Tests. Formatierung, Workspace-Build, Clippy ohne Warnungen, Build-Skript-Syntax und der Android-`arm64-v8a`/API-31-Check sind ebenfalls erfolgreich.
+- Desktop-Laufzeittests haben die M2-Darstellung, optionale Arcs, Turret-Bewegung und das HUD bis 125 % geprüft. Der finale APK-Bau sowie Signatur-, Zipalign- und Manifestprüfungen sind erfolgreich; Artefakt und SHA-256 stehen in [docs/m2.md](docs/m2.md).
+- **Noch offen:** M2.7, der abschließende Funktionstest und Performance-Vergleich auf dem Galaxy A15 durch den Nutzer. Die M1-Geräte-Nachweise der Versionen 6 und 13 werden nicht als M2-Nachweis gewertet.
 
 Die aktuellen Kommando- und Testergebnisse werden nach jedem Build in den Commit- und Testnotizen festgehalten. Ein erfolgreicher APK-Bau allein ist kein Laufzeitnachweis.
