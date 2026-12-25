@@ -25,7 +25,7 @@ cargo run -p navpoint --locked
 
 Nach Änderungen an Abhängigkeiten oder Features `Cargo.lock` aktualisieren und mit committen. Build-Artefakte unter `target/`, `dist/` und `android/**/build/` sowie erzeugte `jniLibs`, `local.properties` und Keystores nicht committen.
 
-Für Android-Änderungen zusätzlich `bash -n scripts/build-apk.sh` ausführen und die Desktop-Tests bestehen lassen. Der APK-Bau erfolgt mit `./scripts/build-apk.sh` nach den Voraussetzungen in `docs/android-apk.md`. Nach Änderungen an Gradle-Abhängigkeiten `gradle -p android --no-daemon :app:dependencies --write-locks` ausführen und `android/app/gradle.lockfile` mit committen. Die erzeugte Debug-Signatur ist nur für Sideload-Prereleases gedacht und niemals als Produktions- oder Store-Signatur behandeln. Ein erfolgreicher Build ist kein Nachweis für das Laufzeitverhalten auf einem Android-Gerät.
+Für Android-Änderungen zusätzlich `bash -n scripts/build-apk.sh` ausführen und die Desktop-Tests bestehen lassen. Der APK-Bau erfolgt mit `./scripts/build-apk.sh` nach den Voraussetzungen in `docs/android-apk.md`. Nach Änderungen an Gradle-Abhängigkeiten `gradle -p android --no-daemon :app:dependencies --write-locks` und `gradle -p android --no-daemon --write-verification-metadata sha256 :app:assembleRelease` ausführen. `android/app/gradle.lockfile` und `android/gradle/verification-metadata.xml` mit committen; der APK-Bau verwendet `--dependency-verification strict`. Die erzeugte Debug-Signatur ist nur für Sideload-Prereleases gedacht und niemals als Produktions- oder Store-Signatur behandeln. Ein erfolgreicher Build ist kein Nachweis für das Laufzeitverhalten auf einem Android-Gerät.
 
 ## Stil und Scope
 

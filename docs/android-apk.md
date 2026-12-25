@@ -45,16 +45,18 @@ Gradle 8.10.2 muss ebenfalls auf `PATH` liegen. Der Prerelease-Workflow lädt di
 NAVPOINT_BUILD_VERSION=0.1.0-local ./scripts/build-apk.sh
 ```
 
-Nach Änderungen an Gradle-Abhängigkeiten die Lockdatei aktualisieren und mit committen:
+Nach Änderungen an Gradle-Abhängigkeiten die Lockdatei und die Verifikationsmetadaten aktualisieren und mit committen:
 
 ```bash
 gradle -p android --no-daemon :app:dependencies --write-locks
+gradle -p android --no-daemon --write-verification-metadata sha256 :app:assembleRelease
+gradle -p android --no-daemon --dependency-verification strict :app:assembleRelease
 ```
 
 Das Skript führt diese Schritte aus:
 
 1. `cargo ndk` baut `libnavpoint.so` für `arm64-v8a` und API 31.
-2. Gradle baut das unsignierte APK mit Application ID `dev.navpoint.prototype` und verwendet die durch `dependencyLocking` aktivierte `android/app/gradle.lockfile`.
+2. Gradle baut das unsignierte APK mit Application ID `dev.navpoint.prototype`. `dependencyLocking` verwendet `android/app/gradle.lockfile`; der strikte Dependency-Verification-Modus prüft alle Artefakte gegen die SHA-256-Werte in `android/gradle/verification-metadata.xml`.
 3. Ein neuer lokaler Debug-Keystore wird erzeugt.
 4. `zipalign` richtet das APK aus, `apksigner` signiert es.
 5. `apksigner verify` und `zipalign -c` prüfen das Ergebnis.
