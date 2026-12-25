@@ -14,7 +14,9 @@ Navpoint
     └── Gizmo-Darstellung ohne externe Assets
 ```
 
-Die Simulations-Crate hängt nur von `bevy_ecs` und `bevy_math` ab. Die Game-Crate aktiviert den benötigten Bevy-2D-Renderpfad mit X11. Audio, Wayland, Gamepad, UI und 3D sind in diesem Slice nicht aktiviert.
+Die Simulations-Crate hängt nur von `bevy_ecs` und `bevy_math` ab. Die Game-Crate aktiviert den benötigten Bevy-2D-Renderpfad mit X11 für den Desktop und `GameActivity` für Android. Audio, Wayland, Gamepad, Bevy UI und 3D sind in diesem Slice nicht aktiviert.
+
+`crates/game/src/lib.rs` enthält den gemeinsamen Entry Point mit `#[bevy_main]` und wird als `lib` sowie `cdylib` gebaut. `src/main.rs` nutzt denselben Entry Point für den Desktop. Das Android-Projekt unter `android/` paketiert die von `cargo-ndk` erzeugte `libnavpoint.so`; `scripts/build-apk.sh` verbindet Rust-, Gradle-, Alignment- und Signierschritte.
 
 ## Zustand
 

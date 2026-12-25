@@ -47,3 +47,7 @@ cargo test -p navpoint-simulation --locked
 ```
 
 Die fünf Integrationstests decken Beschleunigung, Sektorgrenzen, Docking/Undocking samt Reichweitenprüfung, inaktiven NPC-Drift mit Aktivitätswechsel und Reproduzierbarkeit bei identischen Eingaben ab.
+
+## Android-Hinweis
+
+Das APK paketiert denselben Spielstand für `arm64-v8a` ab Android 12/API 31. Die vorhandene Steuerung erwartet eine Hardware-Tastatur; Touch-Controls und ein Laufzeittest auf einem physischen Gerät oder Emulator sind noch nicht vorhanden. Bau und Installation sind unter [Android-APK](android-apk.md) beschrieben.

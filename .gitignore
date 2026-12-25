@@ -1,4 +1,13 @@
 /target/
 /dist/
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/app/src/main/jniLibs/
+/android/local.properties
 *.tar.gz
 *.tar.gz.sha256
+*.apk
+*.apk.sha256
+*.keystore
+*.jks

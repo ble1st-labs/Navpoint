@@ -10,6 +10,13 @@ concurrency:
   group: prerelease-${{ github.workflow }}
   cancel-in-progress: false
 
+env:
+  ANDROID_CLI_VERSION: "13114758"
+  ANDROID_CLI_SHA256: "7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee"
+  ANDROID_NDK_VERSION: "27.0.12077973"
+  GRADLE_VERSION: "8.10.2"
+  GRADLE_SHA256: "31c55713e40233a8303827ceb42ca48a47267a0ad4bab9177123121e71524c26"
+
 jobs:
   prerelease:
     runs-on: ubuntu-latest
@@ -19,8 +26,51 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Install Rust
-        run: rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
+          rustup target add --toolchain 1.100.1 aarch64-linux-android
+
+      - name: Install Android SDK and NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${ANDROID_HOME:?ANDROID_HOME fehlt}"
+          cli_archive="$RUNNER_TEMP/commandlinetools-linux-$ANDROID_CLI_VERSION-latest.zip"
+          curl --proto '=https' --proto-redir '=https' -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-$ANDROID_CLI_VERSION-latest.zip" -o "$cli_archive"
+          echo "$ANDROID_CLI_SHA256  $cli_archive" | sha256sum -c -
+          rm -rf "$RUNNER_TEMP/android-cli"
+          mkdir -p "$RUNNER_TEMP/android-cli"
+          unzip -q "$cli_archive" -d "$RUNNER_TEMP/android-cli"
+          sdkmanager="$RUNNER_TEMP/android-cli/cmdline-tools/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses >/dev/null || true
+          "$sdkmanager" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0" \
+            "ndk;$ANDROID_NDK_VERSION"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > android/local.properties
+
+      - name: Install cargo-ndk and Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo install cargo-ndk --version 4.1.2 --locked
+          archive="$RUNNER_TEMP/gradle-$GRADLE_VERSION-bin.zip"
+          curl --proto '=https' --proto-redir '=https' -fsSL "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip" -o "$archive"
+          echo "$GRADLE_SHA256  $archive" | sha256sum -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-$GRADLE_VERSION/bin" >> "$GITHUB_PATH"
 
       - name: Calculate prerelease version
         id: version
@@ -47,25 +97,10 @@ jobs:
       - name: Test workspace
         run: cargo test --workspace --locked
 
-      - name: Build release binary
+      - name: Build and verify APK
         env:
           NAVPOINT_BUILD_VERSION: ${{ steps.version.outputs.version }}
-        run: cargo build --release -p navpoint --locked
-
-      - name: Package binary
-        shell: bash
-        run: |
-          set -euo pipefail
-          version="${{ steps.version.outputs.version }}"
-          target="x86_64-unknown-linux-gnu"
-          archive="navpoint-${version}-${target}"
-          mkdir -p "dist/${archive}"
-          cp "target/release/navpoint" "dist/${archive}/navpoint"
-          cp README.md "dist/${archive}/README.md"
-          cp docs/testsektor.md "dist/${archive}/TESTSEKTOR.md"
-          tar -C dist -czf "dist/${archive}.tar.gz" "${archive}"
-          cd dist
-          sha256sum "${archive}.tar.gz" > "${archive}.tar.gz.sha256"
+        run: ./scripts/build-apk.sh
 
       - name: Publish prerelease
         env:
@@ -74,11 +109,12 @@ jobs:
         run: |
           set -euo pipefail
           version="${{ steps.version.outputs.version }}"
-          target="x86_64-unknown-linux-gnu"
-          archive="navpoint-${version}-${target}"
+          artifact="navpoint-${version}-arm64-v8a.apk"
+          test -f "dist/$artifact"
+          test -f "dist/$artifact.sha256"
           gh release create "v${version}" \
-            "dist/${archive}.tar.gz" \
-            "dist/${archive}.tar.gz.sha256" \
+            "dist/$artifact" \
+            "dist/$artifact.sha256" \
             --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
             --title "Navpoint ${version}" \
