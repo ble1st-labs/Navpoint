@@ -42,8 +42,8 @@ jobs:
         run: |
           set -euo pipefail
           : "${ANDROID_HOME:?ANDROID_HOME fehlt}"
-          cli_archive="$RUNNER_TEMP/commandlinetools-linux-$ANDROID_CLI_VERSION-latest.zip"
-          curl --proto '=https' --proto-redir '=https' -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-$ANDROID_CLI_VERSION-latest.zip" -o "$cli_archive"
+          cli_archive="$RUNNER_TEMP/commandlinetools-linux-$ANDROID_CLI_VERSION_latest.zip"
+          curl --proto '=https' --proto-redir '=https' -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-$ANDROID_CLI_VERSION_latest.zip" -o "$cli_archive"
           echo "$ANDROID_CLI_SHA256  $cli_archive" | sha256sum -c -
           rm -rf "$RUNNER_TEMP/android-cli"
           mkdir -p "$RUNNER_TEMP/android-cli"
