@@ -23,7 +23,7 @@ Bedienung:
 2. Den gewünschten Branch beziehungsweise Commit als Ref auswählen.
 3. Den Lauf starten und Version, Tests, Android-Build, Signaturprüfung und Release-Protokoll kontrollieren.
 
-Der Workflow installiert JDK 17, die gepinnten Commandline Tools 13114758, das Android SDK 35, Build Tools 35.0.0, NDK 27.0.12077973, das Rust-Ziel `aarch64-linux-android`, `cargo-ndk` 4.1.2 und Gradle 8.10.2. Die Commandline Tools und die Gradle-Distribution werden gegen hinterlegte SHA-256-Werte geprüft. Nach den Workspace-Tests ruft er `scripts/build-apk.sh` auf und veröffentlicht erst bei Erfolg. Die Berechtigung `contents: write` wird nur für diesen manuellen Workflow benötigt.
+Der Workflow installiert JDK 17, die gepinnten Commandline Tools 13114758, das Android SDK 35, Build Tools 35.0.0, NDK 27.0.12077973, das Rust-Ziel `aarch64-linux-android`, `cargo-ndk` 4.1.2 und Gradle 8.10.2. Die Commandline Tools und die Gradle-Distribution werden gegen hinterlegte SHA-256-Werte geprüft. Nach den Workspace-Tests ruft er `scripts/build-apk.sh` auf; der Gradle-Bau verwendet `dependencyLocking` und die committed `android/app/gradle.lockfile`. Veröffentlicht wird erst bei Erfolg. Die Berechtigung `contents: write` wird nur für diesen manuellen Workflow benötigt.
 
 ## Autoversionierung
 
