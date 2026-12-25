@@ -47,7 +47,7 @@ const CONTROLS_PADDING: f32 = 16.0;
 const PANEL_PADDING: f32 = 12.0;
 
 #[derive(Component)]
-struct ThrottleSlider;
+pub(crate) struct ThrottleSlider;
 
 #[derive(Component)]
 struct ThrottleThumb;
@@ -56,13 +56,13 @@ struct ThrottleThumb;
 struct ThrottleLabel;
 
 #[derive(Component)]
-struct FlightJoystick;
+pub(crate) struct FlightJoystick;
 
 #[derive(Component)]
 struct JoystickThumb;
 
 #[derive(Component, Default)]
-struct JoystickState {
+pub(crate) struct JoystickState {
     pointer: Option<PointerId>,
     value: Vec2,
 }
@@ -122,7 +122,6 @@ impl Plugin for ControlPlugin {
                 (
                     apply_control_scale,
                     update_joystick_label,
-                    read_input,
                     update_slider,
                     update_joystick,
                     update_buttons,
@@ -443,7 +442,12 @@ fn joystick_on_cancel(
     }
 }
 
-fn read_input(
+/// Capture flight/dock input once per frame.  This runs in the ordered
+/// PreUpdate input chain (see `InputPipelinePlugin`), after picking observers
+/// and before `RunFixedMainLoop`, so the modal neutralization below always
+/// reaches the fixed steps of the same frame.  It is never added to
+/// FixedUpdate: `just_pressed` readers belong to the variable-rate frame.
+pub(crate) fn read_input(
     keys: Res<ButtonInput<KeyCode>>,
     sliders: Query<&SliderValue, With<ThrottleSlider>>,
     joysticks: Query<&JoystickState, With<FlightJoystick>>,

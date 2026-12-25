@@ -1,3 +1,4 @@
+use crate::actions::CommandFeedback;
 use bevy::{
     diagnostic::{DiagnosticsStore, FrameTimeDiagnosticsPlugin},
     log::{
@@ -11,8 +12,10 @@ use bevy::{
     prelude::*,
 };
 use navpoint_simulation::{
-    Activity, ControlInput, DockedTo, Heading, NpcShip, PlayerShip, Position, SectorBounds,
-    SimulationConfig, Station, Velocity,
+    Activity, CargoHold, CombatEvent, CombatEvents, CommandResults, ControlInput, DockedTo,
+    EnergyState, Heading, ModuleInventory, NpcShip, PlayerShip, Position, SectorBounds, ShipState,
+    SimulationConfig, Station, StationDefense, StationHull, StationInventory,
+    StationModuleInventory, Velocity,
 };
 use std::{
     collections::VecDeque,
@@ -426,6 +429,10 @@ type PlayerLogData = (
     &'static Velocity,
     &'static Heading,
     Option<&'static DockedTo>,
+    &'static ShipState,
+    &'static EnergyState,
+    &'static CargoHold,
+    &'static ModuleInventory,
 );
 type NpcLogData = (
     Entity,
@@ -433,7 +440,50 @@ type NpcLogData = (
     &'static Velocity,
     &'static Activity,
     &'static NpcShip,
+    &'static ShipState,
+    &'static EnergyState,
+    &'static CargoHold,
+    &'static ModuleInventory,
 );
+type StationLogData = (
+    Entity,
+    &'static StationHull,
+    &'static EnergyState,
+    &'static StationInventory,
+    &'static StationModuleInventory,
+    &'static StationDefense,
+);
+
+fn log_m2_ship_state(
+    entity: Entity,
+    state: &ShipState,
+    energy: &EnergyState,
+    cargo: &CargoHold,
+    inventory: &ModuleInventory,
+) {
+    // This helper is called only after the 1 Hz gate above.  Hardpoint Vec
+    // order is retained in the Debug representation for deterministic logs.
+    bevy::log::trace!(
+        target: "navpoint::simulation",
+        entity = ?entity,
+        hull = state.hull,
+        hull_max = state.hull_max,
+        mass_total = state.total_mass,
+        mass_reference = state.reference_mass,
+        mass_module = state.module_mass,
+        mass_factor = state.mass_factor,
+        energy_stored = energy.stored,
+        energy_capacity = energy.capacity,
+        energy_generation = energy.generation_rate,
+        propulsion_ratio = state.propulsion_supply_ratio,
+        cargo_volume = cargo.used_volume(),
+        cargo_volume_capacity = cargo.volume_capacity,
+        cargo_mass = cargo.used_mass(),
+        cargo_mass_capacity = cargo.mass_capacity,
+        hardpoints = ?&inventory.hardpoints,
+        "M2 ship aggregate"
+    );
+}
 
 pub(crate) fn log_simulation_state(
     time: Res<Time>,
@@ -441,6 +491,7 @@ pub(crate) fn log_simulation_state(
     control: Res<ControlInput>,
     players: Query<PlayerLogData, With<PlayerShip>>,
     npcs: Query<NpcLogData>,
+    stations: Query<StationLogData>,
 ) {
     let now = time.elapsed_secs_f64();
     if last_snapshot.is_some_and(|last| now - last < 1.0) {
@@ -448,7 +499,7 @@ pub(crate) fn log_simulation_state(
     }
     *last_snapshot = Some(now);
 
-    for (entity, position, velocity, heading, docked) in &players {
+    for (entity, position, velocity, heading, docked, state, energy, cargo, inventory) in &players {
         bevy::log::trace!(
             target: "navpoint::simulation",
             entity = ?entity,
@@ -461,8 +512,9 @@ pub(crate) fn log_simulation_state(
             docked = docked.is_some(),
             "Player state"
         );
+        log_m2_ship_state(entity, state, energy, cargo, inventory);
     }
-    for (entity, position, velocity, activity, npc) in &npcs {
+    for (entity, position, velocity, activity, npc, state, energy, cargo, inventory) in &npcs {
         bevy::log::trace!(
             target: "navpoint::simulation",
             entity = ?entity,
@@ -473,6 +525,161 @@ pub(crate) fn log_simulation_state(
             waypoint = ?npc.waypoints[npc.target_index],
             "NPC state"
         );
+        log_m2_ship_state(entity, state, energy, cargo, inventory);
+    }
+    for (entity, hull, energy, inventory, modules, defense) in &stations {
+        bevy::log::trace!(
+            target: "navpoint::simulation",
+            entity = ?entity,
+            hull = hull.hull,
+            hull_max = hull.hull_max,
+            energy_stored = energy.stored,
+            energy_capacity = energy.capacity,
+            energy_generation = energy.generation_rate,
+            cargo_volume = inventory.cargo.used_volume(),
+            cargo_volume_capacity = inventory.cargo.volume_capacity,
+            cargo_mass = inventory.cargo.used_mass(),
+            cargo_mass_capacity = inventory.cargo.mass_capacity,
+            modules = ?&modules.modules,
+            defense = ?defense,
+            "M2 station aggregate"
+        );
+    }
+}
+
+/// Drain the append-only M2 streams every Update and retain only the latest
+/// compact feedback strings for the HUD.  No fixed-tick logger is involved.
+/// Successful results clear `last_error` so a recovered command removes the
+/// stale red ERR; results are drained in FIFO order, so an error from a later
+/// command in the same batch is preserved.
+pub(crate) fn drain_m2_events(
+    mut results: ResMut<CommandResults>,
+    mut events: ResMut<CombatEvents>,
+    mut feedback: ResMut<CommandFeedback>,
+) {
+    for result in results.items.drain(..) {
+        let command = result.command;
+        match result.result {
+            Ok(success) => {
+                feedback.last_error = None;
+                feedback.last_result = Some(format!("{command:?} => {success:?}"));
+                bevy::log::info!(
+                    target: "navpoint::commands",
+                    command = ?command,
+                    success = ?success,
+                    "Command succeeded"
+                );
+            }
+            Err(error) => {
+                let message = format!("{command:?} => {error:?}");
+                feedback.last_error = Some(message.clone());
+                feedback.last_result = Some(message);
+                bevy::log::error!(
+                    target: "navpoint::commands",
+                    command = ?command,
+                    error = ?error,
+                    "Command failed"
+                );
+            }
+        }
+    }
+
+    for event in events.items.drain(..) {
+        match event {
+            CombatEvent::WeaponFired { shot } => {
+                bevy::log::info!(
+                    target: "navpoint::combat",
+                    owner = ?shot.owner,
+                    target = ?shot.target,
+                    hardpoint_index = shot.hardpoint_index,
+                    weapon_id = shot.weapon_id,
+                    damage = shot.damage,
+                    "Weapon fired"
+                );
+            }
+            CombatEvent::HullDamaged {
+                target,
+                requested_damage,
+                applied_damage,
+                hull_remaining,
+            } => {
+                bevy::log::info!(
+                    target: "navpoint::combat",
+                    target = ?target,
+                    requested_damage,
+                    applied_damage,
+                    hull_remaining,
+                    "Hull damaged"
+                );
+            }
+            CombatEvent::RepairApplied {
+                station,
+                ship,
+                hull_repaired,
+                module_hull_repaired,
+            } => {
+                bevy::log::info!(
+                    target: "navpoint::station",
+                    station = ?station,
+                    ship = ?ship,
+                    hull_repaired,
+                    module_hull_repaired,
+                    "Repair applied"
+                );
+            }
+            CombatEvent::ProductionStarted {
+                station,
+                module_instance_id,
+                recipe,
+            } => {
+                bevy::log::info!(
+                    target: "navpoint::station",
+                    station = ?station,
+                    module_instance_id,
+                    recipe,
+                    "Production started"
+                );
+            }
+            CombatEvent::ProductionCompleted {
+                station,
+                module_instance_id,
+                recipe,
+            } => {
+                bevy::log::info!(
+                    target: "navpoint::station",
+                    station = ?station,
+                    module_instance_id,
+                    recipe,
+                    "Production completed"
+                );
+            }
+            CombatEvent::ProductionOutputPending {
+                station,
+                module_instance_id,
+                recipe,
+            } => {
+                bevy::log::warn!(
+                    target: "navpoint::station",
+                    station = ?station,
+                    module_instance_id,
+                    recipe,
+                    "Production output pending"
+                );
+            }
+            CombatEvent::ProductionOutputDelivered {
+                station,
+                module_instance_id,
+                recipe,
+            } => {
+                bevy::log::info!(
+                    target: "navpoint::station",
+                    station = ?station,
+                    module_instance_id,
+                    recipe,
+                    "Production output delivered"
+                );
+            }
+        }
     }
 }
 
@@ -513,9 +720,41 @@ pub(crate) fn log_fps(
     );
 }
 
+/// Installs a permissive no-op global default tracing subscriber once per
+/// test process.
+///
+/// tracing caches each callsite's `Interest` in a process-global atomic and
+/// recomputes it on every `Dispatch::new` from the set of *live registered*
+/// subscribers.  The cache entry becomes `Interest::never()` when a callsite
+/// is first registered (or rebuilt) while no permissive subscriber is live —
+/// for example when another parallel test emits the same product log callsite
+/// with no subscriber installed, or on a task-pool worker thread where a
+/// thread-local `with_default` subscriber does not apply.  A `never` entry
+/// skips the event before it reaches any subscriber, which made log-capture
+/// tests flaky under the parallel test harness.  Because `Interest::and`
+/// yields `sometimes` whenever opinions differ, a permanently live permissive
+/// global subscriber takes part in every rebuild and makes a `never` entry
+/// impossible; thread-local `with_default` subscribers still override it on
+/// their own thread, so capture behavior is unchanged.  Before the first
+/// subscriber exists the global max-level gate is OFF, so earlier emissions
+/// are skipped without registering callsites.
+#[cfg(test)]
+pub(crate) fn ensure_global_log_subscriber() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let _ = bevy::log::tracing::subscriber::set_global_default(
+            bevy::log::tracing_subscriber::Registry::default(),
+        );
+    });
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{CaptureLayer, LogBuffer, append_to_state, fps_smoothed, log_fps, log_plugin};
+    use super::{
+        CaptureLayer, LogBuffer, append_to_state, drain_m2_events, ensure_global_log_subscriber,
+        fps_smoothed, log_fps, log_plugin,
+    };
+    use crate::actions::CommandFeedback;
     use bevy::{
         diagnostic::{
             Diagnostic, DiagnosticMeasurement, DiagnosticsStore, FrameTimeDiagnosticsPlugin,
@@ -527,6 +766,10 @@ mod tests {
         },
         platform::time::Instant,
         prelude::*,
+    };
+    use navpoint_simulation::{
+        CombatEvent, CombatEvents, CommandError, CommandResult, CommandResults, CommandSuccess,
+        SimulationCommand, WeaponError,
     };
     use std::time::Duration;
 
@@ -548,6 +791,7 @@ mod tests {
     }
 
     fn update_with_capture(app: &mut App, buffer: &LogBuffer) {
+        ensure_global_log_subscriber();
         let filter = EnvFilter::builder().parse_lossy("navpoint=trace");
         let subscriber = Registry::default()
             .with(CaptureLayer {
@@ -559,6 +803,7 @@ mod tests {
 
     #[test]
     fn capture_layer_records_structured_events() {
+        ensure_global_log_subscriber();
         let buffer = LogBuffer::default();
         let subscriber = Registry::default().with(CaptureLayer {
             buffer: buffer.clone(),
@@ -575,6 +820,7 @@ mod tests {
 
     #[test]
     fn log_filter_keeps_navpoint_trace_without_external_trace() {
+        ensure_global_log_subscriber();
         let plugin = log_plugin();
         let filter =
             EnvFilter::builder().parse_lossy(format!("{},{}", plugin.level, plugin.filter));
@@ -645,6 +891,152 @@ mod tests {
             .advance_by(Duration::from_millis(500));
         update_with_capture(&mut app, &buffer);
         assert_eq!(buffer.len(), 2);
+    }
+
+    #[test]
+    fn m2_command_and_combat_streams_are_drained_and_logged() {
+        let mut app = App::new();
+        app.init_resource::<CommandResults>()
+            .init_resource::<CombatEvents>()
+            .init_resource::<CommandFeedback>()
+            .add_systems(Update, drain_m2_events);
+        app.get_schedule_mut(Update)
+            .expect("update schedule should exist")
+            .set_executor(SingleThreadedExecutor::new());
+        let entity = app.world_mut().spawn_empty().id();
+        app.world_mut()
+            .resource_mut::<CommandResults>()
+            .items
+            .extend([
+                CommandResult {
+                    command: SimulationCommand::AssignTarget {
+                        owner: entity,
+                        hardpoint_index: 0,
+                        target: None,
+                    },
+                    result: Ok(CommandSuccess::TargetAssigned),
+                },
+                CommandResult {
+                    command: SimulationCommand::SetWeaponTrigger {
+                        ship: entity,
+                        hardpoint_index: 99,
+                        triggered: true,
+                    },
+                    result: Err(CommandError::Weapon(WeaponError::UnknownHardpoint)),
+                },
+            ]);
+        app.world_mut()
+            .resource_mut::<CombatEvents>()
+            .items
+            .extend([
+                CombatEvent::HullDamaged {
+                    target: entity,
+                    requested_damage: 12.0,
+                    applied_damage: 12.0,
+                    hull_remaining: 88.0,
+                },
+                CombatEvent::ProductionStarted {
+                    station: entity,
+                    module_instance_id: 7,
+                    recipe: "test_recipe",
+                },
+            ]);
+        let buffer = LogBuffer::default();
+        update_with_capture(&mut app, &buffer);
+
+        assert!(app.world().resource::<CommandResults>().items.is_empty());
+        assert!(app.world().resource::<CombatEvents>().items.is_empty());
+        assert!(
+            app.world()
+                .resource::<CommandFeedback>()
+                .last_error
+                .as_deref()
+                .is_some_and(|error| error.contains("UnknownHardpoint"))
+        );
+        let snapshot = buffer.snapshot();
+        assert!(
+            snapshot.entries.iter().any(|entry| {
+                entry.contains("navpoint::commands") && entry.contains("Command succeeded")
+            }),
+            "{:?}",
+            snapshot.entries
+        );
+        assert!(snapshot.entries.iter().any(|entry| {
+            entry.contains("navpoint::commands") && entry.contains("Command failed")
+        }));
+        assert!(
+            snapshot.entries.iter().any(|entry| {
+                entry.contains("navpoint::combat") && entry.contains("Hull damaged")
+            })
+        );
+        assert!(snapshot.entries.iter().any(|entry| {
+            entry.contains("navpoint::station") && entry.contains("Production started")
+        }));
+    }
+
+    #[test]
+    fn successful_results_clear_last_error_and_later_failures_are_preserved() {
+        ensure_global_log_subscriber();
+        let mut app = App::new();
+        app.init_resource::<CommandResults>()
+            .init_resource::<CombatEvents>()
+            .init_resource::<CommandFeedback>()
+            .add_systems(Update, drain_m2_events);
+        let entity = app.world_mut().spawn_empty().id();
+        let ok_result = |hardpoint_index| CommandResult {
+            command: SimulationCommand::AssignTarget {
+                owner: entity,
+                hardpoint_index,
+                target: None,
+            },
+            result: Ok(CommandSuccess::TargetAssigned),
+        };
+        let err_result = || CommandResult {
+            command: SimulationCommand::SetWeaponTrigger {
+                ship: entity,
+                hardpoint_index: 99,
+                triggered: true,
+            },
+            result: Err(CommandError::Weapon(WeaponError::UnknownHardpoint)),
+        };
+
+        // A successful result clears a stale error.
+        app.world_mut().resource_mut::<CommandFeedback>().last_error =
+            Some("stale error".to_string());
+        app.world_mut()
+            .resource_mut::<CommandResults>()
+            .items
+            .push(ok_result(0));
+        app.update();
+        assert_eq!(app.world().resource::<CommandFeedback>().last_error, None);
+        assert!(
+            app.world()
+                .resource::<CommandFeedback>()
+                .last_result
+                .is_some()
+        );
+
+        // FIFO order: a failure after a success in the same batch is preserved.
+        app.world_mut()
+            .resource_mut::<CommandResults>()
+            .items
+            .extend([ok_result(1), err_result()]);
+        app.update();
+        assert!(
+            app.world()
+                .resource::<CommandFeedback>()
+                .last_error
+                .as_deref()
+                .is_some_and(|error| error.contains("UnknownHardpoint"))
+        );
+
+        // A later success clears the error again.
+        app.world_mut()
+            .resource_mut::<CommandResults>()
+            .items
+            .extend([err_result(), ok_result(2)]);
+        app.update();
+        assert_eq!(app.world().resource::<CommandFeedback>().last_error, None);
     }
 
     #[test]

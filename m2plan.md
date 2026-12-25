@@ -1,6 +1,6 @@
 # M2-Plan – Modulare Schiffe und Stationen
 
-**Status:** Verbindlicher Umsetzungsplan, noch nicht implementiert.
+**Status:** M2.1–M2.6 sind implementiert. Der gemeinsame Stand ist mit 160 Workspace-Tests, Desktop-Laufzeittests und einem geprüften APK-Build verifiziert; M2.7 (finaler Galaxy-A15-Lauf und Performance-Vergleich) bleibt für die Nutzerabnahme offen. Die tatsächlichen Werte und Grenzen stehen in [docs/m2.md](docs/m2.md).
 
 **Grundlage:** `mvp.MD`, `docs/roadmap.md`, die Komponentenantalyse und die aktuellen Simulations- und Rendering-Grenzen.
 
@@ -289,7 +289,7 @@ Alle Systeme laufen mit festem `fixed_delta_seconds=1/60`. Gleicher Anfangszusta
 | **M2.6** | Vollständige Modell- und HUD-Synchronisation | Sichtbare Hardpoints, Arcs und Turret-Bewegung gegen Simulationszustand |
 | **M2.7** | A15-Regression und Performance-Vergleich | Gleiches Kursprotokoll wie in `docs/performance.md` |
 
-Jeder Slice erhält einen eigenen fokussierten Branch und Pull Request. M2 wird neu von `main` abgezweigt und nicht mit dem Baseline-Dokumentationsbranch vermischt.
+M2.1–M2.6 wurden für die gemeinsame Abnahme auf einem fokussierten Branch gebündelt und werden gemeinsam über einen Pull Request geliefert. M2.7 bleibt ein separater Geräte-Nachweis; die historische M1-Baseline wird nicht als M2-Laufzeitnachweis umgedeutet.
 
 ## 10. Abnahmekriterien
 

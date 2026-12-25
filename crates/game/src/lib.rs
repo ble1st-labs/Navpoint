@@ -1,4 +1,7 @@
+mod actions;
 mod controls;
+mod hardpoint_view;
+mod hud;
 mod logging;
 mod models;
 mod settings;
@@ -11,8 +14,48 @@ use bevy::window::WindowResolution;
 use models::{npc_color, station_color};
 use navpoint_simulation::{
     Activity, FIXED_DELTA_SECONDS, Heading, NpcShip, PlayerShip, Position, SectorBounds,
-    SimulationEvents, Station, TestSector, spawn_test_sector, step,
+    SimulationEvents, Station, TestSector, spawn_game_sector, step,
 };
+
+/// Input capture and action processing run in one explicitly ordered PreUpdate
+/// chain: after picking has dispatched its deferred pointer/Activate observers
+/// (the MENU button opens the modal and queues Disarm there) and after the
+/// keyboard input systems, and before `RunFixedMainLoop`.  PreUpdate always
+/// runs before `RunFixedMainLoop` in `MainScheduleOrder`, so an armed charged
+/// weapon or stale flight/dock input can never act on the MENU-opening frame
+/// or on its accumulated catch-up steps.  `step_simulation` stays solely in
+/// FixedUpdate and the result/event drains stay in Update.
+pub(crate) struct InputPipelinePlugin;
+
+impl Plugin for InputPipelinePlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(
+            PreUpdate,
+            (
+                // Apply the picking systems' command buffers so their
+                // Pointer* observers run before any input reader.
+                ApplyDeferred,
+                // Apply the triggers those observers queued through the world
+                // command queue (for example Activate -> open_settings) so the
+                // modal state and Disarm request are visible below.
+                flush_picking_observers,
+                actions::read_action_keyboard,
+                actions::process_action_requests,
+                controls::read_input,
+            )
+                .chain()
+                .after(bevy::picking::PickingSystems::Last)
+                .after(bevy::input::InputSystems),
+        );
+    }
+}
+
+/// Flush the world command queue so deferred observer triggers queued during
+/// picking (Activate on the MENU/action buttons, dock button, sliders) take
+/// effect before the input chain reads modal state and control input.
+fn flush_picking_observers(world: &mut World) {
+    world.flush();
+}
 
 #[bevy_main]
 pub fn main() {
@@ -36,6 +79,10 @@ pub fn main() {
         .add_plugins(FrameTimeDiagnosticsPlugin::default())
         .add_plugins(controls::ControlPlugin)
         .add_plugins(settings::SettingsPlugin)
+        .add_plugins(actions::ActionPlugin)
+        .add_plugins(InputPipelinePlugin)
+        .add_plugins(hud::HudPlugin)
+        .add_plugins(hardpoint_view::HardpointViewPlugin)
         .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
         .add_systems(Startup, (setup, logging::log_startup).chain())
         .add_systems(FixedUpdate, step_simulation)
@@ -44,10 +91,19 @@ pub fn main() {
             (
                 follow_player,
                 models::sync_models,
+                hardpoint_view::reconcile_hardpoint_views,
+                hardpoint_view::sync_aim_pivots,
                 logging::log_fps,
                 logging::log_simulation_state,
                 draw_sector,
+                hardpoint_view::draw_hardpoint_arcs,
                 log_events,
+                actions::reapply_target_after_mount,
+                logging::drain_m2_events,
+                hud::apply_m2_ui_scale,
+                hud::update_hud,
+                hud::update_action_labels,
+                hud::update_action_button_colors,
             )
                 .chain(),
         )
@@ -55,8 +111,9 @@ pub fn main() {
 }
 
 fn setup(world: &mut World) {
-    spawn_test_sector(world);
+    spawn_game_sector(world);
     models::spawn_models(world);
+    hardpoint_view::spawn_hardpoint_views(world);
     let sector = *world.resource::<TestSector>();
     let player_position = world
         .get::<Position>(sector.player)
@@ -164,6 +221,339 @@ fn log_events(mut events: ResMut<SimulationEvents>) {
             navpoint_simulation::SimulationEvent::Undocked { station } => {
                 info!("Undocked from {station:?}");
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{
+        actions::{ActionPlugin, M2Action, TargetControlState, WeaponControlState},
+        logging::LogBuffer,
+        settings::{SettingsState, open_settings},
+    };
+    use bevy::{
+        camera::NormalizedRenderTarget,
+        picking::{
+            backend::HitData,
+            pointer::{Location, PointerId},
+        },
+        time::{TimePlugin, TimeUpdateStrategy},
+        ui::Pressed,
+        ui_widgets::{Button, ButtonPlugin, observe},
+    };
+    use navpoint_simulation::{
+        ControlInput, DockedTo, FIXED_PULSE_WEAPON, ModuleInventory, ShipState, Velocity,
+        muzzle_world_position, position,
+    };
+
+    #[derive(Resource, Default)]
+    struct FixedStepCount(usize);
+
+    fn count_fixed_steps(mut count: ResMut<FixedStepCount>) {
+        count.0 += 1;
+    }
+
+    /// Headless app with the same schedule wiring as `main()`: the ordered
+    /// PreUpdate input chain, `step_simulation` solely in FixedUpdate and the
+    /// result drains in Update.  `FixedTimesteps(2)` accumulates exactly two
+    /// fixed steps per frame so catch-up behavior is exercised every update.
+    /// The very first update only establishes the time baseline and runs zero
+    /// fixed steps; every later update runs exactly two.
+    fn schedule_test_app() -> App {
+        // These tests run the real log-emitting systems without a capturing
+        // subscriber; install the permissive process-global subscriber first
+        // so their emissions cannot poison tracing's global callsite interest
+        // cache for the log-capture tests running in parallel.
+        logging::ensure_global_log_subscriber();
+        let mut app = App::new();
+        app.add_plugins(TimePlugin)
+            // Real input/picking plugins so the PreUpdate set configurations
+            // (InputSystems, PickingSystems::*) match the game app.
+            .add_plugins(bevy::input::InputPlugin)
+            .add_plugins(bevy::picking::PickingPlugin)
+            .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
+            .insert_resource(TimeUpdateStrategy::FixedTimesteps(2))
+            .init_resource::<LogBuffer>()
+            .init_resource::<SettingsState>()
+            .init_resource::<FixedStepCount>()
+            .add_plugins(ButtonPlugin)
+            .add_plugins(ActionPlugin)
+            .add_plugins(InputPipelinePlugin)
+            .add_systems(FixedUpdate, (step_simulation, count_fixed_steps).chain())
+            .add_systems(
+                Update,
+                (
+                    actions::reapply_target_after_mount,
+                    logging::drain_m2_events,
+                )
+                    .chain(),
+            );
+        spawn_game_sector(app.world_mut());
+        app
+    }
+
+    fn pointer(position: Vec2) -> Pointer {
+        Pointer::new(
+            PointerId::Mouse,
+            Location {
+                target: NormalizedRenderTarget::None {
+                    width: 1100,
+                    height: 700,
+                },
+                position,
+            },
+        )
+    }
+
+    fn hit(camera: Entity) -> HitData {
+        HitData {
+            camera,
+            depth: 0.0,
+            position: None,
+            normal: None,
+            extra: None,
+        }
+    }
+
+    fn press_pointer(app: &mut App, entity: Entity, camera: Entity) {
+        app.world_mut().trigger(PointerPress {
+            entity,
+            pointer: pointer(Vec2::ZERO),
+            button: PointerButton::Primary,
+            hit: hit(camera),
+            count: 1,
+        });
+    }
+
+    fn click_pointer(app: &mut App, entity: Entity, camera: Entity) {
+        app.world_mut().trigger(PointerClick {
+            entity,
+            pointer: pointer(Vec2::ZERO),
+            button: PointerButton::Primary,
+            hit: hit(camera),
+            duration: std::time::Duration::from_millis(10),
+            count: 1,
+        });
+        app.world_mut().trigger(PointerRelease {
+            entity,
+            pointer: pointer(Vec2::ZERO),
+            button: PointerButton::Primary,
+            hit: hit(camera),
+        });
+    }
+
+    fn stationary_target(world: &mut World, target: Entity, position: Vec3) {
+        world.get_mut::<Position>(target).unwrap().0 = position;
+        world.get_mut::<Velocity>(target).unwrap().0 = Vec3::ZERO;
+        let mut npc = *world.get::<NpcShip>(target).unwrap();
+        npc.waypoints = [position, position];
+        npc.target_index = 0;
+        *world.get_mut::<NpcShip>(target).unwrap() = npc;
+    }
+
+    /// Arm the fixed-forward hardpoint 0 with a full charge and a valid,
+    /// stationary target dead ahead, mirroring the simulation turret fixture.
+    fn arm_charged_weapon_with_target(app: &mut App) -> (Entity, Entity) {
+        let sector = *app.world().resource::<TestSector>();
+        let player = sector.player;
+        let target = sector.npcs[0];
+        let world = app.world_mut();
+        let muzzle = muzzle_world_position(
+            position(world, player),
+            *world.get::<Heading>(player).unwrap(),
+            &world
+                .get::<ShipState>(player)
+                .unwrap()
+                .class
+                .hardpoint_definitions[0],
+        );
+        stationary_target(world, target, muzzle + Vec3::NEG_Z * 100.0);
+        world.get_mut::<ShipState>(target).unwrap().hull = 100.0;
+        let mut inventory = world.get::<ModuleInventory>(player).unwrap().clone();
+        let module_id = inventory.hardpoints[0].module_instance_id.unwrap();
+        inventory.module_mut(module_id).unwrap().active = true;
+        let hardpoint = &mut inventory.hardpoints[0];
+        hardpoint.target = Some(target);
+        hardpoint.enabled = true;
+        hardpoint.triggered = true;
+        hardpoint.charge = FIXED_PULSE_WEAPON.required_charge_energy();
+        hardpoint.cooldown_remaining = 0.0;
+        world.entity_mut(player).insert(inventory);
+        (player, target)
+    }
+
+    /// Control case: the armed, charged fixture genuinely fires during the two
+    /// accumulated fixed steps when no MENU activation interferes.
+    #[test]
+    fn armed_charged_weapon_fires_during_accumulated_fixed_steps() {
+        let mut app = schedule_test_app();
+        let (_player, target) = arm_charged_weapon_with_target(&mut app);
+
+        app.update(); // time baseline frame: zero fixed steps
+        assert_eq!(app.world().resource::<FixedStepCount>().0, 0);
+        app.update(); // two accumulated fixed steps
+
+        assert_eq!(app.world().resource::<FixedStepCount>().0, 2);
+        // CombatEvents are drained every Update, so the persistent ammo/hull
+        // state is the proof that exactly one shot fired.
+        let sector = *app.world().resource::<TestSector>();
+        let inventory = app.world().get::<ModuleInventory>(sector.player).unwrap();
+        assert_eq!(inventory.hardpoints[0].ammo, 119);
+        assert_eq!(app.world().get::<ShipState>(target).unwrap().hull, 88.0);
+    }
+
+    /// Regression: on the MENU-opening frame the Disarm request and the modal
+    /// input neutralization must reach the fixed steps of the SAME frame, even
+    /// with two accumulated catch-up steps, a charged weapon on a valid target
+    /// and held flight keys.
+    #[test]
+    fn menu_activation_disarms_and_neutralizes_before_accumulated_fixed_steps() {
+        let mut app = schedule_test_app();
+        let camera = app.world_mut().spawn_empty().id();
+        let menu_button = app.world_mut().spawn((Button, observe(open_settings))).id();
+
+        // Frame 1 (time baseline, zero fixed steps): press and hold the MENU
+        // button.  Nothing is armed yet; the press is dispatched through the
+        // world command queue like picking's deferred observers.
+        press_pointer(&mut app, menu_button, camera);
+        app.update();
+        assert!(app.world().entity(menu_button).contains::<Pressed>());
+        assert_eq!(app.world().resource::<FixedStepCount>().0, 0);
+
+        // Arm a charged weapon with a valid target and hold flight keys, so
+        // without the PreUpdate ordering the catch-up steps would fire and
+        // move the ship on the MENU-opening frame.
+        let (player, target) = arm_charged_weapon_with_target(&mut app);
+        {
+            let mut keys = app.world_mut().resource_mut::<ButtonInput<KeyCode>>();
+            keys.press(KeyCode::KeyW);
+            keys.press(KeyCode::KeyA);
+            keys.press(KeyCode::KeyR);
+        }
+        let position_before = position(app.world(), player);
+        let heading_before = *app.world().get::<Heading>(player).unwrap();
+        let ammo_before = app
+            .world()
+            .get::<ModuleInventory>(player)
+            .unwrap()
+            .hardpoints[0]
+            .ammo;
+        let hull_before = app.world().get::<ShipState>(target).unwrap().hull;
+
+        // Frame 2: release clicks the MENU button open; two fixed steps
+        // accumulate on exactly this frame.
+        click_pointer(&mut app, menu_button, camera);
+        app.update();
+
+        assert!(app.world().resource::<SettingsState>().open);
+        assert_eq!(app.world().resource::<FixedStepCount>().0, 2);
+        // The disarm commands executed before the weapons solved: no shot, no
+        // damage, ammunition untouched (CombatEvents are drained every
+        // Update, so ammo/hull are the persistent proof).
+        let inventory = app.world().get::<ModuleInventory>(player).unwrap();
+        assert_eq!(inventory.hardpoints[0].ammo, ammo_before);
+        assert_eq!(
+            app.world().get::<ShipState>(target).unwrap().hull,
+            hull_before
+        );
+        assert!(!inventory.hardpoints[0].triggered);
+        assert!(!inventory.hardpoints[0].enabled);
+        assert!(!app.world().resource::<WeaponControlState>().armed);
+        // The modal neutralized the held flight keys before the fixed steps.
+        let control = *app.world().resource::<ControlInput>();
+        assert_eq!(control.throttle, 0.0);
+        assert_eq!(control.turn, 0.0);
+        assert_eq!(control.pitch, 0.0);
+        assert!(!control.dock_requested);
+        assert_eq!(position(app.world(), player), position_before);
+        assert_eq!(*app.world().get::<Heading>(player).unwrap(), heading_before);
+    }
+
+    /// Regression: a dock request latched before the MENU-opening frame must
+    /// be neutralized before the fixed steps, so a station in range does not
+    /// catch the ship on that frame.
+    #[test]
+    fn menu_activation_neutralizes_latched_dock_request_before_fixed_steps() {
+        let mut app = schedule_test_app();
+        let sector = *app.world().resource::<TestSector>();
+        let player = sector.player;
+        let station = sector.stations[0];
+        let camera = app.world_mut().spawn_empty().id();
+        let menu_button = app.world_mut().spawn((Button, observe(open_settings))).id();
+
+        press_pointer(&mut app, menu_button, camera);
+        app.update(); // time baseline frame: zero fixed steps
+
+        // Move the player into docking range and latch a dock request plus
+        // held flight keys, as a previous frame's input would have left them.
+        {
+            let world = app.world_mut();
+            let station_position = position(world, station);
+            world.get_mut::<Position>(player).unwrap().0 =
+                station_position + Vec3::new(0.0, 0.0, 40.0);
+            world.get_mut::<Velocity>(player).unwrap().0 = Vec3::ZERO;
+            let mut control = world.resource_mut::<ControlInput>();
+            control.throttle = 1.0;
+            control.dock_requested = true;
+        }
+
+        click_pointer(&mut app, menu_button, camera);
+        app.update(); // MENU-opening frame with two accumulated fixed steps
+
+        assert!(app.world().resource::<SettingsState>().open);
+        assert_eq!(app.world().resource::<FixedStepCount>().0, 2);
+        assert!(app.world().get::<DockedTo>(player).is_none());
+        assert!(app.world().resource::<SimulationEvents>().items.is_empty());
+        let control = *app.world().resource::<ControlInput>();
+        assert_eq!(control.throttle, 0.0);
+        assert!(!control.dock_requested);
+    }
+
+    /// Ordinary release-activated FIRE/TARGET buttons must still queue and
+    /// execute their commands through the PreUpdate chain.
+    #[test]
+    fn fire_and_target_buttons_still_activate_through_the_input_chain() {
+        let mut app = schedule_test_app();
+        let sector = *app.world().resource::<TestSector>();
+        let player = sector.player;
+        let camera = app.world_mut().spawn_empty().id();
+        let fire_button = app.world_mut().spawn((Button, M2Action::Fire)).id();
+        let target_button = app.world_mut().spawn((Button, M2Action::Target)).id();
+
+        press_pointer(&mut app, fire_button, camera);
+        app.update();
+        click_pointer(&mut app, fire_button, camera);
+        app.update();
+
+        assert!(app.world().resource::<WeaponControlState>().armed);
+        {
+            let inventory = app.world().get::<ModuleInventory>(player).unwrap();
+            for index in [0, 2] {
+                let hardpoint = &inventory.hardpoints[index];
+                let module = inventory
+                    .module(hardpoint.module_instance_id.unwrap())
+                    .unwrap();
+                assert!(module.active);
+                assert!(hardpoint.enabled);
+                assert!(hardpoint.triggered);
+            }
+        }
+
+        press_pointer(&mut app, target_button, camera);
+        app.update();
+        click_pointer(&mut app, target_button, camera);
+        app.update();
+
+        let expected = sector.npcs[0];
+        assert_eq!(
+            app.world().resource::<TargetControlState>().selected,
+            Some(expected)
+        );
+        let inventory = app.world().get::<ModuleInventory>(player).unwrap();
+        for hardpoint in &inventory.hardpoints {
+            assert_eq!(hardpoint.target, Some(expected));
         }
     }
 }

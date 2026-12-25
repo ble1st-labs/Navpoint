@@ -1,6 +1,6 @@
 use bevy::prelude::*;
 use navpoint_simulation::{
-    Activity, DockedTo, Heading, NpcShip, PlayerShip, Position, Station, TestSector, Velocity,
+    Activity, DockedTo, Heading, NpcShip, PlayerShip, Position, Station, TestSector,
 };
 
 #[derive(Component)]
@@ -133,16 +133,13 @@ pub(crate) fn spawn_models(world: &mut World) {
             .get::<Position>(entity)
             .expect("NPC position missing")
             .0;
-        let velocity = world
-            .get::<Velocity>(entity)
-            .expect("NPC velocity missing")
-            .0;
+        let heading = *world.get::<Heading>(entity).expect("NPC heading missing");
         let activity = *world.get::<Activity>(entity).expect("NPC activity missing");
         spawn_ship(
             world,
             entity,
             position,
-            velocity,
+            heading.forward(),
             npc_color(activity),
             &shared,
         );
@@ -318,7 +315,7 @@ type PlayerModelData = (
 );
 type NpcModelData = (
     &'static Position,
-    &'static Velocity,
+    &'static Heading,
     &'static Activity,
     &'static mut Transform,
     &'static PrimaryMaterial,
@@ -337,8 +334,10 @@ pub(crate) fn sync_models(
             material.base_color = player_color(docked.is_some());
         }
     }
-    for (position, velocity, activity, mut transform, primary) in &mut npcs {
-        *transform = model_transform(position.0, velocity.0);
+    for (position, heading, activity, mut transform, primary) in &mut npcs {
+        // Heading is the simulation-owned render frame for owner-local M2
+        // hardpoints; legacy NPC velocity integration is unchanged.
+        *transform = model_transform(position.0, heading.forward());
         if let Some(mut material) = materials.get_mut(&primary.0) {
             material.base_color = npc_color(*activity);
         }

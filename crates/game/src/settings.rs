@@ -1,4 +1,5 @@
 use crate::{
+    actions::{ActionRequests, M2Action},
     logging::{LogBuffer, fps_smoothed},
     settings_store::{self, MAX_UI_SCALE, MIN_UI_SCALE, UserSettings},
 };
@@ -380,12 +381,16 @@ fn ui_scale_slider(initial_scale: f32) -> impl Bundle {
     )
 }
 
-fn open_settings(
+pub(crate) fn open_settings(
     _activate: On<Activate>,
     mut state: ResMut<SettingsState>,
     buffer: Res<LogBuffer>,
+    mut requests: Option<ResMut<ActionRequests>>,
 ) {
     state.open = true;
+    if let Some(requests) = requests.as_deref_mut() {
+        requests.push(M2Action::Disarm);
+    }
     state.status = format!(
         "{} Eintraege im Puffer | {} verworfen\nExport als .log-Datei im App-Datenverzeichnis.",
         buffer.len(),
