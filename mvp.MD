@@ -25,7 +25,7 @@ Die Mechaniken aus Interstellar Pilot bilden die Grundlage: modulare Schiffe und
 
 | Meilenstein | Umfang | Status |
 | --- | --- | --- |
-| **M1 – Spielbarer 3D-Sektor** | `Vec3`-Simulation, Low-poly-Schiffe und Stationen, perspektivische Verfolgerkamera, Vorwärtsflug mit Bremsung, Gier und Nick, drei Stationen auf verschiedenen Höhen, 3D-Docking, Touch und Tastatur | **Implementiert; Nutzer-Test von Version 3 sowie Geräte-Test von Version 5 (Start, Menü und Log-Export) ohne Crash** |
+| **M1 – Spielbarer 3D-Sektor** | `Vec3`-Simulation, Low-poly-Schiffe und Stationen, perspektivische Verfolgerkamera, Vorwärtsflug mit Bremsung, Gier und Nick, drei Stationen auf verschiedenen Höhen, 3D-Docking, Touch und Tastatur | **Implementiert; vollständiger Geräte-Regressionstest von Version 6 auf dem Galaxy A15 ohne Crash bestanden** |
 | **M2 – Modulare Schiffe und Stationen** | Schiffsklassen, Hardpoints, Turrets, Energie und Frachtraum; Stationsmodule für Handel, Reparatur, Produktion und Verteidigung | Geplant |
 | **M3 – Handel und Passagiere** | Stationsangebote, dynamische Preise, Frachtkauf und -verkauf, Passagieraufträge, Ruf und fraktionsabhängige Bedingungen | Geplant |
 | **M4 – Taktische Flottenführung** | Gruppenauswahl, Waypoints, Formationen, Fokusfeuer, Zielmodule, Verstärkungen und Wechsel zwischen Flotten- und Direktkontrolle | Geplant |
@@ -88,18 +88,18 @@ Android verwendet `sensorLandscape`: Porträt ist gesperrt, beide Querformate bl
 
 - **Implementiert:** Der Code und die Headless-Tests sind vorhanden.
 - **Build-verifiziert:** Desktop- und APK-Builds sowie statische Paketprüfungen sind erfolgreich.
-- **Laufzeit-verifiziert:** Das tatsächliche Verhalten wurde auf unterstützten Geräten getestet. Für Version 3 liegt erfolgreiches Nutzerfeedback zu Flug und Touch ohne Crash vor. Version 5 wurde auf einem Galaxy A15 für Start, 3D-Darstellung, Menü öffnen/schließen und Log-Export geprüft; ein vollständiger Flug- und Docking-Regressionstest dieser Version steht noch aus.
+- **Laufzeit-verifiziert:** Das tatsächliche Verhalten wurde auf unterstützten Geräten getestet. Für Version 3 liegt erfolgreiches Nutzerfeedback zu Flug und Touch ohne Crash vor. Version 6 bestand auf einem Galaxy A15 den vollständigen Regressionstest für Slider, Joystick, Kursflug, zwei Menüzyklen mit Export sowie zwei Docking-/Undocking-Zyklen ohne Crash.
 
 ### M1-Nachweise in diesem Branch
 
 - `cargo fmt --all -- --check`, `cargo build --workspace --locked` und Clippy mit `-D warnings` erfolgreich.
-- `cargo test --workspace --locked`: **20 Tests bestanden** – zehn 3D-Integrationstests, vier Eingabe-/Joystick-Unit-Tests und sechs Logging-/Export-Unit-Tests einschließlich der Navpoint-/Extern-Filterung.
+- `cargo test --workspace --locked`: **21 Tests bestanden** – zehn 3D-Integrationstests, fünf Eingabe-/Joystick-/Button-Unit-Tests einschließlich Click-Aktivierung und sechs Logging-/Export-Unit-Tests einschließlich der Navpoint-/Extern-Filterung.
 - Visueller Desktop-Laufzeittest mit Screenshot durchgeführt; Low-poly-Modelle, Materialien, Joystick-Layout und Einstellungsfenster wurden geprüft.
 - Desktop-Smoke-Test des echten Export-Observers erfolgreich; eine `.log`-Datei mit Navpoint-, Simulations-, Settings- und Renderer-Ereignissen wurde erzeugt und ihr Inhalt geprüft.
 - **Nutzerfeedback:** Test der installierten Joystick-/Modell-Version 3 erfolgreich und ohne Crash.
-- **Geräte-Test Version 5:** `0.1.0-local-galaxy-fixes` (versionCode 5) auf einem Samsung Galaxy A15 installiert und kalt gestartet. 3D-Darstellung, nicht überlappendes `MENU` oben links, Öffnen/Schließen der Settings und Touch-Export funktionierten ohne Crash. Die 31.137 Bytes große Exportdatei mit 103 Einträgen wurde per ADB geholt und auf Lifecycle-, Simulations- und Settings-Ereignisse sowie das Fehlen externer TRACE-/DEBUG-Einträge geprüft. Details stehen im [Testsektor](docs/testsektor.md).
+- **Geräte-Test Version 6:** `0.1.0-local-button-fix` (versionCode 6) bestand auf einem Samsung Galaxy A15 den vollständigen Regressionstest ohne Crash: Slider, Joystick und Kursflug, zwei Menüzyklen mit Export sowie zwei Docking-/Undocking-Zyklen. Die 57.299 Bytes große Exportdatei mit 192 Einträgen wurde per ADB geholt und auf Lifecycle-, Simulations- und Settings-Ereignisse sowie das Fehlen externer TRACE-/DEBUG-Einträge geprüft. Details stehen im [Testsektor](docs/testsektor.md).
 - `./scripts/build-apk.sh`: debug-signiertes `arm64-v8a`-APK erfolgreich gebaut; Signatur, Zipalign und SHA-256 geprüft.
 - Im APK-Manifest ist `screenOrientation=6` (`sensorLandscape`) enthalten. Die native Bibliothek benötigt nur Android-Systembibliotheken.
-- **Noch offen:** Vollständiger Flug-, Joystick-, Slider- und Docking-Regressionstest von Version 5; der physische Geräte-Test deckte Start, Menü und Log-Export ab.
+- **Für M7 offen:** Weitere Formate, Touch-Layouts, Akku- und Performance-Messungen; der vollständige M1-Geräte-Regressionstest von Version 6 ist bestanden.
 
 Die aktuellen Kommando- und Testergebnisse werden nach jedem Build in den Commit- und Testnotizen festgehalten. Ein erfolgreicher APK-Bau allein ist kein Laufzeitnachweis.
