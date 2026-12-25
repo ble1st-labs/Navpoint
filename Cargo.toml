@@ -11,10 +11,14 @@ publish = false
 [workspace.dependencies]
 bevy = { version = "0.20.1", default-features = false, features = [
     "2d_bevy_render",
+    "bevy_ui_render",
+    "bevy_ui_widgets",
     "default_app",
+    "default_font",
     "std",
     "bevy_winit",
     "keyboard",
+    "ui_picking",
     "x11",
     "multi_threaded",
 ] }

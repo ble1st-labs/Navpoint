@@ -9,6 +9,15 @@ pub struct Position(pub Vec2);
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct Velocity(pub Vec2);
 
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct Heading(pub f32);
+
+impl Heading {
+    pub fn forward(self) -> Vec2 {
+        Vec2::new(self.0.cos(), self.0.sin())
+    }
+}
+
 #[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Activity {
     Active,
@@ -54,6 +63,8 @@ pub struct SimulationConfig {
     pub activation_radius: f32,
     pub player_acceleration: f32,
     pub player_max_speed: f32,
+    pub player_reverse_scale: f32,
+    pub player_turn_speed: f32,
     pub npc_speed: f32,
     pub inactive_motion_scale: f32,
     pub undock_offset: f32,
@@ -66,6 +77,8 @@ impl Default for SimulationConfig {
             activation_radius: 240.0,
             player_acceleration: 240.0,
             player_max_speed: 160.0,
+            player_reverse_scale: 0.35,
+            player_turn_speed: 2.5,
             npc_speed: 42.0,
             inactive_motion_scale: 0.2,
             undock_offset: 46.0,
@@ -75,7 +88,8 @@ impl Default for SimulationConfig {
 
 #[derive(Resource, Debug, Clone, Copy, Default)]
 pub struct ControlInput {
-    pub thrust: Vec2,
+    pub throttle: f32,
+    pub turn: f32,
     pub dock_requested: bool,
 }
 
@@ -117,6 +131,7 @@ pub fn spawn_test_sector(world: &mut World) {
         .spawn((
             Position(Vec2::new(-180.0, 140.0)),
             Velocity(Vec2::ZERO),
+            Heading(core::f32::consts::FRAC_PI_2),
             PlayerShip,
             Activity::Active,
         ))
@@ -160,7 +175,7 @@ pub fn step(world: &mut World) {
     let bounds = world.resource::<SectorBounds>().half_extents;
 
     toggle_docking(world, sector, config, input.dock_requested);
-    update_player(world, sector, config, input.thrust, bounds);
+    update_player(world, sector, config, input, bounds);
     update_activity(world, sector, config);
     update_npcs(world, sector, config, bounds);
 
@@ -219,7 +234,7 @@ fn update_player(
     world: &mut World,
     sector: TestSector,
     config: SimulationConfig,
-    thrust: Vec2,
+    control: ControlInput,
     bounds: Vec2,
 ) {
     if let Some(docked) = world.get::<DockedTo>(sector.player).copied() {
@@ -232,15 +247,35 @@ fn update_player(
         return;
     }
 
-    let thrust = if thrust.length_squared() > 1.0 {
-        thrust.normalize()
+    let mut heading = *world
+        .get::<Heading>(sector.player)
+        .expect("player heading missing");
+    heading.0 = (heading.0
+        + control.turn.clamp(-1.0, 1.0) * config.player_turn_speed * config.fixed_delta_seconds)
+        .rem_euclid(core::f32::consts::TAU);
+    *world
+        .get_mut::<Heading>(sector.player)
+        .expect("player heading missing") = heading;
+
+    let throttle = control.throttle.clamp(-1.0, 1.0);
+    let acceleration = if throttle < 0.0 {
+        config.player_acceleration * config.player_reverse_scale
     } else {
-        thrust
+        config.player_acceleration
     };
+    let forward = heading.forward();
     let mut velocity = velocity(world, sector.player)
-        + thrust * config.player_acceleration * config.fixed_delta_seconds;
+        + forward * throttle * acceleration * config.fixed_delta_seconds;
     if velocity.length_squared() > config.player_max_speed * config.player_max_speed {
         velocity = velocity.normalize() * config.player_max_speed;
+    }
+
+    if throttle < 0.0 {
+        let reverse_speed = -velocity.dot(forward);
+        let max_reverse_speed = config.player_max_speed * config.player_reverse_scale;
+        if reverse_speed > max_reverse_speed {
+            velocity += forward * (reverse_speed - max_reverse_speed);
+        }
     }
 
     let next_position = position(world, sector.player) + velocity * config.fixed_delta_seconds;
