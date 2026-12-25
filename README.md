@@ -42,6 +42,7 @@ UI-Größe und FPS-Anzeige werden 0,5 Sekunden nach der letzten Änderung sowie 
 - [MVP-Zielbild, Meilensteine und M1-Umfang](mvp.MD)
 - [Architektur und Simulationsgrenze](docs/architecture.md)
 - [3D-Testsektor, Mechaniken und Steuerung](docs/testsektor.md)
+- [Performance-Messungen und A15-Baseline](docs/performance.md)
 - [Android-APK lokal bauen und installieren](docs/android-apk.md)
 - [CI und versionierte Prereleases](docs/ci-release.md)
 - [Analyse-Roadmap](docs/roadmap.md)
