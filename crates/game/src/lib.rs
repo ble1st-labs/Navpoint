@@ -1,8 +1,10 @@
+mod controls;
+
 use bevy::prelude::*;
 use bevy::window::WindowResolution;
 use navpoint_simulation::{
-    Activity, ControlInput, DockedTo, FIXED_DELTA_SECONDS, NpcShip, PlayerShip, Position,
-    SectorBounds, SimulationEvents, Station, TestSector, Velocity, spawn_test_sector, step,
+    Activity, DockedTo, FIXED_DELTA_SECONDS, Heading, NpcShip, PlayerShip, Position, SectorBounds,
+    SimulationEvents, Station, TestSector, spawn_test_sector, step,
 };
 
 #[bevy_main]
@@ -19,13 +21,11 @@ pub fn main() {
             }),
             ..default()
         }))
+        .add_plugins(controls::ControlPlugin)
         .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
         .add_systems(Startup, setup)
         .add_systems(FixedUpdate, step_simulation)
-        .add_systems(
-            Update,
-            (read_input, follow_player, draw_sector, log_events).chain(),
-        )
+        .add_systems(Update, (follow_player, draw_sector, log_events).chain())
         .run();
 }
 
@@ -50,32 +50,6 @@ fn step_simulation(world: &mut World) {
     step(world);
 }
 
-fn read_input(
-    keys: Res<ButtonInput<KeyCode>>,
-    mut control: ResMut<ControlInput>,
-    mut exit: MessageWriter<AppExit>,
-) {
-    let mut thrust = Vec2::ZERO;
-    if keys.pressed(KeyCode::KeyA) || keys.pressed(KeyCode::ArrowLeft) {
-        thrust.x -= 1.0;
-    }
-    if keys.pressed(KeyCode::KeyD) || keys.pressed(KeyCode::ArrowRight) {
-        thrust.x += 1.0;
-    }
-    if keys.pressed(KeyCode::KeyW) || keys.pressed(KeyCode::ArrowUp) {
-        thrust.y += 1.0;
-    }
-    if keys.pressed(KeyCode::KeyS) || keys.pressed(KeyCode::ArrowDown) {
-        thrust.y -= 1.0;
-    }
-
-    control.thrust = thrust;
-    control.dock_requested |= keys.just_pressed(KeyCode::KeyE);
-    if keys.just_pressed(KeyCode::Escape) {
-        exit.write(AppExit::Success);
-    }
-}
-
 fn follow_player(
     players: Query<&Position, With<PlayerShip>>,
     mut cameras: Query<&mut Transform, With<Camera2d>>,
@@ -94,7 +68,7 @@ fn draw_sector(
     mut gizmos: Gizmos,
     bounds: Res<SectorBounds>,
     stations: Query<(&Position, &Station)>,
-    players: Query<(&Position, &Velocity, Option<&DockedTo>), With<PlayerShip>>,
+    players: Query<(&Position, &Heading, Option<&DockedTo>), With<PlayerShip>>,
     npcs: Query<(&Position, &Activity, &NpcShip)>,
 ) {
     let grid_color = Color::srgb(0.07, 0.12, 0.2);
@@ -162,22 +136,17 @@ fn draw_sector(
         );
     }
 
-    for (position, velocity, docked) in &players {
+    for (position, heading, docked) in &players {
         let color = if docked.is_some() {
             Color::srgb(1.0, 0.85, 0.25)
         } else {
             Color::srgb(0.25, 0.8, 1.0)
         };
-        draw_ship(&mut gizmos, position.0, velocity.0, color);
+        draw_ship(&mut gizmos, position.0, heading.forward(), color);
     }
 }
 
-fn draw_ship(gizmos: &mut Gizmos, position: Vec2, velocity: Vec2, color: Color) {
-    let forward = if velocity.length_squared() > 1.0 {
-        velocity.normalize()
-    } else {
-        Vec2::Y
-    };
+fn draw_ship(gizmos: &mut Gizmos, position: Vec2, forward: Vec2, color: Color) {
     let sideways = Vec2::new(forward.y, -forward.x);
     let nose = position + forward * 17.0;
     let left = position - forward * 11.0 + sideways * 10.0;

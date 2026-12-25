@@ -12,13 +12,15 @@ cargo test --workspace --locked
 cargo run -p navpoint --locked
 ```
 
-Steuerung im Testsektor über eine Hardware-Tastatur:
+Steuerung im Testsektor über Touch-UI oder Hardware-Tastatur:
 
-- **WASD oder Pfeiltasten:** Schub
-- **E:** in Reichweite der Station docken oder wieder ablegen
+- **Schieberegler links:** Vorwärts- und Rückwärtsschub; Rückwärts ist auf 35 % begrenzt
+- **LINKS / RECHTS:** Schiff drehen
+- **W/S oder Auf/Ab:** Schub, **A/D oder Links/Rechts:** Drehen
+- **DOCKEN / UNDOCKEN oder E:** in Reichweite der Station docken oder wieder ablegen
 - **Esc:** Fenster schließen
 
-Touch-Steuerung ist noch nicht implementiert.
+Android verwendet `sensorLandscape`: Porträt ist gesperrt, die Drehung zwischen beiden Querformaten bleibt erlaubt.
 
 ## Dokumentation
 

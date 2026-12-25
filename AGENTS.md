@@ -7,7 +7,7 @@ Navpoint ist ein Rust-/Bevy-Prototyp für einen sektorbasierten Space-Sandbox. D
 ## Verbindliche Architektur
 
 - `crates/simulation` enthält Spielzustand und Regeln mit Bevy ECS, aber ohne Fenster, Renderer oder Eingabe-Backend.
-- `crates/game` enthält App-Setup, Tastatureingabe, Kamera und Gizmo-Darstellung.
+- `crates/game` enthält App-Setup, Tastatur- und Touch-Eingabe, Kamera, UI und Gizmo-Darstellung.
 - Die öffentliche Funktion `navpoint_simulation::step` ist die gemeinsame Simulationsgrenze für App und Tests.
 - Der feste Simulationsschritt beträgt 60 Hz. `Time<Fixed>` und `SimulationConfig::fixed_delta_seconds` müssen zusammenpassen.
 - Neue Mechaniken werden zuerst in der Simulations-Crate mit Headless-Tests umgesetzt und danach dargestellt.
