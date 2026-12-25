@@ -20,16 +20,22 @@ Steuerung über Touch-UI oder Hardware-Tastatur:
 - **Joystick horizontal / A/D:** Gier und Kurskorrektur
 - **Joystick vertikal / R/F:** Nick und Höhenkurs
 - **DOCKEN / UNDOCKEN oder E:** nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen
-- **MENU:** Einstellungsfenster mit Log-Export öffnen
+- **MENU:** Einstellungsfenster mit UI-Größe, optionaler FPS-Anzeige und Log-Export öffnen
 - **Esc:** Einstellungsfenster schließen beziehungsweise Anwendung beenden
 
 Android verwendet `sensorLandscape`: Porträt ist gesperrt, die Drehung zwischen beiden Querformaten bleibt erlaubt.
 
 ## Logging und Export
 
-`MENU` öffnet das modale Einstellungsfenster. **LOG EXPORTIEREN** schreibt die aktuell gespeicherten Ereignisse in eine `.log`-Datei mit Zeitstempel. Navpoint-eigene Ereignisse werden mit `TRACE` erfasst. Externe Ziele verwenden standardmäßig `INFO` sowie die spezifischen Ausnahmen aus Bevys `DEFAULT_FILTER`, damit wgpu/Naga nicht den Puffer und die Laufzeit dominieren. Die Konsole zeigt `INFO`, der Export enthält auch die erfassten detaillierteren Ereignisse. Der Ringpuffer ist auf 50.000 Einträge beziehungsweise 16 MiB begrenzt und weist verworfene Einträge im Exportkopf aus.
+`MENU` öffnet das modale Einstellungsfenster. **LOG EXPORTIEREN** schreibt die aktuell gespeicherten Ereignisse in eine `.log`-Datei mit Zeitstempel. Navpoint-eigene Ereignisse werden mit `TRACE` erfasst. Externe Ziele verwenden standardmäßig `INFO` sowie die spezifischen Ausnahmen aus Bevys `DEFAULT_FILTER`, damit wgpu/Naga nicht den Puffer und die Laufzeit dominieren. Die Konsole zeigt `INFO`, der Export enthält auch die erfassten detaillierteren Ereignisse. Der Ringpuffer ist auf 50.000 Einträge beziehungsweise 16 MiB begrenzt und weist verworfene Einträge im Exportkopf aus. Im Einstellungsfenster skaliert **UI GROESSE** Joystick, Gas/Bremse und Docking-Button einschließlich Schrift und Abständen zur Laufzeit zwischen 75 % und 125 %; das Einstellungsfenster selbst bleibt unskaliert. MENU und FPS bleiben bis 100 % links/rechts und rücken bei größeren Controls in die freie obere Mitte. **FPS: AUS/AN** schaltet die Einblendung oben rechts um; unabhängig davon werden aktuelle FPS, geglättete FPS und Framezeit höchstens einmal pro Sekunde unter `navpoint::performance` protokolliert.
 
 Unter Android liegt der Export in `Android/data/dev.navpoint.prototype/files/logs`, auf Linux unter `$XDG_STATE_HOME/navpoint/logs` oder `~/.local/state/navpoint/logs`. `NAVPOINT_LOG_DIR` überschreibt das Verzeichnis für Tests und Diagnose.
+
+## Persistente Einstellungen
+
+UI-Größe und FPS-Anzeige werden 0,5 Sekunden nach der letzten Änderung sowie beim regulären Beenden in `settings.cfg` gespeichert und beim nächsten Start wieder geladen. Unter Android liegt die Datei im internen App-Datenverzeichnis, unter Linux unter `$XDG_CONFIG_HOME/navpoint/` oder `~/.config/navpoint/`. `NAVPOINT_SETTINGS_PATH` überschreibt den Dateipfad für Tests und Diagnose. Geöffnetes Menü und Exportstatus werden nicht gespeichert.
+
+**Geräte-Nachweis Version 13:** `0.1.0-local-settings-track` (versionCode 13) wurde auf einem Samsung Galaxy A15 als Update ohne Deinstallation getestet. Mehrere Kaltstarts stellten `scale=1.25` und `show_fps=true` wieder her. Skalierung und FPS-Schalter, Schubregler einschließlich Neutralpunkt, Joystick-Rückstellung, Menü, Docking/Undocking und echte Log-Exporte liefen ohne Crash. Details stehen im [Testsektor](docs/testsektor.md).
 
 ## Dokumentation
 

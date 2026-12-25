@@ -2,7 +2,7 @@
 
 ## Ziel und Grenzen
 
-Das Skript erzeugt ein debug-signiertes APK für `arm64-v8a` mit Android 12/API 31 oder neuer. Es paketiert den aktuellen 3D-Testsektor mit `GameActivity`, Touch-Schieberegler, virtuellem Joystick, Docking-Taste und einem Einstellungsfenster mit Log-Export. Stationen liegen auf verschiedenen Höhen und werden über den vollen 3D-Abstand angedockt. `sensorLandscape` sperrt Porträt, erlaubt aber die Drehung zwischen beiden Querformaten. Docking ist zusätzlich über die Hardware-Taste `E` möglich. Ein Bau auf dem Entwicklungsrechner ist kein Ersatz für einen Test auf einem unterstützten Gerät.
+Das Skript erzeugt ein debug-signiertes APK für `arm64-v8a` mit Android 12/API 31 oder neuer. Es paketiert den aktuellen 3D-Testsektor mit `GameActivity`, Touch-Schieberegler, virtuellem Joystick, Docking-Taste und einem Einstellungsfenster mit dynamischer und persistent gespeicherter UI-Skalierung, optionaler FPS-Anzeige und Log-Export. Stationen liegen auf verschiedenen Höhen und werden über den vollen 3D-Abstand angedockt. `sensorLandscape` sperrt Porträt, erlaubt aber die Drehung zwischen beiden Querformaten. Docking ist zusätzlich über die Hardware-Taste `E` möglich. Ein Bau auf dem Entwicklungsrechner ist kein Ersatz für einen Test auf einem unterstützten Gerät.
 
 ## Voraussetzungen
 
@@ -81,11 +81,8 @@ apksigner verify navpoint-0.1.0-local-arm64-v8a.apk
 adb install navpoint-0.1.0-local-arm64-v8a.apk
 ```
 
-Jeder Build erzeugt eine neue Debug-Signatur. Wenn Android beim Update einen Signaturkonflikt meldet, muss die alte Debug-Version zuerst deinstalliert werden:
+Jeder Skript-Build erzeugt zunächst einen neuen Debug-Keystore. Für ein Update ohne Datenverlust muss das APK mit demselben Schlüssel wie die installierte Version neu signiert und mit `adb install -r` installiert werden. Eine Deinstallation ist dabei nicht erforderlich und würde `settings.cfg` sowie exportierte Logs löschen. Nur bei einem bewussten Schlüsselwechsel ist ein Signaturkonflikt durch eine Deinstallation zu beheben. Der Update-Schlüssel muss geschützt verwaltet werden und darf nicht ins Repository.
 
-```bash
-adb uninstall dev.navpoint.prototype
-adb install dist/navpoint-0.1.0-local-arm64-v8a.apk
-```
+## Geräte-Nachweis Version 13
 
-Die Deinstallation löscht die lokalen Daten dieser App. Für spätere updatefähige oder öffentliche Releases wird ein geschützt verwalteter, stabiler Signaturschlüssel benötigt; dieser ist nicht Teil des Repositories.
+`0.1.0-local-settings-track` (versionCode 13, targetSdk 37) wurde am 25.12.2026 mit dem vorhandenen Debug-Schlüssel neu signiert und auf einem Samsung Galaxy A15 (SM-A156B, Android 16/API 36) mit `adb install -r` aktualisiert. Die App-Daten blieben erhalten; mehrere Kaltstarts stellten `scale=1.25` und `show_fps=true` wieder her. APK-SHA-256: `288415e632ee76f48824b6cdb8c9295383d463ebee1ee05e6093e0371baced6d`. Die funktionalen Nachweise stehen im [Testsektor](testsektor.md).

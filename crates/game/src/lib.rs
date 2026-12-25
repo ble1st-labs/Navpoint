@@ -2,7 +2,9 @@ mod controls;
 mod logging;
 mod models;
 mod settings;
+mod settings_store;
 
+use bevy::diagnostic::FrameTimeDiagnosticsPlugin;
 use bevy::prelude::*;
 use bevy::render::view::{DebandDither, Tonemapping};
 use bevy::window::WindowResolution;
@@ -31,6 +33,7 @@ pub fn main() {
                 })
                 .set(logging::log_plugin()),
         )
+        .add_plugins(FrameTimeDiagnosticsPlugin::default())
         .add_plugins(controls::ControlPlugin)
         .add_plugins(settings::SettingsPlugin)
         .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
@@ -41,6 +44,7 @@ pub fn main() {
             (
                 follow_player,
                 models::sync_models,
+                logging::log_fps,
                 logging::log_simulation_state,
                 draw_sector,
                 log_events,

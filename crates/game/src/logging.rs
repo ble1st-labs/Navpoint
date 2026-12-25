@@ -1,4 +1,5 @@
 use bevy::{
+    diagnostic::{DiagnosticsStore, FrameTimeDiagnosticsPlugin},
     log::{
         BoxedFmtLayer, BoxedLayer, Level, LogPlugin, info,
         tracing::{
@@ -475,13 +476,86 @@ pub(crate) fn log_simulation_state(
     }
 }
 
+pub(crate) fn fps_smoothed(diagnostics: &DiagnosticsStore) -> Option<f64> {
+    diagnostics
+        .get(&FrameTimeDiagnosticsPlugin::FPS)
+        .and_then(|diagnostic| diagnostic.smoothed().or_else(|| diagnostic.value()))
+}
+
+pub(crate) fn log_fps(
+    time: Res<Time>,
+    diagnostics: Res<DiagnosticsStore>,
+    mut last_log: Local<Option<f64>>,
+) {
+    let now = time.elapsed_secs_f64();
+    if last_log.is_some_and(|last| now - last < 1.0) {
+        return;
+    }
+    let Some(fps) = diagnostics.get(&FrameTimeDiagnosticsPlugin::FPS) else {
+        return;
+    };
+    let Some(current_fps) = fps.value() else {
+        return;
+    };
+    let Some(frame_time_ms) = diagnostics
+        .get(&FrameTimeDiagnosticsPlugin::FRAME_TIME)
+        .and_then(|diagnostic| diagnostic.value())
+    else {
+        return;
+    };
+    *last_log = Some(now);
+    bevy::log::trace!(
+        target: "navpoint::performance",
+        fps = current_fps,
+        smoothed_fps = fps_smoothed(&diagnostics).unwrap_or(current_fps),
+        frame_time_ms,
+        "FPS measurement"
+    );
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{CaptureLayer, LogBuffer, append_to_state, log_plugin};
-    use bevy::log::{
-        info,
-        tracing_subscriber::{EnvFilter, prelude::*, registry::Registry},
+    use super::{CaptureLayer, LogBuffer, append_to_state, fps_smoothed, log_fps, log_plugin};
+    use bevy::{
+        diagnostic::{
+            Diagnostic, DiagnosticMeasurement, DiagnosticsStore, FrameTimeDiagnosticsPlugin,
+        },
+        ecs::schedule::SingleThreadedExecutor,
+        log::{
+            info,
+            tracing_subscriber::{EnvFilter, prelude::*, registry::Registry},
+        },
+        platform::time::Instant,
+        prelude::*,
     };
+    use std::time::Duration;
+
+    fn diagnostics() -> DiagnosticsStore {
+        let mut store = DiagnosticsStore::default();
+        let mut fps = Diagnostic::new(FrameTimeDiagnosticsPlugin::FPS);
+        fps.add_measurement(DiagnosticMeasurement {
+            time: Instant::now(),
+            value: 60.0,
+        });
+        store.add(fps);
+        let mut frame_time = Diagnostic::new(FrameTimeDiagnosticsPlugin::FRAME_TIME);
+        frame_time.add_measurement(DiagnosticMeasurement {
+            time: Instant::now(),
+            value: 16.5,
+        });
+        store.add(frame_time);
+        store
+    }
+
+    fn update_with_capture(app: &mut App, buffer: &LogBuffer) {
+        let filter = EnvFilter::builder().parse_lossy("navpoint=trace");
+        let subscriber = Registry::default()
+            .with(CaptureLayer {
+                buffer: buffer.clone(),
+            })
+            .with(filter);
+        bevy::log::tracing::subscriber::with_default(subscriber, || app.update());
+    }
 
     #[test]
     fn capture_layer_records_structured_events() {
@@ -521,6 +595,56 @@ mod tests {
         assert_eq!(snapshot.entries.len(), 2);
         assert!(snapshot.entries[0].contains("navpoint trace"));
         assert!(snapshot.entries[1].contains("external info"));
+    }
+
+    #[test]
+    fn fps_logging_is_limited_to_one_entry_per_second() {
+        let mut app = App::new();
+        app.init_resource::<Time>()
+            .insert_resource(diagnostics())
+            .add_systems(Update, log_fps);
+        app.get_schedule_mut(Update)
+            .expect("update schedule should exist")
+            .set_executor(SingleThreadedExecutor::new());
+        let buffer = LogBuffer::default();
+
+        app.world_mut()
+            .resource_mut::<Time>()
+            .advance_by(Duration::from_secs(1));
+        assert_eq!(app.world().resource::<Time>().elapsed_secs_f64(), 1.0);
+        let store = app.world().resource::<DiagnosticsStore>();
+        assert_eq!(
+            store
+                .get(&FrameTimeDiagnosticsPlugin::FPS)
+                .and_then(|diagnostic| diagnostic.value()),
+            Some(60.0)
+        );
+        assert_eq!(
+            store
+                .get(&FrameTimeDiagnosticsPlugin::FRAME_TIME)
+                .and_then(|diagnostic| diagnostic.value()),
+            Some(16.5)
+        );
+        update_with_capture(&mut app, &buffer);
+        assert_eq!(buffer.len(), 1);
+        assert_eq!(fps_smoothed(app.world().resource()), Some(60.0));
+        let snapshot = buffer.snapshot();
+        assert!(snapshot.entries[0].contains("navpoint::performance"));
+        assert!(snapshot.entries[0].contains("fps=60.0"));
+        assert!(snapshot.entries[0].contains("smoothed_fps=60.0"));
+        assert!(snapshot.entries[0].contains("frame_time_ms=16.5"));
+
+        app.world_mut()
+            .resource_mut::<Time>()
+            .advance_by(Duration::from_millis(500));
+        update_with_capture(&mut app, &buffer);
+        assert_eq!(buffer.len(), 1);
+
+        app.world_mut()
+            .resource_mut::<Time>()
+            .advance_by(Duration::from_millis(500));
+        update_with_capture(&mut app, &buffer);
+        assert_eq!(buffer.len(), 2);
     }
 
     #[test]
