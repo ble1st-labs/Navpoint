@@ -12,16 +12,19 @@ cargo test --workspace --locked
 cargo run -p navpoint --locked
 ```
 
-Steuerung im Testsektor:
+Steuerung im Testsektor über eine Hardware-Tastatur:
 
 - **WASD oder Pfeiltasten:** Schub
 - **E:** in Reichweite der Station docken oder wieder ablegen
 - **Esc:** Fenster schließen
 
+Touch-Steuerung ist noch nicht implementiert.
+
 ## Dokumentation
 
 - [Architektur und Simulationsgrenze](docs/architecture.md)
 - [Testsektor, Mechaniken und Steuerung](docs/testsektor.md)
+- [Android-APK lokal bauen und installieren](docs/android-apk.md)
 - [CI und versionierte Prereleases](docs/ci-release.md)
 - [Roadmap](docs/roadmap.md)
 - [Statische Interstellar-Pilot-Analyse als Wissensgrundlage](docs/analysis/README.md)
@@ -29,4 +32,4 @@ Steuerung im Testsektor:
 
 ## CI und Prereleases
 
-Der CI-Workflow prüft Formatierung, `cargo build`, `cargo test` und Clippy. Der Prerelease-Workflow wird manuell über GitHub Actions gestartet, vergibt eine SemVer-Prerelease-Version automatisch und lädt ein Linux-x86_64-Archiv samt SHA-256-Datei in einem GitHub-Prerelease hoch. Pushes und Tags allein lösen keine Veröffentlichung aus.
+Der CI-Workflow prüft Formatierung, `cargo build`, `cargo test` und Clippy. Der manuelle Prerelease-Workflow vergibt eine SemVer-Version automatisch, baut ein debug-signiertes APK für `arm64-v8a` ab Android 12/API 31 und lädt es samt SHA-256-Datei hoch. Pushes und Tags allein lösen keine Veröffentlichung aus.

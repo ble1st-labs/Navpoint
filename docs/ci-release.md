@@ -13,7 +13,7 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 
 Die Workflow-Berechtigung ist auf `contents: read` begrenzt. Rust 1.100.1 ist über `rust-toolchain.toml` gepinnt; `Cargo.lock` macht die Abhängigkeitsauflösung reproduzierbar.
 
-## Manuelles Prerelease
+## Manuelles APK-Prerelease
 
 `.github/workflows/prerelease.yml` hat ausschließlich `workflow_dispatch` als Auslöser. Ein Push oder Tag allein veröffentlicht daher nichts.
 
@@ -21,9 +21,9 @@ Bedienung:
 
 1. In GitHub **Actions → Prerelease → Run workflow** öffnen.
 2. Den gewünschten Branch beziehungsweise Commit als Ref auswählen.
-3. Den Lauf starten und Version, Tests, Build und Release-Protokoll kontrollieren.
+3. Den Lauf starten und Version, Tests, Android-Build, Signaturprüfung und Release-Protokoll kontrollieren.
 
-Der Workflow führt zuerst die Workspace-Tests aus, baut danach `navpoint` im Release-Profil und veröffentlicht erst bei Erfolg ein Prerelease. Die Berechtigung `contents: write` wird nur für diesen manuellen Workflow benötigt.
+Der Workflow installiert JDK 17, die gepinnten Commandline Tools 13114758, das Android SDK 35, Build Tools 35.0.0, NDK 27.0.12077973, das Rust-Ziel `aarch64-linux-android`, `cargo-ndk` 4.1.2 und Gradle 8.10.2. Die Commandline Tools und die Gradle-Distribution werden gegen hinterlegte SHA-256-Werte geprüft. Nach den Workspace-Tests ruft er `scripts/build-apk.sh` auf und veröffentlicht erst bei Erfolg. Die Berechtigung `contents: write` wird nur für diesen manuellen Workflow benötigt.
 
 ## Autoversionierung
 
@@ -41,22 +41,26 @@ Schema:
 X.Y.Z-pre.<commit-abstand>.<run>.<attempt>+<short-sha>
 ```
 
-Beispiel: `0.1.1-pre.3.12.1+a1b2c3d4e5f6`. Die Run- und Attempt-Bestandteile verhindern Kollisionen bei wiederholten manuellen Läufen. Die Version wird über `NAVPOINT_BUILD_VERSION` auch in den Fenstertitel des gebauten Binaries übernommen.
+Beispiel: `0.1.1-pre.3.12.1+a1b2c3d4e5f6`. `NAVPOINT_BUILD_VERSION` setzt diesen Wert als Android-`versionName` und in den Fenstertitel. Android-`versionCode` verwendet die GitHub-Run-Nummer.
 
-## Artefakte
+## APK-Artefakt und Signatur
 
-Aktuell wird nur `x86_64-unknown-linux-gnu` gebaut. Das Prerelease enthält:
+Das Prerelease enthält:
 
-- `navpoint-<version>-x86_64-unknown-linux-gnu.tar.gz` mit Binary, README und Testsektor-Doku
-- die zugehörige `.tar.gz.sha256`-Datei
+- `navpoint-<version>-arm64-v8a.apk`
+- die zugehörige `.apk.sha256`-Datei
 
-Der Release-Tag zeigt auf den geprüften Workflow-Commit. Release-Notes werden von GitHub generiert. Windows, macOS, Codesigning, Notarisierung und automatische stabile Releases sind noch nicht eingerichtet.
+Das APK richtet sich an 64-bit-ARM-Geräte ab Android 12/API 31 und verwendet `GameActivity` 4.4.0. Vor dem Upload prüft das Build-Skript die Signatur mit `apksigner verify` und das Alignment mit `zipalign -c`.
+
+Jeder Lauf erzeugt einen neuen lokalen Debug-Keystore. Das APK ist dadurch für direktes Sideloading signiert, aber **nicht** für den Play Store oder Produktion freigegeben. Die Signatur wechselt zwischen Läufen; bei einer Installationskonfliktmeldung muss die vorherige Debug-Version deinstalliert werden. Dabei gehen ihre lokalen App-Daten verloren. Keystores werden nicht committed.
+
+Der Release-Tag zeigt auf den geprüften Workflow-Commit. Release-Notes werden von GitHub generiert. Ein Android-Emulator oder physisches Gerät ist nicht Teil der CI; Laufzeitverhalten und Touch-Bedienung sind daher nicht durch den Build nachgewiesen.
 
 ## Lokale Kontrolle ohne Veröffentlichung
 
 ```bash
 cargo test --workspace --locked
-cargo build --release -p navpoint --locked
+./scripts/build-apk.sh
 ```
 
-Diese Kommandos erzeugen kein Git-Tag und kein GitHub-Release.
+Die Voraussetzungen und optionale Installationsbefehle stehen in [Android-APK lokal bauen](android-apk.md). Diese Kommandos erzeugen kein Git-Tag und kein GitHub-Release.
