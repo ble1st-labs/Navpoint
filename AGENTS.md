@@ -1,0 +1,45 @@
+# AGENTS.md
+
+## Projektzuschnitt
+
+Navpoint ist ein Rust-/Bevy-Prototyp für einen sektorbasierten Space-Sandbox. Die Dokumente unter `docs/analysis/` beschreiben das analysierte Originalspiel und sind Wissensgrundlage, aber kein Beweis dafür, dass Navpoint diese Mechaniken bereits implementiert.
+
+## Verbindliche Architektur
+
+- `crates/simulation` enthält Spielzustand und Regeln mit Bevy ECS, aber ohne Fenster, Renderer oder Eingabe-Backend.
+- `crates/game` enthält App-Setup, Tastatureingabe, Kamera und Gizmo-Darstellung.
+- Die öffentliche Funktion `navpoint_simulation::step` ist die gemeinsame Simulationsgrenze für App und Tests.
+- Der feste Simulationsschritt beträgt 60 Hz. `Time<Fixed>` und `SimulationConfig::fixed_delta_seconds` müssen zusammenpassen.
+- Neue Mechaniken werden zuerst in der Simulations-Crate mit Headless-Tests umgesetzt und danach dargestellt.
+- Zufall, Zeiten und Eingaben müssen für Tests kontrollierbar sein. Aus gleichem Anfangszustand und gleicher Eingabesequenz muss derselbe Zustand folgen; plattformübergreifende Bit-Identität wird nicht ohne gesonderte Prüfung zugesagt.
+
+## Kommandos
+
+```bash
+cargo fmt --all -- --check
+cargo build --workspace --locked
+cargo test --workspace --locked
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo run -p navpoint --locked
+```
+
+Nach Änderungen an Abhängigkeiten oder Features `Cargo.lock` aktualisieren und mit committen. Build-Artefakte unter `target/` und `dist/` nicht committen.
+
+## Stil und Scope
+
+- Rust 2024, `rustfmt` und Clippy ohne Warnungen.
+- Dokumente auf Deutsch, Bezeichner im Code auf Englisch.
+- Kleine, fokussierte Änderungen; keine neuen Abhängigkeiten ohne technischen Grund.
+- Keine Binärdateien, APKs, dekompilierten Rohdateien oder generierten Build-Artefakte ins Repository legen.
+- Bestehende Analyseaussagen nicht stillschweigend zu `runtime_verified` oder zu implementierten Navpoint-Features umdeuten.
+
+## Analyse-Docs
+
+`docs/analysis/interstellar-pilot/` enthält Kopien aus `ble1st-labs/Docs-findings-projektr`. Die maschinenlesbaren Nachweise bleiben dort; die Links in den Kopien zeigen auf das Quellrepository. Neue Analyse-Läufe brauchen einen eigenen Runlog-Eintrag, eindeutige Eingaben und eine Trennung zwischen `inventory`, `partial`, `static_verified`, `runtime_verified`, `excluded` und `blocked`.
+
+## Delivery und Releases
+
+- Änderungen über einen fokussierten Branch und Pull Request liefern, nicht direkt auf `main`.
+- Vor dem Commit Diff und Status auf fremde oder generierte Dateien prüfen.
+- Keine Tags, stabilen Releases oder Prereleases ohne ausdrückliche Freigabe veröffentlichen.
+- `.github/workflows/prerelease.yml` ist absichtlich nur manuell auslösbar und benötigt für den Upload `contents: write`.

@@ -1,0 +1,86 @@
+name: Prerelease
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prerelease-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  prerelease:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Rust
+        run: rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
+
+      - name: Calculate prerelease version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$(git tag --list --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)"
+          if [[ -n "$base" ]]; then
+            count="$(git rev-list --count "${base}..HEAD")"
+            IFS=. read -r major minor patch <<< "${base#v}"
+            if (( count > 0 )); then
+              patch=$((patch + 1))
+            fi
+            prefix="${major}.${minor}.${patch}"
+          else
+            count="$(git rev-list --count HEAD)"
+            prefix="0.1.0"
+          fi
+          short="$(git rev-parse --short=12 HEAD)"
+          version="${prefix}-pre.${count}.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}+${short}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Test workspace
+        run: cargo test --workspace --locked
+
+      - name: Build release binary
+        env:
+          NAVPOINT_BUILD_VERSION: ${{ steps.version.outputs.version }}
+        run: cargo build --release -p navpoint --locked
+
+      - name: Package binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ steps.version.outputs.version }}"
+          target="x86_64-unknown-linux-gnu"
+          archive="navpoint-${version}-${target}"
+          mkdir -p "dist/${archive}"
+          cp "target/release/navpoint" "dist/${archive}/navpoint"
+          cp README.md "dist/${archive}/README.md"
+          cp docs/testsektor.md "dist/${archive}/TESTSEKTOR.md"
+          tar -C dist -czf "dist/${archive}.tar.gz" "${archive}"
+          cd dist
+          sha256sum "${archive}.tar.gz" > "${archive}.tar.gz.sha256"
+
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ steps.version.outputs.version }}"
+          target="x86_64-unknown-linux-gnu"
+          archive="navpoint-${version}-${target}"
+          gh release create "v${version}" \
+            "dist/${archive}.tar.gz" \
+            "dist/${archive}.tar.gz.sha256" \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "Navpoint ${version}" \
+            --prerelease \
+            --generate-notes
