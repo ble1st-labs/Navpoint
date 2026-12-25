@@ -1018,6 +1018,80 @@ impl RepairProjection {
     }
 }
 
+/// Build the energy request for one repair module, reserving need against
+/// the shared per-ship projection so a second bay cannot consume energy
+/// already assigned to an earlier bay.
+fn repair_module_energy_request(
+    world: &World,
+    station: Entity,
+    module: &StationModuleInstance,
+    fixed_delta_seconds: f32,
+    projections: &mut Vec<RepairProjection>,
+) -> Option<EnergyConsumerRequest> {
+    if !module.active
+        || !module.repair.enabled
+        || module.definition.energy_demand <= 0.0
+        || !fixed_delta_seconds.is_finite()
+        || fixed_delta_seconds <= 0.0
+    {
+        return None;
+    }
+    let target = module.repair.target?;
+    if !valid_repair_target(world, station, target) {
+        return None;
+    }
+    let projection_index = if let Some(index) = projections
+        .iter()
+        .position(|projection| projection.ship == target.ship)
+    {
+        index
+    } else {
+        let projection = RepairProjection::from_world(world, target.ship)?;
+        projections.push(projection);
+        projections.len() - 1
+    };
+    let needed = projections[projection_index].need(target).total();
+    if !needed.is_finite() || needed <= 0.0 {
+        return None;
+    }
+    let requested_energy = (needed / REPAIR_HULL_PER_ENERGY)
+        .min(module.definition.energy_demand * fixed_delta_seconds);
+    let requested_rate = requested_energy / fixed_delta_seconds;
+    if !requested_rate.is_finite()
+        || requested_rate <= 0.0
+        || !requested_energy.is_finite()
+        || requested_energy <= 0.0
+    {
+        return None;
+    }
+    projections[projection_index].apply_planned_repair(target, requested_energy);
+    Some(
+        EnergyConsumerRequest::new(
+            ConsumerId::StationModule(station, module.instance_id),
+            EnergyPriority::RepairProduction,
+            module.definition.definition_order,
+            requested_rate,
+        )
+        .with_exact_energy(requested_energy),
+    )
+}
+
+/// Build the energy request for one continuous-demand (non-weapon) module.
+fn continuous_module_energy_request(
+    station: Entity,
+    module: &StationModuleInstance,
+) -> Option<EnergyConsumerRequest> {
+    if !module.active || module.definition.is_weapon() || module.definition.energy_demand <= 0.0 {
+        return None;
+    }
+    Some(EnergyConsumerRequest::new(
+        ConsumerId::StationModule(station, module.instance_id),
+        module.definition.priority(),
+        module.definition.definition_order,
+        module.definition.energy_demand,
+    ))
+}
+
 /// Build station requests in the same stable order used by EnergyState.  Repair
 /// projections reserve only need not already assigned to an earlier bay, so a
 /// second bay cannot consume energy needed by production and refund it after
@@ -1044,81 +1118,25 @@ pub(crate) fn build_station_consumer_requests(
     let mut projections: Vec<RepairProjection> = Vec::new();
     for index in order {
         let module = &inventory.modules[index];
-        match module.definition.module_type {
-            ModuleType::Repair => {
-                if !module.active
-                    || !module.repair.enabled
-                    || module.definition.energy_demand <= 0.0
-                    || !fixed_delta_seconds.is_finite()
-                    || fixed_delta_seconds <= 0.0
-                {
-                    continue;
-                }
-                let Some(target) = module.repair.target else {
-                    continue;
-                };
-                if !valid_repair_target(world, station, target) {
-                    continue;
-                }
-                let projection_index = if let Some(index) = projections
-                    .iter()
-                    .position(|projection| projection.ship == target.ship)
-                {
-                    index
-                } else {
-                    let Some(projection) = RepairProjection::from_world(world, target.ship) else {
-                        continue;
-                    };
-                    projections.push(projection);
-                    projections.len() - 1
-                };
-                let needed = projections[projection_index].need(target).total();
-                if !needed.is_finite() || needed <= 0.0 {
-                    continue;
-                }
-                let requested_energy = (needed / REPAIR_HULL_PER_ENERGY)
-                    .min(module.definition.energy_demand * fixed_delta_seconds);
-                let requested_rate = requested_energy / fixed_delta_seconds;
-                if !requested_rate.is_finite()
-                    || requested_rate <= 0.0
-                    || !requested_energy.is_finite()
-                    || requested_energy <= 0.0
-                {
-                    continue;
-                }
-                requests.push(
-                    EnergyConsumerRequest::new(
-                        ConsumerId::StationModule(station, module.instance_id),
-                        EnergyPriority::RepairProduction,
-                        module.definition.definition_order,
-                        requested_rate,
-                    )
-                    .with_exact_energy(requested_energy),
-                );
-                projections[projection_index].apply_planned_repair(target, requested_energy);
-            }
+        let request = match module.definition.module_type {
+            ModuleType::Repair => repair_module_energy_request(
+                world,
+                station,
+                module,
+                fixed_delta_seconds,
+                &mut projections,
+            ),
             ModuleType::Production => {
-                if let Some(request) =
-                    production_energy_request_capped(module, station, fixed_delta_seconds)
-                {
-                    requests.push(request);
-                }
+                production_energy_request_capped(module, station, fixed_delta_seconds)
             }
             ModuleType::Defense => {
                 // Defense has one authority: its prioritized weapon charge.
+                None
             }
-            _ if module.active
-                && !module.definition.is_weapon()
-                && module.definition.energy_demand > 0.0 =>
-            {
-                requests.push(EnergyConsumerRequest::new(
-                    ConsumerId::StationModule(station, module.instance_id),
-                    module.definition.priority(),
-                    module.definition.definition_order,
-                    module.definition.energy_demand,
-                ));
-            }
-            _ => {}
+            _ => continuous_module_energy_request(station, module),
+        };
+        if let Some(request) = request {
+            requests.push(request);
         }
     }
     requests

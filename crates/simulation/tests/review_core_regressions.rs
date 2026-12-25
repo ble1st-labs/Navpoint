@@ -1066,3 +1066,111 @@ fn invalid_zero_delta_cooldown_advance_is_an_explicit_no_op() {
     assert!(state.cooldown_remaining < 0.35);
     assert!(state.cooldown_remaining > 0.0);
 }
+
+#[test]
+fn stowed_weapon_reinstall_never_regains_stale_triggered_state() {
+    let (mut world, sector) = test_sector();
+    let player = sector.player;
+    dock(&mut world, sector, sector.stations[0]);
+    let id = ship_module_id(&world, player, "turret_pulse_module");
+
+    // Arm the turret fully: module active, hardpoint enabled+triggered.
+    {
+        let mut inventory = world.get_mut::<ModuleInventory>(player).unwrap();
+        inventory.module_mut(id).unwrap().active = true;
+        let hardpoint = &mut inventory.hardpoints[2];
+        hardpoint.enabled = true;
+        hardpoint.triggered = true;
+        hardpoint.ammo = 37;
+        hardpoint.charge = 5.25;
+        hardpoint.cooldown_remaining = 0.2;
+    }
+
+    // Stow the armed weapon.
+    unmount_module(&mut world, player, id).unwrap();
+    let inventory = world.get::<ModuleInventory>(player).unwrap();
+    assert_eq!(inventory.stowed_instances().len(), 1);
+    let stowed = &inventory.stowed_instances()[0];
+    let stowed_hardpoint = stowed.hardpoint.as_ref().unwrap();
+    assert!(stowed_hardpoint.triggered, "snapshot captured armed state");
+    assert!(stowed_hardpoint.enabled, "snapshot captured armed state");
+
+    // Reinstall while the player-wide FIRE intent is off.  The restored
+    // hardpoint must not regain the stale `triggered` gate; ammo, charge,
+    // and cooldown are preserved from the snapshot.
+    let reinstalled = reinstall_module(&mut world, player, id).unwrap();
+    assert_eq!(reinstalled, id);
+    let inventory = world.get::<ModuleInventory>(player).unwrap();
+    let hardpoint = &inventory.hardpoints[2];
+    assert!(
+        !hardpoint.triggered,
+        "reinstalled weapon must not be triggered"
+    );
+    assert_eq!(hardpoint.ammo, 37, "ammo preserved across reinstall");
+    assert_eq!(hardpoint.charge, 5.25, "charge preserved across reinstall");
+    assert_eq!(
+        hardpoint.cooldown_remaining, 0.2,
+        "cooldown preserved across reinstall"
+    );
+    // `enabled` follows the module's `active` flag, matching a fresh mount.
+    let module = inventory.module(id).unwrap();
+    assert_eq!(
+        hardpoint.enabled, module.active,
+        "enabled reconciled with module active state"
+    );
+}
+
+#[test]
+fn registered_npc_receives_modular_weapon_and_energy_phases() {
+    let (mut world, sector) = test_sector();
+    let npc = sector.npcs[0];
+    let player = sector.player;
+
+    // Place the NPC near the player so it stays Active, and give it a
+    // stationary target directly in front of its forward-fixed weapon.
+    let npc_position = position(&world, npc);
+    stationary_target(&mut world, npc, npc_position);
+    let target = sector.npcs[1];
+    let forward = world.get::<Heading>(npc).unwrap().forward();
+    stationary_target(&mut world, target, npc_position + forward * 80.0);
+
+    // Arm the NPC's forward-fixed weapon (hardpoint 0) and assign the target.
+    let module_id = ship_module_id(&world, npc, "fixed_pulse_module");
+    {
+        let mut inventory = world.get_mut::<ModuleInventory>(npc).unwrap();
+        inventory.module_mut(module_id).unwrap().active = true;
+        let hardpoint = &mut inventory.hardpoints[0];
+        hardpoint.enabled = true;
+        hardpoint.triggered = true;
+        hardpoint.target = Some(target);
+    }
+
+    // Ensure the NPC has energy stored for weapon charging.
+    world.get_mut::<EnergyState>(npc).unwrap().set_stored(500.0);
+
+    let hull_before = hull_state(&world, target).unwrap().0;
+    let fires_before = fire_count(&world);
+
+    // Run enough fixed steps for the weapon to charge and fire.  Before the
+    // fix, NPCs were excluded from the modular phases and would never fire.
+    for _ in 0..120 {
+        step(&mut world);
+    }
+
+    let fires_after = fire_count(&world);
+    assert!(
+        fires_after > fires_before,
+        "registered NPC must fire through the modular weapon phases"
+    );
+    let hull_after = hull_state(&world, target).unwrap().0;
+    assert!(
+        hull_after < hull_before,
+        "NPC weapon fire must damage its target"
+    );
+
+    // The player must not have fired spuriously during the same steps.
+    let player_inventory = world.get::<ModuleInventory>(player).unwrap();
+    for hardpoint in &player_inventory.hardpoints {
+        assert!(!hardpoint.triggered, "player weapons remain disarmed");
+    }
+}

@@ -8,6 +8,7 @@ pub mod modules;
 pub mod state;
 pub mod station_modules;
 pub mod turrets;
+pub mod weapon_geometry;
 
 pub use cargo::*;
 pub use commands::*;
@@ -19,6 +20,7 @@ pub use modules::*;
 pub use state::*;
 pub use station_modules::*;
 pub use turrets::*;
+pub use weapon_geometry::*;
 
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -393,6 +395,7 @@ pub fn step(world: &mut World) {
         SectorRegistry::push_unique(&mut registry.npcs, npc);
     }
     let ships = player_ship_entities(sector, &registry);
+    let modular_ships = all_modular_ship_entities(sector, &registry);
     let stations = station_entities(sector, &registry);
 
     // 1. Commands and docking, followed by derived mass/capacities.  A command
@@ -403,7 +406,7 @@ pub fn step(world: &mut World) {
         let input = control_input_for(world, sector.player, *ship, legacy_input);
         toggle_docking(world, *ship, &stations, config, input.dock_requested);
     }
-    for ship in &ships {
+    for ship in &modular_ships {
         recompute_ship_derived(world, *ship);
     }
     // Pre-station command batch: non-cargo commands plus explicit
@@ -412,13 +415,13 @@ pub fn step(world: &mut World) {
     // Post-station cargo (`CargoTransfer`, the documented default) is deferred
     // to phase 7 after station modules.
     let deferred_cargo = execute_queued_before_station(world);
-    for ship in &ships {
+    for ship in &modular_ships {
         recompute_ship_derived(world, *ship);
     }
 
     // 2. Passive cooldowns advance once before requests.  Charge has no
     // independent timer and is advanced only by allocated energy below.
-    for ship in &ships {
+    for ship in &modular_ships {
         advance_ship_weapon_timers(world, *ship, config.fixed_delta_seconds);
     }
     for station in &stations {
@@ -427,7 +430,7 @@ pub fn step(world: &mut World) {
 
     // 3. Targets/requests and prioritized energy.  Propulsion remains the
     // first request/tier; weapon charge is transferred exactly once here.
-    for ship in &ships {
+    for ship in &modular_ships {
         let input = control_input_for(world, sector.player, *ship, legacy_input);
         advance_ship_energy(world, *ship, input, config.fixed_delta_seconds);
     }
@@ -435,13 +438,15 @@ pub fn step(world: &mut World) {
         advance_station_energy(world, *station, config.fixed_delta_seconds);
     }
 
-    // 4. Legacy flight, then 5. target validation/rotation and a stable volley.
+    // 4. Legacy flight for player/dynamic ships only; NPCs are moved by
+    // `update_npcs` in phase 8.  Then 5. target validation/rotation and a
+    // stable volley for every modular ship (including NPCs).
     for ship in &ships {
         let input = control_input_for(world, sector.player, *ship, legacy_input);
         update_player(world, *ship, config, input, bounds);
     }
     let mut shots = Vec::new();
-    for ship in &ships {
+    for ship in &modular_ships {
         solve_ship_weapons(world, *ship, config.fixed_delta_seconds, &mut shots);
     }
     for station in &stations {
@@ -460,7 +465,7 @@ pub fn step(world: &mut World) {
     // pre-station batch in phase 1.  Transfers change holds, followed by the
     // required mass refresh.
     execute_queued_after_station(world, deferred_cargo);
-    for ship in &ships {
+    for ship in &modular_ships {
         recompute_ship_derived(world, *ship);
     }
 
@@ -503,6 +508,22 @@ fn player_ship_entities(sector: TestSector, registry: &SectorRegistry) -> Vec<En
     let mut entities = registry.ships.clone();
     if !entities.contains(&sector.player) {
         entities.push(sector.player);
+    }
+    entities.sort_by_key(|entity| entity.to_bits());
+    entities.dedup();
+    entities
+}
+
+/// Every entity that carries ship-level modular state (player ships, dynamic
+/// ships, and NPCs).  NPCs must participate in the same energy, weapon-timer,
+/// weapon-solving, and derived-stat phases as player ships; only their
+/// movement is driven by `update_npcs` instead of `update_player`.
+fn all_modular_ship_entities(sector: TestSector, registry: &SectorRegistry) -> Vec<Entity> {
+    let mut entities = player_ship_entities(sector, registry);
+    for npc in registry.npcs.iter().chain(sector.npcs.iter()) {
+        if !entities.contains(npc) {
+            entities.push(*npc);
+        }
     }
     entities.sort_by_key(|entity| entity.to_bits());
     entities.dedup();

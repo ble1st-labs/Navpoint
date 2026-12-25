@@ -171,6 +171,35 @@ fn sync_weapon_intent_if_settled(world: &mut World) {
     world.resource_mut::<WeaponControlState>().armed = armed;
 }
 
+/// Remove pending weapon-arming commands from the FIFO queue.  When the
+/// settings modal opens, any FIRE commands queued in a previous frame without
+/// an intervening fixed-step execution must not survive the modal disarm:
+/// otherwise they would execute after the disarm commands and re-arm weapons
+/// while the menu is open.  Only arming commands (`active`/`enabled`/
+/// `triggered` = true) are dropped; disarm and unrelated commands retain
+/// their FIFO order.
+fn clear_pending_weapon_arming_commands(world: &mut World) {
+    let Some(mut queue) = world.get_resource_mut::<CommandQueue>() else {
+        return;
+    };
+    queue.commands.retain(|command| {
+        !matches!(
+            command,
+            SimulationCommand::SetModuleActive { active: true, .. }
+                | SimulationCommand::SetWeaponEnabled { enabled: true, .. }
+                | SimulationCommand::SetWeaponTrigger {
+                    triggered: true,
+                    ..
+                }
+                | SimulationCommand::SetStationDefenseEnabled { enabled: true, .. }
+                | SimulationCommand::SetStationDefenseTrigger {
+                    triggered: true,
+                    ..
+                }
+        )
+    });
+}
+
 /// Process requests in FIFO order.  This is an exclusive system so station
 /// lookup uses the same public simulation helpers as headless users.
 pub(crate) fn process_action_requests(world: &mut World) {
@@ -191,6 +220,7 @@ pub(crate) fn process_action_requests(world: &mut World) {
         .get_resource::<ActionRequests>()
         .is_some_and(|requests| requests.items.contains(&M2Action::Disarm));
     if settings_open && !was_open && !has_disarm_request {
+        clear_pending_weapon_arming_commands(world);
         disarm_weapons(world);
     }
 
@@ -1001,5 +1031,57 @@ mod tests {
             });
         reapply_target_after_mount(&mut world);
         assert!(world.resource::<CommandQueue>().is_empty());
+    }
+
+    #[test]
+    fn menu_open_clears_queued_fire_commands_before_disarm() {
+        let mut world = world();
+        let player = world.resource::<TestSector>().player;
+
+        // Queue FIRE arming commands without executing them (simulating a
+        // frame where no fixed-step ran between the keypress and the menu
+        // opening).
+        toggle_fire(&mut world);
+        assert!(
+            !world.resource::<CommandQueue>().is_empty(),
+            "FIRE commands are pending"
+        );
+
+        // Open the settings menu.  The modal transition must drop the pending
+        // arming commands so they cannot execute after the disarm.
+        world.init_resource::<SettingsState>();
+        world.resource_mut::<SettingsState>().open = true;
+        process_action_requests(&mut world);
+
+        let queue = world.resource::<CommandQueue>();
+        assert!(
+            !queue.commands.iter().any(|command| matches!(
+                command,
+                SimulationCommand::SetModuleActive { active: true, .. }
+                    | SimulationCommand::SetWeaponEnabled { enabled: true, .. }
+                    | SimulationCommand::SetWeaponTrigger {
+                        triggered: true,
+                        ..
+                    }
+            )),
+            "no pending weapon-arming commands may survive the modal opening"
+        );
+
+        // After executing whatever remains, no weapon may be armed.
+        execute_queued(&mut world);
+        let inventory = world.get::<ModuleInventory>(player).unwrap();
+        for hardpoint in &inventory.hardpoints {
+            let Some(module) = hardpoint
+                .module_instance_id
+                .and_then(|id| inventory.module(id))
+            else {
+                continue;
+            };
+            if module.definition.is_weapon() {
+                assert!(!hardpoint.triggered, "weapon must not be triggered");
+                assert!(!hardpoint.enabled, "weapon must not be enabled");
+                assert!(!module.active, "weapon module must not be active");
+            }
+        }
     }
 }

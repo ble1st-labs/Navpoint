@@ -547,16 +547,11 @@ pub(crate) fn log_simulation_state(
     }
 }
 
-/// Drain the append-only M2 streams every Update and retain only the latest
-/// compact feedback strings for the HUD.  No fixed-tick logger is involved.
-/// Successful results clear `last_error` so a recovered command removes the
-/// stale red ERR; results are drained in FIFO order, so an error from a later
-/// command in the same batch is preserved.
-pub(crate) fn drain_m2_events(
-    mut results: ResMut<CommandResults>,
-    mut events: ResMut<CombatEvents>,
-    mut feedback: ResMut<CommandFeedback>,
-) {
+/// Drain command results in FIFO order, updating HUD feedback and logging
+/// each outcome.  Successful results clear `last_error` so a recovered
+/// command removes the stale red ERR; an error from a later command in the
+/// same batch is preserved because results are drained in order.
+fn drain_command_results(results: &mut CommandResults, feedback: &mut CommandFeedback) {
     for result in results.items.drain(..) {
         let command = result.command;
         match result.result {
@@ -583,103 +578,117 @@ pub(crate) fn drain_m2_events(
             }
         }
     }
+}
 
-    for event in events.items.drain(..) {
-        match event {
-            CombatEvent::WeaponFired { shot } => {
-                bevy::log::info!(
-                    target: "navpoint::combat",
-                    owner = ?shot.owner,
-                    target = ?shot.target,
-                    hardpoint_index = shot.hardpoint_index,
-                    weapon_id = shot.weapon_id,
-                    damage = shot.damage,
-                    "Weapon fired"
-                );
-            }
-            CombatEvent::HullDamaged {
-                target,
+/// Log one combat event to the appropriate target stream.
+fn log_combat_event(event: CombatEvent) {
+    match event {
+        CombatEvent::WeaponFired { shot } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                owner = ?shot.owner,
+                target = ?shot.target,
+                hardpoint_index = shot.hardpoint_index,
+                weapon_id = shot.weapon_id,
+                damage = shot.damage,
+                "Weapon fired"
+            );
+        }
+        CombatEvent::HullDamaged {
+            target,
+            requested_damage,
+            applied_damage,
+            hull_remaining,
+        } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                target = ?target,
                 requested_damage,
                 applied_damage,
                 hull_remaining,
-            } => {
-                bevy::log::info!(
-                    target: "navpoint::combat",
-                    target = ?target,
-                    requested_damage,
-                    applied_damage,
-                    hull_remaining,
-                    "Hull damaged"
-                );
-            }
-            CombatEvent::RepairApplied {
-                station,
-                ship,
+                "Hull damaged"
+            );
+        }
+        CombatEvent::RepairApplied {
+            station,
+            ship,
+            hull_repaired,
+            module_hull_repaired,
+        } => {
+            bevy::log::info!(
+                target: "navpoint::station",
+                station = ?station,
+                ship = ?ship,
                 hull_repaired,
                 module_hull_repaired,
-            } => {
-                bevy::log::info!(
-                    target: "navpoint::station",
-                    station = ?station,
-                    ship = ?ship,
-                    hull_repaired,
-                    module_hull_repaired,
-                    "Repair applied"
-                );
-            }
-            CombatEvent::ProductionStarted {
-                station,
-                module_instance_id,
-                recipe,
-            } => {
-                bevy::log::info!(
-                    target: "navpoint::station",
-                    station = ?station,
-                    module_instance_id,
-                    recipe,
-                    "Production started"
-                );
-            }
-            CombatEvent::ProductionCompleted {
-                station,
-                module_instance_id,
-                recipe,
-            } => {
-                bevy::log::info!(
-                    target: "navpoint::station",
-                    station = ?station,
-                    module_instance_id,
-                    recipe,
-                    "Production completed"
-                );
-            }
-            CombatEvent::ProductionOutputPending {
-                station,
-                module_instance_id,
-                recipe,
-            } => {
-                bevy::log::warn!(
-                    target: "navpoint::station",
-                    station = ?station,
-                    module_instance_id,
-                    recipe,
-                    "Production output pending"
-                );
-            }
-            CombatEvent::ProductionOutputDelivered {
-                station,
-                module_instance_id,
-                recipe,
-            } => {
-                bevy::log::info!(
-                    target: "navpoint::station",
-                    station = ?station,
-                    module_instance_id,
-                    recipe,
-                    "Production output delivered"
-                );
-            }
+                "Repair applied"
+            );
         }
+        CombatEvent::ProductionStarted {
+            station,
+            module_instance_id,
+            recipe,
+        } => {
+            bevy::log::info!(
+                target: "navpoint::station",
+                station = ?station,
+                module_instance_id,
+                recipe,
+                "Production started"
+            );
+        }
+        CombatEvent::ProductionCompleted {
+            station,
+            module_instance_id,
+            recipe,
+        } => {
+            bevy::log::info!(
+                target: "navpoint::station",
+                station = ?station,
+                module_instance_id,
+                recipe,
+                "Production completed"
+            );
+        }
+        CombatEvent::ProductionOutputPending {
+            station,
+            module_instance_id,
+            recipe,
+        } => {
+            bevy::log::warn!(
+                target: "navpoint::station",
+                station = ?station,
+                module_instance_id,
+                recipe,
+                "Production output pending"
+            );
+        }
+        CombatEvent::ProductionOutputDelivered {
+            station,
+            module_instance_id,
+            recipe,
+        } => {
+            bevy::log::info!(
+                target: "navpoint::station",
+                station = ?station,
+                module_instance_id,
+                recipe,
+                "Production output delivered"
+            );
+        }
+    }
+}
+
+/// Drain the append-only M2 streams every Update and retain only the latest
+/// compact feedback strings for the HUD.  No fixed-tick logger is involved.
+pub(crate) fn drain_m2_events(
+    mut results: ResMut<CommandResults>,
+    mut events: ResMut<CombatEvents>,
+    mut feedback: ResMut<CommandFeedback>,
+) {
+    drain_command_results(&mut results, &mut feedback);
+    for event in events.items.drain(..) {
+        log_combat_event(event);
     }
 }
 

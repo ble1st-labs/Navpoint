@@ -395,8 +395,16 @@ impl ModuleInventory {
             ModuleSlot::Hardpoint(index) => {
                 // `validate_stowed` proves this snapshot exists and belongs to
                 // this exact instance; never manufacture replacement weapon
-                // state on the reinstall path.
-                let hardpoint = hardpoint.expect("validated stowed hardpoint snapshot");
+                // state on the reinstall path.  Ammo, charge, cooldown, and
+                // aim direction are preserved from the snapshot, but the
+                // firing gates are reconciled with a safe default: a
+                // reinstalled weapon must never regain a stale `triggered`
+                // state that would let it fire while the player-wide FIRE
+                // intent is off.  `enabled` follows the module's `active`
+                // flag exactly like a fresh `install_weapon_state` mount.
+                let mut hardpoint = hardpoint.expect("validated stowed hardpoint snapshot");
+                hardpoint.triggered = false;
+                hardpoint.enabled = module.active;
                 self.hardpoints[index] = hardpoint;
             }
         }
