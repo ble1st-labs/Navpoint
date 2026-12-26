@@ -1,0 +1,873 @@
+{
+  "aliases": [],
+  "asset_id": "ship.concept.02.reparaturwerft",
+  "baseline_geometry": {
+    "body_height": 11.0,
+    "body_width": 17.0,
+    "detail_count": 3,
+    "engine_count": 2,
+    "engine_length": 8.319999694824219,
+    "engine_radius": 1.53000009059906,
+    "length": 52.0,
+    "nose_length": 9.360000610351562,
+    "role": "Shipyard",
+    "tail_height": 5.5,
+    "variant": 1,
+    "wing_chord": 15.600000381469727,
+    "wing_span": 34.0,
+    "wing_sweep_radians": 0.0
+  },
+  "builder": "repair_shipyard_ship",
+  "catalog_source": {
+    "concept_ship_note": "Baseline IDs/counts come from data.rs. Length and dependent geometry/transforms are explicit graybox catalog_proposal values, never simulation_definition.",
+    "geometry_override": "repair_stretched_graybox_v1",
+    "geometry_symbol": "concept_geometry",
+    "hardpoint_symbol": "concept_hardpoint_position",
+    "path": "crates/game/src/model_catalog/data.rs",
+    "role": "ShipRole::Shipyard"
+  },
+  "category": "ship",
+  "design_notes": [
+    "Gestreckter offener Reparaturrahmen: Graybox-Länge 72 statt data.rs-Baseline 52 World-Einheiten (+20, 38.461538 %). nose_length/wing_chord/engine_length und längenabhängige Hardpoint-Positionen werden mit denselben binary32-Formeln neu abgeleitet; IDs, Anzahlen, Richtungen, übrige Geometrie und Loadout bleiben unverändert. Finale evaluierte Bounds stehen separat im Manifest.",
+    "Exakt 0F/2T/0M/3U als catalog_proposal: zwei dorsal vertiefte Slew-Aufnahmen und drei nach −Z öffnende, vertiefte Utility-Bays. Editierbare Außen-/Innenloop-Paneele umschließen die Öffnungen; eingelassene Rahmen, Schienen, Klemmbacken, Slew-Lager und Energie-/Data-Anschlüsse liegen in oder unter der Hüllenebene. Keine Außenringe, SupportLegs, Pedeste oder Klotz-Anbauten.",
+    "Drei separat benannte, auswärts verstagte Reparaturarme mit orangefarbenen Gliedern, Gelenken, Serviceköpfen und flachen Kontaktbacken; drei Ersatzteilkassetten, zwei offene Serviceportale und interne ENG/GEN/CAP/CRG/REP-Baugruppen. Die Arme sind statische Graybox-Verstauung ohne Pivot, Animation oder Simulations-Montage und halten die drei Bay-Öffnungen optisch frei. Keine Bohrer, Drill-, Fräs- oder Schneidrad-Geometrie und keine Mining-Werkzeuge.",
+    "Erhöhte stromlinienförmige BRIDGE mit Viewport, Sensorik, Wartungszugang und Trittstufen; langer offener Fachwerkrahmen, zulaufende Bugwiege, Ausleger und zwei Hecktriebwerke. Turret- und Utility-Aufnahmen bleiben ohne montierte Waffen; keine Weapon-Mounts, Pivots, Muzzles, Anker oder Projektile.",
+    "Interne Modul- und Utility-Zuordnungen stammen aus docs/universal-loadouts.md §6.1; sichtbare Kassetten und Arme sind Graybox-Stauraum/Werkzeugoptik und beweisen keine Kapazität, Kompatibilität oder Reparaturmechanik. Alle Hardpoint-Transforms sind catalog_proposal, keine Simulationsdefinition und keine aus Optik abgeleiteten Spielwerte.",
+    "Performance-Arbeitsziel höchstens etwa 64 Runtime-Mesh-Nodes in LOD0: statische Einzelteile bleiben in der Quelle getrennt, werden aber unter FRAME, DORSAL_HULL, BRIDGE, PROPULSION, REPAIR_SYSTEM und INTERNAL_SYSTEMS sowie den fünf Hardpoint-Frames gruppiert. Der vorhandene Export fasst temporäre Duplikate nach Parent+Material zusammen; tatsächliche Nodes aller LODs werden berichtet.",
+    "Debug-Labels T0/T1/U0/U1/U2 kommen aus diesem Job. Gruppenlokale, ausschließlich temporäre Preview-Anpassungen ergänzen die fehlenden U-/2-Glyphen, entzerren Labels und legen sie als kamera-only Overlay in den Vordergrund, erhöhen den Three-Quarter-Blickwinkel und ergänzen Fill-Light für Three-Quarter/Side; Shared-Pipeline-Dateien, Quelle, Frames und Runtime-GLBs bleiben unverändert. Es ist keine zentrale Detailkamera erforderlich; falls die Standardviews Details nicht ausreichend zeigen, wird das als offener Punkt gemeldet.",
+    "Nur Form-/Technikideen, keine Binärimporte und keine Spielwerte: /home/gerd/space-adventure/docs/stations/shipyard.png; /home/gerd/space-adventure/docs/stations/systems_works.png; /home/gerd/space-adventure/docs/ships/foreman.png; /home/gerd/space-adventure/tools/blender/ship_models.py: hp_turret, hp_shafts, plate, visor, cargo_bay, stripe, arm, jaw, foreman; /home/gerd/space-adventure/tools/blender/station_models.py: shipyard, systems_works; /home/gerd/space-adventure/tools/blender/README.md; Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b. shipyard/systems_works liefern offene Arbeitsbetten, Portale, Modulregale und Leitstände; foreman/arm liefern helle Panelsegmente, orange Funktionskanten und gefaltete Manipulatorglieder. hp_turret/hp_shafts werden nur als Technikreferenz für leere Aufnahmen gelesen; keine Waffen- oder Schachtgeometrie übernommen."
+  ],
+  "geometry": {
+    "body_height": 11.0,
+    "body_width": 17.0,
+    "detail_count": 3,
+    "engine_count": 2,
+    "engine_length": 11.519999504089355,
+    "engine_radius": 1.53000009059906,
+    "length": 72.0,
+    "nose_length": 12.960000991821289,
+    "role": "Shipyard",
+    "tail_height": 5.5,
+    "variant": 1,
+    "wing_chord": 21.600000381469727,
+    "wing_span": 34.0,
+    "wing_sweep_radians": 0.0
+  },
+  "hardpoint_counts": {
+    "external": 0,
+    "fixed": 0,
+    "missile": 0,
+    "turret": 2,
+    "utility": 3
+  },
+  "hardpoints": [
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "ship.concept.02.reparaturwerft.T.0@concept_hardpoint_position+repair_stretched_graybox_v1",
+      "debug": {
+        "label": "T0",
+        "material": "debug_turret"
+      },
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.02.reparaturwerft.T.0",
+      "kind": "Turret",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -5.100000381469727,
+        9.130000114440918,
+        -5.759999752044678
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__SupportLeg",
+          "__OuterRing",
+          "__Pedestal",
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Drill",
+          "__Nozzle"
+        ],
+        "required": true,
+        "required_parts": [
+          "__DorsalPanel",
+          "__RecessLiner",
+          "__LowerRace",
+          "__UpperRace",
+          "__SlewTooth",
+          "__BearingCage",
+          "__EnergyDataConnector",
+          "__AlignmentMark"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "SLEW__ship.concept.02.reparaturwerft.T.0",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "ship.concept.02.reparaturwerft.T.1@concept_hardpoint_position+repair_stretched_graybox_v1",
+      "debug": {
+        "label": "T1",
+        "material": "debug_turret"
+      },
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.02.reparaturwerft.T.1",
+      "kind": "Turret",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        5.100000381469727,
+        9.130000114440918,
+        -5.759999752044678
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__SupportLeg",
+          "__OuterRing",
+          "__Pedestal",
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Drill",
+          "__Nozzle"
+        ],
+        "required": true,
+        "required_parts": [
+          "__DorsalPanel",
+          "__RecessLiner",
+          "__LowerRace",
+          "__UpperRace",
+          "__SlewTooth",
+          "__BearingCage",
+          "__EnergyDataConnector",
+          "__AlignmentMark"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "SLEW__ship.concept.02.reparaturwerft.T.1",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "ship.concept.02.reparaturwerft.U.0@concept_hardpoint_position+repair_stretched_graybox_v1",
+      "debug": {
+        "label": "U0",
+        "material": "debug_utility"
+      },
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.02.reparaturwerft.U.0",
+      "kind": "Utility",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -11.200000762939453,
+        1.3199999332427979,
+        21.600000381469727
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__OuterRing",
+          "__SupportLeg",
+          "__SupportStrut",
+          "__Muzzle",
+          "__Barrel",
+          "__WeaponMount",
+          "__Nozzle",
+          "__Drill",
+          "__CuttingWheel"
+        ],
+        "required": true,
+        "required_parts": [
+          "__Panel",
+          "__RecessWall",
+          "__ClampLeft",
+          "__ClampRight",
+          "__GuideRail",
+          "__EnergyDataConnector",
+          "__QuickConnect",
+          "__RoleInterface",
+          "__RoleKey"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "BAY__ship.concept.02.reparaturwerft.U.0",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "ship.concept.02.reparaturwerft.U.1@concept_hardpoint_position+repair_stretched_graybox_v1",
+      "debug": {
+        "label": "U1",
+        "material": "debug_utility"
+      },
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.02.reparaturwerft.U.1",
+      "kind": "Utility",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        11.200000762939453,
+        1.3199999332427979,
+        21.600000381469727
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__OuterRing",
+          "__SupportLeg",
+          "__SupportStrut",
+          "__Muzzle",
+          "__Barrel",
+          "__WeaponMount",
+          "__Nozzle",
+          "__Drill",
+          "__CuttingWheel"
+        ],
+        "required": true,
+        "required_parts": [
+          "__Panel",
+          "__RecessWall",
+          "__ClampLeft",
+          "__ClampRight",
+          "__GuideRail",
+          "__EnergyDataConnector",
+          "__QuickConnect",
+          "__RoleInterface",
+          "__RoleKey"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "BAY__ship.concept.02.reparaturwerft.U.1",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "ship.concept.02.reparaturwerft.U.2@concept_hardpoint_position+repair_stretched_graybox_v1",
+      "debug": {
+        "label": "U2",
+        "material": "debug_utility"
+      },
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.02.reparaturwerft.U.2",
+      "kind": "Utility",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -11.55000114440918,
+        2.2199997901916504,
+        19.899999618530273
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__OuterRing",
+          "__SupportLeg",
+          "__SupportStrut",
+          "__Muzzle",
+          "__Barrel",
+          "__WeaponMount",
+          "__Nozzle",
+          "__Drill",
+          "__CuttingWheel"
+        ],
+        "required": true,
+        "required_parts": [
+          "__Panel",
+          "__RecessWall",
+          "__ClampLeft",
+          "__ClampRight",
+          "__GuideRail",
+          "__EnergyDataConnector",
+          "__QuickConnect",
+          "__RoleInterface",
+          "__RoleKey"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "BAY__ship.concept.02.reparaturwerft.U.2",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "internal_modules": [
+    {
+      "count": 1,
+      "module": "ENG-L"
+    },
+    {
+      "count": 2,
+      "module": "GEN-L"
+    },
+    {
+      "count": 1,
+      "module": "CAP-L"
+    },
+    {
+      "count": 1,
+      "module": "CRG-M"
+    },
+    {
+      "count": 1,
+      "module": "REP-M"
+    }
+  ],
+  "length_deviation": {
+    "absolute_delta": 20.0,
+    "baseline_hardpoint_positions": [
+      {
+        "id": "ship.concept.02.reparaturwerft.T.0",
+        "local_position": [
+          -5.100000381469727,
+          9.130000114440918,
+          -4.159999847412109
+        ]
+      },
+      {
+        "id": "ship.concept.02.reparaturwerft.T.1",
+        "local_position": [
+          5.100000381469727,
+          9.130000114440918,
+          -4.159999847412109
+        ]
+      },
+      {
+        "id": "ship.concept.02.reparaturwerft.U.0",
+        "local_position": [
+          -11.200000762939453,
+          1.3199999332427979,
+          15.600000381469727
+        ]
+      },
+      {
+        "id": "ship.concept.02.reparaturwerft.U.1",
+        "local_position": [
+          11.200000762939453,
+          1.3199999332427979,
+          15.600000381469727
+        ]
+      },
+      {
+        "id": "ship.concept.02.reparaturwerft.U.2",
+        "local_position": [
+          -11.55000114440918,
+          2.2199997901916504,
+          13.90000057220459
+        ]
+      }
+    ],
+    "baseline_length": 52.0,
+    "bounds_note": "The final evaluated LOD bounds, including nozzles and stowed equipment, are reported separately in the asset manifest; design_length is the concept_geometry parameter, not a fabricated game dimension.",
+    "changed_derived_fields": [
+      "length",
+      "nose_length",
+      "wing_chord",
+      "engine_length",
+      "hardpoint local_position values that depend on length"
+    ],
+    "design_length": 72.0,
+    "hardpoint_derivation": "concept_hardpoint_position() re-evaluated with the documented graybox geometry; catalog_proposal only, never simulation_definition.",
+    "percent_delta": 38.461538,
+    "proposed_hardpoint_positions": [
+      {
+        "id": "ship.concept.02.reparaturwerft.T.0",
+        "local_position": [
+          -5.100000381469727,
+          9.130000114440918,
+          -5.759999752044678
+        ]
+      },
+      {
+        "id": "ship.concept.02.reparaturwerft.T.1",
+        "local_position": [
+          5.100000381469727,
+          9.130000114440918,
+          -5.759999752044678
+        ]
+      },
+      {
+        "id": "ship.concept.02.reparaturwerft.U.0",
+        "local_position": [
+          -11.200000762939453,
+          1.3199999332427979,
+          21.600000381469727
+        ]
+      },
+      {
+        "id": "ship.concept.02.reparaturwerft.U.1",
+        "local_position": [
+          11.200000762939453,
+          1.3199999332427979,
+          21.600000381469727
+        ]
+      },
+      {
+        "id": "ship.concept.02.reparaturwerft.U.2",
+        "local_position": [
+          -11.55000114440918,
+          2.2199997901916504,
+          19.899999618530273
+        ]
+      }
+    ],
+    "reason": "Explicit user direction: a substantially stretched open repair frame, not a compact block.",
+    "unchanged_fields": [
+      "body_width",
+      "body_height",
+      "wing_span",
+      "wing_sweep_radians",
+      "tail_height",
+      "engine_count",
+      "engine_radius",
+      "variant",
+      "detail_count",
+      "hardpoint IDs/counts/directions",
+      "aliases",
+      "loadout"
+    ]
+  },
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach den zitierten Projektdokumenten und ausdrücklicher Stilreferenz; keine importierten Meshes, Texturen, Schriften oder Spielwerte und keine externe Nutzungslizenz behauptet.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "loadout": {
+    "hardpoints": "0F·2T·0M·3U",
+    "internal": "ENG-L; 2×GEN-L; CAP-L; CRG-M; REP-M",
+    "source": "docs/universal-loadouts.md §6.1",
+    "turret": "2×TP-S (SD)",
+    "utility": "3×REP-M"
+  },
+  "module_role": "bauschiff",
+  "performance_target": {
+    "kind": "working_hypothesis_not_game_value",
+    "lod0_runtime_mesh_nodes": 64,
+    "method": "static parent+material grouping in the existing exporter; report actual nodes for every LOD"
+  },
+  "previews": [
+    {
+      "path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "reference_commit": "18c7e717c8bccf218556fd0eb0454be7ee34676b",
+  "reference_sources": [
+    "/home/gerd/space-adventure/docs/stations/shipyard.png",
+    "/home/gerd/space-adventure/docs/stations/systems_works.png",
+    "/home/gerd/space-adventure/docs/ships/foreman.png",
+    "/home/gerd/space-adventure/tools/blender/ship_models.py: hp_turret, hp_shafts, plate, visor, cargo_bay, stripe, arm, jaw, foreman",
+    "/home/gerd/space-adventure/tools/blender/station_models.py: shipyard, systems_works",
+    "/home/gerd/space-adventure/tools/blender/README.md"
+  ],
+  "runtime_prefix": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft",
+  "simulation_note": "Nur Einzelasset-Graybox. Länge 72 statt Baseline 52 und alle abhängigen Transforms sind dokumentiertes catalog_proposal (repair_stretched_graybox_v1), keine Simulationsdefinition, Modulfreigabe oder Laufzeitintegration.",
+  "simulation_refs": [
+    "ship.concept.02.reparaturwerft",
+    "bauschiff",
+    "docs/ship-concepts.md §1",
+    "docs/universal-loadouts.md §6.1",
+    "crates/game/src/model_catalog/data.rs:concept_hardpoint_position"
+  ],
+  "source_path": "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend",
+  "status": "graybox",
+  "utility_assignments": [
+    {
+      "function": "Repair",
+      "hardpoint_id": "ship.concept.02.reparaturwerft.U.0",
+      "module": "REP-M",
+      "rig_status": "stowed_static_graybox_no_pivot_no_simulation_mount",
+      "role_key": "repair"
+    },
+    {
+      "function": "Repair",
+      "hardpoint_id": "ship.concept.02.reparaturwerft.U.1",
+      "module": "REP-M",
+      "rig_status": "stowed_static_graybox_no_pivot_no_simulation_mount",
+      "role_key": "repair"
+    },
+    {
+      "function": "Repair",
+      "hardpoint_id": "ship.concept.02.reparaturwerft.U.2",
+      "module": "REP-M",
+      "rig_status": "stowed_static_graybox_no_pivot_no_simulation_mount",
+      "role_key": "repair"
+    }
+  ],
+  "validation": {
+    "anchors": [],
+    "assembly_rules": [
+      {
+        "count": 2,
+        "lod": "LOD0",
+        "prefix": "SLEW__",
+        "suffix": "__DorsalPanel",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "lod": "LOD0",
+        "prefix": "SLEW__",
+        "suffix": "__LowerRace",
+        "type": "part_count"
+      },
+      {
+        "count": 3,
+        "lod": "LOD0",
+        "prefix": "BAY__",
+        "suffix": "__Panel",
+        "type": "part_count"
+      },
+      {
+        "count": 3,
+        "lod": "LOD0",
+        "prefix": "BAY__",
+        "suffix": "__QuickConnect",
+        "type": "part_count"
+      },
+      {
+        "count": 3,
+        "lod": "LOD0",
+        "prefix": "REPAIR_ARM__",
+        "suffix": "__UpperArm",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "lod": "LOD0",
+        "prefix": "REPAIR__ServicePortal_",
+        "suffix": "__Beam",
+        "type": "part_count"
+      },
+      {
+        "count": 3,
+        "lod": "LOD0",
+        "prefix": "SPARES__Cassette_",
+        "suffix": "__Module",
+        "type": "part_count"
+      },
+      {
+        "count": 1,
+        "lod": "LOD0",
+        "prefix": "INTERNAL__ENG_L_",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "lod": "LOD0",
+        "prefix": "INTERNAL__GEN_L_",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "count": 1,
+        "lod": "LOD0",
+        "prefix": "INTERNAL__CAP_L_",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "count": 1,
+        "lod": "LOD0",
+        "prefix": "INTERNAL__CRG_M_",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "count": 1,
+        "lod": "LOD0",
+        "prefix": "INTERNAL__REP_M_",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "path": "geometry.role",
+        "type": "job_value",
+        "value": "Shipyard"
+      },
+      {
+        "path": "geometry.variant",
+        "type": "job_value",
+        "value": 1
+      },
+      {
+        "path": "geometry.length",
+        "type": "job_value",
+        "value": 72.0
+      },
+      {
+        "path": "geometry.detail_count",
+        "type": "job_value",
+        "value": 3
+      },
+      {
+        "path": "geometry.engine_count",
+        "type": "job_value",
+        "value": 2
+      },
+      {
+        "path": "geometry.wing_sweep_radians",
+        "type": "job_value",
+        "value": 0.0
+      },
+      {
+        "path": "baseline_geometry.length",
+        "type": "job_value",
+        "value": 52.0
+      },
+      {
+        "path": "length_deviation.design_length",
+        "type": "job_value",
+        "value": 72.0
+      },
+      {
+        "path": "hardpoint_counts.fixed",
+        "type": "job_value",
+        "value": 0
+      },
+      {
+        "path": "hardpoint_counts.turret",
+        "type": "job_value",
+        "value": 2
+      },
+      {
+        "path": "hardpoint_counts.missile",
+        "type": "job_value",
+        "value": 0
+      },
+      {
+        "path": "hardpoint_counts.utility",
+        "type": "job_value",
+        "value": 3
+      },
+      {
+        "path": "hardpoint_counts.external",
+        "type": "job_value",
+        "value": 0
+      },
+      {
+        "path": "performance_target.lod0_runtime_mesh_nodes",
+        "type": "job_value",
+        "value": 64
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        8000,
+        20000
+      ],
+      "source": "design.md §7.1 Arbeitshypothese für Standard und vergleichbare mittlere Schiffe; keine Bauschiff-Klassen- oder Spielwertfestlegung"
+    },
+    "debug_hardpoints": {
+      "direction": "-Z"
+    },
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*",
+      "debug",
+      "anchor"
+    ],
+    "hardpoint_mode": "catalog_proposal",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "muzzles": [],
+    "pivots": [],
+    "required_parts": {
+      "LOD0": [
+        "FRAME_MID__KeelSpineLoft",
+        "FRAME_FWD__OpenCradle",
+        "BRIDGE__ArmoredCab",
+        "BRIDGE__ViewportSlit",
+        "SLEW__",
+        "BAY__",
+        "REPAIR__ServicePortal",
+        "REPAIR_ARM__",
+        "SPARES__Cassette",
+        "INTERNAL__CRG_M",
+        "DORSAL_HULL__",
+        "HULL_UTILITY__",
+        "WING_L__ForeSparPrism",
+        "WING_R__ForeSparPrism",
+        "BRIDGE__AccessRung",
+        "SENSOR__Head"
+      ],
+      "LOD1": [
+        "FRAME_MID__KeelSpineLoft",
+        "FRAME_FWD__OpenCradle",
+        "BRIDGE__ArmoredCab",
+        "BRIDGE__ViewportSlit",
+        "SLEW__",
+        "BAY__",
+        "REPAIR__ServicePortal",
+        "REPAIR_ARM__",
+        "SPARES__Cassette",
+        "INTERNAL__CRG_M",
+        "DORSAL_HULL__",
+        "HULL_UTILITY__",
+        "WING_L__ForeSparPrism",
+        "WING_R__ForeSparPrism",
+        "SENSOR__Head"
+      ],
+      "LOD2": [
+        "FRAME_MID__KeelSpineLoft",
+        "FRAME_FWD__OpenCradle",
+        "BRIDGE__ArmoredCab",
+        "BRIDGE__ViewportSlit",
+        "SLEW__",
+        "BAY__",
+        "REPAIR__ServicePortal",
+        "REPAIR_ARM__",
+        "SPARES__Cassette",
+        "INTERNAL__CRG_M",
+        "DORSAL_HULL__",
+        "HULL_UTILITY__",
+        "WING_L__ForeSparPrism",
+        "WING_R__ForeSparPrism"
+      ]
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "debug_collision",
+      "debug_hardpoints"
+    ],
+    "schema_version": 1
+  }
+}

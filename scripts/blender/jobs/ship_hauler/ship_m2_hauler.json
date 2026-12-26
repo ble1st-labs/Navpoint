@@ -21,18 +21,18 @@
   ],
   "geometry": {
     "variant": 0,
-    "length": 48.0,
+    "length": 66.0,
     "body_width": 10.0,
     "body_height": 10.0,
-    "nose_length": 48.0,
+    "nose_length": 66.0,
     "wing_span": 26.0,
-    "wing_chord": 18.0,
+    "wing_chord": 24.0,
     "wing_sweep_radians": 0.32,
     "tail_height": 8.0,
     "engine_count": 2,
     "engine_radius": 1.5,
     "engine_length": 5.0,
-    "engine_center_z": 21.5,
+    "engine_center_z": 33.5,
     "detail_count": 0
   },
   "catalog_geometry_baseline": {
@@ -47,10 +47,10 @@
     "legacy_bounds_max_z": 14.5
   },
   "geometry_deviation": {
-    "length_delta": 20.0,
-    "length_delta_percent": 71.4286,
-    "target_bounds_min_z": -24.0,
-    "target_bounds_max_z": 24.0,
+    "length_delta": 38.0,
+    "length_delta_percent": 135.7143,
+    "target_bounds_min_z": -30.0,
+    "target_bounds_max_z": 36.0,
     "hardpoint_transforms_changed": false,
     "reason": "Verbindliche lange stromlinienförmig-industrielle Pfeilform statt der bisherigen klotzigen Viewer-Silhouette; Hülle und Fairing werden um den unveränderten M2-Frame geformt."
   },

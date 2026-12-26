@@ -417,6 +417,40 @@ def _build_frame(ctx, lod: str, g: dict, parent) -> None:
                      (side_x * rear_hx, center_y + side_y * rear_hy, main_start),
                      0.12, "gunmetal", parent, segments=6)
 
+    # Closed armored industrial hull enclosing the internal salvage/recovery bay.
+    hull_sections = [
+        {"z": front + 0.6, "hx": 2.0, "hy": 1.15, "cy": -height * 0.02, "chamfer": 0.45},
+        {"z": main_start, "hx": width * 0.42, "hy": height * 0.34, "cy": height * 0.08, "chamfer": 0.85},
+        {"z": 0.0, "hx": width * 0.46, "hy": height * 0.38, "cy": height * 0.10, "chamfer": 0.95},
+        {"z": rear * 0.82, "hx": width * 0.45, "hy": height * 0.36, "cy": height * 0.08, "chamfer": 0.90},
+        {"z": rear + 0.4, "hx": width * 0.38, "hy": height * 0.28, "cy": height * 0.04, "chamfer": 0.70},
+    ]
+    if lod == "LOD2":
+        hull_sections = [hull_sections[0], hull_sections[2], hull_sections[-1]]
+    _loft(ctx, lod, "HULL_SHELL__ClosedBody", hull_sections, "gunmetal", parent, bevel)
+    _box(ctx, lod, "HULL_SHELL__KeelPlate", (0.0, -height * 0.30, (main_start + rear) * 0.5),
+         (width * 0.78, 0.85, (rear - main_start) * 0.96), "dark_steel", parent, bevel * 0.5)
+    _box(ctx, lod, "HULL_SHELL__UpperDeck", (0.0, height * 0.44, (main_start + rear) * 0.5),
+         (width * 0.80, 0.65, (rear - main_start) * 0.90), "olive", parent, bevel * 0.5)
+    for side in (-1, 1):
+        label = _side_name(side)
+        _box(ctx, lod, f"HULL_SHELL__SideArmor_{label}",
+             (side * width * 0.46, height * 0.06, (main_start + rear) * 0.48),
+             (0.75, height * 0.52, (rear - main_start) * 0.86), "gunmetal", parent, bevel * 0.5)
+        # Heavy aft salvage/cargo sponsons distinguishing 03 Bergungswerft.
+        sx = side * width * 0.40
+        _loft(ctx, lod, f"HULL_SHELL__CargoSponson_{label}", [
+            {"z": -2.0, "hx": 1.20, "hy": 0.70, "cx": sx, "cy": height * 0.30, "chamfer": 0.28},
+            {"z": 8.0, "hx": 1.85, "hy": 1.15, "cx": sx, "cy": height * 0.34, "chamfer": 0.40},
+            {"z": rear * 0.88, "hx": 1.65, "hy": 1.00, "cx": sx, "cy": height * 0.32, "chamfer": 0.34},
+        ], "olive", parent, bevel * 0.4)
+    # Solid armored turret-deck pedestal closing the gap under DORSAL_HULL.
+    _loft(ctx, lod, "HULL_SHELL__TurretPedestal", [
+        {"z": -10.0, "hx": width * 0.34, "hy": 1.90, "cy": height * 0.62, "chamfer": 0.55},
+        {"z": 0.0, "hx": width * 0.36, "hy": 2.20, "cy": height * 0.64, "chamfer": 0.60},
+        {"z": 10.0, "hx": width * 0.34, "hy": 1.90, "cy": height * 0.62, "chamfer": 0.55},
+    ], "gunmetal", parent, bevel * 0.5)
+
 
 def _build_dorsal_fairing(ctx, lod: str, g: dict, parent, turret_y: float) -> None:
     segment_count = 2 if lod == "LOD0" else 1
@@ -455,67 +489,68 @@ def _build_dorsal_fairing(ctx, lod: str, g: dict, parent, turret_y: float) -> No
 
 
 def _build_bridge(ctx, lod: str, parent) -> None:
+    """Wide, low-profile armored salvage-control bunker integrated into the hull."""
     bevel = 0.045 if lod == "LOD0" else (0.018 if lod == "LOD1" else 0.0)
     pedestal = [
-        {"z": -2.2, "hx": 1.05, "hy": 0.25, "cy": 0.0, "chamfer": 0.08},
-        {"z": 2.2, "hx": 1.05, "hy": 0.25, "cy": 0.0, "chamfer": 0.08},
+        {"z": -2.5, "hx": 1.90, "hy": 0.25, "cy": 0.15, "chamfer": 0.18},
+        {"z": 2.5, "hx": 1.95, "hy": 0.25, "cy": 0.15, "chamfer": 0.18},
     ]
     _loft(ctx, lod, "BRIDGE__Pedestal", pedestal, "dark_steel", parent, bevel)
     sections = [
-        {"z": -2.6, "hx": 1.20, "hy": 0.65, "cy": 2.30, "chamfer": 0.18},
-        {"z": -1.7, "hx": 1.75, "hy": 1.05, "cy": 2.30, "chamfer": 0.26},
-        {"z": 1.7, "hx": 1.75, "hy": 1.05, "cy": 2.30, "chamfer": 0.26},
-        {"z": 2.4, "hx": 1.20, "hy": 0.65, "cy": 2.30, "chamfer": 0.18},
+        {"z": -2.7, "hx": 1.85, "hy": 0.58, "cy": 1.15, "chamfer": 0.22},
+        {"z": -1.6, "hx": 2.30, "hy": 0.78, "cy": 1.15, "chamfer": 0.30},
+        {"z": 1.6, "hx": 2.30, "hy": 0.78, "cy": 1.15, "chamfer": 0.30},
+        {"z": 2.5, "hx": 1.80, "hy": 0.58, "cy": 1.15, "chamfer": 0.22},
     ]
     indices = {"LOD0": [0, 1, 2, 3], "LOD1": [0, 1, 3], "LOD2": [0, 3]}[lod]
     _loft(ctx, lod, "BRIDGE__ArmoredCab", [sections[index] for index in indices],
           "warm_grey", parent, bevel)
-    _box(ctx, lod, "BRIDGE__ViewportSlit", (0.0, 2.55, -2.64),
-         (2.60, 0.34, 0.12), "sensor", parent)
+    _box(ctx, lod, "BRIDGE__ViewportSlit", (0.0, 1.30, -2.74),
+         (3.25, 0.28, 0.12), "sensor", parent)
     if lod != "LOD2":
-        _box(ctx, lod, "BRIDGE__ViewportBrow", (0.0, 2.95, -2.66),
-             (2.90, 0.18, 0.20), "gunmetal", parent, bevel * 0.35)
-        _box(ctx, lod, "BRIDGE__ViewportLowerArmor", (0.0, 2.15, -2.66),
-             (2.75, 0.18, 0.18), "dark_steel", parent)
-    _box(ctx, lod, "BRIDGE__Roof", (0.0, 3.55, 0.10),
-         (3.20, 0.18, 3.40), "gunmetal", parent, bevel * 0.40)
+        _box(ctx, lod, "BRIDGE__ViewportBrow", (0.0, 1.60, -2.76),
+             (3.55, 0.16, 0.20), "gunmetal", parent, bevel * 0.35)
+        _box(ctx, lod, "BRIDGE__ViewportLowerArmor", (0.0, 0.96, -2.76),
+             (3.40, 0.16, 0.18), "dark_steel", parent)
+    _box(ctx, lod, "BRIDGE__Roof", (0.0, 2.02, 0.10),
+         (4.10, 0.18, 3.60), "gunmetal", parent, bevel * 0.40)
     if lod == "LOD0":
-        _box(ctx, lod, "BRIDGE__RoofAccent", (0.0, 3.66, 0.10),
-             (0.38, 0.035, 2.90), "hazard", parent)
+        _box(ctx, lod, "BRIDGE__RoofAccent", (0.0, 2.13, 0.10),
+             (0.46, 0.035, 3.10), "hazard", parent)
     if lod != "LOD2":
         for side in (-1, 1):
-            _box(ctx, lod, f"BRIDGE__Cheek_{side}", (side * 1.72, 2.30, 0.0),
-                 (0.18, 1.50, 3.20), "dark_steel", parent, bevel * 0.30)
+            _box(ctx, lod, f"BRIDGE__Cheek_{side}", (side * 2.26, 1.15, 0.0),
+                 (0.20, 1.15, 3.30), "dark_steel", parent, bevel * 0.30)
     if lod != "LOD2":
-        _box(ctx, lod, "BRIDGE__AccessDoorFrame", (0.0, 2.30, 2.43),
-             (1.65, 1.60, 0.14), "gunmetal", parent)
-    _box(ctx, lod, "BRIDGE__AccessDoor", (0.0, 2.30, 2.53),
-         (1.35, 1.35, 0.12), "utility", parent)
-    rung_count = {"LOD0": 4, "LOD1": 2, "LOD2": 0}[lod]
+        _box(ctx, lod, "BRIDGE__AccessDoorFrame", (0.0, 1.15, 2.53),
+             (1.70, 1.20, 0.14), "gunmetal", parent)
+    _box(ctx, lod, "BRIDGE__AccessDoor", (0.0, 1.15, 2.63),
+         (1.38, 1.00, 0.12), "utility", parent)
+    rung_count = {"LOD0": 3, "LOD1": 2, "LOD2": 0}[lod]
     for index in range(rung_count):
-        y = _lerp(0.55, 2.00, index / max(1, rung_count - 1))
-        _box(ctx, lod, f"BRIDGE__AccessRung_{index}", (-1.90, y, 0.80),
+        y = _lerp(0.35, 1.25, index / max(1, rung_count - 1))
+        _box(ctx, lod, f"BRIDGE__AccessRung_{index}", (-2.42, y, 0.80),
              (0.16, 0.10, 0.85), "warm_grey", parent)
     if lod != "LOD2":
-        _between(ctx, lod, "BRIDGE__AccessRail", (-1.98, 0.45, 0.30),
-                 (-1.98, 2.10, 0.30), 0.045, "warm_grey", parent, segments=6)
-        _between(ctx, lod, "BRIDGE__AccessRailRear", (-1.98, 0.45, 1.30),
-                 (-1.98, 2.10, 1.30), 0.045, "warm_grey", parent, segments=6)
-    _cylinder(ctx, lod, "SENSOR__Mast", (0.0, 4.05, 0.40), 0.10, 1.40,
+        _between(ctx, lod, "BRIDGE__AccessRail", (-2.50, 0.25, 0.30),
+                 (-2.50, 1.35, 0.30), 0.045, "warm_grey", parent, segments=6)
+        _between(ctx, lod, "BRIDGE__AccessRailRear", (-2.50, 0.25, 1.30),
+                 (-2.50, 1.35, 1.30), 0.045, "warm_grey", parent, segments=6)
+    _cylinder(ctx, lod, "SENSOR__Mast", (0.0, 2.45, 0.40), 0.11, 0.72,
               "dark_steel", parent, axis="Y", segments=8)
-    _ellipsoid(ctx, lod, "SENSOR__Head", (0.0, 4.85, 0.40), (0.42, 0.25, 0.50),
+    _ellipsoid(ctx, lod, "SENSOR__Head", (0.0, 2.92, 0.40), (0.42, 0.22, 0.50),
                "warm_grey", parent, segments=8, rings=4 if lod == "LOD0" else 3)
-    _cylinder(ctx, lod, "SENSOR__Optic", (0.0, 4.85, -0.12), 0.18, 0.12,
+    _cylinder(ctx, lod, "SENSOR__Optic", (0.0, 2.92, -0.10), 0.18, 0.12,
               "sensor", parent, segments=12, minimum=6)
     if lod != "LOD2":
-        _between(ctx, lod, "SENSOR__Antenna", (0.0, 5.10, 0.40),
-                 (0.0, 5.80, 0.40), 0.04, "utility", parent, segments=6)
+        _between(ctx, lod, "SENSOR__Antenna", (0.0, 3.12, 0.40),
+                 (0.0, 3.60, 0.40), 0.04, "utility", parent, segments=6)
     if lod == "LOD0":
-        _ring(ctx, lod, "SENSOR__DishRim", (0.0, 5.15, 0.55), 0.48, 0.36, 0.08,
+        _ring(ctx, lod, "SENSOR__DishRim", (0.0, 3.15, 0.55), 0.44, 0.32, 0.08,
               "warm_grey", parent, axis=(0.30, 1.0, -0.20), segments=12)
         for side in (-1, 1):
-            _box(ctx, lod, f"SENSOR__RecoveryPod_{side}", (side * 0.40, 4.85, 0.35),
-                 (0.22, 0.30, 0.55), "utility", parent)
+            _box(ctx, lod, f"SENSOR__RecoveryPod_{side}", (side * 0.40, 2.92, 0.35),
+                 (0.22, 0.26, 0.52), "utility", parent)
 
 
 def _build_propulsion(ctx, lod: str, g: dict, parent) -> None:

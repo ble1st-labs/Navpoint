@@ -1,0 +1,234 @@
+{
+  "asset_id": "weapon.missile_1.s",
+  "aliases": [],
+  "builder": "modular_weapon",
+  "category": "weapon",
+  "weapon_family": "missile",
+  "size": "S",
+  "status": "graybox",
+  "geometry": {
+    "body_dimensions": [
+      1.3,
+      1.15,
+      3.0
+    ]
+  },
+  "base": {
+    "radius": 0.85,
+    "height": 0.45
+  },
+  "design_notes": [
+    "Small 2x2 missile launch pod concept.",
+    "No damage, mass or energy value is inferred from geometry."
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Original procedural Navpoint graybox geometry; no third-party assets.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.missile_1.s.three_quarter.png",
+      "view": "three_quarter"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/weapons/weapon.missile_1.s",
+  "source_path": "assets/blender/weapons/weapon.missile_1.s.blend",
+  "simulation_refs": [],
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "none",
+    "hardpoint_rules": [],
+    "mounts": [
+      {
+        "id": "Mount",
+        "role": "mount",
+        "parent": null,
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "mount_type": "MissileLauncher",
+          "canonical_forward": "-Z",
+          "transform_source": "asset_graybox_geometry"
+        }
+      }
+    ],
+    "pivots": [
+      {
+        "id": "PIVOT_YAW",
+        "role": "pivot_yaw",
+        "parent": "Mount",
+        "local_position": [
+          0.0,
+          0.45,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "min": -3.141592653589793,
+        "max": 3.141592653589793,
+        "rest": 0.0,
+        "source": "asset_rig_graybox_not_simulation_limit",
+        "convention": "right-handed positive about -Y; positive yaw aims toward +X"
+      },
+      {
+        "id": "PIVOT_PITCH",
+        "role": "pivot_pitch",
+        "parent": "PIVOT_YAW",
+        "local_position": [
+          0.0,
+          0.72,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "min": -1.0,
+        "max": 1.0,
+        "rest": 0.0,
+        "source": "asset_rig_graybox_not_simulation_limit",
+        "convention": "right-handed positive about +X; positive pitch aims toward +Y"
+      }
+    ],
+    "muzzles": [
+      {
+        "id": "MUZZLE_weapon.missile_1.s_0",
+        "parent": "PIVOT_PITCH",
+        "local_position": [
+          -0.26,
+          -0.18,
+          -1.25
+        ],
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "role": "launch_cell",
+        "transform_source": "asset_graybox_geometry"
+      },
+      {
+        "id": "MUZZLE_weapon.missile_1.s_1",
+        "parent": "PIVOT_PITCH",
+        "local_position": [
+          -0.26,
+          0.22,
+          -1.25
+        ],
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "role": "launch_cell",
+        "transform_source": "asset_graybox_geometry"
+      },
+      {
+        "id": "MUZZLE_weapon.missile_1.s_2",
+        "parent": "PIVOT_PITCH",
+        "local_position": [
+          0.26,
+          -0.18,
+          -1.25
+        ],
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "role": "launch_cell",
+        "transform_source": "asset_graybox_geometry"
+      },
+      {
+        "id": "MUZZLE_weapon.missile_1.s_3",
+        "parent": "PIVOT_PITCH",
+        "local_position": [
+          0.26,
+          0.22,
+          -1.25
+        ],
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "role": "launch_cell",
+        "transform_source": "asset_graybox_geometry"
+      }
+    ],
+    "anchors": [],
+    "forbidden_roles": [
+      "hardpoint",
+      "debug"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "BASE__Flange",
+        "POD__MainCase",
+        "CELL_0__Tube"
+      ]
+    },
+    "assembly_rules": [],
+    "budget": {
+      "lod0_triangles": [
+        120,
+        1100
+      ],
+      "source": "design.md mobile-first weapon budget (Core-M6 / A15)"
+    },
+    "required_views": [
+      "three_quarter"
+    ]
+  }
+}

@@ -9,50 +9,50 @@
   "bounds": {
     "COLLISION": {
       "max": [
-        1.0284051895141602,
-        2.6999998092651367,
-        2.5999999046325684
+        1.2000000476837158,
+        2.5,
+        2.450000047683716
       ],
       "min": [
-        -1.0284051895141602,
-        -0.12500005960464478,
-        -2.5999999046325684
+        -1.2000000476837158,
+        -0.1000000536441803,
+        -2.6499998569488525
       ]
     },
     "LOD0": {
       "max": [
-        0.949999988079071,
-        2.4000000953674316,
-        2.5
+        1.100000023841858,
+        2.369999885559082,
+        2.25
       ],
       "min": [
-        -0.949999988079071,
-        -2.9802322387695312e-08,
-        -2.5
+        -1.100000023841858,
+        -4.470348358154297e-08,
+        -2.509999990463257
       ]
     },
     "LOD1": {
       "max": [
-        0.949999988079071,
-        2.4000000953674316,
-        2.5
+        1.059999942779541,
+        2.369999885559082,
+        2.25
       ],
       "min": [
-        -0.949999988079071,
-        -2.9802322387695312e-08,
-        -2.5
+        -1.059999942779541,
+        -4.470348358154297e-08,
+        -2.509999990463257
       ]
     },
     "LOD2": {
       "max": [
-        0.949999988079071,
-        2.4000000953674316,
-        2.5
+        1.059999942779541,
+        2.119999885559082,
+        2.25
       ],
       "min": [
-        -0.949999988079071,
-        -2.9802322387695312e-08,
-        -2.5
+        -1.059999942779541,
+        -4.470348358154297e-08,
+        -2.509999990463257
       ]
     },
     "coordinate_system": "+Y up, -Z forward, +X right",
@@ -74,15 +74,7 @@
         "modifiers": [
           "EXPORT_Triangulate"
         ],
-        "name": "COL__turret_pulse__YawHousing",
-        "triangles": 12,
-        "vertices": 8
-      },
-      {
-        "modifiers": [
-          "EXPORT_Triangulate"
-        ],
-        "name": "COL__turret_pulse__CompactEmitter",
+        "name": "COL__turret_pulse__Cupola",
         "triangles": 12,
         "vertices": 8
       }
@@ -90,10 +82,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/reference/turret_pulse_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "409a5afb973644391d6ac47849e296794a2430772e08e077677d2b038087f193",
-    "triangles": 44
+    "sha256": "56d8e2ab6988736f71377bd0239bb303f7114c896f6d8826b715461700820e06",
+    "triangles": 32
   },
-  "content_hash": "0d3b8fa94278ed80878e4d60087fda6f6c7b0824be29c0e5cc5ac12086e7d49b",
+  "content_hash": "750cf7b523c83730dad061c69d071f57bfbdf60ae4b1e8ed836b5811cc089b4c",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -121,67 +113,75 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/reference/turret_pulse.lod0.glb",
-      "sha256": "0d3b8fa94278ed80878e4d60087fda6f6c7b0824be29c0e5cc5ac12086e7d49b",
-      "triangles": 1004,
-      "vertices": 552
+      "sha256": "750cf7b523c83730dad061c69d071f57bfbdf60ae4b1e8ed836b5811cc089b4c",
+      "triangles": 312,
+      "vertices": 176
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/reference/turret_pulse.lod1.glb",
-      "sha256": "742d350349f943ff6c7b235627f8790ac995c310138612155a16d5b7b794b913",
-      "triangles": 592,
-      "vertices": 332
+      "sha256": "d70d7da8023e702c796368e5c19cd60784e5e1b6724335961484e6c8450f23da",
+      "triangles": 224,
+      "vertices": 128
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/reference/turret_pulse.lod2.glb",
-      "sha256": "552358784e625c6529ac3928f67475f590843f177914b606b1544c5f8f400bc6",
-      "triangles": 372,
-      "vertices": 204
+      "sha256": "5e084cf5d0762a4e797af5ba3ed6b495ecf947faa7b9c5caf2a8538207313285",
+      "triangles": 100,
+      "vertices": 60
     }
   },
   "materials": {
     "atlas": null,
     "items": [
       {
-        "base_color_hex": "#20262B",
+        "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.52,
+        "metallic": 0.58,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.5
+        "roughness": 0.44
       },
       {
-        "base_color_hex": "#55C9E8",
-        "emission_strength": 2.2,
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
         "metallic": 0.1,
         "name": "NP_EngineCyan",
         "role": "engine",
-        "roughness": 0.3
+        "roughness": 0.26
       },
       {
-        "base_color_hex": "#3A4148",
+        "base_color_hex": "#4C5660",
         "emission_strength": 0.0,
-        "metallic": 0.18,
+        "metallic": 0.24,
         "name": "NP_Gunmetal",
         "role": "gunmetal",
-        "roughness": 0.64
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#173B4D",
-        "emission_strength": 0.35,
-        "metallic": 0.38,
+        "base_color_hex": "#5B644C",
+        "emission_strength": 0.0,
+        "metallic": 0.14,
+        "name": "NP_MilitaryOlive",
+        "role": "olive",
+        "roughness": 0.7
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.22
+        "roughness": 0.14
       },
       {
-        "base_color_hex": "#B8B9B2",
+        "base_color_hex": "#C4C6BF",
         "emission_strength": 0.0,
-        "metallic": 0.16,
+        "metallic": 0.18,
         "name": "NP_WarmGrey",
         "role": "warm_grey",
-        "roughness": 0.6
+        "roughness": 0.56
       }
     ],
     "textures": [],
@@ -193,15 +193,15 @@
       "frame": "Mount",
       "id": "Mount",
       "local_position": [
-        0,
-        0,
-        0
+        0.0,
+        0.0,
+        0.0
       ],
       "local_rotation_quaternion_xyzw": [
-        0,
-        0,
-        0,
-        1
+        0.0,
+        0.0,
+        0.0,
+        1.0
       ],
       "mount_type": "RotatingTurret",
       "parent": "ASSET__turret_pulse",
@@ -237,48 +237,48 @@
   "output": "assets/runtime/reference/turret_pulse.lod0.glb",
   "outputs": [
     {
-      "bytes": 62692,
+      "bytes": 27732,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/reference/turret_pulse.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 10,
-      "sha256": "0d3b8fa94278ed80878e4d60087fda6f6c7b0824be29c0e5cc5ac12086e7d49b",
+      "runtime_mesh_nodes": 9,
+      "sha256": "750cf7b523c83730dad061c69d071f57bfbdf60ae4b1e8ed836b5811cc089b4c",
       "source": "assets/blender/reference/turret_pulse.blend",
-      "source_part_count": 28
+      "source_part_count": 11
     },
     {
-      "bytes": 42052,
+      "bytes": 22964,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/reference/turret_pulse.lod1.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 10,
-      "sha256": "742d350349f943ff6c7b235627f8790ac995c310138612155a16d5b7b794b913",
+      "runtime_mesh_nodes": 8,
+      "sha256": "d70d7da8023e702c796368e5c19cd60784e5e1b6724335961484e6c8450f23da",
       "source": "assets/blender/reference/turret_pulse.blend",
-      "source_part_count": 21
+      "source_part_count": 9
     },
     {
-      "bytes": 30480,
+      "bytes": 13076,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/reference/turret_pulse.lod2.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 9,
-      "sha256": "552358784e625c6529ac3928f67475f590843f177914b606b1544c5f8f400bc6",
+      "runtime_mesh_nodes": 5,
+      "sha256": "5e084cf5d0762a4e797af5ba3ed6b495ecf947faa7b9c5caf2a8538207313285",
       "source": "assets/blender/reference/turret_pulse.blend",
-      "source_part_count": 12
+      "source_part_count": 5
     },
     {
-      "bytes": 6360,
+      "bytes": 5016,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/reference/turret_pulse_collision.glb",
       "role": "collision",
-      "runtime_mesh_nodes": 3,
-      "sha256": "409a5afb973644391d6ac47849e296794a2430772e08e077677d2b038087f193",
+      "runtime_mesh_nodes": 2,
+      "sha256": "56d8e2ab6988736f71377bd0239bb303f7114c896f6d8826b715461700820e06",
       "source": "assets/blender/reference/turret_pulse.blend",
-      "source_part_count": 3
+      "source_part_count": 2
     }
   ],
   "pivots": [
@@ -339,11 +339,11 @@
   ],
   "previews": [
     {
-      "bytes": 220431,
+      "bytes": 249755,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/reference/turret_pulse.three_quarter.png",
-      "sha256": "bc12844d68d08eee20ec62978451e5c854a8f17446aaad69dc59480f2301c0d4",
+      "sha256": "638f9039d7797d0479561547ce0f025756272cbe450ca9fcf2638ced57a9df82",
       "source": [
         "assets/blender/reference/turret_pulse.blend"
       ],
@@ -363,8 +363,7 @@
   "source_editability": {
     "collision_objects": [
       "COL__turret_pulse__Base",
-      "COL__turret_pulse__YawHousing",
-      "COL__turret_pulse__CompactEmitter"
+      "COL__turret_pulse__Cupola"
     ],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
@@ -395,13 +394,13 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 67,
+    "separate_mesh_parts": 30,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
-    "unapplied_bevel_modifiers": 5,
-    "unapplied_triangulate_modifiers": 67
+    "unapplied_bevel_modifiers": 0,
+    "unapplied_triangulate_modifiers": 30
   },
-  "source_sha256": "0dea25e7bb2a67883032eb87767e7005fe2bd4631b462e1315937f5c562b2752",
+  "source_sha256": "27ec27bb23fb89271df45f3598b67e6f65e8cce1de4c83d9e42f7997739a14d8",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

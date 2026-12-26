@@ -445,39 +445,43 @@ def _build_tail(ctx, lod, geometry, parent):
 
 
 def _build_bridge(ctx, lod, parent):
-    bevel = 0.035 if lod == "LOD0" else 0.0
+    """Fighter-jet teardrop bubble canopy scaled confidently for readability."""
+    bevel = 0.02 if lod == "LOD0" else 0.0
     _loft(ctx, lod, "BRIDGE__Pedestal", [
-        {"z": -2.20, "hx": 1.05, "hy": 0.20, "cy": 0.15, "chamfer": 0.05},
-        {"z": 2.20, "hx": 1.05, "hy": 0.20, "cy": 0.15, "chamfer": 0.05},
+        {"z": -3.15, "hx": 0.52, "hy": 0.14, "cy": 0.00, "chamfer": 0.10},
+        {"z": -1.35, "hx": 0.98, "hy": 0.18, "cy": 0.06, "chamfer": 0.18},
+        {"z": 1.35, "hx": 0.92, "hy": 0.18, "cy": 0.06, "chamfer": 0.18},
+        {"z": 3.05, "hx": 0.42, "hy": 0.14, "cy": 0.00, "chamfer": 0.10},
     ], "dark_steel", parent, bevel)
     rows = [
-        {"z": -2.60, "hx": 0.92, "hy": 0.38, "cy": 0.60, "chamfer": 0.12},
-        {"z": -1.80, "hx": 1.25, "hy": 0.60, "cy": 0.60, "chamfer": 0.18},
-        {"z": 1.80, "hx": 1.25, "hy": 0.60, "cy": 0.60, "chamfer": 0.18},
-        {"z": 2.60, "hx": 0.92, "hy": 0.38, "cy": 0.60, "chamfer": 0.12},
+        {"z": -3.00, "hx": 0.38, "hy": 0.16, "cy": 0.16, "chamfer": 0.12},
+        {"z": -1.65, "hx": 0.78, "hy": 0.46, "cy": 0.46, "chamfer": 0.30},
+        {"z": -0.20, "hx": 0.88, "hy": 0.58, "cy": 0.58, "chamfer": 0.36},
+        {"z": 1.15, "hx": 0.72, "hy": 0.44, "cy": 0.44, "chamfer": 0.30},
+        {"z": 2.80, "hx": 0.32, "hy": 0.16, "cy": 0.16, "chamfer": 0.10},
     ]
-    indices = {"LOD0": [0, 1, 2, 3], "LOD1": [0, 1, 3], "LOD2": [0, 3]}[lod]
-    _loft(ctx, lod, "BRIDGE__StreamlinedCab", [rows[index] for index in indices], "gunmetal", parent, bevel)
-    _box(ctx, lod, "BRIDGE__Viewport", (0.0, 0.67, -2.64), (1.65, 0.28, 0.10), "sensor", parent)
-    _box(ctx, lod, "BRIDGE__ViewportBrow", (0.0, 0.93, -2.65), (1.90, 0.14, 0.16), "warm_grey", parent, bevel)
-    _box(ctx, lod, "BRIDGE__ViewportLowerArmor", (0.0, 0.40, -2.65), (1.80, 0.12, 0.14), "dark_steel", parent)
-    _ring(ctx, lod, "BRIDGE__SensorRing", (0.0, 1.18, 0.30), 0.26, 0.15, 0.12,
-          "warm_grey", parent, axis="Y", segments=12, minimum=6)
-    _ellipsoid(ctx, lod, "BRIDGE__SensorOptic", (0.0, 1.32, 0.30), (0.17, 0.14, 0.17),
-               "sensor", parent, segments=8, rings=4)
+    indices = {"LOD0": [0, 1, 2, 3, 4], "LOD1": [0, 1, 2, 4], "LOD2": [0, 2, 4]}[lod]
+    _loft(ctx, lod, "BRIDGE__StreamlinedCab", [rows[index] for index in indices], "sensor", parent, bevel)
+    _box(ctx, lod, "BRIDGE__Viewport", (0.0, 0.40, -2.15), (0.80, 0.26, 0.86), "sensor", parent,
+         rotation=Matrix.Rotation(0.32, 4, "X"))
     if lod != "LOD2":
-        _box(ctx, lod, "BRIDGE__MaintenancePanel", (0.0, 0.60, 2.64), (1.35, 0.55, 0.10), "warm_grey", parent)
-    rung_count = {"LOD0": 3, "LOD1": 2, "LOD2": 1}[lod]
-    for index in range(rung_count):
-        _box(ctx, lod, f"BRIDGE__AccessRung_{index}", (1.34, -0.20 + index * 0.28, 0.75),
-             (0.14, 0.08, 0.72), "warm_grey", parent)
-    if lod == "LOD0":
-        for z in (0.42, 1.08):
-            _between(ctx, lod, f"BRIDGE__AccessRail_{z}", (1.38, -0.30, z), (1.38, 0.55, z),
-                     0.035, "warm_grey", parent, segments=6)
-    elif lod == "LOD1":
-        _between(ctx, lod, "BRIDGE__AccessRail", (1.38, -0.30, 0.42), (1.38, 0.40, 0.42),
-                 0.035, "warm_grey", parent, segments=6)
+        _loft(ctx, lod, "BRIDGE__ViewportBrow", [
+            {"z": -1.70, "hx": 0.84, "hy": 0.07, "cy": 0.76, "chamfer": 0.04},
+            {"z": -1.45, "hx": 0.86, "hy": 0.07, "cy": 0.88, "chamfer": 0.04},
+        ], "gunmetal", parent, 0.0)
+        _loft(ctx, lod, "BRIDGE__RearFairing", [
+            {"z": 1.40, "hx": 0.62, "hy": 0.18, "cy": 0.32, "chamfer": 0.10},
+            {"z": 3.30, "hx": 0.32, "hy": 0.12, "cy": 0.10, "chamfer": 0.08},
+        ], "gunmetal", parent, bevel)
+    for side in (-1, 1):
+        # Twin angular fighter-jet intake cowlings flanking the canopy.
+        _loft(ctx, lod, f"BRIDGE__Intake_{'R' if side > 0 else 'L'}", [
+            {"z": -2.00, "hx": 0.34, "hy": 0.26, "cx": side * 1.62, "cy": -0.04, "chamfer": 0.08},
+            {"z": 0.50, "hx": 0.44, "hy": 0.34, "cx": side * 1.78, "cy": 0.00, "chamfer": 0.10},
+            {"z": 3.20, "hx": 0.30, "hy": 0.24, "cx": side * 1.56, "cy": -0.06, "chamfer": 0.08},
+        ], "dark_steel", parent, bevel * 0.5)
+    _ellipsoid(ctx, lod, "BRIDGE__SensorOptic", (0.0, 0.48, 1.85), (0.12, 0.10, 0.14),
+               "sensor", parent, segments=8, rings=4)
 
 
 def _build_engine(ctx, lod, geometry, design, parent, label, side):

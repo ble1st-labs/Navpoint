@@ -7,6 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 import components
+import weapon_kit as wk
 from simulation import load_hardpoints
 
 
@@ -138,41 +139,41 @@ def _ship_socket(ctx, lod, frame, definition):
     kind = definition["hardpoint_type"]
     prefix = f"SOCKET__{hp_id}"
     if kind in ("FixedForward", "External"):
-        # Open rectangular weapon cradle, deliberately no round collar or bore.
-        hx = 1.05 if kind == "FixedForward" else 0.95
-        hy = 0.72 if kind == "FixedForward" else 0.68
-        front_z, rear_z = -0.20, 0.95
+        # Flush rectangular weapon cradle integrated into the nose/wingtip hull.
+        hx = 0.88 if kind == "FixedForward" else 0.78
+        hy = 0.56 if kind == "FixedForward" else 0.54
+        front_z, rear_z = 0.10, 1.25
         cradle = f"CRADLE__{hp_id}"
-        _rectangular_frame(ctx, lod, f"{cradle}__FrontFrame", frame, hx, hy, front_z, 0.18, 0.28, "warm_grey")
-        _rectangular_frame(ctx, lod, f"{cradle}__RearFrame", frame, hx + 0.12, hy + 0.12, rear_z, 0.20, 0.26, "dark_steel")
+        _rectangular_frame(ctx, lod, f"{cradle}__FrontFrame", frame, hx, hy, front_z, 0.14, 0.22, "warm_grey")
+        _rectangular_frame(ctx, lod, f"{cradle}__RearFrame", frame, hx + 0.08, hy + 0.08, rear_z, 0.16, 0.22, "dark_steel")
         for side_x in (-1, 1):
             for side_y in (-1, 1):
-                _box(ctx, lod, f"{cradle}__LongitudinalRail_{side_x}_{side_y}", (side_x * hx, side_y * hy, (front_z + rear_z) * 0.5), (0.14, 0.14, rear_z - front_z + 0.30), "gunmetal", frame)
+                _box(ctx, lod, f"{cradle}__LongitudinalRail_{side_x}_{side_y}", (side_x * hx, side_y * hy, (front_z + rear_z) * 0.5), (0.12, 0.12, rear_z - front_z + 0.16), "gunmetal", frame)
                 if lod == "LOD0":
-                    _box(ctx, lod, f"{cradle}__FrameFastener_{side_x}_{side_y}", (side_x * hx, side_y * hy, front_z - 0.18), (0.22, 0.22, 0.12), "warm_grey", frame)
+                    _box(ctx, lod, f"{cradle}__FrameFastener_{side_x}_{side_y}", (side_x * hx, side_y * hy, front_z - 0.10), (0.16, 0.16, 0.10), "warm_grey", frame)
         if lod != "LOD2":
             for side in (-1, 1):
-                _box(ctx, lod, f"{cradle}__GuideRail_{side}", (side * hx, 0, 0.35), (0.18, 0.24, 1.85), "warm_grey", frame)
+                _box(ctx, lod, f"{cradle}__GuideRail_{side}", (side * hx, 0, 0.65), (0.14, 0.20, 1.10), "warm_grey", frame)
 
-        # Rear rectangular energy connector and contacts, never a front nozzle.
-        connector_x = hx + 0.38
+        # Rear rectangular energy connector recessed inside the cradle bay.
+        connector_x = hx - 0.18
         connector_y = -hy * 0.35
-        _box(ctx, lod, f"{cradle}__RearEnergyConnector", (connector_x, connector_y, rear_z + 0.10), (0.58, 0.46, 0.62), "utility", frame, 0.03 if lod == "LOD0" else 0.0)
-        _box(ctx, lod, f"{cradle}__EnergyCable", (hx + 0.12, -hy - 0.18, rear_z + 0.25), (0.70, 0.14, 0.14), "utility", frame)
+        _box(ctx, lod, f"{cradle}__RearEnergyConnector", (connector_x, connector_y, rear_z + 0.08), (0.42, 0.36, 0.44), "utility", frame, 0.02 if lod == "LOD0" else 0.0)
+        _box(ctx, lod, f"{cradle}__EnergyCable", (hx - 0.04, -hy * 0.85, rear_z + 0.12), (0.48, 0.12, 0.12), "utility", frame)
         if lod == "LOD0":
             for index in (-1, 1):
-                _box(ctx, lod, f"{cradle}__EnergyContact_{index}", (connector_x, connector_y + index * 0.14, rear_z + 0.48), (0.12, 0.10, 0.28), "warm_grey", frame)
+                _box(ctx, lod, f"{cradle}__EnergyContact_{index}", (connector_x, connector_y + index * 0.12, rear_z + 0.32), (0.10, 0.08, 0.22), "warm_grey", frame)
 
-        # Offset physical alignment pin and arrow-shaped -Z tip.
-        pin_y = hy + 0.24
-        _box(ctx, lod, f"{cradle}__AlignmentPin", (0, pin_y, 0.30), (0.16, 0.16, 1.55), "warm_grey", frame)
-        _box(ctx, lod, f"{cradle}__AlignmentRearBlock", (0, pin_y, 1.0), (0.32, 0.28, 0.30), "dark_steel", frame)
+        # Flush inner alignment pin and short -Z arrow tip.
+        pin_y = hy - 0.10
+        _box(ctx, lod, f"{cradle}__AlignmentPin", (0, pin_y, 0.60), (0.12, 0.12, 0.95), "warm_grey", frame)
+        _box(ctx, lod, f"{cradle}__AlignmentRearBlock", (0, pin_y, 1.10), (0.24, 0.20, 0.22), "dark_steel", frame)
         _loft(ctx, lod, f"{cradle}__AlignmentForwardTip", [
-            {"z": -0.95, "hx": 0.025, "hy": 0.025, "cy": pin_y, "chamfer": 0.005},
-            {"z": -0.55, "hx": 0.15, "hy": 0.15, "cy": pin_y, "chamfer": 0.03},
+            {"z": -0.18, "hx": 0.025, "hy": 0.025, "cy": pin_y, "chamfer": 0.005},
+            {"z": 0.12, "hx": 0.12, "hy": 0.12, "cy": pin_y, "chamfer": 0.02},
         ], "hazard", frame)
         if kind == "External":
-            _box(ctx, lod, f"{cradle}__WingSupport", (-0.85, 0, 0.85), (1.70, 0.42, 0.42), "dark_steel", frame)
+            _box(ctx, lod, f"{cradle}__WingSupport", (-1.10, 0, 1.05), (1.80, 0.56, 0.80), "dark_steel", frame)
     else:
         # Open slew bearing: races, teeth, roller cages and legs around a free bore.
         slew = f"SLEW__{hp_id}"
@@ -207,8 +208,8 @@ def build_standard(ctx):
     }:
         raise ValueError("Standard reference dimensions differ from the M2 catalog contract")
     hull = ctx.empty("HULL", "assembly")
-    bridge = ctx.empty("BRIDGE", "assembly", location=(1.6, 0.0, -1.8))
-    sensor = ctx.empty("SENSOR_MAST", "assembly", parent=bridge, location=(-1.8, 6.1, 0.8))
+    bridge = ctx.empty("BRIDGE", "assembly", location=(0.0, 0.0, -2.0))
+    sensor = ctx.empty("SENSOR_MAST", "assembly", parent=bridge, location=(0.0, 4.5, 1.0))
     engines = {
         side: ctx.empty(f"ENGINE_{'R' if side > 0 else 'L'}", "assembly", location=(side * 4.0, 0.0, 12.0))
         for side in (-1, 1)
@@ -257,18 +258,26 @@ def build_standard(ctx):
         _box(ctx, lod, "HULL__DorsalSpine", (0, 3.15, 3.0), (1.4, 0.45, 15.0), "dark_steel", hull, bevel)
 
         for side in (-1, 1):
-            points = [(4, 1.5), (13, 3.0), (13, 10.5), (4, 10.5)]
+            # Swept arrow wing-root strake replacing the blocky rectangle wing.
+            points = [(3.8, -1.5), (12.8, 4.2), (13.0, 9.8), (4.0, 11.2)]
             if side < 0:
                 points = [(-x, z) for x, z in reversed(points)]
-            _prism(ctx, lod, f"WING_{side}__Main", points, -0.4, 0.8, "olive", hull, bevel)
-            _box(ctx, lod, f"WING_{side}__ArmorPanel", (side * 8.5, 0.08, 6.8), (7.5, 0.18, 5.8), "gunmetal", hull, bevel)
-            _box(ctx, lod, f"WING_{side}__TipFrame", (side * 12.7, 0.0, 6.7), (0.60, 1.0, 6.5), "dark_steel", hull, bevel)
+            _prism(ctx, lod, f"WING_{side}__Main", points, -0.35, 0.72, "olive", hull, bevel)
+            _box(ctx, lod, f"WING_{side}__ArmorPanel", (side * 8.2, 0.08, 6.8), (6.6, 0.16, 4.6), "gunmetal", hull, bevel)
+            _box(ctx, lod, f"WING_{side}__TipFrame", (side * 12.7, 0.0, 7.0), (0.55, 0.90, 5.4), "dark_steel", hull, bevel)
+            # Swept intake cowling flanking the forward hull for a sharper silhouette.
+            _loft(ctx, lod, f"HULL_{side}__IntakeCowling", [
+                {"z": -6.8, "hx": 0.65, "hy": 0.55, "cx": side * 4.55, "cy": 0.65, "chamfer": 0.18},
+                {"z": -2.5, "hx": 0.85, "hy": 0.72, "cx": side * 4.85, "cy": 0.75, "chamfer": 0.22},
+                {"z": 3.5, "hx": 0.72, "hy": 0.62, "cx": side * 4.70, "cy": 0.70, "chamfer": 0.20},
+            ], "dark_steel", hull, bevel * 0.5)
             if lod != "LOD2":
-                _box(ctx, lod, f"WING_{side}__HazardTab", (side * 11.7, 0.22, 4.0), (1.4, 0.12, 0.55), "hazard", hull)
+                _box(ctx, lod, f"WING_{side}__HazardTab", (side * 11.6, 0.22, 4.6), (1.3, 0.12, 0.50), "hazard", hull)
             for index in _detail_indices(lod, 3):
                 z = -4.5 + index * 4.5
                 _box(ctx, lod, f"HULL_{side}__SideArmor_{index}", (side * 4.88, 0.8, z), (0.35, 2.2, 3.8), "gunmetal", hull, bevel)
-                _box(ctx, lod, f"HULL_{side}__TopArmor_{index}", (side * 2.4, 3.18, z + 1.0), (3.6, 0.35, 3.4), "warm_grey" if index == 1 else "gunmetal", hull, bevel)
+                if index != 2:
+                    _box(ctx, lod, f"HULL_{side}__TopArmor_{index}", (side * 2.55, 3.18, z + 0.6), (3.1, 0.30, 3.0), "warm_grey" if index == 1 else "gunmetal", hull, bevel)
             if lod != "LOD2":
                 _box(ctx, lod, f"ACCESS_{side}__HatchFrame", (side * 5.08, -0.8, -1.5), (0.20, 1.65, 2.5), "warm_grey", hull)
                 _box(ctx, lod, f"ACCESS_{side}__Hatch", (side * 5.20, -0.8, -1.5), (0.12, 1.35, 2.15), "dark_steel", hull)
@@ -282,35 +291,35 @@ def build_standard(ctx):
         for side in (-1, 1):
             _engine(ctx, lod, engines[side], side)
 
-        # Raised, offset and armored bridge with a narrow forward viewport slit.
-        _box(ctx, lod, "BRIDGE__Pedestal", (0, 3.5, 0), (3.0, 1.4, 4.0), "dark_steel", bridge, bevel)
+        # Compact, centered armored bridge integrated cleanly into the medium hull.
+        _box(ctx, lod, "BRIDGE__Pedestal", (0, 3.15, 0), (2.4, 0.8, 3.6), "dark_steel", bridge, bevel)
         _loft(ctx, lod, "BRIDGE__ArmoredCab", [
-            {"z": -2.2, "hx": 1.5, "hy": 0.65, "cy": 5.0, "chamfer": 0.25},
-            {"z": -1.4, "hx": 1.8, "hy": 0.9, "cy": 5.0, "chamfer": 0.30},
-            {"z": 1.6, "hx": 1.7, "hy": 0.9, "cy": 5.0, "chamfer": 0.30},
-            {"z": 2.2, "hx": 1.4, "hy": 0.7, "cy": 5.0, "chamfer": 0.25},
+            {"z": -2.0, "hx": 1.25, "hy": 0.48, "cy": 4.05, "chamfer": 0.20},
+            {"z": -1.2, "hx": 1.50, "hy": 0.65, "cy": 4.05, "chamfer": 0.24},
+            {"z": 1.4, "hx": 1.45, "hy": 0.65, "cy": 4.05, "chamfer": 0.24},
+            {"z": 2.0, "hx": 1.20, "hy": 0.50, "cy": 4.05, "chamfer": 0.20},
         ], "gunmetal", bridge, bevel)
-        _box(ctx, lod, "BRIDGE__ViewportSlit", (0, 5.15, -2.24), (2.35, 0.20, 0.10), "sensor", bridge)
-        _box(ctx, lod, "BRIDGE__ViewportBrow", (0, 5.46, -2.28), (2.70, 0.25, 0.28), "warm_grey", bridge, bevel)
-        _box(ctx, lod, "BRIDGE__ViewportLowerArmor", (0, 4.84, -2.28), (2.65, 0.24, 0.26), "dark_steel", bridge)
-        _box(ctx, lod, "BRIDGE__Roof", (0, 6.0, 0.3), (3.2, 0.25, 3.0), "olive", bridge, bevel)
+        _box(ctx, lod, "BRIDGE__ViewportSlit", (0, 4.18, -2.04), (1.95, 0.16, 0.08), "sensor", bridge)
+        _box(ctx, lod, "BRIDGE__ViewportBrow", (0, 4.40, -2.06), (2.25, 0.18, 0.22), "warm_grey", bridge, bevel)
+        _box(ctx, lod, "BRIDGE__ViewportLowerArmor", (0, 3.94, -2.06), (2.20, 0.16, 0.20), "dark_steel", bridge)
+        _box(ctx, lod, "BRIDGE__Roof", (0, 4.76, 0.2), (2.6, 0.20, 2.8), "olive", bridge, bevel)
         for side in (-1, 1):
-            _box(ctx, lod, f"BRIDGE__Cheek_{side}", (side * 1.75, 5.0, 0), (0.25, 1.4, 3.2), "dark_steel", bridge, bevel)
+            _box(ctx, lod, f"BRIDGE__Cheek_{side}", (side * 1.48, 4.05, 0), (0.20, 1.0, 2.8), "dark_steel", bridge, bevel)
         if lod != "LOD2":
-            _box(ctx, lod, "BRIDGE__MaintenancePanel", (0, 5.0, 2.25), (1.8, 1.0, 0.15), "utility", bridge)
-            for index in _detail_indices(lod, 4):
-                _box(ctx, lod, f"BRIDGE__AccessRung_{index}", (-1.80, 3.0 + index * 0.55, 0.8), (0.18, 0.12, 1.0), "warm_grey", bridge)
+            _box(ctx, lod, "BRIDGE__MaintenancePanel", (0, 4.05, 2.05), (1.4, 0.75, 0.12), "utility", bridge)
+            for index in _detail_indices(lod, 3):
+                _box(ctx, lod, f"BRIDGE__AccessRung_{index}", (-1.54, 3.15 + index * 0.45, 0.7), (0.14, 0.10, 0.85), "warm_grey", bridge)
         if lod == "LOD0":
-            for z in (0.3, 1.3):
-                _between(ctx, lod, f"BRIDGE__AccessRail_{z}", (-1.88, 2.8, z), (-1.88, 5.0, z), 0.055, "warm_grey", bridge, segments=6)
+            for z in (0.3, 1.1):
+                _between(ctx, lod, f"BRIDGE__AccessRail_{z}", (-1.60, 3.0, z), (-1.60, 4.4, z), 0.045, "warm_grey", bridge, segments=6)
 
-        _cylinder(ctx, lod, "SENSOR__Mast", (0, 0.8, 0), 0.12, 1.6, "dark_steel", sensor, axis="Y", segments=8)
-        _ellipsoid(ctx, lod, "SENSOR__Head", (0, 1.65, 0), (0.45, 0.28, 0.55), "warm_grey", sensor, segments=_segments(lod, 8), rings=4)
-        _cylinder(ctx, lod, "SENSOR__Optic", (0, 1.65, -0.50), 0.22, 0.18, "sensor", sensor, segments=12)
-        _between(ctx, lod, "SENSOR__Antenna", (0, 1.8, 0), (0, 2.2, 0), 0.05, "utility", sensor, segments=6)
+        _cylinder(ctx, lod, "SENSOR__Mast", (0, 0.42, 0), 0.14, 0.72, "dark_steel", sensor, axis="Y", segments=8)
+        _ellipsoid(ctx, lod, "SENSOR__Head", (0, 0.88, 0), (0.42, 0.22, 0.52), "warm_grey", sensor, segments=_segments(lod, 8), rings=4)
+        _cylinder(ctx, lod, "SENSOR__Optic", (0, 0.88, -0.46), 0.18, 0.14, "sensor", sensor, segments=12)
+        _between(ctx, lod, "SENSOR__Antenna", (0, 1.00, 0), (0, 1.35, 0), 0.045, "utility", sensor, segments=6)
         if lod != "LOD2":
             for side in (-1, 1):
-                _box(ctx, lod, f"SENSOR__Pod_{side}", (side * 0.45, 1.55, 0), (0.25, 0.35, 0.6), "utility", sensor)
+                _box(ctx, lod, f"SENSOR__Pod_{side}", (side * 0.40, 0.82, 0), (0.22, 0.26, 0.52), "utility", sensor)
 
         for side in (-1, 1):
             _box(ctx, lod, f"RADIATOR_{side}__Base", (side * 5.8, 0.4, 8.5), (1.8, 0.5, 4.5), "utility", hull, bevel)
@@ -326,12 +335,12 @@ def build_standard(ctx):
         _collision_box(ctx, f"Wing_{side}", (side * 8.5, -0.3, 6.0), (9.2, 1.4, 9.2))
         _collision_cylinder(ctx, f"Engine_{side}", (side * 4.0, 0, 12.0), 1.65, 5.8, "Z")
         _collision_box(ctx, f"Radiator_{side}", (side * 5.8, 1.0, 8.5), (2.0, 3.2, 4.8))
-    _collision_box(ctx, "Bridge", (1.6, 4.7, -1.8), (4.2, 4.4, 5.2))
-    _collision_box(ctx, "Sensor", (-0.2, 7.2, -1.0), (1.4, 3.2, 1.6))
+    _collision_box(ctx, "Bridge", (0.0, 3.9, -2.0), (3.4, 2.4, 4.4))
+    _collision_box(ctx, "Sensor", (0.0, 5.6, -1.0), (1.4, 2.6, 1.6))
     _collision_box(ctx, "Tail", (0, 4.0, 9.0), (1.2, 8.4, 6.0))
-    _collision_box(ctx, "Socket_FixedForward", (0, -0.5, -14.25), (3.8, 3.4, 3.2))
-    _collision_box(ctx, "Socket_ExternalFixed", (13.5, 0, 6.35), (3.8, 3.2, 3.4))
-    _collision_box(ctx, "Socket_RotatingTurret", (-8, 0.75, 6), (3.8, 2.0, 3.8))
+    _collision_box(ctx, "Socket_FixedForward", (0, -0.5, -13.9), (2.4, 2.0, 2.2))
+    _collision_box(ctx, "Socket_ExternalFixed", (13.5, 0, 6.6), (2.4, 2.0, 2.2))
+    _collision_box(ctx, "Socket_RotatingTurret", (0.0, 3.05, 4.0), (3.8, 2.0, 3.8))
     ctx.design_features.extend([
         "chamfered nose and load-bearing lofted hull",
         "raised offset BRIDGE assembly with armor and narrow viewport slit",
@@ -348,124 +357,139 @@ def _turret_base(ctx, lod, mount, yaw, size: str):
     params = ctx.job["base"]
     radius = params["radius"]
     height = params["height"]
-    segments = {"S": 12, "M": 12, "L": 12}[size]
+    pitch_offset = ctx.job["pitch_offset"]
     prefix = "TURRET_RING" if size == "L" else "BASE"
-    _cylinder(ctx, lod, f"{prefix}__Pedestal", (0, height / 2, 0), radius, height, "dark_steel", mount, axis="Y", segments=segments)
-    _ring(ctx, lod, f"{prefix}__RotatingCollar", (0, height - 0.02, 0), radius, radius * 0.68, 0.18, "warm_grey", mount, axis="Y", segments=segments)
-    if size == "L":
-        _ring(ctx, lod, "TURRET_RING__SecondRace", (0, height + 0.17, 0), radius * 0.82, radius * 0.58, 0.22, "gunmetal", mount, axis="Y", segments=segments)
-    bolt_count = {"S": 6, "M": 8, "L": 12}[size]
-    for index in _detail_indices(lod, bolt_count):
-        angle = 2 * math.pi * index / bolt_count
-        _cylinder(ctx, lod, f"{prefix}__Bolt_{index}", ((radius * 0.82) * math.cos(angle), height + 0.10, (radius * 0.82) * math.sin(angle)), 0.08 if size != "L" else 0.12, 0.14, "warm_grey", mount, axis="Y", segments=6)
-    for index in _detail_indices(lod, 4 if size != "L" else 6):
-        angle = 2 * math.pi * index / (4 if size != "L" else 6)
-        _box(ctx, lod, f"{prefix}__Gusset_{index}", (radius * 0.72 * math.cos(angle), height * 0.55, radius * 0.72 * math.sin(angle)), (0.22, height * 0.75, 0.55), "gunmetal", mount, rotation=Matrix.Rotation(-angle, 4, "Y"))
 
-    yaw_width = {"S": 1.5, "M": 2.0, "L": 3.4}[size]
-    yaw_height = {"S": 0.5, "M": 0.7, "L": 0.9}[size]
-    yaw_length = {"S": 1.8, "M": 2.4, "L": 3.4}[size]
-    _box(ctx, lod, "YAW__Housing", (0, yaw_height * 0.5 + 0.05, 0.35 if size == "S" else 0.5), (yaw_width, yaw_height, yaw_length), "gunmetal", yaw, 0.05 if lod == "LOD0" else 0.0)
-    trunnion_x = {"S": 0.80, "M": 1.10, "L": 1.75}[size]
-    trunnion_y = ctx.job["pitch_offset"]
-    trunnion_radius = {"S": 0.28, "M": 0.35, "L": 0.52}[size]
-    for side in (-1, 1):
-        _cylinder(ctx, lod, f"YAW__Trunnion_{side}", (side * trunnion_x, trunnion_y, 0), trunnion_radius, 0.28, "dark_steel", yaw, axis="X", segments=12)
+    wk.cyl(ctx, lod, f"{prefix}__Pedestal", (0.0, height * 0.45, 0.0),
+           radius * 1.02, height * 0.90, "dark_steel", mount, axis="Y", segments=10)
+    if lod != "LOD2":
+        wk.ring(ctx, lod, f"{prefix}__RotatingCollar", (0.0, height * 0.96, 0.0),
+                radius * 0.96, radius * 0.68, 0.18, "warm_grey", mount, axis="Y", segments=10)
+    if size == "L" and lod == "LOD0":
+        wk.ring(ctx, lod, "TURRET_RING__SecondRace", (0.0, height + 0.16, 0.0),
+                radius * 0.84, radius * 0.60, 0.18, "gunmetal", mount, axis="Y", segments=10)
 
-
-def _emitter(ctx, lod, parent, x: float, z_front: float, z_back: float, radius: float, index: int, heavy: bool = False):
-    length = z_back - z_front
-    center = (z_front + z_back) * 0.5
-    prefix = f"HEAVY_EMITTER_{index}" if heavy else f"EMITTER_{index}"
-    _cylinder(ctx, lod, f"{prefix}__Barrel", (x, 0, center), radius, length, "dark_steel", parent, segments=12 if not heavy else 16)
-    _ring(ctx, lod, f"{prefix}__MuzzleCollar", (x, 0, z_front + 0.08), radius * 1.25, radius * 0.62, 0.16, "warm_grey", parent, segments=12 if not heavy else 16)
-    _cylinder(ctx, lod, f"{prefix}__PulseCore", (x, 0, z_front + 0.03), radius * 0.50, 0.06, "engine", parent, segments=12)
-    _ring(ctx, lod, f"{prefix}__RecoilSleeve", (x, 0, z_back - 0.35), radius * 1.42, radius * 1.02, 0.70, "gunmetal", parent, segments=12)
+    if size == "S":
+        # Low-profile cupola collar (Kalotten-Kanzel)
+        wk.cyl(ctx, lod, "YAW__CupolaCollar", (0.0, pitch_offset * 0.36, 0.0),
+               radius * 0.78, pitch_offset * 0.68, "gunmetal", yaw, axis="Y", segments=10)
+    elif size == "M":
+        # Open fork yoke mount (Gabel-Wiegenturm)
+        wk.cyl(ctx, lod, "YAW__Hub", (0.0, pitch_offset * 0.24, 0.0),
+               radius * 0.66, pitch_offset * 0.46, "gunmetal", yaw, axis="Y", segments=8)
+        for side in (-1, 1):
+            wk.box(ctx, lod, f"YAW__ForkArm_{side}", (side * 1.08, pitch_offset * 0.68, 0.05),
+                   (0.28, pitch_offset * 1.02, 0.85), "dark_steel", yaw)
+            if lod != "LOD2":
+                wk.cyl(ctx, lod, f"YAW__Trunnion_{side}", (side * 1.24, pitch_offset, 0.0),
+                       0.30, 0.22, "warm_grey", yaw, axis="X", segments=8)
+            if lod == "LOD0":
+                wk.between(ctx, lod, f"YAW__ElevPiston_{side}",
+                           (side * 0.82, pitch_offset * 0.24, -0.58),
+                           (side * 0.96, pitch_offset * 0.96, -0.10), 0.07, "warm_grey", yaw, segments=6)
+    else:
+        # Heavy casemate turret ring & armored skirt
+        wk.cyl(ctx, lod, "YAW__CasemateNeck", (0.0, pitch_offset * 0.34, 0.15),
+               radius * 0.78, pitch_offset * 0.68, "gunmetal", yaw, axis="Y", segments=10)
+        if lod != "LOD2":
+            for side in (-1, 1):
+                wk.box(ctx, lod, f"YAW__Trunnion_{side}", (side * 1.65, pitch_offset * 0.82, 0.0),
+                       (0.38, pitch_offset * 0.78, 1.10), "dark_steel", yaw)
 
 
 def build_turret(ctx):
     size = ctx.job["size"]
-    geometry = ctx.job["geometry"]
-    body = geometry["body_dimensions"]
     mount = ctx.empty("Mount", "mount", mount_type="RotatingTurret", canonical_forward="-Z", transform_source="asset_graybox_geometry")
     ctx.register_collision_parent(mount)
     yaw = ctx.add_pivot("PIVOT_YAW", "pivot_yaw", mount, (0, ctx.job["base"]["height"], 0), ctx.job["rig"]["yaw"])
     pitch = ctx.add_pivot("PIVOT_PITCH", "pivot_pitch", yaw, (0, ctx.job["pitch_offset"], 0), ctx.job["rig"]["pitch"])
+    muzzle_positions = ctx.job["muzzle_positions"]
 
     for lod in ("LOD0", "LOD1", "LOD2"):
         _turret_base(ctx, lod, mount, yaw, size)
+
         if size == "S":
-            _loft(ctx, lod, "EMITTER_0__CompactHousing", [
-                {"z": -2.5, "hx": 0.45, "hy": 0.45, "chamfer": 0.15},
-                {"z": -1.8, "hx": 0.60, "hy": 0.60, "chamfer": 0.18},
-                {"z": 1.8, "hx": 0.60, "hy": 0.60, "chamfer": 0.18},
-                {"z": 2.5, "hx": 0.45, "hy": 0.45, "chamfer": 0.15},
-            ], "gunmetal", pitch, 0.04 if lod == "LOD0" else 0.0)
-            _emitter(ctx, lod, pitch, 0, -2.5, -1.8, 0.38, 0)
-            _box(ctx, lod, "EMITTER_0__RearCapacitor", (0, 0.75, 1.2), (0.8, 0.5, 1.8), "dark_steel", pitch, 0.04)
-            _box(ctx, lod, "EMITTER_0__TopSensor", (0, 0.72, -0.8), (0.35, 0.25, 0.8), "sensor", pitch)
-            for side in (-1, 1):
-                for index in _detail_indices(lod, 3):
-                    _box(ctx, lod, f"EMITTER_0__CoolingFin_{side}_{index}", (side * 0.65, 0, -0.2 + index * 0.8), (0.18, 0.9, 0.16), "warm_grey", pitch)
-            muzzle_positions = ctx.job["muzzle_positions"]
+            # S/H70: Faceted armored dome cupola (Kalotten-Kanzel) with flush recessed pulse snout.
+            sections = [
+                {"z": -2.42, "hx": 0.42, "hy": 0.30, "cy": 0.0, "chamfer": 0.14},
+                {"z": -1.55, "hx": 0.92, "hy": 0.56, "cy": 0.06, "chamfer": 0.34},
+                {"z": 0.20, "hx": 1.06, "hy": 0.64, "cy": 0.08, "chamfer": 0.40},
+                {"z": 1.65, "hx": 0.84, "hy": 0.52, "cy": 0.04, "chamfer": 0.30},
+                {"z": 2.25, "hx": 0.46, "hy": 0.32, "cy": 0.0, "chamfer": 0.14},
+            ]
+            if lod == "LOD2":
+                sections = [sections[0], sections[2], sections[-1]]
+            wk.loft(ctx, lod, "EMITTER_0__CompactHousing", sections, "gunmetal", pitch)
+            wk.box(ctx, lod, "EMITTER_0__SnoutFrame", (0.0, 0.0, -2.36), (0.68, 0.46, 0.24), "warm_grey", pitch)
+            wk.box(ctx, lod, "EMITTER_0__PulseCore", (0.0, 0.0, -2.47), (0.42, 0.24, 0.08), "engine", pitch)
+            if lod != "LOD2":
+                wk.box(ctx, lod, "EMITTER_0__CrownArmor", (0.0, 0.72, 0.25), (1.05, 0.18, 1.90), "olive", pitch)
+                wk.w_optic_unit(ctx, lod, pitch, "EMITTER_0__Optic", (0.0, 0.86, -0.70), (0.44, 0.22, 0.56), style="pod")
+            if lod == "LOD0":
+                for side in (-1, 1):
+                    wk.box(ctx, lod, f"EMITTER_0__CheekVent_{side}", (side * 1.02, 0.06, 0.45), (0.16, 0.44, 1.20), "dark_steel", pitch)
 
         elif size == "M":
-            _loft(ctx, lod, "MANTLET__ArmoredHousing", [
-                {"z": -2.4, "hx": 0.90, "hy": 0.70, "chamfer": 0.22},
-                {"z": -1.6, "hx": 1.25, "hy": 0.85, "chamfer": 0.28},
-                {"z": 1.8, "hx": 0.90, "hy": 0.70, "chamfer": 0.22},
-                {"z": 2.4, "hx": 0.75, "hy": 0.60, "chamfer": 0.20},
-            ], "gunmetal", pitch, 0.05 if lod == "LOD0" else 0.0)
-            _box(ctx, lod, "MANTLET__FrontPlate", (0, 0, -2.15), (2.35, 1.55, 0.35), "dark_steel", pitch, 0.05)
-            for index, x in enumerate((-0.45, 0.45)):
-                _emitter(ctx, lod, pitch, x, -4.4, -2.4, 0.30, index)
-                _cylinder(ctx, lod, f"RECOIL__Rod_{index}", (x, 0.55, 1.90), 0.12, 2.8, "warm_grey", pitch, segments=8)
-            _box(ctx, lod, "RECOIL__RearBridge", (0, 0.55, 3.25), (1.6, 0.35, 0.35), "dark_steel", pitch)
-            _box(ctx, lod, "MANTLET__TopSensor", (0, 0.85, -1.5), (0.35, 0.25, 0.8), "sensor", pitch)
-            for side in (-1, 1):
-                _between(ctx, lod, f"ENERGY_FEED__Conduit_{side}", (side * 1.25, -0.25, 1.8), (side * 0.75, -0.25, -1.4), 0.14, "utility", pitch, segments=8)
-                _box(ctx, lod, f"ENERGY_FEED__Capacitor_{side}", (side * 0.85, -0.55, 1.4), (0.55, 0.55, 1.8), "dark_steel", pitch, 0.04)
-            muzzle_positions = ctx.job["muzzle_positions"]
+            # M: Open Fork Yoke Mount (Gabel-Wiegenturm) — suspended cradle + rear counterweight capacitor + dorsal optic.
+            sections = [
+                {"z": -2.85, "hx": 0.88, "hy": 0.46, "cy": 0.0, "chamfer": 0.20},
+                {"z": -1.40, "hx": 0.94, "hy": 0.62, "cy": 0.04, "chamfer": 0.26},
+                {"z": 1.25, "hx": 0.88, "hy": 0.60, "cy": 0.04, "chamfer": 0.24},
+                {"z": 2.15, "hx": 0.70, "hy": 0.48, "cy": 0.02, "chamfer": 0.18},
+            ]
+            if lod == "LOD2":
+                sections = [sections[0], sections[1], sections[-1]]
+            wk.loft(ctx, lod, "MANTLET__YokeCradle", sections, "gunmetal", pitch)
+            # Rear counterweight capacitor pack (distinct rear overhang balancing the cradle).
+            wk.box(ctx, lod, "ENERGY_FEED__Counterweight", (0.0, 0.12, 2.35), (1.42, 0.92, 1.15), "dark_steel", pitch)
+            if lod != "LOD2":
+                wk.w_capacitor_pack(ctx, lod, pitch, "ENERGY_FEED__Cap", (0.0, 0.72, 2.25), 0.30, 1.05, axis="X", mat="utility")
+                wk.w_optic_unit(ctx, lod, pitch, "MANTLET__TopOptic", (0.0, 0.80, -0.75), (0.52, 0.30, 0.72), style="pod")
+            # Twin cheek-recessed rectangular pulse channels (not bare round tubes).
+            for index, (mx, my, mz) in enumerate(muzzle_positions):
+                wk.box(ctx, lod, f"EMITTER_{index}__Shroud", (mx, my, -2.50), (0.58, 0.54, 1.38), "dark_steel", pitch)
+                wk.box(ctx, lod, f"EMITTER_{index}__MuzzleRim", (mx, my, mz + 0.10), (0.54, 0.46, 0.20), "warm_grey", pitch)
+                wk.box(ctx, lod, f"EMITTER_{index}__PulseCore", (mx, my, mz + 0.02), (0.34, 0.26, 0.08), "engine", pitch)
+                if lod != "LOD2":
+                    wk.w_recoil_unit(ctx, lod, pitch, f"RECOIL__Rod_{index}", (mx, 0.56, 0.85), 1.65, 0.10)
+            if lod == "LOD0":
+                wk.w_radiator_bank(ctx, lod, pitch, "MANTLET__Rad", (0.0, 0.66, 0.95), (0.88, 0.26, 1.10), fin_count=3)
 
         else:
-            # Wide rectangular 2x2 heavy projector, not a scaled single barrel.
-            _loft(ctx, lod, "HEAVY_PROJECTOR__ArmoredHousing", [
-                {"z": -3.0, "hx": 1.55, "hy": 1.05, "chamfer": 0.28},
-                {"z": -2.2, "hx": 1.70, "hy": 1.20, "chamfer": 0.32},
-                {"z": 2.2, "hx": 1.125, "hy": 0.875, "chamfer": 0.30},
-                {"z": 3.0, "hx": 0.95, "hy": 0.75, "chamfer": 0.25},
-            ], "gunmetal", pitch, 0.05 if lod == "LOD0" else 0.0)
-            _box(ctx, lod, "HEAVY_PROJECTOR__FrontMantlet", (0, 0, -2.85), (3.35, 2.15, 0.45), "dark_steel", pitch, 0.05 if lod == "LOD0" else 0.0)
+            # L: Armored Naval Casemate Turret (Kasematt-Geschützturm) — sloped battleship-style house,
+            # recessed 2x2 twin-tier apertures, side radiator wings, starboard fire-control radar dome.
+            sections = [
+                {"z": -3.45, "hx": 1.68, "hy": 0.92, "cy": 0.0, "chamfer": 0.36},
+                {"z": -2.10, "hx": 2.05, "hy": 1.24, "cy": 0.12, "chamfer": 0.46},
+                {"z": 1.45, "hx": 2.15, "hy": 1.28, "cy": 0.14, "chamfer": 0.48},
+                {"z": 2.95, "hx": 1.65, "hy": 1.02, "cy": 0.10, "chamfer": 0.36},
+            ]
+            if lod == "LOD2":
+                sections = [sections[0], sections[2], sections[-1]]
+            wk.loft(ctx, lod, "HEAVY_PROJECTOR__ArmoredHousing", sections, "gunmetal", pitch)
             for side in (-1, 1):
-                _box(ctx, lod, f"MANTLET__ReinforcedCheek_{side}", (side * 1.65, 0, -1.90), (0.35, 2.20, 2.20), "gunmetal", pitch, 0.04 if lod == "LOD0" else 0.0)
-                _box(ctx, lod, f"MANTLET__TopBottomArmor_{side}", (0, side * 1.15, -1.90), (3.20, 0.25, 2.20), "dark_steel", pitch)
-
-                # Independent left/right recoil modules.
-                _box(ctx, lod, f"RECOIL__Rail_{side}", (side * 1.25, 0.85, 1.40), (0.28, 0.28, 4.20), "warm_grey", pitch)
-                _cylinder(ctx, lod, f"RECOIL__HeavyCylinder_{side}", (side * 1.25, 0.85, 1.60), 0.24, 4.0, "dark_steel", pitch, segments=8)
-                _box(ctx, lod, f"RECOIL__SeparateRearBridge_{side}", (side * 1.25, 0.85, 3.55), (0.65, 0.55, 0.45), "dark_steel", pitch)
+                wk.box(ctx, lod, f"MANTLET__ReinforcedCheek_{side}", (side * 2.05, 0.10, -1.10),
+                       (0.36, 1.85, 3.40), "olive", pitch)
                 if lod != "LOD2":
-                    _cylinder(ctx, lod, f"RECOIL__LowerDamper_{side}", (side * 0.65, -0.95, 1.40), 0.22, 3.40, "dark_steel", pitch, segments=8)
-
-                # Separate energy banks feeding the two cores on each side.
-                banks = (-1, 1) if lod != "LOD2" else (0,)
-                for bank in banks:
-                    _between(ctx, lod, f"ENERGY_FEED__Conduit_{side}_{bank}", (side * 1.85, bank * 0.55, 2.80), (side * 1.25, bank * 0.55, -1.80), 0.16, "utility", pitch, segments=6)
-                _box(ctx, lod, f"ENERGY_FEED__Capacitor_{side}", (side * 1.55, 0, 1.80), (0.75, 1.65, 2.40), "dark_steel", pitch, 0.04 if lod == "LOD0" else 0.0)
-                _box(ctx, lod, f"ENERGY_FEED__CoreBank_{side}", (side * 1.15, 0, -2.75), (0.35, 1.85, 0.55), "utility", pitch)
-                _box(ctx, lod, f"ENERGY_FEED__StatusStrip_{side}", (side * 1.94, 0, 1.80), (0.06, 0.25, 1.20), "engine", pitch)
-                for index in _detail_indices(lod, 3):
-                    _box(ctx, lod, f"HEAVY_PROJECTOR__CoolingFin_{side}_{index}", (side * 1.25, 0, -0.80 + index * 1.20), (0.25, 1.40, 0.18), "warm_grey", pitch)
-
-            for index, (x, y, z_front) in enumerate(ctx.job["muzzle_positions"]):
+                    wk.w_capacitor_pack(ctx, lod, pitch, f"ENERGY_FEED__Bank_{side}",
+                                        (side * 1.75, 0.12, 2.35), 0.44, 1.55, axis="Z", mat="utility")
+                    wk.w_recoil_unit(ctx, lod, pitch, f"RECOIL__Damper_{side}",
+                                     (side * 1.12, 1.26, 1.15), 2.20, 0.16)
+                if lod == "LOD0":
+                    wk.box(ctx, lod, f"MANTLET__RadWing_{side}", (side * 2.36, 0.16, 0.65),
+                           (0.24, 1.40, 2.20), "dark_steel", pitch)
+                    wk.box(ctx, lod, f"ENERGY_FEED__Strip_{side}", (side * 2.26, 0.12, 2.35),
+                           (0.08, 0.24, 1.10), "engine", pitch)
+            # Starboard fire-control radar dome (asymmetric naval turret silhouette!).
+            wk.w_optic_unit(ctx, lod, pitch, "MANTLET__FireControl", (1.28, 1.58, -0.35), (0.48, 0.42, 0.48), style="radome")
+            if lod != "LOD2":
+                wk.box(ctx, lod, "MANTLET__RoofArmor", (0.0, 1.44, 0.10), (2.40, 0.22, 3.20), "dark_steel", pitch)
+            # 2x2 recessed armored projector apertures integrated cleanly into the sloped front face.
+            for index, (mx, my, mz) in enumerate(muzzle_positions):
                 prefix = f"PROJECTOR_CORE_{index}"
-                _box(ctx, lod, f"{prefix}__Cassette", (x, y, -4.10), (0.95, 0.78, 2.20), "dark_steel", pitch, 0.03 if lod == "LOD0" else 0.0)
-                if lod != "LOD2":
-                    _box(ctx, lod, f"{prefix}__RecoilSleeve", (x, y, -3.35), (1.05, 0.88, 0.65), "gunmetal", pitch)
-                    _box(ctx, lod, f"{prefix}__InnerEmitter", (x, y, -5.20), (0.60, 0.46, 0.45), "dark_steel", pitch)
-                _rectangular_frame(ctx, lod, f"{prefix}__MuzzleFrame", pitch, 0.475, 0.39, z_front, 0.12, 0.18, "warm_grey", center_x=x, center_y=y)
-                _box(ctx, lod, f"{prefix}__PulseCore", (x, y, z_front + 0.03), (0.42, 0.30, 0.06), "engine", pitch)
-            muzzle_positions = ctx.job["muzzle_positions"]
+                wk.box(ctx, lod, f"{prefix}__Aperture", (mx, my, mz + 0.36), (0.86, 0.62, 0.72), "dark_steel", pitch)
+                wk.box(ctx, lod, f"{prefix}__Frame", (mx, my, mz + 0.08), (0.80, 0.56, 0.18), "warm_grey", pitch)
+                wk.box(ctx, lod, f"{prefix}__PulseCore", (mx, my, mz + 0.02), (0.50, 0.30, 0.08), "engine", pitch)
 
     for index, position in enumerate(muzzle_positions):
         muzzle = ctx.add_muzzle(f"MUZZLE_{ctx.asset_id}_{index}", pitch, position)
@@ -476,21 +500,13 @@ def build_turret(ctx):
 
     base_radius = ctx.job["base"]["radius"]
     base_height = ctx.job["base"]["height"]
-    _collision_cylinder(ctx, "Base", (0, base_height / 2, 0), base_radius * 1.25, base_height + 0.25, "Y", mount, 12)
-    yaw_width = {"S": 1.7, "M": 2.3, "L": 3.8}[size]
-    _collision_box(ctx, "YawHousing", (0, ctx.job["pitch_offset"] * 0.55, 0.4), (yaw_width, ctx.job["pitch_offset"] * 1.15, {"S": 2.1, "M": 2.8, "L": 3.8}[size]), yaw)
+    _collision_cylinder(ctx, "Base", (0, base_height / 2, 0), base_radius * 1.15, base_height + 0.2, "Y", mount, 10)
     if size == "S":
-        _collision_box(ctx, "CompactEmitter", (0, 0.15, 0), (1.7, 2.3, 5.2), pitch)
+        _collision_box(ctx, "Cupola", (0, 0.20, -0.10), (2.4, 1.8, 5.1), pitch)
     elif size == "M":
-        _collision_box(ctx, "MantletAndFeeds", (0, 0, 0.4), (3.6, 2.6, 5.4), pitch)
-        for index, x in enumerate((-0.45, 0.45)):
-            _collision_cylinder(ctx, f"Emitter_{index}", (x, 0, -3.4), 0.46, 2.2, "Z", pitch, 8)
-        _collision_box(ctx, "Recoil", (0, 0.55, 2.0), (2.0, 1.4, 3.2), pitch)
+        _collision_box(ctx, "YokeCradle", (0, 0.25, -0.15), (2.9, 2.0, 6.5), pitch)
     else:
-        _collision_box(ctx, "HeavyMantletAndFeeds", (0, 0, 0.3), (4.6, 3.2, 6.4), pitch)
-        for index, (x, y, z_front) in enumerate(ctx.job["muzzle_positions"]):
-            _collision_box(ctx, f"ProjectorCore_{index}", (x, y, -4.25), (1.12, 0.96, 2.70), pitch)
-        _collision_box(ctx, "HeavyRecoil", (0, 0.2, 2.0), (3.4, 3.2, 3.8), pitch)
+        _collision_box(ctx, "CasemateHouse", (0, 0.45, -0.25), (5.2, 3.6, 7.1), pitch)
     ctx.design_features.extend(ctx.job.get("design_features", []))
 
 

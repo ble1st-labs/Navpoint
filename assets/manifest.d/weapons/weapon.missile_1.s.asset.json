@@ -1,0 +1,471 @@
+{
+  "aliases": [],
+  "anchors": [],
+  "asset_id": "weapon.missile_1.s",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        0.9520000219345093,
+        1.8274999856948853,
+        1.8799999952316284
+      ],
+      "min": [
+        -0.9520000219345093,
+        -0.08000004291534424,
+        -1.350000023841858
+      ]
+    },
+    "LOD0": {
+      "max": [
+        0.7922301292419434,
+        1.7074999809265137,
+        1.7599999904632568
+      ],
+      "min": [
+        -0.7922301292419434,
+        -2.9802322387695312e-08,
+        -1.2300000190734863
+      ]
+    },
+    "LOD1": {
+      "max": [
+        0.7649999856948853,
+        1.7074999809265137,
+        1.7599999904632568
+      ],
+      "min": [
+        -0.7649999856948853,
+        -2.9802322387695312e-08,
+        -1.2300000190734863
+      ]
+    },
+    "LOD2": {
+      "max": [
+        0.7922301292419434,
+        1.627000093460083,
+        1.559999942779541
+      ],
+      "min": [
+        -0.7922301292419434,
+        -2.9802322387695312e-08,
+        -1.2300000190734863
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "weapon",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__weapon.missile_1.s__Base",
+        "triangles": 28,
+        "vertices": 16
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__weapon.missile_1.s__Body",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/weapons/weapon.missile_1.s_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "c2bf6ab60c4a79466622a8b47792c20b4e35614d5de851efdcdf0d37db261298",
+    "triangles": 40
+  },
+  "content_hash": "b11982d84d562e8023d832b11f9cd5c659e50c529d5275ac5e242d1465d601d9",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Mobile-first weapon family missile (S) built from shared weapon_kit with bespoke S/M/L architecture.",
+      "Canonical -Z muzzle direction and strict non-destructive editable .blend source."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Small 2x2 missile launch pod concept.",
+      "No damage, mass or energy value is inferred from geometry."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/weapons/weapon_missile_1_s.json",
+  "generator_version": 1,
+  "hardpoints": [],
+  "license": {
+    "external_license": null,
+    "note": "Original procedural Navpoint graybox geometry; no third-party assets.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.missile_1.s.lod0.glb",
+      "sha256": "b11982d84d562e8023d832b11f9cd5c659e50c529d5275ac5e242d1465d601d9",
+      "triangles": 384,
+      "vertices": 220
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.missile_1.s.lod1.glb",
+      "sha256": "c0f932381c16eb553ff2e3ae1c971c845b0fbe5ffd53f93ab8b8201c612a907b",
+      "triangles": 216,
+      "vertices": 126
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.missile_1.s.lod2.glb",
+      "sha256": "f10e14c51f3173c91fcdb717731b4fdf5ffb53f4521566a4b6d0f8ad73923fe7",
+      "triangles": 120,
+      "vertices": 74
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.56
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#C4C6BF",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.56
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [
+    {
+      "canonical_forward": "-Z",
+      "frame": "Mount",
+      "id": "Mount",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mount_type": "MissileLauncher",
+      "parent": "ASSET__weapon.missile_1.s",
+      "role": "mount",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "muzzles": [
+    {
+      "frame": "MUZZLE_weapon.missile_1.s_0",
+      "id": "MUZZLE_weapon.missile_1.s_0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -0.26,
+        -0.18,
+        -1.25
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "PIVOT_PITCH",
+      "role": "launch_cell",
+      "transform_source": "asset_graybox_geometry"
+    },
+    {
+      "frame": "MUZZLE_weapon.missile_1.s_1",
+      "id": "MUZZLE_weapon.missile_1.s_1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -0.26,
+        0.22,
+        -1.25
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "PIVOT_PITCH",
+      "role": "launch_cell",
+      "transform_source": "asset_graybox_geometry"
+    },
+    {
+      "frame": "MUZZLE_weapon.missile_1.s_2",
+      "id": "MUZZLE_weapon.missile_1.s_2",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.26,
+        -0.18,
+        -1.25
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "PIVOT_PITCH",
+      "role": "launch_cell",
+      "transform_source": "asset_graybox_geometry"
+    },
+    {
+      "frame": "MUZZLE_weapon.missile_1.s_3",
+      "id": "MUZZLE_weapon.missile_1.s_3",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.26,
+        0.22,
+        -1.25
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "PIVOT_PITCH",
+      "role": "launch_cell",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "output": "assets/runtime/weapons/weapon.missile_1.s.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 29644,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/weapons/weapon.missile_1.s.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 7,
+      "sha256": "b11982d84d562e8023d832b11f9cd5c659e50c529d5275ac5e242d1465d601d9",
+      "source": "assets/blender/weapons/weapon.missile_1.s.blend",
+      "source_part_count": 15
+    },
+    {
+      "bytes": 20408,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/weapons/weapon.missile_1.s.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 6,
+      "sha256": "c0f932381c16eb553ff2e3ae1c971c845b0fbe5ffd53f93ab8b8201c612a907b",
+      "source": "assets/blender/weapons/weapon.missile_1.s.blend",
+      "source_part_count": 10
+    },
+    {
+      "bytes": 13688,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/weapons/weapon.missile_1.s.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 4,
+      "sha256": "f10e14c51f3173c91fcdb717731b4fdf5ffb53f4521566a4b6d0f8ad73923fe7",
+      "source": "assets/blender/weapons/weapon.missile_1.s.blend",
+      "source_part_count": 7
+    },
+    {
+      "bytes": 5284,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/weapons/weapon.missile_1.s_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 2,
+      "sha256": "c2bf6ab60c4a79466622a8b47792c20b4e35614d5de851efdcdf0d37db261298",
+      "source": "assets/blender/weapons/weapon.missile_1.s.blend",
+      "source_part_count": 2
+    }
+  ],
+  "pivots": [
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "convention": "right-handed positive about -Y; positive yaw aims toward +X",
+      "frame": "PIVOT_YAW",
+      "id": "PIVOT_YAW",
+      "local_position": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "max": 3.141592653589793,
+      "min": -3.141592653589793,
+      "parent": "Mount",
+      "rest": 0.0,
+      "role": "pivot_yaw",
+      "source": "asset_rig_graybox_not_simulation_limit"
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "convention": "right-handed positive about +X; positive pitch aims toward +Y",
+      "frame": "PIVOT_PITCH",
+      "id": "PIVOT_PITCH",
+      "local_position": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "max": 1.0,
+      "min": -1.0,
+      "parent": "PIVOT_YAW",
+      "rest": 0.0,
+      "role": "pivot_pitch",
+      "source": "asset_rig_graybox_not_simulation_limit"
+    }
+  ],
+  "previews": [
+    {
+      "bytes": 258132,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.missile_1.s.three_quarter.png",
+      "sha256": "9a50da878cc41e0d6d3d99d7fdcaad3c2968d886487ebe63b11807c92178d7b1",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.s.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "References do not imply runtime integration of this GLB.",
+  "simulation_refs": [],
+  "source": "assets/blender/weapons/weapon.missile_1.s.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__weapon.missile_1.s__Base",
+      "COL__weapon.missile_1.s__Body"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__weapon.missile_1.s",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__weapon.missile_1.s",
+        "role": "asset_root"
+      },
+      {
+        "name": "Mount",
+        "role": "mount"
+      },
+      {
+        "name": "PIVOT_YAW",
+        "role": "pivot_yaw"
+      },
+      {
+        "name": "PIVOT_PITCH",
+        "role": "pivot_pitch"
+      },
+      {
+        "name": "MUZZLE_weapon.missile_1.s_0",
+        "role": "muzzle"
+      },
+      {
+        "name": "MUZZLE_weapon.missile_1.s_1",
+        "role": "muzzle"
+      },
+      {
+        "name": "MUZZLE_weapon.missile_1.s_2",
+        "role": "muzzle"
+      },
+      {
+        "name": "MUZZLE_weapon.missile_1.s_3",
+        "role": "muzzle"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 34,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 0,
+    "unapplied_triangulate_modifiers": 34
+  },
+  "source_sha256": "68ae877ee7279f57ea56c3e4a9b00d7b4f2e64fb8cc3a1ad24a3b54f3acf870f",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

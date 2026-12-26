@@ -1,0 +1,684 @@
+{
+  "aliases": [],
+  "anchors": [],
+  "asset_id": "ship.concept.02.reparaturwerft",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        17.345001220703125,
+        10.730000495910645,
+        35.913997650146484
+      ],
+      "min": [
+        -17.345001220703125,
+        -3.8450000286102295,
+        -36.1199951171875
+      ]
+    },
+    "LOD0": {
+      "max": [
+        17.225000381469727,
+        10.610000610351562,
+        35.79399871826172
+      ],
+      "min": [
+        -17.225000381469727,
+        -3.7249999046325684,
+        -36.0
+      ]
+    },
+    "LOD1": {
+      "max": [
+        17.225000381469727,
+        10.610000610351562,
+        35.79399871826172
+      ],
+      "min": [
+        -17.225000381469727,
+        -3.7249999046325684,
+        -36.0
+      ]
+    },
+    "LOD2": {
+      "max": [
+        17.18000030517578,
+        10.085166931152344,
+        35.663997650146484
+      ],
+      "min": [
+        -17.18000030517578,
+        -3.7249999046325684,
+        -36.0
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__BridgeSensor",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__CenterFrame",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__EngineL",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__EngineR",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__InternalSystems",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__RepairArmsAndPortals",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__Socket_T0",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__Socket_T1",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__Socket_U0",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__Socket_U1",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__Socket_U2",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__Spares",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__TurretFairings",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__UtilityFairings",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__WingL",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.02.reparaturwerft__WingR",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "80a1aede46a90d6bba90bc6db50394a9a5e8fd15e4072ba29c5abe0c6b670b55",
+    "triangles": 192
+  },
+  "content_hash": "5444c0d43a493f731b88ad42acda17a7e6d8943ea042e14135e504e39f0974a2",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Stretched open repair frame: 72 instead of baseline 52 world units (38.461538 %); dependent values re-derived as catalog_proposal.",
+      "Two editable annular dorsal panels with recessed slew races, liners, teeth, bearing cages and internal energy/data connectors; all socket geometry is at or below the local hull plane, with no mounted weapon or pivot.",
+      "Three editable recessed rectangular utility bays with inner clamps, guide rails, quick-connects, repair service buses and energy/data contacts; segmented local fairings surround the exact frames without covering the openings.",
+      "Three separately named stowed repair arms with flat contact pads and service optics, three spare cassettes, two open service portals, material feeds and the documented internal ENG/GEN/CAP/CRG/REP assemblies; no drills or cutting wheels.",
+      "Long tapered open nose, prism longerons, open outriggers, raised warm-grey BRIDGE with viewport/access/sensors, swept tail and two protected engine assemblies.",
+      "Static parent+material grouping audit before export: {'LOD0': 57, 'LOD1': 54, 'LOD2': 49}; working target LOD0 <= 64 runtime mesh nodes, not a game value.",
+      "Style/technique reference only: Space Adventure commit 18c7e717c8bccf218556fd0eb0454be7ee34676b; no binary imports or gameplay values.",
+      "Sixteen coarse padded collision AABBs cover every visible LOD0 part exactly once and may bridge openings; debug geometry remains separate and excluded from runtime."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Gestreckter offener Reparaturrahmen: Graybox-Länge 72 statt data.rs-Baseline 52 World-Einheiten (+20, 38.461538 %). nose_length/wing_chord/engine_length und längenabhängige Hardpoint-Positionen werden mit denselben binary32-Formeln neu abgeleitet; IDs, Anzahlen, Richtungen, übrige Geometrie und Loadout bleiben unverändert. Finale evaluierte Bounds stehen separat im Manifest.",
+      "Exakt 0F/2T/0M/3U als catalog_proposal: zwei dorsal vertiefte Slew-Aufnahmen und drei nach −Z öffnende, vertiefte Utility-Bays. Editierbare Außen-/Innenloop-Paneele umschließen die Öffnungen; eingelassene Rahmen, Schienen, Klemmbacken, Slew-Lager und Energie-/Data-Anschlüsse liegen in oder unter der Hüllenebene. Keine Außenringe, SupportLegs, Pedeste oder Klotz-Anbauten.",
+      "Drei separat benannte, auswärts verstagte Reparaturarme mit orangefarbenen Gliedern, Gelenken, Serviceköpfen und flachen Kontaktbacken; drei Ersatzteilkassetten, zwei offene Serviceportale und interne ENG/GEN/CAP/CRG/REP-Baugruppen. Die Arme sind statische Graybox-Verstauung ohne Pivot, Animation oder Simulations-Montage und halten die drei Bay-Öffnungen optisch frei. Keine Bohrer, Drill-, Fräs- oder Schneidrad-Geometrie und keine Mining-Werkzeuge.",
+      "Erhöhte stromlinienförmige BRIDGE mit Viewport, Sensorik, Wartungszugang und Trittstufen; langer offener Fachwerkrahmen, zulaufende Bugwiege, Ausleger und zwei Hecktriebwerke. Turret- und Utility-Aufnahmen bleiben ohne montierte Waffen; keine Weapon-Mounts, Pivots, Muzzles, Anker oder Projektile.",
+      "Interne Modul- und Utility-Zuordnungen stammen aus docs/universal-loadouts.md §6.1; sichtbare Kassetten und Arme sind Graybox-Stauraum/Werkzeugoptik und beweisen keine Kapazität, Kompatibilität oder Reparaturmechanik. Alle Hardpoint-Transforms sind catalog_proposal, keine Simulationsdefinition und keine aus Optik abgeleiteten Spielwerte.",
+      "Performance-Arbeitsziel höchstens etwa 64 Runtime-Mesh-Nodes in LOD0: statische Einzelteile bleiben in der Quelle getrennt, werden aber unter FRAME, DORSAL_HULL, BRIDGE, PROPULSION, REPAIR_SYSTEM und INTERNAL_SYSTEMS sowie den fünf Hardpoint-Frames gruppiert. Der vorhandene Export fasst temporäre Duplikate nach Parent+Material zusammen; tatsächliche Nodes aller LODs werden berichtet.",
+      "Debug-Labels T0/T1/U0/U1/U2 kommen aus diesem Job. Gruppenlokale, ausschließlich temporäre Preview-Anpassungen ergänzen die fehlenden U-/2-Glyphen, entzerren Labels und legen sie als kamera-only Overlay in den Vordergrund, erhöhen den Three-Quarter-Blickwinkel und ergänzen Fill-Light für Three-Quarter/Side; Shared-Pipeline-Dateien, Quelle, Frames und Runtime-GLBs bleiben unverändert. Es ist keine zentrale Detailkamera erforderlich; falls die Standardviews Details nicht ausreichend zeigen, wird das als offener Punkt gemeldet.",
+      "Nur Form-/Technikideen, keine Binärimporte und keine Spielwerte: /home/gerd/space-adventure/docs/stations/shipyard.png; /home/gerd/space-adventure/docs/stations/systems_works.png; /home/gerd/space-adventure/docs/ships/foreman.png; /home/gerd/space-adventure/tools/blender/ship_models.py: hp_turret, hp_shafts, plate, visor, cargo_bay, stripe, arm, jaw, foreman; /home/gerd/space-adventure/tools/blender/station_models.py: shipyard, systems_works; /home/gerd/space-adventure/tools/blender/README.md; Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b. shipyard/systems_works liefern offene Arbeitsbetten, Portale, Modulregale und Leitstände; foreman/arm liefern helle Panelsegmente, orange Funktionskanten und gefaltete Manipulatorglieder. hp_turret/hp_shafts werden nur als Technikreferenz für leere Aufnahmen gelesen; keine Waffen- oder Schachtgeometrie übernommen."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/ship_02_reparaturwerft/ship_concept_02_reparaturwerft.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "ship.concept.02.reparaturwerft.T.0@concept_hardpoint_position+repair_stretched_graybox_v1",
+      "debug_label": "T0",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.02.reparaturwerft.T.0",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.02.reparaturwerft.T.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -5.100000381469727,
+        9.130000114440918,
+        -5.759999752044678
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.02.reparaturwerft.T.1@concept_hardpoint_position+repair_stretched_graybox_v1",
+      "debug_label": "T1",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.02.reparaturwerft.T.1",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.02.reparaturwerft.T.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        5.100000381469727,
+        9.130000114440918,
+        -5.759999752044678
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.02.reparaturwerft.U.0@concept_hardpoint_position+repair_stretched_graybox_v1",
+      "debug_label": "U0",
+      "debug_material": "debug_utility",
+      "frame": "ship.concept.02.reparaturwerft.U.0",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.02.reparaturwerft.U.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -11.200000762939453,
+        1.3199999332427979,
+        21.600000381469727
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.02.reparaturwerft.U.1@concept_hardpoint_position+repair_stretched_graybox_v1",
+      "debug_label": "U1",
+      "debug_material": "debug_utility",
+      "frame": "ship.concept.02.reparaturwerft.U.1",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.02.reparaturwerft.U.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        11.200000762939453,
+        1.3199999332427979,
+        21.600000381469727
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.02.reparaturwerft.U.2@concept_hardpoint_position+repair_stretched_graybox_v1",
+      "debug_label": "U2",
+      "debug_material": "debug_utility",
+      "frame": "ship.concept.02.reparaturwerft.U.2",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.02.reparaturwerft.U.2",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -11.55000114440918,
+        2.2199997901916504,
+        19.899999618530273
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach den zitierten Projektdokumenten und ausdrücklicher Stilreferenz; keine importierten Meshes, Texturen, Schriften oder Spielwerte und keine externe Nutzungslizenz behauptet.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod0.glb",
+      "sha256": "5444c0d43a493f731b88ad42acda17a7e6d8943ea042e14135e504e39f0974a2",
+      "triangles": 12748,
+      "vertices": 7096
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod1.glb",
+      "sha256": "c892eb679cc4eb21f763b1d28d77a6a73b94f9f529b7c3d47b38258e32b1f274",
+      "triangles": 8352,
+      "vertices": 4730
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod2.glb",
+      "sha256": "0e9c51d19593a1eea76ed93e31bc8a7b6f87f8b5976404db6f88a543c39aac53",
+      "triangles": 3256,
+      "vertices": 1942
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.56
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#5B644C",
+        "emission_strength": 0.0,
+        "metallic": 0.14,
+        "name": "NP_MilitaryOlive",
+        "role": "olive",
+        "roughness": 0.7
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      },
+      {
+        "base_color_hex": "#C4C6BF",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.56
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 746652,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 57,
+      "sha256": "5444c0d43a493f731b88ad42acda17a7e6d8943ea042e14135e504e39f0974a2",
+      "source": "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend",
+      "source_part_count": 387
+    },
+    {
+      "bytes": 521148,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 54,
+      "sha256": "c892eb679cc4eb21f763b1d28d77a6a73b94f9f529b7c3d47b38258e32b1f274",
+      "source": "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend",
+      "source_part_count": 303
+    },
+    {
+      "bytes": 218116,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 49,
+      "sha256": "0e9c51d19593a1eea76ed93e31bc8a7b6f87f8b5976404db6f88a543c39aac53",
+      "source": "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend",
+      "source_part_count": 178
+    },
+    {
+      "bytes": 25260,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 16,
+      "sha256": "80a1aede46a90d6bba90bc6db50394a9a5e8fd15e4072ba29c5abe0c6b670b55",
+      "source": "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend",
+      "source_part_count": 16
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 284034,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.three_quarter.png",
+      "sha256": "57476fe7ca5fbc95ca815ec3f3d803008b0e1de4ad1e6f55394d4b952985b53c",
+      "source": [
+        "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 245011,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.side.png",
+      "sha256": "aa598a67d468962a95a5899bd809f945917a38419b7a3899b966149b13862029",
+      "source": [
+        "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 248955,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_collision.png",
+      "sha256": "08d9dc3cd4a9cb482a512b0f915df6afcca809fc5f8675ea0837955c19080af7",
+      "source": [
+        "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 240070,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "T0",
+        "T1",
+        "U0",
+        "U1",
+        "U2"
+      ],
+      "height": 480,
+      "path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_hardpoints.png",
+      "sha256": "20fb5e2b530e962cece80249e5f47cf847b24923a1b77bab51566a4f55d2f45a",
+      "source": [
+        "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Nur Einzelasset-Graybox. Länge 72 statt Baseline 52 und alle abhängigen Transforms sind dokumentiertes catalog_proposal (repair_stretched_graybox_v1), keine Simulationsdefinition, Modulfreigabe oder Laufzeitintegration.",
+  "simulation_refs": [
+    "ship.concept.02.reparaturwerft",
+    "bauschiff",
+    "docs/ship-concepts.md §1",
+    "docs/universal-loadouts.md §6.1",
+    "crates/game/src/model_catalog/data.rs:concept_hardpoint_position"
+  ],
+  "source": "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.02.reparaturwerft__BridgeSensor",
+      "COL__ship.concept.02.reparaturwerft__CenterFrame",
+      "COL__ship.concept.02.reparaturwerft__EngineL",
+      "COL__ship.concept.02.reparaturwerft__EngineR",
+      "COL__ship.concept.02.reparaturwerft__InternalSystems",
+      "COL__ship.concept.02.reparaturwerft__RepairArmsAndPortals",
+      "COL__ship.concept.02.reparaturwerft__Socket_T0",
+      "COL__ship.concept.02.reparaturwerft__Socket_T1",
+      "COL__ship.concept.02.reparaturwerft__Socket_U0",
+      "COL__ship.concept.02.reparaturwerft__Socket_U1",
+      "COL__ship.concept.02.reparaturwerft__Socket_U2",
+      "COL__ship.concept.02.reparaturwerft__Spares",
+      "COL__ship.concept.02.reparaturwerft__TurretFairings",
+      "COL__ship.concept.02.reparaturwerft__UtilityFairings",
+      "COL__ship.concept.02.reparaturwerft__WingL",
+      "COL__ship.concept.02.reparaturwerft__WingR"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.02.reparaturwerft",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__ship.concept.02.reparaturwerft",
+        "role": "asset_root"
+      },
+      {
+        "name": "FRAME",
+        "role": "assembly"
+      },
+      {
+        "name": "DORSAL_HULL",
+        "role": "assembly"
+      },
+      {
+        "name": "PROPULSION",
+        "role": "assembly"
+      },
+      {
+        "name": "REPAIR_SYSTEM",
+        "role": "assembly"
+      },
+      {
+        "name": "INTERNAL_SYSTEMS",
+        "role": "assembly"
+      },
+      {
+        "name": "BRIDGE",
+        "role": "assembly"
+      },
+      {
+        "name": "ship.concept.02.reparaturwerft.T.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.02.reparaturwerft.T.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.02.reparaturwerft.U.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.02.reparaturwerft.U.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.02.reparaturwerft.U.2",
+        "role": "hardpoint"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 899,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 126,
+    "unapplied_triangulate_modifiers": 899
+  },
+  "source_sha256": "9d5b3a84c0f1100dcf7392503548fdb5666ca68d7b98066a579fe906027cf83b",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

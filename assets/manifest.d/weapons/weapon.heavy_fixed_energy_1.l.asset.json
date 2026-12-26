@@ -1,0 +1,326 @@
+{
+  "aliases": [],
+  "anchors": [],
+  "asset_id": "weapon.heavy_fixed_energy_1.l",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        2.223050117492676,
+        1.2442001104354858,
+        4.535999774932861
+      ],
+      "min": [
+        -2.223050117492676,
+        -1.156000018119812,
+        -4.799999713897705
+      ]
+    },
+    "LOD0": {
+      "max": [
+        2.1030502319335938,
+        1.1242001056671143,
+        4.415999889373779
+      ],
+      "min": [
+        -2.1030502319335938,
+        -1.0360000133514404,
+        -4.679999828338623
+      ]
+    },
+    "LOD1": {
+      "max": [
+        2.1030502319335938,
+        1.0006663799285889,
+        4.415999889373779
+      ],
+      "min": [
+        -2.1030502319335938,
+        -1.0360000133514404,
+        -4.679999828338623
+      ]
+    },
+    "LOD2": {
+      "max": [
+        2.1030502319335938,
+        1.0890988111495972,
+        4.415999889373779
+      ],
+      "min": [
+        -2.1030502319335938,
+        -1.0360000133514404,
+        -4.679999828338623
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "weapon",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__weapon.heavy_fixed_energy_1.l__Body",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "8f0df5cc274714d4175b03d003f2589f11bd936091c4156f8bfe806a0368570d",
+    "triangles": 12
+  },
+  "content_hash": "28d3864f6700cfd14f92e547d0f22d4d76c77ceaaa2eefd7580f145802a4d196",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Mobile-first weapon family heavy_fixed_energy (L) built from shared weapon_kit with bespoke S/M/L architecture.",
+      "Canonical -Z muzzle direction and strict non-destructive editable .blend source."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Large heavy fixed energy lance concept.",
+      "No damage, mass or energy value is inferred from geometry."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/weapons/weapon_heavy_fixed_energy_1_l.json",
+  "generator_version": 1,
+  "hardpoints": [],
+  "license": {
+    "external_license": null,
+    "note": "Original procedural Navpoint graybox geometry; no third-party assets.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l.lod0.glb",
+      "sha256": "28d3864f6700cfd14f92e547d0f22d4d76c77ceaaa2eefd7580f145802a4d196",
+      "triangles": 616,
+      "vertices": 340
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l.lod1.glb",
+      "sha256": "8422b8fadf68891d9498247a004ed74baddf800a9c40bc40bf30227191fbe0b7",
+      "triangles": 332,
+      "vertices": 190
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l.lod2.glb",
+      "sha256": "536b5fb0e42d6e3fe0f77aa6ac01ecfc8adba0779230935f1a0bbc8032a10caa",
+      "triangles": 212,
+      "vertices": 122
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.56
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      },
+      {
+        "base_color_hex": "#C4C6BF",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.56
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [
+    {
+      "canonical_forward": "-Z",
+      "frame": "Mount",
+      "id": "Mount",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mount_type": "FixedWeapon",
+      "parent": "ASSET__weapon.heavy_fixed_energy_1.l",
+      "role": "mount",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "muzzles": [
+    {
+      "frame": "MUZZLE_weapon.heavy_fixed_energy_1.l_0",
+      "id": "MUZZLE_weapon.heavy_fixed_energy_1.l_0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        0.08,
+        -4.7
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "Mount",
+      "role": "emitter",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "output": "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 36564,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 5,
+      "sha256": "28d3864f6700cfd14f92e547d0f22d4d76c77ceaaa2eefd7580f145802a4d196",
+      "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.l.blend",
+      "source_part_count": 21
+    },
+    {
+      "bytes": 24048,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 5,
+      "sha256": "8422b8fadf68891d9498247a004ed74baddf800a9c40bc40bf30227191fbe0b7",
+      "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.l.blend",
+      "source_part_count": 15
+    },
+    {
+      "bytes": 18428,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 5,
+      "sha256": "536b5fb0e42d6e3fe0f77aa6ac01ecfc8adba0779230935f1a0bbc8032a10caa",
+      "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.l.blend",
+      "source_part_count": 10
+    },
+    {
+      "bytes": 2292,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 1,
+      "sha256": "8f0df5cc274714d4175b03d003f2589f11bd936091c4156f8bfe806a0368570d",
+      "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.l.blend",
+      "source_part_count": 1
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 272886,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.heavy_fixed_energy_1.l.three_quarter.png",
+      "sha256": "fd33b9b2caa07bf3cb7c637d70d78c66ca8fd3cf1f09edf4472ed063a6413227",
+      "source": [
+        "assets/blender/weapons/weapon.heavy_fixed_energy_1.l.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "References do not imply runtime integration of this GLB.",
+  "simulation_refs": [],
+  "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.l.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__weapon.heavy_fixed_energy_1.l__Body"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__weapon.heavy_fixed_energy_1.l",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__weapon.heavy_fixed_energy_1.l",
+        "role": "asset_root"
+      },
+      {
+        "name": "Mount",
+        "role": "mount"
+      },
+      {
+        "name": "MUZZLE_weapon.heavy_fixed_energy_1.l_0",
+        "role": "muzzle"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 47,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 0,
+    "unapplied_triangulate_modifiers": 47
+  },
+  "source_sha256": "b429ea53f88d5684ba394ae11bbadb08bb552d60469d0ed3e4fecec647a59b0c",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

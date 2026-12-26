@@ -8,11 +8,10 @@
   "builder": "pulse_turret",
   "category": "weapon",
   "design_features": [
-    "heavy dual-race turret rotating ring with widened yaw support",
-    "rectangular 2x2 multi-core projector with four open emitter cassettes and four geometric -Z muzzle frames",
-    "wide reinforced mantlet with separate cheek and top/bottom armor",
-    "independent left/right recoil rails, cylinders and rear bridges",
-    "separate dual-bank energy conduits, core distributors, capacitors and restrained status strips"
+    "armored naval casemate turret house with sloped cheek armor",
+    "recessed 2x2 twin-tier emitter apertures integrated into the sloped turret face",
+    "side radiator wing banks and starboard fire-control radar dome",
+    "dual-bank rear energy capacitors and mechanical recoil housings"
   ],
   "design_notes": [
     "L is a new rectangular multi-core assembly, not a uniformly scaled M or S and not a single heavy barrel.",
@@ -46,24 +45,24 @@
   "muzzle_arrangement": "2x2_row_major",
   "muzzle_positions": [
     [
-      -0.72,
-      -0.52,
-      -5.5
+      -0.78,
+      -0.42,
+      -3.6
     ],
     [
-      0.72,
-      -0.52,
-      -5.5
+      0.78,
+      -0.42,
+      -3.6
     ],
     [
-      -0.72,
-      0.52,
-      -5.5
+      -0.78,
+      0.42,
+      -3.6
     ],
     [
-      0.72,
-      0.52,
-      -5.5
+      0.78,
+      0.42,
+      -3.6
     ]
   ],
   "pitch_offset": 1.55,
@@ -133,9 +132,9 @@
     "budget": {
       "lod0_triangles": [
         300,
-        2000
+        1100
       ],
-      "source": "design.md weapon working hypothesis; job-specific graybox review"
+      "source": "design.md mobile-first weapon budget (Core-M6 / A15)"
     },
     "forbidden_roles": [
       "hardpoint",
@@ -175,9 +174,9 @@
           -1.0
         ],
         "local_position": [
-          -0.72,
-          -0.52,
-          -5.5
+          -0.78,
+          -0.42,
+          -3.6
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -197,9 +196,9 @@
           -1.0
         ],
         "local_position": [
-          0.72,
-          -0.52,
-          -5.5
+          0.78,
+          -0.42,
+          -3.6
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -219,9 +218,9 @@
           -1.0
         ],
         "local_position": [
-          -0.72,
-          0.52,
-          -5.5
+          -0.78,
+          0.42,
+          -3.6
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -241,9 +240,9 @@
           -1.0
         ],
         "local_position": [
-          0.72,
-          0.52,
-          -5.5
+          0.78,
+          0.42,
+          -3.6
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,

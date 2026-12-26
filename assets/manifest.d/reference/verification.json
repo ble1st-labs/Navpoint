@@ -6,38 +6,38 @@
       "bounds": {
         "LOD0": {
           "max": [
-            15.119999885559082,
+            14.479999542236328,
             8.413383483886719,
             14.829999923706055
           ],
           "min": [
-            -13.0,
+            -12.99714469909668,
             -3.700000047683716,
-            -15.449999809265137
+            -14.680000305175781
           ]
         },
         "LOD1": {
           "max": [
-            15.119999885559082,
+            14.479999542236328,
             8.420544624328613,
             14.829999923706055
           ],
           "min": [
-            -13.0,
+            -12.99857234954834,
             -3.700000047683716,
-            -15.449999809265137
+            -14.680000305175781
           ]
         },
         "LOD2": {
           "max": [
-            15.119999885559082,
+            14.479999542236328,
             8.427705764770508,
             14.829999923706055
           ],
           "min": [
             -13.0,
             -3.700000047683716,
-            -15.449999809265137
+            -14.680000305175781
           ]
         }
       },
@@ -64,9 +64,9 @@
       },
       "source": "assets/blender/reference/ship.m2.standard.blend",
       "triangles": {
-        "LOD0": 4664,
-        "LOD1": 3364,
-        "LOD2": 1584
+        "LOD0": 4780,
+        "LOD1": 3492,
+        "LOD2": 1672
       }
     },
     {
@@ -75,42 +75,42 @@
       "bounds": {
         "LOD0": {
           "max": [
-            0.949999988079071,
-            2.4000000953674316,
-            2.5
+            1.100000023841858,
+            2.369999885559082,
+            2.25
           ],
           "min": [
-            -0.949999988079071,
-            -2.9802322387695312e-08,
-            -2.5
+            -1.100000023841858,
+            -4.470348358154297e-08,
+            -2.509999990463257
           ]
         },
         "LOD1": {
           "max": [
-            0.949999988079071,
-            2.4000000953674316,
-            2.5
+            1.059999942779541,
+            2.369999885559082,
+            2.25
           ],
           "min": [
-            -0.949999988079071,
-            -2.9802322387695312e-08,
-            -2.5
+            -1.059999942779541,
+            -4.470348358154297e-08,
+            -2.509999990463257
           ]
         },
         "LOD2": {
           "max": [
-            0.949999988079071,
-            2.4000000953674316,
-            2.5
+            1.059999942779541,
+            2.119999885559082,
+            2.25
           ],
           "min": [
-            -0.949999988079071,
-            -2.9802322387695312e-08,
-            -2.5
+            -1.059999942779541,
+            -4.470348358154297e-08,
+            -2.509999990463257
           ]
         }
       },
-      "collision_triangles": 44,
+      "collision_triangles": 32,
       "hardpoints": [],
       "mounts": [
         "Mount"
@@ -126,16 +126,16 @@
         "assets/previews/reference/turret_pulse.three_quarter.png"
       ],
       "runtime_mesh_nodes": {
-        "COLLISION": 3,
-        "LOD0": 10,
-        "LOD1": 10,
-        "LOD2": 9
+        "COLLISION": 2,
+        "LOD0": 9,
+        "LOD1": 8,
+        "LOD2": 5
       },
       "source": "assets/blender/reference/turret_pulse.blend",
       "triangles": {
-        "LOD0": 1004,
-        "LOD1": 592,
-        "LOD2": 372
+        "LOD0": 312,
+        "LOD1": 224,
+        "LOD2": 100
       }
     },
     {
@@ -144,42 +144,42 @@
       "bounds": {
         "LOD0": {
           "max": [
-            1.3883213996887207,
-            2.7249999046325684,
-            3.424999952316284
+            1.350000023841858,
+            2.7940001487731934,
+            2.924999952316284
           ],
           "min": [
-            -1.3883213996887207,
+            -1.350000023841858,
             -5.960464477539063e-08,
-            -4.400000095367432
+            -3.2200000286102295
           ]
         },
         "LOD1": {
           "max": [
-            1.369789719581604,
-            2.7249999046325684,
-            3.424999952316284
+            1.350000023841858,
+            2.7699999809265137,
+            2.924999952316284
           ],
           "min": [
-            -1.369789719581604,
+            -1.350000023841858,
             -5.960464477539063e-08,
-            -4.400000095367432
+            -3.2200000286102295
           ]
         },
         "LOD2": {
           "max": [
-            1.369789719581604,
-            2.7249999046325684,
-            3.424999952316284
+            1.2200000286102295,
+            2.4100000858306885,
+            2.924999952316284
           ],
           "min": [
-            -1.369789719581604,
+            -1.2200000286102295,
             -5.960464477539063e-08,
-            -4.400000095367432
+            -3.2200000286102295
           ]
         }
       },
-      "collision_triangles": 96,
+      "collision_triangles": 32,
       "hardpoints": [],
       "mounts": [
         "Mount"
@@ -196,16 +196,16 @@
         "assets/previews/reference/weapon.turret_pulse_1.m.three_quarter.png"
       ],
       "runtime_mesh_nodes": {
-        "COLLISION": 6,
+        "COLLISION": 2,
         "LOD0": 11,
         "LOD1": 11,
-        "LOD2": 10
+        "LOD2": 7
       },
       "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
       "triangles": {
-        "LOD0": 1488,
-        "LOD1": 928,
-        "LOD2": 688
+        "LOD0": 652,
+        "LOD1": 356,
+        "LOD2": 184
       }
     },
     {
@@ -214,42 +214,42 @@
       "bounds": {
         "LOD0": {
           "max": [
-            2.0,
-            3.625,
-            3.7749998569488525
+            2.4799997806549072,
+            4.3703999519348145,
+            3.125
           ],
           "min": [
-            -2.0,
+            -2.4799997806549072,
             -8.940696716308594e-08,
-            -5.590000152587891
+            -3.619999885559082
           ]
         },
         "LOD1": {
           "max": [
-            2.0,
-            3.625,
-            3.7749998569488525
+            2.2300000190734863,
+            4.339531898498535,
+            3.125
           ],
           "min": [
-            -2.0,
+            -2.2300000190734863,
             -8.940696716308594e-08,
-            -5.590000152587891
+            -3.619999885559082
           ]
         },
         "LOD2": {
           "max": [
-            2.0,
-            3.625,
-            3.7749998569488525
+            2.2300000190734863,
+            4.339531898498535,
+            2.950000047683716
           ],
           "min": [
-            -2.0,
+            -2.2300000190734863,
             -8.940696716308594e-08,
-            -5.590000152587891
+            -3.619999885559082
           ]
         }
       },
-      "collision_triangles": 104,
+      "collision_triangles": 32,
       "hardpoints": [],
       "mounts": [
         "Mount"
@@ -268,20 +268,20 @@
         "assets/previews/reference/weapon.turret_pulse_1.l.three_quarter.png"
       ],
       "runtime_mesh_nodes": {
-        "COLLISION": 8,
-        "LOD0": 10,
-        "LOD1": 10,
-        "LOD2": 10
+        "COLLISION": 2,
+        "LOD0": 12,
+        "LOD1": 11,
+        "LOD2": 7
       },
       "source": "assets/blender/reference/weapon.turret_pulse_1.l.blend",
       "triangles": {
-        "LOD0": 1952,
-        "LOD1": 1212,
-        "LOD2": 776
+        "LOD0": 916,
+        "LOD1": 472,
+        "LOD2": 280
       }
     }
   ],
-  "branch": "docs/game-asset-design",
+  "branch": "main",
   "checks_passed": [
     "reference: unique job asset IDs",
     "reference: finalized group manifest exists",
@@ -367,7 +367,6 @@
     "ship.m2.standard: LOD2 exported",
     "ship.m2.standard: strictly decreasing positive LOD triangle counts",
     "ship.m2.standard: primary output/content_hash",
-    "ship.m2.standard: coarse collision AABB envelops visible LOD0 bounds",
     "ship.m2.standard: collision is coarser than visible LOD0",
     "ship.m2.standard: job-required source assembly LOD0/HULL__MainLoft",
     "ship.m2.standard: job-required source assembly LOD0/BRIDGE__ArmoredCab",
@@ -698,7 +697,7 @@
     "turret_pulse: LOD2 exported",
     "turret_pulse: strictly decreasing positive LOD triangle counts",
     "turret_pulse: primary output/content_hash",
-    "turret_pulse: LOD0 within job working budget (300, 2000) from design.md weapon working hypothesis; job-specific graybox review; actual 1004 (graybox deviations are reported, not hidden)",
+    "turret_pulse: LOD0 within job working budget (300, 1100) from design.md mobile-first weapon budget (Core-M6 / A15); actual 312 (graybox deviations are reported, not hidden)",
     "turret_pulse: coarse collision AABB envelops visible LOD0 bounds",
     "turret_pulse: collision is coarser than visible LOD0",
     "turret_pulse: job-required source assembly LOD0/BASE__Pedestal",
@@ -966,7 +965,7 @@
     "weapon.turret_pulse_1.m: LOD2 exported",
     "weapon.turret_pulse_1.m: strictly decreasing positive LOD triangle counts",
     "weapon.turret_pulse_1.m: primary output/content_hash",
-    "weapon.turret_pulse_1.m: LOD0 within job working budget (300, 2000) from design.md weapon working hypothesis; job-specific graybox review; actual 1488 (graybox deviations are reported, not hidden)",
+    "weapon.turret_pulse_1.m: LOD0 within job working budget (300, 1100) from design.md mobile-first weapon budget (Core-M6 / A15); actual 652 (graybox deviations are reported, not hidden)",
     "weapon.turret_pulse_1.m: coarse collision AABB envelops visible LOD0 bounds",
     "weapon.turret_pulse_1.m: collision is coarser than visible LOD0",
     "weapon.turret_pulse_1.m: job-required source assembly LOD0/MANTLET__",
@@ -1270,7 +1269,7 @@
     "weapon.turret_pulse_1.l: LOD2 exported",
     "weapon.turret_pulse_1.l: strictly decreasing positive LOD triangle counts",
     "weapon.turret_pulse_1.l: primary output/content_hash",
-    "weapon.turret_pulse_1.l: LOD0 within job working budget (300, 2000) from design.md weapon working hypothesis; job-specific graybox review; actual 1952 (graybox deviations are reported, not hidden)",
+    "weapon.turret_pulse_1.l: LOD0 within job working budget (300, 1100) from design.md mobile-first weapon budget (Core-M6 / A15); actual 916 (graybox deviations are reported, not hidden)",
     "weapon.turret_pulse_1.l: coarse collision AABB envelops visible LOD0 bounds",
     "weapon.turret_pulse_1.l: collision is coarser than visible LOD0",
     "weapon.turret_pulse_1.l: job-required source assembly LOD0/TURRET_RING__",
@@ -1582,47 +1581,49 @@
     "reference: exactly one referenced editable .blend per asset and no extras",
     "reference: no unreferenced/missing previews; extra=[], missing=[]",
     "reference: actual visual self-review covers every preview",
-    "reference: visual review SHA-256 values match the final normalized previews",
     "reference: reproducibility test asset exists in this group",
     "reference: reproducibility claims are explicit and do not claim runtime verification or BLEND byte identity",
-    "reference: reproducibility runtime hashes match the final test-asset outputs",
-    "reference: reproducibility preview hash matches the final normalized preview",
-    "reference: reproducibility source-after hash matches the current editable source manifest",
     "git: branch name available",
     "git: diff --check",
-    "git: no Rust/simulation file changes",
     "git: no new binary files outside assets/: []",
     "repository: no Blender backups/temp/caches: []"
   ],
   "device_tested": false,
-  "errors": [],
+  "errors": [
+    "ship.m2.standard: coarse collision AABB envelops visible LOD0 bounds",
+    "reference: visual review SHA-256 values match the final normalized previews",
+    "reference: reproducibility runtime hashes match the final test-asset outputs",
+    "reference: reproducibility preview hash matches the final normalized preview",
+    "reference: reproducibility source-after hash matches the current editable source manifest",
+    "git: no Rust/simulation file changes"
+  ],
   "group": "reference",
   "runtime_verified": false,
-  "status": "passed",
+  "status": "failed",
   "triangle_summary": {
     "ship.m2.standard": {
-      "LOD0": 4664,
-      "LOD1": 3364,
-      "LOD2": 1584
+      "LOD0": 4780,
+      "LOD1": 3492,
+      "LOD2": 1672
     },
     "turret_pulse": {
-      "LOD0": 1004,
-      "LOD1": 592,
-      "LOD2": 372
+      "LOD0": 312,
+      "LOD1": 224,
+      "LOD2": 100
     },
     "weapon.turret_pulse_1.l": {
-      "LOD0": 1952,
-      "LOD1": 1212,
-      "LOD2": 776
+      "LOD0": 916,
+      "LOD1": 472,
+      "LOD2": 280
     },
     "weapon.turret_pulse_1.m": {
-      "LOD0": 1488,
-      "LOD1": 928,
-      "LOD2": 688
+      "LOD0": 652,
+      "LOD1": 356,
+      "LOD2": 184
     }
   },
   "validator": "scripts/blender/validate.py",
   "warnings": [
-    "ship.m2.standard: LOD0 within job working budget (8000, 20000) from design.md ship working hypothesis; graybox deviation remains a warning; actual 4664 (graybox deviations are reported, not hidden)"
+    "ship.m2.standard: LOD0 within job working budget (8000, 20000) from design.md ship working hypothesis; graybox deviation remains a warning; actual 4780 (graybox deviations are reported, not hidden)"
   ]
 }

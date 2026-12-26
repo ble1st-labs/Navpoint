@@ -8,10 +8,10 @@
   "builder": "pulse_turret",
   "category": "weapon",
   "design_features": [
-    "distinct widened armored mantlet",
-    "two emitters and two geometric -Z muzzle frames",
-    "twin recoil rods and rear bridge",
-    "two energy conduits and capacitor housings"
+    "open fork yoke mount with exposed elevation trunnions",
+    "suspended faceted pulse cradle with dorsal targeting optic",
+    "recessed cheek pulse emitters with twin -Z muzzle frames",
+    "rear counterweight capacitor pack and compact recoil cylinders"
   ],
   "design_notes": [
     "M is a new assembly, not a uniformly scaled S.",
@@ -37,14 +37,14 @@
   },
   "muzzle_positions": [
     [
-      -0.45,
+      -0.54,
       0.0,
-      -4.4
+      -3.2
     ],
     [
-      0.45,
+      0.54,
       0.0,
-      -4.4
+      -3.2
     ]
   ],
   "pitch_offset": 1.15,
@@ -100,9 +100,9 @@
     "budget": {
       "lod0_triangles": [
         300,
-        2000
+        1100
       ],
-      "source": "design.md weapon working hypothesis; job-specific graybox review"
+      "source": "design.md mobile-first weapon budget (Core-M6 / A15)"
     },
     "forbidden_roles": [
       "hardpoint",
@@ -142,9 +142,9 @@
           -1.0
         ],
         "local_position": [
-          -0.45,
+          -0.54,
           0.0,
-          -4.4
+          -3.2
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -164,9 +164,9 @@
           -1.0
         ],
         "local_position": [
-          0.45,
+          0.54,
           0.0,
-          -4.4
+          -3.2
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,

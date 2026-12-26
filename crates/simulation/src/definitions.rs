@@ -1152,7 +1152,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "standard_rotating_turret",
         hardpoint_type: HardpointType::RotatingTurret,
-        local_position: Vec3::new(-8.0, 1.5, 6.0),
+        local_position: Vec3::new(0.0, 3.75, 4.0),
         local_direction: Vec3::NEG_Z,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
@@ -1191,7 +1191,7 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "scout_external_turret",
         hardpoint_type: HardpointType::External,
-        local_position: Vec3::new(8.0, 1.5, 6.0),
+        local_position: Vec3::new(0.0, 1.55, 6.0),
         local_direction: Vec3::NEG_Z,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
@@ -1211,7 +1211,7 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
 pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[HardpointDefinition {
     id: "hauler_external_defense",
     hardpoint_type: HardpointType::External,
-    local_position: Vec3::new(0.0, 9.0, 9.0),
+    local_position: Vec3::new(0.0, 5.05, 9.0),
     local_direction: Vec3::NEG_Z,
     accepted_module_types: DEFENSE_TYPES,
     accepted_sizes: MEDIUM_LARGE,

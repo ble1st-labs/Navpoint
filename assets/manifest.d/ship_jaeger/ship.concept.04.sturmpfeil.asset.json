@@ -150,10 +150,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "d5228b5c1a3feba35ff14230a78846679a9ed4ef02f3e0b9c6a55057ad90a5eb",
+    "sha256": "9279a30cb6af067c36694056a00198a592986758c0fe75ba89e66d107485edf4",
     "triangles": 132
   },
-  "content_hash": "fe68ff2812799a6eb0ed8dc43b785107d269fc5840b7f4f12c20c455e7f11be8",
+  "content_hash": "c7db37a59588b4cbf8c3d8d9d436b06654c3e906552ad03923c3ffad4c38122b",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -306,91 +306,83 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod0.glb",
-      "sha256": "fe68ff2812799a6eb0ed8dc43b785107d269fc5840b7f4f12c20c455e7f11be8",
-      "triangles": 4052,
-      "vertices": 2256
+      "sha256": "c7db37a59588b4cbf8c3d8d9d436b06654c3e906552ad03923c3ffad4c38122b",
+      "triangles": 4296,
+      "vertices": 2372
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod1.glb",
-      "sha256": "b1320c7aacf12bbf65340c2e8efb5af4aefdffaa5812622d136b159397faeac4",
-      "triangles": 2104,
-      "vertices": 1236
+      "sha256": "e82ab0fbefd4855dc059622c5375552c9ae90998c5ab269ac90fdf6ce3ea3be0",
+      "triangles": 2172,
+      "vertices": 1268
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod2.glb",
-      "sha256": "1daff8be7a7a14aab631a2c3dbaca92666bbc6d91af8f6abd35c716d5f59a0d3",
-      "triangles": 1048,
-      "vertices": 648
+      "sha256": "b60938d03a5266d9bca87c40c809a5329f34635f0dec99b1348b8f5dd6297410",
+      "triangles": 1064,
+      "vertices": 656
     }
   },
   "materials": {
     "atlas": null,
     "items": [
       {
-        "base_color_hex": "#20262B",
+        "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.52,
+        "metallic": 0.58,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.5
+        "roughness": 0.44
       },
       {
-        "base_color_hex": "#55C9E8",
-        "emission_strength": 2.2,
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
         "metallic": 0.1,
         "name": "NP_EngineCyan",
         "role": "engine",
-        "roughness": 0.3
+        "roughness": 0.26
       },
       {
-        "base_color_hex": "#3A4148",
+        "base_color_hex": "#4C5660",
         "emission_strength": 0.0,
-        "metallic": 0.18,
+        "metallic": 0.24,
         "name": "NP_Gunmetal",
         "role": "gunmetal",
-        "roughness": 0.64
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#D87922",
-        "emission_strength": 0.0,
-        "metallic": 0.1,
-        "name": "NP_HazardOrange",
-        "role": "hazard",
-        "roughness": 0.58
-      },
-      {
-        "base_color_hex": "#4B5140",
+        "base_color_hex": "#E07E20",
         "emission_strength": 0.0,
         "metallic": 0.12,
-        "name": "NP_MilitaryOlive",
-        "role": "olive",
-        "roughness": 0.74
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
       },
       {
-        "base_color_hex": "#173B4D",
-        "emission_strength": 0.35,
-        "metallic": 0.38,
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.22
+        "roughness": 0.14
       },
       {
-        "base_color_hex": "#4C78A8",
+        "base_color_hex": "#5282B8",
         "emission_strength": 0.0,
-        "metallic": 0.2,
+        "metallic": 0.22,
         "name": "NP_UtilityBlue",
         "role": "utility",
-        "roughness": 0.55
+        "roughness": 0.5
       },
       {
-        "base_color_hex": "#B8B9B2",
+        "base_color_hex": "#C4C6BF",
         "emission_strength": 0.0,
-        "metallic": 0.16,
+        "metallic": 0.18,
         "name": "NP_WarmGrey",
         "role": "warm_grey",
-        "roughness": 0.6
+        "roughness": 0.56
       }
     ],
     "textures": [],
@@ -401,46 +393,46 @@
   "output": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod0.glb",
   "outputs": [
     {
-      "bytes": 263012,
+      "bytes": 276336,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 39,
-      "sha256": "fe68ff2812799a6eb0ed8dc43b785107d269fc5840b7f4f12c20c455e7f11be8",
+      "runtime_mesh_nodes": 36,
+      "sha256": "c7db37a59588b4cbf8c3d8d9d436b06654c3e906552ad03923c3ffad4c38122b",
       "source": "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
-      "source_part_count": 120
+      "source_part_count": 116
     },
     {
-      "bytes": 151216,
+      "bytes": 151408,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod1.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 38,
-      "sha256": "b1320c7aacf12bbf65340c2e8efb5af4aefdffaa5812622d136b159397faeac4",
+      "runtime_mesh_nodes": 35,
+      "sha256": "e82ab0fbefd4855dc059622c5375552c9ae90998c5ab269ac90fdf6ce3ea3be0",
       "source": "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
-      "source_part_count": 97
+      "source_part_count": 95
     },
     {
-      "bytes": 93744,
+      "bytes": 93304,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod2.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 31,
-      "sha256": "1daff8be7a7a14aab631a2c3dbaca92666bbc6d91af8f6abd35c716d5f59a0d3",
+      "runtime_mesh_nodes": 30,
+      "sha256": "b60938d03a5266d9bca87c40c809a5329f34635f0dec99b1348b8f5dd6297410",
       "source": "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
       "source_part_count": 64
     },
     {
-      "bytes": 17408,
+      "bytes": 17392,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 11,
-      "sha256": "d5228b5c1a3feba35ff14230a78846679a9ed4ef02f3e0b9c6a55057ad90a5eb",
+      "sha256": "9279a30cb6af067c36694056a00198a592986758c0fe75ba89e66d107485edf4",
       "source": "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
       "source_part_count": 11
     }
@@ -448,11 +440,11 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 208390,
+      "bytes": 226159,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.three_quarter.png",
-      "sha256": "c9ce8c3eb449667ba17f38bb52e82f38691c8301dcc9b9ba3cc1354227a1d5ee",
+      "sha256": "01d01ca71fe7b92cbfe9ccf9d8d55b45b2c58ecd700d53e5cecd152fa61514b2",
       "source": [
         "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend"
       ],
@@ -461,11 +453,11 @@
       "width": 640
     },
     {
-      "bytes": 204649,
+      "bytes": 235166,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.side.png",
-      "sha256": "88095c8f49c5b72e4ab18f264b187fbd3cf80eb3f475a75da7a132ce775f11e2",
+      "sha256": "6137ce041a7b298209de5252df927585f07774bbe0e978b37be48e1bb6940010",
       "source": [
         "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend"
       ],
@@ -474,12 +466,12 @@
       "width": 640
     },
     {
-      "bytes": 251355,
+      "bytes": 237461,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_collision.png",
-      "sha256": "07aefe33152e021020a501c6dc73795142fd5c9892ad74ad333224ec7348cc44",
+      "sha256": "f526f35cb32b220182302c32d01e7193dce0ee2bce5d580ec5f98e891b7c7aa3",
       "source": [
         "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend"
       ],
@@ -489,7 +481,7 @@
       "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
     },
     {
-      "bytes": 216901,
+      "bytes": 231165,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
@@ -500,7 +492,7 @@
       ],
       "height": 480,
       "path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_hardpoints.png",
-      "sha256": "8b4d9bf437184f6f09d3a126e18217c2540c35d8ab18d0647e25213a383a794f",
+      "sha256": "3f8d31795f5fec26a09b00b269b7527bb397b5ecadffa9e4f6215974dce8bf44",
       "source": [
         "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend"
       ],
@@ -589,13 +581,13 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 304,
+    "separate_mesh_parts": 298,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
-    "unapplied_bevel_modifiers": 20,
-    "unapplied_triangulate_modifiers": 304
+    "unapplied_bevel_modifiers": 22,
+    "unapplied_triangulate_modifiers": 298
   },
-  "source_sha256": "8fe13b3a29d550431427132b57f4c1f86fea64a810f559b74dee0a9c527a2e41",
+  "source_sha256": "83c436a36e380af6d624bb61aa7eac5ab410229fdd69522005f4ec6479142b66",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

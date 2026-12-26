@@ -16,14 +16,14 @@ import bmesh
 from mathutils import Matrix, Vector
 
 PALETTE = {
-    "gunmetal": ("NP_Gunmetal", "#3A4148", 0.18, 0.64, 0.0),
-    "dark_steel": ("NP_DarkSteel", "#20262B", 0.52, 0.50, 0.0),
-    "olive": ("NP_MilitaryOlive", "#4B5140", 0.12, 0.74, 0.0),
-    "warm_grey": ("NP_WarmGrey", "#B8B9B2", 0.16, 0.60, 0.0),
-    "hazard": ("NP_HazardOrange", "#D87922", 0.10, 0.58, 0.0),
-    "engine": ("NP_EngineCyan", "#55C9E8", 0.10, 0.30, 2.2),
-    "utility": ("NP_UtilityBlue", "#4C78A8", 0.20, 0.55, 0.0),
-    "sensor": ("NP_SensorGlass", "#173B4D", 0.38, 0.22, 0.35),
+    "gunmetal": ("NP_Gunmetal", "#4C5660", 0.24, 0.56, 0.0),
+    "dark_steel": ("NP_DarkSteel", "#232A31", 0.58, 0.44, 0.0),
+    "olive": ("NP_MilitaryOlive", "#5B644C", 0.14, 0.70, 0.0),
+    "warm_grey": ("NP_WarmGrey", "#C4C6BF", 0.18, 0.56, 0.0),
+    "hazard": ("NP_HazardOrange", "#E07E20", 0.12, 0.52, 0.0),
+    "engine": ("NP_EngineCyan", "#5AD2F2", 0.10, 0.26, 2.4),
+    "utility": ("NP_UtilityBlue", "#5282B8", 0.22, 0.50, 0.0),
+    "sensor": ("NP_SensorGlass", "#1F5B78", 0.55, 0.14, 0.28),
 }
 
 
@@ -240,14 +240,15 @@ def loft_z(
     loops = []
     for section in sections:
         hx, hy = float(section["hx"]), float(section["hy"])
+        cx = float(section.get("cx", 0.0))
         cy = float(section.get("cy", 0.0))
         chamfer = min(float(section.get("chamfer", 0.0)), hx * 0.45, hy * 0.45)
         z = float(section["z"])
         points = [
-            (-hx + chamfer, cy - hy), (hx - chamfer, cy - hy),
-            (hx, cy - hy + chamfer), (hx, cy + hy - chamfer),
-            (hx - chamfer, cy + hy), (-hx + chamfer, cy + hy),
-            (-hx, cy + hy - chamfer), (-hx, cy - hy + chamfer),
+            (cx - hx + chamfer, cy - hy), (cx + hx - chamfer, cy - hy),
+            (cx + hx, cy - hy + chamfer), (cx + hx, cy + hy - chamfer),
+            (cx + hx - chamfer, cy + hy), (cx - hx + chamfer, cy + hy),
+            (cx - hx, cy + hy - chamfer), (cx - hx, cy - hy + chamfer),
         ]
         loops.append([bm.verts.new((x, y, z)) for x, y in points])
     bm.faces.new(tuple(reversed(loops[0])))

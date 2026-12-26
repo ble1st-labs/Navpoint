@@ -1,0 +1,2088 @@
+{
+  "assets": [
+    {
+      "anchor_frames": [],
+      "asset_id": "fixed_pulse",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_fixed_pulse_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 27,
+      "source": "assets/blender/weapons/fixed_pulse.blend",
+      "source_sha256": "dbe3bf697820dce2bef4b46dfb35b06156a1c53c440297d2b37508bb45968b37",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 27,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__ArmorPlate_-1",
+          "LOD0__BODY__ArmorPlate_1",
+          "LOD0__BODY__ArmoredHousing",
+          "LOD0__BODY__DorsalRad__Base",
+          "LOD0__BODY__DorsalRad__Fin_0",
+          "LOD0__BODY__DorsalRad__Fin_1",
+          "LOD0__BODY__DorsalRad__Fin_2",
+          "LOD0__EMITTER_0__Frame",
+          "LOD0__EMITTER_0__PulseCore"
+        ],
+        "LOD1": [
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__ArmoredHousing",
+          "LOD1__BODY__DorsalRad__Base",
+          "LOD1__BODY__DorsalRad__Fin_0",
+          "LOD1__BODY__DorsalRad__Fin_1",
+          "LOD1__EMITTER_0__Frame",
+          "LOD1__EMITTER_0__PulseCore"
+        ],
+        "LOD2": [
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__ArmoredHousing",
+          "LOD2__EMITTER_0__Frame",
+          "LOD2__EMITTER_0__PulseCore"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 13,
+        "LOD1": 9,
+        "LOD2": 4
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.fixed_pulse_1.s.h40",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.fixed_pulse_1.s.h40_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 22,
+      "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
+      "source_sha256": "e0e016db86f5cab1f902d924d6954ace295f3ea4b4f41c1bb56e5393ccb75346",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 22,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__ArmoredHousing",
+          "LOD0__BODY__FlushFairing_-1",
+          "LOD0__BODY__FlushFairing_1",
+          "LOD0__EMITTER_0__Aperture",
+          "LOD0__EMITTER_0__PulseCore"
+        ],
+        "LOD1": [
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__ArmoredHousing",
+          "LOD1__BODY__FlushFairing_-1",
+          "LOD1__BODY__FlushFairing_1",
+          "LOD1__EMITTER_0__Aperture",
+          "LOD1__EMITTER_0__PulseCore"
+        ],
+        "LOD2": [
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__ArmoredHousing",
+          "LOD2__EMITTER_0__Aperture",
+          "LOD2__EMITTER_0__PulseCore"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 9,
+        "LOD1": 8,
+        "LOD2": 4
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.fixed_pulse_1.m",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.fixed_pulse_1.m_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 35,
+      "source": "assets/blender/weapons/weapon.fixed_pulse_1.m.blend",
+      "source_sha256": "4c41f7d263e77b78636c3d714e83047d791186e0eabfc12f908061845f4f79b7",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 35,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__ArmoredHousing",
+          "LOD0__BODY__MagnetJaw_-1",
+          "LOD0__BODY__MagnetJaw_1",
+          "LOD0__BODY__RearRad__Base",
+          "LOD0__BODY__RearRad__Fin_0",
+          "LOD0__BODY__RearRad__Fin_1",
+          "LOD0__BODY__RearRad__Fin_2",
+          "LOD0__BODY__SideCap_-1__Band",
+          "LOD0__BODY__SideCap_-1__Drum",
+          "LOD0__BODY__SideCap_1__Band",
+          "LOD0__BODY__SideCap_1__Drum",
+          "LOD0__EMITTER_0__ChannelFloor",
+          "LOD0__EMITTER_0__ChannelGlow",
+          "LOD0__EMITTER_0__PulseCore"
+        ],
+        "LOD1": [
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__ArmoredHousing",
+          "LOD1__BODY__MagnetJaw_-1",
+          "LOD1__BODY__MagnetJaw_1",
+          "LOD1__BODY__SideCap_-1__Drum",
+          "LOD1__BODY__SideCap_1__Drum",
+          "LOD1__EMITTER_0__ChannelFloor",
+          "LOD1__EMITTER_0__PulseCore"
+        ],
+        "LOD2": [
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__ArmoredHousing",
+          "LOD2__BODY__MagnetJaw_-1",
+          "LOD2__BODY__MagnetJaw_1",
+          "LOD2__EMITTER_0__ChannelFloor",
+          "LOD2__EMITTER_0__PulseCore"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 18,
+        "LOD1": 10,
+        "LOD2": 6
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.fixed_pulse_1.l",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.fixed_pulse_1.l_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 53,
+      "source": "assets/blender/weapons/weapon.fixed_pulse_1.l.blend",
+      "source_sha256": "078772edfa7b4bdec08baa79d0e48122f8c2f985a2efe3accf361cff6ddbadd5",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 53,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__ArmoredHousing",
+          "LOD0__BODY__CapDrum_-1__Band",
+          "LOD0__BODY__CapDrum_-1__Drum",
+          "LOD0__BODY__CapDrum_1__Band",
+          "LOD0__BODY__CapDrum_1__Drum",
+          "LOD0__BODY__RadWing_-1",
+          "LOD0__BODY__RadWing_1",
+          "LOD0__BODY__RailBed",
+          "LOD0__EMITTER_0__PulseCore",
+          "LOD0__EMITTER_0__TrackGlow",
+          "LOD0__YOKE_0__Post_-1",
+          "LOD0__YOKE_0__Post_1",
+          "LOD0__YOKE_0__TopArch",
+          "LOD0__YOKE_1__Post_-1",
+          "LOD0__YOKE_1__Post_1",
+          "LOD0__YOKE_1__TopArch",
+          "LOD0__YOKE_2__Post_-1",
+          "LOD0__YOKE_2__Post_1",
+          "LOD0__YOKE_2__TopArch"
+        ],
+        "LOD1": [
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__ArmoredHousing",
+          "LOD1__BODY__CapDrum_-1__Drum",
+          "LOD1__BODY__CapDrum_1__Drum",
+          "LOD1__BODY__RailBed",
+          "LOD1__EMITTER_0__PulseCore",
+          "LOD1__YOKE_0__Post_-1",
+          "LOD1__YOKE_0__Post_1",
+          "LOD1__YOKE_0__TopArch",
+          "LOD1__YOKE_1__Post_-1",
+          "LOD1__YOKE_1__Post_1",
+          "LOD1__YOKE_1__TopArch",
+          "LOD1__YOKE_2__Post_-1",
+          "LOD1__YOKE_2__Post_1",
+          "LOD1__YOKE_2__TopArch"
+        ],
+        "LOD2": [
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__ArmoredHousing",
+          "LOD2__BODY__CapDrum_-1__Drum",
+          "LOD2__BODY__CapDrum_1__Drum",
+          "LOD2__BODY__RailBed",
+          "LOD2__EMITTER_0__PulseCore",
+          "LOD2__YOKE_0__Post_-1",
+          "LOD2__YOKE_0__Post_1",
+          "LOD2__YOKE_0__TopArch",
+          "LOD2__YOKE_1__Post_-1",
+          "LOD2__YOKE_1__Post_1",
+          "LOD2__YOKE_1__TopArch"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 23,
+        "LOD1": 17,
+        "LOD2": 12
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.defense_pulse_1.s",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.defense_pulse_1.s_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 29,
+      "source": "assets/blender/weapons/weapon.defense_pulse_1.s.blend",
+      "source_sha256": "5fd7ddb24e533246ecf69dd5188b64a88a61995c96e9e5fa79aca5e228578d45",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 29,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__Lug_0",
+          "LOD0__BASE__Lug_1",
+          "LOD0__BASE__Lug_2",
+          "LOD0__BASE__Lug_3",
+          "LOD0__BASE__Lug_4",
+          "LOD0__BASE__Lug_5",
+          "LOD0__BASE__SlewRing",
+          "LOD0__BODY__DomeHousing",
+          "LOD0__BODY__SensorBand",
+          "LOD0__BODY__TopCap",
+          "LOD0__EMITTER_0__Core",
+          "LOD0__EMITTER_0__SlotFrame",
+          "LOD0__YAW__Collar"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__BODY__DomeHousing",
+          "LOD1__BODY__SensorBand",
+          "LOD1__BODY__TopCap",
+          "LOD1__EMITTER_0__Core",
+          "LOD1__EMITTER_0__SlotFrame",
+          "LOD1__YAW__Collar"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__BODY__DomeHousing",
+          "LOD2__EMITTER_0__Core",
+          "LOD2__EMITTER_0__SlotFrame",
+          "LOD2__YAW__Collar"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 14,
+        "LOD1": 8,
+        "LOD2": 5
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.defense_pulse_1.m",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.defense_pulse_1.m_0",
+        "MUZZLE_weapon.defense_pulse_1.m_1"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 65,
+      "source": "assets/blender/weapons/weapon.defense_pulse_1.m.blend",
+      "source_sha256": "ffaa6a237e4922ac675b94e4995d6be7b2e4f359d89e5da05ebd31bcaff28fed",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 65,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__Lug_0",
+          "LOD0__BASE__Lug_1",
+          "LOD0__BASE__Lug_2",
+          "LOD0__BASE__Lug_3",
+          "LOD0__BASE__Lug_4",
+          "LOD0__BASE__Lug_5",
+          "LOD0__BASE__SlewRing",
+          "LOD0__BODY__DomeHousing",
+          "LOD0__BODY__Optic__Lens",
+          "LOD0__BODY__Optic__Pod",
+          "LOD0__BODY__SideHeatEx_-1__Base",
+          "LOD0__BODY__SideHeatEx_-1__Fin_0",
+          "LOD0__BODY__SideHeatEx_-1__Fin_1",
+          "LOD0__BODY__SideHeatEx_-1__Fin_2",
+          "LOD0__BODY__SideHeatEx_1__Base",
+          "LOD0__BODY__SideHeatEx_1__Fin_0",
+          "LOD0__BODY__SideHeatEx_1__Fin_1",
+          "LOD0__BODY__SideHeatEx_1__Fin_2",
+          "LOD0__BODY__VShield_-1",
+          "LOD0__BODY__VShield_1",
+          "LOD0__EMITTER_0__Core",
+          "LOD0__EMITTER_0__Hood",
+          "LOD0__EMITTER_1__Core",
+          "LOD0__EMITTER_1__Hood",
+          "LOD0__YAW__Actuator_-1",
+          "LOD0__YAW__Actuator_1",
+          "LOD0__YAW__Trunnion_-1",
+          "LOD0__YAW__Trunnion_1",
+          "LOD0__YAW__TurretNeck"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__BODY__DomeHousing",
+          "LOD1__BODY__Optic__Lens",
+          "LOD1__BODY__Optic__Pod",
+          "LOD1__BODY__SideHeatEx_-1__Base",
+          "LOD1__BODY__SideHeatEx_-1__Fin_0",
+          "LOD1__BODY__SideHeatEx_-1__Fin_1",
+          "LOD1__BODY__SideHeatEx_1__Base",
+          "LOD1__BODY__SideHeatEx_1__Fin_0",
+          "LOD1__BODY__SideHeatEx_1__Fin_1",
+          "LOD1__BODY__VShield_-1",
+          "LOD1__BODY__VShield_1",
+          "LOD1__EMITTER_0__Core",
+          "LOD1__EMITTER_0__Hood",
+          "LOD1__EMITTER_1__Core",
+          "LOD1__EMITTER_1__Hood",
+          "LOD1__YAW__Trunnion_-1",
+          "LOD1__YAW__Trunnion_1",
+          "LOD1__YAW__TurretNeck"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__BODY__DomeHousing",
+          "LOD2__BODY__SideHeatEx_-1__Base",
+          "LOD2__BODY__SideHeatEx_1__Base",
+          "LOD2__BODY__VShield_-1",
+          "LOD2__BODY__VShield_1",
+          "LOD2__EMITTER_0__Core",
+          "LOD2__EMITTER_0__Hood",
+          "LOD2__EMITTER_1__Core",
+          "LOD2__EMITTER_1__Hood",
+          "LOD2__YAW__Trunnion_-1",
+          "LOD2__YAW__Trunnion_1",
+          "LOD2__YAW__TurretNeck"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 30,
+        "LOD1": 20,
+        "LOD2": 13
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.defense_pulse_1.l",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.defense_pulse_1.l_0",
+        "MUZZLE_weapon.defense_pulse_1.l_1"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 68,
+      "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
+      "source_sha256": "bf63c68725cc8976100f8e973c8925d21556d243f62af9951af8bd7639fe989d",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 68,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__Lug_0",
+          "LOD0__BASE__Lug_1",
+          "LOD0__BASE__Lug_2",
+          "LOD0__BASE__Lug_3",
+          "LOD0__BASE__Lug_4",
+          "LOD0__BASE__Lug_5",
+          "LOD0__BASE__SlewRing",
+          "LOD0__BODY__BastionRad_-1__Base",
+          "LOD0__BODY__BastionRad_-1__Fin_0",
+          "LOD0__BODY__BastionRad_-1__Fin_1",
+          "LOD0__BODY__BastionRad_-1__Fin_2",
+          "LOD0__BODY__BastionRad_1__Base",
+          "LOD0__BODY__BastionRad_1__Fin_0",
+          "LOD0__BODY__BastionRad_1__Fin_1",
+          "LOD0__BODY__BastionRad_1__Fin_2",
+          "LOD0__BODY__DomeHousing",
+          "LOD0__BRIDGE__OverheadRadar__Array",
+          "LOD0__BRIDGE__OverheadRadar__Frame",
+          "LOD0__BRIDGE__OverheadRadar__Trim",
+          "LOD0__BRIDGE__Pylon_-1",
+          "LOD0__BRIDGE__Pylon_1",
+          "LOD0__EMITTER_0__Casemate",
+          "LOD0__EMITTER_0__Core",
+          "LOD0__EMITTER_0__Rim",
+          "LOD0__EMITTER_1__Casemate",
+          "LOD0__EMITTER_1__Core",
+          "LOD0__EMITTER_1__Rim",
+          "LOD0__YAW__Trunnion_-1",
+          "LOD0__YAW__Trunnion_1",
+          "LOD0__YAW__TurretNeck"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__BODY__BastionRad_-1__Base",
+          "LOD1__BODY__BastionRad_-1__Fin_0",
+          "LOD1__BODY__BastionRad_-1__Fin_1",
+          "LOD1__BODY__BastionRad_1__Base",
+          "LOD1__BODY__BastionRad_1__Fin_0",
+          "LOD1__BODY__BastionRad_1__Fin_1",
+          "LOD1__BODY__DomeHousing",
+          "LOD1__BRIDGE__OverheadRadar__Array",
+          "LOD1__BRIDGE__OverheadRadar__Frame",
+          "LOD1__BRIDGE__Pylon_-1",
+          "LOD1__BRIDGE__Pylon_1",
+          "LOD1__EMITTER_0__Casemate",
+          "LOD1__EMITTER_0__Core",
+          "LOD1__EMITTER_0__Rim",
+          "LOD1__EMITTER_1__Casemate",
+          "LOD1__EMITTER_1__Core",
+          "LOD1__EMITTER_1__Rim",
+          "LOD1__YAW__Trunnion_-1",
+          "LOD1__YAW__Trunnion_1",
+          "LOD1__YAW__TurretNeck"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__BODY__DomeHousing",
+          "LOD2__BRIDGE__OverheadRadar__Array",
+          "LOD2__BRIDGE__OverheadRadar__Frame",
+          "LOD2__BRIDGE__Pylon_-1",
+          "LOD2__BRIDGE__Pylon_1",
+          "LOD2__EMITTER_0__Casemate",
+          "LOD2__EMITTER_0__Core",
+          "LOD2__EMITTER_0__Rim",
+          "LOD2__EMITTER_1__Casemate",
+          "LOD2__EMITTER_1__Core",
+          "LOD2__EMITTER_1__Rim",
+          "LOD2__YAW__TurretNeck"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 31,
+        "LOD1": 22,
+        "LOD2": 13
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.missile_1.s",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.missile_1.s_0",
+        "MUZZLE_weapon.missile_1.s_1",
+        "MUZZLE_weapon.missile_1.s_2",
+        "MUZZLE_weapon.missile_1.s_3"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 34,
+      "source": "assets/blender/weapons/weapon.missile_1.s.blend",
+      "source_sha256": "68ae877ee7279f57ea56c3e4a9b00d7b4f2e64fb8cc3a1ad24a3b54f3acf870f",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 34,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__SlewRing",
+          "LOD0__CELL_0__Tube",
+          "LOD0__CELL_0__Warhead",
+          "LOD0__CELL_1__Tube",
+          "LOD0__CELL_1__Warhead",
+          "LOD0__CELL_2__Tube",
+          "LOD0__CELL_2__Warhead",
+          "LOD0__CELL_3__Tube",
+          "LOD0__CELL_3__Warhead",
+          "LOD0__POD__ClipStrap",
+          "LOD0__POD__ExhaustCone",
+          "LOD0__POD__MainCase",
+          "LOD0__YAW__LockCollar",
+          "LOD0__YAW__SwivelPylon"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__CELL_0__Tube",
+          "LOD1__CELL_1__Tube",
+          "LOD1__CELL_2__Tube",
+          "LOD1__CELL_3__Tube",
+          "LOD1__POD__ClipStrap",
+          "LOD1__POD__ExhaustCone",
+          "LOD1__POD__MainCase",
+          "LOD1__YAW__SwivelPylon"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__CELL_0__Tube",
+          "LOD2__CELL_1__Tube",
+          "LOD2__CELL_2__Tube",
+          "LOD2__CELL_3__Tube",
+          "LOD2__POD__MainCase",
+          "LOD2__YAW__SwivelPylon"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 15,
+        "LOD1": 10,
+        "LOD2": 7
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.missile_1.m",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.missile_1.m_0",
+        "MUZZLE_weapon.missile_1.m_1",
+        "MUZZLE_weapon.missile_1.m_2",
+        "MUZZLE_weapon.missile_1.m_3",
+        "MUZZLE_weapon.missile_1.m_4",
+        "MUZZLE_weapon.missile_1.m_5"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 62,
+      "source": "assets/blender/weapons/weapon.missile_1.m.blend",
+      "source_sha256": "4e99c8298fcefbc4199aaa1733588c40d654ebbe8b1be3a3328187c8febf8e2b",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 62,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__SlewRing",
+          "LOD0__CELL_0__Tube",
+          "LOD0__CELL_0__Warhead",
+          "LOD0__CELL_1__Tube",
+          "LOD0__CELL_1__Warhead",
+          "LOD0__CELL_2__Tube",
+          "LOD0__CELL_2__Warhead",
+          "LOD0__CELL_3__Tube",
+          "LOD0__CELL_3__Warhead",
+          "LOD0__CELL_4__Tube",
+          "LOD0__CELL_4__Warhead",
+          "LOD0__CELL_5__Tube",
+          "LOD0__CELL_5__Warhead",
+          "LOD0__POD__BlastDeflector",
+          "LOD0__POD__BottomDoor",
+          "LOD0__POD__HazardStripe_-1",
+          "LOD0__POD__HazardStripe_1",
+          "LOD0__POD__MainCase",
+          "LOD0__POD__SensorBar__Lens",
+          "LOD0__POD__SensorBar__Pod",
+          "LOD0__POD__TopDoor",
+          "LOD0__YAW__CradleArm_-1",
+          "LOD0__YAW__CradleArm_1",
+          "LOD0__YAW__DeckPlate",
+          "LOD0__YAW__ElevRam_-1",
+          "LOD0__YAW__ElevRam_1"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__CELL_0__Tube",
+          "LOD1__CELL_1__Tube",
+          "LOD1__CELL_2__Tube",
+          "LOD1__CELL_3__Tube",
+          "LOD1__CELL_4__Tube",
+          "LOD1__CELL_5__Tube",
+          "LOD1__POD__BlastDeflector",
+          "LOD1__POD__BottomDoor",
+          "LOD1__POD__HazardStripe_-1",
+          "LOD1__POD__HazardStripe_1",
+          "LOD1__POD__MainCase",
+          "LOD1__POD__SensorBar__Lens",
+          "LOD1__POD__SensorBar__Pod",
+          "LOD1__POD__TopDoor",
+          "LOD1__YAW__CradleArm_-1",
+          "LOD1__YAW__CradleArm_1",
+          "LOD1__YAW__DeckPlate"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__CELL_0__Tube",
+          "LOD2__CELL_1__Tube",
+          "LOD2__CELL_2__Tube",
+          "LOD2__CELL_3__Tube",
+          "LOD2__CELL_4__Tube",
+          "LOD2__CELL_5__Tube",
+          "LOD2__POD__BlastDeflector",
+          "LOD2__POD__BottomDoor",
+          "LOD2__POD__MainCase",
+          "LOD2__POD__TopDoor",
+          "LOD2__YAW__CradleArm_-1",
+          "LOD2__YAW__CradleArm_1",
+          "LOD2__YAW__DeckPlate"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 27,
+        "LOD1": 19,
+        "LOD2": 14
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.missile_1.l",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.missile_1.l_0",
+        "MUZZLE_weapon.missile_1.l_1",
+        "MUZZLE_weapon.missile_1.l_2",
+        "MUZZLE_weapon.missile_1.l_3",
+        "MUZZLE_weapon.missile_1.l_4",
+        "MUZZLE_weapon.missile_1.l_5",
+        "MUZZLE_weapon.missile_1.l_6",
+        "MUZZLE_weapon.missile_1.l_7"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 79,
+      "source": "assets/blender/weapons/weapon.missile_1.l.blend",
+      "source_sha256": "4482cd4973b0835d8d2e696f12799a2d458e8242d7d1bd4621d43d85c9d3299d",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 79,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__SlewRing",
+          "LOD0__CELL_0__Tube",
+          "LOD0__CELL_0__Warhead",
+          "LOD0__CELL_1__Tube",
+          "LOD0__CELL_1__Warhead",
+          "LOD0__CELL_2__Tube",
+          "LOD0__CELL_2__Warhead",
+          "LOD0__CELL_3__Tube",
+          "LOD0__CELL_3__Warhead",
+          "LOD0__CELL_4__Tube",
+          "LOD0__CELL_4__Warhead",
+          "LOD0__CELL_5__Tube",
+          "LOD0__CELL_5__Warhead",
+          "LOD0__CELL_6__Tube",
+          "LOD0__CELL_6__Warhead",
+          "LOD0__CELL_7__Tube",
+          "LOD0__CELL_7__Warhead",
+          "LOD0__POD__BlastShield_-1",
+          "LOD0__POD__BlastShield_1",
+          "LOD0__POD__HazardBand_-1",
+          "LOD0__POD__HazardBand_1",
+          "LOD0__POD__IlluminatorMast__Array",
+          "LOD0__POD__IlluminatorMast__Frame",
+          "LOD0__POD__IlluminatorMast__Trim",
+          "LOD0__POD__MainCase",
+          "LOD0__POD__TopLid_-1",
+          "LOD0__POD__TopLid_1",
+          "LOD0__POD__WingBox_-1",
+          "LOD0__POD__WingBox_1",
+          "LOD0__YAW__BaseHub",
+          "LOD0__YAW__CenterMast",
+          "LOD0__YAW__CrossBar",
+          "LOD0__YAW__ElevRam_-1",
+          "LOD0__YAW__ElevRam_1"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__CELL_0__Tube",
+          "LOD1__CELL_1__Tube",
+          "LOD1__CELL_2__Tube",
+          "LOD1__CELL_3__Tube",
+          "LOD1__CELL_4__Tube",
+          "LOD1__CELL_5__Tube",
+          "LOD1__CELL_6__Tube",
+          "LOD1__CELL_7__Tube",
+          "LOD1__POD__BlastShield_-1",
+          "LOD1__POD__BlastShield_1",
+          "LOD1__POD__HazardBand_-1",
+          "LOD1__POD__HazardBand_1",
+          "LOD1__POD__IlluminatorMast__Array",
+          "LOD1__POD__IlluminatorMast__Frame",
+          "LOD1__POD__MainCase",
+          "LOD1__POD__TopLid_-1",
+          "LOD1__POD__TopLid_1",
+          "LOD1__POD__WingBox_-1",
+          "LOD1__POD__WingBox_1",
+          "LOD1__YAW__BaseHub",
+          "LOD1__YAW__CenterMast",
+          "LOD1__YAW__CrossBar"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__CELL_0__Tube",
+          "LOD2__CELL_1__Tube",
+          "LOD2__CELL_2__Tube",
+          "LOD2__CELL_3__Tube",
+          "LOD2__CELL_4__Tube",
+          "LOD2__CELL_5__Tube",
+          "LOD2__CELL_6__Tube",
+          "LOD2__CELL_7__Tube",
+          "LOD2__POD__BlastShield_-1",
+          "LOD2__POD__BlastShield_1",
+          "LOD2__POD__IlluminatorMast__Array",
+          "LOD2__POD__IlluminatorMast__Frame",
+          "LOD2__POD__MainCase",
+          "LOD2__POD__WingBox_-1",
+          "LOD2__POD__WingBox_1",
+          "LOD2__YAW__BaseHub",
+          "LOD2__YAW__CenterMast"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 35,
+        "LOD1": 24,
+        "LOD2": 18
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.heavy_fixed_energy_1.s",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.heavy_fixed_energy_1.s_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 28,
+      "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.s.blend",
+      "source_sha256": "9b5a15f11563ba427551bee8a4d7e44167d43db7e5379a9ea45f88674eeeb31a",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 28,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__Cooler__Base",
+          "LOD0__BODY__Cooler__Fin_0",
+          "LOD0__BODY__Cooler__Fin_1",
+          "LOD0__BODY__Cooler__Fin_2",
+          "LOD0__BODY__RearCapacitor",
+          "LOD0__EMITTER_0__Lens",
+          "LOD0__PRISM__Cheek_-1",
+          "LOD0__PRISM__Cheek_1"
+        ],
+        "LOD1": [
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__Cooler__Base",
+          "LOD1__BODY__Cooler__Fin_0",
+          "LOD1__BODY__Cooler__Fin_1",
+          "LOD1__BODY__RearCapacitor",
+          "LOD1__EMITTER_0__Lens",
+          "LOD1__PRISM__Cheek_-1",
+          "LOD1__PRISM__Cheek_1"
+        ],
+        "LOD2": [
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__RearCapacitor",
+          "LOD2__EMITTER_0__Lens",
+          "LOD2__PRISM__Cheek_-1",
+          "LOD2__PRISM__Cheek_1"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 12,
+        "LOD1": 10,
+        "LOD2": 5
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.heavy_fixed_energy_1.m",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.heavy_fixed_energy_1.m_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 36,
+      "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.m.blend",
+      "source_sha256": "f46c9dbe89621e152a882355560e0d8cab011ba5b2795c92270b9baffe09e807",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 36,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__HVCore__Band",
+          "LOD0__BODY__HVCore__Drum",
+          "LOD0__BODY__RearCapacitor",
+          "LOD0__COIL_0__Ring",
+          "LOD0__COIL_1__Ring",
+          "LOD0__COIL_2__Ring",
+          "LOD0__EMITTER_0__Lens",
+          "LOD0__PRONG_-1__Arm",
+          "LOD0__PRONG_-1__CoilStrip",
+          "LOD0__PRONG_1__Arm",
+          "LOD0__PRONG_1__CoilStrip"
+        ],
+        "LOD1": [
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__HVCore__Drum",
+          "LOD1__BODY__RearCapacitor",
+          "LOD1__COIL_0__Ring",
+          "LOD1__COIL_1__Ring",
+          "LOD1__EMITTER_0__Lens",
+          "LOD1__PRONG_-1__Arm",
+          "LOD1__PRONG_-1__CoilStrip",
+          "LOD1__PRONG_1__Arm",
+          "LOD1__PRONG_1__CoilStrip"
+        ],
+        "LOD2": [
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__HVCore__Drum",
+          "LOD2__BODY__RearCapacitor",
+          "LOD2__COIL_0__Ring",
+          "LOD2__COIL_1__Ring",
+          "LOD2__EMITTER_0__Lens",
+          "LOD2__PRONG_-1__Arm",
+          "LOD2__PRONG_1__Arm"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 15,
+        "LOD1": 12,
+        "LOD2": 8
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.heavy_fixed_energy_1.l",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.heavy_fixed_energy_1.l_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 47,
+      "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.l.blend",
+      "source_sha256": "b429ea53f88d5684ba394ae11bbadb08bb552d60469d0ed3e4fecec647a59b0c",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 47,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__RearCapacitor",
+          "LOD0__BODY__SideCap_-1__Band",
+          "LOD0__BODY__SideCap_-1__Drum",
+          "LOD0__BODY__SideCap_1__Band",
+          "LOD0__BODY__SideCap_1__Drum",
+          "LOD0__CAGE_0__Glow",
+          "LOD0__CAGE_0__Rail",
+          "LOD0__CAGE_1__Glow",
+          "LOD0__CAGE_1__Rail",
+          "LOD0__CAGE_2__Glow",
+          "LOD0__CAGE_2__Rail",
+          "LOD0__COIL_0__Ring",
+          "LOD0__COIL_1__Ring",
+          "LOD0__COIL_2__Ring",
+          "LOD0__EMITTER_0__Lens",
+          "LOD0__RAD_-1__Wing",
+          "LOD0__RAD_1__Wing"
+        ],
+        "LOD1": [
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__RearCapacitor",
+          "LOD1__BODY__SideCap_-1__Drum",
+          "LOD1__BODY__SideCap_1__Drum",
+          "LOD1__CAGE_0__Rail",
+          "LOD1__CAGE_1__Rail",
+          "LOD1__CAGE_2__Rail",
+          "LOD1__COIL_0__Ring",
+          "LOD1__COIL_1__Ring",
+          "LOD1__COIL_2__Ring",
+          "LOD1__EMITTER_0__Lens",
+          "LOD1__RAD_-1__Wing",
+          "LOD1__RAD_1__Wing"
+        ],
+        "LOD2": [
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__RearCapacitor",
+          "LOD2__CAGE_0__Rail",
+          "LOD2__CAGE_1__Rail",
+          "LOD2__CAGE_2__Rail",
+          "LOD2__COIL_0__Ring",
+          "LOD2__COIL_1__Ring",
+          "LOD2__EMITTER_0__Lens",
+          "LOD2__RAD_-1__Wing",
+          "LOD2__RAD_1__Wing"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 21,
+        "LOD1": 15,
+        "LOD2": 10
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.heavy_fixed_cannon_1.s",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.heavy_fixed_cannon_1.s_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 27,
+      "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.s.blend",
+      "source_sha256": "94943f2c5d7e78a3d89db109ef76ef99fadd09b2a524632ae851c06e4b4d9f28",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 27,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BARREL_0__Bore",
+          "LOD0__BARREL_0__Brake",
+          "LOD0__BARREL_0__Recoil__Rod",
+          "LOD0__BARREL_0__Recoil__Sleeve",
+          "LOD0__BARREL_0__Tube",
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__Breech",
+          "LOD0__BODY__SideAmmoBox"
+        ],
+        "LOD1": [
+          "LOD1__BARREL_0__Bore",
+          "LOD1__BARREL_0__Brake",
+          "LOD1__BARREL_0__Recoil__Rod",
+          "LOD1__BARREL_0__Tube",
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__Breech",
+          "LOD1__BODY__SideAmmoBox"
+        ],
+        "LOD2": [
+          "LOD2__BARREL_0__Bore",
+          "LOD2__BARREL_0__Brake",
+          "LOD2__BARREL_0__Tube",
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__Breech",
+          "LOD2__BODY__SideAmmoBox"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 11,
+        "LOD1": 9,
+        "LOD2": 6
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.heavy_fixed_cannon_1.m",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.heavy_fixed_cannon_1.m_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 37,
+      "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.m.blend",
+      "source_sha256": "60ed95d200e083468195d712feb19fbb5de3e596b716ef006fc4ef5ed32604f7",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 37,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BARREL_0__Bore",
+          "LOD0__BARREL_0__Brake",
+          "LOD0__BARREL_0__HydPiston_-1__Rod",
+          "LOD0__BARREL_0__HydPiston_-1__Sleeve",
+          "LOD0__BARREL_0__HydPiston_1__Rod",
+          "LOD0__BARREL_0__HydPiston_1__Sleeve",
+          "LOD0__BARREL_0__Jacket",
+          "LOD0__BARREL_0__Tube",
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__AmmoDrum",
+          "LOD0__BODY__Breech",
+          "LOD0__BODY__HazardTrim",
+          "LOD0__BODY__Mantlet"
+        ],
+        "LOD1": [
+          "LOD1__BARREL_0__Bore",
+          "LOD1__BARREL_0__Brake",
+          "LOD1__BARREL_0__HydPiston_-1__Rod",
+          "LOD1__BARREL_0__HydPiston_1__Rod",
+          "LOD1__BARREL_0__Jacket",
+          "LOD1__BARREL_0__Tube",
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__AmmoDrum",
+          "LOD1__BODY__Breech",
+          "LOD1__BODY__Mantlet"
+        ],
+        "LOD2": [
+          "LOD2__BARREL_0__Bore",
+          "LOD2__BARREL_0__Brake",
+          "LOD2__BARREL_0__Jacket",
+          "LOD2__BARREL_0__Tube",
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__AmmoDrum",
+          "LOD2__BODY__Breech",
+          "LOD2__BODY__Mantlet"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 16,
+        "LOD1": 12,
+        "LOD2": 8
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.heavy_fixed_cannon_1.l",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.heavy_fixed_cannon_1.l_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 43,
+      "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.l.blend",
+      "source_sha256": "874857ab72df81e6428362ac0ebcd59e86b19cf280d5fe5e932bb3e1fabc5fdc",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 43,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BARREL_0__Bore",
+          "LOD0__BARREL_0__Brake",
+          "LOD0__BARREL_0__BrakeSlotA",
+          "LOD0__BARREL_0__BrakeSlotB",
+          "LOD0__BARREL_0__Jacket",
+          "LOD0__BARREL_0__Recoil_-1__Rod",
+          "LOD0__BARREL_0__Recoil_-1__Sleeve",
+          "LOD0__BARREL_0__Recoil_1__Rod",
+          "LOD0__BARREL_0__Recoil_1__Sleeve",
+          "LOD0__BARREL_0__Tube",
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__Breech",
+          "LOD0__BODY__ExhaustStack",
+          "LOD0__BODY__GirderBed",
+          "LOD0__BODY__HazardTrim",
+          "LOD0__BODY__SideCassette"
+        ],
+        "LOD1": [
+          "LOD1__BARREL_0__Bore",
+          "LOD1__BARREL_0__Brake",
+          "LOD1__BARREL_0__BrakeSlotA",
+          "LOD1__BARREL_0__BrakeSlotB",
+          "LOD1__BARREL_0__Jacket",
+          "LOD1__BARREL_0__Recoil_-1__Rod",
+          "LOD1__BARREL_0__Recoil_1__Rod",
+          "LOD1__BARREL_0__Tube",
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__Breech",
+          "LOD1__BODY__ExhaustStack",
+          "LOD1__BODY__GirderBed",
+          "LOD1__BODY__SideCassette"
+        ],
+        "LOD2": [
+          "LOD2__BARREL_0__Bore",
+          "LOD2__BARREL_0__Brake",
+          "LOD2__BARREL_0__Jacket",
+          "LOD2__BARREL_0__Tube",
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__Breech",
+          "LOD2__BODY__GirderBed",
+          "LOD2__BODY__SideCassette"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 19,
+        "LOD1": 15,
+        "LOD2": 8
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.mining_beam_fixed_1.s",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.mining_beam_fixed_1.s_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 38,
+      "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.s.blend",
+      "source_sha256": "8e1cd41011f20b22c542e3b0159110048e3ca160288b9a467f245e1b7affc4a7",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 38,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__Core",
+          "LOD0__BODY__HazardShroud",
+          "LOD0__BODY__Rangefinder__Lens",
+          "LOD0__BODY__Rangefinder__Pod",
+          "LOD0__EMITTER_0__BeamLens",
+          "LOD0__EMITTER_0__Housing",
+          "LOD0__GUARD__Post_-1",
+          "LOD0__GUARD__Post_1",
+          "LOD0__GUARD__SideRail_-1",
+          "LOD0__GUARD__SideRail_1",
+          "LOD0__GUARD__TopBar"
+        ],
+        "LOD1": [
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__Core",
+          "LOD1__BODY__HazardShroud",
+          "LOD1__BODY__Rangefinder__Lens",
+          "LOD1__BODY__Rangefinder__Pod",
+          "LOD1__EMITTER_0__BeamLens",
+          "LOD1__EMITTER_0__Housing",
+          "LOD1__GUARD__Post_-1",
+          "LOD1__GUARD__Post_1",
+          "LOD1__GUARD__SideRail_-1",
+          "LOD1__GUARD__SideRail_1",
+          "LOD1__GUARD__TopBar"
+        ],
+        "LOD2": [
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__Core",
+          "LOD2__BODY__HazardShroud",
+          "LOD2__EMITTER_0__BeamLens",
+          "LOD2__EMITTER_0__Housing",
+          "LOD2__GUARD__Post_-1",
+          "LOD2__GUARD__Post_1",
+          "LOD2__GUARD__TopBar"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 15,
+        "LOD1": 14,
+        "LOD2": 8
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.mining_beam_fixed_1.m",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.mining_beam_fixed_1.m_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 34,
+      "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend",
+      "source_sha256": "c440f5b00cd85e94cdc9ee50fe2c769a30c7d5621e6447c4282e67168f3d5563",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 34,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__Core",
+          "LOD0__BODY__HazardShroud",
+          "LOD0__COOLANT__Pipe_-1",
+          "LOD0__COOLANT__Pipe_1",
+          "LOD0__EMITTER_0__BeamLens",
+          "LOD0__EMITTER_0__OpticDrum",
+          "LOD0__SHIELD__SideBaffle_-1",
+          "LOD0__SHIELD__SideBaffle_1",
+          "LOD0__SHIELD__TopBaffle"
+        ],
+        "LOD1": [
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__Core",
+          "LOD1__BODY__HazardShroud",
+          "LOD1__COOLANT__Pipe_-1",
+          "LOD1__COOLANT__Pipe_1",
+          "LOD1__EMITTER_0__BeamLens",
+          "LOD1__EMITTER_0__OpticDrum",
+          "LOD1__SHIELD__SideBaffle_-1",
+          "LOD1__SHIELD__SideBaffle_1",
+          "LOD1__SHIELD__TopBaffle"
+        ],
+        "LOD2": [
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__Core",
+          "LOD2__BODY__HazardShroud",
+          "LOD2__EMITTER_0__BeamLens",
+          "LOD2__EMITTER_0__OpticDrum",
+          "LOD2__SHIELD__SideBaffle_-1",
+          "LOD2__SHIELD__SideBaffle_1",
+          "LOD2__SHIELD__TopBaffle"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 13,
+        "LOD1": 12,
+        "LOD2": 8
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.mining_beam_fixed_1.l",
+      "collision_objects": 1,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.mining_beam_fixed_1.l_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 58,
+      "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.l.blend",
+      "source_sha256": "c4c41fe162ba73c1cb02ab241a98ab07b8b69a0e0d4fee434ed1e365e003d3e7",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 58,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__ClampRail_-1",
+          "LOD0__BASE__ClampRail_1",
+          "LOD0__BASE__MountPlate",
+          "LOD0__BASE__PowerCoupler",
+          "LOD0__BODY__Core",
+          "LOD0__BODY__HazardShroud",
+          "LOD0__BODY__TopRad__Base",
+          "LOD0__BODY__TopRad__Fin_0",
+          "LOD0__BODY__TopRad__Fin_1",
+          "LOD0__BODY__TopRad__Fin_2",
+          "LOD0__EMITTER_0__BeamLens",
+          "LOD0__OPTIC_0__Glow",
+          "LOD0__OPTIC_0__LensPod",
+          "LOD0__OPTIC_1__Glow",
+          "LOD0__OPTIC_1__LensPod",
+          "LOD0__OPTIC_2__Glow",
+          "LOD0__OPTIC_2__LensPod",
+          "LOD0__ROLLCAGE__Post_-1",
+          "LOD0__ROLLCAGE__Post_1",
+          "LOD0__ROLLCAGE__SideRail_-1",
+          "LOD0__ROLLCAGE__SideRail_1",
+          "LOD0__ROLLCAGE__TopBar",
+          "LOD0__TRANS_-1__Band",
+          "LOD0__TRANS_-1__Drum",
+          "LOD0__TRANS_1__Band",
+          "LOD0__TRANS_1__Drum"
+        ],
+        "LOD1": [
+          "LOD1__BASE__ClampRail_-1",
+          "LOD1__BASE__ClampRail_1",
+          "LOD1__BASE__MountPlate",
+          "LOD1__BODY__Core",
+          "LOD1__BODY__HazardShroud",
+          "LOD1__EMITTER_0__BeamLens",
+          "LOD1__OPTIC_0__Glow",
+          "LOD1__OPTIC_0__LensPod",
+          "LOD1__OPTIC_1__Glow",
+          "LOD1__OPTIC_1__LensPod",
+          "LOD1__OPTIC_2__Glow",
+          "LOD1__OPTIC_2__LensPod",
+          "LOD1__ROLLCAGE__Post_-1",
+          "LOD1__ROLLCAGE__Post_1",
+          "LOD1__ROLLCAGE__SideRail_-1",
+          "LOD1__ROLLCAGE__SideRail_1",
+          "LOD1__ROLLCAGE__TopBar",
+          "LOD1__TRANS_-1__Drum",
+          "LOD1__TRANS_1__Drum"
+        ],
+        "LOD2": [
+          "LOD2__BASE__MountPlate",
+          "LOD2__BODY__Core",
+          "LOD2__BODY__HazardShroud",
+          "LOD2__EMITTER_0__BeamLens",
+          "LOD2__OPTIC_0__LensPod",
+          "LOD2__OPTIC_1__LensPod",
+          "LOD2__OPTIC_2__LensPod",
+          "LOD2__ROLLCAGE__Post_-1",
+          "LOD2__ROLLCAGE__Post_1",
+          "LOD2__ROLLCAGE__TopBar",
+          "LOD2__TRANS_-1__Drum",
+          "LOD2__TRANS_1__Drum"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 26,
+        "LOD1": 19,
+        "LOD2": 12
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.mining_beam_turret_1.s",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.mining_beam_turret_1.s_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 35,
+      "source": "assets/blender/weapons/weapon.mining_beam_turret_1.s.blend",
+      "source_sha256": "5fdfd945834c833dbe50b58244db0bd1a4ad997390c011ae1a7d602506aeb559",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 35,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__Lug_0",
+          "LOD0__BASE__Lug_1",
+          "LOD0__BASE__Lug_2",
+          "LOD0__BASE__Lug_3",
+          "LOD0__BASE__Lug_4",
+          "LOD0__BASE__Lug_5",
+          "LOD0__BASE__SlewRing",
+          "LOD0__BODY__Core",
+          "LOD0__BODY__Floodlight__Lens",
+          "LOD0__BODY__Floodlight__Pod",
+          "LOD0__BODY__HazardShroud",
+          "LOD0__EMITTER_0__BeamLens",
+          "LOD0__EMITTER_0__Drum",
+          "LOD0__YAW__Collar",
+          "LOD0__YAW__SwingArm"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__BODY__Core",
+          "LOD1__BODY__Floodlight__Lens",
+          "LOD1__BODY__Floodlight__Pod",
+          "LOD1__BODY__HazardShroud",
+          "LOD1__EMITTER_0__BeamLens",
+          "LOD1__EMITTER_0__Drum",
+          "LOD1__YAW__Collar",
+          "LOD1__YAW__SwingArm"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__BODY__Core",
+          "LOD2__BODY__HazardShroud",
+          "LOD2__EMITTER_0__BeamLens",
+          "LOD2__EMITTER_0__Drum",
+          "LOD2__YAW__Collar",
+          "LOD2__YAW__SwingArm"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 16,
+        "LOD1": 10,
+        "LOD2": 7
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.mining_beam_turret_1.m",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.mining_beam_turret_1.m_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 45,
+      "source": "assets/blender/weapons/weapon.mining_beam_turret_1.m.blend",
+      "source_sha256": "49b79c97ebb6933ef35e0bedb6fca5315bbf1746fce32e144b83f7b289899e5c",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 45,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__Lug_0",
+          "LOD0__BASE__Lug_1",
+          "LOD0__BASE__Lug_2",
+          "LOD0__BASE__Lug_3",
+          "LOD0__BASE__Lug_4",
+          "LOD0__BASE__Lug_5",
+          "LOD0__BASE__SlewRing",
+          "LOD0__BODY__Core",
+          "LOD0__BODY__HazardShroud",
+          "LOD0__CABLE__DragTrack",
+          "LOD0__EMITTER_0__BeamLens",
+          "LOD0__EMITTER_0__Drum",
+          "LOD0__GUARD__Post_-1",
+          "LOD0__GUARD__Post_1",
+          "LOD0__GUARD__TopBar",
+          "LOD0__YAW__CraneArm_-1",
+          "LOD0__YAW__CraneArm_1",
+          "LOD0__YAW__HydPiston_-1",
+          "LOD0__YAW__HydPiston_1",
+          "LOD0__YAW__TurretNeck"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__BODY__Core",
+          "LOD1__BODY__HazardShroud",
+          "LOD1__CABLE__DragTrack",
+          "LOD1__EMITTER_0__BeamLens",
+          "LOD1__EMITTER_0__Drum",
+          "LOD1__GUARD__Post_-1",
+          "LOD1__GUARD__Post_1",
+          "LOD1__GUARD__TopBar",
+          "LOD1__YAW__CraneArm_-1",
+          "LOD1__YAW__CraneArm_1",
+          "LOD1__YAW__TurretNeck"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__BODY__Core",
+          "LOD2__BODY__HazardShroud",
+          "LOD2__CABLE__DragTrack",
+          "LOD2__EMITTER_0__BeamLens",
+          "LOD2__EMITTER_0__Drum",
+          "LOD2__YAW__CraneArm_-1",
+          "LOD2__YAW__CraneArm_1",
+          "LOD2__YAW__TurretNeck"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 21,
+        "LOD1": 13,
+        "LOD2": 9
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.mining_beam_turret_1.l",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.mining_beam_turret_1.l_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 63,
+      "source": "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend",
+      "source_sha256": "577419b22233e29f15f4dc04eae725b2ffc1722e1a08d60ab0fd8c73e5872bb3",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 63,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__Lug_0",
+          "LOD0__BASE__Lug_1",
+          "LOD0__BASE__Lug_2",
+          "LOD0__BASE__Lug_3",
+          "LOD0__BASE__Lug_4",
+          "LOD0__BASE__Lug_5",
+          "LOD0__BASE__SlewRing",
+          "LOD0__BODY__Core",
+          "LOD0__BODY__CounterRad__Base",
+          "LOD0__BODY__CounterRad__Fin_0",
+          "LOD0__BODY__CounterRad__Fin_1",
+          "LOD0__BODY__CounterRad__Fin_2",
+          "LOD0__BODY__Counterweight",
+          "LOD0__BODY__HazardShroud",
+          "LOD0__COOLANT__Tank_-1",
+          "LOD0__COOLANT__Tank_1",
+          "LOD0__EMITTER_0__BeamLens",
+          "LOD0__EMITTER_0__Drum",
+          "LOD0__ROLLCAGE__Post_-1",
+          "LOD0__ROLLCAGE__Post_1",
+          "LOD0__ROLLCAGE__SideRail_-1",
+          "LOD0__ROLLCAGE__SideRail_1",
+          "LOD0__ROLLCAGE__TopBar",
+          "LOD0__YAW__CraneArm_-1",
+          "LOD0__YAW__CraneArm_1",
+          "LOD0__YAW__HydPiston_-1",
+          "LOD0__YAW__HydPiston_1",
+          "LOD0__YAW__TurretNeck"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__BODY__Core",
+          "LOD1__BODY__CounterRad__Base",
+          "LOD1__BODY__CounterRad__Fin_0",
+          "LOD1__BODY__CounterRad__Fin_1",
+          "LOD1__BODY__Counterweight",
+          "LOD1__BODY__HazardShroud",
+          "LOD1__COOLANT__Tank_-1",
+          "LOD1__COOLANT__Tank_1",
+          "LOD1__EMITTER_0__BeamLens",
+          "LOD1__EMITTER_0__Drum",
+          "LOD1__ROLLCAGE__Post_-1",
+          "LOD1__ROLLCAGE__Post_1",
+          "LOD1__ROLLCAGE__SideRail_-1",
+          "LOD1__ROLLCAGE__SideRail_1",
+          "LOD1__ROLLCAGE__TopBar",
+          "LOD1__YAW__CraneArm_-1",
+          "LOD1__YAW__CraneArm_1",
+          "LOD1__YAW__TurretNeck"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__BODY__Core",
+          "LOD2__BODY__Counterweight",
+          "LOD2__BODY__HazardShroud",
+          "LOD2__EMITTER_0__BeamLens",
+          "LOD2__EMITTER_0__Drum",
+          "LOD2__ROLLCAGE__Post_-1",
+          "LOD2__ROLLCAGE__Post_1",
+          "LOD2__ROLLCAGE__TopBar",
+          "LOD2__YAW__CraneArm_-1",
+          "LOD2__YAW__CraneArm_1",
+          "LOD2__YAW__TurretNeck"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 29,
+        "LOD1": 20,
+        "LOD2": 12
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.point_defense_1.s",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.point_defense_1.s_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 32,
+      "source": "assets/blender/weapons/weapon.point_defense_1.s.blend",
+      "source_sha256": "323d222f3f986fb64967207ca69ae9f808b670e8a382c5d085ad921b66003553",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 32,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__Lug_0",
+          "LOD0__BASE__Lug_1",
+          "LOD0__BASE__Lug_2",
+          "LOD0__BASE__Lug_3",
+          "LOD0__BASE__Lug_4",
+          "LOD0__BASE__Lug_5",
+          "LOD0__BASE__SlewRing",
+          "LOD0__BODY__CompactGimbal",
+          "LOD0__EMITTER_0__Core",
+          "LOD0__EMITTER_0__FlashCollar",
+          "LOD0__EMITTER_0__StubBarrel",
+          "LOD0__RADAR__Ball",
+          "LOD0__RADAR__Lens",
+          "LOD0__YAW__Collar"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__BODY__CompactGimbal",
+          "LOD1__EMITTER_0__FlashCollar",
+          "LOD1__EMITTER_0__StubBarrel",
+          "LOD1__RADAR__Ball",
+          "LOD1__RADAR__Lens",
+          "LOD1__YAW__Collar"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__BODY__CompactGimbal",
+          "LOD2__EMITTER_0__FlashCollar",
+          "LOD2__EMITTER_0__StubBarrel",
+          "LOD2__RADAR__Ball",
+          "LOD2__RADAR__Lens",
+          "LOD2__YAW__Collar"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 15,
+        "LOD1": 8,
+        "LOD2": 7
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.point_defense_1.m",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.point_defense_1.m_0"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 43,
+      "source": "assets/blender/weapons/weapon.point_defense_1.m.blend",
+      "source_sha256": "d09f9d28132485d20d79429c2ce01282b54334c6f57d4cb96a916337ee865a9f",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 43,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__AMMO__Drum",
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__Lug_0",
+          "LOD0__BASE__Lug_1",
+          "LOD0__BASE__Lug_2",
+          "LOD0__BASE__Lug_3",
+          "LOD0__BASE__Lug_4",
+          "LOD0__BASE__Lug_5",
+          "LOD0__BASE__SlewRing",
+          "LOD0__BODY__CompactGimbal",
+          "LOD0__EMITTER_0__Barrel",
+          "LOD0__EMITTER_0__CoolCollar",
+          "LOD0__RADAR__Band",
+          "LOD0__RADAR__Cap",
+          "LOD0__RADAR__Drum",
+          "LOD0__YAW__Actuator_-1",
+          "LOD0__YAW__Actuator_1",
+          "LOD0__YAW__Trunnion_-1",
+          "LOD0__YAW__Trunnion_1",
+          "LOD0__YAW__TurretNeck"
+        ],
+        "LOD1": [
+          "LOD1__AMMO__Drum",
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__BODY__CompactGimbal",
+          "LOD1__EMITTER_0__Barrel",
+          "LOD1__EMITTER_0__CoolCollar",
+          "LOD1__RADAR__Band",
+          "LOD1__RADAR__Cap",
+          "LOD1__RADAR__Drum",
+          "LOD1__YAW__Trunnion_-1",
+          "LOD1__YAW__Trunnion_1",
+          "LOD1__YAW__TurretNeck"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__BODY__CompactGimbal",
+          "LOD2__EMITTER_0__Barrel",
+          "LOD2__EMITTER_0__CoolCollar",
+          "LOD2__RADAR__Cap",
+          "LOD2__RADAR__Drum",
+          "LOD2__YAW__Trunnion_-1",
+          "LOD2__YAW__Trunnion_1",
+          "LOD2__YAW__TurretNeck"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 20,
+        "LOD1": 12,
+        "LOD2": 9
+      }
+    },
+    {
+      "anchor_frames": [],
+      "asset_id": "weapon.point_defense_1.l",
+      "collision_objects": 2,
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [
+        "Mount"
+      ],
+      "muzzle_frames": [
+        "MUZZLE_weapon.point_defense_1.l_0",
+        "MUZZLE_weapon.point_defense_1.l_1"
+      ],
+      "persistent_reopen": "passed",
+      "pivot_frames": [
+        "PIVOT_PITCH",
+        "PIVOT_YAW"
+      ],
+      "pivot_roles": {
+        "PIVOT_PITCH": "pivot_pitch",
+        "PIVOT_YAW": "pivot_yaw"
+      },
+      "preview_objects_saved": [],
+      "separate_mesh_parts": 62,
+      "source": "assets/blender/weapons/weapon.point_defense_1.l.blend",
+      "source_sha256": "d4833dc4d54a66b81b1ca2fac8599d26d7f76e150c60f16b2c9f86885ef93aa0",
+      "unapplied_bevel_modifiers": 0,
+      "unapplied_triangulate_modifiers": 62,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__BASE__Flange",
+          "LOD0__BASE__Lug_0",
+          "LOD0__BASE__Lug_1",
+          "LOD0__BASE__Lug_2",
+          "LOD0__BASE__Lug_3",
+          "LOD0__BASE__Lug_4",
+          "LOD0__BASE__Lug_5",
+          "LOD0__BASE__SlewRing",
+          "LOD0__BODY__CompactGimbal",
+          "LOD0__BODY__RearCooler__Base",
+          "LOD0__BODY__RearCooler__Fin_0",
+          "LOD0__BODY__RearCooler__Fin_1",
+          "LOD0__BODY__RearCooler__Fin_2",
+          "LOD0__EMITTER_0__Barrel",
+          "LOD0__EMITTER_0__Muzzle",
+          "LOD0__EMITTER_1__Barrel",
+          "LOD0__EMITTER_1__Muzzle",
+          "LOD0__RADAR__Array",
+          "LOD0__RADAR__Array_1",
+          "LOD0__RADAR__CheekFrame_-1",
+          "LOD0__RADAR__CheekFrame_1",
+          "LOD0__RADAR__TopSensor__Lens",
+          "LOD0__RADAR__TopSensor__Pod",
+          "LOD0__YAW__Actuator_-1",
+          "LOD0__YAW__Actuator_1",
+          "LOD0__YAW__Trunnion_-1",
+          "LOD0__YAW__Trunnion_1",
+          "LOD0__YAW__TurretNeck"
+        ],
+        "LOD1": [
+          "LOD1__BASE__Flange",
+          "LOD1__BASE__SlewRing",
+          "LOD1__BODY__CompactGimbal",
+          "LOD1__BODY__RearCooler__Base",
+          "LOD1__BODY__RearCooler__Fin_0",
+          "LOD1__BODY__RearCooler__Fin_1",
+          "LOD1__EMITTER_0__Barrel",
+          "LOD1__EMITTER_0__Muzzle",
+          "LOD1__EMITTER_1__Barrel",
+          "LOD1__EMITTER_1__Muzzle",
+          "LOD1__RADAR__Array",
+          "LOD1__RADAR__Array_1",
+          "LOD1__RADAR__CheekFrame_-1",
+          "LOD1__RADAR__CheekFrame_1",
+          "LOD1__RADAR__TopSensor__Lens",
+          "LOD1__RADAR__TopSensor__Pod",
+          "LOD1__YAW__Trunnion_-1",
+          "LOD1__YAW__Trunnion_1",
+          "LOD1__YAW__TurretNeck"
+        ],
+        "LOD2": [
+          "LOD2__BASE__Flange",
+          "LOD2__BODY__CompactGimbal",
+          "LOD2__EMITTER_0__Barrel",
+          "LOD2__EMITTER_0__Muzzle",
+          "LOD2__EMITTER_1__Barrel",
+          "LOD2__EMITTER_1__Muzzle",
+          "LOD2__RADAR__Array",
+          "LOD2__RADAR__Array_1",
+          "LOD2__RADAR__CheekFrame_-1",
+          "LOD2__RADAR__CheekFrame_1",
+          "LOD2__YAW__Trunnion_-1",
+          "LOD2__YAW__Trunnion_1",
+          "LOD2__YAW__TurretNeck"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 28,
+        "LOD1": 19,
+        "LOD2": 13
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "group": "weapons",
+  "sources_saved_during_check": false,
+  "status": "passed"
+}

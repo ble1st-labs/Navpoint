@@ -1,0 +1,339 @@
+{
+  "aliases": [
+    "fixed_pulse_h40"
+  ],
+  "anchors": [],
+  "asset_id": "weapon.fixed_pulse_1.s.h40",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        0.6069999933242798,
+        0.4150000214576721,
+        1.659999966621399
+      ],
+      "min": [
+        -0.6069999933242798,
+        -0.5960000157356262,
+        -1.8700000047683716
+      ]
+    },
+    "LOD0": {
+      "max": [
+        0.4870000183582306,
+        0.29499998688697815,
+        1.5399999618530273
+      ],
+      "min": [
+        -0.4870000183582306,
+        -0.47600001096725464,
+        -1.75
+      ]
+    },
+    "LOD1": {
+      "max": [
+        0.4870000183582306,
+        0.29499998688697815,
+        1.5399999618530273
+      ],
+      "min": [
+        -0.4870000183582306,
+        -0.47600001096725464,
+        -1.75
+      ]
+    },
+    "LOD2": {
+      "max": [
+        0.4180000126361847,
+        0.2409999966621399,
+        1.5399999618530273
+      ],
+      "min": [
+        -0.4180000126361847,
+        -0.47600001096725464,
+        -1.75
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "weapon",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__weapon.fixed_pulse_1.s.h40__Body",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "8ad8ee763cd2ba3cd3fa9524b4f3396f40ef1536ff10ca5bc08ec9b48173add0",
+    "triangles": 12
+  },
+  "content_hash": "db53ecc29daf5221f2057c8eaf53142f06fb4b165d198b570639d5b48b639a52",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Mobile-first weapon family fixed_pulse (S) built from shared weapon_kit with bespoke S/M/L architecture.",
+      "Canonical -Z muzzle direction and strict non-destructive editable .blend source."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Compact H40 housing variant for fixed_pulse (concept viewer model).",
+      "No damage, mass or energy value is inferred from geometry."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/weapons/weapon_fixed_pulse_1_s_h40.json",
+  "generator_version": 1,
+  "hardpoints": [],
+  "license": {
+    "external_license": null,
+    "note": "Original procedural Navpoint graybox geometry; no third-party assets.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod0.glb",
+      "sha256": "db53ecc29daf5221f2057c8eaf53142f06fb4b165d198b570639d5b48b639a52",
+      "triangles": 140,
+      "vertices": 88
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod1.glb",
+      "sha256": "8431df431f40f21479286315356bae5a1617c536c37fee515f01c49170482fff",
+      "triangles": 128,
+      "vertices": 80
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod2.glb",
+      "sha256": "1f3e259c82baab9ed1388827cc6ed5052733d7db3979226449f649a0b9c89171",
+      "triangles": 64,
+      "vertices": 40
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.56
+      },
+      {
+        "base_color_hex": "#5B644C",
+        "emission_strength": 0.0,
+        "metallic": 0.14,
+        "name": "NP_MilitaryOlive",
+        "role": "olive",
+        "roughness": 0.7
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      },
+      {
+        "base_color_hex": "#C4C6BF",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.56
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [
+    {
+      "canonical_forward": "-Z",
+      "frame": "Mount",
+      "id": "Mount",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mount_type": "FixedWeapon",
+      "parent": "ASSET__weapon.fixed_pulse_1.s.h40",
+      "role": "mount",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "muzzles": [
+    {
+      "frame": "MUZZLE_weapon.fixed_pulse_1.s.h40_0",
+      "id": "MUZZLE_weapon.fixed_pulse_1.s.h40_0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        0.05,
+        -1.75
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "Mount",
+      "role": "emitter",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "output": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 16468,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 6,
+      "sha256": "db53ecc29daf5221f2057c8eaf53142f06fb4b165d198b570639d5b48b639a52",
+      "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
+      "source_part_count": 9
+    },
+    {
+      "bytes": 14672,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 5,
+      "sha256": "8431df431f40f21479286315356bae5a1617c536c37fee515f01c49170482fff",
+      "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
+      "source_part_count": 8
+    },
+    {
+      "bytes": 9640,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 4,
+      "sha256": "1f3e259c82baab9ed1388827cc6ed5052733d7db3979226449f649a0b9c89171",
+      "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
+      "source_part_count": 4
+    },
+    {
+      "bytes": 2284,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 1,
+      "sha256": "8ad8ee763cd2ba3cd3fa9524b4f3396f40ef1536ff10ca5bc08ec9b48173add0",
+      "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
+      "source_part_count": 1
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 261464,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.three_quarter.png",
+      "sha256": "5196b5ece55d33a4f3e2bbb37ef6d470d69b09c16d2b15c22950935e067c42a5",
+      "source": [
+        "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "References do not imply runtime integration of this GLB.",
+  "simulation_refs": [
+    "fixed_pulse",
+    "SCOUT_FIXED_WEAPON_MODULE"
+  ],
+  "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__weapon.fixed_pulse_1.s.h40__Body"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__weapon.fixed_pulse_1.s.h40",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__weapon.fixed_pulse_1.s.h40",
+        "role": "asset_root"
+      },
+      {
+        "name": "Mount",
+        "role": "mount"
+      },
+      {
+        "name": "MUZZLE_weapon.fixed_pulse_1.s.h40_0",
+        "role": "muzzle"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 22,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 0,
+    "unapplied_triangulate_modifiers": 22
+  },
+  "source_sha256": "e0e016db86f5cab1f902d924d6954ace295f3ea4b4f41c1bb56e5393ccb75346",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

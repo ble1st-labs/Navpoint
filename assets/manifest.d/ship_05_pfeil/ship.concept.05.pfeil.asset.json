@@ -6,7 +6,7 @@
     "COLLISION": {
       "max": [
         8.519999504089355,
-        2.8299999237060547,
+        2.6890389919281006,
         18.1200008392334
       ],
       "min": [
@@ -18,7 +18,7 @@
     "LOD0": {
       "max": [
         8.399999618530273,
-        2.7100000381469727,
+        2.5690391063690186,
         18.0
       ],
       "min": [
@@ -30,7 +30,7 @@
     "LOD1": {
       "max": [
         8.399999618530273,
-        2.6912436485290527,
+        2.569999933242798,
         18.0
       ],
       "min": [
@@ -42,7 +42,7 @@
     "LOD2": {
       "max": [
         8.399999618530273,
-        2.6912436485290527,
+        2.569999933242798,
         18.0
       ],
       "min": [
@@ -150,10 +150,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "00995ef634a6a181f7154871ac9f04eac9dbc73be9fa9cf48fdf3edb04c6c95e",
+    "sha256": "428688623b711244d4518d7f8b5275ef91e5caf493d6bd3da720227eaa434533",
     "triangles": 132
   },
-  "content_hash": "59e96173bbf1c3a2831b50b71f9547c9a4cff01edd0e666861cf979ad39c5af6",
+  "content_hash": "6e8eab7eec542a34f8ab154ec66ac9fe8599dde9137f7948612be2744076b32a",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -259,83 +259,83 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod0.glb",
-      "sha256": "59e96173bbf1c3a2831b50b71f9547c9a4cff01edd0e666861cf979ad39c5af6",
-      "triangles": 3772,
-      "vertices": 2054
+      "sha256": "6e8eab7eec542a34f8ab154ec66ac9fe8599dde9137f7948612be2744076b32a",
+      "triangles": 3996,
+      "vertices": 2158
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod1.glb",
-      "sha256": "b7805b736986d2ea0261b70fed052e804be0b187e60e07aa88980e9c0087cd0b",
-      "triangles": 1640,
-      "vertices": 952
+      "sha256": "09dcf074da391378b411893da64656480d63d84baa6d35ef307fa18aad1778d8",
+      "triangles": 1696,
+      "vertices": 976
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod2.glb",
-      "sha256": "89ef1e1064e27345f213fe2ea2530dc290c2c1f9b7d912d8165cf196bdc1f1bb",
-      "triangles": 912,
-      "vertices": 550
+      "sha256": "8205fcaf5a11732947a63c126c73f8aff9494b047e0140ab827c3ae7b14a2f4f",
+      "triangles": 892,
+      "vertices": 538
     }
   },
   "materials": {
     "atlas": null,
     "items": [
       {
-        "base_color_hex": "#20262B",
+        "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.52,
+        "metallic": 0.58,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.5
+        "roughness": 0.44
       },
       {
-        "base_color_hex": "#55C9E8",
-        "emission_strength": 2.2,
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
         "metallic": 0.1,
         "name": "NP_EngineCyan",
         "role": "engine",
-        "roughness": 0.3
+        "roughness": 0.26
       },
       {
-        "base_color_hex": "#3A4148",
+        "base_color_hex": "#4C5660",
         "emission_strength": 0.0,
-        "metallic": 0.18,
+        "metallic": 0.24,
         "name": "NP_Gunmetal",
         "role": "gunmetal",
-        "roughness": 0.64
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#4B5140",
+        "base_color_hex": "#5B644C",
         "emission_strength": 0.0,
-        "metallic": 0.12,
+        "metallic": 0.14,
         "name": "NP_MilitaryOlive",
         "role": "olive",
-        "roughness": 0.74
+        "roughness": 0.7
       },
       {
-        "base_color_hex": "#173B4D",
-        "emission_strength": 0.35,
-        "metallic": 0.38,
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.22
+        "roughness": 0.14
       },
       {
-        "base_color_hex": "#4C78A8",
+        "base_color_hex": "#5282B8",
         "emission_strength": 0.0,
-        "metallic": 0.2,
+        "metallic": 0.22,
         "name": "NP_UtilityBlue",
         "role": "utility",
-        "roughness": 0.55
+        "roughness": 0.5
       },
       {
-        "base_color_hex": "#B8B9B2",
+        "base_color_hex": "#C4C6BF",
         "emission_strength": 0.0,
-        "metallic": 0.16,
+        "metallic": 0.18,
         "name": "NP_WarmGrey",
         "role": "warm_grey",
-        "roughness": 0.6
+        "roughness": 0.56
       }
     ],
     "textures": [],
@@ -346,37 +346,37 @@
   "output": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod0.glb",
   "outputs": [
     {
-      "bytes": 237852,
+      "bytes": 251156,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 30,
-      "sha256": "59e96173bbf1c3a2831b50b71f9547c9a4cff01edd0e666861cf979ad39c5af6",
+      "runtime_mesh_nodes": 29,
+      "sha256": "6e8eab7eec542a34f8ab154ec66ac9fe8599dde9137f7948612be2744076b32a",
       "source": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
-      "source_part_count": 89
+      "source_part_count": 84
     },
     {
-      "bytes": 115784,
+      "bytes": 117668,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod1.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 30,
-      "sha256": "b7805b736986d2ea0261b70fed052e804be0b187e60e07aa88980e9c0087cd0b",
+      "runtime_mesh_nodes": 29,
+      "sha256": "09dcf074da391378b411893da64656480d63d84baa6d35ef307fa18aad1778d8",
       "source": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
-      "source_part_count": 71
+      "source_part_count": 68
     },
     {
-      "bytes": 78080,
+      "bytes": 75336,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod2.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 27,
-      "sha256": "89ef1e1064e27345f213fe2ea2530dc290c2c1f9b7d912d8165cf196bdc1f1bb",
+      "runtime_mesh_nodes": 25,
+      "sha256": "8205fcaf5a11732947a63c126c73f8aff9494b047e0140ab827c3ae7b14a2f4f",
       "source": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
-      "source_part_count": 52
+      "source_part_count": 50
     },
     {
       "bytes": 17188,
@@ -385,7 +385,7 @@
       "path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 11,
-      "sha256": "00995ef634a6a181f7154871ac9f04eac9dbc73be9fa9cf48fdf3edb04c6c95e",
+      "sha256": "428688623b711244d4518d7f8b5275ef91e5caf493d6bd3da720227eaa434533",
       "source": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
       "source_part_count": 11
     }
@@ -393,11 +393,11 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 228374,
+      "bytes": 254622,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.three_quarter.png",
-      "sha256": "bd3ea452fdbd8ecab009657835f1c238a07e5fd099f20419cf24b8805917ed2c",
+      "sha256": "7cc8ee20e624e7e5eb2a5308a2255dfc7948737d0040a94de509ac6c5fa3b445",
       "source": [
         "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend"
       ],
@@ -406,11 +406,11 @@
       "width": 640
     },
     {
-      "bytes": 212033,
+      "bytes": 234330,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.side.png",
-      "sha256": "0651fc9e8ae56be76719522c7e5a2be652046bc032308348ddff6c08e9aae1ff",
+      "sha256": "a58c46c8f90b5181bd8778f03ef2cc3d55603f106184ffe259411ab1c7c320ff",
       "source": [
         "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend"
       ],
@@ -419,12 +419,12 @@
       "width": 640
     },
     {
-      "bytes": 254944,
+      "bytes": 241870,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_collision.png",
-      "sha256": "857edfeedf3cfdd8a204e3d2165b88420111cb813ee627b887f033aff99e1f9f",
+      "sha256": "671a98fa22a6afc637e5ba8761c30172685bc879457ac8289ae1502f4316ccc9",
       "source": [
         "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend"
       ],
@@ -434,7 +434,7 @@
       "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
     },
     {
-      "bytes": 227945,
+      "bytes": 252136,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
@@ -443,7 +443,7 @@
       ],
       "height": 480,
       "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_hardpoints.png",
-      "sha256": "2ed1e9c95a044fcacb978ec88938b34db2c85c8f88aa8505be3b1a9e9b4a75d1",
+      "sha256": "61185198c4cf569097d64fd54731ecf61ba253d90fa3e438b10b41d12c4d566c",
       "source": [
         "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend"
       ],
@@ -534,13 +534,13 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 229,
+    "separate_mesh_parts": 219,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
-    "unapplied_bevel_modifiers": 24,
-    "unapplied_triangulate_modifiers": 229
+    "unapplied_bevel_modifiers": 26,
+    "unapplied_triangulate_modifiers": 219
   },
-  "source_sha256": "b95942be4377cb7e8822f627e25d8c62b4a5bc0ee04c56ca8fd9fc73b6bb4fd0",
+  "source_sha256": "5cfb68740280ad7adc9bafa855f1053c355d381888eb597844c91d3cfa782afd",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

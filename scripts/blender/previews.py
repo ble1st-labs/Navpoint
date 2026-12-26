@@ -150,7 +150,7 @@ def _setup_render(collection, objects, view: str, output: Path, width: int, heig
     scene.cycles.device = "CPU"
     scene.cycles.samples = 24
     scene.cycles.use_adaptive_sampling = False
-    scene.cycles.use_denoising = True
+    scene.cycles.use_denoising = bool(getattr(bpy.app.build_options, "openimagedenoise", False))
     scene.cycles.seed = 0
     scene.render.threads_mode = "FIXED"
     scene.render.threads = 1

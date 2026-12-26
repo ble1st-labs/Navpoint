@@ -220,16 +220,16 @@ def _rectangular_frame_x(ctx, lod, name, parent, x, hy, hz, bar, depth, mat,
 
 def _main_hull(ctx, lod, hull, bevel):
     sections = [
-        {"z": -24.0, "hx": 0.55, "hy": 0.45, "cy": -0.20, "chamfer": 0.18},
-        {"z": -21.5, "hx": 2.00, "hy": 1.25, "cy": -0.10, "chamfer": 0.40},
-        {"z": -18.0, "hx": 3.75, "hy": 2.50, "cy": 0.00, "chamfer": 0.60},
-        {"z": -13.0, "hx": 4.75, "hy": 3.85, "cy": 0.00, "chamfer": 0.75},
-        {"z": -6.0, "hx": 5.00, "hy": 4.55, "cy": 0.00, "chamfer": 0.85},
+        {"z": -30.0, "hx": 0.55, "hy": 0.45, "cy": -0.20, "chamfer": 0.18},
+        {"z": -27.0, "hx": 2.00, "hy": 1.25, "cy": -0.10, "chamfer": 0.40},
+        {"z": -22.5, "hx": 3.75, "hy": 2.50, "cy": 0.00, "chamfer": 0.60},
+        {"z": -16.5, "hx": 4.75, "hy": 3.85, "cy": 0.00, "chamfer": 0.75},
+        {"z": -7.5, "hx": 5.00, "hy": 4.55, "cy": 0.00, "chamfer": 0.85},
         {"z": 4.0, "hx": 5.00, "hy": 5.00, "cy": 0.00, "chamfer": 0.85},
-        {"z": 12.0, "hx": 4.75, "hy": 4.65, "cy": 0.10, "chamfer": 0.80},
-        {"z": 18.0, "hx": 3.75, "hy": 3.50, "cy": 0.15, "chamfer": 0.65},
-        {"z": 21.5, "hx": 2.60, "hy": 2.40, "cy": 0.10, "chamfer": 0.50},
-        {"z": 23.5, "hx": 1.55, "hy": 1.55, "cy": 0.00, "chamfer": 0.35},
+        {"z": 16.0, "hx": 4.85, "hy": 4.75, "cy": 0.10, "chamfer": 0.80},
+        {"z": 26.0, "hx": 3.90, "hy": 3.70, "cy": 0.15, "chamfer": 0.65},
+        {"z": 33.0, "hx": 2.60, "hy": 2.40, "cy": 0.10, "chamfer": 0.50},
+        {"z": 35.5, "hx": 1.55, "hy": 1.55, "cy": 0.00, "chamfer": 0.35},
     ]
     if lod == "LOD1":
         sections = [sections[index] for index in (0, 1, 2, 3, 5, 7, 8, 9)]
@@ -238,12 +238,12 @@ def _main_hull(ctx, lod, hull, bevel):
     _loft(ctx, lod, "HULL__MainLoft", sections, "gunmetal", hull, bevel)
 
     keel = [
-        {"z": -18.0, "hx": 2.40, "hy": 0.35, "cy": -2.35, "chamfer": 0.15},
-        {"z": -12.0, "hx": 3.80, "hy": 0.55, "cy": -3.65, "chamfer": 0.20},
-        {"z": -4.0, "hx": 4.20, "hy": 0.65, "cy": -4.35, "chamfer": 0.22},
-        {"z": 10.0, "hx": 4.20, "hy": 0.65, "cy": -4.35, "chamfer": 0.22},
-        {"z": 18.0, "hx": 3.00, "hy": 0.45, "cy": -3.00, "chamfer": 0.18},
-        {"z": 22.5, "hx": 1.80, "hy": 0.35, "cy": -1.90, "chamfer": 0.15},
+        {"z": -24.0, "hx": 2.40, "hy": 0.35, "cy": -2.35, "chamfer": 0.15},
+        {"z": -16.0, "hx": 3.80, "hy": 0.55, "cy": -3.65, "chamfer": 0.20},
+        {"z": -5.0, "hx": 4.20, "hy": 0.65, "cy": -4.35, "chamfer": 0.22},
+        {"z": 16.0, "hx": 4.20, "hy": 0.65, "cy": -4.35, "chamfer": 0.22},
+        {"z": 27.0, "hx": 3.00, "hy": 0.45, "cy": -3.00, "chamfer": 0.18},
+        {"z": 34.5, "hx": 1.80, "hy": 0.35, "cy": -1.90, "chamfer": 0.15},
     ]
     if lod == "LOD1":
         keel = [keel[index] for index in (0, 1, 2, 4, 5)]
@@ -251,23 +251,24 @@ def _main_hull(ctx, lod, hull, bevel):
         keel = [keel[index] for index in (0, 2, 5)]
     _loft(ctx, lod, "HULL__KeelArmor", keel, "dark_steel", hull, bevel * 0.5)
     _loft(ctx, lod, "HULL__DorsalCargoSpine", [
-        {"z": -8.0, "hx": 1.10, "hy": 0.18, "cy": 4.45, "chamfer": 0.08},
+        {"z": -12.0, "hx": 1.10, "hy": 0.18, "cy": 4.45, "chamfer": 0.08},
         {"z": 4.0, "hx": 1.10, "hy": 0.18, "cy": 4.82, "chamfer": 0.08},
+        {"z": 24.0, "hx": 1.10, "hy": 0.18, "cy": 4.05, "chamfer": 0.08},
     ], "olive", hull, bevel * 0.4)
 
     for side in (-1, 1):
-        for index in _detail_indices(lod, 3):
-            z = -2.0 + index * 5.0
+        for index in _detail_indices(lod, 4):
+            z = -4.0 + index * 6.5
             _box(ctx, lod, f"HULL_{side}__SideArmor_{index}",
-                 (side * 4.93, -0.35, z), (0.20, 2.40, 3.40),
-                 "olive" if index == 1 else "gunmetal", hull, bevel * 0.45)
+                 (side * 4.93, -0.35, z), (0.20, 2.40, 4.20),
+                 "olive" if index in (1, 2) else "gunmetal", hull, bevel * 0.45)
 
 
 def _workdeck_and_bridge(ctx, lod, workdeck, bridge, sensor, bevel):
     platform = [
-        {"z": -20.5, "hx": 2.20, "hy": 0.25, "cy": 1.65, "chamfer": 0.18},
-        {"z": -18.0, "hx": 3.30, "hy": 0.30, "cy": 2.65, "chamfer": 0.20},
-        {"z": -14.5, "hx": 4.20, "hy": 0.35, "cy": 3.95, "chamfer": 0.22},
+        {"z": -26.5, "hx": 2.20, "hy": 0.25, "cy": 1.65, "chamfer": 0.18},
+        {"z": -23.0, "hx": 3.30, "hy": 0.30, "cy": 2.65, "chamfer": 0.20},
+        {"z": -18.5, "hx": 4.20, "hy": 0.35, "cy": 3.95, "chamfer": 0.22},
         {"z": -11.0, "hx": 4.40, "hy": 0.35, "cy": 4.35, "chamfer": 0.22},
         {"z": -9.0, "hx": 4.00, "hy": 0.35, "cy": 4.45, "chamfer": 0.20},
     ]
@@ -380,10 +381,10 @@ def _loading_doors(ctx, lod, forward_doors, rear, bevel):
 
 
 def _cargo_system(ctx, lod, cargo, container_assemblies, chord, bevel):
-    center_z = 6.0
+    center_z = 7.5
     z_min = center_z - chord * 0.5
     z_max = center_z + chord * 0.5
-    cross_z = (z_min + 0.125, 2.50, 8.50, z_max - 0.125)
+    cross_z = (z_min + 0.125, 1.50, 7.50, 13.50, z_max - 0.125)
     for side, side_name in ((-1, "L"), (1, "R")):
         rack = f"CARGO_RACK_{side_name}"
         for x_name, x in (("Inner", side * 5.45), ("Outer", side * 12.55)):
@@ -401,20 +402,20 @@ def _cargo_system(ctx, lod, cargo, container_assemblies, chord, bevel):
             _box(ctx, lod, f"{rack}__OuterBumper_{y_name}",
                  (side * 12.85, y, center_z), (0.30, 0.30, chord),
                  "gunmetal", cargo, bevel * 0.30)
-        brace_count = {"LOD0": 3, "LOD1": 2, "LOD2": 0}[lod]
+        brace_count = {"LOD0": 4, "LOD1": 2, "LOD2": 0}[lod]
         for index in range(brace_count):
             _between(ctx, lod, f"{rack}__DiagonalBrace_{index}",
                      (side * 12.55, -2.65, cross_z[index]),
                      (side * 12.55, 2.65, cross_z[index + 1]),
                      0.10, "dark_steel", cargo, segments=6)
-        for index, z in enumerate((-1.0, 6.0, 13.0)):
-            if lod == "LOD2" and index == 1:
+        for index, z in enumerate((-2.0, 4.5, 11.0, 17.5)):
+            if lod == "LOD2" and index in (1, 2):
                 continue
             _between(ctx, lod, f"{rack}__HullSupport_{index}",
                      (side * 4.60, -1.80, z), (side * 6.00, -1.80, z),
                      0.18, "dark_steel", cargo, segments=8)
 
-        for index in range(3):
+        for index in range(4):
             container_name = f"CARGO_CONTAINER_{side_name}_{index}"
             container = container_assemblies[(side, index)]
             sections = [
@@ -496,25 +497,25 @@ def _engine(ctx, lod, parent, side, bevel):
 
 def _tail(ctx, lod, tail, fin_assemblies, sweep, bevel):
     sections = [
-        {"z": 15.5, "hx": 1.20, "hy": 1.20, "cy": 2.80, "chamfer": 0.25},
-        {"z": 19.0, "hx": 1.00, "hy": 1.50, "cy": 2.50, "chamfer": 0.25},
-        {"z": 23.5, "hx": 0.65, "hy": 0.80, "cy": 1.80, "chamfer": 0.20},
+        {"z": 26.5, "hx": 1.20, "hy": 1.20, "cy": 2.80, "chamfer": 0.25},
+        {"z": 31.0, "hx": 1.00, "hy": 1.50, "cy": 2.50, "chamfer": 0.25},
+        {"z": 35.5, "hx": 0.65, "hy": 0.80, "cy": 1.80, "chamfer": 0.20},
     ]
     if lod == "LOD2":
         sections = [sections[0], sections[2]]
     _loft(ctx, lod, "TAIL__LowerSpine", sections, "dark_steel", tail, bevel)
     reach = math.tan(sweep) * 7.5
     for side, side_name in ((-1, "L"), (1, "R")):
-        points = [(2.0, 15.5), (5.0 + reach, 19.0),
-                  (5.8 + reach, 23.0), (3.0, 22.0)]
+        points = [(2.0, 26.5), (5.0 + reach, 31.0),
+                  (5.8 + reach, 35.0), (3.0, 34.0)]
         if side < 0:
             points = [(-x, z) for x, z in reversed(points)]
         _prism(ctx, lod, f"TAIL_{side_name}__SweptStabilizer", points,
                -2.20, 0.55, "olive", tail, bevel * 0.55)
         fin_sections = [
-            {"z": 18.0, "hx": 0.35, "hy": 1.80, "cy": 3.00, "chamfer": 0.15},
-            {"z": 21.0, "hx": 0.45, "hy": 2.20, "cy": 3.20, "chamfer": 0.18},
-            {"z": 23.0, "hx": 0.25, "hy": 1.20, "cy": 2.80, "chamfer": 0.12},
+            {"z": 29.0, "hx": 0.35, "hy": 1.80, "cy": 3.00, "chamfer": 0.15},
+            {"z": 32.5, "hx": 0.45, "hy": 2.20, "cy": 3.20, "chamfer": 0.18},
+            {"z": 35.0, "hx": 0.25, "hy": 1.20, "cy": 2.80, "chamfer": 0.12},
         ]
         if lod == "LOD2":
             fin_sections = [fin_sections[0], fin_sections[2]]
@@ -523,20 +524,20 @@ def _tail(ctx, lod, tail, fin_assemblies, sweep, bevel):
 
 
 def _dorsal_fairing(ctx, lod, frame, hp_id, bevel):
-    """Long streamlined hull panels around a recessed opening at the exact Rust frame."""
+    """Flush low-profile hull collar around the recessed turret bay (no dorsal hump)."""
     sections = [
-        {"z": -10.0, "inner": 3.40, "bottom": -4.60, "top": -4.50,
-         "outer_bottom": 4.98, "outer_top": 3.60},
-        {"z": -6.5, "inner": 2.80, "bottom": -4.50, "top": -1.80,
-         "outer_bottom": 4.98, "outer_top": 3.55},
-        {"z": -3.2, "inner": 2.35, "bottom": -4.50, "top": 0.00,
-         "outer_bottom": 4.94, "outer_top": 3.30},
-        {"z": 3.2, "inner": 2.35, "bottom": -4.50, "top": 0.00,
-         "outer_bottom": 4.77, "outer_top": 3.30},
-        {"z": 6.5, "inner": 2.80, "bottom": -5.00, "top": -1.80,
-         "outer_bottom": 4.16, "outer_top": 3.55},
-        {"z": 10.0, "inner": 3.40, "bottom": -6.00, "top": -5.00,
-         "outer_bottom": 3.61, "outer_top": 3.60},
+        {"z": -7.2, "inner": 2.95, "bottom": -1.35, "top": -0.45,
+         "outer_bottom": 4.20, "outer_top": 3.55},
+        {"z": -5.0, "inner": 2.65, "bottom": -1.35, "top": -0.10,
+         "outer_bottom": 4.20, "outer_top": 3.40},
+        {"z": -3.2, "inner": 2.35, "bottom": -1.35, "top": 0.00,
+         "outer_bottom": 4.20, "outer_top": 3.25},
+        {"z": 3.2, "inner": 2.35, "bottom": -1.35, "top": 0.00,
+         "outer_bottom": 4.15, "outer_top": 3.25},
+        {"z": 5.0, "inner": 2.65, "bottom": -1.35, "top": -0.10,
+         "outer_bottom": 4.00, "outer_top": 3.40},
+        {"z": 7.2, "inner": 2.95, "bottom": -1.35, "top": -0.45,
+         "outer_bottom": 3.80, "outer_top": 3.55},
     ]
     for side, side_name in ((-1, "L"), (1, "R")):
         quad_sections = []
@@ -673,18 +674,18 @@ def _debug_hardpoint(ctx, frame, entry):
 def build_hauler(ctx):
     expected_geometry = {
         "variant": 0,
-        "length": 48.0,
+        "length": 66.0,
         "body_width": 10.0,
         "body_height": 10.0,
-        "nose_length": 48.0,
+        "nose_length": 66.0,
         "wing_span": 26.0,
-        "wing_chord": 18.0,
+        "wing_chord": 24.0,
         "wing_sweep_radians": 0.32,
         "tail_height": 8.0,
         "engine_count": 2,
         "engine_radius": 1.5,
         "engine_length": 5.0,
-        "engine_center_z": 21.5,
+        "engine_center_z": 33.5,
         "detail_count": 0,
     }
     expected_baseline = {
@@ -707,16 +708,16 @@ def build_hauler(ctx):
 
     hull = ctx.empty("HULL", "assembly")
     workdeck = ctx.empty("WORKDECK", "assembly")
-    bridge = ctx.empty("BRIDGE", "assembly", location=(0.0, 0.0, -14.0))
+    bridge = ctx.empty("BRIDGE", "assembly", location=(0.0, 0.0, -18.5))
     sensor = ctx.empty("SENSOR_MAST", "assembly", parent=bridge,
                        location=(0.0, 6.55, 0.55))
     cargo = ctx.empty("CARGO_SYSTEM", "assembly")
     forward_doors = {
         side: ctx.empty(f"CARGO_DOOR_FORWARD_{'R' if side > 0 else 'L'}", "assembly",
-                        location=(side * 4.90, 0.0, -10.50))
+                        location=(side * 4.90, 0.0, -13.50))
         for side in (-1, 1)
     }
-    rear_door = ctx.empty("CARGO_DOOR_REAR", "assembly", location=(0, 0, 23.65))
+    rear_door = ctx.empty("CARGO_DOOR_REAR", "assembly", location=(0, 0, 35.65))
     tail = ctx.empty("TAIL", "assembly")
     fin_assemblies = {
         side: ctx.empty(f"TAIL_{'R' if side > 0 else 'L'}", "assembly",
@@ -734,7 +735,7 @@ def build_hauler(ctx):
             "assembly", parent=cargo, location=(side * 8.55, 0.0, z),
         )
         for side in (-1, 1)
-        for index, z in enumerate((-0.50, 5.50, 11.50))
+        for index, z in enumerate((-1.50, 4.50, 10.50, 16.50))
     }
 
     definitions = load_hardpoints(
@@ -780,19 +781,19 @@ def build_hauler(ctx):
         _defense_socket(ctx, lod, frame, definition, bevel)
 
     # Thirteen coarse hulls; the bay opening may be bridged only in collision.
-    _collision_box(ctx, "MainHull", (0, 0, -0.25), (10.4, 10.8, 47.9))
-    _collision_box(ctx, "Bridge", (0, 4.90, -14.0), (5.0, 6.4, 6.0))
+    _collision_box(ctx, "MainHull", (0, 0, 3.0), (10.4, 10.8, 65.8))
+    _collision_box(ctx, "Bridge", (0, 4.90, -18.5), (5.0, 6.4, 6.0))
     for side, side_name in ((-1, "L"), (1, "R")):
-        _collision_box(ctx, f"ForwardDoor_{side_name}", (side * 5.0, 0, -10.5),
+        _collision_box(ctx, f"ForwardDoor_{side_name}", (side * 5.0, 0, -13.5),
                        (0.8, 3.8, 4.6))
-    _collision_box(ctx, "RearDoor", (0, 0, 23.85), (3.2, 3.4, 0.5))
-    _collision_box(ctx, "DefenseBay", (0, 6.00, 9.0), (10.4, 6.4, 20.4))
-    _collision_box(ctx, "Tail", (0, 2.60, 19.5), (2.8, 5.6, 8.4))
+    _collision_box(ctx, "RearDoor", (0, 0, 35.85), (3.2, 3.4, 0.5))
+    _collision_box(ctx, "DefenseBay", (0, 4.35, 9.0), (8.4, 2.0, 14.8))
+    _collision_box(ctx, "Tail", (0, 2.60, 31.0), (2.8, 5.6, 9.4))
     for side, side_name in ((-1, "L"), (1, "R")):
-        _collision_box(ctx, f"Stabilizer_{side_name}", (side * 5.20, -2.20, 19.5),
-                       (6.4, 0.9, 8.0))
-        _collision_box(ctx, f"CargoRack_{side_name}", (side * 9.0, 0, 6.0),
-                       (8.2, 5.8, 18.4))
+        _collision_box(ctx, f"Stabilizer_{side_name}", (side * 5.20, -2.20, 31.0),
+                       (6.4, 0.9, 9.0))
+        _collision_box(ctx, f"CargoRack_{side_name}", (side * 9.0, 0, 7.5),
+                       (8.2, 5.8, 24.4))
         _collision_cylinder(ctx, f"Engine_{side_name}",
                             (side * 4.0, 0, ctx.job["geometry"]["engine_center_z"]),
                             2.05, 5.40, "Z", 8)

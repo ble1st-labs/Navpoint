@@ -594,49 +594,59 @@ def _build_tail(ctx, lod, geometry, parent):
 
 
 def _build_bridge(ctx, lod, geometry, parent):
+    """Fighter-jet teardrop bubble canopy scaled confidently for readability."""
     if lod == "LOD2":
         _loft(ctx, lod, "BRIDGE__StreamlinedCab", [
-            {"z": -2.60, "hx": 1.00, "hy": 0.40, "cy": 0.65, "chamfer": 0.14},
-            {"z": 2.60, "hx": 1.00, "hy": 0.40, "cy": 0.65, "chamfer": 0.14},
-        ], "gunmetal", parent, 0.0)
-        _box(ctx, lod, "BRIDGE__ViewportSlit", (0.0, 0.78, -2.64), (1.65, 0.16, 0.08), "sensor", parent)
-        _cylinder(ctx, lod, "BRIDGE__SensorOptic", (0.0, 1.48, -1.00), 0.13, 0.07,
+            {"z": -3.20, "hx": 0.44, "hy": 0.16, "cy": 0.14, "chamfer": 0.12},
+            {"z": -0.25, "hx": 0.96, "hy": 0.58, "cy": 0.54, "chamfer": 0.38},
+            {"z": 2.95, "hx": 0.36, "hy": 0.16, "cy": 0.14, "chamfer": 0.10},
+        ], "sensor", parent, 0.0)
+        _box(ctx, lod, "BRIDGE__ViewportSlit", (0.0, 0.36, -2.30), (0.88, 0.26, 0.90), "sensor", parent,
+             rotation=Matrix.Rotation(0.32, 4, "X"))
+        _cylinder(ctx, lod, "BRIDGE__SensorOptic", (0.0, 0.40, 1.95), 0.11, 0.07,
                   "sensor", parent, axis="Z", segments=4, minimum=4)
         return
-    bevel = 0.035 if lod == "LOD0" else 0.0
+    bevel = 0.02 if lod == "LOD0" else 0.0
     _loft(ctx, lod, "BRIDGE__Pedestal", [
-        {"z": -2.20, "hx": 1.10, "hy": 0.18, "cy": 0.05, "chamfer": 0.06},
-        {"z": 2.20, "hx": 1.10, "hy": 0.18, "cy": 0.05, "chamfer": 0.06},
+        {"z": -3.35, "hx": 0.58, "hy": 0.14, "cy": -0.02, "chamfer": 0.10},
+        {"z": -1.45, "hx": 1.06, "hy": 0.18, "cy": 0.04, "chamfer": 0.18},
+        {"z": 1.45, "hx": 1.00, "hy": 0.18, "cy": 0.04, "chamfer": 0.18},
+        {"z": 3.20, "hx": 0.46, "hy": 0.14, "cy": -0.02, "chamfer": 0.10},
     ], "dark_steel", parent, bevel)
     rows = [
-        {"z": -2.60, "hx": 1.00, "hy": 0.40, "cy": 0.65, "chamfer": 0.14},
-        {"z": -1.80, "hx": 1.35, "hy": 0.60, "cy": 0.65, "chamfer": 0.18},
-        {"z": 1.80, "hx": 1.35, "hy": 0.60, "cy": 0.65, "chamfer": 0.18},
-        {"z": 2.60, "hx": 1.00, "hy": 0.40, "cy": 0.65, "chamfer": 0.14},
+        {"z": -3.20, "hx": 0.44, "hy": 0.16, "cy": 0.14, "chamfer": 0.12},
+        {"z": -1.75, "hx": 0.86, "hy": 0.50, "cy": 0.44, "chamfer": 0.34},
+        {"z": -0.25, "hx": 0.98, "hy": 0.62, "cy": 0.56, "chamfer": 0.40},
+        {"z": 1.25, "hx": 0.82, "hy": 0.48, "cy": 0.42, "chamfer": 0.34},
+        {"z": 2.95, "hx": 0.36, "hy": 0.16, "cy": 0.14, "chamfer": 0.10},
     ]
-    indices = {"LOD0": [0, 1, 2, 3], "LOD1": [0, 1, 3], "LOD2": [0, 3]}[lod]
-    _loft(ctx, lod, "BRIDGE__StreamlinedCab", [rows[index] for index in indices], "gunmetal", parent, bevel)
-    _box(ctx, lod, "BRIDGE__ViewportSlit", (0.0, 0.78, -2.64), (1.65, 0.16, 0.08), "sensor", parent)
-    _box(ctx, lod, "BRIDGE__ViewportBrow", (0.0, 0.94, -2.66), (1.95, 0.14, 0.16), "warm_grey", parent, bevel)
-    _box(ctx, lod, "BRIDGE__ViewportLowerArmor", (0.0, 0.60, -2.66), (1.85, 0.14, 0.14), "dark_steel", parent)
+    indices = {"LOD0": [0, 1, 2, 3, 4], "LOD1": [0, 1, 2, 4]}[lod]
+    _loft(ctx, lod, "BRIDGE__StreamlinedCab", [rows[index] for index in indices], "sensor", parent, bevel)
+    _box(ctx, lod, "BRIDGE__ViewportSlit", (0.0, 0.38, -2.32), (0.92, 0.28, 0.92), "sensor", parent,
+         rotation=Matrix.Rotation(0.32, 4, "X"))
+    # Canopy frame arches and tapered rear spine fairing.
+    _loft(ctx, lod, "BRIDGE__ViewportBrow", [
+        {"z": -1.85, "hx": 0.92, "hy": 0.075, "cy": 0.76, "chamfer": 0.04},
+        {"z": -1.55, "hx": 0.95, "hy": 0.075, "cy": 0.86, "chamfer": 0.04},
+    ], "gunmetal", parent, 0.0)
     _loft(ctx, lod, "BRIDGE__RoofSpine", [
-        {"z": -1.80, "hx": 1.20, "hy": 0.10, "cy": 1.30, "chamfer": 0.04},
-        {"z": 1.80, "hx": 1.20, "hy": 0.10, "cy": 1.30, "chamfer": 0.04},
-    ], "olive", parent, 0.0)
+        {"z": 0.65, "hx": 0.90, "hy": 0.075, "cy": 0.82, "chamfer": 0.04},
+        {"z": 0.95, "hx": 0.84, "hy": 0.075, "cy": 0.70, "chamfer": 0.04},
+    ], "gunmetal", parent, 0.0)
+    _loft(ctx, lod, "BRIDGE__RearFairing", [
+        {"z": 1.55, "hx": 0.68, "hy": 0.18, "cy": 0.30, "chamfer": 0.10},
+        {"z": 3.55, "hx": 0.36, "hy": 0.12, "cy": 0.08, "chamfer": 0.08},
+    ], "gunmetal", parent, bevel)
     for side in (-1, 1):
-        _box(ctx, lod, f"BRIDGE__Cheek_{side}", (side * 1.30, 0.65, 0.0),
-             (0.14, 0.85, 3.40), "dark_steel", parent, bevel * 0.5)
-    _box(ctx, lod, "BRIDGE__MaintenancePanel", (0.0, 0.65, 2.64), (1.45, 0.65, 0.10), "utility", parent)
-    rung_count = {"LOD0": 3, "LOD1": 2, "LOD2": 0}[lod]
-    for index in range(rung_count):
-        _box(ctx, lod, f"BRIDGE__AccessRung_{index}", (-1.48, 0.10 + index * 0.35, 0.80),
-             (0.14, 0.10, 0.80), "warm_grey", parent)
-    if lod == "LOD0":
-        _between(ctx, lod, "BRIDGE__AccessRail", (-1.50, 0.05, 0.30), (-1.50, 1.05, 0.30),
-                 0.04, "warm_grey", parent, segments=6)
-    _ring(ctx, lod, "BRIDGE__SensorRing", (0.0, 1.48, -0.90), 0.22, 0.13, 0.14,
-          "warm_grey", parent, axis="Z", segments=12)
-    _cylinder(ctx, lod, "BRIDGE__SensorOptic", (0.0, 1.48, -1.00), 0.13, 0.07,
+        _box(ctx, lod, f"BRIDGE__Cheek_{side}", (side * 1.00, 0.14, -0.05),
+             (0.12, 0.22, 4.00), "gunmetal", parent, bevel * 0.5)
+        # Twin angular interceptor intake cowlings flanking the canopy.
+        _loft(ctx, lod, f"BRIDGE__Intake_{'R' if side > 0 else 'L'}", [
+            {"z": -2.10, "hx": 0.38, "hy": 0.30, "cx": side * 1.75, "cy": -0.08, "chamfer": 0.09},
+            {"z": 0.60, "hx": 0.48, "hy": 0.38, "cx": side * 1.92, "cy": -0.04, "chamfer": 0.11},
+            {"z": 3.40, "hx": 0.34, "hy": 0.26, "cx": side * 1.70, "cy": -0.10, "chamfer": 0.08},
+        ], "dark_steel", parent, bevel * 0.5)
+    _cylinder(ctx, lod, "BRIDGE__SensorOptic", (0.0, 0.46, 2.00), 0.12, 0.07,
               "sensor", parent, axis="Z", segments=8)
 
 

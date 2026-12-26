@@ -1,0 +1,334 @@
+{
+  "aliases": [],
+  "anchors": [],
+  "asset_id": "weapon.mining_beam_fixed_1.s",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        0.7960000038146973,
+        0.6509199738502502,
+        1.8000000715255737
+      ],
+      "min": [
+        -0.7249200344085693,
+        -0.7080000042915344,
+        -2.119999885559082
+      ]
+    },
+    "LOD0": {
+      "max": [
+        0.6759999990463257,
+        0.5309199690818787,
+        1.6800000667572021
+      ],
+      "min": [
+        -0.6049200296401978,
+        -0.5879999995231628,
+        -2.0
+      ]
+    },
+    "LOD1": {
+      "max": [
+        0.6759999990463257,
+        0.5309199690818787,
+        1.6800000667572021
+      ],
+      "min": [
+        -0.6049200296401978,
+        -0.5879999995231628,
+        -2.0
+      ]
+    },
+    "LOD2": {
+      "max": [
+        0.6049200296401978,
+        0.5309199690818787,
+        1.6800000667572021
+      ],
+      "min": [
+        -0.6049200296401978,
+        -0.5879999995231628,
+        -2.0
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "weapon",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__weapon.mining_beam_fixed_1.s__Body",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.s_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "83d9d345fdb41ae05ae3c47f599c74c2c9c075e8978aebc931652a6bc912250f",
+    "triangles": 12
+  },
+  "content_hash": "0b93b47397b124b3e891ea0fa2141e8b1a5504ac45365821463f2a49a4ccbe0b",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Mobile-first weapon family mining_beam_fixed (S) built from shared weapon_kit with bespoke S/M/L architecture.",
+      "Canonical -Z muzzle direction and strict non-destructive editable .blend source."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Small fixed industrial mining laser concept.",
+      "No damage, mass or energy value is inferred from geometry."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/weapons/weapon_mining_beam_fixed_1_s.json",
+  "generator_version": 1,
+  "hardpoints": [],
+  "license": {
+    "external_license": null,
+    "note": "Original procedural Navpoint graybox geometry; no third-party assets.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.s.lod0.glb",
+      "sha256": "0b93b47397b124b3e891ea0fa2141e8b1a5504ac45365821463f2a49a4ccbe0b",
+      "triangles": 212,
+      "vertices": 136
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.s.lod1.glb",
+      "sha256": "995fd3a601925107b4e9a793b412d440780cb876a47410812564317d165b5145",
+      "triangles": 176,
+      "vertices": 116
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.s.lod2.glb",
+      "sha256": "fe4d4957a3ed141dbf1750e4836500a34e42b8f7d6fcd17c77b68c9cbd4e14d2",
+      "triangles": 104,
+      "vertices": 68
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.56
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#C4C6BF",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.56
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [
+    {
+      "canonical_forward": "-Z",
+      "frame": "Mount",
+      "id": "Mount",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mount_type": "FixedWeapon",
+      "parent": "ASSET__weapon.mining_beam_fixed_1.s",
+      "role": "mount",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "muzzles": [
+    {
+      "frame": "MUZZLE_weapon.mining_beam_fixed_1.s_0",
+      "id": "MUZZLE_weapon.mining_beam_fixed_1.s_0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        0.06,
+        -2.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "Mount",
+      "role": "emitter",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "output": "assets/runtime/weapons/weapon.mining_beam_fixed_1.s.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 20476,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.s.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 6,
+      "sha256": "0b93b47397b124b3e891ea0fa2141e8b1a5504ac45365821463f2a49a4ccbe0b",
+      "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.s.blend",
+      "source_part_count": 15
+    },
+    {
+      "bytes": 18824,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.s.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 6,
+      "sha256": "995fd3a601925107b4e9a793b412d440780cb876a47410812564317d165b5145",
+      "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.s.blend",
+      "source_part_count": 14
+    },
+    {
+      "bytes": 12320,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.s.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 4,
+      "sha256": "fe4d4957a3ed141dbf1750e4836500a34e42b8f7d6fcd17c77b68c9cbd4e14d2",
+      "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.s.blend",
+      "source_part_count": 8
+    },
+    {
+      "bytes": 2312,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.s_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 1,
+      "sha256": "83d9d345fdb41ae05ae3c47f599c74c2c9c075e8978aebc931652a6bc912250f",
+      "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.s.blend",
+      "source_part_count": 1
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 290079,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.s.three_quarter.png",
+      "sha256": "25896f1691e0bcc21fae6164027be56f453f02866660fb6a6009bc2c575f8301",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.s.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "References do not imply runtime integration of this GLB.",
+  "simulation_refs": [],
+  "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.s.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__weapon.mining_beam_fixed_1.s__Body"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__weapon.mining_beam_fixed_1.s",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__weapon.mining_beam_fixed_1.s",
+        "role": "asset_root"
+      },
+      {
+        "name": "Mount",
+        "role": "mount"
+      },
+      {
+        "name": "MUZZLE_weapon.mining_beam_fixed_1.s_0",
+        "role": "muzzle"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 38,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 0,
+    "unapplied_triangulate_modifiers": 38
+  },
+  "source_sha256": "8e1cd41011f20b22c542e3b0159110048e3ca160288b9a467f245e1b7affc4a7",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

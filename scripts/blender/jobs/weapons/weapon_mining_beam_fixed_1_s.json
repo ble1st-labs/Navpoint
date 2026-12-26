@@ -1,0 +1,116 @@
+{
+  "asset_id": "weapon.mining_beam_fixed_1.s",
+  "aliases": [],
+  "builder": "modular_weapon",
+  "category": "weapon",
+  "weapon_family": "mining_beam_fixed",
+  "size": "S",
+  "status": "graybox",
+  "geometry": {
+    "body_dimensions": [
+      1.2,
+      1.05,
+      4.0
+    ]
+  },
+  "base": {
+    "radius": 0.85,
+    "height": 0.45
+  },
+  "design_notes": [
+    "Small fixed industrial mining laser concept.",
+    "No damage, mass or energy value is inferred from geometry."
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Original procedural Navpoint graybox geometry; no third-party assets.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.s.three_quarter.png",
+      "view": "three_quarter"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/weapons/weapon.mining_beam_fixed_1.s",
+  "source_path": "assets/blender/weapons/weapon.mining_beam_fixed_1.s.blend",
+  "simulation_refs": [],
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "none",
+    "hardpoint_rules": [],
+    "mounts": [
+      {
+        "id": "Mount",
+        "role": "mount",
+        "parent": null,
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "mount_type": "FixedWeapon",
+          "canonical_forward": "-Z",
+          "transform_source": "asset_graybox_geometry"
+        }
+      }
+    ],
+    "pivots": [],
+    "muzzles": [
+      {
+        "id": "MUZZLE_weapon.mining_beam_fixed_1.s_0",
+        "parent": "Mount",
+        "local_position": [
+          0.0,
+          0.06,
+          -2.0
+        ],
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "role": "emitter",
+        "transform_source": "asset_graybox_geometry"
+      }
+    ],
+    "anchors": [],
+    "forbidden_roles": [
+      "hardpoint",
+      "pivot_*",
+      "debug"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "BASE__MountPlate",
+        "BODY__HazardShroud",
+        "EMITTER_0__BeamLens"
+      ]
+    },
+    "assembly_rules": [],
+    "budget": {
+      "lod0_triangles": [
+        120,
+        1100
+      ],
+      "source": "design.md mobile-first weapon budget (Core-M6 / A15)"
+    },
+    "required_views": [
+      "three_quarter"
+    ]
+  }
+}

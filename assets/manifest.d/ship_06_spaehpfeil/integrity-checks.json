@@ -1,0 +1,101 @@
+{
+  "asset_id": "ship.concept.06.spaehpfeil",
+  "checks_passed": 125,
+  "errors": [],
+  "foreign_git_comparison": {
+    "after_inventory": "/tmp/navpoint-ship06-foreign-after.sha256",
+    "after_inventory_sha256": "a2b42c106efba7e72387b79c7fba593283ab79c6fc66d64c341f168ccb1fd4ca",
+    "before_inventory": "/tmp/navpoint-ship06-foreign-before.sha256",
+    "before_inventory_sha256": "d9e625d17be8f3ca38aa3040bd8b8748192e52225557254029d9a5275d909a84",
+    "changed_pre-existing": [],
+    "deleted_pre-existing": [],
+    "head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+    "note": "Parallel additions are external work, not reverted and not claimed by this asset.",
+    "parallel_added_foreign": [
+      "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend",
+      "assets/blender/ship_03_bergungswerft/ship.concept.03.bergungswerft.blend",
+      "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
+      "assets/manifest.d/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.asset.json",
+      "assets/manifest.d/ship_03_bergungswerft/manifest.json",
+      "assets/manifest.d/ship_03_bergungswerft/ship.concept.03.bergungswerft.asset.json",
+      "assets/manifest.d/ship_03_bergungswerft/source-verification.json",
+      "assets/manifest.d/ship_03_bergungswerft/verification.json",
+      "assets/manifest.d/ship_03_bergungswerft/visual-review.json",
+      "assets/manifest.d/ship_05_pfeil/manifest.json",
+      "assets/manifest.d/ship_05_pfeil/ship.concept.05.pfeil.asset.json",
+      "assets/manifest.d/ship_05_pfeil/source-verification.json",
+      "assets/manifest.d/ship_05_pfeil/verification.json",
+      "assets/manifest.d/ship_05_pfeil/visual-review.json",
+      "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_collision.png",
+      "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.side.png",
+      "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.three_quarter.png",
+      "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_collision.png",
+      "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_hardpoints.png",
+      "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.side.png",
+      "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.three_quarter.png",
+      "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_collision.png",
+      "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_hardpoints.png",
+      "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.side.png",
+      "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.three_quarter.png",
+      "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod0.glb",
+      "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod1.glb",
+      "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod2.glb",
+      "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft_collision.glb",
+      "assets/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft.lod0.glb",
+      "assets/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft.lod1.glb",
+      "assets/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft.lod2.glb",
+      "assets/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft_collision.glb",
+      "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod0.glb",
+      "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod1.glb",
+      "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod2.glb",
+      "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil_collision.glb",
+      "scripts/blender/jobs/ship_02_reparaturwerft/builders.py",
+      "scripts/blender/jobs/ship_02_reparaturwerft/catalog.py",
+      "scripts/blender/jobs/ship_02_reparaturwerft/group.json",
+      "scripts/blender/jobs/ship_02_reparaturwerft/ship_concept_02_reparaturwerft.json",
+      "scripts/blender/jobs/ship_03_bergungswerft/builders.py",
+      "scripts/blender/jobs/ship_03_bergungswerft/catalog.py",
+      "scripts/blender/jobs/ship_03_bergungswerft/group.json",
+      "scripts/blender/jobs/ship_03_bergungswerft/ship.concept.03.bergungswerft.json",
+      "scripts/blender/jobs/ship_05_pfeil/builders.py",
+      "scripts/blender/jobs/ship_05_pfeil/catalog.py",
+      "scripts/blender/jobs/ship_05_pfeil/group.json",
+      "scripts/blender/jobs/ship_05_pfeil/ship.concept.05.pfeil.json"
+    ],
+    "root_manifest_unchanged": true
+  },
+  "group": "ship_06_spaehpfeil",
+  "metrics": {
+    "lod1_percent_of_lod0": 58.7274290627687,
+    "lod2_percent_of_lod0": 24.935511607910577,
+    "preview_sha256": {
+      "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.debug_collision.png": "47a6366005aa5e5eba609843f60b243b6078bc51c53d3b2ad665926376e77e55",
+      "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.debug_hardpoints.png": "84a8d769c14614439d0667b58c71d05c6e0f611574609ac2de32d402110db2cb",
+      "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.side.png": "c8b79092bec20744c0b337a31bdc554e245b3c3a2f6cb3acd8602a02ba6f80d5",
+      "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.three_quarter.png": "3fd33f2eaf820d5d89ce64592339ee5a55c1ab1a8c9f736046a439995a2c13e0"
+    },
+    "runtime_mesh_nodes": {
+      "COLLISION": 11,
+      "LOD0": 29,
+      "LOD1": 28,
+      "LOD2": 25
+    },
+    "source_sha256": "6f38f726cd8e47d02ca9b3734ed38a9b274dcd3773433749691b6a7f178560ea",
+    "triangles": {
+      "COLLISION": 132,
+      "LOD0": 4652,
+      "LOD1": 2732,
+      "LOD2": 1160
+    }
+  },
+  "notes": [
+    "Parallel foreign additions left untouched: 49 files; they are not claimed as own work."
+  ],
+  "open_points": [
+    "No real repeated-build reproducibility test was performed; no reproducibility.json is claimed.",
+    "Final corrected build used isolated blender--background CLI after MCP transport failure; final MCP repeat remains open.",
+    "No viewer/Bevy integration, runtime test, Galaxy A15 test, parent review, or external license decision is claimed."
+  ],
+  "schema_version": 1,
+  "status": "passed"
+}

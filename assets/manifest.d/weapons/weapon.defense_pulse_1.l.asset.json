@@ -1,0 +1,425 @@
+{
+  "aliases": [],
+  "anchors": [],
+  "asset_id": "weapon.defense_pulse_1.l",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        1.8950001001358032,
+        3.7360000610351562,
+        2.419999837875366
+      ],
+      "min": [
+        -1.8950001001358032,
+        -0.08000007271766663,
+        -2.68999981880188
+      ]
+    },
+    "LOD0": {
+      "max": [
+        1.7750000953674316,
+        3.615999937057495,
+        2.299999952316284
+      ],
+      "min": [
+        -1.7750000953674316,
+        -5.960464477539063e-08,
+        -2.569999933242798
+      ]
+    },
+    "LOD1": {
+      "max": [
+        1.7750000953674316,
+        3.615999937057495,
+        2.299999952316284
+      ],
+      "min": [
+        -1.7750000953674316,
+        -5.960464477539063e-08,
+        -2.569999933242798
+      ]
+    },
+    "LOD2": {
+      "max": [
+        1.4850000143051147,
+        3.615999937057495,
+        2.299999952316284
+      ],
+      "min": [
+        -1.4850000143051147,
+        -5.960464477539063e-08,
+        -2.569999933242798
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "weapon",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__weapon.defense_pulse_1.l__Base",
+        "triangles": 28,
+        "vertices": 16
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__weapon.defense_pulse_1.l__Body",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/weapons/weapon.defense_pulse_1.l_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "3ed030302b1354acf2e804a48cd8407e2133146ca0fd1ac5921b2b0621c8e207",
+    "triangles": 40
+  },
+  "content_hash": "fb6172672b3994a74eee3a2ef1ef6cfca9a951caa5dcb565cf196d499f093c4d",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Mobile-first weapon family defense_pulse (L) built from shared weapon_kit with bespoke S/M/L architecture.",
+      "Canonical -Z muzzle direction and strict non-destructive editable .blend source."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Large quad-barrel defense pulse concept turret.",
+      "No damage, mass or energy value is inferred from geometry."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/weapons/weapon_defense_pulse_1_l.json",
+  "generator_version": 1,
+  "hardpoints": [],
+  "license": {
+    "external_license": null,
+    "note": "Original procedural Navpoint graybox geometry; no third-party assets.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod0.glb",
+      "sha256": "fb6172672b3994a74eee3a2ef1ef6cfca9a951caa5dcb565cf196d499f093c4d",
+      "triangles": 496,
+      "vertices": 308
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod1.glb",
+      "sha256": "b577a028cca077eed65bb000de34cf5d9e87b44f1124c62fad0371ddf3db33b4",
+      "triangles": 340,
+      "vertices": 212
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod2.glb",
+      "sha256": "4b8c199f9eca8e7a144b331feedfcde51afa6788a37177cc0c920fad9009bcf3",
+      "triangles": 192,
+      "vertices": 122
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.56
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#C4C6BF",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.56
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [
+    {
+      "canonical_forward": "-Z",
+      "frame": "Mount",
+      "id": "Mount",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mount_type": "RotatingTurret",
+      "parent": "ASSET__weapon.defense_pulse_1.l",
+      "role": "mount",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "muzzles": [
+    {
+      "frame": "MUZZLE_weapon.defense_pulse_1.l_0",
+      "id": "MUZZLE_weapon.defense_pulse_1.l_0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -0.56,
+        0.04,
+        -2.55
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "PIVOT_PITCH",
+      "role": "emitter",
+      "transform_source": "asset_graybox_geometry"
+    },
+    {
+      "frame": "MUZZLE_weapon.defense_pulse_1.l_1",
+      "id": "MUZZLE_weapon.defense_pulse_1.l_1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.56,
+        0.04,
+        -2.55
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "PIVOT_PITCH",
+      "role": "emitter",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "output": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 39512,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 10,
+      "sha256": "fb6172672b3994a74eee3a2ef1ef6cfca9a951caa5dcb565cf196d499f093c4d",
+      "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
+      "source_part_count": 31
+    },
+    {
+      "bytes": 29340,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 8,
+      "sha256": "b577a028cca077eed65bb000de34cf5d9e87b44f1124c62fad0371ddf3db33b4",
+      "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
+      "source_part_count": 22
+    },
+    {
+      "bytes": 20164,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 6,
+      "sha256": "4b8c199f9eca8e7a144b331feedfcde51afa6788a37177cc0c920fad9009bcf3",
+      "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
+      "source_part_count": 13
+    },
+    {
+      "bytes": 5360,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/weapons/weapon.defense_pulse_1.l_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 2,
+      "sha256": "3ed030302b1354acf2e804a48cd8407e2133146ca0fd1ac5921b2b0621c8e207",
+      "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
+      "source_part_count": 2
+    }
+  ],
+  "pivots": [
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "convention": "right-handed positive about -Y; positive yaw aims toward +X",
+      "frame": "PIVOT_YAW",
+      "id": "PIVOT_YAW",
+      "local_position": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "max": 3.141592653589793,
+      "min": -3.141592653589793,
+      "parent": "Mount",
+      "rest": 0.0,
+      "role": "pivot_yaw",
+      "source": "asset_rig_graybox_not_simulation_limit"
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "convention": "right-handed positive about +X; positive pitch aims toward +Y",
+      "frame": "PIVOT_PITCH",
+      "id": "PIVOT_PITCH",
+      "local_position": [
+        0.0,
+        1.3,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "max": 1.0,
+      "min": -1.0,
+      "parent": "PIVOT_YAW",
+      "rest": 0.0,
+      "role": "pivot_pitch",
+      "source": "asset_rig_graybox_not_simulation_limit"
+    }
+  ],
+  "previews": [
+    {
+      "bytes": 264843,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.l.three_quarter.png",
+      "sha256": "8788c3609605488dd91e3087c1bfb7ce6b94303760ad5d14995fec969a24714a",
+      "source": [
+        "assets/blender/weapons/weapon.defense_pulse_1.l.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "References do not imply runtime integration of this GLB.",
+  "simulation_refs": [],
+  "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__weapon.defense_pulse_1.l__Base",
+      "COL__weapon.defense_pulse_1.l__Body"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__weapon.defense_pulse_1.l",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__weapon.defense_pulse_1.l",
+        "role": "asset_root"
+      },
+      {
+        "name": "Mount",
+        "role": "mount"
+      },
+      {
+        "name": "PIVOT_YAW",
+        "role": "pivot_yaw"
+      },
+      {
+        "name": "PIVOT_PITCH",
+        "role": "pivot_pitch"
+      },
+      {
+        "name": "MUZZLE_weapon.defense_pulse_1.l_0",
+        "role": "muzzle"
+      },
+      {
+        "name": "MUZZLE_weapon.defense_pulse_1.l_1",
+        "role": "muzzle"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 68,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 0,
+    "unapplied_triangulate_modifiers": 68
+  },
+  "source_sha256": "bf63c68725cc8976100f8e973c8925d21556d243f62af9951af8bd7639fe989d",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

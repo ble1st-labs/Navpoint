@@ -1,0 +1,326 @@
+{
+  "aliases": [],
+  "anchors": [],
+  "asset_id": "weapon.heavy_fixed_cannon_1.s",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        1.1079999208450317,
+        0.6340000033378601,
+        2.303999900817871
+      ],
+      "min": [
+        -0.6790000200271606,
+        -0.7639999985694885,
+        -2.8499999046325684
+      ]
+    },
+    "LOD0": {
+      "max": [
+        0.9879999756813049,
+        0.5139999985694885,
+        2.184000015258789
+      ],
+      "min": [
+        -0.5590000152587891,
+        -0.6439999938011169,
+        -2.7300000190734863
+      ]
+    },
+    "LOD1": {
+      "max": [
+        0.9879999756813049,
+        0.5139999985694885,
+        2.184000015258789
+      ],
+      "min": [
+        -0.5590000152587891,
+        -0.6439999938011169,
+        -2.7300000190734863
+      ]
+    },
+    "LOD2": {
+      "max": [
+        0.9879999756813049,
+        0.5139999985694885,
+        2.184000015258789
+      ],
+      "min": [
+        -0.5590000152587891,
+        -0.6439999938011169,
+        -2.7300000190734863
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "weapon",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__weapon.heavy_fixed_cannon_1.s__Body",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "1537b97998b600eadd8b0b3162940c644b34b3ab66d8a5e0272f81f1f5278e82",
+    "triangles": 12
+  },
+  "content_hash": "4fa7aa6689d9c70ea381dda8c0d921c9686cc24e3ffb3483b8802bd16c7a84ec",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Mobile-first weapon family heavy_fixed_cannon (S) built from shared weapon_kit with bespoke S/M/L architecture.",
+      "Canonical -Z muzzle direction and strict non-destructive editable .blend source."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Small heavy fixed kinetic cannon concept.",
+      "No damage, mass or energy value is inferred from geometry."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/weapons/weapon_heavy_fixed_cannon_1_s.json",
+  "generator_version": 1,
+  "hardpoints": [],
+  "license": {
+    "external_license": null,
+    "note": "Original procedural Navpoint graybox geometry; no third-party assets.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s.lod0.glb",
+      "sha256": "4fa7aa6689d9c70ea381dda8c0d921c9686cc24e3ffb3483b8802bd16c7a84ec",
+      "triangles": 196,
+      "vertices": 120
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s.lod1.glb",
+      "sha256": "52a99c4295878d060b5cc8f89e7cd42eb9f2ea5656c8a6f5d179adf6afbdbe4b",
+      "triangles": 136,
+      "vertices": 86
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s.lod2.glb",
+      "sha256": "4da7df902e56aa40b149cdc31ce1cab8cff2fce4c73ed3cebf53cbe63a13bb23",
+      "triangles": 96,
+      "vertices": 60
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.56
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#5B644C",
+        "emission_strength": 0.0,
+        "metallic": 0.14,
+        "name": "NP_MilitaryOlive",
+        "role": "olive",
+        "roughness": 0.7
+      },
+      {
+        "base_color_hex": "#C4C6BF",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.56
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [
+    {
+      "canonical_forward": "-Z",
+      "frame": "Mount",
+      "id": "Mount",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mount_type": "FixedWeapon",
+      "parent": "ASSET__weapon.heavy_fixed_cannon_1.s",
+      "role": "mount",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "muzzles": [
+    {
+      "frame": "MUZZLE_weapon.heavy_fixed_cannon_1.s_0",
+      "id": "MUZZLE_weapon.heavy_fixed_cannon_1.s_0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        0.12,
+        -2.7
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "Mount",
+      "role": "emitter",
+      "transform_source": "asset_graybox_geometry"
+    }
+  ],
+  "output": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 17640,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 5,
+      "sha256": "4fa7aa6689d9c70ea381dda8c0d921c9686cc24e3ffb3483b8802bd16c7a84ec",
+      "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.s.blend",
+      "source_part_count": 11
+    },
+    {
+      "bytes": 13652,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 4,
+      "sha256": "52a99c4295878d060b5cc8f89e7cd42eb9f2ea5656c8a6f5d179adf6afbdbe4b",
+      "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.s.blend",
+      "source_part_count": 9
+    },
+    {
+      "bytes": 11332,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 4,
+      "sha256": "4da7df902e56aa40b149cdc31ce1cab8cff2fce4c73ed3cebf53cbe63a13bb23",
+      "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.s.blend",
+      "source_part_count": 6
+    },
+    {
+      "bytes": 2312,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 1,
+      "sha256": "1537b97998b600eadd8b0b3162940c644b34b3ab66d8a5e0272f81f1f5278e82",
+      "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.s.blend",
+      "source_part_count": 1
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 252405,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.heavy_fixed_cannon_1.s.three_quarter.png",
+      "sha256": "bdd3661137c12365b635e94396af0151ff4775ba141af83ca0973337264600a1",
+      "source": [
+        "assets/blender/weapons/weapon.heavy_fixed_cannon_1.s.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "References do not imply runtime integration of this GLB.",
+  "simulation_refs": [],
+  "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.s.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__weapon.heavy_fixed_cannon_1.s__Body"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__weapon.heavy_fixed_cannon_1.s",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__weapon.heavy_fixed_cannon_1.s",
+        "role": "asset_root"
+      },
+      {
+        "name": "Mount",
+        "role": "mount"
+      },
+      {
+        "name": "MUZZLE_weapon.heavy_fixed_cannon_1.s_0",
+        "role": "muzzle"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 27,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 0,
+    "unapplied_triangulate_modifiers": 27
+  },
+  "source_sha256": "94943f2c5d7e78a3d89db109ef76ef99fadd09b2a524632ae851c06e4b4d9f28",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}
