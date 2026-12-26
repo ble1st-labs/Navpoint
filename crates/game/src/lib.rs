@@ -3,6 +3,7 @@ mod controls;
 mod hardpoint_view;
 mod hud;
 mod logging;
+pub mod model_catalog;
 mod models;
 mod settings;
 mod settings_store;
