@@ -51,6 +51,8 @@ UI-Größe und FPS-Anzeige werden 0,5 Sekunden nach der letzten Änderung sowie 
 - [Handels- und Produktionskonzept (Konzept)](docs/trade-concept.md)
 - [Stationskatalog: 20 Rollen mit Passagier- und Militärnutzung (Konzept)](docs/station-catalog.md)
 - [Jumpgates und Sektorverbindungen (Konzept)](docs/jumpgates.md)
+- [ER-Modell und PostgreSQL-Persistenzarchitektur (Zielbild)](docs/er-model.md)
+- [Rust-, Server- und Multiplayer-Empfehlung (Zielbild)](docs/rust-server-recommendation.md)
 - [Architektur und Simulationsgrenze](docs/architecture.md)
 - [3D-Testsektor, Mechaniken und Steuerung](docs/testsektor.md)
 - [Performance-Messungen und A15-Baseline](docs/performance.md)
