@@ -3,6 +3,7 @@
 - **Dokumentstatus:** Designvorschlag und Arbeitsgrundlage für finale Game-Assets; noch keine Asset-Freigabe.
 - **Umsetzungsstatus:** Die vorhandenen prozeduralen Low-poly-Modelle und der Modellviewer sind implementiert. Die in diesem Dokument beschriebenen finalen PBR-, LOD-, Animations-, VFX- und Audio-Assets sind **nicht** bereits umgesetzt.
 - **Gestaltungsziel:** futuristisch, utilitarian und militaristisch – als industrielle Militärtechnik, nicht als Luxus-, Organic- oder Neon-Sci-Fi.
+- **Verbindliche Spielentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System; Details in Abschnitt 4.6.
 - **Beweisgrenze:** Dieses Dokument ändert keine Analyseaussagen und verlieht keinem Konzeptmodell den Status `implemented` oder `runtime_verified`.
 
 ## Verwandte Dokumente
@@ -99,7 +100,7 @@ Die folgenden Regeln geben den Klassen ein gemeinsames visuelles Vokabular, ohne
 | **Bauschiff** | Offener industrieller Rahmen statt geschlossener Schiffshülle | Kräne, Arbeitsarme, Ersatzteilmodule und Modulanschlüsse | Utility-Hardpoints und Arbeitsbereiche sind deutlich sichtbar |
 | **Jäger** | Kompakter gepanzerter Pfeil mit starkem Heck | Kleine Tragflächen, große Triebwerke, wenige wartbare Panels | Vorderwaffen und Triebwerksachse bilden eine klare Linie |
 | **Händler** | Rechteckiger Transportkörper mit modularen Anordnungen | Container, Ladearme, Navigations- und Kommunikationsantennen | Fracht und Utility haben Vorrang vor Waffenoptik |
-| **Schürfschiff** | Arbeitsbug mit Sammler oder Bohrer und voluminösem Heck | Erzbehälter, Förderwege, Staub- und Strahlenschutz | Mining- und Utility-Aufnahmen sind unmittelbar erkennbar |
+| **Schürfschiff** | Arbeitsbug mit Laser-Emitter, Sammler oder späterem Bohrer und voluminösem Heck | Erzbehälter, Förderwege, Staub- und Strahlenschutz | Mining- und Utility-Aufnahmen sind unmittelbar erkennbar |
 | **Multiklass** | Neutraler Grundrahmen mit standardisierten Wechselsektionen | Sichtbare Wechselverschlüsse und alternative Modulräume | Unterschiedliche Konfigurationen bleiben am selben Grundrumpf erkennbar |
 | **Fregatte** | Langer, geschichteter Rumpf mit Sensor- und Kommandoaufbau | Panzergürtel, Radiatoren, mehrere versorgte Baugruppen | Feste und drehbare Waffen sind entlang des Rumpfs verteilbar |
 | **Korvette** | Kompakter, breiter und wendiger wirkender Eskortenrumpf | Kurze Panzerplatten, wendige Triebwerksanordnung | Point Defense und kurze Reichweiten sind optisch nachvollziehbar |
@@ -153,6 +154,16 @@ Passagierfunktionen werden in die jeweilige Station integriert; daraus folgt nic
 ### 4.5 Jumpgates
 
 Ein Jumpgate besteht aus Ring oder Rahmen, Tragestruktur, Energiesystemen, Kontrollmodul und klar markiertem Durchflugvolumen. Fraktions- und Zollfunktionen erscheinen über Lackierung, Sensoren und Kontrollaufbauten. Der Durchflug bleibt optisch frei.
+
+### 4.6 Mining-Werkzeuge
+
+**Verbindliche Designentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System. Die zugehörigen Spielregeln und offenen Implementierungsdetails stehen in [Handels- und Produktionskonzept](docs/trade-concept.md), Abschnitt 3.3.
+
+- **Zuerst – Laser und Cargo-Aufnahme:** industrielle Emitter mit Linsen, Radiatoren, Energiezuführung und Fixed-/Turret-Aufnahmen sowie ein ausdrücklich modelliertes Sammler- oder Transfersystem. Der Materialfluss wird sichtbar, statt Fracht ohne Herkunft zu erzeugen.
+- **Danach – Bohrer:** Schneckenkopf, Drehmomentmotor, Verankerungskrallen, Fördersystem und Verschleißflächen erst nach einem erfolgreichen Kontakt-/Anchoring-Prototyp.
+- **Separat – Gas-Scoop:** eigene Einlassgeometrie, Verdichtung und Tankanbindung; weder Laser noch Bohrer.
+
+Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem benannten Laufzeitnachweis Konzepte. Die Asset-Reihenfolge ändert keine vorhandenen Mining-Beam-Katalogeinträge in implementierte Mechanik.
 
 ## 5. Technischer Asset-Vertrag
 

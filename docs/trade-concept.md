@@ -2,6 +2,7 @@
 
 - **Status:** Reine Designvorlage, nicht implementiert, nicht gebaut und nicht gerätetestet.
 - **Umfang:** Ressourcenketten, Stationswirtschaft, Preise, Transaktionen, Produktion und schrittweise Umsetzung.
+- **Verbindliche Werkzeugentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System; Details in Abschnitt 3.3. Die Entscheidung ändert den Nicht-Implementierungsstatus nicht.
 - **Ergänzende Dokumente:** [Stationskatalog mit 20 Rollen](station-catalog.md) und [Jumpgates und Sektorverbindungen](jumpgates.md).
 - **Konzeptgrundlage:** [Schiffskonzepte](ship-concepts.md) und [universelle Module, Waffen und Loadouts](universal-loadouts.md).
 
@@ -71,6 +72,23 @@ Dynamische Preise, Credits und echte Kauf-/Verkaufstransaktionen gehören nach d
 | Vermessung -> `survey_data` | Schiffe, Sensoren und Forschungs-/Vermessungszentrum | Vorkommens-/Routeninformationen und spätere Forschungsfreischaltungen |
 
 Asteroidenvorkommen und Gaswolken sind im Zielbild endlich. Nach Depletion bleibt eine Quelle erschöpft, bis ein ausdrückliches, deterministisch kontrolliertes Respawn- oder Neubelegungsereignis erfolgt. Ein solches Ereignis ist nicht Bestandteil des ersten Slices.
+
+### 3.3 Mining-Werkzeuge und Extraktionsfolge
+
+**Verbindliche Designentscheidung:** Der erste Extraktionsslice verwendet einen Mining-Laser. Ein Bohrer folgt erst später als kontaktbasiertes Spezialmodul für dichte metallische Asteroiden. Gas wird unabhängig davon durch ein eigenes Scoop-/Sammelsystem erschlossen. Alle Werkzeuge bleiben derzeit Konzepte; diese Festlegung ist keine Implementierungs- oder Laufzeitzusage.
+
+| Werkzeug | Verbindliche Rolle | Anforderung für die Umsetzung |
+|---|---|---|
+| **Mining-Laser** | Standardwerkzeug des ersten Extraktionsslices | Endliche Asteroidenprofile, volle 3D-Zielprüfung, ausdrücklicher Energieverbrauch, deterministischer Ertrag, Depletion und explizite Cargo-Aufnahme |
+| **Bohrer** | Späteres Spezialmodul für dichte metallische Asteroiden | Kontakt, Relativgeschwindigkeit, Anchoring, Verschleiß und direkte Förderung; eigener Prototyp und eigene Tests vor der Integration |
+| **Gas-Scoop** | Eigenständiges System für Gaswolken | Separate Sammlung, Verdichtung und Gasfracht; weder Laser noch Bohrer |
+
+Für den ersten Laser-Slice gelten zusätzlich:
+
+- Der Ertrag folgt deterministisch aus Asteroidenprofil und zugewiesener Energie. Unkontrollierte Zufallserträge sind ausgeschlossen; spätere Bonuswürfe benötigen ein separates, kontrollierbares RNG-Konzept.
+- Energieverbrauch und Beam-Dauer werden ausdrückliche Simulationsgrößen. Eine Wärme-/Coolant-Mechanik wird nicht allein durch diese Werkzeugentscheidung freigegeben und benötigt bei Verwendung einen eigenen Slice.
+- Aus dem Asteroiden gelöstes Material benötigt eine festgelegte Cargo-Aufnahme mit Volumen-, Masse- und Kapazitätsprüfung. Sammler-/Traktor-Modul oder direkte Extraktionsstrecke müssen vor der Implementierung ausgewählt und spezifiziert werden; es gibt keine latente Gratis-Fracht.
+- Die bestehenden Konzepte `Mining 1` (Utility) und `Mining Beam 1-F/T` (Waffe) bleiben getrennte Laser-Varianten. Vor dem ersten Slice ist die primäre Variante einschließlich Mount und Energiepriorität auszuwählen; ihre Konzeptwerte werden nicht stillschweigend zusammengeführt.
 
 ## 4. Beispielhafte Rezepturen
 
@@ -196,7 +214,7 @@ Sektorüberschreitender Handel verwendet die in [Jumpgates und Sektorverbindunge
 
 1. **Handelgrundlage:** zwei Stationen, vorhandene `ore`/`food`/`alloy`, Credits, Bestände, atomare Preisangebote und eine Schiffsfracht mit sofortiger Massenwirkung.
 2. **Kleiner Produktionsslice:** bestehendes `ore -> alloy`-Rezept und danach `alloy -> structure -> cargo`-Beispiel mit Pending Output und Abbruchtests.
-3. **Extraktion:** zuerst endliche Asteroidenprofile und Mining; danach separat Gaswolken, Gassammlung, Verdichtung und Gasfracht.
+3. **Extraktion:** zuerst endliche Asteroidenprofile und Laser-Mining gemäß Abschnitt 3.3 mit deterministischem Ertrag, Energieverbrauch, Depletion und expliziter Cargo-Aufnahme; der Bohrer folgt erst als späterer eigener Slice. Danach separat Gaswolken, Gassammlung, Verdichtung und Gasfracht.
 4. **Industrie:** Raffinerie/Gasraffinerie und Modulwerk mit vollständiger BOM-Matrix sowie exakten Modulinstanzen.
 5. **Werft und Verbrauchsgüter:** Schiffs-BOMs, Schiffbau, Bergung/Recycling sowie Munition und Repair-Kits erst mit geklärten Verbrauchern.
 6. **Sektorwirtschaft:** Passagierdienste, Fraktionen, Polizei, Sektor-HQ, Jumpgates, Zoll und später Offscreen-Wirtschaft als eigene Slices.
@@ -212,6 +230,9 @@ Vor einer Implementierung müssen mindestens festgelegt werden:
 - vollständige Rezept- und Schiffs-BOMs einschließlich aller Größen und Gehäuse,
 - Besitz-, NPC-Routen-, Fraktions- und Offscreen-Regeln,
 - eine mögliche spätere betriebliche Verwendung von `fuel`, `power_cell` und `coolant`,
-- Passagierkontrakte, Besatzungs-/Lebenserhaltungsgrenzen und Zollgebühren.
+- Passagierkontrakte, Besatzungs-/Lebenserhaltungsgrenzen und Zollgebühren,
+- die primäre Laser-Variante (`Mining 1` oder `Mining Beam 1-F/T`) einschließlich Mount, Energiepriorität und Cargo-Aufnahme,
+- eine optionale Wärme-/Coolant-Mechanik und etwaige spätere, kontrollierbare RNG-Bonusregeln,
+- Materialkompatibilität, Anchoring, Verschleiß, Energiebedarf und Ertrag des späteren Bohrers.
 
 Die lokale Interstellar-Pilot-Dokumentation beschreibt statisch generische Cargo Factories und Stationstypen wie `Refinery`, `Trade Station`, `Factory` und `Shipyard`. Sie belegt nicht die hier vorgeschlagenen konkreten Ressourcenlisten oder Rezepte. Ein dokumentierter `Gas Cloud`-Typ belegt insbesondere keine Gassammlung oder Gasraffination. Diese Navpoint-Konzepte verändern weder die Analyse-Coverage noch einen Runlog-Eintrag oder einen `runtime_verified`-Status.
