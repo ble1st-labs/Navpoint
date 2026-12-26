@@ -286,7 +286,7 @@ sha256sum -c SHA256SUMS
 **Typ:** read-only Dokumenten- und Konzeptabgleich, keine neue Originalcode-Analyse
 **Ergebnis:** abgeschlossen und validiert; keine Funktionsstatus- oder Coverage-Änderung, kein `runtime_verified`
 
-### Ziel und Nicht-Ziele
+### Ziel und Nicht-Ziele von Lauf 004
 
 Verglichen wurden die 30 Navpoint-Schiffsvorschläge in zwölf Klassen aus `docs/ship-concepts.md` mit den vorhandenen lokalen Interstellar-Pilot-Dokumenten. Ziel war eine nachvollziehbare Trennung zwischen statisch dokumentierten Originalmechaniken, nur partiell ableitbaren Analogien und eigenen Navpoint-Konzepten.
 
