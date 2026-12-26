@@ -1,11 +1,11 @@
 # ER-Modell und Persistenzarchitektur für Navpoint
 
-- **Status:** Architektur- und Konzeptdokument. Es beschreibt ein erweiterbares Zielmodell, keine bereits vorhandenen PostgreSQL-Datenbanken, Migrationen oder Savegames.
+- **Status:** Architektur- und Konzeptdokument für das erweiterbare Zielmodell. Der davon abweichend jetzt implementierte, ausdrücklich abgegrenzte SQLite-M2-Slice ist ausschließlich in [SQLite-Persistenzfoundation](persistence.md) nachgewiesen; alle übrigen Tabellen und Funktionen behalten ihren Konzeptstatus.
 - **Codebasis für die mit `I` markierten Werte:** `origin/main` `7ea99d5f29ff74a1e15bd24b5aa773d8729b7d13`.
 - **Zugehörige Dokumente:** [Architektur und Simulationsgrenze](architecture.md), [MVP und Meilensteine](../mvp.MD), [Schiffskonzepte](ship-concepts.md), [universelle Module, Waffen und Loadouts](universal-loadouts.md), [Handels- und Produktionskonzept](trade-concept.md), [Stationskatalog](station-catalog.md) und [Jumpgates](jumpgates.md).
 - **Rust- und Server-Empfehlung:** [Rust-, Server- und Multiplayer-Empfehlung](rust-server-recommendation.md).
 
-Die aktuellen Navpoint-Daten sind statische Rust-Definitionen und veränderliche Bevy-ECS-Komponenten. Es gibt derzeit keine externe Spieledatenbank, kein Savegame-System, keinen Game-Server und keine Zufallsquelle. Eine Tabelle in diesem Dokument ist deshalb kein Nachweis für eine implementierte Funktion.
+Die aktuellen Navpoint-Daten sind statische Rust-Definitionen und veränderliche Bevy-ECS-Komponenten. Vor der Persistenzfoundation gab es keine externe Spieledatenbank und kein Savegame-System. Der jetzt vorhandene Umfang ist ausschließlich der in [SQLite-Persistenzfoundation](persistence.md) aufgelistete M2-Slice; Game-Server, Multiplayer und eine Simulations-Zufallsquelle bleiben nicht implementiert. Eine Tabelle in diesem Dokument ist deshalb ohne den dortigen ausdrücklichen Implementierungsnachweis kein Nachweis für eine implementierte Funktion.
 
 ## 1. Statusbegriffe und verbindliche Grenzen
 
@@ -14,7 +14,7 @@ Die aktuellen Navpoint-Daten sind statische Rust-Definitionen und veränderliche
 | **I** | Im aktuellen Rust-/ECS-Code als Definition, Komponente, Ressource oder Regel vorhanden. Eine relationale Tabelle oder ein Save existiert dadurch nicht automatisch. |
 | **I-abgeleitet** | Aus implementierten Werten nach einer im Code vorhandenen Formel ableitbar. |
 | **P-M3 bis P-M6** | In der Roadmap geplant, aber nicht implementiert. Konkrete Tabellen und Felder sind Modellvorschläge, sofern nicht anders markiert. |
-| **P-Ziel** | Durch die ausdrückliche Nutzerentscheidung vorgegebene PostgreSQL-/Serverarchitektur. Nicht implementiert und keine zusätzliche Roadmap-Zusage. |
+| **P-Ziel** | Ursprüngliches PostgreSQL-/Server-Zielbild. Die aktuelle Default-Entscheidung ist SQLite; PostgreSQL ist nur ein optionales, default-ausgeschaltetes Adapterfeature. Server und Multiplayer bleiben nicht implementiert. |
 | **K** | Nur Konzept oder Designdokument. Niemals als vorhandenes Feature darstellen. |
 | **offen/B** | Balancing oder konkrete Regel noch nicht festgelegt; immer zusammen mit `I`, `P` oder `K` lesen. |
 
@@ -23,7 +23,7 @@ Folgende Grenzen bleiben verbindlich:
 1. `crates/simulation` enthält Spielzustand und Regeln mit Bevy ECS, aber ohne Fenster, Renderer, Eingabe-Backend, SQL oder Netzwerkprotokoll.
 2. `navpoint_simulation::step(world)` bleibt die gemeinsame Simulationsgrenze für App und Tests. Der feste Schritt beträgt **60 Hz**; `Time<Fixed>` und `SimulationConfig::fixed_delta_seconds` müssen zusammenpassen.
 3. Die aktive Sektorlogik verwendet `Vec3`; **Y ist die Höhe**. Docking, Reichweiten und Gate-Annäherung prüfen den vollen 3D-Abstand.
-4. Während des Spiels ist der ECS-Zustand autoritativ. PostgreSQL ist eine versionierte Content-, Save- und Checkpoint-Schicht, keine Datenbank für jeden Simulationsschritt.
+4. Während des Spiels ist der ECS-Zustand autoritativ. SQLite ist die lokale Standard-Persistenz und PostgreSQL ein optionales Adapterfeature; beide sind versionierte Content-, Save- und Checkpoint-Schichten, keine Datenbanken für jeden Simulationsschritt.
 5. Zufall, Zeiten und Eingaben müssen für Tests kontrollierbar bleiben. Gleicher Anfangszustand plus gleiche Eingabesequenz soll denselben Folgezustand erzeugen. Plattformübergreifende Bit-Identität wird nicht ohne gesonderte Prüfung zugesagt.
 6. Neue Mechaniken werden zuerst in der Simulation mit Headless-Tests umgesetzt und danach dargestellt.
 7. Settings und Log-Exporte sind Installations-/Diagnosedaten und kein Teil des Spielwelt-ER-Modells.

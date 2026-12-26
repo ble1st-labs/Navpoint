@@ -1,6 +1,6 @@
 # Rust-, Server- und Multiplayer-Empfehlung für Navpoint
 
-- **Status:** Architektur-Empfehlung und Zielbild. Es wurden durch dieses Dokument keine Abhängigkeiten, Server-Crates, Datenbankzugriffe oder Netzwerkfunktionen implementiert.
+- **Status:** Architektur-Empfehlung und Zielbild für einen späteren Server. Der aktuell implementierte lokale Slice verwendet SQLite als Default und ist in [SQLite-Persistenzfoundation](persistence.md) nachgewiesen; PostgreSQL ist nur ein optionales, default-ausgeschaltetes Adapterfeature. Server und Netzwerkfunktionen sind nicht implementiert.
 - **Zugehöriges Modell:** [ER-Modell und Persistenzarchitektur](er-model.md).
 - **Bestehende Grenzen:** [Architektur und Simulationsgrenze](architecture.md) und [MVP/Meilensteine](../mvp.MD).
 
@@ -15,7 +15,7 @@ Rust allein löst aber keine verteilten Systeme und keine Determinismusfragen:
 - PostgreSQL ersetzt keine Simulationsregeln und darf nicht im 60-Hz-Schritt für jede Position oder jeden Schuss abgefragt werden.
 - Eine gemeinsame Rust-Codebasis bedeutet nicht, dass Renderer, Fenster oder Android-Abhängigkeiten in den Server gehören.
 
-Die Empfehlung lautet daher: **Rust für Simulation, Backend und autoritativen Server; PostgreSQL für versionierte Content- und Persistenzdaten; schlanke Netzwerk-DTOs zwischen Client und Server.**
+Die langfristige Server-Empfehlung lautet weiterhin: **Rust für Simulation, Backend und autoritativen Server; versionierte Content- und Persistenzdaten; schlanke Netzwerk-DTOs zwischen Client und Server.** Für die aktuelle lokale Foundation ist SQLite der Default; PostgreSQL bleibt eine optionale Adapterentscheidung und kein stillschweigender Netzwerkzugriff.
 
 ## 2. Empfohlene Crate-Grenzen
 
@@ -106,7 +106,7 @@ Der Server ordnet Commands deterministisch in die Simulationsqueue ein. Ein Retr
 
 Die lokale Anwendungs-/Backend-Schicht greift auf `navpoint_content` und die jeweilige `navpoint_save_<slot>`-Datenbank zu. UI, Renderer und Client-Komponenten erhalten keine SQL-Verbindung und keine Credentials.
 
-Die gewählte PostgreSQL-Architektur ist für Entwicklung und lokale Saves tragfähig, aber operativ aufwendiger als SQLite. Eine Persistence-Abstraktion sollte deshalb nicht unnötig fest an SQLx oder PostgreSQL gekoppelt werden. Eine spätere SQLite-Implementierung für vollständig offline laufende Clients wäre eine separate Entscheidung und kein stillschweigender Wechsel des heutigen Modells.
+Die aktuelle lokale Foundation verwendet vollständig offline SQLite mit gebündelter Bibliothek und getrennten Content-/Save-Dateien. PostgreSQL ist davon unabhängig nur hinter einem default-ausgeschalteten Cargo-Feature verfügbar und wird im Normalbetrieb nicht verbunden. Eine Persistenz-Abstraktion soll deshalb nicht unnötig fest an SQLx oder PostgreSQL gekoppelt werden.
 
 ### LAN
 

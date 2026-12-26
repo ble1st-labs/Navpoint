@@ -8,6 +8,10 @@ Navpoint
 │   ├── ECS-Komponenten und Ressourcen
 │   ├── 3D-Testsektor-Erzeugung
 │   └── feste Regelschritte ohne Rendering
+├── crates/persistence
+│   ├── SQLite-Migrationen und Content-/Save-Repositories
+│   ├── stabile Text-IDs und geprüfte M2-ECS-Snapshots
+│   └── optionales, default-ausgeschaltetes PostgreSQL-Adapterfeature
 └── crates/game
     ├── Bevy-App und Fenster
     ├── Tastatur-, Touch-UI- und Kamera-Systeme
@@ -19,6 +23,8 @@ Navpoint
 Die Simulations-Crate hängt nur von `bevy_ecs` und `bevy_math` ab. Positionen, Geschwindigkeiten, Wegpunkte und Sektorgrenzen verwenden `Vec3`; Y bildet die Höhe ab. Die Game-Crate nutzt die vorhandene Bevy-Core-Pipeline mit `Camera3d`, prozeduralen Low-poly-Meshes mit `StandardMaterial` und 3D-Gizmos. Externe GLTF-Modelle sind nicht erforderlich. Bevy UI, UI-Widgets, Picking und die Standardschrift bleiben für die Touch-Steuerung aktiviert. Audio, Wayland und Gamepad sind nicht aktiviert.
 
 `crates/game/src/lib.rs` enthält den gemeinsamen Entry Point mit `#[bevy_main]` und wird als `lib` sowie `cdylib` gebaut. `src/main.rs` nutzt denselben Entry Point für den Desktop. Das Android-Projekt unter `android/` paketiert die von `cargo-ndk` erzeugte `libnavpoint.so`; `scripts/build-apk.sh` verbindet Rust-, Gradle-, Alignment- und Signierschritte.
+
+SQL, SHA-256 und Datenbankclients liegen ausschließlich in `crates/persistence`; die Abhängigkeiten von `simulation` bleiben unverändert. Der öffentliche M2-Umfang, die physische Content-/Save-Trennung und sämtliche offenen Zukunftstabellen sind in [SQLite-Persistenzfoundation](persistence.md) aufgeführt. Die Game-Crate ist noch nicht damit verdrahtet; UI-Systeme erhalten keine SQL-Verbindung.
 
 ## Zustand
 
@@ -72,6 +78,6 @@ Die feste Schrittfolge ist: Docking und Pre-Station-Kommandos einschließlich ex
 
 ## Determinismus und Grenzen
 
-Der aktuelle Slice enthält keine Zufallsquelle und wird mit identischen Eingaben auf Gleichheit getestet. Das ist keine Zusage für bitidentische Float-Ergebnisse über verschiedene Ziele, Compiler oder Bevy-Versionen hinweg. Netzwerk, Savegames, prozedurale Universumgenerierung und ein vollständiges Aktiv-/Offscreen-Budget wie im Original sind noch nicht implementiert.
+Der aktuelle Simulations-Slice enthält keine Zufallsquelle und wird mit identischen Eingaben auf Gleichheit getestet. Das ist keine Zusage für bitidentische Float-Ergebnisse über verschiedene Ziele, Compiler oder Bevy-Versionen hinweg. Ein ausdrücklich abgegrenzter M2-Save-/Load-Slice existiert in `navpoint-persistence` und ist in [SQLite-Persistenzfoundation](persistence.md) nachgewiesen; dort sind RNG-Werte nur Metadaten. Netzwerk, prozedurale Universumgenerierung, ein vollständiges Aktiv-/Offscreen-Budget und die übrigen Save-/Content-Systeme sind weiterhin nicht implementiert.
 
 Weitere Mechaniken sollen diese Grenze beibehalten: Regelzustand und Formeln in `simulation`, Darstellung und physische Eingabegeräte in `game`. Die zukünftigen MVP-Schritte sind in [mvp.MD](../mvp.MD) definiert.
