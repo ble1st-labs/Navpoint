@@ -1,0 +1,62 @@
+{
+  "asset_id": "ship.m2.hauler",
+  "branch": "docs/game-asset-design",
+  "device_tested": false,
+  "geometry_review": {
+    "catalog_length": 28.0,
+    "asset_length": 48.0,
+    "length_delta": 20.0,
+    "length_delta_percent": 71.4286,
+    "visible_bounds_min": [-13.0, -5.0, -24.0],
+    "visible_bounds_max": [13.0, 9.0, 24.0],
+    "hardpoint_id": "hauler_external_defense",
+    "hardpoint_local_position": [0.0, 9.0, 9.0],
+    "hardpoint_transform_source": "simulation_definition",
+    "flush_frame_top_local_y": -0.02,
+    "upper_race_top_local_y": -0.51,
+    "recess_below_flush_frame": 0.49,
+    "recess_below_fairing_top": 0.51,
+    "runtime_mesh_nodes": {
+      "LOD0": 74,
+      "LOD1": 74,
+      "LOD2": 69,
+      "COLLISION": 13
+    }
+  },
+  "limits": [
+    "Nur visuelle Selbstprüfung der finalen gerenderten Standbilder und zwei temporärer Detail-Crops; kein Parent-Design-Review und keine Asset-Freigabe. Status bleibt graybox.",
+    "Kein Laufzeittest im Navpoint-Viewer oder in Bevy und kein Galaxy-A15-/Touch-/Performance-Test. Die 74 beziehungsweise 69 Runtime-Mesh-Nodes bleiben ein offener Performance-Reviewpunkt.",
+    "Die Kollisionsview zeigt grobe Authoring-Hüllen, nicht die sichtbare Hull-Triangulation; überlappende innere Kanten und die grob überbrückte Bay-Öffnung sind absichtlich sichtbar.",
+    "Am stromlinienförmigen Fairingansatz bleibt eine schmale dunkle Paneelfuge/Schattenkante. Im Standbild wurden keine flackernden Z-Fighting-Artefakte festgestellt; das bleibt Teil des Parent-Reviews.",
+    "Aus der Optik werden keine Schaden-, Masse-, Energie-, Ballistik-, Kompatibilitäts- oder anderen Spielwerte abgeleitet."
+  ],
+  "notes": [
+    "three_quarter und side: Der Hauler ist ein langer stromlinienförmig-industrieller Frachter mit klar zulaufendem Keil-/Pfeilbug und nach hinten gezogenen Rumpf-/Stabilisatorlinien, kein Rechteckklotz. Sechs strömungsgeglättete Containerkapseln in zwei Racks, vordere seitliche Ladeklappen und die kompakte Heckklappe sind lesbar.",
+    "BRIDGE und Heck: Die erhöhte vordere Bridge besitzt einen geteilten Viewport, Sensorik und einen seitlichen Zugang. Zwei geschützte Hecktriebwerke, Heckfinnen und Stabilisatoren sind von der Defense-Bucht unterscheidbar; es ist keine Waffe montiert.",
+    "Defense-Integration: Die rechteckige Dorsalöffnung besitzt einen bündigen Rahmen, dunkle Innenverkleidung, innenliegende blaue Führungsschienen/Klemmbacken und einen tiefer liegenden Slew-Kranz mit Energie-/Datenanschluss. Der Kranz liegt 0.49 unter dem FlushFrame und 0.51 unter der Fairing-Oberseite. Das lange Fairing folgt der Rumpfverjüngung und umschließt exakt den unveränderten Rust-Frame (0,9,9); kein aufgeschraubter Außenring oder Sockel ist sichtbar.",
+    "debug_collision: Ausschließlich grobe orange Kollisions-Basiskanten auf ruhigem Hintergrund; sichtbare Hull und deren Triangulation sind ausgeblendet. Die 13 groben Hüllen umschließen die sichtbaren LOD0-Bounds und überbrücken die Bay-Öffnung nur in der Kollision.",
+    "debug_hardpoints: Separate Ghost-Hull-Ansicht mit klar lesbarem job-abgeleitetem Label T0 und grünem -Z-Pfeil am exakten Frame; keine Kollisionskanten und keine Debugfarben in der normalen Hull.",
+    "Alle vier finalen PNGs sowie die vergrößerten Bay-/Fairing-Crops wurden direkt mit read_file gesichtet. Keine leeren Views, offensichtlichen Normalfehler oder störenden Z-Fighting-Artefakte festgestellt. Dunkle Unterseiten und die schmale Fairing-Paneelfuge bleiben bewusst reviewbedürftig.",
+    "Stilreferenz nur als Formidee: /home/gerd/space-adventure/docs/ships/mule.png und swift.png sowie mule()/swift() in tools/blender/ship_models.py und tools/blender/README.md, Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b. hauler.png wurde nur als Negativbeispiel betrachtet; keine Binärgeometrie oder Spielwerte übernommen."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_hauler/ship.m2.hauler.three_quarter.png": "8510771925ef37a1e0f45549ab938ec9efc9a92b9a22450b86e2f1fff0465b0b",
+    "assets/previews/ship_hauler/ship.m2.hauler.side.png": "cbc23918dc021f7d86829b3341b9c124b66bb957212bff2107d4b579467c8352",
+    "assets/previews/ship_hauler/ship.m2.hauler.debug_collision.png": "69c8b769e75cc31d8e5245895b8a4d334e95e0273d9d3f2186b9dbef80ba186c",
+    "assets/previews/ship_hauler/ship.m2.hauler.debug_hardpoints.png": "fab50f28e7cf506992acc89afae92c19958a18d4563858e7d677d6e47a1635bb"
+  },
+  "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+  "review_scope": "visual_self_review_only_parent_review_pending",
+  "reviewed_at_utc": "2026-12-26T13:01:50.088Z",
+  "reviewed_previews": [
+    "assets/previews/ship_hauler/ship.m2.hauler.three_quarter.png",
+    "assets/previews/ship_hauler/ship.m2.hauler.side.png",
+    "assets/previews/ship_hauler/ship.m2.hauler.debug_collision.png",
+    "assets/previews/ship_hauler/ship.m2.hauler.debug_hardpoints.png"
+  ],
+  "reviewer": "Navpoint Blender-Design-Subagent; direkte read_file-Bildsichtung aller vier finalen PNGs und zweier temporärer Detail-Crops",
+  "runtime_verified": false,
+  "source_sha256": "73e7f7c4e763ab9a8317a272a7748de2763663e721f51b4865ebb0dd789b90e2",
+  "stand_note": "Uncommitted working tree; HEAD identifies the base and the preview/source SHA-256 values identify the reviewed binary content.",
+  "status": "passed"
+}

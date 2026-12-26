@@ -1,0 +1,227 @@
+{
+  "aliases": [
+    "standard",
+    "ship.standard",
+    "standard_class"
+  ],
+  "asset_id": "ship.m2.standard",
+  "builder": "standard_ship",
+  "category": "ship",
+  "design_notes": [
+    "World units follow the existing M2 catalog; no meter mapping is introduced.",
+    "Fixed hardpoints use open rectangular cradles with guide rails, rear energy connectors and physical -Z alignment pins; the rotating hardpoint uses an open slew bearing.",
+    "Physical sockets are hull geometry; colorful markers and direction arrows exist only in the excluded DEBUG collection.",
+    "LOD1/LOD2 retain anchors and primary silhouette while small bolts, handles and fins are reduced."
+  ],
+  "geometry": {
+    "body_height": 10.0,
+    "body_width": 10.0,
+    "engine_length": 5.0,
+    "engine_radius": 1.5,
+    "length": 28.0,
+    "tail_height": 8.0,
+    "wing_chord": 9.0,
+    "wing_span": 26.0
+  },
+  "license": {
+    "external_license": null,
+    "note": "Original geometry generated for Navpoint from the cited project specifications; no third-party mesh, texture or font and no external usage license is claimed.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "previews": [
+    {
+      "path": "assets/previews/reference/ship.m2.standard.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/reference/ship.m2.standard.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/reference/ship.m2.standard.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/reference/ship.m2.standard.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/reference/ship.m2.standard",
+  "simulation": {
+    "hardpoints_symbol": "STANDARD_HARDPOINTS",
+    "path": "crates/simulation/src/definitions.rs"
+  },
+  "simulation_note": "Hardpoint IDs and transforms are read directly from STANDARD_HARDPOINTS. Existing M2 status does not make this new GLB implemented or runtime_verified.",
+  "simulation_refs": [
+    "ship.m2.standard",
+    "STANDARD_SHIP_CLASS",
+    "STANDARD_HARDPOINTS"
+  ],
+  "source_path": "assets/blender/reference/ship.m2.standard.blend",
+  "status": "graybox",
+  "validation": {
+    "anchors": [],
+    "assembly_rules": [],
+    "budget": {
+      "lod0_triangles": [
+        8000,
+        20000
+      ],
+      "source": "design.md ship working hypothesis; graybox deviation remains a warning"
+    },
+    "debug_hardpoints": {
+      "direction": "-Z"
+    },
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*",
+      "debug"
+    ],
+    "hardpoint_mode": "simulation",
+    "hardpoint_rules": [
+      {
+        "alternative_kinds": [],
+        "debug": {
+          "label": "F0",
+          "material": "debug_fixed"
+        },
+        "id": "standard_fixed_forward",
+        "kind": "FixedForward",
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "simulation_definition"
+        ],
+        "socket": {
+          "forbidden_parts": [
+            "__MountPlate",
+            "__Collar",
+            "__Pedestal"
+          ],
+          "required": true,
+          "required_parts": [
+            "__FrontFrame",
+            "__GuideRail",
+            "__RearEnergyConnector",
+            "__AlignmentForwardTip"
+          ],
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "scope": "CRADLE__standard_fixed_forward",
+          "source_lod": "LOD0"
+        }
+      },
+      {
+        "alternative_kinds": [],
+        "debug": {
+          "label": "F1",
+          "material": "debug_fixed"
+        },
+        "id": "standard_external_fixed",
+        "kind": "External",
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "simulation_definition"
+        ],
+        "socket": {
+          "forbidden_parts": [
+            "__MountPlate",
+            "__Collar",
+            "__Pedestal"
+          ],
+          "required": true,
+          "required_parts": [
+            "__FrontFrame",
+            "__GuideRail",
+            "__RearEnergyConnector",
+            "__AlignmentForwardTip"
+          ],
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "scope": "CRADLE__standard_external_fixed",
+          "source_lod": "LOD0"
+        }
+      },
+      {
+        "alternative_kinds": [],
+        "debug": {
+          "label": "T0",
+          "material": "debug_turret"
+        },
+        "id": "standard_rotating_turret",
+        "kind": "RotatingTurret",
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "simulation_definition"
+        ],
+        "socket": {
+          "forbidden_parts": [
+            "__MountPlate",
+            "__Collar",
+            "__Pedestal"
+          ],
+          "required": true,
+          "required_parts": [
+            "__LowerRace",
+            "__UpperRace",
+            "__SlewTooth",
+            "__BearingCage",
+            "__SupportLeg"
+          ],
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "scope": "SLEW__standard_rotating_turret",
+          "source_lod": "LOD0"
+        }
+      }
+    ],
+    "mounts": [],
+    "muzzles": [],
+    "pivots": [],
+    "required_parts": {
+      "LOD0": [
+        "HULL__MainLoft",
+        "BRIDGE__ArmoredCab",
+        "BRIDGE__ViewportSlit"
+      ]
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "debug_collision",
+      "debug_hardpoints"
+    ],
+    "schema_version": 1
+  }
+}

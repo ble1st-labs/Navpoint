@@ -1,0 +1,264 @@
+{
+  "aliases": [
+    "hauler",
+    "ship.hauler",
+    "hauler_class"
+  ],
+  "asset_id": "ship.m2.hauler",
+  "builder": "hauler_ship",
+  "category": "ship",
+  "module_role": "hauler",
+  "status": "graybox",
+  "design_notes": [
+    "GEOMETRIEABWEICHUNG: data.rs m2_geometry(M2Hauler) hat length/nose_length 28.0; dieses Asset hat 48.0. Delta +20.0 World-Einheiten (+71.4286 %). Die Legacy-Bounds aus models.rs::spawn_ship und model_catalog/geometry.rs::spawn_m2_ship liegen bei Z -14.0..14.5; die neue Zielspanne ist Z -24.0..24.0. Es wird keine Meterzuordnung erfunden.",
+    "WEITERE FORMABWEICHUNGEN: wing_chord 9.0 -> 18.0 (+9.0), wing_sweep_radians 0.0 -> 0.32, engine_center_z 12.0 -> 21.5. engine_count 2, engine_radius 1.5 und engine_length 5.0 bleiben unverändert. Dies sind Geometrieentscheidungen, keine neuen Simulationswerte.",
+    "Der Hauler ist ein langer, strömungsgeglätteter Industriefrachter mit Keil-/Pfeilbug, zulaufendem Heck und nach hinten ausgezogenen Stabilisatoren, ausdrücklich kein Rechteckklotz. Sechs Containerkapseln, Racks und Ladeklappen dominieren; die vordere BRIDGE bleibt konzentrierter Arbeitsbereich.",
+    "STILREFERENZ: /home/gerd/space-adventure/docs/ships/mule.png und /home/gerd/space-adventure/docs/ships/swift.png sowie mule() und swift() in /home/gerd/space-adventure/tools/blender/ship_models.py und /home/gerd/space-adventure/tools/blender/README.md, Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b. Nur Formideen übernommen, keine GLB-/BLEND-Binärdateien importiert und keine Spielwerte übernommen. /home/gerd/space-adventure/docs/ships/hauler.png wurde ausschließlich als Negativbeispiel gesichtet und ist keine Formvorlage.",
+    "Der einzige Hardpoint wird direkt aus HAULER_HARDPOINTS geladen und bleibt exakt bei (0,9,9) mit Richtung -Z und transform_source simulation_definition. Als rotierender External-Platz ist seine Katalogart Turret; data.rs deklariert keine alternativen Arten, daher wird kein Fixed/Turret-Wechsel erfunden.",
+    "Die Defense-Aufnahme ist eine vertiefte Dorsalbucht um den unveränderten Frame: Das lange Fairing folgt der Rumpfverjüngung, separate editierbare Hüllenpaneele umschließen die Öffnung. FlushFrame-Oberkante lokal Y -0.02, UpperRace-Oberkante Y -0.51; der Kranz liegt damit 0.49 unter dem FlushFrame und 0.51 unter der Fairing-Oberseite. Innenverkleidung, Führungsschienen, Klemmbacken, Energie-/Datenanschluss und physische -Z-Markierung sind eingelassen. Kein aufgeschraubter Außenring, kein Sockelanbau, keine montierte Waffe, kein Barrel und kein Muzzle.",
+    "Die Klemmbacken sind separate editierbare Graybox-Teile mit Offen/Verriegeln-Metadaten; eine Schalt- oder Feuersimulation wird nicht behauptet. Die Kollision darf die Öffnung grob überbrücken, sichtbare LODs werden auf Z-Fighting geprüft.",
+    "LOD1/LOD2 reduzieren Segmente, Loftsektionen, Bevels und Kleinteile, behalten aber Pfeilbug, Frachtkapseln, Bridge, Triebwerksschutz und die integrierte Defense-Bucht."
+  ],
+  "geometry": {
+    "variant": 0,
+    "length": 48.0,
+    "body_width": 10.0,
+    "body_height": 10.0,
+    "nose_length": 48.0,
+    "wing_span": 26.0,
+    "wing_chord": 18.0,
+    "wing_sweep_radians": 0.32,
+    "tail_height": 8.0,
+    "engine_count": 2,
+    "engine_radius": 1.5,
+    "engine_length": 5.0,
+    "engine_center_z": 21.5,
+    "detail_count": 0
+  },
+  "catalog_geometry_baseline": {
+    "source_path": "crates/game/src/model_catalog/data.rs",
+    "source_symbol": "m2_geometry(M2Hauler)",
+    "length": 28.0,
+    "nose_length": 28.0,
+    "wing_chord": 9.0,
+    "wing_sweep_radians": 0.0,
+    "engine_center_z": 12.0,
+    "legacy_bounds_min_z": -14.0,
+    "legacy_bounds_max_z": 14.5
+  },
+  "geometry_deviation": {
+    "length_delta": 20.0,
+    "length_delta_percent": 71.4286,
+    "target_bounds_min_z": -24.0,
+    "target_bounds_max_z": 24.0,
+    "hardpoint_transforms_changed": false,
+    "reason": "Verbindliche lange stromlinienförmig-industrielle Pfeilform statt der bisherigen klotzigen Viewer-Silhouette; Hülle und Fairing werden um den unveränderten M2-Frame geformt."
+  },
+  "style_reference": {
+    "project_root": "/home/gerd/space-adventure",
+    "revision": "18c7e717c8bccf218556fd0eb0454be7ee34676b",
+    "images": [
+      "/home/gerd/space-adventure/docs/ships/mule.png",
+      "/home/gerd/space-adventure/docs/ships/swift.png"
+    ],
+    "negative_example_only": "/home/gerd/space-adventure/docs/ships/hauler.png",
+    "code": [
+      "/home/gerd/space-adventure/tools/blender/ship_models.py#mule",
+      "/home/gerd/space-adventure/tools/blender/ship_models.py#swift",
+      "/home/gerd/space-adventure/tools/blender/README.md"
+    ],
+    "usage": "Formideen only; no binary import and no gameplay values"
+  },
+  "license": {
+    "external_license": null,
+    "note": "Originale neue prozedurale Navpoint-Geometrie aus den zitierten Projektvorgaben und dem ausdrücklich freigegebenen eigenen älteren Space-Adventure-Projekt; keine Binärgeometrie, Textur oder Schrift eines Dritten übernommen, keine externe Nutzungslizenz behauptet.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "previews": [
+    {
+      "path": "assets/previews/ship_hauler/ship.m2.hauler.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/ship_hauler/ship.m2.hauler.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/ship_hauler/ship.m2.hauler.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/ship_hauler/ship.m2.hauler.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/ship_hauler/ship.m2.hauler",
+  "simulation": {
+    "hardpoints_symbol": "HAULER_HARDPOINTS",
+    "path": "crates/simulation/src/definitions.rs"
+  },
+  "simulation_note": "ID, Typ, Position, Richtung und Rotationsmetadaten kommen unverändert direkt aus HAULER_HARDPOINTS. Die verlängerte Hülle und das lokale Fairing verändern keinen Frame und keine Simulation. Das neue GLB ist weder implemented noch runtime_verified.",
+  "simulation_refs": [
+    "ship.m2.hauler",
+    "HAULER_SHIP_CLASS",
+    "HAULER_HARDPOINTS"
+  ],
+  "source_path": "assets/blender/ship_hauler/ship.m2.hauler.blend",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "simulation",
+    "hardpoint_rules": [
+      {
+        "id": "hauler_external_defense",
+        "kind": "External",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "socket": {
+          "required": true,
+          "scope": "hauler_external_defense",
+          "source_lod": "LOD0",
+          "runtime_lods": ["LOD0", "LOD1", "LOD2"],
+          "required_parts": [
+            "__BaseFlange",
+            "__LowerRace",
+            "__UpperRace",
+            "__SlewTooth",
+            "__BearingCage",
+            "__SupportLeg",
+            "__FlushFrame",
+            "__InnerGuideRail",
+            "__InnerClampJaw",
+            "__InnerLiner",
+            "__RecessFloor",
+            "__MechanicalCaptureLatch",
+            "__DefensePowerDataConnector",
+            "__AlignmentForwardTip"
+          ],
+          "forbidden_parts": ["__Barrel", "__Muzzle", "__Weapon", "__MountPlate", "__Pedestal", "__ExternalRing"]
+        },
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition"
+        ],
+        "debug": {
+          "label": "T0",
+          "material": "debug_turret"
+        }
+      }
+    ],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [],
+    "forbidden_roles": ["mount", "muzzle", "pivot_*", "debug"],
+    "required_parts": {
+      "LOD0": [
+        "HULL__MainLoft",
+        "BRIDGE__ArmoredCab",
+        "BRIDGE__ViewportGlass",
+        "CARGO_CONTAINER_",
+        "CARGO_DOOR_FORWARD_R__Leaf",
+        "CARGO_DOOR_REAR__Leaf",
+        "ENGINE_R__ProtectionRing",
+        "DORSAL_FAIRING__Side_R",
+        "DORSAL_FAIRING__Front",
+        "DEFENSE_BAY__hauler_external_defense__FlushFrame",
+        "DEFENSE_BAY__hauler_external_defense__InnerGuideRail",
+        "DEFENSE_BAY__hauler_external_defense__InnerLinerSide",
+        "SLEW__hauler_external_defense__LowerRace"
+      ],
+      "LOD1": [
+        "HULL__MainLoft",
+        "BRIDGE__ArmoredCab",
+        "BRIDGE__ViewportGlass",
+        "CARGO_CONTAINER_",
+        "CARGO_DOOR_FORWARD_R__Leaf",
+        "CARGO_DOOR_REAR__Leaf",
+        "ENGINE_R__ProtectionRing",
+        "DORSAL_FAIRING__Side_R",
+        "DEFENSE_BAY__hauler_external_defense__FlushFrame",
+        "SLEW__hauler_external_defense__LowerRace"
+      ],
+      "LOD2": [
+        "HULL__MainLoft",
+        "BRIDGE__ArmoredCab",
+        "BRIDGE__ViewportGlass",
+        "CARGO_CONTAINER_",
+        "CARGO_DOOR_FORWARD_R__Leaf",
+        "ENGINE_R__Housing",
+        "DORSAL_FAIRING__Side_R",
+        "DORSAL_FAIRING__Rear",
+        "DEFENSE_BAY__hauler_external_defense__FlushFrame",
+        "DEFENSE_BAY__hauler_external_defense__InnerGuideRail",
+        "DEFENSE_BAY__hauler_external_defense__InnerLinerSide",
+        "SLEW__hauler_external_defense__LowerRace"
+      ]
+    },
+    "assembly_rules": [
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "CARGO_CONTAINER_",
+        "suffix": "__Shell",
+        "count": 6
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD1",
+        "include": "CARGO_CONTAINER_",
+        "suffix": "__Shell",
+        "count": 6
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD2",
+        "include": "CARGO_CONTAINER_",
+        "suffix": "__Shell",
+        "count": 6
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "ENGINE_",
+        "suffix": "__ProtectionRing",
+        "count": 2
+      },
+      {
+        "type": "job_value",
+        "path": "geometry.engine_count",
+        "value": 2
+      },
+      {
+        "type": "job_value",
+        "path": "geometry.length",
+        "value": 48.0
+      },
+      {
+        "type": "job_value",
+        "path": "catalog_geometry_baseline.length",
+        "value": 28.0
+      },
+      {
+        "type": "job_value",
+        "path": "geometry_deviation.length_delta",
+        "value": 20.0
+      },
+      {
+        "type": "job_value",
+        "path": "geometry_deviation.hardpoint_transforms_changed",
+        "value": false
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [8000, 20000],
+      "source": "design.md §7.1: Standard und vergleichbare mittlere Schiffe als Arbeitshypothese; kein eigener Hauler-Spielwert und keine harte Abnahmegrenze"
+    },
+    "required_views": ["three_quarter", "side", "debug_collision", "debug_hardpoints"],
+    "debug_hardpoints": {
+      "direction": "-Z"
+    }
+  }
+}

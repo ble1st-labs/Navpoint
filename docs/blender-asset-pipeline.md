@@ -1,0 +1,202 @@
+# Navpoint Blender-Asset-Pipeline
+
+**Status:** reproduzierbare Graybox-Grundlage; keine Game-Integration, keine A15-Messung und kein `runtime_verified`. Die Referenz enthält ausschließlich `ship.m2.standard`, kanonisch `turret_pulse` (Alias `weapon.turret_pulse_1.s`), `weapon.turret_pulse_1.m` und `weapon.turret_pulse_1.l`.
+
+## 1. Verbindliche Konventionen
+
+- Koordinaten sind direkt **+Y oben, −Z vorn, +X rechts**. Eine Generatoreinheit ist eine Navpoint-World-Einheit; es wird keine Meterzuordnung erfunden. Der glTF-Export verwendet `export_yup=False`.
+- Materialien kommen aus `scripts/blender/components.py` (`NP_*`). Die Referenz ist untexturiert; spätere Texturen brauchen UVs, Power-of-two-Größen und Manifestzuordnung.
+- LOD1/LOD2 entstehen aus denselben Jobparametern mit weniger Segmenten und optionalen Kleinteilen, **nicht** durch uniformes Skalieren. Gemessen wird die evaluierte Geometrie.
+- Die Referenz-Turrets verwenden `Mount → PIVOT_YAW → PIVOT_PITCH → MUZZLE_*`. Yaw dreht rechtshändig um **−Y** (positiv Richtung +X), Pitch um **+X** (positiv Richtung +Y). Muzzles zeigen in Ruhelage auf **−Z**. Andere Fixed Weapons, Starter und Utility-Riggs deklarieren ihre Mount-/Pivot-/Muzzle-/Anchor-Folgen ausdrücklich im Job; es gibt keine impliziten zwei Pivots. Limits mit `asset_rig_graybox_not_simulation_limit` sind nur Rig-Metadaten und ersetzen keine Simulations-Feuerbögen.
+- Kollision ist eine grobe, separate Collection und ein separates `*_collision.glb`. Namen lauten `COL__<asset_id>__…`; Pflicht-Properties sind `navpoint_role=collision` und `collision_shape`. Normale Previews enthalten keine Kollision. Der Debug-Nachweis zeigt ausschließlich die orangen Basiskanten der groben Kollisionskörper, ohne sichtbare Hull und ohne Triangulationsdiagonalen; Hardpoint-Labels und Richtungspfeile gehören in eine separate Debug-Preview.
+
+## 2. Editierbare Quelle ist verbindlich
+
+**Pro Asset existiert genau eine klar referenzierte `.blend` unter `assets/blender/<gruppe>/`.** Sie ist die Modellgrundlage; jede `.glb` ist nur eine aus ihr erzeugte Exportkopie.
+
+- Bauteile bleiben benannt und möglichst getrennt. Hardpoint-, Mount-, Pivot-, Muzzle-, Anchor-, Debug- und Kollisionsobjekte bleiben eigene Objekte.
+- `EDIT_Bevel`- und `EXPORT_Triangulate`-Modifier bleiben in der Quelle **unbeapplied und nicht destruktiv editierbar**. Im Quellobjekt wird weder `modifier_apply` noch `join` ausgeführt; ein joined Einzelmesh ist keine zulässige alleinige Quelle.
+- Für Laufzeit-Draw-Calls wertet der Exporter temporäre Duplikate aus und gruppiert nur diese nach `Parent + Material`. Danach werden die Duplikate gelöscht. Kollisionen werden nicht joined. Die gespeicherte Quelle bleibt unverändert.
+- Die Quelle wird **vor** Export- und Preview-Arbeit gespeichert. Temporäre Kamera-, Licht-, Wire- und Beschriftungsobjekte werden nie in sie geschrieben.
+- `inspect_sources.py` öffnet jede gespeicherte Datei erneut und prüft Einzelteile, Modifier, Collections und SHA-256, ohne zu speichern. Es gleicht alle fünf Frame-Familien `hardpoints`/`mounts`/`pivots`/`muzzles`/`anchors` mit dem Manifest ab und erkennt jede Rolle `pivot` oder `pivot_*`; `pivot_roles` macht die tatsächlich persistente Rolle sichtbar. `source/generator` und jedes `outputs[].source` verweisen auf diese eine Datei und den reproduzierbaren Generator.
+
+## 3. Verzeichnis- und Gruppenvertrag
+
+```text
+scripts/blender/
+├── build.py                 Blender-Einstieg
+├── components.py            wiederverwendbare Low-poly-Bauteile/Materialien
+├── pipeline.py              Szenen, Exportkopien, Messwerte, Manifeste
+├── job_schema.py            zentrale Job-Erwartungen ohne bpy-Abhängigkeit
+├── previews.py              normale, Kollisions- und Hardpoint-Debugviews
+├── png_utils.py             deterministische PNG-Metadaten-Normalisierung
+├── inspect_sources.py       persistenter Quellencheck
+├── finalize.py              Gruppenmanifest, optional serieller Root-Merge
+├── validate.py              unabhängiger Binär-/Manifest-/Git-Validator
+├── simulation.py            lesender Parser für Rust-Hardpointdefinitionen
+├── test_job_schema.py       Schema-, Negativ- und Frame-Familientests
+├── schema_examples/         ausdrücklich nicht baubare SCHEMA-Beispiele
+└── jobs/<gruppe>/
+    ├── group.json           nur diese Gruppe
+    ├── builders.py          gruppenlokaler Geometrie-Builder
+    └── <asset>.json         Asset-Spec mit validation-Block
+
+assets/{blender,runtime,previews}/<gruppe>/
+assets/manifest.d/<gruppe>/
+```
+
+Spätere Agenten legen eine **neue, disjunkte Gruppe** an und verändern weder `jobs/reference/` noch deren Builder oder Manifeste. Eine gemeinsame zentrale Jobliste gibt es nicht. `finalize.py --group <gruppe>` liest ausschließlich diese Gruppe. `--write-root` ist nur für den initialen seriellen Referenz-Merge erlaubt; parallele Agenten lassen es weg, der Parent merged Wurzelmanifeste später seriell.
+
+Ein Job benennt `asset_id`, Aliase, `category`, `status` (`graybox` oder `in_review`), `builder`, `source_path`, `runtime_prefix`, `simulation_refs`, Herkunft/Lizenz, Previews und einen vollständigen `validation`-Block. `category` und optionale Rollen wie `module_role`/`weapon_kind` sind Metadaten, keine Validator-Verzweigung. Hardpoint-Transforms kommen entweder aus dem benannten Rust-Symbol oder aus expliziten Concept-Definitionen; fehlende Konzept-Transforms werden niemals als `simulation_definition` umetikettiert.
+
+Die Referenzgeometrie ist in `jobs/reference/builders.py` reproduzierbar festgelegt: Die festen M2-Aufnahmen sind offene rechteckige Cradles mit Führungsschienen, Hinterrahmen/Energieanschluss und −Z-Ausrichtungsmarkierung; der rotierende Aufnahmepunkt ist ein offener, verzahnter Slew-Drehkranz. Das Schiff trägt keine Waffe und keine Muzzle-Frames. S bleibt ein kompakter Einzel-Emitter, M eine Doppel-Emitter-Baugruppe. L besitzt eine eigenständige rechteckige 2×2-Multi-Core-Projektorbaugruppe mit vier Kassetten/Muzzle-Frames, verstärkter Mantlet sowie getrennten Recoil- und Energiezuführungen. Diese optischen Unterschiede leiten keine Schaden-, Masse-, Energie- oder Ballistikwerte ab.
+
+## 4. Job-gesteuertes Validierungsschema
+
+`scripts/blender/job_schema.py` ist die zentrale, Blender-unabhängige Schema-Instanz. Builder und Validator verwenden dieselben normalisierten Erwartungen. Es gibt **keine** generischen Verzweigungen nach Asset-ID oder `category == "ship"/"weapon"`. Fehlende Pflichtfelder, unbekannte Felder/Regeltypen, doppelte IDs, ungültige Vektoren oder widersprüchliche Rust-/Job-Angaben erzeugen `SchemaError`; der Validator meldet sie als Fehler und rät nicht.
+
+### 4.1 Pflichtblock `validation`
+
+Jeder echte Job enthält ausdrücklich alle folgenden Felder; leere Listen sind eine deklarierte Erwartung, eine fehlende Liste ein Fehler:
+
+- `schema_version`: derzeit `1`.
+- `hardpoint_mode`: `simulation`, `catalog_proposal` oder `none`.
+- `hardpoint_rules`: Regeln für den Simulationsmodus, sonst `[]`.
+- `mounts`, `pivots`, `muzzles`, `anchors`: explizite Frame-Erwartungen in Manifestreihenfolge, jeweils auch `[]` erlaubt.
+- `forbidden_roles`: exakte Rollennamen oder ein abschließendes Wildcard wie `pivot_*`.
+- `required_parts`: Objekt mit LOD-Schlüsseln (`LOD0`, `LOD1`, `LOD2`) und Listen familieneigener Namens-Token; mindestens ein Token ist Pflicht.
+- `assembly_rules`: explizite zusätzliche Baugruppenregeln, auch `[]`.
+- `budget`: `lod0_triangles: [min,max]` und `source`. Das Budget ist eine job-/klassenspezifische **Arbeitshypothese und Warnung**, keine harte Abnahme und keine aus der Optik abgeleitete Spielwertangabe.
+- `required_views`: nichtleere Liste erwarteter Preview-Views.
+- `debug_hardpoints`: nur zusammen mit einem `required_views`-Eintrag gleichen Namens; `direction` ist der explizit zu prüfende Metadaten-Text, beispielsweise `-Z`.
+
+### 4.2 Hardpoints und physische Sockets
+
+**Simulationsschiffe (z. B. M2):** Der Job enthält `simulation.path` und `simulation.hardpoints_symbol`. `load_hardpoints()` liest IDs, Art und Transforms ausschließlich aus diesem Symbol. `validation.hardpoint_rules` muss exakt dieselbe Anzahl/Reihenfolge/IDs haben; Transformwerte werden nicht in JSON dupliziert. Jede Regel enthält `id`, `kind`, `alternative_kinds`, `local_rotation_quaternion_xyzw`, `socket`, `required_extras` und optional `debug`. Der Ist-Typ muss den in der Job-Regel erlaubten Kinds entsprechen und bei Simulations-Hardpoints zusätzlich exakt dem Rust-Typ. `transform_source` ist `simulation_definition`; `required_extras` muss `transform_source`, `source_path` und `simulation_definition` nachweisen.
+
+**Concept-Schiffe:** Der Job enthält stattdessen eine explizite Top-level-Liste `hardpoints` und `hardpoint_mode: catalog_proposal`. Jede Definition enthält `id`, `kind`, `alternative_kinds` (auch leer), optionales `hardpoint_type`, `local_position`, `local_direction`, `local_rotation_quaternion_xyzw`, `transform_source: catalog_proposal`, `source_path`, `catalog_proposal`, optional `source_symbol`, außerdem `socket`, `required_extras` und optional `debug` mit `label` und `material`. `required_extras` muss `transform_source`, `source_path` und `catalog_proposal` enthalten. `simulation_definition` ist unzulässig. `hardpoint_mode: none` verlangt leere Regeln und keine Job-Hardpoints.
+
+`BuildContext.add_hardpoint()` führt Builder-/Rust-Definition und Job-Regel über `merge_hardpoint_definition()` zusammen. Abweichungen werden abgelehnt; Provenienz wird nicht fest auf `simulation_definition` gesetzt. Optionale Debug-Argumente müssen mit der Job-Regel übereinstimmen. Exportiert werden die in `required_extras` benannten Zusatzfelder. Zulässig sind `transform_source`, `source_path`, `source_symbol`, `simulation_definition`, `catalog_proposal`, `hardpoint_type`, `local_direction` und `local_rotation_quaternion_xyzw`; jeder Eintrag muss einen vorhandenen Wert nachweisen.
+
+Jede `socket`-Regel enthält:
+
+- `required` (boolesch), `scope` (Namensraum der physischen Baugruppe),
+- `source_lod` für die Einzelteilprüfung und `runtime_lods` für das Vorhandensein beziehungsweise die ausdrücklich gewünschte Abwesenheit sichtbarer Socket-Geometrie,
+- `required_parts`: Token **relativ zu `scope`**, bei `required: true` nichtleer,
+- `forbidden_parts`: verbotene Muster innerhalb dieses Scopes.
+
+Damit sind variable Hardpoint-Anzahl/IDs/Transforms, Art und optionale Alternativarten sowie familieneigene physische Aufnahmen prüfbar. Eine Schiffsbasis deklariert ihre verbotenen Weapon-Mounts/Muzzles/Pivots/Debug-Rollen selbst; Standard oder M2 wird nicht vorausgesetzt.
+
+### 4.3 Mounts, Pivots, Muzzles und Anchors
+
+Alle Frame-IDs sind innerhalb eines Jobs global eindeutig. `parent: null` bedeutet Asset-Root, ein String bedeutet exakt diesen Frame-Namen. Pflicht gemeinsam sind `id`, `parent`, `local_position` und die Einheitsquaternion `local_rotation_quaternion_xyzw` (XYZW). Richtungsvektoren sind Einheitsvektoren; ihre Quaternion muss kanonisch `-Z` auf `local_direction` drehen. Frames sind leere TRS-Nodes. Manifestreihenfolge, GLB-Frame-Menge, Elternhierarchie sowie lokale und weltweite Transforms werden geprüft.
+
+- **Mounts:** `role: "mount"`; `properties` mit Pflicht `mount_type` und `transform_source`, optional `local_direction` und weitere explizite Eigenschaften. Der konkrete Typ steht also nicht in einer globalen Rolle.
+- **Pivots:** `role: "pivot"` oder eine explizit Rolle wie `pivot_yaw`, `pivot_pitch`, `pivot_slew`; zusätzlich `axis`, `min`, `max`, `rest`, `source`, `convention`, optional `properties`. Anzahl und Hierarchie kommen ausschließlich aus der Liste. `inspect_sources.py` erkennt alle diese Rollen und berichtet `pivot_roles`.
+- **Muzzles:** `id`, `parent`, Position/Rotation/Richtung, `role` (z. B. `emitter` oder `launch_cell`), `transform_source`, optional `properties`. Die GLB-Rolle bleibt `muzzle`, die fachliche Art steht in `muzzle_role`. Eine Fixed Weapon deklariert Mount und Muzzle(s) mit `pivots: []`; Turrets/Starter deklarieren jedes benötigte Pivot selbst. Muzzle-Anzahl und -Positionen sind variabel.
+- **Anchors:** `role: "anchor"`, verpflichtende `local_direction` und `properties` mit `anchor_type` und `transform_source`. So werden Power/Data/Cargo/Repair/Production/Construction/Mining/Survey/Transfer/Hangar/Utility-Anschlüsse ohne Weapon-Muzzles beschrieben. `category` und `module_role` bleiben Metadaten; Engine/Generator/Capacitor/Cargo und Rollenmodule brauchen keine Waffenannahmen.
+
+`pipeline.py` registriert Mounts und Anchors über `BuildContext.empty()`, `add_mount()` oder `add_anchor()` auch im Manifest. `build_manifest()` schreibt `validation_schema_version`, `mounts` und `anchors` neben den vorhandenen Hardpoint-/Pivot-/Muzzle-Listen.
+
+### 4.4 Baugruppen, Budgets und Views
+
+- `required_parts` prüft Namens-Token in den persistenten Quell-Einzelteilen je LOD.
+- `assembly_rules` unterstützt `part_count` (`lod`, `count` und mindestens `include`/`prefix`/`suffix`; Abgleich nach Entfernen des LOD-Präfixes), `unique_muzzle_positions` (`count`) und `job_value` (`path`, `value`). Damit stehen beispielsweise M-Doppel-Emitter und L-2×2-Projektor als explizite Referenz-Jobregeln in den Jobdateien, nicht als `size == "M"/"L"` im Validator.
+- `budget.lod0_triangles` ersetzt die pauschale Schiff/Waffen-Verzweigung. Die design.md-Budgets bleiben als Arbeitshypothesen in den jeweiligen Jobs und Warnungen erhalten.
+- `required_views` ersetzt asset-ID-basierte Preview-Pflichten. Bei `debug_hardpoints` stammen Labels in Job-Reihenfolge aus den aufgelösten Hardpoint-`debug`-Regeln und der Richtungstext aus `debug_hardpoints.direction`; feste `F0/F1/T0`-Listen gibt es nicht im generischen Pfad.
+
+Referenzspezifische Root-, Alias- und S/M/L-Vergleichsprüfungen bleiben ausschließlich im Block `group == "reference"` in `validate.py`.
+
+### 4.5 Nicht baubare SCHEMA-Beispiele
+
+Die folgenden Dateien sind **nur Schema-Beispiele, keine Assets und keine Gruppen**. Sie tragen `schema_example: true` und `do_not_build: true`; `build.py` weist sie ab und keine `group.json` referenziert sie:
+
+- `scripts/blender/schema_examples/concept_ship.schema-example.json`
+- `scripts/blender/schema_examples/fixed_weapon.schema-example.json`
+- `scripts/blender/schema_examples/utility_module.schema-example.json`
+- `scripts/blender/schema_examples/rotating_missile_launcher.schema-example.json`
+
+`python3 scripts/blender/test_job_schema.py` prüft diese Beispiele, alle Referenz-Jobs und negative Schemafälle.
+
+## 5. Reproduzierbarer Build
+
+Voraussetzungen: Blender 5.2.3 (mit glTF-Export) und Python 3; keine Rust-Änderung ist nötig.
+
+```bash
+cd /home/gerd/navpoint
+export PYTHONDONTWRITEBYTECODE=1
+
+# Schema-/Negativtests vor dem Blender-Lauf:
+python3 scripts/blender/test_job_schema.py
+
+# Gesamte Referenzgruppe in isolierten Hintergrundprozessen:
+blender --background --factory-startup --threads 1 \
+  --python scripts/blender/build.py -- --group reference
+blender --background --factory-startup --threads 1 \
+  --python scripts/blender/inspect_sources.py -- --group reference
+
+# Initial nur einmal und seriell; spätere Gruppen ohne --write-root:
+python3 scripts/blender/finalize.py --group reference --write-root
+python3 scripts/blender/validate.py --group reference
+
+git diff --check
+git status --short
+```
+
+Ein einzelnes Asset ist für Iteration so baubar:
+
+```bash
+blender --background --factory-startup --threads 1 \
+  --python scripts/blender/build.py -- \
+  --job scripts/blender/jobs/reference/ship_m2_standard.json
+```
+
+Vor einem Gruppenvalidator-Lauf müssen alle Jobs der Gruppe gebaut und finalisiert sein. `--skip-previews` und `--skip-comparison` sind nur Debug-Optionen und erzeugen keinen abnahmefähigen Stand. Previews verwenden Cycles CPU mit festem Seed und einem Thread, damit kein GPU-Kontext nötig ist.
+
+Für MCP-Clients mit einem Zeitbudget von 60 Sekunden wird dieselbe Gruppe in kurze Aufrufe mit denselben Job- und Generatorpfaden geteilt:
+
+```bash
+for job in ship_m2_standard turret_pulse_s turret_pulse_m turret_pulse_l; do
+  blender --background --factory-startup --threads 1 \
+    --python scripts/blender/build.py -- \
+    --job "scripts/blender/jobs/reference/${job}.json"
+done
+blender --background --factory-startup --threads 1 \
+  --python scripts/blender/build.py -- --group reference --comparison-only
+```
+
+`--comparison-only` verändert keine Asset-Quellen, Runtime-Exporte oder Asset-Manifeste, sondern nur die gemeinsame Preview und `shared-previews.json`.
+
+### Reproduzierbarer Blender-MCP-Weg
+
+Eigene Arbeit läuft nicht in der verbundenen interaktiven Szene. Vor der Referenzarbeit wurde diese mit `save_as_mainfile(..., copy=True)` nach `/tmp/navpoint-satellite-before-design.blend` gesichert. Der folgende MCP-Aufruf öffnet nur diese Wegwerfkopie in einem Hintergrundprozess; er speichert niemals in die Eingabedatei oder die interaktive Szene zurück. `__file__` ist für `exec` ausdrücklich zu setzen.
+
+```python
+# Werkzeug: mcp_blender.execute_blender_code_for_cli
+blend_file = "/tmp/navpoint-satellite-before-design.blend"
+code = """
+import sys
+sys.dont_write_bytecode = True
+sys.argv = ['blender', '--', '--job', 'scripts/blender/jobs/reference/ship_m2_standard.json']
+__name__ = '__main__'
+path = '/home/gerd/navpoint/scripts/blender/build.py'
+__file__ = path
+exec(compile(open(path, encoding='utf-8').read(), path, 'exec'), globals())
+"""
+```
+
+Für `inspect_sources.py` wird derselbe Weg mit dessen Dateipfad und `sys.argv = ['blender', '--', '--group', 'reference']` verwendet. Spätere Agenten verwenden eine eigene wegwerfbare Ausgangsdatei unter `/tmp`, niemals die Benutzer-Satellitenszene als Arbeits-Szene.
+
+## 6. Previews, Manifeste und Abnahme
+
+- Referenz-Standard: `three_quarter`, `side`, `debug_collision` und `debug_hardpoints`; jede Referenz-Turret-Größe: `three_quarter`; zusätzlich gemeinsamer Maßstabsvergleich S/M/L. Andere Gruppen deklarieren ihre Views über `required_views`. Die normalen Views verwenden Runtime-Materialien ohne Debugfarben. `debug_collision` ist eine Kollisions-only-Ansicht mit groben orangefarbenen Basiskanten, ohne Hull und ohne deren Mesh-Triangulation. `debug_hardpoints` zeigt die Hull mit einfarbigem Ghost-Material sowie die job-abgeleiteten Labels und Richtungspfeile, aber keine Kollision. PNGs sind 8-bit RGB ohne Alpha und in ihrer Auflösung optimiert. `png_utils.py` entfernt nach dem Rendern und beim Finalize flüchtige Datums-, Pfad- und Laufzeit-Metadaten, ohne IDAT/Pixel zu verändern.
+- Bilder werden tatsächlich mit `read_file` oder einem Bildwerkzeug gesichtet. Erst danach wird `assets/manifest.d/<gruppe>/visual-review.json` mit `status: passed`, vollständiger `reviewed_previews`-Liste, aktuellen normalisierten SHA-256-Werten und konkreten Notizen geschrieben. Ein gerendertes Bild allein ist kein Review.
+- Jeder Asset-Eintrag folgt `design.md` §5.5 und enthält stabile ID, `simulation_refs`, Status, `validation_schema_version`, editierbare `source`, `generator`, `output`, `content_hash`, sämtliche Output-Hashes, LOD-/Dreieckszahlen, Materialien, Hardpoints/Mounts/Pivots/Muzzles/Anchors, Bounds, Kollision, Herkunft/Lizenz und Verification-Verweise.
+- `assets/manifest.d/<gruppe>/*.asset.json` sind Job-Ergebnisse; `finalize.py` erzeugt daraus `manifest.json`. Die initiale `assets/manifest.json` indexiert nur die Referenz. Status `implemented` oder `runtime_verified` wird nicht allein durch Export, Build oder Preview vergeben.
+- Budgets kommen aus `validation.budget` des jeweiligen Jobs. Für die Referenz bleiben die design.md-Arbeitshypothesen Standard 8.000–20.000 und Waffen 300–2.000 LOD0-Dreiecke erhalten. Graybox-Abweichungen werden als Warnungen im Validator und Ergebnisbericht sichtbar ausgewiesen.
+
+Der Validator prüft GLB-Struktur/Accessors/Indizes, endliche Daten und Bounds, Normalen und Degeneraten, angewandte Mesh-Transformationen sowie die job-deklarierten IDs, Rollen, Provenienz und Hierarchien aller fünf Frame-Familien. Simulations-Hardpoints werden gegen das im Job benannte Rust-Symbol geprüft, Concept-Hardpoints gegen ihre explizite Job-Definition. Hinzu kommen job-eigene Baugruppen/Sockets, Kollisionshüllen und -bounds, LOD-Zahlen, Budgets als Warnungen, Dateitypen, PNGs, Quellen-Persistenz und alle SHA-256. Er gleicht außerdem die finalen Runtime-/Preview-/Quellen-Hashes mit `visual-review.json` und `reproducibility.json` ab. Geprüft werden auch `git diff --check`, unveränderte Rust-/Simulationsdateien, Binärdateien außerhalb `assets/` und Backups/Caches.
+
+**Reproduzierbarkeitsgrenze:** Der dokumentierte Wiederholtest für `turret_pulse` zeigte bit-identische Runtime-GLBs und normalisierte PNGs; auch die beiden vor der Normalisierung abgefangenen Cycles-Rohbilder hatten identische Pixel, während ihre flüchtigen PNG-Metadaten und Roh-Hashes abwichen. Bei der späteren Schema-Verallgemeinerung wurden keine Assets neu gebaut; alle 28 BLEND-/GLB-/PNG-Hashes blieben nachweislich unverändert, und ein neuer Repeat-Test wird nicht behauptet. Blender-interne IDs/Serialisierungsreihenfolgen können dagegen den `.blend`-Container-Bytestrom verändern; eine bit-identische BLEND-Datei wird nicht versprochen und die Binärdatei wird nicht gepatcht. Maßgeblich sind Textgenerator, persistenter Reopen-Check und der jeweils manifestierte Quellen-Hash. Der Nachweis liegt in `assets/manifest.d/reference/reproducibility.json`.
+
+**Offen bleiben:** Parent-Review, externe Lizenzentscheidung, verbindliche World-Einheiten/Meter-Zuordnung, Bevy-Integration und LOD-Distanzen sowie reale Viewer-/A15-Messungen. Aus Geometrie werden keine Schaden-, Masse-, Energie- oder Kompatibilitätswerte abgeleitet.

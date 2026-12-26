@@ -1,0 +1,40 @@
+{
+  "asset_id": "ship.concept.03.bergungswerft",
+  "branch": "docs/game-asset-design",
+  "device_tested": false,
+  "limits": [
+    "Nur visuelle Selbstprüfung der vier finalen 640×480-Standbilder und temporärer Detailansichten unter /tmp; kein Parent-Design-Review und keine Asset-Freigabe. Der Status bleibt graybox.",
+    "Kein Laufzeittest im Navpoint-Viewer oder in Bevy und kein Geräte-, Touch- oder Performance-Test.",
+    "Die gestreckte Form erzeugt im Side-View eine breite Letterbox. Die paarweise nahen Utility-Bays sind in den festen Ganzschiff-Views klein und teilweise perspektivisch überdeckt; eine dauerhafte Detailkamera für das Parent-Review bleibt ein offener Punkt. Temporäre Seiten-Detailviews unter /tmp wurden zusätzlich mit read_file geprüft und sind keine zusätzlichen Repo-Assets.",
+    "Die Kollisionsview zeigt elf grobe Authoring-AABBs, die Öffnungen überbrücken dürfen; sie ist kein feiner Physik- oder Rendermesh-Nachweis.",
+    "Frühere Geometrie- und Gesamtbuilds liefen erfolgreich über Blender MCP. Beim finalen korrigierten Build und mehreren Wiederholversuchen scheiterte der MCP-Transport; dieser Stand wurde isoliert per CLI erzeugt. Es gab keinen kontrollierten Wiederholbuild dieser finalen Fassung, daher wird keine Reproducibility oder Bitidentität behauptet.",
+    "Aus der Optik werden keine Schaden-, Masse-, Energie-, Kapazitäts-, Ballistik- oder Kompatibilitätswerte abgeleitet."
+  ],
+  "notes": [
+    "three_quarter und side: gestreckter offener Bergungsrahmen statt geschlossener Klotzhülle; erhöhte helle BRIDGE mit Viewport, Sensorik und Zugang, zwei oberhalb der Bays gefaltete Greif-/Sicherungsarme, Laser-/Sammelbug, Materialzuführungen und vier Materialcontainer sind erkennbar. Keine Bohrer, Drill-, Fräs- oder Schneidrad-Geometrie und keine montierten Waffen oder Muzzles.",
+    "Die dorsale Turret-Aufnahme zeigt eine echte Öffnung mit darunterliegendem Slew-Kranz statt einer geschlossenen Platte oder eines aufgeschraubten Außenrings. Temporäre Detailviews bestätigten außerdem zwei vertiefte Utility-Bays pro Seite. Nach dem sichtbaren Befund wurden die obere Schiene auf Y=4.5 angehoben, Quertraversen aus den Bay-Bereichen verlegt, Armgelenke nach oben geführt und die Bay-Innenräume auf 0.80 World-Einheiten vertieft; die Hardpoint-Frames blieben unverändert.",
+    "debug_collision: ausschließlich grobe orange Kollisions-Basiskanten auf ruhigem Hintergrund; sichtbare Hull und Hull-Triangulation sind ausgeblendet. Überlappende innere Boxkanten sind bei dieser Authoring-Kollision absichtlich sichtbar.",
+    "debug_hardpoints: einfarbiger Ghost-Hull, getrennte Debug-Collection und job-deklarierte −Z-Pfeile. Die Labels T0/U0/U1/U2/U3 wurden nach projizierter Positionsmessung verkleinert und getrennt positioniert; gestaffelte Pfeillängen reduzieren Überdeckungen. Ursprünge, Richtungen und Hardpoint-Transforms wurden nicht optisch verschoben. Keine Label- oder Pfeilgeometrie wurde als PREVIEW-Objekt in der editierbaren Quelle gespeichert.",
+    "Alle vier finalen PNGs wurden nach dem letzten Build direkt mit read_file gesichtet. Zuvor wurden abgeschnittene beziehungsweise überlappende Labels und eine die Bay-Öffnung kreuzende Schiene korrigiert und erneut gerendert. In den finalen Views wurden keine leeren Bilder, offensichtlichen Normalfehler oder störenden Z-Fighting-Artefakte festgestellt; die oben genannten perspektivischen Einschränkungen bleiben reviewbedürftig.",
+    "Nur Stil-/Technikreferenz: Space Adventure foreman.png, excavator.png und shipyard.png sowie die dokumentierten Builderfunktionen, Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b. Keine fremden GLB-/BLEND-Binärdateien importiert und keine Spielwerte oder fremden Maßstäbe übernommen; die Excavator-Schneidradgeometrie wurde ausdrücklich nicht übernommen."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_collision.png": "5816fb80522104b6355f516fad4a9c68c6687e0d9e8ecd91c1a82614bc0bcb87",
+    "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_hardpoints.png": "a68c6f771dc53c3e4e395fe96f733abe4f20fa294161b42046dc179e165d232b",
+    "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.side.png": "b27713a7c505b3ffeef800c203d588618e7b0fff83b7dd8b43d54d1d7ba6d68b",
+    "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.three_quarter.png": "59e79a450b681064d06e09fe76b41fe1203ec85c5cb73aba0beb4488845bdfd6"
+  },
+  "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+  "review_scope": "visual_self_review_only_parent_review_pending",
+  "reviewed_at_utc": "2026-12-26T13:54:51.634Z",
+  "reviewed_previews": [
+    "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_collision.png",
+    "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_hardpoints.png",
+    "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.side.png",
+    "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.three_quarter.png"
+  ],
+  "reviewer": "Navpoint Blender-Design-Subagent; direkte read_file-Bildsichtung aller vier finalen PNGs sowie temporärer Slew-, Laser- und beidseitiger Utility-Detailviews",
+  "runtime_verified": false,
+  "stand_note": "Uncommitted working tree; HEAD identifies the base and the preview SHA-256 values identify the reviewed binary content.",
+  "status": "passed"
+}

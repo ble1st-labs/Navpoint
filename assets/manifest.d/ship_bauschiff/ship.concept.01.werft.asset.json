@@ -1,0 +1,678 @@
+{
+  "aliases": [],
+  "anchors": [],
+  "asset_id": "ship.concept.01.werft",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        18.39499855041504,
+        12.215080261230469,
+        43.269004821777344
+      ],
+      "min": [
+        -18.39499855041504,
+        -3.1800003051757812,
+        -39.119998931884766
+      ]
+    },
+    "LOD0": {
+      "max": [
+        18.274999618530273,
+        12.095081329345703,
+        43.14900207519531
+      ],
+      "min": [
+        -18.274999618530273,
+        -3.06000018119812,
+        -39.0
+      ]
+    },
+    "LOD1": {
+      "max": [
+        18.274999618530273,
+        12.095081329345703,
+        43.14900207519531
+      ],
+      "min": [
+        -18.274999618530273,
+        -3.06000018119812,
+        -39.0
+      ]
+    },
+    "LOD2": {
+      "max": [
+        18.219999313354492,
+        12.095081329345703,
+        43.14900207519531
+      ],
+      "min": [
+        -18.219999313354492,
+        -3.06000018119812,
+        -39.0
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__BridgeSensor",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__CenterFrame",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__EngineL",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__EngineR",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__ForwardCradle",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__InternalModulesAndSpares",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__RoleEquipment",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__Tail",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__TurretBay",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__UtilityBays",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__WingL",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__WingR",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.01.werft__Workarms",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/ship_bauschiff/ship.concept.01.werft_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "8a895bf34978a4dd85d1c1d0a23e914a26ab35123d9fb31e57fcf197fb60ab06",
+    "triangles": 156
+  },
+  "content_hash": "e91190d64680c5cf3eb41ac2e6c06889cde55eda74c91751f07c83f8b79822de",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Stretched open industrial frame: 78 instead of baseline 56 world units (39.285714 %); dependent values re-derived as catalog_proposal.",
+      "Editable annular dorsal panel with recessed slew races, liner, teeth, bearing cages and internal energy/data connector; no outer ring, support legs, pedestal or mounted weapon.",
+      "Four editable recessed rectangular utility bays with inner clamps, guide rails, quick-connects, role interfaces and energy/data contacts; segmented local fairings surround the exact frames.",
+      "Long tapered open nose, prism longerons, open outriggers, raised warm-grey BRIDGE with viewport/access/sensors, open tail truss and two exact-position engine assemblies.",
+      "Two portal cranes, four separately folded dorsal workarms, segmented material feeds and editable spare-module racks; no drills, cutting wheels, muzzles or mounted weapons.",
+      "Style/technique reference only: Space Adventure commit 18c7e717c8bccf218556fd0eb0454be7ee34676b; no binary imports or gameplay values.",
+      "Coarse collision uses padded assembly AABBs derived from every visible LOD0 part and may bridge openings; debug geometry remains separate and excluded from runtime."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Gestreckter offener Werftrahmen: Graybox-Länge 78 statt data.rs-Baseline 56 World-Einheiten (+22, 39.285714 %). nose_length/wing_chord/engine_length und längenabhängige Hardpoint-Positionen werden mit denselben f32-Formeln neu abgeleitet; übrige Geometrie-, ID-, Anzahl- und Loadout-Werte bleiben unverändert.",
+      "Vertiefte Hardpoint-Integration: editierbare Ringpaneele mit Außen-/Innenloops um die unveränderten Frames; dorsal eingelassener Slew-Kranz und vier rechteckige Utility-Bays mit Innenklemmen, Führungsschienen sowie Energie-/Data-Anschlüssen. Keine Außenringe, SupportLegs, Booleans, destruktiven Joins oder Modifier-Applies.",
+      "Erhöhte helle BRIDGE mit Viewport, Sensorik und Zugang; gestreckte offene Fachwerk-/Prismenstruktur, zwei Portalkräne, vier separat gefaltete Arbeitsarme und Ersatzteilmodule. Keine geschlossene Klotzhülle und keine Bohrer-/Drill-/Schneidrad-Geometrie.",
+      "Turret und Utilities bleiben leere physische Aufnahmen: keine montierten Waffen, Weapon-Mounts, Pivots, Muzzles oder Projektile. Debug-Marker und -Z-Pfeile bleiben ausschließlich in DEBUG; kurze eindeutige Preview-Kürzel T0/S/L/0/1 vermeiden Überlappungen, die vollen Hardpoint-IDs im Job/Manifest bleiben maßgeblich.",
+      "Interne Modul- und Utility-Zuordnungen stammen aus docs/universal-loadouts.md §6.1; sichtbare Kassetten sind Graybox-Stauraum und beweisen keine Kapazität oder Kompatibilität. Alle Transforms sind catalog_proposal, keine Simulationsdefinition und keine aus Optik abgeleiteten Spielwerte.",
+      "Nur Form-/Technikideen, keine Binärimporte und keine Spielwerte: /home/gerd/space-adventure/docs/stations/shipyard.png; /home/gerd/space-adventure/docs/stations/systems_works.png; /home/gerd/space-adventure/docs/ships/foreman.png; /home/gerd/space-adventure/docs/ships/excavator.png; /home/gerd/space-adventure/tools/blender/ship_models.py: foreman, excavator, arm, jaw, cargo_bay, plate, visor, stripe, hp_turret, hp_shafts; /home/gerd/space-adventure/tools/blender/station_models.py: shipyard, systems_works; /home/gerd/space-adventure/tools/blender/README.md; Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b. foreman/systems_works liefern helle Panelsegmente, orange Funktionskanten, gefaltete Arme und Portale; excavator liefert keine Schneidrad-/Drill-Geometrie."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/ship_bauschiff/ship_concept_01_werft.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "ship.concept.01.werft.T.0@concept_hardpoint_position+stretched_graybox_v1",
+      "debug_label": "T0",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.01.werft.T.0",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.01.werft.T.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        9.960000038146973,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.01.werft.U.0@concept_hardpoint_position+stretched_graybox_v1",
+      "debug_label": "S",
+      "debug_material": "debug_utility",
+      "frame": "ship.concept.01.werft.U.0",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.01.werft.U.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -11.800000190734863,
+        1.4399999380111694,
+        23.400001525878906
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.01.werft.U.1@concept_hardpoint_position+stretched_graybox_v1",
+      "debug_label": "L",
+      "debug_material": "debug_utility",
+      "frame": "ship.concept.01.werft.U.1",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.01.werft.U.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        11.800000190734863,
+        1.4399999380111694,
+        23.400001525878906
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.01.werft.U.2@concept_hardpoint_position+stretched_graybox_v1",
+      "debug_label": "0",
+      "debug_material": "debug_utility",
+      "frame": "ship.concept.01.werft.U.2",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.01.werft.U.2",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -12.15000057220459,
+        2.3399999141693115,
+        21.700000762939453
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.01.werft.U.3@concept_hardpoint_position+stretched_graybox_v1",
+      "debug_label": "1",
+      "debug_material": "debug_utility",
+      "frame": "ship.concept.01.werft.U.3",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.01.werft.U.3",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        12.15000057220459,
+        2.3399999141693115,
+        21.700000762939453
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach den zitierten Projektdokumenten und ausdrücklicher Stilreferenz; keine importierten Meshes, Texturen, Schriften oder Spielwerte und keine externe Nutzungslizenz behauptet.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_bauschiff/ship.concept.01.werft.lod0.glb",
+      "sha256": "e91190d64680c5cf3eb41ac2e6c06889cde55eda74c91751f07c83f8b79822de",
+      "triangles": 10356,
+      "vertices": 5930
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_bauschiff/ship.concept.01.werft.lod1.glb",
+      "sha256": "45bab795d7e57084fcfb0505bf150fde656dcbc144a23cec0de6472547481a3e",
+      "triangles": 6024,
+      "vertices": 3522
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_bauschiff/ship.concept.01.werft.lod2.glb",
+      "sha256": "77046fd70e1697b472e661547b4d721d0b57d649e7af456f6c9300d3b27cc6e5",
+      "triangles": 2516,
+      "vertices": 1526
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#20262B",
+        "emission_strength": 0.0,
+        "metallic": 0.52,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.5
+      },
+      {
+        "base_color_hex": "#55C9E8",
+        "emission_strength": 2.2,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#3A4148",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.64
+      },
+      {
+        "base_color_hex": "#D87922",
+        "emission_strength": 0.0,
+        "metallic": 0.1,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.58
+      },
+      {
+        "base_color_hex": "#173B4D",
+        "emission_strength": 0.35,
+        "metallic": 0.38,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.22
+      },
+      {
+        "base_color_hex": "#4C78A8",
+        "emission_strength": 0.0,
+        "metallic": 0.2,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.55
+      },
+      {
+        "base_color_hex": "#B8B9B2",
+        "emission_strength": 0.0,
+        "metallic": 0.16,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.6
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/ship_bauschiff/ship.concept.01.werft.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 610780,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/ship_bauschiff/ship.concept.01.werft.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 86,
+      "sha256": "e91190d64680c5cf3eb41ac2e6c06889cde55eda74c91751f07c83f8b79822de",
+      "source": "assets/blender/ship_bauschiff/ship.concept.01.werft.blend",
+      "source_part_count": 407
+    },
+    {
+      "bytes": 386488,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/ship_bauschiff/ship.concept.01.werft.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 75,
+      "sha256": "45bab795d7e57084fcfb0505bf150fde656dcbc144a23cec0de6472547481a3e",
+      "source": "assets/blender/ship_bauschiff/ship.concept.01.werft.blend",
+      "source_part_count": 285
+    },
+    {
+      "bytes": 197644,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/ship_bauschiff/ship.concept.01.werft.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 67,
+      "sha256": "77046fd70e1697b472e661547b4d721d0b57d649e7af456f6c9300d3b27cc6e5",
+      "source": "assets/blender/ship_bauschiff/ship.concept.01.werft.blend",
+      "source_part_count": 156
+    },
+    {
+      "bytes": 19764,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/ship_bauschiff/ship.concept.01.werft_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 13,
+      "sha256": "8a895bf34978a4dd85d1c1d0a23e914a26ab35123d9fb31e57fcf197fb60ab06",
+      "source": "assets/blender/ship_bauschiff/ship.concept.01.werft.blend",
+      "source_part_count": 13
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 249438,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_bauschiff/ship.concept.01.werft.three_quarter.png",
+      "sha256": "fc860b2ddf480c0077ae36076c30c44f6c21f0a4197f4b48b55a0a7f2bde1762",
+      "source": [
+        "assets/blender/ship_bauschiff/ship.concept.01.werft.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 204090,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_bauschiff/ship.concept.01.werft.side.png",
+      "sha256": "b43ed3d2aa7d24b90f62cec666bf21c071251d75eafa8468284026efe22fae7c",
+      "source": [
+        "assets/blender/ship_bauschiff/ship.concept.01.werft.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 271544,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/ship_bauschiff/ship.concept.01.werft.debug_collision.png",
+      "sha256": "1cb0dd14cb0c168b1c7865df21fb6038467001df684d6942bb9f8d2ee214d12b",
+      "source": [
+        "assets/blender/ship_bauschiff/ship.concept.01.werft.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 238332,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "T0",
+        "S",
+        "L",
+        "0",
+        "1"
+      ],
+      "height": 480,
+      "path": "assets/previews/ship_bauschiff/ship.concept.01.werft.debug_hardpoints.png",
+      "sha256": "7763ac5cdd04916010424efd6b5f295eaea2ffd37502d3286f08c0e34ecb2d89",
+      "source": [
+        "assets/blender/ship_bauschiff/ship.concept.01.werft.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Nur Einzelasset-Graybox. Länge 78 statt Baseline 56 und alle abhängigen Transforms sind dokumentiertes catalog_proposal (stretched_graybox_v1), keine Simulationsdefinition, Modulfreigabe oder Laufzeitintegration.",
+  "simulation_refs": [
+    "ship.concept.01.werft",
+    "bauschiff",
+    "docs/ship-concepts.md §1",
+    "docs/universal-loadouts.md §6.1",
+    "crates/game/src/model_catalog/data.rs:concept_hardpoint_position"
+  ],
+  "source": "assets/blender/ship_bauschiff/ship.concept.01.werft.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.01.werft__BridgeSensor",
+      "COL__ship.concept.01.werft__CenterFrame",
+      "COL__ship.concept.01.werft__EngineL",
+      "COL__ship.concept.01.werft__EngineR",
+      "COL__ship.concept.01.werft__ForwardCradle",
+      "COL__ship.concept.01.werft__InternalModulesAndSpares",
+      "COL__ship.concept.01.werft__RoleEquipment",
+      "COL__ship.concept.01.werft__Tail",
+      "COL__ship.concept.01.werft__TurretBay",
+      "COL__ship.concept.01.werft__UtilityBays",
+      "COL__ship.concept.01.werft__WingL",
+      "COL__ship.concept.01.werft__WingR",
+      "COL__ship.concept.01.werft__Workarms"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.01.werft",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__ship.concept.01.werft",
+        "role": "asset_root"
+      },
+      {
+        "name": "FRAME",
+        "role": "assembly"
+      },
+      {
+        "name": "BRIDGE",
+        "role": "assembly"
+      },
+      {
+        "name": "SENSOR_MAST",
+        "role": "assembly"
+      },
+      {
+        "name": "TAIL",
+        "role": "assembly"
+      },
+      {
+        "name": "INTERNAL_MODULES",
+        "role": "assembly"
+      },
+      {
+        "name": "SPARES",
+        "role": "assembly"
+      },
+      {
+        "name": "ROLE_EQUIPMENT",
+        "role": "assembly"
+      },
+      {
+        "name": "WORKARMS",
+        "role": "assembly"
+      },
+      {
+        "name": "DORSAL_HULL_L",
+        "role": "assembly"
+      },
+      {
+        "name": "DORSAL_HULL_R",
+        "role": "assembly"
+      },
+      {
+        "name": "HULL_UTILITY_L",
+        "role": "assembly"
+      },
+      {
+        "name": "HULL_UTILITY_R",
+        "role": "assembly"
+      },
+      {
+        "name": "ENGINE_L",
+        "role": "assembly"
+      },
+      {
+        "name": "ENGINE_R",
+        "role": "assembly"
+      },
+      {
+        "name": "ship.concept.01.werft.T.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.01.werft.U.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.01.werft.U.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.01.werft.U.2",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.01.werft.U.3",
+        "role": "hardpoint"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 876,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 47,
+    "unapplied_triangulate_modifiers": 876
+  },
+  "source_sha256": "7a7eb826a584dba32295d81d35c494adddf074cd9b28a56f3e24ce8f9f71f4cf",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

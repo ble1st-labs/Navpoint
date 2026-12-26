@@ -1,0 +1,37 @@
+{
+  "branch": "docs/game-asset-design",
+  "device_tested": false,
+  "limits": [
+    "Nur visuelle Selbstprüfung der final gerenderten Standbilder und Detail-Crops; kein Parent-Design-Review und keine Asset-Freigabe. Status bleibt graybox.",
+    "Kein Laufzeittest im Navpoint-Viewer oder in Bevy und kein Galaxy-A15-/Touch-/Performance-Test.",
+    "Die Kollisionsview zeigt grobe Authoring-Hüllen, die Bay-Öffnungen überbrücken dürfen; überlappende innere Kanten sind absichtlich nicht versteckt.",
+    "Die dokumentierte Länge von 40 statt 28 World-Units ist ausschließlich eine Graybox-Designabweichung; aus der Optik werden keine Spielwerte abgeleitet."
+  ],
+  "notes": [
+    "Finale three_quarter und side: lange eigenständige 40-Unit-Pfeilform mit zulaufender Nase, ausgezogenen Trag-/Rumpflinien, großem Heckcluster, großen Sensoren, minimaler Panzerung und kleinen Radiatoren; keine Standard-Kopie und kein Klotz.",
+    "FixedForward ist als nach vorn öffnende Bug-Bay mit Hüllenpaneelen, eingelassenem Rahmen und Innengeometrie sichtbar. Der rotierende External-Platz ist eine bündige Slew-Öffnung in einem lang ausgezogenen Dorsalfairing; nach der Bildkritik wurde ein anfänglich sockelartig wirkender heller Ring durch die finale flach integrierte Form ersetzt.",
+    "BRIDGE ist erhöht und besitzt einen sichtbaren cyan Viewport, Dachsensorik und eine auf beiden Normalviews erkennbare Steuerbord-Leiter. Vergrößerte Crops von Brücke, Bug-Bay und Slew-Bay wurden ebenfalls mit read_file gesichtet; keine offensichtlichen Z-Fighting- oder Normalfehler.",
+    "debug_collision: ausschließlich grobe orange Kollisions-Basiskanten auf ruhigem Hintergrund; sichtbare Hull und deren Triangulation sind vollständig ausgeblendet. Die 15 groben Hüllen überbrücken die Öffnungen nur im Kollisionsproxy.",
+    "debug_hardpoints: separate Ansicht mit einfarbigem Ghost-Hull, lesbaren job-abgeleiteten Labels F0/T0 und gerichteten −Z-Pfeilen; keine Kollisionskanten in diesem Bild und keine montierten Waffen oder Muzzles.",
+    "Alle vier finalen PNGs wurden nach dem letzten Build tatsächlich einzeln mit read_file gesichtet. Es wurden keine leeren Views, offensichtlichen Normalfehler oder störenden Z-Fighting-Artefakte festgestellt. Dunkle Graybox-Materialien bleiben bewusst reviewbedürftig."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_scout/ship.m2.scout.debug_collision.png": "33b6ce98911fa20574d54c5f2e583b26a381df78196680040d7a16eb350fd6d5",
+    "assets/previews/ship_scout/ship.m2.scout.debug_hardpoints.png": "7a57e2a7174ed70d4626c8a32453b3335790001623aaaca34b34910cc4a76145",
+    "assets/previews/ship_scout/ship.m2.scout.side.png": "89ff1412bb8705285442c7ea4be8282485b6e8a0c3a5fbc459b4f98f611b27d5",
+    "assets/previews/ship_scout/ship.m2.scout.three_quarter.png": "de3d5079339ead99326cc685e41bf12b2af0f47e85974a861f913f842b04504b"
+  },
+  "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+  "review_scope": "visual_self_review_only_parent_review_pending",
+  "reviewed_at_utc": "2026-12-26T13:00:46.726Z",
+  "reviewed_previews": [
+    "assets/previews/ship_scout/ship.m2.scout.three_quarter.png",
+    "assets/previews/ship_scout/ship.m2.scout.side.png",
+    "assets/previews/ship_scout/ship.m2.scout.debug_collision.png",
+    "assets/previews/ship_scout/ship.m2.scout.debug_hardpoints.png"
+  ],
+  "reviewer": "Navpoint Blender-Design-Subagent; direkte read_file-Sichtung aller vier finalen PNGs sowie vergrößerter Detail-Crops",
+  "runtime_verified": false,
+  "stand_note": "Uncommitted working tree; HEAD identifiziert die Basis, die Preview-SHA-256-Werte den final gesichteten Binärinhalt. Quell-SHA-256: 053edce66f0394627da7dd42a75e968e4d5915abb285efb18c2d9b9ea0ec027a",
+  "status": "passed"
+}

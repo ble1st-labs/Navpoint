@@ -1,0 +1,99 @@
+{
+  "branch": "docs/game-asset-design",
+  "build_command": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/reference/turret_pulse_s.json",
+  "conclusion": "Runtime-GLBs und normalisierte Preview-PNGs waren im wiederholten S-Test bit-identisch; auch die erfassten Roh-Renderings waren pixelgleich. Editierbare Quellen sind textreproduzierbar und wurden persistent geöffnet/geprüft, aber BLEND-Container-Byteidentität wird ausdrücklich nicht behauptet.",
+  "device_tested": false,
+  "editable_blend_container": {
+    "bit_identical_across_independent_generator_processes": false,
+    "note": "Blender-interne IDs/Serialisierung verändern den Container-Bytestrom. Es wird nicht binär gepatcht. Textgenerator, persistenter Reopen-Check und der aktuelle Manifest-Hash sind maßgeblich; bit-identische BLEND-Container werden nicht versprochen.",
+    "source_sha256_after_repeat": "0dea25e7bb2a67883032eb87767e7005fe2bd4631b462e1315937f5c562b2752",
+    "source_sha256_before_repeat": "66844909046ad87f964a9450569d30231fa3c428ddf14b5e487ea02e2d091c39"
+  },
+  "method": "Two independent isolated Blender MCP background builds from /tmp/navpoint-satellite-before-design.blend. A temporary wrapper copied each raw S preview to /tmp/navpoint-reference-review-repro before the unmodified normalizer ran. Hashes and decoded-pixel comparisons were recorded outside the repository; the regular documented build command and generator were not changed.",
+  "preview_test": {
+    "idat_and_pixels_modified_by_normalization": false,
+    "idat_preserved_by_normalization": {
+      "a": true,
+      "b": true
+    },
+    "normalization_pixel_comparison_before_after": [
+      {
+        "different_pixels": 0,
+        "mean_absolute_channel_difference": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          640,
+          480
+        ]
+      },
+      {
+        "different_pixels": 0,
+        "mean_absolute_channel_difference": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          640,
+          480
+        ]
+      }
+    ],
+    "normalized_bytes": 220431,
+    "normalized_render_pixel_comparison": {
+      "different_pixels": 0,
+      "mean_absolute_channel_difference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        640,
+        480
+      ]
+    },
+    "normalized_render_repeat_bit_identical": true,
+    "normalized_sha256_before_and_after": "bc12844d68d08eee20ec62978451e5c854a8f17446aaad69dc59480f2301c0d4",
+    "note": "Die beiden rohen Cycles-Renderings haben identische Pixel; nur Date/RenderTime und verwandte flüchtige Metadaten verändern die rohen PNG-Hashes.",
+    "path": "assets/previews/reference/turret_pulse.three_quarter.png",
+    "raw_png_sha256_before_and_after": [
+      "1f4be07fb95a2d137e21591ef09d66919b43c7546e341d9217bba4882be09f9e",
+      "f9e8af676b5d20d8a4572dc6c3fcf8cccd73fb4a6f108138d19db67f1db82aa4"
+    ],
+    "raw_render_pixel_comparison": {
+      "different_pixels": 0,
+      "mean_absolute_channel_difference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        640,
+        480
+      ]
+    },
+    "volatile_metadata_removed": [
+      "File",
+      "Date",
+      "Time",
+      "RenderTime",
+      "cycles timing text",
+      "EXIF"
+    ]
+  },
+  "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+  "runtime_glb_sha256_before_and_after": {
+    "assets/runtime/reference/turret_pulse.lod0.glb": "0d3b8fa94278ed80878e4d60087fda6f6c7b0824be29c0e5cc5ac12086e7d49b",
+    "assets/runtime/reference/turret_pulse.lod1.glb": "742d350349f943ff6c7b235627f8790ac995c310138612155a16d5b7b794b913",
+    "assets/runtime/reference/turret_pulse.lod2.glb": "552358784e625c6529ac3928f67475f590843f177914b606b1544c5f8f400bc6",
+    "assets/runtime/reference/turret_pulse_collision.glb": "409a5afb973644391d6ac47849e296794a2430772e08e077677d2b038087f193"
+  },
+  "runtime_glbs_bit_identical_on_repeated_build": true,
+  "runtime_verified": false,
+  "status": "passed",
+  "test_asset": "turret_pulse",
+  "tested_at_utc": "2026-12-26T12:10:38.090Z"
+}

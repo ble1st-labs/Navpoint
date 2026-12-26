@@ -1,0 +1,39 @@
+{
+  "asset_id": "ship.concept.04.sturmpfeil",
+  "branch": "docs/game-asset-design",
+  "device_tested": false,
+  "limits": [
+    "Nur visuelle Selbstprüfung der gerenderten Standbilder; kein Parent-Design-Review und keine Asset-Freigabe. Status bleibt graybox.",
+    "Kein Laufzeittest im Navpoint-Viewer oder in Bevy und kein Galaxy-A15-/Touch-/Performance-Test.",
+    "Die Kollisionsview zeigt grobe orange Authoring-Boxkanten einschließlich bewusster innerer Überlappungen, keine sichtbare Hull oder Hull-Triangulation.",
+    "Aus der Optik werden keine Schaden-, Masse-, Energie-, Ballistik-, Munitions- oder Kompatibilitätswerte abgeleitet."
+  ],
+  "notes": [
+    "three_quarter und side: ausgeprägter 36-Unit-Facettenpfeil mit zulaufender Nase und nach hinten gezogenen Rumpf-/Traglinien. F0/F1 sind vertiefte rechteckige Fixed-Bays in durchgehenden Nasenpaneelen mit eingelassenem Rahmen, Führungsschienen, Energieanschluss und -Z-Indexmarke; keine montierten Waffen, Mounts oder Muzzles.",
+    "M0/M1 sind bündige Missile-Schachtfelder in konkaven Flügelnischen mit sichtbarer 2×2-Interface-Gliederung, Innenschienen und innenliegendem Quick-Connect. Die Gliederung ist keine Munitionsangabe. BRIDGE mit Viewport, Sensoroptik, Wartungspanel und Zugang bleibt lesbar.",
+    "debug_collision: ausschließlich grobe orange Basiskanten der elf Kollisionsboxen auf ruhigem Hintergrund; sichtbare Hull und deren Triangulation sind vollständig ausgeblendet.",
+    "debug_hardpoints: job-abgeleitete Labels F0/F1/M0/M1 und gerichtete −Z-Pfeile. Die Label-Entzerrung ist ausschließlich temporär für das Preview; alle Frame-Transforms bleiben unverändert. Keine Kollisionskanten in diesem Bild.",
+    "Alle vier finalen PNGs wurden direkt mit read_file gesichtet; Nasen-, Flügel-, Side- und Debug-Ausschnitte wurden zusätzlich vergrößert geprüft. Keine leeren Views, verdeckten Fixed-Öffnungen, offensichtlichen Normalfehler, störenden Z-Fighting-Artefakte oder Labelüberlappungen festgestellt. Der dokumentierte temporäre Side-Fill dient nur der Silhouettenprüfung.",
+    "Längenabweichung 36 statt 24 World Units und alle Frame-Transforms bleiben ausschließlich als catalog_proposal aus data.rs dokumentiert; keine simulation_definition und keine Rust-/Simulationsänderung."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_collision.png": "07aefe33152e021020a501c6dc73795142fd5c9892ad74ad333224ec7348cc44",
+    "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_hardpoints.png": "8b4d9bf437184f6f09d3a126e18217c2540c35d8ab18d0647e25213a383a794f",
+    "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.side.png": "88095c8f49c5b72e4ab18f264b187fbd3cf80eb3f475a75da7a132ce775f11e2",
+    "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.three_quarter.png": "c9ce8c3eb449667ba17f38bb52e82f38691c8301dcc9b9ba3cc1354227a1d5ee"
+  },
+  "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+  "review_scope": "visual_self_review_only_parent_review_pending",
+  "reviewed_at_utc": "2026-12-26T13:20:30.582Z",
+  "reviewed_previews": [
+    "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_collision.png",
+    "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_hardpoints.png",
+    "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.side.png",
+    "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.three_quarter.png"
+  ],
+  "reviewer": "Navpoint Blender-Design-Subagent; direkte read_file-Sichtung aller vier finalen PNGs und vergrößerter Ausschnitte",
+  "runtime_verified": false,
+  "source_sha256": "8fe13b3a29d550431427132b57f4c1f86fea64a810f559b74dee0a9c527a2e41",
+  "stand_note": "Uncommitted working tree; HEAD identifies the base and preview SHA-256 values identify the reviewed normalized binary content. No reproducibility claim.",
+  "status": "passed"
+}

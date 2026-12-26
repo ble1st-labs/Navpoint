@@ -1,0 +1,45 @@
+{
+  "branch": "docs/game-asset-design",
+  "device_tested": false,
+  "limits": [
+    "Nur visuelle Selbstprüfung der gerenderten Standbilder; kein Parent-Design-Review und keine Asset-Freigabe. Status bleibt graybox.",
+    "Kein Laufzeittest im Navpoint-Viewer oder in Bevy und kein Galaxy-A15-/Touch-/Performance-Test.",
+    "Die Kollisionsview zeigt die grobe Authoring-Hülle, nicht eine fein triangulierte Renderkopie; überlappende innere Kanten sind absichtlich nicht versteckt.",
+    "Aus der Optik werden keine Schaden-, Masse-, Energie-, Ballistik- oder Kompatibilitätswerte abgeleitet."
+  ],
+  "notes": [
+    "Standard normal 3/4 und Seite: F0/F1 sind offene rechteckige Waffen-Cradles mit Längs-/Führungsschienen, Hinterrahmen, Energieanschluss und Ausrichtungsstift/-markierung; sie sind ohne Debugfarben von Triebwerksdüsen unterscheidbar. T0 ist ein offener verzahnter Slew-Drehkranz. BRIDGE, schmaler Viewport-Slit und Zugangsdetails bleiben lesbar; keine montierte Waffe und kein Schiffs-Muzzle.",
+    "debug_collision: ausschließlich grobe orange Kollisions-Basiskanten auf ruhigem Hintergrund; sichtbare Hull und deren Triangulation sind vollständig ausgeblendet. Die bewusst überlappenden groben Hüllen bleiben als Drahtkanten erkennbar.",
+    "debug_hardpoints: separate Ansicht mit einfarbigem Ghost-Hull, deutlich lesbaren Labels F0/F1/T0 und gerichteten −Z-Pfeilen; keine Kollisionskanten in diesem Bild.",
+    "S/M/L: S bleibt kompakter Einzel-Emitter, M besitzt zwei runde Emitter mit Mantlet/Recoil. L ist eine eigenständige schwere rechteckige 2×2-Multi-Core-Baugruppe mit vier Kassetten/Muzzles, verstärkter Mantlet sowie getrennten Recoil-Schienen und Energiezuführungen, nicht eine uniforme Skalierung.",
+    "Größenvergleich: S/M/L von links nach rechts in gemeinsamer orthographischer Skala, Beschriftung lesbar und keine sichtbare Überlappung der Baugruppen.",
+    "In allen acht finalen Standbildern wurden keine leeren Views, offensichtlichen Normalfehler oder störenden Z-Fighting-Artefakte festgestellt. Dunkle Graybox-Materialien bleiben bewusst reviewbedürftig."
+  ],
+  "preview_sha256": {
+    "assets/previews/reference/ship.m2.standard.debug_collision.png": "f25d43869c51b97e59ba759071a97549f62aacb40377254e8ff0abb46c01e349",
+    "assets/previews/reference/ship.m2.standard.debug_hardpoints.png": "ba531e330d58281e5c3d4410b541b154a0fa54613bfccad006260ad01044abdb",
+    "assets/previews/reference/ship.m2.standard.side.png": "0870d14e7879b8a2e99d3f4be3e579fe4a8ebd5cc4651f0b57e6425cbd92c06c",
+    "assets/previews/reference/ship.m2.standard.three_quarter.png": "959d4a9c429d953b6081b92bcdbd90fed37e0acda7e8086b0c1ec749af8f7bad",
+    "assets/previews/reference/turret_pulse.size_comparison.png": "cbbf0c334135979fea96bfafe4a52c48e84537fe439c945dde048024c6a36554",
+    "assets/previews/reference/turret_pulse.three_quarter.png": "bc12844d68d08eee20ec62978451e5c854a8f17446aaad69dc59480f2301c0d4",
+    "assets/previews/reference/weapon.turret_pulse_1.l.three_quarter.png": "17d70604bbbcfaa139a000211dd18a93b0574f39fe115ddf0e6a1eb118c9b2e9",
+    "assets/previews/reference/weapon.turret_pulse_1.m.three_quarter.png": "ca00030d79dca65fd138d02458a752b6e54c60455ed52ea30fa70bebb16ff017"
+  },
+  "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+  "review_scope": "visual_self_review_only_parent_review_pending",
+  "reviewed_at_utc": "2026-12-26T12:10:38.090Z",
+  "reviewed_previews": [
+    "assets/previews/reference/ship.m2.standard.debug_collision.png",
+    "assets/previews/reference/ship.m2.standard.debug_hardpoints.png",
+    "assets/previews/reference/ship.m2.standard.side.png",
+    "assets/previews/reference/ship.m2.standard.three_quarter.png",
+    "assets/previews/reference/turret_pulse.size_comparison.png",
+    "assets/previews/reference/turret_pulse.three_quarter.png",
+    "assets/previews/reference/weapon.turret_pulse_1.l.three_quarter.png",
+    "assets/previews/reference/weapon.turret_pulse_1.m.three_quarter.png"
+  ],
+  "reviewer": "Navpoint Blender-Design-Subagent; direkte read_file-Bildsichtung aller acht finalen PNGs",
+  "runtime_verified": false,
+  "stand_note": "Uncommitted working tree; HEAD identifies the base and the preview SHA-256 values identify the reviewed binary content.",
+  "status": "passed"
+}

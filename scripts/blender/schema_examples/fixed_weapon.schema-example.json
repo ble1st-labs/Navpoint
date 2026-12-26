@@ -1,0 +1,68 @@
+{
+  "schema_example": true,
+  "do_not_build": true,
+  "example_note": "SCHEMA ONLY: Fixed Weapon mit Mount und zwei Muzzles, ausdrücklich ohne Pivots; kein Asset und nicht baubar.",
+  "asset_id": "weapon.fixed.example",
+  "category": "weapon",
+  "weapon_kind": "fixed",
+  "status": "graybox",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "none",
+    "hardpoint_rules": [],
+    "mounts": [
+      {
+        "id": "Mount",
+        "role": "mount",
+        "parent": null,
+        "local_position": [0.0, 0.0, 0.0],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "properties": {
+          "mount_type": "FixedWeapon",
+          "canonical_forward": "-Z",
+          "transform_source": "asset_graybox_geometry"
+        }
+      }
+    ],
+    "pivots": [],
+    "muzzles": [
+      {
+        "id": "MUZZLE_fixed_0",
+        "parent": "Mount",
+        "local_position": [-0.25, 0.0, -2.0],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "local_direction": [0.0, 0.0, -1.0],
+        "role": "emitter",
+        "transform_source": "asset_graybox_geometry"
+      },
+      {
+        "id": "MUZZLE_fixed_1",
+        "parent": "Mount",
+        "local_position": [0.25, 0.0, -2.0],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "local_direction": [0.0, 0.0, -1.0],
+        "role": "emitter",
+        "transform_source": "asset_graybox_geometry"
+      }
+    ],
+    "anchors": [],
+    "forbidden_roles": ["hardpoint", "pivot_*", "debug"],
+    "required_parts": {
+      "LOD0": ["BASE__Mount", "EMITTER_0__Housing", "EMITTER_1__Housing"]
+    },
+    "assembly_rules": [
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "EMITTER_",
+        "suffix": "__PulseCore",
+        "count": 2
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [300, 2000],
+      "source": "SCHEMA EXAMPLE ONLY - durch Klassenbudget ersetzen"
+    },
+    "required_views": ["three_quarter"]
+  }
+}

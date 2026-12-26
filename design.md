@@ -3,6 +3,8 @@
 - **Dokumentstatus:** Designvorschlag und Arbeitsgrundlage für finale Game-Assets; noch keine Asset-Freigabe.
 - **Umsetzungsstatus:** Die vorhandenen prozeduralen Low-poly-Modelle und der Modellviewer sind implementiert. Die in diesem Dokument beschriebenen finalen PBR-, LOD-, Animations-, VFX- und Audio-Assets sind **nicht** bereits umgesetzt.
 - **Gestaltungsziel:** futuristisch, utilitarian und militaristisch – als industrielle Militärtechnik, nicht als Luxus-, Organic- oder Neon-Sci-Fi.
+- **Verbindliche Formvorgabe:** Schiffe dürfen deutlich länger und gestreckter sein; militärische Schiffe erhalten eine klare Pfeilform. Hauler und Händler werden keine unbearbeiteten Rechteckklötze. Details und Ausnahmen stehen in Abschnitt 3.
+- **Verbindliche Hardpoint-Integration:** Physische Aufnahmen werden vertieft und möglichst bündig in die Hülle eingesetzt, nicht als aufgeschraubte Außenringe oder Klotz-Anbauten ergänzt; Details in Abschnitten 4.2 und 5.1.
 - **Verbindliche Spielentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System; Details in Abschnitt 4.6.
 - **Beweisgrenze:** Dieses Dokument ändert keine Analyseaussagen und verlieht keinem Konzeptmodell den Status `implemented` oder `runtime_verified`.
 
@@ -94,21 +96,21 @@ Die folgenden Regeln geben den Klassen ein gemeinsames visuelles Vokabular, ohne
 
 | Klasse | Hauptsilhouette | Funktionale Details | Hardpoint- und Funktionslesbarkeit |
 |---|---|---|---|
-| **Standard** | Ausgewogener Rumpf mit klarer Nase, tragender Mittelstruktur und sichtbarem Heck | Modulare Panzerpanels, zwei Triebwerksgruppen, wartbare Seitenteile | Feste und drehbare Aufnahmen dürfen sich nicht optisch überdecken |
-| **Scout** | Kleine, lange und leichte Pfeilform mit großem Heckantrieb | Minimale Panzerung, große Sensoren, kleine Radiatoren | Hohe Beschleunigung und geringe Masse sollen sichtbar werden |
-| **Hauler** | Breiter Frachtkörper mit konzentriertem vorderem Arbeitsbereich | Containerracks, Ladeklappen, geschützte Triebwerke | Frachtfunktion dominiert; Verteidigung bleibt sekundär |
-| **Bauschiff** | Offener industrieller Rahmen statt geschlossener Schiffshülle | Kräne, Arbeitsarme, Ersatzteilmodule und Modulanschlüsse | Utility-Hardpoints und Arbeitsbereiche sind deutlich sichtbar |
-| **Jäger** | Kompakter gepanzerter Pfeil mit starkem Heck | Kleine Tragflächen, große Triebwerke, wenige wartbare Panels | Vorderwaffen und Triebwerksachse bilden eine klare Linie |
-| **Händler** | Rechteckiger Transportkörper mit modularen Anordnungen | Container, Ladearme, Navigations- und Kommunikationsantennen | Fracht und Utility haben Vorrang vor Waffenoptik |
-| **Schürfschiff** | Arbeitsbug mit Laser-Emitter, Sammler oder späterem Bohrer und voluminösem Heck | Erzbehälter, Förderwege, Staub- und Strahlenschutz | Mining- und Utility-Aufnahmen sind unmittelbar erkennbar |
-| **Multiklass** | Neutraler Grundrahmen mit standardisierten Wechselsektionen | Sichtbare Wechselverschlüsse und alternative Modulräume | Unterschiedliche Konfigurationen bleiben am selben Grundrumpf erkennbar |
-| **Fregatte** | Langer, geschichteter Rumpf mit Sensor- und Kommandoaufbau | Panzergürtel, Radiatoren, mehrere versorgte Baugruppen | Feste und drehbare Waffen sind entlang des Rumpfs verteilbar |
-| **Korvette** | Kompakter, breiter und wendiger wirkender Eskortenrumpf | Kurze Panzerplatten, wendige Triebwerksanordnung | Point Defense und kurze Reichweiten sind optisch nachvollziehbar |
-| **Kanonenboot** | Verbreiterter Waffenrahmen mit dominanter Hauptwaffe | Rückstoßstrukturen, Missile-Racks und Munitionszuführungen | Glaskannone und Missile-Launcher besitzen unterschiedliche Silhouetten |
-| **Tankschiff** | Zylindrische oder kapselförmige Tanks mit schmalem Kontrollbereich | Tanks, Pumpen, Leitungen und thermische Abgrenzungen | Utility und Fracht dominieren; Panzerung schützt kritische Sektionen |
-| **Träger** | Flache Start- und Landeplattform mit kompaktem Brückenaufbau | Aufzüge, Fangsysteme, Hangaröffnungen und Versorgungsarme | Startbereich bleibt frei von unnötigen Aufbauten |
-| **Zerstörer** | Massiver, nach vorn konzentrierter Kampfrumpf | Schwere Panzerung, große Energieversorgung und schwere Waffenrahmen | Hauptbatterie und Begleitwaffen sind klar getrennt |
-| **Minenabwehr** | Sensor- und Arbeitsplattform mit geschützten Suchsystemen | Minensuchgeräte, Räumsysteme und Utility-Ausleger | Utility- und Defense-Funktionen sind vorrangig sichtbar |
+| **Standard** | Gestreckter Rumpf mit pfeilförmig zulaufender Nase, tragender Mittelstruktur und sichtbarem Heck | Modulare Panzerpanels, zwei Triebwerksgruppen, wartbare Seitenteile | Feste und drehbare Aufnahmen dürfen sich nicht optisch überdecken |
+| **Scout** | Lange, leichte Pfeilform mit großem Heckantrieb | Minimale Panzerung, große Sensoren, kleine Radiatoren | Hohe Beschleunigung und geringe Masse sollen sichtbar werden |
+| **Hauler** | Gestreckter, strömungsgeglätteter Frachtkörper statt Rechteckklotz mit konzentriertem vorderem Arbeitsbereich | Containerracks, Ladeklappen, geschützte Triebwerke | Frachtfunktion dominiert; Verteidigung bleibt sekundär |
+| **Bauschiff** | Gestreckter offener industrieller Rahmen statt geschlossener Schiffshülle | Kräne, Arbeitsarme, Ersatzteilmodule und Modulanschlüsse | Utility-Hardpoints und Arbeitsbereiche sind deutlich sichtbar |
+| **Jäger** | Ausgeprägte gepanzerte Pfeilform mit zulaufender Nase und starkem Heck | Kleine Tragflächen, große Triebwerke, wenige wartbare Panels | Vorderwaffen und Triebwerksachse bilden eine klare Linie |
+| **Händler** | Gestreckter Transportkörper mit modularen Anordnungen statt unbearbeitetem Rechteckklotz | Container, Ladearme, Navigations- und Kommunikationsantennen | Fracht und Utility haben Vorrang vor Waffenoptik |
+| **Schürfschiff** | Gestreckter Arbeitsbug mit Laser-Emitter, Sammler oder späterem Bohrer und voluminösem Heck | Erzbehälter, Förderwege, Staub- und Strahlenschutz | Mining- und Utility-Aufnahmen sind unmittelbar erkennbar |
+| **Multiklass** | Gestreckter neutraler Grundrahmen mit standardisierten Wechselsektionen | Sichtbare Wechselverschlüsse und alternative Modulräume | Unterschiedliche Konfigurationen bleiben am selben Grundrumpf erkennbar |
+| **Fregatte** | Lange Pfeilform mit geschichtetem Rumpf, Sensor- und Kommandoaufbau | Panzergürtel, Radiatoren, mehrere versorgte Baugruppen | Feste und drehbare Waffen sind entlang des Rumpfs verteilbar |
+| **Korvette** | Wendiger Eskortenrumpf in klarer Pfeilform statt breitem Block | Kurze Panzerplatten, wendige Triebwerksanordnung | Point Defense und kurze Reichweiten sind optisch nachvollziehbar |
+| **Kanonenboot** | Pfeilförmig zulaufender, verbreiterter Waffenrahmen mit dominanter Hauptwaffe | Rückstoßstrukturen, Missile-Racks und Munitionszuführungen | Glaskannone und Missile-Launcher besitzen unterschiedliche Silhouetten |
+| **Tankschiff** | Gestreckte zylindrische oder kapselförmige Tanks mit schmalem Kontrollbereich | Tanks, Pumpen, Leitungen und thermische Abgrenzungen | Utility und Fracht dominieren; Panzerung schützt kritische Sektionen |
+| **Träger** | Lange, pfeilförmig zulaufende Start- und Landeplattform mit kompaktem Brückenaufbau | Aufzüge, Fangsysteme, Hangaröffnungen und Versorgungsarme | Startbereich bleibt frei von unnötigen Aufbauten |
+| **Zerstörer** | Massiver, langer Pfeilrumpf mit nach vorn konzentrierter Kampfstruktur | Schwere Panzerung, große Energieversorgung und schwere Waffenrahmen | Hauptbatterie und Begleitwaffen sind klar getrennt |
+| **Minenabwehr** | Gestreckte Sensor- und Arbeitsplattform mit pfeilförmigem Bug und geschützten Suchsystemen | Minensuchgeräte, Räumsysteme und Utility-Ausleger | Utility- und Defense-Funktionen sind vorrangig sichtbar |
 
 ## 4. Modulare Asset-Familien
 
@@ -128,7 +130,7 @@ Neue Schiffe sollen überwiegend aus neuen Anordnungen und wenigen klassenspezif
 
 ### 4.2 Schiffsbasismodelle
 
-- Physische Hardpoint-Aufnahmen dürfen fest Teil der Schiffshülle sein.
+- Physische Hardpoint-Aufnahmen werden vertieft und möglichst bündig in die Schiffshülle eingesetzt. Hüllenpaneele umschließen die Öffnung; eingelassene Rahmen, Führungsschienen oder Klemmbacken, Anschlüsse und Slew-Lagerkränze machen die Funktion ohne Debugfarben erkennbar. Aufgeschraubte Außenringe oder klotzartige Anbauten sind nicht die Zielform.
 - Bunte Debug-Marker bleiben separate Viewer-/Gizmo-Elemente und werden nicht dauerhaft in finale Hull-Meshes eingebacken.
 - Schiffsbasismodelle enthalten **keine montierten Waffen**, Muzzles oder Projektile.
 - Wechselbare Konfigurationen verwenden denselben Grundrahmen und klar dokumentierte Alternativmodule.
@@ -174,7 +176,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 | Koordinatensystem | **+Y oben, −Z vorn, +X rechts** |
 | Skalierung | Eine Generatoreinheit entspricht einer Navpoint-World-Einheit; eine zusätzliche Meterzuordnung ist vor Produktionsstart festzulegen |
 | Modellursprung | Exakt am Referenzpunkt der Simulationsposition, nicht nachträglich neu zentriert |
-| Hardpoints | Lokale Position und Richtung im selben Schiffskoordinatensystem wie die Simulation |
+| Hardpoints | Lokale Position und Richtung bleiben exakt im selben Schiffskoordinatensystem wie die Simulation; physische Aufnahmen werden vertieft und möglichst bündig in die Hülle integriert |
 | Reichweiten | Volle 3D-Prüfung; Assets dürfen nicht auf eine 2D-Draufsicht hin optimiert werden |
 | Muzzles | Kanonische Richtung **−Z**, abweichende Rohrlagen werden über eigene Frames abgebildet |
 | Turrets | Getrennte Yaw-/Pitch-Pivots mit dokumentierten Achsen, Grenzen und Ruhelage |

@@ -1,0 +1,398 @@
+{
+  "aliases": [
+    "scout",
+    "ship.scout",
+    "scout_class"
+  ],
+  "asset_id": "ship.m2.scout",
+  "builder": "scout_ship",
+  "category": "ship",
+  "module_role": "scout",
+  "status": "graybox",
+  "design_notes": [
+    "Verbindliche Längenabweichung zur bisherigen data.rs-Geometrie: Das Graybox-Asset ist 40 statt 28 World-Units lang (+12, ca. 42,857 %). Die Nase liegt bei z=-15 statt -14, das Heck bei z=25 statt 14; die Verlängerung erfolgt überwiegend nach hinten (+Z), mit einem kleinen lokalen Bugfairing um den unveränderten Fixed-Frame.",
+    "Modellursprung und beide M2-Hardpoint-IDs/Transforms bleiben exakt aus SCOUT_HARDPOINTS und simulation_definition. Die neue Hülle wird um diese Frames geformt; es werden keine Frames aus optischen Gründen verschoben und keine Rust-/Simulationswerte geändert oder neu behauptet.",
+    "Eigenständige lange, leichte militärische Pfeilform mit zulaufender Nase, Rauten-Loft, nach hinten ausgezogenen Trag-/Rumpflinien, großem Heckantrieb, großen Sensoren, minimaler Panzerung und kleinen Radiatoren; keine Standard-Kopie und kein Klotz.",
+    "FixedForward ist eine nach vorn öffnende, vertiefte Bug-Bay: separate Hüllenpaneele um die Öffnung, bündiger eingelassener Rahmen, innenliegende Führungsschienen/Klemmbacken, Energie-/Data-Anschluss und eine innenliegende -Z-Markierung. Kein aufgeschraubtes Cradle und kein hervorstehender Ausrichtungsstift.",
+    "Der rotierende External-Platz ist ein in ein stromlinienförmiges Dorsalfairing eingelassener Slew-Lagerkranz bei exakt (8,1.5,6). Fairing-Paneele und Recess-Lip umschließen die Öffnung; Races, Zähne, Käfige, Klemmbacken und Anschlüsse liegen unter der Deckfläche. Kein Außenring, keine SupportLegs und keine Quick-Connect-Außenkassette.",
+    "data.rs deklariert für diesen M2-External-Platz keine alternative_kinds; es wird daher keine Fixed/Turret-Umschaltlogik erfunden. Die vertiefte Aufnahme entspricht nur der definierten rotierenden External-Nutzung.",
+    "Physische Aufnahmen verwenden keine Debugfarben. Marker und -Z-Pfeile bleiben ausschließlich in der separaten DEBUG-Collection; das Schiff trägt keine montierten Waffen, Mounts, Pivots oder Muzzles.",
+    "Stil-/Technikreferenz ausschließlich aus dem eigenen älteren Projekt /home/gerd/space-adventure, Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b: docs/ships/falcon.png, corsair.png, swift.png, destroyer.png sowie falcon(), corsair(), swift(), destroyer() in tools/blender/ship_models.py und tools/blender/README.md wurden gelesen. Übernommen werden schlanke Lofts, ausgezogene Linien und integriert wirkende Öffnungen; kein Ringflügel, keine fremden Maßstäbe, keine Binärimporte und keine Spielwerte.",
+    "LOD1/LOD2 reduzieren Segmente und Kleinteile bei erhaltener Pfeil-, Brücken-, Sensor- und vertiefter Aufnahme-Silhouette; kein uniformes Skalieren und kein destruktiver Boolean/Join/Modifier-Apply."
+  ],
+  "geometry": {
+    "role": "M2Scout",
+    "variant": 0,
+    "length": 28.0,
+    "body_width": 10.0,
+    "body_height": 10.0,
+    "nose_length": 28.0,
+    "wing_span": 26.0,
+    "wing_chord": 9.0,
+    "wing_sweep_radians": 0.0,
+    "tail_height": 8.0,
+    "engine_count": 2,
+    "engine_radius": 1.5,
+    "engine_length": 5.0,
+    "detail_count": 0
+  },
+  "design_geometry": {
+    "length": 40.0,
+    "baseline_length": 28.0,
+    "length_delta": 12.0,
+    "length_delta_percent": 42.8571428571,
+    "nose_z": -15.0,
+    "rear_z": 25.0,
+    "baseline_nose_z": -14.0,
+    "baseline_rear_z": 14.0,
+    "forward_extension": 1.0,
+    "aft_extension": 11.0,
+    "origin": "unchanged_simulation_reference",
+    "body_width": 10.0,
+    "body_height": 10.0,
+    "wing_span": 26.0,
+    "wing_root_front_z": -1.5,
+    "wing_root_rear_z": 25.0,
+    "wing_tip_front_z": 7.0,
+    "wing_tip_rear_z": 18.0,
+    "wing_notch_z": 14.0,
+    "baseline_wing_chord": 9.0,
+    "design_root_wing_chord": 26.5,
+    "tail_height": 8.0,
+    "engine_count": 2,
+    "engine_radius": 1.5,
+    "engine_length": 5.0,
+    "transform_source": "asset_graybox_geometry",
+    "provenance": "documented_design_deviation_not_simulation"
+  },
+  "catalog_transforms": {
+    "wing_center": [0.0, 0.0, 6.0],
+    "tail_center": [0.0, 4.0, 9.0],
+    "engine_centers": [
+      [-4.0, 0.0, 12.0],
+      [4.0, 0.0, 12.0]
+    ],
+    "source_path": "crates/game/src/model_catalog/geometry.rs",
+    "source_symbol": "spawn_m2_ship",
+    "legacy_source_path": "crates/game/src/models.rs",
+    "legacy_source_symbol": "spawn_ship"
+  },
+  "design_transforms": {
+    "engine_centers": [
+      [-4.0, 0.0, 22.0],
+      [4.0, 0.0, 22.0]
+    ],
+    "tail_center": [0.0, 4.0, 19.0],
+    "bridge_center": [0.0, 0.0, -2.0],
+    "sensor_array_center": [0.0, 0.0, 2.8],
+    "transform_source": "asset_graybox_geometry",
+    "provenance": "documented_design_deviation_not_simulation"
+  },
+  "catalog_geometry_source": {
+    "source_path": "crates/game/src/model_catalog/data.rs",
+    "source_symbol": "m2_geometry",
+    "entry_symbol": "M2_SHIPS"
+  },
+  "style_references": {
+    "project_path": "/home/gerd/space-adventure",
+    "revision": "18c7e717c8bccf218556fd0eb0454be7ee34676b",
+    "readme_path": "/home/gerd/space-adventure/tools/blender/README.md",
+    "image_paths": [
+      "/home/gerd/space-adventure/docs/ships/falcon.png",
+      "/home/gerd/space-adventure/docs/ships/corsair.png",
+      "/home/gerd/space-adventure/docs/ships/swift.png",
+      "/home/gerd/space-adventure/docs/ships/destroyer.png"
+    ],
+    "function_source_path": "/home/gerd/space-adventure/tools/blender/ship_models.py",
+    "function_symbols": ["falcon()", "corsair()", "swift()", "destroyer()"],
+    "usage": "Style and technique only; no ring-wing copy, binary import, external scale or gameplay values"
+  },
+  "license": {
+    "external_license": null,
+    "note": "Originalgeometrie für Navpoint prozedural erzeugt. Das eigene ältere Space-Adventure-Projekt diente ausdrücklich nur als Stil-/Technikreferenz; es wurden keine Binärmeshes, Texturen, Schriften, Maßstäbe oder Spielwerte übernommen und keine externe Nutzungslizenz beansprucht.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "previews": [
+    {
+      "path": "assets/previews/ship_scout/ship.m2.scout.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/ship_scout/ship.m2.scout.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/ship_scout/ship.m2.scout.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/ship_scout/ship.m2.scout.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/ship_scout/ship.m2.scout",
+  "simulation": {
+    "hardpoints_symbol": "SCOUT_HARDPOINTS",
+    "path": "crates/simulation/src/definitions.rs"
+  },
+  "simulation_note": "Hardpoint-IDs, Arten und Transforms werden direkt aus SCOUT_HARDPOINTS gelesen. Die dokumentierte Graybox-Längenabweichung 40 statt 28 World-Units ändert weder diese Definitionen noch den Modellursprung und ist keine neue Simulationsangabe. Das neue GLB ist nicht implemented oder runtime_verified.",
+  "simulation_refs": [
+    "ship.m2.scout",
+    "SCOUT_SHIP_CLASS",
+    "SCOUT_HARDPOINTS",
+    "crates/game/src/model_catalog/data.rs#m2_geometry",
+    "crates/game/src/model_catalog/geometry.rs#spawn_m2_ship",
+    "crates/game/src/models.rs#spawn_ship"
+  ],
+  "source_path": "assets/blender/ship_scout/ship.m2.scout.blend",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "simulation",
+    "hardpoint_rules": [
+      {
+        "id": "scout_fixed_forward",
+        "kind": "FixedForward",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "socket": {
+          "required": true,
+          "scope": "BAY__scout_fixed_forward",
+          "source_lod": "LOD0",
+          "runtime_lods": ["LOD0", "LOD1", "LOD2"],
+          "required_parts": [
+            "__FairingPanel",
+            "__RecessFrame",
+            "__GuideRail",
+            "__ClampJaw",
+            "__RearEnergyConnector",
+            "__DataConnector",
+            "__AlignmentForwardTip",
+            "__BayFloor"
+          ],
+          "forbidden_parts": [
+            "__ExternalCradle",
+            "__MountPlate",
+            "__Collar",
+            "__Pedestal",
+            "__Barrel",
+            "__Muzzle",
+            "__PulseCore",
+            "__SupportLeg"
+          ]
+        },
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition"
+        ],
+        "debug": {
+          "label": "F0",
+          "material": "debug_fixed"
+        }
+      },
+      {
+        "id": "scout_external_turret",
+        "kind": "External",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "socket": {
+          "required": true,
+          "scope": "BAY__scout_external_turret",
+          "source_lod": "LOD0",
+          "runtime_lods": ["LOD0", "LOD1", "LOD2"],
+          "required_parts": [
+            "__FairingPanel",
+            "__RecessLip",
+            "__LowerRace",
+            "__UpperRace",
+            "__SlewTooth",
+            "__BearingCage",
+            "__QuickConnectLatch",
+            "__RearEnergyConnector",
+            "__DataConnector",
+            "__BayFloor"
+          ],
+          "forbidden_parts": [
+            "__ExternalRing",
+            "__SupportLeg",
+            "__CassetteRail",
+            "__MountPlate",
+            "__Collar",
+            "__Pedestal",
+            "__Barrel",
+            "__Muzzle",
+            "__PulseCore",
+            "__FrontFrame",
+            "__GuideRail"
+          ]
+        },
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition"
+        ],
+        "debug": {
+          "label": "T0",
+          "material": "debug_turret"
+        }
+      }
+    ],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [],
+    "forbidden_roles": ["mount", "muzzle", "pivot_*", "debug"],
+    "required_parts": {
+      "LOD0": [
+        "HULL__MainLoft",
+        "HULL__MinimalKeelArmor",
+        "WING_L__Main",
+        "WING_R__Main",
+        "BRIDGE__RaisedCab",
+        "BRIDGE__Viewport",
+        "BRIDGE__AccessRung",
+        "SENSOR_ARRAY__CenterOptic",
+        "SENSOR_WING_L__Optic",
+        "SENSOR_WING_R__Optic",
+        "ENGINE_L__Housing",
+        "ENGINE_R__Housing",
+        "RADIATOR_L__Base",
+        "RADIATOR_R__Base",
+        "TAIL__SweptFin",
+        "BAY__scout_fixed_forward__FairingPanel",
+        "BAY__scout_external_turret__FairingPanel"
+      ],
+      "LOD1": [
+        "HULL__MainLoft",
+        "WING_L__Main",
+        "WING_R__Main",
+        "BRIDGE__RaisedCab",
+        "BRIDGE__Viewport",
+        "BRIDGE__AccessRung",
+        "SENSOR_ARRAY__CenterOptic",
+        "SENSOR_WING_L__Optic",
+        "SENSOR_WING_R__Optic",
+        "ENGINE_L__Housing",
+        "ENGINE_R__Housing",
+        "TAIL__SweptFin",
+        "BAY__scout_fixed_forward__FairingPanel",
+        "BAY__scout_external_turret__FairingPanel"
+      ],
+      "LOD2": [
+        "HULL__MainLoft",
+        "WING_L__Main",
+        "WING_R__Main",
+        "BRIDGE__RaisedCab",
+        "BRIDGE__Viewport",
+        "BRIDGE__AccessRung",
+        "SENSOR_ARRAY__CenterOptic",
+        "SENSOR_WING_L__Optic",
+        "SENSOR_WING_R__Optic",
+        "ENGINE_L__Housing",
+        "ENGINE_R__Housing",
+        "TAIL__SweptFin",
+        "BAY__scout_fixed_forward__FairingPanel",
+        "BAY__scout_external_turret__FairingPanel"
+      ]
+    },
+    "assembly_rules": [
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "ENGINE_",
+        "suffix": "__Housing",
+        "count": 2
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD1",
+        "include": "ENGINE_",
+        "suffix": "__Housing",
+        "count": 2
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD2",
+        "include": "ENGINE_",
+        "suffix": "__Housing",
+        "count": 2
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "SENSOR_WING_",
+        "suffix": "__Optic",
+        "count": 2
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "BAY__scout_fixed_forward__GuideRail_",
+        "count": 2
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "BAY__scout_fixed_forward__FairingPanel_",
+        "count": 8
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "BAY__scout_external_turret__FairingPanel_",
+        "count": 16
+      },
+      {
+        "type": "job_value",
+        "path": "geometry.length",
+        "value": 28.0
+      },
+      {
+        "type": "job_value",
+        "path": "design_geometry.length",
+        "value": 40.0
+      },
+      {
+        "type": "job_value",
+        "path": "design_geometry.length_delta",
+        "value": 12.0
+      },
+      {
+        "type": "job_value",
+        "path": "geometry.engine_count",
+        "value": 2
+      },
+      {
+        "type": "job_value",
+        "path": "geometry.wing_span",
+        "value": 26.0
+      },
+      {
+        "type": "job_value",
+        "path": "catalog_transforms.source_symbol",
+        "value": "spawn_m2_ship"
+      },
+      {
+        "type": "job_value",
+        "path": "style_references.revision",
+        "value": "18c7e717c8bccf218556fd0eb0454be7ee34676b"
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [3000, 8000],
+      "source": "design.md §7.1 Scout-Arbeitsbudget; Graybox-Abweichung bleibt eine Warnung"
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "debug_collision",
+      "debug_hardpoints"
+    ],
+    "debug_hardpoints": {
+      "direction": "-Z"
+    }
+  }
+}

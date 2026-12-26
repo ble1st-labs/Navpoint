@@ -1,0 +1,40 @@
+{
+  "asset_id": "ship.concept.01.werft",
+  "branch": "docs/game-asset-design",
+  "device_tested": false,
+  "limits": [
+    "Nur visuelle Selbstprüfung der vier finalen 640×480-Standbilder; kein Parent-Design-Review und keine Asset-Freigabe. Der Status bleibt graybox.",
+    "Kein Laufzeittest im Navpoint-Viewer oder in Bevy und kein Geräte-, Touch- oder Performance-Test.",
+    "Die feste Bildgröße und die gestreckte Schiffslänge erzeugen im Side-View eine breite Letterbox. Die paarweise nahen Utility-Bays überlappen im festen Three-Quarter-View teilweise; ihre vier getrennten Frames und Sockelteile sind zusätzlich technisch geprüft, ein separater Bay-Detailview ist nicht Teil des Jobs.",
+    "Die Kollisionsview zeigt grobe Authoring-AABBs, die Öffnungen überbrücken dürfen; sie ist kein feiner Physik- oder Rendermesh-Nachweis.",
+    "Aus der Optik werden keine Schaden-, Masse-, Energie-, Kapazitäts-, Ballistik- oder Kompatibilitätswerte abgeleitet.",
+    "Es gab keinen kontrollierten Wiederholbuild dieser finalen Fassung; es wird keine Reproducibility oder bitidentische Wiederholung behauptet."
+  ],
+  "notes": [
+    "three_quarter und side: gestreckter offener industrieller Werftrahmen statt geschlossener Klotzhülle; erhöhte helle BRIDGE mit Viewport, Sensorik und Zugang, zwei Portalkräne, gefaltete Arbeitsarme, Materialzuführungen und Ersatzteilmodule sind erkennbar. Keine Bohrer, Drill- oder Schneidrad-Geometrie und keine montierten Waffen oder Muzzles.",
+    "Die dorsale Turret-Aufnahme zeigt nach der Korrektur der radial abgestimmten Außen-/Innenloops eine echte Öffnung mit darin liegendem Slew-Kranz statt einer geschlossenen Platte. Die vier Utility-Aufnahmen verwenden separate vertiefte Rechteckpaneele mit Innenklemmen, Führungsschienen, Quick-Connects sowie Energie-/Data-Anschlüssen; die Frames wurden nicht optisch verschoben.",
+    "debug_collision: ausschließlich grobe orange Kollisions-Basiskanten auf ruhigem Hintergrund; sichtbare Hull und Hull-Triangulation sind ausgeblendet. Überlappende innere Boxkanten sind bei dieser Authoring-Kollision absichtlich sichtbar.",
+    "debug_hardpoints: einfarbiger Ghost-Hull, getrennte Debug-Collection und job-deklarierte −Z-Pfeile. Die kurzen eindeutigen Labels T0/S/L/0/1 sind nach gruppenlokaler temporärer Skalierung und Versatz getrennt lesbar; die vollen Hardpoint-IDs und Transforms bleiben im Job/Manifest maßgeblich. Keine Label- oder Pfeilgeometrie wurde in der editierbaren Quelle als PREVIEW-Objekt gespeichert.",
+    "Alle vier finalen PNGs wurden direkt mit read_file vor und nach finalize.py gesichtet. Es wurden keine leeren Views, offensichtlichen Normalfehler oder störenden Z-Fighting-Artefakte festgestellt. Dunkle Graybox-Materialien und die oben genannten perspektivischen Überlappungen bleiben reviewbedürftig.",
+    "Nur Stil-/Technikreferenz: Space Adventure shipyard.png, systems_works.png, foreman.png und excavator.png sowie die dokumentierten Builderfunktionen, Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b. Keine fremden GLB-/BLEND-Binärdateien importiert und keine Spielwerte übernommen."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_bauschiff/ship.concept.01.werft.debug_collision.png": "1cb0dd14cb0c168b1c7865df21fb6038467001df684d6942bb9f8d2ee214d12b",
+    "assets/previews/ship_bauschiff/ship.concept.01.werft.debug_hardpoints.png": "7763ac5cdd04916010424efd6b5f295eaea2ffd37502d3286f08c0e34ecb2d89",
+    "assets/previews/ship_bauschiff/ship.concept.01.werft.side.png": "b43ed3d2aa7d24b90f62cec666bf21c071251d75eafa8468284026efe22fae7c",
+    "assets/previews/ship_bauschiff/ship.concept.01.werft.three_quarter.png": "fc860b2ddf480c0077ae36076c30c44f6c21f0a4197f4b48b55a0a7f2bde1762"
+  },
+  "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+  "review_scope": "visual_self_review_only_parent_review_pending",
+  "reviewed_at_utc": "2026-12-26T13:10:41.232Z",
+  "reviewed_previews": [
+    "assets/previews/ship_bauschiff/ship.concept.01.werft.debug_collision.png",
+    "assets/previews/ship_bauschiff/ship.concept.01.werft.debug_hardpoints.png",
+    "assets/previews/ship_bauschiff/ship.concept.01.werft.side.png",
+    "assets/previews/ship_bauschiff/ship.concept.01.werft.three_quarter.png"
+  ],
+  "reviewer": "Navpoint Blender-Design-Subagent; direkte read_file-Bildsichtung aller vier finalen PNGs vor und nach Finalisierung",
+  "runtime_verified": false,
+  "stand_note": "Uncommitted working tree; HEAD identifies the base and the preview SHA-256 values identify the reviewed binary content.",
+  "status": "passed"
+}

@@ -1,0 +1,67 @@
+{
+  "schema_example": true,
+  "do_not_build": true,
+  "example_note": "SCHEMA ONLY: Repair-Utility mit generischem pivot_slew und POWER_IN-Anchor, ausdrücklich ohne Weapon-Muzzles.",
+  "asset_id": "utility.repair.example",
+  "category": "utility",
+  "module_role": "repair",
+  "status": "graybox",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "none",
+    "hardpoint_rules": [],
+    "mounts": [
+      {
+        "id": "Mount",
+        "role": "mount",
+        "parent": null,
+        "local_position": [0.0, 0.0, 0.0],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "properties": {
+          "mount_type": "RepairModule",
+          "transform_source": "asset_graybox_geometry"
+        }
+      }
+    ],
+    "pivots": [
+      {
+        "id": "PIVOT_SLEW",
+        "role": "pivot_slew",
+        "parent": "Mount",
+        "local_position": [0.0, 0.4, 0.0],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "axis": [0.0, -1.0, 0.0],
+        "min": -1.57,
+        "max": 1.57,
+        "rest": 0.0,
+        "source": "asset_rig_graybox_not_simulation_limit",
+        "convention": "SCHEMA EXAMPLE ONLY: positive rotation about -Y"
+      }
+    ],
+    "muzzles": [],
+    "anchors": [
+      {
+        "id": "POWER_IN",
+        "role": "anchor",
+        "parent": "Mount",
+        "local_position": [0.5, 0.0, 0.5],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "local_direction": [0.0, 0.0, -1.0],
+        "properties": {
+          "anchor_type": "power_input",
+          "transform_source": "catalog_proposal"
+        }
+      }
+    ],
+    "forbidden_roles": ["hardpoint", "muzzle", "debug"],
+    "required_parts": {
+      "LOD0": ["BASE__Mount", "REPAIR__Arm", "POWER__Input"]
+    },
+    "assembly_rules": [],
+    "budget": {
+      "lod0_triangles": [400, 1800],
+      "source": "SCHEMA EXAMPLE ONLY - kein design.md-Budget"
+    },
+    "required_views": ["three_quarter"]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_example": true,
+  "do_not_build": true,
+  "example_note": "SCHEMA ONLY: Concept-Schiff mit catalog_proposal-Hardpoint; kein Asset, kein Budgetversprechen, nicht in einer group.json referenzieren.",
+  "asset_id": "concept.scout.example",
+  "category": "ship",
+  "module_role": "scout",
+  "status": "graybox",
+  "hardpoints": [
+    {
+      "id": "concept_dorsal_utility",
+      "kind": "Utility",
+      "alternative_kinds": ["Sensor"],
+      "hardpoint_type": "Utility",
+      "local_position": [0.0, 2.0, -3.0],
+      "local_direction": [0.0, 0.0, -1.0],
+      "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/procedural-model-catalog.md",
+      "source_symbol": "ConceptScout.DorsalUtility",
+      "catalog_proposal": "ConceptScout.DorsalUtility",
+      "socket": {
+        "required": true,
+        "scope": "CRADLE__concept_dorsal_utility",
+        "source_lod": "LOD0",
+        "runtime_lods": ["LOD0", "LOD1", "LOD2"],
+        "required_parts": ["__Frame", "__GuideRail"],
+        "forbidden_parts": ["__Nozzle"]
+      },
+      "required_extras": ["transform_source", "source_path", "catalog_proposal"],
+      "debug": {"label": "U0", "material": "debug_fixed"}
+    }
+  ],
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "catalog_proposal",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [],
+    "forbidden_roles": ["mount", "muzzle", "pivot_*", "debug"],
+    "required_parts": {
+      "LOD0": ["HULL__Main", "BRIDGE__Viewport"]
+    },
+    "assembly_rules": [],
+    "budget": {
+      "lod0_triangles": [6000, 16000],
+      "source": "SCHEMA EXAMPLE ONLY - kein design.md-Budget"
+    },
+    "required_views": ["three_quarter", "debug_hardpoints"],
+    "debug_hardpoints": {"direction": "-Z"}
+  }
+}

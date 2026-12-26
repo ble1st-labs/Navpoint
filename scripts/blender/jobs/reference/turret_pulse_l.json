@@ -1,0 +1,328 @@
+{
+  "aliases": [],
+  "asset_id": "weapon.turret_pulse_1.l",
+  "base": {
+    "height": 0.8,
+    "radius": 2.0
+  },
+  "builder": "pulse_turret",
+  "category": "weapon",
+  "design_features": [
+    "heavy dual-race turret rotating ring with widened yaw support",
+    "rectangular 2x2 multi-core projector with four open emitter cassettes and four geometric -Z muzzle frames",
+    "wide reinforced mantlet with separate cheek and top/bottom armor",
+    "independent left/right recoil rails, cylinders and rear bridges",
+    "separate dual-bank energy conduits, core distributors, capacitors and restrained status strips"
+  ],
+  "design_notes": [
+    "L is a new rectangular multi-core assembly, not a uniformly scaled M or S and not a single heavy barrel.",
+    "The four muzzle frames describe geometry only; no per-core ballistic or firing logic is implemented.",
+    "Rig limits are graybox metadata only; no simulation firing arc or module approval is invented.",
+    "No damage, mass or energy value is inferred from geometry."
+  ],
+  "geometry": {
+    "barrel_length": 2.5,
+    "barrel_radius": 0.375,
+    "body_dimensions": [
+      2.25,
+      1.75,
+      6.0
+    ],
+    "catalog_muzzle_z": -5.5,
+    "housing": "Standard",
+    "mantlet_dimensions": [
+      3.4,
+      2.4,
+      6.0
+    ],
+    "projector": "rectangular_2x2_multi_core"
+  },
+  "license": {
+    "external_license": null,
+    "note": "Original geometry generated for Navpoint from the cited project specifications; no third-party mesh, texture or font and no external usage license is claimed.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "muzzle_arrangement": "2x2_row_major",
+  "muzzle_positions": [
+    [
+      -0.72,
+      -0.52,
+      -5.5
+    ],
+    [
+      0.72,
+      -0.52,
+      -5.5
+    ],
+    [
+      -0.72,
+      0.52,
+      -5.5
+    ],
+    [
+      0.72,
+      0.52,
+      -5.5
+    ]
+  ],
+  "pitch_offset": 1.55,
+  "previews": [
+    {
+      "path": "assets/previews/reference/weapon.turret_pulse_1.l.three_quarter.png",
+      "view": "three_quarter"
+    }
+  ],
+  "rig": {
+    "pitch": {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "convention": "right-handed positive about +X; positive pitch aims toward +Y",
+      "max": 1.0,
+      "min": -1.0,
+      "rest": 0.0,
+      "source": "asset_rig_graybox_not_simulation_limit"
+    },
+    "yaw": {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "convention": "right-handed positive about -Y; positive yaw aims toward +X",
+      "max": 3.141592653589793,
+      "min": -3.141592653589793,
+      "rest": 0.0,
+      "source": "asset_rig_graybox_not_simulation_limit"
+    }
+  },
+  "runtime_prefix": "assets/runtime/reference/weapon.turret_pulse_1.l",
+  "simulation_note": "Universal Turret Pulse 1 L is a catalog concept without its own simulation weapon/module definition; no compatibility or gameplay implementation is claimed.",
+  "simulation_refs": [],
+  "size": "L",
+  "source_path": "assets/blender/reference/weapon.turret_pulse_1.l.blend",
+  "status": "graybox",
+  "validation": {
+    "anchors": [],
+    "assembly_rules": [
+      {
+        "count": 4,
+        "include": "PROJECTOR_CORE_",
+        "lod": "LOD0",
+        "suffix": "__PulseCore",
+        "type": "part_count"
+      },
+      {
+        "count": 4,
+        "type": "unique_muzzle_positions"
+      },
+      {
+        "path": "geometry.projector",
+        "type": "job_value",
+        "value": "rectangular_2x2_multi_core"
+      },
+      {
+        "path": "muzzle_arrangement",
+        "type": "job_value",
+        "value": "2x2_row_major"
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        300,
+        2000
+      ],
+      "source": "design.md weapon working hypothesis; job-specific graybox review"
+    },
+    "forbidden_roles": [
+      "hardpoint",
+      "debug"
+    ],
+    "hardpoint_mode": "none",
+    "hardpoint_rules": [],
+    "mounts": [
+      {
+        "id": "Mount",
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parent": null,
+        "properties": {
+          "canonical_forward": "-Z",
+          "mount_type": "RotatingTurret",
+          "transform_source": "asset_graybox_geometry"
+        },
+        "role": "mount"
+      }
+    ],
+    "muzzles": [
+      {
+        "id": "MUZZLE_weapon.turret_pulse_1.l_0",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          -0.72,
+          -0.52,
+          -5.5
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parent": "PIVOT_PITCH",
+        "role": "emitter",
+        "transform_source": "asset_graybox_geometry"
+      },
+      {
+        "id": "MUZZLE_weapon.turret_pulse_1.l_1",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          0.72,
+          -0.52,
+          -5.5
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parent": "PIVOT_PITCH",
+        "role": "emitter",
+        "transform_source": "asset_graybox_geometry"
+      },
+      {
+        "id": "MUZZLE_weapon.turret_pulse_1.l_2",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          -0.72,
+          0.52,
+          -5.5
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parent": "PIVOT_PITCH",
+        "role": "emitter",
+        "transform_source": "asset_graybox_geometry"
+      },
+      {
+        "id": "MUZZLE_weapon.turret_pulse_1.l_3",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          0.72,
+          0.52,
+          -5.5
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parent": "PIVOT_PITCH",
+        "role": "emitter",
+        "transform_source": "asset_graybox_geometry"
+      }
+    ],
+    "pivots": [
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "convention": "right-handed positive about -Y; positive yaw aims toward +X",
+        "id": "PIVOT_YAW",
+        "local_position": [
+          0.0,
+          0.8,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "max": 3.141592653589793,
+        "min": -3.141592653589793,
+        "parent": "Mount",
+        "rest": 0.0,
+        "role": "pivot_yaw",
+        "source": "asset_rig_graybox_not_simulation_limit"
+      },
+      {
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "convention": "right-handed positive about +X; positive pitch aims toward +Y",
+        "id": "PIVOT_PITCH",
+        "local_position": [
+          0.0,
+          1.55,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "max": 1.0,
+        "min": -1.0,
+        "parent": "PIVOT_YAW",
+        "rest": 0.0,
+        "role": "pivot_pitch",
+        "source": "asset_rig_graybox_not_simulation_limit"
+      }
+    ],
+    "required_parts": {
+      "LOD0": [
+        "TURRET_RING__",
+        "HEAVY_PROJECTOR__ArmoredHousing",
+        "MANTLET__ReinforcedCheek",
+        "PROJECTOR_CORE_",
+        "RECOIL__",
+        "ENERGY_FEED__"
+      ]
+    },
+    "required_views": [
+      "three_quarter"
+    ],
+    "schema_version": 1
+  }
+}

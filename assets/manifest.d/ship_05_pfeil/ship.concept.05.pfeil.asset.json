@@ -1,0 +1,556 @@
+{
+  "aliases": [],
+  "anchors": [],
+  "asset_id": "ship.concept.05.pfeil",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        8.519999504089355,
+        2.8299999237060547,
+        18.1200008392334
+      ],
+      "min": [
+        -8.519999504089355,
+        -1.5800000429153442,
+        -18.1200008392334
+      ]
+    },
+    "LOD0": {
+      "max": [
+        8.399999618530273,
+        2.7100000381469727,
+        18.0
+      ],
+      "min": [
+        -8.399999618530273,
+        -1.4600000381469727,
+        -18.0
+      ]
+    },
+    "LOD1": {
+      "max": [
+        8.399999618530273,
+        2.6912436485290527,
+        18.0
+      ],
+      "min": [
+        -8.399999618530273,
+        -1.4600000381469727,
+        -18.0
+      ]
+    },
+    "LOD2": {
+      "max": [
+        8.399999618530273,
+        2.6912436485290527,
+        18.0
+      ],
+      "min": [
+        -8.399999618530273,
+        -1.350000023841858,
+        -18.0
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__HULL",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__NOSE_L",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__NOSE_R",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__WING_L",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__WING_R",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__TAIL",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__BRIDGE",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__ENGINE_L",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__ENGINE_R",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__FixedBay_0",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__FixedBay_1",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "00995ef634a6a181f7154871ac9f04eac9dbc73be9fa9cf48fdf3edb04c6c95e",
+    "triangles": 132
+  },
+  "content_hash": "59e96173bbf1c3a2831b50b71f9547c9a4cff01edd0e666861cf979ad39c5af6",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Sehr klare 36-Unit-Facettenpfeilform mit langer zulaufender Nase, schlanken nach hinten gezogenen Tragpaneelen und zwei großen integrierten Hecktriebwerken.",
+      "Exakt zwei vertiefte Fixed-Bays in den vorderen Rumpfbacken; Hüllenpaneele umschließen die Öffnungen, Rahmen/Schienen/Klemmbacken/Anschluss liegen innen und bündig.",
+      "Erkennbare BRIDGE mit cyanfarbenem Viewport, Dachsensorik, Wartungspanel und rechter Zugangstreppe; nur wenige wartbare Rumpf- und Flügelpaneele.",
+      "Keine Missile-, Turret-, Utility- oder External-Aufnahmen; keine montierten Waffen, Mounts, Pivots, Muzzles oder Anker.",
+      "Länge 36 statt 22 World Units (+14, Faktor ca. 1.63636) ist ausdrücklich als catalog_proposal in Job und Manifest dokumentiert; keine Rust-/Simulationsänderung.",
+      "Exakt zwei Fixed-Bays; keine Turret-, Missile-, Utility- oder External-Aufnahmen und keine montierten Waffen, Mounts, Pivots, Muzzles oder Anker.",
+      "Beide Fixed-Bays sind echte editierbare Hohlschalen mit umgebenden Hüllenpaneelen, vertieftem Rahmen, Innenschienen, Klemmbacken, Energieanschluss und -Z-Marke; kein Boolean/Join/Apply.",
+      "Große Triebwerke verwenden den ausdrücklich dokumentierten visuellen Graybox-Radius 1.05 statt des Formelparameters ca. 0.54; daraus werden keine Spielwerte abgeleitet.",
+      "Statische Parent-Baugruppen nutzen Parent+Material-Batching nur im temporären Export; LOD0-Arbeitsziel höchstens etwa 40 Runtime-Mesh-Nodes, kein Spielwert.",
+      "EDIT_Bevel und EXPORT_Triangulate bleiben in der einen editierbaren Quelle unbeapplied; LOD1/LOD2 reduzieren Segmente und Kleinteile ohne uniformes Skalieren."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Einziges Asset dieser neuen Gruppe. Reines catalog_proposal; keine simulation_definition, Modulfreigabe, automatische Montage oder Runtime-Integration. Status bleibt graybox.",
+      "Hardpoint-Anzahl unverändert aus data.rs und docs/ship-concepts.md Abschnitt 2: exakt 2F · 0T · 0M · 0U (zusätzlich 0 External). docs/universal-loadouts.md Abschnitt 6.2 nennt 2×FP-S/H40 als Konzept-Loadout; am Basismodell ist nichts montiert.",
+      "Längenabweichung ausdrücklich: data.rs-Baseline 22.0 World Units, Proposal 36.0 (+14.0, Faktor ca. 1.63636). Die unveränderten binary32-Formeln aus concept_geometry/concept_hardpoint_position werden auf die Proposal-Länge angewandt; Baseline-/Proposal-Werte stehen maschinenlesbar in geometry_provenance und die Abweichung zusätzlich in den Manifest-Designnotizen.",
+      "Dadurch ändern sich nose_length, wing_chord, engine_length und die Z-Positionen beider F-Frames algorithmisch. X/Y und Richtungen bleiben formelgleich. Die visuelle Hülle läuft von z=-18 bis z=+18; der Modellursprung bleibt unverändert bei (0,0,0).",
+      "Die beiden Fixed-Positionen werden nicht optisch verschoben: Proposal jeweils X ±1.92, Y -0.48, Z ca. -12.24 statt Baseline Z ca. -7.48. Die Hülle und die echten Hohlschalen werden um diese Frames geformt.",
+      "Große Triebwerke: Der sichtbare ArmoredSleeve-Radius 1.05 ist eine ausdrücklich dokumentierte visuelle Graybox-Größe in design_geometry; der unveränderte data.rs-Formelparameter engine_radius bleibt ca. 0.54 und wird nicht als Spielwert umgedeutet. Engine-Länge und -Anzahl folgen der Proposal-Formel.",
+      "Zwei echte vertiefte Fixed-Bays mit umgebenden Inner/Outer/Upper/Lower-Hüllenpaneelen, eingelassenem Rahmen hinter der Vorderkante, Innenführungen, Klemmbacken, RearEnergyConnector und -Z-Indexmarke. Keine aufgeschraubten Außenringe, Cradles, MountPlates, Rohre oder Muzzles.",
+      "Das durchgehende HULL__ForwardArmorDeck verbindet die Bugpanzerung zu einer einzigen Pfeilform. Es liegt oberhalb der Öffnungen und verdeckt deren freien -Z-Zugang nicht; die kleinen UpperBrowPanel sind wartbare Einlagen, keine separaten Trägerkästen.",
+      "Alle Öffnungen entstehen aus editierbaren Hohlschalen-Sektionen und separaten Paneelen. Kein destruktiver Boolean, Join oder Modifier-Apply. Die grobe Kollision darf Öffnungen überbrücken.",
+      "Statische Einzelteile liegen unter HULL/NOSE/WING/TAIL/BRIDGE/ENGINE-Assemblys; nur die zwei schemageforderten Hardpoint-Frames parenten ihre physischen Sockets. Es gibt keine beweglichen Baugruppen und daher keine Pivots. Der vorhandene Export fasst temporäre Kopien nach Parent+Material zusammen.",
+      "Performance-Arbeitsziel: höchstens etwa 40 Runtime-Mesh-Nodes in LOD0. Das Ziel stammt aus dem Auftrag und ist keine erfundene Spielwert- oder Abnahmezusage; tatsächliche Nodes und Dreiecke aller LODs werden in outputs/verification berichtet und Abweichungen offen begründet.",
+      "Referenz nur lesend: aktuelle assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.*.png und scripts/blender/jobs/ship_jaeger/builders.py. Deren Missile-Geometrie wird nicht übernommen oder als Pfeil-Aufnahme erfunden.",
+      "Stil-/Technikreferenz Space Adventure, eigener Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b: docs/ships/corsair.png, falcon.png und destroyer.png mit corsair(), falcon(), destroyer() in tools/blender/ship_models.py sowie tools/blender/README.md wurden gelesen. Nur schlanke Lofts, Pfeil-/Dolchlinien und integrierte Öffnungsideen; keine Binärdateien, Texturen, fremden Maßstäbe oder Spielwerte übernommen.",
+      "World Units ohne Meterzuordnung. Aus Optik werden keine Schaden-, Masse-, Energie-, Ballistik-, Munitions- oder Kompatibilitätswerte abgeleitet. Mining ist bei diesem Jäger nicht Bestandteil; es wird keine Drill-/Bohrer-Geometrie erzeugt.",
+      "LOD1/LOD2 reduzieren Loop-Segmente, Triebwerkssegmente und Kleinteile bei erhaltener Pfeil-, Brücken- und Fixed-Bay-Silhouette; kein uniformes Skalieren.",
+      "Nur temporäre gruppenlokale Preview-Frontfill-Beleuchtung und F0/F1-Label-Entzerrung; Quelle, Materialdefinitionen, Frames und Runtime-GLBs werden davon nicht verändert. Keine Shared-Pipeline-Datei wird geändert.",
+      "Reproduzierbarer Generatorweg ist dokumentiert; ein bit-identischer Wiederholtest wurde in diesem Arbeitsstand noch nicht durchgeführt und wird nicht behauptet."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/ship_05_pfeil/ship.concept.05.pfeil.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "data.rs:concept_hardpoint_position(length=36; baseline=22); integrated-fixed-bay ship_05_pfeil [F.0]",
+      "debug_label": "F0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.05.pfeil.F.0",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.05.pfeil.F.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -1.9199999570846558,
+        -0.47999998927116394,
+        -12.239999771118164
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "data.rs:concept_hardpoint_position(length=36; baseline=22); integrated-fixed-bay ship_05_pfeil [F.1]",
+      "debug_label": "F1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.05.pfeil.F.1",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.05.pfeil.F.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        1.9199999570846558,
+        -0.47999998927116394,
+        -12.239999771118164
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Neue originale prozedurale Navpoint-Geometrie. Space Adventure und Sturmpfeil dienten nur als freigegebene Stil-/Technikreferenzen; es wurden keine Binärdateien, Meshes, Texturen oder Schriften übernommen.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod0.glb",
+      "sha256": "59e96173bbf1c3a2831b50b71f9547c9a4cff01edd0e666861cf979ad39c5af6",
+      "triangles": 3772,
+      "vertices": 2054
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod1.glb",
+      "sha256": "b7805b736986d2ea0261b70fed052e804be0b187e60e07aa88980e9c0087cd0b",
+      "triangles": 1640,
+      "vertices": 952
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod2.glb",
+      "sha256": "89ef1e1064e27345f213fe2ea2530dc290c2c1f9b7d912d8165cf196bdc1f1bb",
+      "triangles": 912,
+      "vertices": 550
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#20262B",
+        "emission_strength": 0.0,
+        "metallic": 0.52,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.5
+      },
+      {
+        "base_color_hex": "#55C9E8",
+        "emission_strength": 2.2,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#3A4148",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.64
+      },
+      {
+        "base_color_hex": "#4B5140",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_MilitaryOlive",
+        "role": "olive",
+        "roughness": 0.74
+      },
+      {
+        "base_color_hex": "#173B4D",
+        "emission_strength": 0.35,
+        "metallic": 0.38,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.22
+      },
+      {
+        "base_color_hex": "#4C78A8",
+        "emission_strength": 0.0,
+        "metallic": 0.2,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.55
+      },
+      {
+        "base_color_hex": "#B8B9B2",
+        "emission_strength": 0.0,
+        "metallic": 0.16,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.6
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 237852,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 30,
+      "sha256": "59e96173bbf1c3a2831b50b71f9547c9a4cff01edd0e666861cf979ad39c5af6",
+      "source": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
+      "source_part_count": 89
+    },
+    {
+      "bytes": 115784,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 30,
+      "sha256": "b7805b736986d2ea0261b70fed052e804be0b187e60e07aa88980e9c0087cd0b",
+      "source": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
+      "source_part_count": 71
+    },
+    {
+      "bytes": 78080,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 27,
+      "sha256": "89ef1e1064e27345f213fe2ea2530dc290c2c1f9b7d912d8165cf196bdc1f1bb",
+      "source": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
+      "source_part_count": 52
+    },
+    {
+      "bytes": 17188,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 11,
+      "sha256": "00995ef634a6a181f7154871ac9f04eac9dbc73be9fa9cf48fdf3edb04c6c95e",
+      "source": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
+      "source_part_count": 11
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 228374,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.three_quarter.png",
+      "sha256": "bd3ea452fdbd8ecab009657835f1c238a07e5fd099f20419cf24b8805917ed2c",
+      "source": [
+        "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 212033,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.side.png",
+      "sha256": "0651fc9e8ae56be76719522c7e5a2be652046bc032308348ddff6c08e9aae1ff",
+      "source": [
+        "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 254944,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_collision.png",
+      "sha256": "857edfeedf3cfdd8a204e3d2165b88420111cb813ee627b887f033aff99e1f9f",
+      "source": [
+        "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 227945,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "F0",
+        "F1"
+      ],
+      "height": 480,
+      "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_hardpoints.png",
+      "sha256": "2ed1e9c95a044fcacb978ec88938b34db2c85c8f88aa8505be3b1a9e9b4a75d1",
+      "source": [
+        "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Nur Katalogvorschlag: Die 36-Unit-Geometrie und ihre neu abgeleiteten Transforms weichen ausdrücklich von der 22-Unit-data.rs-Baseline ab. Es existiert keine simulation_definition und keine Runtime-Integration.",
+  "simulation_refs": [
+    "catalog:jaeger",
+    "docs/ship-concepts.md §2",
+    "docs/universal-loadouts.md §6.2",
+    "crates/game/src/model_catalog/data.rs#CONCEPT_SHIPS",
+    "crates/game/src/model_catalog/data.rs#concept_geometry",
+    "crates/game/src/model_catalog/data.rs#concept_hardpoint_position"
+  ],
+  "source": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.05.pfeil__HULL",
+      "COL__ship.concept.05.pfeil__NOSE_L",
+      "COL__ship.concept.05.pfeil__NOSE_R",
+      "COL__ship.concept.05.pfeil__WING_L",
+      "COL__ship.concept.05.pfeil__WING_R",
+      "COL__ship.concept.05.pfeil__TAIL",
+      "COL__ship.concept.05.pfeil__BRIDGE",
+      "COL__ship.concept.05.pfeil__ENGINE_L",
+      "COL__ship.concept.05.pfeil__ENGINE_R",
+      "COL__ship.concept.05.pfeil__FixedBay_0",
+      "COL__ship.concept.05.pfeil__FixedBay_1"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.05.pfeil",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__ship.concept.05.pfeil",
+        "role": "asset_root"
+      },
+      {
+        "name": "HULL",
+        "role": "assembly"
+      },
+      {
+        "name": "NOSE_L",
+        "role": "assembly"
+      },
+      {
+        "name": "NOSE_R",
+        "role": "assembly"
+      },
+      {
+        "name": "WING_L",
+        "role": "assembly"
+      },
+      {
+        "name": "WING_R",
+        "role": "assembly"
+      },
+      {
+        "name": "TAIL",
+        "role": "assembly"
+      },
+      {
+        "name": "BRIDGE",
+        "role": "assembly"
+      },
+      {
+        "name": "ENGINE_L",
+        "role": "assembly"
+      },
+      {
+        "name": "ENGINE_R",
+        "role": "assembly"
+      },
+      {
+        "name": "ship.concept.05.pfeil.F.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.05.pfeil.F.1",
+        "role": "hardpoint"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 229,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 24,
+    "unapplied_triangulate_modifiers": 229
+  },
+  "source_sha256": "b95942be4377cb7e8822f627e25d8c62b4a5bc0ee04c56ca8fd9fc73b6bb4fd0",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

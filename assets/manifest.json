@@ -1,0 +1,10 @@
+{
+  "groups": [
+    "reference"
+  ],
+  "manifests": [
+    "assets/manifest.d/reference/manifest.json"
+  ],
+  "note": "Initial root indexes the reference group only. Later disjoint groups are merged serially by the parent, not concurrently by asset agents.",
+  "schema_version": 1
+}

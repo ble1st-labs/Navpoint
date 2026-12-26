@@ -1,0 +1,2074 @@
+{
+  "asset_ids": [
+    "ship.m2.standard",
+    "turret_pulse",
+    "weapon.turret_pulse_1.m",
+    "weapon.turret_pulse_1.l"
+  ],
+  "assets": [
+    {
+      "aliases": [
+        "standard",
+        "ship.standard",
+        "standard_class"
+      ],
+      "anchors": [],
+      "asset_id": "ship.m2.standard",
+      "bounds": {
+        "COLLISION": {
+          "max": [
+            15.399999618530273,
+            8.800000190734863,
+            14.899999618530273
+          ],
+          "min": [
+            -13.100000381469727,
+            -4.199999809265137,
+            -15.850000381469727
+          ]
+        },
+        "LOD0": {
+          "max": [
+            15.119999885559082,
+            8.413383483886719,
+            14.829999923706055
+          ],
+          "min": [
+            -13.0,
+            -3.700000047683716,
+            -15.449999809265137
+          ]
+        },
+        "LOD1": {
+          "max": [
+            15.119999885559082,
+            8.420544624328613,
+            14.829999923706055
+          ],
+          "min": [
+            -13.0,
+            -3.700000047683716,
+            -15.449999809265137
+          ]
+        },
+        "LOD2": {
+          "max": [
+            15.119999885559082,
+            8.427705764770508,
+            14.829999923706055
+          ],
+          "min": [
+            -13.0,
+            -3.700000047683716,
+            -15.449999809265137
+          ]
+        },
+        "coordinate_system": "+Y up, -Z forward, +X right",
+        "units": "navpoint_world_units"
+      },
+      "category": "ship",
+      "collision": {
+        "export_mode": "separate_*_collision.glb",
+        "parts": [
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__MainHull",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Wing_-1",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Engine_-1",
+            "triangles": 20,
+            "vertices": 12
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Radiator_-1",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Wing_1",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Engine_1",
+            "triangles": 20,
+            "vertices": 12
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Radiator_1",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Bridge",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Sensor",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Tail",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Socket_FixedForward",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Socket_ExternalFixed",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.standard__Socket_RotatingTurret",
+            "triangles": 12,
+            "vertices": 8
+          }
+        ],
+        "preview": "separate edge-wire proof; never solid in visible previews",
+        "runtime_file": "assets/runtime/reference/ship.m2.standard_collision.glb",
+        "runtime_usage": "collision_only_not_visible_render_geometry",
+        "sha256": "6a20bba8da2b6c43065017e22575c071ff29fe9336c2968fa2d68fc5be0824de",
+        "triangles": 172
+      },
+      "content_hash": "ebe0827146925024cc483dc8664a6c59af0ee0798a049ea153035d5c81bf93fa",
+      "content_hash_algorithm": "SHA-256",
+      "design": {
+        "features": [
+          "chamfered nose and load-bearing lofted hull",
+          "raised offset BRIDGE assembly with armor and narrow viewport slit",
+          "two housed engine assemblies with collars, nozzle rings, struts and cooling fins",
+          "modular wing armor, access hatches, handles, radiators and sensor mast",
+          "two open rectangular fixed weapon cradles with guide rails, rear energy connectors and -Z alignment pins",
+          "open rotating slew bearing with races, teeth, roller cages and support legs",
+          "no mounted weapons and no muzzles on the ship",
+          "debug markers and -Z arrows isolated in DEBUG collection and excluded from runtime exports"
+        ],
+        "gameplay_values_inferred_from_optics": false,
+        "notes": [
+          "World units follow the existing M2 catalog; no meter mapping is introduced.",
+          "Fixed hardpoints use open rectangular cradles with guide rails, rear energy connectors and physical -Z alignment pins; the rotating hardpoint uses an open slew bearing.",
+          "Physical sockets are hull geometry; colorful markers and direction arrows exist only in the excluded DEBUG collection.",
+          "LOD1/LOD2 retain anchors and primary silhouette while small bolts, handles and fins are reduced."
+        ]
+      },
+      "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/reference/ship_m2_standard.json",
+      "generator_version": 1,
+      "hardpoints": [
+        {
+          "debug_label": "F0",
+          "debug_material": "debug_fixed",
+          "firing_arc": {
+            "max_range": 500.0,
+            "min_range": 0.0,
+            "pitch_half_angle": 0.18,
+            "yaw_half_angle": 0.26
+          },
+          "frame": "standard_fixed_forward",
+          "hardpoint_type": "FixedForward",
+          "id": "standard_fixed_forward",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            0.0,
+            -0.5,
+            -14.5
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_socket_required": true,
+          "rotation_speed": 0.0,
+          "simulation_definition": "STANDARD_HARDPOINTS.standard_fixed_forward",
+          "source_path": "crates/simulation/src/definitions.rs",
+          "source_symbol": "STANDARD_HARDPOINTS",
+          "transform_source": "simulation_definition"
+        },
+        {
+          "debug_label": "F1",
+          "debug_material": "debug_fixed",
+          "firing_arc": {
+            "max_range": 450.0,
+            "min_range": 5.0,
+            "pitch_half_angle": 0.25,
+            "yaw_half_angle": 0.35
+          },
+          "frame": "standard_external_fixed",
+          "hardpoint_type": "External",
+          "id": "standard_external_fixed",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            13.5,
+            0.0,
+            6.0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_socket_required": true,
+          "rotation_speed": 0.0,
+          "simulation_definition": "STANDARD_HARDPOINTS.standard_external_fixed",
+          "source_path": "crates/simulation/src/definitions.rs",
+          "source_symbol": "STANDARD_HARDPOINTS",
+          "transform_source": "simulation_definition"
+        },
+        {
+          "debug_label": "T0",
+          "debug_material": "debug_turret",
+          "firing_arc": {
+            "max_range": 400.0,
+            "min_range": 2.0,
+            "pitch_half_angle": 1.0,
+            "yaw_half_angle": 2.1
+          },
+          "frame": "standard_rotating_turret",
+          "hardpoint_type": "RotatingTurret",
+          "id": "standard_rotating_turret",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            -8.0,
+            1.5,
+            6.0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_socket_required": true,
+          "rotation_speed": 1.5,
+          "simulation_definition": "STANDARD_HARDPOINTS.standard_rotating_turret",
+          "source_path": "crates/simulation/src/definitions.rs",
+          "source_symbol": "STANDARD_HARDPOINTS",
+          "transform_source": "simulation_definition"
+        }
+      ],
+      "license": {
+        "external_license": null,
+        "note": "Original geometry generated for Navpoint from the cited project specifications; no third-party mesh, texture or font and no external usage license is claimed.",
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lod": {
+        "LOD0": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/ship.m2.standard.lod0.glb",
+          "sha256": "ebe0827146925024cc483dc8664a6c59af0ee0798a049ea153035d5c81bf93fa",
+          "triangles": 4664,
+          "vertices": 2694
+        },
+        "LOD1": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/ship.m2.standard.lod1.glb",
+          "sha256": "e81e6318e8e0a4b72773a1d60527c83987e4b639bfe3f9b5de26fef6de54a969",
+          "triangles": 3364,
+          "vertices": 1940
+        },
+        "LOD2": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/ship.m2.standard.lod2.glb",
+          "sha256": "bd05c0932fa33f8fb978ad7c45a2467b1594a908ef808c99e6ed04cf4341c1f5",
+          "triangles": 1584,
+          "vertices": 952
+        }
+      },
+      "manifest_fragment": "assets/manifest.d/reference/ship.m2.standard.asset.json",
+      "materials": {
+        "atlas": null,
+        "items": [
+          {
+            "base_color_hex": "#20262B",
+            "emission_strength": 0.0,
+            "metallic": 0.52,
+            "name": "NP_DarkSteel",
+            "role": "dark_steel",
+            "roughness": 0.5
+          },
+          {
+            "base_color_hex": "#55C9E8",
+            "emission_strength": 2.2,
+            "metallic": 0.1,
+            "name": "NP_EngineCyan",
+            "role": "engine",
+            "roughness": 0.3
+          },
+          {
+            "base_color_hex": "#3A4148",
+            "emission_strength": 0.0,
+            "metallic": 0.18,
+            "name": "NP_Gunmetal",
+            "role": "gunmetal",
+            "roughness": 0.64
+          },
+          {
+            "base_color_hex": "#D87922",
+            "emission_strength": 0.0,
+            "metallic": 0.1,
+            "name": "NP_HazardOrange",
+            "role": "hazard",
+            "roughness": 0.58
+          },
+          {
+            "base_color_hex": "#4B5140",
+            "emission_strength": 0.0,
+            "metallic": 0.12,
+            "name": "NP_MilitaryOlive",
+            "role": "olive",
+            "roughness": 0.74
+          },
+          {
+            "base_color_hex": "#173B4D",
+            "emission_strength": 0.35,
+            "metallic": 0.38,
+            "name": "NP_SensorGlass",
+            "role": "sensor",
+            "roughness": 0.22
+          },
+          {
+            "base_color_hex": "#4C78A8",
+            "emission_strength": 0.0,
+            "metallic": 0.2,
+            "name": "NP_UtilityBlue",
+            "role": "utility",
+            "roughness": 0.55
+          },
+          {
+            "base_color_hex": "#B8B9B2",
+            "emission_strength": 0.0,
+            "metallic": 0.16,
+            "name": "NP_WarmGrey",
+            "role": "warm_grey",
+            "roughness": 0.6
+          }
+        ],
+        "textures": [],
+        "uv_note": "Untextured constant PBR materials; no textured UVs required."
+      },
+      "mounts": [],
+      "muzzles": [],
+      "output": "assets/runtime/reference/ship.m2.standard.lod0.glb",
+      "outputs": [
+        {
+          "bytes": 291548,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD0",
+          "path": "assets/runtime/reference/ship.m2.standard.lod0.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 39,
+          "sha256": "ebe0827146925024cc483dc8664a6c59af0ee0798a049ea153035d5c81bf93fa",
+          "source": "assets/blender/reference/ship.m2.standard.blend",
+          "source_part_count": 188
+        },
+        {
+          "bytes": 224008,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD1",
+          "path": "assets/runtime/reference/ship.m2.standard.lod1.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 38,
+          "sha256": "e81e6318e8e0a4b72773a1d60527c83987e4b639bfe3f9b5de26fef6de54a969",
+          "source": "assets/blender/reference/ship.m2.standard.blend",
+          "source_part_count": 136
+        },
+        {
+          "bytes": 117612,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD2",
+          "path": "assets/runtime/reference/ship.m2.standard.lod2.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 35,
+          "sha256": "bd05c0932fa33f8fb978ad7c45a2467b1594a908ef808c99e6ed04cf4341c1f5",
+          "source": "assets/blender/reference/ship.m2.standard.blend",
+          "source_part_count": 87
+        },
+        {
+          "bytes": 19408,
+          "derivation": "separate coarse collision nodes; no join",
+          "lod": "COLLISION",
+          "path": "assets/runtime/reference/ship.m2.standard_collision.glb",
+          "role": "collision",
+          "runtime_mesh_nodes": 13,
+          "sha256": "6a20bba8da2b6c43065017e22575c071ff29fe9336c2968fa2d68fc5be0824de",
+          "source": "assets/blender/reference/ship.m2.standard.blend",
+          "source_part_count": 13
+        }
+      ],
+      "pivots": [],
+      "previews": [
+        {
+          "bytes": 222227,
+          "collision_display": "not_included",
+          "height": 480,
+          "path": "assets/previews/reference/ship.m2.standard.three_quarter.png",
+          "sha256": "959d4a9c429d953b6081b92bcdbd90fed37e0acda7e8086b0c1ec749af8f7bad",
+          "source": [
+            "assets/blender/reference/ship.m2.standard.blend"
+          ],
+          "view": "three_quarter",
+          "visible_hull_display": "runtime_materials",
+          "width": 640
+        },
+        {
+          "bytes": 208004,
+          "collision_display": "not_included",
+          "height": 480,
+          "path": "assets/previews/reference/ship.m2.standard.side.png",
+          "sha256": "0870d14e7879b8a2e99d3f4be3e579fe4a8ebd5cc4651f0b57e6425cbd92c06c",
+          "source": [
+            "assets/blender/reference/ship.m2.standard.blend"
+          ],
+          "view": "side",
+          "visible_hull_display": "runtime_materials",
+          "width": 640
+        },
+        {
+          "bytes": 249304,
+          "collision_display": "collision_only_edge_wire",
+          "hardpoint_labels": "separate_debug_hardpoints_preview",
+          "height": 480,
+          "path": "assets/previews/reference/ship.m2.standard.debug_collision.png",
+          "sha256": "f25d43869c51b97e59ba759071a97549f62aacb40377254e8ff0abb46c01e349",
+          "source": [
+            "assets/blender/reference/ship.m2.standard.blend"
+          ],
+          "view": "debug_collision",
+          "visible_hull_display": "omitted",
+          "width": 640,
+          "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+        },
+        {
+          "bytes": 224678,
+          "collision_display": "not_included",
+          "direction_arrows": "-Z",
+          "hardpoint_labels": [
+            "F0",
+            "F1",
+            "T0"
+          ],
+          "height": 480,
+          "path": "assets/previews/reference/ship.m2.standard.debug_hardpoints.png",
+          "sha256": "ba531e330d58281e5c3d4410b541b154a0fa54613bfccad006260ad01044abdb",
+          "source": [
+            "assets/blender/reference/ship.m2.standard.blend"
+          ],
+          "view": "debug_hardpoints",
+          "visible_hull_display": "single_material_ghost",
+          "width": 640
+        }
+      ],
+      "schema_version": 1,
+      "simulation_note": "Hardpoint IDs and transforms are read directly from STANDARD_HARDPOINTS. Existing M2 status does not make this new GLB implemented or runtime_verified.",
+      "simulation_refs": [
+        "ship.m2.standard",
+        "STANDARD_SHIP_CLASS",
+        "STANDARD_HARDPOINTS"
+      ],
+      "source": "assets/blender/reference/ship.m2.standard.blend",
+      "source_editability": {
+        "collision_objects": [
+          "COL__ship.m2.standard__MainHull",
+          "COL__ship.m2.standard__Wing_-1",
+          "COL__ship.m2.standard__Engine_-1",
+          "COL__ship.m2.standard__Radiator_-1",
+          "COL__ship.m2.standard__Wing_1",
+          "COL__ship.m2.standard__Engine_1",
+          "COL__ship.m2.standard__Radiator_1",
+          "COL__ship.m2.standard__Bridge",
+          "COL__ship.m2.standard__Sensor",
+          "COL__ship.m2.standard__Tail",
+          "COL__ship.m2.standard__Socket_FixedForward",
+          "COL__ship.m2.standard__Socket_ExternalFixed",
+          "COL__ship.m2.standard__Socket_RotatingTurret"
+        ],
+        "destructive_join_used": false,
+        "destructive_modifier_apply_used": false,
+        "frames": [
+          {
+            "name": "ASSET__ship.m2.standard",
+            "role": "asset_root"
+          },
+          {
+            "name": "ASSET__ship.m2.standard",
+            "role": "asset_root"
+          },
+          {
+            "name": "HULL",
+            "role": "assembly"
+          },
+          {
+            "name": "BRIDGE",
+            "role": "assembly"
+          },
+          {
+            "name": "SENSOR_MAST",
+            "role": "assembly"
+          },
+          {
+            "name": "ENGINE_L",
+            "role": "assembly"
+          },
+          {
+            "name": "ENGINE_R",
+            "role": "assembly"
+          },
+          {
+            "name": "standard_fixed_forward",
+            "role": "hardpoint"
+          },
+          {
+            "name": "standard_external_fixed",
+            "role": "hardpoint"
+          },
+          {
+            "name": "standard_rotating_turret",
+            "role": "hardpoint"
+          }
+        ],
+        "mesh_object_transforms_applied": true,
+        "separate_mesh_parts": 433,
+        "shared_mesh_datablocks": [],
+        "single_editable_source_per_asset": true,
+        "unapplied_bevel_modifiers": 66,
+        "unapplied_triangulate_modifiers": 433
+      },
+      "source_sha256": "968f5fab715db7ce6533c12a65ae231c080302fe31089e85f29d456c09419655",
+      "status": "graybox",
+      "validation_schema_version": 1,
+      "verification": {
+        "automated_validation": "see verification.json",
+        "device_tested": false,
+        "headless_build": "passed",
+        "parent_review": "pending",
+        "persistent_source_check": "see source-verification.json",
+        "runtime_tested": false,
+        "runtime_verified": false,
+        "visual_self_review": "see visual-review.json"
+      }
+    },
+    {
+      "aliases": [
+        "weapon.turret_pulse_1.s",
+        "weapon.turret_pulse_1.s.h70",
+        "turret_pulse_module"
+      ],
+      "anchors": [],
+      "asset_id": "turret_pulse",
+      "bounds": {
+        "COLLISION": {
+          "max": [
+            1.0284051895141602,
+            2.6999998092651367,
+            2.5999999046325684
+          ],
+          "min": [
+            -1.0284051895141602,
+            -0.12500005960464478,
+            -2.5999999046325684
+          ]
+        },
+        "LOD0": {
+          "max": [
+            0.949999988079071,
+            2.4000000953674316,
+            2.5
+          ],
+          "min": [
+            -0.949999988079071,
+            -2.9802322387695312e-08,
+            -2.5
+          ]
+        },
+        "LOD1": {
+          "max": [
+            0.949999988079071,
+            2.4000000953674316,
+            2.5
+          ],
+          "min": [
+            -0.949999988079071,
+            -2.9802322387695312e-08,
+            -2.5
+          ]
+        },
+        "LOD2": {
+          "max": [
+            0.949999988079071,
+            2.4000000953674316,
+            2.5
+          ],
+          "min": [
+            -0.949999988079071,
+            -2.9802322387695312e-08,
+            -2.5
+          ]
+        },
+        "coordinate_system": "+Y up, -Z forward, +X right",
+        "units": "navpoint_world_units"
+      },
+      "category": "weapon",
+      "collision": {
+        "export_mode": "separate_*_collision.glb",
+        "parts": [
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__turret_pulse__Base",
+            "triangles": 20,
+            "vertices": 12
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__turret_pulse__YawHousing",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__turret_pulse__CompactEmitter",
+            "triangles": 12,
+            "vertices": 8
+          }
+        ],
+        "preview": "separate edge-wire proof; never solid in visible previews",
+        "runtime_file": "assets/runtime/reference/turret_pulse_collision.glb",
+        "runtime_usage": "collision_only_not_visible_render_geometry",
+        "sha256": "409a5afb973644391d6ac47849e296794a2430772e08e077677d2b038087f193",
+        "triangles": 44
+      },
+      "content_hash": "0d3b8fa94278ed80878e4d60087fda6f6c7b0824be29c0e5cc5ac12086e7d49b",
+      "content_hash_algorithm": "SHA-256",
+      "design": {
+        "features": [
+          "compact single pulse emitter",
+          "own H70 base and yaw housing",
+          "single canonical -Z muzzle at the catalog body front",
+          "small rear capacitor and cooling fins"
+        ],
+        "gameplay_values_inferred_from_optics": false,
+        "notes": [
+          "Rig limits describe only this editable graybox rig; simulation firing arcs remain authoritative and are not replaced.",
+          "No damage, mass or energy value is inferred from geometry."
+        ]
+      },
+      "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/reference/turret_pulse_s.json",
+      "generator_version": 1,
+      "hardpoints": [],
+      "license": {
+        "external_license": null,
+        "note": "Original geometry generated for Navpoint from the cited project specifications; no third-party mesh, texture or font and no external usage license is claimed.",
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lod": {
+        "LOD0": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/turret_pulse.lod0.glb",
+          "sha256": "0d3b8fa94278ed80878e4d60087fda6f6c7b0824be29c0e5cc5ac12086e7d49b",
+          "triangles": 1004,
+          "vertices": 552
+        },
+        "LOD1": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/turret_pulse.lod1.glb",
+          "sha256": "742d350349f943ff6c7b235627f8790ac995c310138612155a16d5b7b794b913",
+          "triangles": 592,
+          "vertices": 332
+        },
+        "LOD2": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/turret_pulse.lod2.glb",
+          "sha256": "552358784e625c6529ac3928f67475f590843f177914b606b1544c5f8f400bc6",
+          "triangles": 372,
+          "vertices": 204
+        }
+      },
+      "manifest_fragment": "assets/manifest.d/reference/turret_pulse.asset.json",
+      "materials": {
+        "atlas": null,
+        "items": [
+          {
+            "base_color_hex": "#20262B",
+            "emission_strength": 0.0,
+            "metallic": 0.52,
+            "name": "NP_DarkSteel",
+            "role": "dark_steel",
+            "roughness": 0.5
+          },
+          {
+            "base_color_hex": "#55C9E8",
+            "emission_strength": 2.2,
+            "metallic": 0.1,
+            "name": "NP_EngineCyan",
+            "role": "engine",
+            "roughness": 0.3
+          },
+          {
+            "base_color_hex": "#3A4148",
+            "emission_strength": 0.0,
+            "metallic": 0.18,
+            "name": "NP_Gunmetal",
+            "role": "gunmetal",
+            "roughness": 0.64
+          },
+          {
+            "base_color_hex": "#173B4D",
+            "emission_strength": 0.35,
+            "metallic": 0.38,
+            "name": "NP_SensorGlass",
+            "role": "sensor",
+            "roughness": 0.22
+          },
+          {
+            "base_color_hex": "#B8B9B2",
+            "emission_strength": 0.0,
+            "metallic": 0.16,
+            "name": "NP_WarmGrey",
+            "role": "warm_grey",
+            "roughness": 0.6
+          }
+        ],
+        "textures": [],
+        "uv_note": "Untextured constant PBR materials; no textured UVs required."
+      },
+      "mounts": [
+        {
+          "canonical_forward": "-Z",
+          "frame": "Mount",
+          "id": "Mount",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "mount_type": "RotatingTurret",
+          "parent": "ASSET__turret_pulse",
+          "role": "mount",
+          "transform_source": "asset_graybox_geometry"
+        }
+      ],
+      "muzzles": [
+        {
+          "frame": "MUZZLE_turret_pulse_0",
+          "id": "MUZZLE_turret_pulse_0",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            0.0,
+            0.0,
+            -2.5
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "PIVOT_PITCH",
+          "role": "emitter",
+          "transform_source": "asset_graybox_geometry"
+        }
+      ],
+      "output": "assets/runtime/reference/turret_pulse.lod0.glb",
+      "outputs": [
+        {
+          "bytes": 62692,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD0",
+          "path": "assets/runtime/reference/turret_pulse.lod0.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 10,
+          "sha256": "0d3b8fa94278ed80878e4d60087fda6f6c7b0824be29c0e5cc5ac12086e7d49b",
+          "source": "assets/blender/reference/turret_pulse.blend",
+          "source_part_count": 28
+        },
+        {
+          "bytes": 42052,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD1",
+          "path": "assets/runtime/reference/turret_pulse.lod1.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 10,
+          "sha256": "742d350349f943ff6c7b235627f8790ac995c310138612155a16d5b7b794b913",
+          "source": "assets/blender/reference/turret_pulse.blend",
+          "source_part_count": 21
+        },
+        {
+          "bytes": 30480,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD2",
+          "path": "assets/runtime/reference/turret_pulse.lod2.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 9,
+          "sha256": "552358784e625c6529ac3928f67475f590843f177914b606b1544c5f8f400bc6",
+          "source": "assets/blender/reference/turret_pulse.blend",
+          "source_part_count": 12
+        },
+        {
+          "bytes": 6360,
+          "derivation": "separate coarse collision nodes; no join",
+          "lod": "COLLISION",
+          "path": "assets/runtime/reference/turret_pulse_collision.glb",
+          "role": "collision",
+          "runtime_mesh_nodes": 3,
+          "sha256": "409a5afb973644391d6ac47849e296794a2430772e08e077677d2b038087f193",
+          "source": "assets/blender/reference/turret_pulse.blend",
+          "source_part_count": 3
+        }
+      ],
+      "pivots": [
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "convention": "right-handed positive about -Y; positive yaw aims toward +X",
+          "frame": "PIVOT_YAW",
+          "id": "PIVOT_YAW",
+          "local_position": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "max": 3.141592653589793,
+          "min": -3.141592653589793,
+          "parent": "Mount",
+          "rest": 0.0,
+          "role": "pivot_yaw",
+          "source": "asset_rig_graybox_not_simulation_limit"
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "convention": "right-handed positive about +X; positive pitch aims toward +Y",
+          "frame": "PIVOT_PITCH",
+          "id": "PIVOT_PITCH",
+          "local_position": [
+            0.0,
+            0.9,
+            0.0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "max": 1.0,
+          "min": -1.0,
+          "parent": "PIVOT_YAW",
+          "rest": 0.0,
+          "role": "pivot_pitch",
+          "source": "asset_rig_graybox_not_simulation_limit"
+        }
+      ],
+      "previews": [
+        {
+          "bytes": 220431,
+          "collision_display": "not_included",
+          "height": 480,
+          "path": "assets/previews/reference/turret_pulse.three_quarter.png",
+          "sha256": "bc12844d68d08eee20ec62978451e5c854a8f17446aaad69dc59480f2301c0d4",
+          "source": [
+            "assets/blender/reference/turret_pulse.blend"
+          ],
+          "view": "three_quarter",
+          "visible_hull_display": "runtime_materials",
+          "width": 640
+        }
+      ],
+      "schema_version": 1,
+      "simulation_note": "Canonical existing M2 identity is turret_pulse; weapon.turret_pulse_1.s is an alias. These references do not integrate or runtime-verify this new graybox GLB.",
+      "simulation_refs": [
+        "turret_pulse",
+        "TURRET_PULSE_WEAPON",
+        "TURRET_WEAPON_MODULE"
+      ],
+      "source": "assets/blender/reference/turret_pulse.blend",
+      "source_editability": {
+        "collision_objects": [
+          "COL__turret_pulse__Base",
+          "COL__turret_pulse__YawHousing",
+          "COL__turret_pulse__CompactEmitter"
+        ],
+        "destructive_join_used": false,
+        "destructive_modifier_apply_used": false,
+        "frames": [
+          {
+            "name": "ASSET__turret_pulse",
+            "role": "asset_root"
+          },
+          {
+            "name": "ASSET__turret_pulse",
+            "role": "asset_root"
+          },
+          {
+            "name": "Mount",
+            "role": "mount"
+          },
+          {
+            "name": "PIVOT_YAW",
+            "role": "pivot_yaw"
+          },
+          {
+            "name": "PIVOT_PITCH",
+            "role": "pivot_pitch"
+          },
+          {
+            "name": "MUZZLE_turret_pulse_0",
+            "role": "muzzle"
+          }
+        ],
+        "mesh_object_transforms_applied": true,
+        "separate_mesh_parts": 67,
+        "shared_mesh_datablocks": [],
+        "single_editable_source_per_asset": true,
+        "unapplied_bevel_modifiers": 5,
+        "unapplied_triangulate_modifiers": 67
+      },
+      "source_sha256": "0dea25e7bb2a67883032eb87767e7005fe2bd4631b462e1315937f5c562b2752",
+      "status": "graybox",
+      "validation_schema_version": 1,
+      "verification": {
+        "automated_validation": "see verification.json",
+        "device_tested": false,
+        "headless_build": "passed",
+        "parent_review": "pending",
+        "persistent_source_check": "see source-verification.json",
+        "runtime_tested": false,
+        "runtime_verified": false,
+        "visual_self_review": "see visual-review.json"
+      }
+    },
+    {
+      "aliases": [],
+      "anchors": [],
+      "asset_id": "weapon.turret_pulse_1.m",
+      "bounds": {
+        "COLLISION": {
+          "max": [
+            1.7999999523162842,
+            3.049999952316284,
+            3.5999999046325684
+          ],
+          "min": [
+            -1.7999999523162842,
+            -0.12500005960464478,
+            -4.5
+          ]
+        },
+        "LOD0": {
+          "max": [
+            1.3883213996887207,
+            2.7249999046325684,
+            3.424999952316284
+          ],
+          "min": [
+            -1.3883213996887207,
+            -5.960464477539063e-08,
+            -4.400000095367432
+          ]
+        },
+        "LOD1": {
+          "max": [
+            1.369789719581604,
+            2.7249999046325684,
+            3.424999952316284
+          ],
+          "min": [
+            -1.369789719581604,
+            -5.960464477539063e-08,
+            -4.400000095367432
+          ]
+        },
+        "LOD2": {
+          "max": [
+            1.369789719581604,
+            2.7249999046325684,
+            3.424999952316284
+          ],
+          "min": [
+            -1.369789719581604,
+            -5.960464477539063e-08,
+            -4.400000095367432
+          ]
+        },
+        "coordinate_system": "+Y up, -Z forward, +X right",
+        "units": "navpoint_world_units"
+      },
+      "category": "weapon",
+      "collision": {
+        "export_mode": "separate_*_collision.glb",
+        "parts": [
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.m__Base",
+            "triangles": 20,
+            "vertices": 12
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.m__YawHousing",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.m__MantletAndFeeds",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.m__Emitter_0",
+            "triangles": 20,
+            "vertices": 12
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.m__Emitter_1",
+            "triangles": 20,
+            "vertices": 12
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.m__Recoil",
+            "triangles": 12,
+            "vertices": 8
+          }
+        ],
+        "preview": "separate edge-wire proof; never solid in visible previews",
+        "runtime_file": "assets/runtime/reference/weapon.turret_pulse_1.m_collision.glb",
+        "runtime_usage": "collision_only_not_visible_render_geometry",
+        "sha256": "8bbce67424d48fdde4c4da43c1e1ecb2bdc0dcb70cc0b346347f9b4d64f3e52c",
+        "triangles": 96
+      },
+      "content_hash": "b328af8e92d71b994b861a8e751408e3a68975207b023b9180f7cbe41f09ca27",
+      "content_hash_algorithm": "SHA-256",
+      "design": {
+        "features": [
+          "distinct widened armored mantlet",
+          "two emitters and two geometric -Z muzzle frames",
+          "twin recoil rods and rear bridge",
+          "two energy conduits and capacitor housings"
+        ],
+        "gameplay_values_inferred_from_optics": false,
+        "notes": [
+          "M is a new assembly, not a uniformly scaled S.",
+          "Rig limits are graybox metadata only; no simulation firing arc or module approval is invented.",
+          "No damage, mass or energy value is inferred from geometry."
+        ]
+      },
+      "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/reference/turret_pulse_m.json",
+      "generator_version": 1,
+      "hardpoints": [],
+      "license": {
+        "external_license": null,
+        "note": "Original geometry generated for Navpoint from the cited project specifications; no third-party mesh, texture or font and no external usage license is claimed.",
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lod": {
+        "LOD0": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/weapon.turret_pulse_1.m.lod0.glb",
+          "sha256": "b328af8e92d71b994b861a8e751408e3a68975207b023b9180f7cbe41f09ca27",
+          "triangles": 1488,
+          "vertices": 804
+        },
+        "LOD1": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/weapon.turret_pulse_1.m.lod1.glb",
+          "sha256": "e8696160db954299f4ecfe94bb575dca2db19c1db38566ebd40b066eaedabb3e",
+          "triangles": 928,
+          "vertices": 512
+        },
+        "LOD2": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/weapon.turret_pulse_1.m.lod2.glb",
+          "sha256": "c483e78dfc2f8b3ac379ab5008fb6fddce769c91a768fe608bc445fb04b530c4",
+          "triangles": 688,
+          "vertices": 380
+        }
+      },
+      "manifest_fragment": "assets/manifest.d/reference/weapon.turret_pulse_1.m.asset.json",
+      "materials": {
+        "atlas": null,
+        "items": [
+          {
+            "base_color_hex": "#20262B",
+            "emission_strength": 0.0,
+            "metallic": 0.52,
+            "name": "NP_DarkSteel",
+            "role": "dark_steel",
+            "roughness": 0.5
+          },
+          {
+            "base_color_hex": "#55C9E8",
+            "emission_strength": 2.2,
+            "metallic": 0.1,
+            "name": "NP_EngineCyan",
+            "role": "engine",
+            "roughness": 0.3
+          },
+          {
+            "base_color_hex": "#3A4148",
+            "emission_strength": 0.0,
+            "metallic": 0.18,
+            "name": "NP_Gunmetal",
+            "role": "gunmetal",
+            "roughness": 0.64
+          },
+          {
+            "base_color_hex": "#173B4D",
+            "emission_strength": 0.35,
+            "metallic": 0.38,
+            "name": "NP_SensorGlass",
+            "role": "sensor",
+            "roughness": 0.22
+          },
+          {
+            "base_color_hex": "#4C78A8",
+            "emission_strength": 0.0,
+            "metallic": 0.2,
+            "name": "NP_UtilityBlue",
+            "role": "utility",
+            "roughness": 0.55
+          },
+          {
+            "base_color_hex": "#B8B9B2",
+            "emission_strength": 0.0,
+            "metallic": 0.16,
+            "name": "NP_WarmGrey",
+            "role": "warm_grey",
+            "roughness": 0.6
+          }
+        ],
+        "textures": [],
+        "uv_note": "Untextured constant PBR materials; no textured UVs required."
+      },
+      "mounts": [
+        {
+          "canonical_forward": "-Z",
+          "frame": "Mount",
+          "id": "Mount",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "mount_type": "RotatingTurret",
+          "parent": "ASSET__weapon.turret_pulse_1.m",
+          "role": "mount",
+          "transform_source": "asset_graybox_geometry"
+        }
+      ],
+      "muzzles": [
+        {
+          "frame": "MUZZLE_weapon.turret_pulse_1.m_0",
+          "id": "MUZZLE_weapon.turret_pulse_1.m_0",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            -0.45,
+            0.0,
+            -4.4
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "PIVOT_PITCH",
+          "role": "emitter",
+          "transform_source": "asset_graybox_geometry"
+        },
+        {
+          "frame": "MUZZLE_weapon.turret_pulse_1.m_1",
+          "id": "MUZZLE_weapon.turret_pulse_1.m_1",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            0.45,
+            0.0,
+            -4.4
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "PIVOT_PITCH",
+          "role": "emitter",
+          "transform_source": "asset_graybox_geometry"
+        }
+      ],
+      "output": "assets/runtime/reference/weapon.turret_pulse_1.m.lod0.glb",
+      "outputs": [
+        {
+          "bytes": 88080,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD0",
+          "path": "assets/runtime/reference/weapon.turret_pulse_1.m.lod0.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 11,
+          "sha256": "b328af8e92d71b994b861a8e751408e3a68975207b023b9180f7cbe41f09ca27",
+          "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
+          "source_part_count": 35
+        },
+        {
+          "bytes": 60184,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD1",
+          "path": "assets/runtime/reference/weapon.turret_pulse_1.m.lod1.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 11,
+          "sha256": "e8696160db954299f4ecfe94bb575dca2db19c1db38566ebd40b066eaedabb3e",
+          "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
+          "source_part_count": 29
+        },
+        {
+          "bytes": 48244,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD2",
+          "path": "assets/runtime/reference/weapon.turret_pulse_1.m.lod2.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 10,
+          "sha256": "c483e78dfc2f8b3ac379ab5008fb6fddce769c91a768fe608bc445fb04b530c4",
+          "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
+          "source_part_count": 23
+        },
+        {
+          "bytes": 11280,
+          "derivation": "separate coarse collision nodes; no join",
+          "lod": "COLLISION",
+          "path": "assets/runtime/reference/weapon.turret_pulse_1.m_collision.glb",
+          "role": "collision",
+          "runtime_mesh_nodes": 6,
+          "sha256": "8bbce67424d48fdde4c4da43c1e1ecb2bdc0dcb70cc0b346347f9b4d64f3e52c",
+          "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
+          "source_part_count": 6
+        }
+      ],
+      "pivots": [
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "convention": "right-handed positive about -Y; positive yaw aims toward +X",
+          "frame": "PIVOT_YAW",
+          "id": "PIVOT_YAW",
+          "local_position": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "max": 3.141592653589793,
+          "min": -3.141592653589793,
+          "parent": "Mount",
+          "rest": 0.0,
+          "role": "pivot_yaw",
+          "source": "asset_rig_graybox_not_simulation_limit"
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "convention": "right-handed positive about +X; positive pitch aims toward +Y",
+          "frame": "PIVOT_PITCH",
+          "id": "PIVOT_PITCH",
+          "local_position": [
+            0.0,
+            1.15,
+            0.0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "max": 1.0,
+          "min": -1.0,
+          "parent": "PIVOT_YAW",
+          "rest": 0.0,
+          "role": "pivot_pitch",
+          "source": "asset_rig_graybox_not_simulation_limit"
+        }
+      ],
+      "previews": [
+        {
+          "bytes": 224317,
+          "collision_display": "not_included",
+          "height": 480,
+          "path": "assets/previews/reference/weapon.turret_pulse_1.m.three_quarter.png",
+          "sha256": "ca00030d79dca65fd138d02458a752b6e54c60455ed52ea30fa70bebb16ff017",
+          "source": [
+            "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+          ],
+          "view": "three_quarter",
+          "visible_hull_display": "runtime_materials",
+          "width": 640
+        }
+      ],
+      "schema_version": 1,
+      "simulation_note": "Universal Turret Pulse 1 M is a catalog concept without its own simulation weapon/module definition; no compatibility or gameplay implementation is claimed.",
+      "simulation_refs": [],
+      "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
+      "source_editability": {
+        "collision_objects": [
+          "COL__weapon.turret_pulse_1.m__Base",
+          "COL__weapon.turret_pulse_1.m__YawHousing",
+          "COL__weapon.turret_pulse_1.m__MantletAndFeeds",
+          "COL__weapon.turret_pulse_1.m__Emitter_0",
+          "COL__weapon.turret_pulse_1.m__Emitter_1",
+          "COL__weapon.turret_pulse_1.m__Recoil"
+        ],
+        "destructive_join_used": false,
+        "destructive_modifier_apply_used": false,
+        "frames": [
+          {
+            "name": "ASSET__weapon.turret_pulse_1.m",
+            "role": "asset_root"
+          },
+          {
+            "name": "ASSET__weapon.turret_pulse_1.m",
+            "role": "asset_root"
+          },
+          {
+            "name": "Mount",
+            "role": "mount"
+          },
+          {
+            "name": "PIVOT_YAW",
+            "role": "pivot_yaw"
+          },
+          {
+            "name": "PIVOT_PITCH",
+            "role": "pivot_pitch"
+          },
+          {
+            "name": "MUZZLE_weapon.turret_pulse_1.m_0",
+            "role": "muzzle"
+          },
+          {
+            "name": "MUZZLE_weapon.turret_pulse_1.m_1",
+            "role": "muzzle"
+          }
+        ],
+        "mesh_object_transforms_applied": true,
+        "separate_mesh_parts": 97,
+        "shared_mesh_datablocks": [],
+        "single_editable_source_per_asset": true,
+        "unapplied_bevel_modifiers": 11,
+        "unapplied_triangulate_modifiers": 97
+      },
+      "source_sha256": "2b831d0139ef8693aee511d20a3daf2d26b9e2438257bdbf9a6674ce2cde3261",
+      "status": "graybox",
+      "validation_schema_version": 1,
+      "verification": {
+        "automated_validation": "see verification.json",
+        "device_tested": false,
+        "headless_build": "passed",
+        "parent_review": "pending",
+        "persistent_source_check": "see source-verification.json",
+        "runtime_tested": false,
+        "runtime_verified": false,
+        "visual_self_review": "see visual-review.json"
+      }
+    },
+    {
+      "aliases": [],
+      "anchors": [],
+      "asset_id": "weapon.turret_pulse_1.l",
+      "bounds": {
+        "COLLISION": {
+          "max": [
+            2.299999952316284,
+            4.150000095367432,
+            3.9000000953674316
+          ],
+          "min": [
+            -2.299999952316284,
+            -0.12500008940696716,
+            -5.599999904632568
+          ]
+        },
+        "LOD0": {
+          "max": [
+            2.0,
+            3.625,
+            3.7749998569488525
+          ],
+          "min": [
+            -2.0,
+            -8.940696716308594e-08,
+            -5.590000152587891
+          ]
+        },
+        "LOD1": {
+          "max": [
+            2.0,
+            3.625,
+            3.7749998569488525
+          ],
+          "min": [
+            -2.0,
+            -8.940696716308594e-08,
+            -5.590000152587891
+          ]
+        },
+        "LOD2": {
+          "max": [
+            2.0,
+            3.625,
+            3.7749998569488525
+          ],
+          "min": [
+            -2.0,
+            -8.940696716308594e-08,
+            -5.590000152587891
+          ]
+        },
+        "coordinate_system": "+Y up, -Z forward, +X right",
+        "units": "navpoint_world_units"
+      },
+      "category": "weapon",
+      "collision": {
+        "export_mode": "separate_*_collision.glb",
+        "parts": [
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.l__Base",
+            "triangles": 20,
+            "vertices": 12
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.l__YawHousing",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.l__HeavyMantletAndFeeds",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.l__ProjectorCore_0",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.l__ProjectorCore_1",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.l__ProjectorCore_2",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.l__ProjectorCore_3",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__weapon.turret_pulse_1.l__HeavyRecoil",
+            "triangles": 12,
+            "vertices": 8
+          }
+        ],
+        "preview": "separate edge-wire proof; never solid in visible previews",
+        "runtime_file": "assets/runtime/reference/weapon.turret_pulse_1.l_collision.glb",
+        "runtime_usage": "collision_only_not_visible_render_geometry",
+        "sha256": "315894f9f9d489a8e6ca8873f8f51ebba5021878fe23991dc7695646a628d9df",
+        "triangles": 104
+      },
+      "content_hash": "0060ddb36c55bf5fe36b6637de07ce219b410aaa12aa90ffe77ff18d8e85abb8",
+      "content_hash_algorithm": "SHA-256",
+      "design": {
+        "features": [
+          "heavy dual-race turret rotating ring with widened yaw support",
+          "rectangular 2x2 multi-core projector with four open emitter cassettes and four geometric -Z muzzle frames",
+          "wide reinforced mantlet with separate cheek and top/bottom armor",
+          "independent left/right recoil rails, cylinders and rear bridges",
+          "separate dual-bank energy conduits, core distributors, capacitors and restrained status strips"
+        ],
+        "gameplay_values_inferred_from_optics": false,
+        "notes": [
+          "L is a new rectangular multi-core assembly, not a uniformly scaled M or S and not a single heavy barrel.",
+          "The four muzzle frames describe geometry only; no per-core ballistic or firing logic is implemented.",
+          "Rig limits are graybox metadata only; no simulation firing arc or module approval is invented.",
+          "No damage, mass or energy value is inferred from geometry."
+        ]
+      },
+      "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/reference/turret_pulse_l.json",
+      "generator_version": 1,
+      "hardpoints": [],
+      "license": {
+        "external_license": null,
+        "note": "Original geometry generated for Navpoint from the cited project specifications; no third-party mesh, texture or font and no external usage license is claimed.",
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lod": {
+        "LOD0": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/weapon.turret_pulse_1.l.lod0.glb",
+          "sha256": "0060ddb36c55bf5fe36b6637de07ce219b410aaa12aa90ffe77ff18d8e85abb8",
+          "triangles": 1952,
+          "vertices": 1144
+        },
+        "LOD1": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/weapon.turret_pulse_1.l.lod1.glb",
+          "sha256": "c55d5b6ae97abf5ca5826a9be2d702ce0c361e136736a51c685a3cc26f530fd3",
+          "triangles": 1212,
+          "vertices": 752
+        },
+        "LOD2": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/reference/weapon.turret_pulse_1.l.lod2.glb",
+          "sha256": "a50ec13b821b6e5d849f18aa019d7ccbd505d4268b2c375d306ff728b103a26b",
+          "triangles": 776,
+          "vertices": 484
+        }
+      },
+      "manifest_fragment": "assets/manifest.d/reference/weapon.turret_pulse_1.l.asset.json",
+      "materials": {
+        "atlas": null,
+        "items": [
+          {
+            "base_color_hex": "#20262B",
+            "emission_strength": 0.0,
+            "metallic": 0.52,
+            "name": "NP_DarkSteel",
+            "role": "dark_steel",
+            "roughness": 0.5
+          },
+          {
+            "base_color_hex": "#55C9E8",
+            "emission_strength": 2.2,
+            "metallic": 0.1,
+            "name": "NP_EngineCyan",
+            "role": "engine",
+            "roughness": 0.3
+          },
+          {
+            "base_color_hex": "#3A4148",
+            "emission_strength": 0.0,
+            "metallic": 0.18,
+            "name": "NP_Gunmetal",
+            "role": "gunmetal",
+            "roughness": 0.64
+          },
+          {
+            "base_color_hex": "#4C78A8",
+            "emission_strength": 0.0,
+            "metallic": 0.2,
+            "name": "NP_UtilityBlue",
+            "role": "utility",
+            "roughness": 0.55
+          },
+          {
+            "base_color_hex": "#B8B9B2",
+            "emission_strength": 0.0,
+            "metallic": 0.16,
+            "name": "NP_WarmGrey",
+            "role": "warm_grey",
+            "roughness": 0.6
+          }
+        ],
+        "textures": [],
+        "uv_note": "Untextured constant PBR materials; no textured UVs required."
+      },
+      "mounts": [
+        {
+          "canonical_forward": "-Z",
+          "frame": "Mount",
+          "id": "Mount",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "mount_type": "RotatingTurret",
+          "parent": "ASSET__weapon.turret_pulse_1.l",
+          "role": "mount",
+          "transform_source": "asset_graybox_geometry"
+        }
+      ],
+      "muzzles": [
+        {
+          "frame": "MUZZLE_weapon.turret_pulse_1.l_0",
+          "id": "MUZZLE_weapon.turret_pulse_1.l_0",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            -0.72,
+            -0.52,
+            -5.5
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "PIVOT_PITCH",
+          "role": "emitter",
+          "transform_source": "asset_graybox_geometry"
+        },
+        {
+          "frame": "MUZZLE_weapon.turret_pulse_1.l_1",
+          "id": "MUZZLE_weapon.turret_pulse_1.l_1",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            0.72,
+            -0.52,
+            -5.5
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "PIVOT_PITCH",
+          "role": "emitter",
+          "transform_source": "asset_graybox_geometry"
+        },
+        {
+          "frame": "MUZZLE_weapon.turret_pulse_1.l_2",
+          "id": "MUZZLE_weapon.turret_pulse_1.l_2",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            -0.72,
+            0.52,
+            -5.5
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "PIVOT_PITCH",
+          "role": "emitter",
+          "transform_source": "asset_graybox_geometry"
+        },
+        {
+          "frame": "MUZZLE_weapon.turret_pulse_1.l_3",
+          "id": "MUZZLE_weapon.turret_pulse_1.l_3",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            0.72,
+            0.52,
+            -5.5
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "PIVOT_PITCH",
+          "role": "emitter",
+          "transform_source": "asset_graybox_geometry"
+        }
+      ],
+      "output": "assets/runtime/reference/weapon.turret_pulse_1.l.lod0.glb",
+      "outputs": [
+        {
+          "bytes": 117292,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD0",
+          "path": "assets/runtime/reference/weapon.turret_pulse_1.l.lod0.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 10,
+          "sha256": "0060ddb36c55bf5fe36b6637de07ce219b410aaa12aa90ffe77ff18d8e85abb8",
+          "source": "assets/blender/reference/weapon.turret_pulse_1.l.blend",
+          "source_part_count": 86
+        },
+        {
+          "bytes": 76928,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD1",
+          "path": "assets/runtime/reference/weapon.turret_pulse_1.l.lod1.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 10,
+          "sha256": "c55d5b6ae97abf5ca5826a9be2d702ce0c361e136736a51c685a3cc26f530fd3",
+          "source": "assets/blender/reference/weapon.turret_pulse_1.l.blend",
+          "source_part_count": 75
+        },
+        {
+          "bytes": 54624,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD2",
+          "path": "assets/runtime/reference/weapon.turret_pulse_1.l.lod2.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 10,
+          "sha256": "a50ec13b821b6e5d849f18aa019d7ccbd505d4268b2c375d306ff728b103a26b",
+          "source": "assets/blender/reference/weapon.turret_pulse_1.l.blend",
+          "source_part_count": 50
+        },
+        {
+          "bytes": 13476,
+          "derivation": "separate coarse collision nodes; no join",
+          "lod": "COLLISION",
+          "path": "assets/runtime/reference/weapon.turret_pulse_1.l_collision.glb",
+          "role": "collision",
+          "runtime_mesh_nodes": 8,
+          "sha256": "315894f9f9d489a8e6ca8873f8f51ebba5021878fe23991dc7695646a628d9df",
+          "source": "assets/blender/reference/weapon.turret_pulse_1.l.blend",
+          "source_part_count": 8
+        }
+      ],
+      "pivots": [
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "convention": "right-handed positive about -Y; positive yaw aims toward +X",
+          "frame": "PIVOT_YAW",
+          "id": "PIVOT_YAW",
+          "local_position": [
+            0.0,
+            0.8,
+            0.0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "max": 3.141592653589793,
+          "min": -3.141592653589793,
+          "parent": "Mount",
+          "rest": 0.0,
+          "role": "pivot_yaw",
+          "source": "asset_rig_graybox_not_simulation_limit"
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "convention": "right-handed positive about +X; positive pitch aims toward +Y",
+          "frame": "PIVOT_PITCH",
+          "id": "PIVOT_PITCH",
+          "local_position": [
+            0.0,
+            1.55,
+            0.0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "max": 1.0,
+          "min": -1.0,
+          "parent": "PIVOT_YAW",
+          "rest": 0.0,
+          "role": "pivot_pitch",
+          "source": "asset_rig_graybox_not_simulation_limit"
+        }
+      ],
+      "previews": [
+        {
+          "bytes": 241075,
+          "collision_display": "not_included",
+          "height": 480,
+          "path": "assets/previews/reference/weapon.turret_pulse_1.l.three_quarter.png",
+          "sha256": "17d70604bbbcfaa139a000211dd18a93b0574f39fe115ddf0e6a1eb118c9b2e9",
+          "source": [
+            "assets/blender/reference/weapon.turret_pulse_1.l.blend"
+          ],
+          "view": "three_quarter",
+          "visible_hull_display": "runtime_materials",
+          "width": 640
+        }
+      ],
+      "schema_version": 1,
+      "simulation_note": "Universal Turret Pulse 1 L is a catalog concept without its own simulation weapon/module definition; no compatibility or gameplay implementation is claimed.",
+      "simulation_refs": [],
+      "source": "assets/blender/reference/weapon.turret_pulse_1.l.blend",
+      "source_editability": {
+        "collision_objects": [
+          "COL__weapon.turret_pulse_1.l__Base",
+          "COL__weapon.turret_pulse_1.l__YawHousing",
+          "COL__weapon.turret_pulse_1.l__HeavyMantletAndFeeds",
+          "COL__weapon.turret_pulse_1.l__ProjectorCore_0",
+          "COL__weapon.turret_pulse_1.l__ProjectorCore_1",
+          "COL__weapon.turret_pulse_1.l__ProjectorCore_2",
+          "COL__weapon.turret_pulse_1.l__ProjectorCore_3",
+          "COL__weapon.turret_pulse_1.l__HeavyRecoil"
+        ],
+        "destructive_join_used": false,
+        "destructive_modifier_apply_used": false,
+        "frames": [
+          {
+            "name": "ASSET__weapon.turret_pulse_1.l",
+            "role": "asset_root"
+          },
+          {
+            "name": "ASSET__weapon.turret_pulse_1.l",
+            "role": "asset_root"
+          },
+          {
+            "name": "Mount",
+            "role": "mount"
+          },
+          {
+            "name": "PIVOT_YAW",
+            "role": "pivot_yaw"
+          },
+          {
+            "name": "PIVOT_PITCH",
+            "role": "pivot_pitch"
+          },
+          {
+            "name": "MUZZLE_weapon.turret_pulse_1.l_0",
+            "role": "muzzle"
+          },
+          {
+            "name": "MUZZLE_weapon.turret_pulse_1.l_1",
+            "role": "muzzle"
+          },
+          {
+            "name": "MUZZLE_weapon.turret_pulse_1.l_2",
+            "role": "muzzle"
+          },
+          {
+            "name": "MUZZLE_weapon.turret_pulse_1.l_3",
+            "role": "muzzle"
+          }
+        ],
+        "mesh_object_transforms_applied": true,
+        "separate_mesh_parts": 225,
+        "shared_mesh_datablocks": [],
+        "single_editable_source_per_asset": true,
+        "unapplied_bevel_modifiers": 11,
+        "unapplied_triangulate_modifiers": 225
+      },
+      "source_sha256": "a322c3f3c6288149a87a8dc01b6ed5854cdd35ec51c28f4b61f2cb18a716206e",
+      "status": "graybox",
+      "validation_schema_version": 1,
+      "verification": {
+        "automated_validation": "see verification.json",
+        "device_tested": false,
+        "headless_build": "passed",
+        "parent_review": "pending",
+        "persistent_source_check": "see source-verification.json",
+        "runtime_tested": false,
+        "runtime_verified": false,
+        "visual_self_review": "see visual-review.json"
+      }
+    }
+  ],
+  "group": "reference",
+  "schema_version": 1,
+  "shared_previews": [
+    {
+      "bytes": 360660,
+      "collision_display": "not_included",
+      "description": "Common orthographic scale; left to right S (turret_pulse), M and L; preview-only instances, not additional assets.",
+      "height": 480,
+      "path": "assets/previews/reference/turret_pulse.size_comparison.png",
+      "sha256": "cbbf0c334135979fea96bfafe4a52c48e84537fe439c945dde048024c6a36554",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend",
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend",
+        "assets/blender/reference/weapon.turret_pulse_1.l.blend"
+      ],
+      "view": "comparison",
+      "visible_hull_display": "runtime_materials",
+      "width": 960
+    }
+  ],
+  "status_note": "All entries are graybox or in_review only; no runtime integration or device verification is implied.",
+  "verification_files": {
+    "automated": "assets/manifest.d/reference/verification.json",
+    "persistent_sources": "assets/manifest.d/reference/source-verification.json",
+    "reproducibility": "assets/manifest.d/reference/reproducibility.json",
+    "visual_self_review": "assets/manifest.d/reference/visual-review.json"
+  }
+}

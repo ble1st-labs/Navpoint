@@ -1,0 +1,41 @@
+{
+  "asset_id": "ship.concept.05.pfeil",
+  "branch": "docs/game-asset-design",
+  "device_tested": false,
+  "limits": [
+    "Nur visuelle Selbstprüfung der finalen Standbilder und temporärer Detail-Crops; kein Parent-Design-Review und keine Asset-Freigabe. Der Asset-Status bleibt graybox.",
+    "Kein Laufzeittest im Navpoint-Viewer oder in Bevy und kein Galaxy-A15-/Touch-/Performance-Test; runtime_verified bleibt false.",
+    "Die Kollisionsview zeigt grobe orange Authoring-Boxkanten einschließlich bewusster innerer Überlappungen, keine sichtbare Hull und keine Hull-Triangulation.",
+    "Ein bit-identischer Reproducibility-Wiederholtest wurde nicht durchgeführt und wird nicht behauptet.",
+    "Aus der Optik werden keine Schaden-, Masse-, Energie-, Ballistik-, Munitions- oder Kompatibilitätswerte abgeleitet."
+  ],
+  "notes": [
+    "three_quarter: Die finale 36-Unit-Form liest als ein zusammenhängender langer gepanzerter Pfeil mit zulaufender Nase, nach hinten gezogenen Traglinien und zwei großen Hecktriebwerken. Beide Fixed-Bays sind als vertiefte, innen gerahmte Öffnungen in der gemeinsamen Bugpanzerung sichtbar; keine montierten Waffen, Außenringe, Missile- oder Utility-Aufnahmen.",
+    "Side: Die Hülle bleibt lang und bündig, ohne klotzartige Bay-Anbauten. Wenige Servicepanels, die erhöhte BRIDGE mit Viewport/Sensorik und der seitliche Zugang sind erkennbar. Frühere klotzige Bay-Paneele und die Verdeckung des fernen Schachts wurden korrigiert und die finalen Bilder erneut geprüft.",
+    "debug_collision: Ausschließlich die groben orange Basiskanten der elf Kollisionsboxen auf ruhigem Hintergrund; sichtbare Hull und deren Triangulation sind vollständig ausgeblendet. Die Boxen überbrücken die Bay-Öffnungen nur im Kollisionsproxy.",
+    "debug_hardpoints: Einfarbiger Ghost-Hull mit den job-abgeleiteten, getrennten Labels F0/F1 und freien gerichteten -Z-Pfeilen an beiden physischen Schächten. Keine Kollisionskanten, keine montierten Waffen und keine Muzzles.",
+    "Alle vier finalen PNGs wurden nach dem letzten Build und der Finalize direkt mit read_file gesichtet. Vergrößerte temporäre Crops von beiden Bug-Bays, BRIDGE und Triebwerken wurden ebenfalls mit read_file geprüft; sie liegen außerhalb des Repos. Keine zentrale Detailkamera war dafür nötig und keine Shared-Pipeline-Datei wurde geändert.",
+    "In den finalen Views wurden keine leeren Bilder, verdeckten Hardpoint-Pfeile, Labelüberlappungen, offensichtlichen Normalfehler oder störenden Z-Fighting-Artefakte festgestellt. Die Bewertung bezieht sich auf diese Graybox-Standbilder, nicht auf eine Laufzeit- oder Geräteabnahme.",
+    "Längenabweichung 36 statt 22 World Units (+14) und beide Frame-Transforms bleiben ausschließlich als catalog_proposal aus data.rs dokumentiert; keine simulation_definition und keine Rust-/Simulationsänderung."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_collision.png": "857edfeedf3cfdd8a204e3d2165b88420111cb813ee627b887f033aff99e1f9f",
+    "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_hardpoints.png": "2ed1e9c95a044fcacb978ec88938b34db2c85c8f88aa8505be3b1a9e9b4a75d1",
+    "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.side.png": "0651fc9e8ae56be76719522c7e5a2be652046bc032308348ddff6c08e9aae1ff",
+    "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.three_quarter.png": "bd3ea452fdbd8ecab009657835f1c238a07e5fd099f20419cf24b8805917ed2c"
+  },
+  "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+  "review_scope": "visual_self_review_only_parent_review_pending",
+  "reviewed_at_utc": "2026-12-26T13:39:26.694Z",
+  "reviewed_previews": [
+    "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.three_quarter.png",
+    "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.side.png",
+    "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_collision.png",
+    "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_hardpoints.png"
+  ],
+  "reviewer": "Navpoint Blender-Design-Subagent; direkte read_file-Sichtung aller vier finalen PNGs sowie vergrößerter Bug-, Brücken- und Triebwerks-Crops",
+  "runtime_verified": false,
+  "source_sha256": "b95942be4377cb7e8822f627e25d8c62b4a5bc0ee04c56ca8fd9fc73b6bb4fd0",
+  "stand_note": "Uncommitted working tree; HEAD identifiziert die Basis, die Preview- und Source-SHA-256-Werte den final gesichteten Binärinhalt. Kein Reproducibility-Wiederholtest behauptet.",
+  "status": "passed"
+}

@@ -1,0 +1,585 @@
+{
+  "aliases": [
+    "scout",
+    "ship.scout",
+    "scout_class"
+  ],
+  "anchors": [],
+  "asset_id": "ship.m2.scout",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        13.199999809265137,
+        8.199999809265137,
+        25.25
+      ],
+      "min": [
+        -13.199999809265137,
+        -1.7999999523162842,
+        -15.59999942779541
+      ]
+    },
+    "LOD0": {
+      "max": [
+        13.0,
+        7.99257230758667,
+        25.0
+      ],
+      "min": [
+        -13.0,
+        -1.5299999713897705,
+        -15.0
+      ]
+    },
+    "LOD1": {
+      "max": [
+        13.0,
+        8.0,
+        25.0
+      ],
+      "min": [
+        -13.0,
+        -1.5299999713897705,
+        -15.0
+      ]
+    },
+    "LOD2": {
+      "max": [
+        13.0,
+        8.0,
+        25.0
+      ],
+      "min": [
+        -13.0,
+        -1.2999999523162842,
+        -15.0
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__MainHull",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__NoseBay",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__Wing_L",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__WingSensor_L",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__Engine_L",
+        "triangles": 28,
+        "vertices": 16
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__Radiator_L",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__Wing_R",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__WingSensor_R",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__Engine_R",
+        "triangles": 28,
+        "vertices": 16
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__Radiator_R",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__Bridge",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__DorsalSensor",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__Tail",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__PropulsionCrosshead",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.m2.scout__ExternalBay",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/ship_scout/ship.m2.scout_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "86a95a188c728f7e588ee990b76c50a1b683d52d9aae4e0e2be9b8527c9cb862",
+    "triangles": 212
+  },
+  "content_hash": "e2c034f3e8462697490590485e4a3b39f90ea70a83b81fec1b2a6339b4b3503d",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Längenabweichung ausdrücklich dokumentiert: 40 statt data.rs 28 World-Units (+12, ca. 42,857 %); Nase z=-15 statt -14, Heck z=25 statt 14. Ursprung und SCOUT_HARDPOINTS bleiben unverändert; keine neue Simulationsangabe.",
+      "Lange leichte Pfeilform mit neun Rumpf-Loftsektionen, zulaufender Nase und nach hinten bis z=25 ausgezogenen Trag-/Rumpflinien; keine Standard-Kopie und kein Ringflügel.",
+      "FixedForward als echte nach vorn öffnende Bug-Bay aus acht editierbaren Fairing-Paneelen, eingelassenem Rechteckrahmen, Innenwänden, Führungsschienen, Klemmbacken, Energie-/Data-Anschluss und innenliegender -Z-Marke.",
+      "Rotierender External-Platz als vertiefter Slew-Kranz in einem lang ausgezogenen tropfenförmigen Dorsalfairing bei exakt (8,1.5,6); physische Bauteile ragen nicht über die lokale Frame-Ebene y=0 hinaus. Keine Außenringe, SupportLegs oder Außenkassette.",
+      "Zwei Triebwerke mit Radius 1.5 und Länge 5 bilden beim Design-Transform z=22 ein großes Heckcluster; die Positionsabweichung vom Baseline z=12 ist nur Graybox-Geometrie.",
+      "Erhöhte BRIDGE mit Viewport, Dachsensor und Zugang; große paarige Flügelsensoren und Dorsalsensorik; kleine Radiatoren und minimale Panzerung.",
+      "Stilreferenz /home/gerd/space-adventure@18c7e717c8bccf218556fd0eb0454be7ee34676b: falcon/corsair/swift/destroyer-Bilder und -Funktionen sowie tools/blender/README.md gelesen; nur Formideen, keine Binärdateien, Maßstäbe oder Spielwerte übernommen.",
+      "Keine montierten Waffen, Weapon-Mounts, Pivots oder Muzzles; Debuggeometrie ausschließlich in DEBUG. Kein destruktiver Boolean/Join/Modifier-Apply.",
+      "15 grobe Kollisionskörper umschließen die sichtbaren LOD0-Bounds und dürfen Bay-Öffnungen grob überbrücken; separate Kollisionsdatei und Edge-only-Preview."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Verbindliche Längenabweichung zur bisherigen data.rs-Geometrie: Das Graybox-Asset ist 40 statt 28 World-Units lang (+12, ca. 42,857 %). Die Nase liegt bei z=-15 statt -14, das Heck bei z=25 statt 14; die Verlängerung erfolgt überwiegend nach hinten (+Z), mit einem kleinen lokalen Bugfairing um den unveränderten Fixed-Frame.",
+      "Modellursprung und beide M2-Hardpoint-IDs/Transforms bleiben exakt aus SCOUT_HARDPOINTS und simulation_definition. Die neue Hülle wird um diese Frames geformt; es werden keine Frames aus optischen Gründen verschoben und keine Rust-/Simulationswerte geändert oder neu behauptet.",
+      "Eigenständige lange, leichte militärische Pfeilform mit zulaufender Nase, Rauten-Loft, nach hinten ausgezogenen Trag-/Rumpflinien, großem Heckantrieb, großen Sensoren, minimaler Panzerung und kleinen Radiatoren; keine Standard-Kopie und kein Klotz.",
+      "FixedForward ist eine nach vorn öffnende, vertiefte Bug-Bay: separate Hüllenpaneele um die Öffnung, bündiger eingelassener Rahmen, innenliegende Führungsschienen/Klemmbacken, Energie-/Data-Anschluss und eine innenliegende -Z-Markierung. Kein aufgeschraubtes Cradle und kein hervorstehender Ausrichtungsstift.",
+      "Der rotierende External-Platz ist ein in ein stromlinienförmiges Dorsalfairing eingelassener Slew-Lagerkranz bei exakt (8,1.5,6). Fairing-Paneele und Recess-Lip umschließen die Öffnung; Races, Zähne, Käfige, Klemmbacken und Anschlüsse liegen unter der Deckfläche. Kein Außenring, keine SupportLegs und keine Quick-Connect-Außenkassette.",
+      "data.rs deklariert für diesen M2-External-Platz keine alternative_kinds; es wird daher keine Fixed/Turret-Umschaltlogik erfunden. Die vertiefte Aufnahme entspricht nur der definierten rotierenden External-Nutzung.",
+      "Physische Aufnahmen verwenden keine Debugfarben. Marker und -Z-Pfeile bleiben ausschließlich in der separaten DEBUG-Collection; das Schiff trägt keine montierten Waffen, Mounts, Pivots oder Muzzles.",
+      "Stil-/Technikreferenz ausschließlich aus dem eigenen älteren Projekt /home/gerd/space-adventure, Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b: docs/ships/falcon.png, corsair.png, swift.png, destroyer.png sowie falcon(), corsair(), swift(), destroyer() in tools/blender/ship_models.py und tools/blender/README.md wurden gelesen. Übernommen werden schlanke Lofts, ausgezogene Linien und integriert wirkende Öffnungen; kein Ringflügel, keine fremden Maßstäbe, keine Binärimporte und keine Spielwerte.",
+      "LOD1/LOD2 reduzieren Segmente und Kleinteile bei erhaltener Pfeil-, Brücken-, Sensor- und vertiefter Aufnahme-Silhouette; kein uniformes Skalieren und kein destruktiver Boolean/Join/Modifier-Apply."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/ship_scout/ship_m2_scout.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "debug_label": "F0",
+      "debug_material": "debug_fixed",
+      "firing_arc": {
+        "max_range": 550.0,
+        "min_range": 0.0,
+        "pitch_half_angle": 0.16,
+        "yaw_half_angle": 0.22
+      },
+      "frame": "scout_fixed_forward",
+      "hardpoint_type": "FixedForward",
+      "id": "scout_fixed_forward",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        -0.5,
+        -14.5
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "rotation_speed": 0.0,
+      "simulation_definition": "SCOUT_HARDPOINTS.scout_fixed_forward",
+      "source_path": "crates/simulation/src/definitions.rs",
+      "source_symbol": "SCOUT_HARDPOINTS",
+      "transform_source": "simulation_definition"
+    },
+    {
+      "debug_label": "T0",
+      "debug_material": "debug_turret",
+      "firing_arc": {
+        "max_range": 425.0,
+        "min_range": 2.0,
+        "pitch_half_angle": 0.9,
+        "yaw_half_angle": 1.8
+      },
+      "frame": "scout_external_turret",
+      "hardpoint_type": "External",
+      "id": "scout_external_turret",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        8.0,
+        1.5,
+        6.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "rotation_speed": 2.0,
+      "simulation_definition": "SCOUT_HARDPOINTS.scout_external_turret",
+      "source_path": "crates/simulation/src/definitions.rs",
+      "source_symbol": "SCOUT_HARDPOINTS",
+      "transform_source": "simulation_definition"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originalgeometrie für Navpoint prozedural erzeugt. Das eigene ältere Space-Adventure-Projekt diente ausdrücklich nur als Stil-/Technikreferenz; es wurden keine Binärmeshes, Texturen, Schriften, Maßstäbe oder Spielwerte übernommen und keine externe Nutzungslizenz beansprucht.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_scout/ship.m2.scout.lod0.glb",
+      "sha256": "e2c034f3e8462697490590485e4a3b39f90ea70a83b81fec1b2a6339b4b3503d",
+      "triangles": 6052,
+      "vertices": 3348
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_scout/ship.m2.scout.lod1.glb",
+      "sha256": "777f4a1e60785924bb49b656d46cddf3d5591516bdad4a52336c0f42e83c19a0",
+      "triangles": 3388,
+      "vertices": 1958
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_scout/ship.m2.scout.lod2.glb",
+      "sha256": "fa643dae5119d648952bef3849c015a826fc96a05a7066ab538ab7fab5beedb9",
+      "triangles": 1512,
+      "vertices": 924
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#20262B",
+        "emission_strength": 0.0,
+        "metallic": 0.52,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.5
+      },
+      {
+        "base_color_hex": "#55C9E8",
+        "emission_strength": 2.2,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#3A4148",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.64
+      },
+      {
+        "base_color_hex": "#4B5140",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_MilitaryOlive",
+        "role": "olive",
+        "roughness": 0.74
+      },
+      {
+        "base_color_hex": "#173B4D",
+        "emission_strength": 0.35,
+        "metallic": 0.38,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.22
+      },
+      {
+        "base_color_hex": "#4C78A8",
+        "emission_strength": 0.0,
+        "metallic": 0.2,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.55
+      },
+      {
+        "base_color_hex": "#B8B9B2",
+        "emission_strength": 0.0,
+        "metallic": 0.16,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.6
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/ship_scout/ship.m2.scout.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 348284,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/ship_scout/ship.m2.scout.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 34,
+      "sha256": "e2c034f3e8462697490590485e4a3b39f90ea70a83b81fec1b2a6339b4b3503d",
+      "source": "assets/blender/ship_scout/ship.m2.scout.blend",
+      "source_part_count": 166
+    },
+    {
+      "bytes": 204824,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/ship_scout/ship.m2.scout.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 34,
+      "sha256": "777f4a1e60785924bb49b656d46cddf3d5591516bdad4a52336c0f42e83c19a0",
+      "source": "assets/blender/ship_scout/ship.m2.scout.blend",
+      "source_part_count": 141
+    },
+    {
+      "bytes": 109368,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/ship_scout/ship.m2.scout.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 28,
+      "sha256": "fa643dae5119d648952bef3849c015a826fc96a05a7066ab538ab7fab5beedb9",
+      "source": "assets/blender/ship_scout/ship.m2.scout.blend",
+      "source_part_count": 87
+    },
+    {
+      "bytes": 22360,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/ship_scout/ship.m2.scout_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 15,
+      "sha256": "86a95a188c728f7e588ee990b76c50a1b683d52d9aae4e0e2be9b8527c9cb862",
+      "source": "assets/blender/ship_scout/ship.m2.scout.blend",
+      "source_part_count": 15
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 215562,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_scout/ship.m2.scout.three_quarter.png",
+      "sha256": "de3d5079339ead99326cc685e41bf12b2af0f47e85974a861f913f842b04504b",
+      "source": [
+        "assets/blender/ship_scout/ship.m2.scout.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 196196,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_scout/ship.m2.scout.side.png",
+      "sha256": "89ff1412bb8705285442c7ea4be8282485b6e8a0c3a5fbc459b4f98f611b27d5",
+      "source": [
+        "assets/blender/ship_scout/ship.m2.scout.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 259144,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/ship_scout/ship.m2.scout.debug_collision.png",
+      "sha256": "33b6ce98911fa20574d54c5f2e583b26a381df78196680040d7a16eb350fd6d5",
+      "source": [
+        "assets/blender/ship_scout/ship.m2.scout.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 216162,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "F0",
+        "T0"
+      ],
+      "height": 480,
+      "path": "assets/previews/ship_scout/ship.m2.scout.debug_hardpoints.png",
+      "sha256": "7a57e2a7174ed70d4626c8a32453b3335790001623aaaca34b34910cc4a76145",
+      "source": [
+        "assets/blender/ship_scout/ship.m2.scout.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Hardpoint-IDs, Arten und Transforms werden direkt aus SCOUT_HARDPOINTS gelesen. Die dokumentierte Graybox-Längenabweichung 40 statt 28 World-Units ändert weder diese Definitionen noch den Modellursprung und ist keine neue Simulationsangabe. Das neue GLB ist nicht implemented oder runtime_verified.",
+  "simulation_refs": [
+    "ship.m2.scout",
+    "SCOUT_SHIP_CLASS",
+    "SCOUT_HARDPOINTS",
+    "crates/game/src/model_catalog/data.rs#m2_geometry",
+    "crates/game/src/model_catalog/geometry.rs#spawn_m2_ship",
+    "crates/game/src/models.rs#spawn_ship"
+  ],
+  "source": "assets/blender/ship_scout/ship.m2.scout.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.m2.scout__MainHull",
+      "COL__ship.m2.scout__NoseBay",
+      "COL__ship.m2.scout__Wing_L",
+      "COL__ship.m2.scout__WingSensor_L",
+      "COL__ship.m2.scout__Engine_L",
+      "COL__ship.m2.scout__Radiator_L",
+      "COL__ship.m2.scout__Wing_R",
+      "COL__ship.m2.scout__WingSensor_R",
+      "COL__ship.m2.scout__Engine_R",
+      "COL__ship.m2.scout__Radiator_R",
+      "COL__ship.m2.scout__Bridge",
+      "COL__ship.m2.scout__DorsalSensor",
+      "COL__ship.m2.scout__Tail",
+      "COL__ship.m2.scout__PropulsionCrosshead",
+      "COL__ship.m2.scout__ExternalBay"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.m2.scout",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__ship.m2.scout",
+        "role": "asset_root"
+      },
+      {
+        "name": "HULL",
+        "role": "assembly"
+      },
+      {
+        "name": "BRIDGE",
+        "role": "assembly"
+      },
+      {
+        "name": "SENSOR_ARRAY",
+        "role": "assembly"
+      },
+      {
+        "name": "ENGINE_L",
+        "role": "assembly"
+      },
+      {
+        "name": "ENGINE_R",
+        "role": "assembly"
+      },
+      {
+        "name": "scout_fixed_forward",
+        "role": "hardpoint"
+      },
+      {
+        "name": "scout_external_turret",
+        "role": "hardpoint"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 415,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 15,
+    "unapplied_triangulate_modifiers": 415
+  },
+  "source_sha256": "053edce66f0394627da7dd42a75e968e4d5915abb285efb18c2d9b9ea0ec027a",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

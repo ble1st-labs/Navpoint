@@ -1,0 +1,228 @@
+{
+  "aliases": [
+    "weapon.turret_pulse_1.s",
+    "weapon.turret_pulse_1.s.h70",
+    "turret_pulse_module"
+  ],
+  "asset_id": "turret_pulse",
+  "base": {
+    "height": 0.5,
+    "radius": 0.95
+  },
+  "builder": "pulse_turret",
+  "category": "weapon",
+  "design_features": [
+    "compact single pulse emitter",
+    "own H70 base and yaw housing",
+    "single canonical -Z muzzle at the catalog body front",
+    "small rear capacitor and cooling fins"
+  ],
+  "design_notes": [
+    "Rig limits describe only this editable graybox rig; simulation firing arcs remain authoritative and are not replaced.",
+    "No damage, mass or energy value is inferred from geometry."
+  ],
+  "geometry": {
+    "barrel_length": 0.0,
+    "barrel_radius": 0.0,
+    "body_dimensions": [
+      1.2,
+      1.2,
+      5.0
+    ],
+    "catalog_muzzle_z": -2.5,
+    "housing": "H70"
+  },
+  "license": {
+    "external_license": null,
+    "note": "Original geometry generated for Navpoint from the cited project specifications; no third-party mesh, texture or font and no external usage license is claimed.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "muzzle_positions": [
+    [
+      0.0,
+      0.0,
+      -2.5
+    ]
+  ],
+  "pitch_offset": 0.9,
+  "previews": [
+    {
+      "path": "assets/previews/reference/turret_pulse.three_quarter.png",
+      "view": "three_quarter"
+    }
+  ],
+  "requested_id": "weapon.turret_pulse_1.s",
+  "rig": {
+    "pitch": {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "convention": "right-handed positive about +X; positive pitch aims toward +Y",
+      "max": 1.0,
+      "min": -1.0,
+      "rest": 0.0,
+      "source": "asset_rig_graybox_not_simulation_limit"
+    },
+    "yaw": {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "convention": "right-handed positive about -Y; positive yaw aims toward +X",
+      "max": 3.141592653589793,
+      "min": -3.141592653589793,
+      "rest": 0.0,
+      "source": "asset_rig_graybox_not_simulation_limit"
+    }
+  },
+  "runtime_prefix": "assets/runtime/reference/turret_pulse",
+  "simulation_note": "Canonical existing M2 identity is turret_pulse; weapon.turret_pulse_1.s is an alias. These references do not integrate or runtime-verify this new graybox GLB.",
+  "simulation_refs": [
+    "turret_pulse",
+    "TURRET_PULSE_WEAPON",
+    "TURRET_WEAPON_MODULE"
+  ],
+  "size": "S",
+  "source_path": "assets/blender/reference/turret_pulse.blend",
+  "status": "graybox",
+  "validation": {
+    "anchors": [],
+    "assembly_rules": [
+      {
+        "count": 1,
+        "include": "EMITTER_",
+        "lod": "LOD0",
+        "suffix": "__PulseCore",
+        "type": "part_count"
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        300,
+        2000
+      ],
+      "source": "design.md weapon working hypothesis; job-specific graybox review"
+    },
+    "forbidden_roles": [
+      "hardpoint",
+      "debug"
+    ],
+    "hardpoint_mode": "none",
+    "hardpoint_rules": [],
+    "mounts": [
+      {
+        "id": "Mount",
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parent": null,
+        "properties": {
+          "canonical_forward": "-Z",
+          "mount_type": "RotatingTurret",
+          "transform_source": "asset_graybox_geometry"
+        },
+        "role": "mount"
+      }
+    ],
+    "muzzles": [
+      {
+        "id": "MUZZLE_turret_pulse_0",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          -2.5
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parent": "PIVOT_PITCH",
+        "role": "emitter",
+        "transform_source": "asset_graybox_geometry"
+      }
+    ],
+    "pivots": [
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "convention": "right-handed positive about -Y; positive yaw aims toward +X",
+        "id": "PIVOT_YAW",
+        "local_position": [
+          0.0,
+          0.5,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "max": 3.141592653589793,
+        "min": -3.141592653589793,
+        "parent": "Mount",
+        "rest": 0.0,
+        "role": "pivot_yaw",
+        "source": "asset_rig_graybox_not_simulation_limit"
+      },
+      {
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "convention": "right-handed positive about +X; positive pitch aims toward +Y",
+        "id": "PIVOT_PITCH",
+        "local_position": [
+          0.0,
+          0.9,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "max": 1.0,
+        "min": -1.0,
+        "parent": "PIVOT_YAW",
+        "rest": 0.0,
+        "role": "pivot_pitch",
+        "source": "asset_rig_graybox_not_simulation_limit"
+      }
+    ],
+    "required_parts": {
+      "LOD0": [
+        "BASE__Pedestal",
+        "EMITTER_0__CompactHousing"
+      ]
+    },
+    "required_views": [
+      "three_quarter"
+    ],
+    "schema_version": 1
+  }
+}

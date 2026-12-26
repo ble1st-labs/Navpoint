@@ -1,0 +1,42 @@
+{
+  "asset_id": "ship.concept.06.spaehpfeil",
+  "branch": "docs/game-asset-design",
+  "device_tested": false,
+  "limits": [
+    "Nur visuelle Selbstprüfung der final gerenderten Standbilder und vergrößerter Ausschnitte; kein Parent-Design-Review und keine Asset-Freigabe. Status bleibt graybox.",
+    "Kein Laufzeittest im Navpoint-Viewer oder in Bevy und kein Galaxy-A15-/Touch-/Performance-Test.",
+    "Die ferne Utility-Bay ist in der einen Dreiviertelansicht perspektivisch teilweise verdeckt. Beide Utility-Achsen und die Fixed-Achse wurden zusätzlich per Raycast bis zur jeweiligen RearBulkhead ohne Fairing-Blocker geprüft; eine zentrale Detailkamera oder Shared-Pipeline-Änderung war nicht erforderlich.",
+    "Die Side-Preview verwendet einen ausschließlich temporären gruppenlokalen Fill mit Exposure 0.90. Quelle, Materialien und Runtime-GLBs werden davon nicht verändert.",
+    "Nach MCP-Timeout und Transportausfall wurde der finale korrigierte Stand im separaten blender--background-Prozess mit demselben build.py erzeugt. Finaler MCP-Wiederhollauf und echter Reproducibility-Wiederholtest bleiben offen.",
+    "Aus der Optik werden keine Schaden-, Masse-, Energie-, Schub-, Ballistik-, Munitions- oder Kompatibilitätswerte abgeleitet."
+  ],
+  "notes": [
+    "three_quarter: lange 36-Unit-Pfeilform mit schlanken Facetten, kurzen Flügelspitzen und großem Doppel-Heckantrieb. Die Fixed-Bay zeigt einen bündigen hellen Rechteckrahmen und dunkle Vertiefung; die nahe Utility-Bay zeigt Rahmen, Hohlraum und Innenschiene. Keine montierten Waffen, Utility-Module, Außen-Cradles oder Außenringe.",
+    "side: gestreckte leichte Silhouette, erkennbare BRIDGE mit Viewport/Zugang, große statische Sensorik, Utility-Aufnahme und Heckantrieb. Der dokumentierte temporäre Side-Fill macht die dunklen Baugruppen prüfbar, ohne das Asset zu verändern.",
+    "debug_collision: ausschließlich grobe orange Basiskanten der elf Kollisionsboxen auf ruhigem Hintergrund; sichtbare Hull und deren Triangulation sind vollständig ausgeblendet. Bewusste grobe Überlappungen überbrücken die Bay-Öffnungen.",
+    "debug_hardpoints: job-abgeleitete Labels F0/S0/S1 und drei sichtbare, parallele −Z-Pfeile auf einfarbigem Ghost-Hull. S0 sitzt auf der negativen X-Seite und S1 auf der positiven X-Seite entsprechend der Projektion. Keine Kollisionskanten in diesem Bild.",
+    "Alle vier finalen PNGs wurden nach dem letzten Build direkt mit read_file gesichtet. Fixed-/Utility-, Label-/Pfeil- und Side-Ausschnitte wurden zusätzlich vergrößert geprüft. Keine leeren Views, Labelüberlappungen, offensichtlichen Normalfehler oder störenden Z-Fighting-Artefakte festgestellt.",
+    "Raycast am finalen Builder-Stand: F0, S0 und S1 treffen auf ihrer jeweiligen −Z-Achse zuerst die zugehörige RearBulkhead; kein NosePanel oder Flügelpanel blockiert die Öffnung. Die Hardpoint-Transforms blieben während aller Sichtkorrekturen unverändert.",
+    "Längenabweichung 36 statt 23 World Units, Triebwerksradius 1.25 statt 0.6299999952316284 und alle Frame-Transforms bleiben ausschließlich als catalog_proposal dokumentiert; keine simulation_definition und keine Rust-/Simulationsänderung."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.debug_collision.png": "47a6366005aa5e5eba609843f60b243b6078bc51c53d3b2ad665926376e77e55",
+    "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.debug_hardpoints.png": "84a8d769c14614439d0667b58c71d05c6e0f611574609ac2de32d402110db2cb",
+    "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.side.png": "c8b79092bec20744c0b337a31bdc554e245b3c3a2f6cb3acd8602a02ba6f80d5",
+    "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.three_quarter.png": "3fd33f2eaf820d5d89ce64592339ee5a55c1ab1a8c9f736046a439995a2c13e0"
+  },
+  "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+  "review_scope": "visual_self_review_only_parent_review_pending",
+  "reviewed_at_utc": "2026-12-26T13:51:59.213Z",
+  "reviewed_previews": [
+    "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.debug_collision.png",
+    "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.debug_hardpoints.png",
+    "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.side.png",
+    "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.three_quarter.png"
+  ],
+  "reviewer": "Navpoint Blender-Design-Subagent; direkte read_file-Sichtung aller vier finalen PNGs sowie ihrer vergrößerten Finalansichten unter /tmp/navpoint-ship06-final-crops/",
+  "runtime_verified": false,
+  "source_sha256": "6f38f726cd8e47d02ca9b3734ed38a9b274dcd3773433749691b6a7f178560ea",
+  "stand_note": "Uncommitted working tree; HEAD identifies the base and preview/source SHA-256 values identify the reviewed binary content. No reproducibility claim.",
+  "status": "passed"
+}

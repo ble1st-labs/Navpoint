@@ -1,0 +1,18 @@
+{
+  "group": "reference",
+  "builder_module": "scripts/blender/jobs/reference/builders.py",
+  "jobs": [
+    "scripts/blender/jobs/reference/ship_m2_standard.json",
+    "scripts/blender/jobs/reference/turret_pulse_s.json",
+    "scripts/blender/jobs/reference/turret_pulse_m.json",
+    "scripts/blender/jobs/reference/turret_pulse_l.json"
+  ],
+  "comparison": {
+    "builder": "build_comparison",
+    "job_ids": ["turret_pulse", "weapon.turret_pulse_1.m", "weapon.turret_pulse_1.l"],
+    "prefixes": ["CMP_S__", "CMP_M__", "CMP_L__"],
+    "offsets": [[4.5, 0.0, 0.0], [0.0, 0.0, 0.0], [-5.0, 0.0, 0.0]],
+    "output": "assets/previews/reference/turret_pulse.size_comparison.png",
+    "description": "Common orthographic scale; left to right S (turret_pulse), M and L; preview-only instances, not additional assets."
+  }
+}

@@ -1,0 +1,552 @@
+{
+  "aliases": [],
+  "asset_id": "ship.concept.05.pfeil",
+  "builder": "fighter_concept",
+  "category": "ship",
+  "concept_role": "Schneller Abfangjäger – langer gepanzerter Pfeil",
+  "design_features": [
+    "Sehr klare 36-Unit-Facettenpfeilform mit langer zulaufender Nase, schlanken nach hinten gezogenen Tragpaneelen und zwei großen integrierten Hecktriebwerken.",
+    "Exakt zwei vertiefte Fixed-Bays in den vorderen Rumpfbacken; Hüllenpaneele umschließen die Öffnungen, Rahmen/Schienen/Klemmbacken/Anschluss liegen innen und bündig.",
+    "Erkennbare BRIDGE mit cyanfarbenem Viewport, Dachsensorik, Wartungspanel und rechter Zugangstreppe; nur wenige wartbare Rumpf- und Flügelpaneele.",
+    "Keine Missile-, Turret-, Utility- oder External-Aufnahmen; keine montierten Waffen, Mounts, Pivots, Muzzles oder Anker."
+  ],
+  "design_geometry": {
+    "baseline_length": 22.0,
+    "body_height": 4.0,
+    "body_width": 6.0,
+    "bridge_center": [
+      0.0,
+      1.25,
+      2.8
+    ],
+    "engine_centers": [
+      [
+        -1.55,
+        -0.1,
+        14.7
+      ],
+      [
+        1.55,
+        -0.1,
+        14.7
+      ]
+    ],
+    "engine_formula_radius": 0.5400000214576721,
+    "engine_visual_radius": 1.05,
+    "fixed_bay_inner_depth": 2.4,
+    "length": 36.0,
+    "length_delta": 14.0,
+    "length_factor": 1.6363636255264282,
+    "nose_z": -18.0,
+    "rear_z": 18.0,
+    "runtime_mesh_node_target_lod0": 40,
+    "runtime_mesh_node_target_source": "user_working_hypothesis_not_game_value",
+    "transform_source": "catalog_proposal_visual_graybox",
+    "units": "navpoint_world_units_no_meter_mapping",
+    "wing_span": 16.799999237060547
+  },
+  "design_notes": [
+    "Einziges Asset dieser neuen Gruppe. Reines catalog_proposal; keine simulation_definition, Modulfreigabe, automatische Montage oder Runtime-Integration. Status bleibt graybox.",
+    "Hardpoint-Anzahl unverändert aus data.rs und docs/ship-concepts.md Abschnitt 2: exakt 2F · 0T · 0M · 0U (zusätzlich 0 External). docs/universal-loadouts.md Abschnitt 6.2 nennt 2×FP-S/H40 als Konzept-Loadout; am Basismodell ist nichts montiert.",
+    "Längenabweichung ausdrücklich: data.rs-Baseline 22.0 World Units, Proposal 36.0 (+14.0, Faktor ca. 1.63636). Die unveränderten binary32-Formeln aus concept_geometry/concept_hardpoint_position werden auf die Proposal-Länge angewandt; Baseline-/Proposal-Werte stehen maschinenlesbar in geometry_provenance und die Abweichung zusätzlich in den Manifest-Designnotizen.",
+    "Dadurch ändern sich nose_length, wing_chord, engine_length und die Z-Positionen beider F-Frames algorithmisch. X/Y und Richtungen bleiben formelgleich. Die visuelle Hülle läuft von z=-18 bis z=+18; der Modellursprung bleibt unverändert bei (0,0,0).",
+    "Die beiden Fixed-Positionen werden nicht optisch verschoben: Proposal jeweils X ±1.92, Y -0.48, Z ca. -12.24 statt Baseline Z ca. -7.48. Die Hülle und die echten Hohlschalen werden um diese Frames geformt.",
+    "Große Triebwerke: Der sichtbare ArmoredSleeve-Radius 1.05 ist eine ausdrücklich dokumentierte visuelle Graybox-Größe in design_geometry; der unveränderte data.rs-Formelparameter engine_radius bleibt ca. 0.54 und wird nicht als Spielwert umgedeutet. Engine-Länge und -Anzahl folgen der Proposal-Formel.",
+    "Zwei echte vertiefte Fixed-Bays mit umgebenden Inner/Outer/Upper/Lower-Hüllenpaneelen, eingelassenem Rahmen hinter der Vorderkante, Innenführungen, Klemmbacken, RearEnergyConnector und -Z-Indexmarke. Keine aufgeschraubten Außenringe, Cradles, MountPlates, Rohre oder Muzzles.",
+    "Das durchgehende HULL__ForwardArmorDeck verbindet die Bugpanzerung zu einer einzigen Pfeilform. Es liegt oberhalb der Öffnungen und verdeckt deren freien -Z-Zugang nicht; die kleinen UpperBrowPanel sind wartbare Einlagen, keine separaten Trägerkästen.",
+    "Alle Öffnungen entstehen aus editierbaren Hohlschalen-Sektionen und separaten Paneelen. Kein destruktiver Boolean, Join oder Modifier-Apply. Die grobe Kollision darf Öffnungen überbrücken.",
+    "Statische Einzelteile liegen unter HULL/NOSE/WING/TAIL/BRIDGE/ENGINE-Assemblys; nur die zwei schemageforderten Hardpoint-Frames parenten ihre physischen Sockets. Es gibt keine beweglichen Baugruppen und daher keine Pivots. Der vorhandene Export fasst temporäre Kopien nach Parent+Material zusammen.",
+    "Performance-Arbeitsziel: höchstens etwa 40 Runtime-Mesh-Nodes in LOD0. Das Ziel stammt aus dem Auftrag und ist keine erfundene Spielwert- oder Abnahmezusage; tatsächliche Nodes und Dreiecke aller LODs werden in outputs/verification berichtet und Abweichungen offen begründet.",
+    "Referenz nur lesend: aktuelle assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.*.png und scripts/blender/jobs/ship_jaeger/builders.py. Deren Missile-Geometrie wird nicht übernommen oder als Pfeil-Aufnahme erfunden.",
+    "Stil-/Technikreferenz Space Adventure, eigener Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b: docs/ships/corsair.png, falcon.png und destroyer.png mit corsair(), falcon(), destroyer() in tools/blender/ship_models.py sowie tools/blender/README.md wurden gelesen. Nur schlanke Lofts, Pfeil-/Dolchlinien und integrierte Öffnungsideen; keine Binärdateien, Texturen, fremden Maßstäbe oder Spielwerte übernommen.",
+    "World Units ohne Meterzuordnung. Aus Optik werden keine Schaden-, Masse-, Energie-, Ballistik-, Munitions- oder Kompatibilitätswerte abgeleitet. Mining ist bei diesem Jäger nicht Bestandteil; es wird keine Drill-/Bohrer-Geometrie erzeugt.",
+    "LOD1/LOD2 reduzieren Loop-Segmente, Triebwerkssegmente und Kleinteile bei erhaltener Pfeil-, Brücken- und Fixed-Bay-Silhouette; kein uniformes Skalieren.",
+    "Nur temporäre gruppenlokale Preview-Frontfill-Beleuchtung und F0/F1-Label-Entzerrung; Quelle, Materialdefinitionen, Frames und Runtime-GLBs werden davon nicht verändert. Keine Shared-Pipeline-Datei wird geändert.",
+    "Reproduzierbarer Generatorweg ist dokumentiert; ein bit-identischer Wiederholtest wurde in diesem Arbeitsstand noch nicht durchgeführt und wird nicht behauptet."
+  ],
+  "geometry": {
+    "body_height": 4.0,
+    "body_width": 6.0,
+    "detail_count": 1,
+    "engine_count": 2,
+    "engine_length": 5.759999752044678,
+    "engine_radius": 0.5400000214576721,
+    "length": 36.0,
+    "nose_length": 17.279998779296875,
+    "role": "Fighter",
+    "tail_height": 2.5999999046325684,
+    "variant": 1,
+    "wing_chord": 9.359999656677246,
+    "wing_span": 16.799999237060547,
+    "wing_sweep_radians": 0.3499999940395355
+  },
+  "geometry_provenance": {
+    "baseline_length": 22.0,
+    "baseline_source_path": "crates/game/src/model_catalog/data.rs",
+    "baseline_symbols": [
+      "CONCEPT_SHIPS",
+      "concept_geometry",
+      "concept_hardpoints",
+      "concept_hardpoint_position"
+    ],
+    "changed_parameters": {
+      "engine_length": {
+        "proposed": 5.759999752044678,
+        "source": 3.5199999809265137
+      },
+      "length": {
+        "proposed": 36.0,
+        "source": 22.0
+      },
+      "nose_length": {
+        "proposed": 17.279998779296875,
+        "source": 10.559999465942383
+      },
+      "wing_chord": {
+        "proposed": 9.359999656677246,
+        "source": 5.71999979019165
+      }
+    },
+    "derivation": "Die Längenabweichung ist ein ausdrücklicher visueller catalog_proposal. Alle abgeleiteten Geometriewerte und Hardpoint-Transforms werden mit den unveränderten binary32-Formeln aus data.rs neu berechnet; keine Rust- oder Simulationsänderung und keine Spielwerte.",
+    "hardpoint_transforms": [
+      {
+        "id": "ship.concept.05.pfeil.F.0",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "proposed_local_position": [
+          -1.9199999570846558,
+          -0.47999998927116394,
+          -12.239999771118164
+        ],
+        "source_local_position": [
+          -1.9199999570846558,
+          -0.47999998927116394,
+          -7.480000019073486
+        ]
+      },
+      {
+        "id": "ship.concept.05.pfeil.F.1",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "proposed_local_position": [
+          1.9199999570846558,
+          -0.47999998927116394,
+          -12.239999771118164
+        ],
+        "source_local_position": [
+          1.9199999570846558,
+          -0.47999998927116394,
+          -7.480000019073486
+        ]
+      }
+    ],
+    "length_delta": 14.0,
+    "length_factor": 1.6363636255264282,
+    "proposed_length": 36.0,
+    "style_reference": {
+      "code": "/home/gerd/space-adventure/tools/blender/ship_models.py",
+      "functions": [
+        "corsair()",
+        "falcon()",
+        "destroyer()"
+      ],
+      "images": [
+        "/home/gerd/space-adventure/docs/ships/corsair.png",
+        "/home/gerd/space-adventure/docs/ships/falcon.png",
+        "/home/gerd/space-adventure/docs/ships/destroyer.png"
+      ],
+      "project": "Space Adventure (eigene freigegebene Stil-/Technikreferenz)",
+      "readme": "/home/gerd/space-adventure/tools/blender/README.md",
+      "revision": "18c7e717c8bccf218556fd0eb0454be7ee34676b",
+      "usage": "Nur Form- und Integrationsideen; keine GLB-/BLEND-Binärdateien, Texturen, fremden Maßstäbe oder Spielwerte übernommen."
+    },
+    "units": "navpoint_world_units_no_meter_mapping"
+  },
+  "hardpoint_counts": {
+    "External": 0,
+    "Fixed": 2,
+    "Missile": 0,
+    "Turret": 0,
+    "Utility": 0
+  },
+  "hardpoints": [
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "data.rs:concept_hardpoint_position(length=36; baseline=22); integrated-fixed-bay ship_05_pfeil [F.0]",
+      "debug": {
+        "label": "F0",
+        "material": "debug_fixed"
+      },
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.05.pfeil.F.0",
+      "kind": "Fixed",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -1.9199999570846558,
+        -0.47999998927116394,
+        -12.239999771118164
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__ExteriorCradle",
+          "__ExteriorRing",
+          "__MountPlate",
+          "__Barrel",
+          "__Muzzle",
+          "__Missile",
+          "__Utility",
+          "__Nozzle",
+          "__Pivot"
+        ],
+        "required": true,
+        "required_parts": [
+          "__HullShell",
+          "__RecessedFrame",
+          "__InnerGuideRail",
+          "__ClampJaw",
+          "__RearEnergyConnector",
+          "__ForwardIndexMark"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "FIXED_BAY__ship.concept.05.pfeil.F.0",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "data.rs:concept_hardpoint_position(length=36; baseline=22); integrated-fixed-bay ship_05_pfeil [F.1]",
+      "debug": {
+        "label": "F1",
+        "material": "debug_fixed"
+      },
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.05.pfeil.F.1",
+      "kind": "Fixed",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        1.9199999570846558,
+        -0.47999998927116394,
+        -12.239999771118164
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__ExteriorCradle",
+          "__ExteriorRing",
+          "__MountPlate",
+          "__Barrel",
+          "__Muzzle",
+          "__Missile",
+          "__Utility",
+          "__Nozzle",
+          "__Pivot"
+        ],
+        "required": true,
+        "required_parts": [
+          "__HullShell",
+          "__RecessedFrame",
+          "__InnerGuideRail",
+          "__ClampJaw",
+          "__RearEnergyConnector",
+          "__ForwardIndexMark"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "FIXED_BAY__ship.concept.05.pfeil.F.1",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Neue originale prozedurale Navpoint-Geometrie. Space Adventure und Sturmpfeil dienten nur als freigegebene Stil-/Technikreferenzen; es wurden keine Binärdateien, Meshes, Texturen oder Schriften übernommen.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "module_role": "fighter",
+  "previews": [
+    {
+      "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil",
+  "simulation_note": "Nur Katalogvorschlag: Die 36-Unit-Geometrie und ihre neu abgeleiteten Transforms weichen ausdrücklich von der 22-Unit-data.rs-Baseline ab. Es existiert keine simulation_definition und keine Runtime-Integration.",
+  "simulation_refs": [
+    "catalog:jaeger",
+    "docs/ship-concepts.md §2",
+    "docs/universal-loadouts.md §6.2",
+    "crates/game/src/model_catalog/data.rs#CONCEPT_SHIPS",
+    "crates/game/src/model_catalog/data.rs#concept_geometry",
+    "crates/game/src/model_catalog/data.rs#concept_hardpoint_position"
+  ],
+  "source_path": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
+  "status": "graybox",
+  "validation": {
+    "anchors": [],
+    "assembly_rules": [
+      {
+        "path": "geometry.variant",
+        "type": "job_value",
+        "value": 1
+      },
+      {
+        "path": "geometry.detail_count",
+        "type": "job_value",
+        "value": 1
+      },
+      {
+        "path": "hardpoint_counts",
+        "type": "job_value",
+        "value": {
+          "External": 0,
+          "Fixed": 2,
+          "Missile": 0,
+          "Turret": 0,
+          "Utility": 0
+        }
+      },
+      {
+        "path": "geometry_provenance.baseline_length",
+        "type": "job_value",
+        "value": 22.0
+      },
+      {
+        "path": "geometry_provenance.proposed_length",
+        "type": "job_value",
+        "value": 36.0
+      },
+      {
+        "path": "geometry_provenance.length_delta",
+        "type": "job_value",
+        "value": 14.0
+      },
+      {
+        "path": "design_geometry.runtime_mesh_node_target_lod0",
+        "type": "job_value",
+        "value": 40
+      },
+      {
+        "path": "geometry_provenance.style_reference.revision",
+        "type": "job_value",
+        "value": "18c7e717c8bccf218556fd0eb0454be7ee34676b"
+      },
+      {
+        "count": 2,
+        "include": "FIXED_BAY__",
+        "lod": "LOD0",
+        "suffix": "__HullShell",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "include": "FIXED_BAY__",
+        "lod": "LOD1",
+        "suffix": "__HullShell",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "include": "FIXED_BAY__",
+        "lod": "LOD2",
+        "suffix": "__HullShell",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "include": "ENGINE_",
+        "lod": "LOD0",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "include": "NOSE_",
+        "lod": "LOD0",
+        "suffix": "__UpperBrowPanel",
+        "type": "part_count"
+      },
+      {
+        "count": 3,
+        "include": "BRIDGE__AccessRung_",
+        "lod": "LOD0",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "include": "TAIL__CantedFin_",
+        "lod": "LOD0",
+        "type": "part_count"
+      },
+      {
+        "count": 0,
+        "include": "MISSILE_",
+        "lod": "LOD0",
+        "type": "part_count"
+      },
+      {
+        "count": 0,
+        "include": "UTILITY_",
+        "lod": "LOD0",
+        "type": "part_count"
+      },
+      {
+        "count": 0,
+        "include": "TURRET_",
+        "lod": "LOD0",
+        "type": "part_count"
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        3000,
+        8000
+      ],
+      "source": "design.md §7.1 Scout und Jäger: Arbeits hypothese, keine Abnahme- oder Spielwertableitung"
+    },
+    "debug_hardpoints": {
+      "direction": "-Z"
+    },
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot",
+      "pivot_*",
+      "debug",
+      "anchor"
+    ],
+    "hardpoint_mode": "catalog_proposal",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "muzzles": [],
+    "pivots": [],
+    "required_parts": {
+      "LOD0": [
+        "HULL__CentralArrowLoft",
+        "HULL__ForwardArmorDeck",
+        "HULL__DorsalSpine",
+        "HULL__KeelArmor",
+        "NOSE_L__IntegratedArrowPanel",
+        "NOSE_R__IntegratedArrowPanel",
+        "WING_L__MainArrowPanel",
+        "WING_R__MainArrowPanel",
+        "BRIDGE__StreamlinedCab",
+        "BRIDGE__Viewport",
+        "BRIDGE__SensorOptic",
+        "BRIDGE__AccessRung",
+        "ENGINE_L__Housing",
+        "ENGINE_R__Housing",
+        "ENGINE_L__ArmoredSleeve",
+        "ENGINE_R__ArmoredSleeve",
+        "TAIL__CantedFin_"
+      ],
+      "LOD1": [
+        "HULL__CentralArrowLoft",
+        "HULL__ForwardArmorDeck",
+        "HULL__DorsalSpine",
+        "NOSE_L__IntegratedArrowPanel",
+        "NOSE_R__IntegratedArrowPanel",
+        "WING_L__MainArrowPanel",
+        "WING_R__MainArrowPanel",
+        "BRIDGE__StreamlinedCab",
+        "BRIDGE__Viewport",
+        "BRIDGE__SensorOptic",
+        "BRIDGE__AccessRung",
+        "ENGINE_L__Housing",
+        "ENGINE_R__Housing",
+        "TAIL__CantedFin_"
+      ],
+      "LOD2": [
+        "HULL__CentralArrowLoft",
+        "HULL__ForwardArmorDeck",
+        "HULL__DorsalSpine",
+        "NOSE_L__IntegratedArrowPanel",
+        "NOSE_R__IntegratedArrowPanel",
+        "WING_L__MainArrowPanel",
+        "WING_R__MainArrowPanel",
+        "BRIDGE__StreamlinedCab",
+        "BRIDGE__Viewport",
+        "BRIDGE__SensorOptic",
+        "BRIDGE__AccessRung",
+        "ENGINE_L__Housing",
+        "ENGINE_R__Housing",
+        "TAIL__CantedFin_"
+      ]
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "debug_collision",
+      "debug_hardpoints"
+    ],
+    "schema_version": 1
+  }
+}

@@ -1,0 +1,614 @@
+{
+  "asset_ids": [
+    "ship.m2.hauler"
+  ],
+  "assets": [
+    {
+      "aliases": [
+        "hauler",
+        "ship.hauler",
+        "hauler_class"
+      ],
+      "anchors": [],
+      "asset_id": "ship.m2.hauler",
+      "bounds": {
+        "COLLISION": {
+          "max": [
+            13.100000381469727,
+            9.199999809265137,
+            24.200000762939453
+          ],
+          "min": [
+            -13.100000381469727,
+            -5.400000095367432,
+            -24.200000762939453
+          ]
+        },
+        "LOD0": {
+          "max": [
+            13.0,
+            9.0,
+            24.0
+          ],
+          "min": [
+            -13.0,
+            -5.0,
+            -24.0
+          ]
+        },
+        "LOD1": {
+          "max": [
+            13.0,
+            9.0,
+            24.0
+          ],
+          "min": [
+            -13.0,
+            -5.0,
+            -24.0
+          ]
+        },
+        "LOD2": {
+          "max": [
+            13.0,
+            9.0,
+            24.0
+          ],
+          "min": [
+            -13.0,
+            -5.0,
+            -24.0
+          ]
+        },
+        "coordinate_system": "+Y up, -Z forward, +X right",
+        "units": "navpoint_world_units"
+      },
+      "category": "ship",
+      "collision": {
+        "export_mode": "separate_*_collision.glb",
+        "parts": [
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__MainHull",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__Bridge",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__ForwardDoor_L",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__ForwardDoor_R",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__RearDoor",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__DefenseBay",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__Tail",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__Stabilizer_L",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__CargoRack_L",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__Engine_L",
+            "triangles": 28,
+            "vertices": 16
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__Stabilizer_R",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__CargoRack_R",
+            "triangles": 12,
+            "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.m2.hauler__Engine_R",
+            "triangles": 28,
+            "vertices": 16
+          }
+        ],
+        "preview": "separate edge-wire proof; never solid in visible previews",
+        "runtime_file": "assets/runtime/ship_hauler/ship.m2.hauler_collision.glb",
+        "runtime_usage": "collision_only_not_visible_render_geometry",
+        "sha256": "4ad402b75c6a3cde34f5290453d9ff6ec78ff0d8ed9ad0fe570368103d84ea4f",
+        "triangles": 188
+      },
+      "content_hash": "3afb2b71e31895b4a85c60d87f9bb3f03da66d32d3922e558625df8213d369a4",
+      "content_hash_algorithm": "SHA-256",
+      "design": {
+        "features": [
+          "GEOMETRIEABWEICHUNG: data.rs-Länge/Nasenlänge 28.0, dieses Asset 48.0; Delta +20.0 World-Einheiten (+71.4286 %). Legacy-models.rs-Z-Bounds -14.0..14.5 werden durch die neue Zielspanne -24.0..24.0 ersetzt; der Rust-Hardpoint bleibt unverändert.",
+          "Weitere dokumentierte Formabweichungen: Flügeltiefe 9.0 -> 18.0, Sweep 0.0 -> 0.32 rad, Triebwerksmitte Z 12.0 -> 21.5; Anzahl 2, Radius 1.5 und Länge 5.0 bleiben unverändert.",
+          "Langer facettierter Keil-/Pfeilbug und stromlinienförmig zulaufender Heckrumpf statt Rechteckklotz; nach hinten gezogene Stabilisatoren und vertikale Heckfinnen.",
+          "Erhöhte vordere BRIDGE mit Viewport, Sensorik und Zugang sowie ein der Bugkontur folgendes Arbeitsdeck.",
+          "Sechs strömungsgeglättete Containerkapseln in zwei 18.0 Einheiten langen Racks mit Segmentbändern, Außenklappen und Ladungssicherungen.",
+          "Vordere seitliche Ladeklappen und eine kompakte Heckklappe mit Scharnieren, Riegeln und funktionalen Warnmarken.",
+          "Zwei geschützte Hecktriebwerke in den unveränderten M2-Abmessungen.",
+          "Defense-Aufnahme als vertiefte Dorsalbucht um exakt (0,9,9): Das lange Fairing folgt der Rumpfverjüngung; FlushFrame-Oberkante lokal Y -0.02, UpperRace-Oberkante Y -0.51; der Kranz liegt damit 0.49 unter dem FlushFrame und 0.51 unter der Fairing-Oberseite. Editierbare Hüllenpaneele, Innenverkleidung, Führungsschienen/Klemmbacken und Energie-/Datenanschluss; kein Außenring und kein Sockelanbau.",
+          "Keine montierte Waffe, kein Barrel, kein Muzzle, kein Mount und kein Pivot am Schiffsbasismodell; Debug-Geometrie bleibt separat.",
+          "Stilreferenz ausschließlich als Formidee: /home/gerd/space-adventure/docs/ships/mule.png und swift.png, mule()/swift() in tools/blender/ship_models.py sowie tools/blender/README.md, Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b; hauler.png nur Negativbeispiel, keine Binärgeometrie oder Spielwerte übernommen."
+        ],
+        "gameplay_values_inferred_from_optics": false,
+        "notes": [
+          "GEOMETRIEABWEICHUNG: data.rs m2_geometry(M2Hauler) hat length/nose_length 28.0; dieses Asset hat 48.0. Delta +20.0 World-Einheiten (+71.4286 %). Die Legacy-Bounds aus models.rs::spawn_ship und model_catalog/geometry.rs::spawn_m2_ship liegen bei Z -14.0..14.5; die neue Zielspanne ist Z -24.0..24.0. Es wird keine Meterzuordnung erfunden.",
+          "WEITERE FORMABWEICHUNGEN: wing_chord 9.0 -> 18.0 (+9.0), wing_sweep_radians 0.0 -> 0.32, engine_center_z 12.0 -> 21.5. engine_count 2, engine_radius 1.5 und engine_length 5.0 bleiben unverändert. Dies sind Geometrieentscheidungen, keine neuen Simulationswerte.",
+          "Der Hauler ist ein langer, strömungsgeglätteter Industriefrachter mit Keil-/Pfeilbug, zulaufendem Heck und nach hinten ausgezogenen Stabilisatoren, ausdrücklich kein Rechteckklotz. Sechs Containerkapseln, Racks und Ladeklappen dominieren; die vordere BRIDGE bleibt konzentrierter Arbeitsbereich.",
+          "STILREFERENZ: /home/gerd/space-adventure/docs/ships/mule.png und /home/gerd/space-adventure/docs/ships/swift.png sowie mule() und swift() in /home/gerd/space-adventure/tools/blender/ship_models.py und /home/gerd/space-adventure/tools/blender/README.md, Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b. Nur Formideen übernommen, keine GLB-/BLEND-Binärdateien importiert und keine Spielwerte übernommen. /home/gerd/space-adventure/docs/ships/hauler.png wurde ausschließlich als Negativbeispiel gesichtet und ist keine Formvorlage.",
+          "Der einzige Hardpoint wird direkt aus HAULER_HARDPOINTS geladen und bleibt exakt bei (0,9,9) mit Richtung -Z und transform_source simulation_definition. Als rotierender External-Platz ist seine Katalogart Turret; data.rs deklariert keine alternativen Arten, daher wird kein Fixed/Turret-Wechsel erfunden.",
+          "Die Defense-Aufnahme ist eine vertiefte Dorsalbucht um den unveränderten Frame: Das lange Fairing folgt der Rumpfverjüngung, separate editierbare Hüllenpaneele umschließen die Öffnung. FlushFrame-Oberkante lokal Y -0.02, UpperRace-Oberkante Y -0.51; der Kranz liegt damit 0.49 unter dem FlushFrame und 0.51 unter der Fairing-Oberseite. Innenverkleidung, Führungsschienen, Klemmbacken, Energie-/Datenanschluss und physische -Z-Markierung sind eingelassen. Kein aufgeschraubter Außenring, kein Sockelanbau, keine montierte Waffe, kein Barrel und kein Muzzle.",
+          "Die Klemmbacken sind separate editierbare Graybox-Teile mit Offen/Verriegeln-Metadaten; eine Schalt- oder Feuersimulation wird nicht behauptet. Die Kollision darf die Öffnung grob überbrücken, sichtbare LODs werden auf Z-Fighting geprüft.",
+          "LOD1/LOD2 reduzieren Segmente, Loftsektionen, Bevels und Kleinteile, behalten aber Pfeilbug, Frachtkapseln, Bridge, Triebwerksschutz und die integrierte Defense-Bucht."
+        ]
+      },
+      "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/ship_hauler/ship_m2_hauler.json",
+      "generator_version": 1,
+      "hardpoints": [
+        {
+          "accepted_module_types_symbol": "DEFENSE_TYPES",
+          "accepted_sizes_symbol": "MEDIUM_LARGE",
+          "accepted_weapon_ids_symbol": "TURRET_WEAPON_IDS",
+          "alternative_kinds": [],
+          "catalog_kind": "Turret",
+          "debug_label": "T0",
+          "debug_material": "debug_turret",
+          "firing_arc": {
+            "max_range": 350.0,
+            "min_range": 5.0,
+            "pitch_half_angle": 0.8,
+            "yaw_half_angle": 1.9
+          },
+          "frame": "hauler_external_defense",
+          "hardpoint_type": "External",
+          "hull_integration": "local_fairing_and_recess_around_unmodified_simulation_frame",
+          "id": "hauler_external_defense",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            0.0,
+            9.0,
+            9.0
+          ],
+          "local_rotation_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mechanical_socket": "recessed_dorsal_slew_bay_with_flush_frame_and_internal_latches",
+          "mechanical_switch_limit": "capture_latches_only_no_fixed_turret_alternative_in_m2_catalog",
+          "physical_socket_required": true,
+          "rotation_speed": 1.0,
+          "simulation_definition": "HAULER_HARDPOINTS.hauler_external_defense",
+          "source_path": "crates/simulation/src/definitions.rs",
+          "source_symbol": "HAULER_HARDPOINTS",
+          "transform_source": "simulation_definition"
+        }
+      ],
+      "license": {
+        "external_license": null,
+        "note": "Originale neue prozedurale Navpoint-Geometrie aus den zitierten Projektvorgaben und dem ausdrücklich freigegebenen eigenen älteren Space-Adventure-Projekt; keine Binärgeometrie, Textur oder Schrift eines Dritten übernommen, keine externe Nutzungslizenz behauptet.",
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lod": {
+        "LOD0": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/ship_hauler/ship.m2.hauler.lod0.glb",
+          "sha256": "3afb2b71e31895b4a85c60d87f9bb3f03da66d32d3922e558625df8213d369a4",
+          "triangles": 15392,
+          "vertices": 8324
+        },
+        "LOD1": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/ship_hauler/ship.m2.hauler.lod1.glb",
+          "sha256": "1fb6d1d9e65ea0e16a7cae6c2ac4faa7312436188e23995e9395d15c0cd97355",
+          "triangles": 6736,
+          "vertices": 3876
+        },
+        "LOD2": {
+          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+          "file": "assets/runtime/ship_hauler/ship.m2.hauler.lod2.glb",
+          "sha256": "4573bf4d4c33f4276aa48b540cb5f9f087c2d1e13a6eaa8c3731bf092efa77b0",
+          "triangles": 3436,
+          "vertices": 2072
+        }
+      },
+      "manifest_fragment": "assets/manifest.d/ship_hauler/ship.m2.hauler.asset.json",
+      "materials": {
+        "atlas": null,
+        "items": [
+          {
+            "base_color_hex": "#20262B",
+            "emission_strength": 0.0,
+            "metallic": 0.52,
+            "name": "NP_DarkSteel",
+            "role": "dark_steel",
+            "roughness": 0.5
+          },
+          {
+            "base_color_hex": "#55C9E8",
+            "emission_strength": 2.2,
+            "metallic": 0.1,
+            "name": "NP_EngineCyan",
+            "role": "engine",
+            "roughness": 0.3
+          },
+          {
+            "base_color_hex": "#3A4148",
+            "emission_strength": 0.0,
+            "metallic": 0.18,
+            "name": "NP_Gunmetal",
+            "role": "gunmetal",
+            "roughness": 0.64
+          },
+          {
+            "base_color_hex": "#D87922",
+            "emission_strength": 0.0,
+            "metallic": 0.1,
+            "name": "NP_HazardOrange",
+            "role": "hazard",
+            "roughness": 0.58
+          },
+          {
+            "base_color_hex": "#4B5140",
+            "emission_strength": 0.0,
+            "metallic": 0.12,
+            "name": "NP_MilitaryOlive",
+            "role": "olive",
+            "roughness": 0.74
+          },
+          {
+            "base_color_hex": "#173B4D",
+            "emission_strength": 0.35,
+            "metallic": 0.38,
+            "name": "NP_SensorGlass",
+            "role": "sensor",
+            "roughness": 0.22
+          },
+          {
+            "base_color_hex": "#4C78A8",
+            "emission_strength": 0.0,
+            "metallic": 0.2,
+            "name": "NP_UtilityBlue",
+            "role": "utility",
+            "roughness": 0.55
+          },
+          {
+            "base_color_hex": "#B8B9B2",
+            "emission_strength": 0.0,
+            "metallic": 0.16,
+            "name": "NP_WarmGrey",
+            "role": "warm_grey",
+            "roughness": 0.6
+          }
+        ],
+        "textures": [],
+        "uv_note": "Untextured constant PBR materials; no textured UVs required."
+      },
+      "mounts": [],
+      "muzzles": [],
+      "output": "assets/runtime/ship_hauler/ship.m2.hauler.lod0.glb",
+      "outputs": [
+        {
+          "bytes": 904840,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD0",
+          "path": "assets/runtime/ship_hauler/ship.m2.hauler.lod0.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 74,
+          "sha256": "3afb2b71e31895b4a85c60d87f9bb3f03da66d32d3922e558625df8213d369a4",
+          "source": "assets/blender/ship_hauler/ship.m2.hauler.blend",
+          "source_part_count": 325
+        },
+        {
+          "bytes": 438648,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD1",
+          "path": "assets/runtime/ship_hauler/ship.m2.hauler.lod1.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 74,
+          "sha256": "1fb6d1d9e65ea0e16a7cae6c2ac4faa7312436188e23995e9395d15c0cd97355",
+          "source": "assets/blender/ship_hauler/ship.m2.hauler.blend",
+          "source_part_count": 265
+        },
+        {
+          "bytes": 239280,
+          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+          "lod": "LOD2",
+          "path": "assets/runtime/ship_hauler/ship.m2.hauler.lod2.glb",
+          "role": "visible",
+          "runtime_mesh_nodes": 69,
+          "sha256": "4573bf4d4c33f4276aa48b540cb5f9f087c2d1e13a6eaa8c3731bf092efa77b0",
+          "source": "assets/blender/ship_hauler/ship.m2.hauler.blend",
+          "source_part_count": 188
+        },
+        {
+          "bytes": 19904,
+          "derivation": "separate coarse collision nodes; no join",
+          "lod": "COLLISION",
+          "path": "assets/runtime/ship_hauler/ship.m2.hauler_collision.glb",
+          "role": "collision",
+          "runtime_mesh_nodes": 13,
+          "sha256": "4ad402b75c6a3cde34f5290453d9ff6ec78ff0d8ed9ad0fe570368103d84ea4f",
+          "source": "assets/blender/ship_hauler/ship.m2.hauler.blend",
+          "source_part_count": 13
+        }
+      ],
+      "pivots": [],
+      "previews": [
+        {
+          "bytes": 237269,
+          "collision_display": "not_included",
+          "height": 480,
+          "path": "assets/previews/ship_hauler/ship.m2.hauler.three_quarter.png",
+          "sha256": "8510771925ef37a1e0f45549ab938ec9efc9a92b9a22450b86e2f1fff0465b0b",
+          "source": [
+            "assets/blender/ship_hauler/ship.m2.hauler.blend"
+          ],
+          "view": "three_quarter",
+          "visible_hull_display": "runtime_materials",
+          "width": 640
+        },
+        {
+          "bytes": 210255,
+          "collision_display": "not_included",
+          "height": 480,
+          "path": "assets/previews/ship_hauler/ship.m2.hauler.side.png",
+          "sha256": "cbc23918dc021f7d86829b3341b9c124b66bb957212bff2107d4b579467c8352",
+          "source": [
+            "assets/blender/ship_hauler/ship.m2.hauler.blend"
+          ],
+          "view": "side",
+          "visible_hull_display": "runtime_materials",
+          "width": 640
+        },
+        {
+          "bytes": 262732,
+          "collision_display": "collision_only_edge_wire",
+          "hardpoint_labels": "separate_debug_hardpoints_preview",
+          "height": 480,
+          "path": "assets/previews/ship_hauler/ship.m2.hauler.debug_collision.png",
+          "sha256": "69c8b769e75cc31d8e5245895b8a4d334e95e0273d9d3f2186b9dbef80ba186c",
+          "source": [
+            "assets/blender/ship_hauler/ship.m2.hauler.blend"
+          ],
+          "view": "debug_collision",
+          "visible_hull_display": "omitted",
+          "width": 640,
+          "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+        },
+        {
+          "bytes": 231649,
+          "collision_display": "not_included",
+          "direction_arrows": "-Z",
+          "hardpoint_labels": [
+            "T0"
+          ],
+          "height": 480,
+          "path": "assets/previews/ship_hauler/ship.m2.hauler.debug_hardpoints.png",
+          "sha256": "fab50f28e7cf506992acc89afae92c19958a18d4563858e7d677d6e47a1635bb",
+          "source": [
+            "assets/blender/ship_hauler/ship.m2.hauler.blend"
+          ],
+          "view": "debug_hardpoints",
+          "visible_hull_display": "single_material_ghost",
+          "width": 640
+        }
+      ],
+      "schema_version": 1,
+      "simulation_note": "ID, Typ, Position, Richtung und Rotationsmetadaten kommen unverändert direkt aus HAULER_HARDPOINTS. Die verlängerte Hülle und das lokale Fairing verändern keinen Frame und keine Simulation. Das neue GLB ist weder implemented noch runtime_verified.",
+      "simulation_refs": [
+        "ship.m2.hauler",
+        "HAULER_SHIP_CLASS",
+        "HAULER_HARDPOINTS"
+      ],
+      "source": "assets/blender/ship_hauler/ship.m2.hauler.blend",
+      "source_editability": {
+        "collision_objects": [
+          "COL__ship.m2.hauler__MainHull",
+          "COL__ship.m2.hauler__Bridge",
+          "COL__ship.m2.hauler__ForwardDoor_L",
+          "COL__ship.m2.hauler__ForwardDoor_R",
+          "COL__ship.m2.hauler__RearDoor",
+          "COL__ship.m2.hauler__DefenseBay",
+          "COL__ship.m2.hauler__Tail",
+          "COL__ship.m2.hauler__Stabilizer_L",
+          "COL__ship.m2.hauler__CargoRack_L",
+          "COL__ship.m2.hauler__Engine_L",
+          "COL__ship.m2.hauler__Stabilizer_R",
+          "COL__ship.m2.hauler__CargoRack_R",
+          "COL__ship.m2.hauler__Engine_R"
+        ],
+        "destructive_join_used": false,
+        "destructive_modifier_apply_used": false,
+        "frames": [
+          {
+            "name": "ASSET__ship.m2.hauler",
+            "role": "asset_root"
+          },
+          {
+            "name": "ASSET__ship.m2.hauler",
+            "role": "asset_root"
+          },
+          {
+            "name": "HULL",
+            "role": "assembly"
+          },
+          {
+            "name": "WORKDECK",
+            "role": "assembly"
+          },
+          {
+            "name": "BRIDGE",
+            "role": "assembly"
+          },
+          {
+            "name": "SENSOR_MAST",
+            "role": "assembly"
+          },
+          {
+            "name": "CARGO_SYSTEM",
+            "role": "assembly"
+          },
+          {
+            "name": "CARGO_DOOR_FORWARD_L",
+            "role": "assembly"
+          },
+          {
+            "name": "CARGO_DOOR_FORWARD_R",
+            "role": "assembly"
+          },
+          {
+            "name": "CARGO_DOOR_REAR",
+            "role": "assembly"
+          },
+          {
+            "name": "TAIL",
+            "role": "assembly"
+          },
+          {
+            "name": "TAIL_L",
+            "role": "assembly"
+          },
+          {
+            "name": "TAIL_R",
+            "role": "assembly"
+          },
+          {
+            "name": "ENGINE_L",
+            "role": "assembly"
+          },
+          {
+            "name": "ENGINE_R",
+            "role": "assembly"
+          },
+          {
+            "name": "CARGO_CONTAINER_L_0",
+            "role": "assembly"
+          },
+          {
+            "name": "CARGO_CONTAINER_L_1",
+            "role": "assembly"
+          },
+          {
+            "name": "CARGO_CONTAINER_L_2",
+            "role": "assembly"
+          },
+          {
+            "name": "CARGO_CONTAINER_R_0",
+            "role": "assembly"
+          },
+          {
+            "name": "CARGO_CONTAINER_R_1",
+            "role": "assembly"
+          },
+          {
+            "name": "CARGO_CONTAINER_R_2",
+            "role": "assembly"
+          },
+          {
+            "name": "hauler_external_defense",
+            "role": "hardpoint"
+          }
+        ],
+        "mesh_object_transforms_applied": true,
+        "separate_mesh_parts": 794,
+        "shared_mesh_datablocks": [],
+        "single_editable_source_per_asset": true,
+        "unapplied_bevel_modifiers": 213,
+        "unapplied_triangulate_modifiers": 794
+      },
+      "source_sha256": "73e7f7c4e763ab9a8317a272a7748de2763663e721f51b4865ebb0dd789b90e2",
+      "status": "graybox",
+      "validation_schema_version": 1,
+      "verification": {
+        "automated_validation": "see verification.json",
+        "device_tested": false,
+        "headless_build": "passed",
+        "parent_review": "pending",
+        "persistent_source_check": "see source-verification.json",
+        "runtime_tested": false,
+        "runtime_verified": false,
+        "visual_self_review": "see visual-review.json"
+      }
+    }
+  ],
+  "group": "ship_hauler",
+  "schema_version": 1,
+  "shared_previews": [],
+  "status_note": "All entries are graybox or in_review only; no runtime integration or device verification is implied.",
+  "verification_files": {
+    "automated": "assets/manifest.d/ship_hauler/verification.json",
+    "persistent_sources": "assets/manifest.d/ship_hauler/source-verification.json",
+    "reproducibility": "assets/manifest.d/ship_hauler/reproducibility.json",
+    "visual_self_review": "assets/manifest.d/ship_hauler/visual-review.json"
+  }
+}

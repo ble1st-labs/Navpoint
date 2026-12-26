@@ -1,0 +1,988 @@
+{
+  "aliases": [],
+  "asset_id": "ship.concept.03.bergungswerft",
+  "baseline_geometry": {
+    "body_height": 12.0,
+    "body_width": 19.0,
+    "detail_count": 4,
+    "engine_count": 2,
+    "engine_length": 8.639999389648438,
+    "engine_radius": 1.7100000381469727,
+    "length": 54.0,
+    "nose_length": 9.720000267028809,
+    "role": "Shipyard",
+    "tail_height": 6.0,
+    "variant": 2,
+    "wing_chord": 16.200000762939453,
+    "wing_span": 38.0,
+    "wing_sweep_radians": 0.0
+  },
+  "builder": "recovery_shipyard",
+  "catalog_source": {
+    "concept_ship_note": "IDs, variant, baseline dimensions and counts come from data.rs/docs. The 72-unit length and dependent geometry/transforms are explicit catalog_proposal values, never simulation_definition.",
+    "geometry_override": "stretched_open_recovery_frame_v1",
+    "geometry_symbol": "concept_geometry",
+    "hardpoint_symbol": "concept_hardpoint_position",
+    "path": "crates/game/src/model_catalog/data.rs",
+    "role": "ShipRole::Shipyard",
+    "variant": 2
+  },
+  "category": "ship",
+  "concept_role": "Bergung und Zerlegung von Wracks – gestreckter offener Bergungsrahmen",
+  "design_features": [
+    "Gestreckter offener Bergungsrahmen mit langen Bugprismen, Fachwerk longerons und ausladenden, aber offenen Sicherungsauslegern.",
+    "Eine dorsal versenkte Turret-Aufnahme und vier getrennte, frontseitig vertiefte Utility-Bays mit Hüllenpaneelen, Innenrahmen, Klemmbacken, Schienen und Anschlüssen.",
+    "Zwei statisch gefaltete Greif-/Sicherungsarme, feste Bugklemmen, zwei Laser-/Sammelsysteme mit sichtbarer Materialzuführung und vier Materialcontainern; keine Bohrer oder Schneidräder.",
+    "Erkennbare erhöhte BRIDGE mit Viewport, Sensorik und Zugang; leere Hardpoint-Aufnahmen ohne montierte Waffen, Mounts, Pivots, Muzzles oder Anker."
+  ],
+  "design_notes": [
+    "Längenabweichung ausdrücklich: data.rs-Baseline 54.0 World-Einheiten, Graybox-Proposal 72.0 (+18.0, 33.333333 %, Faktor 1.333333). nose_length, wing_chord, engine_length und die längenabhängigen U-Z-Positionen werden mit denselben binary32-Formeln neu abgeleitet; Shipyard-Variante 2, Breite 19, Höhe 12, detail_count 4, IDs, Anzahlen, Richtungen und Loadout bleiben unverändert. Alle Werte sind catalog_proposal, keine simulation_definition.",
+    "Exakt 0F/1T/0M/4U gemäß data.rs und docs/ship-concepts.md Abschnitt 1. T0 ist eine leere Selbstverteidigungsaufnahme; U0/U1 sind als UTL-L-Greif-/Sicherungsrollen und U2/U3 als MIN-M-Laser-/Sammelrollen aus docs/universal-loadouts.md §6.1 abgeleitet. Sichtbare Funktionsgeometrie ist eine statische Graybox-Studie und belegt keine Modulfreigabe, Kapazität oder Kompatibilität.",
+    "Die Turret-Öffnung besitzt ein editierbares radiales Hüllenpaneel mit Außen-/Innenloops; Slew-Laufflächen, Zähne, Lagerkäfige und Energie-/Data-Anschluss liegen unter der Deckkante. Die vier Utility-Bays besitzen eigene editierbare Ringpaneele und 0,80 World-Einheiten nach +Z vertiefte Innenräume mit Backplate, Klemmbacken, Führungsschienen, Quick-Connect und Rolleninterface. Keine aufgeschraubten Außenringe, SupportLegs, Pedeste oder Klotz-Anbauten; keine Booleans, destruktiven Joins oder Modifier-Applies.",
+    "Zerlegung/Mining ausschließlich als fest integrierte Laseroptik mit offenem Sammler und sichtbarer Materialzuführung zum MIN-M-Prozessor und zu Materialcontainern. Ausdrücklich keine Drill-/Bohrer-, Fräs- oder Schneidrad-Geometrie und keine rotierenden Werkzeug-Pivots. Die beiden gefalteten Arbeitsarme sind oberhalb der Bay-Öffnungen auf der oberen Schiene geführt; sie und die Bugklemmen sind statische Ruhelage ohne Rig-/Animationszusage.",
+    "Keine montierten Waffen, Weapon-Mounts, Pivots, Muzzles, Projektile oder Anker am Schiff. Debug-Marker und -Z-Pfeile bleiben in der separaten DEBUG-Collection und werden nicht in sichtbare Runtime-GLBs exportiert. Die Labels T0/U0/U1/U2/U3 stammen direkt aus dem Job.",
+    "Statische Einzelteile liegen unter FRAME, BRIDGE, PROPULSION, CARGO, ROLE_SYSTEMS und WORKARMS; nur die fünf deklarierten Hardpoint-Frames tragen Socket-Geometrie. Der Export darf temporäre Duplikate nach Parent+Material zusammenfassen. Arbeitsziel höchstens etwa 64 Runtime-Mesh-Nodes in LOD0, keine Spielwertableitung.",
+    "Stil-/Technikreferenz Space Adventure, Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b: /home/gerd/space-adventure/docs/ships/foreman.png; /home/gerd/space-adventure/docs/ships/excavator.png; /home/gerd/space-adventure/docs/stations/shipyard.png; /home/gerd/space-adventure/tools/blender/ship_models.py: foreman, excavator, arm, jaw, cargo_bay, plate, visor, stripe, hp_turret, hp_shafts; /home/gerd/space-adventure/tools/blender/station_models.py: shipyard; /home/gerd/space-adventure/tools/blender/README.md. foreman() liefert die Idee gefalteter Manipulatoren und Materialtore, shipyard() offene Werftportale und Leitstand, excavator() nur die grundsätzliche Laser-/Sammel-Funktionsabgrenzung. Dessen Schneidrad, Bohrer, Fräsköpfe, Binärdateien, Maßstäbe und Spielwerte werden nicht übernommen.",
+    "World-Einheiten ohne Meterzuordnung. Aus der Optik werden keine Schaden-, Masse-, Energie-, Cargo-, Ballistik-, Munitions- oder Kompatibilitätswerte abgeleitet. Status graybox; kein Viewer-, Bevy-, Geräte- oder Performance-Laufzeitnachweis."
+  ],
+  "geometry": {
+    "body_height": 12.0,
+    "body_width": 19.0,
+    "detail_count": 4,
+    "engine_count": 2,
+    "engine_length": 11.519999504089355,
+    "engine_radius": 1.7100000381469727,
+    "length": 72.0,
+    "nose_length": 12.960000991821289,
+    "role": "Shipyard",
+    "tail_height": 6.0,
+    "variant": 2,
+    "wing_chord": 21.600000381469727,
+    "wing_span": 38.0,
+    "wing_sweep_radians": 0.0
+  },
+  "geometry_provenance": {
+    "baseline_length": 54.0,
+    "baseline_source_path": "crates/game/src/model_catalog/data.rs",
+    "baseline_symbols": [
+      "CONCEPT_SHIPS",
+      "concept_geometry",
+      "concept_hardpoints",
+      "concept_hardpoint_position"
+    ],
+    "changed_parameters": {
+      "engine_length": {
+        "proposed": 11.519999504089355,
+        "source": 8.639999389648438
+      },
+      "length": {
+        "proposed": 72.0,
+        "source": 54.0
+      },
+      "nose_length": {
+        "proposed": 12.960000991821289,
+        "source": 9.720000267028809
+      },
+      "wing_chord": {
+        "proposed": 21.600000381469727,
+        "source": 16.200000762939453
+      }
+    },
+    "derivation": "Die 72-Unit-Form ist ein ausdrücklicher visueller catalog_proposal gegen die 54-Unit-data.rs-Baseline. Alle abhängigen Geometriewerte und Hardpoint-Transforms werden mit den unveränderten binary32-Formeln neu berechnet; keine Rust-/Simulationsänderung und keine Spielwerte.",
+    "hardpoint_transforms": [
+      {
+        "id": "ship.concept.03.bergungswerft.T.0",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "proposed_local_position": [
+          0.0,
+          9.960000038146973,
+          0.0
+        ],
+        "source_local_position": [
+          0.0,
+          9.960000038146973,
+          0.0
+        ]
+      },
+      {
+        "id": "ship.concept.03.bergungswerft.U.0",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "proposed_local_position": [
+          -12.40000057220459,
+          1.4399999380111694,
+          21.600000381469727
+        ],
+        "source_local_position": [
+          -12.40000057220459,
+          1.4399999380111694,
+          16.200000762939453
+        ]
+      },
+      {
+        "id": "ship.concept.03.bergungswerft.U.1",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "proposed_local_position": [
+          12.40000057220459,
+          1.4399999380111694,
+          21.600000381469727
+        ],
+        "source_local_position": [
+          12.40000057220459,
+          1.4399999380111694,
+          16.200000762939453
+        ]
+      },
+      {
+        "id": "ship.concept.03.bergungswerft.U.2",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "proposed_local_position": [
+          -12.750000953674316,
+          2.3399999141693115,
+          19.899999618530273
+        ],
+        "source_local_position": [
+          -12.750000953674316,
+          2.3399999141693115,
+          14.500000953674316
+        ]
+      },
+      {
+        "id": "ship.concept.03.bergungswerft.U.3",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "proposed_local_position": [
+          12.750000953674316,
+          2.3399999141693115,
+          19.899999618530273
+        ],
+        "source_local_position": [
+          12.750000953674316,
+          2.3399999141693115,
+          14.500000953674316
+        ]
+      }
+    ],
+    "length_delta": 18.0,
+    "length_factor": 1.3333333730697632,
+    "percent_delta": 33.333333,
+    "proposed_length": 72.0,
+    "style_reference": {
+      "code": [
+        "/home/gerd/space-adventure/tools/blender/ship_models.py: foreman, excavator, arm, jaw, cargo_bay, plate, visor, stripe, hp_turret, hp_shafts",
+        "/home/gerd/space-adventure/tools/blender/station_models.py: shipyard",
+        "/home/gerd/space-adventure/tools/blender/README.md"
+      ],
+      "images": [
+        "/home/gerd/space-adventure/docs/ships/foreman.png",
+        "/home/gerd/space-adventure/docs/ships/excavator.png",
+        "/home/gerd/space-adventure/docs/stations/shipyard.png"
+      ],
+      "project": "Space Adventure (eigene freigegebene Stil-/Technikreferenz)",
+      "revision": "18c7e717c8bccf218556fd0eb0454be7ee34676b",
+      "usage": "Nur Form-, Funktions- und Technikideen; keine GLB-/BLEND-Binärdateien, Texturen, Maßstäbe oder Spielwerte übernommen. Die Excavator-Schneidradgeometrie wird ausdrücklich nicht übernommen."
+    },
+    "units": "navpoint_world_units_no_meter_mapping"
+  },
+  "hardpoint_counts": {
+    "External": 0,
+    "Fixed": 0,
+    "Missile": 0,
+    "Turret": 1,
+    "Utility": 4
+  },
+  "hardpoints": [
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "ship.concept.03.bergungswerft.T.0@concept_hardpoint_position+stretched_open_recovery_frame_v1",
+      "debug": {
+        "label": "T0",
+        "material": "debug_turret"
+      },
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.03.bergungswerft.T.0",
+      "kind": "Turret",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        9.960000038146973,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__SupportLeg",
+          "__OuterRing",
+          "__Pedestal",
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Drill",
+          "__CuttingWheel"
+        ],
+        "required": true,
+        "required_parts": [
+          "__DorsalPanel",
+          "__RecessLiner",
+          "__LowerRace",
+          "__UpperRace",
+          "__SlewTooth",
+          "__BearingCage",
+          "__EnergyDataConnector",
+          "__AlignmentMark"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "SLEW__ship.concept.03.bergungswerft.T.0",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "ship.concept.03.bergungswerft.U.0@concept_hardpoint_position+stretched_open_recovery_frame_v1",
+      "debug": {
+        "label": "U0",
+        "material": "debug_utility"
+      },
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.03.bergungswerft.U.0",
+      "kind": "Utility",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -12.40000057220459,
+        1.4399999380111694,
+        21.600000381469727
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__OuterRing",
+          "__SupportLeg",
+          "__SupportStrut",
+          "__Muzzle",
+          "__Barrel",
+          "__WeaponMount",
+          "__Nozzle",
+          "__Drill",
+          "__CuttingWheel"
+        ],
+        "required": true,
+        "required_parts": [
+          "__Panel",
+          "__RecessWall",
+          "__Backplate",
+          "__ClampLeft",
+          "__ClampRight",
+          "__GuideRail",
+          "__EnergyDataConnector",
+          "__QuickConnect",
+          "__RoleInterface",
+          "__RoleKey"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "BAY__ship.concept.03.bergungswerft.U.0",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "ship.concept.03.bergungswerft.U.1@concept_hardpoint_position+stretched_open_recovery_frame_v1",
+      "debug": {
+        "label": "U1",
+        "material": "debug_utility"
+      },
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.03.bergungswerft.U.1",
+      "kind": "Utility",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        12.40000057220459,
+        1.4399999380111694,
+        21.600000381469727
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__OuterRing",
+          "__SupportLeg",
+          "__SupportStrut",
+          "__Muzzle",
+          "__Barrel",
+          "__WeaponMount",
+          "__Nozzle",
+          "__Drill",
+          "__CuttingWheel"
+        ],
+        "required": true,
+        "required_parts": [
+          "__Panel",
+          "__RecessWall",
+          "__Backplate",
+          "__ClampLeft",
+          "__ClampRight",
+          "__GuideRail",
+          "__EnergyDataConnector",
+          "__QuickConnect",
+          "__RoleInterface",
+          "__RoleKey"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "BAY__ship.concept.03.bergungswerft.U.1",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "ship.concept.03.bergungswerft.U.2@concept_hardpoint_position+stretched_open_recovery_frame_v1",
+      "debug": {
+        "label": "U2",
+        "material": "debug_utility"
+      },
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.03.bergungswerft.U.2",
+      "kind": "Utility",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -12.750000953674316,
+        2.3399999141693115,
+        19.899999618530273
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__OuterRing",
+          "__SupportLeg",
+          "__SupportStrut",
+          "__Muzzle",
+          "__Barrel",
+          "__WeaponMount",
+          "__Nozzle",
+          "__Drill",
+          "__CuttingWheel"
+        ],
+        "required": true,
+        "required_parts": [
+          "__Panel",
+          "__RecessWall",
+          "__Backplate",
+          "__ClampLeft",
+          "__ClampRight",
+          "__GuideRail",
+          "__EnergyDataConnector",
+          "__QuickConnect",
+          "__RoleInterface",
+          "__RoleKey"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "BAY__ship.concept.03.bergungswerft.U.2",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "alternative_kinds": [],
+      "catalog_proposal": "ship.concept.03.bergungswerft.U.3@concept_hardpoint_position+stretched_open_recovery_frame_v1",
+      "debug": {
+        "label": "U3",
+        "material": "debug_utility"
+      },
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.03.bergungswerft.U.3",
+      "kind": "Utility",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        12.750000953674316,
+        2.3399999141693115,
+        19.899999618530273
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required_extras": [
+        "transform_source",
+        "source_path",
+        "source_symbol",
+        "catalog_proposal",
+        "hardpoint_type",
+        "local_direction",
+        "local_rotation_quaternion_xyzw"
+      ],
+      "socket": {
+        "forbidden_parts": [
+          "__OuterRing",
+          "__SupportLeg",
+          "__SupportStrut",
+          "__Muzzle",
+          "__Barrel",
+          "__WeaponMount",
+          "__Nozzle",
+          "__Drill",
+          "__CuttingWheel"
+        ],
+        "required": true,
+        "required_parts": [
+          "__Panel",
+          "__RecessWall",
+          "__Backplate",
+          "__ClampLeft",
+          "__ClampRight",
+          "__GuideRail",
+          "__EnergyDataConnector",
+          "__QuickConnect",
+          "__RoleInterface",
+          "__RoleKey"
+        ],
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "scope": "BAY__ship.concept.03.bergungswerft.U.3",
+        "source_lod": "LOD0"
+      },
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "internal_modules": [
+    {
+      "count": 1,
+      "module": "ENG-L"
+    },
+    {
+      "count": 2,
+      "module": "GEN-L"
+    },
+    {
+      "count": 1,
+      "module": "CAP-L"
+    },
+    {
+      "count": 1,
+      "module": "CRG-L"
+    },
+    {
+      "count": 1,
+      "module": "MIN-M"
+    }
+  ],
+  "length_deviation": {
+    "absolute_delta": 18.0,
+    "baseline_length": 54.0,
+    "changed_derived_fields": [
+      "length",
+      "nose_length",
+      "wing_chord",
+      "engine_length",
+      "length-dependent hardpoint local_position values"
+    ],
+    "design_length": 72.0,
+    "percent_delta": 33.333333,
+    "reason": "Explicit user direction and design.md: a substantially stretched open recovery frame, not a compact block.",
+    "unchanged_fields": [
+      "body_width",
+      "body_height",
+      "wing_span",
+      "wing_sweep_radians",
+      "tail_height",
+      "engine_count",
+      "engine_radius",
+      "variant",
+      "detail_count",
+      "hardpoint IDs/counts/directions",
+      "aliases",
+      "loadout"
+    ]
+  },
+  "license": {
+    "external_license": null,
+    "note": "Neue originale prozedurale Navpoint-Geometrie nach den zitierten Projektdokumenten und ausdrücklicher Stilreferenz; keine importierten Meshes, Texturen, Schriften oder Spielwerte und keine externe Nutzungslizenz behauptet.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "loadout": {
+    "hardpoints": "0F·1T·0M·4U",
+    "internal": "ENG-L; 2×GEN-L; CAP-L; CRG-L; MIN-M",
+    "source": "docs/universal-loadouts.md §6.1",
+    "turret": "1×TP-S (SD), nur leere Aufnahme am Basismodell",
+    "utility": "2×UTL-L (Greif/Sicherung) + 2×MIN-M (Laser-Zerlegung/Sammlung)"
+  },
+  "module_role": "bauschiff",
+  "performance_working_target": {
+    "lod0_runtime_mesh_nodes": 64,
+    "note": "Arbeitsziel für statische Parent+Material-Zusammenfassung, keine erfundene Spielwert- oder Abnahmegrenze; Überschreitung müsste offen begründet werden."
+  },
+  "previews": [
+    {
+      "path": "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "reference_commit": "18c7e717c8bccf218556fd0eb0454be7ee34676b",
+  "reference_sources": [
+    "/home/gerd/space-adventure/docs/ships/foreman.png",
+    "/home/gerd/space-adventure/docs/ships/excavator.png",
+    "/home/gerd/space-adventure/docs/stations/shipyard.png",
+    "/home/gerd/space-adventure/tools/blender/ship_models.py: foreman, excavator, arm, jaw, cargo_bay, plate, visor, stripe, hp_turret, hp_shafts",
+    "/home/gerd/space-adventure/tools/blender/station_models.py: shipyard",
+    "/home/gerd/space-adventure/tools/blender/README.md"
+  ],
+  "runtime_prefix": "assets/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft",
+  "simulation_note": "Nur Einzelasset-Graybox. Länge 72 statt Baseline 54 und alle abhängigen Transforms sind dokumentiertes catalog_proposal (stretched_open_recovery_frame_v1), keine Simulationsdefinition, Modulfreigabe oder Laufzeitintegration.",
+  "simulation_refs": [
+    "ship.concept.03.bergungswerft",
+    "bauschiff",
+    "docs/ship-concepts.md §1",
+    "docs/universal-loadouts.md §6.1",
+    "crates/game/src/model_catalog/data.rs:concept_hardpoint_position"
+  ],
+  "source_path": "assets/blender/ship_03_bergungswerft/ship.concept.03.bergungswerft.blend",
+  "status": "graybox",
+  "utility_assignments": [
+    {
+      "function": "GripSecurity",
+      "hardpoint_id": "ship.concept.03.bergungswerft.U.0",
+      "module": "UTL-L",
+      "role_key": "grip_security"
+    },
+    {
+      "function": "GripSecurity",
+      "hardpoint_id": "ship.concept.03.bergungswerft.U.1",
+      "module": "UTL-L",
+      "role_key": "grip_security"
+    },
+    {
+      "function": "LaserCollection",
+      "hardpoint_id": "ship.concept.03.bergungswerft.U.2",
+      "module": "MIN-M",
+      "role_key": "laser_collection"
+    },
+    {
+      "function": "LaserCollection",
+      "hardpoint_id": "ship.concept.03.bergungswerft.U.3",
+      "module": "MIN-M",
+      "role_key": "laser_collection"
+    }
+  ],
+  "validation": {
+    "anchors": [],
+    "assembly_rules": [
+      {
+        "count": 1,
+        "lod": "LOD0",
+        "prefix": "SLEW__",
+        "suffix": "__LowerRace",
+        "type": "part_count"
+      },
+      {
+        "count": 1,
+        "lod": "LOD0",
+        "prefix": "SLEW__",
+        "suffix": "__DorsalPanel",
+        "type": "part_count"
+      },
+      {
+        "count": 4,
+        "lod": "LOD0",
+        "prefix": "BAY__",
+        "suffix": "__Panel",
+        "type": "part_count"
+      },
+      {
+        "count": 4,
+        "lod": "LOD0",
+        "prefix": "BAY__",
+        "suffix": "__QuickConnect",
+        "type": "part_count"
+      },
+      {
+        "count": 4,
+        "lod": "LOD0",
+        "prefix": "BAY__",
+        "suffix": "__Backplate",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "lod": "LOD0",
+        "prefix": "WORKARM__",
+        "suffix": "__UpperArm",
+        "type": "part_count"
+      },
+      {
+        "count": 4,
+        "include": "__ClawFinger",
+        "lod": "LOD0",
+        "prefix": "WORKARM__",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "lod": "LOD0",
+        "prefix": "ROLE_LASER_",
+        "suffix": "__EmitterHousing",
+        "type": "part_count"
+      },
+      {
+        "count": 4,
+        "lod": "LOD0",
+        "prefix": "CARGO__MaterialContainer_",
+        "suffix": "__Shell",
+        "type": "part_count"
+      },
+      {
+        "count": 0,
+        "include": "DRILL",
+        "lod": "LOD0",
+        "type": "part_count"
+      },
+      {
+        "count": 0,
+        "include": "CUTTING",
+        "lod": "LOD0",
+        "type": "part_count"
+      },
+      {
+        "count": 1,
+        "lod": "LOD0",
+        "prefix": "INTERNAL__ENG_L_",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "count": 2,
+        "lod": "LOD0",
+        "prefix": "INTERNAL__GEN_L_",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "count": 1,
+        "lod": "LOD0",
+        "prefix": "INTERNAL__CAP_L_",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "count": 1,
+        "lod": "LOD0",
+        "prefix": "INTERNAL__CRG_L_",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "count": 1,
+        "lod": "LOD0",
+        "prefix": "INTERNAL__MIN_M_",
+        "suffix": "__Housing",
+        "type": "part_count"
+      },
+      {
+        "path": "geometry.role",
+        "type": "job_value",
+        "value": "Shipyard"
+      },
+      {
+        "path": "geometry.variant",
+        "type": "job_value",
+        "value": 2
+      },
+      {
+        "path": "geometry.length",
+        "type": "job_value",
+        "value": 72.0
+      },
+      {
+        "path": "geometry.detail_count",
+        "type": "job_value",
+        "value": 4
+      },
+      {
+        "path": "geometry.engine_count",
+        "type": "job_value",
+        "value": 2
+      },
+      {
+        "path": "geometry.wing_sweep_radians",
+        "type": "job_value",
+        "value": 0.0
+      },
+      {
+        "path": "baseline_geometry.length",
+        "type": "job_value",
+        "value": 54.0
+      },
+      {
+        "path": "geometry_provenance.proposed_length",
+        "type": "job_value",
+        "value": 72.0
+      },
+      {
+        "path": "geometry_provenance.length_delta",
+        "type": "job_value",
+        "value": 18.0
+      },
+      {
+        "path": "hardpoint_counts",
+        "type": "job_value",
+        "value": {
+          "External": 0,
+          "Fixed": 0,
+          "Missile": 0,
+          "Turret": 1,
+          "Utility": 4
+        }
+      },
+      {
+        "path": "reference_commit",
+        "type": "job_value",
+        "value": "18c7e717c8bccf218556fd0eb0454be7ee34676b"
+      },
+      {
+        "path": "performance_working_target.lod0_runtime_mesh_nodes",
+        "type": "job_value",
+        "value": 64
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        8000,
+        20000
+      ],
+      "source": "design.md §7.1 Arbeitshypothese für Standard und vergleichbare mittlere Schiffe; keine Klassen- oder Spielwertfestlegung"
+    },
+    "debug_hardpoints": {
+      "direction": "-Z"
+    },
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*",
+      "debug",
+      "anchor"
+    ],
+    "hardpoint_mode": "catalog_proposal",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "muzzles": [],
+    "pivots": [],
+    "required_parts": {
+      "LOD0": [
+        "FRAME_MID__KeelSpineLoft",
+        "FRAME_FWD__OpenCradle",
+        "DORSAL_HULL__FrontDeck",
+        "BRIDGE__ArmoredCab",
+        "BRIDGE__ViewportSlit",
+        "BRIDGE__AccessDoor",
+        "SENSOR__Head",
+        "SLEW__",
+        "BAY__",
+        "WORKARM__",
+        "ROLE_LASER_L__EmitterHousing",
+        "ROLE_LASER_R__EmitterHousing",
+        "CARGO__MaterialContainer",
+        "INTERNAL__MIN_M_0__Housing",
+        "ENGINE_L__Housing",
+        "ENGINE_R__Housing",
+        "TAIL__Crossbar",
+        "WING_L__ForeSpar",
+        "WING_R__ForeSpar",
+        "BRIDGE__AccessRung",
+        "ROLE_LASER_L__CollectorLip",
+        "ROLE_LASER_R__CollectorLip",
+        "INTERNAL__CRG_L_0__Housing"
+      ],
+      "LOD1": [
+        "FRAME_MID__KeelSpineLoft",
+        "FRAME_FWD__OpenCradle",
+        "DORSAL_HULL__FrontDeck",
+        "BRIDGE__ArmoredCab",
+        "BRIDGE__ViewportSlit",
+        "BRIDGE__AccessDoor",
+        "SENSOR__Head",
+        "SLEW__",
+        "BAY__",
+        "WORKARM__",
+        "ROLE_LASER_L__EmitterHousing",
+        "ROLE_LASER_R__EmitterHousing",
+        "CARGO__MaterialContainer",
+        "INTERNAL__MIN_M_0__Housing",
+        "ENGINE_L__Housing",
+        "ENGINE_R__Housing",
+        "TAIL__Crossbar",
+        "WING_L__ForeSpar",
+        "WING_R__ForeSpar",
+        "ROLE_LASER_L__CollectorLip",
+        "ROLE_LASER_R__CollectorLip",
+        "INTERNAL__CRG_L_0__Housing"
+      ],
+      "LOD2": [
+        "FRAME_MID__KeelSpineLoft",
+        "FRAME_FWD__OpenCradle",
+        "DORSAL_HULL__FrontDeck",
+        "BRIDGE__ArmoredCab",
+        "BRIDGE__ViewportSlit",
+        "BRIDGE__AccessDoor",
+        "SENSOR__Head",
+        "SLEW__",
+        "BAY__",
+        "WORKARM__",
+        "ROLE_LASER_L__EmitterHousing",
+        "ROLE_LASER_R__EmitterHousing",
+        "CARGO__MaterialContainer",
+        "INTERNAL__MIN_M_0__Housing",
+        "ENGINE_L__Housing",
+        "ENGINE_R__Housing",
+        "TAIL__Crossbar",
+        "WING_L__ForeSpar",
+        "WING_R__ForeSpar",
+        "ROLE_LASER_L__CollectorLip",
+        "ROLE_LASER_R__CollectorLip",
+        "INTERNAL__CRG_L_0__Housing"
+      ]
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "debug_collision",
+      "debug_hardpoints"
+    ],
+    "schema_version": 1
+  }
+}

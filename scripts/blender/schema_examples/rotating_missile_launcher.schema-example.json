@@ -1,0 +1,82 @@
+{
+  "schema_example": true,
+  "do_not_build": true,
+  "example_note": "SCHEMA ONLY: Missile-Starter mit genau einem deklarierten Yaw-Pivot und zwei Muzzles; kein automatischer Pitch-Pivot.",
+  "asset_id": "weapon.missile.example",
+  "category": "weapon",
+  "weapon_kind": "missile_launcher",
+  "status": "graybox",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "none",
+    "hardpoint_rules": [],
+    "mounts": [
+      {
+        "id": "Mount",
+        "role": "mount",
+        "parent": null,
+        "local_position": [0.0, 0.0, 0.0],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "properties": {
+          "mount_type": "MissileLauncher",
+          "canonical_forward": "-Z",
+          "transform_source": "asset_graybox_geometry"
+        }
+      }
+    ],
+    "pivots": [
+      {
+        "id": "PIVOT_YAW",
+        "role": "pivot_yaw",
+        "parent": "Mount",
+        "local_position": [0.0, 0.5, 0.0],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "axis": [0.0, -1.0, 0.0],
+        "min": -3.141592653589793,
+        "max": 3.141592653589793,
+        "rest": 0.0,
+        "source": "asset_rig_graybox_not_simulation_limit",
+        "convention": "SCHEMA EXAMPLE ONLY: positive yaw about -Y"
+      }
+    ],
+    "muzzles": [
+      {
+        "id": "MUZZLE_missile_0",
+        "parent": "PIVOT_YAW",
+        "local_position": [-0.3, 0.0, -2.5],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "local_direction": [0.0, 0.0, -1.0],
+        "role": "launch_cell",
+        "transform_source": "asset_graybox_geometry"
+      },
+      {
+        "id": "MUZZLE_missile_1",
+        "parent": "PIVOT_YAW",
+        "local_position": [0.3, 0.0, -2.5],
+        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "local_direction": [0.0, 0.0, -1.0],
+        "role": "launch_cell",
+        "transform_source": "asset_graybox_geometry"
+      }
+    ],
+    "anchors": [],
+    "forbidden_roles": ["hardpoint", "debug"],
+    "required_parts": {
+      "LOD0": ["TURRET_RING__Base", "LAUNCH__Cell_0", "LAUNCH__Cell_1"]
+    },
+    "assembly_rules": [
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "LAUNCH__Cell_",
+        "suffix": "__Door",
+        "count": 2
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [500, 2200],
+      "source": "SCHEMA EXAMPLE ONLY - kein design.md-Budget"
+    },
+    "required_views": ["three_quarter"]
+  }
+}
