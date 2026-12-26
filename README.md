@@ -41,6 +41,7 @@ UI-Größe und FPS-Anzeige werden 0,5 Sekunden nach der letzten Änderung sowie 
 
 - [MVP-Zielbild, Meilensteine und M1-Umfang](mvp.MD)
 - [Schiffskonzepte: 30 Schiffe in 12 Klassen (Konzeptsammlung)](docs/ship-concepts.md)
+- [Universelle Module, Waffen und Loadouts (Konzept)](docs/universal-loadouts.md)
 - [Architektur und Simulationsgrenze](docs/architecture.md)
 - [3D-Testsektor, Mechaniken und Steuerung](docs/testsektor.md)
 - [Performance-Messungen und A15-Baseline](docs/performance.md)
