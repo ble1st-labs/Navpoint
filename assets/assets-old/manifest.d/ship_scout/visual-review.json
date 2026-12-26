@@ -1,0 +1,22 @@
+{
+  "group": "ship_scout",
+  "notes": [
+    "Verified updated silhouettes, roof-mounted sensors on 01/02, clean turret decks on 02, solid gantry/bolster wings, flush nose/turret sockets on Standard, and reduced mobile-first triangle counts.",
+    "Status remains graybox; no runtime integration or Android device verification is claimed."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_scout/ship.m2.scout.debug_collision.png": "05e08ef2a0fbf5ece8c129c3b06eebb7fc3d1ed0dede653b7df1740cf25f16bf",
+    "assets/previews/ship_scout/ship.m2.scout.debug_hardpoints.png": "4ad16e0294d42a19425c67d8bbd6b3fa9b1b62bf522c7f887dfd1ccef008892f",
+    "assets/previews/ship_scout/ship.m2.scout.side.png": "5ac690373d76d2d9e69d80f0e52423571e0e4bd58052933a58806b1ddd9b36cd",
+    "assets/previews/ship_scout/ship.m2.scout.three_quarter.png": "a6155132fc2f4cc7f0895160a3c982a14abdb93782829cd022aa70ba41a9c9b9"
+  },
+  "reviewed_previews": [
+    "assets/previews/ship_scout/ship.m2.scout.debug_collision.png",
+    "assets/previews/ship_scout/ship.m2.scout.debug_hardpoints.png",
+    "assets/previews/ship_scout/ship.m2.scout.side.png",
+    "assets/previews/ship_scout/ship.m2.scout.three_quarter.png"
+  ],
+  "reviewer": "Antigravity visual inspection (mobile-first ship & weapon pass)",
+  "runtime_verified": false,
+  "status": "passed"
+}

@@ -19,6 +19,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from assembly_audit import assembly_fingerprint, evaluate_assembly_report
 from job_schema import FAMILIES, SchemaError, load_expectations, role_in_family, role_matches
 from simulation import REPO_ROOT
 
@@ -309,6 +310,139 @@ def validate_png(path: Path, entry: dict, checks: Checks, label: str):
     checks.warn(path.stat().st_size < 1024 * 1024, f"{label}: PNG below 1 MiB review size")
 
 
+def validate_assembly_audit(asset: dict, source_report: dict, checks: Checks, label: str) -> None:
+    manifest_report = asset.get("assembly_audit")
+    reopened_report = source_report.get("assembly_audit")
+    if asset.get("category") != "ship":
+        if manifest_report is not None:
+            checks.check(manifest_report.get("status") == "not_applicable", f"{label}: non-ship assembly audit scope")
+        return
+    checks.check(isinstance(manifest_report, dict) and isinstance(reopened_report, dict), f"{label}: build and reopen assembly reports exist")
+    if not isinstance(manifest_report, dict) or not isinstance(reopened_report, dict):
+        return
+    for name, report in (("manifest", manifest_report), ("reopen", reopened_report)):
+        errors = evaluate_assembly_report(report)
+        checks.check(not errors, f"{label}: {name} assembly report recomputation: {errors[:4]}")
+    checks.check(assembly_fingerprint(manifest_report) == assembly_fingerprint(reopened_report), f"{label}: build/reopen assembly fingerprints match")
+    for lod in LODS:
+        checks.check(
+            manifest_report.get("lods", {}).get(lod, {}).get("visible_parts")
+            == source_report.get("visible_parts", {}).get(lod)
+            == reopened_report.get("lods", {}).get(lod, {}).get("visible_parts"),
+            f"{label}/{lod}: assembly visible-part count matches persistent source",
+        )
+
+
+def validate_capsule_states(asset: dict, expectations: dict, source_report: dict, checks: Checks, label: str) -> None:
+    review = expectations.get("capsule_review")
+    closed_review = expectations.get("closed_assembly_review", False)
+    manifest = asset.get("capsule_states")
+    reopened = source_report.get("capsule_states")
+    if review is None and not closed_review:
+        checks.check(manifest is None and reopened is None, f"{label}: no undeclared capsule-state audit")
+        return
+    checks.check(
+        isinstance(manifest, dict) and isinstance(reopened, dict)
+        and manifest.get("status") == "passed" and reopened.get("status") == "passed",
+        f"{label}: build and persistent capsule-state audits passed",
+    )
+    if not isinstance(manifest, dict) or not isinstance(reopened, dict):
+        return
+    checks.check(
+        manifest.get("runtime_mechanics_implemented") is False
+        and reopened.get("runtime_mechanics_implemented") is False,
+        f"{label}: capsule audit does not claim runtime mechanics",
+    )
+    if closed_review:
+        for name, report in (("manifest", manifest.get("standalone")), ("reopen", reopened.get("standalone"))):
+            checks.check(isinstance(report, dict) and not evaluate_assembly_report(report), f"{label}: {name} standalone closed-assembly report")
+        if isinstance(manifest.get("standalone"), dict) and isinstance(reopened.get("standalone"), dict):
+            checks.check(
+                assembly_fingerprint(manifest["standalone"]) == assembly_fingerprint(reopened["standalone"]),
+                f"{label}: standalone build/reopen assembly fingerprints match",
+            )
+        return
+
+    for state in ("attached", "separated"):
+        manifest_state = manifest.get(state)
+        reopened_state = reopened.get(state)
+        checks.check(
+            isinstance(manifest_state, dict) and isinstance(reopened_state, dict)
+            and not evaluate_assembly_report(manifest_state)
+            and not evaluate_assembly_report(reopened_state),
+            f"{label}/{state}: closed connected visible assembly in build and reopen",
+        )
+        if isinstance(manifest_state, dict) and isinstance(reopened_state, dict):
+            checks.check(
+                assembly_fingerprint(manifest_state) == assembly_fingerprint(reopened_state),
+                f"{label}/{state}: build/reopen assembly fingerprints match",
+            )
+        checks.check(
+            isinstance(manifest_state, dict)
+            and manifest_state.get("runtime_export") == (state == "attached"),
+            f"{label}/{state}: explicit runtime-export scope",
+        )
+    for state in ("attached", "separated"):
+        for name, report in (("manifest", manifest.get("collision", {}).get(state)), ("reopen", reopened.get("collision", {}).get(state))):
+            checks.check(
+                isinstance(report, dict) and report.get("status") == "passed" and not report.get("errors"),
+                f"{label}/{state}/{name}: closed collision bounds review",
+            )
+    for name, report in (("manifest", manifest.get("clearance")), ("reopen", reopened.get("clearance"))):
+        checks.check(
+            isinstance(report, dict) and report.get("status") == "passed"
+            and not report.get("overlaps") and "discrete" in report.get("proof_limit", ""),
+            f"{label}/{name}: explicitly limited sampled 3D clearance review",
+        )
+    required = review["required_separated_parts"]
+    state_names = source_report.get("state_part_names", {}).get("separated", {})
+    for lod in LODS:
+        names = state_names.get(lod, [])
+        for token in required:
+            checks.check(any(token in name for name in names), f"{label}/separated/{lod}: required part {token}")
+
+
+def validate_recess_audit(asset: dict, expectations: dict, source_report: dict, checks: Checks, label: str) -> None:
+    specs = expectations.get("recesses", [])
+    manifest_entries = asset.get("recess_audit")
+    reopened = source_report.get("recess_audit", {})
+    if not specs:
+        checks.check(manifest_entries in (None, []) and reopened.get("status") == "not_applicable", f"{label}: no undeclared recess audit")
+        return
+    expected_ids = {spec["id"] for spec in specs}
+    checks.check(isinstance(manifest_entries, list) and {entry.get("id") for entry in manifest_entries} == expected_ids, f"{label}: exact manifest recess IDs")
+    checks.check(reopened.get("status") == "passed", f"{label}: persistent recess stack passed")
+    if not isinstance(manifest_entries, list):
+        return
+    expected_checks = {f"{spec['id']}:{lod}" for spec in specs for lod in spec["lods"]}
+    checks.check(set(reopened.get("checks", {})) == expected_checks, f"{label}: exact reopen recess/LOD checks")
+    for spec in specs:
+        entry = next((item for item in manifest_entries if item.get("id") == spec["id"]), None)
+        if entry is None:
+            continue
+        checks.check(
+            entry.get("hardpoint_id") == spec.get("hardpoint_id")
+            and entry.get("anchor_id") == spec.get("anchor_id")
+            and entry.get("mode") == "unapplied_exact_boolean_before_export_triangulate",
+            f"{label}/{spec['id']}: frame and non-destructive mode",
+        )
+        checks.check(set(entry.get("lods", {})) == set(spec["lods"]), f"{label}/{spec['id']}: exact changed LOD set")
+        for lod in spec["lods"]:
+            lod_report = entry.get("lods", {}).get(lod, {})
+            changed = lod_report.get("changed_targets", [])
+            checks.check(bool(changed) and set(changed) <= set(lod_report.get("targets", [])), f"{label}/{spec['id']}/{lod}: cutter changed a declared target")
+            reopened_check = reopened.get("checks", {}).get(f"{spec['id']}:{lod}", {})
+            checks.check(bool(reopened_check.get("modifiers")) and reopened_check.get("cutter", "").startswith("CUT__"), f"{label}/{spec['id']}/{lod}: persistent hidden cutter and modifier")
+    editability = asset.get("source_editability", {})
+    checks.check(
+        editability.get("unapplied_recess_boolean_modifiers", 0) >= len(specs)
+        and editability.get("unapplied_recess_boolean_modifiers")
+        == source_report.get("unapplied_recess_boolean_modifiers"),
+        f"{label}: unapplied recess modifiers recorded and persistent",
+    )
+    checks.check(editability.get("construction_objects", []) == source_report.get("construction_objects", []), f"{label}: construction cutters match persistent source")
+
+
 def validate_asset(asset: dict, job: dict, expectations: dict, source_report: dict, checks: Checks):
     asset_id = asset["asset_id"]
     label = asset_id
@@ -329,6 +463,9 @@ def validate_asset(asset: dict, job: dict, expectations: dict, source_report: di
     checks.check(all(source_report.get("visible_parts", {}).get(lod, 0) > 1 for lod in LODS), f"{label}: every source LOD retains separate editable parts")
     editability = asset.get("source_editability", {})
     checks.check(editability.get("single_editable_source_per_asset") is True and editability.get("destructive_join_used") is False and editability.get("destructive_modifier_apply_used") is False, f"{label}: manifest editability contract")
+    validate_assembly_audit(asset, source_report, checks, label)
+    validate_capsule_states(asset, expectations, source_report, checks, label)
+    validate_recess_audit(asset, expectations, source_report, checks, label)
     outputs = asset.get("outputs", [])
     checks.check(len(outputs) == 4, f"{label}: three visible LOD GLBs plus one collision GLB")
     analyses = {}
@@ -407,13 +544,25 @@ def validate_asset(asset: dict, job: dict, expectations: dict, source_report: di
     for path, entry in actual_previews.items():
         checks.check(entry.get("view") == expected_previews.get(path), f"{label}: preview view {path}")
         validate_png(REPO_ROOT / path, entry, checks, f"{label}/preview/{entry.get('view')}")
-        if entry.get("view") == "debug_collision":
+        view = entry.get("view")
+        if view in ("debug_collision", "debug_collision_separated"):
             checks.check(entry.get("collision_display") == "collision_only_edge_wire" and entry.get("visible_hull_display") == "omitted" and entry.get("wire_source") == "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals", f"{label}: collision-only wire proof without visible hull triangulation")
-        elif entry.get("view") == "debug_hardpoints":
-            debug = expectations["debug_hardpoints"]
-            checks.check(debug is not None and entry.get("collision_display") == "not_included" and entry.get("visible_hull_display") == "single_material_ghost" and entry.get("direction_arrows") == debug["direction"] and entry.get("hardpoint_labels") == expectations["debug_hardpoint_labels"], f"{label}: separate ghost-hull hardpoint preview with job-declared labels and direction arrows")
+            if view == "debug_collision_separated":
+                checks.check(entry.get("review_state") == "separated" and entry.get("visible_state_geometry") == "review_only_separated_collection_not_exported", f"{label}: separated collision preview uses review-only state")
+        elif view in ("debug_hardpoints", "debug_anchors"):
+            config_key = "debug_hardpoints" if view == "debug_hardpoints" else "debug_anchors"
+            debug = expectations[config_key]
+            checks.check(debug is not None and entry.get("collision_display") == "not_included" and entry.get("visible_hull_display") == "single_material_ghost" and entry.get("direction_arrows") == debug["direction"], f"{label}: separate ghost-hull debug preview with job-declared direction")
+            if view == "debug_hardpoints":
+                checks.check(entry.get("hardpoint_labels") == expectations["debug_hardpoint_labels"], f"{label}: job-declared hardpoint labels")
+            if expectations["debug_anchor_labels"] or "anchor_labels" in entry:
+                checks.check(entry.get("anchor_labels") == expectations["debug_anchor_labels"], f"{label}: job-declared anchor labels")
         else:
             checks.check(entry.get("collision_display") == "not_included", f"{label}: normal preview excludes collision")
+        if view == "capsule_closeup":
+            checks.check(entry.get("review_state") == "attached" and bool(entry.get("focus_contains")), f"{label}: attached capsule closeup has explicit focus")
+        elif view == "capsule_separated":
+            checks.check(entry.get("review_state") == "separated" and entry.get("visible_state_geometry") == "review_only_separated_collection_not_exported", f"{label}: separated preview uses review-only geometry")
     license_info = asset.get("license", {})
     checks.check(license_info.get("status") == "project_internal_original_procedural" and license_info.get("third_party_assets") == [] and license_info.get("external_license") is None, f"{label}: honest origin/license without fabricated third sources")
     checks.check(asset.get("verification", {}).get("runtime_verified") is False and asset.get("verification", {}).get("runtime_tested") is False, f"{label}: no runtime verification claimed")
@@ -714,10 +863,15 @@ def main() -> int:
     ids = [asset.get("asset_id") for asset in assets]
     checks.check(len(ids) == len(set(ids)) and set(ids) == set(jobs) and len(assets) == len(jobs), f"{group}: exact disjoint job/asset ID set")
     if group == "reference":
-        expected = {"ship.m2.standard", "turret_pulse", "weapon.turret_pulse_1.m", "weapon.turret_pulse_1.l"}
-        checks.check(set(ids) == expected, "reference: exactly Standard and canonical Turret Pulse S/M/L; no other models")
+        expected = {"turret_pulse", "weapon.turret_pulse_1.m", "weapon.turret_pulse_1.l"}
+        checks.check(set(ids) == expected, "reference: exactly canonical Turret Pulse S/M/L after Standard archival; no other models")
         root = read_json(REPO_ROOT / "assets" / "manifest.json")
-        checks.check(root.get("manifests") == [f"assets/manifest.d/{group}/manifest.json"] and root.get("groups") == [group], "reference: initial root indexes reference only")
+        checks.check(
+            f"assets/manifest.d/{group}/manifest.json" in root.get("manifests", [])
+            and group in root.get("groups", [])
+            and all((REPO_ROOT / mpath).is_file() for mpath in root.get("manifests", [])),
+            "reference: root manifest indexes reference and existing group manifests",
+        )
         turret_s = next((asset for asset in assets if asset.get("asset_id") == "turret_pulse"), None)
         checks.check(turret_s is not None and "weapon.turret_pulse_1.s" in turret_s.get("aliases", []), "reference: weapon.turret_pulse_1.s maps to canonical turret_pulse")
     source_verification_path = REPO_ROOT / "assets" / "manifest.d" / group / "source-verification.json"

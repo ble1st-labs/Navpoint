@@ -5,6 +5,7 @@ use std::collections::VecDeque;
 
 use crate::cargo::{CargoError, CargoTransferDirection, CargoTransferReceipt, transfer_cargo};
 use crate::definitions::{CargoClassDefinition, ModuleDefinition, ModuleSlot};
+use crate::escape_pods::{EscapePodError, command_involves_ejected};
 use crate::modules::{ModuleError, ModuleInventory};
 use crate::state::{mount_module, set_module_active, unmount_module};
 use crate::station_modules::{
@@ -176,6 +177,7 @@ pub enum CommandError {
     Module(ModuleError),
     Weapon(WeaponError),
     StationModule(StationModuleError),
+    EscapePod(EscapePodError),
 }
 
 impl From<CargoError> for CommandError {
@@ -199,6 +201,12 @@ impl From<WeaponError> for CommandError {
 impl From<StationModuleError> for CommandError {
     fn from(error: StationModuleError) -> Self {
         Self::StationModule(error)
+    }
+}
+
+impl From<EscapePodError> for CommandError {
+    fn from(error: EscapePodError) -> Self {
+        Self::EscapePod(error)
     }
 }
 
@@ -504,6 +512,9 @@ pub fn execute_command(
     world: &mut World,
     command: SimulationCommand,
 ) -> Result<CommandSuccess, CommandError> {
+    if command_involves_ejected(world, command) {
+        return Err(CommandError::EscapePod(EscapePodError::CommandsDisabled));
+    }
     match command {
         SimulationCommand::CargoTransfer(command)
         | SimulationCommand::CargoTransferBeforeStation(command) => transfer_cargo(

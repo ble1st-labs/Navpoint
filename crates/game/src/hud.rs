@@ -189,6 +189,7 @@ fn spawn_hud(mut commands: Commands, user: Res<UserSettings>) {
             action_button(M2Action::Fire, "FIRE:OFF", scale, false),
             action_button(M2Action::Target, "TARGET", scale, false),
             action_button(M2Action::Arcs, "ARCS:OFF", scale, false),
+            action_button(M2Action::Eject, "EJECT X", scale, false),
             action_button(M2Action::Module, "MOUNT", scale, true),
             action_button(M2Action::Load, "LOAD 5", scale, true),
             action_button(M2Action::Unload, "UNL 5", scale, true),
@@ -386,7 +387,8 @@ pub(crate) fn update_hud(
         |docked| target_label(Some(docked.station), sector),
     );
     let summary = format!(
-        "HULL {:.0}/{:.0} | EN {:.0}/{:.0} | PROP {:.2}\nMASS {:.0}/{:.0} | MF {:.3}\nCARGO V {:.0}/{:.0} | M {:.0}/{:.0}\nDOCK {} | TARGET {}",
+        "{} HULL {:.0}/{:.0} | EN {:.0}/{:.0} | PROP {:.2}\nMASS {:.0}/{:.0} | MF {:.3}\nCARGO V {:.0}/{:.0} | M {:.0}/{:.0}\nDOCK {} | TARGET {}",
+        state.class.name.to_uppercase(),
         state.hull,
         state.hull_max,
         energy.stored,
@@ -598,6 +600,7 @@ pub(crate) fn update_action_labels(
                 "ARCS:OFF"
             }
             .to_string(),
+            M2Action::Eject => "EJECT X".to_string(),
             M2Action::Module => {
                 let occupied = inventory
                     .and_then(|inventory| inventory.hardpoints.get(1))

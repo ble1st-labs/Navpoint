@@ -6,9 +6,9 @@
 
 use bevy::prelude::*;
 use navpoint_simulation::{
-    HardpointDefinition, HardpointType, Heading, ModuleDefinition, ModuleInventory, NpcShip,
-    PlayerShip, Position, STATION_DEFENSE_HARDPOINT, ShipState, Station, StationDefense,
-    StationModuleInventory, TestSector, direction_from_local_yaw_pitch,
+    EscapePodEjected, HardpointDefinition, HardpointType, Heading, ModuleDefinition,
+    ModuleInventory, NpcShip, PlayerShip, Position, STATION_DEFENSE_HARDPOINT, ShipState, Station,
+    StationDefense, StationModuleInventory, TestSector, direction_from_local_yaw_pitch,
     hardpoint_to_world_direction, muzzle_world_position, normalized_local_direction,
 };
 use std::collections::HashSet;
@@ -551,6 +551,7 @@ type ShipArcData = (
     &'static ModuleInventory,
     Has<PlayerShip>,
     Has<NpcShip>,
+    Has<EscapePodEjected>,
 );
 
 pub(crate) fn draw_hardpoint_arcs(
@@ -559,8 +560,9 @@ pub(crate) fn draw_hardpoint_arcs(
     ships: Query<ShipArcData>,
     stations: Query<(&Position, &Heading, &StationDefense), With<Station>>,
 ) {
-    for (position, heading, state, inventory, is_player, is_npc) in &ships {
-        let show = (is_player && settings.player) || (is_npc && !is_player && settings.npcs);
+    for (position, heading, state, inventory, is_player, is_npc, is_ejected) in &ships {
+        let show = !is_ejected
+            && ((is_player && settings.player) || (is_npc && !is_player && settings.npcs));
         if !show {
             continue;
         }

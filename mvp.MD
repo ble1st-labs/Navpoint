@@ -13,7 +13,7 @@ Die Mechaniken aus Interstellar Pilot bilden die Grundlage: modulare Schiffe und
 ## Verbindliche Entscheidungen
 
 - Der aktiv gespielte Sektor verwendet echte 3D-Positionen. **Y ist die Höhe.**
-- Schiffe und Stationen werden als prozedurale Low-poly-3D-Meshes ohne externe Assets dargestellt. Reichweitenkugeln und Höhenlinien bleiben Gizmos.
+- Der derzeit implementierte Sektor stellt Schiffe und Stationen als prozedurale Low-poly-3D-Meshes ohne externe Assets dar. Die separate Blender-/GLB-Pipeline und ihr Zielbild stehen in `design.md`; daraus folgt keine nachträgliche Runtime-Integration. Reichweitenkugeln und Höhenlinien bleiben Gizmos.
 - Die Spielerbewegung erfolgt ausschließlich entlang der Schiffsnase. Es gibt keine Seitwärtsbewegung und keinen Rückwärtsgang.
 - Die Geschwindigkeit ist ein nichtnegativer Skalar. Ohne Schub bremst das Schiff automatisch bis zum Stillstand. Ein negativer Slider-Wert aktiviert eine stärkere Bremse.
 - Links/Rechts verändert den Gierwinkel, Steigen/Sinken den Nickwinkel. Dadurch sind Kurven und Höhenwechsel möglich, ohne seitlich zu driften.

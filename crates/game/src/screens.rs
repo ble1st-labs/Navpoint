@@ -16,8 +16,8 @@ use crate::{
 };
 use bevy::{input::mouse::MouseButton, prelude::*, ui_widgets::Activate};
 use navpoint_simulation::{
-    ControlInput, Heading, NpcShip, PlayerShip, Position, ShipControlInput, Station, TestSector,
-    spawn_game_sector,
+    ControlInput, EscapePodRequestQueue, Heading, NpcShip, PlayerShip, Position, ShipControlInput,
+    Station, TestSector, spawn_game_sector,
 };
 
 /// The top-level application state.  `MainMenu` is the default so constructing
@@ -180,6 +180,9 @@ fn neutralize_inputs(world: &mut World) {
     }
     if let Some(mut requests) = world.get_resource_mut::<ActionRequests>() {
         requests.items.clear();
+    }
+    if let Some(mut queue) = world.get_resource_mut::<EscapePodRequestQueue>() {
+        queue.clear();
     }
     actions::clear_pending_weapon_arming_commands(world);
     if let Some(mut feedback) = world.get_resource_mut::<CommandFeedback>() {

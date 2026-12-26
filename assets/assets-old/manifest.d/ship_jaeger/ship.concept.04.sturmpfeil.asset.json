@@ -1,0 +1,566 @@
+{
+  "aliases": [],
+  "anchors": [],
+  "asset_id": "ship.concept.04.sturmpfeil",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        10.050000190734863,
+        6.875,
+        20.38800048828125
+      ],
+      "min": [
+        -10.050000190734863,
+        -2.75,
+        -18.25
+      ]
+    },
+    "LOD0": {
+      "max": [
+        9.800000190734863,
+        6.625,
+        20.13800048828125
+      ],
+      "min": [
+        -9.800000190734863,
+        -2.5,
+        -18.0
+      ]
+    },
+    "LOD1": {
+      "max": [
+        9.800000190734863,
+        6.625,
+        20.13800048828125
+      ],
+      "min": [
+        -9.800000190734863,
+        -2.5,
+        -18.0
+      ]
+    },
+    "LOD2": {
+      "max": [
+        9.800000190734863,
+        6.625,
+        19.967998504638672
+      ],
+      "min": [
+        -9.800000190734863,
+        -2.299999952316284,
+        -18.0
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.04.sturmpfeil__Bridge",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.04.sturmpfeil__MainHull",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.04.sturmpfeil__PortStructure",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.04.sturmpfeil__StarboardStructure",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.04.sturmpfeil__Superstructure",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "ac4cf7a830d09f1a1252e9df0d14ed50ced77c359e07eddfd2e894c0fb0cfb98",
+    "triangles": 60
+  },
+  "content_hash": "fb0fbb65fcf37d1e40b5e85b5e91ef7d5a6e97e2708214304265cc7b0ae62424",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Ausgeprägter 36-Unit-Facettenpfeil mit zulaufender Nase, nach hinten gezogenen Flügelpaneelen und starkem Doppeltriebwerk.",
+      "Zwei echte vertiefte Fixed-Bays und zwei bündige 2×2-Missile-Schachtfelder: nicht überlappende Rumpffairings sowie zusammenhängende konkave Nasen- und Flügelpaneele mit echten, an die Schalen angepassten Nischen.",
+      "Erhöhte, stromlinienförmige BRIDGE mit Viewport, Sensoroptik, Wartungspanel und Zugang; wenige wartbare Rumpfpaneele.",
+      "Length 36 statt 24 World Units ist als catalog_proposal dokumentiert; Formeln und Frame-IDs bleiben aus data.rs abgeleitet.",
+      "Fixed- und Missile-Aufnahmen sind echte Vertiefungen in editierbaren Hohlschalen-Sektionen ohne Boolean/Join/Apply.",
+      "Die 2x2-Schachtunterteilung ist nur eine visuelle Interface-Gliederung und keine Munitions- oder Spielwertangabe.",
+      "Debug-Labels werden ausschließlich im temporären Preview gruppenlokal entzerrt; Hardpoint-Frames bleiben unverändert.",
+      "Keine montierten Waffen, Mounts, Pivots, Muzzles oder Anker; EDIT_Bevel/EXPORT_Triangulate bleiben unbeapplied.",
+      "Designvorschlag Familie B: bow_spear, wing_delta, glacis, engine_quad (docs/ship-design-proposals.md)."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Einziges Asset dieser Gruppe. Reines catalog_proposal; keine simulation_definition, Modulfreigabe, automatische Montage oder Runtime-Integration.",
+      "Hardpoint-Anzahlen unverändert aus data.rs/docs: 2F · 0T · 2M · 0U; Loadout-Referenz docs/universal-loadouts.md Abschnitt 6.2: 2×FP-S/H40 und 2×MSL-S, ohne montierte Waffen am Basismodell.",
+      "Längenabweichung ausdrücklich: data.rs-Baseline 24.0 World Units, Proposal 36.0 (+12.0, Faktor 1.5). Die unveränderten binary32-Formeln aus concept_geometry/concept_hardpoint_position werden auf die Proposal-Länge angewandt.",
+      "Dadurch ändern sich nose_length, wing_chord und engine_length sowie die Z-Positionen der F-/M-Frames algorithmisch; X/Y und Richtungen bleiben formelgleich. Alle Baseline-/Proposal-Werte stehen maschinenlesbar in geometry_provenance.",
+      "Die langen Facetten-, Trag- und Hecklinien folgen design.md §3/§4. Lokale Hüllenfairings werden um die exakten Frame-Positionen geformt und dürfen dort über die Baseline-Rumpfbreite hinausragen; keine optische Frame-Verschiebung.",
+      "Zwei vertiefte Fixed-Bays mit eingelassenem Rahmen, Innenführungen, Energieanschluss und -Z-Indexmarke; zwei bündige Missile-Schachtfelder mit 2×2-Leitraster, Innenschienen und innenliegendem Quick-Connect. Rahmen und Raster liegen hinter der Vorderkante. Die Fixed-Fairings überlappen einander nicht, laufen lang in den Rumpf aus und sind in je ein durchgehendes konkaves Nasenpaneel eingesetzt. Die 2×2-Gliederung ist nur visuelles Interface und keine Munitionszahl.",
+      "Alle Öffnungen entstehen aus editierbaren Hohlschalen-Sektionen sowie je einem konkaven Nasen- und Flügelpaneel mit variabler Dicke, variabler Mittellage und echter Schachtnische. Die Nischen folgen den Schalen bis zu deren hinteren Fairings; keine dünne Platte schneidet durch einen aufgesetzten Kasten. Kein destruktiver Boolean, Join oder Modifier-Apply; Kollision darf Öffnungen grob überbrücken.",
+      "Die Side-Preview erhält einen ausschließlich temporären gruppenlokalen Fill und etwas mehr Exposure, damit die Silhouette prüfbar bleibt. Quelle, Materialien, Frames und Runtime-GLBs werden davon nicht verändert.",
+      "Stil-/Technikreferenz Space Adventure, eigener Quellstand 18c7e717c8bccf218556fd0eb0454be7ee34676b: docs/ships/corsair.png, bomber.png, missile_boat.png, destroyer.png; tools/blender/ship_models.py mit corsair(), bomber(), missile_boat(), destroyer(), hp_shafts(); tools/blender/README.md. Nur Ideen, keine Binärdateien oder Spielwerte übernommen.",
+      "World Units ohne Meterzuordnung. Aus Optik werden keine Schaden-, Masse-, Energie-, Ballistik-, Munitions- oder Kompatibilitätswerte abgeleitet. Debug-Labels werden nur im temporären Preview gruppenlokal entzerrt."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/ship_jaeger/ship.concept.04.sturmpfeil.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "data.rs:concept_hardpoint_position(length=36; baseline=24); integrated-bay wave1 [F.0]",
+      "debug_label": "F0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.04.sturmpfeil.F.0",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.04.sturmpfeil.F.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -2.240000009536743,
+        -0.5999999642372131,
+        -12.239999771118164
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "data.rs:concept_hardpoint_position(length=36; baseline=24); integrated-bay wave1 [F.1]",
+      "debug_label": "F1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.04.sturmpfeil.F.1",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.04.sturmpfeil.F.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        2.240000009536743,
+        -0.5999999642372131,
+        -12.239999771118164
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "data.rs:concept_hardpoint_position(length=36; baseline=24); integrated-bay wave1 [M.0]",
+      "debug_label": "M0",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.04.sturmpfeil.M.0",
+      "hardpoint_type": "Missile",
+      "id": "ship.concept.04.sturmpfeil.M.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -4.860000133514404,
+        -0.25,
+        0.7199999690055847
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "data.rs:concept_hardpoint_position(length=36; baseline=24); integrated-bay wave1 [M.1]",
+      "debug_label": "M1",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.04.sturmpfeil.M.1",
+      "hardpoint_type": "Missile",
+      "id": "ship.concept.04.sturmpfeil.M.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        4.860000133514404,
+        -0.25,
+        0.7199999690055847
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Neue originale prozedurale Navpoint-Geometrie. Space Adventure diente als eigene freigegebene Stil-/Technikreferenz; es wurden keine Binärdateien, Meshes, Texturen oder Schriften übernommen.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod0.glb",
+      "sha256": "fb0fbb65fcf37d1e40b5e85b5e91ef7d5a6e97e2708214304265cc7b0ae62424",
+      "triangles": 3124,
+      "vertices": 1828
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod1.glb",
+      "sha256": "71dd8cc4e468ef6e42e5684c86e43f8f98ac7d52488536b24f2cfeb728452361",
+      "triangles": 2356,
+      "vertices": 1384
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod2.glb",
+      "sha256": "259ce0f520297b5bbdc0aa64f6c46bc8c7c0253facc17e8f505fab1634f2ad7a",
+      "triangles": 1236,
+      "vertices": 762
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#6B7580",
+        "emission_strength": 0.0,
+        "metallic": 0.3,
+        "name": "NP_BattleSteel",
+        "role": "steel",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.56
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#5B644C",
+        "emission_strength": 0.0,
+        "metallic": 0.14,
+        "name": "NP_MilitaryOlive",
+        "role": "olive",
+        "roughness": 0.7
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      },
+      {
+        "base_color_hex": "#C4C6BF",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.56
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 206688,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 41,
+      "sha256": "fb0fbb65fcf37d1e40b5e85b5e91ef7d5a6e97e2708214304265cc7b0ae62424",
+      "source": "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
+      "source_part_count": 137
+    },
+    {
+      "bytes": 166364,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 39,
+      "sha256": "71dd8cc4e468ef6e42e5684c86e43f8f98ac7d52488536b24f2cfeb728452361",
+      "source": "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
+      "source_part_count": 107
+    },
+    {
+      "bytes": 107056,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 34,
+      "sha256": "259ce0f520297b5bbdc0aa64f6c46bc8c7c0253facc17e8f505fab1634f2ad7a",
+      "source": "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
+      "source_part_count": 74
+    },
+    {
+      "bytes": 7420,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 5,
+      "sha256": "ac4cf7a830d09f1a1252e9df0d14ed50ced77c359e07eddfd2e894c0fb0cfb98",
+      "source": "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
+      "source_part_count": 5
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 237999,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.three_quarter.png",
+      "sha256": "60001859c6f6ecfa718a96ee204364342632e14450651402cb9b167f162afbf3",
+      "source": [
+        "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 243390,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.side.png",
+      "sha256": "4bf39b1fc63d9539da1ec291920e7e89fff138b5e5bbddc6e3adc089692529a2",
+      "source": [
+        "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 231179,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_collision.png",
+      "sha256": "45ae8c7b56e413e81d9a355027e43542d24d69228fbacd06485fd6e9e4cb79d1",
+      "source": [
+        "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 236965,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "F0",
+        "F1",
+        "M0",
+        "M1"
+      ],
+      "height": 480,
+      "path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_hardpoints.png",
+      "sha256": "09b986f3f17307155d6dc59a6f4be2cb1e3827bc57fb648ffcd9b231179f4deb",
+      "source": [
+        "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Nur Katalogvorschlag: Die 36-Unit-Geometrie und ihre neu abgeleiteten Transforms sind ausdrücklich von der 24-Unit-data.rs-Baseline abweichend dokumentiert. Es existiert keine simulation_definition und keine Runtime-Integration.",
+  "simulation_refs": [
+    "catalog:jaeger",
+    "docs/ship-concepts.md §2",
+    "docs/universal-loadouts.md §6.2",
+    "crates/game/src/model_catalog/data.rs#concept_hardpoint_position"
+  ],
+  "source": "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.04.sturmpfeil__Bridge",
+      "COL__ship.concept.04.sturmpfeil__MainHull",
+      "COL__ship.concept.04.sturmpfeil__PortStructure",
+      "COL__ship.concept.04.sturmpfeil__StarboardStructure",
+      "COL__ship.concept.04.sturmpfeil__Superstructure"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.04.sturmpfeil",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__ship.concept.04.sturmpfeil",
+        "role": "asset_root"
+      },
+      {
+        "name": "HULL",
+        "role": "assembly"
+      },
+      {
+        "name": "WING_L",
+        "role": "assembly"
+      },
+      {
+        "name": "WING_R",
+        "role": "assembly"
+      },
+      {
+        "name": "TAIL",
+        "role": "assembly"
+      },
+      {
+        "name": "BRIDGE",
+        "role": "assembly"
+      },
+      {
+        "name": "ENGINE_L",
+        "role": "assembly"
+      },
+      {
+        "name": "ENGINE_R",
+        "role": "assembly"
+      },
+      {
+        "name": "ship.concept.04.sturmpfeil.F.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.04.sturmpfeil.F.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.04.sturmpfeil.M.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.04.sturmpfeil.M.1",
+        "role": "hardpoint"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 335,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 0,
+    "unapplied_triangulate_modifiers": 335
+  },
+  "source_sha256": "82af95bdc6916ad5053f1750f57b6516cc2df77b363e8d36d2829eee940416df",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

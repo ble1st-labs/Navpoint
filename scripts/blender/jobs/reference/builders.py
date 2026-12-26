@@ -13,10 +13,10 @@ from simulation import load_hardpoints
 
 def _segments(lod: str, full: int) -> int:
     if lod == "LOD0":
-        return full
+        return min(full, 10)
     if lod == "LOD1":
-        return max(6, (full * 2) // 3)
-    return 6
+        return 6
+    return 5
 
 
 def _detail_indices(lod: str, count: int) -> range:
@@ -124,7 +124,7 @@ def _engine(ctx, lod, parent, side: int):
     for index in _detail_indices(lod, 4):
         z = -1.5 + index
         for sign in (-1, 1):
-            _box(ctx, lod, f"ENGINE_{side}__CoolingFin_{sign}_{index}", (sign * 1.47, 0, z), (0.25, 1.8, 0.18), "warm_grey", parent)
+            _box(ctx, lod, f"ENGINE_{side}__CoolingFin_{sign}_{index}", (sign * 1.38, 0, z), (0.30, 1.8, 0.18), "warm_grey", parent)
 
 
 def _rectangular_frame(ctx, lod, name, parent, hx, hy, z, bar, depth, mat, center_x=0.0, center_y=0.0):
@@ -135,68 +135,97 @@ def _rectangular_frame(ctx, lod, name, parent, hx, hy, z, bar, depth, mat, cente
 
 
 def _ship_socket(ctx, lod, frame, definition):
+    """Closed hull fairings around the unchanged simulation frame.
+
+    The opening remains free of geometry.  Structural panels overlap one another
+    and the base hull; no external cradle, support leg or raised bolt-on ring is
+    used.  All physical turret parts stay at or below the local frame plane Y=0.
+    """
     hp_id = definition["id"]
     kind = definition["hardpoint_type"]
-    prefix = f"SOCKET__{hp_id}"
     if kind in ("FixedForward", "External"):
-        # Flush rectangular weapon cradle integrated into the nose/wingtip hull.
-        hx = 0.88 if kind == "FixedForward" else 0.78
-        hy = 0.56 if kind == "FixedForward" else 0.54
-        front_z, rear_z = 0.10, 1.25
+        hx = 0.68 if kind == "FixedForward" else 0.72
+        hy = 0.44 if kind == "FixedForward" else 0.48
+        front_z, rear_z = (-0.20, 1.45) if kind == "FixedForward" else (0.14, 1.25)
+        middle_z = (front_z + rear_z) * 0.5
         cradle = f"CRADLE__{hp_id}"
+        section_z = (front_z - 0.20, middle_z, rear_z + 0.25)
+
+        def lod_sections(sections):
+            return [sections[0], sections[-1]] if lod == "LOD2" else sections
+
+        # Thin closed panels follow the nose/wing material and contour.  Only
+        # the internal frame carries a contrasting functional colour.
+        fairing_mat = "gunmetal" if kind == "FixedForward" else "olive"
+        for side in (-1, 1):
+            sections = [
+                {"z": z, "hx": panel_hx, "hy": hy + panel_hy, "cx": side * (hx + 0.12), "cy": 0.0, "chamfer": 0.08}
+                for z, panel_hx, panel_hy in zip(section_z, (0.20, 0.28, 0.22), (0.10, 0.16, 0.12))
+            ]
+            _loft(ctx, lod, f"{cradle}__FairingPanel_Side_{side}", lod_sections(sections), fairing_mat, frame)
+            sections = [
+                {"z": z, "hx": hx + panel_hx, "hy": panel_hy, "cx": 0.0, "cy": side * (hy + center_y), "chamfer": 0.06}
+                for z, panel_hx, panel_hy, center_y in zip(
+                    section_z, (0.20, 0.28, 0.24), (0.16, 0.20, 0.16), (0.08, 0.10, 0.08)
+                )
+            ]
+            _loft(ctx, lod, f"{cradle}__FairingPanel_TopBottom_{side}", lod_sections(sections), fairing_mat, frame)
+
         _rectangular_frame(ctx, lod, f"{cradle}__FrontFrame", frame, hx, hy, front_z, 0.14, 0.22, "warm_grey")
-        _rectangular_frame(ctx, lod, f"{cradle}__RearFrame", frame, hx + 0.08, hy + 0.08, rear_z, 0.16, 0.22, "dark_steel")
-        for side_x in (-1, 1):
-            for side_y in (-1, 1):
-                _box(ctx, lod, f"{cradle}__LongitudinalRail_{side_x}_{side_y}", (side_x * hx, side_y * hy, (front_z + rear_z) * 0.5), (0.12, 0.12, rear_z - front_z + 0.16), "gunmetal", frame)
-                if lod == "LOD0":
-                    _box(ctx, lod, f"{cradle}__FrameFastener_{side_x}_{side_y}", (side_x * hx, side_y * hy, front_z - 0.10), (0.16, 0.16, 0.10), "warm_grey", frame)
+        if lod != "LOD2":
+            _rectangular_frame(ctx, lod, f"{cradle}__RearFrame", frame, hx + 0.06, hy + 0.06, rear_z, 0.16, 0.20, "dark_steel")
+        _box(ctx, lod, f"{cradle}__RecessBackplate", (0, 0, rear_z + 0.18),
+             (2 * hx - 0.10, 2 * hy - 0.10, 0.20), "dark_steel", frame)
         if lod != "LOD2":
             for side in (-1, 1):
-                _box(ctx, lod, f"{cradle}__GuideRail_{side}", (side * hx, 0, 0.65), (0.14, 0.20, 1.10), "warm_grey", frame)
-
-        # Rear rectangular energy connector recessed inside the cradle bay.
-        connector_x = hx - 0.18
-        connector_y = -hy * 0.35
-        _box(ctx, lod, f"{cradle}__RearEnergyConnector", (connector_x, connector_y, rear_z + 0.08), (0.42, 0.36, 0.44), "utility", frame, 0.02 if lod == "LOD0" else 0.0)
-        _box(ctx, lod, f"{cradle}__EnergyCable", (hx - 0.04, -hy * 0.85, rear_z + 0.12), (0.48, 0.12, 0.12), "utility", frame)
+                _box(ctx, lod, f"{cradle}__GuideRail_{side}", (side * hx, 0, middle_z),
+                     (0.14, 0.20, rear_z - front_z + 0.20), "warm_grey", frame)
         if lod == "LOD0":
-            for index in (-1, 1):
-                _box(ctx, lod, f"{cradle}__EnergyContact_{index}", (connector_x, connector_y + index * 0.12, rear_z + 0.32), (0.10, 0.08, 0.22), "warm_grey", frame)
+            for side_x in (-1, 1):
+                for side_y in (-1, 1):
+                    _box(ctx, lod, f"{cradle}__LongitudinalRail_{side_x}_{side_y}",
+                         (side_x * hx, side_y * hy, middle_z),
+                         (0.12, 0.12, rear_z - front_z + 0.30), "gunmetal", frame)
 
-        # Flush inner alignment pin and short -Z arrow tip.
-        pin_y = hy - 0.10
-        _box(ctx, lod, f"{cradle}__AlignmentPin", (0, pin_y, 0.60), (0.12, 0.12, 0.95), "warm_grey", frame)
-        _box(ctx, lod, f"{cradle}__AlignmentRearBlock", (0, pin_y, 1.10), (0.24, 0.20, 0.22), "dark_steel", frame)
-        _loft(ctx, lod, f"{cradle}__AlignmentForwardTip", [
-            {"z": -0.18, "hx": 0.025, "hy": 0.025, "cy": pin_y, "chamfer": 0.005},
-            {"z": 0.12, "hx": 0.12, "hy": 0.12, "cy": pin_y, "chamfer": 0.02},
-        ], "hazard", frame)
-        if kind == "External":
-            _box(ctx, lod, f"{cradle}__WingSupport", (-1.10, 0, 1.05), (1.80, 0.56, 0.80), "dark_steel", frame)
-    else:
-        # Open slew bearing: races, teeth, roller cages and legs around a free bore.
-        slew = f"SLEW__{hp_id}"
-        _ring(ctx, lod, f"{slew}__BaseFlange", (0, -1.35, 0), 1.65, 1.05, 0.25, "dark_steel", frame, axis="Y", segments=12)
-        _ring(ctx, lod, f"{slew}__LowerRace", (0, -0.95, 0), 1.50, 0.95, 0.35, "gunmetal", frame, axis="Y", segments=12)
-        _ring(ctx, lod, f"{slew}__UpperRace", (0, -0.15, 0), 1.55, 0.95, 0.30, "warm_grey", frame, axis="Y", segments=12)
-        for side_x in (-1, 1):
-            for side_z in (-1, 1):
-                _box(ctx, lod, f"{slew}__SupportLeg_{side_x}_{side_z}", (side_x * 0.95, -1.15, side_z * 0.95), (0.32, 0.65, 0.32), "dark_steel", frame)
-        tooth_count = {"LOD0": 12, "LOD1": 8, "LOD2": 4}[lod]
-        for index in range(tooth_count):
-            angle = 2.0 * math.pi * index / tooth_count
-            _box(ctx, lod, f"{slew}__SlewTooth_{index}", (1.58 * math.cos(angle), -0.72, 1.58 * math.sin(angle)), (0.24, 0.30, 0.38), "hazard" if index == 0 and lod == "LOD0" else "gunmetal", frame, rotation=Matrix.Rotation(-angle, 4, "Y"))
+        _box(ctx, lod, f"{cradle}__RearEnergyConnector", (hx - 0.16, -hy * 0.30, rear_z + 0.06),
+             (0.38, 0.32, 0.40), "utility", frame)
         if lod != "LOD2":
-            cage_count = 8 if lod == "LOD0" else 4
-            for index in range(cage_count):
-                angle = 2.0 * math.pi * index / cage_count
-                _box(ctx, lod, f"{slew}__BearingCage_{index}", (1.18 * math.cos(angle), -0.52, 1.18 * math.sin(angle)), (0.26, 0.38, 0.26), "warm_grey", frame, rotation=Matrix.Rotation(-angle, 4, "Y"))
+            _box(ctx, lod, f"{cradle}__AlignmentPin", (0, hy - 0.08, middle_z),
+                 (0.12, 0.12, rear_z - front_z + 0.40), "warm_grey", frame)
+
+        if kind == "External":
+            # The exact Rust frame is on the wingtip (X=13.5).  A closed root
+            # fairing grows inward to the existing wing instead of moving it.
+            side = 1 if definition["local_position"][0] >= 0.0 else -1
+            sections = [
+                {"z": z, "hx": panel_hx, "hy": 0.55, "cx": -side * 1.45, "cy": -0.15, "chamfer": 0.16}
+                for z, panel_hx in zip(section_z, (0.46, 0.60, 0.50))
+            ]
+            _loft(ctx, lod, f"{cradle}__WingRootFairing", sections, "gunmetal", frame)
+    else:
+        slew = f"SLEW__{hp_id}"
+        # A thick annular hull fairing reaches from the base hull to a flush
+        # dorsal panel.  Races and teeth sit inside its central recess at Y<0.
+        _ring(ctx, lod, f"{slew}__DorsalFairing", (0, -0.455, 0), 2.10, 1.22, 0.55,
+              "gunmetal", frame, axis="Y", segments=10)
+        _ring(ctx, lod, f"{slew}__DorsalPanel", (0, -0.09, 0), 2.10, 1.22, 0.18,
+              "warm_grey", frame, axis="Y", segments=10)
+        _ring(ctx, lod, f"{slew}__BaseFlange", (0, -0.78, 0), 1.46, 0.90, 0.30,
+              "gunmetal", frame, axis="Y", segments=10)
+        _ring(ctx, lod, f"{slew}__LowerRace", (0, -0.52, 0), 1.36, 0.88, 0.32,
+              "dark_steel", frame, axis="Y", segments=10)
+        _ring(ctx, lod, f"{slew}__UpperRace", (0, -0.25, 0), 1.30, 0.86, 0.26,
+              "warm_grey", frame, axis="Y", segments=10)
         if lod == "LOD0":
             for index in range(8):
                 angle = 2.0 * math.pi * index / 8.0
-                _box(ctx, lod, f"{slew}__RaceFastener_{index}", (1.32 * math.cos(angle), -0.02, 1.32 * math.sin(angle)), (0.18, 0.14, 0.18), "warm_grey", frame, rotation=Matrix.Rotation(-angle, 4, "Y"))
-        _box(ctx, lod, f"{slew}__BearingCover", (0, -0.72, 1.55), (0.55, 0.45, 0.20), "utility", frame)
+                _box(ctx, lod, f"{slew}__SlewTooth_{index}",
+                     (1.12 * math.cos(angle), -0.20, 1.12 * math.sin(angle)),
+                     (0.18, 0.22, 0.22), "hazard" if index == 0 else "gunmetal",
+                     frame, rotation=Matrix.Rotation(-angle, 4, "Y"))
+        if lod != "LOD2":
+            _box(ctx, lod, f"{slew}__BearingCover", (0, -0.30, 1.15),
+                 (0.42, 0.30, 0.18), "utility", frame)
 
 
 def build_standard(ctx):
@@ -240,10 +269,10 @@ def build_standard(ctx):
         )
 
     for lod in ("LOD0", "LOD1", "LOD2"):
-        bevel = 0.08 if lod == "LOD0" else (0.04 if lod == "LOD1" else 0.0)
+        bevel = 0.0
         sections = [
-            {"z": -14.0, "hx": 0.65, "hy": 0.55, "cy": -0.5, "chamfer": 0.18},
-            {"z": -11.5, "hx": 2.8, "hy": 1.5, "cy": -0.25, "chamfer": 0.35},
+            {"z": -14.0, "hx": 1.05, "hy": 0.72, "cy": -0.45, "chamfer": 0.24},
+            {"z": -11.2, "hx": 2.85, "hy": 1.55, "cy": -0.25, "chamfer": 0.38},
             {"z": -7.0, "hx": 4.6, "hy": 2.8, "cy": 0.0, "chamfer": 0.55},
             {"z": 2.0, "hx": 5.0, "hy": 3.2, "cy": 0.0, "chamfer": 0.65},
             {"z": 9.0, "hx": 4.8, "hy": 3.0, "cy": 0.0, "chamfer": 0.60},
@@ -284,10 +313,16 @@ def build_standard(ctx):
             if lod == "LOD0":
                 _between(ctx, lod, f"ACCESS_{side}__Handle", (side * 5.30, -0.8, -2.1), (side * 5.30, -0.8, -0.9), 0.06, "utility", hull, segments=6)
 
-        _box(ctx, lod, "TAIL__ArmoredFin", (0, 4.0, 9.0), (0.70, 8.0, 5.5), "dark_steel", hull, bevel, rotation=Matrix.Rotation(-0.18, 4, "X"))
+        # Swept, lower tactical stabilizer fin (replaces tall slab).
+        _loft(ctx, lod, "TAIL__ArmoredFin", [
+            {"z": 6.4, "hx": 0.30, "hy": 0.45, "cy": 3.45, "chamfer": 0.08},
+            {"z": 9.6, "hx": 0.36, "hy": 1.85, "cy": 4.75, "chamfer": 0.10},
+            {"z": 13.0, "hx": 0.26, "hy": 2.25, "cy": 5.20, "chamfer": 0.08},
+            {"z": 13.8, "hx": 0.18, "hy": 1.50, "cy": 4.85, "chamfer": 0.06},
+        ], "dark_steel", hull, bevel)
         if lod == "LOD0":
             for side in (-1, 1):
-                _box(ctx, lod, f"TAIL__Panel_{side}", (side * 0.43, 4.5, 9.0), (0.16, 5.2, 3.6), "gunmetal", hull, 0.03)
+                _box(ctx, lod, f"TAIL__Panel_{side}", (side * 0.34, 4.75, 11.2), (0.12, 2.8, 3.0), "gunmetal", hull)
         for side in (-1, 1):
             _engine(ctx, lod, engines[side], side)
 
@@ -308,10 +343,10 @@ def build_standard(ctx):
         if lod != "LOD2":
             _box(ctx, lod, "BRIDGE__MaintenancePanel", (0, 4.05, 2.05), (1.4, 0.75, 0.12), "utility", bridge)
             for index in _detail_indices(lod, 3):
-                _box(ctx, lod, f"BRIDGE__AccessRung_{index}", (-1.54, 3.15 + index * 0.45, 0.7), (0.14, 0.10, 0.85), "warm_grey", bridge)
+                _box(ctx, lod, f"BRIDGE__AccessRung_{index}", (-1.25, 3.15 + index * 0.45, 0.7), (0.14, 0.10, 0.85), "warm_grey", bridge)
         if lod == "LOD0":
             for z in (0.3, 1.1):
-                _between(ctx, lod, f"BRIDGE__AccessRail_{z}", (-1.60, 3.0, z), (-1.60, 4.4, z), 0.045, "warm_grey", bridge, segments=6)
+                _between(ctx, lod, f"BRIDGE__AccessRail_{z}", (-1.30, 3.0, z), (-1.30, 4.4, z), 0.045, "warm_grey", bridge, segments=6)
 
         _cylinder(ctx, lod, "SENSOR__Mast", (0, 0.42, 0), 0.14, 0.72, "dark_steel", sensor, axis="Y", segments=8)
         _ellipsoid(ctx, lod, "SENSOR__Head", (0, 0.88, 0), (0.42, 0.22, 0.52), "warm_grey", sensor, segments=_segments(lod, 8), rings=4)
@@ -329,25 +364,26 @@ def build_standard(ctx):
         for definition in definitions:
             _ship_socket(ctx, lod, frames[definition["id"]], definition)
 
-    # Coarse collision only; no fine triangulated visible-mesh duplicate.
-    _collision_box(ctx, "MainHull", (0, -0.2, 0), (10.4, 8.0, 28.4))
+    # Coarse collision strictly enveloping all LOD0 visible geometry.
+    _collision_box(ctx, "MainHull", (0, 0.0, 0.0), (11.6, 8.0, 29.0))
     for side in (-1, 1):
-        _collision_box(ctx, f"Wing_{side}", (side * 8.5, -0.3, 6.0), (9.2, 1.4, 9.2))
-        _collision_cylinder(ctx, f"Engine_{side}", (side * 4.0, 0, 12.0), 1.65, 5.8, "Z")
-        _collision_box(ctx, f"Radiator_{side}", (side * 5.8, 1.0, 8.5), (2.0, 3.2, 4.8))
-    _collision_box(ctx, "Bridge", (0.0, 3.9, -2.0), (3.4, 2.4, 4.4))
-    _collision_box(ctx, "Sensor", (0.0, 5.6, -1.0), (1.4, 2.6, 1.6))
-    _collision_box(ctx, "Tail", (0, 4.0, 9.0), (1.2, 8.4, 6.0))
-    _collision_box(ctx, "Socket_FixedForward", (0, -0.5, -13.9), (2.4, 2.0, 2.2))
-    _collision_box(ctx, "Socket_ExternalFixed", (13.5, 0, 6.6), (2.4, 2.0, 2.2))
-    _collision_box(ctx, "Socket_RotatingTurret", (0.0, 3.05, 4.0), (3.8, 2.0, 3.8))
+        _collision_box(ctx, f"Wing_{side}", (side * 8.6, 0.0, 5.5), (9.8, 1.8, 13.6))
+        _collision_cylinder(ctx, f"Engine_{side}", (side * 4.0, 0, 12.2), 1.85, 6.2, "Z")
+        _collision_box(ctx, f"Radiator_{side}", (side * 5.8, 1.2, 8.5), (2.2, 3.4, 5.0))
+    _collision_box(ctx, "Bridge", (0.0, 4.0, -2.0), (3.6, 2.6, 4.8))
+    _collision_box(ctx, "Sensor", (0.0, 5.5, -1.0), (1.6, 2.6, 1.8))
+    _collision_box(ctx, "Tail", (0, 5.0, 10.2), (1.4, 5.4, 8.0))
+    _collision_box(ctx, "Socket_FixedForward", (0, -0.5, -13.3), (2.2, 1.8, 2.2))
+    _collision_box(ctx, "Socket_ExternalFixed", (13.3, 0, 6.6), (2.6, 1.8, 2.2))
+    _collision_box(ctx, "Socket_RotatingTurret", (0.0, 3.35, 4.0), (3.8, 1.8, 3.8))
     ctx.design_features.extend([
         "chamfered nose and load-bearing lofted hull",
         "raised offset BRIDGE assembly with armor and narrow viewport slit",
         "two housed engine assemblies with collars, nozzle rings, struts and cooling fins",
         "modular wing armor, access hatches, handles, radiators and sensor mast",
-        "two open rectangular fixed weapon cradles with guide rails, rear energy connectors and -Z alignment pins",
-        "open rotating slew bearing with races, teeth, roller cages and support legs",
+        "closed chamfered fixed bays recessed into the nose and exact wingtip frame, with internal guides, rear energy connectors and alignment pins",
+        "recessed dorsal slew bearing with a closed hull fairing, flush panel, internal races and teeth; no support legs or external ring",
+        "non-destructive frame-local recess cutters retained only in CONSTRUCTION and excluded from runtime exports",
         "no mounted weapons and no muzzles on the ship",
         "debug markers and -Z arrows isolated in DEBUG collection and excluded from runtime exports",
     ])

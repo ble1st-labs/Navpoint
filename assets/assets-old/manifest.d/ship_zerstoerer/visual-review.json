@@ -1,0 +1,31 @@
+{
+  "group": "ship_zerstoerer",
+  "notes": [
+    "Removed all extra turret humps/barbettes (TURRET_DECK__*) and raised the continuous Star Wars & Halo main hull decks to sit flush at exact data.rs turret Y coordinates.",
+    "Visually inspected 3/4 previews: crisp bridge viewports, flush dorsal turret rings, unobstructed F/T/M/U/E hardpoints, tight collision bounds, and mobile-first triangle budgets.",
+    "Status remains graybox; no runtime integration or Android device verification is claimed."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.debug_collision.png": "0d855a700320aa27d9de368d9730201597d5c1f64c17ad4058f55f13268b86b5",
+    "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.debug_hardpoints.png": "dfa491b51ad9cdc802ba2a8505707ebd142a900ca816cbb06e0174b7b9ccaaac",
+    "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.side.png": "56d715e38b5e19ae8bd67051a6e19e1af1f38fa6e9bc3ba99050d6d25dd14eb4",
+    "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.three_quarter.png": "1fe15526cfbba7c1d7aca94883341a7d515349c124bba30bc482dfe9abec5046",
+    "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.debug_collision.png": "9353252efe49c4ecc131d54259bcfa26bde4f89252ff9b554816841e2a0b2979",
+    "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.debug_hardpoints.png": "42d48544157f95cb50057892e982f0c2a3b40aa2848259f181fdc0ac9392b3b0",
+    "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.side.png": "600f1867768c698f9c7b846cff99c1a3f141638b6642c557acf32bec8fc8b099",
+    "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.three_quarter.png": "4f5a181167aa1a77c088aa3f994883119c887c63a91d23de9ce5e6e098b27309"
+  },
+  "reviewed_previews": [
+    "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.debug_collision.png",
+    "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.debug_hardpoints.png",
+    "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.side.png",
+    "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.three_quarter.png",
+    "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.debug_collision.png",
+    "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.debug_hardpoints.png",
+    "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.side.png",
+    "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.three_quarter.png"
+  ],
+  "reviewer": "Antigravity visual inspection (flush main hull decks, zero turret humps)",
+  "runtime_verified": false,
+  "status": "passed"
+}

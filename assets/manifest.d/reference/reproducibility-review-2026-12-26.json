@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "report_type": "independent_reproducibility_review",
+  "status": "current_active_set_not_reproduced",
+  "test_asset": "turret_pulse",
+  "tested_at_utc": "2026-12-26T19:22:49.438Z",
+  "runtime_verified": false,
+  "device_tested": false,
+  "source_basis": {
+    "branch": "main",
+    "repository_head": "5e063c963c18d1fc83809358b3dfc556c450af6b",
+    "note": "Die beiden Builds verwenden Kopien des dirty Working Tree (scripts und crates), nicht einen sauberen Checkout des genannten HEAD. Aktive Repo-Assets wurden dabei nicht überschrieben."
+  },
+  "blender": {
+    "repeat_version": "5.2.3 LTS",
+    "active_gltf_generator": "Khronos glTF Blender I/O v4.3.47",
+    "repeat_gltf_generator": "Khronos glTF Blender I/O v5.2.41"
+  },
+  "build_command": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/reference/turret_pulse_s.json",
+  "isolated_roots": [
+    "/tmp/navpoint-repro-a",
+    "/tmp/navpoint-repro-b"
+  ],
+  "repeat_a_b": {
+    "build_status": "both passed",
+    "triangles": {
+      "LOD0": 312,
+      "LOD1": 224,
+      "LOD2": 100
+    },
+    "collision_triangles": 28,
+    "runtime_glbs_bit_identical": true,
+    "preview_png_bit_identical": true,
+    "preview_pixels_identical": true,
+    "editable_blend_bit_identical": false
+  },
+  "active_vs_repeat": {
+    "runtime_glb_file_hashes_identical": false,
+    "runtime_glb_bin_payloads_identical": true,
+    "runtime_glb_json_equal_after_removing_asset_generator": true,
+    "observed_glb_json_difference": "Nur asset.generator: aktive Dateien v4.3.47, Wiederholungsbuilds v5.2.41.",
+    "preview_png_bit_identical": false,
+    "preview_pixel_comparison_active_vs_a_and_b": {
+      "path": "assets/previews/reference/turret_pulse.three_quarter.png",
+      "size": [640, 480],
+      "different_pixels": 220856,
+      "different_channels": 487555,
+      "max_absolute_channel_difference": 2,
+      "mean_absolute_channel_difference_rgb": [
+        0.5313704427083333,
+        0.5369596354166667,
+        0.5790169270833333
+      ]
+    },
+    "preview_pixel_comparison_a_vs_b": {
+      "different_pixels": 0,
+      "different_channels": 0,
+      "max_absolute_channel_difference": 0
+    }
+  },
+  "historical_report": {
+    "path": "assets/manifest.d/reference/reproducibility.json",
+    "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
+    "source_sha256_after_repeat": "5a854949c64abd84f30aba4fcdf1adc9242382d85c950afdadf516f16f3a401a",
+    "current_active_source_sha256": "4f31619084b298840ed4de98422487080a4b0ac483e3fe816ad7de5b7211ddb4",
+    "source_after_hash_matches_current_active_source": false
+  },
+  "sha256": {
+    "assets/blender/reference/turret_pulse.blend": {
+      "active": "4f31619084b298840ed4de98422487080a4b0ac483e3fe816ad7de5b7211ddb4",
+      "repeat_a": "442ed84795aa97ce56e14b6284df8c7294971ce80011fcbae56e70d59af9db4d",
+      "repeat_b": "87125ab6127fc0c3bca327cf02ee533ac0a58776732a40e0f92a4453f34368be"
+    },
+    "assets/runtime/reference/turret_pulse.lod0.glb": {
+      "active": "750cf7b523c83730dad061c69d071f57bfbdf60ae4b1e8ed836b5811cc089b4c",
+      "repeat_a": "7a8427918b2e96e3076b404331ac5a9965abdf1f91ca6c759c4a9612ba6f6dd7",
+      "repeat_b": "7a8427918b2e96e3076b404331ac5a9965abdf1f91ca6c759c4a9612ba6f6dd7"
+    },
+    "assets/runtime/reference/turret_pulse.lod1.glb": {
+      "active": "d70d7da8023e702c796368e5c19cd60784e5e1b6724335961484e6c8450f23da",
+      "repeat_a": "42dbe57a2b2ee106ba36e3026e8f8f48579bf7998dd7883e0ce1816923015ec5",
+      "repeat_b": "42dbe57a2b2ee106ba36e3026e8f8f48579bf7998dd7883e0ce1816923015ec5"
+    },
+    "assets/runtime/reference/turret_pulse.lod2.glb": {
+      "active": "5e084cf5d0762a4e797af5ba3ed6b495ecf947faa7b9c5caf2a8538207313285",
+      "repeat_a": "229a4e2b1b7181e0d16cd320027c7c7ea74c6e69924f9c417043a38eddcb07b0",
+      "repeat_b": "229a4e2b1b7181e0d16cd320027c7c7ea74c6e69924f9c417043a38eddcb07b0"
+    },
+    "assets/runtime/reference/turret_pulse_collision.glb": {
+      "active": "60debaa3a64ee5a2b10fab407a17b82270ea9f1fa396f294dcba2b5f9c980aa3",
+      "repeat_a": "45570a6f9bec9b13d90ab0b997c267cc36d310280f4c4b895b6056389f28b91b",
+      "repeat_b": "45570a6f9bec9b13d90ab0b997c267cc36d310280f4c4b895b6056389f28b91b"
+    },
+    "assets/previews/reference/turret_pulse.three_quarter.png": {
+      "active": "638f9039d7797d0479561547ce0f025756272cbe450ca9fcf2638ced57a9df82",
+      "repeat_a": "f74dba1cd73ebbfbded18519aa458980a7ef294c482067558dc3ac22db417a57",
+      "repeat_b": "f74dba1cd73ebbfbded18519aa458980a7ef294c482067558dc3ac22db417a57"
+    }
+  },
+  "conclusion": "Die beiden isolierten Builds mit Blender 5.2.3 reproduzieren untereinander die Runtime-GLBs und das normalisierte PNG bit-identisch, nicht aber die BLEND-Container. Gegenüber dem aktiven Bestand sind die GLB-BIN-Payloads und die GLB-JSON-Inhalte nach Entfernung von asset.generator identisch; die Datei-Hashes unterscheiden sich dennoch. Das aktive Preview weicht in 220856 Pixeln um höchstens 2 Kanalwerte ab. Der historische Passed-Bericht ist daher kein aktueller Reproduzierbarkeitsnachweis für den aktiven Bestand. Es wurden keine Hashes gepatcht und keine aktiven Waffen neu gebaut. Eine ausdrückliche Entscheidung zwischen fixierter älterer Exportumgebung und kontrolliertem Neuaufbau mit neuer Validierung bleibt erforderlich."
+}

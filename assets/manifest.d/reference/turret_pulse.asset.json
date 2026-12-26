@@ -67,8 +67,8 @@
           "EXPORT_Triangulate"
         ],
         "name": "COL__turret_pulse__Base",
-        "triangles": 20,
-        "vertices": 12
+        "triangles": 16,
+        "vertices": 10
       },
       {
         "modifiers": [
@@ -82,8 +82,8 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/reference/turret_pulse_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "56d8e2ab6988736f71377bd0239bb303f7114c896f6d8826b715461700820e06",
-    "triangles": 32
+    "sha256": "60debaa3a64ee5a2b10fab407a17b82270ea9f1fa396f294dcba2b5f9c980aa3",
+    "triangles": 28
   },
   "content_hash": "750cf7b523c83730dad061c69d071f57bfbdf60ae4b1e8ed836b5811cc089b4c",
   "content_hash_algorithm": "SHA-256",
@@ -270,13 +270,13 @@
       "source_part_count": 5
     },
     {
-      "bytes": 5016,
+      "bytes": 4848,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/reference/turret_pulse_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "56d8e2ab6988736f71377bd0239bb303f7114c896f6d8826b715461700820e06",
+      "sha256": "60debaa3a64ee5a2b10fab407a17b82270ea9f1fa396f294dcba2b5f9c980aa3",
       "source": "assets/blender/reference/turret_pulse.blend",
       "source_part_count": 2
     }
@@ -400,7 +400,7 @@
     "unapplied_bevel_modifiers": 0,
     "unapplied_triangulate_modifiers": 30
   },
-  "source_sha256": "27ec27bb23fb89271df45f3598b67e6f65e8cce1de4c83d9e42f7997739a14d8",
+  "source_sha256": "4f31619084b298840ed4de98422487080a4b0ac483e3fe816ad7de5b7211ddb4",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

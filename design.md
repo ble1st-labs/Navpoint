@@ -5,6 +5,8 @@
 - **Gestaltungsziel:** futuristisch, utilitarian und militaristisch – als industrielle Militärtechnik, nicht als Luxus-, Organic- oder Neon-Sci-Fi.
 - **Verbindliche Formvorgabe:** Schiffe besitzen immer eine geschlossene Außenhülle (keine offenen Gitter-/Skelettkonzepte) und dürfen deutlich länger und gestreckter sein; militärische Schiffe erhalten eine klare Pfeilform. Hauler und Händler werden keine unbearbeiteten Rechteckklötze. Details und Ausnahmen stehen in Abschnitt 3.
 - **Verbindliche Brücken-/Cockpit-Proportion:** Brücke oder Cockpit müssen zur Modellgröße passen. Jäger und leichte Scouts erhalten stromlinienförmige, tropfenförmige **Kampfjet-Cockpits (Bubble Canopy)** mit verglaster Haube und dünnen Bügeln direkt auf dem Rücken statt kastenförmiger Schiffsbrücken.
+- **Verbindliche Rettungskapsel-Regel:** Bei Jägern und kleinen Schiffen ist das Cockpit selbst die Rettungskapsel. Größere Schiffe verwenden separate, bündig integrierte Kapseln. Angedockt und nach der Trennung bleibt jeweils eine geschlossene Hülle bestehen; Details stehen in Abschnitt 4.7 und [Rettungskapseln](docs/escape-capsules.md).
+- **Verbindliche Kit-/Detail-Entscheidung:** Gemeinsames Core-Kit plus drei Familien-Kits und individuelle Hauptrümpfe/Signaturen, kein Einheitskit für alle Schiffe. Silhouette und Texturdetails haben Vorrang vor zusätzlicher Geometrie; Material-/Primitive-Reduktion hat Vorrang vor pauschaler Dreiecksreduktion. Details stehen in Abschnitten 4.1 und 7.
 - **Verbindliche Turret-Zentrierung:** Auf kleinen Schiffen sitzen drehbare Türme mittig auf der Längsachse (`X = 0`).
 - **Verbindliche Werftschiff-Regel:** Werftschiffe bauen an Werften; Reparatur- und Bergungsschiffe tragen externe Werkzeuge an Utility-Hardpoints auf einer geschlossenen industriellen Hülle (kein offenes Konzept).
 - **Verbindliche Hardpoint-Integration:** Physische Aufnahmen werden vertieft und möglichst bündig in die Hülle eingesetzt, nicht als aufgeschraubte Außenringe oder Klotz-Anbauten ergänzt; Details in Abschnitten 4.2 und 5.1.
@@ -15,6 +17,9 @@
 
 - [Architektur und Simulationsgrenze](docs/architecture.md)
 - [Vorhandener prozeduraler Modellkatalog](docs/procedural-model-catalog.md)
+- [Schiffs-Designvorschläge und Stilfamilien](docs/ship-design-proposals.md)
+- [Hardpoint-Empfehlung für Ober- und Unterseite](docs/ship-hardpoint-surface-recommendation.md)
+- [Rettungskapseln und Cockpit-Trennmodule](docs/escape-capsules.md)
 - [Schiffskonzepte](docs/ship-concepts.md)
 - [Universelle Module, Waffen und Loadouts](docs/universal-loadouts.md)
 - [Stationskatalog](docs/station-catalog.md)
@@ -122,8 +127,8 @@ Jedes Schiff kombiniert wiederverwendbare Module aus Abschnitt 4.1 mit 1–2 eig
 
 | ID / Name | HP | Baukasten-Kern | Einzigartiges Silhouetten-Merkmal & bündige Hardpoint-Lage | Mobile-Ziel (LOD0) |
 |---|---|---|---|---:|
-| `ship.m2.standard` **Standard** | `2F·1T` | `K-BOW-A`, `K-BRG-LOW`, `K-WING-SW`, `K-ENG-BOX`, `K-RAD` | Kompakter Allzweck-Keil mit flacher Bunkerbrücke und niedriger Heckflosse; `F0` bündig im Bug, `F1` bündig in der Flügelwurzel, `T0` versenkt auf `X=0`. | ~3.500 |
-| `ship.m2.scout` **Scout** | `1F·1T` | `K-BOW-A`, `K-CANOPY`, `K-WING-SW`, `K-ENG-POD` (×2), `K-FIN` | Langer Nadel-Pfeil mit breiten Pfeilflügeln, Bubble-Canopy und großen Zwillingsdüsen; `F0` im Nasenkegel, `T0` flach im Rückgrat (`X=0`). | ~2.800 |
+| `ship.m2.standard` **Standard** | `2F·1T` | `K-BOW-A`, `K-BRG-LOW`, `K-WING-SW`, `K-ENG-BOX`, `K-RAD` | Kompakter Allzweck-Keil mit flacher Bunkerbrücke und niedriger Heckflosse; `F0` bündig im Bug, `F1` bündig an der Steuerbord-Flügelspitze (`X=13.5`), `T0` versenkt auf `X=0`. | ~3.500 |
+| `ship.m2.scout` **Scout** | `1F·1T` | `K-BOW-A`, `K-CANOPY`, `K-WING-SW`, `K-ENG-POD` (×2), `K-FIN` | Langer Nadel-Pfeil mit geschlossenen Sichelflügeln **ohne aufgesetzte Rechteckpaneele**, integrierter Cockpit-Rettungskapsel mit opaker Bubble-Canopy und Zwillingsdüsen; `F0` im Nasenkegel, `T0` flach im Rückgrat (`X=0`). | ~2.800 |
 | `ship.m2.hauler` **Hauler** | `1T` | `K-BOW-B`, `K-BRG-LOW`, `K-CARGO` (×8), `K-ENG-POD` (×2) | Gestreckter 66u-Frachter mit spitzem Arbeitsbug und 4 Container-Kapseln je Flanke; `T0` bündig auf glattem Rückendeck (`X=0`). | ~6.500 |
 | `ship.concept.01.werft` **Werft** | `1T·4U` | `K-BOW-B`, `K-BRG-LOW`, `K-ENG-POD` (×2), `K-HP-U` (×4) | Geschlossenes fliegendes Trockendock-Deck mit massivem Portal-Brückenkran (Kastenprofile, kein Drahtgitter); `T0` auf Brücken-Rückenblock, `U0–U1` am Oberdeck, `U2–U3` an seitlichen Schultern. | ~7.500 |
 | `ship.concept.02.reparaturwerft` **Reparaturwerft** | `2T·3U` | `K-BOW-B`, `K-BRG-LOW`, `K-ENG-POD` (×2), `K-HP-U` (×3) | Verbreiterter Werkstatt-Rumpf mit massiven Seiten-Bolstern und Front-Arbeitsplattform; `T0–T1` bündig auf zentralem Schutzdeck, `U0` vorn, `U1–U2` in stabilen Seiten-Bolstern. | ~7.800 |
@@ -158,21 +163,31 @@ Jedes Schiff kombiniert wiederverwendbare Module aus Abschnitt 4.1 mit 1–2 eig
 
 ## 4. Modulare Asset-Familien
 
-### 4.1 Gemeinsamer Bauteilkatalog (Modular Kitbashing)
+### 4.1 Hybrid-Kit: Core, Familien und Signaturen
 
-Um auf schwachen Android-Geräten (Crosscall Core-M6 / Adreno 613, Galaxy A15 / Mali-G57 MC2) minimale Draw Calls und Speicherbandbreite zu erreichen, werden alle 33 Schiffe und 28 Waffen in Blender aus einem festen Bauteilkatalog zusammengesetzt und im Runtime-Export pro LOD zu einem gemeinsamen statischen Rumpf-Mesh (1 Material / 1 Trimsheet) zusammengeführt. Separate Kinder bleiben nur für bewegliche Pivots, montierbare Waffen und aktive Utility-Arme erhalten.
+Für die 33 Schiffe ist verbindlich ein Hybrid aus gemeinsamem Core-Kit, drei Familien-Kits (**U/B/G**) und individuellen Hauptrümpfen mit ein bis zwei Signatur-Baugruppen – nicht ein einheitliches Kit für alle. Waffen verwenden den separat beschriebenen Waffen-Baukasten und werden nicht in die Schiffsfamilien U/B/G gezwungen. Gemeinsame Schnittstellen senken Produktionsaufwand und Materialwechsel; unterschiedliche Hauptrümpfe und Signaturen verhindern austauschbare Silhouetten. Im Runtime-Export werden statische Teile nach Material zusammengeführt. Separate Kinder bleiben für bewegliche Pivots, montierbare Waffen, aktive Utility-Arme und Kapseln mit aktiver Trennfunktion erhalten.
 
-**Schiffs-Baukasten (20 Kernmodule):**
+**Core-Kit (20 Kernmodule, plus Familien- und Erweiterungsmodule unten):**
 - **Bug & Hülle:** `K-BOW-A` (Pfeilnase S/M/L), `K-BOW-B` (Industrie-/Rammbug M/L), `K-BOW-C` (gespaltener Zangen-/Katamaran-Bug S/M/L)
 - **Kommando:** `K-CANOPY` (Kampfjet-Bubble-Canopy, opakes Glanzglas), `K-BRG-LOW` (flacher Kommandobunker), `K-BRG-CIT` (gestufte Gefechts-Zitadelle), `K-BRG-ISL` (asymmetrische Träger-Insel)
 - **Antrieb & Struktur:** `K-ENG-POD` (Triebwerksgondel S/M/L), `K-ENG-BOX` (gepanzerter Rechteck-Vektorantrieb S/M/L), `K-RAD` (massive Kühlrippen-Bank), `K-WING-SW` (gepfeilte Tragfläche), `K-FIN` (niedrige Stabilisator- oder Kielflosse)
 - **Nutzlast:** `K-CARGO` (ISO-Frachtcontainer im Schutzrahmen), `K-TANK` (zylindrischer Drucktank), `K-HANGAR` (Start-/Schleusen-Segment)
 - **Bündige Hardpoints:** `K-HP-F` (Fixed-Waffenmulde), `K-HP-T` (eingelassener Drehkranz), `K-HP-M` (versenkte Raketenbucht), `K-HP-U` (Utility-Andockbucht), `K-HP-E` (universelle Wechselbucht für Wechselwerk)
 
+**Familien- und Erweiterungsmodule (20 neue Module, `scripts/blender/ship_kit.py`):** Die Module sind geschlossene Volumenkörper ohne Alpha und ohne Gitterstäbe; Zuordnung pro Schiff in `scripts/blender/ship_proposals.py` und [Schiffs-Designvorschläge](docs/ship-design-proposals.md).
+- **Bug & Panzerung:** `K-BOW-SPEAR` (spitzer Speerbug mit Sensornadel), `K-BOW-BLADE` (flacher Klingenbug), `K-BOW-RAM` (stumpfer Rammbug mit Hörnern), `K-BOW-FORK` (Gabelbug um dunklen Kanal), `K-BOW-BEAK` (abgesenkter Hakenbug), `K-GLACIS` (geneigte Bugpanzerplatte), `K-DORSAL-SPINE` (Rückenkamm), `K-TRENCH-RUN` (Rückengraben mit Rippen)
+- **Flächen:** `K-WING-DELTA` (Deltaflügel mit Kerbe), `K-WING-SICKLE` (Sichelflügel mit Vorwärtshaken), `K-CANARD` (Vorderruder)
+- **Antrieb:** `K-ENG-RING` (Ringtriebwerk mit schwebendem Kern), `K-ENG-QUAD` (Vierfachdüsenblock mit Kühlrippen)
+- **Sensorik:** `K-SENS-DISH` (Schüssel auf Mast), `K-SENS-ORB` (Sensorkugel mit Äquatorband)
+- **Arbeitstechnik:** `K-CRANE-ARCH` (geschlossener Portalkran), `K-CLAMP-CLAW` (Bergungsklaue), `K-VENT-STACKS` (Abgasschlote), `K-PIPE-BUNDLE` (externe Rohrbündel), `K-POD-OUTRIGGER` (Gondel an Pylon)
+- **Neue Materialien:** Utility Sand, Rost, Signalgelb, Kampfstahl, Feindrot, Perlweiß, Tiefviolett und Smaragd (`components.PALETTE`) für die Stilfamilien U, B und G.
+
 **Waffen-Baukasten (8 Kernmodule):**
 - `W-BASE-F` (flache Schienen-Montageplatte), `W-BASE-T` (Drehkranz + Yoke-/Kalotten-Lager), `W-BASE-M` (Schwenk-Pylon / gepanzerte Batterie-Wiege), `W-CAP` (Kondensator-Pack), `W-RAD` (Kühlrippen-Kassette), `W-OPT` (Ziel-/Radom-/AESA-Optik), `W-REC` (mechanische Rückstoß-Wiege & Munitionskassette ohne Glow), `W-IND` (industrieller Schutzbügel / Staubschild in Hazard-Orange)
 
-Neue Schiffe und Waffen entstehen überwiegend aus Kombinationen dieser Baukasten-Module plus 1–2 klassen- bzw. größenspezifischen Signatur-Baugruppen. Das senkt Produktionsaufwand, Materialwechsel, Texturverbrauch und Draw Calls massiv.
+Neue Schiffe und Waffen verwenden Core-Module nur dort, wo Funktion und Schnittstelle tatsächlich gleich sind. Hauptrümpfe, Bug-/Flügelformen und ein bis zwei Signatur-Baugruppen bleiben schiffsspezifisch; Varianten derselben Klasse dürfen Basismodule teilen. **Kein Schiff besteht ausschließlich aus Core-Kit-Teilen.** Die Familien U/B/G erhalten eigene Formvarianten innerhalb desselben Schnittstellen- und Materialsystems.
+
+**Detailhierarchie:** Geometrie dient Silhouette und Funktion. Trimsheet, Normal Map, ORM und Decals übernehmen Panels, Verschleiß und Kleinteile; Emissive bleibt funktional und sparsam. LOD0 trägt Hero-Detail, LOD1 reduziert Baugruppen und LOD2 erhält eine gezielt gestaltete Klassensilhouette statt bloßer Dezimierung.
 
 ### 4.2 Schiffsbasismodelle
 
@@ -221,6 +236,17 @@ Ein Jumpgate besteht aus Ring oder Rahmen, Tragestruktur, Energiesystemen, Kontr
 
 Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem benannten Laufzeitnachweis Konzepte. Die Asset-Reihenfolge ändert keine vorhandenen Mining-Beam-Katalogeinträge in implementierte Mechanik.
 
+### 4.7 Rettungskapseln
+
+**Verbindliche Designentscheidung:** Bei Jägern und kleinen Schiffen ist das Cockpit selbst die Rettungskapsel. Größere Schiffe mit fester Brücke verwenden separate Kapseln; die Zuordnung der Mittelschiffe bleibt eine offene Entscheidung. Details und der Scout-Pilot stehen in [Rettungskapseln](docs/escape-capsules.md).
+
+- Alle Kapseln teilen eine standardisierte Trennschnittstelle mit Führung, Verriegelung, Energie-/Datentrennung und Notsender; die äußere Form bleibt schiffs- und familienspezifisch.
+- `escape_capsule` ist ein eigener katalogseitiger Anker und **kein F/T/M/U/E-Hardpoint**. Der Blender-Anker bleibt `catalog_proposal`; die separate Prototyp-Ejection der App ist davon zu unterscheiden.
+- Im angedockten Zustand bildet die Kapsel einen bündigen Teil der geschlossenen Außenhülle. Nach der Trennung schließt eine gepanzerte Schottwand den Rumpf; es bleibt kein offenes Cockpitloch. Aufgeschraubte Außenringe sind unzulässig.
+- Die Trennrichtung wird pro Schiff im vollen 3D-Raum gegen Bugwaffen, Turmrotation, Triebwerke und Kollision geprüft. Für den Scout ist `+Y` asset-seitig eine vorläufige Annahme und ein separates Property; der Anker selbst behält kanonisch `-Z`. Der App-Prototyp nutzt derzeit ebenfalls eine feste `+Y`-Drift, ohne daraus eine kontinuierliche Kollisions- oder Korridorfreigabe abzuleiten.
+- Nur Kapseln mit aktiver Trennfunktion bleiben zur Laufzeit separate Nodes. Nicht trennbare Kapseln werden mit der statischen Hülle zusammengeführt; die separate Kapsel besitzt eigene LODs und Kollision.
+- Die App implementiert bereits eine sofortige NPC-Ejection als Prototyp: Die bisherige Entität wird inert, alle ihr betreffenden Kommandos werden zentral abgelehnt und die prozedurale Kapsel driftet mit festem 60-Hz-Schritt nach `+Y`. Rumpf und Hardpoints werden ausgeblendet. Die vollständige Zustandsmaschine `attached → separating → free → recovered`, Bergung, Save/Load und der Geräte-Laufzeitnachweis bleiben offen; Details stehen in [Rettungskapseln](docs/escape-capsules.md) Abschnitt 5.
+
 ## 5. Technischer Asset-Vertrag
 
 ### 5.1 Koordinaten, Maßstab und Ursprünge
@@ -231,6 +257,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 | Skalierung | Eine Generatoreinheit entspricht einer Navpoint-World-Einheit; eine zusätzliche Meterzuordnung ist vor Produktionsstart festzulegen |
 | Modellursprung | Exakt am Referenzpunkt der Simulationsposition, nicht nachträglich neu zentriert |
 | Hardpoints | Lokale Position und Richtung bleiben exakt im selben Schiffskoordinatensystem wie die Simulation; physische Aufnahmen werden vertieft und möglichst bündig in die Hülle integriert |
+| Rettungskapseln | Eigener `escape_capsule`-Anker mit dokumentierter Position und Richtung; kein Waffen-Hardpoint und keine stillschweigende Simulationsdefinition |
 | Reichweiten | Volle 3D-Prüfung; Assets dürfen nicht auf eine 2D-Draufsicht hin optimiert werden |
 | Muzzles | Kanonische Richtung **−Z**, abweichende Rohrlagen werden über eigene Frames abgebildet |
 | Turrets | Getrennte Yaw-/Pitch-Pivots mit dokumentierten Achsen, Grenzen und Ruhelage |
@@ -349,13 +376,15 @@ Die folgenden Werte sind **Arbeitshypothesen für Low-End-/Einstiegs-Android-GPU
 - **Szenenziel Mobile:** Typischer Sektor (~20 Schiffe, ~60 Waffen, 2 Stationen) bleibt durch konsequentes LOD1/LOD2 auf Distanz unter **~80k–120k sichtbaren Dreiecken** und **< 120 Draw Calls**.
 - **Übergangsdistanzen** werden pro Größenklasse anhand sichtbarer Detailverluste und Gerätetests festgelegt.
 - **VFX, Transparenzen und Formationen** werden zusätzlich zum Einzelasset budgetiert.
+- **LODs werden gezielt gestaltet:** LOD2 bewahrt die Klassensilhouette und wichtigen Funktionsformen; eine automatische Dezimierung allein ist keine Abnahme. Die Prozentwerte der Tabelle bleiben vorläufige Annahmen.
 
 ### 7.2 Render-Kosten
 
-- **1 gemeinsames PBR-Trimsheet-Material** (BaseColor + gepacktes ORM + Normal + kleine 512²-Emissive-Maske) für fast alle Schiffe und Waffen, sodass ein statischer Schiffsrumpf pro LOD idealerweise **genau 1 Draw Call** benötigt. Fraktionsfarben erfolgen über UV-Regionen oder Vertex-Color-Masken statt neuer Texturen.
+- **Priorität der Optimierung:** Materialzahl, GLB-Primitive und tatsächlich gemessene Draw Calls werden vor weiterer pauschaler Dreiecksreduktion geprüft. Primitive sind Indikatoren, keine Runtime-Messung; verbindlich ist der Bevy-0.20.1-Lauf auf dem Zielgerät.
+- **Core- und Familien-Trimsheets statt eines erzwungenen Einheitsatlasses** (BaseColor + gepacktes ORM + Normal + kleine Emissive-Maske; Atlasgröße und Texeldichte bleiben zu messen). Statische Rumpfteile werden nach Material zusammengeführt; **ein Draw Call pro LOD ist nur bei tatsächlich einem Material ein Ziel, keine Zusage**. Fraktionsfarben erfolgen bevorzugt über UV-Regionen oder Vertex-Color-Masken statt zusätzlicher Texturen.
 - **Keine Alpha-Transparenz** für Cockpits oder Sensorglas: opakes, getöntes Hochglanzmaterial verhindert teuren Overdraw und Transparent-Passes auf Tile-GPUs.
 - **Keine hauchdünnen Draht-/Gitterstäbe:** Stattdessen geschlossene, angefaste Kastenprofile verwenden, die auf 1080p-Displays nicht flimmern und auf Distanz lesbar bleiben.
-- **Instancing & Batching:** Identische Waffen, Raketenpods und Frachtcontainer bleiben Instancing-fähig; statische Baukasten-Teile eines Schiffs werden für die Runtime zusammengeführt.
+- **Instancing & Batching:** Identische Waffen, Raketenpods und Frachtcontainer bleiben Instancing-fähig; statische Baukasten-Teile eines Schiffs werden für die Runtime zusammengeführt. Nur Kapseln mit aktiver Trennfunktion bleiben separate Nodes; nicht trennbare Kapseln werden mit der Hülle zusammengeführt.
 - Nicht nur das Einzelasset messen, sondern die reale Szene mit Schiffen, Stationen, Gizmos, UI und VFX auf Galaxy A15 und vergleichbaren Einstiegsgeräten (z. B. Core-M6) protokollieren; ein erfolgreicher Build allein ist kein Laufzeitnachweis.
 
 ## 8. VFX, UI und Audio
@@ -418,13 +447,13 @@ Ein Asset ist erst fertig, wenn Quelle, Manifest, Lizenz, Mesh, Materialien, LOD
 | Phase | Inhalt | Exit-Kriterium |
 |---|---|---|
 | **A0 – Grundlagen** | Pipeline-Kombination, World-Einheiten-Maßstab, Manifestschema, Farb- und Schriftentscheidung | Alle offenen Grundentscheidungen sind dokumentiert |
-| **A1 – Vertical Slice** | Standard, eine modulare Station, Fixed Pulse und Turret Pulse; dazu erste Engine-/Muzzle-VFX und UI-Icons | Stil, Hardpoints, Materialien, LODs und Generatorweg sind gemeinsam geprüft |
-| **A2 – Aktueller M2-Umfang** | Scout, Hauler, vorhandene Stationsdarstellung und aktuelle M2-Waffen | Alle aktuellen Spiel-Assets verwenden denselben validierten Vertrag |
+| **A1 – Vertical Slice** | Scout mit integrierter Cockpit-Kapsel plus dieselbe Kapsel als eigenständiges Review-/Schnittstellenasset; Hardpoint- und Kollisionsnachweise | Stil, Kapselschnittstelle, Hardpoints, Materialien, LODs und Generatorweg sind gemeinsam geprüft |
+| **A2 – Stilfamilien vertiefen** | Hauler (U), Sturmpfeil (B), danach ein Großkampfschiff und reale Bevy-/A15-Messung vor dem Flottenrollout | Die drei Stilfamilien und ein Großschiff sind technisch und visuell geprüft |
 | **A3 – Modulare Erweiterung** | Wiederverwendbare Kits für weitere Schiffsklassen und Stationsrollen | Neue Varianten entstehen überwiegend aus geprüften Kits |
 | **A4 – Konzepte erweitern** | Übrige dokumentierte Schiffe und Waffen nach Gameplay-Freigabe | Keine Konzeptmechanik wird allein durch ein finales Mesh als implementiert markiert |
 | **A5 – Geräteabnahme** | Vollständiger integrierter Stand auf dem Galaxy A15 | Benannte Laufzeit- und Performance-Nachweise liegen vor |
 
-**Empfohlener erster Produktionsschritt:** Nach A0 genau einen Vertical Slice aus **Standard + einer Station + Fixed Pulse + Turret Pulse** erstellen. Erst danach die modulare Produktion auf die übrigen Assets ausrollen.
+**Empfohlener erster Produktionsschritt:** Nach A0 genau den **Scout-/Kapsel-Piloten** erstellen und sichten. Die separate Kapsel dient dabei der geometrischen und schnittstellenbezogenen Prüfung; sie ist keine zweite extern am Scout montierte Kapsel. Erst danach Hauler, Sturmpfeil und ein Großkampfschiff folgen.
 
 ## 11. Offene Entscheidungen
 
@@ -440,18 +469,18 @@ Ein Asset ist erst fertig, wenn Quelle, Manifest, Lizenz, Mesh, Materialien, LOD
 
 | Bereich | Vorhandener Ist-Zustand | Zielbild dieses Dokuments |
 |---|---|---|
-| Modelle | Prozedurale Rust-/Bevy-Low-poly-Meshes | Reproduzierbar erzeugte, modulare und materialbasierte Final-Assets |
-| Katalog | 33 Schiffseinträge und 28 Waffenmodell-Einträge | Derselbe stabile ID-Raum mit geprüften finalen Varianten |
-| Hardpoints | Sichtbare Viewer-Marker, Basisschiffe ohne Waffen | Physische Aufnahmen plus separate Debug-Darstellung und exakte Simulations-Transforms |
-| Materialien | Einfache StandardMaterial-Farben | Gemeinsame PBR-Materialien, Atlanten und kontrollierte Emissive-Masken |
-| LOD/Animation/VFX/Audio | Nicht als finales Asset-System umgesetzt | Versionierte und budgetierte Asset-Familien |
-| Nachweis | Headless-Tests und Desktop-Viewer-Prüfung | Zusätzlich Integrationstests und benannte A15-Laufzeitnachweise |
+| Modelle | Prozeduraler Rust-/Bevy-Viewer plus separate Graybox-Piloten `ship.m2.scout` und `utility.escape_capsule.scout`; 33 ältere Schiffs-Asset-Sets archiviert | Reproduzierbar erzeugte, modulare und materialbasierte Final-Assets |
+| Katalog | 33 Schiffseinträge und 28 Waffenmodell-Einträge; die beiden Piloten ändern keine Spielmechanik | Derselbe stabile ID-Raum mit geprüften finalen Varianten |
+| Hardpoints | Sichtbare Viewer-Marker plus physische Scout-Sockets im Graybox; keine Runtime-Integration der neuen GLBs | Physische Aufnahmen plus separate Debug-Darstellung und exakte Simulations-Transforms |
+| Materialien | Einfache StandardMaterial-Farben und untexturierte konstante PBR-Graybox-Materialien | Gemeinsame PBR-Materialien, Atlanten und kontrollierte Emissive-Masken |
+| LOD/Animation/VFX/Audio | LOD0–LOD2 und Kollision für aktive Waffen und die beiden Graybox-Piloten; kein finales LOD-/Animationssystem im Spiel | Versionierte und budgetierte Asset-Familien |
+| Nachweis | Headless-/Desktop-Tests sowie Asset-Builds und Persistent-Reopen; keine A15-Messung der neuen Piloten | Zusätzlich Integrationstests und benannte A15-Laufzeitnachweise |
 
 Diese Gegenüberstellung ist eine Produktionsroadmap, **kein Implementierungsnachweis für das Zielbild**.
 
 ## 13. Umgesetzte Designverbesserungen (Graybox-Stand)
 
-Folgende Vorgaben wurden im Graybox-Stand über Simulation und Blender-Pipeline nachgezogen:
+Der folgende Abschnitt beschreibt den **historischen Graybox-Stand vor der Archivierung der 33 Schiffs-Asset-Sets** unter `assets/assets-old/`; er ist kein Nachweis für eine aktive Runtime-Integration oder den neuen Scout-Piloten:
 
 - **Geschlossene Schiffshüllen:** Alle Schiffe nutzen geschlossene Außenhüllen; die bisherigen offenen Rahmen-/Skelettkonzepte der Bauschiffe wurden durch gepanzerte industrielle Hüllen ersetzt.
 - **Bauschiffe mit externen Werkzeugen & Utility-Hardpoints:** `ship.concept.01.werft`, `ship.concept.02.reparaturwerft` und `ship.concept.03.bergungswerft` behalten ihre Utility-Hardpoints (`U.*`) für externe Arbeitsarme, Reparatur- und Bergungswerkzeuge an einer geschlossenen Hülle.

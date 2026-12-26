@@ -2,6 +2,7 @@ pub mod cargo;
 pub mod commands;
 pub mod definitions;
 pub mod energy;
+pub mod escape_pods;
 pub mod flight;
 pub mod hardpoints;
 pub mod modules;
@@ -14,6 +15,7 @@ pub use cargo::*;
 pub use commands::*;
 pub use definitions::*;
 pub use energy::*;
+pub use escape_pods::*;
 pub use flight::*;
 pub use hardpoints::*;
 pub use modules::*;
@@ -181,6 +183,8 @@ impl From<ControlInput> for ShipControlInput {
 pub enum SimulationEvent {
     Docked { station: Entity },
     Undocked { station: Entity },
+    EscapePodEjected { ship: Entity },
+    EscapePodEjectionFailed { ship: Entity, error: EscapePodError },
 }
 
 #[derive(Resource, Debug, Default)]
@@ -255,6 +259,7 @@ pub fn spawn_test_sector(world: &mut World) {
     world.insert_resource(SimulationConfig::default());
     world.init_resource::<ControlInput>();
     world.init_resource::<SimulationEvents>();
+    world.init_resource::<EscapePodRequestQueue>();
     world.init_resource::<CombatEvents>();
     world.init_resource::<CommandQueue>();
     world.init_resource::<CommandResults>();
@@ -322,6 +327,9 @@ pub fn spawn_test_sector(world: &mut World) {
 pub fn spawn_game_sector(world: &mut World) {
     spawn_test_sector(world);
     let sector = *world.resource::<TestSector>();
+    // The playable sector uses the Scout as its main ship.  The shared test
+    // fixture and both NPC classes remain Standard for regression compatibility.
+    initialize_ship_runtime(world, sector.player, &SCOUT_SHIP_CLASS);
     for station in sector.stations {
         let mut inventory = world
             .get::<StationInventory>(station)
@@ -379,6 +387,10 @@ pub fn step(world: &mut World) {
     world.init_resource::<CommandQueue>();
     world.init_resource::<CommandResults>();
     world.init_resource::<CombatEvents>();
+    // One-shot pod requests share the same fixed-step boundary as commands.
+    // Processing them first also rejects any older commands for that NPC in
+    // the same tick through the central ejected-entity command barrier.
+    process_escape_pod_requests(world);
     let sector = *world.resource::<TestSector>();
     let config = *world.resource::<SimulationConfig>();
     let legacy_input = *world.resource::<ControlInput>();
@@ -395,14 +407,24 @@ pub fn step(world: &mut World) {
         SectorRegistry::push_unique(&mut registry.npcs, npc);
     }
     let ships = player_ship_entities(sector, &registry);
-    let modular_ships = all_modular_ship_entities(sector, &registry);
+    // A dual-registered NPC must not re-enter player flight or docking after
+    // ejection. Keep the full list only for the one-shot input reset below.
+    let flight_ships = ships
+        .iter()
+        .copied()
+        .filter(|ship| world.get::<EscapePodEjected>(*ship).is_none())
+        .collect::<Vec<_>>();
+    let modular_ships = all_modular_ship_entities(sector, &registry)
+        .into_iter()
+        .filter(|ship| world.get::<EscapePodEjected>(*ship).is_none())
+        .collect::<Vec<_>>();
     let stations = station_entities(sector, &registry);
 
     // 1. Commands and docking, followed by derived mass/capacities.  A command
     // queued with a dock request therefore sees the newly docked state.  Every
     // ship uses its own input: the legacy resource only for `sector.player`,
     // the per-ship `ControlInput` component for dynamic ships.
-    for ship in &ships {
+    for ship in &flight_ships {
         let input = control_input_for(world, sector.player, *ship, legacy_input);
         toggle_docking(world, *ship, &stations, config, input.dock_requested);
     }
@@ -439,9 +461,10 @@ pub fn step(world: &mut World) {
     }
 
     // 4. Legacy flight for player/dynamic ships only; NPCs are moved by
-    // `update_npcs` in phase 8.  Then 5. target validation/rotation and a
-    // stable volley for every modular ship (including NPCs).
-    for ship in &ships {
+    // `update_npcs` in phase 8. Ejected dual-registered NPCs are excluded here
+    // too, so their pod drift is integrated exactly once in phase 8. Then 5.
+    // target validation/rotation and a stable volley for every modular ship.
+    for ship in &flight_ships {
         let input = control_input_for(world, sector.player, *ship, legacy_input);
         update_player(world, *ship, config, input, bounds);
     }
@@ -472,6 +495,7 @@ pub fn step(world: &mut World) {
     // 8. Legacy activity/NPC motion remains unchanged and follows combat.
     update_activity(world, sector, config, &registry.npcs);
     update_npcs(world, config, bounds, &registry.npcs);
+    update_escape_pods(world, config, bounds, &registry.npcs);
 
     // 9. One-shot input reset, independently per ship and on the legacy
     // resource.  Explicit weapon triggers are persistent until their own FIFO
@@ -623,6 +647,9 @@ fn update_activity(
     let activation_radius_squared = config.activation_radius * config.activation_radius;
 
     for entity in npcs.iter().copied() {
+        if world.get::<EscapePodEjected>(entity).is_some() {
+            continue;
+        }
         let activity = if position(world, entity).distance_squared(player_position)
             <= activation_radius_squared
         {
@@ -638,6 +665,9 @@ fn update_activity(
 
 fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: &[Entity]) {
     for entity in npcs.iter().copied() {
+        if world.get::<EscapePodEjected>(entity).is_some() {
+            continue;
+        }
         let current_position = position(world, entity);
         let current_velocity = velocity(world, entity);
         let activity = *world

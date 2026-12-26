@@ -2,7 +2,7 @@
 
 - **Status:** Rendering-/Viewer-Katalog mit Headless-Tests und manuellem Desktop-Test. Alle 30 Schiffskonzepte und alle neuen universellen Waffenmodelle bleiben **Concept**, nicht implementierte Spielmechanik.
 - **Umfang:** 33 kanonische Schiffseinträge und 28 kanonische Waffenmodell-Einträge, insgesamt 61 Einträge. Lookup-Aliase erzeugen keine zusätzlichen Identitäten.
-- **Technik:** Ausschließlich zur Laufzeit aus Rust-/Bevy-Parametern erzeugte Low-poly-Meshes. Keine Binärassets und keine neuen Abhängigkeiten.
+- **Technik und Scope:** Dieser aktive Rust-/Bevy-Viewer erzeugt seine Meshes zur Laufzeit aus Parametern, ohne Binärassets oder neue Abhängigkeiten. Archivierte und künftige Blender-/GLB-Assets unter `assets/` sind ein separater Bestand und werden durch diesen Katalog nicht als integriert oder laufzeitverifiziert ausgegeben.
 - **Architekturgrenze:** `crates/game/src/model_catalog/` enthält nur Darstellung und Metadaten. Es werden keine Simulationsentitäten erzeugt, keine Module gemountet, keine Ziele gewählt und keine Waffen abgefeuert.
 - **Nachweisgrenze:** Die automatisierten Tests sind Headless-/ECS- und Mesh-Daten-Tests. Startmenü, Einstellungen und Viewer wurden zusätzlich auf dem Desktop visuell geprüft; ein Android-/Touch-Gerätetest wird nicht behauptet.
 

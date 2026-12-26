@@ -1,0 +1,459 @@
+{
+  "asset_id": "ship.m2.scout",
+  "aliases": [
+    "scout",
+    "ship.scout",
+    "scout_class"
+  ],
+  "builder": "scout_ship",
+  "category": "ship",
+  "module_role": "scout",
+  "status": "graybox",
+  "skip_legacy_proposals": true,
+  "geometry": {
+    "role": "M2Scout",
+    "variant": 0,
+    "length": 28.0,
+    "body_width": 10.0,
+    "body_height": 10.0,
+    "nose_length": 28.0,
+    "wing_span": 26.0,
+    "wing_chord": 9.0,
+    "wing_sweep_radians": 0.0,
+    "tail_height": 8.0,
+    "engine_count": 2,
+    "engine_radius": 1.5,
+    "engine_length": 5.0,
+    "detail_count": 0
+  },
+  "catalog_geometry_source": {
+    "source_path": "crates/game/src/model_catalog/data.rs",
+    "source_symbol": "m2_geometry",
+    "entry_symbol": "M2_SHIPS"
+  },
+  "design_geometry": {
+    "nominal_length": 28.0,
+    "archived_40_unit_deviation_used": false,
+    "actual_bounds": "wird im erzeugten Asset-Manifest gemessen",
+    "transform_source": "asset_graybox_geometry"
+  },
+  "capsule_interface": {
+    "interface_id": "ScoutCockpit.Interface.V1",
+    "standalone_asset_id": "utility.escape_capsule.scout",
+    "origin": [
+      0.0,
+      1.2,
+      -2.0
+    ],
+    "anchor_direction": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "preliminary_separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "capsule_review": {
+    "anchor_id": "escape_capsule",
+    "separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "travel": 6.0,
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "required_separated_parts": [
+      "SEPARATED__Bulkhead"
+    ]
+  },
+  "simulation": {
+    "path": "crates/simulation/src/definitions.rs",
+    "hardpoints_symbol": "SCOUT_HARDPOINTS"
+  },
+  "simulation_refs": [
+    "ship.m2.scout",
+    "SCOUT_SHIP_CLASS",
+    "SCOUT_HARDPOINTS"
+  ],
+  "simulation_note": "Nur die beiden Hardpoint-Definitionen stammen aus SCOUT_HARDPOINTS. Die neue Graybox-Hülle und der Kapsel-Anker sind katalogseitige Asset-Vorschläge und keine Runtime-Integration.",
+  "design_notes": [
+    "Die 28 World Units sind die nominale M2-Parameterbaseline, keine Behauptung identischer Bounds mit dem prozeduralen Viewer; die archivierte 40-Unit-Abweichung wird nicht übernommen.",
+    "Genau eine integrierte Cockpit-Rettungskapsel; das separate Asset utility.escape_capsule.scout ist ein Review-/Schnittstellenasset und keine zweite Montage am Scout.",
+    "Die bei der visuellen Review aufgefallenen schwarzen Rechteck-Radiatorpaneele auf den Flügeln wurden entfernt; die geschlossenen Sichel-Flügel und ihre Spitzen bleiben ohne aufgesetzte Quadrate erhalten.",
+    "Der Anker behält kanonisch -Z als Asset-Richtung; die vorläufige Trennrichtung +Y ist ein separates catalog_proposal-Property und keine Simulationsdefinition.",
+    "Nur der angedockte Zustand wird in die vier normalen GLB-Ausgaben exportiert. STATE__separated enthält ausschließlich editierbare Review-Geometrie für Schottwand, Audit und Previews.",
+    "Untexturierte konstante PBR-Materialien für diesen Graybox-Piloten; ein echtes Trimsheet, UVs, Normal/ORM-Maps und gemessene Bevy-Draw-Calls bleiben offene Folgearbeit.",
+    "Aus der Geometrie werden keine Besatzungs-, Masse-, Energie-, Hull- oder Reichweitenwerte abgeleitet; Trennen und Bergen bleiben Konzept."
+  ],
+  "license": {
+    "external_license": null,
+    "status": "project_internal_original_procedural",
+    "third_party_assets": [],
+    "note": "Originalgeometrie für Navpoint prozedural erzeugt; keine Drittanbieter-Meshes, Texturen, Schriften oder externen Nutzungslizenzen."
+  },
+  "source_path": "assets/blender/scout_capsule/ship.m2.scout.blend",
+  "runtime_prefix": "assets/runtime/scout_capsule/ship.m2.scout",
+  "previews": [
+    {
+      "view": "three_quarter",
+      "path": "assets/previews/scout_capsule/ship.m2.scout.three_quarter.png"
+    },
+    {
+      "view": "side",
+      "path": "assets/previews/scout_capsule/ship.m2.scout.side.png"
+    },
+    {
+      "view": "debug_collision",
+      "path": "assets/previews/scout_capsule/ship.m2.scout.debug_collision.png"
+    },
+    {
+      "view": "debug_hardpoints",
+      "path": "assets/previews/scout_capsule/ship.m2.scout.debug_hardpoints.png"
+    },
+    {
+      "view": "capsule_closeup",
+      "path": "assets/previews/scout_capsule/ship.m2.scout.capsule_closeup.png",
+      "options": {
+        "focus_contains": "CAPSULE__"
+      },
+      "width": 768,
+      "height": 512
+    },
+    {
+      "view": "capsule_separated",
+      "path": "assets/previews/scout_capsule/ship.m2.scout.capsule_separated.png",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "view": "debug_collision_separated",
+      "path": "assets/previews/scout_capsule/ship.m2.scout.debug_collision_separated.png"
+    }
+  ],
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "simulation",
+    "hardpoint_rules": [
+      {
+        "id": "scout_fixed_forward",
+        "kind": "FixedForward",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition"
+        ],
+        "debug": {
+          "label": "F0",
+          "material": "debug_fixed"
+        },
+        "socket": {
+          "required": true,
+          "scope": "BAY__scout_fixed_forward",
+          "source_lod": "LOD0",
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "required_parts": [
+            "__RecessFrame",
+            "__GuideRail",
+            "__BayFloor",
+            "__PowerConnector",
+            "__DataConnector"
+          ],
+          "forbidden_parts": [
+            "__ExternalCradle",
+            "__MountPlate",
+            "__Collar",
+            "__Pedestal",
+            "__Barrel",
+            "__Muzzle",
+            "__PulseCore",
+            "__SupportLeg"
+          ]
+        }
+      },
+      {
+        "id": "scout_external_turret",
+        "kind": "External",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition"
+        ],
+        "debug": {
+          "label": "T0",
+          "material": "debug_turret"
+        },
+        "socket": {
+          "required": true,
+          "scope": "BAY__scout_external_turret",
+          "source_lod": "LOD0",
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "required_parts": [
+            "__RecessLip",
+            "__SlewBearing",
+            "__BayFloor",
+            "__PowerConnector"
+          ],
+          "forbidden_parts": [
+            "__ExternalRing",
+            "__SupportLeg",
+            "__CassetteRail",
+            "__MountPlate",
+            "__Collar",
+            "__Pedestal",
+            "__Barrel",
+            "__Muzzle",
+            "__PulseCore",
+            "__FrontFrame",
+            "__GuideRail"
+          ]
+        }
+      }
+    ],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [
+      {
+        "id": "escape_capsule",
+        "role": "anchor",
+        "parent": null,
+        "local_position": [
+          0.0,
+          1.2,
+          -2.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "transform_source": "catalog_proposal",
+          "source_path": "docs/escape-capsules.md",
+          "catalog_proposal": "ScoutCockpit.Interface.V1",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "debug_label": "E0",
+          "debug_material": "debug_fixed"
+        }
+      }
+    ],
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*",
+      "debug"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "HULL__Main",
+        "WING_L__Sickle",
+        "WING_R__Sickle",
+        "ENGINE_L__Housing",
+        "ENGINE_R__Housing",
+        "TAIL__SweptFin",
+        "CAPSULE__PressureShell",
+        "CAPSULE__Canopy",
+        "CAPSULE__Beacon",
+        "BAY__scout_fixed_forward__BayFloor",
+        "BAY__scout_external_turret__SlewBearing",
+        "SENSOR__Orb"
+      ]
+    },
+    "assembly_rules": [
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "ENGINE_",
+        "suffix": "__Housing",
+        "count": 2
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD1",
+        "include": "ENGINE_",
+        "suffix": "__Housing",
+        "count": 2
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD2",
+        "include": "ENGINE_",
+        "suffix": "__Housing",
+        "count": 2
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "CAPSULE__PressureShell",
+        "count": 1
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD1",
+        "include": "CAPSULE__PressureShell",
+        "count": 1
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD2",
+        "include": "CAPSULE__PressureShell",
+        "count": 1
+      },
+      {
+        "type": "job_value",
+        "path": "geometry.length",
+        "value": 28.0
+      },
+      {
+        "type": "job_value",
+        "path": "design_geometry.nominal_length",
+        "value": 28.0
+      },
+      {
+        "type": "job_value",
+        "path": "design_geometry.archived_40_unit_deviation_used",
+        "value": false
+      },
+      {
+        "type": "job_value",
+        "path": "capsule_interface.origin",
+        "value": [
+          0.0,
+          1.2,
+          -2.0
+        ]
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        1500,
+        3500
+      ],
+      "source": "design.md §7.1 Kleinschiffe; Arbeitshypothese für den Graybox-Piloten"
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "debug_collision",
+      "debug_hardpoints",
+      "capsule_closeup",
+      "capsule_separated",
+      "debug_collision_separated"
+    ],
+    "debug_hardpoints": {
+      "direction": "-Z"
+    },
+    "recesses": [
+      {
+        "id": "scout_fixed_mouth",
+        "hardpoint_id": "scout_fixed_forward",
+        "shape": "box",
+        "center": [
+          0.0,
+          0.0,
+          0.45
+        ],
+        "size": [
+          0.72,
+          0.5,
+          1.3
+        ],
+        "targets": [
+          "HULL__Main"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "scout_turret_deck",
+        "hardpoint_id": "scout_external_turret",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.2,
+          0.0
+        ],
+        "radius": 0.82,
+        "depth": 0.5,
+        "axis": "Y",
+        "segments": 8,
+        "targets": [
+          "HULL__TurretFairing"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "scout_capsule_mouth",
+        "anchor_id": "escape_capsule",
+        "shape": "loft_z",
+        "sections": [
+          {"z": -2.0, "hx": 0.375, "hy": 0.41, "cy": -0.21, "chamfer": 0.08},
+          {"z": -1.45, "hx": 0.875, "hy": 0.41, "cy": -0.21, "chamfer": 0.18},
+          {"z": -0.55, "hx": 1.075, "hy": 0.41, "cy": -0.21, "chamfer": 0.20},
+          {"z": 0.65, "hx": 1.025, "hy": 0.41, "cy": -0.21, "chamfer": 0.20},
+          {"z": 1.55, "hx": 0.745, "hy": 0.41, "cy": -0.21, "chamfer": 0.16},
+          {"z": 1.85, "hx": 0.475, "hy": 0.41, "cy": -0.21, "chamfer": 0.10}
+        ],
+        "targets": [
+          "HULL__Main"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      }
+    ]
+  }
+}

@@ -1,16 +1,42 @@
-use bevy::prelude::*;
+use bevy::{
+    mesh::{Capsule3dMeshBuilder, ConeMeshBuilder, CylinderMeshBuilder, MeshBuilder},
+    prelude::*,
+};
 use navpoint_simulation::{
-    Activity, DockedTo, Heading, NpcShip, PlayerShip, Position, Station, TestSector,
+    Activity, DockedTo, EscapePodEjected, Heading, NpcShip, PlayerShip, Position, ShipClassId,
+    ShipState, Station, TestSector,
 };
 
 #[derive(Component)]
 pub(crate) struct PrimaryMaterial(Handle<StandardMaterial>);
+
+#[derive(Component)]
+struct HullVisual;
+
+#[derive(Component)]
+struct ScoutVisual;
+
+#[derive(Component)]
+struct CapsuleVisual;
+
+#[derive(Component)]
+struct CapsuleMount {
+    offset: Vec3,
+}
+
+#[derive(Component)]
+struct EjectionVisualApplied;
 
 struct SharedMeshes {
     ship_body: Handle<Mesh>,
     ship_wing: Handle<Mesh>,
     ship_tail: Handle<Mesh>,
     ship_engine: Handle<Mesh>,
+    scout_body: Handle<Mesh>,
+    scout_wing: Handle<Mesh>,
+    scout_engine: Handle<Mesh>,
+    escape_capsule: Handle<Mesh>,
+    escape_canopy: Handle<Mesh>,
     station_core: Handle<Mesh>,
     station_boom: Handle<Mesh>,
     station_panel: Handle<Mesh>,
@@ -22,6 +48,9 @@ struct SharedModels {
     dark: Handle<StandardMaterial>,
     panel: Handle<StandardMaterial>,
     engine: Handle<StandardMaterial>,
+    scout_accent: Handle<StandardMaterial>,
+    capsule: Handle<StandardMaterial>,
+    canopy: Handle<StandardMaterial>,
 }
 
 pub(crate) fn station_color(id: usize) -> Color {
@@ -90,13 +119,18 @@ pub(crate) fn spawn_models(world: &mut World) {
             ship_wing: assets.add(Cuboid::new(26.0, 1.5, 9.0)),
             ship_tail: assets.add(Cuboid::new(1.5, 8.0, 7.0)),
             ship_engine: assets.add(Cuboid::new(3.0, 3.0, 5.0)),
+            scout_body: assets.add(ConeMeshBuilder::new(2.8, 28.0, 5).build()),
+            scout_wing: assets.add(ConeMeshBuilder::new(12.8, 18.0, 3).build()),
+            scout_engine: assets.add(CylinderMeshBuilder::new(1.2, 5.0, 8).build()),
+            escape_capsule: assets.add(Capsule3dMeshBuilder::new(1.0, 2.0, 8, 4).build()),
+            escape_canopy: assets.add(Cuboid::new(1.4, 0.35, 1.8)),
             station_core: assets.add(Cuboid::new(24.0, 24.0, 24.0)),
             station_boom: assets.add(Cuboid::new(70.0, 5.0, 5.0)),
             station_panel: assets.add(Cuboid::new(26.0, 2.0, 16.0)),
             station_antenna: assets.add(Cylinder::new(1.5, 24.0)),
         }
     };
-    let (dark, panel, engine) = {
+    let (dark, panel, engine, scout_accent, capsule, canopy) = {
         let mut assets = world.resource_mut::<Assets<StandardMaterial>>();
         (
             assets.add(StandardMaterial {
@@ -116,6 +150,9 @@ pub(crate) fn spawn_models(world: &mut World) {
                 unlit: true,
                 ..default()
             }),
+            assets.add(model_material(Color::srgb(0.38, 0.28, 0.58))),
+            assets.add(model_material(Color::srgb(0.86, 0.88, 0.93))),
+            assets.add(model_material(Color::srgb(0.03, 0.32, 0.40))),
         )
     };
     let shared = SharedModels {
@@ -123,6 +160,9 @@ pub(crate) fn spawn_models(world: &mut World) {
         dark,
         panel,
         engine,
+        scout_accent,
+        capsule,
+        canopy,
     };
 
     for entity in sector.stations {
@@ -143,12 +183,16 @@ pub(crate) fn spawn_models(world: &mut World) {
     let player_heading = *world
         .get::<Heading>(sector.player)
         .expect("player heading missing");
+    let player_scout = world
+        .get::<ShipState>(sector.player)
+        .is_some_and(|state| state.class.id == ShipClassId::Scout);
     spawn_ship(
         world,
         sector.player,
         player_position,
         player_heading.forward(),
         player_color(false),
+        player_scout,
         &shared,
     );
 
@@ -165,6 +209,7 @@ pub(crate) fn spawn_models(world: &mut World) {
             position,
             heading.forward(),
             npc_color(activity),
+            false,
             &shared,
         );
     }
@@ -176,32 +221,56 @@ fn spawn_ship(
     position: Vec3,
     forward: Vec3,
     color: Color,
+    scout: bool,
     shared: &SharedModels,
 ) {
     let primary = world
         .resource_mut::<Assets<StandardMaterial>>()
         .add(model_material(color));
+    let capsule_offset = if scout {
+        Vec3::new(0.0, 1.2, -2.0)
+    } else {
+        Vec3::new(0.0, 3.2, -1.5)
+    };
+    let capsule_scale = if scout { 1.0 } else { 0.75 };
     world.entity_mut(entity).insert((
         model_transform(position, forward),
         PrimaryMaterial(primary.clone()),
+        CapsuleMount {
+            offset: capsule_offset,
+        },
         Visibility::default(),
     ));
 
-    spawn_child(
+    if scout {
+        spawn_scout_ship(world, entity, &primary, shared);
+    } else {
+        spawn_legacy_ship(world, entity, &primary, shared);
+    }
+    spawn_capsule(world, entity, capsule_offset, capsule_scale, shared);
+}
+
+fn spawn_legacy_ship(
+    world: &mut World,
+    entity: Entity,
+    primary: &Handle<StandardMaterial>,
+    shared: &SharedModels,
+) {
+    spawn_hull_child(
         world,
         entity,
         shared.meshes.ship_body.clone(),
-        &primary,
+        primary,
         Transform::from_rotation(Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2)),
     );
-    spawn_child(
+    spawn_hull_child(
         world,
         entity,
         shared.meshes.ship_wing.clone(),
-        &primary,
+        primary,
         Transform::from_xyz(0.0, 0.0, 6.0),
     );
-    spawn_child(
+    spawn_hull_child(
         world,
         entity,
         shared.meshes.ship_tail.clone(),
@@ -209,7 +278,7 @@ fn spawn_ship(
         Transform::from_xyz(0.0, 4.0, 9.0),
     );
     for x in [-4.0, 4.0] {
-        spawn_child(
+        spawn_hull_child(
             world,
             entity,
             shared.meshes.ship_engine.clone(),
@@ -217,6 +286,76 @@ fn spawn_ship(
             Transform::from_xyz(x, 0.0, 12.0),
         );
     }
+}
+
+fn spawn_scout_ship(
+    world: &mut World,
+    entity: Entity,
+    primary: &Handle<StandardMaterial>,
+    shared: &SharedModels,
+) {
+    let body = spawn_hull_child(
+        world,
+        entity,
+        shared.meshes.scout_body.clone(),
+        primary,
+        Transform::from_rotation(Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2)),
+    );
+    world.entity_mut(body).insert(ScoutVisual);
+    spawn_hull_child(
+        world,
+        entity,
+        shared.meshes.scout_wing.clone(),
+        &shared.scout_accent,
+        Transform::from_xyz(0.0, 0.0, 4.0)
+            .with_rotation(Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2))
+            .with_scale(Vec3::new(1.0, 1.0, 0.06)),
+    );
+    spawn_hull_child(
+        world,
+        entity,
+        shared.meshes.ship_tail.clone(),
+        &shared.dark,
+        Transform::from_xyz(0.0, 2.8, 10.0).with_scale(Vec3::new(0.7, 0.55, 0.8)),
+    );
+    for x in [-4.0, 4.0] {
+        spawn_hull_child(
+            world,
+            entity,
+            shared.meshes.scout_engine.clone(),
+            &shared.engine,
+            Transform::from_xyz(x, 0.0, 10.0)
+                .with_rotation(Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2)),
+        );
+    }
+}
+
+fn spawn_capsule(
+    world: &mut World,
+    entity: Entity,
+    offset: Vec3,
+    scale: f32,
+    shared: &SharedModels,
+) {
+    let body = spawn_child(
+        world,
+        entity,
+        shared.meshes.escape_capsule.clone(),
+        &shared.capsule,
+        Transform::from_translation(offset)
+            .with_rotation(Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2))
+            .with_scale(Vec3::splat(scale)),
+    );
+    world.entity_mut(body).insert(CapsuleVisual);
+    let canopy = spawn_child(
+        world,
+        entity,
+        shared.meshes.escape_canopy.clone(),
+        &shared.canopy,
+        Transform::from_translation(offset + Vec3::new(0.0, 0.85 * scale, -0.25 * scale))
+            .with_scale(Vec3::splat(scale)),
+    );
+    world.entity_mut(canopy).insert(CapsuleVisual);
 }
 
 fn spawn_station(
@@ -293,13 +432,28 @@ fn spawn_child(
     mesh: Handle<Mesh>,
     material: &Handle<StandardMaterial>,
     transform: Transform,
-) {
-    world.spawn((
-        ChildOf(parent),
-        Mesh3d(mesh),
-        MeshMaterial3d(material.clone()),
-        transform,
-    ));
+) -> Entity {
+    world
+        .spawn((
+            ChildOf(parent),
+            Mesh3d(mesh),
+            MeshMaterial3d(material.clone()),
+            transform,
+            Visibility::Visible,
+        ))
+        .id()
+}
+
+fn spawn_hull_child(
+    world: &mut World,
+    parent: Entity,
+    mesh: Handle<Mesh>,
+    material: &Handle<StandardMaterial>,
+    transform: Transform,
+) -> Entity {
+    let child = spawn_child(world, parent, mesh, material, transform);
+    world.entity_mut(child).insert(HullVisual);
+    child
 }
 
 fn model_transform(position: Vec3, forward: Vec3) -> Transform {
@@ -345,6 +499,180 @@ pub(crate) fn sync_models(
         *transform = model_transform(position.0, heading.forward());
         if let Some(mut material) = materials.get_mut(&primary.0) {
             material.base_color = npc_color(*activity);
+        }
+    }
+}
+
+/// Apply the hull-to-pod presentation once per ejected owner.  The simulation
+/// root stays visible so screen visibility and transform synchronization keep
+/// working; only its direct hull/hardpoint children are hidden.
+pub(crate) fn sync_escape_pod_visuals(world: &mut World) {
+    let roots = {
+        let mut query = world.query_filtered::<
+            (Entity, &CapsuleMount),
+            (With<EscapePodEjected>, Without<EjectionVisualApplied>),
+        >();
+        query
+            .iter(world)
+            .map(|(entity, mount)| (entity, mount.offset))
+            .collect::<Vec<_>>()
+    };
+    for (root, capsule_offset) in roots {
+        let children = {
+            let mut query = world.query::<(Entity, &ChildOf, Has<CapsuleVisual>)>();
+            query
+                .iter(world)
+                .filter(|(_, child, _)| child.parent() == root)
+                .map(|(entity, _, capsule)| (entity, capsule))
+                .collect::<Vec<_>>()
+        };
+        for (child, capsule) in children {
+            if capsule {
+                world.entity_mut(child).insert(Visibility::Visible);
+                if let Some(mut transform) = world.get_mut::<Transform>(child) {
+                    transform.translation -= capsule_offset;
+                }
+            } else {
+                world.entity_mut(child).insert(Visibility::Hidden);
+            }
+        }
+        world.entity_mut(root).insert(EjectionVisualApplied);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::hardpoint_view::{
+        reconcile_hardpoint_views, spawn_hardpoint_views, sync_aim_pivots,
+    };
+    use navpoint_simulation::{queue_escape_pod_ejection, spawn_game_sector, step};
+
+    fn world_with_models() -> World {
+        let mut world = World::new();
+        world.init_resource::<Assets<Mesh>>();
+        world.init_resource::<Assets<StandardMaterial>>();
+        spawn_game_sector(&mut world);
+        spawn_models(&mut world);
+        spawn_hardpoint_views(&mut world);
+        world
+    }
+
+    fn direct_children(world: &mut World, root: Entity) -> Vec<(Entity, bool)> {
+        let mut query = world.query::<(Entity, &ChildOf, Has<CapsuleVisual>)>();
+        query
+            .iter(world)
+            .filter(|(_, child, _)| child.parent() == root)
+            .map(|(entity, _, capsule)| (entity, capsule))
+            .collect()
+    }
+
+    #[test]
+    fn game_player_uses_scout_geometry_and_all_ships_have_a_capsule() {
+        let mut world = world_with_models();
+        let sector = *world.resource::<TestSector>();
+        let player_children = direct_children(&mut world, sector.player);
+        assert_eq!(
+            player_children
+                .iter()
+                .filter(|(entity, _)| world.get::<ScoutVisual>(*entity).is_some())
+                .count(),
+            1
+        );
+        assert_eq!(
+            player_children
+                .iter()
+                .filter(|(_, capsule)| *capsule)
+                .count(),
+            2
+        );
+        assert_eq!(
+            world.get::<CapsuleMount>(sector.player).unwrap().offset,
+            Vec3::new(0.0, 1.2, -2.0)
+        );
+        for npc in sector.npcs {
+            let children = direct_children(&mut world, npc);
+            assert!(
+                children
+                    .iter()
+                    .all(|(entity, _)| world.get::<ScoutVisual>(*entity).is_none())
+            );
+            assert_eq!(children.iter().filter(|(_, capsule)| *capsule).count(), 2);
+        }
+    }
+
+    #[test]
+    fn ejection_hides_hull_and_hardpoints_and_recenters_only_the_capsule() {
+        let mut world = world_with_models();
+        let sector = *world.resource::<TestSector>();
+        let npc = sector.npcs[0];
+        let offset = world.get::<CapsuleMount>(npc).unwrap().offset;
+        let children = direct_children(&mut world, npc);
+        let body = children
+            .iter()
+            .find(|(entity, capsule)| {
+                *capsule && world.get::<Transform>(*entity).unwrap().translation == offset
+            })
+            .map(|(entity, _)| *entity)
+            .expect("stowed capsule body");
+        assert!(
+            children
+                .iter()
+                .any(|(entity, capsule)| { *capsule && *entity != body })
+        );
+
+        queue_escape_pod_ejection(&mut world, npc);
+        step(&mut world);
+        sync_escape_pod_visuals(&mut world);
+
+        for (child, capsule) in direct_children(&mut world, npc) {
+            let visibility = world.get::<Visibility>(child).unwrap();
+            if capsule {
+                assert_eq!(visibility, &Visibility::Visible);
+            } else {
+                assert_eq!(visibility, &Visibility::Hidden, "child {child:?}");
+            }
+        }
+        assert_eq!(
+            world.get::<Transform>(body).unwrap().translation,
+            Vec3::ZERO
+        );
+        assert_ne!(world.get::<Visibility>(npc), Some(&Visibility::Hidden));
+
+        let capsule_transforms = direct_children(&mut world, npc)
+            .into_iter()
+            .filter(|(_, capsule)| *capsule)
+            .map(|(entity, _)| (entity, world.get::<Transform>(entity).unwrap().translation))
+            .collect::<Vec<_>>();
+        let mut schedule = Schedule::default();
+        schedule.add_systems(
+            (
+                reconcile_hardpoint_views,
+                sync_aim_pivots,
+                sync_escape_pod_visuals,
+            )
+                .chain(),
+        );
+
+        // Several real reconcile/aim/visual frames must not re-show hull or
+        // hardpoint roots and must never subtract the capsule offset twice.
+        for _ in 0..3 {
+            schedule.run(&mut world);
+            for (child, capsule) in direct_children(&mut world, npc) {
+                let visibility = world.get::<Visibility>(child).unwrap();
+                if capsule {
+                    assert_eq!(visibility, &Visibility::Visible);
+                } else {
+                    assert_eq!(visibility, &Visibility::Hidden, "child {child:?}");
+                }
+            }
+            for (entity, translation) in &capsule_transforms {
+                assert_eq!(
+                    world.get::<Transform>(*entity).unwrap().translation,
+                    *translation
+                );
+            }
+            assert_ne!(world.get::<Visibility>(npc), Some(&Visibility::Hidden));
         }
     }
 }

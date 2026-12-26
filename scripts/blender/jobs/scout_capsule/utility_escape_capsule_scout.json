@@ -1,0 +1,169 @@
+{
+  "asset_id": "utility.escape_capsule.scout",
+  "aliases": [
+    "escape_capsule_scout",
+    "scout_cockpit_capsule"
+  ],
+  "builder": "escape_capsule",
+  "category": "utility",
+  "module_role": "escape_capsule",
+  "status": "graybox",
+  "closed_assembly_review": true,
+  "geometry": {
+    "interface_id": "ScoutCockpit.Interface.V1",
+    "shared_builder": "build_capsule_geometry",
+    "integrated_asset_id": "ship.m2.scout",
+    "mount_release": false
+  },
+  "simulation_refs": [],
+  "simulation_note": "Kein ModuleDefinition-, Hardpoint-, Mount- oder Runtime-Eintrag. Die eigene Utility-Kategorie und der Anker erzeugen keine Montierfreigabe am Scout.",
+  "design_notes": [
+    "Eigenständiges Review-/Schnittstellenasset derselben Cockpit-Kapsel, keine zweite extern am Scout montierte Kapsel und keine Serienfreigabe.",
+    "Gemeinsame Builderfunktion und lokale Interface-Koordinaten wie in ship.m2.scout; eigene LODs und geschlossene grobe Kollisionshülle.",
+    "Der Anker behält kanonisch -Z als Asset-Richtung; +Y ist nur die vorläufige schiffseitige Trennrichtungsannahme aus dem Scout-Job.",
+    "Untexturierte konstante PBR-Materialien; Trimsheet, UVs, Normal/ORM-Maps und reale Draw-Calls sind nicht Bestandteil dieses Graybox-Nachweises.",
+    "Keine Trenn-, Kontroll-, Bergungs- oder Besatzungsmechanik und keine aus Optik abgeleiteten Spielwerte."
+  ],
+  "license": {
+    "external_license": null,
+    "status": "project_internal_original_procedural",
+    "third_party_assets": [],
+    "note": "Originalgeometrie für Navpoint prozedural erzeugt; keine Drittanbieter-Meshes, Texturen, Schriften oder externen Nutzungslizenzen."
+  },
+  "source_path": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
+  "runtime_prefix": "assets/runtime/scout_capsule/utility.escape_capsule.scout",
+  "previews": [
+    {
+      "view": "three_quarter",
+      "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.three_quarter.png"
+    },
+    {
+      "view": "side",
+      "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.side.png"
+    },
+    {
+      "view": "debug_collision",
+      "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_collision.png"
+    },
+    {
+      "view": "debug_anchors",
+      "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_anchors.png"
+    }
+  ],
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "none",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [
+      {
+        "id": "escape_capsule",
+        "role": "anchor",
+        "parent": "CAPSULE",
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "transform_source": "catalog_proposal",
+          "source_path": "docs/escape-capsules.md",
+          "catalog_proposal": "ScoutCockpit.Interface.V1",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "debug_label": "E0",
+          "debug_material": "debug_fixed"
+        }
+      }
+    ],
+    "forbidden_roles": [
+      "hardpoint",
+      "mount",
+      "muzzle",
+      "pivot_*",
+      "debug"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "CAPSULE__PressureShell",
+        "CAPSULE__Canopy",
+        "CAPSULE__Avionics",
+        "CAPSULE__Beacon",
+        "CAPSULE__GuideRail",
+        "CAPSULE__PowerConnector",
+        "CAPSULE__DataConnector"
+      ]
+    },
+    "assembly_rules": [
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "CAPSULE__PressureShell",
+        "count": 1
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD1",
+        "include": "CAPSULE__PressureShell",
+        "count": 1
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD2",
+        "include": "CAPSULE__PressureShell",
+        "count": 1
+      },
+      {
+        "type": "part_count",
+        "lod": "LOD0",
+        "include": "CAPSULE__GuideRail_",
+        "count": 2
+      },
+      {
+        "type": "job_value",
+        "path": "geometry.mount_release",
+        "value": false
+      },
+      {
+        "type": "job_value",
+        "path": "geometry.interface_id",
+        "value": "ScoutCockpit.Interface.V1"
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        250,
+        900
+      ],
+      "source": "design.md §7.1 kleine Utility-Baugruppen; Arbeitshypothese für den Graybox-Piloten"
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "debug_collision",
+      "debug_anchors"
+    ],
+    "debug_anchors": {
+      "direction": "-Z"
+    },
+    "recesses": []
+  }
+}

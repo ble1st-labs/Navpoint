@@ -6,8 +6,8 @@
   "editable_blend_container": {
     "bit_identical_across_independent_generator_processes": false,
     "note": "Blender-interne IDs/Serialisierung verändern den Container-Bytestrom. Es wird nicht binär gepatcht. Textgenerator, persistenter Reopen-Check und der aktuelle Manifest-Hash sind maßgeblich; bit-identische BLEND-Container werden nicht versprochen.",
-    "source_sha256_after_repeat": "0dea25e7bb2a67883032eb87767e7005fe2bd4631b462e1315937f5c562b2752",
-    "source_sha256_before_repeat": "66844909046ad87f964a9450569d30231fa3c428ddf14b5e487ea02e2d091c39"
+    "source_sha256_after_repeat": "5a854949c64abd84f30aba4fcdf1adc9242382d85c950afdadf516f16f3a401a",
+    "source_sha256_before_repeat": "e7e9d8c25e56aed159c610f460f1edf92f132edb3aaac61b3148c32ed48b9a44"
   },
   "method": "Two independent isolated Blender MCP background builds from /tmp/navpoint-satellite-before-design.blend. A temporary wrapper copied each raw S preview to /tmp/navpoint-reference-review-repro before the unmodified normalizer ran. Hashes and decoded-pixel comparisons were recorded outside the repository; the regular documented build command and generator were not changed.",
   "preview_test": {
@@ -42,7 +42,7 @@
         ]
       }
     ],
-    "normalized_bytes": 220431,
+    "normalized_bytes": 249755,
     "normalized_render_pixel_comparison": {
       "different_pixels": 0,
       "mean_absolute_channel_difference": [
@@ -56,7 +56,7 @@
       ]
     },
     "normalized_render_repeat_bit_identical": true,
-    "normalized_sha256_before_and_after": "bc12844d68d08eee20ec62978451e5c854a8f17446aaad69dc59480f2301c0d4",
+    "normalized_sha256_before_and_after": "638f9039d7797d0479561547ce0f025756272cbe450ca9fcf2638ced57a9df82",
     "note": "Die beiden rohen Cycles-Renderings haben identische Pixel; nur Date/RenderTime und verwandte flüchtige Metadaten verändern die rohen PNG-Hashes.",
     "path": "assets/previews/reference/turret_pulse.three_quarter.png",
     "raw_png_sha256_before_and_after": [
@@ -86,10 +86,10 @@
   },
   "repository_head": "58b21478b1a4dfd72e29f93397669b86af11ef90",
   "runtime_glb_sha256_before_and_after": {
-    "assets/runtime/reference/turret_pulse.lod0.glb": "0d3b8fa94278ed80878e4d60087fda6f6c7b0824be29c0e5cc5ac12086e7d49b",
-    "assets/runtime/reference/turret_pulse.lod1.glb": "742d350349f943ff6c7b235627f8790ac995c310138612155a16d5b7b794b913",
-    "assets/runtime/reference/turret_pulse.lod2.glb": "552358784e625c6529ac3928f67475f590843f177914b606b1544c5f8f400bc6",
-    "assets/runtime/reference/turret_pulse_collision.glb": "409a5afb973644391d6ac47849e296794a2430772e08e077677d2b038087f193"
+    "assets/runtime/reference/turret_pulse.lod0.glb": "750cf7b523c83730dad061c69d071f57bfbdf60ae4b1e8ed836b5811cc089b4c",
+    "assets/runtime/reference/turret_pulse.lod1.glb": "d70d7da8023e702c796368e5c19cd60784e5e1b6724335961484e6c8450f23da",
+    "assets/runtime/reference/turret_pulse.lod2.glb": "5e084cf5d0762a4e797af5ba3ed6b495ecf947faa7b9c5caf2a8538207313285",
+    "assets/runtime/reference/turret_pulse_collision.glb": "60debaa3a64ee5a2b10fab407a17b82270ea9f1fa396f294dcba2b5f9c980aa3"
   },
   "runtime_glbs_bit_identical_on_repeated_build": true,
   "runtime_verified": false,

@@ -1,0 +1,536 @@
+{
+  "aliases": [],
+  "anchors": [],
+  "asset_id": "ship.concept.19.kuestenspeer",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        13.456111907958984,
+        9.319999694824219,
+        20.64000129699707
+      ],
+      "min": [
+        -13.456111907958984,
+        -2.2019999027252197,
+        -24.61083984375
+      ]
+    },
+    "LOD0": {
+      "max": [
+        13.206111907958984,
+        9.069999694824219,
+        20.39000129699707
+      ],
+      "min": [
+        -13.206111907958984,
+        -1.9520000219345093,
+        -24.360841751098633
+      ]
+    },
+    "LOD1": {
+      "max": [
+        13.206111907958984,
+        8.899999618530273,
+        20.29399871826172
+      ],
+      "min": [
+        -13.206111907958984,
+        -1.9520000219345093,
+        -24.360841751098633
+      ]
+    },
+    "LOD2": {
+      "max": [
+        12.600000381469727,
+        8.899999618530273,
+        20.29399871826172
+      ],
+      "min": [
+        -12.600000381469727,
+        -1.9520000219345093,
+        -24.360841751098633
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.19.kuestenspeer__Bridge",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.19.kuestenspeer__MainHull",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.19.kuestenspeer__PortStructure",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.19.kuestenspeer__StarboardStructure",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.19.kuestenspeer__Superstructure",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "cf7c77967ff05ab73060539ec71ba4e95fed5c904374f602142f5cbcdef4477f",
+    "triangles": 60
+  },
+  "content_hash": "e66c81b9bfa91c89023d86b5877806317f35963bab4a32d4ef3dfad4c857dde1",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "19 Kuestenspeer: Razor-narrow spear corvette with equatorial trenches, 2-seat canopy, forward canards, and flush dorsal turret.",
+      "Designvorschlag Familie U: bow_spear, canard_pair, dorsal_spine (docs/ship-design-proposals.md)."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "19 Küstenspeer (Korvette): finished closed-hull mobile-first graybox built from shared ship_kit.py modules per design.md §3.1 and §7.1.",
+      "All hardpoints remain empty flush physical sockets at exact data.rs concept_hardpoint_position coordinates; no mounted weapons, muzzles, pivots or gameplay values."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/ship_korvette/ship.concept.19.kuestenspeer.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "ship.concept.19.kuestenspeer.F.0@concept_hardpoint_position",
+      "debug_label": "F0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.19.kuestenspeer.F.0",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.19.kuestenspeer.F.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -3.5199999809265137,
+        -0.8399999737739563,
+        -12.239999771118164
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.19.kuestenspeer.F.1@concept_hardpoint_position",
+      "debug_label": "F1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.19.kuestenspeer.F.1",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.19.kuestenspeer.F.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        3.5199999809265137,
+        -0.8399999737739563,
+        -12.239999771118164
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.19.kuestenspeer.T.0@concept_hardpoint_position",
+      "debug_label": "T0",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.19.kuestenspeer.T.0",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.19.kuestenspeer.T.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        5.964000225067139,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "ship.concept.19.kuestenspeer.U.0@concept_hardpoint_position",
+      "debug_label": "U0",
+      "debug_material": "debug_utility",
+      "frame": "ship.concept.19.kuestenspeer.U.0",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.19.kuestenspeer.U.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        6.820000171661377,
+        1.399999976158142,
+        6.4800004959106445
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "crates/game/src/model_catalog/data.rs",
+      "source_symbol": "concept_hardpoint_position",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-concepts.md und docs/universal-loadouts.md; keine externen Binärimporte.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod0.glb",
+      "sha256": "e66c81b9bfa91c89023d86b5877806317f35963bab4a32d4ef3dfad4c857dde1",
+      "triangles": 2024,
+      "vertices": 1198
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod1.glb",
+      "sha256": "9a85aa2fcfb7c902ad18be516bfeeba3ee557d1fa465d838cf181492f3e37cb6",
+      "triangles": 1432,
+      "vertices": 842
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod2.glb",
+      "sha256": "5f0fe69f419e3f78b99a7cf2bc7dcba0179cf0f92ea3bb5efb720baabf394e16",
+      "triangles": 1020,
+      "vertices": 598
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#6B7580",
+        "emission_strength": 0.0,
+        "metallic": 0.3,
+        "name": "NP_BattleSteel",
+        "role": "steel",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.56
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#E4E6EE",
+        "emission_strength": 0.0,
+        "metallic": 0.35,
+        "name": "NP_PearlWhite",
+        "role": "pearl",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      },
+      {
+        "base_color_hex": "#C4C6BF",
+        "emission_strength": 0.0,
+        "metallic": 0.18,
+        "name": "NP_WarmGrey",
+        "role": "warm_grey",
+        "roughness": 0.56
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 141840,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 33,
+      "sha256": "e66c81b9bfa91c89023d86b5877806317f35963bab4a32d4ef3dfad4c857dde1",
+      "source": "assets/blender/ship_korvette/ship.concept.19.kuestenspeer.blend",
+      "source_part_count": 98
+    },
+    {
+      "bytes": 105072,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 26,
+      "sha256": "9a85aa2fcfb7c902ad18be516bfeeba3ee557d1fa465d838cf181492f3e37cb6",
+      "source": "assets/blender/ship_korvette/ship.concept.19.kuestenspeer.blend",
+      "source_part_count": 68
+    },
+    {
+      "bytes": 81100,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 23,
+      "sha256": "5f0fe69f419e3f78b99a7cf2bc7dcba0179cf0f92ea3bb5efb720baabf394e16",
+      "source": "assets/blender/ship_korvette/ship.concept.19.kuestenspeer.blend",
+      "source_part_count": 48
+    },
+    {
+      "bytes": 7488,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 5,
+      "sha256": "cf7c77967ff05ab73060539ec71ba4e95fed5c904374f602142f5cbcdef4477f",
+      "source": "assets/blender/ship_korvette/ship.concept.19.kuestenspeer.blend",
+      "source_part_count": 5
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 242079,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_korvette/ship.concept.19.kuestenspeer.three_quarter.png",
+      "sha256": "864f9e0714e925fa63be8a62b72815870ba583f35667613cb01d483436b24342",
+      "source": [
+        "assets/blender/ship_korvette/ship.concept.19.kuestenspeer.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 233738,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/ship_korvette/ship.concept.19.kuestenspeer.side.png",
+      "sha256": "fadd749ac94c9de351e980a86eca215ed2ee6f511d776ce4de814dfbec07e766",
+      "source": [
+        "assets/blender/ship_korvette/ship.concept.19.kuestenspeer.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "width": 640
+    },
+    {
+      "bytes": 230204,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/ship_korvette/ship.concept.19.kuestenspeer.debug_collision.png",
+      "sha256": "dda1c630b265d410e7182943e82c981c8bbc7165fc80abc5d81d6059d8154060",
+      "source": [
+        "assets/blender/ship_korvette/ship.concept.19.kuestenspeer.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 241739,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "F0",
+        "F1",
+        "T0",
+        "U0"
+      ],
+      "height": 480,
+      "path": "assets/previews/ship_korvette/ship.concept.19.kuestenspeer.debug_hardpoints.png",
+      "sha256": "f32c61649d3f7bb8692f5761b18f201fbafc5205167808d9525ef21b005fed44",
+      "source": [
+        "assets/blender/ship_korvette/ship.concept.19.kuestenspeer.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "width": 640
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Konzept-Graybox (catalog_proposal); keine Simulationsdefinition, Modulfreigabe oder Laufzeitintegration.",
+  "simulation_refs": [
+    "ship.concept.19.kuestenspeer",
+    "korvette",
+    "docs/ship-concepts.md §7",
+    "docs/universal-loadouts.md §6.7",
+    "crates/game/src/model_catalog/data.rs:concept_hardpoint_position"
+  ],
+  "source": "assets/blender/ship_korvette/ship.concept.19.kuestenspeer.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.19.kuestenspeer__Bridge",
+      "COL__ship.concept.19.kuestenspeer__MainHull",
+      "COL__ship.concept.19.kuestenspeer__PortStructure",
+      "COL__ship.concept.19.kuestenspeer__StarboardStructure",
+      "COL__ship.concept.19.kuestenspeer__Superstructure"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.19.kuestenspeer",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__ship.concept.19.kuestenspeer",
+        "role": "asset_root"
+      },
+      {
+        "name": "HULL",
+        "role": "assembly"
+      },
+      {
+        "name": "BRIDGE",
+        "role": "assembly"
+      },
+      {
+        "name": "ship.concept.19.kuestenspeer.F.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.19.kuestenspeer.F.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.19.kuestenspeer.T.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.19.kuestenspeer.U.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "PROPULSION",
+        "role": "assembly"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 231,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 0,
+    "unapplied_triangulate_modifiers": 231
+  },
+  "source_sha256": "9e48e71b62c52bb62bbfbdb252b8cbb1ed693517139852c4e4bae59767fe0fe5",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

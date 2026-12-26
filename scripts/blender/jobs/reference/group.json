@@ -2,10 +2,12 @@
   "group": "reference",
   "builder_module": "scripts/blender/jobs/reference/builders.py",
   "jobs": [
-    "scripts/blender/jobs/reference/ship_m2_standard.json",
     "scripts/blender/jobs/reference/turret_pulse_s.json",
     "scripts/blender/jobs/reference/turret_pulse_m.json",
     "scripts/blender/jobs/reference/turret_pulse_l.json"
+  ],
+  "archived_jobs": [
+    "scripts/blender/jobs-old/reference/ship_m2_standard.json"
   ],
   "comparison": {
     "builder": "build_comparison",

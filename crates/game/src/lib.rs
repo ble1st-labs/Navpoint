@@ -21,8 +21,8 @@ use bevy::render::view::{DebandDither, Tonemapping};
 use bevy::window::WindowResolution;
 use models::{npc_color, station_color};
 use navpoint_simulation::{
-    Activity, FIXED_DELTA_SECONDS, Heading, NpcShip, PlayerShip, Position, SectorBounds,
-    SimulationEvents, Station, TestSector, step,
+    Activity, EscapePodEjected, FIXED_DELTA_SECONDS, Heading, NpcShip, PlayerShip, Position,
+    SectorBounds, SimulationEvents, Station, TestSector, step,
 };
 
 /// Input capture and action processing run in one explicitly ordered PreUpdate
@@ -110,12 +110,15 @@ pub fn main() {
                 models::sync_models.run_if(screens::in_sector),
                 hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
                 hardpoint_view::sync_aim_pivots.run_if(screens::in_sector),
+                models::sync_escape_pod_visuals.run_if(screens::in_sector),
                 logging::log_simulation_state.run_if(screens::in_sector),
                 draw_sector.run_if(screens::in_sector),
                 hardpoint_view::draw_hardpoint_arcs.run_if(screens::in_sector),
-                log_events.run_if(screens::in_sector),
                 actions::reapply_target_after_mount.run_if(screens::in_sector),
                 logging::drain_m2_events.run_if(screens::in_sector),
+                // Ejection feedback is applied after older command results so
+                // they cannot overwrite the newest EJECT outcome in the HUD.
+                log_events.run_if(screens::in_sector),
                 hud::apply_m2_ui_scale.run_if(screens::in_sector),
                 hud::update_hud.run_if(screens::in_sector),
                 hud::update_action_labels.run_if(screens::in_sector),
@@ -173,7 +176,7 @@ fn draw_sector(
     mut gizmos: Gizmos,
     bounds: Res<SectorBounds>,
     stations: Query<(&Position, &Station)>,
-    npcs: Query<(&Position, &Activity, &NpcShip)>,
+    npcs: Query<(&Position, &Activity, &NpcShip), Without<EscapePodEjected>>,
 ) {
     let half_extents = bounds.half_extents;
     let ground_y = -half_extents.y;
@@ -223,14 +226,46 @@ fn draw_sector(
     }
 }
 
-fn log_events(mut events: ResMut<SimulationEvents>) {
-    for event in events.items.drain(..) {
+fn log_events(world: &mut World) {
+    world.init_resource::<SimulationEvents>();
+    let events = std::mem::take(&mut world.resource_mut::<SimulationEvents>().items);
+    for event in events {
         match event {
             navpoint_simulation::SimulationEvent::Docked { station } => {
                 info!("Docked at {station:?}");
             }
             navpoint_simulation::SimulationEvent::Undocked { station } => {
                 info!("Undocked from {station:?}");
+            }
+            navpoint_simulation::SimulationEvent::EscapePodEjected { ship } => {
+                info!(
+                    target: "navpoint::simulation",
+                    ship = ?ship,
+                    "Escape pod ejected; hull commands disabled"
+                );
+                // The simulation already cleared every ship/station weapon
+                // reference. Only the app-owned selection remains here.
+                if let Some(mut targets) = world.get_resource_mut::<actions::TargetControlState>()
+                    && targets.selected == Some(ship)
+                {
+                    targets.selected = None;
+                }
+                world.init_resource::<actions::CommandFeedback>();
+                let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                feedback.last_error = None;
+                feedback.last_result = Some("EJECT OK - NPC commands disabled".to_string());
+            }
+            navpoint_simulation::SimulationEvent::EscapePodEjectionFailed { ship, error } => {
+                bevy::log::error!(
+                    target: "navpoint::commands",
+                    ship = ?ship,
+                    ?error,
+                    "Escape pod ejection rejected"
+                );
+                world.init_resource::<actions::CommandFeedback>();
+                let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                feedback.last_result = None;
+                feedback.last_error = Some(format!("EJECT: {error:?}"));
             }
         }
     }
@@ -240,12 +275,18 @@ fn log_events(mut events: ResMut<SimulationEvents>) {
 mod tests {
     use super::*;
     use crate::{
-        actions::{ActionPlugin, M2Action, TargetControlState, WeaponControlState},
+        actions::{
+            ActionPlugin, CommandFeedback, M2Action, TargetControlState, WeaponControlState,
+        },
         logging::LogBuffer,
         settings::{SettingsState, open_settings},
     };
     use bevy::{
         camera::NormalizedRenderTarget,
+        input::{
+            ButtonState,
+            keyboard::{Key, KeyboardInput},
+        },
         picking::{
             backend::HitData,
             pointer::{Location, PointerId},
@@ -255,8 +296,8 @@ mod tests {
         ui_widgets::{Button, ButtonPlugin, observe},
     };
     use navpoint_simulation::{
-        ControlInput, DockedTo, FIXED_PULSE_WEAPON, ModuleInventory, ShipState, Velocity,
-        muzzle_world_position, position, spawn_game_sector,
+        ControlInput, DockedTo, EscapePodEjected, EscapePodRequestQueue, FIXED_PULSE_WEAPON,
+        ModuleInventory, ShipState, Velocity, muzzle_world_position, position, spawn_game_sector,
     };
 
     #[derive(Resource, Default)]
@@ -307,6 +348,7 @@ mod tests {
                 (
                     actions::reapply_target_after_mount,
                     logging::drain_m2_events,
+                    log_events,
                 )
                     .chain(),
             );
@@ -550,15 +592,14 @@ mod tests {
         assert!(app.world().resource::<WeaponControlState>().armed);
         {
             let inventory = app.world().get::<ModuleInventory>(player).unwrap();
-            for index in [0, 2] {
-                let hardpoint = &inventory.hardpoints[index];
-                let module = inventory
-                    .module(hardpoint.module_instance_id.unwrap())
-                    .unwrap();
-                assert!(module.active);
-                assert!(hardpoint.enabled);
-                assert!(hardpoint.triggered);
-            }
+            let fixed = &inventory.hardpoints[0];
+            let module = inventory.module(fixed.module_instance_id.unwrap()).unwrap();
+            assert!(module.active);
+            assert!(fixed.enabled);
+            assert!(fixed.triggered);
+            assert!(inventory.hardpoints[1].module_instance_id.is_none());
+            assert!(!inventory.hardpoints[1].enabled);
+            assert!(!inventory.hardpoints[1].triggered);
         }
 
         press_pointer(&mut app, target_button, camera);
@@ -575,5 +616,178 @@ mod tests {
         for hardpoint in &inventory.hardpoints {
             assert_eq!(hardpoint.target, Some(expected));
         }
+    }
+
+    #[test]
+    fn eject_button_is_release_activated_and_target_cycle_uses_filtered_list() {
+        let mut app = schedule_test_app();
+        let sector = *app.world().resource::<TestSector>();
+        let camera = app.world_mut().spawn_empty().id();
+        let target_button = app.world_mut().spawn((Button, M2Action::Target)).id();
+        let eject_button = app.world_mut().spawn((Button, M2Action::Eject)).id();
+
+        press_pointer(&mut app, target_button, camera);
+        app.update();
+        click_pointer(&mut app, target_button, camera);
+        app.update();
+        assert_eq!(
+            app.world().resource::<TargetControlState>().selected,
+            Some(sector.npcs[0])
+        );
+
+        press_pointer(&mut app, eject_button, camera);
+        app.update();
+        assert!(
+            app.world()
+                .get::<EscapePodEjected>(sector.npcs[0])
+                .is_none(),
+            "EJECT must activate on release, not on press"
+        );
+        click_pointer(&mut app, eject_button, camera);
+        app.update();
+        assert!(
+            app.world()
+                .get::<EscapePodEjected>(sector.npcs[0])
+                .is_some()
+        );
+        assert!(
+            app.world()
+                .get::<EscapePodEjected>(sector.npcs[1])
+                .is_none()
+        );
+        assert!(app.world().resource::<EscapePodRequestQueue>().is_empty());
+        assert_eq!(app.world().resource::<TargetControlState>().selected, None);
+
+        press_pointer(&mut app, target_button, camera);
+        app.update();
+        click_pointer(&mut app, target_button, camera);
+        app.update();
+        assert_eq!(
+            app.world().resource::<TargetControlState>().selected,
+            Some(sector.npcs[1]),
+            "TARGET -> EJECT -> TARGET must select the next remaining NPC"
+        );
+    }
+
+    #[test]
+    fn eject_feedback_is_newer_than_rejected_target_commands() {
+        let mut app = schedule_test_app();
+        let sector = *app.world().resource::<TestSector>();
+        let npc = sector.npcs[0];
+        let camera = app.world_mut().spawn_empty().id();
+        let target_button = app.world_mut().spawn((Button, M2Action::Target)).id();
+        let window = app.world_mut().spawn_empty().id();
+
+        press_pointer(&mut app, target_button, camera);
+        app.update(); // Time baseline, zero fixed steps.
+        click_pointer(&mut app, target_button, camera);
+        app.world_mut().write_message(KeyboardInput {
+            key_code: KeyCode::KeyX,
+            logical_key: Key::Character("x".into()),
+            state: ButtonState::Pressed,
+            text: Some("x".into()),
+            repeat: false,
+            window,
+        });
+        app.update(); // TARGET commands are older than the ejection in this tick.
+        app.world_mut().write_message(KeyboardInput {
+            key_code: KeyCode::KeyX,
+            logical_key: Key::Character("x".into()),
+            state: ButtonState::Released,
+            text: None,
+            repeat: false,
+            window,
+        });
+
+        assert!(app.world().get::<EscapePodEjected>(npc).is_some());
+        assert!(
+            app.world()
+                .resource::<navpoint_simulation::CommandResults>()
+                .items
+                .is_empty()
+        );
+        let feedback = app.world().resource::<CommandFeedback>();
+        assert_eq!(feedback.last_error, None);
+        assert!(
+            feedback
+                .last_result
+                .as_deref()
+                .is_some_and(|result| result.starts_with("EJECT OK")),
+            "older rejected TARGET commands must not overwrite EJECT feedback: {:?}",
+            feedback.last_result.as_deref()
+        );
+    }
+
+    #[test]
+    fn x_key_ejects_selected_npc_once_and_clears_stale_targets() {
+        let mut app = schedule_test_app();
+        let sector = *app.world().resource::<TestSector>();
+        let player = sector.player;
+        let npc = sector.npcs[0];
+        app.world_mut()
+            .resource_mut::<TargetControlState>()
+            .selected = Some(npc);
+        {
+            let mut inventory = app.world().get::<ModuleInventory>(player).unwrap().clone();
+            for hardpoint in &mut inventory.hardpoints {
+                hardpoint.target = Some(npc);
+            }
+            app.world_mut().entity_mut(player).insert(inventory);
+        }
+
+        let window = app.world_mut().spawn_empty().id();
+        app.update(); // Establish the time baseline before synthesizing input.
+        app.world_mut().write_message(KeyboardInput {
+            key_code: KeyCode::KeyX,
+            logical_key: Key::Character("x".into()),
+            state: ButtonState::Pressed,
+            text: Some("x".into()),
+            repeat: false,
+            window,
+        });
+        let entity_count = app.world().iter_entities().count();
+        app.update(); // Real keyboard event, two fixed steps, then the event drain.
+        app.world_mut().write_message(KeyboardInput {
+            key_code: KeyCode::KeyX,
+            logical_key: Key::Character("x".into()),
+            state: ButtonState::Released,
+            text: None,
+            repeat: false,
+            window,
+        });
+
+        assert!(app.world().get::<EscapePodEjected>(npc).is_some());
+        assert!(app.world().resource::<EscapePodRequestQueue>().is_empty());
+        assert_eq!(app.world().iter_entities().count(), entity_count);
+        assert_eq!(app.world().resource::<TargetControlState>().selected, None);
+        assert!(
+            app.world()
+                .resource::<CommandFeedback>()
+                .last_result
+                .as_deref()
+                .is_some_and(|result| result.starts_with("EJECT OK"))
+        );
+        let inventory = app.world().get::<ModuleInventory>(player).unwrap();
+        assert!(
+            inventory
+                .hardpoints
+                .iter()
+                .all(|hardpoint| hardpoint.target.is_none())
+        );
+        assert!(
+            app.world()
+                .resource::<navpoint_simulation::CommandQueue>()
+                .is_empty()
+        );
+
+        app.update(); // No delayed clear commands or target reappearance.
+        assert!(
+            app.world()
+                .get::<ModuleInventory>(player)
+                .unwrap()
+                .hardpoints
+                .iter()
+                .all(|hardpoint| hardpoint.target.is_none())
+        );
     }
 }

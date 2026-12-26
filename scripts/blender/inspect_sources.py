@@ -12,12 +12,15 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import bpy
 
-from job_schema import FAMILIES, role_in_family
+from assembly_audit import audit_scene
+from capsule_states import audit_saved_source, saved_state_collections
+from job_schema import FAMILIES, load_expectations, role_in_family
 from pipeline import LODS, REPO_ROOT, read_json, relative_path, sha256, write_json
 
 
 def inspect_source(job: dict, group: str) -> dict:
     asset_id = job["asset_id"]
+    expectations = load_expectations(job)
     source = REPO_ROOT / job["source_path"]
     bpy.ops.wm.open_mainfile(filepath=str(source))
     safe = asset_id.replace(".", "_")
@@ -39,12 +42,19 @@ def inspect_source(job: dict, group: str) -> dict:
         "frames": bpy.data.collections.get(f"FRAMES__{asset_id}"),
         "collision": bpy.data.collections.get(f"COLLISION__{asset_id}"),
         "debug": bpy.data.collections.get(f"DEBUG__{asset_id}"),
+        "construction": bpy.data.collections.get(f"CONSTRUCTION__{asset_id}"),
         **{lod: bpy.data.collections.get(f"{lod}__{asset_id}") for lod in LODS},
     }
-    missing = [name for name, collection in collections.items() if collection is None]
+    missing = [name for name, collection in collections.items() if collection is None and name != "construction"]
     if missing:
         raise ValueError(f"Missing collections for {asset_id}: {missing}")
-    owned = [collections["collision"], collections["debug"], *(collections[lod] for lod in LODS)]
+    state_collections = saved_state_collections(asset_id)
+    owned = [
+        collections["collision"], collections["debug"],
+        *(collections[lod] for lod in LODS), *state_collections.values(),
+    ]
+    if collections["construction"] is not None:
+        owned.append(collections["construction"])
     meshes = list(dict.fromkeys(obj for collection in owned for obj in collection.objects if obj.type == "MESH"))
     if len(meshes) < 2:
         raise ValueError(f"Source {asset_id} is an impermissible single joined mesh")
@@ -87,6 +97,51 @@ def inspect_source(job: dict, group: str) -> dict:
                 f"{family} frames differ in saved source {asset_id}: "
                 f"expected={sorted(expected_frames[family])}, actual={sorted(actual_frames[family])}"
             )
+    recess_specs = expectations["recesses"]
+    construction = collections["construction"]
+    construction_objects = list(construction.objects) if construction is not None else []
+    if recess_specs and construction is None:
+        raise ValueError(f"{asset_id}: declared recesses have no CONSTRUCTION collection")
+    cutters = {obj.get("recess_id"): obj for obj in construction_objects if obj.type == "MESH"}
+    expected_cutter_ids = {spec["id"] for spec in recess_specs}
+    if set(cutters) != expected_cutter_ids or any(obj.get("navpoint_role") != "construction" for obj in construction_objects):
+        raise ValueError(f"{asset_id}: construction cutter set differs from job: {sorted(cutters)} vs {sorted(expected_cutter_ids)}")
+    recess_report_lods = {}
+    for spec in recess_specs:
+        cutter = cutters[spec["id"]]
+        if not cutter.hide_render or not cutter.name.startswith("CUT__"):
+            raise ValueError(f"{asset_id}/{spec['id']}: cutter must be hidden and named CUT__")
+        for lod in spec["lods"]:
+            marker = f"{lod}__"
+            targets = []
+            for obj in collections[lod].objects:
+                if obj.type != "MESH" or obj.get("navpoint_role") != "visible":
+                    continue
+                base = obj.name.split(marker, 1)[1] if marker in obj.name else obj.name
+                if any(base.startswith(prefix) for prefix in spec["targets"]):
+                    targets.append(obj)
+            modifiers = [
+                (obj, modifier) for obj in targets for modifier in obj.modifiers
+                if modifier.type == "BOOLEAN" and modifier.name == f"EDIT_Recess__{spec['id']}"
+            ]
+            if not targets or not modifiers:
+                raise ValueError(f"{asset_id}/{spec['id']} {lod}: persistent recess target/modifier missing")
+            for obj, modifier in modifiers:
+                triangulate = next((index for index, item in enumerate(obj.modifiers) if item.type == "TRIANGULATE"), None)
+                index = next(index for index, item in enumerate(obj.modifiers) if item == modifier)
+                if modifier.object != cutter or modifier.operation != "DIFFERENCE" or modifier.solver != "EXACT" or triangulate is None or index > triangulate:
+                    raise ValueError(f"{asset_id}/{spec['id']} {lod}: invalid non-destructive modifier stack on {obj.name}")
+            recess_report_lods[f"{spec['id']}:{lod}"] = {
+                "cutter": cutter.name,
+                "targets": sorted(obj.name for obj in targets),
+                "modifiers": sorted(modifier.name for _obj, modifier in modifiers),
+            }
+    lod_collections = {lod: collections[lod] for lod in LODS}
+    assembly_report = audit_scene(asset_id, job["category"], roots[0], lod_collections)
+    capsule_report = audit_saved_source(
+        job, roots[0], lod_collections, collections["collision"], state_collections,
+        assembly_report, manifest.get("hardpoints", []),
+    )
     for lod in LODS:
         visible = [obj for obj in collections[lod].objects if obj.type == "MESH" and obj.get("navpoint_role") == "visible"]
         if len(visible) < 2:
@@ -105,8 +160,22 @@ def inspect_source(job: dict, group: str) -> dict:
             lod: sorted(obj.name for obj in collections[lod].objects if obj.type == "MESH" and obj.get("navpoint_role") == "visible")
             for lod in LODS
         },
+        "state_part_names": {
+            state: {
+                lod: sorted(
+                    obj.name for obj in state_collections[(state, lod)].objects
+                    if obj.type == "MESH" and obj.get("navpoint_role") == "visible"
+                ) if (state, lod) in state_collections else []
+                for lod in LODS
+            }
+            for state in ("attached", "separated")
+        },
         "unapplied_triangulate_modifiers": sum(1 for obj in meshes for mod in obj.modifiers if mod.type == "TRIANGULATE"),
         "unapplied_bevel_modifiers": sum(1 for obj in meshes for mod in obj.modifiers if mod.type == "BEVEL"),
+        "unapplied_recess_boolean_modifiers": sum(
+            1 for obj in meshes for mod in obj.modifiers
+            if mod.type == "BOOLEAN" and mod.name.startswith("EDIT_Recess__")
+        ),
         "hardpoint_frames": sorted(actual_frames["hardpoints"]),
         "mount_frames": sorted(actual_frames["mounts"]),
         "pivot_frames": sorted(actual_frames["pivots"]),
@@ -122,6 +191,14 @@ def inspect_source(job: dict, group: str) -> dict:
         "preview_objects_saved": preview_objects,
         "destructive_join_used": False,
         "destructive_modifier_apply_used": False,
+        "construction_objects": sorted(obj.name for obj in construction_objects),
+        "recess_audit": {
+            "status": "passed" if recess_specs else "not_applicable",
+            "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+            "checks": recess_report_lods,
+        },
+        "assembly_audit": assembly_report,
+        "capsule_states": capsule_report,
     }
 
 
@@ -133,8 +210,14 @@ def main() -> dict:
     reports = []
     for relative in config["jobs"]:
         reports.append(inspect_source(read_json(REPO_ROOT / relative), args.group))
+    status = "passed" if all(
+        report["assembly_audit"]["status"] in ("passed", "not_applicable")
+        and report["recess_audit"]["status"] in ("passed", "not_applicable")
+        and (report["capsule_states"] is None or report["capsule_states"]["status"] == "passed")
+        for report in reports
+    ) else "failed"
     result = {
-        "status": "passed",
+        "status": status,
         "group": args.group,
         "blender_version": bpy.app.version_string,
         "sources_saved_during_check": False,
@@ -147,4 +230,6 @@ def main() -> dict:
 if __name__ == "__main__":
     RESULT = main()
     result = RESULT
-    print("NAVPOINT_SOURCE_CHECK=passed")
+    print(f"NAVPOINT_SOURCE_CHECK={RESULT['status']}")
+    if RESULT["status"] != "passed":
+        raise SystemExit(1)

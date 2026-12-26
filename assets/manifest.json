@@ -1,10 +1,21 @@
 {
   "groups": [
-    "reference"
+    "reference",
+    "weapons",
+    "scout_capsule"
   ],
   "manifests": [
-    "assets/manifest.d/reference/manifest.json"
+    "assets/manifest.d/reference/manifest.json",
+    "assets/manifest.d/weapons/manifest.json",
+    "assets/manifest.d/scout_capsule/manifest.json"
   ],
-  "note": "Initial root indexes the reference group only. Later disjoint groups are merged serially by the parent, not concurrently by asset agents.",
+  "note": "Aktiver Index für 28 Waffen in zwei Gruppen sowie zwei Graybox-Piloten in scout_capsule. Die 33 älteren Schiffe sind unverändert als Graybox-/Review-Historie unter assets/assets-old/ archiviert; kein Runtime- oder Geräteverifikationsstatus wird abgeleitet.",
+  "archived": {
+    "assets": "assets/assets-old",
+    "jobs": "scripts/blender/jobs-old",
+    "ship_count": 33,
+    "weapon_count": 0,
+    "inventory": "assets/assets-old/file-inventory.json"
+  },
   "schema_version": 1
 }

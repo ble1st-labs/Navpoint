@@ -1,0 +1,23 @@
+{
+  "group": "ship_02_reparaturwerft",
+  "notes": [
+    "Removed all extra turret humps/barbettes (TURRET_DECK__*) and raised the continuous Star Wars & Halo main hull decks to sit flush at exact data.rs turret Y coordinates.",
+    "Visually inspected 3/4 previews: crisp bridge viewports, flush dorsal turret rings, unobstructed F/T/M/U/E hardpoints, tight collision bounds, and mobile-first triangle budgets.",
+    "Status remains graybox; no runtime integration or Android device verification is claimed."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_collision.png": "a988bc728331769ac233720c58e2f2785120cbee9b1a041469b622e6c6df3b0c",
+    "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_hardpoints.png": "09c970c3fa2e59dd15b849e7ad664bbf87462827ef24411756991dbe410ced98",
+    "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.side.png": "44639a2ff5829dc6092c7e138d78b4ba1ad60e97b660e4aae35c832fd990ab9d",
+    "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.three_quarter.png": "c7766e0314b826e4327ab06a076f8ed47ef24621de0e74e093d0320acc4c460d"
+  },
+  "reviewed_previews": [
+    "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_collision.png",
+    "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_hardpoints.png",
+    "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.side.png",
+    "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.three_quarter.png"
+  ],
+  "reviewer": "Antigravity visual inspection (flush main hull decks, zero turret humps)",
+  "runtime_verified": false,
+  "status": "passed"
+}
