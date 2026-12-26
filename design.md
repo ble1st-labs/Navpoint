@@ -230,16 +230,21 @@ Für finale UI-Assets wird eine lizenzierte Schrift mit vollständiger Abdeckung
 
 ## 6. Repository- und Produktionspipeline
 
-### 6.1 Verbindliche Binärgrenze
+### 6.1 Binär- und Blender-Assets
 
-Die aktuellen Regeln des Repositories verbieten Binärdateien und generierte Build-Artefakte im Repository. `.blend`-, `.glb`-, Textur- und Audio-Binärdateien dürfen daher nicht stillschweigend committed werden.
+Binäre Game-Assets sind unter `assets/` ausdrücklich erlaubt. Nicht erlaubt bleiben Binärdateien außerhalb dieses Bereichs, APKs, dekompilierte Rohdateien, Keystores, generierte Build-Artefakte sowie Blender-Backups und Tempdateien.
 
-| Option | Vorgehen | Status in diesem Dokument |
-|---|---|---|
-| **A – Textgeneratoren** | Rust-, Python- oder Blender-Python-Quellen versionieren; Runtime-Assets reproduzierbar nach `target/` oder `dist/` erzeugen | **Empfohlen** |
-| **B – Binärassets** | Repository-Regel ausdrücklich ändern und ein kontrolliertes Binary-/LFS-Konzept für Quellen und Runtime-Assets definieren | Nur nach gesonderter Freigabe |
+```text
+assets/
+├── blender/       editierbare .blend-Quellen
+├── runtime/       optimierte .glb/.gltf-, Textur- und Audio-Exporte
+├── previews/      optional optimierte Dokumentationsbilder
+└── manifest.json  bei den ersten Assets anzulegen
+```
 
-Option A ist die Standardempfehlung. Option B ist durch dieses Dokument nicht beschlossen.
+Jede Binärdatei benötigt eine stabile ID, Quellen-/Lizenzangabe und einen Manifesteintrag nach Abschnitt 5.5 einschließlich Prüfsumme. Vor dem Commit werden Dateityp, Größe, Verwendungszweck und reproduzierbare Herkunft geprüft. Freigegebene Dateien unter `assets/runtime/` sind geprüfte Spiel-Assets und keine verbotenen Build-Artefakte; ihr Erzeugungsweg muss trotzdem dokumentiert sein.
+
+Textgeneratoren bleiben für prozedurale und wiederholt erzeugte Baugruppen empfohlen. Editierbare Blender-Quellen und optimierte Binär-Exporte sind für handgefertigte Assets ebenso zugelassen und können mit Generatoren kombiniert werden. Git LFS und konkrete Größenlimits sind durch diese Regeländerung nicht aktiviert und bleiben eine separate Entscheidung.
 
 ### 6.2 glTF und Bevy
 
@@ -345,7 +350,7 @@ Ein Asset ist erst fertig, wenn Quelle, Manifest, Lizenz, Mesh, Materialien, LOD
 
 | Phase | Inhalt | Exit-Kriterium |
 |---|---|---|
-| **A0 – Grundlagen** | Pipeline-Option, World-Einheiten-Maßstab, Manifestschema, Farb- und Schriftentscheidung | Alle offenen Grundentscheidungen sind dokumentiert |
+| **A0 – Grundlagen** | Pipeline-Kombination, World-Einheiten-Maßstab, Manifestschema, Farb- und Schriftentscheidung | Alle offenen Grundentscheidungen sind dokumentiert |
 | **A1 – Vertical Slice** | Standard, eine modulare Station, Fixed Pulse und Turret Pulse; dazu erste Engine-/Muzzle-VFX und UI-Icons | Stil, Hardpoints, Materialien, LODs und Generatorweg sind gemeinsam geprüft |
 | **A2 – Aktueller M2-Umfang** | Scout, Hauler, vorhandene Stationsdarstellung und aktuelle M2-Waffen | Alle aktuellen Spiel-Assets verwenden denselben validierten Vertrag |
 | **A3 – Modulare Erweiterung** | Wiederverwendbare Kits für weitere Schiffsklassen und Stationsrollen | Neue Varianten entstehen überwiegend aus geprüften Kits |
@@ -356,13 +361,13 @@ Ein Asset ist erst fertig, wenn Quelle, Manifest, Lizenz, Mesh, Materialien, LOD
 
 ## 11. Offene Entscheidungen
 
-1. Textgenerator-Pipeline gemäß Option A oder ausdrückliche Änderung der Binärregel für Option B
+1. Kombination aus Textgeneratoren und freigegebenen Blender-/Binär-Assets einschließlich Review-Prozess und optionalem Git LFS
 2. Verbindliche Zuordnung zwischen Navpoint-World-Einheiten und Metern
 3. Finale Fraktionsfarbvarianten und Beschriftungssysteme
 4. Verbindliche LOD-Übergangsdistanzen und Szenenbudgets nach A15-Messungen
 5. Lizenzierte UI-Schrift und Audioquellen
 6. Produktionsreihenfolge der konzeptionellen Schiffe nach deren Gameplay-Priorität
-7. Konkreter glTF-Exportweg und erforderliche Bevy-Features, falls Option A mit glTF arbeitet
+7. Konkreter glTF-Exportweg und erforderliche Bevy-Features für den gewählten Binär- oder Generatorpfad
 
 ## 12. Ist-Zustand und Zielbild
 

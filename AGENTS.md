@@ -33,7 +33,11 @@ Für Android-Änderungen zusätzlich `bash -n scripts/build-apk.sh` ausführen u
 - Rust 2024, `rustfmt` und Clippy ohne Warnungen.
 - Dokumente auf Deutsch, Bezeichner im Code auf Englisch.
 - Kleine, fokussierte Änderungen; keine neuen Abhängigkeiten ohne technischen Grund.
-- Keine Binärdateien, APKs, dekompilierten Rohdateien oder generierten Build-Artefakte ins Repository legen.
+- Binäre Game-Assets sind nur unter `assets/` erlaubt; dazu gehören editierbare Blender-Quellen (`.blend`), optimierte Runtime-Meshes (`.glb`/`.gltf`), Texturen und Audio. Binärdateien außerhalb dieses Bereichs bleiben verboten.
+- `assets/blender/` enthält editierbare Quellen, `assets/runtime/` die freigegebenen, für das Spiel optimierten Exporte. Details und Manifestpflichten stehen in `design.md`.
+- Jedes Binär-Asset benötigt eine stabile ID, Quellen-/Lizenzangabe und einen Manifesteintrag mit Prüfsumme. Vor dem Commit sind Dateityp, Größe, Verwendungszweck und reproduzierbare Herkunft zu prüfen.
+- Blender-Backups und Tempdateien (`.blend1`, `.blend2`, `.blend@` usw.), Caches sowie ungeprüfte Rohdateien nicht committen.
+- Weiter nicht committen: APKs, dekompilierte Rohdateien, Keystores und generierte Build-Artefakte unter `target/`, `dist/` und `android/**/build/` einschließlich erzeugter `jniLibs` und `local.properties`. Freigegebene Runtime-Assets unter `assets/runtime/` sind davon als geprüfte Spiel-Assets unterschieden.
 - Bestehende Analyseaussagen nicht stillschweigend zu `runtime_verified` oder zu implementierten Navpoint-Features umdeuten.
 
 ## Analyse-Docs

@@ -11,3 +11,8 @@
 *.apk.sha256
 *.keystore
 *.jks
+
+# Blender-Backups und Tempdateien; .blend-Quellen unter assets/blender/ bleiben erlaubt.
+*.blend[0-9]*
+*.blend@
+*.blend~
