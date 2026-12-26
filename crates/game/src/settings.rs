@@ -1,6 +1,8 @@
 use crate::{
+    AppScreen,
     actions::{ActionRequests, M2Action},
     logging::{LogBuffer, fps_smoothed},
+    screens::ScreenButton,
     settings_store::{self, MAX_UI_SCALE, MIN_UI_SCALE, UserSettings},
 };
 use bevy::{
@@ -82,6 +84,7 @@ impl Plugin for SettingsPlugin {
                 Update,
                 (
                     update_top_bar_layout,
+                    sync_settings_screen,
                     sync_settings_window,
                     update_ui_scale,
                     update_fps_overlay,
@@ -111,6 +114,10 @@ fn spawn_settings(
                 OpenSettingsButton,
                 observe(open_settings),
                 action_button("MENU", button_node(148.0, 56.0)),
+            ),
+            (
+                ScreenButton(AppScreen::MainMenu),
+                action_button("HAUPTMENUE", button_node(160.0, 56.0)),
             ),
             (
                 FpsOverlay,
@@ -270,6 +277,7 @@ fn button_node(width: f32, height: f32) -> Node {
 fn top_bar_node(scale: f32) -> Node {
     let centered = scale > 1.0;
     Node {
+        display: Display::None,
         position_type: PositionType::Absolute,
         top: px(16),
         left: px(0),
@@ -451,6 +459,20 @@ fn update_top_bar_layout(
     *last_scale = Some(user.ui_scale);
     for mut node in &mut top_bars {
         *node = top_bar_node(user.ui_scale);
+    }
+}
+
+fn sync_settings_screen(
+    screen: Option<Res<AppScreen>>,
+    mut top_bars: Query<&mut Node, With<SettingsTopBar>>,
+) {
+    let display = if screen.is_some_and(|screen| *screen != AppScreen::Sector) {
+        Display::None
+    } else {
+        Display::Flex
+    };
+    for mut node in &mut top_bars {
+        node.display = display;
     }
 }
 

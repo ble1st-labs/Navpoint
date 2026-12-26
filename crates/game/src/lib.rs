@@ -3,9 +3,17 @@ mod controls;
 mod hardpoint_view;
 mod hud;
 mod logging;
+mod menu;
+pub mod model_catalog;
+pub mod model_viewer;
 mod models;
+#[cfg(test)]
+mod screen_tests;
+mod screens;
 mod settings;
 mod settings_store;
+
+pub use screens::AppScreen;
 
 use bevy::diagnostic::FrameTimeDiagnosticsPlugin;
 use bevy::prelude::*;
@@ -14,7 +22,7 @@ use bevy::window::WindowResolution;
 use models::{npc_color, station_color};
 use navpoint_simulation::{
     Activity, FIXED_DELTA_SECONDS, Heading, NpcShip, PlayerShip, Position, SectorBounds,
-    SimulationEvents, Station, TestSector, spawn_game_sector, step,
+    SimulationEvents, Station, TestSector, step,
 };
 
 /// Input capture and action processing run in one explicitly ordered PreUpdate
@@ -39,9 +47,14 @@ impl Plugin for InputPipelinePlugin {
                 // command queue (for example Activate -> open_settings) so the
                 // modal state and Disarm request are visible below.
                 flush_picking_observers,
+                screens::read_screen_keyboard,
+                model_viewer::process_viewer_requests,
+                screens::apply_screen_request,
                 actions::read_action_keyboard,
                 actions::process_action_requests,
                 controls::read_input,
+                model_viewer::read_keyboard_input,
+                model_viewer::sync_viewer_camera,
             )
                 .chain()
                 .after(bevy::picking::PickingSystems::Last)
@@ -77,6 +90,9 @@ pub fn main() {
                 .set(logging::log_plugin()),
         )
         .add_plugins(FrameTimeDiagnosticsPlugin::default())
+        .add_plugins(screens::ScreensPlugin)
+        .add_plugins(menu::MenuPlugin)
+        .add_plugins(model_viewer::ModelViewerPlugin)
         .add_plugins(controls::ControlPlugin)
         .add_plugins(settings::SettingsPlugin)
         .add_plugins(actions::ActionPlugin)
@@ -85,25 +101,25 @@ pub fn main() {
         .add_plugins(hardpoint_view::HardpointViewPlugin)
         .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
         .add_systems(Startup, (setup, logging::log_startup).chain())
-        .add_systems(FixedUpdate, step_simulation)
+        .add_systems(FixedUpdate, step_simulation.run_if(screens::in_sector))
         .add_systems(
             Update,
             (
-                follow_player,
-                models::sync_models,
-                hardpoint_view::reconcile_hardpoint_views,
-                hardpoint_view::sync_aim_pivots,
                 logging::log_fps,
-                logging::log_simulation_state,
-                draw_sector,
-                hardpoint_view::draw_hardpoint_arcs,
-                log_events,
-                actions::reapply_target_after_mount,
-                logging::drain_m2_events,
-                hud::apply_m2_ui_scale,
-                hud::update_hud,
-                hud::update_action_labels,
-                hud::update_action_button_colors,
+                follow_player.run_if(screens::in_sector),
+                models::sync_models.run_if(screens::in_sector),
+                hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
+                hardpoint_view::sync_aim_pivots.run_if(screens::in_sector),
+                logging::log_simulation_state.run_if(screens::in_sector),
+                draw_sector.run_if(screens::in_sector),
+                hardpoint_view::draw_hardpoint_arcs.run_if(screens::in_sector),
+                log_events.run_if(screens::in_sector),
+                actions::reapply_target_after_mount.run_if(screens::in_sector),
+                logging::drain_m2_events.run_if(screens::in_sector),
+                hud::apply_m2_ui_scale.run_if(screens::in_sector),
+                hud::update_hud.run_if(screens::in_sector),
+                hud::update_action_labels.run_if(screens::in_sector),
+                hud::update_action_button_colors.run_if(screens::in_sector),
             )
                 .chain(),
         )
@@ -111,18 +127,11 @@ pub fn main() {
 }
 
 fn setup(world: &mut World) {
-    spawn_game_sector(world);
-    models::spawn_models(world);
-    hardpoint_view::spawn_hardpoint_views(world);
-    let sector = *world.resource::<TestSector>();
-    let player_position = world
-        .get::<Position>(sector.player)
-        .expect("player position missing")
-        .0;
-    let player_heading = *world
-        .get::<Heading>(sector.player)
-        .expect("player heading missing");
+    // Lighting and the camera are screen-independent.  Sector entities and
+    // their models are created only by the first Start transition.
+    models::spawn_lighting(world);
     world.spawn((
+        screens::AppCamera,
         Camera3d::default(),
         Tonemapping::None,
         DebandDither::Disabled,
@@ -130,24 +139,26 @@ fn setup(world: &mut World) {
             clear_color: ClearColorConfig::Custom(Color::srgb(0.015, 0.025, 0.055)),
             ..default()
         },
-        camera_transform(player_position, player_heading),
+        screens::menu_camera_transform(),
     ));
 }
 
 fn step_simulation(world: &mut World) {
+    // Keep a defensive check in addition to the FixedUpdate run condition:
+    // direct/headless callers must never step a menu or an uninitialized sector.
+    if !world
+        .get_resource::<AppScreen>()
+        .is_some_and(|screen| *screen == AppScreen::Sector)
+        || world.get_resource::<TestSector>().is_none()
+    {
+        return;
+    }
     step(world);
-}
-
-fn camera_transform(position: Vec3, heading: Heading) -> Transform {
-    let forward = heading.forward();
-    let eye = position - forward * 140.0 + Vec3::Y * 80.0;
-    let target = position + forward * 50.0;
-    Transform::from_translation(eye).looking_at(target, Vec3::Y)
 }
 
 fn follow_player(
     players: Query<(&Position, &Heading), With<PlayerShip>>,
-    mut cameras: Query<&mut Transform, With<Camera3d>>,
+    mut cameras: Query<&mut Transform, With<screens::AppCamera>>,
 ) {
     let Some((position, heading)) = players.iter().next() else {
         return;
@@ -155,7 +166,7 @@ fn follow_player(
     let Some(mut transform) = cameras.iter_mut().next() else {
         return;
     };
-    *transform = camera_transform(position.0, *heading);
+    *transform = screens::camera_transform(position.0, *heading);
 }
 
 fn draw_sector(
@@ -245,7 +256,7 @@ mod tests {
     };
     use navpoint_simulation::{
         ControlInput, DockedTo, FIXED_PULSE_WEAPON, ModuleInventory, ShipState, Velocity,
-        muzzle_world_position, position,
+        muzzle_world_position, position, spawn_game_sector,
     };
 
     #[derive(Resource, Default)]
@@ -275,13 +286,22 @@ mod tests {
             .add_plugins(bevy::picking::PickingPlugin)
             .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
             .insert_resource(TimeUpdateStrategy::FixedTimesteps(2))
+            .insert_resource(AppScreen::Sector)
+            .init_resource::<screens::ScreenRequests>()
+            .init_resource::<model_viewer::ModelViewerState>()
+            .add_message::<AppExit>()
             .init_resource::<LogBuffer>()
             .init_resource::<SettingsState>()
             .init_resource::<FixedStepCount>()
             .add_plugins(ButtonPlugin)
             .add_plugins(ActionPlugin)
             .add_plugins(InputPipelinePlugin)
-            .add_systems(FixedUpdate, (step_simulation, count_fixed_steps).chain())
+            .add_systems(
+                FixedUpdate,
+                (step_simulation, count_fixed_steps)
+                    .chain()
+                    .run_if(screens::in_sector),
+            )
             .add_systems(
                 Update,
                 (

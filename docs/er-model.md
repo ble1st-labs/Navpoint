@@ -31,7 +31,17 @@ Folgende Grenzen bleiben verbindlich:
 ## 2. Physische Datenbankgrenzen
 
 ```text
-LOKAL – eigene PostgreSQL-Instanz                         [P-Ziel]
+AKTUELL LOKAL – SQLite-Dateien                  [implementierter M2-Slice]
+├── navpoint_content.sqlite
+│   ├── genau ein aktives, versioniertes M2-Content-Paket
+│   └── content_id + content_version + content_hash
+├── navpoint_save_<slot>.sqlite
+│   ├── Runtime und gepinntes Content-Manifest
+│   └── Referenzmodus, kein Content-Snapshot
+└── navpoint_game.sqlite
+    └── nur lokale Infrastrukturmetadaten
+
+ZIELBILD LOKAL – eigene PostgreSQL-Instanz                 [P-Ziel]
 ├── navpoint_content
 │   ├── read-only Standarddefinitionen und Seed-Pakete
 │   ├── content_id + content_version + content_hash
@@ -53,11 +63,13 @@ SPÄTER – eigene PostgreSQL-Instanz auf dem Game-Server   [P-Ziel]
     ├── logische shard_id
     └── gepinnter Content-Verweis oder eigener Content-Snapshot
 
-Client/UI ──X──────────────────────────────> PostgreSQL
-lokale Anwendungs-/Backend-Schicht ────────> lokale PostgreSQL-Instanz
-Game-Server-Backend ───────────────────────> Server-PostgreSQL
+Client/UI ──X──────────────────────> SQLite/PostgreSQL (keine SQL-Verbindung)
+lokale Backend-Schicht ────────────> SQLite (aktuell)
+lokale Backend-Schicht ────────────> lokale PostgreSQL-Instanz [P-Ziel]
+Game-Server-Backend ───────────────> Server-PostgreSQL [P-Ziel]
 ```
 
+- Der aktuelle Slice verwendet ausschließlich die drei SQLite-Dateien im Referenzmodus. Das PostgreSQL-Diagramm bleibt Zielbild; der optionale `PostgresAdapter` ist standardmäßig deaktiviert und mit `SqlitePersistence` nicht verbunden.
 - `navpoint_content` wird von allen lokalen Save-Slots gemeinsam gelesen. Der normale Runtime-Zugriff ist read-only; Content-Pflege verwendet einen getrennten privilegierten Verwaltungsweg.
 - Jeder lokale Slot besitzt eine eigene Runtime-Datenbank. Der Slot-Name ist eine lokale Installationskennung und **nicht** die dauerhafte `world_id`.
 - Bereits ein lokaler Save erhält eine stabile `world_id` **[P-Ziel/P-M6]**. Lokal kann `shard_id` einen einzigen Standard-Shard bezeichnen oder `NULL` sein.

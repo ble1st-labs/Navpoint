@@ -113,11 +113,11 @@ Stabile Text-IDs sind Pflicht. Fehlende Mappings führen zum Abbruch; es gibt ke
 8. **Handel und Konzeptsysteme:** Prices, Credits, Verträge, Flotten, M3–M6, Stationsrollen/-policies, Mining und Jumpgates haben keine Runtime-Implementierung. Abgeleitete preisfreie Offers werden nicht in `station_trade_offers` dupliziert.
 9. **PostgreSQL:** Feature und Migrationsdateien sind compile-geprüft. `connect_explicit` ist die einzige Netzwerkmethode; es gibt keinen Pool, Server oder normalen Verbindungsaufruf. Es gab keinen PostgreSQL-Laufzeittest, keine TLS-/Produktionshärtung und keinen Multiplayer-Test.
 10. **Android:** Gebündeltes SQLite vermeidet eine externe SQLite-Systemabhängigkeit. Ein Android-Build oder Gerätetest ist durch diese Headless-Nachweise nicht erbracht.
-11. **UI:** `game` ist nicht auf die Crate verdrahtet und gibt kein SQL aus. Die Integration ist Aufgabe des Hauptagents.
+11. **UI:** `game` ist nicht auf die Crate verdrahtet und gibt kein SQL aus. Save/Load-Bedienelemente und ein App-Persistenzsystem sind nicht implementiert.
 
-## 6. Integrationshinweise für den Hauptagenten
+## 6. Integrationshinweise für eine spätere App-Anbindung
 
-1. `navpoint-persistence` erst in der Backend-/App-Schicht einbinden, nicht in `simulation`; keine SQL-Verbindung an UI-Systeme reichen.
+1. Für eine spätere App-Anbindung `navpoint-persistence` nur in der Backend-/App-Schicht referenzieren, nicht in `simulation`; keine SQL-Verbindung an UI-Systeme reichen.
 2. Vor dem ersten Speichern für jede Entity und Modulinstanz dauerhafte Text-IDs registrieren. Niemals `Entity::to_bits`, Stations-`id` oder Modul-`u64` als neue öffentliche ID verwenden.
 3. Save/Lade-Aufrufe ausdrücklich an einer vollständigen 60-Hz-Tickgrenze und außerhalb von `FixedUpdate`-Datenbankschreibern aufrufen. Vorher `CommandResults`, `SimulationEvents` und `CombatEvents` drainen.
 4. `SaveMetadata.tick` selbst fortschreiben. `command_metadata` beim Enqueue/Dequeue synchron mit `CommandQueue` führen; nach einem Simulationsschritt mit geleerter Queue auch die Metadaten leeren. `LoadedM2.metadata` nach dem Laden behalten.
@@ -126,7 +126,7 @@ Stabile Text-IDs sind Pflicht. Fehlende Mappings führen zum Abbruch; es gibt ke
 
 ## 7. Verifikation
 
-Auf dem finalen Code-Stand wurden folgende Befehle erfolgreich ausgeführt:
+Auf dem Persistenz-Branch `34dfb36` wurden folgende Befehle erfolgreich ausgeführt:
 
 ```text
 cargo fmt --all -- --check
@@ -138,3 +138,5 @@ cargo clippy -p navpoint-persistence --all-targets --features postgresql --locke
 ```
 
 `cargo test --workspace --locked` umfasst elf erfolgreiche Persistence-Tests sowie alle vorhandenen Simulation- und Game-Tests. Die beiden optionalen PostgreSQL-Kommandos sind ausschließlich Compile-/Clippy-Nachweise. Es wurden kein PostgreSQL-Laufzeittest, kein Android-APK-Build und kein Android-Gerätetest ausgeführt.
+
+Auf dem Integrationsbranch `integration/sqlite-model-viewer` wurden dieselben Format-, Build-, Test- und Clippy-Kommandos einschließlich beider optionaler PostgreSQL-Checks erneut erfolgreich ausgeführt. Das integrierte Workspace-Ergebnis sind **22 Test-Suites mit 192 bestandenen Tests und keinem Fehlschlag**. Der Schema-Test assertiert zusätzlich die eindeutigen Statuszahlen: 12 M2-Content-, 22 M2-Runtime-, eine Metadaten-, eine RNG-Foundation-, 61 `future_empty`- und eine `unimplemented_empty`-Tabelle, zusammen 98. Auch dieser Lauf ist kein PostgreSQL-Laufzeit- oder Android-Nachweis.

@@ -1,6 +1,7 @@
 //! Compact M2 HUD and release-activated action buttons.
 
 use crate::{
+    AppScreen,
     actions::{
         CommandFeedback, M2Action, ORE_TRANSFER_QUANTITY, TargetControlState, WeaponControlState,
     },
@@ -72,7 +73,8 @@ pub(crate) struct HudPlugin;
 impl Plugin for HudPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<UserSettings>()
-            .add_systems(Startup, spawn_hud);
+            .add_systems(Startup, spawn_hud)
+            .add_systems(Update, sync_hud_visibility);
     }
 }
 
@@ -96,6 +98,7 @@ fn text(value: &str, size: f32, scale: f32, justify: Justify) -> impl Bundle {
 
 fn hud_node(scale: f32) -> Node {
     Node {
+        display: Display::None,
         position_type: PositionType::Absolute,
         top: px(UI_TOP),
         left: px(UI_MARGIN * scale),
@@ -113,6 +116,7 @@ fn hud_node(scale: f32) -> Node {
 
 fn action_node(scale: f32) -> Node {
     Node {
+        display: Display::None,
         position_type: PositionType::Absolute,
         top: px(UI_TOP),
         right: px(UI_MARGIN * scale),
@@ -208,6 +212,18 @@ type HudTextData = (
     Has<HudStationText>,
     Has<HudFeedbackText>,
 );
+type HudVisibilityFilter = Or<(With<HudPanel>, With<ActionPanel>)>;
+
+fn sync_hud_visibility(screen: Res<AppScreen>, mut panels: Query<&mut Node, HudVisibilityFilter>) {
+    let display = if *screen == AppScreen::Sector {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    for mut panel in &mut panels {
+        panel.display = display;
+    }
+}
 
 /// Scale only the newly added local UI.  In particular, this never writes the
 /// global UiScale resource or any of the M1 control components.
@@ -223,11 +239,14 @@ pub(crate) fn apply_m2_ui_scale(
     }
     *last_scale = Some(scale);
     for (mut node, is_hud, is_action, button) in &mut nodes {
+        let display = node.display;
         if is_hud {
             *node = hud_node(scale);
+            node.display = display;
         }
         if is_action {
             *node = action_node(scale);
+            node.display = display;
         }
         if button.is_some() {
             node.width = px(ACTION_BUTTON_WIDTH * scale);
@@ -526,7 +545,14 @@ pub(crate) fn update_action_labels(
     stations: Query<&StationModuleInventory>,
     mut buttons: Query<(&M2Action, &M2ActionButton, &Children, &mut Node)>,
     mut texts: Query<&mut Text>,
+    screen: Option<Res<AppScreen>>,
 ) {
+    if screen.is_some_and(|screen| *screen != AppScreen::Sector) {
+        for (_, _, _, mut node) in &mut buttons {
+            node.display = Display::None;
+        }
+        return;
+    }
     let now = time.elapsed_secs_f64();
     if last_update.is_some_and(|last| now - last < HUD_REFRESH_SECONDS) {
         return;
@@ -622,7 +648,11 @@ pub(crate) fn update_action_labels(
 
 pub(crate) fn update_action_button_colors(
     mut buttons: Query<(&Hovered, Has<Pressed>, &mut BackgroundColor), With<M2ActionButton>>,
+    screen: Option<Res<AppScreen>>,
 ) {
+    if screen.is_some_and(|screen| *screen != AppScreen::Sector) {
+        return;
+    }
     for (hovered, pressed, mut color) in &mut buttons {
         color.0 = if pressed {
             BUTTON_PRESSED

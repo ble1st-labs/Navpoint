@@ -15,7 +15,7 @@ use navpoint_simulation::{
     Activity, CargoHold, CombatEvent, CombatEvents, CommandResults, ControlInput, DockedTo,
     EnergyState, Heading, ModuleInventory, NpcShip, PlayerShip, Position, SectorBounds, ShipState,
     SimulationConfig, Station, StationDefense, StationHull, StationInventory,
-    StationModuleInventory, Velocity,
+    StationModuleInventory, TestSector, Velocity,
 };
 use std::{
     collections::VecDeque,
@@ -387,8 +387,8 @@ fn platform_export_directory() -> io::Result<PathBuf> {
 
 pub(crate) fn log_startup(
     buffer: Res<LogBuffer>,
-    bounds: Res<SectorBounds>,
-    config: Res<SimulationConfig>,
+    bounds: Option<Res<SectorBounds>>,
+    config: Option<Res<SimulationConfig>>,
     stations: Query<(Entity, &Position, &Station)>,
 ) {
     info!(
@@ -398,12 +398,19 @@ pub(crate) fn log_startup(
         arch = std::env::consts::ARCH,
         "Navpoint started"
     );
-    info!(
-        target: "navpoint::simulation",
-        bounds = ?bounds.half_extents,
-        config = ?*config,
-        "Simulation configuration"
-    );
+    if let (Some(bounds), Some(config)) = (bounds, config) {
+        info!(
+            target: "navpoint::simulation",
+            bounds = ?bounds.half_extents,
+            config = ?*config,
+            "Simulation configuration"
+        );
+    } else {
+        info!(
+            target: "navpoint::lifecycle",
+            "Main menu started; sector initialization is lazy"
+        );
+    }
     for (entity, position, station) in &stations {
         info!(
             target: "navpoint::simulation",
@@ -421,6 +428,44 @@ pub(crate) fn log_startup(
         max_bytes = MAX_LOG_BYTES as u64,
         "Log capture initialized"
     );
+}
+
+/// Record the configuration and station hierarchy when lazy sector creation
+/// actually happens, rather than incorrectly logging them at menu startup.
+pub(crate) fn log_sector_initialized(world: &mut World) {
+    let sector = *world
+        .get_resource::<TestSector>()
+        .expect("sector initialized before logging");
+    let bounds = *world
+        .get_resource::<SectorBounds>()
+        .expect("sector bounds initialized before logging");
+    let config = *world
+        .get_resource::<SimulationConfig>()
+        .expect("simulation config initialized before logging");
+    info!(
+        target: "navpoint::lifecycle",
+        player = ?sector.player,
+        stations = ?sector.stations,
+        npcs = ?sector.npcs,
+        "Sector initialized"
+    );
+    info!(
+        target: "navpoint::simulation",
+        bounds = ?bounds.half_extents,
+        config = ?config,
+        "Simulation configuration"
+    );
+    let mut stations = world.query::<(Entity, &Position, &Station)>();
+    for (entity, position, station) in stations.iter(world) {
+        info!(
+            target: "navpoint::simulation",
+            entity = ?entity,
+            position = ?position.0,
+            station_id = station.id,
+            docking_radius = station.docking_radius,
+            "Station spawned"
+        );
+    }
 }
 
 type PlayerLogData = (

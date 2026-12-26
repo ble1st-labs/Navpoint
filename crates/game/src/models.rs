@@ -57,6 +57,30 @@ fn model_material(color: Color) -> StandardMaterial {
     }
 }
 
+/// Shared screen-independent lighting.  It is created once at application
+/// startup so the menu and catalog viewer have the same basic illumination as
+/// the lazily initialized sector.
+pub(crate) fn spawn_lighting(world: &mut World) {
+    world.insert_resource(GlobalAmbientLight {
+        color: Color::srgb(0.45, 0.55, 0.75),
+        brightness: 140.0,
+        ..default()
+    });
+    world.spawn((
+        DirectionalLight {
+            illuminance: 5000.0,
+            shadow_maps_enabled: false,
+            ..default()
+        },
+        Transform::from_rotation(Quat::from_euler(
+            EulerRot::ZYX,
+            0.0,
+            1.0,
+            -core::f32::consts::FRAC_PI_4,
+        )),
+    ));
+}
+
 pub(crate) fn spawn_models(world: &mut World) {
     let sector = *world.resource::<TestSector>();
     let meshes = {
@@ -144,25 +168,6 @@ pub(crate) fn spawn_models(world: &mut World) {
             &shared,
         );
     }
-
-    world.insert_resource(GlobalAmbientLight {
-        color: Color::srgb(0.45, 0.55, 0.75),
-        brightness: 140.0,
-        ..default()
-    });
-    world.spawn((
-        DirectionalLight {
-            illuminance: 5000.0,
-            shadow_maps_enabled: false,
-            ..default()
-        },
-        Transform::from_rotation(Quat::from_euler(
-            EulerRot::ZYX,
-            0.0,
-            1.0,
-            -core::f32::consts::FRAC_PI_4,
-        )),
-    ));
 }
 
 fn spawn_ship(

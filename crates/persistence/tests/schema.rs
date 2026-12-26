@@ -1,7 +1,8 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use navpoint_persistence::{
-    CONTENT_TABLES, INFRASTRUCTURE_TABLES, SAVE_TABLES, SqlitePaths, SqlitePersistence,
+    CONTENT_TABLES, IMPLEMENTED_CONTENT_TABLES, IMPLEMENTED_RUNTIME_TABLES, INFRASTRUCTURE_TABLES,
+    SAVE_TABLES, SqlitePaths, SqlitePersistence,
 };
 use rusqlite::Connection;
 
@@ -29,7 +30,10 @@ fn migrations_cover_all_documented_tables_and_keep_future_tables_empty() {
         .copied()
         .collect::<BTreeSet<_>>();
     assert_eq!(unique.len(), 98);
+    assert_eq!(IMPLEMENTED_CONTENT_TABLES.len(), 12);
+    assert_eq!(IMPLEMENTED_RUNTIME_TABLES.len(), 22);
 
+    let mut statuses = BTreeMap::new();
     for (path, tables) in [
         (&paths.content, CONTENT_TABLES),
         (&paths.save, SAVE_TABLES),
@@ -55,6 +59,14 @@ fn migrations_cover_all_documented_tables_and_keep_future_tables_empty() {
                 )
                 .expect("table lookup");
             assert!(exists, "missing table {table} in {}", path.display());
+            let status = connection
+                .query_row(
+                    "SELECT implementation_status FROM persistence_table_status WHERE table_name = ?1",
+                    [table],
+                    |row| row.get::<_, String>(0),
+                )
+                .expect("table status");
+            statuses.insert(*table, status);
         }
         let mut statement = connection
             .prepare("SELECT table_name FROM persistence_table_status WHERE implementation_status IN ('future_empty', 'unimplemented_empty')")
@@ -73,6 +85,20 @@ fn migrations_cover_all_documented_tables_and_keep_future_tables_empty() {
             assert_eq!(count, 0, "future table {table} must be empty");
         }
     }
+
+    let status_count = |status: &str| {
+        statuses
+            .values()
+            .filter(|actual| actual.as_str() == status)
+            .count()
+    };
+    assert_eq!(statuses.len(), 98);
+    assert_eq!(status_count("implemented_m2_content"), 12);
+    assert_eq!(status_count("implemented_m2_runtime"), 22);
+    assert_eq!(status_count("implemented_metadata"), 1);
+    assert_eq!(status_count("foundation_only"), 1);
+    assert_eq!(status_count("future_empty"), 61);
+    assert_eq!(status_count("unimplemented_empty"), 1);
 
     let content = Connection::open(&paths.content).expect("content connection");
     for (table, expected) in [

@@ -1,6 +1,6 @@
 //! Release-activated game actions and their explicit simulation commands.
 
-use crate::{hardpoint_view::ArcViewSettings, settings::SettingsState};
+use crate::{AppScreen, hardpoint_view::ArcViewSettings, settings::SettingsState};
 use bevy::{prelude::*, ui_widgets::Activate};
 use navpoint_simulation::{
     CargoTransferCommand, CargoTransferDirection, CommandQueue, CommandResults, CommandSuccess,
@@ -75,7 +75,14 @@ pub(crate) fn activate_action(
     activate: On<Activate>,
     actions: Query<&M2Action>,
     mut requests: ResMut<ActionRequests>,
+    screen: Option<Res<AppScreen>>,
+    settings: Option<Res<SettingsState>>,
 ) {
+    if screen.is_some_and(|screen| *screen != AppScreen::Sector)
+        || settings.is_some_and(|settings| settings.open)
+    {
+        return;
+    }
     if let Ok(action) = actions.get(activate.entity) {
         requests.push(*action);
     }
@@ -84,9 +91,12 @@ pub(crate) fn activate_action(
 pub(crate) fn read_action_keyboard(
     keys: Res<ButtonInput<KeyCode>>,
     settings: Option<Res<SettingsState>>,
+    screen: Option<Res<AppScreen>>,
     mut requests: ResMut<ActionRequests>,
 ) {
-    if settings.is_some_and(|settings| settings.open) {
+    if settings.is_some_and(|settings| settings.open)
+        || screen.is_some_and(|screen| *screen != AppScreen::Sector)
+    {
         return;
     }
     for (key, action) in [
@@ -178,7 +188,7 @@ fn sync_weapon_intent_if_settled(world: &mut World) {
 /// while the menu is open.  Only arming commands (`active`/`enabled`/
 /// `triggered` = true) are dropped; disarm and unrelated commands retain
 /// their FIFO order.
-fn clear_pending_weapon_arming_commands(world: &mut World) {
+pub(crate) fn clear_pending_weapon_arming_commands(world: &mut World) {
     let Some(mut queue) = world.get_resource_mut::<CommandQueue>() else {
         return;
     };
@@ -203,6 +213,17 @@ fn clear_pending_weapon_arming_commands(world: &mut World) {
 /// Process requests in FIFO order.  This is an exclusive system so station
 /// lookup uses the same public simulation helpers as headless users.
 pub(crate) fn process_action_requests(world: &mut World) {
+    // The exclusive system is also a hard barrier for requests synthesized by
+    // tests or deferred observers: no M2 action is performed outside Sector.
+    if world
+        .get_resource::<AppScreen>()
+        .is_some_and(|screen| *screen != AppScreen::Sector)
+    {
+        if let Some(mut requests) = world.get_resource_mut::<ActionRequests>() {
+            requests.items.clear();
+        }
+        return;
+    }
     world.init_resource::<ActionRequests>();
     world.init_resource::<CommandFeedback>();
     world.init_resource::<WeaponControlState>();
@@ -253,6 +274,12 @@ pub(crate) fn process_action_requests(world: &mut World) {
 /// the queued command executes in the next fixed step.  This only reapplies
 /// the existing `TargetControlState.selected`; it never acquires a target.
 pub(crate) fn reapply_target_after_mount(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_some_and(|screen| *screen != AppScreen::Sector)
+    {
+        return;
+    }
     let Some(selected) = world
         .get_resource::<TargetControlState>()
         .and_then(|state| state.selected)
@@ -577,7 +604,7 @@ fn toggle_production(world: &mut World) {
 /// Clear every active ship/station weapon gate through FIFO commands.  The
 /// simulation remains the sole owner of the actual state; this function only
 /// queues commands and never edits inventories directly.
-fn disarm_weapons(world: &mut World) {
+pub(crate) fn disarm_weapons(world: &mut World) {
     let mut commands = Vec::new();
     {
         let mut query = world.query_filtered::<(Entity, &ModuleInventory), With<ShipState>>();

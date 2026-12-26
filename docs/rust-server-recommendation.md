@@ -25,9 +25,9 @@ crates/simulation
 ├── weiterhin ohne Renderer, Fenster, SQL und Netzwerk
 └── navpoint_simulation::step(world) als gemeinsame Simulationsgrenze
 
-crates/persistence        [später]
-├── Save-/Content-Repositories
-├── PostgreSQL-Zugriff und Migrationen
+crates/persistence        [lokale Foundation]
+├── SQLite-Save-/Content-Repositories und Migrationen
+├── optionales PostgreSQL-Adapterfeature, default aus
 └── Mapping zwischen stabilen IDs und ECS-Zustand
 
 crates/protocol           [später]
@@ -45,11 +45,11 @@ crates/game
 └── weiterhin Rendering, Eingabe, Kamera, UI und Logging
 ```
 
-Die Simulations-Crate soll ihre derzeitige Abhängigkeitsoberfläche aus `bevy_ecs` und `bevy_math` behalten. SQL-, Serde-, UUID- und Async-Abhängigkeiten gehören in die späteren Persistence-/Protocol-/Server-Crates beziehungsweise in ausdrückliche Adapter außerhalb der Simulation.
+Die Simulations-Crate soll ihre derzeitige Abhängigkeitsoberfläche aus `bevy_ecs` und `bevy_math` behalten. SQL-, SHA- und Datenbankclient-Abhängigkeiten liegen in `persistence`; Serde-, UUID- und Async-Abhängigkeiten bleiben für spätere Protocol-/Server-Crates beziehungsweise ausdrückliche Adapter außerhalb der Simulation vorgesehen.
 
 ## 3. Minimaler Server-Stack
 
-Diese Abhängigkeiten werden erst mit einem konkreten Persistence- oder Server-Slice eingeführt, nicht allein wegen dieses Dokuments:
+Die folgenden zusätzlichen Abhängigkeiten sind erst mit einem konkreten Protocol-/Server-Slice vorgesehen, nicht allein wegen dieses Dokuments. Der vorhandene lokale Slice verwendet bereits `rusqlite`, `sha2` und optional `postgres`:
 
 | Zweck | Empfehlung | Begründung/Grenze |
 |---|---|---|
