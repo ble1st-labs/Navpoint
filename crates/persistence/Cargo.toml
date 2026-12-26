@@ -1,0 +1,21 @@
+[package]
+name = "navpoint-persistence"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+postgresql = ["dep:postgres"]
+
+[dependencies]
+bevy_ecs.workspace = true
+bevy_math.workspace = true
+navpoint-simulation = { path = "../simulation" }
+rusqlite = { version = "0.37", features = ["bundled"] }
+sha2 = "0.10"
+postgres = { version = "0.19", optional = true }
+
+[dev-dependencies]
+tempfile = "3"

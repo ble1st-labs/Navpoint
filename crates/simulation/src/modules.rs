@@ -87,6 +87,7 @@ pub enum ModuleError {
     UnknownModule,
     OccupancyMismatch,
     InvalidDefinition,
+    InvalidRuntimeState,
     IdExhausted,
     CargoCapacityExceeded,
     EnergyCapacityExceeded,
@@ -147,6 +148,102 @@ impl ModuleInventory {
                 .collect(),
             next_instance_id: 1,
         }
+    }
+
+    /// Rebuild an inventory from complete runtime parts while preserving the
+    /// local instance counter and every occupancy invariant.  This is a general
+    /// ECS restoration boundary for adapters; it contains no persistence format
+    /// or database dependency.  Stable external IDs are deliberately not part
+    /// of this type.
+    pub fn from_runtime_parts(
+        class: &ShipClassDefinition,
+        modules: Vec<ModuleInstance>,
+        stowed_modules: Vec<StowedModule>,
+        hardpoints: Vec<HardpointInstance>,
+        next_instance_id: u64,
+    ) -> Result<Self, ModuleError> {
+        if next_instance_id == 0 || hardpoints.len() != class.hardpoint_definitions.len() {
+            return Err(ModuleError::InvalidRuntimeState);
+        }
+
+        let validator = Self::empty(class);
+        let mut instance_ids = std::collections::BTreeSet::new();
+        for module in modules
+            .iter()
+            .chain(stowed_modules.iter().map(|stowed| &stowed.module))
+        {
+            if module.instance_id == 0
+                || module.instance_id >= next_instance_id
+                || !instance_ids.insert(module.instance_id)
+            {
+                return Err(ModuleError::InvalidRuntimeState);
+            }
+            validate_module_definition(module.definition)?;
+            validator.check_slot(class, module.definition, module.slot)?;
+        }
+
+        let mut internal_occupancy = vec![None; class.internal_slots.len()];
+        for module in &modules {
+            match module.slot {
+                ModuleSlot::Internal(index) => {
+                    let occupant = internal_occupancy
+                        .get_mut(index)
+                        .ok_or(ModuleError::InvalidSlot)?;
+                    if occupant.replace(module.instance_id).is_some() {
+                        return Err(ModuleError::Occupied);
+                    }
+                }
+                ModuleSlot::Hardpoint(index) => {
+                    let hardpoint = hardpoints.get(index).ok_or(ModuleError::InvalidSlot)?;
+                    if hardpoint.module_instance_id != Some(module.instance_id) {
+                        return Err(ModuleError::OccupancyMismatch);
+                    }
+                }
+            }
+        }
+
+        for (index, hardpoint) in hardpoints.iter().enumerate() {
+            if hardpoint.definition_index != index {
+                return Err(ModuleError::OccupancyMismatch);
+            }
+            if let Some(instance_id) = hardpoint.module_instance_id
+                && !modules.iter().any(|module| {
+                    module.instance_id == instance_id && module.slot == ModuleSlot::Hardpoint(index)
+                })
+            {
+                return Err(ModuleError::OccupancyMismatch);
+            }
+        }
+
+        for stowed in &stowed_modules {
+            match stowed.module.slot {
+                ModuleSlot::Internal(_) => {
+                    if stowed.hardpoint.is_some() {
+                        return Err(ModuleError::OccupancyMismatch);
+                    }
+                }
+                ModuleSlot::Hardpoint(index) => {
+                    let hardpoint = stowed
+                        .hardpoint
+                        .as_ref()
+                        .ok_or(ModuleError::OccupancyMismatch)?;
+                    if index >= class.hardpoint_definitions.len()
+                        || hardpoint.definition_index != index
+                        || hardpoint.module_instance_id != Some(stowed.module.instance_id)
+                    {
+                        return Err(ModuleError::OccupancyMismatch);
+                    }
+                }
+            }
+        }
+
+        Ok(Self {
+            modules,
+            stowed_modules,
+            internal_occupancy,
+            hardpoints,
+            next_instance_id,
+        })
     }
 
     pub fn instances(&self) -> &[ModuleInstance] {
@@ -641,6 +738,41 @@ impl StationModuleInventory {
             modules: Vec::new(),
             next_instance_id: 1,
         }
+    }
+
+    pub fn next_instance_id(&self) -> u64 {
+        self.next_instance_id
+    }
+
+    /// Restore ordered station modules and their local counter after checking
+    /// uniqueness and definition validity.  Station-capacity and cross-entity
+    /// repair checks remain in their existing station-level rule functions.
+    pub fn from_runtime_parts(
+        modules: Vec<StationModuleInstance>,
+        next_instance_id: u64,
+    ) -> Result<Self, ModuleError> {
+        if next_instance_id == 0 {
+            return Err(ModuleError::InvalidRuntimeState);
+        }
+        let mut instance_ids = std::collections::BTreeSet::new();
+        for module in &modules {
+            if module.instance_id == 0
+                || module.instance_id >= next_instance_id
+                || !instance_ids.insert(module.instance_id)
+            {
+                return Err(ModuleError::InvalidRuntimeState);
+            }
+            validate_module_definition(module.definition)?;
+            if let Some(recipe) = module.production.recipe {
+                recipe
+                    .validate()
+                    .map_err(|_| ModuleError::InvalidDefinition)?;
+            }
+        }
+        Ok(Self {
+            modules,
+            next_instance_id,
+        })
     }
 
     pub fn add_module(
