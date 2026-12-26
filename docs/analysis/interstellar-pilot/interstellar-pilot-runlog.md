@@ -279,3 +279,59 @@ Nach dem Sandbox-Neustart waren die Repository-Dateien vollständig vorhanden, d
 cd analysis/interstellar-pilot
 sha256sum -c SHA256SUMS
 ```
+
+## Lauf 004 – `004-navpoint-concept-review`
+
+**Zeitpunkt:** 2026-12-26T07:02:07Z
+**Typ:** read-only Dokumenten- und Konzeptabgleich, keine neue Originalcode-Analyse
+**Ergebnis:** abgeschlossen und validiert; keine Funktionsstatus- oder Coverage-Änderung, kein `runtime_verified`
+
+### Ziel und Nicht-Ziele
+
+Verglichen wurden die 30 Navpoint-Schiffsvorschläge in zwölf Klassen aus `docs/ship-concepts.md` mit den vorhandenen lokalen Interstellar-Pilot-Dokumenten. Ziel war eine nachvollziehbare Trennung zwischen statisch dokumentierten Originalmechaniken, nur partiell ableitbaren Analogien und eigenen Navpoint-Konzepten.
+
+Nicht Ziel waren eine neue Dekompilierung, eine Änderung des Funktionskatalogs, eine Navpoint-Implementierung, dynamische Tests oder eine Hochstufung vorhandener Originalaussagen zu `runtime_verified` oder zu implementierten Navpoint-Features.
+
+### Eingaben und Werkzeugstand
+
+| Eingabe | Eindeutiger Stand / SHA-256 |
+| --- | --- |
+| Konzeptbasis `3e5b665a2a199a596576d615a2ad39d36ba405fd:docs/ship-concepts.md` vor dem Vergleichsabschnitt | `72a223d5e80225cd6b157f78237cd9374f629d4f08dfbf82744a4d06b847b40a` |
+| Sortiertes SHA-256-Manifest aus `docs/analysis/README.md` und den acht fachlichen Markdown-Dateien unter `docs/analysis/interstellar-pilot/` ohne das Runlog; anschließend SHA-256 über die Manifestzeilen | `3a873ecfc026bc6bea9dd6c5139b956eef8808fe71b6b787002d4acdef2d44e0` |
+| Bereits dokumentierte Original-APK 2.0.61/2061, nur als Referenz, nicht erneut verarbeitet | `37fc995e33a160d0d1667fc9d1d7d78854cefd4c5dba0c3a53a4c6b0a9f27dc7` |
+
+Gelesen wurden das Konzeptdokument, `docs/analysis/README.md` und alle neun Dateien unter `docs/analysis/interstellar-pilot/`; das Runlog diente zusätzlich als Formatreferenz. Verwendet wurden die drei read-only Subagenten `ip-compare-combat`, `ip-compare-economy` und `ip-compare-special` sowie manuelle `read_file`- und `grep`-Stichproben. Ein direkt ausgeführter Python-Validator prüfte Dokumentstruktur und Links. Es wurden keine Skripte, Kataloge oder Binärdateien erzeugt oder verändert.
+
+### Funktionsumfang und Statustrennung
+
+Es wurden **keine neuen Funktions-IDs oder Überladungen semantisch bearbeitet**. Die folgende Trennung bezieht sich auf diesen Dokumentenabgleich und verändert keine Katalogeinträge:
+
+| Kategorie | Ergebnis in diesem Lauf |
+| --- | --- |
+| `inventory` | Konzeptdokument und lokale Dokumentationsbasis gelesen und als Vergleichseingaben inventarisiert; keine neue Funktionsinventarisierung. |
+| `partial` | Zahlreiche Schiffsideen besitzen nur Baustein- oder Analogie-Übereinstimmungen. Diese sind im Konzeptdokument als **P** gekennzeichnet; daraus entstehen keine neuen `partial`-Funktionsstatus. |
+| `static_verified` | Keine neue Funktion auf diesen Status gesetzt. Zentrale bereits vorhandene Textaussagen zu Reichweite/Arc, Hull-Flags, Mining, Stationsarten, Cloak und Schiffshangars wurden stichprobenartig gegen die lokalen Dateien geprüft. |
+| `runtime_verified` | **0 neu und insgesamt unverändert 0.** Es fanden keine dynamischen Original- oder Navpoint-Tests statt. |
+| `excluded` | APK, Assembly, Unity-Assets und Gerätetests waren für diesen reinen Dokumentenvergleich ausgeschlossen. Der Katalog-`excluded`-Stand bleibt unverändert. |
+| `blocked` | Kein neuer technischer Blocker. **NF** bedeutet ausschließlich „im lokalen Dokumentenkorpus nicht gefunden“ und wird nicht als `blocked` oder als nachgewiesene Nicht-Existenz im Original gewertet. |
+
+### Zentrale Ergebnisse
+
+- Die stärksten statischen Anknüpfungspunkte sind Asteroiden-Mining, CargoTrader und Courier, Turrets/Firing Arcs, Missiles und Point Defence, Cloak/Detection Radius, schiffsseitige Hangars sowie Flotten-/Eskortenlogik.
+- Die 30 konkreten Navpoint-Namen und ihre F/T/M/U-Layouts sind in den Originaldokumenten nicht belegt. Funktionsanalogien werden deshalb nicht als Bestätigung eigener Original-Schiffsklassen interpretiert.
+- **Gassammler**, treibstoffspezifische **Tankschiffe**, universelle **U-Hardpoints**, **Glaskannen** als Archetyp und eine vollständige **Minenabwehr** bleiben eigene Navpoint-Konzepte beziehungsweise nur partielle Ableitungen.
+- Der dokumentierte originale Reichweitenpfad verwendet X/Z ohne Y und strikte Grenzen. Navpoint verwendet dagegen verbindlich vollen 3D-Abstand einschließlich Y und inklusive Grenzen.
+- Die originale Doku beschreibt zufällige Schadensmodelle und Schilde; das aktuelle Navpoint-M2 verwendet deterministischen Schaden pro Salve und besitzt noch keine Projektile oder Schildsegmente.
+- Die originale Geschwindigkeitsformel verwendet Masse, aber eine allgemeine Cargo-Ladung→`Unit.Mass`-Kopplung wurde im Korpus nicht gefunden. Navpoints ausdrückliche `total_mass`- und `mass_factor`-Regel ist eine eigene M2-Festlegung.
+
+### Ausgabe, Hashes und Validierung
+
+Der Vergleich ist im Abschnitt **„Abgleich mit der Interstellar-Pilot-Dokumentation“** in [`docs/ship-concepts.md`](../../ship-concepts.md) gespeichert.
+
+| Ausgabe | SHA-256 |
+| --- | --- |
+| `docs/ship-concepts.md` inklusive Konzepten und Vergleich | `bdf00e63fe348d5022bd388066c70d4bbebb6a56caa1d0613aba5a7f1fb00806` |
+
+Validiert wurden zwölf Klassen, 30 fortlaufend nummerierte und eindeutige Schiffe, jeweils 30 Rollen-/Funktions-/Hardpoint-Felder, lokale Linkziele, das Fehlen nachgestellter Leerzeichen und `git diff --check`. Zentrale Fundstellen wurden zusätzlich manuell in den Komponenten-, Docking-, APK- und Wirtschaftsdokumenten gelesen. Katalogvalidatoren wurden nicht ausgeführt, weil weder Katalog noch maschinelle Nachweise geändert wurden.
+
+**Coverage-Änderung:** keine. Der Stand bleibt `20.691 inventory`, `5 partial`, `72 static_verified`, `0 runtime_verified` und `53.305 excluded`. Frühere Befunde wurden nicht korrigiert oder umgewertet; offene virtuelle, dynamische und Ende-zu-Ende-Abhängigkeiten bleiben in der bestehenden Restliste.
