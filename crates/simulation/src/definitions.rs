@@ -1,0 +1,1418 @@
+//! Immutable M2 content definitions.
+//!
+//! Definitions contain no entity references and no mutable runtime state.  The
+//! static tables in this module are the content boundary for the simulation;
+//! instances live in [`crate::modules`], [`crate::energy`], and
+//! [`crate::cargo`].
+//!
+//! All angles are radians, all distances are world units, masses are mass
+//! units, and all energy demands/productions are energy units per second.
+//! Ship-local coordinates use **-Z as forward, +Y as up, and +X as right**.
+//! Consequently a hardpoint's `local_position` is a muzzle offset in that
+//! basis and `local_direction` is its initial aim direction in the same basis.
+
+use bevy_math::Vec3;
+use core::ops::Deref;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ShipClassId {
+    Standard,
+    Scout,
+    Hauler,
+}
+
+impl ShipClassId {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Standard => "standard",
+            Self::Scout => "scout",
+            Self::Hauler => "hauler",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ModuleType {
+    Engine,
+    Generator,
+    Capacitor,
+    Cargo,
+    Weapon,
+    Repair,
+    Production,
+    Defense,
+    Utility,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ModuleSize {
+    Small,
+    Medium,
+    Large,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HardpointType {
+    /// A visible external mount.  The mounted module determines whether it is
+    /// fixed or rotating; an external fixed weapon never rotates.
+    External,
+    /// An internal, fixed-forward weapon mount.
+    FixedForward,
+    /// A visible mount with finite yaw/pitch rotation.
+    RotatingTurret,
+}
+
+/// The order is intentional: it is the energy allocation priority order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum EnergyPriority {
+    Propulsion = 0,
+    WeaponsDefense = 1,
+    RepairProduction = 2,
+    Other = 3,
+}
+
+impl EnergyPriority {
+    pub const fn for_module(module_type: ModuleType) -> Self {
+        match module_type {
+            ModuleType::Engine => Self::Propulsion,
+            ModuleType::Weapon | ModuleType::Defense => Self::WeaponsDefense,
+            ModuleType::Repair | ModuleType::Production => Self::RepairProduction,
+            ModuleType::Generator
+            | ModuleType::Capacitor
+            | ModuleType::Cargo
+            | ModuleType::Utility => Self::Other,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct FlightDefinition {
+    pub acceleration: f32,
+    pub max_speed: f32,
+    pub brake_deceleration: f32,
+    pub brake_input_deceleration: f32,
+    pub turn_speed: f32,
+    pub pitch_speed: f32,
+    pub max_pitch: f32,
+}
+
+impl FlightDefinition {
+    pub const STANDARD: Self = Self {
+        acceleration: 240.0,
+        max_speed: 160.0,
+        brake_deceleration: 80.0,
+        brake_input_deceleration: 240.0,
+        turn_speed: 2.5,
+        pitch_speed: 1.8,
+        max_pitch: 1.2,
+    };
+
+    pub const SCOUT: Self = Self {
+        acceleration: 280.0,
+        max_speed: 190.0,
+        brake_deceleration: 90.0,
+        brake_input_deceleration: 260.0,
+        turn_speed: 3.1,
+        pitch_speed: 2.1,
+        max_pitch: 1.25,
+    };
+
+    pub const HAULER: Self = Self {
+        acceleration: 170.0,
+        max_speed: 120.0,
+        brake_deceleration: 60.0,
+        brake_input_deceleration: 180.0,
+        turn_speed: 1.7,
+        pitch_speed: 1.2,
+        max_pitch: 1.0,
+    };
+}
+
+impl Default for FlightDefinition {
+    fn default() -> Self {
+        Self::STANDARD
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct EngineDefinition {
+    /// Idle demand is present whenever the ship is undocked, including neutral
+    /// throttle.  It is not an additional brake coefficient.
+    pub idle_demand: f32,
+    pub thrust_demand: f32,
+    pub maneuver_demand: f32,
+}
+
+impl EngineDefinition {
+    pub const STANDARD: Self = Self {
+        idle_demand: 6.0,
+        thrust_demand: 48.0,
+        maneuver_demand: 18.0,
+    };
+
+    pub const SCOUT: Self = Self {
+        idle_demand: 5.0,
+        thrust_demand: 40.0,
+        maneuver_demand: 15.0,
+    };
+
+    pub const HAULER: Self = Self {
+        idle_demand: 8.0,
+        thrust_demand: 60.0,
+        maneuver_demand: 20.0,
+    };
+
+    /// The exact M2 propulsion request formula.  Inputs are expected to be
+    /// normalized by the controller; absolute values are used deliberately so
+    /// braking and either steering direction have the same documented demand.
+    pub fn propulsion_demand(&self, throttle: f32, turn: f32, pitch: f32) -> f32 {
+        self.idle_demand
+            + throttle.abs() * self.thrust_demand
+            + (turn.abs() + pitch.abs()) * self.maneuver_demand
+    }
+}
+
+impl Default for EngineDefinition {
+    fn default() -> Self {
+        Self::STANDARD
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct FiringArc {
+    pub min_range: f32,
+    pub max_range: f32,
+    pub yaw_half_angle: f32,
+    pub pitch_half_angle: f32,
+}
+
+impl FiringArc {
+    /// Inclusive 3D range and angular boundaries.  `yaw` and `pitch` are
+    /// measured in the hardpoint-local -Z/+Y/+X basis described above.
+    pub fn contains(&self, distance: f32, yaw: f32, pitch: f32) -> bool {
+        distance.is_finite()
+            && yaw.is_finite()
+            && pitch.is_finite()
+            && self.contains_range(distance)
+            && inclusive_angle_le(yaw.abs(), self.yaw_half_angle)
+            && inclusive_angle_le(pitch.abs(), self.pitch_half_angle)
+    }
+
+    /// Inclusive range with only a few-ulp allowance for geometric roundoff.
+    /// This does not turn a meaningful just-outside value into a hit.
+    pub fn contains_range(&self, distance: f32) -> bool {
+        distance.is_finite()
+            && inclusive_ge(distance, self.min_range)
+            && inclusive_le(distance, self.max_range)
+    }
+
+    /// Test a direction without discarding Y.  The direction is normalized
+    /// only for angle calculation; `distance` remains the full 3D distance.
+    /// At the exact poles yaw is undefined, so it is deterministically zero;
+    /// this lets a pure-+Y/-Y boundary be governed by the pitch arc alone.
+    pub fn contains_local_direction(&self, local_direction: Vec3, distance: f32) -> bool {
+        let direction = local_direction.normalize_or_zero();
+        if direction == Vec3::ZERO {
+            return false;
+        }
+        let (yaw, pitch) = local_yaw_pitch(direction);
+        self.contains(distance, yaw, pitch)
+    }
+
+    /// Check only the angular part of this arc in the canonical -Z/+Y/+X
+    /// frame.  Range is deliberately checked separately by the weapon solver.
+    pub fn contains_direction(&self, local_direction: Vec3) -> bool {
+        let direction = local_direction.normalize_or_zero();
+        if direction == Vec3::ZERO {
+            return false;
+        }
+        let (yaw, pitch) = local_yaw_pitch(direction);
+        yaw.is_finite()
+            && pitch.is_finite()
+            && inclusive_angle_le(yaw.abs(), self.yaw_half_angle)
+            && inclusive_angle_le(pitch.abs(), self.pitch_half_angle)
+    }
+}
+
+fn roundoff_allowance(first: f32, second: f32) -> f32 {
+    // Two ulps at the scale of the comparison.  An exact zero boundary gets
+    // no allowance: a nonzero angle/range must not become valid merely because
+    // the boundary itself is zero.
+    let scale = first.abs().max(second.abs());
+    if scale == 0.0 {
+        0.0
+    } else {
+        f32::EPSILON * scale * 2.0
+    }
+}
+
+fn inclusive_le(value: f32, boundary: f32) -> bool {
+    value.is_finite()
+        && boundary.is_finite()
+        && value <= boundary + roundoff_allowance(value, boundary)
+}
+
+fn inclusive_ge(value: f32, boundary: f32) -> bool {
+    value.is_finite()
+        && boundary.is_finite()
+        && value + roundoff_allowance(value, boundary) >= boundary
+}
+
+fn inclusive_angle_le(value: f32, boundary: f32) -> bool {
+    boundary >= 0.0 && inclusive_le(value, boundary)
+}
+
+impl Default for FiringArc {
+    fn default() -> Self {
+        Self {
+            min_range: 0.0,
+            max_range: 0.0,
+            yaw_half_angle: 0.0,
+            pitch_half_angle: 0.0,
+        }
+    }
+}
+
+/// Canonical local angles: yaw is positive toward +X and pitch is positive
+/// toward +Y.  The explicit pole case avoids `atan2(0, -0)` making a vertical
+/// target appear to be behind the mount.
+pub fn local_yaw_pitch(direction: Vec3) -> (f32, f32) {
+    let direction = direction.normalize_or_zero();
+    if direction == Vec3::ZERO {
+        return (f32::NAN, f32::NAN);
+    }
+    let horizontal = direction.x.hypot(direction.z);
+    let yaw = if horizontal == 0.0 {
+        0.0
+    } else {
+        direction.x.atan2(-direction.z)
+    };
+    let pitch = direction.y.atan2(horizontal);
+    (yaw, pitch)
+}
+
+/// Direction from canonical local yaw/pitch angles.
+pub fn direction_from_local_yaw_pitch(yaw: f32, pitch: f32) -> Vec3 {
+    let (sin_pitch, cos_pitch) = pitch.sin_cos();
+    let (sin_yaw, cos_yaw) = yaw.sin_cos();
+    Vec3::new(sin_yaw * cos_pitch, sin_pitch, -cos_yaw * cos_pitch)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct WeaponDefinition {
+    pub id: &'static str,
+    pub charge_time_seconds: f32,
+    pub cooldown_seconds: f32,
+    pub ammo_capacity: u32,
+    pub damage: f32,
+    /// Whether this weapon requires a rotating external/turret mount.  Fixed
+    /// weapons use false and always fire along ship forward.
+    pub rotating: bool,
+    /// Energy removed from the capacitor by the *charging* operation through
+    /// the prioritized `EnergyState` allocation.  It is not drawn again at
+    /// firing; the allocated amount is stored on the hardpoint instance.
+    pub charge_energy: f32,
+    /// Additional energy required for a shot.  Current definitions use zero:
+    /// charging pays for the shot, and firing never draws from the capacitor
+    /// again.  The solver folds a nonzero value into the same prioritized
+    /// stored-charge ledger rather than bypassing allocation at firing.
+    pub shot_energy: f32,
+}
+
+impl WeaponDefinition {
+    pub const fn charge_time(&self) -> f32 {
+        self.charge_time_seconds
+    }
+
+    /// Total energy that must have been allocated into the mount's local
+    /// charge store before it can fire.  For all current content this is
+    /// exactly `charge_energy`, because `shot_energy` is zero.
+    pub fn required_charge_energy(&self) -> f32 {
+        self.charge_energy + self.shot_energy
+    }
+
+    pub const fn cooldown(&self) -> f32 {
+        self.cooldown_seconds
+    }
+
+    pub const fn ammo(&self) -> u32 {
+        self.ammo_capacity
+    }
+
+    pub const fn is_rotating(&self) -> bool {
+        self.rotating
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct HardpointDefinition {
+    pub id: &'static str,
+    pub hardpoint_type: HardpointType,
+    pub local_position: Vec3,
+    /// Initial/muzzle direction in ship-local coordinates (-Z forward).
+    pub local_direction: Vec3,
+    pub accepted_module_types: &'static [ModuleType],
+    pub accepted_sizes: &'static [ModuleSize],
+    /// Empty means that every compatible weapon definition is accepted.
+    pub accepted_weapon_ids: &'static [&'static str],
+    pub firing_arc: FiringArc,
+    /// Zero for fixed/external-fixed mounts; finite nonzero rad/s for
+    /// RotatingTurret and external turret mounts.  This distinguishes external
+    /// fixed weapons from external turrets without any runtime target state.
+    pub rotation_speed: f32,
+    /// Maximum aim error in radians for the later firing check.
+    pub aim_tolerance: f32,
+    /// Default weapon content for renderers/content tools.  Runtime occupancy
+    /// and aim state never live here.
+    pub weapon: Option<&'static WeaponDefinition>,
+}
+
+impl Deref for HardpointDefinition {
+    type Target = FiringArc;
+
+    fn deref(&self) -> &Self::Target {
+        &self.firing_arc
+    }
+}
+
+impl HardpointDefinition {
+    pub const fn arc(&self) -> &FiringArc {
+        &self.firing_arc
+    }
+
+    pub fn accepts(&self, module: &ModuleDefinition) -> bool {
+        validate_hardpoint_rest(self).is_ok()
+            && self.accepted_module_types.contains(&module.module_type)
+            && self.accepted_sizes.contains(&module.size)
+            && module
+                .compatible_hardpoint_types
+                .contains(&self.hardpoint_type)
+            && match (self.accepted_weapon_ids.is_empty(), module.weapon) {
+                (true, _) => true,
+                (false, Some(weapon)) => self.accepted_weapon_ids.contains(&weapon.id),
+                (false, None) => false,
+            }
+            && module
+                .weapon
+                .is_none_or(|weapon| weapon.rotating == self.is_rotating())
+    }
+
+    pub const fn is_rotating(&self) -> bool {
+        matches!(self.hardpoint_type, HardpointType::RotatingTurret)
+            || (matches!(self.hardpoint_type, HardpointType::External) && self.rotation_speed > 0.0)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HardpointRestError {
+    NonCanonicalFixedRest,
+    InvalidDirection,
+}
+
+/// Fixed weapons fire along canonical ship -Z, so a rotated fixed rest frame
+/// cannot be allowed to give their arc a different meaning from their shot.
+/// Rotating mounts may retain an arbitrary finite rest direction.
+pub fn validate_hardpoint_rest(definition: &HardpointDefinition) -> Result<(), HardpointRestError> {
+    let direction = definition.local_direction;
+    if !direction.is_finite() || direction.length_squared() <= 0.0 {
+        return Err(HardpointRestError::InvalidDirection);
+    }
+    if definition.is_rotating() {
+        return Ok(());
+    }
+    let normalized = direction.normalize();
+    if (normalized - Vec3::NEG_Z).length_squared() > 1e-12 {
+        return Err(HardpointRestError::NonCanonicalFixedRest);
+    }
+    Ok(())
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ModuleSlotDefinition {
+    pub id: &'static str,
+    pub accepted_module_types: &'static [ModuleType],
+    pub accepted_sizes: &'static [ModuleSize],
+}
+
+impl ModuleSlotDefinition {
+    pub fn accepts(&self, module: &ModuleDefinition) -> bool {
+        self.accepted_module_types.contains(&module.module_type)
+            && self.accepted_sizes.contains(&module.size)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ModuleSlot {
+    Internal(usize),
+    Hardpoint(usize),
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ActivationRules {
+    pub default_active: bool,
+    pub docked_only: bool,
+    pub requires_energy: bool,
+}
+
+impl ActivationRules {
+    pub const ACTIVE: Self = Self {
+        default_active: true,
+        docked_only: false,
+        requires_energy: true,
+    };
+
+    pub const PASSIVE: Self = Self {
+        default_active: true,
+        docked_only: false,
+        requires_energy: false,
+    };
+
+    pub const DISABLED: Self = Self {
+        default_active: false,
+        docked_only: false,
+        requires_energy: true,
+    };
+
+    pub const DOCKED_DISABLED: Self = Self {
+        default_active: false,
+        docked_only: true,
+        requires_energy: true,
+    };
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ModuleDefinition {
+    pub id: &'static str,
+    pub module_type: ModuleType,
+    pub size: ModuleSize,
+    pub mass: f32,
+    pub hull_max: f32,
+    /// Continuous demand in energy units/second while active.  Propulsion's
+    /// class engine request is separate; the standard engine module therefore
+    /// has zero continuous demand and cannot double-charge the engine.
+    pub energy_demand: f32,
+    pub energy_production: f32,
+    pub capacitor_capacity: f32,
+    pub cargo_volume_capacity: f32,
+    pub cargo_mass_capacity: f32,
+    /// Content-facing priority declaration.  Runtime request builders use
+    /// `EnergyPriority::for_module(module_type)` as the authoritative tier.
+    pub priority: EnergyPriority,
+    /// Stable content order used inside an energy priority tier.
+    pub definition_order: usize,
+    pub compatible_hardpoint_types: &'static [HardpointType],
+    pub activation_rules: ActivationRules,
+    pub weapon: Option<&'static WeaponDefinition>,
+}
+
+impl ModuleDefinition {
+    pub fn priority(&self) -> EnergyPriority {
+        EnergyPriority::for_module(self.module_type)
+    }
+
+    pub const fn is_weapon(&self) -> bool {
+        matches!(self.module_type, ModuleType::Weapon | ModuleType::Defense)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct CargoClassDefinition {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub unit_volume: f32,
+    pub unit_mass: f32,
+    /// Density multiplier for this cargo class.  It is 1.0 for the standard
+    /// classes; an empty standard hold still has ship mass_factor exactly 1.
+    pub mass_factor: f32,
+}
+
+impl CargoClassDefinition {
+    pub fn volume(&self, quantity: f32) -> f32 {
+        quantity * self.unit_volume
+    }
+
+    pub fn mass(&self, quantity: f32) -> f32 {
+        quantity * self.unit_mass * self.mass_factor
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct CargoCapacity {
+    pub volume: f32,
+    pub mass: f32,
+}
+
+impl CargoCapacity {
+    pub const UNLIMITED: Self = Self {
+        volume: f32::INFINITY,
+        mass: f32::INFINITY,
+    };
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct StandardLoadoutEntry {
+    pub module: &'static ModuleDefinition,
+    pub slot: ModuleSlot,
+    /// Weapons use false here so legacy sectors have no active weapon draw or
+    /// target acquisition.  The instances are nevertheless installed and
+    /// included in reference mass.
+    pub active: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ShipClassDefinition {
+    pub id: ShipClassId,
+    pub name: &'static str,
+    pub hull_max: f32,
+    /// Dry hull/non-module mass.  The class engine definition is the static
+    /// propulsion specification; every installed engine/module mass, including
+    /// the standard engine entry, is added separately in reference_mass.
+    pub mass_dry: f32,
+    /// dry mass + every module in `standard_loadout`, with empty cargo.
+    pub reference_mass: f32,
+    pub cargo_capacity: CargoCapacity,
+    /// Integrated capacitor/generator values; installed modules add to these.
+    pub energy_capacity: f32,
+    pub energy_production: f32,
+    pub flight: FlightDefinition,
+    pub engine_definition: EngineDefinition,
+    pub hardpoint_definitions: &'static [HardpointDefinition],
+    pub internal_slots: &'static [ModuleSlotDefinition],
+    pub standard_loadout: &'static [StandardLoadoutEntry],
+}
+
+impl Deref for ShipClassDefinition {
+    type Target = FlightDefinition;
+
+    fn deref(&self) -> &Self::Target {
+        &self.flight
+    }
+}
+
+impl ShipClassDefinition {
+    pub fn standard_module_mass(&self) -> f32 {
+        self.standard_loadout
+            .iter()
+            .map(|entry| entry.module.mass)
+            .sum()
+    }
+
+    pub fn standard_cargo_capacity(&self) -> CargoCapacity {
+        let mut capacity = self.cargo_capacity;
+        for entry in self.standard_loadout {
+            capacity.volume += entry.module.cargo_volume_capacity;
+            capacity.mass += entry.module.cargo_mass_capacity;
+        }
+        capacity
+    }
+
+    pub fn standard_energy_capacity(&self) -> f32 {
+        self.energy_capacity
+            + self
+                .standard_loadout
+                .iter()
+                .map(|entry| entry.module.capacitor_capacity)
+                .sum::<f32>()
+    }
+
+    pub fn standard_energy_production(&self) -> f32 {
+        self.energy_production
+            + self
+                .standard_loadout
+                .iter()
+                .filter(|entry| entry.active)
+                .map(|entry| entry.module.energy_production)
+                .sum::<f32>()
+    }
+}
+
+// Shared compatibility tables keep the static definitions readable and make
+// the accepted types/sizes explicit and auditable.
+pub static ALL_SIZES: &[ModuleSize] = &[ModuleSize::Small, ModuleSize::Medium, ModuleSize::Large];
+pub static SMALL_MEDIUM: &[ModuleSize] = &[ModuleSize::Small, ModuleSize::Medium];
+pub static MEDIUM_LARGE: &[ModuleSize] = &[ModuleSize::Medium, ModuleSize::Large];
+pub static ENGINE_TYPES: &[ModuleType] = &[ModuleType::Engine];
+pub static GENERATOR_TYPES: &[ModuleType] = &[ModuleType::Generator];
+pub static CAPACITOR_TYPES: &[ModuleType] = &[ModuleType::Capacitor];
+pub static CARGO_TYPES: &[ModuleType] = &[ModuleType::Cargo];
+pub static WEAPON_TYPES: &[ModuleType] = &[ModuleType::Weapon];
+pub static DEFENSE_TYPES: &[ModuleType] = &[ModuleType::Defense];
+pub static REPAIR_TYPES: &[ModuleType] = &[ModuleType::Repair];
+pub static PRODUCTION_TYPES: &[ModuleType] = &[ModuleType::Production];
+pub static UTILITY_TYPES: &[ModuleType] = &[ModuleType::Utility];
+pub static FIXED_WEAPON_MOUNTS: &[HardpointType] =
+    &[HardpointType::FixedForward, HardpointType::External];
+pub static TURRET_MOUNTS: &[HardpointType] =
+    &[HardpointType::External, HardpointType::RotatingTurret];
+pub static ALL_WEAPON_MOUNTS: &[HardpointType] = &[
+    HardpointType::FixedForward,
+    HardpointType::External,
+    HardpointType::RotatingTurret,
+];
+pub static NO_MOUNTS: &[HardpointType] = &[];
+pub static NO_WEAPON_IDS: &[&str] = &[];
+pub static FIXED_WEAPON_IDS: &[&str] = &["fixed_pulse"];
+pub static TURRET_WEAPON_IDS: &[&str] = &["turret_pulse"];
+pub static ALL_PULSE_WEAPON_IDS: &[&str] = &["fixed_pulse", "turret_pulse"];
+
+pub static FIXED_PULSE_WEAPON: WeaponDefinition = WeaponDefinition {
+    id: "fixed_pulse",
+    charge_time_seconds: 0.75,
+    cooldown_seconds: 0.35,
+    ammo_capacity: 120,
+    damage: 12.0,
+    rotating: false,
+    charge_energy: 8.0,
+    shot_energy: 0.0,
+};
+
+pub static TURRET_PULSE_WEAPON: WeaponDefinition = WeaponDefinition {
+    id: "turret_pulse",
+    charge_time_seconds: 1.1,
+    cooldown_seconds: 0.55,
+    ammo_capacity: 80,
+    damage: 18.0,
+    rotating: true,
+    charge_energy: 12.0,
+    shot_energy: 0.0,
+};
+
+pub static ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "standard_engine",
+    module_type: ModuleType::Engine,
+    size: ModuleSize::Medium,
+    mass: 120.0,
+    hull_max: 80.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Propulsion,
+    definition_order: 0,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::ACTIVE,
+    weapon: None,
+};
+
+pub static GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "standard_generator",
+    module_type: ModuleType::Generator,
+    size: ModuleSize::Medium,
+    mass: 80.0,
+    hull_max: 40.0,
+    energy_demand: 0.0,
+    energy_production: 60.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Other,
+    definition_order: 1,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::ACTIVE,
+    weapon: None,
+};
+
+pub static CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "standard_capacitor",
+    module_type: ModuleType::Capacitor,
+    size: ModuleSize::Medium,
+    mass: 60.0,
+    hull_max: 30.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 120.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Other,
+    definition_order: 2,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::PASSIVE,
+    weapon: None,
+};
+
+pub static CARGO_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "standard_cargo",
+    module_type: ModuleType::Cargo,
+    size: ModuleSize::Medium,
+    mass: 40.0,
+    hull_max: 20.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 140.0,
+    cargo_mass_capacity: 140.0,
+    priority: EnergyPriority::Other,
+    definition_order: 3,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::PASSIVE,
+    weapon: None,
+};
+
+pub static FIXED_WEAPON_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "fixed_pulse_module",
+    module_type: ModuleType::Weapon,
+    size: ModuleSize::Small,
+    mass: 50.0,
+    hull_max: 25.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::WeaponsDefense,
+    definition_order: 4,
+    compatible_hardpoint_types: FIXED_WEAPON_MOUNTS,
+    activation_rules: ActivationRules::DISABLED,
+    weapon: Some(&FIXED_PULSE_WEAPON),
+};
+
+pub static TURRET_WEAPON_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "turret_pulse_module",
+    module_type: ModuleType::Weapon,
+    size: ModuleSize::Small,
+    mass: 70.0,
+    hull_max: 35.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::WeaponsDefense,
+    definition_order: 5,
+    compatible_hardpoint_types: TURRET_MOUNTS,
+    activation_rules: ActivationRules::DISABLED,
+    weapon: Some(&TURRET_PULSE_WEAPON),
+};
+
+// Alternate-class modules are separate immutable content, rather than
+// mutating the standard tables at runtime.
+pub static SCOUT_ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "scout_engine",
+    module_type: ModuleType::Engine,
+    size: ModuleSize::Small,
+    mass: 90.0,
+    hull_max: 60.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Propulsion,
+    definition_order: 10,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::ACTIVE,
+    weapon: None,
+};
+
+pub static SCOUT_GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "scout_generator",
+    module_type: ModuleType::Generator,
+    size: ModuleSize::Small,
+    mass: 60.0,
+    hull_max: 30.0,
+    energy_demand: 0.0,
+    energy_production: 50.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Other,
+    definition_order: 11,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::ACTIVE,
+    weapon: None,
+};
+
+pub static SCOUT_CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "scout_capacitor",
+    module_type: ModuleType::Capacitor,
+    size: ModuleSize::Small,
+    mass: 40.0,
+    hull_max: 20.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 40.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Other,
+    definition_order: 12,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::PASSIVE,
+    weapon: None,
+};
+
+pub static SCOUT_CARGO_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "scout_cargo",
+    module_type: ModuleType::Cargo,
+    size: ModuleSize::Small,
+    mass: 20.0,
+    hull_max: 10.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 60.0,
+    cargo_mass_capacity: 60.0,
+    priority: EnergyPriority::Other,
+    definition_order: 13,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::PASSIVE,
+    weapon: None,
+};
+
+pub static SCOUT_FIXED_WEAPON_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "scout_fixed_pulse_module",
+    module_type: ModuleType::Weapon,
+    size: ModuleSize::Small,
+    mass: 40.0,
+    hull_max: 20.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::WeaponsDefense,
+    definition_order: 14,
+    compatible_hardpoint_types: FIXED_WEAPON_MOUNTS,
+    activation_rules: ActivationRules::DISABLED,
+    weapon: Some(&FIXED_PULSE_WEAPON),
+};
+
+pub static HAULER_ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "hauler_engine",
+    module_type: ModuleType::Engine,
+    size: ModuleSize::Large,
+    mass: 180.0,
+    hull_max: 140.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Propulsion,
+    definition_order: 20,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::ACTIVE,
+    weapon: None,
+};
+
+pub static HAULER_GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "hauler_generator",
+    module_type: ModuleType::Generator,
+    size: ModuleSize::Large,
+    mass: 120.0,
+    hull_max: 80.0,
+    energy_demand: 0.0,
+    energy_production: 80.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Other,
+    definition_order: 21,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::ACTIVE,
+    weapon: None,
+};
+
+pub static HAULER_CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "hauler_capacitor",
+    module_type: ModuleType::Capacitor,
+    size: ModuleSize::Large,
+    mass: 100.0,
+    hull_max: 60.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 160.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Other,
+    definition_order: 22,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::PASSIVE,
+    weapon: None,
+};
+
+pub static HAULER_CARGO_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "hauler_cargo",
+    module_type: ModuleType::Cargo,
+    size: ModuleSize::Large,
+    mass: 120.0,
+    hull_max: 80.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 300.0,
+    cargo_mass_capacity: 300.0,
+    priority: EnergyPriority::Other,
+    definition_order: 23,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::PASSIVE,
+    weapon: None,
+};
+
+// A small set of non-standard modules gives the follow-up station/combat agent
+// real definitions to instantiate without changing the standard baseline.
+pub static REPAIR_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "repair_bay",
+    module_type: ModuleType::Repair,
+    size: ModuleSize::Medium,
+    mass: 90.0,
+    hull_max: 40.0,
+    energy_demand: 24.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::RepairProduction,
+    definition_order: 30,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::DOCKED_DISABLED,
+    weapon: None,
+};
+
+pub static PRODUCTION_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "production_bay",
+    module_type: ModuleType::Production,
+    size: ModuleSize::Large,
+    mass: 160.0,
+    hull_max: 70.0,
+    energy_demand: 32.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::RepairProduction,
+    definition_order: 31,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::DOCKED_DISABLED,
+    weapon: None,
+};
+
+pub static DEFENSE_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "station_defense",
+    module_type: ModuleType::Defense,
+    size: ModuleSize::Medium,
+    mass: 110.0,
+    hull_max: 50.0,
+    energy_demand: 16.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::WeaponsDefense,
+    definition_order: 32,
+    compatible_hardpoint_types: TURRET_MOUNTS,
+    activation_rules: ActivationRules::DISABLED,
+    weapon: Some(&TURRET_PULSE_WEAPON),
+};
+
+pub static MODULE_DEFINITIONS: &[&ModuleDefinition] = &[
+    &ENGINE_MODULE,
+    &GENERATOR_MODULE,
+    &CAPACITOR_MODULE,
+    &CARGO_MODULE,
+    &FIXED_WEAPON_MODULE,
+    &TURRET_WEAPON_MODULE,
+    &SCOUT_ENGINE_MODULE,
+    &SCOUT_GENERATOR_MODULE,
+    &SCOUT_CAPACITOR_MODULE,
+    &SCOUT_CARGO_MODULE,
+    &SCOUT_FIXED_WEAPON_MODULE,
+    &HAULER_ENGINE_MODULE,
+    &HAULER_GENERATOR_MODULE,
+    &HAULER_CAPACITOR_MODULE,
+    &HAULER_CARGO_MODULE,
+    &REPAIR_MODULE,
+    &PRODUCTION_MODULE,
+    &DEFENSE_MODULE,
+];
+
+pub static STANDARD_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
+    ModuleSlotDefinition {
+        id: "standard_engine_bay",
+        accepted_module_types: ENGINE_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+    },
+    ModuleSlotDefinition {
+        id: "standard_generator_bay",
+        accepted_module_types: GENERATOR_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+    },
+    ModuleSlotDefinition {
+        id: "standard_capacitor_bay",
+        accepted_module_types: CAPACITOR_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+    },
+    ModuleSlotDefinition {
+        id: "standard_cargo_bay",
+        accepted_module_types: CARGO_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+    },
+    ModuleSlotDefinition {
+        id: "standard_utility_bay",
+        accepted_module_types: UTILITY_TYPES,
+        accepted_sizes: ALL_SIZES,
+    },
+];
+
+pub static SCOUT_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
+    ModuleSlotDefinition {
+        id: "scout_engine_bay",
+        accepted_module_types: ENGINE_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+    },
+    ModuleSlotDefinition {
+        id: "scout_generator_bay",
+        accepted_module_types: GENERATOR_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+    },
+    ModuleSlotDefinition {
+        id: "scout_capacitor_bay",
+        accepted_module_types: CAPACITOR_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+    },
+    ModuleSlotDefinition {
+        id: "scout_cargo_bay",
+        accepted_module_types: CARGO_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+    },
+];
+
+pub static HAULER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
+    ModuleSlotDefinition {
+        id: "hauler_engine_bay",
+        accepted_module_types: ENGINE_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+    },
+    ModuleSlotDefinition {
+        id: "hauler_generator_bay",
+        accepted_module_types: GENERATOR_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+    },
+    ModuleSlotDefinition {
+        id: "hauler_capacitor_bay",
+        accepted_module_types: CAPACITOR_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+    },
+    ModuleSlotDefinition {
+        id: "hauler_cargo_bay",
+        accepted_module_types: CARGO_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+    },
+    ModuleSlotDefinition {
+        id: "hauler_repair_bay",
+        accepted_module_types: REPAIR_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+    },
+    ModuleSlotDefinition {
+        id: "hauler_production_bay",
+        accepted_module_types: PRODUCTION_TYPES,
+        accepted_sizes: LARGE_ONLY,
+    },
+];
+
+pub static LARGE_ONLY: &[ModuleSize] = &[ModuleSize::Large];
+
+pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
+    HardpointDefinition {
+        id: "standard_fixed_forward",
+        hardpoint_type: HardpointType::FixedForward,
+        local_position: Vec3::new(0.0, -0.5, -14.5),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+        accepted_weapon_ids: FIXED_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 0.0,
+            max_range: 500.0,
+            yaw_half_angle: 0.26,
+            pitch_half_angle: 0.18,
+        },
+        rotation_speed: 0.0,
+        aim_tolerance: 0.0,
+        weapon: Some(&FIXED_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "standard_external_fixed",
+        hardpoint_type: HardpointType::External,
+        local_position: Vec3::new(13.5, 0.0, 6.0),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+        accepted_weapon_ids: FIXED_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 5.0,
+            max_range: 450.0,
+            yaw_half_angle: 0.35,
+            pitch_half_angle: 0.25,
+        },
+        rotation_speed: 0.0,
+        aim_tolerance: 0.0,
+        weapon: Some(&FIXED_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "standard_rotating_turret",
+        hardpoint_type: HardpointType::RotatingTurret,
+        local_position: Vec3::new(-8.0, 1.5, 6.0),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 2.0,
+            max_range: 400.0,
+            yaw_half_angle: 2.1,
+            pitch_half_angle: 1.0,
+        },
+        rotation_speed: 1.5,
+        aim_tolerance: 0.035,
+        weapon: Some(&TURRET_PULSE_WEAPON),
+    },
+];
+
+pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
+    HardpointDefinition {
+        id: "scout_fixed_forward",
+        hardpoint_type: HardpointType::FixedForward,
+        local_position: Vec3::new(0.0, -0.5, -14.5),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+        accepted_weapon_ids: FIXED_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 0.0,
+            max_range: 550.0,
+            yaw_half_angle: 0.22,
+            pitch_half_angle: 0.16,
+        },
+        rotation_speed: 0.0,
+        aim_tolerance: 0.0,
+        weapon: Some(&FIXED_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "scout_external_turret",
+        hardpoint_type: HardpointType::External,
+        local_position: Vec3::new(8.0, 1.5, 6.0),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 2.0,
+            max_range: 425.0,
+            yaw_half_angle: 1.8,
+            pitch_half_angle: 0.9,
+        },
+        rotation_speed: 2.0,
+        aim_tolerance: 0.03,
+        weapon: Some(&TURRET_PULSE_WEAPON),
+    },
+];
+
+pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[HardpointDefinition {
+    id: "hauler_external_defense",
+    hardpoint_type: HardpointType::External,
+    local_position: Vec3::new(0.0, 9.0, 9.0),
+    local_direction: Vec3::NEG_Z,
+    accepted_module_types: DEFENSE_TYPES,
+    accepted_sizes: MEDIUM_LARGE,
+    accepted_weapon_ids: TURRET_WEAPON_IDS,
+    firing_arc: FiringArc {
+        min_range: 5.0,
+        max_range: 350.0,
+        yaw_half_angle: 1.9,
+        pitch_half_angle: 0.8,
+    },
+    rotation_speed: 1.0,
+    aim_tolerance: 0.05,
+    weapon: Some(&TURRET_PULSE_WEAPON),
+}];
+
+pub static STANDARD_LOADOUT: &[StandardLoadoutEntry] = &[
+    StandardLoadoutEntry {
+        module: &ENGINE_MODULE,
+        slot: ModuleSlot::Internal(0),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &GENERATOR_MODULE,
+        slot: ModuleSlot::Internal(1),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &CAPACITOR_MODULE,
+        slot: ModuleSlot::Internal(2),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &CARGO_MODULE,
+        slot: ModuleSlot::Internal(3),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &FIXED_WEAPON_MODULE,
+        slot: ModuleSlot::Hardpoint(0),
+        active: false,
+    },
+    StandardLoadoutEntry {
+        module: &TURRET_WEAPON_MODULE,
+        slot: ModuleSlot::Hardpoint(2),
+        active: false,
+    },
+];
+
+pub static SCOUT_LOADOUT: &[StandardLoadoutEntry] = &[
+    StandardLoadoutEntry {
+        module: &SCOUT_ENGINE_MODULE,
+        slot: ModuleSlot::Internal(0),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &SCOUT_GENERATOR_MODULE,
+        slot: ModuleSlot::Internal(1),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &SCOUT_CAPACITOR_MODULE,
+        slot: ModuleSlot::Internal(2),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &SCOUT_CARGO_MODULE,
+        slot: ModuleSlot::Internal(3),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &SCOUT_FIXED_WEAPON_MODULE,
+        slot: ModuleSlot::Hardpoint(0),
+        active: false,
+    },
+];
+
+pub static HAULER_LOADOUT: &[StandardLoadoutEntry] = &[
+    StandardLoadoutEntry {
+        module: &HAULER_ENGINE_MODULE,
+        slot: ModuleSlot::Internal(0),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &HAULER_GENERATOR_MODULE,
+        slot: ModuleSlot::Internal(1),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &HAULER_CAPACITOR_MODULE,
+        slot: ModuleSlot::Internal(2),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &HAULER_CARGO_MODULE,
+        slot: ModuleSlot::Internal(3),
+        active: true,
+    },
+];
+
+pub static STANDARD_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
+    id: ShipClassId::Standard,
+    name: "Standard",
+    hull_max: 500.0,
+    mass_dry: 1_000.0,
+    reference_mass: 1_420.0,
+    cargo_capacity: CargoCapacity {
+        volume: 160.0,
+        mass: 160.0,
+    },
+    energy_capacity: 120.0,
+    energy_production: 60.0,
+    flight: FlightDefinition::STANDARD,
+    engine_definition: EngineDefinition::STANDARD,
+    hardpoint_definitions: STANDARD_HARDPOINTS,
+    internal_slots: STANDARD_INTERNAL_SLOTS,
+    standard_loadout: STANDARD_LOADOUT,
+};
+
+pub static SCOUT_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
+    id: ShipClassId::Scout,
+    name: "Scout",
+    hull_max: 320.0,
+    mass_dry: 700.0,
+    reference_mass: 950.0,
+    cargo_capacity: CargoCapacity {
+        volume: 80.0,
+        mass: 80.0,
+    },
+    energy_capacity: 80.0,
+    energy_production: 50.0,
+    flight: FlightDefinition::SCOUT,
+    engine_definition: EngineDefinition::SCOUT,
+    hardpoint_definitions: SCOUT_HARDPOINTS,
+    internal_slots: SCOUT_INTERNAL_SLOTS,
+    standard_loadout: SCOUT_LOADOUT,
+};
+
+pub static HAULER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
+    id: ShipClassId::Hauler,
+    name: "Hauler",
+    hull_max: 900.0,
+    mass_dry: 1_800.0,
+    reference_mass: 2_320.0,
+    cargo_capacity: CargoCapacity {
+        volume: 500.0,
+        mass: 500.0,
+    },
+    energy_capacity: 240.0,
+    energy_production: 80.0,
+    flight: FlightDefinition::HAULER,
+    engine_definition: EngineDefinition::HAULER,
+    hardpoint_definitions: HAULER_HARDPOINTS,
+    internal_slots: HAULER_INTERNAL_SLOTS,
+    standard_loadout: HAULER_LOADOUT,
+};
+
+pub static SHIP_CLASSES: &[&ShipClassDefinition] =
+    &[&STANDARD_SHIP_CLASS, &SCOUT_SHIP_CLASS, &HAULER_SHIP_CLASS];
+
+pub static STANDARD_CLASS: &ShipClassDefinition = &STANDARD_SHIP_CLASS;
+pub static SCOUT_CLASS: &ShipClassDefinition = &SCOUT_SHIP_CLASS;
+pub static HAULER_CLASS: &ShipClassDefinition = &HAULER_SHIP_CLASS;
+
+pub const fn ship_class_by_id(id: ShipClassId) -> &'static ShipClassDefinition {
+    match id {
+        ShipClassId::Standard => &STANDARD_SHIP_CLASS,
+        ShipClassId::Scout => &SCOUT_SHIP_CLASS,
+        ShipClassId::Hauler => &HAULER_SHIP_CLASS,
+    }
+}
+
+pub static ORE_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "ore",
+    name: "Ore",
+    unit_volume: 2.0,
+    unit_mass: 4.0,
+    mass_factor: 1.0,
+};
+
+pub static FOOD_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "food",
+    name: "Food",
+    unit_volume: 1.0,
+    unit_mass: 1.0,
+    mass_factor: 1.0,
+};
+
+pub static ALLOY_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "alloy",
+    name: "Alloy",
+    unit_volume: 1.5,
+    unit_mass: 3.0,
+    mass_factor: 1.0,
+};
+
+pub static CARGO_CLASSES: &[&CargoClassDefinition] = &[&ORE_CARGO, &FOOD_CARGO, &ALLOY_CARGO];
+pub static STANDARD_CARGO_CLASS: &CargoClassDefinition = &FOOD_CARGO;
+pub const STANDARD_EMPTY_CARGO_MASS_FACTOR: f32 = 1.0;
+
+/// Backwards-friendly short aliases for content users.
+pub static STANDARD_FLIGHT: FlightDefinition = FlightDefinition::STANDARD;
+pub static STANDARD_ENGINE: EngineDefinition = EngineDefinition::STANDARD;
+pub static FIXED_WEAPON: &WeaponDefinition = &FIXED_PULSE_WEAPON;
+pub static TURRET_WEAPON: &WeaponDefinition = &TURRET_PULSE_WEAPON;

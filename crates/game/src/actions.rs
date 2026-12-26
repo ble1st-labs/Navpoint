@@ -1,0 +1,1087 @@
+//! Release-activated game actions and their explicit simulation commands.
+
+use crate::{hardpoint_view::ArcViewSettings, settings::SettingsState};
+use bevy::{prelude::*, ui_widgets::Activate};
+use navpoint_simulation::{
+    CargoTransferCommand, CargoTransferDirection, CommandQueue, CommandResults, CommandSuccess,
+    DockedTo, FIXED_WEAPON_MODULE, HardpointType, ModuleInventory, ModuleSlot, ModuleType,
+    ORE_CARGO, PlayerShip, ProductionStartCommand, RepairRequestCommand, ShipClassId, ShipState,
+    SimulationCommand, Station, StationDefense, StationModuleInventory, TestSector,
+    first_station_module, queue_cargo_transfer, queue_command, queue_repair_request,
+    queue_weapon_target,
+};
+use std::collections::VecDeque;
+
+pub(crate) const ORE_TRANSFER_QUANTITY: f32 = 5.0;
+
+#[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum M2Action {
+    Fire,
+    Target,
+    Arcs,
+    Module,
+    Load,
+    Unload,
+    Repair,
+    Production,
+    Disarm,
+}
+
+#[derive(Resource, Default)]
+pub(crate) struct ActionRequests {
+    pub(crate) items: VecDeque<M2Action>,
+}
+
+impl ActionRequests {
+    pub(crate) fn push(&mut self, action: M2Action) {
+        self.items.push_back(action);
+    }
+}
+
+#[derive(Resource, Default)]
+pub(crate) struct CommandFeedback {
+    pub(crate) last_error: Option<String>,
+    pub(crate) last_result: Option<String>,
+}
+
+#[derive(Resource, Default)]
+pub(crate) struct WeaponControlState {
+    /// Last requested player-wide fire state.  It is reconciled with the
+    /// simulation whenever no command/result is pending.
+    pub(crate) armed: bool,
+    pub(crate) settings_open: bool,
+}
+
+#[derive(Resource, Default)]
+pub(crate) struct TargetControlState {
+    pub(crate) next_index: usize,
+    pub(crate) selected: Option<Entity>,
+}
+
+pub(crate) struct ActionPlugin;
+
+impl Plugin for ActionPlugin {
+    fn build(&self, app: &mut App) {
+        app.init_resource::<ActionRequests>()
+            .init_resource::<CommandFeedback>()
+            .init_resource::<WeaponControlState>()
+            .init_resource::<TargetControlState>()
+            .add_observer(activate_action);
+    }
+}
+
+/// Bevy's standard Button/Activate path emits this on release, not on press.
+pub(crate) fn activate_action(
+    activate: On<Activate>,
+    actions: Query<&M2Action>,
+    mut requests: ResMut<ActionRequests>,
+) {
+    if let Ok(action) = actions.get(activate.entity) {
+        requests.push(*action);
+    }
+}
+
+pub(crate) fn read_action_keyboard(
+    keys: Res<ButtonInput<KeyCode>>,
+    settings: Option<Res<SettingsState>>,
+    mut requests: ResMut<ActionRequests>,
+) {
+    if settings.is_some_and(|settings| settings.open) {
+        return;
+    }
+    for (key, action) in [
+        (KeyCode::Space, M2Action::Fire),
+        (KeyCode::KeyT, M2Action::Target),
+        (KeyCode::KeyG, M2Action::Arcs),
+        (KeyCode::KeyM, M2Action::Module),
+        (KeyCode::KeyL, M2Action::Load),
+        (KeyCode::KeyU, M2Action::Unload),
+        (KeyCode::KeyH, M2Action::Repair),
+        (KeyCode::KeyP, M2Action::Production),
+    ] {
+        if keys.just_pressed(key) {
+            requests.push(action);
+        }
+    }
+}
+
+fn player_entity(world: &mut World) -> Option<Entity> {
+    if let Some(sector) = world.get_resource::<TestSector>() {
+        return Some(sector.player);
+    }
+    let mut query = world.query_filtered::<Entity, With<PlayerShip>>();
+    query.iter(world).next()
+}
+
+fn docked_context(world: &mut World) -> Option<(Entity, Entity)> {
+    let player = player_entity(world)?;
+    let docked = world.get::<DockedTo>(player)?.station;
+    Some((player, docked))
+}
+
+fn local_error(world: &mut World, message: impl Into<String>) {
+    let message = message.into();
+    bevy::log::error!(
+        target: "navpoint::commands",
+        error = ?message,
+        "Game action rejected"
+    );
+    world.init_resource::<CommandFeedback>();
+    world.resource_mut::<CommandFeedback>().last_error = Some(message);
+}
+
+fn all_player_weapons_armed(world: &mut World) -> bool {
+    let Some(player) = player_entity(world) else {
+        return false;
+    };
+    let Some(inventory) = world.get::<ModuleInventory>(player) else {
+        return false;
+    };
+    let mut found = false;
+    for hardpoint in &inventory.hardpoints {
+        let Some(module) = hardpoint
+            .module_instance_id
+            .and_then(|id| inventory.module(id))
+        else {
+            continue;
+        };
+        if !module.definition.is_weapon() || module.definition.weapon.is_none() {
+            continue;
+        }
+        found = true;
+        if !module.active || !hardpoint.enabled || !hardpoint.triggered {
+            return false;
+        }
+    }
+    found
+}
+
+fn sync_weapon_intent_if_settled(world: &mut World) {
+    let settled = world
+        .get_resource::<CommandQueue>()
+        .is_none_or(|queue| queue.is_empty())
+        && world
+            .get_resource::<CommandResults>()
+            .is_none_or(|results| results.items.is_empty());
+    if !settled {
+        return;
+    }
+    let armed = all_player_weapons_armed(world);
+    world.init_resource::<WeaponControlState>();
+    world.resource_mut::<WeaponControlState>().armed = armed;
+}
+
+/// Remove pending weapon-arming commands from the FIFO queue.  When the
+/// settings modal opens, any FIRE commands queued in a previous frame without
+/// an intervening fixed-step execution must not survive the modal disarm:
+/// otherwise they would execute after the disarm commands and re-arm weapons
+/// while the menu is open.  Only arming commands (`active`/`enabled`/
+/// `triggered` = true) are dropped; disarm and unrelated commands retain
+/// their FIFO order.
+fn clear_pending_weapon_arming_commands(world: &mut World) {
+    let Some(mut queue) = world.get_resource_mut::<CommandQueue>() else {
+        return;
+    };
+    queue.commands.retain(|command| {
+        !matches!(
+            command,
+            SimulationCommand::SetModuleActive { active: true, .. }
+                | SimulationCommand::SetWeaponEnabled { enabled: true, .. }
+                | SimulationCommand::SetWeaponTrigger {
+                    triggered: true,
+                    ..
+                }
+                | SimulationCommand::SetStationDefenseEnabled { enabled: true, .. }
+                | SimulationCommand::SetStationDefenseTrigger {
+                    triggered: true,
+                    ..
+                }
+        )
+    });
+}
+
+/// Process requests in FIFO order.  This is an exclusive system so station
+/// lookup uses the same public simulation helpers as headless users.
+pub(crate) fn process_action_requests(world: &mut World) {
+    world.init_resource::<ActionRequests>();
+    world.init_resource::<CommandFeedback>();
+    world.init_resource::<WeaponControlState>();
+    world.init_resource::<TargetControlState>();
+    world.init_resource::<ArcViewSettings>();
+
+    sync_weapon_intent_if_settled(world);
+    let settings_open = world
+        .get_resource::<SettingsState>()
+        .is_some_and(|settings| settings.open);
+    let was_open = world
+        .get_resource::<WeaponControlState>()
+        .is_some_and(|state| state.settings_open);
+    let has_disarm_request = world
+        .get_resource::<ActionRequests>()
+        .is_some_and(|requests| requests.items.contains(&M2Action::Disarm));
+    if settings_open && !was_open && !has_disarm_request {
+        clear_pending_weapon_arming_commands(world);
+        disarm_weapons(world);
+    }
+
+    let requests = {
+        let mut requests = world.resource_mut::<ActionRequests>();
+        std::mem::take(&mut requests.items)
+    };
+    for action in requests {
+        // The modal is a hard input barrier, including for requests that were
+        // already queued when it opened.  Only the safety disarm may run.
+        if settings_open && action != M2Action::Disarm {
+            continue;
+        }
+        // A freshly accepted action replaces stale feedback so a result-less
+        // action (for example ARCS) cannot leave an old red ERR forever.  A
+        // local rejection below or a later failed command sets a new error.
+        world.resource_mut::<CommandFeedback>().last_error = None;
+        perform_action(world, action);
+    }
+    world.resource_mut::<WeaponControlState>().settings_open = settings_open;
+}
+
+/// Reapply the manual target selection to a freshly mounted hardpoint.
+///
+/// Mounting a module on an empty hardpoint installs fresh weapon state whose
+/// target is `None`, so TARGET followed by MOUNT used to lose the assignment.
+/// After a successful `ModuleMounted` result this queues an explicit
+/// `AssignTarget` for the mounted slot through the normal command FIFO.  The
+/// system runs in Update before `logging::drain_m2_events` drains the results;
+/// the queued command executes in the next fixed step.  This only reapplies
+/// the existing `TargetControlState.selected`; it never acquires a target.
+pub(crate) fn reapply_target_after_mount(world: &mut World) {
+    let Some(selected) = world
+        .get_resource::<TargetControlState>()
+        .and_then(|state| state.selected)
+    else {
+        return;
+    };
+    let Some(results) = world.get_resource::<CommandResults>() else {
+        return;
+    };
+    let mut mounted = Vec::new();
+    for result in &results.items {
+        if !matches!(result.result, Ok(CommandSuccess::ModuleMounted(_))) {
+            continue;
+        }
+        if let SimulationCommand::MountModule {
+            ship,
+            slot: ModuleSlot::Hardpoint(hardpoint_index),
+            ..
+        } = result.command
+        {
+            mounted.push((ship, hardpoint_index));
+        }
+    }
+    for (ship, hardpoint_index) in mounted {
+        queue_weapon_target(world, ship, hardpoint_index, Some(selected));
+    }
+}
+
+fn perform_action(world: &mut World, action: M2Action) {
+    match action {
+        M2Action::Fire => toggle_fire(world),
+        M2Action::Target => cycle_target(world),
+        M2Action::Arcs => toggle_arcs(world),
+        M2Action::Module => toggle_standard_external_fixed(world),
+        M2Action::Load => transfer_ore(world, CargoTransferDirection::Load),
+        M2Action::Unload => transfer_ore(world, CargoTransferDirection::Unload),
+        M2Action::Repair => toggle_repair(world),
+        M2Action::Production => toggle_production(world),
+        M2Action::Disarm => disarm_weapons(world),
+    }
+}
+
+fn toggle_fire(world: &mut World) {
+    let Some(player) = player_entity(world) else {
+        local_error(world, "FIRE: no player ship");
+        return;
+    };
+    let Some(inventory) = world.get::<ModuleInventory>(player) else {
+        local_error(world, "FIRE: player has no module inventory");
+        return;
+    };
+    let mounts = inventory
+        .hardpoints
+        .iter()
+        .enumerate()
+        .filter_map(|(index, hardpoint)| {
+            let module = hardpoint
+                .module_instance_id
+                .and_then(|id| inventory.module(id))?;
+            (module.definition.is_weapon() && module.definition.weapon.is_some())
+                .then_some((index, module.instance_id))
+        })
+        .collect::<Vec<_>>();
+    if mounts.is_empty() {
+        local_error(world, "FIRE: no occupied player weapon modules");
+        return;
+    }
+
+    world.init_resource::<WeaponControlState>();
+    let enabled = !world.resource::<WeaponControlState>().armed;
+    // Keep this order stable: module gate, hardpoint gate, persistent trigger.
+    for (index, instance_id) in mounts {
+        queue_command(
+            world,
+            SimulationCommand::SetModuleActive {
+                ship: player,
+                instance_id,
+                active: enabled,
+            },
+        );
+        queue_command(
+            world,
+            SimulationCommand::SetWeaponEnabled {
+                ship: player,
+                hardpoint_index: index,
+                enabled,
+            },
+        );
+        queue_command(
+            world,
+            SimulationCommand::SetWeaponTrigger {
+                ship: player,
+                hardpoint_index: index,
+                triggered: enabled,
+            },
+        );
+    }
+    world.resource_mut::<WeaponControlState>().armed = enabled;
+    bevy::log::info!(
+        target: "navpoint::input",
+        player = ?player,
+        enabled,
+        "Player weapon fire toggled"
+    );
+}
+
+/// The manual target order is NPCs in TestSector order, then stations in
+/// TestSector order.  No proximity scan or automatic acquisition is done.
+fn cycle_target(world: &mut World) {
+    let Some(sector) = world.get_resource::<TestSector>().copied() else {
+        local_error(world, "TARGET: no TestSector");
+        return;
+    };
+    let Some(player) = player_entity(world) else {
+        local_error(world, "TARGET: no player ship");
+        return;
+    };
+    let targets = sector
+        .npcs
+        .into_iter()
+        .chain(sector.stations)
+        .collect::<Vec<_>>();
+    if targets.is_empty() {
+        local_error(world, "TARGET: no NPC or station entities");
+        return;
+    }
+    let Some(inventory) = world.get::<ModuleInventory>(player) else {
+        local_error(world, "TARGET: player has no module inventory");
+        return;
+    };
+    let hardpoint_count = inventory.hardpoints.len();
+    world.init_resource::<TargetControlState>();
+    let index = world.resource::<TargetControlState>().next_index % targets.len();
+    let target = targets[index];
+    for hardpoint_index in 0..hardpoint_count {
+        queue_weapon_target(world, player, hardpoint_index, Some(target));
+    }
+    {
+        let mut state = world.resource_mut::<TargetControlState>();
+        state.next_index = (index + 1) % targets.len();
+        state.selected = Some(target);
+    }
+    bevy::log::info!(
+        target: "navpoint::input",
+        player = ?player,
+        target = ?target,
+        hardpoints = hardpoint_count,
+        "Manual target assigned"
+    );
+}
+
+fn toggle_arcs(world: &mut World) {
+    world.init_resource::<ArcViewSettings>();
+    let mut settings = world.resource_mut::<ArcViewSettings>();
+    settings.player = !settings.player;
+    bevy::log::info!(
+        target: "navpoint::input",
+        player_arcs = settings.player,
+        "Hardpoint arc visibility toggled"
+    );
+}
+
+fn toggle_standard_external_fixed(world: &mut World) {
+    let Some((player, _station)) = docked_context(world) else {
+        local_error(world, "MODULE: dock before changing hardpoint 1");
+        return;
+    };
+    let valid = world.get::<ShipState>(player).is_some_and(|state| {
+        state.class.id == ShipClassId::Standard
+            && state
+                .class
+                .hardpoint_definitions
+                .get(1)
+                .is_some_and(|definition| {
+                    definition.hardpoint_type == HardpointType::External
+                        && !definition.is_rotating()
+                })
+    });
+    if !valid {
+        local_error(
+            world,
+            "MODULE: standard external-fixed hardpoint 1 is unavailable",
+        );
+        return;
+    }
+    let occupant = world
+        .get::<ModuleInventory>(player)
+        .and_then(|inventory| inventory.hardpoints.get(1))
+        .and_then(|hardpoint| hardpoint.module_instance_id);
+    if let Some(instance_id) = occupant {
+        queue_command(
+            world,
+            SimulationCommand::UnmountModule {
+                ship: player,
+                instance_id,
+            },
+        );
+    } else {
+        queue_command(
+            world,
+            SimulationCommand::MountModule {
+                ship: player,
+                definition: &FIXED_WEAPON_MODULE,
+                slot: ModuleSlot::Hardpoint(1),
+            },
+        );
+    }
+}
+
+fn transfer_ore(world: &mut World, direction: CargoTransferDirection) {
+    let Some((player, station)) = docked_context(world) else {
+        local_error(world, "CARGO: dock before transferring Ore");
+        return;
+    };
+    queue_cargo_transfer(
+        world,
+        CargoTransferCommand {
+            ship: player,
+            station,
+            class: &ORE_CARGO,
+            quantity: ORE_TRANSFER_QUANTITY,
+            direction,
+        },
+    );
+}
+
+fn toggle_repair(world: &mut World) {
+    let Some((player, station)) = docked_context(world) else {
+        local_error(world, "REPAIR: dock before requesting repair");
+        return;
+    };
+    let Some(instance_id) = first_station_module(world, station, ModuleType::Repair) else {
+        local_error(world, "REPAIR: station has no repair module");
+        return;
+    };
+    let cancel = world
+        .get::<StationModuleInventory>(station)
+        .and_then(|inventory| inventory.module(instance_id))
+        .is_some_and(|module| module.repair.enabled || module.repair.target.is_some());
+    if cancel {
+        queue_command(
+            world,
+            SimulationCommand::CancelRepair {
+                station,
+                instance_id,
+            },
+        );
+    } else {
+        queue_command(
+            world,
+            SimulationCommand::SetStationModuleActive {
+                station,
+                instance_id,
+                active: true,
+            },
+        );
+        queue_repair_request(world, RepairRequestCommand::new(station, player));
+    }
+}
+
+fn toggle_production(world: &mut World) {
+    let Some((_player, station)) = docked_context(world) else {
+        local_error(world, "PRODUCTION: dock before changing production");
+        return;
+    };
+    let Some(instance_id) = first_station_module(world, station, ModuleType::Production) else {
+        local_error(world, "PRODUCTION: station has no production module");
+        return;
+    };
+    let state = world
+        .get::<StationModuleInventory>(station)
+        .and_then(|inventory| inventory.module(instance_id))
+        .map(|module| {
+            (
+                module.active,
+                module.production.running,
+                module.production.enabled,
+            )
+        });
+    let Some((active, running, enabled)) = state else {
+        local_error(world, "PRODUCTION: production module disappeared");
+        return;
+    };
+    if running {
+        if !active {
+            queue_command(
+                world,
+                SimulationCommand::SetStationModuleActive {
+                    station,
+                    instance_id,
+                    active: true,
+                },
+            );
+        }
+        queue_command(
+            world,
+            SimulationCommand::SetProductionEnabled {
+                station,
+                instance_id,
+                enabled: !enabled,
+            },
+        );
+    } else {
+        queue_command(
+            world,
+            SimulationCommand::SetStationModuleActive {
+                station,
+                instance_id,
+                active: true,
+            },
+        );
+        queue_command(
+            world,
+            SimulationCommand::StartProduction(ProductionStartCommand::default_recipe(
+                station,
+                instance_id,
+            )),
+        );
+    }
+}
+
+/// Clear every active ship/station weapon gate through FIFO commands.  The
+/// simulation remains the sole owner of the actual state; this function only
+/// queues commands and never edits inventories directly.
+fn disarm_weapons(world: &mut World) {
+    let mut commands = Vec::new();
+    {
+        let mut query = world.query_filtered::<(Entity, &ModuleInventory), With<ShipState>>();
+        for (ship, inventory) in query.iter(world) {
+            for (index, hardpoint) in inventory.hardpoints.iter().enumerate() {
+                let module_active = hardpoint
+                    .module_instance_id
+                    .and_then(|id| inventory.module(id))
+                    .is_some_and(|module| module.active);
+                if !hardpoint.triggered && !hardpoint.enabled && !module_active {
+                    continue;
+                }
+                commands.push(SimulationCommand::SetWeaponTrigger {
+                    ship,
+                    hardpoint_index: index,
+                    triggered: false,
+                });
+                commands.push(SimulationCommand::SetWeaponEnabled {
+                    ship,
+                    hardpoint_index: index,
+                    enabled: false,
+                });
+            }
+        }
+    }
+    {
+        let mut query = world
+            .query_filtered::<(Entity, &StationDefense, &StationModuleInventory), With<Station>>();
+        for (station, defense, modules) in query.iter(world) {
+            let module_active = defense
+                .module_instance_id
+                .and_then(|id| modules.module(id))
+                .is_some_and(|module| module.active);
+            if !defense.triggered && !defense.enabled && !module_active {
+                continue;
+            }
+            commands.push(SimulationCommand::SetStationDefenseTrigger {
+                station,
+                triggered: false,
+            });
+            commands.push(SimulationCommand::SetStationDefenseEnabled {
+                station,
+                enabled: false,
+            });
+        }
+    }
+    let count = commands.len();
+    for command in commands {
+        queue_command(world, command);
+    }
+    world.init_resource::<WeaponControlState>();
+    world.resource_mut::<WeaponControlState>().armed = false;
+    bevy::log::info!(
+        target: "navpoint::input",
+        commands = count,
+        "Persistent weapon triggers disarmed for settings"
+    );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{
+        ActionRequests, CommandFeedback, M2Action, TargetControlState, WeaponControlState,
+        cycle_target, disarm_weapons, perform_action, process_action_requests,
+        reapply_target_after_mount, toggle_fire,
+    };
+    use crate::{hardpoint_view::ArcViewSettings, settings::SettingsState};
+    use bevy::prelude::*;
+    use navpoint_simulation::{
+        CargoError, CommandError, CommandQueue, CommandResults, DockedTo, ModuleInventory,
+        SimulationCommand, StationModuleError, TestSector, execute_queued, spawn_test_sector,
+    };
+
+    fn world() -> World {
+        let mut world = World::new();
+        spawn_test_sector(&mut world);
+        world.init_resource::<ActionRequests>();
+        world.init_resource::<WeaponControlState>();
+        world.init_resource::<TargetControlState>();
+        world
+    }
+
+    #[test]
+    fn manual_target_cycle_is_ordered_and_queues_every_hardpoint() {
+        let mut world = world();
+        let sector = *world.resource::<TestSector>();
+        let player = sector.player;
+        let count = world
+            .get::<ModuleInventory>(player)
+            .unwrap()
+            .hardpoints
+            .len();
+        let expected = sector
+            .npcs
+            .into_iter()
+            .chain(sector.stations)
+            .collect::<Vec<_>>();
+        for target in expected {
+            world.resource_mut::<CommandQueue>().commands.clear();
+            cycle_target(&mut world);
+            let queue = world.resource::<CommandQueue>();
+            assert_eq!(queue.len(), count);
+            for (index, command) in queue.commands.iter().enumerate() {
+                assert_eq!(
+                    *command,
+                    SimulationCommand::AssignTarget {
+                        owner: player,
+                        hardpoint_index: index,
+                        target: Some(target),
+                    }
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn fire_queues_module_enable_and_persistent_trigger_in_fifo_order() {
+        let mut world = world();
+        let player = world.resource::<TestSector>().player;
+        toggle_fire(&mut world);
+        let queue = world.resource::<CommandQueue>();
+        assert_eq!(queue.len(), 6);
+        for (index, command) in queue.commands.iter().enumerate() {
+            let hardpoint_index = [0, 2][index / 3];
+            match index % 3 {
+                0 => assert!(matches!(
+                    command,
+                    SimulationCommand::SetModuleActive { ship, active: true, .. } if *ship == player
+                )),
+                1 => assert_eq!(
+                    *command,
+                    SimulationCommand::SetWeaponEnabled {
+                        ship: player,
+                        hardpoint_index,
+                        enabled: true,
+                    }
+                ),
+                _ => assert_eq!(
+                    *command,
+                    SimulationCommand::SetWeaponTrigger {
+                        ship: player,
+                        hardpoint_index,
+                        triggered: true,
+                    }
+                ),
+            }
+        }
+    }
+
+    #[test]
+    fn fire_commands_execute_and_toggle_back_off() {
+        let mut world = world();
+        let player = world.resource::<TestSector>().player;
+        toggle_fire(&mut world);
+        execute_queued(&mut world);
+        {
+            let inventory = world.get::<ModuleInventory>(player).unwrap();
+            for hardpoint in &inventory.hardpoints {
+                let Some(module) = hardpoint
+                    .module_instance_id
+                    .and_then(|id| inventory.module(id))
+                else {
+                    continue;
+                };
+                if module.definition.is_weapon() {
+                    assert!(module.active);
+                    assert!(hardpoint.enabled);
+                    assert!(hardpoint.triggered);
+                }
+            }
+        }
+        world
+            .resource_mut::<navpoint_simulation::CommandResults>()
+            .clear();
+        toggle_fire(&mut world);
+        execute_queued(&mut world);
+        let inventory = world.get::<ModuleInventory>(player).unwrap();
+        for hardpoint in &inventory.hardpoints {
+            let Some(module) = hardpoint
+                .module_instance_id
+                .and_then(|id| inventory.module(id))
+            else {
+                continue;
+            };
+            if module.definition.is_weapon() {
+                assert!(!module.active);
+                assert!(!hardpoint.enabled);
+                assert!(!hardpoint.triggered);
+            }
+        }
+    }
+
+    #[test]
+    fn docked_actions_execute_and_empty_stock_errors_are_preserved() {
+        let mut world = world();
+        let sector = *world.resource::<TestSector>();
+        let player = sector.player;
+        let station = sector.stations[0];
+        world.entity_mut(player).insert(DockedTo { station });
+
+        perform_action(&mut world, M2Action::Module);
+        assert!(matches!(
+            world.resource::<CommandQueue>().commands.front(),
+            Some(SimulationCommand::MountModule {
+                slot: navpoint_simulation::ModuleSlot::Hardpoint(1),
+                ..
+            })
+        ));
+        execute_queued(&mut world);
+        assert!(
+            world.get::<ModuleInventory>(player).unwrap().hardpoints[1]
+                .module_instance_id
+                .is_some()
+        );
+        world
+            .resource_mut::<navpoint_simulation::CommandResults>()
+            .clear();
+        perform_action(&mut world, M2Action::Module);
+        assert!(matches!(
+            world.resource::<CommandQueue>().commands.front(),
+            Some(SimulationCommand::UnmountModule { .. })
+        ));
+        execute_queued(&mut world);
+        assert!(
+            world.get::<ModuleInventory>(player).unwrap().hardpoints[1]
+                .module_instance_id
+                .is_none()
+        );
+
+        world
+            .resource_mut::<navpoint_simulation::CommandResults>()
+            .clear();
+        perform_action(&mut world, M2Action::Load);
+        perform_action(&mut world, M2Action::Production);
+        execute_queued(&mut world);
+        let results = &world
+            .resource::<navpoint_simulation::CommandResults>()
+            .items;
+        assert_eq!(results.len(), 3);
+        assert!(results.iter().any(|result| {
+            result.result == Err(CommandError::Cargo(CargoError::InsufficientStock))
+        }));
+        assert!(results.iter().any(|result| {
+            result.result
+                == Err(CommandError::StationModule(StationModuleError::Cargo(
+                    CargoError::InsufficientStock,
+                )))
+        }));
+    }
+
+    #[test]
+    fn settings_open_disarms_through_commands_not_direct_mutation() {
+        let mut world = world();
+        let player = world.resource::<TestSector>().player;
+        {
+            let mut inventory = world.get_mut::<ModuleInventory>(player).unwrap();
+            inventory.hardpoints[0].enabled = true;
+            inventory.hardpoints[0].triggered = true;
+            let id = inventory.hardpoints[0].module_instance_id.unwrap();
+            inventory.module_mut(id).unwrap().active = true;
+        }
+        world.init_resource::<SettingsState>();
+        world.resource_mut::<SettingsState>().open = true;
+        world.resource_mut::<ActionRequests>().push(M2Action::Fire);
+        process_action_requests(&mut world);
+        // No simulation step has run, so the actual state is still unchanged.
+        assert!(world.get::<ModuleInventory>(player).unwrap().hardpoints[0].triggered);
+        assert!(!world.resource::<CommandQueue>().is_empty());
+        assert!(
+            !world
+                .resource::<CommandQueue>()
+                .commands
+                .iter()
+                .any(|command| {
+                    matches!(
+                        command,
+                        SimulationCommand::SetModuleActive { active: true, .. }
+                    )
+                })
+        );
+        execute_queued(&mut world);
+        let inventory = world.get::<ModuleInventory>(player).unwrap();
+        assert!(!inventory.hardpoints[0].triggered);
+        assert!(!inventory.hardpoints[0].enabled);
+    }
+
+    #[test]
+    fn disarm_also_covers_active_npc_and_station_gates() {
+        let mut world = world();
+        let sector = *world.resource::<TestSector>();
+        let npc = sector.npcs[0];
+        world.get_mut::<ModuleInventory>(npc).unwrap().hardpoints[0].triggered = true;
+        let station = sector.stations[0];
+        world
+            .get_mut::<navpoint_simulation::StationDefense>(station)
+            .unwrap()
+            .triggered = true;
+        disarm_weapons(&mut world);
+        let queue = world.resource::<CommandQueue>();
+        assert!(queue.commands.iter().any(|command| matches!(
+            command,
+            SimulationCommand::SetWeaponTrigger { ship, triggered: false, .. } if *ship == npc
+        )));
+        assert!(queue.commands.iter().any(|command| matches!(
+            command,
+            SimulationCommand::SetStationDefenseTrigger { station: actual, triggered: false } if *actual == station
+        )));
+    }
+
+    #[test]
+    fn accepted_actions_clear_stale_error_and_local_rejection_replaces_it() {
+        let mut world = world();
+        world.init_resource::<CommandFeedback>();
+        world.init_resource::<ArcViewSettings>();
+
+        // A result-less action (ARCS) must not leave an old red ERR forever.
+        world.resource_mut::<CommandFeedback>().last_error = Some("old error".to_string());
+        world.resource_mut::<ActionRequests>().push(M2Action::Arcs);
+        process_action_requests(&mut world);
+        assert_eq!(world.resource::<CommandFeedback>().last_error, None);
+        assert!(world.resource::<ArcViewSettings>().player);
+
+        // A locally rejected action replaces the stale error with the new one.
+        world.resource_mut::<CommandFeedback>().last_error = Some("old error".to_string());
+        world.resource_mut::<ActionRequests>().push(M2Action::Load);
+        process_action_requests(&mut world);
+        assert_eq!(
+            world.resource::<CommandFeedback>().last_error.as_deref(),
+            Some("CARGO: dock before transferring Ore")
+        );
+    }
+
+    #[test]
+    fn modal_blocked_actions_do_not_clear_the_current_error() {
+        let mut world = world();
+        world.init_resource::<CommandFeedback>();
+        world.init_resource::<SettingsState>();
+        world.resource_mut::<SettingsState>().open = true;
+        world.resource_mut::<CommandFeedback>().last_error = Some("keep me".to_string());
+        world.resource_mut::<ActionRequests>().push(M2Action::Fire);
+        process_action_requests(&mut world);
+        assert_eq!(
+            world.resource::<CommandFeedback>().last_error.as_deref(),
+            Some("keep me")
+        );
+        assert!(world.resource::<CommandQueue>().is_empty());
+    }
+
+    #[test]
+    fn mount_reapplies_the_selected_target_to_the_mounted_hardpoint() {
+        let mut world = world();
+        let sector = *world.resource::<TestSector>();
+        let player = sector.player;
+        let station = sector.stations[0];
+        let target = sector.npcs[0];
+        world.entity_mut(player).insert(DockedTo { station });
+
+        // TARGET first: every hardpoint (including the empty hardpoint 1)
+        // receives the manual selection.
+        cycle_target(&mut world);
+        execute_queued(&mut world);
+        assert_eq!(
+            world.resource::<TargetControlState>().selected,
+            Some(target)
+        );
+        assert_eq!(
+            world.get::<ModuleInventory>(player).unwrap().hardpoints[1].target,
+            Some(target)
+        );
+        assert!(
+            world.get::<ModuleInventory>(player).unwrap().hardpoints[1]
+                .module_instance_id
+                .is_none()
+        );
+        world.resource_mut::<CommandResults>().clear();
+        world.resource_mut::<CommandQueue>().commands.clear();
+
+        // MOUNT on the empty hardpoint 1 installs fresh weapon state whose
+        // target is reset to None.
+        perform_action(&mut world, M2Action::Module);
+        execute_queued(&mut world);
+        assert!(
+            world.get::<ModuleInventory>(player).unwrap().hardpoints[1]
+                .module_instance_id
+                .is_some()
+        );
+        assert_eq!(
+            world.get::<ModuleInventory>(player).unwrap().hardpoints[1].target,
+            None
+        );
+        assert!(
+            world
+                .resource::<CommandResults>()
+                .items
+                .iter()
+                .any(|result| matches!(
+                    result.result,
+                    Ok(navpoint_simulation::CommandSuccess::ModuleMounted(_))
+                ))
+        );
+
+        // Before the results are drained, the ordered helper queues the
+        // selected target back onto exactly the mounted hardpoint.
+        reapply_target_after_mount(&mut world);
+        let queue = world.resource::<CommandQueue>();
+        assert_eq!(queue.len(), 1);
+        assert_eq!(
+            queue.commands.front(),
+            Some(&SimulationCommand::AssignTarget {
+                owner: player,
+                hardpoint_index: 1,
+                target: Some(target),
+            })
+        );
+        execute_queued(&mut world);
+        assert_eq!(
+            world.get::<ModuleInventory>(player).unwrap().hardpoints[1].target,
+            Some(target)
+        );
+    }
+
+    #[test]
+    fn reapply_target_after_mount_is_inert_without_selection_or_success() {
+        let mut world = world();
+        let sector = *world.resource::<TestSector>();
+        let player = sector.player;
+        let station = sector.stations[0];
+        world.entity_mut(player).insert(DockedTo { station });
+
+        // No selection: nothing is queued even with a successful mount result.
+        perform_action(&mut world, M2Action::Module);
+        execute_queued(&mut world);
+        reapply_target_after_mount(&mut world);
+        assert!(world.resource::<CommandQueue>().is_empty());
+
+        // A failed mount result never queues a reapply.
+        world.resource_mut::<CommandResults>().clear();
+        world.resource_mut::<TargetControlState>().selected = Some(sector.npcs[0]);
+        world
+            .resource_mut::<CommandResults>()
+            .items
+            .push(navpoint_simulation::CommandResult {
+                command: SimulationCommand::MountModule {
+                    ship: player,
+                    definition: &navpoint_simulation::FIXED_WEAPON_MODULE,
+                    slot: navpoint_simulation::ModuleSlot::Hardpoint(1),
+                },
+                result: Err(CommandError::Module(
+                    navpoint_simulation::ModuleError::NotDocked,
+                )),
+            });
+        reapply_target_after_mount(&mut world);
+        assert!(world.resource::<CommandQueue>().is_empty());
+    }
+
+    #[test]
+    fn menu_open_clears_queued_fire_commands_before_disarm() {
+        let mut world = world();
+        let player = world.resource::<TestSector>().player;
+
+        // Queue FIRE arming commands without executing them (simulating a
+        // frame where no fixed-step ran between the keypress and the menu
+        // opening).
+        toggle_fire(&mut world);
+        assert!(
+            !world.resource::<CommandQueue>().is_empty(),
+            "FIRE commands are pending"
+        );
+
+        // Open the settings menu.  The modal transition must drop the pending
+        // arming commands so they cannot execute after the disarm.
+        world.init_resource::<SettingsState>();
+        world.resource_mut::<SettingsState>().open = true;
+        process_action_requests(&mut world);
+
+        let queue = world.resource::<CommandQueue>();
+        assert!(
+            !queue.commands.iter().any(|command| matches!(
+                command,
+                SimulationCommand::SetModuleActive { active: true, .. }
+                    | SimulationCommand::SetWeaponEnabled { enabled: true, .. }
+                    | SimulationCommand::SetWeaponTrigger {
+                        triggered: true,
+                        ..
+                    }
+            )),
+            "no pending weapon-arming commands may survive the modal opening"
+        );
+
+        // After executing whatever remains, no weapon may be armed.
+        execute_queued(&mut world);
+        let inventory = world.get::<ModuleInventory>(player).unwrap();
+        for hardpoint in &inventory.hardpoints {
+            let Some(module) = hardpoint
+                .module_instance_id
+                .and_then(|id| inventory.module(id))
+            else {
+                continue;
+            };
+            if module.definition.is_weapon() {
+                assert!(!hardpoint.triggered, "weapon must not be triggered");
+                assert!(!hardpoint.enabled, "weapon must not be enabled");
+                assert!(!module.active, "weapon module must not be active");
+            }
+        }
+    }
+}
