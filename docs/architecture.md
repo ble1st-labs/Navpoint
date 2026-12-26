@@ -12,6 +12,7 @@ Navpoint
     ├── Bevy-App und Fenster
     ├── Tastatur-, Touch-UI- und Kamera-Systeme
     ├── 3D-Mesh- und Gizmo-Darstellung ohne externe Assets
+    ├── Startmenü, Bildschirm-Barriere und prozeduraler Modellviewer
     ├── Logging-Capture, FPS-Diagnose und Log-Export
     └── modales Einstellungsfenster, persistente Benutzerwerte und FPS-Anzeige
 ```
@@ -51,6 +52,14 @@ Die Game-App ruft dieselbe Funktion aus `FixedUpdate` auf. `Time<Fixed>` und `FI
 ## Darstellung und Eingabe
 
 Tastatureingaben, der Touch-Schieberegler, der virtuelle Joystick für Gier und Nick sowie die Docking-Taste werden in einer geordneten `PreUpdate`-Kette nach `PickingSystems::Last` und den Observer-Flushes, aber vor `RunFixedMainLoop`, in `ControlInput` geschrieben. Die Bevy-UI-Widgets und Pointer-Capture-Verarbeitung verarbeiten Maus und Touch über Picking. Die Aktionsbuttons für Docking und Settings verwenden Bevys Standard-Click beim Loslassen statt `ActivateOnPress`, damit Overlay- oder Labeländerungen nicht vor dem Pointer-Release erfolgen und den `Pressed`-Zustand hängen lassen. Eine perspektivische `Camera3d` folgt hinter und über dem Spielerschiff. `models.rs` erzeugt die Low-poly-Meshes und synchronisiert Position, Flugrichtung und Materialfarben mit dem Simulationszustand. Gizmos zeichnen Bodenraster, Sektorwürfel, Reichweitenkugeln, Höhenlinien und NPC-Wegpunkte.
+
+## Bildschirmfluss und Modellviewer
+
+`AppScreen` startet mit `MainMenu`. `Sector` wird erst beim ersten **Start** über `spawn_game_sector` initialisiert; ein vorhandener Sektor bleibt beim Wechsel in Menü oder Viewer erhalten und pausiert. `ModelViewer` ersetzt genau eine Katalog-Hierarchie über `spawn_catalog_model` und entfernt sie beim Wechsel wieder über `despawn_catalog_model`. Eine gemeinsame `AppCamera` wird pro Bildschirm neu ausgerichtet.
+
+Die feste Simulation läuft ausschließlich mit `screens::in_sector`; `step_simulation` besitzt zusätzlich eine defensive Screen- und Sektor-Prüfung. Bildschirmwechsel neutralisieren Flug-, Docking-, Pointer- und Waffen-Arming-Eingaben. Legitime FIFO-Kommandos, Ergebnisse und Ereignisse werden nicht pauschal gelöscht. Angehängte Disarm-Kommandos laufen vor der nächsten Waffenberechnung; ein Regressionstest bestätigt erhaltene Kommando-Reihenfolge ohne Schuss bei der Rückkehr in den Sektor.
+
+Der Viewer umkreist den fixierten Zielpunkt `Vec3::ZERO`. Bildschirmrand-Buttons wechseln deterministisch mit Wrap zwischen den 61 Katalogeinträgen. Maus-/Touch-Drag und WASD/Pfeiltasten steuern den Orbit; Pinch, +/- Buttons und Tastatur +/- skalieren den Abstand. Yaw und Pitch bleiben beim Modellwechsel erhalten, der Abstand wird aus der neuen Geometrie abgeleitet. Schiffsbasismodelle zeigen Hardpoint-Marker ohne Waffen, Waffenmodelle bleiben separate Hierarchien mit Mount- und Muzzle-Frames. `Concept` ist sichtbar von `Implemented` unterschieden und erzeugt keine Simulationsregeln oder Modulfreigaben. Für die Standardschrift werden ausschließlich die angezeigten Viewer-Texte zu ASCII transliteriert; Katalog-IDs und Dokumentnamen bleiben kanonisch.
 
 ## Logging und Export
 

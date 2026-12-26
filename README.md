@@ -29,6 +29,20 @@ Steuerung über Touch-UI oder Hardware-Tastatur:
 
 Android verwendet `sensorLandscape`: Porträt ist gesperrt, die Drehung zwischen beiden Querformaten bleibt erlaubt.
 
+## Startmenü und Modellviewer
+
+Beim Anwendungsstart öffnet jetzt zunächst das **Hauptmenü**, nicht sofort der Sektor. **Start** initialisiert den vorhandenen M2-Sektor beim ersten Aufruf und pausiert ihn beim Verlassen, ohne ihn zurückzusetzen. **Einstellungen** öffnet dasselbe Einstellungsfenster wie im Sektor; der deaktivierte Platzhalter kennzeichnet einen späteren Bereich.
+
+**Modellviewer** zeigt den prozeduralen Katalog mit 33 Schiffs- und 28 Waffenmodellen. Schiffsbasismodelle enthalten sichtbare Hardpoint-Marker, aber keine Waffen; Waffen werden separat dargestellt. `Concept` kennzeichnet Viewer-Geometrie ohne installierbare Module oder neue Spielmechanik.
+
+- **< / > an den Bildschirmrändern:** vorheriges/nächstes Modell, jeweils mit Wrap am Katalogende
+- **Maus oder Touch ziehen:** Orbit um den fixierten Weltursprung
+- **Pinch, +/- Buttons oder Tastatur +/-:** Zoom
+- **WASD oder Pfeiltasten:** Orbit über die Tastatur
+- **HAUPTMENUE oder Esc:** zurück zum Hauptmenü
+
+Die kanonischen Katalognamen bleiben unverändert; nur die Viewer-Anzeige transliteriert nicht darstellbare Unicode-Zeichen der Standardschrift zu ASCII. Startmenü, Einstellungen und Viewer wurden auf dem Desktop visuell geprüft. Touch/Pinch ist implementiert, aber noch nicht auf einem Android-Gerät laufzeit-verifiziert.
+
 ## Logging und Export
 
 `MENU` öffnet das modale Einstellungsfenster. **LOG EXPORTIEREN** schreibt die aktuell gespeicherten Ereignisse in eine `.log`-Datei mit Zeitstempel. Navpoint-eigene Ereignisse werden mit `TRACE` erfasst. Externe Ziele verwenden standardmäßig `INFO` sowie die spezifischen Ausnahmen aus Bevys `DEFAULT_FILTER`, damit wgpu/Naga nicht den Puffer und die Laufzeit dominieren. Die Konsole zeigt `INFO`, der Export enthält auch die erfassten detaillierteren Ereignisse. Der Ringpuffer ist auf 50.000 Einträge beziehungsweise 16 MiB begrenzt und weist verworfene Einträge im Exportkopf aus. Im Einstellungsfenster skaliert **UI GROESSE** Joystick, Gas/Bremse, Docking-Button sowie das M2-HUD und die Aktionsbuttons einschließlich Schrift und Abständen zur Laufzeit zwischen 75 % und 125 %; das Einstellungsfenster selbst und Bevys globales `UiScale` bleiben unverändert. MENU und FPS bleiben bis 100 % links/rechts und rücken bei größeren Controls in die freie obere Mitte. **FPS: AUS/AN** schaltet die Einblendung oben rechts um; unabhängig davon werden aktuelle FPS, geglättete FPS und Framezeit höchstens einmal pro Sekunde unter `navpoint::performance` protokolliert.
@@ -48,6 +62,7 @@ UI-Größe und FPS-Anzeige werden 0,5 Sekunden nach der letzten Änderung sowie 
 - [Verbindlicher M2-Umsetzungsplan](m2plan.md)
 - [Schiffskonzepte: 30 Schiffe in 12 Klassen (Konzeptsammlung)](docs/ship-concepts.md)
 - [Universelle Module, Waffen und Loadouts (Konzept)](docs/universal-loadouts.md)
+- [Prozeduraler Schiffs-, Hardpoint- und Waffenkatalog](docs/procedural-model-catalog.md)
 - [Handels- und Produktionskonzept (Konzept)](docs/trade-concept.md)
 - [Stationskatalog: 20 Rollen mit Passagier- und Militärnutzung (Konzept)](docs/station-catalog.md)
 - [Jumpgates und Sektorverbindungen (Konzept)](docs/jumpgates.md)

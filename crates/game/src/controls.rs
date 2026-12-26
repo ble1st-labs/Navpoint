@@ -1,4 +1,5 @@
 use crate::{
+    AppScreen,
     settings::SettingsState,
     settings_store::{MAX_UI_SCALE, MIN_UI_SCALE, UserSettings},
 };
@@ -117,6 +118,7 @@ impl Plugin for ControlPlugin {
             .add_observer(joystick_on_drag)
             .add_observer(joystick_on_release)
             .add_observer(joystick_on_cancel)
+            .add_systems(Update, sync_controls_visibility)
             .add_systems(
                 Update,
                 (
@@ -127,7 +129,8 @@ impl Plugin for ControlPlugin {
                     update_buttons,
                     update_dock_label,
                 )
-                    .chain(),
+                    .chain()
+                    .run_if(crate::screens::in_sector),
             );
     }
 }
@@ -142,6 +145,7 @@ fn spawn_controls(mut commands: Commands, user: Res<UserSettings>) {
     commands.spawn((
         ControlsRoot,
         Node {
+            display: Display::None,
             position_type: PositionType::Absolute,
             width: percent(100),
             height: percent(100),
@@ -190,6 +194,20 @@ fn spawn_controls(mut commands: Commands, user: Res<UserSettings>) {
     ));
 }
 
+fn sync_controls_visibility(
+    screen: Res<AppScreen>,
+    mut roots: Query<&mut Node, With<ControlsRoot>>,
+) {
+    let display = if *screen == AppScreen::Sector {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    for mut root in &mut roots {
+        root.display = display;
+    }
+}
+
 fn text(value: &str, size: f32, scale: f32) -> impl Bundle {
     (
         ScaledText(size),
@@ -230,7 +248,17 @@ fn dock_button(scale: f32) -> impl Bundle {
     )
 }
 
-fn dock_on_activate(_activate: On<Activate>, mut control: ResMut<ControlInput>) {
+fn dock_on_activate(
+    _activate: On<Activate>,
+    mut control: ResMut<ControlInput>,
+    screen: Option<Res<AppScreen>>,
+    settings: Option<Res<SettingsState>>,
+) {
+    if screen.is_some_and(|screen| *screen != AppScreen::Sector)
+        || settings.is_some_and(|settings| settings.open)
+    {
+        return;
+    }
     control.dock_requested = true;
     bevy::log::info!(target: "navpoint::input", "Dock button activated");
 }
@@ -370,7 +398,14 @@ fn joystick_on_press(
         With<FlightJoystick>,
     >,
     mut capture_map: ResMut<PointerCaptureMap>,
+    screen: Option<Res<AppScreen>>,
+    settings: Option<Res<SettingsState>>,
 ) {
+    if screen.is_some_and(|screen| *screen != AppScreen::Sector)
+        || settings.is_some_and(|settings| settings.open)
+    {
+        return;
+    }
     let Ok((node, target, transform, mut state)) = joysticks.get_mut(press.entity) else {
         return;
     };
@@ -397,7 +432,14 @@ fn joystick_on_drag(
         ),
         With<FlightJoystick>,
     >,
+    screen: Option<Res<AppScreen>>,
+    settings: Option<Res<SettingsState>>,
 ) {
+    if screen.is_some_and(|screen| *screen != AppScreen::Sector)
+        || settings.is_some_and(|settings| settings.open)
+    {
+        return;
+    }
     let Ok((node, target, transform, mut state)) = joysticks.get_mut(drag.entity) else {
         return;
     };
@@ -453,17 +495,18 @@ pub(crate) fn read_input(
     joysticks: Query<&JoystickState, With<FlightJoystick>>,
     mut control: ResMut<ControlInput>,
     mut settings: ResMut<SettingsState>,
-    mut exit: MessageWriter<AppExit>,
+    screen: Option<Res<AppScreen>>,
 ) {
     if settings.open {
-        control.throttle = 0.0;
-        control.turn = 0.0;
-        control.pitch = 0.0;
-        control.dock_requested = false;
+        *control = ControlInput::default();
         if keys.just_pressed(KeyCode::Escape) {
             settings.open = false;
             bevy::log::info!(target: "navpoint::settings", "Settings closed with Escape");
         }
+        return;
+    }
+    if screen.is_some_and(|screen| *screen != AppScreen::Sector) {
+        *control = ControlInput::default();
         return;
     }
 
@@ -523,9 +566,28 @@ pub(crate) fn read_input(
             "Control input changed"
         );
     }
-    if keys.just_pressed(KeyCode::Escape) {
-        bevy::log::info!(target: "navpoint::lifecycle", "Escape requested application exit");
-        exit.write(AppExit::Success);
+}
+
+/// Reset M1/M2 control widgets as well as the legacy input resource.  This is
+/// called by the screen barrier, including when a pointer is still held during
+/// a transition.
+pub(crate) fn neutralize_controls(world: &mut World) {
+    if let Some(mut control) = world.get_resource_mut::<ControlInput>() {
+        *control = ControlInput::default();
+    }
+    let mut joysticks = world.query::<&mut JoystickState>();
+    for mut state in joysticks.iter_mut(world) {
+        state.pointer = None;
+        state.value = Vec2::ZERO;
+    }
+    let sliders = world
+        .query_filtered::<Entity, With<ThrottleSlider>>()
+        .iter(world)
+        .collect::<Vec<_>>();
+    for entity in sliders {
+        // SliderValue is an immutable component in Bevy 0.20; replacement via
+        // entity_mut is the supported way to reset it outside slider observers.
+        world.entity_mut(entity).insert(SliderValue(0.0));
     }
 }
 

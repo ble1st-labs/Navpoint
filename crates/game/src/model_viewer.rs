@@ -1,0 +1,1038 @@
+//! Procedural catalog viewer with a fixed-target orbit camera.
+//! Procedural catalog viewer with touch, mouse and keyboard orbit controls.
+//!
+//! Model switches replace exactly one catalog hierarchy.  The orbit target is
+//! always the world origin.  Yaw/pitch are preserved on a model switch, while
+//! distance is recomputed from the new entry's geometry so both ships and the
+//! much smaller independent weapons remain usable.  Leaving and re-entering
+//! the viewer resets selection and the complete orbit to their defaults.
+
+use crate::{
+    AppScreen,
+    model_catalog::{
+        GeometryParameters, ModelCatalogEntry, ModelCatalogError, ModelCategory, ModelStatus,
+        catalog_entries, despawn_catalog_model, spawn_catalog_model,
+    },
+    screens::{AppCamera, ScreenButton},
+    settings::SettingsState,
+    settings_store::{MAX_UI_SCALE, MIN_UI_SCALE, UserSettings},
+};
+use bevy::{
+    picking::{
+        hover::{Hovered, PointerCaptureMap},
+        pointer::PointerId,
+    },
+    prelude::*,
+    text::{FontSize, Justify, LineBreak, TextLayout},
+    ui::Pressed,
+    ui_widgets::{Activate, Button},
+};
+use std::collections::{HashMap, VecDeque};
+
+pub const VIEWER_TARGET: Vec3 = Vec3::ZERO;
+pub const MIN_ORBIT_DISTANCE: f32 = 3.0;
+pub const MAX_ORBIT_DISTANCE: f32 = 360.0;
+pub const MIN_ORBIT_PITCH: f32 = -1.35;
+pub const MAX_ORBIT_PITCH: f32 = 1.35;
+const DEFAULT_ORBIT_DISTANCE: f32 = 64.0;
+const DEFAULT_ORBIT_YAW: f32 = 0.65;
+const DEFAULT_ORBIT_PITCH: f32 = 0.35;
+const DRAG_RADIANS_PER_PIXEL: f32 = 0.008;
+const KEYBOARD_ORBIT_RADIANS_PER_SECOND: f32 = 1.8;
+const ZOOM_IN_FACTOR: f32 = 0.8;
+const ZOOM_OUT_FACTOR: f32 = 1.25;
+
+const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
+const BUTTON: Color = Color::srgb(0.08, 0.18, 0.26);
+const BUTTON_HOVERED: Color = Color::srgb(0.12, 0.28, 0.38);
+const BUTTON_PRESSED: Color = Color::srgb(0.2, 0.55, 0.65);
+const BORDER: Color = Color::srgb(0.25, 0.45, 0.6);
+const TEXT: Color = Color::srgb(0.85, 0.95, 1.0);
+const CONCEPT: Color = Color::srgb(1.0, 0.72, 0.30);
+const IMPLEMENTED: Color = Color::srgb(0.35, 0.95, 0.65);
+const ERROR: Color = Color::srgb(1.0, 0.45, 0.35);
+
+/// Finite, clamped orbit parameters around an immutable target.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct OrbitCamera {
+    target: Vec3,
+    yaw: f32,
+    pitch: f32,
+    distance: f32,
+}
+
+impl Default for OrbitCamera {
+    fn default() -> Self {
+        Self {
+            target: VIEWER_TARGET,
+            yaw: DEFAULT_ORBIT_YAW,
+            pitch: DEFAULT_ORBIT_PITCH,
+            distance: DEFAULT_ORBIT_DISTANCE,
+        }
+    }
+}
+
+impl OrbitCamera {
+    pub fn target(&self) -> Vec3 {
+        self.target
+    }
+
+    pub fn yaw(&self) -> f32 {
+        self.yaw
+    }
+
+    pub fn pitch(&self) -> f32 {
+        self.pitch
+    }
+
+    pub fn distance(&self) -> f32 {
+        self.distance
+    }
+
+    /// Orbit using screen-pixel deltas from mouse or touch dragging.
+    pub fn orbit(&mut self, delta: Vec2) {
+        if !delta.is_finite() {
+            return;
+        }
+        self.orbit_radians(
+            -delta.x * DRAG_RADIANS_PER_PIXEL,
+            delta.y * DRAG_RADIANS_PER_PIXEL,
+        );
+    }
+
+    /// Orbit using explicit angular deltas, used by keyboard controls.
+    pub fn orbit_radians(&mut self, yaw_delta: f32, pitch_delta: f32) {
+        if !yaw_delta.is_finite() || !pitch_delta.is_finite() {
+            return;
+        }
+        let yaw = if self.yaw.is_finite() {
+            self.yaw
+        } else {
+            DEFAULT_ORBIT_YAW
+        };
+        let pitch = if self.pitch.is_finite() {
+            self.pitch
+        } else {
+            DEFAULT_ORBIT_PITCH
+        };
+        self.yaw = (yaw + yaw_delta).rem_euclid(std::f32::consts::TAU);
+        if !self.yaw.is_finite() {
+            self.yaw = DEFAULT_ORBIT_YAW;
+        }
+        self.pitch = (pitch + pitch_delta).clamp(MIN_ORBIT_PITCH, MAX_ORBIT_PITCH);
+        if !self.pitch.is_finite() {
+            self.pitch = DEFAULT_ORBIT_PITCH;
+        }
+    }
+
+    /// Multiply distance by `factor`; values <= 0 or non-finite are ignored.
+    pub fn zoom(&mut self, factor: f32) {
+        if !factor.is_finite() || factor <= 0.0 {
+            return;
+        }
+        let distance = if self.distance.is_finite() {
+            self.distance
+        } else {
+            DEFAULT_ORBIT_DISTANCE
+        };
+        let zoomed = distance * factor;
+        self.distance = if zoomed.is_finite() {
+            zoomed.clamp(MIN_ORBIT_DISTANCE, MAX_ORBIT_DISTANCE)
+        } else {
+            DEFAULT_ORBIT_DISTANCE
+        };
+    }
+
+    pub fn set_distance(&mut self, distance: f32) {
+        self.distance = if distance.is_finite() {
+            distance.clamp(MIN_ORBIT_DISTANCE, MAX_ORBIT_DISTANCE)
+        } else {
+            DEFAULT_ORBIT_DISTANCE
+        };
+    }
+
+    /// Build a finite transform while keeping the target fixed.  Pitch limits
+    /// keep the view direction away from the up-vector singularity.
+    pub fn transform(&self) -> Transform {
+        let target = if self.target.is_finite() {
+            self.target
+        } else {
+            VIEWER_TARGET
+        };
+        let yaw = if self.yaw.is_finite() {
+            self.yaw
+        } else {
+            DEFAULT_ORBIT_YAW
+        };
+        let pitch = if self.pitch.is_finite() {
+            self.pitch.clamp(MIN_ORBIT_PITCH, MAX_ORBIT_PITCH)
+        } else {
+            DEFAULT_ORBIT_PITCH
+        };
+        let distance = if self.distance.is_finite() {
+            self.distance.clamp(MIN_ORBIT_DISTANCE, MAX_ORBIT_DISTANCE)
+        } else {
+            DEFAULT_ORBIT_DISTANCE
+        };
+        let horizontal = distance * pitch.cos();
+        let offset = Vec3::new(
+            yaw.sin() * horizontal,
+            distance * pitch.sin(),
+            yaw.cos() * horizontal,
+        );
+        let transform = Transform::from_translation(target + offset).looking_at(target, Vec3::Y);
+        if transform.is_finite() {
+            transform
+        } else {
+            Self::default().transform()
+        }
+    }
+}
+
+/// Runtime viewer state.  The root is an entity handle only; all model data
+/// continues to come from the static catalog entry.
+#[derive(Resource, Default)]
+pub struct ModelViewerState {
+    selected_index: usize,
+    root: Option<Entity>,
+    camera: OrbitCamera,
+    last_error: Option<String>,
+}
+
+impl ModelViewerState {
+    pub fn selected_index(&self) -> usize {
+        self.selected_index
+    }
+
+    pub fn selected_entry(&self) -> &'static ModelCatalogEntry {
+        catalog_entries()
+            .get(self.selected_index)
+            .unwrap_or_else(|| &catalog_entries()[0])
+    }
+
+    pub fn root(&self) -> Option<Entity> {
+        self.root
+    }
+
+    pub fn camera(&self) -> &OrbitCamera {
+        &self.camera
+    }
+
+    pub fn camera_mut(&mut self) -> &mut OrbitCamera {
+        &mut self.camera
+    }
+
+    pub fn last_error(&self) -> Option<&str> {
+        self.last_error.as_deref()
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum ViewerRequest {
+    Previous,
+    Next,
+    ZoomIn,
+    ZoomOut,
+}
+
+#[derive(Resource, Default)]
+pub(crate) struct ViewerRequests {
+    items: VecDeque<ViewerRequest>,
+}
+
+#[derive(Component)]
+pub(crate) struct ViewerRoot;
+
+#[derive(Component)]
+pub(crate) struct ViewerDragSurface;
+
+#[derive(Component, Default)]
+pub(crate) struct ViewerPointerState {
+    positions: HashMap<PointerId, Vec2>,
+}
+
+#[derive(Component)]
+struct ViewerButton;
+
+#[derive(Component)]
+struct ViewerAction(ViewerRequest);
+
+#[derive(Component)]
+struct ViewerPanel;
+
+#[derive(Component)]
+struct ViewerNameText;
+
+#[derive(Component)]
+struct ViewerIdText;
+
+#[derive(Component)]
+struct ViewerCategoryText;
+
+#[derive(Component)]
+struct ViewerStatusText;
+
+#[derive(Component)]
+struct ViewerPositionText;
+
+#[derive(Component)]
+struct ViewerErrorText;
+
+#[derive(Component)]
+struct ViewerConceptWarning;
+
+#[derive(Component)]
+struct ViewerScaledText(f32);
+
+#[derive(Component, Clone, Copy)]
+struct ViewerScaledNode {
+    width: f32,
+    height: Option<f32>,
+    panel: bool,
+}
+
+pub(crate) struct ModelViewerPlugin;
+
+impl Plugin for ModelViewerPlugin {
+    fn build(&self, app: &mut App) {
+        app.init_resource::<ModelViewerState>()
+            .init_resource::<ViewerRequests>()
+            .add_observer(activate_viewer_button)
+            .add_observer(viewer_pointer_press)
+            .add_observer(viewer_pointer_drag)
+            .add_observer(viewer_pointer_release)
+            .add_observer(viewer_pointer_cancel)
+            .add_systems(Startup, spawn_viewer_ui)
+            .add_systems(
+                Update,
+                (
+                    apply_viewer_scale,
+                    sync_viewer_visibility,
+                    update_viewer_metadata,
+                    update_viewer_buttons,
+                )
+                    .chain(),
+            );
+    }
+}
+
+fn scaled(value: f32) -> f32 {
+    value.clamp(MIN_UI_SCALE, MAX_UI_SCALE)
+}
+
+/// Bevy's embedded default font does not cover the German catalog names and
+/// typographic separators. Keep canonical catalog data unchanged and fold only
+/// the rendered viewer text to the ASCII style used by the existing HUD.
+pub(crate) fn ascii_ui_text(value: &str) -> String {
+    let mut folded = String::with_capacity(value.len());
+    for character in value.chars() {
+        match character {
+            'Ä' => folded.push_str("Ae"),
+            'Ö' => folded.push_str("Oe"),
+            'Ü' => folded.push_str("Ue"),
+            'ä' => folded.push_str("ae"),
+            'ö' => folded.push_str("oe"),
+            'ü' => folded.push_str("ue"),
+            'ß' => folded.push_str("ss"),
+            '·' | '–' | '—' => folded.push('-'),
+            character if character.is_ascii() => folded.push(character),
+            _ => folded.push('?'),
+        }
+    }
+    folded
+}
+
+fn text(value: &str, size: f32, scale: f32, color: Color, justify: Justify) -> impl Bundle {
+    (
+        ViewerScaledText(size),
+        Text::new(value),
+        TextFont {
+            font_size: FontSize::Px(size * scale),
+            ..default()
+        },
+        TextColor(color),
+        TextLayout::new(justify, LineBreak::WordOrCharacter),
+        Pickable::IGNORE,
+    )
+}
+
+fn scaled_node(width: f32, height: Option<f32>, panel: bool) -> ViewerScaledNode {
+    ViewerScaledNode {
+        width,
+        height,
+        panel,
+    }
+}
+
+fn button_node(width: f32, height: f32, scale: f32) -> Node {
+    Node {
+        width: px(width * scale),
+        max_width: percent(100),
+        height: px(height * scale),
+        border: UiRect::all(px(2.0 * scale)),
+        border_radius: BorderRadius::all(px(12.0 * scale)),
+        justify_content: JustifyContent::Center,
+        align_items: AlignItems::Center,
+        ..default()
+    }
+}
+
+fn action_button(request: ViewerRequest, label: &str, scale: f32) -> impl Bundle {
+    (
+        ViewerButton,
+        ViewerAction(request),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(72.0, Some(72.0), false),
+        button_node(72.0, 72.0, scale),
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text(label, 24.0, scale, TEXT, Justify::Center)],
+    )
+}
+
+fn edge_button(request: ViewerRequest, label: &str, left: bool, scale: f32) -> impl Bundle {
+    (
+        ViewerButton,
+        ViewerAction(request),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(72.0, Some(96.0), false),
+        Node {
+            position_type: PositionType::Absolute,
+            top: percent(50),
+            left: if left { px(16.0 * scale) } else { Val::Auto },
+            right: if left { Val::Auto } else { px(16.0 * scale) },
+            width: px(72.0 * scale),
+            height: px(96.0 * scale),
+            margin: UiRect::top(px(-48.0 * scale)),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text(label, 30.0, scale, TEXT, Justify::Center)],
+    )
+}
+
+fn back_button(scale: f32) -> impl Bundle {
+    (
+        ViewerButton,
+        ScreenButton(AppScreen::MainMenu),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(180.0, Some(64.0), false),
+        Node {
+            position_type: PositionType::Absolute,
+            top: px(16.0 * scale),
+            right: px(16.0 * scale),
+            width: px(180.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("Hauptmenue", 18.0, scale, TEXT, Justify::Center)],
+    )
+}
+
+fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
+    let scale = scaled(user.ui_scale);
+    // This separate, lower-Z surface receives only empty-space drags.  Edge
+    // buttons and information panels are pickable siblings above it, so their
+    // clicks never become camera orbit input.
+    commands.spawn((
+        ViewerDragSurface,
+        ViewerPointerState::default(),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            width: percent(100),
+            height: percent(100),
+            ..default()
+        },
+        Pickable::default(),
+        ZIndex(1),
+    ));
+    commands.spawn((
+        ViewerRoot,
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            width: percent(100),
+            height: percent(100),
+            ..default()
+        },
+        Pickable::IGNORE,
+        ZIndex(6),
+        children![
+            (
+                ViewerPanel,
+                scaled_node(460.0, Some(268.0), true),
+                Node {
+                    position_type: PositionType::Absolute,
+                    top: px(16.0 * scale),
+                    left: px(16.0 * scale),
+                    width: px(460.0 * scale),
+                    max_width: percent(72),
+                    height: px(268.0 * scale),
+                    padding: UiRect::all(px(14.0 * scale)),
+                    flex_direction: FlexDirection::Column,
+                    row_gap: px(5.0 * scale),
+                    border: UiRect::all(px(2.0 * scale)),
+                    border_radius: BorderRadius::all(px(12.0 * scale)),
+                    overflow: Overflow::clip(),
+                    ..default()
+                },
+                BackgroundColor(PANEL),
+                BorderColor::all(BORDER),
+                Pickable::default(),
+                children![
+                    (
+                        ViewerNameText,
+                        text("Modell", 24.0, scale, TEXT, Justify::Left)
+                    ),
+                    (ViewerIdText, text("ID", 13.0, scale, TEXT, Justify::Left)),
+                    (
+                        ViewerCategoryText,
+                        text("Kategorie", 16.0, scale, TEXT, Justify::Left)
+                    ),
+                    (
+                        ViewerStatusText,
+                        text("Status", 18.0, scale, TEXT, Justify::Left)
+                    ),
+                    (
+                        ViewerPositionText,
+                        text("Position", 13.0, scale, TEXT, Justify::Left)
+                    ),
+                    (
+                        ViewerConceptWarning,
+                        Node {
+                            display: Display::None,
+                            ..default()
+                        },
+                        children![text(
+                            "Concept - nur Viewer, nicht installierbar",
+                            14.0,
+                            scale,
+                            CONCEPT,
+                            Justify::Left
+                        )],
+                    ),
+                    (ViewerErrorText, text("", 13.0, scale, ERROR, Justify::Left)),
+                ],
+            ),
+            back_button(scale),
+            edge_button(ViewerRequest::Previous, "<", true, scale),
+            edge_button(ViewerRequest::Next, ">", false, scale),
+            (
+                ViewerPanel,
+                scaled_node(440.0, Some(72.0), true),
+                Node {
+                    position_type: PositionType::Absolute,
+                    left: percent(50),
+                    bottom: px(16.0 * scale),
+                    width: px(440.0 * scale),
+                    max_width: percent(70),
+                    height: px(72.0 * scale),
+                    margin: UiRect::left(px(-220.0 * scale)),
+                    padding: UiRect::all(px(10.0 * scale)),
+                    border: UiRect::all(px(2.0 * scale)),
+                    border_radius: BorderRadius::all(px(12.0 * scale)),
+                    justify_content: JustifyContent::Center,
+                    align_items: AlignItems::Center,
+                    ..default()
+                },
+                BackgroundColor(PANEL),
+                BorderColor::all(BORDER),
+                Pickable::default(),
+                children![text(
+                    "Drag/Touch: Orbit - Pinch oder +/-: Zoom - WASD/Pfeile: Orbit",
+                    13.0,
+                    scale,
+                    TEXT,
+                    Justify::Center
+                )],
+            ),
+            (
+                Node {
+                    position_type: PositionType::Absolute,
+                    right: px(16.0 * scale),
+                    bottom: px(16.0 * scale),
+                    flex_direction: FlexDirection::Row,
+                    column_gap: px(8.0 * scale),
+                    ..default()
+                },
+                Pickable::IGNORE,
+                children![
+                    action_button(ViewerRequest::ZoomOut, "-", scale),
+                    action_button(ViewerRequest::ZoomIn, "+", scale),
+                ],
+            ),
+        ],
+    ));
+}
+
+fn activate_viewer_button(
+    activate: On<Activate>,
+    buttons: Query<&ViewerAction>,
+    screen: Res<AppScreen>,
+    settings: Res<SettingsState>,
+    mut requests: ResMut<ViewerRequests>,
+) {
+    if *screen != AppScreen::ModelViewer || settings.open {
+        return;
+    }
+    if let Ok(action) = buttons.get(activate.entity) {
+        requests.items.push_back(action.0);
+    }
+}
+
+pub(crate) fn process_viewer_requests(world: &mut World) {
+    let requests = world
+        .get_resource_mut::<ViewerRequests>()
+        .map(|mut requests| std::mem::take(&mut requests.items))
+        .unwrap_or_default();
+    for request in requests {
+        if world
+            .get_resource::<AppScreen>()
+            .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+            || world
+                .get_resource::<SettingsState>()
+                .is_some_and(|settings| settings.open)
+        {
+            continue;
+        }
+        let result = match request {
+            ViewerRequest::Previous => previous_model(world).map(|_| ()),
+            ViewerRequest::Next => next_model(world).map(|_| ()),
+            ViewerRequest::ZoomIn => {
+                if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
+                    state.camera.zoom(ZOOM_IN_FACTOR);
+                }
+                Ok(())
+            }
+            ViewerRequest::ZoomOut => {
+                if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
+                    state.camera.zoom(ZOOM_OUT_FACTOR);
+                }
+                Ok(())
+            }
+        };
+        if let Err(error) = result {
+            if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
+                state.last_error = Some(error.to_string());
+            }
+            bevy::log::error!(target: "navpoint::viewer", ?error, "Catalog viewer request failed");
+        }
+    }
+}
+
+/// Enter with deterministic initial selection and orbit.  Any stale root is
+/// removed before the first real catalog spawn.
+pub(crate) fn enter_viewer(world: &mut World) {
+    if let Err(error) = replace_model(world, 0, true) {
+        if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
+            state.last_error = Some(error.to_string());
+        }
+        bevy::log::error!(target: "navpoint::viewer", ?error, "Could not enter catalog viewer");
+    }
+}
+
+pub(crate) fn leave_viewer(world: &mut World) {
+    let root = world
+        .get_resource_mut::<ModelViewerState>()
+        .and_then(|mut state| state.root.take());
+    if let Some(root) = root
+        && let Err(error) = despawn_catalog_model(world, root)
+    {
+        bevy::log::error!(target: "navpoint::viewer", ?error, "Could not despawn viewer model");
+    }
+    neutralize_pointers(world);
+}
+
+/// Select the next canonical entry with deterministic wrapping.
+pub fn next_model(world: &mut World) -> Result<Entity, ModelCatalogError> {
+    select_relative(world, 1)
+}
+
+/// Select the previous canonical entry with deterministic wrapping.
+pub fn previous_model(world: &mut World) -> Result<Entity, ModelCatalogError> {
+    select_relative(world, -1)
+}
+
+fn select_relative(world: &mut World, direction: isize) -> Result<Entity, ModelCatalogError> {
+    let len = catalog_entries().len();
+    if len == 0 {
+        return Err(ModelCatalogError::UnknownModelId(
+            "<empty catalog>".to_string(),
+        ));
+    }
+    let current = world
+        .get_resource::<ModelViewerState>()
+        .map_or(0, |state| state.selected_index);
+    let next = if direction >= 0 {
+        (current + direction as usize) % len
+    } else {
+        (current + len - ((-direction) as usize % len)) % len
+    };
+    replace_model(world, next, false)
+}
+
+fn replace_model(
+    world: &mut World,
+    index: usize,
+    reset_orbit: bool,
+) -> Result<Entity, ModelCatalogError> {
+    let entry = catalog_entries()
+        .get(index)
+        .ok_or_else(|| ModelCatalogError::UnknownModelId(format!("index {index}")))?;
+    let previous = world
+        .get_resource::<ModelViewerState>()
+        .and_then(|state| state.root);
+    if let Some(root) = previous {
+        despawn_catalog_model(world, root)?;
+        if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
+            state.root = None;
+        }
+    }
+
+    let root = spawn_catalog_model(world, entry.id, Transform::from_translation(VIEWER_TARGET))?;
+    let mut state = world.resource_mut::<ModelViewerState>();
+    state.selected_index = index;
+    state.root = Some(root);
+    state.last_error = None;
+    if reset_orbit {
+        state.camera = OrbitCamera::default();
+    }
+    state.camera.set_distance(recommended_distance(entry));
+    Ok(root)
+}
+
+fn recommended_distance(entry: &ModelCatalogEntry) -> f32 {
+    let distance = match entry.geometry {
+        GeometryParameters::Ship(ship) => ship.length.max(ship.wing_span) * 2.0 + ship.tail_height,
+        GeometryParameters::Weapon(weapon) => {
+            (weapon.body_dimensions.max_element() + weapon.barrel_length * 2.0) * 4.0
+        }
+    };
+    distance.clamp(MIN_ORBIT_DISTANCE, MAX_ORBIT_DISTANCE)
+}
+
+pub(crate) fn read_keyboard_input(
+    keys: Res<ButtonInput<KeyCode>>,
+    time: Res<Time>,
+    screen: Res<AppScreen>,
+    settings: Res<SettingsState>,
+    mut state: ResMut<ModelViewerState>,
+) {
+    if *screen != AppScreen::ModelViewer || settings.open {
+        return;
+    }
+    let left = keys.pressed(KeyCode::KeyA) || keys.pressed(KeyCode::ArrowLeft);
+    let right = keys.pressed(KeyCode::KeyD) || keys.pressed(KeyCode::ArrowRight);
+    let up = keys.pressed(KeyCode::KeyW) || keys.pressed(KeyCode::ArrowUp);
+    let down = keys.pressed(KeyCode::KeyS) || keys.pressed(KeyCode::ArrowDown);
+    let x = match (left, right) {
+        (true, false) => -1.0,
+        (false, true) => 1.0,
+        _ => 0.0,
+    };
+    let y = match (up, down) {
+        (true, false) => -1.0,
+        (false, true) => 1.0,
+        _ => 0.0,
+    };
+    if x != 0.0 || y != 0.0 {
+        let delta = time.delta_secs() * KEYBOARD_ORBIT_RADIANS_PER_SECOND;
+        state.camera.orbit_radians(x * delta, y * delta);
+    }
+    if keys.just_pressed(KeyCode::Equal) || keys.just_pressed(KeyCode::NumpadAdd) {
+        state.camera.zoom(ZOOM_IN_FACTOR);
+    }
+    if keys.just_pressed(KeyCode::Minus) || keys.just_pressed(KeyCode::NumpadSubtract) {
+        state.camera.zoom(ZOOM_OUT_FACTOR);
+    }
+}
+
+pub(crate) fn sync_viewer_camera(
+    screen: Res<AppScreen>,
+    state: Res<ModelViewerState>,
+    mut cameras: Query<&mut Transform, With<AppCamera>>,
+) {
+    if *screen != AppScreen::ModelViewer {
+        return;
+    }
+    let transform = state.camera.transform();
+    for mut camera in &mut cameras {
+        *camera = transform;
+    }
+}
+
+fn viewer_pointer_press(
+    mut press: On<PointerPress>,
+    screen: Res<AppScreen>,
+    settings: Res<SettingsState>,
+    mut surfaces: Query<&mut ViewerPointerState, With<ViewerDragSurface>>,
+    mut captures: ResMut<PointerCaptureMap>,
+) {
+    if *screen != AppScreen::ModelViewer || settings.open || press.button != PointerButton::Primary
+    {
+        return;
+    }
+    let Ok(mut state) = surfaces.get_mut(press.entity) else {
+        return;
+    };
+    press.propagate(false);
+    state
+        .positions
+        .insert(press.pointer.id, press.pointer.position);
+    captures.capture(press.pointer.id, press.entity, press.hit.clone());
+}
+
+fn viewer_pointer_drag(
+    mut drag: On<PointerDrag>,
+    screen: Res<AppScreen>,
+    settings: Res<SettingsState>,
+    mut surfaces: Query<&mut ViewerPointerState, With<ViewerDragSurface>>,
+    mut viewer: ResMut<ModelViewerState>,
+) {
+    if *screen != AppScreen::ModelViewer || settings.open {
+        return;
+    }
+    let Ok(mut state) = surfaces.get_mut(drag.entity) else {
+        return;
+    };
+    let id = drag.pointer.id;
+    if !state.positions.contains_key(&id) {
+        return;
+    }
+    drag.propagate(false);
+    let previous_positions = state.positions.clone();
+    let previous = previous_positions
+        .get(&id)
+        .copied()
+        .unwrap_or(drag.pointer.position);
+    state.positions.insert(id, drag.pointer.position);
+
+    if state.positions.len() == 1 {
+        let position_delta = drag.pointer.position - previous;
+        let delta = if drag.delta.is_finite() && drag.delta != Vec2::ZERO {
+            drag.delta
+        } else {
+            position_delta
+        };
+        viewer.camera.orbit(delta);
+        return;
+    }
+    if state.positions.len() != 2
+        || !state
+            .positions
+            .keys()
+            .all(|pointer| matches!(pointer, PointerId::Touch(_)))
+    {
+        return;
+    }
+    let ids = state.positions.keys().copied().collect::<Vec<_>>();
+    let [first_id, second_id] = ids.as_slice() else {
+        return;
+    };
+    let first_current = state.positions[first_id];
+    let second_current = state.positions[second_id];
+    let Some(first_previous) = previous_positions.get(first_id) else {
+        return;
+    };
+    let Some(second_previous) = previous_positions.get(second_id) else {
+        return;
+    };
+    let old_distance = first_previous.distance(*second_previous);
+    let new_distance = first_current.distance(second_current);
+    if old_distance > 0.001 && new_distance > 0.001 && new_distance.is_finite() {
+        // Spreading fingers reduces camera distance (zoom in).
+        viewer.camera.zoom(old_distance / new_distance);
+    }
+}
+
+fn viewer_pointer_release(
+    mut release: On<PointerRelease>,
+    mut surfaces: Query<&mut ViewerPointerState, With<ViewerDragSurface>>,
+    mut captures: ResMut<PointerCaptureMap>,
+) {
+    let Ok(mut state) = surfaces.get_mut(release.entity) else {
+        return;
+    };
+    if state.positions.remove(&release.pointer.id).is_some() {
+        release.propagate(false);
+        captures.release(release.pointer.id);
+    }
+}
+
+fn viewer_pointer_cancel(
+    mut cancel: On<PointerCancel>,
+    mut surfaces: Query<&mut ViewerPointerState, With<ViewerDragSurface>>,
+    mut captures: ResMut<PointerCaptureMap>,
+) {
+    let Ok(mut state) = surfaces.get_mut(cancel.entity) else {
+        return;
+    };
+    if state.positions.remove(&cancel.pointer.id).is_some() {
+        cancel.propagate(false);
+        captures.release(cancel.pointer.id);
+    }
+}
+
+pub(crate) fn neutralize_pointers(world: &mut World) {
+    let mut ids = Vec::new();
+    let mut surfaces = world.query::<&mut ViewerPointerState>();
+    for mut state in surfaces.iter_mut(world) {
+        ids.extend(state.positions.keys().copied());
+        state.positions.clear();
+    }
+    if let Some(mut captures) = world.get_resource_mut::<PointerCaptureMap>() {
+        for id in ids {
+            captures.release(id);
+        }
+    }
+}
+
+fn apply_viewer_scale(
+    user: Res<UserSettings>,
+    mut last_scale: Local<Option<f32>>,
+    mut nodes: Query<(&ViewerScaledNode, &mut Node)>,
+    mut texts: Query<(&ViewerScaledText, &mut TextFont)>,
+) {
+    let scale = scaled(user.ui_scale);
+    if last_scale.is_some_and(|last| last == scale) {
+        return;
+    }
+    *last_scale = Some(scale);
+    for (scaled, mut node) in &mut nodes {
+        node.width = px(scaled.width * scale);
+        if let Some(height) = scaled.height {
+            node.height = px(height * scale);
+        }
+        node.border = UiRect::all(px(2.0 * scale));
+        node.border_radius = BorderRadius::all(px(12.0 * scale));
+        if scaled.panel {
+            node.padding = UiRect::all(px(14.0 * scale));
+            node.row_gap = px(5.0 * scale);
+        }
+    }
+    for (base_size, mut font) in &mut texts {
+        font.font_size = FontSize::Px(base_size.0 * scale);
+    }
+}
+
+type ViewerVisibilityFilter = Or<(With<ViewerRoot>, With<ViewerDragSurface>)>;
+
+fn sync_viewer_visibility(
+    screen: Res<AppScreen>,
+    mut nodes: Query<&mut Node, ViewerVisibilityFilter>,
+) {
+    let display = if *screen == AppScreen::ModelViewer {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    for mut node in &mut nodes {
+        node.display = display;
+    }
+}
+
+type ViewerTextData = (
+    &'static mut Text,
+    &'static mut TextColor,
+    Has<ViewerNameText>,
+    Has<ViewerIdText>,
+    Has<ViewerCategoryText>,
+    Has<ViewerStatusText>,
+    Has<ViewerPositionText>,
+    Has<ViewerErrorText>,
+);
+
+fn update_viewer_metadata(
+    screen: Res<AppScreen>,
+    state: Res<ModelViewerState>,
+    mut texts: Query<ViewerTextData>,
+    mut warnings: Query<&mut Node, With<ViewerConceptWarning>>,
+) {
+    if *screen != AppScreen::ModelViewer {
+        return;
+    }
+    let entry = state.selected_entry();
+    let category = match entry.category {
+        ModelCategory::Ship => "Schiff",
+        ModelCategory::Weapon => "Waffe",
+    };
+    let status = match entry.status {
+        ModelStatus::Implemented => "Implemented",
+        ModelStatus::Concept => "Concept",
+    };
+    let position = format!(
+        "Modell {}/{} - Ziel (0, 0, 0)",
+        state.selected_index + 1,
+        catalog_entries().len()
+    );
+    for (mut text, mut color, name, id, category_flag, status_flag, position_flag, error) in
+        &mut texts
+    {
+        if name {
+            **text = ascii_ui_text(entry.display_name);
+        }
+        if id {
+            **text = entry.id.to_string();
+        }
+        if category_flag {
+            **text = format!("Kategorie: {category}");
+        }
+        if status_flag {
+            **text = format!("Status: {status}");
+            color.0 = if entry.status == ModelStatus::Concept {
+                CONCEPT
+            } else {
+                IMPLEMENTED
+            };
+        }
+        if position_flag {
+            **text = position.clone();
+        }
+        if error {
+            **text = ascii_ui_text(state.last_error.as_deref().unwrap_or_default());
+        }
+    }
+    for mut node in &mut warnings {
+        node.display = if entry.status == ModelStatus::Concept {
+            Display::Flex
+        } else {
+            Display::None
+        };
+    }
+}
+
+fn update_viewer_buttons(
+    screen: Res<AppScreen>,
+    mut buttons: Query<(&Hovered, Has<Pressed>, &mut BackgroundColor), With<ViewerButton>>,
+) {
+    if *screen != AppScreen::ModelViewer {
+        return;
+    }
+    for (hovered, pressed, mut color) in &mut buttons {
+        color.0 = if pressed {
+            BUTTON_PRESSED
+        } else if hovered.get() {
+            BUTTON_HOVERED
+        } else {
+            BUTTON
+        };
+    }
+}

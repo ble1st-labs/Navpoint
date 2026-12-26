@@ -1,10 +1,10 @@
 # Prozeduraler Schiff- und Waffenmodellkatalog
 
-- **Status:** Rendering-/Viewer-Katalog mit Headless-Tests. Alle 30 Schiffskonzepte und alle neuen universellen Waffenmodelle bleiben **Concept**, nicht implementierte Spielmechanik.
+- **Status:** Rendering-/Viewer-Katalog mit Headless-Tests und manuellem Desktop-Test. Alle 30 Schiffskonzepte und alle neuen universellen Waffenmodelle bleiben **Concept**, nicht implementierte Spielmechanik.
 - **Umfang:** 33 kanonische Schiffseinträge und 28 kanonische Waffenmodell-Einträge, insgesamt 61 Einträge. Lookup-Aliase erzeugen keine zusätzlichen Identitäten.
 - **Technik:** Ausschließlich zur Laufzeit aus Rust-/Bevy-Parametern erzeugte Low-poly-Meshes. Keine Binärassets und keine neuen Abhängigkeiten.
 - **Architekturgrenze:** `crates/game/src/model_catalog/` enthält nur Darstellung und Metadaten. Es werden keine Simulationsentitäten erzeugt, keine Module gemountet, keine Ziele gewählt und keine Waffen abgefeuert.
-- **Nachweisgrenze:** Die Tests sind Headless-/ECS- und Mesh-Daten-Tests. Ein visueller Desktop- oder Gerätetest dieses neuen Katalogs wird hier nicht behauptet.
+- **Nachweisgrenze:** Die automatisierten Tests sind Headless-/ECS- und Mesh-Daten-Tests. Startmenü, Einstellungen und Viewer wurden zusätzlich auf dem Desktop visuell geprüft; ein Android-/Touch-Gerätetest wird nicht behauptet.
 
 ## 1. Abdeckung und Lücken
 
@@ -206,7 +206,7 @@ Wichtige öffentliche Lesetypen für den Viewer:
 - `CatalogWeaponMount` und `CatalogMuzzle`: explizite Waffen-Frames.
 - `ModelCatalogError::{UnknownModelId, NotCatalogRoot}`: Fehlerfälle ohne stille Fallback-Geometrie.
 
-Der Viewer soll `entry.status` sichtbar als `Implemented` oder `Concept` beschriften und bei `Concept` nicht „installierbar“ oder „gameplay-implementiert“ anzeigen. `spawn_catalog_model` initialisiert fehlende `Assets<Mesh>`- und `Assets<StandardMaterial>`-Ressourcen, sodass dieselbe API in App und Headless-`World` funktioniert.
+Der Modellviewer beschriftet `entry.status` sichtbar als `Implemented` oder `Concept` und kennzeichnet `Concept` ausdrücklich als nicht installierbar und nicht gameplay-implementiert. `spawn_catalog_model` initialisiert fehlende `Assets<Mesh>`- und `Assets<StandardMaterial>`-Ressourcen, sodass dieselbe API in App und Headless-`World` funktioniert.
 
 ## 9. Headless-Nachweise
 
@@ -231,7 +231,7 @@ cargo clippy -p navpoint --all-targets --locked -- -D warnings
 erfolgreich
 ```
 
-Zusätzlich ausgeführte Workspace-Prüfungen:
+Workspace-Prüfungen des Katalog-Commits `da5aae5`:
 
 ```text
 cargo fmt --all -- --check
@@ -246,3 +246,9 @@ cargo test --workspace --locked
 cargo clippy --workspace --all-targets --locked -- -D warnings
 erfolgreich (Exitcode 0)
 ```
+
+## 10. Interaktiver Viewer
+
+Das Hauptmenü startet lazy in den M2-Sektor, öffnet die vorhandenen Einstellungen oder den Modellviewer. Der Viewer nutzt die oben dokumentierte Spawn-/Despawn-API, zeigt Hardpoint-Marker ohne aufgesetzte Waffen und hält Waffen als separate Hierarchien. Bildschirmrand-Buttons wechseln mit Wrap; Drag/Touch und WASD/Pfeiltasten steuern den Orbit um `Vec3::ZERO`, Pinch sowie +/- Buttons oder Tasten den Zoom.
+
+Die Screen-Tests decken lazy Initialisierung, Sektor-Erhalt, Einstellungs-Wiederverwendung, Katalog-Spawn/Despawn, Wrap, ASCII-Anzeige, Orbit-Grenzen und die Kommando-/Disarm-Sicherheit ab. Startmenü, Einstellungen und Viewer wurden auf dem Desktop visuell geprüft. Touch/Pinch und die Android-Darstellung bleiben bis zu einem Gerätetest ausdrücklich offen.
