@@ -1,0 +1,305 @@
+# Universelle Module, Waffen und Loadouts für Navpoint
+
+- **Status:** Reine Designvorlage, nicht implementiert, nicht gebaut und nicht gerätetestet.
+- **Umfang:** Universeller Modul- und Waffenkatalog sowie Loadouts für alle 30 Schiffe aus [Ship Concepts](ship-concepts.md).
+- **M2-Grundlage:** Commit `9123513052588bf1e0833c2fcb0a5bae5341e39c` aus `feature/m2-complete` (PR #6).
+- **Konzeptgrundlage:** `docs/ship-concepts.md`, SHA-256 `bdf00e63fe348d5022bd388066c70d4bbebb6a56caa1d0613aba5a7f1fb00806`.
+- **Erstellung:** Agent `universal-loadouts`, anschließend redaktionelle und rechnerische Prüfung der Klassen-, Hardpoint- und Katalogsummen.
+
+„Bestand“ bezeichnet ausdrücklich übernommene M2-Werte. „Konzept“ bezeichnet neue Definitionen, Namen, Gehäuse oder Mechaniken. Universelle Namen und Gehäusemarken sind dabei ebenfalls Vorschläge und keine bereits vorhandenen universellen M2-Definitionen. Dieser Navpoint-Designentwurf verändert weder die Interstellar-Pilot-Coverage noch einen Laufzeitstatus.
+
+## 1. Universalitäts- und Kompatibilitätsregeln
+
+Ausschließlich **S/M/L** bezeichnen **Small/Medium/Large**. Produktmarken wie `Generator 1`, Gehäusemarken wie `H50` und Rollen-tags wie `Tiefe` sind keine zusätzlichen Größen.
+
+**Universal** bedeutet: Dieselbe Definition kann klassenübergreifend verwendet werden, wenn Typ, Größe, Hardpoint, Mount, Waffen-ID, Rotation, Energie-/Frachtkapazität und Klassenbudget passen. Nicht jede Variante passt in jeden Slot.
+
+Die vorhandenen M2-Gates bleiben verbindlich:
+
+```text
+interne Bucht = accepted_module_types ∧ accepted_sizes
+
+Hardpoint = zusätzlich compatible_hardpoint_types ∧ accepted_weapon_ids
+            ∧ gültige Ruhelage ∧ (weapon.rotating == hardpoint.is_rotating)
+
+total_mass  = mass_dry + Σ installierte Module + cargo_mass
+mass_factor = reference_mass / total_mass
+
+Energiepriorität = Propulsion → WeaponsDefense → RepairProduction → Other
+```
+
+Bestehende Whitelists und Größenfreigaben werden nicht stillschweigend erweitert. Neue IDs, Gehäuse, Defense-Module und universelle External-Modi benötigen ausdrückliche Spezifikation.
+
+`EngineDefinition` ist klassenbasiert. Engine S/M/L legt in M2 nicht automatisch das Propulsionsprofil fest. Für die 30 neuen Klassen müssen EngineDefinition, Trockenmasse, Hull, integrierte Energie-/Frachtwerte, Flugwerte, Referenzkonfiguration und interne Slots noch festgelegt werden.
+
+Installierte Module einschließlich Waffen und Gehäusen zählen voll zu `total_mass` und `module_hull_max`, auch wenn sie deaktiviert sind. Stowed Module zählen erst nach einer erneuten Installation. Waffenladung wird genau einmal über die priorisierte Energieallokation bezahlt; `shot_energy = 0` verhindert im Entwurf eine zweite Abbuchung beim Schuss. Schaden bleibt deterministisch, Arcs bleiben voll 3D.
+
+## 2. Universelle Core-Module
+
+**Zellformat:** `Masse/Hull; Bedarf; Output/Kapazität`
+
+| Familie (M2-Typ) | S | M | L |
+|---|---|---|---|
+| **Engine 1** (Engine) | 90/60; 0 E/s | 120/80; 0 E/s | 180/140; 0 E/s |
+| **Generator 1** (Generator) | 60/30; 0 E/s; **50 E/s Produktion** | 80/40; 0 E/s; **60 E/s Produktion** | 120/80; 0 E/s; **80 E/s Produktion** |
+| **Capacitor 1** (Capacitor) | 40/20; Kapazität 40 | 60/30; Kapazität 120 | 100/60; Kapazität 160 |
+| **Cargo 1** (Cargo) | 20/10; Volumen/Masse 60/60 | 40/20; Volumen/Masse 140/140 | 120/80; Volumen/Masse 300/300 |
+
+Die Core-Zahlen sind übernommene M2-Werte; die universellen Namen sind Vorschläge. **Generator 1 ist in jeder folgenden internen Loadout-Liste enthalten.**
+
+Die vorhandenen klassenbasierten EngineProfile `idle/thrust/maneuver` sind:
+
+| Profil | idle / thrust / maneuver |
+|---|---|
+| S – bisher Scout | 5 / 40 / 15 E/s |
+| M – bisher Standard | 6 / 48 / 18 E/s |
+| L – bisher Hauler | 8 / 60 / 20 E/s |
+
+Diese Profile sind keine automatischen Moduloutputs. Das Mounten allein ändert in M2 kein Klassenprofil.
+
+## 3. Universelle Rollenmodule
+
+**Zellformat:** `Masse/Hull; Bedarf; Output/Kapazität`
+
+| Familie (Typ) | S | M | L | Status |
+|---|---|---|---|---|
+| **Repair 1** (Repair) | 45/20; 12 E/s; 30 Hull/s | 90/40; 24 E/s; 60 Hull/s | 180/80; 48 E/s; 120 Hull/s | M: Masse/Hull/Bedarf von `repair_bay` Bestand; Outputs sowie Schiffs-/U-Betrieb Konzept |
+| **Production 1** (Production) | 80/35; 16 E/s; max. 16 Rezept-E/s | 120/50; 24 E/s; max. 24 Rezept-E/s | 160/70; 32 E/s; max. 32 Rezept-E/s | L: Masse/Hull/Bedarf und 32er-Deckel Bestand; übrige Kapazitäten und Schiffsbetrieb Konzept |
+| **Construction 1** (Production) | 70/35; 16 E/s; 5 Baupunkte/s, 1 Montageplatz | 140/70; 32 E/s; 10 Baupunkte/s, 2 Montageplätze | 280/140; 64 E/s; 20 Baupunkte/s, 4 Montageplätze | **Konzept** |
+| **Mining 1** (Utility, Mining) | 30/15; 8 E/s; 2 Einheiten/s | 60/30; 16 E/s; 4 Einheiten/s | 120/60; 32 E/s; 8 Einheiten/s | **Konzept** |
+| **Survey 1** (Utility, Survey) | 25/10; 6 E/s; 300 Reichweite; 1 Datensatz/s | 50/20; 12 E/s; 500 Reichweite; 2 Datensätze/s | 100/40; 24 E/s; 800 Reichweite; 4 Datensätze/s | **Konzept** |
+| **Transfer 1** (Utility, Transfer) | 30/15; 8 E/s; 20 Volumen/s, 150 Reichweite | 60/30; 16 E/s; 50 Volumen/s, 350 Reichweite | 120/60; 32 E/s; 120 Volumen/s, 600 Reichweite | **Konzept** |
+| **Hangar 1** (Utility, Hangar) | 80/40; 16 E/s; 1 Hangarplatz | 160/80; 32 E/s; 2 Hangarplätze | 320/160; 64 E/s; 4 Hangarplätze | **Konzept** |
+| **Utility 1** (Utility, mit rollenspezifischer `role_id`) | 20/10; 4 E/s; 1 Spezialkanal | 40/20; 8 E/s; 2 Spezialkanäle | 80/40; 16 E/s; 4 Spezialkanäle | **Konzept** |
+
+Repair und Production verwenden die Priorität RepairProduction, die neuen Utility-Rollen Other. Die M2-Stationsreparatur mit **2,5 Hull pro Energieeinheit** und das Rezept **`2 Ore + 2 s + 16 E/s → 1 Alloy`** bleiben Bestand. Schiffseigene Rollenanwendungen sind Konzept.
+
+Weitere Regeln:
+
+- **Repair 1:** Die Hull/s-Werte entsprechen bei voller Zuweisung 2,5 Hull pro Energieeinheit. Reparaturarme und Schiff-zu-Schiff-Reparatur sind neu.
+- **Production 1:** Mehr Rezeptenergie erzeugt nicht automatisch mehr Output. Construction 1 und schiffseigene Produktion benötigen eigene Rezepte und Transaktionen.
+- **Mining 1:** Die Nennrate gilt bei voller Energiezuweisung und wird deterministisch mit dem zugewiesenen Energieanteil skaliert. Gas benötigt eine neue Gasfracht, Umrechnungsregeln und Verdichtung.
+- **Survey 1:** Vermessungsdaten sind eine neue Fracht-/Datenart und ersetzen keine Ziel- oder Minenerkennung.
+- **Transfer 1:** Volumen, Masse, Bestand, Reichweite und beide Beteiligten werden atomar geprüft.
+- **Utility 1:** Signatur, Greif-/Sicherungsarme, Gasverdichtung, Feuerleitung, Minenräumung und Minenneutralisation besitzen jeweils eigene deterministische Regeln. Minen-Effektoren sind nicht auf Schiffe zielbar.
+
+## 4. Universeller Waffenkatalog
+
+**Zellformat:** `Masse/Hull; Ladung/Cooldown in s; Ammo/Schaden/Ladeenergie`
+
+**Mounts:** F = fest/nicht rotierend, T = drehbar, M = neuer rotierender Missile-Starter.
+
+| Familie | S | M | L | Kompatibilität und Status |
+|---|---|---|---|---|
+| **Fixed Pulse 1** | 40/20 mit H40 **oder** 50/25 mit H50; 0,75/0,35; 120/12/8 | 90/45; 0,90/0,40; 100/24/16 | 160/80; 1,10/0,50; 80/40/28 | Nur F; S-Waffenwerte Bestand, M/L Konzept |
+| **Turret Pulse 1** | 70/35 mit H70; 1,10/0,55; 80/18/12 | 120/60; 1,25/0,60; 70/32/22 | 200/100; 1,45/0,70; 60/52/36 | Nur T; S-Waffenwerte Bestand, M/L Konzept |
+| **Defense Pulse 1** | 70/35; 1,10/0,55; 80/18/12 | 110/50; 1,10/0,55; 80/18/12 | 180/80; 1,40/0,70; 60/32/20 | Nur T, Defense; M-Werte teilweise Bestand, S/L Konzept |
+| **Missile 1** | 45/20; 1,40/1,80; 12/30/18 | 90/40; 1,80/2,20; 8/55/32 | 160/70; 2,40/2,80; 6/90/52 | Nur M; **Konzept** |
+| **Heavy Fixed Energy 1** | 70/30; 1,50/0,90; 60/35/28 | 140/60; 2,00/1,20; 40/70/55 | 240/100; 2,80/1,60; 30/120/90 | Nur F; **Konzept** |
+| **Heavy Fixed Cannon 1** | 100/45; 1,80/1,40; 40/55/20 | 180/80; 2,40/1,90; 24/100/36 | 320/140; 3,20/2,60; 12/180/60 | Nur F; **Konzept**, benötigt Projektilflug |
+| **Mining Beam 1-F** | 35/15; 0,80/0,40; 100/6/6 | 70/30; 1,00/0,50; 80/12/12 | 140/60; 1,30/0,70; 60/24/24 | Nur F; **Konzept** |
+| **Mining Beam 1-T** | 55/25; 1,10/0,55; 80/8/9 | 90/40; 1,30/0,65; 60/16/16 | 160/70; 1,60/0,85; 40/32/30 | Nur T; **Konzept** |
+| **Point Defense 1** | 40/20; 0,35/0,20; 160/4/3 | 80/40; 0,50/0,28; 120/7/5 | 150/75; 0,70/0,38; 90/12/8 | Nur T, Defense; **Konzept** |
+
+Zusätzlicher Dauerbedarf in **S/M/L**:
+
+| Familie | Dauerbedarf |
+|---|---:|
+| Defense Pulse 1 | 8/16/24 E/s; nur M mit 16 E/s Bestand |
+| Mining Beam 1-F und 1-T | 4/8/16 E/s, Konzept |
+| Point Defense 1 | 2/4/8 E/s, Konzept |
+| Fixed Pulse, Turret Pulse, Missile, Heavy Fixed Energy, Heavy Fixed Cannon | 0/0/0 E/s |
+
+Die **Extraktionsnennrate** von Mining Beam beträgt S/M/L `2/4/8 Einheiten/s`. Mining Beam ist eine Waffe und verwendet WeaponsDefense; Mining 1 auf U ist dagegen ein Nichtwaffen-Utility-Modul.
+
+Missile-Nutzlast-tags wie `Standard`, `Tiefe`, `Flächenabwehr` und `Salve` sind keine Größen. Flug-, Führungs- und Trefferregeln müssen separat spezifiziert werden. Point Defense erfasst nur ausdrücklich freigegebene anfliegende Bedrohungen und umgeht keine M2-Gates. Heavy Fixed Cannon und Mining Beam bleiben Katalogoptionen; die folgenden Loadouts widmen keine vorhandenen Selbstverteidigungstürme um.
+
+## 5. Rückwärtskompatibilität und Gehäusemarken
+
+**Empfehlung:** wertidentische, vorgeschlagene universelle Gehäuse verwenden. H40/H50/H70 sind dabei **keine bereits implementierten universellen Definitionen**.
+
+| Legacy-Definition | Vorgeschlagene universelle Zuordnung |
+|---|---|
+| `standard_engine` / `scout_engine` / `hauler_engine` | Engine 1-M / Engine 1-S / Engine 1-L; Werte und klassenbasierte EngineDefinitions unverändert |
+| `standard_generator` / `scout_generator` / `hauler_generator` | Generator 1-M / -S / -L; Werte gemäß Core-Tabelle unverändert |
+| `standard_capacitor` / `scout_capacitor` / `hauler_capacitor` | Capacitor 1-M / -S / -L; Werte unverändert |
+| `standard_cargo` / `scout_cargo` / `hauler_cargo` | Cargo 1-M / -S / -L; Werte unverändert |
+| `fixed_pulse_module` | Fixed Pulse 1-S/H50 mit vorhandenen 50/25; `fixed_pulse` unverändert |
+| `scout_fixed_pulse_module` | Fixed Pulse 1-S/H40 mit vorhandenen 40/20; dieselbe Waffendefinition |
+| `turret_pulse_module` | Turret Pulse 1-S/H70 mit vorhandenen 70/35; `turret_pulse` unverändert |
+| `repair_bay` | Repair 1-M, 90/40, 24 E/s |
+| `production_bay` | Production 1-L, 160/70, 32 E/s |
+| `station_defense` | Defense Pulse 1-M, 110/50, 16 E/s, weiterhin `turret_pulse` |
+
+Alte IDs können als Migrationsaliase erhalten bleiben. `definition_order`, stabile Installationsreihenfolge und Aktivierungsflags müssen bei einer Migration so erhalten oder ausdrücklich versioniert werden, dass sich die deterministische Energieallokation nicht unbemerkt ändert.
+
+Bei leerer Fracht und wertidentischer Substitution bleiben die Legacy-Massen exakt:
+
+| Klasse | Standardmodulmasse | Gesamtmasse | Referenzmasse | `mass_factor` |
+|---|---:|---:|---:|---:|
+| Standard | 420 | **1.420** | 1.420 | **1** |
+| Scout | 250 | **950** | 950 | **1** |
+| Hauler | 520 | **2.320** | 2.320 | **1** |
+
+Leere Legacy-Hardpoints bleiben leer; inaktive installierte Waffen zählen weiterhin zur Masse. Ein einheitliches H50 für Scout würde bei alter Referenz dagegen 960 Gesamtmasse, `950/960 = 0,989583` und +5 Modul-Hull erzeugen. Die Gehäuselösung vermeidet diese Änderung.
+
+## 6. Anzahltreue Loadouts für alle 30 Schiffe
+
+**Codes:** `ENG/GEN/CAP/CRG` = Engine/Generator/Capacitor/Cargo 1; `REP/PRD/CON/MIN/SRV/TRF/HNG/UTL` = Repair/Production/Construction/Mining/Survey/Transfer/Hangar/Utility 1.
+
+**Waffen:** `FP/TP/DP/MSL/HFE/HFC/MB-F/MB-T/PD` = Fixed/Turret/Defense Pulse 1, Missile 1, Heavy Fixed Energy/Cannon 1, Mining Beam 1 und Point Defense 1.
+
+Suffix immer **S/M/L**; `TP-S` verwendet H70; **SD** = ausschließlich Selbstverteidigung; `×n` = n Buchten oder Hardpoints.
+
+Alle Zeilen sind Zielkonzepte. U-seitige Core-Pakete und neue Waffen-IDs benötigen die oben genannten ausdrücklichen Slot-Freigaben. CON, MIN, SRV, TRF, HNG und UTL sowie die Nutzung von REP und PRD an Schiffen und auf U-Plätzen sind Konzept. Dasselbe gilt für MSL, HFE, HFC, MB, PD sowie FP/TP in M/L.
+
+### 1. Bauschiff
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 01 – Werft | 0F·1T·0M·4U | ENG-L; 2×GEN-L; 2×CAP-L; CRG-L; PRD-L; REP-M | — | 1×TP-S (SD) | — | 2×CON-M + 2×TRF-M |
+| 02 – Reparaturwerft | 0F·2T·0M·3U | ENG-L; 2×GEN-L; CAP-L; CRG-M; REP-M | — | 2×TP-S (SD) | — | 3×REP-M |
+| 03 – Bergungswerft | 0F·1T·0M·4U | ENG-L; 2×GEN-L; CAP-L; CRG-L; MIN-M | — | 1×TP-S (SD) | — | 2×UTL-L (Greif/Sicherung) + 2×MIN-M (Zerlegung) |
+
+### 2. Jäger
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 04 – Sturmpfeil | 2F·0T·2M·0U | ENG-S; GEN-M; CAP-S; CRG-S | 2×FP-S/H40 | — | 2×MSL-S | — |
+| 05 – Pfeil | 2F·0T·0M·0U | ENG-S; GEN-S; CAP-S; CRG-S | 2×FP-S/H40 | — | — | — |
+| 06 – Spähpfeil | 1F·0T·0M·2U | ENG-S; GEN-S; CAP-S; CRG-S | 1×FP-S/H40 (SD) | — | — | 2×SRV-S |
+
+### 3. Händler
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 07 – Karawane | 0F·2T·0M·6U | ENG-L; GEN-L; CAP-L; CRG-L | — | 2×TP-S (SD) | — | 6×CRG-M |
+| 08 – Kontor | 0F·1T·0M·2U | ENG-M; GEN-M; CAP-M; CRG-M | — | 1×TP-S (SD) | — | 2×CRG-S |
+| 09 – Kurier | 0F·1T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | — | 1×TP-S (SD) | — | 1×CRG-S |
+
+### 4. Schürfschiff
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 10 – Vermessungsstern | 0F·1T·0M·4U | ENG-M; GEN-M; CAP-M; CRG-M | — | 1×TP-S (SD) | — | 2×SRV-S + 2×SRV-M |
+| 11 – Schürfer | 0F·1T·0M·3U | ENG-M; GEN-L; CAP-M; CRG-L | — | 1×TP-S (SD) | — | 3×MIN-M (Ore) |
+| 12 – Gassammler | 0F·1T·0M·3U | ENG-M; GEN-L; CAP-L; CRG-L; UTL-M (Verdichtung) | — | 1×TP-S (SD) | — | 3×MIN-M (Gas) |
+
+### 5. Multiklass
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 13 – Wechselwerk | 4 externe; Fest: 4F·0T·0M·0U; Drehbar: 0F·4T·0M·0U | ENG-M; GEN-M; CAP-M; CRG-M | Fest: 4×FP-S/H50; Drehbar: — | Fest: —; Drehbar: 4×TP-S | — | — |
+| 14 – Allrounder | 1F·1T·0M·3U | ENG-M; GEN-M; CAP-M; CRG-M | 1×FP-S/H40 (SD) | 1×TP-S (SD) | — | CRG-M (Ore/Alloy) + GEN-M + CAP-M |
+
+### 6. Fregatte
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 15 – Dauerwache | 2F·2T·0M·3U | ENG-M; GEN-L; CAP-L; CRG-M | 2×FP-S/H50 | 2×TP-S (SD) | — | GEN-M + CAP-L + CRG-M |
+| 16 – Tiefenjäger | 2F·1T·2M·2U | ENG-M; GEN-L; CAP-M; CRG-S | 2×FP-S/H50 | 1×TP-S (SD) | 2×MSL-S (Nutzlast Tiefe) | SRV-M + CAP-M |
+| 17 – Konvoischild | 0F·2T·2M·2U | ENG-M; GEN-L; CAP-L; CRG-S | — | 2×PD-M (Punkt/SD) | 2×MSL-M (Nutzlast Flächenabwehr) | SRV-M + CAP-L |
+
+### 7. Korvette
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 18 – Küstenschwarm | 0F·1T·4M·1U | ENG-S; GEN-M; CAP-M; CRG-S | — | 1×TP-S (SD) | 4×MSL-S | 1×CRG-S |
+| 19 – Küstenspeer | 2F·1T·0M·1U | ENG-S; GEN-M; CAP-S; CRG-S | 2×FP-S/H40 | 1×TP-S (SD) | — | 1×CAP-S |
+| 20 – Tarnessel | 1F·1T·0M·2U | ENG-S; GEN-M; CAP-M; CRG-S | 1×FP-S/H40 (SD) | 1×TP-S (SD) | — | UTL-S (Signatur) + CAP-S |
+
+### 8. Kanonenboot
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 21 – Glaskanne | 4F·1T·2M·0U | ENG-S; GEN-S; CAP-S; CRG-S | 4×HFE-M | 1×PD-S (Punkt/SD) | 2×MSL-S | — |
+| 22 – Salve | 0F·1T·6M·0U | ENG-S; GEN-S; CAP-S; CRG-S | — | 1×PD-S (Punkt/SD) | 6×MSL-S | — |
+
+Beide behalten den Glaskannen-Tradeoff: nur S-Core, keine U-Reserve, keine Reparatur und keine zusätzlichen Energie-/Frachtmodule. Konkrete Klassen-Hull- und Energiebudgets bleiben festzulegen.
+
+### 9. Tankschiff
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 23 – Außenpostentank | 0F·2T·0M·6U | ENG-L; 2×GEN-L; CAP-L; 2×CRG-L | — | 2×TP-S (SD) | — | 2×CRG-L + 2×TRF-M + GEN-M + CAP-L |
+| 24 – Tanker | 0F·2T·0M·4U | ENG-M; 2×GEN-L; CAP-L; 2×CRG-L | — | 2×TP-S (SD) | — | 4×TRF-M |
+
+### 10. Träger
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 25 – Kronenträger | 0F·4T·0M·8U | ENG-L; 3×GEN-L; 2×CAP-L; 2×CRG-L | — | 4×PD-S (Punkt/SD) | — | 2×HNG-L + 2×REP-M + GEN-M + CAP-L + SRV-M + TRF-M |
+| 26 – Landungsfalke | 0F·2T·0M·6U | ENG-L; 2×GEN-L; CAP-L; 2×CRG-L | — | 2×TP-S (SD) | — | 2×HNG-M + REP-M + GEN-M + CAP-M + UTL-M (Landung/Bergung) |
+
+### 11. Zerstörer
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 27 – Luftschild | 2F·2T·4M·2U | ENG-L; 2×GEN-L; CAP-L; CRG-M | 2×FP-S/H50 (Nah/SD) | 2×PD-M (Punkt/SD) | 4×MSL-M (Nutzlast Flächenabwehr) | SRV-L (Feuerleitung/Sensor) + GEN-M |
+| 28 – Sturmgeleit | 4F·2T·2M·2U | ENG-L; 2×GEN-L; CAP-L; CRG-M | 4×FP-M | 2×TP-M (SD) | 2×MSL-M | SRV-M + REP-M |
+
+### 12. Minenabwehr
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 29 – Minengeleit | 0F·2T·0M·4U | ENG-M; GEN-L; CAP-L; CRG-M | — | 2×TP-S (SD) | — | 2×SRV-M (Route) + 2×UTL-M (Räum-Effektoren) |
+| 30 – Minenjäger | 0F·1T·0M·4U | ENG-M; GEN-L; CAP-L; CRG-S | — | 1×TP-S (SD) | — | 2×SRV-L (hochauflösend) + 2×UTL-M (Neutralisation) |
+
+Wechselwerk-Fest/Drehbar und Allrounder-Paketwechsel sind nur angedockt vorgesehen. Wechselwerk nutzt in beiden Alternativen dieselben vier physischen externen Plätze.
+
+## 7. Nachgerechnete Sonderfälle
+
+### 7.1 Glaskannen
+
+Die folgenden Werte beziehen sich auf die **Primärwaffen ohne PD-S**:
+
+- **Glaskanne:** `4×HFE-M + 2×MSL-S`
+  - Schaden: `4×70 + 2×30 = 340`
+  - Ladeenergie: `4×55 + 2×18 = 256`
+  - Modul-Hull einschließlich S-Core und PD-S: **420**
+- **Salve:** `6×MSL-S`
+  - Schaden: **180**
+  - Ladeenergie: **108**
+  - Modul-Hull einschließlich S-Core und PD-S: **260**
+
+Die Hull-Werte enthalten den PD-S und sind keine Gesamt-Schiffshull. Würde der PD-S zusätzlich in dieselbe Salve eingerechnet, kämen je 4 Schaden und 3 Ladeenergie hinzu: 344/259 beziehungsweise 184/111. Es existiert keine implementierte Salvenmechanik.
+
+Beide Glaskannen besitzen nur die minimale Core-Bestückung S, keine U-Reserve, keine Reparatur und keine zusätzlichen internen Generator-, Capacitor- oder Cargo-Module. Bei Energieknappheit hat der Antrieb weiterhin Vorrang. Die hohen Ladeenergien begrenzen die Feuerfolge, ohne die M2-Priorität umzukehren.
+
+### 7.2 Wechselwerk
+
+| Konfiguration | Masse | Hull | Schaden | Ladeenergie | Ammo |
+|---|---:|---:|---:|---:|---:|
+| Fest: 4×FP-S/H50 | 200 | 100 | 48 | 32 | 480 |
+| Drehbar: 4×TP-S | 280 | 140 | 72 | 48 | 320 |
+
+Das sind Katalogsummen über vier Hardpoints. Bei gleicher Klassenreferenz und leerer Fracht gilt für die Drehbar-Konfiguration relativ zur Fest-Referenz `mass_factor = R/(R+80)`. Der Wechsel ist nur angedockt zulässig; alte Instanzen werden als Stowed Module geführt und nicht doppelt gezählt.
+
+Ein universeller External-Hardpoint benötigt dafür eine neue Docked-only-Mount-Modus- oder Konfigurationsdefinition, weil das aktuelle statische `is_rotating()` und die Waffen-Whitelist nicht beide Modi gleichzeitig akzeptieren.
+
+Allrounder behält genau drei U-Plätze. Die gezeigten CRG/GEN/CAP-M-Pakete können nur angedockt und mit ausdrücklicher Typ-/Größenakzeptanz getauscht werden; Masse, Energie und `mass_factor` werden nach jedem Wechsel neu abgeleitet.
+
+## 8. Offene Mechaniken und Validierung
+
+**Neue Mechanik:** U-/Nichtwaffen-Hardpoints und External-Modi; Raketen-, Kanonen- und Point-Defense-Flug-/Trefferlogik; Mining, Gas, Survey und Ship-zu-Ship-Transfer; schiffseigene Konstruktion/Produktion/Reparatur/Bergung; Hangar/Start/Bergung, amphibische Funktionen, Signatur/EW sowie Minenerkennung, Klassifikation, Räumung und Neutralisation. Diese Punkte sowie neue IDs, Slotlisten, EngineDefinitions und Klassenbudgets müssen überprüfbar und testbar spezifiziert werden.
+
+- **Anzahl und Klassen:** 30 eindeutige Schiffszeilen in zwölf Klassen. Alle vorhandenen F/T/M/U-Zahlen und U-Zuweisungssummen stimmen mit `ship-concepts.md` überein. Wechselwerk bleibt eine Schiffzeile mit **Fest 4F·0T·0M·0U** und **Drehbar 0F·4T·0M·0U** auf denselben vier externen Plätzen.
+- **Core-Vollständigkeit:** Jede der 30 internen Listen enthält `ENG`, `GEN`, `CAP` und `CRG`; mindestens ein Generator ist stets intern enthalten.
+- **Glaskannen:** Die unter Abschnitt 7 genannten Schadens-, Energie- und Modul-Hull-Summen wurden rechnerisch geprüft.
+- **Wechselwerk:** Fest `200 Masse / 100 Hull / 48 Schaden / 32 Ladeenergie / 480 Ammo`; Drehbar `280 / 140 / 72 / 48 / 320` in derselben Reihenfolge.
+- **Legacy:** Standard/Scout/Hauler bleiben unter der wertidentischen Migrationsannahme bei **1.420/950/2.320** Gesamtmasse, unveränderten Referenzmassen und **`mass_factor = 1`**.
+- **Grenze:** Aktuelle M2-Whitelists, `accepted_sizes` und die klassenbasierte `EngineDefinition` bleiben maßgeblich. Neue universelle IDs, Gehäuse, Hardpoint-Freigaben und sämtliche 30 Klassenbudgets müssen explizit spezifiziert werden. **Die Loadouts sind daher keine Energie-/Massenfreigabe.**
+
+Es wird nicht behauptet, dass dieser Entwurf codiert, gebaut, laufzeitgetestet oder auf einem Gerät getestet wurde.
+
+## 9. Quellen und Prüfstand
+
+| Quelle | Stand / SHA-256 |
+|---|---|
+| M2-`definitions.rs` aus Commit `9123513052588bf1e0833c2fcb0a5bae5341e39c` | `daaaa4df587d8446e87b37c1238f8e04156d3757ece8a62fd31927a553df3d01` |
+| M2-`modules.rs` aus demselben Commit | `46c01086db5398e877534387211471b7ca42d83862e6e7c86735415541f3e049` |
+| M2-`state.rs` aus demselben Commit | `c0ee56d0fa65936a059e5dcee7ffa47468755613d883830c4a3f760b6b496b01` |
+| M2-Fachdokument `docs/m2.md` aus demselben Commit | `05acdb093537fc138dee3855058ba436ca533ceea2165b8f45c6a1e1436fe9e2` |
+| Konzeptgrundlage `docs/ship-concepts.md` | `bdf00e63fe348d5022bd388066c70d4bbebb6a56caa1d0613aba5a7f1fb00806` |
+
+Die M2-Dateien wurden für diesen Entwurf aus `feature/m2-complete` gelesen. Der aktuell ausgecheckte Docs-Branch enthält diesen Code nicht. Es wurden keine Original-APK-, Assembly- oder Laufzeitanalysen durchgeführt und keine Interstellar-Pilot-Runlog- oder Coverage-Einträge verändert.

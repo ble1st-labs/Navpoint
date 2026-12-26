@@ -1,0 +1,324 @@
+# Schiffskonzepte für Navpoint
+
+- **Status:** Reine Konzeptsammlung, nicht implementiert und nicht gerätetestet.
+- **Umfang:** 30 Schiffe in 12 Klassen; jede Klasse enthält zwei oder drei Schiffe.
+- **Ausrichtung:** Navpoint-eigene Weiterentwicklung, lose an reale Marine- und Hilfsschiffrollen angelehnt.
+- **Implementierungsbezug:** Die M2-Abgrenzung bezieht sich auf Commit `9123513052588bf1e0833c2fcb0a5bae5341e39c` aus `feature/m2-complete` (PR #6). Dieser reine Docs-Branch enthält keine Codeänderungen.
+
+Dieses Dokument ist weder eine Beschreibung des aktuellen Navpoint-Spiels noch eine Dokumentation von Interstellar Pilot. Die Schiffe, Klassen, Hardpoint-Zählungen und Sonderfunktionen sind Vorschläge für eine spätere Spezifikation und Umsetzung.
+
+## Abgrenzung zum aktuellen M2-Stand
+
+Der aktuelle M2-Stand besitzt `fixed_pulse` und `turret_pulse` sowie die Hardpoint-Typen `FixedForward`, `External` und `RotatingTurret`. Vorhanden sind außerdem massen- und energieabhängiger Flug, Frachttransfers an Stationen sowie Stationsmodule für Reparatur, Produktion und Verteidigung.
+
+Die folgenden Konzepte gehen darüber hinaus. Insbesondere sind noch **nicht implementiert**:
+
+- Missile Launcher und Raketenflug beziehungsweise Raketenführung,
+- Utility-Hardpoints und universelle externe Hardpoints,
+- Bau, Bergung, Schürfung, Gassammlung und Vermessung,
+- Schiff-zu-Schiff-Transfers,
+- Hangars sowie Start und Bergung mitgeführter Schiffe,
+- Tarnung, Signaturverwaltung und elektronische Kriegsführung,
+- Minen, Minenerkennung und Minenabwehr,
+- Besatzungs-, Landungs- und Entermechaniken.
+
+Die Hardpoint-Angaben beschreiben deshalb ein **Zieldesign**, keinen derzeit installierbaren Inhalt.
+
+## Hardpoint-Notation
+
+| Kürzel | Bedeutung |
+| --- | --- |
+| **F** | Feste Vorwärtswaffe |
+| **T** | Drehbarer Turm |
+| **M** | Missile Launcher; neues Konzept |
+| **U** | Utility-/Nichtwaffen-Hardpoint für Sensoren, Fracht, Werkzeuge oder Transfersysteme; neues Konzept |
+
+Bei den Pulse-Waffen bezeichnet `fixed_pulse` die vorhandene feste Waffe und `turret_pulse` die vorhandene drehbare Waffe. Alle anderen Waffentypen und Zusatzsysteme sind Konzeptbestandteile.
+
+## Klassenübersicht
+
+| Klasse | Schiffe | Klassenrolle |
+| --- | ---: | --- |
+| Bauschiff | 3 | Neubau, Reparatur und Bergung |
+| Jäger | 3 | Abfangen, Aufklärung und schneller Angriff |
+| Händler | 3 | Massengut, allgemeiner Handel und Eiltransport |
+| Schürfschiff | 3 | Erzabbau, Gassammlung und Vermessung |
+| Multiklass | 2 | Angedockte Wechsel zwischen Kampf- und Versorgungskonfigurationen |
+| Fregatte | 3 | Eskorte, U-Boot-Jagd, Luftabwehr und Dauereinsatz |
+| Korvette | 3 | Patrouille, Signaturreduktion und Raketenangriff im Küstenraum |
+| Kanonenboot | 2 | Glaskannen mit Raketen- und Energiewaffen |
+| Tankschiff | 2 | Mobile Flottenversorgung und stationäre Außenpostversorgung |
+| Träger | 2 | Flugzeug- und amphibische Trägerkonzepte |
+| Zerstörer | 2 | Universelle Eskorte und Flächenluftabwehr |
+| Minenabwehr | 2 | Routenräumung und Einzelminenbekämpfung |
+
+## 1. Klasse „Bauschiff“
+
+Massereiche Unterstützungsschiffe für Neubau, Reparatur und Bergung. Ihre Größe und ihr Energiebedarf begrenzen Geschwindigkeit und Wendigkeit.
+
+### 01 – Werft
+
+- **Rolle:** Neubau von Schiffen und Modulen.
+- **Funktion:** Ein künftiger Produktionsprozess würde Cargo, Module und Energie für die Montage verbrauchen. Vier U-Plätze repräsentieren Montagearme und Materialzuführungen; die hohe Eigenmasse macht die Werft unbeweglich.
+- **Hardpoints:** `0F · 1T · 0M · 4U`; der Turm mit `turret_pulse` dient ausschließlich der Selbstverteidigung.
+
+### 02 – Reparaturwerft
+
+- **Rolle:** Reparatur beschädigter Rümpfe und Austausch defekter Module.
+- **Funktion:** Ersatzteile aus dem Cargo und Energie würden Hull- und Modulwerte wiederherstellen. Drei U-Plätze nehmen Reparaturarme auf; während der Reparatur ist das Schiff besonders schutzbedürftig.
+- **Hardpoints:** `0F · 2T · 0M · 3U`; beide Türme sind nur Selbstverteidigung.
+
+### 03 – Bergungswerft
+
+- **Rolle:** Bergung und Zerlegung von Wracks.
+- **Funktion:** Wrackmasse würde unter Energieverbrauch in verwertbare Fracht überführt. Cargo-Kapazität und verfügbare Energie begrenzen die Ausbeute; vier U-Plätze tragen Greif- und Sicherungsarme.
+- **Hardpoints:** `0F · 1T · 0M · 4U`; ein Turm zur Selbstverteidigung, keine Primärwaffen.
+
+## 2. Klasse „Jäger“
+
+Kleine, schnelle Schiffe für Abfangen, Aufklärung und kurze Angriffe. Wenig Cargo und Hull werden gegen Geschwindigkeit und Schadensspitzen eingetauscht.
+
+### 04 – Sturmpfeil
+
+- **Rolle:** Schneller Angriff gegen priorisierte Ziele.
+- **Funktion:** Zwei feste Pulse und zwei künftige Raketenstarter ermöglichen kurze, schwere Angriffsläufe. Hoher Energiebedarf und geringe Ausdauer begrenzen längere Gefechte.
+- **Hardpoints:** `2F · 0T · 2M · 0U`; F und M sind Primärwaffen, ohne separate Utility- oder Verteidigungsausrüstung.
+
+### 05 – Pfeil
+
+- **Rolle:** Schneller Abfangjäger.
+- **Funktion:** Geringe Masse und auf Vortrieb konzentrierte Energie unterstützen schnelle Abfangmanöver. Die beiden vorhandenen `fixed_pulse` bilden die gesamte Bewaffnung.
+- **Hardpoints:** `2F · 0T · 0M · 0U`; beide F sind Primärwaffen.
+
+### 06 – Spähpfeil
+
+- **Rolle:** Aufklärung und Zielmeldung.
+- **Funktion:** Zwei künftige Sensor-U-Plätze würden Kontakte erfassen und an verbündete Schiffe melden. Geschwindigkeit hat Vorrang vor Cargo und Bewaffnung.
+- **Hardpoints:** `1F · 0T · 0M · 2U`; das einzelne `fixed_pulse` dient nur der Selbstverteidigung.
+
+## 3. Klasse „Händler“
+
+Handels- und Transportschiffe mit unterschiedlicher Cargo-Größe. Zusätzliche Frachtmasse verändert über die vorhandene Massenformel unmittelbar Beschleunigung und Wendigkeit.
+
+### 07 – Karawane
+
+- **Rolle:** Massenguttransport über große Distanzen.
+- **Funktion:** Sechs U-Laderaumerweiterungen und große Cargo-Kapazität ermöglichen große Handelsmengen. Hohe Eigen- und Frachtmasse senken Geschwindigkeit, Beschleunigung und Wendigkeit.
+- **Hardpoints:** `0F · 2T · 0M · 6U`; beide Türme dienen nur der Selbstverteidigung.
+
+### 08 – Kontor
+
+- **Rolle:** Ausgewogener allgemeiner Handel.
+- **Funktion:** Transportiert unterschiedliche Güter zwischen Stationen und bietet moderate Cargo- und Modulkapazität. Damit ist es flexibler als die Karawane, aber weniger spezialisiert.
+- **Hardpoints:** `0F · 1T · 0M · 2U`; U erweitert den Laderaum, T ist leichte Selbstverteidigung.
+
+### 09 – Kurier
+
+- **Rolle:** Schneller Transport kleiner, zeitkritischer Ladungen.
+- **Funktion:** Sehr geringe Masse und auf Vortrieb konzentrierte Energie ermöglichen kurze Lieferzeiten. Der kleine Cargo-Aufsatz ist für Dokumente, Ersatzteile oder hochwertige Einzelgüter gedacht.
+- **Hardpoints:** `0F · 1T · 0M · 1U`; U ist ein Nichtwaffen-Cargo-Aufsatz, T nur Selbstverteidigung.
+
+## 4. Klasse „Schürfschiff“
+
+Ressourcen- und Forschungsschiffe mit waffenlosen Arbeits-Hardpoints. Extraktion und Datenerzeugung wären neue spielmechanische Systeme.
+
+### 10 – Vermessungsstern
+
+- **Rolle:** Vermessung, Forschung und Kartenerstellung.
+- **Funktion:** Vier U-Sensorplätze würden Energie in Vermessungsdaten umwandeln. Diese Daten könnten als eigene Cargo-Art gespeichert und später ausgewertet werden; es findet kein Ressourcenabbau statt.
+- **Hardpoints:** `0F · 1T · 0M · 4U`; T ist leichte Selbstverteidigung.
+
+### 11 – Schürfer
+
+- **Rolle:** Erzabbau und Erztransport.
+- **Funktion:** Drei U-Extraktionsanlagen würden Energie verbrauchen und Ore in den Cargo überführen. Anlagenmasse und Cargo-Kapazität begrenzen die Ausbeute.
+- **Hardpoints:** `0F · 1T · 0M · 3U`; alle U sind Nichtwaffen-Werkzeuge, T dient der Selbstverteidigung.
+
+### 12 – Gassammler
+
+- **Rolle:** Gassammlung, Verdichtung und Gastransport.
+- **Funktion:** Drei U-Kollektoren würden eine neue Gasressource aus der Umgebung aufnehmen und im Cargo speichern. Dafür müssten Gasfracht, Sammelmechanik und Verarbeitung erst eingeführt werden.
+- **Hardpoints:** `0F · 1T · 0M · 3U`; U sind Sammelsysteme, T nur Selbstverteidigung.
+
+## 5. Klasse „Multiklass“
+
+Modulare Mehrzweckschiffe, deren Rolle durch **angedockte Paketwechsel** verändert wird. Der Wechsel verändert Modulmasse und Energiebedarf.
+
+### 13 – Wechselwerk
+
+- **Rolle:** Modularer Mehrzweckkämpfer.
+- **Funktion:** Vier universelle externe Hardpoints wären als Konzept zwischen zwei Konfigurationen wechselbar: vier `fixed_pulse` für gebündeltes Vorwärtsfeuer oder vier `turret_pulse` für flexible Zielverfolgung. Fracht und Modulmasse verändern zusätzlich die Flugwerte.
+- **Hardpoints:** `4 universelle externe Plätze`; Konfiguration **Fest:** `4F · 0T · 0M · 0U`, Konfiguration **Drehbar:** `0F · 4T · 0M · 0U`.
+
+### 14 – Allrounder
+
+- **Rolle:** Modularer Fracht- und Versorgungsträger.
+- **Funktion:** Drei U-Plätze würden angedockt zwischen Ore-/Alloy-Frachtpaketen und Generator-/Capacitor-Paketen wechseln. Reparatur und Ore→Alloy-Produktion bleiben dabei vorerst Stationsaktionen.
+- **Hardpoints:** `1F · 1T · 0M · 3U`; F und T mit Pulse-Waffen dienen ausschließlich der Selbstverteidigung.
+
+## 6. Klasse „Fregatte“
+
+Mittlere Eskorten mit einer Mischung aus Primärbewaffnung, Selbstverteidigung sowie Energie- und Frachtreserven.
+
+### 15 – Dauerwache
+
+- **Rolle:** Langlebige Allroundfregatte für Patrouille und Eskorte.
+- **Funktion:** Generator, Capacitor und Fracht auf drei U-Plätzen unterstützen lange Einsätze. Zwei feste Pulse bilden die Primärbewaffnung; Antrieb behält bei Energieknappheit Vorrang.
+- **Hardpoints:** `2F · 2T · 0M · 3U`; F ist Primärbewaffnung, beide T nur Selbstverteidigung.
+
+### 16 – Tiefenjäger
+
+- **Rolle:** Eskortenfregatte gegen verborgene oder tief liegende Ziele.
+- **Funktion:** Zwei künftige Tiefenladungs-Raketen und Sensoren bilden die Jagdausrüstung. Feste Pulse sichern zusätzlich den begleiteten Verband; Raketen- und Modullast beeinflussen die Wendigkeit.
+- **Hardpoints:** `2F · 1T · 2M · 2U`; F und M sind Primärwaffen, T Selbstverteidigung, U trägt Sensorik und Energie.
+
+### 17 – Konvoischild
+
+- **Rolle:** Luftabwehr- und Konvoischutzfregatte.
+- **Funktion:** Zwei Raketenstarter bekämpfen ferne Ziele, während zwei Türme nahe Angreifer abwehren. Energie- und Sensorpakete unterstützen längere Eskorten, ohne selbst die Angriffsspitze zu bilden.
+- **Hardpoints:** `0F · 2T · 2M · 2U`; M ist Primärbewaffnung, T Punkt- und Selbstverteidigung.
+
+## 7. Klasse „Korvette“
+
+Schnelle Küsten- und Patrouillenschiffe mit geringerer Ausdauer und Bewaffnung als Fregatten.
+
+### 18 – Küstenschwarm
+
+- **Rolle:** Raketenbewaffnete Angriffskorvette im Küstenraum.
+- **Funktion:** Vier M-Starter tragen die gesamte Primärlast für schnelle Angriffe. Starter-, Munitions- und optionale Frachtmasse verschlechtern Geschwindigkeit und Wendigkeit.
+- **Hardpoints:** `0F · 1T · 4M · 1U`; alle M sind Primärwaffen, T nur Selbstverteidigung.
+
+### 19 – Küstenspeer
+
+- **Rolle:** Patrouillen- und Abfangkorvette.
+- **Funktion:** Ein Kontakt wird manuell über TARGET gewählt und mit zwei `fixed_pulse` im Vorwärtsarc bekämpft. Ein Turm sichert beim Abdrehen ab; Energie oder kleine Fracht beeinflussen die Verfolgung.
+- **Hardpoints:** `2F · 1T · 0M · 1U`; F ist Primärbewaffnung, T Selbstverteidigung.
+
+### 20 – Tarnessel
+
+- **Rolle:** Patrouille mit reduzierter Signatur.
+- **Funktion:** Zwei U-Plätze wären für künftige Signatur- und Energiemodule vorgesehen. Ohne diese neue Mechanik verhält sich das Schiff wie eine normale, leicht bewaffnete Patrouillenkorvette.
+- **Hardpoints:** `1F · 1T · 0M · 2U`; F und T dienen nur der Selbstverteidigung, es gibt keine Primärwaffen.
+
+## 8. Klasse „Kanonenboot“
+
+Ausdrückliche **Glaskannen**: sehr hohe Schadensspitzen gegen sehr niedrige Hull, kleine Capacitor und kaum defensive Reserven.
+
+### 21 – Glaskanne
+
+- **Rolle:** Kombinierte Energie- und Raketen-Glaskanne.
+- **Funktion:** Vier schwere feste Energiewaffen und zwei Raketenstarter erzeugen extreme Schadensspitzen. Die hohe Ladeenergie konkurriert mit dem Antrieb um den sehr kleinen Capacitor; jeder Treffer ist kritisch.
+- **Hardpoints:** `4F · 1T · 2M · 0U`; F und M sind Primärwaffen, der einzige T bietet minimale Punktverteidigung.
+
+### 22 – Salve
+
+- **Rolle:** Spezialisierte Raketensalven-Glaskanne.
+- **Funktion:** Sechs M-Starter konzentrieren das gesamte Design auf maximale Salven. Der Verzicht auf F und U spart Masse, aber kleine Energieerzeugung und Capacitor begrenzen die Salvenfolge.
+- **Hardpoints:** `0F · 1T · 6M · 0U`; alle M sind Primärwaffen, T ist die einzige minimale Selbstverteidigung.
+
+## 9. Klasse „Tankschiff“
+
+Versorgungsschiffe für Treibstoff, Wasser und Ersatzteile. Ihre Transferausrüstung ist unbewaffnet; Schiff-zu-Schiff-Transfers existieren in M2 noch nicht.
+
+### 23 – Außenpostentank
+
+- **Rolle:** Stationäre Versorgung eines festen Außenpostens.
+- **Funktion:** Hohe Cargo-Kapazität für Treibstoff, Wasser und Ersatzteile. Sechs U-Plätze würden Lager-, Pumpen-, Transfer- und Energiemodule aufnehmen; die hohe Masse reduziert die Mobilität.
+- **Hardpoints:** `0F · 2T · 0M · 6U`; beide Türme dienen nur der Selbstverteidigung.
+
+### 24 – Tanker
+
+- **Rolle:** Mobile Flottenversorgung.
+- **Funktion:** Begleitet bewegliche Verbände und würde Treibstoff, Wasser und Ersatzmodule über vier U-Transferplätze weitergeben. Cargo- und Massebudget entscheiden über Reichweite und eskortenfähige Geschwindigkeit.
+- **Hardpoints:** `0F · 2T · 0M · 4U`; U ist unbewaffnete Transferausrüstung, T nur Selbstverteidigung.
+
+## 10. Klasse „Träger“
+
+Träger binden sehr viel Cargo, Masse und Energie für kleine Schiffe beziehungsweise Landemodule. Ihre eigene Bewaffnung bleibt auf Eigenschutz beschränkt.
+
+### 25 – Kronenträger
+
+- **Rolle:** Flottenflugzeugträger mit eigenem Luftgeschwader.
+- **Funktion:** Acht U-Plätze würden Hangar, Start, Bergung, Energieversorgung und Reparatur von Flugmodulen bündeln. Diese Start- und Landesysteme müssten vollständig neu entwickelt werden.
+- **Hardpoints:** `0F · 4T · 0M · 8U`; vier Türme nur zur Punkt- und Selbstverteidigung, keine eigenen Primärwaffen.
+
+### 26 – Landungsfalke
+
+- **Rolle:** Amphibischer Sturm- und Landungsträger.
+- **Funktion:** Anstelle eines flottenweiten Luftgeschwaders transportiert er Landungs- und Sturmmodule. Sechs U-Plätze würden Hangar-, Start-/Bergungs-, Energie- und Reparaturfunktionen aufnehmen.
+- **Hardpoints:** `0F · 2T · 0M · 6U`; beide Türme dienen ausschließlich der Selbstverteidigung.
+
+## 11. Klasse „Zerstörer“
+
+Schwere, primär bewaffnete Geleitschiffe. Raketenstart und -führung wären neue Mechaniken; Pulse-Waffen könnten auf dem vorhandenen System aufbauen.
+
+### 27 – Luftschild
+
+- **Rolle:** Dedizierter Flächenluftabwehrzerstörer.
+- **Funktion:** Vier Raketenstarter und zwei U-Plätze für Feuerleitung, Sensoren und Energie schützen einen großen Raum. Die festen Pulse und Türme decken nur nahe Bedrohungen ab.
+- **Hardpoints:** `2F · 2T · 4M · 2U`; M ist die Primärbewaffnung, F und T sind Sekundär- beziehungsweise Punktverteidigung.
+
+### 28 – Sturmgeleit
+
+- **Rolle:** Universeller Geleitzerstörer.
+- **Funktion:** Vier feste Pulse und zwei Raketenstarter ermöglichen flexible Geleit- und Angriffseinsätze. Zwei U-Plätze nehmen Sensor-, Energie- und Reparatursysteme auf; die Flächenluftabwehr bleibt dem Luftschild vorbehalten.
+- **Hardpoints:** `4F · 2T · 2M · 2U`; F und M sind Primärwaffen, T Selbstverteidigung.
+
+## 12. Klasse „Minenabwehr“
+
+Spezialisierte Unterstützungsschiffe mit unbewaffneten Missionssystemen. Minenerkennung, Klassifikation und Neutralisation wären vollständig neue Mechaniken.
+
+### 29 – Minengeleit
+
+- **Rolle:** Routenräumung und Schutz von Geleitzügen.
+- **Funktion:** Vier U-Plätze würden Routensensoren und Räum-Effektoren tragen, um Wege durch möglicherweise vermintes Gebiet freizumachen. Das Schiff untersucht nicht primär jede einzelne Mine.
+- **Hardpoints:** `0F · 2T · 0M · 4U`; U ist nicht bewaffnete Missionsausrüstung, beide T nur Selbstverteidigung.
+
+### 30 – Minenjäger
+
+- **Rolle:** Suche und Neutralisation einzelner Minen.
+- **Funktion:** Hochauflösende U-Sensoren würden Objekte erkennen und klassifizieren; weitere U-Effektoren würden die bestätigte Mine neutralisieren. Die präzisere Einzeluntersuchung unterscheidet ihn vom Minengeleit.
+- **Hardpoints:** `0F · 1T · 0M · 4U`; alle U sind Sensor-/Effektorsysteme, der einzige T dient der Selbstverteidigung.
+
+## Abgleich mit der Interstellar-Pilot-Dokumentation
+
+- **Zeitpunkt:** 2026-12-26, read-only Abgleich der lokalen Dokumente.
+- **Beweisgrenze:** Die Quellen beschreiben Interstellar Pilot 2.0.61/2061 statisch, nicht Navpoint und nicht das Original zur Laufzeit. `runtime_verified` bleibt unverändert bei null. Ein **NF**-Befund bedeutet nur „in den neun lokalen Dokumenten nicht gefunden“ und beweist nicht, dass das Original die Funktion nicht besitzt.
+
+**Statuskürzel:** **D** = im Original statisch dokumentiert; **P** = nur teilweise oder als Analogie ableitbar; **NF** = im lokalen Korpus nicht gefunden. Keiner der 30 Navpoint-Schiffsnamen ist in den Dokumenten belegt. Die folgenden Zuordnungen sind daher Funktionsvergleiche, keine Bestätigung eigener Original-Schiffsklassen.
+
+**Quellenkürzel:** [A](analysis/interstellar-pilot/interstellar-pilot-apk-analyse.md) = APK-Analyse, [K](analysis/interstellar-pilot/interstellar-pilot-komponentenvertiefung.md) = Komponenten, [W](analysis/interstellar-pilot/interstellar-pilot-wirtschaftvertiefung.md) = Wirtschaft, [Dock](analysis/interstellar-pilot/interstellar-pilot-docking.md) = Docking, [KI](analysis/interstellar-pilot/interstellar-pilot-ki-vertiefung.md) = KI.
+
+| Navpoint-Klasse und Schiffe | Befund in der Interstellar-Pilot-Doku | Bewertung der Navpoint-Empfehlung |
+| --- | --- | --- |
+| **Bauschiff:** Werft, Reparaturwerft, Bergungswerft | **D/P:** Shipyard, Repair, Factory und Scrapyard sowie Bau-/Dismantling-Ticks, `RepairAll`, Scavenge, Tractor und Tow sind belegt (`A:58-69,101-112,421-437,551-567`; `W:325-341`). Baupläne, Kosten und vollständige Bauabläufe bleiben offen. | Stationsfunktionen sind starke Anknüpfungspunkte. Eine mobile Werft, eigenständige Reparaturklasse und durchgehende Bergung-zu-Recycling-Kette sind nur **P**; die konkreten drei Schiffe sind eigene Konzepte. |
+| **Jäger:** Sturmpfeil, Pfeil, Spähpfeil | **D/P:** `Scout=1` und `Fighter=2` sind Hull-Flags; Scout/Explore, Zielscans und Zielscores sind dokumentiert (`Dock:110-131`; `A:452-475,521-526`; `KI:87-123`). | Pfeil und Spähpfeil haben funktionale Analogien. Sturmpfeil kann auf dokumentierte Missile-Mechanik verweisen, aber seine konkrete Rolle und `2F+2M`-Bestückung ist nicht belegt. |
+| **Händler:** Karawane, Kontor, Kurier | **D/P:** CargoTrader mit Bestands- und Fraktionspreisen, Handelsrouten sowie Courier-Missionen und Passagiertransport sind dokumentiert (`W:154-309,396-432`; `A:427-433,489-512`). | Kontor und Kurier haben klare funktionale Gegenstücke. Karawane ist nur aus Flotten und Handelsrouten **abgeleitet**; ein eigener Karawanen-Ablauf ist **NF**. |
+| **Schürfschiff:** Vermessungsstern, Schürfer, Gassammler | **D/P/NF:** Asteroiden-Mining mit Mining-Laser, Zufalls-Yield, Depletion und Cargo-Aufnahme ist direkt beschrieben (`A:329-341`; `K:127,386`). Generische Scans/Intel existieren (`A:521-526`). Gas Cloud ist als Unit-Typ belegt, aber kein Gasertrag (`A:246,553-557`). | **Schürfer** ist der stärkste direkte Funktionsvergleich. **Vermessungsstern** ist nur **P** über allgemeine Scans. **Gassammler** ist **NF** für Sammlung, Gasfracht und Verarbeitung. |
+| **Multiklass:** Wechselwerk, Allrounder | **P/NF:** Generische Components, ComponentBays, Orders und Fraktionsflags sind belegt (`A:58-83,452-475`; `K:9-32`). Ein universeller externer Hardpoint oder angedockter Rollenwechsel ist nicht beschrieben. | Modulare Komponenten sind eine Analogie, aber beide konkreten Paketwechsel und ihre Hardpoint-Layouts bleiben eigene Navpoint-Konzepte. |
+| **Fregatte:** Dauerwache, Tiefenjäger, Konvoischild | **D/P:** `Frigate=4`, Escort/Protect/Patrol, Schilde und Point Defence sind belegt (`Dock:110-131`; `A:381-419`; `K:235-305,399-419`). | Die drei Rollen sind plausible Ableitungen. Tiefenjagd, Konvoischild-Spezialregeln und die genauen F/T/M/U-Zahlen sind nicht dokumentiert. |
+| **Korvette:** Küstenschwarm, Küstenspeer, Tarnessel | **D/P/NF:** Im dokumentierten Hull-Enum ist kein `Corvette`-Gegenpart gefunden (`Dock:110-131`). Cloak-Zustände, Detection-Multiplier, Decloak beim Docking und Feuer-Gates sind dagegen direkt beschrieben (`K:62-72,307-341`; `Dock:96-103`). | Küstenschwarm und Küstenspeer haben keinen direkten Klassengegenpart. **Tarnessel** ist über Cloak/Detection **P**, aber Name, Korvettenrolle und U-Layout bleiben eigene Konzepte. |
+| **Kanonenboot:** Glaskanne, Salve | **P/NF:** Laser, Projektile, `BurstRounds`, Missiles, Ammo und Point Defence sind belegt (`A:291-327`; `K:366-419`). `Gunboat`, `Cannon` und `Pulse` sind als benannte Typen **NF**. | Projektile und Burst-Schaden sind Bausteine für Salve. Die Glaskannen-Regel „sehr hoher Schaden bei sehr niedriger Hull/Energie“ und beide konkreten Layouts sind nicht dokumentiert. |
+| **Tankschiff:** Außenpostentank, Tanker | **P/NF:** General Cargo, Trade, Outpost und `MaxTransferCargoDistance=600` sind belegt (`W:100-152`; `A:421-437,563-567`; `Dock:248-263`). Treibstoff als Fracht, Tankkapazität und Refuelling sind **NF**. | General-Cargo-Transport ist eine Analogie. Die treibstoffspezifische Funktion beider Schiffe und ihr Transferalgorithmus sind eigene Konzepte. |
+| **Träger:** Kronenträger, Landungsfalke | **D/P:** Stationen und Schiffe teilen `UnitHangar`/`UnitHangarBay`; Schiffsprefabs besitzen Hangars, beispielsweise `UnitMagnus` mit sechs und `UnitOverlord` mit drei Bays bis `Frigate` (`Dock:23-34,237-242`). Logisches Dock/Undock ist beschrieben (`Dock:92-104,164-210`). | **Kronenträger** hat einen starken statischen Hangar-Vergleich. Eine eigene Trägerdoktrin und vollständige Start-/Rückhollogik sind nur **P**. Amphibische Landung/Boarding ist für **Landungsfalke NF**. |
+| **Zerstörer:** Luftschild, Sturmgeleit | **D/P:** `Destroyer=8`, Escort/Protect, sechs Schildsegmente, Point Defence und Raketen-Countermeasures sind belegt (`Dock:110-131`; `A:381-419`; `K:235-305,399-419`; `KI:212-292`). | Beide Rollen sind funktional ableitbar. Die konkreten Schiffe, Spezialregeln und Hardpoint-Zahlen sind nicht dokumentiert. |
+| **Minenabwehr:** Minengeleit, Minenjäger | **D/P/NF:** Minen als Waffenkategorie und aktive Raketen-/Minenvermeidung sind belegt (`A:153-165,395-400`). Countermeasures richten sich gegen Raketen, nicht nachweislich gegen Minen (`KI:212-292`). Ein Räum-/Sweeping-Pfad ist **NF**. | Minengeleit ist nur über Vermeidung und Eskorte **P**. Für Minenjäger, Detektion, Klassifikation und Neutralisation fehlt im Korpus ein direkter Gegenpart. |
+
+### Übergreifende Unterschiede bei Waffen, Reichweite und Masse
+
+| Thema | Interstellar-Pilot-Doku | Navpoint-Einordnung |
+| --- | --- | --- |
+| **F/T/M/U-Hardpoints** | Turrets, `WeaponArc`, `ignoreFiringArc`, Missiles und ComponentBays sind belegt; die konkreten F/T/M/U-Slot-Typen und Layouts sind nicht belegt (`K:9-32,129-143`; `A:320-327`). | Die Notation und alle Stückzahlen in diesem Dokument sind Navpoint-eigene Zielvorgaben. |
+| **Pulse versus Laser/Projektile/Missiles** | Energieaufladung, Laser-Schaden, Projektile, `TurretType.Missiles`, Ammo, Countermeasures und Point Defence sind statisch beschrieben (`A:291-327`; `K:36-127,366-419`). Ein Typ namens `Pulse` ist **NF**. | `fixed_pulse` und `turret_pulse` sind eigene Navpoint-Definitionen und nicht als originale Typübernahme belegt. |
+| **Reichweite und Arc** | Der dokumentierte Pfad verwendet `GetDistance2D` mit **X/Z ohne Y**, strikte Min/Max-Grenzen und `abs(wrappedBearing) <= 0.5 * WeaponArc.y` (`K:129-143`). | Navpoint verwendet verbindlich den vollen 3D-Abstand einschließlich Y; die M2-Grenzen sind einschließlich. Das ist eine bewusste Abweichung, keine übernommene Originalformel. |
+| **Schaden und Schilde** | Zufälliger Laser-/Projektilschaden, sechs Schildsegmente, Point Defence und eine statisch sichtbare doppelte `InactiveFireMultiplier`-Anwendung bei Offscreen-Projektilen sind dokumentiert (`A:268-327`; `K:235-305`). | Das aktuelle Navpoint-M2 verwendet deterministischen Schaden pro Salve und besitzt noch keine Projektile oder Schildsegmente. Originalmechaniken dürfen nicht als vorhanden angenommen werden. |
+| **Cargo und Flugmasse** | `EnginePower / Drag / Mass` ist dokumentiert; eine allgemeine Cargo-Ladung→`Unit.Mass`-Kopplung ist im Korpus **NF** (`K:185-209`; `W:139-152`). | Navpoint berechnet ausdrücklich `total_mass = dry + Module + Cargo` und skaliert Flugwerte über `mass_factor`. Das ist eine eigene, getestete M2-Regel. |
+
+**Gesamtergebnis:** Die stärksten Original-Anknüpfungspunkte sind **Asteroiden-Mining, Handel/Courier, Turrets und Missiles, Cloak/Detection, Schiffe mit Hangars sowie Flotten-/Eskortenlogik**. Die 30 konkreten Navpoint-Schiffe und ihre Hardpoint-Layouts sind davon zu unterscheiden. Besonders **Gassammler, treibstoffspezifische Tankschiffe, universelle U-Hardpoints, Glaskannen als Archetyp und vollständige Minenabwehr** bleiben eigene Konzepte. Der Abgleich ändert weder die Original-Coverage noch einen Implementierungs- oder Laufzeitstatus.
+
+## Umsetzungshinweise
+
+1. **Zuerst Klassenregeln festlegen:** Pro Klasse müssen Hull-, Masse-, Energie-, Cargo- und Hardpoint-Budgets spezifiziert werden, bevor einzelne Schiffe balanciert werden.
+2. **Vorhandene Mechanik wiederverwenden:** Pulse-Waffen, 3D-Arcs, endliche Turret-Rotation, Massenwirkung und priorisierte Energieverteilung sind die natürliche Grundlage für erste Varianten.
+3. **Neue Systeme separat spezifizieren:** Raketen, Utility-Hardpoints, Bau-, Schürf-, Gas-, Hangar- und Minenfunktionen benötigen eigene Architekturentscheidungen und Headless-Tests.
+4. **Keine stille Übernahme:** Erst eine bewusst spezifizierte, implementierte und getestete Navpoint-Regel darf als implementiertes Navpoint-Feature gelten.
