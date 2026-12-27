@@ -1,0 +1,416 @@
+{
+  "asset_id": "ship.m2.standard",
+  "attached": {
+    "asset_id": "ship.m2.standard",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            14.420000076293945,
+            3.700000047683716,
+            17.889999389648438
+          ],
+          "min": [
+            -14.420000076293945,
+            -1.149999976158142,
+            -15.5
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 100,
+        "contact_kind_counts": {
+          "embedded_volume": 6,
+          "surface_contact": 3,
+          "surface_intersection": 91
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 56
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            14.420000076293945,
+            3.700000047683716,
+            17.889999389648438
+          ],
+          "min": [
+            -14.420000076293945,
+            -1.149999976158142,
+            -15.5
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 77,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_contact": 3,
+          "surface_intersection": 70
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 46
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            14.420000076293945,
+            3.700000047683716,
+            17.889999389648438
+          ],
+          "min": [
+            -14.420000076293945,
+            -1.149999976158142,
+            -15.5
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 51,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_contact": 1,
+          "surface_intersection": 48
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 35
+      }
+    },
+    "review_state": "attached",
+    "runtime_export": true,
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "clearance": {
+    "direction_root_local": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "errors": [],
+    "hardpoint_positions_root_local": {
+      "standard_external_fixed": [
+        13.5,
+        0.0,
+        6.0
+      ],
+      "standard_fixed_forward": [
+        0.0,
+        -0.5,
+        -14.5
+      ],
+      "standard_rotating_turret": [
+        0.0,
+        1.55,
+        6.0
+      ]
+    },
+    "obstacle_parts": [
+      "LOD0__HULL__MainBody",
+      "LOD0__HULL__BridgeVisorGlass",
+      "LOD0__HULL__BridgeVisorBrow",
+      "LOD0__HULL__IntakeCowlPort",
+      "LOD0__HULL__IntakeThroatPort",
+      "LOD0__HULL__IntakeCowlStbd",
+      "LOD0__HULL__IntakeThroatStbd",
+      "LOD0__HULL__RadBasePort",
+      "LOD0__HULL__RadFinPort_0",
+      "LOD0__HULL__RadFinPort_1",
+      "LOD0__HULL__RadFinPort_2",
+      "LOD0__HULL__RadFinPort_3",
+      "LOD0__HULL__RadFinPort_4",
+      "LOD0__HULL__RadBaseStbd",
+      "LOD0__HULL__RadFinStbd_0",
+      "LOD0__HULL__RadFinStbd_1",
+      "LOD0__HULL__RadFinStbd_2",
+      "LOD0__HULL__RadFinStbd_3",
+      "LOD0__HULL__RadFinStbd_4",
+      "LOD0__HULL__WingStbd",
+      "LOD0__HULL__WingPort",
+      "LOD0__HULL__WingArmorStbd",
+      "LOD0__HULL__WingArmorPort",
+      "LOD0__HULL__WingtipPodPort",
+      "LOD0__HULL__SternFinPort",
+      "LOD0__HULL__FinTipPort",
+      "LOD0__HULL__ThrustCowlPort",
+      "LOD0__HULL__ThrustNozzlePort",
+      "LOD0__HULL__ThrustGlowPort",
+      "LOD0__HULL__WingtipPodStbd",
+      "LOD0__HULL__SternFinStbd",
+      "LOD0__HULL__FinTipStbd",
+      "LOD0__HULL__ThrustCowlStbd",
+      "LOD0__HULL__ThrustNozzleStbd",
+      "LOD0__HULL__ThrustGlowStbd",
+      "LOD0__HULL__NoseChin",
+      "LOD0__HULL__DeckRib_0",
+      "LOD0__HULL__DeckRib_1",
+      "LOD0__BAY__standard_fixed_forward__Backplate",
+      "LOD0__BAY__standard_fixed_forward__Rail",
+      "LOD0__BAY__standard_fixed_forward__Cheek_L",
+      "LOD0__BAY__standard_fixed_forward__Cheek_R",
+      "LOD0__BAY__standard_external_fixed__UniversalBay",
+      "LOD0__BAY__standard_external_fixed__LockRing",
+      "LOD0__BAY__standard_rotating_turret__RecessLip",
+      "LOD0__BAY__standard_rotating_turret__SlewBearing",
+      "LOD0__BAY__standard_rotating_turret__BayFloor"
+    ],
+    "overlaps": [],
+    "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "samples": [
+      {
+        "fraction": 0.25,
+        "offset_root_local": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.5,
+        "offset_root_local": [
+          0.0,
+          3.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.75,
+        "offset_root_local": [
+          0.0,
+          4.5,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 1.0,
+        "offset_root_local": [
+          0.0,
+          6.0,
+          0.0
+        ],
+        "overlap_count": 0
+      }
+    ],
+    "status": "passed",
+    "travel_world_units": 6.0
+  },
+  "collision": {
+    "attached": {
+      "bounds": {
+        "max": [
+          14.899999618530273,
+          3.7799999713897705,
+          17.969999313354492
+        ],
+        "min": [
+          -14.899999618530273,
+          -1.6000001430511475,
+          -16.100000381469727
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.m2.standard__CoreHull",
+        "COL__ship.m2.standard__Wing_Port",
+        "COL__ship.m2.standard__Wing_Stbd",
+        "COL__ship.m2.standard__Capsule"
+      ],
+      "review_state": "attached",
+      "status": "passed",
+      "triangles": 48
+    },
+    "separated": {
+      "bounds": {
+        "max": [
+          14.899999618530273,
+          3.7799999713897705,
+          17.969999313354492
+        ],
+        "min": [
+          -14.899999618530273,
+          -1.6000001430511475,
+          -16.100000381469727
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.m2.standard__CoreHull",
+        "COL__ship.m2.standard__Wing_Port",
+        "COL__ship.m2.standard__Wing_Stbd"
+      ],
+      "review_state": "separated",
+      "status": "passed",
+      "triangles": 36
+    }
+  },
+  "errors": [],
+  "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+  "required_separated_parts": {
+    "missing": [],
+    "parts": {
+      "LOD0": [
+        "LOD0__SEPARATED__Bulkhead",
+        "LOD0__SEPARATED__BulkheadRib_L",
+        "LOD0__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD1": [
+        "LOD1__SEPARATED__Bulkhead",
+        "LOD1__SEPARATED__BulkheadRib_L",
+        "LOD1__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD2": [
+        "LOD2__SEPARATED__Bulkhead"
+      ]
+    },
+    "required": [
+      "SEPARATED__Bulkhead"
+    ],
+    "status": "passed"
+  },
+  "runtime_mechanics_implemented": false,
+  "schema_version": 1,
+  "separated": {
+    "asset_id": "ship.m2.standard",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            14.420000076293945,
+            3.700000047683716,
+            17.889999389648438
+          ],
+          "min": [
+            -14.420000076293945,
+            -1.149999976158142,
+            -15.5
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 90,
+        "contact_kind_counts": {
+          "embedded_volume": 6,
+          "surface_contact": 1,
+          "surface_intersection": 83
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 50
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            14.420000076293945,
+            3.700000047683716,
+            17.889999389648438
+          ],
+          "min": [
+            -14.420000076293945,
+            -1.149999976158142,
+            -15.5
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 71,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_contact": 1,
+          "surface_intersection": 66
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 43
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            14.420000076293945,
+            3.700000047683716,
+            17.889999389648438
+          ],
+          "min": [
+            -14.420000076293945,
+            -1.149999976158142,
+            -15.5
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 47,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_contact": 1,
+          "surface_intersection": 44
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 32
+      }
+    },
+    "review_state": "separated",
+    "runtime_export": false,
+    "schema_version": 1,
+    "source_collections": {
+      "LOD0": "STATE__separated__LOD0__ship.m2.standard",
+      "LOD1": "STATE__separated__LOD1__ship.m2.standard",
+      "LOD2": "STATE__separated__LOD2__ship.m2.standard"
+    },
+    "status": "passed"
+  },
+  "status": "passed"
+}

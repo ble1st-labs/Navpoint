@@ -1,0 +1,453 @@
+{
+  "aliases": [
+    "escape_capsule_kurier",
+    "kurier_escape_capsule"
+  ],
+  "anchors": [
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "KurierCockpit.Interface.V1",
+      "debug_label": "E0",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule",
+      "id": "escape_capsule",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "CAPSULE",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "assembly_audit": {
+    "asset_id": "utility.escape_capsule.kurier",
+    "category": "utility",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
+  "asset_id": "utility.escape_capsule.kurier",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        1.2346400022506714,
+        1.2848000526428223,
+        3.104640007019043
+      ],
+      "min": [
+        -1.2346400022506714,
+        -0.5455999970436096,
+        -3.104640007019043
+      ]
+    },
+    "LOD0": {
+      "max": [
+        1.067199945449829,
+        1.020799994468689,
+        2.665600061416626
+      ],
+      "min": [
+        -1.067199945449829,
+        -0.3783999979496002,
+        -2.74399995803833
+      ]
+    },
+    "LOD1": {
+      "max": [
+        1.067199945449829,
+        1.020799994468689,
+        2.631999969482422
+      ],
+      "min": [
+        -1.067199945449829,
+        -0.3783999979496002,
+        -2.74399995803833
+      ]
+    },
+    "LOD2": {
+      "max": [
+        1.067199945449829,
+        1.020799994468689,
+        2.631999969482422
+      ],
+      "min": [
+        -1.067199945449829,
+        -0.3783999979496002,
+        -2.74399995803833
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "capsule_states": {
+    "asset_id": "utility.escape_capsule.kurier",
+    "runtime_mechanics_implemented": false,
+    "schema_version": 1,
+    "standalone": {
+      "asset_id": "utility.escape_capsule.kurier",
+      "category": "utility",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              1.067199945449829,
+              1.020799994468689,
+              2.665600061416626
+            ],
+            "min": [
+              -1.067199945449829,
+              -0.3783999979496002,
+              -2.74399995803833
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 11,
+          "contact_kind_counts": {
+            "surface_contact": 2,
+            "surface_intersection": 9
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 8
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              1.067199945449829,
+              1.020799994468689,
+              2.631999969482422
+            ],
+            "min": [
+              -1.067199945449829,
+              -0.3783999979496002,
+              -2.74399995803833
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 9,
+          "contact_kind_counts": {
+            "surface_contact": 2,
+            "surface_intersection": 7
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 6
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              1.067199945449829,
+              1.020799994468689,
+              2.631999969482422
+            ],
+            "min": [
+              -1.067199945449829,
+              -0.3783999979496002,
+              -2.74399995803833
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 5,
+          "contact_kind_counts": {
+            "surface_intersection": 5
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 4
+        }
+      },
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "status": "passed"
+  },
+  "category": "utility",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__utility.escape_capsule.kurier__Capsule",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/traders/utility.escape_capsule.kurier_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "bdf782f65cbf6d480de871dfecddc476243574a94473110c3f5bbbc12158ab1d",
+    "triangles": 12
+  },
+  "content_hash": "8e0615079af48bb9f2939f22d51efab34397315ff6caba98e4baa6252a228312",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Eigenständiges Review-/Schnittstellenasset derselben Cockpit-Rettungskapsel für Kurier (keine zweite extern montierte Kapsel).",
+      "Gemeinsame Builderfunktion build_capsule_geometry und identische Schnittstellen-ID KurierCockpit.Interface.V1.",
+      "Geschlossene Zweimannigfaltigkeits-Geometrie, getönte opake Canopy-Optik, eigene LOD0-LOD2 und Kollisionshülle.",
+      "Anker bleibt kanonisch -Z; +Y ist nur die vorläufige schiffseitige Trennrichtungsannahme (landefähige Unterseite bleibt frei)."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/traders/utility_escape_capsule_kurier.json",
+  "generator_version": 1,
+  "hardpoints": [],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md und docs/escape-capsules.md.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/traders/utility.escape_capsule.kurier.lod0.glb",
+      "sha256": "8e0615079af48bb9f2939f22d51efab34397315ff6caba98e4baa6252a228312",
+      "triangles": 620,
+      "vertices": 326
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/traders/utility.escape_capsule.kurier.lod1.glb",
+      "sha256": "6c8c6ca8ebbc3acc5d7889115ddb4798b4bfa19e2346fdfa71e87974e4500a15",
+      "triangles": 228,
+      "vertices": 126
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/traders/utility.escape_capsule.kurier.lod2.glb",
+      "sha256": "e9cda3d50ae2e108f82afaaca16290ad33d4cdbb4bd0d50962daab0f27cfbc78",
+      "triangles": 160,
+      "vertices": 88
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#2FA58A",
+        "emission_strength": 1.6,
+        "metallic": 0.1,
+        "name": "NP_EmeraldGlow",
+        "role": "emerald",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#E4E6EE",
+        "emission_strength": 0.0,
+        "metallic": 0.35,
+        "name": "NP_PearlWhite",
+        "role": "pearl",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/traders/utility.escape_capsule.kurier.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 42984,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/traders/utility.escape_capsule.kurier.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 4,
+      "sha256": "8e0615079af48bb9f2939f22d51efab34397315ff6caba98e4baa6252a228312",
+      "source": "assets/blender/traders/utility.escape_capsule.kurier.blend",
+      "source_part_count": 8
+    },
+    {
+      "bytes": 19308,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/traders/utility.escape_capsule.kurier.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 4,
+      "sha256": "6c8c6ca8ebbc3acc5d7889115ddb4798b4bfa19e2346fdfa71e87974e4500a15",
+      "source": "assets/blender/traders/utility.escape_capsule.kurier.blend",
+      "source_part_count": 6
+    },
+    {
+      "bytes": 14180,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/traders/utility.escape_capsule.kurier.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 3,
+      "sha256": "e9cda3d50ae2e108f82afaaca16290ad33d4cdbb4bd0d50962daab0f27cfbc78",
+      "source": "assets/blender/traders/utility.escape_capsule.kurier.blend",
+      "source_part_count": 4
+    },
+    {
+      "bytes": 2548,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/traders/utility.escape_capsule.kurier_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 1,
+      "sha256": "bdf782f65cbf6d480de871dfecddc476243574a94473110c3f5bbbc12158ab1d",
+      "source": "assets/blender/traders/utility.escape_capsule.kurier.blend",
+      "source_part_count": 1
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 258758,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/traders/utility.escape_capsule.kurier.three_quarter.png",
+      "review_state": "attached",
+      "sha256": "3e9b23e6543c05f05176b8663cadcedbdef07e42f2bbdf423be077d1f57cfb1d",
+      "source": [
+        "assets/blender/traders/utility.escape_capsule.kurier.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 237997,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/traders/utility.escape_capsule.kurier.side.png",
+      "review_state": "attached",
+      "sha256": "a2382745f03af01fd39d30c3a8f2fc6bd5df7275eff4e479720d6f5652ebcf8e",
+      "source": [
+        "assets/blender/traders/utility.escape_capsule.kurier.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 201292,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/traders/utility.escape_capsule.kurier.debug_collision.png",
+      "review_state": "attached",
+      "sha256": "d4469ab916c7ffeb7b969b9665ae7aea43defedd1260de1204a5160460ecdf14",
+      "source": [
+        "assets/blender/traders/utility.escape_capsule.kurier.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    }
+  ],
+  "recess_audit": [],
+  "schema_version": 1,
+  "simulation_note": "Kein ModuleDefinition-, Hardpoint-, Mount- oder Runtime-Eintrag. Eigenständiges Review-/Schnittstellenasset derselben Rettungskapsel wie in ship.concept.09.kurier.",
+  "simulation_refs": [],
+  "source": "assets/blender/traders/utility.escape_capsule.kurier.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__utility.escape_capsule.kurier__Capsule"
+    ],
+    "construction_objects": [],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__utility.escape_capsule.kurier",
+        "role": "asset_root"
+      },
+      {
+        "name": "CAPSULE",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule",
+        "role": "anchor"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 22,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 4,
+    "unapplied_recess_boolean_modifiers": 0,
+    "unapplied_triangulate_modifiers": 22
+  },
+  "source_sha256": "ccfcb3f01261af25cdf08b7f7d110e915d32fc90c263ad70ae3d0469fad712a1",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

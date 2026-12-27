@@ -3,7 +3,7 @@
 - **Status:** reiner Designvorschlag (`concept`). Er ändert weder Katalogwerte noch Simulationsmechaniken und setzt keinen Asset-Status hoch.
 - **Anlass:** Die historische Review der Vorschauen (`assets/assets-old/previews/`) zeigte saubere, aber austauschbare Kantenblöcke. Zielbild ist stattdessen die Anmutung von *Star Wars* (benutzte, unsymmetrische, gewachsene Technik; klare Keil- und Röhrenformen) und *Halo* (massive Panzerplatten, stufenförmige Bug-Keile, glatte, gebogene Fremdtechnik).
 - **Rechtliche Grenze:** `design.md` Abschnitt 1.2 verbietet kopierte Schiffe, Logos und Franchise-Elemente. Die Vorschläge übernehmen nur die **Gestaltungshaltung**, keine konkreten Schiffe, Namen oder Markenmerkmale (keine Todesstern-Kugel, keine X-Flügel-Kopie, kein Pelican-Nachbau, kein Covenant-Sichelbug).
-- **Regeln aus `design.md` bleiben gültig:** geschlossene Hülle im angedockten und getrennten Zustand, Bubble-Canopy bei Jägern, Turmzentrierung bei kleinen Schiffen und ausdrücklich spezifizierte Großschiff-Layouts, bündige Hardpoints, kein Alpha-Glas, keine Gitterstäbe, Hybrid-Kit und Trimsheet-/Performance-Budgets.
+- **Regeln aus `design.md` bleiben gültig:** geschlossene Hülle im angedockten und getrennten Zustand, Bubble-Canopy bei Jägern, Turmzentrierung bei kleinen Schiffen und ausdrücklich spezifizierte Großschiff-Layouts, bündige Hardpoints, kein Alpha-Glas, keine Gitterstäbe und Trimsheet-/Performance-Budgets.
 
 ## 1. Drei Stilfamilien
 
@@ -17,7 +17,7 @@ Jedes Schiff gehört genau einer Familie an. Innerhalb der Familie hat es eine *
 
 ### 1.1 Verbindliche Bau-, Detail- und Kapselregeln
 
-- **Hybrid-Kit:** Gemeinsames Core-Kit und Schnittstellen, drei Familien-Kits sowie individuelle Hauptrümpfe und ein bis zwei Signatur-Baugruppen. Kein Schiff besteht nur aus austauschbaren Kit-Teilen; Varianten derselben Klasse dürfen Basismodule teilen.
+- **Individuelle Designs ohne Kit:** Jedes Schiff erhält einen eigenen Hauptrumpf und eine eigene Silhouette innerhalb seiner Stilfamilie (U/B/G) — kein gemeinsames Schiffskit und keine zusammengesteckten Einheitsbauteile.
 - **Detailökonomie:** Geometrie für Silhouette und Funktion, Trimsheet/Normal Map/ORM/Decals für Panels und Kleinteile, Emissive nur für Funktionen. Material- und Primitive-Reduktion haben Vorrang vor pauschaler Dreiecksreduktion.
 - **LODs:** LOD0 mit Hero-Detail, LOD1 reduziert, LOD2 als gezielt gestaltete Klassensilhouette statt bloßer Dezimierung.
 - **Rettungskapseln:** Bei Jägern und kleinen Schiffen ist das Cockpit die Kapsel; größere Schiffe verwenden separate, bündig integrierte Kapseln. Angedockt und nach der Trennung bleibt die Hülle geschlossen. Details stehen in [Rettungskapseln](escape-capsules.md) und `design.md` Abschnitt 4.7.
@@ -38,9 +38,9 @@ Spalten: **Archetyp** (Ausgangsidee in einem Satz), **Silhouette** (Formsprache,
 
 | ID | Fam. | Archetyp | Silhouette | Farbe | Signatur | Hardpoints |
 |---|---|---|---|---|---|---|
-| `ship.concept.01.werft` | B | Fliegendes Trockendock | Breiter Kastenrumpf mit Mittelschlucht | Industrie-Gelb auf Stahl | Portal-Brückenkran als geschlossener Kastenbogen | `T0` Brückenblock, `U0–U3` Oberdeck/Schultern |
-| `ship.concept.02.reparaturwerft` | U | Fliegende Werkstatt | Gedrungener Rumpf mit seitlichen Werkzeugbolstern | Signalgelb, Rußspuren | Drehbare Schweißarme in Schutzhauben | `T0–T1` Schutzdeck, `U0–U2` Arbeitsplattform |
-| `ship.concept.03.bergungswerft` | U | Abschlepper mit Schrottzange | Kurzer Rumpf, überdimensionierte Bugzange | Rost und Orange | Magnetklauen-Paar, Heck-Schrottbunker | `T0` Oberdeck, `U0–U3` Zange/Schultern |
+| `ship.concept.01.werft` | B | Bauschiff (Stationsbau & mobiler Bau kleinerer Schiffe) | Breiter Rumpf mit geschützter Fertigungsbucht | Industrie-Gelb auf Stahl | Portal-Brückenkran als geschlossener Kastenbogen | `T0` Brückenblock, `U0–U3` Oberdeck/Schultern |
+| `ship.concept.02.reparaturwerft` | U | Mobiles Reparaturschiff | Gedrungener Rumpf mit seitlichen Werkzeugbolstern | Signalgelb, Rußspuren | Drehbare Schweißarme in Schutzhauben | `T0–T1` Schutzdeck, `U0–U2` Arbeitsplattform |
+| `ship.concept.03.bergungswerft` | U | Reines Bergungsschiff (keine Bau-/Reparaturwerft) | Kurzer Rumpf, überdimensionierte Bugzange | Rost und Orange | Magnetklauen-Paar, Heck-Schrottbunker | `T0` Oberdeck, `U0–U3` Zange/Schultern |
 
 ### 2.3 Jäger und Aufklärer
 
@@ -71,7 +71,7 @@ Spalten: **Archetyp** (Ausgangsidee in einem Satz), **Silhouette** (Formsprache,
 | ID | Fam. | Archetyp | Silhouette | Farbe | Signatur | Hardpoints |
 |---|---|---|---|---|---|---|
 | `ship.concept.13.wechselwerk` | B | Doppel-Holm-Rahmen | Zwei parallele Waffenholme, offene Mitte (Hülle bleibt geschlossen) | Stahlgrau, Warnrot | Vier gleiche Wechselbuchten in den Holmen | `E0–E3` |
-| `ship.concept.14.allrounder` | U | Baukasten-Frachter | Kielrumpf mit drei Kassetten | Wechselnde Panelfarben | Die Kassettenfarben unterscheiden sich bewusst | `F0`, `T0`, `U0–U2` |
+| `ship.concept.14.allrounder` | U | Modul-Frachter | Kielrumpf mit drei Kassetten | Wechselnde Panelfarben | Die Kassettenfarben unterscheiden sich bewusst | `F0`, `T0`, `U0–U2` |
 
 ### 2.7 Fregatten, Korvetten, Kanonenboote
 

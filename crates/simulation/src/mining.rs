@@ -161,8 +161,8 @@ impl NpcMiner {
 /// Collision hitbox radius for a ship class in world units.
 pub const fn ship_collision_radius(class: &ShipClassDefinition) -> f32 {
     match class.id {
-        ShipClassId::Miner => 20.0,
-        ShipClassId::Hauler => 22.0,
+        ShipClassId::Miner => 44.0,
+        ShipClassId::Hauler => 52.0,
         ShipClassId::Standard => 14.0,
         ShipClassId::Scout => 12.0,
     }

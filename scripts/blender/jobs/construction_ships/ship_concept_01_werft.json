@@ -1,0 +1,729 @@
+{
+  "asset_id": "ship.concept.01.werft",
+  "aliases": [
+    "werft"
+  ],
+  "builder": "werft_01",
+  "category": "ship",
+  "class_id": "bauschiff",
+  "class_name": "Bauschiff",
+  "display_name": "Bauschiff (Werft)",
+  "module_role": "bauschiff",
+  "status": "graybox",
+  "skip_legacy_proposals": true,
+  "geometry": {
+    "role": "Shipyard",
+    "variant": 0,
+    "length": 123.2,
+    "body_width": 39.6,
+    "body_height": 26.4,
+    "hull_scale": 2.2
+  },
+  "capsule_interface": {
+    "interface_id": "EscapeCapsuleMedium.Interface.V1",
+    "standalone_asset_id": "utility.escape_capsule.medium",
+    "pod_count": 3,
+    "seats_per_pod": 8,
+    "total_escape_seats": 24,
+    "max_crew": 24,
+    "origin": [
+      -5.94,
+      14.85,
+      31.24
+    ],
+    "origins": [
+      [
+        -5.94,
+        14.85,
+        31.24
+      ],
+      [
+        0.0,
+        14.85,
+        31.24
+      ],
+      [
+        5.94,
+        14.85,
+        31.24
+      ]
+    ],
+    "anchor_direction": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "preliminary_separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "capsule_review": {
+    "anchor_id": "escape_capsule",
+    "separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "travel": 12.0,
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "required_separated_parts": [
+      "SEPARATED__Bulkhead"
+    ]
+  },
+  "hardpoint_counts": {
+    "fixed": 0,
+    "turret": 1,
+    "missile": 0,
+    "utility": 4,
+    "external": 0
+  },
+  "hardpoints": [
+    {
+      "id": "ship.concept.01.werft.T.0",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        14.85,
+        41.36
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T0",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.01.werft.T.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.01.werft.U.0",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        -13.64,
+        8.03,
+        -23.1
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U0",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.01.werft.U.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.01.werft.U.1",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        13.64,
+        8.03,
+        -23.1
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U1",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.01.werft.U.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.01.werft.U.2",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        -22.0,
+        6.49,
+        -7.7
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U2",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.01.werft.U.2",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.01.werft.U.3",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        22.0,
+        6.49,
+        -7.7
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U3",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.01.werft.U.3",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    }
+  ],
+  "design_notes": [
+    "Individuelles Design (B - Bogenpanzer, Maßstab 2.2x -> 123.2u): 56u schweres Bauschiff mit geschlossenem Portalkran-Bogen, Fertigungsdeck und integrierter Heckbrücke.",
+    "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+    "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Mittel-Rettungskapsel (EscapeCapsuleMedium.Interface.V1 / utility.escape_capsule.medium) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead.",
+    "Konzeptrolle: wird benötigt, um Stationen zu bauen, und kann mobil kleinere Schiffe bauen.",
+    "Gestaffelte Maßstabskurve abgeleitet aus crates/game/src/model_catalog/data.rs."
+  ],
+  "simulation_refs": [
+    "ship.concept.01.werft",
+    "bauschiff",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "license": {
+    "external_license": null,
+    "status": "project_internal_original_procedural",
+    "third_party_assets": [],
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md."
+  },
+  "previews": [
+    {
+      "path": "assets/previews/construction_ships/ship.concept.01.werft.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/construction_ships/ship.concept.01.werft.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/construction_ships/ship.concept.01.werft.capsule_closeup.png",
+      "view": "capsule_closeup",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "focus_contains": "CAPSULE__"
+      }
+    },
+    {
+      "path": "assets/previews/construction_ships/ship.concept.01.werft.capsule_separated.png",
+      "view": "capsule_separated",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "path": "assets/previews/construction_ships/ship.concept.01.werft.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/construction_ships/ship.concept.01.werft.debug_collision_separated.png",
+      "view": "debug_collision_separated"
+    },
+    {
+      "path": "assets/previews/construction_ships/ship.concept.01.werft.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/construction_ships/ship.concept.01.werft",
+  "source_path": "assets/blender/construction_ships/ship.concept.01.werft.blend",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "catalog_proposal",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [
+      {
+        "id": "escape_capsule",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          -5.94,
+          14.85,
+          31.24
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleMedium.Interface.V1",
+          "debug_label": "E0",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      },
+      {
+        "id": "escape_capsule_1",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          0.0,
+          14.85,
+          31.24
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleMedium.Interface.V1",
+          "debug_label": "E1",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      },
+      {
+        "id": "escape_capsule_2",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          5.94,
+          14.85,
+          31.24
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleMedium.Interface.V1",
+          "debug_label": "E2",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      }
+    ],
+    "recesses": [
+      {
+        "id": "werft_t0_deck",
+        "hardpoint_id": "ship.concept.01.werft.T.0",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.148,
+          0.0
+        ],
+        "radius": 2.546,
+        "depth": 1.006,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "werft_capsule_bay",
+        "anchor_id": "escape_capsule",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -2.99,
+            "hx": 1.022,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.284
+          },
+          {
+            "z": -1.628,
+            "hx": 1.732,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.454
+          },
+          {
+            "z": 1.554,
+            "hx": 1.732,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.454
+          },
+          {
+            "z": 2.93,
+            "hx": 1.104,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.312
+          }
+        ],
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "werft_capsule_bay_1",
+        "anchor_id": "escape_capsule_1",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -2.99,
+            "hx": 1.022,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.284
+          },
+          {
+            "z": -1.628,
+            "hx": 1.732,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.454
+          },
+          {
+            "z": 1.554,
+            "hx": 1.732,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.454
+          },
+          {
+            "z": 2.93,
+            "hx": 1.104,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.312
+          }
+        ],
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "werft_capsule_bay_2",
+        "anchor_id": "escape_capsule_2",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -2.99,
+            "hx": 1.022,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.284
+          },
+          {
+            "z": -1.628,
+            "hx": 1.732,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.454
+          },
+          {
+            "z": 1.554,
+            "hx": 1.732,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.454
+          },
+          {
+            "z": 2.93,
+            "hx": 1.104,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.312
+          }
+        ],
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      }
+    ],
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD1": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD2": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ]
+    },
+    "assembly_rules": [
+      {
+        "type": "job_value",
+        "path": "geometry.length",
+        "value": 123.2
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        800,
+        11100
+      ],
+      "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "capsule_closeup",
+      "capsule_separated",
+      "debug_collision",
+      "debug_collision_separated",
+      "debug_hardpoints"
+    ],
+    "debug_hardpoints": {
+      "direction": "-Z"
+    }
+  }
+}

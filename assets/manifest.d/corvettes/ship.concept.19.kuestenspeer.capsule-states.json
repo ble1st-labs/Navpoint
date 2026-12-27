@@ -1,0 +1,421 @@
+{
+  "asset_id": "ship.concept.19.kuestenspeer",
+  "attached": {
+    "asset_id": "ship.concept.19.kuestenspeer",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            14.717342376708984,
+            5.9191999435424805,
+            33.4911994934082
+          ],
+          "min": [
+            -14.717342376708984,
+            -2.0633599758148193,
+            -29.1200008392334
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 119,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_contact": 5,
+          "surface_intersection": 112
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 70
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            14.720000267028809,
+            5.9191999435424805,
+            33.4911994934082
+          ],
+          "min": [
+            -14.720000267028809,
+            -2.0633599758148193,
+            -29.1200008392334
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 101,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_contact": 5,
+          "surface_intersection": 94
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 62
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            14.720000267028809,
+            5.478400230407715,
+            33.4911994934082
+          ],
+          "min": [
+            -14.720000267028809,
+            -2.0,
+            -29.1200008392334
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 56,
+        "contact_kind_counts": {
+          "surface_contact": 1,
+          "surface_intersection": 55
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 42
+      }
+    },
+    "review_state": "attached",
+    "runtime_export": true,
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "clearance": {
+    "direction_root_local": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "errors": [],
+    "hardpoint_positions_root_local": {
+      "ship.concept.19.kuestenspeer.F.0": [
+        -2.72,
+        0.24,
+        -20.0
+      ],
+      "ship.concept.19.kuestenspeer.F.1": [
+        2.72,
+        0.24,
+        -20.0
+      ],
+      "ship.concept.19.kuestenspeer.T.0": [
+        0.0,
+        2.8,
+        8.8
+      ],
+      "ship.concept.19.kuestenspeer.U.0": [
+        0.0,
+        2.8,
+        17.92
+      ]
+    },
+    "obstacle_parts": [
+      "LOD0__HULL__MainBody",
+      "LOD0__HULL__BridgeVisorBridgeDeck",
+      "LOD0__HULL__BridgeVisorGlass",
+      "LOD0__HULL__BridgeVisorUpperDeck",
+      "LOD0__HULL__BridgeVisorUpperGlass",
+      "LOD0__HULL__BridgeVisorWingPort",
+      "LOD0__HULL__BridgeVisorWingStbd",
+      "LOD0__HULL__BridgeVisorSensorBar",
+      "LOD0__HULL__CanardStbd",
+      "LOD0__HULL__CanardPort",
+      "LOD0__HULL__WingStbd",
+      "LOD0__HULL__WingPort",
+      "LOD0__HULL__WingTipStbd",
+      "LOD0__HULL__WingTipPort",
+      "LOD0__HULL__SideIntakeCowlPort",
+      "LOD0__HULL__SideIntakeThroatPort",
+      "LOD0__HULL__SideIntakeCowlStbd",
+      "LOD0__HULL__SideIntakeThroatStbd",
+      "LOD0__HULL__AftRadBasePort",
+      "LOD0__HULL__AftRadFinPort_0",
+      "LOD0__HULL__AftRadFinPort_1",
+      "LOD0__HULL__AftRadFinPort_2",
+      "LOD0__HULL__AftRadFinPort_3",
+      "LOD0__HULL__AftRadBaseStbd",
+      "LOD0__HULL__AftRadFinStbd_0",
+      "LOD0__HULL__AftRadFinStbd_1",
+      "LOD0__HULL__AftRadFinStbd_2",
+      "LOD0__HULL__AftRadFinStbd_3",
+      "LOD0__HULL__TailFinPort",
+      "LOD0__HULL__TailFinStbd",
+      "LOD0__HULL__EngShroudPort",
+      "LOD0__HULL__EngNozzlePort",
+      "LOD0__HULL__EngGlowPort",
+      "LOD0__HULL__EngCollarPort",
+      "LOD0__HULL__EngShroudStbd",
+      "LOD0__HULL__EngNozzleStbd",
+      "LOD0__HULL__EngGlowStbd",
+      "LOD0__HULL__EngCollarStbd",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.F.0__Backplate",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.F.0__Rail",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.F.0__Cheek_L",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.F.0__Cheek_R",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.F.1__Backplate",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.F.1__Rail",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.F.1__Cheek_L",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.F.1__Cheek_R",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.T.0__RecessLip",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.T.0__SlewBearing",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.T.0__BayFloor",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.U.0__Backplate",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.U.0__QuickConnect",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.U.0__Clamp_L",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.U.0__Clamp_R"
+    ],
+    "overlaps": [],
+    "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "samples": [
+      {
+        "fraction": 0.25,
+        "offset_root_local": [
+          0.0,
+          3.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.5,
+        "offset_root_local": [
+          0.0,
+          6.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.75,
+        "offset_root_local": [
+          0.0,
+          9.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 1.0,
+        "offset_root_local": [
+          0.0,
+          12.0,
+          0.0
+        ],
+        "overlap_count": 0
+      }
+    ],
+    "status": "passed",
+    "travel_world_units": 12.0
+  },
+  "collision": {
+    "attached": {
+      "bounds": {
+        "max": [
+          15.039999961853027,
+          5.999199867248535,
+          33.57120132446289
+        ],
+        "min": [
+          -15.039999961853027,
+          -2.3999998569488525,
+          -30.479999542236328
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.19.kuestenspeer__CoreHull",
+        "COL__ship.concept.19.kuestenspeer__Capsule"
+      ],
+      "review_state": "attached",
+      "status": "passed",
+      "triangles": 24
+    },
+    "separated": {
+      "bounds": {
+        "max": [
+          15.039999961853027,
+          5.999199867248535,
+          33.57120132446289
+        ],
+        "min": [
+          -15.039999961853027,
+          -2.3999998569488525,
+          -30.479999542236328
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.19.kuestenspeer__CoreHull"
+      ],
+      "review_state": "separated",
+      "status": "passed",
+      "triangles": 12
+    }
+  },
+  "errors": [],
+  "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+  "required_separated_parts": {
+    "missing": [],
+    "parts": {
+      "LOD0": [
+        "LOD0__SEPARATED__Bulkhead",
+        "LOD0__SEPARATED__BulkheadRib_L",
+        "LOD0__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD1": [
+        "LOD1__SEPARATED__Bulkhead",
+        "LOD1__SEPARATED__BulkheadRib_L",
+        "LOD1__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD2": [
+        "LOD2__SEPARATED__Bulkhead"
+      ]
+    },
+    "required": [
+      "SEPARATED__Bulkhead"
+    ],
+    "status": "passed"
+  },
+  "runtime_mechanics_implemented": false,
+  "schema_version": 1,
+  "separated": {
+    "asset_id": "ship.concept.19.kuestenspeer",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            14.717342376708984,
+            5.9191999435424805,
+            33.4911994934082
+          ],
+          "min": [
+            -14.717342376708984,
+            -2.0633599758148193,
+            -29.1200008392334
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 86,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_contact": 3,
+          "surface_intersection": 81
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 56
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            14.720000267028809,
+            5.9191999435424805,
+            33.4911994934082
+          ],
+          "min": [
+            -14.720000267028809,
+            -2.0633599758148193,
+            -29.1200008392334
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 76,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_contact": 3,
+          "surface_intersection": 71
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 52
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            14.720000267028809,
+            5.478400230407715,
+            33.4911994934082
+          ],
+          "min": [
+            -14.720000267028809,
+            -2.0,
+            -29.1200008392334
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 44,
+        "contact_kind_counts": {
+          "surface_contact": 1,
+          "surface_intersection": 43
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 34
+      }
+    },
+    "review_state": "separated",
+    "runtime_export": false,
+    "schema_version": 1,
+    "source_collections": {
+      "LOD0": "STATE__separated__LOD0__ship.concept.19.kuestenspeer",
+      "LOD1": "STATE__separated__LOD1__ship.concept.19.kuestenspeer",
+      "LOD2": "STATE__separated__LOD2__ship.concept.19.kuestenspeer"
+    },
+    "status": "passed"
+  },
+  "status": "passed"
+}

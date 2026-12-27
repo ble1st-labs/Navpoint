@@ -1,0 +1,402 @@
+{
+  "asset_id": "ship.concept.09.kurier",
+  "aliases": [
+    "kurier"
+  ],
+  "builder": "kurier_09",
+  "category": "ship",
+  "class_id": "haendler",
+  "class_name": "Händler",
+  "display_name": "Kurier",
+  "module_role": "haendler",
+  "status": "graybox",
+  "skip_legacy_proposals": true,
+  "geometry": {
+    "role": "Trader",
+    "variant": 2,
+    "length": 28.0,
+    "body_width": 9.0,
+    "body_height": 6.0,
+    "hull_scale": 1.0
+  },
+  "capsule_interface": {
+    "interface_id": "KurierCockpit.Interface.V1",
+    "standalone_asset_id": "utility.escape_capsule.kurier",
+    "pod_count": 1,
+    "seats_per_pod": 2,
+    "total_escape_seats": 2,
+    "max_crew": 2,
+    "origin": [
+      0.0,
+      1.38,
+      -3.4
+    ],
+    "origins": [
+      [
+        0.0,
+        1.38,
+        -3.4
+      ]
+    ],
+    "anchor_direction": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "preliminary_separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "capsule_review": {
+    "anchor_id": "escape_capsule",
+    "separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "travel": 6.0,
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "required_separated_parts": [
+      "SEPARATED__Bulkhead"
+    ]
+  },
+  "hardpoint_counts": {
+    "fixed": 0,
+    "turret": 1,
+    "missile": 0,
+    "utility": 1,
+    "external": 0
+  },
+  "hardpoints": [
+    {
+      "id": "ship.concept.09.kurier.T.0",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        1.4,
+        4.2
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T0",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.09.kurier.T.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.09.kurier.U.0",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        1.72,
+        9.2
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "dorsal_aft_vault_bay_landing_safe",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U0",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.09.kurier.U.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    }
+  ],
+  "design_notes": [
+    "Individuelles Design (G - Gleitform, Maßstab 1.0x -> 28.0u): 28u Hochgeschwindigkeits-Kuriergleiter mit großen Gondeln, flachem Landebauch und dorsalem Tresor-Fach.",
+    "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+    "Integrierte Cockpit-Rettungskapsel (KurierCockpit.Interface.V1, gepaart mit utility.escape_capsule.kurier); Trennung vorläufig entlang +Y."
+  ],
+  "simulation_refs": [
+    "ship.concept.09.kurier",
+    "haendler",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "license": {
+    "external_license": null,
+    "status": "project_internal_original_procedural",
+    "third_party_assets": [],
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md."
+  },
+  "previews": [
+    {
+      "path": "assets/previews/traders/ship.concept.09.kurier.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/traders/ship.concept.09.kurier.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/traders/ship.concept.09.kurier.capsule_closeup.png",
+      "view": "capsule_closeup",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "focus_contains": "CAPSULE__"
+      }
+    },
+    {
+      "path": "assets/previews/traders/ship.concept.09.kurier.capsule_separated.png",
+      "view": "capsule_separated",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "path": "assets/previews/traders/ship.concept.09.kurier.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/traders/ship.concept.09.kurier.debug_collision_separated.png",
+      "view": "debug_collision_separated"
+    },
+    {
+      "path": "assets/previews/traders/ship.concept.09.kurier.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/traders/ship.concept.09.kurier",
+  "source_path": "assets/blender/traders/ship.concept.09.kurier.blend",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "catalog_proposal",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [
+      {
+        "id": "escape_capsule",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          0.0,
+          1.38,
+          -3.4
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "KurierCockpit.Interface.V1",
+          "debug_label": "E0",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      }
+    ],
+    "recesses": [
+      {
+        "id": "kur_t0_deck",
+        "hardpoint_id": "ship.concept.09.kurier.T.0",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "radius": 1.08,
+        "depth": 0.52,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kurier_capsule_bay",
+        "anchor_id": "escape_capsule",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -2.666,
+            "hx": 0.662,
+            "hy": 0.37,
+            "cy": -0.211,
+            "chamfer": 0.184
+          },
+          {
+            "z": -1.4,
+            "hx": 1.104,
+            "hy": 0.37,
+            "cy": -0.211,
+            "chamfer": 0.294
+          },
+          {
+            "z": 1.4,
+            "hx": 1.104,
+            "hy": 0.37,
+            "cy": -0.211,
+            "chamfer": 0.294
+          },
+          {
+            "z": 2.576,
+            "hx": 0.715,
+            "hy": 0.37,
+            "cy": -0.211,
+            "chamfer": 0.202
+          }
+        ],
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      }
+    ],
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD1": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD2": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ]
+    },
+    "assembly_rules": [
+      {
+        "type": "job_value",
+        "path": "geometry.length",
+        "value": 28.0
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        500,
+        5300
+      ],
+      "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "capsule_closeup",
+      "capsule_separated",
+      "debug_collision",
+      "debug_collision_separated",
+      "debug_hardpoints"
+    ],
+    "debug_hardpoints": {
+      "direction": "-Z"
+    }
+  }
+}

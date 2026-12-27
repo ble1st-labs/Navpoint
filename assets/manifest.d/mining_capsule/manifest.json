@@ -1,7 +1,6 @@
 {
   "asset_ids": [
-    "ship.concept.11.schuerfer",
-    "utility.escape_capsule.schuerfer"
+    "ship.concept.11.schuerfer"
   ],
   "assets": [
     {
@@ -13,7 +12,7 @@
       "anchors": [
         {
           "anchor_type": "escape_capsule",
-          "catalog_proposal": "SchuerferBridgeCapsule.Interface.V1",
+          "catalog_proposal": "EscapeCapsuleMedium.Interface.V1",
           "debug_label": "E0",
           "debug_material": "debug_fixed",
           "frame": "escape_capsule",
@@ -24,9 +23,43 @@
             -1.0
           ],
           "local_position": [
+            -3.63,
+            8.228,
+            6.6
+          ],
+          "local_rotation_quaternion_xyzw": [
             0.0,
-            4.15,
-            -1.2
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "ASSET__ship.concept.11.schuerfer",
+          "role": "anchor",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        },
+        {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleMedium.Interface.V1",
+          "debug_label": "E1",
+          "debug_material": "debug_fixed",
+          "frame": "escape_capsule_1",
+          "id": "escape_capsule_1",
+          "local_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "local_position": [
+            3.63,
+            8.228,
+            6.6
           ],
           "local_rotation_quaternion_xyzw": [
             0.0,
@@ -62,22 +95,22 @@
           "LOD0": {
             "base_bounds": {
               "max": [
-                8.399999618530273,
-                5.230000019073486,
-                24.989999771118164
+                18.479999542236328,
+                13.662659645080566,
+                54.97800064086914
               ],
               "min": [
-                -8.399999618530273,
-                -1.5,
-                -24.799999237060547
+                -18.479999542236328,
+                -3.299999952316284,
+                -54.560001373291016
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 105,
+            "contact_edges": 169,
             "contact_kind_counts": {
               "embedded_volume": 3,
-              "surface_contact": 2,
-              "surface_intersection": 100
+              "surface_contact": 6,
+              "surface_intersection": 160
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -85,26 +118,27 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 49
+            "visible_parts": 81
           },
           "LOD1": {
             "base_bounds": {
               "max": [
-                8.399999618530273,
-                5.230000019073486,
-                24.989999771118164
+                18.479999542236328,
+                13.662659645080566,
+                54.97800064086914
               ],
               "min": [
-                -8.399999618530273,
-                -1.5,
-                -24.799999237060547
+                -18.479999542236328,
+                -3.299999952316284,
+                -54.560001373291016
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 103,
+            "contact_edges": 154,
             "contact_kind_counts": {
-              "embedded_volume": 3,
-              "surface_intersection": 100
+              "embedded_volume": 2,
+              "surface_contact": 6,
+              "surface_intersection": 146
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -112,26 +146,27 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 47
+            "visible_parts": 73
           },
           "LOD2": {
             "base_bounds": {
               "max": [
-                8.399999618530273,
-                5.230000019073486,
-                24.989999771118164
+                18.479999542236328,
+                12.750320434570312,
+                54.97800064086914
               ],
               "min": [
-                -8.399999618530273,
-                -1.0499999523162842,
-                -24.799999237060547
+                -18.479999542236328,
+                -2.640000104904175,
+                -54.560001373291016
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 51,
+            "contact_edges": 74,
             "contact_kind_counts": {
-              "embedded_volume": 3,
-              "surface_intersection": 48
+              "embedded_volume": 1,
+              "surface_contact": 2,
+              "surface_intersection": 71
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -139,7 +174,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 31
+            "visible_parts": 48
           }
         },
         "schema_version": 1,
@@ -149,50 +184,50 @@
       "bounds": {
         "COLLISION": {
           "max": [
-            9.0,
-            5.350000381469727,
-            25.5
+            19.799999237060547,
+            14.739999771118164,
+            56.10000228881836
           ],
           "min": [
-            -9.0,
-            -1.7999999523162842,
-            -25.399999618530273
+            -19.799999237060547,
+            -4.62000036239624,
+            -55.880001068115234
           ]
         },
         "LOD0": {
           "max": [
-            8.399999618530273,
-            5.230000019073486,
-            24.989999771118164
+            18.479999542236328,
+            13.662659645080566,
+            54.97800064086914
           ],
           "min": [
-            -8.399999618530273,
-            -1.5,
-            -24.799999237060547
+            -18.479999542236328,
+            -3.299999952316284,
+            -54.560001373291016
           ]
         },
         "LOD1": {
           "max": [
-            8.399999618530273,
-            5.230000019073486,
-            24.989999771118164
+            18.479999542236328,
+            13.662659645080566,
+            54.97800064086914
           ],
           "min": [
-            -8.399999618530273,
-            -1.5,
-            -24.799999237060547
+            -18.479999542236328,
+            -3.299999952316284,
+            -54.560001373291016
           ]
         },
         "LOD2": {
           "max": [
-            8.399999618530273,
-            5.230000019073486,
-            24.989999771118164
+            18.479999542236328,
+            12.750320434570312,
+            54.97800064086914
           ],
           "min": [
-            -8.399999618530273,
-            -1.0499999523162842,
-            -24.799999237060547
+            -18.479999542236328,
+            -2.640000104904175,
+            -54.560001373291016
           ]
         },
         "coordinate_system": "+Y up, -Z forward, +X right",
@@ -216,22 +251,22 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  8.399999618530273,
-                  5.230000019073486,
-                  24.989999771118164
+                  18.479999542236328,
+                  13.662659645080566,
+                  54.97800064086914
                 ],
                 "min": [
-                  -8.399999618530273,
-                  -1.5,
-                  -24.799999237060547
+                  -18.479999542236328,
+                  -3.299999952316284,
+                  -54.560001373291016
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 105,
+              "contact_edges": 169,
               "contact_kind_counts": {
                 "embedded_volume": 3,
-                "surface_contact": 2,
-                "surface_intersection": 100
+                "surface_contact": 6,
+                "surface_intersection": 160
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -239,26 +274,27 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 49
+              "visible_parts": 81
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  8.399999618530273,
-                  5.230000019073486,
-                  24.989999771118164
+                  18.479999542236328,
+                  13.662659645080566,
+                  54.97800064086914
                 ],
                 "min": [
-                  -8.399999618530273,
-                  -1.5,
-                  -24.799999237060547
+                  -18.479999542236328,
+                  -3.299999952316284,
+                  -54.560001373291016
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 103,
+              "contact_edges": 154,
               "contact_kind_counts": {
-                "embedded_volume": 3,
-                "surface_intersection": 100
+                "embedded_volume": 2,
+                "surface_contact": 6,
+                "surface_intersection": 146
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -266,26 +302,27 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 47
+              "visible_parts": 73
             },
             "LOD2": {
               "base_bounds": {
                 "max": [
-                  8.399999618530273,
-                  5.230000019073486,
-                  24.989999771118164
+                  18.479999542236328,
+                  12.750320434570312,
+                  54.97800064086914
                 ],
                 "min": [
-                  -8.399999618530273,
-                  -1.0499999523162842,
-                  -24.799999237060547
+                  -18.479999542236328,
+                  -2.640000104904175,
+                  -54.560001373291016
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 51,
+              "contact_edges": 74,
               "contact_kind_counts": {
-                "embedded_volume": 3,
-                "surface_intersection": 48
+                "embedded_volume": 1,
+                "surface_contact": 2,
+                "surface_intersection": 71
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -293,7 +330,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 31
+              "visible_parts": 48
             }
           },
           "review_state": "attached",
@@ -311,27 +348,34 @@
           "hardpoint_positions_root_local": {
             "miner_turret_0": [
               0.0,
-              3.75,
-              9.5
+              8.25,
+              20.9
             ],
             "miner_utility_0": [
-              -5.1,
-              2.08,
-              -21.4
+              -11.22,
+              4.576,
+              -47.08
             ],
             "miner_utility_1": [
-              5.1,
-              2.08,
-              -21.4
+              11.22,
+              4.576,
+              -47.08
             ],
             "miner_utility_2": [
               0.0,
-              2.62,
-              -15.4
+              5.764,
+              -33.88
             ]
           },
           "obstacle_parts": [
             "LOD0__HULL__MainBody",
+            "LOD0__HULL__CommandBridgeBridgeDeck",
+            "LOD0__HULL__CommandBridgeGlass",
+            "LOD0__HULL__CommandBridgeUpperDeck",
+            "LOD0__HULL__CommandBridgeUpperGlass",
+            "LOD0__HULL__CommandBridgeWingPort",
+            "LOD0__HULL__CommandBridgeWingStbd",
+            "LOD0__HULL__CommandBridgeSensorBar",
             "LOD0__HULL__Keel",
             "LOD0__HULL__IntakeThroat",
             "LOD0__HULL__SponsorPort",
@@ -356,7 +400,6 @@
             "LOD0__HULL__EngineStbd",
             "LOD0__HULL__EngineGlowStbd",
             "LOD0__HULL__SternFinStbd",
-            "LOD0__HULL__GlacisSensor",
             "LOD0__BAY__miner_turret_0__RecessLip",
             "LOD0__BAY__miner_turret_0__SlewBearing",
             "LOD0__BAY__miner_turret_0__BayFloor",
@@ -386,7 +429,7 @@
               "fraction": 0.25,
               "offset_root_local": [
                 0.0,
-                1.75,
+                3.0,
                 0.0
               ],
               "overlap_count": 0
@@ -395,7 +438,7 @@
               "fraction": 0.5,
               "offset_root_local": [
                 0.0,
-                3.5,
+                6.0,
                 0.0
               ],
               "overlap_count": 0
@@ -404,7 +447,7 @@
               "fraction": 0.75,
               "offset_root_local": [
                 0.0,
-                5.25,
+                9.0,
                 0.0
               ],
               "overlap_count": 0
@@ -413,27 +456,27 @@
               "fraction": 1.0,
               "offset_root_local": [
                 0.0,
-                7.0,
+                12.0,
                 0.0
               ],
               "overlap_count": 0
             }
           ],
           "status": "passed",
-          "travel_world_units": 7.0
+          "travel_world_units": 12.0
         },
         "collision": {
           "attached": {
             "bounds": {
               "max": [
-                9.0,
-                5.350000381469727,
-                25.5
+                19.799999237060547,
+                14.739999771118164,
+                56.10000228881836
               ],
               "min": [
-                -9.0,
-                -1.7999999523162842,
-                -25.399999618530273
+                -19.799999237060547,
+                -4.62000036239624,
+                -55.880001068115234
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -445,23 +488,24 @@
               "COL__ship.concept.11.schuerfer__Stern_Port",
               "COL__ship.concept.11.schuerfer__Prong_Stbd",
               "COL__ship.concept.11.schuerfer__Stern_Stbd",
-              "COL__ship.concept.11.schuerfer__Capsule"
+              "COL__ship.concept.11.schuerfer__Capsule",
+              "COL__ship.concept.11.schuerfer__Capsule_1"
             ],
             "review_state": "attached",
             "status": "passed",
-            "triangles": 72
+            "triangles": 84
           },
           "separated": {
             "bounds": {
               "max": [
-                9.0,
-                5.199999809265137,
-                25.5
+                19.799999237060547,
+                14.739999771118164,
+                56.10000228881836
               ],
               "min": [
-                -9.0,
-                -1.7999999523162842,
-                -25.399999618530273
+                -19.799999237060547,
+                -4.62000036239624,
+                -55.880001068115234
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -486,16 +530,23 @@
           "parts": {
             "LOD0": [
               "LOD0__SEPARATED__Bulkhead",
+              "LOD0__SEPARATED__BulkheadRib_1_L",
+              "LOD0__SEPARATED__BulkheadRib_1_R",
               "LOD0__SEPARATED__BulkheadRib_L",
-              "LOD0__SEPARATED__BulkheadRib_R"
+              "LOD0__SEPARATED__BulkheadRib_R",
+              "LOD0__SEPARATED__Bulkhead_1"
             ],
             "LOD1": [
               "LOD1__SEPARATED__Bulkhead",
+              "LOD1__SEPARATED__BulkheadRib_1_L",
+              "LOD1__SEPARATED__BulkheadRib_1_R",
               "LOD1__SEPARATED__BulkheadRib_L",
-              "LOD1__SEPARATED__BulkheadRib_R"
+              "LOD1__SEPARATED__BulkheadRib_R",
+              "LOD1__SEPARATED__Bulkhead_1"
             ],
             "LOD2": [
-              "LOD2__SEPARATED__Bulkhead"
+              "LOD2__SEPARATED__Bulkhead",
+              "LOD2__SEPARATED__Bulkhead_1"
             ]
           },
           "required": [
@@ -521,22 +572,22 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  8.399999618530273,
-                  4.5,
-                  24.989999771118164
+                  18.479999542236328,
+                  13.662659645080566,
+                  54.97800064086914
                 ],
                 "min": [
-                  -8.399999618530273,
-                  -1.5,
-                  -24.799999237060547
+                  -18.479999542236328,
+                  -3.299999952316284,
+                  -54.560001373291016
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 95,
+              "contact_edges": 102,
               "contact_kind_counts": {
-                "embedded_volume": 3,
+                "embedded_volume": 2,
                 "surface_contact": 2,
-                "surface_intersection": 90
+                "surface_intersection": 98
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -544,26 +595,27 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 44
+              "visible_parts": 53
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  8.399999618530273,
-                  4.5,
-                  24.989999771118164
+                  18.479999542236328,
+                  13.662659645080566,
+                  54.97800064086914
                 ],
                 "min": [
-                  -8.399999618530273,
-                  -1.5,
-                  -24.799999237060547
+                  -18.479999542236328,
+                  -3.299999952316284,
+                  -54.560001373291016
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 97,
+              "contact_edges": 103,
               "contact_kind_counts": {
-                "embedded_volume": 3,
-                "surface_intersection": 94
+                "embedded_volume": 1,
+                "surface_contact": 2,
+                "surface_intersection": 100
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -571,26 +623,27 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 44
+              "visible_parts": 53
             },
             "LOD2": {
               "base_bounds": {
                 "max": [
-                  8.399999618530273,
-                  4.400000095367432,
-                  24.989999771118164
+                  18.479999542236328,
+                  12.750320434570312,
+                  54.97800064086914
                 ],
                 "min": [
-                  -8.399999618530273,
-                  -1.0499999523162842,
-                  -24.799999237060547
+                  -18.479999542236328,
+                  -2.640000104904175,
+                  -54.560001373291016
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 47,
+              "contact_edges": 50,
               "contact_kind_counts": {
-                "embedded_volume": 3,
-                "surface_intersection": 44
+                "embedded_volume": 1,
+                "surface_contact": 2,
+                "surface_intersection": 47
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -598,7 +651,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 28
+              "visible_parts": 32
             }
           },
           "review_state": "separated",
@@ -664,15 +717,23 @@
             "name": "COL__ship.concept.11.schuerfer__Capsule",
             "triangles": 12,
             "vertices": 8
+          },
+          {
+            "modifiers": [
+              "EXPORT_Triangulate"
+            ],
+            "name": "COL__ship.concept.11.schuerfer__Capsule_1",
+            "triangles": 12,
+            "vertices": 8
           }
         ],
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "855806fd1e0b7c0f26980f9bd449ccda5e8e32823f4d349eae8a3b2a50efbe09",
-        "triangles": 72
+        "sha256": "c2f62a0c3252b0e55c974001d2bb9361b312ccc04af9fc2451591030d1649f2d",
+        "triangles": 84
       },
-      "content_hash": "f0addd8d9170cb60a989bb91abed9c84170de64ab1d5dbfb53b9a914d46988cb",
+      "content_hash": "ef2ad64f0dbf6aca0b6bb4f8054f8fc23924b18ea3ba4b7532fffe3a5e4ecea7",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -705,8 +766,8 @@
           ],
           "local_position": [
             0.0,
-            3.75,
-            9.5
+            8.25,
+            20.9
           ],
           "local_rotation_quaternion_xyzw": [
             0.0,
@@ -739,9 +800,9 @@
             -1.0
           ],
           "local_position": [
-            -5.1,
-            2.08,
-            -21.4
+            -11.22,
+            4.576,
+            -47.08
           ],
           "local_rotation_quaternion_xyzw": [
             0.0,
@@ -774,9 +835,9 @@
             -1.0
           ],
           "local_position": [
-            5.1,
-            2.08,
-            -21.4
+            11.22,
+            4.576,
+            -47.08
           ],
           "local_rotation_quaternion_xyzw": [
             0.0,
@@ -810,8 +871,8 @@
           ],
           "local_position": [
             0.0,
-            2.62,
-            -15.4
+            5.764,
+            -33.88
           ],
           "local_rotation_quaternion_xyzw": [
             0.0,
@@ -837,29 +898,37 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
-          "sha256": "f0addd8d9170cb60a989bb91abed9c84170de64ab1d5dbfb53b9a914d46988cb",
-          "triangles": 3322,
-          "vertices": 1757
+          "sha256": "ef2ad64f0dbf6aca0b6bb4f8054f8fc23924b18ea3ba4b7532fffe3a5e4ecea7",
+          "triangles": 5332,
+          "vertices": 2824
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod1.glb",
-          "sha256": "28d2ce27b998937ed608410172831b45a17f1d454ee362ede44c1fc2d644c838",
-          "triangles": 1518,
-          "vertices": 851
+          "sha256": "903f2ab279de2d3b04512c189895faf39538eecd507539ff8a81025bf901af4b",
+          "triangles": 2332,
+          "vertices": 1308
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod2.glb",
-          "sha256": "9170bfd12cc72e41f69460451b168055131f1a35d35419e0269d4e771e995875",
-          "triangles": 1040,
-          "vertices": 580
+          "sha256": "325d2cde5374c5997b1046fed9dfc94851e31de10a18007b29aaa4742d17d258",
+          "triangles": 1636,
+          "vertices": 912
         }
       },
       "manifest_fragment": "assets/manifest.d/mining_capsule/ship.concept.11.schuerfer.asset.json",
       "materials": {
         "atlas": null,
         "items": [
+          {
+            "base_color_hex": "#6B7580",
+            "emission_strength": 0.0,
+            "metallic": 0.3,
+            "name": "NP_BattleSteel",
+            "role": "steel",
+            "roughness": 0.52
+          },
           {
             "base_color_hex": "#232A31",
             "emission_strength": 0.0,
@@ -891,6 +960,14 @@
             "name": "NP_HazardOrange",
             "role": "hazard",
             "roughness": 0.52
+          },
+          {
+            "base_color_hex": "#E4E6EE",
+            "emission_strength": 0.0,
+            "metallic": 0.35,
+            "name": "NP_PearlWhite",
+            "role": "pearl",
+            "roughness": 0.3
           },
           {
             "base_color_hex": "#8C5A3C",
@@ -933,59 +1010,59 @@
       "output": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
       "outputs": [
         {
-          "bytes": 214796,
+          "bytes": 329104,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
           "role": "visible",
-          "runtime_mesh_nodes": 23,
-          "sha256": "f0addd8d9170cb60a989bb91abed9c84170de64ab1d5dbfb53b9a914d46988cb",
+          "runtime_mesh_nodes": 31,
+          "sha256": "ef2ad64f0dbf6aca0b6bb4f8054f8fc23924b18ea3ba4b7532fffe3a5e4ecea7",
           "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
-          "source_part_count": 49
+          "source_part_count": 81
         },
         {
-          "bytes": 105200,
+          "bytes": 151540,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod1.glb",
           "role": "visible",
-          "runtime_mesh_nodes": 23,
-          "sha256": "28d2ce27b998937ed608410172831b45a17f1d454ee362ede44c1fc2d644c838",
+          "runtime_mesh_nodes": 31,
+          "sha256": "903f2ab279de2d3b04512c189895faf39538eecd507539ff8a81025bf901af4b",
           "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
-          "source_part_count": 47
+          "source_part_count": 73
         },
         {
-          "bytes": 77056,
+          "bytes": 114396,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod2.glb",
           "role": "visible",
-          "runtime_mesh_nodes": 18,
-          "sha256": "9170bfd12cc72e41f69460451b168055131f1a35d35419e0269d4e771e995875",
+          "runtime_mesh_nodes": 27,
+          "sha256": "325d2cde5374c5997b1046fed9dfc94851e31de10a18007b29aaa4742d17d258",
           "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
-          "source_part_count": 31
+          "source_part_count": 48
         },
         {
-          "bytes": 9488,
+          "bytes": 11696,
           "derivation": "separate coarse collision nodes; no join",
           "lod": "COLLISION",
           "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer_collision.glb",
           "role": "collision",
-          "runtime_mesh_nodes": 6,
-          "sha256": "855806fd1e0b7c0f26980f9bd449ccda5e8e32823f4d349eae8a3b2a50efbe09",
+          "runtime_mesh_nodes": 7,
+          "sha256": "c2f62a0c3252b0e55c974001d2bb9361b312ccc04af9fc2451591030d1649f2d",
           "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
-          "source_part_count": 6
+          "source_part_count": 7
         }
       ],
       "pivots": [],
       "previews": [
         {
-          "bytes": 249847,
+          "bytes": 249683,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.three_quarter.png",
           "review_state": "attached",
-          "sha256": "93bbbcd0648b873dbac957a5af618b15a12bbc1c06c54a8b29bce550f22d0a55",
+          "sha256": "5e28470b75e5b085e6bcc027e619565d1219457c3d56e3f7ed980fdec171662e",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -995,12 +1072,12 @@
           "width": 640
         },
         {
-          "bytes": 207377,
+          "bytes": 209581,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.side.png",
           "review_state": "attached",
-          "sha256": "0db2e48247eb1a759e319007ab03e314eb2499402c9427d3b9e8dc2b75e1ff61",
+          "sha256": "f2ad5f58e108537153cdeb7e1b06ec3f5c3eaad6364ac61c902e68ef810213d0",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -1010,13 +1087,13 @@
           "width": 640
         },
         {
-          "bytes": 553348,
+          "bytes": 548797,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
           "height": 512,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "9ab5765553d6438149e6f0f0167dff97d0f5ae75d22ba3098993bd58182b5e51",
+          "sha256": "f0abc13a42ea6883013fc47e5a1567979a7b1b150be044a38263bfade3d8c7c0",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -1026,12 +1103,12 @@
           "width": 768
         },
         {
-          "bytes": 324702,
+          "bytes": 323326,
           "collision_display": "not_included",
           "height": 512,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "b7b19be2a596d4f7f8fa2f365670a7266c5536e141614548c6d43e50c79501c6",
+          "sha256": "97da3a73625d52da75ef86f4b4b370f1d2a50dd60e9db6be7b30b6670c79e84b",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -1041,13 +1118,13 @@
           "width": 768
         },
         {
-          "bytes": 255529,
+          "bytes": 241400,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_collision.png",
           "review_state": "attached",
-          "sha256": "623d5daf02bcd9495b368a8cd5f908189d292d8109509f12c1200d490f1d8c57",
+          "sha256": "1f4c45c7fc34b9eaa0bbf4eb703e9dee24d1d13a948b7818c7fff0766f70f2e3",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -1058,13 +1135,13 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 252812,
+          "bytes": 239381,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "85f4ffd8d40abe9fd596ff71e69a54d11c26724d843872b4a46ba87892880e68",
+          "sha256": "86c43d01810f234d20ab65a181e7a401b53149c8d88e82b9e232bede863c9ca9",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -1076,9 +1153,10 @@
         },
         {
           "anchor_labels": [
-            "E0"
+            "E0",
+            "E1"
           ],
-          "bytes": 258961,
+          "bytes": 249974,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
           "hardpoint_labels": [
@@ -1090,7 +1168,7 @@
           "height": 480,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "28126eb928fbdda4d1759da8d9b49a9ab0249afb6810dfaded7ff6cb7693cc3d",
+          "sha256": "93f1e067417dbf7b4dfb54e97284be4e0bdf144e9099c5910a8d28e412086722",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -1133,39 +1211,6 @@
           },
           "mode": "unapplied_exact_boolean_before_export_triangulate",
           "shape": "cylinder"
-        },
-        {
-          "anchor_id": "escape_capsule",
-          "cutter": "CUT__schuerfer_capsule_bay",
-          "id": "schuerfer_capsule_bay",
-          "lods": {
-            "LOD0": {
-              "changed_targets": [
-                "LOD0__HULL__MainBody"
-              ],
-              "targets": [
-                "LOD0__HULL__MainBody"
-              ]
-            },
-            "LOD1": {
-              "changed_targets": [
-                "LOD1__HULL__MainBody"
-              ],
-              "targets": [
-                "LOD1__HULL__MainBody"
-              ]
-            },
-            "LOD2": {
-              "changed_targets": [
-                "LOD2__HULL__MainBody"
-              ],
-              "targets": [
-                "LOD2__HULL__MainBody"
-              ]
-            }
-          },
-          "mode": "unapplied_exact_boolean_before_export_triangulate",
-          "shape": "loft_z"
         },
         {
           "cutter": "CUT__schuerfer_utility_port",
@@ -1265,6 +1310,72 @@
           },
           "mode": "unapplied_exact_boolean_before_export_triangulate",
           "shape": "box"
+        },
+        {
+          "anchor_id": "escape_capsule",
+          "cutter": "CUT__schuerfer_capsule_bay",
+          "id": "schuerfer_capsule_bay",
+          "lods": {
+            "LOD0": {
+              "changed_targets": [
+                "LOD0__HULL__MainBody"
+              ],
+              "targets": [
+                "LOD0__HULL__MainBody"
+              ]
+            },
+            "LOD1": {
+              "changed_targets": [
+                "LOD1__HULL__MainBody"
+              ],
+              "targets": [
+                "LOD1__HULL__MainBody"
+              ]
+            },
+            "LOD2": {
+              "changed_targets": [
+                "LOD2__HULL__MainBody"
+              ],
+              "targets": [
+                "LOD2__HULL__MainBody"
+              ]
+            }
+          },
+          "mode": "unapplied_exact_boolean_before_export_triangulate",
+          "shape": "loft_z"
+        },
+        {
+          "anchor_id": "escape_capsule_1",
+          "cutter": "CUT__schuerfer_capsule_bay_1",
+          "id": "schuerfer_capsule_bay_1",
+          "lods": {
+            "LOD0": {
+              "changed_targets": [
+                "LOD0__HULL__MainBody"
+              ],
+              "targets": [
+                "LOD0__HULL__MainBody"
+              ]
+            },
+            "LOD1": {
+              "changed_targets": [
+                "LOD1__HULL__MainBody"
+              ],
+              "targets": [
+                "LOD1__HULL__MainBody"
+              ]
+            },
+            "LOD2": {
+              "changed_targets": [
+                "LOD2__HULL__MainBody"
+              ],
+              "targets": [
+                "LOD2__HULL__MainBody"
+              ]
+            }
+          },
+          "mode": "unapplied_exact_boolean_before_export_triangulate",
+          "shape": "loft_z"
         }
       ],
       "schema_version": 1,
@@ -1284,10 +1395,12 @@
           "COL__ship.concept.11.schuerfer__Stern_Port",
           "COL__ship.concept.11.schuerfer__Prong_Stbd",
           "COL__ship.concept.11.schuerfer__Stern_Stbd",
-          "COL__ship.concept.11.schuerfer__Capsule"
+          "COL__ship.concept.11.schuerfer__Capsule",
+          "COL__ship.concept.11.schuerfer__Capsule_1"
         ],
         "construction_objects": [
           "CUT__schuerfer_capsule_bay",
+          "CUT__schuerfer_capsule_bay_1",
           "CUT__schuerfer_turret_deck",
           "CUT__schuerfer_utility_center",
           "CUT__schuerfer_utility_port",
@@ -1299,14 +1412,6 @@
           {
             "name": "ASSET__ship.concept.11.schuerfer",
             "role": "asset_root"
-          },
-          {
-            "name": "CAPSULE",
-            "role": "capsule_assembly"
-          },
-          {
-            "name": "escape_capsule",
-            "role": "anchor"
           },
           {
             "name": "miner_turret_0",
@@ -1323,450 +1428,6 @@
           {
             "name": "miner_utility_2",
             "role": "hardpoint"
-          }
-        ],
-        "mesh_object_transforms_applied": true,
-        "separate_mesh_parts": 160,
-        "shared_mesh_datablocks": [],
-        "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 18,
-        "unapplied_recess_boolean_modifiers": 15,
-        "unapplied_triangulate_modifiers": 160
-      },
-      "source_sha256": "afef6f2ddac2f2cc6c74ad18703b1e1774de423aeef560194f3ec69170848aa1",
-      "status": "graybox",
-      "validation_schema_version": 1,
-      "verification": {
-        "automated_validation": "see verification.json",
-        "device_tested": false,
-        "headless_build": "passed",
-        "parent_review": "pending",
-        "persistent_source_check": "see source-verification.json",
-        "runtime_tested": false,
-        "runtime_verified": false,
-        "visual_self_review": "see visual-review.json"
-      }
-    },
-    {
-      "aliases": [
-        "escape_capsule_schuerfer",
-        "schuerfer_escape_capsule"
-      ],
-      "anchors": [
-        {
-          "anchor_type": "escape_capsule",
-          "catalog_proposal": "SchuerferBridgeCapsule.Interface.V1",
-          "debug_label": "E0",
-          "debug_material": "debug_fixed",
-          "frame": "escape_capsule",
-          "id": "escape_capsule",
-          "local_direction": [
-            0.0,
-            0.0,
-            -1.0
-          ],
-          "local_position": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "local_rotation_quaternion_xyzw": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "parent": "CAPSULE",
-          "role": "anchor",
-          "separation_direction": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "separation_status": "preliminary_graybox_review_not_simulation",
-          "source_path": "docs/escape-capsules.md",
-          "transform_source": "catalog_proposal"
-        }
-      ],
-      "assembly_audit": {
-        "asset_id": "utility.escape_capsule.schuerfer",
-        "category": "utility",
-        "reason": "ship_assembly_audit_only",
-        "schema_version": 1,
-        "status": "not_applicable"
-      },
-      "asset_id": "utility.escape_capsule.schuerfer",
-      "bounds": {
-        "COLLISION": {
-          "max": [
-            1.600000023841858,
-            1.2000000476837158,
-            2.3500001430511475
-          ],
-          "min": [
-            -1.600000023841858,
-            -0.699999988079071,
-            -2.450000047683716
-          ]
-        },
-        "LOD0": {
-          "max": [
-            1.4800000190734863,
-            1.0800000429153442,
-            2.3600001335144043
-          ],
-          "min": [
-            -1.4800000190734863,
-            -0.5600000023841858,
-            -2.299999952316284
-          ]
-        },
-        "LOD1": {
-          "max": [
-            1.4800000190734863,
-            1.0800000429153442,
-            2.200000047683716
-          ],
-          "min": [
-            -1.4800000190734863,
-            -0.5600000023841858,
-            -2.299999952316284
-          ]
-        },
-        "LOD2": {
-          "max": [
-            1.4800000190734863,
-            1.0800000429153442,
-            2.200000047683716
-          ],
-          "min": [
-            -1.4800000190734863,
-            -0.5400000214576721,
-            -2.299999952316284
-          ]
-        },
-        "coordinate_system": "+Y up, -Z forward, +X right",
-        "units": "navpoint_world_units"
-      },
-      "capsule_states": {
-        "asset_id": "utility.escape_capsule.schuerfer",
-        "runtime_mechanics_implemented": false,
-        "schema_version": 1,
-        "standalone": {
-          "asset_id": "utility.escape_capsule.schuerfer",
-          "category": "utility",
-          "checks": [
-            "closed_two_manifold_triangle_meshes",
-            "exact_evaluated_duplicate_geometry",
-            "physical_surface_or_embedded_volume_contact_graph",
-            "declared_forward_rear_proposal_zones"
-          ],
-          "contact_tolerance_world_units": 0.01,
-          "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
-          "errors": [],
-          "lods": {
-            "LOD0": {
-              "base_bounds": {
-                "max": [
-                  1.4800000190734863,
-                  1.0800000429153442,
-                  2.3600001335144043
-                ],
-                "min": [
-                  -1.4800000190734863,
-                  -0.5600000023841858,
-                  -2.299999952316284
-                ]
-              },
-              "connected_component_count": 1,
-              "contact_edges": 9,
-              "contact_kind_counts": {
-                "surface_intersection": 9
-              },
-              "disconnected_components": [],
-              "duplicate_groups": [],
-              "errors": [],
-              "non_manifold_meshes": [],
-              "semantic_errors": [],
-              "status": "passed",
-              "visible_parts": 8
-            },
-            "LOD1": {
-              "base_bounds": {
-                "max": [
-                  1.4800000190734863,
-                  1.0800000429153442,
-                  2.200000047683716
-                ],
-                "min": [
-                  -1.4800000190734863,
-                  -0.5600000023841858,
-                  -2.299999952316284
-                ]
-              },
-              "connected_component_count": 1,
-              "contact_edges": 7,
-              "contact_kind_counts": {
-                "surface_intersection": 7
-              },
-              "disconnected_components": [],
-              "duplicate_groups": [],
-              "errors": [],
-              "non_manifold_meshes": [],
-              "semantic_errors": [],
-              "status": "passed",
-              "visible_parts": 6
-            },
-            "LOD2": {
-              "base_bounds": {
-                "max": [
-                  1.4800000190734863,
-                  1.0800000429153442,
-                  2.200000047683716
-                ],
-                "min": [
-                  -1.4800000190734863,
-                  -0.5400000214576721,
-                  -2.299999952316284
-                ]
-              },
-              "connected_component_count": 1,
-              "contact_edges": 3,
-              "contact_kind_counts": {
-                "surface_intersection": 3
-              },
-              "disconnected_components": [],
-              "duplicate_groups": [],
-              "errors": [],
-              "non_manifold_meshes": [],
-              "semantic_errors": [],
-              "status": "passed",
-              "visible_parts": 4
-            }
-          },
-          "schema_version": 1,
-          "status": "passed"
-        },
-        "status": "passed"
-      },
-      "category": "utility",
-      "collision": {
-        "export_mode": "separate_*_collision.glb",
-        "parts": [
-          {
-            "modifiers": [
-              "EXPORT_Triangulate"
-            ],
-            "name": "COL__utility.escape_capsule.schuerfer__Capsule",
-            "triangles": 12,
-            "vertices": 8
-          }
-        ],
-        "preview": "separate edge-wire proof; never solid in visible previews",
-        "runtime_file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer_collision.glb",
-        "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "02f4dbc594f0afb6c7fa8470e6d92daaa5d56da4216e326abaa0c6b111a8bba9",
-        "triangles": 12
-      },
-      "content_hash": "7288f958e9f5ca1dbfa4c7e307a1dd538fe1567f5186feecaa5c6ac51b7f62fa",
-      "content_hash_algorithm": "SHA-256",
-      "design": {
-        "features": [],
-        "gameplay_values_inferred_from_optics": false,
-        "notes": [
-          "Eigenständiges Review-/Schnittstellenasset derselben Brücken-Rettungskapsel (keine zweite extern montierte Kapsel).",
-          "Gemeinsame Builderfunktion build_capsule_geometry und identische Schnittstellen-ID SchuerferBridgeCapsule.Interface.V1.",
-          "Geschlossene Zweimannigfaltigkeits-Geometrie, Hazard-Orange-Rettungsmarkierungen, getönte opake Sensor-/Canopy-Optik (Roughness 0.14), eigene LOD0-LOD2 und Kollisionshülle.",
-          "Anker bleibt kanonisch -Z; +Y ist nur die vorläufige schiffseitige Trennrichtungsannahme."
-        ]
-      },
-      "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/mining_capsule/utility_escape_capsule_schuerfer.json",
-      "generator_version": 1,
-      "hardpoints": [],
-      "license": {
-        "external_license": null,
-        "note": "Originale prozedurale Navpoint-Geometrie nach design.md und docs/escape-capsules.md.",
-        "status": "project_internal_original_procedural",
-        "third_party_assets": []
-      },
-      "lod": {
-        "LOD0": {
-          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
-          "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod0.glb",
-          "sha256": "7288f958e9f5ca1dbfa4c7e307a1dd538fe1567f5186feecaa5c6ac51b7f62fa",
-          "triangles": 728,
-          "vertices": 380
-        },
-        "LOD1": {
-          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
-          "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod1.glb",
-          "sha256": "3957739d9d7f62988b3974af2dab47b2b4284d9f85410e1944926fa84a9992d7",
-          "triangles": 240,
-          "vertices": 132
-        },
-        "LOD2": {
-          "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
-          "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod2.glb",
-          "sha256": "efcac162d9251a3f5c25cef950338f98f6b0c7949d371ba44ff403c10b74c510",
-          "triangles": 184,
-          "vertices": 100
-        }
-      },
-      "manifest_fragment": "assets/manifest.d/mining_capsule/utility.escape_capsule.schuerfer.asset.json",
-      "materials": {
-        "atlas": null,
-        "items": [
-          {
-            "base_color_hex": "#232A31",
-            "emission_strength": 0.0,
-            "metallic": 0.58,
-            "name": "NP_DarkSteel",
-            "role": "dark_steel",
-            "roughness": 0.44
-          },
-          {
-            "base_color_hex": "#E07E20",
-            "emission_strength": 0.0,
-            "metallic": 0.12,
-            "name": "NP_HazardOrange",
-            "role": "hazard",
-            "roughness": 0.52
-          },
-          {
-            "base_color_hex": "#1F5B78",
-            "emission_strength": 0.28,
-            "metallic": 0.55,
-            "name": "NP_SensorGlass",
-            "role": "sensor",
-            "roughness": 0.14
-          },
-          {
-            "base_color_hex": "#8A8271",
-            "emission_strength": 0.0,
-            "metallic": 0.16,
-            "name": "NP_UtilitySand",
-            "role": "sand",
-            "roughness": 0.72
-          }
-        ],
-        "textures": [],
-        "uv_note": "Untextured constant PBR materials; no textured UVs required."
-      },
-      "mounts": [],
-      "muzzles": [],
-      "output": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod0.glb",
-      "outputs": [
-        {
-          "bytes": 50812,
-          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
-          "lod": "LOD0",
-          "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod0.glb",
-          "role": "visible",
-          "runtime_mesh_nodes": 4,
-          "sha256": "7288f958e9f5ca1dbfa4c7e307a1dd538fe1567f5186feecaa5c6ac51b7f62fa",
-          "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
-          "source_part_count": 8
-        },
-        {
-          "bytes": 19328,
-          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
-          "lod": "LOD1",
-          "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod1.glb",
-          "role": "visible",
-          "runtime_mesh_nodes": 4,
-          "sha256": "3957739d9d7f62988b3974af2dab47b2b4284d9f85410e1944926fa84a9992d7",
-          "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
-          "source_part_count": 6
-        },
-        {
-          "bytes": 14932,
-          "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
-          "lod": "LOD2",
-          "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod2.glb",
-          "role": "visible",
-          "runtime_mesh_nodes": 3,
-          "sha256": "efcac162d9251a3f5c25cef950338f98f6b0c7949d371ba44ff403c10b74c510",
-          "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
-          "source_part_count": 4
-        },
-        {
-          "bytes": 2540,
-          "derivation": "separate coarse collision nodes; no join",
-          "lod": "COLLISION",
-          "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer_collision.glb",
-          "role": "collision",
-          "runtime_mesh_nodes": 1,
-          "sha256": "02f4dbc594f0afb6c7fa8470e6d92daaa5d56da4216e326abaa0c6b111a8bba9",
-          "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
-          "source_part_count": 1
-        }
-      ],
-      "pivots": [],
-      "previews": [
-        {
-          "bytes": 271922,
-          "collision_display": "not_included",
-          "height": 480,
-          "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.three_quarter.png",
-          "review_state": "attached",
-          "sha256": "c858802db02fcb14b3eb864f161467b568031351f5ef946819e99cf24eb87df3",
-          "source": [
-            "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
-          ],
-          "view": "three_quarter",
-          "visible_hull_display": "runtime_materials",
-          "visible_state_geometry": "runtime_attached_lod0",
-          "width": 640
-        },
-        {
-          "bytes": 254736,
-          "collision_display": "not_included",
-          "height": 480,
-          "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.side.png",
-          "review_state": "attached",
-          "sha256": "db22088a46744e9985dc8db19cb008050d6bb7e130a23e239b594cefbb26efa6",
-          "source": [
-            "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
-          ],
-          "view": "side",
-          "visible_hull_display": "runtime_materials",
-          "visible_state_geometry": "runtime_attached_lod0",
-          "width": 640
-        },
-        {
-          "bytes": 210102,
-          "collision_display": "collision_only_edge_wire",
-          "hardpoint_labels": "separate_debug_hardpoints_preview",
-          "height": 480,
-          "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.debug_collision.png",
-          "review_state": "attached",
-          "sha256": "775efd6b2ba6747b12db9dcafd73c72fefa55dd0b453f91cf7974dd7ad4f268b",
-          "source": [
-            "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
-          ],
-          "view": "debug_collision",
-          "visible_hull_display": "omitted",
-          "visible_state_geometry": "runtime_attached_lod0",
-          "width": 640,
-          "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
-        }
-      ],
-      "recess_audit": [],
-      "schema_version": 1,
-      "simulation_note": "Kein ModuleDefinition-, Hardpoint-, Mount- oder Runtime-Eintrag. Eigenständiges Review-/Schnittstellenasset derselben Rettungskapsel wie in ship.concept.11.schuerfer.",
-      "simulation_refs": [],
-      "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
-      "source_editability": {
-        "collision_objects": [
-          "COL__utility.escape_capsule.schuerfer__Capsule"
-        ],
-        "construction_objects": [],
-        "destructive_join_used": false,
-        "destructive_modifier_apply_used": false,
-        "frames": [
-          {
-            "name": "ASSET__utility.escape_capsule.schuerfer",
-            "role": "asset_root"
           },
           {
             "name": "CAPSULE",
@@ -1775,17 +1436,25 @@
           {
             "name": "escape_capsule",
             "role": "anchor"
+          },
+          {
+            "name": "CAPSULE_1",
+            "role": "capsule_assembly"
+          },
+          {
+            "name": "escape_capsule_1",
+            "role": "anchor"
           }
         ],
         "mesh_object_transforms_applied": true,
-        "separate_mesh_parts": 22,
+        "separate_mesh_parts": 247,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 5,
-        "unapplied_recess_boolean_modifiers": 0,
-        "unapplied_triangulate_modifiers": 22
+        "unapplied_bevel_modifiers": 43,
+        "unapplied_recess_boolean_modifiers": 18,
+        "unapplied_triangulate_modifiers": 247
       },
-      "source_sha256": "231b61a6cc81e35870df74c13b85dfd09b9b1b323af655116f65076197ce1371",
+      "source_sha256": "5df2b62b517950dd74378aa2e30ea8605c2bbb404ea84012f4942dbbbf325f2d",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -1810,7 +1479,6 @@
       "assets/manifest.d/mining_capsule/reproducibility-review-2026-12-27-pre-review-fixes.json"
     ],
     "persistent_sources": "assets/manifest.d/mining_capsule/source-verification.json",
-    "reproducibility": "assets/manifest.d/mining_capsule/reproducibility.json",
     "visual_self_review": "assets/manifest.d/mining_capsule/visual-review.json"
   }
 }

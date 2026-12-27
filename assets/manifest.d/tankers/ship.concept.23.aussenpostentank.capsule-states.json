@@ -1,0 +1,471 @@
+{
+  "asset_id": "ship.concept.23.aussenpostentank",
+  "attached": {
+    "asset_id": "ship.concept.23.aussenpostentank",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            33.95249938964844,
+            24.975000381469727,
+            98.54460144042969
+          ],
+          "min": [
+            -33.95249938964844,
+            -9.045000076293945,
+            -85.86000061035156
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 252,
+        "contact_kind_counts": {
+          "embedded_volume": 48,
+          "surface_contact": 4,
+          "surface_intersection": 200
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 111
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            33.95249938964844,
+            24.975000381469727,
+            98.54460144042969
+          ],
+          "min": [
+            -33.95249938964844,
+            -9.045000076293945,
+            -85.86000061035156
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 250,
+        "contact_kind_counts": {
+          "embedded_volume": 46,
+          "surface_contact": 4,
+          "surface_intersection": 200
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 103
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            32.939998626708984,
+            24.975000381469727,
+            98.54460144042969
+          ],
+          "min": [
+            -32.939998626708984,
+            -9.045000076293945,
+            -85.86000061035156
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 125,
+        "contact_kind_counts": {
+          "embedded_volume": 9,
+          "surface_intersection": 116
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 61
+      }
+    },
+    "review_state": "attached",
+    "runtime_export": true,
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "clearance": {
+    "direction_root_local": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "errors": [],
+    "hardpoint_positions_root_local": {
+      "ship.concept.23.aussenpostentank.T.0": [
+        0.0,
+        15.255,
+        -58.86
+      ],
+      "ship.concept.23.aussenpostentank.T.1": [
+        0.0,
+        15.255,
+        69.66
+      ],
+      "ship.concept.23.aussenpostentank.U.0": [
+        -27.27,
+        3.24,
+        -29.7
+      ],
+      "ship.concept.23.aussenpostentank.U.1": [
+        27.27,
+        3.24,
+        -29.7
+      ],
+      "ship.concept.23.aussenpostentank.U.2": [
+        -27.27,
+        3.24,
+        0.0
+      ],
+      "ship.concept.23.aussenpostentank.U.3": [
+        27.27,
+        3.24,
+        0.0
+      ],
+      "ship.concept.23.aussenpostentank.U.4": [
+        -27.27,
+        3.24,
+        29.7
+      ],
+      "ship.concept.23.aussenpostentank.U.5": [
+        27.27,
+        3.24,
+        29.7
+      ]
+    },
+    "obstacle_parts": [
+      "LOD0__HULL__MainBody",
+      "LOD0__HULL__BowVisorBridgeDeck",
+      "LOD0__HULL__BowVisorGlass",
+      "LOD0__HULL__BowVisorUpperDeck",
+      "LOD0__HULL__BowVisorUpperGlass",
+      "LOD0__HULL__BowVisorWingPort",
+      "LOD0__HULL__BowVisorWingStbd",
+      "LOD0__HULL__BowVisorSensorBar",
+      "LOD0__HULL__GiantTank_0",
+      "LOD0__HULL__TankCapFwd_0",
+      "LOD0__HULL__TankCapAft_0",
+      "LOD0__HULL__TankBandF_0",
+      "LOD0__HULL__TankBandM_0",
+      "LOD0__HULL__TankBandA_0",
+      "LOD0__HULL__GiantTank_1",
+      "LOD0__HULL__TankCapFwd_1",
+      "LOD0__HULL__TankCapAft_1",
+      "LOD0__HULL__TankBandF_1",
+      "LOD0__HULL__TankBandM_1",
+      "LOD0__HULL__TankBandA_1",
+      "LOD0__HULL__GiantTank_2",
+      "LOD0__HULL__TankCapFwd_2",
+      "LOD0__HULL__TankCapAft_2",
+      "LOD0__HULL__TankBandF_2",
+      "LOD0__HULL__TankBandM_2",
+      "LOD0__HULL__TankBandA_2",
+      "LOD0__HULL__TopTankShroud",
+      "LOD0__HULL__TankBulkhead_-16",
+      "LOD0__HULL__TankBulkhead_-5",
+      "LOD0__HULL__TankBulkhead_5",
+      "LOD0__HULL__TankBulkhead_16",
+      "LOD0__HULL__ArmoredPipeCasingPort",
+      "LOD0__HULL__CasingHatchPort_F",
+      "LOD0__HULL__CasingHatchPort_M",
+      "LOD0__HULL__CasingHatchPort_A",
+      "LOD0__HULL__ArmoredPipeCasingStbd",
+      "LOD0__HULL__CasingHatchStbd_F",
+      "LOD0__HULL__CasingHatchStbd_M",
+      "LOD0__HULL__CasingHatchStbd_A",
+      "LOD0__HULL__EngShroudPort",
+      "LOD0__HULL__EngNozzlePort",
+      "LOD0__HULL__EngGlowPort",
+      "LOD0__HULL__EngCollarPort",
+      "LOD0__HULL__EngShroudStbd",
+      "LOD0__HULL__EngNozzleStbd",
+      "LOD0__HULL__EngGlowStbd",
+      "LOD0__HULL__EngCollarStbd",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.T.0__RecessLip",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.T.0__SlewBearing",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.T.0__BayFloor",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.T.1__RecessLip",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.T.1__SlewBearing",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.T.1__BayFloor",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.0__Backplate",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.0__QuickConnect",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.0__Clamp_L",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.0__Clamp_R",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.1__Backplate",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.1__QuickConnect",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.1__Clamp_L",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.1__Clamp_R",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.2__Backplate",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.2__QuickConnect",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.2__Clamp_L",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.2__Clamp_R",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.3__Backplate",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.3__QuickConnect",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.3__Clamp_L",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.3__Clamp_R",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.4__Backplate",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.4__QuickConnect",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.4__Clamp_L",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.4__Clamp_R",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.5__Backplate",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.5__QuickConnect",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.5__Clamp_L",
+      "LOD0__BAY__ship.concept.23.aussenpostentank.U.5__Clamp_R"
+    ],
+    "overlaps": [],
+    "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "samples": [
+      {
+        "fraction": 0.25,
+        "offset_root_local": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.5,
+        "offset_root_local": [
+          0.0,
+          8.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.75,
+        "offset_root_local": [
+          0.0,
+          12.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 1.0,
+        "offset_root_local": [
+          0.0,
+          16.0,
+          0.0
+        ],
+        "overlap_count": 0
+      }
+    ],
+    "status": "passed",
+    "travel_world_units": 16.0
+  },
+  "collision": {
+    "attached": {
+      "bounds": {
+        "max": [
+          34.032501220703125,
+          25.05500030517578,
+          98.62460327148438
+        ],
+        "min": [
+          -34.032501220703125,
+          -9.720001220703125,
+          -89.7750015258789
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.23.aussenpostentank__CoreHull",
+        "COL__ship.concept.23.aussenpostentank__Capsule",
+        "COL__ship.concept.23.aussenpostentank__Capsule_1"
+      ],
+      "review_state": "attached",
+      "status": "passed",
+      "triangles": 36
+    },
+    "separated": {
+      "bounds": {
+        "max": [
+          34.032501220703125,
+          25.05500030517578,
+          98.62460327148438
+        ],
+        "min": [
+          -34.032501220703125,
+          -9.720001220703125,
+          -89.7750015258789
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.23.aussenpostentank__CoreHull"
+      ],
+      "review_state": "separated",
+      "status": "passed",
+      "triangles": 12
+    }
+  },
+  "errors": [],
+  "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+  "required_separated_parts": {
+    "missing": [],
+    "parts": {
+      "LOD0": [
+        "LOD0__SEPARATED__Bulkhead",
+        "LOD0__SEPARATED__BulkheadRib_1_L",
+        "LOD0__SEPARATED__BulkheadRib_1_R",
+        "LOD0__SEPARATED__BulkheadRib_L",
+        "LOD0__SEPARATED__BulkheadRib_R",
+        "LOD0__SEPARATED__Bulkhead_1"
+      ],
+      "LOD1": [
+        "LOD1__SEPARATED__Bulkhead",
+        "LOD1__SEPARATED__BulkheadRib_1_L",
+        "LOD1__SEPARATED__BulkheadRib_1_R",
+        "LOD1__SEPARATED__BulkheadRib_L",
+        "LOD1__SEPARATED__BulkheadRib_R",
+        "LOD1__SEPARATED__Bulkhead_1"
+      ],
+      "LOD2": [
+        "LOD2__SEPARATED__Bulkhead",
+        "LOD2__SEPARATED__Bulkhead_1"
+      ]
+    },
+    "required": [
+      "SEPARATED__Bulkhead"
+    ],
+    "status": "passed"
+  },
+  "runtime_mechanics_implemented": false,
+  "schema_version": 1,
+  "separated": {
+    "asset_id": "ship.concept.23.aussenpostentank",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            33.95249938964844,
+            24.975000381469727,
+            98.54460144042969
+          ],
+          "min": [
+            -33.95249938964844,
+            -9.045000076293945,
+            -85.86000061035156
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 189,
+        "contact_kind_counts": {
+          "embedded_volume": 47,
+          "surface_intersection": 142
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 83
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            33.95249938964844,
+            24.975000381469727,
+            98.54460144042969
+          ],
+          "min": [
+            -33.95249938964844,
+            -9.045000076293945,
+            -85.86000061035156
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 199,
+        "contact_kind_counts": {
+          "embedded_volume": 45,
+          "surface_intersection": 154
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 83
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            32.939998626708984,
+            24.975000381469727,
+            98.54460144042969
+          ],
+          "min": [
+            -32.939998626708984,
+            -9.045000076293945,
+            -85.86000061035156
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 101,
+        "contact_kind_counts": {
+          "embedded_volume": 9,
+          "surface_intersection": 92
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 45
+      }
+    },
+    "review_state": "separated",
+    "runtime_export": false,
+    "schema_version": 1,
+    "source_collections": {
+      "LOD0": "STATE__separated__LOD0__ship.concept.23.aussenpostentank",
+      "LOD1": "STATE__separated__LOD1__ship.concept.23.aussenpostentank",
+      "LOD2": "STATE__separated__LOD2__ship.concept.23.aussenpostentank"
+    },
+    "status": "passed"
+  },
+  "status": "passed"
+}

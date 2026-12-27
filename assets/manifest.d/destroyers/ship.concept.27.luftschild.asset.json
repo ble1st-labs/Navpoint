@@ -1,0 +1,1756 @@
+{
+  "aliases": [
+    "luftschild"
+  ],
+  "anchors": [
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+      "debug_label": "E0",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule",
+      "id": "escape_capsule",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -7.5,
+        10.38,
+        55.8
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.27.luftschild",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+      "debug_label": "E1",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule_1",
+      "id": "escape_capsule_1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        7.5,
+        10.38,
+        55.8
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.27.luftschild",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+      "debug_label": "E2",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule_2",
+      "id": "escape_capsule_2",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -11.4,
+        10.38,
+        73.5
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.27.luftschild",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+      "debug_label": "E3",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule_3",
+      "id": "escape_capsule_3",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        11.4,
+        10.38,
+        73.5
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.27.luftschild",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "assembly_audit": {
+    "asset_id": "ship.concept.27.luftschild",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            32.54999923706055,
+            32.24736022949219,
+            120.25800323486328
+          ],
+          "min": [
+            -32.54999923706055,
+            -10.192800521850586,
+            -108.0
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 302,
+        "contact_kind_counts": {
+          "embedded_volume": 21,
+          "surface_contact": 13,
+          "surface_intersection": 268
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 152
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            32.54999923706055,
+            32.24736022949219,
+            120.25800323486328
+          ],
+          "min": [
+            -32.54999923706055,
+            -9.804251670837402,
+            -108.0
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 266,
+        "contact_kind_counts": {
+          "embedded_volume": 19,
+          "surface_contact": 12,
+          "surface_intersection": 235
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 130
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            32.54999923706055,
+            32.24736022949219,
+            120.25800323486328
+          ],
+          "min": [
+            -32.54999923706055,
+            -9.86520004272461,
+            -108.0
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 128,
+        "contact_kind_counts": {
+          "embedded_volume": 9,
+          "surface_contact": 4,
+          "surface_intersection": 115
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 80
+      }
+    },
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "asset_id": "ship.concept.27.luftschild",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        33.0,
+        33.29999923706055,
+        120.33800506591797
+      ],
+      "min": [
+        -33.0,
+        -10.27280044555664,
+        -113.25
+      ]
+    },
+    "LOD0": {
+      "max": [
+        32.54999923706055,
+        32.24736022949219,
+        120.25800323486328
+      ],
+      "min": [
+        -32.54999923706055,
+        -10.192800521850586,
+        -108.0
+      ]
+    },
+    "LOD1": {
+      "max": [
+        32.54999923706055,
+        32.24736022949219,
+        120.25800323486328
+      ],
+      "min": [
+        -32.54999923706055,
+        -9.804251670837402,
+        -108.0
+      ]
+    },
+    "LOD2": {
+      "max": [
+        32.54999923706055,
+        32.24736022949219,
+        120.25800323486328
+      ],
+      "min": [
+        -32.54999923706055,
+        -9.86520004272461,
+        -108.0
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "capsule_states": {
+    "asset_id": "ship.concept.27.luftschild",
+    "attached": {
+      "asset_id": "ship.concept.27.luftschild",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              32.54999923706055,
+              32.24736022949219,
+              120.25800323486328
+            ],
+            "min": [
+              -32.54999923706055,
+              -10.192800521850586,
+              -108.0
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 302,
+          "contact_kind_counts": {
+            "embedded_volume": 21,
+            "surface_contact": 13,
+            "surface_intersection": 268
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 152
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              32.54999923706055,
+              32.24736022949219,
+              120.25800323486328
+            ],
+            "min": [
+              -32.54999923706055,
+              -9.804251670837402,
+              -108.0
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 266,
+          "contact_kind_counts": {
+            "embedded_volume": 19,
+            "surface_contact": 12,
+            "surface_intersection": 235
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 130
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              32.54999923706055,
+              32.24736022949219,
+              120.25800323486328
+            ],
+            "min": [
+              -32.54999923706055,
+              -9.86520004272461,
+              -108.0
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 128,
+          "contact_kind_counts": {
+            "embedded_volume": 9,
+            "surface_contact": 4,
+            "surface_intersection": 115
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 80
+        }
+      },
+      "review_state": "attached",
+      "runtime_export": true,
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "clearance": {
+      "direction_root_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "errors": [],
+      "hardpoint_positions_root_local": {
+        "ship.concept.27.luftschild.F.0": [
+          -15.6,
+          1.05,
+          -79.5
+        ],
+        "ship.concept.27.luftschild.F.1": [
+          15.6,
+          1.05,
+          -79.5
+        ],
+        "ship.concept.27.luftschild.M.0": [
+          -6.6,
+          11.55,
+          -58.5
+        ],
+        "ship.concept.27.luftschild.M.1": [
+          6.6,
+          11.55,
+          -58.5
+        ],
+        "ship.concept.27.luftschild.M.2": [
+          -6.6,
+          11.55,
+          -37.5
+        ],
+        "ship.concept.27.luftschild.M.3": [
+          6.6,
+          11.55,
+          -37.5
+        ],
+        "ship.concept.27.luftschild.T.0": [
+          0.0,
+          11.1,
+          -14.4
+        ],
+        "ship.concept.27.luftschild.T.1": [
+          0.0,
+          10.35,
+          70.5
+        ],
+        "ship.concept.27.luftschild.U.0": [
+          0.0,
+          31.95,
+          21.0
+        ],
+        "ship.concept.27.luftschild.U.1": [
+          0.0,
+          10.44,
+          87.0
+        ]
+      },
+      "obstacle_parts": [
+        "LOD0__HULL__MainBody",
+        "LOD0__HULL__AesaCitadel",
+        "LOD0__HULL__BridgeVisorBridgeDeck",
+        "LOD0__HULL__BridgeVisorGlass",
+        "LOD0__HULL__BridgeVisorUpperDeck",
+        "LOD0__HULL__BridgeVisorUpperGlass",
+        "LOD0__HULL__BridgeVisorWingPort",
+        "LOD0__HULL__BridgeVisorWingStbd",
+        "LOD0__HULL__BridgeVisorSensorBar",
+        "LOD0__HULL__AesaPyramid",
+        "LOD0__HULL__AesaFacePort",
+        "LOD0__HULL__AesaFaceStbd",
+        "LOD0__HULL__AesaFaceFwd",
+        "LOD0__HULL__ForeVlsArmor",
+        "LOD0__HULL__FlankStrakePort",
+        "LOD0__HULL__FlankGlowPort",
+        "LOD0__HULL__FlankStrakeStbd",
+        "LOD0__HULL__FlankGlowStbd",
+        "LOD0__HULL__AftRadBasePort",
+        "LOD0__HULL__AftRadFinPort_0",
+        "LOD0__HULL__AftRadFinPort_1",
+        "LOD0__HULL__AftRadFinPort_2",
+        "LOD0__HULL__AftRadFinPort_3",
+        "LOD0__HULL__AftRadFinPort_4",
+        "LOD0__HULL__AftRadBaseStbd",
+        "LOD0__HULL__AftRadFinStbd_0",
+        "LOD0__HULL__AftRadFinStbd_1",
+        "LOD0__HULL__AftRadFinStbd_2",
+        "LOD0__HULL__AftRadFinStbd_3",
+        "LOD0__HULL__AftRadFinStbd_4",
+        "LOD0__HULL__EngShroudUpPort",
+        "LOD0__HULL__EngNozzleUpPort",
+        "LOD0__HULL__EngGlowUpPort",
+        "LOD0__HULL__EngCollarUpPort",
+        "LOD0__HULL__EngShroudUpStbd",
+        "LOD0__HULL__EngNozzleUpStbd",
+        "LOD0__HULL__EngGlowUpStbd",
+        "LOD0__HULL__EngCollarUpStbd",
+        "LOD0__HULL__EngShroudLoPort",
+        "LOD0__HULL__EngNozzleLoPort",
+        "LOD0__HULL__EngGlowLoPort",
+        "LOD0__HULL__EngCollarLoPort",
+        "LOD0__HULL__EngShroudLoStbd",
+        "LOD0__HULL__EngNozzleLoStbd",
+        "LOD0__HULL__EngGlowLoStbd",
+        "LOD0__HULL__EngCollarLoStbd",
+        "LOD0__BAY__ship.concept.27.luftschild.F.0__Backplate",
+        "LOD0__BAY__ship.concept.27.luftschild.F.0__Rail",
+        "LOD0__BAY__ship.concept.27.luftschild.F.0__Cheek_L",
+        "LOD0__BAY__ship.concept.27.luftschild.F.0__Cheek_R",
+        "LOD0__BAY__ship.concept.27.luftschild.F.1__Backplate",
+        "LOD0__BAY__ship.concept.27.luftschild.F.1__Rail",
+        "LOD0__BAY__ship.concept.27.luftschild.F.1__Cheek_L",
+        "LOD0__BAY__ship.concept.27.luftschild.F.1__Cheek_R",
+        "LOD0__BAY__ship.concept.27.luftschild.T.0__RecessLip",
+        "LOD0__BAY__ship.concept.27.luftschild.T.0__SlewBearing",
+        "LOD0__BAY__ship.concept.27.luftschild.T.0__BayFloor",
+        "LOD0__BAY__ship.concept.27.luftschild.T.1__RecessLip",
+        "LOD0__BAY__ship.concept.27.luftschild.T.1__SlewBearing",
+        "LOD0__BAY__ship.concept.27.luftschild.T.1__BayFloor",
+        "LOD0__BAY__ship.concept.27.luftschild.M.0__LauncherBay",
+        "LOD0__BAY__ship.concept.27.luftschild.M.0__BlastFrame",
+        "LOD0__BAY__ship.concept.27.luftschild.M.0__Rail_L",
+        "LOD0__BAY__ship.concept.27.luftschild.M.0__Rail_R",
+        "LOD0__BAY__ship.concept.27.luftschild.M.1__LauncherBay",
+        "LOD0__BAY__ship.concept.27.luftschild.M.1__BlastFrame",
+        "LOD0__BAY__ship.concept.27.luftschild.M.1__Rail_L",
+        "LOD0__BAY__ship.concept.27.luftschild.M.1__Rail_R",
+        "LOD0__BAY__ship.concept.27.luftschild.M.2__LauncherBay",
+        "LOD0__BAY__ship.concept.27.luftschild.M.2__BlastFrame",
+        "LOD0__BAY__ship.concept.27.luftschild.M.2__Rail_L",
+        "LOD0__BAY__ship.concept.27.luftschild.M.2__Rail_R",
+        "LOD0__BAY__ship.concept.27.luftschild.M.3__LauncherBay",
+        "LOD0__BAY__ship.concept.27.luftschild.M.3__BlastFrame",
+        "LOD0__BAY__ship.concept.27.luftschild.M.3__Rail_L",
+        "LOD0__BAY__ship.concept.27.luftschild.M.3__Rail_R",
+        "LOD0__BAY__ship.concept.27.luftschild.U.0__Backplate",
+        "LOD0__BAY__ship.concept.27.luftschild.U.0__QuickConnect",
+        "LOD0__BAY__ship.concept.27.luftschild.U.0__Clamp_L",
+        "LOD0__BAY__ship.concept.27.luftschild.U.0__Clamp_R",
+        "LOD0__BAY__ship.concept.27.luftschild.U.1__Backplate",
+        "LOD0__BAY__ship.concept.27.luftschild.U.1__QuickConnect",
+        "LOD0__BAY__ship.concept.27.luftschild.U.1__Clamp_L",
+        "LOD0__BAY__ship.concept.27.luftschild.U.1__Clamp_R"
+      ],
+      "overlaps": [],
+      "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+      "sample_fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "samples": [
+        {
+          "fraction": 0.25,
+          "offset_root_local": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.5,
+          "offset_root_local": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.75,
+          "offset_root_local": [
+            0.0,
+            12.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 1.0,
+          "offset_root_local": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "overlap_count": 0
+        }
+      ],
+      "status": "passed",
+      "travel_world_units": 16.0
+    },
+    "collision": {
+      "attached": {
+        "bounds": {
+          "max": [
+            33.0,
+            33.29999923706055,
+            120.33800506591797
+          ],
+          "min": [
+            -33.0,
+            -10.27280044555664,
+            -113.25
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.27.luftschild__CoreHull",
+          "COL__ship.concept.27.luftschild__Capsule",
+          "COL__ship.concept.27.luftschild__Capsule_1",
+          "COL__ship.concept.27.luftschild__Capsule_2",
+          "COL__ship.concept.27.luftschild__Capsule_3"
+        ],
+        "review_state": "attached",
+        "status": "passed",
+        "triangles": 60
+      },
+      "separated": {
+        "bounds": {
+          "max": [
+            33.0,
+            33.29999923706055,
+            120.33800506591797
+          ],
+          "min": [
+            -33.0,
+            -10.27280044555664,
+            -113.25
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.27.luftschild__CoreHull"
+        ],
+        "review_state": "separated",
+        "status": "passed",
+        "triangles": 12
+      }
+    },
+    "errors": [],
+    "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+    "required_separated_parts": {
+      "missing": [],
+      "parts": {
+        "LOD0": [
+          "LOD0__SEPARATED__Bulkhead",
+          "LOD0__SEPARATED__BulkheadRib_1_L",
+          "LOD0__SEPARATED__BulkheadRib_1_R",
+          "LOD0__SEPARATED__BulkheadRib_2_L",
+          "LOD0__SEPARATED__BulkheadRib_2_R",
+          "LOD0__SEPARATED__BulkheadRib_3_L",
+          "LOD0__SEPARATED__BulkheadRib_3_R",
+          "LOD0__SEPARATED__BulkheadRib_L",
+          "LOD0__SEPARATED__BulkheadRib_R",
+          "LOD0__SEPARATED__Bulkhead_1",
+          "LOD0__SEPARATED__Bulkhead_2",
+          "LOD0__SEPARATED__Bulkhead_3"
+        ],
+        "LOD1": [
+          "LOD1__SEPARATED__Bulkhead",
+          "LOD1__SEPARATED__BulkheadRib_1_L",
+          "LOD1__SEPARATED__BulkheadRib_1_R",
+          "LOD1__SEPARATED__BulkheadRib_2_L",
+          "LOD1__SEPARATED__BulkheadRib_2_R",
+          "LOD1__SEPARATED__BulkheadRib_3_L",
+          "LOD1__SEPARATED__BulkheadRib_3_R",
+          "LOD1__SEPARATED__BulkheadRib_L",
+          "LOD1__SEPARATED__BulkheadRib_R",
+          "LOD1__SEPARATED__Bulkhead_1",
+          "LOD1__SEPARATED__Bulkhead_2",
+          "LOD1__SEPARATED__Bulkhead_3"
+        ],
+        "LOD2": [
+          "LOD2__SEPARATED__Bulkhead",
+          "LOD2__SEPARATED__Bulkhead_1",
+          "LOD2__SEPARATED__Bulkhead_2",
+          "LOD2__SEPARATED__Bulkhead_3"
+        ]
+      },
+      "required": [
+        "SEPARATED__Bulkhead"
+      ],
+      "status": "passed"
+    },
+    "runtime_mechanics_implemented": false,
+    "schema_version": 1,
+    "separated": {
+      "asset_id": "ship.concept.27.luftschild",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              32.54999923706055,
+              32.24736022949219,
+              120.25800323486328
+            ],
+            "min": [
+              -32.54999923706055,
+              -10.192800521850586,
+              -108.0
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 177,
+          "contact_kind_counts": {
+            "embedded_volume": 20,
+            "surface_contact": 5,
+            "surface_intersection": 152
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 96
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              32.54999923706055,
+              32.24736022949219,
+              120.25800323486328
+            ],
+            "min": [
+              -32.54999923706055,
+              -9.804251670837402,
+              -108.0
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 166,
+          "contact_kind_counts": {
+            "embedded_volume": 19,
+            "surface_contact": 4,
+            "surface_intersection": 143
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 90
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              32.54999923706055,
+              32.24736022949219,
+              120.25800323486328
+            ],
+            "min": [
+              -32.54999923706055,
+              -9.86520004272461,
+              -108.0
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 80,
+          "contact_kind_counts": {
+            "embedded_volume": 9,
+            "surface_contact": 4,
+            "surface_intersection": 67
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 48
+        }
+      },
+      "review_state": "separated",
+      "runtime_export": false,
+      "schema_version": 1,
+      "source_collections": {
+        "LOD0": "STATE__separated__LOD0__ship.concept.27.luftschild",
+        "LOD1": "STATE__separated__LOD1__ship.concept.27.luftschild",
+        "LOD2": "STATE__separated__LOD2__ship.concept.27.luftschild"
+      },
+      "status": "passed"
+    },
+    "status": "passed"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.27.luftschild__CoreHull",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.27.luftschild__Capsule",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.27.luftschild__Capsule_1",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.27.luftschild__Capsule_2",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.27.luftschild__Capsule_3",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/destroyers/ship.concept.27.luftschild_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "63346fc25ca41b939d78e7f5d47ca5e12c7385b1fdccd86b28bca1819d1b46db",
+    "triangles": 60
+  },
+  "content_hash": "552e0a0adc0d8978ce65282edd6c9f031a0ea1d9cf5ab35629f4b21934196717",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Individuelles Design (G - Gleitform, Maßstab 3.0x -> 216.0u): 72u Flächen-Luftabwehr-Zerstörer mit skulptierter AESA-Pyramide und langem Vorderdeck-VLS-Feld.",
+      "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+      "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/destroyers/ship_concept_27_luftschild.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "F0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.27.luftschild.F.0",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.27.luftschild.F.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -15.6,
+        1.05,
+        -79.5
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "F1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.27.luftschild.F.1",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.27.luftschild.F.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        15.6,
+        1.05,
+        -79.5
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T0",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.27.luftschild.T.0",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.27.luftschild.T.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        11.1,
+        -14.4
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T1",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.27.luftschild.T.1",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.27.luftschild.T.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        10.35,
+        70.5
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "M0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.27.luftschild.M.0",
+      "hardpoint_type": "Missile",
+      "id": "ship.concept.27.luftschild.M.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -6.6,
+        11.55,
+        -58.5
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "M1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.27.luftschild.M.1",
+      "hardpoint_type": "Missile",
+      "id": "ship.concept.27.luftschild.M.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        6.6,
+        11.55,
+        -58.5
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "M2",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.27.luftschild.M.2",
+      "hardpoint_type": "Missile",
+      "id": "ship.concept.27.luftschild.M.2",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -6.6,
+        11.55,
+        -37.5
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "M3",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.27.luftschild.M.3",
+      "hardpoint_type": "Missile",
+      "id": "ship.concept.27.luftschild.M.3",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        6.6,
+        11.55,
+        -37.5
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "U0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.27.luftschild.U.0",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.27.luftschild.U.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        31.95,
+        21.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "U1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.27.luftschild.U.1",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.27.luftschild.U.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        10.44,
+        87.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/destroyers/ship.concept.27.luftschild.lod0.glb",
+      "sha256": "552e0a0adc0d8978ce65282edd6c9f031a0ea1d9cf5ab35629f4b21934196717",
+      "triangles": 8476,
+      "vertices": 4534
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/destroyers/ship.concept.27.luftschild.lod1.glb",
+      "sha256": "28de3b3d246c37a4ac05ae2cbfd13113a20a26fb00e9dcb61c49137cfb122bf3",
+      "triangles": 3704,
+      "vertices": 2104
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/destroyers/ship.concept.27.luftschild.lod2.glb",
+      "sha256": "0f970ef645c437c7c4c4ef8d03f1b5d5f73ce05a0caf0bf2c59e213320782eeb",
+      "triangles": 2488,
+      "vertices": 1400
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#6B7580",
+        "emission_strength": 0.0,
+        "metallic": 0.3,
+        "name": "NP_BattleSteel",
+        "role": "steel",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#6A4C9C",
+        "emission_strength": 0.0,
+        "metallic": 0.4,
+        "name": "NP_DeepViolet",
+        "role": "violet",
+        "roughness": 0.34
+      },
+      {
+        "base_color_hex": "#2FA58A",
+        "emission_strength": 1.6,
+        "metallic": 0.1,
+        "name": "NP_EmeraldGlow",
+        "role": "emerald",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#E4E6EE",
+        "emission_strength": 0.0,
+        "metallic": 0.35,
+        "name": "NP_PearlWhite",
+        "role": "pearl",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/destroyers/ship.concept.27.luftschild.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 502852,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/destroyers/ship.concept.27.luftschild.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 49,
+      "sha256": "552e0a0adc0d8978ce65282edd6c9f031a0ea1d9cf5ab35629f4b21934196717",
+      "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
+      "source_part_count": 152
+    },
+    {
+      "bytes": 233712,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/destroyers/ship.concept.27.luftschild.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 49,
+      "sha256": "28de3b3d246c37a4ac05ae2cbfd13113a20a26fb00e9dcb61c49137cfb122bf3",
+      "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
+      "source_part_count": 130
+    },
+    {
+      "bytes": 169396,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/destroyers/ship.concept.27.luftschild.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 43,
+      "sha256": "0f970ef645c437c7c4c4ef8d03f1b5d5f73ce05a0caf0bf2c59e213320782eeb",
+      "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
+      "source_part_count": 80
+    },
+    {
+      "bytes": 9204,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/destroyers/ship.concept.27.luftschild_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 5,
+      "sha256": "63346fc25ca41b939d78e7f5d47ca5e12c7385b1fdccd86b28bca1819d1b46db",
+      "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
+      "source_part_count": 5
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 256842,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/destroyers/ship.concept.27.luftschild.three_quarter.png",
+      "review_state": "attached",
+      "sha256": "ca4df76d33d1752f88ade128cdf765197754fea092564eaec79e602b22f5b7fb",
+      "source": [
+        "assets/blender/destroyers/ship.concept.27.luftschild.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 219817,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/destroyers/ship.concept.27.luftschild.side.png",
+      "review_state": "attached",
+      "sha256": "988ef966cbb5bc10dbc2bc578c3ab3aaaf4108ee242c58c43cf59f598cded3eb",
+      "source": [
+        "assets/blender/destroyers/ship.concept.27.luftschild.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 748032,
+      "collision_display": "not_included",
+      "focus_contains": "CAPSULE__",
+      "height": 512,
+      "path": "assets/previews/destroyers/ship.concept.27.luftschild.capsule_closeup.png",
+      "review_state": "attached",
+      "sha256": "a556fa63b15f9edbbcf23077788f3d215647aec39e32dcaa9e43f39e8d9d9849",
+      "source": [
+        "assets/blender/destroyers/ship.concept.27.luftschild.blend"
+      ],
+      "view": "capsule_closeup",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768
+    },
+    {
+      "bytes": 333398,
+      "collision_display": "not_included",
+      "height": 512,
+      "path": "assets/previews/destroyers/ship.concept.27.luftschild.capsule_separated.png",
+      "review_state": "separated",
+      "sha256": "0be763eb3508cd049567405bcc269eb2a13b18fbb6a21733b79653b2f29fcce6",
+      "source": [
+        "assets/blender/destroyers/ship.concept.27.luftschild.blend"
+      ],
+      "view": "capsule_separated",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 768
+    },
+    {
+      "bytes": 204561,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/destroyers/ship.concept.27.luftschild.debug_collision.png",
+      "review_state": "attached",
+      "sha256": "0005fa7c5df3f34724488839cf731da8904f6803a5642fa8fe51b6504c710544",
+      "source": [
+        "assets/blender/destroyers/ship.concept.27.luftschild.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 199817,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/destroyers/ship.concept.27.luftschild.debug_collision_separated.png",
+      "review_state": "separated",
+      "sha256": "7e7cc3b451adde8f8f3270080da74f3f85f5d0745c72ebb143f646ede7e6a60b",
+      "source": [
+        "assets/blender/destroyers/ship.concept.27.luftschild.blend"
+      ],
+      "view": "debug_collision_separated",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "anchor_labels": [
+        "E0",
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "bytes": 268484,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "F0",
+        "F1",
+        "T0",
+        "T1",
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "U0",
+        "U1"
+      ],
+      "height": 480,
+      "path": "assets/previews/destroyers/ship.concept.27.luftschild.debug_hardpoints.png",
+      "review_state": "attached",
+      "sha256": "7462bf4e1ef12bf5eee393e826af4e32abd8eb6c43ccf801367dab8d1a1bf673",
+      "source": [
+        "assets/blender/destroyers/ship.concept.27.luftschild.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    }
+  ],
+  "recess_audit": [
+    {
+      "cutter": "CUT__luft_t0_deck",
+      "hardpoint_id": "ship.concept.27.luftschild.T.0",
+      "id": "luft_t0_deck",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__luft_t1_deck",
+      "hardpoint_id": "ship.concept.27.luftschild.T.1",
+      "id": "luft_t1_deck",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "anchor_id": "escape_capsule",
+      "cutter": "CUT__luftschild_capsule_bay",
+      "id": "luftschild_capsule_bay",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    },
+    {
+      "anchor_id": "escape_capsule_1",
+      "cutter": "CUT__luftschild_capsule_bay_1",
+      "id": "luftschild_capsule_bay_1",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    },
+    {
+      "anchor_id": "escape_capsule_2",
+      "cutter": "CUT__luftschild_capsule_bay_2",
+      "id": "luftschild_capsule_bay_2",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    },
+    {
+      "anchor_id": "escape_capsule_3",
+      "cutter": "CUT__luftschild_capsule_bay_3",
+      "id": "luftschild_capsule_bay_3",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "simulation_refs": [
+    "ship.concept.27.luftschild",
+    "zerstoerer",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.27.luftschild__CoreHull",
+      "COL__ship.concept.27.luftschild__Capsule",
+      "COL__ship.concept.27.luftschild__Capsule_1",
+      "COL__ship.concept.27.luftschild__Capsule_2",
+      "COL__ship.concept.27.luftschild__Capsule_3"
+    ],
+    "construction_objects": [
+      "CUT__luft_t0_deck",
+      "CUT__luft_t1_deck",
+      "CUT__luftschild_capsule_bay",
+      "CUT__luftschild_capsule_bay_1",
+      "CUT__luftschild_capsule_bay_2",
+      "CUT__luftschild_capsule_bay_3"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.27.luftschild",
+        "role": "asset_root"
+      },
+      {
+        "name": "ship.concept.27.luftschild.F.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.27.luftschild.F.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.27.luftschild.T.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.27.luftschild.T.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.27.luftschild.M.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.27.luftschild.M.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.27.luftschild.M.2",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.27.luftschild.M.3",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.27.luftschild.U.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.27.luftschild.U.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "CAPSULE",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule",
+        "role": "anchor"
+      },
+      {
+        "name": "CAPSULE_1",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule_1",
+        "role": "anchor"
+      },
+      {
+        "name": "CAPSULE_2",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule_2",
+        "role": "anchor"
+      },
+      {
+        "name": "CAPSULE_3",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule_3",
+        "role": "anchor"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 443,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 75,
+    "unapplied_recess_boolean_modifiers": 18,
+    "unapplied_triangulate_modifiers": 443
+  },
+  "source_sha256": "a2b3619776269eade6687da00ab4b30425058f36147a7126b1d1607d9f72e998",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

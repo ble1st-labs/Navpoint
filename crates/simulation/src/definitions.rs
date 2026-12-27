@@ -1350,7 +1350,7 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
 pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[HardpointDefinition {
     id: "hauler_external_defense",
     hardpoint_type: HardpointType::External,
-    local_position: Vec3::new(0.0, 5.05, 9.0),
+    local_position: Vec3::new(0.0, 13.13, 23.4),
     local_direction: Vec3::NEG_Z,
     accepted_module_types: DEFENSE_TYPES,
     accepted_sizes: MEDIUM_LARGE,
@@ -1366,13 +1366,13 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[HardpointDefinition {
     weapon: Some(&TURRET_PULSE_WEAPON),
 }];
 
-/// Hardpoints matching `ship.concept.11.schuerfer` (0F·1T·0M·3U):
+/// Hardpoints matching `ship.concept.11.schuerfer` (0F·1T·0M·3U, 110u Medium scale 2.2x):
 /// T0 flush dorsal defensive turret + U0/U1/U2 bow-intake mining lasers.
 pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "miner_turret_0",
         hardpoint_type: HardpointType::RotatingTurret,
-        local_position: Vec3::new(0.0, 3.75, 9.5),
+        local_position: Vec3::new(0.0, 8.25, 20.9),
         local_direction: Vec3::NEG_Z,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
@@ -1390,7 +1390,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "miner_utility_0",
         hardpoint_type: HardpointType::Utility,
-        local_position: Vec3::new(-5.1, 2.08, -21.4),
+        local_position: Vec3::new(-11.22, 4.576, -47.08),
         local_direction: Vec3::NEG_Z,
         accepted_module_types: UTILITY_TYPES,
         accepted_sizes: SMALL_MEDIUM,
@@ -1408,7 +1408,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "miner_utility_1",
         hardpoint_type: HardpointType::Utility,
-        local_position: Vec3::new(5.1, 2.08, -21.4),
+        local_position: Vec3::new(11.22, 4.576, -47.08),
         local_direction: Vec3::NEG_Z,
         accepted_module_types: UTILITY_TYPES,
         accepted_sizes: SMALL_MEDIUM,
@@ -1426,7 +1426,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "miner_utility_2",
         hardpoint_type: HardpointType::Utility,
-        local_position: Vec3::new(0.0, 2.62, -15.4),
+        local_position: Vec3::new(0.0, 5.764, -33.88),
         local_direction: Vec3::NEG_Z,
         accepted_module_types: UTILITY_TYPES,
         accepted_sizes: SMALL_MEDIUM,

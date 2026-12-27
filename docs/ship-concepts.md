@@ -37,40 +37,42 @@ Bei den Pulse-Waffen bezeichnet `fixed_pulse` die vorhandene feste Waffe und `tu
 
 ## Klassenübersicht
 
-| Klasse | Schiffe | Klassenrolle |
-| --- | ---: | --- |
-| Bauschiff | 3 | Neubau, Reparatur und Bergung |
-| Jäger | 3 | Abfangen, Aufklärung und schneller Angriff |
-| Händler | 3 | Massengut, allgemeiner Handel und Eiltransport |
-| Schürfschiff | 3 | Erzabbau, Gassammlung und Vermessung |
-| Multiklass | 2 | Angedockte Wechsel zwischen Kampf- und Versorgungskonfigurationen |
-| Fregatte | 3 | Eskorte, U-Boot-Jagd, Luftabwehr und Dauereinsatz |
-| Korvette | 3 | Patrouille, Signaturreduktion und Raketenangriff im Küstenraum |
-| Kanonenboot | 2 | Glaskannen mit Raketen- und Energiewaffen |
-| Tankschiff | 2 | Mobile Flottenversorgung und stationäre Außenpostversorgung |
-| Träger | 2 | Flugzeug- und amphibische Trägerkonzepte |
-| Zerstörer | 2 | Universelle Eskorte und Flächenluftabwehr |
-| Minenabwehr | 2 | Routenräumung und Einzelminenbekämpfung |
+| Klasse | Schiffe | Maßstab (`LOD0`-Länge) | Min / Soll / Max-Crew | Rettungskapseln (immer >= Max-Crew) | Klassenrolle |
+| --- | ---: | --- | --- | --- | --- |
+| Bauschiff | 3 | `2.2×` (`114–123 u`) | `4 / 12–16 / 24` | `3× medium` (`24` Plätze) | Stationsbau + mobiler Bau kleinerer Schiffe, mobiles Reparieren und reine Bergung (klar getrennte Rollen) |
+| Jäger | 3 | `1.0×` (`22–26 u`) | `1 / 1 / 1–2` | `1×` Cockpit-Kapsel (`2` Plätze) | Abfangen, Aufklärung und schneller Angriff |
+| Händler | 3 | `1.0×`–`2.7×` (`27 / 97 / 162 u`) | `1–6 / 1–16 / 2–24` | `1×` Cockpit (`09`), `2× medium` (`08`), `2× large` (`07`) | Massengut, allgemeiner Handel und Eiltransport |
+| Schürfschiff | 3 | `2.2×` (`101–110 u`) | `3 / 8–10 / 16` | `2× medium` (`16` Plätze) | Erzabbau, Gassammlung und Vermessung |
+| Multiklass | 2 | `1.6×` / `2.2×` (`64 / 97 u`) | `2–3 / 4–10 / 8–16` | `1× medium` (`13`), `2× medium` (`14`) | Angedockte Wechsel zwischen Kampf- und Versorgungskonfigurationen |
+| Fregatte | 3 | `2.7×` (`160–171 u`) | `8 / 18–24 / 32` | `2× large` (`32` Plätze) | Eskorte, U-Boot-Jagd, Luftabwehr und Dauereinsatz |
+| Korvette | 3 | `1.6×` (`61–66 u`) | `2 / 4–6 / 8` | `1× medium` (`8` Plätze) | Patrouille, Signaturreduktion und Raketenangriff im Küstenraum |
+| Kanonenboot | 2 | `1.6×` (`51–59 u`) | `2 / 4–5 / 8` | `1× medium` (`8` Plätze) | Glaskannen mit Raketen- und Energiewaffen |
+| Tankschiff | 2 | `2.7×` (`157–173 u`) | `6 / 12–16 / 24` | `2× large` (`32` Plätze) | Mobile Flottenversorgung und stationäre Außenpostversorgung |
+| Träger | 2 | `3.0×` (`245–264 u`) | `16 / 48–60 / 80` | `5× large` (`26`: `80`) / `6× large` (`25`: `96` Plätze) | Flugzeug- und amphibische Trägerkonzepte |
+| Zerstörer | 2 | `3.0×` (`224–228 u`) | `12 / 32–48 / 64` | `4× large` (`64` Plätze) | Universelle Eskorte und Flächenluftabwehr |
+| Minenabwehr | 2 | `2.2×` (`110–119 u`) | `3 / 8–12 / 16` | `2× medium` (`16` Plätze) | Routenräumung und Einzelminenbekämpfung |
+
+*(M2-Klassen im selben System: `Scout` `1.0×` `28 u` / Max-Crew `1` / `1×` Cockpit-Kapsel; `Standard` `1.0×` `33 u` / Max-Crew `2` / `1×` Cockpit-Kapsel; `Hauler` `2.6×` `178 u` / Max-Crew `24` / `2× large` = `32` Plätze. Alle Besatzungswerte sind Konzept-Zielwerte und noch keine implementierte Simulationsmechanik.)*
 
 ## 1. Klasse „Bauschiff“
 
 Massereiche Unterstützungsschiffe für Neubau, Reparatur und Bergung. Ihre Größe und ihr Energiebedarf begrenzen Geschwindigkeit und Wendigkeit.
 
-### 01 – Werft
+### 01 – Bauschiff (stabile ID: `ship.concept.01.werft`)
 
-- **Rolle:** Neubau von Schiffen und Modulen.
-- **Funktion:** Ein künftiger Produktionsprozess würde Cargo, Module und Energie für die Montage verbrauchen. Vier U-Plätze repräsentieren Montagearme und Materialzuführungen; die hohe Eigenmasse macht die Werft unbeweglich.
+- **Rolle:** Bauschiff — wird benötigt, um Stationen zu bauen, und kann mobil kleinere Schiffe bauen.
+- **Funktion:** Ein künftiger Produktionsprozess würde Cargo, Module und Energie für den Stationsbau sowie den mobilen Bau kleinerer Schiffe verbrauchen. Vier U-Plätze repräsentieren Montagearme und Materialzuführungen; die hohe Eigenmasse macht das Bauschiff träge.
 - **Hardpoints:** `0F · 1T · 0M · 4U`; der Turm mit `turret_pulse` dient ausschließlich der Selbstverteidigung.
 
-### 02 – Reparaturwerft
+### 02 – Reparaturwerft (stabile ID: `ship.concept.02.reparaturwerft`)
 
-- **Rolle:** Reparatur beschädigter Rümpfe und Austausch defekter Module.
-- **Funktion:** Ersatzteile aus dem Cargo und Energie würden Hull- und Modulwerte wiederherstellen. Drei U-Plätze nehmen Reparaturarme auf; während der Reparatur ist das Schiff besonders schutzbedürftig.
+- **Rolle:** Mobiles Reparieren beschädigter Schiffe (Rümpfe und defekte Module).
+- **Funktion:** Ersatzteile aus dem Cargo und Energie würden Hull- und Modulwerte direkt im Raum wiederherstellen. Drei U-Plätze nehmen Reparaturarme auf; während der Reparatur ist das Schiff besonders schutzbedürftig. Kein Stations- oder Schiffsneubau.
 - **Hardpoints:** `0F · 2T · 0M · 3U`; beide Türme sind nur Selbstverteidigung.
 
-### 03 – Bergungswerft
+### 03 – Bergungsschiff (stabile ID: `ship.concept.03.bergungswerft`)
 
-- **Rolle:** Bergung und Zerlegung von Wracks.
+- **Rolle:** Reines Bergungsschiff (Wrackbergung und -zerlegung). Keine Bau- oder Reparaturwerft.
 - **Funktion:** Wrackmasse würde unter Energieverbrauch in verwertbare Fracht überführt. Cargo-Kapazität und verfügbare Energie begrenzen die Ausbeute; vier U-Plätze tragen Greif- und Sicherungsarme.
 - **Hardpoints:** `0F · 1T · 0M · 4U`; ein Turm zur Selbstverteidigung, keine Primärwaffen.
 
@@ -223,7 +225,7 @@ Versorgungsschiffe für Treibstoff, Wasser und Ersatzteile. Ihre Transferausrüs
 ### 23 – Außenpostentank
 
 - **Rolle:** Stationäre Versorgung eines festen Außenpostens.
-- **Funktion:** Hohe Cargo-Kapazität für Treibstoff, Wasser und Ersatzteile. Sechs U-Plätze würden Lager-, Pumpen-, Transfer- und Energiemodule aufnehmen; die hohe Masse reduziert die Mobilität.
+- **Funktion:** Hohe Cargo-Kapazität für Treibstoff, Wasser und Ersatzteile. Die drei großen Drucktankröhren sind vorn und hinten mit gepanzerten Druckdom-Kappen sowie einem oberen Schutzschild abgekapselt; alle seitlichen Transferleitungen liegen geschützt in gepanzerten Leitungskanälen (keine freiliegenden Rohre). Sechs U-Plätze würden Lager-, Pumpen-, Transfer- und Energiemodule aufnehmen; die hohe Masse reduziert die Mobilität.
 - **Hardpoints:** `0F · 2T · 0M · 6U`; beide Türme dienen nur der Selbstverteidigung.
 
 ### 24 – Tanker

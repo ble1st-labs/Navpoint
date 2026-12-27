@@ -1,0 +1,1035 @@
+{
+  "aliases": [
+    "pfeil"
+  ],
+  "anchors": [
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "PfeilCockpit.Interface.V1",
+      "debug_label": "E0",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule",
+      "id": "escape_capsule",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        1.12,
+        -2.1
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.05.pfeil",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "assembly_audit": {
+    "asset_id": "ship.concept.05.pfeil",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            8.574999809265137,
+            2.64717173576355,
+            10.899999618530273
+          ],
+          "min": [
+            -8.574999809265137,
+            -1.0800000429153442,
+            -11.199999809265137
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 63,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_intersection": 61
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 44
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            8.574999809265137,
+            2.6500000953674316,
+            10.899999618530273
+          ],
+          "min": [
+            -8.574999809265137,
+            -1.0800000429153442,
+            -11.199999809265137
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 51,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_intersection": 49
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 38
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            7.819948196411133,
+            2.6500000953674316,
+            10.899999618530273
+          ],
+          "min": [
+            -7.819948196411133,
+            -1.0,
+            -11.199999809265137
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 25,
+        "contact_kind_counts": {
+          "surface_intersection": 25
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 22
+      }
+    },
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "asset_id": "ship.concept.05.pfeil",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        8.75,
+        2.7271716594696045,
+        11.59999942779541
+      ],
+      "min": [
+        -8.75,
+        -1.1999999284744263,
+        -11.199999809265137
+      ]
+    },
+    "LOD0": {
+      "max": [
+        8.574999809265137,
+        2.64717173576355,
+        10.899999618530273
+      ],
+      "min": [
+        -8.574999809265137,
+        -1.0800000429153442,
+        -11.199999809265137
+      ]
+    },
+    "LOD1": {
+      "max": [
+        8.574999809265137,
+        2.6500000953674316,
+        10.899999618530273
+      ],
+      "min": [
+        -8.574999809265137,
+        -1.0800000429153442,
+        -11.199999809265137
+      ]
+    },
+    "LOD2": {
+      "max": [
+        7.819948196411133,
+        2.6500000953674316,
+        10.899999618530273
+      ],
+      "min": [
+        -7.819948196411133,
+        -1.0,
+        -11.199999809265137
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "capsule_states": {
+    "asset_id": "ship.concept.05.pfeil",
+    "attached": {
+      "asset_id": "ship.concept.05.pfeil",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              8.574999809265137,
+              2.64717173576355,
+              10.899999618530273
+            ],
+            "min": [
+              -8.574999809265137,
+              -1.0800000429153442,
+              -11.199999809265137
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 63,
+          "contact_kind_counts": {
+            "embedded_volume": 2,
+            "surface_intersection": 61
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 44
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              8.574999809265137,
+              2.6500000953674316,
+              10.899999618530273
+            ],
+            "min": [
+              -8.574999809265137,
+              -1.0800000429153442,
+              -11.199999809265137
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 51,
+          "contact_kind_counts": {
+            "embedded_volume": 2,
+            "surface_intersection": 49
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 38
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              7.819948196411133,
+              2.6500000953674316,
+              10.899999618530273
+            ],
+            "min": [
+              -7.819948196411133,
+              -1.0,
+              -11.199999809265137
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 25,
+          "contact_kind_counts": {
+            "surface_intersection": 25
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 22
+        }
+      },
+      "review_state": "attached",
+      "runtime_export": true,
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "clearance": {
+      "direction_root_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "errors": [],
+      "hardpoint_positions_root_local": {
+        "ship.concept.05.pfeil.F.0": [
+          -1.1,
+          0.05,
+          -8.2
+        ],
+        "ship.concept.05.pfeil.F.1": [
+          1.1,
+          0.05,
+          -8.2
+        ]
+      },
+      "obstacle_parts": [
+        "LOD0__HULL__MainBody",
+        "LOD0__HULL__PylonStbd",
+        "LOD0__HULL__PylonPort",
+        "LOD0__HULL__FuelFeedPipePort",
+        "LOD0__HULL__FuelFeedClampPort_0",
+        "LOD0__HULL__FuelFeedClampPort_1",
+        "LOD0__HULL__FuelFeedPipeStbd",
+        "LOD0__HULL__FuelFeedClampStbd_0",
+        "LOD0__HULL__FuelFeedClampStbd_1",
+        "LOD0__HULL__NacelleBodyPort",
+        "LOD0__HULL__NacelleIntakePort",
+        "LOD0__HULL__NacelleNozzlePort",
+        "LOD0__HULL__NacelleGlowPort",
+        "LOD0__HULL__NacBandPort_F",
+        "LOD0__HULL__NacBandPort_M",
+        "LOD0__HULL__NacBandPort_A",
+        "LOD0__HULL__NacFinPort",
+        "LOD0__HULL__VTailPort",
+        "LOD0__HULL__NacelleBodyStbd",
+        "LOD0__HULL__NacelleIntakeStbd",
+        "LOD0__HULL__NacelleNozzleStbd",
+        "LOD0__HULL__NacelleGlowStbd",
+        "LOD0__HULL__NacBandStbd_F",
+        "LOD0__HULL__NacBandStbd_M",
+        "LOD0__HULL__NacBandStbd_A",
+        "LOD0__HULL__NacFinStbd",
+        "LOD0__HULL__VTailStbd",
+        "LOD0__HULL__DorsalSpine",
+        "LOD0__BAY__ship.concept.05.pfeil.F.0__Backplate",
+        "LOD0__BAY__ship.concept.05.pfeil.F.0__Rail",
+        "LOD0__BAY__ship.concept.05.pfeil.F.0__Cheek_L",
+        "LOD0__BAY__ship.concept.05.pfeil.F.0__Cheek_R",
+        "LOD0__BAY__ship.concept.05.pfeil.F.1__Backplate",
+        "LOD0__BAY__ship.concept.05.pfeil.F.1__Rail",
+        "LOD0__BAY__ship.concept.05.pfeil.F.1__Cheek_L",
+        "LOD0__BAY__ship.concept.05.pfeil.F.1__Cheek_R"
+      ],
+      "overlaps": [],
+      "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+      "sample_fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "samples": [
+        {
+          "fraction": 0.25,
+          "offset_root_local": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.5,
+          "offset_root_local": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.75,
+          "offset_root_local": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 1.0,
+          "offset_root_local": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "overlap_count": 0
+        }
+      ],
+      "status": "passed",
+      "travel_world_units": 6.0
+    },
+    "collision": {
+      "attached": {
+        "bounds": {
+          "max": [
+            8.75,
+            2.7271716594696045,
+            11.59999942779541
+          ],
+          "min": [
+            -8.75,
+            -1.1999999284744263,
+            -11.199999809265137
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.05.pfeil__CoreHull",
+          "COL__ship.concept.05.pfeil__Capsule"
+        ],
+        "review_state": "attached",
+        "status": "passed",
+        "triangles": 24
+      },
+      "separated": {
+        "bounds": {
+          "max": [
+            8.75,
+            2.7271716594696045,
+            11.59999942779541
+          ],
+          "min": [
+            -8.75,
+            -1.1999999284744263,
+            -11.199999809265137
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.05.pfeil__CoreHull"
+        ],
+        "review_state": "separated",
+        "status": "passed",
+        "triangles": 12
+      }
+    },
+    "errors": [],
+    "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+    "required_separated_parts": {
+      "missing": [],
+      "parts": {
+        "LOD0": [
+          "LOD0__SEPARATED__Bulkhead",
+          "LOD0__SEPARATED__BulkheadRib_L",
+          "LOD0__SEPARATED__BulkheadRib_R"
+        ],
+        "LOD1": [
+          "LOD1__SEPARATED__Bulkhead",
+          "LOD1__SEPARATED__BulkheadRib_L",
+          "LOD1__SEPARATED__BulkheadRib_R"
+        ],
+        "LOD2": [
+          "LOD2__SEPARATED__Bulkhead"
+        ]
+      },
+      "required": [
+        "SEPARATED__Bulkhead"
+      ],
+      "status": "passed"
+    },
+    "runtime_mechanics_implemented": false,
+    "schema_version": 1,
+    "separated": {
+      "asset_id": "ship.concept.05.pfeil",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              8.574999809265137,
+              2.64717173576355,
+              10.899999618530273
+            ],
+            "min": [
+              -8.574999809265137,
+              -1.0800000429153442,
+              -11.199999809265137
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 52,
+          "contact_kind_counts": {
+            "embedded_volume": 2,
+            "surface_intersection": 50
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 39
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              8.574999809265137,
+              2.6500000953674316,
+              10.899999618530273
+            ],
+            "min": [
+              -8.574999809265137,
+              -1.0800000429153442,
+              -11.199999809265137
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 44,
+          "contact_kind_counts": {
+            "embedded_volume": 2,
+            "surface_intersection": 42
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 35
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              7.819948196411133,
+              2.6500000953674316,
+              10.899999618530273
+            ],
+            "min": [
+              -7.819948196411133,
+              -1.0,
+              -11.199999809265137
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 20,
+          "contact_kind_counts": {
+            "surface_intersection": 20
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 19
+        }
+      },
+      "review_state": "separated",
+      "runtime_export": false,
+      "schema_version": 1,
+      "source_collections": {
+        "LOD0": "STATE__separated__LOD0__ship.concept.05.pfeil",
+        "LOD1": "STATE__separated__LOD1__ship.concept.05.pfeil",
+        "LOD2": "STATE__separated__LOD2__ship.concept.05.pfeil"
+      },
+      "status": "passed"
+    },
+    "status": "passed"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__CoreHull",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.05.pfeil__Capsule",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/fighters/ship.concept.05.pfeil_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "86bbc280fb0f23ca61512502c844ca17530cfc250f079cc7e54b525c179d0a46",
+    "triangles": 24
+  },
+  "content_hash": "b5af7110f5a0660e80c73576d16e1b1a8ca98e05994cb83fbdb27d49150432a2",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Individuelles Design (U - Used Universe, Maßstab 1.0x -> 22.0u): 22u Röhrenjäger mit weiten Außenholm-Triebwerken, Leitungen und V-Leitwerk.",
+      "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+      "Integrierte Cockpit-Rettungskapsel (PfeilCockpit.Interface.V1, gepaart mit utility.escape_capsule.pfeil); Trennung vorläufig entlang +Y.",
+      "Gestaffelte Maßstabskurve abgeleitet aus crates/game/src/model_catalog/data.rs."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/fighters/ship_concept_05_pfeil.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "F0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.05.pfeil.F.0",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.05.pfeil.F.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -1.1,
+        0.05,
+        -8.2
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "F1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.05.pfeil.F.1",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.05.pfeil.F.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        1.1,
+        0.05,
+        -8.2
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/fighters/ship.concept.05.pfeil.lod0.glb",
+      "sha256": "b5af7110f5a0660e80c73576d16e1b1a8ca98e05994cb83fbdb27d49150432a2",
+      "triangles": 2262,
+      "vertices": 1219
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/fighters/ship.concept.05.pfeil.lod1.glb",
+      "sha256": "68aa2d8978cd50398ed61d1e383bb0fee50a085acab3a4134c818b836e6bfe0c",
+      "triangles": 1070,
+      "vertices": 611
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/fighters/ship.concept.05.pfeil.lod2.glb",
+      "sha256": "a513aba8d8c97e9c52f118f7a0c236764155a6acc06c3beac2876d9f0e154081",
+      "triangles": 666,
+      "vertices": 377
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#6B7580",
+        "emission_strength": 0.0,
+        "metallic": 0.3,
+        "name": "NP_BattleSteel",
+        "role": "steel",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#E4E6EE",
+        "emission_strength": 0.0,
+        "metallic": 0.35,
+        "name": "NP_PearlWhite",
+        "role": "pearl",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/fighters/ship.concept.05.pfeil.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 141992,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/fighters/ship.concept.05.pfeil.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 15,
+      "sha256": "b5af7110f5a0660e80c73576d16e1b1a8ca98e05994cb83fbdb27d49150432a2",
+      "source": "assets/blender/fighters/ship.concept.05.pfeil.blend",
+      "source_part_count": 44
+    },
+    {
+      "bytes": 72176,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/fighters/ship.concept.05.pfeil.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 14,
+      "sha256": "68aa2d8978cd50398ed61d1e383bb0fee50a085acab3a4134c818b836e6bfe0c",
+      "source": "assets/blender/fighters/ship.concept.05.pfeil.blend",
+      "source_part_count": 38
+    },
+    {
+      "bytes": 49104,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/fighters/ship.concept.05.pfeil.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 11,
+      "sha256": "a513aba8d8c97e9c52f118f7a0c236764155a6acc06c3beac2876d9f0e154081",
+      "source": "assets/blender/fighters/ship.concept.05.pfeil.blend",
+      "source_part_count": 22
+    },
+    {
+      "bytes": 3964,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/fighters/ship.concept.05.pfeil_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 2,
+      "sha256": "86bbc280fb0f23ca61512502c844ca17530cfc250f079cc7e54b525c179d0a46",
+      "source": "assets/blender/fighters/ship.concept.05.pfeil.blend",
+      "source_part_count": 2
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 243701,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.05.pfeil.three_quarter.png",
+      "review_state": "attached",
+      "sha256": "ecbea1aa4c739f726326cbbfe859bcbc0cf071ed06b2bad3842643060592829c",
+      "source": [
+        "assets/blender/fighters/ship.concept.05.pfeil.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 223293,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.05.pfeil.side.png",
+      "review_state": "attached",
+      "sha256": "065e2192b16601239696b0c4f4a9cc52163612e9f43be9e21f5127ab985ff0c6",
+      "source": [
+        "assets/blender/fighters/ship.concept.05.pfeil.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 602721,
+      "collision_display": "not_included",
+      "focus_contains": "CAPSULE__",
+      "height": 512,
+      "path": "assets/previews/fighters/ship.concept.05.pfeil.capsule_closeup.png",
+      "review_state": "attached",
+      "sha256": "dfc67962ed692ed2c6eb9afcb29b288f8ccc8e0db7879a9cbfa0c156c42511ee",
+      "source": [
+        "assets/blender/fighters/ship.concept.05.pfeil.blend"
+      ],
+      "view": "capsule_closeup",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768
+    },
+    {
+      "bytes": 317415,
+      "collision_display": "not_included",
+      "height": 512,
+      "path": "assets/previews/fighters/ship.concept.05.pfeil.capsule_separated.png",
+      "review_state": "separated",
+      "sha256": "0c07716190f18f02e2f48ba212c016c3955a85c5516992b459a57305ae3edb10",
+      "source": [
+        "assets/blender/fighters/ship.concept.05.pfeil.blend"
+      ],
+      "view": "capsule_separated",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 768
+    },
+    {
+      "bytes": 191096,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.05.pfeil.debug_collision.png",
+      "review_state": "attached",
+      "sha256": "67016cee3bc0711a7465c62539c4a909760bcb262357e552fb5d28bf834640ff",
+      "source": [
+        "assets/blender/fighters/ship.concept.05.pfeil.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 186686,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.05.pfeil.debug_collision_separated.png",
+      "review_state": "separated",
+      "sha256": "51631e1081bf27bfad62a462c851dc404be359a5cc70fe7b0ba3a9a973191ecf",
+      "source": [
+        "assets/blender/fighters/ship.concept.05.pfeil.blend"
+      ],
+      "view": "debug_collision_separated",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "anchor_labels": [
+        "E0"
+      ],
+      "bytes": 227290,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "F0",
+        "F1"
+      ],
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.05.pfeil.debug_hardpoints.png",
+      "review_state": "attached",
+      "sha256": "969721cbccaf9fe269a5b31e83d7a33e78b69f8ca3ca5e4e63997f66a559904e",
+      "source": [
+        "assets/blender/fighters/ship.concept.05.pfeil.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    }
+  ],
+  "recess_audit": [
+    {
+      "anchor_id": "escape_capsule",
+      "cutter": "CUT__pfeil_capsule_bay",
+      "id": "pfeil_capsule_bay",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "simulation_refs": [
+    "ship.concept.05.pfeil",
+    "jaeger",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "source": "assets/blender/fighters/ship.concept.05.pfeil.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.05.pfeil__CoreHull",
+      "COL__ship.concept.05.pfeil__Capsule"
+    ],
+    "construction_objects": [
+      "CUT__pfeil_capsule_bay"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.05.pfeil",
+        "role": "asset_root"
+      },
+      {
+        "name": "ship.concept.05.pfeil.F.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.05.pfeil.F.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "CAPSULE",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule",
+        "role": "anchor"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 123,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 13,
+    "unapplied_recess_boolean_modifiers": 3,
+    "unapplied_triangulate_modifiers": 123
+  },
+  "source_sha256": "0872dc3c90fbefe096bae99bd87073bf0b0808df76b2115a6b2042eb5464d8e2",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "asset_id": "ship.concept.21.glaskanne",
+  "attached": {
+    "asset_id": "ship.concept.21.glaskanne",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            17.917097091674805,
+            5.599200248718262,
+            31.062400817871094
+          ],
+          "min": [
+            -17.917097091674805,
+            -2.0,
+            -27.520000457763672
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 151,
+        "contact_kind_counts": {
+          "embedded_volume": 17,
+          "surface_contact": 2,
+          "surface_intersection": 132
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 78
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            17.920000076293945,
+            5.599200248718262,
+            31.062400817871094
+          ],
+          "min": [
+            -17.920000076293945,
+            -2.0,
+            -27.520000457763672
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 144,
+        "contact_kind_counts": {
+          "embedded_volume": 18,
+          "surface_contact": 2,
+          "surface_intersection": 124
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 74
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            17.920000076293945,
+            5.158400058746338,
+            31.062400817871094
+          ],
+          "min": [
+            -17.920000076293945,
+            -2.0,
+            -27.520000457763672
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 61,
+        "contact_kind_counts": {
+          "embedded_volume": 8,
+          "surface_intersection": 53
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 40
+      }
+    },
+    "review_state": "attached",
+    "runtime_export": true,
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "clearance": {
+    "direction_root_local": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "errors": [],
+    "hardpoint_positions_root_local": {
+      "ship.concept.21.glaskanne.F.0": [
+        -7.04,
+        -0.16,
+        -25.92
+      ],
+      "ship.concept.21.glaskanne.F.1": [
+        7.04,
+        -0.16,
+        -25.92
+      ],
+      "ship.concept.21.glaskanne.F.2": [
+        -7.68,
+        2.208,
+        -16.8
+      ],
+      "ship.concept.21.glaskanne.F.3": [
+        7.68,
+        2.208,
+        -16.8
+      ],
+      "ship.concept.21.glaskanne.M.0": [
+        -10.88,
+        0.608,
+        5.6
+      ],
+      "ship.concept.21.glaskanne.M.1": [
+        10.88,
+        0.608,
+        5.6
+      ],
+      "ship.concept.21.glaskanne.T.0": [
+        0.0,
+        2.48,
+        9.92
+      ]
+    },
+    "obstacle_parts": [
+      "LOD0__HULL__MainBody",
+      "LOD0__HULL__BridgeVisorBridgeDeck",
+      "LOD0__HULL__BridgeVisorGlass",
+      "LOD0__HULL__BridgeVisorUpperDeck",
+      "LOD0__HULL__BridgeVisorUpperGlass",
+      "LOD0__HULL__BridgeVisorWingPort",
+      "LOD0__HULL__BridgeVisorWingStbd",
+      "LOD0__HULL__BridgeVisorSensorBar",
+      "LOD0__HULL__WeaponProngPort",
+      "LOD0__HULL__CrossStrutPort",
+      "LOD0__HULL__ProngRibPort_F",
+      "LOD0__HULL__ProngRibPort_M",
+      "LOD0__HULL__ProngRibPort_A",
+      "LOD0__HULL__WeaponProngStbd",
+      "LOD0__HULL__CrossStrutStbd",
+      "LOD0__HULL__ProngRibStbd_F",
+      "LOD0__HULL__ProngRibStbd_M",
+      "LOD0__HULL__ProngRibStbd_A",
+      "LOD0__HULL__RadiatorWingStbd",
+      "LOD0__HULL__RadiatorWingPort",
+      "LOD0__HULL__RadVanePort_0",
+      "LOD0__HULL__RadVanePort_1",
+      "LOD0__HULL__RadVanePort_2",
+      "LOD0__HULL__RadVaneStbd_0",
+      "LOD0__HULL__RadVaneStbd_1",
+      "LOD0__HULL__RadVaneStbd_2",
+      "LOD0__HULL__EngShroudPort",
+      "LOD0__HULL__EngNozzlePort",
+      "LOD0__HULL__EngGlowPort",
+      "LOD0__HULL__EngCollarPort",
+      "LOD0__HULL__EngShroudStbd",
+      "LOD0__HULL__EngNozzleStbd",
+      "LOD0__HULL__EngGlowStbd",
+      "LOD0__HULL__EngCollarStbd",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.0__Backplate",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.0__Rail",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.0__Cheek_L",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.0__Cheek_R",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.1__Backplate",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.1__Rail",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.1__Cheek_L",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.1__Cheek_R",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.2__Backplate",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.2__Rail",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.2__Cheek_L",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.2__Cheek_R",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.3__Backplate",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.3__Rail",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.3__Cheek_L",
+      "LOD0__BAY__ship.concept.21.glaskanne.F.3__Cheek_R",
+      "LOD0__BAY__ship.concept.21.glaskanne.T.0__RecessLip",
+      "LOD0__BAY__ship.concept.21.glaskanne.T.0__SlewBearing",
+      "LOD0__BAY__ship.concept.21.glaskanne.T.0__BayFloor",
+      "LOD0__BAY__ship.concept.21.glaskanne.M.0__LauncherBay",
+      "LOD0__BAY__ship.concept.21.glaskanne.M.0__BlastFrame",
+      "LOD0__BAY__ship.concept.21.glaskanne.M.0__Rail_L",
+      "LOD0__BAY__ship.concept.21.glaskanne.M.0__Rail_R",
+      "LOD0__BAY__ship.concept.21.glaskanne.M.1__LauncherBay",
+      "LOD0__BAY__ship.concept.21.glaskanne.M.1__BlastFrame",
+      "LOD0__BAY__ship.concept.21.glaskanne.M.1__Rail_L",
+      "LOD0__BAY__ship.concept.21.glaskanne.M.1__Rail_R"
+    ],
+    "overlaps": [],
+    "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "samples": [
+      {
+        "fraction": 0.25,
+        "offset_root_local": [
+          0.0,
+          3.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.5,
+        "offset_root_local": [
+          0.0,
+          6.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.75,
+        "offset_root_local": [
+          0.0,
+          9.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 1.0,
+        "offset_root_local": [
+          0.0,
+          12.0,
+          0.0
+        ],
+        "overlap_count": 0
+      }
+    ],
+    "status": "passed",
+    "travel_world_units": 12.0
+  },
+  "collision": {
+    "attached": {
+      "bounds": {
+        "max": [
+          18.239999771118164,
+          5.679200172424316,
+          31.14240074157715
+        ],
+        "min": [
+          -18.239999771118164,
+          -2.559999942779541,
+          -28.880001068115234
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.21.glaskanne__CoreHull",
+        "COL__ship.concept.21.glaskanne__Capsule"
+      ],
+      "review_state": "attached",
+      "status": "passed",
+      "triangles": 24
+    },
+    "separated": {
+      "bounds": {
+        "max": [
+          18.239999771118164,
+          5.679200172424316,
+          31.14240074157715
+        ],
+        "min": [
+          -18.239999771118164,
+          -2.559999942779541,
+          -28.880001068115234
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.21.glaskanne__CoreHull"
+      ],
+      "review_state": "separated",
+      "status": "passed",
+      "triangles": 12
+    }
+  },
+  "errors": [],
+  "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+  "required_separated_parts": {
+    "missing": [],
+    "parts": {
+      "LOD0": [
+        "LOD0__SEPARATED__Bulkhead",
+        "LOD0__SEPARATED__BulkheadRib_L",
+        "LOD0__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD1": [
+        "LOD1__SEPARATED__Bulkhead",
+        "LOD1__SEPARATED__BulkheadRib_L",
+        "LOD1__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD2": [
+        "LOD2__SEPARATED__Bulkhead"
+      ]
+    },
+    "required": [
+      "SEPARATED__Bulkhead"
+    ],
+    "status": "passed"
+  },
+  "runtime_mechanics_implemented": false,
+  "schema_version": 1,
+  "separated": {
+    "asset_id": "ship.concept.21.glaskanne",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            17.917097091674805,
+            5.599200248718262,
+            31.062400817871094
+          ],
+          "min": [
+            -17.917097091674805,
+            -2.0,
+            -27.520000457763672
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 118,
+        "contact_kind_counts": {
+          "embedded_volume": 17,
+          "surface_intersection": 101
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 64
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            17.920000076293945,
+            5.599200248718262,
+            31.062400817871094
+          ],
+          "min": [
+            -17.920000076293945,
+            -2.0,
+            -27.520000457763672
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 119,
+        "contact_kind_counts": {
+          "embedded_volume": 18,
+          "surface_intersection": 101
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 64
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            17.920000076293945,
+            5.158400058746338,
+            31.062400817871094
+          ],
+          "min": [
+            -17.920000076293945,
+            -2.0,
+            -27.520000457763672
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 49,
+        "contact_kind_counts": {
+          "embedded_volume": 8,
+          "surface_intersection": 41
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 32
+      }
+    },
+    "review_state": "separated",
+    "runtime_export": false,
+    "schema_version": 1,
+    "source_collections": {
+      "LOD0": "STATE__separated__LOD0__ship.concept.21.glaskanne",
+      "LOD1": "STATE__separated__LOD1__ship.concept.21.glaskanne",
+      "LOD2": "STATE__separated__LOD2__ship.concept.21.glaskanne"
+    },
+    "status": "passed"
+  },
+  "status": "passed"
+}

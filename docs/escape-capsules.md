@@ -7,11 +7,15 @@
 
 ## 1. Verbindliche Zuordnung nach Schiffsgröße
 
-| Schiffsgruppe | Rettungskonzept |
-|---|---|
-| **Jäger, Scouts und kleine Schiffe mit Cockpit** | Das vollständige Cockpit-Modul ist die Rettungskapsel. Druckkabine, Sitz, Canopy, wesentliche Avionik, Notsender und Trennmechanismus bilden eine Einheit. Eine zweite externe Kapsel ist nicht vorgesehen. |
-| **Größere Schiffe mit fester Brücke** | Die Brücke bleibt fest verbaut. Separate Rettungskapseln werden bündig in die Hülle integriert, möglichst nahe an Brücke und Fluchtwegen. Die Zuordnung der Mittelschiffe ist noch nicht entschieden. |
-| **Träger und besondere Arbeitsschiffe** | Zusätzliche Kapseln können bei Hangar-, Werft- oder Besatzungsbereichen sinnvoll sein. Anzahl und Position werden erst mit dem Besatzungs- und Klassenkonzept festgelegt. |
+| Schiffsgruppe | Max. Crew | Rettungskonzept & Kapselanzahl (immer >= Max. Crew) |
+|---|---:|---|
+| **Klein (`1.0×`, `22–34 u`): Jäger (`04–06`), Kurier (`09`), Scout, Standard** | `1–2` | **1×** individuelle Cockpit-Kapsel (`2` Plätze, `utility.escape_capsule.<schiff>`). |
+| **Korvetten / Kanonenboote (`1.6×`, `51–68 u`): `13`, `18–22`** | `8` | Feste mehrstufige Kommandobrücke (kein Escape Pod) + **1×** `utility.escape_capsule.medium` (`8` Plätze, konisch-oktogonaler Druckkapsel-Stil). |
+| **Mittel (`2.2×`, `97–130 u`): `08`, `10`, `11 Schürfer`, `12`, `14`, `29`, `30`** | `16` | Feste mehrstufige Kommandobrücke + **2×** `utility.escape_capsule.medium` (`16` Plätze). |
+| **Mittel – Werft-/Bauschiffe (`2.2×`, `114–123 u`): `01`, `02`, `03`** | `24` | Feste mehrstufige Kommandobrücke + **3×** `utility.escape_capsule.medium` (`24` Plätze). |
+| **Groß (`2.6×–2.7×`, `151–178 u`): Fregatten (`15–17`), Karawane, Hauler, Tanker (`23–24`)** | `24–32` | Feste mehrstufige Kommandobrücke + **2×** `utility.escape_capsule.large` (`32` Plätze, schweres konisch-oktogonales 16-Mann-Rettungsboot). |
+| **Capital – Zerstörer (`3.0×`, `210–228 u`): `27`, `28`** | `64` | Feste große Gefechtsbrücke + **4×** `utility.escape_capsule.large` (`64` Plätze). |
+| **Capital – Träger (`3.0×`, `245–264 u`): `25`, `26`** | `80` | Feste große Trägerinsel / Zitadelle + **5×** (`26`, `80` Plätze) bzw. **6×** (`25`, `96` Plätze) `utility.escape_capsule.large`. |
 
 ## 2. Gemeinsame Schnittstelle, individuelle Form
 
@@ -22,7 +26,7 @@ Alle Kapseln verwenden dieselbe funktionale Trennschnittstelle:
 - Notsender und eindeutige Kapselkennzeichnung,
 - dokumentierter lokaler Anker mit Position, Richtung und Quaternion.
 
-Die äußere Form bleibt schiffs- und familienspezifisch. Damit folgt die Kapsel dem Hybrid-Kit: **gemeinsame Schnittstelle, individuelle Silhouette**. Bei kleinen Schiffen zählt das Cockpitmodul zu den ein bis zwei Signatur-Baugruppen des Schiffes.
+Die äußere Form bleibt schiffs- und familienspezifisch: **gemeinsame Schnittstelle, individuelle Silhouette** (kein gemeinsames Schiffskit). Bei kleinen Schiffen zählt das Cockpitmodul zur Signatur des Schiffes.
 
 `escape_capsule` ist ein eigener katalogseitiger Anker und **kein F/T/M/U/E-Hardpoint**. Er besitzt keine Waffen-Whitelist und wird nicht als `HardpointDefinition` ausgegeben. Der Blender-Anker bleibt `catalog_proposal`; die separate Prototyp-Ejection der App verwendet ihn nicht als Runtime-GLB-Anker. Die stabilen Asset- und Objekt-IDs werden in den jeweiligen Jobs und Manifesten festgehalten.
 
@@ -103,14 +107,13 @@ Status bleiben `graybox` oder `in_review`. `implemented`, `runtime_verified` und
 - Der vorläufige +Y-Korridor wurde an vier Evaluierungsstellen (1,5 / 3 / 4,5 / 6 World Units) mit null BVH-Überschneidungen geprüft. Das ist eine diskrete Geometrieprüfung, kein kontinuierlicher Freiraum- oder Simulationsnachweis.
 - Die elf Preview-Dateien des früheren Stands wurden gesichtet; die dabei beanstandeten schwarzen Rechteck-Panels auf den Flügeln wurden entfernt. Diese historische Sichtprüfung wird nicht auf die nach den späteren Rebuilds erzeugten PNGs übertragen.
 
-### Schürfer
+### Schürfer (`mining_capsule`, `2.2×`, `110 u`) und standardisierte Flotten-Rettungskapseln (`escape_capsules`)
 
-- Integrierte Brückenkapsel mit `SchuerferBridgeCapsule.Interface.V1` und Anker `(0, 4.15, -1.2)`; eigenständiges Review-/Schnittstellenasset `utility.escape_capsule.schuerfer`, keine zweite Laufzeitmontage und keine Serienfreigabe.
-- Schürfer: 3.322 / 1.518 / 1.040 Dreiecke in LOD0 / LOD1 / LOD2; 72 Kollisionsdreiecke. Eigenständige Kapsel: 728 / 240 / 184 Dreiecke; 12 Kollisionsdreiecke. LOD2 liegt über der allgemeinen 500–1.000-Arbeitshypothese für mittlere Schiffe und ist keine Budgetfreigabe.
-- Die vier Hardpoint-Transforms stammen exakt aus `MINER_HARDPOINTS`; Hülle, Utility-Sockets und Recesses wurden daran angepasst. Der Katalogeintrag bleibt `Concept`, die Concept-Klassenmetadaten referenzieren nicht `MINER_SHIP_CLASS`.
-- Build und Persistent-Reopen sind bestanden. Die Mount-Regression prüft frisch und nach Reopen in allen LODs Frame-Kontakt, Socket-/Hüllenkontakt und den diskreten Mining-Strahlweg ab Muzzle-Offset 2,6 über 20 World Units.
-- Der vorläufige +Y-Trennkorridor über 7 World Units ist diskret mit BVH-Samples geprüft; das ist kein kontinuierlicher Freiraum-, Simulations- oder Runtime-Nachweis. Getrennte Review-Collections werden nicht als Runtime-Zustand exportiert.
-- Die aktuelle Reproduzierbarkeit und Sichtprüfung werden getrennt in `assets/manifest.d/mining_capsule/reproducibility.json` beziehungsweise `visual-review.json` geführt. Der A/B-Nachweis nach der Ellipsoid-Kanonisierung umfasst 21 identische Inputs sowie 8/8 Gruppen-GLBs und 10/10 Gruppen-PNGs; der Validator meldet 870 bestandene Checks und nur zwei offene Sichtprüfungs-Checks. Eine frühere Nutzerfreigabe wird nicht auf später erzeugte Hashes übertragen.
+- **Schürfer (`ship.concept.11.schuerfer`):** Auf Mittelklasse-Maßstab `2.2×` (`109.5 × 37.0 × 17.0 u`) skaliert; feste mehrstufige Kommandobrücke (kein Brücken-Escape-Pod) und **2× `utility.escape_capsule.medium`** (`16` Plätze für `16` Max-Crew) bündig in separaten Rumpfbuchten (`SEPARATED__Bulkhead` + `SEPARATED__Bulkhead_1`). Die vier Hardpoints stammen exakt aus dem angepassten `MINER_HARDPOINTS`.
+- **Standardisierte Star-Wars-Stil-Kapseln (`escape_capsules`):**
+  - `utility.escape_capsule.medium` (`EscapeCapsuleMedium.Interface.V1`, `8` Plätze, `~6.3 × 4.1 × 1.8 u`): konisch-oktogonale Druckkapsel mit Hitzeschutz-Nase, bündigen Spantenringen, oktogonalem Oberdeck-Einstiegsluk, kleinem Sichtschlitz, RCS-Blöcken, Hazard-Trennkragen, Notbake und Heck-Schubring. Geteilt von allen 16 mittelgroßen Schiffen (`1×` bis `3×` pro Schiff).
+  - `utility.escape_capsule.large` (`EscapeCapsuleLarge.Interface.V1`, `16` Plätze, `~9.8 × 6.2 × 2.7 u`): schweres 16-Mann-Rettungsboot im selben Stil. Geteilt von allen 11 Groß- und Capital-Schiffen (`2×` bis `6×` pro Schiff).
+- **Gesamter Graybox-Bestand (`assets/manifest.json`, 19 Gruppen):** 33 individuelle Schiffs-Grayboxes (kein Kit, landefähige Unterseiten, Turrets nur auf `+Y` mit echten Boolean-Vertiefungen) + 8 eigenständige Rettungskapsel-Assets (`scout`, `standard`, `sturmpfeil`, `pfeil`, `spaehpfeil`, `kurier`, `medium`, `large`). Alle 15 aktualisierten Gruppen bestehen Build, Persistent-Reopen (`inspect_sources.py`) und automatische `validate.py`-Prüfung (**23.423 bestandene Checks, 0 Geometrie-/Manifest-/Kollisions-/Recess-Fehler**; `visual-review.json` und `reproducibility.json` bleiben als offene Review-/Repro-Gates ausgewiesen). Keine Runtime- oder Gerätefreigabe abgeleitet.
 
 ## 8. Offene Entscheidungen
 

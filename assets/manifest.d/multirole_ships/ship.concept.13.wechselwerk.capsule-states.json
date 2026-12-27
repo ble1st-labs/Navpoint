@@ -1,0 +1,412 @@
+{
+  "asset_id": "ship.concept.13.wechselwerk",
+  "attached": {
+    "asset_id": "ship.concept.13.wechselwerk",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            18.440000534057617,
+            6.927999973297119,
+            36.089599609375
+          ],
+          "min": [
+            -18.440000534057617,
+            -2.74399995803833,
+            -31.200000762939453
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 97,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_contact": 2,
+          "surface_intersection": 91
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 63
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            18.440000534057617,
+            6.927999973297119,
+            36.089599609375
+          ],
+          "min": [
+            -18.440000534057617,
+            -2.74399995803833,
+            -31.200000762939453
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 84,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_contact": 2,
+          "surface_intersection": 78
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 56
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            18.440000534057617,
+            6.551400184631348,
+            36.089599609375
+          ],
+          "min": [
+            -18.440000534057617,
+            -2.5759999752044678,
+            -31.200000762939453
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 49,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_intersection": 45
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 41
+      }
+    },
+    "review_state": "attached",
+    "runtime_export": true,
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "clearance": {
+    "direction_root_local": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "errors": [],
+    "hardpoint_positions_root_local": {
+      "ship.concept.13.wechselwerk.E.0": [
+        -13.6,
+        4.416,
+        -12.0
+      ],
+      "ship.concept.13.wechselwerk.E.1": [
+        13.6,
+        4.416,
+        -12.0
+      ],
+      "ship.concept.13.wechselwerk.E.2": [
+        -13.6,
+        4.416,
+        13.6
+      ],
+      "ship.concept.13.wechselwerk.E.3": [
+        13.6,
+        4.416,
+        13.6
+      ]
+    },
+    "obstacle_parts": [
+      "LOD0__HULL__MainBody",
+      "LOD0__HULL__BridgeVisorBridgeDeck",
+      "LOD0__HULL__BridgeVisorGlass",
+      "LOD0__HULL__BridgeVisorUpperDeck",
+      "LOD0__HULL__BridgeVisorUpperGlass",
+      "LOD0__HULL__BridgeVisorWingPort",
+      "LOD0__HULL__BridgeVisorWingStbd",
+      "LOD0__HULL__BridgeVisorSensorBar",
+      "LOD0__HULL__SponsonPort",
+      "LOD0__HULL__CrossDeckFwdPort",
+      "LOD0__HULL__CrossDeckAftPort",
+      "LOD0__HULL__RedTrimPort",
+      "LOD0__HULL__SponsonStbd",
+      "LOD0__HULL__CrossDeckFwdStbd",
+      "LOD0__HULL__CrossDeckAftStbd",
+      "LOD0__HULL__RedTrimStbd",
+      "LOD0__HULL__CoreRadBasePort",
+      "LOD0__HULL__CoreRadFinPort_0",
+      "LOD0__HULL__CoreRadFinPort_1",
+      "LOD0__HULL__CoreRadFinPort_2",
+      "LOD0__HULL__CoreRadBaseStbd",
+      "LOD0__HULL__CoreRadFinStbd_0",
+      "LOD0__HULL__CoreRadFinStbd_1",
+      "LOD0__HULL__CoreRadFinStbd_2",
+      "LOD0__HULL__SpineRib_0",
+      "LOD0__HULL__SpineRib_1",
+      "LOD0__HULL__EngShroudOutPort",
+      "LOD0__HULL__EngNozzleOutPort",
+      "LOD0__HULL__EngGlowOutPort",
+      "LOD0__HULL__EngCollarOutPort",
+      "LOD0__HULL__EngShroudOutStbd",
+      "LOD0__HULL__EngNozzleOutStbd",
+      "LOD0__HULL__EngGlowOutStbd",
+      "LOD0__HULL__EngCollarOutStbd",
+      "LOD0__HULL__EngShroudCtr",
+      "LOD0__HULL__EngNozzleCtr",
+      "LOD0__HULL__EngGlowCtr",
+      "LOD0__HULL__EngCollarCtr",
+      "LOD0__BAY__ship.concept.13.wechselwerk.E.0__UniversalBay",
+      "LOD0__BAY__ship.concept.13.wechselwerk.E.0__LockRing",
+      "LOD0__BAY__ship.concept.13.wechselwerk.E.1__UniversalBay",
+      "LOD0__BAY__ship.concept.13.wechselwerk.E.1__LockRing",
+      "LOD0__BAY__ship.concept.13.wechselwerk.E.2__UniversalBay",
+      "LOD0__BAY__ship.concept.13.wechselwerk.E.2__LockRing",
+      "LOD0__BAY__ship.concept.13.wechselwerk.E.3__UniversalBay",
+      "LOD0__BAY__ship.concept.13.wechselwerk.E.3__LockRing"
+    ],
+    "overlaps": [],
+    "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "samples": [
+      {
+        "fraction": 0.25,
+        "offset_root_local": [
+          0.0,
+          3.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.5,
+        "offset_root_local": [
+          0.0,
+          6.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.75,
+        "offset_root_local": [
+          0.0,
+          9.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 1.0,
+        "offset_root_local": [
+          0.0,
+          12.0,
+          0.0
+        ],
+        "overlap_count": 0
+      }
+    ],
+    "status": "passed",
+    "travel_world_units": 12.0
+  },
+  "collision": {
+    "attached": {
+      "bounds": {
+        "max": [
+          18.719999313354492,
+          7.007999897003174,
+          36.16960144042969
+        ],
+        "min": [
+          -18.719999313354492,
+          -2.880000114440918,
+          -32.79999923706055
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.13.wechselwerk__CoreHull",
+        "COL__ship.concept.13.wechselwerk__Capsule"
+      ],
+      "review_state": "attached",
+      "status": "passed",
+      "triangles": 24
+    },
+    "separated": {
+      "bounds": {
+        "max": [
+          18.719999313354492,
+          7.007999897003174,
+          36.16960144042969
+        ],
+        "min": [
+          -18.719999313354492,
+          -2.880000114440918,
+          -32.79999923706055
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.13.wechselwerk__CoreHull"
+      ],
+      "review_state": "separated",
+      "status": "passed",
+      "triangles": 12
+    }
+  },
+  "errors": [],
+  "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+  "required_separated_parts": {
+    "missing": [],
+    "parts": {
+      "LOD0": [
+        "LOD0__SEPARATED__Bulkhead",
+        "LOD0__SEPARATED__BulkheadRib_L",
+        "LOD0__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD1": [
+        "LOD1__SEPARATED__Bulkhead",
+        "LOD1__SEPARATED__BulkheadRib_L",
+        "LOD1__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD2": [
+        "LOD2__SEPARATED__Bulkhead"
+      ]
+    },
+    "required": [
+      "SEPARATED__Bulkhead"
+    ],
+    "status": "passed"
+  },
+  "runtime_mechanics_implemented": false,
+  "schema_version": 1,
+  "separated": {
+    "asset_id": "ship.concept.13.wechselwerk",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            18.440000534057617,
+            6.927999973297119,
+            36.089599609375
+          ],
+          "min": [
+            -18.440000534057617,
+            -2.74399995803833,
+            -31.200000762939453
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 64,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_intersection": 60
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 49
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            18.440000534057617,
+            6.927999973297119,
+            36.089599609375
+          ],
+          "min": [
+            -18.440000534057617,
+            -2.74399995803833,
+            -31.200000762939453
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 59,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_intersection": 55
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 46
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            18.440000534057617,
+            6.464000225067139,
+            36.089599609375
+          ],
+          "min": [
+            -18.440000534057617,
+            -2.5759999752044678,
+            -31.200000762939453
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 37,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_intersection": 33
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 33
+      }
+    },
+    "review_state": "separated",
+    "runtime_export": false,
+    "schema_version": 1,
+    "source_collections": {
+      "LOD0": "STATE__separated__LOD0__ship.concept.13.wechselwerk",
+      "LOD1": "STATE__separated__LOD1__ship.concept.13.wechselwerk",
+      "LOD2": "STATE__separated__LOD2__ship.concept.13.wechselwerk"
+    },
+    "status": "passed"
+  },
+  "status": "passed"
+}

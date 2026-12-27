@@ -105,7 +105,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         1,
         "bauschiff",
         "Bauschiff",
-        concept_geometry(ShipRole::Shipyard, 0, 56.0, 18.0, 12.0, 4),
+        concept_geometry(ShipRole::Shipyard, 0, 123.2, 39.6, 26.4, 4),
         HardpointCounts::ftmu(0, 1, 0, 4)
     ),
     concept_ship!(
@@ -115,7 +115,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         1,
         "bauschiff",
         "Bauschiff",
-        concept_geometry(ShipRole::Shipyard, 1, 52.0, 17.0, 11.0, 3),
+        concept_geometry(ShipRole::Shipyard, 1, 114.4, 37.4, 24.2, 3),
         HardpointCounts::ftmu(0, 2, 0, 3)
     ),
     concept_ship!(
@@ -125,7 +125,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         1,
         "bauschiff",
         "Bauschiff",
-        concept_geometry(ShipRole::Shipyard, 2, 54.0, 19.0, 12.0, 4),
+        concept_geometry(ShipRole::Shipyard, 2, 118.8, 41.8, 26.4, 4),
         HardpointCounts::ftmu(0, 1, 0, 4)
     ),
     concept_ship!(
@@ -165,7 +165,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         3,
         "haendler",
         "Händler",
-        concept_geometry(ShipRole::Trader, 0, 60.0, 20.0, 14.0, 6),
+        concept_geometry(ShipRole::Trader, 0, 162.0, 54.0, 37.8, 6),
         HardpointCounts::ftmu(0, 2, 0, 6)
     ),
     concept_ship!(
@@ -175,7 +175,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         3,
         "haendler",
         "Händler",
-        concept_geometry(ShipRole::Trader, 1, 44.0, 15.0, 10.0, 3),
+        concept_geometry(ShipRole::Trader, 1, 96.8, 33.0, 22.0, 3),
         HardpointCounts::ftmu(0, 1, 0, 2)
     ),
     concept_ship!(
@@ -195,7 +195,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         4,
         "schuerfschiff",
         "Schürfschiff",
-        concept_geometry(ShipRole::Survey, 0, 46.0, 16.0, 9.0, 4),
+        concept_geometry(ShipRole::Survey, 0, 101.2, 35.2, 19.8, 4),
         HardpointCounts::ftmu(0, 1, 0, 4)
     ),
     concept_ship!(
@@ -205,7 +205,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         4,
         "schuerfschiff",
         "Schürfschiff",
-        concept_geometry(ShipRole::Survey, 1, 50.0, 18.0, 11.0, 3),
+        concept_geometry(ShipRole::Survey, 1, 110.0, 39.6, 24.2, 3),
         HardpointCounts::ftmu(0, 1, 0, 3)
     ),
     concept_ship!(
@@ -215,7 +215,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         4,
         "schuerfschiff",
         "Schürfschiff",
-        concept_geometry(ShipRole::Survey, 2, 48.0, 17.0, 12.0, 3),
+        concept_geometry(ShipRole::Survey, 2, 105.6, 37.4, 26.4, 3),
         HardpointCounts::ftmu(0, 1, 0, 3)
     ),
     concept_ship!(
@@ -225,7 +225,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         5,
         "multiklass",
         "Multiklass",
-        concept_geometry(ShipRole::Multirole, 0, 40.0, 14.0, 8.0, 4),
+        concept_geometry(ShipRole::Multirole, 0, 64.0, 22.4, 12.8, 4),
         HardpointCounts::new(0, 0, 0, 0, 4),
         switchable
     ),
@@ -236,7 +236,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         5,
         "multiklass",
         "Multiklass",
-        concept_geometry(ShipRole::Multirole, 1, 44.0, 16.0, 10.0, 3),
+        concept_geometry(ShipRole::Multirole, 1, 96.8, 35.2, 22.0, 3),
         HardpointCounts::ftmu(1, 1, 0, 3)
     ),
     concept_ship!(
@@ -246,7 +246,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         6,
         "fregatte",
         "Fregatte",
-        concept_geometry(ShipRole::Frigate, 0, 58.0, 18.0, 10.0, 3),
+        concept_geometry(ShipRole::Frigate, 0, 156.6, 48.6, 27.0, 3),
         HardpointCounts::ftmu(2, 2, 0, 3)
     ),
     concept_ship!(
@@ -256,7 +256,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         6,
         "fregatte",
         "Fregatte",
-        concept_geometry(ShipRole::Frigate, 1, 56.0, 17.0, 10.0, 4),
+        concept_geometry(ShipRole::Frigate, 1, 151.2, 45.9, 27.0, 4),
         HardpointCounts::ftmu(2, 1, 2, 2)
     ),
     concept_ship!(
@@ -266,7 +266,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         6,
         "fregatte",
         "Fregatte",
-        concept_geometry(ShipRole::Frigate, 2, 60.0, 19.0, 11.0, 4),
+        concept_geometry(ShipRole::Frigate, 2, 162.0, 51.3, 29.7, 4),
         HardpointCounts::ftmu(0, 2, 2, 2)
     ),
     concept_ship!(
@@ -276,7 +276,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         7,
         "korvette",
         "Korvette",
-        concept_geometry(ShipRole::Corvette, 0, 38.0, 12.0, 7.0, 4),
+        concept_geometry(ShipRole::Corvette, 0, 60.8, 19.2, 11.2, 4),
         HardpointCounts::ftmu(0, 1, 4, 1)
     ),
     concept_ship!(
@@ -286,7 +286,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         7,
         "korvette",
         "Korvette",
-        concept_geometry(ShipRole::Corvette, 1, 36.0, 11.0, 7.0, 2),
+        concept_geometry(ShipRole::Corvette, 1, 57.6, 17.6, 11.2, 2),
         HardpointCounts::ftmu(2, 1, 0, 1)
     ),
     concept_ship!(
@@ -296,7 +296,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         7,
         "korvette",
         "Korvette",
-        concept_geometry(ShipRole::Corvette, 2, 37.0, 12.0, 6.0, 3),
+        concept_geometry(ShipRole::Corvette, 2, 59.2, 19.2, 9.6, 3),
         HardpointCounts::ftmu(1, 1, 0, 2)
     ),
     concept_ship!(
@@ -306,7 +306,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         8,
         "kanonenboot",
         "Kanonenboot",
-        concept_geometry(ShipRole::Gunboat, 0, 34.0, 13.0, 7.0, 4),
+        concept_geometry(ShipRole::Gunboat, 0, 54.4, 20.8, 11.2, 4),
         HardpointCounts::ftmu(4, 1, 2, 0)
     ),
     concept_ship!(
@@ -316,7 +316,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         8,
         "kanonenboot",
         "Kanonenboot",
-        concept_geometry(ShipRole::Gunboat, 1, 32.0, 12.0, 6.0, 6),
+        concept_geometry(ShipRole::Gunboat, 1, 51.2, 19.2, 9.6, 6),
         HardpointCounts::ftmu(0, 1, 6, 0)
     ),
     concept_ship!(
@@ -326,7 +326,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         9,
         "tankschiff",
         "Tankschiff",
-        concept_geometry(ShipRole::Tanker, 0, 64.0, 22.0, 15.0, 6),
+        concept_geometry(ShipRole::Tanker, 0, 172.8, 59.4, 40.5, 6),
         HardpointCounts::ftmu(0, 2, 0, 6)
     ),
     concept_ship!(
@@ -336,7 +336,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         9,
         "tankschiff",
         "Tankschiff",
-        concept_geometry(ShipRole::Tanker, 1, 58.0, 20.0, 14.0, 4),
+        concept_geometry(ShipRole::Tanker, 1, 156.6, 54.0, 37.8, 4),
         HardpointCounts::ftmu(0, 2, 0, 4)
     ),
     concept_ship!(
@@ -346,7 +346,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         10,
         "traeger",
         "Träger",
-        concept_geometry(ShipRole::Carrier, 0, 84.0, 30.0, 14.0, 8),
+        concept_geometry(ShipRole::Carrier, 0, 252.0, 90.0, 42.0, 8),
         HardpointCounts::ftmu(0, 4, 0, 8)
     ),
     concept_ship!(
@@ -356,7 +356,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         10,
         "traeger",
         "Träger",
-        concept_geometry(ShipRole::Carrier, 1, 76.0, 28.0, 15.0, 6),
+        concept_geometry(ShipRole::Carrier, 1, 228.0, 84.0, 45.0, 6),
         HardpointCounts::ftmu(0, 2, 0, 6)
     ),
     concept_ship!(
@@ -366,7 +366,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         11,
         "zerstoerer",
         "Zerstörer",
-        concept_geometry(ShipRole::Destroyer, 0, 72.0, 22.0, 12.0, 4),
+        concept_geometry(ShipRole::Destroyer, 0, 216.0, 66.0, 36.0, 4),
         HardpointCounts::ftmu(2, 2, 4, 2)
     ),
     concept_ship!(
@@ -376,7 +376,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         11,
         "zerstoerer",
         "Zerstörer",
-        concept_geometry(ShipRole::Destroyer, 1, 70.0, 21.0, 12.0, 4),
+        concept_geometry(ShipRole::Destroyer, 1, 210.0, 63.0, 36.0, 4),
         HardpointCounts::ftmu(4, 2, 2, 2)
     ),
     concept_ship!(
@@ -386,7 +386,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         12,
         "minenabwehr",
         "Minenabwehr",
-        concept_geometry(ShipRole::MineCountermeasure, 0, 54.0, 20.0, 9.0, 4),
+        concept_geometry(ShipRole::MineCountermeasure, 0, 118.8, 44.0, 19.8, 4),
         HardpointCounts::ftmu(0, 2, 0, 4)
     ),
     concept_ship!(
@@ -396,7 +396,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         12,
         "minenabwehr",
         "Minenabwehr",
-        concept_geometry(ShipRole::MineCountermeasure, 1, 50.0, 18.0, 9.0, 4),
+        concept_geometry(ShipRole::MineCountermeasure, 1, 110.0, 39.6, 19.8, 4),
         HardpointCounts::ftmu(0, 1, 0, 4)
     ),
 ];

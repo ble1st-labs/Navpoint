@@ -1,0 +1,118 @@
+"""High-craft sculpted builders for Survey ships (10 Vermessungsstern, 12 Gassammler).
+
+- Flat landing-safe undersides; zero ventral hardpoints or belly protrusions.
+- Integrated hull bridges; flush dorsal turret decks with real Boolean recesses.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+_JOBS_DIR = Path(__file__).resolve().parents[1]
+if str(_JOBS_DIR) not in sys.path:
+    sys.path.insert(0, str(_JOBS_DIR))
+
+import capsules as caps
+import fleet_common as fc
+
+
+def build_vermessungsstern_10(ctx):
+    """10 Vermessungsstern (G): 46u sculpted asymmetric cartography ship with dorsal crossbar."""
+    belly = -1.95
+    # Organic rising bridge crest at Z=-12..-5, flat flush T0 deck at Y=2.75 over Z=11..18!
+    hull = [
+        fc.st(-22.8, -1.25, 0.95, 1.45, chamfer=0.55),
+        fc.st(-16.5, belly, 2.35, 3.85, chamfer=1.10),
+        fc.st(-11.0, belly, 3.45, 4.95, chamfer=1.35),  # integrated sleek bridge crest
+        fc.st(-4.5, belly, 3.35, 5.45, chamfer=1.45),
+        fc.st(3.5, belly, 2.85, 5.35, chamfer=1.40),
+        fc.st(11.0, belly, 2.75, 4.85, chamfer=1.25),   # flush T0 deck
+        fc.st(18.5, belly, 2.75, 4.15, chamfer=1.10),
+        fc.st(22.8, -1.65, 2.05, 2.95, chamfer=0.80),
+    ]
+    for lod in fc.LODS:
+        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="pearl", bevel=0.06)
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -16.2, -11.8, 2.32, 3.48, 1.95, 2.55, glass_mat="sensor", brow_mat="violet")
+
+        # Signature asymmetric starboard laboratory outrigger (clear above landing belly!).
+        arm_pts = [(4.8, -9.5), (9.4, -7.0), (9.6, 3.5), (4.8, 5.5)]
+        fc.prism(ctx, lod, "HULL__AsymArm", arm_pts, 0.45, 1.65, mat="pearl", bevel=0.04)
+        fc.cyl(ctx, lod, "HULL__AsymLab", (9.4, 0.45, -1.8), 2.15, 14.5, mat="utility", axis="Z", segments=14)
+        if lod != "LOD2":
+            for zb, bt in ((-6.5, "F"), (-1.8, "M"), (2.8, "A")):
+                fc.cyl(ctx, lod, f"HULL__LabRing_{bt}", (9.4, 0.45, zb), 2.32, 0.65, mat="violet", axis="Z", segments=14)
+            fc.dome(ctx, lod, "HULL__LabCap", (9.4, 0.45, -9.2), (1.85, 1.85, 1.15), mat="emerald", segments=12, rings=5)
+
+        # Signature sculpted dorsal sensor crossbar with twin measurement rings & emerald hubs.
+        fc.loft(ctx, lod, "HULL__SensorMast", [
+            fc.st(0.2, 2.5, 5.4, 1.45, chamfer=0.45),
+            fc.st(3.8, 2.5, 5.4, 1.45, chamfer=0.45),
+        ], mat="violet", bevel=0.04)
+        fc.box(ctx, lod, "HULL__SensorCrossbar", (0.0, 5.2, 2.0), (19.6, 1.35, 2.8), mat="utility", bevel=0.04)
+        for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
+            fc.ring(ctx, lod, f"HULL__SurveyRing{tag}", (side * 8.4, 5.2, 2.0), 2.45, 1.68, 1.15, mat="pearl", axis="Z", segments=16)
+            fc.cyl(ctx, lod, f"HULL__SurveyHub{tag}", (side * 8.4, 5.2, 2.0), 0.78, 2.9, mat="emerald", axis="Z", segments=12)
+            # Sculpted forward flank sensor cheeks (U0/U1).
+            fc.loft(ctx, lod, f"HULL__FlankPod{tag}", [
+                fc.st(-16.2, -1.45, 1.18, 0.95, cx=side * 5.0, chamfer=0.32),
+                fc.st(-12.5, -1.65, 1.42, 1.15, cx=side * 5.3, chamfer=0.38),
+                fc.st(-8.8, -1.45, 1.18, 0.95, cx=side * 5.0, chamfer=0.32),
+            ], mat="utility", bevel=0.03)
+
+        fc.radiator_bank(ctx, lod, "HULL__AftRad", 4.6, 0.5, 9.5, 18.5, 0.85, 1.5, count=4, fin_mat="dark_steel", base_mat="violet")
+        fc.shrouded_engine_pair(ctx, lod, 2.6, 0.35, 23.6, 1.48, 5.4, shroud_mat="violet", nozzle_mat="dark_steel", collar_mat="emerald", glow_mat="emerald", segments=14)
+
+    fc.add_job_hardpoints(ctx, accent="utility", scale=0.95)
+    fc.col_box(ctx, "CoreHull", (0.5, 1.8, 0.5), (21.5, 9.8, 48.0))
+    caps.attach_ship_capsule(ctx)
+    fc.ensure_col_bounds(ctx)
+
+
+def build_gassammler_12(ctx):
+    """12 Gassammler (G): 48u ram-scoop funnel bow, 3 pressure tanks, flat belly & dorsal scoop U2."""
+    belly = -2.4
+    # Sweeping hull: wide landing-safe scoop bow (belly >= -2.4!) rising smoothly into
+    # integrated stern bridge crest at Y=5.28 over Z=16..23 for flush T0!
+    hull = [
+        fc.st(-23.6, -2.2, 4.4, 7.6, chamfer=2.1),
+        fc.st(-18.5, belly, 3.9, 6.4, chamfer=1.8),
+        fc.st(-13.0, belly, 3.0, 4.8, chamfer=1.4),
+        fc.st(-5.0, belly, 2.7, 4.3, chamfer=1.25),
+        fc.st(11.0, belly, 2.7, 4.5, chamfer=1.25),
+        fc.st(14.2, belly, 5.28, 5.2, chamfer=1.35),  # sweeping integrated stern bridge glacis
+        fc.st(23.2, belly, 5.28, 5.0, chamfer=1.30),  # flush T0 deck
+        fc.st(24.8, -2.0, 3.8, 4.4, chamfer=1.05),
+    ]
+    for lod in fc.LODS:
+        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="pearl", bevel=0.07)
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 11.4, 14.2, 3.65, 5.15, 2.4, 3.0, glass_mat="sensor", brow_mat="violet")
+
+        # Signature glowing compression collar inside the flared bow scoop (centered at Y=1.1 -> clears belly!).
+        fc.ring(ctx, lod, "HULL__ScoopRingOuter", (0.0, 1.1, -23.3), 5.6, 3.8, 1.45, mat="violet", axis="Z", segments=16)
+        fc.ring(ctx, lod, "HULL__ScoopRingGlow", (0.0, 1.1, -21.9), 4.2, 2.8, 1.10, mat="emerald", axis="Z", segments=16)
+        fc.cyl(ctx, lod, "HULL__ScoopThroat", (0.0, 1.1, -19.2), 3.1, 3.4, mat="dark_steel", axis="Z", segments=12)
+        if lod != "LOD2":
+            for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
+                fc.box(ctx, lod, f"HULL__ScoopFin{tag}", (side * 7.6, 1.1, -21.0), (1.1, 4.6, 5.6), mat="violet", bevel=0.04)
+
+        # Signature 3 parallel pressurized gas cylinders (raised cleanly above belly datum!).
+        for idx, (tx, ty) in enumerate(((-4.9, 0.55), (4.9, 0.55), (0.0, 3.55))):
+            fc.cyl(ctx, lod, f"HULL__GasTank_{idx}", (tx, ty, 0.8), 2.45, 23.0, mat="pearl", axis="Z", segments=16)
+            if lod != "LOD2":
+                for zb, bt in ((-7.5, "F"), (-2.0, "M1"), (3.5, "M2"), (9.0, "A")):
+                    fc.cyl(ctx, lod, f"HULL__TankBand{bt}_{idx}", (tx, ty, zb), 2.66, 0.92, mat="violet", axis="Z", segments=14)
+
+        fc.conduit_pair(ctx, lod, "HULL__GasManifold", 3.6, 2.75, -13.0, 12.0, 0.34, mat="dark_steel", clamp_mat="emerald", clamps=4)
+        fc.shrouded_engine_pair(ctx, lod, 4.2, 0.25, 25.2, 1.95, 5.8, shroud_mat="violet", nozzle_mat="dark_steel", collar_mat="emerald", glow_mat="emerald", segments=14)
+
+    fc.add_job_hardpoints(ctx, accent="emerald", scale=1.05)
+    fc.col_box(ctx, "CoreHull", (0.0, 1.8, 0.5), (16.8, 9.8, 50.5))
+    caps.attach_ship_capsule(ctx)
+    fc.ensure_col_bounds(ctx)
+
+
+BUILDERS = {
+    "vermessungsstern_10": build_vermessungsstern_10,
+    "gassammler_12": build_gassammler_12,
+    "escape_capsule": caps.build_standalone_capsule,
+}
