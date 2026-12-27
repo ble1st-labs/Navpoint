@@ -1,0 +1,100 @@
+{
+  "asset_id": "ship.concept.08.kontor",
+  "category": "ship",
+  "checks": [
+    "closed_two_manifold_triangle_meshes",
+    "exact_evaluated_duplicate_geometry",
+    "physical_surface_or_embedded_volume_contact_graph",
+    "declared_forward_rear_proposal_zones"
+  ],
+  "contact_tolerance_world_units": 0.01,
+  "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+  "errors": [],
+  "lods": {
+    "LOD0": {
+      "base_bounds": {
+        "max": [
+          16.114999771118164,
+          16.651399612426758,
+          56.896400451660156
+        ],
+        "min": [
+          -16.114999771118164,
+          -5.28000020980835,
+          -47.959999084472656
+        ]
+      },
+      "connected_component_count": 1,
+      "contact_edges": 135,
+      "contact_kind_counts": {
+        "embedded_volume": 5,
+        "surface_contact": 7,
+        "surface_intersection": 123
+      },
+      "disconnected_components": [],
+      "duplicate_groups": [],
+      "errors": [],
+      "non_manifold_meshes": [],
+      "semantic_errors": [],
+      "status": "passed",
+      "visible_parts": 83
+    },
+    "LOD1": {
+      "base_bounds": {
+        "max": [
+          16.114999771118164,
+          16.651399612426758,
+          56.896400451660156
+        ],
+        "min": [
+          -16.114999771118164,
+          -5.28000020980835,
+          -47.959999084472656
+        ]
+      },
+      "connected_component_count": 1,
+      "contact_edges": 113,
+      "contact_kind_counts": {
+        "embedded_volume": 5,
+        "surface_contact": 7,
+        "surface_intersection": 101
+      },
+      "disconnected_components": [],
+      "duplicate_groups": [],
+      "errors": [],
+      "non_manifold_meshes": [],
+      "semantic_errors": [],
+      "status": "passed",
+      "visible_parts": 69
+    },
+    "LOD2": {
+      "base_bounds": {
+        "max": [
+          16.114999771118164,
+          16.651399612426758,
+          56.896400451660156
+        ],
+        "min": [
+          -16.114999771118164,
+          -5.28000020980835,
+          -47.959999084472656
+        ]
+      },
+      "connected_component_count": 1,
+      "contact_edges": 58,
+      "contact_kind_counts": {
+        "surface_contact": 2,
+        "surface_intersection": 56
+      },
+      "disconnected_components": [],
+      "duplicate_groups": [],
+      "errors": [],
+      "non_manifold_meshes": [],
+      "semantic_errors": [],
+      "status": "passed",
+      "visible_parts": 44
+    }
+  },
+  "schema_version": 1,
+  "status": "passed"
+}

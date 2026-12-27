@@ -7,6 +7,7 @@ mod codec;
 mod command;
 mod content;
 mod ids;
+mod inactive;
 #[cfg(feature = "postgresql")]
 mod postgres;
 mod restore;

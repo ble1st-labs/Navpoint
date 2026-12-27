@@ -1,0 +1,42 @@
+{
+  "device_tested": false,
+  "group": "scout_capsule",
+  "notes": [
+    "HISTORISCH: Diese Sichtprüfung bezog sich auf den vorherigen Asset-Stand und ist durch spätere Generator-/Geometrieänderungen überholt.",
+    "Der Nutzer meldete am 2026-12-27: \"hab visuell geprüft, assets sehen in ordnung aus\", auf Nachfrage bestätigt für Schürfer, Scout und alle Waffenassets.",
+    "Diese Meldung wird als Nutzer-Review des damaligen Stands bewahrt, nicht als eigene Bildanalyse und nicht auf neue finale Hashes übertragen.",
+    "Nach jedem geometrieverändernden Rebuild ist eine erneute Sichtprüfung der aktuellen finalen PNGs erforderlich.",
+    "Keine Runtime-, Performance-, Kompatibilitäts- oder Gerätefreigabe."
+  ],
+  "preview_sha256": {
+    "assets/previews/scout_capsule/ship.m2.scout.capsule_closeup.png": "570f77b258b25724c515943a9982c52d7106b3f50418da98614b2336472feaec",
+    "assets/previews/scout_capsule/ship.m2.scout.capsule_separated.png": "209916b387192ecb5bab923874b7cbd44df73b47e1247da4d9404e17cd3b17f7",
+    "assets/previews/scout_capsule/ship.m2.scout.debug_collision.png": "c6c8af9630a057a1932b5b1795eb929343178dbae603b54dc40bd422390ec5a6",
+    "assets/previews/scout_capsule/ship.m2.scout.debug_collision_separated.png": "ac802e224f28da8af4e5595291c5d7b4a2aa18cd7a5e050c0304ed4b02d48647",
+    "assets/previews/scout_capsule/ship.m2.scout.debug_hardpoints.png": "66b187de2cf67f6e04e84f9b624fa9d0477f394c55771f6cda922d523d9dc484",
+    "assets/previews/scout_capsule/ship.m2.scout.side.png": "0d9f83978080fdc6ce5f4f3e58f2aaf9aded5d16d55f36c8355a4da731684b74",
+    "assets/previews/scout_capsule/ship.m2.scout.three_quarter.png": "75574fd440f98b4206c954c7f70baa759c23da01529d3af97b4ab16be796c6a1",
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_anchors.png": "f94475010bf4b2e011bb89016d560338027356e7b0912f2e582183db696ab629",
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_collision.png": "38d877a08ee671ddac27757e29548747db6b49f40bf974e2089f123676577b16",
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.side.png": "0df7fcd01844a58cccec42a900c3be64d04f178d7b98b8ba249ad52a1065eea0",
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.three_quarter.png": "bc1697d923df5f839b7a5338a9d5206b98abbebe46723e2a17619a9a76f18fd1"
+  },
+  "reviewed_previews": [
+    "assets/previews/scout_capsule/ship.m2.scout.capsule_closeup.png",
+    "assets/previews/scout_capsule/ship.m2.scout.capsule_separated.png",
+    "assets/previews/scout_capsule/ship.m2.scout.debug_collision.png",
+    "assets/previews/scout_capsule/ship.m2.scout.debug_collision_separated.png",
+    "assets/previews/scout_capsule/ship.m2.scout.debug_hardpoints.png",
+    "assets/previews/scout_capsule/ship.m2.scout.side.png",
+    "assets/previews/scout_capsule/ship.m2.scout.three_quarter.png",
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_anchors.png",
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_collision.png",
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.side.png",
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.three_quarter.png"
+  ],
+  "reviewer": "Nutzer-Sichtprüfung des früheren Stands, 2026-12-27; aktuelle Re-Review offen",
+  "runtime_verified": false,
+  "status": "superseded_pending_re-review",
+  "superseded_by_geometry_rebuild": true,
+  "re_review_required": true
+}

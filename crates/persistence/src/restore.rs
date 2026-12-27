@@ -2,12 +2,13 @@ use std::collections::{BTreeSet, VecDeque};
 
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
-    CargoHold, CombatEvents, CommandQueue, CommandResults, ConsumerId, ConsumerState, DockedTo,
-    EnergyState, FIXED_DELTA_SECONDS, Heading, ModuleInstance, ModuleInventory, NpcShip,
-    PlayerShip, Position, ProductionRuntime, RepairRuntime, RepairTarget, SectorBounds,
-    SectorRegistry, ShipControlInput, SimulationEvents, Station, StationBufferCapacity,
-    StationDefense, StationHull, StationInventory, StationModuleInstance, StationModuleInventory,
-    StationPermissions, StationTrade, TestSector, Velocity,
+    ActiveSector, CargoHold, CombatEvents, CommandQueue, CommandResults, ConsumerId, ConsumerState,
+    DockedTo, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, Heading, IsPlanetSector,
+    ModuleInstance, ModuleInventory, NpcShip, PlayerShip, Position, ProductionRuntime,
+    RepairRuntime, RepairTarget, SectorBounds, SectorGeneration, SectorRegistry, ShipControlInput,
+    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
+    StationInventory, StationModuleInstance, StationModuleInventory, StationPermissions,
+    StationTrade, TestSector, Velocity, spawn_gates_for_sector,
 };
 
 use crate::codec::{
@@ -116,9 +117,10 @@ fn restore_ship(
     let energy = restore_energy(ids, entity, &saved.entity_id, &snapshot.energy)?;
     let state = snapshot.state.restore(class);
     validate_ship_derived(&state, &modules, &cargo, &snapshot.energy)?;
+    let shield = navpoint_simulation::ShieldState::full(class.shield);
     world
         .entity_mut(entity)
-        .insert((state, modules, cargo, energy));
+        .insert((state, shield, modules, cargo, energy));
 
     if let Some(input) = snapshot.control.component {
         world
@@ -146,6 +148,11 @@ fn restore_ship(
             target_index: npc.target_index,
             arrival_radius: npc.arrival_radius.get(),
         });
+    }
+    if let Some(miner) = &snapshot.miner {
+        world
+            .entity_mut(entity)
+            .insert((miner.restore(), navpoint_simulation::MiningBeams::default()));
     }
     Ok(())
 }
@@ -584,6 +591,9 @@ fn restore_consumer(
             let owner = resolve_entity(ids, owner_id)?;
             ConsumerId::Hardpoint(owner, restore_consumer_slot(ids, owner, slot)?)
         }
+        ConsumerIdSnapshot::Shield { owner_id } => {
+            ConsumerId::Shield(resolve_entity(ids, owner_id)?)
+        }
         ConsumerIdSnapshot::StationDefense { owner_id } => {
             ConsumerId::StationDefense(resolve_entity(ids, owner_id)?)
         }
@@ -651,16 +661,20 @@ fn restore_resources(
         }
     }
 
-    let stations = legacy_entities(ids, &snapshot.entities, LegacyRole::Station)?
-        .try_into()
-        .map_err(|_| PersistenceError::InvalidState("three stations are required".to_string()))?;
-    let npcs = legacy_entities(ids, &snapshot.entities, LegacyRole::Npc)?
-        .try_into()
-        .map_err(|_| PersistenceError::InvalidState("two NPCs are required".to_string()))?;
+    // Reconstruct the exact persisted numeric sector id and GameStockMode.
+    // Prototype jumpgates are static infrastructure and are re-derived
+    // deterministically from the sector id instead of being snapshot entities.
+    let sector_id = snapshot.sector.numeric_sector_id;
+    let stations = legacy_entities(ids, &snapshot.entities, LegacyRole::Station)?;
+    let npcs = legacy_entities(ids, &snapshot.entities, LegacyRole::Npc)?;
+    let player_entity = resolve_entity(ids, &player.entity_id)?;
+    let gates = spawn_gates_for_sector(world, sector_id);
     let test_sector = TestSector {
-        player: resolve_entity(ids, &player.entity_id)?,
+        id: sector_id,
+        player: player_entity,
         stations,
         npcs,
+        gates,
     };
     let registry = SectorRegistry {
         ships: registry_entities(ids, &snapshot.entities, RegistryKind::Ship)?,
@@ -684,7 +698,25 @@ fn restore_resources(
     });
     world.insert_resource(snapshot.sector.config.restore());
     world.insert_resource(legacy_input.restore());
+    let sector_store = crate::inactive::restore_inactive_sectors(&snapshot.inactive_sectors)?;
+    for ast in &snapshot.asteroids {
+        let entity = navpoint_simulation::spawn_asteroid(
+            world,
+            ast.asteroid_id as usize,
+            ast.position.get(),
+            ast.radius.get(),
+            ast.ore_max.get(),
+        );
+        if let Some(mut a) = world.get_mut::<navpoint_simulation::Asteroid>(entity) {
+            a.ore_remaining = ast.ore_remaining.get();
+        }
+    }
     world.insert_resource(test_sector);
+    world.insert_resource(ActiveSector(sector_id));
+    world.insert_resource(GameStockMode(snapshot.sector.game_stock_mode));
+    world.insert_resource(IsPlanetSector(snapshot.sector.is_planet_sector));
+    world.insert_resource(sector_store);
+    world.insert_resource(SectorGeneration(1));
     world.insert_resource(registry);
     world.insert_resource(CommandQueue { commands });
     world.insert_resource(CommandResults::default());

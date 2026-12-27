@@ -4,11 +4,11 @@ use bevy_ecs::prelude::World;
 use bevy_math::Vec3;
 use navpoint_simulation::{
     Activity, CargoHold, CargoStack, CombatEvents, CommandQueue, CommandResults, ConsumerId,
-    ControlInput, EnergyPriority, EnergyState, FIXED_DELTA_SECONDS, ModuleInstance,
-    ModuleInventory, NpcShip, PlayerShip, Position, SectorBounds, SectorRegistry, ShipControlInput,
-    ShipState, SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
-    StationHull, StationInventory, StationModuleInventory, StationTrade, TestSector, Velocity,
-    derive_ship_state,
+    ControlInput, EnergyPriority, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, IsPlanetSector,
+    ModuleInstance, ModuleInventory, NpcShip, PlayerShip, Position, SectorBounds, SectorRegistry,
+    ShipControlInput, ShipState, SimulationConfig, SimulationEvents, Station,
+    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInventory,
+    StationTrade, TestSector, Velocity, default_is_planet_sector, derive_ship_state,
 };
 
 use crate::codec::{
@@ -59,6 +59,8 @@ pub struct M2Snapshot {
     pub(crate) sector: SectorSnapshot,
     pub(crate) entities: Vec<EntitySnapshot>,
     pub(crate) commands: Vec<CommandSnapshot>,
+    pub(crate) asteroids: Vec<crate::inactive::InactiveAsteroidSnapshot>,
+    pub(crate) inactive_sectors: Vec<crate::inactive::InactiveSectorSnapshot>,
 }
 
 impl M2Snapshot {
@@ -78,6 +80,9 @@ impl M2Snapshot {
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct SectorSnapshot {
     pub sector_id: String,
+    pub numeric_sector_id: u32,
+    pub game_stock_mode: bool,
+    pub is_planet_sector: bool,
     pub half_extents: Vec3Bits,
     pub config: ConfigSnapshot,
 }
@@ -235,6 +240,7 @@ pub(crate) struct ShipSnapshot {
     pub control: ControlSnapshot,
     pub docked_to: Option<String>,
     pub npc: Option<NpcSnapshot>,
+    pub miner: Option<crate::inactive::InactiveMinerSnapshot>,
     pub modules: ModuleInventorySnapshot,
     pub cargo: CargoHoldSnapshot,
     pub energy: EnergyStateSnapshot,
@@ -613,6 +619,9 @@ pub(crate) enum ConsumerIdSnapshot {
         owner_id: String,
         slot: SlotSnapshot,
     },
+    Shield {
+        owner_id: String,
+    },
     StationDefense {
         owner_id: String,
     },
@@ -660,6 +669,9 @@ impl ConsumerSnapshot {
                     slot: SlotSnapshot::hardpoint(definition.id, ordinal),
                 }
             }
+            ConsumerId::Shield(owner) => ConsumerIdSnapshot::Shield {
+                owner_id: ids.require_entity(owner)?,
+            },
             ConsumerId::StationDefense(owner) => ConsumerIdSnapshot::StationDefense {
                 owner_id: ids.require_entity(owner)?,
             },
@@ -701,6 +713,9 @@ pub(crate) fn consumer_key(id: &ConsumerIdSnapshot) -> String {
         ConsumerIdSnapshot::Module { module, .. } => format!("module:{}", module.stable_id),
         ConsumerIdSnapshot::Hardpoint { owner_id, slot } => {
             format!("hardpoint:{owner_id}:{}", slot.slot_id)
+        }
+        ConsumerIdSnapshot::Shield { owner_id } => {
+            format!("shield:{owner_id}")
         }
         ConsumerIdSnapshot::StationDefense { owner_id } => {
             format!("station_defense:{owner_id}")
@@ -796,8 +811,9 @@ pub fn capture_m2_snapshot(
 ) -> Result<M2Snapshot> {
     metadata.validate()?;
     ensure_transient_streams_drained(world)?;
-    let sector = *world
+    let sector = world
         .get_resource::<TestSector>()
+        .cloned()
         .ok_or_else(|| PersistenceError::MissingComponent("TestSector".to_string()))?;
     let bounds = *world
         .get_resource::<SectorBounds>()
@@ -905,15 +921,26 @@ pub fn capture_m2_snapshot(
         })
         .collect::<Result<Vec<_>>>()?;
 
+    let game_stock_mode = world
+        .get_resource::<GameStockMode>()
+        .is_some_and(|mode| mode.0);
+    let is_planet_sector = world
+        .get_resource::<IsPlanetSector>()
+        .map_or_else(|| default_is_planet_sector(sector.id), |flag| flag.0);
     Ok(M2Snapshot {
         metadata: normalized_metadata,
         sector: SectorSnapshot {
             sector_id: metadata.sector_id.clone(),
+            numeric_sector_id: sector.id,
+            game_stock_mode,
+            is_planet_sector,
             half_extents: Vec3Bits::new(bounds.half_extents),
             config: ConfigSnapshot::capture(&config),
         },
         entities,
         commands,
+        asteroids: crate::inactive::capture_active_asteroids(world),
+        inactive_sectors: crate::inactive::capture_inactive_sectors(world),
     })
 }
 
@@ -1079,12 +1106,16 @@ fn capture_ship(
         target_index: npc.target_index,
         arrival_radius: F32Bits::new(npc.arrival_radius),
     });
+    let miner = world
+        .get::<navpoint_simulation::NpcMiner>(entity)
+        .map(crate::inactive::InactiveMinerSnapshot::capture);
     Ok(ShipSnapshot {
         class_id: class_id.to_string(),
         state: ShipStateSnapshot::capture(state),
         control: ControlSnapshot { legacy, component },
         docked_to,
         npc,
+        miner,
         modules,
         cargo,
         energy,
@@ -1549,14 +1580,14 @@ fn validate_legacy_and_registry_order(entities: &[EntitySnapshot]) -> Result<()>
             "exactly one legacy player is required".to_string(),
         ));
     }
-    for (role, expected) in [(LegacyRole::Station, 3), (LegacyRole::Npc, 2)] {
+    for role in [LegacyRole::Station, LegacyRole::Npc] {
         let mut ordinals = entities
             .iter()
             .filter(|entity| entity.legacy_role == role)
             .map(|entity| entity.legacy_ordinal)
             .collect::<Vec<_>>();
         ordinals.sort();
-        let expected = (0..expected).map(Some).collect::<Vec<_>>();
+        let expected = (0..ordinals.len()).map(Some).collect::<Vec<_>>();
         if ordinals != expected {
             return Err(PersistenceError::InvalidState(format!(
                 "legacy {} ordinals are incomplete",

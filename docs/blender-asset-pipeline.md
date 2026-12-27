@@ -1,6 +1,6 @@
 # Navpoint Blender-Asset-Pipeline
 
-**Status:** reproduzierbare Graybox-Grundlage; keine Game-Integration, keine A15-Messung und kein `runtime_verified`. Die Referenz enthält ausschließlich `ship.m2.standard`, kanonisch `turret_pulse` (Alias `weapon.turret_pulse_1.s`), `weapon.turret_pulse_1.m` und `weapon.turret_pulse_1.l`.
+**Status:** Graybox-Grundlage mit offenen Reproduzierbarkeits- und Sichtprüfungsbefunden; keine A15-Messung und kein `runtime_verified`. Aktiv sind 28 Waffen in `reference` und `weapons`, die beiden Graybox-Piloten `ship.m2.scout` und `utility.escape_capsule.scout` in `scout_capsule` sowie `ship.concept.11.schuerfer` und `utility.escape_capsule.schuerfer` in `mining_capsule`. Die 33 älteren Schiffs-Asset-Sets sind unter `assets/assets-old/` und `scripts/blender/jobs-old/` archiviert. Für die Referenz gelten weiterhin `turret_pulse` (Alias `weapon.turret_pulse_1.s`), `weapon.turret_pulse_1.m` und `weapon.turret_pulse_1.l`.
 
 ## 1. Verbindliche Konventionen
 
@@ -12,7 +12,7 @@
 
 ## 2. Editierbare Quelle ist verbindlich
 
-**Pro Asset existiert genau eine klar referenzierte `.blend` unter `assets/blender/<gruppe>/`.** Sie ist die Modellgrundlage; jede `.glb` ist nur eine aus ihr erzeugte Exportkopie.
+**Pro aktivem Asset existiert genau eine klar referenzierte `.blend` unter `assets/blender/<gruppe>/`.** Sie ist die Modellgrundlage; jede `.glb` ist nur eine aus ihr erzeugte Exportkopie.
 
 - Bauteile bleiben benannt und möglichst getrennt. Hardpoint-, Mount-, Pivot-, Muzzle-, Anchor-, Debug- und Kollisionsobjekte bleiben eigene Objekte.
 - `EDIT_Bevel`- und `EXPORT_Triangulate`-Modifier bleiben in der Quelle **unbeapplied und nicht destruktiv editierbar**. Im Quellobjekt wird weder `modifier_apply` noch `join` ausgeführt; ein joined Einzelmesh ist keine zulässige alleinige Quelle.
@@ -26,6 +26,9 @@
 scripts/blender/
 ├── build.py                 Blender-Einstieg
 ├── components.py            wiederverwendbare Low-poly-Bauteile/Materialien
+├── assembly_audit.py        geschlossene Meshes und physischer Kontaktgraph
+├── capsule_states.py        angedockte/getrennte Graybox-Review-States
+├── recess.py                nicht destruktive Box-/Cylinder-/Loft-Aussparungen
 ├── pipeline.py              Szenen, Exportkopien, Messwerte, Manifeste
 ├── job_schema.py            zentrale Job-Erwartungen ohne bpy-Abhängigkeit
 ├── previews.py              normale, Kollisions- und Hardpoint-Debugviews
@@ -45,15 +48,17 @@ assets/{blender,runtime,previews}/<gruppe>/
 assets/manifest.d/<gruppe>/
 ```
 
-Spätere Agenten legen eine **neue, disjunkte Gruppe** an und verändern weder `jobs/reference/` noch deren Builder oder Manifeste. Eine gemeinsame zentrale Jobliste gibt es nicht. `finalize.py --group <gruppe>` liest ausschließlich diese Gruppe. `--write-root` ist nur für den initialen seriellen Referenz-Merge erlaubt; parallele Agenten lassen es weg, der Parent merged Wurzelmanifeste später seriell.
+Der aktive Blender-Bestand umfasst `jobs/reference/`, `jobs/weapons/`, `jobs/scout_capsule/` und `jobs/mining_capsule/`; `jobs/skyboxes/` ist eine separate aktive Asset-Gruppe. Archivierte Schiffs-Jobs unter `jobs-old/` und ihre historischen Pfadangaben sind keine aktiven Build-Groups und dürfen nicht direkt daraus gebaut werden.
 
-Ein Job benennt `asset_id`, Aliase, `category`, `status` (`graybox` oder `in_review`), `builder`, `source_path`, `runtime_prefix`, `simulation_refs`, Herkunft/Lizenz, Previews und einen vollständigen `validation`-Block. `category` und optionale Rollen wie `module_role`/`weapon_kind` sind Metadaten, keine Validator-Verzweigung. Hardpoint-Transforms kommen entweder aus dem benannten Rust-Symbol oder aus expliziten Concept-Definitionen; fehlende Konzept-Transforms werden niemals als `simulation_definition` umetikettiert.
+Spätere Agenten legen eine **neue, disjunkte Gruppe** an und verändern weder `jobs/reference/` noch deren Builder oder Manifeste. Eine gemeinsame zentrale Jobliste gibt es nicht. `finalize.py --group <gruppe>` liest ausschließlich diese Gruppe. `--write-root` ist für den bereits erfolgten initialen Merge reserviert und darf den heutigen Fünf-Gruppen-Index nicht ungeprüft überschreiben; Root-Änderungen erfolgen nur seriell und ausdrücklich. Parallele Agenten lassen es weg.
 
-Die Referenzgeometrie ist in `jobs/reference/builders.py` reproduzierbar festgelegt: Die festen M2-Aufnahmen sind offene rechteckige Cradles mit Führungsschienen, Hinterrahmen/Energieanschluss und −Z-Ausrichtungsmarkierung; der rotierende Aufnahmepunkt ist ein offener, verzahnter Slew-Drehkranz. Das Schiff trägt keine Waffe und keine Muzzle-Frames. S bleibt ein kompakter Einzel-Emitter, M eine Doppel-Emitter-Baugruppe. L besitzt eine eigenständige rechteckige 2×2-Multi-Core-Projektorbaugruppe mit vier Kassetten/Muzzle-Frames, verstärkter Mantlet sowie getrennten Recoil- und Energiezuführungen. Diese optischen Unterschiede leiten keine Schaden-, Masse-, Energie- oder Ballistikwerte ab.
+Ein Job benennt `asset_id`, Aliase, `category`, `status` (`graybox` oder `in_review`), `builder`, `source_path`, `runtime_prefix`, `simulation_refs`, Herkunft/Lizenz, Previews und einen vollständigen `validation`-Block. `category` steuert ausschließlich den dokumentierten Assembly-Audit-Umfang (Schiff mit Kontaktgraph, andere Kategorien zunächst `not_applicable`); optionale Rollen wie `module_role`/`weapon_kind` bleiben Metadaten und leiten keine Spielmechanik ab. Hardpoint-Transforms kommen entweder aus dem benannten Rust-Symbol oder aus expliziten Concept-Definitionen; fehlende Konzept-Transforms werden niemals als `simulation_definition` umetikettiert.
+
+Die aktiven Referenzwaffen sind in `jobs/reference/builders.py` reproduzierbar festgelegt: S bleibt ein kompakter Einzel-Emitter, M eine Doppel-Emitter-Baugruppe. L besitzt eine eigenständige rechteckige 2×2-Multi-Core-Projektorbaugruppe mit vier Kassetten/Muzzle-Frames, verstärkter Mantlet sowie getrennten Recoil- und Energiezuführungen. Diese optischen Unterschiede leiten keine Schaden-, Masse-, Energie- oder Ballistikwerte ab. Schiffsgeometrie und M2-Aufnahmen gehören zu archivierten Jobs unter `jobs-old/` und sind nicht Teil der aktiven Referenzgruppe. Nicht referenzierte Builder-Reste im aktiven Buildermodul sind keine aktive Asset-Definition und keine Freigabe.
 
 ## 4. Job-gesteuertes Validierungsschema
 
-`scripts/blender/job_schema.py` ist die zentrale, Blender-unabhängige Schema-Instanz. Builder und Validator verwenden dieselben normalisierten Erwartungen. Es gibt **keine** generischen Verzweigungen nach Asset-ID oder `category == "ship"/"weapon"`. Fehlende Pflichtfelder, unbekannte Felder/Regeltypen, doppelte IDs, ungültige Vektoren oder widersprüchliche Rust-/Job-Angaben erzeugen `SchemaError`; der Validator meldet sie als Fehler und rät nicht.
+`scripts/blender/job_schema.py` ist die zentrale, Blender-unabhängige Schema-Instanz. Builder und Validator verwenden dieselben normalisierten Erwartungen. Es gibt **keine** generischen Verzweigungen nach Asset-ID. `category` steuert nur den dokumentierten Assembly-Audit-Umfang; Hardpoint-, Frame- und Provenienzschema bleiben davon unberührt. Fehlende Pflichtfelder, unbekannte Felder/Regeltypen, doppelte IDs, ungültige Vektoren oder widersprüchliche Rust-/Job-Angaben erzeugen `SchemaError`; der Validator meldet sie als Fehler und rät nicht.
 
 ### 4.1 Pflichtblock `validation`
 
@@ -116,7 +121,26 @@ Die folgenden Dateien sind **nur Schema-Beispiele, keine Assets und keine Gruppe
 - `scripts/blender/schema_examples/utility_module.schema-example.json`
 - `scripts/blender/schema_examples/rotating_missile_launcher.schema-example.json`
 
-`python3 scripts/blender/test_job_schema.py` prüft diese Beispiele, alle Referenz-Jobs und negative Schemafälle.
+Die Schema-/Negativtests laufen mit `python3 scripts/blender/test_job_schema.py`. Die Schürfer-Mount-Regression läuft zusätzlich im isolierten Blender-Prozess sowohl gegen die frisch gebaute Szene als auch gegen die gespeicherte Quelle:
+
+```bash
+blender --background --factory-startup --threads 1 --python-exit-code 1 \
+  --python scripts/blender/jobs/mining_capsule/test_miner_mounts.py
+blender --background --factory-startup --threads 1 --python-exit-code 1 \
+  --python scripts/blender/jobs/mining_capsule/test_miner_mounts.py -- --saved-source
+blender --background --factory-startup --threads 1 --python-exit-code 1 \
+  --python scripts/blender/jobs/mining_capsule/test_ellipsoid_ordering.py
+```
+
+Sie prüft in LOD0–LOD2 geschlossene Baugruppen und Kapselzustände, exakten Utility-Frame-Kontakt ohne Socket-Geometrie oberhalb der Mount-Ebene, physischen Socket-/Hüllenkontakt sowie einen 20-Unit-Strahlweg ab dem realen Mining-Muzzle-Offset 2,6. `test_ellipsoid_ordering.py` ist repo-lokal und prüft den produktiven `components.ellipsoid()`-Pfad einschließlich absichtlich dirty `-1`-BMesh-Indizes, wiederholter Erzeugung und unveränderter Normalen; es benötigt keine Scratch-Fixtures. Der Root-Test verwendet denselben produktiven `build_one(..., produce=False)`- und Exportpfad und verlangt genau einen Asset-Root in `ctx.common`, Source-Audit und jeder GLB-Szene. Das sind diskrete Geometrieprüfungen, keine kontinuierliche Kollisions-, Arc-, Runtime- oder Gerätefreigabe. Simulations-Frames bleiben unverändert; Hülle und echte Recesses werden an ihre Positionen angepasst.
+
+### 4.6 Kapsel-Anker, Loft-Recesses und Review-States
+
+- `validation.recesses` deklariert nicht destruktive Aussparungen als `box`, `cylinder` oder `loft_z`. Genau eines der Felder `hardpoint_id` oder `anchor_id` bindet den Cutter an einen vorhandenen Frame. Zylinder deklarieren optional `segments` (3–32); `loft_z` verlangt mindestens zwei geschlossene Sektionen mit strikt aufsteigendem `z`, positiven `hx`/`hy` und nichtnegativem `chamfer`. Modifier bleiben vor `EXPORT_Triangulate` unbeapplied; jeder deklarierte LOD muss eine echte Geometrieänderung zeigen.
+- `capsule_review` ist ein expliziter Top-level-Block für Schiffe. Er bindet `anchor_id`, eine vorläufige 3D-Trennrichtung, den Trennweg und diskrete Abtastanteile sowie Pflichtteile der getrennten Hülle. Pflicht-Views sind `capsule_closeup`, `capsule_separated`, `debug_collision_separated` und `debug_hardpoints` (mit Ankerlabels). Nur `attached` wird normal exportiert; `STATE__separated__...` bleibt editierbare Review-Geometrie und ist kein Runtime-State.
+- `closed_assembly_review: true` prüft bei einem eigenständigen Utility-Asset wie `utility.escape_capsule.scout` zusätzlich geschlossene Einzelmeshes, Duplikate und Kontaktgraph, obwohl der allgemeine Nicht-Schiffs-Audit `not_applicable` bleibt.
+- Der Scout-Pilot verwendet `ScoutCockpit.Interface.V1`, einen konturfolgenden `loft_z`-Cutter mit 0,025 World Units Spalt und die nominale 28-Unit-Baseline. Details und Beweisgrenzen stehen in `docs/escape-capsules.md`. Die BVH-Korridorprüfung ist diskret und beweist weder eine kontinuierliche Kollisionsfreiheit noch eine Trenn-/Bergungsmechanik.
+- Der Schürfer-Pilot verwendet `SchuerferBridgeCapsule.Interface.V1` und die vier exakten `MINER_HARDPOINTS`-Frames. Hülle und nicht destruktive Utility-/Turm-Recesses wurden an diese unveränderten Simulationskoordinaten angepasst; der Katalogeintrag bleibt trotzdem `Concept`. Die BVH-Korridorprüfung ist diskret und beweist weder kontinuierliche Kollisionsfreiheit noch eine Trenn-/Bergungsmechanik.
 
 ## 5. Reproduzierbarer Build
 
@@ -135,8 +159,8 @@ blender --background --factory-startup --threads 1 \
 blender --background --factory-startup --threads 1 \
   --python scripts/blender/inspect_sources.py -- --group reference
 
-# Initial nur einmal und seriell; spätere Gruppen ohne --write-root:
-python3 scripts/blender/finalize.py --group reference --write-root
+# Gruppe finalisieren, ohne den aktiven Root-Index zu überschreiben:
+python3 scripts/blender/finalize.py --group reference
 python3 scripts/blender/validate.py --group reference
 
 git diff --check
@@ -148,7 +172,7 @@ Ein einzelnes Asset ist für Iteration so baubar:
 ```bash
 blender --background --factory-startup --threads 1 \
   --python scripts/blender/build.py -- \
-  --job scripts/blender/jobs/reference/ship_m2_standard.json
+  --job scripts/blender/jobs/reference/turret_pulse_s.json
 ```
 
 Vor einem Gruppenvalidator-Lauf müssen alle Jobs der Gruppe gebaut und finalisiert sein. `--skip-previews` und `--skip-comparison` sind nur Debug-Optionen und erzeugen keinen abnahmefähigen Stand. Previews verwenden Cycles CPU mit festem Seed und einem Thread, damit kein GPU-Kontext nötig ist.
@@ -156,7 +180,7 @@ Vor einem Gruppenvalidator-Lauf müssen alle Jobs der Gruppe gebaut und finalisi
 Für MCP-Clients mit einem Zeitbudget von 60 Sekunden wird dieselbe Gruppe in kurze Aufrufe mit denselben Job- und Generatorpfaden geteilt:
 
 ```bash
-for job in ship_m2_standard turret_pulse_s turret_pulse_m turret_pulse_l; do
+for job in turret_pulse_s turret_pulse_m turret_pulse_l; do
   blender --background --factory-startup --threads 1 \
     --python scripts/blender/build.py -- \
     --job "scripts/blender/jobs/reference/${job}.json"
@@ -177,7 +201,7 @@ blend_file = "/tmp/navpoint-satellite-before-design.blend"
 code = """
 import sys
 sys.dont_write_bytecode = True
-sys.argv = ['blender', '--', '--job', 'scripts/blender/jobs/reference/ship_m2_standard.json']
+sys.argv = ['blender', '--', '--job', 'scripts/blender/jobs/reference/turret_pulse_s.json']
 __name__ = '__main__'
 path = '/home/gerd/navpoint/scripts/blender/build.py'
 __file__ = path
@@ -189,14 +213,22 @@ Für `inspect_sources.py` wird derselbe Weg mit dessen Dateipfad und `sys.argv =
 
 ## 6. Previews, Manifeste und Abnahme
 
-- Referenz-Standard: `three_quarter`, `side`, `debug_collision` und `debug_hardpoints`; jede Referenz-Turret-Größe: `three_quarter`; zusätzlich gemeinsamer Maßstabsvergleich S/M/L. Andere Gruppen deklarieren ihre Views über `required_views`. Die normalen Views verwenden Runtime-Materialien ohne Debugfarben. `debug_collision` ist eine Kollisions-only-Ansicht mit groben orangefarbenen Basiskanten, ohne Hull und ohne deren Mesh-Triangulation. `debug_hardpoints` zeigt die Hull mit einfarbigem Ghost-Material sowie die job-abgeleiteten Labels und Richtungspfeile, aber keine Kollision. PNGs sind 8-bit RGB ohne Alpha und in ihrer Auflösung optimiert. `png_utils.py` entfernt nach dem Rendern und beim Finalize flüchtige Datums-, Pfad- und Laufzeit-Metadaten, ohne IDAT/Pixel zu verändern.
+- Jede aktive Referenz-Turret-Größe: `three_quarter`; zusätzlich gemeinsamer Maßstabsvergleich S/M/L. Archivierte Schiffs-Views unter `assets/assets-old/previews/` sind Historie und keine aktuelle Abnahme. Andere Gruppen deklarieren ihre Views über `required_views`. Die normalen Views verwenden Runtime-Materialien ohne Debugfarben. `debug_collision` ist eine Kollisions-only-Ansicht mit groben orangefarbenen Basiskanten, ohne Hull und ohne deren Mesh-Triangulation. `debug_hardpoints` zeigt die Hull mit einfarbigem Ghost-Material sowie die job-abgeleiteten Hardpoint-/Ankerlabels und Richtungspfeile, aber keine Kollision. `debug_anchors` ist die entsprechende Anker-only-Ansicht. `capsule_closeup` fokussiert die angedockte Kapsel; `capsule_separated` und `debug_collision_separated` verwenden ausschließlich die gekennzeichnete Review-only-Geometrie des getrennten Zustands. PNGs sind 8-bit RGB ohne Alpha und in ihrer Auflösung optimiert. `png_utils.py` entfernt nach dem Rendern und beim Finalize flüchtige Datums-, Pfad- und Laufzeit-Metadaten, ohne IDAT/Pixel zu verändern.
 - Bilder werden tatsächlich mit `read_file` oder einem Bildwerkzeug gesichtet. Erst danach wird `assets/manifest.d/<gruppe>/visual-review.json` mit `status: passed`, vollständiger `reviewed_previews`-Liste, aktuellen normalisierten SHA-256-Werten und konkreten Notizen geschrieben. Ein gerendertes Bild allein ist kein Review.
 - Jeder Asset-Eintrag folgt `design.md` §5.5 und enthält stabile ID, `simulation_refs`, Status, `validation_schema_version`, editierbare `source`, `generator`, `output`, `content_hash`, sämtliche Output-Hashes, LOD-/Dreieckszahlen, Materialien, Hardpoints/Mounts/Pivots/Muzzles/Anchors, Bounds, Kollision, Herkunft/Lizenz und Verification-Verweise.
-- `assets/manifest.d/<gruppe>/*.asset.json` sind Job-Ergebnisse; `finalize.py` erzeugt daraus `manifest.json`. Die initiale `assets/manifest.json` indexiert nur die Referenz. Status `implemented` oder `runtime_verified` wird nicht allein durch Export, Build oder Preview vergeben.
-- Budgets kommen aus `validation.budget` des jeweiligen Jobs. Für die Referenz bleiben die design.md-Arbeitshypothesen Standard 8.000–20.000 und Waffen 300–2.000 LOD0-Dreiecke erhalten. Graybox-Abweichungen werden als Warnungen im Validator und Ergebnisbericht sichtbar ausgewiesen.
+- `assets/manifest.d/<gruppe>/*.asset.json` sind Job-Ergebnisse; `finalize.py` erzeugt daraus `manifest.json`. Der aktive Root-Index `assets/manifest.json` listet `reference`, `weapons`, `scout_capsule`, `skyboxes` und `mining_capsule`. `scout_capsule` enthält die beiden Graybox-Piloten `ship.m2.scout` und `utility.escape_capsule.scout`; `mining_capsule` enthält `ship.concept.11.schuerfer` und `utility.escape_capsule.schuerfer`. Die 33 älteren Schiffe sind nur über die Archivmetadaten und `assets/assets-old/file-inventory.json` zugeordnet, nicht als aktive Manifeste. Status `implemented` oder `runtime_verified` wird nicht allein durch Export, Build oder Preview vergeben.
+- Budgets kommen aus `validation.budget` des jeweiligen Jobs. Für die aktiven Referenzwaffen bleibt die design.md-Arbeitshypothese von 300–2.000 LOD0-Dreiecken erhalten. Die frühere Standard-Annahme von 8.000–20.000 gehört nur noch zum archivierten Schiffs-Job. Abweichungen vom job-deklarierten LOD0-Budget werden als Warnungen im Validator und Ergebnisbericht sichtbar ausgewiesen; die weiteren LOD1/LOD2-Richtwerte aus `design.md` werden separat in der Doku geführt. Beim Scout-Piloten betragen die gemessenen Werte 2.952/1.344/604 (LOD0/LOD1/LOD2); LOD2 liegt damit über der vorläufigen 250–550-Arbeitshypothese und ist in `docs/escape-capsules.md` ausdrücklich als offene Abweichung statt als Budgetfreigabe dokumentiert. Die eigenständige Kapsel misst 468/212/104.
 
-Der Validator prüft GLB-Struktur/Accessors/Indizes, endliche Daten und Bounds, Normalen und Degeneraten, angewandte Mesh-Transformationen sowie die job-deklarierten IDs, Rollen, Provenienz und Hierarchien aller fünf Frame-Familien. Simulations-Hardpoints werden gegen das im Job benannte Rust-Symbol geprüft, Concept-Hardpoints gegen ihre explizite Job-Definition. Hinzu kommen job-eigene Baugruppen/Sockets, Kollisionshüllen und -bounds, LOD-Zahlen, Budgets als Warnungen, Dateitypen, PNGs, Quellen-Persistenz und alle SHA-256. Er gleicht außerdem die finalen Runtime-/Preview-/Quellen-Hashes mit `visual-review.json` und `reproducibility.json` ab. Geprüft werden auch `git diff --check`, unveränderte Rust-/Simulationsdateien, Binärdateien außerhalb `assets/` und Backups/Caches.
+Der Validator prüft GLB-Struktur/Accessors/Indizes, endliche Daten und Bounds, Normalen und Degeneraten, angewandte Mesh-Transformationen sowie die job-deklarierten IDs, Rollen, Provenienz und Hierarchien aller fünf Frame-Familien. Simulations-Hardpoints werden gegen das im Job benannte Rust-Symbol geprüft, Concept-Hardpoints gegen ihre explizite Job-Definition. Hinzu kommen job-eigene Baugruppen/Sockets, Kollisionshüllen und -bounds, LOD-Zahlen, Budgets als Warnungen, Dateitypen, PNGs, Quellen-Persistenz und alle SHA-256. Er gleicht außerdem die finalen Runtime-/Preview-/Quellen-Hashes mit `visual-review.json` und `reproducibility.json` ab. Bei erweiterten Reproduzierbarkeitsreports sind Gruppen- und Test-Asset-Maps sowie der deklarierte Build-Input-Scope Pflicht; `comparison: A/B` oder `A/C` bestimmt den zu prüfenden zweiten Hash. Geprüft werden auch `git diff --check`, unveränderte Dateien unter `crates/simulation/`, Binärdateien außerhalb `assets/` und Backups/Caches. Änderungen am Game-Katalog und seinen Tests sind erlaubt, sofern die Simulation selbst unverändert bleibt und die gemeinsamen Regressionstests bestehen. Die Git-Prüfung betrachtet nur `git status` des aktuellen Working Trees; sie ersetzt keine Merge-Base-/Branch-Diff-Prüfung für bereits committete Änderungen.
 
-**Reproduzierbarkeitsgrenze:** Der dokumentierte Wiederholtest für `turret_pulse` zeigte bit-identische Runtime-GLBs und normalisierte PNGs; auch die beiden vor der Normalisierung abgefangenen Cycles-Rohbilder hatten identische Pixel, während ihre flüchtigen PNG-Metadaten und Roh-Hashes abwichen. Bei der späteren Schema-Verallgemeinerung wurden keine Assets neu gebaut; alle 28 BLEND-/GLB-/PNG-Hashes blieben nachweislich unverändert, und ein neuer Repeat-Test wird nicht behauptet. Blender-interne IDs/Serialisierungsreihenfolgen können dagegen den `.blend`-Container-Bytestrom verändern; eine bit-identische BLEND-Datei wird nicht versprochen und die Binärdatei wird nicht gepatcht. Maßgeblich sind Textgenerator, persistenter Reopen-Check und der jeweils manifestierte Quellen-Hash. Der Nachweis liegt in `assets/manifest.d/reference/reproducibility.json`.
+**Evidence-Feldnamen:** Die aktuellen Reports verwenden `comparison: A/B`, behalten aber aus Schema-Kompatibilitätsgründen die Legacy-Bezeichner `*_a_c`, `counts_a_c`, `generator_input_sha256_a_c` und `source_sha256_run_c`. Deren inhaltliche zweite Run-Bezeichnung ist dann B; die itemisierten Hash-Felder heißen korrekt `sha256_a` und `sha256_b`. `source_sha256_run_c` bezeichnet bei `comparison: A/B` ebenfalls Lauf B, nicht einen dritten Lauf. Der Validator leitet den erwarteten zweiten Schlüssel aus `comparison` ab und prüft Scope, aktuelle Datei-Hashes und Input-Hashes. Ältere A/C-Reports bleiben davon getrennt.
 
-**Offen bleiben:** Parent-Review, externe Lizenzentscheidung, verbindliche World-Einheiten/Meter-Zuordnung, Bevy-Integration und LOD-Distanzen sowie reale Viewer-/A15-Messungen. Aus Geometrie werden keine Schaden-, Masse-, Energie- oder Kompatibilitätswerte abgeleitet.
+**Reproduzierbarkeitsgrenze und offener Befund:** Der historische Wiederholtest für `turret_pulse` bei Commit `58b21478b1a4dfd72e29f93397669b86af11ef90` zeigte bit-identische Runtime-GLBs und normalisierte PNGs. Der isolierte Nachcheck vom 2026-12-26 mit Blender 5.2.3 ergab in zwei Builds A/B ebenfalls bit-identische Runtime-GLBs und PNGs, aber unterschiedliche BLEND-Container. Gegenüber dem aktiven Bestand sind die GLB-BIN-Payloads und die GLB-JSON-Inhalte nach Entfernung von `asset.generator` identisch; der Exportvermerk unterscheidet sich jedoch (aktiv v4.3.47, Repeat v5.2.41), weshalb die Datei-Hashes abweichen. Das aktive Preview unterscheidet sich in 220.856 Pixeln um höchstens 2 Kanalwerte. Außerdem passt der historische `source_sha256_after_repeat` nicht zur aktuellen aktiven Quelle; `validate.py --group reference` meldet deshalb derzeit genau diesen einen Fehler. Alle Messwerte und Hashes liegen in `assets/manifest.d/reference/reproducibility-review-2026-12-26.json`. Es wurden keine aktiven Waffen überschrieben und keine Hashes gepatcht. Vor einer grünen aktuellen Validierung ist eine ausdrückliche Entscheidung nötig: ältere Exportumgebung reproduzierbar fixieren oder den aktiven Bestand kontrolliert mit Blender 5.2.3 neu bauen, finalisieren und vollständig validieren. Eine bit-identische BLEND-Datei wird in keinem Fall versprochen.
+
+**Historischer Reproduzierbarkeitsbefund beim Scout-Piloten:** Zwei unabhängige volle A/B-Builds der Gruppe `scout_capsule` am 2026-12-26 ergaben vier von acht bytegleichen Runtime-GLBs und zehn von elf bytegleichen normalisierten PNGs; beide BLEND-Container unterschieden sich. Bei den vier abweichenden GLBs waren JSON, Positionen, Normalen und die Multimengen der Dreiecke gleich; nur die Dreiecksreihenfolge einzelner Ellipsoid-Meshes wich ab. Ein Kapsel-Preview wich in 15 von 307.200 Pixeln um höchstens einen Kanalwert ab. Die Messwerte bleiben in `assets/manifest.d/scout_capsule/reproducibility-review-2026-12-26.json` erhalten. Der spätere kontrollierte A/B-Lauf nach der Kanonisierung der Ellipsoid-Face-Reihenfolge ergab dagegen 8/8 bytegleiche GLBs und 11/11 bytegleiche PNGs bei 19 identischen Build-/Test-Inputs; der aktuelle Report liegt in `assets/manifest.d/scout_capsule/reproducibility.json`. BLEND-Container bleiben nicht bytegleich. Der Validator bestätigt 755 Checks; offen sind nur die beiden Checks zur erneuten Sichtprüfung der aktuellen finalen PNGs.
+
+**Aktueller Mining-Reproduzierbarkeitsstand:** Nach der unabhängigen Geometrie-Review wurde die nicht deterministische Face-Reihenfolge von `bmesh.ops.create_uvsphere` als Ursache des wiederholten 19-Pixel-Ausreißers in `debug_hardpoints.png` identifiziert. `components.ellipsoid` kanonisiert Vertices und Faces jetzt ohne Änderung der zyklischen Orientierung und verwendet explizite `enumerate()`-Indizes statt dirty `BMVert.index`. `test_ellipsoid_ordering.py` prüft repo-lokal den produktiven Ellipsoid-Pfad, dirty Indizes, wiederholte Erzeugung und die Normalen. Der anschließende frische A/B-Lauf ergab bei 21 identischen Mining-Build-/Test-Inputs 4/4 Schürfer-GLBs und 7/7 Schürfer-PNGs sowie gruppenweit 8/8 GLBs und 10/10 PNGs bytegleich. Der frühere Ausreißer umfasste 19 Pixel mit maximaler Kanalabweichung `[1,3,1]`. `assets/manifest.d/mining_capsule/reproducibility.json` itemisiert alle Hashes; BLEND-Container sind nicht bytegleich und `runtime_verified`/`device_tested` bleiben `false`. Der Validator bestätigt 870 Checks; offen sind nur die beiden Checks zur erneuten Sichtprüfung der aktuellen finalen PNGs.
+
+**Aktueller Waffen-Validierungsstand:** Nach den kontrollierten Rebuilds mit Blender 5.2.3 bestehen die persistenten `not_applicable`-Recess-Nachweise für alle 25 Waffen ohne deklarierte Recesses. Der frische A/B-Lauf ergab bei 42 identischen Build-/Test-Inputs 100/100 bytegleiche Runtime-GLBs und 25/25 bytegleiche PNGs; die BLEND-Container bleiben unterschiedlich. `validate.py --group weapons` meldet 6.456 bestandene Checks; offen sind nur die beiden Checks zur erneuten Sichtprüfung der aktuellen finalen PNGs. Die früheren 25 `no undeclared recess audit`-Fehler sind beseitigt, ohne Hashes nachträglich zu ändern. Geometrische Abweichungen von `design.md` §4.3 bleiben separate offene Reviewpunkte und sind durch Reproduzierbarkeit nicht als behoben nachgewiesen.
+
+**Code-Integration versus Laufzeitnachweis:** `crates/game/src/scout_asset.rs` referenziert Scout-LOD0–LOD2, `crates/game/src/miner_asset.rs` Schürfer-LOD0 und `crates/game/src/weapon_assets.rs` vier Waffen-GLBs. Das ist statisch nachgewiesene Game-Integration im Code, aber kein von diesem Asset-Validator ausgeführter Bevy-/Android-Lauf und kein `runtime_verified` oder `device_tested`. Offen bleiben daher reale Viewer-/A15-Messungen, die verbleibenden LOD-Distanzen und die vollständige Laufzeitabnahme; Parent-Review, externe Lizenzentscheidung und verbindliche World-Einheiten/Meter-Zuordnung bleiben ebenfalls offen. Aus Geometrie werden keine Schaden-, Masse-, Energie- oder Kompatibilitätswerte abgeleitet.

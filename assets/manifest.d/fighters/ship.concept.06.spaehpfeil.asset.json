@@ -1,0 +1,1075 @@
+{
+  "aliases": [
+    "spaehpfeil"
+  ],
+  "anchors": [
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "SpaehpfeilCockpit.Interface.V1",
+      "debug_label": "E0",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule",
+      "id": "escape_capsule",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        1.5,
+        -2.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.06.spaehpfeil",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "assembly_audit": {
+    "asset_id": "ship.concept.06.spaehpfeil",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            9.789748191833496,
+            2.5999999046325684,
+            14.062000274658203
+          ],
+          "min": [
+            -9.789748191833496,
+            -1.8503999710083008,
+            -11.600000381469727
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 51,
+        "contact_kind_counts": {
+          "embedded_volume": 3,
+          "surface_contact": 6,
+          "surface_intersection": 42
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 35
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            9.800000190734863,
+            2.5999999046325684,
+            14.062000274658203
+          ],
+          "min": [
+            -9.800000190734863,
+            -1.8503999710083008,
+            -11.600000381469727
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 48,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_contact": 6,
+          "surface_intersection": 38
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 33
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            9.800000190734863,
+            2.5999999046325684,
+            14.062000274658203
+          ],
+          "min": [
+            -9.800000190734863,
+            -1.7436000108718872,
+            -11.600000381469727
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 26,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_contact": 2,
+          "surface_intersection": 22
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 22
+      }
+    },
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "asset_id": "ship.concept.06.spaehpfeil",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        10.100000381469727,
+        2.6700000762939453,
+        14.142000198364258
+      ],
+      "min": [
+        -10.100000381469727,
+        -1.930400013923645,
+        -11.949999809265137
+      ]
+    },
+    "LOD0": {
+      "max": [
+        9.789748191833496,
+        2.5999999046325684,
+        14.062000274658203
+      ],
+      "min": [
+        -9.789748191833496,
+        -1.8503999710083008,
+        -11.600000381469727
+      ]
+    },
+    "LOD1": {
+      "max": [
+        9.800000190734863,
+        2.5999999046325684,
+        14.062000274658203
+      ],
+      "min": [
+        -9.800000190734863,
+        -1.8503999710083008,
+        -11.600000381469727
+      ]
+    },
+    "LOD2": {
+      "max": [
+        9.800000190734863,
+        2.5999999046325684,
+        14.062000274658203
+      ],
+      "min": [
+        -9.800000190734863,
+        -1.7436000108718872,
+        -11.600000381469727
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "capsule_states": {
+    "asset_id": "ship.concept.06.spaehpfeil",
+    "attached": {
+      "asset_id": "ship.concept.06.spaehpfeil",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              9.789748191833496,
+              2.5999999046325684,
+              14.062000274658203
+            ],
+            "min": [
+              -9.789748191833496,
+              -1.8503999710083008,
+              -11.600000381469727
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 51,
+          "contact_kind_counts": {
+            "embedded_volume": 3,
+            "surface_contact": 6,
+            "surface_intersection": 42
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 35
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              9.800000190734863,
+              2.5999999046325684,
+              14.062000274658203
+            ],
+            "min": [
+              -9.800000190734863,
+              -1.8503999710083008,
+              -11.600000381469727
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 48,
+          "contact_kind_counts": {
+            "embedded_volume": 4,
+            "surface_contact": 6,
+            "surface_intersection": 38
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 33
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              9.800000190734863,
+              2.5999999046325684,
+              14.062000274658203
+            ],
+            "min": [
+              -9.800000190734863,
+              -1.7436000108718872,
+              -11.600000381469727
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 26,
+          "contact_kind_counts": {
+            "embedded_volume": 2,
+            "surface_contact": 2,
+            "surface_intersection": 22
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 22
+        }
+      },
+      "review_state": "attached",
+      "runtime_export": true,
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "clearance": {
+      "direction_root_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "errors": [],
+      "hardpoint_positions_root_local": {
+        "ship.concept.06.spaehpfeil.F.0": [
+          0.0,
+          -0.25,
+          -10.2
+        ],
+        "ship.concept.06.spaehpfeil.U.0": [
+          -4.8,
+          0.88,
+          2.8
+        ],
+        "ship.concept.06.spaehpfeil.U.1": [
+          4.8,
+          0.88,
+          2.8
+        ]
+      },
+      "obstacle_parts": [
+        "LOD0__HULL__MainBody",
+        "LOD0__HULL__EngShroud",
+        "LOD0__HULL__EngNozzle",
+        "LOD0__HULL__EngGlow",
+        "LOD0__HULL__EngCollar",
+        "LOD0__HULL__SickleWingStbd",
+        "LOD0__HULL__SickleWingPort",
+        "LOD0__HULL__WingTipCapStbd",
+        "LOD0__HULL__WingTipCapPort",
+        "LOD0__HULL__SensorEyeBase",
+        "LOD0__HULL__SensorEyeLens",
+        "LOD0__HULL__SensorPodPort",
+        "LOD0__HULL__PodGlowPort",
+        "LOD0__HULL__SensorPodStbd",
+        "LOD0__HULL__PodGlowStbd",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.F.0__Backplate",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.F.0__Rail",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.F.0__Cheek_L",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.F.0__Cheek_R",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.U.0__Backplate",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.U.0__QuickConnect",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.U.0__Clamp_L",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.U.0__Clamp_R",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.U.1__Backplate",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.U.1__QuickConnect",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.U.1__Clamp_L",
+        "LOD0__BAY__ship.concept.06.spaehpfeil.U.1__Clamp_R"
+      ],
+      "overlaps": [],
+      "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+      "sample_fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "samples": [
+        {
+          "fraction": 0.25,
+          "offset_root_local": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.5,
+          "offset_root_local": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.75,
+          "offset_root_local": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 1.0,
+          "offset_root_local": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "overlap_count": 0
+        }
+      ],
+      "status": "passed",
+      "travel_world_units": 6.0
+    },
+    "collision": {
+      "attached": {
+        "bounds": {
+          "max": [
+            10.100000381469727,
+            2.6700000762939453,
+            14.142000198364258
+          ],
+          "min": [
+            -10.100000381469727,
+            -1.930400013923645,
+            -11.949999809265137
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.06.spaehpfeil__CoreHull",
+          "COL__ship.concept.06.spaehpfeil__Capsule"
+        ],
+        "review_state": "attached",
+        "status": "passed",
+        "triangles": 24
+      },
+      "separated": {
+        "bounds": {
+          "max": [
+            10.100000381469727,
+            2.5999999046325684,
+            14.142000198364258
+          ],
+          "min": [
+            -10.100000381469727,
+            -1.930400013923645,
+            -11.949999809265137
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.06.spaehpfeil__CoreHull"
+        ],
+        "review_state": "separated",
+        "status": "passed",
+        "triangles": 12
+      }
+    },
+    "errors": [],
+    "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+    "required_separated_parts": {
+      "missing": [],
+      "parts": {
+        "LOD0": [
+          "LOD0__SEPARATED__Bulkhead",
+          "LOD0__SEPARATED__BulkheadRib_L",
+          "LOD0__SEPARATED__BulkheadRib_R"
+        ],
+        "LOD1": [
+          "LOD1__SEPARATED__Bulkhead",
+          "LOD1__SEPARATED__BulkheadRib_L",
+          "LOD1__SEPARATED__BulkheadRib_R"
+        ],
+        "LOD2": [
+          "LOD2__SEPARATED__Bulkhead"
+        ]
+      },
+      "required": [
+        "SEPARATED__Bulkhead"
+      ],
+      "status": "passed"
+    },
+    "runtime_mechanics_implemented": false,
+    "schema_version": 1,
+    "separated": {
+      "asset_id": "ship.concept.06.spaehpfeil",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              9.789748191833496,
+              2.5999999046325684,
+              14.062000274658203
+            ],
+            "min": [
+              -9.789748191833496,
+              -1.8503999710083008,
+              -11.600000381469727
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 40,
+          "contact_kind_counts": {
+            "embedded_volume": 3,
+            "surface_contact": 6,
+            "surface_intersection": 31
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 30
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              9.800000190734863,
+              2.5999999046325684,
+              14.062000274658203
+            ],
+            "min": [
+              -9.800000190734863,
+              -1.8503999710083008,
+              -11.600000381469727
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 41,
+          "contact_kind_counts": {
+            "embedded_volume": 4,
+            "surface_contact": 6,
+            "surface_intersection": 31
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 30
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              9.800000190734863,
+              2.5999999046325684,
+              14.062000274658203
+            ],
+            "min": [
+              -9.800000190734863,
+              -1.7436000108718872,
+              -11.600000381469727
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 21,
+          "contact_kind_counts": {
+            "embedded_volume": 2,
+            "surface_contact": 2,
+            "surface_intersection": 17
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 19
+        }
+      },
+      "review_state": "separated",
+      "runtime_export": false,
+      "schema_version": 1,
+      "source_collections": {
+        "LOD0": "STATE__separated__LOD0__ship.concept.06.spaehpfeil",
+        "LOD1": "STATE__separated__LOD1__ship.concept.06.spaehpfeil",
+        "LOD2": "STATE__separated__LOD2__ship.concept.06.spaehpfeil"
+      },
+      "status": "passed"
+    },
+    "status": "passed"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.06.spaehpfeil__CoreHull",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.06.spaehpfeil__Capsule",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/fighters/ship.concept.06.spaehpfeil_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "cec804b1ca0bce7e502fa06fd2929a3ec4867a3b85b9abb25e4ee153d17143ed",
+    "triangles": 24
+  },
+  "content_hash": "294de476c380d7694c07b51ea2a5ffb17d8ee5c803caae2259f7df6ea6adc3a1",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Individuelles Design (G - Gleitform, Maßstab 1.0x -> 23.0u): 23u Langstrecken-Aufklärer mit großem Einzelantrieb, Sichel-Winglets und Sensor-Auge.",
+      "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+      "Integrierte Cockpit-Rettungskapsel (SpaehpfeilCockpit.Interface.V1, gepaart mit utility.escape_capsule.spaehpfeil); Trennung vorläufig entlang +Y.",
+      "Gestaffelte Maßstabskurve abgeleitet aus crates/game/src/model_catalog/data.rs."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/fighters/ship_concept_06_spaehpfeil.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "F0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.06.spaehpfeil.F.0",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.06.spaehpfeil.F.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        -0.25,
+        -10.2
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "U0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.06.spaehpfeil.U.0",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.06.spaehpfeil.U.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -4.8,
+        0.88,
+        2.8
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "U1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.06.spaehpfeil.U.1",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.06.spaehpfeil.U.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        4.8,
+        0.88,
+        2.8
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod0.glb",
+      "sha256": "294de476c380d7694c07b51ea2a5ffb17d8ee5c803caae2259f7df6ea6adc3a1",
+      "triangles": 2050,
+      "vertices": 1095
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod1.glb",
+      "sha256": "9899f586f6aa8757bc4055b2415cc945ee886ead3ea203bda08bc3235537b448",
+      "triangles": 980,
+      "vertices": 556
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod2.glb",
+      "sha256": "8066350e445ace97599f250c3c73eac4996ad7e576cdf921f639b5ca4647ffe4",
+      "triangles": 702,
+      "vertices": 395
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#6B7580",
+        "emission_strength": 0.0,
+        "metallic": 0.3,
+        "name": "NP_BattleSteel",
+        "role": "steel",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#6A4C9C",
+        "emission_strength": 0.0,
+        "metallic": 0.4,
+        "name": "NP_DeepViolet",
+        "role": "violet",
+        "roughness": 0.34
+      },
+      {
+        "base_color_hex": "#2FA58A",
+        "emission_strength": 1.6,
+        "metallic": 0.1,
+        "name": "NP_EmeraldGlow",
+        "role": "emerald",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#E4E6EE",
+        "emission_strength": 0.0,
+        "metallic": 0.35,
+        "name": "NP_PearlWhite",
+        "role": "pearl",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 138544,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 17,
+      "sha256": "294de476c380d7694c07b51ea2a5ffb17d8ee5c803caae2259f7df6ea6adc3a1",
+      "source": "assets/blender/fighters/ship.concept.06.spaehpfeil.blend",
+      "source_part_count": 35
+    },
+    {
+      "bytes": 73648,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 17,
+      "sha256": "9899f586f6aa8757bc4055b2415cc945ee886ead3ea203bda08bc3235537b448",
+      "source": "assets/blender/fighters/ship.concept.06.spaehpfeil.blend",
+      "source_part_count": 33
+    },
+    {
+      "bytes": 54712,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 13,
+      "sha256": "8066350e445ace97599f250c3c73eac4996ad7e576cdf921f639b5ca4647ffe4",
+      "source": "assets/blender/fighters/ship.concept.06.spaehpfeil.blend",
+      "source_part_count": 22
+    },
+    {
+      "bytes": 4024,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/fighters/ship.concept.06.spaehpfeil_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 2,
+      "sha256": "cec804b1ca0bce7e502fa06fd2929a3ec4867a3b85b9abb25e4ee153d17143ed",
+      "source": "assets/blender/fighters/ship.concept.06.spaehpfeil.blend",
+      "source_part_count": 2
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 230291,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.three_quarter.png",
+      "review_state": "attached",
+      "sha256": "d0e81cb5f87ff4da613126733c6b8814e9453e8df5f71c70b03e64afa217c6c7",
+      "source": [
+        "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 224959,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.side.png",
+      "review_state": "attached",
+      "sha256": "492e9fa39b94ec7d03189b8ccd1a1c47e16e60b15edba9159125e3e047669348",
+      "source": [
+        "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 658546,
+      "collision_display": "not_included",
+      "focus_contains": "CAPSULE__",
+      "height": 512,
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.capsule_closeup.png",
+      "review_state": "attached",
+      "sha256": "1a6c22342ad53fa889c729a00da2d799c022e6d63aefae1f7a145880ed6ae345",
+      "source": [
+        "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
+      ],
+      "view": "capsule_closeup",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768
+    },
+    {
+      "bytes": 298267,
+      "collision_display": "not_included",
+      "height": 512,
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.capsule_separated.png",
+      "review_state": "separated",
+      "sha256": "a86c1e27af1029222ab7a8e207a0f7bea9349f92b1b20b1c0623152547c0ed67",
+      "source": [
+        "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
+      ],
+      "view": "capsule_separated",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 768
+    },
+    {
+      "bytes": 192395,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.debug_collision.png",
+      "review_state": "attached",
+      "sha256": "cc74da71ebb1d228fc7c18c85d951d4cc8f1df3d827b63e8e0a57022c7f7100f",
+      "source": [
+        "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 187804,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.debug_collision_separated.png",
+      "review_state": "separated",
+      "sha256": "b02d06e2d54aba955b7ef9b7221ddac2abe4437a1237ae1a6ce36b79fec00b47",
+      "source": [
+        "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
+      ],
+      "view": "debug_collision_separated",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "anchor_labels": [
+        "E0"
+      ],
+      "bytes": 220506,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "F0",
+        "U0",
+        "U1"
+      ],
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.debug_hardpoints.png",
+      "review_state": "attached",
+      "sha256": "04f127bb910bc579fa8debdd643536b96e23608fe79d204f52459a12d6c94cb7",
+      "source": [
+        "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    }
+  ],
+  "recess_audit": [
+    {
+      "anchor_id": "escape_capsule",
+      "cutter": "CUT__spaehpfeil_capsule_bay",
+      "id": "spaehpfeil_capsule_bay",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "simulation_refs": [
+    "ship.concept.06.spaehpfeil",
+    "jaeger",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "source": "assets/blender/fighters/ship.concept.06.spaehpfeil.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.06.spaehpfeil__CoreHull",
+      "COL__ship.concept.06.spaehpfeil__Capsule"
+    ],
+    "construction_objects": [
+      "CUT__spaehpfeil_capsule_bay"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.06.spaehpfeil",
+        "role": "asset_root"
+      },
+      {
+        "name": "ship.concept.06.spaehpfeil.F.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.06.spaehpfeil.U.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.06.spaehpfeil.U.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "CAPSULE",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule",
+        "role": "anchor"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 112,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 12,
+    "unapplied_recess_boolean_modifiers": 3,
+    "unapplied_triangulate_modifiers": 112
+  },
+  "source_sha256": "508864896380436e326f114177cb0cd172ddf4313b0594c076b2fac7834440a6",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

@@ -1,0 +1,1684 @@
+{
+  "aliases": [
+    "konvoischild"
+  ],
+  "anchors": [
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+      "debug_label": "E0",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule",
+      "id": "escape_capsule",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -6.48,
+        8.532,
+        47.52
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.17.konvoischild",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+      "debug_label": "E1",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule_1",
+      "id": "escape_capsule_1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        6.48,
+        8.532,
+        47.52
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.17.konvoischild",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "assembly_audit": {
+    "asset_id": "ship.concept.17.konvoischild",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            27.337499618530273,
+            25.09872055053711,
+            90.9197998046875
+          ],
+          "min": [
+            -27.337499618530273,
+            -6.885000228881836,
+            -79.91999816894531
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 179,
+        "contact_kind_counts": {
+          "embedded_volume": 11,
+          "surface_contact": 6,
+          "surface_intersection": 162
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 106
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            27.337499618530273,
+            25.09872055053711,
+            90.9197998046875
+          ],
+          "min": [
+            -27.337499618530273,
+            -6.885000228881836,
+            -79.91999816894531
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 154,
+        "contact_kind_counts": {
+          "embedded_volume": 10,
+          "surface_contact": 6,
+          "surface_intersection": 138
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 92
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            27.337499618530273,
+            25.09872055053711,
+            90.9197998046875
+          ],
+          "min": [
+            -27.337499618530273,
+            -6.885000228881836,
+            -79.91999816894531
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 75,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_contact": 2,
+          "surface_intersection": 71
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 58
+      }
+    },
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "asset_id": "ship.concept.17.konvoischild",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        27.417499542236328,
+        25.650001525878906,
+        90.99980163574219
+      ],
+      "min": [
+        -27.417499542236328,
+        -8.369999885559082,
+        -84.375
+      ]
+    },
+    "LOD0": {
+      "max": [
+        27.337499618530273,
+        25.09872055053711,
+        90.9197998046875
+      ],
+      "min": [
+        -27.337499618530273,
+        -6.885000228881836,
+        -79.91999816894531
+      ]
+    },
+    "LOD1": {
+      "max": [
+        27.337499618530273,
+        25.09872055053711,
+        90.9197998046875
+      ],
+      "min": [
+        -27.337499618530273,
+        -6.885000228881836,
+        -79.91999816894531
+      ]
+    },
+    "LOD2": {
+      "max": [
+        27.337499618530273,
+        25.09872055053711,
+        90.9197998046875
+      ],
+      "min": [
+        -27.337499618530273,
+        -6.885000228881836,
+        -79.91999816894531
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "capsule_states": {
+    "asset_id": "ship.concept.17.konvoischild",
+    "attached": {
+      "asset_id": "ship.concept.17.konvoischild",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              27.337499618530273,
+              25.09872055053711,
+              90.9197998046875
+            ],
+            "min": [
+              -27.337499618530273,
+              -6.885000228881836,
+              -79.91999816894531
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 179,
+          "contact_kind_counts": {
+            "embedded_volume": 11,
+            "surface_contact": 6,
+            "surface_intersection": 162
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 106
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              27.337499618530273,
+              25.09872055053711,
+              90.9197998046875
+            ],
+            "min": [
+              -27.337499618530273,
+              -6.885000228881836,
+              -79.91999816894531
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 154,
+          "contact_kind_counts": {
+            "embedded_volume": 10,
+            "surface_contact": 6,
+            "surface_intersection": 138
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 92
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              27.337499618530273,
+              25.09872055053711,
+              90.9197998046875
+            ],
+            "min": [
+              -27.337499618530273,
+              -6.885000228881836,
+              -79.91999816894531
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 75,
+          "contact_kind_counts": {
+            "embedded_volume": 2,
+            "surface_contact": 2,
+            "surface_intersection": 71
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 58
+        }
+      },
+      "review_state": "attached",
+      "runtime_export": true,
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "clearance": {
+      "direction_root_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "errors": [],
+      "hardpoint_positions_root_local": {
+        "ship.concept.17.konvoischild.M.0": [
+          -4.86,
+          9.315,
+          -33.75
+        ],
+        "ship.concept.17.konvoischild.M.1": [
+          4.86,
+          9.315,
+          -33.75
+        ],
+        "ship.concept.17.konvoischild.T.0": [
+          -19.98,
+          9.855,
+          30.24
+        ],
+        "ship.concept.17.konvoischild.T.1": [
+          19.98,
+          9.855,
+          30.24
+        ],
+        "ship.concept.17.konvoischild.T.2": [
+          -19.98,
+          9.855,
+          6.48
+        ],
+        "ship.concept.17.konvoischild.T.3": [
+          19.98,
+          9.855,
+          6.48
+        ],
+        "ship.concept.17.konvoischild.T.4": [
+          0.0,
+          7.425,
+          -56.16
+        ],
+        "ship.concept.17.konvoischild.T.5": [
+          0.0,
+          8.235,
+          68.58
+        ],
+        "ship.concept.17.konvoischild.U.0": [
+          0.0,
+          24.84,
+          14.85
+        ],
+        "ship.concept.17.konvoischild.U.1": [
+          0.0,
+          8.316,
+          56.7
+        ]
+      },
+      "obstacle_parts": [
+        "LOD0__HULL__MainBody",
+        "LOD0__HULL__AegisBase",
+        "LOD0__HULL__BridgeVisorBridgeDeck",
+        "LOD0__HULL__BridgeVisorGlass",
+        "LOD0__HULL__BridgeVisorUpperDeck",
+        "LOD0__HULL__BridgeVisorUpperGlass",
+        "LOD0__HULL__BridgeVisorWingPort",
+        "LOD0__HULL__BridgeVisorWingStbd",
+        "LOD0__HULL__BridgeVisorSensorBar",
+        "LOD0__HULL__RadarPyramid",
+        "LOD0__HULL__AegisArrayPort",
+        "LOD0__HULL__AegisArrayStbd",
+        "LOD0__HULL__AegisArrayFwd",
+        "LOD0__HULL__ShoulderSponsonPort",
+        "LOD0__HULL__ShoulderStripePort",
+        "LOD0__HULL__ShoulderSponsonStbd",
+        "LOD0__HULL__ShoulderStripeStbd",
+        "LOD0__HULL__ForeVlsArmor",
+        "LOD0__HULL__AftRadBasePort",
+        "LOD0__HULL__AftRadFinPort_0",
+        "LOD0__HULL__AftRadFinPort_1",
+        "LOD0__HULL__AftRadFinPort_2",
+        "LOD0__HULL__AftRadFinPort_3",
+        "LOD0__HULL__AftRadFinPort_4",
+        "LOD0__HULL__AftRadBaseStbd",
+        "LOD0__HULL__AftRadFinStbd_0",
+        "LOD0__HULL__AftRadFinStbd_1",
+        "LOD0__HULL__AftRadFinStbd_2",
+        "LOD0__HULL__AftRadFinStbd_3",
+        "LOD0__HULL__AftRadFinStbd_4",
+        "LOD0__HULL__EngShroudPort",
+        "LOD0__HULL__EngNozzlePort",
+        "LOD0__HULL__EngGlowPort",
+        "LOD0__HULL__EngCollarPort",
+        "LOD0__HULL__EngShroudStbd",
+        "LOD0__HULL__EngNozzleStbd",
+        "LOD0__HULL__EngGlowStbd",
+        "LOD0__HULL__EngCollarStbd",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.0__RecessLip",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.0__SlewBearing",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.0__BayFloor",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.1__RecessLip",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.1__SlewBearing",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.1__BayFloor",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.2__RecessLip",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.2__SlewBearing",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.2__BayFloor",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.3__RecessLip",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.3__SlewBearing",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.3__BayFloor",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.4__RecessLip",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.4__SlewBearing",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.4__BayFloor",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.5__RecessLip",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.5__SlewBearing",
+        "LOD0__BAY__ship.concept.17.konvoischild.T.5__BayFloor",
+        "LOD0__BAY__ship.concept.17.konvoischild.M.0__LauncherBay",
+        "LOD0__BAY__ship.concept.17.konvoischild.M.0__BlastFrame",
+        "LOD0__BAY__ship.concept.17.konvoischild.M.0__Rail_L",
+        "LOD0__BAY__ship.concept.17.konvoischild.M.0__Rail_R",
+        "LOD0__BAY__ship.concept.17.konvoischild.M.1__LauncherBay",
+        "LOD0__BAY__ship.concept.17.konvoischild.M.1__BlastFrame",
+        "LOD0__BAY__ship.concept.17.konvoischild.M.1__Rail_L",
+        "LOD0__BAY__ship.concept.17.konvoischild.M.1__Rail_R",
+        "LOD0__BAY__ship.concept.17.konvoischild.U.0__Backplate",
+        "LOD0__BAY__ship.concept.17.konvoischild.U.0__QuickConnect",
+        "LOD0__BAY__ship.concept.17.konvoischild.U.0__Clamp_L",
+        "LOD0__BAY__ship.concept.17.konvoischild.U.0__Clamp_R",
+        "LOD0__BAY__ship.concept.17.konvoischild.U.1__Backplate",
+        "LOD0__BAY__ship.concept.17.konvoischild.U.1__QuickConnect",
+        "LOD0__BAY__ship.concept.17.konvoischild.U.1__Clamp_L",
+        "LOD0__BAY__ship.concept.17.konvoischild.U.1__Clamp_R"
+      ],
+      "overlaps": [],
+      "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+      "sample_fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "samples": [
+        {
+          "fraction": 0.25,
+          "offset_root_local": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.5,
+          "offset_root_local": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.75,
+          "offset_root_local": [
+            0.0,
+            12.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 1.0,
+          "offset_root_local": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "overlap_count": 0
+        }
+      ],
+      "status": "passed",
+      "travel_world_units": 16.0
+    },
+    "collision": {
+      "attached": {
+        "bounds": {
+          "max": [
+            27.417499542236328,
+            25.650001525878906,
+            90.99980163574219
+          ],
+          "min": [
+            -27.417499542236328,
+            -8.369999885559082,
+            -84.375
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.17.konvoischild__CoreHull",
+          "COL__ship.concept.17.konvoischild__Capsule",
+          "COL__ship.concept.17.konvoischild__Capsule_1"
+        ],
+        "review_state": "attached",
+        "status": "passed",
+        "triangles": 36
+      },
+      "separated": {
+        "bounds": {
+          "max": [
+            27.417499542236328,
+            25.650001525878906,
+            90.99980163574219
+          ],
+          "min": [
+            -27.417499542236328,
+            -8.369999885559082,
+            -84.375
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.17.konvoischild__CoreHull"
+        ],
+        "review_state": "separated",
+        "status": "passed",
+        "triangles": 12
+      }
+    },
+    "errors": [],
+    "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+    "required_separated_parts": {
+      "missing": [],
+      "parts": {
+        "LOD0": [
+          "LOD0__SEPARATED__Bulkhead",
+          "LOD0__SEPARATED__BulkheadRib_1_L",
+          "LOD0__SEPARATED__BulkheadRib_1_R",
+          "LOD0__SEPARATED__BulkheadRib_L",
+          "LOD0__SEPARATED__BulkheadRib_R",
+          "LOD0__SEPARATED__Bulkhead_1"
+        ],
+        "LOD1": [
+          "LOD1__SEPARATED__Bulkhead",
+          "LOD1__SEPARATED__BulkheadRib_1_L",
+          "LOD1__SEPARATED__BulkheadRib_1_R",
+          "LOD1__SEPARATED__BulkheadRib_L",
+          "LOD1__SEPARATED__BulkheadRib_R",
+          "LOD1__SEPARATED__Bulkhead_1"
+        ],
+        "LOD2": [
+          "LOD2__SEPARATED__Bulkhead",
+          "LOD2__SEPARATED__Bulkhead_1"
+        ]
+      },
+      "required": [
+        "SEPARATED__Bulkhead"
+      ],
+      "status": "passed"
+    },
+    "runtime_mechanics_implemented": false,
+    "schema_version": 1,
+    "separated": {
+      "asset_id": "ship.concept.17.konvoischild",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              27.337499618530273,
+              25.09872055053711,
+              90.9197998046875
+            ],
+            "min": [
+              -27.337499618530273,
+              -6.885000228881836,
+              -79.91999816894531
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 117,
+          "contact_kind_counts": {
+            "embedded_volume": 11,
+            "surface_contact": 2,
+            "surface_intersection": 104
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 78
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              27.337499618530273,
+              25.09872055053711,
+              90.9197998046875
+            ],
+            "min": [
+              -27.337499618530273,
+              -6.885000228881836,
+              -79.91999816894531
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 103,
+          "contact_kind_counts": {
+            "embedded_volume": 9,
+            "surface_contact": 2,
+            "surface_intersection": 92
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 72
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              27.337499618530273,
+              25.09872055053711,
+              90.9197998046875
+            ],
+            "min": [
+              -27.337499618530273,
+              -6.885000228881836,
+              -79.91999816894531
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 51,
+          "contact_kind_counts": {
+            "embedded_volume": 2,
+            "surface_contact": 2,
+            "surface_intersection": 47
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 42
+        }
+      },
+      "review_state": "separated",
+      "runtime_export": false,
+      "schema_version": 1,
+      "source_collections": {
+        "LOD0": "STATE__separated__LOD0__ship.concept.17.konvoischild",
+        "LOD1": "STATE__separated__LOD1__ship.concept.17.konvoischild",
+        "LOD2": "STATE__separated__LOD2__ship.concept.17.konvoischild"
+      },
+      "status": "passed"
+    },
+    "status": "passed"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.17.konvoischild__CoreHull",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.17.konvoischild__Capsule",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.17.konvoischild__Capsule_1",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/frigates/ship.concept.17.konvoischild_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "7760b1743b706b1687ae11f7404e523e3dc251decc26f08ff99f95e54cc7ac6b",
+    "triangles": 36
+  },
+  "content_hash": "1d3c7268b1402a1fe6fef12690f8e3f46e9a88d2c6cb6b68c281c4ec81f9454d",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Individuelles Design (B - Bogenpanzer, Maßstab 2.7x -> 162.0u): 60u Aegis-Eskortfregatte mit Radarpyramide, Vorderdeck-Startern und Schulter-Sponson-Türmen.",
+      "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+      "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/frigates/ship_concept_17_konvoischild.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T0",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.17.konvoischild.T.0",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.17.konvoischild.T.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -19.98,
+        9.855,
+        30.24
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T1",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.17.konvoischild.T.1",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.17.konvoischild.T.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        19.98,
+        9.855,
+        30.24
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T2",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.17.konvoischild.T.2",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.17.konvoischild.T.2",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -19.98,
+        9.855,
+        6.48
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T3",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.17.konvoischild.T.3",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.17.konvoischild.T.3",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        19.98,
+        9.855,
+        6.48
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T4",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.17.konvoischild.T.4",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.17.konvoischild.T.4",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        7.425,
+        -56.16
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T5",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.17.konvoischild.T.5",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.17.konvoischild.T.5",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        8.235,
+        68.58
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "M0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.17.konvoischild.M.0",
+      "hardpoint_type": "Missile",
+      "id": "ship.concept.17.konvoischild.M.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -4.86,
+        9.315,
+        -33.75
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "M1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.17.konvoischild.M.1",
+      "hardpoint_type": "Missile",
+      "id": "ship.concept.17.konvoischild.M.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        4.86,
+        9.315,
+        -33.75
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "U0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.17.konvoischild.U.0",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.17.konvoischild.U.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        24.84,
+        14.85
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "U1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.17.konvoischild.U.1",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.17.konvoischild.U.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        8.316,
+        56.7
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/frigates/ship.concept.17.konvoischild.lod0.glb",
+      "sha256": "1d3c7268b1402a1fe6fef12690f8e3f46e9a88d2c6cb6b68c281c4ec81f9454d",
+      "triangles": 7104,
+      "vertices": 3740
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/frigates/ship.concept.17.konvoischild.lod1.glb",
+      "sha256": "df1cf9b43574fea8f4bda41c3a2c06ac4a30bcaac6ef15b7fcf8dd56376d0ecf",
+      "triangles": 3104,
+      "vertices": 1712
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/frigates/ship.concept.17.konvoischild.lod2.glb",
+      "sha256": "b5bb29b0d2394c04597024437a8435cd8fcbc7d759b3454f4626a39c7a494c7d",
+      "triangles": 2208,
+      "vertices": 1208
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#6B7580",
+        "emission_strength": 0.0,
+        "metallic": 0.3,
+        "name": "NP_BattleSteel",
+        "role": "steel",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#C23B2E",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HostileRed",
+        "role": "red",
+        "roughness": 0.55
+      },
+      {
+        "base_color_hex": "#E4E6EE",
+        "emission_strength": 0.0,
+        "metallic": 0.35,
+        "name": "NP_PearlWhite",
+        "role": "pearl",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/frigates/ship.concept.17.konvoischild.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 407244,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/frigates/ship.concept.17.konvoischild.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 37,
+      "sha256": "1d3c7268b1402a1fe6fef12690f8e3f46e9a88d2c6cb6b68c281c4ec81f9454d",
+      "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
+      "source_part_count": 106
+    },
+    {
+      "bytes": 187900,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/frigates/ship.concept.17.konvoischild.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 37,
+      "sha256": "df1cf9b43574fea8f4bda41c3a2c06ac4a30bcaac6ef15b7fcf8dd56376d0ecf",
+      "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
+      "source_part_count": 92
+    },
+    {
+      "bytes": 138216,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/frigates/ship.concept.17.konvoischild.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 29,
+      "sha256": "b5bb29b0d2394c04597024437a8435cd8fcbc7d759b3454f4626a39c7a494c7d",
+      "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
+      "source_part_count": 58
+    },
+    {
+      "bytes": 5820,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/frigates/ship.concept.17.konvoischild_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 3,
+      "sha256": "7760b1743b706b1687ae11f7404e523e3dc251decc26f08ff99f95e54cc7ac6b",
+      "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
+      "source_part_count": 3
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 243525,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/frigates/ship.concept.17.konvoischild.three_quarter.png",
+      "review_state": "attached",
+      "sha256": "c96ac644582a37391aa1cdfc88d0c3d0dda98193c0d1d109820a712668e9c71d",
+      "source": [
+        "assets/blender/frigates/ship.concept.17.konvoischild.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 213345,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/frigates/ship.concept.17.konvoischild.side.png",
+      "review_state": "attached",
+      "sha256": "1b1c55ba2f788dfd519ab14f68d44b27e61b0913235c5b31340755be7f236f5a",
+      "source": [
+        "assets/blender/frigates/ship.concept.17.konvoischild.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 563764,
+      "collision_display": "not_included",
+      "focus_contains": "CAPSULE__",
+      "height": 512,
+      "path": "assets/previews/frigates/ship.concept.17.konvoischild.capsule_closeup.png",
+      "review_state": "attached",
+      "sha256": "e261b6c2f84b50edda43689d78fca62c70bc863cc9f02ab326ff5c3dc5330ac0",
+      "source": [
+        "assets/blender/frigates/ship.concept.17.konvoischild.blend"
+      ],
+      "view": "capsule_closeup",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768
+    },
+    {
+      "bytes": 314240,
+      "collision_display": "not_included",
+      "height": 512,
+      "path": "assets/previews/frigates/ship.concept.17.konvoischild.capsule_separated.png",
+      "review_state": "separated",
+      "sha256": "574cbcc83ba25052b44c52affebf05062048175f3483d701a39b137e89351175",
+      "source": [
+        "assets/blender/frigates/ship.concept.17.konvoischild.blend"
+      ],
+      "view": "capsule_separated",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 768
+    },
+    {
+      "bytes": 203795,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/frigates/ship.concept.17.konvoischild.debug_collision.png",
+      "review_state": "attached",
+      "sha256": "38f8c9470d440936c762f616772f8bff376173fa0cf00315c612a348d2494b84",
+      "source": [
+        "assets/blender/frigates/ship.concept.17.konvoischild.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 200314,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/frigates/ship.concept.17.konvoischild.debug_collision_separated.png",
+      "review_state": "separated",
+      "sha256": "99186d100f54198c4fe8c51f9792f030f538afa21a8fd9f1fd35423bf8895008",
+      "source": [
+        "assets/blender/frigates/ship.concept.17.konvoischild.blend"
+      ],
+      "view": "debug_collision_separated",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "anchor_labels": [
+        "E0",
+        "E1"
+      ],
+      "bytes": 265087,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "M0",
+        "M1",
+        "U0",
+        "U1"
+      ],
+      "height": 480,
+      "path": "assets/previews/frigates/ship.concept.17.konvoischild.debug_hardpoints.png",
+      "review_state": "attached",
+      "sha256": "55b47cd7cae29e9ae5b4ee289ea4cf40e176c3e2524422eeb160f41af2f907b5",
+      "source": [
+        "assets/blender/frigates/ship.concept.17.konvoischild.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    }
+  ],
+  "recess_audit": [
+    {
+      "cutter": "CUT__konv_t0_port",
+      "hardpoint_id": "ship.concept.17.konvoischild.T.0",
+      "id": "konv_t0_port",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__ShoulderSponsonPort"
+          ],
+          "targets": [
+            "LOD0__HULL__ShoulderSponsonPort"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__ShoulderSponsonPort"
+          ],
+          "targets": [
+            "LOD1__HULL__ShoulderSponsonPort"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__ShoulderSponsonPort"
+          ],
+          "targets": [
+            "LOD2__HULL__ShoulderSponsonPort"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__konv_t1_stbd",
+      "hardpoint_id": "ship.concept.17.konvoischild.T.1",
+      "id": "konv_t1_stbd",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__ShoulderSponsonStbd"
+          ],
+          "targets": [
+            "LOD0__HULL__ShoulderSponsonStbd"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__ShoulderSponsonStbd"
+          ],
+          "targets": [
+            "LOD1__HULL__ShoulderSponsonStbd"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__ShoulderSponsonStbd"
+          ],
+          "targets": [
+            "LOD2__HULL__ShoulderSponsonStbd"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__konv_t2_fwd_port",
+      "hardpoint_id": "ship.concept.17.konvoischild.T.2",
+      "id": "konv_t2_fwd_port",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__ShoulderSponsonPort"
+          ],
+          "targets": [
+            "LOD0__HULL__ShoulderSponsonPort"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__ShoulderSponsonPort"
+          ],
+          "targets": [
+            "LOD1__HULL__ShoulderSponsonPort"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__ShoulderSponsonPort"
+          ],
+          "targets": [
+            "LOD2__HULL__ShoulderSponsonPort"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__konv_t3_fwd_stbd",
+      "hardpoint_id": "ship.concept.17.konvoischild.T.3",
+      "id": "konv_t3_fwd_stbd",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__ShoulderSponsonStbd"
+          ],
+          "targets": [
+            "LOD0__HULL__ShoulderSponsonStbd"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__ShoulderSponsonStbd"
+          ],
+          "targets": [
+            "LOD1__HULL__ShoulderSponsonStbd"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__ShoulderSponsonStbd"
+          ],
+          "targets": [
+            "LOD2__HULL__ShoulderSponsonStbd"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__konv_t4_bow",
+      "hardpoint_id": "ship.concept.17.konvoischild.T.4",
+      "id": "konv_t4_bow",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__konv_t5_stern",
+      "hardpoint_id": "ship.concept.17.konvoischild.T.5",
+      "id": "konv_t5_stern",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "anchor_id": "escape_capsule",
+      "cutter": "CUT__konvoischild_capsule_bay",
+      "id": "konvoischild_capsule_bay",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    },
+    {
+      "anchor_id": "escape_capsule_1",
+      "cutter": "CUT__konvoischild_capsule_bay_1",
+      "id": "konvoischild_capsule_bay_1",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "simulation_refs": [
+    "ship.concept.17.konvoischild",
+    "fregatte",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.17.konvoischild__CoreHull",
+      "COL__ship.concept.17.konvoischild__Capsule",
+      "COL__ship.concept.17.konvoischild__Capsule_1"
+    ],
+    "construction_objects": [
+      "CUT__konv_t0_port",
+      "CUT__konv_t1_stbd",
+      "CUT__konv_t2_fwd_port",
+      "CUT__konv_t3_fwd_stbd",
+      "CUT__konv_t4_bow",
+      "CUT__konv_t5_stern",
+      "CUT__konvoischild_capsule_bay",
+      "CUT__konvoischild_capsule_bay_1"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.17.konvoischild",
+        "role": "asset_root"
+      },
+      {
+        "name": "ship.concept.17.konvoischild.T.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.17.konvoischild.T.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.17.konvoischild.T.2",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.17.konvoischild.T.3",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.17.konvoischild.T.4",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.17.konvoischild.T.5",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.17.konvoischild.M.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.17.konvoischild.M.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.17.konvoischild.U.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.17.konvoischild.U.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "CAPSULE",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule",
+        "role": "anchor"
+      },
+      {
+        "name": "CAPSULE_1",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule_1",
+        "role": "anchor"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 317,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 53,
+    "unapplied_recess_boolean_modifiers": 24,
+    "unapplied_triangulate_modifiers": 317
+  },
+  "source_sha256": "ca9d33e82009b7a8fc65a7f593b2d1a0e96c1167c5e26270952adc410c195c7b",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

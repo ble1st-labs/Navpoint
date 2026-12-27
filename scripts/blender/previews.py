@@ -9,18 +9,30 @@ import bpy
 from mathutils import Matrix, Vector
 
 import components
+from capsule_states import collision_objects as state_collision_objects
+from capsule_states import saved_state_collections, visible_objects as state_visible_objects
 from job_schema import load_expectations
 from pipeline import relative_path
 from png_utils import normalize_png
 
 PIXEL_FONT = {
+    "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
     "F": ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
     "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+    "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
     "S": ["01110", "10001", "10000", "01110", "00001", "10001", "01110"],
     "M": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
     "L": ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
     "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
     "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+    "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
+    "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+    "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+    "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+    "6": ["01110", "10000", "11110", "10001", "10001", "10001", "01110"],
+    "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+    "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+    "9": ["01110", "10001", "10001", "01111", "00001", "00001", "01110"],
 }
 
 
@@ -162,7 +174,10 @@ def _setup_render(collection, objects, view: str, output: Path, width: int, heig
     scene.render.image_settings.compression = 45
     scene.render.film_transparent = False
     scene.render.filepath = str(output)
-    scene.view_settings.view_transform = "AgX"
+    try:
+        scene.view_settings.view_transform = "AgX"
+    except TypeError:
+        scene.view_settings.view_transform = "Standard"
     scene.view_settings.exposure = 0.7
     try:
         scene.view_settings.look = "AgX - Medium High Contrast"
@@ -184,6 +199,10 @@ def _setup_render(collection, objects, view: str, output: Path, width: int, heig
         "debug_collision": Vector((1.10, 0.85, -1.35)),
         "debug_hardpoints": Vector((1.10, 0.75, -1.50)),
         "comparison": Vector((1.10, 0.75, -1.60)),
+        "capsule_closeup": Vector((1.25, 0.85, -1.55)),
+        "capsule_separated": Vector((1.25, 0.85, -1.55)),
+        "debug_collision_separated": Vector((1.10, 0.85, -1.35)),
+        "debug_anchors": Vector((1.10, 0.75, -1.50)),
     }
     direction = directions[view].normalized()
     right, up, backward, rotation = _camera_basis(direction)
@@ -235,8 +254,40 @@ def _restore_materials(overrides):
         slot.link = link
 
 
-def render_preview(contexts, output: str, view: str, width=640, height=480, comparison_labels=False) -> dict:
-    """Render already-built contexts without saving over their editable sources."""
+def _debug_items(ctx, view: str) -> list[dict]:
+    items = []
+    if view == "debug_hardpoints":
+        for hardpoint in ctx.hardpoints:
+            items.append({
+                "frame": bpy.data.objects[hardpoint["frame"]],
+                "label": hardpoint["debug_label"],
+            })
+    if view in ("debug_hardpoints", "debug_anchors"):
+        for anchor in ctx.anchors:
+            label = anchor.get("debug_label")
+            if label:
+                items.append({"frame": bpy.data.objects[anchor["frame"]], "label": label})
+    return items
+
+
+def _focused(obj, token: str) -> bool:
+    current = obj
+    while current is not None:
+        if token in current.name:
+            return True
+        current = current.parent
+    return False
+
+
+def render_preview(contexts, output: str, view: str, width=640, height=480, comparison_labels=False, options=None) -> dict:
+    """Render built contexts; separated review geometry is never saved/exported."""
+    options = dict(options or {})
+    default_state = "separated" if view in ("capsule_separated", "debug_collision_separated") else "attached"
+    state = options.get("state", default_state)
+    if state not in ("attached", "separated"):
+        raise ValueError(f"Unsupported preview state {state}")
+    collision_view = view in ("debug_collision", "debug_collision_separated")
+    ghost_view = view in ("debug_hardpoints", "debug_anchors")
     output_path = Path(output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     collection = _preview_collection()
@@ -246,42 +297,55 @@ def render_preview(contexts, output: str, view: str, width=640, height=480, comp
     for existing in bpy.data.collections:
         if not existing.name.startswith("PREVIEW__"):
             existing.hide_render = True
+            existing.hide_viewport = True
 
     visible = []
     debug_objects = []
     collision_objects = []
     for ctx in contexts:
         lod_collection = ctx.lod_collections["LOD0"]
-        lod_collection.hide_render = view == "debug_collision"
-        visible.extend(lod_collection.objects)
+        lod_collection.hide_viewport = False
+        lod_collection.hide_render = collision_view
+        ctx.frames.hide_viewport = False
         ctx.frames.hide_render = False
-        if view == "debug_collision":
-            ctx.debug_collection.hide_render = True
+        states = saved_state_collections(ctx.asset_id, ctx.prefix)
+        state_collection = states.get((state, "LOD0"))
+        if state_collection is not None:
+            state_collection.hide_viewport = False
+            state_collection.hide_render = collision_view
+        visible.extend(state_visible_objects(lod_collection, state_collection, state))
+        if collision_view:
             ctx.collision_collection.hide_viewport = False
             ctx.collision_collection.hide_render = True
-            collision_objects.extend(ctx.collision_collection.objects)
-        elif view == "debug_hardpoints":
+            collision_objects.extend(state_collision_objects(ctx.collision_collection, state))
+        elif ghost_view:
             ctx.debug_collection.hide_viewport = False
             ctx.debug_collection.hide_render = False
-            ctx.collision_collection.hide_render = True
             debug_objects.extend(ctx.debug_collection.objects)
 
-    if view != "debug_collision":
+    if not collision_view:
         for obj in visible + debug_objects:
+            obj.hide_set(False)
             obj.hide_render = False
     for obj in collision_objects:
+        obj.hide_set(False)
         obj.hide_render = True
 
     framing_objects = list(visible)
-    if view == "debug_collision":
+    if collision_view:
         framing_objects += collision_objects
-    elif view == "debug_hardpoints":
+    elif ghost_view:
         framing_objects += debug_objects
+    focus = options.get("focus_contains")
+    if focus:
+        framing_objects = [obj for obj in framing_objects if _focused(obj, focus)]
+        if not framing_objects:
+            raise ValueError(f"Preview focus {focus!r} matched no mesh for {view}")
     camera, target, right, up, backward, max_dim = _setup_render(
         collection, framing_objects, view, output_path, width, height
     )
 
-    if view == "debug_collision":
+    if collision_view:
         # Deliberately no visible-hull wire: only the coarse collision proof.
         _wire(
             collection,
@@ -291,19 +355,73 @@ def render_preview(contexts, output: str, view: str, width=640, height=480, comp
             max_dim * 0.0015,
             use_evaluated=False,
         )
-    elif view == "debug_hardpoints":
+    elif ghost_view:
+        pixel = max_dim * 0.011
+        placed = []
         for ctx in contexts:
-            for hardpoint in ctx.hardpoints:
-                frame = bpy.data.objects[hardpoint["frame"]]
-                anchor = frame.matrix_world.translation + up * (max_dim * 0.07) + right * (max_dim * 0.05)
-                _pixel_label(collection, hardpoint["debug_label"], anchor, right, up, backward, max_dim * 0.014, bpy.data.materials["NP_PreviewLabel"])
+            for item in _debug_items(ctx, view):
+                world_pos = item["frame"].matrix_world.translation
+                # Project into camera-space and lift labels into the foreground.
+                rel = world_pos - target
+                u = rel.dot(right)
+                v = rel.dot(up)
+                label_text = item["label"]
+                w_box = (len(label_text) * 6 + 2) * pixel
+                h_box = 9.5 * pixel
+                placed.append({
+                    "text": label_text,
+                    "u0": u, "v0": v,
+                    "u": u + max_dim * 0.04,
+                    "v": v + max_dim * 0.09,
+                    "w": w_box, "h": h_box,
+                })
+        # Deterministic screen-space relaxation so labels never overlap.
+        for _ in range(28):
+            moved = False
+            for i in range(len(placed)):
+                for j in range(i + 1, len(placed)):
+                    a, b = placed[i], placed[j]
+                    du = b["u"] - a["u"]
+                    dv = b["v"] - a["v"]
+                    min_u = 0.5 * (a["w"] + b["w"]) + pixel * 1.5
+                    min_v = 0.5 * (a["h"] + b["h"]) + pixel * 1.8
+                    if abs(du) < min_u and abs(dv) < min_v:
+                        push_v = (min_v - abs(dv)) * 0.55 + pixel * 0.25
+                        sign_v = 1.0 if (dv > 0 or (dv == 0 and j > i)) else -1.0
+                        a["v"] -= sign_v * push_v
+                        b["v"] += sign_v * push_v
+                        push_u = (min_u - abs(du)) * 0.15
+                        sign_u = 1.0 if (du > 0 or (du == 0 and j > i)) else -1.0
+                        a["u"] -= sign_u * push_u
+                        b["u"] += sign_u * push_u
+                        moved = True
+            if not moved:
+                break
+        fg_offset = backward * (max_dim * 1.25)
+        label_mat = bpy.data.materials["NP_PreviewLabel"]
+        for item in placed:
+            anchor = target + right * item["u"] + up * item["v"] + fg_offset
+            origin = target + right * item["u0"] + up * item["v0"] + fg_offset
+            _pixel_label(collection, item["text"], anchor, right, up, backward, pixel, label_mat)
+            curve = bpy.data.curves.new(f"PREVIEW__Leader_{item['text']}", "CURVE")
+            curve.dimensions = "3D"
+            curve.bevel_depth = pixel * 0.18
+            curve.bevel_resolution = 0
+            curve.fill_mode = "FULL"
+            spline = curve.splines.new("POLY")
+            spline.points.add(1)
+            spline.points[0].co = (*origin, 1.0)
+            spline.points[1].co = (*(anchor - up * (item["h"] * 0.45)), 1.0)
+            curve.materials.append(label_mat)
+            leader_obj = bpy.data.objects.new(f"PREVIEW__Leader_{item['text']}", curve)
+            collection.objects.link(leader_obj)
     if comparison_labels:
         for ctx, label in zip(contexts, ("S", "M", "L")):
             anchor = ctx.root.matrix_world.translation - up * (max_dim * 0.15) + backward * 0.10
             _pixel_label(collection, label, anchor, right, up, backward, max_dim * 0.012, bpy.data.materials["NP_PreviewLabel"])
 
     ghost_overrides = []
-    if view == "debug_hardpoints":
+    if ghost_view:
         ghost_overrides = _ghost_override(visible, bpy.data.materials["NP_PreviewGhostHull"])
     try:
         bpy.context.view_layer.update()
@@ -320,24 +438,30 @@ def render_preview(contexts, output: str, view: str, width=640, height=480, comp
         "bytes": normalized["bytes"],
         "width": width,
         "height": height,
-        "collision_display": "collision_only_edge_wire" if view == "debug_collision" else "not_included",
+        "collision_display": "collision_only_edge_wire" if collision_view else "not_included",
         "visible_hull_display": "runtime_materials",
+        "review_state": state,
+        "visible_state_geometry": "runtime_attached_lod0" if state == "attached" else "review_only_separated_collection_not_exported",
         "source": [relative_path(ctx.job["_source_path"]) for ctx in contexts],
     }
-    if view == "debug_collision":
+    if focus:
+        result["focus_contains"] = focus
+    if collision_view:
         result.update({
             "visible_hull_display": "omitted",
             "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals",
             "hardpoint_labels": "separate_debug_hardpoints_preview",
         })
-    elif view == "debug_hardpoints":
+    elif ghost_view:
         expectations = [load_expectations(ctx.job) for ctx in contexts]
-        directions = {item["debug_hardpoints"]["direction"] for item in expectations}
+        config_key = "debug_hardpoints" if view == "debug_hardpoints" else "debug_anchors"
+        directions = {item[config_key]["direction"] for item in expectations}
         if len(directions) != 1:
-            raise ValueError("debug_hardpoints contexts must share one job-declared direction label")
+            raise ValueError("debug contexts must share one job-declared direction label")
         result.update({
             "visible_hull_display": "single_material_ghost",
             "hardpoint_labels": [label for item in expectations for label in item["debug_hardpoint_labels"]],
+            "anchor_labels": [label for item in expectations for label in item["debug_anchor_labels"]],
             "direction_arrows": next(iter(directions)),
         })
     return result
@@ -346,5 +470,12 @@ def render_preview(contexts, output: str, view: str, width=640, height=480, comp
 def render_job_previews(ctx) -> list[dict]:
     result = []
     for preview in ctx.job.get("previews", []):
-        result.append(render_preview([ctx], str(Path(ctx.job["_repo_root"]) / preview["path"]), preview["view"]))
+        result.append(render_preview(
+            [ctx],
+            str(Path(ctx.job["_repo_root"]) / preview["path"]),
+            preview["view"],
+            width=preview.get("width", 640),
+            height=preview.get("height", 480),
+            options=preview.get("options", {}),
+        ))
     return result

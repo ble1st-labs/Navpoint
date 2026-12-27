@@ -12,7 +12,7 @@ use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
 use crate::definitions::{
-    EnergyPriority, HardpointDefinition, WeaponDefinition, validate_hardpoint_rest,
+    EnergyPriority, HardpointDefinition, LocalAabb, WeaponDefinition, validate_hardpoint_rest,
 };
 use crate::energy::{ConsumerId, ConsumerState, EnergyConsumerRequest};
 use crate::hardpoints::{
@@ -20,11 +20,12 @@ use crate::hardpoints::{
     ship_to_hardpoint_direction, world_to_local_direction,
 };
 use crate::modules::ModuleInventory;
+use crate::shields::ShieldState;
 use crate::state::ShipState;
 use crate::station_modules::StationHull;
 use crate::weapon_geometry::{
-    aim_within_tolerance, angle_between, clamp_direction_to_arc, energy_boundary_tolerance,
-    range_within_arc, rotate_towards_in_arc, time_boundary_tolerance,
+    aim_within_tolerance, angle_between, clamp_direction_to_arc, direction_occluded_by_self,
+    energy_boundary_tolerance, range_within_arc, rotate_towards_in_arc, time_boundary_tolerance,
 };
 use crate::{DockedTo, Heading, Position};
 
@@ -175,6 +176,7 @@ pub enum FireBlockReason {
     OutOfRange,
     OutsideArc,
     AimTolerance,
+    SelfOccluded,
     Cooldown,
     InsufficientCharge,
     InvalidWeapon,
@@ -215,6 +217,7 @@ pub struct WeaponContext {
     pub owner_docked: bool,
     pub target_position: Option<Vec3>,
     pub target_damageable: bool,
+    pub self_occlusion_boxes: &'static [LocalAabb],
     pub fixed_delta_seconds: f32,
 }
 
@@ -225,6 +228,13 @@ pub struct WeaponContext {
 pub enum CombatEvent {
     WeaponFired {
         shot: PendingShot,
+    },
+    ShieldDamaged {
+        target: Entity,
+        requested_damage: f32,
+        absorbed_damage: f32,
+        shield_remaining: f32,
+        collapsed: bool,
     },
     HullDamaged {
         target: Entity,
@@ -475,6 +485,13 @@ fn context_for_mount(
         .and_then(|entity| world.get::<Position>(entity))
         .map(|p| p.0);
     let target_damageable = target.is_some_and(|entity| target_is_damageable(world, entity));
+    let self_occlusion_boxes: &'static [LocalAabb] = if identity.source == WeaponSource::Ship {
+        world
+            .get::<ShipState>(identity.owner)
+            .map_or(&[], |state| state.class.self_occlusion_boxes)
+    } else {
+        &[]
+    };
     WeaponContext {
         source: identity.source,
         owner: identity.owner,
@@ -493,6 +510,7 @@ fn context_for_mount(
             && world.get::<DockedTo>(identity.owner).is_some(),
         target_position,
         target_damageable,
+        self_occlusion_boxes,
         fixed_delta_seconds,
     }
 }
@@ -709,7 +727,41 @@ pub fn advance_station_weapon_timers(world: &mut World, station: Entity, fixed_d
 /// state and return a pending shot.  Hull damage is deliberately deferred to
 /// [`apply_volley`].
 pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> WeaponStep {
-    if let Err(reason) = basic_charge_gate(state, context) {
+    // Rotating turrets track their explicitly assigned target smoothly even
+    // before firing is enabled/triggered or charged, without firing or drawing
+    // charge, ammo, or cooldown.
+    let gate = basic_charge_gate(state, context);
+    if let Err(reason) = gate {
+        if context.definition.is_rotating()
+            && !context.owner_docked
+            && state.weapon_target().is_some()
+            && let Some(target_position) = context.target_position
+        {
+            let muzzle_position = crate::hardpoints::muzzle_world_position(
+                context.owner_position,
+                context.heading,
+                context.definition,
+            );
+            let offset = target_position - muzzle_position;
+            let distance = offset.length();
+            if distance.is_finite() && distance > 0.0 {
+                let desired_world = offset / distance;
+                let desired_ship =
+                    world_to_local_direction(desired_world, context.heading).normalize_or_zero();
+                let desired_local = ship_to_hardpoint_direction(desired_ship, context.definition);
+                let arc = &context.definition.firing_arc;
+                let clamped_local = clamp_direction_to_arc(desired_local, arc);
+                let current = state.weapon_aim_direction().normalize_or_zero();
+                let current_local = ship_to_hardpoint_direction(current, context.definition);
+                let max_angle = context.definition.rotation_speed * context.fixed_delta_seconds;
+                let hint_ship = hardpoint_rest_basis(context.definition.local_direction).0;
+                let hint = ship_to_hardpoint_direction(hint_ship, context.definition);
+                let next_local =
+                    rotate_towards_in_arc(current_local, clamped_local, max_angle, arc, hint);
+                let next = hardpoint_to_ship_direction(next_local, context.definition);
+                state.set_weapon_aim_direction(next);
+            }
+        }
         return WeaponStep::blocked(reason);
     }
     let Some(target) = state.weapon_target() else {
@@ -783,6 +835,15 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
             .is_some_and(|error| aim_within_tolerance(error, context.definition.aim_tolerance))
     {
         result.blocked = Some(FireBlockReason::AimTolerance);
+        return result;
+    }
+    if direction_occluded_by_self(
+        context.definition.local_position,
+        firing_local,
+        distance,
+        context.self_occlusion_boxes,
+    ) {
+        result.blocked = Some(FireBlockReason::SelfOccluded);
         return result;
     }
     let cooldown = state.weapon_cooldown();
@@ -956,7 +1017,27 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
         {
             continue;
         }
-        let new_hull = (old_hull - requested_damage).max(0.0).min(hull_max);
+        let is_ship = world.get::<ShipState>(target).is_some();
+        let is_station = !is_ship && world.get::<StationHull>(target).is_some();
+        let mut hull_requested = requested_damage;
+        if is_ship && let Some(mut shield) = world.get_mut::<ShieldState>(target) {
+            let outcome = shield.absorb_damage(requested_damage);
+            let shield_remaining = shield.current;
+            hull_requested = outcome.hull_overflow;
+            if outcome.absorbed > 0.0 {
+                push_combat_event(
+                    world,
+                    CombatEvent::ShieldDamaged {
+                        target,
+                        requested_damage,
+                        absorbed_damage: outcome.absorbed,
+                        shield_remaining,
+                        collapsed: outcome.collapsed,
+                    },
+                );
+            }
+        }
+        let new_hull = (old_hull - hull_requested).max(0.0).min(hull_max);
         let applied_damage = (old_hull - new_hull).max(0.0);
         if let Some(mut state) = world.get_mut::<ShipState>(target) {
             state.hull = new_hull;
@@ -973,11 +1054,56 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
                 world,
                 CombatEvent::HullDamaged {
                     target,
-                    requested_damage,
+                    requested_damage: hull_requested,
                     applied_damage,
                     hull_remaining: new_hull,
                 },
             );
+        }
+
+        // In live game mode, reaching 0 hull triggers real destruction:
+        // NPC ships eject their escape pod (hull & hardpoints vanish);
+        // stations are destroyed and despawned from the sector.
+        let game_mode = world
+            .get_resource::<crate::GameStockMode>()
+            .is_some_and(|mode| mode.0);
+        if game_mode && new_hull <= 0.0 {
+            if is_ship {
+                if world.get::<crate::EscapePodEjected>(target).is_none()
+                    && world.get::<crate::NpcShip>(target).is_some()
+                    && crate::escape_pods::eject_escape_pod(world, target).is_ok()
+                {
+                    if let Some(mut beams) = world.get_mut::<crate::MiningBeams>(target) {
+                        beams.beams.clear();
+                    }
+                    world.init_resource::<crate::SimulationEvents>();
+                    world
+                        .resource_mut::<crate::SimulationEvents>()
+                        .items
+                        .push(crate::SimulationEvent::EscapePodEjected { ship: target });
+                }
+            } else if is_station {
+                crate::escape_pods::clear_target_references(world, target);
+                let docked_ships = {
+                    let mut q = world.query::<(Entity, &DockedTo)>();
+                    q.iter(world)
+                        .filter(|(_, d)| d.station == target)
+                        .map(|(e, _)| e)
+                        .collect::<Vec<_>>()
+                };
+                for ship in docked_ships {
+                    world.entity_mut(ship).remove::<DockedTo>();
+                }
+                if let Some(mut sector) = world.get_resource_mut::<crate::TestSector>() {
+                    sector.stations.retain(|&s| s != target);
+                }
+                if let Some(mut registry) = world.get_resource_mut::<crate::SectorRegistry>() {
+                    registry.stations.retain(|&s| s != target);
+                }
+                if let Ok(entity_mut) = world.get_entity_mut(target) {
+                    entity_mut.despawn();
+                }
+            }
         }
     }
 }

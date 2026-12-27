@@ -1,0 +1,583 @@
+{
+  "asset_id": "ship.concept.20.tarnessel",
+  "aliases": [
+    "tarnessel"
+  ],
+  "builder": "tarnessel_20",
+  "category": "ship",
+  "class_id": "korvette",
+  "class_name": "Korvette",
+  "display_name": "Tarnessel",
+  "module_role": "korvette",
+  "status": "graybox",
+  "skip_legacy_proposals": true,
+  "geometry": {
+    "role": "Corvette",
+    "variant": 2,
+    "length": 59.2,
+    "body_width": 19.2,
+    "body_height": 9.6,
+    "hull_scale": 1.6
+  },
+  "capsule_interface": {
+    "interface_id": "EscapeCapsuleMedium.Interface.V1",
+    "standalone_asset_id": "utility.escape_capsule.medium",
+    "pod_count": 1,
+    "seats_per_pod": 8,
+    "total_escape_seats": 8,
+    "max_crew": 8,
+    "origin": [
+      0.0,
+      2.56,
+      13.76
+    ],
+    "origins": [
+      [
+        0.0,
+        2.56,
+        13.76
+      ]
+    ],
+    "anchor_direction": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "preliminary_separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "capsule_review": {
+    "anchor_id": "escape_capsule",
+    "separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "travel": 12.0,
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "required_separated_parts": [
+      "SEPARATED__Bulkhead"
+    ]
+  },
+  "hardpoint_counts": {
+    "fixed": 1,
+    "turret": 2,
+    "missile": 0,
+    "utility": 2,
+    "external": 0
+  },
+  "hardpoints": [
+    {
+      "id": "ship.concept.20.tarnessel.F.0",
+      "kind": "Fixed",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        0.08,
+        -25.6
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "F0",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.20.tarnessel.F.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__Rail"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.20.tarnessel.T.0",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        2.592,
+        6.4
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T0",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.20.tarnessel.T.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.20.tarnessel.T.1",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        2.56,
+        20.8
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T1",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.20.tarnessel.T.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.20.tarnessel.U.0",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        -10.88,
+        2.528,
+        13.12
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U0",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.20.tarnessel.U.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.20.tarnessel.U.1",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        10.88,
+        2.528,
+        13.12
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U1",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.20.tarnessel.U.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    }
+  ],
+  "design_notes": [
+    "Individuelles Design (G - Gleitform, Maßstab 1.6x -> 59.2u): 37u facettiertes Stealth-Dreieck mit geschichteten Panzerplatten und versenktem Turm.",
+    "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+    "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Mittel-Rettungskapsel (EscapeCapsuleMedium.Interface.V1 / utility.escape_capsule.medium) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
+  ],
+  "simulation_refs": [
+    "ship.concept.20.tarnessel",
+    "korvette",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "license": {
+    "external_license": null,
+    "status": "project_internal_original_procedural",
+    "third_party_assets": [],
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md."
+  },
+  "previews": [
+    {
+      "path": "assets/previews/corvettes/ship.concept.20.tarnessel.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/corvettes/ship.concept.20.tarnessel.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/corvettes/ship.concept.20.tarnessel.capsule_closeup.png",
+      "view": "capsule_closeup",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "focus_contains": "CAPSULE__"
+      }
+    },
+    {
+      "path": "assets/previews/corvettes/ship.concept.20.tarnessel.capsule_separated.png",
+      "view": "capsule_separated",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "path": "assets/previews/corvettes/ship.concept.20.tarnessel.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/corvettes/ship.concept.20.tarnessel.debug_collision_separated.png",
+      "view": "debug_collision_separated"
+    },
+    {
+      "path": "assets/previews/corvettes/ship.concept.20.tarnessel.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/corvettes/ship.concept.20.tarnessel",
+  "source_path": "assets/blender/corvettes/ship.concept.20.tarnessel.blend",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "catalog_proposal",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [
+      {
+        "id": "escape_capsule",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          0.0,
+          2.56,
+          13.76
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleMedium.Interface.V1",
+          "debug_label": "E0",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      }
+    ],
+    "recesses": [
+      {
+        "id": "tarn_t0_deck",
+        "hardpoint_id": "ship.concept.20.tarnessel.T.0",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.124,
+          0.0
+        ],
+        "radius": 1.513,
+        "depth": 0.719,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "tarn_t1_aft",
+        "hardpoint_id": "ship.concept.20.tarnessel.T.1",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.124,
+          0.0
+        ],
+        "radius": 1.513,
+        "depth": 0.719,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "tarnessel_capsule_bay",
+        "anchor_id": "escape_capsule",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -2.99,
+            "hx": 1.022,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.284
+          },
+          {
+            "z": -1.628,
+            "hx": 1.732,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.454
+          },
+          {
+            "z": 1.554,
+            "hx": 1.732,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.454
+          },
+          {
+            "z": 2.93,
+            "hx": 1.104,
+            "hy": 0.58,
+            "cy": -0.331,
+            "chamfer": 0.312
+          }
+        ],
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      }
+    ],
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD1": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD2": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ]
+    },
+    "assembly_rules": [
+      {
+        "type": "job_value",
+        "path": "geometry.length",
+        "value": 59.2
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        500,
+        6000
+      ],
+      "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "capsule_closeup",
+      "capsule_separated",
+      "debug_collision",
+      "debug_collision_separated",
+      "debug_hardpoints"
+    ],
+    "debug_hardpoints": {
+      "direction": "-Z"
+    }
+  }
+}

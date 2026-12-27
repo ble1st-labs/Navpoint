@@ -1,10 +1,12 @@
 {
   "group": "weapons",
+  "device_tested": false,
   "notes": [
-    "Verified all 8 weapon families in weapons group have distinct silhouettes and architectural S/M/L progression (no barrel-only cloning).",
-    "Verified dark muzzle bores on heavy_fixed_cannon S/M/L and clean roll-bar corners on mining_beam guards without Z-fighting.",
-    "All 25 weapons stay within mobile-first LOD0 budget (140-704 tris) with clean LOD1/LOD2 reduction.",
-    "Status remains graybox; no runtime integration or Android device verification is claimed."
+    "HISTORISCH: Diese Sichtprüfung bezog sich auf den vorherigen Asset-Stand und ist durch spätere Generator-/Geometrieänderungen überholt.",
+    "Der Nutzer meldete am 2026-12-27: \"hab visuell geprüft, assets sehen in ordnung aus\", auf Nachfrage bestätigt für Schürfer, Scout und alle Waffenassets.",
+    "Diese Meldung wird als Nutzer-Review des damaligen Stands bewahrt, nicht als eigene Bildanalyse und nicht auf neue finale Hashes übertragen.",
+    "Nach jedem geometrieverändernden Rebuild ist eine erneute Sichtprüfung der aktuellen finalen PNGs erforderlich.",
+    "Keine Runtime-, Performance-, Kompatibilitäts- oder Gerätefreigabe."
   ],
   "preview_sha256": {
     "assets/previews/weapons/fixed_pulse.three_quarter.png": "7724039ec777dbc5d4db498ae36b1cef646dc28c1e7e1a08f103cfe007e36d3f",
@@ -60,7 +62,9 @@
     "assets/previews/weapons/weapon.point_defense_1.m.three_quarter.png",
     "assets/previews/weapons/weapon.point_defense_1.s.three_quarter.png"
   ],
-  "reviewer": "Antigravity visual inspection (all 25 weapon three_quarter renders)",
+  "reviewer": "Nutzer-Sichtprüfung des früheren Stands, 2026-12-27; aktuelle Re-Review offen",
   "runtime_verified": false,
-  "status": "passed"
+  "status": "superseded_pending_re-review",
+  "superseded_by_geometry_rebuild": true,
+  "re_review_required": true
 }

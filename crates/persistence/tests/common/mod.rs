@@ -12,7 +12,7 @@ pub fn paths(directory: &std::path::Path) -> SqlitePaths {
 
 pub fn registered_world(world: &mut World) -> StableIdRegistry {
     let mut ids = StableIdRegistry::new();
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     ids.register_entity(sector.player, "ship.player").unwrap();
     for (entity, name) in
         sector
@@ -22,11 +22,12 @@ pub fn registered_world(world: &mut World) -> StableIdRegistry {
     {
         ids.register_entity(entity, name).unwrap();
     }
-    for (entity, name) in sector
-        .npcs
-        .into_iter()
-        .zip(["ship.npc.active", "ship.npc.inactive"])
-    {
+    for (index, entity) in sector.npcs.into_iter().enumerate() {
+        let name = match index {
+            0 => "ship.npc.active".to_string(),
+            1 => "ship.npc.inactive".to_string(),
+            _ => format!("ship.npc.{index}"),
+        };
         ids.register_entity(entity, name).unwrap();
     }
 
@@ -42,7 +43,10 @@ pub fn registered_world(world: &mut World) -> StableIdRegistry {
             ids.register_ship_module(
                 ship,
                 module.instance_id,
-                format!("{owner_id}:module:{}", module.definition.id),
+                format!(
+                    "{owner_id}:module:{}:{}",
+                    module.definition.id, module.instance_id
+                ),
             )
             .unwrap();
         }

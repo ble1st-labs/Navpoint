@@ -1,0 +1,494 @@
+{
+  "aliases": [
+    "escape_capsule_scout",
+    "scout_cockpit_capsule"
+  ],
+  "anchors": [
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "ScoutCockpit.Interface.V1",
+      "debug_label": "E0",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule",
+      "id": "escape_capsule",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "CAPSULE",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "assembly_audit": {
+    "asset_id": "utility.escape_capsule.scout",
+    "category": "utility",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
+  "asset_id": "utility.escape_capsule.scout",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        1.149999976158142,
+        1.5500000715255737,
+        2.049999952316284
+      ],
+      "min": [
+        -1.149999976158142,
+        -0.8500000238418579,
+        -2.1499998569488525
+      ]
+    },
+    "LOD0": {
+      "max": [
+        1.0499999523162842,
+        1.4500000476837158,
+        1.875
+      ],
+      "min": [
+        -1.0499999523162842,
+        -0.6499999761581421,
+        -2.0
+      ]
+    },
+    "LOD1": {
+      "max": [
+        1.0499999523162842,
+        1.4255282878875732,
+        1.875
+      ],
+      "min": [
+        -1.0499999523162842,
+        -0.6499999761581421,
+        -2.0
+      ]
+    },
+    "LOD2": {
+      "max": [
+        1.0499999523162842,
+        1.3830127716064453,
+        1.875
+      ],
+      "min": [
+        -1.0499999523162842,
+        -0.6499999761581421,
+        -2.0
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "capsule_states": {
+    "asset_id": "utility.escape_capsule.scout",
+    "runtime_mechanics_implemented": false,
+    "schema_version": 1,
+    "standalone": {
+      "asset_id": "utility.escape_capsule.scout",
+      "category": "utility",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              1.0499999523162842,
+              1.4500000476837158,
+              1.875
+            ],
+            "min": [
+              -1.0499999523162842,
+              -0.6499999761581421,
+              -2.0
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 12,
+          "contact_kind_counts": {
+            "surface_intersection": 12
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 10
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              1.0499999523162842,
+              1.4255282878875732,
+              1.875
+            ],
+            "min": [
+              -1.0499999523162842,
+              -0.6499999761581421,
+              -2.0
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 8,
+          "contact_kind_counts": {
+            "surface_intersection": 8
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 8
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              1.0499999523162842,
+              1.3830127716064453,
+              1.875
+            ],
+            "min": [
+              -1.0499999523162842,
+              -0.6499999761581421,
+              -2.0
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 4,
+          "contact_kind_counts": {
+            "surface_intersection": 4
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 5
+        }
+      },
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "status": "passed"
+  },
+  "category": "utility",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__utility.escape_capsule.scout__Capsule",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/scout_capsule/utility.escape_capsule.scout_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "a4847e6af9f65bb537c20632d152515688f6cd15696d134da61e8354c20dfb24",
+    "triangles": 12
+  },
+  "content_hash": "8b876a17b08dc198911392aa65250eab926be8b11ea0accb7aa3060094d27405",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [
+      "Eigenständiges Review-Asset mit derselben Kapsel-Builderfunktion und Interface-Maßen wie im Scout.",
+      "Keine zweite Kapsel am Scout und kein freigegebenes montierbares Modul.",
+      "Geschlossene Druckschale, opake getönte Canopy, Führungs-/Verriegelungsschienen, Energie-/Datentrennung und Notsender.",
+      "Eigene LOD0–LOD2 und grobe geschlossene Kollisionshülle; keine Runtime-Trenn- oder Bergungsmechanik.",
+      "Untexturierter Graybox mit konstanten PBR-Materialien; Trimsheet/Atlas und echte Bevy-Draw-Call-Messung bleiben offen."
+    ],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Eigenständiges Review-/Schnittstellenasset derselben Cockpit-Kapsel, keine zweite extern am Scout montierte Kapsel und keine Serienfreigabe.",
+      "Gemeinsame Builderfunktion und lokale Interface-Koordinaten wie in ship.m2.scout; eigene LODs und geschlossene grobe Kollisionshülle.",
+      "Der Anker behält kanonisch -Z als Asset-Richtung; +Y ist nur die vorläufige schiffseitige Trennrichtungsannahme aus dem Scout-Job.",
+      "Untexturierte konstante PBR-Materialien; Trimsheet, UVs, Normal/ORM-Maps und reale Draw-Calls sind nicht Bestandteil dieses Graybox-Nachweises.",
+      "Keine Trenn-, Kontroll-, Bergungs- oder Besatzungsmechanik und keine aus Optik abgeleiteten Spielwerte."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/scout_capsule/utility_escape_capsule_scout.json",
+  "generator_version": 1,
+  "hardpoints": [],
+  "license": {
+    "external_license": null,
+    "note": "Originalgeometrie für Navpoint prozedural erzeugt; keine Drittanbieter-Meshes, Texturen, Schriften oder externen Nutzungslizenzen.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb",
+      "sha256": "8b876a17b08dc198911392aa65250eab926be8b11ea0accb7aa3060094d27405",
+      "triangles": 468,
+      "vertices": 254
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod1.glb",
+      "sha256": "b2350b16771cbfd6a6dbcc0f7aa1443be4e360e1a129a162a10bc90e3f427b2b",
+      "triangles": 212,
+      "vertices": 122
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod2.glb",
+      "sha256": "b330e0922261211296ca15a3b04701aafe49118d7a526101054fa769f5632d45",
+      "triangles": 104,
+      "vertices": 62
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#6A4C9C",
+        "emission_strength": 0.0,
+        "metallic": 0.4,
+        "name": "NP_DeepViolet",
+        "role": "violet",
+        "roughness": 0.34
+      },
+      {
+        "base_color_hex": "#2FA58A",
+        "emission_strength": 1.6,
+        "metallic": 0.1,
+        "name": "NP_EmeraldGlow",
+        "role": "emerald",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#E4E6EE",
+        "emission_strength": 0.0,
+        "metallic": 0.35,
+        "name": "NP_PearlWhite",
+        "role": "pearl",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 36012,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 6,
+      "sha256": "8b876a17b08dc198911392aa65250eab926be8b11ea0accb7aa3060094d27405",
+      "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
+      "source_part_count": 10
+    },
+    {
+      "bytes": 20240,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 5,
+      "sha256": "b2350b16771cbfd6a6dbcc0f7aa1443be4e360e1a129a162a10bc90e3f427b2b",
+      "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
+      "source_part_count": 8
+    },
+    {
+      "bytes": 13956,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 5,
+      "sha256": "b330e0922261211296ca15a3b04701aafe49118d7a526101054fa769f5632d45",
+      "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
+      "source_part_count": 5
+    },
+    {
+      "bytes": 2508,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 1,
+      "sha256": "a4847e6af9f65bb537c20632d152515688f6cd15696d134da61e8354c20dfb24",
+      "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
+      "source_part_count": 1
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 261907,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.three_quarter.png",
+      "review_state": "attached",
+      "sha256": "cb5f13785f56abb02792079d07d7b50a7efac5b3d8946298d32f48f1857e029d",
+      "source": [
+        "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 286522,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.side.png",
+      "review_state": "attached",
+      "sha256": "1543baf256264803cd5425aac0df3f56a7b0732135031054b07c28f86c9610f0",
+      "source": [
+        "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 206144,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_collision.png",
+      "review_state": "attached",
+      "sha256": "4777d017ce02adbee5d61ebd56904dce36869a9791dbabaccb9bb47c162f315a",
+      "source": [
+        "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "anchor_labels": [
+        "E0"
+      ],
+      "bytes": 249952,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [],
+      "height": 480,
+      "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_anchors.png",
+      "review_state": "attached",
+      "sha256": "ca51cc483fd6097c4c3f6e4aa932d5d15f034234d700f91a5d6855aadc6c9a13",
+      "source": [
+        "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
+      ],
+      "view": "debug_anchors",
+      "visible_hull_display": "single_material_ghost",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    }
+  ],
+  "recess_audit": [],
+  "schema_version": 1,
+  "simulation_note": "Kein ModuleDefinition-, Hardpoint-, Mount- oder Runtime-Eintrag. Die eigene Utility-Kategorie und der Anker erzeugen keine Montierfreigabe am Scout.",
+  "simulation_refs": [],
+  "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__utility.escape_capsule.scout__Capsule"
+    ],
+    "construction_objects": [],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__utility.escape_capsule.scout",
+        "role": "asset_root"
+      },
+      {
+        "name": "CAPSULE",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule",
+        "role": "anchor"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 27,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 3,
+    "unapplied_recess_boolean_modifiers": 0,
+    "unapplied_triangulate_modifiers": 27
+  },
+  "source_sha256": "a95fbaa629b05e432a35f0229548e090894160affa5230eeb5a1e8299c68a6de",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

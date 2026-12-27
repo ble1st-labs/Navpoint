@@ -1,0 +1,1624 @@
+{
+  "aliases": [
+    "tiefenjaeger"
+  ],
+  "anchors": [
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+      "debug_label": "E0",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule",
+      "id": "escape_capsule",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -4.995,
+        9.72,
+        -22.14
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.16.tiefenjaeger",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+      "debug_label": "E1",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule_1",
+      "id": "escape_capsule_1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        4.995,
+        9.72,
+        -22.14
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.16.tiefenjaeger",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "assembly_audit": {
+    "asset_id": "ship.concept.16.tiefenjaeger",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            23.218456268310547,
+            14.242500305175781,
+            84.94739532470703
+          ],
+          "min": [
+            -23.218456268310547,
+            -5.264999866485596,
+            -75.5999984741211
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 180,
+        "contact_kind_counts": {
+          "embedded_volume": 22,
+          "surface_contact": 6,
+          "surface_intersection": 152
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 106
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            23.219999313354492,
+            14.242500305175781,
+            84.94739532470703
+          ],
+          "min": [
+            -23.219999313354492,
+            -5.264999866485596,
+            -75.5999984741211
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 159,
+        "contact_kind_counts": {
+          "embedded_volume": 17,
+          "surface_contact": 6,
+          "surface_intersection": 136
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 94
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            23.219999313354492,
+            14.242500305175781,
+            84.94739532470703
+          ],
+          "min": [
+            -23.219999313354492,
+            -5.264999866485596,
+            -75.5999984741211
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 86,
+        "contact_kind_counts": {
+          "embedded_volume": 5,
+          "surface_contact": 2,
+          "surface_intersection": 79
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 61
+      }
+    },
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "asset_id": "ship.concept.16.tiefenjaeger",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        24.030000686645508,
+        14.579999923706055,
+        85.02739715576172
+      ],
+      "min": [
+        -24.030000686645508,
+        -5.940000057220459,
+        -78.9749984741211
+      ]
+    },
+    "LOD0": {
+      "max": [
+        23.218456268310547,
+        14.242500305175781,
+        84.94739532470703
+      ],
+      "min": [
+        -23.218456268310547,
+        -5.264999866485596,
+        -75.5999984741211
+      ]
+    },
+    "LOD1": {
+      "max": [
+        23.219999313354492,
+        14.242500305175781,
+        84.94739532470703
+      ],
+      "min": [
+        -23.219999313354492,
+        -5.264999866485596,
+        -75.5999984741211
+      ]
+    },
+    "LOD2": {
+      "max": [
+        23.219999313354492,
+        14.242500305175781,
+        84.94739532470703
+      ],
+      "min": [
+        -23.219999313354492,
+        -5.264999866485596,
+        -75.5999984741211
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "capsule_states": {
+    "asset_id": "ship.concept.16.tiefenjaeger",
+    "attached": {
+      "asset_id": "ship.concept.16.tiefenjaeger",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              23.218456268310547,
+              14.242500305175781,
+              84.94739532470703
+            ],
+            "min": [
+              -23.218456268310547,
+              -5.264999866485596,
+              -75.5999984741211
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 180,
+          "contact_kind_counts": {
+            "embedded_volume": 22,
+            "surface_contact": 6,
+            "surface_intersection": 152
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 106
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              23.219999313354492,
+              14.242500305175781,
+              84.94739532470703
+            ],
+            "min": [
+              -23.219999313354492,
+              -5.264999866485596,
+              -75.5999984741211
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 159,
+          "contact_kind_counts": {
+            "embedded_volume": 17,
+            "surface_contact": 6,
+            "surface_intersection": 136
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 94
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              23.219999313354492,
+              14.242500305175781,
+              84.94739532470703
+            ],
+            "min": [
+              -23.219999313354492,
+              -5.264999866485596,
+              -75.5999984741211
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 86,
+          "contact_kind_counts": {
+            "embedded_volume": 5,
+            "surface_contact": 2,
+            "surface_intersection": 79
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 61
+        }
+      },
+      "review_state": "attached",
+      "runtime_export": true,
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "clearance": {
+      "direction_root_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "errors": [],
+      "hardpoint_positions_root_local": {
+        "ship.concept.16.tiefenjaeger.F.0": [
+          -7.02,
+          0.405,
+          -52.65
+        ],
+        "ship.concept.16.tiefenjaeger.F.1": [
+          7.02,
+          0.405,
+          -52.65
+        ],
+        "ship.concept.16.tiefenjaeger.M.0": [
+          -14.58,
+          3.915,
+          6.75
+        ],
+        "ship.concept.16.tiefenjaeger.M.1": [
+          14.58,
+          3.915,
+          6.75
+        ],
+        "ship.concept.16.tiefenjaeger.T.0": [
+          0.0,
+          7.29,
+          44.55
+        ],
+        "ship.concept.16.tiefenjaeger.T.1": [
+          0.0,
+          6.264,
+          -45.9
+        ],
+        "ship.concept.16.tiefenjaeger.T.2": [
+          -15.66,
+          5.13,
+          29.7
+        ],
+        "ship.concept.16.tiefenjaeger.T.3": [
+          15.66,
+          5.13,
+          29.7
+        ],
+        "ship.concept.16.tiefenjaeger.U.0": [
+          0.0,
+          9.666,
+          -11.88
+        ],
+        "ship.concept.16.tiefenjaeger.U.1": [
+          0.0,
+          7.344,
+          30.24
+        ]
+      },
+      "obstacle_parts": [
+        "LOD0__HULL__MainBody",
+        "LOD0__HULL__BridgeVisorBridgeDeck",
+        "LOD0__HULL__BridgeVisorGlass",
+        "LOD0__HULL__BridgeVisorUpperDeck",
+        "LOD0__HULL__BridgeVisorUpperGlass",
+        "LOD0__HULL__BridgeVisorWingPort",
+        "LOD0__HULL__BridgeVisorWingStbd",
+        "LOD0__HULL__BridgeVisorSensorBar",
+        "LOD0__HULL__SonarCrest",
+        "LOD0__HULL__SonarStrip",
+        "LOD0__HULL__FlankWingStbd",
+        "LOD0__HULL__FlankWingPort",
+        "LOD0__HULL__MissilePodPort",
+        "LOD0__HULL__TurretSponsonPort",
+        "LOD0__HULL__EmeraldEdgePort",
+        "LOD0__HULL__MissilePodStbd",
+        "LOD0__HULL__TurretSponsonStbd",
+        "LOD0__HULL__EmeraldEdgeStbd",
+        "LOD0__HULL__AftRadBasePort",
+        "LOD0__HULL__AftRadFinPort_0",
+        "LOD0__HULL__AftRadFinPort_1",
+        "LOD0__HULL__AftRadFinPort_2",
+        "LOD0__HULL__AftRadFinPort_3",
+        "LOD0__HULL__AftRadBaseStbd",
+        "LOD0__HULL__AftRadFinStbd_0",
+        "LOD0__HULL__AftRadFinStbd_1",
+        "LOD0__HULL__AftRadFinStbd_2",
+        "LOD0__HULL__AftRadFinStbd_3",
+        "LOD0__HULL__EngShroudPort",
+        "LOD0__HULL__EngNozzlePort",
+        "LOD0__HULL__EngGlowPort",
+        "LOD0__HULL__EngCollarPort",
+        "LOD0__HULL__EngShroudStbd",
+        "LOD0__HULL__EngNozzleStbd",
+        "LOD0__HULL__EngGlowStbd",
+        "LOD0__HULL__EngCollarStbd",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.F.0__Backplate",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.F.0__Rail",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.F.0__Cheek_L",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.F.0__Cheek_R",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.F.1__Backplate",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.F.1__Rail",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.F.1__Cheek_L",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.F.1__Cheek_R",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.0__RecessLip",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.0__SlewBearing",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.0__BayFloor",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.1__RecessLip",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.1__SlewBearing",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.1__BayFloor",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.2__RecessLip",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.2__SlewBearing",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.2__BayFloor",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.3__RecessLip",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.3__SlewBearing",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.T.3__BayFloor",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.M.0__LauncherBay",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.M.0__BlastFrame",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.M.0__Rail_L",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.M.0__Rail_R",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.M.1__LauncherBay",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.M.1__BlastFrame",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.M.1__Rail_L",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.M.1__Rail_R",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.U.0__Backplate",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.U.0__QuickConnect",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.U.0__Clamp_L",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.U.0__Clamp_R",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.U.1__Backplate",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.U.1__QuickConnect",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.U.1__Clamp_L",
+        "LOD0__BAY__ship.concept.16.tiefenjaeger.U.1__Clamp_R"
+      ],
+      "overlaps": [],
+      "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+      "sample_fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "samples": [
+        {
+          "fraction": 0.25,
+          "offset_root_local": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.5,
+          "offset_root_local": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.75,
+          "offset_root_local": [
+            0.0,
+            12.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 1.0,
+          "offset_root_local": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "overlap_count": 0
+        }
+      ],
+      "status": "passed",
+      "travel_world_units": 16.0
+    },
+    "collision": {
+      "attached": {
+        "bounds": {
+          "max": [
+            24.030000686645508,
+            14.579999923706055,
+            85.02739715576172
+          ],
+          "min": [
+            -24.030000686645508,
+            -5.940000057220459,
+            -78.9749984741211
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.16.tiefenjaeger__CoreHull",
+          "COL__ship.concept.16.tiefenjaeger__Capsule",
+          "COL__ship.concept.16.tiefenjaeger__Capsule_1"
+        ],
+        "review_state": "attached",
+        "status": "passed",
+        "triangles": 36
+      },
+      "separated": {
+        "bounds": {
+          "max": [
+            24.030000686645508,
+            14.579999923706055,
+            85.02739715576172
+          ],
+          "min": [
+            -24.030000686645508,
+            -5.940000057220459,
+            -78.9749984741211
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.16.tiefenjaeger__CoreHull"
+        ],
+        "review_state": "separated",
+        "status": "passed",
+        "triangles": 12
+      }
+    },
+    "errors": [],
+    "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+    "required_separated_parts": {
+      "missing": [],
+      "parts": {
+        "LOD0": [
+          "LOD0__SEPARATED__Bulkhead",
+          "LOD0__SEPARATED__BulkheadRib_1_L",
+          "LOD0__SEPARATED__BulkheadRib_1_R",
+          "LOD0__SEPARATED__BulkheadRib_L",
+          "LOD0__SEPARATED__BulkheadRib_R",
+          "LOD0__SEPARATED__Bulkhead_1"
+        ],
+        "LOD1": [
+          "LOD1__SEPARATED__Bulkhead",
+          "LOD1__SEPARATED__BulkheadRib_1_L",
+          "LOD1__SEPARATED__BulkheadRib_1_R",
+          "LOD1__SEPARATED__BulkheadRib_L",
+          "LOD1__SEPARATED__BulkheadRib_R",
+          "LOD1__SEPARATED__Bulkhead_1"
+        ],
+        "LOD2": [
+          "LOD2__SEPARATED__Bulkhead",
+          "LOD2__SEPARATED__Bulkhead_1"
+        ]
+      },
+      "required": [
+        "SEPARATED__Bulkhead"
+      ],
+      "status": "passed"
+    },
+    "runtime_mechanics_implemented": false,
+    "schema_version": 1,
+    "separated": {
+      "asset_id": "ship.concept.16.tiefenjaeger",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              23.218456268310547,
+              14.242500305175781,
+              84.94739532470703
+            ],
+            "min": [
+              -23.218456268310547,
+              -5.264999866485596,
+              -75.5999984741211
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 117,
+          "contact_kind_counts": {
+            "embedded_volume": 21,
+            "surface_contact": 2,
+            "surface_intersection": 94
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 78
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              23.219999313354492,
+              14.242500305175781,
+              84.94739532470703
+            ],
+            "min": [
+              -23.219999313354492,
+              -5.264999866485596,
+              -75.5999984741211
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 109,
+          "contact_kind_counts": {
+            "embedded_volume": 17,
+            "surface_contact": 2,
+            "surface_intersection": 90
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 74
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              23.219999313354492,
+              14.242500305175781,
+              84.94739532470703
+            ],
+            "min": [
+              -23.219999313354492,
+              -5.264999866485596,
+              -75.5999984741211
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 62,
+          "contact_kind_counts": {
+            "embedded_volume": 5,
+            "surface_contact": 2,
+            "surface_intersection": 55
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 45
+        }
+      },
+      "review_state": "separated",
+      "runtime_export": false,
+      "schema_version": 1,
+      "source_collections": {
+        "LOD0": "STATE__separated__LOD0__ship.concept.16.tiefenjaeger",
+        "LOD1": "STATE__separated__LOD1__ship.concept.16.tiefenjaeger",
+        "LOD2": "STATE__separated__LOD2__ship.concept.16.tiefenjaeger"
+      },
+      "status": "passed"
+    },
+    "status": "passed"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.16.tiefenjaeger__CoreHull",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.16.tiefenjaeger__Capsule",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.16.tiefenjaeger__Capsule_1",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/frigates/ship.concept.16.tiefenjaeger_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "67206b7cfcc9fa8a8c3f0687c5bcd5246c8ab50a9c99ecaaf48160395fd532fa",
+    "triangles": 36
+  },
+  "content_hash": "7ce46bcb23e6c6495f60690de0b08f652f0f388fe4e3dbd5f3ade21fa0bd1484",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Individuelles Design (G - Gleitform, Maßstab 2.7x -> 151.2u): 56u schlanke Jäger-Spindel mit flacher Lande-Unterseite und dorsalem Sonargrat.",
+      "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+      "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/frigates/ship_concept_16_tiefenjaeger.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "F0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.16.tiefenjaeger.F.0",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.16.tiefenjaeger.F.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -7.02,
+        0.405,
+        -52.65
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "F1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.16.tiefenjaeger.F.1",
+      "hardpoint_type": "Fixed",
+      "id": "ship.concept.16.tiefenjaeger.F.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        7.02,
+        0.405,
+        -52.65
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T0",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.16.tiefenjaeger.T.0",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.16.tiefenjaeger.T.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        7.29,
+        44.55
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T1",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.16.tiefenjaeger.T.1",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.16.tiefenjaeger.T.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        6.264,
+        -45.9
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T2",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.16.tiefenjaeger.T.2",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.16.tiefenjaeger.T.2",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -15.66,
+        5.13,
+        29.7
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T3",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.16.tiefenjaeger.T.3",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.16.tiefenjaeger.T.3",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        15.66,
+        5.13,
+        29.7
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "M0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.16.tiefenjaeger.M.0",
+      "hardpoint_type": "Missile",
+      "id": "ship.concept.16.tiefenjaeger.M.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -14.58,
+        3.915,
+        6.75
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "M1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.16.tiefenjaeger.M.1",
+      "hardpoint_type": "Missile",
+      "id": "ship.concept.16.tiefenjaeger.M.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        14.58,
+        3.915,
+        6.75
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "dorsal_fwd_sonar_landing_safe",
+      "debug_label": "U0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.16.tiefenjaeger.U.0",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.16.tiefenjaeger.U.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        9.666,
+        -11.88
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "dorsal_aft_sonar_landing_safe",
+      "debug_label": "U1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.16.tiefenjaeger.U.1",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.16.tiefenjaeger.U.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        7.344,
+        30.24
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod0.glb",
+      "sha256": "7ce46bcb23e6c6495f60690de0b08f652f0f388fe4e3dbd5f3ade21fa0bd1484",
+      "triangles": 6330,
+      "vertices": 3361
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod1.glb",
+      "sha256": "a4ef7e7d96860029a6b7ea7cd51e4a7bcd9bd0ceeb2854c75d2ec76bccbad12e",
+      "triangles": 2818,
+      "vertices": 1581
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod2.glb",
+      "sha256": "f052445056f42d1c36dc2b3d500230585a910c02846d283d60909f875edfc55e",
+      "triangles": 2006,
+      "vertices": 1117
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#6B7580",
+        "emission_strength": 0.0,
+        "metallic": 0.3,
+        "name": "NP_BattleSteel",
+        "role": "steel",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#6A4C9C",
+        "emission_strength": 0.0,
+        "metallic": 0.4,
+        "name": "NP_DeepViolet",
+        "role": "violet",
+        "roughness": 0.34
+      },
+      {
+        "base_color_hex": "#2FA58A",
+        "emission_strength": 1.6,
+        "metallic": 0.1,
+        "name": "NP_EmeraldGlow",
+        "role": "emerald",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#E4E6EE",
+        "emission_strength": 0.0,
+        "metallic": 0.35,
+        "name": "NP_PearlWhite",
+        "role": "pearl",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 377016,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 40,
+      "sha256": "7ce46bcb23e6c6495f60690de0b08f652f0f388fe4e3dbd5f3ade21fa0bd1484",
+      "source": "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend",
+      "source_part_count": 106
+    },
+    {
+      "bytes": 181576,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 40,
+      "sha256": "a4ef7e7d96860029a6b7ea7cd51e4a7bcd9bd0ceeb2854c75d2ec76bccbad12e",
+      "source": "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend",
+      "source_part_count": 94
+    },
+    {
+      "bytes": 135276,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 32,
+      "sha256": "f052445056f42d1c36dc2b3d500230585a910c02846d283d60909f875edfc55e",
+      "source": "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend",
+      "source_part_count": 61
+    },
+    {
+      "bytes": 5844,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/frigates/ship.concept.16.tiefenjaeger_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 3,
+      "sha256": "67206b7cfcc9fa8a8c3f0687c5bcd5246c8ab50a9c99ecaaf48160395fd532fa",
+      "source": "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend",
+      "source_part_count": 3
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 242766,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.three_quarter.png",
+      "review_state": "attached",
+      "sha256": "1cdcc3bf6795e0976a0545201a3edd9565a49d798de33fea41f960b6012bd708",
+      "source": [
+        "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 213191,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.side.png",
+      "review_state": "attached",
+      "sha256": "cf9c4cd1079a32be0c2137f5d2b09d7301794e37537c967040cb0a786e4601c0",
+      "source": [
+        "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 590126,
+      "collision_display": "not_included",
+      "focus_contains": "CAPSULE__",
+      "height": 512,
+      "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.capsule_closeup.png",
+      "review_state": "attached",
+      "sha256": "3549eb13d971baa0d709757b5a0cf87090b5d8d68de640a70bcc6a2a10ba70e8",
+      "source": [
+        "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
+      ],
+      "view": "capsule_closeup",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768
+    },
+    {
+      "bytes": 315811,
+      "collision_display": "not_included",
+      "height": 512,
+      "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.capsule_separated.png",
+      "review_state": "separated",
+      "sha256": "4db192396f85147e3ef589b1af023c393c013a5126ff0082d3c0b75f498c1710",
+      "source": [
+        "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
+      ],
+      "view": "capsule_separated",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 768
+    },
+    {
+      "bytes": 199539,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.debug_collision.png",
+      "review_state": "attached",
+      "sha256": "bcd66c6b97476d3bec4672def5aa4c98fe52eab0fe30731e48430c66d5e0f399",
+      "source": [
+        "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 195291,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.debug_collision_separated.png",
+      "review_state": "separated",
+      "sha256": "8f01156772ef665e2481c0b9697df0160187343630c2a75124130e896ff7851f",
+      "source": [
+        "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
+      ],
+      "view": "debug_collision_separated",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "anchor_labels": [
+        "E0",
+        "E1"
+      ],
+      "bytes": 256120,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "F0",
+        "F1",
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "M0",
+        "M1",
+        "U0",
+        "U1"
+      ],
+      "height": 480,
+      "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.debug_hardpoints.png",
+      "review_state": "attached",
+      "sha256": "10bc5853a7b9904d80e5a0fbc590a5122d22834159d5d3c08b882c2ff721948f",
+      "source": [
+        "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    }
+  ],
+  "recess_audit": [
+    {
+      "cutter": "CUT__tief_t0_deck",
+      "hardpoint_id": "ship.concept.16.tiefenjaeger.T.0",
+      "id": "tief_t0_deck",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__tief_t1_bow",
+      "hardpoint_id": "ship.concept.16.tiefenjaeger.T.1",
+      "id": "tief_t1_bow",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__tief_t2_port",
+      "hardpoint_id": "ship.concept.16.tiefenjaeger.T.2",
+      "id": "tief_t2_port",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__TurretSponsonPort"
+          ],
+          "targets": [
+            "LOD0__HULL__TurretSponsonPort"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__TurretSponsonPort"
+          ],
+          "targets": [
+            "LOD1__HULL__TurretSponsonPort"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__TurretSponsonPort"
+          ],
+          "targets": [
+            "LOD2__HULL__TurretSponsonPort"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__tief_t3_stbd",
+      "hardpoint_id": "ship.concept.16.tiefenjaeger.T.3",
+      "id": "tief_t3_stbd",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__TurretSponsonStbd"
+          ],
+          "targets": [
+            "LOD0__HULL__TurretSponsonStbd"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__TurretSponsonStbd"
+          ],
+          "targets": [
+            "LOD1__HULL__TurretSponsonStbd"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__TurretSponsonStbd"
+          ],
+          "targets": [
+            "LOD2__HULL__TurretSponsonStbd"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "anchor_id": "escape_capsule",
+      "cutter": "CUT__tiefenjaeger_capsule_bay",
+      "id": "tiefenjaeger_capsule_bay",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    },
+    {
+      "anchor_id": "escape_capsule_1",
+      "cutter": "CUT__tiefenjaeger_capsule_bay_1",
+      "id": "tiefenjaeger_capsule_bay_1",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "simulation_refs": [
+    "ship.concept.16.tiefenjaeger",
+    "fregatte",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "source": "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.16.tiefenjaeger__CoreHull",
+      "COL__ship.concept.16.tiefenjaeger__Capsule",
+      "COL__ship.concept.16.tiefenjaeger__Capsule_1"
+    ],
+    "construction_objects": [
+      "CUT__tief_t0_deck",
+      "CUT__tief_t1_bow",
+      "CUT__tief_t2_port",
+      "CUT__tief_t3_stbd",
+      "CUT__tiefenjaeger_capsule_bay",
+      "CUT__tiefenjaeger_capsule_bay_1"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.16.tiefenjaeger",
+        "role": "asset_root"
+      },
+      {
+        "name": "ship.concept.16.tiefenjaeger.F.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.16.tiefenjaeger.F.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.16.tiefenjaeger.T.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.16.tiefenjaeger.T.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.16.tiefenjaeger.T.2",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.16.tiefenjaeger.T.3",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.16.tiefenjaeger.M.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.16.tiefenjaeger.M.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.16.tiefenjaeger.U.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.16.tiefenjaeger.U.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "CAPSULE",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule",
+        "role": "anchor"
+      },
+      {
+        "name": "CAPSULE_1",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule_1",
+        "role": "anchor"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 320,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 49,
+    "unapplied_recess_boolean_modifiers": 18,
+    "unapplied_triangulate_modifiers": 320
+  },
+  "source_sha256": "5b008dbc1ccbcad320d21382a3adb1f94755c6d8e2ebf97a68559fa00884859b",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

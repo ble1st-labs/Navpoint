@@ -25,6 +25,7 @@ PROVENANCE_FIELDS = (
 EXTRA_FIELDS = frozenset((
     *PROVENANCE_FIELDS,
     "hardpoint_type",
+    "firing_arc",
     "local_direction",
     "local_rotation_quaternion_xyzw",
 ))
@@ -316,6 +317,8 @@ def _parse_hardpoint_rule(spec: dict, path: str, mode: str) -> dict:
             "material": _string(_required(debug, "material", f"{path}.debug"), f"{path}.debug.material"),
         }
     if mode == "simulation":
+        if "firing_arc" not in result["required_extras"]:
+            raise SchemaError(f"{path}.required_extras must include exact firing_arc")
         if "transform_source" not in result["required_extras"] or "simulation_definition" not in result["required_extras"] or "source_path" not in result["required_extras"]:
             raise SchemaError(f"{path}.required_extras must prove transform_source, simulation_definition and source_path")
         return result
@@ -410,6 +413,103 @@ def _parse_assembly_rule(spec: dict, path: str, job: dict) -> dict:
     raise SchemaError(f"{path}.type is unsupported: {kind}")
 
 
+def _parse_recess(spec: dict, path: str) -> dict:
+    """Parse one non-destructive, frame-local hull recess specification."""
+    spec = _mapping(spec, path)
+    shape = _string(_required(spec, "shape", path), f"{path}.shape")
+    common = {"id", "hardpoint_id", "anchor_id", "shape", "center", "targets", "lods"}
+    if shape == "box":
+        allowed = common | {"size"}
+    elif shape == "cylinder":
+        allowed = common | {"radius", "depth", "axis", "segments"}
+    elif shape == "loft_z":
+        allowed = common | {"sections"}
+    else:
+        raise SchemaError(f"{path}.shape must be box, cylinder or loft_z")
+    _unknown(spec, allowed, path)
+    frame_keys = [key for key in ("hardpoint_id", "anchor_id") if key in spec]
+    if len(frame_keys) != 1:
+        raise SchemaError(f"{path} requires exactly one of hardpoint_id or anchor_id")
+    frame_key = frame_keys[0]
+    result = {
+        "id": _string(_required(spec, "id", path), f"{path}.id"),
+        frame_key: _string(spec[frame_key], f"{path}.{frame_key}"),
+        "shape": shape,
+        "targets": _unique_strings(_required(spec, "targets", path), f"{path}.targets", nonempty=True),
+        "lods": _unique_strings(_required(spec, "lods", path), f"{path}.lods", nonempty=True),
+    }
+    if set(result["lods"]) - set(LODS):
+        raise SchemaError(f"{path}.lods contains an invalid LOD")
+    if shape != "loft_z":
+        result["center"] = _vector(_required(spec, "center", path), f"{path}.center")
+    if shape == "loft_z":
+        raw_sections = _list(_required(spec, "sections", path), f"{path}.sections")
+        if len(raw_sections) < 2:
+            raise SchemaError(f"{path}.sections needs at least two closed-loft sections")
+        sections = []
+        for index, raw in enumerate(raw_sections):
+            section_path = f"{path}.sections[{index}]"
+            section = _mapping(raw, section_path)
+            _unknown(section, {"z", "hx", "hy", "cx", "cy", "chamfer"}, section_path)
+            normalized = {
+                "z": _number(_required(section, "z", section_path), f"{section_path}.z"),
+                "hx": _number(_required(section, "hx", section_path), f"{section_path}.hx"),
+                "hy": _number(_required(section, "hy", section_path), f"{section_path}.hy"),
+                "cx": _number(section.get("cx", 0.0), f"{section_path}.cx"),
+                "cy": _number(section.get("cy", 0.0), f"{section_path}.cy"),
+                "chamfer": _number(section.get("chamfer", 0.0), f"{section_path}.chamfer"),
+            }
+            if normalized["hx"] <= 0.0 or normalized["hy"] <= 0.0 or normalized["chamfer"] < 0.0:
+                raise SchemaError(f"{section_path} hx/hy must be positive and chamfer non-negative")
+            if sections and normalized["z"] <= sections[-1]["z"]:
+                raise SchemaError(f"{path}.sections z values must be strictly increasing")
+            sections.append(normalized)
+        result["sections"] = sections
+    elif shape == "box":
+        result["size"] = _vector(_required(spec, "size", path), f"{path}.size")
+        if any(value <= 0.0 for value in result["size"]):
+            raise SchemaError(f"{path}.size must be positive")
+    else:
+        result["radius"] = _number(_required(spec, "radius", path), f"{path}.radius")
+        result["depth"] = _number(_required(spec, "depth", path), f"{path}.depth")
+        result["axis"] = _string(_required(spec, "axis", path), f"{path}.axis")
+        result["segments"] = _integer(spec.get("segments", 16), f"{path}.segments", minimum=3)
+        if result["segments"] > 32:
+            raise SchemaError(f"{path}.segments must not exceed 32")
+        if result["radius"] <= 0.0 or result["depth"] <= 0.0:
+            raise SchemaError(f"{path} cylinder radius/depth must be positive")
+        if result["axis"] not in ("X", "Y", "Z", "-X", "-Y", "-Z"):
+            raise SchemaError(f"{path}.axis is invalid")
+    return result
+
+
+def _parse_capsule_review(value: Any, path: str) -> dict:
+    spec = _mapping(value, path)
+    allowed = {"anchor_id", "separation_direction", "travel", "sample_fractions", "required_separated_parts"}
+    _unknown(spec, allowed, path)
+    direction = _vector(_required(spec, "separation_direction", path), f"{path}.separation_direction", unit=True)
+    travel = _number(_required(spec, "travel", path), f"{path}.travel")
+    if travel <= 0.0:
+        raise SchemaError(f"{path}.travel must be positive")
+    raw_fractions = _list(spec.get("sample_fractions", [0.25, 0.5, 0.75, 1.0]), f"{path}.sample_fractions")
+    fractions = [_number(item, f"{path}.sample_fractions[{index}]") for index, item in enumerate(raw_fractions)]
+    if not fractions or any(item <= 0.0 or item > 1.0 for item in fractions):
+        raise SchemaError(f"{path}.sample_fractions must contain values in (0, 1]")
+    if any(first >= second for first, second in zip(fractions, fractions[1:])):
+        raise SchemaError(f"{path}.sample_fractions must be strictly increasing")
+    return {
+        "anchor_id": _string(_required(spec, "anchor_id", path), f"{path}.anchor_id"),
+        "separation_direction": direction,
+        "travel": travel,
+        "sample_fractions": fractions,
+        "required_separated_parts": _unique_strings(
+            _required(spec, "required_separated_parts", path),
+            f"{path}.required_separated_parts",
+            nonempty=True,
+        ),
+    }
+
+
 def load_expectations(job: dict) -> dict:
     """Parse and normalize all validation expectations; never infer them from asset ID/category."""
     job = _mapping(job, "job")
@@ -419,7 +519,7 @@ def load_expectations(job: dict) -> dict:
     allowed = {
         "schema_version", "hardpoint_mode", "hardpoint_rules", "mounts", "pivots",
         "muzzles", "anchors", "forbidden_roles", "required_parts", "assembly_rules",
-        "budget", "required_views", "debug_hardpoints",
+        "budget", "required_views", "debug_hardpoints", "debug_anchors", "recesses",
     }
     _unknown(validation, allowed, "job.validation")
     version = _integer(_required(validation, "schema_version", "job.validation"), "job.validation.schema_version", minimum=1)
@@ -435,6 +535,17 @@ def load_expectations(job: dict) -> dict:
     pivots = [_parse_pivot(spec, f"job.validation.pivots[{index}]") for index, spec in enumerate(validation["pivots"])]
     muzzles = [_parse_muzzle(spec, f"job.validation.muzzles[{index}]") for index, spec in enumerate(validation["muzzles"])]
     anchors = [_parse_anchor(spec, f"job.validation.anchors[{index}]") for index, spec in enumerate(validation["anchors"])]
+    recess_specs = _list(validation.get("recesses", []), "job.validation.recesses")
+    recesses = [_parse_recess(spec, f"job.validation.recesses[{index}]") for index, spec in enumerate(recess_specs)]
+    hardpoint_ids = {item["id"] for item in hardpoints}
+    anchor_ids = {item["id"] for item in anchors}
+    for recess in recesses:
+        if "hardpoint_id" in recess and recess["hardpoint_id"] not in hardpoint_ids:
+            raise SchemaError(f"job.validation.recesses:{recess['id']} references unknown hardpoint {recess['hardpoint_id']}")
+        if "anchor_id" in recess and recess["anchor_id"] not in anchor_ids:
+            raise SchemaError(f"job.validation.recesses:{recess['id']} references unknown anchor {recess['anchor_id']}")
+    if len({item["id"] for item in recesses}) != len(recesses):
+        raise SchemaError("job.validation.recesses IDs must be unique")
     ids = [item["id"] for item in (*hardpoints, *mounts, *pivots, *muzzles, *anchors)]
     if len(ids) != len(set(ids)):
         raise SchemaError("all hardpoint/mount/pivot/muzzle/anchor IDs must be globally unique within a job")
@@ -483,12 +594,51 @@ def load_expectations(job: dict) -> dict:
             debug_labels.append(hardpoint["debug"]["label"])
         if len(debug_labels) != len(set(debug_labels)):
             raise SchemaError("debug hardpoint labels must be unique")
+    debug_anchors = None
+    anchor_labels: list[str] = []
+    if "debug_anchors" in validation:
+        debug = _mapping(validation["debug_anchors"], "job.validation.debug_anchors")
+        _unknown(debug, {"direction"}, "job.validation.debug_anchors")
+        path = "job.validation.debug_anchors"
+        debug_anchors = {"direction": _string(_required(debug, "direction", path), f"{path}.direction")}
+        if "debug_anchors" not in required_views:
+            raise SchemaError("debug_anchors rules require the corresponding required_views entry")
+    if "debug_anchors" in required_views:
+        if debug_anchors is None or not anchors:
+            raise SchemaError("debug_anchors view requires explicit rules and at least one anchor")
+    if anchors and ("debug_anchors" in required_views or "debug_hardpoints" in required_views):
+        for anchor in anchors:
+            label = anchor["properties"].get("debug_label")
+            if not isinstance(label, str) or not label:
+                raise SchemaError(f"{anchor['id']}: properties.debug_label required by anchor debug view")
+            anchor_labels.append(label)
+    if len(set(debug_labels + anchor_labels)) != len(debug_labels + anchor_labels):
+        raise SchemaError("debug hardpoint/anchor labels must be unique")
+
+    capsule_review = None
+    if "capsule_review" in job:
+        capsule_review = _parse_capsule_review(job["capsule_review"], "job.capsule_review")
+        if job["category"] != "ship":
+            raise SchemaError("job.capsule_review requires category 'ship'")
+        if capsule_review["anchor_id"] not in anchor_ids:
+            raise SchemaError("job.capsule_review references an unknown anchor")
+        required_state_views = {"capsule_closeup", "capsule_separated", "debug_collision_separated", "debug_hardpoints"}
+        if not required_state_views <= set(required_views):
+            raise SchemaError(f"job.capsule_review requires preview views {sorted(required_state_views)}")
+    closed_assembly_review = job.get("closed_assembly_review", False)
+    if not isinstance(closed_assembly_review, bool):
+        raise SchemaError("job.closed_assembly_review must be boolean")
+    if closed_assembly_review and capsule_review is not None:
+        raise SchemaError("closed_assembly_review and capsule_review are mutually exclusive")
+
     job_preview_views = {
         preview.get("view") for preview in job.get("previews", [])
         if isinstance(preview, dict)
     }
     if "debug_hardpoints" in job_preview_views and debug_hardpoints is None:
         raise SchemaError("a job debug_hardpoints preview requires validation.debug_hardpoints")
+    if "debug_anchors" in job_preview_views and debug_anchors is None:
+        raise SchemaError("a job debug_anchors preview requires validation.debug_anchors")
     return {
         "schema_version": version,
         "hardpoint_mode": mode,
@@ -504,6 +654,11 @@ def load_expectations(job: dict) -> dict:
         "required_views": required_views,
         "debug_hardpoints": debug_hardpoints,
         "debug_hardpoint_labels": debug_labels,
+        "debug_anchors": debug_anchors,
+        "debug_anchor_labels": anchor_labels,
+        "capsule_review": capsule_review,
+        "closed_assembly_review": closed_assembly_review,
+        "recesses": recesses,
     }
 
 

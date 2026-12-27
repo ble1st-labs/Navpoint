@@ -1,0 +1,31 @@
+{
+  "group": "ship_tanker",
+  "notes": [
+    "Removed all extra turret humps/barbettes (TURRET_DECK__*) and raised the continuous Star Wars & Halo main hull decks to sit flush at exact data.rs turret Y coordinates.",
+    "Visually inspected 3/4 previews: crisp bridge viewports, flush dorsal turret rings, unobstructed F/T/M/U/E hardpoints, tight collision bounds, and mobile-first triangle budgets.",
+    "Status remains graybox; no runtime integration or Android device verification is claimed."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.debug_collision.png": "de773b2929516b37f3cf3d1ea2ed02ac5dc93e570f3dbeb9e0f7eb45b10c80ae",
+    "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.debug_hardpoints.png": "f7b5e35d4d9140f76f4ec0744b51a657c78e976c902f957da168dbd56915308d",
+    "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.side.png": "5f7bf625c0e97dfbedec125ce8f9554dfc96f77a92665d28c257875f4616f988",
+    "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.three_quarter.png": "e820c7a69ce78bef94f6f6fa056f3ab72996229986970e7103820756a3843e65",
+    "assets/previews/ship_tanker/ship.concept.24.tanker.debug_collision.png": "f8abc7de32dfe1a65da4e3745dd13dbc1dc09bfcdadd193081919dba492ee57c",
+    "assets/previews/ship_tanker/ship.concept.24.tanker.debug_hardpoints.png": "644b92108af0cceb0bcd0047030748a6d9291194dae27c3cfd10ecdfded03700",
+    "assets/previews/ship_tanker/ship.concept.24.tanker.side.png": "dbcce79c483a904a828f1f1109d1a8ccdad86f3bd1e5ea2cc490857570650554",
+    "assets/previews/ship_tanker/ship.concept.24.tanker.three_quarter.png": "d8e9c0c40425f2517729ffd5067a0a053c65beab52230a74cf73f67215bd9623"
+  },
+  "reviewed_previews": [
+    "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.debug_collision.png",
+    "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.debug_hardpoints.png",
+    "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.side.png",
+    "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.three_quarter.png",
+    "assets/previews/ship_tanker/ship.concept.24.tanker.debug_collision.png",
+    "assets/previews/ship_tanker/ship.concept.24.tanker.debug_hardpoints.png",
+    "assets/previews/ship_tanker/ship.concept.24.tanker.side.png",
+    "assets/previews/ship_tanker/ship.concept.24.tanker.three_quarter.png"
+  ],
+  "reviewer": "Antigravity visual inspection (flush main hull decks, zero turret humps)",
+  "runtime_verified": false,
+  "status": "passed"
+}

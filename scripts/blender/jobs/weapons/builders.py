@@ -233,9 +233,9 @@ def _build_point_defense(ctx, lod, mount, yaw, pitch):
                      "warm_grey", style="low" if size == "S" else "yoke")
 
     if size == "S":
-        # S: Optic-Ball CIWS — dominant spherical tracking ball right beside compact rapid emitter.
+        # S: Centered single emitter with the tracking optic directly above it.
         wk.box(ctx, lod, "BODY__CompactGimbal", (0.0, 0.04, 0.10), (w * 0.88, h * 0.56, l * 0.42), "gunmetal", pitch)
-        wk.w_optic_unit(ctx, lod, pitch, "RADAR", (w * 0.28, 0.12, -0.10), (0.36, 0.36, 0.36), style="sphere")
+        wk.w_optic_unit(ctx, lod, pitch, "RADAR", (0.0, 0.215, 0.35), (0.36, 0.36, 0.36), style="sphere")
         mx, my, mz = ctx.job["validation"]["muzzles"][0]["local_position"]
         wk.cyl(ctx, lod, "EMITTER_0__StubBarrel", (mx, my, mz * 0.58), 0.16, abs(mz) * 0.78, "dark_steel", pitch, axis="Z", segments=8)
         wk.box(ctx, lod, "EMITTER_0__FlashCollar", (mx, my, mz + 0.10), (0.28, 0.28, 0.18), "hazard", pitch)

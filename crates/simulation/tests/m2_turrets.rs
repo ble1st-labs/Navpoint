@@ -21,6 +21,7 @@ static VERTICAL_TEST_HARDPOINT: HardpointDefinition = HardpointDefinition {
         max_range: 100.0,
         yaw_half_angle: 0.0,
         pitch_half_angle: core::f32::consts::FRAC_PI_2,
+        min_pitch: None,
     },
     rotation_speed: 0.0,
     aim_tolerance: 0.0,
@@ -40,6 +41,7 @@ static NARROW_ARC_HARDPOINT: HardpointDefinition = HardpointDefinition {
         max_range: 100.0,
         yaw_half_angle: 0.1,
         pitch_half_angle: 0.5,
+        min_pitch: None,
     },
     rotation_speed: 0.0,
     aim_tolerance: 0.0,
@@ -59,6 +61,7 @@ static WIDE_ARC_HARDPOINT: HardpointDefinition = HardpointDefinition {
         max_range: 100.0,
         yaw_half_angle: 0.5,
         pitch_half_angle: 0.5,
+        min_pitch: None,
     },
     rotation_speed: 0.0,
     aim_tolerance: 0.0,
@@ -78,6 +81,7 @@ static ROTATED_REST_TURRET: HardpointDefinition = HardpointDefinition {
         max_range: 100.0,
         yaw_half_angle: 0.2,
         pitch_half_angle: 0.2,
+        min_pitch: None,
     },
     rotation_speed: 1.5,
     aim_tolerance: 0.035,
@@ -109,6 +113,8 @@ static WEAPON_TEST_CLASS: ShipClassDefinition = ShipClassDefinition {
     energy_production: 0.0,
     flight: FlightDefinition::STANDARD,
     engine_definition: ZERO_ENGINE,
+    shield: ShieldDefinition::NONE,
+    self_occlusion_boxes: &[],
     hardpoint_definitions: STANDARD_HARDPOINTS,
     internal_slots: STANDARD_INTERNAL_SLOTS,
     standard_loadout: &[],
@@ -126,7 +132,7 @@ fn stationary_target(world: &mut World, target: Entity, position: Vec3) {
 fn weapon_sector() -> (World, TestSector) {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     initialize_ship_runtime(&mut world, sector.player, &WEAPON_TEST_CLASS);
     let mut inventory = ModuleInventory::empty(&WEAPON_TEST_CLASS);
     inventory
@@ -162,7 +168,7 @@ fn weapon_sector() -> (World, TestSector) {
         .get_mut::<EnergyState>(sector.player)
         .unwrap()
         .set_stored(100.0);
-    for npc in sector.npcs {
+    for &npc in &sector.npcs {
         let p = position(&world, npc);
         stationary_target(&mut world, npc, p);
     }
@@ -194,6 +200,10 @@ fn set_mount(
 
 fn set_target_hull(world: &mut World, target: Entity, hull: f32) {
     world.get_mut::<ShipState>(target).unwrap().hull = hull;
+    if let Some(mut shield) = world.get_mut::<ShieldState>(target) {
+        shield.current = 0.0;
+        shield.delay_remaining = shield.regen_delay_seconds;
+    }
 }
 
 fn target_at_muzzle(
@@ -246,6 +256,7 @@ fn direct_context(
         owner_docked: false,
         target_position: Some(target_position),
         target_damageable: true,
+        self_occlusion_boxes: &[],
         fixed_delta_seconds,
     }
 }
@@ -304,7 +315,7 @@ fn ship_snapshot(world: &World, entity: Entity) -> ShipSnapshot {
     }
 }
 
-fn complete_snapshot(world: &World, sector: TestSector) -> CompleteSnapshot {
+fn complete_snapshot(world: &World, sector: &TestSector) -> CompleteSnapshot {
     let control = *world.resource::<ControlInput>();
     CompleteSnapshot {
         player: ship_snapshot(world, sector.player),
@@ -763,7 +774,7 @@ fn simultaneous_volley_applies_fixed_damage_once_per_target() {
 fn complete_state_is_deterministic_for_identical_command_sequences() {
     let (mut first, first_sector) = weapon_sector();
     let (mut second, second_sector) = weapon_sector();
-    for (world, sector) in [(&mut first, first_sector), (&mut second, second_sector)] {
+    for (world, sector) in [(&mut first, &first_sector), (&mut second, &second_sector)] {
         let player = sector.player;
         let target = sector.npcs[0];
         let muzzle = target_at_muzzle(player, world, 2, Vec3::NEG_Z, 0.0);
@@ -807,8 +818,8 @@ fn complete_state_is_deterministic_for_identical_command_sequences() {
         second.resource::<CombatEvents>().items
     );
     assert_eq!(
-        complete_snapshot(&first, first_sector),
-        complete_snapshot(&second, second_sector)
+        complete_snapshot(&first, &first_sector),
+        complete_snapshot(&second, &second_sector)
     );
 }
 
@@ -1131,7 +1142,7 @@ fn propulsion_priority_and_partial_allocation_feed_charge_exactly_once() {
 fn npc_heading_tracks_velocity_while_legacy_drift_is_unchanged() {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let npc = sector.npcs[1];
     let initial_position = Vec3::new(500.0, 100.0, 300.0);
     world.get_mut::<Position>(npc).unwrap().0 = initial_position;

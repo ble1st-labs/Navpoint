@@ -1,0 +1,1713 @@
+{
+  "asset_id": "ship.concept.25.kronentraeger",
+  "aliases": [
+    "kronentraeger"
+  ],
+  "builder": "kronentraeger_25",
+  "category": "ship",
+  "class_id": "traeger",
+  "class_name": "Träger",
+  "display_name": "Kronenträger",
+  "module_role": "traeger",
+  "status": "graybox",
+  "skip_legacy_proposals": true,
+  "geometry": {
+    "role": "Carrier",
+    "variant": 0,
+    "length": 252.0,
+    "body_width": 90.0,
+    "body_height": 42.0,
+    "hull_scale": 3.0
+  },
+  "capsule_interface": {
+    "interface_id": "EscapeCapsuleLarge.Interface.V1",
+    "standalone_asset_id": "utility.escape_capsule.large",
+    "pod_count": 6,
+    "seats_per_pod": 16,
+    "total_escape_seats": 96,
+    "max_crew": 80,
+    "origin": [
+      28.26,
+      36.57,
+      41.52
+    ],
+    "origins": [
+      [
+        28.26,
+        36.57,
+        41.52
+      ],
+      [
+        28.26,
+        36.57,
+        54.12
+      ],
+      [
+        24.69,
+        14.7,
+        -38.88
+      ],
+      [
+        24.69,
+        14.7,
+        -20.88
+      ],
+      [
+        24.69,
+        14.7,
+        79.62
+      ],
+      [
+        24.69,
+        14.7,
+        97.62
+      ]
+    ],
+    "anchor_direction": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "preliminary_separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "capsule_review": {
+    "anchor_id": "escape_capsule",
+    "separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "travel": 16.0,
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "required_separated_parts": [
+      "SEPARATED__Bulkhead"
+    ]
+  },
+  "hardpoint_counts": {
+    "fixed": 0,
+    "turret": 8,
+    "missile": 0,
+    "utility": 8,
+    "external": 0
+  },
+  "hardpoints": [
+    {
+      "id": "ship.concept.25.kronentraeger.T.0",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -41.4,
+        11.25,
+        -72.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T0",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.1",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        41.4,
+        11.25,
+        -72.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T1",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.2",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -41.4,
+        11.25,
+        84.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T2",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.2",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.3",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        41.4,
+        11.25,
+        84.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T3",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.3",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.4",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -43.8,
+        11.25,
+        -18.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T4",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.4",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.5",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        43.8,
+        11.25,
+        -18.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T5",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.5",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.6",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -43.8,
+        11.25,
+        36.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T6",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.6",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.7",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        43.8,
+        11.25,
+        36.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T7",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.7",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.U.0",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        -15.6,
+        2.4,
+        125.4
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "stern_hangar_port",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U0",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.U.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.U.1",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        15.6,
+        2.4,
+        125.4
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "stern_hangar_stbd",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U1",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.U.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.U.2",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        -42.0,
+        4.2,
+        -30.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U2",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.U.2",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.U.3",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        42.0,
+        4.2,
+        -30.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U3",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.U.3",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.U.4",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        -42.0,
+        4.2,
+        12.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U4",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.U.4",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.U.5",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        42.0,
+        4.2,
+        12.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U5",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.U.5",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.U.6",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        -42.0,
+        4.2,
+        54.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U6",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.U.6",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.U.7",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        42.0,
+        4.2,
+        54.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U7",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.U.7",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    }
+  ],
+  "design_notes": [
+    "Individuelles Design (B - Bogenpanzer, Maßstab 3.0x -> 252.0u): 84u Flugdeck-Träger mit freiem Pfeil-Oberdeck, skulptierter Steuerbord-Insel und Heck-Hangartoren (+Z).",
+    "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+    "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
+  ],
+  "simulation_refs": [
+    "ship.concept.25.kronentraeger",
+    "traeger",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "license": {
+    "external_license": null,
+    "status": "project_internal_original_procedural",
+    "third_party_assets": [],
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md."
+  },
+  "previews": [
+    {
+      "path": "assets/previews/carriers/ship.concept.25.kronentraeger.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/carriers/ship.concept.25.kronentraeger.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/carriers/ship.concept.25.kronentraeger.capsule_closeup.png",
+      "view": "capsule_closeup",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "focus_contains": "CAPSULE__"
+      }
+    },
+    {
+      "path": "assets/previews/carriers/ship.concept.25.kronentraeger.capsule_separated.png",
+      "view": "capsule_separated",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "path": "assets/previews/carriers/ship.concept.25.kronentraeger.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/carriers/ship.concept.25.kronentraeger.debug_collision_separated.png",
+      "view": "debug_collision_separated"
+    },
+    {
+      "path": "assets/previews/carriers/ship.concept.25.kronentraeger.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/carriers/ship.concept.25.kronentraeger",
+  "source_path": "assets/blender/carriers/ship.concept.25.kronentraeger.blend",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "catalog_proposal",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [
+      {
+        "id": "escape_capsule",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          28.26,
+          36.57,
+          41.52
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+          "debug_label": "E0",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      },
+      {
+        "id": "escape_capsule_1",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          28.26,
+          36.57,
+          54.12
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+          "debug_label": "E1",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      },
+      {
+        "id": "escape_capsule_2",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          24.69,
+          14.7,
+          -38.88
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+          "debug_label": "E2",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      },
+      {
+        "id": "escape_capsule_3",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          24.69,
+          14.7,
+          -20.88
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+          "debug_label": "E3",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      },
+      {
+        "id": "escape_capsule_4",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          24.69,
+          14.7,
+          79.62
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+          "debug_label": "E4",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      },
+      {
+        "id": "escape_capsule_5",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          24.69,
+          14.7,
+          97.62
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+          "debug_label": "E5",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      }
+    ],
+    "recesses": [
+      {
+        "id": "kron_t0",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.0",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonFwdPort"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kron_t1",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.1",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonFwdStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kron_t2",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.2",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonAftPort"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kron_t3",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.3",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonAftStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kron_t4",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.4",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonMidFwdPort"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kron_t5",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.5",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonMidFwdStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kron_t6",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.6",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonMidAftPort"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kron_t7",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.7",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonMidAftStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kronentraeger_capsule_bay",
+        "anchor_id": "escape_capsule",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -4.343,
+            "hx": 1.476,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.41
+          },
+          {
+            "z": -2.365,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 2.257,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 4.257,
+            "hx": 1.594,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.451
+          }
+        ],
+        "targets": [
+          "HULL__StarboardIsland"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kronentraeger_capsule_bay_1",
+        "anchor_id": "escape_capsule_1",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -4.343,
+            "hx": 1.476,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.41
+          },
+          {
+            "z": -2.365,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 2.257,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 4.257,
+            "hx": 1.594,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.451
+          }
+        ],
+        "targets": [
+          "HULL__StarboardIsland"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kronentraeger_capsule_bay_2",
+        "anchor_id": "escape_capsule_2",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -4.343,
+            "hx": 1.476,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.41
+          },
+          {
+            "z": -2.365,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 2.257,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 4.257,
+            "hx": 1.594,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.451
+          }
+        ],
+        "targets": [
+          "HULL__FlightDeckStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kronentraeger_capsule_bay_3",
+        "anchor_id": "escape_capsule_3",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -4.343,
+            "hx": 1.476,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.41
+          },
+          {
+            "z": -2.365,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 2.257,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 4.257,
+            "hx": 1.594,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.451
+          }
+        ],
+        "targets": [
+          "HULL__FlightDeckStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kronentraeger_capsule_bay_4",
+        "anchor_id": "escape_capsule_4",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -4.343,
+            "hx": 1.476,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.41
+          },
+          {
+            "z": -2.365,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 2.257,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 4.257,
+            "hx": 1.594,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.451
+          }
+        ],
+        "targets": [
+          "HULL__FlightDeckStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kronentraeger_capsule_bay_5",
+        "anchor_id": "escape_capsule_5",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -4.343,
+            "hx": 1.476,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.41
+          },
+          {
+            "z": -2.365,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 2.257,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 4.257,
+            "hx": 1.594,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.451
+          }
+        ],
+        "targets": [
+          "HULL__FlightDeckStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      }
+    ],
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD1": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD2": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ]
+    },
+    "assembly_rules": [
+      {
+        "type": "job_value",
+        "path": "geometry.length",
+        "value": 252.0
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        1000,
+        19700
+      ],
+      "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "capsule_closeup",
+      "capsule_separated",
+      "debug_collision",
+      "debug_collision_separated",
+      "debug_hardpoints"
+    ],
+    "debug_hardpoints": {
+      "direction": "mixed(-Z/+Z)"
+    }
+  }
+}

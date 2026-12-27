@@ -1,6 +1,13 @@
 {
   "aliases": [],
   "anchors": [],
+  "assembly_audit": {
+    "asset_id": "weapon.mining_beam_fixed_1.m",
+    "category": "weapon",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
   "asset_id": "weapon.mining_beam_fixed_1.m",
   "bounds": {
     "COLLISION": {
@@ -54,6 +61,7 @@
     "coordinate_system": "+Y up, -Z forward, +X right",
     "units": "navpoint_world_units"
   },
+  "capsule_states": null,
   "category": "weapon",
   "collision": {
     "export_mode": "separate_*_collision.glb",
@@ -70,10 +78,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "16f2c94c69bde0b858fde174679defb6015a9b8f73d8b89107625274d8f45ac9",
+    "sha256": "6125685b8eb8f207ac256cbfc0c665fc117e28e595b52bc53f2f2eeab0d2011a",
     "triangles": 12
   },
-  "content_hash": "bac7e355695600c4f158ca8fbab2369ce17f6e2b33f2b7661ddf6aeb5611d639",
+  "content_hash": "82e4565aa4e8a3c07c1ae98721d7162c545eba5da9e6dce3e83f4e50c736a787",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -99,21 +107,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod0.glb",
-      "sha256": "bac7e355695600c4f158ca8fbab2369ce17f6e2b33f2b7661ddf6aeb5611d639",
+      "sha256": "82e4565aa4e8a3c07c1ae98721d7162c545eba5da9e6dce3e83f4e50c736a787",
       "triangles": 220,
       "vertices": 136
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod1.glb",
-      "sha256": "75363197452a5a02a1b3984d51600f6739effddb23323412e0ec52546444bff0",
+      "sha256": "f184bf1cbb8a7758f65e12a59d0c71d91f1a871243965932916d3b55d5f10523",
       "triangles": 168,
       "vertices": 108
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod2.glb",
-      "sha256": "410190a38afa021b656338f2234ad40f22b2e959e19cba068696c87363626b73",
+      "sha256": "5c1beccf1fe082ed04cb063afb371ca858c85e92260e6fc352ba8557e1555ce4",
       "triangles": 104,
       "vertices": 68
     }
@@ -229,7 +237,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 6,
-      "sha256": "bac7e355695600c4f158ca8fbab2369ce17f6e2b33f2b7661ddf6aeb5611d639",
+      "sha256": "82e4565aa4e8a3c07c1ae98721d7162c545eba5da9e6dce3e83f4e50c736a787",
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend",
       "source_part_count": 13
     },
@@ -240,7 +248,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 6,
-      "sha256": "75363197452a5a02a1b3984d51600f6739effddb23323412e0ec52546444bff0",
+      "sha256": "f184bf1cbb8a7758f65e12a59d0c71d91f1a871243965932916d3b55d5f10523",
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend",
       "source_part_count": 12
     },
@@ -251,7 +259,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 5,
-      "sha256": "410190a38afa021b656338f2234ad40f22b2e959e19cba068696c87363626b73",
+      "sha256": "5c1beccf1fe082ed04cb063afb371ca858c85e92260e6fc352ba8557e1555ce4",
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend",
       "source_part_count": 8
     },
@@ -262,7 +270,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 1,
-      "sha256": "16f2c94c69bde0b858fde174679defb6015a9b8f73d8b89107625274d8f45ac9",
+      "sha256": "6125685b8eb8f207ac256cbfc0c665fc117e28e595b52bc53f2f2eeab0d2011a",
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend",
       "source_part_count": 1
     }
@@ -270,19 +278,22 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 290983,
+      "bytes": 290753,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.three_quarter.png",
-      "sha256": "153cdfbe611b2a5094604138789f10c03fff984fc2f39bf317e8eceb6f79eb82",
+      "review_state": "attached",
+      "sha256": "0f5682da1ce7a5173e45c82ca3f70adc11866b90ac499865480e36d22c39bfc8",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
       ],
       "view": "three_quarter",
       "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
     }
   ],
+  "recess_audit": [],
   "schema_version": 1,
   "simulation_note": "References do not imply runtime integration of this GLB.",
   "simulation_refs": [],
@@ -291,13 +302,10 @@
     "collision_objects": [
       "COL__weapon.mining_beam_fixed_1.m__Body"
     ],
+    "construction_objects": [],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
     "frames": [
-      {
-        "name": "ASSET__weapon.mining_beam_fixed_1.m",
-        "role": "asset_root"
-      },
       {
         "name": "ASSET__weapon.mining_beam_fixed_1.m",
         "role": "asset_root"
@@ -316,9 +324,10 @@
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 0,
+    "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 34
   },
-  "source_sha256": "c440f5b00cd85e94cdc9ee50fe2c769a30c7d5621e6447c4282e67168f3d5563",
+  "source_sha256": "8d5ce3b1c24b528bc2469db60e114f4345766b73a5d0ebaf3f746d82b9277d36",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

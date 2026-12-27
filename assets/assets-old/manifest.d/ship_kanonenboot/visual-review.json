@@ -1,0 +1,31 @@
+{
+  "group": "ship_kanonenboot",
+  "notes": [
+    "Removed all extra turret humps/barbettes (TURRET_DECK__*) and raised the continuous Star Wars & Halo main hull decks to sit flush at exact data.rs turret Y coordinates.",
+    "Visually inspected 3/4 previews: crisp bridge viewports, flush dorsal turret rings, unobstructed F/T/M/U/E hardpoints, tight collision bounds, and mobile-first triangle budgets.",
+    "Status remains graybox; no runtime integration or Android device verification is claimed."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.debug_collision.png": "6d3895418f8b37c86bcdf20afa46f6856b8078793c859c6aafbc1117946f2c0b",
+    "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.debug_hardpoints.png": "8088f9fcbc7246ca75fdf6c8df5595c1474688f4deca5ea322c6a21428c77b63",
+    "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.side.png": "dd391afa07d93c8ae4446a09b0dec8f42ee03ed83fddd6f694e7f7911a0b5923",
+    "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.three_quarter.png": "28f4f1245710cad1e00caef4d569a62cb3c732a86fdaa0b1bd2f134af12ff327",
+    "assets/previews/ship_kanonenboot/ship.concept.22.salve.debug_collision.png": "6ecd821203a41a57a7de1d588bcafa02a0d47cef775bc9092e1c90bed3c581b2",
+    "assets/previews/ship_kanonenboot/ship.concept.22.salve.debug_hardpoints.png": "1c052cb09d15ef33b8a02cfa2a3f8b06f3854a91a5cd2eb15ea62b42d5811fa4",
+    "assets/previews/ship_kanonenboot/ship.concept.22.salve.side.png": "6115548117a23b6a0519c6b8ef3dd652a601613420873b961fc09c01ddfd1e31",
+    "assets/previews/ship_kanonenboot/ship.concept.22.salve.three_quarter.png": "7cefa54ea19ec7ee5e4e73a9dcdd2896e28d4cc3fd1063c8b9afd193b183429b"
+  },
+  "reviewed_previews": [
+    "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.debug_collision.png",
+    "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.debug_hardpoints.png",
+    "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.side.png",
+    "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.three_quarter.png",
+    "assets/previews/ship_kanonenboot/ship.concept.22.salve.debug_collision.png",
+    "assets/previews/ship_kanonenboot/ship.concept.22.salve.debug_hardpoints.png",
+    "assets/previews/ship_kanonenboot/ship.concept.22.salve.side.png",
+    "assets/previews/ship_kanonenboot/ship.concept.22.salve.three_quarter.png"
+  ],
+  "reviewer": "Antigravity visual inspection (flush main hull decks, zero turret humps)",
+  "runtime_verified": false,
+  "status": "passed"
+}

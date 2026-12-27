@@ -1,0 +1,461 @@
+{
+  "aliases": [
+    "escape_capsule_standard",
+    "standard_escape_capsule"
+  ],
+  "anchors": [
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "StandardBridgeCapsule.Interface.V1",
+      "debug_label": "E0",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule",
+      "id": "escape_capsule",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "CAPSULE",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "assembly_audit": {
+    "asset_id": "utility.escape_capsule.standard",
+    "category": "utility",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
+  "asset_id": "utility.escape_capsule.standard",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        1.4520000219345093,
+        1.2409999370574951,
+        2.2422399520874023
+      ],
+      "min": [
+        -1.4520000219345093,
+        -0.5270000100135803,
+        -2.2422399520874023
+      ]
+    },
+    "LOD0": {
+      "max": [
+        1.267199993133545,
+        0.7990000247955322,
+        1.8568000793457031
+      ],
+      "min": [
+        -1.267199993133545,
+        -0.36550000309944153,
+        -1.8480000495910645
+      ]
+    },
+    "LOD1": {
+      "max": [
+        1.267199993133545,
+        0.7990000247955322,
+        1.715999960899353
+      ],
+      "min": [
+        -1.267199993133545,
+        -0.36550000309944153,
+        -1.8480000495910645
+      ]
+    },
+    "LOD2": {
+      "max": [
+        1.267199993133545,
+        0.7990000247955322,
+        1.715999960899353
+      ],
+      "min": [
+        -1.267199993133545,
+        -0.36550000309944153,
+        -1.8480000495910645
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "capsule_states": {
+    "asset_id": "utility.escape_capsule.standard",
+    "runtime_mechanics_implemented": false,
+    "schema_version": 1,
+    "standalone": {
+      "asset_id": "utility.escape_capsule.standard",
+      "category": "utility",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              1.267199993133545,
+              0.7990000247955322,
+              1.8568000793457031
+            ],
+            "min": [
+              -1.267199993133545,
+              -0.36550000309944153,
+              -1.8480000495910645
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 11,
+          "contact_kind_counts": {
+            "surface_contact": 2,
+            "surface_intersection": 9
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 9
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              1.267199993133545,
+              0.7990000247955322,
+              1.715999960899353
+            ],
+            "min": [
+              -1.267199993133545,
+              -0.36550000309944153,
+              -1.8480000495910645
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 7,
+          "contact_kind_counts": {
+            "surface_contact": 2,
+            "surface_intersection": 5
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 6
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              1.267199993133545,
+              0.7990000247955322,
+              1.715999960899353
+            ],
+            "min": [
+              -1.267199993133545,
+              -0.36550000309944153,
+              -1.8480000495910645
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 3,
+          "contact_kind_counts": {
+            "surface_intersection": 3
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 4
+        }
+      },
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "status": "passed"
+  },
+  "category": "utility",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__utility.escape_capsule.standard__Capsule",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/m2_ships/utility.escape_capsule.standard_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "2af43bb04f00d1979405b9c5f6f01bc5b4a501e488a9eddcbe168e998bd2e877",
+    "triangles": 12
+  },
+  "content_hash": "c0781098e1dfcf63780485baf9f14214e7eea240a4d272303f29ceae49f859c3",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Eigenständiges Review-/Schnittstellenasset derselben Brücken-Rettungskapsel für Standard (keine zweite extern montierte Kapsel).",
+      "Gemeinsame Builderfunktion build_capsule_geometry und identische Schnittstellen-ID StandardBridgeCapsule.Interface.V1.",
+      "Geschlossene Zweimannigfaltigkeits-Geometrie, getönte opake Canopy-Optik, eigene LOD0-LOD2 und Kollisionshülle.",
+      "Anker bleibt kanonisch -Z; +Y ist nur die vorläufige schiffseitige Trennrichtungsannahme (landefähige Unterseite bleibt frei)."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/m2_ships/utility_escape_capsule_standard.json",
+  "generator_version": 1,
+  "hardpoints": [],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md und docs/escape-capsules.md.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod0.glb",
+      "sha256": "c0781098e1dfcf63780485baf9f14214e7eea240a4d272303f29ceae49f859c3",
+      "triangles": 684,
+      "vertices": 360
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod1.glb",
+      "sha256": "88cf4e6c617b14c1dd41d459612452011da2ee72f05c69a107b0ec60f8fc66ce",
+      "triangles": 224,
+      "vertices": 124
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod2.glb",
+      "sha256": "a11c3d5c575e50ce86775f5df4b8388bbf52a8bcdb6502fcf8d559ea65985bf6",
+      "triangles": 184,
+      "vertices": 100
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#6B7580",
+        "emission_strength": 0.0,
+        "metallic": 0.3,
+        "name": "NP_BattleSteel",
+        "role": "steel",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#C23B2E",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HostileRed",
+        "role": "red",
+        "roughness": 0.55
+      },
+      {
+        "base_color_hex": "#5B644C",
+        "emission_strength": 0.0,
+        "metallic": 0.14,
+        "name": "NP_MilitaryOlive",
+        "role": "olive",
+        "roughness": 0.7
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 48780,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 5,
+      "sha256": "c0781098e1dfcf63780485baf9f14214e7eea240a4d272303f29ceae49f859c3",
+      "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
+      "source_part_count": 9
+    },
+    {
+      "bytes": 18384,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 4,
+      "sha256": "88cf4e6c617b14c1dd41d459612452011da2ee72f05c69a107b0ec60f8fc66ce",
+      "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
+      "source_part_count": 6
+    },
+    {
+      "bytes": 14860,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 3,
+      "sha256": "a11c3d5c575e50ce86775f5df4b8388bbf52a8bcdb6502fcf8d559ea65985bf6",
+      "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
+      "source_part_count": 4
+    },
+    {
+      "bytes": 2560,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/m2_ships/utility.escape_capsule.standard_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 1,
+      "sha256": "2af43bb04f00d1979405b9c5f6f01bc5b4a501e488a9eddcbe168e998bd2e877",
+      "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
+      "source_part_count": 1
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 261775,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/m2_ships/utility.escape_capsule.standard.three_quarter.png",
+      "review_state": "attached",
+      "sha256": "f114a448dff37aec072777d920b735e79ea7fe2f3cb6f1261040e0269e3faa35",
+      "source": [
+        "assets/blender/m2_ships/utility.escape_capsule.standard.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 242529,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/m2_ships/utility.escape_capsule.standard.side.png",
+      "review_state": "attached",
+      "sha256": "a11755cc4a35fc63ef56d62e4912573285eb305f3163315ae0d66676e02a073d",
+      "source": [
+        "assets/blender/m2_ships/utility.escape_capsule.standard.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 209202,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/m2_ships/utility.escape_capsule.standard.debug_collision.png",
+      "review_state": "attached",
+      "sha256": "cc56aa08773c78c598026e031b0f464030ff7d6fcc3796af3a7c120f39be37fc",
+      "source": [
+        "assets/blender/m2_ships/utility.escape_capsule.standard.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    }
+  ],
+  "recess_audit": [],
+  "schema_version": 1,
+  "simulation_note": "Kein ModuleDefinition-, Hardpoint-, Mount- oder Runtime-Eintrag. Eigenständiges Review-/Schnittstellenasset derselben Rettungskapsel wie in ship.m2.standard.",
+  "simulation_refs": [],
+  "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__utility.escape_capsule.standard__Capsule"
+    ],
+    "construction_objects": [],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__utility.escape_capsule.standard",
+        "role": "asset_root"
+      },
+      {
+        "name": "CAPSULE",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule",
+        "role": "anchor"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 23,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 6,
+    "unapplied_recess_boolean_modifiers": 0,
+    "unapplied_triangulate_modifiers": 23
+  },
+  "source_sha256": "4392e7e7977ffadfc7210c9feabce7c48d2d6bc5f5fb402e2309bc26c57b918e",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

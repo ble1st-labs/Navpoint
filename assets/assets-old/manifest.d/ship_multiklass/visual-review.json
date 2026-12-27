@@ -1,0 +1,31 @@
+{
+  "group": "ship_multiklass",
+  "notes": [
+    "Removed all extra turret humps/barbettes (TURRET_DECK__*) and raised the continuous Star Wars & Halo main hull decks to sit flush at exact data.rs turret Y coordinates.",
+    "Visually inspected 3/4 previews: crisp bridge viewports, flush dorsal turret rings, unobstructed F/T/M/U/E hardpoints, tight collision bounds, and mobile-first triangle budgets.",
+    "Status remains graybox; no runtime integration or Android device verification is claimed."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.debug_collision.png": "02d0708a119f2ea9707497a3da4078c424702c5a40bc86e37e8bc7af70442a5f",
+    "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.debug_hardpoints.png": "bf6d8c4237f6f688890a4a0370c8653924e5a60768dc8ef81e7a4ba4c830b498",
+    "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.side.png": "be652cceb6287432e8bef64e5513e949cfaedf2d7799bfef40db9267fbf14a57",
+    "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.three_quarter.png": "0f4d650852fc28cc2c0a42820171bb3ed709017094f6a702e44b97d71fef3cda",
+    "assets/previews/ship_multiklass/ship.concept.14.allrounder.debug_collision.png": "45dd28e75ae534c6278de5a367ac9fa0a25e99437ead6b72788572fc0bfa3830",
+    "assets/previews/ship_multiklass/ship.concept.14.allrounder.debug_hardpoints.png": "fabaa0bd3a19fc0254caa0b8d08c7a98164521295053d9ecf461c406efd15155",
+    "assets/previews/ship_multiklass/ship.concept.14.allrounder.side.png": "292f7c27d1aa8b1a52017f9b17d4b6ddce9dcc9e52b7bcb42c75123221cf5562",
+    "assets/previews/ship_multiklass/ship.concept.14.allrounder.three_quarter.png": "46dc7c9c54ab8301bf7233250453e8c67e7af9bdd3a128cce2c2b2aab01a5ee1"
+  },
+  "reviewed_previews": [
+    "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.debug_collision.png",
+    "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.debug_hardpoints.png",
+    "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.side.png",
+    "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.three_quarter.png",
+    "assets/previews/ship_multiklass/ship.concept.14.allrounder.debug_collision.png",
+    "assets/previews/ship_multiklass/ship.concept.14.allrounder.debug_hardpoints.png",
+    "assets/previews/ship_multiklass/ship.concept.14.allrounder.side.png",
+    "assets/previews/ship_multiklass/ship.concept.14.allrounder.three_quarter.png"
+  ],
+  "reviewer": "Antigravity visual inspection (flush main hull decks, zero turret humps)",
+  "runtime_verified": false,
+  "status": "passed"
+}

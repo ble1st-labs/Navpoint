@@ -6,10 +6,10 @@ fn standard_flight_numbers_and_legacy_adapter_are_exact() {
     let class = &STANDARD_SHIP_CLASS;
     let config = SimulationConfig::default();
     assert_eq!(class.flight, FlightDefinition::STANDARD);
-    assert_eq!(class.acceleration, 240.0);
-    assert_eq!(class.max_speed, 160.0);
-    assert_eq!(class.brake_deceleration, 80.0);
-    assert_eq!(class.brake_input_deceleration, 240.0);
+    assert_eq!(class.acceleration, 480.0);
+    assert_eq!(class.max_speed, 320.0);
+    assert_eq!(class.brake_deceleration, 160.0);
+    assert_eq!(class.brake_input_deceleration, 480.0);
     assert_eq!(class.turn_speed, 2.5);
     assert_eq!(class.pitch_speed, 1.8);
     assert_eq!(class.max_pitch, 1.2);
@@ -38,7 +38,7 @@ fn every_class_reference_mass_include_all_standard_modules() {
         assert_eq!(cargo.used_mass(), 0.0);
     }
     assert_eq!(STANDARD_SHIP_CLASS.reference_mass, 1_420.0);
-    assert_eq!(SCOUT_SHIP_CLASS.reference_mass, 950.0);
+    assert_eq!(SCOUT_SHIP_CLASS.reference_mass, 1_020.0);
     assert_eq!(HAULER_SHIP_CLASS.reference_mass, 2_320.0);
     assert!(SHIP_CLASSES.len() >= 3);
 }
@@ -92,6 +92,7 @@ fn firing_arc_boundaries_are_inclusive_and_use_full_3d_distance() {
         max_range: 100.0,
         yaw_half_angle: 0.5,
         pitch_half_angle: 0.25,
+        min_pitch: None,
     };
     assert!(arc.contains(10.0, 0.5, 0.25));
     assert!(arc.contains(100.0, -0.5, -0.25));

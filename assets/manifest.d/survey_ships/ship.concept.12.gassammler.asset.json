@@ -1,0 +1,1360 @@
+{
+  "aliases": [
+    "gassammler"
+  ],
+  "anchors": [
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "EscapeCapsuleMedium.Interface.V1",
+      "debug_label": "E0",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule",
+      "id": "escape_capsule",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -3.96,
+        11.55,
+        37.84
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.12.gassammler",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "EscapeCapsuleMedium.Interface.V1",
+      "debug_label": "E1",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule_1",
+      "id": "escape_capsule_1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        3.96,
+        11.55,
+        37.84
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "ASSET__ship.concept.12.gassammler",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "assembly_audit": {
+    "asset_id": "ship.concept.12.gassammler",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            17.93000030517578,
+            14.739999771118164,
+            62.20280075073242
+          ],
+          "min": [
+            -17.93000030517578,
+            -9.899999618530273,
+            -52.85499954223633
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 189,
+        "contact_kind_counts": {
+          "embedded_volume": 18,
+          "surface_contact": 7,
+          "surface_intersection": 164
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 95
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            17.93000030517578,
+            14.137016296386719,
+            62.20280075073242
+          ],
+          "min": [
+            -17.93000030517578,
+            -9.297016143798828,
+            -52.85499954223633
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 146,
+        "contact_kind_counts": {
+          "embedded_volume": 17,
+          "surface_contact": 7,
+          "surface_intersection": 122
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 79
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            16.719999313354492,
+            13.199999809265137,
+            62.20280075073242
+          ],
+          "min": [
+            -16.719999313354492,
+            -8.249432563781738,
+            -52.85499954223633
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 54,
+        "contact_kind_counts": {
+          "embedded_volume": 5,
+          "surface_contact": 3,
+          "surface_intersection": 46
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 43
+      }
+    },
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "asset_id": "ship.concept.12.gassammler",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        18.479999542236328,
+        14.739999771118164,
+        62.28280258178711
+      ],
+      "min": [
+        -18.479999542236328,
+        -9.979999542236328,
+        -54.45000076293945
+      ]
+    },
+    "LOD0": {
+      "max": [
+        17.93000030517578,
+        14.739999771118164,
+        62.20280075073242
+      ],
+      "min": [
+        -17.93000030517578,
+        -9.899999618530273,
+        -52.85499954223633
+      ]
+    },
+    "LOD1": {
+      "max": [
+        17.93000030517578,
+        14.137016296386719,
+        62.20280075073242
+      ],
+      "min": [
+        -17.93000030517578,
+        -9.297016143798828,
+        -52.85499954223633
+      ]
+    },
+    "LOD2": {
+      "max": [
+        16.719999313354492,
+        13.199999809265137,
+        62.20280075073242
+      ],
+      "min": [
+        -16.719999313354492,
+        -8.249432563781738,
+        -52.85499954223633
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "capsule_states": {
+    "asset_id": "ship.concept.12.gassammler",
+    "attached": {
+      "asset_id": "ship.concept.12.gassammler",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              17.93000030517578,
+              14.739999771118164,
+              62.20280075073242
+            ],
+            "min": [
+              -17.93000030517578,
+              -9.899999618530273,
+              -52.85499954223633
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 189,
+          "contact_kind_counts": {
+            "embedded_volume": 18,
+            "surface_contact": 7,
+            "surface_intersection": 164
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 95
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              17.93000030517578,
+              14.137016296386719,
+              62.20280075073242
+            ],
+            "min": [
+              -17.93000030517578,
+              -9.297016143798828,
+              -52.85499954223633
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 146,
+          "contact_kind_counts": {
+            "embedded_volume": 17,
+            "surface_contact": 7,
+            "surface_intersection": 122
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 79
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              16.719999313354492,
+              13.199999809265137,
+              62.20280075073242
+            ],
+            "min": [
+              -16.719999313354492,
+              -8.249432563781738,
+              -52.85499954223633
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 54,
+          "contact_kind_counts": {
+            "embedded_volume": 5,
+            "surface_contact": 3,
+            "surface_intersection": 46
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 43
+        }
+      },
+      "review_state": "attached",
+      "runtime_export": true,
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "clearance": {
+      "direction_root_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "errors": [],
+      "hardpoint_positions_root_local": {
+        "ship.concept.12.gassammler.T.0": [
+          0.0,
+          11.55,
+          46.2
+        ],
+        "ship.concept.12.gassammler.T.1": [
+          0.0,
+          9.636,
+          -36.08
+        ],
+        "ship.concept.12.gassammler.U.0": [
+          -13.64,
+          2.42,
+          -47.3
+        ],
+        "ship.concept.12.gassammler.U.1": [
+          13.64,
+          2.42,
+          -47.3
+        ],
+        "ship.concept.12.gassammler.U.2": [
+          0.0,
+          9.13,
+          -46.2
+        ]
+      },
+      "obstacle_parts": [
+        "LOD0__HULL__MainBody",
+        "LOD0__HULL__BridgeVisorBridgeDeck",
+        "LOD0__HULL__BridgeVisorGlass",
+        "LOD0__HULL__BridgeVisorBrow",
+        "LOD0__HULL__BridgeVisorSensorBar",
+        "LOD0__HULL__ScoopRingOuter",
+        "LOD0__HULL__ScoopRingGlow",
+        "LOD0__HULL__ScoopThroat",
+        "LOD0__HULL__ScoopFinPort",
+        "LOD0__HULL__ScoopFinStbd",
+        "LOD0__HULL__GasTank_0",
+        "LOD0__HULL__TankBandF_0",
+        "LOD0__HULL__TankBandM1_0",
+        "LOD0__HULL__TankBandM2_0",
+        "LOD0__HULL__TankBandA_0",
+        "LOD0__HULL__GasTank_1",
+        "LOD0__HULL__TankBandF_1",
+        "LOD0__HULL__TankBandM1_1",
+        "LOD0__HULL__TankBandM2_1",
+        "LOD0__HULL__TankBandA_1",
+        "LOD0__HULL__GasTank_2",
+        "LOD0__HULL__TankBandF_2",
+        "LOD0__HULL__TankBandM1_2",
+        "LOD0__HULL__TankBandM2_2",
+        "LOD0__HULL__TankBandA_2",
+        "LOD0__HULL__GasManifoldPipePort",
+        "LOD0__HULL__GasManifoldClampPort_0",
+        "LOD0__HULL__GasManifoldClampPort_1",
+        "LOD0__HULL__GasManifoldClampPort_2",
+        "LOD0__HULL__GasManifoldClampPort_3",
+        "LOD0__HULL__GasManifoldPipeStbd",
+        "LOD0__HULL__GasManifoldClampStbd_0",
+        "LOD0__HULL__GasManifoldClampStbd_1",
+        "LOD0__HULL__GasManifoldClampStbd_2",
+        "LOD0__HULL__GasManifoldClampStbd_3",
+        "LOD0__HULL__EngShroudPort",
+        "LOD0__HULL__EngNozzlePort",
+        "LOD0__HULL__EngGlowPort",
+        "LOD0__HULL__EngCollarPort",
+        "LOD0__HULL__EngShroudStbd",
+        "LOD0__HULL__EngNozzleStbd",
+        "LOD0__HULL__EngGlowStbd",
+        "LOD0__HULL__EngCollarStbd",
+        "LOD0__BAY__ship.concept.12.gassammler.T.0__RecessLip",
+        "LOD0__BAY__ship.concept.12.gassammler.T.0__SlewBearing",
+        "LOD0__BAY__ship.concept.12.gassammler.T.0__BayFloor",
+        "LOD0__BAY__ship.concept.12.gassammler.T.1__RecessLip",
+        "LOD0__BAY__ship.concept.12.gassammler.T.1__SlewBearing",
+        "LOD0__BAY__ship.concept.12.gassammler.T.1__BayFloor",
+        "LOD0__BAY__ship.concept.12.gassammler.U.0__Backplate",
+        "LOD0__BAY__ship.concept.12.gassammler.U.0__QuickConnect",
+        "LOD0__BAY__ship.concept.12.gassammler.U.0__Clamp_L",
+        "LOD0__BAY__ship.concept.12.gassammler.U.0__Clamp_R",
+        "LOD0__BAY__ship.concept.12.gassammler.U.1__Backplate",
+        "LOD0__BAY__ship.concept.12.gassammler.U.1__QuickConnect",
+        "LOD0__BAY__ship.concept.12.gassammler.U.1__Clamp_L",
+        "LOD0__BAY__ship.concept.12.gassammler.U.1__Clamp_R",
+        "LOD0__BAY__ship.concept.12.gassammler.U.2__Backplate",
+        "LOD0__BAY__ship.concept.12.gassammler.U.2__QuickConnect",
+        "LOD0__BAY__ship.concept.12.gassammler.U.2__Clamp_L",
+        "LOD0__BAY__ship.concept.12.gassammler.U.2__Clamp_R"
+      ],
+      "overlaps": [],
+      "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+      "sample_fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "samples": [
+        {
+          "fraction": 0.25,
+          "offset_root_local": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.5,
+          "offset_root_local": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 0.75,
+          "offset_root_local": [
+            0.0,
+            9.0,
+            0.0
+          ],
+          "overlap_count": 0
+        },
+        {
+          "fraction": 1.0,
+          "offset_root_local": [
+            0.0,
+            12.0,
+            0.0
+          ],
+          "overlap_count": 0
+        }
+      ],
+      "status": "passed",
+      "travel_world_units": 12.0
+    },
+    "collision": {
+      "attached": {
+        "bounds": {
+          "max": [
+            18.479999542236328,
+            14.739999771118164,
+            62.28280258178711
+          ],
+          "min": [
+            -18.479999542236328,
+            -9.979999542236328,
+            -54.45000076293945
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.12.gassammler__CoreHull",
+          "COL__ship.concept.12.gassammler__Capsule",
+          "COL__ship.concept.12.gassammler__Capsule_1"
+        ],
+        "review_state": "attached",
+        "status": "passed",
+        "triangles": 36
+      },
+      "separated": {
+        "bounds": {
+          "max": [
+            18.479999542236328,
+            14.739999771118164,
+            62.28280258178711
+          ],
+          "min": [
+            -18.479999542236328,
+            -9.979999542236328,
+            -54.45000076293945
+          ]
+        },
+        "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+        "errors": [],
+        "non_manifold_meshes": [],
+        "objects": [
+          "COL__ship.concept.12.gassammler__CoreHull"
+        ],
+        "review_state": "separated",
+        "status": "passed",
+        "triangles": 12
+      }
+    },
+    "errors": [],
+    "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+    "required_separated_parts": {
+      "missing": [],
+      "parts": {
+        "LOD0": [
+          "LOD0__SEPARATED__Bulkhead",
+          "LOD0__SEPARATED__BulkheadRib_1_L",
+          "LOD0__SEPARATED__BulkheadRib_1_R",
+          "LOD0__SEPARATED__BulkheadRib_L",
+          "LOD0__SEPARATED__BulkheadRib_R",
+          "LOD0__SEPARATED__Bulkhead_1"
+        ],
+        "LOD1": [
+          "LOD1__SEPARATED__Bulkhead",
+          "LOD1__SEPARATED__BulkheadRib_1_L",
+          "LOD1__SEPARATED__BulkheadRib_1_R",
+          "LOD1__SEPARATED__BulkheadRib_L",
+          "LOD1__SEPARATED__BulkheadRib_R",
+          "LOD1__SEPARATED__Bulkhead_1"
+        ],
+        "LOD2": [
+          "LOD2__SEPARATED__Bulkhead",
+          "LOD2__SEPARATED__Bulkhead_1"
+        ]
+      },
+      "required": [
+        "SEPARATED__Bulkhead"
+      ],
+      "status": "passed"
+    },
+    "runtime_mechanics_implemented": false,
+    "schema_version": 1,
+    "separated": {
+      "asset_id": "ship.concept.12.gassammler",
+      "category": "ship",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              17.93000030517578,
+              14.739999771118164,
+              62.20280075073242
+            ],
+            "min": [
+              -17.93000030517578,
+              -9.899999618530273,
+              -52.85499954223633
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 123,
+          "contact_kind_counts": {
+            "embedded_volume": 18,
+            "surface_contact": 3,
+            "surface_intersection": 102
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 67
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              17.93000030517578,
+              14.137016296386719,
+              62.20280075073242
+            ],
+            "min": [
+              -17.93000030517578,
+              -9.297016143798828,
+              -52.85499954223633
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 96,
+          "contact_kind_counts": {
+            "embedded_volume": 17,
+            "surface_contact": 3,
+            "surface_intersection": 76
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 59
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              16.719999313354492,
+              13.199999809265137,
+              62.20280075073242
+            ],
+            "min": [
+              -16.719999313354492,
+              -8.249432563781738,
+              -52.85499954223633
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 30,
+          "contact_kind_counts": {
+            "embedded_volume": 5,
+            "surface_contact": 3,
+            "surface_intersection": 22
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 27
+        }
+      },
+      "review_state": "separated",
+      "runtime_export": false,
+      "schema_version": 1,
+      "source_collections": {
+        "LOD0": "STATE__separated__LOD0__ship.concept.12.gassammler",
+        "LOD1": "STATE__separated__LOD1__ship.concept.12.gassammler",
+        "LOD2": "STATE__separated__LOD2__ship.concept.12.gassammler"
+      },
+      "status": "passed"
+    },
+    "status": "passed"
+  },
+  "category": "ship",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.12.gassammler__CoreHull",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.12.gassammler__Capsule",
+        "triangles": 12,
+        "vertices": 8
+      },
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__ship.concept.12.gassammler__Capsule_1",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/survey_ships/ship.concept.12.gassammler_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "4f820b559333e72b932c06358b1819d4d63577348b202f7b9ff38ba6f4788822",
+    "triangles": 36
+  },
+  "content_hash": "e90dc42488e6cdee346fb92479eb510bc3948e8ab0c3066409d5f48906543fe7",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Individuelles Design (G - Gleitform, Maßstab 2.2x -> 105.6u): 48u Ram-Scoop-Schlepper mit Verdichterringen, drei Drucktanks und flacher Lande-Unterseite.",
+      "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+      "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Mittel-Rettungskapsel (EscapeCapsuleMedium.Interface.V1 / utility.escape_capsule.medium) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/survey_ships/ship_concept_12_gassammler.json",
+  "generator_version": 1,
+  "hardpoints": [
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T0",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.12.gassammler.T.0",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.12.gassammler.T.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        11.55,
+        46.2
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T1",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.12.gassammler.T.1",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.12.gassammler.T.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        9.636,
+        -36.08
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "U0",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.12.gassammler.U.0",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.12.gassammler.U.0",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -13.64,
+        2.42,
+        -47.3
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "U1",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.12.gassammler.U.1",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.12.gassammler.U.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        13.64,
+        2.42,
+        -47.3
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "dorsal_scoop_collar_landing_safe",
+      "debug_label": "U2",
+      "debug_material": "debug_fixed",
+      "frame": "ship.concept.12.gassammler.U.2",
+      "hardpoint_type": "Utility",
+      "id": "ship.concept.12.gassammler.U.2",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        9.13,
+        -46.2
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/survey_ships/ship.concept.12.gassammler.lod0.glb",
+      "sha256": "e90dc42488e6cdee346fb92479eb510bc3948e8ab0c3066409d5f48906543fe7",
+      "triangles": 5740,
+      "vertices": 3048
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/survey_ships/ship.concept.12.gassammler.lod1.glb",
+      "sha256": "6e6d8f10d0b8aa657a5906a25570152935a0630a5fcc8772be185c9a59d886f4",
+      "triangles": 2688,
+      "vertices": 1490
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/survey_ships/ship.concept.12.gassammler.lod2.glb",
+      "sha256": "8ca46c69184ee051bf2c3bbb83e1021a356446e4802618c11d504760ea3ce414",
+      "triangles": 1520,
+      "vertices": 838
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#6B7580",
+        "emission_strength": 0.0,
+        "metallic": 0.3,
+        "name": "NP_BattleSteel",
+        "role": "steel",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#6A4C9C",
+        "emission_strength": 0.0,
+        "metallic": 0.4,
+        "name": "NP_DeepViolet",
+        "role": "violet",
+        "roughness": 0.34
+      },
+      {
+        "base_color_hex": "#2FA58A",
+        "emission_strength": 1.6,
+        "metallic": 0.1,
+        "name": "NP_EmeraldGlow",
+        "role": "emerald",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#5AD2F2",
+        "emission_strength": 2.4,
+        "metallic": 0.1,
+        "name": "NP_EngineCyan",
+        "role": "engine",
+        "roughness": 0.26
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#E4E6EE",
+        "emission_strength": 0.0,
+        "metallic": 0.35,
+        "name": "NP_PearlWhite",
+        "role": "pearl",
+        "roughness": 0.3
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#5282B8",
+        "emission_strength": 0.0,
+        "metallic": 0.22,
+        "name": "NP_UtilityBlue",
+        "role": "utility",
+        "roughness": 0.5
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/survey_ships/ship.concept.12.gassammler.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 325720,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/survey_ships/ship.concept.12.gassammler.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 30,
+      "sha256": "e90dc42488e6cdee346fb92479eb510bc3948e8ab0c3066409d5f48906543fe7",
+      "source": "assets/blender/survey_ships/ship.concept.12.gassammler.blend",
+      "source_part_count": 95
+    },
+    {
+      "bytes": 162532,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/survey_ships/ship.concept.12.gassammler.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 30,
+      "sha256": "6e6d8f10d0b8aa657a5906a25570152935a0630a5fcc8772be185c9a59d886f4",
+      "source": "assets/blender/survey_ships/ship.concept.12.gassammler.blend",
+      "source_part_count": 79
+    },
+    {
+      "bytes": 102860,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/survey_ships/ship.concept.12.gassammler.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 25,
+      "sha256": "8ca46c69184ee051bf2c3bbb83e1021a356446e4802618c11d504760ea3ce414",
+      "source": "assets/blender/survey_ships/ship.concept.12.gassammler.blend",
+      "source_part_count": 43
+    },
+    {
+      "bytes": 5864,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/survey_ships/ship.concept.12.gassammler_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 3,
+      "sha256": "4f820b559333e72b932c06358b1819d4d63577348b202f7b9ff38ba6f4788822",
+      "source": "assets/blender/survey_ships/ship.concept.12.gassammler.blend",
+      "source_part_count": 3
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 275118,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/survey_ships/ship.concept.12.gassammler.three_quarter.png",
+      "review_state": "attached",
+      "sha256": "d334069d062f9cd12205e6456a6319c746c62a796838deec08b315a122e432f2",
+      "source": [
+        "assets/blender/survey_ships/ship.concept.12.gassammler.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 240394,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/survey_ships/ship.concept.12.gassammler.side.png",
+      "review_state": "attached",
+      "sha256": "f9ef17757b635cc144d2457d2279538e485838260321603cbe093150b8f8eba2",
+      "source": [
+        "assets/blender/survey_ships/ship.concept.12.gassammler.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 632300,
+      "collision_display": "not_included",
+      "focus_contains": "CAPSULE__",
+      "height": 512,
+      "path": "assets/previews/survey_ships/ship.concept.12.gassammler.capsule_closeup.png",
+      "review_state": "attached",
+      "sha256": "c8e817a01b38b0a8a37dd2bd2675cddd6899983089b112b7974105d2ca5fb0f2",
+      "source": [
+        "assets/blender/survey_ships/ship.concept.12.gassammler.blend"
+      ],
+      "view": "capsule_closeup",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768
+    },
+    {
+      "bytes": 358218,
+      "collision_display": "not_included",
+      "height": 512,
+      "path": "assets/previews/survey_ships/ship.concept.12.gassammler.capsule_separated.png",
+      "review_state": "separated",
+      "sha256": "af621003970a5930203c35cbb264b2766f7458570d20ad5ba99ffdee36b5af4f",
+      "source": [
+        "assets/blender/survey_ships/ship.concept.12.gassammler.blend"
+      ],
+      "view": "capsule_separated",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 768
+    },
+    {
+      "bytes": 201568,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/survey_ships/ship.concept.12.gassammler.debug_collision.png",
+      "review_state": "attached",
+      "sha256": "00c85c4c79432a2c2338ce31b868510bf79967541912ff646b181c907a23f059",
+      "source": [
+        "assets/blender/survey_ships/ship.concept.12.gassammler.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "bytes": 200018,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/survey_ships/ship.concept.12.gassammler.debug_collision_separated.png",
+      "review_state": "separated",
+      "sha256": "876b321d1c296cceda32b8726e73ae967594230d3902f447decdad4426ec6b78",
+      "source": [
+        "assets/blender/survey_ships/ship.concept.12.gassammler.blend"
+      ],
+      "view": "debug_collision_separated",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "review_only_separated_collection_not_exported",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    },
+    {
+      "anchor_labels": [
+        "E0",
+        "E1"
+      ],
+      "bytes": 265798,
+      "collision_display": "not_included",
+      "direction_arrows": "-Z",
+      "hardpoint_labels": [
+        "T0",
+        "T1",
+        "U0",
+        "U1",
+        "U2"
+      ],
+      "height": 480,
+      "path": "assets/previews/survey_ships/ship.concept.12.gassammler.debug_hardpoints.png",
+      "review_state": "attached",
+      "sha256": "edc1f37ff0d115d1beaecfef2dca121ec70ef102230b32bbeee6fa533ebbbda5",
+      "source": [
+        "assets/blender/survey_ships/ship.concept.12.gassammler.blend"
+      ],
+      "view": "debug_hardpoints",
+      "visible_hull_display": "single_material_ghost",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    }
+  ],
+  "recess_audit": [
+    {
+      "cutter": "CUT__gas_t0_deck",
+      "hardpoint_id": "ship.concept.12.gassammler.T.0",
+      "id": "gas_t0_deck",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__gas_t1_bow",
+      "hardpoint_id": "ship.concept.12.gassammler.T.1",
+      "id": "gas_t1_bow",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "anchor_id": "escape_capsule",
+      "cutter": "CUT__gassammler_capsule_bay",
+      "id": "gassammler_capsule_bay",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    },
+    {
+      "anchor_id": "escape_capsule_1",
+      "cutter": "CUT__gassammler_capsule_bay_1",
+      "id": "gassammler_capsule_bay_1",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "loft_z"
+    }
+  ],
+  "schema_version": 1,
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "simulation_refs": [
+    "ship.concept.12.gassammler",
+    "schuerfschiff",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "source": "assets/blender/survey_ships/ship.concept.12.gassammler.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__ship.concept.12.gassammler__CoreHull",
+      "COL__ship.concept.12.gassammler__Capsule",
+      "COL__ship.concept.12.gassammler__Capsule_1"
+    ],
+    "construction_objects": [
+      "CUT__gas_t0_deck",
+      "CUT__gas_t1_bow",
+      "CUT__gassammler_capsule_bay",
+      "CUT__gassammler_capsule_bay_1"
+    ],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__ship.concept.12.gassammler",
+        "role": "asset_root"
+      },
+      {
+        "name": "ship.concept.12.gassammler.T.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.12.gassammler.T.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.12.gassammler.U.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.12.gassammler.U.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.12.gassammler.U.2",
+        "role": "hardpoint"
+      },
+      {
+        "name": "CAPSULE",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule",
+        "role": "anchor"
+      },
+      {
+        "name": "CAPSULE_1",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule_1",
+        "role": "anchor"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 259,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 31,
+    "unapplied_recess_boolean_modifiers": 12,
+    "unapplied_triangulate_modifiers": 259
+  },
+  "source_sha256": "236cb3864a8e389bc49a1bb485f708eaacf7f050b169dc9aa9c4a536fe51d3d6",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

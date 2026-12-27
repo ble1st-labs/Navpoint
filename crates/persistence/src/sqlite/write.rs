@@ -12,6 +12,7 @@ use crate::snapshot::{
 use crate::{PersistenceError, Result};
 
 pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
+    crate::inactive::clear_inactive_sectors(connection)?;
     for table in [
         "energy_allocations",
         "production_reservations",
@@ -65,8 +66,19 @@ pub(super) fn write_snapshot(
             metadata.seed_version,
             u64_to_i64(metadata.tick, "tick")?,
             blob(snapshot.sector.config.fixed_delta_seconds),
-            metadata.game_version
+            metadata.game_version,
         ],
+    )?;
+    crate::inactive::write_inactive_sectors(
+        connection,
+        &metadata.save_id,
+        &snapshot.inactive_sectors,
+    )?;
+    crate::inactive::write_active_asteroids(
+        connection,
+        &metadata.save_id,
+        snapshot.sector.numeric_sector_id,
+        &snapshot.asteroids,
     )?;
     connection.execute(
         "INSERT INTO content_package_manifest(content_package_id, content_version, content_id, content_hash, schema_scope, implementation_status, activation_status, seed_uri) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'pinned', ?7)",
@@ -84,12 +96,15 @@ pub(super) fn write_snapshot(
     let config = &snapshot.sector.config;
     let half = snapshot.sector.half_extents;
     connection.execute(
-        "INSERT INTO sectors(sector_id, save_id, world_id, shard_id, half_extents_x, half_extents_y, half_extents_z, activation_radius, player_acceleration, player_max_speed, player_brake_deceleration, player_brake_input_deceleration, player_turn_speed, player_pitch_speed, player_max_pitch, npc_speed, inactive_motion_scale, undock_offset) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)",
+        "INSERT INTO sectors(sector_id, save_id, world_id, shard_id, numeric_sector_id, game_stock_mode, is_planet_sector, half_extents_x, half_extents_y, half_extents_z, activation_radius, player_acceleration, player_max_speed, player_brake_deceleration, player_brake_input_deceleration, player_turn_speed, player_pitch_speed, player_max_pitch, npc_speed, inactive_motion_scale, undock_offset) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21)",
         rusqlite::params![
             snapshot.sector.sector_id,
             metadata.save_id,
             metadata.world_id,
             metadata.shard_id,
+            i64::from(snapshot.sector.numeric_sector_id),
+            i64::from(snapshot.sector.game_stock_mode),
+            i64::from(snapshot.sector.is_planet_sector),
             blob(half.x),
             blob(half.y),
             blob(half.z),
@@ -281,6 +296,9 @@ fn write_ship(
     }
     for hardpoint in &ship.modules.hardpoints {
         write_weapon(connection, snapshot, hardpoint)?;
+    }
+    if let Some(miner) = &ship.miner {
+        crate::inactive::write_active_miner(connection, &saved.entity_id, miner)?;
     }
     write_cargo(connection, snapshot, &ship.cargo)?;
     write_energy(connection, snapshot, saved, &ship.energy)?;
@@ -555,6 +573,9 @@ fn write_consumer(
             Some(slot.slot_id.clone()),
             Some(slot.ordinal as i64),
         ),
+        ConsumerIdSnapshot::Shield { owner_id } => {
+            ("shield", Some(owner_id.clone()), None, None, None)
+        }
         ConsumerIdSnapshot::StationDefense { owner_id } => {
             ("station_defense", Some(owner_id.clone()), None, None, None)
         }

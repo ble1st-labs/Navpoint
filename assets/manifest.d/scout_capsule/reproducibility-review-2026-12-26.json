@@ -1,0 +1,173 @@
+{
+  "acceptance_evidence": false,
+  "additional_diagnostic": {
+    "python_hash_seed_fixed_to_zero": true,
+    "result": "Auch zwei Skip-Preview-Diagnosebuilds mit PYTHONHASHSEED=0 erzeugten keine durchgehend bit-identischen LOD0/LOD1-GLBs. Diese Diagnosebuilds sind keine Abnahme und wurden durch einen späteren vollen Build ersetzt."
+  },
+  "build_command": "PYTHONDONTWRITEBYTECODE=1 blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --group scout_capsule",
+  "conclusion": "Kein bestandener Bit-Reproduzierbarkeitsnachweis. Vier von acht Runtime-GLBs und zehn von elf normalisierten PNGs sind bytegleich; beide BLEND-Container unterscheiden sich. Bei den vier abweichenden GLBs sind JSON, Positionen, Normalen und die Multimengen der Dreiecke gleich; nur die Dreiecksreihenfolge in einzelnen Ellipsoid-Meshes unterscheidet sich. Beim abweichenden Kapsel-Preview unterscheiden sich 15 von 307.200 Pixeln um höchstens einen Kanalwert. Deshalb existiert bewusst keine reproducibility.json mit status=passed.",
+  "device_tested": false,
+  "editable_blend_container": {
+    "bit_identical_across_independent_generator_processes": false,
+    "note": "BLEND-Byteidentität wird nicht versprochen; der persistente Reopen-Check bleibt separat erforderlich.",
+    "sha256_a_b": {
+      "assets/blender/scout_capsule/ship.m2.scout.blend": {
+        "bit_identical": false,
+        "sha256_a": "bd155fa9206d919591013b717b654401013dbe39ab5e80b90e4f64e1bc0196f5",
+        "sha256_b": "8f3fcf59b5958f34b2735d080f42e3d898c6e5782d902032dc115c708f9e784b"
+      },
+      "assets/blender/scout_capsule/utility.escape_capsule.scout.blend": {
+        "bit_identical": false,
+        "sha256_a": "d6d3f015c7257358aa686ef3c88b9130a9ae7da242a7356532099ce601abbd43",
+        "sha256_b": "365870931e2b48ced0275389708572a35d2002a2e8ed91ec16d6e8f7da4571d6"
+      }
+    }
+  },
+  "follow_up": "Exportreihenfolge deterministisch kanonisieren oder den Befund ausdrücklich als offene Grenze stehen lassen; keine Hashes oder Validatorregeln nachträglich anpassen.",
+  "group": "scout_capsule",
+  "method": "Zwei unabhängige isolierte Blender-Prozesse A und B mit unveränderten Generator-Eingaben. Danach SHA-256 sowie dekodierte RGB-Pixelvergleich mit Pillow. Die A/B-Dateien wurden vor weiteren Builds nach /tmp/navpoint-scout-repro-a und /tmp/navpoint-scout-repro-b gesichert.",
+  "normalized_preview_sha256_a_b": {
+    "assets/previews/scout_capsule/ship.m2.scout.capsule_closeup.png": {
+      "bit_identical": true,
+      "sha256_a": "386a8216e61147e3d55e4d6cf8f2af9ee08334469185c57bad44184546f016c5",
+      "sha256_b": "386a8216e61147e3d55e4d6cf8f2af9ee08334469185c57bad44184546f016c5"
+    },
+    "assets/previews/scout_capsule/ship.m2.scout.capsule_separated.png": {
+      "bit_identical": true,
+      "sha256_a": "209916b387192ecb5bab923874b7cbd44df73b47e1247da4d9404e17cd3b17f7",
+      "sha256_b": "209916b387192ecb5bab923874b7cbd44df73b47e1247da4d9404e17cd3b17f7"
+    },
+    "assets/previews/scout_capsule/ship.m2.scout.debug_collision.png": {
+      "bit_identical": true,
+      "sha256_a": "c6c8af9630a057a1932b5b1795eb929343178dbae603b54dc40bd422390ec5a6",
+      "sha256_b": "c6c8af9630a057a1932b5b1795eb929343178dbae603b54dc40bd422390ec5a6"
+    },
+    "assets/previews/scout_capsule/ship.m2.scout.debug_collision_separated.png": {
+      "bit_identical": true,
+      "sha256_a": "ac802e224f28da8af4e5595291c5d7b4a2aa18cd7a5e050c0304ed4b02d48647",
+      "sha256_b": "ac802e224f28da8af4e5595291c5d7b4a2aa18cd7a5e050c0304ed4b02d48647"
+    },
+    "assets/previews/scout_capsule/ship.m2.scout.debug_hardpoints.png": {
+      "bit_identical": true,
+      "sha256_a": "66b187de2cf67f6e04e84f9b624fa9d0477f394c55771f6cda922d523d9dc484",
+      "sha256_b": "66b187de2cf67f6e04e84f9b624fa9d0477f394c55771f6cda922d523d9dc484"
+    },
+    "assets/previews/scout_capsule/ship.m2.scout.side.png": {
+      "bit_identical": true,
+      "sha256_a": "51e0aab9a05bffaeaa26ef0679203a5372b01619ccc1175685f87c34eb02c62b",
+      "sha256_b": "51e0aab9a05bffaeaa26ef0679203a5372b01619ccc1175685f87c34eb02c62b"
+    },
+    "assets/previews/scout_capsule/ship.m2.scout.three_quarter.png": {
+      "bit_identical": true,
+      "sha256_a": "01ac9ac5215d51c477f52cde26e9ed8f5512b76f3758b711635acf8ee3207203",
+      "sha256_b": "01ac9ac5215d51c477f52cde26e9ed8f5512b76f3758b711635acf8ee3207203"
+    },
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_anchors.png": {
+      "bit_identical": true,
+      "sha256_a": "f94475010bf4b2e011bb89016d560338027356e7b0912f2e582183db696ab629",
+      "sha256_b": "f94475010bf4b2e011bb89016d560338027356e7b0912f2e582183db696ab629"
+    },
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_collision.png": {
+      "bit_identical": true,
+      "sha256_a": "38d877a08ee671ddac27757e29548747db6b49f40bf974e2089f123676577b16",
+      "sha256_b": "38d877a08ee671ddac27757e29548747db6b49f40bf974e2089f123676577b16"
+    },
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.side.png": {
+      "bit_identical": true,
+      "sha256_a": "0df7fcd01844a58cccec42a900c3be64d04f178d7b98b8ba249ad52a1065eea0",
+      "sha256_b": "0df7fcd01844a58cccec42a900c3be64d04f178d7b98b8ba249ad52a1065eea0"
+    },
+    "assets/previews/scout_capsule/utility.escape_capsule.scout.three_quarter.png": {
+      "bit_identical": false,
+      "sha256_a": "f704ec389c135e265294acbb5c6890053e054fe68d7f25542f992ce0c2117e47",
+      "sha256_b": "bc1697d923df5f839b7a5338a9d5206b98abbebe46723e2a17619a9a76f18fd1"
+    }
+  },
+  "preview_pixel_comparison": {
+    "all_other_decoded_previews_pixel_identical": true,
+    "bit_identical_files": 10,
+    "different_file": "assets/previews/scout_capsule/utility.escape_capsule.scout.three_quarter.png",
+    "different_pixels": 15,
+    "max_channel_difference": [
+      1,
+      1,
+      1
+    ],
+    "mean_absolute_channel_difference": [
+      3.2552083333333335e-06,
+      1.953125e-05,
+      3.255208333333333e-05
+    ],
+    "total_files": 11,
+    "total_pixels": 307200
+  },
+  "review_date": "2026-12-26",
+  "runtime_geometry_comparison": {
+    "difference": "Nur Dreiecksreihenfolge in Beacon/Canopy/Sensor-Orb; keine geometrische Abweichung in diesem Vergleich festgestellt.",
+    "json_positions_normals_and_triangle_multisets_equal_for_all_differing_glbs": true,
+    "reordered_meshes": {
+      "assets/runtime/scout_capsule/ship.m2.scout.lod0.glb": [
+        "LOD0__CAPSULE__Beacon__Mesh.001",
+        "LOD0__CAPSULE__Canopy__Mesh.001",
+        "LOD0__SENSOR__Orb__Mesh.001"
+      ],
+      "assets/runtime/scout_capsule/ship.m2.scout.lod1.glb": [
+        "LOD1__CAPSULE__Canopy__Mesh.001",
+        "LOD1__SENSOR__Orb__Mesh.001"
+      ],
+      "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb": [
+        "LOD0__CAPSULE__Beacon__Mesh.001",
+        "LOD0__CAPSULE__Canopy__Mesh.001"
+      ],
+      "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod1.glb": [
+        "LOD1__CAPSULE__Canopy__Mesh.001"
+      ]
+    }
+  },
+  "runtime_glb_sha256_a_b": {
+    "assets/runtime/scout_capsule/ship.m2.scout.lod0.glb": {
+      "bit_identical": false,
+      "sha256_a": "ddd81d2dee944d98f4b7325898cc073655d6991d927f7bb874dcf96ada194a49",
+      "sha256_b": "bb33d3926689c6e17c4c68eb9c9f086e48034870bb2c2c36c5318bf06ed2e43e"
+    },
+    "assets/runtime/scout_capsule/ship.m2.scout.lod1.glb": {
+      "bit_identical": false,
+      "sha256_a": "2ee0611582c0aaf5e374590b856fa92d419f0b0b1ea12303f4fbdc8f40dc2448",
+      "sha256_b": "dbd7e28ad46dea33651113400fc4c4e34bdd33f8ef89e5c2552894919b9b5833"
+    },
+    "assets/runtime/scout_capsule/ship.m2.scout.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "1f097a60f877a44009b8e60a12fa64cca8f00e54ef3198fe542a94c9ec18568e",
+      "sha256_b": "1f097a60f877a44009b8e60a12fa64cca8f00e54ef3198fe542a94c9ec18568e"
+    },
+    "assets/runtime/scout_capsule/ship.m2.scout_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "2c447f27fb6d67567443cfbfcc77dd51bd9427c293a5d6d29e9ae77efa9ebcdf",
+      "sha256_b": "2c447f27fb6d67567443cfbfcc77dd51bd9427c293a5d6d29e9ae77efa9ebcdf"
+    },
+    "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb": {
+      "bit_identical": false,
+      "sha256_a": "fc034278f2cf903fb3596d8a0e0a6bb658c9a39467e0b5e9e7ecda86526663a2",
+      "sha256_b": "f3d44503192203297d24459ebbe5b1fdfe471c6fe5e2649339038cbed3dc5f56"
+    },
+    "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod1.glb": {
+      "bit_identical": false,
+      "sha256_a": "4897111423cad3beac0b0a4134e9257e92143de7d579ea79c51ec3637e164bfe",
+      "sha256_b": "9c906b001da558871a3798dab7c2a212246bba5c61a75e5b12d6f3ff8add72a0"
+    },
+    "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "0e3dc366acd8ac5e3ec5c6b526211ce61712a64257ae6a05bb064d9d4139a42e",
+      "sha256_b": "0e3dc366acd8ac5e3ec5c6b526211ce61712a64257ae6a05bb064d9d4139a42e"
+    },
+    "assets/runtime/scout_capsule/utility.escape_capsule.scout_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "a4847e6af9f65bb537c20632d152515688f6cd15696d134da61e8354c20dfb24",
+      "sha256_b": "a4847e6af9f65bb537c20632d152515688f6cd15696d134da61e8354c20dfb24"
+    }
+  },
+  "runtime_glbs_bit_identical_on_repeated_build": false,
+  "runtime_verified": false,
+  "schema_version": 1,
+  "status": "open_not_bit_identical"
+}

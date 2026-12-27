@@ -1,12 +1,19 @@
 {
   "aliases": [],
   "anchors": [],
+  "assembly_audit": {
+    "asset_id": "weapon.point_defense_1.s",
+    "category": "weapon",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
   "asset_id": "weapon.point_defense_1.s",
   "bounds": {
     "COLLISION": {
       "max": [
         0.9890000224113464,
-        1.850000023841858,
+        1.9450000524520874,
         0.9869999885559082
       ],
       "min": [
@@ -18,7 +25,7 @@
     "LOD0": {
       "max": [
         0.8690000176429749,
-        1.7300000190734863,
+        1.8250000476837158,
         0.8669999837875366
       ],
       "min": [
@@ -30,7 +37,7 @@
     "LOD1": {
       "max": [
         0.7990000247955322,
-        1.6817691326141357,
+        1.7767691612243652,
         0.8669999837875366
       ],
       "min": [
@@ -42,8 +49,8 @@
     "LOD2": {
       "max": [
         0.8245660066604614,
-        1.6817691326141357,
-        0.7014177441596985
+        1.7767691612243652,
+        0.7100000381469727
       ],
       "min": [
         -0.8245660066604614,
@@ -54,6 +61,7 @@
     "coordinate_system": "+Y up, -Z forward, +X right",
     "units": "navpoint_world_units"
   },
+  "capsule_states": null,
   "category": "weapon",
   "collision": {
     "export_mode": "separate_*_collision.glb",
@@ -78,10 +86,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/weapon.point_defense_1.s_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "10235ebab3171dd8a0ee8a2980adde15f79ab1599e0083def223b6b201c74705",
+    "sha256": "5328255c81421fd9cc5c9cf4ec6ca4721ba8dd03c89a53b40e1f26bb871ac7cb",
     "triangles": 40
   },
-  "content_hash": "a3c72598baaa92201f5c2648ba08f65826ce3ae0cd5e83066639edfa56e2d61c",
+  "content_hash": "2acde86e9e09c252a7ec169f0ee6028eed47f384faa924da0740105d274c2892",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -90,7 +98,7 @@
     ],
     "gameplay_values_inferred_from_optics": false,
     "notes": [
-      "Small tri-barrel point defense CIWS turret concept.",
+      "Small single-emitter point defense CIWS turret concept.",
       "No damage, mass or energy value is inferred from geometry."
     ]
   },
@@ -107,21 +115,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.point_defense_1.s.lod0.glb",
-      "sha256": "a3c72598baaa92201f5c2648ba08f65826ce3ae0cd5e83066639edfa56e2d61c",
+      "sha256": "2acde86e9e09c252a7ec169f0ee6028eed47f384faa924da0740105d274c2892",
       "triangles": 376,
       "vertices": 216
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.point_defense_1.s.lod1.glb",
-      "sha256": "fd2d6a0b98b3ed54c2a78aed80eba9b456217859299141aab5f4eac6300e226d",
+      "sha256": "d9060bfdbd90bde1e6e9760f127dfabbf72476a73204ebd262151864574ae8c7",
       "triangles": 164,
       "vertices": 96
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.point_defense_1.s.lod2.glb",
-      "sha256": "e230d4d6d3a399c43701bc6f78e84444ce794c7a162f89b627a459d41dbbf9cd",
+      "sha256": "3f5f8b2501fca79ad34102148d32b213c378e470decaa791233f4604a923a36e",
       "triangles": 108,
       "vertices": 68
     }
@@ -213,7 +221,7 @@
         -1.0
       ],
       "local_position": [
-        -0.26,
+        0.0,
         0.04,
         -1.42
       ],
@@ -231,46 +239,46 @@
   "output": "assets/runtime/weapons/weapon.point_defense_1.s.lod0.glb",
   "outputs": [
     {
-      "bytes": 33360,
+      "bytes": 33340,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/weapons/weapon.point_defense_1.s.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 10,
-      "sha256": "a3c72598baaa92201f5c2648ba08f65826ce3ae0cd5e83066639edfa56e2d61c",
+      "sha256": "2acde86e9e09c252a7ec169f0ee6028eed47f384faa924da0740105d274c2892",
       "source": "assets/blender/weapons/weapon.point_defense_1.s.blend",
       "source_part_count": 15
     },
     {
-      "bytes": 20164,
+      "bytes": 20148,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/weapons/weapon.point_defense_1.s.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 8,
-      "sha256": "fd2d6a0b98b3ed54c2a78aed80eba9b456217859299141aab5f4eac6300e226d",
+      "sha256": "d9060bfdbd90bde1e6e9760f127dfabbf72476a73204ebd262151864574ae8c7",
       "source": "assets/blender/weapons/weapon.point_defense_1.s.blend",
       "source_part_count": 8
     },
     {
-      "bytes": 16672,
+      "bytes": 16656,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/weapons/weapon.point_defense_1.s.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 7,
-      "sha256": "e230d4d6d3a399c43701bc6f78e84444ce794c7a162f89b627a459d41dbbf9cd",
+      "sha256": "3f5f8b2501fca79ad34102148d32b213c378e470decaa791233f4604a923a36e",
       "source": "assets/blender/weapons/weapon.point_defense_1.s.blend",
       "source_part_count": 7
     },
     {
-      "bytes": 5340,
+      "bytes": 5344,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/weapons/weapon.point_defense_1.s_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "10235ebab3171dd8a0ee8a2980adde15f79ab1599e0083def223b6b201c74705",
+      "sha256": "5328255c81421fd9cc5c9cf4ec6ca4721ba8dd03c89a53b40e1f26bb871ac7cb",
       "source": "assets/blender/weapons/weapon.point_defense_1.s.blend",
       "source_part_count": 2
     }
@@ -333,19 +341,22 @@
   ],
   "previews": [
     {
-      "bytes": 249977,
+      "bytes": 248954,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/weapons/weapon.point_defense_1.s.three_quarter.png",
-      "sha256": "338f3fbe00136cb19c32831164d5eb8b11e61968f8fc47617375e0010871d402",
+      "review_state": "attached",
+      "sha256": "729addfd0e96f773a83ae2335ed43350871deaa97b1b3bd4f0a151a250bdd528",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.s.blend"
       ],
       "view": "three_quarter",
       "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
     }
   ],
+  "recess_audit": [],
   "schema_version": 1,
   "simulation_note": "References do not imply runtime integration of this GLB.",
   "simulation_refs": [],
@@ -355,13 +366,10 @@
       "COL__weapon.point_defense_1.s__Base",
       "COL__weapon.point_defense_1.s__Body"
     ],
+    "construction_objects": [],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
     "frames": [
-      {
-        "name": "ASSET__weapon.point_defense_1.s",
-        "role": "asset_root"
-      },
       {
         "name": "ASSET__weapon.point_defense_1.s",
         "role": "asset_root"
@@ -388,9 +396,10 @@
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 0,
+    "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 32
   },
-  "source_sha256": "323d222f3f986fb64967207ca69ae9f808b670e8a382c5d085ad921b66003553",
+  "source_sha256": "3628d7ac3f95d57f9d2872ecd12ccdf694577be815c3259794d454b96e719b79",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

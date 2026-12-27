@@ -1,0 +1,387 @@
+//! Attaches released weapon and utility GLB models (`assets/runtime/weapons/`
+//! and `assets/runtime/reference/`) onto matching `HardpointView` mounts,
+//! replacing the procedural placeholder cuboids once loaded.
+
+use std::collections::HashMap;
+
+use bevy::{asset::AssetServer, prelude::*};
+
+use crate::hardpoint_view::HardpointView;
+
+/// Map a simulation hardpoint + `ModuleDefinition::id` to its released
+/// runtime GLB path relative to `assets/runtime`.
+pub(crate) fn weapon_glb_for_hardpoint(
+    hardpoint_id: &str,
+    module_id: &str,
+) -> Option<&'static str> {
+    if (hardpoint_id.starts_with("miner_turret_") || hardpoint_id.starts_with("hauler_"))
+        && module_id == "turret_pulse_module"
+    {
+        return Some("reference/weapon.turret_pulse_1.m.lod0.glb");
+    }
+    match module_id {
+        "mining_laser" => Some("weapons/weapon.mining_beam_fixed_1.m.lod0.glb"),
+        "fixed_pulse_module" | "scout_fixed_pulse_module" => Some("weapons/fixed_pulse.lod0.glb"),
+        "turret_pulse_module" | "station_defense" => Some("reference/turret_pulse.lod0.glb"),
+        _ => None,
+    }
+}
+
+/// Marks a spawned weapon GLB child entity attached to a `HardpointView`'s
+/// module/pivot entity.
+#[derive(Component)]
+pub(crate) struct WeaponGltfVisual;
+
+/// Tracks which module definition ID currently has its GLB attached to a
+/// `HardpointView::module_mesh` entity.
+#[derive(Component, Debug, Clone, PartialEq, Eq)]
+pub(crate) struct WeaponGltfAttached(pub(crate) &'static str);
+
+/// Cached GLB pivot entities inside an articulated rotating turret:
+/// `yaw` rotates strictly left/right around +Y; `pitch` rotates strictly
+/// up/down around local +X.  The turret base (`Mount`) never tilts.
+#[derive(Component, Debug, Clone, Copy)]
+pub(crate) struct ArticulatedTurretPivots {
+    pub(crate) yaw: Entity,
+    pub(crate) pitch: Entity,
+}
+
+/// Dorsal turret elevation limits so the barrel never depresses/clips into
+/// the ship's own hull deck, tail, or silos.
+pub(crate) const MIN_TURRET_PITCH: f32 = 0.0;
+pub(crate) const MAX_TURRET_PITCH: f32 = 1.0;
+
+pub(crate) fn clamp_dorsal_turret_pitch(pitch: f32) -> f32 {
+    pitch.clamp(MIN_TURRET_PITCH, MAX_TURRET_PITCH)
+}
+
+/// Decompose a ship-local canonical aim direction (`-Z` forward, `+Y` up,
+/// `+X` right) into exact `(yaw, pitch)` angles matching the turret GLB rig:
+/// `Quat::from_rotation_y(yaw) * Quat::from_rotation_x(pitch) * Vec3::NEG_Z == aim`.
+pub(crate) fn turret_yaw_pitch(aim: Vec3) -> (f32, f32) {
+    let dir = navpoint_simulation::normalized_local_direction(aim);
+    let horiz = dir.x.hypot(dir.z);
+    let yaw = if horiz > 1e-6 {
+        (-dir.x).atan2(-dir.z)
+    } else {
+        0.0
+    };
+    let pitch = dir.y.atan2(horiz);
+    (yaw, pitch)
+}
+
+fn find_named_descendant(
+    children_query: &Query<&Children>,
+    names: &Query<&Name>,
+    root: Entity,
+    target: &str,
+) -> Option<Entity> {
+    let children = children_query.get(root).ok()?;
+    for child in children.iter() {
+        if names.get(child).is_ok_and(|name| name.as_str() == target) {
+            return Some(child);
+        }
+        if let Some(found) = find_named_descendant(children_query, names, child, target) {
+            return Some(found);
+        }
+    }
+    None
+}
+
+/// Discover `PIVOT_YAW` / `PIVOT_PITCH` nodes inside newly instantiated turret
+/// GLB scenes and drive only yaw on the turret ring and pitch on the weapon
+/// cradle while keeping the base plate (`Mount`) flat on the ship hull.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn sync_articulated_turrets(
+    mut commands: Commands,
+    views: Query<&HardpointView>,
+    ships: Query<&navpoint_simulation::ModuleInventory>,
+    stations: Query<&navpoint_simulation::StationDefense>,
+    attached: Query<&WeaponGltfAttached>,
+    cached: Query<&ArticulatedTurretPivots>,
+    children_query: Query<&Children>,
+    names: Query<&Name>,
+    mut transforms: Query<&mut Transform>,
+) {
+    for view in &views {
+        if !view.definition.is_rotating() || !attached.contains(view.module_mesh) {
+            continue;
+        }
+        // Keep the turret base plate strictly flat in its mount rest orientation.
+        let rest_rot = crate::hardpoint_view::aim_rotation(view.definition.local_direction);
+        if let Ok(mut base_tf) = transforms.get_mut(view.module_mesh)
+            && base_tf.rotation != rest_rot
+        {
+            base_tf.rotation = rest_rot;
+        }
+
+        let pivots = if let Ok(p) = cached.get(view.module_mesh) {
+            *p
+        } else {
+            let (Some(yaw), Some(pitch)) = (
+                find_named_descendant(&children_query, &names, view.module_mesh, "PIVOT_YAW"),
+                find_named_descendant(&children_query, &names, view.module_mesh, "PIVOT_PITCH"),
+            ) else {
+                continue;
+            };
+            let discovered = ArticulatedTurretPivots { yaw, pitch };
+            commands.entity(view.module_mesh).insert(discovered);
+            discovered
+        };
+
+        let aim = if view.station {
+            stations.get(view.owner).ok().map(|d| d.aim_direction)
+        } else {
+            ships
+                .get(view.owner)
+                .ok()
+                .and_then(|inv| inv.hardpoints.get(view.hardpoint_index))
+                .map(|hp| hp.aim_direction)
+        };
+        let Some(aim) = aim else {
+            continue;
+        };
+        let (yaw, raw_pitch) = turret_yaw_pitch(aim);
+        // Never allow a dorsal turret barrel to tilt down into its own ship hull.
+        let pitch = clamp_dorsal_turret_pitch(raw_pitch);
+        let yaw_rot = Quat::from_rotation_y(yaw);
+        let pitch_rot = Quat::from_rotation_x(pitch);
+        if let Ok(mut yaw_tf) = transforms.get_mut(pivots.yaw)
+            && yaw_tf.rotation != yaw_rot
+        {
+            yaw_tf.rotation = yaw_rot;
+        }
+        if let Ok(mut pitch_tf) = transforms.get_mut(pivots.pitch)
+            && pitch_tf.rotation != pitch_rot
+        {
+            pitch_tf.rotation = pitch_rot;
+        }
+    }
+}
+
+enum WeaponLoadState {
+    Loading(Handle<Gltf>),
+    Ready(Handle<WorldAsset>),
+    Failed,
+}
+
+#[derive(Resource, Default)]
+pub(crate) struct WeaponModelCache {
+    entries: HashMap<&'static str, WeaponLoadState>,
+}
+
+/// Resolve in-flight GLB loads and attach released weapon/utility scenes onto
+/// matching `HardpointView::module_mesh` entities.  Without an `AssetServer`
+/// (headless tests) this is a no-op and the procedural fallback stays intact.
+pub(crate) fn sync_weapon_models(world: &mut World) {
+    if world.get_resource::<AssetServer>().is_none() {
+        return;
+    }
+    world.init_resource::<WeaponModelCache>();
+
+    // Collect every hardpoint view whose module maps to a released GLB.
+    let views = {
+        let mut query = world.query::<&HardpointView>();
+        query
+            .iter(world)
+            .filter_map(|view| {
+                let module_id = view.module_definition_id?;
+                let asset_path = weapon_glb_for_hardpoint(view.definition.id, module_id)?;
+                Some((view.module_mesh, module_id, asset_path))
+            })
+            .collect::<Vec<_>>()
+    };
+
+    if views.is_empty() {
+        return;
+    }
+
+    // Ensure every needed asset path has been requested once.
+    let mut to_load = Vec::new();
+    {
+        let cache = world.resource::<WeaponModelCache>();
+        for &(_, _, path) in &views {
+            if !cache.entries.contains_key(path) && !to_load.contains(&path) {
+                to_load.push(path);
+            }
+        }
+    }
+    for path in to_load {
+        let handle = world.resource::<AssetServer>().load::<Gltf>(path);
+        world
+            .resource_mut::<WeaponModelCache>()
+            .entries
+            .insert(path, WeaponLoadState::Loading(handle));
+    }
+
+    // Advance any in-flight GLB loads.
+    let loading = world
+        .resource::<WeaponModelCache>()
+        .entries
+        .iter()
+        .filter_map(|(&path, state)| match state {
+            WeaponLoadState::Loading(handle) => Some((path, handle.clone())),
+            _ => None,
+        })
+        .collect::<Vec<_>>();
+
+    for (path, handle) in loading {
+        let maybe_scene = world
+            .get_resource::<Assets<Gltf>>()
+            .and_then(|gltfs| gltfs.get(&handle))
+            .map(|gltf| gltf.default_scene.clone());
+
+        match maybe_scene {
+            Some(Some(scene)) => {
+                world
+                    .resource_mut::<WeaponModelCache>()
+                    .entries
+                    .insert(path, WeaponLoadState::Ready(scene));
+                bevy::log::info!(
+                    target: "navpoint::models",
+                    asset = path,
+                    "Runtime weapon/utility hardpoint model loaded"
+                );
+            }
+            Some(None) => {
+                bevy::log::error!(
+                    target: "navpoint::models",
+                    asset = path,
+                    "Runtime weapon model has no default scene; keeping procedural fallback"
+                );
+                world
+                    .resource_mut::<WeaponModelCache>()
+                    .entries
+                    .insert(path, WeaponLoadState::Failed);
+            }
+            None => {
+                if world
+                    .resource::<AssetServer>()
+                    .get_load_state(&handle)
+                    .is_some_and(|s| s.is_failed())
+                {
+                    bevy::log::error!(
+                        target: "navpoint::models",
+                        asset = path,
+                        "Runtime weapon model failed to load; keeping procedural fallback"
+                    );
+                    world
+                        .resource_mut::<WeaponModelCache>()
+                        .entries
+                        .insert(path, WeaponLoadState::Failed);
+                }
+            }
+        }
+    }
+
+    // Attach ready scenes onto any mount that doesn't already display them.
+    for (module_mesh, module_id, path) in views {
+        let already_attached = world
+            .get::<WeaponGltfAttached>(module_mesh)
+            .is_some_and(|attached| attached.0 == module_id);
+        if already_attached {
+            continue;
+        }
+        let Some(scene) = world
+            .resource::<WeaponModelCache>()
+            .entries
+            .get(path)
+            .and_then(|state| match state {
+                WeaponLoadState::Ready(scene) => Some(scene.clone()),
+                _ => None,
+            })
+        else {
+            continue;
+        };
+
+        // Remove any previous GLB child if a different module was mounted here.
+        let stale_children = {
+            let mut query =
+                world.query_filtered::<Entity, (With<WeaponGltfVisual>, With<ChildOf>)>();
+            query
+                .iter(world)
+                .filter(|&e| {
+                    world
+                        .get::<ChildOf>(e)
+                        .is_some_and(|c| c.parent() == module_mesh)
+                })
+                .collect::<Vec<_>>()
+        };
+        for child in stale_children {
+            if let Ok(e) = world.get_entity_mut(child) {
+                e.despawn();
+            }
+        }
+
+        // Replace placeholder cuboid mesh with the real GLB scene child.
+        if let Ok(mut mesh_entity) = world.get_entity_mut(module_mesh) {
+            mesh_entity.remove::<(
+                Mesh3d,
+                MeshMaterial3d<StandardMaterial>,
+                ArticulatedTurretPivots,
+            )>();
+            mesh_entity.insert(WeaponGltfAttached(module_id));
+        }
+        world.spawn((
+            ChildOf(module_mesh),
+            WorldAssetRoot(scene),
+            Visibility::Inherited,
+            WeaponGltfVisual,
+        ));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn turret_yaw_pitch_reconstructs_exact_3d_aim_directions() {
+        for aim in [
+            Vec3::NEG_Z,
+            Vec3::new(1.0, 0.0, -1.0),
+            Vec3::new(-1.0, 0.0, -1.0),
+            Vec3::new(0.4, 0.7, -0.5),
+            Vec3::new(-0.6, -0.5, -0.6),
+            Vec3::new(0.8, 0.3, 0.5),
+            Vec3::new(-0.8, -0.2, 0.5),
+        ] {
+            let expected = aim.normalize();
+            let (yaw, pitch) = turret_yaw_pitch(expected);
+            let actual = Quat::from_rotation_y(yaw) * Quat::from_rotation_x(pitch) * Vec3::NEG_Z;
+            assert!(
+                (actual - expected).length() < 1e-4,
+                "aim={expected:?} yaw={yaw} pitch={pitch} actual={actual:?}"
+            );
+        }
+        assert_eq!(clamp_dorsal_turret_pitch(-0.7), MIN_TURRET_PITCH);
+        assert_eq!(clamp_dorsal_turret_pitch(1.8), MAX_TURRET_PITCH);
+        assert!((clamp_dorsal_turret_pitch(0.45) - 0.45).abs() < 1e-6);
+    }
+
+    #[test]
+    fn weapon_asset_paths_point_to_released_runtime_glbs() {
+        for (hardpoint_id, module_id) in [
+            ("miner_utility_0", "mining_laser"),
+            ("scout_fixed_forward", "scout_fixed_pulse_module"),
+            ("standard_fixed_forward", "fixed_pulse_module"),
+            ("standard_rotating_turret", "turret_pulse_module"),
+            ("miner_turret_0", "turret_pulse_module"),
+            ("station_defense", "station_defense"),
+        ] {
+            let rel = weapon_glb_for_hardpoint(hardpoint_id, module_id).expect("mapped GLB path");
+            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../assets/runtime")
+                .join(rel);
+            let bytes = std::fs::read(&path).unwrap_or_else(|error| {
+                panic!("missing released weapon asset {}: {error}", path.display())
+            });
+            assert_eq!(
+                &bytes[0..4],
+                b"glTF",
+                "not a binary glTF: {}",
+                path.display()
+            );
+        }
+    }
+}

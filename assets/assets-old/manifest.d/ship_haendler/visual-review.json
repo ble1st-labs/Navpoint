@@ -1,0 +1,39 @@
+{
+  "group": "ship_haendler",
+  "notes": [
+    "Removed all extra turret humps/barbettes (TURRET_DECK__*) and raised the continuous Star Wars & Halo main hull decks to sit flush at exact data.rs turret Y coordinates.",
+    "Visually inspected 3/4 previews: crisp bridge viewports, flush dorsal turret rings, unobstructed F/T/M/U/E hardpoints, tight collision bounds, and mobile-first triangle budgets.",
+    "Status remains graybox; no runtime integration or Android device verification is claimed."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_haendler/ship.concept.07.karawane.debug_collision.png": "ca2eef71442b41c1f857e670f23eec23d1c8c34541d77ce6caabed0c9954f0a1",
+    "assets/previews/ship_haendler/ship.concept.07.karawane.debug_hardpoints.png": "211c091bb13579bb81375a800ae541c9a248e97aef1f696179aeb8ef3ee4a0f3",
+    "assets/previews/ship_haendler/ship.concept.07.karawane.side.png": "7ab98c33ae036a0542c189b882ea0a10afcbadd1fec5fd5c5fe7370479c33bfb",
+    "assets/previews/ship_haendler/ship.concept.07.karawane.three_quarter.png": "3b6b43ed6cee85b0cf2f609c7868a7eef5ffd1bbcdf0197199c07bee25d48951",
+    "assets/previews/ship_haendler/ship.concept.08.kontor.debug_collision.png": "98a658c79f138b23138d5034016793544310cdc6eb4b8b9ce7396d276439da85",
+    "assets/previews/ship_haendler/ship.concept.08.kontor.debug_hardpoints.png": "ad30e1591f11034e238ef5c8ff82dae29192246d40a9f42e718535f6c700ceed",
+    "assets/previews/ship_haendler/ship.concept.08.kontor.side.png": "61fe269f2426be7ff7e4d1ee26a411db812ee3331a14c761e2a6ec062588d938",
+    "assets/previews/ship_haendler/ship.concept.08.kontor.three_quarter.png": "e3e47b754e146c73bbbeeda55a9baa5f1365d69b3e13fe163b809b34860d01dd",
+    "assets/previews/ship_haendler/ship.concept.09.kurier.debug_collision.png": "195aa6cec30149c57ff682bed2f6868c76c566611dac68653323e0abc338fcc0",
+    "assets/previews/ship_haendler/ship.concept.09.kurier.debug_hardpoints.png": "1fd9b9a9a2cdecdee53c90ac9c747eddb5986419d408827ccb8258ce709242e3",
+    "assets/previews/ship_haendler/ship.concept.09.kurier.side.png": "ec08c106568b187dadd013ec452c9b3df4b97d409b7547cb9d1f03e67b75bc8c",
+    "assets/previews/ship_haendler/ship.concept.09.kurier.three_quarter.png": "f202875f87a71f2c09776bd5dedccabdeef5a5c12c2c3adc1372697c6999eee0"
+  },
+  "reviewed_previews": [
+    "assets/previews/ship_haendler/ship.concept.07.karawane.debug_collision.png",
+    "assets/previews/ship_haendler/ship.concept.07.karawane.debug_hardpoints.png",
+    "assets/previews/ship_haendler/ship.concept.07.karawane.side.png",
+    "assets/previews/ship_haendler/ship.concept.07.karawane.three_quarter.png",
+    "assets/previews/ship_haendler/ship.concept.08.kontor.debug_collision.png",
+    "assets/previews/ship_haendler/ship.concept.08.kontor.debug_hardpoints.png",
+    "assets/previews/ship_haendler/ship.concept.08.kontor.side.png",
+    "assets/previews/ship_haendler/ship.concept.08.kontor.three_quarter.png",
+    "assets/previews/ship_haendler/ship.concept.09.kurier.debug_collision.png",
+    "assets/previews/ship_haendler/ship.concept.09.kurier.debug_hardpoints.png",
+    "assets/previews/ship_haendler/ship.concept.09.kurier.side.png",
+    "assets/previews/ship_haendler/ship.concept.09.kurier.three_quarter.png"
+  ],
+  "reviewer": "Antigravity visual inspection (flush main hull decks, zero turret humps)",
+  "runtime_verified": false,
+  "status": "passed"
+}

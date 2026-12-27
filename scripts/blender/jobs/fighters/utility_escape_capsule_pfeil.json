@@ -1,0 +1,125 @@
+{
+  "asset_id": "utility.escape_capsule.pfeil",
+  "aliases": [
+    "escape_capsule_pfeil",
+    "pfeil_escape_capsule"
+  ],
+  "builder": "escape_capsule",
+  "category": "utility",
+  "module_role": "escape_capsule",
+  "status": "graybox",
+  "closed_assembly_review": true,
+  "skip_legacy_proposals": true,
+  "geometry": {
+    "interface_id": "PfeilCockpit.Interface.V1",
+    "shared_builder": "build_capsule_geometry",
+    "integrated_asset_id": "ship.concept.05.pfeil",
+    "style": "cockpit",
+    "mount_release": false
+  },
+  "simulation_refs": [],
+  "simulation_note": "Kein ModuleDefinition-, Hardpoint-, Mount- oder Runtime-Eintrag. Eigenständiges Review-/Schnittstellenasset derselben Rettungskapsel wie in ship.concept.05.pfeil.",
+  "design_notes": [
+    "Eigenständiges Review-/Schnittstellenasset derselben Cockpit-Rettungskapsel für Pfeil (keine zweite extern montierte Kapsel).",
+    "Gemeinsame Builderfunktion build_capsule_geometry und identische Schnittstellen-ID PfeilCockpit.Interface.V1.",
+    "Geschlossene Zweimannigfaltigkeits-Geometrie, getönte opake Canopy-Optik, eigene LOD0-LOD2 und Kollisionshülle.",
+    "Anker bleibt kanonisch -Z; +Y ist nur die vorläufige schiffseitige Trennrichtungsannahme (landefähige Unterseite bleibt frei)."
+  ],
+  "license": {
+    "external_license": null,
+    "status": "project_internal_original_procedural",
+    "third_party_assets": [],
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md und docs/escape-capsules.md."
+  },
+  "previews": [
+    {
+      "path": "assets/previews/fighters/utility.escape_capsule.pfeil.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/fighters/utility.escape_capsule.pfeil.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/fighters/utility.escape_capsule.pfeil.debug_collision.png",
+      "view": "debug_collision"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/fighters/utility.escape_capsule.pfeil",
+  "source_path": "assets/blender/fighters/utility.escape_capsule.pfeil.blend",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "none",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [
+      {
+        "id": "escape_capsule",
+        "role": "anchor",
+        "parent": "CAPSULE",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "PfeilCockpit.Interface.V1",
+          "debug_label": "E0",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      }
+    ],
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "CAPSULE__Body",
+        "CAPSULE__Beacon"
+      ],
+      "LOD1": [
+        "CAPSULE__Body"
+      ],
+      "LOD2": [
+        "CAPSULE__Body"
+      ]
+    },
+    "assembly_rules": [],
+    "budget": {
+      "lod0_triangles": [
+        60,
+        1400
+      ],
+      "source": "docs/escape-capsules.md §7 pilot capsule budget"
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "debug_collision"
+    ]
+  }
+}

@@ -1,0 +1,900 @@
+{
+  "asset_id": "ship.concept.23.aussenpostentank",
+  "aliases": [
+    "aussenpostentank"
+  ],
+  "builder": "aussenpostentank_23",
+  "category": "ship",
+  "class_id": "tankschiff",
+  "class_name": "Tankschiff",
+  "display_name": "Außenpostentank",
+  "module_role": "tankschiff",
+  "status": "graybox",
+  "skip_legacy_proposals": true,
+  "geometry": {
+    "role": "Tanker",
+    "variant": 0,
+    "length": 172.8,
+    "body_width": 59.4,
+    "body_height": 40.5,
+    "hull_scale": 2.7
+  },
+  "capsule_interface": {
+    "interface_id": "EscapeCapsuleLarge.Interface.V1",
+    "standalone_asset_id": "utility.escape_capsule.large",
+    "pod_count": 2,
+    "seats_per_pod": 16,
+    "total_escape_seats": 32,
+    "max_crew": 24,
+    "origin": [
+      -6.48,
+      15.255,
+      -70.2
+    ],
+    "origins": [
+      [
+        -6.48,
+        15.255,
+        -70.2
+      ],
+      [
+        6.48,
+        15.255,
+        -70.2
+      ]
+    ],
+    "anchor_direction": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "preliminary_separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "capsule_review": {
+    "anchor_id": "escape_capsule",
+    "separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "travel": 16.0,
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "required_separated_parts": [
+      "SEPARATED__Bulkhead"
+    ]
+  },
+  "hardpoint_counts": {
+    "fixed": 0,
+    "turret": 3,
+    "missile": 0,
+    "utility": 6,
+    "external": 0
+  },
+  "hardpoints": [
+    {
+      "id": "ship.concept.23.aussenpostentank.T.0",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        15.255,
+        -58.86
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T0",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.23.aussenpostentank.T.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.23.aussenpostentank.T.1",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        15.255,
+        69.66
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T1",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.23.aussenpostentank.T.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.23.aussenpostentank.T.2",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        24.894,
+        1.35
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T2",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.23.aussenpostentank.T.2",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.23.aussenpostentank.U.0",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        -27.27,
+        3.24,
+        -29.7
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U0",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.23.aussenpostentank.U.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.23.aussenpostentank.U.1",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        27.27,
+        3.24,
+        -29.7
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U1",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.23.aussenpostentank.U.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.23.aussenpostentank.U.2",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        -27.27,
+        3.24,
+        0.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U2",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.23.aussenpostentank.U.2",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.23.aussenpostentank.U.3",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        27.27,
+        3.24,
+        0.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U3",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.23.aussenpostentank.U.3",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.23.aussenpostentank.U.4",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        -27.27,
+        3.24,
+        29.7
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U4",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.23.aussenpostentank.U.4",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.23.aussenpostentank.U.5",
+      "kind": "Utility",
+      "alternative_kinds": [],
+      "local_position": [
+        27.27,
+        3.24,
+        29.7
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "U5",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.23.aussenpostentank.U.5",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__QuickConnect"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    }
+  ],
+  "design_notes": [
+    "Individuelles Design (U - Used Universe, Maßstab 2.7x -> 172.8u): 64u Depot-Tanker mit Tri-Barrel-Großtank-Cluster, Querspanten und integrierten Schutzschilden.",
+    "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+    "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
+  ],
+  "simulation_refs": [
+    "ship.concept.23.aussenpostentank",
+    "tankschiff",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "license": {
+    "external_license": null,
+    "status": "project_internal_original_procedural",
+    "third_party_assets": [],
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md."
+  },
+  "previews": [
+    {
+      "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.capsule_closeup.png",
+      "view": "capsule_closeup",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "focus_contains": "CAPSULE__"
+      }
+    },
+    {
+      "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.capsule_separated.png",
+      "view": "capsule_separated",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.debug_collision_separated.png",
+      "view": "debug_collision_separated"
+    },
+    {
+      "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/tankers/ship.concept.23.aussenpostentank",
+  "source_path": "assets/blender/tankers/ship.concept.23.aussenpostentank.blend",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "catalog_proposal",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [
+      {
+        "id": "escape_capsule",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          -6.48,
+          15.255,
+          -70.2
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+          "debug_label": "E0",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      },
+      {
+        "id": "escape_capsule_1",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          6.48,
+          15.255,
+          -70.2
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "EscapeCapsuleLarge.Interface.V1",
+          "debug_label": "E1",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      }
+    ],
+    "recesses": [
+      {
+        "id": "auss_t0_deck",
+        "hardpoint_id": "ship.concept.23.aussenpostentank.T.0",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.168,
+          0.0
+        ],
+        "radius": 2.99,
+        "depth": 1.142,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "auss_t1_deck",
+        "hardpoint_id": "ship.concept.23.aussenpostentank.T.1",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.168,
+          0.0
+        ],
+        "radius": 2.99,
+        "depth": 1.142,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "auss_t2_shroud",
+        "hardpoint_id": "ship.concept.23.aussenpostentank.T.2",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.168,
+          0.0
+        ],
+        "radius": 2.822,
+        "depth": 1.142,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__TopTankShroud"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "aussenpostentank_capsule_bay",
+        "anchor_id": "escape_capsule",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -4.343,
+            "hx": 1.476,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.41
+          },
+          {
+            "z": -2.365,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 2.257,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 4.257,
+            "hx": 1.594,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.451
+          }
+        ],
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "aussenpostentank_capsule_bay_1",
+        "anchor_id": "escape_capsule_1",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -4.343,
+            "hx": 1.476,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.41
+          },
+          {
+            "z": -2.365,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 2.257,
+            "hx": 2.501,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.656
+          },
+          {
+            "z": 4.257,
+            "hx": 1.594,
+            "hy": 0.806,
+            "cy": -0.461,
+            "chamfer": 0.451
+          }
+        ],
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      }
+    ],
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD1": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD2": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ]
+    },
+    "assembly_rules": [
+      {
+        "type": "job_value",
+        "path": "geometry.length",
+        "value": 172.8
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        900,
+        11100
+      ],
+      "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "capsule_closeup",
+      "capsule_separated",
+      "debug_collision",
+      "debug_collision_separated",
+      "debug_hardpoints"
+    ],
+    "debug_hardpoints": {
+      "direction": "-Z"
+    }
+  }
+}

@@ -271,9 +271,13 @@ impl Layer<Registry> for CaptureLayer {
 }
 
 pub(crate) fn log_plugin() -> LogPlugin {
+    #[cfg(target_os = "android")]
+    let target_filter = "navpoint=info";
+    #[cfg(not(target_os = "android"))]
+    let target_filter = "navpoint=trace";
     LogPlugin {
         level: Level::INFO,
-        filter: format!("navpoint=trace,{}", bevy::log::DEFAULT_FILTER),
+        filter: format!("{target_filter},{}", bevy::log::DEFAULT_FILTER),
         custom_layer: capture_layer,
         fmt_layer: console_layer,
     }
@@ -433,9 +437,10 @@ pub(crate) fn log_startup(
 /// Record the configuration and station hierarchy when lazy sector creation
 /// actually happens, rather than incorrectly logging them at menu startup.
 pub(crate) fn log_sector_initialized(world: &mut World) {
-    let sector = *world
+    let sector = world
         .get_resource::<TestSector>()
-        .expect("sector initialized before logging");
+        .expect("sector initialized before logging")
+        .clone();
     let bounds = *world
         .get_resource::<SectorBounds>()
         .expect("sector bounds initialized before logging");
@@ -639,6 +644,23 @@ fn log_combat_event(event: CombatEvent) {
                 "Weapon fired"
             );
         }
+        CombatEvent::ShieldDamaged {
+            target,
+            requested_damage,
+            absorbed_damage,
+            shield_remaining,
+            collapsed,
+        } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                target = ?target,
+                requested_damage,
+                absorbed_damage,
+                shield_remaining,
+                collapsed,
+                "Shield damaged"
+            );
+        }
         CombatEvent::HullDamaged {
             target,
             requested_damage,
@@ -730,9 +752,26 @@ pub(crate) fn drain_m2_events(
     mut results: ResMut<CommandResults>,
     mut events: ResMut<CombatEvents>,
     mut feedback: ResMut<CommandFeedback>,
+    mut beams: Option<ResMut<crate::combat_beams::PendingWeaponBeams>>,
+    mut shield_hits: Option<ResMut<crate::shield_view::PendingShieldHits>>,
 ) {
     drain_command_results(&mut results, &mut feedback);
     for event in events.items.drain(..) {
+        if let CombatEvent::WeaponFired { shot } = &event
+            && let Some(queue) = beams.as_deref_mut()
+        {
+            queue.shots.push(*shot);
+        }
+        if let CombatEvent::ShieldDamaged {
+            target, collapsed, ..
+        } = &event
+            && let Some(queue) = shield_hits.as_deref_mut()
+        {
+            queue.hits.push(crate::shield_view::ShieldHitNotice {
+                target: *target,
+                collapsed: *collapsed,
+            });
+        }
         log_combat_event(event);
     }
 }

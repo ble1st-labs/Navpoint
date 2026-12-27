@@ -1,0 +1,487 @@
+{
+  "asset_id": "ship.concept.04.sturmpfeil",
+  "aliases": [
+    "sturmpfeil"
+  ],
+  "builder": "sturmpfeil_04",
+  "category": "ship",
+  "class_id": "jaeger",
+  "class_name": "Jäger",
+  "display_name": "Sturmpfeil",
+  "module_role": "jaeger",
+  "status": "graybox",
+  "skip_legacy_proposals": true,
+  "geometry": {
+    "role": "Fighter",
+    "variant": 0,
+    "length": 24.0,
+    "body_width": 7.0,
+    "body_height": 5.0,
+    "hull_scale": 1.0
+  },
+  "capsule_interface": {
+    "interface_id": "SturmpfeilCockpit.Interface.V1",
+    "standalone_asset_id": "utility.escape_capsule.sturmpfeil",
+    "pod_count": 1,
+    "seats_per_pod": 2,
+    "total_escape_seats": 2,
+    "max_crew": 2,
+    "origin": [
+      0.0,
+      1.38,
+      -2.2
+    ],
+    "origins": [
+      [
+        0.0,
+        1.38,
+        -2.2
+      ]
+    ],
+    "anchor_direction": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "preliminary_separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "capsule_review": {
+    "anchor_id": "escape_capsule",
+    "separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "travel": 6.0,
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "required_separated_parts": [
+      "SEPARATED__Bulkhead"
+    ]
+  },
+  "hardpoint_counts": {
+    "fixed": 2,
+    "turret": 0,
+    "missile": 2,
+    "utility": 0,
+    "external": 0
+  },
+  "hardpoints": [
+    {
+      "id": "ship.concept.04.sturmpfeil.F.0",
+      "kind": "Fixed",
+      "alternative_kinds": [],
+      "local_position": [
+        -2.35,
+        -0.25,
+        -8.8
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "F0",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.04.sturmpfeil.F.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__Rail"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.04.sturmpfeil.F.1",
+      "kind": "Fixed",
+      "alternative_kinds": [],
+      "local_position": [
+        2.35,
+        -0.25,
+        -8.8
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "F1",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.04.sturmpfeil.F.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__Backplate",
+          "__Rail"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.04.sturmpfeil.M.0",
+      "kind": "Missile",
+      "alternative_kinds": [],
+      "local_position": [
+        -4.8,
+        0.32,
+        0.2
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "M0",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.04.sturmpfeil.M.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__LauncherBay",
+          "__BlastFrame"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.04.sturmpfeil.M.1",
+      "kind": "Missile",
+      "alternative_kinds": [],
+      "local_position": [
+        4.8,
+        0.32,
+        0.2
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "M1",
+        "material": "debug_fixed"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.04.sturmpfeil.M.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__LauncherBay",
+          "__BlastFrame"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    }
+  ],
+  "design_notes": [
+    "Individuelles Design (B - Bogenpanzer, Maßstab 1.0x -> 24.0u): 24u Jagdbomber-Keil mit negativ gepfeilten Stummelflügeln, Bubble-Canopy und Bombenschultern.",
+    "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
+    "Integrierte Cockpit-Rettungskapsel (SturmpfeilCockpit.Interface.V1, gepaart mit utility.escape_capsule.sturmpfeil); Trennung vorläufig entlang +Y.",
+    "Gestaffelte Maßstabskurve abgeleitet aus crates/game/src/model_catalog/data.rs."
+  ],
+  "simulation_refs": [
+    "ship.concept.04.sturmpfeil",
+    "jaeger",
+    "docs/ship-concepts.md",
+    "docs/escape-capsules.md"
+  ],
+  "simulation_note": "Reines Konzeptmodell (catalog_proposal); keine Simulationsdefinition oder Runtime-Freigabe.",
+  "license": {
+    "external_license": null,
+    "status": "project_internal_original_procedural",
+    "third_party_assets": [],
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md."
+  },
+  "previews": [
+    {
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.capsule_closeup.png",
+      "view": "capsule_closeup",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "focus_contains": "CAPSULE__"
+      }
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.capsule_separated.png",
+      "view": "capsule_separated",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.debug_collision_separated.png",
+      "view": "debug_collision_separated"
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.debug_hardpoints.png",
+      "view": "debug_hardpoints"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/fighters/ship.concept.04.sturmpfeil",
+  "source_path": "assets/blender/fighters/ship.concept.04.sturmpfeil.blend",
+  "validation": {
+    "schema_version": 1,
+    "hardpoint_mode": "catalog_proposal",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "pivots": [],
+    "muzzles": [],
+    "anchors": [
+      {
+        "id": "escape_capsule",
+        "role": "anchor",
+        "parent": null,
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          0.0,
+          1.38,
+          -2.2
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "catalog_proposal": "SturmpfeilCockpit.Interface.V1",
+          "debug_label": "E0",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
+          "transform_source": "catalog_proposal"
+        }
+      }
+    ],
+    "recesses": [
+      {
+        "id": "sturmpfeil_capsule_bay",
+        "anchor_id": "escape_capsule",
+        "shape": "loft_z",
+        "sections": [
+          {
+            "z": -2.499,
+            "hx": 0.684,
+            "hy": 0.399,
+            "cy": -0.228,
+            "chamfer": 0.19
+          },
+          {
+            "z": -1.312,
+            "hx": 1.14,
+            "hy": 0.399,
+            "cy": -0.228,
+            "chamfer": 0.304
+          },
+          {
+            "z": 1.312,
+            "hx": 1.14,
+            "hy": 0.399,
+            "cy": -0.228,
+            "chamfer": 0.304
+          },
+          {
+            "z": 2.415,
+            "hx": 0.739,
+            "hy": 0.399,
+            "cy": -0.228,
+            "chamfer": 0.209
+          }
+        ],
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      }
+    ],
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*"
+    ],
+    "required_parts": {
+      "LOD0": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD1": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD2": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ]
+    },
+    "assembly_rules": [
+      {
+        "type": "job_value",
+        "path": "geometry.length",
+        "value": 24.0
+      }
+    ],
+    "budget": {
+      "lod0_triangles": [
+        500,
+        5400
+      ],
+      "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "capsule_closeup",
+      "capsule_separated",
+      "debug_collision",
+      "debug_collision_separated",
+      "debug_hardpoints"
+    ],
+    "debug_hardpoints": {
+      "direction": "-Z"
+    }
+  }
+}

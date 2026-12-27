@@ -84,11 +84,16 @@ class BuildContext:
         self.muzzles: list[dict[str, Any]] = []
         self.anchors: list[dict[str, Any]] = []
         self.design_features: list[str] = []
+        self.assembly_audit: dict[str, Any] | None = None
+        self.capsule_state_audit: dict[str, Any] | None = None
+        self.recess_audit: list[dict[str, Any]] = []
         self.root = None
         self.lod_collections: dict[str, bpy.types.Collection] = {}
+        self.state_collections: dict[tuple[str, str], bpy.types.Collection] = {}
         self.frames = self.collection(f"FRAMES__{self.asset_id}")
         self.collision_collection = self.collection(f"COLLISION__{self.asset_id}")
         self.debug_collection = self.collection(f"DEBUG__{self.asset_id}")
+        self.construction_collection = self.collection(f"CONSTRUCTION__{self.asset_id}")
         for lod in LODS:
             self.lod_collections[lod] = self.collection(f"{lod}__{self.asset_id}")
         self.root = self.empty(
@@ -97,7 +102,6 @@ class BuildContext:
             coordinate_system="+Y up, -Z forward, +X right",
             units="navpoint_world_units",
         )
-        self.common.append(self.root)
         self.collision_common.append(self.root)
 
     def name(self, base: str) -> str:
@@ -113,6 +117,16 @@ class BuildContext:
             collection = bpy.data.collections.new(name)
             bpy.context.scene.collection.children.link(collection)
         return collection
+
+    def state_collection(self, state: str, lod: str):
+        if state not in ("attached", "separated") or lod not in LODS:
+            raise ValueError(f"Invalid review state collection {state}/{lod}")
+        key = (state, lod)
+        if key not in self.state_collections:
+            collection = self.collection(f"STATE__{state}__{lod}__{self.asset_id}")
+            set_collection_visibility(collection, False)
+            self.state_collections[key] = collection
+        return self.state_collections[key]
 
     def empty(
         self, base: str, role: str, parent=None, location=(0, 0, 0), common: bool = True,
@@ -285,6 +299,11 @@ def source_visibility(ctx: BuildContext, active_lod: str = "LOD0"):
         set_collection_visibility(collection, lod == active_lod)
     set_collection_visibility(ctx.collision_collection, False)
     set_collection_visibility(ctx.debug_collection, False)
+    for collection in ctx.state_collections.values():
+        set_collection_visibility(collection, False)
+    # Boolean cutters stay evaluable but never render or export as geometry.
+    ctx.construction_collection.hide_viewport = False
+    ctx.construction_collection.hide_render = True
     set_collection_visibility(ctx.frames, True)
     for obj in bpy.context.scene.objects:
         obj.hide_set(False)
@@ -293,6 +312,13 @@ def source_visibility(ctx: BuildContext, active_lod: str = "LOD0"):
     for obj in ctx.collision_collection.objects:
         obj.hide_render = True
     for obj in ctx.debug_collection.objects:
+        obj.hide_render = True
+    for collection in ctx.state_collections.values():
+        for obj in collection.objects:
+            obj.hide_set(True)
+            obj.hide_render = True
+    for obj in ctx.construction_collection.objects:
+        obj.hide_set(True)
         obj.hide_render = True
 
 
@@ -303,7 +329,8 @@ def _temporary_all_visible(ctx: BuildContext):
         states[collection.name] = (collection.hide_viewport, collection.hide_render)
         set_collection_visibility(collection, True)
     for obj in bpy.context.scene.objects:
-        obj.hide_set(False)
+        if obj.get("navpoint_role") != "construction":
+            obj.hide_set(False)
     bpy.context.view_layer.update()
     return states
 
@@ -509,7 +536,10 @@ def measure_asset(ctx: BuildContext) -> dict[str, Any]:
 
 
 def source_audit(ctx: BuildContext) -> dict[str, Any]:
-    owned_collections = [ctx.collision_collection, ctx.debug_collection, *ctx.lod_collections.values()]
+    owned_collections = [
+        ctx.collision_collection, ctx.debug_collection, ctx.construction_collection,
+        *ctx.lod_collections.values(), *ctx.state_collections.values(),
+    ]
     mesh_objects = list(dict.fromkeys(
         obj for collection in owned_collections for obj in collection.objects if obj.type == "MESH"
     ))
@@ -536,6 +566,11 @@ def source_audit(ctx: BuildContext) -> dict[str, Any]:
         "unapplied_bevel_modifiers": sum(
             1 for obj in mesh_objects for mod in obj.modifiers if mod.type == "BEVEL"
         ),
+        "unapplied_recess_boolean_modifiers": sum(
+            1 for obj in mesh_objects for mod in obj.modifiers
+            if mod.type == "BOOLEAN" and mod.name.startswith("EDIT_Recess__")
+        ),
+        "construction_objects": sorted(obj.name for obj in ctx.construction_collection.objects),
         "destructive_join_used": False,
         "destructive_modifier_apply_used": False,
         "mesh_object_transforms_applied": True,
@@ -641,6 +676,9 @@ def build_manifest(ctx: BuildContext, measurements, outputs, source_path: Path, 
             "gameplay_values_inferred_from_optics": False,
         },
         "source_editability": source_audit(ctx),
+        "assembly_audit": ctx.assembly_audit,
+        "capsule_states": ctx.capsule_state_audit,
+        "recess_audit": ctx.recess_audit,
         "previews": previews,
         "verification": {
             "headless_build": "passed",

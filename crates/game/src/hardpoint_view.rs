@@ -6,9 +6,9 @@
 
 use bevy::prelude::*;
 use navpoint_simulation::{
-    HardpointDefinition, HardpointType, Heading, ModuleDefinition, ModuleInventory, NpcShip,
-    PlayerShip, Position, STATION_DEFENSE_HARDPOINT, ShipState, Station, StationDefense,
-    StationModuleInventory, TestSector, direction_from_local_yaw_pitch,
+    EscapePodEjected, HardpointDefinition, HardpointType, Heading, ModuleDefinition,
+    ModuleInventory, NpcShip, PlayerShip, Position, STATION_DEFENSE_HARDPOINT, ShipState, Station,
+    StationDefense, StationModuleInventory, TestSector, direction_from_local_yaw_pitch,
     hardpoint_to_world_direction, muzzle_world_position, normalized_local_direction,
 };
 use std::collections::HashSet;
@@ -37,6 +37,9 @@ impl HardpointAssets {
         module: Option<&ModuleDefinition>,
         definition: &HardpointDefinition,
     ) -> (Handle<Mesh>, Handle<StandardMaterial>) {
+        if definition.hardpoint_type == HardpointType::Utility {
+            return (self.fixed_mesh.clone(), self.fixed_material.clone());
+        }
         let rotating = module
             .and_then(|module| module.weapon)
             .map_or_else(|| definition.is_rotating(), |weapon| weapon.rotating);
@@ -156,11 +159,34 @@ fn ensure_assets(world: &mut World) -> HardpointAssets {
     assets
 }
 
+/// Remove every hardpoint view hierarchy (root, marker, pivot, module mesh)
+/// attached to `owner`, used when an escape pod ejects.
+pub(crate) fn despawn_hardpoint_views_for_owner(world: &mut World, owner: Entity) {
+    let views = {
+        let mut query = world.query::<(Entity, &HardpointView)>();
+        query
+            .iter(world)
+            .filter(|(_, view)| view.owner == owner)
+            .map(|(entity, view)| (entity, view.marker, view.pivot, view.module_mesh))
+            .collect::<Vec<_>>()
+    };
+    for (view_entity, marker, pivot, module_mesh) in views {
+        for child in [marker, pivot, module_mesh] {
+            if let Ok(entity_mut) = world.get_entity_mut(child) {
+                entity_mut.despawn();
+            }
+        }
+        if let Ok(entity_mut) = world.get_entity_mut(view_entity) {
+            entity_mut.despawn();
+        }
+    }
+}
+
 /// Spawn the complete, reusable view hierarchy for the current test sector.
 /// It is idempotent, which also makes headless fixture setup straightforward.
 pub(crate) fn spawn_hardpoint_views(world: &mut World) {
     let assets = ensure_assets(world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let mut existing = {
         let mut query = world.query::<&HardpointView>();
         query
@@ -183,6 +209,9 @@ fn spawn_ship_views(
     assets: &HardpointAssets,
     existing: &mut HashSet<(Entity, usize, bool)>,
 ) {
+    if world.get::<EscapePodEjected>(owner).is_some() {
+        return;
+    }
     let Some(state) = world.get::<ShipState>(owner) else {
         return;
     };
@@ -345,6 +374,7 @@ pub(crate) fn reconcile_hardpoint_views(
     assets: Option<Res<HardpointAssets>>,
     ships: Query<(&ShipState, &ModuleInventory)>,
     stations: Query<(&StationDefense, &StationModuleInventory)>,
+    attached: Query<&crate::weapon_assets::WeaponGltfAttached>,
     mut views: Query<(Entity, &mut HardpointView)>,
 ) {
     let Some(assets) = assets else {
@@ -427,15 +457,24 @@ pub(crate) fn reconcile_hardpoint_views(
 
         let module_visible = snapshot.module.is_some();
         let marker_visible = marker_is_visible(snapshot.definition, snapshot.occupied);
-        let (mesh, material) = assets.module_assets(snapshot.module, snapshot.definition);
         commands
             .entity(view.marker)
             .insert(visibility(marker_visible));
-        commands.entity(view.module_mesh).insert((
-            Mesh3d(mesh),
-            MeshMaterial3d(material),
-            visibility(module_visible),
-        ));
+        let gltf_matches = attached
+            .get(view.module_mesh)
+            .is_ok_and(|a| module_definition_id == Some(a.0));
+        if gltf_matches {
+            commands
+                .entity(view.module_mesh)
+                .insert(visibility(module_visible));
+        } else {
+            let (mesh, material) = assets.module_assets(snapshot.module, snapshot.definition);
+            commands.entity(view.module_mesh).insert((
+                Mesh3d(mesh),
+                MeshMaterial3d(material),
+                visibility(module_visible),
+            ));
+        }
 
         view.definition = snapshot.definition;
         view.definition_index = snapshot.definition_index;
@@ -452,7 +491,10 @@ pub(crate) fn reconcile_hardpoint_views(
 pub(crate) fn sync_aim_pivots(
     ships: Query<&ModuleInventory>,
     stations: Query<&StationDefense>,
-    mut pivots: Query<(&HardpointAimPivot, &mut Transform)>,
+    mut pivots: Query<
+        (&HardpointAimPivot, &mut Transform),
+        Without<crate::weapon_assets::WeaponGltfAttached>,
+    >,
 ) {
     for (pivot, mut transform) in &mut pivots {
         if !pivot.rotating {
@@ -509,15 +551,21 @@ pub(crate) fn visit_arc_lines(
     };
     let point = |yaw: f32, pitch: f32, range: f32| muzzle + direction(yaw, pitch) * range;
 
+    let lower_pitch = arc.lower_pitch_bound();
+    let upper_pitch = arc.upper_pitch_bound();
+    if !lower_pitch.is_finite() || !upper_pitch.is_finite() || lower_pitch > upper_pitch {
+        return;
+    }
+    let center_pitch = 0.0_f32.clamp(lower_pitch, upper_pitch);
+
     // Center range line and four corner range lines.
     emit(
-        point(0.0, 0.0, arc.min_range),
-        point(0.0, 0.0, arc.max_range),
+        point(0.0, center_pitch, arc.min_range),
+        point(0.0, center_pitch, arc.max_range),
     );
     for yaw_sign in [-1.0, 1.0] {
-        for pitch_sign in [-1.0, 1.0] {
+        for pitch in [lower_pitch, upper_pitch] {
             let yaw = yaw_sign * arc.yaw_half_angle;
-            let pitch = pitch_sign * arc.pitch_half_angle;
             emit(
                 point(yaw, pitch, arc.min_range),
                 point(yaw, pitch, arc.max_range),
@@ -532,11 +580,11 @@ pub(crate) fn visit_arc_lines(
         let yaw_first = -arc.yaw_half_angle + 2.0 * arc.yaw_half_angle * first;
         let yaw_second = -arc.yaw_half_angle + 2.0 * arc.yaw_half_angle * second;
         emit(
-            point(yaw_first, 0.0, arc.max_range),
-            point(yaw_second, 0.0, arc.max_range),
+            point(yaw_first, lower_pitch.max(0.0), arc.max_range),
+            point(yaw_second, lower_pitch.max(0.0), arc.max_range),
         );
-        let pitch_first = -arc.pitch_half_angle + 2.0 * arc.pitch_half_angle * first;
-        let pitch_second = -arc.pitch_half_angle + 2.0 * arc.pitch_half_angle * second;
+        let pitch_first = lower_pitch + (upper_pitch - lower_pitch) * first;
+        let pitch_second = lower_pitch + (upper_pitch - lower_pitch) * second;
         emit(
             point(0.0, pitch_first, arc.max_range),
             point(0.0, pitch_second, arc.max_range),
@@ -551,6 +599,7 @@ type ShipArcData = (
     &'static ModuleInventory,
     Has<PlayerShip>,
     Has<NpcShip>,
+    Has<EscapePodEjected>,
 );
 
 pub(crate) fn draw_hardpoint_arcs(
@@ -559,8 +608,9 @@ pub(crate) fn draw_hardpoint_arcs(
     ships: Query<ShipArcData>,
     stations: Query<(&Position, &Heading, &StationDefense), With<Station>>,
 ) {
-    for (position, heading, state, inventory, is_player, is_npc) in &ships {
-        let show = (is_player && settings.player) || (is_npc && !is_player && settings.npcs);
+    for (position, heading, state, inventory, is_player, is_npc, is_ejected) in &ships {
+        let show = !is_ejected
+            && ((is_player && settings.player) || (is_npc && !is_player && settings.npcs));
         if !show {
             continue;
         }
@@ -642,7 +692,7 @@ mod tests {
     #[test]
     fn rotating_pivots_follow_aim_but_fixed_pivots_never_rotate() {
         let mut app = app_with_views();
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app.world().resource::<TestSector>().clone();
         let player = sector.player;
         let fixed = view(&app, player, 0).pivot;
         let rotating = view(&app, player, 2).pivot;
@@ -686,7 +736,7 @@ mod tests {
     #[test]
     fn occupancy_reconciles_visibility_without_respawning_view_entities() {
         let mut app = app_with_views();
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app.world().resource::<TestSector>().clone();
         let player = sector.player;
         let station = sector.stations[0];
         let empty = view(&app, player, 1);
@@ -776,7 +826,7 @@ mod tests {
     #[test]
     fn view_hierarchy_uses_owner_and_exact_local_position() {
         let app = app_with_views();
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app.world().resource::<TestSector>().clone();
         let view = view(&app, sector.player, 1);
         let root = app
             .world()

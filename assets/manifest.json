@@ -1,10 +1,53 @@
 {
   "groups": [
-    "reference"
+    "reference",
+    "weapons",
+    "scout_capsule",
+    "skyboxes",
+    "escape_capsules",
+    "mining_capsule",
+    "m2_ships",
+    "construction_ships",
+    "fighters",
+    "traders",
+    "survey_ships",
+    "multirole_ships",
+    "frigates",
+    "corvettes",
+    "gunboats",
+    "tankers",
+    "carriers",
+    "destroyers",
+    "mine_countermeasures"
   ],
   "manifests": [
-    "assets/manifest.d/reference/manifest.json"
+    "assets/manifest.d/reference/manifest.json",
+    "assets/manifest.d/weapons/manifest.json",
+    "assets/manifest.d/scout_capsule/manifest.json",
+    "assets/manifest.d/skyboxes/manifest.json",
+    "assets/manifest.d/escape_capsules/manifest.json",
+    "assets/manifest.d/mining_capsule/manifest.json",
+    "assets/manifest.d/m2_ships/manifest.json",
+    "assets/manifest.d/construction_ships/manifest.json",
+    "assets/manifest.d/fighters/manifest.json",
+    "assets/manifest.d/traders/manifest.json",
+    "assets/manifest.d/survey_ships/manifest.json",
+    "assets/manifest.d/multirole_ships/manifest.json",
+    "assets/manifest.d/frigates/manifest.json",
+    "assets/manifest.d/corvettes/manifest.json",
+    "assets/manifest.d/gunboats/manifest.json",
+    "assets/manifest.d/tankers/manifest.json",
+    "assets/manifest.d/carriers/manifest.json",
+    "assets/manifest.d/destroyers/manifest.json",
+    "assets/manifest.d/mine_countermeasures/manifest.json"
   ],
-  "note": "Initial root indexes the reference group only. Later disjoint groups are merged serially by the parent, not concurrently by asset agents.",
+  "note": "Aktiver Index für 28 Waffen, 24 Skyboxen, alle 33 individuellen Schiffs-Grayboxes in gestaffelter Maßstabskurve (Klein 1.0x 22-34u, Korvetten/Kanonenboote 1.6x 51-68u, Mittel 2.2x 97-130u, Fregatten/Großfrachter/Tanker/Hauler 2.6x-2.7x 151-185u, Zerstörer/Träger 3.0x 210-264u) sowie 8 Rettungskapsel-Assets (6 individuelle Kleinschiff-Cockpits + 2 gemeinsame Standard-Kapseln utility.escape_capsule.medium und utility.escape_capsule.large in escape_capsules). Bei allen Schiffen über Klein bleiben die vergrößerten Kommandobrücken fest verbaut (keine Escape Pods). Die 33 älteren Schiffe bleiben unter assets/assets-old/ archiviert.",
+  "archived": {
+    "assets": "assets/assets-old",
+    "jobs": "scripts/blender/jobs-old",
+    "ship_count": 33,
+    "weapon_count": 0,
+    "inventory": "assets/assets-old/file-inventory.json"
+  },
   "schema_version": 1
 }

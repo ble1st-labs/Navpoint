@@ -68,7 +68,7 @@ fn station_modules(world: &World, station: Entity) -> (u64, u64, u64) {
 fn complex_world() -> (World, StableIdRegistry) {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<navpoint_simulation::TestSector>();
+    let sector = world.resource::<navpoint_simulation::TestSector>().clone();
     let player = sector.player;
     let station_zero = sector.stations[0];
     let station_one = sector.stations[1];
@@ -389,7 +389,9 @@ fn complex_m2_roundtrip_preserves_all_required_runtime_state() {
     let paths = paths(temporary.path());
     let mut store = SqlitePersistence::open(paths.clone()).expect("open store");
     let (original, ids) = complex_world();
-    let sector = *original.resource::<navpoint_simulation::TestSector>();
+    let sector = original
+        .resource::<navpoint_simulation::TestSector>()
+        .clone();
     let queue_len = original.resource::<CommandQueue>().commands.len();
     assert_eq!(queue_len, 17);
     let mut metadata = SaveMetadata::new(

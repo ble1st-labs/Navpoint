@@ -420,9 +420,10 @@ pub fn initialize_ship_runtime(
         class.standard_energy_capacity(),
         class.standard_energy_production(),
     );
+    let shield = crate::shields::ShieldState::full(class.shield);
     world
         .entity_mut(ship)
-        .insert((state, inventory, cargo, energy));
+        .insert((state, inventory, cargo, energy, shield));
 }
 
 /// Spawn a dynamic ship with a complete runtime.  Unlike `sector.player`,

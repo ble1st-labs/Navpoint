@@ -1,6 +1,6 @@
 # Navpoint
 
-Ein sektorbasierter 3D-Space-Sandbox-Prototyp in Rust mit Bevy. Der aktuelle Stand ist **M2: modulare Schiffe und Stationen mit direkter Massen-/Energiewirkung, Fracht, sichtbaren Hardpoints sowie fester und drehbarer Feuerlogik**. Das M1-Flugverhalten bleibt als Regression erhalten; dies ist keine vollständige Neuimplementierung von Interstellar Pilot. Der abschließende M2-Gerätetest auf dem Galaxy A15 steht noch aus.
+Ein sektorbasierter 3D-Space-Sandbox-Prototyp in Rust mit Bevy. Der aktuelle Stand ist **M2: modulare Schiffe und Stationen mit direkter Massen-/Energiewirkung, Fracht, sichtbaren Hardpoints sowie fester und drehbarer Feuerlogik**. Der reale Game-Sektor startet jetzt mit dem **Scout** als Spielerschiff und enthält eine headless getestete Prototyp-Ejection für Rettungskapseln. Das M1-Flugverhalten bleibt als Regression erhalten; dies ist keine vollständige Neuimplementierung von Interstellar Pilot. Der Gerätetest der neuen Scout-/Ejection-Version steht noch aus.
 
 ## Schnellstart
 
@@ -21,13 +21,20 @@ Steuerung über Touch-UI oder Hardware-Tastatur:
 - **Joystick vertikal / R/F:** Nick und Höhenkurs
 - **DOCKEN / UNDOCKEN oder E:** nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen
 - **FIRE / Space:** besetzte Spielerwaffen scharf schalten oder sicher disarmen
-- **TARGET / T:** manuell zwischen NPCs und Stationen als explizites Ziel wechseln
+- **TARGET / T:** manuell zwischen NPCs und Stationen als explizites Ziel wechseln; ausgejectete Kapseln werden übersprungen
+- **EJECT / X oder EJECT X:** beim ausgewählten NPC die Prototyp-Kapsel-Ejection auslösen
 - **ARCS / G:** individuelle Hardpoint-Arcs ein- oder ausblenden
-- **MOUNT / M, LOAD 5 / L, UNL 5 / U, REPAIR / H, PROD / P:** angedockte Modul-, Fracht-, Reparatur- und Produktionsaktionen
+- **MOUNT / M, LOAD 5 / L, UNL 5 / U, REPAIR / H, PROD / P:** angedockte Modul-, Fracht-, Reparatur- und Produktionsaktionen; Hardpoint 1 wird klassensensitiv bestückt
 - **MENU:** Einstellungsfenster mit UI-Größe, optionaler FPS-Anzeige und Log-Export öffnen; beim Öffnen werden Waffen-Trigger disarmt
 - **Esc:** Einstellungsfenster schließen beziehungsweise Anwendung beenden
 
 Android verwendet `sensorLandscape`: Porträt ist gesperrt, die Drehung zwischen beiden Querformaten bleibt erlaubt.
+
+## Scout und Prototyp-Ejection
+
+Mit **T** ein NPC auswählen und anschließend **X** oder den Touch-Button **EJECT X** drücken. Der Request wird erst im festen 60-Hz-Simulationsschritt verarbeitet. Bei Erfolg bleibt die bisherige NPC-Entität als inerte Sektor-Referenz erhalten: Hull wird null, Module und Hardpoints werden deaktiviert und alle bisherigen Simulationskommandos für dieses NPC einschließlich neuer Zielzuweisungen werden zentral abgelehnt. Spieler und andere Schiffe bleiben steuerbar.
+
+Die App blendet Rumpf und Hardpoints sofort aus; die prozeduralen Kapsel-/Canopy-Meshes bleiben sichtbar und driften mit 6 World Units/s nach `+Y`, begrenzt durch die Sektorgrenzen. Alle vorhandenen Schiffs- und Stationswaffen-Ziele auf das NPC werden im selben Simulationsschritt entfernt; die App leert zusätzlich ihre eigene Zielauswahl. Der Eingriff ist derzeit ein Debug-/Prototyp ohne Reichweiten-, Berechtigungs- oder Cooldown-Prüfung. Bergung, die vollständige Zustandsmaschine `attached → separating → free → recovered`, Save/Load des Kapselzustands und die Integration der Blender-GLB-Assets sind nicht implementiert; ein Geräte-Laufzeitnachweis steht noch aus.
 
 ## Startmenü und Modellviewer
 
@@ -69,6 +76,9 @@ Die Game-UI ist noch nicht mit Save/Load-Aufrufen verdrahtet und erhält keine S
 - [Schiffskonzepte: 30 Schiffe in 12 Klassen (Konzeptsammlung)](docs/ship-concepts.md)
 - [Universelle Module, Waffen und Loadouts (Konzept)](docs/universal-loadouts.md)
 - [Prozeduraler Schiffs-, Hardpoint- und Waffenkatalog](docs/procedural-model-catalog.md)
+- [Schiffs-Designvorschläge und Stilfamilien](docs/ship-design-proposals.md)
+- [Hardpoint-Empfehlung für Ober- und Unterseite](docs/ship-hardpoint-surface-recommendation.md)
+- [Rettungskapseln: Design, Graybox-Pilot und Prototyp-Ejection](docs/escape-capsules.md)
 - [Handels- und Produktionskonzept (Konzept)](docs/trade-concept.md)
 - [Stationskatalog: 20 Rollen mit Passagier- und Militärnutzung (Konzept)](docs/station-catalog.md)
 - [Jumpgates und Sektorverbindungen (Konzept)](docs/jumpgates.md)

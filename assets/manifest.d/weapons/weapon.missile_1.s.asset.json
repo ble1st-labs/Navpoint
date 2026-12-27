@@ -1,6 +1,13 @@
 {
   "aliases": [],
   "anchors": [],
+  "assembly_audit": {
+    "asset_id": "weapon.missile_1.s",
+    "category": "weapon",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
   "asset_id": "weapon.missile_1.s",
   "bounds": {
     "COLLISION": {
@@ -54,6 +61,7 @@
     "coordinate_system": "+Y up, -Z forward, +X right",
     "units": "navpoint_world_units"
   },
+  "capsule_states": null,
   "category": "weapon",
   "collision": {
     "export_mode": "separate_*_collision.glb",
@@ -78,10 +86,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/weapon.missile_1.s_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "c2bf6ab60c4a79466622a8b47792c20b4e35614d5de851efdcdf0d37db261298",
+    "sha256": "209cf41fa6fee4bb2d187209c58380dcd902d56ee2f0bd4b1b8bf7d77e2c9c49",
     "triangles": 40
   },
-  "content_hash": "b11982d84d562e8023d832b11f9cd5c659e50c529d5275ac5e242d1465d601d9",
+  "content_hash": "dcc9cd60ba1c02c4778acd8e3a88f311a089ef107c2e31cb0d88cdfe7fff2443",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -107,21 +115,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.missile_1.s.lod0.glb",
-      "sha256": "b11982d84d562e8023d832b11f9cd5c659e50c529d5275ac5e242d1465d601d9",
+      "sha256": "dcc9cd60ba1c02c4778acd8e3a88f311a089ef107c2e31cb0d88cdfe7fff2443",
       "triangles": 384,
       "vertices": 220
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.missile_1.s.lod1.glb",
-      "sha256": "c0f932381c16eb553ff2e3ae1c971c845b0fbe5ffd53f93ab8b8201c612a907b",
+      "sha256": "0533b526b1b1f23b13b4afe94d5a8c25544b4c83a6a646bd526bb8d9ef5eadb6",
       "triangles": 216,
       "vertices": 126
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.missile_1.s.lod2.glb",
-      "sha256": "f10e14c51f3173c91fcdb717731b4fdf5ffb53f4521566a4b6d0f8ad73923fe7",
+      "sha256": "fd78075f9873ec0ab4193310755475bb4c8601b25c2f72df83ed72b11f7d875d",
       "triangles": 120,
       "vertices": 74
     }
@@ -290,7 +298,7 @@
       "path": "assets/runtime/weapons/weapon.missile_1.s.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 7,
-      "sha256": "b11982d84d562e8023d832b11f9cd5c659e50c529d5275ac5e242d1465d601d9",
+      "sha256": "dcc9cd60ba1c02c4778acd8e3a88f311a089ef107c2e31cb0d88cdfe7fff2443",
       "source": "assets/blender/weapons/weapon.missile_1.s.blend",
       "source_part_count": 15
     },
@@ -301,7 +309,7 @@
       "path": "assets/runtime/weapons/weapon.missile_1.s.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 6,
-      "sha256": "c0f932381c16eb553ff2e3ae1c971c845b0fbe5ffd53f93ab8b8201c612a907b",
+      "sha256": "0533b526b1b1f23b13b4afe94d5a8c25544b4c83a6a646bd526bb8d9ef5eadb6",
       "source": "assets/blender/weapons/weapon.missile_1.s.blend",
       "source_part_count": 10
     },
@@ -312,7 +320,7 @@
       "path": "assets/runtime/weapons/weapon.missile_1.s.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "f10e14c51f3173c91fcdb717731b4fdf5ffb53f4521566a4b6d0f8ad73923fe7",
+      "sha256": "fd78075f9873ec0ab4193310755475bb4c8601b25c2f72df83ed72b11f7d875d",
       "source": "assets/blender/weapons/weapon.missile_1.s.blend",
       "source_part_count": 7
     },
@@ -323,7 +331,7 @@
       "path": "assets/runtime/weapons/weapon.missile_1.s_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "c2bf6ab60c4a79466622a8b47792c20b4e35614d5de851efdcdf0d37db261298",
+      "sha256": "209cf41fa6fee4bb2d187209c58380dcd902d56ee2f0bd4b1b8bf7d77e2c9c49",
       "source": "assets/blender/weapons/weapon.missile_1.s.blend",
       "source_part_count": 2
     }
@@ -386,19 +394,22 @@
   ],
   "previews": [
     {
-      "bytes": 258132,
+      "bytes": 258793,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/weapons/weapon.missile_1.s.three_quarter.png",
-      "sha256": "9a50da878cc41e0d6d3d99d7fdcaad3c2968d886487ebe63b11807c92178d7b1",
+      "review_state": "attached",
+      "sha256": "76098f126a3cd1f849024280c4cb0a377cc1393e55db6ce8119efab445f1a7f9",
       "source": [
         "assets/blender/weapons/weapon.missile_1.s.blend"
       ],
       "view": "three_quarter",
       "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
     }
   ],
+  "recess_audit": [],
   "schema_version": 1,
   "simulation_note": "References do not imply runtime integration of this GLB.",
   "simulation_refs": [],
@@ -408,13 +419,10 @@
       "COL__weapon.missile_1.s__Base",
       "COL__weapon.missile_1.s__Body"
     ],
+    "construction_objects": [],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
     "frames": [
-      {
-        "name": "ASSET__weapon.missile_1.s",
-        "role": "asset_root"
-      },
       {
         "name": "ASSET__weapon.missile_1.s",
         "role": "asset_root"
@@ -453,9 +461,10 @@
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 0,
+    "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 34
   },
-  "source_sha256": "68ae877ee7279f57ea56c3e4a9b00d7b4f2e64fb8cc3a1ad24a3b54f3acf870f",
+  "source_sha256": "a940624c04aefe6e1028ee71e893371ef51d07445aa96ee160c9653931b497e3",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

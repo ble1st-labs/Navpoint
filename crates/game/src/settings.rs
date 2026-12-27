@@ -472,7 +472,9 @@ fn sync_settings_screen(
         Display::Flex
     };
     for mut node in &mut top_bars {
-        node.display = display;
+        if node.display != display {
+            node.display = display;
+        }
     }
 }
 
@@ -481,16 +483,21 @@ fn sync_settings_window(
     mut windows: Query<&mut Node, With<SettingsWindow>>,
     mut statuses: Query<&mut Text, With<SettingsStatus>>,
 ) {
+    let display = if state.open {
+        Display::Flex
+    } else {
+        Display::None
+    };
     for mut node in &mut windows {
-        node.display = if state.open {
-            Display::Flex
-        } else {
-            Display::None
-        };
+        if node.display != display {
+            node.display = display;
+        }
     }
     if state.is_changed() && state.open {
         for mut text in &mut statuses {
-            **text = state.status.clone();
+            if text.as_str() != state.status {
+                **text = state.status.clone();
+            }
         }
     }
 }
@@ -511,11 +518,17 @@ fn update_ui_scale(
                 "UI scale changed"
             );
         }
+        let left = percent(range.thumb_position(scale) * 100.0);
         for mut node in &mut thumbs {
-            node.left = percent(range.thumb_position(scale) * 100.0);
+            if node.left != left {
+                node.left = left;
+            }
         }
+        let next_label = format!("UI GROESSE: {:.0} %", scale * 100.0);
         for mut label in &mut labels {
-            **label = format!("UI GROESSE: {:.0} %", scale * 100.0);
+            if label.as_str() != next_label {
+                **label = next_label.clone();
+            }
         }
     }
 }
@@ -526,19 +539,24 @@ fn update_fps_overlay(
     mut overlays: Query<&mut Node, With<FpsOverlay>>,
     mut values: Query<&mut Text, With<FpsValue>>,
 ) {
+    let display = if user.show_fps {
+        Display::Flex
+    } else {
+        Display::None
+    };
     for mut node in &mut overlays {
-        node.display = if user.show_fps {
-            Display::Flex
-        } else {
-            Display::None
-        };
+        if node.display != display {
+            node.display = display;
+        }
     }
     if !user.show_fps {
         return;
     }
-    let value = fps_smoothed(&diagnostics);
+    let formatted = format_fps(fps_smoothed(&diagnostics));
     for mut text in &mut values {
-        **text = format_fps(value);
+        if text.as_str() != formatted {
+            **text = formatted.clone();
+        }
     }
 }
 
@@ -629,13 +647,16 @@ fn update_settings_buttons(
     mut buttons: Query<(&Hovered, Has<Pressed>, &mut BackgroundColor), With<SettingsAction>>,
 ) {
     for (hovered, pressed, mut color) in &mut buttons {
-        color.0 = if pressed {
+        let next = if pressed {
             BUTTON_PRESSED
         } else if hovered.get() {
             BUTTON_HOVERED
         } else {
             BUTTON
         };
+        if color.0 != next {
+            color.0 = next;
+        }
     }
 }
 

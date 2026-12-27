@@ -2,8 +2,17 @@
   "assets": [
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "fixed_pulse",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "fixed_pulse",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -18,10 +27,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 27,
       "source": "assets/blender/weapons/fixed_pulse.blend",
-      "source_sha256": "dbe3bf697820dce2bef4b46dfb35b06156a1c53c440297d2b37508bb45968b37",
+      "source_sha256": "3f12e381a54327d6340cda99f99f3b9a0d200648504f3230a4f546d60fc47a49",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 27,
       "visible_part_names": {
         "LOD0": [
@@ -65,8 +92,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.fixed_pulse_1.s.h40",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.fixed_pulse_1.s.h40",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -81,10 +117,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 22,
       "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
-      "source_sha256": "e0e016db86f5cab1f902d924d6954ace295f3ea4b4f41c1bb56e5393ccb75346",
+      "source_sha256": "2d4ce291cf7e69be95cc00123e1ba08bbb3ec04f00210b39288d153b269584af",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 22,
       "visible_part_names": {
         "LOD0": [
@@ -123,8 +177,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.fixed_pulse_1.m",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.fixed_pulse_1.m",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -139,10 +202,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 35,
       "source": "assets/blender/weapons/weapon.fixed_pulse_1.m.blend",
-      "source_sha256": "4c41f7d263e77b78636c3d714e83047d791186e0eabfc12f908061845f4f79b7",
+      "source_sha256": "8cb5027d4b58e84a467e965ff2c724b1a42fb8efda3d4a76461a52840c21c9b1",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 35,
       "visible_part_names": {
         "LOD0": [
@@ -194,8 +275,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.fixed_pulse_1.l",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.fixed_pulse_1.l",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -210,10 +300,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 53,
       "source": "assets/blender/weapons/weapon.fixed_pulse_1.l.blend",
-      "source_sha256": "078772edfa7b4bdec08baa79d0e48122f8c2f985a2efe3accf361cff6ddbadd5",
+      "source_sha256": "10baef50115f2a63e9ab8818c3cf138290f4567a5d40f2ca26aab869d9072e0a",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 53,
       "visible_part_names": {
         "LOD0": [
@@ -283,8 +391,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.defense_pulse_1.s",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.defense_pulse_1.s",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -305,10 +422,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 29,
       "source": "assets/blender/weapons/weapon.defense_pulse_1.s.blend",
-      "source_sha256": "5fd7ddb24e533246ecf69dd5188b64a88a61995c96e9e5fa79aca5e228578d45",
+      "source_sha256": "621b5289199941a0d7d420f69dcef47698a6c214d770a9e53f9653b1692d5883",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 29,
       "visible_part_names": {
         "LOD0": [
@@ -353,8 +488,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.defense_pulse_1.m",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.defense_pulse_1.m",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -376,10 +520,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 65,
       "source": "assets/blender/weapons/weapon.defense_pulse_1.m.blend",
-      "source_sha256": "ffaa6a237e4922ac675b94e4995d6be7b2e4f359d89e5da05ebd31bcaff28fed",
+      "source_sha256": "33b4e5f0a5596335d5364e454f9e226770948553368c34e2c78e6ec22408d0f9",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 65,
       "visible_part_names": {
         "LOD0": [
@@ -460,8 +622,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.defense_pulse_1.l",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.defense_pulse_1.l",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -483,10 +654,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 68,
       "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
-      "source_sha256": "bf63c68725cc8976100f8e973c8925d21556d243f62af9951af8bd7639fe989d",
+      "source_sha256": "d1477b6973ab0df4e1427a4c948a92554936b5874b3bf03bce49584f17cee5f5",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 68,
       "visible_part_names": {
         "LOD0": [
@@ -570,8 +759,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.missile_1.s",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.missile_1.s",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -595,10 +793,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 34,
       "source": "assets/blender/weapons/weapon.missile_1.s.blend",
-      "source_sha256": "68ae877ee7279f57ea56c3e4a9b00d7b4f2e64fb8cc3a1ad24a3b54f3acf870f",
+      "source_sha256": "a940624c04aefe6e1028ee71e893371ef51d07445aa96ee160c9653931b497e3",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 34,
       "visible_part_names": {
         "LOD0": [
@@ -648,8 +864,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.missile_1.m",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.missile_1.m",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -675,10 +900,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 62,
       "source": "assets/blender/weapons/weapon.missile_1.m.blend",
-      "source_sha256": "4e99c8298fcefbc4199aaa1733588c40d654ebbe8b1be3a3328187c8febf8e2b",
+      "source_sha256": "ba3741c6010ac7eec7230ec6865f38a805f5e02c88c91f4b57c4c2ad22e148f7",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 62,
       "visible_part_names": {
         "LOD0": [
@@ -756,8 +999,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.missile_1.l",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.missile_1.l",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -785,10 +1037,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 79,
       "source": "assets/blender/weapons/weapon.missile_1.l.blend",
-      "source_sha256": "4482cd4973b0835d8d2e696f12799a2d458e8242d7d1bd4621d43d85c9d3299d",
+      "source_sha256": "a89bccbfefdd5c74b1196a3300794fe77ca031df8206e78065d72779bafc6315",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 79,
       "visible_part_names": {
         "LOD0": [
@@ -883,8 +1153,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.heavy_fixed_energy_1.s",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.heavy_fixed_energy_1.s",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -899,10 +1178,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 28,
       "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.s.blend",
-      "source_sha256": "9b5a15f11563ba427551bee8a4d7e44167d43db7e5379a9ea45f88674eeeb31a",
+      "source_sha256": "c20376556d70b1657be1ff0ba33da9a6f9514bce673899b26223b0e2579f72ed",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 28,
       "visible_part_names": {
         "LOD0": [
@@ -947,8 +1244,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.heavy_fixed_energy_1.m",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.heavy_fixed_energy_1.m",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -963,10 +1269,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 36,
       "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.m.blend",
-      "source_sha256": "f46c9dbe89621e152a882355560e0d8cab011ba5b2795c92270b9baffe09e807",
+      "source_sha256": "87efa3aefd53321eb3cca58076e8d8219973a724df4a51d31c80d10a164ad96a",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 36,
       "visible_part_names": {
         "LOD0": [
@@ -1019,8 +1343,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.heavy_fixed_energy_1.l",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.heavy_fixed_energy_1.l",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1035,10 +1368,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 47,
       "source": "assets/blender/weapons/weapon.heavy_fixed_energy_1.l.blend",
-      "source_sha256": "b429ea53f88d5684ba394ae11bbadb08bb552d60469d0ed3e4fecec647a59b0c",
+      "source_sha256": "0c7a784a2df5bddd86f08e6e3b9b12fe0c7c6b8216f5028259743080b23575d1",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 47,
       "visible_part_names": {
         "LOD0": [
@@ -1102,8 +1453,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.heavy_fixed_cannon_1.s",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.heavy_fixed_cannon_1.s",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1118,10 +1478,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 27,
       "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.s.blend",
-      "source_sha256": "94943f2c5d7e78a3d89db109ef76ef99fadd09b2a524632ae851c06e4b4d9f28",
+      "source_sha256": "86566b289217efd8c74ced07aaa6a6b1216ca8cdf43b33810749ca66c5ee4185",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 27,
       "visible_part_names": {
         "LOD0": [
@@ -1165,8 +1543,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.heavy_fixed_cannon_1.m",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.heavy_fixed_cannon_1.m",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1181,10 +1568,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 37,
       "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.m.blend",
-      "source_sha256": "60ed95d200e083468195d712feb19fbb5de3e596b716ef006fc4ef5ed32604f7",
+      "source_sha256": "f377dd2aaea6ebef44cb7f3f6d5d03b83e966042dfd7575f0f107600b1c41de8",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 37,
       "visible_part_names": {
         "LOD0": [
@@ -1238,8 +1643,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.heavy_fixed_cannon_1.l",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.heavy_fixed_cannon_1.l",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1254,10 +1668,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 43,
       "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.l.blend",
-      "source_sha256": "874857ab72df81e6428362ac0ebcd59e86b19cf280d5fe5e932bb3e1fabc5fdc",
+      "source_sha256": "45b529777c126b6208b3fa0e7ae288feb9a74b80a6c987d8136380f1c4920050",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 43,
       "visible_part_names": {
         "LOD0": [
@@ -1317,8 +1749,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.mining_beam_fixed_1.s",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.mining_beam_fixed_1.s",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1333,10 +1774,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 38,
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.s.blend",
-      "source_sha256": "8e1cd41011f20b22c542e3b0159110048e3ca160288b9a467f245e1b7affc4a7",
+      "source_sha256": "47462b42afefe1112931f7621f511e5b50071fb7d69cc30c9e0d59e9730ec8e1",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 38,
       "visible_part_names": {
         "LOD0": [
@@ -1391,8 +1850,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.mining_beam_fixed_1.m",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.mining_beam_fixed_1.m",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1407,10 +1875,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 34,
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend",
-      "source_sha256": "c440f5b00cd85e94cdc9ee50fe2c769a30c7d5621e6447c4282e67168f3d5563",
+      "source_sha256": "8d5ce3b1c24b528bc2469db60e114f4345766b73a5d0ebaf3f746d82b9277d36",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 34,
       "visible_part_names": {
         "LOD0": [
@@ -1461,8 +1947,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.mining_beam_fixed_1.l",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.mining_beam_fixed_1.l",
+      "capsule_states": null,
       "collision_objects": 1,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1477,10 +1972,28 @@
       "pivot_frames": [],
       "pivot_roles": {},
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 58,
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.l.blend",
-      "source_sha256": "c4c41fe162ba73c1cb02ab241a98ab07b8b69a0e0d4fee434ed1e365e003d3e7",
+      "source_sha256": "c4a080b047f97a7d6420f76739595e0ccd8c094727e7560f9df797aea37819f6",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 58,
       "visible_part_names": {
         "LOD0": [
@@ -1555,8 +2068,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.mining_beam_turret_1.s",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.mining_beam_turret_1.s",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1577,10 +2099,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 35,
       "source": "assets/blender/weapons/weapon.mining_beam_turret_1.s.blend",
-      "source_sha256": "5fdfd945834c833dbe50b58244db0bd1a4ad997390c011ae1a7d602506aeb559",
+      "source_sha256": "dff586d3f03e39048bf41bf3aef7103d42e8d9b0318c22605fe333dde4ef94c9",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 35,
       "visible_part_names": {
         "LOD0": [
@@ -1631,8 +2171,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.mining_beam_turret_1.m",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.mining_beam_turret_1.m",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1653,10 +2202,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 45,
       "source": "assets/blender/weapons/weapon.mining_beam_turret_1.m.blend",
-      "source_sha256": "49b79c97ebb6933ef35e0bedb6fca5315bbf1746fce32e144b83f7b289899e5c",
+      "source_sha256": "a9ba523b377edec017e2bf9ae8d43108af4d6b739284b7358b9f58be051cc4e8",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 45,
       "visible_part_names": {
         "LOD0": [
@@ -1717,8 +2284,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.mining_beam_turret_1.l",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.mining_beam_turret_1.l",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1739,10 +2315,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 63,
       "source": "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend",
-      "source_sha256": "577419b22233e29f15f4dc04eae725b2ffc1722e1a08d60ab0fd8c73e5872bb3",
+      "source_sha256": "2997c19f325126b9062868e114a3096b762608e63342182ce936e8296eab8766",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 63,
       "visible_part_names": {
         "LOD0": [
@@ -1821,8 +2415,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.point_defense_1.s",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.point_defense_1.s",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1843,10 +2446,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 32,
       "source": "assets/blender/weapons/weapon.point_defense_1.s.blend",
-      "source_sha256": "323d222f3f986fb64967207ca69ae9f808b670e8a382c5d085ad921b66003553",
+      "source_sha256": "3628d7ac3f95d57f9d2872ecd12ccdf694577be815c3259794d454b96e719b79",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 32,
       "visible_part_names": {
         "LOD0": [
@@ -1894,8 +2515,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.point_defense_1.m",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.point_defense_1.m",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -1916,10 +2546,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 43,
       "source": "assets/blender/weapons/weapon.point_defense_1.m.blend",
-      "source_sha256": "d09f9d28132485d20d79429c2ce01282b54334c6f57d4cb96a916337ee865a9f",
+      "source_sha256": "30c85464fa1aba6d095fbbfcdd2b2ee8f62f303a84018fa47312f025de02279f",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 43,
       "visible_part_names": {
         "LOD0": [
@@ -1978,8 +2626,17 @@
     },
     {
       "anchor_frames": [],
+      "assembly_audit": {
+        "asset_id": "weapon.point_defense_1.l",
+        "category": "weapon",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
       "asset_id": "weapon.point_defense_1.l",
+      "capsule_states": null,
       "collision_objects": 2,
+      "construction_objects": [],
       "debug_collection_separate": true,
       "destructive_join_used": false,
       "destructive_modifier_apply_used": false,
@@ -2001,10 +2658,28 @@
         "PIVOT_YAW": "pivot_yaw"
       },
       "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
       "separate_mesh_parts": 62,
       "source": "assets/blender/weapons/weapon.point_defense_1.l.blend",
-      "source_sha256": "d4833dc4d54a66b81b1ca2fac8599d26d7f76e150c60f16b2c9f86885ef93aa0",
+      "source_sha256": "1f7417b8fd01a23f3e2352f4a5b24c433a6a36e66f38c09a5d3820b05cd5a2b8",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
+      "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 62,
       "visible_part_names": {
         "LOD0": [
@@ -2081,7 +2756,7 @@
       }
     }
   ],
-  "blender_version": "4.3.2",
+  "blender_version": "5.2.3 LTS",
   "group": "weapons",
   "sources_saved_during_check": false,
   "status": "passed"

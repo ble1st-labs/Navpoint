@@ -11,7 +11,9 @@ publish = false
 [workspace.dependencies]
 bevy = { version = "0.20.1", default-features = false, features = [
     "2d_bevy_render",
+    "bevy_gltf",
     "bevy_pbr",
+    "bevy_scene",
     "bevy_ui_render",
     "bevy_ui_widgets",
     "default_app",

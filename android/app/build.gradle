@@ -45,6 +45,9 @@ android {
     sourceSets {
         main {
             jniLibs.srcDirs += files('src/main/jniLibs')
+            // Packs the released runtime assets unchanged into the APK assets
+            // root, matching the Bevy load paths ("scout_capsule/...").
+            assets.srcDirs += files('../../assets/runtime')
         }
     }
 }

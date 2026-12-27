@@ -1,17 +1,26 @@
 mod actions;
+mod combat_beams;
 mod controls;
 mod hardpoint_view;
 mod hud;
 mod logging;
 mod menu;
+mod miner_asset;
+mod mining_view;
 pub mod model_catalog;
 pub mod model_viewer;
 mod models;
+mod save_load;
+mod scout_asset;
 #[cfg(test)]
 mod screen_tests;
 mod screens;
 mod settings;
 mod settings_store;
+mod shield_view;
+mod skybox;
+mod weapon_assets;
+mod zoom;
 
 pub use screens::AppScreen;
 
@@ -21,8 +30,8 @@ use bevy::render::view::{DebandDither, Tonemapping};
 use bevy::window::WindowResolution;
 use models::{npc_color, station_color};
 use navpoint_simulation::{
-    Activity, FIXED_DELTA_SECONDS, Heading, NpcShip, PlayerShip, Position, SectorBounds,
-    SimulationEvents, Station, TestSector, step,
+    Activity, EscapePodEjected, FIXED_DELTA_SECONDS, Heading, NpcShip, PlayerShip, Position,
+    SectorBounds, SimulationEvents, Station, step,
 };
 
 /// Input capture and action processing run in one explicitly ordered PreUpdate
@@ -72,23 +81,60 @@ fn flush_picking_observers(world: &mut World) {
 
 #[bevy_main]
 pub fn main() {
-    App::new()
-        .add_plugins(
-            DefaultPlugins
-                .set(WindowPlugin {
-                    primary_window: Some(Window {
-                        title: format!(
-                            "Navpoint {}",
-                            option_env!("NAVPOINT_BUILD_VERSION")
-                                .unwrap_or(env!("CARGO_PKG_VERSION"))
-                        ),
-                        resolution: WindowResolution::new(1100, 700),
-                        ..default()
-                    }),
-                    ..default()
-                })
-                .set(logging::log_plugin()),
-        )
+    let default_plugins = DefaultPlugins
+        .set(WindowPlugin {
+            primary_window: Some(Window {
+                title: format!(
+                    "Navpoint {}",
+                    option_env!("NAVPOINT_BUILD_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"))
+                ),
+                resolution: WindowResolution::new(1100, 700),
+                ..default()
+            }),
+            ..default()
+        })
+        // Desktop: relative to the crate manifest (crates/game), so
+        // this points at the repository's released runtime assets.
+        // Android ignores `file_path` and reads the same relative
+        // paths from the APK assets, where the Gradle assets source
+        // packs assets/runtime unchanged.
+        .set(bevy::asset::AssetPlugin {
+            file_path: "../../assets/runtime".to_string(),
+            ..default()
+        })
+        .set(logging::log_plugin());
+    #[cfg(target_os = "android")]
+    let default_plugins = default_plugins.set(bevy::app::TaskPoolPlugin {
+        task_pool_options: bevy::app::TaskPoolOptions {
+            min_total_threads: 1,
+            max_total_threads: 3,
+            io: bevy::app::TaskPoolThreadAssignmentPolicy {
+                min_threads: 1,
+                max_threads: 1,
+                percent: 0.25,
+                on_thread_spawn: None,
+                on_thread_destroy: None,
+            },
+            async_compute: bevy::app::TaskPoolThreadAssignmentPolicy {
+                min_threads: 1,
+                max_threads: 1,
+                percent: 0.25,
+                on_thread_spawn: None,
+                on_thread_destroy: None,
+            },
+            // Keep compute single-threaded on Android to prevent futex/scheduler
+            // thrashing and thermal throttling on big.MID.LITTLE SoCs.
+            compute: bevy::app::TaskPoolThreadAssignmentPolicy {
+                min_threads: 1,
+                max_threads: 1,
+                percent: 1.0,
+                on_thread_spawn: None,
+                on_thread_destroy: None,
+            },
+        },
+    });
+    let mut app = App::new();
+    app.add_plugins(default_plugins)
         .add_plugins(FrameTimeDiagnosticsPlugin::default())
         .add_plugins(screens::ScreensPlugin)
         .add_plugins(menu::MenuPlugin)
@@ -96,41 +142,95 @@ pub fn main() {
         .add_plugins(controls::ControlPlugin)
         .add_plugins(settings::SettingsPlugin)
         .add_plugins(actions::ActionPlugin)
+        .add_plugins(zoom::CameraZoomPlugin)
         .add_plugins(InputPipelinePlugin)
         .add_plugins(hud::HudPlugin)
         .add_plugins(hardpoint_view::HardpointViewPlugin)
+        .init_resource::<combat_beams::PendingWeaponBeams>()
+        .init_resource::<combat_beams::ActiveCombatBeams>()
+        .init_resource::<shield_view::PendingShieldHits>()
         .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
         .add_systems(Startup, (setup, logging::log_startup).chain())
         .add_systems(FixedUpdate, step_simulation.run_if(screens::in_sector))
         .add_systems(
             Update,
             (
-                logging::log_fps,
-                follow_player.run_if(screens::in_sector),
-                models::sync_models.run_if(screens::in_sector),
-                hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
-                hardpoint_view::sync_aim_pivots.run_if(screens::in_sector),
-                logging::log_simulation_state.run_if(screens::in_sector),
-                draw_sector.run_if(screens::in_sector),
-                hardpoint_view::draw_hardpoint_arcs.run_if(screens::in_sector),
-                log_events.run_if(screens::in_sector),
-                actions::reapply_target_after_mount.run_if(screens::in_sector),
-                logging::drain_m2_events.run_if(screens::in_sector),
-                hud::apply_m2_ui_scale.run_if(screens::in_sector),
-                hud::update_hud.run_if(screens::in_sector),
-                hud::update_action_labels.run_if(screens::in_sector),
-                hud::update_action_button_colors.run_if(screens::in_sector),
+                (
+                    logging::log_fps,
+                    present_sector.run_if(screens::in_sector),
+                    follow_player.run_if(screens::in_sector),
+                    skybox::sync_sector_skybox.run_if(screens::in_sector),
+                    models::sync_models.run_if(screens::in_sector),
+                    scout_asset::sync_scout_model.run_if(screens::in_sector),
+                    scout_asset::sync_scout_lods.run_if(screens::in_sector),
+                    miner_asset::sync_miner_model.run_if(screens::in_sector),
+                    mining_view::sync_mining_beams.run_if(screens::in_sector),
+                    hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
+                    weapon_assets::sync_weapon_models.run_if(screens::in_sector),
+                    hardpoint_view::sync_aim_pivots.run_if(screens::in_sector),
+                    weapon_assets::sync_articulated_turrets.run_if(screens::in_sector),
+                    models::sync_escape_pod_visuals.run_if(screens::in_sector),
+                )
+                    .chain(),
+                (
+                    logging::log_simulation_state.run_if(screens::in_sector),
+                    draw_sector.run_if(screens::in_sector),
+                    hardpoint_view::draw_hardpoint_arcs.run_if(screens::in_sector),
+                    actions::reapply_target_after_mount.run_if(screens::in_sector),
+                    logging::drain_m2_events.run_if(screens::in_sector),
+                    combat_beams::sync_combat_beams.run_if(screens::in_sector),
+                    shield_view::sync_shield_bubbles.run_if(screens::in_sector),
+                    // Ejection feedback is applied after older command results so
+                    // they cannot overwrite the newest EJECT outcome in the HUD.
+                    log_events.run_if(screens::in_sector),
+                    hud::apply_m2_ui_scale.run_if(screens::in_sector),
+                    hud::update_hud.run_if(screens::in_sector),
+                    hud::update_action_labels.run_if(screens::in_sector),
+                    hud::update_action_button_colors.run_if(screens::in_sector),
+                )
+                    .chain(),
             )
                 .chain(),
-        )
-        .run();
+        );
+    #[cfg(target_os = "android")]
+    {
+        use bevy::app::{
+            First, FixedFirst, FixedLast, FixedPostUpdate, FixedPreUpdate, FixedUpdate, Last,
+            PostUpdate, PreUpdate, RunFixedMainLoop, Update,
+        };
+        use bevy::ecs::schedule::SingleThreadedExecutor;
+        macro_rules! single_threaded {
+            ($($label:expr),* $(,)?) => {
+                $(
+                    if let Some(schedule) = app.get_schedule_mut($label) {
+                        schedule.set_executor(SingleThreadedExecutor::new());
+                    }
+                )*
+            };
+        }
+        single_threaded!(
+            First,
+            PreUpdate,
+            RunFixedMainLoop,
+            FixedFirst,
+            FixedPreUpdate,
+            FixedUpdate,
+            FixedPostUpdate,
+            FixedLast,
+            Update,
+            PostUpdate,
+            Last,
+        );
+    }
+    app.run();
 }
 
 fn setup(world: &mut World) {
     // Lighting and the camera are screen-independent.  Sector entities and
     // their models are created only by the first Start transition.
     models::spawn_lighting(world);
-    world.spawn((
+    #[cfg_attr(not(target_os = "android"), allow(unused_mut))]
+    let mut camera = world.spawn((
         screens::AppCamera,
         Camera3d::default(),
         Tonemapping::None,
@@ -141,6 +241,9 @@ fn setup(world: &mut World) {
         },
         screens::menu_camera_transform(),
     ));
+    #[cfg(target_os = "android")]
+    camera.insert(Msaa::Off);
+    let _ = camera;
 }
 
 fn step_simulation(world: &mut World) {
@@ -149,15 +252,48 @@ fn step_simulation(world: &mut World) {
     if !world
         .get_resource::<AppScreen>()
         .is_some_and(|screen| *screen == AppScreen::Sector)
-        || world.get_resource::<TestSector>().is_none()
+        || world
+            .get_resource::<navpoint_simulation::TestSector>()
+            .is_none()
     {
         return;
     }
     step(world);
 }
 
+/// Present newly loaded sector content.  The simulation bumps
+/// `SectorGeneration` on every sector load (initial and after jumpgate
+/// transitions); the previous sector's entities — including their visual
+/// children — were already despawned by the simulation, so presentation is a
+/// pure "spawn visuals for everything not yet presented" pass.  Idempotent
+/// per entity, so the persistent player keeps its existing visuals.
+fn present_sector(world: &mut World) {
+    let generation = world
+        .get_resource::<navpoint_simulation::SectorGeneration>()
+        .map_or(0, |generation| generation.0);
+    let presented = world
+        .get_resource::<PresentedSectorGeneration>()
+        .map_or(0, |presented| presented.0);
+    let has_unpresented_npc = {
+        let mut query =
+            world.query_filtered::<Entity, (With<NpcShip>, Without<models::PrimaryMaterial>)>();
+        query.iter(world).next().is_some()
+    };
+    if generation == presented && !has_unpresented_npc {
+        return;
+    }
+    models::spawn_models(world);
+    hardpoint_view::spawn_hardpoint_views(world);
+    world.insert_resource(PresentedSectorGeneration(generation));
+}
+
+/// Bookkeeping of the last presented sector generation.
+#[derive(Resource, Default)]
+pub(crate) struct PresentedSectorGeneration(pub(crate) u64);
+
 fn follow_player(
     players: Query<(&Position, &Heading), With<PlayerShip>>,
+    zoom: Res<zoom::SectorCameraZoom>,
     mut cameras: Query<&mut Transform, With<screens::AppCamera>>,
 ) {
     let Some((position, heading)) = players.iter().next() else {
@@ -166,14 +302,27 @@ fn follow_player(
     let Some(mut transform) = cameras.iter_mut().next() else {
         return;
     };
-    *transform = screens::camera_transform(position.0, *heading);
+    *transform = screens::camera_transform(position.0, *heading, zoom.factor());
 }
 
+#[allow(clippy::too_many_arguments)]
 fn draw_sector(
     mut gizmos: Gizmos,
     bounds: Res<SectorBounds>,
     stations: Query<(&Position, &Station)>,
-    npcs: Query<(&Position, &Activity, &NpcShip)>,
+    asteroids: Query<(&Position, &navpoint_simulation::Asteroid)>,
+    gates: Query<(&Position, &navpoint_simulation::JumpGate)>,
+    players: Query<&Position, With<PlayerShip>>,
+    npcs: Query<
+        (
+            &Position,
+            &Activity,
+            &NpcShip,
+            Has<navpoint_simulation::NpcMiner>,
+        ),
+        Without<EscapePodEjected>,
+    >,
+    mining_beams: Query<&navpoint_simulation::MiningBeams>,
 ) {
     let half_extents = bounds.half_extents;
     let ground_y = -half_extents.y;
@@ -197,6 +346,17 @@ fn draw_sector(
         Color::srgb(0.25, 0.45, 0.65),
     );
 
+    let gate_color = Color::srgb(0.55, 0.3, 0.95);
+    for (position, gate) in &gates {
+        let ground = Vec3::new(position.0.x, ground_y, position.0.z);
+        gizmos.line(ground, position.0, gate_color);
+        gizmos.sphere(
+            Isometry3d::from_translation(position.0),
+            gate.trigger_radius,
+            gate_color,
+        );
+    }
+
     for (position, station) in &stations {
         let color = station_color(station.id);
         let ground = Vec3::new(position.0.x, ground_y, position.0.z);
@@ -212,8 +372,33 @@ fn draw_sector(
         gizmos.line(ground - Vec3::Z * 24.0, ground + Vec3::Z * 24.0, color);
     }
 
-    for (position, activity, npc) in &npcs {
-        if *activity == Activity::Active {
+    let asteroid_hitbox_color = Color::srgba(0.95, 0.58, 0.22, 0.45);
+    for (position, asteroid) in &asteroids {
+        let ground = Vec3::new(position.0.x, ground_y, position.0.z);
+        gizmos.line(ground, position.0, asteroid_hitbox_color);
+        gizmos
+            .sphere(
+                Isometry3d::from_translation(position.0),
+                asteroid.radius,
+                asteroid_hitbox_color,
+            )
+            .resolution(20);
+    }
+
+    let beam_core_color = Color::srgb(1.0, 0.92, 0.55);
+    for active in &mining_beams {
+        for beam in &active.beams {
+            gizmos.line(beam.start, beam.end, beam_core_color);
+        }
+    }
+
+    let player_pos = players.iter().next().map_or(Vec3::ZERO, |p| p.0);
+    let route_max_dist_sq = 280.0_f32 * 280.0_f32;
+    for (position, activity, npc, is_miner) in &npcs {
+        if *activity == Activity::Active
+            && !is_miner
+            && position.0.distance_squared(player_pos) <= route_max_dist_sq
+        {
             gizmos.line(
                 position.0,
                 npc.waypoints[npc.target_index],
@@ -223,14 +408,113 @@ fn draw_sector(
     }
 }
 
-fn log_events(mut events: ResMut<SimulationEvents>) {
-    for event in events.items.drain(..) {
+fn log_events(world: &mut World) {
+    if let Some(selected) = world
+        .get_resource::<actions::TargetControlState>()
+        .and_then(|t| t.selected)
+        && world.get_entity(selected).is_err()
+    {
+        world.resource_mut::<actions::TargetControlState>().selected = None;
+    }
+    world.init_resource::<SimulationEvents>();
+    let events = std::mem::take(&mut world.resource_mut::<SimulationEvents>().items);
+    for event in events {
         match event {
             navpoint_simulation::SimulationEvent::Docked { station } => {
                 info!("Docked at {station:?}");
             }
             navpoint_simulation::SimulationEvent::Undocked { station } => {
                 info!("Undocked from {station:?}");
+            }
+            navpoint_simulation::SimulationEvent::EscapePodEjected { ship } => {
+                info!(
+                    target: "navpoint::simulation",
+                    ship = ?ship,
+                    "Escape pod ejected; hull commands disabled"
+                );
+                // The simulation already cleared every ship/station weapon
+                // reference. Only the app-owned selection remains here.
+                if let Some(mut targets) = world.get_resource_mut::<actions::TargetControlState>()
+                    && targets.selected == Some(ship)
+                {
+                    targets.selected = None;
+                }
+                world.init_resource::<actions::CommandFeedback>();
+                let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                feedback.last_error = None;
+                feedback.last_result = Some("EJECT OK - NPC commands disabled".to_string());
+            }
+            navpoint_simulation::SimulationEvent::EscapePodEjectionFailed { ship, error } => {
+                bevy::log::error!(
+                    target: "navpoint::commands",
+                    ship = ?ship,
+                    ?error,
+                    "Escape pod ejection rejected"
+                );
+                world.init_resource::<actions::CommandFeedback>();
+                let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                feedback.last_result = None;
+                feedback.last_error = Some(format!("EJECT: {error:?}"));
+            }
+            navpoint_simulation::SimulationEvent::SectorTransition { from, to } => {
+                info!(
+                    target: "navpoint::simulation",
+                    from,
+                    to,
+                    "Sector transition; previous sector stored, target sector loaded"
+                );
+                // Targets selected in the previous sector are gone with it;
+                // the simulation already cleared every hardpoint target.
+                if let Some(mut targets) = world.get_resource_mut::<actions::TargetControlState>() {
+                    targets.selected = None;
+                }
+            }
+            navpoint_simulation::SimulationEvent::NpcTrade {
+                npc,
+                station,
+                sector,
+                cargo_id,
+                quantity,
+                bought,
+            } => {
+                let action = if bought { "bought" } else { "sold" };
+                info!(
+                    target: "navpoint::simulation",
+                    ?npc,
+                    ?station,
+                    sector,
+                    cargo_id,
+                    quantity,
+                    action,
+                    "NPC trader completed cargo trade"
+                );
+            }
+            navpoint_simulation::SimulationEvent::NpcSectorTransition { from, to } => {
+                info!(
+                    target: "navpoint::simulation",
+                    from,
+                    to,
+                    "NPC trader jumped across jumpgate"
+                );
+                // Trigger an idempotent visual pass so NPCs arriving in the
+                // active sector get meshes immediately.
+                models::spawn_models(world);
+                hardpoint_view::spawn_hardpoint_views(world);
+            }
+            navpoint_simulation::SimulationEvent::OreMined {
+                miner,
+                asteroid_id,
+                sector,
+                quantity,
+            } => {
+                info!(
+                    target: "navpoint::simulation",
+                    ?miner,
+                    asteroid_id,
+                    sector,
+                    quantity,
+                    "Mining ship extracted ore from asteroid"
+                );
             }
         }
     }
@@ -240,12 +524,18 @@ fn log_events(mut events: ResMut<SimulationEvents>) {
 mod tests {
     use super::*;
     use crate::{
-        actions::{ActionPlugin, M2Action, TargetControlState, WeaponControlState},
+        actions::{
+            ActionPlugin, CommandFeedback, M2Action, TargetControlState, WeaponControlState,
+        },
         logging::LogBuffer,
         settings::{SettingsState, open_settings},
     };
     use bevy::{
         camera::NormalizedRenderTarget,
+        input::{
+            ButtonState,
+            keyboard::{Key, KeyboardInput},
+        },
         picking::{
             backend::HitData,
             pointer::{Location, PointerId},
@@ -255,12 +545,82 @@ mod tests {
         ui_widgets::{Button, ButtonPlugin, observe},
     };
     use navpoint_simulation::{
-        ControlInput, DockedTo, FIXED_PULSE_WEAPON, ModuleInventory, ShipState, Velocity,
-        muzzle_world_position, position, spawn_game_sector,
+        ControlInput, DockedTo, EscapePodEjected, EscapePodRequestQueue, FIXED_PULSE_WEAPON,
+        ModuleInventory, ShipState, Velocity, muzzle_world_position, position, spawn_game_sector,
     };
 
     #[derive(Resource, Default)]
     struct FixedStepCount(usize);
+
+    /// The player flies into the jumpgate, the simulation unloads the old
+    /// sector and loads the blue sector, and the presentation layer attaches
+    /// visuals to exactly the new entities without duplicating the persistent
+    /// player's visuals.
+    #[test]
+    fn sector_transition_is_presented_without_player_duplicates() {
+        let mut world = World::new();
+        world.init_resource::<Assets<Mesh>>();
+        world.init_resource::<Assets<StandardMaterial>>();
+        world.init_resource::<Assets<Gltf>>();
+        world.init_resource::<PresentedSectorGeneration>();
+        navpoint_simulation::spawn_game_sector(&mut world);
+        present_sector(&mut world);
+
+        let player = world
+            .resource::<navpoint_simulation::TestSector>()
+            .clone()
+            .player;
+        let count_player_children = |world: &mut World| {
+            let mut query = world.query::<(
+                &bevy::ecs::hierarchy::ChildOf,
+                Has<crate::models::HullVisual>,
+            )>();
+            query
+                .iter(world)
+                .filter(|(child, _)| child.parent() == player)
+                .count()
+        };
+        let player_children_before = count_player_children(&mut world);
+
+        // Fly into the gate: one fixed step performs the transition.
+        let gate = world
+            .resource::<navpoint_simulation::TestSector>()
+            .clone()
+            .gates[0];
+        let gate_position = navpoint_simulation::position(&world, gate);
+        navpoint_simulation::set_motion(&mut world, player, gate_position, Vec3::ZERO);
+        step(&mut world);
+        let sector = world.resource::<navpoint_simulation::TestSector>().clone();
+        assert_eq!(sector.id, navpoint_simulation::BLUE_SECTOR);
+
+        present_sector(&mut world);
+
+        // The persistent player was not presented a second time.
+        assert_eq!(count_player_children(&mut world), player_children_before);
+        // The blue station and the gate back received fresh visuals.
+        assert_eq!(sector.stations.len(), 1);
+        assert!(
+            world
+                .get::<crate::models::PrimaryMaterial>(sector.stations[0])
+                .is_some()
+        );
+        assert_eq!(sector.gates.len(), 2);
+        let gate_children = {
+            let mut query = world.query::<(Entity, &bevy::ecs::hierarchy::ChildOf)>();
+            query
+                .iter(&world)
+                .filter(|(_, child)| child.parent() == sector.gates[0])
+                .map(|(entity, _)| entity)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(gate_children.len(), 2);
+        for child in gate_children {
+            assert!(world.get::<crate::models::GateVisual>(child).is_some());
+        }
+        // Presenting again changes nothing.
+        present_sector(&mut world);
+        assert_eq!(count_player_children(&mut world), player_children_before);
+    }
 
     fn count_fixed_steps(mut count: ResMut<FixedStepCount>) {
         count.0 += 1;
@@ -307,6 +667,7 @@ mod tests {
                 (
                     actions::reapply_target_after_mount,
                     logging::drain_m2_events,
+                    log_events,
                 )
                     .chain(),
             );
@@ -376,7 +737,10 @@ mod tests {
     /// Arm the fixed-forward hardpoint 0 with a full charge and a valid,
     /// stationary target dead ahead, mirroring the simulation turret fixture.
     fn arm_charged_weapon_with_target(app: &mut App) -> (Entity, Entity) {
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app
+            .world()
+            .resource::<navpoint_simulation::TestSector>()
+            .clone();
         let player = sector.player;
         let target = sector.npcs[0];
         let world = app.world_mut();
@@ -391,6 +755,10 @@ mod tests {
         );
         stationary_target(world, target, muzzle + Vec3::NEG_Z * 100.0);
         world.get_mut::<ShipState>(target).unwrap().hull = 100.0;
+        if let Some(mut shield) = world.get_mut::<navpoint_simulation::ShieldState>(target) {
+            shield.current = 0.0;
+            shield.delay_remaining = shield.regen_delay_seconds;
+        }
         let mut inventory = world.get::<ModuleInventory>(player).unwrap().clone();
         let module_id = inventory.hardpoints[0].module_instance_id.unwrap();
         inventory.module_mut(module_id).unwrap().active = true;
@@ -418,7 +786,10 @@ mod tests {
         assert_eq!(app.world().resource::<FixedStepCount>().0, 2);
         // CombatEvents are drained every Update, so the persistent ammo/hull
         // state is the proof that exactly one shot fired.
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app
+            .world()
+            .resource::<navpoint_simulation::TestSector>()
+            .clone();
         let inventory = app.world().get::<ModuleInventory>(sector.player).unwrap();
         assert_eq!(inventory.hardpoints[0].ammo, 119);
         assert_eq!(app.world().get::<ShipState>(target).unwrap().hull, 88.0);
@@ -497,7 +868,10 @@ mod tests {
     #[test]
     fn menu_activation_neutralizes_latched_dock_request_before_fixed_steps() {
         let mut app = schedule_test_app();
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app
+            .world()
+            .resource::<navpoint_simulation::TestSector>()
+            .clone();
         let player = sector.player;
         let station = sector.stations[0];
         let camera = app.world_mut().spawn_empty().id();
@@ -536,7 +910,10 @@ mod tests {
     #[test]
     fn fire_and_target_buttons_still_activate_through_the_input_chain() {
         let mut app = schedule_test_app();
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app
+            .world()
+            .resource::<navpoint_simulation::TestSector>()
+            .clone();
         let player = sector.player;
         let camera = app.world_mut().spawn_empty().id();
         let fire_button = app.world_mut().spawn((Button, M2Action::Fire)).id();
@@ -550,15 +927,18 @@ mod tests {
         assert!(app.world().resource::<WeaponControlState>().armed);
         {
             let inventory = app.world().get::<ModuleInventory>(player).unwrap();
-            for index in [0, 2] {
-                let hardpoint = &inventory.hardpoints[index];
-                let module = inventory
-                    .module(hardpoint.module_instance_id.unwrap())
-                    .unwrap();
-                assert!(module.active);
-                assert!(hardpoint.enabled);
-                assert!(hardpoint.triggered);
-            }
+            let fixed = &inventory.hardpoints[0];
+            let module = inventory.module(fixed.module_instance_id.unwrap()).unwrap();
+            assert!(module.active);
+            assert!(fixed.enabled);
+            assert!(fixed.triggered);
+            let turret = &inventory.hardpoints[1];
+            let turret_module = inventory
+                .module(turret.module_instance_id.unwrap())
+                .unwrap();
+            assert!(turret_module.active);
+            assert!(turret.enabled);
+            assert!(turret.triggered);
         }
 
         press_pointer(&mut app, target_button, camera);
@@ -575,5 +955,187 @@ mod tests {
         for hardpoint in &inventory.hardpoints {
             assert_eq!(hardpoint.target, Some(expected));
         }
+    }
+
+    #[test]
+    fn eject_button_is_release_activated_and_target_cycle_uses_filtered_list() {
+        let mut app = schedule_test_app();
+        let sector = app
+            .world()
+            .resource::<navpoint_simulation::TestSector>()
+            .clone();
+        let camera = app.world_mut().spawn_empty().id();
+        let target_button = app.world_mut().spawn((Button, M2Action::Target)).id();
+        let eject_button = app.world_mut().spawn((Button, M2Action::Eject)).id();
+
+        press_pointer(&mut app, target_button, camera);
+        app.update();
+        click_pointer(&mut app, target_button, camera);
+        app.update();
+        assert_eq!(
+            app.world().resource::<TargetControlState>().selected,
+            Some(sector.npcs[0])
+        );
+
+        press_pointer(&mut app, eject_button, camera);
+        app.update();
+        assert!(
+            app.world()
+                .get::<EscapePodEjected>(sector.npcs[0])
+                .is_none(),
+            "EJECT must activate on release, not on press"
+        );
+        click_pointer(&mut app, eject_button, camera);
+        app.update();
+        assert!(
+            app.world()
+                .get::<EscapePodEjected>(sector.npcs[0])
+                .is_some()
+        );
+        assert!(
+            app.world()
+                .get::<EscapePodEjected>(sector.npcs[1])
+                .is_none()
+        );
+        assert!(app.world().resource::<EscapePodRequestQueue>().is_empty());
+        assert_eq!(app.world().resource::<TargetControlState>().selected, None);
+
+        press_pointer(&mut app, target_button, camera);
+        app.update();
+        click_pointer(&mut app, target_button, camera);
+        app.update();
+        assert_eq!(
+            app.world().resource::<TargetControlState>().selected,
+            Some(sector.npcs[1]),
+            "TARGET -> EJECT -> TARGET must select the next remaining NPC"
+        );
+    }
+
+    #[test]
+    fn eject_feedback_is_newer_than_rejected_target_commands() {
+        let mut app = schedule_test_app();
+        let sector = app
+            .world()
+            .resource::<navpoint_simulation::TestSector>()
+            .clone();
+        let npc = sector.npcs[0];
+        let camera = app.world_mut().spawn_empty().id();
+        let target_button = app.world_mut().spawn((Button, M2Action::Target)).id();
+        let window = app.world_mut().spawn_empty().id();
+
+        press_pointer(&mut app, target_button, camera);
+        app.update(); // Time baseline, zero fixed steps.
+        click_pointer(&mut app, target_button, camera);
+        app.world_mut().write_message(KeyboardInput {
+            key_code: KeyCode::KeyX,
+            logical_key: Key::Character("x".into()),
+            state: ButtonState::Pressed,
+            text: Some("x".into()),
+            repeat: false,
+            window,
+        });
+        app.update(); // TARGET commands are older than the ejection in this tick.
+        app.world_mut().write_message(KeyboardInput {
+            key_code: KeyCode::KeyX,
+            logical_key: Key::Character("x".into()),
+            state: ButtonState::Released,
+            text: None,
+            repeat: false,
+            window,
+        });
+
+        assert!(app.world().get::<EscapePodEjected>(npc).is_some());
+        assert!(
+            app.world()
+                .resource::<navpoint_simulation::CommandResults>()
+                .items
+                .is_empty()
+        );
+        let feedback = app.world().resource::<CommandFeedback>();
+        assert_eq!(feedback.last_error, None);
+        assert!(
+            feedback
+                .last_result
+                .as_deref()
+                .is_some_and(|result| result.starts_with("EJECT OK")),
+            "older rejected TARGET commands must not overwrite EJECT feedback: {:?}",
+            feedback.last_result.as_deref()
+        );
+    }
+
+    #[test]
+    fn x_key_ejects_selected_npc_once_and_clears_stale_targets() {
+        let mut app = schedule_test_app();
+        let sector = app
+            .world()
+            .resource::<navpoint_simulation::TestSector>()
+            .clone();
+        let player = sector.player;
+        let npc = sector.npcs[0];
+        app.world_mut()
+            .resource_mut::<TargetControlState>()
+            .selected = Some(npc);
+        {
+            let mut inventory = app.world().get::<ModuleInventory>(player).unwrap().clone();
+            for hardpoint in &mut inventory.hardpoints {
+                hardpoint.target = Some(npc);
+            }
+            app.world_mut().entity_mut(player).insert(inventory);
+        }
+
+        let window = app.world_mut().spawn_empty().id();
+        app.update(); // Establish the time baseline before synthesizing input.
+        app.world_mut().write_message(KeyboardInput {
+            key_code: KeyCode::KeyX,
+            logical_key: Key::Character("x".into()),
+            state: ButtonState::Pressed,
+            text: Some("x".into()),
+            repeat: false,
+            window,
+        });
+        let entity_count = app.world().iter_entities().count();
+        app.update(); // Real keyboard event, two fixed steps, then the event drain.
+        app.world_mut().write_message(KeyboardInput {
+            key_code: KeyCode::KeyX,
+            logical_key: Key::Character("x".into()),
+            state: ButtonState::Released,
+            text: None,
+            repeat: false,
+            window,
+        });
+
+        assert!(app.world().get::<EscapePodEjected>(npc).is_some());
+        assert!(app.world().resource::<EscapePodRequestQueue>().is_empty());
+        assert_eq!(app.world().iter_entities().count(), entity_count);
+        assert_eq!(app.world().resource::<TargetControlState>().selected, None);
+        assert!(
+            app.world()
+                .resource::<CommandFeedback>()
+                .last_result
+                .as_deref()
+                .is_some_and(|result| result.starts_with("EJECT OK"))
+        );
+        let inventory = app.world().get::<ModuleInventory>(player).unwrap();
+        assert!(
+            inventory
+                .hardpoints
+                .iter()
+                .all(|hardpoint| hardpoint.target.is_none())
+        );
+        assert!(
+            app.world()
+                .resource::<navpoint_simulation::CommandQueue>()
+                .is_empty()
+        );
+
+        app.update(); // No delayed clear commands or target reappearance.
+        assert!(
+            app.world()
+                .get::<ModuleInventory>(player)
+                .unwrap()
+                .hardpoints
+                .iter()
+                .all(|hardpoint| hardpoint.target.is_none())
+        );
     }
 }

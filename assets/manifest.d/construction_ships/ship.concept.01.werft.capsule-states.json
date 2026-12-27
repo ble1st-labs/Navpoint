@@ -1,0 +1,480 @@
+{
+  "asset_id": "ship.concept.01.werft",
+  "attached": {
+    "asset_id": "ship.concept.01.werft",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            26.06999969482422,
+            22.604999542236328,
+            70.14920043945312
+          ],
+          "min": [
+            -26.06999969482422,
+            -8.10260009765625,
+            -60.720001220703125
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 282,
+        "contact_kind_counts": {
+          "embedded_volume": 9,
+          "surface_contact": 10,
+          "surface_intersection": 263
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 137
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            26.06999969482422,
+            22.604999542236328,
+            70.14920043945312
+          ],
+          "min": [
+            -26.06999969482422,
+            -8.10260009765625,
+            -60.720001220703125
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 217,
+        "contact_kind_counts": {
+          "embedded_volume": 8,
+          "surface_contact": 10,
+          "surface_intersection": 199
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 109
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            26.06999969482422,
+            22.604999542236328,
+            70.14920043945312
+          ],
+          "min": [
+            -26.06999969482422,
+            -7.858400344848633,
+            -60.720001220703125
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 113,
+        "contact_kind_counts": {
+          "surface_contact": 4,
+          "surface_intersection": 109
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 72
+      }
+    },
+    "review_state": "attached",
+    "runtime_export": true,
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "clearance": {
+    "direction_root_local": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "errors": [],
+    "hardpoint_positions_root_local": {
+      "ship.concept.01.werft.T.0": [
+        0.0,
+        14.85,
+        41.36
+      ],
+      "ship.concept.01.werft.T.1": [
+        0.0,
+        7.04,
+        -46.2
+      ],
+      "ship.concept.01.werft.U.0": [
+        -13.64,
+        8.03,
+        -23.1
+      ],
+      "ship.concept.01.werft.U.1": [
+        13.64,
+        8.03,
+        -23.1
+      ],
+      "ship.concept.01.werft.U.2": [
+        -22.0,
+        6.49,
+        -7.7
+      ],
+      "ship.concept.01.werft.U.3": [
+        22.0,
+        6.49,
+        -7.7
+      ]
+    },
+    "obstacle_parts": [
+      "LOD0__HULL__MainBody",
+      "LOD0__HULL__BridgeVisorBridgeDeck",
+      "LOD0__HULL__BridgeVisorGlass",
+      "LOD0__HULL__BridgeVisorBrow",
+      "LOD0__HULL__BridgeVisorSensorBar",
+      "LOD0__HULL__BayWallPort",
+      "LOD0__HULL__ShoulderPort",
+      "LOD0__HULL__GantryLegFwdPort",
+      "LOD0__HULL__GantryLegAftPort",
+      "LOD0__HULL__GantryRailPort",
+      "LOD0__HULL__AftCheekPort",
+      "LOD0__HULL__BayWallStbd",
+      "LOD0__HULL__ShoulderStbd",
+      "LOD0__HULL__GantryLegFwdStbd",
+      "LOD0__HULL__GantryLegAftStbd",
+      "LOD0__HULL__GantryRailStbd",
+      "LOD0__HULL__AftCheekStbd",
+      "LOD0__HULL__GantryBeamFwd",
+      "LOD0__HULL__GantryBeamAft",
+      "LOD0__HULL__CraneTrolley",
+      "LOD0__HULL__BuildPad",
+      "LOD0__HULL__CradleRib_0",
+      "LOD0__HULL__CradleRib_1",
+      "LOD0__HULL__CradleRib_2",
+      "LOD0__HULL__CradleRib_3",
+      "LOD0__HULL__CradleRib_4",
+      "LOD0__HULL__AftRadBasePort",
+      "LOD0__HULL__AftRadFinPort_0",
+      "LOD0__HULL__AftRadFinPort_1",
+      "LOD0__HULL__AftRadFinPort_2",
+      "LOD0__HULL__AftRadFinPort_3",
+      "LOD0__HULL__AftRadFinPort_4",
+      "LOD0__HULL__AftRadBaseStbd",
+      "LOD0__HULL__AftRadFinStbd_0",
+      "LOD0__HULL__AftRadFinStbd_1",
+      "LOD0__HULL__AftRadFinStbd_2",
+      "LOD0__HULL__AftRadFinStbd_3",
+      "LOD0__HULL__AftRadFinStbd_4",
+      "LOD0__HULL__DeckPipePipePort",
+      "LOD0__HULL__DeckPipeClampPort_0",
+      "LOD0__HULL__DeckPipeClampPort_1",
+      "LOD0__HULL__DeckPipeClampPort_2",
+      "LOD0__HULL__DeckPipeClampPort_3",
+      "LOD0__HULL__DeckPipePipeStbd",
+      "LOD0__HULL__DeckPipeClampStbd_0",
+      "LOD0__HULL__DeckPipeClampStbd_1",
+      "LOD0__HULL__DeckPipeClampStbd_2",
+      "LOD0__HULL__DeckPipeClampStbd_3",
+      "LOD0__HULL__EngShroudUpPort",
+      "LOD0__HULL__EngNozzleUpPort",
+      "LOD0__HULL__EngGlowUpPort",
+      "LOD0__HULL__EngCollarUpPort",
+      "LOD0__HULL__EngShroudUpStbd",
+      "LOD0__HULL__EngNozzleUpStbd",
+      "LOD0__HULL__EngGlowUpStbd",
+      "LOD0__HULL__EngCollarUpStbd",
+      "LOD0__HULL__EngShroudLoPort",
+      "LOD0__HULL__EngNozzleLoPort",
+      "LOD0__HULL__EngGlowLoPort",
+      "LOD0__HULL__EngCollarLoPort",
+      "LOD0__HULL__EngShroudLoStbd",
+      "LOD0__HULL__EngNozzleLoStbd",
+      "LOD0__HULL__EngGlowLoStbd",
+      "LOD0__HULL__EngCollarLoStbd",
+      "LOD0__BAY__ship.concept.01.werft.T.0__RecessLip",
+      "LOD0__BAY__ship.concept.01.werft.T.0__SlewBearing",
+      "LOD0__BAY__ship.concept.01.werft.T.0__BayFloor",
+      "LOD0__BAY__ship.concept.01.werft.T.1__RecessLip",
+      "LOD0__BAY__ship.concept.01.werft.T.1__SlewBearing",
+      "LOD0__BAY__ship.concept.01.werft.T.1__BayFloor",
+      "LOD0__BAY__ship.concept.01.werft.U.0__Backplate",
+      "LOD0__BAY__ship.concept.01.werft.U.0__QuickConnect",
+      "LOD0__BAY__ship.concept.01.werft.U.0__Clamp_L",
+      "LOD0__BAY__ship.concept.01.werft.U.0__Clamp_R",
+      "LOD0__BAY__ship.concept.01.werft.U.1__Backplate",
+      "LOD0__BAY__ship.concept.01.werft.U.1__QuickConnect",
+      "LOD0__BAY__ship.concept.01.werft.U.1__Clamp_L",
+      "LOD0__BAY__ship.concept.01.werft.U.1__Clamp_R",
+      "LOD0__BAY__ship.concept.01.werft.U.2__Backplate",
+      "LOD0__BAY__ship.concept.01.werft.U.2__QuickConnect",
+      "LOD0__BAY__ship.concept.01.werft.U.2__Clamp_L",
+      "LOD0__BAY__ship.concept.01.werft.U.2__Clamp_R",
+      "LOD0__BAY__ship.concept.01.werft.U.3__Backplate",
+      "LOD0__BAY__ship.concept.01.werft.U.3__QuickConnect",
+      "LOD0__BAY__ship.concept.01.werft.U.3__Clamp_L",
+      "LOD0__BAY__ship.concept.01.werft.U.3__Clamp_R"
+    ],
+    "overlaps": [],
+    "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "samples": [
+      {
+        "fraction": 0.25,
+        "offset_root_local": [
+          0.0,
+          3.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.5,
+        "offset_root_local": [
+          0.0,
+          6.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.75,
+        "offset_root_local": [
+          0.0,
+          9.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 1.0,
+        "offset_root_local": [
+          0.0,
+          12.0,
+          0.0
+        ],
+        "overlap_count": 0
+      }
+    ],
+    "status": "passed",
+    "travel_world_units": 12.0
+  },
+  "collision": {
+    "attached": {
+      "bounds": {
+        "max": [
+          26.149999618530273,
+          22.684999465942383,
+          70.22920227050781
+        ],
+        "min": [
+          -26.149999618530273,
+          -9.350000381469727,
+          -62.70000076293945
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.01.werft__CoreHull",
+        "COL__ship.concept.01.werft__Capsule",
+        "COL__ship.concept.01.werft__Capsule_1",
+        "COL__ship.concept.01.werft__Capsule_2"
+      ],
+      "review_state": "attached",
+      "status": "passed",
+      "triangles": 48
+    },
+    "separated": {
+      "bounds": {
+        "max": [
+          26.149999618530273,
+          22.684999465942383,
+          70.22920227050781
+        ],
+        "min": [
+          -26.149999618530273,
+          -9.350000381469727,
+          -62.70000076293945
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.01.werft__CoreHull"
+      ],
+      "review_state": "separated",
+      "status": "passed",
+      "triangles": 12
+    }
+  },
+  "errors": [],
+  "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+  "required_separated_parts": {
+    "missing": [],
+    "parts": {
+      "LOD0": [
+        "LOD0__SEPARATED__Bulkhead",
+        "LOD0__SEPARATED__BulkheadRib_1_L",
+        "LOD0__SEPARATED__BulkheadRib_1_R",
+        "LOD0__SEPARATED__BulkheadRib_2_L",
+        "LOD0__SEPARATED__BulkheadRib_2_R",
+        "LOD0__SEPARATED__BulkheadRib_L",
+        "LOD0__SEPARATED__BulkheadRib_R",
+        "LOD0__SEPARATED__Bulkhead_1",
+        "LOD0__SEPARATED__Bulkhead_2"
+      ],
+      "LOD1": [
+        "LOD1__SEPARATED__Bulkhead",
+        "LOD1__SEPARATED__BulkheadRib_1_L",
+        "LOD1__SEPARATED__BulkheadRib_1_R",
+        "LOD1__SEPARATED__BulkheadRib_2_L",
+        "LOD1__SEPARATED__BulkheadRib_2_R",
+        "LOD1__SEPARATED__BulkheadRib_L",
+        "LOD1__SEPARATED__BulkheadRib_R",
+        "LOD1__SEPARATED__Bulkhead_1",
+        "LOD1__SEPARATED__Bulkhead_2"
+      ],
+      "LOD2": [
+        "LOD2__SEPARATED__Bulkhead",
+        "LOD2__SEPARATED__Bulkhead_1",
+        "LOD2__SEPARATED__Bulkhead_2"
+      ]
+    },
+    "required": [
+      "SEPARATED__Bulkhead"
+    ],
+    "status": "passed"
+  },
+  "runtime_mechanics_implemented": false,
+  "schema_version": 1,
+  "separated": {
+    "asset_id": "ship.concept.01.werft",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            26.06999969482422,
+            22.604999542236328,
+            70.14920043945312
+          ],
+          "min": [
+            -26.06999969482422,
+            -8.10260009765625,
+            -60.720001220703125
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 183,
+        "contact_kind_counts": {
+          "embedded_volume": 9,
+          "surface_contact": 4,
+          "surface_intersection": 170
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 95
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            26.06999969482422,
+            22.604999542236328,
+            70.14920043945312
+          ],
+          "min": [
+            -26.06999969482422,
+            -8.10260009765625,
+            -60.720001220703125
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 141,
+        "contact_kind_counts": {
+          "embedded_volume": 7,
+          "surface_contact": 4,
+          "surface_intersection": 130
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 79
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            26.06999969482422,
+            22.604999542236328,
+            70.14920043945312
+          ],
+          "min": [
+            -26.06999969482422,
+            -7.858400344848633,
+            -60.720001220703125
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 77,
+        "contact_kind_counts": {
+          "surface_contact": 4,
+          "surface_intersection": 73
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 48
+      }
+    },
+    "review_state": "separated",
+    "runtime_export": false,
+    "schema_version": 1,
+    "source_collections": {
+      "LOD0": "STATE__separated__LOD0__ship.concept.01.werft",
+      "LOD1": "STATE__separated__LOD1__ship.concept.01.werft",
+      "LOD2": "STATE__separated__LOD2__ship.concept.01.werft"
+    },
+    "status": "passed"
+  },
+  "status": "passed"
+}

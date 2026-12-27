@@ -1,0 +1,409 @@
+{
+  "asset_id": "ship.concept.20.tarnessel",
+  "attached": {
+    "asset_id": "ship.concept.20.tarnessel",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            17.040000915527344,
+            4.1194000244140625,
+            31.055999755859375
+          ],
+          "min": [
+            -17.040000915527344,
+            -1.312000036239624,
+            -29.760000228881836
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 100,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_contact": 8,
+          "surface_intersection": 88
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 51
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            17.040000915527344,
+            4.1194000244140625,
+            31.055999755859375
+          ],
+          "min": [
+            -17.040000915527344,
+            -1.312000036239624,
+            -29.760000228881836
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 92,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_contact": 8,
+          "surface_intersection": 80
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 47
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            17.040000915527344,
+            4.1194000244140625,
+            31.055999755859375
+          ],
+          "min": [
+            -17.040000915527344,
+            -1.312000036239624,
+            -29.760000228881836
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 49,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_contact": 2,
+          "surface_intersection": 45
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 31
+      }
+    },
+    "review_state": "attached",
+    "runtime_export": true,
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "clearance": {
+    "direction_root_local": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "errors": [],
+    "hardpoint_positions_root_local": {
+      "ship.concept.20.tarnessel.F.0": [
+        0.0,
+        0.08,
+        -25.6
+      ],
+      "ship.concept.20.tarnessel.T.0": [
+        0.0,
+        2.592,
+        6.4
+      ],
+      "ship.concept.20.tarnessel.T.1": [
+        0.0,
+        2.56,
+        20.8
+      ],
+      "ship.concept.20.tarnessel.U.0": [
+        -10.88,
+        2.528,
+        13.12
+      ],
+      "ship.concept.20.tarnessel.U.1": [
+        10.88,
+        2.528,
+        13.12
+      ]
+    },
+    "obstacle_parts": [
+      "LOD0__HULL__MainBody",
+      "LOD0__HULL__StealthBrow",
+      "LOD0__HULL__StealthVisorBridgeDeck",
+      "LOD0__HULL__StealthVisorGlass",
+      "LOD0__HULL__StealthVisorBrow",
+      "LOD0__HULL__StealthVisorSensorBar",
+      "LOD0__HULL__StealthPlateStbd",
+      "LOD0__HULL__StealthPlatePort",
+      "LOD0__HULL__StealthTrimStbd",
+      "LOD0__HULL__StealthTrimPort",
+      "LOD0__HULL__StealthExhaustPort",
+      "LOD0__HULL__ExhaustSlitPort",
+      "LOD0__HULL__IntakeSlitPort",
+      "LOD0__HULL__StealthExhaustStbd",
+      "LOD0__HULL__ExhaustSlitStbd",
+      "LOD0__HULL__IntakeSlitStbd",
+      "LOD0__BAY__ship.concept.20.tarnessel.F.0__Backplate",
+      "LOD0__BAY__ship.concept.20.tarnessel.F.0__Rail",
+      "LOD0__BAY__ship.concept.20.tarnessel.F.0__Cheek_L",
+      "LOD0__BAY__ship.concept.20.tarnessel.F.0__Cheek_R",
+      "LOD0__BAY__ship.concept.20.tarnessel.T.0__RecessLip",
+      "LOD0__BAY__ship.concept.20.tarnessel.T.0__SlewBearing",
+      "LOD0__BAY__ship.concept.20.tarnessel.T.0__BayFloor",
+      "LOD0__BAY__ship.concept.20.tarnessel.T.1__RecessLip",
+      "LOD0__BAY__ship.concept.20.tarnessel.T.1__SlewBearing",
+      "LOD0__BAY__ship.concept.20.tarnessel.T.1__BayFloor",
+      "LOD0__BAY__ship.concept.20.tarnessel.U.0__Backplate",
+      "LOD0__BAY__ship.concept.20.tarnessel.U.0__QuickConnect",
+      "LOD0__BAY__ship.concept.20.tarnessel.U.0__Clamp_L",
+      "LOD0__BAY__ship.concept.20.tarnessel.U.0__Clamp_R",
+      "LOD0__BAY__ship.concept.20.tarnessel.U.1__Backplate",
+      "LOD0__BAY__ship.concept.20.tarnessel.U.1__QuickConnect",
+      "LOD0__BAY__ship.concept.20.tarnessel.U.1__Clamp_L",
+      "LOD0__BAY__ship.concept.20.tarnessel.U.1__Clamp_R"
+    ],
+    "overlaps": [],
+    "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "samples": [
+      {
+        "fraction": 0.25,
+        "offset_root_local": [
+          0.0,
+          3.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.5,
+        "offset_root_local": [
+          0.0,
+          6.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.75,
+        "offset_root_local": [
+          0.0,
+          9.0,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 1.0,
+        "offset_root_local": [
+          0.0,
+          12.0,
+          0.0
+        ],
+        "overlap_count": 0
+      }
+    ],
+    "status": "passed",
+    "travel_world_units": 12.0
+  },
+  "collision": {
+    "attached": {
+      "bounds": {
+        "max": [
+          17.280000686645508,
+          4.554100036621094,
+          31.84000015258789
+        ],
+        "min": [
+          -17.280000686645508,
+          -1.5999999046325684,
+          -30.240001678466797
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.20.tarnessel__CoreHull",
+        "COL__ship.concept.20.tarnessel__Capsule"
+      ],
+      "review_state": "attached",
+      "status": "passed",
+      "triangles": 24
+    },
+    "separated": {
+      "bounds": {
+        "max": [
+          17.280000686645508,
+          4.199399948120117,
+          31.84000015258789
+        ],
+        "min": [
+          -17.280000686645508,
+          -1.5999999046325684,
+          -30.240001678466797
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.20.tarnessel__CoreHull"
+      ],
+      "review_state": "separated",
+      "status": "passed",
+      "triangles": 12
+    }
+  },
+  "errors": [],
+  "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+  "required_separated_parts": {
+    "missing": [],
+    "parts": {
+      "LOD0": [
+        "LOD0__SEPARATED__Bulkhead",
+        "LOD0__SEPARATED__BulkheadRib_L",
+        "LOD0__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD1": [
+        "LOD1__SEPARATED__Bulkhead",
+        "LOD1__SEPARATED__BulkheadRib_L",
+        "LOD1__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD2": [
+        "LOD2__SEPARATED__Bulkhead"
+      ]
+    },
+    "required": [
+      "SEPARATED__Bulkhead"
+    ],
+    "status": "passed"
+  },
+  "runtime_mechanics_implemented": false,
+  "schema_version": 1,
+  "separated": {
+    "asset_id": "ship.concept.20.tarnessel",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            17.040000915527344,
+            3.5583999156951904,
+            31.055999755859375
+          ],
+          "min": [
+            -17.040000915527344,
+            -1.312000036239624,
+            -29.760000228881836
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 67,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_contact": 6,
+          "surface_intersection": 57
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 37
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            17.040000915527344,
+            3.5583999156951904,
+            31.055999755859375
+          ],
+          "min": [
+            -17.040000915527344,
+            -1.312000036239624,
+            -29.760000228881836
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 67,
+        "contact_kind_counts": {
+          "embedded_volume": 4,
+          "surface_contact": 6,
+          "surface_intersection": 57
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 37
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            17.040000915527344,
+            3.334399938583374,
+            31.055999755859375
+          ],
+          "min": [
+            -17.040000915527344,
+            -1.312000036239624,
+            -29.760000228881836
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 37,
+        "contact_kind_counts": {
+          "embedded_volume": 2,
+          "surface_contact": 2,
+          "surface_intersection": 33
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 23
+      }
+    },
+    "review_state": "separated",
+    "runtime_export": false,
+    "schema_version": 1,
+    "source_collections": {
+      "LOD0": "STATE__separated__LOD0__ship.concept.20.tarnessel",
+      "LOD1": "STATE__separated__LOD1__ship.concept.20.tarnessel",
+      "LOD2": "STATE__separated__LOD2__ship.concept.20.tarnessel"
+    },
+    "status": "passed"
+  },
+  "status": "passed"
+}

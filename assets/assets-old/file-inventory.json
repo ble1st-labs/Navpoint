@@ -1,0 +1,3375 @@
+{
+  "mode": "apply",
+  "ship_count": 33,
+  "ship_ids": [
+    "ship.concept.01.werft",
+    "ship.concept.02.reparaturwerft",
+    "ship.concept.03.bergungswerft",
+    "ship.concept.04.sturmpfeil",
+    "ship.concept.05.pfeil",
+    "ship.concept.06.spaehpfeil",
+    "ship.concept.07.karawane",
+    "ship.concept.08.kontor",
+    "ship.concept.09.kurier",
+    "ship.concept.10.vermessungsstern",
+    "ship.concept.11.schuerfer",
+    "ship.concept.12.gassammler",
+    "ship.concept.13.wechselwerk",
+    "ship.concept.14.allrounder",
+    "ship.concept.15.dauerwache",
+    "ship.concept.16.tiefenjaeger",
+    "ship.concept.17.konvoischild",
+    "ship.concept.18.kuestenschwarm",
+    "ship.concept.19.kuestenspeer",
+    "ship.concept.20.tarnessel",
+    "ship.concept.21.glaskanne",
+    "ship.concept.22.salve",
+    "ship.concept.23.aussenpostentank",
+    "ship.concept.24.tanker",
+    "ship.concept.25.kronentraeger",
+    "ship.concept.26.landungsfalke",
+    "ship.concept.27.luftschild",
+    "ship.concept.28.sturmgeleit",
+    "ship.concept.29.minengeleit",
+    "ship.concept.30.minenjaeger",
+    "ship.m2.hauler",
+    "ship.m2.scout",
+    "ship.m2.standard"
+  ],
+  "ship_only_groups": [
+    "ship_02_reparaturwerft",
+    "ship_03_bergungswerft",
+    "ship_05_pfeil",
+    "ship_06_spaehpfeil",
+    "ship_bauschiff",
+    "ship_fregatte",
+    "ship_haendler",
+    "ship_hauler",
+    "ship_jaeger",
+    "ship_kanonenboot",
+    "ship_korvette",
+    "ship_minenabwehr",
+    "ship_multiklass",
+    "ship_schuerfer",
+    "ship_scout",
+    "ship_tanker",
+    "ship_traeger",
+    "ship_zerstoerer"
+  ],
+  "active_reference_jobs": [
+    "scripts/blender/jobs/reference/turret_pulse_s.json",
+    "scripts/blender/jobs/reference/turret_pulse_m.json",
+    "scripts/blender/jobs/reference/turret_pulse_l.json"
+  ],
+  "move_roots": [
+    {
+      "from": "assets/blender/ship_02_reparaturwerft",
+      "to": "assets/assets-old/blender/ship_02_reparaturwerft"
+    },
+    {
+      "from": "assets/runtime/ship_02_reparaturwerft",
+      "to": "assets/assets-old/runtime/ship_02_reparaturwerft"
+    },
+    {
+      "from": "assets/previews/ship_02_reparaturwerft",
+      "to": "assets/assets-old/previews/ship_02_reparaturwerft"
+    },
+    {
+      "from": "assets/manifest.d/ship_02_reparaturwerft",
+      "to": "assets/assets-old/manifest.d/ship_02_reparaturwerft"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_02_reparaturwerft",
+      "to": "scripts/blender/jobs-old/ship_02_reparaturwerft"
+    },
+    {
+      "from": "assets/blender/ship_03_bergungswerft",
+      "to": "assets/assets-old/blender/ship_03_bergungswerft"
+    },
+    {
+      "from": "assets/runtime/ship_03_bergungswerft",
+      "to": "assets/assets-old/runtime/ship_03_bergungswerft"
+    },
+    {
+      "from": "assets/previews/ship_03_bergungswerft",
+      "to": "assets/assets-old/previews/ship_03_bergungswerft"
+    },
+    {
+      "from": "assets/manifest.d/ship_03_bergungswerft",
+      "to": "assets/assets-old/manifest.d/ship_03_bergungswerft"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_03_bergungswerft",
+      "to": "scripts/blender/jobs-old/ship_03_bergungswerft"
+    },
+    {
+      "from": "assets/blender/ship_05_pfeil",
+      "to": "assets/assets-old/blender/ship_05_pfeil"
+    },
+    {
+      "from": "assets/runtime/ship_05_pfeil",
+      "to": "assets/assets-old/runtime/ship_05_pfeil"
+    },
+    {
+      "from": "assets/previews/ship_05_pfeil",
+      "to": "assets/assets-old/previews/ship_05_pfeil"
+    },
+    {
+      "from": "assets/manifest.d/ship_05_pfeil",
+      "to": "assets/assets-old/manifest.d/ship_05_pfeil"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_05_pfeil",
+      "to": "scripts/blender/jobs-old/ship_05_pfeil"
+    },
+    {
+      "from": "assets/blender/ship_06_spaehpfeil",
+      "to": "assets/assets-old/blender/ship_06_spaehpfeil"
+    },
+    {
+      "from": "assets/runtime/ship_06_spaehpfeil",
+      "to": "assets/assets-old/runtime/ship_06_spaehpfeil"
+    },
+    {
+      "from": "assets/previews/ship_06_spaehpfeil",
+      "to": "assets/assets-old/previews/ship_06_spaehpfeil"
+    },
+    {
+      "from": "assets/manifest.d/ship_06_spaehpfeil",
+      "to": "assets/assets-old/manifest.d/ship_06_spaehpfeil"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_06_spaehpfeil",
+      "to": "scripts/blender/jobs-old/ship_06_spaehpfeil"
+    },
+    {
+      "from": "assets/blender/ship_bauschiff",
+      "to": "assets/assets-old/blender/ship_bauschiff"
+    },
+    {
+      "from": "assets/runtime/ship_bauschiff",
+      "to": "assets/assets-old/runtime/ship_bauschiff"
+    },
+    {
+      "from": "assets/previews/ship_bauschiff",
+      "to": "assets/assets-old/previews/ship_bauschiff"
+    },
+    {
+      "from": "assets/manifest.d/ship_bauschiff",
+      "to": "assets/assets-old/manifest.d/ship_bauschiff"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_bauschiff",
+      "to": "scripts/blender/jobs-old/ship_bauschiff"
+    },
+    {
+      "from": "assets/blender/ship_fregatte",
+      "to": "assets/assets-old/blender/ship_fregatte"
+    },
+    {
+      "from": "assets/runtime/ship_fregatte",
+      "to": "assets/assets-old/runtime/ship_fregatte"
+    },
+    {
+      "from": "assets/previews/ship_fregatte",
+      "to": "assets/assets-old/previews/ship_fregatte"
+    },
+    {
+      "from": "assets/manifest.d/ship_fregatte",
+      "to": "assets/assets-old/manifest.d/ship_fregatte"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_fregatte",
+      "to": "scripts/blender/jobs-old/ship_fregatte"
+    },
+    {
+      "from": "assets/blender/ship_haendler",
+      "to": "assets/assets-old/blender/ship_haendler"
+    },
+    {
+      "from": "assets/runtime/ship_haendler",
+      "to": "assets/assets-old/runtime/ship_haendler"
+    },
+    {
+      "from": "assets/previews/ship_haendler",
+      "to": "assets/assets-old/previews/ship_haendler"
+    },
+    {
+      "from": "assets/manifest.d/ship_haendler",
+      "to": "assets/assets-old/manifest.d/ship_haendler"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_haendler",
+      "to": "scripts/blender/jobs-old/ship_haendler"
+    },
+    {
+      "from": "assets/blender/ship_hauler",
+      "to": "assets/assets-old/blender/ship_hauler"
+    },
+    {
+      "from": "assets/runtime/ship_hauler",
+      "to": "assets/assets-old/runtime/ship_hauler"
+    },
+    {
+      "from": "assets/previews/ship_hauler",
+      "to": "assets/assets-old/previews/ship_hauler"
+    },
+    {
+      "from": "assets/manifest.d/ship_hauler",
+      "to": "assets/assets-old/manifest.d/ship_hauler"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_hauler",
+      "to": "scripts/blender/jobs-old/ship_hauler"
+    },
+    {
+      "from": "assets/blender/ship_jaeger",
+      "to": "assets/assets-old/blender/ship_jaeger"
+    },
+    {
+      "from": "assets/runtime/ship_jaeger",
+      "to": "assets/assets-old/runtime/ship_jaeger"
+    },
+    {
+      "from": "assets/previews/ship_jaeger",
+      "to": "assets/assets-old/previews/ship_jaeger"
+    },
+    {
+      "from": "assets/manifest.d/ship_jaeger",
+      "to": "assets/assets-old/manifest.d/ship_jaeger"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_jaeger",
+      "to": "scripts/blender/jobs-old/ship_jaeger"
+    },
+    {
+      "from": "assets/blender/ship_kanonenboot",
+      "to": "assets/assets-old/blender/ship_kanonenboot"
+    },
+    {
+      "from": "assets/runtime/ship_kanonenboot",
+      "to": "assets/assets-old/runtime/ship_kanonenboot"
+    },
+    {
+      "from": "assets/previews/ship_kanonenboot",
+      "to": "assets/assets-old/previews/ship_kanonenboot"
+    },
+    {
+      "from": "assets/manifest.d/ship_kanonenboot",
+      "to": "assets/assets-old/manifest.d/ship_kanonenboot"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_kanonenboot",
+      "to": "scripts/blender/jobs-old/ship_kanonenboot"
+    },
+    {
+      "from": "assets/blender/ship_korvette",
+      "to": "assets/assets-old/blender/ship_korvette"
+    },
+    {
+      "from": "assets/runtime/ship_korvette",
+      "to": "assets/assets-old/runtime/ship_korvette"
+    },
+    {
+      "from": "assets/previews/ship_korvette",
+      "to": "assets/assets-old/previews/ship_korvette"
+    },
+    {
+      "from": "assets/manifest.d/ship_korvette",
+      "to": "assets/assets-old/manifest.d/ship_korvette"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_korvette",
+      "to": "scripts/blender/jobs-old/ship_korvette"
+    },
+    {
+      "from": "assets/blender/ship_minenabwehr",
+      "to": "assets/assets-old/blender/ship_minenabwehr"
+    },
+    {
+      "from": "assets/runtime/ship_minenabwehr",
+      "to": "assets/assets-old/runtime/ship_minenabwehr"
+    },
+    {
+      "from": "assets/previews/ship_minenabwehr",
+      "to": "assets/assets-old/previews/ship_minenabwehr"
+    },
+    {
+      "from": "assets/manifest.d/ship_minenabwehr",
+      "to": "assets/assets-old/manifest.d/ship_minenabwehr"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_minenabwehr",
+      "to": "scripts/blender/jobs-old/ship_minenabwehr"
+    },
+    {
+      "from": "assets/blender/ship_multiklass",
+      "to": "assets/assets-old/blender/ship_multiklass"
+    },
+    {
+      "from": "assets/runtime/ship_multiklass",
+      "to": "assets/assets-old/runtime/ship_multiklass"
+    },
+    {
+      "from": "assets/previews/ship_multiklass",
+      "to": "assets/assets-old/previews/ship_multiklass"
+    },
+    {
+      "from": "assets/manifest.d/ship_multiklass",
+      "to": "assets/assets-old/manifest.d/ship_multiklass"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_multiklass",
+      "to": "scripts/blender/jobs-old/ship_multiklass"
+    },
+    {
+      "from": "assets/blender/ship_schuerfer",
+      "to": "assets/assets-old/blender/ship_schuerfer"
+    },
+    {
+      "from": "assets/runtime/ship_schuerfer",
+      "to": "assets/assets-old/runtime/ship_schuerfer"
+    },
+    {
+      "from": "assets/previews/ship_schuerfer",
+      "to": "assets/assets-old/previews/ship_schuerfer"
+    },
+    {
+      "from": "assets/manifest.d/ship_schuerfer",
+      "to": "assets/assets-old/manifest.d/ship_schuerfer"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_schuerfer",
+      "to": "scripts/blender/jobs-old/ship_schuerfer"
+    },
+    {
+      "from": "assets/blender/ship_scout",
+      "to": "assets/assets-old/blender/ship_scout"
+    },
+    {
+      "from": "assets/runtime/ship_scout",
+      "to": "assets/assets-old/runtime/ship_scout"
+    },
+    {
+      "from": "assets/previews/ship_scout",
+      "to": "assets/assets-old/previews/ship_scout"
+    },
+    {
+      "from": "assets/manifest.d/ship_scout",
+      "to": "assets/assets-old/manifest.d/ship_scout"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_scout",
+      "to": "scripts/blender/jobs-old/ship_scout"
+    },
+    {
+      "from": "assets/blender/ship_tanker",
+      "to": "assets/assets-old/blender/ship_tanker"
+    },
+    {
+      "from": "assets/runtime/ship_tanker",
+      "to": "assets/assets-old/runtime/ship_tanker"
+    },
+    {
+      "from": "assets/previews/ship_tanker",
+      "to": "assets/assets-old/previews/ship_tanker"
+    },
+    {
+      "from": "assets/manifest.d/ship_tanker",
+      "to": "assets/assets-old/manifest.d/ship_tanker"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_tanker",
+      "to": "scripts/blender/jobs-old/ship_tanker"
+    },
+    {
+      "from": "assets/blender/ship_traeger",
+      "to": "assets/assets-old/blender/ship_traeger"
+    },
+    {
+      "from": "assets/runtime/ship_traeger",
+      "to": "assets/assets-old/runtime/ship_traeger"
+    },
+    {
+      "from": "assets/previews/ship_traeger",
+      "to": "assets/assets-old/previews/ship_traeger"
+    },
+    {
+      "from": "assets/manifest.d/ship_traeger",
+      "to": "assets/assets-old/manifest.d/ship_traeger"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_traeger",
+      "to": "scripts/blender/jobs-old/ship_traeger"
+    },
+    {
+      "from": "assets/blender/ship_zerstoerer",
+      "to": "assets/assets-old/blender/ship_zerstoerer"
+    },
+    {
+      "from": "assets/runtime/ship_zerstoerer",
+      "to": "assets/assets-old/runtime/ship_zerstoerer"
+    },
+    {
+      "from": "assets/previews/ship_zerstoerer",
+      "to": "assets/assets-old/previews/ship_zerstoerer"
+    },
+    {
+      "from": "assets/manifest.d/ship_zerstoerer",
+      "to": "assets/assets-old/manifest.d/ship_zerstoerer"
+    },
+    {
+      "from": "scripts/blender/jobs/ship_zerstoerer",
+      "to": "scripts/blender/jobs-old/ship_zerstoerer"
+    },
+    {
+      "from": "assets/blender/reference/ship.m2.standard.blend",
+      "to": "assets/assets-old/blender/reference/ship.m2.standard.blend"
+    },
+    {
+      "from": "assets/manifest.d/reference/ship.m2.standard.assembly-audit.json",
+      "to": "assets/assets-old/manifest.d/reference/ship.m2.standard.assembly-audit.json"
+    },
+    {
+      "from": "assets/manifest.d/reference/ship.m2.standard.asset.json",
+      "to": "assets/assets-old/manifest.d/reference/ship.m2.standard.asset.json"
+    },
+    {
+      "from": "assets/previews/reference/ship.m2.standard.debug_collision.png",
+      "to": "assets/assets-old/previews/reference/ship.m2.standard.debug_collision.png"
+    },
+    {
+      "from": "assets/previews/reference/ship.m2.standard.debug_hardpoints.png",
+      "to": "assets/assets-old/previews/reference/ship.m2.standard.debug_hardpoints.png"
+    },
+    {
+      "from": "assets/previews/reference/ship.m2.standard.side.png",
+      "to": "assets/assets-old/previews/reference/ship.m2.standard.side.png"
+    },
+    {
+      "from": "assets/previews/reference/ship.m2.standard.three_quarter.png",
+      "to": "assets/assets-old/previews/reference/ship.m2.standard.three_quarter.png"
+    },
+    {
+      "from": "assets/runtime/reference/ship.m2.standard.lod0.glb",
+      "to": "assets/assets-old/runtime/reference/ship.m2.standard.lod0.glb"
+    },
+    {
+      "from": "assets/runtime/reference/ship.m2.standard.lod1.glb",
+      "to": "assets/assets-old/runtime/reference/ship.m2.standard.lod1.glb"
+    },
+    {
+      "from": "assets/runtime/reference/ship.m2.standard.lod2.glb",
+      "to": "assets/assets-old/runtime/reference/ship.m2.standard.lod2.glb"
+    },
+    {
+      "from": "assets/runtime/reference/ship.m2.standard_collision.glb",
+      "to": "assets/assets-old/runtime/reference/ship.m2.standard_collision.glb"
+    },
+    {
+      "from": "scripts/blender/jobs/reference/ship_m2_standard.json",
+      "to": "scripts/blender/jobs-old/reference/ship_m2_standard.json"
+    }
+  ],
+  "file_count": 483,
+  "files": [
+    {
+      "original_path": "assets/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend",
+      "archived_path": "assets/assets-old/blender/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.blend",
+      "bytes": 2515424,
+      "sha256": "f9dc7450f0c7136157e141a44066ced56de0e2532229aa8ea0891484d05dc526"
+    },
+    {
+      "original_path": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod0.glb",
+      "bytes": 203212,
+      "sha256": "4890b2be4151a2a46dad565dbac09edce8c20c808b5a13ea77f39da01d802afe"
+    },
+    {
+      "original_path": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod1.glb",
+      "bytes": 143324,
+      "sha256": "5f6dbf4b77830f4a9b670c9713893420719e0ae3baca0234cfc8e162329c7c2d"
+    },
+    {
+      "original_path": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.lod2.glb",
+      "bytes": 97792,
+      "sha256": "0098b06b64d100748e5308a4066f56e7100fe2bca184ddb4371705fa7bbd8698"
+    },
+    {
+      "original_path": "assets/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_02_reparaturwerft/ship.concept.02.reparaturwerft_collision.glb",
+      "bytes": 7524,
+      "sha256": "610d65f215ec0018e9c852646145bb68d30581fde4679df6ffedb2fb3a1659e2"
+    },
+    {
+      "original_path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_collision.png",
+      "bytes": 239481,
+      "sha256": "2741a61238b12c7781ce4c69eacc2e62c051935502d5d59283ba3bd004bbf703"
+    },
+    {
+      "original_path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.debug_hardpoints.png",
+      "bytes": 265882,
+      "sha256": "2da439222d6dfb39773d596ee99c48c77936efb169964a42602ffce0d28166cc"
+    },
+    {
+      "original_path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.side.png",
+      "archived_path": "assets/assets-old/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.side.png",
+      "bytes": 252710,
+      "sha256": "320305f07e7e4f175ad6f91a1d67292d2b4e248b89b48bed8bb2e3ab2585904c"
+    },
+    {
+      "original_path": "assets/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.three_quarter.png",
+      "bytes": 277393,
+      "sha256": "94771dddea8db22614a33ff56fd46e695d52614f42f1baab3caf4bd92796cd12"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_02_reparaturwerft/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_02_reparaturwerft/manifest.json",
+      "bytes": 24753,
+      "sha256": "7a2032cf66fc7a72a1303399c6deea57aa3d4f014bf8541ae69b3140707334c8"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_02_reparaturwerft/ship.concept.02.reparaturwerft.asset.json",
+      "bytes": 21997,
+      "sha256": "9bb10951439a35e7fa6a2edd01ca116962c12a6a129c698187fa070ac19ded7f"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_02_reparaturwerft/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_02_reparaturwerft/source-verification.json",
+      "bytes": 14009,
+      "sha256": "b7d590bf4abca280eb95a04b364c6286d6deb326e34872aa2f110c96d15b008a"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_02_reparaturwerft/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_02_reparaturwerft/verification.json",
+      "bytes": 62481,
+      "sha256": "e0d5684e778e85f7650eeb39d219dcc39098119399d0e2ef110346e56744196b"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_02_reparaturwerft/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_02_reparaturwerft/visual-review.json",
+      "bytes": 1735,
+      "sha256": "59c932cf15a5ecff499a8e971174b82215c0848bc0e61f0063f3e7212c1a08fc"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_02_reparaturwerft/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_02_reparaturwerft/builders.py",
+      "bytes": 5388,
+      "sha256": "29d07b1ae7d7cf6bf2c0351d9ba17faea9a599c8979aa56b67b981887abb94a1"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_02_reparaturwerft/catalog.py",
+      "archived_path": "scripts/blender/jobs-old/ship_02_reparaturwerft/catalog.py",
+      "bytes": 22915,
+      "sha256": "01ade2c96e35860aa3b4755f4f6d29483002c989467359f23c023a7bcdf85fc5"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_02_reparaturwerft/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_02_reparaturwerft/group.json",
+      "bytes": 222,
+      "sha256": "b4ad5319b812c38843383caea0a9ca2e4e15614b6261ea177a3bd420ea8d6c5b"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_02_reparaturwerft/ship_concept_02_reparaturwerft.json",
+      "archived_path": "scripts/blender/jobs-old/ship_02_reparaturwerft/ship_concept_02_reparaturwerft.json",
+      "bytes": 23817,
+      "sha256": "3e7b2f41143995b46fd521053d5eb60d7030e69538d2b5c73a6329ded325962a"
+    },
+    {
+      "original_path": "assets/blender/ship_03_bergungswerft/ship.concept.03.bergungswerft.blend",
+      "archived_path": "assets/assets-old/blender/ship_03_bergungswerft/ship.concept.03.bergungswerft.blend",
+      "bytes": 2504452,
+      "sha256": "7cfedb8e8ef6dadb2b61af6953a9b9d8c459a4b069b6f1685ba7c68fc0c8ff6c"
+    },
+    {
+      "original_path": "assets/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft.lod0.glb",
+      "bytes": 185556,
+      "sha256": "21be814af51d43fb8d0fb1c4a0a1080f3ca405622bdd349caf480d7cb3f1597b"
+    },
+    {
+      "original_path": "assets/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft.lod1.glb",
+      "bytes": 138828,
+      "sha256": "65d5988468fd785cc8d5a15ca5aea7ff162833c589b254bff9f20a088c5945f6"
+    },
+    {
+      "original_path": "assets/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft.lod2.glb",
+      "bytes": 94764,
+      "sha256": "ef1cff44a1e0f4bcdb870a46571540976ae3c4c1e3571373aa2545b59fea04b1"
+    },
+    {
+      "original_path": "assets/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_03_bergungswerft/ship.concept.03.bergungswerft_collision.glb",
+      "bytes": 7460,
+      "sha256": "8e2a9472526f1f9a69283321635c01f30f4c6db87621f12a5ce3bf872dc04863"
+    },
+    {
+      "original_path": "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_collision.png",
+      "bytes": 246346,
+      "sha256": "569d90493d509603d22d86eb18fc61a93dc62be3f6330d46e718e22e841413e0"
+    },
+    {
+      "original_path": "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.debug_hardpoints.png",
+      "bytes": 260338,
+      "sha256": "ede7d5cf677e9b9cd11a9396863f214db1883e5cf44598ee93ef765910f34ad4"
+    },
+    {
+      "original_path": "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.side.png",
+      "archived_path": "assets/assets-old/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.side.png",
+      "bytes": 227623,
+      "sha256": "df8d0783079a004a06e4ffa2397d25a48d88d95536bc33bf87246e2eb6f46318"
+    },
+    {
+      "original_path": "assets/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_03_bergungswerft/ship.concept.03.bergungswerft.three_quarter.png",
+      "bytes": 254147,
+      "sha256": "6af56eeb8ffa55f4324c3a8bceb9d405caf51559994ba9dcd25f6113dfbca2fc"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_03_bergungswerft/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_03_bergungswerft/manifest.json",
+      "bytes": 24347,
+      "sha256": "d4d1f9ad04d17453570e75df661d50084ec82168beb50f0fc49c4bdd47ee581e"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_03_bergungswerft/ship.concept.03.bergungswerft.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_03_bergungswerft/ship.concept.03.bergungswerft.asset.json",
+      "bytes": 21450,
+      "sha256": "d0b20be061b839d7e9d4169b6a94d76e020bdc4786aef91f996ea3fc8d9448a3"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_03_bergungswerft/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_03_bergungswerft/source-verification.json",
+      "bytes": 13974,
+      "sha256": "36e70f65d69ed78fbc7ecff26906a02167841f2c663ac2f6b303a9cea84c0c00"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_03_bergungswerft/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_03_bergungswerft/verification.json",
+      "bytes": 62026,
+      "sha256": "9a6625c3012d5c2187d4dd77234ae6d6182e35f118ece3f9e38f9007b5235bbc"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_03_bergungswerft/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_03_bergungswerft/visual-review.json",
+      "bytes": 1718,
+      "sha256": "a99707fd1b2946b2b98ef3227015e3b582c943bd9ef2e99d887f5ddc0e022968"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_03_bergungswerft/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_03_bergungswerft/builders.py",
+      "bytes": 7468,
+      "sha256": "568008e8262ef054b6b19b74deac5e3dd5390a3e90b3c860141f1b0d595f420a"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_03_bergungswerft/catalog.py",
+      "archived_path": "scripts/blender/jobs-old/ship_03_bergungswerft/catalog.py",
+      "bytes": 24799,
+      "sha256": "83e3eebe3da5cfa59a713278c34e3e666c7ab42882496e33e69713471a2dd684"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_03_bergungswerft/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_03_bergungswerft/group.json",
+      "bytes": 218,
+      "sha256": "44ecf0e375cde0453ce8d48a1ecca4bf8c3671f908525059f173998ce82283d7"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_03_bergungswerft/ship.concept.03.bergungswerft.json",
+      "archived_path": "scripts/blender/jobs-old/ship_03_bergungswerft/ship.concept.03.bergungswerft.json",
+      "bytes": 26459,
+      "sha256": "d7342e0bcbc5640df2b9255ccb0cc13b30107806f615cd9a4f8f07ce72070738"
+    },
+    {
+      "original_path": "assets/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
+      "archived_path": "assets/assets-old/blender/ship_05_pfeil/ship.concept.05.pfeil.blend",
+      "bytes": 2101088,
+      "sha256": "70eafc6f005d68a76b302144ffd2c2f918789847d984d9f1161d0de46b4e8dd4"
+    },
+    {
+      "original_path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod0.glb",
+      "bytes": 173028,
+      "sha256": "85e419df9348545c12bd319034b07e3a48cfc11cf479dae09461c664f8ee7dfc"
+    },
+    {
+      "original_path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod1.glb",
+      "bytes": 126636,
+      "sha256": "2401c96d1b2322692ee139269c81b6fc3f60867c8562bd4755a88c4cac4a788d"
+    },
+    {
+      "original_path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_05_pfeil/ship.concept.05.pfeil.lod2.glb",
+      "bytes": 85864,
+      "sha256": "6b095935d48d820d89cc26bd4c8deed6acb0830e3f62fdeec54271e3b5d7e222"
+    },
+    {
+      "original_path": "assets/runtime/ship_05_pfeil/ship.concept.05.pfeil_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_05_pfeil/ship.concept.05.pfeil_collision.glb",
+      "bytes": 7356,
+      "sha256": "f3e7084472302e50a73d915f20dd1a123cc2e39b8eb49d48baeb57cf455506f8"
+    },
+    {
+      "original_path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_collision.png",
+      "bytes": 223933,
+      "sha256": "dc91bef40c6fcf52eb674c3cb516be12bd48d1724b87b9361f95f71a475e2aac"
+    },
+    {
+      "original_path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_05_pfeil/ship.concept.05.pfeil.debug_hardpoints.png",
+      "bytes": 255629,
+      "sha256": "09224c65c1ff0e7585b437c33243395cdad961695f8e6ef1f6657a90c8842448"
+    },
+    {
+      "original_path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.side.png",
+      "archived_path": "assets/assets-old/previews/ship_05_pfeil/ship.concept.05.pfeil.side.png",
+      "bytes": 235719,
+      "sha256": "92fc483477015c786babd663b051978ab5158fe658eb08ce26b5ef574cd1a194"
+    },
+    {
+      "original_path": "assets/previews/ship_05_pfeil/ship.concept.05.pfeil.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_05_pfeil/ship.concept.05.pfeil.three_quarter.png",
+      "bytes": 261320,
+      "sha256": "86abf0221808dde6cf5a06f786d1b331a38e34a10201cc6e5e35f8649f407692"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_05_pfeil/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_05_pfeil/manifest.json",
+      "bytes": 24770,
+      "sha256": "862c96680a6544792bcc27d3922e1c7e15f90a9b9183e6fc2b7d3aff158fac5a"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_05_pfeil/ship.concept.05.pfeil.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_05_pfeil/ship.concept.05.pfeil.asset.json",
+      "bytes": 20850,
+      "sha256": "c7f5faf04f8a5a3ebbc7f952c49b1bf75f6c2152fe35bde15226bc915d2bb133"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_05_pfeil/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_05_pfeil/source-verification.json",
+      "bytes": 11605,
+      "sha256": "326595a366f2decdf6000ea6f659ecc82b0ad96b2985c87446c396cbf9223830"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_05_pfeil/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_05_pfeil/verification.json",
+      "bytes": 34197,
+      "sha256": "eceb905f2e112275275f8fe0d6f454e14f623ddd4b6eb1f0e209b604eae05cb1"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_05_pfeil/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_05_pfeil/visual-review.json",
+      "bytes": 1415,
+      "sha256": "63406857bc2ed148bc2797a5bf16712997e2251fca9a4c18992ac71206d72895"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_05_pfeil/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_05_pfeil/builders.py",
+      "bytes": 34139,
+      "sha256": "d56114dde19fa134b3d341f20a5715b9947d3f17ad96530243831447faf1d927"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_05_pfeil/catalog.py",
+      "archived_path": "scripts/blender/jobs-old/ship_05_pfeil/catalog.py",
+      "bytes": 9540,
+      "sha256": "51799227afa81969f60b6bd7c02053e5f83e75207dae6846627a3b6af70e5e8c"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_05_pfeil/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_05_pfeil/group.json",
+      "bytes": 186,
+      "sha256": "2b169f51d18df3f68d43dfac203e01b2a66e9bfdd9e51dc27f581ebc085dfaed"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_05_pfeil/ship.concept.05.pfeil.json",
+      "archived_path": "scripts/blender/jobs-old/ship_05_pfeil/ship.concept.05.pfeil.json",
+      "bytes": 18649,
+      "sha256": "23c473079ba357d9a46d7c44ccee21da6411332a6bb446a37ce684eb02d30fbf"
+    },
+    {
+      "original_path": "assets/blender/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.blend",
+      "archived_path": "assets/assets-old/blender/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.blend",
+      "bytes": 2980916,
+      "sha256": "defd1f829ffa18038c27615e902c0a1bf9efb6add914f719c7df0fd73253326d"
+    },
+    {
+      "original_path": "assets/runtime/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.lod0.glb",
+      "bytes": 220348,
+      "sha256": "7efc1909ceb74f4c22d611571ca1c15140b807d967d1cb30a37161a8f9ce17ac"
+    },
+    {
+      "original_path": "assets/runtime/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.lod1.glb",
+      "bytes": 176672,
+      "sha256": "94f5b874dbe73d795a574a802f6329c2c3abea20e5942d901e0d24930bb7fb4b"
+    },
+    {
+      "original_path": "assets/runtime/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.lod2.glb",
+      "bytes": 97152,
+      "sha256": "f398f73f00426bc0713bbcb9dc9f01479fcba28908bd2048a19a38d19fa4e853"
+    },
+    {
+      "original_path": "assets/runtime/ship_06_spaehpfeil/ship.concept.06.spaehpfeil_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_06_spaehpfeil/ship.concept.06.spaehpfeil_collision.glb",
+      "bytes": 7436,
+      "sha256": "7d07f029eceaf93261ecc6609564a8720fcef0799380d4a256131b61e2af8a4b"
+    },
+    {
+      "original_path": "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.debug_collision.png",
+      "bytes": 228756,
+      "sha256": "e3af206e94a0f1bf92d2ebf3a85cc14471dae1a8a7a6e00f4ead3635fb323e94"
+    },
+    {
+      "original_path": "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.debug_hardpoints.png",
+      "bytes": 231587,
+      "sha256": "fe79819994416afce79d41137331a15d804057dca9077018f483e08ba54fa370"
+    },
+    {
+      "original_path": "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.side.png",
+      "archived_path": "assets/assets-old/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.side.png",
+      "bytes": 253752,
+      "sha256": "b03f21e6ef8b4858fa423158a7ede56aba9a82687f44e2ce142194c8ee48e050"
+    },
+    {
+      "original_path": "assets/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.three_quarter.png",
+      "bytes": 232678,
+      "sha256": "f5e8160ccb4e189d4e7f6ddad4594334ac8dd9d229faa2d5bc9af41a67342205"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_06_spaehpfeil/completion-report.md",
+      "archived_path": "assets/assets-old/manifest.d/ship_06_spaehpfeil/completion-report.md",
+      "bytes": 14893,
+      "sha256": "5fb4997a7fb213d0c5f671c9cad3408c82a7d2d8f6bddf68c2e874e6b728cad6"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_06_spaehpfeil/integrity-checks.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_06_spaehpfeil/integrity-checks.json",
+      "bytes": 6134,
+      "sha256": "aaa4c50e7e2b5e34aa6f3a6212d3e98eb4fd9b044c9b25aa56ee57cadd5450de"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_06_spaehpfeil/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_06_spaehpfeil/manifest.json",
+      "bytes": 26374,
+      "sha256": "f374bf5dc8f1fc2d06f5079eda64f56b6829da6f5716e990febeef3d0e3f9765"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.asset.json",
+      "bytes": 22220,
+      "sha256": "60a2267ea4a3a59be002aaae49f94dab85bdc2275063bb39d2387efe41b3d175"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_06_spaehpfeil/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_06_spaehpfeil/source-verification.json",
+      "bytes": 21401,
+      "sha256": "135a9cde780604647e068af4122e13bee52a8e21153a14cc00845b8fd023c4c6"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_06_spaehpfeil/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_06_spaehpfeil/verification.json",
+      "bytes": 48525,
+      "sha256": "bf6f7100abb74b603e73620fb01060652bebe25f91a0aa32de976f87001718e4"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_06_spaehpfeil/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_06_spaehpfeil/visual-review.json",
+      "bytes": 1500,
+      "sha256": "3b77f13c8cd91cb9986a0b38c9e496b861a61f1d5c4043a0f52cddd50546cab4"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_06_spaehpfeil/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_06_spaehpfeil/builders.py",
+      "bytes": 40952,
+      "sha256": "d200aa98ff13a639cb2800b5f8db68f0f100e0bc6e947ab5ce411e44f79fdf15"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_06_spaehpfeil/catalog.py",
+      "archived_path": "scripts/blender/jobs-old/ship_06_spaehpfeil/catalog.py",
+      "bytes": 8437,
+      "sha256": "c416edb38e0fa8643b7e0e1378e6bf7857e48c35dedeaa77295e78de7a7e75df"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_06_spaehpfeil/design_notes.md",
+      "archived_path": "scripts/blender/jobs-old/ship_06_spaehpfeil/design_notes.md",
+      "bytes": 7294,
+      "sha256": "6d5c4e89b22d9c410b64e9f9644cfce1281b811cf8df61ee052d57dde7032a6c"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_06_spaehpfeil/enrich_manifest.py",
+      "archived_path": "scripts/blender/jobs-old/ship_06_spaehpfeil/enrich_manifest.py",
+      "bytes": 4428,
+      "sha256": "0ad771dfad283a5f5180cdb3e0aa158ceba85a7ded6b981d407ce07ce382f033"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_06_spaehpfeil/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_06_spaehpfeil/group.json",
+      "bytes": 206,
+      "sha256": "f6b71b91589171385ff9e16eb578307fd0c607d393deb6931c824874c68201c2"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_06_spaehpfeil/integrity_checks.py",
+      "archived_path": "scripts/blender/jobs-old/ship_06_spaehpfeil/integrity_checks.py",
+      "bytes": 20210,
+      "sha256": "0f17349305353178a9fbef87598838d5910de601c234754c6ce8839653c79e2f"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.json",
+      "archived_path": "scripts/blender/jobs-old/ship_06_spaehpfeil/ship.concept.06.spaehpfeil.json",
+      "bytes": 24535,
+      "sha256": "d5b4af659cd1e2ab0a4f50d7bbc09c5c496606247a7297689f815c2dee6f5a61"
+    },
+    {
+      "original_path": "assets/blender/ship_bauschiff/ship.concept.01.werft.blend",
+      "archived_path": "assets/assets-old/blender/ship_bauschiff/ship.concept.01.werft.blend",
+      "bytes": 2408280,
+      "sha256": "84856a32c693d0bc1ddd9df16bf49ffe4ae2343f2a607cfa36385891a7907cc0"
+    },
+    {
+      "original_path": "assets/runtime/ship_bauschiff/ship.concept.01.werft.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_bauschiff/ship.concept.01.werft.lod0.glb",
+      "bytes": 174504,
+      "sha256": "bf330e51c3ff8aea61526ec3cdfa635369513cd8b014e80194f7733300a7d5bb"
+    },
+    {
+      "original_path": "assets/runtime/ship_bauschiff/ship.concept.01.werft.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_bauschiff/ship.concept.01.werft.lod1.glb",
+      "bytes": 136324,
+      "sha256": "168397a328004105f6344390ff334157681d5b952f061f6bee07d96b9f8e36b1"
+    },
+    {
+      "original_path": "assets/runtime/ship_bauschiff/ship.concept.01.werft.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_bauschiff/ship.concept.01.werft.lod2.glb",
+      "bytes": 97228,
+      "sha256": "2bdea4265d0ccdef619599d4b90d274dd1ad002bc4a360cc53d9a7fc4129ab60"
+    },
+    {
+      "original_path": "assets/runtime/ship_bauschiff/ship.concept.01.werft_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_bauschiff/ship.concept.01.werft_collision.glb",
+      "bytes": 7360,
+      "sha256": "117fb56e12cf74d9bcd0e14dc0009f74a41d599a24f6f46c7817dde674e70019"
+    },
+    {
+      "original_path": "assets/previews/ship_bauschiff/ship.concept.01.werft.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_bauschiff/ship.concept.01.werft.debug_collision.png",
+      "bytes": 237393,
+      "sha256": "b09d17e7604ec736f4a7fcdefb7bf2c61c59409b0eb677fc75258d262a016bf8"
+    },
+    {
+      "original_path": "assets/previews/ship_bauschiff/ship.concept.01.werft.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_bauschiff/ship.concept.01.werft.debug_hardpoints.png",
+      "bytes": 269865,
+      "sha256": "122e41b00023c0111680f9be7b077fcc220f7db71ddcbd49cbb4d9609747f9d7"
+    },
+    {
+      "original_path": "assets/previews/ship_bauschiff/ship.concept.01.werft.side.png",
+      "archived_path": "assets/assets-old/previews/ship_bauschiff/ship.concept.01.werft.side.png",
+      "bytes": 252077,
+      "sha256": "41c2bee80287b6664bd00579a9658e7c54eee4fa31439595b7df30a6e804a89e"
+    },
+    {
+      "original_path": "assets/previews/ship_bauschiff/ship.concept.01.werft.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_bauschiff/ship.concept.01.werft.three_quarter.png",
+      "bytes": 277966,
+      "sha256": "15e90304f73a75686827c44286608b83f575ae63a6190cb8d5bd0895d971efb7"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_bauschiff/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_bauschiff/manifest.json",
+      "bytes": 22498,
+      "sha256": "9e171dc3bbef80ff34ea5438f5d6a164bb6b6e1936dbd520ee5fcf9273745d9c"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_bauschiff/ship.concept.01.werft.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_bauschiff/ship.concept.01.werft.asset.json",
+      "bytes": 20003,
+      "sha256": "dfb22584065cc70986499c41d5de972ce00112438bf4bde4e5ccb911525a330d"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_bauschiff/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_bauschiff/source-verification.json",
+      "bytes": 12519,
+      "sha256": "be0a13a2113b46cf8810663a4b0306ce19f78c04a04edd888751da9936d36a93"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_bauschiff/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_bauschiff/verification.json",
+      "bytes": 51964,
+      "sha256": "f535112008e77eed18b8d7d15db6b1f623857758b14f5170947a58e283908720"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_bauschiff/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_bauschiff/visual-review.json",
+      "bytes": 1591,
+      "sha256": "6034a4d99c3b506408eb54989fddfee827c14c22de417657e1efe76b1f82bbef"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_bauschiff/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_bauschiff/builders.py",
+      "bytes": 6865,
+      "sha256": "c87bc02d4ecc3f8ea02594aa37eda60d838cfb1f89d75ec18711626fc41abc72"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_bauschiff/catalog.py",
+      "archived_path": "scripts/blender/jobs-old/ship_bauschiff/catalog.py",
+      "bytes": 19692,
+      "sha256": "e7143a94f5692afe38fc482f0978b0c1ced5658a20e69ff6246a2dacd1e1a07f"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_bauschiff/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_bauschiff/group.json",
+      "bytes": 189,
+      "sha256": "a9a29759a18e7e4b9106d477c331d0c0880dd86a2564414540f5a7848c8c2769"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_bauschiff/ship_concept_01_werft.json",
+      "archived_path": "scripts/blender/jobs-old/ship_bauschiff/ship_concept_01_werft.json",
+      "bytes": 19309,
+      "sha256": "2154e92449920e94757478bc61d355991d87fc2c9e0c6fa96db3ebb72611276d"
+    },
+    {
+      "original_path": "assets/blender/ship_fregatte/ship.concept.15.dauerwache.blend",
+      "archived_path": "assets/assets-old/blender/ship_fregatte/ship.concept.15.dauerwache.blend",
+      "bytes": 2941892,
+      "sha256": "364082d959186653cdd1571047ebc8f4aed98d8a4fad80e3ca173fe9bec8d05e"
+    },
+    {
+      "original_path": "assets/blender/ship_fregatte/ship.concept.16.tiefenjaeger.blend",
+      "archived_path": "assets/assets-old/blender/ship_fregatte/ship.concept.16.tiefenjaeger.blend",
+      "bytes": 2654940,
+      "sha256": "60df203124271dba34d9295913f0a55b5c1f23fb124da561afdc6ece5aee7338"
+    },
+    {
+      "original_path": "assets/blender/ship_fregatte/ship.concept.17.konvoischild.blend",
+      "archived_path": "assets/assets-old/blender/ship_fregatte/ship.concept.17.konvoischild.blend",
+      "bytes": 2569720,
+      "sha256": "5db4140262f5bfb71ef87f78f6fac4ccfad5f855e466b315413ba2cd1ace62e4"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.15.dauerwache.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.15.dauerwache.lod0.glb",
+      "bytes": 219892,
+      "sha256": "646c70f87e8a2842b1668a25dd8c9d6d075430f2a80e647dfc72fced59f8582e"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.15.dauerwache.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.15.dauerwache.lod1.glb",
+      "bytes": 159084,
+      "sha256": "7d16a363d149234b53bf4908ec45cd7aad0e5afa6180cbe9f61da1f5bd2c7447"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.15.dauerwache.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.15.dauerwache.lod2.glb",
+      "bytes": 120452,
+      "sha256": "738f7a30422a308085e41f3fa490bc2de867765a58cff77280a7800a06277216"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.15.dauerwache_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.15.dauerwache_collision.glb",
+      "bytes": 7444,
+      "sha256": "39b07d9f9e9542dde7891d8ecdc48742110775c71de1ccd18e8b6a6232c3e129"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.16.tiefenjaeger.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.16.tiefenjaeger.lod0.glb",
+      "bytes": 167500,
+      "sha256": "800641cdff5e61b86e061cb7c63a2b2a249d2c9aaf4edd4bd929959e59e7e8d4"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.16.tiefenjaeger.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.16.tiefenjaeger.lod1.glb",
+      "bytes": 132352,
+      "sha256": "c666f3ac49b8608e6591471ce4ef86a48391837f0edeaf7199acfd24671f54a4"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.16.tiefenjaeger.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.16.tiefenjaeger.lod2.glb",
+      "bytes": 101320,
+      "sha256": "a1accafa27d465dd7d474b3f7c6168fc27dde557680fc22490f06dbf6f55c280"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.16.tiefenjaeger_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.16.tiefenjaeger_collision.glb",
+      "bytes": 7512,
+      "sha256": "e3fc811602fef3a1f92c14b10ec6c30c4e5e60155a95ca29f19ff4eb952a194c"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.17.konvoischild.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.17.konvoischild.lod0.glb",
+      "bytes": 201920,
+      "sha256": "161b0b400c7b2011c1d4990d924df8b33ce6564746ba67cfd23791e165b1c9ed"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.17.konvoischild.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.17.konvoischild.lod1.glb",
+      "bytes": 142300,
+      "sha256": "9d0b9388ce55915a37cedfae696f58afe297ca69ebcfe445bf5a2479e8c563f6"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.17.konvoischild.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.17.konvoischild.lod2.glb",
+      "bytes": 105784,
+      "sha256": "261644e8d7021183957addc1fd51cafbc2f17ec5d44f36ae43fb1a53e08e578e"
+    },
+    {
+      "original_path": "assets/runtime/ship_fregatte/ship.concept.17.konvoischild_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_fregatte/ship.concept.17.konvoischild_collision.glb",
+      "bytes": 7496,
+      "sha256": "d3c45481cac06bd8464d4f06b87ac2dde472a59efdc97c90382aa8c3228702a1"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.15.dauerwache.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.15.dauerwache.debug_collision.png",
+      "bytes": 240133,
+      "sha256": "34942256a3b72d2c157d3880f88ad835c223371b18044c9ec4a33b06a9d15492"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.15.dauerwache.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.15.dauerwache.debug_hardpoints.png",
+      "bytes": 274391,
+      "sha256": "42388def7bbf37b92c2cd289fab2244789471d10ba4587b495477ce85f184e63"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.15.dauerwache.side.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.15.dauerwache.side.png",
+      "bytes": 245931,
+      "sha256": "789e383f266cb980dfb07cd30b84fb9de72ded1cff4fe75a336a4c34a97f6ef2"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.15.dauerwache.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.15.dauerwache.three_quarter.png",
+      "bytes": 258788,
+      "sha256": "c538119838fb1a405a2e018757b343ec921fa7a6709c72929b9c7ef6e03447bf"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.16.tiefenjaeger.debug_collision.png",
+      "bytes": 232266,
+      "sha256": "73819c7726280396304064974d9098a66b09d1fe2b897bb89d4de1cf66babe11"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.16.tiefenjaeger.debug_hardpoints.png",
+      "bytes": 268925,
+      "sha256": "cdb2a2ea64616ffa29d12b48c7aab001b882e9c8e2c9b547f74e1c6aff4eddcd"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.side.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.16.tiefenjaeger.side.png",
+      "bytes": 271110,
+      "sha256": "232af88174f90ff055520c1dd71cde060a8f340d5700fc2e6d2b893eb396c59c"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.16.tiefenjaeger.three_quarter.png",
+      "bytes": 265238,
+      "sha256": "97ea06b5af4bb377f641cd84161759eacae45d96da96c70e64f2e66a8384b7a4"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.17.konvoischild.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.17.konvoischild.debug_collision.png",
+      "bytes": 235092,
+      "sha256": "0dc67784bdeec8f5e6bcdf70e949e59c98bab757656061b6a48bd365d50453da"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.17.konvoischild.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.17.konvoischild.debug_hardpoints.png",
+      "bytes": 264832,
+      "sha256": "de4c86d270bd55091eb0e99b46e26e7aa812a5384338f8b8e99b0b65edf295fe"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.17.konvoischild.side.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.17.konvoischild.side.png",
+      "bytes": 247967,
+      "sha256": "0e9da6f4a08129d1dcae3db0a37fdadd814a952dbaf7363a0c5527488c24a18a"
+    },
+    {
+      "original_path": "assets/previews/ship_fregatte/ship.concept.17.konvoischild.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_fregatte/ship.concept.17.konvoischild.three_quarter.png",
+      "bytes": 253994,
+      "sha256": "1bf10dd050b7cdf826d6372c92747ae6b350c7e6ff7fecbd5b21feb7a590519f"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_fregatte/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_fregatte/manifest.json",
+      "bytes": 64320,
+      "sha256": "9dea204d1974b0006bc6aa66b7c60424bb2e556f786d2fefcce0b9718d83166a"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_fregatte/ship.concept.15.dauerwache.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_fregatte/ship.concept.15.dauerwache.asset.json",
+      "bytes": 19339,
+      "sha256": "7045179db57237ec4ecc6978362ef75398c9313126136629282ad5dc52e6162b"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_fregatte/ship.concept.16.tiefenjaeger.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_fregatte/ship.concept.16.tiefenjaeger.asset.json",
+      "bytes": 19431,
+      "sha256": "6a902b92b2cdf585893ad6fd4648357778a3973b4abc54a6a1822a4032cb7a9e"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_fregatte/ship.concept.17.konvoischild.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_fregatte/ship.concept.17.konvoischild.asset.json",
+      "bytes": 18345,
+      "sha256": "82ea77340c0b2887191170782d99c979dabcab3d6ffa38b0d77dfb52501e6d29"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_fregatte/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_fregatte/source-verification.json",
+      "bytes": 46965,
+      "sha256": "c6c571b1d774899499537734acc7a12d7a0b6be72a95aa6e13fdc382ac02b582"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_fregatte/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_fregatte/verification.json",
+      "bytes": 201447,
+      "sha256": "c8e7daf306731f0536f62d50f37cdafccd9631ac0c1866bcc2fff2822100300f"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_fregatte/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_fregatte/visual-review.json",
+      "bytes": 3494,
+      "sha256": "e06777bb8394a92a1724175870e0912e0e6abb71840cec62270fb2dce403c298"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_fregatte/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_fregatte/builders.py",
+      "bytes": 7111,
+      "sha256": "6d8c9e6f4f9f1ec8529e87ac8d8f698b584a6438a9fb174183e628db7c6ddb46"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_fregatte/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_fregatte/group.json",
+      "bytes": 343,
+      "sha256": "2073efc69649319439d059f19401a645c3a3b11c8f166ccda53bd8cee903f796"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_fregatte/ship.concept.15.dauerwache.json",
+      "archived_path": "scripts/blender/jobs-old/ship_fregatte/ship.concept.15.dauerwache.json",
+      "bytes": 15580,
+      "sha256": "9b444165dfadfa1c4f643393bd50facbb891c9733426865928e4f01ebba803bf"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_fregatte/ship.concept.16.tiefenjaeger.json",
+      "archived_path": "scripts/blender/jobs-old/ship_fregatte/ship.concept.16.tiefenjaeger.json",
+      "bytes": 15800,
+      "sha256": "1a4f0ecdfe5cdc5e67673f0c668d43454f7b78b98a8c3012a7388fc575ad15cc"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_fregatte/ship.concept.17.konvoischild.json",
+      "archived_path": "scripts/blender/jobs-old/ship_fregatte/ship.concept.17.konvoischild.json",
+      "bytes": 14183,
+      "sha256": "00893b85a17f2e22e5af8ce76b406dfd11b2130e38b89fcb32301d9e2bd0a43c"
+    },
+    {
+      "original_path": "assets/blender/ship_haendler/ship.concept.07.karawane.blend",
+      "archived_path": "assets/assets-old/blender/ship_haendler/ship.concept.07.karawane.blend",
+      "bytes": 3257636,
+      "sha256": "80fd34c5bcb076f190956617e698954326b798decb8f744fd16f8d570014b8ca"
+    },
+    {
+      "original_path": "assets/blender/ship_haendler/ship.concept.08.kontor.blend",
+      "archived_path": "assets/assets-old/blender/ship_haendler/ship.concept.08.kontor.blend",
+      "bytes": 2009900,
+      "sha256": "4d558e7e0314945f5cdb34713d24ee4c41c6fa778aa3cb8f315531ce3ef8851d"
+    },
+    {
+      "original_path": "assets/blender/ship_haendler/ship.concept.09.kurier.blend",
+      "archived_path": "assets/assets-old/blender/ship_haendler/ship.concept.09.kurier.blend",
+      "bytes": 1868748,
+      "sha256": "d3e383751d109cbb03501d6c9728c781cac13b635b999454ee1399e48f581713"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.07.karawane.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.07.karawane.lod0.glb",
+      "bytes": 251296,
+      "sha256": "03d7861743c08156effa57912f6f1c97b22320a638c186c0c85a11e10b30a352"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.07.karawane.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.07.karawane.lod1.glb",
+      "bytes": 180180,
+      "sha256": "496a0dda6a1680048185d087c11786d27f093412ca12566aa37b3a373b9d655b"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.07.karawane.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.07.karawane.lod2.glb",
+      "bytes": 128708,
+      "sha256": "45b9a232434d602df4b5614275188452fb9279ca9180fb280743ca187b8043f2"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.07.karawane_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.07.karawane_collision.glb",
+      "bytes": 7432,
+      "sha256": "fbec63a68b97916c371b794eb436516c9d0022dff96983576cd479f2aee0d654"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.08.kontor.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.08.kontor.lod0.glb",
+      "bytes": 144260,
+      "sha256": "9c23d53a4203b68426d1b7f1bc8737548f45e50f89251f31d30c6075133f01be"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.08.kontor.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.08.kontor.lod1.glb",
+      "bytes": 110948,
+      "sha256": "fe43acbbed3b67f08cd5b76ec4d8cbad44ab8fca0dac3c9c995e3c1a097e5e08"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.08.kontor.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.08.kontor.lod2.glb",
+      "bytes": 76284,
+      "sha256": "f9740a78eb58bcae9133594add415ffe9532f1293bcc11618a9951353d945408"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.08.kontor_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.08.kontor_collision.glb",
+      "bytes": 7412,
+      "sha256": "e7c3edbbccaf6d8f58a054329f8043ec1154d35120925624ca3dd999e75783a5"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.09.kurier.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.09.kurier.lod0.glb",
+      "bytes": 125368,
+      "sha256": "e1d7640efd4e8aafb3b8c6ef930985defb47221c0fd93e56090055643cb9dfe0"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.09.kurier.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.09.kurier.lod1.glb",
+      "bytes": 91972,
+      "sha256": "d3ff2733ff89cc56f9168936797a5a33da35db54904bec8ec9bcd700f76d4078"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.09.kurier.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.09.kurier.lod2.glb",
+      "bytes": 64448,
+      "sha256": "a3186bf22cdc3e2abe35319fdc437e2c9a9940afeca12f1c84318f29a0752e58"
+    },
+    {
+      "original_path": "assets/runtime/ship_haendler/ship.concept.09.kurier_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_haendler/ship.concept.09.kurier_collision.glb",
+      "bytes": 7408,
+      "sha256": "c6bb7d6ac881d770a86cf249f5214902b840a926404bec1ef5ae37ef08eb7e20"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.07.karawane.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.07.karawane.debug_collision.png",
+      "bytes": 242392,
+      "sha256": "a78e5716621459a30d3318fcf4f8c80a1c05f58a7fec0699e3494ba4bf63797d"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.07.karawane.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.07.karawane.debug_hardpoints.png",
+      "bytes": 283929,
+      "sha256": "249c314c94504e25384ec3ab9bf7c3bf187403cf2602d1ccd1a97f2b8e188498"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.07.karawane.side.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.07.karawane.side.png",
+      "bytes": 269226,
+      "sha256": "6e3ba570f0007213210aec61cfb008ca0c8dd60d6fd78f8cc6be3e44bab3bd68"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.07.karawane.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.07.karawane.three_quarter.png",
+      "bytes": 279255,
+      "sha256": "4c1a6cdc5cba4778b087d78ff66f165b75fd9203e65a07f75889e1b91e550db3"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.08.kontor.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.08.kontor.debug_collision.png",
+      "bytes": 243545,
+      "sha256": "ddce4eda6b27677cced525c6ba28615ed13057babc5a422d29ff639e131931a6"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.08.kontor.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.08.kontor.debug_hardpoints.png",
+      "bytes": 265415,
+      "sha256": "ea33b5b7496aa0788093c2173e6892c939527720e807f40d4aa890a4f2f7e5d1"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.08.kontor.side.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.08.kontor.side.png",
+      "bytes": 262769,
+      "sha256": "037e92d416762075434e32f7f69a938dd2d0d80d09b4ab2a8b99c61747581ca3"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.08.kontor.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.08.kontor.three_quarter.png",
+      "bytes": 276701,
+      "sha256": "bbbd2fd6ffd62def8136f1034f0ac35c53f682d1a3d8d158498b65ca9e933555"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.09.kurier.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.09.kurier.debug_collision.png",
+      "bytes": 235333,
+      "sha256": "201fb61ad8fde26444072fdec8a9feb17f1a51548e5f6f921caba75f7ad3de97"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.09.kurier.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.09.kurier.debug_hardpoints.png",
+      "bytes": 241795,
+      "sha256": "16cb4fcc70ae745752689e8668f0fd104a059526c97ac80e3af2f73f764b822b"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.09.kurier.side.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.09.kurier.side.png",
+      "bytes": 249038,
+      "sha256": "d04455d6e3ac43fb0e56aa99a51cbd84080dea7c5e50838b16d7a94d947fe944"
+    },
+    {
+      "original_path": "assets/previews/ship_haendler/ship.concept.09.kurier.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_haendler/ship.concept.09.kurier.three_quarter.png",
+      "bytes": 254100,
+      "sha256": "6eb8430063cf7a6741c3f9434483c4a8ec34fe0568a418ebc7f81bcc53d0ec13"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_haendler/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_haendler/manifest.json",
+      "bytes": 56731,
+      "sha256": "982eaf4ebf7df5c18b4267f12e49bd548029c5b0554dd9d883eb5531e2eae596"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_haendler/ship.concept.07.karawane.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_haendler/ship.concept.07.karawane.asset.json",
+      "bytes": 20102,
+      "sha256": "371c41f14d18a1c719322694b02061876d1bc94f392353c2b417058ee4fbe81c"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_haendler/ship.concept.08.kontor.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_haendler/ship.concept.08.kontor.asset.json",
+      "bytes": 15677,
+      "sha256": "3b4b0c6321fab59083defb23d3f4128b7c73751dc7142923a701e3246d0eadbc"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_haendler/ship.concept.09.kurier.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_haendler/ship.concept.09.kurier.asset.json",
+      "bytes": 14879,
+      "sha256": "f4bba460acf48b322a0f3e41fabbb295f9f330f4f557b6bb253a0f4d111d18bb"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_haendler/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_haendler/source-verification.json",
+      "bytes": 35371,
+      "sha256": "8675dec0de2786dfa227d7a0786498560036bdfafe3c7dec2b28d52eb2626da8"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_haendler/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_haendler/verification.json",
+      "bytes": 135771,
+      "sha256": "d4157272960ff2f0b2fb4e2134d27743e855faf2154791494b2eb995de982351"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_haendler/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_haendler/visual-review.json",
+      "bytes": 3382,
+      "sha256": "837592f77d470fb6b5c2551776ca78d17ac4f8cadc7151d5bff437814b4a5725"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_haendler/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_haendler/builders.py",
+      "bytes": 7138,
+      "sha256": "ff49bd8045560b9bd4cf23321c2bbe0938a5948f221aa666526934ef17df3c99"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_haendler/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_haendler/group.json",
+      "bytes": 329,
+      "sha256": "a3b936c3de0fcdeda2bee9a822a3189d7e0a7417ad5177f81df27f2f7a84011b"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_haendler/ship.concept.07.karawane.json",
+      "archived_path": "scripts/blender/jobs-old/ship_haendler/ship.concept.07.karawane.json",
+      "bytes": 16694,
+      "sha256": "935aaa67991211e45a7c5552c06d19f3470074e9f83dc31f54400fe071557af0"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_haendler/ship.concept.08.kontor.json",
+      "archived_path": "scripts/blender/jobs-old/ship_haendler/ship.concept.08.kontor.json",
+      "bytes": 9391,
+      "sha256": "1afc013d78a20138639386d6344bf596aa72ace0a99f8bc805f8d1942dbdf901"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_haendler/ship.concept.09.kurier.json",
+      "archived_path": "scripts/blender/jobs-old/ship_haendler/ship.concept.09.kurier.json",
+      "bytes": 7996,
+      "sha256": "3c095b562b3d425910eb47c88d16704237bf1a224f438cb9cfaf13dcd3b27747"
+    },
+    {
+      "original_path": "assets/blender/ship_hauler/ship.m2.hauler.blend",
+      "archived_path": "assets/assets-old/blender/ship_hauler/ship.m2.hauler.blend",
+      "bytes": 5493388,
+      "sha256": "148287c736f3b61939edc2d6078a2985b35020935ecd6b5fa133d9339d3e94f7"
+    },
+    {
+      "original_path": "assets/runtime/ship_hauler/ship.m2.hauler.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_hauler/ship.m2.hauler.lod0.glb",
+      "bytes": 445168,
+      "sha256": "dd92a59fa4bb1295086a77c8dec4df913caecc0ce2a39c387f53e1e46d514aff"
+    },
+    {
+      "original_path": "assets/runtime/ship_hauler/ship.m2.hauler.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_hauler/ship.m2.hauler.lod1.glb",
+      "bytes": 315516,
+      "sha256": "d98f3a981d99a9b4ea4195211301d6026f69435d5f6a46a84b4be0da1802b239"
+    },
+    {
+      "original_path": "assets/runtime/ship_hauler/ship.m2.hauler.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_hauler/ship.m2.hauler.lod2.glb",
+      "bytes": 234192,
+      "sha256": "12eb37e70acddd3f5c6029484bfd928cf753277b65643d6811d148b02df9c659"
+    },
+    {
+      "original_path": "assets/runtime/ship_hauler/ship.m2.hauler_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_hauler/ship.m2.hauler_collision.glb",
+      "bytes": 7176,
+      "sha256": "a602de429f44fe56fcfa5d0c8dc3901606261b6749c366076ba0f5d8f70b2e0e"
+    },
+    {
+      "original_path": "assets/previews/ship_hauler/ship.m2.hauler.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_hauler/ship.m2.hauler.debug_collision.png",
+      "bytes": 225914,
+      "sha256": "9b264d99b247b1a16b7c1f21293fe685a35aefcb640cc4f10426ab6ab38f5429"
+    },
+    {
+      "original_path": "assets/previews/ship_hauler/ship.m2.hauler.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_hauler/ship.m2.hauler.debug_hardpoints.png",
+      "bytes": 245597,
+      "sha256": "2d80e0f1875e92bbc7c1d1aa176b0ece22f31c882b974d3eebee811b1d036a45"
+    },
+    {
+      "original_path": "assets/previews/ship_hauler/ship.m2.hauler.side.png",
+      "archived_path": "assets/assets-old/previews/ship_hauler/ship.m2.hauler.side.png",
+      "bytes": 234043,
+      "sha256": "5b4a129d3043ac14c1fdafbb0ea9defb0ccff2141bb90dc241717118f2da0f28"
+    },
+    {
+      "original_path": "assets/previews/ship_hauler/ship.m2.hauler.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_hauler/ship.m2.hauler.three_quarter.png",
+      "bytes": 264148,
+      "sha256": "d239a9d864099910efee5fb3d96a899934f5b523dd4e6a5048fd97a1421f28ea"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_hauler/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_hauler/manifest.json",
+      "bytes": 24390,
+      "sha256": "1d685a3705d6cca7b0ce252c80978b8a6fca30078eeb9c8244ae31541bd93149"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_hauler/ship.m2.hauler.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_hauler/ship.m2.hauler.asset.json",
+      "bytes": 20129,
+      "sha256": "184d24f99edaa8ab1ac269eb9005bcbdf714c7a73d907d4828576b0b182bb3bb"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_hauler/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_hauler/source-verification.json",
+      "bytes": 42821,
+      "sha256": "eeeeac33218001d5c49fb0e395bbf82ce4c969492d3077702fefb5dd1980c475"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_hauler/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_hauler/verification.json",
+      "bytes": 23094,
+      "sha256": "52fb114b15127bdf1195babec998fe0bb7428a6beee1cc84e8aecd0238b72515"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_hauler/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_hauler/visual-review.json",
+      "bytes": 1341,
+      "sha256": "add4c1a62f31874cc45e27b81867dd075ebec38f92602e5e6aabbe8dcf30b6dd"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_hauler/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_hauler/builders.py",
+      "bytes": 40192,
+      "sha256": "7f8889fc3aed1c1634aa3fd219090c3c2233de8d13a90f04580164daf4624bf8"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_hauler/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_hauler/group.json",
+      "bytes": 173,
+      "sha256": "d0536624f0830b3351c263ed992196994a9c50329bf0c93a3c0569f5092344d0"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_hauler/ship_m2_hauler.json",
+      "archived_path": "scripts/blender/jobs-old/ship_hauler/ship_m2_hauler.json",
+      "bytes": 11044,
+      "sha256": "283f9e953cdacd3b042f5217ce6222a3e4f852ac31d41bfa8b96f05e296f7c8b"
+    },
+    {
+      "original_path": "assets/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
+      "archived_path": "assets/assets-old/blender/ship_jaeger/ship.concept.04.sturmpfeil.blend",
+      "bytes": 2657480,
+      "sha256": "82af95bdc6916ad5053f1750f57b6516cc2df77b363e8d36d2829eee940416df"
+    },
+    {
+      "original_path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod0.glb",
+      "bytes": 206688,
+      "sha256": "fb0fbb65fcf37d1e40b5e85b5e91ef7d5a6e97e2708214304265cc7b0ae62424"
+    },
+    {
+      "original_path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod1.glb",
+      "bytes": 166364,
+      "sha256": "71dd8cc4e468ef6e42e5684c86e43f8f98ac7d52488536b24f2cfeb728452361"
+    },
+    {
+      "original_path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_jaeger/ship.concept.04.sturmpfeil.lod2.glb",
+      "bytes": 107056,
+      "sha256": "259ce0f520297b5bbdc0aa64f6c46bc8c7c0253facc17e8f505fab1634f2ad7a"
+    },
+    {
+      "original_path": "assets/runtime/ship_jaeger/ship.concept.04.sturmpfeil_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_jaeger/ship.concept.04.sturmpfeil_collision.glb",
+      "bytes": 7420,
+      "sha256": "ac4cf7a830d09f1a1252e9df0d14ed50ced77c359e07eddfd2e894c0fb0cfb98"
+    },
+    {
+      "original_path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_collision.png",
+      "bytes": 231179,
+      "sha256": "45ae8c7b56e413e81d9a355027e43542d24d69228fbacd06485fd6e9e4cb79d1"
+    },
+    {
+      "original_path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_jaeger/ship.concept.04.sturmpfeil.debug_hardpoints.png",
+      "bytes": 236965,
+      "sha256": "09b986f3f17307155d6dc59a6f4be2cb1e3827bc57fb648ffcd9b231179f4deb"
+    },
+    {
+      "original_path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.side.png",
+      "archived_path": "assets/assets-old/previews/ship_jaeger/ship.concept.04.sturmpfeil.side.png",
+      "bytes": 243390,
+      "sha256": "4bf39b1fc63d9539da1ec291920e7e89fff138b5e5bbddc6e3adc089692529a2"
+    },
+    {
+      "original_path": "assets/previews/ship_jaeger/ship.concept.04.sturmpfeil.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_jaeger/ship.concept.04.sturmpfeil.three_quarter.png",
+      "bytes": 237999,
+      "sha256": "60001859c6f6ecfa718a96ee204364342632e14450651402cb9b167f162afbf3"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_jaeger/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_jaeger/manifest.json",
+      "bytes": 24493,
+      "sha256": "e62640848d53ec5c52fc748b3107ced97b7db1b2966f67225fa090a048f3ba63"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_jaeger/ship.concept.04.sturmpfeil.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_jaeger/ship.concept.04.sturmpfeil.asset.json",
+      "bytes": 20487,
+      "sha256": "1288da6ab1da5be38f4c1cdc46fe3ef799f0bab0b2f370d2a0f55144faeb3c02"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_jaeger/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_jaeger/source-verification.json",
+      "bytes": 18280,
+      "sha256": "9be6135ddbd792613279844e444075ef2fc9bfab4dabec10279715cf4a12842f"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_jaeger/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_jaeger/verification.json",
+      "bytes": 49116,
+      "sha256": "7e3604636a17cbfc8036a5e0d3830f6d06dd0192d170cab3e9ef8335f043e9d3"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_jaeger/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_jaeger/visual-review.json",
+      "bytes": 1437,
+      "sha256": "62b04f76fa2eb833e56e4129ec2524ebe39d00bed69a18d26152dd5ee0f28b01"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_jaeger/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_jaeger/builders.py",
+      "bytes": 36786,
+      "sha256": "074d6661ae87c00aadf5fa32492d16c66df8325bdc57e22e72dd070b74f994a8"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_jaeger/catalog.py",
+      "archived_path": "scripts/blender/jobs-old/ship_jaeger/catalog.py",
+      "bytes": 8344,
+      "sha256": "74a01c566289ff932e2de6a90943bd56b696773cb3086dfea3008f531652cac1"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_jaeger/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_jaeger/group.json",
+      "bytes": 185,
+      "sha256": "4146ca6a7081f7230cfeb774a8d7686672533121a4c9dea22fb3bee64869f6b6"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_jaeger/ship.concept.04.sturmpfeil.json",
+      "archived_path": "scripts/blender/jobs-old/ship_jaeger/ship.concept.04.sturmpfeil.json",
+      "bytes": 18277,
+      "sha256": "3fccb174c53c90c0a867f3c0a2045fe753ca2786cbf33979e988c045592ea23e"
+    },
+    {
+      "original_path": "assets/blender/ship_kanonenboot/ship.concept.21.glaskanne.blend",
+      "archived_path": "assets/assets-old/blender/ship_kanonenboot/ship.concept.21.glaskanne.blend",
+      "bytes": 2321120,
+      "sha256": "1debe7fb6ab9b74a1080e3a4b058a0f0c9afff7bc615ac0fab95608a19c394ea"
+    },
+    {
+      "original_path": "assets/blender/ship_kanonenboot/ship.concept.22.salve.blend",
+      "archived_path": "assets/assets-old/blender/ship_kanonenboot/ship.concept.22.salve.blend",
+      "bytes": 2394048,
+      "sha256": "53bec2df08cb6315694e7e183798c4938e204a0ff896f379908fc87f68bf8df5"
+    },
+    {
+      "original_path": "assets/runtime/ship_kanonenboot/ship.concept.21.glaskanne.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_kanonenboot/ship.concept.21.glaskanne.lod0.glb",
+      "bytes": 151244,
+      "sha256": "35958b499d074c09e2f39ffaf158ab68f377221ea579c1bac969d9ab45a42cb5"
+    },
+    {
+      "original_path": "assets/runtime/ship_kanonenboot/ship.concept.21.glaskanne.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_kanonenboot/ship.concept.21.glaskanne.lod1.glb",
+      "bytes": 121148,
+      "sha256": "787f620121098adac26648f67e30c85c879174e0b23a46a326ef66ed4fe95cd4"
+    },
+    {
+      "original_path": "assets/runtime/ship_kanonenboot/ship.concept.21.glaskanne.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_kanonenboot/ship.concept.21.glaskanne.lod2.glb",
+      "bytes": 94172,
+      "sha256": "355f96c856400eb101e7ba9df3f7ac03141aa0b70b47fcf213d39c8a768f4b03"
+    },
+    {
+      "original_path": "assets/runtime/ship_kanonenboot/ship.concept.21.glaskanne_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_kanonenboot/ship.concept.21.glaskanne_collision.glb",
+      "bytes": 7460,
+      "sha256": "b41eb2c50750fb6adc4c8abbf9b8a2dcc65970c37e6390966be50607719448d9"
+    },
+    {
+      "original_path": "assets/runtime/ship_kanonenboot/ship.concept.22.salve.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_kanonenboot/ship.concept.22.salve.lod0.glb",
+      "bytes": 156752,
+      "sha256": "8127a88bb5fff1a8b122a598d61960051f3965d99d3eda787d6059da0d513216"
+    },
+    {
+      "original_path": "assets/runtime/ship_kanonenboot/ship.concept.22.salve.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_kanonenboot/ship.concept.22.salve.lod1.glb",
+      "bytes": 128904,
+      "sha256": "79dbacd71a44ea7e1c8d46762ef25df414190e6bd7140f6e6ce1494dac27414c"
+    },
+    {
+      "original_path": "assets/runtime/ship_kanonenboot/ship.concept.22.salve.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_kanonenboot/ship.concept.22.salve.lod2.glb",
+      "bytes": 94272,
+      "sha256": "bfd8c1beab1d0017c4cbaf41f852dd3b95b4df839b391f0878cce9f7b65b6943"
+    },
+    {
+      "original_path": "assets/runtime/ship_kanonenboot/ship.concept.22.salve_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_kanonenboot/ship.concept.22.salve_collision.glb",
+      "bytes": 7400,
+      "sha256": "81f653515e49f0468b1215aefc669bf5dc4e5d7da4e506ebc23ca4a8dafb3108"
+    },
+    {
+      "original_path": "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_kanonenboot/ship.concept.21.glaskanne.debug_collision.png",
+      "bytes": 243947,
+      "sha256": "88523a6511763910d3cbab4ed33d32220f16c79e84a2c18cc1d4e271d094cc80"
+    },
+    {
+      "original_path": "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_kanonenboot/ship.concept.21.glaskanne.debug_hardpoints.png",
+      "bytes": 272211,
+      "sha256": "71d64a6cdbdd1967b80146810fa19150310902219d0d3e58a9cd13143d6614c8"
+    },
+    {
+      "original_path": "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.side.png",
+      "archived_path": "assets/assets-old/previews/ship_kanonenboot/ship.concept.21.glaskanne.side.png",
+      "bytes": 239102,
+      "sha256": "f8c217de3195478958c5c222898373d7ec18f0db9011d1cad8a200b9ad967dbd"
+    },
+    {
+      "original_path": "assets/previews/ship_kanonenboot/ship.concept.21.glaskanne.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_kanonenboot/ship.concept.21.glaskanne.three_quarter.png",
+      "bytes": 263861,
+      "sha256": "1da09ef1226065d8cde76d120cf1f44f13ac4cde24d5a6b58b6c471e55cb83ff"
+    },
+    {
+      "original_path": "assets/previews/ship_kanonenboot/ship.concept.22.salve.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_kanonenboot/ship.concept.22.salve.debug_collision.png",
+      "bytes": 226083,
+      "sha256": "f86d00dddfb8ba067e2fdaed140d198eeab6445aa1c09a94dd333d93134ee593"
+    },
+    {
+      "original_path": "assets/previews/ship_kanonenboot/ship.concept.22.salve.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_kanonenboot/ship.concept.22.salve.debug_hardpoints.png",
+      "bytes": 256092,
+      "sha256": "b241c4b21c94169c02ca079afe0877d461b7cb69705d5f0915309d61703e5379"
+    },
+    {
+      "original_path": "assets/previews/ship_kanonenboot/ship.concept.22.salve.side.png",
+      "archived_path": "assets/assets-old/previews/ship_kanonenboot/ship.concept.22.salve.side.png",
+      "bytes": 225122,
+      "sha256": "8342749bec53ac382f9ce26529b91620b31d195e9fc11f284121798dbdb2f0d7"
+    },
+    {
+      "original_path": "assets/previews/ship_kanonenboot/ship.concept.22.salve.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_kanonenboot/ship.concept.22.salve.three_quarter.png",
+      "bytes": 239175,
+      "sha256": "08e050acba3f99d9024e4157a47431437e6badc2c49e01fe8db07fda20145245"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_kanonenboot/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_kanonenboot/manifest.json",
+      "bytes": 43133,
+      "sha256": "83f6954822e4d2204f68f4d12a12610ea32a434e8fbfb2b4c192a9763374b3c1"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_kanonenboot/ship.concept.21.glaskanne.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_kanonenboot/ship.concept.21.glaskanne.asset.json",
+      "bytes": 19156,
+      "sha256": "d2799c839d96c53c0d7ae84c290f89f3c0b7a98bd10cb8639d402d224410e1c7"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_kanonenboot/ship.concept.22.salve.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_kanonenboot/ship.concept.22.salve.asset.json",
+      "bytes": 18889,
+      "sha256": "74b04327cfdcf401a3c1875e87c77769ad83813ae89f46392a88adca955e9d05"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_kanonenboot/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_kanonenboot/source-verification.json",
+      "bytes": 27043,
+      "sha256": "58157429adcce8f42fe46d13ed5ad904eeaa29984213d3c46332a2c9c5783955"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_kanonenboot/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_kanonenboot/verification.json",
+      "bytes": 128893,
+      "sha256": "1cf53e758eb08265c9d03bb3402a8304dc1c64213fbe134a2c83e7c4a8b0492b"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_kanonenboot/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_kanonenboot/visual-review.json",
+      "bytes": 2545,
+      "sha256": "70f65f652a82f021230f4ce824697e91e8db30a65f47f9c6f189a7cdd37da400"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_kanonenboot/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_kanonenboot/builders.py",
+      "bytes": 4788,
+      "sha256": "505be055f891caa618fc0a8b6eca509ad7c0ab333c997f8548895fad11b247fc"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_kanonenboot/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_kanonenboot/group.json",
+      "bytes": 271,
+      "sha256": "13f8185061effc3e607b97642a207164009d29b850665c7e9a4d909f7d0b27a4"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_kanonenboot/ship.concept.21.glaskanne.json",
+      "archived_path": "scripts/blender/jobs-old/ship_kanonenboot/ship.concept.21.glaskanne.json",
+      "bytes": 15545,
+      "sha256": "5de60d5b7bb1a1d6b00f9c1298f0c1c37a6196df4f925e8bc331ef13bc9b32b2"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_kanonenboot/ship.concept.22.salve.json",
+      "archived_path": "scripts/blender/jobs-old/ship_kanonenboot/ship.concept.22.salve.json",
+      "bytes": 15208,
+      "sha256": "68ac586f357b7dab1c6393919ce208db88793f152242f171396063cd3243f83b"
+    },
+    {
+      "original_path": "assets/blender/ship_korvette/ship.concept.18.kuestenschwarm.blend",
+      "archived_path": "assets/assets-old/blender/ship_korvette/ship.concept.18.kuestenschwarm.blend",
+      "bytes": 2368920,
+      "sha256": "993380e7493c7848287fe4f06495d55efe0c26f68bf7de678d25b192fc4b212d"
+    },
+    {
+      "original_path": "assets/blender/ship_korvette/ship.concept.19.kuestenspeer.blend",
+      "archived_path": "assets/assets-old/blender/ship_korvette/ship.concept.19.kuestenspeer.blend",
+      "bytes": 2055000,
+      "sha256": "9e48e71b62c52bb62bbfbdb252b8cbb1ed693517139852c4e4bae59767fe0fe5"
+    },
+    {
+      "original_path": "assets/blender/ship_korvette/ship.concept.20.tarnessel.blend",
+      "archived_path": "assets/assets-old/blender/ship_korvette/ship.concept.20.tarnessel.blend",
+      "bytes": 1836396,
+      "sha256": "7ba3da5b1621c69b4c0ce538d1eb3e7f381614836d70e069f186a0f230e072aa"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.18.kuestenschwarm.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.18.kuestenschwarm.lod0.glb",
+      "bytes": 170644,
+      "sha256": "584769c4af0989ae62983e24799c511dc495ad8114ed0a08de1317933ade9487"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.18.kuestenschwarm.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.18.kuestenschwarm.lod1.glb",
+      "bytes": 133464,
+      "sha256": "f387a1e7fbc36f88798541fbc4da18468a1f6de680f9d2ae9a1c71432e38bb5d"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.18.kuestenschwarm.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.18.kuestenschwarm.lod2.glb",
+      "bytes": 98772,
+      "sha256": "8cd7e29fef090b3c0048a5b48e561aa2777b04da759423faed6b5148401fe8c6"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.18.kuestenschwarm_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.18.kuestenschwarm_collision.glb",
+      "bytes": 7560,
+      "sha256": "f0f1fe10194aadd3049ba72b8ad9a8fb9ff9d55987f47c18de3f80f4b39b7684"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod0.glb",
+      "bytes": 141840,
+      "sha256": "e66c81b9bfa91c89023d86b5877806317f35963bab4a32d4ef3dfad4c857dde1"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod1.glb",
+      "bytes": 105072,
+      "sha256": "9a85aa2fcfb7c902ad18be516bfeeba3ee557d1fa465d838cf181492f3e37cb6"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.19.kuestenspeer.lod2.glb",
+      "bytes": 81100,
+      "sha256": "5f0fe69f419e3f78b99a7cf2bc7dcba0179cf0f92ea3bb5efb720baabf394e16"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.19.kuestenspeer_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.19.kuestenspeer_collision.glb",
+      "bytes": 7488,
+      "sha256": "cf7c77967ff05ab73060539ec71ba4e95fed5c904374f602142f5cbcdef4477f"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.20.tarnessel.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.20.tarnessel.lod0.glb",
+      "bytes": 114216,
+      "sha256": "4e9b4862f07893b697fc7f83570c5aa1ef1b8f6eea03dd40f608c0bccfa900fd"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.20.tarnessel.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.20.tarnessel.lod1.glb",
+      "bytes": 94384,
+      "sha256": "0a7bd2916cb6c1084c11e53070d40914a364ba1743d6e7b9b47d48fb0e5da2d9"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.20.tarnessel.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.20.tarnessel.lod2.glb",
+      "bytes": 69456,
+      "sha256": "d295c081510f26c0452cb1e19d61e2ce97726d3327b954291c3a5c2a742dfb9b"
+    },
+    {
+      "original_path": "assets/runtime/ship_korvette/ship.concept.20.tarnessel_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_korvette/ship.concept.20.tarnessel_collision.glb",
+      "bytes": 7448,
+      "sha256": "f58f06f5251cfddd942beb7843063781c386e83f2743255daa7069845fd28c76"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.18.kuestenschwarm.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.18.kuestenschwarm.debug_collision.png",
+      "bytes": 238371,
+      "sha256": "0aed3e691c97e2739e9c845122d7884633bc4eec57ae92ddc9869efaecd66bed"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.18.kuestenschwarm.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.18.kuestenschwarm.debug_hardpoints.png",
+      "bytes": 270673,
+      "sha256": "892374cd791fe039a51cd41891d7de74b7bec1db2d9247fe1700b395162ca903"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.18.kuestenschwarm.side.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.18.kuestenschwarm.side.png",
+      "bytes": 248381,
+      "sha256": "1a8d95cb81ac0b0785f48e266f234266f41f0463c98acd3c631d9efd268eac76"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.18.kuestenschwarm.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.18.kuestenschwarm.three_quarter.png",
+      "bytes": 266270,
+      "sha256": "1bf495d64950aa8d16532a4200dc84cc7fce521a36449dab12dc93648446bf74"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.19.kuestenspeer.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.19.kuestenspeer.debug_collision.png",
+      "bytes": 230204,
+      "sha256": "dda1c630b265d410e7182943e82c981c8bbc7165fc80abc5d81d6059d8154060"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.19.kuestenspeer.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.19.kuestenspeer.debug_hardpoints.png",
+      "bytes": 241739,
+      "sha256": "f32c61649d3f7bb8692f5761b18f201fbafc5205167808d9525ef21b005fed44"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.19.kuestenspeer.side.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.19.kuestenspeer.side.png",
+      "bytes": 233738,
+      "sha256": "fadd749ac94c9de351e980a86eca215ed2ee6f511d776ce4de814dfbec07e766"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.19.kuestenspeer.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.19.kuestenspeer.three_quarter.png",
+      "bytes": 242079,
+      "sha256": "864f9e0714e925fa63be8a62b72815870ba583f35667613cb01d483436b24342"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.20.tarnessel.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.20.tarnessel.debug_collision.png",
+      "bytes": 221517,
+      "sha256": "c63053e7471afe4829ba20d50d4c74386ce2a0c23449a32ef2ebfff39e2f13eb"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.20.tarnessel.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.20.tarnessel.debug_hardpoints.png",
+      "bytes": 242744,
+      "sha256": "c6c3501af42cf1348386f04d46ecf8e17914360ced3c7306bb9d2c4a8aeeb67c"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.20.tarnessel.side.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.20.tarnessel.side.png",
+      "bytes": 214750,
+      "sha256": "aa4813510a64ae3f7e8d767a454e31e479c987a142038d6f62237646a860dc53"
+    },
+    {
+      "original_path": "assets/previews/ship_korvette/ship.concept.20.tarnessel.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_korvette/ship.concept.20.tarnessel.three_quarter.png",
+      "bytes": 237079,
+      "sha256": "60f975cfc893d133b62a438967041b2048fb3fbd29b84c72b6a8167dbc8e3999"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_korvette/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_korvette/manifest.json",
+      "bytes": 57922,
+      "sha256": "94cbdba7001ad721007282f8ae265cd2e8bd8accdc2eb35581508dcc5cb55c68"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_korvette/ship.concept.18.kuestenschwarm.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_korvette/ship.concept.18.kuestenschwarm.asset.json",
+      "bytes": 18682,
+      "sha256": "ca205282ef3d16d0c9118ec8fd392e829f9731940e2b71e32711ac17cbc0adb7"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_korvette/ship.concept.19.kuestenspeer.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_korvette/ship.concept.19.kuestenspeer.asset.json",
+      "bytes": 16769,
+      "sha256": "090a05aa692596ec5f3596d0b9ef876196d48ddfe6cc262f6c103f5f593b3709"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_korvette/ship.concept.20.tarnessel.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_korvette/ship.concept.20.tarnessel.asset.json",
+      "bytes": 16397,
+      "sha256": "565ec74593ffd737e6c6acd9c0d5b201afbaa6a65aef9448f63e088277157be2"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_korvette/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_korvette/source-verification.json",
+      "bytes": 32030,
+      "sha256": "d4a32965c96fc93ca853d7e2c9f8bae221df57c24cca30e1a0df668fd489c690"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_korvette/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_korvette/verification.json",
+      "bytes": 156651,
+      "sha256": "988c8617ed9b6c3fdd9ec9521c373eae8d9c371eea97167814dfaadac5035a20"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_korvette/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_korvette/visual-review.json",
+      "bytes": 3502,
+      "sha256": "65670461de07fd9c1c605a2a71686ad89799ac60d37a6cd8c3ee18db084b23dd"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_korvette/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_korvette/builders.py",
+      "bytes": 6599,
+      "sha256": "1ced25115d527a0461cf2d8d9f53be8c896cfb5106c6cfb6b04bc7e8bf44f537"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_korvette/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_korvette/group.json",
+      "bytes": 344,
+      "sha256": "fa0f9652620e9f88d266bf5257103d6942a41c805191569886855d7b87dd8343"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_korvette/ship.concept.18.kuestenschwarm.json",
+      "archived_path": "scripts/blender/jobs-old/ship_korvette/ship.concept.18.kuestenschwarm.json",
+      "bytes": 14228,
+      "sha256": "2123e732a05fc2ec171973aa16f935d396f9a0068a435d687ee1f30b6d486986"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_korvette/ship.concept.19.kuestenspeer.json",
+      "archived_path": "scripts/blender/jobs-old/ship_korvette/ship.concept.19.kuestenspeer.json",
+      "bytes": 11220,
+      "sha256": "bc5cb5a0bb814139f80a0fffd7dbf8f1f1edb0e2ffe7a06b01b112a4faf17f6c"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_korvette/ship.concept.20.tarnessel.json",
+      "archived_path": "scripts/blender/jobs-old/ship_korvette/ship.concept.20.tarnessel.json",
+      "bytes": 11144,
+      "sha256": "624e289dce9750d377408d0693324fead7b2562713f9c222f34a71eed3ee2a6f"
+    },
+    {
+      "original_path": "assets/blender/ship_minenabwehr/ship.concept.29.minengeleit.blend",
+      "archived_path": "assets/assets-old/blender/ship_minenabwehr/ship.concept.29.minengeleit.blend",
+      "bytes": 2467056,
+      "sha256": "b57c5bfe43c2f79a0b755ef0afce6dfb0dd7f8e93327bcc38b062a9be8b41cdc"
+    },
+    {
+      "original_path": "assets/blender/ship_minenabwehr/ship.concept.30.minenjaeger.blend",
+      "archived_path": "assets/assets-old/blender/ship_minenabwehr/ship.concept.30.minenjaeger.blend",
+      "bytes": 2108972,
+      "sha256": "d12fb50a418091d8bbc14b4e33ad210252da9422a47bff58e07f4d493b9726f1"
+    },
+    {
+      "original_path": "assets/runtime/ship_minenabwehr/ship.concept.29.minengeleit.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_minenabwehr/ship.concept.29.minengeleit.lod0.glb",
+      "bytes": 184800,
+      "sha256": "6503d5fa174ad448172829917d68525bd353548c0560115f73e745d77b00c916"
+    },
+    {
+      "original_path": "assets/runtime/ship_minenabwehr/ship.concept.29.minengeleit.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_minenabwehr/ship.concept.29.minengeleit.lod1.glb",
+      "bytes": 137116,
+      "sha256": "d2e6f4571ed8022d8079027eb18d675b8a6d97f530fe39f498c6110ce10510f6"
+    },
+    {
+      "original_path": "assets/runtime/ship_minenabwehr/ship.concept.29.minengeleit.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_minenabwehr/ship.concept.29.minengeleit.lod2.glb",
+      "bytes": 100912,
+      "sha256": "313ec79a9e15aa77b11f2b57a6e9e00bf6a294f94ab2611b722931039f1317b7"
+    },
+    {
+      "original_path": "assets/runtime/ship_minenabwehr/ship.concept.29.minengeleit_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_minenabwehr/ship.concept.29.minengeleit_collision.glb",
+      "bytes": 7504,
+      "sha256": "4fff0073275a62d2c8315b35f4c9e23fb841d36c2621ee0ff05b3352dab30165"
+    },
+    {
+      "original_path": "assets/runtime/ship_minenabwehr/ship.concept.30.minenjaeger.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_minenabwehr/ship.concept.30.minenjaeger.lod0.glb",
+      "bytes": 146628,
+      "sha256": "34fa769c24f0a23ba7c4fdf4c889ea147ccb0a0d05ce82f5f409da6d127b4209"
+    },
+    {
+      "original_path": "assets/runtime/ship_minenabwehr/ship.concept.30.minenjaeger.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_minenabwehr/ship.concept.30.minenjaeger.lod1.glb",
+      "bytes": 110304,
+      "sha256": "b2149dc3ae670e086170fce2b1d3105acb2aa32b2e28c5f22bab1902b4ca2279"
+    },
+    {
+      "original_path": "assets/runtime/ship_minenabwehr/ship.concept.30.minenjaeger.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_minenabwehr/ship.concept.30.minenjaeger.lod2.glb",
+      "bytes": 83056,
+      "sha256": "e3850045e5dcdded3bf1056469f511637627226606b431729bf67d5c8b188616"
+    },
+    {
+      "original_path": "assets/runtime/ship_minenabwehr/ship.concept.30.minenjaeger_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_minenabwehr/ship.concept.30.minenjaeger_collision.glb",
+      "bytes": 7524,
+      "sha256": "0a699a115ae9b7e559eaa8e4566b6bc74235dfa496f8cbb1e5deedf4f955f7a8"
+    },
+    {
+      "original_path": "assets/previews/ship_minenabwehr/ship.concept.29.minengeleit.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_minenabwehr/ship.concept.29.minengeleit.debug_collision.png",
+      "bytes": 232317,
+      "sha256": "028701deb06dc8b904b09f2a6df5183e9b6df0dbd7a7366d2a05dc82816e5a9d"
+    },
+    {
+      "original_path": "assets/previews/ship_minenabwehr/ship.concept.29.minengeleit.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_minenabwehr/ship.concept.29.minengeleit.debug_hardpoints.png",
+      "bytes": 257695,
+      "sha256": "447f77624b774256a960c3d90ff308e826407e765f8889a66523afb88402f479"
+    },
+    {
+      "original_path": "assets/previews/ship_minenabwehr/ship.concept.29.minengeleit.side.png",
+      "archived_path": "assets/assets-old/previews/ship_minenabwehr/ship.concept.29.minengeleit.side.png",
+      "bytes": 245423,
+      "sha256": "4b84b62f03bbfb3365f71bcb86994d4047b2a8255cb2102390d7a1f3bb64ca82"
+    },
+    {
+      "original_path": "assets/previews/ship_minenabwehr/ship.concept.29.minengeleit.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_minenabwehr/ship.concept.29.minengeleit.three_quarter.png",
+      "bytes": 256072,
+      "sha256": "363468218319c754569248335b8a54df17df99a986b68d6984dd3338cc45a4f1"
+    },
+    {
+      "original_path": "assets/previews/ship_minenabwehr/ship.concept.30.minenjaeger.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_minenabwehr/ship.concept.30.minenjaeger.debug_collision.png",
+      "bytes": 246452,
+      "sha256": "1f643a078776ec4910d7ceb863c868388e5011b7fbacc2d22007ce8234ec3a57"
+    },
+    {
+      "original_path": "assets/previews/ship_minenabwehr/ship.concept.30.minenjaeger.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_minenabwehr/ship.concept.30.minenjaeger.debug_hardpoints.png",
+      "bytes": 267634,
+      "sha256": "59d6caea8745e90d9887bdd2470924a4d08cf4472f331d48975ef5ee683250ba"
+    },
+    {
+      "original_path": "assets/previews/ship_minenabwehr/ship.concept.30.minenjaeger.side.png",
+      "archived_path": "assets/assets-old/previews/ship_minenabwehr/ship.concept.30.minenjaeger.side.png",
+      "bytes": 245239,
+      "sha256": "397dd4c11d52050cc78b073bad0ace28fd8b3788b2e1e01643b5cf5267a580ed"
+    },
+    {
+      "original_path": "assets/previews/ship_minenabwehr/ship.concept.30.minenjaeger.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_minenabwehr/ship.concept.30.minenjaeger.three_quarter.png",
+      "bytes": 264641,
+      "sha256": "31faf6a8d2d86fd6c7c184c8195462ec61773cd3725bb2a44eb9a4fff6c3a066"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_minenabwehr/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_minenabwehr/manifest.json",
+      "bytes": 40953,
+      "sha256": "b65d7feef9368bb3904176306da96b1fb8fcf18c21360aff14aacf83c32a5055"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_minenabwehr/ship.concept.29.minengeleit.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_minenabwehr/ship.concept.29.minengeleit.asset.json",
+      "bytes": 18586,
+      "sha256": "0f0b9abbfc79ce86df40ebcc5e216b9e57215012d7261f7042aa86175b2039fb"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_minenabwehr/ship.concept.30.minenjaeger.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_minenabwehr/ship.concept.30.minenjaeger.asset.json",
+      "bytes": 17491,
+      "sha256": "eb5040c3a917facff2d0e4add10ba606e791656484d4934c8ab9cdce92af8dd8"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_minenabwehr/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_minenabwehr/source-verification.json",
+      "bytes": 25874,
+      "sha256": "e4cd9b608c334252c759b26631d6887bda886dc48f919eff154577e68a1beacb"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_minenabwehr/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_minenabwehr/verification.json",
+      "bytes": 115246,
+      "sha256": "4cc9ade0bea48bdde6d46418ea3fb599aacee5eb782b671e312133518aa188a1"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_minenabwehr/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_minenabwehr/visual-review.json",
+      "bytes": 2609,
+      "sha256": "75d413cf520b450062f1583a1b8ae64e1ca3024d073b5307f3f597777ac57480"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_minenabwehr/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_minenabwehr/builders.py",
+      "bytes": 5371,
+      "sha256": "cdb92d44f2d3c616d19a222ecc6b38fe1fb0a2cb81dc4c132bb1bd5a7ede2906"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_minenabwehr/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_minenabwehr/group.json",
+      "bytes": 279,
+      "sha256": "0d545498022852340d9abe7fdb301c1efd20df29450b730793c52126dedfee84"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_minenabwehr/ship.concept.29.minengeleit.json",
+      "archived_path": "scripts/blender/jobs-old/ship_minenabwehr/ship.concept.29.minengeleit.json",
+      "bytes": 13937,
+      "sha256": "f54a4dace420d0a448b43841002d813f52e997bbfb9185649bbb6fa9faeadb34"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_minenabwehr/ship.concept.30.minenjaeger.json",
+      "archived_path": "scripts/blender/jobs-old/ship_minenabwehr/ship.concept.30.minenjaeger.json",
+      "bytes": 12485,
+      "sha256": "9dd02df0538625ece469e888d734c62f604bf7c0133bd2ae301c0ea3b15188fd"
+    },
+    {
+      "original_path": "assets/blender/ship_multiklass/ship.concept.13.wechselwerk.blend",
+      "archived_path": "assets/assets-old/blender/ship_multiklass/ship.concept.13.wechselwerk.blend",
+      "bytes": 1879952,
+      "sha256": "09591ee66d7e551cbb3ae719dea9dcfe26b6deac251e1db1071d6e0e04013f89"
+    },
+    {
+      "original_path": "assets/blender/ship_multiklass/ship.concept.14.allrounder.blend",
+      "archived_path": "assets/assets-old/blender/ship_multiklass/ship.concept.14.allrounder.blend",
+      "bytes": 2416620,
+      "sha256": "ebf7ee34d40f38883435aefa96c6d555a0a11d4115251332d4e97e631b55dcc4"
+    },
+    {
+      "original_path": "assets/runtime/ship_multiklass/ship.concept.13.wechselwerk.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_multiklass/ship.concept.13.wechselwerk.lod0.glb",
+      "bytes": 129148,
+      "sha256": "d134a2cb7dc49468ffb7e5bedaa98643809ac0da5ad60419c803a2af2177e8e8"
+    },
+    {
+      "original_path": "assets/runtime/ship_multiklass/ship.concept.13.wechselwerk.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_multiklass/ship.concept.13.wechselwerk.lod1.glb",
+      "bytes": 103908,
+      "sha256": "db164c8d4f616332656d8f6f9849d42e831fe6ae22b74de5da64018ef2a9b6c1"
+    },
+    {
+      "original_path": "assets/runtime/ship_multiklass/ship.concept.13.wechselwerk.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_multiklass/ship.concept.13.wechselwerk.lod2.glb",
+      "bytes": 83344,
+      "sha256": "7186619141f7ceb07f8a60dd8535654b52f5ae4f9a5b40f1724bd6b5846651a6"
+    },
+    {
+      "original_path": "assets/runtime/ship_multiklass/ship.concept.13.wechselwerk_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_multiklass/ship.concept.13.wechselwerk_collision.glb",
+      "bytes": 7476,
+      "sha256": "4184fdd46a7c94c62ea0d2bf859767e78f62c1e4b9cadce7f7e62fe78708f74b"
+    },
+    {
+      "original_path": "assets/runtime/ship_multiklass/ship.concept.14.allrounder.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_multiklass/ship.concept.14.allrounder.lod0.glb",
+      "bytes": 175164,
+      "sha256": "a485f6f5d99aff106699a3ead67cbbc54e16508776260aabe8b49af1b93e01a0"
+    },
+    {
+      "original_path": "assets/runtime/ship_multiklass/ship.concept.14.allrounder.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_multiklass/ship.concept.14.allrounder.lod1.glb",
+      "bytes": 129328,
+      "sha256": "24777ac856d50385f652f03df0f2520d27dbff417113580a6c9ebc3922b04fa9"
+    },
+    {
+      "original_path": "assets/runtime/ship_multiklass/ship.concept.14.allrounder.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_multiklass/ship.concept.14.allrounder.lod2.glb",
+      "bytes": 98656,
+      "sha256": "5b29ea35830897349e926dc54938776a9556b509ab38de82aec9e559b6116084"
+    },
+    {
+      "original_path": "assets/runtime/ship_multiklass/ship.concept.14.allrounder_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_multiklass/ship.concept.14.allrounder_collision.glb",
+      "bytes": 7456,
+      "sha256": "8c0990d725ad8b84a8061df19332616de588010d23a3890b3dffda96bdca70a2"
+    },
+    {
+      "original_path": "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_multiklass/ship.concept.13.wechselwerk.debug_collision.png",
+      "bytes": 235095,
+      "sha256": "56860b85004b514368c5c58216df1ee8d8fdfbdf79d36d363dbcea20032b4896"
+    },
+    {
+      "original_path": "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_multiklass/ship.concept.13.wechselwerk.debug_hardpoints.png",
+      "bytes": 240816,
+      "sha256": "2526bee6baaae8f67c8cf1de7826a78b10781538bb9d4f0b79835e8857324959"
+    },
+    {
+      "original_path": "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.side.png",
+      "archived_path": "assets/assets-old/previews/ship_multiklass/ship.concept.13.wechselwerk.side.png",
+      "bytes": 238412,
+      "sha256": "322c814a53670283158faa78dbb28193f6a00f8443040ac032d23b84495f9261"
+    },
+    {
+      "original_path": "assets/previews/ship_multiklass/ship.concept.13.wechselwerk.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_multiklass/ship.concept.13.wechselwerk.three_quarter.png",
+      "bytes": 241529,
+      "sha256": "abb5a7044c1cf18c50ce6b13616d695c0a325d26488143e627dcea8351b6e852"
+    },
+    {
+      "original_path": "assets/previews/ship_multiklass/ship.concept.14.allrounder.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_multiklass/ship.concept.14.allrounder.debug_collision.png",
+      "bytes": 235068,
+      "sha256": "ac4a499f4f77d95a2bf859fe4de27720ff94d12062067eac86c7e5e37e82c4aa"
+    },
+    {
+      "original_path": "assets/previews/ship_multiklass/ship.concept.14.allrounder.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_multiklass/ship.concept.14.allrounder.debug_hardpoints.png",
+      "bytes": 261896,
+      "sha256": "2087054c6b618bb43abe39ccee474f229d7da4fefb5b2161c523df1b99d8d0a1"
+    },
+    {
+      "original_path": "assets/previews/ship_multiklass/ship.concept.14.allrounder.side.png",
+      "archived_path": "assets/assets-old/previews/ship_multiklass/ship.concept.14.allrounder.side.png",
+      "bytes": 255497,
+      "sha256": "3b6e3d99c86cd02eb043af24c184a719e7db90af1be87e32da64086a5da56c57"
+    },
+    {
+      "original_path": "assets/previews/ship_multiklass/ship.concept.14.allrounder.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_multiklass/ship.concept.14.allrounder.three_quarter.png",
+      "bytes": 262143,
+      "sha256": "dfef784518114fa6180974e1ac5221b9278c55bb4038ade90dd93ef956afd900"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_multiklass/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_multiklass/manifest.json",
+      "bytes": 38436,
+      "sha256": "03951d321d47dbb6960667e3e2be96ed529660d76a621819a2b0be78d52aa4c5"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_multiklass/ship.concept.13.wechselwerk.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_multiklass/ship.concept.13.wechselwerk.asset.json",
+      "bytes": 16351,
+      "sha256": "31d8d87414950068f719eccad2db62d360eb8bbf10592ce4aed3866dbaa38aeb"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_multiklass/ship.concept.14.allrounder.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_multiklass/ship.concept.14.allrounder.asset.json",
+      "bytes": 17595,
+      "sha256": "2fb7645fe77f957ff917dabcb378626cbb4e9d66115b17df8a2b5d2db705e625"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_multiklass/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_multiklass/source-verification.json",
+      "bytes": 22189,
+      "sha256": "3307519527d7dc7398708dbf7363baa7870aa153b7e9f848143cac4aee72a663"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_multiklass/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_multiklass/verification.json",
+      "bytes": 99078,
+      "sha256": "f7c71c3927b3ad01e2354b3635f8c4cdbe74447225f050f74a74938f4c852256"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_multiklass/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_multiklass/visual-review.json",
+      "bytes": 2584,
+      "sha256": "48819c6c8219954ae9cc85e2682c670a932f97b3963ffb212dbb79506d6f87a2"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_multiklass/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_multiklass/builders.py",
+      "bytes": 4064,
+      "sha256": "b224c7af6e6d9bae0996f9bd566f2b446faf327cdf0f1ba79f5bcd323cb7c6c3"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_multiklass/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_multiklass/group.json",
+      "bytes": 274,
+      "sha256": "aae82dfc763a1a7a9846e792953b12958cb83216563129d1a81dbd1e146e06f2"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_multiklass/ship.concept.13.wechselwerk.json",
+      "archived_path": "scripts/blender/jobs-old/ship_multiklass/ship.concept.13.wechselwerk.json",
+      "bytes": 11065,
+      "sha256": "f70462b8cbe04f66413231c16ca3cbacad1db2f632c919dfb4045c79941c0bc8"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_multiklass/ship.concept.14.allrounder.json",
+      "archived_path": "scripts/blender/jobs-old/ship_multiklass/ship.concept.14.allrounder.json",
+      "bytes": 12637,
+      "sha256": "09a1e22db763d38b11848446fde704ea68295af8a6f2fedf08092eb2ad976ff7"
+    },
+    {
+      "original_path": "assets/blender/ship_schuerfer/ship.concept.10.vermessungsstern.blend",
+      "archived_path": "assets/assets-old/blender/ship_schuerfer/ship.concept.10.vermessungsstern.blend",
+      "bytes": 2378208,
+      "sha256": "4947d68cc1c2e6b1499f8fa28597358e9ff484fd0d8ce6db61edd126b89e1238"
+    },
+    {
+      "original_path": "assets/blender/ship_schuerfer/ship.concept.11.schuerfer.blend",
+      "archived_path": "assets/assets-old/blender/ship_schuerfer/ship.concept.11.schuerfer.blend",
+      "bytes": 2276328,
+      "sha256": "abb8302a5b83a1500d92056baf77263d8221d44b95817bf48848cc87c6c5ea97"
+    },
+    {
+      "original_path": "assets/blender/ship_schuerfer/ship.concept.12.gassammler.blend",
+      "archived_path": "assets/assets-old/blender/ship_schuerfer/ship.concept.12.gassammler.blend",
+      "bytes": 2265044,
+      "sha256": "bc13f758a8c486ab8113299b8d49267298dc9786d224419230c8d4c7d0e23157"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.10.vermessungsstern.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.10.vermessungsstern.lod0.glb",
+      "bytes": 176308,
+      "sha256": "e0b214ac51335577c5df4f2bd34dbc2bc2a1c7741775313b871ac0d566fa6d31"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.10.vermessungsstern.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.10.vermessungsstern.lod1.glb",
+      "bytes": 125568,
+      "sha256": "37d221cb59c57e0a977f2ea6b65293265a381991f814af7cae66cc12527b8d6f"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.10.vermessungsstern.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.10.vermessungsstern.lod2.glb",
+      "bytes": 92312,
+      "sha256": "8f31a5b060c74369d06011f5f794321f4ba981ebd877593c62c8d47c72678714"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.10.vermessungsstern_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.10.vermessungsstern_collision.glb",
+      "bytes": 7576,
+      "sha256": "4017056fb65ea8117f353487ce51e85003832c5ade9fba1906f9f1f8b50f545d"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.11.schuerfer.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.11.schuerfer.lod0.glb",
+      "bytes": 161340,
+      "sha256": "f82002ffc1f0fafb63ba9975c596d8dc10862de7bea259d8e18edd9dae0ffc31"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.11.schuerfer.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.11.schuerfer.lod1.glb",
+      "bytes": 121488,
+      "sha256": "4d365d032c19253efa26dc5eba0ff995a86da5f48975145b14318389b88266dc"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.11.schuerfer.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.11.schuerfer.lod2.glb",
+      "bytes": 86856,
+      "sha256": "4d42397908752e97be375c22d77ae63564353c7368675d4b3b8f062cf3b4b132"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.11.schuerfer_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.11.schuerfer_collision.glb",
+      "bytes": 7452,
+      "sha256": "ce6775a36ae748d2f56c821418f3f91797921471480f2d5343fdf910b40be91b"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.12.gassammler.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.12.gassammler.lod0.glb",
+      "bytes": 184140,
+      "sha256": "3d350fa6cbbc988c88cbfa19fe897a80a623811a28899eca15351b15bdf889fb"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.12.gassammler.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.12.gassammler.lod1.glb",
+      "bytes": 115148,
+      "sha256": "5cb947fd2fc394ac89e799a7edd3162c04d91c1dca87823c4eab72325067277c"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.12.gassammler.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.12.gassammler.lod2.glb",
+      "bytes": 83704,
+      "sha256": "d73d18b0c9c1e141f730343990e89a0c29a6b34734ae5b5fc2b2e3230686702a"
+    },
+    {
+      "original_path": "assets/runtime/ship_schuerfer/ship.concept.12.gassammler_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_schuerfer/ship.concept.12.gassammler_collision.glb",
+      "bytes": 7504,
+      "sha256": "9bab3b2e2bb361c711cc6268afc8f0e2b009c49a26f0f498d2730a64d575435b"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.10.vermessungsstern.debug_collision.png",
+      "bytes": 240543,
+      "sha256": "0246e8e8e8d7213424960d50f9f6070f8f1bf8ebbccbdc06a381f53e7388cb54"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.10.vermessungsstern.debug_hardpoints.png",
+      "bytes": 262149,
+      "sha256": "7eb02ac22807180838a52dfbdd77d6f0299dc89a335b952ddc257f81cb261b0c"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.side.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.10.vermessungsstern.side.png",
+      "bytes": 260531,
+      "sha256": "e782ee6e3b5f0ba706417f118de85545b81a5dfe12fd44cfcfe3c43a4308ad70"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.10.vermessungsstern.three_quarter.png",
+      "bytes": 266479,
+      "sha256": "9c081adc4c1be44ceeeb2d0586b1dd2c755971e3e3713bc70901a64ca89b81fb"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.11.schuerfer.debug_collision.png",
+      "bytes": 243820,
+      "sha256": "be7c794d440ae7248ade6cc4b1f8b7f198f12e83d2f9469b63b1b935bd0835e5"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.11.schuerfer.debug_hardpoints.png",
+      "bytes": 279614,
+      "sha256": "b4616d8c79c785cca11798a03d7ecea0da309aed9be975ae0432bcb0f5acf2e4"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.side.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.11.schuerfer.side.png",
+      "bytes": 252865,
+      "sha256": "d02e604a0a66c4c79b47c9cbaf8f9ac0b785e98c97bd4fdc8da67ea64a015935"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.11.schuerfer.three_quarter.png",
+      "bytes": 281040,
+      "sha256": "cbaf4215a07e2307e887e7137dc08f005213df35e142433fdb9d1db6a60c1c96"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.12.gassammler.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.12.gassammler.debug_collision.png",
+      "bytes": 236613,
+      "sha256": "1e31fff25fdf369fa5e49df748c13da4e9cab8f76f263c19ef7fd587501f73f7"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.12.gassammler.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.12.gassammler.debug_hardpoints.png",
+      "bytes": 273369,
+      "sha256": "c519b1705fd1edcab35e60ae91adeb017d1eff51307e130bf07d01e631097835"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.12.gassammler.side.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.12.gassammler.side.png",
+      "bytes": 280634,
+      "sha256": "07705c7f14700d65ed0005f151c75690bfd9935b724effba69fbd2848bc28722"
+    },
+    {
+      "original_path": "assets/previews/ship_schuerfer/ship.concept.12.gassammler.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_schuerfer/ship.concept.12.gassammler.three_quarter.png",
+      "bytes": 287444,
+      "sha256": "59b29a690a37c9be7521378baea5769760cd5ba871e2f07dc88cebb27749fe8f"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_schuerfer/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_schuerfer/manifest.json",
+      "bytes": 57495,
+      "sha256": "9739d97b3bae1e49ac0f4f501a0fbf88b4ad96605595ae350cb27ac80fca311b"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_schuerfer/ship.concept.10.vermessungsstern.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_schuerfer/ship.concept.10.vermessungsstern.asset.json",
+      "bytes": 17770,
+      "sha256": "9f01afd51e65cf999167c61f6d9170b161cf0c34f56076ff2a473c72218f90a5"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_schuerfer/ship.concept.11.schuerfer.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_schuerfer/ship.concept.11.schuerfer.asset.json",
+      "bytes": 16581,
+      "sha256": "3780fe1f913331907f2ab56259ffc3ee380d41a4ce161a17240759d496fb66dc"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_schuerfer/ship.concept.12.gassammler.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_schuerfer/ship.concept.12.gassammler.asset.json",
+      "bytes": 16869,
+      "sha256": "0bee7109a0e80b682b6ee6988b2f4fcfd31a33dd350abeb68e2e610e9adfd621"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_schuerfer/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_schuerfer/source-verification.json",
+      "bytes": 36569,
+      "sha256": "9ac46158f3e375a27ff90e876d60c208f36f79f33638728169d770691e6209a2"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_schuerfer/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_schuerfer/verification.json",
+      "bytes": 147595,
+      "sha256": "3d1d13c75a08e4bdc0a94348a41344088cde30faab7505564b9a7e559482afdd"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_schuerfer/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_schuerfer/visual-review.json",
+      "bytes": 3527,
+      "sha256": "4b1e9a6ec4756352caad0c16e9c7593cc56afc6c2cdd56c63f42d73ba421f825"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_schuerfer/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_schuerfer/builders.py",
+      "bytes": 8988,
+      "sha256": "84f97fbe55963a14ad46b52f7df2eef6d303f806c0600b0ba7cabcc1b004f905"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_schuerfer/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_schuerfer/group.json",
+      "bytes": 349,
+      "sha256": "62cfdce09c7f17d8a83cb736e61970f9ab5097a3ca1393458e2226b236dfeeb1"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_schuerfer/ship.concept.10.vermessungsstern.json",
+      "archived_path": "scripts/blender/jobs-old/ship_schuerfer/ship.concept.10.vermessungsstern.json",
+      "bytes": 12605,
+      "sha256": "956c129c6df335c4f9c42cc87c7d2b27270f77c7039c8e5ad8b75c8ef920bc2e"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_schuerfer/ship.concept.11.schuerfer.json",
+      "archived_path": "scripts/blender/jobs-old/ship_schuerfer/ship.concept.11.schuerfer.json",
+      "bytes": 10935,
+      "sha256": "632186a5996da1d9fa251354949dca1d9a3738f49922ab64ab7ac57afa14dc2d"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_schuerfer/ship.concept.12.gassammler.json",
+      "archived_path": "scripts/blender/jobs-old/ship_schuerfer/ship.concept.12.gassammler.json",
+      "bytes": 10983,
+      "sha256": "b9dded72752c8f8439d2269867d367f03d5fd6cc489f544b6953738c5e1615d4"
+    },
+    {
+      "original_path": "assets/blender/ship_scout/ship.m2.scout.blend",
+      "archived_path": "assets/assets-old/blender/ship_scout/ship.m2.scout.blend",
+      "bytes": 3130328,
+      "sha256": "24dda08ecc1d1983a648964e27b698443a5ad4f93b3b46bb6f4df0877c1239a4"
+    },
+    {
+      "original_path": "assets/runtime/ship_scout/ship.m2.scout.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_scout/ship.m2.scout.lod0.glb",
+      "bytes": 268600,
+      "sha256": "f0a8e16a13434abf9d2ceb11bca6135fb33dcdb6aa855670b4b1c6449391f4ad"
+    },
+    {
+      "original_path": "assets/runtime/ship_scout/ship.m2.scout.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_scout/ship.m2.scout.lod1.glb",
+      "bytes": 195460,
+      "sha256": "7bb8d1b252cd140e33dbb96e263b96f09d2ad1218ddfdd951766a487303941f3"
+    },
+    {
+      "original_path": "assets/runtime/ship_scout/ship.m2.scout.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_scout/ship.m2.scout.lod2.glb",
+      "bytes": 117976,
+      "sha256": "01fe1515d8da09ac437160d09fa697f28cc1d167f63f095a46278184bf588b2b"
+    },
+    {
+      "original_path": "assets/runtime/ship_scout/ship.m2.scout_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_scout/ship.m2.scout_collision.glb",
+      "bytes": 7188,
+      "sha256": "f463f2b47e172f11a8dee683efcb269209b364ea37c130623edff021d544df14"
+    },
+    {
+      "original_path": "assets/previews/ship_scout/ship.m2.scout.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_scout/ship.m2.scout.debug_collision.png",
+      "bytes": 235285,
+      "sha256": "33403a99aee901a33d796f644a319c8f7d26905562a97669715574f1bd2701c7"
+    },
+    {
+      "original_path": "assets/previews/ship_scout/ship.m2.scout.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_scout/ship.m2.scout.debug_hardpoints.png",
+      "bytes": 225707,
+      "sha256": "fed156f109ef43c1aa5e7f730fd3fed3a3906bd72e130edba169784b90bb88dd"
+    },
+    {
+      "original_path": "assets/previews/ship_scout/ship.m2.scout.side.png",
+      "archived_path": "assets/assets-old/previews/ship_scout/ship.m2.scout.side.png",
+      "bytes": 218498,
+      "sha256": "4c4b717193867f5893b26ba8ee4c0e338f530f47149b48f3505e01b0b606d28d"
+    },
+    {
+      "original_path": "assets/previews/ship_scout/ship.m2.scout.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_scout/ship.m2.scout.three_quarter.png",
+      "bytes": 237728,
+      "sha256": "183fdfeebe23166c75b17b48001f0c6e921f83817fab93f824738b7696437912"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_scout/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_scout/manifest.json",
+      "bytes": 23681,
+      "sha256": "0c7a34d1506fbd082a1d5df5e4976e056ec40a02900320c29eb95804d5eda4ca"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_scout/ship.m2.scout.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_scout/ship.m2.scout.asset.json",
+      "bytes": 16844,
+      "sha256": "19b567b743c07fcd651049a59bff01ceaa224d2fde2418197892c70cf404a5e3"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_scout/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_scout/source-verification.json",
+      "bytes": 18924,
+      "sha256": "9a5d46cb9021e8a9c1efda9cd9e3097f579e5add55b60e907712daa9d823c51a"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_scout/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_scout/verification.json",
+      "bytes": 30123,
+      "sha256": "e08380a022a28f159c344a4ae616f76e434bdfe6fe6bd4346a91114419cbef30"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_scout/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_scout/visual-review.json",
+      "bytes": 1324,
+      "sha256": "e6afc5821ac365ddcb57bfc176872a2fe9de31e839f5819cda87dcaea5fb75fa"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_scout/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_scout/builders.py",
+      "bytes": 38576,
+      "sha256": "0323abc598313966f8f59561ef7b1d04ff856d7eb71934b3d44c8bc0f19f896b"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_scout/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_scout/group.json",
+      "bytes": 169,
+      "sha256": "aa352ec9cecae18b9f5750a2ea2f849ace75151d5ecba4c467af8c6c59bff43d"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_scout/ship_m2_scout.json",
+      "archived_path": "scripts/blender/jobs-old/ship_scout/ship_m2_scout.json",
+      "bytes": 14522,
+      "sha256": "c307822ee1b945e61bb982273056ebccfab141125dcfd951fe0a52c2aad20b06"
+    },
+    {
+      "original_path": "assets/blender/ship_tanker/ship.concept.23.aussenpostentank.blend",
+      "archived_path": "assets/assets-old/blender/ship_tanker/ship.concept.23.aussenpostentank.blend",
+      "bytes": 3014428,
+      "sha256": "61cae7b6206b0588b6ac77f392391959b01db6b7eb0bde4ac9e12a38236265d9"
+    },
+    {
+      "original_path": "assets/blender/ship_tanker/ship.concept.24.tanker.blend",
+      "archived_path": "assets/assets-old/blender/ship_tanker/ship.concept.24.tanker.blend",
+      "bytes": 2498672,
+      "sha256": "90bf43ea5f0440df3c5cb6526e1fb9c1396afb0489080f4a74c3954f81f49f1a"
+    },
+    {
+      "original_path": "assets/runtime/ship_tanker/ship.concept.23.aussenpostentank.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_tanker/ship.concept.23.aussenpostentank.lod0.glb",
+      "bytes": 292516,
+      "sha256": "80bc3dd48157ca5149ec38d45e4a8c0ff0f92edd27ad0fa94e692e03effa1886"
+    },
+    {
+      "original_path": "assets/runtime/ship_tanker/ship.concept.23.aussenpostentank.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_tanker/ship.concept.23.aussenpostentank.lod1.glb",
+      "bytes": 169644,
+      "sha256": "289ff511cc5482066e6bc607a6980b58613b5290f821300dce1c2c3376ae171d"
+    },
+    {
+      "original_path": "assets/runtime/ship_tanker/ship.concept.23.aussenpostentank.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_tanker/ship.concept.23.aussenpostentank.lod2.glb",
+      "bytes": 115396,
+      "sha256": "d0ee59a311f11729f1b822b2ec9056acc574a8e93c599e7c3680620a60fc4a82"
+    },
+    {
+      "original_path": "assets/runtime/ship_tanker/ship.concept.23.aussenpostentank_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_tanker/ship.concept.23.aussenpostentank_collision.glb",
+      "bytes": 7608,
+      "sha256": "8405640b7ab6cd35c432e744584b4fff70d4e3ed30174fe03e6d0e183fd31294"
+    },
+    {
+      "original_path": "assets/runtime/ship_tanker/ship.concept.24.tanker.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_tanker/ship.concept.24.tanker.lod0.glb",
+      "bytes": 216816,
+      "sha256": "17dc92ff9efe5757611de51a507f57b37c2dd01191e136d977b41541a826aaef"
+    },
+    {
+      "original_path": "assets/runtime/ship_tanker/ship.concept.24.tanker.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_tanker/ship.concept.24.tanker.lod1.glb",
+      "bytes": 141336,
+      "sha256": "526e789e6259fa9d4533f59112c1cd5b410f0bab87fcd0b46d04b4d71766d7fc"
+    },
+    {
+      "original_path": "assets/runtime/ship_tanker/ship.concept.24.tanker.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_tanker/ship.concept.24.tanker.lod2.glb",
+      "bytes": 112164,
+      "sha256": "89ce4c3157223e9670dfd3e0ade5ffaa6da1bad7947e3e6dde33337e01536873"
+    },
+    {
+      "original_path": "assets/runtime/ship_tanker/ship.concept.24.tanker_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_tanker/ship.concept.24.tanker_collision.glb",
+      "bytes": 7420,
+      "sha256": "c4bac9814f7c2ecc6f8686c95e55f453e4669c266be390702630d14d1d804d60"
+    },
+    {
+      "original_path": "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_tanker/ship.concept.23.aussenpostentank.debug_collision.png",
+      "bytes": 240888,
+      "sha256": "6aa4046cae9bdb9a78dfc472f823e08a136f1c07ebba299b36dadf9aa5d76464"
+    },
+    {
+      "original_path": "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_tanker/ship.concept.23.aussenpostentank.debug_hardpoints.png",
+      "bytes": 284201,
+      "sha256": "c05417d70c1d90361f151e656016e9cc7d25ccadd7e78b63eb65c9e9c6fdd813"
+    },
+    {
+      "original_path": "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.side.png",
+      "archived_path": "assets/assets-old/previews/ship_tanker/ship.concept.23.aussenpostentank.side.png",
+      "bytes": 263497,
+      "sha256": "613ca152d8540159dea6ca9523466f3f84183cd9514ec79634428252b6b62378"
+    },
+    {
+      "original_path": "assets/previews/ship_tanker/ship.concept.23.aussenpostentank.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_tanker/ship.concept.23.aussenpostentank.three_quarter.png",
+      "bytes": 277434,
+      "sha256": "8efc09444a0392b21371e9db1aaf4be02b82216dfe54572969b3a2b8181e42c8"
+    },
+    {
+      "original_path": "assets/previews/ship_tanker/ship.concept.24.tanker.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_tanker/ship.concept.24.tanker.debug_collision.png",
+      "bytes": 237068,
+      "sha256": "5ae5c78281e42a784959467d8ca54eca0c124ee2878378e259b9d2e81f91467d"
+    },
+    {
+      "original_path": "assets/previews/ship_tanker/ship.concept.24.tanker.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_tanker/ship.concept.24.tanker.debug_hardpoints.png",
+      "bytes": 271354,
+      "sha256": "9ffe8ee81edf0aa6e6e1476a2850b2e4b51f49097ce975f971310460df8af771"
+    },
+    {
+      "original_path": "assets/previews/ship_tanker/ship.concept.24.tanker.side.png",
+      "archived_path": "assets/assets-old/previews/ship_tanker/ship.concept.24.tanker.side.png",
+      "bytes": 258375,
+      "sha256": "feaa04790f107f923ba091b44eff9bb11ffba1c3c9e8b72663276438cc8c44b8"
+    },
+    {
+      "original_path": "assets/previews/ship_tanker/ship.concept.24.tanker.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_tanker/ship.concept.24.tanker.three_quarter.png",
+      "bytes": 274237,
+      "sha256": "6a7f7ee9bf11da33de72b6a4c94d4dcb1a235ee375c5b69a91689d805c4473e8"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_tanker/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_tanker/manifest.json",
+      "bytes": 43796,
+      "sha256": "84cb84ce14754d07b2f7cb6532d7e80e9838abcb298ab646aafbebee3c8d5a74"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_tanker/ship.concept.23.aussenpostentank.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_tanker/ship.concept.23.aussenpostentank.asset.json",
+      "bytes": 20666,
+      "sha256": "042cef2c79a193693ee666ef2e176d2ddb38cfc6f1abb6f32cf3243e1a558486"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_tanker/ship.concept.24.tanker.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_tanker/ship.concept.24.tanker.asset.json",
+      "bytes": 17913,
+      "sha256": "524dda12b9bd3d24151a55b2d101f2cf01486a8cf95c1e425a3e9cbef77ef1cc"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_tanker/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_tanker/source-verification.json",
+      "bytes": 32586,
+      "sha256": "5caac985624a93a92c45f4df94651dbd256aed6a3c4ed92eb75a93039e0703ff"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_tanker/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_tanker/verification.json",
+      "bytes": 139411,
+      "sha256": "7653dc4b79f2a26a316d51bbbccef16e744909573b2d9b904489d765a405f552"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_tanker/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_tanker/visual-review.json",
+      "bytes": 2524,
+      "sha256": "84f86e2d4fc38066c158d9e25a3a407ff4db360b12217cd158212294137aadfc"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_tanker/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_tanker/builders.py",
+      "bytes": 4571,
+      "sha256": "f52ddfb54b73f36ca973955d60687e4d25a49d894363262362347420a533807d"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_tanker/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_tanker/group.json",
+      "bytes": 259,
+      "sha256": "791877335c1331738efb6375981fb4c9b7b2089538d5e2a4b6ee246ab943a9e9"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_tanker/ship.concept.23.aussenpostentank.json",
+      "archived_path": "scripts/blender/jobs-old/ship_tanker/ship.concept.23.aussenpostentank.json",
+      "bytes": 17006,
+      "sha256": "150c4ba2d9a354620ede0ad29b31215d93f706f7ebc95c5f329aca71c126ee98"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_tanker/ship.concept.24.tanker.json",
+      "archived_path": "scripts/blender/jobs-old/ship_tanker/ship.concept.24.tanker.json",
+      "bytes": 13733,
+      "sha256": "2e8bb53ea70046135697d1cc23346ebaf4186bb9cff2bc47965cf304afaa9971"
+    },
+    {
+      "original_path": "assets/blender/ship_traeger/ship.concept.25.kronentraeger.blend",
+      "archived_path": "assets/assets-old/blender/ship_traeger/ship.concept.25.kronentraeger.blend",
+      "bytes": 3749004,
+      "sha256": "41c6f8dff26e0a01716a493136ddc115d2eea21d4f00a2693956a3617c394490"
+    },
+    {
+      "original_path": "assets/blender/ship_traeger/ship.concept.26.landungsfalke.blend",
+      "archived_path": "assets/assets-old/blender/ship_traeger/ship.concept.26.landungsfalke.blend",
+      "bytes": 2911388,
+      "sha256": "265c34472919651d58952e74748f2bd091405c862fb2e2d4ee6f0f714b2f8f9c"
+    },
+    {
+      "original_path": "assets/runtime/ship_traeger/ship.concept.25.kronentraeger.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_traeger/ship.concept.25.kronentraeger.lod0.glb",
+      "bytes": 291780,
+      "sha256": "2e65a7e6f4093716f9230f255acf097f20dbbb3a30f1b77b24b898214afecbf7"
+    },
+    {
+      "original_path": "assets/runtime/ship_traeger/ship.concept.25.kronentraeger.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_traeger/ship.concept.25.kronentraeger.lod1.glb",
+      "bytes": 214364,
+      "sha256": "fb3a6a0db764fc50acf614bdf8c87c4546b82665757c526e9e143a4bbd26876e"
+    },
+    {
+      "original_path": "assets/runtime/ship_traeger/ship.concept.25.kronentraeger.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_traeger/ship.concept.25.kronentraeger.lod2.glb",
+      "bytes": 147628,
+      "sha256": "351353a602aaf543d584ba728f32821fef4d92182ee59214965f69d2ca1003fd"
+    },
+    {
+      "original_path": "assets/runtime/ship_traeger/ship.concept.25.kronentraeger_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_traeger/ship.concept.25.kronentraeger_collision.glb",
+      "bytes": 7544,
+      "sha256": "db79dcd23b9a9dcff8b9cd5f66364477b052f1de0a900ad0015fe13d6a919a6a"
+    },
+    {
+      "original_path": "assets/runtime/ship_traeger/ship.concept.26.landungsfalke.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_traeger/ship.concept.26.landungsfalke.lod0.glb",
+      "bytes": 208860,
+      "sha256": "07cf1f1e578f364913d3b0a7b98e751b5d92dec94e796bcf3a27ee72b15ac196"
+    },
+    {
+      "original_path": "assets/runtime/ship_traeger/ship.concept.26.landungsfalke.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_traeger/ship.concept.26.landungsfalke.lod1.glb",
+      "bytes": 159488,
+      "sha256": "2daaf473457a9d583d70e6a21d01617454f45f48e3c75e8fe76246ac930c0dc0"
+    },
+    {
+      "original_path": "assets/runtime/ship_traeger/ship.concept.26.landungsfalke.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_traeger/ship.concept.26.landungsfalke.lod2.glb",
+      "bytes": 117684,
+      "sha256": "111f1c2c224e1bc2b77b48e66aa2931854f097d0bc1d3f09e7985cc278062e0f"
+    },
+    {
+      "original_path": "assets/runtime/ship_traeger/ship.concept.26.landungsfalke_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_traeger/ship.concept.26.landungsfalke_collision.glb",
+      "bytes": 7488,
+      "sha256": "3d35aed9e39d567ce570cb08d47547a302e0e8e93ea5906cad2f348389b09e38"
+    },
+    {
+      "original_path": "assets/previews/ship_traeger/ship.concept.25.kronentraeger.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_traeger/ship.concept.25.kronentraeger.debug_collision.png",
+      "bytes": 230028,
+      "sha256": "e9f9a266bc65395be96a637fe7740748db04ec0dc2d9d120a52a14a8178e62ae"
+    },
+    {
+      "original_path": "assets/previews/ship_traeger/ship.concept.25.kronentraeger.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_traeger/ship.concept.25.kronentraeger.debug_hardpoints.png",
+      "bytes": 292381,
+      "sha256": "c58998a453da99cbf2a2131ddaca7b6798f74b927f119ae574dafa113930d574"
+    },
+    {
+      "original_path": "assets/previews/ship_traeger/ship.concept.25.kronentraeger.side.png",
+      "archived_path": "assets/assets-old/previews/ship_traeger/ship.concept.25.kronentraeger.side.png",
+      "bytes": 226623,
+      "sha256": "6fddcc8219f07a462c274ec6485c240d74a833c0c81bb0ec4b41fb1c40a8f3c9"
+    },
+    {
+      "original_path": "assets/previews/ship_traeger/ship.concept.25.kronentraeger.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_traeger/ship.concept.25.kronentraeger.three_quarter.png",
+      "bytes": 252421,
+      "sha256": "6b55e9a4f76b31d3baba634ae7cd0dd55dc4330b7dbc9550e68b15e7bcf2bb84"
+    },
+    {
+      "original_path": "assets/previews/ship_traeger/ship.concept.26.landungsfalke.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_traeger/ship.concept.26.landungsfalke.debug_collision.png",
+      "bytes": 254881,
+      "sha256": "ab72d9623c45226af63ede27781a73fa1d815918d5beaa769dcaf7ff8d082107"
+    },
+    {
+      "original_path": "assets/previews/ship_traeger/ship.concept.26.landungsfalke.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_traeger/ship.concept.26.landungsfalke.debug_hardpoints.png",
+      "bytes": 292269,
+      "sha256": "beb9ef42c582731f1dda637e059a0da896011a4e72401146e9cd2d3a68b6a938"
+    },
+    {
+      "original_path": "assets/previews/ship_traeger/ship.concept.26.landungsfalke.side.png",
+      "archived_path": "assets/assets-old/previews/ship_traeger/ship.concept.26.landungsfalke.side.png",
+      "bytes": 253995,
+      "sha256": "a01ff25b2ab4d4a11312fcc47087cd9ec35757b3efa3177d31cb354b290784cb"
+    },
+    {
+      "original_path": "assets/previews/ship_traeger/ship.concept.26.landungsfalke.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_traeger/ship.concept.26.landungsfalke.three_quarter.png",
+      "bytes": 272835,
+      "sha256": "07159660fd17877c44a1d5ff2cb27e4afb0b0c0b517acf558bb99e7f0a1650b7"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_traeger/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_traeger/manifest.json",
+      "bytes": 50460,
+      "sha256": "79be4837a9aac808f8cedde062f6d1d6b6f91911e4c37092725520ab3f9927d1"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_traeger/ship.concept.25.kronentraeger.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_traeger/ship.concept.25.kronentraeger.asset.json",
+      "bytes": 24205,
+      "sha256": "91516b56cdce726e660ecc893993ac2b9e3431a28fc3ceb0380abe3e4d99bd37"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_traeger/ship.concept.26.landungsfalke.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_traeger/ship.concept.26.landungsfalke.asset.json",
+      "bytes": 20465,
+      "sha256": "c5390539e6d3c78273e5af733ab59b4205252ff2f12e2d820e6c3cbca8c45563"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_traeger/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_traeger/source-verification.json",
+      "bytes": 43064,
+      "sha256": "3e9193d3b370dd789bd458a1abcaad5d5ea4ccbecbe24e4a8395befdc6ab0148"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_traeger/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_traeger/verification.json",
+      "bytes": 190281,
+      "sha256": "47bfde93a00c97f7b2e98317f41f49fbc55c045e62aeeb4cf6d1fa9d4cf7e69b"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_traeger/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_traeger/visual-review.json",
+      "bytes": 2573,
+      "sha256": "01071355317f7202abe6a8db403b025696c0d752ec7b585e8224bfdaae535bc5"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_traeger/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_traeger/builders.py",
+      "bytes": 7452,
+      "sha256": "f17a436b45fde59979d7a9d33c5beeac7ef798d2fe1d54fdc329dbabfd61151a"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_traeger/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_traeger/group.json",
+      "bytes": 267,
+      "sha256": "fe0141e5efc19a2cb98d7b56fefebffcebfaa40fef8a514e8ef90d9d45727621"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_traeger/ship.concept.25.kronentraeger.json",
+      "archived_path": "scripts/blender/jobs-old/ship_traeger/ship.concept.25.kronentraeger.json",
+      "bytes": 22693,
+      "sha256": "e909253c679b4f891849ed24cc67315a0e96d16d6bca24318595d89de7b90246"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_traeger/ship.concept.26.landungsfalke.json",
+      "archived_path": "scripts/blender/jobs-old/ship_traeger/ship.concept.26.landungsfalke.json",
+      "bytes": 16917,
+      "sha256": "afbc42dd0ed14f35fee4c37bf068310f49a847096e19bae8ef43c7d71ba10026"
+    },
+    {
+      "original_path": "assets/blender/ship_zerstoerer/ship.concept.27.luftschild.blend",
+      "archived_path": "assets/assets-old/blender/ship_zerstoerer/ship.concept.27.luftschild.blend",
+      "bytes": 3236404,
+      "sha256": "4fa0183537fbce02caa3216ab930c9c8a702830047053944b125ac3373a6e428"
+    },
+    {
+      "original_path": "assets/blender/ship_zerstoerer/ship.concept.28.sturmgeleit.blend",
+      "archived_path": "assets/assets-old/blender/ship_zerstoerer/ship.concept.28.sturmgeleit.blend",
+      "bytes": 3298964,
+      "sha256": "c1ca3be2e989c505c937d3497465d47d842cac5f768168a01dee20d89178c38b"
+    },
+    {
+      "original_path": "assets/runtime/ship_zerstoerer/ship.concept.27.luftschild.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_zerstoerer/ship.concept.27.luftschild.lod0.glb",
+      "bytes": 224584,
+      "sha256": "89a29f0bc0ad3226eaa1fd1608936b017646f3581d8ca86f93be117ec294e9e2"
+    },
+    {
+      "original_path": "assets/runtime/ship_zerstoerer/ship.concept.27.luftschild.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_zerstoerer/ship.concept.27.luftschild.lod1.glb",
+      "bytes": 168080,
+      "sha256": "f9ec6098bfce4ce57c6ecb9e9131b17e9d57311a88d0b82e9004606d7ddc6df8"
+    },
+    {
+      "original_path": "assets/runtime/ship_zerstoerer/ship.concept.27.luftschild.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_zerstoerer/ship.concept.27.luftschild.lod2.glb",
+      "bytes": 120456,
+      "sha256": "bcf727e50f05b981b17710d5994d4ad168b8ce5ddee127d9c25131251d5bac41"
+    },
+    {
+      "original_path": "assets/runtime/ship_zerstoerer/ship.concept.27.luftschild_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_zerstoerer/ship.concept.27.luftschild_collision.glb",
+      "bytes": 7468,
+      "sha256": "9ecf2fff2113685953b202bb9beda7cce24c501aaacf1c0bbf3a2f1a75d4ac7d"
+    },
+    {
+      "original_path": "assets/runtime/ship_zerstoerer/ship.concept.28.sturmgeleit.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/ship_zerstoerer/ship.concept.28.sturmgeleit.lod0.glb",
+      "bytes": 229924,
+      "sha256": "cfdcd82558c57db7beb92f6c272ab95ec1bdadec84d7e59ca2d3c239e784fb1b"
+    },
+    {
+      "original_path": "assets/runtime/ship_zerstoerer/ship.concept.28.sturmgeleit.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/ship_zerstoerer/ship.concept.28.sturmgeleit.lod1.glb",
+      "bytes": 179880,
+      "sha256": "6fc929382eb46ce9277a7546f1805abd75b59a88349fd6680d169cf93a979ac6"
+    },
+    {
+      "original_path": "assets/runtime/ship_zerstoerer/ship.concept.28.sturmgeleit.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/ship_zerstoerer/ship.concept.28.sturmgeleit.lod2.glb",
+      "bytes": 136496,
+      "sha256": "bb119be8f324ffca02ca60dd235a2f9ee5b1ad33d24a274a8cc913ea45e8e44e"
+    },
+    {
+      "original_path": "assets/runtime/ship_zerstoerer/ship.concept.28.sturmgeleit_collision.glb",
+      "archived_path": "assets/assets-old/runtime/ship_zerstoerer/ship.concept.28.sturmgeleit_collision.glb",
+      "bytes": 7460,
+      "sha256": "77583535eb4c4ebb91990d93a10691c63933835a712cba4a8c4a4aecabff9cb7"
+    },
+    {
+      "original_path": "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_zerstoerer/ship.concept.27.luftschild.debug_collision.png",
+      "bytes": 234803,
+      "sha256": "9a8a4f0d9ec8f4068c2659126ffb3d47441447bd4367ae12bf2d326232773380"
+    },
+    {
+      "original_path": "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_zerstoerer/ship.concept.27.luftschild.debug_hardpoints.png",
+      "bytes": 266184,
+      "sha256": "a755cbca0ffb4278b3717440aa7f6cdbb01257984f1eb3d4340754aac4fc3f1b"
+    },
+    {
+      "original_path": "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.side.png",
+      "archived_path": "assets/assets-old/previews/ship_zerstoerer/ship.concept.27.luftschild.side.png",
+      "bytes": 258049,
+      "sha256": "414400e35f4d8079b8a5c2ae8ee7c6ecfc0667d77c43aaf1e931047ea54557dd"
+    },
+    {
+      "original_path": "assets/previews/ship_zerstoerer/ship.concept.27.luftschild.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_zerstoerer/ship.concept.27.luftschild.three_quarter.png",
+      "bytes": 258408,
+      "sha256": "1924d1925998d6e9915fac0ea28b7f41587d7d210fc2e1d6cdd5c60fc343b3d3"
+    },
+    {
+      "original_path": "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.debug_collision.png",
+      "bytes": 233052,
+      "sha256": "239c94587cbb7a7a7cd5ddc836f878e6cf13108f7e9493bf4a064afbbdb6fb40"
+    },
+    {
+      "original_path": "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.debug_hardpoints.png",
+      "bytes": 277036,
+      "sha256": "cf1c501a72eb136aa7108f57b2153c447de057264fe77a2f03c5cb484956c10b"
+    },
+    {
+      "original_path": "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.side.png",
+      "archived_path": "assets/assets-old/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.side.png",
+      "bytes": 244296,
+      "sha256": "e0c744731e76975bf9bf0f5d0ef75d92739cdd377f535457e1510ed7435d469a"
+    },
+    {
+      "original_path": "assets/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/ship_zerstoerer/ship.concept.28.sturmgeleit.three_quarter.png",
+      "bytes": 258789,
+      "sha256": "c0573bff113a434fc99200d525f3a0105a4fdd5fc8d8be2c983a30062b40b09a"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_zerstoerer/manifest.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_zerstoerer/manifest.json",
+      "bytes": 50118,
+      "sha256": "f82b584836eba46414a092cda66e06ce6ab267a4129864025279afa1087d0d4f"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_zerstoerer/ship.concept.27.luftschild.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_zerstoerer/ship.concept.27.luftschild.asset.json",
+      "bytes": 22127,
+      "sha256": "fd5310da6302a08fa186d6cdf0d39b130c6f89c459e751f6ce5a74411477cd76"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_zerstoerer/ship.concept.28.sturmgeleit.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_zerstoerer/ship.concept.28.sturmgeleit.asset.json",
+      "bytes": 22363,
+      "sha256": "65a73741db07e7bda12093b2678a739808e68fbd8042fa3da997a5d90d77ae61"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_zerstoerer/source-verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_zerstoerer/source-verification.json",
+      "bytes": 40685,
+      "sha256": "b2e7b940ff480cc9c42fb56b744e8bde60d99c9a60f0fc057dbf644a99315773"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_zerstoerer/verification.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_zerstoerer/verification.json",
+      "bytes": 183894,
+      "sha256": "94bd4196b0380f90e137c1499b084a8548dd621f5ca517b28e244212dc8f137f"
+    },
+    {
+      "original_path": "assets/manifest.d/ship_zerstoerer/visual-review.json",
+      "archived_path": "assets/assets-old/manifest.d/ship_zerstoerer/visual-review.json",
+      "bytes": 2584,
+      "sha256": "36f32ad81e6ec6bea2b0c317d82327a01bc81c159d05975ae60b3712a66bf0e8"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_zerstoerer/builders.py",
+      "archived_path": "scripts/blender/jobs-old/ship_zerstoerer/builders.py",
+      "bytes": 5177,
+      "sha256": "f87c4e96ab57068514b678806a438bee5bd2b9c9d2f74c2132a8ce982cf53eb1"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_zerstoerer/group.json",
+      "archived_path": "scripts/blender/jobs-old/ship_zerstoerer/group.json",
+      "bytes": 274,
+      "sha256": "f967d0689d5bcf2c05b9cc8e647eb15f0ab088baa335e52735c98cf40fcef74e"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_zerstoerer/ship.concept.27.luftschild.json",
+      "archived_path": "scripts/blender/jobs-old/ship_zerstoerer/ship.concept.27.luftschild.json",
+      "bytes": 20215,
+      "sha256": "e750746a1a09a48bcbeb4fcae6971a26ab391011324bb503ec911694b385ed26"
+    },
+    {
+      "original_path": "scripts/blender/jobs/ship_zerstoerer/ship.concept.28.sturmgeleit.json",
+      "archived_path": "scripts/blender/jobs-old/ship_zerstoerer/ship.concept.28.sturmgeleit.json",
+      "bytes": 20207,
+      "sha256": "8211dbf4472185e15e0b3f7abc58ab53761bcf9b133cd3153366d515df2717fc"
+    },
+    {
+      "original_path": "assets/blender/reference/ship.m2.standard.blend",
+      "archived_path": "assets/assets-old/blender/reference/ship.m2.standard.blend",
+      "bytes": 3242930,
+      "sha256": "98e2cbcf78fd4a150dec603f43e14182c5b302d08ddc551051f3529a4742782a"
+    },
+    {
+      "original_path": "assets/manifest.d/reference/ship.m2.standard.assembly-audit.json",
+      "archived_path": "assets/assets-old/manifest.d/reference/ship.m2.standard.assembly-audit.json",
+      "bytes": 2462,
+      "sha256": "cb62a0e3ed03ab959662518c45850ebee0b3b8569b92b8e532331c706f63e4c2"
+    },
+    {
+      "original_path": "assets/manifest.d/reference/ship.m2.standard.asset.json",
+      "archived_path": "assets/assets-old/manifest.d/reference/ship.m2.standard.asset.json",
+      "bytes": 21966,
+      "sha256": "bfde7a1a3c7f5ad1497cd69dcb2072955bdb765a0d12dd08ca1504308bd26ed9"
+    },
+    {
+      "original_path": "assets/previews/reference/ship.m2.standard.debug_collision.png",
+      "archived_path": "assets/assets-old/previews/reference/ship.m2.standard.debug_collision.png",
+      "bytes": 215094,
+      "sha256": "76881d754ac875d4a1796220582ac5194238d7b52ef09ae0512e6d3469da4357"
+    },
+    {
+      "original_path": "assets/previews/reference/ship.m2.standard.debug_hardpoints.png",
+      "archived_path": "assets/assets-old/previews/reference/ship.m2.standard.debug_hardpoints.png",
+      "bytes": 239135,
+      "sha256": "ca51cd9513dd7d90cf0508700d1dc20ac254443709db9ab40182513c3e5e0ea4"
+    },
+    {
+      "original_path": "assets/previews/reference/ship.m2.standard.side.png",
+      "archived_path": "assets/assets-old/previews/reference/ship.m2.standard.side.png",
+      "bytes": 248966,
+      "sha256": "3010380bede8a394a486b3da082b213e75c632f59796654a230475aa71e8901c"
+    },
+    {
+      "original_path": "assets/previews/reference/ship.m2.standard.three_quarter.png",
+      "archived_path": "assets/assets-old/previews/reference/ship.m2.standard.three_quarter.png",
+      "bytes": 245258,
+      "sha256": "25ebd087ccc40910e264d45dffcfcdc50c75a8e970f5727b56a59a7cc1f2bd46"
+    },
+    {
+      "original_path": "assets/runtime/reference/ship.m2.standard.lod0.glb",
+      "archived_path": "assets/assets-old/runtime/reference/ship.m2.standard.lod0.glb",
+      "bytes": 229508,
+      "sha256": "338331c613dace4bc7f2f8f9e8a0ec7e0f6b1e8266493a73b56211a60c7d0810"
+    },
+    {
+      "original_path": "assets/runtime/reference/ship.m2.standard.lod1.glb",
+      "archived_path": "assets/assets-old/runtime/reference/ship.m2.standard.lod1.glb",
+      "bytes": 174688,
+      "sha256": "3d6a9b240d4fc1e603ab68d5fc0d7205f74f642bd165509d15abcf550e404cb4"
+    },
+    {
+      "original_path": "assets/runtime/reference/ship.m2.standard.lod2.glb",
+      "archived_path": "assets/assets-old/runtime/reference/ship.m2.standard.lod2.glb",
+      "bytes": 136644,
+      "sha256": "0ab805f00c71578721533a2883fabfa6f6b188114ea00a4ae9823498f0ba6673"
+    },
+    {
+      "original_path": "assets/runtime/reference/ship.m2.standard_collision.glb",
+      "archived_path": "assets/assets-old/runtime/reference/ship.m2.standard_collision.glb",
+      "bytes": 4688,
+      "sha256": "62cd7836b86de92d72507179510a1b0903e219afde5bd915ccf1e9bda4a87ca2"
+    },
+    {
+      "original_path": "scripts/blender/jobs/reference/ship_m2_standard.json",
+      "archived_path": "scripts/blender/jobs-old/reference/ship_m2_standard.json",
+      "bytes": 8006,
+      "sha256": "6f31cde521d45cc1c53bb172f2786e50fda168cd2223af878eddca91fb4b3bb8"
+    }
+  ]
+}

@@ -4,11 +4,12 @@ use crate::{AppScreen, hardpoint_view::ArcViewSettings, settings::SettingsState}
 use bevy::{prelude::*, ui_widgets::Activate};
 use navpoint_simulation::{
     CargoTransferCommand, CargoTransferDirection, CommandQueue, CommandResults, CommandSuccess,
-    DockedTo, FIXED_WEAPON_MODULE, HardpointType, ModuleInventory, ModuleSlot, ModuleType,
-    ORE_CARGO, PlayerShip, ProductionStartCommand, RepairRequestCommand, ShipClassId, ShipState,
-    SimulationCommand, Station, StationDefense, StationModuleInventory, TestSector,
-    first_station_module, queue_cargo_transfer, queue_command, queue_repair_request,
-    queue_weapon_target,
+    DockedTo, EscapePodEjected, EscapePodRequestQueue, FIXED_WEAPON_MODULE, HardpointType,
+    ModuleInventory, ModuleSlot, ModuleType, NpcShip, ORE_CARGO, PlayerShip,
+    ProductionStartCommand, RepairRequestCommand, ShipClassId, ShipState, SimulationCommand,
+    Station, StationDefense, StationModuleInventory, TURRET_WEAPON_MODULE, TestSector,
+    first_station_module, queue_cargo_transfer, queue_command, queue_escape_pod_ejection,
+    queue_repair_request, queue_weapon_target,
 };
 use std::collections::VecDeque;
 
@@ -17,6 +18,7 @@ pub(crate) const ORE_TRANSFER_QUANTITY: f32 = 5.0;
 #[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum M2Action {
     Fire,
+    ToggleTurret,
     Target,
     Arcs,
     Module,
@@ -24,6 +26,9 @@ pub(crate) enum M2Action {
     Unload,
     Repair,
     Production,
+    Eject,
+    Save,
+    LoadGame,
     Disarm,
 }
 
@@ -44,17 +49,28 @@ pub(crate) struct CommandFeedback {
     pub(crate) last_result: Option<String>,
 }
 
-#[derive(Resource, Default)]
+#[derive(Resource)]
 pub(crate) struct WeaponControlState {
     /// Last requested player-wide fire state.  It is reconciled with the
     /// simulation whenever no command/result is pending.
     pub(crate) armed: bool,
+    /// Whether rotating player turrets are enabled when firing.
+    pub(crate) turret_enabled: bool,
     pub(crate) settings_open: bool,
+}
+
+impl Default for WeaponControlState {
+    fn default() -> Self {
+        Self {
+            armed: false,
+            turret_enabled: true,
+            settings_open: false,
+        }
+    }
 }
 
 #[derive(Resource, Default)]
 pub(crate) struct TargetControlState {
-    pub(crate) next_index: usize,
     pub(crate) selected: Option<Entity>,
 }
 
@@ -101,6 +117,7 @@ pub(crate) fn read_action_keyboard(
     }
     for (key, action) in [
         (KeyCode::Space, M2Action::Fire),
+        (KeyCode::KeyQ, M2Action::ToggleTurret),
         (KeyCode::KeyT, M2Action::Target),
         (KeyCode::KeyG, M2Action::Arcs),
         (KeyCode::KeyM, M2Action::Module),
@@ -108,6 +125,9 @@ pub(crate) fn read_action_keyboard(
         (KeyCode::KeyU, M2Action::Unload),
         (KeyCode::KeyH, M2Action::Repair),
         (KeyCode::KeyP, M2Action::Production),
+        (KeyCode::KeyX, M2Action::Eject),
+        (KeyCode::F5, M2Action::Save),
+        (KeyCode::F9, M2Action::LoadGame),
     ] {
         if keys.just_pressed(key) {
             requests.push(action);
@@ -147,6 +167,9 @@ fn all_player_weapons_armed(world: &mut World) -> bool {
     let Some(inventory) = world.get::<ModuleInventory>(player) else {
         return false;
     };
+    let turret_enabled = world
+        .get_resource::<WeaponControlState>()
+        .is_none_or(|state| state.turret_enabled);
     let mut found = false;
     for hardpoint in &inventory.hardpoints {
         let Some(module) = hardpoint
@@ -156,6 +179,10 @@ fn all_player_weapons_armed(world: &mut World) -> bool {
             continue;
         };
         if !module.definition.is_weapon() || module.definition.weapon.is_none() {
+            continue;
+        }
+        let is_rotating = module.definition.weapon.is_some_and(|w| w.rotating);
+        if is_rotating && !turret_enabled {
             continue;
         }
         found = true;
@@ -234,6 +261,9 @@ pub(crate) fn process_action_requests(world: &mut World) {
     let settings_open = world
         .get_resource::<SettingsState>()
         .is_some_and(|settings| settings.open);
+    if settings_open && let Some(mut queue) = world.get_resource_mut::<EscapePodRequestQueue>() {
+        queue.clear();
+    }
     let was_open = world
         .get_resource::<WeaponControlState>()
         .is_some_and(|state| state.settings_open);
@@ -271,8 +301,10 @@ pub(crate) fn process_action_requests(world: &mut World) {
 /// After a successful `ModuleMounted` result this queues an explicit
 /// `AssignTarget` for the mounted slot through the normal command FIFO.  The
 /// system runs in Update before `logging::drain_m2_events` drains the results;
-/// the queued command executes in the next fixed step.  This only reapplies
+/// the queued command executes in the next fixed step. This only reapplies
 /// the existing `TargetControlState.selected`; it never acquires a target.
+/// An ejected selection is rejected even before the app drains its event, so
+/// the later selection cleanup cannot leave a stale reapplication behind.
 pub(crate) fn reapply_target_after_mount(world: &mut World) {
     if world
         .get_resource::<AppScreen>()
@@ -286,6 +318,9 @@ pub(crate) fn reapply_target_after_mount(world: &mut World) {
     else {
         return;
     };
+    if world.get::<EscapePodEjected>(selected).is_some() {
+        return;
+    }
     let Some(results) = world.get_resource::<CommandResults>() else {
         return;
     };
@@ -311,21 +346,97 @@ pub(crate) fn reapply_target_after_mount(world: &mut World) {
 fn perform_action(world: &mut World, action: M2Action) {
     match action {
         M2Action::Fire => toggle_fire(world),
+        M2Action::ToggleTurret => toggle_turret(world),
         M2Action::Target => cycle_target(world),
         M2Action::Arcs => toggle_arcs(world),
-        M2Action::Module => toggle_standard_external_fixed(world),
+        M2Action::Module => toggle_external_weapon(world),
         M2Action::Load => transfer_ore(world, CargoTransferDirection::Load),
         M2Action::Unload => transfer_ore(world, CargoTransferDirection::Unload),
         M2Action::Repair => toggle_repair(world),
         M2Action::Production => toggle_production(world),
+        M2Action::Eject => eject_target(world),
+        M2Action::Save => save_game_action(world),
+        M2Action::LoadGame => load_game_action(world),
         M2Action::Disarm => disarm_weapons(world),
     }
+}
+
+fn save_game_action(world: &mut World) {
+    let outcome = crate::save_load::default_save_directory()
+        .map_err(|e| format!("{e}"))
+        .and_then(|dir| crate::save_load::save_game_to(world, &dir));
+    world.init_resource::<CommandFeedback>();
+    let mut feedback = world.resource_mut::<CommandFeedback>();
+    match outcome {
+        Ok(sector_id) => {
+            info!(target: "navpoint::simulation", sector_id, "Game saved to SQLite");
+            feedback.last_result = Some(format!("SAVE: OK (S{sector_id})"));
+            feedback.last_error = None;
+        }
+        Err(error) => {
+            error!(target: "navpoint::simulation", %error, "Game save failed");
+            feedback.last_result = None;
+            feedback.last_error = Some(format!("SAVE: {error}"));
+        }
+    }
+}
+
+fn load_game_action(world: &mut World) {
+    let outcome = crate::save_load::default_save_directory()
+        .map_err(|e| format!("{e}"))
+        .and_then(|dir| crate::save_load::load_game_from(world, &dir));
+    world.init_resource::<CommandFeedback>();
+    let mut feedback = world.resource_mut::<CommandFeedback>();
+    match outcome {
+        Ok(sector_id) => {
+            info!(target: "navpoint::simulation", sector_id, "Game loaded from SQLite");
+            feedback.last_result = Some(format!("LOAD: OK (S{sector_id})"));
+            feedback.last_error = None;
+        }
+        Err(error) => {
+            error!(target: "navpoint::simulation", %error, "Game load failed");
+            feedback.last_result = None;
+            feedback.last_error = Some(format!("LOAD: {error}"));
+        }
+    }
+}
+
+fn eject_target(world: &mut World) {
+    let selected = world
+        .get_resource::<TargetControlState>()
+        .and_then(|state| state.selected);
+    let Some(target) = selected else {
+        local_error(world, "EJECT: target an NPC first");
+        return;
+    };
+    if world.get::<PlayerShip>(target).is_some() || world.get::<NpcShip>(target).is_none() {
+        local_error(world, "EJECT: selected target is not an NPC");
+        return;
+    }
+    if world.get::<EscapePodEjected>(target).is_some() {
+        local_error(world, "EJECT: NPC has already ejected");
+        return;
+    }
+    queue_escape_pod_ejection(world, target);
+    world.init_resource::<CommandFeedback>();
+    world.resource_mut::<CommandFeedback>().last_result = Some("EJECT requested".to_string());
+    bevy::log::info!(
+        target: "navpoint::input",
+        player = ?player_entity(world),
+        target = ?target,
+        "Escape pod ejection requested"
+    );
 }
 
 fn toggle_fire(world: &mut World) {
     let Some(player) = player_entity(world) else {
         local_error(world, "FIRE: no player ship");
         return;
+    };
+    world.init_resource::<WeaponControlState>();
+    let (enabled, turret_enabled) = {
+        let state = world.resource::<WeaponControlState>();
+        (!state.armed, state.turret_enabled)
     };
     let Some(inventory) = world.get::<ModuleInventory>(player) else {
         local_error(world, "FIRE: player has no module inventory");
@@ -339,8 +450,12 @@ fn toggle_fire(world: &mut World) {
             let module = hardpoint
                 .module_instance_id
                 .and_then(|id| inventory.module(id))?;
-            (module.definition.is_weapon() && module.definition.weapon.is_some())
-                .then_some((index, module.instance_id))
+            let is_rotating = module.definition.weapon.is_some_and(|w| w.rotating);
+            (module.definition.is_weapon() && module.definition.weapon.is_some()).then_some((
+                index,
+                module.instance_id,
+                is_rotating,
+            ))
         })
         .collect::<Vec<_>>();
     if mounts.is_empty() {
@@ -348,16 +463,19 @@ fn toggle_fire(world: &mut World) {
         return;
     }
 
-    world.init_resource::<WeaponControlState>();
-    let enabled = !world.resource::<WeaponControlState>().armed;
     // Keep this order stable: module gate, hardpoint gate, persistent trigger.
-    for (index, instance_id) in mounts {
+    for (index, instance_id, is_rotating) in mounts {
+        let mount_enabled = if is_rotating {
+            enabled && turret_enabled
+        } else {
+            enabled
+        };
         queue_command(
             world,
             SimulationCommand::SetModuleActive {
                 ship: player,
                 instance_id,
-                active: enabled,
+                active: mount_enabled,
             },
         );
         queue_command(
@@ -365,7 +483,7 @@ fn toggle_fire(world: &mut World) {
             SimulationCommand::SetWeaponEnabled {
                 ship: player,
                 hardpoint_index: index,
-                enabled,
+                enabled: mount_enabled,
             },
         );
         queue_command(
@@ -373,7 +491,7 @@ fn toggle_fire(world: &mut World) {
             SimulationCommand::SetWeaponTrigger {
                 ship: player,
                 hardpoint_index: index,
-                triggered: enabled,
+                triggered: mount_enabled,
             },
         );
     }
@@ -382,14 +500,76 @@ fn toggle_fire(world: &mut World) {
         target: "navpoint::input",
         player = ?player,
         enabled,
+        turret_enabled,
         "Player weapon fire toggled"
+    );
+}
+
+fn toggle_turret(world: &mut World) {
+    world.init_resource::<WeaponControlState>();
+    let (new_turret, armed) = {
+        let mut state = world.resource_mut::<WeaponControlState>();
+        state.turret_enabled = !state.turret_enabled;
+        (state.turret_enabled, state.armed)
+    };
+    if let Some(player) = player_entity(world)
+        && let Some(inventory) = world.get::<ModuleInventory>(player)
+    {
+        let turrets = inventory
+            .hardpoints
+            .iter()
+            .enumerate()
+            .filter_map(|(index, hardpoint)| {
+                let module = hardpoint
+                    .module_instance_id
+                    .and_then(|id| inventory.module(id))?;
+                (module.definition.is_weapon()
+                    && module.definition.weapon.is_some_and(|w| w.rotating))
+                .then_some((index, module.instance_id))
+            })
+            .collect::<Vec<_>>();
+        let active = armed && new_turret;
+        for (index, instance_id) in turrets {
+            queue_command(
+                world,
+                SimulationCommand::SetModuleActive {
+                    ship: player,
+                    instance_id,
+                    active,
+                },
+            );
+            queue_command(
+                world,
+                SimulationCommand::SetWeaponEnabled {
+                    ship: player,
+                    hardpoint_index: index,
+                    enabled: active,
+                },
+            );
+            queue_command(
+                world,
+                SimulationCommand::SetWeaponTrigger {
+                    ship: player,
+                    hardpoint_index: index,
+                    triggered: active,
+                },
+            );
+        }
+    }
+    world.init_resource::<CommandFeedback>();
+    world.resource_mut::<CommandFeedback>().last_result =
+        Some(format!("TURRET: {}", if new_turret { "ON" } else { "OFF" }));
+    bevy::log::info!(
+        target: "navpoint::input",
+        turret_enabled = new_turret,
+        "Player turret toggled"
     );
 }
 
 /// The manual target order is NPCs in TestSector order, then stations in
 /// TestSector order.  No proximity scan or automatic acquisition is done.
 fn cycle_target(world: &mut World) {
-    let Some(sector) = world.get_resource::<TestSector>().copied() else {
+    let Some(sector) = world.get_resource::<TestSector>().cloned() else {
         local_error(world, "TARGET: no TestSector");
         return;
     };
@@ -400,6 +580,7 @@ fn cycle_target(world: &mut World) {
     let targets = sector
         .npcs
         .into_iter()
+        .filter(|npc| world.get::<EscapePodEjected>(*npc).is_none())
         .chain(sector.stations)
         .collect::<Vec<_>>();
     if targets.is_empty() {
@@ -412,16 +593,17 @@ fn cycle_target(world: &mut World) {
     };
     let hardpoint_count = inventory.hardpoints.len();
     world.init_resource::<TargetControlState>();
-    let index = world.resource::<TargetControlState>().next_index % targets.len();
+    // Derive the cursor from the current, filtered list. A separate index
+    // becomes stale when ejection removes the selected NPC from that list.
+    let selected = world.resource::<TargetControlState>().selected;
+    let index = selected
+        .and_then(|selected| targets.iter().position(|candidate| *candidate == selected))
+        .map_or(0, |current| (current + 1) % targets.len());
     let target = targets[index];
     for hardpoint_index in 0..hardpoint_count {
         queue_weapon_target(world, player, hardpoint_index, Some(target));
     }
-    {
-        let mut state = world.resource_mut::<TargetControlState>();
-        state.next_index = (index + 1) % targets.len();
-        state.selected = Some(target);
-    }
+    world.resource_mut::<TargetControlState>().selected = Some(target);
     bevy::log::info!(
         target: "navpoint::input",
         player = ?player,
@@ -442,29 +624,33 @@ fn toggle_arcs(world: &mut World) {
     );
 }
 
-fn toggle_standard_external_fixed(world: &mut World) {
+fn toggle_external_weapon(world: &mut World) {
     let Some((player, _station)) = docked_context(world) else {
         local_error(world, "MODULE: dock before changing hardpoint 1");
         return;
     };
-    let valid = world.get::<ShipState>(player).is_some_and(|state| {
-        state.class.id == ShipClassId::Standard
-            && state
-                .class
-                .hardpoint_definitions
-                .get(1)
-                .is_some_and(|definition| {
-                    definition.hardpoint_type == HardpointType::External
-                        && !definition.is_rotating()
-                })
+    let definition = world.get::<ShipState>(player).and_then(|state| {
+        let hardpoint = state.class.hardpoint_definitions.get(1)?;
+        match (state.class.id, hardpoint.id) {
+            (ShipClassId::Standard, "standard_external_fixed")
+                if hardpoint.hardpoint_type == HardpointType::External
+                    && !hardpoint.is_rotating() =>
+            {
+                Some(&FIXED_WEAPON_MODULE)
+            }
+            (ShipClassId::Scout, "scout_external_turret")
+                if hardpoint.hardpoint_type == HardpointType::External
+                    && hardpoint.is_rotating() =>
+            {
+                Some(&TURRET_WEAPON_MODULE)
+            }
+            _ => None,
+        }
     });
-    if !valid {
-        local_error(
-            world,
-            "MODULE: standard external-fixed hardpoint 1 is unavailable",
-        );
+    let Some(definition) = definition else {
+        local_error(world, "MODULE: hardpoint 1 is unavailable for this class");
         return;
-    }
+    };
     let occupant = world
         .get::<ModuleInventory>(player)
         .and_then(|inventory| inventory.hardpoints.get(1))
@@ -482,7 +668,7 @@ fn toggle_standard_external_fixed(world: &mut World) {
             world,
             SimulationCommand::MountModule {
                 ship: player,
-                definition: &FIXED_WEAPON_MODULE,
+                definition,
                 slot: ModuleSlot::Hardpoint(1),
             },
         );
@@ -607,9 +793,25 @@ fn toggle_production(world: &mut World) {
 pub(crate) fn disarm_weapons(world: &mut World) {
     let mut commands = Vec::new();
     {
-        let mut query = world.query_filtered::<(Entity, &ModuleInventory), With<ShipState>>();
-        for (ship, inventory) in query.iter(world) {
+        let mut query = world.query_filtered::<(
+            Entity,
+            &ShipState,
+            &ModuleInventory,
+            Has<navpoint_simulation::NpcMiner>,
+        ), Without<EscapePodEjected>>();
+        for (ship, state, inventory, is_npc_miner) in query.iter(world) {
             for (index, hardpoint) in inventory.hardpoints.iter().enumerate() {
+                if is_npc_miner
+                    && state
+                        .class
+                        .hardpoint_definitions
+                        .get(hardpoint.definition_index)
+                        .is_some_and(|def| {
+                            def.hardpoint_type == navpoint_simulation::HardpointType::Utility
+                        })
+                {
+                    continue;
+                }
                 let module_active = hardpoint
                     .module_instance_id
                     .and_then(|id| inventory.module(id))
@@ -674,8 +876,10 @@ mod tests {
     use crate::{hardpoint_view::ArcViewSettings, settings::SettingsState};
     use bevy::prelude::*;
     use navpoint_simulation::{
-        CargoError, CommandError, CommandQueue, CommandResults, DockedTo, ModuleInventory,
-        SimulationCommand, StationModuleError, TestSector, execute_queued, spawn_test_sector,
+        CargoError, CommandError, CommandQueue, CommandResults, CommandSuccess, DockedTo,
+        EscapePodEjected, EscapePodRequestQueue, ModuleInventory, ModuleSlot, SimulationCommand,
+        StationModuleError, TURRET_WEAPON_MODULE, TestSector, execute_queued, spawn_game_sector,
+        spawn_test_sector, step,
     };
 
     fn world() -> World {
@@ -690,7 +894,7 @@ mod tests {
     #[test]
     fn manual_target_cycle_is_ordered_and_queues_every_hardpoint() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let player = sector.player;
         let count = world
             .get::<ModuleInventory>(player)
@@ -800,7 +1004,7 @@ mod tests {
     #[test]
     fn docked_actions_execute_and_empty_stock_errors_are_preserved() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let player = sector.player;
         let station = sector.stations[0];
         world.entity_mut(player).insert(DockedTo { station });
@@ -894,7 +1098,7 @@ mod tests {
     #[test]
     fn disarm_also_covers_active_npc_and_station_gates() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let npc = sector.npcs[0];
         world.get_mut::<ModuleInventory>(npc).unwrap().hardpoints[0].triggered = true;
         let station = sector.stations[0];
@@ -956,7 +1160,7 @@ mod tests {
     #[test]
     fn mount_reapplies_the_selected_target_to_the_mounted_hardpoint() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let player = sector.player;
         let station = sector.stations[0];
         let target = sector.npcs[0];
@@ -1029,7 +1233,7 @@ mod tests {
     #[test]
     fn reapply_target_after_mount_is_inert_without_selection_or_success() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let player = sector.player;
         let station = sector.stations[0];
         world.entity_mut(player).insert(DockedTo { station });
@@ -1055,6 +1259,25 @@ mod tests {
                 result: Err(CommandError::Module(
                     navpoint_simulation::ModuleError::NotDocked,
                 )),
+            });
+        reapply_target_after_mount(&mut world);
+        assert!(world.resource::<CommandQueue>().is_empty());
+
+        // Even a successful mount result must not reapply a selection whose
+        // NPC was ejected before the app drained the corresponding event.
+        let npc = sector.npcs[0];
+        world.entity_mut(npc).insert(EscapePodEjected);
+        world.resource_mut::<CommandResults>().clear();
+        world
+            .resource_mut::<CommandResults>()
+            .items
+            .push(navpoint_simulation::CommandResult {
+                command: SimulationCommand::MountModule {
+                    ship: player,
+                    definition: &navpoint_simulation::FIXED_WEAPON_MODULE,
+                    slot: navpoint_simulation::ModuleSlot::Hardpoint(1),
+                },
+                result: Ok(CommandSuccess::ModuleMounted(0)),
             });
         reapply_target_after_mount(&mut world);
         assert!(world.resource::<CommandQueue>().is_empty());
@@ -1110,5 +1333,132 @@ mod tests {
                 assert!(!module.active, "weapon module must not be active");
             }
         }
+    }
+
+    #[test]
+    fn eject_action_validates_target_and_target_cycle_skips_capsules() {
+        let mut world = world();
+        let sector = world.resource::<TestSector>().clone();
+        let npc = sector.npcs[0];
+
+        perform_action(&mut world, M2Action::Eject);
+        assert_eq!(
+            world.resource::<CommandFeedback>().last_error.as_deref(),
+            Some("EJECT: target an NPC first")
+        );
+        world.resource_mut::<TargetControlState>().selected = Some(sector.stations[0]);
+        perform_action(&mut world, M2Action::Eject);
+        assert_eq!(
+            world.resource::<CommandFeedback>().last_error.as_deref(),
+            Some("EJECT: selected target is not an NPC")
+        );
+
+        world.resource_mut::<TargetControlState>().selected = Some(npc);
+        perform_action(&mut world, M2Action::Eject);
+        assert_eq!(world.resource::<EscapePodRequestQueue>().len(), 1);
+        step(&mut world);
+        assert!(world.get::<EscapePodEjected>(npc).is_some());
+
+        world.resource_mut::<CommandQueue>().commands.clear();
+        cycle_target(&mut world);
+        assert_eq!(
+            world.resource::<TargetControlState>().selected,
+            Some(sector.npcs[1])
+        );
+        world.resource_mut::<TargetControlState>().selected = Some(npc);
+        perform_action(&mut world, M2Action::Eject);
+        assert_eq!(
+            world.resource::<CommandFeedback>().last_error.as_deref(),
+            Some("EJECT: NPC has already ejected")
+        );
+        assert!(world.resource::<EscapePodRequestQueue>().is_empty());
+    }
+
+    #[test]
+    fn settings_barrier_clears_a_pending_ejection_before_the_next_step() {
+        let mut world = world();
+        let sector = world.resource::<TestSector>().clone();
+        let npc = sector.npcs[0];
+        world.resource_mut::<TargetControlState>().selected = Some(npc);
+        perform_action(&mut world, M2Action::Eject);
+        assert_eq!(world.resource::<EscapePodRequestQueue>().len(), 1);
+
+        world.init_resource::<SettingsState>();
+        world.resource_mut::<SettingsState>().open = true;
+        process_action_requests(&mut world);
+        assert!(world.resource::<EscapePodRequestQueue>().is_empty());
+        step(&mut world);
+        assert!(world.get::<EscapePodEjected>(npc).is_none());
+    }
+
+    #[test]
+    fn game_scout_mount_action_uses_its_external_turret() {
+        let mut world = World::new();
+        spawn_game_sector(&mut world);
+        let sector = world.resource::<TestSector>().clone();
+        let player = sector.player;
+        world.entity_mut(player).insert(DockedTo {
+            station: sector.stations[0],
+        });
+
+        // Scout now starts with its dorsal turret mounted, so the first Module
+        // press unmounts it and the second press remounts it.
+        perform_action(&mut world, M2Action::Module);
+        assert!(matches!(
+            world.resource::<CommandQueue>().commands.front(),
+            Some(SimulationCommand::UnmountModule { ship, .. }) if *ship == player
+        ));
+        execute_queued(&mut world);
+        assert!(
+            world.get::<ModuleInventory>(player).unwrap().hardpoints[1]
+                .module_instance_id
+                .is_none()
+        );
+
+        perform_action(&mut world, M2Action::Module);
+        match world.resource::<CommandQueue>().commands.front() {
+            Some(SimulationCommand::MountModule {
+                definition,
+                slot: ModuleSlot::Hardpoint(1),
+                ..
+            }) => assert!(std::ptr::eq(*definition, &TURRET_WEAPON_MODULE)),
+            other => panic!("unexpected Scout mount command: {other:?}"),
+        }
+        execute_queued(&mut world);
+        let inventory = world.get::<ModuleInventory>(player).unwrap();
+        let module_id = inventory.hardpoints[1].module_instance_id.unwrap();
+        assert!(std::ptr::eq(
+            inventory.module(module_id).unwrap().definition,
+            &TURRET_WEAPON_MODULE
+        ));
+    }
+
+    #[test]
+    fn disarm_weapons_preserves_npc_miner_utility_lasers() {
+        let mut world = World::new();
+        spawn_game_sector(&mut world);
+        let miner = *world
+            .resource::<TestSector>()
+            .npcs
+            .iter()
+            .find(|&&e| world.get::<navpoint_simulation::NpcMiner>(e).is_some())
+            .expect("home miner");
+        disarm_weapons(&mut world);
+        execute_queued(&mut world);
+        let state = world.get::<navpoint_simulation::ShipState>(miner).unwrap();
+        let inv = world.get::<ModuleInventory>(miner).unwrap();
+        let mut utility_count = 0;
+        for hp in &inv.hardpoints {
+            let def = &state.class.hardpoint_definitions[hp.definition_index];
+            if def.hardpoint_type == navpoint_simulation::HardpointType::Utility {
+                utility_count += 1;
+                assert!(hp.enabled, "miner utility laser should remain enabled");
+                assert!(
+                    inv.module(hp.module_instance_id.unwrap()).unwrap().active,
+                    "miner utility module should remain active"
+                );
+            }
+        }
+        assert_eq!(utility_count, 3);
     }
 }

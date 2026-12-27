@@ -29,6 +29,10 @@ from pipeline import (
     read_json, relative_path, reset_scene, save_source, source_visibility, write_json,
 )
 from previews import render_job_previews, render_preview
+from assembly_audit import audit_context
+from capsule_states import audit_context as audit_capsule_context
+from recess import apply_recesses
+import ship_proposals
 
 
 def load_builder(relative_module: str, group: str):
@@ -61,6 +65,23 @@ def build_one(job: dict, job_path: Path, group: str, module, produce=True, prefi
     ctx = BuildContext(job, group, job_path, prefix=prefix, root_offset=offset)
     builder = module.BUILDERS[job["builder"]]
     builder(ctx)
+    ship_proposals.apply(ctx)
+    apply_recesses(ctx)
+    ctx.assembly_audit = audit_context(ctx)
+    destination = fragment_path(group, ctx.asset_id)
+    audit_path = destination.with_name(destination.name.replace(".asset.json", ".assembly-audit.json"))
+    if ctx.assembly_audit["status"] == "failed":
+        if produce:
+            write_json(audit_path, ctx.assembly_audit)
+        details = "; ".join(error[:300] for error in ctx.assembly_audit["errors"][:8])
+        raise ValueError(f"Assembly audit failed for {ctx.asset_id}: {details}")
+    ctx.capsule_state_audit = audit_capsule_context(ctx)
+    capsule_audit_path = destination.with_name(destination.name.replace(".asset.json", ".capsule-states.json"))
+    if ctx.capsule_state_audit is not None and ctx.capsule_state_audit["status"] == "failed":
+        if produce:
+            write_json(capsule_audit_path, ctx.capsule_state_audit)
+        details = "; ".join(error[:300] for error in ctx.capsule_state_audit.get("errors", [])[:8])
+        raise ValueError(f"Capsule state audit failed for {ctx.asset_id}: {details}")
     if not produce:
         source_visibility(ctx, "LOD0")
         return ctx
@@ -76,8 +97,10 @@ def build_one(job: dict, job_path: Path, group: str, module, produce=True, prefi
     outputs.append(export_glb(ctx, Path(f"{runtime_prefix}_collision.glb"), collision=True))
     previews = render_job_previews(ctx)
     manifest = build_manifest(ctx, measurements, outputs, source_path, previews)
-    destination = fragment_path(group, ctx.asset_id)
     write_json(destination, manifest)
+    write_json(audit_path, ctx.assembly_audit)
+    if ctx.capsule_state_audit is not None:
+        write_json(capsule_audit_path, ctx.capsule_state_audit)
     return {
         "asset_id": ctx.asset_id,
         "source": relative_path(source_path),

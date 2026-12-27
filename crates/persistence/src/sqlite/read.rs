@@ -164,11 +164,16 @@ pub(super) fn read_snapshot(
         .map(|command| command.metadata.clone())
         .collect();
     metadata.rng_streams = read_rng_streams(save, &metadata)?;
+    let inactive_sectors = crate::inactive::read_inactive_sectors(save, &metadata.save_id)?;
+    let asteroids =
+        crate::inactive::read_active_asteroids(save, &metadata.save_id, sector.numeric_sector_id)?;
     let snapshot = M2Snapshot {
         metadata,
         sector,
         entities: entity_rows,
         commands,
+        asteroids,
+        inactive_sectors,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;
     Ok((snapshot, checksum))
@@ -181,8 +186,17 @@ fn read_sector(row: &Row<'_>, expected_sector_id: &str) -> Result<SectorSnapshot
             "sector ID differs from save metadata".to_string(),
         ));
     }
+    let numeric_sector_id =
+        u32::try_from(row.get::<_, i64>("numeric_sector_id")?).map_err(|_| {
+            PersistenceError::InvalidState("numeric_sector_id out of range".to_string())
+        })?;
+    let game_stock_mode = row.get::<_, i64>("game_stock_mode")? != 0;
+    let is_planet_sector = row.get::<_, i64>("is_planet_sector")? != 0;
     Ok(SectorSnapshot {
         sector_id,
+        numeric_sector_id,
+        game_stock_mode,
+        is_planet_sector,
         half_extents: Vec3Bits {
             x: bits(row, "half_extents_x")?,
             y: bits(row, "half_extents_y")?,
@@ -370,6 +384,7 @@ fn read_ship(
             })
         },
     )?;
+    let miner = crate::inactive::read_active_miner(save, entity_id)?;
     let modules = read_ship_modules(save, metadata, mappings, entity_id, next_instance_id)?;
     let cargo = read_cargo(save, metadata, entity_id, CargoHoldKind::Ship)?;
     let energy = read_energy(save, metadata, mappings, entity_id)?;
@@ -380,6 +395,7 @@ fn read_ship(
         control: control.0,
         docked_to: control.1,
         npc,
+        miner,
         modules,
         cargo,
         energy,
@@ -871,6 +887,9 @@ fn read_consumer(
                 slot: SlotSnapshot::hardpoint(&slot_id, ordinal),
             }
         }
+        "shield" => ConsumerIdSnapshot::Shield {
+            owner_id: required(entity_id, "consumer entity")?,
+        },
         "station_defense" => ConsumerIdSnapshot::StationDefense {
             owner_id: required(entity_id, "consumer entity")?,
         },

@@ -48,18 +48,26 @@ def main():
         preview.update(normalize_png(REPO_ROOT / preview["path"]))
     if shared_path.exists():
         write_json(shared_path, shared)
+    verification_files = {
+        "persistent_sources": f"assets/manifest.d/{args.group}/source-verification.json",
+        "automated": f"assets/manifest.d/{args.group}/verification.json",
+        "visual_self_review": f"assets/manifest.d/{args.group}/visual-review.json",
+    }
+    reproducibility = group_dir / "reproducibility.json"
+    if reproducibility.is_file():
+        verification_files["reproducibility"] = reproducibility.relative_to(REPO_ROOT).as_posix()
+    historical_reproducibility = sorted(group_dir.glob("reproducibility-review-*.json"))
+    if historical_reproducibility:
+        verification_files["historical_reproducibility_reviews"] = [
+            path.relative_to(REPO_ROOT).as_posix() for path in historical_reproducibility
+        ]
     group_manifest = {
         "schema_version": 1,
         "group": args.group,
         "asset_ids": expected,
         "assets": fragments,
         "shared_previews": shared.get("previews", []),
-        "verification_files": {
-            "persistent_sources": f"assets/manifest.d/{args.group}/source-verification.json",
-            "automated": f"assets/manifest.d/{args.group}/verification.json",
-            "visual_self_review": f"assets/manifest.d/{args.group}/visual-review.json",
-            "reproducibility": f"assets/manifest.d/{args.group}/reproducibility.json",
-        },
+        "verification_files": verification_files,
         "status_note": "All entries are graybox or in_review only; no runtime integration or device verification is implied.",
     }
     group_path = group_dir / "manifest.json"

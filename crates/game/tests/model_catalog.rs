@@ -8,8 +8,8 @@ use navpoint::model_catalog::{
     spawn_catalog_model,
 };
 use navpoint_simulation::{
-    FIXED_PULSE_WEAPON, HAULER_HARDPOINTS, HardpointDefinition, HardpointType, SCOUT_HARDPOINTS,
-    STANDARD_HARDPOINTS, TURRET_PULSE_WEAPON,
+    FIXED_PULSE_WEAPON, HAULER_HARDPOINTS, HardpointDefinition, HardpointType, MINER_HARDPOINTS,
+    SCOUT_HARDPOINTS, STANDARD_HARDPOINTS, TURRET_PULSE_WEAPON,
 };
 use std::collections::{BTreeSet, HashSet};
 
@@ -23,7 +23,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         1,
         "bauschiff",
         "Bauschiff",
-        HardpointCounts::ftmu(0, 1, 0, 4),
+        HardpointCounts::ftmu(0, 2, 0, 4),
     ),
     (
         "ship.concept.02.reparaturwerft",
@@ -31,7 +31,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         2,
         "bauschiff",
         "Bauschiff",
-        HardpointCounts::ftmu(0, 2, 0, 3),
+        HardpointCounts::ftmu(0, 3, 0, 3),
     ),
     (
         "ship.concept.03.bergungswerft",
@@ -39,7 +39,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         3,
         "bauschiff",
         "Bauschiff",
-        HardpointCounts::ftmu(0, 1, 0, 4),
+        HardpointCounts::ftmu(0, 2, 0, 4),
     ),
     (
         "ship.concept.04.sturmpfeil",
@@ -71,7 +71,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         7,
         "haendler",
         "Händler",
-        HardpointCounts::ftmu(0, 2, 0, 6),
+        HardpointCounts::ftmu(0, 4, 0, 6),
     ),
     (
         "ship.concept.08.kontor",
@@ -79,7 +79,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         8,
         "haendler",
         "Händler",
-        HardpointCounts::ftmu(0, 1, 0, 2),
+        HardpointCounts::ftmu(0, 2, 0, 2),
     ),
     (
         "ship.concept.09.kurier",
@@ -95,7 +95,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         10,
         "schuerfschiff",
         "Schürfschiff",
-        HardpointCounts::ftmu(0, 1, 0, 4),
+        HardpointCounts::ftmu(0, 2, 0, 4),
     ),
     (
         "ship.concept.11.schuerfer",
@@ -103,7 +103,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         11,
         "schuerfschiff",
         "Schürfschiff",
-        HardpointCounts::ftmu(0, 1, 0, 3),
+        HardpointCounts::ftmu(0, 2, 0, 3),
     ),
     (
         "ship.concept.12.gassammler",
@@ -111,7 +111,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         12,
         "schuerfschiff",
         "Schürfschiff",
-        HardpointCounts::ftmu(0, 1, 0, 3),
+        HardpointCounts::ftmu(0, 2, 0, 3),
     ),
     (
         "ship.concept.13.wechselwerk",
@@ -127,7 +127,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         14,
         "multiklass",
         "Multiklass",
-        HardpointCounts::ftmu(1, 1, 0, 3),
+        HardpointCounts::ftmu(1, 2, 0, 3),
     ),
     (
         "ship.concept.15.dauerwache",
@@ -135,7 +135,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         15,
         "fregatte",
         "Fregatte",
-        HardpointCounts::ftmu(2, 2, 0, 3),
+        HardpointCounts::ftmu(2, 5, 0, 3),
     ),
     (
         "ship.concept.16.tiefenjaeger",
@@ -143,7 +143,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         16,
         "fregatte",
         "Fregatte",
-        HardpointCounts::ftmu(2, 1, 2, 2),
+        HardpointCounts::ftmu(2, 4, 2, 2),
     ),
     (
         "ship.concept.17.konvoischild",
@@ -151,7 +151,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         17,
         "fregatte",
         "Fregatte",
-        HardpointCounts::ftmu(0, 2, 2, 2),
+        HardpointCounts::ftmu(0, 6, 2, 2),
     ),
     (
         "ship.concept.18.kuestenschwarm",
@@ -159,7 +159,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         18,
         "korvette",
         "Korvette",
-        HardpointCounts::ftmu(0, 1, 4, 1),
+        HardpointCounts::ftmu(0, 2, 4, 1),
     ),
     (
         "ship.concept.19.kuestenspeer",
@@ -167,7 +167,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         19,
         "korvette",
         "Korvette",
-        HardpointCounts::ftmu(2, 1, 0, 1),
+        HardpointCounts::ftmu(2, 2, 0, 1),
     ),
     (
         "ship.concept.20.tarnessel",
@@ -175,7 +175,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         20,
         "korvette",
         "Korvette",
-        HardpointCounts::ftmu(1, 1, 0, 2),
+        HardpointCounts::ftmu(1, 2, 0, 2),
     ),
     (
         "ship.concept.21.glaskanne",
@@ -199,7 +199,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         23,
         "tankschiff",
         "Tankschiff",
-        HardpointCounts::ftmu(0, 2, 0, 6),
+        HardpointCounts::ftmu(0, 3, 0, 6),
     ),
     (
         "ship.concept.24.tanker",
@@ -207,7 +207,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         24,
         "tankschiff",
         "Tankschiff",
-        HardpointCounts::ftmu(0, 2, 0, 4),
+        HardpointCounts::ftmu(0, 4, 0, 4),
     ),
     (
         "ship.concept.25.kronentraeger",
@@ -215,7 +215,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         25,
         "traeger",
         "Träger",
-        HardpointCounts::ftmu(0, 4, 0, 8),
+        HardpointCounts::ftmu(0, 8, 0, 8),
     ),
     (
         "ship.concept.26.landungsfalke",
@@ -223,7 +223,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         26,
         "traeger",
         "Träger",
-        HardpointCounts::ftmu(0, 2, 0, 6),
+        HardpointCounts::ftmu(0, 6, 0, 6),
     ),
     (
         "ship.concept.27.luftschild",
@@ -231,7 +231,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         27,
         "zerstoerer",
         "Zerstörer",
-        HardpointCounts::ftmu(2, 2, 4, 2),
+        HardpointCounts::ftmu(2, 8, 4, 2),
     ),
     (
         "ship.concept.28.sturmgeleit",
@@ -239,7 +239,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         28,
         "zerstoerer",
         "Zerstörer",
-        HardpointCounts::ftmu(4, 2, 2, 2),
+        HardpointCounts::ftmu(4, 6, 2, 2),
     ),
     (
         "ship.concept.29.minengeleit",
@@ -247,7 +247,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         29,
         "minenabwehr",
         "Minenabwehr",
-        HardpointCounts::ftmu(0, 2, 0, 4),
+        HardpointCounts::ftmu(0, 4, 0, 4),
     ),
     (
         "ship.concept.30.minenjaeger",
@@ -255,7 +255,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         30,
         "minenabwehr",
         "Minenabwehr",
-        HardpointCounts::ftmu(0, 1, 0, 4),
+        HardpointCounts::ftmu(0, 2, 0, 4),
     ),
 ];
 
@@ -456,11 +456,13 @@ fn concept_ship_source_coverage_counts_and_classes_are_complete() {
         }
 
         for hardpoint in &entry.hardpoints {
-            assert_eq!(
-                hardpoint.transform_source,
-                HardpointTransformSource::CatalogProposal
-            );
-            assert!(hardpoint.simulation_definition.is_none());
+            if *number != 11 {
+                assert_eq!(
+                    hardpoint.transform_source,
+                    HardpointTransformSource::CatalogProposal
+                );
+                assert!(hardpoint.simulation_definition.is_none());
+            }
             assert!(hardpoint.local_position.is_finite());
             assert!(hardpoint.local_direction.is_finite());
             assert!(hardpoint.local_direction.length_squared() > 0.0);
@@ -516,7 +518,7 @@ fn m2_ship_entries_reference_exact_simulation_hardpoints() {
             "ship.m2.hauler",
             "HAULER_HARDPOINTS",
             HAULER_HARDPOINTS,
-            HardpointCounts::ftmu(0, 1, 0, 0),
+            HardpointCounts::ftmu(0, 3, 0, 0),
             ShipRole::M2Hauler,
         ),
     ];
@@ -555,6 +557,7 @@ fn m2_ship_entries_reference_exact_simulation_hardpoints() {
                 HardpointType::RotatingTurret => HardpointKind::Turret,
                 HardpointType::External if expected.rotation_speed > 0.0 => HardpointKind::Turret,
                 HardpointType::External => HardpointKind::Fixed,
+                HardpointType::Utility => HardpointKind::Utility,
             };
             assert_eq!(actual.kind, expected_kind);
         }
@@ -563,6 +566,52 @@ fn m2_ship_entries_reference_exact_simulation_hardpoints() {
     assert_eq!(catalog_entry("standard").unwrap().id, "ship.m2.standard");
     assert_eq!(catalog_entry("scout").unwrap().id, "ship.m2.scout");
     assert_eq!(catalog_entry("hauler").unwrap().id, "ship.m2.hauler");
+}
+
+#[test]
+fn schuerfer_catalog_hardpoints_reference_exact_miner_definitions() {
+    let entry = catalog_entry("ship.concept.11.schuerfer").expect("Schürfer entry");
+    assert_eq!(entry.status, ModelStatus::Concept);
+    assert!(entry.source.reference.contains("MINER_HARDPOINTS"));
+    assert!(!entry.source.reference.contains("MINER_SHIP_CLASS /"));
+    assert_eq!(entry.hardpoints.len(), MINER_HARDPOINTS.len());
+    let expected_counts = HardpointCounts::ftmu(0, 2, 0, 3);
+    assert_eq!(entry.hardpoint_counts(), expected_counts);
+    let class = entry
+        .ship_class
+        .as_ref()
+        .expect("miner ship class metadata");
+    assert_eq!(class.physical_counts, expected_counts);
+    assert_eq!(class.configurations.len(), 1);
+    assert_eq!(class.configurations[0].id, "default");
+    assert_eq!(class.configurations[0].counts, expected_counts);
+    assert!(class.configurations[0].note.contains("MINER_HARDPOINTS"));
+    assert!(!class.configurations[0].note.contains("Katalogvorschläge"));
+    assert_eq!(class.id, "schuerfschiff");
+    assert_eq!(class.display_name, "Schürfschiff");
+
+    for (actual, expected) in entry.hardpoints.iter().zip(MINER_HARDPOINTS.iter()) {
+        assert!(std::ptr::eq(
+            actual.simulation_definition.unwrap(),
+            expected
+        ));
+        assert_eq!(actual.id, expected.id);
+        assert_eq!(actual.local_position, expected.local_position);
+        assert_eq!(actual.local_direction, expected.local_direction);
+        assert_eq!(
+            actual.transform_source,
+            HardpointTransformSource::SimulationDefinition
+        );
+        assert!(actual.alternative_kinds.is_empty());
+        let expected_kind = match expected.hardpoint_type {
+            HardpointType::FixedForward => HardpointKind::Fixed,
+            HardpointType::RotatingTurret => HardpointKind::Turret,
+            HardpointType::External if expected.rotation_speed > 0.0 => HardpointKind::Turret,
+            HardpointType::External => HardpointKind::Fixed,
+            HardpointType::Utility => HardpointKind::Utility,
+        };
+        assert_eq!(actual.kind, expected_kind);
+    }
 }
 
 #[test]
@@ -1067,12 +1116,17 @@ fn implemented_and_concept_status_notes_are_explicit() {
             ModelStatus::Concept => {
                 assert!(entry.source.note.contains("Concept"), "{}", entry.id);
                 if entry.category == ModelCategory::Ship {
-                    assert!(
-                        entry
-                            .hardpoints
-                            .iter()
-                            .all(|hardpoint| hardpoint.simulation_definition.is_none())
-                    );
+                    let simulation_hardpoints = entry
+                        .hardpoints
+                        .iter()
+                        .filter(|hardpoint| hardpoint.simulation_definition.is_some())
+                        .count();
+                    if entry.id == "ship.concept.11.schuerfer" {
+                        assert_eq!(simulation_hardpoints, MINER_HARDPOINTS.len());
+                        assert!(entry.source.note.contains("MINER_HARDPOINTS"));
+                    } else {
+                        assert_eq!(simulation_hardpoints, 0, "{}", entry.id);
+                    }
                 }
             }
         }

@@ -1,0 +1,39 @@
+{
+  "group": "ship_schuerfer",
+  "notes": [
+    "Removed all extra turret humps/barbettes (TURRET_DECK__*) and raised the continuous Star Wars & Halo main hull decks to sit flush at exact data.rs turret Y coordinates.",
+    "Visually inspected 3/4 previews: crisp bridge viewports, flush dorsal turret rings, unobstructed F/T/M/U/E hardpoints, tight collision bounds, and mobile-first triangle budgets.",
+    "Status remains graybox; no runtime integration or Android device verification is claimed."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.debug_collision.png": "21f3af3649db49c436e9cb0c92ddc437cd04dd497a5816d40caf18aa84568b6b",
+    "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.debug_hardpoints.png": "2254ece6bdc29a2f0eff34fe4486d1462b84cb1f2fe31397aee4e5a629156397",
+    "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.side.png": "5088b96f1b5301262ecb0f4c64f1a2070fc054d6e7bab23e02f2b870df99b28b",
+    "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.three_quarter.png": "ff3c7dec04f3e60c6e0c3e921152817d5d45c662a9b48d2d8a7af52e3892efb4",
+    "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.debug_collision.png": "cedbfad5164f9ac627b567d62a7cbb190f46d8e82bcbae9a7d5b999600fdc7b1",
+    "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.debug_hardpoints.png": "8f06bb65f135833f6bb4039c65f9a29e0893e19494275b6bdba4144bdd54e2fe",
+    "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.side.png": "9ddab1bcf8f8b910264a867bc5b0485d51bb9f49b3019e8724ac527440c7f3f2",
+    "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.three_quarter.png": "d9ac1190f5dafe96095573b384e6a0fc500cb00ed50a36451e60d2d578b25dff",
+    "assets/previews/ship_schuerfer/ship.concept.12.gassammler.debug_collision.png": "8b6d9ab18d7445a1c06581643718fde38754325bfe032021e8e7db29aa107788",
+    "assets/previews/ship_schuerfer/ship.concept.12.gassammler.debug_hardpoints.png": "a9224ca49602796f7350ac805427f5f92ee660f3bba790df5168011b90704776",
+    "assets/previews/ship_schuerfer/ship.concept.12.gassammler.side.png": "45f4f35d8d16dbc00a379842941451f1807d2383ae72789f57a3fe7c86a0d746",
+    "assets/previews/ship_schuerfer/ship.concept.12.gassammler.three_quarter.png": "4a867f3d700b1fc8693e9a3781707804ac3c57f903849f1ce8dcfd29e3e96e03"
+  },
+  "reviewed_previews": [
+    "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.debug_collision.png",
+    "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.debug_hardpoints.png",
+    "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.side.png",
+    "assets/previews/ship_schuerfer/ship.concept.10.vermessungsstern.three_quarter.png",
+    "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.debug_collision.png",
+    "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.debug_hardpoints.png",
+    "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.side.png",
+    "assets/previews/ship_schuerfer/ship.concept.11.schuerfer.three_quarter.png",
+    "assets/previews/ship_schuerfer/ship.concept.12.gassammler.debug_collision.png",
+    "assets/previews/ship_schuerfer/ship.concept.12.gassammler.debug_hardpoints.png",
+    "assets/previews/ship_schuerfer/ship.concept.12.gassammler.side.png",
+    "assets/previews/ship_schuerfer/ship.concept.12.gassammler.three_quarter.png"
+  ],
+  "reviewer": "Antigravity visual inspection (flush main hull decks, zero turret humps)",
+  "runtime_verified": false,
+  "status": "passed"
+}

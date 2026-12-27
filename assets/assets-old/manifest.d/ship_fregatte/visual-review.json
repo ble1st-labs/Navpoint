@@ -1,0 +1,39 @@
+{
+  "group": "ship_fregatte",
+  "notes": [
+    "Removed all extra turret humps/barbettes (TURRET_DECK__*) and raised the continuous Star Wars & Halo main hull decks to sit flush at exact data.rs turret Y coordinates.",
+    "Visually inspected 3/4 previews: crisp bridge viewports, flush dorsal turret rings, unobstructed F/T/M/U/E hardpoints, tight collision bounds, and mobile-first triangle budgets.",
+    "Status remains graybox; no runtime integration or Android device verification is claimed."
+  ],
+  "preview_sha256": {
+    "assets/previews/ship_fregatte/ship.concept.15.dauerwache.debug_collision.png": "124ff07b7365707ff449c4c912f08618f463c40f88bb410d5cbe6bc2c4067fd7",
+    "assets/previews/ship_fregatte/ship.concept.15.dauerwache.debug_hardpoints.png": "88445eb67dbee88b1d316e49c31ee49ca14f5aa19a39e7546070411f147ea674",
+    "assets/previews/ship_fregatte/ship.concept.15.dauerwache.side.png": "248dca3b0912ea9925eab8300e0a976404b03f383d3e7bf29a8f79ab183b5d63",
+    "assets/previews/ship_fregatte/ship.concept.15.dauerwache.three_quarter.png": "01f76af08efec081b8dd4899095d10bbf35cbe09dd85ca94e40b6425437a7e56",
+    "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.debug_collision.png": "b16504a942ec5f0c6f35a79f7c414e5bb6ddd44ab8fd56f4825cf0684adfea63",
+    "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.debug_hardpoints.png": "f8dc37e07cb547bd1393bfd4ed2c5ce2a7bd98981c89f5979acef4ef778166b5",
+    "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.side.png": "e60e355333ac791b9ab481735f24e3412f6c900406c0c0ccb6dd07b4582e02fc",
+    "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.three_quarter.png": "4c4bbd3c2746cd9df8d445e008fccc76efc7f412f2e38fe2cc7678e73666eee0",
+    "assets/previews/ship_fregatte/ship.concept.17.konvoischild.debug_collision.png": "68ece8dddb50000a4f984e67c64cecae3a22ea541ee712c79b56924a9d358f1a",
+    "assets/previews/ship_fregatte/ship.concept.17.konvoischild.debug_hardpoints.png": "01c933f89206ee67a42ddbd00f8f67a3758782ae0f7febb000f73ca1369c3881",
+    "assets/previews/ship_fregatte/ship.concept.17.konvoischild.side.png": "79ee0ef9b7a4a4b32d5706efa34df6faee142bad3b514c9942b08fc8feb95223",
+    "assets/previews/ship_fregatte/ship.concept.17.konvoischild.three_quarter.png": "818517f4d84f3387a05da3430d5049ae526fc5f8760bd2707618c86f9bef1773"
+  },
+  "reviewed_previews": [
+    "assets/previews/ship_fregatte/ship.concept.15.dauerwache.debug_collision.png",
+    "assets/previews/ship_fregatte/ship.concept.15.dauerwache.debug_hardpoints.png",
+    "assets/previews/ship_fregatte/ship.concept.15.dauerwache.side.png",
+    "assets/previews/ship_fregatte/ship.concept.15.dauerwache.three_quarter.png",
+    "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.debug_collision.png",
+    "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.debug_hardpoints.png",
+    "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.side.png",
+    "assets/previews/ship_fregatte/ship.concept.16.tiefenjaeger.three_quarter.png",
+    "assets/previews/ship_fregatte/ship.concept.17.konvoischild.debug_collision.png",
+    "assets/previews/ship_fregatte/ship.concept.17.konvoischild.debug_hardpoints.png",
+    "assets/previews/ship_fregatte/ship.concept.17.konvoischild.side.png",
+    "assets/previews/ship_fregatte/ship.concept.17.konvoischild.three_quarter.png"
+  ],
+  "reviewer": "Antigravity visual inspection (flush main hull decks, zero turret humps)",
+  "runtime_verified": false,
+  "status": "passed"
+}

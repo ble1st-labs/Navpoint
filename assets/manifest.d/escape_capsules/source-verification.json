@@ -1,0 +1,414 @@
+{
+  "assets": [
+    {
+      "anchor_frames": [
+        "escape_capsule"
+      ],
+      "assembly_audit": {
+        "asset_id": "utility.escape_capsule.medium",
+        "category": "utility",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
+      "asset_id": "utility.escape_capsule.medium",
+      "capsule_states": {
+        "asset_id": "utility.escape_capsule.medium",
+        "runtime_mechanics_implemented": false,
+        "schema_version": 1,
+        "standalone": {
+          "asset_id": "utility.escape_capsule.medium",
+          "category": "utility",
+          "checks": [
+            "closed_two_manifold_triangle_meshes",
+            "exact_evaluated_duplicate_geometry",
+            "physical_surface_or_embedded_volume_contact_graph",
+            "declared_forward_rear_proposal_zones"
+          ],
+          "contact_tolerance_world_units": 0.01,
+          "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+          "errors": [],
+          "lods": {
+            "LOD0": {
+              "base_bounds": {
+                "max": [
+                  1.9170000553131104,
+                  1.559399962425232,
+                  3.4336001873016357
+                ],
+                "min": [
+                  -1.9170000553131104,
+                  -0.8592000007629395,
+                  -3.4631998538970947
+                ]
+              },
+              "connected_component_count": 1,
+              "contact_edges": 29,
+              "contact_kind_counts": {
+                "surface_contact": 2,
+                "surface_intersection": 27
+              },
+              "disconnected_components": [],
+              "duplicate_groups": [],
+              "errors": [],
+              "non_manifold_meshes": [],
+              "semantic_errors": [],
+              "status": "passed",
+              "visible_parts": 17
+            },
+            "LOD1": {
+              "base_bounds": {
+                "max": [
+                  1.789199948310852,
+                  1.559399962425232,
+                  3.4336001873016357
+                ],
+                "min": [
+                  -1.789199948310852,
+                  -0.8592000007629395,
+                  -3.4631998538970947
+                ]
+              },
+              "connected_component_count": 1,
+              "contact_edges": 21,
+              "contact_kind_counts": {
+                "surface_contact": 2,
+                "surface_intersection": 19
+              },
+              "disconnected_components": [],
+              "duplicate_groups": [],
+              "errors": [],
+              "non_manifold_meshes": [],
+              "semantic_errors": [],
+              "status": "passed",
+              "visible_parts": 13
+            },
+            "LOD2": {
+              "base_bounds": {
+                "max": [
+                  1.789199948310852,
+                  1.559399962425232,
+                  3.4336001873016357
+                ],
+                "min": [
+                  -1.789199948310852,
+                  -0.8592000007629395,
+                  -3.4631998538970947
+                ]
+              },
+              "connected_component_count": 1,
+              "contact_edges": 8,
+              "contact_kind_counts": {
+                "surface_intersection": 8
+              },
+              "disconnected_components": [],
+              "duplicate_groups": [],
+              "errors": [],
+              "non_manifold_meshes": [],
+              "semantic_errors": [],
+              "status": "passed",
+              "visible_parts": 9
+            }
+          },
+          "schema_version": 1,
+          "status": "passed"
+        },
+        "status": "passed"
+      },
+      "collision_objects": 2,
+      "construction_objects": [],
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [],
+      "muzzle_frames": [],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
+      "separate_mesh_parts": 44,
+      "source": "assets/blender/escape_capsules/utility.escape_capsule.medium.blend",
+      "source_sha256": "b6ba3ad415bd7138c653a05b72061e2e4134254873986d961e2148e04eeddfb9",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
+      "unapplied_bevel_modifiers": 11,
+      "unapplied_recess_boolean_modifiers": 0,
+      "unapplied_triangulate_modifiers": 44,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__CAPSULE__Beacon",
+          "LOD0__CAPSULE__Body",
+          "LOD0__CAPSULE__Collar",
+          "LOD0__CAPSULE__DriveCollar",
+          "LOD0__CAPSULE__DriveGlow",
+          "LOD0__CAPSULE__GuideRail_Port",
+          "LOD0__CAPSULE__GuideRail_Stbd",
+          "LOD0__CAPSULE__HatchDoor",
+          "LOD0__CAPSULE__HatchRing",
+          "LOD0__CAPSULE__NoseShield",
+          "LOD0__CAPSULE__RCS_Port",
+          "LOD0__CAPSULE__RCS_Stbd",
+          "LOD0__CAPSULE__RescueStripe_Port",
+          "LOD0__CAPSULE__RescueStripe_Stbd",
+          "LOD0__CAPSULE__RibRing_0",
+          "LOD0__CAPSULE__RibRing_1",
+          "LOD0__CAPSULE__Viewport"
+        ],
+        "LOD1": [
+          "LOD1__CAPSULE__Beacon",
+          "LOD1__CAPSULE__Body",
+          "LOD1__CAPSULE__Collar",
+          "LOD1__CAPSULE__DriveCollar",
+          "LOD1__CAPSULE__DriveGlow",
+          "LOD1__CAPSULE__GuideRail_Port",
+          "LOD1__CAPSULE__GuideRail_Stbd",
+          "LOD1__CAPSULE__HatchDoor",
+          "LOD1__CAPSULE__HatchRing",
+          "LOD1__CAPSULE__NoseShield",
+          "LOD1__CAPSULE__RibRing_0",
+          "LOD1__CAPSULE__RibRing_1",
+          "LOD1__CAPSULE__Viewport"
+        ],
+        "LOD2": [
+          "LOD2__CAPSULE__Beacon",
+          "LOD2__CAPSULE__Body",
+          "LOD2__CAPSULE__Collar",
+          "LOD2__CAPSULE__DriveCollar",
+          "LOD2__CAPSULE__DriveGlow",
+          "LOD2__CAPSULE__HatchDoor",
+          "LOD2__CAPSULE__HatchRing",
+          "LOD2__CAPSULE__NoseShield",
+          "LOD2__CAPSULE__Viewport"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 17,
+        "LOD1": 13,
+        "LOD2": 9
+      }
+    },
+    {
+      "anchor_frames": [
+        "escape_capsule"
+      ],
+      "assembly_audit": {
+        "asset_id": "utility.escape_capsule.large",
+        "category": "utility",
+        "reason": "ship_assembly_audit_only",
+        "schema_version": 1,
+        "status": "not_applicable"
+      },
+      "asset_id": "utility.escape_capsule.large",
+      "capsule_states": {
+        "asset_id": "utility.escape_capsule.large",
+        "runtime_mechanics_implemented": false,
+        "schema_version": 1,
+        "standalone": {
+          "asset_id": "utility.escape_capsule.large",
+          "category": "utility",
+          "checks": [
+            "closed_two_manifold_triangle_meshes",
+            "exact_evaluated_duplicate_geometry",
+            "physical_surface_or_embedded_volume_contact_graph",
+            "declared_forward_rear_proposal_zones"
+          ],
+          "contact_tolerance_world_units": 0.01,
+          "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+          "errors": [],
+          "lods": {
+            "LOD0": {
+              "base_bounds": {
+                "max": [
+                  2.7674999237060547,
+                  2.169600009918213,
+                  4.98799991607666
+                ],
+                "min": [
+                  -2.7674999237060547,
+                  -1.2533999681472778,
+                  -5.030999660491943
+                ]
+              },
+              "connected_component_count": 1,
+              "contact_edges": 27,
+              "contact_kind_counts": {
+                "surface_contact": 2,
+                "surface_intersection": 25
+              },
+              "disconnected_components": [],
+              "duplicate_groups": [],
+              "errors": [],
+              "non_manifold_meshes": [],
+              "semantic_errors": [],
+              "status": "passed",
+              "visible_parts": 17
+            },
+            "LOD1": {
+              "base_bounds": {
+                "max": [
+                  2.5829999446868896,
+                  2.169600009918213,
+                  4.98799991607666
+                ],
+                "min": [
+                  -2.5829999446868896,
+                  -1.2533999681472778,
+                  -5.030999660491943
+                ]
+              },
+              "connected_component_count": 1,
+              "contact_edges": 21,
+              "contact_kind_counts": {
+                "surface_contact": 2,
+                "surface_intersection": 19
+              },
+              "disconnected_components": [],
+              "duplicate_groups": [],
+              "errors": [],
+              "non_manifold_meshes": [],
+              "semantic_errors": [],
+              "status": "passed",
+              "visible_parts": 13
+            },
+            "LOD2": {
+              "base_bounds": {
+                "max": [
+                  2.5829999446868896,
+                  2.169600009918213,
+                  4.98799991607666
+                ],
+                "min": [
+                  -2.5829999446868896,
+                  -1.2533999681472778,
+                  -5.030999660491943
+                ]
+              },
+              "connected_component_count": 1,
+              "contact_edges": 8,
+              "contact_kind_counts": {
+                "surface_intersection": 8
+              },
+              "disconnected_components": [],
+              "duplicate_groups": [],
+              "errors": [],
+              "non_manifold_meshes": [],
+              "semantic_errors": [],
+              "status": "passed",
+              "visible_parts": 9
+            }
+          },
+          "schema_version": 1,
+          "status": "passed"
+        },
+        "status": "passed"
+      },
+      "collision_objects": 2,
+      "construction_objects": [],
+      "debug_collection_separate": true,
+      "destructive_join_used": false,
+      "destructive_modifier_apply_used": false,
+      "hardpoint_frames": [],
+      "mount_frames": [],
+      "muzzle_frames": [],
+      "persistent_reopen": "passed",
+      "pivot_frames": [],
+      "pivot_roles": {},
+      "preview_objects_saved": [],
+      "recess_audit": {
+        "checks": {},
+        "mode": "persistent_unapplied_exact_boolean_before_triangulate",
+        "status": "not_applicable"
+      },
+      "separate_mesh_parts": 44,
+      "source": "assets/blender/escape_capsules/utility.escape_capsule.large.blend",
+      "source_sha256": "900d680d8cb12a91e9f07808982199c7ce2a385580b6bf54c8e6d696205a4da3",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
+      "unapplied_bevel_modifiers": 11,
+      "unapplied_recess_boolean_modifiers": 0,
+      "unapplied_triangulate_modifiers": 44,
+      "visible_part_names": {
+        "LOD0": [
+          "LOD0__CAPSULE__Beacon",
+          "LOD0__CAPSULE__Body",
+          "LOD0__CAPSULE__Collar",
+          "LOD0__CAPSULE__DriveCollar",
+          "LOD0__CAPSULE__DriveGlow",
+          "LOD0__CAPSULE__GuideRail_Port",
+          "LOD0__CAPSULE__GuideRail_Stbd",
+          "LOD0__CAPSULE__HatchDoor",
+          "LOD0__CAPSULE__HatchRing",
+          "LOD0__CAPSULE__NoseShield",
+          "LOD0__CAPSULE__RCS_Port",
+          "LOD0__CAPSULE__RCS_Stbd",
+          "LOD0__CAPSULE__RescueStripe_Port",
+          "LOD0__CAPSULE__RescueStripe_Stbd",
+          "LOD0__CAPSULE__RibRing_0",
+          "LOD0__CAPSULE__RibRing_1",
+          "LOD0__CAPSULE__Viewport"
+        ],
+        "LOD1": [
+          "LOD1__CAPSULE__Beacon",
+          "LOD1__CAPSULE__Body",
+          "LOD1__CAPSULE__Collar",
+          "LOD1__CAPSULE__DriveCollar",
+          "LOD1__CAPSULE__DriveGlow",
+          "LOD1__CAPSULE__GuideRail_Port",
+          "LOD1__CAPSULE__GuideRail_Stbd",
+          "LOD1__CAPSULE__HatchDoor",
+          "LOD1__CAPSULE__HatchRing",
+          "LOD1__CAPSULE__NoseShield",
+          "LOD1__CAPSULE__RibRing_0",
+          "LOD1__CAPSULE__RibRing_1",
+          "LOD1__CAPSULE__Viewport"
+        ],
+        "LOD2": [
+          "LOD2__CAPSULE__Beacon",
+          "LOD2__CAPSULE__Body",
+          "LOD2__CAPSULE__Collar",
+          "LOD2__CAPSULE__DriveCollar",
+          "LOD2__CAPSULE__DriveGlow",
+          "LOD2__CAPSULE__HatchDoor",
+          "LOD2__CAPSULE__HatchRing",
+          "LOD2__CAPSULE__NoseShield",
+          "LOD2__CAPSULE__Viewport"
+        ]
+      },
+      "visible_parts": {
+        "LOD0": 17,
+        "LOD1": 13,
+        "LOD2": 9
+      }
+    }
+  ],
+  "blender_version": "5.2.6 LTS",
+  "group": "escape_capsules",
+  "sources_saved_during_check": false,
+  "status": "passed"
+}
