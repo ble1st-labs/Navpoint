@@ -1,0 +1,221 @@
+//! Renders discrete visible Point-A-to-Point-B laser and turret shot beams
+//! with glowing impact flashes, driven strictly by simulation `CombatEvent::WeaponFired`
+//! events (never creating firing logic in presentation).
+
+use bevy::prelude::*;
+use navpoint_simulation::{PendingShot, Position};
+
+/// Visible duration in seconds for one discrete pulse shot (followed by the
+/// weapon's simulation recharge/cooldown gap).
+pub(crate) const COMBAT_BEAM_PULSE_SECONDS: f32 = 0.28;
+
+/// Queue populated when `logging::drain_m2_events` observes `WeaponFired`.
+#[derive(Resource, Default)]
+pub(crate) struct PendingWeaponBeams {
+    pub(crate) shots: Vec<PendingShot>,
+}
+
+struct ActiveCombatBeam {
+    start: Vec3,
+    end: Vec3,
+    turret: bool,
+    remaining_seconds: f32,
+}
+
+#[derive(Resource, Default)]
+pub(crate) struct ActiveCombatBeams {
+    items: Vec<ActiveCombatBeam>,
+}
+
+#[derive(Resource)]
+struct CombatBeamAssets {
+    cylinder_mesh: Handle<Mesh>,
+    impact_mesh: Handle<Mesh>,
+    fixed_material: Handle<StandardMaterial>,
+    turret_material: Handle<StandardMaterial>,
+    impact_fixed_material: Handle<StandardMaterial>,
+    impact_turret_material: Handle<StandardMaterial>,
+}
+
+#[derive(Component)]
+pub(crate) struct CombatBeamVisual;
+
+#[derive(Component)]
+pub(crate) struct CombatImpactVisual;
+
+fn ensure_assets(world: &mut World) -> &CombatBeamAssets {
+    if world.get_resource::<CombatBeamAssets>().is_none() {
+        let (cylinder_mesh, impact_mesh) = {
+            let mut meshes = world.resource_mut::<Assets<Mesh>>();
+            (
+                meshes.add(Cylinder::new(0.32, 1.0)),
+                meshes.add(Sphere::new(1.5)),
+            )
+        };
+        let (fixed_material, turret_material, impact_fixed_material, impact_turret_material) = {
+            let mut materials = world.resource_mut::<Assets<StandardMaterial>>();
+            (
+                materials.add(StandardMaterial {
+                    base_color: Color::srgb(0.25, 0.92, 1.0),
+                    emissive: LinearRgba::new(0.9, 4.4, 6.5, 1.0),
+                    unlit: true,
+                    ..default()
+                }),
+                materials.add(StandardMaterial {
+                    base_color: Color::srgb(0.35, 1.0, 0.55),
+                    emissive: LinearRgba::new(1.0, 6.0, 2.0, 1.0),
+                    unlit: true,
+                    ..default()
+                }),
+                materials.add(StandardMaterial {
+                    base_color: Color::srgb(0.65, 0.98, 1.0),
+                    emissive: LinearRgba::new(2.0, 6.0, 8.0, 1.0),
+                    unlit: true,
+                    ..default()
+                }),
+                materials.add(StandardMaterial {
+                    base_color: Color::srgb(0.7, 1.0, 0.72),
+                    emissive: LinearRgba::new(2.2, 8.0, 3.0, 1.0),
+                    unlit: true,
+                    ..default()
+                }),
+            )
+        };
+        world.insert_resource(CombatBeamAssets {
+            cylinder_mesh,
+            impact_mesh,
+            fixed_material,
+            turret_material,
+            impact_fixed_material,
+            impact_turret_material,
+        });
+    }
+    world.resource::<CombatBeamAssets>()
+}
+
+fn beam_transform(start: Vec3, end: Vec3, remaining_seconds: f32) -> Transform {
+    let delta = end - start;
+    let length = delta.length().max(0.001);
+    let midpoint = (start + end) * 0.5;
+    let direction = delta / length;
+    let rotation = Quat::from_rotation_arc(Vec3::Y, direction);
+    let intensity = (remaining_seconds / COMBAT_BEAM_PULSE_SECONDS).clamp(0.1, 1.0);
+    let thickness = 0.4 + 1.1 * intensity;
+    Transform::from_translation(midpoint)
+        .with_rotation(rotation)
+        .with_scale(Vec3::new(thickness, length, thickness))
+}
+
+/// Consume newly fired shots, advance fade timers, and sync pooled 3D laser
+/// pulse cylinders and impact flashes.
+pub(crate) fn sync_combat_beams(world: &mut World) {
+    let dt = world
+        .get_resource::<Time>()
+        .map_or(1.0 / 60.0, |time| time.delta_secs());
+    world.init_resource::<PendingWeaponBeams>();
+    world.init_resource::<ActiveCombatBeams>();
+
+    let new_shots = std::mem::take(&mut world.resource_mut::<PendingWeaponBeams>().shots);
+    let mut new_beams = Vec::with_capacity(new_shots.len());
+    for shot in new_shots {
+        let end = world
+            .get::<Position>(shot.target)
+            .map(|p| p.0)
+            .unwrap_or_else(|| shot.muzzle_position + shot.direction.normalize_or_zero() * 250.0);
+        new_beams.push(ActiveCombatBeam {
+            start: shot.muzzle_position,
+            end,
+            turret: shot.weapon_id.contains("turret"),
+            remaining_seconds: COMBAT_BEAM_PULSE_SECONDS,
+        });
+    }
+
+    let active_data = {
+        let mut active = world.resource_mut::<ActiveCombatBeams>();
+        for beam in &mut active.items {
+            beam.remaining_seconds -= dt;
+        }
+        active.items.retain(|beam| beam.remaining_seconds > 0.0);
+        active.items.extend(new_beams);
+        active
+            .items
+            .iter()
+            .map(|b| (b.start, b.end, b.turret, b.remaining_seconds))
+            .collect::<Vec<_>>()
+    };
+
+    let beam_entities = {
+        let mut query = world.query_filtered::<Entity, With<CombatBeamVisual>>();
+        query.iter(world).collect::<Vec<_>>()
+    };
+    let impact_entities = {
+        let mut query = world.query_filtered::<Entity, With<CombatImpactVisual>>();
+        query.iter(world).collect::<Vec<_>>()
+    };
+
+    if active_data.is_empty() && beam_entities.is_empty() && impact_entities.is_empty() {
+        return;
+    }
+
+    let (cylinder_mesh, impact_mesh, fixed_mat, turret_mat, imp_fixed_mat, imp_turret_mat) = {
+        let assets = ensure_assets(world);
+        (
+            assets.cylinder_mesh.clone(),
+            assets.impact_mesh.clone(),
+            assets.fixed_material.clone(),
+            assets.turret_material.clone(),
+            assets.impact_fixed_material.clone(),
+            assets.impact_turret_material.clone(),
+        )
+    };
+
+    for (index, &(start, end, is_turret, remaining)) in active_data.iter().enumerate() {
+        let tf = beam_transform(start, end, remaining);
+        let mat = if is_turret {
+            turret_mat.clone()
+        } else {
+            fixed_mat.clone()
+        };
+        if let Some(&entity) = beam_entities.get(index) {
+            world
+                .entity_mut(entity)
+                .insert((tf, MeshMaterial3d(mat), Visibility::Visible));
+        } else {
+            world.spawn((
+                Mesh3d(cylinder_mesh.clone()),
+                MeshMaterial3d(mat),
+                tf,
+                Visibility::Visible,
+                CombatBeamVisual,
+            ));
+        }
+
+        let imp_scale = 0.5 + 1.0 * (remaining / COMBAT_BEAM_PULSE_SECONDS).clamp(0.1, 1.0);
+        let imp_tf = Transform::from_translation(end).with_scale(Vec3::splat(imp_scale));
+        let imp_mat = if is_turret {
+            imp_turret_mat.clone()
+        } else {
+            imp_fixed_mat.clone()
+        };
+        if let Some(&entity) = impact_entities.get(index) {
+            world
+                .entity_mut(entity)
+                .insert((imp_tf, MeshMaterial3d(imp_mat), Visibility::Visible));
+        } else {
+            world.spawn((
+                Mesh3d(impact_mesh.clone()),
+                MeshMaterial3d(imp_mat),
+                imp_tf,
+                Visibility::Visible,
+                CombatImpactVisual,
+            ));
+        }
+    }
+
+    for &entity in beam_entities.iter().skip(active_data.len()) {
+        world.entity_mut(entity).insert(Visibility::Hidden);
+    }
+    for &entity in impact_entities.iter().skip(active_data.len()) {
+        world.entity_mut(entity).insert(Visibility::Hidden);
+    }
+}

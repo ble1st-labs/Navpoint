@@ -5,6 +5,7 @@ pub mod energy;
 pub mod escape_pods;
 pub mod flight;
 pub mod hardpoints;
+pub mod mining;
 pub mod modules;
 pub mod sectors;
 pub mod state;
@@ -19,6 +20,7 @@ pub use energy::*;
 pub use escape_pods::*;
 pub use flight::*;
 pub use hardpoints::*;
+pub use mining::*;
 pub use modules::*;
 pub use sectors::*;
 pub use state::*;
@@ -216,6 +218,13 @@ pub enum SimulationEvent {
         from: u32,
         to: u32,
     },
+    /// An NPC miner extracted whole Ore units from an asteroid.
+    OreMined {
+        miner: Entity,
+        asteroid_id: usize,
+        sector: u32,
+        quantity: f32,
+    },
 }
 
 #[derive(Resource, Debug, Default)]
@@ -340,6 +349,15 @@ pub fn spawn_game_sector(world: &mut World) {
     if let Some(&trader_npc) = sector.npcs.first() {
         attach_default_trader(world, trader_npc);
     }
+    spawn_asteroid(
+        world,
+        0,
+        HOME_ASTEROID_POSITION,
+        DEFAULT_ASTEROID_RADIUS,
+        DEFAULT_ASTEROID_ORE,
+    );
+    let miner = spawn_mining_ship(world, HOME_MINER_POSITION, 0);
+    world.resource_mut::<TestSector>().npcs.push(miner);
 }
 
 /// Spawn a station with finite cargo, coherent energy/hull state, and inert
@@ -488,6 +506,7 @@ pub fn step(world: &mut World) {
     update_npcs(world, config, bounds, &registry.npcs);
     update_escape_pods(world, config, bounds, &registry.npcs);
     advance_npc_traders_and_inactive_sectors(world, config, bounds);
+    resolve_asteroid_collisions(world, bounds);
 
     // 9. One-shot input reset, independently per ship and on the legacy
     // resource.  Explicit weapon triggers are persistent until their own FIFO
@@ -664,6 +683,7 @@ fn update_activity(
     for entity in npcs.iter().copied() {
         if world.get::<EscapePodEjected>(entity).is_some()
             || world.get::<NpcTrader>(entity).is_some()
+            || world.get::<NpcMiner>(entity).is_some()
         {
             continue;
         }
@@ -684,6 +704,7 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
     for entity in npcs.iter().copied() {
         if world.get::<EscapePodEjected>(entity).is_some()
             || world.get::<NpcTrader>(entity).is_some()
+            || world.get::<NpcMiner>(entity).is_some()
         {
             continue;
         }

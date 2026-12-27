@@ -37,6 +37,9 @@ impl HardpointAssets {
         module: Option<&ModuleDefinition>,
         definition: &HardpointDefinition,
     ) -> (Handle<Mesh>, Handle<StandardMaterial>) {
+        if definition.hardpoint_type == HardpointType::Utility {
+            return (self.fixed_mesh.clone(), self.fixed_material.clone());
+        }
         let rotating = module
             .and_then(|module| module.weapon)
             .map_or_else(|| definition.is_rotating(), |weapon| weapon.rotating);
@@ -371,6 +374,7 @@ pub(crate) fn reconcile_hardpoint_views(
     assets: Option<Res<HardpointAssets>>,
     ships: Query<(&ShipState, &ModuleInventory)>,
     stations: Query<(&StationDefense, &StationModuleInventory)>,
+    attached: Query<&crate::weapon_assets::WeaponGltfAttached>,
     mut views: Query<(Entity, &mut HardpointView)>,
 ) {
     let Some(assets) = assets else {
@@ -453,15 +457,24 @@ pub(crate) fn reconcile_hardpoint_views(
 
         let module_visible = snapshot.module.is_some();
         let marker_visible = marker_is_visible(snapshot.definition, snapshot.occupied);
-        let (mesh, material) = assets.module_assets(snapshot.module, snapshot.definition);
         commands
             .entity(view.marker)
             .insert(visibility(marker_visible));
-        commands.entity(view.module_mesh).insert((
-            Mesh3d(mesh),
-            MeshMaterial3d(material),
-            visibility(module_visible),
-        ));
+        let gltf_matches = attached
+            .get(view.module_mesh)
+            .is_ok_and(|a| module_definition_id == Some(a.0));
+        if gltf_matches {
+            commands
+                .entity(view.module_mesh)
+                .insert(visibility(module_visible));
+        } else {
+            let (mesh, material) = assets.module_assets(snapshot.module, snapshot.definition);
+            commands.entity(view.module_mesh).insert((
+                Mesh3d(mesh),
+                MeshMaterial3d(material),
+                visibility(module_visible),
+            ));
+        }
 
         view.definition = snapshot.definition;
         view.definition_index = snapshot.definition_index;
@@ -478,7 +491,10 @@ pub(crate) fn reconcile_hardpoint_views(
 pub(crate) fn sync_aim_pivots(
     ships: Query<&ModuleInventory>,
     stations: Query<&StationDefense>,
-    mut pivots: Query<(&HardpointAimPivot, &mut Transform)>,
+    mut pivots: Query<
+        (&HardpointAimPivot, &mut Transform),
+        Without<crate::weapon_assets::WeaponGltfAttached>,
+    >,
 ) {
     for (pivot, mut transform) in &mut pivots {
         if !pivot.rotating {

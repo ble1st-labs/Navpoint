@@ -61,7 +61,7 @@ pub fn queue_escape_pod_ejection(world: &mut World, ship: Entity) {
         .push_back(ship);
 }
 
-fn eject_escape_pod(world: &mut World, ship: Entity) -> Result<(), EscapePodError> {
+pub(crate) fn eject_escape_pod(world: &mut World, ship: Entity) -> Result<(), EscapePodError> {
     if world.get::<EscapePodEjected>(ship).is_some() {
         return Err(EscapePodError::AlreadyEjected);
     }
@@ -106,7 +106,7 @@ fn eject_escape_pod(world: &mut World, ship: Entity) -> Result<(), EscapePodErro
 
 /// Remove every existing weapon reference in the same simulation transaction.
 /// New references are rejected by the central command barrier on the same tick.
-fn clear_target_references(world: &mut World, target: Entity) {
+pub(crate) fn clear_target_references(world: &mut World, target: Entity) {
     let mut inventories = world.query::<&mut ModuleInventory>();
     for mut inventory in inventories.iter_mut(world) {
         for hardpoint in &mut inventory.hardpoints {

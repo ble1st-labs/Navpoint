@@ -38,7 +38,7 @@ fn every_class_reference_mass_include_all_standard_modules() {
         assert_eq!(cargo.used_mass(), 0.0);
     }
     assert_eq!(STANDARD_SHIP_CLASS.reference_mass, 1_420.0);
-    assert_eq!(SCOUT_SHIP_CLASS.reference_mass, 950.0);
+    assert_eq!(SCOUT_SHIP_CLASS.reference_mass, 1_020.0);
     assert_eq!(HAULER_SHIP_CLASS.reference_mass, 2_320.0);
     assert!(SHIP_CLASSES.len() >= 3);
 }

@@ -797,6 +797,7 @@ fn build_m2_ship(spec: &M2ShipSpec) -> ModelCatalogEntry {
                 HardpointType::RotatingTurret => HardpointKind::Turret,
                 HardpointType::External if definition.is_rotating() => HardpointKind::Turret,
                 HardpointType::External => HardpointKind::Fixed,
+                HardpointType::Utility => HardpointKind::Utility,
             },
             local_position: definition.local_position,
             local_direction: definition.local_direction,

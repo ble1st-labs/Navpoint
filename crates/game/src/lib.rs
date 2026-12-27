@@ -1,9 +1,12 @@
 mod actions;
+mod combat_beams;
 mod controls;
 mod hardpoint_view;
 mod hud;
 mod logging;
 mod menu;
+mod miner_asset;
+mod mining_view;
 pub mod model_catalog;
 pub mod model_viewer;
 mod models;
@@ -15,6 +18,7 @@ mod screens;
 mod settings;
 mod settings_store;
 mod skybox;
+mod weapon_assets;
 mod zoom;
 
 pub use screens::AppScreen;
@@ -113,33 +117,46 @@ pub fn main() {
         .add_plugins(InputPipelinePlugin)
         .add_plugins(hud::HudPlugin)
         .add_plugins(hardpoint_view::HardpointViewPlugin)
+        .init_resource::<combat_beams::PendingWeaponBeams>()
+        .init_resource::<combat_beams::ActiveCombatBeams>()
         .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
         .add_systems(Startup, (setup, logging::log_startup).chain())
         .add_systems(FixedUpdate, step_simulation.run_if(screens::in_sector))
         .add_systems(
             Update,
             (
-                logging::log_fps,
-                present_sector.run_if(screens::in_sector),
-                follow_player.run_if(screens::in_sector),
-                skybox::sync_sector_skybox.run_if(screens::in_sector),
-                models::sync_models.run_if(screens::in_sector),
-                scout_asset::sync_scout_model.run_if(screens::in_sector),
-                hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
-                hardpoint_view::sync_aim_pivots.run_if(screens::in_sector),
-                models::sync_escape_pod_visuals.run_if(screens::in_sector),
-                logging::log_simulation_state.run_if(screens::in_sector),
-                draw_sector.run_if(screens::in_sector),
-                hardpoint_view::draw_hardpoint_arcs.run_if(screens::in_sector),
-                actions::reapply_target_after_mount.run_if(screens::in_sector),
-                logging::drain_m2_events.run_if(screens::in_sector),
-                // Ejection feedback is applied after older command results so
-                // they cannot overwrite the newest EJECT outcome in the HUD.
-                log_events.run_if(screens::in_sector),
-                hud::apply_m2_ui_scale.run_if(screens::in_sector),
-                hud::update_hud.run_if(screens::in_sector),
-                hud::update_action_labels.run_if(screens::in_sector),
-                hud::update_action_button_colors.run_if(screens::in_sector),
+                (
+                    logging::log_fps,
+                    present_sector.run_if(screens::in_sector),
+                    follow_player.run_if(screens::in_sector),
+                    skybox::sync_sector_skybox.run_if(screens::in_sector),
+                    models::sync_models.run_if(screens::in_sector),
+                    scout_asset::sync_scout_model.run_if(screens::in_sector),
+                    miner_asset::sync_miner_model.run_if(screens::in_sector),
+                    mining_view::sync_mining_beams.run_if(screens::in_sector),
+                    hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
+                    weapon_assets::sync_weapon_models.run_if(screens::in_sector),
+                    hardpoint_view::sync_aim_pivots.run_if(screens::in_sector),
+                    weapon_assets::sync_articulated_turrets.run_if(screens::in_sector),
+                    models::sync_escape_pod_visuals.run_if(screens::in_sector),
+                )
+                    .chain(),
+                (
+                    logging::log_simulation_state.run_if(screens::in_sector),
+                    draw_sector.run_if(screens::in_sector),
+                    hardpoint_view::draw_hardpoint_arcs.run_if(screens::in_sector),
+                    actions::reapply_target_after_mount.run_if(screens::in_sector),
+                    logging::drain_m2_events.run_if(screens::in_sector),
+                    combat_beams::sync_combat_beams.run_if(screens::in_sector),
+                    // Ejection feedback is applied after older command results so
+                    // they cannot overwrite the newest EJECT outcome in the HUD.
+                    log_events.run_if(screens::in_sector),
+                    hud::apply_m2_ui_scale.run_if(screens::in_sector),
+                    hud::update_hud.run_if(screens::in_sector),
+                    hud::update_action_labels.run_if(screens::in_sector),
+                    hud::update_action_button_colors.run_if(screens::in_sector),
+                )
+                    .chain(),
             )
                 .chain(),
         )
@@ -191,7 +208,12 @@ fn present_sector(world: &mut World) {
     let presented = world
         .get_resource::<PresentedSectorGeneration>()
         .map_or(0, |presented| presented.0);
-    if generation == presented {
+    let has_unpresented_npc = {
+        let mut query =
+            world.query_filtered::<Entity, (With<NpcShip>, Without<models::PrimaryMaterial>)>();
+        query.iter(world).next().is_some()
+    };
+    if generation == presented && !has_unpresented_npc {
         return;
     }
     models::spawn_models(world);
@@ -221,8 +243,18 @@ fn draw_sector(
     mut gizmos: Gizmos,
     bounds: Res<SectorBounds>,
     stations: Query<(&Position, &Station)>,
+    asteroids: Query<(&Position, &navpoint_simulation::Asteroid)>,
     gates: Query<(&Position, &navpoint_simulation::JumpGate)>,
-    npcs: Query<(&Position, &Activity, &NpcShip), Without<EscapePodEjected>>,
+    npcs: Query<
+        (
+            &Position,
+            &Activity,
+            &NpcShip,
+            Has<navpoint_simulation::NpcMiner>,
+        ),
+        Without<EscapePodEjected>,
+    >,
+    mining_beams: Query<&navpoint_simulation::MiningBeams>,
 ) {
     let half_extents = bounds.half_extents;
     let ground_y = -half_extents.y;
@@ -272,8 +304,28 @@ fn draw_sector(
         gizmos.line(ground - Vec3::Z * 24.0, ground + Vec3::Z * 24.0, color);
     }
 
-    for (position, activity, npc) in &npcs {
-        if *activity == Activity::Active {
+    let asteroid_hitbox_color = Color::srgba(0.95, 0.58, 0.22, 0.45);
+    for (position, asteroid) in &asteroids {
+        let ground = Vec3::new(position.0.x, ground_y, position.0.z);
+        gizmos.line(ground, position.0, asteroid_hitbox_color);
+        gizmos
+            .sphere(
+                Isometry3d::from_translation(position.0),
+                asteroid.radius,
+                asteroid_hitbox_color,
+            )
+            .resolution(20);
+    }
+
+    let beam_core_color = Color::srgb(1.0, 0.92, 0.55);
+    for active in &mining_beams {
+        for beam in &active.beams {
+            gizmos.line(beam.start, beam.end, beam_core_color);
+        }
+    }
+
+    for (position, activity, npc, is_miner) in &npcs {
+        if *activity == Activity::Active && !is_miner {
             gizmos.line(
                 position.0,
                 npc.waypoints[npc.target_index],
@@ -284,6 +336,13 @@ fn draw_sector(
 }
 
 fn log_events(world: &mut World) {
+    if let Some(selected) = world
+        .get_resource::<actions::TargetControlState>()
+        .and_then(|t| t.selected)
+        && world.get_entity(selected).is_err()
+    {
+        world.resource_mut::<actions::TargetControlState>().selected = None;
+    }
     world.init_resource::<SimulationEvents>();
     let events = std::mem::take(&mut world.resource_mut::<SimulationEvents>().items);
     for event in events {
@@ -368,6 +427,21 @@ fn log_events(world: &mut World) {
                 // active sector get meshes immediately.
                 models::spawn_models(world);
                 hardpoint_view::spawn_hardpoint_views(world);
+            }
+            navpoint_simulation::SimulationEvent::OreMined {
+                miner,
+                asteroid_id,
+                sector,
+                quantity,
+            } => {
+                info!(
+                    target: "navpoint::simulation",
+                    ?miner,
+                    asteroid_id,
+                    sector,
+                    quantity,
+                    "Mining ship extracted ore from asteroid"
+                );
             }
         }
     }
@@ -781,9 +855,13 @@ mod tests {
             assert!(module.active);
             assert!(fixed.enabled);
             assert!(fixed.triggered);
-            assert!(inventory.hardpoints[1].module_instance_id.is_none());
-            assert!(!inventory.hardpoints[1].enabled);
-            assert!(!inventory.hardpoints[1].triggered);
+            let turret = &inventory.hardpoints[1];
+            let turret_module = inventory
+                .module(turret.module_instance_id.unwrap())
+                .unwrap();
+            assert!(turret_module.active);
+            assert!(turret.enabled);
+            assert!(turret.triggered);
         }
 
         press_pointer(&mut app, target_button, camera);

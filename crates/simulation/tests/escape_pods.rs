@@ -29,9 +29,14 @@ fn game_player_is_scout_while_legacy_fixture_and_npcs_stay_standard() {
     assert_eq!(SCOUT_HARDPOINTS[0].id, "scout_fixed_forward");
     assert_eq!(SCOUT_HARDPOINTS[1].id, "scout_external_turret");
     for &npc in &sector.npcs {
+        let expected_class = if game.get::<NpcMiner>(npc).is_some() {
+            &MINER_SHIP_CLASS
+        } else {
+            &STANDARD_SHIP_CLASS
+        };
         assert!(std::ptr::eq(
             game.get::<ShipState>(npc).unwrap().class,
-            &STANDARD_SHIP_CLASS
+            expected_class
         ));
     }
 

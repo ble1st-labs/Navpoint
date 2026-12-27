@@ -731,9 +731,15 @@ pub(crate) fn drain_m2_events(
     mut results: ResMut<CommandResults>,
     mut events: ResMut<CombatEvents>,
     mut feedback: ResMut<CommandFeedback>,
+    mut beams: Option<ResMut<crate::combat_beams::PendingWeaponBeams>>,
 ) {
     drain_command_results(&mut results, &mut feedback);
     for event in events.items.drain(..) {
+        if let CombatEvent::WeaponFired { shot } = &event
+            && let Some(queue) = beams.as_deref_mut()
+        {
+            queue.shots.push(*shot);
+        }
         log_combat_event(event);
     }
 }

@@ -1,0 +1,150 @@
+//! Loads the released graybox runtime model `ship.concept.11.schuerfer` and
+//! replaces the procedural miner fallback meshes once available.
+
+use bevy::{asset::AssetServer, prelude::*};
+
+/// Relative to the configured asset root (`assets/runtime`).
+pub(crate) const MINER_LOD0_ASSET: &str = "mining_capsule/ship.concept.11.schuerfer.lod0.glb";
+
+#[derive(Component)]
+pub(crate) struct MinerGltfVisual;
+
+#[derive(Component)]
+pub(crate) struct MinerRuntimeAttached;
+
+#[derive(Resource, Default)]
+pub(crate) struct MinerModelRequests {
+    gltf: Option<Handle<Gltf>>,
+    scene: Option<Handle<WorldAsset>>,
+    failed: bool,
+    owners: Vec<Entity>,
+}
+
+fn attach_runtime_model(world: &mut World, owner: Entity, scene: &Handle<WorldAsset>) {
+    world.spawn((
+        ChildOf(owner),
+        WorldAssetRoot(scene.clone()),
+        Visibility::Visible,
+        MinerGltfVisual,
+    ));
+    world.entity_mut(owner).insert(MinerRuntimeAttached);
+    crate::models::hide_procedural_scout_visuals(world, owner);
+}
+
+pub(crate) fn request_miner_model(world: &mut World, owner: Entity) {
+    if world.get::<MinerRuntimeAttached>(owner).is_some() {
+        return;
+    }
+    world.init_resource::<MinerModelRequests>();
+    if world
+        .get_resource::<MinerModelRequests>()
+        .is_some_and(|r| r.failed)
+    {
+        return;
+    }
+    if let Some(scene) = world
+        .get_resource::<MinerModelRequests>()
+        .and_then(|r| r.scene.clone())
+    {
+        attach_runtime_model(world, owner, &scene);
+        return;
+    }
+    let needs_load = world
+        .get_resource::<MinerModelRequests>()
+        .is_some_and(|r| r.gltf.is_none());
+    if needs_load {
+        let Some(server) = world.get_resource::<AssetServer>() else {
+            return;
+        };
+        world.resource_mut::<MinerModelRequests>().gltf = Some(server.load(MINER_LOD0_ASSET));
+    }
+    let mut requests = world.resource_mut::<MinerModelRequests>();
+    if !requests.owners.contains(&owner) {
+        requests.owners.push(owner);
+    }
+}
+
+pub(crate) fn sync_miner_model(world: &mut World) {
+    let Some(gltf_handle) = world
+        .get_resource::<MinerModelRequests>()
+        .and_then(|r| r.gltf.clone())
+    else {
+        return;
+    };
+    if world
+        .get_resource::<MinerModelRequests>()
+        .is_some_and(|r| r.scene.is_some())
+    {
+        return;
+    }
+    let Some(gltf) = world
+        .get_resource::<Assets<Gltf>>()
+        .and_then(|gltfs| gltfs.get(&gltf_handle))
+    else {
+        if let Some(server) = world.get_resource::<AssetServer>()
+            && server
+                .get_load_state(&gltf_handle)
+                .is_some_and(|state| state.is_failed())
+        {
+            bevy::log::error!(
+                target: "navpoint::models",
+                asset = MINER_LOD0_ASSET,
+                "Runtime miner model failed to load; keeping procedural fallback"
+            );
+            let mut requests = world.resource_mut::<MinerModelRequests>();
+            requests.gltf = None;
+            requests.failed = true;
+            requests.owners.clear();
+        }
+        return;
+    };
+    let Some(scene) = gltf.default_scene.clone() else {
+        bevy::log::error!(
+            target: "navpoint::models",
+            asset = MINER_LOD0_ASSET,
+            "Runtime miner model has no default scene; keeping procedural fallback"
+        );
+        let mut requests = world.resource_mut::<MinerModelRequests>();
+        requests.gltf = None;
+        requests.failed = true;
+        requests.owners.clear();
+        return;
+    };
+
+    let owners = world.resource::<MinerModelRequests>().owners.clone();
+    let owner_count = owners.len();
+    for owner in owners {
+        if world.get_entity(owner).is_ok() {
+            attach_runtime_model(world, owner, &scene);
+        }
+    }
+    let mut requests = world.resource_mut::<MinerModelRequests>();
+    requests.scene = Some(scene);
+    requests.owners.clear();
+    bevy::log::info!(
+        target: "navpoint::models",
+        asset = MINER_LOD0_ASSET,
+        owners = owner_count,
+        "Runtime miner model attached"
+    );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn miner_asset_path_points_to_the_released_runtime_glb() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../assets/runtime")
+            .join(MINER_LOD0_ASSET);
+        let bytes = std::fs::read(&path)
+            .unwrap_or_else(|error| panic!("missing released asset {}: {error}", path.display()));
+        assert_eq!(
+            &bytes[0..4],
+            b"glTF",
+            "not a binary glTF: {}",
+            path.display()
+        );
+    }
+}

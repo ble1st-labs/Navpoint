@@ -3,8 +3,8 @@ use bevy::{
     prelude::*,
 };
 use navpoint_simulation::{
-    Activity, DockedTo, EscapePodEjected, Heading, NpcShip, PlayerShip, Position, Station,
-    TestSector,
+    Activity, Asteroid, DockedTo, EscapePodEjected, Heading, NpcMiner, NpcShip, PlayerShip,
+    Position, ShipClassId, ShipState, Station, TestSector,
 };
 
 #[derive(Component)]
@@ -28,6 +28,14 @@ struct CapsuleMount {
 #[derive(Component)]
 pub(crate) struct GateVisual;
 
+/// Visual marker for the procedural mining ship hull fallback.
+#[derive(Component)]
+pub(crate) struct MinerVisual;
+
+/// Visual marker for a rocky mineable asteroid.
+#[derive(Component)]
+pub(crate) struct AsteroidVisual;
+
 #[derive(Component)]
 struct EjectionVisualApplied;
 
@@ -44,6 +52,9 @@ struct SharedMeshes {
     station_panel: Handle<Mesh>,
     station_antenna: Handle<Mesh>,
     gate_diamond: Handle<Mesh>,
+    miner_body: Handle<Mesh>,
+    miner_prong: Handle<Mesh>,
+    asteroid_rock: Handle<Mesh>,
 }
 
 #[derive(Resource, Clone)]
@@ -56,6 +67,9 @@ struct SharedModels {
     capsule: Handle<StandardMaterial>,
     canopy: Handle<StandardMaterial>,
     gate: Handle<StandardMaterial>,
+    miner_sand: Handle<StandardMaterial>,
+    miner_hazard: Handle<StandardMaterial>,
+    asteroid_rock: Handle<StandardMaterial>,
 }
 
 pub(crate) fn station_color(id: usize) -> Color {
@@ -154,14 +168,21 @@ pub(crate) fn spawn_models(world: &mut World) {
             .0;
         let heading = *world.get::<Heading>(entity).expect("NPC heading missing");
         let activity = *world.get::<Activity>(entity).expect("NPC activity missing");
-        present_ship(
-            world,
-            entity,
-            position,
-            heading.forward(),
-            npc_color(activity),
-            &shared,
-        );
+        let is_miner = world
+            .get::<ShipState>(entity)
+            .is_some_and(|state| state.class.id == ShipClassId::Miner);
+        if is_miner {
+            present_miner_ship(world, entity, position, heading.forward(), &shared);
+        } else {
+            present_ship(
+                world,
+                entity,
+                position,
+                heading.forward(),
+                npc_color(activity),
+                &shared,
+            );
+        }
     }
 
     for &entity in &sector.gates {
@@ -171,6 +192,38 @@ pub(crate) fn spawn_models(world: &mut World) {
             .0;
         present_gate(world, entity, position, &shared);
     }
+
+    let asteroids = {
+        let mut query = world.query::<(Entity, &Position, &Asteroid)>();
+        query
+            .iter(world)
+            .map(|(e, pos, ast)| (e, pos.0, ast.radius))
+            .collect::<Vec<_>>()
+    };
+    for (entity, position, radius) in asteroids {
+        present_asteroid(world, entity, position, radius, &shared);
+    }
+}
+
+/// Build a deterministic low-poly faceted rock mesh of approximate unit radius
+/// so every face catches directional lighting and matches the spherical hitbox.
+fn build_faceted_asteroid_mesh() -> Mesh {
+    let mut mesh = Sphere::new(1.0).mesh().ico(2).expect("ico sphere");
+    if let Some(bevy::mesh::VertexAttributeValues::Float32x3(positions)) =
+        mesh.attribute_mut(Mesh::ATTRIBUTE_POSITION)
+    {
+        for pos in positions.iter_mut() {
+            let p = Vec3::from_array(*pos);
+            let wave = (p.x * 3.1 + p.y * 2.3).sin() * 0.08
+                + (p.y * 4.7 - p.z * 2.9).cos() * 0.07
+                + (p.z * 5.3 + p.x * 1.9).sin() * 0.05;
+            let scale = (1.0 + wave).clamp(0.84, 1.08);
+            *pos = (p * scale).to_array();
+        }
+    }
+    mesh.duplicate_vertices();
+    mesh.compute_flat_normals();
+    mesh
 }
 
 /// Build the shared meshes and materials once and keep them as a resource so
@@ -193,9 +246,23 @@ fn ensure_shared_models(world: &mut World) {
             station_panel: assets.add(Cuboid::new(26.0, 2.0, 16.0)),
             station_antenna: assets.add(Cylinder::new(1.5, 24.0)),
             gate_diamond: assets.add(Cone::new(18.0, 36.0)),
+            miner_body: assets.add(Cuboid::new(9.2, 4.4, 37.0)),
+            miner_prong: assets.add(Cuboid::new(3.6, 2.4, 44.0)),
+            asteroid_rock: assets.add(build_faceted_asteroid_mesh()),
         }
     };
-    let (dark, panel, engine, scout_accent, capsule, canopy, gate) = {
+    let (
+        dark,
+        panel,
+        engine,
+        scout_accent,
+        capsule,
+        canopy,
+        gate,
+        miner_sand,
+        miner_hazard,
+        asteroid_rock,
+    ) = {
         let mut assets = world.resource_mut::<Assets<StandardMaterial>>();
         (
             assets.add(StandardMaterial {
@@ -219,6 +286,24 @@ fn ensure_shared_models(world: &mut World) {
             assets.add(model_material(Color::srgb(0.86, 0.88, 0.93))),
             assets.add(model_material(Color::srgb(0.03, 0.32, 0.40))),
             assets.add(model_material(Color::srgb(0.55, 0.3, 0.95))),
+            assets.add(StandardMaterial {
+                base_color: Color::srgb(0.56, 0.52, 0.44),
+                metallic: 0.2,
+                perceptual_roughness: 0.68,
+                ..default()
+            }),
+            assets.add(StandardMaterial {
+                base_color: Color::srgb(0.86, 0.38, 0.08),
+                metallic: 0.2,
+                perceptual_roughness: 0.55,
+                ..default()
+            }),
+            assets.add(StandardMaterial {
+                base_color: Color::srgb(0.34, 0.29, 0.25),
+                metallic: 0.12,
+                perceptual_roughness: 0.88,
+                ..default()
+            }),
         )
     };
     world.insert_resource(SharedModels {
@@ -230,6 +315,9 @@ fn ensure_shared_models(world: &mut World) {
         capsule,
         canopy,
         gate,
+        miner_sand,
+        miner_hazard,
+        asteroid_rock,
     });
 }
 
@@ -267,6 +355,82 @@ fn present_ship(
     // loaded; without an asset server this request is a no-op.
     crate::scout_asset::request_scout_model(world, entity);
     spawn_capsule(world, entity, capsule_offset, 1.0, shared);
+}
+
+/// Present the autonomous Schürfer mining ship (`ship.concept.11.schuerfer`),
+/// attaching the released runtime GLB once loaded with a procedural catamaran
+/// fallback.  Idempotent per entity.
+fn present_miner_ship(
+    world: &mut World,
+    entity: Entity,
+    position: Vec3,
+    forward: Vec3,
+    shared: &SharedModels,
+) {
+    if world.get::<PrimaryMaterial>(entity).is_some() {
+        return;
+    }
+    let capsule_offset = Vec3::new(0.0, 4.15, -1.2);
+    world.entity_mut(entity).insert((
+        model_transform(position, forward),
+        PrimaryMaterial(shared.miner_sand.clone()),
+        CapsuleMount {
+            offset: capsule_offset,
+        },
+        Visibility::default(),
+    ));
+    let body = spawn_hull_child(
+        world,
+        entity,
+        shared.meshes.miner_body.clone(),
+        &shared.dark,
+        Transform::from_xyz(0.0, 1.5, 3.0),
+    );
+    world.entity_mut(body).insert(MinerVisual);
+    for side in [-5.3_f32, 5.3_f32] {
+        spawn_hull_child(
+            world,
+            entity,
+            shared.meshes.miner_prong.clone(),
+            &shared.miner_sand,
+            Transform::from_xyz(side, 0.4, -2.0),
+        );
+    }
+    spawn_hull_child(
+        world,
+        entity,
+        shared.meshes.station_panel.clone(),
+        &shared.miner_hazard,
+        Transform::from_xyz(0.0, 0.6, -21.0).with_scale(Vec3::new(0.5, 0.5, 0.3)),
+    );
+    crate::miner_asset::request_miner_model(world, entity);
+    spawn_capsule(world, entity, capsule_offset, 1.0, shared);
+}
+
+/// Present one solid rocky asteroid scaled to its exact simulation collision radius.
+fn present_asteroid(
+    world: &mut World,
+    entity: Entity,
+    position: Vec3,
+    radius: f32,
+    shared: &SharedModels,
+) {
+    if world.get::<PrimaryMaterial>(entity).is_some() {
+        return;
+    }
+    world.entity_mut(entity).insert((
+        Transform::from_translation(position),
+        PrimaryMaterial(shared.asteroid_rock.clone()),
+        Visibility::default(),
+    ));
+    let rock = spawn_child(
+        world,
+        entity,
+        shared.meshes.asteroid_rock.clone(),
+        &shared.asteroid_rock,
+        Transform::from_scale(Vec3::splat(radius)),
+    );
+    world.entity_mut(rock).insert(AsteroidVisual);
 }
 
 fn spawn_scout_ship(
@@ -518,6 +682,7 @@ type NpcModelData = (
     &'static Activity,
     &'static mut Transform,
     &'static PrimaryMaterial,
+    Has<NpcMiner>,
 );
 type PlayerModelFilter = (With<PlayerShip>, Without<NpcShip>);
 type NpcModelFilter = (With<NpcShip>, Without<PlayerShip>);
@@ -533,11 +698,11 @@ pub(crate) fn sync_models(
             material.base_color = player_color(docked.is_some());
         }
     }
-    for (position, heading, activity, mut transform, primary) in &mut npcs {
+    for (position, heading, activity, mut transform, primary, is_miner) in &mut npcs {
         // Heading is the simulation-owned render frame for owner-local M2
         // hardpoints; legacy NPC velocity integration is unchanged.
         *transform = model_transform(position.0, heading.forward());
-        if let Some(mut material) = materials.get_mut(&primary.0) {
+        if !is_miner && let Some(mut material) = materials.get_mut(&primary.0) {
             material.base_color = npc_color(*activity);
         }
     }
@@ -632,16 +797,26 @@ mod tests {
             world.get::<CapsuleMount>(sector.player).unwrap().offset,
             Vec3::new(0.0, 1.2, -2.0)
         );
-        // Every ship uses the scout hull now, NPCs included.
+        // Patrol NPCs use the scout hull; mining ships use the Schürfer hull.
         for npc in &sector.npcs {
             let children = direct_children(&mut world, *npc);
-            assert_eq!(
-                children
-                    .iter()
-                    .filter(|(entity, _)| world.get::<ScoutVisual>(*entity).is_some())
-                    .count(),
-                1
-            );
+            if world.get::<NpcMiner>(*npc).is_some() {
+                assert_eq!(
+                    children
+                        .iter()
+                        .filter(|(entity, _)| world.get::<MinerVisual>(*entity).is_some())
+                        .count(),
+                    1
+                );
+            } else {
+                assert_eq!(
+                    children
+                        .iter()
+                        .filter(|(entity, _)| world.get::<ScoutVisual>(*entity).is_some())
+                        .count(),
+                    1
+                );
+            }
             assert_eq!(children.iter().filter(|(_, capsule)| *capsule).count(), 2);
         }
         // The jumpgate is presented as the purple diamond placeholder.

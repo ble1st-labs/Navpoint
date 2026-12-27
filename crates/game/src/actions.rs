@@ -18,6 +18,7 @@ pub(crate) const ORE_TRANSFER_QUANTITY: f32 = 5.0;
 #[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum M2Action {
     Fire,
+    ToggleTurret,
     Target,
     Arcs,
     Module,
@@ -48,12 +49,24 @@ pub(crate) struct CommandFeedback {
     pub(crate) last_result: Option<String>,
 }
 
-#[derive(Resource, Default)]
+#[derive(Resource)]
 pub(crate) struct WeaponControlState {
     /// Last requested player-wide fire state.  It is reconciled with the
     /// simulation whenever no command/result is pending.
     pub(crate) armed: bool,
+    /// Whether rotating player turrets are enabled when firing.
+    pub(crate) turret_enabled: bool,
     pub(crate) settings_open: bool,
+}
+
+impl Default for WeaponControlState {
+    fn default() -> Self {
+        Self {
+            armed: false,
+            turret_enabled: true,
+            settings_open: false,
+        }
+    }
 }
 
 #[derive(Resource, Default)]
@@ -104,6 +117,7 @@ pub(crate) fn read_action_keyboard(
     }
     for (key, action) in [
         (KeyCode::Space, M2Action::Fire),
+        (KeyCode::KeyQ, M2Action::ToggleTurret),
         (KeyCode::KeyT, M2Action::Target),
         (KeyCode::KeyG, M2Action::Arcs),
         (KeyCode::KeyM, M2Action::Module),
@@ -153,6 +167,9 @@ fn all_player_weapons_armed(world: &mut World) -> bool {
     let Some(inventory) = world.get::<ModuleInventory>(player) else {
         return false;
     };
+    let turret_enabled = world
+        .get_resource::<WeaponControlState>()
+        .is_none_or(|state| state.turret_enabled);
     let mut found = false;
     for hardpoint in &inventory.hardpoints {
         let Some(module) = hardpoint
@@ -162,6 +179,10 @@ fn all_player_weapons_armed(world: &mut World) -> bool {
             continue;
         };
         if !module.definition.is_weapon() || module.definition.weapon.is_none() {
+            continue;
+        }
+        let is_rotating = module.definition.weapon.is_some_and(|w| w.rotating);
+        if is_rotating && !turret_enabled {
             continue;
         }
         found = true;
@@ -325,6 +346,7 @@ pub(crate) fn reapply_target_after_mount(world: &mut World) {
 fn perform_action(world: &mut World, action: M2Action) {
     match action {
         M2Action::Fire => toggle_fire(world),
+        M2Action::ToggleTurret => toggle_turret(world),
         M2Action::Target => cycle_target(world),
         M2Action::Arcs => toggle_arcs(world),
         M2Action::Module => toggle_external_weapon(world),
@@ -411,6 +433,11 @@ fn toggle_fire(world: &mut World) {
         local_error(world, "FIRE: no player ship");
         return;
     };
+    world.init_resource::<WeaponControlState>();
+    let (enabled, turret_enabled) = {
+        let state = world.resource::<WeaponControlState>();
+        (!state.armed, state.turret_enabled)
+    };
     let Some(inventory) = world.get::<ModuleInventory>(player) else {
         local_error(world, "FIRE: player has no module inventory");
         return;
@@ -423,8 +450,12 @@ fn toggle_fire(world: &mut World) {
             let module = hardpoint
                 .module_instance_id
                 .and_then(|id| inventory.module(id))?;
-            (module.definition.is_weapon() && module.definition.weapon.is_some())
-                .then_some((index, module.instance_id))
+            let is_rotating = module.definition.weapon.is_some_and(|w| w.rotating);
+            (module.definition.is_weapon() && module.definition.weapon.is_some()).then_some((
+                index,
+                module.instance_id,
+                is_rotating,
+            ))
         })
         .collect::<Vec<_>>();
     if mounts.is_empty() {
@@ -432,16 +463,19 @@ fn toggle_fire(world: &mut World) {
         return;
     }
 
-    world.init_resource::<WeaponControlState>();
-    let enabled = !world.resource::<WeaponControlState>().armed;
     // Keep this order stable: module gate, hardpoint gate, persistent trigger.
-    for (index, instance_id) in mounts {
+    for (index, instance_id, is_rotating) in mounts {
+        let mount_enabled = if is_rotating {
+            enabled && turret_enabled
+        } else {
+            enabled
+        };
         queue_command(
             world,
             SimulationCommand::SetModuleActive {
                 ship: player,
                 instance_id,
-                active: enabled,
+                active: mount_enabled,
             },
         );
         queue_command(
@@ -449,7 +483,7 @@ fn toggle_fire(world: &mut World) {
             SimulationCommand::SetWeaponEnabled {
                 ship: player,
                 hardpoint_index: index,
-                enabled,
+                enabled: mount_enabled,
             },
         );
         queue_command(
@@ -457,7 +491,7 @@ fn toggle_fire(world: &mut World) {
             SimulationCommand::SetWeaponTrigger {
                 ship: player,
                 hardpoint_index: index,
-                triggered: enabled,
+                triggered: mount_enabled,
             },
         );
     }
@@ -466,7 +500,69 @@ fn toggle_fire(world: &mut World) {
         target: "navpoint::input",
         player = ?player,
         enabled,
+        turret_enabled,
         "Player weapon fire toggled"
+    );
+}
+
+fn toggle_turret(world: &mut World) {
+    world.init_resource::<WeaponControlState>();
+    let (new_turret, armed) = {
+        let mut state = world.resource_mut::<WeaponControlState>();
+        state.turret_enabled = !state.turret_enabled;
+        (state.turret_enabled, state.armed)
+    };
+    if let Some(player) = player_entity(world)
+        && let Some(inventory) = world.get::<ModuleInventory>(player)
+    {
+        let turrets = inventory
+            .hardpoints
+            .iter()
+            .enumerate()
+            .filter_map(|(index, hardpoint)| {
+                let module = hardpoint
+                    .module_instance_id
+                    .and_then(|id| inventory.module(id))?;
+                (module.definition.is_weapon()
+                    && module.definition.weapon.is_some_and(|w| w.rotating))
+                .then_some((index, module.instance_id))
+            })
+            .collect::<Vec<_>>();
+        let active = armed && new_turret;
+        for (index, instance_id) in turrets {
+            queue_command(
+                world,
+                SimulationCommand::SetModuleActive {
+                    ship: player,
+                    instance_id,
+                    active,
+                },
+            );
+            queue_command(
+                world,
+                SimulationCommand::SetWeaponEnabled {
+                    ship: player,
+                    hardpoint_index: index,
+                    enabled: active,
+                },
+            );
+            queue_command(
+                world,
+                SimulationCommand::SetWeaponTrigger {
+                    ship: player,
+                    hardpoint_index: index,
+                    triggered: active,
+                },
+            );
+        }
+    }
+    world.init_resource::<CommandFeedback>();
+    world.resource_mut::<CommandFeedback>().last_result =
+        Some(format!("TURRET: {}", if new_turret { "ON" } else { "OFF" }));
+    bevy::log::info!(
+        target: "navpoint::input",
+        turret_enabled = new_turret,
+        "Player turret toggled"
     );
 }
 
@@ -1292,6 +1388,20 @@ mod tests {
             station: sector.stations[0],
         });
 
+        // Scout now starts with its dorsal turret mounted, so the first Module
+        // press unmounts it and the second press remounts it.
+        perform_action(&mut world, M2Action::Module);
+        assert!(matches!(
+            world.resource::<CommandQueue>().commands.front(),
+            Some(SimulationCommand::UnmountModule { ship, .. }) if *ship == player
+        ));
+        execute_queued(&mut world);
+        assert!(
+            world.get::<ModuleInventory>(player).unwrap().hardpoints[1]
+                .module_instance_id
+                .is_none()
+        );
+
         perform_action(&mut world, M2Action::Module);
         match world.resource::<CommandQueue>().commands.front() {
             Some(SimulationCommand::MountModule {
@@ -1307,12 +1417,6 @@ mod tests {
         assert!(std::ptr::eq(
             inventory.module(module_id).unwrap().definition,
             &TURRET_WEAPON_MODULE
-        ));
-
-        perform_action(&mut world, M2Action::Module);
-        assert!(matches!(
-            world.resource::<CommandQueue>().commands.front(),
-            Some(SimulationCommand::UnmountModule { ship, .. }) if *ship == player
         ));
     }
 }

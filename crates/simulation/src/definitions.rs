@@ -19,6 +19,7 @@ pub enum ShipClassId {
     Standard,
     Scout,
     Hauler,
+    Miner,
 }
 
 impl ShipClassId {
@@ -27,6 +28,7 @@ impl ShipClassId {
             Self::Standard => "standard",
             Self::Scout => "scout",
             Self::Hauler => "hauler",
+            Self::Miner => "miner",
         }
     }
 }
@@ -60,6 +62,8 @@ pub enum HardpointType {
     FixedForward,
     /// A visible mount with finite yaw/pitch rotation.
     RotatingTurret,
+    /// A visible non-weapon utility mount (mining, salvage, survey, etc.).
+    Utility,
 }
 
 /// The order is intentional: it is the energy allocation priority order.
@@ -126,6 +130,16 @@ impl FlightDefinition {
         pitch_speed: 1.2,
         max_pitch: 1.0,
     };
+
+    pub const MINER: Self = Self {
+        acceleration: 190.0,
+        max_speed: 130.0,
+        brake_deceleration: 70.0,
+        brake_input_deceleration: 200.0,
+        turn_speed: 1.9,
+        pitch_speed: 1.3,
+        max_pitch: 1.05,
+    };
 }
 
 impl Default for FlightDefinition {
@@ -160,6 +174,12 @@ impl EngineDefinition {
         idle_demand: 8.0,
         thrust_demand: 60.0,
         maneuver_demand: 20.0,
+    };
+
+    pub const MINER: Self = Self {
+        idle_demand: 7.0,
+        thrust_demand: 50.0,
+        maneuver_demand: 18.0,
     };
 
     /// The exact M2 propulsion request formula.  Inputs are expected to be
@@ -649,6 +669,7 @@ pub static ALL_WEAPON_MOUNTS: &[HardpointType] = &[
     HardpointType::External,
     HardpointType::RotatingTurret,
 ];
+pub static UTILITY_MOUNTS: &[HardpointType] = &[HardpointType::Utility];
 pub static NO_MOUNTS: &[HardpointType] = &[];
 pub static NO_WEAPON_IDS: &[&str] = &[];
 pub static FIXED_WEAPON_IDS: &[&str] = &["fixed_pulse"];
@@ -1005,6 +1026,96 @@ pub static DEFENSE_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: Some(&TURRET_PULSE_WEAPON),
 };
 
+pub static MINER_ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "miner_engine",
+    module_type: ModuleType::Engine,
+    size: ModuleSize::Medium,
+    mass: 130.0,
+    hull_max: 100.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Propulsion,
+    definition_order: 40,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::ACTIVE,
+    weapon: None,
+};
+
+pub static MINER_GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "miner_generator",
+    module_type: ModuleType::Generator,
+    size: ModuleSize::Large,
+    mass: 110.0,
+    hull_max: 70.0,
+    energy_demand: 0.0,
+    energy_production: 90.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Other,
+    definition_order: 41,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::ACTIVE,
+    weapon: None,
+};
+
+pub static MINER_CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "miner_capacitor",
+    module_type: ModuleType::Capacitor,
+    size: ModuleSize::Medium,
+    mass: 80.0,
+    hull_max: 50.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 120.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Other,
+    definition_order: 42,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::PASSIVE,
+    weapon: None,
+};
+
+pub static MINER_CARGO_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "miner_cargo",
+    module_type: ModuleType::Cargo,
+    size: ModuleSize::Large,
+    mass: 100.0,
+    hull_max: 70.0,
+    energy_demand: 0.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 20.0,
+    cargo_mass_capacity: 40.0,
+    priority: EnergyPriority::Other,
+    definition_order: 43,
+    compatible_hardpoint_types: NO_MOUNTS,
+    activation_rules: ActivationRules::PASSIVE,
+    weapon: None,
+};
+
+pub static MINING_LASER_MODULE: ModuleDefinition = ModuleDefinition {
+    id: "mining_laser",
+    module_type: ModuleType::Utility,
+    size: ModuleSize::Medium,
+    mass: 40.0,
+    hull_max: 25.0,
+    energy_demand: 8.0,
+    energy_production: 0.0,
+    capacitor_capacity: 0.0,
+    cargo_volume_capacity: 0.0,
+    cargo_mass_capacity: 0.0,
+    priority: EnergyPriority::Other,
+    definition_order: 44,
+    compatible_hardpoint_types: UTILITY_MOUNTS,
+    activation_rules: ActivationRules::ACTIVE,
+    weapon: None,
+};
+
 pub static MODULE_DEFINITIONS: &[&ModuleDefinition] = &[
     &ENGINE_MODULE,
     &GENERATOR_MODULE,
@@ -1024,6 +1135,11 @@ pub static MODULE_DEFINITIONS: &[&ModuleDefinition] = &[
     &REPAIR_MODULE,
     &PRODUCTION_MODULE,
     &DEFENSE_MODULE,
+    &MINER_ENGINE_MODULE,
+    &MINER_GENERATOR_MODULE,
+    &MINER_CAPACITOR_MODULE,
+    &MINER_CARGO_MODULE,
+    &MINING_LASER_MODULE,
 ];
 
 pub static STANDARD_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
@@ -1110,6 +1226,29 @@ pub static HAULER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     },
 ];
 
+pub static MINER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
+    ModuleSlotDefinition {
+        id: "miner_engine_bay",
+        accepted_module_types: ENGINE_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+    },
+    ModuleSlotDefinition {
+        id: "miner_generator_bay",
+        accepted_module_types: GENERATOR_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+    },
+    ModuleSlotDefinition {
+        id: "miner_capacitor_bay",
+        accepted_module_types: CAPACITOR_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+    },
+    ModuleSlotDefinition {
+        id: "miner_cargo_bay",
+        accepted_module_types: CARGO_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+    },
+];
+
 pub static LARGE_ONLY: &[ModuleSize] = &[ModuleSize::Large];
 
 pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
@@ -1152,7 +1291,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "standard_rotating_turret",
         hardpoint_type: HardpointType::RotatingTurret,
-        local_position: Vec3::new(0.0, 3.75, 4.0),
+        local_position: Vec3::new(0.0, 1.55, 6.0),
         local_direction: Vec3::NEG_Z,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
@@ -1181,8 +1320,8 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
         firing_arc: FiringArc {
             min_range: 0.0,
             max_range: 550.0,
-            yaw_half_angle: 0.22,
-            pitch_half_angle: 0.16,
+            yaw_half_angle: 0.08,
+            pitch_half_angle: 0.08,
         },
         rotation_speed: 0.0,
         aim_tolerance: 0.0,
@@ -1226,6 +1365,83 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[HardpointDefinition {
     aim_tolerance: 0.05,
     weapon: Some(&TURRET_PULSE_WEAPON),
 }];
+
+/// Hardpoints matching `ship.concept.11.schuerfer` (0F·1T·0M·3U):
+/// T0 flush dorsal defensive turret + U0/U1/U2 bow-intake mining lasers.
+pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
+    HardpointDefinition {
+        id: "miner_turret_0",
+        hardpoint_type: HardpointType::RotatingTurret,
+        local_position: Vec3::new(0.0, 3.75, 9.5),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 2.0,
+            max_range: 400.0,
+            yaw_half_angle: 2.4,
+            pitch_half_angle: 1.1,
+        },
+        rotation_speed: 1.5,
+        aim_tolerance: 0.035,
+        weapon: Some(&TURRET_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "miner_utility_0",
+        hardpoint_type: HardpointType::Utility,
+        local_position: Vec3::new(-5.1, 2.08, -21.4),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: UTILITY_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+        accepted_weapon_ids: NO_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 0.0,
+            max_range: 160.0,
+            yaw_half_angle: 0.8,
+            pitch_half_angle: 0.8,
+        },
+        rotation_speed: 0.0,
+        aim_tolerance: 0.0,
+        weapon: None,
+    },
+    HardpointDefinition {
+        id: "miner_utility_1",
+        hardpoint_type: HardpointType::Utility,
+        local_position: Vec3::new(5.1, 2.08, -21.4),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: UTILITY_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+        accepted_weapon_ids: NO_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 0.0,
+            max_range: 160.0,
+            yaw_half_angle: 0.8,
+            pitch_half_angle: 0.8,
+        },
+        rotation_speed: 0.0,
+        aim_tolerance: 0.0,
+        weapon: None,
+    },
+    HardpointDefinition {
+        id: "miner_utility_2",
+        hardpoint_type: HardpointType::Utility,
+        local_position: Vec3::new(0.0, 2.62, -15.4),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: UTILITY_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+        accepted_weapon_ids: NO_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 0.0,
+            max_range: 160.0,
+            yaw_half_angle: 0.8,
+            pitch_half_angle: 0.8,
+        },
+        rotation_speed: 0.0,
+        aim_tolerance: 0.0,
+        weapon: None,
+    },
+];
 
 pub static STANDARD_LOADOUT: &[StandardLoadoutEntry] = &[
     StandardLoadoutEntry {
@@ -1286,6 +1502,11 @@ pub static SCOUT_LOADOUT: &[StandardLoadoutEntry] = &[
         slot: ModuleSlot::Hardpoint(0),
         active: false,
     },
+    StandardLoadoutEntry {
+        module: &TURRET_WEAPON_MODULE,
+        slot: ModuleSlot::Hardpoint(1),
+        active: false,
+    },
 ];
 
 pub static HAULER_LOADOUT: &[StandardLoadoutEntry] = &[
@@ -1307,6 +1528,49 @@ pub static HAULER_LOADOUT: &[StandardLoadoutEntry] = &[
     StandardLoadoutEntry {
         module: &HAULER_CARGO_MODULE,
         slot: ModuleSlot::Internal(3),
+        active: true,
+    },
+];
+
+pub static MINER_LOADOUT: &[StandardLoadoutEntry] = &[
+    StandardLoadoutEntry {
+        module: &MINER_ENGINE_MODULE,
+        slot: ModuleSlot::Internal(0),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &MINER_GENERATOR_MODULE,
+        slot: ModuleSlot::Internal(1),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &MINER_CAPACITOR_MODULE,
+        slot: ModuleSlot::Internal(2),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &MINER_CARGO_MODULE,
+        slot: ModuleSlot::Internal(3),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &TURRET_WEAPON_MODULE,
+        slot: ModuleSlot::Hardpoint(0),
+        active: false,
+    },
+    StandardLoadoutEntry {
+        module: &MINING_LASER_MODULE,
+        slot: ModuleSlot::Hardpoint(1),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &MINING_LASER_MODULE,
+        slot: ModuleSlot::Hardpoint(2),
+        active: true,
+    },
+    StandardLoadoutEntry {
+        module: &MINING_LASER_MODULE,
+        slot: ModuleSlot::Hardpoint(3),
         active: true,
     },
 ];
@@ -1335,7 +1599,7 @@ pub static SCOUT_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     name: "Scout",
     hull_max: 320.0,
     mass_dry: 700.0,
-    reference_mass: 950.0,
+    reference_mass: 1_020.0,
     cargo_capacity: CargoCapacity {
         volume: 80.0,
         mass: 80.0,
@@ -1368,18 +1632,47 @@ pub static HAULER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     standard_loadout: HAULER_LOADOUT,
 };
 
-pub static SHIP_CLASSES: &[&ShipClassDefinition] =
-    &[&STANDARD_SHIP_CLASS, &SCOUT_SHIP_CLASS, &HAULER_SHIP_CLASS];
+// Module mass = 130 + 110 + 80 + 100 + 70 (turret) + 3 * 40 (mining lasers) = 610.
+// reference_mass = mass_dry (1200) + 610 = 1810.
+// Total cargo capacity = class (40 vol / 80 mass) + MINER_CARGO_MODULE (20 vol / 40 mass)
+// = 60 vol / 120 mass = 30 units of Ore (unit_volume = 2, unit_mass = 4).
+pub static MINER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
+    id: ShipClassId::Miner,
+    name: "Schürfer",
+    hull_max: 620.0,
+    mass_dry: 1_200.0,
+    reference_mass: 1_810.0,
+    cargo_capacity: CargoCapacity {
+        volume: 40.0,
+        mass: 80.0,
+    },
+    energy_capacity: 120.0,
+    energy_production: 60.0,
+    flight: FlightDefinition::MINER,
+    engine_definition: EngineDefinition::MINER,
+    hardpoint_definitions: MINER_HARDPOINTS,
+    internal_slots: MINER_INTERNAL_SLOTS,
+    standard_loadout: MINER_LOADOUT,
+};
+
+pub static SHIP_CLASSES: &[&ShipClassDefinition] = &[
+    &STANDARD_SHIP_CLASS,
+    &SCOUT_SHIP_CLASS,
+    &HAULER_SHIP_CLASS,
+    &MINER_SHIP_CLASS,
+];
 
 pub static STANDARD_CLASS: &ShipClassDefinition = &STANDARD_SHIP_CLASS;
 pub static SCOUT_CLASS: &ShipClassDefinition = &SCOUT_SHIP_CLASS;
 pub static HAULER_CLASS: &ShipClassDefinition = &HAULER_SHIP_CLASS;
+pub static MINER_CLASS: &ShipClassDefinition = &MINER_SHIP_CLASS;
 
 pub const fn ship_class_by_id(id: ShipClassId) -> &'static ShipClassDefinition {
     match id {
         ShipClassId::Standard => &STANDARD_SHIP_CLASS,
         ShipClassId::Scout => &SCOUT_SHIP_CLASS,
         ShipClassId::Hauler => &HAULER_SHIP_CLASS,
+        ShipClassId::Miner => &MINER_SHIP_CLASS,
     }
 }
 

@@ -8,12 +8,12 @@ use std::{env, io};
 use bevy::prelude::*;
 use navpoint_persistence::{SaveMetadata, SqlitePaths, SqlitePersistence, StableIdRegistry};
 use navpoint_simulation::{
-    ActiveSector, Activity, CargoHold, CombatEvents, CommandQueue, CommandResults, ControlInput,
-    DockedTo, EnergyState, EscapePodEjected, GameStockMode, Heading, ModuleInventory, NpcShip,
-    NpcTrader, PlayerShip, Position, SectorBounds, SectorGeneration, SectorRegistry, SectorStore,
-    ShipControlInput, ShipState, SimulationConfig, SimulationEvents, Station,
-    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInventory,
-    StationTrade, TestSector, Velocity,
+    ActiveSector, Activity, Asteroid, CargoHold, CombatEvents, CommandQueue, CommandResults,
+    ControlInput, DockedTo, EnergyState, EscapePodEjected, GameStockMode, Heading, MiningBeams,
+    ModuleInventory, NpcMiner, NpcShip, NpcTrader, PlayerShip, Position, SectorBounds,
+    SectorGeneration, SectorRegistry, SectorStore, ShipControlInput, ShipState, SimulationConfig,
+    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
+    StationInventory, StationModuleInventory, StationTrade, TestSector, Velocity,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -199,6 +199,10 @@ fn despawn_live_sector_entities(world: &mut World) {
         to_despawn.extend(registry.stations);
         to_despawn.extend(registry.npcs);
     }
+    {
+        let mut query = world.query_filtered::<Entity, With<Asteroid>>();
+        to_despawn.extend(query.iter(world));
+    }
     to_despawn.sort_by_key(|e| e.to_bits());
     to_despawn.dedup();
     for entity in to_despawn {
@@ -240,6 +244,15 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
             live.entity_mut(new).insert(*c);
         }
         if let Some(c) = loaded.get::<NpcTrader>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if let Some(c) = loaded.get::<NpcMiner>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if let Some(c) = loaded.get::<MiningBeams>(old) {
+            live.entity_mut(new).insert(c.clone());
+        }
+        if let Some(c) = loaded.get::<Asteroid>(old) {
             live.entity_mut(new).insert(*c);
         }
         if loaded.get::<EscapePodEjected>(old).is_some() {

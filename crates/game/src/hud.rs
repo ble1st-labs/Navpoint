@@ -187,6 +187,7 @@ fn spawn_hud(mut commands: Commands, user: Res<UserSettings>) {
         ZIndex(5),
         children![
             action_button(M2Action::Fire, "FIRE:OFF", scale, false),
+            action_button(M2Action::ToggleTurret, "TUR:ON", scale, false),
             action_button(M2Action::Target, "TARGET", scale, false),
             action_button(M2Action::Arcs, "ARCS:OFF", scale, false),
             action_button(M2Action::Eject, "EJECT X", scale, false),
@@ -357,6 +358,7 @@ pub(crate) fn update_hud(
     sector: Option<Res<TestSector>>,
     feedback: Option<Res<CommandFeedback>>,
     players: Query<PlayerHudData, With<PlayerShip>>,
+    other_ships: Query<&ShipState, Without<PlayerShip>>,
     stations: Query<StationHudData>,
     gates: Query<&navpoint_simulation::JumpGate>,
     mut texts: Query<HudTextData>,
@@ -382,7 +384,36 @@ pub(crate) fn update_hud(
         .iter()
         .all(|hardpoint| hardpoint.target == first_target)
     {
-        target_label(first_target, sector)
+        let label = target_label(first_target, sector);
+        let hull_info = first_target.and_then(|entity| {
+            if let Ok(ship) = other_ships.get(entity) {
+                let pct = if ship.hull_max > 0.0 {
+                    (ship.hull / ship.hull_max * 100.0).clamp(0.0, 100.0)
+                } else {
+                    0.0
+                };
+                Some(format!(
+                    " HULL {:.0}/{:.0} ({:.0}%)",
+                    ship.hull, ship.hull_max, pct
+                ))
+            } else if let Ok((_, _, _, st_hull)) = stations.get(entity) {
+                let pct = if st_hull.hull_max > 0.0 {
+                    (st_hull.hull / st_hull.hull_max * 100.0).clamp(0.0, 100.0)
+                } else {
+                    0.0
+                };
+                Some(format!(
+                    " HULL {:.0}/{:.0} ({:.0}%)",
+                    st_hull.hull, st_hull.hull_max, pct
+                ))
+            } else {
+                None
+            }
+        });
+        match hull_info {
+            Some(info) => format!("{label}{info}"),
+            None => label,
+        }
     } else {
         "MIXED".to_string()
     };
@@ -610,6 +641,15 @@ pub(crate) fn update_action_labels(
                 "FIRE:ON"
             } else {
                 "FIRE:OFF"
+            }
+            .to_string(),
+            M2Action::ToggleTurret => if weapons
+                .as_ref()
+                .is_none_or(|weapons| weapons.turret_enabled)
+            {
+                "TUR:ON"
+            } else {
+                "TUR:OFF"
             }
             .to_string(),
             M2Action::Target => targets

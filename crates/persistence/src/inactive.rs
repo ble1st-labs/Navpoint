@@ -264,6 +264,7 @@ pub(crate) fn restore_inactive_sectors(
                     arrival_radius: npc.arrival_radius.get(),
                 },
                 trader,
+                miner: None,
                 state,
                 modules,
                 cargo,
@@ -278,6 +279,7 @@ pub(crate) fn restore_inactive_sectors(
                 tick: sector.tick,
                 stations,
                 npcs,
+                asteroids: Vec::new(),
             },
         );
     }

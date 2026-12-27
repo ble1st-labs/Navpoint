@@ -16,13 +16,16 @@
 use std::collections::BTreeMap;
 
 use crate::{
-    Activity, CargoClassDefinition, CargoHold, EnergyState, EscapePodEjected, Heading,
-    ModuleInventory, NpcShip, ORE_CARGO, Position, STANDARD_SHIP_CLASS, ShipControlInput,
-    ShipState, SimulationConfig, SimulationEvent, SimulationEvents, Station, StationBufferCapacity,
-    StationDefense, StationHull, StationInventory, StationModuleInventory, StationTrade,
-    TestSector, Velocity, advance_station_energy, advance_station_modules, clamp_motion,
-    initialize_ship_runtime, recompute_ship_derived, register_npc_entity, register_station_entity,
-    spawn_station,
+    Activity, Asteroid, CargoClassDefinition, CargoHold, EnergyState, EscapePodEjected, Heading,
+    MiningBeams, MiningPhase, ModuleInventory, NpcMiner, NpcShip, ORE_CARGO, Position,
+    STANDARD_SHIP_CLASS, ShipControlInput, ShipState, SimulationConfig, SimulationEvent,
+    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
+    StationInventory, StationModuleInventory, StationTrade, StoredAsteroid, TestSector, Velocity,
+    advance_station_energy, advance_station_modules, clamp_motion, emit_ore_mined,
+    initialize_ship_runtime, miner_cargo_almost_full, mining_standoff_position,
+    push_out_of_asteroid, recompute_ship_derived, register_npc_entity, register_station_entity,
+    ship_collision_radius, spawn_asteroid, spawn_station, step_miner_kinematics,
+    step_mining_extraction,
 };
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -240,6 +243,7 @@ pub struct StoredNpc {
     pub activity: Activity,
     pub npc: NpcShip,
     pub trader: Option<NpcTrader>,
+    pub miner: Option<NpcMiner>,
     pub state: ShipState,
     pub modules: ModuleInventory,
     pub cargo: CargoHold,
@@ -254,6 +258,7 @@ pub struct StoredSectorState {
     pub tick: u64,
     pub stations: Vec<StoredStation>,
     pub npcs: Vec<StoredNpc>,
+    pub asteroids: Vec<StoredAsteroid>,
 }
 
 /// In-memory store for all currently non-resident sectors so leaving a sector
@@ -429,6 +434,7 @@ fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
         activity: *world.get::<Activity>(entity)?,
         npc: *world.get::<NpcShip>(entity)?,
         trader: world.get::<NpcTrader>(entity).copied(),
+        miner: world.get::<NpcMiner>(entity).copied(),
         state: world.get::<ShipState>(entity)?.clone(),
         modules: world.get::<ModuleInventory>(entity)?.clone(),
         cargo: world.get::<CargoHold>(entity)?.clone(),
@@ -480,6 +486,11 @@ fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
     if let Some(trader) = stored.trader {
         world.entity_mut(entity).insert(trader);
     }
+    if let Some(miner) = stored.miner {
+        world
+            .entity_mut(entity)
+            .insert((miner, MiningBeams::default()));
+    }
     if let Some(input) = stored.control_input {
         world.entity_mut(entity).insert(input);
     }
@@ -514,7 +525,25 @@ fn create_fresh_stored_sector(id: u32, game_stock: bool) -> StoredSectorState {
         tick: 0,
         stations,
         npcs,
+        asteroids: Vec::new(),
     }
+}
+
+/// Pack all live asteroid entities in deterministic id order.
+fn pack_asteroids(world: &mut World) -> Vec<StoredAsteroid> {
+    let mut query = world.query::<(&Position, &Asteroid)>();
+    let mut asteroids = query
+        .iter(world)
+        .map(|(pos, ast)| StoredAsteroid {
+            id: ast.id,
+            position: pos.0,
+            radius: ast.radius,
+            ore_remaining: ast.ore_remaining,
+            ore_max: ast.ore_max,
+        })
+        .collect::<Vec<_>>();
+    asteroids.sort_by_key(|ast| ast.id);
+    asteroids
 }
 
 /// Save the currently resident sector's mutable content into [`SectorStore`]
@@ -523,7 +552,8 @@ fn archive_current_sector(world: &mut World) {
     let Some(sector) = world.get_resource::<TestSector>().cloned() else {
         return;
     };
-    if sector.stations.is_empty() && sector.npcs.is_empty() {
+    let asteroids = pack_asteroids(world);
+    if sector.stations.is_empty() && sector.npcs.is_empty() && asteroids.is_empty() {
         return;
     }
     let stations = sector
@@ -548,15 +578,16 @@ fn archive_current_sector(world: &mut World) {
             tick: previous_tick,
             stations,
             npcs,
+            asteroids,
         },
     );
 }
 
 /// Despawn the complete content of the currently loaded sector (stations,
-/// NPCs, gates).  The player and helper-spawned dynamic ships are not sector
-/// content and survive; their registry membership is retained.
+/// NPCs, gates, asteroids).  The player and helper-spawned dynamic ships are
+/// not sector content and survive; their registry membership is retained.
 fn despawn_sector_content(world: &mut World) {
-    let content = world
+    let mut content = world
         .get_resource::<TestSector>()
         .map(|sector| {
             sector
@@ -568,6 +599,11 @@ fn despawn_sector_content(world: &mut World) {
                 .collect::<Vec<_>>()
         })
         .unwrap_or_default();
+    let asteroid_entities = {
+        let mut query = world.query_filtered::<Entity, With<Asteroid>>();
+        query.iter(world).collect::<Vec<_>>()
+    };
+    content.extend(asteroid_entities);
     for entity in content.iter().copied() {
         if let Ok(entity_mut) = world.get_entity_mut(entity) {
             entity_mut.despawn();
@@ -608,6 +644,12 @@ pub fn load_sector(world: &mut World, id: u32) {
             .into_iter()
             .map(|npc| spawn_stored_npc(world, npc))
             .collect::<Vec<_>>();
+        for ast in stored.asteroids {
+            let entity = spawn_asteroid(world, ast.id, ast.position, ast.radius, ast.ore_max);
+            if let Some(mut a) = world.get_mut::<Asteroid>(entity) {
+                a.ore_remaining = ast.ore_remaining;
+            }
+        }
         (stations, npcs)
     } else {
         let stations = station_specs(id)
@@ -814,6 +856,267 @@ fn step_trader_kinematics(
     (*pos - target_pos).length_squared() <= arrival_radius * arrival_radius
 }
 
+enum MinerStepOutcome {
+    Stay,
+    Jump {
+        target_sector: u32,
+        next_phase: MiningPhase,
+    },
+}
+
+fn step_miner_for_jump(
+    world: &mut World,
+    sector: &TestSector,
+    bounds: Vec3,
+    dt: f32,
+    outbound_jumps: &mut Vec<(Entity, u32, StoredNpc)>,
+) {
+    // Clear any lingering mining beams on ejected pods so shots never freeze in space.
+    for &npc in &sector.npcs {
+        if world.get::<EscapePodEjected>(npc).is_some()
+            && let Some(mut beams) = world.get_mut::<MiningBeams>(npc)
+        {
+            beams.beams.clear();
+        }
+    }
+
+    let miner_entities = sector
+        .npcs
+        .iter()
+        .copied()
+        .filter(|npc| {
+            world.get::<NpcMiner>(*npc).is_some() && world.get::<EscapePodEjected>(*npc).is_none()
+        })
+        .collect::<Vec<_>>();
+
+    for npc in miner_entities {
+        let Some(mut miner) = world.get::<NpcMiner>(npc).copied() else {
+            continue;
+        };
+        let mut pos = crate::position(world, npc);
+        let mut vel = crate::velocity(world, npc);
+        let mut heading = *world.get::<Heading>(npc).expect("heading missing");
+        let mut beams = Vec::new();
+        let mut mined_now = 0.0;
+
+        let target_asteroid = {
+            let mut query = world.query::<(Entity, &Position, &Asteroid)>();
+            query
+                .iter(world)
+                .find(|(_, _, ast)| ast.id == miner.asteroid_id)
+                .map(|(entity, ast_pos, ast)| (entity, ast_pos.0, ast.radius, ast.ore_remaining))
+        };
+
+        let outcome = match miner.phase {
+            MiningPhase::GoToAsteroid if sector.id == miner.home_sector => {
+                if let Some((_, ast_pos, _, ore_remaining)) = target_asteroid {
+                    if ore_remaining <= 0.0 {
+                        let held = world
+                            .get::<CargoHold>(npc)
+                            .map_or(0.0, |c| c.quantity(&ORE_CARGO));
+                        if held > 0.0 {
+                            miner.phase = MiningPhase::GoToOutboundGate;
+                        }
+                    } else {
+                        let standoff =
+                            mining_standoff_position(pos, ast_pos, miner.standoff_distance);
+                        if step_miner_kinematics(
+                            &mut pos,
+                            &mut vel,
+                            &mut heading,
+                            standoff,
+                            miner.arrival_radius,
+                            miner.speed,
+                            dt,
+                            bounds,
+                        ) {
+                            heading = heading_along(ast_pos - pos);
+                            miner.phase = MiningPhase::Mining;
+                        }
+                    }
+                }
+                MinerStepOutcome::Stay
+            }
+            MiningPhase::Mining if sector.id == miner.home_sector => {
+                vel = Vec3::ZERO;
+                if let Some((ast_entity, ast_pos, ast_radius, mut ore_remaining)) = target_asteroid
+                {
+                    heading = heading_along(ast_pos - pos);
+                    let class = world
+                        .get::<ShipState>(npc)
+                        .expect("miner state missing")
+                        .class;
+                    let mut inventory = world
+                        .get::<ModuleInventory>(npc)
+                        .expect("miner inventory missing")
+                        .clone();
+                    let mut cargo = world
+                        .get::<CargoHold>(npc)
+                        .expect("miner cargo missing")
+                        .clone();
+                    let prev_beams = world
+                        .get::<MiningBeams>(npc)
+                        .map(|b| b.beams.clone())
+                        .unwrap_or_default();
+
+                    let (active_beams, added) = step_mining_extraction(
+                        &mut miner,
+                        class,
+                        &mut inventory,
+                        &mut cargo,
+                        &prev_beams,
+                        pos,
+                        heading,
+                        ast_pos,
+                        ast_radius,
+                        &mut ore_remaining,
+                        dt,
+                    );
+                    world.entity_mut(npc).insert(inventory);
+                    beams = active_beams;
+                    mined_now = added;
+                    if added > 0.0 {
+                        world.entity_mut(npc).insert(cargo.clone());
+                        if let Some(mut ast) = world.get_mut::<Asteroid>(ast_entity) {
+                            ast.ore_remaining = ore_remaining;
+                        }
+                        recompute_ship_derived(world, npc);
+                    }
+                    let held = cargo.quantity(&ORE_CARGO);
+                    if miner_cargo_almost_full(&cargo, miner.full_threshold)
+                        || (ore_remaining <= 0.0 && held > 0.0)
+                    {
+                        beams.clear();
+                        miner.phase = MiningPhase::GoToOutboundGate;
+                    }
+                }
+                MinerStepOutcome::Stay
+            }
+            MiningPhase::GoToOutboundGate => {
+                if let Some(gate_spec) = gate_specs(sector.id)
+                    .iter()
+                    .find(|g| g.target_sector == miner.sell_sector)
+                    && step_miner_kinematics(
+                        &mut pos,
+                        &mut vel,
+                        &mut heading,
+                        gate_spec.position,
+                        GATE_TRIGGER_RADIUS,
+                        miner.speed,
+                        dt,
+                        bounds,
+                    )
+                {
+                    MinerStepOutcome::Jump {
+                        target_sector: miner.sell_sector,
+                        next_phase: MiningPhase::GoToSellStation,
+                    }
+                } else {
+                    MinerStepOutcome::Stay
+                }
+            }
+            MiningPhase::GoToSellStation if sector.id == miner.sell_sector => {
+                if let Some(&station) = sector.stations.first() {
+                    let station_pos = crate::position(world, station);
+                    if step_miner_kinematics(
+                        &mut pos,
+                        &mut vel,
+                        &mut heading,
+                        station_pos,
+                        miner.arrival_radius,
+                        miner.speed,
+                        dt,
+                        bounds,
+                    ) {
+                        let mut npc_cargo = world.get::<CargoHold>(npc).cloned().unwrap();
+                        let mut station_inv =
+                            world.get::<StationInventory>(station).cloned().unwrap();
+                        let held = npc_cargo.quantity(&ORE_CARGO);
+                        let moved = transfer_available_cargo(
+                            &mut npc_cargo,
+                            &mut station_inv.cargo,
+                            &ORE_CARGO,
+                            held,
+                        );
+                        if moved > 0.0 {
+                            world.entity_mut(npc).insert(npc_cargo);
+                            world.entity_mut(station).insert(station_inv);
+                            recompute_ship_derived(world, npc);
+                            world.resource_mut::<SimulationEvents>().items.push(
+                                SimulationEvent::NpcTrade {
+                                    npc,
+                                    station,
+                                    sector: sector.id,
+                                    cargo_id: ORE_CARGO.id,
+                                    quantity: moved,
+                                    bought: false,
+                                },
+                            );
+                        }
+                        miner.phase = MiningPhase::GoToReturnGate;
+                    }
+                }
+                MinerStepOutcome::Stay
+            }
+            MiningPhase::GoToReturnGate => {
+                if let Some(gate_spec) = gate_specs(sector.id)
+                    .iter()
+                    .find(|g| g.target_sector == miner.home_sector)
+                    && step_miner_kinematics(
+                        &mut pos,
+                        &mut vel,
+                        &mut heading,
+                        gate_spec.position,
+                        GATE_TRIGGER_RADIUS,
+                        miner.speed,
+                        dt,
+                        bounds,
+                    )
+                {
+                    MinerStepOutcome::Jump {
+                        target_sector: miner.home_sector,
+                        next_phase: MiningPhase::GoToAsteroid,
+                    }
+                } else {
+                    MinerStepOutcome::Stay
+                }
+            }
+            _ => MinerStepOutcome::Stay,
+        };
+
+        crate::set_motion(world, npc, pos, vel);
+        if let Some(mut h) = world.get_mut::<Heading>(npc) {
+            *h = heading;
+        }
+        if let Some(mut m) = world.get_mut::<NpcMiner>(npc) {
+            *m = miner;
+        }
+        if let Some(mut active_beams) = world.get_mut::<MiningBeams>(npc) {
+            active_beams.beams = beams;
+        } else {
+            world.entity_mut(npc).insert(MiningBeams { beams });
+        }
+        emit_ore_mined(world, npc, miner.asteroid_id, sector.id, mined_now);
+
+        if let MinerStepOutcome::Jump {
+            target_sector,
+            next_phase,
+        } = outcome
+            && target_sector != sector.id
+            && let Some(mut packed) = pack_npc(world, npc)
+        {
+            if let Some(m) = &mut packed.miner {
+                m.phase = next_phase;
+            }
+            let arrival = arrival_position_for_sector(target_sector, sector.id);
+            packed.position = arrival;
+            packed.velocity = Vec3::ZERO;
+            packed.heading = heading_along(-arrival);
+            outbound_jumps.push((npc, target_sector, packed));
+        }
+    }
+}
+
 /// Advance all NPC traders in the resident sector and advance every inactive
 /// sector in [`SectorStore`] (station energy/modules, patrol NPCs, and
 /// off-screen NPC traders).
@@ -1017,6 +1320,8 @@ pub fn advance_npc_traders_and_inactive_sectors(
             outbound_jumps.push((npc, target_sector, packed));
         }
     }
+
+    step_miner_for_jump(world, &sector, bounds, dt, &mut outbound_jumps);
 
     for (npc, target_sector, packed) in outbound_jumps {
         // Despawn from active sector.
@@ -1224,6 +1529,197 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         cross_inactive_jumps.push((sector_id, target_sector, npc));
                     }
                     continue;
+                }
+            } else if let Some(mut miner) = npc.miner {
+                let outcome = match miner.phase {
+                    MiningPhase::GoToAsteroid if sector_id == miner.home_sector => {
+                        if let Some(ast) =
+                            stored.asteroids.iter().find(|a| a.id == miner.asteroid_id)
+                        {
+                            if ast.ore_remaining <= 0.0 {
+                                if npc.cargo.quantity(&ORE_CARGO) > 0.0 {
+                                    miner.phase = MiningPhase::GoToOutboundGate;
+                                }
+                            } else {
+                                let standoff = mining_standoff_position(
+                                    npc.position,
+                                    ast.position,
+                                    miner.standoff_distance,
+                                );
+                                if step_miner_kinematics(
+                                    &mut npc.position,
+                                    &mut npc.velocity,
+                                    &mut npc.heading,
+                                    standoff,
+                                    miner.arrival_radius,
+                                    miner.speed,
+                                    dt,
+                                    bounds,
+                                ) {
+                                    npc.heading = heading_along(ast.position - npc.position);
+                                    miner.phase = MiningPhase::Mining;
+                                }
+                            }
+                        }
+                        MinerStepOutcome::Stay
+                    }
+                    MiningPhase::Mining if sector_id == miner.home_sector => {
+                        npc.velocity = Vec3::ZERO;
+                        if let Some(ast) = stored
+                            .asteroids
+                            .iter_mut()
+                            .find(|a| a.id == miner.asteroid_id)
+                        {
+                            npc.heading = heading_along(ast.position - npc.position);
+                            let (_, added) = step_mining_extraction(
+                                &mut miner,
+                                npc.state.class,
+                                &mut npc.modules,
+                                &mut npc.cargo,
+                                &[],
+                                npc.position,
+                                npc.heading,
+                                ast.position,
+                                ast.radius,
+                                &mut ast.ore_remaining,
+                                dt,
+                            );
+                            if added > 0.0 {
+                                trade_events.push(SimulationEvent::OreMined {
+                                    miner: Entity::PLACEHOLDER,
+                                    asteroid_id: miner.asteroid_id,
+                                    sector: sector_id,
+                                    quantity: added,
+                                });
+                            }
+                            let held = npc.cargo.quantity(&ORE_CARGO);
+                            if miner_cargo_almost_full(&npc.cargo, miner.full_threshold)
+                                || (ast.ore_remaining <= 0.0 && held > 0.0)
+                            {
+                                miner.phase = MiningPhase::GoToOutboundGate;
+                            }
+                        }
+                        MinerStepOutcome::Stay
+                    }
+                    MiningPhase::GoToOutboundGate => {
+                        if let Some(gate_spec) = gate_specs(sector_id)
+                            .iter()
+                            .find(|g| g.target_sector == miner.sell_sector)
+                            && step_miner_kinematics(
+                                &mut npc.position,
+                                &mut npc.velocity,
+                                &mut npc.heading,
+                                gate_spec.position,
+                                GATE_TRIGGER_RADIUS,
+                                miner.speed,
+                                dt,
+                                bounds,
+                            )
+                        {
+                            MinerStepOutcome::Jump {
+                                target_sector: miner.sell_sector,
+                                next_phase: MiningPhase::GoToSellStation,
+                            }
+                        } else {
+                            MinerStepOutcome::Stay
+                        }
+                    }
+                    MiningPhase::GoToSellStation if sector_id == miner.sell_sector => {
+                        if let Some(station) = stored.stations.first_mut()
+                            && step_miner_kinematics(
+                                &mut npc.position,
+                                &mut npc.velocity,
+                                &mut npc.heading,
+                                station.position,
+                                miner.arrival_radius,
+                                miner.speed,
+                                dt,
+                                bounds,
+                            )
+                        {
+                            let held = npc.cargo.quantity(&ORE_CARGO);
+                            let moved = transfer_available_cargo(
+                                &mut npc.cargo,
+                                &mut station.inventory.cargo,
+                                &ORE_CARGO,
+                                held,
+                            );
+                            if moved > 0.0 {
+                                trade_events.push(SimulationEvent::NpcTrade {
+                                    npc: Entity::PLACEHOLDER,
+                                    station: Entity::PLACEHOLDER,
+                                    sector: sector_id,
+                                    cargo_id: ORE_CARGO.id,
+                                    quantity: moved,
+                                    bought: false,
+                                });
+                            }
+                            miner.phase = MiningPhase::GoToReturnGate;
+                        }
+                        MinerStepOutcome::Stay
+                    }
+                    MiningPhase::GoToReturnGate => {
+                        if let Some(gate_spec) = gate_specs(sector_id)
+                            .iter()
+                            .find(|g| g.target_sector == miner.home_sector)
+                            && step_miner_kinematics(
+                                &mut npc.position,
+                                &mut npc.velocity,
+                                &mut npc.heading,
+                                gate_spec.position,
+                                GATE_TRIGGER_RADIUS,
+                                miner.speed,
+                                dt,
+                                bounds,
+                            )
+                        {
+                            MinerStepOutcome::Jump {
+                                target_sector: miner.home_sector,
+                                next_phase: MiningPhase::GoToAsteroid,
+                            }
+                        } else {
+                            MinerStepOutcome::Stay
+                        }
+                    }
+                    _ => MinerStepOutcome::Stay,
+                };
+                npc.miner = Some(miner);
+                if let MinerStepOutcome::Jump {
+                    target_sector,
+                    next_phase,
+                } = outcome
+                {
+                    if let Some(m) = &mut npc.miner {
+                        m.phase = next_phase;
+                    }
+                    let arrival = arrival_position_for_sector(target_sector, sector_id);
+                    npc.position = arrival;
+                    npc.velocity = Vec3::ZERO;
+                    npc.heading = heading_along(-arrival);
+                    trade_events.push(SimulationEvent::NpcSectorTransition {
+                        from: sector_id,
+                        to: target_sector,
+                    });
+                    if target_sector == active_id {
+                        arriving_to_active.push(npc);
+                    } else {
+                        cross_inactive_jumps.push((sector_id, target_sector, npc));
+                    }
+                    continue;
+                }
+                let radius = ship_collision_radius(npc.state.class);
+                for ast in &stored.asteroids {
+                    if let Some((next_pos, next_vel)) = push_out_of_asteroid(
+                        npc.position,
+                        npc.velocity,
+                        radius,
+                        ast.position,
+                        ast.radius,
+                    ) {
+                        let (clamped_pos, clamped_vel) = clamp_motion(next_pos, next_vel, bounds);
+                        npc.position = clamped_pos;
+                        npc.velocity = clamped_vel;
+                    }
                 }
             } else {
                 // Regular patrol NPC continues moving off-screen.

@@ -709,7 +709,41 @@ pub fn advance_station_weapon_timers(world: &mut World, station: Entity, fixed_d
 /// state and return a pending shot.  Hull damage is deliberately deferred to
 /// [`apply_volley`].
 pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> WeaponStep {
-    if let Err(reason) = basic_charge_gate(state, context) {
+    // Rotating turrets track their explicitly assigned target smoothly even
+    // before firing is enabled/triggered or charged, without firing or drawing
+    // charge, ammo, or cooldown.
+    let gate = basic_charge_gate(state, context);
+    if let Err(reason) = gate {
+        if context.definition.is_rotating()
+            && !context.owner_docked
+            && state.weapon_target().is_some()
+            && let Some(target_position) = context.target_position
+        {
+            let muzzle_position = crate::hardpoints::muzzle_world_position(
+                context.owner_position,
+                context.heading,
+                context.definition,
+            );
+            let offset = target_position - muzzle_position;
+            let distance = offset.length();
+            if distance.is_finite() && distance > 0.0 {
+                let desired_world = offset / distance;
+                let desired_ship =
+                    world_to_local_direction(desired_world, context.heading).normalize_or_zero();
+                let desired_local = ship_to_hardpoint_direction(desired_ship, context.definition);
+                let arc = &context.definition.firing_arc;
+                let clamped_local = clamp_direction_to_arc(desired_local, arc);
+                let current = state.weapon_aim_direction().normalize_or_zero();
+                let current_local = ship_to_hardpoint_direction(current, context.definition);
+                let max_angle = context.definition.rotation_speed * context.fixed_delta_seconds;
+                let hint_ship = hardpoint_rest_basis(context.definition.local_direction).0;
+                let hint = ship_to_hardpoint_direction(hint_ship, context.definition);
+                let next_local =
+                    rotate_towards_in_arc(current_local, clamped_local, max_angle, arc, hint);
+                let next = hardpoint_to_ship_direction(next_local, context.definition);
+                state.set_weapon_aim_direction(next);
+            }
+        }
         return WeaponStep::blocked(reason);
     }
     let Some(target) = state.weapon_target() else {
@@ -958,6 +992,8 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
         }
         let new_hull = (old_hull - requested_damage).max(0.0).min(hull_max);
         let applied_damage = (old_hull - new_hull).max(0.0);
+        let is_ship = world.get::<ShipState>(target).is_some();
+        let is_station = !is_ship && world.get::<StationHull>(target).is_some();
         if let Some(mut state) = world.get_mut::<ShipState>(target) {
             state.hull = new_hull;
         } else if let Some(mut state) = world.get_mut::<StationHull>(target) {
@@ -978,6 +1014,51 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
                     hull_remaining: new_hull,
                 },
             );
+        }
+
+        // In live game mode, reaching 0 hull triggers real destruction:
+        // NPC ships eject their escape pod (hull & hardpoints vanish);
+        // stations are destroyed and despawned from the sector.
+        let game_mode = world
+            .get_resource::<crate::GameStockMode>()
+            .is_some_and(|mode| mode.0);
+        if game_mode && new_hull <= 0.0 {
+            if is_ship {
+                if world.get::<crate::EscapePodEjected>(target).is_none()
+                    && world.get::<crate::NpcShip>(target).is_some()
+                    && crate::escape_pods::eject_escape_pod(world, target).is_ok()
+                {
+                    if let Some(mut beams) = world.get_mut::<crate::MiningBeams>(target) {
+                        beams.beams.clear();
+                    }
+                    world.init_resource::<crate::SimulationEvents>();
+                    world
+                        .resource_mut::<crate::SimulationEvents>()
+                        .items
+                        .push(crate::SimulationEvent::EscapePodEjected { ship: target });
+                }
+            } else if is_station {
+                crate::escape_pods::clear_target_references(world, target);
+                let docked_ships = {
+                    let mut q = world.query::<(Entity, &DockedTo)>();
+                    q.iter(world)
+                        .filter(|(_, d)| d.station == target)
+                        .map(|(e, _)| e)
+                        .collect::<Vec<_>>()
+                };
+                for ship in docked_ships {
+                    world.entity_mut(ship).remove::<DockedTo>();
+                }
+                if let Some(mut sector) = world.get_resource_mut::<crate::TestSector>() {
+                    sector.stations.retain(|&s| s != target);
+                }
+                if let Some(mut registry) = world.get_resource_mut::<crate::SectorRegistry>() {
+                    registry.stations.retain(|&s| s != target);
+                }
+                if let Ok(entity_mut) = world.get_entity_mut(target) {
+                    entity_mut.despawn();
+                }
+            }
         }
     }
 }

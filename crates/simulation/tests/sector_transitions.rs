@@ -33,7 +33,7 @@ fn sectors_spawn_with_their_content_and_generation() {
     let sector = world.resource::<TestSector>().clone();
     assert_eq!(sector.id, HOME_SECTOR);
     assert_eq!(sector.stations.len(), 3);
-    assert_eq!(sector.npcs.len(), 2);
+    assert_eq!(sector.npcs.len(), 3);
     assert_eq!(sector.gates.len(), 2);
     assert_eq!(world.resource::<ActiveSector>().0, HOME_SECTOR);
     assert_eq!(world.resource::<SectorGeneration>().0, 1);
@@ -165,7 +165,7 @@ fn jump_back_preserves_home_content_and_stock() {
     let back = world.resource::<TestSector>().clone();
     assert_eq!(back.id, HOME_SECTOR);
     assert_eq!(back.stations.len(), 3);
-    assert_eq!(back.npcs.len(), 2);
+    assert_eq!(back.npcs.len(), 3);
     assert_eq!(back.gates.len(), 2);
     // Fresh entities, not the despawned first-sector ones.
     for entity in first_sector.stations.iter().chain(&first_sector.npcs) {

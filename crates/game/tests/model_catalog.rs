@@ -555,6 +555,7 @@ fn m2_ship_entries_reference_exact_simulation_hardpoints() {
                 HardpointType::RotatingTurret => HardpointKind::Turret,
                 HardpointType::External if expected.rotation_speed > 0.0 => HardpointKind::Turret,
                 HardpointType::External => HardpointKind::Fixed,
+                HardpointType::Utility => HardpointKind::Utility,
             };
             assert_eq!(actual.kind, expected_kind);
         }

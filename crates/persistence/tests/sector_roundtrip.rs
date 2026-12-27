@@ -95,7 +95,7 @@ fn save_in_blue_sector_load_and_jump_back() {
         .expect("stack count");
     assert_eq!(state_count, 1);
     assert_eq!(station_count, 3);
-    assert_eq!(npc_count, 2);
+    assert_eq!(npc_count, 3);
     assert!(stack_count >= 9, "expected cargo stacks for 3 stations");
 
     let mut loaded = World::new();
@@ -139,7 +139,7 @@ fn save_in_blue_sector_load_and_jump_back() {
     assert_eq!(loaded.resource::<TestSector>().id, HOME_SECTOR);
     assert_eq!(loaded.resource::<ActiveSector>().0, HOME_SECTOR);
     assert_eq!(loaded.resource::<TestSector>().stations.len(), 3);
-    assert_eq!(loaded.resource::<TestSector>().npcs.len(), 2);
+    assert_eq!(loaded.resource::<TestSector>().npcs.len(), 3);
     // Restored HOME_SECTOR preserved the reduced ore (14.0, not reset to 20.0).
     let first_home_station = loaded.resource::<TestSector>().stations[0];
     assert_eq!(

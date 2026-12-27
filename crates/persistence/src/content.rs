@@ -721,5 +721,6 @@ fn hardpoint_type_name(value: HardpointType) -> &'static str {
         HardpointType::External => "external",
         HardpointType::FixedForward => "fixed_forward",
         HardpointType::RotatingTurret => "rotating_turret",
+        HardpointType::Utility => "utility",
     }
 }
