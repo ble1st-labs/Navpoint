@@ -165,11 +165,14 @@ pub(super) fn read_snapshot(
         .collect();
     metadata.rng_streams = read_rng_streams(save, &metadata)?;
     let inactive_sectors = crate::inactive::read_inactive_sectors(save, &metadata.save_id)?;
+    let asteroids =
+        crate::inactive::read_active_asteroids(save, &metadata.save_id, sector.numeric_sector_id)?;
     let snapshot = M2Snapshot {
         metadata,
         sector,
         entities: entity_rows,
         commands,
+        asteroids,
         inactive_sectors,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;
@@ -379,6 +382,7 @@ fn read_ship(
             })
         },
     )?;
+    let miner = crate::inactive::read_active_miner(save, entity_id)?;
     let modules = read_ship_modules(save, metadata, mappings, entity_id, next_instance_id)?;
     let cargo = read_cargo(save, metadata, entity_id, CargoHoldKind::Ship)?;
     let energy = read_energy(save, metadata, mappings, entity_id)?;
@@ -389,6 +393,7 @@ fn read_ship(
         control: control.0,
         docked_to: control.1,
         npc,
+        miner,
         modules,
         cargo,
         energy,

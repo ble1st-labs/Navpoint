@@ -74,6 +74,12 @@ pub(super) fn write_snapshot(
         &metadata.save_id,
         &snapshot.inactive_sectors,
     )?;
+    crate::inactive::write_active_asteroids(
+        connection,
+        &metadata.save_id,
+        snapshot.sector.numeric_sector_id,
+        &snapshot.asteroids,
+    )?;
     connection.execute(
         "INSERT INTO content_package_manifest(content_package_id, content_version, content_id, content_hash, schema_scope, implementation_status, activation_status, seed_uri) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'pinned', ?7)",
         rusqlite::params![
@@ -289,6 +295,9 @@ fn write_ship(
     }
     for hardpoint in &ship.modules.hardpoints {
         write_weapon(connection, snapshot, hardpoint)?;
+    }
+    if let Some(miner) = &ship.miner {
+        crate::inactive::write_active_miner(connection, &saved.entity_id, miner)?;
     }
     write_cargo(connection, snapshot, &ship.cargo)?;
     write_energy(connection, snapshot, saved, &ship.energy)?;

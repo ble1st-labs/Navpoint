@@ -952,6 +952,7 @@ CREATE TABLE inactive_sector_npcs (
     save_id TEXT NOT NULL REFERENCES save_meta(save_id),
     numeric_sector_id INTEGER NOT NULL,
     npc_ordinal INTEGER NOT NULL,
+    class_id TEXT NOT NULL DEFAULT 'standard',
     pos_x BYTEA NOT NULL,
     pos_y BYTEA NOT NULL,
     pos_z BYTEA NOT NULL,
@@ -982,9 +983,64 @@ CREATE TABLE inactive_sector_npcs (
     trader_phase INTEGER,
     trader_arrival_radius BYTEA,
     trader_speed BYTEA,
+    miner_home_sector INTEGER,
+    miner_sell_sector INTEGER,
+    miner_asteroid_id INTEGER,
+    miner_phase INTEGER,
+    miner_mining_range BYTEA,
+    miner_standoff_distance BYTEA,
+    miner_arrival_radius BYTEA,
+    miner_speed BYTEA,
+    miner_full_threshold BYTEA,
+    miner_charge_seconds BYTEA,
+    miner_pulse_seconds BYTEA,
+    miner_yield_per_pulse BYTEA,
+    miner_ore_buffer BYTEA,
     PRIMARY KEY (save_id, numeric_sector_id, npc_ordinal),
     FOREIGN KEY (save_id, numeric_sector_id)
         REFERENCES inactive_sector_state(save_id, numeric_sector_id)
+);
+CREATE TABLE inactive_sector_asteroids (
+    save_id TEXT NOT NULL REFERENCES save_meta(save_id),
+    numeric_sector_id INTEGER NOT NULL,
+    asteroid_id INTEGER NOT NULL,
+    pos_x BYTEA NOT NULL,
+    pos_y BYTEA NOT NULL,
+    pos_z BYTEA NOT NULL,
+    radius BYTEA NOT NULL,
+    ore_remaining BYTEA NOT NULL,
+    ore_max BYTEA NOT NULL,
+    PRIMARY KEY (save_id, numeric_sector_id, asteroid_id),
+    FOREIGN KEY (save_id, numeric_sector_id)
+        REFERENCES inactive_sector_state(save_id, numeric_sector_id)
+);
+CREATE TABLE sector_asteroids (
+    save_id TEXT NOT NULL REFERENCES save_meta(save_id),
+    numeric_sector_id INTEGER NOT NULL,
+    asteroid_id INTEGER NOT NULL,
+    pos_x BYTEA NOT NULL,
+    pos_y BYTEA NOT NULL,
+    pos_z BYTEA NOT NULL,
+    radius BYTEA NOT NULL,
+    ore_remaining BYTEA NOT NULL,
+    ore_max BYTEA NOT NULL,
+    PRIMARY KEY (save_id, numeric_sector_id, asteroid_id)
+);
+CREATE TABLE npc_miner_state (
+    entity_id TEXT PRIMARY KEY REFERENCES entities(entity_id),
+    home_sector INTEGER NOT NULL,
+    sell_sector INTEGER NOT NULL,
+    asteroid_id INTEGER NOT NULL,
+    phase INTEGER NOT NULL,
+    mining_range BYTEA NOT NULL,
+    standoff_distance BYTEA NOT NULL,
+    arrival_radius BYTEA NOT NULL,
+    speed BYTEA NOT NULL,
+    full_threshold BYTEA NOT NULL,
+    charge_seconds BYTEA NOT NULL,
+    pulse_seconds BYTEA NOT NULL,
+    yield_per_pulse BYTEA NOT NULL,
+    ore_buffer BYTEA NOT NULL
 );
 CREATE TABLE inactive_sector_cargo_stacks (
     save_id TEXT NOT NULL REFERENCES save_meta(save_id),

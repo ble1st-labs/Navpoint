@@ -1,0 +1,38 @@
+{
+  "device_tested": false,
+  "group": "mining_capsule",
+  "notes": [
+    "Alle zehn finalen PNGs des Redesign-Builds wurden einzeln mit read_file gesichtet; die Hashes stimmen mit dem finalisierten Gruppenmanifest überein.",
+    "Schlanker 50u-Katamaran mit durchgehender geschlossener Loft-Hülle: keine Turm-Erhöhung (T0 bündig ins Heck-Rückendeck eingelassen), kein separater Brücken-Kasten (integrierter ansteigender Brückenrücken).",
+    "Rettungskapsel-Nahansicht und getrennte Ansichten zeigen geschlossene Canopy-Kante ohne Clipping sowie bündig verschließendes SEPARATED__Bulkhead.",
+    "Hardpoint-Debug-Labels (T0, U0-U2, E0) und Richtungspfeile sind lesbar; Kollisionsviews zeigen nur die groben Hüllenkanten ohne Triangulationsdiagonalen.",
+    "Dies ist eine Graybox-Sichtprüfung (keine Runtime- oder Geräteverifikation)."
+  ],
+  "preview_sha256": {
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.three_quarter.png": "1e6162e3f6751a0020832166db3830a5c89a88878b05e8a5014bf6926adbd819",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.side.png": "1dca2896b2e326a85d085cf1da867f25050232d43a5b885ba7f2ac4724ac2ebb",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.capsule_closeup.png": "43a72c1ccfb1f256a3c1034ed1be1e9731c2e1dc3bdd5ed440446958ce027a6c",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.capsule_separated.png": "be065b9cfe9b580bfccd01c953d05328a87cb52618a6d1293f97620418272105",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_collision.png": "e90995f03cb6face60421e483e7b3c77f369f579023ebb2cb15a47e0e59891c3",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_collision_separated.png": "a25d69a8b949253838eeda54ab622a2971b8c462ac801be736f3b0b8af98be72",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_hardpoints.png": "13e18e5bc1c8ab3b39e561c320247e157ad46642a62c6d13099e5443bc4d9f37",
+    "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.three_quarter.png": "0d9ecdb822758fa0ac00b8a2c3467ce84a0c7d140ee885d16307e339ad597e0e",
+    "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.side.png": "1921eef3e683ce544157556510c5e4ddf56a719fa92c072dc363a51a1c655669",
+    "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.debug_collision.png": "1af594690c215ac457a1d6306ed34b0a832d2057f8e2ed458f27b6e33c8e03e8"
+  },
+  "reviewed_previews": [
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.capsule_closeup.png",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.capsule_separated.png",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_collision.png",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_collision_separated.png",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_hardpoints.png",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.side.png",
+    "assets/previews/mining_capsule/ship.concept.11.schuerfer.three_quarter.png",
+    "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.debug_collision.png",
+    "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.side.png",
+    "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.three_quarter.png"
+  ],
+  "reviewer": "Antigravity read_file-Sichtprüfung am 2026-12-27",
+  "runtime_verified": false,
+  "status": "passed"
+}

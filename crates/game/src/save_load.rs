@@ -6,7 +6,9 @@ use std::path::{Path, PathBuf};
 use std::{env, io};
 
 use bevy::prelude::*;
-use navpoint_persistence::{SaveMetadata, SqlitePaths, SqlitePersistence, StableIdRegistry};
+use navpoint_persistence::{
+    PersistenceError, SaveMetadata, SqlitePaths, SqlitePersistence, StableIdRegistry,
+};
 use navpoint_simulation::{
     ActiveSector, Activity, Asteroid, CargoHold, CombatEvents, CommandQueue, CommandResults,
     ControlInput, DockedTo, EnergyState, EscapePodEjected, GameStockMode, Heading, MiningBeams,
@@ -110,12 +112,31 @@ fn register_ship_modules(
     Ok(())
 }
 
+fn remove_sqlite_bundle(paths: &SqlitePaths) {
+    for base in [&paths.content, &paths.save, &paths.infrastructure] {
+        let _ = std::fs::remove_file(base);
+        for suffix in ["-wal", "-shm", "-journal"] {
+            let mut sidecar = base.as_os_str().to_os_string();
+            sidecar.push(suffix);
+            let _ = std::fs::remove_file(PathBuf::from(sidecar));
+        }
+    }
+}
+
 /// Save the active sector and all inactive sectors in [`SectorStore`] to
 /// SQLite inside `directory`.
 pub(crate) fn save_game_to(world: &mut World, directory: &Path) -> Result<u32, String> {
     std::fs::create_dir_all(directory).map_err(|e| format!("create save dir: {e}"))?;
     let paths = SqlitePaths::in_directory(directory, SAVE_SLOT).map_err(|e| format!("{e:?}"))?;
-    let mut store = SqlitePersistence::open(paths).map_err(|e| format!("{e:?}"))?;
+    let mut store = match SqlitePersistence::open(paths.clone()) {
+        Ok(store) => store,
+        Err(PersistenceError::Migration(reason)) => {
+            warn!("alter Spielstand wird wegen geändertem Datenbank-Schema ersetzt: {reason}");
+            remove_sqlite_bundle(&paths);
+            SqlitePersistence::open(paths).map_err(|e| format!("{e:?}"))?
+        }
+        Err(err) => return Err(format!("{err:?}")),
+    };
 
     let sector_id = world
         .get_resource::<TestSector>()
@@ -175,7 +196,16 @@ pub(crate) fn load_game_from(world: &mut World, directory: &Path) -> Result<u32,
     if !paths.content.is_file() || !paths.save.is_file() || !paths.infrastructure.is_file() {
         return Err("kein Spielstand vorhanden (zuerst SAVE F5 drücken)".to_string());
     }
-    let mut store = SqlitePersistence::open(paths).map_err(|e| format!("{e:?}"))?;
+    let mut store = match SqlitePersistence::open(paths) {
+        Ok(store) => store,
+        Err(PersistenceError::Migration(_)) => {
+            return Err(
+                "alter Spielstand passt nicht zum aktuellen Schema (mit SAVE F5 neu speichern)"
+                    .to_string(),
+            );
+        }
+        Err(err) => return Err(format!("{err:?}")),
+    };
     let mut loaded = World::new();
     let mut loaded_ids = StableIdRegistry::new();
     store
@@ -433,5 +463,34 @@ mod tests {
             stored_home.stations[0].inventory.cargo.quantity(&ORE_CARGO),
             15.0
         );
+    }
+
+    #[test]
+    fn outdated_migration_checksum_warns_on_load_and_replaces_on_save() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let mut live = World::new();
+        spawn_game_sector(&mut live);
+        save_game_to(&mut live, dir.path()).expect("initial save");
+
+        // Flip one byte of the stored migration schema_hash inside save.sqlite
+        // to simulate a pre-upgrade save without adding a rusqlite dependency to navpoint.
+        let paths = SqlitePaths::in_directory(dir.path(), SAVE_SLOT).expect("paths");
+        let mut bytes = std::fs::read(&paths.save).expect("read save sqlite");
+        let marker = navpoint_persistence::MIGRATION_ID.as_bytes();
+        let pos = bytes
+            .windows(marker.len())
+            .position(|w| w == marker)
+            .expect("migration id present in save db");
+        let hash_pos = pos + marker.len();
+        bytes[hash_pos] = if bytes[hash_pos] == b'0' { b'1' } else { b'0' };
+        std::fs::write(&paths.save, bytes).expect("write tampered save sqlite");
+
+        let load_err = load_game_from(&mut live, dir.path()).expect_err("load must reject old db");
+        assert!(load_err.contains("alter Spielstand"), "got: {load_err}");
+
+        // Explicit SAVE replaces the obsolete bundle cleanly and makes LOAD work again.
+        save_game_to(&mut live, dir.path()).expect("save replaces obsolete db");
+        let loaded_sector = load_game_from(&mut live, dir.path()).expect("reload works");
+        assert_eq!(loaded_sector, HOME_SECTOR);
     }
 }

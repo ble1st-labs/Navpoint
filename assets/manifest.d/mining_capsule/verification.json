@@ -921,6 +921,8 @@
     "mining_capsule: no unreferenced/missing runtime files; extra=[], missing=[]",
     "mining_capsule: exactly one referenced editable .blend per asset and no extras",
     "mining_capsule: no unreferenced/missing previews; extra=[], missing=[]",
+    "mining_capsule: actual visual self-review covers every preview",
+    "mining_capsule: visual review SHA-256 values match the final normalized previews",
     "git: branch name available",
     "git: diff --check",
     "git: no Rust/simulation file changes",
@@ -946,7 +948,6 @@
   },
   "validator": "scripts/blender/validate.py",
   "warnings": [
-    "mining_capsule: visual self-review still pending (visual-review.json missing)",
     "mining_capsule: reproducibility report missing"
   ]
 }

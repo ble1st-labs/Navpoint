@@ -148,6 +148,11 @@ fn restore_ship(
             arrival_radius: npc.arrival_radius.get(),
         });
     }
+    if let Some(miner) = &snapshot.miner {
+        world
+            .entity_mut(entity)
+            .insert((miner.restore(), navpoint_simulation::MiningBeams::default()));
+    }
     Ok(())
 }
 
@@ -690,6 +695,18 @@ fn restore_resources(
     world.insert_resource(snapshot.sector.config.restore());
     world.insert_resource(legacy_input.restore());
     let sector_store = crate::inactive::restore_inactive_sectors(&snapshot.inactive_sectors)?;
+    for ast in &snapshot.asteroids {
+        let entity = navpoint_simulation::spawn_asteroid(
+            world,
+            ast.asteroid_id as usize,
+            ast.position.get(),
+            ast.radius.get(),
+            ast.ore_max.get(),
+        );
+        if let Some(mut a) = world.get_mut::<navpoint_simulation::Asteroid>(entity) {
+            a.ore_remaining = ast.ore_remaining.get();
+        }
+    }
     world.insert_resource(test_sector);
     world.insert_resource(ActiveSector(sector_id));
     world.insert_resource(GameStockMode(snapshot.sector.game_stock_mode));

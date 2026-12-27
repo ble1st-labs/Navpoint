@@ -59,6 +59,7 @@ pub struct M2Snapshot {
     pub(crate) sector: SectorSnapshot,
     pub(crate) entities: Vec<EntitySnapshot>,
     pub(crate) commands: Vec<CommandSnapshot>,
+    pub(crate) asteroids: Vec<crate::inactive::InactiveAsteroidSnapshot>,
     pub(crate) inactive_sectors: Vec<crate::inactive::InactiveSectorSnapshot>,
 }
 
@@ -238,6 +239,7 @@ pub(crate) struct ShipSnapshot {
     pub control: ControlSnapshot,
     pub docked_to: Option<String>,
     pub npc: Option<NpcSnapshot>,
+    pub miner: Option<crate::inactive::InactiveMinerSnapshot>,
     pub modules: ModuleInventorySnapshot,
     pub cargo: CargoHoldSnapshot,
     pub energy: EnergyStateSnapshot,
@@ -923,6 +925,7 @@ pub fn capture_m2_snapshot(
         },
         entities,
         commands,
+        asteroids: crate::inactive::capture_active_asteroids(world),
         inactive_sectors: crate::inactive::capture_inactive_sectors(world),
     })
 }
@@ -1089,12 +1092,16 @@ fn capture_ship(
         target_index: npc.target_index,
         arrival_radius: F32Bits::new(npc.arrival_radius),
     });
+    let miner = world
+        .get::<navpoint_simulation::NpcMiner>(entity)
+        .map(crate::inactive::InactiveMinerSnapshot::capture);
     Ok(ShipSnapshot {
         class_id: class_id.to_string(),
         state: ShipStateSnapshot::capture(state),
         control: ControlSnapshot { legacy, component },
         docked_to,
         npc,
+        miner,
         modules,
         cargo,
         energy,
