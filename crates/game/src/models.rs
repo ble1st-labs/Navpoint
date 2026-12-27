@@ -545,7 +545,8 @@ pub(crate) fn sync_models(
 
 /// Apply the hull-to-pod presentation once per ejected owner.  The simulation
 /// root stays visible so screen visibility and transform synchronization keep
-/// working; only its direct hull/hardpoint children are hidden.
+/// working; hardpoint view hierarchies are removed completely and only the
+/// hull children are hidden.
 pub(crate) fn sync_escape_pod_visuals(world: &mut World) {
     let roots = {
         let mut query = world.query_filtered::<
@@ -558,6 +559,7 @@ pub(crate) fn sync_escape_pod_visuals(world: &mut World) {
             .collect::<Vec<_>>()
     };
     for (root, capsule_offset) in roots {
+        crate::hardpoint_view::despawn_hardpoint_views_for_owner(world, root);
         let children = {
             let mut query = world.query::<(Entity, &ChildOf, Has<CapsuleVisual>)>();
             query
@@ -677,6 +679,26 @@ mod tests {
         queue_escape_pod_ejection(&mut world, npc);
         step(&mut world);
         sync_escape_pod_visuals(&mut world);
+
+        // Hardpoint view entities for the ejected ship must be removed completely.
+        let remaining_hardpoints = {
+            let mut query = world.query::<&crate::hardpoint_view::HardpointView>();
+            query.iter(&world).filter(|view| view.owner == npc).count()
+        };
+        assert_eq!(
+            remaining_hardpoints, 0,
+            "hardpoints must be removed on escape pod eject"
+        );
+        // Re-running spawn_hardpoint_views must not recreate them either.
+        spawn_hardpoint_views(&mut world);
+        let recreated_hardpoints = {
+            let mut query = world.query::<&crate::hardpoint_view::HardpointView>();
+            query.iter(&world).filter(|view| view.owner == npc).count()
+        };
+        assert_eq!(
+            recreated_hardpoints, 0,
+            "hardpoints must not respawn on ejected ship"
+        );
 
         for (child, capsule) in direct_children(&mut world, npc) {
             let visibility = world.get::<Visibility>(child).unwrap();

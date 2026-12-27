@@ -26,6 +26,8 @@ pub(crate) enum M2Action {
     Repair,
     Production,
     Eject,
+    Save,
+    LoadGame,
     Disarm,
 }
 
@@ -110,6 +112,8 @@ pub(crate) fn read_action_keyboard(
         (KeyCode::KeyH, M2Action::Repair),
         (KeyCode::KeyP, M2Action::Production),
         (KeyCode::KeyX, M2Action::Eject),
+        (KeyCode::F5, M2Action::Save),
+        (KeyCode::F9, M2Action::LoadGame),
     ] {
         if keys.just_pressed(key) {
             requests.push(action);
@@ -329,7 +333,49 @@ fn perform_action(world: &mut World, action: M2Action) {
         M2Action::Repair => toggle_repair(world),
         M2Action::Production => toggle_production(world),
         M2Action::Eject => eject_target(world),
+        M2Action::Save => save_game_action(world),
+        M2Action::LoadGame => load_game_action(world),
         M2Action::Disarm => disarm_weapons(world),
+    }
+}
+
+fn save_game_action(world: &mut World) {
+    let outcome = crate::save_load::default_save_directory()
+        .map_err(|e| format!("{e}"))
+        .and_then(|dir| crate::save_load::save_game_to(world, &dir));
+    world.init_resource::<CommandFeedback>();
+    let mut feedback = world.resource_mut::<CommandFeedback>();
+    match outcome {
+        Ok(sector_id) => {
+            info!(target: "navpoint::simulation", sector_id, "Game saved to SQLite");
+            feedback.last_result = Some(format!("SAVE: OK (S{sector_id})"));
+            feedback.last_error = None;
+        }
+        Err(error) => {
+            error!(target: "navpoint::simulation", %error, "Game save failed");
+            feedback.last_result = None;
+            feedback.last_error = Some(format!("SAVE: {error}"));
+        }
+    }
+}
+
+fn load_game_action(world: &mut World) {
+    let outcome = crate::save_load::default_save_directory()
+        .map_err(|e| format!("{e}"))
+        .and_then(|dir| crate::save_load::load_game_from(world, &dir));
+    world.init_resource::<CommandFeedback>();
+    let mut feedback = world.resource_mut::<CommandFeedback>();
+    match outcome {
+        Ok(sector_id) => {
+            info!(target: "navpoint::simulation", sector_id, "Game loaded from SQLite");
+            feedback.last_result = Some(format!("LOAD: OK (S{sector_id})"));
+            feedback.last_error = None;
+        }
+        Err(error) => {
+            error!(target: "navpoint::simulation", %error, "Game load failed");
+            feedback.last_result = None;
+            feedback.last_error = Some(format!("LOAD: {error}"));
+        }
     }
 }
 

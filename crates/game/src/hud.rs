@@ -190,6 +190,8 @@ fn spawn_hud(mut commands: Commands, user: Res<UserSettings>) {
             action_button(M2Action::Target, "TARGET", scale, false),
             action_button(M2Action::Arcs, "ARCS:OFF", scale, false),
             action_button(M2Action::Eject, "EJECT X", scale, false),
+            action_button(M2Action::Save, "SAVE F5", scale, false),
+            action_button(M2Action::LoadGame, "LOAD F9", scale, false),
             action_button(M2Action::Module, "MOUNT", scale, true),
             action_button(M2Action::Load, "LOAD 5", scale, true),
             action_button(M2Action::Unload, "UNL 5", scale, true),
@@ -601,6 +603,8 @@ pub(crate) fn update_action_labels(
             }
             .to_string(),
             M2Action::Eject => "EJECT X".to_string(),
+            M2Action::Save => "SAVE F5".to_string(),
+            M2Action::LoadGame => "LOAD F9".to_string(),
             M2Action::Module => {
                 let occupied = inventory
                     .and_then(|inventory| inventory.hardpoints.get(1))

@@ -156,6 +156,29 @@ fn ensure_assets(world: &mut World) -> HardpointAssets {
     assets
 }
 
+/// Remove every hardpoint view hierarchy (root, marker, pivot, module mesh)
+/// attached to `owner`, used when an escape pod ejects.
+pub(crate) fn despawn_hardpoint_views_for_owner(world: &mut World, owner: Entity) {
+    let views = {
+        let mut query = world.query::<(Entity, &HardpointView)>();
+        query
+            .iter(world)
+            .filter(|(_, view)| view.owner == owner)
+            .map(|(entity, view)| (entity, view.marker, view.pivot, view.module_mesh))
+            .collect::<Vec<_>>()
+    };
+    for (view_entity, marker, pivot, module_mesh) in views {
+        for child in [marker, pivot, module_mesh] {
+            if let Ok(entity_mut) = world.get_entity_mut(child) {
+                entity_mut.despawn();
+            }
+        }
+        if let Ok(entity_mut) = world.get_entity_mut(view_entity) {
+            entity_mut.despawn();
+        }
+    }
+}
+
 /// Spawn the complete, reusable view hierarchy for the current test sector.
 /// It is idempotent, which also makes headless fixture setup straightforward.
 pub(crate) fn spawn_hardpoint_views(world: &mut World) {
@@ -183,6 +206,9 @@ fn spawn_ship_views(
     assets: &HardpointAssets,
     existing: &mut HashSet<(Entity, usize, bool)>,
 ) {
+    if world.get::<EscapePodEjected>(owner).is_some() {
+        return;
+    }
     let Some(state) = world.get::<ShipState>(owner) else {
         return;
     };

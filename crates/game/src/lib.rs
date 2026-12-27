@@ -7,6 +7,7 @@ mod menu;
 pub mod model_catalog;
 pub mod model_viewer;
 mod models;
+mod save_load;
 mod scout_asset;
 #[cfg(test)]
 mod screen_tests;
@@ -198,7 +199,7 @@ fn present_sector(world: &mut World) {
 
 /// Bookkeeping of the last presented sector generation.
 #[derive(Resource, Default)]
-struct PresentedSectorGeneration(u64);
+pub(crate) struct PresentedSectorGeneration(pub(crate) u64);
 
 fn follow_player(
     players: Query<(&Position, &Heading), With<PlayerShip>>,

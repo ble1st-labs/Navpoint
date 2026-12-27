@@ -1,0 +1,407 @@
+//! Save and reload integration between the live Bevy game world and
+//! `navpoint-persistence` (SQLite).
+
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::{env, io};
+
+use bevy::prelude::*;
+use navpoint_persistence::{SaveMetadata, SqlitePaths, SqlitePersistence, StableIdRegistry};
+use navpoint_simulation::{
+    ActiveSector, Activity, CargoHold, CombatEvents, CommandQueue, CommandResults, ControlInput,
+    DockedTo, EnergyState, EscapePodEjected, GameStockMode, Heading, ModuleInventory, NpcShip,
+    NpcTrader, PlayerShip, Position, SectorBounds, SectorGeneration, SectorRegistry, SectorStore,
+    ShipControlInput, ShipState, SimulationConfig, SimulationEvents, Station,
+    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInventory,
+    StationTrade, TestSector, Velocity,
+};
+
+const SAVE_SLOT: &str = "slot1";
+
+/// Default local save directory (`$XDG_DATA_HOME/navpoint/saves` or
+/// `$HOME/.local/share/navpoint/saves`).
+pub(crate) fn default_save_directory() -> io::Result<PathBuf> {
+    if let Some(xdg) = env::var_os("XDG_DATA_HOME")
+        && !xdg.is_empty()
+    {
+        return Ok(PathBuf::from(xdg).join("navpoint").join("saves"));
+    }
+    if let Some(home) = env::var_os("HOME")
+        && !home.is_empty()
+    {
+        return Ok(PathBuf::from(home)
+            .join(".local")
+            .join("share")
+            .join("navpoint")
+            .join("saves"));
+    }
+    Ok(PathBuf::from(".navpoint_saves"))
+}
+
+/// Assign deterministic stable IDs to every entity and installed/stowed module
+/// in the currently resident sector.
+fn register_sector_ids(world: &World) -> Result<StableIdRegistry, String> {
+    let sector = world
+        .get_resource::<TestSector>()
+        .ok_or_else(|| "no active sector to save".to_string())?;
+    let mut ids = StableIdRegistry::new();
+    let prefix = format!("s{}", sector.id);
+
+    ids.register_entity(sector.player, format!("ship.player.{prefix}"))
+        .map_err(|e| format!("{e:?}"))?;
+    register_ship_modules(
+        world,
+        &mut ids,
+        sector.player,
+        &format!("ship.player.{prefix}"),
+    )?;
+
+    for (index, &station) in sector.stations.iter().enumerate() {
+        let sid = format!("station.{prefix}.{index}");
+        ids.register_entity(station, sid.clone())
+            .map_err(|e| format!("{e:?}"))?;
+        if let Some(modules) = world.get::<StationModuleInventory>(station) {
+            for module in &modules.modules {
+                ids.register_station_module(
+                    station,
+                    module.instance_id,
+                    format!("{sid}.mod.{}", module.instance_id),
+                )
+                .map_err(|e| format!("{e:?}"))?;
+            }
+        }
+    }
+
+    for (index, &npc) in sector.npcs.iter().enumerate() {
+        let nid = format!("npc.{prefix}.{index}");
+        ids.register_entity(npc, nid.clone())
+            .map_err(|e| format!("{e:?}"))?;
+        register_ship_modules(world, &mut ids, npc, &nid)?;
+    }
+
+    Ok(ids)
+}
+
+fn register_ship_modules(
+    world: &World,
+    ids: &mut StableIdRegistry,
+    ship: Entity,
+    owner_id: &str,
+) -> Result<(), String> {
+    let Some(inventory) = world.get::<ModuleInventory>(ship) else {
+        return Ok(());
+    };
+    for module in &inventory.modules {
+        ids.register_ship_module(
+            ship,
+            module.instance_id,
+            format!("{owner_id}.mod.{}", module.instance_id),
+        )
+        .map_err(|e| format!("{e:?}"))?;
+    }
+    for stowed in &inventory.stowed_modules {
+        ids.register_ship_module(
+            ship,
+            stowed.module.instance_id,
+            format!("{owner_id}.stowed.{}", stowed.module.instance_id),
+        )
+        .map_err(|e| format!("{e:?}"))?;
+    }
+    Ok(())
+}
+
+/// Save the active sector and all inactive sectors in [`SectorStore`] to
+/// SQLite inside `directory`.
+pub(crate) fn save_game_to(world: &mut World, directory: &Path) -> Result<u32, String> {
+    std::fs::create_dir_all(directory).map_err(|e| format!("create save dir: {e}"))?;
+    let paths = SqlitePaths::in_directory(directory, SAVE_SLOT).map_err(|e| format!("{e:?}"))?;
+    let mut store = SqlitePersistence::open(paths).map_err(|e| format!("{e:?}"))?;
+
+    let sector_id = world
+        .get_resource::<TestSector>()
+        .ok_or_else(|| "no active sector".to_string())?
+        .id;
+    let tick = world
+        .get_resource::<SectorStore>()
+        .and_then(|s| s.sectors.values().map(|st| st.tick).max())
+        .unwrap_or(0);
+    let ids = register_sector_ids(world)?;
+
+    // Temporarily drain transient streams so capture_m2_snapshot accepts the
+    // live world without discarding pending UI/log events.
+    let saved_sim_events = world
+        .get_resource_mut::<SimulationEvents>()
+        .map(|mut e| std::mem::take(&mut e.items))
+        .unwrap_or_default();
+    let saved_combat_events = world
+        .get_resource_mut::<CombatEvents>()
+        .map(|mut e| std::mem::take(&mut e.items))
+        .unwrap_or_default();
+    let saved_cmd_results = world
+        .get_resource_mut::<CommandResults>()
+        .map(|mut r| std::mem::take(&mut r.items))
+        .unwrap_or_default();
+
+    let metadata = SaveMetadata::new(
+        "save.slot.01",
+        "world.local",
+        format!("sector.s{sector_id}"),
+        tick,
+        env!("CARGO_PKG_VERSION"),
+        store.content_manifest(),
+    );
+    let result = store
+        .save_m2(world, &ids, &metadata)
+        .map(|_| sector_id)
+        .map_err(|e| format!("{e:?}"));
+
+    if let Some(mut e) = world.get_resource_mut::<SimulationEvents>() {
+        e.items = saved_sim_events;
+    }
+    if let Some(mut e) = world.get_resource_mut::<CombatEvents>() {
+        e.items = saved_combat_events;
+    }
+    if let Some(mut r) = world.get_resource_mut::<CommandResults>() {
+        r.items = saved_cmd_results;
+    }
+    result
+}
+
+/// Load the saved active sector and all inactive sectors from SQLite inside
+/// `directory` into the live Bevy `World`, replacing current sector entities
+/// and triggering a clean visual re-presentation.
+pub(crate) fn load_game_from(world: &mut World, directory: &Path) -> Result<u32, String> {
+    let paths = SqlitePaths::in_directory(directory, SAVE_SLOT).map_err(|e| format!("{e:?}"))?;
+    let mut store = SqlitePersistence::open(paths).map_err(|e| format!("{e:?}"))?;
+    let mut loaded = World::new();
+    let mut loaded_ids = StableIdRegistry::new();
+    store
+        .load_m2(&mut loaded, &mut loaded_ids)
+        .map_err(|e| format!("{e:?}"))?;
+
+    let sector_id = apply_loaded_simulation(world, &loaded);
+    Ok(sector_id)
+}
+
+fn despawn_live_sector_entities(world: &mut World) {
+    let mut to_despawn = Vec::new();
+    if let Some(sector) = world.get_resource::<TestSector>().cloned() {
+        to_despawn.push(sector.player);
+        to_despawn.extend(sector.stations);
+        to_despawn.extend(sector.npcs);
+        to_despawn.extend(sector.gates);
+    }
+    if let Some(registry) = world.get_resource::<SectorRegistry>().cloned() {
+        to_despawn.extend(registry.ships);
+        to_despawn.extend(registry.stations);
+        to_despawn.extend(registry.npcs);
+    }
+    to_despawn.sort_by_key(|e| e.to_bits());
+    to_despawn.dedup();
+    for entity in to_despawn {
+        crate::hardpoint_view::despawn_hardpoint_views_for_owner(world, entity);
+        if let Ok(entity_mut) = world.get_entity_mut(entity) {
+            entity_mut.despawn();
+        }
+    }
+}
+
+fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
+    let old_generation = live.get_resource::<SectorGeneration>().map_or(0, |g| g.0);
+    despawn_live_sector_entities(live);
+
+    let loaded_sector = loaded.resource::<TestSector>().clone();
+    let mut remap: HashMap<Entity, Entity> = HashMap::new();
+
+    let mut clone_entity = |old: Entity| -> Entity {
+        if let Some(&mapped) = remap.get(&old) {
+            return mapped;
+        }
+        let new = live.spawn_empty().id();
+        if let Some(c) = loaded.get::<Position>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if let Some(c) = loaded.get::<Velocity>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if let Some(c) = loaded.get::<Heading>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if let Some(c) = loaded.get::<Activity>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if loaded.get::<PlayerShip>(old).is_some() {
+            live.entity_mut(new).insert(PlayerShip);
+        }
+        if let Some(c) = loaded.get::<NpcShip>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if let Some(c) = loaded.get::<NpcTrader>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if loaded.get::<EscapePodEjected>(old).is_some() {
+            live.entity_mut(new).insert(EscapePodEjected);
+        }
+        if let Some(c) = loaded.get::<Station>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if let Some(c) = loaded.get::<StationInventory>(old) {
+            live.entity_mut(new).insert(c.clone());
+        }
+        if let Some(c) = loaded.get::<StationBufferCapacity>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if let Some(c) = loaded.get::<StationModuleInventory>(old) {
+            live.entity_mut(new).insert(c.clone());
+        }
+        if let Some(c) = loaded.get::<StationDefense>(old) {
+            live.entity_mut(new).insert(c.clone());
+        }
+        if let Some(c) = loaded.get::<StationTrade>(old) {
+            live.entity_mut(new).insert(c.clone());
+        }
+        if let Some(c) = loaded.get::<StationHull>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if let Some(c) = loaded.get::<EnergyState>(old) {
+            live.entity_mut(new).insert(c.clone());
+        }
+        if let Some(c) = loaded.get::<ShipState>(old) {
+            live.entity_mut(new).insert(c.clone());
+        }
+        if let Some(c) = loaded.get::<ModuleInventory>(old) {
+            live.entity_mut(new).insert(c.clone());
+        }
+        if let Some(c) = loaded.get::<CargoHold>(old) {
+            live.entity_mut(new).insert(c.clone());
+        }
+        if let Some(c) = loaded.get::<ShipControlInput>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        remap.insert(old, new);
+        new
+    };
+
+    let player = clone_entity(loaded_sector.player);
+    let stations = loaded_sector
+        .stations
+        .iter()
+        .map(|&e| clone_entity(e))
+        .collect::<Vec<_>>();
+    let npcs = loaded_sector
+        .npcs
+        .iter()
+        .map(|&e| clone_entity(e))
+        .collect::<Vec<_>>();
+    let gates = navpoint_simulation::spawn_gates_for_sector(live, loaded_sector.id);
+
+    // Remap Entity references stored inside components.
+    for (&old, &new) in &remap {
+        if let Some(docked) = loaded.get::<DockedTo>(old)
+            && let Some(&new_station) = remap.get(&docked.station)
+        {
+            live.entity_mut(new).insert(DockedTo {
+                station: new_station,
+            });
+        }
+        if let Some(mut inv) = live.get_mut::<ModuleInventory>(new) {
+            for hp in &mut inv.hardpoints {
+                hp.target = hp.target.and_then(|t| remap.get(&t).copied());
+            }
+        }
+        if let Some(mut def) = live.get_mut::<StationDefense>(new) {
+            def.target = def.target.and_then(|t| remap.get(&t).copied());
+        }
+    }
+
+    let sector_id = loaded_sector.id;
+    live.insert_resource(TestSector {
+        id: sector_id,
+        player,
+        stations: stations.clone(),
+        npcs: npcs.clone(),
+        gates,
+    });
+    live.insert_resource(ActiveSector(sector_id));
+    live.insert_resource(*loaded.resource::<SectorBounds>());
+    live.insert_resource(*loaded.resource::<SimulationConfig>());
+    live.insert_resource(*loaded.resource::<ControlInput>());
+    live.insert_resource(*loaded.resource::<GameStockMode>());
+    live.insert_resource(loaded.resource::<SectorStore>().clone());
+    live.insert_resource(SectorRegistry {
+        ships: vec![player],
+        stations,
+        npcs,
+    });
+    live.insert_resource(CommandQueue::default());
+    live.insert_resource(CommandResults::default());
+    live.insert_resource(SimulationEvents::default());
+    live.insert_resource(CombatEvents::default());
+    live.insert_resource(SectorGeneration(old_generation + 1));
+    live.insert_resource(crate::PresentedSectorGeneration(0));
+    if let Some(mut targets) = live.get_resource_mut::<crate::actions::TargetControlState>() {
+        targets.selected = None;
+    }
+    sector_id
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use navpoint_simulation::{
+        BLUE_SECTOR, HOME_SECTOR, ORE_CARGO, position, set_motion, spawn_game_sector, step,
+    };
+
+    #[test]
+    fn game_save_and_reload_roundtrip_preserves_blue_and_inactive_home_sector() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let mut live = World::new();
+        spawn_game_sector(&mut live);
+
+        // Reduce home station 0 ore before leaving.
+        let home = live.resource::<TestSector>().clone();
+        {
+            let mut inv = live
+                .get::<StationInventory>(home.stations[0])
+                .unwrap()
+                .clone();
+            inv.cargo.remove(&ORE_CARGO, 5.0).expect("remove ore");
+            live.entity_mut(home.stations[0]).insert(inv);
+        }
+
+        // Jump to BLUE_SECTOR and step so inactive HOME_SECTOR ticks advance.
+        let gate_pos = position(&live, home.gates[0]);
+        set_motion(&mut live, home.player, gate_pos, Vec3::ZERO);
+        step(&mut live);
+        for _ in 0..5 {
+            step(&mut live);
+        }
+        assert_eq!(live.resource::<TestSector>().id, BLUE_SECTOR);
+
+        let saved_sector = save_game_to(&mut live, dir.path()).expect("save game");
+        assert_eq!(saved_sector, BLUE_SECTOR);
+
+        // Jump back to HOME_SECTOR to prove reload actually restores BLUE_SECTOR.
+        let blue_gate = live.resource::<TestSector>().gates[0];
+        let blue_gate_pos = position(&live, blue_gate);
+        let player = live.resource::<TestSector>().player;
+        set_motion(&mut live, player, blue_gate_pos, Vec3::ZERO);
+        step(&mut live);
+        assert_eq!(live.resource::<TestSector>().id, HOME_SECTOR);
+
+        let loaded_sector = load_game_from(&mut live, dir.path()).expect("load game");
+        assert_eq!(loaded_sector, BLUE_SECTOR);
+        assert_eq!(live.resource::<TestSector>().id, BLUE_SECTOR);
+        assert_eq!(live.resource::<ActiveSector>().0, BLUE_SECTOR);
+        assert!(live.resource::<GameStockMode>().0);
+
+        // Inactive HOME_SECTOR preserved its reduced ore and tick!
+        let home_store = live.resource::<SectorStore>();
+        let stored_home = home_store.sectors.get(&HOME_SECTOR).expect("home stored");
+        assert!(stored_home.tick >= 5);
+        assert_eq!(
+            stored_home.stations[0].inventory.cargo.quantity(&ORE_CARGO),
+            15.0
+        );
+    }
+}

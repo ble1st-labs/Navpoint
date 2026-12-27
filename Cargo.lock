@@ -3448,7 +3448,9 @@ name = "navpoint"
 version = "0.1.0"
 dependencies = [
  "bevy",
+ "navpoint-persistence",
  "navpoint-simulation",
+ "tempfile",
 ]
 
 [[package]]
