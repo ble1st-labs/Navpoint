@@ -1,21 +1,28 @@
-//! Sektor-Definitionen, Jumpgates und der atomare Sektorwechsel für den
-//! Prototyp.
+//! Sektor-Definitionen, Jumpgates, persistenter Sektorzustand und der atomare
+//! Sektorwechsel für den Prototyp.
 //!
-//! Es ist immer genau ein Sektor resident: [`load_sector`] verwirft zuerst den
-//! kompletten Inhalt des aktuell geladenen Sektors und erzeugt danach den
-//! Inhalt des Zielsektors. Der Spieler ist kein Sektorinhalt und überlebt
-//! jeden Wechsel mit vollständigem Zustand (Rumpf, Fracht, Module, Energie);
-//! nur Position und Kurs werden am Ankunftspunkt neu gesetzt. Das folgt dem
-//! Transaktionsmodell aus `docs/jumpgates.md`: es bleibt keine Kopie des
-//! Schiffs im Ausgangssektor und kein Zustand geht durch den Wechsel verloren.
+//! Es ist immer genau ein Sektor resident: [`load_sector`] speichert zuerst den
+//! Zustand des aktuell geladenen Sektors in [`SectorStore`], verwirft die
+//! zugehörigen ECS-Entitäten und lädt danach den Zielsektor aus [`SectorStore`]
+//! (oder erzeugt ihn beim ersten Besuch frisch aus seinen statischen Specs).
+//! Der Spieler ist kein Sektorinhalt und überlebt jeden Wechsel mit
+//! vollständigem Zustand (Rumpf, Fracht, Module, Energie); nur Position und Kurs
+//! werden am Ankunftspunkt neu gesetzt.
 //!
-//! Dieser Slice ist bewusst minimal: Nur der Spieler löst Übergänge aus,
-//! Gates haben keine Ladung, Abklingzeit, Maut oder Richtlinien. Die physische
-//! Darstellung (lila Raute) gehört zu `crates/game`.
+//! Inaktive Sektoren in [`SectorStore`] werden bei jedem Simulationsschritt
+//! weitergeführt (Stationsenergie/-module, Patrouillen-Bewegung und
+//! sektorübergreifende NPC-Händler).
+
+use std::collections::BTreeMap;
 
 use crate::{
-    Activity, Heading, NpcShip, Position, STANDARD_SHIP_CLASS, TestSector, Velocity,
-    initialize_ship_runtime, register_npc_entity, spawn_station,
+    Activity, CargoClassDefinition, CargoHold, EnergyState, EscapePodEjected, Heading,
+    ModuleInventory, NpcShip, ORE_CARGO, Position, STANDARD_SHIP_CLASS, ShipControlInput,
+    ShipState, SimulationConfig, SimulationEvent, SimulationEvents, Station, StationBufferCapacity,
+    StationDefense, StationHull, StationInventory, StationModuleInventory, StationTrade,
+    TestSector, Velocity, advance_station_energy, advance_station_modules, clamp_motion,
+    initialize_ship_runtime, recompute_ship_derived, register_npc_entity, register_station_entity,
+    spawn_station,
 };
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -55,6 +62,102 @@ pub struct SectorGeneration(pub u64);
 /// their stations with the small finite stock; bare test sectors stay empty.
 #[derive(Resource, Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct GameStockMode(pub bool);
+
+/// Phase of a cross-sector NPC cargo trader.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NpcTradePhase {
+    /// Fly to the buy station in `home_sector` and load cargo.
+    GoToBuyStation,
+    /// Fly to the jumpgate leading to `sell_sector`.
+    GoToOutboundGate,
+    /// Fly to the sell station in `sell_sector` and unload cargo.
+    GoToSellStation,
+    /// Fly to the jumpgate leading back to `home_sector`.
+    GoToReturnGate,
+}
+
+/// Autonomous NPC trader that buys cargo in `home_sector`, jumps through the
+/// jumpgate to `sell_sector`, sells the cargo at its station, and returns.
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct NpcTrader {
+    pub home_sector: u32,
+    pub sell_sector: u32,
+    pub cargo_id: &'static str,
+    pub quantity: f32,
+    pub phase: NpcTradePhase,
+    pub arrival_radius: f32,
+    pub speed: f32,
+}
+
+impl NpcTrader {
+    pub const fn default_ore_trader() -> Self {
+        Self {
+            home_sector: HOME_SECTOR,
+            sell_sector: BLUE_SECTOR,
+            cargo_id: ORE_CARGO.id,
+            quantity: 5.0,
+            phase: NpcTradePhase::GoToBuyStation,
+            arrival_radius: 25.0,
+            speed: 80.0,
+        }
+    }
+
+    pub fn cargo_class(&self) -> &'static CargoClassDefinition {
+        crate::CARGO_CLASSES
+            .iter()
+            .copied()
+            .find(|c| c.id == self.cargo_id)
+            .unwrap_or(&ORE_CARGO)
+    }
+}
+
+/// Preserved state of a station in an inactive (non-resident) sector.
+#[derive(Debug, Clone, PartialEq)]
+pub struct StoredStation {
+    pub color_id: usize,
+    pub position: Vec3,
+    pub docking_radius: f32,
+    pub inventory: StationInventory,
+    pub buffer_capacity: StationBufferCapacity,
+    pub modules: StationModuleInventory,
+    pub defense: StationDefense,
+    pub trade: StationTrade,
+    pub hull: StationHull,
+    pub energy: EnergyState,
+}
+
+/// Preserved state of an NPC ship in an inactive (non-resident) sector.
+#[derive(Debug, Clone, PartialEq)]
+pub struct StoredNpc {
+    pub position: Vec3,
+    pub velocity: Vec3,
+    pub heading: Heading,
+    pub activity: Activity,
+    pub npc: NpcShip,
+    pub trader: Option<NpcTrader>,
+    pub state: ShipState,
+    pub modules: ModuleInventory,
+    pub cargo: CargoHold,
+    pub energy: EnergyState,
+    pub control_input: Option<ShipControlInput>,
+}
+
+/// Preserved and continuously simulated state of one non-resident sector.
+#[derive(Debug, Clone, PartialEq)]
+pub struct StoredSectorState {
+    pub id: u32,
+    pub tick: u64,
+    pub stations: Vec<StoredStation>,
+    pub npcs: Vec<StoredNpc>,
+}
+
+/// In-memory store for all currently non-resident sectors so leaving a sector
+/// never resets stock, production, or NPC state, and inactive sectors keep
+/// advancing at every fixed simulation step.
+#[derive(Resource, Debug, Clone, Default, PartialEq)]
+pub struct SectorStore {
+    pub sectors: BTreeMap<u32, StoredSectorState>,
+}
 
 struct StationSpec {
     color_id: usize,
@@ -130,6 +233,13 @@ const BLUE_GATES: [GateSpec; 1] = [GateSpec {
     target_sector: HOME_SECTOR,
 }];
 
+/// Attach the default Ore cross-sector trader behavior to an NPC ship.
+pub fn attach_default_trader(world: &mut World, npc: Entity) {
+    world
+        .entity_mut(npc)
+        .insert(NpcTrader::default_ore_trader());
+}
+
 /// Heading that points the ship nose along `direction`, using the same
 /// convention as the NPC heading sync.
 pub fn heading_along(direction: Vec3) -> Heading {
@@ -139,6 +249,158 @@ pub fn heading_along(direction: Vec3) -> Heading {
         (-direction.x).atan2(-direction.z),
         direction.y.atan2(horizontal),
     )
+}
+
+/// Pack a single live station entity into a [`StoredStation`].
+fn pack_station(world: &World, entity: Entity) -> Option<StoredStation> {
+    let station = *world.get::<Station>(entity)?;
+    Some(StoredStation {
+        color_id: station.id,
+        position: crate::position(world, entity),
+        docking_radius: station.docking_radius,
+        inventory: world.get::<StationInventory>(entity)?.clone(),
+        buffer_capacity: *world.get::<StationBufferCapacity>(entity)?,
+        modules: world.get::<StationModuleInventory>(entity)?.clone(),
+        defense: world.get::<StationDefense>(entity)?.clone(),
+        trade: world.get::<StationTrade>(entity)?.clone(),
+        hull: *world.get::<StationHull>(entity)?,
+        energy: world.get::<EnergyState>(entity)?.clone(),
+    })
+}
+
+/// Pack a single live NPC entity into a [`StoredNpc`].
+fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
+    if world.get::<EscapePodEjected>(entity).is_some() {
+        return None;
+    }
+    Some(StoredNpc {
+        position: crate::position(world, entity),
+        velocity: crate::velocity(world, entity),
+        heading: *world.get::<Heading>(entity)?,
+        activity: *world.get::<Activity>(entity)?,
+        npc: *world.get::<NpcShip>(entity)?,
+        trader: world.get::<NpcTrader>(entity).copied(),
+        state: world.get::<ShipState>(entity)?.clone(),
+        modules: world.get::<ModuleInventory>(entity)?.clone(),
+        cargo: world.get::<CargoHold>(entity)?.clone(),
+        energy: world.get::<EnergyState>(entity)?.clone(),
+        control_input: world.get::<ShipControlInput>(entity).copied(),
+    })
+}
+
+/// Spawn a [`StoredStation`] into the active world and register it.
+fn spawn_stored_station(world: &mut World, stored: StoredStation) -> Entity {
+    let entity = world
+        .spawn((
+            Position(stored.position),
+            Velocity(Vec3::ZERO),
+            Heading::new(0.0, 0.0),
+            Station {
+                docking_radius: stored.docking_radius,
+                id: stored.color_id,
+            },
+            Activity::Active,
+            stored.inventory,
+            stored.buffer_capacity,
+            stored.modules,
+            stored.defense,
+            stored.trade,
+            stored.hull,
+            stored.energy,
+        ))
+        .id();
+    register_station_entity(world, entity);
+    entity
+}
+
+/// Spawn a [`StoredNpc`] into the active world and register it.
+fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
+    let entity = world
+        .spawn((
+            Position(stored.position),
+            Velocity(stored.velocity),
+            stored.heading,
+            stored.npc,
+            stored.activity,
+            stored.state,
+            stored.modules,
+            stored.cargo,
+            stored.energy,
+        ))
+        .id();
+    if let Some(trader) = stored.trader {
+        world.entity_mut(entity).insert(trader);
+    }
+    if let Some(input) = stored.control_input {
+        world.entity_mut(entity).insert(input);
+    }
+    recompute_ship_derived(world, entity);
+    register_npc_entity(world, entity);
+    entity
+}
+
+/// Create a fresh [`StoredSectorState`] for `id` (used when an NPC trader jumps
+/// into a sector that the player has never visited yet).
+fn create_fresh_stored_sector(id: u32, game_stock: bool) -> StoredSectorState {
+    let mut temp = World::new();
+    let stations = station_specs(id)
+        .iter()
+        .map(|spec| {
+            let station = spawn_station(&mut temp, spec.color_id, spec.position);
+            if game_stock {
+                apply_game_stock(&mut temp, station);
+            }
+            pack_station(&temp, station).expect("fresh station packs")
+        })
+        .collect::<Vec<_>>();
+    let npcs = npc_specs(id)
+        .iter()
+        .map(|spec| {
+            let npc = spawn_sector_npc(&mut temp, spec);
+            pack_npc(&temp, npc).expect("fresh npc packs")
+        })
+        .collect::<Vec<_>>();
+    StoredSectorState {
+        id,
+        tick: 0,
+        stations,
+        npcs,
+    }
+}
+
+/// Save the currently resident sector's mutable content into [`SectorStore`]
+/// before despawning it.
+fn archive_current_sector(world: &mut World) {
+    let Some(sector) = world.get_resource::<TestSector>().cloned() else {
+        return;
+    };
+    if sector.stations.is_empty() && sector.npcs.is_empty() {
+        return;
+    }
+    let stations = sector
+        .stations
+        .iter()
+        .filter_map(|entity| pack_station(world, *entity))
+        .collect::<Vec<_>>();
+    let npcs = sector
+        .npcs
+        .iter()
+        .filter_map(|entity| pack_npc(world, *entity))
+        .collect::<Vec<_>>();
+    let previous_tick = world
+        .get_resource::<SectorStore>()
+        .and_then(|store| store.sectors.get(&sector.id))
+        .map_or(0, |s| s.tick);
+    world.init_resource::<SectorStore>();
+    world.resource_mut::<SectorStore>().sectors.insert(
+        sector.id,
+        StoredSectorState {
+            id: sector.id,
+            tick: previous_tick,
+            stations,
+            npcs,
+        },
+    );
 }
 
 /// Despawn the complete content of the currently loaded sector (stations,
@@ -168,12 +430,12 @@ fn despawn_sector_content(world: &mut World) {
     }
 }
 
-/// Load exactly one sector as the resident sector.  Requires the player to
-/// already exist in [`TestSector`]; the player entity is carried over
-/// unchanged.  Bumps [`SectorGeneration`] so the presentation layer can
-/// react.  Idempotent for the already loaded sector: loading the current id
-/// reloads it from scratch.
+/// Load exactly one sector as the resident sector.  The outgoing sector's
+/// stations and NPCs are preserved in [`SectorStore`], and if `id` already
+/// exists in [`SectorStore`], its exact state is restored instead of spawning
+/// fresh specs.  The player entity is carried over unchanged.
 pub fn load_sector(world: &mut World, id: u32) {
+    archive_current_sector(world);
     despawn_sector_content(world);
     let player = world
         .get_resource::<TestSector>()
@@ -183,19 +445,37 @@ pub fn load_sector(world: &mut World, id: u32) {
         .get_resource::<GameStockMode>()
         .is_some_and(|mode| mode.0);
 
-    let stations = station_specs(id)
-        .iter()
-        .map(|spec| spawn_station(world, spec.color_id, spec.position))
-        .collect::<Vec<_>>();
-    if game_stock {
-        for station in &stations {
-            apply_game_stock(world, *station);
+    world.init_resource::<SectorStore>();
+    let existing = world.resource_mut::<SectorStore>().sectors.remove(&id);
+
+    let (stations, npcs) = if let Some(stored) = existing {
+        let stations = stored
+            .stations
+            .into_iter()
+            .map(|station| spawn_stored_station(world, station))
+            .collect::<Vec<_>>();
+        let npcs = stored
+            .npcs
+            .into_iter()
+            .map(|npc| spawn_stored_npc(world, npc))
+            .collect::<Vec<_>>();
+        (stations, npcs)
+    } else {
+        let stations = station_specs(id)
+            .iter()
+            .map(|spec| spawn_station(world, spec.color_id, spec.position))
+            .collect::<Vec<_>>();
+        if game_stock {
+            for station in &stations {
+                apply_game_stock(world, *station);
+            }
         }
-    }
-    let npcs = npc_specs(id)
-        .iter()
-        .map(|spec| spawn_sector_npc(world, spec))
-        .collect::<Vec<_>>();
+        let npcs = npc_specs(id)
+            .iter()
+            .map(|spec| spawn_sector_npc(world, spec))
+            .collect::<Vec<_>>();
+        (stations, npcs)
+    };
     let gates = spawn_gates_for_sector(world, id);
 
     world.insert_resource(TestSector {
@@ -235,6 +515,15 @@ pub fn spawn_gates_for_sector(world: &mut World, id: u32) -> Vec<Entity> {
                 .id()
         })
         .collect()
+}
+
+fn arrival_position_for_sector(target: u32, from: u32) -> Vec3 {
+    gate_specs(target)
+        .iter()
+        .filter(|spec| spec.target_sector == from)
+        .map(|spec| spec.position + GATE_ARRIVAL_OFFSET_VEC)
+        .min_by(|a, b| a.length_squared().total_cmp(&b.length_squared()))
+        .unwrap_or(Vec3::ZERO)
 }
 
 /// Atomically move the persistent player into the sector `target` through one
@@ -286,21 +575,546 @@ pub fn transition_to_sector(world: &mut World, target: u32) -> bool {
         }
     }
     world
-        .resource_mut::<crate::SimulationEvents>()
+        .resource_mut::<SimulationEvents>()
         .items
-        .push(crate::SimulationEvent::SectorTransition { from, to: target });
+        .push(SimulationEvent::SectorTransition { from, to: target });
     true
+}
+
+/// Transfer up to `requested` units of `class` atomically from `source` to
+/// `destination`, respecting both source stock and destination capacity.
+fn transfer_available_cargo(
+    source: &mut CargoHold,
+    destination: &mut CargoHold,
+    class: &'static CargoClassDefinition,
+    requested: f32,
+) -> f32 {
+    let available = source.quantity(class).min(requested).max(0.0);
+    if available <= 0.0 {
+        return 0.0;
+    }
+    let max_by_volume = if destination.volume_capacity.is_finite() && class.unit_volume > 0.0 {
+        (destination.remaining_volume() / class.unit_volume).max(0.0)
+    } else {
+        available
+    };
+    let max_by_mass = if destination.mass_capacity.is_finite() && class.unit_mass > 0.0 {
+        (destination.remaining_mass() / class.unit_mass).max(0.0)
+    } else {
+        available
+    };
+    let amount = available.min(max_by_volume).min(max_by_mass).floor();
+    if amount <= 0.0 {
+        return 0.0;
+    }
+    if source.remove(class, amount).is_err() {
+        return 0.0;
+    }
+    if destination.add(class, amount).is_err() {
+        let _ = source.add(class, amount);
+        return 0.0;
+    }
+    amount
+}
+
+enum TraderStepOutcome {
+    Stay,
+    Jump {
+        target_sector: u32,
+        next_phase: NpcTradePhase,
+    },
+}
+
+#[allow(clippy::too_many_arguments)]
+fn step_trader_kinematics(
+    pos: &mut Vec3,
+    vel: &mut Vec3,
+    heading: &mut Heading,
+    target_pos: Vec3,
+    arrival_radius: f32,
+    speed: f32,
+    dt: f32,
+    bounds: Vec3,
+) -> bool {
+    let to_target = target_pos - *pos;
+    if to_target.length_squared() <= arrival_radius * arrival_radius {
+        *vel = Vec3::ZERO;
+        return true;
+    }
+    let desired_velocity = to_target.normalize_or_zero() * speed;
+    let next_position = *pos + desired_velocity * dt;
+    let (clamped_pos, clamped_vel) = clamp_motion(next_position, desired_velocity, bounds);
+    *pos = clamped_pos;
+    *vel = clamped_vel;
+    if clamped_vel.length_squared() > 0.0 {
+        *heading = heading_along(clamped_vel);
+    }
+    (*pos - target_pos).length_squared() <= arrival_radius * arrival_radius
+}
+
+/// Advance all NPC traders in the resident sector and advance every inactive
+/// sector in [`SectorStore`] (station energy/modules, patrol NPCs, and
+/// off-screen NPC traders).
+pub fn advance_npc_traders_and_inactive_sectors(
+    world: &mut World,
+    config: SimulationConfig,
+    bounds: Vec3,
+) {
+    let Some(sector) = world.get_resource::<TestSector>().cloned() else {
+        return;
+    };
+    let game_stock = world
+        .get_resource::<GameStockMode>()
+        .is_some_and(|mode| mode.0);
+    let dt = config.fixed_delta_seconds;
+
+    // 1. Active-sector NPC traders.
+    let mut outbound_jumps: Vec<(Entity, u32, StoredNpc)> = Vec::new();
+    let trader_entities = sector
+        .npcs
+        .iter()
+        .copied()
+        .filter(|npc| {
+            world.get::<NpcTrader>(*npc).is_some() && world.get::<EscapePodEjected>(*npc).is_none()
+        })
+        .collect::<Vec<_>>();
+
+    for npc in trader_entities {
+        let Some(mut trader) = world.get::<NpcTrader>(npc).copied() else {
+            continue;
+        };
+        let mut pos = crate::position(world, npc);
+        let mut vel = crate::velocity(world, npc);
+        let mut heading = *world.get::<Heading>(npc).expect("heading missing");
+
+        let outcome = match trader.phase {
+            NpcTradePhase::GoToBuyStation if sector.id == trader.home_sector => {
+                if let Some(&station) = sector.stations.first() {
+                    let station_pos = crate::position(world, station);
+                    if step_trader_kinematics(
+                        &mut pos,
+                        &mut vel,
+                        &mut heading,
+                        station_pos,
+                        trader.arrival_radius,
+                        trader.speed,
+                        dt,
+                        bounds,
+                    ) {
+                        let class = trader.cargo_class();
+                        let mut npc_cargo = world.get::<CargoHold>(npc).cloned().unwrap();
+                        let mut station_inv =
+                            world.get::<StationInventory>(station).cloned().unwrap();
+                        let moved = transfer_available_cargo(
+                            &mut station_inv.cargo,
+                            &mut npc_cargo,
+                            class,
+                            trader.quantity,
+                        );
+                        if moved > 0.0 {
+                            world.entity_mut(npc).insert(npc_cargo);
+                            world.entity_mut(station).insert(station_inv);
+                            recompute_ship_derived(world, npc);
+                            trader.phase = NpcTradePhase::GoToOutboundGate;
+                            world.resource_mut::<SimulationEvents>().items.push(
+                                SimulationEvent::NpcTrade {
+                                    npc,
+                                    station,
+                                    sector: sector.id,
+                                    cargo_id: trader.cargo_id,
+                                    quantity: moved,
+                                    bought: true,
+                                },
+                            );
+                        }
+                    }
+                }
+                TraderStepOutcome::Stay
+            }
+            NpcTradePhase::GoToOutboundGate => {
+                if let Some(gate_spec) = gate_specs(sector.id)
+                    .iter()
+                    .find(|g| g.target_sector == trader.sell_sector)
+                {
+                    if step_trader_kinematics(
+                        &mut pos,
+                        &mut vel,
+                        &mut heading,
+                        gate_spec.position,
+                        GATE_TRIGGER_RADIUS,
+                        trader.speed,
+                        dt,
+                        bounds,
+                    ) {
+                        TraderStepOutcome::Jump {
+                            target_sector: trader.sell_sector,
+                            next_phase: NpcTradePhase::GoToSellStation,
+                        }
+                    } else {
+                        TraderStepOutcome::Stay
+                    }
+                } else {
+                    TraderStepOutcome::Stay
+                }
+            }
+            NpcTradePhase::GoToSellStation if sector.id == trader.sell_sector => {
+                if let Some(&station) = sector.stations.first() {
+                    let station_pos = crate::position(world, station);
+                    if step_trader_kinematics(
+                        &mut pos,
+                        &mut vel,
+                        &mut heading,
+                        station_pos,
+                        trader.arrival_radius,
+                        trader.speed,
+                        dt,
+                        bounds,
+                    ) {
+                        let class = trader.cargo_class();
+                        let mut npc_cargo = world.get::<CargoHold>(npc).cloned().unwrap();
+                        let mut station_inv =
+                            world.get::<StationInventory>(station).cloned().unwrap();
+                        let held = npc_cargo.quantity(class);
+                        let moved = transfer_available_cargo(
+                            &mut npc_cargo,
+                            &mut station_inv.cargo,
+                            class,
+                            held,
+                        );
+                        if moved > 0.0 {
+                            world.entity_mut(npc).insert(npc_cargo);
+                            world.entity_mut(station).insert(station_inv);
+                            recompute_ship_derived(world, npc);
+                            world.resource_mut::<SimulationEvents>().items.push(
+                                SimulationEvent::NpcTrade {
+                                    npc,
+                                    station,
+                                    sector: sector.id,
+                                    cargo_id: trader.cargo_id,
+                                    quantity: moved,
+                                    bought: false,
+                                },
+                            );
+                        }
+                        trader.phase = NpcTradePhase::GoToReturnGate;
+                    }
+                }
+                TraderStepOutcome::Stay
+            }
+            NpcTradePhase::GoToReturnGate => {
+                if let Some(gate_spec) = gate_specs(sector.id)
+                    .iter()
+                    .find(|g| g.target_sector == trader.home_sector)
+                {
+                    if step_trader_kinematics(
+                        &mut pos,
+                        &mut vel,
+                        &mut heading,
+                        gate_spec.position,
+                        GATE_TRIGGER_RADIUS,
+                        trader.speed,
+                        dt,
+                        bounds,
+                    ) {
+                        TraderStepOutcome::Jump {
+                            target_sector: trader.home_sector,
+                            next_phase: NpcTradePhase::GoToBuyStation,
+                        }
+                    } else {
+                        TraderStepOutcome::Stay
+                    }
+                } else {
+                    TraderStepOutcome::Stay
+                }
+            }
+            _ => TraderStepOutcome::Stay,
+        };
+
+        crate::set_motion(world, npc, pos, vel);
+        if let Some(mut h) = world.get_mut::<Heading>(npc) {
+            *h = heading;
+        }
+        if let Some(mut t) = world.get_mut::<NpcTrader>(npc) {
+            *t = trader;
+        }
+
+        if let TraderStepOutcome::Jump {
+            target_sector,
+            next_phase,
+        } = outcome
+            && target_sector != sector.id
+            && let Some(mut packed) = pack_npc(world, npc)
+        {
+            if let Some(t) = &mut packed.trader {
+                t.phase = next_phase;
+            }
+            let arrival = arrival_position_for_sector(target_sector, sector.id);
+            packed.position = arrival;
+            packed.velocity = Vec3::ZERO;
+            packed.heading = heading_along(-arrival);
+            outbound_jumps.push((npc, target_sector, packed));
+        }
+    }
+
+    for (npc, target_sector, packed) in outbound_jumps {
+        // Despawn from active sector.
+        if let Ok(entity_mut) = world.get_entity_mut(npc) {
+            entity_mut.despawn();
+        }
+        world
+            .resource_mut::<TestSector>()
+            .npcs
+            .retain(|entity| *entity != npc);
+        if let Some(mut registry) = world.get_resource_mut::<crate::SectorRegistry>() {
+            registry.npcs.retain(|entity| *entity != npc);
+        }
+        // Deposit into inactive SectorStore (initializing target sector if new).
+        world.init_resource::<SectorStore>();
+        let mut store = world.resource_mut::<SectorStore>();
+        let target_state = store
+            .sectors
+            .entry(target_sector)
+            .or_insert_with(|| create_fresh_stored_sector(target_sector, game_stock));
+        target_state.npcs.push(packed);
+        world
+            .resource_mut::<SimulationEvents>()
+            .items
+            .push(SimulationEvent::NpcSectorTransition {
+                from: sector.id,
+                to: target_sector,
+            });
+    }
+
+    // 2. Inactive sectors stored in SectorStore keep simulating every tick.
+    let active_id = sector.id;
+    let inactive_ids = world
+        .get_resource::<SectorStore>()
+        .map(|store| store.sectors.keys().copied().collect::<Vec<_>>())
+        .unwrap_or_default();
+
+    let mut arriving_to_active: Vec<StoredNpc> = Vec::new();
+    let mut cross_inactive_jumps: Vec<(u32, u32, StoredNpc)> = Vec::new();
+    let mut trade_events: Vec<SimulationEvent> = Vec::new();
+
+    for sector_id in inactive_ids {
+        let Some(mut stored) = world
+            .resource_mut::<SectorStore>()
+            .sectors
+            .remove(&sector_id)
+        else {
+            continue;
+        };
+        stored.tick += 1;
+
+        // Advance station energy & modules (production/repair) off-screen.
+        for station in &mut stored.stations {
+            let mut temp = World::new();
+            let station_entity = spawn_stored_station(&mut temp, station.clone());
+            advance_station_energy(&mut temp, station_entity, dt);
+            advance_station_modules(&mut temp, station_entity, dt);
+            if let Some(updated) = pack_station(&temp, station_entity) {
+                *station = updated;
+            }
+        }
+
+        // Advance NPCs & NPC traders off-screen.
+        let mut remaining_npcs = Vec::with_capacity(stored.npcs.len());
+        for mut npc in stored.npcs.drain(..) {
+            if let Some(mut trader) = npc.trader {
+                let outcome = match trader.phase {
+                    NpcTradePhase::GoToBuyStation if sector_id == trader.home_sector => {
+                        if let Some(station) = stored.stations.first_mut()
+                            && step_trader_kinematics(
+                                &mut npc.position,
+                                &mut npc.velocity,
+                                &mut npc.heading,
+                                station.position,
+                                trader.arrival_radius,
+                                trader.speed,
+                                dt,
+                                bounds,
+                            )
+                        {
+                            let class = trader.cargo_class();
+                            let moved = transfer_available_cargo(
+                                &mut station.inventory.cargo,
+                                &mut npc.cargo,
+                                class,
+                                trader.quantity,
+                            );
+                            if moved > 0.0 {
+                                trader.phase = NpcTradePhase::GoToOutboundGate;
+                                trade_events.push(SimulationEvent::NpcTrade {
+                                    npc: Entity::PLACEHOLDER,
+                                    station: Entity::PLACEHOLDER,
+                                    sector: sector_id,
+                                    cargo_id: trader.cargo_id,
+                                    quantity: moved,
+                                    bought: true,
+                                });
+                            }
+                        }
+                        TraderStepOutcome::Stay
+                    }
+                    NpcTradePhase::GoToOutboundGate => {
+                        if let Some(gate_spec) = gate_specs(sector_id)
+                            .iter()
+                            .find(|g| g.target_sector == trader.sell_sector)
+                            && step_trader_kinematics(
+                                &mut npc.position,
+                                &mut npc.velocity,
+                                &mut npc.heading,
+                                gate_spec.position,
+                                GATE_TRIGGER_RADIUS,
+                                trader.speed,
+                                dt,
+                                bounds,
+                            )
+                        {
+                            TraderStepOutcome::Jump {
+                                target_sector: trader.sell_sector,
+                                next_phase: NpcTradePhase::GoToSellStation,
+                            }
+                        } else {
+                            TraderStepOutcome::Stay
+                        }
+                    }
+                    NpcTradePhase::GoToSellStation if sector_id == trader.sell_sector => {
+                        if let Some(station) = stored.stations.first_mut()
+                            && step_trader_kinematics(
+                                &mut npc.position,
+                                &mut npc.velocity,
+                                &mut npc.heading,
+                                station.position,
+                                trader.arrival_radius,
+                                trader.speed,
+                                dt,
+                                bounds,
+                            )
+                        {
+                            let class = trader.cargo_class();
+                            let held = npc.cargo.quantity(class);
+                            let moved = transfer_available_cargo(
+                                &mut npc.cargo,
+                                &mut station.inventory.cargo,
+                                class,
+                                held,
+                            );
+                            if moved > 0.0 {
+                                trade_events.push(SimulationEvent::NpcTrade {
+                                    npc: Entity::PLACEHOLDER,
+                                    station: Entity::PLACEHOLDER,
+                                    sector: sector_id,
+                                    cargo_id: trader.cargo_id,
+                                    quantity: moved,
+                                    bought: false,
+                                });
+                            }
+                            trader.phase = NpcTradePhase::GoToReturnGate;
+                        }
+                        TraderStepOutcome::Stay
+                    }
+                    NpcTradePhase::GoToReturnGate => {
+                        if let Some(gate_spec) = gate_specs(sector_id)
+                            .iter()
+                            .find(|g| g.target_sector == trader.home_sector)
+                            && step_trader_kinematics(
+                                &mut npc.position,
+                                &mut npc.velocity,
+                                &mut npc.heading,
+                                gate_spec.position,
+                                GATE_TRIGGER_RADIUS,
+                                trader.speed,
+                                dt,
+                                bounds,
+                            )
+                        {
+                            TraderStepOutcome::Jump {
+                                target_sector: trader.home_sector,
+                                next_phase: NpcTradePhase::GoToBuyStation,
+                            }
+                        } else {
+                            TraderStepOutcome::Stay
+                        }
+                    }
+                    _ => TraderStepOutcome::Stay,
+                };
+                npc.trader = Some(trader);
+                if let TraderStepOutcome::Jump {
+                    target_sector,
+                    next_phase,
+                } = outcome
+                {
+                    if let Some(t) = &mut npc.trader {
+                        t.phase = next_phase;
+                    }
+                    let arrival = arrival_position_for_sector(target_sector, sector_id);
+                    npc.position = arrival;
+                    npc.velocity = Vec3::ZERO;
+                    npc.heading = heading_along(-arrival);
+                    trade_events.push(SimulationEvent::NpcSectorTransition {
+                        from: sector_id,
+                        to: target_sector,
+                    });
+                    if target_sector == active_id {
+                        arriving_to_active.push(npc);
+                    } else {
+                        cross_inactive_jumps.push((sector_id, target_sector, npc));
+                    }
+                    continue;
+                }
+            } else {
+                // Regular patrol NPC continues moving off-screen.
+                let next_pos = npc.position + npc.velocity * dt * config.inactive_motion_scale;
+                let (clamped_pos, clamped_vel) = clamp_motion(next_pos, npc.velocity, bounds);
+                npc.position = clamped_pos;
+                npc.velocity = clamped_vel;
+                if clamped_vel.length_squared() > 0.0 {
+                    npc.heading = heading_along(clamped_vel);
+                }
+            }
+            remaining_npcs.push(npc);
+        }
+        stored.npcs = remaining_npcs;
+
+        world
+            .resource_mut::<SectorStore>()
+            .sectors
+            .insert(sector_id, stored);
+    }
+
+    for (_, target_sector, npc) in cross_inactive_jumps {
+        world
+            .resource_mut::<SectorStore>()
+            .sectors
+            .entry(target_sector)
+            .or_insert_with(|| create_fresh_stored_sector(target_sector, game_stock))
+            .npcs
+            .push(npc);
+    }
+
+    for npc in arriving_to_active {
+        let entity = spawn_stored_npc(world, npc);
+        world.resource_mut::<TestSector>().npcs.push(entity);
+    }
+
+    if !trade_events.is_empty() {
+        world
+            .resource_mut::<SimulationEvents>()
+            .items
+            .extend(trade_events);
+    }
 }
 
 /// The small finite starting stock of game stations (see `spawn_game_sector`).
 pub fn apply_game_stock(world: &mut World, station: Entity) {
     let mut inventory = world
-        .get::<crate::StationInventory>(station)
+        .get::<StationInventory>(station)
         .cloned()
         .expect("game station inventory missing");
     inventory
         .cargo
-        .add(&crate::ORE_CARGO, 20.0)
+        .add(&ORE_CARGO, 20.0)
         .expect("initial ore fits finite station capacity");
     inventory
         .cargo

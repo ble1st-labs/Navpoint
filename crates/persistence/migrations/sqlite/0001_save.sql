@@ -23,13 +23,16 @@ CREATE TABLE save_meta (
     tick INTEGER NOT NULL,
     fixed_delta_seconds BLOB NOT NULL,
     game_version TEXT NOT NULL,
-    checksum TEXT NOT NULL
+    checksum TEXT NOT NULL,
+    inactive_sectors_blob BLOB NOT NULL DEFAULT X''
 );
 CREATE TABLE sectors (
     sector_id TEXT PRIMARY KEY,
     save_id TEXT NOT NULL REFERENCES save_meta(save_id),
     world_id TEXT NOT NULL,
     shard_id TEXT NOT NULL,
+    numeric_sector_id INTEGER NOT NULL DEFAULT 0,
+    game_stock_mode INTEGER NOT NULL DEFAULT 0,
     half_extents_x BLOB NOT NULL,
     half_extents_y BLOB NOT NULL,
     half_extents_z BLOB NOT NULL,

@@ -54,10 +54,11 @@ pub(super) fn read_snapshot(
                 row.get::<_, i64>("schema_version")?,
                 F32Bits::new(read_f32_column(row, "fixed_delta_seconds")?),
                 row.get::<_, String>("checksum")?,
+                row.get::<_, Vec<u8>>("inactive_sectors_blob")?,
             ))
         },
     )?;
-    let (mut metadata, schema_version, fixed_delta, checksum) = meta;
+    let (mut metadata, schema_version, fixed_delta, checksum, inactive_sectors_blob) = meta;
     if schema_version != SCHEMA_VERSION {
         return Err(PersistenceError::UnsupportedSchemaVersion(schema_version));
     }
@@ -169,6 +170,7 @@ pub(super) fn read_snapshot(
         sector,
         entities: entity_rows,
         commands,
+        inactive_sectors_blob,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;
     Ok((snapshot, checksum))
@@ -181,8 +183,15 @@ fn read_sector(row: &Row<'_>, expected_sector_id: &str) -> Result<SectorSnapshot
             "sector ID differs from save metadata".to_string(),
         ));
     }
+    let numeric_sector_id =
+        u32::try_from(row.get::<_, i64>("numeric_sector_id")?).map_err(|_| {
+            PersistenceError::InvalidState("numeric_sector_id out of range".to_string())
+        })?;
+    let game_stock_mode = row.get::<_, i64>("game_stock_mode")? != 0;
     Ok(SectorSnapshot {
         sector_id,
+        numeric_sector_id,
+        game_stock_mode,
         half_extents: Vec3Bits {
             x: bits(row, "half_extents_x")?,
             y: bits(row, "half_extents_y")?,

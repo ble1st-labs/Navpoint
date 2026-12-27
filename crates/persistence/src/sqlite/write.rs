@@ -51,7 +51,7 @@ pub(super) fn write_snapshot(
     let metadata = &snapshot.metadata;
     let content = &metadata.content;
     connection.execute(
-        "INSERT INTO save_meta(save_id, world_id, shard_id, sector_id, schema_version, content_id, content_version, content_hash, content_package_id, seed_version, tick, fixed_delta_seconds, game_version, checksum) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, '')",
+        "INSERT INTO save_meta(save_id, world_id, shard_id, sector_id, schema_version, content_id, content_version, content_hash, content_package_id, seed_version, tick, fixed_delta_seconds, game_version, checksum, inactive_sectors_blob) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, '', ?14)",
         rusqlite::params![
             metadata.save_id,
             metadata.world_id,
@@ -65,7 +65,8 @@ pub(super) fn write_snapshot(
             metadata.seed_version,
             u64_to_i64(metadata.tick, "tick")?,
             blob(snapshot.sector.config.fixed_delta_seconds),
-            metadata.game_version
+            metadata.game_version,
+            snapshot.inactive_sectors_blob,
         ],
     )?;
     connection.execute(
@@ -84,12 +85,14 @@ pub(super) fn write_snapshot(
     let config = &snapshot.sector.config;
     let half = snapshot.sector.half_extents;
     connection.execute(
-        "INSERT INTO sectors(sector_id, save_id, world_id, shard_id, half_extents_x, half_extents_y, half_extents_z, activation_radius, player_acceleration, player_max_speed, player_brake_deceleration, player_brake_input_deceleration, player_turn_speed, player_pitch_speed, player_max_pitch, npc_speed, inactive_motion_scale, undock_offset) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)",
+        "INSERT INTO sectors(sector_id, save_id, world_id, shard_id, numeric_sector_id, game_stock_mode, half_extents_x, half_extents_y, half_extents_z, activation_radius, player_acceleration, player_max_speed, player_brake_deceleration, player_brake_input_deceleration, player_turn_speed, player_pitch_speed, player_max_pitch, npc_speed, inactive_motion_scale, undock_offset) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20)",
         rusqlite::params![
             snapshot.sector.sector_id,
             metadata.save_id,
             metadata.world_id,
             metadata.shard_id,
+            i64::from(snapshot.sector.numeric_sector_id),
+            i64::from(snapshot.sector.game_stock_mode),
             blob(half.x),
             blob(half.y),
             blob(half.z),

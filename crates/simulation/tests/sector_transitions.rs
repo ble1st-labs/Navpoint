@@ -139,9 +139,18 @@ fn transition_preserves_player_state_and_unloads_the_old_sector() {
 }
 
 #[test]
-fn jump_back_restores_the_home_content() {
+fn jump_back_preserves_home_content_and_stock() {
     let mut world = game_world();
     let first_sector = world.resource::<TestSector>().clone();
+    // Consume 7 ore from home station 0 before leaving.
+    {
+        let mut inv = world
+            .get::<navpoint_simulation::StationInventory>(first_sector.stations[0])
+            .unwrap()
+            .clone();
+        inv.cargo.remove(&ORE_CARGO, 7.0).expect("remove ore");
+        world.entity_mut(first_sector.stations[0]).insert(inv);
+    }
 
     place_player_at_gate(&mut world);
     step(&mut world);
@@ -157,17 +166,93 @@ fn jump_back_restores_the_home_content() {
     for entity in first_sector.stations.iter().chain(&first_sector.npcs) {
         assert!(!back.stations.contains(entity) && !back.npcs.contains(entity));
     }
-    // Game stock was re-applied to the restored stations.
-    for station in &back.stations {
-        assert_eq!(
-            world
-                .get::<navpoint_simulation::StationInventory>(*station)
-                .unwrap()
-                .cargo
-                .quantity(&ORE_CARGO),
-            20.0
-        );
+    // Station 0 stock must NOT reset to 20.0 after returning.
+    assert_eq!(
+        world
+            .get::<navpoint_simulation::StationInventory>(back.stations[0])
+            .unwrap()
+            .cargo
+            .quantity(&ORE_CARGO),
+        13.0
+    );
+}
+
+#[test]
+fn npc_trader_buys_in_home_and_sells_in_inactive_blue_sector() {
+    let mut world = game_world();
+    let home = world.resource::<TestSector>().clone();
+    let initial_home_ore = world
+        .get::<navpoint_simulation::StationInventory>(home.stations[0])
+        .unwrap()
+        .cargo
+        .quantity(&ORE_CARGO);
+    assert_eq!(initial_home_ore, 20.0);
+
+    // Run enough fixed steps (at 60 Hz) for the trader to buy 5 ore in HOME,
+    // fly to the gate, jump into the inactive BLUE sector, sell 5 ore there,
+    // and return to HOME.
+    let mut bought = false;
+    let mut sold = false;
+    let mut jumped_out = false;
+    let mut jumped_back = false;
+    for _ in 0..3000 {
+        step(&mut world);
+        let events = world.resource::<SimulationEvents>().items.clone();
+        for event in events {
+            match event {
+                SimulationEvent::NpcTrade {
+                    sector: HOME_SECTOR,
+                    bought: true,
+                    quantity: 5.0,
+                    ..
+                } => bought = true,
+                SimulationEvent::NpcTrade {
+                    sector: BLUE_SECTOR,
+                    bought: false,
+                    quantity: 5.0,
+                    ..
+                } => sold = true,
+                SimulationEvent::NpcSectorTransition {
+                    from: HOME_SECTOR,
+                    to: BLUE_SECTOR,
+                } => jumped_out = true,
+                SimulationEvent::NpcSectorTransition {
+                    from: BLUE_SECTOR,
+                    to: HOME_SECTOR,
+                } => jumped_back = true,
+                _ => {}
+            }
+        }
+        if bought && sold && jumped_out && jumped_back {
+            break;
+        }
     }
+    assert!(bought, "trader should buy ore in HOME_SECTOR");
+    assert!(jumped_out, "trader should jump from HOME to BLUE");
+    assert!(sold, "trader should sell ore in inactive BLUE_SECTOR");
+    assert!(jumped_back, "trader should jump back from BLUE to HOME");
+
+    // Inactive BLUE sector was simulated while not displayed.
+    let store = world.resource::<navpoint_simulation::SectorStore>();
+    let blue_state = store
+        .sectors
+        .get(&BLUE_SECTOR)
+        .expect("BLUE_SECTOR stored in SectorStore");
+    assert!(blue_state.tick > 0, "inactive sector tick must advance");
+    assert!(
+        blue_state.stations[0].inventory.cargo.quantity(&ORE_CARGO) >= 25.0,
+        "blue station should hold sold ore"
+    );
+    let current_home = world.resource::<TestSector>().clone();
+    assert!(
+        world
+            .get::<navpoint_simulation::StationInventory>(current_home.stations[0])
+            .unwrap()
+            .cargo
+            .quantity(&ORE_CARGO)
+            <= 15.0,
+        "home station ore must stay reduced after trader bought it"
+    );
 }
 
 #[test]

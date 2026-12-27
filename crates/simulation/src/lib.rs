@@ -181,7 +181,7 @@ impl From<ControlInput> for ShipControlInput {
     }
 }
 
-#[derive(Resource, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Resource, Debug, Clone, Copy, PartialEq)]
 pub enum SimulationEvent {
     Docked {
         station: Entity,
@@ -198,6 +198,21 @@ pub enum SimulationEvent {
     },
     /// The resident sector changed from `from` to `to` through a jumpgate.
     SectorTransition {
+        from: u32,
+        to: u32,
+    },
+    /// An NPC trader bought (`bought == true`) or sold (`bought == false`)
+    /// cargo at a station in `sector`.
+    NpcTrade {
+        npc: Entity,
+        station: Entity,
+        sector: u32,
+        cargo_id: &'static str,
+        quantity: f32,
+        bought: bool,
+    },
+    /// An NPC trader jumped from `from` to `to` through a jumpgate.
+    NpcSectorTransition {
         from: u32,
         to: u32,
     },
@@ -286,6 +301,7 @@ pub fn spawn_test_sector(world: &mut World) {
     world.init_resource::<CommandQueue>();
     world.init_resource::<CommandResults>();
     world.insert_resource(GameStockMode(false));
+    world.insert_resource(SectorStore::default());
 
     let player = world
         .spawn((
@@ -320,6 +336,9 @@ pub fn spawn_game_sector(world: &mut World) {
     initialize_ship_runtime(world, sector.player, &SCOUT_SHIP_CLASS);
     for station in &sector.stations {
         apply_game_stock(world, *station);
+    }
+    if let Some(&trader_npc) = sector.npcs.first() {
+        attach_default_trader(world, trader_npc);
     }
 }
 
@@ -468,6 +487,7 @@ pub fn step(world: &mut World) {
     update_activity(world, &sector, config, &registry.npcs);
     update_npcs(world, config, bounds, &registry.npcs);
     update_escape_pods(world, config, bounds, &registry.npcs);
+    advance_npc_traders_and_inactive_sectors(world, config, bounds);
 
     // 9. One-shot input reset, independently per ship and on the legacy
     // resource.  Explicit weapon triggers are persistent until their own FIFO
@@ -639,7 +659,9 @@ fn update_activity(
     let activation_radius_squared = config.activation_radius * config.activation_radius;
 
     for entity in npcs.iter().copied() {
-        if world.get::<EscapePodEjected>(entity).is_some() {
+        if world.get::<EscapePodEjected>(entity).is_some()
+            || world.get::<NpcTrader>(entity).is_some()
+        {
             continue;
         }
         let activity = if position(world, entity).distance_squared(player_position)
@@ -657,7 +679,9 @@ fn update_activity(
 
 fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: &[Entity]) {
     for entity in npcs.iter().copied() {
-        if world.get::<EscapePodEjected>(entity).is_some() {
+        if world.get::<EscapePodEjected>(entity).is_some()
+            || world.get::<NpcTrader>(entity).is_some()
+        {
             continue;
         }
         let current_position = position(world, entity);

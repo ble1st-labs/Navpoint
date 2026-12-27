@@ -326,13 +326,45 @@ fn log_events(world: &mut World) {
                     target: "navpoint::simulation",
                     from,
                     to,
-                    "Sector transition; previous sector unloaded, target sector simulated"
+                    "Sector transition; previous sector stored, target sector loaded"
                 );
                 // Targets selected in the previous sector are gone with it;
                 // the simulation already cleared every hardpoint target.
                 if let Some(mut targets) = world.get_resource_mut::<actions::TargetControlState>() {
                     targets.selected = None;
                 }
+            }
+            navpoint_simulation::SimulationEvent::NpcTrade {
+                npc,
+                station,
+                sector,
+                cargo_id,
+                quantity,
+                bought,
+            } => {
+                let action = if bought { "bought" } else { "sold" };
+                info!(
+                    target: "navpoint::simulation",
+                    ?npc,
+                    ?station,
+                    sector,
+                    cargo_id,
+                    quantity,
+                    action,
+                    "NPC trader completed cargo trade"
+                );
+            }
+            navpoint_simulation::SimulationEvent::NpcSectorTransition { from, to } => {
+                info!(
+                    target: "navpoint::simulation",
+                    from,
+                    to,
+                    "NPC trader jumped across jumpgate"
+                );
+                // Trigger an idempotent visual pass so NPCs arriving in the
+                // active sector get meshes immediately.
+                models::spawn_models(world);
+                hardpoint_view::spawn_hardpoint_views(world);
             }
         }
     }

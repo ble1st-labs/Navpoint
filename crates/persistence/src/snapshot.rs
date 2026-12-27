@@ -4,7 +4,7 @@ use bevy_ecs::prelude::World;
 use bevy_math::Vec3;
 use navpoint_simulation::{
     Activity, CargoHold, CargoStack, CombatEvents, CommandQueue, CommandResults, ConsumerId,
-    ControlInput, EnergyPriority, EnergyState, FIXED_DELTA_SECONDS, ModuleInstance,
+    ControlInput, EnergyPriority, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, ModuleInstance,
     ModuleInventory, NpcShip, PlayerShip, Position, SectorBounds, SectorRegistry, ShipControlInput,
     ShipState, SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
     StationHull, StationInventory, StationModuleInventory, StationTrade, TestSector, Velocity,
@@ -59,6 +59,7 @@ pub struct M2Snapshot {
     pub(crate) sector: SectorSnapshot,
     pub(crate) entities: Vec<EntitySnapshot>,
     pub(crate) commands: Vec<CommandSnapshot>,
+    pub(crate) inactive_sectors_blob: Vec<u8>,
 }
 
 impl M2Snapshot {
@@ -78,6 +79,8 @@ impl M2Snapshot {
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct SectorSnapshot {
     pub sector_id: String,
+    pub numeric_sector_id: u32,
+    pub game_stock_mode: bool,
     pub half_extents: Vec3Bits,
     pub config: ConfigSnapshot,
 }
@@ -906,15 +909,21 @@ pub fn capture_m2_snapshot(
         })
         .collect::<Result<Vec<_>>>()?;
 
+    let game_stock_mode = world
+        .get_resource::<GameStockMode>()
+        .is_some_and(|mode| mode.0);
     Ok(M2Snapshot {
         metadata: normalized_metadata,
         sector: SectorSnapshot {
             sector_id: metadata.sector_id.clone(),
+            numeric_sector_id: sector.id,
+            game_stock_mode,
             half_extents: Vec3Bits::new(bounds.half_extents),
             config: ConfigSnapshot::capture(&config),
         },
         entities,
         commands,
+        inactive_sectors_blob: crate::inactive::capture_inactive_sectors_blob(world),
     })
 }
 
@@ -1550,14 +1559,14 @@ fn validate_legacy_and_registry_order(entities: &[EntitySnapshot]) -> Result<()>
             "exactly one legacy player is required".to_string(),
         ));
     }
-    for (role, expected) in [(LegacyRole::Station, 3), (LegacyRole::Npc, 2)] {
+    for role in [LegacyRole::Station, LegacyRole::Npc] {
         let mut ordinals = entities
             .iter()
             .filter(|entity| entity.legacy_role == role)
             .map(|entity| entity.legacy_ordinal)
             .collect::<Vec<_>>();
         ordinals.sort();
-        let expected = (0..expected).map(Some).collect::<Vec<_>>();
+        let expected = (0..ordinals.len()).map(Some).collect::<Vec<_>>();
         if ordinals != expected {
             return Err(PersistenceError::InvalidState(format!(
                 "legacy {} ordinals are incomplete",

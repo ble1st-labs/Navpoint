@@ -3,7 +3,7 @@ use std::collections::{BTreeSet, VecDeque};
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
     ActiveSector, CargoHold, CombatEvents, CommandQueue, CommandResults, ConsumerId, ConsumerState,
-    DockedTo, EnergyState, FIXED_DELTA_SECONDS, HOME_SECTOR, Heading, ModuleInstance,
+    DockedTo, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, Heading, ModuleInstance,
     ModuleInventory, NpcShip, PlayerShip, Position, ProductionRuntime, RepairRuntime, RepairTarget,
     SectorBounds, SectorGeneration, SectorRegistry, ShipControlInput, SimulationEvents, Station,
     StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInstance,
@@ -652,16 +652,16 @@ fn restore_resources(
         }
     }
 
-    // The M2 snapshot format does not persist the resident numeric sector id
-    // yet, so a restore always reconstructs the home sector.  Prototype
-    // jumpgates are static infrastructure and are re-derived deterministically
-    // from the sector id instead of being snapshot entities.
+    // Reconstruct the exact persisted numeric sector id and GameStockMode.
+    // Prototype jumpgates are static infrastructure and are re-derived
+    // deterministically from the sector id instead of being snapshot entities.
+    let sector_id = snapshot.sector.numeric_sector_id;
     let stations = legacy_entities(ids, &snapshot.entities, LegacyRole::Station)?;
     let npcs = legacy_entities(ids, &snapshot.entities, LegacyRole::Npc)?;
     let player_entity = resolve_entity(ids, &player.entity_id)?;
-    let gates = spawn_gates_for_sector(world, HOME_SECTOR);
+    let gates = spawn_gates_for_sector(world, sector_id);
     let test_sector = TestSector {
-        id: HOME_SECTOR,
+        id: sector_id,
         player: player_entity,
         stations,
         npcs,
@@ -689,8 +689,12 @@ fn restore_resources(
     });
     world.insert_resource(snapshot.sector.config.restore());
     world.insert_resource(legacy_input.restore());
+    let sector_store =
+        crate::inactive::restore_inactive_sectors_blob(&snapshot.inactive_sectors_blob)?;
     world.insert_resource(test_sector);
-    world.insert_resource(ActiveSector(HOME_SECTOR));
+    world.insert_resource(ActiveSector(sector_id));
+    world.insert_resource(GameStockMode(snapshot.sector.game_stock_mode));
+    world.insert_resource(sector_store);
     world.insert_resource(SectorGeneration(1));
     world.insert_resource(registry);
     world.insert_resource(CommandQueue { commands });
