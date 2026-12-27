@@ -174,7 +174,10 @@ def _setup_render(collection, objects, view: str, output: Path, width: int, heig
     scene.render.image_settings.compression = 45
     scene.render.film_transparent = False
     scene.render.filepath = str(output)
-    scene.view_settings.view_transform = "AgX"
+    try:
+        scene.view_settings.view_transform = "AgX"
+    except TypeError:
+        scene.view_settings.view_transform = "Standard"
     scene.view_settings.exposure = 0.7
     try:
         scene.view_settings.look = "AgX - Medium High Contrast"

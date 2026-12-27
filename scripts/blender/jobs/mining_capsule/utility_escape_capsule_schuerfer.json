@@ -69,8 +69,16 @@
         ],
         "properties": {
           "anchor_type": "escape_capsule",
-          "debug_label": "ESC",
-          "interface_id": "SchuerferBridgeCapsule.Interface.V1",
+          "catalog_proposal": "SchuerferBridgeCapsule.Interface.V1",
+          "debug_label": "E0",
+          "debug_material": "debug_fixed",
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "separation_status": "preliminary_graybox_review_not_simulation",
+          "source_path": "docs/escape-capsules.md",
           "transform_source": "catalog_proposal"
         }
       }

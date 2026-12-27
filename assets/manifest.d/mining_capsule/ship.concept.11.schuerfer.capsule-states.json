@@ -1,0 +1,415 @@
+{
+  "asset_id": "ship.concept.11.schuerfer",
+  "attached": {
+    "asset_id": "ship.concept.11.schuerfer",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            8.399999618530273,
+            5.230000019073486,
+            24.989999771118164
+          ],
+          "min": [
+            -8.399999618530273,
+            -1.5,
+            -24.799999237060547
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 101,
+        "contact_kind_counts": {
+          "embedded_volume": 11,
+          "surface_contact": 2,
+          "surface_intersection": 88
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 49
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            8.399999618530273,
+            5.230000019073486,
+            24.989999771118164
+          ],
+          "min": [
+            -8.399999618530273,
+            -1.5,
+            -24.799999237060547
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 98,
+        "contact_kind_counts": {
+          "embedded_volume": 10,
+          "surface_intersection": 88
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 47
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            8.399999618530273,
+            5.230000019073486,
+            24.989999771118164
+          ],
+          "min": [
+            -8.399999618530273,
+            -0.8299999237060547,
+            -24.799999237060547
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 47,
+        "contact_kind_counts": {
+          "embedded_volume": 5,
+          "surface_intersection": 42
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 31
+      }
+    },
+    "review_state": "attached",
+    "runtime_export": true,
+    "schema_version": 1,
+    "status": "passed"
+  },
+  "clearance": {
+    "direction_root_local": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "errors": [],
+    "hardpoint_positions_root_local": {
+      "ship.concept.11.schuerfer.T.0": [
+        0.0,
+        3.75,
+        9.5
+      ],
+      "ship.concept.11.schuerfer.U.0": [
+        -4.9,
+        0.35,
+        -21.4
+      ],
+      "ship.concept.11.schuerfer.U.1": [
+        4.9,
+        0.35,
+        -21.4
+      ],
+      "ship.concept.11.schuerfer.U.2": [
+        0.0,
+        1.45,
+        -14.8
+      ]
+    },
+    "obstacle_parts": [
+      "LOD0__HULL__MainBody",
+      "LOD0__HULL__Keel",
+      "LOD0__HULL__IntakeThroat",
+      "LOD0__HULL__SponsorPort",
+      "LOD0__HULL__BridgeStrutPort",
+      "LOD0__HULL__DustShieldPort",
+      "LOD0__HULL__SiloPort",
+      "LOD0__HULL__SiloBandFwdPort",
+      "LOD0__HULL__SiloBandMidPort",
+      "LOD0__HULL__SiloBandAftPort",
+      "LOD0__HULL__RadiatorPort",
+      "LOD0__HULL__EnginePort",
+      "LOD0__HULL__EngineGlowPort",
+      "LOD0__HULL__SternFinPort",
+      "LOD0__HULL__SponsorStbd",
+      "LOD0__HULL__BridgeStrutStbd",
+      "LOD0__HULL__DustShieldStbd",
+      "LOD0__HULL__SiloStbd",
+      "LOD0__HULL__SiloBandFwdStbd",
+      "LOD0__HULL__SiloBandMidStbd",
+      "LOD0__HULL__SiloBandAftStbd",
+      "LOD0__HULL__RadiatorStbd",
+      "LOD0__HULL__EngineStbd",
+      "LOD0__HULL__EngineGlowStbd",
+      "LOD0__HULL__SternFinStbd",
+      "LOD0__HULL__GlacisSensor",
+      "LOD0__BAY__ship.concept.11.schuerfer.T.0__RecessLip",
+      "LOD0__BAY__ship.concept.11.schuerfer.T.0__SlewBearing",
+      "LOD0__BAY__ship.concept.11.schuerfer.T.0__BayFloor",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.0__Backplate",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.0__QuickConnect",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.0__Clamp_L",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.0__Clamp_R",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.1__Backplate",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.1__QuickConnect",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.1__Clamp_L",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.1__Clamp_R",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.2__Backplate",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.2__QuickConnect",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.2__Clamp_L",
+      "LOD0__BAY__ship.concept.11.schuerfer.U.2__Clamp_R"
+    ],
+    "overlaps": [],
+    "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "samples": [
+      {
+        "fraction": 0.25,
+        "offset_root_local": [
+          0.0,
+          1.75,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.5,
+        "offset_root_local": [
+          0.0,
+          3.5,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 0.75,
+        "offset_root_local": [
+          0.0,
+          5.25,
+          0.0
+        ],
+        "overlap_count": 0
+      },
+      {
+        "fraction": 1.0,
+        "offset_root_local": [
+          0.0,
+          7.0,
+          0.0
+        ],
+        "overlap_count": 0
+      }
+    ],
+    "status": "passed",
+    "travel_world_units": 7.0
+  },
+  "collision": {
+    "attached": {
+      "bounds": {
+        "max": [
+          9.0,
+          5.350000381469727,
+          25.5
+        ],
+        "min": [
+          -9.0,
+          -1.7999999523162842,
+          -25.399999618530273
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.11.schuerfer__CoreHull",
+        "COL__ship.concept.11.schuerfer__Prong_Port",
+        "COL__ship.concept.11.schuerfer__Stern_Port",
+        "COL__ship.concept.11.schuerfer__Prong_Stbd",
+        "COL__ship.concept.11.schuerfer__Stern_Stbd",
+        "COL__ship.concept.11.schuerfer__Capsule"
+      ],
+      "review_state": "attached",
+      "status": "passed",
+      "triangles": 72
+    },
+    "separated": {
+      "bounds": {
+        "max": [
+          9.0,
+          5.199999809265137,
+          25.5
+        ],
+        "min": [
+          -9.0,
+          -1.7999999523162842,
+          -25.399999618530273
+        ]
+      },
+      "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
+      "errors": [],
+      "non_manifold_meshes": [],
+      "objects": [
+        "COL__ship.concept.11.schuerfer__CoreHull",
+        "COL__ship.concept.11.schuerfer__Prong_Port",
+        "COL__ship.concept.11.schuerfer__Stern_Port",
+        "COL__ship.concept.11.schuerfer__Prong_Stbd",
+        "COL__ship.concept.11.schuerfer__Stern_Stbd"
+      ],
+      "review_state": "separated",
+      "status": "passed",
+      "triangles": 60
+    }
+  },
+  "errors": [],
+  "proof_limit": "graybox geometry review only; separated collections are not exported as a runtime state",
+  "required_separated_parts": {
+    "missing": [],
+    "parts": {
+      "LOD0": [
+        "LOD0__SEPARATED__Bulkhead",
+        "LOD0__SEPARATED__BulkheadRib_L",
+        "LOD0__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD1": [
+        "LOD1__SEPARATED__Bulkhead",
+        "LOD1__SEPARATED__BulkheadRib_L",
+        "LOD1__SEPARATED__BulkheadRib_R"
+      ],
+      "LOD2": [
+        "LOD2__SEPARATED__Bulkhead"
+      ]
+    },
+    "required": [
+      "SEPARATED__Bulkhead"
+    ],
+    "status": "passed"
+  },
+  "runtime_mechanics_implemented": false,
+  "schema_version": 1,
+  "separated": {
+    "asset_id": "ship.concept.11.schuerfer",
+    "category": "ship",
+    "checks": [
+      "closed_two_manifold_triangle_meshes",
+      "exact_evaluated_duplicate_geometry",
+      "physical_surface_or_embedded_volume_contact_graph",
+      "declared_forward_rear_proposal_zones"
+    ],
+    "contact_tolerance_world_units": 0.01,
+    "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+    "errors": [],
+    "lods": {
+      "LOD0": {
+        "base_bounds": {
+          "max": [
+            8.399999618530273,
+            4.5,
+            24.989999771118164
+          ],
+          "min": [
+            -8.399999618530273,
+            -1.5,
+            -24.799999237060547
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 91,
+        "contact_kind_counts": {
+          "embedded_volume": 11,
+          "surface_contact": 2,
+          "surface_intersection": 78
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 44
+      },
+      "LOD1": {
+        "base_bounds": {
+          "max": [
+            8.399999618530273,
+            4.5,
+            24.989999771118164
+          ],
+          "min": [
+            -8.399999618530273,
+            -1.5,
+            -24.799999237060547
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 92,
+        "contact_kind_counts": {
+          "embedded_volume": 10,
+          "surface_intersection": 82
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 44
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            8.399999618530273,
+            4.400000095367432,
+            24.989999771118164
+          ],
+          "min": [
+            -8.399999618530273,
+            -0.8299999237060547,
+            -24.799999237060547
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 43,
+        "contact_kind_counts": {
+          "embedded_volume": 5,
+          "surface_intersection": 38
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 28
+      }
+    },
+    "review_state": "separated",
+    "runtime_export": false,
+    "schema_version": 1,
+    "source_collections": {
+      "LOD0": "STATE__separated__LOD0__ship.concept.11.schuerfer",
+      "LOD1": "STATE__separated__LOD1__ship.concept.11.schuerfer",
+      "LOD2": "STATE__separated__LOD2__ship.concept.11.schuerfer"
+    },
+    "status": "passed"
+  },
+  "status": "passed"
+}

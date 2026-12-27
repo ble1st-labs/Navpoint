@@ -1,0 +1,455 @@
+{
+  "aliases": [
+    "escape_capsule_schuerfer",
+    "schuerfer_escape_capsule"
+  ],
+  "anchors": [
+    {
+      "anchor_type": "escape_capsule",
+      "catalog_proposal": "SchuerferBridgeCapsule.Interface.V1",
+      "debug_label": "E0",
+      "debug_material": "debug_fixed",
+      "frame": "escape_capsule",
+      "id": "escape_capsule",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "CAPSULE",
+      "role": "anchor",
+      "separation_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "separation_status": "preliminary_graybox_review_not_simulation",
+      "source_path": "docs/escape-capsules.md",
+      "transform_source": "catalog_proposal"
+    }
+  ],
+  "assembly_audit": {
+    "asset_id": "utility.escape_capsule.schuerfer",
+    "category": "utility",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
+  "asset_id": "utility.escape_capsule.schuerfer",
+  "bounds": {
+    "COLLISION": {
+      "max": [
+        1.600000023841858,
+        1.2000000476837158,
+        2.3500001430511475
+      ],
+      "min": [
+        -1.600000023841858,
+        -0.699999988079071,
+        -2.450000047683716
+      ]
+    },
+    "LOD0": {
+      "max": [
+        1.4800000190734863,
+        1.0800000429153442,
+        2.3600001335144043
+      ],
+      "min": [
+        -1.4800000190734863,
+        -0.5600000023841858,
+        -2.299999952316284
+      ]
+    },
+    "LOD1": {
+      "max": [
+        1.4800000190734863,
+        1.0800000429153442,
+        2.200000047683716
+      ],
+      "min": [
+        -1.4800000190734863,
+        -0.5600000023841858,
+        -2.299999952316284
+      ]
+    },
+    "LOD2": {
+      "max": [
+        1.4800000190734863,
+        1.0800000429153442,
+        2.200000047683716
+      ],
+      "min": [
+        -1.4800000190734863,
+        -0.5400000214576721,
+        -2.299999952316284
+      ]
+    },
+    "coordinate_system": "+Y up, -Z forward, +X right",
+    "units": "navpoint_world_units"
+  },
+  "capsule_states": {
+    "asset_id": "utility.escape_capsule.schuerfer",
+    "runtime_mechanics_implemented": false,
+    "schema_version": 1,
+    "standalone": {
+      "asset_id": "utility.escape_capsule.schuerfer",
+      "category": "utility",
+      "checks": [
+        "closed_two_manifold_triangle_meshes",
+        "exact_evaluated_duplicate_geometry",
+        "physical_surface_or_embedded_volume_contact_graph",
+        "declared_forward_rear_proposal_zones"
+      ],
+      "contact_tolerance_world_units": 0.01,
+      "coordinate_system": "+Y up, -Z forward, +X right; root-local World Units",
+      "errors": [],
+      "lods": {
+        "LOD0": {
+          "base_bounds": {
+            "max": [
+              1.4800000190734863,
+              1.0800000429153442,
+              2.3600001335144043
+            ],
+            "min": [
+              -1.4800000190734863,
+              -0.5600000023841858,
+              -2.299999952316284
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 9,
+          "contact_kind_counts": {
+            "surface_intersection": 9
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 8
+        },
+        "LOD1": {
+          "base_bounds": {
+            "max": [
+              1.4800000190734863,
+              1.0800000429153442,
+              2.200000047683716
+            ],
+            "min": [
+              -1.4800000190734863,
+              -0.5600000023841858,
+              -2.299999952316284
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 7,
+          "contact_kind_counts": {
+            "surface_intersection": 7
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 6
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              1.4800000190734863,
+              1.0800000429153442,
+              2.200000047683716
+            ],
+            "min": [
+              -1.4800000190734863,
+              -0.5400000214576721,
+              -2.299999952316284
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 3,
+          "contact_kind_counts": {
+            "surface_intersection": 3
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 4
+        }
+      },
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "status": "passed"
+  },
+  "category": "utility",
+  "collision": {
+    "export_mode": "separate_*_collision.glb",
+    "parts": [
+      {
+        "modifiers": [
+          "EXPORT_Triangulate"
+        ],
+        "name": "COL__utility.escape_capsule.schuerfer__Capsule",
+        "triangles": 12,
+        "vertices": 8
+      }
+    ],
+    "preview": "separate edge-wire proof; never solid in visible previews",
+    "runtime_file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer_collision.glb",
+    "runtime_usage": "collision_only_not_visible_render_geometry",
+    "sha256": "1a564592c1cab3ee4ff95e6d6c1a96a94bfd192b8f15f124d7eb843fb4e6b209",
+    "triangles": 12
+  },
+  "content_hash": "adf978ea8c4f7310087f5886c9bcfedc3ae2b6d8c98d0288a96756c5ec6f1136",
+  "content_hash_algorithm": "SHA-256",
+  "design": {
+    "features": [],
+    "gameplay_values_inferred_from_optics": false,
+    "notes": [
+      "Eigenständiges Review-/Schnittstellenasset derselben Brücken-Rettungskapsel (keine zweite extern montierte Kapsel).",
+      "Gemeinsame Builderfunktion build_capsule_geometry und identische Schnittstellen-ID SchuerferBridgeCapsule.Interface.V1.",
+      "Geschlossene Zweimannigfaltigkeits-Geometrie, Hazard-Orange-Rettungsmarkierungen, getönte opake Sensor-/Canopy-Optik (Roughness 0.14), eigene LOD0-LOD2 und Kollisionshülle.",
+      "Anker bleibt kanonisch -Z; +Y ist nur die vorläufige schiffseitige Trennrichtungsannahme."
+    ]
+  },
+  "generator": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/mining_capsule/utility_escape_capsule_schuerfer.json",
+  "generator_version": 1,
+  "hardpoints": [],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md und docs/escape-capsules.md.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lod": {
+    "LOD0": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod0.glb",
+      "sha256": "adf978ea8c4f7310087f5886c9bcfedc3ae2b6d8c98d0288a96756c5ec6f1136",
+      "triangles": 728,
+      "vertices": 380
+    },
+    "LOD1": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod1.glb",
+      "sha256": "18dec1c378a068075ade978601b5681c61454d6f46e44f7e06e1dd842e62aeeb",
+      "triangles": 240,
+      "vertices": 132
+    },
+    "LOD2": {
+      "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
+      "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod2.glb",
+      "sha256": "5e4bb341253617ca3836f197dd119775936e4fbf697bc8e9f147e3530abc89b6",
+      "triangles": 184,
+      "vertices": 100
+    }
+  },
+  "materials": {
+    "atlas": null,
+    "items": [
+      {
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.58,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.44
+      },
+      {
+        "base_color_hex": "#E07E20",
+        "emission_strength": 0.0,
+        "metallic": 0.12,
+        "name": "NP_HazardOrange",
+        "role": "hazard",
+        "roughness": 0.52
+      },
+      {
+        "base_color_hex": "#1F5B78",
+        "emission_strength": 0.28,
+        "metallic": 0.55,
+        "name": "NP_SensorGlass",
+        "role": "sensor",
+        "roughness": 0.14
+      },
+      {
+        "base_color_hex": "#8A8271",
+        "emission_strength": 0.0,
+        "metallic": 0.16,
+        "name": "NP_UtilitySand",
+        "role": "sand",
+        "roughness": 0.72
+      }
+    ],
+    "textures": [],
+    "uv_note": "Untextured constant PBR materials; no textured UVs required."
+  },
+  "mounts": [],
+  "muzzles": [],
+  "output": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod0.glb",
+  "outputs": [
+    {
+      "bytes": 50812,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD0",
+      "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod0.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 4,
+      "sha256": "adf978ea8c4f7310087f5886c9bcfedc3ae2b6d8c98d0288a96756c5ec6f1136",
+      "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
+      "source_part_count": 8
+    },
+    {
+      "bytes": 19328,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD1",
+      "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod1.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 4,
+      "sha256": "18dec1c378a068075ade978601b5681c61454d6f46e44f7e06e1dd842e62aeeb",
+      "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
+      "source_part_count": 6
+    },
+    {
+      "bytes": 14932,
+      "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
+      "lod": "LOD2",
+      "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod2.glb",
+      "role": "visible",
+      "runtime_mesh_nodes": 3,
+      "sha256": "5e4bb341253617ca3836f197dd119775936e4fbf697bc8e9f147e3530abc89b6",
+      "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
+      "source_part_count": 4
+    },
+    {
+      "bytes": 2540,
+      "derivation": "separate coarse collision nodes; no join",
+      "lod": "COLLISION",
+      "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer_collision.glb",
+      "role": "collision",
+      "runtime_mesh_nodes": 1,
+      "sha256": "1a564592c1cab3ee4ff95e6d6c1a96a94bfd192b8f15f124d7eb843fb4e6b209",
+      "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
+      "source_part_count": 1
+    }
+  ],
+  "pivots": [],
+  "previews": [
+    {
+      "bytes": 265111,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.three_quarter.png",
+      "review_state": "attached",
+      "sha256": "0d9ecdb822758fa0ac00b8a2c3467ce84a0c7d140ee885d16307e339ad597e0e",
+      "source": [
+        "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
+      ],
+      "view": "three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 248063,
+      "collision_display": "not_included",
+      "height": 480,
+      "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.side.png",
+      "review_state": "attached",
+      "sha256": "1921eef3e683ce544157556510c5e4ddf56a719fa92c072dc363a51a1c655669",
+      "source": [
+        "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 202756,
+      "collision_display": "collision_only_edge_wire",
+      "hardpoint_labels": "separate_debug_hardpoints_preview",
+      "height": 480,
+      "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.debug_collision.png",
+      "review_state": "attached",
+      "sha256": "1af594690c215ac457a1d6306ed34b0a832d2057f8e2ed458f27b6e33c8e03e8",
+      "source": [
+        "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
+      ],
+      "view": "debug_collision",
+      "visible_hull_display": "omitted",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640,
+      "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
+    }
+  ],
+  "recess_audit": [],
+  "schema_version": 1,
+  "simulation_note": "Kein ModuleDefinition-, Hardpoint-, Mount- oder Runtime-Eintrag. Eigenständiges Review-/Schnittstellenasset derselben Rettungskapsel wie in ship.concept.11.schuerfer.",
+  "simulation_refs": [],
+  "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
+  "source_editability": {
+    "collision_objects": [
+      "COL__utility.escape_capsule.schuerfer__Capsule"
+    ],
+    "construction_objects": [],
+    "destructive_join_used": false,
+    "destructive_modifier_apply_used": false,
+    "frames": [
+      {
+        "name": "ASSET__utility.escape_capsule.schuerfer",
+        "role": "asset_root"
+      },
+      {
+        "name": "ASSET__utility.escape_capsule.schuerfer",
+        "role": "asset_root"
+      },
+      {
+        "name": "CAPSULE",
+        "role": "capsule_assembly"
+      },
+      {
+        "name": "escape_capsule",
+        "role": "anchor"
+      }
+    ],
+    "mesh_object_transforms_applied": true,
+    "separate_mesh_parts": 22,
+    "shared_mesh_datablocks": [],
+    "single_editable_source_per_asset": true,
+    "unapplied_bevel_modifiers": 5,
+    "unapplied_recess_boolean_modifiers": 0,
+    "unapplied_triangulate_modifiers": 22
+  },
+  "source_sha256": "5938ac7f758fe53a9f316d824bd7836218ae1da3ec83e87772838168148dfb4f",
+  "status": "graybox",
+  "validation_schema_version": 1,
+  "verification": {
+    "automated_validation": "see verification.json",
+    "device_tested": false,
+    "headless_build": "passed",
+    "parent_review": "pending",
+    "persistent_source_check": "see source-verification.json",
+    "runtime_tested": false,
+    "runtime_verified": false,
+    "visual_self_review": "see visual-review.json"
+  }
+}

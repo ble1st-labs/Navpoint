@@ -3,15 +3,17 @@
     "reference",
     "weapons",
     "scout_capsule",
-    "skyboxes"
+    "skyboxes",
+    "mining_capsule"
   ],
   "manifests": [
     "assets/manifest.d/reference/manifest.json",
     "assets/manifest.d/weapons/manifest.json",
     "assets/manifest.d/scout_capsule/manifest.json",
-    "assets/manifest.d/skyboxes/manifest.json"
+    "assets/manifest.d/skyboxes/manifest.json",
+    "assets/manifest.d/mining_capsule/manifest.json"
   ],
-  "note": "Aktiver Index für 28 Waffen in zwei Gruppen sowie zwei Graybox-Piloten in scout_capsule. Die 33 älteren Schiffe sind unverändert als Graybox-/Review-Historie unter assets/assets-old/ archiviert; kein Runtime- oder Geräteverifikationsstatus wird abgeleitet.",
+  "note": "Aktiver Index für 28 Waffen in zwei Gruppen, zwei Graybox-Piloten in scout_capsule, 24 prozedurale Skyboxen in skyboxes sowie das Schürfschiff-Konzept mit Rettungskapsel in mining_capsule (Graybox). Die 33 älteren Schiffe sind unverändert als Graybox-/Review-Historie unter assets/assets-old/ archiviert; kein Runtime- oder Geräteverifikationsstatus wird abgeleitet.",
   "archived": {
     "assets": "assets/assets-old",
     "jobs": "scripts/blender/jobs-old",
