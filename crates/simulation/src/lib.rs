@@ -421,6 +421,33 @@ impl NpcRandomNav {
     }
 }
 
+/// Spawn one stationary target NPC ship of `class` at `position` (zero
+/// velocity, degenerate `[position, position]` waypoints) for shield/combat
+/// testing.
+pub fn spawn_stationary_target_npc(
+    world: &mut World,
+    class: &'static ShipClassDefinition,
+    position: Vec3,
+) -> Entity {
+    let entity = world
+        .spawn((
+            Position(position),
+            Velocity(Vec3::ZERO),
+            Heading::new(0.0, 0.0),
+            NpcShip {
+                waypoints: [position, position],
+                target_index: 0,
+                arrival_radius: 18.0,
+            },
+            Activity::Active,
+        ))
+        .id();
+    initialize_ship_runtime(world, entity, class);
+    register_npc_entity(world, entity);
+    world.resource_mut::<TestSector>().npcs.push(entity);
+    entity
+}
+
 /// Spawn `count` autonomous test NPC ships that continuously fly toward
 /// deterministic random 3D waypoints inside [`SectorBounds`].
 pub fn spawn_random_nav_npcs(world: &mut World, count: usize, seed: u64) -> Vec<Entity> {

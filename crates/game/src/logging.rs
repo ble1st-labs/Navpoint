@@ -753,6 +753,7 @@ pub(crate) fn drain_m2_events(
     mut events: ResMut<CombatEvents>,
     mut feedback: ResMut<CommandFeedback>,
     mut beams: Option<ResMut<crate::combat_beams::PendingWeaponBeams>>,
+    mut shield_hits: Option<ResMut<crate::shield_view::PendingShieldHits>>,
 ) {
     drain_command_results(&mut results, &mut feedback);
     for event in events.items.drain(..) {
@@ -760,6 +761,16 @@ pub(crate) fn drain_m2_events(
             && let Some(queue) = beams.as_deref_mut()
         {
             queue.shots.push(*shot);
+        }
+        if let CombatEvent::ShieldDamaged {
+            target, collapsed, ..
+        } = &event
+            && let Some(queue) = shield_hits.as_deref_mut()
+        {
+            queue.hits.push(crate::shield_view::ShieldHitNotice {
+                target: *target,
+                collapsed: *collapsed,
+            });
         }
         log_combat_event(event);
     }

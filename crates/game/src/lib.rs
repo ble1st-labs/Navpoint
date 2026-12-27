@@ -17,6 +17,7 @@ mod screen_tests;
 mod screens;
 mod settings;
 mod settings_store;
+mod shield_view;
 mod skybox;
 mod weapon_assets;
 mod zoom;
@@ -147,6 +148,7 @@ pub fn main() {
         .add_plugins(hardpoint_view::HardpointViewPlugin)
         .init_resource::<combat_beams::PendingWeaponBeams>()
         .init_resource::<combat_beams::ActiveCombatBeams>()
+        .init_resource::<shield_view::PendingShieldHits>()
         .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
         .add_systems(Startup, (setup, logging::log_startup).chain())
         .add_systems(FixedUpdate, step_simulation.run_if(screens::in_sector))
@@ -177,6 +179,7 @@ pub fn main() {
                     actions::reapply_target_after_mount.run_if(screens::in_sector),
                     logging::drain_m2_events.run_if(screens::in_sector),
                     combat_beams::sync_combat_beams.run_if(screens::in_sector),
+                    shield_view::sync_shield_bubbles.run_if(screens::in_sector),
                     // Ejection feedback is applied after older command results so
                     // they cannot overwrite the newest EJECT outcome in the HUD.
                     log_events.run_if(screens::in_sector),

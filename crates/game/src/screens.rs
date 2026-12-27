@@ -154,8 +154,23 @@ pub(crate) fn apply_screen_request(world: &mut World) {
 
 fn initialize_sector(world: &mut World) {
     spawn_game_sector(world);
-    // Test batch of 100 autonomous ships; 20 roam across HOME/BLUE/AMBER gates.
-    navpoint_simulation::spawn_roaming_random_nav_npcs(world, 100, 20, 0x4E41_5650_0000_0100);
+    // 3 stationary test ships ahead of the Scout spawn (-180, 0, 140) so
+    // 360° shield absorption, collapse, recharge, and turret fire can be tested.
+    navpoint_simulation::spawn_stationary_target_npc(
+        world,
+        &navpoint_simulation::SCOUT_SHIP_CLASS,
+        Vec3::new(-225.0, 0.0, 25.0),
+    );
+    navpoint_simulation::spawn_stationary_target_npc(
+        world,
+        &navpoint_simulation::STANDARD_SHIP_CLASS,
+        Vec3::new(-180.0, 0.0, 20.0),
+    );
+    navpoint_simulation::spawn_stationary_target_npc(
+        world,
+        &navpoint_simulation::HAULER_SHIP_CLASS,
+        Vec3::new(-125.0, 18.0, 25.0),
+    );
     // Visuals and hardpoint views are presented by `present_sector` on the
     // first in-sector frame (the simulation bumped SectorGeneration).
     logging::log_sector_initialized(world);
