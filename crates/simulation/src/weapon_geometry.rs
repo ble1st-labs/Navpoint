@@ -7,7 +7,84 @@
 
 use bevy_math::Vec3;
 
-use crate::definitions::{FiringArc, direction_from_local_yaw_pitch, local_yaw_pitch};
+use crate::definitions::{FiringArc, LocalAabb, direction_from_local_yaw_pitch, local_yaw_pitch};
+
+/// Small clearance margin along a firing ray before checking own-ship
+/// occlusion so a flush-mounted turret base never falsely occludes itself.
+const SELF_OCCLUSION_MIN_T: f32 = 0.35;
+/// Radial beam/barrel safety inflation (world units) for own-ship occlusion.
+const SELF_OCCLUSION_INFLATION: f32 = 0.25;
+
+/// Deterministic ray-vs-AABB intersection in ship-local coordinates.
+/// Returns `true` when the segment from `origin + direction * SELF_OCCLUSION_MIN_T`
+/// to `origin + direction * max_distance` intersects the inflated `aabb`.
+pub fn ray_intersects_local_aabb(
+    origin: Vec3,
+    direction: Vec3,
+    max_distance: f32,
+    aabb: LocalAabb,
+    inflation: f32,
+) -> bool {
+    let dir = direction.normalize_or_zero();
+    if dir == Vec3::ZERO || !max_distance.is_finite() || max_distance <= SELF_OCCLUSION_MIN_T {
+        return false;
+    }
+    let pad = if inflation.is_finite() && inflation > 0.0 {
+        inflation
+    } else {
+        0.0
+    };
+    let min = aabb.min - Vec3::splat(pad);
+    let max = aabb.max + Vec3::splat(pad);
+    let mut t_min = SELF_OCCLUSION_MIN_T;
+    let mut t_max = max_distance;
+    for axis in 0..3 {
+        let o = origin[axis];
+        let d = dir[axis];
+        let b_min = min[axis];
+        let b_max = max[axis];
+        if d.abs() < 1e-8 {
+            if o < b_min || o > b_max {
+                return false;
+            }
+        } else {
+            let inv_d = 1.0 / d;
+            let mut t1 = (b_min - o) * inv_d;
+            let mut t2 = (b_max - o) * inv_d;
+            if t1 > t2 {
+                core::mem::swap(&mut t1, &mut t2);
+            }
+            t_min = t_min.max(t1);
+            t_max = t_max.min(t2);
+            if t_min > t_max {
+                return false;
+            }
+        }
+    }
+    t_max > SELF_OCCLUSION_MIN_T && t_min <= t_max
+}
+
+/// Returns `true` when a ship-local firing ray from `muzzle_local` along
+/// `direction_local` intersects any own-ship occlusion box before `distance`.
+pub fn direction_occluded_by_self(
+    muzzle_local: Vec3,
+    direction_local: Vec3,
+    distance: f32,
+    boxes: &[LocalAabb],
+) -> bool {
+    if boxes.is_empty() {
+        return false;
+    }
+    boxes.iter().any(|&aabb| {
+        ray_intersects_local_aabb(
+            muzzle_local,
+            direction_local,
+            distance,
+            aabb,
+            SELF_OCCLUSION_INFLATION,
+        )
+    })
+}
 
 /// Angle between two directions in radians, including a deterministic PI
 /// result for antipodal directions.
@@ -74,13 +151,16 @@ pub fn clamp_direction_to_arc(direction: Vec3, arc: &FiringArc) -> Vec3 {
     } else {
         0.0
     };
-    let pitch_limit = if arc.pitch_half_angle.is_finite() {
-        arc.pitch_half_angle.max(0.0)
-    } else {
-        0.0
-    };
+    let lower_pitch = arc.lower_pitch_bound();
+    let upper_pitch = arc.upper_pitch_bound();
+    let (pitch_min, pitch_max) =
+        if lower_pitch.is_finite() && upper_pitch.is_finite() && lower_pitch <= upper_pitch {
+            (lower_pitch, upper_pitch)
+        } else {
+            (0.0, 0.0)
+        };
     let clamped_yaw = yaw.clamp(-yaw_limit, yaw_limit);
-    let clamped_pitch = pitch.clamp(-pitch_limit, pitch_limit);
+    let clamped_pitch = pitch.clamp(pitch_min, pitch_max);
     let clamped = direction_from_local_yaw_pitch(clamped_yaw, clamped_pitch).normalize_or_zero();
     if clamped == Vec3::ZERO {
         Vec3::NEG_Z
@@ -236,15 +316,18 @@ fn angle_route(current: Vec3, desired: Vec3, arc: &FiringArc) -> AngleRoute {
     } else {
         0.0
     };
-    let pitch_limit = if arc.pitch_half_angle.is_finite() {
-        arc.pitch_half_angle.max(0.0)
-    } else {
-        0.0
-    };
+    let lower_pitch = arc.lower_pitch_bound();
+    let upper_pitch = arc.upper_pitch_bound();
+    let (pitch_min, pitch_max) =
+        if lower_pitch.is_finite() && upper_pitch.is_finite() && lower_pitch <= upper_pitch {
+            (lower_pitch, upper_pitch)
+        } else {
+            (0.0, 0.0)
+        };
     let start_yaw = current_yaw.clamp(-yaw_limit, yaw_limit);
-    let start_pitch = current_pitch.clamp(-pitch_limit, pitch_limit);
+    let start_pitch = current_pitch.clamp(pitch_min, pitch_max);
     let end_yaw = desired_yaw.clamp(-yaw_limit, yaw_limit);
-    let end_pitch = desired_pitch.clamp(-pitch_limit, pitch_limit);
+    let end_pitch = desired_pitch.clamp(pitch_min, pitch_max);
     let direct = AngleRoute {
         start_yaw,
         start_pitch,

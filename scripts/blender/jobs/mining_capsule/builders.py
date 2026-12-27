@@ -29,9 +29,11 @@ def _main_hull_sections() -> list[dict]:
     return [
         # Bow mounting deck cut to immutable miner_utility_2 frame (Y=2.62 -> 5.764 at 2.2x).
         {"z": -15.6, "cy": 1.075, "hx": 2.40, "hy": 2.10, "chamfer": 0.55},
-        {"z": -12.8, "cy": 0.45, "hx": 3.45, "hy": 1.65, "chamfer": 0.85},
+        # Flat bow dorsal terrace (top Y = 2.85 -> 6.27 at 2.2x) for forward 360° turret miner_turret_1!
+        {"z": -12.6, "cy": 0.825, "hx": 3.65, "hy": 2.025, "chamfer": 0.85},
+        {"z": -8.4, "cy": 0.825, "hx": 4.15, "hy": 2.025, "chamfer": 0.95},
         # Sweeping glacis climbing seamlessly into the fixed command bridge crest.
-        {"z": -7.5, "cy": 1.55, "hx": 4.25, "hy": 2.35, "chamfer": 1.15},
+        {"z": -6.8, "cy": 1.75, "hx": 4.35, "hy": 2.45, "chamfer": 1.15},
         {"z": -2.4, "cy": 1.95, "hx": 4.55, "hy": 2.55, "chamfer": 1.25},
         # Smooth step into flat dorsal deck (top Y = 3.75 -> 8.25 at 2.2x) for separate capsule bay & T0!
         {"z": -0.2, "cy": 1.50, "hx": 4.50, "hy": 2.25, "chamfer": 1.12},

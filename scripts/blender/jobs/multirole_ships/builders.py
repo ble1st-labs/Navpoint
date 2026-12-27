@@ -60,10 +60,11 @@ def build_wechselwerk_13(ctx):
 def build_allrounder_14(ctx):
     """14 Allrounder (U): 44u modular freighter keel with integrated bridge & 3 colored cassettes."""
     belly = -2.35
-    # Integrated bridge crest at Z=-14..-7, dropping cleanly to flat T0 deck at Y=3.08 (Z=9..18)!
+    # Flat bow foredeck (Y=2.85 at Z=-20.0..-16.0 for T1), integrated bridge crest at Z=-12..-6.5, flat T0 deck at Y=3.08!
     hull = [
         fc.st(-21.8, -1.65, 1.25, 2.35, chamfer=0.62),
-        fc.st(-16.5, belly, 2.85, 4.65, chamfer=1.05),
+        fc.st(-20.2, belly, 2.85, 4.25, chamfer=0.95),  # flush bow T1 foredeck
+        fc.st(-15.8, belly, 2.85, 4.75, chamfer=1.05),
         fc.st(-12.0, belly, 4.65, 5.25, chamfer=1.15),  # integrated command crest
         fc.st(-6.5, belly, 4.45, 5.45, chamfer=1.20),
         fc.st(-4.0, belly, 3.08, 5.55, chamfer=1.20),   # cassette saddle + flush aft T0 deck

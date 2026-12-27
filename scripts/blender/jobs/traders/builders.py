@@ -51,7 +51,7 @@ def build_karawane_07(ctx):
                 if lod != "LOD2":
                     fc.box(ctx, lod, f"HULL__CouplerCollar_{idx}", (0.0, 0.45, zc + 6.75), (13.3, 4.2, 0.85), mat="dark_steel")
 
-        fc.conduit_pair(ctx, lod, "HULL__TrainConduit", 4.6, 3.85, -18.0, 20.0, 0.32, mat="dark_steel", clamp_mat="hazard", clamps=5)
+        fc.conduit_pair(ctx, lod, "HULL__TrainConduit", 1.7, 3.85, -18.0, 20.0, 0.32, mat="dark_steel", clamp_mat="hazard", clamps=5)
         fc.shrouded_engine_pair(ctx, lod, 3.4, 1.4, 30.6, 1.75, 5.6, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=12, tag="Up")
         fc.shrouded_engine_pair(ctx, lod, 3.4, -1.3, 30.6, 1.75, 5.6, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=12, tag="Lo")
 
@@ -90,7 +90,7 @@ def build_kontor_08(ctx):
             # Outer rub-rail fender along coastal tug hull.
             fc.box(ctx, lod, f"HULL__Fender{tag}", (side * 6.85, 0.2, -2.0), (0.95, 1.35, 24.0), mat="dark_steel", bevel=0.03)
         fc.box(ctx, lod, "HULL__CraneBridge", (0.0, 5.95, -2.8), (13.0, 1.25, 2.5), mat="dark_steel", bevel=0.03)
-        fc.armor_ribs(ctx, lod, "HULL__DeckRib", 2.68, [-13.0, -9.0, -5.0, 0.5, 3.5], 3.4, thickness=0.25, depth=0.85, mat="dark_steel")
+        fc.armor_ribs(ctx, lod, "HULL__DeckRib", 2.68, [-16.2, -9.0, -5.0, 0.5, 3.5], 3.4, thickness=0.25, depth=0.85, mat="dark_steel")
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 6.2, 1.2, 11.0, 19.5, 1.0, 2.2, count=4, fin_mat="dark_steel", base_mat="signal")
 
         fc.shrouded_engine_pair(ctx, lod, 3.1, 0.4, 23.0, 1.85, 5.4, shroud_mat="utility", nozzle_mat="dark_steel", collar_mat="signal", glow_mat="engine", segments=12)

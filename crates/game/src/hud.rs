@@ -17,7 +17,8 @@ use bevy::{
 };
 use navpoint_simulation::{
     CargoHold, DockedTo, EnergyState, ModuleInventory, ModuleType, ORE_CARGO, PlayerShip,
-    ShipState, Station, StationHull, StationInventory, StationModuleInventory, TestSector,
+    ShieldState, ShipState, Station, StationHull, StationInventory, StationModuleInventory,
+    TestSector,
 };
 
 const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
@@ -269,6 +270,7 @@ pub(crate) fn apply_m2_ui_scale(
 type PlayerHudData = (
     Entity,
     &'static ShipState,
+    Option<&'static ShieldState>,
     &'static EnergyState,
     &'static CargoHold,
     &'static ModuleInventory,
@@ -360,7 +362,7 @@ pub(crate) fn update_hud(
     sector: Option<Res<TestSector>>,
     feedback: Option<Res<CommandFeedback>>,
     players: Query<PlayerHudData, With<PlayerShip>>,
-    other_ships: Query<&ShipState, Without<PlayerShip>>,
+    other_ships: Query<(&ShipState, Option<&ShieldState>), Without<PlayerShip>>,
     stations: Query<StationHudData>,
     gates: Query<&navpoint_simulation::JumpGate>,
     mut texts: Query<HudTextData>,
@@ -373,7 +375,8 @@ pub(crate) fn update_hud(
     let Some(sector) = sector.as_deref() else {
         return;
     };
-    let Ok((_entity, state, energy, cargo, inventory, docked)) = players.get(sector.player) else {
+    let Ok((_entity, state, shield, energy, cargo, inventory, docked)) = players.get(sector.player)
+    else {
         return;
     };
 
@@ -388,16 +391,26 @@ pub(crate) fn update_hud(
     {
         let label = target_label(first_target, sector);
         let hull_info = first_target.and_then(|entity| {
-            if let Ok(ship) = other_ships.get(entity) {
+            if let Ok((ship, target_shield)) = other_ships.get(entity) {
                 let pct = if ship.hull_max > 0.0 {
                     (ship.hull / ship.hull_max * 100.0).clamp(0.0, 100.0)
                 } else {
                     0.0
                 };
-                Some(format!(
-                    " HULL {:.0}/{:.0} ({:.0}%)",
-                    ship.hull, ship.hull_max, pct
-                ))
+                if let Some(shd) = target_shield
+                    && shd.max > 0.0
+                {
+                    let shd_pct = (shd.current / shd.max * 100.0).clamp(0.0, 100.0);
+                    Some(format!(
+                        " SHD {:.0}/{:.0} ({:.0}%) HULL {:.0}/{:.0} ({:.0}%)",
+                        shd.current, shd.max, shd_pct, ship.hull, ship.hull_max, pct
+                    ))
+                } else {
+                    Some(format!(
+                        " HULL {:.0}/{:.0} ({:.0}%)",
+                        ship.hull, ship.hull_max, pct
+                    ))
+                }
             } else if let Ok((_, _, _, st_hull)) = stations.get(entity) {
                 let pct = if st_hull.hull_max > 0.0 {
                     (st_hull.hull / st_hull.hull_max * 100.0).clamp(0.0, 100.0)
@@ -454,12 +467,17 @@ pub(crate) fn update_hud(
     } else {
         cargo.used_mass()
     };
+    let shield_text = shield.map_or_else(
+        || "SHD --".to_string(),
+        |s| format!("SHD {:.0}/{:.0}", s.current, s.max),
+    );
     let summary = format!(
-        "SEC {} ({}) -> [{}]\n{} HULL {:.0}/{:.0} | EN {:.0}/{:.0} | PROP {:.2}\nMASS {:.0}/{:.0} | MF {:.3}\nCARGO V {:.0}/{:.0} | M {:.0}/{:.0}\nDOCK {} | TARGET {}",
+        "SEC {} ({}) -> [{}]\n{} {} | HULL {:.0}/{:.0} | EN {:.0}/{:.0} | PROP {:.2}\nMASS {:.0}/{:.0} | MF {:.3}\nCARGO V {:.0}/{:.0} | M {:.0}/{:.0}\nDOCK {} | TARGET {}",
         sector.id,
         navpoint_simulation::sector_name(sector.id),
         gate_links,
         state.class.name.to_uppercase(),
+        shield_text,
         state.hull,
         state.hull_max,
         energy.stored,
@@ -531,7 +549,8 @@ pub(crate) fn update_hud(
                         .repair
                         .target
                         .and_then(|target| {
-                            let (_, state, _, _, inventory, _) = players.get(target.ship).ok()?;
+                            let (_, state, _, _, _, inventory, _) =
+                                players.get(target.ship).ok()?;
                             if let Some(instance_id) = target.target_module {
                                 inventory.module(instance_id).map(|module| {
                                     format!("{:.0}/{:.0}", module.hull, module.hull_max())

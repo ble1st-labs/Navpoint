@@ -27,11 +27,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 138,
+        "contact_edges": 141,
         "contact_kind_counts": {
           "embedded_volume": 5,
-          "surface_contact": 6,
-          "surface_intersection": 127
+          "surface_contact": 7,
+          "surface_intersection": 129
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -39,7 +39,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 83
+        "visible_parts": 86
       },
       "LOD1": {
         "base_bounds": {
@@ -55,11 +55,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 116,
+        "contact_edges": 119,
         "contact_kind_counts": {
           "embedded_volume": 5,
-          "surface_contact": 6,
-          "surface_intersection": 105
+          "surface_contact": 7,
+          "surface_intersection": 107
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -67,7 +67,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 69
+        "visible_parts": 72
       },
       "LOD2": {
         "base_bounds": {
@@ -83,10 +83,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 60,
+        "contact_edges": 62,
         "contact_kind_counts": {
           "surface_contact": 2,
-          "surface_intersection": 58
+          "surface_intersection": 60
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -94,7 +94,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 44
+        "visible_parts": 46
       }
     },
     "review_state": "attached",
@@ -114,6 +114,11 @@
         0.0,
         15.07,
         36.08
+      ],
+      "ship.concept.08.kontor.T.1": [
+        0.0,
+        5.61,
+        -27.72
       ],
       "ship.concept.08.kontor.U.0": [
         -11.0,
@@ -168,6 +173,9 @@
       "LOD0__BAY__ship.concept.08.kontor.T.0__RecessLip",
       "LOD0__BAY__ship.concept.08.kontor.T.0__SlewBearing",
       "LOD0__BAY__ship.concept.08.kontor.T.0__BayFloor",
+      "LOD0__BAY__ship.concept.08.kontor.T.1__RecessLip",
+      "LOD0__BAY__ship.concept.08.kontor.T.1__SlewBearing",
+      "LOD0__BAY__ship.concept.08.kontor.T.1__BayFloor",
       "LOD0__BAY__ship.concept.08.kontor.U.0__Backplate",
       "LOD0__BAY__ship.concept.08.kontor.U.0__QuickConnect",
       "LOD0__BAY__ship.concept.08.kontor.U.0__Clamp_L",
@@ -336,11 +344,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 71,
+        "contact_edges": 74,
         "contact_kind_counts": {
           "embedded_volume": 4,
-          "surface_contact": 2,
-          "surface_intersection": 65
+          "surface_contact": 3,
+          "surface_intersection": 67
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -348,7 +356,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 55
+        "visible_parts": 58
       },
       "LOD1": {
         "base_bounds": {
@@ -364,11 +372,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 65,
+        "contact_edges": 68,
         "contact_kind_counts": {
           "embedded_volume": 4,
-          "surface_contact": 2,
-          "surface_intersection": 59
+          "surface_contact": 3,
+          "surface_intersection": 61
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -376,7 +384,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 49
+        "visible_parts": 52
       },
       "LOD2": {
         "base_bounds": {
@@ -392,10 +400,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 36,
+        "contact_edges": 38,
         "contact_kind_counts": {
           "surface_contact": 2,
-          "surface_intersection": 34
+          "surface_intersection": 36
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -403,7 +411,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 28
+        "visible_parts": 30
       }
     },
     "review_state": "separated",

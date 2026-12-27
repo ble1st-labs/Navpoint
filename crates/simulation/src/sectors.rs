@@ -255,6 +255,7 @@ pub struct StoredNpc {
     pub miner: Option<NpcMiner>,
     pub random_nav: Option<crate::NpcRandomNav>,
     pub state: ShipState,
+    pub shield: crate::ShieldState,
     pub modules: ModuleInventory,
     pub cargo: CargoHold,
     pub energy: EnergyState,
@@ -438,6 +439,11 @@ fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
     if world.get::<EscapePodEjected>(entity).is_some() {
         return None;
     }
+    let state = world.get::<ShipState>(entity)?.clone();
+    let shield = world
+        .get::<crate::ShieldState>(entity)
+        .copied()
+        .unwrap_or_else(|| crate::ShieldState::full(state.class.shield));
     Some(StoredNpc {
         position: crate::position(world, entity),
         velocity: crate::velocity(world, entity),
@@ -447,7 +453,8 @@ fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
         trader: world.get::<NpcTrader>(entity).copied(),
         miner: world.get::<NpcMiner>(entity).copied(),
         random_nav: world.get::<crate::NpcRandomNav>(entity).copied(),
-        state: world.get::<ShipState>(entity)?.clone(),
+        state,
+        shield,
         modules: world.get::<ModuleInventory>(entity)?.clone(),
         cargo: world.get::<CargoHold>(entity)?.clone(),
         energy: world.get::<EnergyState>(entity)?.clone(),
@@ -490,6 +497,7 @@ fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
             stored.npc,
             stored.activity,
             stored.state,
+            stored.shield,
             stored.modules,
             stored.cargo,
             stored.energy,

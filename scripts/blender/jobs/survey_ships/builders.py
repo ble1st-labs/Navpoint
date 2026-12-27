@@ -19,11 +19,12 @@ import fleet_common as fc
 def build_vermessungsstern_10(ctx):
     """10 Vermessungsstern (G): 46u sculpted asymmetric cartography ship with dorsal crossbar."""
     belly = -1.95
-    # Organic rising bridge crest at Z=-12..-5, flat flush T0 deck at Y=2.75 over Z=11..18!
+    # Flat bow foredeck (Y=2.38 at Z=-20.0..-15.0 for T1), rising bridge crest at Z=-11..-4.5, flat T0 deck at Y=2.75!
     hull = [
         fc.st(-22.8, -1.25, 0.95, 1.45, chamfer=0.55),
-        fc.st(-16.5, belly, 2.35, 3.85, chamfer=1.10),
-        fc.st(-11.0, belly, 3.45, 4.95, chamfer=1.35),  # integrated sleek bridge crest
+        fc.st(-20.0, belly, 2.38, 3.45, chamfer=0.95),  # flush bow T1 foredeck
+        fc.st(-14.8, belly, 2.38, 4.15, chamfer=1.10),
+        fc.st(-10.5, belly, 3.45, 4.95, chamfer=1.35),  # integrated sleek bridge crest
         fc.st(-4.5, belly, 3.35, 5.45, chamfer=1.45),
         fc.st(3.5, belly, 2.85, 5.35, chamfer=1.40),
         fc.st(11.0, belly, 2.75, 4.85, chamfer=1.25),   # flush T0 deck
@@ -32,7 +33,7 @@ def build_vermessungsstern_10(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="pearl", bevel=0.06)
-        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -16.2, -11.8, 2.32, 3.48, 1.95, 2.55, glass_mat="sensor", brow_mat="violet")
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -14.2, -10.8, 2.38, 3.48, 1.95, 2.55, glass_mat="sensor", brow_mat="violet")
 
         # Signature asymmetric starboard laboratory outrigger (clear above landing belly!).
         arm_pts = [(4.8, -9.5), (9.4, -7.0), (9.6, 3.5), (4.8, 5.5)]
@@ -71,12 +72,13 @@ def build_vermessungsstern_10(ctx):
 def build_gassammler_12(ctx):
     """12 Gassammler (G): 48u ram-scoop funnel bow, 3 pressure tanks, flat belly & dorsal scoop U2."""
     belly = -2.4
-    # Sweeping hull: wide landing-safe scoop bow (belly >= -2.4!) rising smoothly into
+    # Sweeping hull: wide landing-safe scoop bow (flat top Y=4.40 over Z=-20..-13.5 for flush T1!) rising smoothly into
     # integrated stern bridge crest at Y=5.28 over Z=16..23 for flush T0!
     hull = [
         fc.st(-23.6, -2.2, 4.4, 7.6, chamfer=2.1),
-        fc.st(-18.5, belly, 3.9, 6.4, chamfer=1.8),
-        fc.st(-13.0, belly, 3.0, 4.8, chamfer=1.4),
+        fc.st(-19.5, belly, 4.40, 6.6, chamfer=1.8),  # flush bow T1 collar deck
+        fc.st(-13.5, belly, 4.40, 5.4, chamfer=1.5),
+        fc.st(-11.0, belly, 3.0, 4.8, chamfer=1.4),
         fc.st(-5.0, belly, 2.7, 4.3, chamfer=1.25),
         fc.st(11.0, belly, 2.7, 4.5, chamfer=1.25),
         fc.st(14.2, belly, 5.28, 5.2, chamfer=1.35),  # sweeping integrated stern bridge glacis

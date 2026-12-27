@@ -540,7 +540,7 @@ def build_socket(ctx, lod: str, frame, kind: str, accent: str = "hazard", scale:
                 box(ctx, lod, f"{prefix}__Clamp_{tag}", (side * 0.56 * s, -0.22 * s, -0.05 * s), (0.18 * s, 0.70 * s, 0.46 * s), mat="utility", parent=frame, unscaled=True)
     else:  # External / universal bay
         box(ctx, lod, f"{prefix}__UniversalBay", (0.0, -0.24 * s, 0.10 * s), (1.65 * s, 0.80 * s, 1.65 * s), mat="dark_steel", parent=frame, unscaled=True)
-        ring(ctx, lod, f"{prefix}__LockRing", (0.0, -0.04 * s, 0.10 * s), 0.76 * s, 0.50 * s, 0.20 * s, mat=accent, parent=frame, axis="Y", segments=12 if lod == "LOD0" else 6, minimum=6, unscaled=True)
+        ring(ctx, lod, f"{prefix}__LockRing", (0.0, 0.14 * s, 0.10 * s), 0.76 * s, 0.50 * s, 0.20 * s, mat=accent, parent=frame, axis="Y", segments=12 if lod == "LOD0" else 6, minimum=6, unscaled=True)
 
 
 def add_job_hardpoints(ctx, accent: str = "hazard", scale: float = 1.0, per_id_scale: dict | None = None):

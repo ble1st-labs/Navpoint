@@ -94,7 +94,7 @@
   },
   "hardpoint_counts": {
     "fixed": 0,
-    "turret": 4,
+    "turret": 8,
     "missile": 0,
     "utility": 8,
     "external": 0
@@ -294,6 +294,218 @@
       "socket": {
         "required": true,
         "scope": "BAY__ship.concept.25.kronentraeger.T.3",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.4",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -43.8,
+        11.25,
+        -18.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T4",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.4",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.5",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        43.8,
+        11.25,
+        -18.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T5",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.5",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.6",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -43.8,
+        11.25,
+        36.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T6",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.6",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.25.kronentraeger.T.7",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        43.8,
+        11.25,
+        36.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T7",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.25.kronentraeger.T.7",
         "source_lod": "LOD0",
         "runtime_lods": [
           "LOD0",
@@ -1103,6 +1315,94 @@
         ]
       },
       {
+        "id": "kron_t4",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.4",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonMidFwdPort"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kron_t5",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.5",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonMidFwdStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kron_t6",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.6",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonMidAftPort"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kron_t7",
+        "hardpoint_id": "ship.concept.25.kronentraeger.T.7",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.15,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__SponsonMidAftStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
         "id": "kronentraeger_capsule_bay",
         "anchor_id": "escape_capsule",
         "shape": "loft_z",
@@ -1393,7 +1693,7 @@
     "budget": {
       "lod0_triangles": [
         1000,
-        17300
+        19700
       ],
       "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
     },

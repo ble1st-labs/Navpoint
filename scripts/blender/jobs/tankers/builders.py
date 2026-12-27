@@ -43,10 +43,10 @@ def build_aussenpostentank_23(ctx):
             if lod != "LOD2":
                 for zb, bt in ((-11.0, "F"), (0.0, "M"), (11.0, "A")):
                     fc.cyl(ctx, lod, f"HULL__TankBand{bt}_{idx}", (tx, ty, zb), 4.08, 0.95, mat="dark_steel", axis="Z", segments=14)
-        # Armored top spine shroud encasing upper transfer manifold along top tank.
+        # Armored top spine shroud encasing upper transfer manifold along top tank (flush midship T2 deck!).
         fc.loft(ctx, lod, "HULL__TopTankShroud", [
-            fc.st(-17.8, 7.6, 9.25, 2.35, chamfer=0.65),
-            fc.st(18.8, 7.6, 9.25, 2.35, chamfer=0.65),
+            fc.st(-17.8, 7.6, 9.25, 2.75, chamfer=0.65),
+            fc.st(18.8, 7.6, 9.25, 2.75, chamfer=0.65),
         ], mat="rust", bevel=0.05)
         for z_rib in (-16.5, -5.5, 5.5, 16.5):
             fc.loft(ctx, lod, f"HULL__TankBulkhead_{int(z_rib)}", [
@@ -98,6 +98,11 @@ def build_tanker_24(ctx):
                 fc.st(-7.5, -1.65, 1.88, 1.35, cx=side * 8.6, chamfer=0.38),
                 fc.st(8.5, -1.65, 1.88, 1.35, cx=side * 8.6, chamfer=0.38),
             ], mat="hazard", bevel=0.04)
+            # Flush dorsal armor deck cap over midship fuel tube carrying flanking turret T2/T3!
+            fc.loft(ctx, lod, f"HULL__TurretDeck{tag}", [
+                fc.st(-5.0, 1.85, 3.58, 2.45, cx=side * 6.3, chamfer=0.52),
+                fc.st(6.0, 1.85, 3.58, 2.45, cx=side * 6.3, chamfer=0.52),
+            ], mat="dark_steel", bevel=0.04)
             if lod != "LOD2":
                 for zb, bt in ((-15.5, "F"), (-7.5, "M1"), (0.5, "M2"), (8.5, "M3"), (16.5, "A")):
                     fc.cyl(ctx, lod, f"HULL__TankCollar{tag}_{bt}", (side * 6.3, 0.55, zb), 3.08, 1.15, mat="hazard", axis="Z", segments=14)

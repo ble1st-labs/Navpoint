@@ -887,6 +887,9 @@ fn read_consumer(
                 slot: SlotSnapshot::hardpoint(&slot_id, ordinal),
             }
         }
+        "shield" => ConsumerIdSnapshot::Shield {
+            owner_id: required(entity_id, "consumer entity")?,
+        },
         "station_defense" => ConsumerIdSnapshot::StationDefense {
             owner_id: required(entity_id, "consumer entity")?,
         },

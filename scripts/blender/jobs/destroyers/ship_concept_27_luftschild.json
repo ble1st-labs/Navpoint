@@ -84,7 +84,7 @@
   },
   "hardpoint_counts": {
     "fixed": 2,
-    "turret": 2,
+    "turret": 8,
     "missile": 4,
     "utility": 2,
     "external": 0
@@ -284,6 +284,324 @@
       "socket": {
         "required": true,
         "scope": "BAY__ship.concept.27.luftschild.T.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.27.luftschild.T.2",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -18.6,
+        11.1,
+        -42.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T2",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.27.luftschild.T.2",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.27.luftschild.T.3",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        18.6,
+        11.1,
+        -42.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T3",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.27.luftschild.T.3",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.27.luftschild.T.4",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -26.4,
+        8.25,
+        12.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T4",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.27.luftschild.T.4",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.27.luftschild.T.5",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        26.4,
+        8.25,
+        12.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T5",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.27.luftschild.T.5",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.27.luftschild.T.6",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -26.4,
+        8.25,
+        48.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T6",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.27.luftschild.T.6",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.27.luftschild.T.7",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        26.4,
+        8.25,
+        48.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T7",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.27.luftschild.T.7",
         "source_lod": "LOD0",
         "runtime_lods": [
           "LOD0",
@@ -873,6 +1191,138 @@
         ]
       },
       {
+        "id": "luft_t2_fwd_port",
+        "hardpoint_id": "ship.concept.27.luftschild.T.2",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.024,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "luft_t3_fwd_stbd",
+        "hardpoint_id": "ship.concept.27.luftschild.T.3",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.024,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "luft_t4_mid_port",
+        "hardpoint_id": "ship.concept.27.luftschild.T.4",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 2.916,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__FlankStrakePort"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "luft_t5_mid_stbd",
+        "hardpoint_id": "ship.concept.27.luftschild.T.5",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 2.916,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__FlankStrakeStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "luft_t6_aft_port",
+        "hardpoint_id": "ship.concept.27.luftschild.T.6",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 2.916,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__FlankStrakePort"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "luft_t7_aft_stbd",
+        "hardpoint_id": "ship.concept.27.luftschild.T.7",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 2.916,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__FlankStrakeStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
         "id": "luftschild_capsule_bay",
         "anchor_id": "escape_capsule",
         "shape": "loft_z",
@@ -1077,7 +1527,7 @@
     "budget": {
       "lod0_triangles": [
         900,
-        14700
+        17100
       ],
       "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
     },

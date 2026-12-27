@@ -60,12 +60,17 @@ def build_kronentraeger_25(ctx):
         if lod != "LOD2":
             fc.box(ctx, lod, "HULL__IslandStripe", (9.4, 8.2, 11.5), (5.0, 0.85, 13.5), mat="hazard")
 
-        # 4 sculpted armored corner edge-sponsons hosting T0-T3 flush (top Y=3.78) + side galleries!
+        # 8 sculpted armored edge-sponsons hosting T0-T7 PD turrets flush (top Y=3.78) + side galleries!
         for side, stag in ((-1.0, "Port"), (1.0, "Stbd")):
-            for zpos, ztag in ((-24.0, "Fwd"), (28.0, "Aft")):
+            for zpos, ztag, xpos in (
+                (-24.0, "Fwd", 13.8),
+                (-6.0, "MidFwd", 14.6),
+                (12.0, "MidAft", 14.6),
+                (28.0, "Aft", 13.8),
+            ):
                 fc.loft(ctx, lod, f"HULL__Sponson{ztag}{stag}", [
-                    fc.st(zpos - 3.6, 1.2, 3.78, 1.85, cx=side * 13.8, chamfer=0.48),
-                    fc.st(zpos + 3.6, 1.2, 3.78, 1.85, cx=side * 13.8, chamfer=0.48),
+                    fc.st(zpos - 3.6, 1.2, 3.78, 2.15, cx=side * xpos, chamfer=0.48),
+                    fc.st(zpos + 3.6, 1.2, 3.78, 2.15, cx=side * xpos, chamfer=0.48),
                 ], mat="dark_steel", bevel=0.04)
             # Armored side gallery walkways along hull waist.
             fc.box(ctx, lod, f"HULL__GalleryWalk{stag}", (side * 13.9, 1.25, 4.0), (2.2, 2.4, 38.0), mat="steel", bevel=0.04)
@@ -116,9 +121,9 @@ def build_landungsfalke_26(ctx):
                 for zb, bt in ((-12.0, "0"), (0.0, "1"), (12.0, "2")):
                     fc.box(ctx, lod, f"HULL__DropRib{tag}_{bt}", (side * 13.8, 0.0, zb), (1.2, 6.2, 1.4), mat="dark_steel", bevel=0.02)
 
-        # Dorsal armored deck spine ribs & communications mast on citadel.
-        fc.armor_ribs(ctx, lod, "HULL__DeckRib", 5.96, [-14.0, -6.0, 2.0, 8.0], 8.6, thickness=0.45, depth=1.8, mat="dark_steel")
-        fc.conduit_pair(ctx, lod, "HULL__DeckLine", 7.8, 6.12, -22.0, 12.0, 0.40, mat="dark_steel", clamp_mat="red", clamps=5)
+        # Dorsal armored deck spine ribs & communications mast on citadel (clear of T4/T5 at X=±8.8, Z=2.0!).
+        fc.armor_ribs(ctx, lod, "HULL__DeckRib", 5.96, [-14.0, -4.0, 8.0], 5.6, thickness=0.45, depth=1.8, mat="dark_steel")
+        fc.conduit_pair(ctx, lod, "HULL__DeckLine", 5.2, 6.12, -22.0, 12.0, 0.40, mat="dark_steel", clamp_mat="red", clamps=5)
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 11.4, 0.8, 20.0, 33.5, 1.3, 2.8, count=5, fin_mat="dark_steel", base_mat="red")
 
         fc.shrouded_engine_pair(ctx, lod, 5.8, 0.4, 38.8, 2.35, 6.4, shroud_mat="sand", nozzle_mat="dark_steel", collar_mat="red", glow_mat="engine", segments=14, tag="Out")

@@ -99,11 +99,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 164,
+        "contact_edges": 173,
         "contact_kind_counts": {
-          "embedded_volume": 12,
+          "embedded_volume": 13,
           "surface_contact": 9,
-          "surface_intersection": 143
+          "surface_intersection": 151
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -111,7 +111,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 95
+        "visible_parts": 101
       },
       "LOD1": {
         "base_bounds": {
@@ -127,11 +127,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 140,
+        "contact_edges": 147,
         "contact_kind_counts": {
-          "embedded_volume": 10,
+          "embedded_volume": 11,
           "surface_contact": 9,
-          "surface_intersection": 121
+          "surface_intersection": 127
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -139,7 +139,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 83
+        "visible_parts": 89
       },
       "LOD2": {
         "base_bounds": {
@@ -155,10 +155,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 69,
+        "contact_edges": 73,
         "contact_kind_counts": {
           "surface_contact": 5,
-          "surface_intersection": 64
+          "surface_intersection": 68
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -166,7 +166,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 51
+        "visible_parts": 55
       }
     },
     "schema_version": 1,
@@ -254,11 +254,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 164,
+          "contact_edges": 173,
           "contact_kind_counts": {
-            "embedded_volume": 12,
+            "embedded_volume": 13,
             "surface_contact": 9,
-            "surface_intersection": 143
+            "surface_intersection": 151
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -266,7 +266,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 95
+          "visible_parts": 101
         },
         "LOD1": {
           "base_bounds": {
@@ -282,11 +282,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 140,
+          "contact_edges": 147,
           "contact_kind_counts": {
-            "embedded_volume": 10,
+            "embedded_volume": 11,
             "surface_contact": 9,
-            "surface_intersection": 121
+            "surface_intersection": 127
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -294,7 +294,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 83
+          "visible_parts": 89
         },
         "LOD2": {
           "base_bounds": {
@@ -310,10 +310,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 69,
+          "contact_edges": 73,
           "contact_kind_counts": {
             "surface_contact": 5,
-            "surface_intersection": 64
+            "surface_intersection": 68
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -321,7 +321,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 51
+          "visible_parts": 55
         }
       },
       "review_state": "attached",
@@ -346,6 +346,16 @@
           0.0,
           10.67,
           18.92
+        ],
+        "ship.concept.29.minengeleit.T.2": [
+          -9.24,
+          6.93,
+          43.12
+        ],
+        "ship.concept.29.minengeleit.T.3": [
+          9.24,
+          6.93,
+          43.12
         ],
         "ship.concept.29.minengeleit.U.0": [
           -20.68,
@@ -414,6 +424,12 @@
         "LOD0__BAY__ship.concept.29.minengeleit.T.1__RecessLip",
         "LOD0__BAY__ship.concept.29.minengeleit.T.1__SlewBearing",
         "LOD0__BAY__ship.concept.29.minengeleit.T.1__BayFloor",
+        "LOD0__BAY__ship.concept.29.minengeleit.T.2__RecessLip",
+        "LOD0__BAY__ship.concept.29.minengeleit.T.2__SlewBearing",
+        "LOD0__BAY__ship.concept.29.minengeleit.T.2__BayFloor",
+        "LOD0__BAY__ship.concept.29.minengeleit.T.3__RecessLip",
+        "LOD0__BAY__ship.concept.29.minengeleit.T.3__SlewBearing",
+        "LOD0__BAY__ship.concept.29.minengeleit.T.3__BayFloor",
         "LOD0__BAY__ship.concept.29.minengeleit.U.0__Backplate",
         "LOD0__BAY__ship.concept.29.minengeleit.U.0__QuickConnect",
         "LOD0__BAY__ship.concept.29.minengeleit.U.0__Clamp_L",
@@ -590,11 +606,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 98,
+          "contact_edges": 106,
           "contact_kind_counts": {
             "embedded_volume": 12,
             "surface_contact": 5,
-            "surface_intersection": 81
+            "surface_intersection": 89
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -602,7 +618,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 67
+          "visible_parts": 73
         },
         "LOD1": {
           "base_bounds": {
@@ -618,11 +634,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 89,
+          "contact_edges": 96,
           "contact_kind_counts": {
-            "embedded_volume": 9,
+            "embedded_volume": 10,
             "surface_contact": 5,
-            "surface_intersection": 75
+            "surface_intersection": 81
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -630,7 +646,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 63
+          "visible_parts": 69
         },
         "LOD2": {
           "base_bounds": {
@@ -646,10 +662,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 45,
+          "contact_edges": 49,
           "contact_kind_counts": {
             "surface_contact": 5,
-            "surface_intersection": 40
+            "surface_intersection": 44
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -657,7 +673,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 35
+          "visible_parts": 39
         }
       },
       "review_state": "separated",
@@ -707,7 +723,7 @@
     "sha256": "f47bfed32570a7221580eff625de639e4a7f9f257d4d367c8f54a4ce04976db3",
     "triangles": 36
   },
-  "content_hash": "8476c9a00f6afb428d0f088aa9104bdb95e264f67ff29bfe642d2b853acd19f9",
+  "content_hash": "431df8dcfd5422353c81b358c7333c802a835574d5d96bbaa1a166b3c1f54246",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -764,6 +780,60 @@
         0.0,
         10.67,
         18.92
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T2",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.29.minengeleit.T.2",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.29.minengeleit.T.2",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -9.24,
+        6.93,
+        43.12
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T3",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.29.minengeleit.T.3",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.29.minengeleit.T.3",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        9.24,
+        6.93,
+        43.12
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
@@ -894,23 +964,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/mine_countermeasures/ship.concept.29.minengeleit.lod0.glb",
-      "sha256": "8476c9a00f6afb428d0f088aa9104bdb95e264f67ff29bfe642d2b853acd19f9",
-      "triangles": 5648,
-      "vertices": 3006
+      "sha256": "431df8dcfd5422353c81b358c7333c802a835574d5d96bbaa1a166b3c1f54246",
+      "triangles": 6376,
+      "vertices": 3374
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/mine_countermeasures/ship.concept.29.minengeleit.lod1.glb",
-      "sha256": "ae9f60d4547a56b4b1b1b64e036c5fd1903e8e764a444e77042a12099a2f7d1f",
-      "triangles": 2358,
-      "vertices": 1337
+      "sha256": "ac5317512b8bec81efe46445f04d023b7e7dff865db8b0c4a2c705dac972d9fd",
+      "triangles": 2750,
+      "vertices": 1537
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/mine_countermeasures/ship.concept.29.minengeleit.lod2.glb",
-      "sha256": "45999e817ec60a2ea85d666376905075ea7e5f01e0814960cde34505707851d9",
-      "triangles": 1662,
-      "vertices": 929
+      "sha256": "b99d7912c82a8069e1aea951c477bb8a530db5e093c02b792979b1868e819ef9",
+      "triangles": 1958,
+      "vertices": 1081
     }
   },
   "materials": {
@@ -997,37 +1067,37 @@
   "output": "assets/runtime/mine_countermeasures/ship.concept.29.minengeleit.lod0.glb",
   "outputs": [
     {
-      "bytes": 345252,
+      "bytes": 378176,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/mine_countermeasures/ship.concept.29.minengeleit.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 34,
-      "sha256": "8476c9a00f6afb428d0f088aa9104bdb95e264f67ff29bfe642d2b853acd19f9",
+      "runtime_mesh_nodes": 38,
+      "sha256": "431df8dcfd5422353c81b358c7333c802a835574d5d96bbaa1a166b3c1f54246",
       "source": "assets/blender/mine_countermeasures/ship.concept.29.minengeleit.blend",
-      "source_part_count": 95
+      "source_part_count": 101
     },
     {
-      "bytes": 155292,
+      "bytes": 175552,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/mine_countermeasures/ship.concept.29.minengeleit.lod1.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 34,
-      "sha256": "ae9f60d4547a56b4b1b1b64e036c5fd1903e8e764a444e77042a12099a2f7d1f",
+      "runtime_mesh_nodes": 38,
+      "sha256": "ac5317512b8bec81efe46445f04d023b7e7dff865db8b0c4a2c705dac972d9fd",
       "source": "assets/blender/mine_countermeasures/ship.concept.29.minengeleit.blend",
-      "source_part_count": 83
+      "source_part_count": 89
     },
     {
-      "bytes": 115032,
+      "bytes": 129668,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/mine_countermeasures/ship.concept.29.minengeleit.lod2.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 28,
-      "sha256": "45999e817ec60a2ea85d666376905075ea7e5f01e0814960cde34505707851d9",
+      "runtime_mesh_nodes": 30,
+      "sha256": "b99d7912c82a8069e1aea951c477bb8a530db5e093c02b792979b1868e819ef9",
       "source": "assets/blender/mine_countermeasures/ship.concept.29.minengeleit.blend",
-      "source_part_count": 51
+      "source_part_count": 55
     },
     {
       "bytes": 5872,
@@ -1044,12 +1114,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 243646,
+      "bytes": 243869,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/mine_countermeasures/ship.concept.29.minengeleit.three_quarter.png",
       "review_state": "attached",
-      "sha256": "842379aa2dd62c7b8f1a79960b7fe91ff9a72df14741d28f740b5a68a1b0cbf4",
+      "sha256": "91017e255046a3fafa2a945d4d46b930a54f5d34d079c10a2a45ffef8a5d3812",
       "source": [
         "assets/blender/mine_countermeasures/ship.concept.29.minengeleit.blend"
       ],
@@ -1059,12 +1129,12 @@
       "width": 640
     },
     {
-      "bytes": 213962,
+      "bytes": 214065,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/mine_countermeasures/ship.concept.29.minengeleit.side.png",
       "review_state": "attached",
-      "sha256": "62a692544be3fd9ae8690b3dcb05c5060b04febd6c47ee61f12129af5db24c93",
+      "sha256": "9b1eb9339050b40e3be5a4fb3f06caa013e1d0783434d1f8d898ac6ec5fb1870",
       "source": [
         "assets/blender/mine_countermeasures/ship.concept.29.minengeleit.blend"
       ],
@@ -1074,13 +1144,13 @@
       "width": 640
     },
     {
-      "bytes": 508063,
+      "bytes": 508059,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/mine_countermeasures/ship.concept.29.minengeleit.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "2344a462f690963b5b1dcab0374843036d20604c24f8e9365e5cbcbd7f7ea0e0",
+      "sha256": "1902cedea748251ad7dbcdaedfb5db87c823ef70f824801bdf608b599f3055c3",
       "source": [
         "assets/blender/mine_countermeasures/ship.concept.29.minengeleit.blend"
       ],
@@ -1090,12 +1160,12 @@
       "width": 768
     },
     {
-      "bytes": 314035,
+      "bytes": 314977,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/mine_countermeasures/ship.concept.29.minengeleit.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "9dd83d47bff829cccdadd26954d140c84f04b714ee5402d27c46f25bd64f3593",
+      "sha256": "dbff8d7f9d608fd552692399dcc7d6e7175f0b96c4f019200aa3cfba56bbf285",
       "source": [
         "assets/blender/mine_countermeasures/ship.concept.29.minengeleit.blend"
       ],
@@ -1143,12 +1213,14 @@
         "E0",
         "E1"
       ],
-      "bytes": 248492,
+      "bytes": 251994,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
         "T0",
         "T1",
+        "T2",
+        "T3",
         "U0",
         "U1",
         "U2",
@@ -1157,7 +1229,7 @@
       "height": 480,
       "path": "assets/previews/mine_countermeasures/ship.concept.29.minengeleit.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "4f00fd1131bf0c2969e636949a175057d3cb5aad8911f4ba8168a5d5886b8a78",
+      "sha256": "0fafd44532e54e59d6586d4609e520966958e6882f07619bc49888c9d21c415a",
       "source": [
         "assets/blender/mine_countermeasures/ship.concept.29.minengeleit.blend"
       ],
@@ -1205,6 +1277,72 @@
       "cutter": "CUT__mgel_t1_deck",
       "hardpoint_id": "ship.concept.29.minengeleit.T.1",
       "id": "mgel_t1_deck",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__mgel_t2_port",
+      "hardpoint_id": "ship.concept.29.minengeleit.T.2",
+      "id": "mgel_t2_port",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__mgel_t3_stbd",
+      "hardpoint_id": "ship.concept.29.minengeleit.T.3",
+      "id": "mgel_t3_stbd",
       "lods": {
         "LOD0": {
           "changed_targets": [
@@ -1319,6 +1457,8 @@
     "construction_objects": [
       "CUT__mgel_t0_deck",
       "CUT__mgel_t1_deck",
+      "CUT__mgel_t2_port",
+      "CUT__mgel_t3_stbd",
       "CUT__minengeleit_capsule_bay",
       "CUT__minengeleit_capsule_bay_1"
     ],
@@ -1335,6 +1475,14 @@
       },
       {
         "name": "ship.concept.29.minengeleit.T.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.29.minengeleit.T.2",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.29.minengeleit.T.3",
         "role": "hardpoint"
       },
       {
@@ -1371,14 +1519,14 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 274,
+    "separate_mesh_parts": 298,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 53,
-    "unapplied_recess_boolean_modifiers": 12,
-    "unapplied_triangulate_modifiers": 274
+    "unapplied_recess_boolean_modifiers": 18,
+    "unapplied_triangulate_modifiers": 298
   },
-  "source_sha256": "367883ce1f99c79489aa0dc65052117eae546e76e6dbc997f2d891b0572b4048",
+  "source_sha256": "3c946dcf51c7f6c572e5dfc2ce454f70600811a6b7c407f341ef35601a1046fa",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

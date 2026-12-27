@@ -19,11 +19,11 @@ import fleet_common as fc
 def build_kuestenschwarm_18(ctx):
     """18 Küstenschwarm (U): 38u sculpted missile-boat wedge with integrated bridge & 2x2 racks."""
     belly = -1.75
-    # Smoothly integrated command crest rising to Y=3.85 at Z=3..11 (flush T0 deck!) — zero brick!
+    # Smoothly integrated command crest rising to Y=3.85 at Z=3..11 (flush T0 deck!) + flat foredeck (Y=2.28 at Z=-11.5..-4.0 for T1)!
     hull = [
         fc.st(-19.0, -1.15, 0.95, 1.75, chamfer=0.45),
-        fc.st(-12.5, belly, 1.95, 4.65, chamfer=0.88),
-        fc.st(-3.0, belly, 2.45, 6.25, chamfer=1.08),
+        fc.st(-12.5, belly, 2.28, 4.65, chamfer=0.88),  # flush bow T1 foredeck
+        fc.st(-3.8, belly, 2.28, 6.25, chamfer=1.08),
         fc.st(2.2, belly, 3.85, 6.05, chamfer=1.15),   # integrated bridge crest + flush T0 deck
         fc.st(11.5, belly, 3.85, 5.85, chamfer=1.10),
         fc.st(16.0, belly, 2.55, 5.25, chamfer=0.95),  # flush aft U0 utility deck
@@ -46,7 +46,7 @@ def build_kuestenschwarm_18(ctx):
             if lod != "LOD2":
                 fc.box(ctx, lod, f"HULL__RackClamp{tag}", (side * 7.2, 0.65, 2.8), (1.9, 3.2, 1.15), mat="hazard", bevel=0.02)
 
-        fc.armor_ribs(ctx, lod, "HULL__ForeArmor", 2.15, [-10.5, -7.2, -4.0], 3.8, thickness=0.25, depth=0.85, mat="dark_steel")
+        fc.armor_ribs(ctx, lod, "HULL__ForeArmor", 2.24, [-12.0, -4.0], 3.8, thickness=0.25, depth=0.85, mat="dark_steel")
         fc.conduit_pair(ctx, lod, "HULL__MissileFeed", 4.6, 2.55, -7.0, 12.0, 0.24, mat="dark_steel", clamp_mat="hazard", clamps=3)
         fc.shrouded_engine_pair(ctx, lod, 2.8, 0.25, 19.8, 1.62, 4.6, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=12)
 
@@ -65,8 +65,8 @@ def build_kuestenspeer_19(ctx):
         fc.st(-11.5, belly, 1.25, 2.05, chamfer=0.55),
         fc.st(-7.6, belly, 1.68, 2.85, chamfer=0.68),
         fc.st(-2.0, belly, 1.78, 3.55, chamfer=0.78),
-        fc.st(10.5, belly, 1.78, 3.85, chamfer=0.82),  # flush T0 + U0 dorsal deck
-        fc.st(15.5, belly, 1.55, 3.45, chamfer=0.72),
+        fc.st(10.5, belly, 1.78, 3.85, chamfer=0.82),  # flush T0 + U0 + T1 dorsal deck
+        fc.st(16.2, belly, 1.78, 3.55, chamfer=0.72),
         fc.st(17.8, -0.95, 1.28, 2.75, chamfer=0.58),
     ]
     for lod in fc.LODS:
@@ -105,9 +105,9 @@ def build_tarnessel_20(ctx):
     hull = [
         fc.st(-18.6, -0.42, 0.36, 0.92, chamfer=0.38),
         fc.st(-10.5, belly, 1.15, 4.45, chamfer=0.95),
-        fc.st(-1.0, belly, 1.65, 8.85, chamfer=1.22),   # integrated low stealth crest + flush T0 deck
+        fc.st(-1.0, belly, 1.65, 8.85, chamfer=1.22),   # integrated low stealth crest + flush T0/T1 deck
         fc.st(10.5, belly, 1.62, 10.65, chamfer=1.18),
-        fc.st(15.5, belly, 1.25, 9.25, chamfer=1.02),
+        fc.st(15.5, belly, 1.62, 9.25, chamfer=1.02),
         fc.st(18.0, -0.62, 0.95, 7.25, chamfer=0.82),
     ]
     for lod in fc.LODS:

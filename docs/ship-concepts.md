@@ -52,7 +52,28 @@ Bei den Pulse-Waffen bezeichnet `fixed_pulse` die vorhandene feste Waffe und `tu
 | Zerstörer | 2 | `3.0×` (`224–228 u`) | `12 / 32–48 / 64` | `4× large` (`64` Plätze) | Universelle Eskorte und Flächenluftabwehr |
 | Minenabwehr | 2 | `2.2×` (`110–119 u`) | `3 / 8–12 / 16` | `2× medium` (`16` Plätze) | Routenräumung und Einzelminenbekämpfung |
 
-*(M2-Klassen im selben System: `Scout` `1.0×` `28 u` / Max-Crew `1` / `1×` Cockpit-Kapsel; `Standard` `1.0×` `33 u` / Max-Crew `2` / `1×` Cockpit-Kapsel; `Hauler` `2.6×` `178 u` / Max-Crew `24` / `2× large` = `32` Plätze. Alle Besatzungswerte sind Konzept-Zielwerte und noch keine implementierte Simulationsmechanik.)*
+*(M2-Klassen im selben System: `Scout` `1.0×` `28 u` / Max-Crew `1` / `1×` Cockpit-Kapsel / `1T` / `160` Schild-HP; `Standard` `1.0×` `33 u` / Max-Crew `2` / `1×` Cockpit-Kapsel / `1T` / `260` Schild-HP; `11 Schürfer` (`Miner`) `2.2×` `110 u` / Max-Crew `16` / `2× medium` / `2T` / `650` Schild-HP; `Hauler` `2.6×` `178 u` / Max-Crew `24` / `2× large` = `32` Plätze / `3T` / `1.400` Schild-HP. Die 360°-Schilde und 360°-Türme mit Selbstverdeckung sind für diese vier Simulationsklassen umgesetzt; alle Besatzungswerte und die übrigen 29 Konzeptschiffe bleiben Zielwerte.)*
+
+## Rundumschutz: 360°-Schilde & gestaffelte Turm-Kurve
+
+Alle Schiffe behalten eine flache, landefähige `-Y`-Unterseite ohne vorstehende Türme. Rundumschutz entsteht aus der Kombination zweier Systeme:
+
+1. **360°-Kugelschilde (nach Größe & Rolle gestaffelt):** Schützen das gesamte Schiff inklusive Unterseite, sind energiegekoppelt (`EnergyPriority::WeaponsDefense`) und besitzen Treffer-Delay sowie ein längeres Reboot-Delay nach Schildbruch (`+3.0 s`).
+2. **Gestaffelte `+Y`-Turm-Kurve mit 360°-Drehkranz & No-Fire-Selbstschutz:** Rotierende Türme drehen voll um `360°`, wahren eine deckfreie Mindestelevation (`min_pitch`) und werden bei blockierter Sichtlinie durch eigene Bauteile (Rumpf, Brücke, Insel, Kran, Kapsel, Flügel) deterministisch über `FireBlockReason::SelfOccluded` am Selbstbeschuss gehindert.
+
+| Klasse / Rolle | Schiffe | Türme (`+Y`, bündig versenkt) | Schild-HP (360°) | Regen (`HP/s`) | Treffer-Delay | Status |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| **Jäger** (`1.0×`) | `04`, `05`, `06` | `0T` | `120 – 180` | `12 – 18` | `3.0 s` | Konzept |
+| **Scout / Kurier** (`1.0×`) | `Scout`, `09 Kurier` | `1T` | `160 – 200` | `16 – 20` | `3.0 s` | `Scout`: Sim; `09`: Konzept |
+| **Standard** (`1.0×`) | `Standard` | `1T` (`+2F`) | `260` | `22` | `3.5 s` | Sim |
+| **Kanonenboote** (`1.6×`) | `21`, `22` | `1T` | `220 – 260` | `18 – 22` | `4.0 s` | Konzept |
+| **Korvetten / Wechselwerk** (`1.6×`) | `18–20`, `13` | `2T` (`13`: `4E`) | `420 – 580` | `26 – 34` | `4.5 s` | Konzept |
+| **Mittel Arbeit / Survey / Mining** (`2.2×`) | `01`, `03`, `08`, `10`, `11`, `12`, `14`, `30` | `2T` | `600 – 800` (`11`: `650`) | `28 – 36` (`11`: `30`) | `5.5 s` | `11`: Sim-Klasse `Miner`; übrige: Konzept |
+| **Mittel Werft / Eskorte** (`2.2×`) | `02`, `29` | `3T` (`02`) / `4T` (`29`) | `900 – 1.150` | `38 – 45` | `5.5 s` | Konzept |
+| **Groß Frachter / Tanker** (`2.6–2.7×`) | `Hauler`, `07`, `23`, `24` | `3T` (`Hauler`, `23`) / `4T` (`07`, `24`) | `1.300 – 1.800` (`Hauler`: `1.400`) | `40 – 55` (`Hauler`: `45`) | `6.5 s` | `Hauler`: Sim; übrige: Konzept |
+| **Fregatten** (`2.7×`) | `16` / `15` / `17` | `4T` / `5T` / `6T` | `1.800 – 2.600` (`17`: `2.600`) | `60 – 85` | `6.0 s` | Konzept |
+| **Zerstörer** (`3.0×`) | `28` / `27` | `6T` / `8T` | `3.800 – 4.400` | `95 – 115` | `7.5 s` | Konzept |
+| **Träger** (`3.0×`) | `26` / `25` | `6T` / `8T` (Punktverteidigung) | `5.000 – 6.200` | `110 – 130` | `8.5 s` | Konzept |
 
 ## 1. Klasse „Bauschiff“
 
@@ -62,19 +83,19 @@ Massereiche Unterstützungsschiffe für Neubau, Reparatur und Bergung. Ihre Grö
 
 - **Rolle:** Bauschiff — wird benötigt, um Stationen zu bauen, und kann mobil kleinere Schiffe bauen.
 - **Funktion:** Ein künftiger Produktionsprozess würde Cargo, Module und Energie für den Stationsbau sowie den mobilen Bau kleinerer Schiffe verbrauchen. Vier U-Plätze repräsentieren Montagearme und Materialzuführungen; die hohe Eigenmasse macht das Bauschiff träge.
-- **Hardpoints:** `0F · 1T · 0M · 4U`; der Turm mit `turret_pulse` dient ausschließlich der Selbstverteidigung.
+- **Hardpoints:** `0F · 2T · 0M · 4U`; beide Türme mit `turret_pulse` dienen ausschließlich der Selbstverteidigung (Bug- und Heckdeckung).
 
 ### 02 – Reparaturwerft (stabile ID: `ship.concept.02.reparaturwerft`)
 
 - **Rolle:** Mobiles Reparieren beschädigter Schiffe (Rümpfe und defekte Module).
 - **Funktion:** Ersatzteile aus dem Cargo und Energie würden Hull- und Modulwerte direkt im Raum wiederherstellen. Drei U-Plätze nehmen Reparaturarme auf; während der Reparatur ist das Schiff besonders schutzbedürftig. Kein Stations- oder Schiffsneubau.
-- **Hardpoints:** `0F · 2T · 0M · 3U`; beide Türme sind nur Selbstverteidigung.
+- **Hardpoints:** `0F · 3T · 0M · 3U`; drei Türme zur rundum überlappenden Selbstverteidigung während Reparatureinsätzen.
 
 ### 03 – Bergungsschiff (stabile ID: `ship.concept.03.bergungswerft`)
 
 - **Rolle:** Reines Bergungsschiff (Wrackbergung und -zerlegung). Keine Bau- oder Reparaturwerft.
 - **Funktion:** Wrackmasse würde unter Energieverbrauch in verwertbare Fracht überführt. Cargo-Kapazität und verfügbare Energie begrenzen die Ausbeute; vier U-Plätze tragen Greif- und Sicherungsarme.
-- **Hardpoints:** `0F · 1T · 0M · 4U`; ein Turm zur Selbstverteidigung, keine Primärwaffen.
+- **Hardpoints:** `0F · 2T · 0M · 4U`; zwei Türme zur Selbstverteidigung, keine Primärwaffen.
 
 ## 2. Klasse „Jäger“
 
@@ -106,13 +127,13 @@ Handels- und Transportschiffe mit unterschiedlicher Cargo-Größe. Zusätzliche 
 
 - **Rolle:** Massenguttransport über große Distanzen.
 - **Funktion:** Sechs U-Laderaumerweiterungen und große Cargo-Kapazität ermöglichen große Handelsmengen. Hohe Eigen- und Frachtmasse senken Geschwindigkeit, Beschleunigung und Wendigkeit.
-- **Hardpoints:** `0F · 2T · 0M · 6U`; beide Türme dienen nur der Selbstverteidigung.
+- **Hardpoints:** `0F · 4T · 0M · 6U`; vier Türme (Bug, Flankenschultern, Heck) dienen nur der Selbstverteidigung.
 
 ### 08 – Kontor
 
 - **Rolle:** Ausgewogener allgemeiner Handel.
 - **Funktion:** Transportiert unterschiedliche Güter zwischen Stationen und bietet moderate Cargo- und Modulkapazität. Damit ist es flexibler als die Karawane, aber weniger spezialisiert.
-- **Hardpoints:** `0F · 1T · 0M · 2U`; U erweitert den Laderaum, T ist leichte Selbstverteidigung.
+- **Hardpoints:** `0F · 2T · 0M · 2U`; U erweitert den Laderaum, beide T sind leichte Selbstverteidigung.
 
 ### 09 – Kurier
 
@@ -128,19 +149,19 @@ Ressourcen- und Forschungsschiffe mit waffenlosen Arbeits-Hardpoints. Extraktion
 
 - **Rolle:** Vermessung, Forschung und Kartenerstellung.
 - **Funktion:** Vier U-Sensorplätze würden Energie in Vermessungsdaten umwandeln. Diese Daten könnten als eigene Cargo-Art gespeichert und später ausgewertet werden; es findet kein Ressourcenabbau statt.
-- **Hardpoints:** `0F · 1T · 0M · 4U`; T ist leichte Selbstverteidigung.
+- **Hardpoints:** `0F · 2T · 0M · 4U`; beide T sind leichte Selbstverteidigung (Bug und Heck).
 
 ### 11 – Schürfer
 
 - **Rolle:** Erzabbau und Erztransport.
 - **Funktion:** Drei U-Extraktionsanlagen würden Energie verbrauchen und Ore in den Cargo überführen. Anlagenmasse und Cargo-Kapazität begrenzen die Ausbeute.
-- **Hardpoints:** `0F · 1T · 0M · 3U`; alle U sind Nichtwaffen-Werkzeuge, T dient der Selbstverteidigung.
+- **Hardpoints:** `0F · 2T · 0M · 3U`; alle U sind Nichtwaffen-Werkzeuge, beide T dienen der rundum überlappenden Selbstverteidigung (`MINER_HARDPOINTS`).
 
 ### 12 – Gassammler
 
 - **Rolle:** Gassammlung, Verdichtung und Gastransport.
 - **Funktion:** Drei U-Kollektoren würden eine neue Gasressource aus der Umgebung aufnehmen und im Cargo speichern. Dafür müssten Gasfracht, Sammelmechanik und Verarbeitung erst eingeführt werden.
-- **Hardpoints:** `0F · 1T · 0M · 3U`; U sind Sammelsysteme, T nur Selbstverteidigung.
+- **Hardpoints:** `0F · 2T · 0M · 3U`; U sind Sammelsysteme, beide T nur Selbstverteidigung.
 
 ## 5. Klasse „Multiklass“
 
@@ -156,7 +177,7 @@ Modulare Mehrzweckschiffe, deren Rolle durch **angedockte Paketwechsel** veränd
 
 - **Rolle:** Modularer Fracht- und Versorgungsträger.
 - **Funktion:** Drei U-Plätze würden angedockt zwischen Ore-/Alloy-Frachtpaketen und Generator-/Capacitor-Paketen wechseln. Reparatur und Ore→Alloy-Produktion bleiben dabei vorerst Stationsaktionen.
-- **Hardpoints:** `1F · 1T · 0M · 3U`; F und T mit Pulse-Waffen dienen ausschließlich der Selbstverteidigung.
+- **Hardpoints:** `1F · 2T · 0M · 3U`; F und beide T mit Pulse-Waffen dienen ausschließlich der Selbstverteidigung.
 
 ## 6. Klasse „Fregatte“
 
@@ -166,19 +187,19 @@ Mittlere Eskorten mit einer Mischung aus Primärbewaffnung, Selbstverteidigung s
 
 - **Rolle:** Langlebige Allroundfregatte für Patrouille und Eskorte.
 - **Funktion:** Generator, Capacitor und Fracht auf drei U-Plätzen unterstützen lange Einsätze. Zwei feste Pulse bilden die Primärbewaffnung; Antrieb behält bei Energieknappheit Vorrang.
-- **Hardpoints:** `2F · 2T · 0M · 3U`; F ist Primärbewaffnung, beide T nur Selbstverteidigung.
+- **Hardpoints:** `2F · 5T · 0M · 3U`; F ist Primärbewaffnung, fünf gestaffelte T sichern alle Quadranten.
 
 ### 16 – Tiefenjäger
 
 - **Rolle:** Eskortenfregatte gegen verborgene oder tief liegende Ziele.
 - **Funktion:** Zwei künftige Tiefenladungs-Raketen und Sensoren bilden die Jagdausrüstung. Feste Pulse sichern zusätzlich den begleiteten Verband; Raketen- und Modullast beeinflussen die Wendigkeit.
-- **Hardpoints:** `2F · 1T · 2M · 2U`; F und M sind Primärwaffen, T Selbstverteidigung, U trägt Sensorik und Energie.
+- **Hardpoints:** `2F · 4T · 2M · 2U`; F und M sind Primärwaffen, vier T sichern Bug, Flanken und Heck, U trägt Sensorik und Energie.
 
 ### 17 – Konvoischild
 
 - **Rolle:** Luftabwehr- und Konvoischutzfregatte.
 - **Funktion:** Zwei Raketenstarter bekämpfen ferne Ziele, während zwei Türme nahe Angreifer abwehren. Energie- und Sensorpakete unterstützen längere Eskorten, ohne selbst die Angriffsspitze zu bilden.
-- **Hardpoints:** `0F · 2T · 2M · 2U`; M ist Primärbewaffnung, T Punkt- und Selbstverteidigung.
+- **Hardpoints:** `0F · 6T · 2M · 2U`; M ist Primärbewaffnung, sechs T bilden dichte Punkt- und Selbstverteidigung über Bug, Flankensponsons und Heck.
 
 ## 7. Klasse „Korvette“
 
@@ -188,19 +209,19 @@ Schnelle Küsten- und Patrouillenschiffe mit geringerer Ausdauer und Bewaffnung 
 
 - **Rolle:** Raketenbewaffnete Angriffskorvette im Küstenraum.
 - **Funktion:** Vier M-Starter tragen die gesamte Primärlast für schnelle Angriffe. Starter-, Munitions- und optionale Frachtmasse verschlechtern Geschwindigkeit und Wendigkeit.
-- **Hardpoints:** `0F · 1T · 4M · 1U`; alle M sind Primärwaffen, T nur Selbstverteidigung.
+- **Hardpoints:** `0F · 2T · 4M · 1U`; alle M sind Primärwaffen, beide T (Bug/Heck) dienen der Selbstverteidigung.
 
 ### 19 – Küstenspeer
 
 - **Rolle:** Patrouillen- und Abfangkorvette.
 - **Funktion:** Ein Kontakt wird manuell über TARGET gewählt und mit zwei `fixed_pulse` im Vorwärtsarc bekämpft. Ein Turm sichert beim Abdrehen ab; Energie oder kleine Fracht beeinflussen die Verfolgung.
-- **Hardpoints:** `2F · 1T · 0M · 1U`; F ist Primärbewaffnung, T Selbstverteidigung.
+- **Hardpoints:** `2F · 2T · 0M · 1U`; F ist Primärbewaffnung, beide T (Rücken/Heck) sichern 360° beim Abdrehen.
 
 ### 20 – Tarnessel
 
 - **Rolle:** Patrouille mit reduzierter Signatur.
 - **Funktion:** Zwei U-Plätze wären für künftige Signatur- und Energiemodule vorgesehen. Ohne diese neue Mechanik verhält sich das Schiff wie eine normale, leicht bewaffnete Patrouillenkorvette.
-- **Hardpoints:** `1F · 1T · 0M · 2U`; F und T dienen nur der Selbstverteidigung, es gibt keine Primärwaffen.
+- **Hardpoints:** `1F · 2T · 0M · 2U`; F und beide versenkten T dienen nur der Selbstverteidigung, es gibt keine Primärwaffen.
 
 ## 8. Klasse „Kanonenboot“
 
@@ -226,13 +247,13 @@ Versorgungsschiffe für Treibstoff, Wasser und Ersatzteile. Ihre Transferausrüs
 
 - **Rolle:** Stationäre Versorgung eines festen Außenpostens.
 - **Funktion:** Hohe Cargo-Kapazität für Treibstoff, Wasser und Ersatzteile. Die drei großen Drucktankröhren sind vorn und hinten mit gepanzerten Druckdom-Kappen sowie einem oberen Schutzschild abgekapselt; alle seitlichen Transferleitungen liegen geschützt in gepanzerten Leitungskanälen (keine freiliegenden Rohre). Sechs U-Plätze würden Lager-, Pumpen-, Transfer- und Energiemodule aufnehmen; die hohe Masse reduziert die Mobilität.
-- **Hardpoints:** `0F · 2T · 0M · 6U`; beide Türme dienen nur der Selbstverteidigung.
+- **Hardpoints:** `0F · 3T · 0M · 6U`; drei Türme (Bug, Mitte, Heck) dienen nur der Selbstverteidigung.
 
 ### 24 – Tanker
 
 - **Rolle:** Mobile Flottenversorgung.
 - **Funktion:** Begleitet bewegliche Verbände und würde Treibstoff, Wasser und Ersatzmodule über vier U-Transferplätze weitergeben. Cargo- und Massebudget entscheiden über Reichweite und eskortenfähige Geschwindigkeit.
-- **Hardpoints:** `0F · 2T · 0M · 4U`; U ist unbewaffnete Transferausrüstung, T nur Selbstverteidigung.
+- **Hardpoints:** `0F · 4T · 0M · 4U`; U ist unbewaffnete Transferausrüstung, vier T (Bug, Flankenschultern, Heck) dienen nur der Selbstverteidigung.
 
 ## 10. Klasse „Träger“
 
@@ -242,13 +263,13 @@ Träger binden sehr viel Cargo, Masse und Energie für kleine Schiffe beziehungs
 
 - **Rolle:** Flottenflugzeugträger mit eigenem Luftgeschwader.
 - **Funktion:** Acht U-Plätze würden Hangar, Start, Bergung, Energieversorgung und Reparatur von Flugmodulen bündeln. Diese Start- und Landesysteme müssten vollständig neu entwickelt werden.
-- **Hardpoints:** `0F · 4T · 0M · 8U`; vier Türme nur zur Punkt- und Selbstverteidigung, keine eigenen Primärwaffen.
+- **Hardpoints:** `0F · 8T · 0M · 8U`; acht Punktverteidigungs-Türme entlang beider Flugdeck-Ränder nur zur Selbstverteidigung, keine eigenen Primärwaffen.
 
 ### 26 – Landungsfalke
 
 - **Rolle:** Amphibischer Sturm- und Landungsträger.
 - **Funktion:** Anstelle eines flottenweiten Luftgeschwaders transportiert er Landungs- und Sturmmodule. Sechs U-Plätze würden Hangar-, Start-/Bergungs-, Energie- und Reparaturfunktionen aufnehmen.
-- **Hardpoints:** `0F · 2T · 0M · 6U`; beide Türme dienen ausschließlich der Selbstverteidigung.
+- **Hardpoints:** `0F · 6T · 0M · 6U`; sechs Türme (Bug, Flankenschultern, Heck) dienen ausschließlich der Selbstverteidigung.
 
 ## 11. Klasse „Zerstörer“
 
@@ -258,13 +279,13 @@ Schwere, primär bewaffnete Geleitschiffe. Raketenstart und -führung wären neu
 
 - **Rolle:** Dedizierter Flächenluftabwehrzerstörer.
 - **Funktion:** Vier Raketenstarter und zwei U-Plätze für Feuerleitung, Sensoren und Energie schützen einen großen Raum. Die festen Pulse und Türme decken nur nahe Bedrohungen ab.
-- **Hardpoints:** `2F · 2T · 4M · 2U`; M ist die Primärbewaffnung, F und T sind Sekundär- beziehungsweise Punktverteidigung.
+- **Hardpoints:** `2F · 8T · 4M · 2U`; M ist die Primärbewaffnung, F und acht gestaffelte T bilden dichte Sekundär- und Flächen-Punktverteidigung.
 
 ### 28 – Sturmgeleit
 
 - **Rolle:** Universeller Geleitzerstörer.
 - **Funktion:** Vier feste Pulse und zwei Raketenstarter ermöglichen flexible Geleit- und Angriffseinsätze. Zwei U-Plätze nehmen Sensor-, Energie- und Reparatursysteme auf; die Flächenluftabwehr bleibt dem Luftschild vorbehalten.
-- **Hardpoints:** `4F · 2T · 2M · 2U`; F und M sind Primärwaffen, T Selbstverteidigung.
+- **Hardpoints:** `4F · 6T · 2M · 2U`; F und M sind Primärwaffen, sechs T (Bug-Zitadelle, Flankenschultern, Heck) sichern alle Quadranten.
 
 ## 12. Klasse „Minenabwehr“
 
@@ -274,13 +295,13 @@ Spezialisierte Unterstützungsschiffe mit unbewaffneten Missionssystemen. Minene
 
 - **Rolle:** Routenräumung und Schutz von Geleitzügen.
 - **Funktion:** Vier U-Plätze würden Routensensoren und Räum-Effektoren tragen, um Wege durch möglicherweise vermintes Gebiet freizumachen. Das Schiff untersucht nicht primär jede einzelne Mine.
-- **Hardpoints:** `0F · 2T · 0M · 4U`; U ist nicht bewaffnete Missionsausrüstung, beide T nur Selbstverteidigung.
+- **Hardpoints:** `0F · 4T · 0M · 4U`; U ist nicht bewaffnete Missionsausrüstung, vier T (Bug, Schultern, Heck) sichern während der Räumung.
 
 ### 30 – Minenjäger
 
 - **Rolle:** Suche und Neutralisation einzelner Minen.
 - **Funktion:** Hochauflösende U-Sensoren würden Objekte erkennen und klassifizieren; weitere U-Effektoren würden die bestätigte Mine neutralisieren. Die präzisere Einzeluntersuchung unterscheidet ihn vom Minengeleit.
-- **Hardpoints:** `0F · 1T · 0M · 4U`; alle U sind Sensor-/Effektorsysteme, der einzige T dient der Selbstverteidigung.
+- **Hardpoints:** `0F · 2T · 0M · 4U`; alle U sind Sensor-/Effektorsysteme, beide T (Bug und Heck) dienen der Selbstverteidigung.
 
 ## Abgleich mit der Interstellar-Pilot-Dokumentation
 

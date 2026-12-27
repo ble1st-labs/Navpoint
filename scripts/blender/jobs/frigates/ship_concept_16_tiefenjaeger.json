@@ -74,7 +74,7 @@
   },
   "hardpoint_counts": {
     "fixed": 2,
-    "turret": 1,
+    "turret": 4,
     "missile": 2,
     "utility": 2,
     "external": 0
@@ -221,6 +221,165 @@
       "socket": {
         "required": true,
         "scope": "BAY__ship.concept.16.tiefenjaeger.T.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.16.tiefenjaeger.T.1",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        6.264,
+        -45.9
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T1",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.16.tiefenjaeger.T.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.16.tiefenjaeger.T.2",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -15.66,
+        5.13,
+        29.7
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T2",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.16.tiefenjaeger.T.2",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.16.tiefenjaeger.T.3",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        15.66,
+        5.13,
+        29.7
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T3",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.16.tiefenjaeger.T.3",
         "source_lod": "LOD0",
         "runtime_lods": [
           "LOD0",
@@ -612,6 +771,72 @@
         ]
       },
       {
+        "id": "tief_t1_bow",
+        "hardpoint_id": "ship.concept.16.tiefenjaeger.T.1",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.168,
+          0.0
+        ],
+        "radius": 2.52,
+        "depth": 1.142,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "tief_t2_port",
+        "hardpoint_id": "ship.concept.16.tiefenjaeger.T.2",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.168,
+          0.0
+        ],
+        "radius": 2.486,
+        "depth": 1.142,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__TurretSponsonPort"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "tief_t3_stbd",
+        "hardpoint_id": "ship.concept.16.tiefenjaeger.T.3",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.168,
+          0.0
+        ],
+        "radius": 2.486,
+        "depth": 1.142,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__TurretSponsonStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
         "id": "tiefenjaeger_capsule_bay",
         "anchor_id": "escape_capsule",
         "shape": "loft_z",
@@ -730,7 +955,7 @@
     "budget": {
       "lod0_triangles": [
         800,
-        9900
+        10700
       ],
       "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
     },

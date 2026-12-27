@@ -25,7 +25,8 @@ def build_dauerwache_15(ctx):
     hull = [
         fc.st(-29.0, -1.65, 1.05, 1.65, chamfer=0.48),
         fc.st(-21.5, belly, 2.15, 3.85, chamfer=0.88),
-        fc.st(-11.5, belly, 3.05, 5.65, chamfer=1.15),
+        fc.st(-17.0, belly, 3.05, 5.25, chamfer=1.08),  # flush bow T2 foredeck
+        fc.st(-10.0, belly, 3.05, 5.85, chamfer=1.15),
         fc.st(-4.5, belly, 5.15, 6.45, chamfer=1.35),  # integrated sweeping command glacis
         fc.st(6.5, belly, 5.15, 6.85, chamfer=1.35),   # flush T0 deck
         fc.st(11.5, belly, 3.05, 6.65, chamfer=1.25),  # flush T1 & U2 aft deck
@@ -36,12 +37,12 @@ def build_dauerwache_15(ctx):
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="olive", bevel=0.07)
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -9.5, -5.2, 3.25, 5.05, 2.6, 3.4, glass_mat="sensor", brow_mat="steel")
 
-        # Stepped steel shoulder supply sponsons (U0/U1) + forward bow casemate fairings (F0/F1).
+        # Stepped steel shoulder supply/turret sponsons (T3/T4 forward, U0/U1 aft) + forward bow casemates.
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.loft(ctx, lod, f"HULL__SupplySponson{tag}", [
-                fc.st(-5.0, -2.0, 1.55, 1.45, cx=side * 7.5, chamfer=0.42),
-                fc.st(4.5, -2.15, 1.72, 1.85, cx=side * 7.8, chamfer=0.52),
-                fc.st(13.5, -2.0, 1.55, 1.45, cx=side * 7.4, chamfer=0.42),
+                fc.st(-6.5, -2.0, 2.05, 2.25, cx=side * 7.6, chamfer=0.48),
+                fc.st(4.0, -2.15, 2.05, 2.25, cx=side * 7.8, chamfer=0.52),
+                fc.st(13.5, -2.0, 2.05, 1.95, cx=side * 7.6, chamfer=0.45),
             ], mat="steel", bevel=0.05)
             fc.loft(ctx, lod, f"HULL__BowCasemate{tag}", [
                 fc.st(-21.2, -1.85, 0.72, 0.85, cx=side * 4.2, chamfer=0.25),
@@ -56,7 +57,7 @@ def build_dauerwache_15(ctx):
 
         fc.intake_pair(ctx, lod, "HULL__MidIntake", 6.2, 0.25, -12.5, -4.5, 1.55, 1.85, mat="steel", throat_mat="dark_steel")
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 6.2, 0.45, 13.5, 24.5, 1.0, 1.9, count=5, fin_mat="dark_steel", base_mat="steel")
-        fc.armor_ribs(ctx, lod, "HULL__ForeRib", 2.55, [-15.5, -12.0], 3.4, thickness=0.45, depth=0.85, mat="dark_steel")
+        fc.armor_ribs(ctx, lod, "HULL__ForeRib", 3.02, [-16.6, -10.2], 3.4, thickness=0.45, depth=0.85, mat="dark_steel")
 
         # Signature triangular triple stern drives!
         fc.shrouded_engine_pair(ctx, lod, 2.9, -0.45, 28.6, 1.58, 5.4, shroud_mat="steel", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=12, tag="Lo")
@@ -75,8 +76,9 @@ def build_tiefenjaeger_16(ctx):
     # sonar fins so ship lands cleanly!). Flush T0 deck at Y=2.72 over Z=12..21!
     hull = [
         fc.st(-28.0, -1.15, 0.85, 1.15, chamfer=0.45),
-        fc.st(-19.5, belly, 2.15, 2.95, chamfer=1.02),
-        fc.st(-11.0, belly, 3.65, 4.35, chamfer=1.35),  # integrated sleek command crest
+        fc.st(-20.2, belly, 2.35, 3.45, chamfer=1.02),  # flush bow T1 foredeck
+        fc.st(-14.2, belly, 2.35, 4.05, chamfer=1.15),
+        fc.st(-10.5, belly, 3.65, 4.35, chamfer=1.35),  # integrated sleek command crest
         fc.st(-2.5, belly, 3.55, 4.65, chamfer=1.42),
         fc.st(6.5, belly, 2.72, 4.65, chamfer=1.35),    # flush T0 deck
         fc.st(21.5, belly, 2.72, 4.05, chamfer=1.18),
@@ -84,7 +86,7 @@ def build_tiefenjaeger_16(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="utility", bevel=0.06)
-        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -16.8, -11.6, 2.25, 3.58, 1.65, 2.25, glass_mat="sensor", brow_mat="violet")
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -13.8, -10.6, 2.38, 3.58, 1.65, 2.25, glass_mat="sensor", brow_mat="violet")
 
         # Sleek swept dorsal sonar crest (replaces protruding belly keel -> 100% landing safe!).
         fc.loft(ctx, lod, "HULL__SonarCrest", [
@@ -101,8 +103,13 @@ def build_tiefenjaeger_16(ctx):
             fc.loft(ctx, lod, f"HULL__MissilePod{tag}", [
                 fc.st(-5.5, -1.45, 1.25, 1.15, cx=side * 5.2, chamfer=0.35),
                 fc.st(2.5, -1.65, 1.48, 1.35, cx=side * 5.4, chamfer=0.42),
-                fc.st(10.5, -1.45, 1.25, 1.15, cx=side * 5.2, chamfer=0.35),
+                fc.st(7.5, -1.45, 1.25, 1.15, cx=side * 5.2, chamfer=0.35),
             ], mat="violet", bevel=0.04)
+            # Aft flanking turret sponson decks (T2/T3) above flank wings!
+            fc.loft(ctx, lod, f"HULL__TurretSponson{tag}", [
+                fc.st(7.2, -1.45, 1.92, 2.25, cx=side * 5.8, chamfer=0.48),
+                fc.st(14.8, -1.45, 1.92, 2.25, cx=side * 5.8, chamfer=0.48),
+            ], mat="steel", bevel=0.04)
             fc.box(ctx, lod, f"HULL__EmeraldEdge{tag}", (side * 6.75, 0.15, 2.5), (0.38, 0.52, 12.0), mat="emerald")
 
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 4.3, 0.3, 14.5, 23.5, 0.85, 1.45, count=4, fin_mat="dark_steel", base_mat="violet")
@@ -120,10 +127,12 @@ def build_konvoischild_17(ctx):
     # Flat landing-safe belly; sweeping glacis up to integrated bridge/radar base!
     hull = [
         fc.st(-29.6, -1.85, 1.35, 2.25, chamfer=0.65),
-        fc.st(-21.0, belly, 2.65, 5.45, chamfer=1.18),
+        fc.st(-24.2, belly, 2.78, 5.25, chamfer=1.12),  # flush bow T4 foredeck
+        fc.st(-17.8, belly, 2.78, 6.15, chamfer=1.22),
         fc.st(-6.0, belly, 3.18, 7.45, chamfer=1.40),
         fc.st(12.0, belly, 3.35, 7.85, chamfer=1.42),
-        fc.st(24.0, belly, 2.95, 6.25, chamfer=1.18),
+        fc.st(17.0, belly, 3.08, 7.25, chamfer=1.30),
+        fc.st(27.8, belly, 3.08, 6.25, chamfer=1.18),   # flush stern T5 deck
         fc.st(29.6, -2.05, 2.35, 4.85, chamfer=0.92),
     ]
     for lod in fc.LODS:
@@ -143,15 +152,15 @@ def build_konvoischild_17(ctx):
                 fc.box(ctx, lod, f"HULL__AegisArray{tag}", (side * 2.95, 6.9, 5.5), (0.65, 1.65, 2.4), mat="red", bevel=0.02)
             fc.box(ctx, lod, "HULL__AegisArrayFwd", (0.0, 7.0, 2.65), (2.4, 1.65, 0.65), mat="red", bevel=0.02)
 
-        # Sculpted wide armored shoulder sponsons carrying T0/T1 flush (top Y=3.68)!
+        # Sculpted wide armored shoulder sponsons carrying T0-T3 flush (2 per flank, top Y=3.68)!
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.loft(ctx, lod, f"HULL__ShoulderSponson{tag}", [
-                fc.st(-2.0, -1.65, 3.1, 1.45, cx=side * 7.2, chamfer=0.45),
-                fc.st(3.5, -1.85, 3.68, 2.25, cx=side * 7.4, chamfer=0.62),
-                fc.st(14.0, -1.85, 3.68, 2.25, cx=side * 7.4, chamfer=0.62),
-                fc.st(19.0, -1.65, 2.9, 1.45, cx=side * 7.0, chamfer=0.45),
+                fc.st(-4.0, -1.65, 3.1, 1.65, cx=side * 7.2, chamfer=0.45),
+                fc.st(-1.5, -1.85, 3.68, 2.45, cx=side * 7.4, chamfer=0.62),
+                fc.st(15.5, -1.85, 3.68, 2.45, cx=side * 7.4, chamfer=0.62),
+                fc.st(19.0, -1.65, 2.9, 1.65, cx=side * 7.0, chamfer=0.45),
             ], mat="steel", bevel=0.05)
-            fc.box(ctx, lod, f"HULL__ShoulderStripe{tag}", (side * 9.5, 1.4, 8.5), (0.55, 0.85, 13.5), mat="red", bevel=0.02)
+            fc.box(ctx, lod, f"HULL__ShoulderStripe{tag}", (side * 9.85, 1.4, 8.5), (0.55, 0.85, 13.5), mat="red", bevel=0.02)
 
         # Foredeck flush VLS armor surround (M0/M1).
         fc.box(ctx, lod, "HULL__ForeVlsArmor", (0.0, 3.08, -12.5), (6.6, 0.72, 11.2), mat="dark_steel", bevel=0.03)

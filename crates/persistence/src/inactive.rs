@@ -693,6 +693,7 @@ pub(crate) fn restore_inactive_sectors(
                 miner: npc.miner.as_ref().map(InactiveMinerSnapshot::restore),
                 random_nav: None,
                 state,
+                shield: navpoint_simulation::ShieldState::full(class.shield),
                 modules,
                 cargo,
                 energy,

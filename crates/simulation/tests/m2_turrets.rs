@@ -21,6 +21,7 @@ static VERTICAL_TEST_HARDPOINT: HardpointDefinition = HardpointDefinition {
         max_range: 100.0,
         yaw_half_angle: 0.0,
         pitch_half_angle: core::f32::consts::FRAC_PI_2,
+        min_pitch: None,
     },
     rotation_speed: 0.0,
     aim_tolerance: 0.0,
@@ -40,6 +41,7 @@ static NARROW_ARC_HARDPOINT: HardpointDefinition = HardpointDefinition {
         max_range: 100.0,
         yaw_half_angle: 0.1,
         pitch_half_angle: 0.5,
+        min_pitch: None,
     },
     rotation_speed: 0.0,
     aim_tolerance: 0.0,
@@ -59,6 +61,7 @@ static WIDE_ARC_HARDPOINT: HardpointDefinition = HardpointDefinition {
         max_range: 100.0,
         yaw_half_angle: 0.5,
         pitch_half_angle: 0.5,
+        min_pitch: None,
     },
     rotation_speed: 0.0,
     aim_tolerance: 0.0,
@@ -78,6 +81,7 @@ static ROTATED_REST_TURRET: HardpointDefinition = HardpointDefinition {
         max_range: 100.0,
         yaw_half_angle: 0.2,
         pitch_half_angle: 0.2,
+        min_pitch: None,
     },
     rotation_speed: 1.5,
     aim_tolerance: 0.035,
@@ -109,6 +113,8 @@ static WEAPON_TEST_CLASS: ShipClassDefinition = ShipClassDefinition {
     energy_production: 0.0,
     flight: FlightDefinition::STANDARD,
     engine_definition: ZERO_ENGINE,
+    shield: ShieldDefinition::NONE,
+    self_occlusion_boxes: &[],
     hardpoint_definitions: STANDARD_HARDPOINTS,
     internal_slots: STANDARD_INTERNAL_SLOTS,
     standard_loadout: &[],
@@ -194,6 +200,10 @@ fn set_mount(
 
 fn set_target_hull(world: &mut World, target: Entity, hull: f32) {
     world.get_mut::<ShipState>(target).unwrap().hull = hull;
+    if let Some(mut shield) = world.get_mut::<ShieldState>(target) {
+        shield.current = 0.0;
+        shield.delay_remaining = shield.regen_delay_seconds;
+    }
 }
 
 fn target_at_muzzle(
@@ -246,6 +256,7 @@ fn direct_context(
         owner_docked: false,
         target_position: Some(target_position),
         target_damageable: true,
+        self_occlusion_boxes: &[],
         fixed_delta_seconds,
     }
 }

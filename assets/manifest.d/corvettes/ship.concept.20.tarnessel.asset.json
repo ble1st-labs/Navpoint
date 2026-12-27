@@ -65,11 +65,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 102,
+        "contact_edges": 105,
         "contact_kind_counts": {
           "embedded_volume": 4,
           "surface_contact": 8,
-          "surface_intersection": 90
+          "surface_intersection": 93
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -77,7 +77,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 51
+        "visible_parts": 54
       },
       "LOD1": {
         "base_bounds": {
@@ -93,11 +93,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 94,
+        "contact_edges": 97,
         "contact_kind_counts": {
           "embedded_volume": 4,
           "surface_contact": 8,
-          "surface_intersection": 82
+          "surface_intersection": 85
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -105,7 +105,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 47
+        "visible_parts": 50
       },
       "LOD2": {
         "base_bounds": {
@@ -121,11 +121,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 51,
+        "contact_edges": 53,
         "contact_kind_counts": {
           "embedded_volume": 2,
           "surface_contact": 2,
-          "surface_intersection": 47
+          "surface_intersection": 49
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -133,7 +133,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 31
+        "visible_parts": 33
       }
     },
     "schema_version": 1,
@@ -221,11 +221,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 102,
+          "contact_edges": 105,
           "contact_kind_counts": {
             "embedded_volume": 4,
             "surface_contact": 8,
-            "surface_intersection": 90
+            "surface_intersection": 93
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -233,7 +233,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 51
+          "visible_parts": 54
         },
         "LOD1": {
           "base_bounds": {
@@ -249,11 +249,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 94,
+          "contact_edges": 97,
           "contact_kind_counts": {
             "embedded_volume": 4,
             "surface_contact": 8,
-            "surface_intersection": 82
+            "surface_intersection": 85
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -261,7 +261,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 47
+          "visible_parts": 50
         },
         "LOD2": {
           "base_bounds": {
@@ -277,11 +277,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 51,
+          "contact_edges": 53,
           "contact_kind_counts": {
             "embedded_volume": 2,
             "surface_contact": 2,
-            "surface_intersection": 47
+            "surface_intersection": 49
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -289,7 +289,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 31
+          "visible_parts": 33
         }
       },
       "review_state": "attached",
@@ -314,6 +314,11 @@
           0.0,
           2.592,
           6.4
+        ],
+        "ship.concept.20.tarnessel.T.1": [
+          0.0,
+          2.56,
+          20.8
         ],
         "ship.concept.20.tarnessel.U.0": [
           -10.88,
@@ -353,6 +358,9 @@
         "LOD0__BAY__ship.concept.20.tarnessel.T.0__RecessLip",
         "LOD0__BAY__ship.concept.20.tarnessel.T.0__SlewBearing",
         "LOD0__BAY__ship.concept.20.tarnessel.T.0__BayFloor",
+        "LOD0__BAY__ship.concept.20.tarnessel.T.1__RecessLip",
+        "LOD0__BAY__ship.concept.20.tarnessel.T.1__SlewBearing",
+        "LOD0__BAY__ship.concept.20.tarnessel.T.1__BayFloor",
         "LOD0__BAY__ship.concept.20.tarnessel.U.0__Backplate",
         "LOD0__BAY__ship.concept.20.tarnessel.U.0__QuickConnect",
         "LOD0__BAY__ship.concept.20.tarnessel.U.0__Clamp_L",
@@ -513,11 +521,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 69,
+          "contact_edges": 72,
           "contact_kind_counts": {
             "embedded_volume": 4,
             "surface_contact": 6,
-            "surface_intersection": 59
+            "surface_intersection": 62
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -525,7 +533,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 37
+          "visible_parts": 40
         },
         "LOD1": {
           "base_bounds": {
@@ -541,11 +549,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 69,
+          "contact_edges": 72,
           "contact_kind_counts": {
             "embedded_volume": 4,
             "surface_contact": 6,
-            "surface_intersection": 59
+            "surface_intersection": 62
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -553,7 +561,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 37
+          "visible_parts": 40
         },
         "LOD2": {
           "base_bounds": {
@@ -569,11 +577,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 39,
+          "contact_edges": 41,
           "contact_kind_counts": {
             "embedded_volume": 2,
             "surface_contact": 2,
-            "surface_intersection": 35
+            "surface_intersection": 37
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -581,7 +589,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 23
+          "visible_parts": 25
         }
       },
       "review_state": "separated",
@@ -623,7 +631,7 @@
     "sha256": "1ccc67e745e9cb5d7691d4ce6c248535db3440cc0f799b336826e3d45c986731",
     "triangles": 24
   },
-  "content_hash": "00ec4c9a425de5f9f832239c15c41e62a327b252c6a3314216f228ead56bf6ef",
+  "content_hash": "04c05a6352f7b58027ff6fa8991b83a42caa092e5a8bee15414d1c56dd367b9e",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -680,6 +688,33 @@
         0.0,
         2.592,
         6.4
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T1",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.20.tarnessel.T.1",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.20.tarnessel.T.1",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        0.0,
+        2.56,
+        20.8
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
@@ -756,23 +791,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod0.glb",
-      "sha256": "00ec4c9a425de5f9f832239c15c41e62a327b252c6a3314216f228ead56bf6ef",
-      "triangles": 2888,
-      "vertices": 1542
+      "sha256": "04c05a6352f7b58027ff6fa8991b83a42caa092e5a8bee15414d1c56dd367b9e",
+      "triangles": 3238,
+      "vertices": 1719
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod1.glb",
-      "sha256": "bfe0625c81ccabb2e8e411e7f2cb53a242708003de23b36e2bb72da04185c473",
-      "triangles": 1208,
-      "vertices": 694
+      "sha256": "63b48bba84b9ae228684cedcbf7da2d873ac43643bc7bb4d07fe6411c76cc501",
+      "triangles": 1398,
+      "vertices": 791
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod2.glb",
-      "sha256": "a2a55b8c65c8b6bf901fdc9e07e6184fe5d05999d841ea0e25f2e565cd3afaae",
-      "triangles": 900,
-      "vertices": 510
+      "sha256": "8efe7903eeae5c1c737cfc39816c6c601fa6f7b1cc38d894b6e1836e4884248b",
+      "triangles": 1042,
+      "vertices": 583
     }
   },
   "materials": {
@@ -859,37 +894,37 @@
   "output": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod0.glb",
   "outputs": [
     {
-      "bytes": 189776,
+      "bytes": 205752,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 22,
-      "sha256": "00ec4c9a425de5f9f832239c15c41e62a327b252c6a3314216f228ead56bf6ef",
+      "runtime_mesh_nodes": 24,
+      "sha256": "04c05a6352f7b58027ff6fa8991b83a42caa092e5a8bee15414d1c56dd367b9e",
       "source": "assets/blender/corvettes/ship.concept.20.tarnessel.blend",
-      "source_part_count": 51
+      "source_part_count": 54
     },
     {
-      "bytes": 88872,
+      "bytes": 98572,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod1.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 22,
-      "sha256": "bfe0625c81ccabb2e8e411e7f2cb53a242708003de23b36e2bb72da04185c473",
+      "runtime_mesh_nodes": 24,
+      "sha256": "63b48bba84b9ae228684cedcbf7da2d873ac43643bc7bb4d07fe6411c76cc501",
       "source": "assets/blender/corvettes/ship.concept.20.tarnessel.blend",
-      "source_part_count": 47
+      "source_part_count": 50
     },
     {
-      "bytes": 68992,
+      "bytes": 75916,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod2.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 18,
-      "sha256": "a2a55b8c65c8b6bf901fdc9e07e6184fe5d05999d841ea0e25f2e565cd3afaae",
+      "runtime_mesh_nodes": 19,
+      "sha256": "8efe7903eeae5c1c737cfc39816c6c601fa6f7b1cc38d894b6e1836e4884248b",
       "source": "assets/blender/corvettes/ship.concept.20.tarnessel.blend",
-      "source_part_count": 31
+      "source_part_count": 33
     },
     {
       "bytes": 4060,
@@ -906,12 +941,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 223837,
+      "bytes": 222498,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/corvettes/ship.concept.20.tarnessel.three_quarter.png",
       "review_state": "attached",
-      "sha256": "11413a8262c6b72590a3b03f0072819d30466def2117776998ef577b4fd3932b",
+      "sha256": "50c68abdf924cad4d9f356b8dd1b3fdb9c211ed7d2aa2dab4e356d40cc9a3db1",
       "source": [
         "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
       ],
@@ -921,12 +956,12 @@
       "width": 640
     },
     {
-      "bytes": 199743,
+      "bytes": 199592,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/corvettes/ship.concept.20.tarnessel.side.png",
       "review_state": "attached",
-      "sha256": "9b8571bc64bfa6d34a47ad34d44022b11e67de1e0483d992cc59700f11b7156b",
+      "sha256": "4edbea3657ba4902a6fa292078ecb97798750b29e9bd289d49542bf6425e50c2",
       "source": [
         "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
       ],
@@ -936,13 +971,13 @@
       "width": 640
     },
     {
-      "bytes": 526032,
+      "bytes": 512609,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/corvettes/ship.concept.20.tarnessel.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "a28f9fe5b8c8ab84005c892d75dae5e3273852f5764bfbb890bd39fab70a1ef1",
+      "sha256": "f461be944e10bfbaaf75ff33b123ee8c4f819510da843883f8c14968979befd0",
       "source": [
         "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
       ],
@@ -952,12 +987,12 @@
       "width": 768
     },
     {
-      "bytes": 283775,
+      "bytes": 282021,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/corvettes/ship.concept.20.tarnessel.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "48f39fb8aaa86224cc143b46e0617914572a8584bf7bc86726068b0bd39757e0",
+      "sha256": "d21e48936ade3308997f91fe60656591eddcf7a630a32855b2324eb3deab38f7",
       "source": [
         "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
       ],
@@ -1004,19 +1039,20 @@
       "anchor_labels": [
         "E0"
       ],
-      "bytes": 229015,
+      "bytes": 236000,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
         "F0",
         "T0",
+        "T1",
         "U0",
         "U1"
       ],
       "height": 480,
       "path": "assets/previews/corvettes/ship.concept.20.tarnessel.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "1add6a219b01857b0cff9707062ec1362705d3c6e21015b20a4ada3520abe71b",
+      "sha256": "6c47d0d4c86731f98dc132c9c4643278efb288a212d6d3ba4f3212e68e696bab",
       "source": [
         "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
       ],
@@ -1031,6 +1067,39 @@
       "cutter": "CUT__tarn_t0_deck",
       "hardpoint_id": "ship.concept.20.tarnessel.T.0",
       "id": "tarn_t0_deck",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__tarn_t1_aft",
+      "hardpoint_id": "ship.concept.20.tarnessel.T.1",
+      "id": "tarn_t1_aft",
       "lods": {
         "LOD0": {
           "changed_targets": [
@@ -1110,6 +1179,7 @@
     ],
     "construction_objects": [
       "CUT__tarn_t0_deck",
+      "CUT__tarn_t1_aft",
       "CUT__tarnessel_capsule_bay"
     ],
     "destructive_join_used": false,
@@ -1125,6 +1195,10 @@
       },
       {
         "name": "ship.concept.20.tarnessel.T.0",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.20.tarnessel.T.1",
         "role": "hardpoint"
       },
       {
@@ -1145,14 +1219,14 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 155,
+    "separate_mesh_parts": 167,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 29,
-    "unapplied_recess_boolean_modifiers": 6,
-    "unapplied_triangulate_modifiers": 155
+    "unapplied_recess_boolean_modifiers": 9,
+    "unapplied_triangulate_modifiers": 167
   },
-  "source_sha256": "cc3c434bba3a9d7869811aea403a3d97d8c00d7f408dca867ffa420c042e0cdc",
+  "source_sha256": "dddf229607ac1a331773618d1a4d5f67804e656c85455f304b2c9a59da9572e3",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

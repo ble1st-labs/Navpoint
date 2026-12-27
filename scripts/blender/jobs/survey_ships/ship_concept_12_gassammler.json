@@ -74,7 +74,7 @@
   },
   "hardpoint_counts": {
     "fixed": 0,
-    "turret": 1,
+    "turret": 2,
     "missile": 0,
     "utility": 3,
     "external": 0
@@ -115,6 +115,59 @@
       "socket": {
         "required": true,
         "scope": "BAY__ship.concept.12.gassammler.T.0",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.12.gassammler.T.1",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        9.636,
+        -36.08
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T1",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.12.gassammler.T.1",
         "source_lod": "LOD0",
         "runtime_lods": [
           "LOD0",
@@ -433,6 +486,28 @@
       {
         "id": "gas_t0_deck",
         "hardpoint_id": "ship.concept.12.gassammler.T.0",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.148,
+          0.0
+        ],
+        "radius": 2.338,
+        "depth": 1.006,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "gas_t1_bow",
+        "hardpoint_id": "ship.concept.12.gassammler.T.1",
         "shape": "cylinder",
         "center": [
           0.0,

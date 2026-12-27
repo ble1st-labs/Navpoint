@@ -125,6 +125,11 @@ fn station_defense_reuses_charge_arc_rotation_and_damage_solver() {
     );
     stationary_target(&mut world, target, muzzle + Vec3::NEG_Z * 50.0);
     world.get_mut::<ShipState>(target).unwrap().hull = 100.0;
+    {
+        let mut shield = world.get_mut::<ShieldState>(target).unwrap();
+        shield.current = 0.0;
+        shield.delay_remaining = shield.regen_delay_seconds;
+    }
     queue_station_defense(&mut world, station, true, true, Some(target));
     {
         let mut defense = world.get_mut::<StationDefense>(station).unwrap();
@@ -866,6 +871,11 @@ fn station_defense_rotation_is_finite_before_it_can_fire() {
         .get_mut::<StationDefense>(station)
         .unwrap()
         .aim_direction = Vec3::X;
+    {
+        let mut shield = world.get_mut::<ShieldState>(target).unwrap();
+        shield.current = 0.0;
+        shield.delay_remaining = shield.regen_delay_seconds;
+    }
     step(&mut world);
     assert_eq!(
         world.get::<StationDefense>(station).unwrap().ammo,

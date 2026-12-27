@@ -69,7 +69,7 @@
   },
   "hardpoint_counts": {
     "fixed": 2,
-    "turret": 1,
+    "turret": 2,
     "missile": 0,
     "utility": 1,
     "external": 0
@@ -188,7 +188,7 @@
       "local_position": [
         0.0,
         2.8,
-        8.8
+        7.04
       ],
       "local_direction": [
         0.0,
@@ -235,13 +235,66 @@
       }
     },
     {
+      "id": "ship.concept.19.kuestenspeer.T.1",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        2.8,
+        22.08
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T1",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.19.kuestenspeer.T.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
       "id": "ship.concept.19.kuestenspeer.U.0",
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
         0.0,
         2.8,
-        17.92
+        14.72
       ],
       "local_direction": [
         0.0,
@@ -393,6 +446,28 @@
       {
         "id": "kspr_t0_deck",
         "hardpoint_id": "ship.concept.19.kuestenspeer.T.0",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.124,
+          0.0
+        ],
+        "radius": 1.513,
+        "depth": 0.719,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kspr_t1_aft",
+        "hardpoint_id": "ship.concept.19.kuestenspeer.T.1",
         "shape": "cylinder",
         "center": [
           0.0,

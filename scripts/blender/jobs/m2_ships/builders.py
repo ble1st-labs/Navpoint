@@ -106,9 +106,9 @@ def build_hauler(ctx):
         fc.st(-25.5, belly, 3.4, 4.8, chamfer=1.15),
         fc.st(-21.0, belly, 5.8, 5.9, chamfer=1.35),  # integrated forward command brow
         fc.st(-15.5, belly, 5.7, 6.4, chamfer=1.40),
-        fc.st(-11.0, belly, 5.08, 6.7, chamfer=1.45),  # smooth transition to main spine
+        fc.st(-11.0, belly, 5.08, 6.7, chamfer=1.45),  # smooth transition to main spine (3x flush turrets)
         fc.st(16.0, belly, 5.08, 6.7, chamfer=1.45),
-        fc.st(25.0, belly, 4.75, 6.2, chamfer=1.35),
+        fc.st(25.2, belly, 5.08, 6.2, chamfer=1.35),
         fc.st(32.0, -2.9, 3.85, 5.0, chamfer=1.10),
         fc.st(36.0, -2.4, 2.85, 3.8, chamfer=0.85),
     ]
@@ -118,8 +118,8 @@ def build_hauler(ctx):
         # Integrated sloped cockpit visor sculpted right into the forward brow.
         fc.integrated_visor(ctx, lod, "HULL__CockpitVisor", -25.4, -21.6, 3.45, 5.65, 2.4, 3.2, glass_mat="sensor", brow_mat="rust")
 
-        # Stepped rust dorsal spine armor ribs & industrial piping along deck.
-        fc.armor_ribs(ctx, lod, "HULL__SpineRib", 5.06, [-8.5, -2.0, 2.5, 15.5, 20.5, 25.0], 5.1, thickness=0.38, depth=1.35, mat="rust")
+        # Stepped rust dorsal spine armor ribs & industrial piping along deck (clear of all 3 turret bays).
+        fc.armor_ribs(ctx, lod, "HULL__SpineRib", 5.06, [-10.5, -2.0, 3.0, 15.0, 25.4], 5.1, thickness=0.38, depth=1.35, mat="rust")
         fc.conduit_pair(ctx, lod, "HULL__DeckPipe", 4.35, 5.15, -10.5, 26.5, 0.34, mat="dark_steel", clamp_mat="hazard", clamps=5)
 
         # 8 closed ribbed cargo pods (4 per flank) clamped in tension frames (clear above belly!).

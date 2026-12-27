@@ -12,7 +12,7 @@ use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
 use crate::definitions::{
-    EnergyPriority, HardpointDefinition, WeaponDefinition, validate_hardpoint_rest,
+    EnergyPriority, HardpointDefinition, LocalAabb, WeaponDefinition, validate_hardpoint_rest,
 };
 use crate::energy::{ConsumerId, ConsumerState, EnergyConsumerRequest};
 use crate::hardpoints::{
@@ -20,11 +20,12 @@ use crate::hardpoints::{
     ship_to_hardpoint_direction, world_to_local_direction,
 };
 use crate::modules::ModuleInventory;
+use crate::shields::ShieldState;
 use crate::state::ShipState;
 use crate::station_modules::StationHull;
 use crate::weapon_geometry::{
-    aim_within_tolerance, angle_between, clamp_direction_to_arc, energy_boundary_tolerance,
-    range_within_arc, rotate_towards_in_arc, time_boundary_tolerance,
+    aim_within_tolerance, angle_between, clamp_direction_to_arc, direction_occluded_by_self,
+    energy_boundary_tolerance, range_within_arc, rotate_towards_in_arc, time_boundary_tolerance,
 };
 use crate::{DockedTo, Heading, Position};
 
@@ -175,6 +176,7 @@ pub enum FireBlockReason {
     OutOfRange,
     OutsideArc,
     AimTolerance,
+    SelfOccluded,
     Cooldown,
     InsufficientCharge,
     InvalidWeapon,
@@ -215,6 +217,7 @@ pub struct WeaponContext {
     pub owner_docked: bool,
     pub target_position: Option<Vec3>,
     pub target_damageable: bool,
+    pub self_occlusion_boxes: &'static [LocalAabb],
     pub fixed_delta_seconds: f32,
 }
 
@@ -225,6 +228,13 @@ pub struct WeaponContext {
 pub enum CombatEvent {
     WeaponFired {
         shot: PendingShot,
+    },
+    ShieldDamaged {
+        target: Entity,
+        requested_damage: f32,
+        absorbed_damage: f32,
+        shield_remaining: f32,
+        collapsed: bool,
     },
     HullDamaged {
         target: Entity,
@@ -475,6 +485,13 @@ fn context_for_mount(
         .and_then(|entity| world.get::<Position>(entity))
         .map(|p| p.0);
     let target_damageable = target.is_some_and(|entity| target_is_damageable(world, entity));
+    let self_occlusion_boxes: &'static [LocalAabb] = if identity.source == WeaponSource::Ship {
+        world
+            .get::<ShipState>(identity.owner)
+            .map_or(&[], |state| state.class.self_occlusion_boxes)
+    } else {
+        &[]
+    };
     WeaponContext {
         source: identity.source,
         owner: identity.owner,
@@ -493,6 +510,7 @@ fn context_for_mount(
             && world.get::<DockedTo>(identity.owner).is_some(),
         target_position,
         target_damageable,
+        self_occlusion_boxes,
         fixed_delta_seconds,
     }
 }
@@ -819,6 +837,15 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
         result.blocked = Some(FireBlockReason::AimTolerance);
         return result;
     }
+    if direction_occluded_by_self(
+        context.definition.local_position,
+        firing_local,
+        distance,
+        context.self_occlusion_boxes,
+    ) {
+        result.blocked = Some(FireBlockReason::SelfOccluded);
+        return result;
+    }
     let cooldown = state.weapon_cooldown();
     if !cooldown.is_finite()
         || cooldown > time_boundary_tolerance(cooldown, context.fixed_delta_seconds)
@@ -990,10 +1017,28 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
         {
             continue;
         }
-        let new_hull = (old_hull - requested_damage).max(0.0).min(hull_max);
-        let applied_damage = (old_hull - new_hull).max(0.0);
         let is_ship = world.get::<ShipState>(target).is_some();
         let is_station = !is_ship && world.get::<StationHull>(target).is_some();
+        let mut hull_requested = requested_damage;
+        if is_ship && let Some(mut shield) = world.get_mut::<ShieldState>(target) {
+            let outcome = shield.absorb_damage(requested_damage);
+            let shield_remaining = shield.current;
+            hull_requested = outcome.hull_overflow;
+            if outcome.absorbed > 0.0 {
+                push_combat_event(
+                    world,
+                    CombatEvent::ShieldDamaged {
+                        target,
+                        requested_damage,
+                        absorbed_damage: outcome.absorbed,
+                        shield_remaining,
+                        collapsed: outcome.collapsed,
+                    },
+                );
+            }
+        }
+        let new_hull = (old_hull - hull_requested).max(0.0).min(hull_max);
+        let applied_damage = (old_hull - new_hull).max(0.0);
         if let Some(mut state) = world.get_mut::<ShipState>(target) {
             state.hull = new_hull;
         } else if let Some(mut state) = world.get_mut::<StationHull>(target) {
@@ -1009,7 +1054,7 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
                 world,
                 CombatEvent::HullDamaged {
                     target,
-                    requested_damage,
+                    requested_damage: hull_requested,
                     applied_damage,
                     hull_remaining: new_hull,
                 },

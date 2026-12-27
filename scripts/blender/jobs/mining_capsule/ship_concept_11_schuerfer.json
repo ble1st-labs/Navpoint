@@ -92,7 +92,7 @@
   },
   "hardpoint_counts": {
     "fixed": 0,
-    "turret": 1,
+    "turret": 2,
     "missile": 0,
     "utility": 3,
     "external": 0
@@ -230,9 +230,9 @@
     ],
     "assembly_rules": [
       {
-        "count": 1,
+        "count": 2,
         "lod": "LOD0",
-        "prefix": "BAY__miner_turret_0",
+        "prefix": "BAY__miner_turret_",
         "suffix": "__SlewBearing",
         "type": "part_count"
       },
@@ -251,7 +251,7 @@
       {
         "path": "hardpoint_counts.turret",
         "type": "job_value",
-        "value": 1
+        "value": 2
       },
       {
         "path": "hardpoint_counts.utility",
@@ -443,6 +443,48 @@
           "scope": "BAY__miner_utility_2",
           "source_lod": "LOD0"
         }
+      },
+      {
+        "id": "miner_turret_1",
+        "kind": "RotatingTurret",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition",
+          "firing_arc"
+        ],
+        "debug": {
+          "label": "T1",
+          "material": "debug_turret"
+        },
+        "socket": {
+          "forbidden_parts": [
+            "__Muzzle",
+            "__Barrel",
+            "__Weapon",
+            "__Projectile"
+          ],
+          "required": true,
+          "required_parts": [
+            "__SlewBearing",
+            "__BayFloor"
+          ],
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "scope": "BAY__miner_turret_1",
+          "source_lod": "LOD0"
+        }
       }
     ],
     "mounts": [],
@@ -460,6 +502,28 @@
         ],
         "radius": 2.31,
         "depth": 0.44,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "schuerfer_turret_bow_deck",
+        "hardpoint_id": "miner_turret_1",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.16,
+          0.0
+        ],
+        "radius": 2.31,
+        "depth": 1.0,
         "axis": "Y",
         "segments": 12,
         "targets": [

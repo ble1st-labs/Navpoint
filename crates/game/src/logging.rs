@@ -644,6 +644,23 @@ fn log_combat_event(event: CombatEvent) {
                 "Weapon fired"
             );
         }
+        CombatEvent::ShieldDamaged {
+            target,
+            requested_damage,
+            absorbed_damage,
+            shield_remaining,
+            collapsed,
+        } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                target = ?target,
+                requested_damage,
+                absorbed_damage,
+                shield_remaining,
+                collapsed,
+                "Shield damaged"
+            );
+        }
         CombatEvent::HullDamaged {
             target,
             requested_damage,

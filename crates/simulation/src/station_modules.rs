@@ -158,6 +158,7 @@ pub static STATION_DEFENSE_HARDPOINT: HardpointDefinition = HardpointDefinition 
         max_range: 500.0,
         yaw_half_angle: 2.1,
         pitch_half_angle: 1.0,
+        min_pitch: None,
     },
     rotation_speed: 1.5,
     aim_tolerance: 0.035,

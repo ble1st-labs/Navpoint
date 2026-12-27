@@ -13,9 +13,9 @@ use navpoint_simulation::{
     ActiveSector, Activity, Asteroid, CargoHold, CombatEvents, CommandQueue, CommandResults,
     ControlInput, DockedTo, EnergyState, EscapePodEjected, GameStockMode, Heading, MiningBeams,
     ModuleInventory, NpcMiner, NpcShip, NpcTrader, PlayerShip, Position, SectorBounds,
-    SectorGeneration, SectorRegistry, SectorStore, ShipControlInput, ShipState, SimulationConfig,
-    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
-    StationInventory, StationModuleInventory, StationTrade, TestSector, Velocity,
+    SectorGeneration, SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState,
+    SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
+    StationHull, StationInventory, StationModuleInventory, StationTrade, TestSector, Velocity,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -314,6 +314,9 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         }
         if let Some(c) = loaded.get::<ShipState>(old) {
             live.entity_mut(new).insert(c.clone());
+        }
+        if let Some(c) = loaded.get::<ShieldState>(old) {
+            live.entity_mut(new).insert(*c);
         }
         if let Some(c) = loaded.get::<ModuleInventory>(old) {
             live.entity_mut(new).insert(c.clone());

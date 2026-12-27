@@ -89,7 +89,7 @@
   },
   "hardpoint_counts": {
     "fixed": 0,
-    "turret": 2,
+    "turret": 6,
     "missile": 0,
     "utility": 6,
     "external": 0
@@ -183,6 +183,218 @@
       "socket": {
         "required": true,
         "scope": "BAY__ship.concept.26.landungsfalke.T.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.26.landungsfalke.T.2",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        20.4,
+        17.85,
+        -60.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T2",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.26.landungsfalke.T.2",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.26.landungsfalke.T.3",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -18.6,
+        16.95,
+        95.4
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T3",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.26.landungsfalke.T.3",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.26.landungsfalke.T.4",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -26.4,
+        17.85,
+        6.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T4",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.26.landungsfalke.T.4",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.26.landungsfalke.T.5",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        26.4,
+        17.85,
+        6.0
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T5",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.26.landungsfalke.T.5",
         "source_lod": "LOD0",
         "runtime_lods": [
           "LOD0",
@@ -807,6 +1019,94 @@
         ]
       },
       {
+        "id": "land_t2_deck",
+        "hardpoint_id": "ship.concept.26.landungsfalke.T.2",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.33,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "land_t3_deck",
+        "hardpoint_id": "ship.concept.26.landungsfalke.T.3",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.33,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "land_t4_deck",
+        "hardpoint_id": "ship.concept.26.landungsfalke.T.4",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.33,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "land_t5_deck",
+        "hardpoint_id": "ship.concept.26.landungsfalke.T.5",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.18,
+          0.0
+        ],
+        "radius": 3.33,
+        "depth": 1.224,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
         "id": "landungsfalke_capsule_bay",
         "anchor_id": "escape_capsule",
         "shape": "loft_z",
@@ -1054,7 +1354,7 @@
     "budget": {
       "lod0_triangles": [
         900,
-        15200
+        16800
       ],
       "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
     },

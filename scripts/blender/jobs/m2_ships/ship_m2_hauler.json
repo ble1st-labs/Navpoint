@@ -183,6 +183,90 @@
             "__Projectile"
           ]
         }
+      },
+      {
+        "id": "hauler_defense_fwd",
+        "kind": "External",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition",
+          "firing_arc"
+        ],
+        "debug": {
+          "label": "T1",
+          "material": "debug_turret"
+        },
+        "socket": {
+          "required": true,
+          "scope": "BAY__hauler_defense_fwd",
+          "source_lod": "LOD0",
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "required_parts": [
+            "__UniversalBay",
+            "__LockRing"
+          ],
+          "forbidden_parts": [
+            "__Muzzle",
+            "__Barrel",
+            "__Weapon",
+            "__Projectile"
+          ]
+        }
+      },
+      {
+        "id": "hauler_defense_aft",
+        "kind": "External",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition",
+          "firing_arc"
+        ],
+        "debug": {
+          "label": "T2",
+          "material": "debug_turret"
+        },
+        "socket": {
+          "required": true,
+          "scope": "BAY__hauler_defense_aft",
+          "source_lod": "LOD0",
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "required_parts": [
+            "__UniversalBay",
+            "__LockRing"
+          ],
+          "forbidden_parts": [
+            "__Muzzle",
+            "__Barrel",
+            "__Weapon",
+            "__Projectile"
+          ]
+        }
       }
     ],
     "mounts": [],
@@ -264,6 +348,50 @@
       {
         "id": "hauler_turret_deck",
         "hardpoint_id": "hauler_external_defense",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.16,
+          0.0
+        ],
+        "radius": 3.034,
+        "depth": 1.18,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "hauler_turret_fwd_deck",
+        "hardpoint_id": "hauler_defense_fwd",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.16,
+          0.0
+        ],
+        "radius": 3.034,
+        "depth": 1.18,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "hauler_turret_aft_deck",
+        "hardpoint_id": "hauler_defense_aft",
         "shape": "cylinder",
         "center": [
           0.0,
@@ -402,9 +530,9 @@
     "budget": {
       "lod0_triangles": [
         600,
-        11000
+        13000
       ],
-      "source": "design.md §3.1 and §7.1 mobile-first budget (incl. larger command bridge + shared large capsule)"
+      "source": "design.md §3.1 and §7.1 mobile-first budget (incl. larger command bridge, shared large capsules, and 3x recessed 360° defense turrets)"
     },
     "required_views": [
       "three_quarter",

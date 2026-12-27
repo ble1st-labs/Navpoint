@@ -619,6 +619,9 @@ pub(crate) enum ConsumerIdSnapshot {
         owner_id: String,
         slot: SlotSnapshot,
     },
+    Shield {
+        owner_id: String,
+    },
     StationDefense {
         owner_id: String,
     },
@@ -666,6 +669,9 @@ impl ConsumerSnapshot {
                     slot: SlotSnapshot::hardpoint(definition.id, ordinal),
                 }
             }
+            ConsumerId::Shield(owner) => ConsumerIdSnapshot::Shield {
+                owner_id: ids.require_entity(owner)?,
+            },
             ConsumerId::StationDefense(owner) => ConsumerIdSnapshot::StationDefense {
                 owner_id: ids.require_entity(owner)?,
             },
@@ -707,6 +713,9 @@ pub(crate) fn consumer_key(id: &ConsumerIdSnapshot) -> String {
         ConsumerIdSnapshot::Module { module, .. } => format!("module:{}", module.stable_id),
         ConsumerIdSnapshot::Hardpoint { owner_id, slot } => {
             format!("hardpoint:{owner_id}:{}", slot.slot_id)
+        }
+        ConsumerIdSnapshot::Shield { owner_id } => {
+            format!("shield:{owner_id}")
         }
         ConsumerIdSnapshot::StationDefense { owner_id } => {
             format!("station_defense:{owner_id}")

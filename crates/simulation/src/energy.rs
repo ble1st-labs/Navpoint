@@ -11,6 +11,8 @@ pub enum ConsumerId {
     Module(u64),
     /// One ordered ship hardpoint's prioritized charge request.
     Hardpoint(Entity, usize),
+    /// 360-degree ship shield regeneration request.
+    Shield(Entity),
     StationDefense(Entity),
     StationModule(Entity, u64),
     /// Useful for deterministic tools and tests that are not ECS modules.
@@ -483,6 +485,11 @@ pub fn ship_consumer_requests_with_delta(
         ship,
         fixed_delta_seconds,
     ));
+    if let Some(shield_request) =
+        crate::shields::ship_shield_energy_request(world, ship, fixed_delta_seconds)
+    {
+        requests.push(shield_request);
+    }
     requests
 }
 
@@ -522,6 +529,7 @@ pub fn advance_ship_energy(
     // The only charging spend in the step: allocated energy is transferred
     // into the mount's local store, never drawn again at firing.
     crate::turrets::apply_ship_charge_allocations(world, ship, &consumers);
+    crate::shields::apply_ship_shield_allocation(world, ship, &consumers);
     if let Some(mut state) = world.get_mut::<crate::state::ShipState>(ship) {
         state.propulsion_supply_ratio = ratio;
         state.last_propulsion_demand = demand;

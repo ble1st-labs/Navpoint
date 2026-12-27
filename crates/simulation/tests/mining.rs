@@ -3,12 +3,16 @@ use bevy_math::Vec3;
 use navpoint_simulation::*;
 
 #[test]
-fn miner_class_has_one_turret_and_three_utility_mining_hardpoints() {
+fn miner_class_has_two_turrets_and_three_utility_mining_hardpoints() {
     let class = &MINER_SHIP_CLASS;
     assert_eq!(class.id, ShipClassId::Miner);
-    assert_eq!(class.hardpoint_definitions.len(), 4);
+    assert_eq!(class.hardpoint_definitions.len(), 5);
     assert_eq!(
         class.hardpoint_definitions[0].hardpoint_type,
+        HardpointType::RotatingTurret
+    );
+    assert_eq!(
+        class.hardpoint_definitions[4].hardpoint_type,
         HardpointType::RotatingTurret
     );
     for hp in &class.hardpoint_definitions[1..=3] {

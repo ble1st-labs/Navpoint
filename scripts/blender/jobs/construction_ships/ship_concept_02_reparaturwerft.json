@@ -79,7 +79,7 @@
   },
   "hardpoint_counts": {
     "fixed": 0,
-    "turret": 2,
+    "turret": 3,
     "missile": 0,
     "utility": 3,
     "external": 0
@@ -173,6 +173,59 @@
       "socket": {
         "required": true,
         "scope": "BAY__ship.concept.02.reparaturwerft.T.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.02.reparaturwerft.T.2",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        0.0,
+        9.68,
+        42.9
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T2",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.02.reparaturwerft.T.2",
         "source_lod": "LOD0",
         "runtime_lods": [
           "LOD0",
@@ -570,6 +623,28 @@
         ]
       },
       {
+        "id": "rep_t2_stern",
+        "hardpoint_id": "ship.concept.02.reparaturwerft.T.2",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.148,
+          0.0
+        ],
+        "radius": 2.338,
+        "depth": 1.006,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
         "id": "reparaturwerft_capsule_bay",
         "anchor_id": "escape_capsule",
         "shape": "loft_z",
@@ -731,7 +806,7 @@
     "budget": {
       "lod0_triangles": [
         800,
-        11400
+        11800
       ],
       "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
     },

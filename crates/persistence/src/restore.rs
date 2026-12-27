@@ -117,9 +117,10 @@ fn restore_ship(
     let energy = restore_energy(ids, entity, &saved.entity_id, &snapshot.energy)?;
     let state = snapshot.state.restore(class);
     validate_ship_derived(&state, &modules, &cargo, &snapshot.energy)?;
+    let shield = navpoint_simulation::ShieldState::full(class.shield);
     world
         .entity_mut(entity)
-        .insert((state, modules, cargo, energy));
+        .insert((state, shield, modules, cargo, energy));
 
     if let Some(input) = snapshot.control.component {
         world
@@ -589,6 +590,9 @@ fn restore_consumer(
         ConsumerIdSnapshot::Hardpoint { owner_id, slot } => {
             let owner = resolve_entity(ids, owner_id)?;
             ConsumerId::Hardpoint(owner, restore_consumer_slot(ids, owner, slot)?)
+        }
+        ConsumerIdSnapshot::Shield { owner_id } => {
+            ConsumerId::Shield(resolve_entity(ids, owner_id)?)
         }
         ConsumerIdSnapshot::StationDefense { owner_id } => {
             ConsumerId::StationDefense(resolve_entity(ids, owner_id)?)

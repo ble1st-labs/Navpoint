@@ -244,7 +244,7 @@ fn save_in_blue_sector_load_and_jump_back() {
             .unwrap()
             .hardpoints
             .len(),
-        4
+        5
     );
 }
 

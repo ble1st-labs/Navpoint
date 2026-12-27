@@ -752,6 +752,10 @@ mod tests {
         );
         stationary_target(world, target, muzzle + Vec3::NEG_Z * 100.0);
         world.get_mut::<ShipState>(target).unwrap().hull = 100.0;
+        if let Some(mut shield) = world.get_mut::<navpoint_simulation::ShieldState>(target) {
+            shield.current = 0.0;
+            shield.delay_remaining = shield.regen_delay_seconds;
+        }
         let mut inventory = world.get::<ModuleInventory>(player).unwrap().clone();
         let module_id = inventory.hardpoints[0].module_instance_id.unwrap();
         inventory.module_mut(module_id).unwrap().active = true;

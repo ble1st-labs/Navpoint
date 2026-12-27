@@ -8,6 +8,7 @@ pub mod hardpoints;
 pub mod mining;
 pub mod modules;
 pub mod sectors;
+pub mod shields;
 pub mod state;
 pub mod station_modules;
 pub mod turrets;
@@ -23,6 +24,7 @@ pub use hardpoints::*;
 pub use mining::*;
 pub use modules::*;
 pub use sectors::*;
+pub use shields::*;
 pub use state::*;
 pub use station_modules::*;
 pub use turrets::*;
@@ -573,10 +575,11 @@ pub fn step(world: &mut World) {
         recompute_ship_derived(world, *ship);
     }
 
-    // 2. Passive cooldowns advance once before requests.  Charge has no
-    // independent timer and is advanced only by allocated energy below.
+    // 2. Passive cooldowns and shield delays advance once before requests.
+    // Charge has no independent timer and advances only by allocated energy below.
     for ship in &modular_ships {
         advance_ship_weapon_timers(world, *ship, config.fixed_delta_seconds);
+        advance_ship_shield_timers(world, *ship, config.fixed_delta_seconds);
     }
     for station in &stations {
         advance_station_weapon_timers(world, *station, config.fixed_delta_seconds);

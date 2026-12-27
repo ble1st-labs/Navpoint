@@ -109,7 +109,7 @@ fn migrations_cover_all_documented_tables_and_keep_future_tables_empty() {
         ("engine_profiles", 4),
         ("ship_classes", 4),
         ("default_loadouts", 4),
-        ("default_loadout_entries", 24),
+        ("default_loadout_entries", 25),
         ("recipes", 1),
         ("recipe_stacks", 2),
     ] {

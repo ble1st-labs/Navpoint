@@ -14,7 +14,9 @@ pub(crate) fn weapon_glb_for_hardpoint(
     hardpoint_id: &str,
     module_id: &str,
 ) -> Option<&'static str> {
-    if hardpoint_id == "miner_turret_0" && module_id == "turret_pulse_module" {
+    if (hardpoint_id.starts_with("miner_turret_") || hardpoint_id.starts_with("hauler_"))
+        && module_id == "turret_pulse_module"
+    {
         return Some("reference/weapon.turret_pulse_1.m.lod0.glb");
     }
     match module_id {

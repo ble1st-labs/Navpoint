@@ -573,6 +573,9 @@ fn write_consumer(
             Some(slot.slot_id.clone()),
             Some(slot.ordinal as i64),
         ),
+        ConsumerIdSnapshot::Shield { owner_id } => {
+            ("shield", Some(owner_id.clone()), None, None, None)
+        }
         ConsumerIdSnapshot::StationDefense { owner_id } => {
             ("station_defense", Some(owner_id.clone()), None, None, None)
         }

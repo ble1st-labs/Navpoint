@@ -74,7 +74,7 @@
   },
   "hardpoint_counts": {
     "fixed": 0,
-    "turret": 2,
+    "turret": 4,
     "missile": 0,
     "utility": 6,
     "external": 0
@@ -168,6 +168,112 @@
       "socket": {
         "required": true,
         "scope": "BAY__ship.concept.07.karawane.T.1",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.07.karawane.T.2",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        -11.88,
+        10.611,
+        1.35
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T2",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.07.karawane.T.2",
+        "source_lod": "LOD0",
+        "runtime_lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ],
+        "required_parts": [
+          "__SlewBearing",
+          "__BayFloor"
+        ],
+        "forbidden_parts": [
+          "__Muzzle",
+          "__Barrel",
+          "__Weapon",
+          "__Projectile"
+        ]
+      }
+    },
+    {
+      "id": "ship.concept.07.karawane.T.3",
+      "kind": "Turret",
+      "alternative_kinds": [],
+      "local_position": [
+        11.88,
+        10.611,
+        1.35
+      ],
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "transform_source": "catalog_proposal",
+      "source_path": "docs/ship-concepts.md",
+      "catalog_proposal": "catalog_proposal",
+      "required_extras": [
+        "transform_source",
+        "catalog_proposal",
+        "source_path"
+      ],
+      "debug": {
+        "label": "T3",
+        "material": "debug_turret"
+      },
+      "socket": {
+        "required": true,
+        "scope": "BAY__ship.concept.07.karawane.T.3",
         "source_lod": "LOD0",
         "runtime_lods": [
           "LOD0",
@@ -687,6 +793,50 @@
         ]
       },
       {
+        "id": "kar_t2_port",
+        "hardpoint_id": "ship.concept.07.karawane.T.2",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.168,
+          0.0
+        ],
+        "radius": 2.89,
+        "depth": 1.142,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__CargoCar_1"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "kar_t3_stbd",
+        "hardpoint_id": "ship.concept.07.karawane.T.3",
+        "shape": "cylinder",
+        "center": [
+          0.0,
+          -0.168,
+          0.0
+        ],
+        "radius": 2.89,
+        "depth": 1.142,
+        "axis": "Y",
+        "segments": 12,
+        "targets": [
+          "HULL__CargoCar_1"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
         "id": "karawane_capsule_bay",
         "anchor_id": "escape_capsule",
         "shape": "loft_z",
@@ -807,7 +957,7 @@
     "budget": {
       "lod0_triangles": [
         900,
-        10700
+        11500
       ],
       "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
     },

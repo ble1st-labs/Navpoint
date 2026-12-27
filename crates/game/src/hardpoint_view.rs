@@ -551,15 +551,21 @@ pub(crate) fn visit_arc_lines(
     };
     let point = |yaw: f32, pitch: f32, range: f32| muzzle + direction(yaw, pitch) * range;
 
+    let lower_pitch = arc.lower_pitch_bound();
+    let upper_pitch = arc.upper_pitch_bound();
+    if !lower_pitch.is_finite() || !upper_pitch.is_finite() || lower_pitch > upper_pitch {
+        return;
+    }
+    let center_pitch = 0.0_f32.clamp(lower_pitch, upper_pitch);
+
     // Center range line and four corner range lines.
     emit(
-        point(0.0, 0.0, arc.min_range),
-        point(0.0, 0.0, arc.max_range),
+        point(0.0, center_pitch, arc.min_range),
+        point(0.0, center_pitch, arc.max_range),
     );
     for yaw_sign in [-1.0, 1.0] {
-        for pitch_sign in [-1.0, 1.0] {
+        for pitch in [lower_pitch, upper_pitch] {
             let yaw = yaw_sign * arc.yaw_half_angle;
-            let pitch = pitch_sign * arc.pitch_half_angle;
             emit(
                 point(yaw, pitch, arc.min_range),
                 point(yaw, pitch, arc.max_range),
@@ -574,11 +580,11 @@ pub(crate) fn visit_arc_lines(
         let yaw_first = -arc.yaw_half_angle + 2.0 * arc.yaw_half_angle * first;
         let yaw_second = -arc.yaw_half_angle + 2.0 * arc.yaw_half_angle * second;
         emit(
-            point(yaw_first, 0.0, arc.max_range),
-            point(yaw_second, 0.0, arc.max_range),
+            point(yaw_first, lower_pitch.max(0.0), arc.max_range),
+            point(yaw_second, lower_pitch.max(0.0), arc.max_range),
         );
-        let pitch_first = -arc.pitch_half_angle + 2.0 * arc.pitch_half_angle * first;
-        let pitch_second = -arc.pitch_half_angle + 2.0 * arc.pitch_half_angle * second;
+        let pitch_first = lower_pitch + (upper_pitch - lower_pitch) * first;
+        let pitch_second = lower_pitch + (upper_pitch - lower_pitch) * second;
         emit(
             point(0.0, pitch_first, arc.max_range),
             point(0.0, pitch_second, arc.max_range),

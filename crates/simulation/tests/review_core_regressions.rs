@@ -22,6 +22,8 @@ static TIMING_CLASS: ShipClassDefinition = ShipClassDefinition {
     energy_production: 24.0,
     flight: FlightDefinition::STANDARD,
     engine_definition: ZERO_ENGINE,
+    shield: ShieldDefinition::NONE,
+    self_occlusion_boxes: &[],
     hardpoint_definitions: STANDARD_HARDPOINTS,
     internal_slots: STANDARD_INTERNAL_SLOTS,
     standard_loadout: &[],
@@ -52,6 +54,7 @@ static COOLDOWN_HARDPOINTS: &[HardpointDefinition] = &[HardpointDefinition {
         max_range: 100.0,
         yaw_half_angle: 0.5,
         pitch_half_angle: 0.5,
+        min_pitch: None,
     },
     rotation_speed: 0.0,
     aim_tolerance: 0.0,
@@ -90,6 +93,8 @@ static COOLDOWN_CLASS: ShipClassDefinition = ShipClassDefinition {
     energy_production: 0.0,
     flight: FlightDefinition::STANDARD,
     engine_definition: ZERO_ENGINE,
+    shield: ShieldDefinition::NONE,
+    self_occlusion_boxes: &[],
     hardpoint_definitions: COOLDOWN_HARDPOINTS,
     internal_slots: &[],
     standard_loadout: &[],
@@ -108,6 +113,7 @@ static ROTATED_FIXED_HARDPOINTS: &[HardpointDefinition] = &[HardpointDefinition 
         max_range: 100.0,
         yaw_half_angle: 0.5,
         pitch_half_angle: 0.5,
+        min_pitch: None,
     },
     rotation_speed: 0.0,
     aim_tolerance: 0.0,
@@ -128,6 +134,8 @@ static ROTATED_FIXED_CLASS: ShipClassDefinition = ShipClassDefinition {
     energy_production: 0.0,
     flight: FlightDefinition::STANDARD,
     engine_definition: ZERO_ENGINE,
+    shield: ShieldDefinition::NONE,
+    self_occlusion_boxes: &[],
     hardpoint_definitions: ROTATED_FIXED_HARDPOINTS,
     internal_slots: &[],
     standard_loadout: &[],
@@ -378,11 +386,15 @@ fn arc_rotation_boundary_to_boundary_full_3d_checks_every_intermediate() {
     );
     assert_arc_route(
         direction_from_local_yaw_pitch(-2.1, 1.0),
-        direction_from_local_yaw_pitch(2.1, -1.0),
+        direction_from_local_yaw_pitch(2.1, 0.0),
     );
     assert_arc_route(
         direction_from_local_yaw_pitch(2.1, 1.0),
-        direction_from_local_yaw_pitch(-2.1, -1.0),
+        direction_from_local_yaw_pitch(-2.1, 0.0),
+    );
+    assert_arc_route(
+        direction_from_local_yaw_pitch(-2.9, 0.2),
+        direction_from_local_yaw_pitch(2.9, 0.8),
     );
 }
 
@@ -394,6 +406,7 @@ fn arc_route_matrix_covers_wrap_and_narrow_pitch_boundaries() {
             max_range: 100.0,
             yaw_half_angle: yaw_limit,
             pitch_half_angle: pitch_limit,
+            min_pitch: None,
         };
         for (current_yaw, current_pitch, desired_yaw, desired_pitch) in [
             (-yaw_limit, pitch_limit, yaw_limit, -pitch_limit),
@@ -450,6 +463,7 @@ fn solver_clamped_boundary_route_keeps_every_full_3d_aim_inside_arc() {
         owner_docked: false,
         target_position: Some(muzzle + desired * 50.0),
         target_damageable: true,
+        self_occlusion_boxes: &[],
         fixed_delta_seconds: FIXED_DELTA_SECONDS,
     };
     let clamped = clamp_direction_to_arc(desired, &definition.firing_arc);
@@ -679,6 +693,7 @@ fn rotated_fixed_rest_is_rejected_and_fixed_arc_stays_canonical() {
         owner_docked: false,
         target_position: Some(Vec3::X * 50.0),
         target_damageable: true,
+        self_occlusion_boxes: &[],
         fixed_delta_seconds: FIXED_DELTA_SECONDS,
     };
     let result = solve_weapon(&mut state, &context);
@@ -691,6 +706,11 @@ fn rotated_fixed_rest_is_rejected_and_fixed_arc_stays_canonical() {
 fn destroyed_target_cannot_consume_a_subsequent_tick_shot_or_charge() {
     let (mut world, _sector, target) = setup_timing_turret();
     world.get_mut::<ShipState>(target).unwrap().hull = 5.0;
+    {
+        let mut shield = world.get_mut::<ShieldState>(target).unwrap();
+        shield.current = 0.0;
+        shield.delay_remaining = shield.regen_delay_seconds;
+    }
     let player = world.resource::<TestSector>().player;
     world.get_mut::<ModuleInventory>(player).unwrap().hardpoints[2].charge =
         TURRET_PULSE_WEAPON.required_charge_energy();
@@ -737,6 +757,11 @@ fn command_and_combat_drains_have_explicit_lossless_ownership() {
         // Generate real volley events as well as a real command result, then
         // transfer both streams to the caller exactly as the game logger does.
         world.get_mut::<ShipState>(target).unwrap().hull = 100.0;
+        {
+            let mut shield = world.get_mut::<ShieldState>(target).unwrap();
+            shield.current = 0.0;
+            shield.delay_remaining = shield.regen_delay_seconds;
+        }
         apply_volley(&mut world, &[shot]);
         queue_command(
             &mut world,
@@ -887,8 +912,8 @@ fn game_sector_seeds_stock_while_test_sector_stays_inert_and_empty() {
 #[test]
 fn out_of_arc_aim_recovers_under_budget_and_enters_eventually() {
     let arc = STANDARD_HARDPOINTS[2].firing_arc;
-    // Invalid current: full behind the mount, far outside the yaw arc.
-    let mut aim = direction_from_local_yaw_pitch(core::f32::consts::PI, 0.0);
+    // Invalid current: depressed below the dorsal turret's deck floor (min_pitch = 0.0).
+    let mut aim = direction_from_local_yaw_pitch(core::f32::consts::PI, -0.8);
     assert!(!arc.contains_direction(aim));
     let desired = direction_from_local_yaw_pitch(0.0, 0.0);
     let max_angle = 0.025;
@@ -1015,6 +1040,7 @@ fn solver_out_of_arc_aim_recovers_without_firing_then_fires_in_arc() {
         // invalid current aim may suppress firing during recovery.
         target_position: Some(muzzle + Vec3::NEG_Z * 50.0),
         target_damageable: true,
+        self_occlusion_boxes: &[],
         fixed_delta_seconds: FIXED_DELTA_SECONDS,
     };
     let max_angle = definition.rotation_speed * FIXED_DELTA_SECONDS;
@@ -1148,6 +1174,7 @@ fn registered_npc_receives_modular_weapon_and_energy_phases() {
     // Ensure the NPC has energy stored for weapon charging.
     world.get_mut::<EnergyState>(npc).unwrap().set_stored(500.0);
 
+    let shield_before = shield_state(&world, target).unwrap().0;
     let hull_before = hull_state(&world, target).unwrap().0;
     let fires_before = fire_count(&world);
 
@@ -1162,10 +1189,11 @@ fn registered_npc_receives_modular_weapon_and_energy_phases() {
         fires_after > fires_before,
         "registered NPC must fire through the modular weapon phases"
     );
+    let shield_after = shield_state(&world, target).unwrap().0;
     let hull_after = hull_state(&world, target).unwrap().0;
     assert!(
-        hull_after < hull_before,
-        "NPC weapon fire must damage its target"
+        shield_after + hull_after < shield_before + hull_before,
+        "NPC weapon fire must damage its target (shield or hull)"
     );
 
     // The player must not have fired spuriously during the same steps.

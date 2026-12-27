@@ -7,12 +7,21 @@ no asset-class default is assumed.
 """
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 _NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
+_FLOAT_CONSTANTS = {
+    "core::f32::consts::PI": math.pi,
+    "std::f32::consts::PI": math.pi,
+    "core::f32::consts::FRAC_PI_2": math.pi * 0.5,
+    "std::f32::consts::FRAC_PI_2": math.pi * 0.5,
+    "core::f32::consts::TAU": math.tau,
+    "std::f32::consts::TAU": math.tau,
+}
 
 
 def _matching(text: str, start: int, opening: str, closing: str) -> int:
@@ -80,10 +89,13 @@ def _vec_field(block: str, field: str) -> list[float]:
 
 
 def _float_field(block: str, field: str) -> float:
-    match = re.search(rf"\b{re.escape(field)}\s*:\s*({_NUMBER})", block)
+    match = re.search(rf"\b{re.escape(field)}\s*:\s*({_NUMBER}|(?:core|std)::f32::consts::[A-Z0-9_]+)", block)
     if not match:
         raise ValueError(f"Missing numeric field {field}")
-    return float(match.group(1))
+    token = match.group(1)
+    if token in _FLOAT_CONSTANTS:
+        return _FLOAT_CONSTANTS[token]
+    return float(token)
 
 
 def load_hardpoints(

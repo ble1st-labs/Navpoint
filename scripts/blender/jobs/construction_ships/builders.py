@@ -25,7 +25,8 @@ def build_werft_01(ctx):
     # where T0 sits recessed flush at (0, 6.75, 17.5)!
     hull = [
         fc.st(-27.6, -2.5, 2.2, 4.8, chamfer=1.1),
-        fc.st(-21.0, belly, 3.2, 7.6, chamfer=1.4),
+        fc.st(-24.2, belly, 3.22, 7.2, chamfer=1.35),  # flush bow T1 foredeck
+        fc.st(-17.8, belly, 3.22, 8.2, chamfer=1.45),
         fc.st(-14.0, belly, 3.5, 8.6, chamfer=1.5),
         fc.st(4.5, belly, 3.5, 8.8, chamfer=1.5),
         fc.st(10.5, belly, 6.78, 6.4, chamfer=1.3),  # sweeping integrated bridge glacis
@@ -98,7 +99,8 @@ def build_reparaturwerft_02(ctx):
         fc.st(-13.5, belly, 4.4, 7.4, chamfer=1.35),
         fc.st(-7.5, belly, 5.98, 6.2, chamfer=1.25),  # sweeping glacis into integrated spine
         fc.st(11.0, belly, 5.98, 6.2, chamfer=1.25),  # flush T0/T1 dorsal defense deck
-        fc.st(18.5, belly, 4.4, 6.8, chamfer=1.25),
+        fc.st(16.0, belly, 4.42, 6.8, chamfer=1.25),  # flush stern T2 deck
+        fc.st(23.0, belly, 4.42, 6.2, chamfer=1.15),
         fc.st(25.5, -2.4, 3.0, 5.2, chamfer=0.95),
     ]
     for lod in fc.LODS:
@@ -149,7 +151,8 @@ def build_bergungswerft_03(ctx):
         fc.st(-6.5, belly, 4.6, 7.2, chamfer=1.3),
         fc.st(-1.0, belly, 6.22, 6.6, chamfer=1.3),   # integrated command bridge crest
         fc.st(11.5, belly, 6.22, 6.8, chamfer=1.3),   # flush T0 deck
-        fc.st(18.5, belly, 4.8, 7.8, chamfer=1.4),
+        fc.st(16.8, belly, 4.82, 7.8, chamfer=1.4),   # flush stern T1 deck
+        fc.st(24.0, belly, 4.82, 7.2, chamfer=1.25),
         fc.st(26.2, -2.5, 3.4, 6.8, chamfer=1.15),
     ]
     for lod in fc.LODS:

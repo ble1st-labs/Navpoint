@@ -201,11 +201,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 309,
+        "contact_edges": 341,
         "contact_kind_counts": {
-          "embedded_volume": 19,
+          "embedded_volume": 22,
           "surface_contact": 10,
-          "surface_intersection": 280
+          "surface_intersection": 309
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -213,7 +213,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 175
+        "visible_parts": 186
       },
       "LOD1": {
         "base_bounds": {
@@ -229,11 +229,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 246,
+        "contact_edges": 268,
         "contact_kind_counts": {
           "embedded_volume": 20,
           "surface_contact": 10,
-          "surface_intersection": 216
+          "surface_intersection": 238
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -241,7 +241,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 137
+        "visible_parts": 149
       },
       "LOD2": {
         "base_bounds": {
@@ -257,10 +257,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 114,
+        "contact_edges": 126,
         "contact_kind_counts": {
           "embedded_volume": 8,
-          "surface_intersection": 106
+          "surface_intersection": 118
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -268,7 +268,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 83
+        "visible_parts": 91
       }
     },
     "schema_version": 1,
@@ -356,11 +356,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 309,
+          "contact_edges": 341,
           "contact_kind_counts": {
-            "embedded_volume": 19,
+            "embedded_volume": 22,
             "surface_contact": 10,
-            "surface_intersection": 280
+            "surface_intersection": 309
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -368,7 +368,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 175
+          "visible_parts": 186
         },
         "LOD1": {
           "base_bounds": {
@@ -384,11 +384,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 246,
+          "contact_edges": 268,
           "contact_kind_counts": {
             "embedded_volume": 20,
             "surface_contact": 10,
-            "surface_intersection": 216
+            "surface_intersection": 238
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -396,7 +396,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 137
+          "visible_parts": 149
         },
         "LOD2": {
           "base_bounds": {
@@ -412,10 +412,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 114,
+          "contact_edges": 126,
           "contact_kind_counts": {
             "embedded_volume": 8,
-            "surface_intersection": 106
+            "surface_intersection": 118
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -423,7 +423,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 83
+          "visible_parts": 91
         }
       },
       "review_state": "attached",
@@ -448,6 +448,26 @@
           18.6,
           16.95,
           95.4
+        ],
+        "ship.concept.26.landungsfalke.T.2": [
+          20.4,
+          17.85,
+          -60.0
+        ],
+        "ship.concept.26.landungsfalke.T.3": [
+          -18.6,
+          16.95,
+          95.4
+        ],
+        "ship.concept.26.landungsfalke.T.4": [
+          -26.4,
+          17.85,
+          6.0
+        ],
+        "ship.concept.26.landungsfalke.T.5": [
+          26.4,
+          17.85,
+          6.0
         ],
         "ship.concept.26.landungsfalke.U.0": [
           -10.5,
@@ -504,7 +524,6 @@
         "LOD0__HULL__DeckRib_0",
         "LOD0__HULL__DeckRib_1",
         "LOD0__HULL__DeckRib_2",
-        "LOD0__HULL__DeckRib_3",
         "LOD0__HULL__DeckLinePipePort",
         "LOD0__HULL__DeckLineClampPort_0",
         "LOD0__HULL__DeckLineClampPort_1",
@@ -547,6 +566,18 @@
         "LOD0__BAY__ship.concept.26.landungsfalke.T.1__RecessLip",
         "LOD0__BAY__ship.concept.26.landungsfalke.T.1__SlewBearing",
         "LOD0__BAY__ship.concept.26.landungsfalke.T.1__BayFloor",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.2__RecessLip",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.2__SlewBearing",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.2__BayFloor",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.3__RecessLip",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.3__SlewBearing",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.3__BayFloor",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.4__RecessLip",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.4__SlewBearing",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.4__BayFloor",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.5__RecessLip",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.5__SlewBearing",
+        "LOD0__BAY__ship.concept.26.landungsfalke.T.5__BayFloor",
         "LOD0__BAY__ship.concept.26.landungsfalke.U.0__Backplate",
         "LOD0__BAY__ship.concept.26.landungsfalke.U.0__QuickConnect",
         "LOD0__BAY__ship.concept.26.landungsfalke.U.0__Clamp_L",
@@ -755,10 +786,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 154,
+          "contact_edges": 172,
           "contact_kind_counts": {
-            "embedded_volume": 19,
-            "surface_intersection": 135
+            "embedded_volume": 20,
+            "surface_intersection": 152
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -766,7 +797,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 105
+          "visible_parts": 116
         },
         "LOD1": {
           "base_bounds": {
@@ -782,10 +813,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 120,
+          "contact_edges": 135,
           "contact_kind_counts": {
-            "embedded_volume": 19,
-            "surface_intersection": 101
+            "embedded_volume": 18,
+            "surface_intersection": 117
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -793,7 +824,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 87
+          "visible_parts": 99
         },
         "LOD2": {
           "base_bounds": {
@@ -809,10 +840,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 54,
+          "contact_edges": 66,
           "contact_kind_counts": {
             "embedded_volume": 8,
-            "surface_intersection": 46
+            "surface_intersection": 58
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -820,7 +851,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 43
+          "visible_parts": 51
         }
       },
       "review_state": "separated",
@@ -894,7 +925,7 @@
     "sha256": "6d8f55966ced86ee5c09de2f7c546dfb398f2181d09fac674212549be25dbfb9",
     "triangles": 72
   },
-  "content_hash": "3b951b9b51077f61718c03a1ac36bc2d2a924b3af37a20e52a69cc0f44d57c8c",
+  "content_hash": "d44312591547f5234ae7740fc72fe8cc2c64631e73340c092fbe9cc416922d17",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -951,6 +982,114 @@
         18.6,
         16.95,
         95.4
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T2",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.26.landungsfalke.T.2",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.26.landungsfalke.T.2",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        20.4,
+        17.85,
+        -60.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T3",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.26.landungsfalke.T.3",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.26.landungsfalke.T.3",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -18.6,
+        16.95,
+        95.4
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T4",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.26.landungsfalke.T.4",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.26.landungsfalke.T.4",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        -26.4,
+        17.85,
+        6.0
+      ],
+      "local_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "physical_socket_required": true,
+      "source_path": "docs/ship-concepts.md",
+      "transform_source": "catalog_proposal"
+    },
+    {
+      "catalog_proposal": "catalog_proposal",
+      "debug_label": "T5",
+      "debug_material": "debug_turret",
+      "frame": "ship.concept.26.landungsfalke.T.5",
+      "hardpoint_type": "Turret",
+      "id": "ship.concept.26.landungsfalke.T.5",
+      "local_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_position": [
+        26.4,
+        17.85,
+        6.0
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
@@ -1135,23 +1274,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/carriers/ship.concept.26.landungsfalke.lod0.glb",
-      "sha256": "3b951b9b51077f61718c03a1ac36bc2d2a924b3af37a20e52a69cc0f44d57c8c",
-      "triangles": 9810,
-      "vertices": 5247
+      "sha256": "d44312591547f5234ae7740fc72fe8cc2c64631e73340c092fbe9cc416922d17",
+      "triangles": 11158,
+      "vertices": 5927
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/carriers/ship.concept.26.landungsfalke.lod1.glb",
-      "sha256": "0243186834f0a0b684a279ae54e44ede3667b0a4282e09253f5a3de769c13028",
-      "triangles": 3930,
-      "vertices": 2231
+      "sha256": "50cb63d000e69b55cdd782081cfccce6e1a86284b85b587320cfd1b687bde232",
+      "triangles": 4682,
+      "vertices": 2615
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/carriers/ship.concept.26.landungsfalke.lod2.glb",
-      "sha256": "c29631d349152d40269893d4fbd96fb0253cdec942df6c2c67732cf4b1d9807b",
-      "triangles": 2626,
-      "vertices": 1475
+      "sha256": "72a62352f33f1cb6d48e6efc8bab419e1407807f95e7675178975958810081f7",
+      "triangles": 3186,
+      "vertices": 1763
     }
   },
   "materials": {
@@ -1230,37 +1369,37 @@
   "output": "assets/runtime/carriers/ship.concept.26.landungsfalke.lod0.glb",
   "outputs": [
     {
-      "bytes": 576544,
+      "bytes": 635916,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/carriers/ship.concept.26.landungsfalke.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 52,
-      "sha256": "3b951b9b51077f61718c03a1ac36bc2d2a924b3af37a20e52a69cc0f44d57c8c",
+      "runtime_mesh_nodes": 60,
+      "sha256": "d44312591547f5234ae7740fc72fe8cc2c64631e73340c092fbe9cc416922d17",
       "source": "assets/blender/carriers/ship.concept.26.landungsfalke.blend",
-      "source_part_count": 175
+      "source_part_count": 186
     },
     {
-      "bytes": 246184,
+      "bytes": 285060,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/carriers/ship.concept.26.landungsfalke.lod1.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 52,
-      "sha256": "0243186834f0a0b684a279ae54e44ede3667b0a4282e09253f5a3de769c13028",
+      "runtime_mesh_nodes": 60,
+      "sha256": "50cb63d000e69b55cdd782081cfccce6e1a86284b85b587320cfd1b687bde232",
       "source": "assets/blender/carriers/ship.concept.26.landungsfalke.blend",
-      "source_part_count": 137
+      "source_part_count": 149
     },
     {
-      "bytes": 175872,
+      "bytes": 203524,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/carriers/ship.concept.26.landungsfalke.lod2.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 44,
-      "sha256": "c29631d349152d40269893d4fbd96fb0253cdec942df6c2c67732cf4b1d9807b",
+      "runtime_mesh_nodes": 48,
+      "sha256": "72a62352f33f1cb6d48e6efc8bab419e1407807f95e7675178975958810081f7",
       "source": "assets/blender/carriers/ship.concept.26.landungsfalke.blend",
-      "source_part_count": 83
+      "source_part_count": 91
     },
     {
       "bytes": 11072,
@@ -1277,12 +1416,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 264032,
+      "bytes": 262935,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/carriers/ship.concept.26.landungsfalke.three_quarter.png",
       "review_state": "attached",
-      "sha256": "23bafbabb0ded8a62c9db1eaf5d67a2b67090936c4f265512bb1e7b88863ae17",
+      "sha256": "6fab11fdbd00d6a6d0ae03ef99dc34a53696ba268af7e8c74fb372eb05287471",
       "source": [
         "assets/blender/carriers/ship.concept.26.landungsfalke.blend"
       ],
@@ -1292,12 +1431,12 @@
       "width": 640
     },
     {
-      "bytes": 224083,
+      "bytes": 224130,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/carriers/ship.concept.26.landungsfalke.side.png",
       "review_state": "attached",
-      "sha256": "3c92d58f243b97a1d220f8e6ba42d07e45930e1663ea2a67a05f687242165758",
+      "sha256": "27143a320a04da8d8c4215ecd4feb01d3bcf3ee1a9e8aa42a39a61f0a4b37962",
       "source": [
         "assets/blender/carriers/ship.concept.26.landungsfalke.blend"
       ],
@@ -1307,13 +1446,13 @@
       "width": 640
     },
     {
-      "bytes": 547667,
+      "bytes": 547717,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/carriers/ship.concept.26.landungsfalke.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "26a47140e385ce4e62e146c1e949b36253b3e50079b7d4ef10c1e5f6c823f316",
+      "sha256": "08d06be2c3700ed4c2c270129e4e91dc5171e08b479c6275f3218ecf10c2c6fd",
       "source": [
         "assets/blender/carriers/ship.concept.26.landungsfalke.blend"
       ],
@@ -1323,12 +1462,12 @@
       "width": 768
     },
     {
-      "bytes": 340486,
+      "bytes": 339888,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/carriers/ship.concept.26.landungsfalke.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "1007a67634900542a29c8756652386befffc014eae39700b97086d4dd1e23325",
+      "sha256": "c9c1a89c3a93561296809b33734f07195f67dd90c07bae311a4d72ec87c029d7",
       "source": [
         "assets/blender/carriers/ship.concept.26.landungsfalke.blend"
       ],
@@ -1379,12 +1518,16 @@
         "E3",
         "E4"
       ],
-      "bytes": 280309,
+      "bytes": 288538,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
         "T0",
         "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
         "U0",
         "U1",
         "U2",
@@ -1395,7 +1538,7 @@
       "height": 480,
       "path": "assets/previews/carriers/ship.concept.26.landungsfalke.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "b5536d3c39e6781f33a50c2dd384c0d4a0d76cd811856a3d1cb6d16776f2f378",
+      "sha256": "c915a2cdcf3e119617c367d76e488888c4447a11a4d860052a78c9d93de57824",
       "source": [
         "assets/blender/carriers/ship.concept.26.landungsfalke.blend"
       ],
@@ -1443,6 +1586,138 @@
       "cutter": "CUT__land_t1_deck",
       "hardpoint_id": "ship.concept.26.landungsfalke.T.1",
       "id": "land_t1_deck",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__land_t2_deck",
+      "hardpoint_id": "ship.concept.26.landungsfalke.T.2",
+      "id": "land_t2_deck",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__land_t3_deck",
+      "hardpoint_id": "ship.concept.26.landungsfalke.T.3",
+      "id": "land_t3_deck",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__land_t4_deck",
+      "hardpoint_id": "ship.concept.26.landungsfalke.T.4",
+      "id": "land_t4_deck",
+      "lods": {
+        "LOD0": {
+          "changed_targets": [
+            "LOD0__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD0__HULL__MainBody"
+          ]
+        },
+        "LOD1": {
+          "changed_targets": [
+            "LOD1__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD1__HULL__MainBody"
+          ]
+        },
+        "LOD2": {
+          "changed_targets": [
+            "LOD2__HULL__MainBody"
+          ],
+          "targets": [
+            "LOD2__HULL__MainBody"
+          ]
+        }
+      },
+      "mode": "unapplied_exact_boolean_before_export_triangulate",
+      "shape": "cylinder"
+    },
+    {
+      "cutter": "CUT__land_t5_deck",
+      "hardpoint_id": "ship.concept.26.landungsfalke.T.5",
+      "id": "land_t5_deck",
       "lods": {
         "LOD0": {
           "changed_targets": [
@@ -1659,6 +1934,10 @@
     "construction_objects": [
       "CUT__land_t0_deck",
       "CUT__land_t1_deck",
+      "CUT__land_t2_deck",
+      "CUT__land_t3_deck",
+      "CUT__land_t4_deck",
+      "CUT__land_t5_deck",
       "CUT__landungsfalke_capsule_bay",
       "CUT__landungsfalke_capsule_bay_1",
       "CUT__landungsfalke_capsule_bay_2",
@@ -1678,6 +1957,22 @@
       },
       {
         "name": "ship.concept.26.landungsfalke.T.1",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.26.landungsfalke.T.2",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.26.landungsfalke.T.3",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.26.landungsfalke.T.4",
+        "role": "hardpoint"
+      },
+      {
+        "name": "ship.concept.26.landungsfalke.T.5",
         "role": "hardpoint"
       },
       {
@@ -1746,14 +2041,14 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 482,
+    "separate_mesh_parts": 529,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
-    "unapplied_bevel_modifiers": 94,
-    "unapplied_recess_boolean_modifiers": 21,
-    "unapplied_triangulate_modifiers": 482
+    "unapplied_bevel_modifiers": 93,
+    "unapplied_recess_boolean_modifiers": 33,
+    "unapplied_triangulate_modifiers": 529
   },
-  "source_sha256": "093c3def408ec422342896b9326e6404202285bf92e71ed870df2c80f33a8cda",
+  "source_sha256": "a21e85f464ba8172d8a552806098d56a935f0707499109b11686a0af0a13fd3f",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

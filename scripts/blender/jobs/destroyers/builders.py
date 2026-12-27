@@ -51,12 +51,13 @@ def build_luftschild_27(ctx):
         fc.box(ctx, lod, "HULL__ForeVlsArmor", (0.0, 3.68, -16.0), (7.8, 0.42, 14.5), mat="violet", bevel=0.03)
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.loft(ctx, lod, f"HULL__FlankStrake{tag}", [
-                fc.st(-20.0, -2.25, 1.85, 1.05, cx=side * 8.4, chamfer=0.38),
-                fc.st(6.0, -2.55, 2.35, 1.45, cx=side * 9.4, chamfer=0.48),
-                fc.st(26.0, -2.25, 1.85, 1.05, cx=side * 8.2, chamfer=0.38),
+                fc.st(-20.0, -2.25, 2.15, 1.45, cx=side * 8.4, chamfer=0.42),
+                fc.st(-1.5, -2.55, 2.78, 2.35, cx=side * 8.8, chamfer=0.55),  # flush flank T4-T7 sponson deck
+                fc.st(21.0, -2.55, 2.78, 2.35, cx=side * 8.8, chamfer=0.55),
+                fc.st(26.5, -2.25, 2.05, 1.35, cx=side * 8.2, chamfer=0.38),
             ], mat="violet", bevel=0.04)
             if lod != "LOD2":
-                fc.box(ctx, lod, f"HULL__FlankGlow{tag}", (side * 10.6, 0.35, 6.0), (0.35, 0.55, 22.0), mat="emerald")
+                fc.box(ctx, lod, f"HULL__FlankGlow{tag}", (side * 11.2, 0.35, 9.0), (0.35, 0.55, 22.0), mat="emerald")
 
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 7.8, 0.5, 20.0, 32.0, 1.1, 2.2, count=5, fin_mat="dark_steel", base_mat="violet")
         fc.shrouded_engine_pair(ctx, lod, 4.2, 1.15, 36.8, 1.82, 6.2, shroud_mat="violet", nozzle_mat="dark_steel", collar_mat="emerald", glow_mat="emerald", segments=14, tag="Up")
@@ -89,16 +90,20 @@ def build_sturmgeleit_28(ctx):
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="dark_steel", bevel=0.08)
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -9.5, -5.0, 4.15, 6.25, 3.6, 4.6, glass_mat="sensor", brow_mat="red")
 
-        # Stepped steel dorsal glacis armor plate over bow battery terraces!
-        fc.box(ctx, lod, "HULL__BowPlateUpper", (0.0, 3.68, -16.5), (10.6, 0.45, 11.2), mat="steel", bevel=0.04)
+        # Stepped steel dorsal glacis armor plate over bow battery terraces (clear of T4/T5 at X=±6.8)!
+        fc.box(ctx, lod, "HULL__BowPlateUpper", (0.0, 3.68, -16.5), (7.6, 0.45, 11.2), mat="steel", bevel=0.04)
 
-        # Heavy sculpted shoulder missile cheeks (M0/M1) + aft flank heavy turret decks (T0/T1)!
+        # Heavy sculpted shoulder missile cheeks (M0/M1) + midship flank turret decks (T2/T3) + aft turret decks (T0/T1)!
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.loft(ctx, lod, f"HULL__ShoulderCheek{tag}", [
                 fc.st(-15.5, -2.55, 1.88, 1.65, cx=side * 9.6, chamfer=0.45),
-                fc.st(4.5, -2.75, 1.98, 1.95, cx=side * 10.0, chamfer=0.52),
-                fc.st(11.5, -2.55, 1.78, 1.45, cx=side * 9.5, chamfer=0.42),
+                fc.st(0.5, -2.75, 1.98, 1.95, cx=side * 10.0, chamfer=0.52),
+                fc.st(2.5, -2.55, 1.78, 1.45, cx=side * 9.5, chamfer=0.42),
             ], mat="red", bevel=0.05)
+            fc.loft(ctx, lod, f"HULL__MidDeck{tag}", [
+                fc.st(2.0, -2.45, 3.28, 2.45, cx=side * 9.6, chamfer=0.55),
+                fc.st(11.5, -2.45, 3.28, 2.45, cx=side * 9.6, chamfer=0.55),
+            ], mat="steel", bevel=0.05)
             fc.loft(ctx, lod, f"HULL__AftDeck{tag}", [
                 fc.st(15.0, 1.25, 4.38, 2.55, cx=side * 7.2, chamfer=0.58),
                 fc.st(28.5, 1.25, 4.38, 2.45, cx=side * 7.2, chamfer=0.55),

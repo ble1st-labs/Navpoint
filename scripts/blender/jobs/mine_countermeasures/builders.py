@@ -28,7 +28,8 @@ def build_minengeleit_29(ctx):
         fc.st(0.8, belly, 4.88, 7.6, chamfer=1.35),    # integrated bridge crest + flush T1 deck
         fc.st(6.2, belly, 4.88, 7.5, chamfer=1.35),
         fc.st(11.0, belly, 4.88, 7.4, chamfer=1.35),
-        fc.st(16.5, belly, 3.15, 7.2, chamfer=1.30),
+        fc.st(16.0, belly, 3.18, 7.2, chamfer=1.30),  # flush aft flank T2/T3 deck
+        fc.st(23.5, belly, 3.18, 6.8, chamfer=1.20),
         fc.st(26.8, -1.95, 2.35, 5.6, chamfer=1.05),
     ]
     for lod in fc.LODS:
@@ -67,8 +68,8 @@ def build_minenjaeger_30(ctx):
     # optical bay + integrated dorsal sensor bridge crest at Y=4.32 over Z=9..17 for flush T0!).
     hull = [
         fc.st(-14.6, -1.55, 2.25, 4.25, chamfer=1.05),
-        fc.st(-3.0, belly, 2.95, 6.45, chamfer=1.42),
-        fc.st(4.5, belly, 3.05, 6.45, chamfer=1.42),
+        fc.st(-7.5, belly, 2.98, 6.25, chamfer=1.38),
+        fc.st(4.8, belly, 2.98, 6.45, chamfer=1.42),  # flush mid-bow T1 + U1 deck
         fc.st(8.5, belly, 4.32, 5.85, chamfer=1.35),   # sweeping integrated aft bridge glacis + T0 deck
         fc.st(18.2, belly, 4.32, 5.65, chamfer=1.30),
         fc.st(21.5, belly, 2.85, 5.05, chamfer=1.15),
@@ -100,7 +101,7 @@ def build_minenjaeger_30(ctx):
                 fc.st(14.5, -1.55, 1.48, 1.15, cx=side * 7.2, chamfer=0.38),
             ], mat="violet", bevel=0.04)
 
-        fc.armor_ribs(ctx, lod, "HULL__ForeSensorRib", 2.92, [-4.5, -0.5, 3.5], 4.2, thickness=0.35, depth=0.95, mat="violet")
+        fc.armor_ribs(ctx, lod, "HULL__ForeSensorRib", 2.92, [-9.0, -3.5], 4.2, thickness=0.35, depth=0.95, mat="violet")
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 5.8, 0.4, 15.5, 22.8, 0.9, 1.6, count=4, fin_mat="dark_steel", base_mat="violet")
         fc.shrouded_engine_pair(ctx, lod, 3.0, 0.25, 25.6, 1.52, 5.0, shroud_mat="violet", nozzle_mat="dark_steel", collar_mat="emerald", glow_mat="emerald", segments=14)
 

@@ -157,9 +157,9 @@ Alle Zeilen sind Zielkonzepte. U-seitige Core-Pakete und neue Waffen-IDs benöti
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
-| 01 – Werft | 0F·1T·0M·4U | ENG-L; 2×GEN-L; 2×CAP-L; CRG-L; PRD-L; REP-M | — | 1×TP-S (SD) | — | 2×CON-M + 2×TRF-M |
-| 02 – Reparaturwerft | 0F·2T·0M·3U | ENG-L; 2×GEN-L; CAP-L; CRG-M; REP-M | — | 2×TP-S (SD) | — | 3×REP-M |
-| 03 – Bergungswerft | 0F·1T·0M·4U | ENG-L; 2×GEN-L; CAP-L; CRG-L; MIN-M | — | 1×TP-S (SD) | — | 2×UTL-L (Greif/Sicherung) + 2×MIN-M (Zerlegung) |
+| 01 – Werft | 0F·2T·0M·4U | ENG-L; 2×GEN-L; 2×CAP-L; CRG-L; PRD-L; REP-M | — | 2×TP-S (SD) | — | 2×CON-M + 2×TRF-M |
+| 02 – Reparaturwerft | 0F·3T·0M·3U | ENG-L; 2×GEN-L; CAP-L; CRG-M; REP-M | — | 3×TP-S (SD) | — | 3×REP-M |
+| 03 – Bergungswerft | 0F·2T·0M·4U | ENG-L; 2×GEN-L; CAP-L; CRG-L; MIN-M | — | 2×TP-S (SD) | — | 2×UTL-L (Greif/Sicherung) + 2×MIN-M (Zerlegung) |
 
 ### 2. Jäger
 
@@ -173,40 +173,40 @@ Alle Zeilen sind Zielkonzepte. U-seitige Core-Pakete und neue Waffen-IDs benöti
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
-| 07 – Karawane | 0F·2T·0M·6U | ENG-L; GEN-L; CAP-L; CRG-L | — | 2×TP-S (SD) | — | 6×CRG-M |
-| 08 – Kontor | 0F·1T·0M·2U | ENG-M; GEN-M; CAP-M; CRG-M | — | 1×TP-S (SD) | — | 2×CRG-S |
+| 07 – Karawane | 0F·4T·0M·6U | ENG-L; GEN-L; CAP-L; CRG-L | — | 4×TP-S (SD) | — | 6×CRG-M |
+| 08 – Kontor | 0F·2T·0M·2U | ENG-M; GEN-M; CAP-M; CRG-M | — | 2×TP-S (SD) | — | 2×CRG-S |
 | 09 – Kurier | 0F·1T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | — | 1×TP-S (SD) | — | 1×CRG-S |
 
 ### 4. Schürfschiff
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
-| 10 – Vermessungsstern | 0F·1T·0M·4U | ENG-M; GEN-M; CAP-M; CRG-M | — | 1×TP-S (SD) | — | 2×SRV-S + 2×SRV-M |
-| 11 – Schürfer | 0F·1T·0M·3U | ENG-M; GEN-L; CAP-M; CRG-L | — | 1×TP-S (SD) | — | 3×MIN-M (Ore) |
-| 12 – Gassammler | 0F·1T·0M·3U | ENG-M; GEN-L; CAP-L; CRG-L; UTL-M (Verdichtung) | — | 1×TP-S (SD) | — | 3×MIN-M (Gas) |
+| 10 – Vermessungsstern | 0F·2T·0M·4U | ENG-M; GEN-M; CAP-M; CRG-M | — | 2×TP-S (SD) | — | 2×SRV-S + 2×SRV-M |
+| 11 – Schürfer | 0F·2T·0M·3U | ENG-M; GEN-L; CAP-M; CRG-L | — | 2×TP-S (SD) | — | 3×MIN-M (Ore) |
+| 12 – Gassammler | 0F·2T·0M·3U | ENG-M; GEN-L; CAP-L; CRG-L; UTL-M (Verdichtung) | — | 2×TP-S (SD) | — | 3×MIN-M (Gas) |
 
 ### 5. Multiklass
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
 | 13 – Wechselwerk | 4 externe; Fest: 4F·0T·0M·0U; Drehbar: 0F·4T·0M·0U | ENG-M; GEN-M; CAP-M; CRG-M | Fest: 4×FP-S/H50; Drehbar: — | Fest: —; Drehbar: 4×TP-S | — | — |
-| 14 – Allrounder | 1F·1T·0M·3U | ENG-M; GEN-M; CAP-M; CRG-M | 1×FP-S/H40 (SD) | 1×TP-S (SD) | — | CRG-M (Ore/Alloy) + GEN-M + CAP-M |
+| 14 – Allrounder | 1F·2T·0M·3U | ENG-M; GEN-M; CAP-M; CRG-M | 1×FP-S/H40 (SD) | 2×TP-S (SD) | — | CRG-M (Ore/Alloy) + GEN-M + CAP-M |
 
 ### 6. Fregatte
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
-| 15 – Dauerwache | 2F·2T·0M·3U | ENG-M; GEN-L; CAP-L; CRG-M | 2×FP-S/H50 | 2×TP-S (SD) | — | GEN-M + CAP-L + CRG-M |
-| 16 – Tiefenjäger | 2F·1T·2M·2U | ENG-M; GEN-L; CAP-M; CRG-S | 2×FP-S/H50 | 1×TP-S (SD) | 2×MSL-S (Nutzlast Tiefe) | SRV-M + CAP-M |
-| 17 – Konvoischild | 0F·2T·2M·2U | ENG-M; GEN-L; CAP-L; CRG-S | — | 2×PD-M (Punkt/SD) | 2×MSL-M (Nutzlast Flächenabwehr) | SRV-M + CAP-L |
+| 15 – Dauerwache | 2F·5T·0M·3U | ENG-M; GEN-L; CAP-L; CRG-M | 2×FP-S/H50 | 5×TP-S (SD) | — | GEN-M + CAP-L + CRG-M |
+| 16 – Tiefenjäger | 2F·4T·2M·2U | ENG-M; GEN-L; CAP-M; CRG-S | 2×FP-S/H50 | 4×TP-S (SD) | 2×MSL-S (Nutzlast Tiefe) | SRV-M + CAP-M |
+| 17 – Konvoischild | 0F·6T·2M·2U | ENG-M; GEN-L; CAP-L; CRG-S | — | 6×PD-M (Punkt/SD) | 2×MSL-M (Nutzlast Flächenabwehr) | SRV-M + CAP-L |
 
 ### 7. Korvette
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
-| 18 – Küstenschwarm | 0F·1T·4M·1U | ENG-S; GEN-M; CAP-M; CRG-S | — | 1×TP-S (SD) | 4×MSL-S | 1×CRG-S |
-| 19 – Küstenspeer | 2F·1T·0M·1U | ENG-S; GEN-M; CAP-S; CRG-S | 2×FP-S/H40 | 1×TP-S (SD) | — | 1×CAP-S |
-| 20 – Tarnessel | 1F·1T·0M·2U | ENG-S; GEN-M; CAP-M; CRG-S | 1×FP-S/H40 (SD) | 1×TP-S (SD) | — | UTL-S (Signatur) + CAP-S |
+| 18 – Küstenschwarm | 0F·2T·4M·1U | ENG-S; GEN-M; CAP-M; CRG-S | — | 2×TP-S (SD) | 4×MSL-S | 1×CRG-S |
+| 19 – Küstenspeer | 2F·2T·0M·1U | ENG-S; GEN-M; CAP-S; CRG-S | 2×FP-S/H40 | 2×TP-S (SD) | — | 1×CAP-S |
+| 20 – Tarnessel | 1F·2T·0M·2U | ENG-S; GEN-M; CAP-M; CRG-S | 1×FP-S/H40 (SD) | 2×TP-S (SD) | — | UTL-S (Signatur) + CAP-S |
 
 ### 8. Kanonenboot
 
@@ -221,29 +221,29 @@ Beide behalten den Glaskannen-Tradeoff: nur S-Core, keine U-Reserve, keine Repar
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
-| 23 – Außenpostentank | 0F·2T·0M·6U | ENG-L; 2×GEN-L; CAP-L; 2×CRG-L | — | 2×TP-S (SD) | — | 2×CRG-L + 2×TRF-M + GEN-M + CAP-L |
-| 24 – Tanker | 0F·2T·0M·4U | ENG-M; 2×GEN-L; CAP-L; 2×CRG-L | — | 2×TP-S (SD) | — | 4×TRF-M |
+| 23 – Außenpostentank | 0F·3T·0M·6U | ENG-L; 2×GEN-L; CAP-L; 2×CRG-L | — | 3×TP-S (SD) | — | 2×CRG-L + 2×TRF-M + GEN-M + CAP-L |
+| 24 – Tanker | 0F·4T·0M·4U | ENG-M; 2×GEN-L; CAP-L; 2×CRG-L | — | 4×TP-S (SD) | — | 4×TRF-M |
 
 ### 10. Träger
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
-| 25 – Kronenträger | 0F·4T·0M·8U | ENG-L; 3×GEN-L; 2×CAP-L; 2×CRG-L | — | 4×PD-S (Punkt/SD) | — | 2×HNG-L + 2×REP-M + GEN-M + CAP-L + SRV-M + TRF-M |
-| 26 – Landungsfalke | 0F·2T·0M·6U | ENG-L; 2×GEN-L; CAP-L; 2×CRG-L | — | 2×TP-S (SD) | — | 2×HNG-M + REP-M + GEN-M + CAP-M + UTL-M (Landung/Bergung) |
+| 25 – Kronenträger | 0F·8T·0M·8U | ENG-L; 3×GEN-L; 2×CAP-L; 2×CRG-L | — | 8×PD-S (Punkt/SD) | — | 2×HNG-L + 2×REP-M + GEN-M + CAP-L + SRV-M + TRF-M |
+| 26 – Landungsfalke | 0F·6T·0M·6U | ENG-L; 2×GEN-L; CAP-L; 2×CRG-L | — | 6×TP-S (SD) | — | 2×HNG-M + REP-M + GEN-M + CAP-M + UTL-M (Landung/Bergung) |
 
 ### 11. Zerstörer
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
-| 27 – Luftschild | 2F·2T·4M·2U | ENG-L; 2×GEN-L; CAP-L; CRG-M | 2×FP-S/H50 (Nah/SD) | 2×PD-M (Punkt/SD) | 4×MSL-M (Nutzlast Flächenabwehr) | SRV-L (Feuerleitung/Sensor) + GEN-M |
-| 28 – Sturmgeleit | 4F·2T·2M·2U | ENG-L; 2×GEN-L; CAP-L; CRG-M | 4×FP-M | 2×TP-M (SD) | 2×MSL-M | SRV-M + REP-M |
+| 27 – Luftschild | 2F·8T·4M·2U | ENG-L; 2×GEN-L; CAP-L; CRG-M | 2×FP-S/H50 (Nah/SD) | 8×PD-M (Punkt/SD) | 4×MSL-M (Nutzlast Flächenabwehr) | SRV-L (Feuerleitung/Sensor) + GEN-M |
+| 28 – Sturmgeleit | 4F·6T·2M·2U | ENG-L; 2×GEN-L; CAP-L; CRG-M | 4×FP-M | 6×TP-M (SD) | 2×MSL-M | SRV-M + REP-M |
 
 ### 12. Minenabwehr
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
-| 29 – Minengeleit | 0F·2T·0M·4U | ENG-M; GEN-L; CAP-L; CRG-M | — | 2×TP-S (SD) | — | 2×SRV-M (Route) + 2×UTL-M (Räum-Effektoren) |
-| 30 – Minenjäger | 0F·1T·0M·4U | ENG-M; GEN-L; CAP-L; CRG-S | — | 1×TP-S (SD) | — | 2×SRV-L (hochauflösend) + 2×UTL-M (Neutralisation) |
+| 29 – Minengeleit | 0F·4T·0M·4U | ENG-M; GEN-L; CAP-L; CRG-M | — | 4×TP-S (SD) | — | 2×SRV-M (Route) + 2×UTL-M (Räum-Effektoren) |
+| 30 – Minenjäger | 0F·2T·0M·4U | ENG-M; GEN-L; CAP-L; CRG-S | — | 2×TP-S (SD) | — | 2×SRV-L (hochauflösend) + 2×UTL-M (Neutralisation) |
 
 Wechselwerk-Fest/Drehbar und Allrounder-Paketwechsel sind nur angedockt vorgesehen. Wechselwerk nutzt in beiden Alternativen dieselben vier physischen externen Plätze.
 

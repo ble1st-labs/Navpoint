@@ -199,23 +199,115 @@ impl Default for EngineDefinition {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ShieldDefinition {
+    /// Maximum 360-degree shield hit points.
+    pub max_shield: f32,
+    /// Maximum regeneration rate in shield HP/s when fully supplied by energy.
+    pub regen_rate: f32,
+    /// Energy units consumed per 1.0 shield HP regenerated.
+    pub energy_per_shield: f32,
+    /// Delay after taking damage before shield regeneration resumes (seconds).
+    pub regen_delay_seconds: f32,
+    /// Extra reboot delay added when a hit collapses the shield to 0 HP.
+    pub collapse_extra_delay_seconds: f32,
+}
+
+impl ShieldDefinition {
+    pub const NONE: Self = Self {
+        max_shield: 0.0,
+        regen_rate: 0.0,
+        energy_per_shield: 0.5,
+        regen_delay_seconds: 0.0,
+        collapse_extra_delay_seconds: 0.0,
+    };
+
+    pub const SCOUT: Self = Self {
+        max_shield: 160.0,
+        regen_rate: 16.0,
+        energy_per_shield: 0.5,
+        regen_delay_seconds: 3.0,
+        collapse_extra_delay_seconds: 3.0,
+    };
+
+    pub const STANDARD: Self = Self {
+        max_shield: 260.0,
+        regen_rate: 22.0,
+        energy_per_shield: 0.5,
+        regen_delay_seconds: 3.5,
+        collapse_extra_delay_seconds: 3.0,
+    };
+
+    pub const MINER: Self = Self {
+        max_shield: 650.0,
+        regen_rate: 30.0,
+        energy_per_shield: 0.5,
+        regen_delay_seconds: 5.5,
+        collapse_extra_delay_seconds: 3.0,
+    };
+
+    pub const HAULER: Self = Self {
+        max_shield: 1_400.0,
+        regen_rate: 45.0,
+        energy_per_shield: 0.5,
+        regen_delay_seconds: 6.5,
+        collapse_extra_delay_seconds: 3.0,
+    };
+}
+
+/// Ship-local axis-aligned bounding box (`-Z` forward, `+Y` up, `+X` right)
+/// representing own-ship geometry (hull, bridge, wings, fins, silos) that
+/// turrets and weapons must not clip or fire through.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct LocalAabb {
+    pub min: Vec3,
+    pub max: Vec3,
+}
+
+impl LocalAabb {
+    pub const fn new(min: Vec3, max: Vec3) -> Self {
+        Self { min, max }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct FiringArc {
     pub min_range: f32,
     pub max_range: f32,
     pub yaw_half_angle: f32,
     pub pitch_half_angle: f32,
+    /// Optional explicit lower pitch limit (radians). When `None`, the arc is
+    /// symmetric `[-pitch_half_angle, +pitch_half_angle]`. Dorsal turrets set
+    /// `Some(0.0)` (or positive) so barrels never depress into the own hull or wings.
+    pub min_pitch: Option<f32>,
 }
 
 impl FiringArc {
+    pub fn lower_pitch_bound(&self) -> f32 {
+        match self.min_pitch {
+            Some(min_pitch) => min_pitch,
+            None => -self.pitch_half_angle,
+        }
+    }
+
+    pub fn upper_pitch_bound(&self) -> f32 {
+        self.pitch_half_angle
+    }
+
     /// Inclusive 3D range and angular boundaries.  `yaw` and `pitch` are
     /// measured in the hardpoint-local -Z/+Y/+X basis described above.
     pub fn contains(&self, distance: f32, yaw: f32, pitch: f32) -> bool {
+        let lower_pitch = self.lower_pitch_bound();
+        let upper_pitch = self.upper_pitch_bound();
         distance.is_finite()
             && yaw.is_finite()
             && pitch.is_finite()
+            && lower_pitch.is_finite()
+            && upper_pitch.is_finite()
+            && lower_pitch <= upper_pitch
             && self.contains_range(distance)
             && inclusive_angle_le(yaw.abs(), self.yaw_half_angle)
-            && inclusive_angle_le(pitch.abs(), self.pitch_half_angle)
+            && inclusive_ge(pitch, lower_pitch)
+            && inclusive_le(pitch, upper_pitch)
     }
 
     /// Inclusive range with only a few-ulp allowance for geometric roundoff.
@@ -247,10 +339,16 @@ impl FiringArc {
             return false;
         }
         let (yaw, pitch) = local_yaw_pitch(direction);
+        let lower_pitch = self.lower_pitch_bound();
+        let upper_pitch = self.upper_pitch_bound();
         yaw.is_finite()
             && pitch.is_finite()
+            && lower_pitch.is_finite()
+            && upper_pitch.is_finite()
+            && lower_pitch <= upper_pitch
             && inclusive_angle_le(yaw.abs(), self.yaw_half_angle)
-            && inclusive_angle_le(pitch.abs(), self.pitch_half_angle)
+            && inclusive_ge(pitch, lower_pitch)
+            && inclusive_le(pitch, upper_pitch)
     }
 }
 
@@ -289,6 +387,7 @@ impl Default for FiringArc {
             max_range: 0.0,
             yaw_half_angle: 0.0,
             pitch_half_angle: 0.0,
+            min_pitch: None,
         }
     }
 }
@@ -596,6 +695,8 @@ pub struct ShipClassDefinition {
     pub energy_production: f32,
     pub flight: FlightDefinition,
     pub engine_definition: EngineDefinition,
+    pub shield: ShieldDefinition,
+    pub self_occlusion_boxes: &'static [LocalAabb],
     pub hardpoint_definitions: &'static [HardpointDefinition],
     pub internal_slots: &'static [ModuleSlotDefinition],
     pub standard_loadout: &'static [StandardLoadoutEntry],
@@ -1251,6 +1352,52 @@ pub static MINER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
 
 pub static LARGE_ONLY: &[ModuleSize] = &[ModuleSize::Large];
 
+pub static STANDARD_SELF_OCCLUSION: &[LocalAabb] = &[
+    // Core fuselage below dorsal turret deck (Y <= 1.35)
+    LocalAabb::new(Vec3::new(-5.2, -1.2, -13.5), Vec3::new(5.2, 1.35, 15.5)),
+    // Integrated forward command bridge crest ahead of dorsal turret
+    LocalAabb::new(Vec3::new(-3.2, 1.0, -7.8), Vec3::new(3.2, 2.55, -0.4)),
+    // Swept wings (leaving wingtip F1 at X=13.5 clear forward)
+    LocalAabb::new(Vec3::new(-12.6, -0.55, -2.5), Vec3::new(-4.5, 0.55, 10.5)),
+    LocalAabb::new(Vec3::new(4.5, -0.55, -2.5), Vec3::new(12.6, 0.55, 10.5)),
+    // Twin stern stabilizer fins
+    LocalAabb::new(Vec3::new(-4.9, 1.0, 9.5), Vec3::new(-3.8, 3.65, 15.3)),
+    LocalAabb::new(Vec3::new(3.8, 1.0, 9.5), Vec3::new(4.9, 3.65, 15.3)),
+];
+
+pub static SCOUT_SELF_OCCLUSION: &[LocalAabb] = &[
+    // Core fuselage below dorsal turret deck
+    LocalAabb::new(Vec3::new(-3.4, -1.4, -13.5), Vec3::new(3.4, 1.25, 12.5)),
+    // Forward cockpit canopy ahead of dorsal turret
+    LocalAabb::new(Vec3::new(-1.8, 0.9, -6.5), Vec3::new(1.8, 2.30, -0.8)),
+    // Swept crescent wings
+    LocalAabb::new(Vec3::new(-11.5, -0.65, -2.0), Vec3::new(-3.4, 0.65, 10.0)),
+    LocalAabb::new(Vec3::new(3.4, -0.65, -2.0), Vec3::new(11.5, 0.65, 10.0)),
+];
+
+pub static HAULER_SELF_OCCLUSION: &[LocalAabb] = &[
+    // Core spine hull below dorsal turret deck (Y <= 12.6)
+    LocalAabb::new(Vec3::new(-17.4, -8.8, -68.0), Vec3::new(17.4, 12.6, 86.0)),
+    // Elevated forward command brow & escape-pod deck ahead of fwd turret
+    LocalAabb::new(Vec3::new(-15.5, 8.0, -66.0), Vec3::new(15.5, 15.2, -39.0)),
+    // Port & starboard cargo pod banks
+    LocalAabb::new(Vec3::new(-28.6, -5.0, -36.0), Vec3::new(-16.4, 7.3, 44.0)),
+    LocalAabb::new(Vec3::new(16.4, -5.0, -36.0), Vec3::new(28.6, 7.3, 44.0)),
+];
+
+pub static MINER_SELF_OCCLUSION: &[LocalAabb] = &[
+    // Main fuselage below forward/aft turret decks
+    LocalAabb::new(Vec3::new(-9.5, -3.5, -33.0), Vec3::new(9.5, 5.5, 48.0)),
+    // Fixed elevated command bridge crest separating bow turret (T1) and stern turret (T0)
+    LocalAabb::new(Vec3::new(-9.2, 5.2, -16.5), Vec3::new(9.2, 10.6, -5.0)),
+    // Twin catamaran mining prongs (behind bow mining emitters U0/U1)
+    LocalAabb::new(Vec3::new(-16.0, -2.5, -46.0), Vec3::new(-7.5, 4.2, 42.0)),
+    LocalAabb::new(Vec3::new(7.5, -2.5, -46.0), Vec3::new(16.0, 4.2, 42.0)),
+    // Twin aft ore silos flanking stern dorsal deck
+    LocalAabb::new(Vec3::new(-15.6, 0.5, 13.0), Vec3::new(-7.5, 8.4, 39.0)),
+    LocalAabb::new(Vec3::new(7.5, 0.5, 13.0), Vec3::new(15.6, 8.4, 39.0)),
+];
+
 pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "standard_fixed_forward",
@@ -1265,6 +1412,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 500.0,
             yaw_half_angle: 0.26,
             pitch_half_angle: 0.18,
+            min_pitch: None,
         },
         rotation_speed: 0.0,
         aim_tolerance: 0.0,
@@ -1283,6 +1431,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 450.0,
             yaw_half_angle: 0.35,
             pitch_half_angle: 0.25,
+            min_pitch: None,
         },
         rotation_speed: 0.0,
         aim_tolerance: 0.0,
@@ -1299,8 +1448,9 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 400.0,
-            yaw_half_angle: 2.1,
+            yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 1.0,
+            min_pitch: Some(0.0),
         },
         rotation_speed: 1.5,
         aim_tolerance: 0.035,
@@ -1322,6 +1472,7 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 550.0,
             yaw_half_angle: 0.08,
             pitch_half_angle: 0.08,
+            min_pitch: None,
         },
         rotation_speed: 0.0,
         aim_tolerance: 0.0,
@@ -1338,8 +1489,9 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 425.0,
-            yaw_half_angle: 1.8,
+            yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 0.9,
+            min_pitch: Some(0.0),
         },
         rotation_speed: 2.0,
         aim_tolerance: 0.03,
@@ -1347,27 +1499,68 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
     },
 ];
 
-pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[HardpointDefinition {
-    id: "hauler_external_defense",
-    hardpoint_type: HardpointType::External,
-    local_position: Vec3::new(0.0, 13.13, 23.4),
-    local_direction: Vec3::NEG_Z,
-    accepted_module_types: DEFENSE_TYPES,
-    accepted_sizes: MEDIUM_LARGE,
-    accepted_weapon_ids: TURRET_WEAPON_IDS,
-    firing_arc: FiringArc {
-        min_range: 5.0,
-        max_range: 350.0,
-        yaw_half_angle: 1.9,
-        pitch_half_angle: 0.8,
+pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
+    HardpointDefinition {
+        id: "hauler_external_defense",
+        hardpoint_type: HardpointType::External,
+        local_position: Vec3::new(0.0, 13.13, 23.4),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: DEFENSE_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 5.0,
+            max_range: 350.0,
+            yaw_half_angle: core::f32::consts::PI,
+            pitch_half_angle: 0.9,
+            min_pitch: Some(0.0),
+        },
+        rotation_speed: 1.0,
+        aim_tolerance: 0.05,
+        weapon: Some(&TURRET_PULSE_WEAPON),
     },
-    rotation_speed: 1.0,
-    aim_tolerance: 0.05,
-    weapon: Some(&TURRET_PULSE_WEAPON),
-}];
+    HardpointDefinition {
+        id: "hauler_defense_fwd",
+        hardpoint_type: HardpointType::External,
+        local_position: Vec3::new(0.0, 13.13, -16.9),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: DEFENSE_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 5.0,
+            max_range: 350.0,
+            yaw_half_angle: core::f32::consts::PI,
+            pitch_half_angle: 0.9,
+            min_pitch: Some(0.0),
+        },
+        rotation_speed: 1.0,
+        aim_tolerance: 0.05,
+        weapon: Some(&TURRET_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "hauler_defense_aft",
+        hardpoint_type: HardpointType::External,
+        local_position: Vec3::new(0.0, 13.13, 55.9),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: DEFENSE_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 5.0,
+            max_range: 350.0,
+            yaw_half_angle: core::f32::consts::PI,
+            pitch_half_angle: 0.9,
+            min_pitch: Some(0.0),
+        },
+        rotation_speed: 1.0,
+        aim_tolerance: 0.05,
+        weapon: Some(&TURRET_PULSE_WEAPON),
+    },
+];
 
-/// Hardpoints matching `ship.concept.11.schuerfer` (0F·1T·0M·3U, 110u Medium scale 2.2x):
-/// T0 flush dorsal defensive turret + U0/U1/U2 bow-intake mining lasers.
+/// Hardpoints matching `ship.concept.11.schuerfer` (0F·2T·0M·3U, 110u Medium scale 2.2x):
+/// T0 stern dorsal 360° turret, U0/U1/U2 bow-intake mining lasers, T1 bow dorsal 360° turret.
 pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "miner_turret_0",
@@ -1380,8 +1573,9 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 400.0,
-            yaw_half_angle: 2.4,
+            yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 1.1,
+            min_pitch: Some(0.0),
         },
         rotation_speed: 1.5,
         aim_tolerance: 0.035,
@@ -1400,6 +1594,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 160.0,
             yaw_half_angle: 0.8,
             pitch_half_angle: 0.8,
+            min_pitch: None,
         },
         rotation_speed: 0.0,
         aim_tolerance: 0.0,
@@ -1418,6 +1613,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 160.0,
             yaw_half_angle: 0.8,
             pitch_half_angle: 0.8,
+            min_pitch: None,
         },
         rotation_speed: 0.0,
         aim_tolerance: 0.0,
@@ -1436,10 +1632,30 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 160.0,
             yaw_half_angle: 0.8,
             pitch_half_angle: 0.8,
+            min_pitch: None,
         },
         rotation_speed: 0.0,
         aim_tolerance: 0.0,
         weapon: None,
+    },
+    HardpointDefinition {
+        id: "miner_turret_1",
+        hardpoint_type: HardpointType::RotatingTurret,
+        local_position: Vec3::new(0.0, 6.27, -23.1),
+        local_direction: Vec3::NEG_Z,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: SMALL_MEDIUM,
+        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 2.0,
+            max_range: 400.0,
+            yaw_half_angle: core::f32::consts::PI,
+            pitch_half_angle: 1.1,
+            min_pitch: Some(0.0),
+        },
+        rotation_speed: 1.5,
+        aim_tolerance: 0.035,
+        weapon: Some(&TURRET_PULSE_WEAPON),
     },
 ];
 
@@ -1573,6 +1789,11 @@ pub static MINER_LOADOUT: &[StandardLoadoutEntry] = &[
         slot: ModuleSlot::Hardpoint(3),
         active: true,
     },
+    StandardLoadoutEntry {
+        module: &TURRET_WEAPON_MODULE,
+        slot: ModuleSlot::Hardpoint(4),
+        active: false,
+    },
 ];
 
 pub static STANDARD_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
@@ -1589,6 +1810,8 @@ pub static STANDARD_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     energy_production: 60.0,
     flight: FlightDefinition::STANDARD,
     engine_definition: EngineDefinition::STANDARD,
+    shield: ShieldDefinition::STANDARD,
+    self_occlusion_boxes: STANDARD_SELF_OCCLUSION,
     hardpoint_definitions: STANDARD_HARDPOINTS,
     internal_slots: STANDARD_INTERNAL_SLOTS,
     standard_loadout: STANDARD_LOADOUT,
@@ -1608,6 +1831,8 @@ pub static SCOUT_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     energy_production: 50.0,
     flight: FlightDefinition::SCOUT,
     engine_definition: EngineDefinition::SCOUT,
+    shield: ShieldDefinition::SCOUT,
+    self_occlusion_boxes: SCOUT_SELF_OCCLUSION,
     hardpoint_definitions: SCOUT_HARDPOINTS,
     internal_slots: SCOUT_INTERNAL_SLOTS,
     standard_loadout: SCOUT_LOADOUT,
@@ -1627,13 +1852,15 @@ pub static HAULER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     energy_production: 80.0,
     flight: FlightDefinition::HAULER,
     engine_definition: EngineDefinition::HAULER,
+    shield: ShieldDefinition::HAULER,
+    self_occlusion_boxes: HAULER_SELF_OCCLUSION,
     hardpoint_definitions: HAULER_HARDPOINTS,
     internal_slots: HAULER_INTERNAL_SLOTS,
     standard_loadout: HAULER_LOADOUT,
 };
 
-// Module mass = 130 + 110 + 80 + 100 + 70 (turret) + 3 * 40 (mining lasers) = 610.
-// reference_mass = mass_dry (1200) + 610 = 1810.
+// Module mass = 130 + 110 + 80 + 100 + 2 * 70 (turrets) + 3 * 40 (mining lasers) = 680.
+// reference_mass = mass_dry (1200) + 680 = 1880.
 // Total cargo capacity = class (40 vol / 80 mass) + MINER_CARGO_MODULE (20 vol / 40 mass)
 // = 60 vol / 120 mass = 30 units of Ore (unit_volume = 2, unit_mass = 4).
 pub static MINER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
@@ -1641,7 +1868,7 @@ pub static MINER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     name: "Schürfer",
     hull_max: 620.0,
     mass_dry: 1_200.0,
-    reference_mass: 1_810.0,
+    reference_mass: 1_880.0,
     cargo_capacity: CargoCapacity {
         volume: 40.0,
         mass: 80.0,
@@ -1650,6 +1877,8 @@ pub static MINER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     energy_production: 60.0,
     flight: FlightDefinition::MINER,
     engine_definition: EngineDefinition::MINER,
+    shield: ShieldDefinition::MINER,
+    self_occlusion_boxes: MINER_SELF_OCCLUSION,
     hardpoint_definitions: MINER_HARDPOINTS,
     internal_slots: MINER_INTERNAL_SLOTS,
     standard_loadout: MINER_LOADOUT,

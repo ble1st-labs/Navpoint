@@ -92,6 +92,7 @@ fn firing_arc_boundaries_are_inclusive_and_use_full_3d_distance() {
         max_range: 100.0,
         yaw_half_angle: 0.5,
         pitch_half_angle: 0.25,
+        min_pitch: None,
     };
     assert!(arc.contains(10.0, 0.5, 0.25));
     assert!(arc.contains(100.0, -0.5, -0.25));
