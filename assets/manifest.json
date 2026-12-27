@@ -2,12 +2,14 @@
   "groups": [
     "reference",
     "weapons",
-    "scout_capsule"
+    "scout_capsule",
+    "skyboxes"
   ],
   "manifests": [
     "assets/manifest.d/reference/manifest.json",
     "assets/manifest.d/weapons/manifest.json",
-    "assets/manifest.d/scout_capsule/manifest.json"
+    "assets/manifest.d/scout_capsule/manifest.json",
+    "assets/manifest.d/skyboxes/manifest.json"
   ],
   "note": "Aktiver Index für 28 Waffen in zwei Gruppen sowie zwei Graybox-Piloten in scout_capsule. Die 33 älteren Schiffe sind unverändert als Graybox-/Review-Historie unter assets/assets-old/ archiviert; kein Runtime- oder Geräteverifikationsstatus wird abgeleitet.",
   "archived": {

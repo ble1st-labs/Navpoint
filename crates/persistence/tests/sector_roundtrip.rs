@@ -78,7 +78,7 @@ fn save_in_blue_sector_load_and_jump_back() {
     assert!(loaded.resource::<GameStockMode>().0);
     assert_eq!(loaded.resource::<TestSector>().stations.len(), 1);
     assert_eq!(loaded.resource::<TestSector>().npcs.len(), 0);
-    assert_eq!(loaded.resource::<TestSector>().gates.len(), 1);
+    assert_eq!(loaded.resource::<TestSector>().gates.len(), 2);
     let return_gate = loaded.resource::<TestSector>().gates[0];
     assert_eq!(
         loaded.get::<JumpGate>(return_gate).unwrap().target_sector,

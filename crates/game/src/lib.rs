@@ -14,6 +14,7 @@ mod screen_tests;
 mod screens;
 mod settings;
 mod settings_store;
+mod skybox;
 mod zoom;
 
 pub use screens::AppScreen;
@@ -121,6 +122,7 @@ pub fn main() {
                 logging::log_fps,
                 present_sector.run_if(screens::in_sector),
                 follow_player.run_if(screens::in_sector),
+                skybox::sync_sector_skybox.run_if(screens::in_sector),
                 models::sync_models.run_if(screens::in_sector),
                 scout_asset::sync_scout_model.run_if(screens::in_sector),
                 hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
@@ -455,7 +457,7 @@ mod tests {
                 .get::<crate::models::PrimaryMaterial>(sector.stations[0])
                 .is_some()
         );
-        assert_eq!(sector.gates.len(), 1);
+        assert_eq!(sector.gates.len(), 2);
         let gate_children = {
             let mut query = world.query::<(Entity, &bevy::ecs::hierarchy::ChildOf)>();
             query

@@ -172,6 +172,9 @@ pub(crate) fn save_game_to(world: &mut World, directory: &Path) -> Result<u32, S
 /// and triggering a clean visual re-presentation.
 pub(crate) fn load_game_from(world: &mut World, directory: &Path) -> Result<u32, String> {
     let paths = SqlitePaths::in_directory(directory, SAVE_SLOT).map_err(|e| format!("{e:?}"))?;
+    if !paths.content.is_file() || !paths.save.is_file() || !paths.infrastructure.is_file() {
+        return Err("kein Spielstand vorhanden (zuerst SAVE F5 drücken)".to_string());
+    }
     let mut store = SqlitePersistence::open(paths).map_err(|e| format!("{e:?}"))?;
     let mut loaded = World::new();
     let mut loaded_ids = StableIdRegistry::new();
@@ -353,6 +356,15 @@ mod tests {
     };
 
     #[test]
+    fn loading_without_save_returns_friendly_error() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let mut live = World::new();
+        spawn_game_sector(&mut live);
+        let err = load_game_from(&mut live, dir.path()).expect_err("must fail without save");
+        assert!(err.contains("kein Spielstand vorhanden"), "got: {err}");
+    }
+
+    #[test]
     fn game_save_and_reload_roundtrip_preserves_blue_and_inactive_home_sector() {
         let dir = tempfile::tempdir().expect("tempdir");
         let mut live = World::new();
@@ -386,7 +398,12 @@ mod tests {
         let blue_gate_pos = position(&live, blue_gate);
         let player = live.resource::<TestSector>().player;
         set_motion(&mut live, player, blue_gate_pos, Vec3::ZERO);
-        step(&mut live);
+        for _ in 0..200 {
+            step(&mut live);
+            if live.resource::<TestSector>().id == HOME_SECTOR {
+                break;
+            }
+        }
         assert_eq!(live.resource::<TestSector>().id, HOME_SECTOR);
 
         let loaded_sector = load_game_from(&mut live, dir.path()).expect("load game");

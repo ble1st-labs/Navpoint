@@ -350,6 +350,7 @@ fn ellipsize_line(value: &str, max_chars: usize) -> String {
 
 /// Format and assign HUD text at 8 Hz.  The early return happens before any
 /// simulation queries or string formatting, so ordinary frames are cheap.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn update_hud(
     time: Res<Time>,
     mut last_update: Local<Option<f64>>,
@@ -357,6 +358,7 @@ pub(crate) fn update_hud(
     feedback: Option<Res<CommandFeedback>>,
     players: Query<PlayerHudData, With<PlayerShip>>,
     stations: Query<StationHudData>,
+    gates: Query<&navpoint_simulation::JumpGate>,
     mut texts: Query<HudTextData>,
 ) {
     let now = time.elapsed_secs_f64();
@@ -388,8 +390,32 @@ pub(crate) fn update_hud(
         || "NONE".to_string(),
         |docked| target_label(Some(docked.station), sector),
     );
+    let gate_links = sector
+        .gates
+        .iter()
+        .filter_map(|&gate_entity| {
+            let gate = gates.get(gate_entity).ok()?;
+            let status = if gate.cooldown_remaining > 0.0 {
+                format!("CD {:.1}s", gate.cooldown_remaining)
+            } else if gate.charge < gate.charge_max {
+                format!("CHG {:.0}%", (gate.charge / gate.charge_max) * 100.0)
+            } else {
+                "RDY".to_string()
+            };
+            Some(format!(
+                "{}:{} {}",
+                gate.target_sector,
+                navpoint_simulation::sector_name(gate.target_sector),
+                status
+            ))
+        })
+        .collect::<Vec<_>>()
+        .join(", ");
     let summary = format!(
-        "{} HULL {:.0}/{:.0} | EN {:.0}/{:.0} | PROP {:.2}\nMASS {:.0}/{:.0} | MF {:.3}\nCARGO V {:.0}/{:.0} | M {:.0}/{:.0}\nDOCK {} | TARGET {}",
+        "SEC {} ({}) -> [{}]\n{} HULL {:.0}/{:.0} | EN {:.0}/{:.0} | PROP {:.2}\nMASS {:.0}/{:.0} | MF {:.3}\nCARGO V {:.0}/{:.0} | M {:.0}/{:.0}\nDOCK {} | TARGET {}",
+        sector.id,
+        navpoint_simulation::sector_name(sector.id),
+        gate_links,
         state.class.name.to_uppercase(),
         state.hull,
         state.hull_max,

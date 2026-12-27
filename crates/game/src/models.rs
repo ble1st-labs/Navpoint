@@ -645,7 +645,7 @@ mod tests {
             assert_eq!(children.iter().filter(|(_, capsule)| *capsule).count(), 2);
         }
         // The jumpgate is presented as the purple diamond placeholder.
-        assert_eq!(sector.gates.len(), 1);
+        assert_eq!(sector.gates.len(), 2);
         let gate_children = direct_children(&mut world, sector.gates[0]);
         assert_eq!(
             gate_children

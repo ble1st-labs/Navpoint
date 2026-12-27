@@ -31,6 +31,8 @@ use bevy_math::Vec3;
 pub const HOME_SECTOR: u32 = 0;
 /// Sector id of the second sector with a single blue station.
 pub const BLUE_SECTOR: u32 = 1;
+/// Sector id of the third sector (two stations, one patrol NPC, triangle links).
+pub const AMBER_SECTOR: u32 = 2;
 
 /// Default trigger radius of a prototype jumpgate.
 pub const GATE_TRIGGER_RADIUS: f32 = 60.0;
@@ -38,6 +40,14 @@ pub const GATE_TRIGGER_RADIUS: f32 = 60.0;
 /// deliberately larger than [`GATE_TRIGGER_RADIUS`] so an arrival cannot
 /// trigger the return jump in the same step.
 pub const GATE_ARRIVAL_OFFSET: f32 = 140.0;
+/// Default full charge required before a jumpgate accepts a transit.
+pub const GATE_CHARGE_MAX: f32 = 1.0;
+/// Default charge rate per second while a jumpgate is not cooling down.
+pub const GATE_CHARGE_RATE: f32 = 1.0;
+/// Default cooldown duration after a completed player transit.
+pub const GATE_COOLDOWN_DURATION: f32 = 2.0;
+/// Minimum 3D clearance around an arrival position against stations and NPCs.
+pub const GATE_EXIT_CLEARANCE: f32 = 30.0;
 
 /// One jumpgate endpoint.  `arrival_offset` is applied to this gate's own
 /// position when a ship arrives at this gate from the linked sector.
@@ -46,6 +56,101 @@ pub struct JumpGate {
     pub target_sector: u32,
     pub trigger_radius: f32,
     pub arrival_offset: Vec3,
+    pub charge: f32,
+    pub charge_max: f32,
+    pub charge_rate: f32,
+    pub cooldown_remaining: f32,
+    pub cooldown_duration: f32,
+}
+
+impl JumpGate {
+    pub const fn ready(target_sector: u32, trigger_radius: f32, arrival_offset: Vec3) -> Self {
+        Self {
+            target_sector,
+            trigger_radius,
+            arrival_offset,
+            charge: GATE_CHARGE_MAX,
+            charge_max: GATE_CHARGE_MAX,
+            charge_rate: GATE_CHARGE_RATE,
+            cooldown_remaining: 0.0,
+            cooldown_duration: GATE_COOLDOWN_DURATION,
+        }
+    }
+
+    pub fn is_ready(&self) -> bool {
+        self.cooldown_remaining <= 0.0 && self.charge >= self.charge_max
+    }
+}
+
+/// Human-readable short sector label for HUD display.
+pub const fn sector_name(id: u32) -> &'static str {
+    match id {
+        HOME_SECTOR => "HOME",
+        BLUE_SECTOR => "BLUE",
+        AMBER_SECTOR => "AMBER",
+        _ => "UNKNOWN",
+    }
+}
+
+/// Advance cooldown and charge timers for every jumpgate in the active sector.
+pub fn advance_jumpgates(world: &mut World, dt: f32) {
+    if dt <= 0.0 {
+        return;
+    }
+    let Some(gates) = world
+        .get_resource::<TestSector>()
+        .map(|sector| sector.gates.clone())
+    else {
+        return;
+    };
+    for gate_entity in gates {
+        if let Some(mut gate) = world.get_mut::<JumpGate>(gate_entity) {
+            if gate.cooldown_remaining > 0.0 {
+                gate.cooldown_remaining = (gate.cooldown_remaining - dt).max(0.0);
+            } else if gate.charge < gate.charge_max {
+                gate.charge = (gate.charge + gate.charge_rate * dt).min(gate.charge_max);
+            }
+        }
+    }
+}
+
+/// Compute a deterministic safe arrival point in the currently loaded sector,
+/// avoiding overlap with any station or NPC within [`GATE_EXIT_CLEARANCE`].
+fn safe_arrival_position(world: &World, gate_position: Vec3, base_arrival: Vec3) -> Vec3 {
+    let is_clear = |candidate: Vec3| -> bool {
+        let Some(sector) = world.get_resource::<TestSector>() else {
+            return true;
+        };
+        for &station in &sector.stations {
+            let station_pos = crate::position(world, station);
+            let min_dist = world
+                .get::<Station>(station)
+                .map_or(75.0, |s| s.docking_radius)
+                + GATE_EXIT_CLEARANCE;
+            if candidate.distance_squared(station_pos) < min_dist * min_dist {
+                return false;
+            }
+        }
+        for &npc in &sector.npcs {
+            let npc_pos = crate::position(world, npc);
+            if candidate.distance_squared(npc_pos) < GATE_EXIT_CLEARANCE * GATE_EXIT_CLEARANCE {
+                return false;
+            }
+        }
+        true
+    };
+    if is_clear(base_arrival) {
+        return base_arrival;
+    }
+    let radius = GATE_ARRIVAL_OFFSET + 60.0;
+    for i in 0..8 {
+        let angle = (i as f32) * (std::f32::consts::TAU / 8.0);
+        let candidate = gate_position + Vec3::new(angle.cos() * radius, 0.0, angle.sin() * radius);
+        if is_clear(candidate) {
+            return candidate;
+        }
+    }
+    base_arrival + Vec3::Y * 60.0
 }
 
 /// The one resident sector.
@@ -217,21 +322,65 @@ const HOME_NPCS: [NpcSpec; 2] = [
     },
 ];
 
-const HOME_GATES: [GateSpec; 1] = [GateSpec {
-    position: Vec3::new(420.0, 0.0, 420.0),
-    target_sector: BLUE_SECTOR,
-}];
+const HOME_GATES: [GateSpec; 2] = [
+    GateSpec {
+        position: Vec3::new(420.0, 0.0, 420.0),
+        target_sector: BLUE_SECTOR,
+    },
+    GateSpec {
+        position: Vec3::new(-420.0, 0.0, 420.0),
+        target_sector: AMBER_SECTOR,
+    },
+];
 
-/// The second sector: exactly one blue station and the gate back home.
+/// The second sector: exactly one blue station and gates to home and amber.
 const BLUE_STATIONS: [StationSpec; 1] = [StationSpec {
     color_id: 2,
     position: Vec3::new(-180.0, 0.0, 0.0),
 }];
 
-const BLUE_GATES: [GateSpec; 1] = [GateSpec {
-    position: Vec3::new(420.0, 0.0, 420.0),
-    target_sector: HOME_SECTOR,
+const BLUE_GATES: [GateSpec; 2] = [
+    GateSpec {
+        position: Vec3::new(420.0, 0.0, 420.0),
+        target_sector: HOME_SECTOR,
+    },
+    GateSpec {
+        position: Vec3::new(-420.0, 0.0, -420.0),
+        target_sector: AMBER_SECTOR,
+    },
+];
+
+/// The third sector: two stations, one patrol NPC, and gates to home and blue.
+const AMBER_STATIONS: [StationSpec; 2] = [
+    StationSpec {
+        color_id: 0,
+        position: Vec3::new(-220.0, 40.0, -80.0),
+    },
+    StationSpec {
+        color_id: 1,
+        position: Vec3::new(240.0, -60.0, 120.0),
+    },
+];
+
+const AMBER_NPCS: [NpcSpec; 1] = [NpcSpec {
+    position: Vec3::new(0.0, 20.0, 0.0),
+    velocity: Vec3::new(36.0, 0.0, 0.0),
+    waypoints: [Vec3::new(-240.0, 20.0, 0.0), Vec3::new(240.0, 20.0, 0.0)],
+    target_index: 1,
+    arrival_radius: 16.0,
+    active: true,
 }];
+
+const AMBER_GATES: [GateSpec; 2] = [
+    GateSpec {
+        position: Vec3::new(-420.0, 0.0, 420.0),
+        target_sector: HOME_SECTOR,
+    },
+    GateSpec {
+        position: Vec3::new(420.0, 0.0, -420.0),
+        target_sector: BLUE_SECTOR,
+    },
+];
 
 /// Attach the default Ore cross-sector trader behavior to an NPC ship.
 pub fn attach_default_trader(world: &mut World, npc: Entity) {
@@ -505,11 +654,11 @@ pub fn spawn_gates_for_sector(world: &mut World, id: u32) -> Vec<Entity> {
                     Position(spec.position),
                     Velocity(Vec3::ZERO),
                     Heading::new(0.0, 0.0),
-                    JumpGate {
-                        target_sector: spec.target_sector,
-                        trigger_radius: GATE_TRIGGER_RADIUS,
-                        arrival_offset: GATE_ARRIVAL_OFFSET_VEC,
-                    },
+                    JumpGate::ready(
+                        spec.target_sector,
+                        GATE_TRIGGER_RADIUS,
+                        GATE_ARRIVAL_OFFSET_VEC,
+                    ),
                     Activity::Active,
                 ))
                 .id()
@@ -549,22 +698,35 @@ pub fn transition_to_sector(world: &mut World, target: u32) -> bool {
     load_sector(world, target);
 
     let sector = world.resource::<TestSector>().clone();
-    let arrival = sector
+    let arrival_gate = sector
         .gates
         .iter()
+        .copied()
         .filter(|gate| {
             world
-                .get::<JumpGate>(**gate)
+                .get::<JumpGate>(*gate)
                 .is_some_and(|g| g.target_sector == from)
         })
-        .map(|gate| {
-            let gate_component = *world
-                .get::<JumpGate>(*gate)
-                .expect("gate component checked");
-            crate::position(world, *gate) + gate_component.arrival_offset
-        })
-        .min_by(|a, b| a.length_squared().total_cmp(&b.length_squared()))
-        .unwrap_or(Vec3::ZERO);
+        .min_by(|a, b| {
+            let pa = crate::position(world, *a) + world.get::<JumpGate>(*a).unwrap().arrival_offset;
+            let pb = crate::position(world, *b) + world.get::<JumpGate>(*b).unwrap().arrival_offset;
+            pa.length_squared().total_cmp(&pb.length_squared())
+        });
+    let arrival = if let Some(gate_entity) = arrival_gate {
+        let gate_component = *world
+            .get::<JumpGate>(gate_entity)
+            .expect("gate component checked");
+        let gate_pos = crate::position(world, gate_entity);
+        let base_arrival = gate_pos + gate_component.arrival_offset;
+        let safe = safe_arrival_position(world, gate_pos, base_arrival);
+        if let Some(mut gate) = world.get_mut::<JumpGate>(gate_entity) {
+            gate.cooldown_remaining = gate.cooldown_duration;
+            gate.charge = 0.0;
+        }
+        safe
+    } else {
+        Vec3::ZERO
+    };
     crate::set_motion(world, player, arrival, Vec3::ZERO);
     if let Some(mut heading) = world.get_mut::<Heading>(player) {
         *heading = heading_along(-arrival);
@@ -1131,6 +1293,7 @@ fn station_specs(id: u32) -> &'static [StationSpec] {
     match id {
         HOME_SECTOR => &HOME_STATIONS,
         BLUE_SECTOR => &BLUE_STATIONS,
+        AMBER_SECTOR => &AMBER_STATIONS,
         _ => &[],
     }
 }
@@ -1138,6 +1301,7 @@ fn station_specs(id: u32) -> &'static [StationSpec] {
 fn npc_specs(id: u32) -> &'static [NpcSpec] {
     match id {
         HOME_SECTOR => &HOME_NPCS,
+        AMBER_SECTOR => &AMBER_NPCS,
         _ => &[],
     }
 }
@@ -1146,6 +1310,7 @@ fn gate_specs(id: u32) -> &'static [GateSpec] {
     match id {
         HOME_SECTOR => &HOME_GATES,
         BLUE_SECTOR => &BLUE_GATES,
+        AMBER_SECTOR => &AMBER_GATES,
         _ => &[],
     }
 }

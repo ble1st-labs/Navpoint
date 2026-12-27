@@ -34,7 +34,7 @@ fn sectors_spawn_with_their_content_and_generation() {
     assert_eq!(sector.id, HOME_SECTOR);
     assert_eq!(sector.stations.len(), 3);
     assert_eq!(sector.npcs.len(), 2);
-    assert_eq!(sector.gates.len(), 1);
+    assert_eq!(sector.gates.len(), 2);
     assert_eq!(world.resource::<ActiveSector>().0, HOME_SECTOR);
     assert_eq!(world.resource::<SectorGeneration>().0, 1);
     let (_, gate, _) = gate_of(&world, &sector);
@@ -100,7 +100,7 @@ fn transition_preserves_player_state_and_unloads_the_old_sector() {
     // The target sector has exactly one station, no NPCs, and the gate back.
     assert_eq!(new_sector.stations.len(), 1);
     assert_eq!(new_sector.npcs.len(), 0);
-    assert_eq!(new_sector.gates.len(), 1);
+    assert_eq!(new_sector.gates.len(), 2);
     let (_, gate, _) = gate_of(&world, &new_sector);
     assert_eq!(gate.target_sector, HOME_SECTOR);
     // Player state survives.
@@ -142,34 +142,39 @@ fn transition_preserves_player_state_and_unloads_the_old_sector() {
 fn jump_back_preserves_home_content_and_stock() {
     let mut world = game_world();
     let first_sector = world.resource::<TestSector>().clone();
-    // Consume 7 ore from home station 0 before leaving.
+    // Consume 7 ore from home station 1 (not touched by the NPC trader) before leaving.
     {
         let mut inv = world
-            .get::<navpoint_simulation::StationInventory>(first_sector.stations[0])
+            .get::<navpoint_simulation::StationInventory>(first_sector.stations[1])
             .unwrap()
             .clone();
         inv.cargo.remove(&ORE_CARGO, 7.0).expect("remove ore");
-        world.entity_mut(first_sector.stations[0]).insert(inv);
+        world.entity_mut(first_sector.stations[1]).insert(inv);
     }
 
     place_player_at_gate(&mut world);
     step(&mut world);
     place_player_at_gate(&mut world);
-    step(&mut world);
+    for _ in 0..200 {
+        step(&mut world);
+        if world.resource::<TestSector>().id == HOME_SECTOR {
+            break;
+        }
+    }
 
     let back = world.resource::<TestSector>().clone();
     assert_eq!(back.id, HOME_SECTOR);
     assert_eq!(back.stations.len(), 3);
     assert_eq!(back.npcs.len(), 2);
-    assert_eq!(back.gates.len(), 1);
+    assert_eq!(back.gates.len(), 2);
     // Fresh entities, not the despawned first-sector ones.
     for entity in first_sector.stations.iter().chain(&first_sector.npcs) {
         assert!(!back.stations.contains(entity) && !back.npcs.contains(entity));
     }
-    // Station 0 stock must NOT reset to 20.0 after returning.
+    // Station 1 stock must NOT reset to 20.0 after returning.
     assert_eq!(
         world
-            .get::<navpoint_simulation::StationInventory>(back.stations[0])
+            .get::<navpoint_simulation::StationInventory>(back.stations[1])
             .unwrap()
             .cargo
             .quantity(&ORE_CARGO),
@@ -284,4 +289,113 @@ fn transitions_are_deterministic() {
         )
     };
     assert_eq!(run(), run());
+}
+
+#[test]
+fn triangle_route_connects_home_amber_and_blue() {
+    let mut world = game_world();
+    let jump_via = |world: &mut World, target: u32| {
+        let sector = world.resource::<TestSector>().clone();
+        let gate = sector
+            .gates
+            .iter()
+            .copied()
+            .find(|g| world.get::<JumpGate>(*g).unwrap().target_sector == target)
+            .expect("gate to target");
+        let gate_pos = position(world, gate);
+        set_motion(world, sector.player, gate_pos, Vec3::ZERO);
+        step(world);
+    };
+
+    jump_via(&mut world, navpoint_simulation::AMBER_SECTOR);
+    let amber = world.resource::<TestSector>().clone();
+    assert_eq!(amber.id, navpoint_simulation::AMBER_SECTOR);
+    assert_eq!(amber.stations.len(), 2);
+    assert_eq!(amber.npcs.len(), 1);
+    assert_eq!(amber.gates.len(), 2);
+
+    jump_via(&mut world, BLUE_SECTOR);
+    assert_eq!(world.resource::<TestSector>().id, BLUE_SECTOR);
+
+    jump_via(&mut world, HOME_SECTOR);
+    assert_eq!(world.resource::<TestSector>().id, HOME_SECTOR);
+}
+
+#[test]
+fn gate_cooldown_and_charge_block_jump_until_ready() {
+    let mut world = game_world();
+    place_player_at_gate(&mut world);
+    step(&mut world);
+    let blue = world.resource::<TestSector>().clone();
+    assert_eq!(blue.id, BLUE_SECTOR);
+    let return_gate = blue
+        .gates
+        .iter()
+        .copied()
+        .find(|g| world.get::<JumpGate>(*g).unwrap().target_sector == HOME_SECTOR)
+        .expect("return gate");
+    // Arrival gate enters cooldown with zero charge immediately after transit.
+    let gate_state = *world.get::<JumpGate>(return_gate).unwrap();
+    assert!(gate_state.cooldown_remaining > 0.0);
+    assert!(!gate_state.is_ready());
+
+    // Even parked inside the gate radius, no jump happens while cooling down.
+    let return_pos = position(&world, return_gate);
+    set_motion(&mut world, blue.player, return_pos, Vec3::ZERO);
+    step(&mut world);
+    assert_eq!(world.resource::<TestSector>().id, BLUE_SECTOR);
+
+    // Advance enough steps (cooldown 2s + charge 1s = 3s @ 60Hz = 180 ticks).
+    for _ in 0..200 {
+        step(&mut world);
+        if world.resource::<TestSector>().id == HOME_SECTOR {
+            break;
+        }
+    }
+    assert_eq!(world.resource::<TestSector>().id, HOME_SECTOR);
+}
+
+#[test]
+fn safe_arrival_avoids_overlapping_station() {
+    let mut world = game_world();
+    // Jump into BLUE_SECTOR first, move its station onto the arrival point,
+    // then jump back home and back to BLUE_SECTOR to verify safe offset.
+    place_player_at_gate(&mut world);
+    step(&mut world);
+    let blue = world.resource::<TestSector>().clone();
+    let return_gate = blue.gates[0];
+    let blocked_arrival = position(&world, return_gate) + Vec3::new(0.0, 0.0, -GATE_ARRIVAL_OFFSET);
+    set_motion(&mut world, blue.stations[0], blocked_arrival, Vec3::ZERO);
+
+    // Jump back to HOME_SECTOR.
+    let return_pos = position(&world, return_gate);
+    set_motion(&mut world, blue.player, return_pos, Vec3::ZERO);
+    for _ in 0..200 {
+        step(&mut world);
+        if world.resource::<TestSector>().id == HOME_SECTOR {
+            break;
+        }
+    }
+    assert_eq!(world.resource::<TestSector>().id, HOME_SECTOR);
+
+    // Jump back into BLUE_SECTOR; arrival must clear the station docking radius.
+    place_player_at_gate(&mut world);
+    for _ in 0..200 {
+        step(&mut world);
+        if world.resource::<TestSector>().id == BLUE_SECTOR {
+            break;
+        }
+    }
+    let blue_again = world.resource::<TestSector>().clone();
+    let player_pos = position(&world, blue_again.player);
+    let station_pos = position(&world, blue_again.stations[0]);
+    let min_clearance = world
+        .get::<navpoint_simulation::Station>(blue_again.stations[0])
+        .unwrap()
+        .docking_radius
+        + navpoint_simulation::GATE_EXIT_CLEARANCE;
+    assert!(
+        player_pos.distance(station_pos) >= min_clearance - 0.01,
+        "arrival {player_pos:?} too close to station {station_pos:?}"
+    );
 }

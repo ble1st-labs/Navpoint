@@ -500,16 +500,19 @@ pub fn step(world: &mut World) {
         }
     }
 
-    // 10. Prototype jumpgate check: only the player triggers a one-sector
-    // transition and at most one jump happens per step.  A docked player
-    // never jumps.  This is the last phase so every other phase of this step
-    // still operated on a consistent sector.
+    // 10. Prototype jumpgate check: advance charge/cooldown timers, then only
+    // the player triggers a one-sector transition on a ready gate (at most one
+    // jump per step).  A docked player never jumps.
+    advance_jumpgates(world, config.fixed_delta_seconds);
     if world.get::<DockedTo>(sector.player).is_none() {
         let player_position = position(world, sector.player);
         for gate_entity in sector.gates.iter().copied() {
             let Some(gate) = world.get::<JumpGate>(gate_entity) else {
                 continue;
             };
+            if !gate.is_ready() {
+                continue;
+            }
             let gate_position = position(world, gate_entity);
             if player_position.distance_squared(gate_position)
                 <= gate.trigger_radius * gate.trigger_radius
