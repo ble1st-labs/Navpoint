@@ -689,8 +689,7 @@ fn restore_resources(
     });
     world.insert_resource(snapshot.sector.config.restore());
     world.insert_resource(legacy_input.restore());
-    let sector_store =
-        crate::inactive::restore_inactive_sectors_blob(&snapshot.inactive_sectors_blob)?;
+    let sector_store = crate::inactive::restore_inactive_sectors(&snapshot.inactive_sectors)?;
     world.insert_resource(test_sector);
     world.insert_resource(ActiveSector(sector_id));
     world.insert_resource(GameStockMode(snapshot.sector.game_stock_mode));

@@ -12,6 +12,7 @@ use crate::snapshot::{
 use crate::{PersistenceError, Result};
 
 pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
+    crate::inactive::clear_inactive_sectors(connection)?;
     for table in [
         "energy_allocations",
         "production_reservations",
@@ -51,7 +52,7 @@ pub(super) fn write_snapshot(
     let metadata = &snapshot.metadata;
     let content = &metadata.content;
     connection.execute(
-        "INSERT INTO save_meta(save_id, world_id, shard_id, sector_id, schema_version, content_id, content_version, content_hash, content_package_id, seed_version, tick, fixed_delta_seconds, game_version, checksum, inactive_sectors_blob) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, '', ?14)",
+        "INSERT INTO save_meta(save_id, world_id, shard_id, sector_id, schema_version, content_id, content_version, content_hash, content_package_id, seed_version, tick, fixed_delta_seconds, game_version, checksum) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, '')",
         rusqlite::params![
             metadata.save_id,
             metadata.world_id,
@@ -66,8 +67,12 @@ pub(super) fn write_snapshot(
             u64_to_i64(metadata.tick, "tick")?,
             blob(snapshot.sector.config.fixed_delta_seconds),
             metadata.game_version,
-            snapshot.inactive_sectors_blob,
         ],
+    )?;
+    crate::inactive::write_inactive_sectors(
+        connection,
+        &metadata.save_id,
+        &snapshot.inactive_sectors,
     )?;
     connection.execute(
         "INSERT INTO content_package_manifest(content_package_id, content_version, content_id, content_hash, schema_scope, implementation_status, activation_status, seed_uri) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'pinned', ?7)",

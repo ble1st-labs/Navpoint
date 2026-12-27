@@ -921,3 +921,80 @@ CREATE TABLE gate_permissions (
     FOREIGN KEY(sector_id, policy_version)
         REFERENCES sector_hq_policies(sector_id, policy_version)
 );
+
+CREATE TABLE inactive_sector_state (
+    save_id TEXT NOT NULL REFERENCES save_meta(save_id),
+    numeric_sector_id INTEGER NOT NULL,
+    tick BIGINT NOT NULL,
+    PRIMARY KEY (save_id, numeric_sector_id)
+);
+CREATE TABLE inactive_sector_stations (
+    save_id TEXT NOT NULL REFERENCES save_meta(save_id),
+    numeric_sector_id INTEGER NOT NULL,
+    station_ordinal INTEGER NOT NULL,
+    color_id BIGINT NOT NULL,
+    pos_x BYTEA NOT NULL,
+    pos_y BYTEA NOT NULL,
+    pos_z BYTEA NOT NULL,
+    docking_radius BYTEA NOT NULL,
+    hull BYTEA NOT NULL,
+    hull_max BYTEA NOT NULL,
+    energy_stored BYTEA NOT NULL,
+    energy_capacity BYTEA NOT NULL,
+    energy_rate BYTEA NOT NULL,
+    cargo_volume_capacity BYTEA NOT NULL,
+    cargo_mass_capacity BYTEA NOT NULL,
+    PRIMARY KEY (save_id, numeric_sector_id, station_ordinal),
+    FOREIGN KEY (save_id, numeric_sector_id)
+        REFERENCES inactive_sector_state(save_id, numeric_sector_id)
+);
+CREATE TABLE inactive_sector_npcs (
+    save_id TEXT NOT NULL REFERENCES save_meta(save_id),
+    numeric_sector_id INTEGER NOT NULL,
+    npc_ordinal INTEGER NOT NULL,
+    pos_x BYTEA NOT NULL,
+    pos_y BYTEA NOT NULL,
+    pos_z BYTEA NOT NULL,
+    vel_x BYTEA NOT NULL,
+    vel_y BYTEA NOT NULL,
+    vel_z BYTEA NOT NULL,
+    yaw BYTEA NOT NULL,
+    pitch BYTEA NOT NULL,
+    active INTEGER NOT NULL,
+    wp0_x BYTEA NOT NULL,
+    wp0_y BYTEA NOT NULL,
+    wp0_z BYTEA NOT NULL,
+    wp1_x BYTEA NOT NULL,
+    wp1_y BYTEA NOT NULL,
+    wp1_z BYTEA NOT NULL,
+    target_index INTEGER NOT NULL,
+    arrival_radius BYTEA NOT NULL,
+    hull BYTEA NOT NULL,
+    energy_stored BYTEA NOT NULL,
+    energy_capacity BYTEA NOT NULL,
+    energy_rate BYTEA NOT NULL,
+    cargo_volume_capacity BYTEA NOT NULL,
+    cargo_mass_capacity BYTEA NOT NULL,
+    trader_home_sector INTEGER,
+    trader_sell_sector INTEGER,
+    trader_cargo_id TEXT,
+    trader_quantity BYTEA,
+    trader_phase INTEGER,
+    trader_arrival_radius BYTEA,
+    trader_speed BYTEA,
+    PRIMARY KEY (save_id, numeric_sector_id, npc_ordinal),
+    FOREIGN KEY (save_id, numeric_sector_id)
+        REFERENCES inactive_sector_state(save_id, numeric_sector_id)
+);
+CREATE TABLE inactive_sector_cargo_stacks (
+    save_id TEXT NOT NULL REFERENCES save_meta(save_id),
+    numeric_sector_id INTEGER NOT NULL,
+    owner_kind TEXT NOT NULL,
+    owner_ordinal INTEGER NOT NULL,
+    stack_ordinal INTEGER NOT NULL,
+    cargo_id TEXT NOT NULL,
+    quantity BYTEA NOT NULL,
+    PRIMARY KEY (save_id, numeric_sector_id, owner_kind, owner_ordinal, stack_ordinal),
+    FOREIGN KEY (save_id, numeric_sector_id)
+        REFERENCES inactive_sector_state(save_id, numeric_sector_id)
+);

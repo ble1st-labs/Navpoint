@@ -63,6 +63,41 @@ fn save_in_blue_sector_load_and_jump_back() {
         .save_m2(&original, &ids, &metadata)
         .expect("save blue sector");
 
+    // Verify normalized SQL tables hold real queryable rows for inactive HOME_SECTOR.
+    let save_db = rusqlite::Connection::open(&store.paths().save).expect("open save sqlite");
+    let state_count: i64 = save_db
+        .query_row(
+            "SELECT COUNT(*) FROM inactive_sector_state WHERE numeric_sector_id = 0",
+            [],
+            |r| r.get(0),
+        )
+        .expect("state count");
+    let station_count: i64 = save_db
+        .query_row(
+            "SELECT COUNT(*) FROM inactive_sector_stations WHERE numeric_sector_id = 0",
+            [],
+            |r| r.get(0),
+        )
+        .expect("station count");
+    let npc_count: i64 = save_db
+        .query_row(
+            "SELECT COUNT(*) FROM inactive_sector_npcs WHERE numeric_sector_id = 0",
+            [],
+            |r| r.get(0),
+        )
+        .expect("npc count");
+    let stack_count: i64 = save_db
+        .query_row(
+            "SELECT COUNT(*) FROM inactive_sector_cargo_stacks WHERE numeric_sector_id = 0",
+            [],
+            |r| r.get(0),
+        )
+        .expect("stack count");
+    assert_eq!(state_count, 1);
+    assert_eq!(station_count, 3);
+    assert_eq!(npc_count, 2);
+    assert!(stack_count >= 9, "expected cargo stacks for 3 stations");
+
     let mut loaded = World::new();
     let mut loaded_ids = StableIdRegistry::new();
     let loaded_meta = store

@@ -1,142 +1,205 @@
-//! Deterministic binary encoding for non-resident sectors in [`SectorStore`].
+//! Normalized SQL persistence for non-resident sectors in [`SectorStore`].
 //!
-//! Avoids introducing new serialization dependencies while keeping bit-exact
-//! roundtrip fidelity for `tick`, station cargo/hull/energy, and NPC
-//! motion/cargo/trader state.
+//! Stores inactive sector ticks, stations, NPCs, NPC trader state, and cargo
+//! stacks in queryable relational tables (`inactive_sector_state`,
+//! `inactive_sector_stations`, `inactive_sector_npcs`,
+//! `inactive_sector_cargo_stacks`) instead of an opaque binary blob.
 
 use bevy_ecs::prelude::World;
-use bevy_math::Vec3;
 use navpoint_simulation::{
-    Activity, CARGO_CLASSES, CargoHold, CargoStack, EnergyState, Heading, NpcShip, NpcTradePhase,
-    NpcTrader, ORE_CARGO, STANDARD_SHIP_CLASS, STATION_DEFENSE_HARDPOINT, SectorStore, ShipState,
-    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInventory,
-    StationPermissions, StationTrade, StoredNpc, StoredSectorState, StoredStation,
-    configure_default_station_modules,
+    Activity, CARGO_CLASSES, CargoHold, CargoStack, EnergyState, Heading, ModuleInventory, NpcShip,
+    NpcTradePhase, NpcTrader, ORE_CARGO, STANDARD_SHIP_CLASS, STATION_DEFENSE_HARDPOINT,
+    SectorStore, ShipState, StationBufferCapacity, StationDefense, StationHull, StationInventory,
+    StationModuleInventory, StationPermissions, StationTrade, StoredNpc, StoredSectorState,
+    StoredStation, configure_default_station_modules,
 };
+use rusqlite::{Connection, Row};
 
+use crate::snapshot::{F32Bits, Vec3Bits};
 use crate::{PersistenceError, Result};
 
-const MAGIC: &[u8; 4] = b"NPIS";
-const VERSION: u32 = 1;
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct InactiveCargoStackSnapshot {
+    pub cargo_id: String,
+    pub quantity: F32Bits,
+}
 
-pub(crate) fn capture_inactive_sectors_blob(world: &World) -> Vec<u8> {
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct InactiveStationSnapshot {
+    pub color_id: u64,
+    pub position: Vec3Bits,
+    pub docking_radius: F32Bits,
+    pub hull: F32Bits,
+    pub hull_max: F32Bits,
+    pub energy_stored: F32Bits,
+    pub energy_capacity: F32Bits,
+    pub energy_rate: F32Bits,
+    pub cargo_volume_capacity: F32Bits,
+    pub cargo_mass_capacity: F32Bits,
+    pub cargo_stacks: Vec<InactiveCargoStackSnapshot>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct InactiveTraderSnapshot {
+    pub home_sector: u32,
+    pub sell_sector: u32,
+    pub cargo_id: String,
+    pub quantity: F32Bits,
+    pub phase: u8,
+    pub arrival_radius: F32Bits,
+    pub speed: F32Bits,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct InactiveNpcSnapshot {
+    pub position: Vec3Bits,
+    pub velocity: Vec3Bits,
+    pub yaw: F32Bits,
+    pub pitch: F32Bits,
+    pub active: bool,
+    pub wp0: Vec3Bits,
+    pub wp1: Vec3Bits,
+    pub target_index: u32,
+    pub arrival_radius: F32Bits,
+    pub hull: F32Bits,
+    pub energy_stored: F32Bits,
+    pub energy_capacity: F32Bits,
+    pub energy_rate: F32Bits,
+    pub cargo_volume_capacity: F32Bits,
+    pub cargo_mass_capacity: F32Bits,
+    pub cargo_stacks: Vec<InactiveCargoStackSnapshot>,
+    pub trader: Option<InactiveTraderSnapshot>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct InactiveSectorSnapshot {
+    pub numeric_sector_id: u32,
+    pub tick: u64,
+    pub stations: Vec<InactiveStationSnapshot>,
+    pub npcs: Vec<InactiveNpcSnapshot>,
+}
+
+fn capture_stacks(cargo: &CargoHold) -> Vec<InactiveCargoStackSnapshot> {
+    cargo
+        .stacks
+        .iter()
+        .map(|s| InactiveCargoStackSnapshot {
+            cargo_id: s.class.id.to_string(),
+            quantity: F32Bits::new(s.quantity),
+        })
+        .collect()
+}
+
+pub(crate) fn capture_inactive_sectors(world: &World) -> Vec<InactiveSectorSnapshot> {
     let Some(store) = world.get_resource::<SectorStore>() else {
         return Vec::new();
     };
-    if store.sectors.is_empty() {
-        return Vec::new();
-    }
-    let mut out = Vec::new();
-    out.extend_from_slice(MAGIC);
-    write_u32(&mut out, VERSION);
-    write_u32(&mut out, store.sectors.len() as u32);
-    for sector in store.sectors.values() {
-        write_u32(&mut out, sector.id);
-        write_u64(&mut out, sector.tick);
-        write_u32(&mut out, sector.stations.len() as u32);
-        for station in &sector.stations {
-            write_u64(&mut out, station.color_id as u64);
-            write_vec3(&mut out, station.position);
-            write_f32(&mut out, station.docking_radius);
-            write_cargo(&mut out, &station.inventory.cargo);
-            write_f32(&mut out, station.hull.hull);
-            write_f32(&mut out, station.hull.hull_max);
-            write_f32(&mut out, station.energy.stored);
-            write_f32(&mut out, station.energy.capacity);
-            write_f32(&mut out, station.energy.generation_rate);
-        }
-        write_u32(&mut out, sector.npcs.len() as u32);
-        for npc in &sector.npcs {
-            write_vec3(&mut out, npc.position);
-            write_vec3(&mut out, npc.velocity);
-            write_f32(&mut out, npc.heading.yaw);
-            write_f32(&mut out, npc.heading.pitch);
-            write_u8(
-                &mut out,
-                match npc.activity {
-                    Activity::Active => 1,
-                    Activity::Inactive => 0,
-                },
-            );
-            write_vec3(&mut out, npc.npc.waypoints[0]);
-            write_vec3(&mut out, npc.npc.waypoints[1]);
-            write_u32(&mut out, npc.npc.target_index as u32);
-            write_f32(&mut out, npc.npc.arrival_radius);
-            write_cargo(&mut out, &npc.cargo);
-            write_f32(&mut out, npc.state.hull);
-            write_f32(&mut out, npc.energy.stored);
-            write_f32(&mut out, npc.energy.capacity);
-            write_f32(&mut out, npc.energy.generation_rate);
-            if let Some(trader) = npc.trader {
-                write_u8(&mut out, 1);
-                write_u32(&mut out, trader.home_sector);
-                write_u32(&mut out, trader.sell_sector);
-                write_str(&mut out, trader.cargo_id);
-                write_f32(&mut out, trader.quantity);
-                write_u8(
-                    &mut out,
-                    match trader.phase {
-                        NpcTradePhase::GoToBuyStation => 0,
-                        NpcTradePhase::GoToOutboundGate => 1,
-                        NpcTradePhase::GoToSellStation => 2,
-                        NpcTradePhase::GoToReturnGate => 3,
-                    },
-                );
-                write_f32(&mut out, trader.arrival_radius);
-                write_f32(&mut out, trader.speed);
-            } else {
-                write_u8(&mut out, 0);
-            }
-        }
-    }
-    out
+    store
+        .sectors
+        .values()
+        .map(|sector| InactiveSectorSnapshot {
+            numeric_sector_id: sector.id,
+            tick: sector.tick,
+            stations: sector
+                .stations
+                .iter()
+                .map(|st| InactiveStationSnapshot {
+                    color_id: st.color_id as u64,
+                    position: Vec3Bits::new(st.position),
+                    docking_radius: F32Bits::new(st.docking_radius),
+                    hull: F32Bits::new(st.hull.hull),
+                    hull_max: F32Bits::new(st.hull.hull_max),
+                    energy_stored: F32Bits::new(st.energy.stored),
+                    energy_capacity: F32Bits::new(st.energy.capacity),
+                    energy_rate: F32Bits::new(st.energy.generation_rate),
+                    cargo_volume_capacity: F32Bits::new(st.inventory.cargo.volume_capacity),
+                    cargo_mass_capacity: F32Bits::new(st.inventory.cargo.mass_capacity),
+                    cargo_stacks: capture_stacks(&st.inventory.cargo),
+                })
+                .collect(),
+            npcs: sector
+                .npcs
+                .iter()
+                .map(|npc| InactiveNpcSnapshot {
+                    position: Vec3Bits::new(npc.position),
+                    velocity: Vec3Bits::new(npc.velocity),
+                    yaw: F32Bits::new(npc.heading.yaw),
+                    pitch: F32Bits::new(npc.heading.pitch),
+                    active: matches!(npc.activity, Activity::Active),
+                    wp0: Vec3Bits::new(npc.npc.waypoints[0]),
+                    wp1: Vec3Bits::new(npc.npc.waypoints[1]),
+                    target_index: npc.npc.target_index as u32,
+                    arrival_radius: F32Bits::new(npc.npc.arrival_radius),
+                    hull: F32Bits::new(npc.state.hull),
+                    energy_stored: F32Bits::new(npc.energy.stored),
+                    energy_capacity: F32Bits::new(npc.energy.capacity),
+                    energy_rate: F32Bits::new(npc.energy.generation_rate),
+                    cargo_volume_capacity: F32Bits::new(npc.cargo.volume_capacity),
+                    cargo_mass_capacity: F32Bits::new(npc.cargo.mass_capacity),
+                    cargo_stacks: capture_stacks(&npc.cargo),
+                    trader: npc.trader.map(|t| InactiveTraderSnapshot {
+                        home_sector: t.home_sector,
+                        sell_sector: t.sell_sector,
+                        cargo_id: t.cargo_id.to_string(),
+                        quantity: F32Bits::new(t.quantity),
+                        phase: match t.phase {
+                            NpcTradePhase::GoToBuyStation => 0,
+                            NpcTradePhase::GoToOutboundGate => 1,
+                            NpcTradePhase::GoToSellStation => 2,
+                            NpcTradePhase::GoToReturnGate => 3,
+                        },
+                        arrival_radius: F32Bits::new(t.arrival_radius),
+                        speed: F32Bits::new(t.speed),
+                    }),
+                })
+                .collect(),
+        })
+        .collect()
 }
 
-pub(crate) fn restore_inactive_sectors_blob(bytes: &[u8]) -> Result<SectorStore> {
-    if bytes.is_empty() {
-        return Ok(SectorStore::default());
+fn restore_cargo(
+    volume_capacity: F32Bits,
+    mass_capacity: F32Bits,
+    stacks: &[InactiveCargoStackSnapshot],
+) -> Result<CargoHold> {
+    let mut out = Vec::with_capacity(stacks.len());
+    for stack in stacks {
+        let class = CARGO_CLASSES
+            .iter()
+            .copied()
+            .find(|c| c.id == stack.cargo_id)
+            .ok_or_else(|| PersistenceError::UnknownContentId(stack.cargo_id.clone()))?;
+        out.push(CargoStack::new(class, stack.quantity.get()));
     }
-    let mut cursor = Cursor::new(bytes);
-    let magic = cursor.read_bytes(4)?;
-    if magic != MAGIC {
-        return Err(PersistenceError::InvalidState(
-            "invalid inactive sectors blob magic".to_string(),
-        ));
-    }
-    let version = cursor.read_u32()?;
-    if version != VERSION {
-        return Err(PersistenceError::InvalidState(format!(
-            "unsupported inactive sectors blob version {version}"
-        )));
-    }
-    let sector_count = cursor.read_u32()? as usize;
-    let mut store = SectorStore::default();
-    for _ in 0..sector_count {
-        let id = cursor.read_u32()?;
-        let tick = cursor.read_u64()?;
-        let station_count = cursor.read_u32()? as usize;
-        let mut stations = Vec::with_capacity(station_count);
-        for _ in 0..station_count {
-            let color_id = cursor.read_u64()? as usize;
-            let position = cursor.read_vec3()?;
-            let docking_radius = cursor.read_f32()?;
-            let cargo = cursor.read_cargo()?;
-            let hull = cursor.read_f32()?;
-            let hull_max = cursor.read_f32()?;
-            let energy_stored = cursor.read_f32()?;
-            let energy_capacity = cursor.read_f32()?;
-            let energy_production = cursor.read_f32()?;
+    Ok(CargoHold {
+        stacks: out,
+        volume_capacity: volume_capacity.get(),
+        mass_capacity: mass_capacity.get(),
+    })
+}
 
+pub(crate) fn restore_inactive_sectors(
+    snapshots: &[InactiveSectorSnapshot],
+) -> Result<SectorStore> {
+    let mut store = SectorStore::default();
+    for sector in snapshots {
+        let mut stations = Vec::with_capacity(sector.stations.len());
+        for st in &sector.stations {
+            let cargo = restore_cargo(
+                st.cargo_volume_capacity,
+                st.cargo_mass_capacity,
+                &st.cargo_stacks,
+            )?;
             let mut modules = StationModuleInventory::new();
             let defense_module = configure_default_station_modules(&mut modules)
                 .map_err(|e| PersistenceError::InvalidState(format!("{e:?}")))?;
             let defense = StationDefense::new(&STATION_DEFENSE_HARDPOINT, defense_module);
-            let mut energy = EnergyState::full(energy_capacity, energy_production);
-            energy.stored = energy_stored;
+            let mut energy = EnergyState::full(st.energy_capacity.get(), st.energy_rate.get());
+            energy.stored = st.energy_stored.get();
             stations.push(StoredStation {
-                color_id,
-                position,
-                docking_radius,
+                color_id: st.color_id as usize,
+                position: st.position.get(),
+                docking_radius: st.docking_radius.get(),
                 inventory: StationInventory {
                     cargo,
                     permissions: StationPermissions::default(),
@@ -145,85 +208,60 @@ pub(crate) fn restore_inactive_sectors_blob(bytes: &[u8]) -> Result<SectorStore>
                 modules,
                 defense,
                 trade: StationTrade::default(),
-                hull: StationHull { hull, hull_max },
+                hull: StationHull {
+                    hull: st.hull.get(),
+                    hull_max: st.hull_max.get(),
+                },
                 energy,
             });
         }
-        let npc_count = cursor.read_u32()? as usize;
-        let mut npcs = Vec::with_capacity(npc_count);
-        for _ in 0..npc_count {
-            let position = cursor.read_vec3()?;
-            let velocity = cursor.read_vec3()?;
-            let yaw = cursor.read_f32()?;
-            let pitch = cursor.read_f32()?;
-            let activity = match cursor.read_u8()? {
-                1 => Activity::Active,
-                0 => Activity::Inactive,
-                other => {
-                    return Err(PersistenceError::InvalidState(format!(
-                        "invalid activity byte {other}"
-                    )));
-                }
-            };
-            let wp0 = cursor.read_vec3()?;
-            let wp1 = cursor.read_vec3()?;
-            let target_index = cursor.read_u32()? as usize;
-            let arrival_radius = cursor.read_f32()?;
-            let cargo = cursor.read_cargo()?;
-            let hull = cursor.read_f32()?;
-            let energy_stored = cursor.read_f32()?;
-            let energy_capacity = cursor.read_f32()?;
-            let energy_production = cursor.read_f32()?;
-            let has_trader = cursor.read_u8()?;
-            let trader = if has_trader == 1 {
-                let home_sector = cursor.read_u32()?;
-                let sell_sector = cursor.read_u32()?;
-                let cargo_id_owned = cursor.read_str()?;
+        let mut npcs = Vec::with_capacity(sector.npcs.len());
+        for npc in &sector.npcs {
+            let cargo = restore_cargo(
+                npc.cargo_volume_capacity,
+                npc.cargo_mass_capacity,
+                &npc.cargo_stacks,
+            )?;
+            let modules = ModuleInventory::new(&STANDARD_SHIP_CLASS);
+            let mut state = ShipState::new(&STANDARD_SHIP_CLASS, &modules, &cargo);
+            state.hull = npc.hull.get();
+            let mut energy = EnergyState::full(npc.energy_capacity.get(), npc.energy_rate.get());
+            energy.stored = npc.energy_stored.get();
+            let trader = npc.trader.as_ref().map(|t| {
                 let cargo_id = CARGO_CLASSES
                     .iter()
                     .copied()
-                    .find(|c| c.id == cargo_id_owned)
+                    .find(|c| c.id == t.cargo_id)
                     .map_or(ORE_CARGO.id, |c| c.id);
-                let quantity = cursor.read_f32()?;
-                let phase = match cursor.read_u8()? {
+                let phase = match t.phase {
                     0 => NpcTradePhase::GoToBuyStation,
                     1 => NpcTradePhase::GoToOutboundGate,
                     2 => NpcTradePhase::GoToSellStation,
-                    3 => NpcTradePhase::GoToReturnGate,
-                    other => {
-                        return Err(PersistenceError::InvalidState(format!(
-                            "invalid trader phase {other}"
-                        )));
-                    }
+                    _ => NpcTradePhase::GoToReturnGate,
                 };
-                let t_arrival = cursor.read_f32()?;
-                let speed = cursor.read_f32()?;
-                Some(NpcTrader {
-                    home_sector,
-                    sell_sector,
+                NpcTrader {
+                    home_sector: t.home_sector,
+                    sell_sector: t.sell_sector,
                     cargo_id,
-                    quantity,
+                    quantity: t.quantity.get(),
                     phase,
-                    arrival_radius: t_arrival,
-                    speed,
-                })
-            } else {
-                None
-            };
-            let modules = navpoint_simulation::ModuleInventory::new(&STANDARD_SHIP_CLASS);
-            let mut state = ShipState::new(&STANDARD_SHIP_CLASS, &modules, &cargo);
-            state.hull = hull;
-            let mut energy = EnergyState::full(energy_capacity, energy_production);
-            energy.stored = energy_stored;
+                    arrival_radius: t.arrival_radius.get(),
+                    speed: t.speed.get(),
+                }
+            });
             npcs.push(StoredNpc {
-                position,
-                velocity,
-                heading: Heading::new(yaw, pitch),
-                activity,
+                position: npc.position.get(),
+                velocity: npc.velocity.get(),
+                heading: Heading::new(npc.yaw.get(), npc.pitch.get()),
+                activity: if npc.active {
+                    Activity::Active
+                } else {
+                    Activity::Inactive
+                },
                 npc: NpcShip {
-                    waypoints: [wp0, wp1],
-                    target_index,
-                    arrival_radius,
+                    waypoints: [npc.wp0.get(), npc.wp1.get()],
+                    target_index: npc.target_index as usize,
+                    arrival_radius: npc.arrival_radius.get(),
                 },
                 trader,
                 state,
@@ -234,10 +272,10 @@ pub(crate) fn restore_inactive_sectors_blob(bytes: &[u8]) -> Result<SectorStore>
             });
         }
         store.sectors.insert(
-            id,
+            sector.numeric_sector_id,
             StoredSectorState {
-                id,
-                tick,
+                id: sector.numeric_sector_id,
+                tick: sector.tick,
                 stations,
                 npcs,
             },
@@ -246,121 +284,419 @@ pub(crate) fn restore_inactive_sectors_blob(bytes: &[u8]) -> Result<SectorStore>
     Ok(store)
 }
 
-fn write_u8(out: &mut Vec<u8>, v: u8) {
-    out.push(v);
+fn blob(bits: F32Bits) -> Vec<u8> {
+    bits.0.to_le_bytes().to_vec()
 }
 
-fn write_u32(out: &mut Vec<u8>, v: u32) {
-    out.extend_from_slice(&v.to_le_bytes());
+fn read_bits(row: &Row<'_>, col: &str) -> Result<F32Bits> {
+    let bytes: Vec<u8> = row.get(col)?;
+    if bytes.len() != 4 {
+        return Err(PersistenceError::InvalidState(format!(
+            "column {col} expected 4-byte f32 blob, got {}",
+            bytes.len()
+        )));
+    }
+    Ok(F32Bits(u32::from_le_bytes([
+        bytes[0], bytes[1], bytes[2], bytes[3],
+    ])))
 }
 
-fn write_u64(out: &mut Vec<u8>, v: u64) {
-    out.extend_from_slice(&v.to_le_bytes());
+fn read_opt_bits(row: &Row<'_>, col: &str) -> Result<Option<F32Bits>> {
+    let bytes: Option<Vec<u8>> = row.get(col)?;
+    let Some(bytes) = bytes else {
+        return Ok(None);
+    };
+    if bytes.len() != 4 {
+        return Err(PersistenceError::InvalidState(format!(
+            "column {col} expected 4-byte f32 blob, got {}",
+            bytes.len()
+        )));
+    }
+    Ok(Some(F32Bits(u32::from_le_bytes([
+        bytes[0], bytes[1], bytes[2], bytes[3],
+    ]))))
 }
 
-fn write_f32(out: &mut Vec<u8>, v: f32) {
-    out.extend_from_slice(&v.to_bits().to_le_bytes());
+pub(crate) fn clear_inactive_sectors(connection: &Connection) -> Result<()> {
+    for table in [
+        "inactive_sector_cargo_stacks",
+        "inactive_sector_npcs",
+        "inactive_sector_stations",
+        "inactive_sector_state",
+    ] {
+        connection.execute(&format!("DELETE FROM \"{table}\""), [])?;
+    }
+    Ok(())
 }
 
-fn write_vec3(out: &mut Vec<u8>, v: Vec3) {
-    write_f32(out, v.x);
-    write_f32(out, v.y);
-    write_f32(out, v.z);
-}
-
-fn write_str(out: &mut Vec<u8>, s: &str) {
-    write_u32(out, s.len() as u32);
-    out.extend_from_slice(s.as_bytes());
-}
-
-fn write_cargo(out: &mut Vec<u8>, cargo: &CargoHold) {
-    write_f32(out, cargo.volume_capacity);
-    write_f32(out, cargo.mass_capacity);
-    write_u32(out, cargo.stacks.len() as u32);
-    for stack in &cargo.stacks {
-        write_str(out, stack.class.id);
-        write_f32(out, stack.quantity);
-    }
-}
-
-struct Cursor<'a> {
-    bytes: &'a [u8],
-    offset: usize,
-}
-
-impl<'a> Cursor<'a> {
-    fn new(bytes: &'a [u8]) -> Self {
-        Self { bytes, offset: 0 }
-    }
-
-    fn read_bytes(&mut self, len: usize) -> Result<&'a [u8]> {
-        let end = self
-            .offset
-            .checked_add(len)
-            .ok_or_else(|| PersistenceError::InvalidState("blob overflow".to_string()))?;
-        let slice = self
-            .bytes
-            .get(self.offset..end)
-            .ok_or_else(|| PersistenceError::InvalidState("unexpected end of blob".to_string()))?;
-        self.offset = end;
-        Ok(slice)
-    }
-
-    fn read_u8(&mut self) -> Result<u8> {
-        Ok(self.read_bytes(1)?[0])
-    }
-
-    fn read_u32(&mut self) -> Result<u32> {
-        let b = self.read_bytes(4)?;
-        Ok(u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
-    }
-
-    fn read_u64(&mut self) -> Result<u64> {
-        let b = self.read_bytes(8)?;
-        Ok(u64::from_le_bytes([
-            b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7],
-        ]))
-    }
-
-    fn read_f32(&mut self) -> Result<f32> {
-        Ok(f32::from_bits(self.read_u32()?))
-    }
-
-    fn read_vec3(&mut self) -> Result<Vec3> {
-        Ok(Vec3::new(
-            self.read_f32()?,
-            self.read_f32()?,
-            self.read_f32()?,
-        ))
-    }
-
-    fn read_str(&mut self) -> Result<String> {
-        let len = self.read_u32()? as usize;
-        let bytes = self.read_bytes(len)?;
-        std::str::from_utf8(bytes)
-            .map(str::to_string)
-            .map_err(|_| PersistenceError::InvalidState("invalid utf8 in blob".to_string()))
-    }
-
-    fn read_cargo(&mut self) -> Result<CargoHold> {
-        let volume_capacity = self.read_f32()?;
-        let mass_capacity = self.read_f32()?;
-        let count = self.read_u32()? as usize;
-        let mut stacks = Vec::with_capacity(count);
-        for _ in 0..count {
-            let id = self.read_str()?;
-            let quantity = self.read_f32()?;
-            let class = CARGO_CLASSES
-                .iter()
-                .copied()
-                .find(|c| c.id == id)
-                .ok_or_else(|| PersistenceError::UnknownContentId(id))?;
-            stacks.push(CargoStack::new(class, quantity));
+pub(crate) fn write_inactive_sectors(
+    connection: &Connection,
+    save_id: &str,
+    sectors: &[InactiveSectorSnapshot],
+) -> Result<()> {
+    for sector in sectors {
+        let sector_id_i64 = i64::from(sector.numeric_sector_id);
+        let tick_i64 = i64::try_from(sector.tick).map_err(|_| {
+            PersistenceError::InvalidState("inactive tick out of range".to_string())
+        })?;
+        connection.execute(
+            "INSERT INTO inactive_sector_state(save_id, numeric_sector_id, tick) VALUES (?1, ?2, ?3)",
+            rusqlite::params![save_id, sector_id_i64, tick_i64],
+        )?;
+        for (ord, st) in sector.stations.iter().enumerate() {
+            let ord_i64 = ord as i64;
+            connection.execute(
+                "INSERT INTO inactive_sector_stations(save_id, numeric_sector_id, station_ordinal, color_id, pos_x, pos_y, pos_z, docking_radius, hull, hull_max, energy_stored, energy_capacity, energy_rate, cargo_volume_capacity, cargo_mass_capacity) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)",
+                rusqlite::params![
+                    save_id,
+                    sector_id_i64,
+                    ord_i64,
+                    st.color_id as i64,
+                    blob(st.position.x),
+                    blob(st.position.y),
+                    blob(st.position.z),
+                    blob(st.docking_radius),
+                    blob(st.hull),
+                    blob(st.hull_max),
+                    blob(st.energy_stored),
+                    blob(st.energy_capacity),
+                    blob(st.energy_rate),
+                    blob(st.cargo_volume_capacity),
+                    blob(st.cargo_mass_capacity),
+                ],
+            )?;
+            write_cargo_stacks(
+                connection,
+                save_id,
+                sector_id_i64,
+                "station",
+                ord_i64,
+                &st.cargo_stacks,
+            )?;
         }
-        Ok(CargoHold {
-            stacks,
-            volume_capacity,
-            mass_capacity,
-        })
+        for (ord, npc) in sector.npcs.iter().enumerate() {
+            let ord_i64 = ord as i64;
+            let t = npc.trader.as_ref();
+            connection.execute(
+                "INSERT INTO inactive_sector_npcs(save_id, numeric_sector_id, npc_ordinal, pos_x, pos_y, pos_z, vel_x, vel_y, vel_z, yaw, pitch, active, wp0_x, wp0_y, wp0_z, wp1_x, wp1_y, wp1_z, target_index, arrival_radius, hull, energy_stored, energy_capacity, energy_rate, cargo_volume_capacity, cargo_mass_capacity, trader_home_sector, trader_sell_sector, trader_cargo_id, trader_quantity, trader_phase, trader_arrival_radius, trader_speed) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33)",
+                rusqlite::params![
+                    save_id,
+                    sector_id_i64,
+                    ord_i64,
+                    blob(npc.position.x),
+                    blob(npc.position.y),
+                    blob(npc.position.z),
+                    blob(npc.velocity.x),
+                    blob(npc.velocity.y),
+                    blob(npc.velocity.z),
+                    blob(npc.yaw),
+                    blob(npc.pitch),
+                    i64::from(npc.active),
+                    blob(npc.wp0.x),
+                    blob(npc.wp0.y),
+                    blob(npc.wp0.z),
+                    blob(npc.wp1.x),
+                    blob(npc.wp1.y),
+                    blob(npc.wp1.z),
+                    i64::from(npc.target_index),
+                    blob(npc.arrival_radius),
+                    blob(npc.hull),
+                    blob(npc.energy_stored),
+                    blob(npc.energy_capacity),
+                    blob(npc.energy_rate),
+                    blob(npc.cargo_volume_capacity),
+                    blob(npc.cargo_mass_capacity),
+                    t.map(|tr| i64::from(tr.home_sector)),
+                    t.map(|tr| i64::from(tr.sell_sector)),
+                    t.map(|tr| tr.cargo_id.as_str()),
+                    t.map(|tr| blob(tr.quantity)),
+                    t.map(|tr| i64::from(tr.phase)),
+                    t.map(|tr| blob(tr.arrival_radius)),
+                    t.map(|tr| blob(tr.speed)),
+                ],
+            )?;
+            write_cargo_stacks(
+                connection,
+                save_id,
+                sector_id_i64,
+                "npc",
+                ord_i64,
+                &npc.cargo_stacks,
+            )?;
+        }
     }
+    Ok(())
+}
+
+fn write_cargo_stacks(
+    connection: &Connection,
+    save_id: &str,
+    sector_id: i64,
+    owner_kind: &str,
+    owner_ordinal: i64,
+    stacks: &[InactiveCargoStackSnapshot],
+) -> Result<()> {
+    for (s_ord, stack) in stacks.iter().enumerate() {
+        connection.execute(
+            "INSERT INTO inactive_sector_cargo_stacks(save_id, numeric_sector_id, owner_kind, owner_ordinal, stack_ordinal, cargo_id, quantity) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+            rusqlite::params![
+                save_id,
+                sector_id,
+                owner_kind,
+                owner_ordinal,
+                s_ord as i64,
+                stack.cargo_id,
+                blob(stack.quantity),
+            ],
+        )?;
+    }
+    Ok(())
+}
+
+fn read_cargo_stacks(
+    connection: &Connection,
+    save_id: &str,
+    sector_id: i64,
+    owner_kind: &str,
+    owner_ordinal: i64,
+) -> Result<Vec<InactiveCargoStackSnapshot>> {
+    let mut stmt = connection.prepare(
+        "SELECT cargo_id, quantity FROM inactive_sector_cargo_stacks WHERE save_id = ?1 AND numeric_sector_id = ?2 AND owner_kind = ?3 AND owner_ordinal = ?4 ORDER BY stack_ordinal",
+    )?;
+    let rows = stmt
+        .query_map(
+            rusqlite::params![save_id, sector_id, owner_kind, owner_ordinal],
+            |row| Ok((row.get::<_, String>(0)?, row.get::<_, Vec<u8>>(1)?)),
+        )?
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let mut out = Vec::with_capacity(rows.len());
+    for (cargo_id, bytes) in rows {
+        if bytes.len() != 4 {
+            return Err(PersistenceError::InvalidState(
+                "cargo stack quantity expected 4-byte f32 blob".to_string(),
+            ));
+        }
+        out.push(InactiveCargoStackSnapshot {
+            cargo_id,
+            quantity: F32Bits(u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]])),
+        });
+    }
+    Ok(out)
+}
+
+pub(crate) fn read_inactive_sectors(
+    connection: &Connection,
+    save_id: &str,
+) -> Result<Vec<InactiveSectorSnapshot>> {
+    let mut stmt = connection.prepare(
+        "SELECT numeric_sector_id, tick FROM inactive_sector_state WHERE save_id = ?1 ORDER BY numeric_sector_id",
+    )?;
+    let header_rows = stmt
+        .query_map(rusqlite::params![save_id], |row| {
+            Ok((row.get::<_, i64>(0)?, row.get::<_, i64>(1)?))
+        })?
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+
+    let mut result = Vec::with_capacity(header_rows.len());
+    for (sector_id_i64, tick_i64) in header_rows {
+        let numeric_sector_id = u32::try_from(sector_id_i64).map_err(|_| {
+            PersistenceError::InvalidState("inactive sector_id out of range".to_string())
+        })?;
+        let tick = u64::try_from(tick_i64).map_err(|_| {
+            PersistenceError::InvalidState("inactive tick out of range".to_string())
+        })?;
+
+        let mut st_stmt = connection.prepare(
+            "SELECT * FROM inactive_sector_stations WHERE save_id = ?1 AND numeric_sector_id = ?2 ORDER BY station_ordinal",
+        )?;
+        let mut stations = Vec::new();
+        let st_rows = st_stmt.query_map(rusqlite::params![save_id, sector_id_i64], |row| {
+            Ok((
+                row.get::<_, i64>("station_ordinal")?,
+                row.get::<_, i64>("color_id")?,
+                read_bits(row, "pos_x"),
+                read_bits(row, "pos_y"),
+                read_bits(row, "pos_z"),
+                read_bits(row, "docking_radius"),
+                read_bits(row, "hull"),
+                read_bits(row, "hull_max"),
+                read_bits(row, "energy_stored"),
+                read_bits(row, "energy_capacity"),
+                read_bits(row, "energy_rate"),
+                read_bits(row, "cargo_volume_capacity"),
+                read_bits(row, "cargo_mass_capacity"),
+            ))
+        })?;
+        for row in st_rows {
+            let (
+                ord,
+                color_id,
+                px,
+                py,
+                pz,
+                dock,
+                hull,
+                hull_max,
+                e_stored,
+                e_cap,
+                e_rate,
+                c_vol,
+                c_mass,
+            ) = row?;
+            let cargo_stacks =
+                read_cargo_stacks(connection, save_id, sector_id_i64, "station", ord)?;
+            stations.push(InactiveStationSnapshot {
+                color_id: color_id as u64,
+                position: Vec3Bits {
+                    x: px?,
+                    y: py?,
+                    z: pz?,
+                },
+                docking_radius: dock?,
+                hull: hull?,
+                hull_max: hull_max?,
+                energy_stored: e_stored?,
+                energy_capacity: e_cap?,
+                energy_rate: e_rate?,
+                cargo_volume_capacity: c_vol?,
+                cargo_mass_capacity: c_mass?,
+                cargo_stacks,
+            });
+        }
+
+        let mut npc_stmt = connection.prepare(
+            "SELECT * FROM inactive_sector_npcs WHERE save_id = ?1 AND numeric_sector_id = ?2 ORDER BY npc_ordinal",
+        )?;
+        let mut npcs = Vec::new();
+        let npc_rows = npc_stmt.query_map(rusqlite::params![save_id, sector_id_i64], |row| {
+            Ok((
+                row.get::<_, i64>("npc_ordinal")?,
+                (
+                    read_bits(row, "pos_x"),
+                    read_bits(row, "pos_y"),
+                    read_bits(row, "pos_z"),
+                ),
+                (
+                    read_bits(row, "vel_x"),
+                    read_bits(row, "vel_y"),
+                    read_bits(row, "vel_z"),
+                ),
+                read_bits(row, "yaw"),
+                read_bits(row, "pitch"),
+                row.get::<_, i64>("active")?,
+                (
+                    read_bits(row, "wp0_x"),
+                    read_bits(row, "wp0_y"),
+                    read_bits(row, "wp0_z"),
+                ),
+                (
+                    read_bits(row, "wp1_x"),
+                    read_bits(row, "wp1_y"),
+                    read_bits(row, "wp1_z"),
+                ),
+                row.get::<_, i64>("target_index")?,
+                read_bits(row, "arrival_radius"),
+                read_bits(row, "hull"),
+                (
+                    read_bits(row, "energy_stored"),
+                    read_bits(row, "energy_capacity"),
+                    read_bits(row, "energy_rate"),
+                ),
+                (
+                    read_bits(row, "cargo_volume_capacity"),
+                    read_bits(row, "cargo_mass_capacity"),
+                ),
+                (
+                    row.get::<_, Option<i64>>("trader_home_sector")?,
+                    row.get::<_, Option<i64>>("trader_sell_sector")?,
+                    row.get::<_, Option<String>>("trader_cargo_id")?,
+                    read_opt_bits(row, "trader_quantity"),
+                    row.get::<_, Option<i64>>("trader_phase")?,
+                    read_opt_bits(row, "trader_arrival_radius"),
+                    read_opt_bits(row, "trader_speed"),
+                ),
+            ))
+        })?;
+        for row in npc_rows {
+            let (
+                ord,
+                (px, py, pz),
+                (vx, vy, vz),
+                yaw,
+                pitch,
+                active,
+                (w0x, w0y, w0z),
+                (w1x, w1y, w1z),
+                target_index,
+                arrival_radius,
+                hull,
+                (e_stored, e_cap, e_rate),
+                (c_vol, c_mass),
+                (t_home, t_sell, t_cargo, t_qty, t_phase, t_arr, t_speed),
+            ) = row?;
+            let cargo_stacks = read_cargo_stacks(connection, save_id, sector_id_i64, "npc", ord)?;
+            let trader = match (t_home, t_sell, t_cargo, t_qty?, t_phase, t_arr?, t_speed?) {
+                (
+                    Some(home),
+                    Some(sell),
+                    Some(cargo_id),
+                    Some(quantity),
+                    Some(phase),
+                    Some(arrival_radius),
+                    Some(speed),
+                ) => Some(InactiveTraderSnapshot {
+                    home_sector: home as u32,
+                    sell_sector: sell as u32,
+                    cargo_id,
+                    quantity,
+                    phase: phase as u8,
+                    arrival_radius,
+                    speed,
+                }),
+                _ => None,
+            };
+            npcs.push(InactiveNpcSnapshot {
+                position: Vec3Bits {
+                    x: px?,
+                    y: py?,
+                    z: pz?,
+                },
+                velocity: Vec3Bits {
+                    x: vx?,
+                    y: vy?,
+                    z: vz?,
+                },
+                yaw: yaw?,
+                pitch: pitch?,
+                active: active != 0,
+                wp0: Vec3Bits {
+                    x: w0x?,
+                    y: w0y?,
+                    z: w0z?,
+                },
+                wp1: Vec3Bits {
+                    x: w1x?,
+                    y: w1y?,
+                    z: w1z?,
+                },
+                target_index: target_index as u32,
+                arrival_radius: arrival_radius?,
+                hull: hull?,
+                energy_stored: e_stored?,
+                energy_capacity: e_cap?,
+                energy_rate: e_rate?,
+                cargo_volume_capacity: c_vol?,
+                cargo_mass_capacity: c_mass?,
+                cargo_stacks,
+                trader,
+            });
+        }
+        result.push(InactiveSectorSnapshot {
+            numeric_sector_id,
+            tick,
+            stations,
+            npcs,
+        });
+    }
+    Ok(result)
 }

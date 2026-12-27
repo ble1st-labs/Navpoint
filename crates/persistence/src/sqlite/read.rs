@@ -54,11 +54,10 @@ pub(super) fn read_snapshot(
                 row.get::<_, i64>("schema_version")?,
                 F32Bits::new(read_f32_column(row, "fixed_delta_seconds")?),
                 row.get::<_, String>("checksum")?,
-                row.get::<_, Vec<u8>>("inactive_sectors_blob")?,
             ))
         },
     )?;
-    let (mut metadata, schema_version, fixed_delta, checksum, inactive_sectors_blob) = meta;
+    let (mut metadata, schema_version, fixed_delta, checksum) = meta;
     if schema_version != SCHEMA_VERSION {
         return Err(PersistenceError::UnsupportedSchemaVersion(schema_version));
     }
@@ -165,12 +164,13 @@ pub(super) fn read_snapshot(
         .map(|command| command.metadata.clone())
         .collect();
     metadata.rng_streams = read_rng_streams(save, &metadata)?;
+    let inactive_sectors = crate::inactive::read_inactive_sectors(save, &metadata.save_id)?;
     let snapshot = M2Snapshot {
         metadata,
         sector,
         entities: entity_rows,
         commands,
-        inactive_sectors_blob,
+        inactive_sectors,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;
     Ok((snapshot, checksum))

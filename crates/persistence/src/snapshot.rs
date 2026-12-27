@@ -59,7 +59,7 @@ pub struct M2Snapshot {
     pub(crate) sector: SectorSnapshot,
     pub(crate) entities: Vec<EntitySnapshot>,
     pub(crate) commands: Vec<CommandSnapshot>,
-    pub(crate) inactive_sectors_blob: Vec<u8>,
+    pub(crate) inactive_sectors: Vec<crate::inactive::InactiveSectorSnapshot>,
 }
 
 impl M2Snapshot {
@@ -923,7 +923,7 @@ pub fn capture_m2_snapshot(
         },
         entities,
         commands,
-        inactive_sectors_blob: crate::inactive::capture_inactive_sectors_blob(world),
+        inactive_sectors: crate::inactive::capture_inactive_sectors(world),
     })
 }
 
