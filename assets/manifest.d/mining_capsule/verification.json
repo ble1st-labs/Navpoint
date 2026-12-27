@@ -149,6 +149,8 @@
     "mining_capsule: exact disjoint job/asset ID set",
     "mining_capsule: persistent source-verification report exists",
     "mining_capsule: persistent source check passed without saving",
+    "mining_capsule: reproducibility evidence exists",
+    "mining_capsule: repeated-build runtime GLB and normalized PNG evidence",
     "ship.concept.11.schuerfer: design.md §5.5 and job-schema required fields",
     "ship.concept.11.schuerfer: manifest validation schema version matches job",
     "ship.concept.11.schuerfer: status is graybox/in_review only",
@@ -923,6 +925,11 @@
     "mining_capsule: no unreferenced/missing previews; extra=[], missing=[]",
     "mining_capsule: actual visual self-review covers every preview",
     "mining_capsule: visual review SHA-256 values match the final normalized previews",
+    "mining_capsule: reproducibility test asset exists in this group",
+    "mining_capsule: reproducibility claims are explicit and do not claim runtime verification or BLEND byte identity",
+    "mining_capsule: reproducibility runtime hashes match the final test-asset outputs",
+    "mining_capsule: reproducibility preview hash matches the final normalized preview",
+    "mining_capsule: reproducibility source-after hash matches the current editable source manifest",
     "git: branch name available",
     "git: diff --check",
     "git: no Rust/simulation file changes",
@@ -947,7 +954,5 @@
     }
   },
   "validator": "scripts/blender/validate.py",
-  "warnings": [
-    "mining_capsule: reproducibility report missing"
-  ]
+  "warnings": []
 }

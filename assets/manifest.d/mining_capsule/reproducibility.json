@@ -1,0 +1,67 @@
+{
+  "branch": "devel",
+  "build_command": "blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --job scripts/blender/jobs/mining_capsule/ship_concept_11_schuerfer.json",
+  "conclusion": "Alle vier Runtime-GLBs (LOD0, LOD1, LOD2, Collision) und alle sieben normalisierten Preview-PNGs von ship.concept.11.schuerfer waren im wiederholten isolierten Hintergrund-Build bit-identisch (0 abweichende Pixel zwischen Lauf A und B). Das Referenz-Preview three_quarter.png sowie alle vier GLBs stimmen zudem bit-identisch mit dem eingecheckten Bestand überein. BLEND-Container-Byteidentität zwischen unabhängigen Blender-Prozessen wird ausdrücklich nicht behauptet.",
+  "device_tested": false,
+  "editable_blend_container": {
+    "bit_identical_across_independent_generator_processes": false,
+    "note": "Blender-interne IDs/Serialisierung verändern den Container-Bytestrom zwischen unabhängigen Prozessen. Es wird nicht binär gepatcht; maßgeblich sind Textgenerator, persistenter Reopen-Check und der aktuelle Manifest-Hash.",
+    "source_sha256_after_repeat": "6fbe4145a7c20218390bfe409573970525d661ad9d693a7c1dd8dbfd8ebd6cec",
+    "source_sha256_run_a": "9ddead1d089d5d9281c11e843958a4acd5c98bffcffc2ef40e3e620f6429b6a4",
+    "source_sha256_run_b": "56fa86f3ee60ed9b6f6822fbffc4775073139c5642333bea44fa5d957e3b9120"
+  },
+  "method": "Zwei unabhängige isolierte Blender-5.2.6-LTS-Hintergrund-Builds (Lauf A und Lauf B) von scripts/blender/jobs/mining_capsule/ship_concept_11_schuerfer.json mit vorherigem Backup und anschließendem Restore der eingecheckten Dateien. SHA-256-Hashes und dekodierte RGB-Pixelvergleiche (Pillow/NumPy) wurden außerhalb des Repositories unter /tmp/navpoint-mining-repro/report.json erfasst.",
+  "preview_test": {
+    "all_seven_previews_bit_identical_between_runs": true,
+    "note": "Alle sieben normalisierten PNG-Previews von ship.concept.11.schuerfer waren zwischen Lauf A und B bit-identisch (0 abweichende Pixel). debug_hardpoints.png unterschied sich gegenüber dem früheren eingecheckten Bestand, stimmte aber zwischen A und B bit-identisch überein; three_quarter.png stimmte in Bestand, Lauf A und Lauf B bit-identisch überein.",
+    "normalized_render_pixel_comparison": {
+      "different_pixels": 0,
+      "max_channel_difference": [
+        0,
+        0,
+        0
+      ],
+      "mean_absolute_channel_difference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        640,
+        480
+      ]
+    },
+    "normalized_render_repeat_bit_identical": true,
+    "normalized_sha256_before_and_after": "1e6162e3f6751a0020832166db3830a5c89a88878b05e8a5014bf6926adbd819",
+    "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.three_quarter.png",
+    "raw_render_pixel_comparison": {
+      "different_pixels": 0,
+      "max_channel_difference": [
+        0,
+        0,
+        0
+      ],
+      "mean_absolute_channel_difference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        640,
+        480
+      ]
+    }
+  },
+  "repository_head": "1b56e73",
+  "runtime_glb_sha256_before_and_after": {
+    "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb": "af98a476486818482e1ad42a983153b6ae36bd5c711a2b80d336db9770391bb9",
+    "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod1.glb": "8f7d98dbd0be665271735f58a40b4799f4d14d21fda699ec18d035e6e0fde7e9",
+    "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod2.glb": "113b4c165ee1ebcec1a9bdace466815d9cf59c16761478f4c2322b5c1c27c22a",
+    "assets/runtime/mining_capsule/ship.concept.11.schuerfer_collision.glb": "60fa7c11b7c913a8f6821ed355c81ff8c15dd0dfd51ca053861003fa4e4f12ca"
+  },
+  "runtime_glbs_bit_identical_on_repeated_build": true,
+  "runtime_verified": false,
+  "status": "passed",
+  "test_asset": "ship.concept.11.schuerfer",
+  "tested_at_utc": "2026-12-27T10:53:23Z"
+}
