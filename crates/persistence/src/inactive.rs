@@ -251,6 +251,7 @@ pub(crate) struct InactiveNpcSnapshot {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct InactiveSectorSnapshot {
     pub numeric_sector_id: u32,
+    pub is_planet_sector: bool,
     pub tick: u64,
     pub stations: Vec<InactiveStationSnapshot>,
     pub npcs: Vec<InactiveNpcSnapshot>,
@@ -320,6 +321,7 @@ pub(crate) fn capture_inactive_sectors(world: &World) -> Vec<InactiveSectorSnaps
         .values()
         .map(|sector| InactiveSectorSnapshot {
             numeric_sector_id: sector.id,
+            is_planet_sector: sector.is_planet_sector,
             tick: sector.tick,
             stations: sector
                 .stations
@@ -712,6 +714,7 @@ pub(crate) fn restore_inactive_sectors(
             sector.numeric_sector_id,
             StoredSectorState {
                 id: sector.numeric_sector_id,
+                is_planet_sector: sector.is_planet_sector,
                 tick: sector.tick,
                 stations,
                 npcs,
@@ -1172,8 +1175,13 @@ pub(crate) fn write_inactive_sectors(
             PersistenceError::InvalidState("inactive tick out of range".to_string())
         })?;
         connection.execute(
-            "INSERT INTO inactive_sector_state(save_id, numeric_sector_id, tick) VALUES (?1, ?2, ?3)",
-            rusqlite::params![save_id, sector_id_i64, tick_i64],
+            "INSERT INTO inactive_sector_state(save_id, numeric_sector_id, is_planet_sector, tick) VALUES (?1, ?2, ?3, ?4)",
+            rusqlite::params![
+                save_id,
+                sector_id_i64,
+                i64::from(sector.is_planet_sector),
+                tick_i64
+            ],
         )?;
         for (ord, st) in sector.stations.iter().enumerate() {
             let ord_i64 = usize_to_i64(ord, "inactive station_ordinal")?;
@@ -1667,19 +1675,24 @@ pub(crate) fn read_inactive_sectors(
     save_id: &str,
 ) -> Result<Vec<InactiveSectorSnapshot>> {
     let mut stmt = connection.prepare(
-        "SELECT numeric_sector_id, tick FROM inactive_sector_state WHERE save_id = ?1 ORDER BY numeric_sector_id",
+        "SELECT numeric_sector_id, is_planet_sector, tick FROM inactive_sector_state WHERE save_id = ?1 ORDER BY numeric_sector_id",
     )?;
     let header_rows = stmt
         .query_map(rusqlite::params![save_id], |row| {
-            Ok((row.get::<_, i64>(0)?, row.get::<_, i64>(1)?))
+            Ok((
+                row.get::<_, i64>(0)?,
+                row.get::<_, i64>(1)?,
+                row.get::<_, i64>(2)?,
+            ))
         })?
         .collect::<std::result::Result<Vec<_>, _>>()?;
 
     let mut result = Vec::with_capacity(header_rows.len());
-    for (sector_id_i64, tick_i64) in header_rows {
+    for (sector_id_i64, is_planet_i64, tick_i64) in header_rows {
         let numeric_sector_id = u32::try_from(sector_id_i64).map_err(|_| {
             PersistenceError::InvalidState("inactive sector_id out of range".to_string())
         })?;
+        let is_planet_sector = is_planet_i64 != 0;
         let tick = u64::try_from(tick_i64).map_err(|_| {
             PersistenceError::InvalidState("inactive tick out of range".to_string())
         })?;
@@ -1735,6 +1748,7 @@ pub(crate) fn read_inactive_sectors(
         }
         result.push(InactiveSectorSnapshot {
             numeric_sector_id,
+            is_planet_sector,
             tick,
             stations,
             npcs,

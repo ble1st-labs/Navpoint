@@ -3,12 +3,12 @@ use std::collections::{BTreeSet, VecDeque};
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
     ActiveSector, CargoHold, CombatEvents, CommandQueue, CommandResults, ConsumerId, ConsumerState,
-    DockedTo, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, Heading, ModuleInstance,
-    ModuleInventory, NpcShip, PlayerShip, Position, ProductionRuntime, RepairRuntime, RepairTarget,
-    SectorBounds, SectorGeneration, SectorRegistry, ShipControlInput, SimulationEvents, Station,
-    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInstance,
-    StationModuleInventory, StationPermissions, StationTrade, TestSector, Velocity,
-    spawn_gates_for_sector,
+    DockedTo, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, Heading, IsPlanetSector,
+    ModuleInstance, ModuleInventory, NpcShip, PlayerShip, Position, ProductionRuntime,
+    RepairRuntime, RepairTarget, SectorBounds, SectorGeneration, SectorRegistry, ShipControlInput,
+    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
+    StationInventory, StationModuleInstance, StationModuleInventory, StationPermissions,
+    StationTrade, TestSector, Velocity, spawn_gates_for_sector,
 };
 
 use crate::codec::{
@@ -710,6 +710,7 @@ fn restore_resources(
     world.insert_resource(test_sector);
     world.insert_resource(ActiveSector(sector_id));
     world.insert_resource(GameStockMode(snapshot.sector.game_stock_mode));
+    world.insert_resource(IsPlanetSector(snapshot.sector.is_planet_sector));
     world.insert_resource(sector_store);
     world.insert_resource(SectorGeneration(1));
     world.insert_resource(registry);

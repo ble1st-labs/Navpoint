@@ -191,10 +191,12 @@ fn read_sector(row: &Row<'_>, expected_sector_id: &str) -> Result<SectorSnapshot
             PersistenceError::InvalidState("numeric_sector_id out of range".to_string())
         })?;
     let game_stock_mode = row.get::<_, i64>("game_stock_mode")? != 0;
+    let is_planet_sector = row.get::<_, i64>("is_planet_sector")? != 0;
     Ok(SectorSnapshot {
         sector_id,
         numeric_sector_id,
         game_stock_mode,
+        is_planet_sector,
         half_extents: Vec3Bits {
             x: bits(row, "half_extents_x")?,
             y: bits(row, "half_extents_y")?,

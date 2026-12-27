@@ -95,6 +95,11 @@ pub const fn sector_name(id: u32) -> &'static str {
     }
 }
 
+/// Default classification whether a built-in sector contains a planet.
+pub const fn default_is_planet_sector(id: u32) -> bool {
+    matches!(id, HOME_SECTOR | AMBER_SECTOR)
+}
+
 /// Advance cooldown and charge timers for every jumpgate in the active sector.
 pub fn advance_jumpgates(world: &mut World, dt: f32) {
     if dt <= 0.0 {
@@ -170,6 +175,10 @@ pub struct SectorGeneration(pub u64);
 /// their stations with the small finite stock; bare test sectors stay empty.
 #[derive(Resource, Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct GameStockMode(pub bool);
+
+/// Whether the currently resident sector is classified as a planet sector.
+#[derive(Resource, Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct IsPlanetSector(pub bool);
 
 /// Phase of a cross-sector NPC cargo trader.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -256,6 +265,7 @@ pub struct StoredNpc {
 #[derive(Debug, Clone, PartialEq)]
 pub struct StoredSectorState {
     pub id: u32,
+    pub is_planet_sector: bool,
     pub tick: u64,
     pub stations: Vec<StoredStation>,
     pub npcs: Vec<StoredNpc>,
@@ -527,6 +537,7 @@ fn create_fresh_stored_sector(id: u32, game_stock: bool) -> StoredSectorState {
         .collect::<Vec<_>>();
     StoredSectorState {
         id,
+        is_planet_sector: default_is_planet_sector(id),
         tick: 0,
         stations,
         npcs,
@@ -575,11 +586,15 @@ fn archive_current_sector(world: &mut World) {
         .get_resource::<SectorStore>()
         .and_then(|store| store.sectors.get(&sector.id))
         .map_or(0, |s| s.tick);
+    let is_planet_sector = world
+        .get_resource::<IsPlanetSector>()
+        .map_or_else(|| default_is_planet_sector(sector.id), |flag| flag.0);
     world.init_resource::<SectorStore>();
     world.resource_mut::<SectorStore>().sectors.insert(
         sector.id,
         StoredSectorState {
             id: sector.id,
+            is_planet_sector,
             tick: previous_tick,
             stations,
             npcs,
@@ -638,7 +653,8 @@ pub fn load_sector(world: &mut World, id: u32) {
     world.init_resource::<SectorStore>();
     let existing = world.resource_mut::<SectorStore>().sectors.remove(&id);
 
-    let (stations, npcs) = if let Some(stored) = existing {
+    let (is_planet_sector, stations, npcs) = if let Some(stored) = existing {
+        let is_planet = stored.is_planet_sector;
         let stations = stored
             .stations
             .into_iter()
@@ -655,7 +671,7 @@ pub fn load_sector(world: &mut World, id: u32) {
                 a.ore_remaining = ast.ore_remaining;
             }
         }
-        (stations, npcs)
+        (is_planet, stations, npcs)
     } else {
         let stations = station_specs(id)
             .iter()
@@ -670,7 +686,7 @@ pub fn load_sector(world: &mut World, id: u32) {
             .iter()
             .map(|spec| spawn_sector_npc(world, spec))
             .collect::<Vec<_>>();
-        (stations, npcs)
+        (default_is_planet_sector(id), stations, npcs)
     };
     let gates = spawn_gates_for_sector(world, id);
 
@@ -682,6 +698,7 @@ pub fn load_sector(world: &mut World, id: u32) {
         gates,
     });
     world.insert_resource(ActiveSector(id));
+    world.insert_resource(IsPlanetSector(is_planet_sector));
     let generation = world
         .get_resource::<SectorGeneration>()
         .map_or(0, |counter| counter.0);

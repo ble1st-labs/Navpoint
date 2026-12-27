@@ -568,3 +568,61 @@ fn save_in_blue_sector_preserves_inactive_modules_hardpoints_and_station_runtime
     assert_eq!(rstate.propulsion_supply_ratio, 0.75);
     assert_eq!(rstate.last_propulsion_demand, 12.0);
 }
+
+#[test]
+fn is_planet_sector_roundtrips_for_active_and_inactive_sectors() {
+    let temporary = tempfile::tempdir().expect("temporary directory");
+    let paths = paths(temporary.path());
+    let mut store = SqlitePersistence::open(paths).expect("open store");
+    let metadata = SaveMetadata::new(
+        "save.slot.planet_flag",
+        "world.local",
+        "sector.blue",
+        5,
+        "0.1.0",
+        store.content_manifest(),
+    );
+
+    let mut original = World::new();
+    spawn_game_sector(&mut original);
+    // Override HOME_SECTOR flag to false and BLUE_SECTOR to true to prove the
+    // persisted SQLite boolean is restored rather than recomputed from IDs.
+    *original.resource_mut::<navpoint_simulation::IsPlanetSector>() =
+        navpoint_simulation::IsPlanetSector(false);
+    navpoint_simulation::load_sector(&mut original, BLUE_SECTOR);
+    *original.resource_mut::<navpoint_simulation::IsPlanetSector>() =
+        navpoint_simulation::IsPlanetSector(true);
+
+    let ids = registered_world(&mut original);
+    store
+        .save_m2(&original, &ids, &metadata)
+        .expect("save planet flags");
+
+    let save_db = rusqlite::Connection::open(&store.paths().save).expect("open save sqlite");
+    let active_flag: i64 = save_db
+        .query_row(
+            "SELECT is_planet_sector FROM sectors WHERE numeric_sector_id = 1",
+            [],
+            |r| r.get(0),
+        )
+        .expect("active is_planet_sector");
+    let inactive_flag: i64 = save_db
+        .query_row(
+            "SELECT is_planet_sector FROM inactive_sector_state WHERE numeric_sector_id = 0",
+            [],
+            |r| r.get(0),
+        )
+        .expect("inactive is_planet_sector");
+    assert_eq!(active_flag, 1);
+    assert_eq!(inactive_flag, 0);
+
+    let mut loaded = World::new();
+    let mut loaded_ids = StableIdRegistry::new();
+    store
+        .load_m2(&mut loaded, &mut loaded_ids)
+        .expect("load planet flags");
+    assert!(loaded.resource::<navpoint_simulation::IsPlanetSector>().0);
+
+    navpoint_simulation::load_sector(&mut loaded, HOME_SECTOR);
+    assert!(!loaded.resource::<navpoint_simulation::IsPlanetSector>().0);
+}

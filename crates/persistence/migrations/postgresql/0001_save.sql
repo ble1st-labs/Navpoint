@@ -35,6 +35,7 @@ CREATE TABLE sectors (
     shard_id TEXT NOT NULL,
     numeric_sector_id INTEGER NOT NULL DEFAULT 0,
     game_stock_mode INTEGER NOT NULL DEFAULT 0,
+    is_planet_sector INTEGER NOT NULL DEFAULT 0,
     half_extents_x BYTEA NOT NULL,
     half_extents_y BYTEA NOT NULL,
     half_extents_z BYTEA NOT NULL,
@@ -925,6 +926,7 @@ CREATE TABLE gate_permissions (
 CREATE TABLE inactive_sector_state (
     save_id TEXT NOT NULL REFERENCES save_meta(save_id),
     numeric_sector_id INTEGER NOT NULL,
+    is_planet_sector INTEGER NOT NULL DEFAULT 0,
     tick BIGINT NOT NULL,
     PRIMARY KEY (save_id, numeric_sector_id)
 );

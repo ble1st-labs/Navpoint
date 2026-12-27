@@ -466,3 +466,19 @@ fn roaming_random_nav_ships_jump_out_and_return() {
         "expected roamer to return back to HOME_SECTOR"
     );
 }
+
+#[test]
+fn is_planet_sector_follows_sector_transitions() {
+    let mut world = World::new();
+    spawn_game_sector(&mut world);
+    assert!(world.resource::<navpoint_simulation::IsPlanetSector>().0);
+
+    navpoint_simulation::load_sector(&mut world, BLUE_SECTOR);
+    assert!(!world.resource::<navpoint_simulation::IsPlanetSector>().0);
+
+    navpoint_simulation::load_sector(&mut world, navpoint_simulation::AMBER_SECTOR);
+    assert!(world.resource::<navpoint_simulation::IsPlanetSector>().0);
+
+    navpoint_simulation::load_sector(&mut world, HOME_SECTOR);
+    assert!(world.resource::<navpoint_simulation::IsPlanetSector>().0);
+}

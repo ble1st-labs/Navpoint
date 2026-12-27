@@ -96,7 +96,7 @@ pub(super) fn write_snapshot(
     let config = &snapshot.sector.config;
     let half = snapshot.sector.half_extents;
     connection.execute(
-        "INSERT INTO sectors(sector_id, save_id, world_id, shard_id, numeric_sector_id, game_stock_mode, half_extents_x, half_extents_y, half_extents_z, activation_radius, player_acceleration, player_max_speed, player_brake_deceleration, player_brake_input_deceleration, player_turn_speed, player_pitch_speed, player_max_pitch, npc_speed, inactive_motion_scale, undock_offset) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20)",
+        "INSERT INTO sectors(sector_id, save_id, world_id, shard_id, numeric_sector_id, game_stock_mode, is_planet_sector, half_extents_x, half_extents_y, half_extents_z, activation_radius, player_acceleration, player_max_speed, player_brake_deceleration, player_brake_input_deceleration, player_turn_speed, player_pitch_speed, player_max_pitch, npc_speed, inactive_motion_scale, undock_offset) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21)",
         rusqlite::params![
             snapshot.sector.sector_id,
             metadata.save_id,
@@ -104,6 +104,7 @@ pub(super) fn write_snapshot(
             metadata.shard_id,
             i64::from(snapshot.sector.numeric_sector_id),
             i64::from(snapshot.sector.game_stock_mode),
+            i64::from(snapshot.sector.is_planet_sector),
             blob(half.x),
             blob(half.y),
             blob(half.z),

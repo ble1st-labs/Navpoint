@@ -4,11 +4,11 @@ use bevy_ecs::prelude::World;
 use bevy_math::Vec3;
 use navpoint_simulation::{
     Activity, CargoHold, CargoStack, CombatEvents, CommandQueue, CommandResults, ConsumerId,
-    ControlInput, EnergyPriority, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, ModuleInstance,
-    ModuleInventory, NpcShip, PlayerShip, Position, SectorBounds, SectorRegistry, ShipControlInput,
-    ShipState, SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
-    StationHull, StationInventory, StationModuleInventory, StationTrade, TestSector, Velocity,
-    derive_ship_state,
+    ControlInput, EnergyPriority, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, IsPlanetSector,
+    ModuleInstance, ModuleInventory, NpcShip, PlayerShip, Position, SectorBounds, SectorRegistry,
+    ShipControlInput, ShipState, SimulationConfig, SimulationEvents, Station,
+    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInventory,
+    StationTrade, TestSector, Velocity, default_is_planet_sector, derive_ship_state,
 };
 
 use crate::codec::{
@@ -82,6 +82,7 @@ pub(crate) struct SectorSnapshot {
     pub sector_id: String,
     pub numeric_sector_id: u32,
     pub game_stock_mode: bool,
+    pub is_planet_sector: bool,
     pub half_extents: Vec3Bits,
     pub config: ConfigSnapshot,
 }
@@ -914,12 +915,16 @@ pub fn capture_m2_snapshot(
     let game_stock_mode = world
         .get_resource::<GameStockMode>()
         .is_some_and(|mode| mode.0);
+    let is_planet_sector = world
+        .get_resource::<IsPlanetSector>()
+        .map_or_else(|| default_is_planet_sector(sector.id), |flag| flag.0);
     Ok(M2Snapshot {
         metadata: normalized_metadata,
         sector: SectorSnapshot {
             sector_id: metadata.sector_id.clone(),
             numeric_sector_id: sector.id,
             game_stock_mode,
+            is_planet_sector,
             half_extents: Vec3Bits::new(bounds.half_extents),
             config: ConfigSnapshot::capture(&config),
         },
