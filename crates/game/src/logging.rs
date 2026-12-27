@@ -271,9 +271,13 @@ impl Layer<Registry> for CaptureLayer {
 }
 
 pub(crate) fn log_plugin() -> LogPlugin {
+    #[cfg(target_os = "android")]
+    let target_filter = "navpoint=info";
+    #[cfg(not(target_os = "android"))]
+    let target_filter = "navpoint=trace";
     LogPlugin {
         level: Level::INFO,
-        filter: format!("navpoint=trace,{}", bevy::log::DEFAULT_FILTER),
+        filter: format!("{target_filter},{}", bevy::log::DEFAULT_FILTER),
         custom_layer: capture_layer,
         fmt_layer: console_layer,
     }

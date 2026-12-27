@@ -154,6 +154,8 @@ pub(crate) fn apply_screen_request(world: &mut World) {
 
 fn initialize_sector(world: &mut World) {
     spawn_game_sector(world);
+    // Test batch of 100 autonomous ships; 20 roam across HOME/BLUE/AMBER gates.
+    navpoint_simulation::spawn_roaming_random_nav_npcs(world, 100, 20, 0x4E41_5650_0000_0100);
     // Visuals and hardpoint views are presented by `present_sector` on the
     // first in-sector frame (the simulation bumped SectorGeneration).
     logging::log_sector_initialized(world);

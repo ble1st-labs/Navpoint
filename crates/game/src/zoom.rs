@@ -24,13 +24,13 @@ pub(crate) const ZOOM_OUT_FACTOR: f32 = 1.25;
 pub(crate) const MIN_ZOOM_FACTOR: f32 = 0.4;
 pub(crate) const MAX_ZOOM_FACTOR: f32 = 2.5;
 pub(crate) const DEFAULT_ZOOM_FACTOR: f32 = 1.0;
-const ZOOM_BUTTON_SIZE: f32 = 64.0;
-const ZOOM_BUTTON_LABEL: f32 = 26.0;
+const ZOOM_BUTTON_SIZE: f32 = 54.0;
+const ZOOM_BUTTON_LABEL: f32 = 24.0;
 const ZOOM_PANEL_GAP: f32 = 8.0;
-/// Half of the stacked two-button panel height; centers it on the right
-/// screen edge between the action panel (top) and the joystick (bottom).
-const ZOOM_PANEL_HALF_HEIGHT: f32 = ZOOM_BUTTON_SIZE + ZOOM_PANEL_GAP / 2.0;
-const UI_MARGIN: f32 = 16.0;
+/// Right offset clears the compact joystick (180px) plus padding so the zoom
+/// buttons sit beside the joystick instead of overlapping SAVE or DOCKEN.
+const ZOOM_PANEL_RIGHT_OFFSET: f32 = 212.0;
+const ZOOM_PANEL_BOTTOM_OFFSET: f32 = 20.0;
 
 const BUTTON: Color = Color::srgb(0.08, 0.18, 0.26);
 const BUTTON_HOVERED: Color = Color::srgb(0.12, 0.28, 0.38);
@@ -165,17 +165,16 @@ fn zoom_button(request: ZoomRequest, label: &str, scale: f32) -> impl Bundle {
     )
 }
 
-/// Vertically stacked at the right screen edge, halfway between the action
-/// panel at the top-right and the touch joystick at the bottom-right.
+/// Placed horizontally to the left of the touch joystick so it stays clear of
+/// the action panel (top-right), DOCKEN button, and joystick.
 fn zoom_panel_node(scale: f32) -> Node {
     Node {
         display: Display::None,
         position_type: PositionType::Absolute,
-        top: percent(50),
-        right: px(UI_MARGIN * scale),
-        margin: UiRect::top(px(-ZOOM_PANEL_HALF_HEIGHT * scale)),
-        flex_direction: FlexDirection::Column,
-        row_gap: px(ZOOM_PANEL_GAP * scale),
+        bottom: px(ZOOM_PANEL_BOTTOM_OFFSET * scale),
+        right: px(ZOOM_PANEL_RIGHT_OFFSET * scale),
+        flex_direction: FlexDirection::Row,
+        column_gap: px(ZOOM_PANEL_GAP * scale),
         ..default()
     }
 }
@@ -250,7 +249,9 @@ fn sync_zoom_visibility(screen: Res<AppScreen>, mut panels: Query<&mut Node, Wit
         Display::None
     };
     for mut panel in &mut panels {
-        panel.display = display;
+        if panel.display != display {
+            panel.display = display;
+        }
     }
 }
 
@@ -262,13 +263,16 @@ fn update_zoom_buttons(
         return;
     }
     for (hovered, pressed, mut color) in &mut buttons {
-        color.0 = if pressed {
+        let next = if pressed {
             BUTTON_PRESSED
         } else if hovered.get() {
             BUTTON_HOVERED
         } else {
             BUTTON
         };
+        if color.0 != next {
+            color.0 = next;
+        }
     }
 }
 

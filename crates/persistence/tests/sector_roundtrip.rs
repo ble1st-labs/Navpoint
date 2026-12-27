@@ -6,15 +6,20 @@ use navpoint_persistence::{
     SaveMetadata, SqlitePersistence, StableIdRegistry, capture_m2_snapshot,
 };
 use navpoint_simulation::{
-    ActiveSector, Asteroid, BLUE_SECTOR, CargoHold, GameStockMode, HOME_SECTOR, JumpGate,
-    MiningPhase, ModuleInventory, NpcMiner, ORE_CARGO, ShipClassId, ShipState, SimulationEvents,
-    StationInventory, TestSector, position, set_motion, spawn_game_sector, step,
+    ALLOY_CARGO, ALLOY_PRODUCTION_RECIPE, ActiveSector, Asteroid, BLUE_SECTOR, CargoHold,
+    CargoStack, GameStockMode, HOME_SECTOR, JumpGate, MiningPhase, ModuleInventory, NpcMiner,
+    ORE_CARGO, ShipClassId, ShipState, SimulationEvents, StationBufferCapacity, StationDefense,
+    StationInventory, StationModuleInventory, TestSector, position, set_motion, spawn_game_sector,
+    step,
 };
 
 use common::{paths, registered_world};
 
 fn drain_events(world: &mut World) {
     world.resource_mut::<SimulationEvents>().items.clear();
+    if let Some(mut combat) = world.get_resource_mut::<navpoint_simulation::CombatEvents>() {
+        combat.items.clear();
+    }
 }
 
 #[test]
@@ -347,4 +352,219 @@ fn save_in_home_sector_preserves_active_asteroid_and_miner() {
             .quantity(&ORE_CARGO),
         27.0
     );
+}
+
+#[test]
+fn save_in_blue_sector_preserves_inactive_modules_hardpoints_and_station_runtime() {
+    let temporary = tempfile::tempdir().expect("temporary directory");
+    let paths = paths(temporary.path());
+    let mut store = SqlitePersistence::open(paths).expect("open store");
+    let metadata = SaveMetadata::new(
+        "save.slot.inactive.deep",
+        "world.local",
+        "sector.blue",
+        42,
+        "0.1.0",
+        store.content_manifest(),
+    );
+
+    let mut original = World::new();
+    spawn_game_sector(&mut original);
+    let home = original.resource::<TestSector>().clone();
+    let station0 = home.stations[0];
+    {
+        let mut inv = original.get_mut::<StationInventory>(station0).unwrap();
+        inv.permissions.allow_unload = false;
+        inv.permissions.allowed_classes = vec![ORE_CARGO.id];
+    }
+    {
+        let mut cap = original.get_mut::<StationBufferCapacity>(station0).unwrap();
+        cap.volume = 96.0;
+        cap.mass = 80.0;
+    }
+    let (prod_instance_id, expected_station_hull) = {
+        let mut mods = original
+            .get_mut::<StationModuleInventory>(station0)
+            .unwrap();
+        let prod_mod = mods
+            .modules
+            .iter_mut()
+            .find(|m| m.definition.id == "production_bay")
+            .expect("station production module");
+        prod_mod.hull = 55.5;
+        prod_mod.active = true;
+        prod_mod.production.recipe = Some(&ALLOY_PRODUCTION_RECIPE);
+        prod_mod.production.running = true;
+        prod_mod.production.enabled = false;
+        prod_mod.production.progress_seconds = 1.25;
+        prod_mod.production.energy_invested = 20.0;
+        prod_mod
+            .production
+            .reserved_inputs
+            .push(CargoStack::new(&ORE_CARGO, 2.0));
+        prod_mod
+            .production
+            .pending_outputs
+            .push(CargoStack::new(&ALLOY_CARGO, 1.0));
+        prod_mod.production.pending_reported = true;
+        (prod_mod.instance_id, prod_mod.hull)
+    };
+    {
+        let mut def = original.get_mut::<StationDefense>(station0).unwrap();
+        def.enabled = true;
+        def.auto_acquire = true;
+        def.aim_direction = Vec3::new(0.6, 0.0, -0.8);
+        def.energy_demand = 4.5;
+        def.triggered = true;
+        def.charge = 3.25;
+        def.cooldown_remaining = 0.75;
+        def.ammo = 11;
+    }
+
+    let npc0 = home.npcs[0];
+    let (npc_hp_aim, npc_hp_charge, npc_hp_cooldown, npc_hp_ammo, npc_mod_hull) = {
+        let mut mods = original.get_mut::<ModuleInventory>(npc0).unwrap();
+        let m = mods.modules.first_mut().expect("npc module");
+        m.hull = 41.25;
+        m.active = false;
+        let npc_mod_hull = m.hull;
+        let hp = mods
+            .hardpoints
+            .iter_mut()
+            .find(|h| h.is_occupied())
+            .expect("npc occupied hardpoint");
+        hp.aim_direction = Vec3::new(0.0, 0.6, -0.8);
+        hp.auto_acquire = true;
+        hp.enabled = true;
+        hp.triggered = true;
+        hp.charge = 2.5;
+        hp.cooldown_remaining = 0.5;
+        hp.ammo = 7;
+        (
+            hp.aim_direction,
+            hp.charge,
+            hp.cooldown_remaining,
+            hp.ammo,
+            npc_mod_hull,
+        )
+    };
+    {
+        let mut state = original.get_mut::<ShipState>(npc0).unwrap();
+        state.propulsion_supply_ratio = 0.75;
+        state.last_propulsion_demand = 12.0;
+    }
+
+    // Archive HOME_SECTOR directly into SectorStore and switch to BLUE_SECTOR
+    // without running an extra simulation tick so we assert exact bit-for-bit
+    // persistence of pending_outputs, reserved_inputs, cooldowns, and charges.
+    assert!(navpoint_simulation::transition_to_sector(
+        &mut original,
+        BLUE_SECTOR
+    ));
+    drain_events(&mut original);
+    assert_eq!(original.resource::<TestSector>().id, BLUE_SECTOR);
+
+    let ids = registered_world(&mut original);
+    let before = capture_m2_snapshot(&original, &ids, &metadata).expect("capture deep");
+    store
+        .save_m2(&original, &ids, &metadata)
+        .expect("save deep");
+
+    let save_db = rusqlite::Connection::open(&store.paths().save).expect("open save sqlite");
+    let st_mod_rows: i64 = save_db
+        .query_row(
+            "SELECT COUNT(*) FROM inactive_sector_station_modules WHERE numeric_sector_id = 0",
+            [],
+            |r| r.get(0),
+        )
+        .expect("station modules count");
+    let st_mod_cargo_rows: i64 = save_db
+        .query_row(
+            "SELECT COUNT(*) FROM inactive_sector_station_module_cargo WHERE numeric_sector_id = 0",
+            [],
+            |r| r.get(0),
+        )
+        .expect("station module cargo count");
+    let npc_mod_rows: i64 = save_db
+        .query_row(
+            "SELECT COUNT(*) FROM inactive_sector_npc_modules WHERE numeric_sector_id = 0",
+            [],
+            |r| r.get(0),
+        )
+        .expect("npc modules count");
+    let npc_hp_rows: i64 = save_db
+        .query_row(
+            "SELECT COUNT(*) FROM inactive_sector_npc_hardpoints WHERE numeric_sector_id = 0",
+            [],
+            |r| r.get(0),
+        )
+        .expect("npc hardpoints count");
+    assert!(st_mod_rows >= 3);
+    assert_eq!(st_mod_cargo_rows, 2); // 1 reserved_input + 1 pending_output
+    assert!(npc_mod_rows > 0);
+    assert!(npc_hp_rows > 0);
+
+    let mut loaded = World::new();
+    let mut loaded_ids = StableIdRegistry::new();
+    let loaded_meta = store
+        .load_m2(&mut loaded, &mut loaded_ids)
+        .expect("load deep");
+    let after =
+        capture_m2_snapshot(&loaded, &loaded_ids, &loaded_meta.metadata).expect("recapture deep");
+    assert_eq!(before, after);
+
+    // Jump directly back via sector load (no extra simulation tick) and inspect exact fields.
+    navpoint_simulation::load_sector(&mut loaded, HOME_SECTOR);
+    let restored_home = loaded.resource::<TestSector>().clone();
+    let rs0 = restored_home.stations[0];
+    let rinv = loaded.get::<StationInventory>(rs0).unwrap();
+    assert!(!rinv.permissions.allow_unload);
+    assert_eq!(rinv.permissions.allowed_classes, vec![ORE_CARGO.id]);
+    let rcap = loaded.get::<StationBufferCapacity>(rs0).unwrap();
+    assert_eq!(rcap.volume, 96.0);
+    assert_eq!(rcap.mass, 80.0);
+    let rmods = loaded.get::<StationModuleInventory>(rs0).unwrap();
+    let rprod = rmods
+        .modules
+        .iter()
+        .find(|m| m.instance_id == prod_instance_id)
+        .expect("restored prod module");
+    assert_eq!(rprod.hull, expected_station_hull);
+    assert!(rprod.active);
+    assert!(rprod.production.running);
+    assert_eq!(rprod.production.recipe, Some(&ALLOY_PRODUCTION_RECIPE));
+    assert_eq!(rprod.production.progress_seconds, 1.25);
+    assert_eq!(rprod.production.energy_invested, 20.0);
+    assert_eq!(rprod.production.reserved_inputs.len(), 1);
+    assert_eq!(rprod.production.pending_outputs.len(), 1);
+    assert!(rprod.production.pending_reported);
+    let rdef = loaded.get::<StationDefense>(rs0).unwrap();
+    assert!(rdef.enabled);
+    assert!(rdef.auto_acquire);
+    assert_eq!(rdef.aim_direction, Vec3::new(0.6, 0.0, -0.8));
+    assert_eq!(rdef.energy_demand, 4.5);
+    assert!(rdef.triggered);
+    assert_eq!(rdef.charge, 3.25);
+    assert_eq!(rdef.cooldown_remaining, 0.75);
+    assert_eq!(rdef.ammo, 11);
+
+    let rnpc0 = restored_home.npcs[0];
+    let rnpc_mods = loaded.get::<ModuleInventory>(rnpc0).unwrap();
+    assert_eq!(rnpc_mods.modules[0].hull, npc_mod_hull);
+    assert!(!rnpc_mods.modules[0].active);
+    let rhp = rnpc_mods
+        .hardpoints
+        .iter()
+        .find(|h| h.is_occupied())
+        .expect("restored npc hp");
+    assert_eq!(rhp.aim_direction, npc_hp_aim);
+    assert!(rhp.auto_acquire);
+    assert!(rhp.enabled);
+    assert!(rhp.triggered);
+    assert_eq!(rhp.charge, npc_hp_charge);
+    assert_eq!(rhp.cooldown_remaining, npc_hp_cooldown);
+    assert_eq!(rhp.ammo, npc_hp_ammo);
+    let rstate = loaded.get::<ShipState>(rnpc0).unwrap();
+    assert_eq!(rstate.propulsion_supply_ratio, 0.75);
+    assert_eq!(rstate.last_propulsion_demand, 12.0);
 }

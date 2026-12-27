@@ -408,7 +408,7 @@ fn partial_supply_scales_rates_and_is_deterministic() {
     let heading = *first.get::<Heading>(first_sector.player).unwrap();
     assert!((heading.yaw - 2.5 * ratio * dt).abs() < 1e-6);
     assert!((heading.pitch - 1.8 * ratio * dt).abs() < 1e-6);
-    let expected_speed = 240.0 * ratio * dt;
+    let expected_speed = 480.0 * ratio * dt;
     assert!((velocity(&first, first_sector.player).length() - expected_speed).abs() < 1e-5);
     assert_eq!(
         position(&first, first_sector.player),
@@ -497,18 +497,18 @@ fn zero_supply_still_clamps_sector_bounds() {
 #[test]
 fn mass_factor_scales_all_six_plan_values_linearly() {
     let effective = FlightDefinition::STANDARD.effective(0.5, 1.0);
-    assert_eq!(effective.acceleration, 120.0);
-    assert_eq!(effective.max_speed, 80.0);
-    assert_eq!(effective.brake_deceleration, 40.0);
-    assert_eq!(effective.brake_input_deceleration, 120.0);
+    assert_eq!(effective.acceleration, 240.0);
+    assert_eq!(effective.max_speed, 160.0);
+    assert_eq!(effective.brake_deceleration, 80.0);
+    assert_eq!(effective.brake_input_deceleration, 240.0);
     assert_eq!(effective.turn_speed, 1.25);
     assert_eq!(effective.pitch_speed, 0.9);
     assert_eq!(effective.max_pitch, 1.2);
     let partial = FlightDefinition::STANDARD.effective(0.5, 0.25);
-    assert_eq!(partial.acceleration, 30.0);
-    assert_eq!(partial.max_speed, 80.0);
-    assert_eq!(partial.brake_deceleration, 10.0);
-    assert_eq!(partial.brake_input_deceleration, 30.0);
+    assert_eq!(partial.acceleration, 60.0);
+    assert_eq!(partial.max_speed, 160.0);
+    assert_eq!(partial.brake_deceleration, 20.0);
+    assert_eq!(partial.brake_input_deceleration, 60.0);
     assert_eq!(partial.turn_speed, 0.3125);
     assert_eq!(partial.pitch_speed, 0.225);
 }
@@ -535,7 +535,7 @@ fn partial_supply_scales_brake_input_without_reversing() {
         .propulsion_supply_ratio;
     assert!((ratio - 30.0 / 54.0).abs() < 1e-6);
     let dt = world.resource::<SimulationConfig>().fixed_delta_seconds;
-    let expected_speed = (60.0 - 240.0 * ratio * dt).max(0.0);
+    let expected_speed = (60.0 - 480.0 * ratio * dt).max(0.0);
     let velocity = velocity(&world, sector.player);
     assert!((velocity.length() - expected_speed).abs() < 1e-5);
     assert!(velocity.dot(initial_heading.forward()) >= 0.0);

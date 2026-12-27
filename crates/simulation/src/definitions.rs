@@ -102,40 +102,40 @@ pub struct FlightDefinition {
 
 impl FlightDefinition {
     pub const STANDARD: Self = Self {
-        acceleration: 240.0,
-        max_speed: 160.0,
-        brake_deceleration: 80.0,
-        brake_input_deceleration: 240.0,
+        acceleration: 480.0,
+        max_speed: 320.0,
+        brake_deceleration: 160.0,
+        brake_input_deceleration: 480.0,
         turn_speed: 2.5,
         pitch_speed: 1.8,
         max_pitch: 1.2,
     };
 
     pub const SCOUT: Self = Self {
-        acceleration: 280.0,
-        max_speed: 190.0,
-        brake_deceleration: 90.0,
-        brake_input_deceleration: 260.0,
+        acceleration: 560.0,
+        max_speed: 380.0,
+        brake_deceleration: 180.0,
+        brake_input_deceleration: 520.0,
         turn_speed: 3.1,
         pitch_speed: 2.1,
         max_pitch: 1.25,
     };
 
     pub const HAULER: Self = Self {
-        acceleration: 170.0,
-        max_speed: 120.0,
-        brake_deceleration: 60.0,
-        brake_input_deceleration: 180.0,
+        acceleration: 340.0,
+        max_speed: 240.0,
+        brake_deceleration: 120.0,
+        brake_input_deceleration: 360.0,
         turn_speed: 1.7,
         pitch_speed: 1.2,
         max_pitch: 1.0,
     };
 
     pub const MINER: Self = Self {
-        acceleration: 190.0,
-        max_speed: 130.0,
-        brake_deceleration: 70.0,
-        brake_input_deceleration: 200.0,
+        acceleration: 380.0,
+        max_speed: 260.0,
+        brake_deceleration: 140.0,
+        brake_input_deceleration: 400.0,
         turn_speed: 1.9,
         pitch_speed: 1.3,
         max_pitch: 1.05,

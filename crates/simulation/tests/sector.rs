@@ -283,3 +283,53 @@ fn identical_inputs_produce_identical_states() {
         );
     }
 }
+
+#[test]
+fn random_nav_npcs_are_deterministic_and_pick_new_waypoints() {
+    let (mut first, first_sector) = test_sector();
+    let (mut second, second_sector) = test_sector();
+    let seed = 0x4E41_5650_0000_0020;
+    let first_spawned = navpoint_simulation::spawn_random_nav_npcs(&mut first, 20, seed);
+    let second_spawned = navpoint_simulation::spawn_random_nav_npcs(&mut second, 20, seed);
+    assert_eq!(first_spawned.len(), 20);
+    assert_eq!(
+        first
+            .resource::<navpoint_simulation::TestSector>()
+            .npcs
+            .len(),
+        first_sector.npcs.len() + 20
+    );
+    assert_eq!(
+        second
+            .resource::<navpoint_simulation::TestSector>()
+            .npcs
+            .len(),
+        second_sector.npcs.len() + 20
+    );
+
+    let probe = first_spawned[0];
+    let bounds = first.resource::<SectorBounds>().half_extents;
+    let initial_target = first.get::<NpcShip>(probe).unwrap().waypoints[1];
+    // Place probe right at its current target so the next step chooses a new random point.
+    navpoint_simulation::set_motion(&mut first, probe, initial_target, Vec3::ZERO);
+    navpoint_simulation::set_motion(&mut second, second_spawned[0], initial_target, Vec3::ZERO);
+
+    for _ in 0..10 {
+        step(&mut first);
+        step(&mut second);
+    }
+
+    let updated_target = first.get::<NpcShip>(probe).unwrap().waypoints[1];
+    assert_ne!(updated_target, initial_target);
+    assert!(updated_target.x.abs() <= bounds.x);
+    assert!(updated_target.y.abs() <= bounds.y);
+    assert!(updated_target.z.abs() <= bounds.z);
+
+    for (a, b) in first_spawned.iter().zip(second_spawned.iter()) {
+        assert_eq!(position(&first, *a), position(&second, *b));
+        assert_eq!(
+            first.get::<NpcShip>(*a).unwrap().waypoints,
+            second.get::<NpcShip>(*b).unwrap().waypoints
+        );
+    }
+}

@@ -399,3 +399,70 @@ fn safe_arrival_avoids_overlapping_station() {
         "arrival {player_pos:?} too close to station {station_pos:?}"
     );
 }
+
+#[test]
+fn roaming_random_nav_ships_jump_out_and_return() {
+    let mut world = World::new();
+    spawn_game_sector(&mut world);
+    let spawned =
+        navpoint_simulation::spawn_roaming_random_nav_npcs(&mut world, 12, 12, 0x4E41_5650_CAFE);
+    assert_eq!(spawned.len(), 12);
+
+    // Put the first roamer directly in jump mode heading to BLUE_SECTOR from close range.
+    let roamer = spawned[0];
+    let blue_gate = world.resource::<TestSector>().gates[0];
+    let gate_pos = position(&world, blue_gate);
+    {
+        let mut nav = world
+            .get_mut::<navpoint_simulation::NpcRandomNav>(roamer)
+            .unwrap();
+        nav.roam_sectors = true;
+        nav.hops_until_jump = 0;
+        nav.pending_jump_target = Some(BLUE_SECTOR);
+    }
+    set_motion(&mut world, roamer, gate_pos, Vec3::ZERO);
+
+    let mut jumped_out = false;
+    let mut returned_home = false;
+    let mut ticks_in_blue = 0;
+    for _ in 0..3600 {
+        step(&mut world);
+        let events = std::mem::take(&mut world.resource_mut::<SimulationEvents>().items);
+        for ev in events {
+            if let SimulationEvent::NpcSectorTransition { from, to } = ev {
+                if from == HOME_SECTOR
+                    && (to == BLUE_SECTOR || to == navpoint_simulation::AMBER_SECTOR)
+                {
+                    jumped_out = true;
+                }
+                if (from == BLUE_SECTOR || from == navpoint_simulation::AMBER_SECTOR)
+                    && to == HOME_SECTOR
+                {
+                    returned_home = true;
+                }
+            }
+        }
+        // Speed up the return check once our roamer is wandering in BLUE_SECTOR.
+        if jumped_out && !returned_home {
+            ticks_in_blue += 1;
+            if ticks_in_blue == 5
+                && let Some(blue) = world
+                    .resource_mut::<navpoint_simulation::SectorStore>()
+                    .sectors
+                    .get_mut(&BLUE_SECTOR)
+                && let Some(npc) = blue.npcs.iter_mut().find(|n| n.random_nav.is_some())
+                && let Some(nav) = &mut npc.random_nav
+            {
+                nav.pending_jump_target = Some(HOME_SECTOR);
+            }
+        }
+        if jumped_out && returned_home {
+            break;
+        }
+    }
+    assert!(jumped_out, "expected roamer to jump out of HOME_SECTOR");
+    assert!(
+        returned_home,
+        "expected roamer to return back to HOME_SECTOR"
+    );
+}

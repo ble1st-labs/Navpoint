@@ -551,6 +551,6 @@ fn mounted_mass_changes_the_next_flight_tick_immediately() {
         mass_factor
     );
     let dt = world.resource::<SimulationConfig>().fixed_delta_seconds;
-    let expected_speed = 240.0 * mass_factor * dt;
+    let expected_speed = 480.0 * mass_factor * dt;
     assert!((velocity(&world, player).length() - expected_speed).abs() < 1e-5);
 }

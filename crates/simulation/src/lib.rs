@@ -124,14 +124,14 @@ impl Default for SimulationConfig {
         Self {
             fixed_delta_seconds: FIXED_DELTA_SECONDS,
             activation_radius: 240.0,
-            player_acceleration: 240.0,
-            player_max_speed: 160.0,
-            player_brake_deceleration: 80.0,
-            player_brake_input_deceleration: 240.0,
+            player_acceleration: 480.0,
+            player_max_speed: 320.0,
+            player_brake_deceleration: 160.0,
+            player_brake_input_deceleration: 480.0,
             player_turn_speed: 2.5,
             player_pitch_speed: 1.8,
             player_max_pitch: 1.2,
-            npc_speed: 42.0,
+            npc_speed: 84.0,
             inactive_motion_scale: 0.2,
             undock_offset: 46.0,
         }
@@ -358,6 +358,129 @@ pub fn spawn_game_sector(world: &mut World) {
     );
     let miner = spawn_mining_ship(world, HOME_MINER_POSITION, 0);
     world.resource_mut::<TestSector>().npcs.push(miner);
+}
+
+/// Deterministic per-ship PRNG state for NPCs that continuously navigate to
+/// random 3D points inside the active [`SectorBounds`].  When `roam_sectors`
+/// is set, the ship periodically flies to a jumpgate, transitions into a
+/// connected sector (`HOME`/`BLUE`/`AMBER`), keeps wandering there, and
+/// returns later.
+#[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
+pub struct NpcRandomNav {
+    pub rng_state: u64,
+    pub roam_sectors: bool,
+    pub hops_until_jump: u8,
+    pub pending_jump_target: Option<u32>,
+}
+
+impl NpcRandomNav {
+    pub const fn new(seed: u64, roam_sectors: bool) -> Self {
+        Self {
+            rng_state: seed,
+            roam_sectors,
+            hops_until_jump: if roam_sectors { 1 } else { 0 },
+            pending_jump_target: None,
+        }
+    }
+
+    pub fn next_u64(&mut self) -> u64 {
+        // SplitMix64: fast, deterministic, zero external dependencies.
+        self.rng_state = self.rng_state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = self.rng_state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        z ^ (z >> 31)
+    }
+
+    fn next_unit(&mut self) -> f32 {
+        ((self.next_u64() >> 40) as f32) / ((1_u64 << 24) as f32)
+    }
+
+    pub fn next_point(&mut self, bounds: Vec3) -> Vec3 {
+        let margin = Vec3::new(
+            (bounds.x * 0.85).max(1.0),
+            (bounds.y * 0.80).max(1.0),
+            (bounds.z * 0.85).max(1.0),
+        );
+        Vec3::new(
+            (self.next_unit() * 2.0 - 1.0) * margin.x,
+            (self.next_unit() * 2.0 - 1.0) * margin.y,
+            (self.next_unit() * 2.0 - 1.0) * margin.z,
+        )
+    }
+
+    pub fn pick_gate_target(&mut self, current_sector: u32) -> Option<u32> {
+        let targets = gate_target_sectors(current_sector);
+        if targets.is_empty() {
+            return None;
+        }
+        let idx = (self.next_u64() as usize) % targets.len();
+        Some(targets[idx])
+    }
+}
+
+/// Spawn `count` autonomous test NPC ships that continuously fly toward
+/// deterministic random 3D waypoints inside [`SectorBounds`].
+pub fn spawn_random_nav_npcs(world: &mut World, count: usize, seed: u64) -> Vec<Entity> {
+    spawn_roaming_random_nav_npcs(world, count, 0, seed)
+}
+
+/// Spawn `count` deterministic random-navigation NPC ships in the resident
+/// sector, marking the first `roamer_count` ships to travel across jumpgates
+/// into connected sectors (`HOME`, `BLUE`, `AMBER`) and return.
+pub fn spawn_roaming_random_nav_npcs(
+    world: &mut World,
+    count: usize,
+    roamer_count: usize,
+    seed: u64,
+) -> Vec<Entity> {
+    let bounds = world
+        .get_resource::<SectorBounds>()
+        .copied()
+        .unwrap_or_default()
+        .half_extents;
+    let speed = world
+        .get_resource::<SimulationConfig>()
+        .copied()
+        .unwrap_or_default()
+        .npc_speed;
+    let mut spawned = Vec::with_capacity(count);
+    for index in 0..count {
+        let roam = index < roamer_count;
+        let mut nav = NpcRandomNav::new(
+            seed ^ (index as u64).wrapping_mul(0x9e37_79b9_7f4a_7c15),
+            roam,
+        );
+        if roam {
+            // Stagger departure across 1..=2 waypoints so roamers trickle
+            // through gates naturally instead of leaving in one clump.
+            nav.hops_until_jump = 1 + ((nav.next_u64() & 1) as u8);
+        }
+        let start = nav.next_point(bounds);
+        let target = nav.next_point(bounds);
+        let dir = (target - start).normalize_or_zero();
+        let initial_vel = dir * speed;
+        let heading = heading_along(if dir == Vec3::ZERO { Vec3::NEG_Z } else { dir });
+        let entity = world
+            .spawn((
+                Position(start),
+                Velocity(initial_vel),
+                heading,
+                NpcShip {
+                    waypoints: [start, target],
+                    target_index: 1,
+                    arrival_radius: 18.0,
+                },
+                Activity::Active,
+                nav,
+            ))
+            .id();
+        initialize_ship_runtime(world, entity, &STANDARD_SHIP_CLASS);
+        register_npc_entity(world, entity);
+        world.resource_mut::<TestSector>().npcs.push(entity);
+        spawned.push(entity);
+    }
+    spawned
 }
 
 /// Spawn a station with finite cargo, coherent energy/hull state, and inert
@@ -684,6 +807,9 @@ fn update_activity(
         if world.get::<EscapePodEjected>(entity).is_some()
             || world.get::<NpcTrader>(entity).is_some()
             || world.get::<NpcMiner>(entity).is_some()
+            || world
+                .get::<NpcRandomNav>(entity)
+                .is_some_and(|nav| nav.pending_jump_target.is_some())
         {
             continue;
         }
@@ -705,6 +831,9 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
         if world.get::<EscapePodEjected>(entity).is_some()
             || world.get::<NpcTrader>(entity).is_some()
             || world.get::<NpcMiner>(entity).is_some()
+            || world
+                .get::<NpcRandomNav>(entity)
+                .is_some_and(|nav| nav.pending_jump_target.is_some())
         {
             continue;
         }
@@ -714,7 +843,8 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
             .get::<Activity>(entity)
             .expect("activity component missing");
 
-        if activity == Activity::Inactive {
+        let is_random_nav = world.get::<NpcRandomNav>(entity).is_some();
+        if activity == Activity::Inactive && !is_random_nav {
             let next_position = current_position
                 + current_velocity * config.fixed_delta_seconds * config.inactive_motion_scale;
             let (next_position, next_velocity) =
@@ -727,11 +857,29 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
         let mut npc = *world.get::<NpcShip>(entity).expect("NPC component missing");
         let target = npc.waypoints[npc.target_index];
         if current_position.distance_squared(target) <= npc.arrival_radius * npc.arrival_radius {
-            npc.target_index = (npc.target_index + 1) % npc.waypoints.len();
-            world
-                .get_mut::<NpcShip>(entity)
-                .expect("NPC component missing")
-                .target_index = npc.target_index;
+            let current_sector = world
+                .get_resource::<TestSector>()
+                .map_or(HOME_SECTOR, |s| s.id);
+            if let Some(mut nav) = world.get_mut::<NpcRandomNav>(entity) {
+                if nav.roam_sectors {
+                    if nav.hops_until_jump == 0 {
+                        nav.pending_jump_target = nav.pick_gate_target(current_sector);
+                    } else {
+                        nav.hops_until_jump -= 1;
+                    }
+                }
+                let next_point = nav.next_point(bounds);
+                npc.waypoints[npc.target_index] = next_point;
+                if let Some(mut live_npc) = world.get_mut::<NpcShip>(entity) {
+                    live_npc.waypoints[npc.target_index] = next_point;
+                }
+            } else {
+                npc.target_index = (npc.target_index + 1) % npc.waypoints.len();
+                world
+                    .get_mut::<NpcShip>(entity)
+                    .expect("NPC component missing")
+                    .target_index = npc.target_index;
+            }
         }
 
         let target = npc.waypoints[npc.target_index];

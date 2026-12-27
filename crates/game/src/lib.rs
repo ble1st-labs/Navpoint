@@ -80,32 +80,60 @@ fn flush_picking_observers(world: &mut World) {
 
 #[bevy_main]
 pub fn main() {
-    App::new()
-        .add_plugins(
-            DefaultPlugins
-                .set(WindowPlugin {
-                    primary_window: Some(Window {
-                        title: format!(
-                            "Navpoint {}",
-                            option_env!("NAVPOINT_BUILD_VERSION")
-                                .unwrap_or(env!("CARGO_PKG_VERSION"))
-                        ),
-                        resolution: WindowResolution::new(1100, 700),
-                        ..default()
-                    }),
-                    ..default()
-                })
-                // Desktop: relative to the crate manifest (crates/game), so
-                // this points at the repository's released runtime assets.
-                // Android ignores `file_path` and reads the same relative
-                // paths from the APK assets, where the Gradle assets source
-                // packs assets/runtime unchanged.
-                .set(bevy::asset::AssetPlugin {
-                    file_path: "../../assets/runtime".to_string(),
-                    ..default()
-                })
-                .set(logging::log_plugin()),
-        )
+    let default_plugins = DefaultPlugins
+        .set(WindowPlugin {
+            primary_window: Some(Window {
+                title: format!(
+                    "Navpoint {}",
+                    option_env!("NAVPOINT_BUILD_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"))
+                ),
+                resolution: WindowResolution::new(1100, 700),
+                ..default()
+            }),
+            ..default()
+        })
+        // Desktop: relative to the crate manifest (crates/game), so
+        // this points at the repository's released runtime assets.
+        // Android ignores `file_path` and reads the same relative
+        // paths from the APK assets, where the Gradle assets source
+        // packs assets/runtime unchanged.
+        .set(bevy::asset::AssetPlugin {
+            file_path: "../../assets/runtime".to_string(),
+            ..default()
+        })
+        .set(logging::log_plugin());
+    #[cfg(target_os = "android")]
+    let default_plugins = default_plugins.set(bevy::app::TaskPoolPlugin {
+        task_pool_options: bevy::app::TaskPoolOptions {
+            min_total_threads: 1,
+            max_total_threads: 3,
+            io: bevy::app::TaskPoolThreadAssignmentPolicy {
+                min_threads: 1,
+                max_threads: 1,
+                percent: 0.25,
+                on_thread_spawn: None,
+                on_thread_destroy: None,
+            },
+            async_compute: bevy::app::TaskPoolThreadAssignmentPolicy {
+                min_threads: 1,
+                max_threads: 1,
+                percent: 0.25,
+                on_thread_spawn: None,
+                on_thread_destroy: None,
+            },
+            // Keep compute single-threaded on Android to prevent futex/scheduler
+            // thrashing and thermal throttling on big.MID.LITTLE SoCs.
+            compute: bevy::app::TaskPoolThreadAssignmentPolicy {
+                min_threads: 1,
+                max_threads: 1,
+                percent: 1.0,
+                on_thread_spawn: None,
+                on_thread_destroy: None,
+            },
+        },
+    });
+    let mut app = App::new();
+    app.add_plugins(default_plugins)
         .add_plugins(FrameTimeDiagnosticsPlugin::default())
         .add_plugins(screens::ScreensPlugin)
         .add_plugins(menu::MenuPlugin)
@@ -132,6 +160,7 @@ pub fn main() {
                     skybox::sync_sector_skybox.run_if(screens::in_sector),
                     models::sync_models.run_if(screens::in_sector),
                     scout_asset::sync_scout_model.run_if(screens::in_sector),
+                    scout_asset::sync_scout_lods.run_if(screens::in_sector),
                     miner_asset::sync_miner_model.run_if(screens::in_sector),
                     mining_view::sync_mining_beams.run_if(screens::in_sector),
                     hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
@@ -159,15 +188,46 @@ pub fn main() {
                     .chain(),
             )
                 .chain(),
-        )
-        .run();
+        );
+    #[cfg(target_os = "android")]
+    {
+        use bevy::app::{
+            First, FixedFirst, FixedLast, FixedPostUpdate, FixedPreUpdate, FixedUpdate, Last,
+            PostUpdate, PreUpdate, RunFixedMainLoop, Update,
+        };
+        use bevy::ecs::schedule::SingleThreadedExecutor;
+        macro_rules! single_threaded {
+            ($($label:expr),* $(,)?) => {
+                $(
+                    if let Some(schedule) = app.get_schedule_mut($label) {
+                        schedule.set_executor(SingleThreadedExecutor::new());
+                    }
+                )*
+            };
+        }
+        single_threaded!(
+            First,
+            PreUpdate,
+            RunFixedMainLoop,
+            FixedFirst,
+            FixedPreUpdate,
+            FixedUpdate,
+            FixedPostUpdate,
+            FixedLast,
+            Update,
+            PostUpdate,
+            Last,
+        );
+    }
+    app.run();
 }
 
 fn setup(world: &mut World) {
     // Lighting and the camera are screen-independent.  Sector entities and
     // their models are created only by the first Start transition.
     models::spawn_lighting(world);
-    world.spawn((
+    #[cfg_attr(not(target_os = "android"), allow(unused_mut))]
+    let mut camera = world.spawn((
         screens::AppCamera,
         Camera3d::default(),
         Tonemapping::None,
@@ -178,6 +238,9 @@ fn setup(world: &mut World) {
         },
         screens::menu_camera_transform(),
     ));
+    #[cfg(target_os = "android")]
+    camera.insert(Msaa::Off);
+    let _ = camera;
 }
 
 fn step_simulation(world: &mut World) {
@@ -239,12 +302,14 @@ fn follow_player(
     *transform = screens::camera_transform(position.0, *heading, zoom.factor());
 }
 
+#[allow(clippy::too_many_arguments)]
 fn draw_sector(
     mut gizmos: Gizmos,
     bounds: Res<SectorBounds>,
     stations: Query<(&Position, &Station)>,
     asteroids: Query<(&Position, &navpoint_simulation::Asteroid)>,
     gates: Query<(&Position, &navpoint_simulation::JumpGate)>,
+    players: Query<&Position, With<PlayerShip>>,
     npcs: Query<
         (
             &Position,
@@ -324,8 +389,13 @@ fn draw_sector(
         }
     }
 
+    let player_pos = players.iter().next().map_or(Vec3::ZERO, |p| p.0);
+    let route_max_dist_sq = 280.0_f32 * 280.0_f32;
     for (position, activity, npc, is_miner) in &npcs {
-        if *activity == Activity::Active && !is_miner {
+        if *activity == Activity::Active
+            && !is_miner
+            && position.0.distance_squared(player_pos) <= route_max_dist_sq
+        {
             gizmos.line(
                 position.0,
                 npc.waypoints[npc.target_index],

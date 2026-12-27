@@ -27,21 +27,21 @@ const BUTTON_HOVERED: Color = Color::srgb(0.12, 0.28, 0.38);
 const BUTTON_PRESSED: Color = Color::srgb(0.2, 0.55, 0.65);
 const BORDER: Color = Color::srgb(0.25, 0.45, 0.6);
 const TEXT: Color = Color::srgb(0.85, 0.95, 1.0);
-const JOYSTICK_SIZE: f32 = 220.0;
-const JOYSTICK_THUMB_SIZE: f32 = 72.0;
+const JOYSTICK_SIZE: f32 = 180.0;
+const JOYSTICK_THUMB_SIZE: f32 = 64.0;
 const JOYSTICK_TRAVEL: f32 = (JOYSTICK_SIZE - JOYSTICK_THUMB_SIZE) / 2.0;
 const JOYSTICK_DEADZONE: f32 = 0.05;
-const THROTTLE_PANEL_WIDTH: f32 = 200.0;
+const THROTTLE_PANEL_WIDTH: f32 = 180.0;
 const THROTTLE_WIDTH: f32 = 72.0;
-const THROTTLE_HEIGHT: f32 = 200.0;
+const THROTTLE_HEIGHT: f32 = 136.0;
 const THROTTLE_TRACK_WIDTH: f32 = 12.0;
 const THROTTLE_THUMB_WIDTH: f32 = 56.0;
-const THROTTLE_THUMB_HEIGHT: f32 = 32.0;
+const THROTTLE_THUMB_HEIGHT: f32 = 30.0;
 // Match the absolute track inset to the thumb height so visual and drag travel agree.
 const THROTTLE_TRACK_TOP: f32 = THROTTLE_THUMB_HEIGHT;
 const THROTTLE_THUMB_INSET: f32 = 8.0;
 const DOCK_BUTTON_WIDTH: f32 = 132.0;
-const DOCK_BUTTON_HEIGHT: f32 = 72.0;
+const DOCK_BUTTON_HEIGHT: f32 = 52.0;
 const CONTROL_BORDER: f32 = 2.0;
 const CONTROL_RADIUS: f32 = 12.0;
 const CONTROLS_PADDING: f32 = 16.0;
@@ -204,7 +204,9 @@ fn sync_controls_visibility(
         Display::None
     };
     for mut root in &mut roots {
-        root.display = display;
+        if root.display != display {
+            root.display = display;
+        }
     }
 }
 
@@ -694,21 +696,13 @@ fn apply_control_scale(
     }
 }
 
-fn update_joystick_label(
-    user: Res<UserSettings>,
-    mut last_scale: Local<Option<f32>>,
-    mut labels: Query<&mut Node, With<JoystickLabel>>,
-) {
-    if last_scale.is_some_and(|last| last == user.ui_scale) {
-        return;
-    }
-    *last_scale = Some(user.ui_scale);
+fn update_joystick_label(mut labels: Query<&mut Node, With<JoystickLabel>>) {
+    // Keep the heading hidden so the right-hand controls never collide with
+    // the top bar or action panel on compact phone landscape screens.
     for mut node in &mut labels {
-        node.display = if user.ui_scale > 1.0 {
-            Display::None
-        } else {
-            Display::Flex
-        };
+        if node.display != Display::None {
+            node.display = Display::None;
+        }
     }
 }
 
@@ -718,23 +712,32 @@ fn update_slider(
     mut labels: Query<&mut Text, With<ThrottleLabel>>,
 ) {
     for (value, range, drag_state, hovered) in &sliders {
+        let bottom = percent(range.thumb_position(value.0) * 100.0);
+        let next_color = if hovered.get() || drag_state.dragging {
+            THUMB_ACTIVE
+        } else {
+            THUMB
+        };
         for (mut node, mut color) in &mut thumbs {
-            node.bottom = percent(range.thumb_position(value.0) * 100.0);
-            color.0 = if hovered.get() || drag_state.dragging {
-                THUMB_ACTIVE
-            } else {
-                THUMB
-            };
+            if node.bottom != bottom {
+                node.bottom = bottom;
+            }
+            if color.0 != next_color {
+                color.0 = next_color;
+            }
         }
+        let percentage = value.0 * 100.0;
+        let next_label = if percentage > 0.0 {
+            format!("SCHUB {percentage:.0} %")
+        } else if percentage < 0.0 {
+            format!("BREMSE {:.0} %", -percentage)
+        } else {
+            "NEUTRAL".to_string()
+        };
         for mut label in &mut labels {
-            let percentage = value.0 * 100.0;
-            **label = if percentage > 0.0 {
-                format!("SCHUB {percentage:.0} %")
-            } else if percentage < 0.0 {
-                format!("BREMSE {:.0} %", -percentage)
-            } else {
-                "NEUTRAL".to_string()
-            };
+            if label.as_str() != next_label {
+                **label = next_label.clone();
+            }
         }
     }
 }
@@ -746,14 +749,23 @@ fn update_joystick(
 ) {
     let travel = JOYSTICK_TRAVEL * user.ui_scale.clamp(MIN_UI_SCALE, MAX_UI_SCALE);
     for state in &joysticks {
+        let left = px(travel + state.value.x * travel);
+        let top = px(travel + state.value.y * travel);
+        let next_color = if state.pointer.is_some() {
+            THUMB_ACTIVE
+        } else {
+            THUMB
+        };
         for (mut node, mut color) in &mut thumbs {
-            node.left = px(travel + state.value.x * travel);
-            node.top = px(travel + state.value.y * travel);
-            color.0 = if state.pointer.is_some() {
-                THUMB_ACTIVE
-            } else {
-                THUMB
-            };
+            if node.left != left {
+                node.left = left;
+            }
+            if node.top != top {
+                node.top = top;
+            }
+            if color.0 != next_color {
+                color.0 = next_color;
+            }
         }
     }
 }
@@ -762,13 +774,16 @@ fn update_buttons(
     mut buttons: Query<(&Hovered, Has<Pressed>, &mut BackgroundColor), With<ActionButton>>,
 ) {
     for (hovered, pressed, mut color) in &mut buttons {
-        color.0 = if pressed {
+        let next = if pressed {
             BUTTON_PRESSED
         } else if hovered.get() {
             BUTTON_HOVERED
         } else {
             BUTTON
         };
+        if color.0 != next {
+            color.0 = next;
+        }
     }
 }
 
@@ -939,7 +954,7 @@ mod tests {
                 .get::<Node>()
                 .unwrap()
                 .display,
-            Display::Flex
+            Display::None
         );
     }
 
@@ -1051,9 +1066,10 @@ mod tests {
     #[test]
     fn press_drag_and_release_update_and_reset_the_joystick() {
         let (mut app, joystick, camera) = joystick_app();
+        let half_radius = JOYSTICK_SIZE * 0.25;
         app.world_mut().trigger(PointerPress {
             entity: joystick,
-            pointer: pointer(Vec2::new(-55.0, -55.0)),
+            pointer: pointer(Vec2::new(-half_radius, -half_radius)),
             button: PointerButton::Primary,
             hit: hit(camera),
             count: 1,

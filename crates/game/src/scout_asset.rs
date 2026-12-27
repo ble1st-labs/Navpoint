@@ -18,6 +18,12 @@ use bevy::{asset::AssetServer, prelude::*};
 /// Relative to the configured asset root (`assets/runtime`); on Android the
 /// Gradle assets source packs that directory into the APK unchanged.
 pub(crate) const SCOUT_LOD0_ASSET: &str = "scout_capsule/ship.m2.scout.lod0.glb";
+pub(crate) const SCOUT_LOD1_ASSET: &str = "scout_capsule/ship.m2.scout.lod1.glb";
+pub(crate) const SCOUT_LOD2_ASSET: &str = "scout_capsule/ship.m2.scout.lod2.glb";
+
+const LOD1_ENTER_DIST: f32 = 180.0;
+const LOD2_ENTER_DIST: f32 = 420.0;
+const LOD_HYSTERESIS: f32 = 20.0;
 
 /// Loaded GLB scene attached to a scout hull; hidden by the ejection logic
 /// like any other hull child.
@@ -29,13 +35,24 @@ pub(crate) struct ScoutGltfVisual;
 #[derive(Component)]
 pub(crate) struct ScoutRuntimeAttached;
 
-/// Runtime-model bookkeeping.  `gltf` is the load in flight (or the loaded
-/// source before the scene was extracted), `scene` the cached default scene
-/// once available, `owners` the ships still waiting for it.
+/// Tracks the currently attached LOD index (`0`, `1`, or `2`) and its child
+/// entity so switching only happens on real distance band crossings.
+#[derive(Component)]
+pub(crate) struct ScoutLodState {
+    pub(crate) lod: u8,
+    pub(crate) visual: Entity,
+}
+
+/// Runtime-model bookkeeping.  `gltf` is the LOD0 load in flight, `lod_gltfs`
+/// holds optional LOD1/LOD2 loads, `scene` is the cached LOD0 scene,
+/// `lod_scenes` caches resolved `[LOD0, LOD1, LOD2]`, and `owners` lists ships
+/// waiting for initial attachment.
 #[derive(Resource, Default)]
 pub(crate) struct ScoutModelRequests {
     gltf: Option<Handle<Gltf>>,
+    lod_gltfs: [Option<Handle<Gltf>>; 2],
     scene: Option<Handle<WorldAsset>>,
+    lod_scenes: [Option<Handle<WorldAsset>>; 3],
     failed: bool,
     owners: Vec<Entity>,
 }
@@ -43,13 +60,17 @@ pub(crate) struct ScoutModelRequests {
 /// Attach the loaded scene to `owner` and hide exactly the procedural hull
 /// and capsule children of that ship.
 fn attach_runtime_model(world: &mut World, owner: Entity, scene: &Handle<WorldAsset>) {
-    world.spawn((
-        ChildOf(owner),
-        WorldAssetRoot(scene.clone()),
-        Visibility::Visible,
-        ScoutGltfVisual,
-    ));
-    world.entity_mut(owner).insert(ScoutRuntimeAttached);
+    let visual = world
+        .spawn((
+            ChildOf(owner),
+            WorldAssetRoot(scene.clone()),
+            Visibility::Visible,
+            ScoutGltfVisual,
+        ))
+        .id();
+    world
+        .entity_mut(owner)
+        .insert((ScoutRuntimeAttached, ScoutLodState { lod: 0, visual }));
     crate::models::hide_procedural_scout_visuals(world, owner);
 }
 
@@ -81,10 +102,19 @@ pub(crate) fn request_scout_model(world: &mut World, owner: Entity) {
         .get_resource::<ScoutModelRequests>()
         .is_some_and(|requests| requests.gltf.is_none());
     if needs_load {
-        let Some(server) = world.get_resource::<AssetServer>() else {
-            return;
+        let (lod0, lod1, lod2) = {
+            let Some(server) = world.get_resource::<AssetServer>() else {
+                return;
+            };
+            (
+                server.load(SCOUT_LOD0_ASSET),
+                server.load(SCOUT_LOD1_ASSET),
+                server.load(SCOUT_LOD2_ASSET),
+            )
         };
-        world.resource_mut::<ScoutModelRequests>().gltf = Some(server.load(SCOUT_LOD0_ASSET));
+        let mut requests = world.resource_mut::<ScoutModelRequests>();
+        requests.gltf = Some(lod0);
+        requests.lod_gltfs = [Some(lod1), Some(lod2)];
     }
     let mut requests = world.resource_mut::<ScoutModelRequests>();
     if !requests.owners.contains(&owner) {
@@ -151,7 +181,8 @@ pub(crate) fn sync_scout_model(world: &mut World) {
         attach_runtime_model(world, owner, &scene);
     }
     let mut requests = world.resource_mut::<ScoutModelRequests>();
-    requests.scene = Some(scene);
+    requests.scene = Some(scene.clone());
+    requests.lod_scenes[0] = Some(scene);
     requests.owners.clear();
     bevy::log::info!(
         target: "navpoint::models",
@@ -159,6 +190,123 @@ pub(crate) fn sync_scout_model(world: &mut World) {
         owners = owner_count,
         "Runtime scout model attached"
     );
+}
+
+fn desired_lod(distance: f32, current: u8) -> u8 {
+    match current {
+        0 => {
+            if distance >= LOD2_ENTER_DIST {
+                2
+            } else if distance >= LOD1_ENTER_DIST {
+                1
+            } else {
+                0
+            }
+        }
+        1 => {
+            if distance >= LOD2_ENTER_DIST {
+                2
+            } else if distance < LOD1_ENTER_DIST - LOD_HYSTERESIS {
+                0
+            } else {
+                1
+            }
+        }
+        _ => {
+            if distance < LOD1_ENTER_DIST - LOD_HYSTERESIS {
+                0
+            } else if distance < LOD2_ENTER_DIST - LOD_HYSTERESIS {
+                1
+            } else {
+                2
+            }
+        }
+    }
+}
+
+/// Resolve optional LOD1/LOD2 loads and switch distant scout ships to lower
+/// detail GLB scenes based on camera distance (with hysteresis to avoid
+/// popping near band edges).
+pub(crate) fn sync_scout_lods(world: &mut World) {
+    let cam_pos = {
+        let mut q = world.query_filtered::<&Transform, With<crate::screens::AppCamera>>();
+        q.iter(world).next().map(|t| t.translation)
+    };
+    let Some(cam_pos) = cam_pos else {
+        return;
+    };
+    let Some(requests_exists) = world
+        .get_resource::<ScoutModelRequests>()
+        .map(|r| r.scene.is_some())
+    else {
+        return;
+    };
+    if !requests_exists {
+        return;
+    }
+
+    // Resolve any pending LOD1/LOD2 GLTF handles.
+    for slot in 0..2 {
+        let pending = world.resource::<ScoutModelRequests>().lod_gltfs[slot].clone();
+        let Some(handle) = pending else {
+            continue;
+        };
+        if let Some(scene) = world
+            .get_resource::<Assets<Gltf>>()
+            .and_then(|gltfs| gltfs.get(&handle))
+            .and_then(|gltf| gltf.default_scene.clone())
+        {
+            let mut req = world.resource_mut::<ScoutModelRequests>();
+            req.lod_scenes[slot + 1] = Some(scene);
+            req.lod_gltfs[slot] = None;
+            bevy::log::info!(
+                target: "navpoint::models",
+                lod = slot + 1,
+                "Runtime scout LOD model loaded"
+            );
+        }
+    }
+
+    let lod_scenes = world.resource::<ScoutModelRequests>().lod_scenes.clone();
+    let updates = {
+        let mut q = world.query_filtered::<
+            (Entity, &Transform, &ScoutLodState),
+            Without<navpoint_simulation::EscapePodEjected>,
+        >();
+        q.iter(world)
+            .filter_map(|(owner, tf, state)| {
+                let dist = tf.translation.distance(cam_pos);
+                let next_lod = desired_lod(dist, state.lod);
+                if next_lod == state.lod {
+                    return None;
+                }
+                let next_scene = lod_scenes[next_lod as usize].clone()?;
+                Some((owner, state.visual, next_lod, next_scene))
+            })
+            .collect::<Vec<_>>()
+    };
+
+    for (owner, old_visual, next_lod, next_scene) in updates {
+        let visibility = world
+            .get::<Visibility>(old_visual)
+            .copied()
+            .unwrap_or(Visibility::Visible);
+        if let Ok(entity) = world.get_entity_mut(old_visual) {
+            entity.despawn();
+        }
+        let new_visual = world
+            .spawn((
+                ChildOf(owner),
+                WorldAssetRoot(next_scene),
+                visibility,
+                ScoutGltfVisual,
+            ))
+            .id();
+        if let Some(mut state) = world.get_mut::<ScoutLodState>(owner) {
+            state.lod = next_lod;
+            state.visual = new_visual;
+        }
+    }
 }
 
 #[cfg(test)]
@@ -212,7 +360,9 @@ mod tests {
             .collect::<Vec<_>>();
         world.insert_resource(ScoutModelRequests {
             gltf: Some(handle),
+            lod_gltfs: [None, None],
             scene: None,
+            lod_scenes: [None, None, None],
             failed: false,
             owners,
         });
@@ -356,5 +506,18 @@ mod tests {
                 assert_eq!(visibility, &Visibility::Hidden, "child {child:?}");
             }
         }
+    }
+
+    #[test]
+    fn desired_lod_uses_hysteresis_without_flickering() {
+        assert_eq!(desired_lod(100.0, 0), 0);
+        assert_eq!(desired_lod(180.0, 0), 1);
+        assert_eq!(desired_lod(170.0, 1), 1);
+        assert_eq!(desired_lod(159.0, 1), 0);
+        assert_eq!(desired_lod(420.0, 1), 2);
+        assert_eq!(desired_lod(410.0, 2), 2);
+        assert_eq!(desired_lod(399.0, 2), 1);
+        assert_eq!(desired_lod(500.0, 0), 2);
+        assert_eq!(desired_lod(50.0, 2), 0);
     }
 }

@@ -793,12 +793,25 @@ fn toggle_production(world: &mut World) {
 pub(crate) fn disarm_weapons(world: &mut World) {
     let mut commands = Vec::new();
     {
-        let mut query = world.query_filtered::<
-            (Entity, &ModuleInventory),
-            (With<ShipState>, Without<EscapePodEjected>),
-        >();
-        for (ship, inventory) in query.iter(world) {
+        let mut query = world.query_filtered::<(
+            Entity,
+            &ShipState,
+            &ModuleInventory,
+            Has<navpoint_simulation::NpcMiner>,
+        ), Without<EscapePodEjected>>();
+        for (ship, state, inventory, is_npc_miner) in query.iter(world) {
             for (index, hardpoint) in inventory.hardpoints.iter().enumerate() {
+                if is_npc_miner
+                    && state
+                        .class
+                        .hardpoint_definitions
+                        .get(hardpoint.definition_index)
+                        .is_some_and(|def| {
+                            def.hardpoint_type == navpoint_simulation::HardpointType::Utility
+                        })
+                {
+                    continue;
+                }
                 let module_active = hardpoint
                     .module_instance_id
                     .and_then(|id| inventory.module(id))
@@ -1418,5 +1431,34 @@ mod tests {
             inventory.module(module_id).unwrap().definition,
             &TURRET_WEAPON_MODULE
         ));
+    }
+
+    #[test]
+    fn disarm_weapons_preserves_npc_miner_utility_lasers() {
+        let mut world = World::new();
+        spawn_game_sector(&mut world);
+        let miner = *world
+            .resource::<TestSector>()
+            .npcs
+            .iter()
+            .find(|&&e| world.get::<navpoint_simulation::NpcMiner>(e).is_some())
+            .expect("home miner");
+        disarm_weapons(&mut world);
+        execute_queued(&mut world);
+        let state = world.get::<navpoint_simulation::ShipState>(miner).unwrap();
+        let inv = world.get::<ModuleInventory>(miner).unwrap();
+        let mut utility_count = 0;
+        for hp in &inv.hardpoints {
+            let def = &state.class.hardpoint_definitions[hp.definition_index];
+            if def.hardpoint_type == navpoint_simulation::HardpointType::Utility {
+                utility_count += 1;
+                assert!(hp.enabled, "miner utility laser should remain enabled");
+                assert!(
+                    inv.module(hp.module_instance_id.unwrap()).unwrap().active,
+                    "miner utility module should remain active"
+                );
+            }
+        }
+        assert_eq!(utility_count, 3);
     }
 }

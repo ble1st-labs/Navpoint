@@ -148,7 +148,7 @@ impl NpcMiner {
             mining_range: 160.0,
             standoff_distance: 100.0,
             arrival_radius: 14.0,
-            speed: 70.0,
+            speed: 140.0,
             full_threshold: 0.90,
             charge_seconds: MINING_LASER_CHARGE_SECONDS,
             pulse_seconds: MINING_BEAM_PULSE_SECONDS,

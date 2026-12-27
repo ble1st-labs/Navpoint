@@ -944,9 +944,63 @@ CREATE TABLE inactive_sector_stations (
     energy_rate BYTEA NOT NULL,
     cargo_volume_capacity BYTEA NOT NULL,
     cargo_mass_capacity BYTEA NOT NULL,
+    buffer_volume BYTEA NOT NULL,
+    buffer_mass BYTEA NOT NULL,
+    permissions_allow_load INTEGER NOT NULL,
+    permissions_allow_unload INTEGER NOT NULL,
+    permissions_allowed_classes BYTEA NOT NULL,
+    offered_classes BYTEA NOT NULL,
+    modules_next_instance_id BIGINT NOT NULL,
+    defense_enabled INTEGER NOT NULL,
+    defense_auto_acquire INTEGER NOT NULL,
+    defense_aim_x BYTEA NOT NULL,
+    defense_aim_y BYTEA NOT NULL,
+    defense_aim_z BYTEA NOT NULL,
+    defense_definition_index INTEGER NOT NULL,
+    defense_energy_demand BYTEA NOT NULL,
+    defense_triggered INTEGER NOT NULL,
+    defense_charge BYTEA NOT NULL,
+    defense_cooldown_remaining BYTEA NOT NULL,
+    defense_ammo BIGINT NOT NULL,
+    defense_module_instance_id BIGINT,
+    defense_definition_id TEXT,
     PRIMARY KEY (save_id, numeric_sector_id, station_ordinal),
     FOREIGN KEY (save_id, numeric_sector_id)
         REFERENCES inactive_sector_state(save_id, numeric_sector_id)
+);
+CREATE TABLE inactive_sector_station_modules (
+    save_id TEXT NOT NULL REFERENCES save_meta(save_id),
+    numeric_sector_id INTEGER NOT NULL,
+    station_ordinal INTEGER NOT NULL,
+    module_ordinal INTEGER NOT NULL,
+    instance_id BIGINT NOT NULL,
+    definition_id TEXT NOT NULL,
+    hull BYTEA NOT NULL,
+    active INTEGER NOT NULL,
+    repair_enabled INTEGER NOT NULL,
+    prod_recipe_id TEXT,
+    prod_running INTEGER NOT NULL,
+    prod_enabled INTEGER NOT NULL,
+    prod_progress_seconds BYTEA NOT NULL,
+    prod_energy_invested BYTEA NOT NULL,
+    prod_completed INTEGER NOT NULL,
+    prod_pending_reported INTEGER NOT NULL,
+    PRIMARY KEY (save_id, numeric_sector_id, station_ordinal, module_ordinal),
+    FOREIGN KEY (save_id, numeric_sector_id, station_ordinal)
+        REFERENCES inactive_sector_stations(save_id, numeric_sector_id, station_ordinal)
+);
+CREATE TABLE inactive_sector_station_module_cargo (
+    save_id TEXT NOT NULL REFERENCES save_meta(save_id),
+    numeric_sector_id INTEGER NOT NULL,
+    station_ordinal INTEGER NOT NULL,
+    module_ordinal INTEGER NOT NULL,
+    stack_kind TEXT NOT NULL,
+    stack_ordinal INTEGER NOT NULL,
+    cargo_id TEXT NOT NULL,
+    quantity BYTEA NOT NULL,
+    PRIMARY KEY (save_id, numeric_sector_id, station_ordinal, module_ordinal, stack_kind, stack_ordinal),
+    FOREIGN KEY (save_id, numeric_sector_id, station_ordinal, module_ordinal)
+        REFERENCES inactive_sector_station_modules(save_id, numeric_sector_id, station_ordinal, module_ordinal)
 );
 CREATE TABLE inactive_sector_npcs (
     save_id TEXT NOT NULL REFERENCES save_meta(save_id),
@@ -971,11 +1025,14 @@ CREATE TABLE inactive_sector_npcs (
     target_index INTEGER NOT NULL,
     arrival_radius BYTEA NOT NULL,
     hull BYTEA NOT NULL,
+    propulsion_supply_ratio BYTEA NOT NULL,
+    last_propulsion_demand BYTEA NOT NULL,
     energy_stored BYTEA NOT NULL,
     energy_capacity BYTEA NOT NULL,
     energy_rate BYTEA NOT NULL,
     cargo_volume_capacity BYTEA NOT NULL,
     cargo_mass_capacity BYTEA NOT NULL,
+    modules_next_instance_id BIGINT NOT NULL,
     trader_home_sector INTEGER,
     trader_sell_sector INTEGER,
     trader_cargo_id TEXT,
@@ -999,6 +1056,54 @@ CREATE TABLE inactive_sector_npcs (
     PRIMARY KEY (save_id, numeric_sector_id, npc_ordinal),
     FOREIGN KEY (save_id, numeric_sector_id)
         REFERENCES inactive_sector_state(save_id, numeric_sector_id)
+);
+CREATE TABLE inactive_sector_npc_modules (
+    save_id TEXT NOT NULL REFERENCES save_meta(save_id),
+    numeric_sector_id INTEGER NOT NULL,
+    npc_ordinal INTEGER NOT NULL,
+    is_stowed INTEGER NOT NULL,
+    module_ordinal INTEGER NOT NULL,
+    installed_index INTEGER NOT NULL,
+    instance_id BIGINT NOT NULL,
+    definition_id TEXT NOT NULL,
+    slot_kind TEXT NOT NULL,
+    slot_ordinal INTEGER NOT NULL,
+    hull BYTEA NOT NULL,
+    active INTEGER NOT NULL,
+    hp_definition_index INTEGER,
+    hp_module_instance_id BIGINT,
+    hp_aim_x BYTEA,
+    hp_aim_y BYTEA,
+    hp_aim_z BYTEA,
+    hp_auto_acquire INTEGER,
+    hp_enabled INTEGER,
+    hp_triggered INTEGER,
+    hp_charge BYTEA,
+    hp_cooldown_remaining BYTEA,
+    hp_ammo BIGINT,
+    PRIMARY KEY (save_id, numeric_sector_id, npc_ordinal, is_stowed, module_ordinal),
+    FOREIGN KEY (save_id, numeric_sector_id, npc_ordinal)
+        REFERENCES inactive_sector_npcs(save_id, numeric_sector_id, npc_ordinal)
+);
+CREATE TABLE inactive_sector_npc_hardpoints (
+    save_id TEXT NOT NULL REFERENCES save_meta(save_id),
+    numeric_sector_id INTEGER NOT NULL,
+    npc_ordinal INTEGER NOT NULL,
+    hardpoint_ordinal INTEGER NOT NULL,
+    definition_index INTEGER NOT NULL,
+    module_instance_id BIGINT,
+    aim_x BYTEA NOT NULL,
+    aim_y BYTEA NOT NULL,
+    aim_z BYTEA NOT NULL,
+    auto_acquire INTEGER NOT NULL,
+    enabled INTEGER NOT NULL,
+    triggered INTEGER NOT NULL,
+    charge BYTEA NOT NULL,
+    cooldown_remaining BYTEA NOT NULL,
+    ammo BIGINT NOT NULL,
+    PRIMARY KEY (save_id, numeric_sector_id, npc_ordinal, hardpoint_ordinal),
+    FOREIGN KEY (save_id, numeric_sector_id, npc_ordinal)
+        REFERENCES inactive_sector_npcs(save_id, numeric_sector_id, npc_ordinal)
 );
 CREATE TABLE inactive_sector_asteroids (
     save_id TEXT NOT NULL REFERENCES save_meta(save_id),

@@ -28,9 +28,9 @@ const BORDER: Color = Color::srgb(0.25, 0.45, 0.6);
 const TEXT: Color = Color::srgb(0.85, 0.95, 1.0);
 const ERROR: Color = Color::srgb(1.0, 0.55, 0.4);
 const HUD_WIDTH: f32 = 480.0;
-const HUD_MAX_HEIGHT: f32 = 180.0;
+const HUD_MAX_HEIGHT: f32 = 160.0;
 const ACTION_WIDTH: f32 = 320.0;
-const ACTION_MAX_HEIGHT: f32 = 170.0;
+const ACTION_MAX_HEIGHT: f32 = 152.0;
 const ACTION_BUTTON_WIDTH: f32 = 96.0;
 const ACTION_BUTTON_HEIGHT: f32 = 40.0;
 const PANEL_PADDING: f32 = 8.0;
@@ -225,7 +225,9 @@ fn sync_hud_visibility(screen: Res<AppScreen>, mut panels: Query<&mut Node, HudV
         Display::None
     };
     for mut panel in &mut panels {
-        panel.display = display;
+        if panel.display != display {
+            panel.display = display;
+        }
     }
 }
 
@@ -442,6 +444,16 @@ pub(crate) fn update_hud(
         })
         .collect::<Vec<_>>()
         .join(", ");
+    let cargo_vol = if cargo.used_volume().abs() < 0.05 {
+        0.0
+    } else {
+        cargo.used_volume()
+    };
+    let cargo_mass = if cargo.used_mass().abs() < 0.05 {
+        0.0
+    } else {
+        cargo.used_mass()
+    };
     let summary = format!(
         "SEC {} ({}) -> [{}]\n{} HULL {:.0}/{:.0} | EN {:.0}/{:.0} | PROP {:.2}\nMASS {:.0}/{:.0} | MF {:.3}\nCARGO V {:.0}/{:.0} | M {:.0}/{:.0}\nDOCK {} | TARGET {}",
         sector.id,
@@ -456,9 +468,9 @@ pub(crate) fn update_hud(
         state.total_mass,
         state.reference_mass,
         state.mass_factor,
-        cargo.used_volume(),
+        cargo_vol,
         cargo.volume_capacity,
-        cargo.used_mass(),
+        cargo_mass,
         cargo.mass_capacity,
         docked_label,
         target,
@@ -569,18 +581,20 @@ pub(crate) fn update_hud(
         .unwrap_or_else(|| "LAST --".to_string());
 
     for (mut text, mut color, is_summary, is_hardpoints, is_station, is_feedback) in &mut texts {
-        if is_summary {
+        if is_summary && text.as_str() != summary {
             **text = summary.clone();
         }
-        if is_hardpoints {
+        if is_hardpoints && text.as_str() != hardpoint_text {
             **text = hardpoint_text.clone();
         }
-        if is_station {
+        if is_station && text.as_str() != station_text {
             **text = station_text.clone();
         }
         if is_feedback {
-            **text = feedback_text.clone();
-            color.0 = if feedback
+            if text.as_str() != feedback_text {
+                **text = feedback_text.clone();
+            }
+            let next_color = if feedback
                 .as_ref()
                 .is_some_and(|feedback| feedback.last_error.is_some())
             {
@@ -588,6 +602,9 @@ pub(crate) fn update_hud(
             } else {
                 TEXT
             };
+            if color.0 != next_color {
+                color.0 = next_color;
+            }
         }
     }
 }
@@ -610,7 +627,9 @@ pub(crate) fn update_action_labels(
 ) {
     if screen.is_some_and(|screen| *screen != AppScreen::Sector) {
         for (_, _, _, mut node) in &mut buttons {
-            node.display = Display::None;
+            if node.display != Display::None {
+                node.display = Display::None;
+            }
         }
         return;
     }
@@ -631,11 +650,14 @@ pub(crate) fn update_action_labels(
     let station_modules = docked_station.and_then(|station| stations.get(station).ok());
 
     for (action, button, children, mut node) in &mut buttons {
-        node.display = if button.docked_only && docked_station.is_none() {
+        let next_display = if button.docked_only && docked_station.is_none() {
             Display::None
         } else {
             Display::Flex
         };
+        if node.display != next_display {
+            node.display = next_display;
+        }
         let label = match action {
             M2Action::Fire => if weapons.as_ref().is_some_and(|weapons| weapons.armed) {
                 "FIRE:ON"
@@ -727,13 +749,16 @@ pub(crate) fn update_action_button_colors(
         return;
     }
     for (hovered, pressed, mut color) in &mut buttons {
-        color.0 = if pressed {
+        let next = if pressed {
             BUTTON_PRESSED
         } else if hovered.get() {
             BUTTON_HOVERED
         } else {
             BUTTON
         };
+        if color.0 != next {
+            color.0 = next;
+        }
     }
 }
 

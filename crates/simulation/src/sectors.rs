@@ -206,7 +206,7 @@ impl NpcTrader {
             quantity: 5.0,
             phase: NpcTradePhase::GoToBuyStation,
             arrival_radius: 25.0,
-            speed: 80.0,
+            speed: 160.0,
         }
     }
 
@@ -244,6 +244,7 @@ pub struct StoredNpc {
     pub npc: NpcShip,
     pub trader: Option<NpcTrader>,
     pub miner: Option<NpcMiner>,
+    pub random_nav: Option<crate::NpcRandomNav>,
     pub state: ShipState,
     pub modules: ModuleInventory,
     pub cargo: CargoHold,
@@ -308,7 +309,7 @@ const HOME_STATIONS: [StationSpec; 3] = [
 const HOME_NPCS: [NpcSpec; 2] = [
     NpcSpec {
         position: Vec3::new(0.0, 40.0, 140.0),
-        velocity: Vec3::new(-42.0, 0.0, 0.0),
+        velocity: Vec3::new(-84.0, 0.0, 0.0),
         waypoints: [Vec3::new(0.0, 40.0, 140.0), Vec3::new(-360.0, 40.0, 140.0)],
         target_index: 1,
         arrival_radius: 12.0,
@@ -316,7 +317,7 @@ const HOME_NPCS: [NpcSpec; 2] = [
     },
     NpcSpec {
         position: Vec3::new(360.0, -80.0, -220.0),
-        velocity: Vec3::new(0.0, 0.0, 32.0),
+        velocity: Vec3::new(0.0, 0.0, 64.0),
         waypoints: [
             Vec3::new(360.0, -80.0, -220.0),
             Vec3::new(360.0, -80.0, 220.0),
@@ -369,7 +370,7 @@ const AMBER_STATIONS: [StationSpec; 2] = [
 
 const AMBER_NPCS: [NpcSpec; 1] = [NpcSpec {
     position: Vec3::new(0.0, 20.0, 0.0),
-    velocity: Vec3::new(36.0, 0.0, 0.0),
+    velocity: Vec3::new(72.0, 0.0, 0.0),
     waypoints: [Vec3::new(-240.0, 20.0, 0.0), Vec3::new(240.0, 20.0, 0.0)],
     target_index: 1,
     arrival_radius: 16.0,
@@ -435,6 +436,7 @@ fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
         npc: *world.get::<NpcShip>(entity)?,
         trader: world.get::<NpcTrader>(entity).copied(),
         miner: world.get::<NpcMiner>(entity).copied(),
+        random_nav: world.get::<crate::NpcRandomNav>(entity).copied(),
         state: world.get::<ShipState>(entity)?.clone(),
         modules: world.get::<ModuleInventory>(entity)?.clone(),
         cargo: world.get::<CargoHold>(entity)?.clone(),
@@ -490,6 +492,9 @@ fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
         world
             .entity_mut(entity)
             .insert((miner, MiningBeams::default()));
+    }
+    if let Some(nav) = stored.random_nav {
+        world.entity_mut(entity).insert(nav);
     }
     if let Some(input) = stored.control_input {
         world.entity_mut(entity).insert(input);
@@ -1322,6 +1327,14 @@ pub fn advance_npc_traders_and_inactive_sectors(
     }
 
     step_miner_for_jump(world, &sector, bounds, dt, &mut outbound_jumps);
+    step_roamers_for_jump(
+        world,
+        &sector,
+        config.npc_speed,
+        bounds,
+        dt,
+        &mut outbound_jumps,
+    );
 
     for (npc, target_sector, packed) in outbound_jumps {
         // Despawn from active sector.
@@ -1721,6 +1734,65 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         npc.velocity = clamped_vel;
                     }
                 }
+            } else if let Some(mut nav) = npc.random_nav {
+                if let Some(target_sector) = nav.pending_jump_target {
+                    if let Some(gate_spec) = gate_specs(sector_id)
+                        .iter()
+                        .find(|g| g.target_sector == target_sector)
+                        && step_trader_kinematics(
+                            &mut npc.position,
+                            &mut npc.velocity,
+                            &mut npc.heading,
+                            gate_spec.position,
+                            GATE_TRIGGER_RADIUS,
+                            config.npc_speed,
+                            dt,
+                            bounds,
+                        )
+                    {
+                        let arrival = arrival_position_for_sector(target_sector, sector_id);
+                        nav.pending_jump_target = None;
+                        nav.hops_until_jump = 1 + ((nav.next_u64() & 1) as u8);
+                        let next_wp = nav.next_point(bounds);
+                        npc.npc.waypoints[npc.npc.target_index] = next_wp;
+                        npc.position = arrival;
+                        npc.velocity = Vec3::ZERO;
+                        npc.heading = heading_along(-arrival);
+                        npc.random_nav = Some(nav);
+                        trade_events.push(SimulationEvent::NpcSectorTransition {
+                            from: sector_id,
+                            to: target_sector,
+                        });
+                        if target_sector == active_id {
+                            arriving_to_active.push(npc);
+                        } else {
+                            cross_inactive_jumps.push((sector_id, target_sector, npc));
+                        }
+                        continue;
+                    }
+                } else {
+                    let target = npc.npc.waypoints[npc.npc.target_index];
+                    if step_trader_kinematics(
+                        &mut npc.position,
+                        &mut npc.velocity,
+                        &mut npc.heading,
+                        target,
+                        npc.npc.arrival_radius,
+                        config.npc_speed,
+                        dt,
+                        bounds,
+                    ) {
+                        if nav.roam_sectors {
+                            if nav.hops_until_jump == 0 {
+                                nav.pending_jump_target = nav.pick_gate_target(sector_id);
+                            } else {
+                                nav.hops_until_jump -= 1;
+                            }
+                        }
+                        npc.npc.waypoints[npc.npc.target_index] = nav.next_point(bounds);
+                    }
+                }
+                npc.random_nav = Some(nav);
             } else {
                 // Regular patrol NPC continues moving off-screen.
                 let next_pos = npc.position + npc.velocity * dt * config.inactive_motion_scale;
@@ -1799,6 +1871,74 @@ fn npc_specs(id: u32) -> &'static [NpcSpec] {
         HOME_SECTOR => &HOME_NPCS,
         AMBER_SECTOR => &AMBER_NPCS,
         _ => &[],
+    }
+}
+
+/// Connected sector IDs reachable via jumpgates from sector `id`.
+pub fn gate_target_sectors(id: u32) -> Vec<u32> {
+    gate_specs(id).iter().map(|g| g.target_sector).collect()
+}
+
+fn step_roamers_for_jump(
+    world: &mut World,
+    sector: &TestSector,
+    speed: f32,
+    bounds: Vec3,
+    dt: f32,
+    outbound_jumps: &mut Vec<(Entity, u32, StoredNpc)>,
+) {
+    let roamers = sector
+        .npcs
+        .iter()
+        .copied()
+        .filter_map(|npc| {
+            if world.get::<EscapePodEjected>(npc).is_some() {
+                return None;
+            }
+            let nav = world.get::<crate::NpcRandomNav>(npc).copied()?;
+            let target_sector = nav.pending_jump_target?;
+            Some((npc, nav, target_sector))
+        })
+        .collect::<Vec<_>>();
+
+    for (npc, mut nav, target_sector) in roamers {
+        let Some(gate_spec) = gate_specs(sector.id)
+            .iter()
+            .find(|g| g.target_sector == target_sector)
+        else {
+            continue;
+        };
+        let mut pos = crate::position(world, npc);
+        let mut vel = crate::velocity(world, npc);
+        let mut heading = *world.get::<Heading>(npc).expect("heading missing");
+        let reached = step_trader_kinematics(
+            &mut pos,
+            &mut vel,
+            &mut heading,
+            gate_spec.position,
+            GATE_TRIGGER_RADIUS,
+            speed,
+            dt,
+            bounds,
+        );
+        crate::set_motion(world, npc, pos, vel);
+        if let Some(mut h) = world.get_mut::<Heading>(npc) {
+            *h = heading;
+        }
+        if reached
+            && target_sector != sector.id
+            && let Some(mut packed) = pack_npc(world, npc)
+        {
+            let arrival = arrival_position_for_sector(target_sector, sector.id);
+            nav.pending_jump_target = None;
+            nav.hops_until_jump = 1 + ((nav.next_u64() & 1) as u8);
+            packed.npc.waypoints[packed.npc.target_index] = nav.next_point(bounds);
+            packed.random_nav = Some(nav);
+            packed.position = arrival;
+            packed.velocity = Vec3::ZERO;
+            packed.heading = heading_along(-arrival);
+            outbound_jumps.push((npc, target_sector, packed));
+        }
     }
 }
 

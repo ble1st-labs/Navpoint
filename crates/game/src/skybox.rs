@@ -57,7 +57,7 @@ pub(crate) fn sync_sector_skybox(
             cull_mode: None,
             ..default()
         });
-        let mesh = meshes.add(Sphere::new(SKYBOX_RADIUS).mesh().uv(64, 32));
+        let mesh = meshes.add(Sphere::new(SKYBOX_RADIUS).mesh().uv(32, 16));
         let cam_pos = cameras.iter().next().map_or(Vec3::ZERO, |t| t.translation);
         commands.spawn((
             SectorSkyboxDome,

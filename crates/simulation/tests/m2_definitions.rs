@@ -6,10 +6,10 @@ fn standard_flight_numbers_and_legacy_adapter_are_exact() {
     let class = &STANDARD_SHIP_CLASS;
     let config = SimulationConfig::default();
     assert_eq!(class.flight, FlightDefinition::STANDARD);
-    assert_eq!(class.acceleration, 240.0);
-    assert_eq!(class.max_speed, 160.0);
-    assert_eq!(class.brake_deceleration, 80.0);
-    assert_eq!(class.brake_input_deceleration, 240.0);
+    assert_eq!(class.acceleration, 480.0);
+    assert_eq!(class.max_speed, 320.0);
+    assert_eq!(class.brake_deceleration, 160.0);
+    assert_eq!(class.brake_input_deceleration, 480.0);
     assert_eq!(class.turn_speed, 2.5);
     assert_eq!(class.pitch_speed, 1.8);
     assert_eq!(class.max_pitch, 1.2);

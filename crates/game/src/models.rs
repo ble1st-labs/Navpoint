@@ -693,17 +693,35 @@ pub(crate) fn sync_models(
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
     for (position, heading, docked, mut transform, primary) in &mut players {
-        *transform = model_transform(position.0, heading.forward());
-        if let Some(mut material) = materials.get_mut(&primary.0) {
-            material.base_color = player_color(docked.is_some());
+        let next_tf = model_transform(position.0, heading.forward());
+        if *transform != next_tf {
+            *transform = next_tf;
+        }
+        let next_color = player_color(docked.is_some());
+        if materials
+            .get(&primary.0)
+            .is_some_and(|material| material.base_color != next_color)
+            && let Some(mut material) = materials.get_mut(&primary.0)
+        {
+            material.base_color = next_color;
         }
     }
     for (position, heading, activity, mut transform, primary, is_miner) in &mut npcs {
         // Heading is the simulation-owned render frame for owner-local M2
         // hardpoints; legacy NPC velocity integration is unchanged.
-        *transform = model_transform(position.0, heading.forward());
-        if !is_miner && let Some(mut material) = materials.get_mut(&primary.0) {
-            material.base_color = npc_color(*activity);
+        let next_tf = model_transform(position.0, heading.forward());
+        if *transform != next_tf {
+            *transform = next_tf;
+        }
+        if !is_miner {
+            let next_color = npc_color(*activity);
+            if materials
+                .get(&primary.0)
+                .is_some_and(|material| material.base_color != next_color)
+                && let Some(mut material) = materials.get_mut(&primary.0)
+            {
+                material.base_color = next_color;
+            }
         }
     }
 }

@@ -236,7 +236,9 @@ fn sync_menu_visibility(screen: Res<AppScreen>, mut roots: Query<&mut Node, With
         Display::None
     };
     for mut root in &mut roots {
-        root.display = display;
+        if root.display != display {
+            root.display = display;
+        }
     }
 }
 
@@ -248,12 +250,15 @@ fn update_menu_buttons(
         return;
     }
     for (hovered, pressed, mut color) in &mut buttons {
-        color.0 = if pressed {
+        let next = if pressed {
             BUTTON_PRESSED
         } else if hovered.get() {
             BUTTON_HOVERED
         } else {
             BUTTON
         };
+        if color.0 != next {
+            color.0 = next;
+        }
     }
 }
