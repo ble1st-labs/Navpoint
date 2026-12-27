@@ -1,0 +1,115 @@
+{
+  "asset_id": "utility.escape_capsule.schuerfer",
+  "aliases": [
+    "escape_capsule_schuerfer",
+    "schuerfer_escape_capsule"
+  ],
+  "builder": "escape_capsule",
+  "category": "utility",
+  "module_role": "escape_capsule",
+  "status": "graybox",
+  "closed_assembly_review": true,
+  "geometry": {
+    "interface_id": "SchuerferBridgeCapsule.Interface.V1",
+    "shared_builder": "build_capsule_geometry",
+    "integrated_asset_id": "ship.concept.11.schuerfer",
+    "mount_release": false
+  },
+  "simulation_refs": [],
+  "simulation_note": "Kein ModuleDefinition-, Hardpoint-, Mount- oder Runtime-Eintrag. Eigenständiges Review-/Schnittstellenasset derselben Rettungskapsel wie in ship.concept.11.schuerfer.",
+  "design_notes": [
+    "Eigenständiges Review-/Schnittstellenasset derselben Brücken-Rettungskapsel (keine zweite extern montierte Kapsel).",
+    "Gemeinsame Builderfunktion build_capsule_geometry und identische Schnittstellen-ID SchuerferBridgeCapsule.Interface.V1.",
+    "Geschlossene Zweimannigfaltigkeits-Geometrie, Hazard-Orange-Rettungsmarkierungen, getönte opake Sensor-/Canopy-Optik (Roughness 0.14), eigene LOD0-LOD2 und Kollisionshülle.",
+    "Anker bleibt kanonisch -Z; +Y ist nur die vorläufige schiffseitige Trennrichtungsannahme."
+  ],
+  "license": {
+    "external_license": null,
+    "note": "Originale prozedurale Navpoint-Geometrie nach design.md und docs/escape-capsules.md.",
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "previews": [
+    {
+      "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.three_quarter.png",
+      "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.debug_collision.png",
+      "view": "debug_collision"
+    }
+  ],
+  "runtime_prefix": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer",
+  "source_path": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
+  "validation": {
+    "anchors": [
+      {
+        "id": "escape_capsule",
+        "role": "anchor",
+        "parent": "CAPSULE",
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "properties": {
+          "anchor_type": "escape_capsule",
+          "debug_label": "ESC",
+          "interface_id": "SchuerferBridgeCapsule.Interface.V1",
+          "transform_source": "catalog_proposal"
+        }
+      }
+    ],
+    "assembly_rules": [],
+    "budget": {
+      "lod0_triangles": [
+        60,
+        750
+      ],
+      "source": "docs/escape-capsules.md §7 pilot capsule budget"
+    },
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*"
+    ],
+    "hardpoint_mode": "none",
+    "hardpoint_rules": [],
+    "mounts": [],
+    "muzzles": [],
+    "pivots": [],
+    "required_parts": {
+      "LOD0": [
+        "CAPSULE__Body",
+        "CAPSULE__Beacon"
+      ],
+      "LOD1": [
+        "CAPSULE__Body"
+      ],
+      "LOD2": [
+        "CAPSULE__Body"
+      ]
+    },
+    "required_views": [
+      "three_quarter",
+      "side",
+      "debug_collision"
+    ],
+    "schema_version": 1
+  }
+}
