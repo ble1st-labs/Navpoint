@@ -226,10 +226,32 @@ def mirror_loft(ctx, lod, name, sections_stbd, mat="gunmetal", bevel=0.0, **prop
     loft(ctx, lod, f"{name}Port", sections_port, mat=mat, bevel=bevel, **props)
 
 
-def integrated_visor(ctx, lod, name, z_front, z_rear, y_bot, y_top, hx_front, hx_rear, glass_mat="sensor", brow_mat="dark_steel"):
-    """Sloped flush bridge visor; on ships above Small (hull_scale > 1.05), builds a larger
-    multi-tier integrated command bridge (fixed superstructure, NOT an escape pod!) with
-    panoramic upper/lower glazing, lateral bridge wings, and command sensor bar."""
+def integrated_visor(
+    ctx,
+    lod,
+    name,
+    z_front,
+    z_rear,
+    y_bot,
+    y_top,
+    hx_front,
+    hx_rear,
+    glass_mat="sensor",
+    brow_mat="dark_steel",
+    style=None,
+):
+    """Scale- and role-tiered integrated bridge visor (fixed superstructure, NOT an escape pod!).
+
+    - Small (<= 1.05x): flush single cockpit visor.
+    - Corvettes / Gunboats (1.05x..1.85x): compact single-tier armored tactical bridge with a
+      narrow recessed viewport slit and zero protruding battleship wings.
+    - Medium & Industrial (1.85x..2.45x or style='industrial'): compact single-tier armored
+      command/industrial bridge (~35-40% slimmer than the old 2-deck block, narrow armored
+      slit, low roof sensor bar, no outboard warship wings) so medium/industrial hulls read
+      at their true 105-185u scale.
+    - Large / Capital Warships (> 2.45x, default style): refined two-tier command citadel with
+      narrower armored slits and tucked bridge cheeks.
+    """
     s = hull_scale(ctx)
     if s <= 1.05:
         visor = [
@@ -245,55 +267,126 @@ def integrated_visor(ctx, lod, name, z_front, z_rear, y_bot, y_top, hx_front, hx
             loft(ctx, lod, f"{name}Brow", brow, mat=brow_mat, bevel=0.02)
         return
 
-    # Larger fixed multi-tier command bridge integrated cleanly into the hull glacis!
-    h = max(0.95, y_top - y_bot)
-    dz = max(1.6, z_rear - z_front)
+    h = max(0.80, y_top - y_bot)
+    dz = max(1.4, z_rear - z_front)
     z_mid = (z_front + z_rear) * 0.5
+
+    if s <= 1.85:
+        # Compact single-tier armored tactical bridge for 55-68u corvettes & gunboats.
+        w_f = hx_front * 0.72
+        w_r = hx_rear * 0.76
+        deck = [
+            st(z_front - dz * 0.04, y_bot - h * 0.35, y_bot + h * 0.52, w_f, chamfer=min(w_f * 0.26, 0.24)),
+            st(z_mid, y_bot - h * 0.35, y_bot + h * 0.88, w_r, chamfer=min(w_r * 0.26, 0.28)),
+            st(z_rear + dz * 0.10, y_bot - h * 0.35, y_bot + h * 0.86, w_r * 0.95, chamfer=min(w_r * 0.26, 0.28)),
+        ]
+        loft(ctx, lod, f"{name}BridgeDeck", deck, mat=brow_mat, bevel=0.025)
+
+        slit = [
+            st(z_front - dz * 0.07, y_bot + h * 0.24, y_bot + h * 0.46, w_f * 1.03, chamfer=min(w_f * 0.22, 0.18)),
+            st(z_mid - dz * 0.04, y_bot + h * 0.44, y_bot + h * 0.66, w_r * 1.03, chamfer=min(w_r * 0.22, 0.20)),
+        ]
+        loft(ctx, lod, f"{name}Glass", slit, mat=glass_mat, bevel=0.015)
+
+        if lod != "LOD2":
+            brow = [
+                st(z_front + dz * 0.04, y_bot + h * 0.66, y_bot + h * 0.92, w_f * 0.92, chamfer=min(w_f * 0.20, 0.16)),
+                st(z_rear + dz * 0.08, y_bot + h * 0.70, y_bot + h * 0.94, w_r * 0.90, chamfer=min(w_r * 0.20, 0.18)),
+            ]
+            loft(ctx, lod, f"{name}Brow", brow, mat=brow_mat, bevel=0.015)
+            box(
+                ctx,
+                lod,
+                f"{name}SensorBar",
+                (0.0, y_bot + h * 0.98, z_rear - dz * 0.14),
+                (w_r * 0.78, h * 0.15, dz * 0.20),
+                mat="dark_steel",
+                bevel=0.012,
+            )
+        return
+
+    if style == "industrial" or s <= 2.45:
+        # Compact single-tier armored industrial/command bridge (no 2nd deck, no battleship wings).
+        w_f = hx_front * 0.74
+        w_r = hx_rear * 0.78
+        deck = [
+            st(z_front - dz * 0.06, y_bot - h * 0.35, y_bot + h * 0.62, w_f, chamfer=min(w_f * 0.26, 0.28)),
+            st(z_mid, y_bot - h * 0.35, y_top + h * 0.08, w_r, chamfer=min(w_r * 0.26, 0.32)),
+            st(z_rear + dz * 0.14, y_bot - h * 0.35, y_top + h * 0.10, w_r * 0.96, chamfer=min(w_r * 0.26, 0.32)),
+        ]
+        loft(ctx, lod, f"{name}BridgeDeck", deck, mat=brow_mat, bevel=0.028)
+
+        slit = [
+            st(z_front - dz * 0.09, y_bot + h * 0.28, y_bot + h * 0.52, w_f * 1.03, chamfer=min(w_f * 0.22, 0.22)),
+            st(z_mid + dz * 0.02, y_bot + h * 0.52, y_bot + h * 0.76, w_r * 1.03, chamfer=min(w_r * 0.22, 0.24)),
+        ]
+        loft(ctx, lod, f"{name}Glass", slit, mat=glass_mat, bevel=0.018)
+
+        if lod != "LOD2":
+            brow = [
+                st(z_front + dz * 0.02, y_top - h * 0.14, y_top + h * 0.16, w_f * 0.94, chamfer=min(w_f * 0.20, 0.20)),
+                st(z_rear + dz * 0.12, y_top - h * 0.10, y_top + h * 0.20, w_r * 0.92, chamfer=min(w_r * 0.20, 0.22)),
+            ]
+            loft(ctx, lod, f"{name}Brow", brow, mat=brow_mat, bevel=0.018)
+            box(
+                ctx,
+                lod,
+                f"{name}SensorBar",
+                (0.0, y_top + h * 0.24, z_rear - dz * 0.10),
+                (w_r * 0.85, h * 0.20, dz * 0.22),
+                mat="dark_steel",
+                bevel=0.014,
+            )
+        return
+
+    # Refined two-tier warship command citadel for Large/Capital warships (Frigates, Destroyers, Carriers).
+    w_f = hx_front * 0.88
+    w_r = hx_rear * 0.92
     base = [
-        st(z_front - dz * 0.08, y_bot - h * 0.35, y_bot + h * 0.72, hx_front * 1.08, chamfer=min(hx_front * 0.28, 0.35)),
-        st(z_mid, y_bot - h * 0.35, y_top + h * 0.42, hx_rear * 1.16, chamfer=min(hx_rear * 0.28, 0.42)),
-        st(z_rear + dz * 0.16, y_bot - h * 0.35, y_top + h * 0.48, hx_rear * 1.12, chamfer=min(hx_rear * 0.28, 0.42)),
+        st(z_front - dz * 0.07, y_bot - h * 0.35, y_bot + h * 0.68, w_f, chamfer=min(w_f * 0.26, 0.30)),
+        st(z_mid, y_bot - h * 0.35, y_top + h * 0.32, w_r, chamfer=min(w_r * 0.26, 0.34)),
+        st(z_rear + dz * 0.14, y_bot - h * 0.35, y_top + h * 0.36, w_r * 0.96, chamfer=min(w_r * 0.26, 0.34)),
     ]
     loft(ctx, lod, f"{name}BridgeDeck", base, mat=brow_mat, bevel=0.03)
 
     visor = [
-        st(z_front - dz * 0.12, y_bot + h * 0.12, y_bot + h * 0.66, hx_front * 1.12, chamfer=min(hx_front * 0.24, 0.28)),
-        st(z_mid + dz * 0.05, y_bot + h * 0.32, y_top + h * 0.22, hx_rear * 1.20, chamfer=min(hx_rear * 0.24, 0.32)),
+        st(z_front - dz * 0.10, y_bot + h * 0.24, y_bot + h * 0.52, w_f * 1.03, chamfer=min(w_f * 0.22, 0.24)),
+        st(z_mid + dz * 0.04, y_bot + h * 0.44, y_bot + h * 0.72, w_r * 1.03, chamfer=min(w_r * 0.22, 0.26)),
     ]
     loft(ctx, lod, f"{name}Glass", visor, mat=glass_mat, bevel=0.02)
 
-    upper_y0 = y_top + h * 0.35
-    upper_y1 = y_top + h * 0.92
+    upper_y0 = y_top + h * 0.26
+    upper_y1 = y_top + h * 0.72
     upper = [
-        st(z_mid - dz * 0.10, upper_y0 - 0.18, upper_y1 - 0.12, hx_front * 0.78, chamfer=min(hx_front * 0.22, 0.24)),
-        st(z_rear + dz * 0.12, upper_y0 - 0.18, upper_y1, hx_rear * 0.84, chamfer=min(hx_rear * 0.22, 0.26)),
+        st(z_mid - dz * 0.08, upper_y0 - 0.16, upper_y1 - 0.10, w_f * 0.70, chamfer=min(w_f * 0.20, 0.20)),
+        st(z_rear + dz * 0.10, upper_y0 - 0.16, upper_y1, w_r * 0.74, chamfer=min(w_r * 0.20, 0.22)),
     ]
-    loft(ctx, lod, f"{name}UpperDeck", upper, mat=brow_mat, bevel=0.025)
+    loft(ctx, lod, f"{name}UpperDeck", upper, mat=brow_mat, bevel=0.022)
     loft(ctx, lod, f"{name}UpperGlass", [
-        st(z_mid - dz * 0.14, upper_y0 + 0.05, upper_y1 - 0.14, hx_front * 0.82, chamfer=0.18),
-        st(z_mid + dz * 0.22, upper_y0 + 0.08, upper_y1 - 0.08, hx_rear * 0.86, chamfer=0.20),
+        st(z_mid - dz * 0.11, upper_y0 + h * 0.08, upper_y1 - h * 0.14, w_f * 0.73, chamfer=0.16),
+        st(z_mid + dz * 0.20, upper_y0 + h * 0.10, upper_y1 - h * 0.10, w_r * 0.76, chamfer=0.18),
     ], mat=glass_mat, bevel=0.015)
 
     if lod != "LOD2":
-        wing_w = max(0.75, hx_rear * 0.42)
+        wing_w = max(0.50, w_r * 0.24)
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             box(
                 ctx,
                 lod,
                 f"{name}Wing{tag}",
-                (side * (hx_rear * 1.12 + wing_w * 0.38), y_top + h * 0.16, z_mid + dz * 0.12),
-                (wing_w, h * 0.42, dz * 0.50),
+                (side * (w_r * 0.94 + wing_w * 0.30), y_top + h * 0.10, z_mid + dz * 0.10),
+                (wing_w, h * 0.30, dz * 0.42),
                 mat=brow_mat,
-                bevel=0.02,
+                bevel=0.018,
             )
         box(
             ctx,
             lod,
             f"{name}SensorBar",
-            (0.0, upper_y1 + h * 0.14, z_rear - dz * 0.05),
-            (hx_rear * 1.05, h * 0.30, dz * 0.24),
+            (0.0, upper_y1 + h * 0.10, z_rear - dz * 0.06),
+            (w_r * 0.80, h * 0.22, dz * 0.20),
             mat="dark_steel",
-            bevel=0.015,
+            bevel=0.014,
         )
 
 

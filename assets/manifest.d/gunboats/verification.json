@@ -9,7 +9,7 @@
         "LOD0": {
           "max": [
             17.917097091674805,
-            5.599200248718262,
+            4.0553998947143555,
             31.062400817871094
           ],
           "min": [
@@ -21,7 +21,7 @@
         "LOD1": {
           "max": [
             17.920000076293945,
-            5.599200248718262,
+            4.0553998947143555,
             31.062400817871094
           ],
           "min": [
@@ -33,7 +33,7 @@
         "LOD2": {
           "max": [
             17.920000076293945,
-            5.158400058746338,
+            4.0553998947143555,
             31.062400817871094
           ],
           "min": [
@@ -73,9 +73,9 @@
       },
       "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
       "triangles": {
-        "LOD0": 3888,
-        "LOD1": 1712,
-        "LOD2": 1108
+        "LOD0": 3692,
+        "LOD1": 1660,
+        "LOD2": 1052
       }
     },
     {
@@ -87,7 +87,7 @@
         "LOD0": {
           "max": [
             15.104000091552734,
-            6.703999996185303,
+            6.327400207519531,
             29.763198852539062
           ],
           "min": [
@@ -99,7 +99,7 @@
         "LOD1": {
           "max": [
             15.104000091552734,
-            6.703999996185303,
+            6.327400207519531,
             29.763198852539062
           ],
           "min": [
@@ -151,13 +151,13 @@
       },
       "source": "assets/blender/gunboats/ship.concept.22.salve.blend",
       "triangles": {
-        "LOD0": 3548,
-        "LOD1": 1628,
-        "LOD2": 1044
+        "LOD0": 3368,
+        "LOD1": 1576,
+        "LOD2": 988
       }
     }
   ],
-  "branch": "fix/schuerfer-hardpoints",
+  "branch": "devel",
   "checks_passed": [
     "gunboats: unique job asset IDs",
     "gunboats: finalized group manifest exists",
@@ -283,7 +283,7 @@
     "ship.concept.21.glaskanne: LOD2 exported",
     "ship.concept.21.glaskanne: strictly decreasing positive LOD triangle counts",
     "ship.concept.21.glaskanne: primary output/content_hash",
-    "ship.concept.21.glaskanne: LOD0 within job working budget (600, 7000) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3888 (graybox deviations are reported, not hidden)",
+    "ship.concept.21.glaskanne: LOD0 within job working budget (600, 7000) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3692 (graybox deviations are reported, not hidden)",
     "ship.concept.21.glaskanne: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.21.glaskanne: collision is coarser than visible LOD0",
     "ship.concept.21.glaskanne: job-required source assembly LOD0/HULL__MainBody",
@@ -970,7 +970,7 @@
     "ship.concept.22.salve: LOD2 exported",
     "ship.concept.22.salve: strictly decreasing positive LOD triangle counts",
     "ship.concept.22.salve: primary output/content_hash",
-    "ship.concept.22.salve: LOD0 within job working budget (600, 6800) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3548 (graybox deviations are reported, not hidden)",
+    "ship.concept.22.salve: LOD0 within job working budget (600, 6800) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3368 (graybox deviations are reported, not hidden)",
     "ship.concept.22.salve: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.22.salve: collision is coarser than visible LOD0",
     "ship.concept.22.salve: job-required source assembly LOD0/HULL__MainBody",
@@ -1556,14 +1556,14 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.21.glaskanne": {
-      "LOD0": 3888,
-      "LOD1": 1712,
-      "LOD2": 1108
+      "LOD0": 3692,
+      "LOD1": 1660,
+      "LOD2": 1052
     },
     "ship.concept.22.salve": {
-      "LOD0": 3548,
-      "LOD1": 1628,
-      "LOD2": 1044
+      "LOD0": 3368,
+      "LOD1": 1576,
+      "LOD2": 988
     }
   },
   "validator": "scripts/blender/validate.py",

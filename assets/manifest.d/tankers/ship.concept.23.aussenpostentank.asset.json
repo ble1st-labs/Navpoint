@@ -99,11 +99,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 258,
+        "contact_edges": 251,
         "contact_kind_counts": {
           "embedded_volume": 48,
           "surface_contact": 4,
-          "surface_intersection": 206
+          "surface_intersection": 199
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -111,7 +111,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 114
+        "visible_parts": 111
       },
       "LOD1": {
         "base_bounds": {
@@ -127,11 +127,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 256,
+        "contact_edges": 249,
         "contact_kind_counts": {
           "embedded_volume": 46,
           "surface_contact": 4,
-          "surface_intersection": 206
+          "surface_intersection": 199
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -139,7 +139,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 106
+        "visible_parts": 103
       },
       "LOD2": {
         "base_bounds": {
@@ -155,10 +155,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 128,
+        "contact_edges": 125,
         "contact_kind_counts": {
           "embedded_volume": 9,
-          "surface_intersection": 119
+          "surface_intersection": 116
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -166,7 +166,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 63
+        "visible_parts": 61
       }
     },
     "schema_version": 1,
@@ -254,11 +254,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 258,
+          "contact_edges": 251,
           "contact_kind_counts": {
             "embedded_volume": 48,
             "surface_contact": 4,
-            "surface_intersection": 206
+            "surface_intersection": 199
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -266,7 +266,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 114
+          "visible_parts": 111
         },
         "LOD1": {
           "base_bounds": {
@@ -282,11 +282,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 256,
+          "contact_edges": 249,
           "contact_kind_counts": {
             "embedded_volume": 46,
             "surface_contact": 4,
-            "surface_intersection": 206
+            "surface_intersection": 199
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -294,7 +294,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 106
+          "visible_parts": 103
         },
         "LOD2": {
           "base_bounds": {
@@ -310,10 +310,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 128,
+          "contact_edges": 125,
           "contact_kind_counts": {
             "embedded_volume": 9,
-            "surface_intersection": 119
+            "surface_intersection": 116
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -321,7 +321,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 63
+          "visible_parts": 61
         }
       },
       "review_state": "attached",
@@ -387,10 +387,7 @@
         "LOD0__HULL__MainBody",
         "LOD0__HULL__BowVisorBridgeDeck",
         "LOD0__HULL__BowVisorGlass",
-        "LOD0__HULL__BowVisorUpperDeck",
-        "LOD0__HULL__BowVisorUpperGlass",
-        "LOD0__HULL__BowVisorWingPort",
-        "LOD0__HULL__BowVisorWingStbd",
+        "LOD0__HULL__BowVisorBrow",
         "LOD0__HULL__BowVisorSensorBar",
         "LOD0__HULL__GiantTank_0",
         "LOD0__HULL__TankCapFwd_0",
@@ -624,10 +621,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 195,
+          "contact_edges": 188,
           "contact_kind_counts": {
             "embedded_volume": 47,
-            "surface_intersection": 148
+            "surface_intersection": 141
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -635,7 +632,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 86
+          "visible_parts": 83
         },
         "LOD1": {
           "base_bounds": {
@@ -651,10 +648,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 205,
+          "contact_edges": 198,
           "contact_kind_counts": {
             "embedded_volume": 45,
-            "surface_intersection": 160
+            "surface_intersection": 153
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -662,7 +659,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 86
+          "visible_parts": 83
         },
         "LOD2": {
           "base_bounds": {
@@ -678,10 +675,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 104,
+          "contact_edges": 101,
           "contact_kind_counts": {
             "embedded_volume": 9,
-            "surface_intersection": 95
+            "surface_intersection": 92
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -689,7 +686,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 47
+          "visible_parts": 45
         }
       },
       "review_state": "separated",
@@ -739,7 +736,7 @@
     "sha256": "4ec76aeca9ae816307284fc8047ae93ccf768a7a8df14d67d3a47ff34f02ecc3",
     "triangles": 36
   },
-  "content_hash": "0e22946cc9e24dcebe8c1aefb9380843e83379d9dd7b4478b2e25bb8c9265965",
+  "content_hash": "c407de77fbff20c3cf17d754b346f842c96f7687bdfa4eae97897dc2c1b35544",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -1007,23 +1004,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/tankers/ship.concept.23.aussenpostentank.lod0.glb",
-      "sha256": "0e22946cc9e24dcebe8c1aefb9380843e83379d9dd7b4478b2e25bb8c9265965",
-      "triangles": 7096,
-      "vertices": 3764
+      "sha256": "c407de77fbff20c3cf17d754b346f842c96f7687bdfa4eae97897dc2c1b35544",
+      "triangles": 6908,
+      "vertices": 3664
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/tankers/ship.concept.23.aussenpostentank.lod1.glb",
-      "sha256": "e519207adc01e7438f6c953b3eaa98fed64c0fb1683c3ced53bd84b831b9d329",
-      "triangles": 3264,
-      "vertices": 1832
+      "sha256": "a06c79a493084cfe2bebbba414569f5c2f12d5b78b4ba7a1be5c3d57eba0b19f",
+      "triangles": 3212,
+      "vertices": 1800
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/tankers/ship.concept.23.aussenpostentank.lod2.glb",
-      "sha256": "8c6061562c5aae4fd83964723f9a9a97217d0fef42977395fb13af45f2ab3409",
-      "triangles": 2068,
-      "vertices": 1154
+      "sha256": "b4876faa9f68ab3101907bc46ce339c97752ff554ba965a173530f450335b4c6",
+      "triangles": 2012,
+      "vertices": 1122
     }
   },
   "materials": {
@@ -1102,37 +1099,37 @@
   "output": "assets/runtime/tankers/ship.concept.23.aussenpostentank.lod0.glb",
   "outputs": [
     {
-      "bytes": 422140,
+      "bytes": 410692,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/tankers/ship.concept.23.aussenpostentank.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 40,
-      "sha256": "0e22946cc9e24dcebe8c1aefb9380843e83379d9dd7b4478b2e25bb8c9265965",
+      "sha256": "c407de77fbff20c3cf17d754b346f842c96f7687bdfa4eae97897dc2c1b35544",
       "source": "assets/blender/tankers/ship.concept.23.aussenpostentank.blend",
-      "source_part_count": 114
+      "source_part_count": 111
     },
     {
-      "bytes": 207444,
+      "bytes": 204728,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/tankers/ship.concept.23.aussenpostentank.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 40,
-      "sha256": "e519207adc01e7438f6c953b3eaa98fed64c0fb1683c3ced53bd84b831b9d329",
+      "sha256": "a06c79a493084cfe2bebbba414569f5c2f12d5b78b4ba7a1be5c3d57eba0b19f",
       "source": "assets/blender/tankers/ship.concept.23.aussenpostentank.blend",
-      "source_part_count": 106
+      "source_part_count": 103
     },
     {
-      "bytes": 139268,
+      "bytes": 136528,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/tankers/ship.concept.23.aussenpostentank.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 30,
-      "sha256": "8c6061562c5aae4fd83964723f9a9a97217d0fef42977395fb13af45f2ab3409",
+      "sha256": "b4876faa9f68ab3101907bc46ce339c97752ff554ba965a173530f450335b4c6",
       "source": "assets/blender/tankers/ship.concept.23.aussenpostentank.blend",
-      "source_part_count": 63
+      "source_part_count": 61
     },
     {
       "bytes": 5888,
@@ -1149,12 +1146,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 264390,
+      "bytes": 264628,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.three_quarter.png",
       "review_state": "attached",
-      "sha256": "4baa7d506d68f60346e8db0bccc9bae113a0b7ecaf58463f9ee214b032811505",
+      "sha256": "ed3ddb32588cb9e5135dd36e9457cf01df05b0b8b62d6f9e8655d32ff56dbc2b",
       "source": [
         "assets/blender/tankers/ship.concept.23.aussenpostentank.blend"
       ],
@@ -1164,12 +1161,12 @@
       "width": 640
     },
     {
-      "bytes": 235024,
+      "bytes": 234795,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.side.png",
       "review_state": "attached",
-      "sha256": "7baf1a921a7e4f34ea130ac7ffeca66c895baf40f9fcb0956c475c1466e84dab",
+      "sha256": "7112cf0fd95dd1b9e75b03b68dc9043fe84d90448dee0ced3d48e13d3a5299b7",
       "source": [
         "assets/blender/tankers/ship.concept.23.aussenpostentank.blend"
       ],
@@ -1179,13 +1176,13 @@
       "width": 640
     },
     {
-      "bytes": 477006,
+      "bytes": 552768,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "1c712da8666f39e1bda8fc83a0afda529015874c2b51046aff8a9d981363ce6d",
+      "sha256": "8e04f7fe2a69d9f23ec24b0f3f8f96253f26dc72097ce9cae48a2ee67fe98b71",
       "source": [
         "assets/blender/tankers/ship.concept.23.aussenpostentank.blend"
       ],
@@ -1195,12 +1192,12 @@
       "width": 768
     },
     {
-      "bytes": 344752,
+      "bytes": 344201,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "f4e6961efdeb41fc2cf0b8fd7f46227726abdcab147558d8f6070f2dc4227a38",
+      "sha256": "3312ebe8356e59adf39b2129f56c8d87235e862dba0b9c9317b8ca519be723c9",
       "source": [
         "assets/blender/tankers/ship.concept.23.aussenpostentank.blend"
       ],
@@ -1248,7 +1245,7 @@
         "E0",
         "E1"
       ],
-      "bytes": 269684,
+      "bytes": 269710,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
@@ -1265,7 +1262,7 @@
       "height": 480,
       "path": "assets/previews/tankers/ship.concept.23.aussenpostentank.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "a18cc1f8ba011734ef11ec2a23121f71a2cbd2e75638b80e7a4cc65186b735ca",
+      "sha256": "0adc28a0652d6b46505a41703b943e1289eeb35e01fce61b2828c0050a53535c",
       "source": [
         "assets/blender/tankers/ship.concept.23.aussenpostentank.blend"
       ],
@@ -1525,14 +1522,14 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 338,
+    "separate_mesh_parts": 330,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
-    "unapplied_bevel_modifiers": 45,
+    "unapplied_bevel_modifiers": 42,
     "unapplied_recess_boolean_modifiers": 15,
-    "unapplied_triangulate_modifiers": 338
+    "unapplied_triangulate_modifiers": 330
   },
-  "source_sha256": "0994a2150821e1f5dcb5df96d36e98169914d64005afaedcc90b87471557981b",
+  "source_sha256": "d64c9ba896f465f6f7e65af6de99c8feb9e756f5268cd30aeb2c3169157934e7",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

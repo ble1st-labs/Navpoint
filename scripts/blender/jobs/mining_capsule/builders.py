@@ -85,8 +85,8 @@ def build_mining_ship(ctx):
         # 1. Single continuous sculpted hull (bow intake -> fixed command bridge -> flat capsule/T0 deck).
         fc.loft(ctx, lod, "HULL__MainBody", _main_hull_sections(), mat="gunmetal", bevel=0.06)
 
-        # Larger fixed multi-tier command bridge on the forward crest (NOT an escape pod!).
-        fc.integrated_visor(ctx, lod, "HULL__CommandBridge", -6.8, -2.8, 3.05, 4.48, 2.25, 2.95, glass_mat="sensor", brow_mat="dark_steel")
+        # Compact single-tier armored industrial bridge integrated into the forward crest (NOT an escape pod!).
+        fc.integrated_visor(ctx, lod, "HULL__CommandBridge", -6.8, -2.8, 3.70, 4.88, 1.95, 2.50, glass_mat="sensor", brow_mat="dark_steel", style="industrial")
 
         # Lower armored ventral keel spanning core hull (flat landing-safe underside).
         if lod != "LOD2":

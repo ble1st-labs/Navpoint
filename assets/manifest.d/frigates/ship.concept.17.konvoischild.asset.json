@@ -99,11 +99,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 182,
+        "contact_edges": 179,
         "contact_kind_counts": {
           "embedded_volume": 11,
           "surface_contact": 6,
-          "surface_intersection": 165
+          "surface_intersection": 162
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -127,11 +127,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 157,
+        "contact_edges": 154,
         "contact_kind_counts": {
           "embedded_volume": 10,
           "surface_contact": 6,
-          "surface_intersection": 141
+          "surface_intersection": 138
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -155,11 +155,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 76,
+        "contact_edges": 75,
         "contact_kind_counts": {
           "embedded_volume": 2,
           "surface_contact": 2,
-          "surface_intersection": 72
+          "surface_intersection": 71
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -255,11 +255,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 182,
+          "contact_edges": 179,
           "contact_kind_counts": {
             "embedded_volume": 11,
             "surface_contact": 6,
-            "surface_intersection": 165
+            "surface_intersection": 162
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -283,11 +283,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 157,
+          "contact_edges": 154,
           "contact_kind_counts": {
             "embedded_volume": 10,
             "surface_contact": 6,
-            "surface_intersection": 141
+            "surface_intersection": 138
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -311,11 +311,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 76,
+          "contact_edges": 75,
           "contact_kind_counts": {
             "embedded_volume": 2,
             "surface_contact": 2,
-            "surface_intersection": 72
+            "surface_intersection": 71
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -623,11 +623,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 120,
+          "contact_edges": 117,
           "contact_kind_counts": {
             "embedded_volume": 11,
             "surface_contact": 2,
-            "surface_intersection": 107
+            "surface_intersection": 104
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -651,11 +651,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 106,
+          "contact_edges": 103,
           "contact_kind_counts": {
             "embedded_volume": 9,
             "surface_contact": 2,
-            "surface_intersection": 95
+            "surface_intersection": 92
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -679,11 +679,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 52,
+          "contact_edges": 51,
           "contact_kind_counts": {
             "embedded_volume": 2,
             "surface_contact": 2,
-            "surface_intersection": 48
+            "surface_intersection": 47
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -741,7 +741,7 @@
     "sha256": "7760b1743b706b1687ae11f7404e523e3dc251decc26f08ff99f95e54cc7ac6b",
     "triangles": 36
   },
-  "content_hash": "2970b46171f3ed2d9adc099619882383da50ec09fe9621d9656fbf0dfa63cebc",
+  "content_hash": "1d3c7268b1402a1fe6fef12690f8e3f46e9a88d2c6cb6b68c281c4ec81f9454d",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -1036,21 +1036,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/frigates/ship.concept.17.konvoischild.lod0.glb",
-      "sha256": "2970b46171f3ed2d9adc099619882383da50ec09fe9621d9656fbf0dfa63cebc",
-      "triangles": 7112,
-      "vertices": 3744
+      "sha256": "1d3c7268b1402a1fe6fef12690f8e3f46e9a88d2c6cb6b68c281c4ec81f9454d",
+      "triangles": 7104,
+      "vertices": 3740
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/frigates/ship.concept.17.konvoischild.lod1.glb",
-      "sha256": "4e4e18b882dc97ec58ed3686425cb9f23c4fad6ee941c457785a7c7b92a12b56",
+      "sha256": "df1cf9b43574fea8f4bda41c3a2c06ac4a30bcaac6ef15b7fcf8dd56376d0ecf",
       "triangles": 3104,
       "vertices": 1712
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/frigates/ship.concept.17.konvoischild.lod2.glb",
-      "sha256": "4ceacfd34feadf22e469703098e17a7a35c00a2e6d0b336f345b73bfd7b7862a",
+      "sha256": "b5bb29b0d2394c04597024437a8435cd8fcbc7d759b3454f4626a39c7a494c7d",
       "triangles": 2208,
       "vertices": 1208
     }
@@ -1131,13 +1131,13 @@
   "output": "assets/runtime/frigates/ship.concept.17.konvoischild.lod0.glb",
   "outputs": [
     {
-      "bytes": 407480,
+      "bytes": 407244,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/frigates/ship.concept.17.konvoischild.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 37,
-      "sha256": "2970b46171f3ed2d9adc099619882383da50ec09fe9621d9656fbf0dfa63cebc",
+      "sha256": "1d3c7268b1402a1fe6fef12690f8e3f46e9a88d2c6cb6b68c281c4ec81f9454d",
       "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
       "source_part_count": 106
     },
@@ -1148,7 +1148,7 @@
       "path": "assets/runtime/frigates/ship.concept.17.konvoischild.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 37,
-      "sha256": "4e4e18b882dc97ec58ed3686425cb9f23c4fad6ee941c457785a7c7b92a12b56",
+      "sha256": "df1cf9b43574fea8f4bda41c3a2c06ac4a30bcaac6ef15b7fcf8dd56376d0ecf",
       "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
       "source_part_count": 92
     },
@@ -1159,7 +1159,7 @@
       "path": "assets/runtime/frigates/ship.concept.17.konvoischild.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 29,
-      "sha256": "4ceacfd34feadf22e469703098e17a7a35c00a2e6d0b336f345b73bfd7b7862a",
+      "sha256": "b5bb29b0d2394c04597024437a8435cd8fcbc7d759b3454f4626a39c7a494c7d",
       "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
       "source_part_count": 58
     },
@@ -1178,12 +1178,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 243764,
+      "bytes": 243525,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.three_quarter.png",
       "review_state": "attached",
-      "sha256": "4f1afb52e15a216cb3ca595871fe0ebf09b730feade9d2e63359e61383342905",
+      "sha256": "c96ac644582a37391aa1cdfc88d0c3d0dda98193c0d1d109820a712668e9c71d",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1193,12 +1193,12 @@
       "width": 640
     },
     {
-      "bytes": 214009,
+      "bytes": 213345,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.side.png",
       "review_state": "attached",
-      "sha256": "a136f228cdd5e9edf8b3fc552dedbfd536220324ef5163a7f2dd9bc227acaa79",
+      "sha256": "1b1c55ba2f788dfd519ab14f68d44b27e61b0913235c5b31340755be7f236f5a",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1214,7 +1214,7 @@
       "height": 512,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "91dc0e437615a20ee772182ce208ef2432521eff52e283f12bff1fa0d867b836",
+      "sha256": "e261b6c2f84b50edda43689d78fca62c70bc863cc9f02ab326ff5c3dc5330ac0",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1224,12 +1224,12 @@
       "width": 768
     },
     {
-      "bytes": 314658,
+      "bytes": 314240,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "5e2d2d12fb5ae4066d8020b93566d6ca891427011e69941b7b14759a7460cd06",
+      "sha256": "574cbcc83ba25052b44c52affebf05062048175f3483d701a39b137e89351175",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1277,7 +1277,7 @@
         "E0",
         "E1"
       ],
-      "bytes": 265458,
+      "bytes": 265087,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
@@ -1295,7 +1295,7 @@
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "454b63ffa0a22e2a778d9551537856f7787ae178174b2e488386b571795d6704",
+      "sha256": "55b47cd7cae29e9ae5b4ee289ea4cf40e176c3e2524422eeb160f41af2f907b5",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1668,7 +1668,7 @@
     "unapplied_recess_boolean_modifiers": 24,
     "unapplied_triangulate_modifiers": 317
   },
-  "source_sha256": "34ccafe0ad67d9b3186434852b8d51edbfe0d8104d94a96a7784216a2424000a",
+  "source_sha256": "ca9d33e82009b7a8fc65a7f593b2d1a0e96c1167c5e26270952adc410c195c7b",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

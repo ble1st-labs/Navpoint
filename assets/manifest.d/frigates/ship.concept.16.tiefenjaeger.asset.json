@@ -99,11 +99,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 184,
+        "contact_edges": 180,
         "contact_kind_counts": {
           "embedded_volume": 22,
           "surface_contact": 6,
-          "surface_intersection": 156
+          "surface_intersection": 152
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -127,11 +127,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 163,
+        "contact_edges": 159,
         "contact_kind_counts": {
           "embedded_volume": 17,
           "surface_contact": 6,
-          "surface_intersection": 140
+          "surface_intersection": 136
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -155,11 +155,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 88,
+        "contact_edges": 86,
         "contact_kind_counts": {
           "embedded_volume": 5,
           "surface_contact": 2,
-          "surface_intersection": 81
+          "surface_intersection": 79
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -255,11 +255,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 184,
+          "contact_edges": 180,
           "contact_kind_counts": {
             "embedded_volume": 22,
             "surface_contact": 6,
-            "surface_intersection": 156
+            "surface_intersection": 152
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -283,11 +283,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 163,
+          "contact_edges": 159,
           "contact_kind_counts": {
             "embedded_volume": 17,
             "surface_contact": 6,
-            "surface_intersection": 140
+            "surface_intersection": 136
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -311,11 +311,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 88,
+          "contact_edges": 86,
           "contact_kind_counts": {
             "embedded_volume": 5,
             "surface_contact": 2,
-            "surface_intersection": 81
+            "surface_intersection": 79
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -623,11 +623,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 121,
+          "contact_edges": 117,
           "contact_kind_counts": {
             "embedded_volume": 21,
             "surface_contact": 2,
-            "surface_intersection": 98
+            "surface_intersection": 94
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -651,11 +651,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 113,
+          "contact_edges": 109,
           "contact_kind_counts": {
             "embedded_volume": 17,
             "surface_contact": 2,
-            "surface_intersection": 94
+            "surface_intersection": 90
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -679,11 +679,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 64,
+          "contact_edges": 62,
           "contact_kind_counts": {
             "embedded_volume": 5,
             "surface_contact": 2,
-            "surface_intersection": 57
+            "surface_intersection": 55
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -741,7 +741,7 @@
     "sha256": "67206b7cfcc9fa8a8c3f0687c5bcd5246c8ab50a9c99ecaaf48160395fd532fa",
     "triangles": 36
   },
-  "content_hash": "4ac3d472a3b5d233498d03682e1be35de02fa363d822c0dcf274cf75c786a81d",
+  "content_hash": "7ce46bcb23e6c6495f60690de0b08f652f0f388fe4e3dbd5f3ade21fa0bd1484",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -1036,21 +1036,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod0.glb",
-      "sha256": "4ac3d472a3b5d233498d03682e1be35de02fa363d822c0dcf274cf75c786a81d",
-      "triangles": 6338,
-      "vertices": 3365
+      "sha256": "7ce46bcb23e6c6495f60690de0b08f652f0f388fe4e3dbd5f3ade21fa0bd1484",
+      "triangles": 6330,
+      "vertices": 3361
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod1.glb",
-      "sha256": "e109c02214939265cba5e11610f6a571f4bc499284693c74c3d0bcb3ffb2aa44",
+      "sha256": "a4ef7e7d96860029a6b7ea7cd51e4a7bcd9bd0ceeb2854c75d2ec76bccbad12e",
       "triangles": 2818,
       "vertices": 1581
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod2.glb",
-      "sha256": "e205f4847d7a85f0dd9ca0fc08e35963dc7dc7b4f7412b32d20f9a9821f2e60b",
+      "sha256": "f052445056f42d1c36dc2b3d500230585a910c02846d283d60909f875edfc55e",
       "triangles": 2006,
       "vertices": 1117
     }
@@ -1139,24 +1139,24 @@
   "output": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod0.glb",
   "outputs": [
     {
-      "bytes": 377304,
+      "bytes": 377016,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 40,
-      "sha256": "4ac3d472a3b5d233498d03682e1be35de02fa363d822c0dcf274cf75c786a81d",
+      "sha256": "7ce46bcb23e6c6495f60690de0b08f652f0f388fe4e3dbd5f3ade21fa0bd1484",
       "source": "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend",
       "source_part_count": 106
     },
     {
-      "bytes": 181580,
+      "bytes": 181576,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 40,
-      "sha256": "e109c02214939265cba5e11610f6a571f4bc499284693c74c3d0bcb3ffb2aa44",
+      "sha256": "a4ef7e7d96860029a6b7ea7cd51e4a7bcd9bd0ceeb2854c75d2ec76bccbad12e",
       "source": "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend",
       "source_part_count": 94
     },
@@ -1167,7 +1167,7 @@
       "path": "assets/runtime/frigates/ship.concept.16.tiefenjaeger.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 32,
-      "sha256": "e205f4847d7a85f0dd9ca0fc08e35963dc7dc7b4f7412b32d20f9a9821f2e60b",
+      "sha256": "f052445056f42d1c36dc2b3d500230585a910c02846d283d60909f875edfc55e",
       "source": "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend",
       "source_part_count": 61
     },
@@ -1186,12 +1186,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 242829,
+      "bytes": 242766,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.three_quarter.png",
       "review_state": "attached",
-      "sha256": "af5c6c7f7df071c0c868edeb8912209d9af61f8bbf4d8e90b2a28c65177c2929",
+      "sha256": "1cdcc3bf6795e0976a0545201a3edd9565a49d798de33fea41f960b6012bd708",
       "source": [
         "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
       ],
@@ -1201,12 +1201,12 @@
       "width": 640
     },
     {
-      "bytes": 213255,
+      "bytes": 213191,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.side.png",
       "review_state": "attached",
-      "sha256": "1341420b8c5d68c081deeed6aa6834690e25facc09fa38b8ce5fef923d70244a",
+      "sha256": "cf9c4cd1079a32be0c2137f5d2b09d7301794e37537c967040cb0a786e4601c0",
       "source": [
         "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
       ],
@@ -1216,13 +1216,13 @@
       "width": 640
     },
     {
-      "bytes": 575014,
+      "bytes": 590126,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "82b0ce252b0f553f23483ea00b0f8733e25110280f977ffc29963395dab1b4f6",
+      "sha256": "3549eb13d971baa0d709757b5a0cf87090b5d8d68de640a70bcc6a2a10ba70e8",
       "source": [
         "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
       ],
@@ -1232,12 +1232,12 @@
       "width": 768
     },
     {
-      "bytes": 316264,
+      "bytes": 315811,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "31a72cbe15b7fa3b032a81d0a9e2a911e65a059bdd96e1af8ba136621088f31b",
+      "sha256": "4db192396f85147e3ef589b1af023c393c013a5126ff0082d3c0b75f498c1710",
       "source": [
         "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
       ],
@@ -1285,7 +1285,7 @@
         "E0",
         "E1"
       ],
-      "bytes": 256283,
+      "bytes": 256120,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
@@ -1303,7 +1303,7 @@
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.16.tiefenjaeger.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "0c9825574eca081641da1014c64d30214049c6a297df4933b30d59e17bae4ea2",
+      "sha256": "10bc5853a7b9904d80e5a0fbc590a5122d22834159d5d3c08b882c2ff721948f",
       "source": [
         "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend"
       ],
@@ -1608,7 +1608,7 @@
     "unapplied_recess_boolean_modifiers": 18,
     "unapplied_triangulate_modifiers": 320
   },
-  "source_sha256": "86dcff2094a07019ebccf963f5b3f0af6f2a095225a600811d6a1efe66921d39",
+  "source_sha256": "5b008dbc1ccbcad320d21382a3adb1f94755c6d8e2ebf97a68559fa00884859b",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

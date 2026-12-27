@@ -33,7 +33,7 @@ def build_karawane_07(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="sand", bevel=0.07)
-        fc.integrated_visor(ctx, lod, "HULL__BowVisor", -28.8, -25.6, 2.75, 4.75, 2.2, 3.0, glass_mat="sensor", brow_mat="rust")
+        fc.integrated_visor(ctx, lod, "HULL__BowVisor", -28.8, -25.6, 2.75, 4.75, 2.2, 3.0, glass_mat="sensor", brow_mat="rust", style="industrial")
 
         # Three distinct chamfered armored cargo cars + ribbed red coupler rings!
         for idx, zc in enumerate((-13.0, 0.5, 14.0)):

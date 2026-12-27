@@ -32,7 +32,7 @@ def build_aussenpostentank_23(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="rust", bevel=0.08)
-        fc.integrated_visor(ctx, lod, "HULL__BowVisor", -31.2, -28.8, 3.45, 5.45, 2.8, 3.6, glass_mat="sensor", brow_mat="dark_steel")
+        fc.integrated_visor(ctx, lod, "HULL__BowVisor", -31.2, -28.8, 3.45, 5.45, 2.8, 3.6, glass_mat="sensor", brow_mat="dark_steel", style="industrial")
 
         # Signature tri-barrel pressure tanks — fully encased with armored end domes & dorsal shrouds!
         for idx, (tx, ty) in enumerate(((-6.9, 0.75), (6.9, 0.75), (0.0, 4.95))):
@@ -89,7 +89,7 @@ def build_tanker_24(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="steel", bevel=0.07)
-        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -22.2, -19.2, 2.95, 4.35, 2.1, 2.6, glass_mat="sensor", brow_mat="dark_steel")
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -22.2, -19.2, 2.95, 4.35, 2.1, 2.6, glass_mat="sensor", brow_mat="dark_steel", style="industrial")
 
         # Signature twin long parallel fuel cylinders + hazard transfer shoulders (raised above belly!).
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):

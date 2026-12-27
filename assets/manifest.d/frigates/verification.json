@@ -10,7 +10,7 @@
         "LOD0": {
           "max": [
             27.135000228881836,
-            19.515600204467773,
+            18.15479850769043,
             85.23359680175781
           ],
           "min": [
@@ -22,7 +22,7 @@
         "LOD1": {
           "max": [
             27.135000228881836,
-            19.515600204467773,
+            18.15479850769043,
             85.23359680175781
           ],
           "min": [
@@ -34,7 +34,7 @@
         "LOD2": {
           "max": [
             27.135000228881836,
-            18.106199264526367,
+            17.134199142456055,
             85.23359680175781
           ],
           "min": [
@@ -77,7 +77,7 @@
       },
       "source": "assets/blender/frigates/ship.concept.15.dauerwache.blend",
       "triangles": {
-        "LOD0": 7262,
+        "LOD0": 7254,
         "LOD1": 3178,
         "LOD2": 2294
       }
@@ -159,7 +159,7 @@
       },
       "source": "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend",
       "triangles": {
-        "LOD0": 6338,
+        "LOD0": 6330,
         "LOD1": 2818,
         "LOD2": 2006
       }
@@ -241,7 +241,7 @@
       },
       "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
       "triangles": {
-        "LOD0": 7112,
+        "LOD0": 7104,
         "LOD1": 3104,
         "LOD2": 2208
       }
@@ -413,7 +413,7 @@
     "ship.concept.15.dauerwache: LOD2 exported",
     "ship.concept.15.dauerwache: strictly decreasing positive LOD triangle counts",
     "ship.concept.15.dauerwache: primary output/content_hash",
-    "ship.concept.15.dauerwache: LOD0 within job working budget (800, 11400) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7262 (graybox deviations are reported, not hidden)",
+    "ship.concept.15.dauerwache: LOD0 within job working budget (800, 11400) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7254 (graybox deviations are reported, not hidden)",
     "ship.concept.15.dauerwache: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.15.dauerwache: collision is coarser than visible LOD0",
     "ship.concept.15.dauerwache: job-required source assembly LOD0/HULL__MainBody",
@@ -1367,7 +1367,7 @@
     "ship.concept.16.tiefenjaeger: LOD2 exported",
     "ship.concept.16.tiefenjaeger: strictly decreasing positive LOD triangle counts",
     "ship.concept.16.tiefenjaeger: primary output/content_hash",
-    "ship.concept.16.tiefenjaeger: LOD0 within job working budget (800, 10700) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6338 (graybox deviations are reported, not hidden)",
+    "ship.concept.16.tiefenjaeger: LOD0 within job working budget (800, 10700) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6330 (graybox deviations are reported, not hidden)",
     "ship.concept.16.tiefenjaeger: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.16.tiefenjaeger: collision is coarser than visible LOD0",
     "ship.concept.16.tiefenjaeger: job-required source assembly LOD0/HULL__MainBody",
@@ -2337,7 +2337,7 @@
     "ship.concept.17.konvoischild: LOD2 exported",
     "ship.concept.17.konvoischild: strictly decreasing positive LOD triangle counts",
     "ship.concept.17.konvoischild: primary output/content_hash",
-    "ship.concept.17.konvoischild: LOD0 within job working budget (800, 11900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7112 (graybox deviations are reported, not hidden)",
+    "ship.concept.17.konvoischild: LOD0 within job working budget (800, 11900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7104 (graybox deviations are reported, not hidden)",
     "ship.concept.17.konvoischild: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.17.konvoischild: collision is coarser than visible LOD0",
     "ship.concept.17.konvoischild: job-required source assembly LOD0/HULL__MainBody",
@@ -3158,17 +3158,17 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.15.dauerwache": {
-      "LOD0": 7262,
+      "LOD0": 7254,
       "LOD1": 3178,
       "LOD2": 2294
     },
     "ship.concept.16.tiefenjaeger": {
-      "LOD0": 6338,
+      "LOD0": 6330,
       "LOD1": 2818,
       "LOD2": 2006
     },
     "ship.concept.17.konvoischild": {
-      "LOD0": 7112,
+      "LOD0": 7104,
       "LOD1": 3104,
       "LOD2": 2208
     }

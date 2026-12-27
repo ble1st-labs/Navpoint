@@ -116,7 +116,7 @@ def build_hauler(ctx):
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="sand", bevel=0.08)
 
         # Integrated sloped cockpit visor sculpted right into the forward brow.
-        fc.integrated_visor(ctx, lod, "HULL__CockpitVisor", -25.4, -21.6, 3.45, 5.65, 2.4, 3.2, glass_mat="sensor", brow_mat="rust")
+        fc.integrated_visor(ctx, lod, "HULL__CockpitVisor", -25.4, -21.6, 3.45, 5.65, 2.4, 3.2, glass_mat="sensor", brow_mat="rust", style="industrial")
 
         # Stepped rust dorsal spine armor ribs & industrial piping along deck (clear of all 3 turret bays).
         fc.armor_ribs(ctx, lod, "HULL__SpineRib", 5.06, [-10.5, -2.0, 3.0, 15.0, 25.4], 5.1, thickness=0.38, depth=1.35, mat="rust")

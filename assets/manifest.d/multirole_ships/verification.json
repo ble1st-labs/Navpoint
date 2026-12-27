@@ -9,7 +9,7 @@
         "LOD0": {
           "max": [
             18.440000534057617,
-            6.927999973297119,
+            6.551400184631348,
             36.089599609375
           ],
           "min": [
@@ -21,7 +21,7 @@
         "LOD1": {
           "max": [
             18.440000534057617,
-            6.927999973297119,
+            6.551400184631348,
             36.089599609375
           ],
           "min": [
@@ -70,9 +70,9 @@
       },
       "source": "assets/blender/multirole_ships/ship.concept.13.wechselwerk.blend",
       "triangles": {
-        "LOD0": 4162,
-        "LOD1": 1854,
-        "LOD2": 1474
+        "LOD0": 3982,
+        "LOD1": 1802,
+        "LOD2": 1418
       }
     },
     {
@@ -85,7 +85,7 @@
         "LOD0": {
           "max": [
             19.030000686645508,
-            14.269200325012207,
+            12.032840728759766,
             56.45640182495117
           ],
           "min": [
@@ -97,7 +97,7 @@
         "LOD1": {
           "max": [
             19.030000686645508,
-            14.269200325012207,
+            12.032840728759766,
             56.45640182495117
           ],
           "min": [
@@ -109,7 +109,7 @@
         "LOD2": {
           "max": [
             19.030000686645508,
-            13.24839973449707,
+            12.032840728759766,
             56.45640182495117
           ],
           "min": [
@@ -148,9 +148,9 @@
       },
       "source": "assets/blender/multirole_ships/ship.concept.14.allrounder.blend",
       "triangles": {
-        "LOD0": 5666,
-        "LOD1": 2338,
-        "LOD2": 1630
+        "LOD0": 5474,
+        "LOD1": 2286,
+        "LOD2": 1574
       }
     }
   ],
@@ -304,7 +304,7 @@
     "ship.concept.13.wechselwerk: LOD2 exported",
     "ship.concept.13.wechselwerk: strictly decreasing positive LOD triangle counts",
     "ship.concept.13.wechselwerk: primary output/content_hash",
-    "ship.concept.13.wechselwerk: LOD0 within job working budget (600, 7200) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 4162 (graybox deviations are reported, not hidden)",
+    "ship.concept.13.wechselwerk: LOD0 within job working budget (600, 7200) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3982 (graybox deviations are reported, not hidden)",
     "ship.concept.13.wechselwerk: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.13.wechselwerk: collision is coarser than visible LOD0",
     "ship.concept.13.wechselwerk: job-required source assembly LOD0/HULL__MainBody",
@@ -833,7 +833,7 @@
     "ship.concept.14.allrounder: LOD2 exported",
     "ship.concept.14.allrounder: strictly decreasing positive LOD triangle counts",
     "ship.concept.14.allrounder: primary output/content_hash",
-    "ship.concept.14.allrounder: LOD0 within job working budget (600, 8100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5666 (graybox deviations are reported, not hidden)",
+    "ship.concept.14.allrounder: LOD0 within job working budget (600, 8100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5474 (graybox deviations are reported, not hidden)",
     "ship.concept.14.allrounder: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.14.allrounder: collision is coarser than visible LOD0",
     "ship.concept.14.allrounder: job-required source assembly LOD0/HULL__MainBody",
@@ -1422,14 +1422,14 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.13.wechselwerk": {
-      "LOD0": 4162,
-      "LOD1": 1854,
-      "LOD2": 1474
+      "LOD0": 3982,
+      "LOD1": 1802,
+      "LOD2": 1418
     },
     "ship.concept.14.allrounder": {
-      "LOD0": 5666,
-      "LOD1": 2338,
-      "LOD2": 1630
+      "LOD0": 5474,
+      "LOD1": 2286,
+      "LOD2": 1574
     }
   },
   "validator": "scripts/blender/validate.py",

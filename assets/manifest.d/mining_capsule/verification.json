@@ -10,7 +10,7 @@
         "LOD0": {
           "max": [
             18.479999542236328,
-            13.662659645080566,
+            11.618639945983887,
             54.97800064086914
           ],
           "min": [
@@ -22,7 +22,7 @@
         "LOD1": {
           "max": [
             18.479999542236328,
-            13.662659645080566,
+            11.618639945983887,
             54.97800064086914
           ],
           "min": [
@@ -34,7 +34,7 @@
         "LOD2": {
           "max": [
             18.479999542236328,
-            12.750320434570312,
+            10.995599746704102,
             54.97800064086914
           ],
           "min": [
@@ -72,9 +72,9 @@
       },
       "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
       "triangles": {
-        "LOD0": 5688,
-        "LOD1": 2536,
-        "LOD2": 1792
+        "LOD0": 5492,
+        "LOD1": 2484,
+        "LOD2": 1736
       }
     }
   ],
@@ -244,7 +244,7 @@
     "ship.concept.11.schuerfer: LOD2 exported",
     "ship.concept.11.schuerfer: strictly decreasing positive LOD triangle counts",
     "ship.concept.11.schuerfer: primary output/content_hash",
-    "ship.concept.11.schuerfer: LOD0 within job working budget (600, 11000) from design.md §3.1 and §7.1 mobile-first budget (110u medium catamaran + fixed command bridge + shared medium capsule); actual 5688 (graybox deviations are reported, not hidden)",
+    "ship.concept.11.schuerfer: LOD0 within job working budget (600, 11000) from design.md §3.1 and §7.1 mobile-first budget (110u medium catamaran + fixed command bridge + shared medium capsule); actual 5492 (graybox deviations are reported, not hidden)",
     "ship.concept.11.schuerfer: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.11.schuerfer: collision is coarser than visible LOD0",
     "ship.concept.11.schuerfer: job-required source assembly LOD0/HULL__MainBody",
@@ -839,9 +839,9 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.11.schuerfer": {
-      "LOD0": 5688,
-      "LOD1": 2536,
-      "LOD2": 1792
+      "LOD0": 5492,
+      "LOD1": 2484,
+      "LOD2": 1736
     }
   },
   "validator": "scripts/blender/validate.py",

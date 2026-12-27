@@ -74,9 +74,9 @@
       },
       "source": "assets/blender/construction_ships/ship.concept.01.werft.blend",
       "triangles": {
-        "LOD0": 8174,
-        "LOD1": 3194,
-        "LOD2": 2314
+        "LOD0": 7986,
+        "LOD1": 3142,
+        "LOD2": 2258
       }
     },
     {
@@ -90,7 +90,7 @@
         "LOD0": {
           "max": [
             25.354999542236328,
-            17.129199981689453,
+            14.693399429321289,
             65.10240173339844
           ],
           "min": [
@@ -102,7 +102,7 @@
         "LOD1": {
           "max": [
             25.354999542236328,
-            17.129199981689453,
+            14.693399429321289,
             65.10240173339844
           ],
           "min": [
@@ -114,7 +114,7 @@
         "LOD2": {
           "max": [
             25.354999542236328,
-            16.108400344848633,
+            14.693399429321289,
             65.10240173339844
           ],
           "min": [
@@ -153,9 +153,9 @@
       },
       "source": "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend",
       "triangles": {
-        "LOD0": 7416,
-        "LOD1": 3108,
-        "LOD2": 2096
+        "LOD0": 7228,
+        "LOD1": 3056,
+        "LOD2": 2040
       }
     },
     {
@@ -169,7 +169,7 @@
         "LOD0": {
           "max": [
             27.829999923706055,
-            17.44886016845703,
+            15.199399948120117,
             66.8624038696289
           ],
           "min": [
@@ -181,7 +181,7 @@
         "LOD1": {
           "max": [
             27.829999923706055,
-            17.44886016845703,
+            15.199399948120117,
             66.8624038696289
           ],
           "min": [
@@ -193,7 +193,7 @@
         "LOD2": {
           "max": [
             27.829999923706055,
-            16.472719192504883,
+            15.199399948120117,
             66.8624038696289
           ],
           "min": [
@@ -232,9 +232,9 @@
       },
       "source": "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend",
       "triangles": {
-        "LOD0": 6786,
-        "LOD1": 2830,
-        "LOD2": 2002
+        "LOD0": 6598,
+        "LOD1": 2778,
+        "LOD2": 1946
       }
     }
   ],
@@ -388,7 +388,7 @@
     "ship.concept.01.werft: LOD2 exported",
     "ship.concept.01.werft: strictly decreasing positive LOD triangle counts",
     "ship.concept.01.werft: primary output/content_hash",
-    "ship.concept.01.werft: LOD0 within job working budget (800, 11100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 8174 (graybox deviations are reported, not hidden)",
+    "ship.concept.01.werft: LOD0 within job working budget (800, 11100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7986 (graybox deviations are reported, not hidden)",
     "ship.concept.01.werft: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.01.werft: collision is coarser than visible LOD0",
     "ship.concept.01.werft: job-required source assembly LOD0/HULL__MainBody",
@@ -1171,7 +1171,7 @@
     "ship.concept.02.reparaturwerft: LOD2 exported",
     "ship.concept.02.reparaturwerft: strictly decreasing positive LOD triangle counts",
     "ship.concept.02.reparaturwerft: primary output/content_hash",
-    "ship.concept.02.reparaturwerft: LOD0 within job working budget (800, 11800) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7416 (graybox deviations are reported, not hidden)",
+    "ship.concept.02.reparaturwerft: LOD0 within job working budget (800, 11800) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7228 (graybox deviations are reported, not hidden)",
     "ship.concept.02.reparaturwerft: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.02.reparaturwerft: collision is coarser than visible LOD0",
     "ship.concept.02.reparaturwerft: job-required source assembly LOD0/HULL__MainBody",
@@ -1946,7 +1946,7 @@
     "ship.concept.03.bergungswerft: LOD2 exported",
     "ship.concept.03.bergungswerft: strictly decreasing positive LOD triangle counts",
     "ship.concept.03.bergungswerft: primary output/content_hash",
-    "ship.concept.03.bergungswerft: LOD0 within job working budget (800, 11100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6786 (graybox deviations are reported, not hidden)",
+    "ship.concept.03.bergungswerft: LOD0 within job working budget (800, 11100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6598 (graybox deviations are reported, not hidden)",
     "ship.concept.03.bergungswerft: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.03.bergungswerft: collision is coarser than visible LOD0",
     "ship.concept.03.bergungswerft: job-required source assembly LOD0/HULL__MainBody",
@@ -2596,19 +2596,19 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.01.werft": {
-      "LOD0": 8174,
-      "LOD1": 3194,
-      "LOD2": 2314
+      "LOD0": 7986,
+      "LOD1": 3142,
+      "LOD2": 2258
     },
     "ship.concept.02.reparaturwerft": {
-      "LOD0": 7416,
-      "LOD1": 3108,
-      "LOD2": 2096
+      "LOD0": 7228,
+      "LOD1": 3056,
+      "LOD2": 2040
     },
     "ship.concept.03.bergungswerft": {
-      "LOD0": 6786,
-      "LOD1": 2830,
-      "LOD2": 2002
+      "LOD0": 6598,
+      "LOD1": 2778,
+      "LOD2": 1946
     }
   },
   "validator": "scripts/blender/validate.py",

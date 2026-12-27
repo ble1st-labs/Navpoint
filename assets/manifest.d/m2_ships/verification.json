@@ -150,7 +150,7 @@
         "LOD0": {
           "max": [
             29.04199981689453,
-            21.6112003326416,
+            17.04159927368164,
             99.69960021972656
           ],
           "min": [
@@ -162,7 +162,7 @@
         "LOD1": {
           "max": [
             29.04199981689453,
-            21.6112003326416,
+            17.04159927368164,
             99.69960021972656
           ],
           "min": [
@@ -174,7 +174,7 @@
         "LOD2": {
           "max": [
             27.781414031982422,
-            19.95240020751953,
+            17.04159927368164,
             99.69960021972656
           ],
           "min": [
@@ -210,9 +210,9 @@
       },
       "source": "assets/blender/m2_ships/ship.m2.hauler.blend",
       "triangles": {
-        "LOD0": 6534,
-        "LOD1": 2838,
-        "LOD2": 1678
+        "LOD0": 6342,
+        "LOD1": 2786,
+        "LOD2": 1622
       }
     }
   ],
@@ -1057,7 +1057,7 @@
     "ship.m2.hauler: LOD2 exported",
     "ship.m2.hauler: strictly decreasing positive LOD triangle counts",
     "ship.m2.hauler: primary output/content_hash",
-    "ship.m2.hauler: LOD0 within job working budget (600, 13000) from design.md §3.1 and §7.1 mobile-first budget (incl. larger command bridge, shared large capsules, and 3x recessed 360° defense turrets); actual 6534 (graybox deviations are reported, not hidden)",
+    "ship.m2.hauler: LOD0 within job working budget (600, 13000) from design.md §3.1 and §7.1 mobile-first budget (incl. larger command bridge, shared large capsules, and 3x recessed 360° defense turrets); actual 6342 (graybox deviations are reported, not hidden)",
     "ship.m2.hauler: coarse collision AABB envelops visible LOD0 bounds",
     "ship.m2.hauler: collision is coarser than visible LOD0",
     "ship.m2.hauler: job-required source assembly LOD0/HULL__MainBody",
@@ -1508,9 +1508,9 @@
   "status": "failed",
   "triangle_summary": {
     "ship.m2.hauler": {
-      "LOD0": 6534,
-      "LOD1": 2838,
-      "LOD2": 1678
+      "LOD0": 6342,
+      "LOD1": 2786,
+      "LOD2": 1622
     },
     "ship.m2.standard": {
       "LOD0": 3702,

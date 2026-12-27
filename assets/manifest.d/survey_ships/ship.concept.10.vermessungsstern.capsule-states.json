@@ -27,11 +27,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 160,
+        "contact_edges": 154,
         "contact_kind_counts": {
           "embedded_volume": 8,
           "surface_contact": 8,
-          "surface_intersection": 144
+          "surface_intersection": 138
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -39,7 +39,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 96
+        "visible_parts": 93
       },
       "LOD1": {
         "base_bounds": {
@@ -55,11 +55,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 138,
+        "contact_edges": 132,
         "contact_kind_counts": {
           "embedded_volume": 8,
           "surface_contact": 8,
-          "surface_intersection": 122
+          "surface_intersection": 116
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -67,7 +67,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 84
+        "visible_parts": 81
       },
       "LOD2": {
         "base_bounds": {
@@ -83,11 +83,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 70,
+        "contact_edges": 66,
         "contact_kind_counts": {
           "embedded_volume": 2,
           "surface_contact": 4,
-          "surface_intersection": 64
+          "surface_intersection": 60
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -95,7 +95,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 53
+        "visible_parts": 51
       }
     },
     "review_state": "attached",
@@ -146,10 +146,7 @@
       "LOD0__HULL__MainBody",
       "LOD0__HULL__BridgeVisorBridgeDeck",
       "LOD0__HULL__BridgeVisorGlass",
-      "LOD0__HULL__BridgeVisorUpperDeck",
-      "LOD0__HULL__BridgeVisorUpperGlass",
-      "LOD0__HULL__BridgeVisorWingPort",
-      "LOD0__HULL__BridgeVisorWingStbd",
+      "LOD0__HULL__BridgeVisorBrow",
       "LOD0__HULL__BridgeVisorSensorBar",
       "LOD0__HULL__AsymArm",
       "LOD0__HULL__AsymLab",
@@ -365,11 +362,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 94,
+        "contact_edges": 88,
         "contact_kind_counts": {
           "embedded_volume": 8,
           "surface_contact": 4,
-          "surface_intersection": 82
+          "surface_intersection": 76
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -377,7 +374,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 68
+        "visible_parts": 65
       },
       "LOD1": {
         "base_bounds": {
@@ -393,11 +390,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 88,
+        "contact_edges": 82,
         "contact_kind_counts": {
           "embedded_volume": 8,
           "surface_contact": 4,
-          "surface_intersection": 76
+          "surface_intersection": 70
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -405,7 +402,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 64
+        "visible_parts": 61
       },
       "LOD2": {
         "base_bounds": {
@@ -421,11 +418,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 46,
+        "contact_edges": 42,
         "contact_kind_counts": {
           "embedded_volume": 2,
           "surface_contact": 4,
-          "surface_intersection": 40
+          "surface_intersection": 36
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -433,7 +430,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 37
+        "visible_parts": 35
       }
     },
     "review_state": "separated",

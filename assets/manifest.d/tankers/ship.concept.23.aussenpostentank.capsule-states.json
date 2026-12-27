@@ -27,11 +27,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 258,
+        "contact_edges": 251,
         "contact_kind_counts": {
           "embedded_volume": 48,
           "surface_contact": 4,
-          "surface_intersection": 206
+          "surface_intersection": 199
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -39,7 +39,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 114
+        "visible_parts": 111
       },
       "LOD1": {
         "base_bounds": {
@@ -55,11 +55,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 256,
+        "contact_edges": 249,
         "contact_kind_counts": {
           "embedded_volume": 46,
           "surface_contact": 4,
-          "surface_intersection": 206
+          "surface_intersection": 199
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -67,7 +67,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 106
+        "visible_parts": 103
       },
       "LOD2": {
         "base_bounds": {
@@ -83,10 +83,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 128,
+        "contact_edges": 125,
         "contact_kind_counts": {
           "embedded_volume": 9,
-          "surface_intersection": 119
+          "surface_intersection": 116
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -94,7 +94,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 63
+        "visible_parts": 61
       }
     },
     "review_state": "attached",
@@ -160,10 +160,7 @@
       "LOD0__HULL__MainBody",
       "LOD0__HULL__BowVisorBridgeDeck",
       "LOD0__HULL__BowVisorGlass",
-      "LOD0__HULL__BowVisorUpperDeck",
-      "LOD0__HULL__BowVisorUpperGlass",
-      "LOD0__HULL__BowVisorWingPort",
-      "LOD0__HULL__BowVisorWingStbd",
+      "LOD0__HULL__BowVisorBrow",
       "LOD0__HULL__BowVisorSensorBar",
       "LOD0__HULL__GiantTank_0",
       "LOD0__HULL__TankCapFwd_0",
@@ -397,10 +394,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 195,
+        "contact_edges": 188,
         "contact_kind_counts": {
           "embedded_volume": 47,
-          "surface_intersection": 148
+          "surface_intersection": 141
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -408,7 +405,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 86
+        "visible_parts": 83
       },
       "LOD1": {
         "base_bounds": {
@@ -424,10 +421,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 205,
+        "contact_edges": 198,
         "contact_kind_counts": {
           "embedded_volume": 45,
-          "surface_intersection": 160
+          "surface_intersection": 153
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -435,7 +432,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 86
+        "visible_parts": 83
       },
       "LOD2": {
         "base_bounds": {
@@ -451,10 +448,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 104,
+        "contact_edges": 101,
         "contact_kind_counts": {
           "embedded_volume": 9,
-          "surface_intersection": 95
+          "surface_intersection": 92
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -462,7 +459,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 47
+        "visible_parts": 45
       }
     },
     "review_state": "separated",

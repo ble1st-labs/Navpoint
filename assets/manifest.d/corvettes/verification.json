@@ -9,7 +9,7 @@
         "LOD0": {
           "max": [
             13.199999809265137,
-            8.429280281066895,
+            7.67140007019043,
             35.5807991027832
           ],
           "min": [
@@ -21,7 +21,7 @@
         "LOD1": {
           "max": [
             13.199999809265137,
-            8.429280281066895,
+            7.67140007019043,
             35.5807991027832
           ],
           "min": [
@@ -33,7 +33,7 @@
         "LOD2": {
           "max": [
             13.199999809265137,
-            7.858560085296631,
+            7.67140007019043,
             35.5807991027832
           ],
           "min": [
@@ -73,9 +73,9 @@
       },
       "source": "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend",
       "triangles": {
-        "LOD0": 3992,
-        "LOD1": 1756,
-        "LOD2": 1196
+        "LOD0": 3804,
+        "LOD1": 1704,
+        "LOD2": 1140
       }
     },
     {
@@ -87,7 +87,7 @@
         "LOD0": {
           "max": [
             14.717342376708984,
-            5.9191999435424805,
+            5.039999961853027,
             33.4911994934082
           ],
           "min": [
@@ -99,7 +99,7 @@
         "LOD1": {
           "max": [
             14.720000267028809,
-            5.9191999435424805,
+            5.039999961853027,
             33.4911994934082
           ],
           "min": [
@@ -111,7 +111,7 @@
         "LOD2": {
           "max": [
             14.720000267028809,
-            5.478400230407715,
+            5.039999961853027,
             33.4911994934082
           ],
           "min": [
@@ -149,9 +149,9 @@
       },
       "source": "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend",
       "triangles": {
-        "LOD0": 4364,
-        "LOD1": 1820,
-        "LOD2": 1336
+        "LOD0": 4168,
+        "LOD1": 1768,
+        "LOD2": 1280
       }
     },
     {
@@ -163,7 +163,7 @@
         "LOD0": {
           "max": [
             17.040000915527344,
-            4.975200176239014,
+            4.1194000244140625,
             31.055999755859375
           ],
           "min": [
@@ -175,7 +175,7 @@
         "LOD1": {
           "max": [
             17.040000915527344,
-            4.975200176239014,
+            4.1194000244140625,
             31.055999755859375
           ],
           "min": [
@@ -187,7 +187,7 @@
         "LOD2": {
           "max": [
             17.040000915527344,
-            4.53439998626709,
+            4.1194000244140625,
             31.055999755859375
           ],
           "min": [
@@ -225,9 +225,9 @@
       },
       "source": "assets/blender/corvettes/ship.concept.20.tarnessel.blend",
       "triangles": {
-        "LOD0": 3238,
-        "LOD1": 1398,
-        "LOD2": 1042
+        "LOD0": 3058,
+        "LOD1": 1346,
+        "LOD2": 986
       }
     }
   ],
@@ -365,7 +365,7 @@
     "ship.concept.18.kuestenschwarm: LOD2 exported",
     "ship.concept.18.kuestenschwarm: strictly decreasing positive LOD triangle counts",
     "ship.concept.18.kuestenschwarm: primary output/content_hash",
-    "ship.concept.18.kuestenschwarm: LOD0 within job working budget (600, 6600) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3992 (graybox deviations are reported, not hidden)",
+    "ship.concept.18.kuestenschwarm: LOD0 within job working budget (600, 6600) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3804 (graybox deviations are reported, not hidden)",
     "ship.concept.18.kuestenschwarm: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.18.kuestenschwarm: collision is coarser than visible LOD0",
     "ship.concept.18.kuestenschwarm: job-required source assembly LOD0/HULL__MainBody",
@@ -1060,7 +1060,7 @@
     "ship.concept.19.kuestenspeer: LOD2 exported",
     "ship.concept.19.kuestenspeer: strictly decreasing positive LOD triangle counts",
     "ship.concept.19.kuestenspeer: primary output/content_hash",
-    "ship.concept.19.kuestenspeer: LOD0 within job working budget (600, 6200) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 4364 (graybox deviations are reported, not hidden)",
+    "ship.concept.19.kuestenspeer: LOD0 within job working budget (600, 6200) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 4168 (graybox deviations are reported, not hidden)",
     "ship.concept.19.kuestenspeer: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.19.kuestenspeer: collision is coarser than visible LOD0",
     "ship.concept.19.kuestenspeer: job-required source assembly LOD0/HULL__MainBody",
@@ -1639,7 +1639,7 @@
     "ship.concept.20.tarnessel: LOD2 exported",
     "ship.concept.20.tarnessel: strictly decreasing positive LOD triangle counts",
     "ship.concept.20.tarnessel: primary output/content_hash",
-    "ship.concept.20.tarnessel: LOD0 within job working budget (500, 6000) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3238 (graybox deviations are reported, not hidden)",
+    "ship.concept.20.tarnessel: LOD0 within job working budget (500, 6000) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3058 (graybox deviations are reported, not hidden)",
     "ship.concept.20.tarnessel: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.20.tarnessel: collision is coarser than visible LOD0",
     "ship.concept.20.tarnessel: job-required source assembly LOD0/HULL__MainBody",
@@ -2109,19 +2109,19 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.18.kuestenschwarm": {
-      "LOD0": 3992,
-      "LOD1": 1756,
-      "LOD2": 1196
+      "LOD0": 3804,
+      "LOD1": 1704,
+      "LOD2": 1140
     },
     "ship.concept.19.kuestenspeer": {
-      "LOD0": 4364,
-      "LOD1": 1820,
-      "LOD2": 1336
+      "LOD0": 4168,
+      "LOD1": 1768,
+      "LOD2": 1280
     },
     "ship.concept.20.tarnessel": {
-      "LOD0": 3238,
-      "LOD1": 1398,
-      "LOD2": 1042
+      "LOD0": 3058,
+      "LOD1": 1346,
+      "LOD2": 986
     }
   },
   "validator": "scripts/blender/validate.py",

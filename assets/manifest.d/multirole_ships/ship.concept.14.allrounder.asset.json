@@ -89,7 +89,7 @@
         "base_bounds": {
           "max": [
             19.030000686645508,
-            14.269200325012207,
+            12.032840728759766,
             56.45640182495117
           ],
           "min": [
@@ -99,11 +99,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 158,
+        "contact_edges": 152,
         "contact_kind_counts": {
           "embedded_volume": 10,
           "surface_contact": 7,
-          "surface_intersection": 141
+          "surface_intersection": 135
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -111,13 +111,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 95
+        "visible_parts": 92
       },
       "LOD1": {
         "base_bounds": {
           "max": [
             19.030000686645508,
-            14.269200325012207,
+            12.032840728759766,
             56.45640182495117
           ],
           "min": [
@@ -127,11 +127,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 138,
+        "contact_edges": 132,
         "contact_kind_counts": {
           "embedded_volume": 10,
           "surface_contact": 7,
-          "surface_intersection": 121
+          "surface_intersection": 115
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -139,13 +139,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 83
+        "visible_parts": 80
       },
       "LOD2": {
         "base_bounds": {
           "max": [
             19.030000686645508,
-            13.24839973449707,
+            12.032840728759766,
             56.45640182495117
           ],
           "min": [
@@ -155,11 +155,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 65,
+        "contact_edges": 61,
         "contact_kind_counts": {
           "embedded_volume": 2,
           "surface_contact": 3,
-          "surface_intersection": 60
+          "surface_intersection": 56
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -167,7 +167,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 50
+        "visible_parts": 48
       }
     },
     "schema_version": 1,
@@ -178,7 +178,7 @@
     "COLLISION": {
       "max": [
         20.020000457763672,
-        14.349200248718262,
+        12.760000228881836,
         56.53640365600586
       ],
       "min": [
@@ -190,7 +190,7 @@
     "LOD0": {
       "max": [
         19.030000686645508,
-        14.269200325012207,
+        12.032840728759766,
         56.45640182495117
       ],
       "min": [
@@ -202,7 +202,7 @@
     "LOD1": {
       "max": [
         19.030000686645508,
-        14.269200325012207,
+        12.032840728759766,
         56.45640182495117
       ],
       "min": [
@@ -214,7 +214,7 @@
     "LOD2": {
       "max": [
         19.030000686645508,
-        13.24839973449707,
+        12.032840728759766,
         56.45640182495117
       ],
       "min": [
@@ -245,7 +245,7 @@
           "base_bounds": {
             "max": [
               19.030000686645508,
-              14.269200325012207,
+              12.032840728759766,
               56.45640182495117
             ],
             "min": [
@@ -255,11 +255,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 158,
+          "contact_edges": 152,
           "contact_kind_counts": {
             "embedded_volume": 10,
             "surface_contact": 7,
-            "surface_intersection": 141
+            "surface_intersection": 135
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -267,13 +267,13 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 95
+          "visible_parts": 92
         },
         "LOD1": {
           "base_bounds": {
             "max": [
               19.030000686645508,
-              14.269200325012207,
+              12.032840728759766,
               56.45640182495117
             ],
             "min": [
@@ -283,11 +283,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 138,
+          "contact_edges": 132,
           "contact_kind_counts": {
             "embedded_volume": 10,
             "surface_contact": 7,
-            "surface_intersection": 121
+            "surface_intersection": 115
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -295,13 +295,13 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 83
+          "visible_parts": 80
         },
         "LOD2": {
           "base_bounds": {
             "max": [
               19.030000686645508,
-              13.24839973449707,
+              12.032840728759766,
               56.45640182495117
             ],
             "min": [
@@ -311,11 +311,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 65,
+          "contact_edges": 61,
           "contact_kind_counts": {
             "embedded_volume": 2,
             "surface_contact": 3,
-            "surface_intersection": 60
+            "surface_intersection": 56
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -323,7 +323,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 50
+          "visible_parts": 48
         }
       },
       "review_state": "attached",
@@ -374,10 +374,7 @@
         "LOD0__HULL__MainBody",
         "LOD0__HULL__BridgeVisorBridgeDeck",
         "LOD0__HULL__BridgeVisorGlass",
-        "LOD0__HULL__BridgeVisorUpperDeck",
-        "LOD0__HULL__BridgeVisorUpperGlass",
-        "LOD0__HULL__BridgeVisorWingPort",
-        "LOD0__HULL__BridgeVisorWingStbd",
+        "LOD0__HULL__BridgeVisorBrow",
         "LOD0__HULL__BridgeVisorSensorBar",
         "LOD0__HULL__CassettePort",
         "LOD0__HULL__LockClampPort_F",
@@ -487,7 +484,7 @@
         "bounds": {
           "max": [
             20.020000457763672,
-            14.349200248718262,
+            12.760000228881836,
             56.53640365600586
           ],
           "min": [
@@ -512,7 +509,7 @@
         "bounds": {
           "max": [
             20.020000457763672,
-            14.349200248718262,
+            12.760000228881836,
             56.53640365600586
           ],
           "min": [
@@ -582,7 +579,7 @@
           "base_bounds": {
             "max": [
               19.030000686645508,
-              14.269200325012207,
+              12.032840728759766,
               56.45640182495117
             ],
             "min": [
@@ -592,11 +589,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 92,
+          "contact_edges": 86,
           "contact_kind_counts": {
             "embedded_volume": 10,
             "surface_contact": 3,
-            "surface_intersection": 79
+            "surface_intersection": 73
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -604,13 +601,13 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 67
+          "visible_parts": 64
         },
         "LOD1": {
           "base_bounds": {
             "max": [
               19.030000686645508,
-              14.269200325012207,
+              12.032840728759766,
               56.45640182495117
             ],
             "min": [
@@ -620,11 +617,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 88,
+          "contact_edges": 82,
           "contact_kind_counts": {
             "embedded_volume": 10,
             "surface_contact": 3,
-            "surface_intersection": 75
+            "surface_intersection": 69
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -632,13 +629,13 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 63
+          "visible_parts": 60
         },
         "LOD2": {
           "base_bounds": {
             "max": [
               19.030000686645508,
-              13.24839973449707,
+              12.032840728759766,
               56.45640182495117
             ],
             "min": [
@@ -648,11 +645,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 41,
+          "contact_edges": 37,
           "contact_kind_counts": {
             "embedded_volume": 2,
             "surface_contact": 3,
-            "surface_intersection": 36
+            "surface_intersection": 32
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -660,7 +657,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 34
+          "visible_parts": 32
         }
       },
       "review_state": "separated",
@@ -707,10 +704,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/multirole_ships/ship.concept.14.allrounder_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "39216e0ad1c80993490e403b8e680c694c8ec8e790bfc53847ce5e4ae5c15060",
+    "sha256": "8ae0484466225c0b95a6681944e1e328b0ad0c489f54c34c7f4ca27bb5efb714",
     "triangles": 36
   },
-  "content_hash": "a567b5e3a7c63204036f57cadb77f4dce364eb8c553e1c0539b8b6820e15c604",
+  "content_hash": "2ef9356b6dce14690bc5b5cb7bac469cfb55bc4eae060fe81e27989b21545848",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -897,23 +894,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/multirole_ships/ship.concept.14.allrounder.lod0.glb",
-      "sha256": "a567b5e3a7c63204036f57cadb77f4dce364eb8c553e1c0539b8b6820e15c604",
-      "triangles": 5666,
-      "vertices": 3015
+      "sha256": "2ef9356b6dce14690bc5b5cb7bac469cfb55bc4eae060fe81e27989b21545848",
+      "triangles": 5474,
+      "vertices": 2913
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/multirole_ships/ship.concept.14.allrounder.lod1.glb",
-      "sha256": "bc1a6323a5fd9d0fce0ff2fbd43442be497e99624fd71f7c3e210943ba7a32d8",
-      "triangles": 2338,
-      "vertices": 1327
+      "sha256": "2e1d9c7343d478e411aaeb0c110f368bb5d143d0acb48e129e8028e640ce6bc4",
+      "triangles": 2286,
+      "vertices": 1295
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/multirole_ships/ship.concept.14.allrounder.lod2.glb",
-      "sha256": "a5cc994bbe8e6414aabfbe72d77577cfb6ea5ccd3bfb1bd18c3b17578693c79b",
-      "triangles": 1630,
-      "vertices": 911
+      "sha256": "87fa8aefeb38a6b44112af0db21eb5e9b8029510a632bd57026ce2ede4b3cd14",
+      "triangles": 1574,
+      "vertices": 879
     }
   },
   "materials": {
@@ -1008,37 +1005,37 @@
   "output": "assets/runtime/multirole_ships/ship.concept.14.allrounder.lod0.glb",
   "outputs": [
     {
-      "bytes": 348312,
+      "bytes": 337268,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/multirole_ships/ship.concept.14.allrounder.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 36,
-      "sha256": "a567b5e3a7c63204036f57cadb77f4dce364eb8c553e1c0539b8b6820e15c604",
+      "sha256": "2ef9356b6dce14690bc5b5cb7bac469cfb55bc4eae060fe81e27989b21545848",
       "source": "assets/blender/multirole_ships/ship.concept.14.allrounder.blend",
-      "source_part_count": 95
+      "source_part_count": 92
     },
     {
-      "bytes": 156844,
+      "bytes": 154316,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/multirole_ships/ship.concept.14.allrounder.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 36,
-      "sha256": "bc1a6323a5fd9d0fce0ff2fbd43442be497e99624fd71f7c3e210943ba7a32d8",
+      "sha256": "2e1d9c7343d478e411aaeb0c110f368bb5d143d0acb48e129e8028e640ce6bc4",
       "source": "assets/blender/multirole_ships/ship.concept.14.allrounder.blend",
-      "source_part_count": 83
+      "source_part_count": 80
     },
     {
-      "bytes": 115172,
+      "bytes": 112624,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/multirole_ships/ship.concept.14.allrounder.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 29,
-      "sha256": "a5cc994bbe8e6414aabfbe72d77577cfb6ea5ccd3bfb1bd18c3b17578693c79b",
+      "sha256": "87fa8aefeb38a6b44112af0db21eb5e9b8029510a632bd57026ce2ede4b3cd14",
       "source": "assets/blender/multirole_ships/ship.concept.14.allrounder.blend",
-      "source_part_count": 50
+      "source_part_count": 48
     },
     {
       "bytes": 5864,
@@ -1047,7 +1044,7 @@
       "path": "assets/runtime/multirole_ships/ship.concept.14.allrounder_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 3,
-      "sha256": "39216e0ad1c80993490e403b8e680c694c8ec8e790bfc53847ce5e4ae5c15060",
+      "sha256": "8ae0484466225c0b95a6681944e1e328b0ad0c489f54c34c7f4ca27bb5efb714",
       "source": "assets/blender/multirole_ships/ship.concept.14.allrounder.blend",
       "source_part_count": 3
     }
@@ -1055,12 +1052,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 256001,
+      "bytes": 255679,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/multirole_ships/ship.concept.14.allrounder.three_quarter.png",
       "review_state": "attached",
-      "sha256": "a8a0b8b996eb4a31b3c3fbdb8e5ac63dec7251fa36763e658e0fd75e8f82d769",
+      "sha256": "0dc3b17516f4f0f6900742f2df74f8df0582f5533d447f8a3b11eaa9dc6d2459",
       "source": [
         "assets/blender/multirole_ships/ship.concept.14.allrounder.blend"
       ],
@@ -1070,12 +1067,12 @@
       "width": 640
     },
     {
-      "bytes": 225330,
+      "bytes": 225575,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/multirole_ships/ship.concept.14.allrounder.side.png",
       "review_state": "attached",
-      "sha256": "0863c8b2b8826e7989b3b1924d8693d7a2eed469da838a48932dbff4e8b12580",
+      "sha256": "b3bdfa6624168e83e49846275b0cc65772211f0531cb10a51b1b0d1e213eb51c",
       "source": [
         "assets/blender/multirole_ships/ship.concept.14.allrounder.blend"
       ],
@@ -1085,13 +1082,13 @@
       "width": 640
     },
     {
-      "bytes": 525505,
+      "bytes": 543776,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/multirole_ships/ship.concept.14.allrounder.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "c62ed62ee1ce850b3c909fce0e25e495e395e93b08f73dda818387e54af017ed",
+      "sha256": "06129b721c7bdf97808abc505cafdc6073496843ad4991cac7c020fec94e11e6",
       "source": [
         "assets/blender/multirole_ships/ship.concept.14.allrounder.blend"
       ],
@@ -1101,12 +1098,12 @@
       "width": 768
     },
     {
-      "bytes": 332500,
+      "bytes": 331059,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/multirole_ships/ship.concept.14.allrounder.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "88ba6cd6777dd8fb4a3833258e0399003557c0c3ba78afa5011963f21baf8b06",
+      "sha256": "5c7f160048933f1c4f039737203cd3438eb698f4a7096944efddf3bf9039290f",
       "source": [
         "assets/blender/multirole_ships/ship.concept.14.allrounder.blend"
       ],
@@ -1116,13 +1113,13 @@
       "width": 768
     },
     {
-      "bytes": 199882,
+      "bytes": 199232,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/multirole_ships/ship.concept.14.allrounder.debug_collision.png",
       "review_state": "attached",
-      "sha256": "1ee0dcdf99a049197c411c4f3f4371b5b3d8b7fbcc05128fc5d97384688ec87f",
+      "sha256": "06cdbc63f4bc4d19e05b735fdf37f9228d43fd5ef1f789d97e16a69324167de5",
       "source": [
         "assets/blender/multirole_ships/ship.concept.14.allrounder.blend"
       ],
@@ -1133,13 +1130,13 @@
       "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
     },
     {
-      "bytes": 195535,
+      "bytes": 195405,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/multirole_ships/ship.concept.14.allrounder.debug_collision_separated.png",
       "review_state": "separated",
-      "sha256": "3bebaf84c7a57391e5f72dfe726c04ef8aa9868f836949492e89330bf7579a73",
+      "sha256": "332599b1366d1b22c2f5f0d1e54234b944ea6376f46425e7e988c9970cd1a16a",
       "source": [
         "assets/blender/multirole_ships/ship.concept.14.allrounder.blend"
       ],
@@ -1154,7 +1151,7 @@
         "E0",
         "E1"
       ],
-      "bytes": 254538,
+      "bytes": 253951,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
@@ -1168,7 +1165,7 @@
       "height": 480,
       "path": "assets/previews/multirole_ships/ship.concept.14.allrounder.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "9397ccc3c8c8eb7e5dd069b15199a9053d7ce1dd07298b427f81d12edc2dea88",
+      "sha256": "7aa4156cd1f45b3f7b74f635af1e5143656402d4c44114023f3c1794250a86b5",
       "source": [
         "assets/blender/multirole_ships/ship.concept.14.allrounder.blend"
       ],
@@ -1382,14 +1379,14 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 273,
+    "separate_mesh_parts": 265,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
-    "unapplied_bevel_modifiers": 53,
+    "unapplied_bevel_modifiers": 50,
     "unapplied_recess_boolean_modifiers": 12,
-    "unapplied_triangulate_modifiers": 273
+    "unapplied_triangulate_modifiers": 265
   },
-  "source_sha256": "074768bceb32269a306cf06a074aea457d65db8443a870e863fe1f8c605cc3d0",
+  "source_sha256": "488a105c9c2175747e2c1398b1cdcd87e6505d7ed37b3bec144944d50bfc041f",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

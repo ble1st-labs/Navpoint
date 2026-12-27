@@ -173,11 +173,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 334,
+            "contact_edges": 331,
             "contact_kind_counts": {
               "embedded_volume": 19,
               "surface_contact": 13,
-              "surface_intersection": 302
+              "surface_intersection": 299
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -201,11 +201,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 302,
+            "contact_edges": 299,
             "contact_kind_counts": {
               "embedded_volume": 19,
               "surface_contact": 14,
-              "surface_intersection": 269
+              "surface_intersection": 266
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -229,11 +229,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 154,
+            "contact_edges": 153,
             "contact_kind_counts": {
               "embedded_volume": 9,
               "surface_contact": 6,
-              "surface_intersection": 139
+              "surface_intersection": 138
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -329,11 +329,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 334,
+              "contact_edges": 331,
               "contact_kind_counts": {
                 "embedded_volume": 19,
                 "surface_contact": 13,
-                "surface_intersection": 302
+                "surface_intersection": 299
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -357,11 +357,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 302,
+              "contact_edges": 299,
               "contact_kind_counts": {
                 "embedded_volume": 19,
                 "surface_contact": 14,
-                "surface_intersection": 269
+                "surface_intersection": 266
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -385,11 +385,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 154,
+              "contact_edges": 153,
               "contact_kind_counts": {
                 "embedded_volume": 9,
                 "surface_contact": 6,
-                "surface_intersection": 139
+                "surface_intersection": 138
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -773,11 +773,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 209,
+              "contact_edges": 206,
               "contact_kind_counts": {
                 "embedded_volume": 18,
                 "surface_contact": 5,
-                "surface_intersection": 186
+                "surface_intersection": 183
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -801,11 +801,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 202,
+              "contact_edges": 199,
               "contact_kind_counts": {
                 "embedded_volume": 19,
                 "surface_contact": 6,
-                "surface_intersection": 177
+                "surface_intersection": 174
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -829,11 +829,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 106,
+              "contact_edges": 105,
               "contact_kind_counts": {
                 "embedded_volume": 9,
                 "surface_contact": 6,
-                "surface_intersection": 91
+                "surface_intersection": 90
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -907,7 +907,7 @@
         "sha256": "8df0bbdc649aa2fb199ce78df5a7e79509b63fc9b6ec3460da532b5bab1659bd",
         "triangles": 60
       },
-      "content_hash": "2e7df6de6dd2ae79cc258d1927ffef6c1d91c63b3ab54f5a1c0a1ca5aa8f9d23",
+      "content_hash": "334092d7efd22219ce0a24a875cb89108f82f5291ea16d202dd0c67d9b778a6a",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -1364,21 +1364,21 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/destroyers/ship.concept.27.luftschild.lod0.glb",
-          "sha256": "2e7df6de6dd2ae79cc258d1927ffef6c1d91c63b3ab54f5a1c0a1ca5aa8f9d23",
+          "sha256": "334092d7efd22219ce0a24a875cb89108f82f5291ea16d202dd0c67d9b778a6a",
           "triangles": 10616,
           "vertices": 5616
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/destroyers/ship.concept.27.luftschild.lod1.glb",
-          "sha256": "b125a394babdcb239efb9a546c1717eff35152f760a247c2d56395a09c1867c5",
+          "sha256": "63fc8c25995431cc826adf71004da129508e7cc5302fbfc9f3efe3dd6deb594c",
           "triangles": 4844,
           "vertices": 2686
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/destroyers/ship.concept.27.luftschild.lod2.glb",
-          "sha256": "0a40d1a568b129b5d1e9dc031d142fb0b9d828a730f7942b6c6997fd3e84c746",
+          "sha256": "b2fc19e6e0b85fed2ce21cca5bae9da09066e5a5b4be6a16a9f553dbf11fedb5",
           "triangles": 3340,
           "vertices": 1838
         }
@@ -1468,35 +1468,35 @@
       "output": "assets/runtime/destroyers/ship.concept.27.luftschild.lod0.glb",
       "outputs": [
         {
-          "bytes": 599468,
+          "bytes": 599656,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/destroyers/ship.concept.27.luftschild.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 61,
-          "sha256": "2e7df6de6dd2ae79cc258d1927ffef6c1d91c63b3ab54f5a1c0a1ca5aa8f9d23",
+          "sha256": "334092d7efd22219ce0a24a875cb89108f82f5291ea16d202dd0c67d9b778a6a",
           "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
           "source_part_count": 170
         },
         {
-          "bytes": 292956,
+          "bytes": 293052,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/destroyers/ship.concept.27.luftschild.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 61,
-          "sha256": "b125a394babdcb239efb9a546c1717eff35152f760a247c2d56395a09c1867c5",
+          "sha256": "63fc8c25995431cc826adf71004da129508e7cc5302fbfc9f3efe3dd6deb594c",
           "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
           "source_part_count": 148
         },
         {
-          "bytes": 211912,
+          "bytes": 212004,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/destroyers/ship.concept.27.luftschild.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 49,
-          "sha256": "0a40d1a568b129b5d1e9dc031d142fb0b9d828a730f7942b6c6997fd3e84c746",
+          "sha256": "b2fc19e6e0b85fed2ce21cca5bae9da09066e5a5b4be6a16a9f553dbf11fedb5",
           "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
           "source_part_count": 92
         },
@@ -1515,12 +1515,12 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 260564,
+          "bytes": 260105,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/destroyers/ship.concept.27.luftschild.three_quarter.png",
           "review_state": "attached",
-          "sha256": "f4a920df0f3c70df5e977ee0a07a906310cd2867809bf191d2ab946867556506",
+          "sha256": "e4d34e5d578d23d27a68cb0e33363e8a230a548804f5acbb80189b32f3f676ad",
           "source": [
             "assets/blender/destroyers/ship.concept.27.luftschild.blend"
           ],
@@ -1530,12 +1530,12 @@
           "width": 640
         },
         {
-          "bytes": 219851,
+          "bytes": 219747,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/destroyers/ship.concept.27.luftschild.side.png",
           "review_state": "attached",
-          "sha256": "e77c72abacdb0b22e85b1df0cc171f6f8fed0fea76320a952dae65fa0afa4a8b",
+          "sha256": "8f8e002a6a06955bfc593b1fbc926ac37025e1cd8cd8fcd7809bbca4feebd4ce",
           "source": [
             "assets/blender/destroyers/ship.concept.27.luftschild.blend"
           ],
@@ -1545,13 +1545,13 @@
           "width": 640
         },
         {
-          "bytes": 723110,
+          "bytes": 723122,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
           "height": 512,
           "path": "assets/previews/destroyers/ship.concept.27.luftschild.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "06953f6b32ff5c054f674c414cb392c02963543b12145b5903eab7e2db483194",
+          "sha256": "d20c6c2a3c0a70ea2feeabf21c05e4e18840e3b3b183868cef7b196e9cb56798",
           "source": [
             "assets/blender/destroyers/ship.concept.27.luftschild.blend"
           ],
@@ -1561,12 +1561,12 @@
           "width": 768
         },
         {
-          "bytes": 339148,
+          "bytes": 338697,
           "collision_display": "not_included",
           "height": 512,
           "path": "assets/previews/destroyers/ship.concept.27.luftschild.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "511c3b9e51a359d822a4ab57380e3cbabaa4e52a5a4e5310fe9f63614cd1ffe0",
+          "sha256": "42e368883b79fc06f28d4f0a4ba24fcc4533cd96375c3839010b2f440feea766",
           "source": [
             "assets/blender/destroyers/ship.concept.27.luftschild.blend"
           ],
@@ -1616,7 +1616,7 @@
             "E2",
             "E3"
           ],
-          "bytes": 287442,
+          "bytes": 287231,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
           "hardpoint_labels": [
@@ -1640,7 +1640,7 @@
           "height": 480,
           "path": "assets/previews/destroyers/ship.concept.27.luftschild.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "a1dbcf04f80b34653bf285195af79595f4020e0e06516918eb4b77c8f65f92e7",
+          "sha256": "1a71056722bde2821cf95f47e36163c14e89b30ee254b0ce4226395908b5e79b",
           "source": [
             "assets/blender/destroyers/ship.concept.27.luftschild.blend"
           ],
@@ -2191,7 +2191,7 @@
         "unapplied_recess_boolean_modifiers": 36,
         "unapplied_triangulate_modifiers": 515
       },
-      "source_sha256": "ba94d9995ddde3cadcec75093b38349760ccad09a4945bc7b74bb0dbc37abefd",
+      "source_sha256": "c92cb1dfa13b0976faaa06f7577cd004f6e9653acaa7462d6e91d85628197e99",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -2364,7 +2364,7 @@
             "base_bounds": {
               "max": [
                 36.150001525878906,
-                26.37299919128418,
+                24.60900115966797,
                 118.7760009765625
               ],
               "min": [
@@ -2374,11 +2374,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 320,
+            "contact_edges": 317,
             "contact_kind_counts": {
               "embedded_volume": 13,
               "surface_contact": 12,
-              "surface_intersection": 295
+              "surface_intersection": 292
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -2392,7 +2392,7 @@
             "base_bounds": {
               "max": [
                 36.150001525878906,
-                26.37299919128418,
+                24.60900115966797,
                 118.7760009765625
               ],
               "min": [
@@ -2402,11 +2402,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 285,
+            "contact_edges": 282,
             "contact_kind_counts": {
               "embedded_volume": 10,
               "surface_contact": 14,
-              "surface_intersection": 261
+              "surface_intersection": 258
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -2420,7 +2420,7 @@
             "base_bounds": {
               "max": [
                 36.150001525878906,
-                24.54599952697754,
+                23.285999298095703,
                 118.7760009765625
               ],
               "min": [
@@ -2430,11 +2430,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 149,
+            "contact_edges": 148,
             "contact_kind_counts": {
               "embedded_volume": 4,
               "surface_contact": 6,
-              "surface_intersection": 139
+              "surface_intersection": 138
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -2453,7 +2453,7 @@
         "COLLISION": {
           "max": [
             36.599998474121094,
-            26.452999114990234,
+            24.689001083374023,
             118.85600280761719
           ],
           "min": [
@@ -2465,7 +2465,7 @@
         "LOD0": {
           "max": [
             36.150001525878906,
-            26.37299919128418,
+            24.60900115966797,
             118.7760009765625
           ],
           "min": [
@@ -2477,7 +2477,7 @@
         "LOD1": {
           "max": [
             36.150001525878906,
-            26.37299919128418,
+            24.60900115966797,
             118.7760009765625
           ],
           "min": [
@@ -2489,7 +2489,7 @@
         "LOD2": {
           "max": [
             36.150001525878906,
-            24.54599952697754,
+            23.285999298095703,
             118.7760009765625
           ],
           "min": [
@@ -2520,7 +2520,7 @@
               "base_bounds": {
                 "max": [
                   36.150001525878906,
-                  26.37299919128418,
+                  24.60900115966797,
                   118.7760009765625
                 ],
                 "min": [
@@ -2530,11 +2530,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 320,
+              "contact_edges": 317,
               "contact_kind_counts": {
                 "embedded_volume": 13,
                 "surface_contact": 12,
-                "surface_intersection": 295
+                "surface_intersection": 292
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2548,7 +2548,7 @@
               "base_bounds": {
                 "max": [
                   36.150001525878906,
-                  26.37299919128418,
+                  24.60900115966797,
                   118.7760009765625
                 ],
                 "min": [
@@ -2558,11 +2558,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 285,
+              "contact_edges": 282,
               "contact_kind_counts": {
                 "embedded_volume": 10,
                 "surface_contact": 14,
-                "surface_intersection": 261
+                "surface_intersection": 258
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2576,7 +2576,7 @@
               "base_bounds": {
                 "max": [
                   36.150001525878906,
-                  24.54599952697754,
+                  23.285999298095703,
                   118.7760009765625
                 ],
                 "min": [
@@ -2586,11 +2586,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 149,
+              "contact_edges": 148,
               "contact_kind_counts": {
                 "embedded_volume": 4,
                 "surface_contact": 6,
-                "surface_intersection": 139
+                "surface_intersection": 138
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2837,7 +2837,7 @@
             "bounds": {
               "max": [
                 36.599998474121094,
-                26.452999114990234,
+                24.689001083374023,
                 118.85600280761719
               ],
               "min": [
@@ -2864,7 +2864,7 @@
             "bounds": {
               "max": [
                 36.599998474121094,
-                26.452999114990234,
+                24.689001083374023,
                 118.85600280761719
               ],
               "min": [
@@ -2948,7 +2948,7 @@
               "base_bounds": {
                 "max": [
                   36.150001525878906,
-                  26.37299919128418,
+                  24.60900115966797,
                   118.7760009765625
                 ],
                 "min": [
@@ -2958,11 +2958,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 194,
+              "contact_edges": 191,
               "contact_kind_counts": {
                 "embedded_volume": 11,
                 "surface_contact": 4,
-                "surface_intersection": 179
+                "surface_intersection": 176
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2976,7 +2976,7 @@
               "base_bounds": {
                 "max": [
                   36.150001525878906,
-                  26.37299919128418,
+                  24.60900115966797,
                   118.7760009765625
                 ],
                 "min": [
@@ -2986,11 +2986,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 184,
+              "contact_edges": 181,
               "contact_kind_counts": {
                 "embedded_volume": 9,
                 "surface_contact": 6,
-                "surface_intersection": 169
+                "surface_intersection": 166
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -3004,7 +3004,7 @@
               "base_bounds": {
                 "max": [
                   36.150001525878906,
-                  24.54599952697754,
+                  23.285999298095703,
                   118.7760009765625
                 ],
                 "min": [
@@ -3014,11 +3014,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 101,
+              "contact_edges": 100,
               "contact_kind_counts": {
                 "embedded_volume": 4,
                 "surface_contact": 6,
-                "surface_intersection": 91
+                "surface_intersection": 90
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -3089,10 +3089,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/destroyers/ship.concept.28.sturmgeleit_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "fbf242237d086ed05917ee88d656af8f9d9bfec42d8ac37990a20d1442027c79",
+        "sha256": "cf6692fd4c9cdf11bcb162e7b6be80055c404ad2124cbc9b1648c46e095f4b98",
         "triangles": 60
       },
-      "content_hash": "2359ccad16c4b7c63b47499555c09d1e184cf5ec766ffb5d0642417ef5b522b2",
+      "content_hash": "ee9186c9f35e428ceb1461d716a226061ce6409463417726550b8e4edaec4270",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -3495,21 +3495,21 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/destroyers/ship.concept.28.sturmgeleit.lod0.glb",
-          "sha256": "2359ccad16c4b7c63b47499555c09d1e184cf5ec766ffb5d0642417ef5b522b2",
+          "sha256": "ee9186c9f35e428ceb1461d716a226061ce6409463417726550b8e4edaec4270",
           "triangles": 10294,
           "vertices": 5451
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/destroyers/ship.concept.28.sturmgeleit.lod1.glb",
-          "sha256": "7349e567a2df3f4b847b4099e6d68b4c265330d1c9ae66f0d44ce38d1928802a",
+          "sha256": "0f2d7677ecc5fac35e8fd6c5c971de24e776c3c135cfee4dcc59cf9126fc8df4",
           "triangles": 4562,
           "vertices": 2541
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/destroyers/ship.concept.28.sturmgeleit.lod2.glb",
-          "sha256": "9f07e6c510cd491d1f867af72dfaff13ee342f2bfb8e13de155af45d497b449b",
+          "sha256": "4ca8d1970a1e0c80101160dee234e8eaa6cf5c26d6e47eb4c59363207fe38664",
           "triangles": 3202,
           "vertices": 1773
         }
@@ -3591,35 +3591,35 @@
       "output": "assets/runtime/destroyers/ship.concept.28.sturmgeleit.lod0.glb",
       "outputs": [
         {
-          "bytes": 593436,
+          "bytes": 594108,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/destroyers/ship.concept.28.sturmgeleit.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 59,
-          "sha256": "2359ccad16c4b7c63b47499555c09d1e184cf5ec766ffb5d0642417ef5b522b2",
+          "sha256": "ee9186c9f35e428ceb1461d716a226061ce6409463417726550b8e4edaec4270",
           "source": "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend",
           "source_part_count": 164
         },
         {
-          "bytes": 280316,
+          "bytes": 280264,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/destroyers/ship.concept.28.sturmgeleit.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 59,
-          "sha256": "7349e567a2df3f4b847b4099e6d68b4c265330d1c9ae66f0d44ce38d1928802a",
+          "sha256": "0f2d7677ecc5fac35e8fd6c5c971de24e776c3c135cfee4dcc59cf9126fc8df4",
           "source": "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend",
           "source_part_count": 142
         },
         {
-          "bytes": 205508,
+          "bytes": 205460,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/destroyers/ship.concept.28.sturmgeleit.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 47,
-          "sha256": "9f07e6c510cd491d1f867af72dfaff13ee342f2bfb8e13de155af45d497b449b",
+          "sha256": "4ca8d1970a1e0c80101160dee234e8eaa6cf5c26d6e47eb4c59363207fe38664",
           "source": "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend",
           "source_part_count": 92
         },
@@ -3630,7 +3630,7 @@
           "path": "assets/runtime/destroyers/ship.concept.28.sturmgeleit_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 5,
-          "sha256": "fbf242237d086ed05917ee88d656af8f9d9bfec42d8ac37990a20d1442027c79",
+          "sha256": "cf6692fd4c9cdf11bcb162e7b6be80055c404ad2124cbc9b1648c46e095f4b98",
           "source": "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend",
           "source_part_count": 5
         }
@@ -3638,12 +3638,12 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 252754,
+          "bytes": 252209,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/destroyers/ship.concept.28.sturmgeleit.three_quarter.png",
           "review_state": "attached",
-          "sha256": "eae7fb2c3a182cd82723cd809e039283957d43b8b45047d03728e609f7a7c60b",
+          "sha256": "b62f8e5ed981705979d385a06984bacc5391fa5121823d2c44c50eb1e69d7c45",
           "source": [
             "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend"
           ],
@@ -3653,12 +3653,12 @@
           "width": 640
         },
         {
-          "bytes": 213467,
+          "bytes": 213314,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/destroyers/ship.concept.28.sturmgeleit.side.png",
           "review_state": "attached",
-          "sha256": "edfa648162f8d0ecff2fd397ab8f674a18a86bf3db5a27cbb2763d5f163e43fe",
+          "sha256": "629bf624f62201155b149e2f8d03f9f7a178c3aeee470317178d18efa7ac4b13",
           "source": [
             "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend"
           ],
@@ -3668,13 +3668,13 @@
           "width": 640
         },
         {
-          "bytes": 577234,
+          "bytes": 589270,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
           "height": 512,
           "path": "assets/previews/destroyers/ship.concept.28.sturmgeleit.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "026433025df5aa1438dde70ec8280db2027df8c0a8ddefe8b247d3fc1df81447",
+          "sha256": "414f579fc9945f84dd01c644b4c2896edf850594367311319fc3cbf154453710",
           "source": [
             "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend"
           ],
@@ -3684,12 +3684,12 @@
           "width": 768
         },
         {
-          "bytes": 325140,
+          "bytes": 324239,
           "collision_display": "not_included",
           "height": 512,
           "path": "assets/previews/destroyers/ship.concept.28.sturmgeleit.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "353d4a7917ec27458d6300ec038a8136e9e0bf3d6bd1abb19e5a2670ab8dd822",
+          "sha256": "e04b3f52a5ef3bbb23e1bcaf4a4f6ef1c53570be32c35c881ff222de5d6595cb",
           "source": [
             "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend"
           ],
@@ -3699,13 +3699,13 @@
           "width": 768
         },
         {
-          "bytes": 202032,
+          "bytes": 201309,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/destroyers/ship.concept.28.sturmgeleit.debug_collision.png",
           "review_state": "attached",
-          "sha256": "c70e59b9bb140b21d9aead3c83932b0bd4be576bfbfdb051a4e49bd14a111940",
+          "sha256": "a4b3695c183119ccea6252d373482047aad9e5223d30193dbef0e7111d065866",
           "source": [
             "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend"
           ],
@@ -3716,13 +3716,13 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 196941,
+          "bytes": 196716,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/destroyers/ship.concept.28.sturmgeleit.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "0724c5f0908ffd8cfd3f08e1bf08db5990d0662ef3a63b496acb19ef8abb59ab",
+          "sha256": "2bb58fd8ed5d3d902c84a8b4a6b20888cf7a78eb05c338211f974f8c19d77ed3",
           "source": [
             "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend"
           ],
@@ -3739,7 +3739,7 @@
             "E2",
             "E3"
           ],
-          "bytes": 288041,
+          "bytes": 288381,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
           "hardpoint_labels": [
@@ -3761,7 +3761,7 @@
           "height": 480,
           "path": "assets/previews/destroyers/ship.concept.28.sturmgeleit.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "2e82d91441854af92360803913ebc344ec345b5e4666298abefa4fca75687a20",
+          "sha256": "7bedb740ecdbfabe66126ebbe829edb513a707475e34d47abd3631b5bb00dd19",
           "source": [
             "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend"
           ],
@@ -4236,7 +4236,7 @@
         "unapplied_recess_boolean_modifiers": 30,
         "unapplied_triangulate_modifiers": 495
       },
-      "source_sha256": "31067313fe968e37796123e7d02fe93e6eb989be196ff2416a2c02bc58557d7b",
+      "source_sha256": "5a7f86eda4a19fc520ab175db334f38812d3849303a5d1e954ae4c3addea06b9",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {

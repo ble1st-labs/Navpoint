@@ -10,7 +10,7 @@
         "LOD0": {
           "max": [
             25.110000610351562,
-            19.358999252319336,
+            15.065999984741211,
             90.63359832763672
           ],
           "min": [
@@ -22,7 +22,7 @@
         "LOD1": {
           "max": [
             25.110000610351562,
-            19.358999252319336,
+            15.065999984741211,
             90.63359832763672
           ],
           "min": [
@@ -34,7 +34,7 @@
         "LOD2": {
           "max": [
             24.299999237060547,
-            17.792999267578125,
+            15.065999984741211,
             90.63359832763672
           ],
           "min": [
@@ -77,9 +77,9 @@
       },
       "source": "assets/blender/traders/ship.concept.07.karawane.blend",
       "triangles": {
-        "LOD0": 6762,
-        "LOD1": 3166,
-        "LOD2": 2194
+        "LOD0": 6574,
+        "LOD1": 3114,
+        "LOD2": 2138
       }
     },
     {
@@ -92,7 +92,7 @@
         "LOD0": {
           "max": [
             16.114999771118164,
-            19.247800827026367,
+            16.651399612426758,
             56.896400451660156
           ],
           "min": [
@@ -104,7 +104,7 @@
         "LOD1": {
           "max": [
             16.114999771118164,
-            19.247800827026367,
+            16.651399612426758,
             56.896400451660156
           ],
           "min": [
@@ -116,7 +116,7 @@
         "LOD2": {
           "max": [
             16.114999771118164,
-            18.035600662231445,
+            16.651399612426758,
             56.896400451660156
           ],
           "min": [
@@ -153,9 +153,9 @@
       },
       "source": "assets/blender/traders/ship.concept.08.kontor.blend",
       "triangles": {
-        "LOD0": 5404,
-        "LOD1": 2124,
-        "LOD2": 1500
+        "LOD0": 5216,
+        "LOD1": 2072,
+        "LOD2": 1444
       }
     },
     {
@@ -456,7 +456,7 @@
     "ship.concept.07.karawane: LOD2 exported",
     "ship.concept.07.karawane: strictly decreasing positive LOD triangle counts",
     "ship.concept.07.karawane: primary output/content_hash",
-    "ship.concept.07.karawane: LOD0 within job working budget (900, 11500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6762 (graybox deviations are reported, not hidden)",
+    "ship.concept.07.karawane: LOD0 within job working budget (900, 11500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6574 (graybox deviations are reported, not hidden)",
     "ship.concept.07.karawane: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.07.karawane: collision is coarser than visible LOD0",
     "ship.concept.07.karawane: job-required source assembly LOD0/HULL__MainBody",
@@ -1394,7 +1394,7 @@
     "ship.concept.08.kontor: LOD2 exported",
     "ship.concept.08.kontor: strictly decreasing positive LOD triangle counts",
     "ship.concept.08.kontor: primary output/content_hash",
-    "ship.concept.08.kontor: LOD0 within job working budget (700, 7900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5404 (graybox deviations are reported, not hidden)",
+    "ship.concept.08.kontor: LOD0 within job working budget (700, 7900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5216 (graybox deviations are reported, not hidden)",
     "ship.concept.08.kontor: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.08.kontor: collision is coarser than visible LOD0",
     "ship.concept.08.kontor: job-required source assembly LOD0/HULL__MainBody",
@@ -2464,14 +2464,14 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.07.karawane": {
-      "LOD0": 6762,
-      "LOD1": 3166,
-      "LOD2": 2194
+      "LOD0": 6574,
+      "LOD1": 3114,
+      "LOD2": 2138
     },
     "ship.concept.08.kontor": {
-      "LOD0": 5404,
-      "LOD1": 2124,
-      "LOD2": 1500
+      "LOD0": 5216,
+      "LOD1": 2072,
+      "LOD2": 1444
     },
     "ship.concept.09.kurier": {
       "LOD0": 2244,

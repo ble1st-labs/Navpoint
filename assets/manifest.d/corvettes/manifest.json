@@ -62,7 +62,7 @@
             "base_bounds": {
               "max": [
                 13.199999809265137,
-                8.429280281066895,
+                7.67140007019043,
                 35.5807991027832
               ],
               "min": [
@@ -72,11 +72,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 143,
+            "contact_edges": 138,
             "contact_kind_counts": {
               "embedded_volume": 18,
               "surface_contact": 3,
-              "surface_intersection": 122
+              "surface_intersection": 117
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -84,13 +84,13 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 75
+            "visible_parts": 72
           },
           "LOD1": {
             "base_bounds": {
               "max": [
                 13.199999809265137,
-                8.429280281066895,
+                7.67140007019043,
                 35.5807991027832
               ],
               "min": [
@@ -100,11 +100,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 122,
+            "contact_edges": 117,
             "contact_kind_counts": {
               "embedded_volume": 14,
               "surface_contact": 3,
-              "surface_intersection": 105
+              "surface_intersection": 100
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -112,13 +112,13 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 64
+            "visible_parts": 61
           },
           "LOD2": {
             "base_bounds": {
               "max": [
                 13.199999809265137,
-                7.858560085296631,
+                7.67140007019043,
                 35.5807991027832
               ],
               "min": [
@@ -128,11 +128,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 57,
+            "contact_edges": 53,
             "contact_kind_counts": {
               "embedded_volume": 4,
               "surface_contact": 1,
-              "surface_intersection": 52
+              "surface_intersection": 48
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -140,7 +140,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 38
+            "visible_parts": 36
           }
         },
         "schema_version": 1,
@@ -151,7 +151,7 @@
         "COLLISION": {
           "max": [
             13.760000228881836,
-            8.50928020477295,
+            8.106100082397461,
             35.66080093383789
           ],
           "min": [
@@ -163,7 +163,7 @@
         "LOD0": {
           "max": [
             13.199999809265137,
-            8.429280281066895,
+            7.67140007019043,
             35.5807991027832
           ],
           "min": [
@@ -175,7 +175,7 @@
         "LOD1": {
           "max": [
             13.199999809265137,
-            8.429280281066895,
+            7.67140007019043,
             35.5807991027832
           ],
           "min": [
@@ -187,7 +187,7 @@
         "LOD2": {
           "max": [
             13.199999809265137,
-            7.858560085296631,
+            7.67140007019043,
             35.5807991027832
           ],
           "min": [
@@ -218,7 +218,7 @@
               "base_bounds": {
                 "max": [
                   13.199999809265137,
-                  8.429280281066895,
+                  7.67140007019043,
                   35.5807991027832
                 ],
                 "min": [
@@ -228,11 +228,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 143,
+              "contact_edges": 138,
               "contact_kind_counts": {
                 "embedded_volume": 18,
                 "surface_contact": 3,
-                "surface_intersection": 122
+                "surface_intersection": 117
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -240,13 +240,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 75
+              "visible_parts": 72
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
                   13.199999809265137,
-                  8.429280281066895,
+                  7.67140007019043,
                   35.5807991027832
                 ],
                 "min": [
@@ -256,11 +256,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 122,
+              "contact_edges": 117,
               "contact_kind_counts": {
                 "embedded_volume": 14,
                 "surface_contact": 3,
-                "surface_intersection": 105
+                "surface_intersection": 100
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -268,13 +268,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 64
+              "visible_parts": 61
             },
             "LOD2": {
               "base_bounds": {
                 "max": [
                   13.199999809265137,
-                  7.858560085296631,
+                  7.67140007019043,
                   35.5807991027832
                 ],
                 "min": [
@@ -284,11 +284,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 57,
+              "contact_edges": 53,
               "contact_kind_counts": {
                 "embedded_volume": 4,
                 "surface_contact": 1,
-                "surface_intersection": 52
+                "surface_intersection": 48
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -296,7 +296,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 38
+              "visible_parts": 36
             }
           },
           "review_state": "attached",
@@ -352,10 +352,7 @@
             "LOD0__HULL__MainBody",
             "LOD0__HULL__BridgeVisorBridgeDeck",
             "LOD0__HULL__BridgeVisorGlass",
-            "LOD0__HULL__BridgeVisorUpperDeck",
-            "LOD0__HULL__BridgeVisorUpperGlass",
-            "LOD0__HULL__BridgeVisorWingPort",
-            "LOD0__HULL__BridgeVisorWingStbd",
+            "LOD0__HULL__BridgeVisorBrow",
             "LOD0__HULL__BridgeVisorSensorBar",
             "LOD0__HULL__RackLoPort",
             "LOD0__HULL__RackHiPort",
@@ -462,7 +459,7 @@
             "bounds": {
               "max": [
                 13.760000228881836,
-                8.50928020477295,
+                8.106100082397461,
                 35.66080093383789
               ],
               "min": [
@@ -486,7 +483,7 @@
             "bounds": {
               "max": [
                 13.760000228881836,
-                8.50928020477295,
+                7.751399993896484,
                 35.66080093383789
               ],
               "min": [
@@ -549,7 +546,7 @@
               "base_bounds": {
                 "max": [
                   13.199999809265137,
-                  8.429280281066895,
+                  6.159999847412109,
                   35.5807991027832
                 ],
                 "min": [
@@ -559,11 +556,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 110,
+              "contact_edges": 105,
               "contact_kind_counts": {
                 "embedded_volume": 18,
                 "surface_contact": 1,
-                "surface_intersection": 91
+                "surface_intersection": 86
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -571,13 +568,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 61
+              "visible_parts": 58
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
                   13.199999809265137,
-                  8.429280281066895,
+                  6.159999847412109,
                   35.5807991027832
                 ],
                 "min": [
@@ -587,11 +584,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 97,
+              "contact_edges": 92,
               "contact_kind_counts": {
                 "embedded_volume": 14,
                 "surface_contact": 1,
-                "surface_intersection": 82
+                "surface_intersection": 77
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -599,13 +596,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 54
+              "visible_parts": 51
             },
             "LOD2": {
               "base_bounds": {
                 "max": [
                   13.199999809265137,
-                  7.858560085296631,
+                  6.159999847412109,
                   35.5807991027832
                 ],
                 "min": [
@@ -615,11 +612,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 45,
+              "contact_edges": 41,
               "contact_kind_counts": {
                 "embedded_volume": 4,
                 "surface_contact": 1,
-                "surface_intersection": 40
+                "surface_intersection": 36
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -627,7 +624,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 30
+              "visible_parts": 28
             }
           },
           "review_state": "separated",
@@ -666,10 +663,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "da703c6c8d7157ce259ce5bd9ef31724d8541dea742e86e91e30c46058185e4d",
+        "sha256": "30bf4793d21da4fe306270567d91ae3599b5c7b0cd60a7508c0979dcaacc0971",
         "triangles": 24
       },
-      "content_hash": "3e0a0dc02c994ecda0410fb08705c0907cee9222ab83c5ad7dc6742e55c95129",
+      "content_hash": "db1414b7cdfbc99b6db21012ec97dbafe583537b65c3774fa5277e3ba70016c3",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -883,23 +880,23 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod0.glb",
-          "sha256": "3e0a0dc02c994ecda0410fb08705c0907cee9222ab83c5ad7dc6742e55c95129",
-          "triangles": 3992,
-          "vertices": 2138
+          "sha256": "db1414b7cdfbc99b6db21012ec97dbafe583537b65c3774fa5277e3ba70016c3",
+          "triangles": 3804,
+          "vertices": 2038
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod1.glb",
-          "sha256": "94cc69d1cbe01c78ac69ce59de2e02bb86b29f1fbc0899a23c59dc11f1631f2e",
-          "triangles": 1756,
-          "vertices": 998
+          "sha256": "3f9e7a1e9a3f17704d2f29356b776eb53ff47a83650fc3c9e1113ea297a2129f",
+          "triangles": 1704,
+          "vertices": 966
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod2.glb",
-          "sha256": "c7ba96821c26c2093cca81fa0a148ddaba6b8a6d1c6d7f2e074f697db4d2b2a0",
-          "triangles": 1196,
-          "vertices": 670
+          "sha256": "b7d4bf993aa4cb66dc8a2dd3fcf57dabd61594f0aa7d094bd190e94d25d39f73",
+          "triangles": 1140,
+          "vertices": 638
         }
       },
       "manifest_fragment": "assets/manifest.d/corvettes/ship.concept.18.kuestenschwarm.asset.json",
@@ -979,46 +976,46 @@
       "output": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod0.glb",
       "outputs": [
         {
-          "bytes": 245976,
+          "bytes": 234716,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 27,
-          "sha256": "3e0a0dc02c994ecda0410fb08705c0907cee9222ab83c5ad7dc6742e55c95129",
+          "sha256": "db1414b7cdfbc99b6db21012ec97dbafe583537b65c3774fa5277e3ba70016c3",
           "source": "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend",
-          "source_part_count": 75
+          "source_part_count": 72
         },
         {
-          "bytes": 119844,
+          "bytes": 117324,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 27,
-          "sha256": "94cc69d1cbe01c78ac69ce59de2e02bb86b29f1fbc0899a23c59dc11f1631f2e",
+          "sha256": "3f9e7a1e9a3f17704d2f29356b776eb53ff47a83650fc3c9e1113ea297a2129f",
           "source": "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend",
-          "source_part_count": 64
+          "source_part_count": 61
         },
         {
-          "bytes": 88140,
+          "bytes": 85596,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 23,
-          "sha256": "c7ba96821c26c2093cca81fa0a148ddaba6b8a6d1c6d7f2e074f697db4d2b2a0",
+          "sha256": "b7d4bf993aa4cb66dc8a2dd3fcf57dabd61594f0aa7d094bd190e94d25d39f73",
           "source": "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend",
-          "source_part_count": 38
+          "source_part_count": 36
         },
         {
-          "bytes": 4056,
+          "bytes": 4060,
           "derivation": "separate coarse collision nodes; no join",
           "lod": "COLLISION",
           "path": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 2,
-          "sha256": "da703c6c8d7157ce259ce5bd9ef31724d8541dea742e86e91e30c46058185e4d",
+          "sha256": "30bf4793d21da4fe306270567d91ae3599b5c7b0cd60a7508c0979dcaacc0971",
           "source": "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend",
           "source_part_count": 2
         }
@@ -1026,12 +1023,12 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 247582,
+          "bytes": 245448,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.three_quarter.png",
           "review_state": "attached",
-          "sha256": "1fe39691e203bfc6197189cebc861d9a2750e09492c5ef8148e13561f2378564",
+          "sha256": "f385e8ceee23a490e973824a17a0c622b1da90a81293e62e463f814b6fb1cb2a",
           "source": [
             "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
           ],
@@ -1041,12 +1038,12 @@
           "width": 640
         },
         {
-          "bytes": 216365,
+          "bytes": 214851,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.side.png",
           "review_state": "attached",
-          "sha256": "e011dbd00918594d779509af51ddcc59fb6e3cc591f27478f4333857b89c973c",
+          "sha256": "46af5c764fb9d64326b952d68875235745595d96226364884fb2f18065d33b2b",
           "source": [
             "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
           ],
@@ -1056,13 +1053,13 @@
           "width": 640
         },
         {
-          "bytes": 580760,
+          "bytes": 559938,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
           "height": 512,
           "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "34c451a40527d29e6bf6f8fce6841a220fb4a31ebc9c7322d2feff047c306e3e",
+          "sha256": "bdec23a8937214aa62849a573ca90c25d6fd86a94906d1c24638462004e63802",
           "source": [
             "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
           ],
@@ -1072,12 +1069,12 @@
           "width": 768
         },
         {
-          "bytes": 320980,
+          "bytes": 317792,
           "collision_display": "not_included",
           "height": 512,
           "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "effdbc1a71d3c8d66234754a6cfa8e9f1498e7e1cb1393f4da8dd3c269d06e61",
+          "sha256": "d6bb4ca65edf38edb351a40f6ab9b6810332178a4efd3c4d3e3a1ba198250a90",
           "source": [
             "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
           ],
@@ -1087,13 +1084,13 @@
           "width": 768
         },
         {
-          "bytes": 197363,
+          "bytes": 196263,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.debug_collision.png",
           "review_state": "attached",
-          "sha256": "bf219f1de2f5df35c03e4b9715f8083ef53231a175778497022cf72f8d40c072",
+          "sha256": "67b59a9df80c6537032ca099c4d15997ed0bda2ff4f50717f00caf8b2759c734",
           "source": [
             "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
           ],
@@ -1104,13 +1101,13 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 193828,
+          "bytes": 193646,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "dff7cbbaa7149d5d1673e5278606368d7dcbd7c98a5c834e89842298eae3fd95",
+          "sha256": "ed8345696c04c83dcf9a101956d87ef01dc034674166da85cd6b109edb2a21e6",
           "source": [
             "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
           ],
@@ -1124,7 +1121,7 @@
           "anchor_labels": [
             "E0"
           ],
-          "bytes": 251423,
+          "bytes": 249553,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
           "hardpoint_labels": [
@@ -1139,7 +1136,7 @@
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "42cd75621faca82a5173c18f7ef6d758b6aeec3906ab9a8eb1b7f98f456d0ed5",
+          "sha256": "2aad8f1f2737a42f3825154f63c4191e5226f9bad53a7618b7ed5342470a11de",
           "source": [
             "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
           ],
@@ -1314,14 +1311,14 @@
           }
         ],
         "mesh_object_transforms_applied": true,
-        "separate_mesh_parts": 213,
+        "separate_mesh_parts": 205,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 28,
+        "unapplied_bevel_modifiers": 25,
         "unapplied_recess_boolean_modifiers": 9,
-        "unapplied_triangulate_modifiers": 213
+        "unapplied_triangulate_modifiers": 205
       },
-      "source_sha256": "18bad00e38e2cf4463ae4e5f2e0af549abdc5aa8736282fceb71c6331f9e3d73",
+      "source_sha256": "62ccefaa410116ddc4e4dbf223276f7350aff7dcd21bf0ed4c26d7afe6acb627",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -1392,7 +1389,7 @@
             "base_bounds": {
               "max": [
                 14.717342376708984,
-                5.9191999435424805,
+                5.039999961853027,
                 33.4911994934082
               ],
               "min": [
@@ -1402,11 +1399,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 122,
+            "contact_edges": 116,
             "contact_kind_counts": {
               "embedded_volume": 2,
               "surface_contact": 5,
-              "surface_intersection": 115
+              "surface_intersection": 109
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1414,13 +1411,13 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 73
+            "visible_parts": 70
           },
           "LOD1": {
             "base_bounds": {
               "max": [
                 14.720000267028809,
-                5.9191999435424805,
+                5.039999961853027,
                 33.4911994934082
               ],
               "min": [
@@ -1430,11 +1427,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 104,
+            "contact_edges": 98,
             "contact_kind_counts": {
               "embedded_volume": 2,
               "surface_contact": 5,
-              "surface_intersection": 97
+              "surface_intersection": 91
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1442,13 +1439,13 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 65
+            "visible_parts": 62
           },
           "LOD2": {
             "base_bounds": {
               "max": [
                 14.720000267028809,
-                5.478400230407715,
+                5.039999961853027,
                 33.4911994934082
               ],
               "min": [
@@ -1458,10 +1455,10 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 58,
+            "contact_edges": 54,
             "contact_kind_counts": {
               "surface_contact": 1,
-              "surface_intersection": 57
+              "surface_intersection": 53
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1469,7 +1466,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 44
+            "visible_parts": 42
           }
         },
         "schema_version": 1,
@@ -1480,7 +1477,7 @@
         "COLLISION": {
           "max": [
             15.039999961853027,
-            5.999199867248535,
+            5.279999732971191,
             33.57120132446289
           ],
           "min": [
@@ -1492,7 +1489,7 @@
         "LOD0": {
           "max": [
             14.717342376708984,
-            5.9191999435424805,
+            5.039999961853027,
             33.4911994934082
           ],
           "min": [
@@ -1504,7 +1501,7 @@
         "LOD1": {
           "max": [
             14.720000267028809,
-            5.9191999435424805,
+            5.039999961853027,
             33.4911994934082
           ],
           "min": [
@@ -1516,7 +1513,7 @@
         "LOD2": {
           "max": [
             14.720000267028809,
-            5.478400230407715,
+            5.039999961853027,
             33.4911994934082
           ],
           "min": [
@@ -1547,7 +1544,7 @@
               "base_bounds": {
                 "max": [
                   14.717342376708984,
-                  5.9191999435424805,
+                  5.039999961853027,
                   33.4911994934082
                 ],
                 "min": [
@@ -1557,11 +1554,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 122,
+              "contact_edges": 116,
               "contact_kind_counts": {
                 "embedded_volume": 2,
                 "surface_contact": 5,
-                "surface_intersection": 115
+                "surface_intersection": 109
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1569,13 +1566,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 73
+              "visible_parts": 70
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
                   14.720000267028809,
-                  5.9191999435424805,
+                  5.039999961853027,
                   33.4911994934082
                 ],
                 "min": [
@@ -1585,11 +1582,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 104,
+              "contact_edges": 98,
               "contact_kind_counts": {
                 "embedded_volume": 2,
                 "surface_contact": 5,
-                "surface_intersection": 97
+                "surface_intersection": 91
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1597,13 +1594,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 65
+              "visible_parts": 62
             },
             "LOD2": {
               "base_bounds": {
                 "max": [
                   14.720000267028809,
-                  5.478400230407715,
+                  5.039999961853027,
                   33.4911994934082
                 ],
                 "min": [
@@ -1613,10 +1610,10 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 58,
+              "contact_edges": 54,
               "contact_kind_counts": {
                 "surface_contact": 1,
-                "surface_intersection": 57
+                "surface_intersection": 53
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1624,7 +1621,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 44
+              "visible_parts": 42
             }
           },
           "review_state": "attached",
@@ -1670,10 +1667,7 @@
             "LOD0__HULL__MainBody",
             "LOD0__HULL__BridgeVisorBridgeDeck",
             "LOD0__HULL__BridgeVisorGlass",
-            "LOD0__HULL__BridgeVisorUpperDeck",
-            "LOD0__HULL__BridgeVisorUpperGlass",
-            "LOD0__HULL__BridgeVisorWingPort",
-            "LOD0__HULL__BridgeVisorWingStbd",
+            "LOD0__HULL__BridgeVisorBrow",
             "LOD0__HULL__BridgeVisorSensorBar",
             "LOD0__HULL__CanardStbd",
             "LOD0__HULL__CanardPort",
@@ -1778,7 +1772,7 @@
             "bounds": {
               "max": [
                 15.039999961853027,
-                5.999199867248535,
+                5.279999732971191,
                 33.57120132446289
               ],
               "min": [
@@ -1802,7 +1796,7 @@
             "bounds": {
               "max": [
                 15.039999961853027,
-                5.999199867248535,
+                5.279999732971191,
                 33.57120132446289
               ],
               "min": [
@@ -1865,7 +1859,7 @@
               "base_bounds": {
                 "max": [
                   14.717342376708984,
-                  5.9191999435424805,
+                  5.039999961853027,
                   33.4911994934082
                 ],
                 "min": [
@@ -1875,11 +1869,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 89,
+              "contact_edges": 83,
               "contact_kind_counts": {
                 "embedded_volume": 2,
                 "surface_contact": 3,
-                "surface_intersection": 84
+                "surface_intersection": 78
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1887,13 +1881,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 59
+              "visible_parts": 56
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
                   14.720000267028809,
-                  5.9191999435424805,
+                  5.039999961853027,
                   33.4911994934082
                 ],
                 "min": [
@@ -1903,11 +1897,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 79,
+              "contact_edges": 73,
               "contact_kind_counts": {
                 "embedded_volume": 2,
                 "surface_contact": 3,
-                "surface_intersection": 74
+                "surface_intersection": 68
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1915,13 +1909,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 55
+              "visible_parts": 52
             },
             "LOD2": {
               "base_bounds": {
                 "max": [
                   14.720000267028809,
-                  5.478400230407715,
+                  5.039999961853027,
                   33.4911994934082
                 ],
                 "min": [
@@ -1931,10 +1925,10 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 46,
+              "contact_edges": 42,
               "contact_kind_counts": {
                 "surface_contact": 1,
-                "surface_intersection": 45
+                "surface_intersection": 41
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1942,7 +1936,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 36
+              "visible_parts": 34
             }
           },
           "review_state": "separated",
@@ -1981,10 +1975,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/corvettes/ship.concept.19.kuestenspeer_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "a6a782a89830aa94a81a6fd8bef1582fb2cb34bd036bd5d1e161c45643e0764e",
+        "sha256": "0351b0c84ea95d77e809eb51adf1f0c562f9403b76d24043537e61a402782eae",
         "triangles": 24
       },
-      "content_hash": "abfd88fa709e8edd52dce82eee6fbac11cb5c4185e475818ef2c5cf97f29898c",
+      "content_hash": "d2e83e46b6660a987cb8f0f45dd328027bbdcfc3c011586e9615c8329591b665",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -2144,23 +2138,23 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/corvettes/ship.concept.19.kuestenspeer.lod0.glb",
-          "sha256": "abfd88fa709e8edd52dce82eee6fbac11cb5c4185e475818ef2c5cf97f29898c",
-          "triangles": 4364,
-          "vertices": 2320
+          "sha256": "d2e83e46b6660a987cb8f0f45dd328027bbdcfc3c011586e9615c8329591b665",
+          "triangles": 4168,
+          "vertices": 2216
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/corvettes/ship.concept.19.kuestenspeer.lod1.glb",
-          "sha256": "a29b06844d3d1708d56fb93c75805017fc438ad1fe2a2362ba51c5614af4e5f4",
-          "triangles": 1820,
-          "vertices": 1032
+          "sha256": "734eff6074b390914bdefa4fb30c2ace8dddcd251594b6c708beeb679153bdae",
+          "triangles": 1768,
+          "vertices": 1000
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/corvettes/ship.concept.19.kuestenspeer.lod2.glb",
-          "sha256": "d8ba31cbd242ab8c07c63d655b63a71ad23045c03936d00e38e72d2fa4ee6c60",
-          "triangles": 1336,
-          "vertices": 752
+          "sha256": "34dd0a73892a118a18ea5c671df71033bd1e04b0b9268c6d3e8d81b667dde2b1",
+          "triangles": 1280,
+          "vertices": 720
         }
       },
       "manifest_fragment": "assets/manifest.d/corvettes/ship.concept.19.kuestenspeer.asset.json",
@@ -2240,46 +2234,46 @@
       "output": "assets/runtime/corvettes/ship.concept.19.kuestenspeer.lod0.glb",
       "outputs": [
         {
-          "bytes": 268248,
+          "bytes": 256660,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/corvettes/ship.concept.19.kuestenspeer.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 24,
-          "sha256": "abfd88fa709e8edd52dce82eee6fbac11cb5c4185e475818ef2c5cf97f29898c",
+          "sha256": "d2e83e46b6660a987cb8f0f45dd328027bbdcfc3c011586e9615c8329591b665",
           "source": "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend",
-          "source_part_count": 73
+          "source_part_count": 70
         },
         {
-          "bytes": 119112,
+          "bytes": 116448,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/corvettes/ship.concept.19.kuestenspeer.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 24,
-          "sha256": "a29b06844d3d1708d56fb93c75805017fc438ad1fe2a2362ba51c5614af4e5f4",
+          "sha256": "734eff6074b390914bdefa4fb30c2ace8dddcd251594b6c708beeb679153bdae",
           "source": "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend",
-          "source_part_count": 65
+          "source_part_count": 62
         },
         {
-          "bytes": 90132,
+          "bytes": 87448,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/corvettes/ship.concept.19.kuestenspeer.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 19,
-          "sha256": "d8ba31cbd242ab8c07c63d655b63a71ad23045c03936d00e38e72d2fa4ee6c60",
+          "sha256": "34dd0a73892a118a18ea5c671df71033bd1e04b0b9268c6d3e8d81b667dde2b1",
           "source": "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend",
-          "source_part_count": 44
+          "source_part_count": 42
         },
         {
-          "bytes": 4076,
+          "bytes": 4080,
           "derivation": "separate coarse collision nodes; no join",
           "lod": "COLLISION",
           "path": "assets/runtime/corvettes/ship.concept.19.kuestenspeer_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 2,
-          "sha256": "a6a782a89830aa94a81a6fd8bef1582fb2cb34bd036bd5d1e161c45643e0764e",
+          "sha256": "0351b0c84ea95d77e809eb51adf1f0c562f9403b76d24043537e61a402782eae",
           "source": "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend",
           "source_part_count": 2
         }
@@ -2287,12 +2281,12 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 236851,
+          "bytes": 236453,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.19.kuestenspeer.three_quarter.png",
           "review_state": "attached",
-          "sha256": "91dea8a0dbbaa20565ac04992619ddebcb0fc4041083baca044be3b726ae09b9",
+          "sha256": "4d7a057289cd14467cd212d2a4a7d5f670e66e63becfcf69dbb1da5ed288895e",
           "source": [
             "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend"
           ],
@@ -2302,12 +2296,12 @@
           "width": 640
         },
         {
-          "bytes": 216125,
+          "bytes": 215090,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.19.kuestenspeer.side.png",
           "review_state": "attached",
-          "sha256": "6ae360342b1a3548a7e8b136681f1784fb17c80238b2dfbf92f263c7365706e8",
+          "sha256": "61070060b50d9fdc47b9fb784a410d2cd4d222f607ca8e65ac5295e52e921a61",
           "source": [
             "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend"
           ],
@@ -2317,13 +2311,13 @@
           "width": 640
         },
         {
-          "bytes": 577275,
+          "bytes": 588173,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
           "height": 512,
           "path": "assets/previews/corvettes/ship.concept.19.kuestenspeer.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "55d0720624bfcdccd06041fb8a9cb944d288e13e06ccd2619c3f0563588870a4",
+          "sha256": "39861bcfa378dc572b4b496bfbf41fd9104cdc8a25cb090fdfd734a9c83239cd",
           "source": [
             "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend"
           ],
@@ -2333,12 +2327,12 @@
           "width": 768
         },
         {
-          "bytes": 306516,
+          "bytes": 305635,
           "collision_display": "not_included",
           "height": 512,
           "path": "assets/previews/corvettes/ship.concept.19.kuestenspeer.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "a6ed9a11cf717d82b515a2f7ab2af3a1c825b6f09129f87ff1130b7fcdb72ae1",
+          "sha256": "8a78bfb6852f70951292478435e30d6930d3bd6f74a6031ff8325450b730f602",
           "source": [
             "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend"
           ],
@@ -2348,13 +2342,13 @@
           "width": 768
         },
         {
-          "bytes": 196970,
+          "bytes": 196640,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.19.kuestenspeer.debug_collision.png",
           "review_state": "attached",
-          "sha256": "84c1e115123ee8c8f066238324f5d6be0cbce1914df4024eb8534433f6018ba7",
+          "sha256": "2d816b3c419f2c5509120276e2302b37f18a3dd01736d10fce01a29bdc5c8102",
           "source": [
             "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend"
           ],
@@ -2365,13 +2359,13 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 193069,
+          "bytes": 192765,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.19.kuestenspeer.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "52e0f7697c6d11c29368cc7b07e04d5d6a85e1e40a1934e85140e3ff0e40e1d4",
+          "sha256": "479ac8b6fed23608aa936a48b6369b240db364cb134fe3e0b20ad5eb73057d4c",
           "source": [
             "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend"
           ],
@@ -2385,7 +2379,7 @@
           "anchor_labels": [
             "E0"
           ],
-          "bytes": 232643,
+          "bytes": 232163,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
           "hardpoint_labels": [
@@ -2398,7 +2392,7 @@
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.19.kuestenspeer.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "ce462689bb2498636b5ea4ad15119632bb823033a854db7cc3145230cc244439",
+          "sha256": "44d592293fa2fb2607d05607785db3fc9b2e5ca399e10f7c04335dfb3448b3fa",
           "source": [
             "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend"
           ],
@@ -2565,14 +2559,14 @@
           }
         ],
         "mesh_object_transforms_applied": true,
-        "separate_mesh_parts": 212,
+        "separate_mesh_parts": 204,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 40,
+        "unapplied_bevel_modifiers": 37,
         "unapplied_recess_boolean_modifiers": 9,
-        "unapplied_triangulate_modifiers": 212
+        "unapplied_triangulate_modifiers": 204
       },
-      "source_sha256": "075bf467964b8d0705bdbe2d51854a62f7f1e51bce4a730024848db3ad5c6102",
+      "source_sha256": "e7f56741e0179aec5be938dca6ea12f9ed3c1242b45835d982991b976bb9c2b1",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -2643,7 +2637,7 @@
             "base_bounds": {
               "max": [
                 17.040000915527344,
-                4.975200176239014,
+                4.1194000244140625,
                 31.055999755859375
               ],
               "min": [
@@ -2653,11 +2647,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 105,
+            "contact_edges": 100,
             "contact_kind_counts": {
               "embedded_volume": 4,
               "surface_contact": 8,
-              "surface_intersection": 93
+              "surface_intersection": 88
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -2665,13 +2659,13 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 54
+            "visible_parts": 51
           },
           "LOD1": {
             "base_bounds": {
               "max": [
                 17.040000915527344,
-                4.975200176239014,
+                4.1194000244140625,
                 31.055999755859375
               ],
               "min": [
@@ -2681,11 +2675,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 97,
+            "contact_edges": 92,
             "contact_kind_counts": {
               "embedded_volume": 4,
               "surface_contact": 8,
-              "surface_intersection": 85
+              "surface_intersection": 80
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -2693,13 +2687,13 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 50
+            "visible_parts": 47
           },
           "LOD2": {
             "base_bounds": {
               "max": [
                 17.040000915527344,
-                4.53439998626709,
+                4.1194000244140625,
                 31.055999755859375
               ],
               "min": [
@@ -2709,11 +2703,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 53,
+            "contact_edges": 49,
             "contact_kind_counts": {
               "embedded_volume": 2,
               "surface_contact": 2,
-              "surface_intersection": 49
+              "surface_intersection": 45
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -2721,7 +2715,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 33
+            "visible_parts": 31
           }
         },
         "schema_version": 1,
@@ -2732,7 +2726,7 @@
         "COLLISION": {
           "max": [
             17.280000686645508,
-            5.055200099945068,
+            4.554100036621094,
             31.84000015258789
           ],
           "min": [
@@ -2744,7 +2738,7 @@
         "LOD0": {
           "max": [
             17.040000915527344,
-            4.975200176239014,
+            4.1194000244140625,
             31.055999755859375
           ],
           "min": [
@@ -2756,7 +2750,7 @@
         "LOD1": {
           "max": [
             17.040000915527344,
-            4.975200176239014,
+            4.1194000244140625,
             31.055999755859375
           ],
           "min": [
@@ -2768,7 +2762,7 @@
         "LOD2": {
           "max": [
             17.040000915527344,
-            4.53439998626709,
+            4.1194000244140625,
             31.055999755859375
           ],
           "min": [
@@ -2799,7 +2793,7 @@
               "base_bounds": {
                 "max": [
                   17.040000915527344,
-                  4.975200176239014,
+                  4.1194000244140625,
                   31.055999755859375
                 ],
                 "min": [
@@ -2809,11 +2803,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 105,
+              "contact_edges": 100,
               "contact_kind_counts": {
                 "embedded_volume": 4,
                 "surface_contact": 8,
-                "surface_intersection": 93
+                "surface_intersection": 88
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2821,13 +2815,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 54
+              "visible_parts": 51
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
                   17.040000915527344,
-                  4.975200176239014,
+                  4.1194000244140625,
                   31.055999755859375
                 ],
                 "min": [
@@ -2837,11 +2831,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 97,
+              "contact_edges": 92,
               "contact_kind_counts": {
                 "embedded_volume": 4,
                 "surface_contact": 8,
-                "surface_intersection": 85
+                "surface_intersection": 80
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2849,13 +2843,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 50
+              "visible_parts": 47
             },
             "LOD2": {
               "base_bounds": {
                 "max": [
                   17.040000915527344,
-                  4.53439998626709,
+                  4.1194000244140625,
                   31.055999755859375
                 ],
                 "min": [
@@ -2865,11 +2859,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 53,
+              "contact_edges": 49,
               "contact_kind_counts": {
                 "embedded_volume": 2,
                 "surface_contact": 2,
-                "surface_intersection": 49
+                "surface_intersection": 45
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2877,7 +2871,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 33
+              "visible_parts": 31
             }
           },
           "review_state": "attached",
@@ -2924,10 +2918,7 @@
             "LOD0__HULL__StealthBrow",
             "LOD0__HULL__StealthVisorBridgeDeck",
             "LOD0__HULL__StealthVisorGlass",
-            "LOD0__HULL__StealthVisorUpperDeck",
-            "LOD0__HULL__StealthVisorUpperGlass",
-            "LOD0__HULL__StealthVisorWingPort",
-            "LOD0__HULL__StealthVisorWingStbd",
+            "LOD0__HULL__StealthVisorBrow",
             "LOD0__HULL__StealthVisorSensorBar",
             "LOD0__HULL__StealthPlateStbd",
             "LOD0__HULL__StealthPlatePort",
@@ -3012,7 +3003,7 @@
             "bounds": {
               "max": [
                 17.280000686645508,
-                5.055200099945068,
+                4.554100036621094,
                 31.84000015258789
               ],
               "min": [
@@ -3036,7 +3027,7 @@
             "bounds": {
               "max": [
                 17.280000686645508,
-                5.055200099945068,
+                4.199399948120117,
                 31.84000015258789
               ],
               "min": [
@@ -3099,7 +3090,7 @@
               "base_bounds": {
                 "max": [
                   17.040000915527344,
-                  4.975200176239014,
+                  3.5583999156951904,
                   31.055999755859375
                 ],
                 "min": [
@@ -3109,11 +3100,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 72,
+              "contact_edges": 67,
               "contact_kind_counts": {
                 "embedded_volume": 4,
                 "surface_contact": 6,
-                "surface_intersection": 62
+                "surface_intersection": 57
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -3121,13 +3112,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 40
+              "visible_parts": 37
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
                   17.040000915527344,
-                  4.975200176239014,
+                  3.5583999156951904,
                   31.055999755859375
                 ],
                 "min": [
@@ -3137,11 +3128,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 72,
+              "contact_edges": 67,
               "contact_kind_counts": {
                 "embedded_volume": 4,
                 "surface_contact": 6,
-                "surface_intersection": 62
+                "surface_intersection": 57
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -3149,13 +3140,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 40
+              "visible_parts": 37
             },
             "LOD2": {
               "base_bounds": {
                 "max": [
                   17.040000915527344,
-                  4.53439998626709,
+                  3.334399938583374,
                   31.055999755859375
                 ],
                 "min": [
@@ -3165,11 +3156,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 41,
+              "contact_edges": 37,
               "contact_kind_counts": {
                 "embedded_volume": 2,
                 "surface_contact": 2,
-                "surface_intersection": 37
+                "surface_intersection": 33
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -3177,7 +3168,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 25
+              "visible_parts": 23
             }
           },
           "review_state": "separated",
@@ -3216,10 +3207,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/corvettes/ship.concept.20.tarnessel_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "1ccc67e745e9cb5d7691d4ce6c248535db3440cc0f799b336826e3d45c986731",
+        "sha256": "37c25338c9fabec577b1a27842a59fcffa0ee18b4b370091b0662ec63af28fc3",
         "triangles": 24
       },
-      "content_hash": "04c05a6352f7b58027ff6fa8991b83a42caa092e5a8bee15414d1c56dd367b9e",
+      "content_hash": "b9823a0e3c6f620fea3c9ff451f590aaf85984b22ceb5ba085ccd5abb937fc50",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -3379,23 +3370,23 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod0.glb",
-          "sha256": "04c05a6352f7b58027ff6fa8991b83a42caa092e5a8bee15414d1c56dd367b9e",
-          "triangles": 3238,
-          "vertices": 1719
+          "sha256": "b9823a0e3c6f620fea3c9ff451f590aaf85984b22ceb5ba085ccd5abb937fc50",
+          "triangles": 3058,
+          "vertices": 1623
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod1.glb",
-          "sha256": "63b48bba84b9ae228684cedcbf7da2d873ac43643bc7bb4d07fe6411c76cc501",
-          "triangles": 1398,
-          "vertices": 791
+          "sha256": "d4b2b3ac99cc47427646cfabae471240cc917c07249684c294edbc5ba44b60fe",
+          "triangles": 1346,
+          "vertices": 759
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod2.glb",
-          "sha256": "8efe7903eeae5c1c737cfc39816c6c601fa6f7b1cc38d894b6e1836e4884248b",
-          "triangles": 1042,
-          "vertices": 583
+          "sha256": "5bce95a6577264649a2f931c7386244883dff3955decc84733e22bbfa7c15176",
+          "triangles": 986,
+          "vertices": 551
         }
       },
       "manifest_fragment": "assets/manifest.d/corvettes/ship.concept.20.tarnessel.asset.json",
@@ -3483,37 +3474,37 @@
       "output": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod0.glb",
       "outputs": [
         {
-          "bytes": 205752,
+          "bytes": 195844,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 24,
-          "sha256": "04c05a6352f7b58027ff6fa8991b83a42caa092e5a8bee15414d1c56dd367b9e",
+          "sha256": "b9823a0e3c6f620fea3c9ff451f590aaf85984b22ceb5ba085ccd5abb937fc50",
           "source": "assets/blender/corvettes/ship.concept.20.tarnessel.blend",
-          "source_part_count": 54
+          "source_part_count": 51
         },
         {
-          "bytes": 98572,
+          "bytes": 95860,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 24,
-          "sha256": "63b48bba84b9ae228684cedcbf7da2d873ac43643bc7bb4d07fe6411c76cc501",
+          "sha256": "d4b2b3ac99cc47427646cfabae471240cc917c07249684c294edbc5ba44b60fe",
           "source": "assets/blender/corvettes/ship.concept.20.tarnessel.blend",
-          "source_part_count": 50
+          "source_part_count": 47
         },
         {
-          "bytes": 75916,
+          "bytes": 73180,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/corvettes/ship.concept.20.tarnessel.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 19,
-          "sha256": "8efe7903eeae5c1c737cfc39816c6c601fa6f7b1cc38d894b6e1836e4884248b",
+          "sha256": "5bce95a6577264649a2f931c7386244883dff3955decc84733e22bbfa7c15176",
           "source": "assets/blender/corvettes/ship.concept.20.tarnessel.blend",
-          "source_part_count": 33
+          "source_part_count": 31
         },
         {
           "bytes": 4060,
@@ -3522,7 +3513,7 @@
           "path": "assets/runtime/corvettes/ship.concept.20.tarnessel_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 2,
-          "sha256": "1ccc67e745e9cb5d7691d4ce6c248535db3440cc0f799b336826e3d45c986731",
+          "sha256": "37c25338c9fabec577b1a27842a59fcffa0ee18b4b370091b0662ec63af28fc3",
           "source": "assets/blender/corvettes/ship.concept.20.tarnessel.blend",
           "source_part_count": 2
         }
@@ -3530,12 +3521,12 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 222498,
+          "bytes": 222155,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.20.tarnessel.three_quarter.png",
           "review_state": "attached",
-          "sha256": "50c68abdf924cad4d9f356b8dd1b3fdb9c211ed7d2aa2dab4e356d40cc9a3db1",
+          "sha256": "e9c8972057b34f2073c8cc9a2870f6e43543d8ba0bc8fffca47cf0a9a2898f37",
           "source": [
             "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
           ],
@@ -3545,12 +3536,12 @@
           "width": 640
         },
         {
-          "bytes": 199592,
+          "bytes": 198886,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.20.tarnessel.side.png",
           "review_state": "attached",
-          "sha256": "4edbea3657ba4902a6fa292078ecb97798750b29e9bd289d49542bf6425e50c2",
+          "sha256": "69acf5f80da378d1918114174d816ae13a186fd35ff4e5b4ef4402dd5b105296",
           "source": [
             "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
           ],
@@ -3560,13 +3551,13 @@
           "width": 640
         },
         {
-          "bytes": 512609,
+          "bytes": 512550,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
           "height": 512,
           "path": "assets/previews/corvettes/ship.concept.20.tarnessel.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "f461be944e10bfbaaf75ff33b123ee8c4f819510da843883f8c14968979befd0",
+          "sha256": "4ec7fbb6b582244c337e00f0ddcc424283e732b77fa6465c987251ea23bedbf9",
           "source": [
             "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
           ],
@@ -3576,12 +3567,12 @@
           "width": 768
         },
         {
-          "bytes": 282021,
+          "bytes": 281556,
           "collision_display": "not_included",
           "height": 512,
           "path": "assets/previews/corvettes/ship.concept.20.tarnessel.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "d21e48936ade3308997f91fe60656591eddcf7a630a32855b2324eb3deab38f7",
+          "sha256": "f38f2e8026dfc1768db98b1c94efab229865282d8355a322a244fead3e63cddd",
           "source": [
             "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
           ],
@@ -3591,13 +3582,13 @@
           "width": 768
         },
         {
-          "bytes": 193149,
+          "bytes": 193062,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.20.tarnessel.debug_collision.png",
           "review_state": "attached",
-          "sha256": "44c8aa654b60aff69eff435e4aab223af6a1a7f87fdbfaeea1a5dac5392ff81d",
+          "sha256": "5bea373f269a2e3ee47597643ae90dda27d563ae509f579edecb402c7d8673b4",
           "source": [
             "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
           ],
@@ -3608,13 +3599,13 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 190126,
+          "bytes": 190045,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.20.tarnessel.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "7b067f3fe4b1c25db51edb21a76ee767167395eca3053a33165c59326d74492e",
+          "sha256": "8692e03e2da0814c571c6f3337533f0548fe33e4f0cd55c698c3dcdf254265d5",
           "source": [
             "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
           ],
@@ -3628,7 +3619,7 @@
           "anchor_labels": [
             "E0"
           ],
-          "bytes": 236000,
+          "bytes": 234695,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
           "hardpoint_labels": [
@@ -3641,7 +3632,7 @@
           "height": 480,
           "path": "assets/previews/corvettes/ship.concept.20.tarnessel.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "6c47d0d4c86731f98dc132c9c4643278efb288a212d6d3ba4f3212e68e696bab",
+          "sha256": "cdcb43aafca1d60faac51599fb0f01a83d012dfca91ffc513352a9782cbd3ea0",
           "source": [
             "assets/blender/corvettes/ship.concept.20.tarnessel.blend"
           ],
@@ -3808,14 +3799,14 @@
           }
         ],
         "mesh_object_transforms_applied": true,
-        "separate_mesh_parts": 167,
+        "separate_mesh_parts": 159,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 29,
+        "unapplied_bevel_modifiers": 26,
         "unapplied_recess_boolean_modifiers": 9,
-        "unapplied_triangulate_modifiers": 167
+        "unapplied_triangulate_modifiers": 159
       },
-      "source_sha256": "dddf229607ac1a331773618d1a4d5f67804e656c85455f304b2c9a59da9572e3",
+      "source_sha256": "7048517d48bb8713eaba443e8e8ecf2612c8cb18065dbadfa8c210b56b5f8709",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {

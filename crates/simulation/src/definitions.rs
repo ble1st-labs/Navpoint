@@ -1388,8 +1388,8 @@ pub static HAULER_SELF_OCCLUSION: &[LocalAabb] = &[
 pub static MINER_SELF_OCCLUSION: &[LocalAabb] = &[
     // Main fuselage below forward/aft turret decks
     LocalAabb::new(Vec3::new(-9.5, -3.5, -33.0), Vec3::new(9.5, 5.5, 48.0)),
-    // Fixed elevated command bridge crest separating bow turret (T1) and stern turret (T0)
-    LocalAabb::new(Vec3::new(-9.2, 5.2, -16.5), Vec3::new(9.2, 10.6, -5.0)),
+    // Compact fixed industrial bridge crest separating bow turret (T1) and stern turret (T0)
+    LocalAabb::new(Vec3::new(-5.0, 5.2, -16.5), Vec3::new(5.0, 10.6, -5.0)),
     // Twin catamaran mining prongs (behind bow mining emitters U0/U1)
     LocalAabb::new(Vec3::new(-16.0, -2.5, -46.0), Vec3::new(-7.5, 4.2, 42.0)),
     LocalAabb::new(Vec3::new(7.5, -2.5, -46.0), Vec3::new(16.0, 4.2, 42.0)),
