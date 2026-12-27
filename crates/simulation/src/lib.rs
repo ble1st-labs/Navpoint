@@ -6,6 +6,7 @@ pub mod escape_pods;
 pub mod flight;
 pub mod hardpoints;
 pub mod modules;
+pub mod sectors;
 pub mod state;
 pub mod station_modules;
 pub mod turrets;
@@ -19,6 +20,7 @@ pub use escape_pods::*;
 pub use flight::*;
 pub use hardpoints::*;
 pub use modules::*;
+pub use sectors::*;
 pub use state::*;
 pub use station_modules::*;
 pub use turrets::*;
@@ -181,10 +183,24 @@ impl From<ControlInput> for ShipControlInput {
 
 #[derive(Resource, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SimulationEvent {
-    Docked { station: Entity },
-    Undocked { station: Entity },
-    EscapePodEjected { ship: Entity },
-    EscapePodEjectionFailed { ship: Entity, error: EscapePodError },
+    Docked {
+        station: Entity,
+    },
+    Undocked {
+        station: Entity,
+    },
+    EscapePodEjected {
+        ship: Entity,
+    },
+    EscapePodEjectionFailed {
+        ship: Entity,
+        error: EscapePodError,
+    },
+    /// The resident sector changed from `from` to `to` through a jumpgate.
+    SectorTransition {
+        from: u32,
+        to: u32,
+    },
 }
 
 #[derive(Resource, Debug, Default)]
@@ -192,11 +208,17 @@ pub struct SimulationEvents {
     pub items: Vec<SimulationEvent>,
 }
 
-#[derive(Resource, Debug, Clone, Copy)]
+/// Handle of the one resident sector.  Exactly one sector is loaded at a
+/// time; `id` names it, `player` is the persistent player entity that
+/// survives sector transitions, and stations/npcs/gates are the content of the
+/// resident sector only.  Clone instead of copying.
+#[derive(Resource, Debug, Clone, PartialEq)]
 pub struct TestSector {
+    pub id: u32,
     pub player: Entity,
-    pub stations: [Entity; 3],
-    pub npcs: [Entity; 2],
+    pub stations: Vec<Entity>,
+    pub npcs: Vec<Entity>,
+    pub gates: Vec<Entity>,
 }
 
 /// Explicit dynamic membership used by every simulation phase.  The fixed
@@ -263,12 +285,8 @@ pub fn spawn_test_sector(world: &mut World) {
     world.init_resource::<CombatEvents>();
     world.init_resource::<CommandQueue>();
     world.init_resource::<CommandResults>();
+    world.insert_resource(GameStockMode(false));
 
-    let stations = [
-        spawn_station(world, 0, Vec3::new(-180.0, 0.0, 0.0)),
-        spawn_station(world, 1, Vec3::new(220.0, 120.0, -160.0)),
-        spawn_station(world, 2, Vec3::new(-260.0, -100.0, -280.0)),
-    ];
     let player = world
         .spawn((
             Position(Vec3::new(-180.0, 0.0, 140.0)),
@@ -280,45 +298,14 @@ pub fn spawn_test_sector(world: &mut World) {
         .id();
     initialize_ship_runtime(world, player, &STANDARD_SHIP_CLASS);
     register_ship_entity(world, player);
-    let active_npc = world
-        .spawn((
-            Position(Vec3::new(0.0, 40.0, 140.0)),
-            Velocity(Vec3::new(-42.0, 0.0, 0.0)),
-            Heading::new(core::f32::consts::FRAC_PI_2, 0.0),
-            NpcShip {
-                waypoints: [Vec3::new(0.0, 40.0, 140.0), Vec3::new(-360.0, 40.0, 140.0)],
-                target_index: 1,
-                arrival_radius: 12.0,
-            },
-            Activity::Active,
-        ))
-        .id();
-    initialize_ship_runtime(world, active_npc, &STANDARD_SHIP_CLASS);
-    register_npc_entity(world, active_npc);
-    let inactive_npc = world
-        .spawn((
-            Position(Vec3::new(360.0, -80.0, -220.0)),
-            Velocity(Vec3::new(0.0, 0.0, 32.0)),
-            Heading::new(core::f32::consts::PI, 0.0),
-            NpcShip {
-                waypoints: [
-                    Vec3::new(360.0, -80.0, -220.0),
-                    Vec3::new(360.0, -80.0, 220.0),
-                ],
-                target_index: 1,
-                arrival_radius: 12.0,
-            },
-            Activity::Inactive,
-        ))
-        .id();
-    initialize_ship_runtime(world, inactive_npc, &STANDARD_SHIP_CLASS);
-    register_npc_entity(world, inactive_npc);
-
     world.insert_resource(TestSector {
+        id: HOME_SECTOR,
         player,
-        stations,
-        npcs: [active_npc, inactive_npc],
+        stations: Vec::new(),
+        npcs: Vec::new(),
+        gates: Vec::new(),
     });
+    load_sector(world, HOME_SECTOR);
 }
 
 /// Content entry point for the real game.  The test sector remains completely
@@ -326,28 +313,13 @@ pub fn spawn_test_sector(world: &mut World) {
 /// UI can load cargo and run the default Ore -> Alloy recipe.
 pub fn spawn_game_sector(world: &mut World) {
     spawn_test_sector(world);
-    let sector = *world.resource::<TestSector>();
+    world.insert_resource(GameStockMode(true));
+    let sector = world.resource::<TestSector>().clone();
     // The playable sector uses the Scout as its main ship.  The shared test
     // fixture and both NPC classes remain Standard for regression compatibility.
     initialize_ship_runtime(world, sector.player, &SCOUT_SHIP_CLASS);
-    for station in sector.stations {
-        let mut inventory = world
-            .get::<StationInventory>(station)
-            .cloned()
-            .expect("game station inventory missing");
-        inventory
-            .cargo
-            .add(&ORE_CARGO, 20.0)
-            .expect("initial ore fits finite station capacity");
-        inventory
-            .cargo
-            .add(&FOOD_CARGO, 8.0)
-            .expect("initial food fits finite station capacity");
-        inventory
-            .cargo
-            .add(&ALLOY_CARGO, 4.0)
-            .expect("initial alloy fits finite station capacity");
-        world.entity_mut(station).insert(inventory);
+    for station in &sector.stations {
+        apply_game_stock(world, *station);
     }
 }
 
@@ -391,7 +363,7 @@ pub fn step(world: &mut World) {
     // Processing them first also rejects any older commands for that NPC in
     // the same tick through the central ejected-entity command barrier.
     process_escape_pod_requests(world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let config = *world.resource::<SimulationConfig>();
     let legacy_input = *world.resource::<ControlInput>();
     let bounds = world.resource::<SectorBounds>().half_extents;
@@ -400,13 +372,13 @@ pub fn step(world: &mut World) {
         .cloned()
         .unwrap_or_default();
     SectorRegistry::push_unique(&mut registry.ships, sector.player);
-    for station in sector.stations {
+    for &station in &sector.stations {
         SectorRegistry::push_unique(&mut registry.stations, station);
     }
-    for npc in sector.npcs {
+    for &npc in &sector.npcs {
         SectorRegistry::push_unique(&mut registry.npcs, npc);
     }
-    let ships = player_ship_entities(sector, &registry);
+    let ships = player_ship_entities(&sector, &registry);
     // A dual-registered NPC must not re-enter player flight or docking after
     // ejection. Keep the full list only for the one-shot input reset below.
     let flight_ships = ships
@@ -414,11 +386,11 @@ pub fn step(world: &mut World) {
         .copied()
         .filter(|ship| world.get::<EscapePodEjected>(*ship).is_none())
         .collect::<Vec<_>>();
-    let modular_ships = all_modular_ship_entities(sector, &registry)
+    let modular_ships = all_modular_ship_entities(&sector, &registry)
         .into_iter()
         .filter(|ship| world.get::<EscapePodEjected>(*ship).is_none())
         .collect::<Vec<_>>();
-    let stations = station_entities(sector, &registry);
+    let stations = station_entities(&sector, &registry);
 
     // 1. Commands and docking, followed by derived mass/capacities.  A command
     // queued with a dock request therefore sees the newly docked state.  Every
@@ -493,7 +465,7 @@ pub fn step(world: &mut World) {
     }
 
     // 8. Legacy activity/NPC motion remains unchanged and follows combat.
-    update_activity(world, sector, config, &registry.npcs);
+    update_activity(world, &sector, config, &registry.npcs);
     update_npcs(world, config, bounds, &registry.npcs);
     update_escape_pods(world, config, bounds, &registry.npcs);
 
@@ -505,6 +477,26 @@ pub fn step(world: &mut World) {
     for ship in &ships {
         if let Some(mut input) = world.get_mut::<ShipControlInput>(*ship) {
             input.dock_requested = false;
+        }
+    }
+
+    // 10. Prototype jumpgate check: only the player triggers a one-sector
+    // transition and at most one jump happens per step.  A docked player
+    // never jumps.  This is the last phase so every other phase of this step
+    // still operated on a consistent sector.
+    if world.get::<DockedTo>(sector.player).is_none() {
+        let player_position = position(world, sector.player);
+        for gate_entity in sector.gates.iter().copied() {
+            let Some(gate) = world.get::<JumpGate>(gate_entity) else {
+                continue;
+            };
+            let gate_position = position(world, gate_entity);
+            if player_position.distance_squared(gate_position)
+                <= gate.trigger_radius * gate.trigger_radius
+            {
+                transition_to_sector(world, gate.target_sector);
+                break;
+            }
         }
     }
 }
@@ -528,7 +520,7 @@ fn control_input_for(
     }
 }
 
-fn player_ship_entities(sector: TestSector, registry: &SectorRegistry) -> Vec<Entity> {
+fn player_ship_entities(sector: &TestSector, registry: &SectorRegistry) -> Vec<Entity> {
     let mut entities = registry.ships.clone();
     if !entities.contains(&sector.player) {
         entities.push(sector.player);
@@ -542,7 +534,7 @@ fn player_ship_entities(sector: TestSector, registry: &SectorRegistry) -> Vec<En
 /// ships, and NPCs).  NPCs must participate in the same energy, weapon-timer,
 /// weapon-solving, and derived-stat phases as player ships; only their
 /// movement is driven by `update_npcs` instead of `update_player`.
-fn all_modular_ship_entities(sector: TestSector, registry: &SectorRegistry) -> Vec<Entity> {
+fn all_modular_ship_entities(sector: &TestSector, registry: &SectorRegistry) -> Vec<Entity> {
     let mut entities = player_ship_entities(sector, registry);
     for npc in registry.npcs.iter().chain(sector.npcs.iter()) {
         if !entities.contains(npc) {
@@ -554,9 +546,9 @@ fn all_modular_ship_entities(sector: TestSector, registry: &SectorRegistry) -> V
     entities
 }
 
-fn station_entities(sector: TestSector, registry: &SectorRegistry) -> Vec<Entity> {
+fn station_entities(sector: &TestSector, registry: &SectorRegistry) -> Vec<Entity> {
     let mut entities = registry.stations.clone();
-    for station in sector.stations {
+    for &station in &sector.stations {
         if !entities.contains(&station) {
             entities.push(station);
         }
@@ -639,7 +631,7 @@ fn update_player(
 
 fn update_activity(
     world: &mut World,
-    sector: TestSector,
+    sector: &TestSector,
     config: SimulationConfig,
     npcs: &[Entity],
 ) {

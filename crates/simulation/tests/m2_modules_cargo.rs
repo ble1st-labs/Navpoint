@@ -49,7 +49,7 @@ static BULKY_CARGO: CargoClassDefinition = CargoClassDefinition {
 fn test_sector() -> (World, TestSector) {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     (world, sector)
 }
 
@@ -99,7 +99,7 @@ fn mount_and_unmount_are_docked_only_and_refresh_mass_immediately() {
         initial_len
     );
 
-    dock(&mut world, sector);
+    dock(&mut world, sector.clone());
     let id = mount_internal_module(&mut world, player, &TEST_UTILITY_MODULE, 4).unwrap();
     let state = world.get::<ShipState>(player).unwrap();
     assert_eq!(state.module_mass, 445.0);
@@ -146,7 +146,7 @@ fn mount_and_unmount_are_docked_only_and_refresh_mass_immediately() {
 fn hardpoint_type_size_weapon_compatibility_and_occupancy_are_checked() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
-    dock(&mut world, sector);
+    dock(&mut world, sector.clone());
 
     assert_eq!(
         mount_module_at(&mut world, player, &GENERATOR_MODULE, 1),
@@ -184,7 +184,7 @@ fn hardpoint_type_size_weapon_compatibility_and_occupancy_are_checked() {
 fn weapon_activation_never_acquires_a_target_in_the_core_step() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
-    dock(&mut world, sector);
+    dock(&mut world, sector.clone());
     let id = module_id(&world, player, "fixed_pulse_module");
     set_module_active(&mut world, player, id, true).unwrap();
     {
@@ -217,7 +217,7 @@ fn cargo_transfers_are_docked_permission_checked_and_conserve_quantity() {
         load_cargo(&mut world, player, station, &ORE_CARGO, 10.0),
         Err(CargoError::NotDocked)
     );
-    dock(&mut world, sector);
+    dock(&mut world, sector.clone());
     assert_eq!(
         load_cargo(&mut world, player, sector.stations[1], &ORE_CARGO, 10.0),
         Err(CargoError::WrongStation)
@@ -267,7 +267,7 @@ fn invalid_cargo_quantities_and_insufficient_resources_never_partially_mutate() 
     let (mut world, sector) = test_sector();
     let player = sector.player;
     let station = sector.stations[0];
-    dock(&mut world, sector);
+    dock(&mut world, sector.clone());
     world
         .get_mut::<StationInventory>(station)
         .unwrap()
@@ -338,7 +338,7 @@ fn cargo_module_cannot_be_unmounted_if_it_would_overfill_the_hold() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
     let station = sector.stations[0];
-    dock(&mut world, sector);
+    dock(&mut world, sector.clone());
     world
         .get_mut::<StationInventory>(station)
         .unwrap()
@@ -381,7 +381,7 @@ fn fifo_commands_keep_order_and_continue_after_atomic_failure() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
     let station = sector.stations[0];
-    dock(&mut world, sector);
+    dock(&mut world, sector.clone());
     world
         .get_mut::<StationInventory>(station)
         .unwrap()
@@ -477,7 +477,7 @@ fn fifo_commands_keep_order_and_continue_after_atomic_failure() {
 fn direct_cargo_mutation_is_refreshed_before_flight_and_undocking() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
-    dock(&mut world, sector);
+    dock(&mut world, sector.clone());
     world
         .get_mut::<CargoHold>(player)
         .unwrap()
@@ -531,7 +531,7 @@ fn pure_hold_rejects_capacity_and_sign_errors_without_mutation() {
 fn mounted_mass_changes_the_next_flight_tick_immediately() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
-    dock(&mut world, sector);
+    dock(&mut world, sector.clone());
     mount_internal_module(&mut world, player, &TEST_UTILITY_MODULE, 4).unwrap();
     world.entity_mut(player).remove::<DockedTo>();
     world.get_mut::<Velocity>(player).unwrap().0 = Vec3::ZERO;

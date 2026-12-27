@@ -12,7 +12,7 @@ pub fn paths(directory: &std::path::Path) -> SqlitePaths {
 
 pub fn registered_world(world: &mut World) -> StableIdRegistry {
     let mut ids = StableIdRegistry::new();
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     ids.register_entity(sector.player, "ship.player").unwrap();
     for (entity, name) in
         sector

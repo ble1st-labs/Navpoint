@@ -18,7 +18,7 @@ fn has_event(world: &World, expected: SimulationEvent) -> bool {
 #[test]
 fn game_player_is_scout_while_legacy_fixture_and_npcs_stay_standard() {
     let game = game_world();
-    let sector = *game.resource::<TestSector>();
+    let sector = game.resource::<TestSector>().clone();
     let player = game.get::<ShipState>(sector.player).unwrap();
     assert!(std::ptr::eq(player.class, &SCOUT_SHIP_CLASS));
     assert_eq!(player.class.id, ShipClassId::Scout);
@@ -28,7 +28,7 @@ fn game_player_is_scout_while_legacy_fixture_and_npcs_stay_standard() {
     assert_eq!(inventory.hardpoints[0].definition_index, 0);
     assert_eq!(SCOUT_HARDPOINTS[0].id, "scout_fixed_forward");
     assert_eq!(SCOUT_HARDPOINTS[1].id, "scout_external_turret");
-    for npc in sector.npcs {
+    for &npc in &sector.npcs {
         assert!(std::ptr::eq(
             game.get::<ShipState>(npc).unwrap().class,
             &STANDARD_SHIP_CLASS
@@ -37,7 +37,7 @@ fn game_player_is_scout_while_legacy_fixture_and_npcs_stay_standard() {
 
     let mut legacy = World::new();
     spawn_test_sector(&mut legacy);
-    let legacy_sector = *legacy.resource::<TestSector>();
+    let legacy_sector = legacy.resource::<TestSector>().clone();
     assert!(std::ptr::eq(
         legacy.get::<ShipState>(legacy_sector.player).unwrap().class,
         &STANDARD_SHIP_CLASS
@@ -47,7 +47,7 @@ fn game_player_is_scout_while_legacy_fixture_and_npcs_stay_standard() {
 #[test]
 fn ejection_runs_on_fixed_step_and_disables_hull_weapons_and_commands() {
     let mut world = game_world();
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let npc = sector.npcs[0];
     let other_npc = sector.npcs[1];
     let initial = position(&world, npc);
@@ -122,7 +122,7 @@ fn ejection_runs_on_fixed_step_and_disables_hull_weapons_and_commands() {
 #[test]
 fn dual_registered_pod_skips_flight_and_docking_and_integrates_exactly_once() {
     let mut world = game_world();
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let npc = sector.npcs[0];
     let other_npc = sector.npcs[1];
     let player = sector.player;
@@ -169,7 +169,7 @@ fn dual_registered_pod_skips_flight_and_docking_and_integrates_exactly_once() {
 #[test]
 fn invalid_and_repeat_requests_are_atomic_and_reported() {
     let mut world = game_world();
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let npc = sector.npcs[0];
     let player_hull = world.get::<ShipState>(sector.player).unwrap().hull;
 
@@ -223,7 +223,7 @@ fn invalid_and_repeat_requests_are_atomic_and_reported() {
 #[test]
 fn every_command_path_rejects_the_ejected_npc_but_not_other_ships() {
     let mut world = game_world();
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let npc = sector.npcs[0];
     let other_npc = sector.npcs[1];
     let player = sector.player;
@@ -330,7 +330,7 @@ fn every_command_path_rejects_the_ejected_npc_but_not_other_ships() {
 #[test]
 fn ejection_clears_all_target_references_and_prevents_fire() {
     let mut world = game_world();
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let npc = sector.npcs[0];
     let other_npc = sector.npcs[1];
     let player = sector.player;
@@ -388,7 +388,7 @@ fn ejection_clears_all_target_references_and_prevents_fire() {
 #[test]
 fn ejection_clears_stowed_targets_before_remount() {
     let mut world = game_world();
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let player = sector.player;
     let npc = sector.npcs[0];
     let station = sector.stations[0];
@@ -455,7 +455,7 @@ fn ejection_clears_stowed_targets_before_remount() {
 
 fn capsule_state_after(ticks: usize) -> (Vec3, Vec3, Heading) {
     let mut world = game_world();
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let npc = sector.npcs[0];
     queue_escape_pod_ejection(&mut world, npc);
     for _ in 0..ticks {

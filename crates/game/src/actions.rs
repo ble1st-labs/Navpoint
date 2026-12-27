@@ -427,7 +427,7 @@ fn toggle_fire(world: &mut World) {
 /// The manual target order is NPCs in TestSector order, then stations in
 /// TestSector order.  No proximity scan or automatic acquisition is done.
 fn cycle_target(world: &mut World) {
-    let Some(sector) = world.get_resource::<TestSector>().copied() else {
+    let Some(sector) = world.get_resource::<TestSector>().cloned() else {
         local_error(world, "TARGET: no TestSector");
         return;
     };
@@ -739,7 +739,7 @@ mod tests {
     #[test]
     fn manual_target_cycle_is_ordered_and_queues_every_hardpoint() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let player = sector.player;
         let count = world
             .get::<ModuleInventory>(player)
@@ -849,7 +849,7 @@ mod tests {
     #[test]
     fn docked_actions_execute_and_empty_stock_errors_are_preserved() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let player = sector.player;
         let station = sector.stations[0];
         world.entity_mut(player).insert(DockedTo { station });
@@ -943,7 +943,7 @@ mod tests {
     #[test]
     fn disarm_also_covers_active_npc_and_station_gates() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let npc = sector.npcs[0];
         world.get_mut::<ModuleInventory>(npc).unwrap().hardpoints[0].triggered = true;
         let station = sector.stations[0];
@@ -1005,7 +1005,7 @@ mod tests {
     #[test]
     fn mount_reapplies_the_selected_target_to_the_mounted_hardpoint() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let player = sector.player;
         let station = sector.stations[0];
         let target = sector.npcs[0];
@@ -1078,7 +1078,7 @@ mod tests {
     #[test]
     fn reapply_target_after_mount_is_inert_without_selection_or_success() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let player = sector.player;
         let station = sector.stations[0];
         world.entity_mut(player).insert(DockedTo { station });
@@ -1183,7 +1183,7 @@ mod tests {
     #[test]
     fn eject_action_validates_target_and_target_cycle_skips_capsules() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let npc = sector.npcs[0];
 
         perform_action(&mut world, M2Action::Eject);
@@ -1222,7 +1222,7 @@ mod tests {
     #[test]
     fn settings_barrier_clears_a_pending_ejection_before_the_next_step() {
         let mut world = world();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let npc = sector.npcs[0];
         world.resource_mut::<TargetControlState>().selected = Some(npc);
         perform_action(&mut world, M2Action::Eject);
@@ -1240,7 +1240,7 @@ mod tests {
     fn game_scout_mount_action_uses_its_external_turret() {
         let mut world = World::new();
         spawn_game_sector(&mut world);
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let player = sector.player;
         world.entity_mut(player).insert(DockedTo {
             station: sector.stations[0],

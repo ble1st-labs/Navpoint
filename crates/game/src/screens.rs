@@ -8,10 +8,9 @@
 use crate::{
     actions::{self, ActionRequests, CommandFeedback, TargetControlState, WeaponControlState},
     controls,
-    hardpoint_view::{self, ArcViewSettings},
+    hardpoint_view::ArcViewSettings,
     logging,
     model_viewer::{self, ModelViewerState},
-    models,
     settings::SettingsState,
 };
 use bevy::{input::mouse::MouseButton, prelude::*, ui_widgets::Activate};
@@ -155,8 +154,8 @@ pub(crate) fn apply_screen_request(world: &mut World) {
 
 fn initialize_sector(world: &mut World) {
     spawn_game_sector(world);
-    models::spawn_models(world);
-    hardpoint_view::spawn_hardpoint_views(world);
+    // Visuals and hardpoint views are presented by `present_sector` on the
+    // first in-sector frame (the simulation bumped SectorGeneration).
     logging::log_sector_initialized(world);
 }
 
@@ -223,16 +222,22 @@ pub(crate) fn menu_camera_transform() -> Transform {
 }
 
 pub(crate) fn sector_camera_transform(world: &World) -> Option<Transform> {
-    let sector = *world.get_resource::<TestSector>()?;
+    let sector = world.get_resource::<TestSector>()?.clone();
     let position = world.get::<Position>(sector.player)?.0;
     let heading = *world.get::<Heading>(sector.player)?;
-    Some(camera_transform(position, heading))
+    let zoom = world
+        .get_resource::<crate::zoom::SectorCameraZoom>()
+        .map_or(crate::zoom::DEFAULT_ZOOM_FACTOR, |zoom| zoom.factor());
+    Some(camera_transform(position, heading, zoom))
 }
 
-pub(crate) fn camera_transform(position: Vec3, heading: Heading) -> Transform {
+/// Chase camera: the complete rig — eye offset behind/above and the look
+/// target ahead — is scaled by the [`crate::zoom::SectorCameraZoom`] factor,
+/// so zooming changes only the distance, never the view direction.
+pub(crate) fn camera_transform(position: Vec3, heading: Heading, zoom: f32) -> Transform {
     let forward = heading.forward();
-    let eye = position - forward * 140.0 + Vec3::Y * 80.0;
-    let target = position + forward * 50.0;
+    let eye = position - forward * 140.0 * zoom + Vec3::Y * 80.0 * zoom;
+    let target = position + forward * 50.0 * zoom;
     Transform::from_translation(eye).looking_at(target, Vec3::Y)
 }
 

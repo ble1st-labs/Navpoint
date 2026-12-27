@@ -2,11 +2,11 @@
 
 ## Ziel und Grenzen
 
-Das Skript erzeugt ein debug-signiertes APK für `arm64-v8a` mit Android 12/API 31 oder neuer. Es paketiert den aktuellen 3D-Sektor mit `GameActivity`, Touch-Schieberegler, virtuellem Joystick, Docking, M2-HUD/Aktionsbuttons, sichtbaren Hardpoints und Turrets, Energie-/Massen-/Frachtlogik sowie einem Einstellungsfenster mit dynamischer und persistent gespeicherter UI-Skalierung, optionaler FPS-Anzeige und Log-Export. Stationen liegen auf verschiedenen Höhen und werden über den vollen 3D-Abstand angedockt. `sensorLandscape` sperrt Porträt, erlaubt aber die Drehung zwischen beiden Querformaten. Docking ist zusätzlich über die Hardware-Taste `E` möglich. Der reale Sektor startet mit dem Scout; **T** wählt ein NPC und **X** oder **EJECT X** löst dessen Prototyp-Kapsel-Ejection aus. Bergung, Save/Load des Kapselzustands und die GLB-Integration bleiben offen. Ein Bau auf dem Entwicklungsrechner ist kein Ersatz für einen Test auf einem unterstützten Gerät.
+Das Skript erzeugt ein debug-signiertes APK für `arm64-v8a` mit Android 12/API 31 oder neuer. Es paketiert den aktuellen 3D-Sektor mit `GameActivity`, Touch-Schieberegler, virtuellem Joystick, Docking, M2-HUD/Aktionsbuttons, sichtbaren Hardpoints und Turrets, Energie-/Massen-/Frachtlogik sowie einem Einstellungsfenster mit dynamischer und persistent gespeicherter UI-Skalierung, optionaler FPS-Anzeige und Log-Export. Stationen liegen auf verschiedenen Höhen und werden über den vollen 3D-Abstand angedockt. `sensorLandscape` sperrt Porträt, erlaubt aber die Drehung zwischen beiden Querformaten. Docking ist zusätzlich über die Hardware-Taste `E` möglich. Der reale Sektor startet mit dem Scout und alle Schiffe verwenden das Scout-Runtime-GLB; **T** wählt ein NPC und **X** oder **EJECT X** löst dessen Prototyp-Kapsel-Ejection aus. Zwei Sektoren (Startsektor und Blausektor mit einer blauen Station) sind über je ein Jumpgate (lila Raute) verbunden; beim Sprung wird der vorherige Sektor entladen und nur der neue Sektor simuliert. Das freigegebene Scout-Runtime-GLB (`assets/runtime/scout_capsule/ship.m2.scout.lod0.glb`) wird aus den APK-Assets geladen und ersetzt die prozedurale Scout-Darstellung; fehlt oder fehlt das Asset, bleibt die prozedurale Fallback-Darstellung sichtbar. Die Zoom-Buttons unten rechts ändern den Abstand der Sektor-Kamera. Bergung und Save/Load des Kapselzustands bleiben offen. Ein Bau auf dem Entwicklungsrechner ist kein Ersatz für einen Test auf einem unterstützten Gerät.
 
 ## Voraussetzungen
 
-- Linux mit JDK 17 (`java`, `keytool`)
+- Linux mit JDK 25 (`java`, `keytool`)
 - Android SDK Platform 37.0, Build Tools 37.0.0 und aktuelle Platform Tools
 - Android NDK 30.0.16248370
 - Rust 1.101.0 und Ziel `aarch64-linux-android`
@@ -59,7 +59,7 @@ gradle -p android --no-daemon --dependency-verification strict :app:assembleRele
 Das Skript führt diese Schritte aus:
 
 1. `cargo ndk` baut `libnavpoint.so` für `arm64-v8a` und API 31.
-2. Gradle baut das unsignierte APK mit Application ID `dev.navpoint.prototype`. `dependencyLocking` verwendet `android/app/gradle.lockfile`; der strikte Dependency-Verification-Modus prüft alle Artefakte gegen die SHA-256-Werte in `android/gradle/verification-metadata.xml`.
+2. Gradle baut das unsignierte APK mit Application ID `dev.navpoint.prototype`. `dependencyLocking` verwendet `android/app/gradle.lockfile`; der strikte Dependency-Verification-Modus prüft alle Artefakte gegen die SHA-256-Werte in `android/gradle/verification-metadata.xml`. Der `assets`-Source-Set in `android/app/build.gradle` paketiert `assets/runtime/` unverändert in den APK-Assets-Root, sodass die Bevy-Load-Pfade (z. B. `scout_capsule/ship.m2.scout.lod0.glb`) identisch zu Desktop sind.
 3. Ein neuer lokaler Debug-Keystore wird erzeugt.
 4. `zipalign` richtet das APK aus, `apksigner` signiert es.
 5. `apksigner verify` und `zipalign -c` prüfen das Ergebnis.

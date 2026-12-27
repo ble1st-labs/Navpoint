@@ -433,9 +433,10 @@ pub(crate) fn log_startup(
 /// Record the configuration and station hierarchy when lazy sector creation
 /// actually happens, rather than incorrectly logging them at menu startup.
 pub(crate) fn log_sector_initialized(world: &mut World) {
-    let sector = *world
+    let sector = world
         .get_resource::<TestSector>()
-        .expect("sector initialized before logging");
+        .expect("sector initialized before logging")
+        .clone();
     let bounds = *world
         .get_resource::<SectorBounds>()
         .expect("sector bounds initialized before logging");

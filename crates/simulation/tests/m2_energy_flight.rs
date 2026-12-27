@@ -43,7 +43,7 @@ static PARTIAL_POWER_CLASS: ShipClassDefinition = ShipClassDefinition {
 fn test_sector() -> (World, TestSector) {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     (world, sector)
 }
 
@@ -104,7 +104,7 @@ fn propulsion_formula_has_no_extra_brake_coefficient_and_docks_to_zero() {
     assert_eq!(propulsion_demand_raw(engine, 1.0, 1.0, 1.0, true), 0.0);
 
     let (mut world, sector) = test_sector();
-    dock(&mut world, sector);
+    dock(&mut world, sector.clone());
     let station_position = position(&world, sector.stations[0]);
     let old_heading = *world.get::<Heading>(sector.player).unwrap();
     *world.resource_mut::<ControlInput>() = ControlInput {

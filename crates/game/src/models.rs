@@ -3,35 +3,37 @@ use bevy::{
     prelude::*,
 };
 use navpoint_simulation::{
-    Activity, DockedTo, EscapePodEjected, Heading, NpcShip, PlayerShip, Position, ShipClassId,
-    ShipState, Station, TestSector,
+    Activity, DockedTo, EscapePodEjected, Heading, NpcShip, PlayerShip, Position, Station,
+    TestSector,
 };
 
 #[derive(Component)]
 pub(crate) struct PrimaryMaterial(Handle<StandardMaterial>);
 
 #[derive(Component)]
-struct HullVisual;
+pub(crate) struct HullVisual;
 
 #[derive(Component)]
-struct ScoutVisual;
+pub(crate) struct ScoutVisual;
 
 #[derive(Component)]
-struct CapsuleVisual;
+pub(crate) struct CapsuleVisual;
 
 #[derive(Component)]
 struct CapsuleMount {
     offset: Vec3,
 }
 
+/// Visual children of a jumpgate; the purple diamond placeholder.
+#[derive(Component)]
+pub(crate) struct GateVisual;
+
 #[derive(Component)]
 struct EjectionVisualApplied;
 
+#[derive(Clone)]
 struct SharedMeshes {
-    ship_body: Handle<Mesh>,
-    ship_wing: Handle<Mesh>,
     ship_tail: Handle<Mesh>,
-    ship_engine: Handle<Mesh>,
     scout_body: Handle<Mesh>,
     scout_wing: Handle<Mesh>,
     scout_engine: Handle<Mesh>,
@@ -41,8 +43,10 @@ struct SharedMeshes {
     station_boom: Handle<Mesh>,
     station_panel: Handle<Mesh>,
     station_antenna: Handle<Mesh>,
+    gate_diamond: Handle<Mesh>,
 }
 
+#[derive(Resource, Clone)]
 struct SharedModels {
     meshes: SharedMeshes,
     dark: Handle<StandardMaterial>,
@@ -51,6 +55,7 @@ struct SharedModels {
     scout_accent: Handle<StandardMaterial>,
     capsule: Handle<StandardMaterial>,
     canopy: Handle<StandardMaterial>,
+    gate: Handle<StandardMaterial>,
 }
 
 pub(crate) fn station_color(id: usize) -> Color {
@@ -111,14 +116,73 @@ pub(crate) fn spawn_lighting(world: &mut World) {
 }
 
 pub(crate) fn spawn_models(world: &mut World) {
-    let sector = *world.resource::<TestSector>();
+    ensure_shared_models(world);
+    let shared = world.resource::<SharedModels>().clone();
+    let sector = world.resource::<TestSector>().clone();
+
+    for &entity in &sector.stations {
+        let position = world
+            .get::<Position>(entity)
+            .expect("station position missing")
+            .0;
+        let station = *world
+            .get::<Station>(entity)
+            .expect("station component missing");
+        present_station(world, entity, position, station.id, &shared);
+    }
+
+    let player_position = world
+        .get::<Position>(sector.player)
+        .expect("player position missing")
+        .0;
+    let player_heading = *world
+        .get::<Heading>(sector.player)
+        .expect("player heading missing");
+    present_ship(
+        world,
+        sector.player,
+        player_position,
+        player_heading.forward(),
+        player_color(false),
+        &shared,
+    );
+
+    for &entity in &sector.npcs {
+        let position = world
+            .get::<Position>(entity)
+            .expect("NPC position missing")
+            .0;
+        let heading = *world.get::<Heading>(entity).expect("NPC heading missing");
+        let activity = *world.get::<Activity>(entity).expect("NPC activity missing");
+        present_ship(
+            world,
+            entity,
+            position,
+            heading.forward(),
+            npc_color(activity),
+            &shared,
+        );
+    }
+
+    for &entity in &sector.gates {
+        let position = world
+            .get::<Position>(entity)
+            .expect("gate position missing")
+            .0;
+        present_gate(world, entity, position, &shared);
+    }
+}
+
+/// Build the shared meshes and materials once and keep them as a resource so
+/// repeated presentations after sector transitions reuse the same handles.
+fn ensure_shared_models(world: &mut World) {
+    if world.get_resource::<SharedModels>().is_some() {
+        return;
+    }
     let meshes = {
         let mut assets = world.resource_mut::<Assets<Mesh>>();
         SharedMeshes {
-            ship_body: assets.add(Cone::new(5.0, 28.0)),
-            ship_wing: assets.add(Cuboid::new(26.0, 1.5, 9.0)),
             ship_tail: assets.add(Cuboid::new(1.5, 8.0, 7.0)),
-            ship_engine: assets.add(Cuboid::new(3.0, 3.0, 5.0)),
             scout_body: assets.add(ConeMeshBuilder::new(2.8, 28.0, 5).build()),
             scout_wing: assets.add(ConeMeshBuilder::new(12.8, 18.0, 3).build()),
             scout_engine: assets.add(CylinderMeshBuilder::new(1.2, 5.0, 8).build()),
@@ -128,9 +192,10 @@ pub(crate) fn spawn_models(world: &mut World) {
             station_boom: assets.add(Cuboid::new(70.0, 5.0, 5.0)),
             station_panel: assets.add(Cuboid::new(26.0, 2.0, 16.0)),
             station_antenna: assets.add(Cylinder::new(1.5, 24.0)),
+            gate_diamond: assets.add(Cone::new(18.0, 36.0)),
         }
     };
-    let (dark, panel, engine, scout_accent, capsule, canopy) = {
+    let (dark, panel, engine, scout_accent, capsule, canopy, gate) = {
         let mut assets = world.resource_mut::<Assets<StandardMaterial>>();
         (
             assets.add(StandardMaterial {
@@ -153,9 +218,10 @@ pub(crate) fn spawn_models(world: &mut World) {
             assets.add(model_material(Color::srgb(0.38, 0.28, 0.58))),
             assets.add(model_material(Color::srgb(0.86, 0.88, 0.93))),
             assets.add(model_material(Color::srgb(0.03, 0.32, 0.40))),
+            assets.add(model_material(Color::srgb(0.55, 0.3, 0.95))),
         )
     };
-    let shared = SharedModels {
+    world.insert_resource(SharedModels {
         meshes,
         dark,
         panel,
@@ -163,76 +229,30 @@ pub(crate) fn spawn_models(world: &mut World) {
         scout_accent,
         capsule,
         canopy,
-    };
-
-    for entity in sector.stations {
-        let position = world
-            .get::<Position>(entity)
-            .expect("station position missing")
-            .0;
-        let station = *world
-            .get::<Station>(entity)
-            .expect("station component missing");
-        spawn_station(world, entity, position, station.id, &shared);
-    }
-
-    let player_position = world
-        .get::<Position>(sector.player)
-        .expect("player position missing")
-        .0;
-    let player_heading = *world
-        .get::<Heading>(sector.player)
-        .expect("player heading missing");
-    let player_scout = world
-        .get::<ShipState>(sector.player)
-        .is_some_and(|state| state.class.id == ShipClassId::Scout);
-    spawn_ship(
-        world,
-        sector.player,
-        player_position,
-        player_heading.forward(),
-        player_color(false),
-        player_scout,
-        &shared,
-    );
-
-    for entity in sector.npcs {
-        let position = world
-            .get::<Position>(entity)
-            .expect("NPC position missing")
-            .0;
-        let heading = *world.get::<Heading>(entity).expect("NPC heading missing");
-        let activity = *world.get::<Activity>(entity).expect("NPC activity missing");
-        spawn_ship(
-            world,
-            entity,
-            position,
-            heading.forward(),
-            npc_color(activity),
-            false,
-            &shared,
-        );
-    }
+        gate,
+    });
 }
 
-fn spawn_ship(
+/// Present one ship with the scout model.  All ships use the scout hull for
+/// now (the released runtime model replaces the procedural visuals once it
+/// is loaded); per-ship colors stay as they are.  Idempotent: a ship that
+/// already carries visuals is left untouched, so re-presenting the sector
+/// after a transition does not duplicate anything.
+fn present_ship(
     world: &mut World,
     entity: Entity,
     position: Vec3,
     forward: Vec3,
     color: Color,
-    scout: bool,
     shared: &SharedModels,
 ) {
+    if world.get::<PrimaryMaterial>(entity).is_some() {
+        return;
+    }
     let primary = world
         .resource_mut::<Assets<StandardMaterial>>()
         .add(model_material(color));
-    let capsule_offset = if scout {
-        Vec3::new(0.0, 1.2, -2.0)
-    } else {
-        Vec3::new(0.0, 3.2, -1.5)
-    };
-    let capsule_scale = if scout { 1.0 } else { 0.75 };
+    let capsule_offset = Vec3::new(0.0, 1.2, -2.0);
     world.entity_mut(entity).insert((
         model_transform(position, forward),
         PrimaryMaterial(primary.clone()),
@@ -242,50 +262,11 @@ fn spawn_ship(
         Visibility::default(),
     ));
 
-    if scout {
-        spawn_scout_ship(world, entity, &primary, shared);
-    } else {
-        spawn_legacy_ship(world, entity, &primary, shared);
-    }
-    spawn_capsule(world, entity, capsule_offset, capsule_scale, shared);
-}
-
-fn spawn_legacy_ship(
-    world: &mut World,
-    entity: Entity,
-    primary: &Handle<StandardMaterial>,
-    shared: &SharedModels,
-) {
-    spawn_hull_child(
-        world,
-        entity,
-        shared.meshes.ship_body.clone(),
-        primary,
-        Transform::from_rotation(Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2)),
-    );
-    spawn_hull_child(
-        world,
-        entity,
-        shared.meshes.ship_wing.clone(),
-        primary,
-        Transform::from_xyz(0.0, 0.0, 6.0),
-    );
-    spawn_hull_child(
-        world,
-        entity,
-        shared.meshes.ship_tail.clone(),
-        &shared.dark,
-        Transform::from_xyz(0.0, 4.0, 9.0),
-    );
-    for x in [-4.0, 4.0] {
-        spawn_hull_child(
-            world,
-            entity,
-            shared.meshes.ship_engine.clone(),
-            &shared.engine,
-            Transform::from_xyz(x, 0.0, 12.0),
-        );
-    }
+    spawn_scout_ship(world, entity, &primary, shared);
+    // The released runtime model replaces the procedural visuals once it is
+    // loaded; without an asset server this request is a no-op.
+    crate::scout_asset::request_scout_model(world, entity);
+    spawn_capsule(world, entity, capsule_offset, 1.0, shared);
 }
 
 fn spawn_scout_ship(
@@ -358,13 +339,40 @@ fn spawn_capsule(
     world.entity_mut(canopy).insert(CapsuleVisual);
 }
 
-fn spawn_station(
+/// Hide exactly the procedural hull and escape-capsule children of `owner`
+/// after its runtime GLB model was attached.  Hardpoint views and any other
+/// children keep their visibility, and the ejection logic can still unhide
+/// the capsule children for the ejected-pod presentation.
+pub(crate) fn hide_procedural_scout_visuals(world: &mut World, owner: Entity) {
+    let children = {
+        let mut query = world
+            .query_filtered::<Entity, (With<ChildOf>, Or<(With<HullVisual>, With<CapsuleVisual>)>)>(
+            );
+        query
+            .iter(world)
+            .filter(|entity| {
+                world
+                    .get::<ChildOf>(*entity)
+                    .is_some_and(|child| child.parent() == owner)
+            })
+            .collect::<Vec<_>>()
+    };
+    for child in children {
+        world.entity_mut(child).insert(Visibility::Hidden);
+    }
+}
+
+/// Present one station; idempotent like [`present_ship`].
+fn present_station(
     world: &mut World,
     entity: Entity,
     position: Vec3,
     id: usize,
     shared: &SharedModels,
 ) {
+    if world.get::<PrimaryMaterial>(entity).is_some() {
+        return;
+    }
     let primary = world
         .resource_mut::<Assets<StandardMaterial>>()
         .add(model_material(station_color(id)));
@@ -424,6 +432,38 @@ fn spawn_station(
         &shared.dark,
         Transform::from_xyz(0.0, 24.0, 0.0),
     );
+}
+
+/// Present one jumpgate as the purple diamond placeholder: two cones
+/// tip to tip.  Idempotent like [`present_ship`].
+fn present_gate(world: &mut World, entity: Entity, position: Vec3, shared: &SharedModels) {
+    if world.get::<PrimaryMaterial>(entity).is_some() {
+        return;
+    }
+    world.entity_mut(entity).insert((
+        Transform::from_translation(position),
+        PrimaryMaterial(shared.gate.clone()),
+        Visibility::default(),
+    ));
+    let gate = &shared.gate;
+    let mesh = shared.meshes.gate_diamond.clone();
+    let upper = spawn_child(
+        world,
+        entity,
+        mesh.clone(),
+        gate,
+        Transform::from_xyz(0.0, 18.0, 0.0),
+    );
+    world.entity_mut(upper).insert(GateVisual);
+    let lower = spawn_child(
+        world,
+        entity,
+        mesh,
+        gate,
+        Transform::from_xyz(0.0, -18.0, 0.0)
+            .with_rotation(Quat::from_rotation_x(core::f32::consts::PI)),
+    );
+    world.entity_mut(lower).insert(GateVisual);
 }
 
 fn spawn_child(
@@ -570,7 +610,7 @@ mod tests {
     #[test]
     fn game_player_uses_scout_geometry_and_all_ships_have_a_capsule() {
         let mut world = world_with_models();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let player_children = direct_children(&mut world, sector.player);
         assert_eq!(
             player_children
@@ -590,21 +630,34 @@ mod tests {
             world.get::<CapsuleMount>(sector.player).unwrap().offset,
             Vec3::new(0.0, 1.2, -2.0)
         );
-        for npc in sector.npcs {
-            let children = direct_children(&mut world, npc);
-            assert!(
+        // Every ship uses the scout hull now, NPCs included.
+        for npc in &sector.npcs {
+            let children = direct_children(&mut world, *npc);
+            assert_eq!(
                 children
                     .iter()
-                    .all(|(entity, _)| world.get::<ScoutVisual>(*entity).is_none())
+                    .filter(|(entity, _)| world.get::<ScoutVisual>(*entity).is_some())
+                    .count(),
+                1
             );
             assert_eq!(children.iter().filter(|(_, capsule)| *capsule).count(), 2);
         }
+        // The jumpgate is presented as the purple diamond placeholder.
+        assert_eq!(sector.gates.len(), 1);
+        let gate_children = direct_children(&mut world, sector.gates[0]);
+        assert_eq!(
+            gate_children
+                .iter()
+                .filter(|(entity, _)| world.get::<GateVisual>(*entity).is_some())
+                .count(),
+            2
+        );
     }
 
     #[test]
     fn ejection_hides_hull_and_hardpoints_and_recenters_only_the_capsule() {
         let mut world = world_with_models();
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let npc = sector.npcs[0];
         let offset = world.get::<CapsuleMount>(npc).unwrap().offset;
         let children = direct_children(&mut world, npc);

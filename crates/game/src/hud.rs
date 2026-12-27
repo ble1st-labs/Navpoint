@@ -276,7 +276,7 @@ type StationHudData = (
     &'static StationHull,
 );
 
-fn target_label(target: Option<Entity>, sector: TestSector) -> String {
+fn target_label(target: Option<Entity>, sector: &TestSector) -> String {
     let Some(target) = target else {
         return "NONE".to_string();
     };
@@ -296,7 +296,7 @@ fn target_label(target: Option<Entity>, sector: TestSector) -> String {
 /// Long HP lines must not wrap or clip at 125% UI scale, so only the per-HP
 /// lines use this short form; the summary and buttons keep the full
 /// [`target_label`].
-fn compact_target_label(target: Option<Entity>, sector: TestSector) -> String {
+fn compact_target_label(target: Option<Entity>, sector: &TestSector) -> String {
     let Some(target) = target else {
         return "-".to_string();
     };
@@ -362,7 +362,7 @@ pub(crate) fn update_hud(
         return;
     }
     *last_update = Some(now);
-    let Some(sector) = sector.as_ref().map(|sector| **sector) else {
+    let Some(sector) = sector.as_deref() else {
         return;
     };
     let Ok((_entity, state, energy, cargo, inventory, docked)) = players.get(sector.player) else {
@@ -560,7 +560,7 @@ pub(crate) fn update_action_labels(
         return;
     }
     *last_update = Some(now);
-    let sector = sector.as_ref().map(|sector| **sector);
+    let sector = sector.as_deref();
     let player = sector
         .map(|sector| sector.player)
         .or_else(|| players.iter().next().map(|(entity, _, _)| entity));
@@ -783,7 +783,7 @@ mod tests {
             .init_resource::<CommandFeedback>()
             .add_systems(Update, update_hud);
         spawn_test_sector(app.world_mut());
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app.world().resource::<TestSector>().clone();
         app.world_mut().entity_mut(sector.player).insert(DockedTo {
             station: sector.stations[0],
         });
@@ -918,31 +918,41 @@ mod tests {
     fn compact_target_labels_are_short_while_full_labels_are_kept() {
         let mut world = World::new();
         spawn_test_sector(&mut world);
-        let sector = *world.resource::<TestSector>();
+        let sector = world.resource::<TestSector>().clone();
         let unknown = world.spawn_empty().id();
 
-        assert_eq!(compact_target_label(None, sector), "-");
-        assert_eq!(compact_target_label(Some(sector.player), sector), "P");
-        assert_eq!(compact_target_label(Some(sector.npcs[0]), sector), "N0");
-        assert_eq!(compact_target_label(Some(sector.npcs[1]), sector), "N1");
-        assert_eq!(compact_target_label(Some(sector.stations[0]), sector), "S0");
-        assert_eq!(compact_target_label(Some(sector.stations[1]), sector), "S1");
-        assert_eq!(compact_target_label(Some(sector.stations[2]), sector), "S2");
-        assert_eq!(compact_target_label(Some(unknown), sector), "?");
+        assert_eq!(compact_target_label(None, &sector), "-");
+        assert_eq!(compact_target_label(Some(sector.player), &sector), "P");
+        assert_eq!(compact_target_label(Some(sector.npcs[0]), &sector), "N0");
+        assert_eq!(compact_target_label(Some(sector.npcs[1]), &sector), "N1");
+        assert_eq!(
+            compact_target_label(Some(sector.stations[0]), &sector),
+            "S0"
+        );
+        assert_eq!(
+            compact_target_label(Some(sector.stations[1]), &sector),
+            "S1"
+        );
+        assert_eq!(
+            compact_target_label(Some(sector.stations[2]), &sector),
+            "S2"
+        );
+        assert_eq!(compact_target_label(Some(unknown), &sector), "?");
         for entity in sector
             .npcs
-            .into_iter()
-            .chain(sector.stations)
+            .iter()
+            .copied()
+            .chain(sector.stations.iter().copied())
             .chain([sector.player, unknown])
         {
-            assert!(compact_target_label(Some(entity), sector).len() <= 2);
+            assert!(compact_target_label(Some(entity), &sector).len() <= 2);
         }
 
         // The summary/buttons keep the full labels.
-        assert_eq!(target_label(None, sector), "NONE");
-        assert_eq!(target_label(Some(sector.player), sector), "PLAYER");
-        assert_eq!(target_label(Some(sector.npcs[0]), sector), "NPC0");
-        assert_eq!(target_label(Some(sector.stations[0]), sector), "STATION0");
+        assert_eq!(target_label(None, &sector), "NONE");
+        assert_eq!(target_label(Some(sector.player), &sector), "PLAYER");
+        assert_eq!(target_label(Some(sector.npcs[0]), &sector), "NPC0");
+        assert_eq!(target_label(Some(sector.stations[0]), &sector), "STATION0");
     }
 
     #[test]
@@ -973,7 +983,7 @@ mod tests {
             .init_resource::<CommandFeedback>()
             .add_systems(Update, update_hud);
         spawn_test_sector(app.world_mut());
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app.world().resource::<TestSector>().clone();
         app.world_mut().entity_mut(sector.player).insert(DockedTo {
             station: sector.stations[0],
         });

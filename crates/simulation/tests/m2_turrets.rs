@@ -126,7 +126,7 @@ fn stationary_target(world: &mut World, target: Entity, position: Vec3) {
 fn weapon_sector() -> (World, TestSector) {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     initialize_ship_runtime(&mut world, sector.player, &WEAPON_TEST_CLASS);
     let mut inventory = ModuleInventory::empty(&WEAPON_TEST_CLASS);
     inventory
@@ -162,7 +162,7 @@ fn weapon_sector() -> (World, TestSector) {
         .get_mut::<EnergyState>(sector.player)
         .unwrap()
         .set_stored(100.0);
-    for npc in sector.npcs {
+    for &npc in &sector.npcs {
         let p = position(&world, npc);
         stationary_target(&mut world, npc, p);
     }
@@ -304,7 +304,7 @@ fn ship_snapshot(world: &World, entity: Entity) -> ShipSnapshot {
     }
 }
 
-fn complete_snapshot(world: &World, sector: TestSector) -> CompleteSnapshot {
+fn complete_snapshot(world: &World, sector: &TestSector) -> CompleteSnapshot {
     let control = *world.resource::<ControlInput>();
     CompleteSnapshot {
         player: ship_snapshot(world, sector.player),
@@ -763,7 +763,7 @@ fn simultaneous_volley_applies_fixed_damage_once_per_target() {
 fn complete_state_is_deterministic_for_identical_command_sequences() {
     let (mut first, first_sector) = weapon_sector();
     let (mut second, second_sector) = weapon_sector();
-    for (world, sector) in [(&mut first, first_sector), (&mut second, second_sector)] {
+    for (world, sector) in [(&mut first, &first_sector), (&mut second, &second_sector)] {
         let player = sector.player;
         let target = sector.npcs[0];
         let muzzle = target_at_muzzle(player, world, 2, Vec3::NEG_Z, 0.0);
@@ -807,8 +807,8 @@ fn complete_state_is_deterministic_for_identical_command_sequences() {
         second.resource::<CombatEvents>().items
     );
     assert_eq!(
-        complete_snapshot(&first, first_sector),
-        complete_snapshot(&second, second_sector)
+        complete_snapshot(&first, &first_sector),
+        complete_snapshot(&second, &second_sector)
     );
 }
 
@@ -1131,7 +1131,7 @@ fn propulsion_priority_and_partial_allocation_feed_charge_exactly_once() {
 fn npc_heading_tracks_velocity_while_legacy_drift_is_unchanged() {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let npc = sector.npcs[1];
     let initial_position = Vec3::new(500.0, 100.0, 300.0);
     world.get_mut::<Position>(npc).unwrap().0 = initial_position;

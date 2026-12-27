@@ -796,8 +796,9 @@ pub fn capture_m2_snapshot(
 ) -> Result<M2Snapshot> {
     metadata.validate()?;
     ensure_transient_streams_drained(world)?;
-    let sector = *world
+    let sector = world
         .get_resource::<TestSector>()
+        .cloned()
         .ok_or_else(|| PersistenceError::MissingComponent("TestSector".to_string()))?;
     let bounds = *world
         .get_resource::<SectorBounds>()

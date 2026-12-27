@@ -2,12 +2,13 @@ use std::collections::{BTreeSet, VecDeque};
 
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
-    CargoHold, CombatEvents, CommandQueue, CommandResults, ConsumerId, ConsumerState, DockedTo,
-    EnergyState, FIXED_DELTA_SECONDS, Heading, ModuleInstance, ModuleInventory, NpcShip,
-    PlayerShip, Position, ProductionRuntime, RepairRuntime, RepairTarget, SectorBounds,
-    SectorRegistry, ShipControlInput, SimulationEvents, Station, StationBufferCapacity,
-    StationDefense, StationHull, StationInventory, StationModuleInstance, StationModuleInventory,
-    StationPermissions, StationTrade, TestSector, Velocity,
+    ActiveSector, CargoHold, CombatEvents, CommandQueue, CommandResults, ConsumerId, ConsumerState,
+    DockedTo, EnergyState, FIXED_DELTA_SECONDS, HOME_SECTOR, Heading, ModuleInstance,
+    ModuleInventory, NpcShip, PlayerShip, Position, ProductionRuntime, RepairRuntime, RepairTarget,
+    SectorBounds, SectorGeneration, SectorRegistry, ShipControlInput, SimulationEvents, Station,
+    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInstance,
+    StationModuleInventory, StationPermissions, StationTrade, TestSector, Velocity,
+    spawn_gates_for_sector,
 };
 
 use crate::codec::{
@@ -651,16 +652,20 @@ fn restore_resources(
         }
     }
 
-    let stations = legacy_entities(ids, &snapshot.entities, LegacyRole::Station)?
-        .try_into()
-        .map_err(|_| PersistenceError::InvalidState("three stations are required".to_string()))?;
-    let npcs = legacy_entities(ids, &snapshot.entities, LegacyRole::Npc)?
-        .try_into()
-        .map_err(|_| PersistenceError::InvalidState("two NPCs are required".to_string()))?;
+    // The M2 snapshot format does not persist the resident numeric sector id
+    // yet, so a restore always reconstructs the home sector.  Prototype
+    // jumpgates are static infrastructure and are re-derived deterministically
+    // from the sector id instead of being snapshot entities.
+    let stations = legacy_entities(ids, &snapshot.entities, LegacyRole::Station)?;
+    let npcs = legacy_entities(ids, &snapshot.entities, LegacyRole::Npc)?;
+    let player_entity = resolve_entity(ids, &player.entity_id)?;
+    let gates = spawn_gates_for_sector(world, HOME_SECTOR);
     let test_sector = TestSector {
-        player: resolve_entity(ids, &player.entity_id)?,
+        id: HOME_SECTOR,
+        player: player_entity,
         stations,
         npcs,
+        gates,
     };
     let registry = SectorRegistry {
         ships: registry_entities(ids, &snapshot.entities, RegistryKind::Ship)?,
@@ -685,6 +690,8 @@ fn restore_resources(
     world.insert_resource(snapshot.sector.config.restore());
     world.insert_resource(legacy_input.restore());
     world.insert_resource(test_sector);
+    world.insert_resource(ActiveSector(HOME_SECTOR));
+    world.insert_resource(SectorGeneration(1));
     world.insert_resource(registry);
     world.insert_resource(CommandQueue { commands });
     world.insert_resource(CommandResults::default());

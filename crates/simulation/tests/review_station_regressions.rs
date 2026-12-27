@@ -52,8 +52,8 @@ static TEST_GENERATOR: ModuleDefinition = ModuleDefinition {
 fn station_sector() -> (World, TestSector) {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<TestSector>();
-    for npc in sector.npcs {
+    let sector = world.resource::<TestSector>().clone();
+    for &npc in &sector.npcs {
         let at = position(&world, npc);
         world.get_mut::<Position>(npc).unwrap().0 = at;
         world.get_mut::<Velocity>(npc).unwrap().0 = Vec3::ZERO;

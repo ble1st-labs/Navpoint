@@ -469,9 +469,9 @@ Ein Asset ist erst fertig, wenn Quelle, Manifest, Lizenz, Mesh, Materialien, LOD
 
 | Bereich | Vorhandener Ist-Zustand | Zielbild dieses Dokuments |
 |---|---|---|
-| Modelle | Prozeduraler Rust-/Bevy-Viewer plus separate Graybox-Piloten `ship.m2.scout` und `utility.escape_capsule.scout`; 33 ältere Schiffs-Asset-Sets archiviert | Reproduzierbar erzeugte, modulare und materialbasierte Final-Assets |
+| Modelle | Prozeduraler Rust-/Bevy-Viewer; die Sektoransicht lädt das freigegebene Graybox-Runtime-GLB `ship.m2.scout.lod0.glb` (LOD0) für alle Schiffe (Spieler und NPCs) und fällt bei fehlendem Asset auf die prozeduralen Meshes zurück; zwei über je ein Jumpgate (lila Raute) verbundene Sektoren mit atomarem Ein-Sektor-Wechsel sind Prototyp; `utility.escape_capsule.scout` ist noch nicht runtime-integriert; 33 ältere Schiffs-Asset-Sets archiviert | Reproduzierbar erzeugte, modulare und materialbasierte Final-Assets |
 | Katalog | 33 Schiffseinträge und 28 Waffenmodell-Einträge; die beiden Piloten ändern keine Spielmechanik | Derselbe stabile ID-Raum mit geprüften finalen Varianten |
-| Hardpoints | Sichtbare Viewer-Marker plus physische Scout-Sockets im Graybox; keine Runtime-Integration der neuen GLBs | Physische Aufnahmen plus separate Debug-Darstellung und exakte Simulations-Transforms |
+| Hardpoints | Sichtbare Viewer-Marker plus physische Scout-Sockets im Graybox; Runtime-Integration bisher nur für das Scout-Hüllengeometrie-GLB, nicht für Waffen-GLBs oder Hardpoint-Anker | Physische Aufnahmen plus separate Debug-Darstellung und exakte Simulations-Transforms |
 | Materialien | Einfache StandardMaterial-Farben und untexturierte konstante PBR-Graybox-Materialien | Gemeinsame PBR-Materialien, Atlanten und kontrollierte Emissive-Masken |
 | LOD/Animation/VFX/Audio | LOD0–LOD2 und Kollision für aktive Waffen und die beiden Graybox-Piloten; kein finales LOD-/Animationssystem im Spiel | Versionierte und budgetierte Asset-Familien |
 | Nachweis | Headless-/Desktop-Tests sowie Asset-Builds und Persistent-Reopen; keine A15-Messung der neuen Piloten | Zusätzlich Integrationstests und benannte A15-Laufzeitnachweise |

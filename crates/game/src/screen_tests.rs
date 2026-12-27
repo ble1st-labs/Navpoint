@@ -133,7 +133,7 @@ fn start_button_initializes_sector_once_and_preserves_it_on_return() {
     activate(&mut app, start);
 
     assert_eq!(*app.world().resource::<AppScreen>(), AppScreen::Sector);
-    let sector = *app.world().resource::<TestSector>();
+    let sector = app.world().resource::<TestSector>().clone();
     assert!(app.world().get::<Position>(sector.player).is_some());
     assert_eq!(app.world().resource::<FixedStepCount>().0, 2);
 
@@ -247,7 +247,7 @@ fn menu_and_viewer_block_fixed_steps_and_stale_m2_input() {
     app.update();
     let start = screen_button(&mut app, AppScreen::Sector);
     activate(&mut app, start);
-    let sector = *app.world().resource::<TestSector>();
+    let sector = app.world().resource::<TestSector>().clone();
     let player_position = app.world().get::<Position>(sector.player).unwrap().0;
     let steps_in_sector = app.world().resource::<FixedStepCount>().0;
 
@@ -359,7 +359,7 @@ fn preserved_commands_run_before_disarm_without_firing_on_sector_return() {
     app.update();
     let start = screen_button(&mut app, AppScreen::Sector);
     activate(&mut app, start);
-    let sector = *app.world().resource::<TestSector>();
+    let sector = app.world().resource::<TestSector>().clone();
     let player = sector.player;
     let target = sector.npcs[0];
     let preserved = SimulationCommand::AssignTarget {

@@ -8,7 +8,7 @@ use navpoint_simulation::{
 fn test_sector() -> (World, TestSector) {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     (world, sector)
 }
 
@@ -210,8 +210,11 @@ fn player_turns_and_pitches_with_aligned_velocity() {
 #[test]
 fn stations_have_distinct_heights() {
     let (world, sector) = test_sector();
-    let heights = sector.stations.map(|station| position(&world, station).y);
-    assert_eq!(heights, [0.0, 120.0, -100.0]);
+    let heights = sector
+        .stations
+        .iter()
+        .map(|station| position(&world, *station).y);
+    assert_eq!(heights.collect::<Vec<_>>(), [0.0, 120.0, -100.0]);
 }
 
 #[test]

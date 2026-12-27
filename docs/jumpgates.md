@@ -1,6 +1,6 @@
 # Jumpgates und Sektorverbindungen für Navpoint
 
-- **Status:** Reine Designvorlage, nicht implementiert, nicht gebaut und nicht gerätetestet.
+- **Status:** Designvorlage. Ein erster Prototyp-Slice ist implementiert und getestet: zwei Sektoren (Startsektor und Blausektor mit einer blauen Station), deterministische Gatepaare als lila Raute, atomarer Ein-Sektor-Wechsel mit vollständigem Spielerzustandserhalt und Headless-Tests. Laden, Abklingzeit, Kapazität, Maut, Zoll, Richtlinien, Warteschlangen und Offscreen-Transits sind weiterhin nicht implementiert.
 - **Zweck:** Nachvollziehbare Verbindungen zwischen Sektoren für Handel, Passagiere, Patrouillen und militärische Logistik.
 - **Zugehörige Dokumente:** [Handels- und Produktionskonzept](trade-concept.md) und [Stationskatalog mit 20 Rollen](station-catalog.md).
 

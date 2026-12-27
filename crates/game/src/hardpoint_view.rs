@@ -160,7 +160,7 @@ fn ensure_assets(world: &mut World) -> HardpointAssets {
 /// It is idempotent, which also makes headless fixture setup straightforward.
 pub(crate) fn spawn_hardpoint_views(world: &mut World) {
     let assets = ensure_assets(world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     let mut existing = {
         let mut query = world.query::<&HardpointView>();
         query
@@ -644,7 +644,7 @@ mod tests {
     #[test]
     fn rotating_pivots_follow_aim_but_fixed_pivots_never_rotate() {
         let mut app = app_with_views();
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app.world().resource::<TestSector>().clone();
         let player = sector.player;
         let fixed = view(&app, player, 0).pivot;
         let rotating = view(&app, player, 2).pivot;
@@ -688,7 +688,7 @@ mod tests {
     #[test]
     fn occupancy_reconciles_visibility_without_respawning_view_entities() {
         let mut app = app_with_views();
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app.world().resource::<TestSector>().clone();
         let player = sector.player;
         let station = sector.stations[0];
         let empty = view(&app, player, 1);
@@ -778,7 +778,7 @@ mod tests {
     #[test]
     fn view_hierarchy_uses_owner_and_exact_local_position() {
         let app = app_with_views();
-        let sector = *app.world().resource::<TestSector>();
+        let sector = app.world().resource::<TestSector>().clone();
         let view = view(&app, sector.player, 1);
         let root = app
             .world()

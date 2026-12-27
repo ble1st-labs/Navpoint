@@ -48,8 +48,8 @@ fn stationary_target(world: &mut World, target: Entity, position: Vec3) {
 fn station_sector() -> (World, TestSector) {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<TestSector>();
-    for npc in sector.npcs {
+    let sector = world.resource::<TestSector>().clone();
+    for &npc in &sector.npcs {
         let p = position(&world, npc);
         stationary_target(&mut world, npc, p);
     }
@@ -85,7 +85,7 @@ fn combat_event_count(world: &World, predicate: impl Fn(&CombatEvent) -> bool) -
 #[test]
 fn spawned_stations_are_finite_coherent_and_completely_inert() {
     let (mut world, sector) = station_sector();
-    for station in sector.stations {
+    for &station in &sector.stations {
         let inventory = world.get::<StationInventory>(station).unwrap();
         assert!(inventory.cargo.volume_capacity.is_finite());
         assert!(inventory.cargo.mass_capacity.is_finite());
@@ -106,7 +106,7 @@ fn spawned_stations_are_finite_coherent_and_completely_inert() {
     let before = world.resource::<CombatEvents>().items.len();
     step(&mut world);
     assert_eq!(world.resource::<CombatEvents>().items.len(), before);
-    for station in sector.stations {
+    for &station in &sector.stations {
         assert_eq!(world.get::<StationDefense>(station).unwrap().target, None);
         assert_eq!(world.get::<StationDefense>(station).unwrap().charge, 0.0);
     }
@@ -178,7 +178,7 @@ fn docked_repair_restores_ship_and_module_hull_with_capped_energy_use() {
     let (mut world, sector) = station_sector();
     let station = sector.stations[0];
     let player = sector.player;
-    dock(&mut world, sector, station);
+    dock(&mut world, sector.clone(), station);
     let repair = module_id(&world, station, ModuleType::Repair);
     {
         let mut state = world.get_mut::<ShipState>(player).unwrap();
@@ -247,7 +247,7 @@ fn repair_requires_the_correct_docked_station_and_can_target_one_module() {
         request_repair(&mut world, RepairRequestCommand::new(station, player)),
         Err(StationModuleError::NotDocked)
     );
-    dock(&mut world, sector, station);
+    dock(&mut world, sector.clone(), station);
     assert_eq!(
         request_repair(
             &mut world,
@@ -576,7 +576,7 @@ fn station_weapon_priority_precedes_repair_and_production() {
     let repair = module_id(&world, station, ModuleType::Repair);
     // Activate defense and request charge, and activate a repair module with
     // a docked damaged ship.  Only a small capacitor is available.
-    dock(&mut world, sector, station);
+    dock(&mut world, sector.clone(), station);
     world.get_mut::<ShipState>(sector.player).unwrap().hull -= 10.0;
     queue_station_defense(&mut world, station, true, true, Some(target));
     queue_command(
@@ -656,7 +656,7 @@ fn station_execution_uses_definition_order_not_insertion_order() {
         modules.modules.swap(repair_index, production_index);
         world.entity_mut(station).insert(modules);
     }
-    dock(&mut world, sector, station);
+    dock(&mut world, sector.clone(), station);
     world.get_mut::<ShipState>(player).unwrap().hull -= 10.0;
     world
         .get_mut::<StationInventory>(station)

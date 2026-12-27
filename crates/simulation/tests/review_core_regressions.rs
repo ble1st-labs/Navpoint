@@ -136,7 +136,7 @@ static ROTATED_FIXED_CLASS: ShipClassDefinition = ShipClassDefinition {
 fn test_sector() -> (World, TestSector) {
     let mut world = World::new();
     spawn_test_sector(&mut world);
-    let sector = *world.resource::<TestSector>();
+    let sector = world.resource::<TestSector>().clone();
     (world, sector)
 }
 
@@ -262,7 +262,7 @@ fn setup_cooldown_ship() -> (World, TestSector, Entity) {
 fn stowed_reinstall_preserves_damaged_partial_fired_weapon_state_and_mass() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
-    dock(&mut world, sector, sector.stations[0]);
+    dock(&mut world, sector.clone(), sector.stations[0]);
     let id = ship_module_id(&world, player, "turret_pulse_module");
     let mass_before = world.get::<ShipState>(player).unwrap().total_mass;
     {
@@ -310,7 +310,7 @@ fn stowed_reinstall_preserves_damaged_partial_fired_weapon_state_and_mass() {
 fn explicit_reinstall_and_capacitor_preflight_are_atomic() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
-    dock(&mut world, sector, sector.stations[0]);
+    dock(&mut world, sector.clone(), sector.stations[0]);
     let capacitor = ship_module_id(&world, player, "standard_capacitor");
     world
         .get_mut::<EnergyState>(player)
@@ -865,7 +865,7 @@ fn game_sector_seeds_stock_while_test_sector_stays_inert_and_empty() {
 
     let mut game_world = World::new();
     spawn_game_sector(&mut game_world);
-    let game_sector = *game_world.resource::<TestSector>();
+    let game_sector = game_world.resource::<TestSector>().clone();
     for station in game_sector.stations {
         let inventory = game_world.get::<StationInventory>(station).unwrap();
         assert!(inventory.cargo.volume_capacity.is_finite());
@@ -1071,7 +1071,7 @@ fn invalid_zero_delta_cooldown_advance_is_an_explicit_no_op() {
 fn stowed_weapon_reinstall_never_regains_stale_triggered_state() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
-    dock(&mut world, sector, sector.stations[0]);
+    dock(&mut world, sector.clone(), sector.stations[0]);
     let id = ship_module_id(&world, player, "turret_pulse_module");
 
     // Arm the turret fully: module active, hardpoint enabled+triggered.
