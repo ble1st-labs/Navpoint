@@ -287,6 +287,22 @@ def prism_xz(
     return _object_from_bmesh(name, bm, collection, parent, mat, asset_id, role, lod, bevel, properties)
 
 
+def canonical_mesh_order(vertices, faces):
+    """Return deterministic vertex/face order without changing cyclic orientation."""
+    vertices = [tuple(vertex) for vertex in vertices]
+    order = sorted(range(len(vertices)), key=lambda index: vertices[index])
+    remap = {old: new for new, old in enumerate(order)}
+    ordered_vertices = [vertices[index] for index in order]
+    oriented_faces = []
+    for face in faces:
+        positions = [vertices[index] for index in face]
+        start = min(range(len(face)), key=lambda offset: positions[offset])
+        cyclic = tuple(remap[face[(start + offset) % len(face)]] for offset in range(len(face)))
+        oriented_faces.append((tuple(sorted(positions)), cyclic))
+    oriented_faces.sort(key=lambda item: item[0])
+    return ordered_vertices, [face for _positions, face in oriented_faces]
+
+
 def ellipsoid(
     name: str, center: Sequence[float], scale: Sequence[float], mat, collection,
     parent, asset_id: str, lod: str, segments: int = 8, rings: int = 4,
@@ -294,6 +310,16 @@ def ellipsoid(
 ):
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=segments, v_segments=rings, radius=1.0)
+    bm.verts.ensure_lookup_table()
+    vertex_indices = {vertex: index for index, vertex in enumerate(bm.verts)}
+    vertices, faces = canonical_mesh_order(
+        [tuple(vertex.co) for vertex in bm.verts],
+        [tuple(vertex_indices[vertex] for vertex in face.verts) for face in bm.faces],
+    )
+    bm.clear()
+    ordered = [bm.verts.new(vertex) for vertex in vertices]
+    for face in faces:
+        bm.faces.new([ordered[index] for index in face])
     _transform(bm, center, None, scale)
     return _object_from_bmesh(name, bm, collection, parent, mat, asset_id, role, lod, 0.0, properties)
 

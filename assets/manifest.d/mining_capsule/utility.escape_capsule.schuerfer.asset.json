@@ -216,10 +216,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "1a564592c1cab3ee4ff95e6d6c1a96a94bfd192b8f15f124d7eb843fb4e6b209",
+    "sha256": "02f4dbc594f0afb6c7fa8470e6d92daaa5d56da4216e326abaa0c6b111a8bba9",
     "triangles": 12
   },
-  "content_hash": "adf978ea8c4f7310087f5886c9bcfedc3ae2b6d8c98d0288a96756c5ec6f1136",
+  "content_hash": "7288f958e9f5ca1dbfa4c7e307a1dd538fe1567f5186feecaa5c6ac51b7f62fa",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -244,21 +244,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod0.glb",
-      "sha256": "adf978ea8c4f7310087f5886c9bcfedc3ae2b6d8c98d0288a96756c5ec6f1136",
+      "sha256": "7288f958e9f5ca1dbfa4c7e307a1dd538fe1567f5186feecaa5c6ac51b7f62fa",
       "triangles": 728,
       "vertices": 380
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod1.glb",
-      "sha256": "18dec1c378a068075ade978601b5681c61454d6f46e44f7e06e1dd842e62aeeb",
+      "sha256": "3957739d9d7f62988b3974af2dab47b2b4284d9f85410e1944926fa84a9992d7",
       "triangles": 240,
       "vertices": 132
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod2.glb",
-      "sha256": "5e4bb341253617ca3836f197dd119775936e4fbf697bc8e9f147e3530abc89b6",
+      "sha256": "efcac162d9251a3f5c25cef950338f98f6b0c7949d371ba44ff403c10b74c510",
       "triangles": 184,
       "vertices": 100
     }
@@ -313,7 +313,7 @@
       "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "adf978ea8c4f7310087f5886c9bcfedc3ae2b6d8c98d0288a96756c5ec6f1136",
+      "sha256": "7288f958e9f5ca1dbfa4c7e307a1dd538fe1567f5186feecaa5c6ac51b7f62fa",
       "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
       "source_part_count": 8
     },
@@ -324,7 +324,7 @@
       "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "18dec1c378a068075ade978601b5681c61454d6f46e44f7e06e1dd842e62aeeb",
+      "sha256": "3957739d9d7f62988b3974af2dab47b2b4284d9f85410e1944926fa84a9992d7",
       "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
       "source_part_count": 6
     },
@@ -335,7 +335,7 @@
       "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 3,
-      "sha256": "5e4bb341253617ca3836f197dd119775936e4fbf697bc8e9f147e3530abc89b6",
+      "sha256": "efcac162d9251a3f5c25cef950338f98f6b0c7949d371ba44ff403c10b74c510",
       "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
       "source_part_count": 4
     },
@@ -346,7 +346,7 @@
       "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 1,
-      "sha256": "1a564592c1cab3ee4ff95e6d6c1a96a94bfd192b8f15f124d7eb843fb4e6b209",
+      "sha256": "02f4dbc594f0afb6c7fa8470e6d92daaa5d56da4216e326abaa0c6b111a8bba9",
       "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
       "source_part_count": 1
     }
@@ -354,12 +354,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 265111,
+      "bytes": 271922,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.three_quarter.png",
       "review_state": "attached",
-      "sha256": "0d9ecdb822758fa0ac00b8a2c3467ce84a0c7d140ee885d16307e339ad597e0e",
+      "sha256": "c858802db02fcb14b3eb864f161467b568031351f5ef946819e99cf24eb87df3",
       "source": [
         "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
       ],
@@ -369,12 +369,12 @@
       "width": 640
     },
     {
-      "bytes": 248063,
+      "bytes": 254736,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.side.png",
       "review_state": "attached",
-      "sha256": "1921eef3e683ce544157556510c5e4ddf56a719fa92c072dc363a51a1c655669",
+      "sha256": "db22088a46744e9985dc8db19cb008050d6bb7e130a23e239b594cefbb26efa6",
       "source": [
         "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
       ],
@@ -384,13 +384,13 @@
       "width": 640
     },
     {
-      "bytes": 202756,
+      "bytes": 210102,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.debug_collision.png",
       "review_state": "attached",
-      "sha256": "1af594690c215ac457a1d6306ed34b0a832d2057f8e2ed458f27b6e33c8e03e8",
+      "sha256": "775efd6b2ba6747b12db9dcafd73c72fefa55dd0b453f91cf7974dd7ad4f268b",
       "source": [
         "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
       ],
@@ -419,10 +419,6 @@
         "role": "asset_root"
       },
       {
-        "name": "ASSET__utility.escape_capsule.schuerfer",
-        "role": "asset_root"
-      },
-      {
         "name": "CAPSULE",
         "role": "capsule_assembly"
       },
@@ -439,7 +435,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 22
   },
-  "source_sha256": "5938ac7f758fe53a9f316d824bd7836218ae1da3ec83e87772838168148dfb4f",
+  "source_sha256": "231b61a6cc81e35870df74c13b85dfd09b9b1b323af655116f65076197ce1371",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

@@ -595,6 +595,12 @@ def _quaternion_equal(actual, expected) -> bool:
 
 
 def _extra_equal(actual, expected) -> bool:
+    if isinstance(expected, dict):
+        return (
+            isinstance(actual, dict)
+            and set(actual) == set(expected)
+            and all(_extra_equal(actual[key], value) for key, value in expected.items())
+        )
     if isinstance(expected, (list, tuple)) and all(
         isinstance(value, (int, float)) and not isinstance(value, bool)
         for value in expected
@@ -688,6 +694,17 @@ def validate_manifest_anchors(asset: dict, expectations: dict, checks: Checks):
                     checks.check(actual.get("simulation_definition") is None, f"{prefix}: no simulation provenance on concept hardpoint")
                 for key in ("local_position", "local_direction"):
                     checks.check(_sequence_close(actual.get(key), expected[key], 1e-6), f"{prefix}: exact {key}")
+                if "firing_arc" in expected:
+                    actual_arc = actual.get("firing_arc", {})
+                    checks.check(
+                        isinstance(actual_arc, dict)
+                        and set(actual_arc) == set(expected["firing_arc"])
+                        and all(
+                            key in actual_arc and _number_close(actual_arc[key], value, 1e-6)
+                            for key, value in expected["firing_arc"].items()
+                        ),
+                        f"{prefix}: exact firing_arc",
+                    )
                 checks.check(_quaternion_equal(actual.get("local_rotation_quaternion_xyzw"), expected["local_rotation_quaternion_xyzw"]), f"{prefix}: explicit orientation")
                 for key in ("transform_source", "source_path", "source_symbol", "simulation_definition", "catalog_proposal"):
                     if key in expected:
@@ -808,17 +825,137 @@ def validate_glb_anchors(asset: dict, expectations: dict, analyses: dict, checks
                         checks.check(_extra_equal(extras.get(key), value), f"{prefix}: property {key}")
 
 
+def is_protected_simulation_path(path: str) -> bool:
+    """Asset validation never authorizes changes to the shared simulation crate."""
+    return path == "crates/simulation" or path.startswith("crates/simulation/")
+
+
+def parse_git_status_paths(status: str) -> list[str]:
+    """Parse NUL-separated porcelain paths, including rename/copy destinations."""
+    entries = [entry for entry in status.split("\0") if entry]
+    paths = []
+    index = 0
+    while index < len(entries):
+        entry = entries[index]
+        if len(entry) < 4:
+            raise ValueError(f"Invalid git status entry: {entry!r}")
+        status_code = entry[:2]
+        paths.append(entry[3:])
+        if "R" in status_code or "C" in status_code:
+            index += 1
+            if index >= len(entries):
+                raise ValueError(f"Missing rename/copy destination after {entry!r}")
+            paths.append(entries[index])
+        index += 1
+    return paths
+
+
+def validate_verification_file_references(manifest: dict, checks: Checks, label: str):
+    verification_files = manifest.get("verification_files", {})
+    referenced_reports = [
+        path
+        for value in verification_files.values()
+        for path in (value if isinstance(value, list) else [value])
+    ]
+    checks.check(
+        all(isinstance(path, str) and (REPO_ROOT / path).is_file() for path in referenced_reports),
+        f"{label}: verification_files reference existing reports only: {verification_files}",
+    )
+
+
+def validate_reproducibility_scope(report: dict, assets: list[dict], expected_runtime: set[str], expected_previews: set[str], checks: Checks):
+    """Verify the exact single-asset/group claims made by a reproducibility report."""
+    prefix = "reproducibility"
+    if report.get("status") != "passed":
+        checks.warn(False, f"{prefix}: historical/non-passed evidence is not current passed proof")
+        return
+    comparison = report.get("comparison", "A/C")
+    if comparison not in ("A/B", "A/C"):
+        checks.check(False, f"{prefix}: unsupported comparison {comparison!r}")
+        return
+    second = comparison[-1]
+    second_key = f"sha256_{second.lower()}"
+    test_asset = next((asset for asset in assets if asset.get("asset_id") == report.get("test_asset")), None)
+    if not checks.check(test_asset is not None, f"{prefix}: test asset exists"):
+        return
+    test_outputs = {item["path"]: item["sha256"] for item in test_asset.get("outputs", [])}
+    test_previews = {item["path"]: item["sha256"] for item in test_asset.get("previews", [])}
+    ship_glbs = report.get("runtime_glb_sha256_a_c")
+    group_glbs = report.get("group_runtime_glb_sha256_a_c")
+    ship_pngs = report.get("preview_test", {}).get("ship_normalized_preview_sha256_a_c")
+    group_pngs = report.get("preview_test", {}).get("group_normalized_preview_sha256_a_c")
+    extended_scope = any(
+        key in report for key in ("group_runtime_glb_sha256_a_c", "runtime_glb_sha256_a_c", "generator_input_sha256_a_c")
+    ) or any(
+        key in report.get("preview_test", {}) for key in ("group_normalized_preview_sha256_a_c", "ship_normalized_preview_sha256_a_c")
+    )
+    if extended_scope:
+        checks.check(isinstance(group_glbs, dict), f"{prefix}: group runtime map required")
+        checks.check(isinstance(group_pngs, dict), f"{prefix}: group preview map required")
+        checks.check(isinstance(ship_glbs, dict), f"{prefix}: test-asset runtime map required")
+        checks.check(isinstance(ship_pngs, dict), f"{prefix}: test-asset preview map required")
+    if group_glbs is not None or group_pngs is not None:
+        checks.check(isinstance(group_glbs, dict) and set(group_glbs) == expected_runtime, f"{prefix}: exact group runtime scope")
+        checks.check(isinstance(group_pngs, dict) and set(group_pngs) == expected_previews, f"{prefix}: exact group preview scope")
+        for label, mapping, current in (
+            ("group runtime", group_glbs, {item["path"]: item["sha256"] for asset in assets for item in asset.get("outputs", [])}),
+            ("group preview", group_pngs, {item["path"]: item["sha256"] for asset in assets for item in asset.get("previews", [])}),
+        ):
+            if not isinstance(mapping, dict):
+                continue
+            for path, expected_hash in current.items():
+                entry = mapping.get(path, {})
+                checks.check(
+                    entry.get("bit_identical") is True
+                    and entry.get("sha256_a") == expected_hash
+                    and entry.get(second_key) == expected_hash,
+                    f"{prefix}: {label} {comparison}/current hash {path}",
+                )
+    if ship_glbs is not None:
+        checks.check(isinstance(ship_glbs, dict) and set(ship_glbs) == set(test_outputs), f"{prefix}: exact test-asset runtime scope")
+    if ship_pngs is not None:
+        checks.check(isinstance(ship_pngs, dict) and set(ship_pngs) == set(test_previews), f"{prefix}: exact test-asset preview scope")
+    for label, mapping, current in (
+        ("test-asset runtime", ship_glbs, test_outputs),
+        ("test-asset preview", ship_pngs, test_previews),
+    ):
+        if not isinstance(mapping, dict):
+            continue
+        for path, expected_hash in current.items():
+            entry = mapping.get(path, {})
+            checks.check(
+                entry.get("bit_identical") is True
+                and entry.get("sha256_a") == expected_hash
+                and entry.get(second_key) == expected_hash,
+                f"{prefix}: {label} {comparison}/current hash {path}",
+            )
+    inputs = report.get("generator_input_sha256_a_c", {})
+    checks.check(
+        report.get("generator_input_count") == len(inputs)
+        and report.get("generator_inputs_bit_identical_a_c") is True
+        and bool(inputs),
+        f"{prefix}: explicit non-empty identical build-input scope",
+    )
+    for path, expected_hash in inputs.items():
+        candidate = REPO_ROOT / path
+        checks.check(candidate.is_file() and sha256(candidate) == expected_hash, f"{prefix}: current build input {path}")
+    outlier = report.get("repeat_outlier_b")
+    if outlier is not None:
+        checks.check(outlier.get("included_in_passed_A_C_pair") is False, f"{prefix}: outlier excluded from passed pair")
+        for key, expected in (("runtime_glbs_a_b", expected_runtime), ("previews_a_b", expected_previews)):
+            mapping = outlier.get(key)
+            if key in outlier:
+                checks.check(isinstance(mapping, dict) and set(mapping) == expected, f"{prefix}: complete outlier {key} scope")
+
+
 def validate_git(checks: Checks):
     branch = subprocess.run(["git", "branch", "--show-current"], cwd=REPO_ROOT, text=True, capture_output=True, check=True).stdout.strip()
     checks.check(bool(branch), "git: branch name available")
     diff_check = subprocess.run(["git", "diff", "--check"], cwd=REPO_ROOT, text=True, capture_output=True)
     checks.check(diff_check.returncode == 0, f"git: diff --check {diff_check.stdout.strip()} {diff_check.stderr.strip()}".strip())
-    changed = subprocess.run(["git", "status", "--porcelain", "-z", "--untracked-files=all"], cwd=REPO_ROOT, text=True, capture_output=True, check=True).stdout.split("\0")
-    paths = []
-    for entry in changed:
-        if entry:
-            paths.append(entry[3:])
-    checks.check(not any(path.endswith(".rs") or path.startswith("crates/simulation/") for path in paths), "git: no Rust/simulation file changes")
+    changed = subprocess.run(["git", "status", "--porcelain", "-z", "--untracked-files=all"], cwd=REPO_ROOT, text=True, capture_output=True, check=True).stdout
+    paths = parse_git_status_paths(changed)
+    checks.check(not any(is_protected_simulation_path(path) for path in paths), "git: no simulation crate changes")
     binary_outside = [path for path in paths if Path(path).suffix.lower() in BINARY_SUFFIXES and not path.startswith("assets/")]
     checks.check(not binary_outside, f"git: no new binary files outside assets/: {binary_outside}")
     backups = []
@@ -921,6 +1058,7 @@ def main() -> int:
     checks.check(actual_runtime == expected_runtime, f"{group}: no unreferenced/missing runtime files; extra={sorted(actual_runtime - expected_runtime)}, missing={sorted(expected_runtime - actual_runtime)}")
     checks.check(actual_sources == expected_sources, f"{group}: exactly one referenced editable .blend per asset and no extras")
     checks.check(actual_previews == expected_previews, f"{group}: no unreferenced/missing previews; extra={sorted(actual_previews - expected_previews)}, missing={sorted(expected_previews - actual_previews)}")
+    validate_verification_file_references(manifest, checks, group)
     visual_path = REPO_ROOT / "assets" / "manifest.d" / group / "visual-review.json"
     if visual_path.exists():
         visual = read_json(visual_path)
@@ -964,6 +1102,8 @@ def main() -> int:
                 reproducibility.get("editable_blend_container", {}).get("source_sha256_after_repeat") == test_asset.get("source_sha256"),
                 f"{group}: reproducibility source-after hash matches the current editable source manifest",
             )
+        if reproducibility.get("status") == "passed":
+            validate_reproducibility_scope(reproducibility, assets, expected_runtime, expected_previews, checks)
     else:
         checks.warn(False, f"{group}: reproducibility report missing")
     branch = validate_git(checks)

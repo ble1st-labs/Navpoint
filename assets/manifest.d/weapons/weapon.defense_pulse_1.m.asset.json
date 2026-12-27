@@ -1,6 +1,13 @@
 {
   "aliases": [],
   "anchors": [],
+  "assembly_audit": {
+    "asset_id": "weapon.defense_pulse_1.m",
+    "category": "weapon",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
   "asset_id": "weapon.defense_pulse_1.m",
   "bounds": {
     "COLLISION": {
@@ -54,6 +61,7 @@
     "coordinate_system": "+Y up, -Z forward, +X right",
     "units": "navpoint_world_units"
   },
+  "capsule_states": null,
   "category": "weapon",
   "collision": {
     "export_mode": "separate_*_collision.glb",
@@ -78,10 +86,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/weapon.defense_pulse_1.m_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "cb0e073c09ac843c477e5d17fd8f57289f94c9de49645d3057bdf6cde3bf14bf",
+    "sha256": "d15b2a1c892ff50390172265cb42e462dc242236469a82bfff5a29d120064229",
     "triangles": 40
   },
-  "content_hash": "17df2f0b5775317f62a996412555d83f911533d667990d51823a6f8593a35c23",
+  "content_hash": "24490c225372bc64f3cc0f6cef74e341eed72e81a16d46852ee2d154ddab4459",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -107,21 +115,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.defense_pulse_1.m.lod0.glb",
-      "sha256": "17df2f0b5775317f62a996412555d83f911533d667990d51823a6f8593a35c23",
+      "sha256": "24490c225372bc64f3cc0f6cef74e341eed72e81a16d46852ee2d154ddab4459",
       "triangles": 516,
       "vertices": 316
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.defense_pulse_1.m.lod1.glb",
-      "sha256": "eabcff6ad3eaeb5d22dab21b2ac61f5bc809bdf760210f7a34903b1d75d434a2",
+      "sha256": "4ad81463af0274b475f03f992a5e4f39f3322b0f355efb29243c9930274894cf",
       "triangles": 320,
       "vertices": 198
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.defense_pulse_1.m.lod2.glb",
-      "sha256": "d54edbb1f25b7641fc5a50d8569d5c9e3379a3ccc2a37c700ec30541f70a2ca7",
+      "sha256": "e53f5c01a5034da6f21a013190576792fc214bd9649bd3ecc92d022fa24d3e4c",
       "triangles": 196,
       "vertices": 124
     }
@@ -260,7 +268,7 @@
       "path": "assets/runtime/weapons/weapon.defense_pulse_1.m.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 12,
-      "sha256": "17df2f0b5775317f62a996412555d83f911533d667990d51823a6f8593a35c23",
+      "sha256": "24490c225372bc64f3cc0f6cef74e341eed72e81a16d46852ee2d154ddab4459",
       "source": "assets/blender/weapons/weapon.defense_pulse_1.m.blend",
       "source_part_count": 30
     },
@@ -271,7 +279,7 @@
       "path": "assets/runtime/weapons/weapon.defense_pulse_1.m.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 10,
-      "sha256": "eabcff6ad3eaeb5d22dab21b2ac61f5bc809bdf760210f7a34903b1d75d434a2",
+      "sha256": "4ad81463af0274b475f03f992a5e4f39f3322b0f355efb29243c9930274894cf",
       "source": "assets/blender/weapons/weapon.defense_pulse_1.m.blend",
       "source_part_count": 20
     },
@@ -282,7 +290,7 @@
       "path": "assets/runtime/weapons/weapon.defense_pulse_1.m.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 8,
-      "sha256": "d54edbb1f25b7641fc5a50d8569d5c9e3379a3ccc2a37c700ec30541f70a2ca7",
+      "sha256": "e53f5c01a5034da6f21a013190576792fc214bd9649bd3ecc92d022fa24d3e4c",
       "source": "assets/blender/weapons/weapon.defense_pulse_1.m.blend",
       "source_part_count": 13
     },
@@ -293,7 +301,7 @@
       "path": "assets/runtime/weapons/weapon.defense_pulse_1.m_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "cb0e073c09ac843c477e5d17fd8f57289f94c9de49645d3057bdf6cde3bf14bf",
+      "sha256": "d15b2a1c892ff50390172265cb42e462dc242236469a82bfff5a29d120064229",
       "source": "assets/blender/weapons/weapon.defense_pulse_1.m.blend",
       "source_part_count": 2
     }
@@ -356,19 +364,22 @@
   ],
   "previews": [
     {
-      "bytes": 265813,
+      "bytes": 267894,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/weapons/weapon.defense_pulse_1.m.three_quarter.png",
-      "sha256": "8112f2f54e30fd99c52efef3683d4e5bd29c1d4a78b782c0b428e5c9a6ba70be",
+      "review_state": "attached",
+      "sha256": "a1121ccc9bacd7a2c187cc59f2197b3d8572ae6b3c7a3b6d51af68d4767ba653",
       "source": [
         "assets/blender/weapons/weapon.defense_pulse_1.m.blend"
       ],
       "view": "three_quarter",
       "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
     }
   ],
+  "recess_audit": [],
   "schema_version": 1,
   "simulation_note": "References do not imply runtime integration of this GLB.",
   "simulation_refs": [
@@ -380,13 +391,10 @@
       "COL__weapon.defense_pulse_1.m__Base",
       "COL__weapon.defense_pulse_1.m__Body"
     ],
+    "construction_objects": [],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
     "frames": [
-      {
-        "name": "ASSET__weapon.defense_pulse_1.m",
-        "role": "asset_root"
-      },
       {
         "name": "ASSET__weapon.defense_pulse_1.m",
         "role": "asset_root"
@@ -417,9 +425,10 @@
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 0,
+    "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 65
   },
-  "source_sha256": "ffaa6a237e4922ac675b94e4995d6be7b2e4f359d89e5da05ebd31bcaff28fed",
+  "source_sha256": "33b4e5f0a5596335d5364e454f9e226770948553368c34e2c78e6ec22408d0f9",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

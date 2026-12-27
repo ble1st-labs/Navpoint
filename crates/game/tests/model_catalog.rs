@@ -8,8 +8,8 @@ use navpoint::model_catalog::{
     spawn_catalog_model,
 };
 use navpoint_simulation::{
-    FIXED_PULSE_WEAPON, HAULER_HARDPOINTS, HardpointDefinition, HardpointType, SCOUT_HARDPOINTS,
-    STANDARD_HARDPOINTS, TURRET_PULSE_WEAPON,
+    FIXED_PULSE_WEAPON, HAULER_HARDPOINTS, HardpointDefinition, HardpointType, MINER_HARDPOINTS,
+    SCOUT_HARDPOINTS, STANDARD_HARDPOINTS, TURRET_PULSE_WEAPON,
 };
 use std::collections::{BTreeSet, HashSet};
 
@@ -456,11 +456,13 @@ fn concept_ship_source_coverage_counts_and_classes_are_complete() {
         }
 
         for hardpoint in &entry.hardpoints {
-            assert_eq!(
-                hardpoint.transform_source,
-                HardpointTransformSource::CatalogProposal
-            );
-            assert!(hardpoint.simulation_definition.is_none());
+            if *number != 11 {
+                assert_eq!(
+                    hardpoint.transform_source,
+                    HardpointTransformSource::CatalogProposal
+                );
+                assert!(hardpoint.simulation_definition.is_none());
+            }
             assert!(hardpoint.local_position.is_finite());
             assert!(hardpoint.local_direction.is_finite());
             assert!(hardpoint.local_direction.length_squared() > 0.0);
@@ -564,6 +566,52 @@ fn m2_ship_entries_reference_exact_simulation_hardpoints() {
     assert_eq!(catalog_entry("standard").unwrap().id, "ship.m2.standard");
     assert_eq!(catalog_entry("scout").unwrap().id, "ship.m2.scout");
     assert_eq!(catalog_entry("hauler").unwrap().id, "ship.m2.hauler");
+}
+
+#[test]
+fn schuerfer_catalog_hardpoints_reference_exact_miner_definitions() {
+    let entry = catalog_entry("ship.concept.11.schuerfer").expect("Schürfer entry");
+    assert_eq!(entry.status, ModelStatus::Concept);
+    assert!(entry.source.reference.contains("MINER_HARDPOINTS"));
+    assert!(!entry.source.reference.contains("MINER_SHIP_CLASS /"));
+    assert_eq!(entry.hardpoints.len(), MINER_HARDPOINTS.len());
+    let expected_counts = HardpointCounts::ftmu(0, 1, 0, 3);
+    assert_eq!(entry.hardpoint_counts(), expected_counts);
+    let class = entry
+        .ship_class
+        .as_ref()
+        .expect("miner ship class metadata");
+    assert_eq!(class.physical_counts, expected_counts);
+    assert_eq!(class.configurations.len(), 1);
+    assert_eq!(class.configurations[0].id, "default");
+    assert_eq!(class.configurations[0].counts, expected_counts);
+    assert!(class.configurations[0].note.contains("MINER_HARDPOINTS"));
+    assert!(!class.configurations[0].note.contains("Katalogvorschläge"));
+    assert_eq!(class.id, "schuerfschiff");
+    assert_eq!(class.display_name, "Schürfschiff");
+
+    for (actual, expected) in entry.hardpoints.iter().zip(MINER_HARDPOINTS.iter()) {
+        assert!(std::ptr::eq(
+            actual.simulation_definition.unwrap(),
+            expected
+        ));
+        assert_eq!(actual.id, expected.id);
+        assert_eq!(actual.local_position, expected.local_position);
+        assert_eq!(actual.local_direction, expected.local_direction);
+        assert_eq!(
+            actual.transform_source,
+            HardpointTransformSource::SimulationDefinition
+        );
+        assert!(actual.alternative_kinds.is_empty());
+        let expected_kind = match expected.hardpoint_type {
+            HardpointType::FixedForward => HardpointKind::Fixed,
+            HardpointType::RotatingTurret => HardpointKind::Turret,
+            HardpointType::External if expected.rotation_speed > 0.0 => HardpointKind::Turret,
+            HardpointType::External => HardpointKind::Fixed,
+            HardpointType::Utility => HardpointKind::Utility,
+        };
+        assert_eq!(actual.kind, expected_kind);
+    }
 }
 
 #[test]
@@ -1068,12 +1116,17 @@ fn implemented_and_concept_status_notes_are_explicit() {
             ModelStatus::Concept => {
                 assert!(entry.source.note.contains("Concept"), "{}", entry.id);
                 if entry.category == ModelCategory::Ship {
-                    assert!(
-                        entry
-                            .hardpoints
-                            .iter()
-                            .all(|hardpoint| hardpoint.simulation_definition.is_none())
-                    );
+                    let simulation_hardpoints = entry
+                        .hardpoints
+                        .iter()
+                        .filter(|hardpoint| hardpoint.simulation_definition.is_some())
+                        .count();
+                    if entry.id == "ship.concept.11.schuerfer" {
+                        assert_eq!(simulation_hardpoints, MINER_HARDPOINTS.len());
+                        assert!(entry.source.note.contains("MINER_HARDPOINTS"));
+                    } else {
+                        assert_eq!(simulation_hardpoints, 0, "{}", entry.id);
+                    }
                 }
             }
         }

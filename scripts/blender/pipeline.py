@@ -102,7 +102,6 @@ class BuildContext:
             coordinate_system="+Y up, -Z forward, +X right",
             units="navpoint_world_units",
         )
-        self.common.append(self.root)
         self.collision_common.append(self.root)
 
     def name(self, base: str) -> str:

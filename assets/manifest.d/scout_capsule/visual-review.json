@@ -2,11 +2,11 @@
   "device_tested": false,
   "group": "scout_capsule",
   "notes": [
-    "Alle elf finalen PNGs des abschließenden vollen Builds wurden einzeln mit read_file gesichtet; die Hashes stimmen mit dem finalisierten Gruppenmanifest überein.",
-    "Die zuvor beanstandeten schwarzen Rechteck-Panels auf den Scout-Flügeln sind in keiner finalen Ansicht mehr vorhanden. Die geschlossenen Sichel-Flügel und ihre violetten Spitzen bleiben erhalten.",
-    "Kapsel-Nahansicht und eigenständiges Kapsel-Asset zeigen eine geschlossene, konturfolgende Druckschale mit Canopy und schmaler Trennfuge. Die getrennten Scout-Views zeigen den geschlossenen Schottwand-Ersatz ohne doppelt sichtbare Kapsel.",
-    "F0/T0/E0-Labels und Richtungspfeile sind lesbar; Kollisionsviews zeigen nur die groben orangefarbenen Kanten ohne sichtbare Hülle oder Triangulationsdiagonalen.",
-    "Dies ist eine sichtbare Graybox-Review, keine Bevy-Integration, Runtime-, Performance- oder Galaxy-A15-Freigabe. Der offene A/B-Reproduzierbarkeitsbefund bleibt separat in reproducibility-review-2026-12-26.json dokumentiert."
+    "HISTORISCH: Diese Sichtprüfung bezog sich auf den vorherigen Asset-Stand und ist durch spätere Generator-/Geometrieänderungen überholt.",
+    "Der Nutzer meldete am 2026-12-27: \"hab visuell geprüft, assets sehen in ordnung aus\", auf Nachfrage bestätigt für Schürfer, Scout und alle Waffenassets.",
+    "Diese Meldung wird als Nutzer-Review des damaligen Stands bewahrt, nicht als eigene Bildanalyse und nicht auf neue finale Hashes übertragen.",
+    "Nach jedem geometrieverändernden Rebuild ist eine erneute Sichtprüfung der aktuellen finalen PNGs erforderlich.",
+    "Keine Runtime-, Performance-, Kompatibilitäts- oder Gerätefreigabe."
   ],
   "preview_sha256": {
     "assets/previews/scout_capsule/ship.m2.scout.capsule_closeup.png": "570f77b258b25724c515943a9982c52d7106b3f50418da98614b2336472feaec",
@@ -34,7 +34,9 @@
     "assets/previews/scout_capsule/utility.escape_capsule.scout.side.png",
     "assets/previews/scout_capsule/utility.escape_capsule.scout.three_quarter.png"
   ],
-  "reviewer": "Mistral Vibe read_file-Sichtprüfung am 2026-12-26",
+  "reviewer": "Nutzer-Sichtprüfung des früheren Stands, 2026-12-27; aktuelle Re-Review offen",
   "runtime_verified": false,
-  "status": "passed"
+  "status": "superseded_pending_re-review",
+  "superseded_by_geometry_rebuild": true,
+  "re_review_required": true
 }

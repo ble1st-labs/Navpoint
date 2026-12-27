@@ -27,11 +27,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 101,
+        "contact_edges": 105,
         "contact_kind_counts": {
-          "embedded_volume": 11,
+          "embedded_volume": 3,
           "surface_contact": 2,
-          "surface_intersection": 88
+          "surface_intersection": 100
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -55,10 +55,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 98,
+        "contact_edges": 103,
         "contact_kind_counts": {
-          "embedded_volume": 10,
-          "surface_intersection": 88
+          "embedded_volume": 3,
+          "surface_intersection": 100
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -77,15 +77,15 @@
           ],
           "min": [
             -8.399999618530273,
-            -0.8299999237060547,
+            -1.0499999523162842,
             -24.799999237060547
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 47,
+        "contact_edges": 51,
         "contact_kind_counts": {
-          "embedded_volume": 5,
-          "surface_intersection": 42
+          "embedded_volume": 3,
+          "surface_intersection": 48
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -109,25 +109,25 @@
     ],
     "errors": [],
     "hardpoint_positions_root_local": {
-      "ship.concept.11.schuerfer.T.0": [
+      "miner_turret_0": [
         0.0,
         3.75,
         9.5
       ],
-      "ship.concept.11.schuerfer.U.0": [
-        -4.9,
-        0.35,
+      "miner_utility_0": [
+        -5.1,
+        2.08,
         -21.4
       ],
-      "ship.concept.11.schuerfer.U.1": [
-        4.9,
-        0.35,
+      "miner_utility_1": [
+        5.1,
+        2.08,
         -21.4
       ],
-      "ship.concept.11.schuerfer.U.2": [
+      "miner_utility_2": [
         0.0,
-        1.45,
-        -14.8
+        2.62,
+        -15.4
       ]
     },
     "obstacle_parts": [
@@ -157,21 +157,21 @@
       "LOD0__HULL__EngineGlowStbd",
       "LOD0__HULL__SternFinStbd",
       "LOD0__HULL__GlacisSensor",
-      "LOD0__BAY__ship.concept.11.schuerfer.T.0__RecessLip",
-      "LOD0__BAY__ship.concept.11.schuerfer.T.0__SlewBearing",
-      "LOD0__BAY__ship.concept.11.schuerfer.T.0__BayFloor",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.0__Backplate",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.0__QuickConnect",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.0__Clamp_L",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.0__Clamp_R",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.1__Backplate",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.1__QuickConnect",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.1__Clamp_L",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.1__Clamp_R",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.2__Backplate",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.2__QuickConnect",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.2__Clamp_L",
-      "LOD0__BAY__ship.concept.11.schuerfer.U.2__Clamp_R"
+      "LOD0__BAY__miner_turret_0__RecessLip",
+      "LOD0__BAY__miner_turret_0__SlewBearing",
+      "LOD0__BAY__miner_turret_0__BayFloor",
+      "LOD0__BAY__miner_utility_0__Backplate",
+      "LOD0__BAY__miner_utility_0__QuickConnect",
+      "LOD0__BAY__miner_utility_0__Clamp_L",
+      "LOD0__BAY__miner_utility_0__Clamp_R",
+      "LOD0__BAY__miner_utility_1__Backplate",
+      "LOD0__BAY__miner_utility_1__QuickConnect",
+      "LOD0__BAY__miner_utility_1__Clamp_L",
+      "LOD0__BAY__miner_utility_1__Clamp_R",
+      "LOD0__BAY__miner_utility_2__Backplate",
+      "LOD0__BAY__miner_utility_2__QuickConnect",
+      "LOD0__BAY__miner_utility_2__Clamp_L",
+      "LOD0__BAY__miner_utility_2__Clamp_R"
     ],
     "overlaps": [],
     "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
@@ -332,11 +332,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 91,
+        "contact_edges": 95,
         "contact_kind_counts": {
-          "embedded_volume": 11,
+          "embedded_volume": 3,
           "surface_contact": 2,
-          "surface_intersection": 78
+          "surface_intersection": 90
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -360,10 +360,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 92,
+        "contact_edges": 97,
         "contact_kind_counts": {
-          "embedded_volume": 10,
-          "surface_intersection": 82
+          "embedded_volume": 3,
+          "surface_intersection": 94
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -382,15 +382,15 @@
           ],
           "min": [
             -8.399999618530273,
-            -0.8299999237060547,
+            -1.0499999523162842,
             -24.799999237060547
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 43,
+        "contact_edges": 47,
         "contact_kind_counts": {
-          "embedded_volume": 5,
-          "surface_intersection": 38
+          "embedded_volume": 3,
+          "surface_intersection": 44
         },
         "disconnected_components": [],
         "duplicate_groups": [],

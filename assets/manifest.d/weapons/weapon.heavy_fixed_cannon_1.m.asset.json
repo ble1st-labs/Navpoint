@@ -1,6 +1,13 @@
 {
   "aliases": [],
   "anchors": [],
+  "assembly_audit": {
+    "asset_id": "weapon.heavy_fixed_cannon_1.m",
+    "category": "weapon",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
   "asset_id": "weapon.heavy_fixed_cannon_1.m",
   "bounds": {
     "COLLISION": {
@@ -54,6 +61,7 @@
     "coordinate_system": "+Y up, -Z forward, +X right",
     "units": "navpoint_world_units"
   },
+  "capsule_states": null,
   "category": "weapon",
   "collision": {
     "export_mode": "separate_*_collision.glb",
@@ -70,10 +78,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "f38c13098739f925736371ebd3cf50ce63629bf31f9f4c90607c354bb14ecdc7",
+    "sha256": "57b60530bc3367e57e8464d9388c8c3581184191ffb7b86c6eb2a056cda5102d",
     "triangles": 12
   },
-  "content_hash": "8416b3e3b714362c07fee9a15a32f563056c8c140fbd2677529e55828fbf6319",
+  "content_hash": "3ab58a2bcb08c85eb122363c8767e9442de22405d28574abd2ea828682eb13c1",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -82,7 +90,7 @@
     ],
     "gameplay_values_inferred_from_optics": false,
     "notes": [
-      "Medium twin-barrel heavy fixed cannon concept.",
+      "Medium single-barrel heavy fixed cannon concept.",
       "No damage, mass or energy value is inferred from geometry."
     ]
   },
@@ -99,21 +107,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m.lod0.glb",
-      "sha256": "8416b3e3b714362c07fee9a15a32f563056c8c140fbd2677529e55828fbf6319",
+      "sha256": "3ab58a2bcb08c85eb122363c8767e9442de22405d28574abd2ea828682eb13c1",
       "triangles": 312,
       "vertices": 188
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m.lod1.glb",
-      "sha256": "2cba88d86983e93b9b460daddfe88a73171fc7ec7458a53bfd7413e400022849",
+      "sha256": "d2f8efc8207b9945757c34c4c588ce99edb88fa7a4c87f80582308a895de50cb",
       "triangles": 188,
       "vertices": 118
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m.lod2.glb",
-      "sha256": "68cba084a1f8a8d3c23af2d17e719872f19114215e89db2d1441072ae4f891f8",
+      "sha256": "9172f9dda62ba0880214fc9e7036b0e06d0e61a72e73f16a6354f4188592d93f",
       "triangles": 128,
       "vertices": 80
     }
@@ -221,7 +229,7 @@
       "path": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 5,
-      "sha256": "8416b3e3b714362c07fee9a15a32f563056c8c140fbd2677529e55828fbf6319",
+      "sha256": "3ab58a2bcb08c85eb122363c8767e9442de22405d28574abd2ea828682eb13c1",
       "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.m.blend",
       "source_part_count": 16
     },
@@ -232,7 +240,7 @@
       "path": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "2cba88d86983e93b9b460daddfe88a73171fc7ec7458a53bfd7413e400022849",
+      "sha256": "d2f8efc8207b9945757c34c4c588ce99edb88fa7a4c87f80582308a895de50cb",
       "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.m.blend",
       "source_part_count": 12
     },
@@ -243,7 +251,7 @@
       "path": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "68cba084a1f8a8d3c23af2d17e719872f19114215e89db2d1441072ae4f891f8",
+      "sha256": "9172f9dda62ba0880214fc9e7036b0e06d0e61a72e73f16a6354f4188592d93f",
       "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.m.blend",
       "source_part_count": 8
     },
@@ -254,7 +262,7 @@
       "path": "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 1,
-      "sha256": "f38c13098739f925736371ebd3cf50ce63629bf31f9f4c90607c354bb14ecdc7",
+      "sha256": "57b60530bc3367e57e8464d9388c8c3581184191ffb7b86c6eb2a056cda5102d",
       "source": "assets/blender/weapons/weapon.heavy_fixed_cannon_1.m.blend",
       "source_part_count": 1
     }
@@ -262,19 +270,22 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 264880,
+      "bytes": 267165,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/weapons/weapon.heavy_fixed_cannon_1.m.three_quarter.png",
-      "sha256": "15496325e2623479794970d04da042f113a8ee9b7a56a8caaf5f98a14b109274",
+      "review_state": "attached",
+      "sha256": "cdff878b6faf6048416f6ffe13fbb2da7fcf43451db78290ef8250db3e4717f1",
       "source": [
         "assets/blender/weapons/weapon.heavy_fixed_cannon_1.m.blend"
       ],
       "view": "three_quarter",
       "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
     }
   ],
+  "recess_audit": [],
   "schema_version": 1,
   "simulation_note": "References do not imply runtime integration of this GLB.",
   "simulation_refs": [],
@@ -283,13 +294,10 @@
     "collision_objects": [
       "COL__weapon.heavy_fixed_cannon_1.m__Body"
     ],
+    "construction_objects": [],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
     "frames": [
-      {
-        "name": "ASSET__weapon.heavy_fixed_cannon_1.m",
-        "role": "asset_root"
-      },
       {
         "name": "ASSET__weapon.heavy_fixed_cannon_1.m",
         "role": "asset_root"
@@ -308,9 +316,10 @@
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 0,
+    "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 37
   },
-  "source_sha256": "60ed95d200e083468195d712feb19fbb5de3e596b716ef006fc4ef5ed32604f7",
+  "source_sha256": "f377dd2aaea6ebef44cb7f3f6d5d03b83e966042dfd7575f0f107600b1c41de8",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

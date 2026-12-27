@@ -1,6 +1,13 @@
 {
   "aliases": [],
   "anchors": [],
+  "assembly_audit": {
+    "asset_id": "weapon.mining_beam_turret_1.l",
+    "category": "weapon",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
   "asset_id": "weapon.mining_beam_turret_1.l",
   "bounds": {
     "COLLISION": {
@@ -54,6 +61,7 @@
     "coordinate_system": "+Y up, -Z forward, +X right",
     "units": "navpoint_world_units"
   },
+  "capsule_states": null,
   "category": "weapon",
   "collision": {
     "export_mode": "separate_*_collision.glb",
@@ -78,10 +86,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/weapon.mining_beam_turret_1.l_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "371258a395558ffc9a1371fb07267f6ba67ce17700892fc9c16b91a3b66d62e0",
+    "sha256": "c786b58e1cff1aa7ac8bd04369203f96a1131a5ef23a685191a3c03f3096ffa2",
     "triangles": 40
   },
-  "content_hash": "7d7f62369e3c5385d09a80601eca9e657d541141edee1e1ca8bee315b75a0786",
+  "content_hash": "aaaaa94b185d71748d00462f5d85218a3fe9ed9f6954d735b208e1870b4e1e65",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -107,21 +115,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod0.glb",
-      "sha256": "7d7f62369e3c5385d09a80601eca9e657d541141edee1e1ca8bee315b75a0786",
+      "sha256": "aaaaa94b185d71748d00462f5d85218a3fe9ed9f6954d735b208e1870b4e1e65",
       "triangles": 552,
       "vertices": 332
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod1.glb",
-      "sha256": "51296b2c47d3ed4dc137dde3b436fa4e2f089c34ae706e3453f21e2aaf5114e9",
+      "sha256": "03519348859b4c80fbdb5ddb0fe680255c059a9a0a8da086ab7a193826c0b520",
       "triangles": 312,
       "vertices": 194
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod2.glb",
-      "sha256": "414f2ab87623b95553390d666f9e193d0e442facc03b351a79b408abc7e71f92",
+      "sha256": "628d54eb7eb5e4df96abf12038a5ac94329eae51b16cca3a7fdd9cac5c54e8d7",
       "triangles": 160,
       "vertices": 104
     }
@@ -237,7 +245,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 12,
-      "sha256": "7d7f62369e3c5385d09a80601eca9e657d541141edee1e1ca8bee315b75a0786",
+      "sha256": "aaaaa94b185d71748d00462f5d85218a3fe9ed9f6954d735b208e1870b4e1e65",
       "source": "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend",
       "source_part_count": 29
     },
@@ -248,7 +256,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 10,
-      "sha256": "51296b2c47d3ed4dc137dde3b436fa4e2f089c34ae706e3453f21e2aaf5114e9",
+      "sha256": "03519348859b4c80fbdb5ddb0fe680255c059a9a0a8da086ab7a193826c0b520",
       "source": "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend",
       "source_part_count": 20
     },
@@ -259,7 +267,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 8,
-      "sha256": "414f2ab87623b95553390d666f9e193d0e442facc03b351a79b408abc7e71f92",
+      "sha256": "628d54eb7eb5e4df96abf12038a5ac94329eae51b16cca3a7fdd9cac5c54e8d7",
       "source": "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend",
       "source_part_count": 12
     },
@@ -270,7 +278,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_turret_1.l_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "371258a395558ffc9a1371fb07267f6ba67ce17700892fc9c16b91a3b66d62e0",
+      "sha256": "c786b58e1cff1aa7ac8bd04369203f96a1131a5ef23a685191a3c03f3096ffa2",
       "source": "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend",
       "source_part_count": 2
     }
@@ -333,19 +341,22 @@
   ],
   "previews": [
     {
-      "bytes": 296680,
+      "bytes": 297072,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.three_quarter.png",
-      "sha256": "3d967db78378a1e29f4f236944b89416223dfb27fdee82091ea128fe98d03ae7",
+      "review_state": "attached",
+      "sha256": "e51da2b143ab349e9e634db15ddc144af207f5c31903d5664892b35f1a4031e0",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
       "view": "three_quarter",
       "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
     }
   ],
+  "recess_audit": [],
   "schema_version": 1,
   "simulation_note": "References do not imply runtime integration of this GLB.",
   "simulation_refs": [],
@@ -355,13 +366,10 @@
       "COL__weapon.mining_beam_turret_1.l__Base",
       "COL__weapon.mining_beam_turret_1.l__Body"
     ],
+    "construction_objects": [],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
     "frames": [
-      {
-        "name": "ASSET__weapon.mining_beam_turret_1.l",
-        "role": "asset_root"
-      },
       {
         "name": "ASSET__weapon.mining_beam_turret_1.l",
         "role": "asset_root"
@@ -388,9 +396,10 @@
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 0,
+    "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 63
   },
-  "source_sha256": "577419b22233e29f15f4dc04eae725b2ffc1722e1a08d60ab0fd8c73e5872bb3",
+  "source_sha256": "2997c19f325126b9062868e114a3096b762608e63342182ce936e8296eab8766",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

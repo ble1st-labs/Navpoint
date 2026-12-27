@@ -282,14 +282,15 @@ pub struct ShipClassMetadata {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct HardpointMetadata {
-    /// Globally stable within the catalog. Concept IDs include the ship ID.
+    /// Globally stable within the catalog. Catalog-proposal IDs include the ship ID.
     pub id: String,
     pub kind: HardpointKind,
     pub local_position: Vec3,
     pub local_direction: Vec3,
     pub transform_source: HardpointTransformSource,
-    /// Exact M2 source definition where applicable. Concept entries have no
-    /// simulation definition and must not be presented as installable content.
+    /// Exact simulation source definition where explicitly referenced. Catalog-proposal
+    /// entries have none; the Schuerfer concept is the documented exception for its four
+    /// hardpoint transforms only and remains non-installable Concept viewer content.
     pub simulation_definition: Option<&'static HardpointDefinition>,
     /// Alternative interpretations of a physical external slot. Currently
     /// `[Fixed, Turret]` for each Wechselwerk marker and empty otherwise.

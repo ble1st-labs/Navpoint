@@ -394,10 +394,10 @@ Alle aktuellen `local_direction`-Werte sind `-Z`. Eine Definitionswaffe auf eine
 |---|---|---|---|---:|---:|---:|---|
 | `standard_fixed_forward` | FixedForward; `(0,-0.5,-14.5)` | Weapon S/M | `fixed_pulse` | 0–500 | 0,26/0,18 | 0 / 0 | `fixed_pulse_module`, inaktiv |
 | `standard_external_fixed` | External; `(13.5,0,6)` | Weapon S/M | `fixed_pulse` | 5–450 | 0,35/0,25 | 0 / 0 | leer |
-| `standard_rotating_turret` | RotatingTurret; `(-8,1.5,6)` | Weapon S/M | `turret_pulse` | 2–400 | 2,10/1,00 | 1,5 / 0,035 | `turret_pulse_module`, inaktiv |
-| `scout_fixed_forward` | FixedForward; `(0,-0.5,-14.5)` | Weapon S/M | `fixed_pulse` | 0–550 | 0,22/0,16 | 0 / 0 | `scout_fixed_pulse_module`, inaktiv |
-| `scout_external_turret` | External, rotierend; `(8,1.5,6)` | Weapon S/M | `turret_pulse` | 2–425 | 1,8/0,9 | 2,0 / 0,03 | leer |
-| `hauler_external_defense` | External, rotierend; `(0,9,9)` | Defense M/L | `turret_pulse` | 5–350 | 1,9/0,8 | 1,0 / 0,05 | leer |
+| `standard_rotating_turret` | RotatingTurret; `(0,1.55,6)` | Weapon S/M | `turret_pulse` | 2–400 | 2,10/1,00 | 1,5 / 0,035 | `turret_pulse_module`, inaktiv |
+| `scout_fixed_forward` | FixedForward; `(0,-0.5,-14.5)` | Weapon S/M | `fixed_pulse` | 0–550 | 0,08/0,08 | 0 / 0 | `scout_fixed_pulse_module`, inaktiv |
+| `scout_external_turret` | External, rotierend; `(0,1.55,6)` | Weapon S/M | `turret_pulse` | 2–425 | 1,8/0,9 | 2,0 / 0,03 | leer |
+| `hauler_external_defense` | External, rotierend; `(0,5.05,9)` | Defense M/L | `turret_pulse` | 5–350 | 1,9/0,8 | 1,0 / 0,05 | leer |
 | `station_defense_turret` | RotatingTurret; `(0,13,-6)` | Defense M/L | `turret_pulse` | 2–500 | 2,10/1,00 | 1,5 / 0,035 | `station_defense`, inaktiv |
 
 Reichweiten- und Winkelgrenzen sind einschließlich und verwenden den vollen 3D-Abstand einschließlich Y.

@@ -1,6 +1,13 @@
 {
   "aliases": [],
   "anchors": [],
+  "assembly_audit": {
+    "asset_id": "weapon.defense_pulse_1.l",
+    "category": "weapon",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
   "asset_id": "weapon.defense_pulse_1.l",
   "bounds": {
     "COLLISION": {
@@ -54,6 +61,7 @@
     "coordinate_system": "+Y up, -Z forward, +X right",
     "units": "navpoint_world_units"
   },
+  "capsule_states": null,
   "category": "weapon",
   "collision": {
     "export_mode": "separate_*_collision.glb",
@@ -78,10 +86,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/weapon.defense_pulse_1.l_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "3ed030302b1354acf2e804a48cd8407e2133146ca0fd1ac5921b2b0621c8e207",
+    "sha256": "a2314dcf87f03cf31015951f4c053232b5c3ba9201c9fb9cf19fe14bad1911fe",
     "triangles": 40
   },
-  "content_hash": "fb6172672b3994a74eee3a2ef1ef6cfca9a951caa5dcb565cf196d499f093c4d",
+  "content_hash": "e9c02f00c04d87d2a4ff399110d5b4c2b930e82141631108d1910c2d923ed0d8",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -90,7 +98,7 @@
     ],
     "gameplay_values_inferred_from_optics": false,
     "notes": [
-      "Large quad-barrel defense pulse concept turret.",
+      "Large twin-emitter defense pulse concept turret.",
       "No damage, mass or energy value is inferred from geometry."
     ]
   },
@@ -107,21 +115,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod0.glb",
-      "sha256": "fb6172672b3994a74eee3a2ef1ef6cfca9a951caa5dcb565cf196d499f093c4d",
+      "sha256": "e9c02f00c04d87d2a4ff399110d5b4c2b930e82141631108d1910c2d923ed0d8",
       "triangles": 496,
       "vertices": 308
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod1.glb",
-      "sha256": "b577a028cca077eed65bb000de34cf5d9e87b44f1124c62fad0371ddf3db33b4",
+      "sha256": "39a88308461f2399d9b24e837fec513e4f98e660a49f039327c5bc2b9ac15b7e",
       "triangles": 340,
       "vertices": 212
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod2.glb",
-      "sha256": "4b8c199f9eca8e7a144b331feedfcde51afa6788a37177cc0c920fad9009bcf3",
+      "sha256": "ba435acb68f70b3a3bac4fb842512cc35681304949fbe0f64a6514d4a764bb8f",
       "triangles": 192,
       "vertices": 122
     }
@@ -252,7 +260,7 @@
       "path": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 10,
-      "sha256": "fb6172672b3994a74eee3a2ef1ef6cfca9a951caa5dcb565cf196d499f093c4d",
+      "sha256": "e9c02f00c04d87d2a4ff399110d5b4c2b930e82141631108d1910c2d923ed0d8",
       "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
       "source_part_count": 31
     },
@@ -263,7 +271,7 @@
       "path": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 8,
-      "sha256": "b577a028cca077eed65bb000de34cf5d9e87b44f1124c62fad0371ddf3db33b4",
+      "sha256": "39a88308461f2399d9b24e837fec513e4f98e660a49f039327c5bc2b9ac15b7e",
       "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
       "source_part_count": 22
     },
@@ -274,7 +282,7 @@
       "path": "assets/runtime/weapons/weapon.defense_pulse_1.l.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 6,
-      "sha256": "4b8c199f9eca8e7a144b331feedfcde51afa6788a37177cc0c920fad9009bcf3",
+      "sha256": "ba435acb68f70b3a3bac4fb842512cc35681304949fbe0f64a6514d4a764bb8f",
       "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
       "source_part_count": 13
     },
@@ -285,7 +293,7 @@
       "path": "assets/runtime/weapons/weapon.defense_pulse_1.l_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "3ed030302b1354acf2e804a48cd8407e2133146ca0fd1ac5921b2b0621c8e207",
+      "sha256": "a2314dcf87f03cf31015951f4c053232b5c3ba9201c9fb9cf19fe14bad1911fe",
       "source": "assets/blender/weapons/weapon.defense_pulse_1.l.blend",
       "source_part_count": 2
     }
@@ -348,19 +356,22 @@
   ],
   "previews": [
     {
-      "bytes": 264843,
+      "bytes": 265386,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/weapons/weapon.defense_pulse_1.l.three_quarter.png",
-      "sha256": "8788c3609605488dd91e3087c1bfb7ce6b94303760ad5d14995fec969a24714a",
+      "review_state": "attached",
+      "sha256": "83a03f52e68c965c46e7e76ccab25dde079980704c14e5e164a82a8971c2cdf5",
       "source": [
         "assets/blender/weapons/weapon.defense_pulse_1.l.blend"
       ],
       "view": "three_quarter",
       "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
     }
   ],
+  "recess_audit": [],
   "schema_version": 1,
   "simulation_note": "References do not imply runtime integration of this GLB.",
   "simulation_refs": [],
@@ -370,13 +381,10 @@
       "COL__weapon.defense_pulse_1.l__Base",
       "COL__weapon.defense_pulse_1.l__Body"
     ],
+    "construction_objects": [],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
     "frames": [
-      {
-        "name": "ASSET__weapon.defense_pulse_1.l",
-        "role": "asset_root"
-      },
       {
         "name": "ASSET__weapon.defense_pulse_1.l",
         "role": "asset_root"
@@ -407,9 +415,10 @@
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 0,
+    "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 68
   },
-  "source_sha256": "bf63c68725cc8976100f8e973c8925d21556d243f62af9951af8bd7639fe989d",
+  "source_sha256": "d1477b6973ab0df4e1427a4c948a92554936b5874b3bf03bce49584f17cee5f5",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

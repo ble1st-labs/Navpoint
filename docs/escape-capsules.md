@@ -26,7 +26,7 @@ Die äußere Form bleibt schiffs- und familienspezifisch. Damit folgt die Kapsel
 
 `escape_capsule` ist ein eigener katalogseitiger Anker und **kein F/T/M/U/E-Hardpoint**. Er besitzt keine Waffen-Whitelist und wird nicht als `HardpointDefinition` ausgegeben. Der Blender-Anker bleibt `catalog_proposal`; die separate Prototyp-Ejection der App verwendet ihn nicht als Runtime-GLB-Anker. Die stabilen Asset- und Objekt-IDs werden in den jeweiligen Jobs und Manifesten festgehalten.
 
-**Feste Pilot-Konvention:** Die Interface-ID lautet `ScoutCockpit.Interface.V1`. Am Scout liegt `escape_capsule` am Asset-Root bei `(0, 1.2, -2)`; am eigenständigen Asset liegt er unter `CAPSULE` bei `(0, 0, 0)`. Beide verwenden die Einheitsquaternion `[0, 0, 0, 1]` und kanonisch `-Z` als Asset-Richtung. Die Asset-Prüfung verwendet `+Y` als vorläufigen Trennkorridor; der App-Prototyp driftet ebenfalls fest nach `+Y`, ohne daraus eine produktive Freigabe abzuleiten. Der Scout verwendet die nominale 28-Unit-M2-Baseline, nicht die archivierte 40-Unit-Abweichung.
+**Pilot-Konventionen:** Die Interface-ID ist schiffsspezifisch und in Job/Manifest festgehalten. Der Scout verwendet `ScoutCockpit.Interface.V1`: Am Scout liegt `escape_capsule` am Asset-Root bei `(0, 1.2, -2)`, am eigenständigen Asset unter `CAPSULE` bei `(0, 0, 0)`. Der Schürfer verwendet dagegen `SchuerferBridgeCapsule.Interface.V1` mit dem Anker `(0, 4.15, -1.2)` für die integrierte Brückenkapsel. Beide verwenden die Einheitsquaternion `[0, 0, 0, 1]` und kanonisch `-Z` als Asset-Richtung. Die Asset-Prüfung verwendet `+Y` als vorläufigen Trennkorridor; der App-Prototyp driftet ebenfalls fest nach `+Y`, ohne daraus eine produktive Freigabe abzuleiten. Der Scout verwendet die nominale 28-Unit-M2-Baseline, nicht die archivierte 40-Unit-Abweichung.
 
 ## 3. Geometrie in beiden Zuständen
 
@@ -78,7 +78,9 @@ attached → separating → free → recovered
 
 sowie Bergung, Besatzungsregeln, ein kontinuierlicher freier Trennkorridor und Save/Load des Kapselzustands. Die Game-UI ist nicht mit Persistence verdrahtet. Der Prototyp hat keine Reichweiten-, Source-Player- oder Cooldown-Prüfung. Aus der Optik werden keine Besatzungszahl, Masse-, Energie- oder Reichweitenwerte abgeleitet; ein Android-/Geräte-Laufzeitnachweis steht noch aus.
 
-## 6. Lieferumfang des Scout-Piloten
+## 6. Lieferumfang der Asset-Piloten
+
+### Scout
 
 1. **Integrierter Scout:** `ship.m2.scout` mit genau einer Cockpit-Kapsel, Trennfuge, Notsender und geschlossenem Schottwand-Ersatz für den getrennten Zustand.
 2. **Unveränderte M2-Frames:** `scout_fixed_forward` und `scout_external_turret` bleiben exakt die Rust-`simulation_definition`.
@@ -90,14 +92,25 @@ sowie Bergung, Besatzungsregeln, ein kontinuierlicher freier Trennkorridor und S
 
 Status bleiben `graybox` oder `in_review`. `implemented`, `runtime_verified` und `device_tested` werden nicht ohne eigenen jeweiligen Nachweis gesetzt.
 
-## 7. Graybox-Iststand des Piloten
+## 7. Graybox-Iststand der Piloten
+
+### Scout
 
 - Scout: 2.952 / 1.344 / 604 Dreiecke in LOD0 / LOD1 / LOD2; 108 Kollisionsdreiecke. Die ersten beiden LODs liegen innerhalb der vorläufigen Richtwerte. LOD2 liegt mit 604 über der Arbeitshypothese 250–550; diese Abweichung ist ausgewiesen und keine Budget- oder Runtime-Freigabe.
 - Eigenständige Kapsel: 468 / 212 / 104 Dreiecke; 12 Kollisionsdreiecke.
-- Finaler Build und Persistent-Reopen sind für beide Assets bestanden. Der unabhängige Validator meldet 682 bestandene Prüfungen und keine Fehler; der vollständige Stand liegt in `assets/manifest.d/scout_capsule/verification.json`.
-- Die visuelle Endreview aller elf finalen Previews ist in `assets/manifest.d/scout_capsule/visual-review.json` mit den aktuellen Hashes dokumentiert. Der A/B-Wiederholtest ist dagegen **nicht bit-identisch**: vier von acht GLBs und zehn von elf PNGs sind bytegleich; die Abweichungen sind in `assets/manifest.d/scout_capsule/reproducibility-review-2026-12-26.json` ausgewiesen. Deshalb bleibt genau die Validatorwarnung `reproducibility report missing` bestehen, statt einen unbewiesenen `passed`-Nachweis zu schreiben.
+- Finaler Build und Persistent-Reopen sind für beide Assets bestanden. Der Validator meldet 755 bestandene Prüfungen und zwei Fehler zur noch ausstehenden Sichtprüfung der aktuellen finalen PNGs; der vollständige Stand liegt in `assets/manifest.d/scout_capsule/verification.json`.
+- Die frühere Sichtprüfung aller elf Previews ist in `assets/manifest.d/scout_capsule/visual-review.json` als überholter Historienstand mit den damaligen Hashes erhalten. Der Nutzer bestätigte Schürfer, Scout und alle Waffenassets am 2026-12-27 visuell; nach den späteren Rebuilds ist eine erneute Prüfung der neuen finalen Bilder erforderlich. Der historische A/B-Befund von 2026-12-26 bleibt in `reproducibility-review-2026-12-26.json` erhalten. Der spätere A/B-Lauf nach der Ellipsoid-Kanonisierung ergab bei 19 identischen Inputs 8/8 bytegleiche GLBs und 11/11 bytegleiche PNGs; der aktuelle Nachweis liegt in `reproducibility.json`, BLEND-Container bleiben unterschiedlich.
 - Der vorläufige +Y-Korridor wurde an vier Evaluierungsstellen (1,5 / 3 / 4,5 / 6 World Units) mit null BVH-Überschneidungen geprüft. Das ist eine diskrete Geometrieprüfung, kein kontinuierlicher Freiraum- oder Simulationsnachweis.
-- Alle elf Preview-Dateien wurden mit `read_file` gesichtet. Die bei der Review aufgefallenen schwarzen Rechteck-Panels auf den Flügeln wurden entfernt; die geschlossenen Sichel-Flügel und ihre Spitzen bleiben erhalten.
+- Die elf Preview-Dateien des früheren Stands wurden gesichtet; die dabei beanstandeten schwarzen Rechteck-Panels auf den Flügeln wurden entfernt. Diese historische Sichtprüfung wird nicht auf die nach den späteren Rebuilds erzeugten PNGs übertragen.
+
+### Schürfer
+
+- Integrierte Brückenkapsel mit `SchuerferBridgeCapsule.Interface.V1` und Anker `(0, 4.15, -1.2)`; eigenständiges Review-/Schnittstellenasset `utility.escape_capsule.schuerfer`, keine zweite Laufzeitmontage und keine Serienfreigabe.
+- Schürfer: 3.322 / 1.518 / 1.040 Dreiecke in LOD0 / LOD1 / LOD2; 72 Kollisionsdreiecke. Eigenständige Kapsel: 728 / 240 / 184 Dreiecke; 12 Kollisionsdreiecke. LOD2 liegt über der allgemeinen 500–1.000-Arbeitshypothese für mittlere Schiffe und ist keine Budgetfreigabe.
+- Die vier Hardpoint-Transforms stammen exakt aus `MINER_HARDPOINTS`; Hülle, Utility-Sockets und Recesses wurden daran angepasst. Der Katalogeintrag bleibt `Concept`, die Concept-Klassenmetadaten referenzieren nicht `MINER_SHIP_CLASS`.
+- Build und Persistent-Reopen sind bestanden. Die Mount-Regression prüft frisch und nach Reopen in allen LODs Frame-Kontakt, Socket-/Hüllenkontakt und den diskreten Mining-Strahlweg ab Muzzle-Offset 2,6 über 20 World Units.
+- Der vorläufige +Y-Trennkorridor über 7 World Units ist diskret mit BVH-Samples geprüft; das ist kein kontinuierlicher Freiraum-, Simulations- oder Runtime-Nachweis. Getrennte Review-Collections werden nicht als Runtime-Zustand exportiert.
+- Die aktuelle Reproduzierbarkeit und Sichtprüfung werden getrennt in `assets/manifest.d/mining_capsule/reproducibility.json` beziehungsweise `visual-review.json` geführt. Der A/B-Nachweis nach der Ellipsoid-Kanonisierung umfasst 21 identische Inputs sowie 8/8 Gruppen-GLBs und 10/10 Gruppen-PNGs; der Validator meldet 870 bestandene Checks und nur zwei offene Sichtprüfungs-Checks. Eine frühere Nutzerfreigabe wird nicht auf später erzeugte Hashes übertragen.
 
 ## 8. Offene Entscheidungen
 

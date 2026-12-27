@@ -680,7 +680,7 @@
     "sha256": "2c447f27fb6d67567443cfbfcc77dd51bd9427c293a5d6d29e9ae77efa9ebcdf",
     "triangles": 108
   },
-  "content_hash": "a0a76bed833152201efce93dfa15c880614967a6ac0388bff71204699c33505d",
+  "content_hash": "ba23c43d96d41573034bd5d1418bbdd63f5970982a716e1cb2f4c4ac201f7194",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -711,8 +711,8 @@
       "firing_arc": {
         "max_range": 550.0,
         "min_range": 0.0,
-        "pitch_half_angle": 0.16,
-        "yaw_half_angle": 0.22
+        "pitch_half_angle": 0.08,
+        "yaw_half_angle": 0.08
       },
       "frame": "scout_fixed_forward",
       "hardpoint_type": "FixedForward",
@@ -786,21 +786,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/scout_capsule/ship.m2.scout.lod0.glb",
-      "sha256": "a0a76bed833152201efce93dfa15c880614967a6ac0388bff71204699c33505d",
+      "sha256": "ba23c43d96d41573034bd5d1418bbdd63f5970982a716e1cb2f4c4ac201f7194",
       "triangles": 2952,
       "vertices": 1570
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/scout_capsule/ship.m2.scout.lod1.glb",
-      "sha256": "35c35de1950a2f3d553153ee71e7fb69347d102559670b665dffeae618cb803b",
+      "sha256": "50f76aa4cc67034f4e39cb47575f5e1eb27ec5820e9bbfe18817798eb959d7ee",
       "triangles": 1344,
       "vertices": 742
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/scout_capsule/ship.m2.scout.lod2.glb",
-      "sha256": "1f097a60f877a44009b8e60a12fa64cca8f00e54ef3198fe542a94c9ec18568e",
+      "sha256": "0f7c0520b2ae54936f41c53cc5ee1ecc25b45e72fcb242a7a17c7a1bbf9dcdf9",
       "triangles": 604,
       "vertices": 340
     }
@@ -865,35 +865,35 @@
   "output": "assets/runtime/scout_capsule/ship.m2.scout.lod0.glb",
   "outputs": [
     {
-      "bytes": 179612,
+      "bytes": 179848,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/scout_capsule/ship.m2.scout.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 18,
-      "sha256": "a0a76bed833152201efce93dfa15c880614967a6ac0388bff71204699c33505d",
+      "sha256": "ba23c43d96d41573034bd5d1418bbdd63f5970982a716e1cb2f4c4ac201f7194",
       "source": "assets/blender/scout_capsule/ship.m2.scout.blend",
       "source_part_count": 54
     },
     {
-      "bytes": 88280,
+      "bytes": 88468,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/scout_capsule/ship.m2.scout.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 17,
-      "sha256": "35c35de1950a2f3d553153ee71e7fb69347d102559670b665dffeae618cb803b",
+      "sha256": "50f76aa4cc67034f4e39cb47575f5e1eb27ec5820e9bbfe18817798eb959d7ee",
       "source": "assets/blender/scout_capsule/ship.m2.scout.blend",
       "source_part_count": 42
     },
     {
-      "bytes": 46176,
+      "bytes": 46364,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/scout_capsule/ship.m2.scout.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 12,
-      "sha256": "1f097a60f877a44009b8e60a12fa64cca8f00e54ef3198fe542a94c9ec18568e",
+      "sha256": "0f7c0520b2ae54936f41c53cc5ee1ecc25b45e72fcb242a7a17c7a1bbf9dcdf9",
       "source": "assets/blender/scout_capsule/ship.m2.scout.blend",
       "source_part_count": 20
     },
@@ -912,12 +912,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 220697,
+      "bytes": 220716,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/scout_capsule/ship.m2.scout.three_quarter.png",
       "review_state": "attached",
-      "sha256": "75574fd440f98b4206c954c7f70baa759c23da01529d3af97b4ab16be796c6a1",
+      "sha256": "71d28d000f66f29fa4448c37b5babd23308f3de32e0424076fa7474f9da253fe",
       "source": [
         "assets/blender/scout_capsule/ship.m2.scout.blend"
       ],
@@ -927,12 +927,12 @@
       "width": 640
     },
     {
-      "bytes": 214993,
+      "bytes": 214981,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/scout_capsule/ship.m2.scout.side.png",
       "review_state": "attached",
-      "sha256": "0d9f83978080fdc6ce5f4f3e58f2aaf9aded5d16d55f36c8355a4da731684b74",
+      "sha256": "788a94f8f29c70cd65bbdc965a8fe13066a80e71d12451c8e40303fa43809026",
       "source": [
         "assets/blender/scout_capsule/ship.m2.scout.blend"
       ],
@@ -948,7 +948,7 @@
       "height": 480,
       "path": "assets/previews/scout_capsule/ship.m2.scout.debug_collision.png",
       "review_state": "attached",
-      "sha256": "c6c8af9630a057a1932b5b1795eb929343178dbae603b54dc40bd422390ec5a6",
+      "sha256": "4af7b01a218b4f12176416a157a99933cc408e7499f7a6be96c28036efc1786c",
       "source": [
         "assets/blender/scout_capsule/ship.m2.scout.blend"
       ],
@@ -962,7 +962,7 @@
       "anchor_labels": [
         "E0"
       ],
-      "bytes": 216682,
+      "bytes": 216674,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
@@ -972,7 +972,7 @@
       "height": 480,
       "path": "assets/previews/scout_capsule/ship.m2.scout.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "66b187de2cf67f6e04e84f9b624fa9d0477f394c55771f6cda922d523d9dc484",
+      "sha256": "9a6e5c08598c00b09ba26d86231919e25196aa2b2fc2918eb3a6d62e29fd80b1",
       "source": [
         "assets/blender/scout_capsule/ship.m2.scout.blend"
       ],
@@ -982,13 +982,13 @@
       "width": 640
     },
     {
-      "bytes": 587282,
+      "bytes": 587268,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/scout_capsule/ship.m2.scout.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "570f77b258b25724c515943a9982c52d7106b3f50418da98614b2336472feaec",
+      "sha256": "9e6c3608084e23265cab2ab0ab46426e25345bac2768bf8247ff6e6c22a2f751",
       "source": [
         "assets/blender/scout_capsule/ship.m2.scout.blend"
       ],
@@ -998,12 +998,12 @@
       "width": 768
     },
     {
-      "bytes": 283801,
+      "bytes": 283884,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/scout_capsule/ship.m2.scout.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "209916b387192ecb5bab923874b7cbd44df73b47e1247da4d9404e17cd3b17f7",
+      "sha256": "16be8b404fe22d2c37d2abe61f96224480c35b8712ddd1f5a3861fff044ae216",
       "source": [
         "assets/blender/scout_capsule/ship.m2.scout.blend"
       ],
@@ -1013,13 +1013,13 @@
       "width": 768
     },
     {
-      "bytes": 219351,
+      "bytes": 219359,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/scout_capsule/ship.m2.scout.debug_collision_separated.png",
       "review_state": "separated",
-      "sha256": "ac802e224f28da8af4e5595291c5d7b4a2aa18cd7a5e050c0304ed4b02d48647",
+      "sha256": "f2d29d2ccd14f104e18914be99b91ba87ce655d9e6430b59e0dfd0fd69d945f5",
       "source": [
         "assets/blender/scout_capsule/ship.m2.scout.blend"
       ],
@@ -1164,10 +1164,6 @@
         "role": "asset_root"
       },
       {
-        "name": "ASSET__ship.m2.scout",
-        "role": "asset_root"
-      },
-      {
         "name": "CAPSULE",
         "role": "capsule_assembly"
       },
@@ -1192,7 +1188,7 @@
     "unapplied_recess_boolean_modifiers": 9,
     "unapplied_triangulate_modifiers": 144
   },
-  "source_sha256": "b5d942d4176c214ff01e47d71c335f12830a8497eae55d726ab18dda419b8e92",
+  "source_sha256": "0d7e3ec04c80d05ad9c0efa8d1a7d0965cbde32974684b06f820b542cef9b528",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

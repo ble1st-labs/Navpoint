@@ -156,7 +156,8 @@
           "transform_source",
           "source_path",
           "source_symbol",
-          "simulation_definition"
+          "simulation_definition",
+          "firing_arc"
         ],
         "debug": {
           "label": "F0",
@@ -204,7 +205,8 @@
           "transform_source",
           "source_path",
           "source_symbol",
-          "simulation_definition"
+          "simulation_definition",
+          "firing_arc"
         ],
         "debug": {
           "label": "T0",
@@ -438,12 +440,48 @@
         "anchor_id": "escape_capsule",
         "shape": "loft_z",
         "sections": [
-          {"z": -2.0, "hx": 0.375, "hy": 0.41, "cy": -0.21, "chamfer": 0.08},
-          {"z": -1.45, "hx": 0.875, "hy": 0.41, "cy": -0.21, "chamfer": 0.18},
-          {"z": -0.55, "hx": 1.075, "hy": 0.41, "cy": -0.21, "chamfer": 0.20},
-          {"z": 0.65, "hx": 1.025, "hy": 0.41, "cy": -0.21, "chamfer": 0.20},
-          {"z": 1.55, "hx": 0.745, "hy": 0.41, "cy": -0.21, "chamfer": 0.16},
-          {"z": 1.85, "hx": 0.475, "hy": 0.41, "cy": -0.21, "chamfer": 0.10}
+          {
+            "z": -2.0,
+            "hx": 0.375,
+            "hy": 0.41,
+            "cy": -0.21,
+            "chamfer": 0.08
+          },
+          {
+            "z": -1.45,
+            "hx": 0.875,
+            "hy": 0.41,
+            "cy": -0.21,
+            "chamfer": 0.18
+          },
+          {
+            "z": -0.55,
+            "hx": 1.075,
+            "hy": 0.41,
+            "cy": -0.21,
+            "chamfer": 0.2
+          },
+          {
+            "z": 0.65,
+            "hx": 1.025,
+            "hy": 0.41,
+            "cy": -0.21,
+            "chamfer": 0.2
+          },
+          {
+            "z": 1.55,
+            "hx": 0.745,
+            "hy": 0.41,
+            "cy": -0.21,
+            "chamfer": 0.16
+          },
+          {
+            "z": 1.85,
+            "hx": 0.475,
+            "hy": 0.41,
+            "cy": -0.21,
+            "chamfer": 0.1
+          }
         ],
         "targets": [
           "HULL__Main"

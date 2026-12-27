@@ -25,6 +25,7 @@ PROVENANCE_FIELDS = (
 EXTRA_FIELDS = frozenset((
     *PROVENANCE_FIELDS,
     "hardpoint_type",
+    "firing_arc",
     "local_direction",
     "local_rotation_quaternion_xyzw",
 ))
@@ -316,6 +317,8 @@ def _parse_hardpoint_rule(spec: dict, path: str, mode: str) -> dict:
             "material": _string(_required(debug, "material", f"{path}.debug"), f"{path}.debug.material"),
         }
     if mode == "simulation":
+        if "firing_arc" not in result["required_extras"]:
+            raise SchemaError(f"{path}.required_extras must include exact firing_arc")
         if "transform_source" not in result["required_extras"] or "simulation_definition" not in result["required_extras"] or "source_path" not in result["required_extras"]:
             raise SchemaError(f"{path}.required_extras must prove transform_source, simulation_definition and source_path")
         return result

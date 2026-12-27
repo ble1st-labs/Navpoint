@@ -73,11 +73,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 101,
+            "contact_edges": 105,
             "contact_kind_counts": {
-              "embedded_volume": 11,
+              "embedded_volume": 3,
               "surface_contact": 2,
-              "surface_intersection": 88
+              "surface_intersection": 100
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -101,10 +101,10 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 98,
+            "contact_edges": 103,
             "contact_kind_counts": {
-              "embedded_volume": 10,
-              "surface_intersection": 88
+              "embedded_volume": 3,
+              "surface_intersection": 100
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -123,15 +123,15 @@
               ],
               "min": [
                 -8.399999618530273,
-                -0.8299999237060547,
+                -1.0499999523162842,
                 -24.799999237060547
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 47,
+            "contact_edges": 51,
             "contact_kind_counts": {
-              "embedded_volume": 5,
-              "surface_intersection": 42
+              "embedded_volume": 3,
+              "surface_intersection": 48
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -191,7 +191,7 @@
           ],
           "min": [
             -8.399999618530273,
-            -0.8299999237060547,
+            -1.0499999523162842,
             -24.799999237060547
           ]
         },
@@ -227,11 +227,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 101,
+              "contact_edges": 105,
               "contact_kind_counts": {
-                "embedded_volume": 11,
+                "embedded_volume": 3,
                 "surface_contact": 2,
-                "surface_intersection": 88
+                "surface_intersection": 100
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -255,10 +255,10 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 98,
+              "contact_edges": 103,
               "contact_kind_counts": {
-                "embedded_volume": 10,
-                "surface_intersection": 88
+                "embedded_volume": 3,
+                "surface_intersection": 100
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -277,15 +277,15 @@
                 ],
                 "min": [
                   -8.399999618530273,
-                  -0.8299999237060547,
+                  -1.0499999523162842,
                   -24.799999237060547
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 47,
+              "contact_edges": 51,
               "contact_kind_counts": {
-                "embedded_volume": 5,
-                "surface_intersection": 42
+                "embedded_volume": 3,
+                "surface_intersection": 48
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -309,25 +309,25 @@
           ],
           "errors": [],
           "hardpoint_positions_root_local": {
-            "ship.concept.11.schuerfer.T.0": [
+            "miner_turret_0": [
               0.0,
               3.75,
               9.5
             ],
-            "ship.concept.11.schuerfer.U.0": [
-              -4.9,
-              0.35,
+            "miner_utility_0": [
+              -5.1,
+              2.08,
               -21.4
             ],
-            "ship.concept.11.schuerfer.U.1": [
-              4.9,
-              0.35,
+            "miner_utility_1": [
+              5.1,
+              2.08,
               -21.4
             ],
-            "ship.concept.11.schuerfer.U.2": [
+            "miner_utility_2": [
               0.0,
-              1.45,
-              -14.8
+              2.62,
+              -15.4
             ]
           },
           "obstacle_parts": [
@@ -357,21 +357,21 @@
             "LOD0__HULL__EngineGlowStbd",
             "LOD0__HULL__SternFinStbd",
             "LOD0__HULL__GlacisSensor",
-            "LOD0__BAY__ship.concept.11.schuerfer.T.0__RecessLip",
-            "LOD0__BAY__ship.concept.11.schuerfer.T.0__SlewBearing",
-            "LOD0__BAY__ship.concept.11.schuerfer.T.0__BayFloor",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.0__Backplate",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.0__QuickConnect",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.0__Clamp_L",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.0__Clamp_R",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.1__Backplate",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.1__QuickConnect",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.1__Clamp_L",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.1__Clamp_R",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.2__Backplate",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.2__QuickConnect",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.2__Clamp_L",
-            "LOD0__BAY__ship.concept.11.schuerfer.U.2__Clamp_R"
+            "LOD0__BAY__miner_turret_0__RecessLip",
+            "LOD0__BAY__miner_turret_0__SlewBearing",
+            "LOD0__BAY__miner_turret_0__BayFloor",
+            "LOD0__BAY__miner_utility_0__Backplate",
+            "LOD0__BAY__miner_utility_0__QuickConnect",
+            "LOD0__BAY__miner_utility_0__Clamp_L",
+            "LOD0__BAY__miner_utility_0__Clamp_R",
+            "LOD0__BAY__miner_utility_1__Backplate",
+            "LOD0__BAY__miner_utility_1__QuickConnect",
+            "LOD0__BAY__miner_utility_1__Clamp_L",
+            "LOD0__BAY__miner_utility_1__Clamp_R",
+            "LOD0__BAY__miner_utility_2__Backplate",
+            "LOD0__BAY__miner_utility_2__QuickConnect",
+            "LOD0__BAY__miner_utility_2__Clamp_L",
+            "LOD0__BAY__miner_utility_2__Clamp_R"
           ],
           "overlaps": [],
           "proof_limit": "discrete evaluated-mesh BVH samples along the preliminary 3D direction; not a continuous clearance proof, simulation test or runtime mechanic",
@@ -532,11 +532,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 91,
+              "contact_edges": 95,
               "contact_kind_counts": {
-                "embedded_volume": 11,
+                "embedded_volume": 3,
                 "surface_contact": 2,
-                "surface_intersection": 78
+                "surface_intersection": 90
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -560,10 +560,10 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 92,
+              "contact_edges": 97,
               "contact_kind_counts": {
-                "embedded_volume": 10,
-                "surface_intersection": 82
+                "embedded_volume": 3,
+                "surface_intersection": 94
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -582,15 +582,15 @@
                 ],
                 "min": [
                   -8.399999618530273,
-                  -0.8299999237060547,
+                  -1.0499999523162842,
                   -24.799999237060547
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 43,
+              "contact_edges": 47,
               "contact_kind_counts": {
-                "embedded_volume": 5,
-                "surface_intersection": 38
+                "embedded_volume": 3,
+                "surface_intersection": 44
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -669,10 +669,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "60fa7c11b7c913a8f6821ed355c81ff8c15dd0dfd51ca053861003fa4e4f12ca",
+        "sha256": "855806fd1e0b7c0f26980f9bd449ccda5e8e32823f4d349eae8a3b2a50efbe09",
         "triangles": 72
       },
-      "content_hash": "af98a476486818482e1ad42a983153b6ae36bd5c711a2b80d336db9770391bb9",
+      "content_hash": "f0addd8d9170cb60a989bb91abed9c84170de64ab1d5dbfb53b9a914d46988cb",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -687,12 +687,17 @@
       "generator_version": 1,
       "hardpoints": [
         {
-          "catalog_proposal": "ship.concept.11.schuerfer.T.0@hull_flush_dorsal",
           "debug_label": "T0",
           "debug_material": "debug_turret",
-          "frame": "ship.concept.11.schuerfer.T.0",
-          "hardpoint_type": "Turret",
-          "id": "ship.concept.11.schuerfer.T.0",
+          "firing_arc": {
+            "max_range": 400.0,
+            "min_range": 2.0,
+            "pitch_half_angle": 1.1,
+            "yaw_half_angle": 2.4
+          },
+          "frame": "miner_turret_0",
+          "hardpoint_type": "RotatingTurret",
+          "id": "miner_turret_0",
           "local_direction": [
             0.0,
             0.0,
@@ -710,25 +715,32 @@
             1.0
           ],
           "physical_socket_required": true,
-          "source_path": "design.md",
-          "source_symbol": "section_3_1_schuerfer",
-          "transform_source": "catalog_proposal"
+          "rotation_speed": 1.5,
+          "simulation_definition": "MINER_HARDPOINTS.miner_turret_0",
+          "source_path": "crates/simulation/src/definitions.rs",
+          "source_symbol": "MINER_HARDPOINTS",
+          "transform_source": "simulation_definition"
         },
         {
-          "catalog_proposal": "ship.concept.11.schuerfer.U.0@bow_intake_port",
           "debug_label": "U0",
           "debug_material": "debug_utility",
-          "frame": "ship.concept.11.schuerfer.U.0",
+          "firing_arc": {
+            "max_range": 160.0,
+            "min_range": 0.0,
+            "pitch_half_angle": 0.8,
+            "yaw_half_angle": 0.8
+          },
+          "frame": "miner_utility_0",
           "hardpoint_type": "Utility",
-          "id": "ship.concept.11.schuerfer.U.0",
+          "id": "miner_utility_0",
           "local_direction": [
             0.0,
             0.0,
             -1.0
           ],
           "local_position": [
-            -4.9,
-            0.35,
+            -5.1,
+            2.08,
             -21.4
           ],
           "local_rotation_quaternion_xyzw": [
@@ -738,25 +750,32 @@
             1.0
           ],
           "physical_socket_required": true,
-          "source_path": "design.md",
-          "source_symbol": "section_3_1_schuerfer",
-          "transform_source": "catalog_proposal"
+          "rotation_speed": 0.0,
+          "simulation_definition": "MINER_HARDPOINTS.miner_utility_0",
+          "source_path": "crates/simulation/src/definitions.rs",
+          "source_symbol": "MINER_HARDPOINTS",
+          "transform_source": "simulation_definition"
         },
         {
-          "catalog_proposal": "ship.concept.11.schuerfer.U.1@bow_intake_stbd",
           "debug_label": "U1",
           "debug_material": "debug_utility",
-          "frame": "ship.concept.11.schuerfer.U.1",
+          "firing_arc": {
+            "max_range": 160.0,
+            "min_range": 0.0,
+            "pitch_half_angle": 0.8,
+            "yaw_half_angle": 0.8
+          },
+          "frame": "miner_utility_1",
           "hardpoint_type": "Utility",
-          "id": "ship.concept.11.schuerfer.U.1",
+          "id": "miner_utility_1",
           "local_direction": [
             0.0,
             0.0,
             -1.0
           ],
           "local_position": [
-            4.9,
-            0.35,
+            5.1,
+            2.08,
             -21.4
           ],
           "local_rotation_quaternion_xyzw": [
@@ -766,17 +785,24 @@
             1.0
           ],
           "physical_socket_required": true,
-          "source_path": "design.md",
-          "source_symbol": "section_3_1_schuerfer",
-          "transform_source": "catalog_proposal"
+          "rotation_speed": 0.0,
+          "simulation_definition": "MINER_HARDPOINTS.miner_utility_1",
+          "source_path": "crates/simulation/src/definitions.rs",
+          "source_symbol": "MINER_HARDPOINTS",
+          "transform_source": "simulation_definition"
         },
         {
-          "catalog_proposal": "ship.concept.11.schuerfer.U.2@bow_intake_center",
           "debug_label": "U2",
           "debug_material": "debug_utility",
-          "frame": "ship.concept.11.schuerfer.U.2",
+          "firing_arc": {
+            "max_range": 160.0,
+            "min_range": 0.0,
+            "pitch_half_angle": 0.8,
+            "yaw_half_angle": 0.8
+          },
+          "frame": "miner_utility_2",
           "hardpoint_type": "Utility",
-          "id": "ship.concept.11.schuerfer.U.2",
+          "id": "miner_utility_2",
           "local_direction": [
             0.0,
             0.0,
@@ -784,8 +810,8 @@
           ],
           "local_position": [
             0.0,
-            1.45,
-            -14.8
+            2.62,
+            -15.4
           ],
           "local_rotation_quaternion_xyzw": [
             0.0,
@@ -794,9 +820,11 @@
             1.0
           ],
           "physical_socket_required": true,
-          "source_path": "design.md",
-          "source_symbol": "section_3_1_schuerfer",
-          "transform_source": "catalog_proposal"
+          "rotation_speed": 0.0,
+          "simulation_definition": "MINER_HARDPOINTS.miner_utility_2",
+          "source_path": "crates/simulation/src/definitions.rs",
+          "source_symbol": "MINER_HARDPOINTS",
+          "transform_source": "simulation_definition"
         }
       ],
       "license": {
@@ -809,23 +837,23 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
-          "sha256": "af98a476486818482e1ad42a983153b6ae36bd5c711a2b80d336db9770391bb9",
-          "triangles": 3296,
-          "vertices": 1744
+          "sha256": "f0addd8d9170cb60a989bb91abed9c84170de64ab1d5dbfb53b9a914d46988cb",
+          "triangles": 3322,
+          "vertices": 1757
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod1.glb",
-          "sha256": "8f7d98dbd0be665271735f58a40b4799f4d14d21fda699ec18d035e6e0fde7e9",
-          "triangles": 1528,
-          "vertices": 856
+          "sha256": "28d2ce27b998937ed608410172831b45a17f1d454ee362ede44c1fc2d644c838",
+          "triangles": 1518,
+          "vertices": 851
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod2.glb",
-          "sha256": "113b4c165ee1ebcec1a9bdace466815d9cf59c16761478f4c2322b5c1c27c22a",
-          "triangles": 1034,
-          "vertices": 577
+          "sha256": "9170bfd12cc72e41f69460451b168055131f1a35d35419e0269d4e771e995875",
+          "triangles": 1040,
+          "vertices": 580
         }
       },
       "manifest_fragment": "assets/manifest.d/mining_capsule/ship.concept.11.schuerfer.asset.json",
@@ -905,35 +933,35 @@
       "output": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
       "outputs": [
         {
-          "bytes": 213444,
+          "bytes": 214796,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 23,
-          "sha256": "af98a476486818482e1ad42a983153b6ae36bd5c711a2b80d336db9770391bb9",
+          "sha256": "f0addd8d9170cb60a989bb91abed9c84170de64ab1d5dbfb53b9a914d46988cb",
           "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
           "source_part_count": 49
         },
         {
-          "bytes": 106220,
+          "bytes": 105200,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 23,
-          "sha256": "8f7d98dbd0be665271735f58a40b4799f4d14d21fda699ec18d035e6e0fde7e9",
+          "sha256": "28d2ce27b998937ed608410172831b45a17f1d454ee362ede44c1fc2d644c838",
           "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
           "source_part_count": 47
         },
         {
-          "bytes": 76832,
+          "bytes": 77056,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 18,
-          "sha256": "113b4c165ee1ebcec1a9bdace466815d9cf59c16761478f4c2322b5c1c27c22a",
+          "sha256": "9170bfd12cc72e41f69460451b168055131f1a35d35419e0269d4e771e995875",
           "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
           "source_part_count": 31
         },
@@ -944,7 +972,7 @@
           "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 6,
-          "sha256": "60fa7c11b7c913a8f6821ed355c81ff8c15dd0dfd51ca053861003fa4e4f12ca",
+          "sha256": "855806fd1e0b7c0f26980f9bd449ccda5e8e32823f4d349eae8a3b2a50efbe09",
           "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
           "source_part_count": 6
         }
@@ -952,12 +980,12 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 243369,
+          "bytes": 249847,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.three_quarter.png",
           "review_state": "attached",
-          "sha256": "1e6162e3f6751a0020832166db3830a5c89a88878b05e8a5014bf6926adbd819",
+          "sha256": "93bbbcd0648b873dbac957a5af618b15a12bbc1c06c54a8b29bce550f22d0a55",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -967,12 +995,12 @@
           "width": 640
         },
         {
-          "bytes": 207807,
+          "bytes": 207377,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.side.png",
           "review_state": "attached",
-          "sha256": "1dca2896b2e326a85d085cf1da867f25050232d43a5b885ba7f2ac4724ac2ebb",
+          "sha256": "0db2e48247eb1a759e319007ab03e314eb2499402c9427d3b9e8dc2b75e1ff61",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -982,13 +1010,13 @@
           "width": 640
         },
         {
-          "bytes": 493746,
+          "bytes": 553348,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
           "height": 512,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "43a72c1ccfb1f256a3c1034ed1be1e9731c2e1dc3bdd5ed440446958ce027a6c",
+          "sha256": "9ab5765553d6438149e6f0f0167dff97d0f5ae75d22ba3098993bd58182b5e51",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -998,12 +1026,12 @@
           "width": 768
         },
         {
-          "bytes": 315849,
+          "bytes": 324702,
           "collision_display": "not_included",
           "height": 512,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "be065b9cfe9b580bfccd01c953d05328a87cb52618a6d1293f97620418272105",
+          "sha256": "b7b19be2a596d4f7f8fa2f365670a7266c5536e141614548c6d43e50c79501c6",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -1013,13 +1041,13 @@
           "width": 768
         },
         {
-          "bytes": 241884,
+          "bytes": 255529,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_collision.png",
           "review_state": "attached",
-          "sha256": "e90995f03cb6face60421e483e7b3c77f369f579023ebb2cb15a47e0e59891c3",
+          "sha256": "623d5daf02bcd9495b368a8cd5f908189d292d8109509f12c1200d490f1d8c57",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -1030,13 +1058,13 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 238514,
+          "bytes": 252812,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "a25d69a8b949253838eeda54ab622a2971b8c462ac801be736f3b0b8af98be72",
+          "sha256": "85f4ffd8d40abe9fd596ff71e69a54d11c26724d843872b4a46ba87892880e68",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -1050,7 +1078,7 @@
           "anchor_labels": [
             "E0"
           ],
-          "bytes": 243842,
+          "bytes": 258961,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
           "hardpoint_labels": [
@@ -1062,7 +1090,7 @@
           "height": 480,
           "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "13e18e5bc1c8ab3b39e561c320247e157ad46642a62c6d13099e5443bc4d9f37",
+          "sha256": "28126eb928fbdda4d1759da8d9b49a9ab0249afb6810dfaded7ff6cb7693cc3d",
           "source": [
             "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
           ],
@@ -1075,7 +1103,7 @@
       "recess_audit": [
         {
           "cutter": "CUT__schuerfer_turret_deck",
-          "hardpoint_id": "ship.concept.11.schuerfer.T.0",
+          "hardpoint_id": "miner_turret_0",
           "id": "schuerfer_turret_deck",
           "lods": {
             "LOD0": {
@@ -1138,12 +1166,112 @@
           },
           "mode": "unapplied_exact_boolean_before_export_triangulate",
           "shape": "loft_z"
+        },
+        {
+          "cutter": "CUT__schuerfer_utility_port",
+          "hardpoint_id": "miner_utility_0",
+          "id": "schuerfer_utility_port",
+          "lods": {
+            "LOD0": {
+              "changed_targets": [
+                "LOD0__HULL__SponsorPort"
+              ],
+              "targets": [
+                "LOD0__HULL__SponsorPort"
+              ]
+            },
+            "LOD1": {
+              "changed_targets": [
+                "LOD1__HULL__SponsorPort"
+              ],
+              "targets": [
+                "LOD1__HULL__SponsorPort"
+              ]
+            },
+            "LOD2": {
+              "changed_targets": [
+                "LOD2__HULL__SponsorPort"
+              ],
+              "targets": [
+                "LOD2__HULL__SponsorPort"
+              ]
+            }
+          },
+          "mode": "unapplied_exact_boolean_before_export_triangulate",
+          "shape": "box"
+        },
+        {
+          "cutter": "CUT__schuerfer_utility_stbd",
+          "hardpoint_id": "miner_utility_1",
+          "id": "schuerfer_utility_stbd",
+          "lods": {
+            "LOD0": {
+              "changed_targets": [
+                "LOD0__HULL__SponsorStbd"
+              ],
+              "targets": [
+                "LOD0__HULL__SponsorStbd"
+              ]
+            },
+            "LOD1": {
+              "changed_targets": [
+                "LOD1__HULL__SponsorStbd"
+              ],
+              "targets": [
+                "LOD1__HULL__SponsorStbd"
+              ]
+            },
+            "LOD2": {
+              "changed_targets": [
+                "LOD2__HULL__SponsorStbd"
+              ],
+              "targets": [
+                "LOD2__HULL__SponsorStbd"
+              ]
+            }
+          },
+          "mode": "unapplied_exact_boolean_before_export_triangulate",
+          "shape": "box"
+        },
+        {
+          "cutter": "CUT__schuerfer_utility_center",
+          "hardpoint_id": "miner_utility_2",
+          "id": "schuerfer_utility_center",
+          "lods": {
+            "LOD0": {
+              "changed_targets": [
+                "LOD0__HULL__MainBody"
+              ],
+              "targets": [
+                "LOD0__HULL__MainBody"
+              ]
+            },
+            "LOD1": {
+              "changed_targets": [
+                "LOD1__HULL__MainBody"
+              ],
+              "targets": [
+                "LOD1__HULL__MainBody"
+              ]
+            },
+            "LOD2": {
+              "changed_targets": [
+                "LOD2__HULL__MainBody"
+              ],
+              "targets": [
+                "LOD2__HULL__MainBody"
+              ]
+            }
+          },
+          "mode": "unapplied_exact_boolean_before_export_triangulate",
+          "shape": "box"
         }
       ],
       "schema_version": 1,
-      "simulation_note": "Konzept-Graybox (catalog_proposal); keine Simulationsdefinition, Modulfreigabe oder Laufzeitintegration.",
+      "simulation_note": "Die vier Waffen-/Utility-Hardpoints stammen exakt aus MINER_HARDPOINTS. Nur der separate escape_capsule-Anker und die Graybox-Hülle bleiben catalog_proposal; der Concept-Status des Viewermodells wird nicht hochgestuft.",
       "simulation_refs": [
         "ship.concept.11.schuerfer",
+        "MINER_HARDPOINTS",
         "schuerfschiff",
         "design.md §3.1",
         "docs/escape-capsules.md"
@@ -1160,15 +1288,14 @@
         ],
         "construction_objects": [
           "CUT__schuerfer_capsule_bay",
-          "CUT__schuerfer_turret_deck"
+          "CUT__schuerfer_turret_deck",
+          "CUT__schuerfer_utility_center",
+          "CUT__schuerfer_utility_port",
+          "CUT__schuerfer_utility_stbd"
         ],
         "destructive_join_used": false,
         "destructive_modifier_apply_used": false,
         "frames": [
-          {
-            "name": "ASSET__ship.concept.11.schuerfer",
-            "role": "asset_root"
-          },
           {
             "name": "ASSET__ship.concept.11.schuerfer",
             "role": "asset_root"
@@ -1182,31 +1309,31 @@
             "role": "anchor"
           },
           {
-            "name": "ship.concept.11.schuerfer.T.0",
+            "name": "miner_turret_0",
             "role": "hardpoint"
           },
           {
-            "name": "ship.concept.11.schuerfer.U.0",
+            "name": "miner_utility_0",
             "role": "hardpoint"
           },
           {
-            "name": "ship.concept.11.schuerfer.U.1",
+            "name": "miner_utility_1",
             "role": "hardpoint"
           },
           {
-            "name": "ship.concept.11.schuerfer.U.2",
+            "name": "miner_utility_2",
             "role": "hardpoint"
           }
         ],
         "mesh_object_transforms_applied": true,
-        "separate_mesh_parts": 157,
+        "separate_mesh_parts": 160,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
         "unapplied_bevel_modifiers": 18,
-        "unapplied_recess_boolean_modifiers": 6,
-        "unapplied_triangulate_modifiers": 157
+        "unapplied_recess_boolean_modifiers": 15,
+        "unapplied_triangulate_modifiers": 160
       },
-      "source_sha256": "6fbe4145a7c20218390bfe409573970525d661ad9d693a7c1dd8dbfd8ebd6cec",
+      "source_sha256": "afef6f2ddac2f2cc6c74ad18703b1e1774de423aeef560194f3ec69170848aa1",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -1438,10 +1565,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "1a564592c1cab3ee4ff95e6d6c1a96a94bfd192b8f15f124d7eb843fb4e6b209",
+        "sha256": "02f4dbc594f0afb6c7fa8470e6d92daaa5d56da4216e326abaa0c6b111a8bba9",
         "triangles": 12
       },
-      "content_hash": "adf978ea8c4f7310087f5886c9bcfedc3ae2b6d8c98d0288a96756c5ec6f1136",
+      "content_hash": "7288f958e9f5ca1dbfa4c7e307a1dd538fe1567f5186feecaa5c6ac51b7f62fa",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -1466,21 +1593,21 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod0.glb",
-          "sha256": "adf978ea8c4f7310087f5886c9bcfedc3ae2b6d8c98d0288a96756c5ec6f1136",
+          "sha256": "7288f958e9f5ca1dbfa4c7e307a1dd538fe1567f5186feecaa5c6ac51b7f62fa",
           "triangles": 728,
           "vertices": 380
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod1.glb",
-          "sha256": "18dec1c378a068075ade978601b5681c61454d6f46e44f7e06e1dd842e62aeeb",
+          "sha256": "3957739d9d7f62988b3974af2dab47b2b4284d9f85410e1944926fa84a9992d7",
           "triangles": 240,
           "vertices": 132
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod2.glb",
-          "sha256": "5e4bb341253617ca3836f197dd119775936e4fbf697bc8e9f147e3530abc89b6",
+          "sha256": "efcac162d9251a3f5c25cef950338f98f6b0c7949d371ba44ff403c10b74c510",
           "triangles": 184,
           "vertices": 100
         }
@@ -1536,7 +1663,7 @@
           "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 4,
-          "sha256": "adf978ea8c4f7310087f5886c9bcfedc3ae2b6d8c98d0288a96756c5ec6f1136",
+          "sha256": "7288f958e9f5ca1dbfa4c7e307a1dd538fe1567f5186feecaa5c6ac51b7f62fa",
           "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
           "source_part_count": 8
         },
@@ -1547,7 +1674,7 @@
           "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 4,
-          "sha256": "18dec1c378a068075ade978601b5681c61454d6f46e44f7e06e1dd842e62aeeb",
+          "sha256": "3957739d9d7f62988b3974af2dab47b2b4284d9f85410e1944926fa84a9992d7",
           "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
           "source_part_count": 6
         },
@@ -1558,7 +1685,7 @@
           "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 3,
-          "sha256": "5e4bb341253617ca3836f197dd119775936e4fbf697bc8e9f147e3530abc89b6",
+          "sha256": "efcac162d9251a3f5c25cef950338f98f6b0c7949d371ba44ff403c10b74c510",
           "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
           "source_part_count": 4
         },
@@ -1569,7 +1696,7 @@
           "path": "assets/runtime/mining_capsule/utility.escape_capsule.schuerfer_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 1,
-          "sha256": "1a564592c1cab3ee4ff95e6d6c1a96a94bfd192b8f15f124d7eb843fb4e6b209",
+          "sha256": "02f4dbc594f0afb6c7fa8470e6d92daaa5d56da4216e326abaa0c6b111a8bba9",
           "source": "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend",
           "source_part_count": 1
         }
@@ -1577,12 +1704,12 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 265111,
+          "bytes": 271922,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.three_quarter.png",
           "review_state": "attached",
-          "sha256": "0d9ecdb822758fa0ac00b8a2c3467ce84a0c7d140ee885d16307e339ad597e0e",
+          "sha256": "c858802db02fcb14b3eb864f161467b568031351f5ef946819e99cf24eb87df3",
           "source": [
             "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
           ],
@@ -1592,12 +1719,12 @@
           "width": 640
         },
         {
-          "bytes": 248063,
+          "bytes": 254736,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.side.png",
           "review_state": "attached",
-          "sha256": "1921eef3e683ce544157556510c5e4ddf56a719fa92c072dc363a51a1c655669",
+          "sha256": "db22088a46744e9985dc8db19cb008050d6bb7e130a23e239b594cefbb26efa6",
           "source": [
             "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
           ],
@@ -1607,13 +1734,13 @@
           "width": 640
         },
         {
-          "bytes": 202756,
+          "bytes": 210102,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/mining_capsule/utility.escape_capsule.schuerfer.debug_collision.png",
           "review_state": "attached",
-          "sha256": "1af594690c215ac457a1d6306ed34b0a832d2057f8e2ed458f27b6e33c8e03e8",
+          "sha256": "775efd6b2ba6747b12db9dcafd73c72fefa55dd0b453f91cf7974dd7ad4f268b",
           "source": [
             "assets/blender/mining_capsule/utility.escape_capsule.schuerfer.blend"
           ],
@@ -1642,10 +1769,6 @@
             "role": "asset_root"
           },
           {
-            "name": "ASSET__utility.escape_capsule.schuerfer",
-            "role": "asset_root"
-          },
-          {
             "name": "CAPSULE",
             "role": "capsule_assembly"
           },
@@ -1662,7 +1785,7 @@
         "unapplied_recess_boolean_modifiers": 0,
         "unapplied_triangulate_modifiers": 22
       },
-      "source_sha256": "5938ac7f758fe53a9f316d824bd7836218ae1da3ec83e87772838168148dfb4f",
+      "source_sha256": "231b61a6cc81e35870df74c13b85dfd09b9b1b323af655116f65076197ce1371",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -1683,6 +1806,9 @@
   "status_note": "All entries are graybox or in_review only; no runtime integration or device verification is implied.",
   "verification_files": {
     "automated": "assets/manifest.d/mining_capsule/verification.json",
+    "historical_reproducibility_reviews": [
+      "assets/manifest.d/mining_capsule/reproducibility-review-2026-12-27-pre-review-fixes.json"
+    ],
     "persistent_sources": "assets/manifest.d/mining_capsule/source-verification.json",
     "reproducibility": "assets/manifest.d/mining_capsule/reproducibility.json",
     "visual_self_review": "assets/manifest.d/mining_capsule/visual-review.json"

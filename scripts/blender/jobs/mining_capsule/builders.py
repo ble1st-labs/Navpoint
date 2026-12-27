@@ -14,6 +14,8 @@ Design principles (design.md §3.1 & docs/escape-capsules.md):
 from __future__ import annotations
 
 import components
+from job_schema import load_expectations
+from simulation import load_hardpoints
 
 LODS = ("LOD0", "LOD1", "LOD2")
 CAPSULE_ORIGIN = (0.0, 4.15, -1.2)
@@ -345,11 +347,11 @@ def build_capsule_geometry(ctx, lod: str, parent, state: str = "attached"):
 
 
 def _main_hull_sections(lod: str) -> list[dict]:
-    """One continuous sleek 50u hull loft: low bow intake -> integrated bridge crest -> flush rear turret deck."""
+    """Closed 50u hull with measured mounting surfaces at the simulation frames."""
     full = [
-        # Low armored central ore-intake lip between the twin forward prongs.
-        {"z": -15.6, "cy": 0.35, "hx": 2.40, "hy": 0.95, "chamfer": 0.55},
-        {"z": -12.8, "cy": 0.85, "hx": 3.45, "hy": 1.65, "chamfer": 0.85},
+        # Bow mounting deck is cut down to the immutable miner_utility_2 frame.
+        {"z": -15.6, "cy": 1.075, "hx": 2.40, "hy": 2.10, "chamfer": 0.55},
+        {"z": -12.8, "cy": 0.45, "hx": 3.45, "hy": 1.65, "chamfer": 0.85},
         # Smooth sweeping glacis climbing seamlessly into the integrated bridge crest.
         {"z": -7.5, "cy": 1.55, "hx": 4.25, "hy": 2.35, "chamfer": 1.15},
         {"z": -3.6, "cy": 1.95, "hx": 4.55, "hy": 2.55, "chamfer": 1.25},
@@ -365,16 +367,16 @@ def _main_hull_sections(lod: str) -> list[dict]:
     if lod == "LOD0":
         return full
     if lod == "LOD1":
-        return [full[i] for i in (0, 1, 3, 4, 5, 6, 7, 8)]
+        return [full[i] for i in (0, 3, 4, 5, 6, 7, 8)]
     return [full[i] for i in (0, 2, 4, 5, 6, 8)]
 
 
 def _prong_sections(side: float, lod: str) -> list[dict]:
-    """Sleek narrow forward catamaran ore-intake prong extending to Z = -24.5."""
+    """Catamaran prongs with recessed mounting pockets at miner_utility_0/1 (Y=2.08)."""
     full = [
-        {"z": -24.2, "cx": side * 4.95, "cy": 0.25, "hx": 1.05, "hy": 0.72, "chamfer": 0.35},
-        {"z": -21.0, "cx": side * 5.20, "cy": 0.35, "hx": 1.65, "hy": 1.08, "chamfer": 0.52},
-        {"z": -14.5, "cx": side * 5.65, "cy": 0.55, "hx": 2.15, "hy": 1.38, "chamfer": 0.65},
+        {"z": -24.2, "cx": side * 4.95, "cy": 0.64, "hx": 1.05, "hy": 1.43, "chamfer": 0.35},
+        {"z": -21.0, "cx": side * 5.20, "cy": 0.74, "hx": 1.65, "hy": 1.79, "chamfer": 0.52},
+        {"z": -14.5, "cx": side * 5.65, "cy": 0.94, "hx": 2.15, "hy": 2.09, "chamfer": 0.65},
         {"z": -4.0, "cx": side * 6.05, "cy": 0.75, "hx": 2.35, "hy": 1.55, "chamfer": 0.72},
         {"z": 5.5, "cx": side * 5.95, "cy": 0.75, "hx": 2.25, "hy": 1.50, "chamfer": 0.70},
         {"z": 15.0, "cx": side * 5.40, "cy": 0.65, "hx": 1.85, "hy": 1.25, "chamfer": 0.55},
@@ -436,17 +438,17 @@ def _build_turret_socket(ctx, lod: str, frame):
 
 
 def _build_utility_socket(ctx, lod: str, frame):
-    """Flush utility mining socket around the bow ore-intake triangle."""
+    """Recessed forward-open mining socket with its mount plane at local Y=0."""
     prefix = f"BAY__{frame.name}"
-    _box(ctx, lod, f"{prefix}__Backplate", (0.0, 0.0, 0.65), (1.35, 1.05, 1.40), mat="dark_steel", parent=frame)
-    _box(ctx, lod, f"{prefix}__QuickConnect", (0.0, 0.0, 0.02), (0.85, 0.62, 0.34), mat="hazard", parent=frame)
+    _box(ctx, lod, f"{prefix}__Backplate", (0.0, -0.525, 0.45), (1.35, 1.05, 1.40), mat="dark_steel", parent=frame)
+    _box(ctx, lod, f"{prefix}__QuickConnect", (0.0, -0.36, -0.15), (0.85, 0.62, 0.34), mat="hazard", parent=frame)
     if lod != "LOD2":
         for side, label in ((-1.0, "L"), (1.0, "R")):
             _box(
                 ctx,
                 lod,
                 f"{prefix}__Clamp_{label}",
-                (side * 0.56, 0.0, 0.14),
+                (side * 0.56, -0.45, -0.09),
                 (0.18, 0.90, 0.46),
                 mat="utility",
                 parent=frame,
@@ -635,16 +637,27 @@ def build_mining_ship(ctx):
         build_capsule_geometry(ctx, lod, capsule_root, state="attached")
         _build_separated_bulkhead(ctx, lod)
 
-    # 5. Real hardpoint anchor frames + flush recessed sockets (zero turret pedestal!).
-    for definition in ctx.job["hardpoints"]:
+    # 5. Simulation-owned hardpoint frames + flush sockets in the same coordinates.
+    definitions = load_hardpoints(
+        ctx.job["simulation"]["path"], ctx.job["simulation"]["hardpoints_symbol"],
+    )
+    expectations = load_expectations(ctx.job)
+    expected_ids = [rule["id"] for rule in expectations["hardpoints"]]
+    definition_ids = [definition["id"] for definition in definitions]
+    if definition_ids != expected_ids:
+        raise ValueError(f"Miner hardpoint IDs/order differ: {definition_ids} != {expected_ids}")
+    rules = {rule["id"]: rule for rule in expectations["hardpoints"]}
+    for definition in definitions:
         frame = ctx.add_hardpoint(definition)
-        dbg = definition["debug"]
+        dbg = rules[definition["id"]]["debug"]
         _debug_frame(ctx, frame, dbg["label"], dbg["material"])
         for lod in LODS:
-            if definition["hardpoint_type"] == "Turret":
+            if definition["hardpoint_type"] == "RotatingTurret":
                 _build_turret_socket(ctx, lod, frame)
-            else:
+            elif definition["hardpoint_type"] == "Utility":
                 _build_utility_socket(ctx, lod, frame)
+            else:
+                raise ValueError(f"Unexpected miner hardpoint {definition['id']}")
 
     # 6. Multi-box tight coarse collision hulls (matching scout_capsule pattern).
     _collision_box(ctx, "CoreHull", (0.0, 1.70, 3.5), (9.6, 7.0, 44.0))

@@ -5,6 +5,13 @@
     "fixed_pulse_module"
   ],
   "anchors": [],
+  "assembly_audit": {
+    "asset_id": "fixed_pulse",
+    "category": "weapon",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
   "asset_id": "fixed_pulse",
   "bounds": {
     "COLLISION": {
@@ -58,6 +65,7 @@
     "coordinate_system": "+Y up, -Z forward, +X right",
     "units": "navpoint_world_units"
   },
+  "capsule_states": null,
   "category": "weapon",
   "collision": {
     "export_mode": "separate_*_collision.glb",
@@ -74,10 +82,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/fixed_pulse_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "6ea4767176f7e662f5e2d95633c14412497b83a09eeaeb6e7c8a42c5bb492581",
+    "sha256": "6a389a4b36f5826657c21113446d786526ce88ef06ee3ffa25ce6109912f8681",
     "triangles": 12
   },
-  "content_hash": "76ba9c424d575f966a5d66d319d210c96cf9fbc771a34132c5d8df0aed91e3a8",
+  "content_hash": "67ee8ed6a806e0c4c62f8c0e4c1f5fb49f2a02ee4ebdfc62e3c83120869f5c64",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -103,21 +111,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/fixed_pulse.lod0.glb",
-      "sha256": "76ba9c424d575f966a5d66d319d210c96cf9fbc771a34132c5d8df0aed91e3a8",
+      "sha256": "67ee8ed6a806e0c4c62f8c0e4c1f5fb49f2a02ee4ebdfc62e3c83120869f5c64",
       "triangles": 188,
       "vertices": 120
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/fixed_pulse.lod1.glb",
-      "sha256": "d39325da668f6e7ccf03d83abb0bf9fa0c3135167b80519ad3f627b9211e8a52",
+      "sha256": "8ff776c4efa022a13f0d636ce6e501f1cc913b371af0d92077909d0e13f922bb",
       "triangles": 140,
       "vertices": 88
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/fixed_pulse.lod2.glb",
-      "sha256": "cd0002c0e32d0b2efbc51666108fa3944b4ea7a28862dc7cd61d54e54912a7c2",
+      "sha256": "9a9bba87760865f74a17ac1bc0f28bcf9078e8298871cb58bad7582bc6b0807e",
       "triangles": 64,
       "vertices": 40
     }
@@ -225,7 +233,7 @@
       "path": "assets/runtime/weapons/fixed_pulse.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 5,
-      "sha256": "76ba9c424d575f966a5d66d319d210c96cf9fbc771a34132c5d8df0aed91e3a8",
+      "sha256": "67ee8ed6a806e0c4c62f8c0e4c1f5fb49f2a02ee4ebdfc62e3c83120869f5c64",
       "source": "assets/blender/weapons/fixed_pulse.blend",
       "source_part_count": 13
     },
@@ -236,7 +244,7 @@
       "path": "assets/runtime/weapons/fixed_pulse.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "d39325da668f6e7ccf03d83abb0bf9fa0c3135167b80519ad3f627b9211e8a52",
+      "sha256": "8ff776c4efa022a13f0d636ce6e501f1cc913b371af0d92077909d0e13f922bb",
       "source": "assets/blender/weapons/fixed_pulse.blend",
       "source_part_count": 9
     },
@@ -247,7 +255,7 @@
       "path": "assets/runtime/weapons/fixed_pulse.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "cd0002c0e32d0b2efbc51666108fa3944b4ea7a28862dc7cd61d54e54912a7c2",
+      "sha256": "9a9bba87760865f74a17ac1bc0f28bcf9078e8298871cb58bad7582bc6b0807e",
       "source": "assets/blender/weapons/fixed_pulse.blend",
       "source_part_count": 4
     },
@@ -258,7 +266,7 @@
       "path": "assets/runtime/weapons/fixed_pulse_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 1,
-      "sha256": "6ea4767176f7e662f5e2d95633c14412497b83a09eeaeb6e7c8a42c5bb492581",
+      "sha256": "6a389a4b36f5826657c21113446d786526ce88ef06ee3ffa25ce6109912f8681",
       "source": "assets/blender/weapons/fixed_pulse.blend",
       "source_part_count": 1
     }
@@ -266,19 +274,22 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 268654,
+      "bytes": 270393,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/weapons/fixed_pulse.three_quarter.png",
-      "sha256": "7724039ec777dbc5d4db498ae36b1cef646dc28c1e7e1a08f103cfe007e36d3f",
+      "review_state": "attached",
+      "sha256": "c01aa1b5b44340d256835e69bd83843853308a70f825cee4775a1adb925fcd4e",
       "source": [
         "assets/blender/weapons/fixed_pulse.blend"
       ],
       "view": "three_quarter",
       "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
     }
   ],
+  "recess_audit": [],
   "schema_version": 1,
   "simulation_note": "References do not imply runtime integration of this GLB.",
   "simulation_refs": [
@@ -291,13 +302,10 @@
     "collision_objects": [
       "COL__fixed_pulse__Body"
     ],
+    "construction_objects": [],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
     "frames": [
-      {
-        "name": "ASSET__fixed_pulse",
-        "role": "asset_root"
-      },
       {
         "name": "ASSET__fixed_pulse",
         "role": "asset_root"
@@ -316,9 +324,10 @@
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 0,
+    "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 27
   },
-  "source_sha256": "dbe3bf697820dce2bef4b46dfb35b06156a1c53c440297d2b37508bb45968b37",
+  "source_sha256": "3f12e381a54327d6340cda99f99f3b9a0d200648504f3230a4f546d60fc47a49",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

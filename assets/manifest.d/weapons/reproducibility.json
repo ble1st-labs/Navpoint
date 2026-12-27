@@ -1,0 +1,1359 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "branch": "fix/schuerfer-hardpoints (A); detached HEAD mit identischem Patch (B)",
+  "build_command": "blender --background --factory-startup --threads 1 --python-exit-code 1 --python scripts/blender/build.py -- --group weapons",
+  "comparison": "A/B",
+  "conclusion": "A/B bei 42 identischen Inputs: gruppenweit 100/100 bytegleiche Runtime-GLBs und 25/25 bytegleiche normalisierte PNGs. BLEND-Container sind nicht bytegleich. Runtime_verified und device_tested bleiben false. Geometrische Designabweichungen und aktuelle Sichtpruefung sind separate offene Gates.",
+  "counts_a_c": {
+    "blends": {
+      "bit_identical": 0,
+      "total": 25
+    },
+    "previews": {
+      "bit_identical": 25,
+      "total": 25
+    },
+    "runtime_glbs": {
+      "bit_identical": 100,
+      "total": 100
+    }
+  },
+  "device_tested": false,
+  "editable_blend_container": {
+    "bit_identical_across_independent_generator_processes": false,
+    "group_sha256_a_c": {
+      "assets/blender/weapons/fixed_pulse.blend": {
+        "bit_identical": false,
+        "sha256_a": "3f12e381a54327d6340cda99f99f3b9a0d200648504f3230a4f546d60fc47a49",
+        "sha256_b": "d18ba17eec4c5f8892cb44ac85b5793e685e251d8a6617daf74ea1c19d4412cc"
+      },
+      "assets/blender/weapons/weapon.defense_pulse_1.l.blend": {
+        "bit_identical": false,
+        "sha256_a": "d1477b6973ab0df4e1427a4c948a92554936b5874b3bf03bce49584f17cee5f5",
+        "sha256_b": "49cc7d216345adc8da5869b8b00001c6c74003ee9dc8b85b80b05e0081790353"
+      },
+      "assets/blender/weapons/weapon.defense_pulse_1.m.blend": {
+        "bit_identical": false,
+        "sha256_a": "33b4e5f0a5596335d5364e454f9e226770948553368c34e2c78e6ec22408d0f9",
+        "sha256_b": "594937df0ab57c9d920beed0d4bd865af9278509940014a7a6da4045b1d32b55"
+      },
+      "assets/blender/weapons/weapon.defense_pulse_1.s.blend": {
+        "bit_identical": false,
+        "sha256_a": "621b5289199941a0d7d420f69dcef47698a6c214d770a9e53f9653b1692d5883",
+        "sha256_b": "2b73e6187c4d2d44dba847cf3a9e5b4657debdb3fd39b309dbd08fd66a7754c0"
+      },
+      "assets/blender/weapons/weapon.fixed_pulse_1.l.blend": {
+        "bit_identical": false,
+        "sha256_a": "10baef50115f2a63e9ab8818c3cf138290f4567a5d40f2ca26aab869d9072e0a",
+        "sha256_b": "93dee5b2e360885c89f8f12072e9c0c2c5986ed51714d6a1495bc1b251539302"
+      },
+      "assets/blender/weapons/weapon.fixed_pulse_1.m.blend": {
+        "bit_identical": false,
+        "sha256_a": "8cb5027d4b58e84a467e965ff2c724b1a42fb8efda3d4a76461a52840c21c9b1",
+        "sha256_b": "d57caeed548ecf92ceb51e9f0f1ac86179137b4e436aed5e10866daded288334"
+      },
+      "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend": {
+        "bit_identical": false,
+        "sha256_a": "2d4ce291cf7e69be95cc00123e1ba08bbb3ec04f00210b39288d153b269584af",
+        "sha256_b": "8c34f0e765ed802486277a2623ed9e88dddd661b71c876ae5245f1b43b7f245f"
+      },
+      "assets/blender/weapons/weapon.heavy_fixed_cannon_1.l.blend": {
+        "bit_identical": false,
+        "sha256_a": "45b529777c126b6208b3fa0e7ae288feb9a74b80a6c987d8136380f1c4920050",
+        "sha256_b": "dcb10a62033204b42e5cbb59286b8e0c9f78cc830cb2ef2415a701968df5627d"
+      },
+      "assets/blender/weapons/weapon.heavy_fixed_cannon_1.m.blend": {
+        "bit_identical": false,
+        "sha256_a": "f377dd2aaea6ebef44cb7f3f6d5d03b83e966042dfd7575f0f107600b1c41de8",
+        "sha256_b": "e2d9763cd9acd0a7b7f69c5823e6431e48a6410d19b0be86334a20549f56c22d"
+      },
+      "assets/blender/weapons/weapon.heavy_fixed_cannon_1.s.blend": {
+        "bit_identical": false,
+        "sha256_a": "86566b289217efd8c74ced07aaa6a6b1216ca8cdf43b33810749ca66c5ee4185",
+        "sha256_b": "54bf16fa59dd13bbdf48e14949252384b050fcc1453a7ef1752228ddf0b08abb"
+      },
+      "assets/blender/weapons/weapon.heavy_fixed_energy_1.l.blend": {
+        "bit_identical": false,
+        "sha256_a": "0c7a784a2df5bddd86f08e6e3b9b12fe0c7c6b8216f5028259743080b23575d1",
+        "sha256_b": "1edd86b54a008cee6726691dc635eab9158de29e9611bcd9aec14cfe8deaacd4"
+      },
+      "assets/blender/weapons/weapon.heavy_fixed_energy_1.m.blend": {
+        "bit_identical": false,
+        "sha256_a": "87efa3aefd53321eb3cca58076e8d8219973a724df4a51d31c80d10a164ad96a",
+        "sha256_b": "b88f9ae41f4c19d400c040201f841da5f5c46ff7c866fb81704ee413bb1dc4e7"
+      },
+      "assets/blender/weapons/weapon.heavy_fixed_energy_1.s.blend": {
+        "bit_identical": false,
+        "sha256_a": "c20376556d70b1657be1ff0ba33da9a6f9514bce673899b26223b0e2579f72ed",
+        "sha256_b": "722c2c338fac4467aec9863a49c97e0a993e6f44b0a801bef058aeeadb7b6705"
+      },
+      "assets/blender/weapons/weapon.mining_beam_fixed_1.l.blend": {
+        "bit_identical": false,
+        "sha256_a": "c4a080b047f97a7d6420f76739595e0ccd8c094727e7560f9df797aea37819f6",
+        "sha256_b": "97a8ddc2d604a042620032913708344011ec6ddf3811b6fcd31e75e9c3596058"
+      },
+      "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend": {
+        "bit_identical": false,
+        "sha256_a": "8d5ce3b1c24b528bc2469db60e114f4345766b73a5d0ebaf3f746d82b9277d36",
+        "sha256_b": "b15536720d73ee9a00e4344b55eea76f3001f7fcd33bce0ac68a244f91607cc2"
+      },
+      "assets/blender/weapons/weapon.mining_beam_fixed_1.s.blend": {
+        "bit_identical": false,
+        "sha256_a": "47462b42afefe1112931f7621f511e5b50071fb7d69cc30c9e0d59e9730ec8e1",
+        "sha256_b": "47974b25fb8454d878f9bc8416e827096f40728038a141a7eb891cc84ab5554f"
+      },
+      "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend": {
+        "bit_identical": false,
+        "sha256_a": "2997c19f325126b9062868e114a3096b762608e63342182ce936e8296eab8766",
+        "sha256_b": "a50bdd3c59d50bc429975afe53227888443b0fa4fa39caacacefc3a640a5ac60"
+      },
+      "assets/blender/weapons/weapon.mining_beam_turret_1.m.blend": {
+        "bit_identical": false,
+        "sha256_a": "a9ba523b377edec017e2bf9ae8d43108af4d6b739284b7358b9f58be051cc4e8",
+        "sha256_b": "41107d124c9db426e74e8d9578048f26d98d944c853532658da150bc080bfee6"
+      },
+      "assets/blender/weapons/weapon.mining_beam_turret_1.s.blend": {
+        "bit_identical": false,
+        "sha256_a": "dff586d3f03e39048bf41bf3aef7103d42e8d9b0318c22605fe333dde4ef94c9",
+        "sha256_b": "3518959e7096f80fc85d1cf7561f9fdb75d73097703f88be280ed4c3e4ab9579"
+      },
+      "assets/blender/weapons/weapon.missile_1.l.blend": {
+        "bit_identical": false,
+        "sha256_a": "a89bccbfefdd5c74b1196a3300794fe77ca031df8206e78065d72779bafc6315",
+        "sha256_b": "929431613f414b4bd8bb179cd49e68ddc2e2dd7ffb08098c275fd7d9ad2f8555"
+      },
+      "assets/blender/weapons/weapon.missile_1.m.blend": {
+        "bit_identical": false,
+        "sha256_a": "ba3741c6010ac7eec7230ec6865f38a805f5e02c88c91f4b57c4c2ad22e148f7",
+        "sha256_b": "49f5ff8fc8a452b75ab21aa6094ae449dd60fe830163489f241511f879193d4c"
+      },
+      "assets/blender/weapons/weapon.missile_1.s.blend": {
+        "bit_identical": false,
+        "sha256_a": "a940624c04aefe6e1028ee71e893371ef51d07445aa96ee160c9653931b497e3",
+        "sha256_b": "bbd84b1ed8b65ac54baa35611dbad486daf9e4d63ef15cfa69cfc5ce3a799682"
+      },
+      "assets/blender/weapons/weapon.point_defense_1.l.blend": {
+        "bit_identical": false,
+        "sha256_a": "1f7417b8fd01a23f3e2352f4a5b24c433a6a36e66f38c09a5d3820b05cd5a2b8",
+        "sha256_b": "e3095d071facf807e49c74f12e5f96c46dcb982cdb76e0ab8dc9a263066a3c4a"
+      },
+      "assets/blender/weapons/weapon.point_defense_1.m.blend": {
+        "bit_identical": false,
+        "sha256_a": "30c85464fa1aba6d095fbbfcdd2b2ee8f62f303a84018fa47312f025de02279f",
+        "sha256_b": "7e2fcca5fe7bc40338df8751a82c4194cc23f0547004c6bb43cdc3d4c3ccbf94"
+      },
+      "assets/blender/weapons/weapon.point_defense_1.s.blend": {
+        "bit_identical": false,
+        "sha256_a": "3628d7ac3f95d57f9d2872ecd12ccdf694577be815c3259794d454b96e719b79",
+        "sha256_b": "08b0e170a21159fde5ca51702a7b200cce4485fd1102b2db8abcd421a34857ff"
+      }
+    },
+    "note": "BLEND-Container sind nicht bytegleich; Legacy-Feldnamen bezeichnen hier A/B.",
+    "source_sha256_after_repeat": "3f12e381a54327d6340cda99f99f3b9a0d200648504f3230a4f546d60fc47a49",
+    "source_sha256_run_a": "3f12e381a54327d6340cda99f99f3b9a0d200648504f3230a4f546d60fc47a49",
+    "source_sha256_run_c": "d18ba17eec4c5f8892cb44ac85b5793e685e251d8a6617daf74ea1c19d4412cc"
+  },
+  "generator_input_count": 42,
+  "generator_input_scope": "Tatsaechliche weapons-Build-/Test-Inputs ohne jobs-old, Schema-Beispiele, fremde Gruppen oder Validator-Dateien. Legacy-Feldname ..._a_c bezeichnet hier A/B.",
+  "generator_input_sha256_a_c": {
+    "scripts/blender/assembly_audit.py": "83342212559608d15c5267c88d1032c81a8b64b2a520a457d8a506c97f729333",
+    "scripts/blender/build.py": "d0e3eb57c68d649dfab6c5cd98f4f5c1ff6ed660dd2609b6152641c29db33c29",
+    "scripts/blender/capsule_states.py": "3384d53bf96bbc7638d81ef67887c369f5dec7324bddbf12da487882de04c728",
+    "scripts/blender/components.py": "9aae2ba285adc78b0294432a2ae5e2c97d242c2b58f911891215ff2af09e6491",
+    "scripts/blender/finalize.py": "d93a1b7f5d914070a8de8194bbf8b54ffcda646ed17d98e4fda793ea16e20eec",
+    "scripts/blender/job_schema.py": "796bef6372e9f4b6fad1ba9a6ceabcddb05924a4ad80cec95f998dc5990e4fbe",
+    "scripts/blender/jobs/weapons/builders.py": "be7858169abd14b2badad14e4e290da48203d298e6d812b8f2b52bbaedd72d41",
+    "scripts/blender/jobs/weapons/fixed_pulse.json": "c9a54db418392c0fca5f248909c4fe5035905255e6e79823c6e344bea77f9a3b",
+    "scripts/blender/jobs/weapons/group.json": "3822671e3c836cf2f8a4bca2079cd2b5da50e727c5dd07a0da4d0b2a1bcd3720",
+    "scripts/blender/jobs/weapons/test_point_defense_s_centering.py": "1febb7e992ac74bc7a716148ef8201810a8e3c58dabf951821e58dd3f49ff4d6",
+    "scripts/blender/jobs/weapons/weapon_defense_pulse_1_l.json": "402eb9abf611815b624b5a3228f54640ca5bcee6831fcecd1d9f840d9e8eb5df",
+    "scripts/blender/jobs/weapons/weapon_defense_pulse_1_m.json": "be74224237bee6f89e3b599737bac202bb37f0c83b150a5bed39b6c1dc6c6925",
+    "scripts/blender/jobs/weapons/weapon_defense_pulse_1_s.json": "1e2c91647b9ee8fd3e8a5b74b25e8723a37ee7a683bad0836512f956422bbdf3",
+    "scripts/blender/jobs/weapons/weapon_fixed_pulse_1_l.json": "fd60e3e92ff935fe7dbcaff299403b4fbc4955602b1d493734f6603e07559b6e",
+    "scripts/blender/jobs/weapons/weapon_fixed_pulse_1_m.json": "48dde2c9a29442b92ebbed95fde0f9ff1228e3b8e3169ab74bd9440a8a965cd1",
+    "scripts/blender/jobs/weapons/weapon_fixed_pulse_1_s_h40.json": "f234cdb6a382ea1cc8c68a76d498009f408fe280fab55114b028917609f12c70",
+    "scripts/blender/jobs/weapons/weapon_heavy_fixed_cannon_1_l.json": "9a66c249626655783d5a9817c60f67118bb18b484c4395411c54c4d6ffb60335",
+    "scripts/blender/jobs/weapons/weapon_heavy_fixed_cannon_1_m.json": "565d5004589f95a8234fccacaec97b199b33cb3a8f70984ec12b6c8b6d9784e9",
+    "scripts/blender/jobs/weapons/weapon_heavy_fixed_cannon_1_s.json": "45b31764ae2140ddb403c6a8c825997156dcba16f1858340a9f7f65cf32bd29c",
+    "scripts/blender/jobs/weapons/weapon_heavy_fixed_energy_1_l.json": "08c0f0a7274f2873595fc3fdee508f30864a9cf46e9a57679ac016b20cf44ee8",
+    "scripts/blender/jobs/weapons/weapon_heavy_fixed_energy_1_m.json": "c194959bf81d629270d76db48e4da8d4b03a883a0970134c7b742c1d5842bcd2",
+    "scripts/blender/jobs/weapons/weapon_heavy_fixed_energy_1_s.json": "6f2764db872bfb5ad73acab4ad46382d635b1a7119771c89a4e62e061e5e8414",
+    "scripts/blender/jobs/weapons/weapon_mining_beam_fixed_1_l.json": "4ce4141a0379c55bafe0316db482d57dd98af7b954f8cdda6e321754b1573b0f",
+    "scripts/blender/jobs/weapons/weapon_mining_beam_fixed_1_m.json": "425cd3819fc3ca517f3eb0fb4b6a2680272d1653de7212f14e8b546f9fce235a",
+    "scripts/blender/jobs/weapons/weapon_mining_beam_fixed_1_s.json": "84673abfdb493dd8721f939d30b058859757e2e7299be5ec3312e2ed65e7f987",
+    "scripts/blender/jobs/weapons/weapon_mining_beam_turret_1_l.json": "a279a82430c371f5cc2e9a8c07c1b381d6aa05578c79ada51699be426b077499",
+    "scripts/blender/jobs/weapons/weapon_mining_beam_turret_1_m.json": "a9708acb15d1e7993618fdc7a7326ffa88d10f829dd72853b84d921203f8c075",
+    "scripts/blender/jobs/weapons/weapon_mining_beam_turret_1_s.json": "c0a1778de375e3f1eff709de7fec833152cde0542e146f8e4d7e61d2f4da724e",
+    "scripts/blender/jobs/weapons/weapon_missile_1_l.json": "ba8fe98bc81301df48a8b14936c48a15b31fe8d322e82f232bf676349dadd8cf",
+    "scripts/blender/jobs/weapons/weapon_missile_1_m.json": "ff12ac2800269212fe7621adad76a8c749e676fdb09307e1238bc15c2cb35726",
+    "scripts/blender/jobs/weapons/weapon_missile_1_s.json": "5205fa7e35f6649d3f90c18b4fa330258f13a8ba157c54b493ba68e37c75526d",
+    "scripts/blender/jobs/weapons/weapon_point_defense_1_l.json": "4a2af46c14c09e93b8d4cd6c00e44ffbdab975cee095cb81fb2ff0e2591133a6",
+    "scripts/blender/jobs/weapons/weapon_point_defense_1_m.json": "9b72e164d17c1748859bfb3c0442c28dd4b7898d6fc326756577d154a5ebf4c8",
+    "scripts/blender/jobs/weapons/weapon_point_defense_1_s.json": "a0259ef79ac721f7afd6010ac716e5691ed90c99185636a6a2c9b5e65150b3cc",
+    "scripts/blender/pipeline.py": "4f3aa61d22fe8b22d72d3a74230d3a40df8ecc623fdcd617c8ba2560cab947dd",
+    "scripts/blender/png_utils.py": "04b1bc5749b91a30971dcf2d271db72b199c800e601fbcfcf77d60bf684178b8",
+    "scripts/blender/previews.py": "3c3cdca57e7f07677331b30e81d5d80c398779574d583820b1dc0b9b5511b33c",
+    "scripts/blender/recess.py": "59c50382cbf2677a70e61899bc7add81f60619d431e4e9f1a5c72e9902daed58",
+    "scripts/blender/ship_kit.py": "d172079cd619cac04847153ddec4d406cde75a97b380732f630d8c9759930d0a",
+    "scripts/blender/ship_proposals.py": "0e97d9ac27e0e1faa17e77468bb2758684c99df95989131fa9fb927251cf7ba4",
+    "scripts/blender/simulation.py": "98ebf44122bcc309cf38be4d4a4f888680b1d2c743ae2ebaef113f6bea2fc3d8",
+    "scripts/blender/weapon_kit.py": "4346b59e33d2dc7e3089fe65b802b5f010a64613fa1f65608cefeddc82e725c5"
+  },
+  "generator_inputs_bit_identical_a_c": true,
+  "group": "weapons",
+  "group_runtime_glb_sha256_a_c": {
+    "assets/runtime/weapons/fixed_pulse.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "67ee8ed6a806e0c4c62f8c0e4c1f5fb49f2a02ee4ebdfc62e3c83120869f5c64",
+      "sha256_b": "67ee8ed6a806e0c4c62f8c0e4c1f5fb49f2a02ee4ebdfc62e3c83120869f5c64"
+    },
+    "assets/runtime/weapons/fixed_pulse.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "8ff776c4efa022a13f0d636ce6e501f1cc913b371af0d92077909d0e13f922bb",
+      "sha256_b": "8ff776c4efa022a13f0d636ce6e501f1cc913b371af0d92077909d0e13f922bb"
+    },
+    "assets/runtime/weapons/fixed_pulse.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "9a9bba87760865f74a17ac1bc0f28bcf9078e8298871cb58bad7582bc6b0807e",
+      "sha256_b": "9a9bba87760865f74a17ac1bc0f28bcf9078e8298871cb58bad7582bc6b0807e"
+    },
+    "assets/runtime/weapons/fixed_pulse_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "6a389a4b36f5826657c21113446d786526ce88ef06ee3ffa25ce6109912f8681",
+      "sha256_b": "6a389a4b36f5826657c21113446d786526ce88ef06ee3ffa25ce6109912f8681"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.l.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "e9c02f00c04d87d2a4ff399110d5b4c2b930e82141631108d1910c2d923ed0d8",
+      "sha256_b": "e9c02f00c04d87d2a4ff399110d5b4c2b930e82141631108d1910c2d923ed0d8"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.l.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "39a88308461f2399d9b24e837fec513e4f98e660a49f039327c5bc2b9ac15b7e",
+      "sha256_b": "39a88308461f2399d9b24e837fec513e4f98e660a49f039327c5bc2b9ac15b7e"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.l.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "ba435acb68f70b3a3bac4fb842512cc35681304949fbe0f64a6514d4a764bb8f",
+      "sha256_b": "ba435acb68f70b3a3bac4fb842512cc35681304949fbe0f64a6514d4a764bb8f"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.l_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "a2314dcf87f03cf31015951f4c053232b5c3ba9201c9fb9cf19fe14bad1911fe",
+      "sha256_b": "a2314dcf87f03cf31015951f4c053232b5c3ba9201c9fb9cf19fe14bad1911fe"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.m.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "24490c225372bc64f3cc0f6cef74e341eed72e81a16d46852ee2d154ddab4459",
+      "sha256_b": "24490c225372bc64f3cc0f6cef74e341eed72e81a16d46852ee2d154ddab4459"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.m.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "4ad81463af0274b475f03f992a5e4f39f3322b0f355efb29243c9930274894cf",
+      "sha256_b": "4ad81463af0274b475f03f992a5e4f39f3322b0f355efb29243c9930274894cf"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.m.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "e53f5c01a5034da6f21a013190576792fc214bd9649bd3ecc92d022fa24d3e4c",
+      "sha256_b": "e53f5c01a5034da6f21a013190576792fc214bd9649bd3ecc92d022fa24d3e4c"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.m_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "d15b2a1c892ff50390172265cb42e462dc242236469a82bfff5a29d120064229",
+      "sha256_b": "d15b2a1c892ff50390172265cb42e462dc242236469a82bfff5a29d120064229"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.s.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "e16baf4c2eaabc5180f66d2003932512a7b553752207f77129a9fcb61ce4607e",
+      "sha256_b": "e16baf4c2eaabc5180f66d2003932512a7b553752207f77129a9fcb61ce4607e"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.s.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "f33bb23112833e036753da3f6ccac2eedf9a15d1a21ec0992b2f9adf39a1fe63",
+      "sha256_b": "f33bb23112833e036753da3f6ccac2eedf9a15d1a21ec0992b2f9adf39a1fe63"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.s.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "3b55e3c9bb3d042a4bda572858356fba45f63a76709c881421413088079f5a25",
+      "sha256_b": "3b55e3c9bb3d042a4bda572858356fba45f63a76709c881421413088079f5a25"
+    },
+    "assets/runtime/weapons/weapon.defense_pulse_1.s_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "1d20524c60fcc7bdd1ef680b85e62df91ca72b72f38b6b93311a0f5165787a32",
+      "sha256_b": "1d20524c60fcc7bdd1ef680b85e62df91ca72b72f38b6b93311a0f5165787a32"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.l.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "29cbf4c2351c135a27ed1bed674eac0f9860b463fb609850a5b25b0ef181bf6e",
+      "sha256_b": "29cbf4c2351c135a27ed1bed674eac0f9860b463fb609850a5b25b0ef181bf6e"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.l.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "e3cae5ad7e0cd856d18f726af10474158f580cfa7fa4d9f321f4b2b8cde22ccd",
+      "sha256_b": "e3cae5ad7e0cd856d18f726af10474158f580cfa7fa4d9f321f4b2b8cde22ccd"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.l.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "1ad4bf943a9edea2cc63c25c54ef2cb0aeb0e6ca91b490a3f8a2262e29b768f1",
+      "sha256_b": "1ad4bf943a9edea2cc63c25c54ef2cb0aeb0e6ca91b490a3f8a2262e29b768f1"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.l_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "e8abb7a927f7e552af66e8a718a3a353a604c23140653ed964ab90c39526c080",
+      "sha256_b": "e8abb7a927f7e552af66e8a718a3a353a604c23140653ed964ab90c39526c080"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.m.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "6f04abfc4359f85e543e4d6d00311582530bf973c6938751b857b7774d390091",
+      "sha256_b": "6f04abfc4359f85e543e4d6d00311582530bf973c6938751b857b7774d390091"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.m.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "fb9a2f0d31879de8fabd52ee1aa06889ae31030400727db77b233684d62bdd7f",
+      "sha256_b": "fb9a2f0d31879de8fabd52ee1aa06889ae31030400727db77b233684d62bdd7f"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.m.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "cb077dbdc2fed25b243666a1c9e38d974cfd2d47fb476538f59e7e8e8e69170f",
+      "sha256_b": "cb077dbdc2fed25b243666a1c9e38d974cfd2d47fb476538f59e7e8e8e69170f"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.m_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "4c56850dcc780d7864f4629fd631aa5a66235d2b209497ae2a7236e10aedc7ed",
+      "sha256_b": "4c56850dcc780d7864f4629fd631aa5a66235d2b209497ae2a7236e10aedc7ed"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "8d0a5c9ab8fc9e9fdb098778c9b03498d9e1058e84c8c08d8ff22c8b7d544263",
+      "sha256_b": "8d0a5c9ab8fc9e9fdb098778c9b03498d9e1058e84c8c08d8ff22c8b7d544263"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "6a0ca21cb84a6486ad3b5688cdb33257b7a95e76ecf691bf8a893ef9d970fbbd",
+      "sha256_b": "6a0ca21cb84a6486ad3b5688cdb33257b7a95e76ecf691bf8a893ef9d970fbbd"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "48cc183e3f7d33f6b63a2e1bd5a1d24333eeeaf50b34b044084fe8f4a043cf85",
+      "sha256_b": "48cc183e3f7d33f6b63a2e1bd5a1d24333eeeaf50b34b044084fe8f4a043cf85"
+    },
+    "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "da8f1fd8947b4f5cbb12bebc9b3a1a17d597e5deda29848f9c6f5e2154df18af",
+      "sha256_b": "da8f1fd8947b4f5cbb12bebc9b3a1a17d597e5deda29848f9c6f5e2154df18af"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.l.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "867085849cccf1c9820977f99800b5f49ae125d4917fab69d294d66b979373cd",
+      "sha256_b": "867085849cccf1c9820977f99800b5f49ae125d4917fab69d294d66b979373cd"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.l.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "00ba129a5728d2e318daca5be67adf37eadeb7ba3a7a94e1dd13632c4d8c4d02",
+      "sha256_b": "00ba129a5728d2e318daca5be67adf37eadeb7ba3a7a94e1dd13632c4d8c4d02"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.l.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "54e78dd253edbb3a0ef0c8a92d80344e0b2247a70c33676093f2c0bc54b354e5",
+      "sha256_b": "54e78dd253edbb3a0ef0c8a92d80344e0b2247a70c33676093f2c0bc54b354e5"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.l_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "bfc6c4d860da1708ab1cfcac34e2a43e3db9357e341dab92f309994b2cfc1f42",
+      "sha256_b": "bfc6c4d860da1708ab1cfcac34e2a43e3db9357e341dab92f309994b2cfc1f42"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "3ab58a2bcb08c85eb122363c8767e9442de22405d28574abd2ea828682eb13c1",
+      "sha256_b": "3ab58a2bcb08c85eb122363c8767e9442de22405d28574abd2ea828682eb13c1"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "d2f8efc8207b9945757c34c4c588ce99edb88fa7a4c87f80582308a895de50cb",
+      "sha256_b": "d2f8efc8207b9945757c34c4c588ce99edb88fa7a4c87f80582308a895de50cb"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "9172f9dda62ba0880214fc9e7036b0e06d0e61a72e73f16a6354f4188592d93f",
+      "sha256_b": "9172f9dda62ba0880214fc9e7036b0e06d0e61a72e73f16a6354f4188592d93f"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.m_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "57b60530bc3367e57e8464d9388c8c3581184191ffb7b86c6eb2a056cda5102d",
+      "sha256_b": "57b60530bc3367e57e8464d9388c8c3581184191ffb7b86c6eb2a056cda5102d"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "181f62ce859d41166699bc97f8557cda9f6a2b664f90cef03ebdcb0242af9f50",
+      "sha256_b": "181f62ce859d41166699bc97f8557cda9f6a2b664f90cef03ebdcb0242af9f50"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "b0fa1799771ef848bc1402994d0dbcc47da5df9f013b30f95a2f78da15e061c6",
+      "sha256_b": "b0fa1799771ef848bc1402994d0dbcc47da5df9f013b30f95a2f78da15e061c6"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "51f6b5e906f7deb40fb3d509d8b77992ea798dcb47c742aff3963139fd4f8a78",
+      "sha256_b": "51f6b5e906f7deb40fb3d509d8b77992ea798dcb47c742aff3963139fd4f8a78"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_cannon_1.s_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "cd7035ae5831d17e57c2f4d2974b19a4179a9506d72f3032b9479f1e03853a62",
+      "sha256_b": "cd7035ae5831d17e57c2f4d2974b19a4179a9506d72f3032b9479f1e03853a62"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "a16291c3323d1910bf35c733338a0c2a9c9be79d019d70573da18b4491102166",
+      "sha256_b": "a16291c3323d1910bf35c733338a0c2a9c9be79d019d70573da18b4491102166"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "937c57ba6a759d9bfb027cbe26c20b3dad14913338618d3b679134ecc3473ec1",
+      "sha256_b": "937c57ba6a759d9bfb027cbe26c20b3dad14913338618d3b679134ecc3473ec1"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "7f19277986e6a20fac7847bbc6d2febb823eee07c7895973165fcbefae5cf427",
+      "sha256_b": "7f19277986e6a20fac7847bbc6d2febb823eee07c7895973165fcbefae5cf427"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.l_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "d75ed727af927d8bef31d81d9a952beb45348ad8da92bd9443512e6c105785c0",
+      "sha256_b": "d75ed727af927d8bef31d81d9a952beb45348ad8da92bd9443512e6c105785c0"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.m.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "3dd131e7f3606cb54a02385fa86a1c95dd6a1b052da81e47148fb658c4d1af60",
+      "sha256_b": "3dd131e7f3606cb54a02385fa86a1c95dd6a1b052da81e47148fb658c4d1af60"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.m.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "862bd60ec05c31648c6e3ca3d4d818091a23bf1aae44929ec9061196b02c0c9e",
+      "sha256_b": "862bd60ec05c31648c6e3ca3d4d818091a23bf1aae44929ec9061196b02c0c9e"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.m.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "3ad6e2924b2414e0dfb628134bcea0ba9f49ecb2d8bf8bcbb23882b3ee03ccba",
+      "sha256_b": "3ad6e2924b2414e0dfb628134bcea0ba9f49ecb2d8bf8bcbb23882b3ee03ccba"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.m_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "c9d509ce88c5ec392b9f4043810cc0d9271e251d379d38269ed67c6c507de980",
+      "sha256_b": "c9d509ce88c5ec392b9f4043810cc0d9271e251d379d38269ed67c6c507de980"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.s.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "e9c990212a25e553aa2ee8212863d21b6d20d535bf8764fecffcca9bf7d73841",
+      "sha256_b": "e9c990212a25e553aa2ee8212863d21b6d20d535bf8764fecffcca9bf7d73841"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.s.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "10fd1c13251d7c1cb5fdcade321f1b2861712ae09b476f59096a3cea932e0902",
+      "sha256_b": "10fd1c13251d7c1cb5fdcade321f1b2861712ae09b476f59096a3cea932e0902"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.s.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "4ad969eec9dcd1cdb17508dda7d9506c363a419f8d0ffb8c3f6974ddf9287c71",
+      "sha256_b": "4ad969eec9dcd1cdb17508dda7d9506c363a419f8d0ffb8c3f6974ddf9287c71"
+    },
+    "assets/runtime/weapons/weapon.heavy_fixed_energy_1.s_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "4cb0d41d45906705520aebc85c4329fc671b85ba6500d918bfaae582df9e1604",
+      "sha256_b": "4cb0d41d45906705520aebc85c4329fc671b85ba6500d918bfaae582df9e1604"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.l.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "97f91348bc0cd5826ffb44ff43538b5bc002a357b0a7c1166f29270567db1410",
+      "sha256_b": "97f91348bc0cd5826ffb44ff43538b5bc002a357b0a7c1166f29270567db1410"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.l.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "a601a364d8d0808e0783362aee801abd1937435416cc69a6bca32387178a12ec",
+      "sha256_b": "a601a364d8d0808e0783362aee801abd1937435416cc69a6bca32387178a12ec"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.l.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "bf977a24267335a7f204391cfdd4be250dde4a7bf90143e2aba4c8ad09357af2",
+      "sha256_b": "bf977a24267335a7f204391cfdd4be250dde4a7bf90143e2aba4c8ad09357af2"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.l_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "d68e499e1eea3209e424e1695dbbd777fd116b1d5c2aa5aa909fa712380e4a26",
+      "sha256_b": "d68e499e1eea3209e424e1695dbbd777fd116b1d5c2aa5aa909fa712380e4a26"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "82e4565aa4e8a3c07c1ae98721d7162c545eba5da9e6dce3e83f4e50c736a787",
+      "sha256_b": "82e4565aa4e8a3c07c1ae98721d7162c545eba5da9e6dce3e83f4e50c736a787"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "f184bf1cbb8a7758f65e12a59d0c71d91f1a871243965932916d3b55d5f10523",
+      "sha256_b": "f184bf1cbb8a7758f65e12a59d0c71d91f1a871243965932916d3b55d5f10523"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "5c1beccf1fe082ed04cb063afb371ca858c85e92260e6fc352ba8557e1555ce4",
+      "sha256_b": "5c1beccf1fe082ed04cb063afb371ca858c85e92260e6fc352ba8557e1555ce4"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.m_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "6125685b8eb8f207ac256cbfc0c665fc117e28e595b52bc53f2f2eeab0d2011a",
+      "sha256_b": "6125685b8eb8f207ac256cbfc0c665fc117e28e595b52bc53f2f2eeab0d2011a"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.s.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "51b727a949ec3a7b3cc6f998d9826ca3182040497d1d6f3bb56f60d1c2effa2b",
+      "sha256_b": "51b727a949ec3a7b3cc6f998d9826ca3182040497d1d6f3bb56f60d1c2effa2b"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.s.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "3ca81fc510027db6e40e43b4e888b1e3bc61db0140d6e9d86db75706d478fef9",
+      "sha256_b": "3ca81fc510027db6e40e43b4e888b1e3bc61db0140d6e9d86db75706d478fef9"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.s.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "f1325923e70c56f18d5af654caa76a01833368d4450b08e815c0027d945550c2",
+      "sha256_b": "f1325923e70c56f18d5af654caa76a01833368d4450b08e815c0027d945550c2"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_fixed_1.s_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "c35f21d3042690e9fc92e7dcaff9078356d12ff7079710b9e2e0c0924aff6619",
+      "sha256_b": "c35f21d3042690e9fc92e7dcaff9078356d12ff7079710b9e2e0c0924aff6619"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "aaaaa94b185d71748d00462f5d85218a3fe9ed9f6954d735b208e1870b4e1e65",
+      "sha256_b": "aaaaa94b185d71748d00462f5d85218a3fe9ed9f6954d735b208e1870b4e1e65"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "03519348859b4c80fbdb5ddb0fe680255c059a9a0a8da086ab7a193826c0b520",
+      "sha256_b": "03519348859b4c80fbdb5ddb0fe680255c059a9a0a8da086ab7a193826c0b520"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "628d54eb7eb5e4df96abf12038a5ac94329eae51b16cca3a7fdd9cac5c54e8d7",
+      "sha256_b": "628d54eb7eb5e4df96abf12038a5ac94329eae51b16cca3a7fdd9cac5c54e8d7"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.l_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "c786b58e1cff1aa7ac8bd04369203f96a1131a5ef23a685191a3c03f3096ffa2",
+      "sha256_b": "c786b58e1cff1aa7ac8bd04369203f96a1131a5ef23a685191a3c03f3096ffa2"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.m.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "17f00be9b0300218f5f2fc5bb360b05394c92e2d13a4377eb0eddb1413ef35a4",
+      "sha256_b": "17f00be9b0300218f5f2fc5bb360b05394c92e2d13a4377eb0eddb1413ef35a4"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.m.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "ae4db4a504d579b91d8db14a098f4bc1987c90abb2be04dcfc6a1d1a6ec4c18f",
+      "sha256_b": "ae4db4a504d579b91d8db14a098f4bc1987c90abb2be04dcfc6a1d1a6ec4c18f"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.m.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "743dd8f70ac6945fc615c8a16b61f705ca2f0b170e04dba60012e1e0fd55d088",
+      "sha256_b": "743dd8f70ac6945fc615c8a16b61f705ca2f0b170e04dba60012e1e0fd55d088"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.m_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "3ea7f37376174bfe8e4d6be2949a1f9a448e1fa7a47cb95be60ad77b220ca1ea",
+      "sha256_b": "3ea7f37376174bfe8e4d6be2949a1f9a448e1fa7a47cb95be60ad77b220ca1ea"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.s.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "ae46a593028ada6f36c144ee834fbc0dfc38e7d9f2bf0223c31c229bf3791097",
+      "sha256_b": "ae46a593028ada6f36c144ee834fbc0dfc38e7d9f2bf0223c31c229bf3791097"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.s.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "4a5029aeae262b5c0897ebbfbeca0ac086f906d583bd03a3dd9c5eeff2f758f5",
+      "sha256_b": "4a5029aeae262b5c0897ebbfbeca0ac086f906d583bd03a3dd9c5eeff2f758f5"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.s.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "b4d03ab709bae242e863e249349fd7f539c22e9424a2f0b6022cceb205e27be5",
+      "sha256_b": "b4d03ab709bae242e863e249349fd7f539c22e9424a2f0b6022cceb205e27be5"
+    },
+    "assets/runtime/weapons/weapon.mining_beam_turret_1.s_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "c0486e867e235371af05e29f325a49f65728e33f786d7d942ca2b964b7bc7096",
+      "sha256_b": "c0486e867e235371af05e29f325a49f65728e33f786d7d942ca2b964b7bc7096"
+    },
+    "assets/runtime/weapons/weapon.missile_1.l.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "a249494c1f21ae89be1a1a64dc8cc2ce5378626a6c01ce5169a34d7a1440ac72",
+      "sha256_b": "a249494c1f21ae89be1a1a64dc8cc2ce5378626a6c01ce5169a34d7a1440ac72"
+    },
+    "assets/runtime/weapons/weapon.missile_1.l.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "1b8c05bd3812de37c008a6b01184437dd3837aebd3a453e2757da52bc47ba83b",
+      "sha256_b": "1b8c05bd3812de37c008a6b01184437dd3837aebd3a453e2757da52bc47ba83b"
+    },
+    "assets/runtime/weapons/weapon.missile_1.l.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "718ffea374ead46c4427ea5689a83b037ac41f462325aff943c67ec999e7d41e",
+      "sha256_b": "718ffea374ead46c4427ea5689a83b037ac41f462325aff943c67ec999e7d41e"
+    },
+    "assets/runtime/weapons/weapon.missile_1.l_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "e4e6a7de8f147dcb2fb19021b008527db4d9aed16b40a2157b48d13ef6a9cf0f",
+      "sha256_b": "e4e6a7de8f147dcb2fb19021b008527db4d9aed16b40a2157b48d13ef6a9cf0f"
+    },
+    "assets/runtime/weapons/weapon.missile_1.m.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "c98d47ec20ccc262e8586bddfc3c341932f80eee8b35a9131c4697491ecd1edb",
+      "sha256_b": "c98d47ec20ccc262e8586bddfc3c341932f80eee8b35a9131c4697491ecd1edb"
+    },
+    "assets/runtime/weapons/weapon.missile_1.m.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "c5f5837579d9b95a282c4f151e6f2dae7063d703d4073efe64b4a9c034054d86",
+      "sha256_b": "c5f5837579d9b95a282c4f151e6f2dae7063d703d4073efe64b4a9c034054d86"
+    },
+    "assets/runtime/weapons/weapon.missile_1.m.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "a07c6a334546204a61742fdceb4cae7d1c9532d009241b5e74ae35c40503c1f5",
+      "sha256_b": "a07c6a334546204a61742fdceb4cae7d1c9532d009241b5e74ae35c40503c1f5"
+    },
+    "assets/runtime/weapons/weapon.missile_1.m_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "56f6873102fb92c184b685a6bdb5410bd3d77027027fa04b0a5206df646b36e3",
+      "sha256_b": "56f6873102fb92c184b685a6bdb5410bd3d77027027fa04b0a5206df646b36e3"
+    },
+    "assets/runtime/weapons/weapon.missile_1.s.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "dcc9cd60ba1c02c4778acd8e3a88f311a089ef107c2e31cb0d88cdfe7fff2443",
+      "sha256_b": "dcc9cd60ba1c02c4778acd8e3a88f311a089ef107c2e31cb0d88cdfe7fff2443"
+    },
+    "assets/runtime/weapons/weapon.missile_1.s.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "0533b526b1b1f23b13b4afe94d5a8c25544b4c83a6a646bd526bb8d9ef5eadb6",
+      "sha256_b": "0533b526b1b1f23b13b4afe94d5a8c25544b4c83a6a646bd526bb8d9ef5eadb6"
+    },
+    "assets/runtime/weapons/weapon.missile_1.s.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "fd78075f9873ec0ab4193310755475bb4c8601b25c2f72df83ed72b11f7d875d",
+      "sha256_b": "fd78075f9873ec0ab4193310755475bb4c8601b25c2f72df83ed72b11f7d875d"
+    },
+    "assets/runtime/weapons/weapon.missile_1.s_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "209cf41fa6fee4bb2d187209c58380dcd902d56ee2f0bd4b1b8bf7d77e2c9c49",
+      "sha256_b": "209cf41fa6fee4bb2d187209c58380dcd902d56ee2f0bd4b1b8bf7d77e2c9c49"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.l.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "e56ff8e8fadc8c3781f0d13ea6fb6eb3f37c543ca0f737fac2d9862795843a71",
+      "sha256_b": "e56ff8e8fadc8c3781f0d13ea6fb6eb3f37c543ca0f737fac2d9862795843a71"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.l.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "1d1444a77a260a854b5070fb87e8c083f360036c403425b0ecc45c6fabd9cb60",
+      "sha256_b": "1d1444a77a260a854b5070fb87e8c083f360036c403425b0ecc45c6fabd9cb60"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.l.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "dabbb50bdcaaa90205c36b98a7796f321f777eac27297c838689e87b24a19374",
+      "sha256_b": "dabbb50bdcaaa90205c36b98a7796f321f777eac27297c838689e87b24a19374"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.l_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "093adf3ebb777368e26c798c68b7146a629921dc032012ab5eb461d8612c93b1",
+      "sha256_b": "093adf3ebb777368e26c798c68b7146a629921dc032012ab5eb461d8612c93b1"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.m.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "81b9183b10e89f30256dccf2a7703c5f1e6296018009f62026839292836dc2d1",
+      "sha256_b": "81b9183b10e89f30256dccf2a7703c5f1e6296018009f62026839292836dc2d1"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.m.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "a5f988bba5d2df97d630f00a0c7096d294cf581c643c1b1a8c7b5e29dd0cd014",
+      "sha256_b": "a5f988bba5d2df97d630f00a0c7096d294cf581c643c1b1a8c7b5e29dd0cd014"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.m.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "2967f260fb4c2d346bd200bebcc90fa113d842eace737984e8d1359b82177780",
+      "sha256_b": "2967f260fb4c2d346bd200bebcc90fa113d842eace737984e8d1359b82177780"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.m_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "1b8eafabc0fbd1fe9944c7c7a77ae1a5d6c48d51d57d841d4c5d1a2086b509ee",
+      "sha256_b": "1b8eafabc0fbd1fe9944c7c7a77ae1a5d6c48d51d57d841d4c5d1a2086b509ee"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.s.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "2acde86e9e09c252a7ec169f0ee6028eed47f384faa924da0740105d274c2892",
+      "sha256_b": "2acde86e9e09c252a7ec169f0ee6028eed47f384faa924da0740105d274c2892"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.s.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "d9060bfdbd90bde1e6e9760f127dfabbf72476a73204ebd262151864574ae8c7",
+      "sha256_b": "d9060bfdbd90bde1e6e9760f127dfabbf72476a73204ebd262151864574ae8c7"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.s.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "3f5f8b2501fca79ad34102148d32b213c378e470decaa791233f4604a923a36e",
+      "sha256_b": "3f5f8b2501fca79ad34102148d32b213c378e470decaa791233f4604a923a36e"
+    },
+    "assets/runtime/weapons/weapon.point_defense_1.s_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "5328255c81421fd9cc5c9cf4ec6ca4721ba8dd03c89a53b40e1f26bb871ac7cb",
+      "sha256_b": "5328255c81421fd9cc5c9cf4ec6ca4721ba8dd03c89a53b40e1f26bb871ac7cb"
+    }
+  },
+  "preview_test": {
+    "all_test_asset_previews_bit_identical_between_runs": true,
+    "group_normalized_preview_sha256_a_c": {
+      "assets/previews/weapons/fixed_pulse.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "c01aa1b5b44340d256835e69bd83843853308a70f825cee4775a1adb925fcd4e",
+        "sha256_b": "c01aa1b5b44340d256835e69bd83843853308a70f825cee4775a1adb925fcd4e"
+      },
+      "assets/previews/weapons/weapon.defense_pulse_1.l.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "83a03f52e68c965c46e7e76ccab25dde079980704c14e5e164a82a8971c2cdf5",
+        "sha256_b": "83a03f52e68c965c46e7e76ccab25dde079980704c14e5e164a82a8971c2cdf5"
+      },
+      "assets/previews/weapons/weapon.defense_pulse_1.m.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "a1121ccc9bacd7a2c187cc59f2197b3d8572ae6b3c7a3b6d51af68d4767ba653",
+        "sha256_b": "a1121ccc9bacd7a2c187cc59f2197b3d8572ae6b3c7a3b6d51af68d4767ba653"
+      },
+      "assets/previews/weapons/weapon.defense_pulse_1.s.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "4b6b80aebfb4bb75a0473572c222eafcdcd8967b7e583e1f61f484fd3668d379",
+        "sha256_b": "4b6b80aebfb4bb75a0473572c222eafcdcd8967b7e583e1f61f484fd3668d379"
+      },
+      "assets/previews/weapons/weapon.fixed_pulse_1.l.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "e40ac385e5bd0f84dcc9cf046de92e344753c0b7aa0b13ad2d27c7d9486fda26",
+        "sha256_b": "e40ac385e5bd0f84dcc9cf046de92e344753c0b7aa0b13ad2d27c7d9486fda26"
+      },
+      "assets/previews/weapons/weapon.fixed_pulse_1.m.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "2b9cb0b3d687c634cf035cc27150fb4aa9ed4ac49eb268d77b80e1e2cf6c0c76",
+        "sha256_b": "2b9cb0b3d687c634cf035cc27150fb4aa9ed4ac49eb268d77b80e1e2cf6c0c76"
+      },
+      "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "1d065cf76b4bb17bd3b0d67421d5aca46952fc44db835ee621dc82171c1535d2",
+        "sha256_b": "1d065cf76b4bb17bd3b0d67421d5aca46952fc44db835ee621dc82171c1535d2"
+      },
+      "assets/previews/weapons/weapon.heavy_fixed_cannon_1.l.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "5bf0bbea847262ce5f9474fecf525703e9c3af47313d8d8d85fdcc053dcc5ea0",
+        "sha256_b": "5bf0bbea847262ce5f9474fecf525703e9c3af47313d8d8d85fdcc053dcc5ea0"
+      },
+      "assets/previews/weapons/weapon.heavy_fixed_cannon_1.m.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "cdff878b6faf6048416f6ffe13fbb2da7fcf43451db78290ef8250db3e4717f1",
+        "sha256_b": "cdff878b6faf6048416f6ffe13fbb2da7fcf43451db78290ef8250db3e4717f1"
+      },
+      "assets/previews/weapons/weapon.heavy_fixed_cannon_1.s.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "2f956dc4b4dfe6869982486577a89091f3076be97495dbb716e379bca0c48ec8",
+        "sha256_b": "2f956dc4b4dfe6869982486577a89091f3076be97495dbb716e379bca0c48ec8"
+      },
+      "assets/previews/weapons/weapon.heavy_fixed_energy_1.l.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "252d4a2a2a461f24dbe538fd0d9313ad0a5e6b2d7fd6e94d0e3ab01a7c302662",
+        "sha256_b": "252d4a2a2a461f24dbe538fd0d9313ad0a5e6b2d7fd6e94d0e3ab01a7c302662"
+      },
+      "assets/previews/weapons/weapon.heavy_fixed_energy_1.m.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "91bfed063e2df7945350df1f50b3a0833965281e228eb68dda4afa7404693726",
+        "sha256_b": "91bfed063e2df7945350df1f50b3a0833965281e228eb68dda4afa7404693726"
+      },
+      "assets/previews/weapons/weapon.heavy_fixed_energy_1.s.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "c31a7d445762c0f0d0b07fa4869de0a533702845ed3b22766bfed71835432318",
+        "sha256_b": "c31a7d445762c0f0d0b07fa4869de0a533702845ed3b22766bfed71835432318"
+      },
+      "assets/previews/weapons/weapon.mining_beam_fixed_1.l.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "a8b7551b2fedf8e1ec916444d0dd3f65d0b50183709ced772e62437b38f45c41",
+        "sha256_b": "a8b7551b2fedf8e1ec916444d0dd3f65d0b50183709ced772e62437b38f45c41"
+      },
+      "assets/previews/weapons/weapon.mining_beam_fixed_1.m.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "0f5682da1ce7a5173e45c82ca3f70adc11866b90ac499865480e36d22c39bfc8",
+        "sha256_b": "0f5682da1ce7a5173e45c82ca3f70adc11866b90ac499865480e36d22c39bfc8"
+      },
+      "assets/previews/weapons/weapon.mining_beam_fixed_1.s.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "9cf391a312fcd2d6f0ee7a0376014969aecc800ea6a7af499c45cda8a046fc26",
+        "sha256_b": "9cf391a312fcd2d6f0ee7a0376014969aecc800ea6a7af499c45cda8a046fc26"
+      },
+      "assets/previews/weapons/weapon.mining_beam_turret_1.l.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "e51da2b143ab349e9e634db15ddc144af207f5c31903d5664892b35f1a4031e0",
+        "sha256_b": "e51da2b143ab349e9e634db15ddc144af207f5c31903d5664892b35f1a4031e0"
+      },
+      "assets/previews/weapons/weapon.mining_beam_turret_1.m.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "eba04ce604a4989bb1f2af28f636311d89ce97b82b9883e1b6b3795d6ad10a5e",
+        "sha256_b": "eba04ce604a4989bb1f2af28f636311d89ce97b82b9883e1b6b3795d6ad10a5e"
+      },
+      "assets/previews/weapons/weapon.mining_beam_turret_1.s.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "ed9338ba3221619a83d1f86296c035f8b0998267b88b3e2c8edb7c0fcc6adb7b",
+        "sha256_b": "ed9338ba3221619a83d1f86296c035f8b0998267b88b3e2c8edb7c0fcc6adb7b"
+      },
+      "assets/previews/weapons/weapon.missile_1.l.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "b30fbc5dd184f30e0856b9f9dfec2505d668ca4a65bf1dd8a5718566f263ef32",
+        "sha256_b": "b30fbc5dd184f30e0856b9f9dfec2505d668ca4a65bf1dd8a5718566f263ef32"
+      },
+      "assets/previews/weapons/weapon.missile_1.m.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "daf4e12b9e439ee779e648d64c75aff4eca0efa462373caf925b176eacf64d9e",
+        "sha256_b": "daf4e12b9e439ee779e648d64c75aff4eca0efa462373caf925b176eacf64d9e"
+      },
+      "assets/previews/weapons/weapon.missile_1.s.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "76098f126a3cd1f849024280c4cb0a377cc1393e55db6ce8119efab445f1a7f9",
+        "sha256_b": "76098f126a3cd1f849024280c4cb0a377cc1393e55db6ce8119efab445f1a7f9"
+      },
+      "assets/previews/weapons/weapon.point_defense_1.l.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "77ae9419be6d17d755c72656dec3ded214ad7d9b1b1c23736eb44d86e2c75a46",
+        "sha256_b": "77ae9419be6d17d755c72656dec3ded214ad7d9b1b1c23736eb44d86e2c75a46"
+      },
+      "assets/previews/weapons/weapon.point_defense_1.m.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "d23ee4f960d6484d1970e9ca322c7453a612a1a9d045402a659eebd76b2e2d26",
+        "sha256_b": "d23ee4f960d6484d1970e9ca322c7453a612a1a9d045402a659eebd76b2e2d26"
+      },
+      "assets/previews/weapons/weapon.point_defense_1.s.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "729addfd0e96f773a83ae2335ed43350871deaa97b1b3bd4f0a151a250bdd528",
+        "sha256_b": "729addfd0e96f773a83ae2335ed43350871deaa97b1b3bd4f0a151a250bdd528"
+      }
+    },
+    "normalized_render_pixel_comparison": {
+      "different_pixels": 0,
+      "max_channel_difference": [
+        0,
+        0,
+        0
+      ],
+      "mean_absolute_channel_difference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        640,
+        480
+      ]
+    },
+    "normalized_render_repeat_bit_identical": true,
+    "normalized_sha256_before_and_after": "c01aa1b5b44340d256835e69bd83843853308a70f825cee4775a1adb925fcd4e",
+    "note": "A/B nach Kanonisierung der Ellipsoid-Face-Reihenfolge; vollstaendige Gruppen-Itemisierung.",
+    "path": "assets/previews/weapons/fixed_pulse.three_quarter.png",
+    "raw_render_pixel_comparison": {
+      "different_pixels": 0,
+      "max_channel_difference": [
+        0,
+        0,
+        0
+      ],
+      "mean_absolute_channel_difference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        640,
+        480
+      ]
+    },
+    "ship_normalized_preview_sha256_a_c": {
+      "assets/previews/weapons/fixed_pulse.three_quarter.png": {
+        "bit_identical": true,
+        "pixel_comparison": {
+          "different_pixels": 0,
+          "max_channel_difference": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_channel_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            640,
+            480
+          ]
+        },
+        "sha256_a": "c01aa1b5b44340d256835e69bd83843853308a70f825cee4775a1adb925fcd4e",
+        "sha256_b": "c01aa1b5b44340d256835e69bd83843853308a70f825cee4775a1adb925fcd4e"
+      }
+    }
+  },
+  "repository_head": "3da1a85135831e507cc7e2e8c9e3350eb2930062",
+  "runtime_glb_sha256_a_c": {
+    "assets/runtime/weapons/fixed_pulse.lod0.glb": {
+      "bit_identical": true,
+      "sha256_a": "67ee8ed6a806e0c4c62f8c0e4c1f5fb49f2a02ee4ebdfc62e3c83120869f5c64",
+      "sha256_b": "67ee8ed6a806e0c4c62f8c0e4c1f5fb49f2a02ee4ebdfc62e3c83120869f5c64"
+    },
+    "assets/runtime/weapons/fixed_pulse.lod1.glb": {
+      "bit_identical": true,
+      "sha256_a": "8ff776c4efa022a13f0d636ce6e501f1cc913b371af0d92077909d0e13f922bb",
+      "sha256_b": "8ff776c4efa022a13f0d636ce6e501f1cc913b371af0d92077909d0e13f922bb"
+    },
+    "assets/runtime/weapons/fixed_pulse.lod2.glb": {
+      "bit_identical": true,
+      "sha256_a": "9a9bba87760865f74a17ac1bc0f28bcf9078e8298871cb58bad7582bc6b0807e",
+      "sha256_b": "9a9bba87760865f74a17ac1bc0f28bcf9078e8298871cb58bad7582bc6b0807e"
+    },
+    "assets/runtime/weapons/fixed_pulse_collision.glb": {
+      "bit_identical": true,
+      "sha256_a": "6a389a4b36f5826657c21113446d786526ce88ef06ee3ffa25ce6109912f8681",
+      "sha256_b": "6a389a4b36f5826657c21113446d786526ce88ef06ee3ffa25ce6109912f8681"
+    }
+  },
+  "runtime_glb_sha256_before_and_after": {
+    "assets/runtime/weapons/fixed_pulse.lod0.glb": "67ee8ed6a806e0c4c62f8c0e4c1f5fb49f2a02ee4ebdfc62e3c83120869f5c64",
+    "assets/runtime/weapons/fixed_pulse.lod1.glb": "8ff776c4efa022a13f0d636ce6e501f1cc913b371af0d92077909d0e13f922bb",
+    "assets/runtime/weapons/fixed_pulse.lod2.glb": "9a9bba87760865f74a17ac1bc0f28bcf9078e8298871cb58bad7582bc6b0807e",
+    "assets/runtime/weapons/fixed_pulse_collision.glb": "6a389a4b36f5826657c21113446d786526ce88ef06ee3ffa25ce6109912f8681"
+  },
+  "runtime_glbs_bit_identical_on_repeated_build": true,
+  "runtime_verified": false,
+  "schema_version": 1,
+  "status": "passed",
+  "test_asset": "fixed_pulse",
+  "test_scope": "A/B: 42 identische weapons-Build-/Test-Eingaben; Test-Asset 4/4 Runtime-GLBs und 1/1 normalisierte PNGs, gruppenweit 100/100 GLBs und 25/25 PNGs bytegleich. Nur dieses Paar und diese Outputs; BLEND, Runtime und Geraete sind nicht Bestandteil.",
+  "tested_at_utc": "2026-12-27T13:44:49.724521+00:00"
+}

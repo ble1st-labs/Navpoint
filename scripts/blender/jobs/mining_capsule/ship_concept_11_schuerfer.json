@@ -14,9 +14,8 @@
   "status": "graybox",
   "skip_legacy_proposals": true,
   "catalog_source": {
-    "concept_ship_note": "Sleek 50u closed-hull mining catamaran following design.md §3.1 and docs/escape-capsules.md; catalog_proposal hardpoints only.",
+    "concept_ship_note": "Sleek 50u closed-hull mining catamaran following design.md §3.1 and docs/escape-capsules.md; four hardpoints are simulation definitions from MINER_HARDPOINTS.",
     "geometry_symbol": "concept_geometry",
-    "hardpoint_symbol": "concept_hardpoint_position",
     "path": "crates/game/src/model_catalog/data.rs",
     "role": "ShipRole::Survey",
     "variant": 1
@@ -81,244 +80,6 @@
     "utility": 3,
     "external": 0
   },
-  "hardpoints": [
-    {
-      "alternative_kinds": [],
-      "catalog_proposal": "ship.concept.11.schuerfer.T.0@hull_flush_dorsal",
-      "debug": {
-        "label": "T0",
-        "material": "debug_turret"
-      },
-      "hardpoint_type": "Turret",
-      "id": "ship.concept.11.schuerfer.T.0",
-      "kind": "Turret",
-      "local_direction": [
-        0.0,
-        0.0,
-        -1.0
-      ],
-      "local_position": [
-        0.0,
-        3.75,
-        9.5
-      ],
-      "local_rotation_quaternion_xyzw": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "required_extras": [
-        "transform_source",
-        "source_path",
-        "source_symbol",
-        "catalog_proposal",
-        "hardpoint_type",
-        "local_direction",
-        "local_rotation_quaternion_xyzw"
-      ],
-      "socket": {
-        "forbidden_parts": [
-          "__Muzzle",
-          "__Barrel",
-          "__Weapon",
-          "__Projectile"
-        ],
-        "required": true,
-        "required_parts": [
-          "__SlewBearing",
-          "__BayFloor"
-        ],
-        "runtime_lods": [
-          "LOD0",
-          "LOD1",
-          "LOD2"
-        ],
-        "scope": "BAY__ship.concept.11.schuerfer.T.0",
-        "source_lod": "LOD0"
-      },
-      "source_path": "design.md",
-      "source_symbol": "section_3_1_schuerfer",
-      "transform_source": "catalog_proposal"
-    },
-    {
-      "alternative_kinds": [],
-      "catalog_proposal": "ship.concept.11.schuerfer.U.0@bow_intake_port",
-      "debug": {
-        "label": "U0",
-        "material": "debug_utility"
-      },
-      "hardpoint_type": "Utility",
-      "id": "ship.concept.11.schuerfer.U.0",
-      "kind": "Utility",
-      "local_direction": [
-        0.0,
-        0.0,
-        -1.0
-      ],
-      "local_position": [
-        -4.9,
-        0.35,
-        -21.4
-      ],
-      "local_rotation_quaternion_xyzw": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "required_extras": [
-        "transform_source",
-        "source_path",
-        "source_symbol",
-        "catalog_proposal",
-        "hardpoint_type",
-        "local_direction",
-        "local_rotation_quaternion_xyzw"
-      ],
-      "socket": {
-        "forbidden_parts": [
-          "__Muzzle",
-          "__Barrel",
-          "__Weapon",
-          "__Projectile"
-        ],
-        "required": true,
-        "required_parts": [
-          "__Backplate",
-          "__QuickConnect"
-        ],
-        "runtime_lods": [
-          "LOD0",
-          "LOD1",
-          "LOD2"
-        ],
-        "scope": "BAY__ship.concept.11.schuerfer.U.0",
-        "source_lod": "LOD0"
-      },
-      "source_path": "design.md",
-      "source_symbol": "section_3_1_schuerfer",
-      "transform_source": "catalog_proposal"
-    },
-    {
-      "alternative_kinds": [],
-      "catalog_proposal": "ship.concept.11.schuerfer.U.1@bow_intake_stbd",
-      "debug": {
-        "label": "U1",
-        "material": "debug_utility"
-      },
-      "hardpoint_type": "Utility",
-      "id": "ship.concept.11.schuerfer.U.1",
-      "kind": "Utility",
-      "local_direction": [
-        0.0,
-        0.0,
-        -1.0
-      ],
-      "local_position": [
-        4.9,
-        0.35,
-        -21.4
-      ],
-      "local_rotation_quaternion_xyzw": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "required_extras": [
-        "transform_source",
-        "source_path",
-        "source_symbol",
-        "catalog_proposal",
-        "hardpoint_type",
-        "local_direction",
-        "local_rotation_quaternion_xyzw"
-      ],
-      "socket": {
-        "forbidden_parts": [
-          "__Muzzle",
-          "__Barrel",
-          "__Weapon",
-          "__Projectile"
-        ],
-        "required": true,
-        "required_parts": [
-          "__Backplate",
-          "__QuickConnect"
-        ],
-        "runtime_lods": [
-          "LOD0",
-          "LOD1",
-          "LOD2"
-        ],
-        "scope": "BAY__ship.concept.11.schuerfer.U.1",
-        "source_lod": "LOD0"
-      },
-      "source_path": "design.md",
-      "source_symbol": "section_3_1_schuerfer",
-      "transform_source": "catalog_proposal"
-    },
-    {
-      "alternative_kinds": [],
-      "catalog_proposal": "ship.concept.11.schuerfer.U.2@bow_intake_center",
-      "debug": {
-        "label": "U2",
-        "material": "debug_utility"
-      },
-      "hardpoint_type": "Utility",
-      "id": "ship.concept.11.schuerfer.U.2",
-      "kind": "Utility",
-      "local_direction": [
-        0.0,
-        0.0,
-        -1.0
-      ],
-      "local_position": [
-        0.0,
-        1.45,
-        -14.8
-      ],
-      "local_rotation_quaternion_xyzw": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "required_extras": [
-        "transform_source",
-        "source_path",
-        "source_symbol",
-        "catalog_proposal",
-        "hardpoint_type",
-        "local_direction",
-        "local_rotation_quaternion_xyzw"
-      ],
-      "socket": {
-        "forbidden_parts": [
-          "__Muzzle",
-          "__Barrel",
-          "__Weapon",
-          "__Projectile"
-        ],
-        "required": true,
-        "required_parts": [
-          "__Backplate",
-          "__QuickConnect"
-        ],
-        "runtime_lods": [
-          "LOD0",
-          "LOD1",
-          "LOD2"
-        ],
-        "scope": "BAY__ship.concept.11.schuerfer.U.2",
-        "source_lod": "LOD0"
-      },
-      "source_path": "design.md",
-      "source_symbol": "section_3_1_schuerfer",
-      "transform_source": "catalog_proposal"
-    }
-  ],
   "design_notes": [
     "11 Schürfer (Schürfschiff, Stilfamilie U): schlanker 50u-Erz-Katamaran mit geschlossener, fließend ansteigender Hülle statt aufgesetzter Brücken- oder Turm-Kästen.",
     "Die Brücke ist als integrierte Erhebung Teil des Hauptrumpfs; T0 ist ohne Podest bündig ins Heck-Rückendeck eingelassen (X=0), U0-U2 sitzen im Dreieck um den vorderen Erz-Einzugskanal.",
@@ -368,9 +129,10 @@
     }
   ],
   "runtime_prefix": "assets/runtime/mining_capsule/ship.concept.11.schuerfer",
-  "simulation_note": "Konzept-Graybox (catalog_proposal); keine Simulationsdefinition, Modulfreigabe oder Laufzeitintegration.",
+  "simulation_note": "Die vier Waffen-/Utility-Hardpoints stammen exakt aus MINER_HARDPOINTS. Nur der separate escape_capsule-Anker und die Graybox-Hülle bleiben catalog_proposal; der Concept-Status des Viewermodells wird nicht hochgestuft.",
   "simulation_refs": [
     "ship.concept.11.schuerfer",
+    "MINER_HARDPOINTS",
     "schuerfschiff",
     "design.md §3.1",
     "docs/escape-capsules.md"
@@ -418,7 +180,7 @@
       {
         "count": 1,
         "lod": "LOD0",
-        "prefix": "BAY__ship.concept.11.schuerfer.T.0",
+        "prefix": "BAY__miner_turret_0",
         "suffix": "__SlewBearing",
         "type": "part_count"
       },
@@ -460,23 +222,192 @@
       "muzzle",
       "pivot_*"
     ],
-    "hardpoint_mode": "catalog_proposal",
-    "hardpoint_rules": [],
+    "hardpoint_mode": "simulation",
+    "hardpoint_rules": [
+      {
+        "id": "miner_turret_0",
+        "kind": "RotatingTurret",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition",
+          "firing_arc"
+        ],
+        "debug": {
+          "label": "T0",
+          "material": "debug_turret"
+        },
+        "socket": {
+          "forbidden_parts": [
+            "__Muzzle",
+            "__Barrel",
+            "__Weapon",
+            "__Projectile"
+          ],
+          "required": true,
+          "required_parts": [
+            "__SlewBearing",
+            "__BayFloor"
+          ],
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "scope": "BAY__miner_turret_0",
+          "source_lod": "LOD0"
+        }
+      },
+      {
+        "id": "miner_utility_0",
+        "kind": "Utility",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition",
+          "firing_arc"
+        ],
+        "debug": {
+          "label": "U0",
+          "material": "debug_utility"
+        },
+        "socket": {
+          "forbidden_parts": [
+            "__Muzzle",
+            "__Barrel",
+            "__Weapon",
+            "__Projectile"
+          ],
+          "required": true,
+          "required_parts": [
+            "__Backplate",
+            "__QuickConnect"
+          ],
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "scope": "BAY__miner_utility_0",
+          "source_lod": "LOD0"
+        }
+      },
+      {
+        "id": "miner_utility_1",
+        "kind": "Utility",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition",
+          "firing_arc"
+        ],
+        "debug": {
+          "label": "U1",
+          "material": "debug_utility"
+        },
+        "socket": {
+          "forbidden_parts": [
+            "__Muzzle",
+            "__Barrel",
+            "__Weapon",
+            "__Projectile"
+          ],
+          "required": true,
+          "required_parts": [
+            "__Backplate",
+            "__QuickConnect"
+          ],
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "scope": "BAY__miner_utility_1",
+          "source_lod": "LOD0"
+        }
+      },
+      {
+        "id": "miner_utility_2",
+        "kind": "Utility",
+        "alternative_kinds": [],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition",
+          "firing_arc"
+        ],
+        "debug": {
+          "label": "U2",
+          "material": "debug_utility"
+        },
+        "socket": {
+          "forbidden_parts": [
+            "__Muzzle",
+            "__Barrel",
+            "__Weapon",
+            "__Projectile"
+          ],
+          "required": true,
+          "required_parts": [
+            "__Backplate",
+            "__QuickConnect"
+          ],
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "scope": "BAY__miner_utility_2",
+          "source_lod": "LOD0"
+        }
+      }
+    ],
     "mounts": [],
     "muzzles": [],
     "pivots": [],
     "recesses": [
       {
         "id": "schuerfer_turret_deck",
-        "hardpoint_id": "ship.concept.11.schuerfer.T.0",
+        "hardpoint_id": "miner_turret_0",
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.25,
+          0.3,
           0.0
         ],
-        "radius": 1.65,
-        "depth": 0.65,
+        "radius": 1.56,
+        "depth": 0.3,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -493,10 +424,103 @@
         "anchor_id": "escape_capsule",
         "shape": "loft_z",
         "sections": [
-          {"z": -2.35, "hx": 0.85, "hy": 0.55, "cy": -0.35, "chamfer": 0.22},
-          {"z": -1.45, "hx": 1.48, "hy": 0.55, "cy": -0.35, "chamfer": 0.36},
-          {"z": 1.15, "hx": 1.48, "hy": 0.55, "cy": -0.35, "chamfer": 0.36},
-          {"z": 2.25, "hx": 1.05, "hy": 0.55, "cy": -0.35, "chamfer": 0.26}
+          {
+            "z": -2.35,
+            "hx": 0.85,
+            "hy": 0.55,
+            "cy": -0.35,
+            "chamfer": 0.22
+          },
+          {
+            "z": -1.45,
+            "hx": 1.48,
+            "hy": 0.55,
+            "cy": -0.35,
+            "chamfer": 0.36
+          },
+          {
+            "z": 1.15,
+            "hx": 1.48,
+            "hy": 0.55,
+            "cy": -0.35,
+            "chamfer": 0.36
+          },
+          {
+            "z": 2.25,
+            "hx": 1.05,
+            "hy": 0.55,
+            "cy": -0.35,
+            "chamfer": 0.26
+          }
+        ],
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "schuerfer_utility_port",
+        "hardpoint_id": "miner_utility_0",
+        "shape": "box",
+        "center": [
+          0.0,
+          0.35,
+          -1.55
+        ],
+        "size": [
+          1.1,
+          1.5,
+          4.3
+        ],
+        "targets": [
+          "HULL__SponsorPort"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "schuerfer_utility_stbd",
+        "hardpoint_id": "miner_utility_1",
+        "shape": "box",
+        "center": [
+          0.0,
+          0.35,
+          -1.55
+        ],
+        "size": [
+          1.1,
+          1.5,
+          4.3
+        ],
+        "targets": [
+          "HULL__SponsorStbd"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
+      },
+      {
+        "id": "schuerfer_utility_center",
+        "hardpoint_id": "miner_utility_2",
+        "shape": "box",
+        "center": [
+          0.0,
+          0.35,
+          -1.55
+        ],
+        "size": [
+          1.1,
+          1.5,
+          4.3
         ],
         "targets": [
           "HULL__MainBody"
@@ -535,5 +559,9 @@
       "debug_hardpoints"
     ],
     "schema_version": 1
+  },
+  "simulation": {
+    "path": "crates/simulation/src/definitions.rs",
+    "hardpoints_symbol": "MINER_HARDPOINTS"
   }
 }

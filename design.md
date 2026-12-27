@@ -123,7 +123,7 @@ Die folgenden Regeln geben den Klassen ein gemeinsames visuelles Vokabular, ohne
 
 ### 3.1 Individuelle Schiffs-Designvorschläge (alle 33 Katalogeinträge)
 
-Jedes Schiff kombiniert wiederverwendbare Module aus Abschnitt 4.1 mit 1–2 eigenen Signatur-Baugruppen, damit alle 33 Schiffe aus der Ferne unverwechselbar bleiben und zugleich performant auf schwachen Android-Geräten (z. B. Crosscall Core-M6 / Adreno 613, Galaxy A15 / Mali-G57 MC2) laufen. Alle Concept-Einträge bleiben bis zur eigenen Umsetzung reine Designvorschläge (`CatalogProposal`), ohne Simulationswerte zu erfinden.
+Jedes Schiff kombiniert wiederverwendbare Module aus Abschnitt 4.1 mit 1–2 eigenen Signatur-Baugruppen, damit alle 33 Schiffe aus der Ferne unverwechselbar bleiben und zugleich performant auf schwachen Android-Geräten (z. B. Crosscall Core-M6 / Adreno 613, Galaxy A15 / Mali-G57 MC2) laufen. Alle übrigen Concept-Einträge bleiben bis zur eigenen Umsetzung reine Designvorschläge (`CatalogProposal`), ohne Simulationswerte zu erfinden. Beim bereits integrierten Schürfer ist das Viewermodell weiterhin `Concept`; ausschließlich seine vier Hardpoint-Transforms referenzieren als benannte Ausnahme exakt `MINER_HARDPOINTS`. Das ist keine Hochstufung des Modells und keine zusätzliche Modul- oder Runtime-Freigabe.
 
 | ID / Name | HP | Baukasten-Kern | Einzigartiges Silhouetten-Merkmal & bündige Hardpoint-Lage | Mobile-Ziel (LOD0) |
 |---|---|---|---|---:|

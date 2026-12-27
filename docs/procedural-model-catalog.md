@@ -146,7 +146,7 @@ Die Geometrieparameter (`body_dimensions`, `barrel_length`, `barrel_radius`, `de
 - Schiffsbasis-Hierarchien enthalten `ShipHull`/`ShipDetail`, aber keine `WeaponBody`/`WeaponDetail`, kein `CatalogWeaponMount` und kein `CatalogMuzzle`.
 - M2-Einträge referenzieren mit `simulation_definition` direkt die jeweilige `HardpointDefinition`. ID, Position, Richtung und gespawnter Transform werden gegen `STANDARD_HARDPOINTS`, `SCOUT_HARDPOINTS` und `HAULER_HARDPOINTS` getestet.
 - Auch M2-`FixedForward`-Marker sind im Katalog sichtbar. Das Feld `HardpointDefinition.weapon` wird für diese Basismodelle ignoriert; vorhandene Standard-Defaultbelegung erzeugt daher keine Waffen-Kinder.
-- Concept-IDs und -Transforms sind deterministisch aus Schiff-ID, Art, Index und Geometrie abgeleitet und als `HardpointTransformSource::CatalogProposal` markiert. Sie sind keine stillschweigend übernommenen Simulationsdefinitionen.
+- Concept-IDs und -Transforms sind grundsätzlich deterministisch aus Schiff-ID, Art, Index und Geometrie abgeleitet und als `HardpointTransformSource::CatalogProposal` markiert. Beim Schürfer ist das eine ausdrücklich dokumentierte Ausnahme: Sein Viewermodell bleibt `Concept`, aber seine vier Hardpoints referenzieren exakt `MINER_HARDPOINTS` als `SimulationDefinition`. Das ändert weder Modellstatus noch Modulfreigabe oder Runtime-Verifikation.
 
 ### Wechselwerk
 
@@ -169,7 +169,7 @@ CatalogModelRoot
 
 ## 7. Mehrdeutigkeiten in den Dokumenten und bewusste Grenzen
 
-1. **Concept-Koordinaten fehlen in den Quellen.** `ship-concepts.md` und `universal-loadouts.md` dokumentieren Anzahlen, aber keine lokalen Positionen, Richtungen oder Hardpoint-IDs. Der Katalog liefert deterministische Viewer-Vorschläge und kennzeichnet jeden einzelnen als `CatalogProposal`; es wird keine gameplay-seitige Präzision vorgetäuscht.
+1. **Concept-Koordinaten fehlen überwiegend in den Quellen.** `ship-concepts.md` und `universal-loadouts.md` dokumentieren Anzahlen, aber keine lokalen Positionen, Richtungen oder Hardpoint-IDs. Der Katalog liefert dafür deterministische Viewer-Vorschläge als `CatalogProposal`. Ausnahme: Die vier Schürfer-Hardpoints referenzieren die vorhandene Simulationsdefinition `MINER_HARDPOINTS`; sein Viewermodell bleibt trotzdem `Concept`.
 2. **Wechselwerk hat zwei F/T-Konfigurationen auf vier physischen Plätzen.** Die Darstellung als vier E-Marker mit zwei Konfigurationen ist die eindeutige nicht-duplizierende Abbildung. Ein universeller External-Mount-Modus bleibt eine offene Simulationsentscheidung.
 3. **Fixed Pulse S hat H40 und H50 bei derselben Waffen-ID.** H50/`fixed_pulse` und H40 bleiben getrennte Gehäusemodell-IDs mit gemeinsamem `simulation_weapon_id = fixed_pulse`; sie sind keine zwei verschiedenen Waffendefinitionen. H40 ist als separates neues Viewer-Gehäusemodell `Concept`, obwohl `scout_fixed_pulse_module` und seine 40/20-Werte M2-Bestand sind.
 4. **Universelle Namen und Gehäusemarken sind Vorschläge.** `Implemented` bei `fixed_pulse` und `turret_pulse` bezieht sich nur auf die vorhandene M2-Waffe und ihr bestehendes Render-Mesh. Die universellen S-Aliase erzeugen keine universellen Moduldefinitionen, Größenfreigaben oder Whitelist-Einträge.

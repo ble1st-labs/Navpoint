@@ -18,7 +18,7 @@
     "height": 0.55
   },
   "design_notes": [
-    "Medium twin-emitter fixed pulse concept model.",
+    "Medium single-channel fixed pulse concept model.",
     "No damage, mass or energy value is inferred from geometry."
   ],
   "license": {
@@ -35,9 +35,7 @@
   ],
   "runtime_prefix": "assets/runtime/weapons/weapon.fixed_pulse_1.m",
   "source_path": "assets/blender/weapons/weapon.fixed_pulse_1.m.blend",
-  "simulation_refs": [
-    "fixed_pulse"
-  ],
+  "simulation_refs": [],
   "validation": {
     "schema_version": 1,
     "hardpoint_mode": "none",
@@ -114,5 +112,6 @@
     "required_views": [
       "three_quarter"
     ]
-  }
+  },
+  "simulation_note": "Universal Fixed Pulse 1 M is a catalog concept without its own simulation weapon/module definition; no compatibility or gameplay implementation is claimed."
 }

@@ -686,7 +686,7 @@
         "sha256": "2c447f27fb6d67567443cfbfcc77dd51bd9427c293a5d6d29e9ae77efa9ebcdf",
         "triangles": 108
       },
-      "content_hash": "a0a76bed833152201efce93dfa15c880614967a6ac0388bff71204699c33505d",
+      "content_hash": "ba23c43d96d41573034bd5d1418bbdd63f5970982a716e1cb2f4c4ac201f7194",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [
@@ -717,8 +717,8 @@
           "firing_arc": {
             "max_range": 550.0,
             "min_range": 0.0,
-            "pitch_half_angle": 0.16,
-            "yaw_half_angle": 0.22
+            "pitch_half_angle": 0.08,
+            "yaw_half_angle": 0.08
           },
           "frame": "scout_fixed_forward",
           "hardpoint_type": "FixedForward",
@@ -792,21 +792,21 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/scout_capsule/ship.m2.scout.lod0.glb",
-          "sha256": "a0a76bed833152201efce93dfa15c880614967a6ac0388bff71204699c33505d",
+          "sha256": "ba23c43d96d41573034bd5d1418bbdd63f5970982a716e1cb2f4c4ac201f7194",
           "triangles": 2952,
           "vertices": 1570
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/scout_capsule/ship.m2.scout.lod1.glb",
-          "sha256": "35c35de1950a2f3d553153ee71e7fb69347d102559670b665dffeae618cb803b",
+          "sha256": "50f76aa4cc67034f4e39cb47575f5e1eb27ec5820e9bbfe18817798eb959d7ee",
           "triangles": 1344,
           "vertices": 742
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/scout_capsule/ship.m2.scout.lod2.glb",
-          "sha256": "1f097a60f877a44009b8e60a12fa64cca8f00e54ef3198fe542a94c9ec18568e",
+          "sha256": "0f7c0520b2ae54936f41c53cc5ee1ecc25b45e72fcb242a7a17c7a1bbf9dcdf9",
           "triangles": 604,
           "vertices": 340
         }
@@ -872,35 +872,35 @@
       "output": "assets/runtime/scout_capsule/ship.m2.scout.lod0.glb",
       "outputs": [
         {
-          "bytes": 179612,
+          "bytes": 179848,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/scout_capsule/ship.m2.scout.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 18,
-          "sha256": "a0a76bed833152201efce93dfa15c880614967a6ac0388bff71204699c33505d",
+          "sha256": "ba23c43d96d41573034bd5d1418bbdd63f5970982a716e1cb2f4c4ac201f7194",
           "source": "assets/blender/scout_capsule/ship.m2.scout.blend",
           "source_part_count": 54
         },
         {
-          "bytes": 88280,
+          "bytes": 88468,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/scout_capsule/ship.m2.scout.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 17,
-          "sha256": "35c35de1950a2f3d553153ee71e7fb69347d102559670b665dffeae618cb803b",
+          "sha256": "50f76aa4cc67034f4e39cb47575f5e1eb27ec5820e9bbfe18817798eb959d7ee",
           "source": "assets/blender/scout_capsule/ship.m2.scout.blend",
           "source_part_count": 42
         },
         {
-          "bytes": 46176,
+          "bytes": 46364,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/scout_capsule/ship.m2.scout.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 12,
-          "sha256": "1f097a60f877a44009b8e60a12fa64cca8f00e54ef3198fe542a94c9ec18568e",
+          "sha256": "0f7c0520b2ae54936f41c53cc5ee1ecc25b45e72fcb242a7a17c7a1bbf9dcdf9",
           "source": "assets/blender/scout_capsule/ship.m2.scout.blend",
           "source_part_count": 20
         },
@@ -919,12 +919,12 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 220697,
+          "bytes": 220716,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/scout_capsule/ship.m2.scout.three_quarter.png",
           "review_state": "attached",
-          "sha256": "75574fd440f98b4206c954c7f70baa759c23da01529d3af97b4ab16be796c6a1",
+          "sha256": "71d28d000f66f29fa4448c37b5babd23308f3de32e0424076fa7474f9da253fe",
           "source": [
             "assets/blender/scout_capsule/ship.m2.scout.blend"
           ],
@@ -934,12 +934,12 @@
           "width": 640
         },
         {
-          "bytes": 214993,
+          "bytes": 214981,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/scout_capsule/ship.m2.scout.side.png",
           "review_state": "attached",
-          "sha256": "0d9f83978080fdc6ce5f4f3e58f2aaf9aded5d16d55f36c8355a4da731684b74",
+          "sha256": "788a94f8f29c70cd65bbdc965a8fe13066a80e71d12451c8e40303fa43809026",
           "source": [
             "assets/blender/scout_capsule/ship.m2.scout.blend"
           ],
@@ -955,7 +955,7 @@
           "height": 480,
           "path": "assets/previews/scout_capsule/ship.m2.scout.debug_collision.png",
           "review_state": "attached",
-          "sha256": "c6c8af9630a057a1932b5b1795eb929343178dbae603b54dc40bd422390ec5a6",
+          "sha256": "4af7b01a218b4f12176416a157a99933cc408e7499f7a6be96c28036efc1786c",
           "source": [
             "assets/blender/scout_capsule/ship.m2.scout.blend"
           ],
@@ -969,7 +969,7 @@
           "anchor_labels": [
             "E0"
           ],
-          "bytes": 216682,
+          "bytes": 216674,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
           "hardpoint_labels": [
@@ -979,7 +979,7 @@
           "height": 480,
           "path": "assets/previews/scout_capsule/ship.m2.scout.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "66b187de2cf67f6e04e84f9b624fa9d0477f394c55771f6cda922d523d9dc484",
+          "sha256": "9a6e5c08598c00b09ba26d86231919e25196aa2b2fc2918eb3a6d62e29fd80b1",
           "source": [
             "assets/blender/scout_capsule/ship.m2.scout.blend"
           ],
@@ -989,13 +989,13 @@
           "width": 640
         },
         {
-          "bytes": 587282,
+          "bytes": 587268,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
           "height": 512,
           "path": "assets/previews/scout_capsule/ship.m2.scout.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "570f77b258b25724c515943a9982c52d7106b3f50418da98614b2336472feaec",
+          "sha256": "9e6c3608084e23265cab2ab0ab46426e25345bac2768bf8247ff6e6c22a2f751",
           "source": [
             "assets/blender/scout_capsule/ship.m2.scout.blend"
           ],
@@ -1005,12 +1005,12 @@
           "width": 768
         },
         {
-          "bytes": 283801,
+          "bytes": 283884,
           "collision_display": "not_included",
           "height": 512,
           "path": "assets/previews/scout_capsule/ship.m2.scout.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "209916b387192ecb5bab923874b7cbd44df73b47e1247da4d9404e17cd3b17f7",
+          "sha256": "16be8b404fe22d2c37d2abe61f96224480c35b8712ddd1f5a3861fff044ae216",
           "source": [
             "assets/blender/scout_capsule/ship.m2.scout.blend"
           ],
@@ -1020,13 +1020,13 @@
           "width": 768
         },
         {
-          "bytes": 219351,
+          "bytes": 219359,
           "collision_display": "collision_only_edge_wire",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/scout_capsule/ship.m2.scout.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "ac802e224f28da8af4e5595291c5d7b4a2aa18cd7a5e050c0304ed4b02d48647",
+          "sha256": "f2d29d2ccd14f104e18914be99b91ba87ce655d9e6430b59e0dfd0fd69d945f5",
           "source": [
             "assets/blender/scout_capsule/ship.m2.scout.blend"
           ],
@@ -1171,10 +1171,6 @@
             "role": "asset_root"
           },
           {
-            "name": "ASSET__ship.m2.scout",
-            "role": "asset_root"
-          },
-          {
             "name": "CAPSULE",
             "role": "capsule_assembly"
           },
@@ -1199,7 +1195,7 @@
         "unapplied_recess_boolean_modifiers": 9,
         "unapplied_triangulate_modifiers": 144
       },
-      "source_sha256": "b5d942d4176c214ff01e47d71c335f12830a8497eae55d726ab18dda419b8e92",
+      "source_sha256": "0d7e3ec04c80d05ad9c0efa8d1a7d0965cbde32974684b06f820b542cef9b528",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -1434,7 +1430,7 @@
         "sha256": "a4847e6af9f65bb537c20632d152515688f6cd15696d134da61e8354c20dfb24",
         "triangles": 12
       },
-      "content_hash": "5bf95bf722fe5016ea1316b8d772fddc32d2fa865ae90bb48e24aaa4dd793af3",
+      "content_hash": "8b876a17b08dc198911392aa65250eab926be8b11ea0accb7aa3060094d27405",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [
@@ -1466,21 +1462,21 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb",
-          "sha256": "5bf95bf722fe5016ea1316b8d772fddc32d2fa865ae90bb48e24aaa4dd793af3",
+          "sha256": "8b876a17b08dc198911392aa65250eab926be8b11ea0accb7aa3060094d27405",
           "triangles": 468,
           "vertices": 254
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod1.glb",
-          "sha256": "b7a022328091b87ba39d1243b7650bb725b228e8bce4e51ab954c31f648cb0c9",
+          "sha256": "b2350b16771cbfd6a6dbcc0f7aa1443be4e360e1a129a162a10bc90e3f427b2b",
           "triangles": 212,
           "vertices": 122
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod2.glb",
-          "sha256": "0e3dc366acd8ac5e3ec5c6b526211ce61712a64257ae6a05bb064d9d4139a42e",
+          "sha256": "b330e0922261211296ca15a3b04701aafe49118d7a526101054fa769f5632d45",
           "triangles": 104,
           "vertices": 62
         }
@@ -1546,13 +1542,13 @@
       "output": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb",
       "outputs": [
         {
-          "bytes": 35964,
+          "bytes": 36012,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 6,
-          "sha256": "5bf95bf722fe5016ea1316b8d772fddc32d2fa865ae90bb48e24aaa4dd793af3",
+          "sha256": "8b876a17b08dc198911392aa65250eab926be8b11ea0accb7aa3060094d27405",
           "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
           "source_part_count": 10
         },
@@ -1563,7 +1559,7 @@
           "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 5,
-          "sha256": "b7a022328091b87ba39d1243b7650bb725b228e8bce4e51ab954c31f648cb0c9",
+          "sha256": "b2350b16771cbfd6a6dbcc0f7aa1443be4e360e1a129a162a10bc90e3f427b2b",
           "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
           "source_part_count": 8
         },
@@ -1574,7 +1570,7 @@
           "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 5,
-          "sha256": "0e3dc366acd8ac5e3ec5c6b526211ce61712a64257ae6a05bb064d9d4139a42e",
+          "sha256": "b330e0922261211296ca15a3b04701aafe49118d7a526101054fa769f5632d45",
           "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
           "source_part_count": 5
         },
@@ -1593,12 +1589,12 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 261906,
+          "bytes": 261907,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.three_quarter.png",
           "review_state": "attached",
-          "sha256": "bc1697d923df5f839b7a5338a9d5206b98abbebe46723e2a17619a9a76f18fd1",
+          "sha256": "cb5f13785f56abb02792079d07d7b50a7efac5b3d8946298d32f48f1857e029d",
           "source": [
             "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
           ],
@@ -1608,12 +1604,12 @@
           "width": 640
         },
         {
-          "bytes": 286524,
+          "bytes": 286522,
           "collision_display": "not_included",
           "height": 480,
           "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.side.png",
           "review_state": "attached",
-          "sha256": "0df7fcd01844a58cccec42a900c3be64d04f178d7b98b8ba249ad52a1065eea0",
+          "sha256": "1543baf256264803cd5425aac0df3f56a7b0732135031054b07c28f86c9610f0",
           "source": [
             "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
           ],
@@ -1629,7 +1625,7 @@
           "height": 480,
           "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_collision.png",
           "review_state": "attached",
-          "sha256": "38d877a08ee671ddac27757e29548747db6b49f40bf974e2089f123676577b16",
+          "sha256": "4777d017ce02adbee5d61ebd56904dce36869a9791dbabaccb9bb47c162f315a",
           "source": [
             "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
           ],
@@ -1643,14 +1639,14 @@
           "anchor_labels": [
             "E0"
           ],
-          "bytes": 249943,
+          "bytes": 249952,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
           "hardpoint_labels": [],
           "height": 480,
           "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_anchors.png",
           "review_state": "attached",
-          "sha256": "f94475010bf4b2e011bb89016d560338027356e7b0912f2e582183db696ab629",
+          "sha256": "ca51cc483fd6097c4c3f6e4aa932d5d15f034234d700f91a5d6855aadc6c9a13",
           "source": [
             "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
           ],
@@ -1678,10 +1674,6 @@
             "role": "asset_root"
           },
           {
-            "name": "ASSET__utility.escape_capsule.scout",
-            "role": "asset_root"
-          },
-          {
             "name": "CAPSULE",
             "role": "capsule_assembly"
           },
@@ -1698,7 +1690,7 @@
         "unapplied_recess_boolean_modifiers": 0,
         "unapplied_triangulate_modifiers": 27
       },
-      "source_sha256": "6f0deae107ad1cae4f5761ed3ee8e3d8a71bb4709aa4a4a75fca8e605bd5218d",
+      "source_sha256": "a95fbaa629b05e432a35f0229548e090894160affa5230eeb5a1e8299c68a6de",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -1719,6 +1711,9 @@
   "status_note": "All entries are graybox or in_review only; no runtime integration or device verification is implied.",
   "verification_files": {
     "automated": "assets/manifest.d/scout_capsule/verification.json",
+    "historical_reproducibility_reviews": [
+      "assets/manifest.d/scout_capsule/reproducibility-review-2026-12-26.json"
+    ],
     "persistent_sources": "assets/manifest.d/scout_capsule/source-verification.json",
     "reproducibility": "assets/manifest.d/scout_capsule/reproducibility.json",
     "visual_self_review": "assets/manifest.d/scout_capsule/visual-review.json"

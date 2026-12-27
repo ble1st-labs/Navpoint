@@ -1,6 +1,7 @@
 use super::*;
 use navpoint_simulation::{
-    HAULER_SHIP_CLASS, HardpointType, SCOUT_SHIP_CLASS, STANDARD_SHIP_CLASS, ShipClassDefinition,
+    HAULER_SHIP_CLASS, HardpointType, MINER_HARDPOINTS, SCOUT_SHIP_CLASS, STANDARD_SHIP_CLASS,
+    ShipClassDefinition,
 };
 
 const NO_ALIASES: &[&str] = &[];
@@ -785,10 +786,10 @@ pub(crate) fn build_entries() -> Vec<ModelCatalogEntry> {
     entries
 }
 
-fn build_m2_ship(spec: &M2ShipSpec) -> ModelCatalogEntry {
-    let hardpoints = spec
-        .class
-        .hardpoint_definitions
+fn simulation_hardpoints(
+    definitions: &'static [navpoint_simulation::HardpointDefinition],
+) -> Vec<HardpointMetadata> {
+    definitions
         .iter()
         .map(|definition| HardpointMetadata {
             id: definition.id.to_owned(),
@@ -805,7 +806,11 @@ fn build_m2_ship(spec: &M2ShipSpec) -> ModelCatalogEntry {
             simulation_definition: Some(definition),
             alternative_kinds: NO_ALTERNATIVE_KINDS,
         })
-        .collect::<Vec<_>>();
+        .collect()
+}
+
+fn build_m2_ship(spec: &M2ShipSpec) -> ModelCatalogEntry {
+    let hardpoints = simulation_hardpoints(spec.class.hardpoint_definitions);
     let physical_counts = counts_of(&hardpoints);
     ModelCatalogEntry {
         id: spec.id,
@@ -837,7 +842,11 @@ fn build_m2_ship(spec: &M2ShipSpec) -> ModelCatalogEntry {
 }
 
 fn build_concept_ship(spec: &ConceptShipSpec) -> ModelCatalogEntry {
-    let hardpoints = concept_hardpoints(spec);
+    let hardpoints = if spec.id == "ship.concept.11.schuerfer" {
+        simulation_hardpoints(MINER_HARDPOINTS)
+    } else {
+        concept_hardpoints(spec)
+    };
     let configurations = if spec.switchable_external {
         vec![
             HardpointConfiguration {
@@ -855,7 +864,11 @@ fn build_concept_ship(spec: &ConceptShipSpec) -> ModelCatalogEntry {
         vec![HardpointConfiguration {
             id: "default",
             counts: spec.counts,
-            note: "Dokumentierte F/T/M/U-Anzahlen; lokale IDs und Transforms sind deterministische Katalogvorschläge.",
+            note: if spec.id == "ship.concept.11.schuerfer" {
+                "Dokumentierte F/T/M/U-Anzahlen; die vier Hardpoint-Transforms referenzieren exakt MINER_HARDPOINTS, die Concept-Geometrie und Concept-Klassenmetadaten bleiben eigenständig."
+            } else {
+                "Dokumentierte F/T/M/U-Anzahlen; lokale IDs und Transforms sind deterministische Katalogvorschläge."
+            },
         }]
     };
     ModelCatalogEntry {
@@ -865,16 +878,32 @@ fn build_concept_ship(spec: &ConceptShipSpec) -> ModelCatalogEntry {
         category: ModelCategory::Ship,
         status: ModelStatus::Concept,
         source: SourceMetadata {
-            reference: format!(
-                "docs/ship-concepts.md §{}, {:02} – {} (Rolle/Hardpoints); docs/universal-loadouts.md §6, Klassentabelle {}, {:02} – {} (HP-Spalte)",
-                spec.class_section,
-                spec.number,
-                spec.display_name,
-                spec.class_section,
-                spec.number,
-                spec.display_name
-            ),
-            note: CONCEPT_SHIP_NOTE,
+            reference: if spec.id == "ship.concept.11.schuerfer" {
+                format!(
+                    "crates/simulation/src/definitions.rs: MINER_HARDPOINTS (nur Hardpoint-Transforms, nicht MINER_SHIP_CLASS); docs/ship-concepts.md §{}, {:02} – {}; docs/universal-loadouts.md §6, Klassentabelle {}, {:02} – {}",
+                    spec.class_section,
+                    spec.number,
+                    spec.display_name,
+                    spec.class_section,
+                    spec.number,
+                    spec.display_name
+                )
+            } else {
+                format!(
+                    "docs/ship-concepts.md §{}, {:02} – {} (Rolle/Hardpoints); docs/universal-loadouts.md §6, Klassentabelle {}, {:02} – {} (HP-Spalte)",
+                    spec.class_section,
+                    spec.number,
+                    spec.display_name,
+                    spec.class_section,
+                    spec.number,
+                    spec.display_name
+                )
+            },
+            note: if spec.id == "ship.concept.11.schuerfer" {
+                "Concept-Viewergeometrie; die vier Hardpoints referenzieren exakt MINER_HARDPOINTS. Das ändert nicht den Concept-Status dieses Katalogmeshes und ist keine zusätzliche Modul- oder Gerätefreigabe."
+            } else {
+                CONCEPT_SHIP_NOTE
+            },
         },
         geometry: GeometryParameters::Ship(spec.geometry),
         ship_class: Some(ShipClassMetadata {
