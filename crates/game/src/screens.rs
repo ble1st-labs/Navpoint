@@ -177,6 +177,7 @@ fn initialize_sector(world: &mut World) {
         // The salvage station lies to port, its arm towards the start (§4.15).
         let salvage = navpoint_simulation::DockKind::Salvage;
         navpoint_simulation::spawn_dock(world, player, salvage, Vec3::new(-480.0, 0.0, 140.0));
+        spawn_stations(world, player);
     }
     // 3 stationary test ships ahead of the Scout spawn (-180, 0, 140) so
     // 360° shield absorption, collapse, recharge, and turret fire can be tested.
@@ -199,6 +200,33 @@ fn initialize_sector(world: &mut World) {
     // first in-sector frame (the simulation bumped SectorGeneration).
     logging::log_sector_initialized(world);
 }
+
+/// The stations stand on a wide ring around the start, their bays towards -Z
+/// (docs/station-design.md).  The sector grows to hold them.
+fn spawn_stations(world: &mut World, player: Entity) {
+    use navpoint_simulation::DockKind;
+    world
+        .resource_mut::<navpoint_simulation::SectorBounds>()
+        .half_extents = Vec3::new(STATION_RING + 600.0, 400.0, STATION_RING + 600.0);
+    let stations = [
+        DockKind::Trade,
+        DockKind::Refinery,
+        DockKind::Industry,
+        DockKind::Depot,
+        DockKind::Habitat,
+        DockKind::Guard,
+        DockKind::Headquarters,
+        DockKind::Farm,
+        DockKind::Outfitter,
+    ];
+    for (index, kind) in stations.into_iter().enumerate() {
+        let angle = core::f32::consts::TAU * index as f32 / stations.len() as f32;
+        let at = Vec3::new(angle.sin(), 0.0, -angle.cos()) * STATION_RING;
+        navpoint_simulation::spawn_dock(world, player, kind, at);
+    }
+}
+
+const STATION_RING: f32 = 1_400.0;
 
 /// Some cargo, so that the cargo rule can be tried right away.
 pub(crate) fn load_starting_cargo(world: &mut World) {

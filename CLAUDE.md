@@ -65,7 +65,7 @@ python3 scripts/generate_skyboxes.py --jobs 4   # --only <datei.png> für einzel
 
 ### Generierter Code
 
-`crates/game/src/fleet_manifest_data.rs`, `crates/simulation/src/showroom_data.rs` und `crates/simulation/src/container_rig_data.rs` nicht von Hand ändern. Liegeplätze und Projektoren stehen in `assets/container_rigs.json`; danach `python3 scripts/blender/export_container_rigs.py` ausführen und die Schiffe neu bauen. `scripts/blender/export_rust_fleet_catalog.py` erzeugt sie aus `assets/manifest.d/*/manifest.json` und benötigt daher wiederhergestellte Assets.
+`crates/simulation/src/station_data.rs` (aus `scripts/blender/v3/stations/*.py` über `python3 scripts/blender/export_station_layouts.py`; gebaut mit `--ship station_<name>`), `crates/game/src/fleet_manifest_data.rs`, `crates/simulation/src/showroom_data.rs` und `crates/simulation/src/container_rig_data.rs` nicht von Hand ändern. Liegeplätze und Projektoren stehen in `assets/container_rigs.json`; danach `python3 scripts/blender/export_container_rigs.py` ausführen und die Schiffe neu bauen. `scripts/blender/export_rust_fleet_catalog.py` erzeugt sie aus `assets/manifest.d/*/manifest.json` und benötigt daher wiederhergestellte Assets.
 
 ### wgpu-Patch
 

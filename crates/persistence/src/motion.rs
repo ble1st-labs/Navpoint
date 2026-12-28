@@ -5,7 +5,7 @@
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
     CARGO_CLASSES, CargoStack, ContainerPhase, ContainerUnit, DetachedContainers, DockKind,
-    DockPhase, DockSite, Docks, EscapePodDrift, EscapePodEjected, Heading, MainDriveOff,
+    DockPhase, DockSite, Docks, EscapePodDrift, EscapePodEjected, Heading, MAX_DOORS, MainDriveOff,
     SalvagePod, ThrusterState,
 };
 use rusqlite::{Connection, OptionalExtension};
@@ -378,7 +378,6 @@ pub(crate) const CREATE_DOCK_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_dock
     sites TEXT NOT NULL
 );";
 
-const DOCK_KINDS: [DockKind; 2] = [DockKind::Amboss, DockKind::Salvage];
 const DOCK_PHASES: [DockPhase; 6] = [
     DockPhase::Free,
     DockPhase::Assigned,
@@ -397,7 +396,7 @@ pub(crate) struct DockSnapshot {
 
 fn encode_site(site: &DockSite) -> String {
     let p = site.position;
-    let kind = DOCK_KINDS.iter().position(|kind| *kind == site.kind);
+    let kind = DockKind::ALL.iter().position(|kind| *kind == site.kind);
     let phase = DOCK_PHASES.iter().position(|phase| *phase == site.phase);
     let head = [
         kind.unwrap_or_default() as u32,
@@ -405,18 +404,10 @@ fn encode_site(site: &DockSite) -> String {
         phase.unwrap_or_default() as u32,
         site.berth as u32,
     ];
-    let floats = [
-        p.x,
-        p.y,
-        p.z,
-        site.yaw,
-        site.doors[0],
-        site.doors[1],
-        site.doors[2],
-        site.doors[3],
-        site.reach,
-        site.speed,
-    ];
+    let floats = [p.x, p.y, p.z, site.yaw]
+        .into_iter()
+        .chain(site.doors)
+        .chain([site.reach, site.speed]);
     head.into_iter()
         .chain(floats.map(f32::to_bits))
         .map(|value| value.to_string())
@@ -430,10 +421,24 @@ fn decode_site(text: &str) -> Result<DockSite> {
         .split(',')
         .map(|value| value.parse::<u32>().map_err(|_| invalid()))
         .collect::<Result<Vec<_>>>()?;
-    let [kind, sector, phase, berth, floats @ ..] =
-        <[u32; 14]>::try_from(numbers).map_err(|_| invalid())?;
-    let [x, y, z, yaw, first, second, third, fourth, reach, speed] = floats.map(f32::from_bits);
-    let kind = *DOCK_KINDS.get(kind as usize).ok_or_else(invalid)?;
+    // Older saves hold four doors instead of `MAX_DOORS`.
+    let [kind, sector, phase, berth, x, y, z, yaw, rest @ ..] = numbers.as_slice() else {
+        return Err(invalid());
+    };
+    let (kind, sector, phase, berth) = (*kind, *sector, *phase, *berth);
+    let [x, y, z, yaw] = [*x, *y, *z, *yaw].map(f32::from_bits);
+    let [saved @ .., reach, speed] = rest else {
+        return Err(invalid());
+    };
+    if saved.len() != 4 && saved.len() != MAX_DOORS {
+        return Err(invalid());
+    }
+    let mut doors = [0.0; MAX_DOORS];
+    for (door, value) in doors.iter_mut().zip(saved) {
+        *door = f32::from_bits(*value);
+    }
+    let (reach, speed) = (f32::from_bits(*reach), f32::from_bits(*speed));
+    let kind = *DockKind::ALL.get(kind as usize).ok_or_else(invalid)?;
     if berth as usize >= kind.berths().len() {
         return Err(invalid());
     }
@@ -444,7 +449,7 @@ fn decode_site(text: &str) -> Result<DockSite> {
         yaw,
         phase: *DOCK_PHASES.get(phase as usize).ok_or_else(invalid)?,
         berth: berth as usize,
-        doors: [first, second, third, fourth],
+        doors,
         reach,
         speed,
     })

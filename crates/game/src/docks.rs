@@ -15,11 +15,12 @@ const CONTAINERS: [&str; 2] = [
     "m2_ships/cargo.container.m2.rust.lod0.glb",
     "m2_ships/cargo.container.m2.light.lod0.glb",
 ];
-/// Arm face and ship hull at the outside berth, along the station's Z.
-const ARM_FACE: f32 = 15.0;
-const SHIP_FLANK: f32 = 31.0;
+/// From the centre of a docked Holk to the arm face and to its hull, along
+/// the station's Z.
+const ARM_GAP: f32 = 31.0;
+const SHIP_FLANK: f32 = 15.0;
 /// The Holk's engine block is narrower than its command block.
-const STERN_FLANK: f32 = 32.0;
+const STERN_FLANK: f32 = 14.0;
 
 #[derive(Component)]
 pub(crate) struct DockModel {
@@ -45,6 +46,8 @@ pub(crate) struct DockReach {
     site: usize,
     base: Vec3,
     section: Vec2,
+    /// Station Z of the arm face it starts from.
+    face: f32,
     /// Station Z where it meets the ship.
     tip: f32,
 }
@@ -60,6 +63,19 @@ type Players<'w, 's> = Query<
     With<PlayerShip>,
 >;
 
+type Hulls<'w, 's> = Query<'w, 's, &'static mut Visibility, (With<PlayerShip>, Without<DockModel>)>;
+
+/// Whether the ship is in a bay with the doors shut: then it is not drawn.
+fn stowed(docks: &Docks) -> bool {
+    docks.active().is_some_and(|site| {
+        site.phase == DockPhase::Docked
+            && site
+                .assigned_berth()
+                .door
+                .is_some_and(|door| site.doors[door] <= 0.0)
+    })
+}
+
 type Models<'w, 's> = Query<
     'w,
     's,
@@ -71,26 +87,104 @@ type Models<'w, 's> = Query<
     (Without<DockDoor>, Without<DockReach>),
 >;
 
-/// Front face of the station and the opening of a horizontal bay.
+/// Front face of the salvage station and the opening of its bays.
 const MOUTH_Z: f32 = -70.0;
 const MOUTH_HEIGHT: f32 = 11.0;
+/// Opening of the bays of the other stations (docs/station-design.md).
+const BAY_WIDTH: f32 = 30.0;
+const BAY_HEIGHT: f32 = 9.0;
+/// From the front face of a station to the rest position in a bay.
+const BAY_REST: f32 = 18.0;
 /// Width covered by four closed leaves.
 const LEAF_SPAN: f32 = 31.0;
 /// Depth of a deck leaf and the height of the deck it was made for.
 const LEAF_DEPTH: f32 = 38.0;
 const DECK_Y: f32 = 5.0;
 
+/// A mouth in a front face: centre, height and width over the leaves' span.
+struct Mouth {
+    centre: Vec3,
+    height: f32,
+    stretch: f32,
+}
+
 /// Stand a deck leaf up in the front face of a horizontal bay.
-fn upright(rest: Vec3, closed: Vec3) -> (Vec3, Transform) {
-    let place = Vec3::new(closed.x, rest.y + 1.2, MOUTH_Z - (closed.y - DECK_Y));
+fn upright(mouth: &Mouth, closed: Vec3) -> (Vec3, Transform) {
+    let place = Vec3::new(
+        mouth.centre.x + closed.x * mouth.stretch,
+        mouth.centre.y,
+        mouth.centre.z - (closed.y - DECK_Y),
+    );
     let turn = Transform::from_rotation(Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2))
-        .with_scale(Vec3::new(1.0, 1.0, MOUTH_HEIGHT / LEAF_DEPTH));
+        .with_scale(Vec3::new(mouth.stretch, 1.0, mouth.height / LEAF_DEPTH));
     (place, turn)
 }
 
+/// The mouth of a level bay whose ship rests at `rest`.
+fn mouth(kind: DockKind, rest: Vec3) -> Mouth {
+    if kind == DockKind::Salvage {
+        Mouth {
+            centre: Vec3::new(rest.x, rest.y + 1.2, MOUTH_Z),
+            height: MOUTH_HEIGHT,
+            stretch: 1.0,
+        }
+    } else {
+        Mouth {
+            centre: Vec3::new(rest.x, rest.y + 0.8, rest.z - BAY_REST),
+            height: BAY_HEIGHT,
+            stretch: BAY_WIDTH / LEAF_SPAN,
+        }
+    }
+}
+
+/// Path of the model of a dock, relative to `assets/runtime`.
+fn hull_model(kind: DockKind) -> &'static str {
+    match kind {
+        DockKind::Amboss => AMBOSS_HULL,
+        DockKind::Salvage => STATION_HULL,
+        DockKind::Trade => "stations/station.trade.lod0.glb",
+        DockKind::Refinery => "stations/station.refinery.lod0.glb",
+        DockKind::Industry => "stations/station.industry.lod0.glb",
+        DockKind::Depot => "stations/station.depot.lod0.glb",
+        DockKind::Habitat => "stations/station.habitat.lod0.glb",
+        DockKind::Guard => "stations/station.guard.lod0.glb",
+        DockKind::Headquarters => "stations/station.headquarters.lod0.glb",
+        DockKind::Farm => "stations/station.farm.lod0.glb",
+        DockKind::Outfitter => "stations/station.outfitter.lod0.glb",
+    }
+}
+
+/// Clamps and airlock of an outside berth: base on the arm and where they end.
+fn reaching_parts(rest: Vec3, yaw: f32) -> [(Vec3, Vec2, f32, bool); 3] {
+    // Along the arm: +X for a bow to +X.
+    let sign = -yaw.signum();
+    let face = rest.z - ARM_GAP;
+    let at = |along: f32, drop: f32| Vec3::new(rest.x + sign * along, rest.y - drop, face);
+    [
+        (
+            at(-66.0, 0.0),
+            Vec2::new(2.0, 3.0),
+            rest.z - STERN_FLANK,
+            false,
+        ),
+        (
+            at(52.0, 0.0),
+            Vec2::new(2.0, 3.0),
+            rest.z - SHIP_FLANK,
+            false,
+        ),
+        (
+            at(44.0, 2.0),
+            Vec2::new(4.0, 4.0),
+            rest.z - SHIP_FLANK,
+            true,
+        ),
+    ]
+}
+
 /// Transform of a reaching part stretched to `reach` (`0..=1`).
-fn reach_transform(base: Vec3, section: Vec2, tip: f32, reach: f32) -> Transform {
-    let length = 0.2 + (tip - ARM_FACE) * reach;
+fn reach_transform(base: Vec3, section: Vec2, face: f32, tip: f32, reach: f32) -> Transform {
+    let length = 0.2 + (tip - face) * reach;
     Transform::from_translation(base + Vec3::Z * length / 2.0)
         .with_scale(Vec3::new(section.x, section.y, length))
 }
@@ -105,10 +199,7 @@ fn spawn_site(
 ) {
     let scene =
         |path: &'static str| WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path)));
-    let hull = match site.kind {
-        DockKind::Amboss => AMBOSS_HULL,
-        DockKind::Salvage => STATION_HULL,
-    };
+    let hull = hull_model(site.kind);
     commands
         .spawn((
             DockModel { site: index },
@@ -124,10 +215,12 @@ fn spawn_site(
                 // A bay approached level has its doors upright in the front face.
                 let front = berth.approach.y == berth.rest.y;
                 for (closed, slide) in hangar::bay_doors(berth.rest.x, berth.rest.z) {
-                    let (closed, turn) = if front {
-                        upright(berth.rest, closed)
+                    let opening = mouth(site.kind, berth.rest);
+                    let (closed, turn, stretch) = if front {
+                        let (place, turn) = upright(&opening, closed - Vec3::X * berth.rest.x);
+                        (place, turn, opening.stretch)
                     } else {
-                        (closed, Transform::IDENTITY)
+                        (closed, Transform::IDENTITY, 1.0)
                     };
                     dock.spawn((
                         DockDoor {
@@ -136,11 +229,32 @@ fn spawn_site(
                             closed,
                             slide,
                             out: turn.rotation * Vec3::Y,
-                            stretch: 1.0,
+                            stretch,
                         },
                         turn.with_translation(closed),
                         Visibility::Inherited,
                         scene(hangar::DOOR),
+                    ));
+                }
+            }
+            let cube = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
+            let steel = materials.add(Color::srgb(0.16, 0.19, 0.22));
+            let lock = materials.add(Color::srgb(0.25, 0.62, 0.42));
+            for berth in site.kind.berths().iter().filter(|berth| berth.clamps) {
+                for (base, section, tip, airlock) in reaching_parts(berth.rest, berth.yaw) {
+                    let face = base.z;
+                    dock.spawn((
+                        DockReach {
+                            site: index,
+                            base,
+                            section,
+                            face,
+                            tip,
+                        },
+                        Mesh3d(cube.clone()),
+                        MeshMaterial3d(if airlock { lock.clone() } else { steel.clone() }),
+                        reach_transform(base, section, face, tip, 0.0),
+                        Visibility::Inherited,
                     ));
                 }
             }
@@ -182,29 +296,8 @@ fn spawn_site(
                             scene(hangar::DOOR),
                         ));
                     }
-                    let cube = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
-                    let steel = materials.add(Color::srgb(0.16, 0.19, 0.22));
-                    let lock = materials.add(Color::srgb(0.25, 0.62, 0.42));
-                    for (x, y, section, tip, material) in [
-                        (46.0, 0.0, Vec2::new(2.0, 3.0), STERN_FLANK, &steel),
-                        (164.0, 0.0, Vec2::new(2.0, 3.0), SHIP_FLANK, &steel),
-                        (156.0, -2.0, Vec2::new(4.0, 4.0), SHIP_FLANK, &lock),
-                    ] {
-                        let base = Vec3::new(x, y, ARM_FACE);
-                        dock.spawn((
-                            DockReach {
-                                site: index,
-                                base,
-                                section,
-                                tip,
-                            },
-                            Mesh3d(cube.clone()),
-                            MeshMaterial3d(material.clone()),
-                            reach_transform(base, section, tip, 0.0),
-                            Visibility::Inherited,
-                        ));
-                    }
                 }
+                _ => {}
             }
         });
 }
@@ -243,11 +336,19 @@ pub(crate) fn sync_docks(
     screen: Option<Res<AppScreen>>,
     sector: Option<Res<TestSector>>,
     players: Players,
+    mut hulls: Hulls,
     mut parts: DockParts,
 ) {
     let Some(docks) = players.iter().find_map(|(_, docks, _)| docks) else {
         return;
     };
+    for mut visibility in &mut hulls {
+        visibility.set_if_neq(if stowed(docks) {
+            Visibility::Hidden
+        } else {
+            Visibility::Inherited
+        });
+    }
     if parts.models.is_empty() {
         let (Some(server), Some(mut meshes), Some(mut materials)) =
             (assets.server, assets.meshes, assets.materials)
@@ -293,7 +394,7 @@ pub(crate) fn sync_docks(
     }
     for (part, mut transform) in &mut parts.reaching {
         let reach = docks.sites.get(part.site).map_or(0.0, |s| s.reach);
-        *transform = reach_transform(part.base, part.section, part.tip, reach);
+        *transform = reach_transform(part.base, part.section, part.face, part.tip, reach);
     }
 }
 
@@ -432,5 +533,18 @@ pub(crate) fn update_guidance_panel(
             font_size: FontSize::Px(size),
             ..font.clone()
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_dock_has_its_model() {
+        let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        for kind in DockKind::ALL {
+            assert!(runtime.join(hull_model(kind)).is_file(), "{kind:?}");
+        }
     }
 }

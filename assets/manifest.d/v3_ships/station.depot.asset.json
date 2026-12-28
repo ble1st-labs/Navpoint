@@ -1,0 +1,121 @@
+{
+  "asset_id": "station.depot",
+  "category": "station",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/stations/station.depot.blend",
+    "sha256": "2e40c217ee80a4a79c56cfa0b7dc56424f1b9c4553c19af677aa3b1c6ce32196"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 15580,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -193.14999389648438,
+          -70.0999984741211,
+          -30.200000762939453
+        ],
+        "max": [
+          193.14999389648438,
+          70.0999984741211,
+          36.20000076293945
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 7004,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -193.14999389648438,
+          -68.80000305175781,
+          -30.200000762939453
+        ],
+        "max": [
+          193.14999389648438,
+          68.80000305175781,
+          36.20000076293945
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 4044,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -193.14999389648438,
+          -68.80000305175781,
+          -30.200000762939453
+        ],
+        "max": [
+          193.14999389648438,
+          68.80000305175781,
+          36.20000076293945
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/stations/station.depot.lod0.glb",
+      "bytes": 1959300,
+      "sha256": "c44124794f1baddaea80c95ca2f81367d9bd64dc80f19409888656b883431f19"
+    },
+    {
+      "path": "assets/runtime/stations/station.depot.lod1.glb",
+      "bytes": 948428,
+      "sha256": "4cffa47ee425e9f9f65ff0cd12476bd4343380cac64fc09eb7085c4a2cd0170b"
+    },
+    {
+      "path": "assets/runtime/stations/station.depot.lod2.glb",
+      "bytes": 551496,
+      "sha256": "bd708259a021999c954feed3763a9aa67bba727ab24f69d4e2870a09393d978b"
+    },
+    {
+      "path": "assets/runtime/stations/station.depot_collision.glb",
+      "bytes": 12656,
+      "sha256": "fc339ed701e1ce5d32400c2dc715d09991128fcde55fd05b22e0a72a9339f88f"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/stations/station.depot.three_quarter.png",
+      "sha256": "9d1e5c34487f62b65e08ccf5d6875623f736e49ba99a087a052062450919e9b7"
+    },
+    {
+      "path": "assets/previews/stations/station.depot.chase.png",
+      "sha256": "6ebf7be4384c6e1cc5c97f8657d22ea83a68b84c92a9b8ceb23f6290f415f819"
+    },
+    {
+      "path": "assets/previews/stations/station.depot.top.png",
+      "sha256": "59617ae5769af8a9d0e3bae45fe18faa928bb8681784408ee7b386e856d63f0c"
+    },
+    {
+      "path": "assets/previews/stations/station.depot.side.png",
+      "sha256": "560fab4954559c94bc263bdaa27afda5c1feead70a415b63c6335a8314f3fe4a"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

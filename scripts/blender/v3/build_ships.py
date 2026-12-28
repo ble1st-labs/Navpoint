@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import math
 import random
@@ -21,6 +22,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts" / "blender"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bmesh
 import bpy
@@ -889,6 +891,16 @@ SHIPS = {
 }
 
 
+# Every other station has a module of its own, imported only when it is built.
+STATION_MODULES = {f"station_{p.stem}": p.stem for p in sorted((Path(__file__).parent / "stations").glob("*.py"))
+                   if p.stem not in ("__init__", "common")}
+
+
+def station_entry(stem):
+    module = importlib.import_module(f"stations.{stem}")
+    return (f"station.{stem}", "stations", module.ACCENT, module.build, None)
+
+
 # --------------------------------------------------------------- export and previews
 def derive(ship: Ship, collection_name: str):
     """Evaluated, joined copies per material with UVs and vertex colours."""
@@ -1005,7 +1017,8 @@ def render_previews(ship: Ship, objects, folder: Path, bounds):
 
 
 def build(key: str, previews=True):
-    asset_id, group, accent, builder, symbol = SHIPS[key]
+    asset_id, group, accent, builder, symbol = (
+        station_entry(STATION_MODULES[key]) if key in STATION_MODULES else SHIPS[key])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ship = Ship(asset_id, accent)
     random.seed(1)
@@ -1086,7 +1099,7 @@ def merge():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--ship", choices=SHIPS)
+    parser.add_argument("--ship", choices=[*SHIPS, *STATION_MODULES])
     parser.add_argument("--merge", action="store_true")
     parser.add_argument("--trim", action="store_true", help="only write the shared trim texture")
     parser.add_argument("--no-previews", action="store_true")

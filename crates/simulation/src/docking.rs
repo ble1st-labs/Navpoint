@@ -1,4 +1,4 @@
-//! Andocken an Amboss und Bergungsstation (design.md §4.14, §4.15).  Der Pilot
+//! Andocken an Amboss und Stationen (design.md §4.14, §4.15, docs/station-design.md).  Der Pilot
 //! fragt mit `E` an und fliegt zum Anflugpunkt des zugewiesenen Liegeplatzes;
 //! ab dort übernimmt die Leitführung: ausrichten, gerade hineinfahren und
 //! wieder heraus.
@@ -10,6 +10,7 @@ use crate::containers::DetachedContainers;
 use crate::definitions::ShipClassId;
 use crate::salvage::SalvagePod;
 use crate::state::ShipState;
+use crate::station_data as data;
 use crate::{
     DockedTo, EscapePodEjected, Heading, Position, Station, TestSector, ThrusterState, Velocity,
 };
@@ -30,6 +31,8 @@ const ALIGN_RATE: f32 = 0.9;
 const DOOR_SECONDS: f32 = 3.0;
 /// Clamps and airlock of an outside berth close and open in this time.
 const CLAMP_SECONDS: f32 = 2.0;
+/// Doors a dock can have.
+pub const MAX_DOORS: usize = 8;
 
 /// One place to dock, in the coordinates of its dock.
 #[derive(Debug, PartialEq)]
@@ -106,13 +109,54 @@ static SALVAGE_HULL: [(Vec3, Vec3); 4] = [
 pub enum DockKind {
     Amboss,
     Salvage,
+    Trade,
+    Refinery,
+    Industry,
+    Depot,
+    Habitat,
+    Guard,
+    Headquarters,
+    Farm,
+    Outfitter,
 }
 
 impl DockKind {
+    /// The order is part of the save format: append only.
+    pub const ALL: [Self; 11] = [
+        Self::Amboss,
+        Self::Salvage,
+        Self::Trade,
+        Self::Refinery,
+        Self::Industry,
+        Self::Depot,
+        Self::Habitat,
+        Self::Guard,
+        Self::Headquarters,
+        Self::Farm,
+        Self::Outfitter,
+    ];
+
+    /// Berths with doors; they come first in [`DockKind::berths`].
+    pub fn bays(self) -> usize {
+        self.berths()
+            .iter()
+            .filter(|berth| berth.door.is_some())
+            .count()
+    }
+
     pub fn berths(self) -> &'static [Berth] {
         match self {
             Self::Amboss => &AMBOSS_BERTHS,
             Self::Salvage => &SALVAGE_BERTHS,
+            Self::Trade => &data::TRADE_BERTHS,
+            Self::Refinery => &data::REFINERY_BERTHS,
+            Self::Industry => &data::INDUSTRY_BERTHS,
+            Self::Depot => &data::DEPOT_BERTHS,
+            Self::Habitat => &data::HABITAT_BERTHS,
+            Self::Guard => &data::GUARD_BERTHS,
+            Self::Headquarters => &data::HEADQUARTERS_BERTHS,
+            Self::Farm => &data::FARM_BERTHS,
+            Self::Outfitter => &data::OUTFITTER_BERTHS,
         }
     }
 
@@ -120,6 +164,15 @@ impl DockKind {
         match self {
             Self::Amboss => &AMBOSS_HULL,
             Self::Salvage => &SALVAGE_HULL,
+            Self::Trade => &data::TRADE_HULL,
+            Self::Refinery => &data::REFINERY_HULL,
+            Self::Industry => &data::INDUSTRY_HULL,
+            Self::Depot => &data::DEPOT_HULL,
+            Self::Habitat => &data::HABITAT_HULL,
+            Self::Guard => &data::GUARD_HULL,
+            Self::Headquarters => &data::HEADQUARTERS_HULL,
+            Self::Farm => &data::FARM_HULL,
+            Self::Outfitter => &data::OUTFITTER_HULL,
         }
     }
 
@@ -127,6 +180,15 @@ impl DockKind {
         match self {
             Self::Amboss => "Amboss",
             Self::Salvage => "Bergungsstation",
+            Self::Trade => "Handelszentrum",
+            Self::Refinery => "Raffinerie",
+            Self::Industry => "Industriewerk",
+            Self::Depot => "Versorgungsdepot",
+            Self::Habitat => "Habitat",
+            Self::Guard => "Wache",
+            Self::Headquarters => "Hauptquartier",
+            Self::Farm => "Farm",
+            Self::Outfitter => "Ausstatter",
         }
     }
 }
@@ -166,7 +228,7 @@ pub struct DockSite {
     pub phase: DockPhase,
     pub berth: usize,
     /// How far the doors of each bay are open, `0..=1`.
-    pub doors: [f32; 4],
+    pub doors: [f32; MAX_DOORS],
     /// How far clamps and airlock are out, `0..=1`.
     pub reach: f32,
     /// Speed along the guided path.
@@ -182,7 +244,7 @@ impl DockSite {
             yaw: 0.0,
             phase: DockPhase::Free,
             berth: 0,
-            doors: [0.0; 4],
+            doors: [0.0; MAX_DOORS],
             reach: 0.0,
             speed: 0.0,
         }
@@ -413,8 +475,9 @@ pub(crate) fn fly_dock(world: &mut World, ship: Entity, delta: f32) -> bool {
             site.phase,
             DockPhase::Assigned | DockPhase::Aligning | DockPhase::Entering | DockPhase::Leaving
         );
-        // The first two doors belong to the bays.
-        for (door, opening) in site.doors.iter_mut().enumerate().take(2) {
+        // The doors behind those of the bays belong to the pod beam.
+        let bays = site.kind.bays();
+        for (door, opening) in site.doors.iter_mut().enumerate().take(bays) {
             let target = if open && berth.door == Some(door) {
                 1.0
             } else {

@@ -57,7 +57,7 @@ fn there_and_back(world: &mut World, player: Entity) -> &'static Berth {
         step(world);
     }
     assert!(local(world, player).distance(berth.rest) < 0.1);
-    assert_eq!(site(world, player).doors, [0.0; 4]);
+    assert_eq!(site(world, player).doors, [0.0; MAX_DOORS]);
     assert_eq!(
         site(world, player).reach,
         if berth.clamps { 1.0 } else { 0.0 }
@@ -129,4 +129,20 @@ fn a_far_request_is_ignored_and_an_assigned_berth_can_be_cancelled() {
     assert_eq!(site(&world, player).phase, DockPhase::Assigned);
     press_e(&mut world);
     assert_eq!(site(&world, player).phase, DockPhase::Free);
+}
+
+#[test]
+fn every_berth_of_every_station_can_be_flown() {
+    for kind in DockKind::ALL.into_iter().skip(2) {
+        for (index, wanted) in kind.berths().iter().enumerate() {
+            // A little further out than the approach point, along the way in.
+            let out = (wanted.approach - wanted.rest).normalize() * 5.0;
+            let (mut world, player) = ship_near(kind, wanted.approach + out);
+            if wanted.class == ShipClassId::Hauler {
+                world.get_mut::<ShipState>(player).unwrap().class = &HAULER_SHIP_CLASS;
+            }
+            let berth = there_and_back(&mut world, player);
+            assert_eq!(berth, wanted, "{kind:?} berth {index}");
+        }
+    }
 }

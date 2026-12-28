@@ -1,6 +1,6 @@
 # Stationsdesign
 
-- **Status:** Designvorschlag. Gebaut ist nur die Bergungsstation (`design.md` §4.15), in ihrem heutigen Stand mit zwei Buchten und ohne Türme.
+- **Status:** Gebaut sind die Bergungsstation (`design.md` §4.15, zwei Buchten, ohne Türme) und die Standorte C, D und F bis L als Modelle mit andockbaren Buchten und Armen. Werft (B) und Förderstationen (E) sind Entwurf. Türme sind nur Fassungen; Containerplätze und Projektoren an den Stationen sind noch ohne Funktion.
 - **Rollen:** [Stationskatalog](station-catalog.md). **Waren:** [Handels- und Produktionskonzept](trade-concept.md).
 
 ## 1. Regeln für Buchten und Docks
@@ -16,7 +16,7 @@
 - **Ablegen:** Erst wird das Modell geladen, dann öffnen die Tore.
 - **Dockarm:** Schiffe außen am Arm bleiben sichtbar. Schiffe der Klassen M und L docken immer außen.
 - **Buchten** (Klasse S): Öffnung `30 × 9`, Tiefe `34`, je zwei nebeneinander, Deckabstand `16`, waagerechter Einflug.
-- **Stand heute:** Öffnung `31 × 11`, das Schiff bleibt sichtbar. Amboss und Bergungsstation müssen dafür angepasst werden.
+- **Stand heute:** Die neun neuen Standorte haben `30 × 9`, Amboss und Bergungsstation noch `31 × 11`. In jeder Bucht wird das Schiff bei geschlossenen Toren nicht mehr gezeichnet.
 
 ## 2. Turmhardpoints
 
@@ -281,8 +281,17 @@ Die Waffenwerte stehen im [universellen Waffenkatalog](universal-loadouts.md). H
 - **Docks:** Schwalbe, Storch und Habicht nutzen die Buchten, Kranich und Albatros die Arme. Der Albatros ist `190` lang; C und H brauchen dafür je einen Linerarm von mindestens `200`.
 - **Schiffe:** [Schiffsmodelle](ship-models.md).
 
-## 6. Offene technische Punkte
+## 6. Gebaute Modelle
 
-- Das Dock-System rechnet mit zwei Buchten und einer Kapselbucht je Station; mehr Buchten erweitern es samt Speicherstand.
-- Entladen angedockter Schiffsmodelle ist noch nicht umgesetzt.
+- Je Station ein Modul unter `scripts/blender/v3/stations/`; `common.py` liefert Buchten, Arme, Turmfassungen, Containerplätze und prüft, dass nichts eine Einflugschneise oder einen Liegeplatz versperrt.
+- `scripts/blender/export_station_layouts.py` erzeugt daraus die Andockdaten `crates/simulation/src/station_data.rs`.
+- Wo die Maße oder Turmpositionen oben nicht in das Modell passten (Überschneidung mit Körper, Bucht oder Liegeplatz), gilt das `LAYOUT` im Modul.
+- Die Wache hat ihren dritten Arm nach `−X` unter dem Block statt nach hinten.
+- Im Spiel stehen die neun Stationen auf einem Ring mit Radius `1400` um den Start; der Sektor ist dafür auf `±2000` vergrößert.
+
+## 7. Offene technische Punkte
+
+- Containerlieferung an Stationen (Einziehen, Lagerbestand, Gutschrift) ist noch nicht umgesetzt.
+- Der Ring des Habitats dreht sich noch nicht.
+- Kollisionsboxen bilden Ausleger und andere dünne Anbauten nicht ab.
 - Ohne NPC-Verkehr stehen die meisten Buchten leer.

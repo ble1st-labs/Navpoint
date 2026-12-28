@@ -22,7 +22,7 @@ pub(crate) fn switch_ship(world: &mut World) -> Option<Entity> {
     let docks = world.get::<Docks>(old).cloned().map(|mut docks| {
         for site in &mut docks.sites {
             site.phase = DockPhase::Free;
-            site.doors = [0.0; 4];
+            site.doors = [0.0; navpoint_simulation::MAX_DOORS];
             site.reach = 0.0;
             site.speed = 0.0;
         }

@@ -18,6 +18,7 @@ pub mod shields;
 pub mod showroom;
 mod showroom_data;
 pub mod state;
+mod station_data;
 pub mod station_modules;
 pub mod turrets;
 pub mod weapon_geometry;
@@ -29,7 +30,7 @@ pub use containers::*;
 pub use definitions::*;
 pub use docking::{
     BAY_Z, Berth, DockKind, DockPhase, DockSite, Docks, GUIDE_CAPTURE_RANGE, GUIDE_REQUEST_RANGE,
-    spawn_dock,
+    MAX_DOORS, spawn_dock,
 };
 pub use energy::*;
 pub use escape_pods::*;
