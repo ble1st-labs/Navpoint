@@ -64,9 +64,9 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 2,
-        "LOD0": 19,
-        "LOD1": 19,
-        "LOD2": 19
+        "LOD0": 18,
+        "LOD1": 18,
+        "LOD2": 18
       },
       "source": "assets/blender/multirole_ships/ship.concept.13.wechselwerk.blend",
       "triangles": {
@@ -85,7 +85,7 @@
         "LOD0": {
           "max": [
             19.030000686645508,
-            12.032840728759766,
+            11.503399848937988,
             56.45640182495117
           ],
           "min": [
@@ -97,7 +97,7 @@
         "LOD1": {
           "max": [
             19.030000686645508,
-            12.032840728759766,
+            11.503399848937988,
             56.45640182495117
           ],
           "min": [
@@ -109,7 +109,7 @@
         "LOD2": {
           "max": [
             19.030000686645508,
-            12.032840728759766,
+            11.503399848937988,
             56.45640182495117
           ],
           "min": [
@@ -148,9 +148,9 @@
       },
       "source": "assets/blender/multirole_ships/ship.concept.14.allrounder.blend",
       "triangles": {
-        "LOD0": 5474,
-        "LOD1": 2286,
-        "LOD2": 1574
+        "LOD0": 5472,
+        "LOD1": 2284,
+        "LOD2": 1572
       }
     }
   ],
@@ -833,7 +833,7 @@
     "ship.concept.14.allrounder: LOD2 exported",
     "ship.concept.14.allrounder: strictly decreasing positive LOD triangle counts",
     "ship.concept.14.allrounder: primary output/content_hash",
-    "ship.concept.14.allrounder: LOD0 within job working budget (600, 8100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5474 (graybox deviations are reported, not hidden)",
+    "ship.concept.14.allrounder: LOD0 within job working budget (600, 8100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5472 (graybox deviations are reported, not hidden)",
     "ship.concept.14.allrounder: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.14.allrounder: collision is coarser than visible LOD0",
     "ship.concept.14.allrounder: job-required source assembly LOD0/HULL__MainBody",
@@ -1408,14 +1408,14 @@
     "multirole_ships: exactly one referenced editable .blend per asset and no extras",
     "multirole_ships: no unreferenced/missing previews; extra=[], missing=[]",
     "git: branch name available",
-    "git: diff --check",
-    "git: no new binary files outside assets/: []",
-    "repository: no Blender backups/temp/caches: []"
+    "git: diff --check"
   ],
   "device_tested": false,
   "errors": [
     "multirole_ships: verification_files reference existing reports only: {'automated': 'assets/manifest.d/multirole_ships/verification.json', 'persistent_sources': 'assets/manifest.d/multirole_ships/source-verification.json', 'visual_self_review': 'assets/manifest.d/multirole_ships/visual-review.json'}",
-    "git: no simulation crate changes"
+    "git: no simulation crate changes",
+    "git: no new binary files outside assets/: ['scripts/blender/jobs/__pycache__/capsules.cpython-314.pyc']",
+    "repository: no Blender backups/temp/caches: ['/home/gerd/Navpoint/scripts/blender/jobs/__pycache__']"
   ],
   "group": "multirole_ships",
   "runtime_verified": false,
@@ -1427,9 +1427,9 @@
       "LOD2": 1418
     },
     "ship.concept.14.allrounder": {
-      "LOD0": 5474,
-      "LOD1": 2286,
-      "LOD2": 1574
+      "LOD0": 5472,
+      "LOD1": 2284,
+      "LOD2": 1572
     }
   },
   "validator": "scripts/blender/validate.py",

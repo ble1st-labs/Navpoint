@@ -36,6 +36,9 @@ pub const HOME_SECTOR: u32 = 0;
 pub const BLUE_SECTOR: u32 = 1;
 /// Sector id of the third sector (two stations, one patrol NPC, triangle links).
 pub const AMBER_SECTOR: u32 = 2;
+/// Sector id of the fourth sector: the large fleet showroom where all 33
+/// released ship assets are lined up by size.  No NPC navigation ever leads here.
+pub const SHOWROOM_SECTOR: u32 = 3;
 
 /// Default trigger radius of a prototype jumpgate.
 pub const GATE_TRIGGER_RADIUS: f32 = 60.0;
@@ -91,6 +94,7 @@ pub const fn sector_name(id: u32) -> &'static str {
         HOME_SECTOR => "HOME",
         BLUE_SECTOR => "BLUE",
         AMBER_SECTOR => "AMBER",
+        SHOWROOM_SECTOR => "FLEET",
         _ => "UNKNOWN",
     }
 }
@@ -339,7 +343,7 @@ const HOME_NPCS: [NpcSpec; 2] = [
     },
 ];
 
-const HOME_GATES: [GateSpec; 2] = [
+const HOME_GATES: [GateSpec; 3] = [
     GateSpec {
         position: Vec3::new(420.0, 0.0, 420.0),
         target_sector: BLUE_SECTOR,
@@ -348,7 +352,18 @@ const HOME_GATES: [GateSpec; 2] = [
         position: Vec3::new(-420.0, 0.0, 420.0),
         target_sector: AMBER_SECTOR,
     },
+    GateSpec {
+        position: Vec3::new(0.0, 0.0, 420.0),
+        target_sector: SHOWROOM_SECTOR,
+    },
 ];
+
+/// Return gate in the fleet showroom sector, placed well aft of the `Z = 0`
+/// lineup so bow and stern of every displayed ship stay completely clear.
+const SHOWROOM_GATES: [GateSpec; 1] = [GateSpec {
+    position: crate::showroom::SHOWROOM_RETURN_GATE_POSITION,
+    target_sector: HOME_SECTOR,
+}];
 
 /// The second sector: exactly one blue station and gates to home and amber.
 const BLUE_STATIONS: [StationSpec; 1] = [StationSpec {
@@ -571,11 +586,15 @@ fn pack_asteroids(world: &mut World) -> Vec<StoredAsteroid> {
 }
 
 /// Save the currently resident sector's mutable content into [`SectorStore`]
-/// before despawning it.
+/// before despawning it.  [`SHOWROOM_SECTOR`] is a static display sector and
+/// is never archived as a simulated gameplay sector.
 fn archive_current_sector(world: &mut World) {
     let Some(sector) = world.get_resource::<TestSector>().cloned() else {
         return;
     };
+    if sector.id == SHOWROOM_SECTOR {
+        return;
+    }
     let asteroids = pack_asteroids(world);
     if sector.stations.is_empty() && sector.npcs.is_empty() && asteroids.is_empty() {
         return;
@@ -632,6 +651,11 @@ fn despawn_sector_content(world: &mut World) {
         query.iter(world).collect::<Vec<_>>()
     };
     content.extend(asteroid_entities);
+    let showroom_entities = {
+        let mut query = world.query_filtered::<Entity, With<crate::ShowroomShip>>();
+        query.iter(world).collect::<Vec<_>>()
+    };
+    content.extend(showroom_entities);
     for entity in content.iter().copied() {
         if let Ok(entity_mut) = world.get_entity_mut(entity) {
             entity_mut.despawn();
@@ -697,7 +721,13 @@ pub fn load_sector(world: &mut World, id: u32) {
         (default_is_planet_sector(id), stations, npcs)
     };
     let gates = spawn_gates_for_sector(world, id);
+    if id == SHOWROOM_SECTOR {
+        crate::spawn_showroom_ships(world);
+    }
 
+    world.insert_resource(crate::SectorBounds {
+        half_extents: crate::sector_bounds_half_extents(id),
+    });
     world.insert_resource(TestSector {
         id,
         player,
@@ -1904,6 +1934,16 @@ pub fn gate_target_sectors(id: u32) -> Vec<u32> {
     gate_specs(id).iter().map(|g| g.target_sector).collect()
 }
 
+/// Connected sector IDs eligible for autonomous NPC navigation.  Excludes
+/// [`SHOWROOM_SECTOR`] so no NPC trader, miner, or roamer ever jumps there.
+pub fn npc_gate_target_sectors(id: u32) -> Vec<u32> {
+    gate_specs(id)
+        .iter()
+        .map(|g| g.target_sector)
+        .filter(|&target| target != SHOWROOM_SECTOR)
+        .collect()
+}
+
 fn step_roamers_for_jump(
     world: &mut World,
     sector: &TestSector,
@@ -1972,6 +2012,7 @@ fn gate_specs(id: u32) -> &'static [GateSpec] {
         HOME_SECTOR => &HOME_GATES,
         BLUE_SECTOR => &BLUE_GATES,
         AMBER_SECTOR => &AMBER_GATES,
+        SHOWROOM_SECTOR => &SHOWROOM_GATES,
         _ => &[],
     }
 }

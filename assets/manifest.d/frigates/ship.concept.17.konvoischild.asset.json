@@ -16,21 +16,21 @@
         -1.0
       ],
       "local_position": [
-        -6.48,
-        8.532,
-        47.52
+        -12.366,
+        13.095,
+        14.85
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.7071067690849304,
+        0.7071067690849304
       ],
       "parent": "ASSET__ship.concept.17.konvoischild",
       "role": "anchor",
       "separation_direction": [
+        -1.0,
         0.0,
-        1.0,
         0.0
       ],
       "separation_status": "preliminary_graybox_review_not_simulation",
@@ -50,21 +50,21 @@
         -1.0
       ],
       "local_position": [
-        6.48,
-        8.532,
-        47.52
+        12.366,
+        13.095,
+        14.85
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.7071067690849304,
+        0.7071067690849304
       ],
       "parent": "ASSET__ship.concept.17.konvoischild",
       "role": "anchor",
       "separation_direction": [
-        0.0,
         1.0,
+        0.0,
         0.0
       ],
       "separation_status": "preliminary_graybox_review_not_simulation",
@@ -88,22 +88,22 @@
       "LOD0": {
         "base_bounds": {
           "max": [
-            27.337499618530273,
+            27.202499389648438,
             25.09872055053711,
             90.9197998046875
           ],
           "min": [
-            -27.337499618530273,
+            -27.202499389648438,
             -6.885000228881836,
             -79.91999816894531
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 179,
+        "contact_edges": 181,
         "contact_kind_counts": {
-          "embedded_volume": 11,
+          "embedded_volume": 12,
           "surface_contact": 6,
-          "surface_intersection": 162
+          "surface_intersection": 163
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -116,22 +116,22 @@
       "LOD1": {
         "base_bounds": {
           "max": [
-            27.337499618530273,
+            27.202499389648438,
             25.09872055053711,
             90.9197998046875
           ],
           "min": [
-            -27.337499618530273,
+            -27.202499389648438,
             -6.885000228881836,
             -79.91999816894531
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 154,
+        "contact_edges": 151,
         "contact_kind_counts": {
           "embedded_volume": 10,
           "surface_contact": 6,
-          "surface_intersection": 138
+          "surface_intersection": 135
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -144,22 +144,22 @@
       "LOD2": {
         "base_bounds": {
           "max": [
-            27.337499618530273,
+            27.202499389648438,
             25.09872055053711,
             90.9197998046875
           ],
           "min": [
-            -27.337499618530273,
+            -27.202499389648438,
             -6.885000228881836,
             -79.91999816894531
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 75,
+        "contact_edges": 73,
         "contact_kind_counts": {
-          "embedded_volume": 2,
+          "embedded_volume": 3,
           "surface_contact": 2,
-          "surface_intersection": 71
+          "surface_intersection": 68
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -177,48 +177,48 @@
   "bounds": {
     "COLLISION": {
       "max": [
-        27.417499542236328,
+        27.270000457763672,
         25.650001525878906,
         90.99980163574219
       ],
       "min": [
-        -27.417499542236328,
+        -27.270000457763672,
         -8.369999885559082,
         -84.375
       ]
     },
     "LOD0": {
       "max": [
-        27.337499618530273,
+        27.202499389648438,
         25.09872055053711,
         90.9197998046875
       ],
       "min": [
-        -27.337499618530273,
+        -27.202499389648438,
         -6.885000228881836,
         -79.91999816894531
       ]
     },
     "LOD1": {
       "max": [
-        27.337499618530273,
+        27.202499389648438,
         25.09872055053711,
         90.9197998046875
       ],
       "min": [
-        -27.337499618530273,
+        -27.202499389648438,
         -6.885000228881836,
         -79.91999816894531
       ]
     },
     "LOD2": {
       "max": [
-        27.337499618530273,
+        27.202499389648438,
         25.09872055053711,
         90.9197998046875
       ],
       "min": [
-        -27.337499618530273,
+        -27.202499389648438,
         -6.885000228881836,
         -79.91999816894531
       ]
@@ -244,22 +244,22 @@
         "LOD0": {
           "base_bounds": {
             "max": [
-              27.337499618530273,
+              27.202499389648438,
               25.09872055053711,
               90.9197998046875
             ],
             "min": [
-              -27.337499618530273,
+              -27.202499389648438,
               -6.885000228881836,
               -79.91999816894531
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 179,
+          "contact_edges": 181,
           "contact_kind_counts": {
-            "embedded_volume": 11,
+            "embedded_volume": 12,
             "surface_contact": 6,
-            "surface_intersection": 162
+            "surface_intersection": 163
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -272,22 +272,22 @@
         "LOD1": {
           "base_bounds": {
             "max": [
-              27.337499618530273,
+              27.202499389648438,
               25.09872055053711,
               90.9197998046875
             ],
             "min": [
-              -27.337499618530273,
+              -27.202499389648438,
               -6.885000228881836,
               -79.91999816894531
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 154,
+          "contact_edges": 151,
           "contact_kind_counts": {
             "embedded_volume": 10,
             "surface_contact": 6,
-            "surface_intersection": 138
+            "surface_intersection": 135
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -300,22 +300,22 @@
         "LOD2": {
           "base_bounds": {
             "max": [
-              27.337499618530273,
+              27.202499389648438,
               25.09872055053711,
               90.9197998046875
             ],
             "min": [
-              -27.337499618530273,
+              -27.202499389648438,
               -6.885000228881836,
               -79.91999816894531
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 75,
+          "contact_edges": 73,
           "contact_kind_counts": {
-            "embedded_volume": 2,
+            "embedded_volume": 3,
             "surface_contact": 2,
-            "surface_intersection": 71
+            "surface_intersection": 68
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -333,8 +333,8 @@
     },
     "clearance": {
       "direction_root_local": [
+        -1.0,
         0.0,
-        1.0,
         0.0
       ],
       "errors": [],
@@ -350,23 +350,23 @@
           -33.75
         ],
         "ship.concept.17.konvoischild.T.0": [
-          -19.98,
-          9.855,
+          -26.595,
+          2.43,
           30.24
         ],
         "ship.concept.17.konvoischild.T.1": [
-          19.98,
-          9.855,
+          26.595,
+          2.43,
           30.24
         ],
         "ship.concept.17.konvoischild.T.2": [
-          -19.98,
-          9.855,
+          -26.595,
+          2.43,
           6.48
         ],
         "ship.concept.17.konvoischild.T.3": [
-          19.98,
-          9.855,
+          26.595,
+          2.43,
           6.48
         ],
         "ship.concept.17.konvoischild.T.4": [
@@ -476,8 +476,8 @@
         {
           "fraction": 0.25,
           "offset_root_local": [
+            -4.0,
             0.0,
-            4.0,
             0.0
           ],
           "overlap_count": 0
@@ -485,8 +485,8 @@
         {
           "fraction": 0.5,
           "offset_root_local": [
+            -8.0,
             0.0,
-            8.0,
             0.0
           ],
           "overlap_count": 0
@@ -494,8 +494,8 @@
         {
           "fraction": 0.75,
           "offset_root_local": [
+            -12.0,
             0.0,
-            12.0,
             0.0
           ],
           "overlap_count": 0
@@ -503,8 +503,8 @@
         {
           "fraction": 1.0,
           "offset_root_local": [
+            -16.0,
             0.0,
-            16.0,
             0.0
           ],
           "overlap_count": 0
@@ -517,12 +517,12 @@
       "attached": {
         "bounds": {
           "max": [
-            27.417499542236328,
+            27.270000457763672,
             25.650001525878906,
             90.99980163574219
           ],
           "min": [
-            -27.417499542236328,
+            -27.270000457763672,
             -8.369999885559082,
             -84.375
           ]
@@ -542,12 +542,12 @@
       "separated": {
         "bounds": {
           "max": [
-            27.417499542236328,
+            27.270000457763672,
             25.650001525878906,
             90.99980163574219
           ],
           "min": [
-            -27.417499542236328,
+            -27.270000457763672,
             -8.369999885559082,
             -84.375
           ]
@@ -612,22 +612,22 @@
         "LOD0": {
           "base_bounds": {
             "max": [
-              27.337499618530273,
+              27.202499389648438,
               25.09872055053711,
               90.9197998046875
             ],
             "min": [
-              -27.337499618530273,
+              -27.202499389648438,
               -6.885000228881836,
               -79.91999816894531
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 117,
+          "contact_edges": 118,
           "contact_kind_counts": {
             "embedded_volume": 11,
             "surface_contact": 2,
-            "surface_intersection": 104
+            "surface_intersection": 105
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -640,22 +640,22 @@
         "LOD1": {
           "base_bounds": {
             "max": [
-              27.337499618530273,
+              27.202499389648438,
               25.09872055053711,
               90.9197998046875
             ],
             "min": [
-              -27.337499618530273,
+              -27.202499389648438,
               -6.885000228881836,
               -79.91999816894531
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 103,
+          "contact_edges": 101,
           "contact_kind_counts": {
-            "embedded_volume": 9,
+            "embedded_volume": 10,
             "surface_contact": 2,
-            "surface_intersection": 92
+            "surface_intersection": 89
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -668,22 +668,22 @@
         "LOD2": {
           "base_bounds": {
             "max": [
-              27.337499618530273,
+              27.202499389648438,
               25.09872055053711,
               90.9197998046875
             ],
             "min": [
-              -27.337499618530273,
+              -27.202499389648438,
               -6.885000228881836,
               -79.91999816894531
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 51,
+          "contact_edges": 49,
           "contact_kind_counts": {
-            "embedded_volume": 2,
+            "embedded_volume": 3,
             "surface_contact": 2,
-            "surface_intersection": 47
+            "surface_intersection": 44
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -738,16 +738,16 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/frigates/ship.concept.17.konvoischild_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "7760b1743b706b1687ae11f7404e523e3dc251decc26f08ff99f95e54cc7ac6b",
+    "sha256": "cce3dd261866cebd07571d89890759658498edb23f5fe9c63cc7f47a3eac4980",
     "triangles": 36
   },
-  "content_hash": "1d3c7268b1402a1fe6fef12690f8e3f46e9a88d2c6cb6b68c281c4ec81f9454d",
+  "content_hash": "70d13b4b93df2741e3c1c9a3b08c07666794f668c43ed3dd07b269e666705c61",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
     "gameplay_values_inferred_from_optics": false,
     "notes": [
-      "Individuelles Design (B - Bogenpanzer, Maßstab 2.7x -> 162.0u): 60u Aegis-Eskortfregatte mit Radarpyramide, Vorderdeck-Startern und Schulter-Sponson-Türmen.",
+      "Individuelles Design (B - Bogenpanzer, Maßstab 2.7x -> 162.0u): 60u Aegis-Eskortfregatte mit Radarpyramide, Vorderdeck-Startern und 90°-Seitensponson-Punktverteidigung.",
       "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
       "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
     ]
@@ -768,15 +768,15 @@
         -1.0
       ],
       "local_position": [
-        -19.98,
-        9.855,
+        -26.595,
+        2.43,
         30.24
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -795,15 +795,15 @@
         -1.0
       ],
       "local_position": [
-        19.98,
-        9.855,
+        26.595,
+        2.43,
         30.24
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -822,15 +822,15 @@
         -1.0
       ],
       "local_position": [
-        -19.98,
-        9.855,
+        -26.595,
+        2.43,
         6.48
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -849,15 +849,15 @@
         -1.0
       ],
       "local_position": [
-        19.98,
-        9.855,
+        26.595,
+        2.43,
         6.48
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -1036,23 +1036,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/frigates/ship.concept.17.konvoischild.lod0.glb",
-      "sha256": "1d3c7268b1402a1fe6fef12690f8e3f46e9a88d2c6cb6b68c281c4ec81f9454d",
-      "triangles": 7104,
-      "vertices": 3740
+      "sha256": "70d13b4b93df2741e3c1c9a3b08c07666794f668c43ed3dd07b269e666705c61",
+      "triangles": 7136,
+      "vertices": 3756
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/frigates/ship.concept.17.konvoischild.lod1.glb",
-      "sha256": "df1cf9b43574fea8f4bda41c3a2c06ac4a30bcaac6ef15b7fcf8dd56376d0ecf",
-      "triangles": 3104,
-      "vertices": 1712
+      "sha256": "8f12cc9bd80b75048ba65a2d78d8a7057f8d6d42da1a4f288a9f083b5758bc6d",
+      "triangles": 3128,
+      "vertices": 1724
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/frigates/ship.concept.17.konvoischild.lod2.glb",
-      "sha256": "b5bb29b0d2394c04597024437a8435cd8fcbc7d759b3454f4626a39c7a494c7d",
-      "triangles": 2208,
-      "vertices": 1208
+      "sha256": "4355eee7194a15889f20fc29cd7ae55eadb0e99a995317508071e5ebc6889e41",
+      "triangles": 2232,
+      "vertices": 1220
     }
   },
   "materials": {
@@ -1099,14 +1099,6 @@
         "roughness": 0.55
       },
       {
-        "base_color_hex": "#E4E6EE",
-        "emission_strength": 0.0,
-        "metallic": 0.35,
-        "name": "NP_PearlWhite",
-        "role": "pearl",
-        "roughness": 0.3
-      },
-      {
         "base_color_hex": "#1F5B78",
         "emission_strength": 0.28,
         "metallic": 0.55,
@@ -1131,46 +1123,46 @@
   "output": "assets/runtime/frigates/ship.concept.17.konvoischild.lod0.glb",
   "outputs": [
     {
-      "bytes": 407244,
+      "bytes": 409640,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/frigates/ship.concept.17.konvoischild.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 37,
-      "sha256": "1d3c7268b1402a1fe6fef12690f8e3f46e9a88d2c6cb6b68c281c4ec81f9454d",
+      "sha256": "70d13b4b93df2741e3c1c9a3b08c07666794f668c43ed3dd07b269e666705c61",
       "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
       "source_part_count": 106
     },
     {
-      "bytes": 187900,
+      "bytes": 189964,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/frigates/ship.concept.17.konvoischild.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 37,
-      "sha256": "df1cf9b43574fea8f4bda41c3a2c06ac4a30bcaac6ef15b7fcf8dd56376d0ecf",
+      "sha256": "8f12cc9bd80b75048ba65a2d78d8a7057f8d6d42da1a4f288a9f083b5758bc6d",
       "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
       "source_part_count": 92
     },
     {
-      "bytes": 138216,
+      "bytes": 140112,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/frigates/ship.concept.17.konvoischild.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 29,
-      "sha256": "b5bb29b0d2394c04597024437a8435cd8fcbc7d759b3454f4626a39c7a494c7d",
+      "sha256": "4355eee7194a15889f20fc29cd7ae55eadb0e99a995317508071e5ebc6889e41",
       "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
       "source_part_count": 58
     },
     {
-      "bytes": 5820,
+      "bytes": 6056,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/frigates/ship.concept.17.konvoischild_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 3,
-      "sha256": "7760b1743b706b1687ae11f7404e523e3dc251decc26f08ff99f95e54cc7ac6b",
+      "sha256": "cce3dd261866cebd07571d89890759658498edb23f5fe9c63cc7f47a3eac4980",
       "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
       "source_part_count": 3
     }
@@ -1178,12 +1170,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 243525,
+      "bytes": 241973,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.three_quarter.png",
       "review_state": "attached",
-      "sha256": "c96ac644582a37391aa1cdfc88d0c3d0dda98193c0d1d109820a712668e9c71d",
+      "sha256": "c4bd8858e2e14266e2c758fb7ea3b20ebb407bbc7943dbc4a1cccd696ec86157",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1193,12 +1185,12 @@
       "width": 640
     },
     {
-      "bytes": 213345,
+      "bytes": 213804,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.side.png",
       "review_state": "attached",
-      "sha256": "1b1c55ba2f788dfd519ab14f68d44b27e61b0913235c5b31340755be7f236f5a",
+      "sha256": "8b866180a9f581eb9ca3e33228ffd050445b0ab0378f6bdaaddd6e95f145b8cb",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1208,13 +1200,13 @@
       "width": 640
     },
     {
-      "bytes": 563764,
+      "bytes": 542758,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "e261b6c2f84b50edda43689d78fca62c70bc863cc9f02ab326ff5c3dc5330ac0",
+      "sha256": "6614831b108b6054224c04d92c40596a0e384e2b0183a142a73b7df94ada69ca",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1224,12 +1216,12 @@
       "width": 768
     },
     {
-      "bytes": 314240,
+      "bytes": 313316,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "574cbcc83ba25052b44c52affebf05062048175f3483d701a39b137e89351175",
+      "sha256": "e6a4274e82b48431412fbe6a9c0e207b440232e0ad6a7c7cfc5750e65d1ddf90",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1239,13 +1231,13 @@
       "width": 768
     },
     {
-      "bytes": 203795,
+      "bytes": 205325,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.debug_collision.png",
       "review_state": "attached",
-      "sha256": "38f8c9470d440936c762f616772f8bff376173fa0cf00315c612a348d2494b84",
+      "sha256": "631961d989a16ade85945161c1252ddaed7f8cd9820c4b80fc53445ad20443bf",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1256,13 +1248,13 @@
       "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
     },
     {
-      "bytes": 200314,
+      "bytes": 201427,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.debug_collision_separated.png",
       "review_state": "separated",
-      "sha256": "99186d100f54198c4fe8c51f9792f030f538afa21a8fd9f1fd35423bf8895008",
+      "sha256": "25acdbef8e09be98514adc70a24d48400a91d9d05a1515d3fd3cc3fe26a4ee51",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1277,7 +1269,7 @@
         "E0",
         "E1"
       ],
-      "bytes": 265087,
+      "bytes": 265071,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
@@ -1295,7 +1287,7 @@
       "height": 480,
       "path": "assets/previews/frigates/ship.concept.17.konvoischild.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "55b47cd7cae29e9ae5b4ee289ea4cf40e176c3e2524422eeb160f41af2f907b5",
+      "sha256": "d5a27f60668ea47d4c66971cec99edfade0949892b67418560709705cd956f2a",
       "source": [
         "assets/blender/frigates/ship.concept.17.konvoischild.blend"
       ],
@@ -1511,26 +1503,26 @@
       "lods": {
         "LOD0": {
           "changed_targets": [
-            "LOD0__HULL__MainBody"
+            "LOD0__HULL__AegisBase"
           ],
           "targets": [
-            "LOD0__HULL__MainBody"
+            "LOD0__HULL__AegisBase"
           ]
         },
         "LOD1": {
           "changed_targets": [
-            "LOD1__HULL__MainBody"
+            "LOD1__HULL__AegisBase"
           ],
           "targets": [
-            "LOD1__HULL__MainBody"
+            "LOD1__HULL__AegisBase"
           ]
         },
         "LOD2": {
           "changed_targets": [
-            "LOD2__HULL__MainBody"
+            "LOD2__HULL__AegisBase"
           ],
           "targets": [
-            "LOD2__HULL__MainBody"
+            "LOD2__HULL__AegisBase"
           ]
         }
       },
@@ -1544,26 +1536,26 @@
       "lods": {
         "LOD0": {
           "changed_targets": [
-            "LOD0__HULL__MainBody"
+            "LOD0__HULL__AegisBase"
           ],
           "targets": [
-            "LOD0__HULL__MainBody"
+            "LOD0__HULL__AegisBase"
           ]
         },
         "LOD1": {
           "changed_targets": [
-            "LOD1__HULL__MainBody"
+            "LOD1__HULL__AegisBase"
           ],
           "targets": [
-            "LOD1__HULL__MainBody"
+            "LOD1__HULL__AegisBase"
           ]
         },
         "LOD2": {
           "changed_targets": [
-            "LOD2__HULL__MainBody"
+            "LOD2__HULL__AegisBase"
           ],
           "targets": [
-            "LOD2__HULL__MainBody"
+            "LOD2__HULL__AegisBase"
           ]
         }
       },
@@ -1668,7 +1660,7 @@
     "unapplied_recess_boolean_modifiers": 24,
     "unapplied_triangulate_modifiers": 317
   },
-  "source_sha256": "ca9d33e82009b7a8fc65a7f593b2d1a0e96c1167c5e26270952adc410c195c7b",
+  "source_sha256": "43cab94d997d4bc23f6971009c90c2ac43cdbe73c066e3eec29ed3b1b9acda6b",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

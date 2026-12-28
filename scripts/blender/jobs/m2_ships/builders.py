@@ -52,7 +52,7 @@ def build_standard(ctx):
         fc.mirror_prism(ctx, lod, "HULL__WingArmor", strake_pts, 0.42, 0.24, mat="olive", bevel=0.02)
 
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-            # Sculpted wingtip stabilizer pods (starboard carries F1 cleanly).
+            # Sculpted wingtip stabilizer pods (starboard carries F1; port carries matching sensor pod for visual symmetry).
             fc.loft(
                 ctx,
                 lod,
@@ -65,6 +65,8 @@ def build_standard(ctx):
                 mat="dark_steel",
                 bevel=0.025,
             )
+            if side < 0.0:
+                fc.cyl(ctx, lod, "HULL__PortWingSensor", (-13.5, 0.0, 2.5), 0.36, 1.8, mat="olive", axis="Z", segments=8, radius_top=0.18)
             # Swept angled twin stern fins (signature Bogenpanzer silhouette) with red tips.
             fc.loft(
                 ctx,
@@ -97,16 +99,16 @@ def build_standard(ctx):
 
 
 def build_hauler(ctx):
-    """ship.m2.hauler (U - Used Universe): 66u sculpted industrial freighter, 8 pods, flat belly."""
+    """ship.m2.hauler (U - Used Universe): 66u sculpted industrial freighter, 8 pods, 2x 90° side casemates & side escape pods."""
     belly = -3.4
-    # Sweeping industrial hull: forward integrated cockpit brow at Z=-24..-16, flat 5.08u
-    # dorsal cargo/defense spine at Z=-12..+26 so hauler_external_defense (0, 5.05, 9.0) recesses flush!
+    # Sweeping industrial hull: forward flat-flank command brow at Z=-21..-15.5 (hx=6.3 for flush ±X side escape pods!),
+    # flat 5.08u dorsal cargo/defense spine at Z=-11..+25.2 so hauler_external_defense (0, 5.05, 9.0) recesses flush!
     hull = [
         fc.st(-30.0, -2.4, 1.8, 2.4, chamfer=0.75),
         fc.st(-25.5, belly, 3.4, 4.8, chamfer=1.15),
-        fc.st(-21.0, belly, 5.8, 5.9, chamfer=1.35),  # integrated forward command brow
-        fc.st(-15.5, belly, 5.7, 6.4, chamfer=1.40),
-        fc.st(-11.0, belly, 5.08, 6.7, chamfer=1.45),  # smooth transition to main spine (3x flush turrets)
+        fc.st(-21.0, belly, 5.8, 6.3, chamfer=1.15),  # integrated forward command brow (flat ±X wall for side pods)
+        fc.st(-15.5, belly, 5.7, 6.3, chamfer=1.15),
+        fc.st(-11.0, belly, 5.08, 6.7, chamfer=1.45),  # smooth transition to main spine
         fc.st(16.0, belly, 5.08, 6.7, chamfer=1.45),
         fc.st(25.2, belly, 5.08, 6.2, chamfer=1.35),
         fc.st(32.0, -2.9, 3.85, 5.0, chamfer=1.10),
@@ -118,32 +120,45 @@ def build_hauler(ctx):
         # Integrated sloped cockpit visor sculpted right into the forward brow.
         fc.integrated_visor(ctx, lod, "HULL__CockpitVisor", -25.4, -21.6, 3.45, 5.65, 2.4, 3.2, glass_mat="sensor", brow_mat="rust", style="industrial")
 
-        # Stepped rust dorsal spine armor ribs & industrial piping along deck (clear of all 3 turret bays).
+        # Stepped rust dorsal spine armor ribs & industrial piping along deck (clear of dorsal T0 at Z=9.0!).
         fc.armor_ribs(ctx, lod, "HULL__SpineRib", 5.06, [-10.5, -2.0, 3.0, 15.0, 25.4], 5.1, thickness=0.38, depth=1.35, mat="rust")
         fc.conduit_pair(ctx, lod, "HULL__DeckPipe", 4.35, 5.15, -10.5, 26.5, 0.34, mat="dark_steel", clamp_mat="hazard", clamps=5)
 
-        # 8 closed ribbed cargo pods (4 per flank) clamped in tension frames (clear above belly!).
-        pod_z = (-10.5, -2.5, 5.5, 13.5)
+        # 8 closed ribbed cargo pods (4 per flank) split cleanly around midship 90° side-turret casemate at Z=1.5!
+        pod_z = (-11.8, -5.0, 8.0, 14.8)
         for side, label in ((-1.0, "Port"), (1.0, "Stbd")):
-            fc.box(ctx, lod, f"HULL__CargoRail{label}", (side * 6.55, 0.45, 1.5), (1.9, 3.6, 32.5), mat="dark_steel", bevel=0.04)
+            fc.box(ctx, lod, f"HULL__CargoRail{label}", (side * 6.55, 0.45, 1.5), (1.9, 3.6, 34.5), mat="dark_steel", bevel=0.04)
+            # Heavy armored midship side-turret casemate projecting cleanly to X=±11.2 (29.12u scaled) at Y=1.0 (2.6u scaled),
+            # giving the 90° port/starboard turrets 100% clear ventral (-Y) & flank fire arcs above landing belly!
+            fc.loft(
+                ctx,
+                lod,
+                f"HULL__SideCasemate{label}",
+                [
+                    fc.st(-1.4, -1.65, 3.65, 2.55, cx=side * 8.65, chamfer=0.52),
+                    fc.st(4.4, -1.65, 3.65, 2.55, cx=side * 8.65, chamfer=0.52),
+                ],
+                mat="rust",
+                bevel=0.05,
+            )
             for idx, zc in enumerate(pod_z):
                 mat = "rust" if (idx + (0 if side < 0 else 1)) % 2 == 0 else "warm_grey"
-                fc.cyl(ctx, lod, f"HULL__CargoPod{label}_{idx}", (side * 8.65, 0.45, zc), 2.35, 6.8, mat=mat, axis="Z", segments=12)
+                fc.cyl(ctx, lod, f"HULL__CargoPod{label}_{idx}", (side * 8.65, 0.45, zc), 2.30, 5.8, mat=mat, axis="Z", segments=12)
                 if lod != "LOD2":
-                    for dz, btag in ((-2.2, "F"), (2.2, "A")):
-                        fc.cyl(ctx, lod, f"HULL__PodStrap{label}_{idx}_{btag}", (side * 8.65, 0.45, zc + dz), 2.52, 0.58, mat="dark_steel", axis="Z", segments=12)
-                    fc.box(ctx, lod, f"HULL__PodClamp{label}_{idx}", (side * 7.25, 0.45, zc), (2.4, 2.4, 1.4), mat="hazard")
+                    for dz, btag in ((-1.9, "F"), (1.9, "A")):
+                        fc.cyl(ctx, lod, f"HULL__PodStrap{label}_{idx}_{btag}", (side * 8.65, 0.45, zc + dz), 2.46, 0.52, mat="dark_steel", axis="Z", segments=12)
+                    fc.box(ctx, lod, f"HULL__PodClamp{label}_{idx}", (side * 7.25, 0.45, zc), (2.4, 2.4, 1.3), mat="hazard")
 
-            # Aft heavy side radiator banks + armored bumper fenders at bow.
-            fc.box(ctx, lod, f"HULL__BowBumper{label}", (side * 4.8, -0.6, -24.5), (1.6, 2.2, 6.8), mat="rust", bevel=0.04)
+            # Armored bumper fenders at bow (clear ahead of side escape pods at Z=-18.2).
+            fc.box(ctx, lod, f"HULL__BowBumper{label}", (side * 4.8, -0.6, -24.5), (1.6, 2.2, 5.6), mat="rust", bevel=0.04)
 
-        fc.radiator_bank(ctx, lod, "HULL__AftRad", 6.4, 0.8, 19.0, 29.5, 1.2, 2.4, count=5, fin_mat="dark_steel", base_mat="rust")
+        fc.radiator_bank(ctx, lod, "HULL__AftRad", 6.4, 0.8, 19.5, 29.5, 1.2, 2.4, count=5, fin_mat="dark_steel", base_mat="rust")
         fc.shrouded_engine_pair(ctx, lod, 5.2, 0.3, 34.0, 2.55, 8.2, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=14)
 
     fc.add_job_hardpoints(ctx, accent="hazard", scale=1.25)
     fc.col_box(ctx, "CoreHull", (0.0, 1.2, 3.5), (14.0, 9.6, 67.0))
     for side, label in ((-1.0, "Port"), (1.0, "Stbd")):
-        fc.col_box(ctx, f"Cargo_{label}", (side * 8.65, 0.45, 1.5), (5.2, 5.2, 32.0))
+        fc.col_box(ctx, f"Cargo_{label}", (side * 8.65, 0.45, 1.5), (5.4, 5.4, 34.5))
         fc.col_box(ctx, f"Engine_{label}", (side * 5.2, 0.3, 34.2), (6.0, 6.0, 9.2))
     caps.attach_ship_capsule(ctx)
     fc.ensure_col_bounds(ctx)

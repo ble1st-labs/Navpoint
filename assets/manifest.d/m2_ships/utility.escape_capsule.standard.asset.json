@@ -63,7 +63,7 @@
     "LOD0": {
       "max": [
         1.267199993133545,
-        0.7990000247955322,
+        0.7820000052452087,
         1.8568000793457031
       ],
       "min": [
@@ -75,7 +75,7 @@
     "LOD1": {
       "max": [
         1.267199993133545,
-        0.7990000247955322,
+        0.7820000052452087,
         1.715999960899353
       ],
       "min": [
@@ -87,7 +87,7 @@
     "LOD2": {
       "max": [
         1.267199993133545,
-        0.7990000247955322,
+        0.7820000052452087,
         1.715999960899353
       ],
       "min": [
@@ -120,7 +120,7 @@
           "base_bounds": {
             "max": [
               1.267199993133545,
-              0.7990000247955322,
+              0.7820000052452087,
               1.8568000793457031
             ],
             "min": [
@@ -130,10 +130,10 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 11,
+          "contact_edges": 12,
           "contact_kind_counts": {
             "surface_contact": 2,
-            "surface_intersection": 9
+            "surface_intersection": 10
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -141,13 +141,13 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 9
+          "visible_parts": 10
         },
         "LOD1": {
           "base_bounds": {
             "max": [
               1.267199993133545,
-              0.7990000247955322,
+              0.7820000052452087,
               1.715999960899353
             ],
             "min": [
@@ -157,9 +157,35 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 7,
+          "contact_edges": 9,
           "contact_kind_counts": {
             "surface_contact": 2,
+            "surface_intersection": 7
+          },
+          "disconnected_components": [],
+          "duplicate_groups": [],
+          "errors": [],
+          "non_manifold_meshes": [],
+          "semantic_errors": [],
+          "status": "passed",
+          "visible_parts": 7
+        },
+        "LOD2": {
+          "base_bounds": {
+            "max": [
+              1.267199993133545,
+              0.7820000052452087,
+              1.715999960899353
+            ],
+            "min": [
+              -1.267199993133545,
+              -0.36550000309944153,
+              -1.8480000495910645
+            ]
+          },
+          "connected_component_count": 1,
+          "contact_edges": 5,
+          "contact_kind_counts": {
             "surface_intersection": 5
           },
           "disconnected_components": [],
@@ -168,33 +194,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 6
-        },
-        "LOD2": {
-          "base_bounds": {
-            "max": [
-              1.267199993133545,
-              0.7990000247955322,
-              1.715999960899353
-            ],
-            "min": [
-              -1.267199993133545,
-              -0.36550000309944153,
-              -1.8480000495910645
-            ]
-          },
-          "connected_component_count": 1,
-          "contact_edges": 3,
-          "contact_kind_counts": {
-            "surface_intersection": 3
-          },
-          "disconnected_components": [],
-          "duplicate_groups": [],
-          "errors": [],
-          "non_manifold_meshes": [],
-          "semantic_errors": [],
-          "status": "passed",
-          "visible_parts": 4
+          "visible_parts": 5
         }
       },
       "schema_version": 1,
@@ -221,7 +221,7 @@
     "sha256": "2af43bb04f00d1979405b9c5f6f01bc5b4a501e488a9eddcbe168e998bd2e877",
     "triangles": 12
   },
-  "content_hash": "c0781098e1dfcf63780485baf9f14214e7eea240a4d272303f29ceae49f859c3",
+  "content_hash": "a0c0e6c35a798d2d9803111a429e0189a3ab76f2b50723b4baf81d92deff2ce4",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -246,23 +246,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod0.glb",
-      "sha256": "c0781098e1dfcf63780485baf9f14214e7eea240a4d272303f29ceae49f859c3",
-      "triangles": 684,
-      "vertices": 360
+      "sha256": "a0c0e6c35a798d2d9803111a429e0189a3ab76f2b50723b4baf81d92deff2ce4",
+      "triangles": 584,
+      "vertices": 312
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod1.glb",
-      "sha256": "88cf4e6c617b14c1dd41d459612452011da2ee72f05c69a107b0ec60f8fc66ce",
-      "triangles": 224,
-      "vertices": 124
+      "sha256": "c0d86a591e6cdf3e73376ea7f70ca69fac1dafab306d96a353df036cdebbcdd3",
+      "triangles": 204,
+      "vertices": 116
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod2.glb",
-      "sha256": "a11c3d5c575e50ce86775f5df4b8388bbf52a8bcdb6502fcf8d559ea65985bf6",
-      "triangles": 184,
-      "vertices": 100
+      "sha256": "371148a4e6a1d5471b433c2183ca6a39df5276b708f7ae580d050ad064d04387",
+      "triangles": 164,
+      "vertices": 92
     }
   },
   "materials": {
@@ -299,14 +299,6 @@
         "name": "NP_MilitaryOlive",
         "role": "olive",
         "roughness": 0.7
-      },
-      {
-        "base_color_hex": "#1F5B78",
-        "emission_strength": 0.28,
-        "metallic": 0.55,
-        "name": "NP_SensorGlass",
-        "role": "sensor",
-        "roughness": 0.14
       }
     ],
     "textures": [],
@@ -317,37 +309,37 @@
   "output": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod0.glb",
   "outputs": [
     {
-      "bytes": 48780,
+      "bytes": 40348,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 5,
-      "sha256": "c0781098e1dfcf63780485baf9f14214e7eea240a4d272303f29ceae49f859c3",
+      "runtime_mesh_nodes": 4,
+      "sha256": "a0c0e6c35a798d2d9803111a429e0189a3ab76f2b50723b4baf81d92deff2ce4",
       "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
-      "source_part_count": 9
+      "source_part_count": 10
     },
     {
-      "bytes": 18384,
+      "bytes": 16968,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "88cf4e6c617b14c1dd41d459612452011da2ee72f05c69a107b0ec60f8fc66ce",
+      "sha256": "c0d86a591e6cdf3e73376ea7f70ca69fac1dafab306d96a353df036cdebbcdd3",
       "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
-      "source_part_count": 6
+      "source_part_count": 7
     },
     {
-      "bytes": 14860,
+      "bytes": 14852,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod2.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 3,
-      "sha256": "a11c3d5c575e50ce86775f5df4b8388bbf52a8bcdb6502fcf8d559ea65985bf6",
+      "runtime_mesh_nodes": 4,
+      "sha256": "371148a4e6a1d5471b433c2183ca6a39df5276b708f7ae580d050ad064d04387",
       "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
-      "source_part_count": 4
+      "source_part_count": 5
     },
     {
       "bytes": 2560,
@@ -364,12 +356,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 261775,
+      "bytes": 252135,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/m2_ships/utility.escape_capsule.standard.three_quarter.png",
       "review_state": "attached",
-      "sha256": "f114a448dff37aec072777d920b735e79ea7fe2f3cb6f1261040e0269e3faa35",
+      "sha256": "c20f1ea6dedd3bc24e592b898c3a3fd0f8cc01ce5020af843f737aca5681303b",
       "source": [
         "assets/blender/m2_ships/utility.escape_capsule.standard.blend"
       ],
@@ -379,12 +371,12 @@
       "width": 640
     },
     {
-      "bytes": 242529,
+      "bytes": 229880,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/m2_ships/utility.escape_capsule.standard.side.png",
       "review_state": "attached",
-      "sha256": "a11755cc4a35fc63ef56d62e4912573285eb305f3163315ae0d66676e02a073d",
+      "sha256": "5e305aa3f990bf2bc0742a4c48409621fba16d6c42208aced6c1e19f0d6bd854",
       "source": [
         "assets/blender/m2_ships/utility.escape_capsule.standard.blend"
       ],
@@ -438,14 +430,14 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 23,
+    "separate_mesh_parts": 26,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
-    "unapplied_bevel_modifiers": 6,
+    "unapplied_bevel_modifiers": 5,
     "unapplied_recess_boolean_modifiers": 0,
-    "unapplied_triangulate_modifiers": 23
+    "unapplied_triangulate_modifiers": 26
   },
-  "source_sha256": "4392e7e7977ffadfc7210c9feabce7c48d2d6bc5f5fb402e2309bc26c57b918e",
+  "source_sha256": "10d6fac26e65c988243aa4f2efa50acd9d2062df5aab59c885c62eaea043cef2",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

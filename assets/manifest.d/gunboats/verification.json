@@ -67,15 +67,15 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 2,
-        "LOD0": 29,
-        "LOD1": 29,
-        "LOD2": 24
+        "LOD0": 28,
+        "LOD1": 28,
+        "LOD2": 23
       },
       "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
       "triangles": {
-        "LOD0": 3692,
-        "LOD1": 1660,
-        "LOD2": 1052
+        "LOD0": 3690,
+        "LOD1": 1658,
+        "LOD2": 1050
       }
     },
     {
@@ -145,14 +145,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 2,
-        "LOD0": 26,
-        "LOD1": 26,
-        "LOD2": 25
+        "LOD0": 25,
+        "LOD1": 25,
+        "LOD2": 24
       },
       "source": "assets/blender/gunboats/ship.concept.22.salve.blend",
       "triangles": {
-        "LOD0": 3368,
-        "LOD1": 1576,
+        "LOD0": 3412,
+        "LOD1": 1588,
         "LOD2": 988
       }
     }
@@ -283,7 +283,7 @@
     "ship.concept.21.glaskanne: LOD2 exported",
     "ship.concept.21.glaskanne: strictly decreasing positive LOD triangle counts",
     "ship.concept.21.glaskanne: primary output/content_hash",
-    "ship.concept.21.glaskanne: LOD0 within job working budget (600, 7000) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3692 (graybox deviations are reported, not hidden)",
+    "ship.concept.21.glaskanne: LOD0 within job working budget (600, 7000) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3690 (graybox deviations are reported, not hidden)",
     "ship.concept.21.glaskanne: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.21.glaskanne: collision is coarser than visible LOD0",
     "ship.concept.21.glaskanne: job-required source assembly LOD0/HULL__MainBody",
@@ -970,7 +970,7 @@
     "ship.concept.22.salve: LOD2 exported",
     "ship.concept.22.salve: strictly decreasing positive LOD triangle counts",
     "ship.concept.22.salve: primary output/content_hash",
-    "ship.concept.22.salve: LOD0 within job working budget (600, 6800) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3368 (graybox deviations are reported, not hidden)",
+    "ship.concept.22.salve: LOD0 within job working budget (600, 6800) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3412 (graybox deviations are reported, not hidden)",
     "ship.concept.22.salve: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.22.salve: collision is coarser than visible LOD0",
     "ship.concept.22.salve: job-required source assembly LOD0/HULL__MainBody",
@@ -1542,27 +1542,27 @@
     "gunboats: exactly one referenced editable .blend per asset and no extras",
     "gunboats: no unreferenced/missing previews; extra=[], missing=[]",
     "git: branch name available",
-    "git: diff --check",
-    "git: no new binary files outside assets/: []",
-    "repository: no Blender backups/temp/caches: []"
+    "git: diff --check"
   ],
   "device_tested": false,
   "errors": [
     "gunboats: verification_files reference existing reports only: {'automated': 'assets/manifest.d/gunboats/verification.json', 'persistent_sources': 'assets/manifest.d/gunboats/source-verification.json', 'visual_self_review': 'assets/manifest.d/gunboats/visual-review.json'}",
-    "git: no simulation crate changes"
+    "git: no simulation crate changes",
+    "git: no new binary files outside assets/: ['scripts/blender/jobs/__pycache__/capsules.cpython-314.pyc']",
+    "repository: no Blender backups/temp/caches: ['/home/gerd/Navpoint/scripts/blender/jobs/__pycache__']"
   ],
   "group": "gunboats",
   "runtime_verified": false,
   "status": "failed",
   "triangle_summary": {
     "ship.concept.21.glaskanne": {
-      "LOD0": 3692,
-      "LOD1": 1660,
-      "LOD2": 1052
+      "LOD0": 3690,
+      "LOD1": 1658,
+      "LOD2": 1050
     },
     "ship.concept.22.salve": {
-      "LOD0": 3368,
-      "LOD1": 1576,
+      "LOD0": 3412,
+      "LOD1": 1588,
       "LOD2": 988
     }
   },

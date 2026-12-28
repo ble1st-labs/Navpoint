@@ -79,8 +79,10 @@ def build_salve_22(ctx):
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="olive", bevel=0.06)
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -7.8, -4.0, 1.98, 2.98, 1.8, 2.4, glass_mat="sensor", brow_mat="dark_steel")
 
-        # Stepped steel dorsal armor plates & ammo feed ribs across the arrowhead body!
-        fc.armor_ribs(ctx, lod, "HULL__AmmoRib", 2.92, [2.6], 4.8, thickness=0.28, depth=0.95, mat="steel")
+        # Stepped steel cheek ammo ribs & ammo feed chutes (100% clear of the center escape capsule!).
+        if lod != "LOD2":
+            for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
+                fc.box(ctx, lod, f"HULL__AmmoRib{tag}", (side * 4.6, 2.75, 2.6), (2.2, 0.28, 0.95), mat="steel", bevel=0.02)
         fc.conduit_pair(ctx, lod, "HULL__AmmoChute", 4.4, 2.25, -4.5, 9.5, 0.26, mat="dark_steel", clamp_mat="red", clamps=3)
 
         # Signature 3x2 stepped red armored missile shoulder pods (M0-M5) + blast deflectors!

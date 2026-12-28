@@ -25,22 +25,22 @@
           "LOD0": {
             "base_bounds": {
               "max": [
-                50.25,
+                49.695003509521484,
                 46.79999923706055,
                 138.29400634765625
               ],
               "min": [
-                -50.25,
+                -49.695003509521484,
                 -12.600000381469727,
                 -125.4000015258789
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 393,
+            "contact_edges": 400,
             "contact_kind_counts": {
-              "embedded_volume": 42,
+              "embedded_volume": 45,
               "surface_contact": 13,
-              "surface_intersection": 338
+              "surface_intersection": 342
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -53,22 +53,22 @@
           "LOD1": {
             "base_bounds": {
               "max": [
-                50.25,
+                49.695003509521484,
                 46.79999923706055,
                 138.29400634765625
               ],
               "min": [
-                -50.25,
+                -49.695003509521484,
                 -12.600000381469727,
                 -125.4000015258789
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 353,
+            "contact_edges": 355,
             "contact_kind_counts": {
-              "embedded_volume": 46,
+              "embedded_volume": 44,
               "surface_contact": 13,
-              "surface_intersection": 294
+              "surface_intersection": 298
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -81,22 +81,22 @@
           "LOD2": {
             "base_bounds": {
               "max": [
-                50.25,
+                49.650001525878906,
                 46.79999923706055,
                 138.29400634765625
               ],
               "min": [
-                -50.25,
+                -49.650001525878906,
                 -12.600000381469727,
                 -125.4000015258789
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 192,
+            "contact_edges": 194,
             "contact_kind_counts": {
-              "embedded_volume": 20,
+              "embedded_volume": 18,
               "surface_contact": 1,
-              "surface_intersection": 171
+              "surface_intersection": 175
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -129,22 +129,22 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  50.25,
+                  49.695003509521484,
                   46.79999923706055,
                   138.29400634765625
                 ],
                 "min": [
-                  -50.25,
+                  -49.695003509521484,
                   -12.600000381469727,
                   -125.4000015258789
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 393,
+              "contact_edges": 400,
               "contact_kind_counts": {
-                "embedded_volume": 42,
+                "embedded_volume": 45,
                 "surface_contact": 13,
-                "surface_intersection": 338
+                "surface_intersection": 342
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -157,22 +157,22 @@
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  50.25,
+                  49.695003509521484,
                   46.79999923706055,
                   138.29400634765625
                 ],
                 "min": [
-                  -50.25,
+                  -49.695003509521484,
                   -12.600000381469727,
                   -125.4000015258789
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 353,
+              "contact_edges": 355,
               "contact_kind_counts": {
-                "embedded_volume": 46,
+                "embedded_volume": 44,
                 "surface_contact": 13,
-                "surface_intersection": 294
+                "surface_intersection": 298
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -185,22 +185,22 @@
             "LOD2": {
               "base_bounds": {
                 "max": [
-                  50.25,
+                  49.650001525878906,
                   46.79999923706055,
                   138.29400634765625
                 ],
                 "min": [
-                  -50.25,
+                  -49.650001525878906,
                   -12.600000381469727,
                   -125.4000015258789
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 192,
+              "contact_edges": 194,
               "contact_kind_counts": {
-                "embedded_volume": 20,
+                "embedded_volume": 18,
                 "surface_contact": 1,
-                "surface_intersection": 171
+                "surface_intersection": 175
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -218,51 +218,51 @@
         },
         "clearance": {
           "direction_root_local": [
+            -1.0,
             0.0,
-            1.0,
             0.0
           ],
           "errors": [],
           "hardpoint_positions_root_local": {
             "ship.concept.25.kronentraeger.T.0": [
-              -41.4,
-              11.25,
-              -72.0
+              -44.25,
+              5.25,
+              -60.0
             ],
             "ship.concept.25.kronentraeger.T.1": [
-              41.4,
-              11.25,
-              -72.0
+              44.25,
+              5.25,
+              -60.0
             ],
             "ship.concept.25.kronentraeger.T.2": [
-              -41.4,
-              11.25,
-              84.0
+              -47.25,
+              5.25,
+              82.5
             ],
             "ship.concept.25.kronentraeger.T.3": [
-              41.4,
-              11.25,
-              84.0
+              47.25,
+              5.25,
+              82.5
             ],
             "ship.concept.25.kronentraeger.T.4": [
-              -43.8,
-              11.25,
-              -18.0
+              -49.65,
+              5.25,
+              -15.0
             ],
             "ship.concept.25.kronentraeger.T.5": [
-              43.8,
-              11.25,
-              -18.0
+              49.65,
+              5.25,
+              -15.0
             ],
             "ship.concept.25.kronentraeger.T.6": [
-              -43.8,
-              11.25,
-              36.0
+              -49.65,
+              5.25,
+              34.5
             ],
             "ship.concept.25.kronentraeger.T.7": [
-              43.8,
-              11.25,
-              36.0
+              49.65,
+              5.25,
+              34.5
             ],
             "ship.concept.25.kronentraeger.U.0": [
               -15.6,
@@ -435,8 +435,8 @@
             {
               "fraction": 0.25,
               "offset_root_local": [
+                -4.0,
                 0.0,
-                4.0,
                 0.0
               ],
               "overlap_count": 0
@@ -444,8 +444,8 @@
             {
               "fraction": 0.5,
               "offset_root_local": [
+                -8.0,
                 0.0,
-                8.0,
                 0.0
               ],
               "overlap_count": 0
@@ -453,8 +453,8 @@
             {
               "fraction": 0.75,
               "offset_root_local": [
+                -12.0,
                 0.0,
-                12.0,
                 0.0
               ],
               "overlap_count": 0
@@ -462,8 +462,8 @@
             {
               "fraction": 1.0,
               "offset_root_local": [
+                -16.0,
                 0.0,
-                16.0,
                 0.0
               ],
               "overlap_count": 0
@@ -476,12 +476,12 @@
           "attached": {
             "bounds": {
               "max": [
-                50.33000183105469,
+                49.77500534057617,
                 46.880001068115234,
                 138.37400817871094
               ],
               "min": [
-                -50.33000183105469,
+                -49.77500534057617,
                 -13.799999237060547,
                 -129.0
               ]
@@ -506,12 +506,12 @@
           "separated": {
             "bounds": {
               "max": [
-                50.33000183105469,
+                49.77500534057617,
                 46.880001068115234,
                 138.37400817871094
               ],
               "min": [
-                -50.33000183105469,
+                -49.77500534057617,
                 -13.799999237060547,
                 -129.0
               ]
@@ -605,22 +605,22 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  50.25,
+                  49.695003509521484,
                   46.79999923706055,
                   138.29400634765625
                 ],
                 "min": [
-                  -50.25,
+                  -49.695003509521484,
                   -12.600000381469727,
                   -125.4000015258789
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 207,
+              "contact_edges": 216,
               "contact_kind_counts": {
-                "embedded_volume": 42,
+                "embedded_volume": 47,
                 "surface_contact": 1,
-                "surface_intersection": 164
+                "surface_intersection": 168
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -633,22 +633,22 @@
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  50.25,
+                  49.695003509521484,
                   46.79999923706055,
                   138.29400634765625
                 ],
                 "min": [
-                  -50.25,
+                  -49.695003509521484,
                   -12.600000381469727,
                   -125.4000015258789
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 203,
+              "contact_edges": 206,
               "contact_kind_counts": {
-                "embedded_volume": 46,
+                "embedded_volume": 45,
                 "surface_contact": 1,
-                "surface_intersection": 156
+                "surface_intersection": 160
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -661,12 +661,12 @@
             "LOD2": {
               "base_bounds": {
                 "max": [
-                  50.25,
+                  49.650001525878906,
                   46.79999923706055,
                   138.29400634765625
                 ],
                 "min": [
-                  -50.25,
+                  -49.650001525878906,
                   -12.600000381469727,
                   -125.4000015258789
                 ]
@@ -674,9 +674,9 @@
               "connected_component_count": 1,
               "contact_edges": 120,
               "contact_kind_counts": {
-                "embedded_volume": 20,
+                "embedded_volume": 16,
                 "surface_contact": 1,
-                "surface_intersection": 99
+                "surface_intersection": 103
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -967,7 +967,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay"
             ],
             "targets": [
-              "LOD0__HULL__StarboardIsland"
+              "LOD0__HULL__GalleryWalkPort"
             ]
           },
           "kronentraeger_capsule_bay:LOD1": {
@@ -976,7 +976,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay"
             ],
             "targets": [
-              "LOD1__HULL__StarboardIsland"
+              "LOD1__HULL__GalleryWalkPort"
             ]
           },
           "kronentraeger_capsule_bay:LOD2": {
@@ -985,7 +985,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay"
             ],
             "targets": [
-              "LOD2__HULL__StarboardIsland"
+              "LOD2__HULL__GalleryWalkPort"
             ]
           },
           "kronentraeger_capsule_bay_1:LOD0": {
@@ -994,7 +994,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_1"
             ],
             "targets": [
-              "LOD0__HULL__StarboardIsland"
+              "LOD0__HULL__GalleryWalkStbd"
             ]
           },
           "kronentraeger_capsule_bay_1:LOD1": {
@@ -1003,7 +1003,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_1"
             ],
             "targets": [
-              "LOD1__HULL__StarboardIsland"
+              "LOD1__HULL__GalleryWalkStbd"
             ]
           },
           "kronentraeger_capsule_bay_1:LOD2": {
@@ -1012,7 +1012,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_1"
             ],
             "targets": [
-              "LOD2__HULL__StarboardIsland"
+              "LOD2__HULL__GalleryWalkStbd"
             ]
           },
           "kronentraeger_capsule_bay_2:LOD0": {
@@ -1021,7 +1021,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_2"
             ],
             "targets": [
-              "LOD0__HULL__FlightDeckStbd"
+              "LOD0__HULL__GalleryWalkPort"
             ]
           },
           "kronentraeger_capsule_bay_2:LOD1": {
@@ -1030,7 +1030,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_2"
             ],
             "targets": [
-              "LOD1__HULL__FlightDeckStbd"
+              "LOD1__HULL__GalleryWalkPort"
             ]
           },
           "kronentraeger_capsule_bay_2:LOD2": {
@@ -1039,7 +1039,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_2"
             ],
             "targets": [
-              "LOD2__HULL__FlightDeckStbd"
+              "LOD2__HULL__GalleryWalkPort"
             ]
           },
           "kronentraeger_capsule_bay_3:LOD0": {
@@ -1048,7 +1048,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_3"
             ],
             "targets": [
-              "LOD0__HULL__FlightDeckStbd"
+              "LOD0__HULL__GalleryWalkStbd"
             ]
           },
           "kronentraeger_capsule_bay_3:LOD1": {
@@ -1057,7 +1057,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_3"
             ],
             "targets": [
-              "LOD1__HULL__FlightDeckStbd"
+              "LOD1__HULL__GalleryWalkStbd"
             ]
           },
           "kronentraeger_capsule_bay_3:LOD2": {
@@ -1066,7 +1066,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_3"
             ],
             "targets": [
-              "LOD2__HULL__FlightDeckStbd"
+              "LOD2__HULL__GalleryWalkStbd"
             ]
           },
           "kronentraeger_capsule_bay_4:LOD0": {
@@ -1075,7 +1075,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_4"
             ],
             "targets": [
-              "LOD0__HULL__FlightDeckStbd"
+              "LOD0__HULL__GalleryWalkPort"
             ]
           },
           "kronentraeger_capsule_bay_4:LOD1": {
@@ -1084,7 +1084,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_4"
             ],
             "targets": [
-              "LOD1__HULL__FlightDeckStbd"
+              "LOD1__HULL__GalleryWalkPort"
             ]
           },
           "kronentraeger_capsule_bay_4:LOD2": {
@@ -1093,7 +1093,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_4"
             ],
             "targets": [
-              "LOD2__HULL__FlightDeckStbd"
+              "LOD2__HULL__GalleryWalkPort"
             ]
           },
           "kronentraeger_capsule_bay_5:LOD0": {
@@ -1102,7 +1102,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_5"
             ],
             "targets": [
-              "LOD0__HULL__FlightDeckStbd"
+              "LOD0__HULL__GalleryWalkStbd"
             ]
           },
           "kronentraeger_capsule_bay_5:LOD1": {
@@ -1111,7 +1111,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_5"
             ],
             "targets": [
-              "LOD1__HULL__FlightDeckStbd"
+              "LOD1__HULL__GalleryWalkStbd"
             ]
           },
           "kronentraeger_capsule_bay_5:LOD2": {
@@ -1120,7 +1120,7 @@
               "EDIT_Recess__kronentraeger_capsule_bay_5"
             ],
             "targets": [
-              "LOD2__HULL__FlightDeckStbd"
+              "LOD2__HULL__GalleryWalkStbd"
             ]
           }
         },
@@ -1129,7 +1129,7 @@
       },
       "separate_mesh_parts": 658,
       "source": "assets/blender/carriers/ship.concept.25.kronentraeger.blend",
-      "source_sha256": "c66d757efb5669cb4490f1c6a8502f4909c0a4b5ac059555db2efcb7161103db",
+      "source_sha256": "f387cc828784375232dd723cfce11887b55e8933e475b584dd3bf253f6f71927",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -1738,7 +1738,8 @@
         "escape_capsule_1",
         "escape_capsule_2",
         "escape_capsule_3",
-        "escape_capsule_4"
+        "escape_capsule_4",
+        "escape_capsule_5"
       ],
       "assembly_audit": {
         "asset_id": "ship.concept.26.landungsfalke",
@@ -1756,22 +1757,22 @@
           "LOD0": {
             "base_bounds": {
               "max": [
-                43.349998474121094,
+                43.39500045776367,
                 34.669498443603516,
                 126.89399719238281
               ],
               "min": [
-                -43.349998474121094,
+                -43.39500045776367,
                 -12.600000381469727,
                 -117.67500305175781
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 338,
+            "contact_edges": 343,
             "contact_kind_counts": {
-              "embedded_volume": 22,
-              "surface_contact": 10,
-              "surface_intersection": 306
+              "embedded_volume": 21,
+              "surface_contact": 12,
+              "surface_intersection": 310
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1779,27 +1780,27 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 186
+            "visible_parts": 201
           },
           "LOD1": {
             "base_bounds": {
               "max": [
-                43.349998474121094,
+                43.39500045776367,
                 34.669498443603516,
                 126.89399719238281
               ],
               "min": [
-                -43.349998474121094,
+                -43.39500045776367,
                 -12.600000381469727,
                 -117.67500305175781
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 265,
+            "contact_edges": 280,
             "contact_kind_counts": {
-              "embedded_volume": 20,
-              "surface_contact": 10,
-              "surface_intersection": 235
+              "embedded_volume": 19,
+              "surface_contact": 12,
+              "surface_intersection": 249
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1807,7 +1808,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 149
+            "visible_parts": 162
           },
           "LOD2": {
             "base_bounds": {
@@ -1823,10 +1824,10 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 125,
+            "contact_edges": 136,
             "contact_kind_counts": {
               "embedded_volume": 8,
-              "surface_intersection": 117
+              "surface_intersection": 128
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1834,7 +1835,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 91
+            "visible_parts": 100
           }
         },
         "schema_version": 1,
@@ -1859,22 +1860,22 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  43.349998474121094,
+                  43.39500045776367,
                   34.669498443603516,
                   126.89399719238281
                 ],
                 "min": [
-                  -43.349998474121094,
+                  -43.39500045776367,
                   -12.600000381469727,
                   -117.67500305175781
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 338,
+              "contact_edges": 343,
               "contact_kind_counts": {
-                "embedded_volume": 22,
-                "surface_contact": 10,
-                "surface_intersection": 306
+                "embedded_volume": 21,
+                "surface_contact": 12,
+                "surface_intersection": 310
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1882,27 +1883,27 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 186
+              "visible_parts": 201
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  43.349998474121094,
+                  43.39500045776367,
                   34.669498443603516,
                   126.89399719238281
                 ],
                 "min": [
-                  -43.349998474121094,
+                  -43.39500045776367,
                   -12.600000381469727,
                   -117.67500305175781
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 265,
+              "contact_edges": 280,
               "contact_kind_counts": {
-                "embedded_volume": 20,
-                "surface_contact": 10,
-                "surface_intersection": 235
+                "embedded_volume": 19,
+                "surface_contact": 12,
+                "surface_intersection": 249
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1910,7 +1911,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 149
+              "visible_parts": 162
             },
             "LOD2": {
               "base_bounds": {
@@ -1926,10 +1927,10 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 125,
+              "contact_edges": 136,
               "contact_kind_counts": {
                 "embedded_volume": 8,
-                "surface_intersection": 117
+                "surface_intersection": 128
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1937,7 +1938,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 91
+              "visible_parts": 100
             }
           },
           "review_state": "attached",
@@ -1947,41 +1948,41 @@
         },
         "clearance": {
           "direction_root_local": [
+            -1.0,
             0.0,
-            1.0,
             0.0
           ],
           "errors": [],
           "hardpoint_positions_root_local": {
             "ship.concept.26.landungsfalke.T.0": [
-              -20.4,
-              17.85,
-              -60.0
+              0.0,
+              18.54,
+              -72.0
             ],
             "ship.concept.26.landungsfalke.T.1": [
-              18.6,
+              0.0,
               16.95,
               95.4
             ],
             "ship.concept.26.landungsfalke.T.2": [
-              20.4,
-              17.85,
-              -60.0
+              -43.35,
+              -0.45,
+              -36.0
             ],
             "ship.concept.26.landungsfalke.T.3": [
-              -18.6,
-              16.95,
-              95.4
+              43.35,
+              -0.45,
+              -36.0
             ],
             "ship.concept.26.landungsfalke.T.4": [
-              -26.4,
-              17.85,
-              6.0
+              -43.35,
+              -0.45,
+              30.0
             ],
             "ship.concept.26.landungsfalke.T.5": [
-              26.4,
-              17.85,
-              6.0
+              43.35,
+              -0.45,
+              30.0
             ],
             "ship.concept.26.landungsfalke.U.0": [
               -10.5,
@@ -2043,13 +2044,11 @@
             "LOD0__HULL__DeckLineClampPort_1",
             "LOD0__HULL__DeckLineClampPort_2",
             "LOD0__HULL__DeckLineClampPort_3",
-            "LOD0__HULL__DeckLineClampPort_4",
             "LOD0__HULL__DeckLinePipeStbd",
             "LOD0__HULL__DeckLineClampStbd_0",
             "LOD0__HULL__DeckLineClampStbd_1",
             "LOD0__HULL__DeckLineClampStbd_2",
             "LOD0__HULL__DeckLineClampStbd_3",
-            "LOD0__HULL__DeckLineClampStbd_4",
             "LOD0__HULL__AftRadBasePort",
             "LOD0__HULL__AftRadFinPort_0",
             "LOD0__HULL__AftRadFinPort_1",
@@ -2129,8 +2128,8 @@
             {
               "fraction": 0.25,
               "offset_root_local": [
+                -4.0,
                 0.0,
-                4.0,
                 0.0
               ],
               "overlap_count": 0
@@ -2138,8 +2137,8 @@
             {
               "fraction": 0.5,
               "offset_root_local": [
+                -8.0,
                 0.0,
-                8.0,
                 0.0
               ],
               "overlap_count": 0
@@ -2147,8 +2146,8 @@
             {
               "fraction": 0.75,
               "offset_root_local": [
+                -12.0,
                 0.0,
-                12.0,
                 0.0
               ],
               "overlap_count": 0
@@ -2156,8 +2155,8 @@
             {
               "fraction": 1.0,
               "offset_root_local": [
+                -16.0,
                 0.0,
-                16.0,
                 0.0
               ],
               "overlap_count": 0
@@ -2189,11 +2188,12 @@
               "COL__ship.concept.26.landungsfalke__Capsule_1",
               "COL__ship.concept.26.landungsfalke__Capsule_2",
               "COL__ship.concept.26.landungsfalke__Capsule_3",
-              "COL__ship.concept.26.landungsfalke__Capsule_4"
+              "COL__ship.concept.26.landungsfalke__Capsule_4",
+              "COL__ship.concept.26.landungsfalke__Capsule_5"
             ],
             "review_state": "attached",
             "status": "passed",
-            "triangles": 72
+            "triangles": 84
           },
           "separated": {
             "bounds": {
@@ -2234,12 +2234,15 @@
               "LOD0__SEPARATED__BulkheadRib_3_R",
               "LOD0__SEPARATED__BulkheadRib_4_L",
               "LOD0__SEPARATED__BulkheadRib_4_R",
+              "LOD0__SEPARATED__BulkheadRib_5_L",
+              "LOD0__SEPARATED__BulkheadRib_5_R",
               "LOD0__SEPARATED__BulkheadRib_L",
               "LOD0__SEPARATED__BulkheadRib_R",
               "LOD0__SEPARATED__Bulkhead_1",
               "LOD0__SEPARATED__Bulkhead_2",
               "LOD0__SEPARATED__Bulkhead_3",
-              "LOD0__SEPARATED__Bulkhead_4"
+              "LOD0__SEPARATED__Bulkhead_4",
+              "LOD0__SEPARATED__Bulkhead_5"
             ],
             "LOD1": [
               "LOD1__SEPARATED__Bulkhead",
@@ -2251,19 +2254,23 @@
               "LOD1__SEPARATED__BulkheadRib_3_R",
               "LOD1__SEPARATED__BulkheadRib_4_L",
               "LOD1__SEPARATED__BulkheadRib_4_R",
+              "LOD1__SEPARATED__BulkheadRib_5_L",
+              "LOD1__SEPARATED__BulkheadRib_5_R",
               "LOD1__SEPARATED__BulkheadRib_L",
               "LOD1__SEPARATED__BulkheadRib_R",
               "LOD1__SEPARATED__Bulkhead_1",
               "LOD1__SEPARATED__Bulkhead_2",
               "LOD1__SEPARATED__Bulkhead_3",
-              "LOD1__SEPARATED__Bulkhead_4"
+              "LOD1__SEPARATED__Bulkhead_4",
+              "LOD1__SEPARATED__Bulkhead_5"
             ],
             "LOD2": [
               "LOD2__SEPARATED__Bulkhead",
               "LOD2__SEPARATED__Bulkhead_1",
               "LOD2__SEPARATED__Bulkhead_2",
               "LOD2__SEPARATED__Bulkhead_3",
-              "LOD2__SEPARATED__Bulkhead_4"
+              "LOD2__SEPARATED__Bulkhead_4",
+              "LOD2__SEPARATED__Bulkhead_5"
             ]
           },
           "required": [
@@ -2289,21 +2296,21 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  43.349998474121094,
+                  43.39500045776367,
                   34.669498443603516,
                   126.89399719238281
                 ],
                 "min": [
-                  -43.349998474121094,
+                  -43.39500045776367,
                   -12.600000381469727,
                   -117.67500305175781
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 169,
+              "contact_edges": 156,
               "contact_kind_counts": {
                 "embedded_volume": 20,
-                "surface_intersection": 149
+                "surface_intersection": 136
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2311,26 +2318,26 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 116
+              "visible_parts": 117
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  43.349998474121094,
+                  43.39500045776367,
                   34.669498443603516,
                   126.89399719238281
                 ],
                 "min": [
-                  -43.349998474121094,
+                  -43.39500045776367,
                   -12.600000381469727,
                   -117.67500305175781
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 132,
+              "contact_edges": 130,
               "contact_kind_counts": {
-                "embedded_volume": 18,
-                "surface_intersection": 114
+                "embedded_volume": 19,
+                "surface_intersection": 111
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2338,7 +2345,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 99
+              "visible_parts": 102
             },
             "LOD2": {
               "base_bounds": {
@@ -2354,10 +2361,10 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 65,
+              "contact_edges": 64,
               "contact_kind_counts": {
                 "embedded_volume": 8,
-                "surface_intersection": 57
+                "surface_intersection": 56
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2365,7 +2372,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 51
+              "visible_parts": 52
             }
           },
           "review_state": "separated",
@@ -2380,19 +2387,20 @@
         },
         "status": "passed"
       },
-      "collision_objects": 6,
+      "collision_objects": 7,
       "construction_objects": [
         "CUT__land_t0_deck",
         "CUT__land_t1_deck",
-        "CUT__land_t2_deck",
-        "CUT__land_t3_deck",
-        "CUT__land_t4_deck",
-        "CUT__land_t5_deck",
+        "CUT__land_t2_port",
+        "CUT__land_t3_stbd",
+        "CUT__land_t4_port",
+        "CUT__land_t5_stbd",
         "CUT__landungsfalke_capsule_bay",
         "CUT__landungsfalke_capsule_bay_1",
         "CUT__landungsfalke_capsule_bay_2",
         "CUT__landungsfalke_capsule_bay_3",
-        "CUT__landungsfalke_capsule_bay_4"
+        "CUT__landungsfalke_capsule_bay_4",
+        "CUT__landungsfalke_capsule_bay_5"
       ],
       "debug_collection_separate": true,
       "destructive_join_used": false,
@@ -2473,112 +2481,112 @@
               "LOD2__HULL__MainBody"
             ]
           },
-          "land_t2_deck:LOD0": {
-            "cutter": "CUT__land_t2_deck",
+          "land_t2_port:LOD0": {
+            "cutter": "CUT__land_t2_port",
             "modifiers": [
-              "EDIT_Recess__land_t2_deck"
+              "EDIT_Recess__land_t2_port"
             ],
             "targets": [
-              "LOD0__HULL__MainBody"
+              "LOD0__HULL__DropSponsonPort"
             ]
           },
-          "land_t2_deck:LOD1": {
-            "cutter": "CUT__land_t2_deck",
+          "land_t2_port:LOD1": {
+            "cutter": "CUT__land_t2_port",
             "modifiers": [
-              "EDIT_Recess__land_t2_deck"
+              "EDIT_Recess__land_t2_port"
             ],
             "targets": [
-              "LOD1__HULL__MainBody"
+              "LOD1__HULL__DropSponsonPort"
             ]
           },
-          "land_t2_deck:LOD2": {
-            "cutter": "CUT__land_t2_deck",
+          "land_t2_port:LOD2": {
+            "cutter": "CUT__land_t2_port",
             "modifiers": [
-              "EDIT_Recess__land_t2_deck"
+              "EDIT_Recess__land_t2_port"
             ],
             "targets": [
-              "LOD2__HULL__MainBody"
+              "LOD2__HULL__DropSponsonPort"
             ]
           },
-          "land_t3_deck:LOD0": {
-            "cutter": "CUT__land_t3_deck",
+          "land_t3_stbd:LOD0": {
+            "cutter": "CUT__land_t3_stbd",
             "modifiers": [
-              "EDIT_Recess__land_t3_deck"
+              "EDIT_Recess__land_t3_stbd"
             ],
             "targets": [
-              "LOD0__HULL__MainBody"
+              "LOD0__HULL__DropSponsonStbd"
             ]
           },
-          "land_t3_deck:LOD1": {
-            "cutter": "CUT__land_t3_deck",
+          "land_t3_stbd:LOD1": {
+            "cutter": "CUT__land_t3_stbd",
             "modifiers": [
-              "EDIT_Recess__land_t3_deck"
+              "EDIT_Recess__land_t3_stbd"
             ],
             "targets": [
-              "LOD1__HULL__MainBody"
+              "LOD1__HULL__DropSponsonStbd"
             ]
           },
-          "land_t3_deck:LOD2": {
-            "cutter": "CUT__land_t3_deck",
+          "land_t3_stbd:LOD2": {
+            "cutter": "CUT__land_t3_stbd",
             "modifiers": [
-              "EDIT_Recess__land_t3_deck"
+              "EDIT_Recess__land_t3_stbd"
             ],
             "targets": [
-              "LOD2__HULL__MainBody"
+              "LOD2__HULL__DropSponsonStbd"
             ]
           },
-          "land_t4_deck:LOD0": {
-            "cutter": "CUT__land_t4_deck",
+          "land_t4_port:LOD0": {
+            "cutter": "CUT__land_t4_port",
             "modifiers": [
-              "EDIT_Recess__land_t4_deck"
+              "EDIT_Recess__land_t4_port"
             ],
             "targets": [
-              "LOD0__HULL__MainBody"
+              "LOD0__HULL__DropSponsonPort"
             ]
           },
-          "land_t4_deck:LOD1": {
-            "cutter": "CUT__land_t4_deck",
+          "land_t4_port:LOD1": {
+            "cutter": "CUT__land_t4_port",
             "modifiers": [
-              "EDIT_Recess__land_t4_deck"
+              "EDIT_Recess__land_t4_port"
             ],
             "targets": [
-              "LOD1__HULL__MainBody"
+              "LOD1__HULL__DropSponsonPort"
             ]
           },
-          "land_t4_deck:LOD2": {
-            "cutter": "CUT__land_t4_deck",
+          "land_t4_port:LOD2": {
+            "cutter": "CUT__land_t4_port",
             "modifiers": [
-              "EDIT_Recess__land_t4_deck"
+              "EDIT_Recess__land_t4_port"
             ],
             "targets": [
-              "LOD2__HULL__MainBody"
+              "LOD2__HULL__DropSponsonPort"
             ]
           },
-          "land_t5_deck:LOD0": {
-            "cutter": "CUT__land_t5_deck",
+          "land_t5_stbd:LOD0": {
+            "cutter": "CUT__land_t5_stbd",
             "modifiers": [
-              "EDIT_Recess__land_t5_deck"
+              "EDIT_Recess__land_t5_stbd"
             ],
             "targets": [
-              "LOD0__HULL__MainBody"
+              "LOD0__HULL__DropSponsonStbd"
             ]
           },
-          "land_t5_deck:LOD1": {
-            "cutter": "CUT__land_t5_deck",
+          "land_t5_stbd:LOD1": {
+            "cutter": "CUT__land_t5_stbd",
             "modifiers": [
-              "EDIT_Recess__land_t5_deck"
+              "EDIT_Recess__land_t5_stbd"
             ],
             "targets": [
-              "LOD1__HULL__MainBody"
+              "LOD1__HULL__DropSponsonStbd"
             ]
           },
-          "land_t5_deck:LOD2": {
-            "cutter": "CUT__land_t5_deck",
+          "land_t5_stbd:LOD2": {
+            "cutter": "CUT__land_t5_stbd",
             "modifiers": [
-              "EDIT_Recess__land_t5_deck"
+              "EDIT_Recess__land_t5_stbd"
             ],
             "targets": [
-              "LOD2__HULL__MainBody"
+              "LOD2__HULL__DropSponsonStbd"
             ]
           },
           "landungsfalke_capsule_bay:LOD0": {
@@ -2715,14 +2723,41 @@
             "targets": [
               "LOD2__HULL__MainBody"
             ]
+          },
+          "landungsfalke_capsule_bay_5:LOD0": {
+            "cutter": "CUT__landungsfalke_capsule_bay_5",
+            "modifiers": [
+              "EDIT_Recess__landungsfalke_capsule_bay_5"
+            ],
+            "targets": [
+              "LOD0__HULL__MainBody"
+            ]
+          },
+          "landungsfalke_capsule_bay_5:LOD1": {
+            "cutter": "CUT__landungsfalke_capsule_bay_5",
+            "modifiers": [
+              "EDIT_Recess__landungsfalke_capsule_bay_5"
+            ],
+            "targets": [
+              "LOD1__HULL__MainBody"
+            ]
+          },
+          "landungsfalke_capsule_bay_5:LOD2": {
+            "cutter": "CUT__landungsfalke_capsule_bay_5",
+            "modifiers": [
+              "EDIT_Recess__landungsfalke_capsule_bay_5"
+            ],
+            "targets": [
+              "LOD2__HULL__MainBody"
+            ]
           }
         },
         "mode": "persistent_unapplied_exact_boolean_before_triangulate",
         "status": "passed"
       },
-      "separate_mesh_parts": 529,
+      "separate_mesh_parts": 578,
       "source": "assets/blender/carriers/ship.concept.26.landungsfalke.blend",
-      "source_sha256": "d0df94961aec116a0665baeb7402e414968c412c7c8d97d2e1b0b062b3119f57",
+      "source_sha256": "0656870342a5915c2cf4c0ced5820b72a3dcdcbc660d6584ee6b6336a03df388",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -2740,12 +2775,15 @@
             "LOD0__SEPARATED__BulkheadRib_3_R",
             "LOD0__SEPARATED__BulkheadRib_4_L",
             "LOD0__SEPARATED__BulkheadRib_4_R",
+            "LOD0__SEPARATED__BulkheadRib_5_L",
+            "LOD0__SEPARATED__BulkheadRib_5_R",
             "LOD0__SEPARATED__BulkheadRib_L",
             "LOD0__SEPARATED__BulkheadRib_R",
             "LOD0__SEPARATED__Bulkhead_1",
             "LOD0__SEPARATED__Bulkhead_2",
             "LOD0__SEPARATED__Bulkhead_3",
-            "LOD0__SEPARATED__Bulkhead_4"
+            "LOD0__SEPARATED__Bulkhead_4",
+            "LOD0__SEPARATED__Bulkhead_5"
           ],
           "LOD1": [
             "LOD1__SEPARATED__Bulkhead",
@@ -2757,25 +2795,29 @@
             "LOD1__SEPARATED__BulkheadRib_3_R",
             "LOD1__SEPARATED__BulkheadRib_4_L",
             "LOD1__SEPARATED__BulkheadRib_4_R",
+            "LOD1__SEPARATED__BulkheadRib_5_L",
+            "LOD1__SEPARATED__BulkheadRib_5_R",
             "LOD1__SEPARATED__BulkheadRib_L",
             "LOD1__SEPARATED__BulkheadRib_R",
             "LOD1__SEPARATED__Bulkhead_1",
             "LOD1__SEPARATED__Bulkhead_2",
             "LOD1__SEPARATED__Bulkhead_3",
-            "LOD1__SEPARATED__Bulkhead_4"
+            "LOD1__SEPARATED__Bulkhead_4",
+            "LOD1__SEPARATED__Bulkhead_5"
           ],
           "LOD2": [
             "LOD2__SEPARATED__Bulkhead",
             "LOD2__SEPARATED__Bulkhead_1",
             "LOD2__SEPARATED__Bulkhead_2",
             "LOD2__SEPARATED__Bulkhead_3",
-            "LOD2__SEPARATED__Bulkhead_4"
+            "LOD2__SEPARATED__Bulkhead_4",
+            "LOD2__SEPARATED__Bulkhead_5"
           ]
         }
       },
-      "unapplied_bevel_modifiers": 93,
-      "unapplied_recess_boolean_modifiers": 33,
-      "unapplied_triangulate_modifiers": 529,
+      "unapplied_bevel_modifiers": 105,
+      "unapplied_recess_boolean_modifiers": 36,
+      "unapplied_triangulate_modifiers": 578,
       "visible_part_names": {
         "LOD0": [
           "LOD0__BAY__ship.concept.26.landungsfalke.T.0__BayFloor",
@@ -2888,6 +2930,23 @@
           "LOD0__CAPSULE_4__RibRing_0",
           "LOD0__CAPSULE_4__RibRing_1",
           "LOD0__CAPSULE_4__Viewport",
+          "LOD0__CAPSULE_5__Beacon",
+          "LOD0__CAPSULE_5__Body",
+          "LOD0__CAPSULE_5__Collar",
+          "LOD0__CAPSULE_5__DriveCollar",
+          "LOD0__CAPSULE_5__DriveGlow",
+          "LOD0__CAPSULE_5__GuideRail_Port",
+          "LOD0__CAPSULE_5__GuideRail_Stbd",
+          "LOD0__CAPSULE_5__HatchDoor",
+          "LOD0__CAPSULE_5__HatchRing",
+          "LOD0__CAPSULE_5__NoseShield",
+          "LOD0__CAPSULE_5__RCS_Port",
+          "LOD0__CAPSULE_5__RCS_Stbd",
+          "LOD0__CAPSULE_5__RescueStripe_Port",
+          "LOD0__CAPSULE_5__RescueStripe_Stbd",
+          "LOD0__CAPSULE_5__RibRing_0",
+          "LOD0__CAPSULE_5__RibRing_1",
+          "LOD0__CAPSULE_5__Viewport",
           "LOD0__CAPSULE__Beacon",
           "LOD0__CAPSULE__Body",
           "LOD0__CAPSULE__Collar",
@@ -2932,12 +2991,10 @@
           "LOD0__HULL__DeckLineClampPort_1",
           "LOD0__HULL__DeckLineClampPort_2",
           "LOD0__HULL__DeckLineClampPort_3",
-          "LOD0__HULL__DeckLineClampPort_4",
           "LOD0__HULL__DeckLineClampStbd_0",
           "LOD0__HULL__DeckLineClampStbd_1",
           "LOD0__HULL__DeckLineClampStbd_2",
           "LOD0__HULL__DeckLineClampStbd_3",
-          "LOD0__HULL__DeckLineClampStbd_4",
           "LOD0__HULL__DeckLinePipePort",
           "LOD0__HULL__DeckLinePipeStbd",
           "LOD0__HULL__DeckRib_0",
@@ -3060,6 +3117,19 @@
           "LOD1__CAPSULE_4__RibRing_0",
           "LOD1__CAPSULE_4__RibRing_1",
           "LOD1__CAPSULE_4__Viewport",
+          "LOD1__CAPSULE_5__Beacon",
+          "LOD1__CAPSULE_5__Body",
+          "LOD1__CAPSULE_5__Collar",
+          "LOD1__CAPSULE_5__DriveCollar",
+          "LOD1__CAPSULE_5__DriveGlow",
+          "LOD1__CAPSULE_5__GuideRail_Port",
+          "LOD1__CAPSULE_5__GuideRail_Stbd",
+          "LOD1__CAPSULE_5__HatchDoor",
+          "LOD1__CAPSULE_5__HatchRing",
+          "LOD1__CAPSULE_5__NoseShield",
+          "LOD1__CAPSULE_5__RibRing_0",
+          "LOD1__CAPSULE_5__RibRing_1",
+          "LOD1__CAPSULE_5__Viewport",
           "LOD1__CAPSULE__Beacon",
           "LOD1__CAPSULE__Body",
           "LOD1__CAPSULE__Collar",
@@ -3177,6 +3247,15 @@
           "LOD2__CAPSULE_4__HatchRing",
           "LOD2__CAPSULE_4__NoseShield",
           "LOD2__CAPSULE_4__Viewport",
+          "LOD2__CAPSULE_5__Beacon",
+          "LOD2__CAPSULE_5__Body",
+          "LOD2__CAPSULE_5__Collar",
+          "LOD2__CAPSULE_5__DriveCollar",
+          "LOD2__CAPSULE_5__DriveGlow",
+          "LOD2__CAPSULE_5__HatchDoor",
+          "LOD2__CAPSULE_5__HatchRing",
+          "LOD2__CAPSULE_5__NoseShield",
+          "LOD2__CAPSULE_5__Viewport",
           "LOD2__CAPSULE__Beacon",
           "LOD2__CAPSULE__Body",
           "LOD2__CAPSULE__Collar",
@@ -3211,9 +3290,9 @@
         ]
       },
       "visible_parts": {
-        "LOD0": 186,
-        "LOD1": 149,
-        "LOD2": 91
+        "LOD0": 201,
+        "LOD1": 162,
+        "LOD2": 100
       }
     }
   ],

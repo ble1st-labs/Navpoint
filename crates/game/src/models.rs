@@ -105,15 +105,31 @@ fn model_material(color: Color) -> StandardMaterial {
     }
 }
 
+/// Marker for supplemental omnidirectional studio fill lights enabled in the
+/// Model Viewer and the 4th Fleet Showroom sector so ships have no dark sides.
+#[derive(Component)]
+pub(crate) struct StudioFillLight {
+    active_illuminance: f32,
+}
+
+const DEFAULT_AMBIENT_COLOR: Color = Color::srgb(0.45, 0.55, 0.75);
+const DEFAULT_AMBIENT_BRIGHTNESS: f32 = 140.0;
+const STUDIO_AMBIENT_COLOR: Color = Color::srgb(0.84, 0.89, 0.96);
+const STUDIO_AMBIENT_BRIGHTNESS: f32 = 560.0;
+
 /// Shared screen-independent lighting.  It is created once at application
 /// startup so the menu and catalog viewer have the same basic illumination as
-/// the lazily initialized sector.
+/// the lazily initialized sector.  In the Model Viewer and `SHOWROOM_SECTOR`,
+/// [`sync_lighting_mode`] activates the surrounding studio fill rig and higher
+/// neutral ambient light so every side (dorsal, ventral, port, starboard, bow,
+/// stern) is evenly lit without harsh dark shadows.
 pub(crate) fn spawn_lighting(world: &mut World) {
     world.insert_resource(GlobalAmbientLight {
-        color: Color::srgb(0.45, 0.55, 0.75),
-        brightness: 140.0,
+        color: DEFAULT_AMBIENT_COLOR,
+        brightness: DEFAULT_AMBIENT_BRIGHTNESS,
         ..default()
     });
+    // Primary space key light (upper front-right).
     world.spawn((
         DirectionalLight {
             illuminance: 5000.0,
@@ -127,6 +143,94 @@ pub(crate) fn spawn_lighting(world: &mut World) {
             -core::f32::consts::FRAC_PI_4,
         )),
     ));
+
+    // Five supplemental studio fill lights covering all remaining directions
+    // (opposite flank, bow/stern, and ventral underside).  Disabled outside
+    // Model Viewer and Showroom so regular sectors keep their space contrast.
+    let fill_lights = [
+        (
+            Vec3::new(-1.0, 0.65, -0.85),
+            Color::srgb(0.96, 0.97, 1.0),
+            3800.0,
+        ),
+        (
+            Vec3::new(-0.9, 0.55, 0.9),
+            Color::srgb(0.94, 0.97, 1.0),
+            3400.0,
+        ),
+        (
+            Vec3::new(0.9, 0.55, -0.9),
+            Color::srgb(1.0, 0.97, 0.93),
+            3400.0,
+        ),
+        (
+            Vec3::new(-0.75, -0.85, 0.65),
+            Color::srgb(0.88, 0.93, 1.0),
+            3200.0,
+        ),
+        (
+            Vec3::new(0.75, -0.85, -0.65),
+            Color::srgb(0.92, 0.95, 1.0),
+            3200.0,
+        ),
+    ];
+    for (from_dir, color, active_illuminance) in fill_lights {
+        world.spawn((
+            StudioFillLight { active_illuminance },
+            DirectionalLight {
+                color,
+                illuminance: 0.0,
+                shadow_maps_enabled: false,
+                ..default()
+            },
+            Transform::from_translation(from_dir).looking_at(Vec3::ZERO, Vec3::Y),
+            Visibility::Hidden,
+        ));
+    }
+}
+
+/// Enable omnidirectional studio lighting in the Model Viewer and in the 4th
+/// Fleet Showroom sector; restore standard space lighting everywhere else.
+pub(crate) fn sync_lighting_mode(
+    screen: Res<crate::AppScreen>,
+    active_sector: Option<Res<navpoint_simulation::ActiveSector>>,
+    mut ambient: ResMut<GlobalAmbientLight>,
+    mut fills: Query<(&StudioFillLight, &mut DirectionalLight, &mut Visibility)>,
+) {
+    let studio_active = *screen == crate::AppScreen::ModelViewer
+        || (*screen == crate::AppScreen::Sector
+            && active_sector.is_some_and(|s| s.0 == navpoint_simulation::SHOWROOM_SECTOR));
+
+    let (target_color, target_brightness) = if studio_active {
+        (STUDIO_AMBIENT_COLOR, STUDIO_AMBIENT_BRIGHTNESS)
+    } else {
+        (DEFAULT_AMBIENT_COLOR, DEFAULT_AMBIENT_BRIGHTNESS)
+    };
+    if ambient.color != target_color {
+        ambient.color = target_color;
+    }
+    if (ambient.brightness - target_brightness).abs() > f32::EPSILON {
+        ambient.brightness = target_brightness;
+    }
+
+    let target_vis = if studio_active {
+        Visibility::Visible
+    } else {
+        Visibility::Hidden
+    };
+    for (fill, mut light, mut visibility) in &mut fills {
+        let target_lux = if studio_active {
+            fill.active_illuminance
+        } else {
+            0.0
+        };
+        if (light.illuminance - target_lux).abs() > f32::EPSILON {
+            light.illuminance = target_lux;
+        }
+        if *visibility != target_vis {
+            *visibility = target_vis;
+        }
+    }
 }
 
 pub(crate) fn spawn_models(world: &mut World) {
@@ -351,10 +455,29 @@ fn present_ship(
     ));
 
     spawn_scout_ship(world, entity, &primary, shared);
-    // The released runtime model replaces the procedural visuals once it is
-    // loaded; without an asset server this request is a no-op.
-    crate::scout_asset::request_scout_model(world, entity);
     spawn_capsule(world, entity, capsule_offset, 1.0, shared);
+    // In the live app (`AssetServer` present), attach the ship's exact released
+    // GLB model and hide the procedural fallback immediately so no procedural
+    // ships appear on screen.  Headless tests without `AssetServer` keep the
+    // deterministic fallback visible.
+    let class_id = world
+        .get::<ShipState>(entity)
+        .map_or(ShipClassId::Scout, |state| state.class.id);
+    if world.get_resource::<AssetServer>().is_some() {
+        hide_procedural_scout_visuals(world, entity);
+    }
+    match class_id {
+        ShipClassId::Scout => crate::scout_asset::request_scout_model(world, entity),
+        ShipClassId::Standard | ShipClassId::Hauler => {
+            crate::fleet_assets::request_ship_model(
+                world,
+                entity,
+                crate::fleet_assets::ship_asset_id_for_class(class_id),
+                true,
+            );
+        }
+        ShipClassId::Miner => crate::miner_asset::request_miner_model(world, entity),
+    }
 }
 
 /// Present the autonomous Schürfer mining ship (`ship.concept.11.schuerfer`),
@@ -403,8 +526,11 @@ fn present_miner_ship(
         &shared.miner_hazard,
         Transform::from_xyz(0.0, 0.6, -21.0).with_scale(Vec3::new(0.5, 0.5, 0.3)),
     );
-    crate::miner_asset::request_miner_model(world, entity);
     spawn_capsule(world, entity, capsule_offset, 1.0, shared);
+    if world.get_resource::<AssetServer>().is_some() {
+        hide_procedural_scout_visuals(world, entity);
+    }
+    crate::miner_asset::request_miner_model(world, entity);
 }
 
 /// Present one solid rocky asteroid scaled to its exact simulation collision radius.
@@ -838,7 +964,7 @@ mod tests {
             assert_eq!(children.iter().filter(|(_, capsule)| *capsule).count(), 2);
         }
         // The jumpgate is presented as the purple diamond placeholder.
-        assert_eq!(sector.gates.len(), 2);
+        assert_eq!(sector.gates.len(), 3);
         let gate_children = direct_children(&mut world, sector.gates[0]);
         assert_eq!(
             gate_children
@@ -942,5 +1068,66 @@ mod tests {
             }
             assert_ne!(world.get::<Visibility>(npc), Some(&Visibility::Hidden));
         }
+    }
+
+    #[test]
+    fn studio_lighting_activates_only_in_model_viewer_and_showroom_sector() {
+        let mut world = World::new();
+        spawn_lighting(&mut world);
+        world.insert_resource(crate::AppScreen::MainMenu);
+        world.insert_resource(navpoint_simulation::ActiveSector(
+            navpoint_simulation::HOME_SECTOR,
+        ));
+        let mut schedule = Schedule::default();
+        schedule.add_systems(sync_lighting_mode);
+
+        let fill_count = |world: &mut World| -> (usize, usize) {
+            let mut q =
+                world.query_filtered::<(&DirectionalLight, &Visibility), With<StudioFillLight>>();
+            let total = q.iter(world).count();
+            let active = q
+                .iter(world)
+                .filter(|(l, v)| l.illuminance > 0.0 && **v == Visibility::Visible)
+                .count();
+            (total, active)
+        };
+
+        // MainMenu -> default lighting, fills off.
+        schedule.run(&mut world);
+        assert_eq!(fill_count(&mut world), (5, 0));
+        assert_eq!(
+            world.resource::<GlobalAmbientLight>().brightness,
+            DEFAULT_AMBIENT_BRIGHTNESS
+        );
+
+        // ModelViewer -> studio omnidirectional lighting on.
+        *world.resource_mut::<crate::AppScreen>() = crate::AppScreen::ModelViewer;
+        schedule.run(&mut world);
+        assert_eq!(fill_count(&mut world), (5, 5));
+        assert_eq!(
+            world.resource::<GlobalAmbientLight>().brightness,
+            STUDIO_AMBIENT_BRIGHTNESS
+        );
+
+        // Regular sector (HOME) -> default space lighting.
+        *world.resource_mut::<crate::AppScreen>() = crate::AppScreen::Sector;
+        *world.resource_mut::<navpoint_simulation::ActiveSector>() =
+            navpoint_simulation::ActiveSector(navpoint_simulation::HOME_SECTOR);
+        schedule.run(&mut world);
+        assert_eq!(fill_count(&mut world), (5, 0));
+        assert_eq!(
+            world.resource::<GlobalAmbientLight>().brightness,
+            DEFAULT_AMBIENT_BRIGHTNESS
+        );
+
+        // Showroom sector (FLEET) -> studio omnidirectional lighting on.
+        *world.resource_mut::<navpoint_simulation::ActiveSector>() =
+            navpoint_simulation::ActiveSector(navpoint_simulation::SHOWROOM_SECTOR);
+        schedule.run(&mut world);
+        assert_eq!(fill_count(&mut world), (5, 5));
+        assert_eq!(
+            world.resource::<GlobalAmbientLight>().brightness,
+            STUDIO_AMBIENT_BRIGHTNESS
+        );
     }
 }

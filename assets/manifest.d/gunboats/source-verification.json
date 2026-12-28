@@ -367,7 +367,7 @@
             "bounds": {
               "max": [
                 18.239999771118164,
-                4.490099906921387,
+                4.480000019073486,
                 31.14240074157715
               ],
               "min": [
@@ -629,7 +629,7 @@
       },
       "separate_mesh_parts": 219,
       "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
-      "source_sha256": "8cfbaeb58cc0ec2b85051ee5503a18facb5da1216deae857074653e70120511a",
+      "source_sha256": "7d5439c1689683d844afb2c44b3c34defc3a9dec5db9afc065c174d0e2603021",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -884,11 +884,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 155,
+            "contact_edges": 153,
             "contact_kind_counts": {
-              "embedded_volume": 26,
+              "embedded_volume": 28,
               "surface_contact": 2,
-              "surface_intersection": 127
+              "surface_intersection": 123
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -896,7 +896,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 78
+            "visible_parts": 79
           },
           "LOD1": {
             "base_bounds": {
@@ -912,11 +912,11 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 135,
+            "contact_edges": 133,
             "contact_kind_counts": {
-              "embedded_volume": 22,
+              "embedded_volume": 24,
               "surface_contact": 2,
-              "surface_intersection": 111
+              "surface_intersection": 107
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -924,7 +924,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 68
+            "visible_parts": 69
           },
           "LOD2": {
             "base_bounds": {
@@ -987,11 +987,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 155,
+              "contact_edges": 153,
               "contact_kind_counts": {
-                "embedded_volume": 26,
+                "embedded_volume": 28,
                 "surface_contact": 2,
-                "surface_intersection": 127
+                "surface_intersection": 123
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -999,7 +999,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 78
+              "visible_parts": 79
             },
             "LOD1": {
               "base_bounds": {
@@ -1015,11 +1015,11 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 135,
+              "contact_edges": 133,
               "contact_kind_counts": {
-                "embedded_volume": 22,
+                "embedded_volume": 24,
                 "surface_contact": 2,
-                "surface_intersection": 111
+                "surface_intersection": 107
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1027,7 +1027,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 68
+              "visible_parts": 69
             },
             "LOD2": {
               "base_bounds": {
@@ -1112,7 +1112,8 @@
             "LOD0__HULL__BridgeVisorGlass",
             "LOD0__HULL__BridgeVisorBrow",
             "LOD0__HULL__BridgeVisorSensorBar",
-            "LOD0__HULL__AmmoRib_0",
+            "LOD0__HULL__AmmoRibPort",
+            "LOD0__HULL__AmmoRibStbd",
             "LOD0__HULL__AmmoChutePipePort",
             "LOD0__HULL__AmmoChuteClampPort_0",
             "LOD0__HULL__AmmoChuteClampPort_1",
@@ -1223,7 +1224,7 @@
             "bounds": {
               "max": [
                 15.520000457763672,
-                6.7621002197265625,
+                6.407400131225586,
                 29.843198776245117
               ],
               "min": [
@@ -1310,7 +1311,7 @@
               "base_bounds": {
                 "max": [
                   15.104000091552734,
-                  4.895999908447266,
+                  4.880000114440918,
                   29.763198852539062
                 ],
                 "min": [
@@ -1320,10 +1321,10 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 119,
+              "contact_edges": 120,
               "contact_kind_counts": {
-                "embedded_volume": 26,
-                "surface_intersection": 93
+                "embedded_volume": 28,
+                "surface_intersection": 92
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1331,13 +1332,13 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 64
+              "visible_parts": 65
             },
             "LOD1": {
               "base_bounds": {
                 "max": [
                   15.104000091552734,
-                  4.895999908447266,
+                  4.880000114440918,
                   29.763198852539062
                 ],
                 "min": [
@@ -1347,10 +1348,10 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 107,
+              "contact_edges": 108,
               "contact_kind_counts": {
-                "embedded_volume": 22,
-                "surface_intersection": 85
+                "embedded_volume": 24,
+                "surface_intersection": 84
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1358,7 +1359,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 58
+              "visible_parts": 59
             },
             "LOD2": {
               "base_bounds": {
@@ -1483,9 +1484,9 @@
         "mode": "persistent_unapplied_exact_boolean_before_triangulate",
         "status": "passed"
       },
-      "separate_mesh_parts": 219,
+      "separate_mesh_parts": 221,
       "source": "assets/blender/gunboats/ship.concept.22.salve.blend",
-      "source_sha256": "1fa6de1389c8a8fe1f9f6492e26822f65bbb2469710868ce59401950cf335b8a",
+      "source_sha256": "d382182abbdc56b048f703a1852cbb57d62dc2f67c38fcd19844369b7e9f1a85",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -1508,9 +1509,9 @@
           ]
         }
       },
-      "unapplied_bevel_modifiers": 24,
+      "unapplied_bevel_modifiers": 25,
       "unapplied_recess_boolean_modifiers": 6,
-      "unapplied_triangulate_modifiers": 219,
+      "unapplied_triangulate_modifiers": 221,
       "visible_part_names": {
         "LOD0": [
           "LOD0__BAY__ship.concept.22.salve.M.0__BlastFrame",
@@ -1565,7 +1566,8 @@
           "LOD0__HULL__AmmoChuteClampStbd_2",
           "LOD0__HULL__AmmoChutePipePort",
           "LOD0__HULL__AmmoChutePipeStbd",
-          "LOD0__HULL__AmmoRib_0",
+          "LOD0__HULL__AmmoRibPort",
+          "LOD0__HULL__AmmoRibStbd",
           "LOD0__HULL__BridgeVisorBridgeDeck",
           "LOD0__HULL__BridgeVisorBrow",
           "LOD0__HULL__BridgeVisorGlass",
@@ -1635,7 +1637,8 @@
           "LOD1__CAPSULE__Viewport",
           "LOD1__HULL__AmmoChutePipePort",
           "LOD1__HULL__AmmoChutePipeStbd",
-          "LOD1__HULL__AmmoRib_0",
+          "LOD1__HULL__AmmoRibPort",
+          "LOD1__HULL__AmmoRibStbd",
           "LOD1__HULL__BridgeVisorBridgeDeck",
           "LOD1__HULL__BridgeVisorBrow",
           "LOD1__HULL__BridgeVisorGlass",
@@ -1704,8 +1707,8 @@
         ]
       },
       "visible_parts": {
-        "LOD0": 78,
-        "LOD1": 68,
+        "LOD0": 79,
+        "LOD1": 69,
         "LOD2": 38
       }
     }

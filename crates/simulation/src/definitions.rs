@@ -470,6 +470,11 @@ pub struct HardpointDefinition {
     pub local_position: Vec3,
     /// Initial/muzzle direction in ship-local coordinates (-Z forward).
     pub local_direction: Vec3,
+    /// Outward mount normal ("up" / yaw axis) in ship-local coordinates.
+    /// Dorsal deck mounts use `Vec3::Y`; 90° port/starboard hull-wall turrets
+    /// use `Vec3::NEG_X` / `Vec3::X` so their 360° yaw sweeps bow, dorsal,
+    /// stern, and ventral (-Y) without protruding below the landing belly.
+    pub local_up: Vec3,
     pub accepted_module_types: &'static [ModuleType],
     pub accepted_sizes: &'static [ModuleSize],
     /// Empty means that every compatible weapon definition is accepted.
@@ -534,6 +539,10 @@ pub enum HardpointRestError {
 pub fn validate_hardpoint_rest(definition: &HardpointDefinition) -> Result<(), HardpointRestError> {
     let direction = definition.local_direction;
     if !direction.is_finite() || direction.length_squared() <= 0.0 {
+        return Err(HardpointRestError::InvalidDirection);
+    }
+    let up = definition.local_up;
+    if !up.is_finite() || up.length_squared() <= 0.0 {
         return Err(HardpointRestError::InvalidDirection);
     }
     if definition.is_rotating() {
@@ -1373,6 +1382,8 @@ pub static SCOUT_SELF_OCCLUSION: &[LocalAabb] = &[
     // Swept crescent wings
     LocalAabb::new(Vec3::new(-11.5, -0.65, -2.0), Vec3::new(-3.4, 0.65, 10.0)),
     LocalAabb::new(Vec3::new(3.4, -0.65, -2.0), Vec3::new(11.5, 0.65, 10.0)),
+    // Vertical dorsal tail fin behind dorsal turret (Z=6.0)
+    LocalAabb::new(Vec3::new(-0.45, 1.25, 8.4), Vec3::new(0.45, 4.0, 13.5)),
 ];
 
 pub static HAULER_SELF_OCCLUSION: &[LocalAabb] = &[
@@ -1404,6 +1415,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::FixedForward,
         local_position: Vec3::new(0.0, -0.5, -14.5),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
         accepted_weapon_ids: FIXED_WEAPON_IDS,
@@ -1423,6 +1435,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::External,
         local_position: Vec3::new(13.5, 0.0, 6.0),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
         accepted_weapon_ids: FIXED_WEAPON_IDS,
@@ -1442,6 +1455,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::RotatingTurret,
         local_position: Vec3::new(0.0, 1.55, 6.0),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
         accepted_weapon_ids: TURRET_WEAPON_IDS,
@@ -1464,6 +1478,7 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::FixedForward,
         local_position: Vec3::new(0.0, -0.5, -14.5),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
         accepted_weapon_ids: FIXED_WEAPON_IDS,
@@ -1483,6 +1498,7 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::External,
         local_position: Vec3::new(0.0, 1.55, 6.0),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
         accepted_weapon_ids: TURRET_WEAPON_IDS,
@@ -1505,6 +1521,7 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::External,
         local_position: Vec3::new(0.0, 13.13, 23.4),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: DEFENSE_TYPES,
         accepted_sizes: MEDIUM_LARGE,
         accepted_weapon_ids: TURRET_WEAPON_IDS,
@@ -1520,10 +1537,11 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         weapon: Some(&TURRET_PULSE_WEAPON),
     },
     HardpointDefinition {
-        id: "hauler_defense_fwd",
+        id: "hauler_defense_port",
         hardpoint_type: HardpointType::External,
-        local_position: Vec3::new(0.0, 13.13, -16.9),
+        local_position: Vec3::new(-29.12, 2.6, 3.9),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::NEG_X,
         accepted_module_types: DEFENSE_TYPES,
         accepted_sizes: MEDIUM_LARGE,
         accepted_weapon_ids: TURRET_WEAPON_IDS,
@@ -1539,10 +1557,11 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         weapon: Some(&TURRET_PULSE_WEAPON),
     },
     HardpointDefinition {
-        id: "hauler_defense_aft",
+        id: "hauler_defense_stbd",
         hardpoint_type: HardpointType::External,
-        local_position: Vec3::new(0.0, 13.13, 55.9),
+        local_position: Vec3::new(29.12, 2.6, 3.9),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::X,
         accepted_module_types: DEFENSE_TYPES,
         accepted_sizes: MEDIUM_LARGE,
         accepted_weapon_ids: TURRET_WEAPON_IDS,
@@ -1567,6 +1586,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::RotatingTurret,
         local_position: Vec3::new(0.0, 8.25, 20.9),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
         accepted_weapon_ids: TURRET_WEAPON_IDS,
@@ -1586,6 +1606,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::Utility,
         local_position: Vec3::new(-11.22, 4.576, -47.08),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: UTILITY_TYPES,
         accepted_sizes: SMALL_MEDIUM,
         accepted_weapon_ids: NO_WEAPON_IDS,
@@ -1605,6 +1626,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::Utility,
         local_position: Vec3::new(11.22, 4.576, -47.08),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: UTILITY_TYPES,
         accepted_sizes: SMALL_MEDIUM,
         accepted_weapon_ids: NO_WEAPON_IDS,
@@ -1624,6 +1646,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::Utility,
         local_position: Vec3::new(0.0, 5.764, -33.88),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: UTILITY_TYPES,
         accepted_sizes: SMALL_MEDIUM,
         accepted_weapon_ids: NO_WEAPON_IDS,
@@ -1643,6 +1666,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
         hardpoint_type: HardpointType::RotatingTurret,
         local_position: Vec3::new(0.0, 6.27, -23.1),
         local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
         accepted_weapon_ids: TURRET_WEAPON_IDS,

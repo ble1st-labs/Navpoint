@@ -16,7 +16,7 @@ use crate::definitions::{
 };
 use crate::energy::{ConsumerId, ConsumerState, EnergyConsumerRequest};
 use crate::hardpoints::{
-    StationDefense, hardpoint_rest_basis, hardpoint_to_ship_direction, local_to_world_direction,
+    StationDefense, hardpoint_frame_basis, hardpoint_to_ship_direction, local_to_world_direction,
     ship_to_hardpoint_direction, world_to_local_direction,
 };
 use crate::modules::ModuleInventory;
@@ -754,7 +754,7 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
                 let current = state.weapon_aim_direction().normalize_or_zero();
                 let current_local = ship_to_hardpoint_direction(current, context.definition);
                 let max_angle = context.definition.rotation_speed * context.fixed_delta_seconds;
-                let hint_ship = hardpoint_rest_basis(context.definition.local_direction).0;
+                let hint_ship = hardpoint_frame_basis(context.definition).0;
                 let hint = ship_to_hardpoint_direction(hint_ship, context.definition);
                 let next_local =
                     rotate_towards_in_arc(current_local, clamped_local, max_angle, arc, hint);
@@ -794,7 +794,7 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
         let current = state.weapon_aim_direction().normalize_or_zero();
         let current_local = ship_to_hardpoint_direction(current, context.definition);
         let max_angle = context.definition.rotation_speed * context.fixed_delta_seconds;
-        let hint_ship = hardpoint_rest_basis(context.definition.local_direction).0;
+        let hint_ship = hardpoint_frame_basis(context.definition).0;
         let hint = ship_to_hardpoint_direction(hint_ship, context.definition);
         // An aim that starts the tick outside the arc is invalid: it recovers
         // under the rotation budget (never an unbudgeted snap) and this tick

@@ -94,12 +94,15 @@ def build_minenjaeger_30(ctx):
             fc.box(ctx, lod, f"HULL__ProngEmitter{tag}", (side * 4.35, -0.05, -24.8), (1.75, 1.05, 1.6), mat="emerald", bevel=0.02)
             if lod != "LOD2":
                 fc.box(ctx, lod, f"HULL__ProngStripe{tag}", (side * 6.25, 0.15, -16.5), (0.45, 0.55, 10.5), mat="violet")
-            # Sculpted flanking neutralization pods (U2/U3).
+            # Sculpted flanking neutralization pods (U2/U3) with chamfered armor trim ribs.
             fc.loft(ctx, lod, f"HULL__NeutralPod{tag}", [
-                fc.st(2.5, -1.55, 1.48, 1.15, cx=side * 7.2, chamfer=0.38),
-                fc.st(8.5, -1.65, 1.62, 1.35, cx=side * 7.4, chamfer=0.42),
-                fc.st(14.5, -1.55, 1.48, 1.15, cx=side * 7.2, chamfer=0.38),
+                fc.st(2.5, -1.55, 1.48, 1.15, cx=side * 7.2, chamfer=0.42),
+                fc.st(8.5, -1.65, 1.62, 1.35, cx=side * 7.4, chamfer=0.48),
+                fc.st(14.5, -1.55, 1.48, 1.15, cx=side * 7.2, chamfer=0.42),
             ], mat="violet", bevel=0.04)
+            if lod != "LOD2":
+                for zb, bt in ((5.5, "F"), (11.5, "A")):
+                    fc.box(ctx, lod, f"HULL__NeutralRib{tag}_{bt}", (side * 8.65, 0.0, zb), (0.45, 2.4, 1.2), mat="dark_steel", bevel=0.02)
 
         fc.armor_ribs(ctx, lod, "HULL__ForeSensorRib", 2.92, [-9.0, -3.5], 4.2, thickness=0.35, depth=0.95, mat="violet")
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 5.8, 0.4, 15.5, 22.8, 0.9, 1.6, count=4, fin_mat="dark_steel", base_mat="violet")

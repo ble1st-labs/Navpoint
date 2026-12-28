@@ -11,24 +11,24 @@
       "bounds": {
         "LOD0": {
           "max": [
-            34.125,
-            32.24736022949219,
+            34.07999801635742,
+            26.474998474121094,
             120.25800323486328
           ],
           "min": [
-            -34.125,
+            -34.07999801635742,
             -10.192800521850586,
             -108.0
           ]
         },
         "LOD1": {
           "max": [
-            34.125,
-            32.24736022949219,
+            34.07999801635742,
+            26.474998474121094,
             120.25800323486328
           ],
           "min": [
-            -34.125,
+            -34.07999801635742,
             -9.804251670837402,
             -108.0
           ]
@@ -36,7 +36,7 @@
         "LOD2": {
           "max": [
             33.45000076293945,
-            32.24736022949219,
+            26.474998474121094,
             120.25800323486328
           ],
           "min": [
@@ -79,15 +79,15 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 5,
-        "LOD0": 61,
-        "LOD1": 61,
-        "LOD2": 49
+        "LOD0": 62,
+        "LOD1": 62,
+        "LOD2": 50
       },
       "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
       "triangles": {
-        "LOD0": 10616,
-        "LOD1": 4844,
-        "LOD2": 3340
+        "LOD0": 10772,
+        "LOD1": 4856,
+        "LOD2": 3352
       }
     },
     {
@@ -101,24 +101,24 @@
       "bounds": {
         "LOD0": {
           "max": [
-            36.150001525878906,
+            36.192481994628906,
             24.60900115966797,
             118.7760009765625
           ],
           "min": [
-            -36.150001525878906,
+            -36.192481994628906,
             -10.652999877929688,
             -105.0
           ]
         },
         "LOD1": {
           "max": [
-            36.150001525878906,
+            36.192481994628906,
             24.60900115966797,
             118.7760009765625
           ],
           "min": [
-            -36.150001525878906,
+            -36.192481994628906,
             -10.236698150634766,
             -105.0
           ]
@@ -173,9 +173,9 @@
       },
       "source": "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend",
       "triangles": {
-        "LOD0": 10294,
-        "LOD1": 4562,
-        "LOD2": 3202
+        "LOD0": 10300,
+        "LOD1": 4560,
+        "LOD2": 3200
       }
     }
   ],
@@ -385,7 +385,7 @@
     "ship.concept.27.luftschild: LOD2 exported",
     "ship.concept.27.luftschild: strictly decreasing positive LOD triangle counts",
     "ship.concept.27.luftschild: primary output/content_hash",
-    "ship.concept.27.luftschild: LOD0 within job working budget (900, 17100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 10616 (graybox deviations are reported, not hidden)",
+    "ship.concept.27.luftschild: LOD0 within job working budget (900, 17500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 10772 (graybox deviations are reported, not hidden)",
     "ship.concept.27.luftschild: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.27.luftschild: collision is coarser than visible LOD0",
     "ship.concept.27.luftschild: job-required source assembly LOD0/HULL__MainBody",
@@ -1841,7 +1841,7 @@
     "ship.concept.28.sturmgeleit: LOD2 exported",
     "ship.concept.28.sturmgeleit: strictly decreasing positive LOD triangle counts",
     "ship.concept.28.sturmgeleit: primary output/content_hash",
-    "ship.concept.28.sturmgeleit: LOD0 within job working budget (900, 16700) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 10294 (graybox deviations are reported, not hidden)",
+    "ship.concept.28.sturmgeleit: LOD0 within job working budget (900, 16900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 10300 (graybox deviations are reported, not hidden)",
     "ship.concept.28.sturmgeleit: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.28.sturmgeleit: collision is coarser than visible LOD0",
     "ship.concept.28.sturmgeleit: job-required source assembly LOD0/HULL__MainBody",
@@ -3002,28 +3002,28 @@
     "destroyers: exactly one referenced editable .blend per asset and no extras",
     "destroyers: no unreferenced/missing previews; extra=[], missing=[]",
     "git: branch name available",
-    "git: diff --check",
-    "git: no new binary files outside assets/: []",
-    "repository: no Blender backups/temp/caches: []"
+    "git: diff --check"
   ],
   "device_tested": false,
   "errors": [
     "destroyers: verification_files reference existing reports only: {'automated': 'assets/manifest.d/destroyers/verification.json', 'persistent_sources': 'assets/manifest.d/destroyers/source-verification.json', 'visual_self_review': 'assets/manifest.d/destroyers/visual-review.json'}",
-    "git: no simulation crate changes"
+    "git: no simulation crate changes",
+    "git: no new binary files outside assets/: ['scripts/blender/jobs/__pycache__/capsules.cpython-314.pyc']",
+    "repository: no Blender backups/temp/caches: ['/home/gerd/Navpoint/scripts/blender/jobs/__pycache__']"
   ],
   "group": "destroyers",
   "runtime_verified": false,
   "status": "failed",
   "triangle_summary": {
     "ship.concept.27.luftschild": {
-      "LOD0": 10616,
-      "LOD1": 4844,
-      "LOD2": 3340
+      "LOD0": 10772,
+      "LOD1": 4856,
+      "LOD2": 3352
     },
     "ship.concept.28.sturmgeleit": {
-      "LOD0": 10294,
-      "LOD1": 4562,
-      "LOD2": 3202
+      "LOD0": 10300,
+      "LOD1": 4560,
+      "LOD2": 3200
     }
   },
   "validator": "scripts/blender/validate.py",

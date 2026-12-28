@@ -69,9 +69,9 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 3,
-        "LOD0": 38,
-        "LOD1": 38,
-        "LOD2": 30
+        "LOD0": 36,
+        "LOD1": 36,
+        "LOD2": 28
       },
       "source": "assets/blender/mine_countermeasures/ship.concept.29.minengeleit.blend",
       "triangles": {
@@ -89,24 +89,24 @@
       "bounds": {
         "LOD0": {
           "max": [
-            19.25,
+            19.525001525878906,
             11.019399642944336,
             62.14999771118164
           ],
           "min": [
-            -19.25,
+            -19.525001525878906,
             -4.289999961853027,
             -56.31999969482422
           ]
         },
         "LOD1": {
           "max": [
-            19.25,
+            19.525001525878906,
             11.019399642944336,
             62.14999771118164
           ],
           "min": [
-            -19.25,
+            -19.525001525878906,
             -4.289999961853027,
             -56.31999969482422
           ]
@@ -147,14 +147,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 3,
-        "LOD0": 33,
-        "LOD1": 33,
-        "LOD2": 27
+        "LOD0": 31,
+        "LOD1": 31,
+        "LOD2": 25
       },
       "source": "assets/blender/mine_countermeasures/ship.concept.30.minenjaeger.blend",
       "triangles": {
-        "LOD0": 5570,
-        "LOD1": 2368,
+        "LOD0": 5746,
+        "LOD1": 2416,
         "LOD2": 1630
       }
     }
@@ -317,7 +317,7 @@
     "ship.concept.29.minengeleit: LOD2 exported",
     "ship.concept.29.minengeleit: strictly decreasing positive LOD triangle counts",
     "ship.concept.29.minengeleit: primary output/content_hash",
-    "ship.concept.29.minengeleit: LOD0 within job working budget (700, 9100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6180 (graybox deviations are reported, not hidden)",
+    "ship.concept.29.minengeleit: LOD0 within job working budget (700, 9300) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6180 (graybox deviations are reported, not hidden)",
     "ship.concept.29.minengeleit: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.29.minengeleit: collision is coarser than visible LOD0",
     "ship.concept.29.minengeleit: job-required source assembly LOD0/HULL__MainBody",
@@ -1139,7 +1139,7 @@
     "ship.concept.30.minenjaeger: LOD2 exported",
     "ship.concept.30.minenjaeger: strictly decreasing positive LOD triangle counts",
     "ship.concept.30.minenjaeger: primary output/content_hash",
-    "ship.concept.30.minenjaeger: LOD0 within job working budget (700, 8100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5570 (graybox deviations are reported, not hidden)",
+    "ship.concept.30.minenjaeger: LOD0 within job working budget (700, 8100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5746 (graybox deviations are reported, not hidden)",
     "ship.concept.30.minenjaeger: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.30.minenjaeger: collision is coarser than visible LOD0",
     "ship.concept.30.minenjaeger: job-required source assembly LOD0/HULL__MainBody",
@@ -1714,14 +1714,14 @@
     "mine_countermeasures: exactly one referenced editable .blend per asset and no extras",
     "mine_countermeasures: no unreferenced/missing previews; extra=[], missing=[]",
     "git: branch name available",
-    "git: diff --check",
-    "git: no new binary files outside assets/: []",
-    "repository: no Blender backups/temp/caches: []"
+    "git: diff --check"
   ],
   "device_tested": false,
   "errors": [
     "mine_countermeasures: verification_files reference existing reports only: {'automated': 'assets/manifest.d/mine_countermeasures/verification.json', 'persistent_sources': 'assets/manifest.d/mine_countermeasures/source-verification.json', 'visual_self_review': 'assets/manifest.d/mine_countermeasures/visual-review.json'}",
-    "git: no simulation crate changes"
+    "git: no simulation crate changes",
+    "git: no new binary files outside assets/: ['scripts/blender/jobs/__pycache__/capsules.cpython-314.pyc']",
+    "repository: no Blender backups/temp/caches: ['/home/gerd/Navpoint/scripts/blender/jobs/__pycache__']"
   ],
   "group": "mine_countermeasures",
   "runtime_verified": false,
@@ -1733,8 +1733,8 @@
       "LOD2": 1902
     },
     "ship.concept.30.minenjaeger": {
-      "LOD0": 5570,
-      "LOD1": 2368,
+      "LOD0": 5746,
+      "LOD1": 2416,
       "LOD2": 1630
     }
   },

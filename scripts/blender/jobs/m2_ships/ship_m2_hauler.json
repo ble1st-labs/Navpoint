@@ -30,9 +30,9 @@
     "interface_id": "EscapeCapsuleLarge.Interface.V1",
     "standalone_asset_id": "utility.escape_capsule.large",
     "origin": [
-      -5.72,
-      14.872,
-      -45.24
+      -16.328,
+      5.72,
+      -47.32
     ],
     "anchor_direction": [
       0.0,
@@ -40,8 +40,8 @@
       -1.0
     ],
     "preliminary_separation_direction": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ],
     "pod_count": 2,
@@ -50,22 +50,22 @@
     "max_crew": 24,
     "origins": [
       [
-        -5.72,
-        14.872,
-        -45.24
+        -16.328,
+        5.72,
+        -47.32
       ],
       [
+        16.328,
         5.72,
-        14.872,
-        -45.24
+        -47.32
       ]
     ]
   },
   "capsule_review": {
     "anchor_id": "escape_capsule",
     "separation_direction": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ],
     "travel": 16.0,
@@ -185,14 +185,14 @@
         }
       },
       {
-        "id": "hauler_defense_fwd",
+        "id": "hauler_defense_port",
         "kind": "External",
         "alternative_kinds": [],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          0.70710678,
+          0.70710678
         ],
         "required_extras": [
           "transform_source",
@@ -207,7 +207,7 @@
         },
         "socket": {
           "required": true,
-          "scope": "BAY__hauler_defense_fwd",
+          "scope": "BAY__hauler_defense_port",
           "source_lod": "LOD0",
           "runtime_lods": [
             "LOD0",
@@ -227,14 +227,14 @@
         }
       },
       {
-        "id": "hauler_defense_aft",
+        "id": "hauler_defense_stbd",
         "kind": "External",
         "alternative_kinds": [],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          -0.70710678,
+          0.70710678
         ],
         "required_extras": [
           "transform_source",
@@ -249,7 +249,7 @@
         },
         "socket": {
           "required": true,
-          "scope": "BAY__hauler_defense_aft",
+          "scope": "BAY__hauler_defense_stbd",
           "source_lod": "LOD0",
           "runtime_lods": [
             "LOD0",
@@ -283,15 +283,15 @@
           -1.0
         ],
         "local_position": [
-          -5.72,
-          14.872,
-          -45.24
+          -16.328,
+          5.72,
+          -47.32
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -299,8 +299,8 @@
           "debug_label": "E0",
           "debug_material": "debug_fixed",
           "separation_direction": [
+            -1.0,
             0.0,
-            1.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -318,15 +318,15 @@
           -1.0
         ],
         "local_position": [
+          16.328,
           5.72,
-          14.872,
-          -45.24
+          -47.32
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          -0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -334,8 +334,8 @@
           "debug_label": "E1",
           "debug_material": "debug_fixed",
           "separation_direction": [
-            0.0,
             1.0,
+            0.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -368,20 +368,20 @@
         ]
       },
       {
-        "id": "hauler_turret_fwd_deck",
-        "hardpoint_id": "hauler_defense_fwd",
+        "id": "hauler_turret_port_wall",
+        "hardpoint_id": "hauler_defense_port",
         "shape": "cylinder",
         "center": [
           0.0,
           -0.16,
           0.0
         ],
-        "radius": 3.034,
+        "radius": 2.95,
         "depth": 1.18,
         "axis": "Y",
         "segments": 12,
         "targets": [
-          "HULL__MainBody"
+          "HULL__SideCasematePort"
         ],
         "lods": [
           "LOD0",
@@ -390,20 +390,20 @@
         ]
       },
       {
-        "id": "hauler_turret_aft_deck",
-        "hardpoint_id": "hauler_defense_aft",
+        "id": "hauler_turret_stbd_wall",
+        "hardpoint_id": "hauler_defense_stbd",
         "shape": "cylinder",
         "center": [
           0.0,
           -0.16,
           0.0
         ],
-        "radius": 3.034,
+        "radius": 2.95,
         "depth": 1.18,
         "axis": "Y",
         "segments": 12,
         "targets": [
-          "HULL__MainBody"
+          "HULL__SideCasemateStbd"
         ],
         "lods": [
           "LOD0",

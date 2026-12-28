@@ -27,20 +27,20 @@
     "total_escape_seats": 32,
     "max_crew": 24,
     "origin": [
-      -6.48,
-      15.255,
-      -70.2
+      -19.926,
+      5.94,
+      -66.15
     ],
     "origins": [
       [
-        -6.48,
-        15.255,
-        -70.2
+        -19.926,
+        5.94,
+        -66.15
       ],
       [
-        6.48,
-        15.255,
-        -70.2
+        19.926,
+        5.94,
+        -66.15
       ]
     ],
     "anchor_direction": [
@@ -49,16 +49,16 @@
       -1.0
     ],
     "preliminary_separation_direction": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ]
   },
   "capsule_review": {
     "anchor_id": "escape_capsule",
     "separation_direction": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ],
     "travel": 16.0,
@@ -85,9 +85,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        0.0,
-        15.255,
-        -58.86
+        -32.94,
+        5.805,
+        1.35
       ],
       "local_direction": [
         0.0,
@@ -97,8 +97,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -138,9 +138,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        0.0,
-        15.255,
-        69.66
+        32.94,
+        5.805,
+        1.35
       ],
       "local_direction": [
         0.0,
@@ -150,8 +150,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -633,15 +633,15 @@
           -1.0
         ],
         "local_position": [
-          -6.48,
-          15.255,
-          -70.2
+          -19.926,
+          5.94,
+          -66.15
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -649,8 +649,8 @@
           "debug_label": "E0",
           "debug_material": "debug_fixed",
           "separation_direction": [
+            -1.0,
             0.0,
-            1.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -668,15 +668,15 @@
           -1.0
         ],
         "local_position": [
-          6.48,
-          15.255,
-          -70.2
+          19.926,
+          5.94,
+          -66.15
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          -0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -684,8 +684,8 @@
           "debug_label": "E1",
           "debug_material": "debug_fixed",
           "separation_direction": [
-            0.0,
             1.0,
+            0.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -696,7 +696,7 @@
     ],
     "recesses": [
       {
-        "id": "auss_t0_deck",
+        "id": "auss_t0_port",
         "hardpoint_id": "ship.concept.23.aussenpostentank.T.0",
         "shape": "cylinder",
         "center": [
@@ -704,12 +704,12 @@
           -0.168,
           0.0
         ],
-        "radius": 2.99,
+        "radius": 2.621,
         "depth": 1.142,
         "axis": "Y",
         "segments": 12,
         "targets": [
-          "HULL__MainBody"
+          "HULL__ArmoredPipeCasingPort"
         ],
         "lods": [
           "LOD0",
@@ -718,7 +718,7 @@
         ]
       },
       {
-        "id": "auss_t1_deck",
+        "id": "auss_t1_stbd",
         "hardpoint_id": "ship.concept.23.aussenpostentank.T.1",
         "shape": "cylinder",
         "center": [
@@ -726,12 +726,12 @@
           -0.168,
           0.0
         ],
-        "radius": 2.99,
+        "radius": 2.621,
         "depth": 1.142,
         "axis": "Y",
         "segments": 12,
         "targets": [
-          "HULL__MainBody"
+          "HULL__ArmoredPipeCasingStbd"
         ],
         "lods": [
           "LOD0",

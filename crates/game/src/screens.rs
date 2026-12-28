@@ -15,8 +15,8 @@ use crate::{
 };
 use bevy::{input::mouse::MouseButton, prelude::*, ui_widgets::Activate};
 use navpoint_simulation::{
-    ControlInput, EscapePodRequestQueue, Heading, NpcShip, PlayerShip, Position, ShipControlInput,
-    Station, TestSector, spawn_game_sector,
+    Asteroid, ControlInput, EscapePodRequestQueue, Heading, JumpGate, NpcShip, PlayerShip,
+    Position, ShipControlInput, ShowroomShip, Station, TestSector, spawn_game_sector,
 };
 
 /// The top-level application state.  `MainMenu` is the default so constructing
@@ -64,6 +64,10 @@ impl Plugin for ScreensPlugin {
 
 pub(crate) fn in_sector(screen: Res<AppScreen>) -> bool {
     *screen == AppScreen::Sector
+}
+
+pub(crate) fn in_sector_or_viewer(screen: Res<AppScreen>) -> bool {
+    matches!(*screen, AppScreen::Sector | AppScreen::ModelViewer)
 }
 
 pub(crate) fn activate_screen_button(
@@ -258,7 +262,14 @@ pub(crate) fn camera_transform(position: Vec3, heading: Heading, zoom: f32) -> T
     Transform::from_translation(eye).looking_at(target, Vec3::Y)
 }
 
-type SectorVisibilityFilter = Or<(With<PlayerShip>, With<NpcShip>, With<Station>)>;
+type SectorVisibilityFilter = Or<(
+    With<PlayerShip>,
+    With<NpcShip>,
+    With<Station>,
+    With<ShowroomShip>,
+    With<JumpGate>,
+    With<Asteroid>,
+)>;
 
 /// Hide the complete sector hierarchy outside the sector screen.  Hardpoint
 /// views are children of these owners and therefore inherit the same gate.

@@ -9,24 +9,24 @@
       "bounds": {
         "LOD0": {
           "max": [
-            27.135000228881836,
+            27.17028045654297,
             18.15479850769043,
             85.23359680175781
           ],
           "min": [
-            -27.135000228881836,
+            -27.17028045654297,
             -6.34499979019165,
             -78.30000305175781
           ]
         },
         "LOD1": {
           "max": [
-            27.135000228881836,
+            27.17028045654297,
             18.15479850769043,
             85.23359680175781
           ],
           "min": [
-            -27.135000228881836,
+            -27.17028045654297,
             -6.34499979019165,
             -78.30000305175781
           ]
@@ -77,9 +77,9 @@
       },
       "source": "assets/blender/frigates/ship.concept.15.dauerwache.blend",
       "triangles": {
-        "LOD0": 7254,
-        "LOD1": 3178,
-        "LOD2": 2294
+        "LOD0": 7252,
+        "LOD1": 3176,
+        "LOD2": 2292
       }
     },
     {
@@ -92,7 +92,7 @@
         "LOD0": {
           "max": [
             23.218456268310547,
-            14.242500305175781,
+            12.67919921875,
             84.94739532470703
           ],
           "min": [
@@ -104,7 +104,7 @@
         "LOD1": {
           "max": [
             23.219999313354492,
-            14.242500305175781,
+            12.67919921875,
             84.94739532470703
           ],
           "min": [
@@ -116,7 +116,7 @@
         "LOD2": {
           "max": [
             23.219999313354492,
-            14.242500305175781,
+            11.998800277709961,
             84.94739532470703
           ],
           "min": [
@@ -173,36 +173,36 @@
       "bounds": {
         "LOD0": {
           "max": [
-            27.337499618530273,
+            27.202499389648438,
             25.09872055053711,
             90.9197998046875
           ],
           "min": [
-            -27.337499618530273,
+            -27.202499389648438,
             -6.885000228881836,
             -79.91999816894531
           ]
         },
         "LOD1": {
           "max": [
-            27.337499618530273,
+            27.202499389648438,
             25.09872055053711,
             90.9197998046875
           ],
           "min": [
-            -27.337499618530273,
+            -27.202499389648438,
             -6.885000228881836,
             -79.91999816894531
           ]
         },
         "LOD2": {
           "max": [
-            27.337499618530273,
+            27.202499389648438,
             25.09872055053711,
             90.9197998046875
           ],
           "min": [
-            -27.337499618530273,
+            -27.202499389648438,
             -6.885000228881836,
             -79.91999816894531
           ]
@@ -241,9 +241,9 @@
       },
       "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
       "triangles": {
-        "LOD0": 7104,
-        "LOD1": 3104,
-        "LOD2": 2208
+        "LOD0": 7136,
+        "LOD1": 3128,
+        "LOD2": 2232
       }
     }
   ],
@@ -413,7 +413,7 @@
     "ship.concept.15.dauerwache: LOD2 exported",
     "ship.concept.15.dauerwache: strictly decreasing positive LOD triangle counts",
     "ship.concept.15.dauerwache: primary output/content_hash",
-    "ship.concept.15.dauerwache: LOD0 within job working budget (800, 11400) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7254 (graybox deviations are reported, not hidden)",
+    "ship.concept.15.dauerwache: LOD0 within job working budget (800, 11400) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7252 (graybox deviations are reported, not hidden)",
     "ship.concept.15.dauerwache: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.15.dauerwache: collision is coarser than visible LOD0",
     "ship.concept.15.dauerwache: job-required source assembly LOD0/HULL__MainBody",
@@ -2337,7 +2337,7 @@
     "ship.concept.17.konvoischild: LOD2 exported",
     "ship.concept.17.konvoischild: strictly decreasing positive LOD triangle counts",
     "ship.concept.17.konvoischild: primary output/content_hash",
-    "ship.concept.17.konvoischild: LOD0 within job working budget (800, 11900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7104 (graybox deviations are reported, not hidden)",
+    "ship.concept.17.konvoischild: LOD0 within job working budget (800, 11900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7136 (graybox deviations are reported, not hidden)",
     "ship.concept.17.konvoischild: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.17.konvoischild: collision is coarser than visible LOD0",
     "ship.concept.17.konvoischild: job-required source assembly LOD0/HULL__MainBody",
@@ -3158,9 +3158,9 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.15.dauerwache": {
-      "LOD0": 7254,
-      "LOD1": 3178,
-      "LOD2": 2294
+      "LOD0": 7252,
+      "LOD1": 3176,
+      "LOD2": 2292
     },
     "ship.concept.16.tiefenjaeger": {
       "LOD0": 6330,
@@ -3168,9 +3168,9 @@
       "LOD2": 2006
     },
     "ship.concept.17.konvoischild": {
-      "LOD0": 7104,
-      "LOD1": 3104,
-      "LOD2": 2208
+      "LOD0": 7136,
+      "LOD1": 3128,
+      "LOD2": 2232
     }
   },
   "validator": "scripts/blender/validate.py",

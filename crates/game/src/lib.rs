@@ -1,6 +1,8 @@
 mod actions;
 mod combat_beams;
 mod controls;
+mod fleet_assets;
+mod fleet_manifest_data;
 mod hardpoint_view;
 mod hud;
 mod logging;
@@ -157,10 +159,12 @@ pub fn main() {
             (
                 (
                     logging::log_fps,
+                    models::sync_lighting_mode,
                     present_sector.run_if(screens::in_sector),
                     follow_player.run_if(screens::in_sector),
                     skybox::sync_sector_skybox.run_if(screens::in_sector),
                     models::sync_models.run_if(screens::in_sector),
+                    fleet_assets::sync_fleet_assets.run_if(screens::in_sector_or_viewer),
                     scout_asset::sync_scout_model.run_if(screens::in_sector),
                     scout_asset::sync_scout_lods.run_if(screens::in_sector),
                     miner_asset::sync_miner_model.run_if(screens::in_sector),
@@ -233,6 +237,10 @@ fn setup(world: &mut World) {
     let mut camera = world.spawn((
         screens::AppCamera,
         Camera3d::default(),
+        Projection::Perspective(PerspectiveProjection {
+            far: 12_000.0,
+            ..default()
+        }),
         Tonemapping::None,
         DebandDither::Disabled,
         Camera {
@@ -283,6 +291,7 @@ fn present_sector(world: &mut World) {
         return;
     }
     models::spawn_models(world);
+    fleet_assets::present_showroom_ships(world);
     hardpoint_view::spawn_hardpoint_views(world);
     world.insert_resource(PresentedSectorGeneration(generation));
 }
@@ -327,14 +336,23 @@ fn draw_sector(
     let half_extents = bounds.half_extents;
     let ground_y = -half_extents.y;
     let grid_color = Color::srgb(0.07, 0.12, 0.2);
-    for index in -6..=6 {
-        let x = index as f32 * 100.0;
-        let z = index as f32 * 100.0;
+    let step = if half_extents.x > 1000.0 {
+        200.0
+    } else {
+        100.0
+    };
+    let count_x = (half_extents.x / step).floor() as i32;
+    let count_z = (half_extents.z / step).floor() as i32;
+    for index in -count_x..=count_x {
+        let x = index as f32 * step;
         gizmos.line(
             Vec3::new(x, ground_y, -half_extents.z),
             Vec3::new(x, ground_y, half_extents.z),
             grid_color,
         );
+    }
+    for index in -count_z..=count_z {
+        let z = index as f32 * step;
         gizmos.line(
             Vec3::new(-half_extents.x, ground_y, z),
             Vec3::new(half_extents.x, ground_y, z),

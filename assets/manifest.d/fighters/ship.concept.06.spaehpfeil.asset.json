@@ -68,8 +68,8 @@
         "contact_edges": 51,
         "contact_kind_counts": {
           "embedded_volume": 3,
-          "surface_contact": 6,
-          "surface_intersection": 42
+          "surface_contact": 8,
+          "surface_intersection": 40
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -96,8 +96,8 @@
         "contact_edges": 48,
         "contact_kind_counts": {
           "embedded_volume": 4,
-          "surface_contact": 6,
-          "surface_intersection": 38
+          "surface_contact": 8,
+          "surface_intersection": 36
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -144,7 +144,7 @@
     "COLLISION": {
       "max": [
         10.100000381469727,
-        2.6700000762939453,
+        2.80049991607666,
         14.142000198364258
       ],
       "min": [
@@ -224,8 +224,8 @@
           "contact_edges": 51,
           "contact_kind_counts": {
             "embedded_volume": 3,
-            "surface_contact": 6,
-            "surface_intersection": 42
+            "surface_contact": 8,
+            "surface_intersection": 40
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -252,8 +252,8 @@
           "contact_edges": 48,
           "contact_kind_counts": {
             "embedded_volume": 4,
-            "surface_contact": 6,
-            "surface_intersection": 38
+            "surface_contact": 8,
+            "surface_intersection": 36
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -404,7 +404,7 @@
         "bounds": {
           "max": [
             10.100000381469727,
-            2.6700000762939453,
+            2.80049991607666,
             14.142000198364258
           ],
           "min": [
@@ -608,10 +608,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/fighters/ship.concept.06.spaehpfeil_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "cec804b1ca0bce7e502fa06fd2929a3ec4867a3b85b9abb25e4ee153d17143ed",
+    "sha256": "98cb934bfa71b93fe54bb014079160c435af79cf048f7db1e282ba0411173b3c",
     "triangles": 24
   },
-  "content_hash": "294de476c380d7694c07b51ea2a5ffb17d8ee5c803caae2259f7df6ea6adc3a1",
+  "content_hash": "12432d7217c9768afd0991879b92059c54ed6e3da01f62ad1628b3d3fd874944",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -718,21 +718,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod0.glb",
-      "sha256": "294de476c380d7694c07b51ea2a5ffb17d8ee5c803caae2259f7df6ea6adc3a1",
+      "sha256": "12432d7217c9768afd0991879b92059c54ed6e3da01f62ad1628b3d3fd874944",
       "triangles": 2050,
       "vertices": 1095
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod1.glb",
-      "sha256": "9899f586f6aa8757bc4055b2415cc945ee886ead3ea203bda08bc3235537b448",
+      "sha256": "501ee7a838c4e9246aafbae832dc7ac2c53fbdc5e6f037586b7d6a9e72392e56",
       "triangles": 980,
       "vertices": 556
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod2.glb",
-      "sha256": "8066350e445ace97599f250c3c73eac4996ad7e576cdf921f639b5ca4647ffe4",
+      "sha256": "354dd0c17a74f3f686d4a7d8d9e8e9328ea558654cabdbf33bcebfbf9be04659",
       "triangles": 702,
       "vertices": 395
     }
@@ -805,46 +805,46 @@
   "output": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod0.glb",
   "outputs": [
     {
-      "bytes": 138544,
+      "bytes": 138700,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 17,
-      "sha256": "294de476c380d7694c07b51ea2a5ffb17d8ee5c803caae2259f7df6ea6adc3a1",
+      "sha256": "12432d7217c9768afd0991879b92059c54ed6e3da01f62ad1628b3d3fd874944",
       "source": "assets/blender/fighters/ship.concept.06.spaehpfeil.blend",
       "source_part_count": 35
     },
     {
-      "bytes": 73648,
+      "bytes": 73660,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 17,
-      "sha256": "9899f586f6aa8757bc4055b2415cc945ee886ead3ea203bda08bc3235537b448",
+      "sha256": "501ee7a838c4e9246aafbae832dc7ac2c53fbdc5e6f037586b7d6a9e72392e56",
       "source": "assets/blender/fighters/ship.concept.06.spaehpfeil.blend",
       "source_part_count": 33
     },
     {
-      "bytes": 54712,
+      "bytes": 54724,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/fighters/ship.concept.06.spaehpfeil.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 13,
-      "sha256": "8066350e445ace97599f250c3c73eac4996ad7e576cdf921f639b5ca4647ffe4",
+      "sha256": "354dd0c17a74f3f686d4a7d8d9e8e9328ea558654cabdbf33bcebfbf9be04659",
       "source": "assets/blender/fighters/ship.concept.06.spaehpfeil.blend",
       "source_part_count": 22
     },
     {
-      "bytes": 4024,
+      "bytes": 4048,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/fighters/ship.concept.06.spaehpfeil_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "cec804b1ca0bce7e502fa06fd2929a3ec4867a3b85b9abb25e4ee153d17143ed",
+      "sha256": "98cb934bfa71b93fe54bb014079160c435af79cf048f7db1e282ba0411173b3c",
       "source": "assets/blender/fighters/ship.concept.06.spaehpfeil.blend",
       "source_part_count": 2
     }
@@ -852,12 +852,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 230291,
+      "bytes": 230269,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.three_quarter.png",
       "review_state": "attached",
-      "sha256": "d0e81cb5f87ff4da613126733c6b8814e9453e8df5f71c70b03e64afa217c6c7",
+      "sha256": "d1e3251300d6aba03f92d792db58b1d5bd0867c8e4d8f1c4a68578584ff43ca0",
       "source": [
         "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
       ],
@@ -867,12 +867,12 @@
       "width": 640
     },
     {
-      "bytes": 224959,
+      "bytes": 224965,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.side.png",
       "review_state": "attached",
-      "sha256": "492e9fa39b94ec7d03189b8ccd1a1c47e16e60b15edba9159125e3e047669348",
+      "sha256": "4f4e125b245eba6145165857029c5e420b6bcac94d48da89ccefda837fbb0fe1",
       "source": [
         "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
       ],
@@ -882,13 +882,13 @@
       "width": 640
     },
     {
-      "bytes": 658546,
+      "bytes": 658899,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "1a6c22342ad53fa889c729a00da2d799c022e6d63aefae1f7a145880ed6ae345",
+      "sha256": "62c7dad78d7d71411f1a7e841ad1b73382f00edc8cd8d8d8346145f756f47eff",
       "source": [
         "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
       ],
@@ -898,12 +898,12 @@
       "width": 768
     },
     {
-      "bytes": 298267,
+      "bytes": 298218,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "a86c1e27af1029222ab7a8e207a0f7bea9349f92b1b20b1c0623152547c0ed67",
+      "sha256": "ba5c8d9580a0af89b45ab4222a7429fb38bc751d47bcecdca677c17cd74fd3da",
       "source": [
         "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
       ],
@@ -913,13 +913,13 @@
       "width": 768
     },
     {
-      "bytes": 192395,
+      "bytes": 193354,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.debug_collision.png",
       "review_state": "attached",
-      "sha256": "cc74da71ebb1d228fc7c18c85d951d4cc8f1df3d827b63e8e0a57022c7f7100f",
+      "sha256": "7819d36e7ac86c632b0dd5c7473e08666e640751d20b99e02b70e6d9bf222ba3",
       "source": [
         "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
       ],
@@ -950,7 +950,7 @@
       "anchor_labels": [
         "E0"
       ],
-      "bytes": 220506,
+      "bytes": 220515,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
@@ -961,7 +961,7 @@
       "height": 480,
       "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "04f127bb910bc579fa8debdd643536b96e23608fe79d204f52459a12d6c94cb7",
+      "sha256": "6312f5dc8ff23f1b1b8c267e2c3542e95aa73473e8c8ba3c6b47bc730f3a8aca",
       "source": [
         "assets/blender/fighters/ship.concept.06.spaehpfeil.blend"
       ],
@@ -1059,7 +1059,7 @@
     "unapplied_recess_boolean_modifiers": 3,
     "unapplied_triangulate_modifiers": 112
   },
-  "source_sha256": "508864896380436e326f114177cb0cd172ddf4313b0594c076b2fac7834440a6",
+  "source_sha256": "9430d35314b254aa23ecc35423cfd003544aec265355b2f59f924fcc53d9be23",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

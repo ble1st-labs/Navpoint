@@ -27,30 +27,30 @@
     "total_escape_seats": 64,
     "max_crew": 64,
     "origin": [
-      -7.89,
-      19.08,
-      -1.44
+      -27.36,
+      13.8,
+      -1.5
     ],
     "origins": [
       [
-        -7.89,
-        19.08,
-        -1.44
+        -27.36,
+        13.8,
+        -1.5
       ],
       [
-        7.89,
-        19.08,
-        -0.72
+        27.36,
+        13.8,
+        -1.5
       ],
       [
-        -12.69,
-        19.08,
-        12.9
+        -27.36,
+        13.8,
+        16.5
       ],
       [
-        12.69,
-        19.08,
-        13.74
+        27.36,
+        13.8,
+        16.5
       ]
     ],
     "anchor_direction": [
@@ -59,16 +59,16 @@
       -1.0
     ],
     "preliminary_separation_direction": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ]
   },
   "capsule_review": {
     "anchor_id": "escape_capsule",
     "separation_direction": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ],
     "travel": 16.0,
@@ -413,8 +413,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -28.8,
-        9.75,
+        -36.15,
+        1.35,
         20.4
       ],
       "local_direction": [
@@ -425,8 +425,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -466,8 +466,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        28.8,
-        9.75,
+        36.15,
+        1.35,
         20.4
       ],
       "local_direction": [
@@ -478,8 +478,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -732,7 +732,7 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        19.14,
+        19.74,
         15.6
       ],
       "local_direction": [
@@ -834,7 +834,7 @@
     }
   ],
   "design_notes": [
-    "Individuelles Design (B - Bogenpanzer, Maßstab 3.0x -> 210.0u): 70u schwerer Breitkeil-Angreifer mit terrassierten Bug-Batterien und integrierter Gefechtsbrücke.",
+    "Individuelles Design (B - Bogenpanzer, Maßstab 3.0x -> 210.0u): 70u schwerer Breitkeil-Angreifer mit terrassierten Bug-Batterien, 90°-Mittschiff-Kasematten und seitlichen Rettungskapseln.",
     "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
     "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
   ],
@@ -908,15 +908,15 @@
           -1.0
         ],
         "local_position": [
-          -7.89,
-          19.08,
-          -1.44
+          -27.36,
+          13.8,
+          -1.5
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -924,8 +924,8 @@
           "debug_label": "E0",
           "debug_material": "debug_fixed",
           "separation_direction": [
+            -1.0,
             0.0,
-            1.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -943,15 +943,15 @@
           -1.0
         ],
         "local_position": [
-          7.89,
-          19.08,
-          -0.72
+          27.36,
+          13.8,
+          -1.5
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          -0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -959,8 +959,8 @@
           "debug_label": "E1",
           "debug_material": "debug_fixed",
           "separation_direction": [
-            0.0,
             1.0,
+            0.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -978,15 +978,15 @@
           -1.0
         ],
         "local_position": [
-          -12.69,
-          19.08,
-          12.9
+          -27.36,
+          13.8,
+          16.5
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -994,8 +994,8 @@
           "debug_label": "E2",
           "debug_material": "debug_fixed",
           "separation_direction": [
+            -1.0,
             0.0,
-            1.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -1013,15 +1013,15 @@
           -1.0
         ],
         "local_position": [
-          12.69,
-          19.08,
-          13.74
+          27.36,
+          13.8,
+          16.5
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          -0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -1029,8 +1029,8 @@
           "debug_label": "E3",
           "debug_material": "debug_fixed",
           "separation_direction": [
-            0.0,
             1.0,
+            0.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -1093,7 +1093,7 @@
           -0.18,
           0.0
         ],
-        "radius": 3.06,
+        "radius": 2.88,
         "depth": 1.224,
         "axis": "Y",
         "segments": 12,
@@ -1115,7 +1115,7 @@
           -0.18,
           0.0
         ],
-        "radius": 3.06,
+        "radius": 2.88,
         "depth": 1.224,
         "axis": "Y",
         "segments": 12,
@@ -1377,7 +1377,7 @@
     "budget": {
       "lod0_triangles": [
         900,
-        16700
+        16900
       ],
       "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
     },

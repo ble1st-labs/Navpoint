@@ -669,6 +669,9 @@ fn restore_resources(
     let npcs = legacy_entities(ids, &snapshot.entities, LegacyRole::Npc)?;
     let player_entity = resolve_entity(ids, &player.entity_id)?;
     let gates = spawn_gates_for_sector(world, sector_id);
+    if sector_id == navpoint_simulation::SHOWROOM_SECTOR {
+        navpoint_simulation::spawn_showroom_ships(world);
+    }
     let test_sector = TestSector {
         id: sector_id,
         player: player_entity,

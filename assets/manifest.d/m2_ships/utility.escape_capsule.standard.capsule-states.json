@@ -19,7 +19,7 @@
         "base_bounds": {
           "max": [
             1.267199993133545,
-            0.7990000247955322,
+            0.7820000052452087,
             1.8568000793457031
           ],
           "min": [
@@ -29,10 +29,10 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 11,
+        "contact_edges": 12,
         "contact_kind_counts": {
           "surface_contact": 2,
-          "surface_intersection": 9
+          "surface_intersection": 10
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -40,13 +40,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 9
+        "visible_parts": 10
       },
       "LOD1": {
         "base_bounds": {
           "max": [
             1.267199993133545,
-            0.7990000247955322,
+            0.7820000052452087,
             1.715999960899353
           ],
           "min": [
@@ -56,9 +56,35 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 7,
+        "contact_edges": 9,
         "contact_kind_counts": {
           "surface_contact": 2,
+          "surface_intersection": 7
+        },
+        "disconnected_components": [],
+        "duplicate_groups": [],
+        "errors": [],
+        "non_manifold_meshes": [],
+        "semantic_errors": [],
+        "status": "passed",
+        "visible_parts": 7
+      },
+      "LOD2": {
+        "base_bounds": {
+          "max": [
+            1.267199993133545,
+            0.7820000052452087,
+            1.715999960899353
+          ],
+          "min": [
+            -1.267199993133545,
+            -0.36550000309944153,
+            -1.8480000495910645
+          ]
+        },
+        "connected_component_count": 1,
+        "contact_edges": 5,
+        "contact_kind_counts": {
           "surface_intersection": 5
         },
         "disconnected_components": [],
@@ -67,33 +93,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 6
-      },
-      "LOD2": {
-        "base_bounds": {
-          "max": [
-            1.267199993133545,
-            0.7990000247955322,
-            1.715999960899353
-          ],
-          "min": [
-            -1.267199993133545,
-            -0.36550000309944153,
-            -1.8480000495910645
-          ]
-        },
-        "connected_component_count": 1,
-        "contact_edges": 3,
-        "contact_kind_counts": {
-          "surface_intersection": 3
-        },
-        "disconnected_components": [],
-        "duplicate_groups": [],
-        "errors": [],
-        "non_manifold_meshes": [],
-        "semantic_errors": [],
-        "status": "passed",
-        "visible_parts": 4
+        "visible_parts": 5
       }
     },
     "schema_version": 1,

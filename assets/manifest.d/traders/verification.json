@@ -77,9 +77,9 @@
       },
       "source": "assets/blender/traders/ship.concept.07.karawane.blend",
       "triangles": {
-        "LOD0": 6574,
-        "LOD1": 3114,
-        "LOD2": 2138
+        "LOD0": 6404,
+        "LOD1": 2928,
+        "LOD2": 1976
       }
     },
     {
@@ -153,9 +153,9 @@
       },
       "source": "assets/blender/traders/ship.concept.08.kontor.blend",
       "triangles": {
-        "LOD0": 5216,
-        "LOD1": 2072,
-        "LOD2": 1444
+        "LOD0": 5200,
+        "LOD1": 2092,
+        "LOD2": 1476
       }
     },
     {
@@ -456,7 +456,7 @@
     "ship.concept.07.karawane: LOD2 exported",
     "ship.concept.07.karawane: strictly decreasing positive LOD triangle counts",
     "ship.concept.07.karawane: primary output/content_hash",
-    "ship.concept.07.karawane: LOD0 within job working budget (900, 11500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6574 (graybox deviations are reported, not hidden)",
+    "ship.concept.07.karawane: LOD0 within job working budget (900, 11500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6404 (graybox deviations are reported, not hidden)",
     "ship.concept.07.karawane: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.07.karawane: collision is coarser than visible LOD0",
     "ship.concept.07.karawane: job-required source assembly LOD0/HULL__MainBody",
@@ -1394,7 +1394,7 @@
     "ship.concept.08.kontor: LOD2 exported",
     "ship.concept.08.kontor: strictly decreasing positive LOD triangle counts",
     "ship.concept.08.kontor: primary output/content_hash",
-    "ship.concept.08.kontor: LOD0 within job working budget (700, 7900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5216 (graybox deviations are reported, not hidden)",
+    "ship.concept.08.kontor: LOD0 within job working budget (700, 7900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5200 (graybox deviations are reported, not hidden)",
     "ship.concept.08.kontor: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.08.kontor: collision is coarser than visible LOD0",
     "ship.concept.08.kontor: job-required source assembly LOD0/HULL__MainBody",
@@ -2450,28 +2450,28 @@
     "traders: exactly one referenced editable .blend per asset and no extras",
     "traders: no unreferenced/missing previews; extra=[], missing=[]",
     "git: branch name available",
-    "git: diff --check",
-    "git: no new binary files outside assets/: []",
-    "repository: no Blender backups/temp/caches: []"
+    "git: diff --check"
   ],
   "device_tested": false,
   "errors": [
     "traders: verification_files reference existing reports only: {'automated': 'assets/manifest.d/traders/verification.json', 'persistent_sources': 'assets/manifest.d/traders/source-verification.json', 'visual_self_review': 'assets/manifest.d/traders/visual-review.json'}",
-    "git: no simulation crate changes"
+    "git: no simulation crate changes",
+    "git: no new binary files outside assets/: ['scripts/blender/jobs/__pycache__/capsules.cpython-314.pyc']",
+    "repository: no Blender backups/temp/caches: ['/home/gerd/Navpoint/scripts/blender/jobs/__pycache__']"
   ],
   "group": "traders",
   "runtime_verified": false,
   "status": "failed",
   "triangle_summary": {
     "ship.concept.07.karawane": {
-      "LOD0": 6574,
-      "LOD1": 3114,
-      "LOD2": 2138
+      "LOD0": 6404,
+      "LOD1": 2928,
+      "LOD2": 1976
     },
     "ship.concept.08.kontor": {
-      "LOD0": 5216,
-      "LOD1": 2072,
-      "LOD2": 1444
+      "LOD0": 5200,
+      "LOD1": 2092,
+      "LOD2": 1476
     },
     "ship.concept.09.kurier": {
       "LOD0": 2244,

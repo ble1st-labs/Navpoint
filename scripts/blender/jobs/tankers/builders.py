@@ -22,11 +22,11 @@ def build_aussenpostentank_23(ctx):
     # Integrated rising bow & stern armored bulkheads (top Y=5.68 at Z=-29..-23 and Z=23..29 for flush T0/T1!).
     hull = [
         fc.st(-31.8, -2.5, 3.2, 4.4, chamfer=1.0),
-        fc.st(-29.2, belly, 5.68, 6.4, chamfer=1.3),  # integrated bow command shield + flush T0 deck
-        fc.st(-19.8, belly, 5.68, 7.6, chamfer=1.45),
+        fc.st(-28.8, belly, 5.68, 7.4, chamfer=1.15),  # integrated bow command shield (flat ±X wall for 2x side pods)
+        fc.st(-19.8, belly, 5.68, 7.4, chamfer=1.15),
         fc.st(-17.5, belly, 3.85, 7.6, chamfer=1.45),
         fc.st(19.5, belly, 3.85, 7.6, chamfer=1.45),
-        fc.st(22.5, belly, 5.68, 7.4, chamfer=1.45),  # integrated stern protection shield + flush T1 deck
+        fc.st(22.5, belly, 5.68, 7.4, chamfer=1.45),   # integrated stern protection shield
         fc.st(29.2, belly, 5.68, 6.2, chamfer=1.3),
         fc.st(31.8, -2.5, 3.6, 5.4, chamfer=1.1),
     ]
@@ -54,14 +54,14 @@ def build_aussenpostentank_23(ctx):
                 fc.st(z_rib + 1.2, -3.15, 6.2, 10.9, chamfer=1.6),
             ], mat="rust", bevel=0.05)
 
-        # Fully encased armored side transfer pipe housings (no exposed exterior pipes!).
+        # Fully encased armored side transfer pipe housings hosting 2x 90° ±X side turrets at (X=±12.20, Y=2.15, Z=0.5)!
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.loft(ctx, lod, f"HULL__ArmoredPipeCasing{tag}", [
-                fc.st(-18.2, 0.65, 3.65, 1.35, cx=side * 10.85, chamfer=0.42),
-                fc.st(18.6, 0.65, 3.65, 1.35, cx=side * 10.85, chamfer=0.42),
+                fc.st(-18.2, 0.15, 4.15, 1.35, cx=side * 10.85, chamfer=0.40),
+                fc.st(18.6, 0.15, 4.15, 1.35, cx=side * 10.85, chamfer=0.40),
             ], mat="dark_steel", bevel=0.04)
             if lod != "LOD2":
-                for zc, ctag in ((-11.0, "F"), (0.0, "M"), (11.0, "A")):
+                for zc, ctag in ((-11.0, "F"), (11.0, "A")):
                     fc.box(ctx, lod, f"HULL__CasingHatch{tag}_{ctag}", (side * 12.15, 2.15, zc), (0.85, 1.85, 3.2), mat="hazard", bevel=0.02)
 
         fc.shrouded_engine_pair(ctx, lod, 4.8, 0.55, 33.0, 2.55, 6.6, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=14)

@@ -60,20 +60,21 @@ def build_kronentraeger_25(ctx):
         if lod != "LOD2":
             fc.box(ctx, lod, "HULL__IslandStripe", (9.4, 8.2, 11.5), (5.0, 0.85, 13.5), mat="hazard")
 
-        # 8 sculpted armored edge-sponsons hosting T0-T7 PD turrets flush (top Y=3.78) + side galleries!
+        # 8 sculpted armored edge-sponsons hosting 8x 90° ±X side-wall PD turrets (Y=0.1..3.4, center 1.75)
+        # seated cleanly BELOW the overhanging flight deck (Y>=3.99) with zero deck protrusion!
         for side, stag in ((-1.0, "Port"), (1.0, "Stbd")):
             for zpos, ztag, xpos in (
-                (-24.0, "Fwd", 13.8),
-                (-6.0, "MidFwd", 14.6),
-                (12.0, "MidAft", 14.6),
-                (28.0, "Aft", 13.8),
+                (-20.0, "Fwd", 12.6),
+                (-5.0, "MidFwd", 14.4),
+                (11.5, "MidAft", 14.4),
+                (27.5, "Aft", 13.6),
             ):
                 fc.loft(ctx, lod, f"HULL__Sponson{ztag}{stag}", [
-                    fc.st(zpos - 3.6, 1.2, 3.78, 2.15, cx=side * xpos, chamfer=0.48),
-                    fc.st(zpos + 3.6, 1.2, 3.78, 2.15, cx=side * xpos, chamfer=0.48),
+                    fc.st(zpos - 3.6, 0.1, 3.4, 2.15, cx=side * xpos, chamfer=0.40),
+                    fc.st(zpos + 3.6, 0.1, 3.4, 2.15, cx=side * xpos, chamfer=0.40),
                 ], mat="dark_steel", bevel=0.04)
-            # Armored side gallery walkways along hull waist.
-            fc.box(ctx, lod, f"HULL__GalleryWalk{stag}", (side * 13.9, 1.25, 4.0), (2.2, 2.4, 38.0), mat="steel", bevel=0.04)
+            # Deep armored side gallery walls hosting 3x ±X escape pods per side between the 4 turret sponsons!
+            fc.box(ctx, lod, f"HULL__GalleryWalk{stag}", (side * 13.8, 1.55, 3.75), (2.6, 3.1, 41.5), mat="steel", bevel=0.04)
             # Twin stern hangar door frames (U0/U1 open aft +Z!).
             fc.box(ctx, lod, f"HULL__HangarFrame{stag}", (side * 5.2, 0.8, 41.4), (6.6, 4.8, 2.4), mat="dark_steel", bevel=0.04)
             fc.box(ctx, lod, f"HULL__HangarDoor{stag}", (side * 5.2, 0.8, 42.35), (5.2, 3.6, 0.45), mat="hazard")
@@ -93,14 +94,14 @@ def build_landungsfalke_26(ctx):
     """26 Landungsfalke (B): 76u armored assault dock-carrier, integrated aft crest & bow storm ramp."""
     belly = -4.2
     # Sweeping assault wedge rising organically into the aft command superstructure (Z=14..32)!
-    # Flush dorsal deck at Y=5.98 (Z=-26..+8 for T0) and aft deck at Y=5.68 (Z=27..35 for T1)!
+    # Flat upper flank wall (hx=12.2, top=6.20, chamfer=1.10) hosts 6x ±X escape pods cleanly above DropSponsons!
     hull = [
         fc.st(-38.0, -3.2, 4.8, 8.4, chamfer=1.6),
-        fc.st(-26.0, belly, 5.98, 11.4, chamfer=2.0),  # flush T0 foredeck
-        fc.st(8.0, belly, 5.98, 12.6, chamfer=2.2),
-        fc.st(14.5, belly, 9.85, 11.6, chamfer=2.2),   # sweeping integrated aft citadel glacis
+        fc.st(-26.0, belly, 6.20, 12.2, chamfer=1.10),  # flush bow T0 deck + flat upper side wall for ±X pods
+        fc.st(8.0, belly, 6.20, 12.2, chamfer=1.10),
+        fc.st(14.5, belly, 9.85, 11.6, chamfer=2.2),    # sweeping integrated aft citadel glacis
         fc.st(25.5, belly, 9.85, 11.2, chamfer=2.0),
-        fc.st(28.5, belly, 5.68, 10.8, chamfer=1.8),   # flush aft T1 deck
+        fc.st(28.5, belly, 5.68, 10.8, chamfer=1.8),    # flush aft T1 deck
         fc.st(35.5, belly, 5.68, 9.4, chamfer=1.6),
         fc.st(37.8, -3.4, 4.4, 8.6, chamfer=1.4),
     ]
@@ -112,18 +113,18 @@ def build_landungsfalke_26(ctx):
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.box(ctx, lod, f"HULL__BowDoor{tag}", (side * 3.5, 0.8, -38.2), (6.0, 6.4, 1.5), mat="dark_steel", bevel=0.04)
             fc.box(ctx, lod, f"HULL__BowStripe{tag}", (side * 3.5, 0.8, -39.0), (4.8, 0.95, 0.45), mat="red")
-            # Heavy beveled assault drop-pod flank sponsons (U2-U5).
+            # Heavy beveled assault drop-pod flank sponsons hosting 4x 90° ±X side turrets (T2-T5 at Z=-12/+10)!
             fc.loft(ctx, lod, f"HULL__DropSponson{tag}", [
                 fc.st(-20.0, -3.4, 2.98, 1.65, cx=side * 12.8, chamfer=0.50),
                 fc.st(18.0, -3.4, 2.98, 1.65, cx=side * 12.8, chamfer=0.50),
             ], mat="red", bevel=0.05)
             if lod != "LOD2":
-                for zb, bt in ((-12.0, "0"), (0.0, "1"), (12.0, "2")):
+                for zb, bt in ((-17.5, "0"), (-1.0, "1"), (15.5, "2")):
                     fc.box(ctx, lod, f"HULL__DropRib{tag}_{bt}", (side * 13.8, 0.0, zb), (1.2, 6.2, 1.4), mat="dark_steel", bevel=0.02)
 
-        # Dorsal armored deck spine ribs & communications mast on citadel (clear of T4/T5 at X=±8.8, Z=2.0!).
-        fc.armor_ribs(ctx, lod, "HULL__DeckRib", 5.96, [-14.0, -4.0, 8.0], 5.6, thickness=0.45, depth=1.8, mat="dark_steel")
-        fc.conduit_pair(ctx, lod, "HULL__DeckLine", 5.2, 6.12, -22.0, 12.0, 0.40, mat="dark_steel", clamp_mat="red", clamps=5)
+        # Dorsal armored deck spine ribs & conduits (100% clear of bow T0 & side escape pods!).
+        fc.armor_ribs(ctx, lod, "HULL__DeckRib", 6.18, [-14.0, -4.0, 6.0], 5.6, thickness=0.45, depth=1.8, mat="dark_steel")
+        fc.conduit_pair(ctx, lod, "HULL__DeckLine", 5.2, 6.32, -18.0, 10.0, 0.40, mat="dark_steel", clamp_mat="red", clamps=4)
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 11.4, 0.8, 20.0, 33.5, 1.3, 2.8, count=5, fin_mat="dark_steel", base_mat="red")
 
         fc.shrouded_engine_pair(ctx, lod, 5.8, 0.4, 38.8, 2.35, 6.4, shroud_mat="sand", nozzle_mat="dark_steel", collar_mat="red", glow_mat="engine", segments=14, tag="Out")

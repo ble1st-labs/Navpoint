@@ -31,7 +31,7 @@ use std::collections::{HashMap, VecDeque};
 
 pub const VIEWER_TARGET: Vec3 = Vec3::ZERO;
 pub const MIN_ORBIT_DISTANCE: f32 = 3.0;
-pub const MAX_ORBIT_DISTANCE: f32 = 360.0;
+pub const MAX_ORBIT_DISTANCE: f32 = 850.0;
 pub const MIN_ORBIT_PITCH: f32 = -1.35;
 pub const MAX_ORBIT_PITCH: f32 = 1.35;
 const DEFAULT_ORBIT_DISTANCE: f32 = 64.0;
@@ -708,6 +708,7 @@ fn replace_model(
     }
 
     let root = spawn_catalog_model(world, entry.id, Transform::from_translation(VIEWER_TARGET))?;
+    crate::fleet_assets::attach_catalog_runtime_assets(world, root, entry);
     let mut state = world.resource_mut::<ModelViewerState>();
     state.selected_index = index;
     state.root = Some(root);
@@ -721,7 +722,13 @@ fn replace_model(
 
 fn recommended_distance(entry: &ModelCatalogEntry) -> f32 {
     let distance = match entry.geometry {
-        GeometryParameters::Ship(ship) => ship.length.max(ship.wing_span) * 2.0 + ship.tail_height,
+        GeometryParameters::Ship(ship) => {
+            if let Some(spec) = crate::fleet_assets::fleet_ship_asset(entry.id) {
+                spec.length.max(spec.width) * 1.65 + spec.height
+            } else {
+                ship.length.max(ship.wing_span) * 2.0 + ship.tail_height
+            }
+        }
         GeometryParameters::Weapon(weapon) => {
             (weapon.body_dimensions.max_element() + weapon.barrel_length * 2.0) * 4.0
         }

@@ -87,12 +87,12 @@ def build_allrounder_14(ctx):
                     fc.box(ctx, lod, f"HULL__LockClamp{tag}_{bt}", (side * 5.8, 0.1, zb), (2.4, 4.4, 1.15), mat="dark_steel", bevel=0.02)
 
         fc.loft(ctx, lod, "HULL__CassetteDorsal", [
-            fc.st(-4.0, 2.65, 5.38, 3.15, chamfer=0.58),
-            fc.st(7.0, 2.65, 5.38, 3.15, chamfer=0.58),
+            fc.st(-4.0, 2.55, 4.18, 3.15, chamfer=0.48),
+            fc.st(7.0, 2.55, 4.18, 3.15, chamfer=0.48),
         ], mat="signal", bevel=0.05)
         if lod != "LOD2":
             for zb, bt in ((-1.8, "F"), (4.8, "A")):
-                fc.box(ctx, lod, f"HULL__TopClamp_{bt}", (0.0, 4.05, zb), (6.8, 2.8, 1.05), mat="dark_steel", bevel=0.02)
+                fc.box(ctx, lod, f"HULL__TopClamp_{bt}", (0.0, 3.45, zb), (6.8, 1.8, 1.05), mat="dark_steel", bevel=0.02)
 
         fc.intake_pair(ctx, lod, "HULL__BowIntake", 4.6, -0.35, -16.5, -8.0, 1.5, 1.6, mat="rust", throat_mat="dark_steel")
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 5.5, 0.35, 10.0, 18.5, 0.9, 1.8, count=4, fin_mat="dark_steel", base_mat="rust")
