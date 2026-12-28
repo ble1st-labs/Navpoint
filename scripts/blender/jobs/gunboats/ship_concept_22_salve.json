@@ -133,8 +133,8 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        -10.56,
-        1.248,
+        -12.56,
+        1.52,
         -0.8
       ],
       "local_direction": [
@@ -186,8 +186,8 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        10.56,
-        1.248,
+        12.56,
+        1.52,
         -0.8
       ],
       "local_direction": [
@@ -239,8 +239,8 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        -12.16,
-        2.32,
+        -14.16,
+        2.528,
         5.12
       ],
       "local_direction": [
@@ -292,8 +292,8 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        12.16,
-        2.32,
+        14.16,
+        2.528,
         5.12
       ],
       "local_direction": [
@@ -345,8 +345,8 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        -13.12,
-        3.44,
+        -14.96,
+        3.488,
         11.04
       ],
       "local_direction": [
@@ -398,8 +398,8 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        13.12,
-        3.44,
+        14.96,
+        3.488,
         11.04
       ],
       "local_direction": [
@@ -473,6 +473,85 @@
     {
       "path": "assets/previews/gunboats/ship.concept.22.salve.side.png",
       "view": "side"
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.front.png",
+      "view": "front"
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.rear.png",
+      "view": "rear"
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.side_port.png",
+      "view": "side_port"
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.rear_three_quarter.png",
+      "view": "rear_three_quarter"
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.top.png",
+      "view": "top"
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.bottom.png",
+      "view": "bottom"
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.close_front_starboard.png",
+      "view": "close_front_starboard",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48,
+        "target_bias": [
+          0.0,
+          0.08,
+          -0.18
+        ]
+      }
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.close_rear_port.png",
+      "view": "close_rear_port",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48,
+        "target_bias": [
+          0.0,
+          0.08,
+          0.18
+        ]
+      }
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.close_starboard.png",
+      "view": "close_starboard",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48
+      }
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.close_port.png",
+      "view": "close_port",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48
+      }
+    },
+    {
+      "path": "assets/previews/gunboats/ship.concept.22.salve.close_top.png",
+      "view": "close_top",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.5
+      }
     },
     {
       "path": "assets/previews/gunboats/ship.concept.22.salve.capsule_closeup.png",
@@ -654,6 +733,17 @@
     "required_views": [
       "three_quarter",
       "side",
+      "front",
+      "rear",
+      "side_port",
+      "rear_three_quarter",
+      "top",
+      "bottom",
+      "close_front_starboard",
+      "close_rear_port",
+      "close_starboard",
+      "close_port",
+      "close_top",
       "capsule_closeup",
       "capsule_separated",
       "debug_collision",

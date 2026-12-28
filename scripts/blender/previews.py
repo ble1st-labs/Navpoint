@@ -77,6 +77,9 @@ def _world_bounds(objects: Iterable[bpy.types.Object]):
 def _camera_basis(direction: Vector):
     backward = direction.normalized()
     world_up = Vector((0.0, 1.0, 0.0))
+    if abs(backward.dot(world_up)) > 0.99:
+        # Top (+Y) and bottom (-Y) views keep the bow (-Z) pointing up in frame.
+        world_up = Vector((0.0, 0.0, -1.0))
     right = world_up.cross(backward).normalized()
     up = backward.cross(right).normalized()
     rotation = Matrix((right, up, backward)).transposed()
@@ -156,7 +159,36 @@ def _pixel_label(collection, text, anchor, right, up, backward, pixel, mat):
     return obj
 
 
-def _setup_render(collection, objects, view: str, output: Path, width: int, height: int):
+ORBIT_AND_CLOSEUP_VIEWS = {
+    "front",
+    "rear",
+    "side_port",
+    "rear_three_quarter",
+    "top",
+    "bottom",
+    "close_front_starboard",
+    "close_rear_port",
+    "close_starboard",
+    "close_port",
+    "close_top",
+}
+
+
+def _setup_render(
+    collection,
+    objects,
+    view: str,
+    output: Path,
+    width: int,
+    height: int,
+    options: dict | None = None,
+):
+    options = dict(options or {})
+    omnidirectional = bool(options.get("omnidirectional_light", view in ORBIT_AND_CLOSEUP_VIEWS))
+    zoom = float(options.get("zoom", 1.0))
+    if zoom <= 0.0:
+        raise ValueError(f"Preview zoom must be positive, got {zoom}")
+    target_bias = options.get("target_bias")
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
@@ -187,15 +219,27 @@ def _setup_render(collection, objects, view: str, output: Path, width: int, heig
     world.use_nodes = True
     background = world.node_tree.nodes.get("Background")
     background.inputs["Color"].default_value = (0.025, 0.035, 0.050, 1.0)
-    background.inputs["Strength"].default_value = 0.45
+    background.inputs["Strength"].default_value = 0.55 if omnidirectional else 0.45
     scene.world = world
 
     minimum, maximum = _world_bounds(objects)
+    extent = maximum - minimum
     center = (minimum + maximum) * 0.5
-    max_dim = max(maximum - minimum)
+    max_dim = max(extent)
     directions = {
         "three_quarter": Vector((1.25, 0.85, -1.55)),
         "side": Vector((1.0, 0.0, 0.0)),
+        "front": Vector((0.0, 0.0, -1.0)),
+        "rear": Vector((0.0, 0.0, 1.0)),
+        "side_port": Vector((-1.0, 0.0, 0.0)),
+        "rear_three_quarter": Vector((-1.25, 0.85, 1.55)),
+        "top": Vector((0.0, 1.0, 0.0)),
+        "bottom": Vector((0.0, -1.0, 0.0)),
+        "close_front_starboard": Vector((1.25, 0.72, -1.45)),
+        "close_rear_port": Vector((-1.25, 0.72, 1.45)),
+        "close_starboard": Vector((1.0, 0.12, 0.0)),
+        "close_port": Vector((-1.0, 0.12, 0.0)),
+        "close_top": Vector((0.0, 1.0, 0.0)),
         "debug_collision": Vector((1.10, 0.85, -1.35)),
         "debug_hardpoints": Vector((1.10, 0.75, -1.50)),
         "comparison": Vector((1.10, 0.75, -1.60)),
@@ -204,7 +248,8 @@ def _setup_render(collection, objects, view: str, output: Path, width: int, heig
         "debug_collision_separated": Vector((1.10, 0.85, -1.35)),
         "debug_anchors": Vector((1.10, 0.75, -1.50)),
     }
-    direction = directions[view].normalized()
+    dir_override = options.get("direction_override")
+    direction = (Vector(dir_override) if dir_override is not None else directions[view]).normalized()
     right, up, backward, rotation = _camera_basis(direction)
     corners = [
         Vector((x, y, z))
@@ -215,13 +260,17 @@ def _setup_render(collection, objects, view: str, output: Path, width: int, heig
     projected = [(point - center).dot(right) for point in corners]
     projected_y = [(point - center).dot(up) for point in corners]
     target = center + right * ((min(projected) + max(projected)) * 0.5) + up * ((min(projected_y) + max(projected_y)) * 0.5)
+    if target_bias:
+        bx, by, bz = (float(v) for v in target_bias)
+        target = target + Vector((extent.x * bx, extent.y * by, extent.z * bz))
     width_projected = max(projected) - min(projected)
     height_projected = max(projected_y) - min(projected_y)
     aspect = width / height
     distance = max_dim * 4.0 + 10.0
+    margin = float(options.get("margin", 1.20))
     camera_data = bpy.data.cameras.new("PREVIEW__Camera")
     camera_data.type = "ORTHO"
-    camera_data.ortho_scale = max(width_projected, height_projected * aspect) * 1.20
+    camera_data.ortho_scale = max(width_projected, height_projected * aspect) * margin * zoom
     camera_data.clip_start = max(0.01, max_dim * 0.001)
     camera_data.clip_end = distance * 10.0 + 1000.0
     camera = bpy.data.objects.new("PREVIEW__Camera", camera_data)
@@ -230,9 +279,15 @@ def _setup_render(collection, objects, view: str, output: Path, width: int, heig
     camera.rotation_euler = rotation.to_euler()
     scene.camera = camera
     scale_squared = (max_dim / 5.0) ** 2
-    _add_area(collection, "PREVIEW__Key", target, Vector((1.5, 2.0, -1.0)), max_dim, 500.0 * scale_squared, max_dim * 0.8)
-    _add_area(collection, "PREVIEW__Fill", target, Vector((-1.5, 0.8, -0.5)), max_dim, 260.0 * scale_squared, max_dim)
-    _add_area(collection, "PREVIEW__Rim", target, Vector((0.5, 1.5, 1.8)), max_dim, 650.0 * scale_squared, max_dim * 0.7)
+    _add_area(collection, "PREVIEW__Key", target, Vector((1.5, 2.0, -1.0)), max_dim, 460.0 * scale_squared, max_dim * 0.8)
+    _add_area(collection, "PREVIEW__Fill", target, Vector((-1.5, 0.8, -0.5)), max_dim, 240.0 * scale_squared, max_dim)
+    _add_area(collection, "PREVIEW__Rim", target, Vector((0.5, 1.5, 1.8)), max_dim, 580.0 * scale_squared, max_dim * 0.7)
+    if omnidirectional:
+        # Balanced studio fill from rear/port/front and ventral underside without blowing out white hulls.
+        _add_area(collection, "PREVIEW__FillRearPort", target, Vector((-1.3, 0.7, 1.4)), max_dim, 240.0 * scale_squared, max_dim * 1.0)
+        _add_area(collection, "PREVIEW__FillFront", target, Vector((0.2, 0.4, -2.0)), max_dim, 200.0 * scale_squared, max_dim * 0.9)
+        _add_area(collection, "PREVIEW__BottomLeft", target, Vector((-0.9, -1.4, 0.8)), max_dim, 240.0 * scale_squared, max_dim * 1.2)
+        _add_area(collection, "PREVIEW__BottomRight", target, Vector((0.9, -1.4, -0.8)), max_dim, 240.0 * scale_squared, max_dim * 1.2)
     return camera, target, right, up, backward, max_dim
 
 
@@ -337,12 +392,51 @@ def render_preview(contexts, output: str, view: str, width=640, height=480, comp
     elif ghost_view:
         framing_objects += debug_objects
     focus = options.get("focus_contains")
+    render_options = dict(options)
     if focus:
         framing_objects = [obj for obj in framing_objects if _focused(obj, focus)]
         if not framing_objects:
             raise ValueError(f"Preview focus {focus!r} matched no mesh for {view}")
+    if view == "capsule_closeup" and len(contexts) == 1:
+        cap_iface = contexts[0].job.get("capsule_interface") or {}
+        sep_dir = cap_iface.get("preliminary_separation_direction") or [0.0, 1.0, 0.0]
+        pod_count = int(cap_iface.get("pod_count", 1))
+        if abs(float(sep_dir[0])) > 0.5:
+            # Side-mounted escape pods: focus cleanly on one exposed starboard pod
+            # using actual world-space mesh bounds (not object origin, which may be 0,0,0),
+            # from a level starboard flank angle so overhanging decks/bridges never occlude it!
+            bpy.context.view_layer.update()
+            obj_centers = {}
+            for o in framing_objects:
+                lo, hi = _world_bounds([o])
+                obj_centers[o] = (lo + hi) * 0.5
+            stbd_objs = [o for o in framing_objects if obj_centers[o].x > 0.01]
+            if stbd_objs:
+                pod_groups: dict[str, list] = {}
+                for o in stbd_objs:
+                    # Object names are `LOD0__<asset_id>__CAPSULE[_N]__<part>`; extract the `CAPSULE[_N]` token!
+                    parts = o.name.split("__")
+                    key = next((p for p in parts if p.startswith("CAPSULE")), o.name)
+                    pod_groups.setdefault(key, []).append(o)
+                best_key = min(
+                    pod_groups,
+                    key=lambda k: abs(sum(obj_centers[obj].z for obj in pod_groups[k]) / len(pod_groups[k])),
+                )
+                framing_objects = pod_groups[best_key]
+            render_options.setdefault("direction_override", [1.0, 0.08, 0.0])
+            render_options.setdefault("margin", 2.4)
+            render_options.setdefault("omnidirectional_light", True)
+        elif pod_count >= 2:
+            # Multi-pod dorsal bays (e.g. Werft, Kontor, Tiefenjäger): steeper rear-top-starboard angle avoids bridge occlusion.
+            render_options.setdefault("direction_override", [1.05, 1.65, 1.10])
+            render_options.setdefault("margin", 1.45)
+            render_options.setdefault("omnidirectional_light", True)
+    if ghost_view:
+        debug_item_count = sum(len(_debug_items(ctx, view)) for ctx in contexts)
+        if debug_item_count > 7:
+            render_options.setdefault("margin", 1.42)
     camera, target, right, up, backward, max_dim = _setup_render(
-        collection, framing_objects, view, output_path, width, height
+        collection, framing_objects, view, output_path, width, height, options=render_options
     )
 
     if collision_view:
@@ -356,45 +450,58 @@ def render_preview(contexts, output: str, view: str, width=640, height=480, comp
             use_evaluated=False,
         )
     elif ghost_view:
-        pixel = max_dim * 0.011
+        all_debug_items = [item for ctx in contexts for item in _debug_items(ctx, view)]
+        # Scale pixel font down cleanly on high-hardpoint ships so labels stay crisp and inside frame.
+        if len(all_debug_items) > 12:
+            pixel = max_dim * 0.0072
+        elif len(all_debug_items) > 8:
+            pixel = max_dim * 0.0085
+        else:
+            pixel = max_dim * 0.0105
+        half_u = camera.data.ortho_scale * 0.48
+        half_v = (camera.data.ortho_scale / (width / height)) * 0.48
         placed = []
-        for ctx in contexts:
-            for item in _debug_items(ctx, view):
-                world_pos = item["frame"].matrix_world.translation
-                # Project into camera-space and lift labels into the foreground.
-                rel = world_pos - target
-                u = rel.dot(right)
-                v = rel.dot(up)
-                label_text = item["label"]
-                w_box = (len(label_text) * 6 + 2) * pixel
-                h_box = 9.5 * pixel
-                placed.append({
-                    "text": label_text,
-                    "u0": u, "v0": v,
-                    "u": u + max_dim * 0.04,
-                    "v": v + max_dim * 0.09,
-                    "w": w_box, "h": h_box,
-                })
-        # Deterministic screen-space relaxation so labels never overlap.
-        for _ in range(28):
+        for item in all_debug_items:
+            world_pos = item["frame"].matrix_world.translation
+            # Project into camera-space and lift labels into the foreground.
+            rel = world_pos - target
+            u = rel.dot(right)
+            v = rel.dot(up)
+            label_text = item["label"]
+            w_box = (len(label_text) * 6 + 2) * pixel
+            h_box = 9.5 * pixel
+            placed.append({
+                "text": label_text,
+                "u0": u, "v0": v,
+                "u": u + max_dim * 0.03,
+                "v": v + max_dim * 0.07,
+                "w": w_box, "h": h_box,
+            })
+        # Deterministic screen-space relaxation with viewport clamping so labels never overlap or clip off-screen!
+        for _ in range(36):
             moved = False
             for i in range(len(placed)):
                 for j in range(i + 1, len(placed)):
                     a, b = placed[i], placed[j]
                     du = b["u"] - a["u"]
                     dv = b["v"] - a["v"]
-                    min_u = 0.5 * (a["w"] + b["w"]) + pixel * 1.5
-                    min_v = 0.5 * (a["h"] + b["h"]) + pixel * 1.8
+                    min_u = 0.5 * (a["w"] + b["w"]) + pixel * 1.4
+                    min_v = 0.5 * (a["h"] + b["h"]) + pixel * 1.6
                     if abs(du) < min_u and abs(dv) < min_v:
-                        push_v = (min_v - abs(dv)) * 0.55 + pixel * 0.25
+                        push_v = (min_v - abs(dv)) * 0.55 + pixel * 0.22
                         sign_v = 1.0 if (dv > 0 or (dv == 0 and j > i)) else -1.0
                         a["v"] -= sign_v * push_v
                         b["v"] += sign_v * push_v
-                        push_u = (min_u - abs(du)) * 0.15
+                        push_u = (min_u - abs(du)) * 0.28
                         sign_u = 1.0 if (du > 0 or (du == 0 and j > i)) else -1.0
                         a["u"] -= sign_u * push_u
                         b["u"] += sign_u * push_u
                         moved = True
+            for item in placed:
+                max_u = max(0.01, half_u - item["w"] * 0.55)
+                max_v = max(0.01, half_v - item["h"] * 0.55)
+                item["u"] = max(-max_u, min(max_u, item["u"]))
+                item["v"] = max(-max_v, min(max_v, item["v"]))
             if not moved:
                 break
         fg_offset = backward * (max_dim * 1.25)
@@ -431,6 +538,7 @@ def render_preview(contexts, output: str, view: str, width=640, height=480, comp
     if not output_path.is_file():
         raise RuntimeError(f"Preview render failed: {output_path}")
     normalized = normalize_png(output_path)
+    zoom = float(options.get("zoom", 1.0))
     result = {
         "path": relative_path(output_path),
         "view": view,
@@ -438,6 +546,7 @@ def render_preview(contexts, output: str, view: str, width=640, height=480, comp
         "bytes": normalized["bytes"],
         "width": width,
         "height": height,
+        "framing": "near" if (focus or zoom < 0.85) else "far",
         "collision_display": "collision_only_edge_wire" if collision_view else "not_included",
         "visible_hull_display": "runtime_materials",
         "review_state": state,
@@ -446,6 +555,10 @@ def render_preview(contexts, output: str, view: str, width=640, height=480, comp
     }
     if focus:
         result["focus_contains"] = focus
+    if abs(zoom - 1.0) > 1e-6:
+        result["zoom"] = zoom
+    if options.get("target_bias"):
+        result["target_bias"] = [float(v) for v in options["target_bias"]]
     if collision_view:
         result.update({
             "visible_hull_display": "omitted",

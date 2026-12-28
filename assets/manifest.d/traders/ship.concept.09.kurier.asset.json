@@ -61,7 +61,7 @@
           "min": [
             -7.875,
             -1.440000057220459,
-            -14.199999809265137
+            -15.399999618530273
           ]
         },
         "connected_component_count": 1,
@@ -88,7 +88,7 @@
           "min": [
             -7.875,
             -1.340000033378601,
-            -14.199999809265137
+            -15.399999618530273
           ]
         },
         "connected_component_count": 1,
@@ -115,7 +115,7 @@
           "min": [
             -7.489563941955566,
             -1.340000033378601,
-            -14.199999809265137
+            -15.399999618530273
           ]
         },
         "connected_component_count": 1,
@@ -147,7 +147,7 @@
       "min": [
         -8.25,
         -1.5999999046325684,
-        -14.279999732971191
+        -15.479999542236328
       ]
     },
     "LOD0": {
@@ -159,7 +159,7 @@
       "min": [
         -7.875,
         -1.440000057220459,
-        -14.199999809265137
+        -15.399999618530273
       ]
     },
     "LOD1": {
@@ -171,7 +171,7 @@
       "min": [
         -7.875,
         -1.340000033378601,
-        -14.199999809265137
+        -15.399999618530273
       ]
     },
     "LOD2": {
@@ -183,7 +183,7 @@
       "min": [
         -7.489563941955566,
         -1.340000033378601,
-        -14.199999809265137
+        -15.399999618530273
       ]
     },
     "coordinate_system": "+Y up, -Z forward, +X right",
@@ -214,7 +214,7 @@
             "min": [
               -7.875,
               -1.440000057220459,
-              -14.199999809265137
+              -15.399999618530273
             ]
           },
           "connected_component_count": 1,
@@ -241,7 +241,7 @@
             "min": [
               -7.875,
               -1.340000033378601,
-              -14.199999809265137
+              -15.399999618530273
             ]
           },
           "connected_component_count": 1,
@@ -268,7 +268,7 @@
             "min": [
               -7.489563941955566,
               -1.340000033378601,
-              -14.199999809265137
+              -15.399999618530273
             ]
           },
           "connected_component_count": 1,
@@ -397,7 +397,7 @@
           "min": [
             -8.25,
             -1.5999999046325684,
-            -14.279999732971191
+            -15.479999542236328
           ]
         },
         "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -421,7 +421,7 @@
           "min": [
             -8.25,
             -1.5999999046325684,
-            -14.279999732971191
+            -15.479999542236328
           ]
         },
         "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -484,7 +484,7 @@
             "min": [
               -7.875,
               -1.440000057220459,
-              -14.199999809265137
+              -15.399999618530273
             ]
           },
           "connected_component_count": 1,
@@ -511,7 +511,7 @@
             "min": [
               -7.875,
               -1.340000033378601,
-              -14.199999809265137
+              -15.399999618530273
             ]
           },
           "connected_component_count": 1,
@@ -538,7 +538,7 @@
             "min": [
               -7.489563941955566,
               -1.340000033378601,
-              -14.199999809265137
+              -15.399999618530273
             ]
           },
           "connected_component_count": 1,
@@ -592,10 +592,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/traders/ship.concept.09.kurier_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "51490ebd4f85fd1de87f23441b7edfa1e93656dd4c050502ab21b375a9f879a7",
+    "sha256": "b015a54c8c7d66cebd275ec395e6d4da149b6693d7f26e5eb5edadde817f7197",
     "triangles": 24
   },
-  "content_hash": "7db92f2c26081e6903939dcca82cfe78ba6182ddc4d069803ca2ea21cbaf0e67",
+  "content_hash": "100cda7c85ddc126c4f0435e7a7ea6d32e47dcf4cc09b1e47d0264ce9d69c071",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -674,23 +674,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/traders/ship.concept.09.kurier.lod0.glb",
-      "sha256": "7db92f2c26081e6903939dcca82cfe78ba6182ddc4d069803ca2ea21cbaf0e67",
-      "triangles": 2244,
-      "vertices": 1184
+      "sha256": "100cda7c85ddc126c4f0435e7a7ea6d32e47dcf4cc09b1e47d0264ce9d69c071",
+      "triangles": 2324,
+      "vertices": 1224
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/traders/ship.concept.09.kurier.lod1.glb",
-      "sha256": "51ea6ed942808135b0c7a44a6fa7546e2a85603a27d76a0f7d828d585fcdb19d",
-      "triangles": 1092,
-      "vertices": 604
+      "sha256": "f9392b2d9560b122670057d2bd4b1afa99d4d0a1b9d91a2dd40e1c65cb97392d",
+      "triangles": 1132,
+      "vertices": 624
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/traders/ship.concept.09.kurier.lod2.glb",
-      "sha256": "d0bd5235c1a8af15063d1e8ddabadc5f5ca5674de8aff34accfa6377f6c69153",
-      "triangles": 768,
-      "vertices": 426
+      "sha256": "30e28f66d6f9bf8f7fa067e9f78ae0128056310b25e3a6185720f7f71ab12481",
+      "triangles": 784,
+      "vertices": 434
     }
   },
   "materials": {
@@ -753,46 +753,46 @@
   "output": "assets/runtime/traders/ship.concept.09.kurier.lod0.glb",
   "outputs": [
     {
-      "bytes": 135480,
+      "bytes": 139912,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/traders/ship.concept.09.kurier.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 13,
-      "sha256": "7db92f2c26081e6903939dcca82cfe78ba6182ddc4d069803ca2ea21cbaf0e67",
+      "sha256": "100cda7c85ddc126c4f0435e7a7ea6d32e47dcf4cc09b1e47d0264ce9d69c071",
       "source": "assets/blender/traders/ship.concept.09.kurier.blend",
       "source_part_count": 33
     },
     {
-      "bytes": 70704,
+      "bytes": 72576,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/traders/ship.concept.09.kurier.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 13,
-      "sha256": "51ea6ed942808135b0c7a44a6fa7546e2a85603a27d76a0f7d828d585fcdb19d",
+      "sha256": "f9392b2d9560b122670057d2bd4b1afa99d4d0a1b9d91a2dd40e1c65cb97392d",
       "source": "assets/blender/traders/ship.concept.09.kurier.blend",
       "source_part_count": 31
     },
     {
-      "bytes": 51936,
+      "bytes": 52800,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/traders/ship.concept.09.kurier.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 10,
-      "sha256": "d0bd5235c1a8af15063d1e8ddabadc5f5ca5674de8aff34accfa6377f6c69153",
+      "sha256": "30e28f66d6f9bf8f7fa067e9f78ae0128056310b25e3a6185720f7f71ab12481",
       "source": "assets/blender/traders/ship.concept.09.kurier.blend",
       "source_part_count": 22
     },
     {
-      "bytes": 4008,
+      "bytes": 4004,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/traders/ship.concept.09.kurier_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "51490ebd4f85fd1de87f23441b7edfa1e93656dd4c050502ab21b375a9f879a7",
+      "sha256": "b015a54c8c7d66cebd275ec395e6d4da149b6693d7f26e5eb5edadde817f7197",
       "source": "assets/blender/traders/ship.concept.09.kurier.blend",
       "source_part_count": 2
     }
@@ -800,12 +800,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 247444,
+      "bytes": 246475,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.09.kurier.three_quarter.png",
       "review_state": "attached",
-      "sha256": "f28f6c694ff69fd534858ce9d4f05010b48dd6e2aeda418513c68b00ccfcffba",
+      "sha256": "d3a2bba463d942605511ef463768d9e84a9e393f918f842bebdd340e1359d2c5",
       "source": [
         "assets/blender/traders/ship.concept.09.kurier.blend"
       ],
@@ -815,12 +816,13 @@
       "width": 640
     },
     {
-      "bytes": 221494,
+      "bytes": 218996,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.09.kurier.side.png",
       "review_state": "attached",
-      "sha256": "a8652fb3b0d2f3f7849276d01e9e4833ee3818d36c99ff062338926cec3e88a4",
+      "sha256": "0fe2b30717afe1a2b7fef60a2422fd9a3141985845a9b62c13c52c88440fc889",
       "source": [
         "assets/blender/traders/ship.concept.09.kurier.blend"
       ],
@@ -830,13 +832,205 @@
       "width": 640
     },
     {
-      "bytes": 633370,
+      "bytes": 278677,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/traders/ship.concept.09.kurier.front.png",
+      "review_state": "attached",
+      "sha256": "860e907d4c43a7cbce8784e6d997ce504ed0c51e46649c2f88d65f590b9aa92a",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "view": "front",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 263933,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/traders/ship.concept.09.kurier.rear.png",
+      "review_state": "attached",
+      "sha256": "3fba78671a8a52b0be825597a2991f47c77adb9e093c5c1dbc101d87cff91567",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "view": "rear",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 249782,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/traders/ship.concept.09.kurier.side_port.png",
+      "review_state": "attached",
+      "sha256": "8e277ff4243ffa8e68980a7f06bf5c3f7a20fad11491861c59322b9995a2e4b0",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "view": "side_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 275250,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/traders/ship.concept.09.kurier.rear_three_quarter.png",
+      "review_state": "attached",
+      "sha256": "89b5d7bd58a33ef50c095c49b90769327fbb25bf1f3143e6a404645c11b11868",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "view": "rear_three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 303959,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/traders/ship.concept.09.kurier.top.png",
+      "review_state": "attached",
+      "sha256": "c60aeb643c1a696ea1c69651991be09615c0f9f26a08fc8438b8f10a4fccfbb4",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "view": "top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 285903,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/traders/ship.concept.09.kurier.bottom.png",
+      "review_state": "attached",
+      "sha256": "4d92e6af80624c3ab6adc07bc2f16c393f6ee6413f309a49e571304323bc7bf9",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "view": "bottom",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 384418,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/traders/ship.concept.09.kurier.close_front_starboard.png",
+      "review_state": "attached",
+      "sha256": "b72aaf05911a04c5f0d68e2f15d1f5ae366aaec4de9554506c38d6a3eca4ab7f",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "target_bias": [
+        0.0,
+        0.08,
+        -0.18
+      ],
+      "view": "close_front_starboard",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 555990,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/traders/ship.concept.09.kurier.close_rear_port.png",
+      "review_state": "attached",
+      "sha256": "b7abddf0a4d00cc4695df4e3b41a041041a6c841caf9769dcbad04e6e1bfbcca",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "target_bias": [
+        0.0,
+        0.08,
+        0.18
+      ],
+      "view": "close_rear_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 448224,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/traders/ship.concept.09.kurier.close_starboard.png",
+      "review_state": "attached",
+      "sha256": "10e78a9fa02c645f16308850bb9c71479fc78edd7d18e9a276e8643bb2b60779",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "view": "close_starboard",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 449484,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/traders/ship.concept.09.kurier.close_port.png",
+      "review_state": "attached",
+      "sha256": "1e5dd63afb4f99b33004df59f2c91009931381b031527a3e08aa446a76097f52",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "view": "close_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 517849,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/traders/ship.concept.09.kurier.close_top.png",
+      "review_state": "attached",
+      "sha256": "1cde0864912958386b4088f38d276de9bc1688f9ed1ffa9f88a43f81a7ac6061",
+      "source": [
+        "assets/blender/traders/ship.concept.09.kurier.blend"
+      ],
+      "view": "close_top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.5
+    },
+    {
+      "bytes": 632725,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
+      "framing": "near",
       "height": 512,
       "path": "assets/previews/traders/ship.concept.09.kurier.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "3554a1735b16d5ff3b95bd88d379f209328cb8bf4d8350d8b501fcc5635f0e7e",
+      "sha256": "f6411473a8ccfd24100d8c949e97bca1252eff75af61e063923825b030849916",
       "source": [
         "assets/blender/traders/ship.concept.09.kurier.blend"
       ],
@@ -846,12 +1040,13 @@
       "width": 768
     },
     {
-      "bytes": 321429,
+      "bytes": 318728,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 512,
       "path": "assets/previews/traders/ship.concept.09.kurier.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "5abe826bca3dfe81992c1f1d48947ad229ee63927523ba577604e08fb7653c53",
+      "sha256": "5250e415581c2e658d30bfb95afea3f7ae0625e27a773afd55dad3644090aee9",
       "source": [
         "assets/blender/traders/ship.concept.09.kurier.blend"
       ],
@@ -861,13 +1056,14 @@
       "width": 768
     },
     {
-      "bytes": 191859,
+      "bytes": 197322,
       "collision_display": "collision_only_edge_wire",
+      "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.09.kurier.debug_collision.png",
       "review_state": "attached",
-      "sha256": "0f30b1bb250c3656bf8d49a47a716f562767b931d02109ddd87ddae49c30f22e",
+      "sha256": "d66b87b5212d60381e6d7cee60e120a931d68f9b5d0b823337c1ea419a95e684",
       "source": [
         "assets/blender/traders/ship.concept.09.kurier.blend"
       ],
@@ -878,13 +1074,14 @@
       "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
     },
     {
-      "bytes": 187233,
+      "bytes": 191950,
       "collision_display": "collision_only_edge_wire",
+      "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.09.kurier.debug_collision_separated.png",
       "review_state": "separated",
-      "sha256": "e8faee53cefa4180fed89edd7441823ac213001297330be16bdff45e2b1fe28e",
+      "sha256": "eb0156ca2ba66a911447a1c18079ea09400786776661e526bf0382b9d9b9992a",
       "source": [
         "assets/blender/traders/ship.concept.09.kurier.blend"
       ],
@@ -898,9 +1095,10 @@
       "anchor_labels": [
         "E0"
       ],
-      "bytes": 230275,
+      "bytes": 228294,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
+      "framing": "far",
       "hardpoint_labels": [
         "T0",
         "U0"
@@ -908,7 +1106,7 @@
       "height": 480,
       "path": "assets/previews/traders/ship.concept.09.kurier.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "b88fcdaa3c7cf81b6b5d46fcae108a1d9192695b26119ecc04a4ccde043eb4ef",
+      "sha256": "1a7888594243805960b30dd2022df5c0c8a6efac21a7610b5bf859d6beea0406",
       "source": [
         "assets/blender/traders/ship.concept.09.kurier.blend"
       ],
@@ -1036,7 +1234,7 @@
     "unapplied_recess_boolean_modifiers": 6,
     "unapplied_triangulate_modifiers": 106
   },
-  "source_sha256": "33966cdd4faa02e111aad08c9704c028af902a163c333faad3b29655bd3f1a30",
+  "source_sha256": "c485b398f7b6a3ed62f15e3e51bb5e2acf9439b81f002f8a55283eb223a0ea37",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

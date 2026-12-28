@@ -28,13 +28,13 @@
               "min": [
                 -27.17028045654297,
                 -6.34499979019165,
-                -78.30000305175781
+                -84.23999786376953
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 192,
+            "contact_edges": 190,
             "contact_kind_counts": {
-              "embedded_volume": 18,
+              "embedded_volume": 16,
               "surface_contact": 7,
               "surface_intersection": 167
             },
@@ -56,7 +56,7 @@
               "min": [
                 -27.17028045654297,
                 -6.34499979019165,
-                -78.30000305175781
+                -84.23999786376953
               ]
             },
             "connected_component_count": 1,
@@ -84,7 +84,7 @@
               "min": [
                 -27.135000228881836,
                 -6.34499979019165,
-                -78.30000305175781
+                -84.23999786376953
               ]
             },
             "connected_component_count": 1,
@@ -132,13 +132,13 @@
                 "min": [
                   -27.17028045654297,
                   -6.34499979019165,
-                  -78.30000305175781
+                  -84.23999786376953
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 192,
+              "contact_edges": 190,
               "contact_kind_counts": {
-                "embedded_volume": 18,
+                "embedded_volume": 16,
                 "surface_contact": 7,
                 "surface_intersection": 167
               },
@@ -160,7 +160,7 @@
                 "min": [
                   -27.17028045654297,
                   -6.34499979019165,
-                  -78.30000305175781
+                  -84.23999786376953
                 ]
               },
               "connected_component_count": 1,
@@ -188,7 +188,7 @@
                 "min": [
                   -27.135000228881836,
                   -6.34499979019165,
-                  -78.30000305175781
+                  -84.23999786376953
                 ]
               },
               "connected_component_count": 1,
@@ -412,7 +412,7 @@
               "min": [
                 -27.250280380249023,
                 -7.425000190734863,
-                -83.0250015258789
+                -84.31999969482422
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -437,7 +437,7 @@
               "min": [
                 -27.250280380249023,
                 -7.425000190734863,
-                -83.0250015258789
+                -84.31999969482422
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -507,13 +507,13 @@
                 "min": [
                   -27.17028045654297,
                   -6.34499979019165,
-                  -78.30000305175781
+                  -84.23999786376953
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 127,
+              "contact_edges": 126,
               "contact_kind_counts": {
-                "embedded_volume": 15,
+                "embedded_volume": 14,
                 "surface_contact": 3,
                 "surface_intersection": 109
               },
@@ -535,7 +535,7 @@
                 "min": [
                   -27.17028045654297,
                   -6.34499979019165,
-                  -78.30000305175781
+                  -84.23999786376953
                 ]
               },
               "connected_component_count": 1,
@@ -563,7 +563,7 @@
                 "min": [
                   -27.135000228881836,
                   -6.34499979019165,
-                  -78.30000305175781
+                  -84.23999786376953
                 ]
               },
               "connected_component_count": 1,
@@ -822,7 +822,7 @@
       },
       "separate_mesh_parts": 335,
       "source": "assets/blender/frigates/ship.concept.15.dauerwache.blend",
-      "source_sha256": "45ae17ff2e3c679e39eb7662a272d6df975cd0022f367027696a9f50fd65229f",
+      "source_sha256": "f5a2697b85edfadc807cd959273c65112c3d25b8e21939621fb0a5b076c60269",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -1166,21 +1166,21 @@
             "base_bounds": {
               "max": [
                 23.218456268310547,
-                12.67919921875,
+                12.522870063781738,
                 84.94739532470703
               ],
               "min": [
                 -23.218456268310547,
                 -5.264999866485596,
-                -75.5999984741211
+                -81.0
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 186,
+            "contact_edges": 191,
             "contact_kind_counts": {
-              "embedded_volume": 22,
-              "surface_contact": 6,
-              "surface_intersection": 158
+              "embedded_volume": 19,
+              "surface_contact": 7,
+              "surface_intersection": 165
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1194,21 +1194,21 @@
             "base_bounds": {
               "max": [
                 23.219999313354492,
-                12.67919921875,
+                12.522870063781738,
                 84.94739532470703
               ],
               "min": [
                 -23.219999313354492,
                 -5.264999866485596,
-                -75.5999984741211
+                -81.0
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 163,
+            "contact_edges": 169,
             "contact_kind_counts": {
-              "embedded_volume": 17,
+              "embedded_volume": 20,
               "surface_contact": 6,
-              "surface_intersection": 140
+              "surface_intersection": 143
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1222,21 +1222,21 @@
             "base_bounds": {
               "max": [
                 23.219999313354492,
-                11.998800277709961,
+                11.859479904174805,
                 84.94739532470703
               ],
               "min": [
                 -23.219999313354492,
                 -5.264999866485596,
-                -75.5999984741211
+                -81.0
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 88,
+            "contact_edges": 90,
             "contact_kind_counts": {
-              "embedded_volume": 5,
+              "embedded_volume": 6,
               "surface_contact": 2,
-              "surface_intersection": 81
+              "surface_intersection": 82
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1270,21 +1270,21 @@
               "base_bounds": {
                 "max": [
                   23.218456268310547,
-                  12.67919921875,
+                  12.522870063781738,
                   84.94739532470703
                 ],
                 "min": [
                   -23.218456268310547,
                   -5.264999866485596,
-                  -75.5999984741211
+                  -81.0
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 186,
+              "contact_edges": 191,
               "contact_kind_counts": {
-                "embedded_volume": 22,
-                "surface_contact": 6,
-                "surface_intersection": 158
+                "embedded_volume": 19,
+                "surface_contact": 7,
+                "surface_intersection": 165
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1298,21 +1298,21 @@
               "base_bounds": {
                 "max": [
                   23.219999313354492,
-                  12.67919921875,
+                  12.522870063781738,
                   84.94739532470703
                 ],
                 "min": [
                   -23.219999313354492,
                   -5.264999866485596,
-                  -75.5999984741211
+                  -81.0
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 163,
+              "contact_edges": 169,
               "contact_kind_counts": {
-                "embedded_volume": 17,
+                "embedded_volume": 20,
                 "surface_contact": 6,
-                "surface_intersection": 140
+                "surface_intersection": 143
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1326,21 +1326,21 @@
               "base_bounds": {
                 "max": [
                   23.219999313354492,
-                  11.998800277709961,
+                  11.859479904174805,
                   84.94739532470703
                 ],
                 "min": [
                   -23.219999313354492,
                   -5.264999866485596,
-                  -75.5999984741211
+                  -81.0
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 88,
+              "contact_edges": 90,
               "contact_kind_counts": {
-                "embedded_volume": 5,
+                "embedded_volume": 6,
                 "surface_contact": 2,
-                "surface_intersection": 81
+                "surface_intersection": 82
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1407,7 +1407,7 @@
             "ship.concept.16.tiefenjaeger.U.0": [
               0.0,
               9.666,
-              -11.88
+              -5.4
             ],
             "ship.concept.16.tiefenjaeger.U.1": [
               0.0,
@@ -1549,7 +1549,7 @@
               "min": [
                 -24.030000686645508,
                 -5.940000057220459,
-                -78.9749984741211
+                -81.08000183105469
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -1574,7 +1574,7 @@
               "min": [
                 -24.030000686645508,
                 -5.940000057220459,
-                -78.9749984741211
+                -81.08000183105469
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -1638,21 +1638,21 @@
               "base_bounds": {
                 "max": [
                   23.218456268310547,
-                  12.67919921875,
+                  12.522870063781738,
                   84.94739532470703
                 ],
                 "min": [
                   -23.218456268310547,
                   -5.264999866485596,
-                  -75.5999984741211
+                  -81.0
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 123,
+              "contact_edges": 126,
               "contact_kind_counts": {
-                "embedded_volume": 21,
-                "surface_contact": 2,
-                "surface_intersection": 100
+                "embedded_volume": 20,
+                "surface_contact": 3,
+                "surface_intersection": 103
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1666,21 +1666,21 @@
               "base_bounds": {
                 "max": [
                   23.219999313354492,
-                  12.67919921875,
+                  12.522870063781738,
                   84.94739532470703
                 ],
                 "min": [
                   -23.219999313354492,
                   -5.264999866485596,
-                  -75.5999984741211
+                  -81.0
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 113,
+              "contact_edges": 120,
               "contact_kind_counts": {
-                "embedded_volume": 17,
+                "embedded_volume": 21,
                 "surface_contact": 2,
-                "surface_intersection": 94
+                "surface_intersection": 97
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1694,21 +1694,21 @@
               "base_bounds": {
                 "max": [
                   23.219999313354492,
-                  11.998800277709961,
+                  11.859479904174805,
                   84.94739532470703
                 ],
                 "min": [
                   -23.219999313354492,
                   -5.264999866485596,
-                  -75.5999984741211
+                  -81.0
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 64,
+              "contact_edges": 66,
               "contact_kind_counts": {
-                "embedded_volume": 5,
+                "embedded_volume": 6,
                 "surface_contact": 2,
-                "surface_intersection": 57
+                "surface_intersection": 58
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1931,7 +1931,7 @@
       },
       "separate_mesh_parts": 320,
       "source": "assets/blender/frigates/ship.concept.16.tiefenjaeger.blend",
-      "source_sha256": "18fdd7e1cd4dcb905cfc7994ffef3976b12ef8e81df082ea0fa9e4ca8392748c",
+      "source_sha256": "a28fe6370536665f056ca52a91df371b61c6cd507474c14a085e61a58cced427",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -2267,13 +2267,13 @@
               "min": [
                 -27.202499389648438,
                 -6.885000228881836,
-                -79.91999816894531
+                -85.31999969482422
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 181,
+            "contact_edges": 180,
             "contact_kind_counts": {
-              "embedded_volume": 12,
+              "embedded_volume": 11,
               "surface_contact": 6,
               "surface_intersection": 163
             },
@@ -2295,7 +2295,7 @@
               "min": [
                 -27.202499389648438,
                 -6.885000228881836,
-                -79.91999816894531
+                -85.31999969482422
               ]
             },
             "connected_component_count": 1,
@@ -2323,7 +2323,7 @@
               "min": [
                 -27.202499389648438,
                 -6.885000228881836,
-                -79.91999816894531
+                -85.31999969482422
               ]
             },
             "connected_component_count": 1,
@@ -2371,13 +2371,13 @@
                 "min": [
                   -27.202499389648438,
                   -6.885000228881836,
-                  -79.91999816894531
+                  -85.31999969482422
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 181,
+              "contact_edges": 180,
               "contact_kind_counts": {
-                "embedded_volume": 12,
+                "embedded_volume": 11,
                 "surface_contact": 6,
                 "surface_intersection": 163
               },
@@ -2399,7 +2399,7 @@
                 "min": [
                   -27.202499389648438,
                   -6.885000228881836,
-                  -79.91999816894531
+                  -85.31999969482422
                 ]
               },
               "connected_component_count": 1,
@@ -2427,7 +2427,7 @@
                 "min": [
                   -27.202499389648438,
                   -6.885000228881836,
-                  -79.91999816894531
+                  -85.31999969482422
                 ]
               },
               "connected_component_count": 1,
@@ -2644,7 +2644,7 @@
               "min": [
                 -27.270000457763672,
                 -8.369999885559082,
-                -84.375
+                -85.4000015258789
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -2669,7 +2669,7 @@
               "min": [
                 -27.270000457763672,
                 -8.369999885559082,
-                -84.375
+                -85.4000015258789
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -2739,13 +2739,13 @@
                 "min": [
                   -27.202499389648438,
                   -6.885000228881836,
-                  -79.91999816894531
+                  -85.31999969482422
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 118,
+              "contact_edges": 117,
               "contact_kind_counts": {
-                "embedded_volume": 11,
+                "embedded_volume": 10,
                 "surface_contact": 2,
                 "surface_intersection": 105
               },
@@ -2767,7 +2767,7 @@
                 "min": [
                   -27.202499389648438,
                   -6.885000228881836,
-                  -79.91999816894531
+                  -85.31999969482422
                 ]
               },
               "connected_component_count": 1,
@@ -2795,7 +2795,7 @@
                 "min": [
                   -27.202499389648438,
                   -6.885000228881836,
-                  -79.91999816894531
+                  -85.31999969482422
                 ]
               },
               "connected_component_count": 1,
@@ -3082,7 +3082,7 @@
       },
       "separate_mesh_parts": 317,
       "source": "assets/blender/frigates/ship.concept.17.konvoischild.blend",
-      "source_sha256": "43cab94d997d4bc23f6971009c90c2ac43cdbe73c066e3eec29ed3b1b9acda6b",
+      "source_sha256": "304d0e278aa684ba2f8349e62db149223676bc89f296cdf47426dd50c9ce52e8",
       "state_part_names": {
         "attached": {
           "LOD0": [],

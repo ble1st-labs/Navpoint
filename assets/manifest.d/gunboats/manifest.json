@@ -67,15 +67,15 @@
               "min": [
                 -17.917097091674805,
                 -2.0,
-                -27.520000457763672
+                -29.440000534057617
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 145,
+            "contact_edges": 147,
             "contact_kind_counts": {
               "embedded_volume": 17,
               "surface_contact": 2,
-              "surface_intersection": 126
+              "surface_intersection": 128
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -83,7 +83,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 75
+            "visible_parts": 77
           },
           "LOD1": {
             "base_bounds": {
@@ -95,15 +95,15 @@
               "min": [
                 -17.920000076293945,
                 -2.0,
-                -27.520000457763672
+                -29.440000534057617
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 138,
+            "contact_edges": 140,
             "contact_kind_counts": {
               "embedded_volume": 18,
               "surface_contact": 2,
-              "surface_intersection": 118
+              "surface_intersection": 120
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -111,7 +111,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 71
+            "visible_parts": 73
           },
           "LOD2": {
             "base_bounds": {
@@ -123,14 +123,14 @@
               "min": [
                 -17.920000076293945,
                 -2.0,
-                -27.520000457763672
+                -29.440000534057617
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 57,
+            "contact_edges": 58,
             "contact_kind_counts": {
               "embedded_volume": 8,
-              "surface_intersection": 49
+              "surface_intersection": 50
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -138,7 +138,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 38
+            "visible_parts": 39
           }
         },
         "schema_version": 1,
@@ -155,7 +155,7 @@
           "min": [
             -18.239999771118164,
             -2.559999942779541,
-            -28.880001068115234
+            -29.520000457763672
           ]
         },
         "LOD0": {
@@ -167,7 +167,7 @@
           "min": [
             -17.917097091674805,
             -2.0,
-            -27.520000457763672
+            -29.440000534057617
           ]
         },
         "LOD1": {
@@ -179,7 +179,7 @@
           "min": [
             -17.920000076293945,
             -2.0,
-            -27.520000457763672
+            -29.440000534057617
           ]
         },
         "LOD2": {
@@ -191,7 +191,7 @@
           "min": [
             -17.920000076293945,
             -2.0,
-            -27.520000457763672
+            -29.440000534057617
           ]
         },
         "coordinate_system": "+Y up, -Z forward, +X right",
@@ -222,15 +222,15 @@
                 "min": [
                   -17.917097091674805,
                   -2.0,
-                  -27.520000457763672
+                  -29.440000534057617
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 145,
+              "contact_edges": 147,
               "contact_kind_counts": {
                 "embedded_volume": 17,
                 "surface_contact": 2,
-                "surface_intersection": 126
+                "surface_intersection": 128
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -238,7 +238,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 75
+              "visible_parts": 77
             },
             "LOD1": {
               "base_bounds": {
@@ -250,15 +250,15 @@
                 "min": [
                   -17.920000076293945,
                   -2.0,
-                  -27.520000457763672
+                  -29.440000534057617
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 138,
+              "contact_edges": 140,
               "contact_kind_counts": {
                 "embedded_volume": 18,
                 "surface_contact": 2,
-                "surface_intersection": 118
+                "surface_intersection": 120
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -266,7 +266,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 71
+              "visible_parts": 73
             },
             "LOD2": {
               "base_bounds": {
@@ -278,14 +278,14 @@
                 "min": [
                   -17.920000076293945,
                   -2.0,
-                  -27.520000457763672
+                  -29.440000534057617
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 57,
+              "contact_edges": 58,
               "contact_kind_counts": {
                 "embedded_volume": 8,
-                "surface_intersection": 49
+                "surface_intersection": 50
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -293,7 +293,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 38
+              "visible_parts": 39
             }
           },
           "review_state": "attached",
@@ -347,6 +347,8 @@
           },
           "obstacle_parts": [
             "LOD0__HULL__MainBody",
+            "LOD0__HULL__CoreBowCap",
+            "LOD0__HULL__CoreBowCap__Trim",
             "LOD0__HULL__BridgeVisorBridgeDeck",
             "LOD0__HULL__BridgeVisorGlass",
             "LOD0__HULL__BridgeVisorBrow",
@@ -465,7 +467,7 @@
               "min": [
                 -18.239999771118164,
                 -2.559999942779541,
-                -28.880001068115234
+                -29.520000457763672
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -489,7 +491,7 @@
               "min": [
                 -18.239999771118164,
                 -2.559999942779541,
-                -28.880001068115234
+                -29.520000457763672
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -552,14 +554,14 @@
                 "min": [
                   -17.917097091674805,
                   -2.0,
-                  -27.520000457763672
+                  -29.440000534057617
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 112,
+              "contact_edges": 114,
               "contact_kind_counts": {
                 "embedded_volume": 17,
-                "surface_intersection": 95
+                "surface_intersection": 97
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -567,7 +569,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 61
+              "visible_parts": 63
             },
             "LOD1": {
               "base_bounds": {
@@ -579,14 +581,14 @@
                 "min": [
                   -17.920000076293945,
                   -2.0,
-                  -27.520000457763672
+                  -29.440000534057617
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 113,
+              "contact_edges": 115,
               "contact_kind_counts": {
                 "embedded_volume": 18,
-                "surface_intersection": 95
+                "surface_intersection": 97
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -594,7 +596,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 61
+              "visible_parts": 63
             },
             "LOD2": {
               "base_bounds": {
@@ -606,14 +608,14 @@
                 "min": [
                   -17.920000076293945,
                   -2.0,
-                  -27.520000457763672
+                  -29.440000534057617
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 45,
+              "contact_edges": 46,
               "contact_kind_counts": {
                 "embedded_volume": 8,
-                "surface_intersection": 37
+                "surface_intersection": 38
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -621,7 +623,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 30
+              "visible_parts": 31
             }
           },
           "review_state": "separated",
@@ -660,10 +662,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/gunboats/ship.concept.21.glaskanne_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "ec569d012acac6567e2059d3105fafb28e2954ce3a26d3c7eebd15378817a517",
+        "sha256": "e8a720df1b017e89d45645202b4fb7227ced671015db5658536c2612724c0918",
         "triangles": 24
       },
-      "content_hash": "8a1817add435bc7cf6c96d9c69b004981b68a1854dc0abfe0e8ef5b28eebc3dd",
+      "content_hash": "75a92e17418e4bc3c08eab0a03d7c13881cd8b4af2c12d41b7bc6aa560d58998",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -877,23 +879,23 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod0.glb",
-          "sha256": "8a1817add435bc7cf6c96d9c69b004981b68a1854dc0abfe0e8ef5b28eebc3dd",
-          "triangles": 3690,
-          "vertices": 1991
+          "sha256": "75a92e17418e4bc3c08eab0a03d7c13881cd8b4af2c12d41b7bc6aa560d58998",
+          "triangles": 3986,
+          "vertices": 2143
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod1.glb",
-          "sha256": "2fdd2b827d344db6f0a87805f55cf0a51c736e195e53819d6f68be1e1c63e98a",
-          "triangles": 1658,
-          "vertices": 967
+          "sha256": "07eab4379867a2d6f622d16200a51e3f8fb042ad3c1174057e9c5a56be9e0381",
+          "triangles": 1746,
+          "vertices": 1015
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod2.glb",
-          "sha256": "8b3dfd05445e557616e73df848b25aad2658bb0de3896ed6a2200a285e366df6",
-          "triangles": 1050,
-          "vertices": 599
+          "sha256": "c49a84011b8695bd02ce8a0561cc59cd913c193c1f995eb8e993d934efeb8fd5",
+          "triangles": 1126,
+          "vertices": 639
         }
       },
       "manifest_fragment": "assets/manifest.d/gunboats/ship.concept.21.glaskanne.asset.json",
@@ -949,37 +951,37 @@
       "output": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod0.glb",
       "outputs": [
         {
-          "bytes": 237588,
+          "bytes": 256160,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 28,
-          "sha256": "8a1817add435bc7cf6c96d9c69b004981b68a1854dc0abfe0e8ef5b28eebc3dd",
+          "sha256": "75a92e17418e4bc3c08eab0a03d7c13881cd8b4af2c12d41b7bc6aa560d58998",
           "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
-          "source_part_count": 75
+          "source_part_count": 77
         },
         {
-          "bytes": 117732,
+          "bytes": 122280,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 28,
-          "sha256": "2fdd2b827d344db6f0a87805f55cf0a51c736e195e53819d6f68be1e1c63e98a",
+          "sha256": "07eab4379867a2d6f622d16200a51e3f8fb042ad3c1174057e9c5a56be9e0381",
           "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
-          "source_part_count": 71
+          "source_part_count": 73
         },
         {
-          "bytes": 81760,
+          "bytes": 85660,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 23,
-          "sha256": "8b3dfd05445e557616e73df848b25aad2658bb0de3896ed6a2200a285e366df6",
+          "sha256": "c49a84011b8695bd02ce8a0561cc59cd913c193c1f995eb8e993d934efeb8fd5",
           "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
-          "source_part_count": 38
+          "source_part_count": 39
         },
         {
           "bytes": 4116,
@@ -988,7 +990,7 @@
           "path": "assets/runtime/gunboats/ship.concept.21.glaskanne_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 2,
-          "sha256": "ec569d012acac6567e2059d3105fafb28e2954ce3a26d3c7eebd15378817a517",
+          "sha256": "e8a720df1b017e89d45645202b4fb7227ced671015db5658536c2612724c0918",
           "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
           "source_part_count": 2
         }
@@ -996,12 +998,13 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 236284,
+          "bytes": 234181,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/gunboats/ship.concept.21.glaskanne.three_quarter.png",
           "review_state": "attached",
-          "sha256": "45fccd32dede8400d9cae5d09a22ebba34ff001d9e7e5ce16d3e8a305d2b2007",
+          "sha256": "a38a2df1e6ba10f0dbe753922ee83963c9e07c2ce1c94c6a8d0550a460f56411",
           "source": [
             "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
           ],
@@ -1011,12 +1014,13 @@
           "width": 640
         },
         {
-          "bytes": 208731,
+          "bytes": 207698,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/gunboats/ship.concept.21.glaskanne.side.png",
           "review_state": "attached",
-          "sha256": "687b8847e3ab1aaa88c216e7b8745873d3ff0536ff64f85014383bb981e796f2",
+          "sha256": "cca55622b0bdd75a311cc92d5613a14f5ca540b6b14c94dfadd73c4bda46dcb6",
           "source": [
             "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
           ],
@@ -1026,13 +1030,205 @@
           "width": 640
         },
         {
-          "bytes": 518700,
+          "bytes": 246459,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.front.png",
+          "review_state": "attached",
+          "sha256": "151e0649ad0393aebe1c219ffe4662fa03cea6157dfe754d4babc35a1bf70471",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "view": "front",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 250347,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.rear.png",
+          "review_state": "attached",
+          "sha256": "2feeff9296a6b2b1418327c5726f4cbb6da7ed6006b8021d2b79da2587456bf4",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "view": "rear",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 236222,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.side_port.png",
+          "review_state": "attached",
+          "sha256": "3c8eeb03e6d5e1382e5bf4e73395fa79d0d1a024f02bf81df4900c8d7d66a2cd",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "view": "side_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 267421,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.rear_three_quarter.png",
+          "review_state": "attached",
+          "sha256": "e5f69227ff8081f7030aa38755342c8b814dbdaa8dd2a91c7c5ee92f1922bdd0",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "view": "rear_three_quarter",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 289208,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.top.png",
+          "review_state": "attached",
+          "sha256": "a859131f453daa253aae4efd7e057b5c6844bd58c97ee0ad84c0c25fdf3d3bc7",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "view": "top",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 263929,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.bottom.png",
+          "review_state": "attached",
+          "sha256": "0efa768a09c97ec828ac779ebd8004c97f94739581a0aee8a9c8d659210d7aeb",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "view": "bottom",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 540390,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.close_front_starboard.png",
+          "review_state": "attached",
+          "sha256": "286cae41c66a8f70846d7adac2a7d0b169b6cb5f0c4030722a7a1c021e05d7ba",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "target_bias": [
+            0.0,
+            0.08,
+            -0.18
+          ],
+          "view": "close_front_starboard",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 499489,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.close_rear_port.png",
+          "review_state": "attached",
+          "sha256": "63de4019c598c40a78b72da5f2e529922e7310755df2c6872db128c1eddfb9d9",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "target_bias": [
+            0.0,
+            0.08,
+            0.18
+          ],
+          "view": "close_rear_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 410887,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.close_starboard.png",
+          "review_state": "attached",
+          "sha256": "969545f81a4a4b145e899569c55dc1136c392b114626ff843ef60ef05686d685",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "view": "close_starboard",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 391693,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.close_port.png",
+          "review_state": "attached",
+          "sha256": "40695c02aa4215705b46cb0576f8e62ee96c5a0fc701f961533b674b8d5fc199",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "view": "close_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 490202,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/gunboats/ship.concept.21.glaskanne.close_top.png",
+          "review_state": "attached",
+          "sha256": "002eb0ff9e3aea4889dcbac582ab37f6cc99aff6f2f3095f2fbd1bc6434d70e8",
+          "source": [
+            "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
+          ],
+          "view": "close_top",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.5
+        },
+        {
+          "bytes": 513019,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
+          "framing": "near",
           "height": 512,
           "path": "assets/previews/gunboats/ship.concept.21.glaskanne.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "5ee7b028886d7d3fda46a15476dc79ae7b2ac6b0031f3ecf80bfc2e0bcbbe60e",
+          "sha256": "b606681a965c0e96bb24a09b85318af19652de11d81d8aea2a4f76d91a4e6b91",
           "source": [
             "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
           ],
@@ -1042,12 +1238,13 @@
           "width": 768
         },
         {
-          "bytes": 304552,
+          "bytes": 302652,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 512,
           "path": "assets/previews/gunboats/ship.concept.21.glaskanne.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "939dfb67d5b543b675e14338a7cb02ecdfb8b12c3b3d8eda29bd9b29c197b079",
+          "sha256": "3787afba4d8d48b8ce0c68322e6940675e57fea30fd1e3d08ccd20300fe6f0ac",
           "source": [
             "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
           ],
@@ -1057,13 +1254,14 @@
           "width": 768
         },
         {
-          "bytes": 193366,
+          "bytes": 192684,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/gunboats/ship.concept.21.glaskanne.debug_collision.png",
           "review_state": "attached",
-          "sha256": "824a52e00c6f74834b39376aa0a0f3448c0128eaeec19fa86859656522814b25",
+          "sha256": "a0bc07c790996ae6b51d4cfa59d9931c42a3e18daf42fd669890f29a55c4d2b5",
           "source": [
             "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
           ],
@@ -1074,13 +1272,14 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 189535,
+          "bytes": 189756,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/gunboats/ship.concept.21.glaskanne.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "6d3aa571c90c445cbe0d8f5f55d8193ab834a561d50e09ee4b5a543525c3aec8",
+          "sha256": "8ffd608919474c4dd40043c61c876c903cc0c82f550b7c73eda6347ceeb9cee9",
           "source": [
             "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
           ],
@@ -1094,9 +1293,10 @@
           "anchor_labels": [
             "E0"
           ],
-          "bytes": 237087,
+          "bytes": 223178,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
+          "framing": "far",
           "hardpoint_labels": [
             "F0",
             "F1",
@@ -1109,7 +1309,7 @@
           "height": 480,
           "path": "assets/previews/gunboats/ship.concept.21.glaskanne.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "f14d6ebfd7e3383d4f9ff4abe85be590198e49ee51083625d6f2fd754228803d",
+          "sha256": "580464574c26a7534edd407f390fd88b3a215ccb1823f1bc4aaa74fa92f7b15c",
           "source": [
             "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
           ],
@@ -1250,14 +1450,14 @@
           }
         ],
         "mesh_object_transforms_applied": true,
-        "separate_mesh_parts": 219,
+        "separate_mesh_parts": 224,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 35,
+        "unapplied_bevel_modifiers": 37,
         "unapplied_recess_boolean_modifiers": 6,
-        "unapplied_triangulate_modifiers": 219
+        "unapplied_triangulate_modifiers": 224
       },
-      "source_sha256": "7d5439c1689683d844afb2c44b3c34defc3a9dec5db9afc065c174d0e2603021",
+      "source_sha256": "24d944f9718d631830b42d96014d34111ea03873151320c5262974a23c8e2191",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -1327,22 +1527,22 @@
           "LOD0": {
             "base_bounds": {
               "max": [
-                15.104000091552734,
+                16.863998413085938,
                 6.327400207519531,
                 29.763198852539062
               ],
               "min": [
-                -15.104000091552734,
+                -16.863998413085938,
                 -2.1600000858306885,
-                -25.920000076293945
+                -28.15999984741211
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 153,
+            "contact_edges": 145,
             "contact_kind_counts": {
-              "embedded_volume": 28,
-              "surface_contact": 2,
-              "surface_intersection": 123
+              "embedded_volume": 18,
+              "surface_contact": 8,
+              "surface_intersection": 119
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1355,22 +1555,22 @@
           "LOD1": {
             "base_bounds": {
               "max": [
-                15.104000091552734,
+                16.863998413085938,
                 6.327400207519531,
                 29.763198852539062
               ],
               "min": [
-                -15.104000091552734,
+                -16.863998413085938,
                 -2.1600000858306885,
-                -25.920000076293945
+                -28.15999984741211
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 133,
+            "contact_edges": 137,
             "contact_kind_counts": {
-              "embedded_volume": 24,
-              "surface_contact": 2,
-              "surface_intersection": 107
+              "embedded_volume": 18,
+              "surface_contact": 8,
+              "surface_intersection": 111
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1378,26 +1578,27 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 69
+            "visible_parts": 75
           },
           "LOD2": {
             "base_bounds": {
               "max": [
-                14.960000038146973,
+                16.719999313354492,
                 6.327400207519531,
                 29.763198852539062
               ],
               "min": [
-                -14.960000038146973,
+                -16.719999313354492,
                 -2.1600000858306885,
-                -25.920000076293945
+                -28.15999984741211
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 56,
+            "contact_edges": 66,
             "contact_kind_counts": {
               "embedded_volume": 6,
-              "surface_intersection": 50
+              "surface_contact": 6,
+              "surface_intersection": 54
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1405,7 +1606,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 38
+            "visible_parts": 44
           }
         },
         "schema_version": 1,
@@ -1415,50 +1616,50 @@
       "bounds": {
         "COLLISION": {
           "max": [
-            15.520000457763672,
+            17.280000686645508,
             6.7621002197265625,
             29.843198776245117
           ],
           "min": [
-            -15.520000457763672,
+            -17.280000686645508,
             -2.559999942779541,
-            -27.040000915527344
+            -28.15999984741211
           ]
         },
         "LOD0": {
           "max": [
-            15.104000091552734,
+            16.863998413085938,
             6.327400207519531,
             29.763198852539062
           ],
           "min": [
-            -15.104000091552734,
+            -16.863998413085938,
             -2.1600000858306885,
-            -25.920000076293945
+            -28.15999984741211
           ]
         },
         "LOD1": {
           "max": [
-            15.104000091552734,
+            16.863998413085938,
             6.327400207519531,
             29.763198852539062
           ],
           "min": [
-            -15.104000091552734,
+            -16.863998413085938,
             -2.1600000858306885,
-            -25.920000076293945
+            -28.15999984741211
           ]
         },
         "LOD2": {
           "max": [
-            14.960000038146973,
+            16.719999313354492,
             6.327400207519531,
             29.763198852539062
           ],
           "min": [
-            -14.960000038146973,
+            -16.719999313354492,
             -2.1600000858306885,
-            -25.920000076293945
+            -28.15999984741211
           ]
         },
         "coordinate_system": "+Y up, -Z forward, +X right",
@@ -1482,22 +1683,22 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  15.104000091552734,
+                  16.863998413085938,
                   6.327400207519531,
                   29.763198852539062
                 ],
                 "min": [
-                  -15.104000091552734,
+                  -16.863998413085938,
                   -2.1600000858306885,
-                  -25.920000076293945
+                  -28.15999984741211
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 153,
+              "contact_edges": 145,
               "contact_kind_counts": {
-                "embedded_volume": 28,
-                "surface_contact": 2,
-                "surface_intersection": 123
+                "embedded_volume": 18,
+                "surface_contact": 8,
+                "surface_intersection": 119
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1510,22 +1711,22 @@
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  15.104000091552734,
+                  16.863998413085938,
                   6.327400207519531,
                   29.763198852539062
                 ],
                 "min": [
-                  -15.104000091552734,
+                  -16.863998413085938,
                   -2.1600000858306885,
-                  -25.920000076293945
+                  -28.15999984741211
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 133,
+              "contact_edges": 137,
               "contact_kind_counts": {
-                "embedded_volume": 24,
-                "surface_contact": 2,
-                "surface_intersection": 107
+                "embedded_volume": 18,
+                "surface_contact": 8,
+                "surface_intersection": 111
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1533,26 +1734,27 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 69
+              "visible_parts": 75
             },
             "LOD2": {
               "base_bounds": {
                 "max": [
-                  14.960000038146973,
+                  16.719999313354492,
                   6.327400207519531,
                   29.763198852539062
                 ],
                 "min": [
-                  -14.960000038146973,
+                  -16.719999313354492,
                   -2.1600000858306885,
-                  -25.920000076293945
+                  -28.15999984741211
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 56,
+              "contact_edges": 66,
               "contact_kind_counts": {
                 "embedded_volume": 6,
-                "surface_intersection": 50
+                "surface_contact": 6,
+                "surface_intersection": 54
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1560,7 +1762,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 38
+              "visible_parts": 44
             }
           },
           "review_state": "attached",
@@ -1577,33 +1779,33 @@
           "errors": [],
           "hardpoint_positions_root_local": {
             "ship.concept.22.salve.M.0": [
-              -10.56,
-              1.248,
+              -12.56,
+              1.52,
               -0.8
             ],
             "ship.concept.22.salve.M.1": [
-              10.56,
-              1.248,
+              12.56,
+              1.52,
               -0.8
             ],
             "ship.concept.22.salve.M.2": [
-              -12.16,
-              2.32,
+              -14.16,
+              2.528,
               5.12
             ],
             "ship.concept.22.salve.M.3": [
-              12.16,
-              2.32,
+              14.16,
+              2.528,
               5.12
             ],
             "ship.concept.22.salve.M.4": [
-              -13.12,
-              3.44,
+              -14.96,
+              3.488,
               11.04
             ],
             "ship.concept.22.salve.M.5": [
-              13.12,
-              3.44,
+              14.96,
+              3.488,
               11.04
             ],
             "ship.concept.22.salve.T.0": [
@@ -1619,25 +1821,25 @@
             "LOD0__HULL__BridgeVisorBrow",
             "LOD0__HULL__BridgeVisorSensorBar",
             "LOD0__HULL__AmmoRibPort",
+            "LOD0__HULL__AftDeckRailPort",
             "LOD0__HULL__AmmoRibStbd",
-            "LOD0__HULL__AmmoChutePipePort",
-            "LOD0__HULL__AmmoChuteClampPort_0",
-            "LOD0__HULL__AmmoChuteClampPort_1",
-            "LOD0__HULL__AmmoChuteClampPort_2",
-            "LOD0__HULL__AmmoChutePipeStbd",
-            "LOD0__HULL__AmmoChuteClampStbd_0",
-            "LOD0__HULL__AmmoChuteClampStbd_1",
-            "LOD0__HULL__AmmoChuteClampStbd_2",
+            "LOD0__HULL__AftDeckRailStbd",
+            "LOD0__HULL__SalvoPylonPort_0",
             "LOD0__HULL__SalvoPodPort_0",
             "LOD0__HULL__SalvoTrimPort_0",
+            "LOD0__HULL__SalvoPylonPort_1",
             "LOD0__HULL__SalvoPodPort_1",
             "LOD0__HULL__SalvoTrimPort_1",
+            "LOD0__HULL__SalvoPylonPort_2",
             "LOD0__HULL__SalvoPodPort_2",
             "LOD0__HULL__SalvoTrimPort_2",
+            "LOD0__HULL__SalvoPylonStbd_0",
             "LOD0__HULL__SalvoPodStbd_0",
             "LOD0__HULL__SalvoTrimStbd_0",
+            "LOD0__HULL__SalvoPylonStbd_1",
             "LOD0__HULL__SalvoPodStbd_1",
             "LOD0__HULL__SalvoTrimStbd_1",
+            "LOD0__HULL__SalvoPylonStbd_2",
             "LOD0__HULL__SalvoPodStbd_2",
             "LOD0__HULL__SalvoTrimStbd_2",
             "LOD0__HULL__EngShroudPort",
@@ -1729,14 +1931,14 @@
           "attached": {
             "bounds": {
               "max": [
-                15.520000457763672,
+                17.280000686645508,
                 6.7621002197265625,
                 29.843198776245117
               ],
               "min": [
-                -15.520000457763672,
+                -17.280000686645508,
                 -2.559999942779541,
-                -27.040000915527344
+                -28.15999984741211
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -1753,14 +1955,14 @@
           "separated": {
             "bounds": {
               "max": [
-                15.520000457763672,
+                17.280000686645508,
                 6.407400131225586,
                 29.843198776245117
               ],
               "min": [
-                -15.520000457763672,
+                -17.280000686645508,
                 -2.559999942779541,
-                -27.040000915527344
+                -28.15999984741211
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -1816,21 +2018,22 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  15.104000091552734,
-                  4.880000114440918,
+                  16.863998413085938,
+                  4.960000038146973,
                   29.763198852539062
                 ],
                 "min": [
-                  -15.104000091552734,
+                  -16.863998413085938,
                   -2.1600000858306885,
-                  -25.920000076293945
+                  -28.15999984741211
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 120,
+              "contact_edges": 112,
               "contact_kind_counts": {
-                "embedded_volume": 28,
-                "surface_intersection": 92
+                "embedded_volume": 18,
+                "surface_contact": 6,
+                "surface_intersection": 88
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1843,21 +2046,22 @@
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  15.104000091552734,
-                  4.880000114440918,
+                  16.863998413085938,
+                  4.960000038146973,
                   29.763198852539062
                 ],
                 "min": [
-                  -15.104000091552734,
+                  -16.863998413085938,
                   -2.1600000858306885,
-                  -25.920000076293945
+                  -28.15999984741211
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 108,
+              "contact_edges": 112,
               "contact_kind_counts": {
-                "embedded_volume": 24,
-                "surface_intersection": 84
+                "embedded_volume": 18,
+                "surface_contact": 6,
+                "surface_intersection": 88
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1865,26 +2069,27 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 59
+              "visible_parts": 65
             },
             "LOD2": {
               "base_bounds": {
                 "max": [
-                  14.960000038146973,
+                  16.719999313354492,
                   4.880000114440918,
                   29.763198852539062
                 ],
                 "min": [
-                  -14.960000038146973,
+                  -16.719999313354492,
                   -2.1600000858306885,
-                  -25.920000076293945
+                  -28.15999984741211
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 44,
+              "contact_edges": 54,
               "contact_kind_counts": {
                 "embedded_volume": 6,
-                "surface_intersection": 38
+                "surface_contact": 6,
+                "surface_intersection": 42
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1892,7 +2097,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 30
+              "visible_parts": 36
             }
           },
           "review_state": "separated",
@@ -1931,10 +2136,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/gunboats/ship.concept.22.salve_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "15a798601803f16bb2c530654b41acd493e4a991cba3648dc94ba550cdf0ec60",
+        "sha256": "6b3d55b1051c1895b10bf1d68b3fa21c2d1775f7975827b959fc5c052bd687bd",
         "triangles": 24
       },
-      "content_hash": "bb5ab1d5900756b16abd96ea7cb864503d19f64ac7962a324f5939b6f523a0ce",
+      "content_hash": "2463fe1e9e7d187f7da5107d7548f5f3bedcbf77db7a06996dbe8b3c0d68d092",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -1988,8 +2193,8 @@
             -1.0
           ],
           "local_position": [
-            -10.56,
-            1.248,
+            -12.56,
+            1.52,
             -0.8
           ],
           "local_rotation_quaternion_xyzw": [
@@ -2015,8 +2220,8 @@
             -1.0
           ],
           "local_position": [
-            10.56,
-            1.248,
+            12.56,
+            1.52,
             -0.8
           ],
           "local_rotation_quaternion_xyzw": [
@@ -2042,8 +2247,8 @@
             -1.0
           ],
           "local_position": [
-            -12.16,
-            2.32,
+            -14.16,
+            2.528,
             5.12
           ],
           "local_rotation_quaternion_xyzw": [
@@ -2069,8 +2274,8 @@
             -1.0
           ],
           "local_position": [
-            12.16,
-            2.32,
+            14.16,
+            2.528,
             5.12
           ],
           "local_rotation_quaternion_xyzw": [
@@ -2096,8 +2301,8 @@
             -1.0
           ],
           "local_position": [
-            -13.12,
-            3.44,
+            -14.96,
+            3.488,
             11.04
           ],
           "local_rotation_quaternion_xyzw": [
@@ -2123,8 +2328,8 @@
             -1.0
           ],
           "local_position": [
-            13.12,
-            3.44,
+            14.96,
+            3.488,
             11.04
           ],
           "local_rotation_quaternion_xyzw": [
@@ -2148,23 +2353,23 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/gunboats/ship.concept.22.salve.lod0.glb",
-          "sha256": "bb5ab1d5900756b16abd96ea7cb864503d19f64ac7962a324f5939b6f523a0ce",
-          "triangles": 3412,
-          "vertices": 1860
+          "sha256": "2463fe1e9e7d187f7da5107d7548f5f3bedcbf77db7a06996dbe8b3c0d68d092",
+          "triangles": 3572,
+          "vertices": 1940
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/gunboats/ship.concept.22.salve.lod1.glb",
-          "sha256": "469041abb4dfde8f45d7505d3e44a58cdb4ff7cb7be2a3c4b8d85ff9f82eed68",
-          "triangles": 1588,
-          "vertices": 928
+          "sha256": "fa35ead3ca47399ed6edf343b557ee6cef8fc46a6cfe86550b2bf90c43ceed26",
+          "triangles": 1660,
+          "vertices": 976
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/gunboats/ship.concept.22.salve.lod2.glb",
-          "sha256": "5cebf34278b9703195e221fba00c8e183c965be728949a1dc255c2037e139bd0",
-          "triangles": 988,
-          "vertices": 568
+          "sha256": "badad0032f00c9e5d82c31d14dd71ef84165640f722cccf0c851be2b9331c5c8",
+          "triangles": 1076,
+          "vertices": 624
         }
       },
       "manifest_fragment": "assets/manifest.d/gunboats/ship.concept.22.salve.asset.json",
@@ -2236,37 +2441,37 @@
       "output": "assets/runtime/gunboats/ship.concept.22.salve.lod0.glb",
       "outputs": [
         {
-          "bytes": 215884,
+          "bytes": 227880,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/gunboats/ship.concept.22.salve.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 25,
-          "sha256": "bb5ab1d5900756b16abd96ea7cb864503d19f64ac7962a324f5939b6f523a0ce",
+          "sha256": "2463fe1e9e7d187f7da5107d7548f5f3bedcbf77db7a06996dbe8b3c0d68d092",
           "source": "assets/blender/gunboats/ship.concept.22.salve.blend",
           "source_part_count": 79
         },
         {
-          "bytes": 110616,
+          "bytes": 114792,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/gunboats/ship.concept.22.salve.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 25,
-          "sha256": "469041abb4dfde8f45d7505d3e44a58cdb4ff7cb7be2a3c4b8d85ff9f82eed68",
+          "sha256": "fa35ead3ca47399ed6edf343b557ee6cef8fc46a6cfe86550b2bf90c43ceed26",
           "source": "assets/blender/gunboats/ship.concept.22.salve.blend",
-          "source_part_count": 69
+          "source_part_count": 75
         },
         {
-          "bytes": 79868,
+          "bytes": 84716,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/gunboats/ship.concept.22.salve.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 24,
-          "sha256": "5cebf34278b9703195e221fba00c8e183c965be728949a1dc255c2037e139bd0",
+          "sha256": "badad0032f00c9e5d82c31d14dd71ef84165640f722cccf0c851be2b9331c5c8",
           "source": "assets/blender/gunboats/ship.concept.22.salve.blend",
-          "source_part_count": 38
+          "source_part_count": 44
         },
         {
           "bytes": 4080,
@@ -2275,7 +2480,7 @@
           "path": "assets/runtime/gunboats/ship.concept.22.salve_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 2,
-          "sha256": "15a798601803f16bb2c530654b41acd493e4a991cba3648dc94ba550cdf0ec60",
+          "sha256": "6b3d55b1051c1895b10bf1d68b3fa21c2d1775f7975827b959fc5c052bd687bd",
           "source": "assets/blender/gunboats/ship.concept.22.salve.blend",
           "source_part_count": 2
         }
@@ -2283,12 +2488,13 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 232874,
+          "bytes": 230353,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/gunboats/ship.concept.22.salve.three_quarter.png",
           "review_state": "attached",
-          "sha256": "7c3283f17f8a846279ff373c6b9ac0b9aa9f9d1f6e08e272053ead0a6e782bd4",
+          "sha256": "5e5586c51a010ad99f808d580e6467e6b7c953de993147f47d90a5c6cc42d588",
           "source": [
             "assets/blender/gunboats/ship.concept.22.salve.blend"
           ],
@@ -2298,12 +2504,13 @@
           "width": 640
         },
         {
-          "bytes": 212583,
+          "bytes": 210856,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/gunboats/ship.concept.22.salve.side.png",
           "review_state": "attached",
-          "sha256": "590f1aa46361f48c6a10c9d9413724968c348c280c064020ab8c2cfef8fdeb72",
+          "sha256": "5c5f2038e3f1c422cbb48ba24c2dd8d3ab0a4cde041b3bd0979af6ed3726558a",
           "source": [
             "assets/blender/gunboats/ship.concept.22.salve.blend"
           ],
@@ -2313,13 +2520,205 @@
           "width": 640
         },
         {
-          "bytes": 484094,
+          "bytes": 268442,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.front.png",
+          "review_state": "attached",
+          "sha256": "b54ba5fb9e35d37410aafbdbffebe75d44735d8b3bb37bb7931cf80cbe4b6ec2",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "view": "front",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 269110,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.rear.png",
+          "review_state": "attached",
+          "sha256": "4de0645513fc7d0b0b6c888ae386418ea93af0c5f3b776622cceddc594fb2350",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "view": "rear",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 241864,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.side_port.png",
+          "review_state": "attached",
+          "sha256": "94730cf808937774e0d17890c8e803ce9c1b4794163341d779f60d4313846e7b",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "view": "side_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 267414,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.rear_three_quarter.png",
+          "review_state": "attached",
+          "sha256": "45a42b1737f99b28931e5ddcb6a7b45f99b9dfa8551eae1dc04661f75b4eff7d",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "view": "rear_three_quarter",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 284028,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.top.png",
+          "review_state": "attached",
+          "sha256": "a10ce2a2bea4b28f61c61cd6671badbd384797dd62e1d78a019b801f4ce73bd1",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "view": "top",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 250968,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.bottom.png",
+          "review_state": "attached",
+          "sha256": "deb397d59c167d5c521016ffd7c86e20c7da778720fa6ffc325af778f2f64f19",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "view": "bottom",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 533191,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.close_front_starboard.png",
+          "review_state": "attached",
+          "sha256": "81a480557d3fdb7a21a33bf14f8f2e30c87de081c0ab45b46bcc4dc49d5882be",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "target_bias": [
+            0.0,
+            0.08,
+            -0.18
+          ],
+          "view": "close_front_starboard",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 504087,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.close_rear_port.png",
+          "review_state": "attached",
+          "sha256": "54aad30612e75c4f7296c5430f1878abc51b6bfbc0a4392f56403a9241388e2d",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "target_bias": [
+            0.0,
+            0.08,
+            0.18
+          ],
+          "view": "close_rear_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 436077,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.close_starboard.png",
+          "review_state": "attached",
+          "sha256": "59cc93d2c6ace81c88db69d9c902344adc526fd2c6139cfdc616a053263ee1c4",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "view": "close_starboard",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 418110,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.close_port.png",
+          "review_state": "attached",
+          "sha256": "be323f4a92d74c682b8d7a47fe57f60bfa54a11b1a7a2a23c6781bbc769a76f7",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "view": "close_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 470424,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/gunboats/ship.concept.22.salve.close_top.png",
+          "review_state": "attached",
+          "sha256": "381d0bf35afd29cb802f1b118fb336f98416818d5832953e471d3b283e41c26d",
+          "source": [
+            "assets/blender/gunboats/ship.concept.22.salve.blend"
+          ],
+          "view": "close_top",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.5
+        },
+        {
+          "bytes": 488839,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
+          "framing": "near",
           "height": 512,
           "path": "assets/previews/gunboats/ship.concept.22.salve.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "1692c197e32036299a58c865be970f37e3ca087e2165266f3b25076388e51143",
+          "sha256": "f7593f432d40a5cccbf7194db7ddcf10f0891f7a5e7df80f7a835a86be4af51b",
           "source": [
             "assets/blender/gunboats/ship.concept.22.salve.blend"
           ],
@@ -2329,12 +2728,13 @@
           "width": 768
         },
         {
-          "bytes": 299354,
+          "bytes": 296713,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 512,
           "path": "assets/previews/gunboats/ship.concept.22.salve.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "6e227959733da27c9f2a697cb0964cafe6554a3851431d7c00fc4fb47931a8af",
+          "sha256": "b6b97f074ea182ec52ba7a5f4161eb7d4bf3ae682e3bad9d31b6958025afe43e",
           "source": [
             "assets/blender/gunboats/ship.concept.22.salve.blend"
           ],
@@ -2344,13 +2744,14 @@
           "width": 768
         },
         {
-          "bytes": 195584,
+          "bytes": 197117,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/gunboats/ship.concept.22.salve.debug_collision.png",
           "review_state": "attached",
-          "sha256": "f6f5dfa4b16d659c4f25abbe446293d48f0973ffc5bfe63d8168e70219975222",
+          "sha256": "6e4aaff02386bb021b00d89bab3322529a12db9a346c5130cebc9db1e0f880e7",
           "source": [
             "assets/blender/gunboats/ship.concept.22.salve.blend"
           ],
@@ -2361,13 +2762,14 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 192262,
+          "bytes": 193605,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/gunboats/ship.concept.22.salve.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "3345d2a15db51a4ef5fe366fbb9eb265764e18a65fb173f06fdb4fb8dec0fd64",
+          "sha256": "8ac63348c6ed71ec628ca9dbf542b47854e05535804927ef92abeb8e42fe2945",
           "source": [
             "assets/blender/gunboats/ship.concept.22.salve.blend"
           ],
@@ -2381,9 +2783,10 @@
           "anchor_labels": [
             "E0"
           ],
-          "bytes": 243690,
+          "bytes": 227309,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
+          "framing": "far",
           "hardpoint_labels": [
             "T0",
             "M0",
@@ -2396,7 +2799,7 @@
           "height": 480,
           "path": "assets/previews/gunboats/ship.concept.22.salve.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "792b11794357aa17d93b56e092c74cabaadeb225cb6d92f5599351aa787d85be",
+          "sha256": "83ca25050fb01a2d16de34717c75a13a7e2a22530e5f902a44cd5dd3be88ea0d",
           "source": [
             "assets/blender/gunboats/ship.concept.22.salve.blend"
           ],
@@ -2537,14 +2940,14 @@
           }
         ],
         "mesh_object_transforms_applied": true,
-        "separate_mesh_parts": 221,
+        "separate_mesh_parts": 233,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 25,
+        "unapplied_bevel_modifiers": 33,
         "unapplied_recess_boolean_modifiers": 6,
-        "unapplied_triangulate_modifiers": 221
+        "unapplied_triangulate_modifiers": 233
       },
-      "source_sha256": "d382182abbdc56b048f703a1852cbb57d62dc2f67c38fcd19844369b7e9f1a85",
+      "source_sha256": "128e90d5dc2c26635de40d571e063ef6fd1a861137b6962c01687bd568035849",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {

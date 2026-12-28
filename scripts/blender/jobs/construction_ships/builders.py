@@ -36,6 +36,7 @@ def build_werft_01(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="steel", bevel=0.07)
+        fc.bow_cap(ctx, lod, "HULL__BowProwCap", -27.6, -2.5, 2.6, 4.8, depth=1.6, mat="dark_steel", accent_mat="hazard")
 
         # Elevated clearly visible integrated bridge overlooking the gantry & fabrication bay!
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 7.4, 11.2, 6.45, 8.25, 3.0, 3.6, glass_mat="sensor", brow_mat="dark_steel", style="industrial")
@@ -109,12 +110,12 @@ def build_reparaturwerft_02(ctx):
         # Integrated angled repair-bay bridge visor.
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -12.6, -8.4, 4.25, 5.85, 2.8, 3.4, glass_mat="sensor", brow_mat="dark_steel")
 
-        # Forward armored work apron & hazard bumper for mobile hull repair docking.
+        # Forward armored work apron & sculpted prow cap for mobile hull repair docking.
         fc.loft(ctx, lod, "HULL__WorkApron", [
             fc.st(-26.8, -2.0, 1.38, 3.8, chamfer=0.65),
             fc.st(-22.2, -2.4, 1.48, 4.6, chamfer=0.75),
         ], mat="dark_steel", bevel=0.04)
-        fc.box(ctx, lod, "HULL__ApronBumper", (0.0, -1.1, -26.7), (7.6, 1.2, 1.3), mat="hazard", bevel=0.03)
+        fc.bow_cap(ctx, lod, "HULL__ApronCap", -26.8, -2.0, 1.38, 3.8, depth=1.2, mat="dark_steel", accent_mat="hazard")
 
         # Sculpted rust tool bolsters (U1/U2) + cylindrical spare-parts canisters + conduits.
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
@@ -162,10 +163,11 @@ def build_bergungswerft_03(ctx):
         # Integrated bridge visor sloping down toward the salvage jaw throat.
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -6.2, -2.0, 4.55, 6.08, 3.0, 3.6, glass_mat="sensor", brow_mat="dark_steel")
 
-        # Massive sculpted closed salvage pincer jaws (pure salvage ship silhouette!).
+        # Massive sculpted closed salvage pincer jaws with tapered armored tips!
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             jaw = [
-                fc.st(-27.4, -2.2, 1.6, 1.75, cx=side * 4.2, chamfer=0.48),
+                fc.prow_tip(-29.0, -1.9, 1.2, hx=0.55, cx=side * 4.0),
+                fc.st(-26.8, -2.2, 1.6, 1.75, cx=side * 4.3, chamfer=0.48),
                 fc.st(-21.5, -2.6, 2.4, 2.55, cx=side * 6.6, chamfer=0.68),
                 fc.st(-12.5, -2.8, 2.78, 2.95, cx=side * 7.6, chamfer=0.78),
                 fc.st(-3.0, -2.8, 2.85, 2.45, cx=side * 7.4, chamfer=0.68),
@@ -174,7 +176,7 @@ def build_bergungswerft_03(ctx):
             # Inner armored magnetic grapple jaws + hazard bumper teeth.
             fc.box(ctx, lod, f"HULL__JawTeeth{tag}", (side * 2.95, -0.3, -24.8), (1.35, 2.5, 4.6), mat="hazard", bevel=0.04)
             fc.cyl(ctx, lod, f"HULL__WinchDrum{tag}", (side * 6.7, 2.75, -14.5), 1.25, 3.0, mat="dark_steel", axis="X", segments=10)
-            # Bulky scrap-bunker stern sponsons with reinforcement ribs.
+            # Bulky scrap-bunker stern sponsons with properly fitted dark-steel reinforcement straps (zero chamfer clipping!).
             bunker = [
                 fc.st(4.5, -2.6, 3.4, 2.35, cx=side * 9.0, chamfer=0.62),
                 fc.st(16.0, -2.8, 4.1, 2.85, cx=side * 9.8, chamfer=0.72),
@@ -182,12 +184,20 @@ def build_bergungswerft_03(ctx):
             ]
             fc.loft(ctx, lod, f"HULL__ScrapBunker{tag}", bunker, mat="sand", bevel=0.05)
             if lod != "LOD2":
-                for zb, bt in ((9.0, "F"), (15.5, "M"), (21.5, "A")):
-                    fc.box(ctx, lod, f"HULL__BunkerRib{tag}_{bt}", (side * 9.6, 0.8, zb), (5.8, 6.2, 0.95), mat="dark_steel", bevel=0.02)
+                # Follow exact local bunker loft cross-section proudly (+0.18u) so no dark edge clips thinly along chamfer!
+                for zb, bx, by_lo, by_hi, bhx, bt in (
+                    (9.0, 9.31, -2.68, 3.67, 2.55, "F"),
+                    (15.5, 9.76, -2.79, 4.07, 2.83, "M"),
+                    (21.5, 9.05, -2.55, 3.48, 2.48, "A"),
+                ):
+                    fc.loft(ctx, lod, f"HULL__BunkerRib{tag}_{bt}", [
+                        fc.st(zb - 0.52, by_lo - 0.14, by_hi + 0.14, bhx + 0.18, cx=side * bx, chamfer=0.76),
+                        fc.st(zb + 0.52, by_lo - 0.14, by_hi + 0.14, bhx + 0.18, cx=side * bx, chamfer=0.76),
+                    ], mat="dark_steel", bevel=0.02)
 
-        # Dark armored salvage crusher throat between jaws.
-        fc.box(ctx, lod, "HULL__CrusherThroat", (0.0, -0.2, -13.6), (8.6, 3.6, 3.8), mat="dark_steel", bevel=0.04)
-        fc.conduit_pair(ctx, lod, "HULL__HydraulicLine", 5.8, 2.95, -11.0, 12.0, 0.34, mat="dark_steel", clamp_mat="hazard", clamps=4)
+        # Dark armored salvage crusher throat between jaws (narrowed cleanly inside jaw span).
+        fc.box(ctx, lod, "HULL__CrusherThroat", (0.0, -0.2, -13.6), (8.2, 3.4, 3.6), mat="dark_steel", bevel=0.04)
+        fc.conduit_pair(ctx, lod, "HULL__HydraulicLine", 5.2, 3.45, -11.0, 11.5, 0.32, mat="dark_steel", clamp_mat="hazard", clamps=4)
         fc.shrouded_engine_pair(ctx, lod, 4.8, 0.3, 27.0, 2.45, 6.4, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=12)
 
     fc.add_job_hardpoints(ctx, accent="hazard", scale=1.10)

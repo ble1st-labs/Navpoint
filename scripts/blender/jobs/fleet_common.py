@@ -67,6 +67,55 @@ def st(z: float, belly_y: float, top_y: float, hx: float, cx: float = 0.0, chamf
     return {"z": float(z), "cx": float(cx), "cy": float(cy), "hx": float(hx), "hy": float(hy), "chamfer": float(chamfer)}
 
 
+def prow_tip(z: float, belly_y: float, top_y: float, hx: float = 0.32, cx: float = 0.0) -> dict:
+    """Build a crisp tapered nose tip station so sleek ships end in a pointed/chiseled prow."""
+    mid_y = belly_y * 0.65 + top_y * 0.35
+    hy = max(0.16, min(0.45, (top_y - belly_y) * 0.16))
+    return {
+        "z": float(z),
+        "cx": float(cx),
+        "cy": float(mid_y),
+        "hx": float(hx),
+        "hy": float(hy),
+        "chamfer": float(min(hx * 0.45, hy * 0.45)),
+    }
+
+
+def bow_cap(
+    ctx,
+    lod: str,
+    name: str,
+    z_front: float,
+    belly_y: float,
+    top_y: float,
+    hx: float,
+    depth: float = 1.6,
+    mat: str = "dark_steel",
+    accent_mat: str | None = None,
+    cx: float = 0.0,
+):
+    """Sculpted beveled armored bow cap closing blunt industrial/carrier/tanker prows cleanly."""
+    mid_y = (belly_y + top_y) * 0.5
+    h = max(0.6, top_y - belly_y)
+    # Recessed overlap inside the hull nose tapering smoothly forward to a chamfered bumper cap.
+    cap_sections = [
+        st(z_front - depth, belly_y + h * 0.18, top_y - h * 0.18, max(0.55, hx * 0.68), cx=cx, chamfer=min(hx * 0.22, h * 0.16)),
+        st(z_front - depth * 0.35, belly_y + h * 0.06, top_y - h * 0.06, hx * 0.94, cx=cx, chamfer=min(hx * 0.25, h * 0.20)),
+        st(z_front + depth * 0.25, belly_y + h * 0.08, top_y - h * 0.08, hx * 0.92, cx=cx, chamfer=min(hx * 0.25, h * 0.20)),
+    ]
+    loft(ctx, lod, name, cap_sections, mat=mat, bevel=0.04)
+    if accent_mat and lod != "LOD2":
+        box(
+            ctx,
+            lod,
+            f"{name}__Trim",
+            (cx, mid_y, z_front - depth * 0.92),
+            (hx * 1.15, max(0.32, h * 0.22), max(0.30, depth * 0.28)),
+            mat=accent_mat,
+            bevel=0.015,
+        )
+
+
 def pick_sections(full: list[dict], lod: str, keep_lod1=None, keep_lod2=None) -> list[dict]:
     """Keep all hull stations so sockets/recesses keep exact contact across LODs."""
     return full

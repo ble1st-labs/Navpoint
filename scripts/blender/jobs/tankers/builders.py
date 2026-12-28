@@ -32,6 +32,9 @@ def build_aussenpostentank_23(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="rust", bevel=0.08)
+        # Sculpted armored bow cap + central refueling docking collar breaking up the previously blank monolithic bow!
+        fc.bow_cap(ctx, lod, "HULL__BowProwCap", -31.8, -2.5, 3.2, 4.4, depth=1.8, mat="dark_steel", accent_mat="hazard")
+        fc.ring(ctx, lod, "HULL__BowDockRing", (0.0, 0.35, -33.65), 1.65, 1.05, 0.55, mat="hazard", axis="Z", segments=12)
         fc.integrated_visor(ctx, lod, "HULL__BowVisor", -31.2, -28.8, 3.45, 5.45, 2.8, 3.6, glass_mat="sensor", brow_mat="dark_steel", style="industrial")
 
         # Signature tri-barrel pressure tanks — fully encased with armored end domes & dorsal shrouds!
@@ -77,7 +80,8 @@ def build_tanker_24(ctx):
     belly = -2.45
     # Integrated bow command crest (Y=4.42 at Z=-19..-13 for flush T0) + aft crest (Y=4.28 at Z=19..26 for flush T1)!
     hull = [
-        fc.st(-29.0, -1.75, 1.35, 1.85, chamfer=0.52),
+        fc.prow_tip(-31.2, -1.45, 0.95, hx=0.38),
+        fc.st(-28.4, -1.85, 1.55, 2.15, chamfer=0.58),
         fc.st(-22.0, belly, 3.05, 3.95, chamfer=0.92),
         fc.st(-19.0, belly, 4.42, 4.45, chamfer=1.02),  # integrated bow command glacis + flush T0 deck
         fc.st(-12.5, belly, 4.42, 4.65, chamfer=1.05),

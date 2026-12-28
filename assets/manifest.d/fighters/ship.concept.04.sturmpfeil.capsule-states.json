@@ -23,13 +23,13 @@
           "min": [
             -10.78654670715332,
             -1.0127999782562256,
-            -12.199999809265137
+            -13.399999618530273
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 114,
+        "contact_edges": 115,
         "contact_kind_counts": {
-          "embedded_volume": 16,
+          "embedded_volume": 17,
           "surface_contact": 2,
           "surface_intersection": 96
         },
@@ -51,7 +51,7 @@
           "min": [
             -10.800000190734863,
             -1.0127999782562256,
-            -12.199999809265137
+            -13.399999618530273
           ]
         },
         "connected_component_count": 1,
@@ -79,7 +79,7 @@
           "min": [
             -10.800000190734863,
             -0.9551999568939209,
-            -12.199999809265137
+            -13.399999618530273
           ]
         },
         "connected_component_count": 1,
@@ -137,6 +137,8 @@
       "LOD0__HULL__WingPort",
       "LOD0__HULL__WingPlateStbd",
       "LOD0__HULL__WingPlatePort",
+      "LOD0__HULL__RedLeadingStbd",
+      "LOD0__HULL__RedLeadingPort",
       "LOD0__HULL__BombIntakeCowlPort",
       "LOD0__HULL__BombIntakeThroatPort",
       "LOD0__HULL__BombIntakeCowlStbd",
@@ -151,10 +153,8 @@
       "LOD0__HULL__AftRadFinStbd_1",
       "LOD0__HULL__AftRadFinStbd_2",
       "LOD0__HULL__AftRadFinStbd_3",
-      "LOD0__HULL__RedLeadingPort",
       "LOD0__HULL__TailFinPort",
       "LOD0__HULL__TailTipPort",
-      "LOD0__HULL__RedLeadingStbd",
       "LOD0__HULL__TailFinStbd",
       "LOD0__HULL__TailTipStbd",
       "LOD0__HULL__EngShroudPort",
@@ -242,7 +242,7 @@
         "min": [
           -11.0,
           -1.399999976158142,
-          -13.050000190734863
+          -13.479999542236328
         ]
       },
       "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -266,7 +266,7 @@
         "min": [
           -11.0,
           -1.399999976158142,
-          -13.050000190734863
+          -13.479999542236328
         ]
       },
       "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -329,13 +329,13 @@
           "min": [
             -10.78654670715332,
             -1.0127999782562256,
-            -12.199999809265137
+            -13.399999618530273
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 103,
+        "contact_edges": 104,
         "contact_kind_counts": {
-          "embedded_volume": 16,
+          "embedded_volume": 17,
           "surface_intersection": 87
         },
         "disconnected_components": [],
@@ -356,7 +356,7 @@
           "min": [
             -10.800000190734863,
             -1.0127999782562256,
-            -12.199999809265137
+            -13.399999618530273
           ]
         },
         "connected_component_count": 1,
@@ -383,7 +383,7 @@
           "min": [
             -10.800000190734863,
             -0.9551999568939209,
-            -12.199999809265137
+            -13.399999618530273
           ]
         },
         "connected_component_count": 1,

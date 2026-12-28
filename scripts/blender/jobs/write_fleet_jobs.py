@@ -188,6 +188,55 @@ def make_standalone_capsule_job(group: str, ship_aid: str, display_name: str) ->
     }
 
 
+def ship_orbit_previews(group: str, aid: str) -> list[dict]:
+    """All-around far overview and tight near close-up preview set for every ship."""
+    return [
+        # Far / full-ship overview (360° + top + bottom)
+        {"path": f"assets/previews/{group}/{aid}.three_quarter.png", "view": "three_quarter"},
+        {"path": f"assets/previews/{group}/{aid}.side.png", "view": "side"},
+        {"path": f"assets/previews/{group}/{aid}.front.png", "view": "front"},
+        {"path": f"assets/previews/{group}/{aid}.rear.png", "view": "rear"},
+        {"path": f"assets/previews/{group}/{aid}.side_port.png", "view": "side_port"},
+        {"path": f"assets/previews/{group}/{aid}.rear_three_quarter.png", "view": "rear_three_quarter"},
+        {"path": f"assets/previews/{group}/{aid}.top.png", "view": "top"},
+        {"path": f"assets/previews/{group}/{aid}.bottom.png", "view": "bottom"},
+        # Near / tight close-ups (all sides + dorsal deck + capsule)
+        {"path": f"assets/previews/{group}/{aid}.close_front_starboard.png", "view": "close_front_starboard", "width": 768, "height": 512, "options": {"zoom": 0.48, "target_bias": [0.0, 0.08, -0.18]}},
+        {"path": f"assets/previews/{group}/{aid}.close_rear_port.png", "view": "close_rear_port", "width": 768, "height": 512, "options": {"zoom": 0.48, "target_bias": [0.0, 0.08, 0.18]}},
+        {"path": f"assets/previews/{group}/{aid}.close_starboard.png", "view": "close_starboard", "width": 768, "height": 512, "options": {"zoom": 0.48}},
+        {"path": f"assets/previews/{group}/{aid}.close_port.png", "view": "close_port", "width": 768, "height": 512, "options": {"zoom": 0.48}},
+        {"path": f"assets/previews/{group}/{aid}.close_top.png", "view": "close_top", "width": 768, "height": 512, "options": {"zoom": 0.50}},
+        {"path": f"assets/previews/{group}/{aid}.capsule_closeup.png", "view": "capsule_closeup", "width": 768, "height": 512, "options": {"focus_contains": "CAPSULE__"}},
+        # Capsule separation & debug proofs
+        {"path": f"assets/previews/{group}/{aid}.capsule_separated.png", "view": "capsule_separated", "width": 768, "height": 512},
+        {"path": f"assets/previews/{group}/{aid}.debug_collision.png", "view": "debug_collision"},
+        {"path": f"assets/previews/{group}/{aid}.debug_collision_separated.png", "view": "debug_collision_separated"},
+        {"path": f"assets/previews/{group}/{aid}.debug_hardpoints.png", "view": "debug_hardpoints"},
+    ]
+
+
+SHIP_REQUIRED_VIEWS = [
+    "three_quarter",
+    "side",
+    "front",
+    "rear",
+    "side_port",
+    "rear_three_quarter",
+    "top",
+    "bottom",
+    "close_front_starboard",
+    "close_rear_port",
+    "close_starboard",
+    "close_port",
+    "close_top",
+    "capsule_closeup",
+    "capsule_separated",
+    "debug_collision",
+    "debug_collision_separated",
+    "debug_hardpoints",
+]
+
+
 def make_job(group: str, spec: dict) -> dict:
     aid = spec["asset_id"]
     stem = aid.replace(".", "_")
@@ -282,15 +331,7 @@ def make_job(group: str, spec: dict) -> dict:
             "third_party_assets": [],
             "note": "Originale prozedurale Navpoint-Geometrie nach design.md, docs/ship-design-proposals.md, docs/escape-capsules.md und docs/ship-concepts.md.",
         },
-        "previews": [
-            {"path": f"assets/previews/{group}/{aid}.three_quarter.png", "view": "three_quarter"},
-            {"path": f"assets/previews/{group}/{aid}.side.png", "view": "side"},
-            {"path": f"assets/previews/{group}/{aid}.capsule_closeup.png", "view": "capsule_closeup", "width": 768, "height": 512, "options": {"focus_contains": "CAPSULE__"}},
-            {"path": f"assets/previews/{group}/{aid}.capsule_separated.png", "view": "capsule_separated", "width": 768, "height": 512},
-            {"path": f"assets/previews/{group}/{aid}.debug_collision.png", "view": "debug_collision"},
-            {"path": f"assets/previews/{group}/{aid}.debug_collision_separated.png", "view": "debug_collision_separated"},
-            {"path": f"assets/previews/{group}/{aid}.debug_hardpoints.png", "view": "debug_hardpoints"},
-        ],
+        "previews": ship_orbit_previews(group, aid),
         "runtime_prefix": f"assets/runtime/{group}/{aid}",
         "source_path": f"assets/blender/{group}/{aid}.blend",
         "validation": {
@@ -315,15 +356,7 @@ def make_job(group: str, spec: dict) -> dict:
                 "lod0_triangles": [lo, hi + budget_pad],
                 "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)",
             },
-            "required_views": [
-                "three_quarter",
-                "side",
-                "capsule_closeup",
-                "capsule_separated",
-                "debug_collision",
-                "debug_collision_separated",
-                "debug_hardpoints",
-            ],
+            "required_views": list(SHIP_REQUIRED_VIEWS),
             "debug_hardpoints": {"direction": spec.get("debug_direction", "-Z")},
         },
         "_filename": f"{stem}.json",
@@ -641,7 +674,7 @@ GROUPS: dict[str, list[dict]] = {
                 hp("ship.concept.16.tiefenjaeger", "Turret", 3, (8.05, 0.95, 11.0), mount="stbd"),
                 hp("ship.concept.16.tiefenjaeger", "Missile", 0, (-5.4, 1.45, 2.5)),
                 hp("ship.concept.16.tiefenjaeger", "Missile", 1, (5.4, 1.45, 2.5)),
-                hp("ship.concept.16.tiefenjaeger", "Utility", 0, (0.0, 3.58, -4.4), note="dorsal_fwd_sonar_landing_safe"),
+                hp("ship.concept.16.tiefenjaeger", "Utility", 0, (0.0, 3.58, -2.0), note="dorsal_fwd_sonar_landing_safe"),
                 hp("ship.concept.16.tiefenjaeger", "Utility", 1, (0.0, 2.72, 11.2), note="dorsal_aft_sonar_landing_safe"),
             ],
             "recesses": [
@@ -777,12 +810,12 @@ GROUPS: dict[str, list[dict]] = {
             "budget": [600, 5000],
             "hardpoints": [
                 hp("ship.concept.22.salve", "Turret", 0, (0.0, 1.92, 10.2)),
-                hp("ship.concept.22.salve", "Missile", 0, (-6.6, 0.78, -0.5)),
-                hp("ship.concept.22.salve", "Missile", 1, (6.6, 0.78, -0.5)),
-                hp("ship.concept.22.salve", "Missile", 2, (-7.6, 1.45, 3.2)),
-                hp("ship.concept.22.salve", "Missile", 3, (7.6, 1.45, 3.2)),
-                hp("ship.concept.22.salve", "Missile", 4, (-8.2, 2.15, 6.9)),
-                hp("ship.concept.22.salve", "Missile", 5, (8.2, 2.15, 6.9)),
+                hp("ship.concept.22.salve", "Missile", 0, (-7.85, 0.95, -0.5)),
+                hp("ship.concept.22.salve", "Missile", 1, (7.85, 0.95, -0.5)),
+                hp("ship.concept.22.salve", "Missile", 2, (-8.85, 1.58, 3.2)),
+                hp("ship.concept.22.salve", "Missile", 3, (8.85, 1.58, 3.2)),
+                hp("ship.concept.22.salve", "Missile", 4, (-9.35, 2.18, 6.9)),
+                hp("ship.concept.22.salve", "Missile", 5, (9.35, 2.18, 6.9)),
             ],
             "recesses": [
                 t_recess("salv_t0_deck", "ship.concept.22.salve.T.0", 1.22, depth=0.58),
@@ -889,7 +922,7 @@ GROUPS: dict[str, list[dict]] = {
             "budget": [900, 11200],
             "hardpoints": [
                 hp("ship.concept.26.landungsfalke", "Turret", 0, (0.0, 6.18, -24.0)),
-                hp("ship.concept.26.landungsfalke", "Turret", 1, (0.0, 5.65, 31.8)),
+                hp("ship.concept.26.landungsfalke", "Turret", 1, (0.0, 6.32, 31.8)),
                 hp("ship.concept.26.landungsfalke", "Turret", 2, (-14.45, -0.15, -12.0), mount="port"),
                 hp("ship.concept.26.landungsfalke", "Turret", 3, (14.45, -0.15, -12.0), mount="stbd"),
                 hp("ship.concept.26.landungsfalke", "Turret", 4, (-14.45, -0.15, 10.0), mount="port"),
@@ -925,8 +958,8 @@ GROUPS: dict[str, list[dict]] = {
                 hp("ship.concept.27.luftschild", "Fixed", 1, (5.2, 0.35, -26.5)),
                 hp("ship.concept.27.luftschild", "Turret", 0, (0.0, 3.70, -4.8)),
                 hp("ship.concept.27.luftschild", "Turret", 1, (0.0, 3.45, 23.5)),
-                hp("ship.concept.27.luftschild", "Turret", 2, (-6.2, 3.70, -14.0)),
-                hp("ship.concept.27.luftschild", "Turret", 3, (6.2, 3.70, -14.0)),
+                hp("ship.concept.27.luftschild", "Turret", 2, (-5.4, 3.70, -12.5)),
+                hp("ship.concept.27.luftschild", "Turret", 3, (5.4, 3.70, -12.5)),
                 hp("ship.concept.27.luftschild", "Turret", 4, (-11.15, 0.15, 4.0), mount="port"),
                 hp("ship.concept.27.luftschild", "Turret", 5, (11.15, 0.15, 4.0), mount="stbd"),
                 hp("ship.concept.27.luftschild", "Turret", 6, (-11.15, 0.15, 16.0), mount="port"),
@@ -966,8 +999,8 @@ GROUPS: dict[str, list[dict]] = {
                 hp("ship.concept.28.sturmgeleit", "Turret", 1, (7.2, 4.35, 21.8)),
                 hp("ship.concept.28.sturmgeleit", "Turret", 2, (-12.05, 0.45, 6.8), mount="port"),
                 hp("ship.concept.28.sturmgeleit", "Turret", 3, (12.05, 0.45, 6.8), mount="stbd"),
-                hp("ship.concept.28.sturmgeleit", "Turret", 4, (-6.8, 3.75, -14.5)),
-                hp("ship.concept.28.sturmgeleit", "Turret", 5, (6.8, 3.75, -14.5)),
+                hp("ship.concept.28.sturmgeleit", "Turret", 4, (-5.5, 3.75, -14.5)),
+                hp("ship.concept.28.sturmgeleit", "Turret", 5, (5.5, 3.75, -14.5)),
                 hp("ship.concept.28.sturmgeleit", "Missile", 0, (-10.0, 1.98, -4.0)),
                 hp("ship.concept.28.sturmgeleit", "Missile", 1, (10.0, 1.98, -4.0)),
                 hp("ship.concept.28.sturmgeleit", "Utility", 0, (0.0, 6.58, 5.2)),

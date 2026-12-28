@@ -21,7 +21,8 @@ def build_sturmpfeil_04(ctx):
     """04 Sturmpfeil (B): 24u sculpted fighter-bomber with forward-swept wings & quad engines."""
     belly = -0.95
     hull = [
-        fc.st(-12.2, -0.65, 0.38, 0.85, chamfer=0.24),
+        fc.prow_tip(-13.4, -0.55, 0.32, hx=0.22),
+        fc.st(-11.4, -0.75, 0.55, 1.15, chamfer=0.30),
         fc.st(-8.8, belly, 0.92, 2.35, chamfer=0.52),
         fc.st(-5.0, belly, 1.38, 3.35, chamfer=0.68),
         fc.st(2.5, belly, 1.46, 3.65, chamfer=0.72),
@@ -31,18 +32,20 @@ def build_sturmpfeil_04(ctx):
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="olive", bevel=0.05)
 
-        # Forward-swept sculpted fighter-bomber wings + layered upper armor strakes.
+        # Forward-swept sculpted fighter-bomber wings + layered upper armor strakes + swept red leading-edge strips!
         wing_pts = [(3.0, -0.8), (9.8, -4.4), (10.8, -1.6), (3.2, 5.6)]
         fc.mirror_prism(ctx, lod, "HULL__Wing", wing_pts, -0.05, 0.78, mat="olive", bevel=0.04)
         strake_pts = [(3.4, 0.2), (8.4, -2.5), (9.0, -0.8), (3.6, 4.0)]
         fc.mirror_prism(ctx, lod, "HULL__WingPlate", strake_pts, 0.36, 0.22, mat="steel", bevel=0.02)
+        # Swept red leading-edge stripes following the EXACT forward-sweep wing angle (flush on top, zero underside poke!).
+        lead_pts = [(3.2, -0.72), (9.65, -4.15), (9.95, -3.35), (3.45, 0.05)]
+        fc.mirror_prism(ctx, lod, "HULL__RedLeading", lead_pts, 0.37, 0.16, mat="red", bevel=0.015)
 
         # Heavy armored forward intakes & bomb-bay cheeks.
         fc.intake_pair(ctx, lod, "HULL__BombIntake", 2.45, -0.15, -9.2, -2.6, 1.45, 1.15, mat="steel", throat_mat="dark_steel")
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 3.55, 0.25, 3.8, 9.6, 0.58, 0.72, count=4, fin_mat="dark_steel", base_mat="steel")
 
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-            fc.box(ctx, lod, f"HULL__RedLeading{tag}", (side * 6.8, -0.02, -2.7), (5.2, 0.84, 0.65), mat="red", bevel=0.02)
             # Swept armored twin tail stabilizers.
             fc.loft(ctx, lod, f"HULL__TailFin{tag}", [
                 fc.st(7.2, 0.95, 1.65, 0.24, cx=side * 2.75, chamfer=0.08),
@@ -63,7 +66,8 @@ def build_pfeil_05(ctx):
     """05 Pfeil (U): 22u sculpted tube interceptor with wide shrouded nacelles & twin V-tails."""
     belly = -0.82
     hull = [
-        fc.st(-11.2, -0.52, 0.42, 0.62, chamfer=0.22),
+        fc.prow_tip(-12.2, -0.42, 0.30, hx=0.18),
+        fc.st(-10.2, -0.58, 0.52, 0.72, chamfer=0.24),
         fc.st(-7.5, belly, 0.92, 1.35, chamfer=0.45),
         fc.st(-2.0, belly, 1.18, 1.72, chamfer=0.55),
         fc.st(4.8, belly, 1.15, 1.65, chamfer=0.52),
@@ -78,10 +82,10 @@ def build_pfeil_05(ctx):
         fc.conduit_pair(ctx, lod, "HULL__FuelFeed", 3.9, 0.42, 1.8, 4.8, 0.18, mat="dark_steel", clamp_mat="hazard", clamps=2)
 
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-            # Sleeker tapered intake + ribbed engine nacelle + glowing nozzle.
+            # Matched 14-segment intake cone (radius_top=1.04 inset cleanly inside 1.12 body -> zero clipping triangles!).
             fc.cyl(ctx, lod, f"HULL__NacelleBody{tag}", (side * 6.85, 0.12, 3.6), 1.12, 8.6, mat="pearl", axis="Z", segments=14)
-            fc.cyl(ctx, lod, f"HULL__NacelleIntake{tag}", (side * 6.85, 0.12, -1.35), 0.72, 1.9, mat="dark_steel", axis="Z", segments=12, radius_top=1.12)
-            fc.cyl(ctx, lod, f"HULL__NacelleNozzle{tag}", (side * 6.85, 0.12, 8.5), 0.96, 1.9, mat="dark_steel", axis="Z", segments=12, radius_top=0.72)
+            fc.cyl(ctx, lod, f"HULL__NacelleIntake{tag}", (side * 6.85, 0.12, -1.45), 0.58, 1.75, mat="dark_steel", axis="Z", segments=14, radius_top=1.02)
+            fc.cyl(ctx, lod, f"HULL__NacelleNozzle{tag}", (side * 6.85, 0.12, 8.55), 0.94, 1.8, mat="dark_steel", axis="Z", segments=14, radius_top=0.68)
             fc.cyl(ctx, lod, f"HULL__NacelleGlow{tag}", (side * 6.85, 0.12, 9.45), 0.58, 0.34, mat="engine", axis="Z", segments=10)
             if lod != "LOD2":
                 for zb, bt in ((0.8, "F"), (3.6, "M"), (6.4, "A")):
@@ -107,7 +111,8 @@ def build_spaehpfeil_06(ctx):
     """06 Spähpfeil (G): 23u sleek Gleitform recon shell, giant single drive & sickle wings."""
     belly = -0.88
     hull = [
-        fc.st(-11.6, -0.52, 0.45, 0.88, chamfer=0.35),
+        fc.prow_tip(-12.8, -0.45, 0.35, hx=0.22),
+        fc.st(-10.8, -0.62, 0.65, 1.15, chamfer=0.42),
         fc.st(-7.6, belly, 1.22, 2.38, chamfer=0.88),
         fc.st(-5.0, belly, 1.48, 2.95, chamfer=1.02),
         fc.st(0.5, belly, 1.56, 3.25, chamfer=1.15),

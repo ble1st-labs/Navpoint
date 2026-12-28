@@ -264,6 +264,85 @@
       "view": "side"
     },
     {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.front.png",
+      "view": "front"
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.rear.png",
+      "view": "rear"
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.side_port.png",
+      "view": "side_port"
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.rear_three_quarter.png",
+      "view": "rear_three_quarter"
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.top.png",
+      "view": "top"
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.bottom.png",
+      "view": "bottom"
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.close_front_starboard.png",
+      "view": "close_front_starboard",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48,
+        "target_bias": [
+          0.0,
+          0.08,
+          -0.18
+        ]
+      }
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.close_rear_port.png",
+      "view": "close_rear_port",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48,
+        "target_bias": [
+          0.0,
+          0.08,
+          0.18
+        ]
+      }
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.close_starboard.png",
+      "view": "close_starboard",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48
+      }
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.close_port.png",
+      "view": "close_port",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48
+      }
+    },
+    {
+      "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.close_top.png",
+      "view": "close_top",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.5
+      }
+    },
+    {
       "path": "assets/previews/fighters/ship.concept.06.spaehpfeil.capsule_closeup.png",
       "view": "capsule_closeup",
       "width": 768,
@@ -421,6 +500,17 @@
     "required_views": [
       "three_quarter",
       "side",
+      "front",
+      "rear",
+      "side_port",
+      "rear_three_quarter",
+      "top",
+      "bottom",
+      "close_front_starboard",
+      "close_rear_port",
+      "close_starboard",
+      "close_port",
+      "close_top",
       "capsule_closeup",
       "capsule_separated",
       "debug_collision",

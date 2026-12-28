@@ -33,6 +33,61 @@
     {
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.three_quarter.png",
       "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.front.png",
+      "view": "front"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.rear.png",
+      "view": "rear"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.side_port.png",
+      "view": "side_port"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.rear_three_quarter.png",
+      "view": "rear_three_quarter"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.top.png",
+      "view": "top"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.bottom.png",
+      "view": "bottom"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.close_front_starboard.png",
+      "view": "close_front_starboard",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.55
+      }
+    },
+    {
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.close_rear_port.png",
+      "view": "close_rear_port",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.55
+      }
+    },
+    {
+      "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.close_top.png",
+      "view": "close_top",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.55
+      }
     }
   ],
   "runtime_prefix": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40",
@@ -115,7 +170,17 @@
       "source": "design.md mobile-first weapon budget (Core-M6 / A15)"
     },
     "required_views": [
-      "three_quarter"
+      "three_quarter",
+      "side",
+      "front",
+      "rear",
+      "side_port",
+      "rear_three_quarter",
+      "top",
+      "bottom",
+      "close_front_starboard",
+      "close_rear_port",
+      "close_top"
     ]
   }
 }

@@ -13,36 +13,36 @@
           "max": [
             34.07999801635742,
             26.474998474121094,
-            120.25800323486328
+            119.94000244140625
           ],
           "min": [
             -34.07999801635742,
-            -10.192800521850586,
-            -108.0
+            -8.850000381469727,
+            -114.5999984741211
           ]
         },
         "LOD1": {
           "max": [
             34.07999801635742,
             26.474998474121094,
-            120.25800323486328
+            119.94000244140625
           ],
           "min": [
             -34.07999801635742,
-            -9.804251670837402,
-            -108.0
+            -8.850000381469727,
+            -114.5999984741211
           ]
         },
         "LOD2": {
           "max": [
             33.45000076293945,
             26.474998474121094,
-            120.25800323486328
+            119.94000244140625
           ],
           "min": [
             -33.45000076293945,
-            -9.86520004272461,
-            -108.0
+            -8.850000381469727,
+            -114.5999984741211
           ]
         }
       },
@@ -71,6 +71,17 @@
       "previews": [
         "assets/previews/destroyers/ship.concept.27.luftschild.three_quarter.png",
         "assets/previews/destroyers/ship.concept.27.luftschild.side.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.front.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.rear.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.side_port.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.rear_three_quarter.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.top.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.bottom.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.close_front_starboard.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.close_rear_port.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.close_starboard.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.close_port.png",
+        "assets/previews/destroyers/ship.concept.27.luftschild.close_top.png",
         "assets/previews/destroyers/ship.concept.27.luftschild.capsule_closeup.png",
         "assets/previews/destroyers/ship.concept.27.luftschild.capsule_separated.png",
         "assets/previews/destroyers/ship.concept.27.luftschild.debug_collision.png",
@@ -85,9 +96,9 @@
       },
       "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
       "triangles": {
-        "LOD0": 10772,
-        "LOD1": 4856,
-        "LOD2": 3352
+        "LOD0": 11136,
+        "LOD1": 4976,
+        "LOD2": 3460
       }
     },
     {
@@ -103,36 +114,36 @@
           "max": [
             36.192481994628906,
             24.60900115966797,
-            118.7760009765625
+            118.45800018310547
           ],
           "min": [
             -36.192481994628906,
-            -10.652999877929688,
-            -105.0
+            -9.449999809265137,
+            -112.19999694824219
           ]
         },
         "LOD1": {
           "max": [
             36.192481994628906,
             24.60900115966797,
-            118.7760009765625
+            118.45800018310547
           ],
           "min": [
             -36.192481994628906,
-            -10.236698150634766,
-            -105.0
+            -9.449999809265137,
+            -112.19999694824219
           ]
         },
         "LOD2": {
           "max": [
             36.150001525878906,
             23.285999298095703,
-            118.7760009765625
+            118.45800018310547
           ],
           "min": [
             -36.150001525878906,
-            -10.302000045776367,
-            -105.0
+            -9.449999809265137,
+            -112.19999694824219
           ]
         }
       },
@@ -159,6 +170,17 @@
       "previews": [
         "assets/previews/destroyers/ship.concept.28.sturmgeleit.three_quarter.png",
         "assets/previews/destroyers/ship.concept.28.sturmgeleit.side.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.front.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.rear.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.side_port.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.rear_three_quarter.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.top.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.bottom.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.close_front_starboard.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.close_rear_port.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.close_starboard.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.close_port.png",
+        "assets/previews/destroyers/ship.concept.28.sturmgeleit.close_top.png",
         "assets/previews/destroyers/ship.concept.28.sturmgeleit.capsule_closeup.png",
         "assets/previews/destroyers/ship.concept.28.sturmgeleit.capsule_separated.png",
         "assets/previews/destroyers/ship.concept.28.sturmgeleit.debug_collision.png",
@@ -173,9 +195,9 @@
       },
       "source": "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend",
       "triangles": {
-        "LOD0": 10300,
-        "LOD1": 4560,
-        "LOD2": 3200
+        "LOD0": 10528,
+        "LOD1": 4604,
+        "LOD2": 3220
       }
     }
   ],
@@ -385,7 +407,7 @@
     "ship.concept.27.luftschild: LOD2 exported",
     "ship.concept.27.luftschild: strictly decreasing positive LOD triangle counts",
     "ship.concept.27.luftschild: primary output/content_hash",
-    "ship.concept.27.luftschild: LOD0 within job working budget (900, 17500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 10772 (graybox deviations are reported, not hidden)",
+    "ship.concept.27.luftschild: LOD0 within job working budget (900, 17500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 11136 (graybox deviations are reported, not hidden)",
     "ship.concept.27.luftschild: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.27.luftschild: collision is coarser than visible LOD0",
     "ship.concept.27.luftschild: job-required source assembly LOD0/HULL__MainBody",
@@ -1594,7 +1616,7 @@
     "ship.concept.27.luftschild/LOD2/escape_capsule_3: property source_path",
     "ship.concept.27.luftschild/LOD2/escape_capsule_3: property transform_source",
     "ship.concept.27.luftschild: exact per-asset preview set",
-    "ship.concept.27.luftschild: job-required preview views ['three_quarter', 'side', 'capsule_closeup', 'capsule_separated', 'debug_collision', 'debug_collision_separated', 'debug_hardpoints']",
+    "ship.concept.27.luftschild: job-required preview views ['three_quarter', 'side', 'front', 'rear', 'side_port', 'rear_three_quarter', 'top', 'bottom', 'close_front_starboard', 'close_rear_port', 'close_starboard', 'close_port', 'close_top', 'capsule_closeup', 'capsule_separated', 'debug_collision', 'debug_collision_separated', 'debug_hardpoints']",
     "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.three_quarter.png",
     "ship.concept.27.luftschild/preview/three_quarter: PNG exists",
     "ship.concept.27.luftschild/preview/three_quarter: PNG signature/IHDR",
@@ -1610,6 +1632,94 @@
     "ship.concept.27.luftschild/preview/side: optimized 8-bit RGB PNG without alpha",
     "ship.concept.27.luftschild/preview/side: PNG SHA-256 and byte size",
     "ship.concept.27.luftschild/preview/side: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.front.png",
+    "ship.concept.27.luftschild/preview/front: PNG exists",
+    "ship.concept.27.luftschild/preview/front: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/front: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/front: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/front: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/front: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.rear.png",
+    "ship.concept.27.luftschild/preview/rear: PNG exists",
+    "ship.concept.27.luftschild/preview/rear: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/rear: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/rear: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/rear: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/rear: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.side_port.png",
+    "ship.concept.27.luftschild/preview/side_port: PNG exists",
+    "ship.concept.27.luftschild/preview/side_port: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/side_port: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/side_port: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/side_port: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/side_port: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.rear_three_quarter.png",
+    "ship.concept.27.luftschild/preview/rear_three_quarter: PNG exists",
+    "ship.concept.27.luftschild/preview/rear_three_quarter: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/rear_three_quarter: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/rear_three_quarter: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/rear_three_quarter: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/rear_three_quarter: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.top.png",
+    "ship.concept.27.luftschild/preview/top: PNG exists",
+    "ship.concept.27.luftschild/preview/top: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/top: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/top: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/top: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/top: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.bottom.png",
+    "ship.concept.27.luftschild/preview/bottom: PNG exists",
+    "ship.concept.27.luftschild/preview/bottom: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/bottom: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/bottom: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/bottom: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/bottom: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.close_front_starboard.png",
+    "ship.concept.27.luftschild/preview/close_front_starboard: PNG exists",
+    "ship.concept.27.luftschild/preview/close_front_starboard: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/close_front_starboard: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/close_front_starboard: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/close_front_starboard: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/close_front_starboard: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.close_rear_port.png",
+    "ship.concept.27.luftschild/preview/close_rear_port: PNG exists",
+    "ship.concept.27.luftschild/preview/close_rear_port: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/close_rear_port: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/close_rear_port: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/close_rear_port: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/close_rear_port: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.close_starboard.png",
+    "ship.concept.27.luftschild/preview/close_starboard: PNG exists",
+    "ship.concept.27.luftschild/preview/close_starboard: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/close_starboard: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/close_starboard: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/close_starboard: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/close_starboard: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.close_port.png",
+    "ship.concept.27.luftschild/preview/close_port: PNG exists",
+    "ship.concept.27.luftschild/preview/close_port: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/close_port: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/close_port: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/close_port: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/close_port: PNG below 1 MiB review size",
+    "ship.concept.27.luftschild: normal preview excludes collision",
+    "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.close_top.png",
+    "ship.concept.27.luftschild/preview/close_top: PNG exists",
+    "ship.concept.27.luftschild/preview/close_top: PNG signature/IHDR",
+    "ship.concept.27.luftschild/preview/close_top: PNG dimensions match manifest",
+    "ship.concept.27.luftschild/preview/close_top: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.27.luftschild/preview/close_top: PNG SHA-256 and byte size",
+    "ship.concept.27.luftschild/preview/close_top: PNG below 1 MiB review size",
     "ship.concept.27.luftschild: normal preview excludes collision",
     "ship.concept.27.luftschild: preview view assets/previews/destroyers/ship.concept.27.luftschild.capsule_closeup.png",
     "ship.concept.27.luftschild/preview/capsule_closeup: PNG exists",
@@ -1841,7 +1951,7 @@
     "ship.concept.28.sturmgeleit: LOD2 exported",
     "ship.concept.28.sturmgeleit: strictly decreasing positive LOD triangle counts",
     "ship.concept.28.sturmgeleit: primary output/content_hash",
-    "ship.concept.28.sturmgeleit: LOD0 within job working budget (900, 16900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 10300 (graybox deviations are reported, not hidden)",
+    "ship.concept.28.sturmgeleit: LOD0 within job working budget (900, 16900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 10528 (graybox deviations are reported, not hidden)",
     "ship.concept.28.sturmgeleit: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.28.sturmgeleit: collision is coarser than visible LOD0",
     "ship.concept.28.sturmgeleit: job-required source assembly LOD0/HULL__MainBody",
@@ -2934,7 +3044,7 @@
     "ship.concept.28.sturmgeleit/LOD2/escape_capsule_3: property source_path",
     "ship.concept.28.sturmgeleit/LOD2/escape_capsule_3: property transform_source",
     "ship.concept.28.sturmgeleit: exact per-asset preview set",
-    "ship.concept.28.sturmgeleit: job-required preview views ['three_quarter', 'side', 'capsule_closeup', 'capsule_separated', 'debug_collision', 'debug_collision_separated', 'debug_hardpoints']",
+    "ship.concept.28.sturmgeleit: job-required preview views ['three_quarter', 'side', 'front', 'rear', 'side_port', 'rear_three_quarter', 'top', 'bottom', 'close_front_starboard', 'close_rear_port', 'close_starboard', 'close_port', 'close_top', 'capsule_closeup', 'capsule_separated', 'debug_collision', 'debug_collision_separated', 'debug_hardpoints']",
     "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.three_quarter.png",
     "ship.concept.28.sturmgeleit/preview/three_quarter: PNG exists",
     "ship.concept.28.sturmgeleit/preview/three_quarter: PNG signature/IHDR",
@@ -2950,6 +3060,94 @@
     "ship.concept.28.sturmgeleit/preview/side: optimized 8-bit RGB PNG without alpha",
     "ship.concept.28.sturmgeleit/preview/side: PNG SHA-256 and byte size",
     "ship.concept.28.sturmgeleit/preview/side: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.front.png",
+    "ship.concept.28.sturmgeleit/preview/front: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/front: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/front: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/front: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/front: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/front: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.rear.png",
+    "ship.concept.28.sturmgeleit/preview/rear: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/rear: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/rear: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/rear: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/rear: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/rear: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.side_port.png",
+    "ship.concept.28.sturmgeleit/preview/side_port: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/side_port: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/side_port: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/side_port: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/side_port: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/side_port: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.rear_three_quarter.png",
+    "ship.concept.28.sturmgeleit/preview/rear_three_quarter: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/rear_three_quarter: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/rear_three_quarter: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/rear_three_quarter: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/rear_three_quarter: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/rear_three_quarter: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.top.png",
+    "ship.concept.28.sturmgeleit/preview/top: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/top: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/top: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/top: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/top: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/top: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.bottom.png",
+    "ship.concept.28.sturmgeleit/preview/bottom: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/bottom: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/bottom: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/bottom: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/bottom: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/bottom: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.close_front_starboard.png",
+    "ship.concept.28.sturmgeleit/preview/close_front_starboard: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/close_front_starboard: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/close_front_starboard: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/close_front_starboard: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/close_front_starboard: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/close_front_starboard: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.close_rear_port.png",
+    "ship.concept.28.sturmgeleit/preview/close_rear_port: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/close_rear_port: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/close_rear_port: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/close_rear_port: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/close_rear_port: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/close_rear_port: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.close_starboard.png",
+    "ship.concept.28.sturmgeleit/preview/close_starboard: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/close_starboard: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/close_starboard: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/close_starboard: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/close_starboard: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/close_starboard: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.close_port.png",
+    "ship.concept.28.sturmgeleit/preview/close_port: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/close_port: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/close_port: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/close_port: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/close_port: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/close_port: PNG below 1 MiB review size",
+    "ship.concept.28.sturmgeleit: normal preview excludes collision",
+    "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.close_top.png",
+    "ship.concept.28.sturmgeleit/preview/close_top: PNG exists",
+    "ship.concept.28.sturmgeleit/preview/close_top: PNG signature/IHDR",
+    "ship.concept.28.sturmgeleit/preview/close_top: PNG dimensions match manifest",
+    "ship.concept.28.sturmgeleit/preview/close_top: optimized 8-bit RGB PNG without alpha",
+    "ship.concept.28.sturmgeleit/preview/close_top: PNG SHA-256 and byte size",
+    "ship.concept.28.sturmgeleit/preview/close_top: PNG below 1 MiB review size",
     "ship.concept.28.sturmgeleit: normal preview excludes collision",
     "ship.concept.28.sturmgeleit: preview view assets/previews/destroyers/ship.concept.28.sturmgeleit.capsule_closeup.png",
     "ship.concept.28.sturmgeleit/preview/capsule_closeup: PNG exists",
@@ -3002,28 +3200,28 @@
     "destroyers: exactly one referenced editable .blend per asset and no extras",
     "destroyers: no unreferenced/missing previews; extra=[], missing=[]",
     "git: branch name available",
-    "git: diff --check"
+    "git: diff --check",
+    "git: no simulation crate changes",
+    "git: no new binary files outside assets/: []",
+    "repository: no Blender backups/temp/caches: []"
   ],
   "device_tested": false,
   "errors": [
-    "destroyers: verification_files reference existing reports only: {'automated': 'assets/manifest.d/destroyers/verification.json', 'persistent_sources': 'assets/manifest.d/destroyers/source-verification.json', 'visual_self_review': 'assets/manifest.d/destroyers/visual-review.json'}",
-    "git: no simulation crate changes",
-    "git: no new binary files outside assets/: ['scripts/blender/jobs/__pycache__/capsules.cpython-314.pyc']",
-    "repository: no Blender backups/temp/caches: ['/home/gerd/Navpoint/scripts/blender/jobs/__pycache__']"
+    "destroyers: verification_files reference existing reports only: {'automated': 'assets/manifest.d/destroyers/verification.json', 'persistent_sources': 'assets/manifest.d/destroyers/source-verification.json', 'visual_self_review': 'assets/manifest.d/destroyers/visual-review.json'}"
   ],
   "group": "destroyers",
   "runtime_verified": false,
   "status": "failed",
   "triangle_summary": {
     "ship.concept.27.luftschild": {
-      "LOD0": 10772,
-      "LOD1": 4856,
-      "LOD2": 3352
+      "LOD0": 11136,
+      "LOD1": 4976,
+      "LOD2": 3460
     },
     "ship.concept.28.sturmgeleit": {
-      "LOD0": 10300,
-      "LOD1": 4560,
-      "LOD2": 3200
+      "LOD0": 10528,
+      "LOD1": 4604,
+      "LOD2": 3220
     }
   },
   "validator": "scripts/blender/validate.py",

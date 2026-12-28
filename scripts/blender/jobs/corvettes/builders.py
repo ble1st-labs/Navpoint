@@ -21,7 +21,8 @@ def build_kuestenschwarm_18(ctx):
     belly = -1.75
     # Smoothly integrated command crest rising to Y=3.85 at Z=3..11 (flush T0 deck!) + flat foredeck (Y=2.28 at Z=-11.5..-4.0 for T1)!
     hull = [
-        fc.st(-19.0, -1.15, 0.95, 1.75, chamfer=0.45),
+        fc.prow_tip(-20.6, -0.95, 0.72, hx=0.32),
+        fc.st(-18.2, -1.25, 1.15, 2.05, chamfer=0.50),
         fc.st(-12.5, belly, 2.28, 4.65, chamfer=0.88),  # flush bow T1 foredeck
         fc.st(-3.8, belly, 2.28, 6.25, chamfer=1.08),
         fc.st(2.2, belly, 3.85, 6.05, chamfer=1.15),   # integrated bridge crest + flush T0 deck
@@ -61,7 +62,8 @@ def build_kuestenspeer_19(ctx):
     belly = -1.25
     # Sleek needle spear with flush T0 deck (Y=1.78 at Z=3..10) & aft dorsal U0 bay!
     hull = [
-        fc.st(-18.2, -0.72, 0.52, 0.78, chamfer=0.24),
+        fc.prow_tip(-19.8, -0.58, 0.38, hx=0.22),
+        fc.st(-17.4, -0.82, 0.65, 1.05, chamfer=0.30),
         fc.st(-11.5, belly, 1.25, 2.05, chamfer=0.55),
         fc.st(-7.6, belly, 1.68, 2.85, chamfer=0.68),
         fc.st(-2.0, belly, 1.78, 3.55, chamfer=0.78),
@@ -103,7 +105,8 @@ def build_tarnessel_20(ctx):
     belly = -0.82
     # Razor-clean stealth flying-wing delta with chined facet spine rising gently to Y=1.65!
     hull = [
-        fc.st(-18.6, -0.42, 0.36, 0.92, chamfer=0.38),
+        fc.prow_tip(-20.2, -0.35, 0.25, hx=0.22),
+        fc.st(-17.6, -0.48, 0.48, 1.25, chamfer=0.42),
         fc.st(-10.5, belly, 1.15, 4.45, chamfer=0.95),
         fc.st(-1.0, belly, 1.65, 8.85, chamfer=1.22),   # integrated low stealth crest + flush T0/T1 deck
         fc.st(10.5, belly, 1.62, 10.65, chamfer=1.18),

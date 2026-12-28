@@ -29,16 +29,39 @@
   "capsule_interface": {
     "interface_id": "StandardBridgeCapsule.Interface.V1",
     "standalone_asset_id": "utility.escape_capsule.standard",
-    "origin": [0.0, 2.38, -1.6],
-    "anchor_direction": [0.0, 0.0, -1.0],
-    "preliminary_separation_direction": [0.0, 1.0, 0.0]
+    "origin": [
+      0.0,
+      2.38,
+      -1.6
+    ],
+    "anchor_direction": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "preliminary_separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ]
   },
   "capsule_review": {
     "anchor_id": "escape_capsule",
-    "separation_direction": [0.0, 1.0, 0.0],
+    "separation_direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
     "travel": 6.0,
-    "sample_fractions": [0.25, 0.5, 0.75, 1.0],
-    "required_separated_parts": ["SEPARATED__Bulkhead"]
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "required_separated_parts": [
+      "SEPARATED__Bulkhead"
+    ]
   },
   "simulation": {
     "path": "crates/simulation/src/definitions.rs",
@@ -70,11 +93,92 @@
       "view": "side"
     },
     {
+      "path": "assets/previews/m2_ships/ship.m2.standard.front.png",
+      "view": "front"
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.standard.rear.png",
+      "view": "rear"
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.standard.side_port.png",
+      "view": "side_port"
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.standard.rear_three_quarter.png",
+      "view": "rear_three_quarter"
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.standard.top.png",
+      "view": "top"
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.standard.bottom.png",
+      "view": "bottom"
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.standard.close_front_starboard.png",
+      "view": "close_front_starboard",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48,
+        "target_bias": [
+          0.0,
+          0.08,
+          -0.18
+        ]
+      }
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.standard.close_rear_port.png",
+      "view": "close_rear_port",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48,
+        "target_bias": [
+          0.0,
+          0.08,
+          0.18
+        ]
+      }
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.standard.close_starboard.png",
+      "view": "close_starboard",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48
+      }
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.standard.close_port.png",
+      "view": "close_port",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48
+      }
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.standard.close_top.png",
+      "view": "close_top",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.5
+      }
+    },
+    {
       "path": "assets/previews/m2_ships/ship.m2.standard.capsule_closeup.png",
       "view": "capsule_closeup",
       "width": 768,
       "height": 512,
-      "options": {"focus_contains": "CAPSULE__"}
+      "options": {
+        "focus_contains": "CAPSULE__"
+      }
     },
     {
       "path": "assets/previews/m2_ships/ship.m2.standard.capsule_separated.png",
@@ -105,48 +209,126 @@
         "id": "standard_fixed_forward",
         "kind": "FixedForward",
         "alternative_kinds": [],
-        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
-        "required_extras": ["transform_source", "source_path", "source_symbol", "simulation_definition", "firing_arc"],
-        "debug": {"label": "F0", "material": "debug_fixed"},
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition",
+          "firing_arc"
+        ],
+        "debug": {
+          "label": "F0",
+          "material": "debug_fixed"
+        },
         "socket": {
           "required": true,
           "scope": "BAY__standard_fixed_forward",
           "source_lod": "LOD0",
-          "runtime_lods": ["LOD0", "LOD1", "LOD2"],
-          "required_parts": ["__Backplate", "__Rail"],
-          "forbidden_parts": ["__Muzzle", "__Barrel", "__Weapon", "__Projectile"]
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "required_parts": [
+            "__Backplate",
+            "__Rail"
+          ],
+          "forbidden_parts": [
+            "__Muzzle",
+            "__Barrel",
+            "__Weapon",
+            "__Projectile"
+          ]
         }
       },
       {
         "id": "standard_external_fixed",
         "kind": "External",
         "alternative_kinds": [],
-        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
-        "required_extras": ["transform_source", "source_path", "source_symbol", "simulation_definition", "firing_arc"],
-        "debug": {"label": "F1", "material": "debug_fixed"},
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition",
+          "firing_arc"
+        ],
+        "debug": {
+          "label": "F1",
+          "material": "debug_fixed"
+        },
         "socket": {
           "required": true,
           "scope": "BAY__standard_external_fixed",
           "source_lod": "LOD0",
-          "runtime_lods": ["LOD0", "LOD1", "LOD2"],
-          "required_parts": ["__UniversalBay", "__LockRing"],
-          "forbidden_parts": ["__Muzzle", "__Barrel", "__Weapon", "__Projectile"]
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "required_parts": [
+            "__UniversalBay",
+            "__LockRing"
+          ],
+          "forbidden_parts": [
+            "__Muzzle",
+            "__Barrel",
+            "__Weapon",
+            "__Projectile"
+          ]
         }
       },
       {
         "id": "standard_rotating_turret",
         "kind": "RotatingTurret",
         "alternative_kinds": [],
-        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
-        "required_extras": ["transform_source", "source_path", "source_symbol", "simulation_definition", "firing_arc"],
-        "debug": {"label": "T0", "material": "debug_turret"},
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "required_extras": [
+          "transform_source",
+          "source_path",
+          "source_symbol",
+          "simulation_definition",
+          "firing_arc"
+        ],
+        "debug": {
+          "label": "T0",
+          "material": "debug_turret"
+        },
         "socket": {
           "required": true,
           "scope": "BAY__standard_rotating_turret",
           "source_lod": "LOD0",
-          "runtime_lods": ["LOD0", "LOD1", "LOD2"],
-          "required_parts": ["__SlewBearing", "__BayFloor"],
-          "forbidden_parts": ["__Muzzle", "__Barrel", "__Weapon", "__Projectile"]
+          "runtime_lods": [
+            "LOD0",
+            "LOD1",
+            "LOD2"
+          ],
+          "required_parts": [
+            "__SlewBearing",
+            "__BayFloor"
+          ],
+          "forbidden_parts": [
+            "__Muzzle",
+            "__Barrel",
+            "__Weapon",
+            "__Projectile"
+          ]
         }
       }
     ],
@@ -158,15 +340,32 @@
         "id": "escape_capsule",
         "role": "anchor",
         "parent": null,
-        "local_direction": [0.0, 0.0, -1.0],
-        "local_position": [0.0, 2.38, -1.6],
-        "local_rotation_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+        "local_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "local_position": [
+          0.0,
+          2.38,
+          -1.6
+        ],
+        "local_rotation_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
         "properties": {
           "anchor_type": "escape_capsule",
           "catalog_proposal": "StandardBridgeCapsule.Interface.V1",
           "debug_label": "E0",
           "debug_material": "debug_fixed",
-          "separation_direction": [0.0, 1.0, 0.0],
+          "separation_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
           "separation_status": "preliminary_graybox_review_not_simulation",
           "source_path": "docs/escape-capsules.md",
           "transform_source": "catalog_proposal"
@@ -178,50 +377,126 @@
         "id": "standard_turret_deck",
         "hardpoint_id": "standard_rotating_turret",
         "shape": "cylinder",
-        "center": [0.0, -0.10, 0.0],
+        "center": [
+          0.0,
+          -0.1,
+          0.0
+        ],
         "radius": 1.38,
         "depth": 0.62,
         "axis": "Y",
         "segments": 12,
-        "targets": ["HULL__MainBody"],
-        "lods": ["LOD0", "LOD1", "LOD2"]
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
       },
       {
         "id": "standard_capsule_bay",
         "anchor_id": "escape_capsule",
         "shape": "loft_z",
         "sections": [
-          {"z": -1.83, "hx": 0.845, "hy": 0.391, "cy": -0.221, "chamfer": 0.158},
-          {"z": -1.012, "hx": 1.267, "hy": 0.391, "cy": -0.221, "chamfer": 0.264},
-          {"z": 0.836, "hx": 1.267, "hy": 0.391, "cy": -0.221, "chamfer": 0.264},
-          {"z": 1.778, "hx": 0.887, "hy": 0.391, "cy": -0.221, "chamfer": 0.176}
+          {
+            "z": -1.83,
+            "hx": 0.845,
+            "hy": 0.391,
+            "cy": -0.221,
+            "chamfer": 0.158
+          },
+          {
+            "z": -1.012,
+            "hx": 1.267,
+            "hy": 0.391,
+            "cy": -0.221,
+            "chamfer": 0.264
+          },
+          {
+            "z": 0.836,
+            "hx": 1.267,
+            "hy": 0.391,
+            "cy": -0.221,
+            "chamfer": 0.264
+          },
+          {
+            "z": 1.778,
+            "hx": 0.887,
+            "hy": 0.391,
+            "cy": -0.221,
+            "chamfer": 0.176
+          }
         ],
-        "targets": ["HULL__MainBody"],
-        "lods": ["LOD0", "LOD1", "LOD2"]
+        "targets": [
+          "HULL__MainBody"
+        ],
+        "lods": [
+          "LOD0",
+          "LOD1",
+          "LOD2"
+        ]
       }
     ],
-    "forbidden_roles": ["mount", "muzzle", "pivot_*"],
+    "forbidden_roles": [
+      "mount",
+      "muzzle",
+      "pivot_*"
+    ],
     "required_parts": {
-      "LOD0": ["HULL__MainBody", "CAPSULE__", "BAY__"],
-      "LOD1": ["HULL__MainBody", "CAPSULE__", "BAY__"],
-      "LOD2": ["HULL__MainBody", "CAPSULE__", "BAY__"]
+      "LOD0": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD1": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ],
+      "LOD2": [
+        "HULL__MainBody",
+        "CAPSULE__",
+        "BAY__"
+      ]
     },
     "assembly_rules": [
-      {"type": "job_value", "path": "geometry.length", "value": 32.0}
+      {
+        "type": "job_value",
+        "path": "geometry.length",
+        "value": 32.0
+      }
     ],
     "budget": {
-      "lod0_triangles": [400, 6000],
+      "lod0_triangles": [
+        400,
+        6000
+      ],
       "source": "design.md §3.1 and §7.1 mobile-first budget (incl. integrated escape capsule)"
     },
     "required_views": [
       "three_quarter",
       "side",
+      "front",
+      "rear",
+      "side_port",
+      "rear_three_quarter",
+      "top",
+      "bottom",
+      "close_front_starboard",
+      "close_rear_port",
+      "close_starboard",
+      "close_port",
+      "close_top",
       "capsule_closeup",
       "capsule_separated",
       "debug_collision",
       "debug_collision_separated",
       "debug_hardpoints"
     ],
-    "debug_hardpoints": {"direction": "-Z"}
+    "debug_hardpoints": {
+      "direction": "-Z"
+    }
   }
 }
