@@ -10,6 +10,7 @@
         "status": "not_applicable"
       },
       "asset_id": "turret_pulse",
+      "capsule_states": null,
       "collision_objects": 2,
       "construction_objects": [],
       "debug_collection_separate": true,
@@ -39,7 +40,19 @@
       },
       "separate_mesh_parts": 30,
       "source": "assets/blender/reference/turret_pulse.blend",
-      "source_sha256": "4f31619084b298840ed4de98422487080a4b0ac483e3fe816ad7de5b7211ddb4",
+      "source_sha256": "f38285839a6b36148a72994ada726b1643c2a7120f5ba2e1f937dceb17b395db",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
       "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 30,
@@ -92,6 +105,7 @@
         "status": "not_applicable"
       },
       "asset_id": "weapon.turret_pulse_1.m",
+      "capsule_states": null,
       "collision_objects": 2,
       "construction_objects": [],
       "debug_collection_separate": true,
@@ -122,7 +136,19 @@
       },
       "separate_mesh_parts": 67,
       "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
-      "source_sha256": "29084021a6d586ecd9dd7826143ee546bd5718cff96586248b42fdeedd4cd13c",
+      "source_sha256": "81094ea548b8f6e3cdb7eaca4ac38469c2d405154dea478892fefc3ef786c228",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
       "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 67,
@@ -211,6 +237,7 @@
         "status": "not_applicable"
       },
       "asset_id": "weapon.turret_pulse_1.l",
+      "capsule_states": null,
       "collision_objects": 2,
       "construction_objects": [],
       "debug_collection_separate": true,
@@ -243,7 +270,19 @@
       },
       "separate_mesh_parts": 92,
       "source": "assets/blender/reference/weapon.turret_pulse_1.l.blend",
-      "source_sha256": "39ea07538c789b84ce599be5a0516b2cfdc936427100e22652ae65de7833919f",
+      "source_sha256": "f0bd91eca4293f9351ac35758de8756a8d32411d49cd7c613d4157f3d8a5ca25",
+      "state_part_names": {
+        "attached": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        },
+        "separated": {
+          "LOD0": [],
+          "LOD1": [],
+          "LOD2": []
+        }
+      },
       "unapplied_bevel_modifiers": 0,
       "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 92,
@@ -346,7 +385,7 @@
       }
     }
   ],
-  "blender_version": "5.2.3 LTS",
+  "blender_version": "5.2.6 LTS",
   "group": "reference",
   "sources_saved_during_check": false,
   "status": "passed"

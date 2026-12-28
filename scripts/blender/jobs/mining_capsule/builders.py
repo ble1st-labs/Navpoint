@@ -45,9 +45,10 @@ def _main_hull_sections() -> list[dict]:
 
 
 def _prong_sections(side: float) -> list[dict]:
-    """Catamaran prongs with recessed mounting pockets at miner_utility_0/1 (Y=2.08 -> 4.576 at 2.2x)."""
+    """Catamaran prongs with tapered armored nose tips & recessed mounting pockets at miner_utility_0/1."""
     return [
-        {"z": -24.2, "cx": side * 4.95, "cy": 0.64, "hx": 1.05, "hy": 1.43, "chamfer": 0.35},
+        {"z": -25.4, "cx": side * 4.95, "cy": 0.48, "hx": 0.35, "hy": 0.52, "chamfer": 0.16},
+        {"z": -23.8, "cx": side * 4.95, "cy": 0.64, "hx": 1.12, "hy": 1.43, "chamfer": 0.35},
         {"z": -21.0, "cx": side * 5.20, "cy": 0.74, "hx": 1.65, "hy": 1.79, "chamfer": 0.52},
         {"z": -14.5, "cx": side * 5.65, "cy": 0.94, "hx": 2.15, "hy": 2.09, "chamfer": 0.65},
         {"z": -4.0, "cx": side * 6.05, "cy": 0.75, "hx": 2.35, "hy": 1.55, "chamfer": 0.72},

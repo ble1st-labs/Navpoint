@@ -136,15 +136,15 @@
               "min": [
                 -26.06999969482422,
                 -8.10260009765625,
-                -60.720001220703125
+                -64.45120239257812
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 281,
+            "contact_edges": 283,
             "contact_kind_counts": {
               "embedded_volume": 10,
               "surface_contact": 10,
-              "surface_intersection": 261
+              "surface_intersection": 263
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -152,7 +152,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 137
+            "visible_parts": 139
           },
           "LOD1": {
             "base_bounds": {
@@ -164,15 +164,15 @@
               "min": [
                 -26.06999969482422,
                 -8.10260009765625,
-                -60.720001220703125
+                -64.45120239257812
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 215,
+            "contact_edges": 217,
             "contact_kind_counts": {
               "embedded_volume": 8,
               "surface_contact": 10,
-              "surface_intersection": 197
+              "surface_intersection": 199
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -180,7 +180,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 109
+            "visible_parts": 111
           },
           "LOD2": {
             "base_bounds": {
@@ -192,14 +192,14 @@
               "min": [
                 -26.06999969482422,
                 -7.858400344848633,
-                -60.720001220703125
+                -64.23999786376953
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 112,
+            "contact_edges": 113,
             "contact_kind_counts": {
               "surface_contact": 4,
-              "surface_intersection": 108
+              "surface_intersection": 109
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -207,7 +207,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 72
+            "visible_parts": 73
           }
         },
         "schema_version": 1,
@@ -224,7 +224,7 @@
           "min": [
             -26.149999618530273,
             -9.350000381469727,
-            -62.70000076293945
+            -64.53120422363281
           ]
         },
         "LOD0": {
@@ -236,7 +236,7 @@
           "min": [
             -26.06999969482422,
             -8.10260009765625,
-            -60.720001220703125
+            -64.45120239257812
           ]
         },
         "LOD1": {
@@ -248,7 +248,7 @@
           "min": [
             -26.06999969482422,
             -8.10260009765625,
-            -60.720001220703125
+            -64.45120239257812
           ]
         },
         "LOD2": {
@@ -260,7 +260,7 @@
           "min": [
             -26.06999969482422,
             -7.858400344848633,
-            -60.720001220703125
+            -64.23999786376953
           ]
         },
         "coordinate_system": "+Y up, -Z forward, +X right",
@@ -291,15 +291,15 @@
                 "min": [
                   -26.06999969482422,
                   -8.10260009765625,
-                  -60.720001220703125
+                  -64.45120239257812
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 281,
+              "contact_edges": 283,
               "contact_kind_counts": {
                 "embedded_volume": 10,
                 "surface_contact": 10,
-                "surface_intersection": 261
+                "surface_intersection": 263
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -307,7 +307,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 137
+              "visible_parts": 139
             },
             "LOD1": {
               "base_bounds": {
@@ -319,15 +319,15 @@
                 "min": [
                   -26.06999969482422,
                   -8.10260009765625,
-                  -60.720001220703125
+                  -64.45120239257812
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 215,
+              "contact_edges": 217,
               "contact_kind_counts": {
                 "embedded_volume": 8,
                 "surface_contact": 10,
-                "surface_intersection": 197
+                "surface_intersection": 199
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -335,7 +335,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 109
+              "visible_parts": 111
             },
             "LOD2": {
               "base_bounds": {
@@ -347,14 +347,14 @@
                 "min": [
                   -26.06999969482422,
                   -7.858400344848633,
-                  -60.720001220703125
+                  -64.23999786376953
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 112,
+              "contact_edges": 113,
               "contact_kind_counts": {
                 "surface_contact": 4,
-                "surface_intersection": 108
+                "surface_intersection": 109
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -362,7 +362,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 72
+              "visible_parts": 73
             }
           },
           "review_state": "attached",
@@ -411,6 +411,8 @@
           },
           "obstacle_parts": [
             "LOD0__HULL__MainBody",
+            "LOD0__HULL__BowProwCap",
+            "LOD0__HULL__BowProwCap__Trim",
             "LOD0__HULL__BridgeVisorBridgeDeck",
             "LOD0__HULL__BridgeVisorGlass",
             "LOD0__HULL__BridgeVisorBrow",
@@ -557,7 +559,7 @@
               "min": [
                 -26.149999618530273,
                 -9.350000381469727,
-                -62.70000076293945
+                -64.53120422363281
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -583,7 +585,7 @@
               "min": [
                 -26.149999618530273,
                 -9.350000381469727,
-                -62.70000076293945
+                -64.53120422363281
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -660,15 +662,15 @@
                 "min": [
                   -26.06999969482422,
                   -8.10260009765625,
-                  -60.720001220703125
+                  -64.45120239257812
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 182,
+              "contact_edges": 184,
               "contact_kind_counts": {
                 "embedded_volume": 10,
                 "surface_contact": 4,
-                "surface_intersection": 168
+                "surface_intersection": 170
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -676,7 +678,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 95
+              "visible_parts": 97
             },
             "LOD1": {
               "base_bounds": {
@@ -688,15 +690,15 @@
                 "min": [
                   -26.06999969482422,
                   -8.10260009765625,
-                  -60.720001220703125
+                  -64.45120239257812
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 139,
+              "contact_edges": 141,
               "contact_kind_counts": {
                 "embedded_volume": 7,
                 "surface_contact": 4,
-                "surface_intersection": 128
+                "surface_intersection": 130
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -704,7 +706,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 79
+              "visible_parts": 81
             },
             "LOD2": {
               "base_bounds": {
@@ -716,14 +718,14 @@
                 "min": [
                   -26.06999969482422,
                   -7.858400344848633,
-                  -60.720001220703125
+                  -64.23999786376953
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 76,
+              "contact_edges": 77,
               "contact_kind_counts": {
                 "surface_contact": 4,
-                "surface_intersection": 72
+                "surface_intersection": 73
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -731,7 +733,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 48
+              "visible_parts": 49
             }
           },
           "review_state": "separated",
@@ -786,10 +788,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/construction_ships/ship.concept.01.werft_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "beb873de0821241482b70a8b489fa00e8c462fa0e97f71a655269c061d3b313a",
+        "sha256": "e9265571e96159199cd0c4493218d8bd621c5ea5d5d548c925aaf86d8707c14b",
         "triangles": 48
       },
-      "content_hash": "5a0ac439829336dcab1858fd0fccc50a9b89d1ab433773e1815a2a6f68f75f24",
+      "content_hash": "bbe4d4307c921fd8b78f915b2157fc12d7ed19a0700f130243ab25e97af44b41",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -978,23 +980,23 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/construction_ships/ship.concept.01.werft.lod0.glb",
-          "sha256": "5a0ac439829336dcab1858fd0fccc50a9b89d1ab433773e1815a2a6f68f75f24",
-          "triangles": 7982,
-          "vertices": 4257
+          "sha256": "bbe4d4307c921fd8b78f915b2157fc12d7ed19a0700f130243ab25e97af44b41",
+          "triangles": 8182,
+          "vertices": 4361
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/construction_ships/ship.concept.01.werft.lod1.glb",
-          "sha256": "725710ee303cb21adc3828e6c722c93eb76c19d0c5511059fc2f54e268054bde",
-          "triangles": 3142,
-          "vertices": 1781
+          "sha256": "085531873a510baec6d8a4bfd763a19446fdfcfec679c8e346cdeda496e60684",
+          "triangles": 3198,
+          "vertices": 1813
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/construction_ships/ship.concept.01.werft.lod2.glb",
-          "sha256": "33ba60ed4efadc9efc763016c04ed02791fd941573dce67203864c83fea60d83",
-          "triangles": 2258,
-          "vertices": 1269
+          "sha256": "29bf4ed3e958f3d944504f5913c31eeb0cc77a195ae969fbf31c512b2e08ac3f",
+          "triangles": 2302,
+          "vertices": 1293
         }
       },
       "manifest_fragment": "assets/manifest.d/construction_ships/ship.concept.01.werft.asset.json",
@@ -1074,46 +1076,46 @@
       "output": "assets/runtime/construction_ships/ship.concept.01.werft.lod0.glb",
       "outputs": [
         {
-          "bytes": 472204,
+          "bytes": 484392,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/construction_ships/ship.concept.01.werft.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 40,
-          "sha256": "5a0ac439829336dcab1858fd0fccc50a9b89d1ab433773e1815a2a6f68f75f24",
+          "sha256": "bbe4d4307c921fd8b78f915b2157fc12d7ed19a0700f130243ab25e97af44b41",
           "source": "assets/blender/construction_ships/ship.concept.01.werft.blend",
-          "source_part_count": 137
+          "source_part_count": 139
         },
         {
-          "bytes": 196736,
+          "bytes": 199564,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/construction_ships/ship.concept.01.werft.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 40,
-          "sha256": "725710ee303cb21adc3828e6c722c93eb76c19d0c5511059fc2f54e268054bde",
+          "sha256": "085531873a510baec6d8a4bfd763a19446fdfcfec679c8e346cdeda496e60684",
           "source": "assets/blender/construction_ships/ship.concept.01.werft.blend",
-          "source_part_count": 109
+          "source_part_count": 111
         },
         {
-          "bytes": 147164,
+          "bytes": 149340,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/construction_ships/ship.concept.01.werft.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 33,
-          "sha256": "33ba60ed4efadc9efc763016c04ed02791fd941573dce67203864c83fea60d83",
+          "sha256": "29bf4ed3e958f3d944504f5913c31eeb0cc77a195ae969fbf31c512b2e08ac3f",
           "source": "assets/blender/construction_ships/ship.concept.01.werft.blend",
-          "source_part_count": 72
+          "source_part_count": 73
         },
         {
-          "bytes": 7728,
+          "bytes": 7724,
           "derivation": "separate coarse collision nodes; no join",
           "lod": "COLLISION",
           "path": "assets/runtime/construction_ships/ship.concept.01.werft_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 4,
-          "sha256": "beb873de0821241482b70a8b489fa00e8c462fa0e97f71a655269c061d3b313a",
+          "sha256": "e9265571e96159199cd0c4493218d8bd621c5ea5d5d548c925aaf86d8707c14b",
           "source": "assets/blender/construction_ships/ship.concept.01.werft.blend",
           "source_part_count": 4
         }
@@ -1121,12 +1123,13 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 279479,
+          "bytes": 277522,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.01.werft.three_quarter.png",
           "review_state": "attached",
-          "sha256": "34a192891b3ed109851952e7eaa15842e10087f6b3b53ab48a80624eb76731f4",
+          "sha256": "f62f9b85608d68b8a7f7242b62163bd8f6a9c66796cbe49abcfa4944305946bb",
           "source": [
             "assets/blender/construction_ships/ship.concept.01.werft.blend"
           ],
@@ -1136,12 +1139,13 @@
           "width": 640
         },
         {
-          "bytes": 237955,
+          "bytes": 235512,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.01.werft.side.png",
           "review_state": "attached",
-          "sha256": "b6e2eee588a736c8ed3ae09328cd239813027ea200c42d88af4aaad7b182c12f",
+          "sha256": "b3ca52b2fa6f480070b6aebc06f0488ff3d26f332a024a46f4b56d7015eeda77",
           "source": [
             "assets/blender/construction_ships/ship.concept.01.werft.blend"
           ],
@@ -1151,13 +1155,205 @@
           "width": 640
         },
         {
-          "bytes": 498443,
+          "bytes": 390275,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.front.png",
+          "review_state": "attached",
+          "sha256": "a8cf00f6d035d1ba5a7e150ed940b137e16c10ae252d2d55322502a44e13b5eb",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "view": "front",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 380745,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.rear.png",
+          "review_state": "attached",
+          "sha256": "b89d113288f3ae5a77d899297a487a0f2c2d50b8ab276924de1da9604e82fd5e",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "view": "rear",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 266169,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.side_port.png",
+          "review_state": "attached",
+          "sha256": "f4e33c567d6f9bad5de29cc475cbd249fbc0b6a022f277426fe661a4ba355117",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "view": "side_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 308251,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.rear_three_quarter.png",
+          "review_state": "attached",
+          "sha256": "5e958befec0ebc241ff34fa26cc36f51e28a1deee992bd8a283b67309962035e",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "view": "rear_three_quarter",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 291427,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.top.png",
+          "review_state": "attached",
+          "sha256": "4a54a9d8cb2ce0666b538cba5c20fb1fb5177e300fa745af591f00153ad303c3",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "view": "top",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 258697,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.bottom.png",
+          "review_state": "attached",
+          "sha256": "3d8310753638d88a56bd6d4994389e8272a2cfa5b919fbfb1f7bebb86ffb8234",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "view": "bottom",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 676650,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.close_front_starboard.png",
+          "review_state": "attached",
+          "sha256": "62238d154fabd742dc4b2082ea502effb6b40251dd70f73a1766594cfaa2b8c0",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "target_bias": [
+            0.0,
+            0.08,
+            -0.18
+          ],
+          "view": "close_front_starboard",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 626523,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.close_rear_port.png",
+          "review_state": "attached",
+          "sha256": "a70d2185b7d1735172eca546a58915334bdd202e01a8bb586329448dfc3868cf",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "target_bias": [
+            0.0,
+            0.08,
+            0.18
+          ],
+          "view": "close_rear_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 531148,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.close_starboard.png",
+          "review_state": "attached",
+          "sha256": "abc73c40902140254d23cc13efac10b4e8fc06c3956dc5cbe951252314934950",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "view": "close_starboard",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 513508,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.close_port.png",
+          "review_state": "attached",
+          "sha256": "a5c8924e74bb18c43e756b71e920873a4f66b1c3cc99e78174b836eaf3298e4a",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "view": "close_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 481094,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.01.werft.close_top.png",
+          "review_state": "attached",
+          "sha256": "1cf6f4929ae4254eca6c15564c791d92cb704e4ec684b8d18f8563066b46e94c",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.01.werft.blend"
+          ],
+          "view": "close_top",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.5
+        },
+        {
+          "bytes": 683137,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
+          "framing": "near",
           "height": 512,
           "path": "assets/previews/construction_ships/ship.concept.01.werft.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "7e7cf56006014de9e0c2d56876798850e1029c031a85a6a38abe94f2a2e0d9cb",
+          "sha256": "0d720c1bc49fe7f9b91f277e5dbe93140c1b2f2a7bb29cd051f235d6f3212e36",
           "source": [
             "assets/blender/construction_ships/ship.concept.01.werft.blend"
           ],
@@ -1167,12 +1363,13 @@
           "width": 768
         },
         {
-          "bytes": 366410,
+          "bytes": 362731,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 512,
           "path": "assets/previews/construction_ships/ship.concept.01.werft.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "07c6c5b25290e42955f58666bc153d5118b08f6b2b57196aa695d119f80f4c31",
+          "sha256": "8c597e0ee1c880a4bb447997fa8958de5a83929741debdfbfc7688372e596209",
           "source": [
             "assets/blender/construction_ships/ship.concept.01.werft.blend"
           ],
@@ -1182,13 +1379,14 @@
           "width": 768
         },
         {
-          "bytes": 199541,
+          "bytes": 202770,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.01.werft.debug_collision.png",
           "review_state": "attached",
-          "sha256": "6601fee66268227f41aa527ec830b88fa30e058f6742c6ad8c3b3ced7f4ae77f",
+          "sha256": "827a5f1080ee6892701d81c403c7d2cbeb51d4336c3bdb0710093f09fb8da3da",
           "source": [
             "assets/blender/construction_ships/ship.concept.01.werft.blend"
           ],
@@ -1199,13 +1397,14 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 196923,
+          "bytes": 200173,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.01.werft.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "a0d20a5307ee033b3911913ee834ed430bd5f527295d0fdeb33d519e404959cd",
+          "sha256": "f660fe1f0c05dcf5aa4eaffc6d05e08d458ccdbd3d6945ba3f854d2c70124f43",
           "source": [
             "assets/blender/construction_ships/ship.concept.01.werft.blend"
           ],
@@ -1221,9 +1420,10 @@
             "E1",
             "E2"
           ],
-          "bytes": 265961,
+          "bytes": 241873,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
+          "framing": "far",
           "hardpoint_labels": [
             "T0",
             "T1",
@@ -1235,7 +1435,7 @@
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.01.werft.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "0bb2095af57aa4493b4676b6d8b05f500f008cc8010db12c0721a4bad9aa7e39",
+          "sha256": "8a2c015aa896caf7c88ae9b1f0e7d2dc2453ea4aaecbfc3e31b452c526c98c4e",
           "source": [
             "assets/blender/construction_ships/ship.concept.01.werft.blend"
           ],
@@ -1492,14 +1692,14 @@
           }
         ],
         "mesh_object_transforms_applied": true,
-        "separate_mesh_parts": 375,
+        "separate_mesh_parts": 380,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 74,
+        "unapplied_bevel_modifiers": 76,
         "unapplied_recess_boolean_modifiers": 15,
-        "unapplied_triangulate_modifiers": 375
+        "unapplied_triangulate_modifiers": 380
       },
-      "source_sha256": "a28c697d686581af4dd72930f7d77198d7fe7963b3569ab3c86c33cac6a46a1a",
+      "source_sha256": "e72a43463b0c543dafee00d82edd4c599258f29a57cc09cf646bb1a647de85e1",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -1678,15 +1878,15 @@
               "min": [
                 -25.354999542236328,
                 -6.380000114440918,
-                -60.17000198364258
+                -61.758399963378906
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 281,
+            "contact_edges": 282,
             "contact_kind_counts": {
               "embedded_volume": 17,
               "surface_contact": 11,
-              "surface_intersection": 253
+              "surface_intersection": 254
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1694,7 +1894,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 138
+            "visible_parts": 139
           },
           "LOD1": {
             "base_bounds": {
@@ -1706,15 +1906,15 @@
               "min": [
                 -25.354999542236328,
                 -6.380000114440918,
-                -60.17000198364258
+                -61.758399963378906
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 215,
+            "contact_edges": 216,
             "contact_kind_counts": {
               "embedded_volume": 11,
               "surface_contact": 11,
-              "surface_intersection": 193
+              "surface_intersection": 194
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1722,7 +1922,7 @@
             "non_manifold_meshes": [],
             "semantic_errors": [],
             "status": "passed",
-            "visible_parts": 110
+            "visible_parts": 111
           },
           "LOD2": {
             "base_bounds": {
@@ -1734,7 +1934,7 @@
               "min": [
                 -25.354999542236328,
                 -6.380000114440918,
-                -60.17000198364258
+                -61.599998474121094
               ]
             },
             "connected_component_count": 1,
@@ -1767,7 +1967,7 @@
           "min": [
             -25.520000457763672,
             -7.920000076293945,
-            -60.250003814697266
+            -61.838401794433594
           ]
         },
         "LOD0": {
@@ -1779,7 +1979,7 @@
           "min": [
             -25.354999542236328,
             -6.380000114440918,
-            -60.17000198364258
+            -61.758399963378906
           ]
         },
         "LOD1": {
@@ -1791,7 +1991,7 @@
           "min": [
             -25.354999542236328,
             -6.380000114440918,
-            -60.17000198364258
+            -61.758399963378906
           ]
         },
         "LOD2": {
@@ -1803,7 +2003,7 @@
           "min": [
             -25.354999542236328,
             -6.380000114440918,
-            -60.17000198364258
+            -61.599998474121094
           ]
         },
         "coordinate_system": "+Y up, -Z forward, +X right",
@@ -1834,15 +2034,15 @@
                 "min": [
                   -25.354999542236328,
                   -6.380000114440918,
-                  -60.17000198364258
+                  -61.758399963378906
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 281,
+              "contact_edges": 282,
               "contact_kind_counts": {
                 "embedded_volume": 17,
                 "surface_contact": 11,
-                "surface_intersection": 253
+                "surface_intersection": 254
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1850,7 +2050,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 138
+              "visible_parts": 139
             },
             "LOD1": {
               "base_bounds": {
@@ -1862,15 +2062,15 @@
                 "min": [
                   -25.354999542236328,
                   -6.380000114440918,
-                  -60.17000198364258
+                  -61.758399963378906
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 215,
+              "contact_edges": 216,
               "contact_kind_counts": {
                 "embedded_volume": 11,
                 "surface_contact": 11,
-                "surface_intersection": 193
+                "surface_intersection": 194
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1878,7 +2078,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 110
+              "visible_parts": 111
             },
             "LOD2": {
               "base_bounds": {
@@ -1890,7 +2090,7 @@
                 "min": [
                   -25.354999542236328,
                   -6.380000114440918,
-                  -60.17000198364258
+                  -61.599998474121094
                 ]
               },
               "connected_component_count": 1,
@@ -1960,7 +2160,8 @@
             "LOD0__HULL__BridgeVisorBrow",
             "LOD0__HULL__BridgeVisorSensorBar",
             "LOD0__HULL__WorkApron",
-            "LOD0__HULL__ApronBumper",
+            "LOD0__HULL__ApronCap",
+            "LOD0__HULL__ApronCap__Trim",
             "LOD0__HULL__ToolBolsterPort",
             "LOD0__HULL__PartsCanisterPort",
             "LOD0__HULL__CanisterBandPort_F",
@@ -2085,7 +2286,7 @@
               "min": [
                 -25.520000457763672,
                 -7.920000076293945,
-                -60.250003814697266
+                -61.838401794433594
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -2112,7 +2313,7 @@
               "min": [
                 -25.520000457763672,
                 -7.920000076293945,
-                -60.250003814697266
+                -61.838401794433594
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -2196,15 +2397,15 @@
                 "min": [
                   -25.354999542236328,
                   -6.380000114440918,
-                  -60.17000198364258
+                  -61.758399963378906
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 143,
+              "contact_edges": 144,
               "contact_kind_counts": {
                 "embedded_volume": 11,
                 "surface_contact": 3,
-                "surface_intersection": 129
+                "surface_intersection": 130
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2212,7 +2413,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 82
+              "visible_parts": 83
             },
             "LOD1": {
               "base_bounds": {
@@ -2224,15 +2425,15 @@
                 "min": [
                   -25.354999542236328,
                   -6.380000114440918,
-                  -60.17000198364258
+                  -61.758399963378906
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 113,
+              "contact_edges": 114,
               "contact_kind_counts": {
                 "embedded_volume": 9,
                 "surface_contact": 3,
-                "surface_intersection": 101
+                "surface_intersection": 102
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2240,7 +2441,7 @@
               "non_manifold_meshes": [],
               "semantic_errors": [],
               "status": "passed",
-              "visible_parts": 70
+              "visible_parts": 71
             },
             "LOD2": {
               "base_bounds": {
@@ -2252,7 +2453,7 @@
                 "min": [
                   -25.354999542236328,
                   -6.380000114440918,
-                  -60.17000198364258
+                  -61.599998474121094
                 ]
               },
               "connected_component_count": 1,
@@ -2331,10 +2532,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/construction_ships/ship.concept.02.reparaturwerft_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "e43816c080138ae8757641435586fce34097ed9dbffda4c7f0ef823634a69c3c",
+        "sha256": "f75dfb89d4ad270ffab8c2236f374cf008d12c0247f26393dbfd68a424634de8",
         "triangles": 60
       },
-      "content_hash": "418f3d6a673ab1784dc346cdb01156745b8566539782a4e27e7d3bfb7a375ff5",
+      "content_hash": "6bea1a762f079464cc1b12069ba6179dcdbadf20d5959380a709c811ac8c9597",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -2523,23 +2724,23 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/construction_ships/ship.concept.02.reparaturwerft.lod0.glb",
-          "sha256": "418f3d6a673ab1784dc346cdb01156745b8566539782a4e27e7d3bfb7a375ff5",
-          "triangles": 8460,
-          "vertices": 4494
+          "sha256": "6bea1a762f079464cc1b12069ba6179dcdbadf20d5959380a709c811ac8c9597",
+          "triangles": 8616,
+          "vertices": 4574
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/construction_ships/ship.concept.02.reparaturwerft.lod1.glb",
-          "sha256": "29393112f54f23f4a3a23df49994a21f8d895fd03b7c3645ec6c0b87084f40d5",
-          "triangles": 3540,
-          "vertices": 1978
+          "sha256": "eac5fbe2b0c68e1575e5057b4cbe10be80d4d7d267aacec72656011daa3dfdec",
+          "triangles": 3584,
+          "vertices": 2002
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/construction_ships/ship.concept.02.reparaturwerft.lod2.glb",
-          "sha256": "d3e7477fffc35e29006d6e8f557755a2dbc3af174575754c390b1daabcb9cd46",
-          "triangles": 2396,
-          "vertices": 1330
+          "sha256": "d92ad5b2532b2b2d1cb4d7d3954e0430461145b63bc9a1847defd9579cda0baf",
+          "triangles": 2428,
+          "vertices": 1346
         }
       },
       "manifest_fragment": "assets/manifest.d/construction_ships/ship.concept.02.reparaturwerft.asset.json",
@@ -2635,35 +2836,35 @@
       "output": "assets/runtime/construction_ships/ship.concept.02.reparaturwerft.lod0.glb",
       "outputs": [
         {
-          "bytes": 491064,
+          "bytes": 500692,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/construction_ships/ship.concept.02.reparaturwerft.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 46,
-          "sha256": "418f3d6a673ab1784dc346cdb01156745b8566539782a4e27e7d3bfb7a375ff5",
+          "sha256": "6bea1a762f079464cc1b12069ba6179dcdbadf20d5959380a709c811ac8c9597",
           "source": "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend",
-          "source_part_count": 138
+          "source_part_count": 139
         },
         {
-          "bytes": 220516,
+          "bytes": 222704,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/construction_ships/ship.concept.02.reparaturwerft.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 46,
-          "sha256": "29393112f54f23f4a3a23df49994a21f8d895fd03b7c3645ec6c0b87084f40d5",
+          "sha256": "eac5fbe2b0c68e1575e5057b4cbe10be80d4d7d267aacec72656011daa3dfdec",
           "source": "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend",
-          "source_part_count": 110
+          "source_part_count": 111
         },
         {
-          "bytes": 160688,
+          "bytes": 162232,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/construction_ships/ship.concept.02.reparaturwerft.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 40,
-          "sha256": "d3e7477fffc35e29006d6e8f557755a2dbc3af174575754c390b1daabcb9cd46",
+          "sha256": "d92ad5b2532b2b2d1cb4d7d3954e0430461145b63bc9a1847defd9579cda0baf",
           "source": "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend",
           "source_part_count": 69
         },
@@ -2674,7 +2875,7 @@
           "path": "assets/runtime/construction_ships/ship.concept.02.reparaturwerft_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 5,
-          "sha256": "e43816c080138ae8757641435586fce34097ed9dbffda4c7f0ef823634a69c3c",
+          "sha256": "f75dfb89d4ad270ffab8c2236f374cf008d12c0247f26393dbfd68a424634de8",
           "source": "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend",
           "source_part_count": 5
         }
@@ -2682,12 +2883,13 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 264057,
+          "bytes": 262705,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.three_quarter.png",
           "review_state": "attached",
-          "sha256": "0a983e0da97d3e72dd157af41ec822da8fc3200acbf310425d1530e2722703b9",
+          "sha256": "1c311809cb0be3c245445e593cbd64e99be60bbb6c3be0a162d7fe70b63cd79a",
           "source": [
             "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
           ],
@@ -2697,12 +2899,13 @@
           "width": 640
         },
         {
-          "bytes": 229548,
+          "bytes": 227950,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.side.png",
           "review_state": "attached",
-          "sha256": "51cad2445e9e740db14b927c49babec9968e5404ab463c1946c3694b1076629e",
+          "sha256": "78fb9bae538c83cbb9e0342865dfd3a8f8e45e33b5d38a109ac32e8767924e68",
           "source": [
             "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
           ],
@@ -2712,13 +2915,205 @@
           "width": 640
         },
         {
-          "bytes": 582010,
+          "bytes": 330234,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.front.png",
+          "review_state": "attached",
+          "sha256": "96dbd9e7b3da53094302265e9701f2b903519b20f5651e42095e591115124733",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "view": "front",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 324372,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.rear.png",
+          "review_state": "attached",
+          "sha256": "d15f800c3f7dc5f3d50e244ab1dc65f0c7ee88ab143bf5e1b81a4c8656e327a0",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "view": "rear",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 257809,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.side_port.png",
+          "review_state": "attached",
+          "sha256": "1f20016f10f764b77d3aa2788d5cfecd18973792c334ba96f7b18d0d148911ae",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "view": "side_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 290386,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.rear_three_quarter.png",
+          "review_state": "attached",
+          "sha256": "3add6b31bea5bad7344b1eaf1fcf1a2663633afd331f6683e0077d39b6da634f",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "view": "rear_three_quarter",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 293285,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.top.png",
+          "review_state": "attached",
+          "sha256": "b77cf96fe672ef20d62dcc58e12283ec252ea993f7c3f37f57c5fdc46fd98ecd",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "view": "top",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 268709,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.bottom.png",
+          "review_state": "attached",
+          "sha256": "04fc839b7b72fedc59ce35f1011e3f776d69eaaf5ee86fdccc9350f713e3ef52",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "view": "bottom",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 613505,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.close_front_starboard.png",
+          "review_state": "attached",
+          "sha256": "a7e2103c8fb3e907b3377ab139bfd0afead4f51813d8fb024d667a02c8c29831",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "target_bias": [
+            0.0,
+            0.08,
+            -0.18
+          ],
+          "view": "close_front_starboard",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 575045,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.close_rear_port.png",
+          "review_state": "attached",
+          "sha256": "0bb7aaf7185ac5ab6aa58db2b267a1ee27cfa8b015d170e4e230959ac02665e2",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "target_bias": [
+            0.0,
+            0.08,
+            0.18
+          ],
+          "view": "close_rear_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 470421,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.close_starboard.png",
+          "review_state": "attached",
+          "sha256": "cb592f039afa930826378ffb1bfc7d4eb229da1f16041e16d5f01d7e6865ae77",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "view": "close_starboard",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 452398,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.close_port.png",
+          "review_state": "attached",
+          "sha256": "41b3b4991a35e5025260afdddb4637fa070efdd99cefbb051c561d00b44f82fa",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "view": "close_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 496922,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.close_top.png",
+          "review_state": "attached",
+          "sha256": "a99e1d963c0799b502b9caf6072859b89db210039fde9316335b3bdcee1432ad",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
+          ],
+          "view": "close_top",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.5
+        },
+        {
+          "bytes": 412850,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
+          "framing": "near",
           "height": 512,
           "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "46df8051d94e73c56dcb6d640ee90ffbbb8901863099de65ebfb8f0eab02efdd",
+          "sha256": "4c4260dfb71a9e09bfdbedc2df08d8d5fbaf6f79b33d007a2e2ad61ab365883f",
           "source": [
             "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
           ],
@@ -2728,12 +3123,13 @@
           "width": 768
         },
         {
-          "bytes": 344726,
+          "bytes": 342999,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 512,
           "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "253421989a6d02582fcb55f594dc59206ed7e14a7732823779e1c40d8bccd474",
+          "sha256": "8594d45c8355c6ae06315d232d1e53d5174e5bdb49f9c70a44f23f46828751f0",
           "source": [
             "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
           ],
@@ -2743,13 +3139,14 @@
           "width": 768
         },
         {
-          "bytes": 199794,
+          "bytes": 203344,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.debug_collision.png",
           "review_state": "attached",
-          "sha256": "f22a9077a9be9927909fb50b8d4ff745627d7346d8c593dcf772e9d2c481bbeb",
+          "sha256": "8ba4f7dcc07362ff1268a08841f4b6da816b4a5ee01955a2a372f78c4ee537a7",
           "source": [
             "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
           ],
@@ -2760,13 +3157,14 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 192719,
+          "bytes": 196979,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "de736133bd0a56f289900f95bef7c43d0307ddf575f18e5fc93a20a9a1570278",
+          "sha256": "b8c85ad77544286f46fb38d47a4d6a92255ab0ec7ea481d48c9b6f9c3c522387",
           "source": [
             "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
           ],
@@ -2783,9 +3181,10 @@
             "E2",
             "E3"
           ],
-          "bytes": 260071,
+          "bytes": 236203,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
+          "framing": "far",
           "hardpoint_labels": [
             "T0",
             "T1",
@@ -2797,7 +3196,7 @@
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.02.reparaturwerft.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "5999f5d020ff93a7c967ab88bd3b701e6a06b14a79fdeab422bba124d448dfb8",
+          "sha256": "c03035ab08a7c37b3c7512516a113fad7779a356a5fcf109177f7bb4fa419887",
           "source": [
             "assets/blender/construction_ships/ship.concept.02.reparaturwerft.blend"
           ],
@@ -3131,14 +3530,14 @@
           }
         ],
         "mesh_object_transforms_applied": true,
-        "separate_mesh_parts": 387,
+        "separate_mesh_parts": 389,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 71,
+        "unapplied_bevel_modifiers": 72,
         "unapplied_recess_boolean_modifiers": 21,
-        "unapplied_triangulate_modifiers": 387
+        "unapplied_triangulate_modifiers": 389
       },
-      "source_sha256": "8ae04f54c0bbc5287c3e421d26ea964b8927a41a9f84ca604bfd0b7192243958",
+      "source_sha256": "a49363fcb6cc19c584b33c6c6235818f7b8805a7f11ebc3b4f4b051f57670cac",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -3276,22 +3675,22 @@
           "LOD0": {
             "base_bounds": {
               "max": [
-                27.829999923706055,
+                28.0939998626709,
                 15.199399948120117,
                 66.8624038696289
               ],
               "min": [
-                -27.829999923706055,
+                -28.0939998626709,
                 -6.820000171661377,
-                -60.279998779296875
+                -63.79999923706055
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 205,
+            "contact_edges": 200,
             "contact_kind_counts": {
-              "embedded_volume": 26,
+              "embedded_volume": 25,
               "surface_contact": 10,
-              "surface_intersection": 169
+              "surface_intersection": 165
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -3304,22 +3703,22 @@
           "LOD1": {
             "base_bounds": {
               "max": [
-                27.829999923706055,
+                28.0939998626709,
                 15.199399948120117,
                 66.8624038696289
               ],
               "min": [
-                -27.829999923706055,
+                -28.0939998626709,
                 -6.820000171661377,
-                -60.279998779296875
+                -63.79999923706055
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 162,
+            "contact_edges": 159,
             "contact_kind_counts": {
-              "embedded_volume": 17,
+              "embedded_volume": 16,
               "surface_contact": 10,
-              "surface_intersection": 135
+              "surface_intersection": 133
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -3339,13 +3738,13 @@
               "min": [
                 -27.829999923706055,
                 -6.820000171661377,
-                -60.279998779296875
+                -63.79999923706055
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 77,
+            "contact_edges": 76,
             "contact_kind_counts": {
-              "embedded_volume": 4,
+              "embedded_volume": 3,
               "surface_contact": 4,
               "surface_intersection": 69
             },
@@ -3372,31 +3771,31 @@
           "min": [
             -28.15999984741211,
             -7.480000019073486,
-            -61.05000305175781
+            -63.880001068115234
           ]
         },
         "LOD0": {
           "max": [
-            27.829999923706055,
+            28.0939998626709,
             15.199399948120117,
             66.8624038696289
           ],
           "min": [
-            -27.829999923706055,
+            -28.0939998626709,
             -6.820000171661377,
-            -60.279998779296875
+            -63.79999923706055
           ]
         },
         "LOD1": {
           "max": [
-            27.829999923706055,
+            28.0939998626709,
             15.199399948120117,
             66.8624038696289
           ],
           "min": [
-            -27.829999923706055,
+            -28.0939998626709,
             -6.820000171661377,
-            -60.279998779296875
+            -63.79999923706055
           ]
         },
         "LOD2": {
@@ -3408,7 +3807,7 @@
           "min": [
             -27.829999923706055,
             -6.820000171661377,
-            -60.279998779296875
+            -63.79999923706055
           ]
         },
         "coordinate_system": "+Y up, -Z forward, +X right",
@@ -3432,22 +3831,22 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  27.829999923706055,
+                  28.0939998626709,
                   15.199399948120117,
                   66.8624038696289
                 ],
                 "min": [
-                  -27.829999923706055,
+                  -28.0939998626709,
                   -6.820000171661377,
-                  -60.279998779296875
+                  -63.79999923706055
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 205,
+              "contact_edges": 200,
               "contact_kind_counts": {
-                "embedded_volume": 26,
+                "embedded_volume": 25,
                 "surface_contact": 10,
-                "surface_intersection": 169
+                "surface_intersection": 165
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -3460,22 +3859,22 @@
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  27.829999923706055,
+                  28.0939998626709,
                   15.199399948120117,
                   66.8624038696289
                 ],
                 "min": [
-                  -27.829999923706055,
+                  -28.0939998626709,
                   -6.820000171661377,
-                  -60.279998779296875
+                  -63.79999923706055
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 162,
+              "contact_edges": 159,
               "contact_kind_counts": {
-                "embedded_volume": 17,
+                "embedded_volume": 16,
                 "surface_contact": 10,
-                "surface_intersection": 135
+                "surface_intersection": 133
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -3495,13 +3894,13 @@
                 "min": [
                   -27.829999923706055,
                   -6.820000171661377,
-                  -60.279998779296875
+                  -63.79999923706055
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 77,
+              "contact_edges": 76,
               "contact_kind_counts": {
-                "embedded_volume": 4,
+                "embedded_volume": 3,
                 "surface_contact": 4,
                 "surface_intersection": 69
               },
@@ -3680,7 +4079,7 @@
               "min": [
                 -28.15999984741211,
                 -7.480000019073486,
-                -61.05000305175781
+                -63.880001068115234
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -3706,7 +4105,7 @@
               "min": [
                 -28.15999984741211,
                 -7.480000019073486,
-                -61.05000305175781
+                -63.880001068115234
               ]
             },
             "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -3776,22 +4175,22 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  27.829999923706055,
+                  28.0939998626709,
                   14.520440101623535,
                   66.8624038696289
                 ],
                 "min": [
-                  -27.829999923706055,
+                  -28.0939998626709,
                   -6.820000171661377,
-                  -60.279998779296875
+                  -63.79999923706055
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 105,
+              "contact_edges": 100,
               "contact_kind_counts": {
-                "embedded_volume": 25,
+                "embedded_volume": 24,
                 "surface_contact": 4,
-                "surface_intersection": 76
+                "surface_intersection": 72
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -3804,22 +4203,22 @@
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  27.829999923706055,
+                  28.0939998626709,
                   14.520440101623535,
                   66.8624038696289
                 ],
                 "min": [
-                  -27.829999923706055,
+                  -28.0939998626709,
                   -6.820000171661377,
-                  -60.279998779296875
+                  -63.79999923706055
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 86,
+              "contact_edges": 83,
               "contact_kind_counts": {
-                "embedded_volume": 16,
+                "embedded_volume": 15,
                 "surface_contact": 4,
-                "surface_intersection": 66
+                "surface_intersection": 64
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -3839,13 +4238,13 @@
                 "min": [
                   -27.829999923706055,
                   -6.820000171661377,
-                  -60.279998779296875
+                  -63.79999923706055
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 41,
+              "contact_edges": 40,
               "contact_kind_counts": {
-                "embedded_volume": 4,
+                "embedded_volume": 3,
                 "surface_contact": 4,
                 "surface_intersection": 33
               },
@@ -3910,10 +4309,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/construction_ships/ship.concept.03.bergungswerft_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "db2a244f22fad2cbdbdee0cfb558e494c806d3f5ae6f13e991eb14cb5e572e38",
+        "sha256": "1d1c3f579f0184fc8b1bc770c63a119e26655c246dbbde61b2dbca9d5cedaf5e",
         "triangles": 48
       },
-      "content_hash": "e8be41128e2d81a4716b5891c13e3767c02d868d693ef7f8fbf0318252fff1c9",
+      "content_hash": "bd9e546ced0b1f90ce6742f46c01f8a27c915f917c3d1039f660c3a296dd434d",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -4102,23 +4501,23 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/construction_ships/ship.concept.03.bergungswerft.lod0.glb",
-          "sha256": "e8be41128e2d81a4716b5891c13e3767c02d868d693ef7f8fbf0318252fff1c9",
-          "triangles": 6598,
-          "vertices": 3513
+          "sha256": "bd9e546ced0b1f90ce6742f46c01f8a27c915f917c3d1039f660c3a296dd434d",
+          "triangles": 6982,
+          "vertices": 3705
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/construction_ships/ship.concept.03.bergungswerft.lod1.glb",
-          "sha256": "947cd78b9bf78aac2e1e2ed55f4d3fd36764ab7d492a21a5e8bd80bf25ccf662",
-          "triangles": 2778,
-          "vertices": 1563
+          "sha256": "3745f8e2cb7bfe7c1d52e9ef0b52f81bcd3e046f388ad60ab035293f46c8970a",
+          "triangles": 2906,
+          "vertices": 1627
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/construction_ships/ship.concept.03.bergungswerft.lod2.glb",
-          "sha256": "108723453a9e50b4a9a4acdda3ccbc32265c3f167af178aded5ef8a5ab13acac",
-          "triangles": 1946,
-          "vertices": 1083
+          "sha256": "c202e06cb2c0c3144c089ad0ef2668e029b5d5ea1d23048296dc889c2ea0f464",
+          "triangles": 1978,
+          "vertices": 1099
         }
       },
       "manifest_fragment": "assets/manifest.d/construction_ships/ship.concept.03.bergungswerft.asset.json",
@@ -4206,35 +4605,35 @@
       "output": "assets/runtime/construction_ships/ship.concept.03.bergungswerft.lod0.glb",
       "outputs": [
         {
-          "bytes": 394476,
+          "bytes": 416580,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/construction_ships/ship.concept.03.bergungswerft.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 40,
-          "sha256": "e8be41128e2d81a4716b5891c13e3767c02d868d693ef7f8fbf0318252fff1c9",
+          "sha256": "bd9e546ced0b1f90ce6742f46c01f8a27c915f917c3d1039f660c3a296dd434d",
           "source": "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend",
           "source_part_count": 111
         },
         {
-          "bytes": 180216,
+          "bytes": 186000,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/construction_ships/ship.concept.03.bergungswerft.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 40,
-          "sha256": "947cd78b9bf78aac2e1e2ed55f4d3fd36764ab7d492a21a5e8bd80bf25ccf662",
+          "sha256": "3745f8e2cb7bfe7c1d52e9ef0b52f81bcd3e046f388ad60ab035293f46c8970a",
           "source": "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend",
           "source_part_count": 91
         },
         {
-          "bytes": 134076,
+          "bytes": 135804,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/construction_ships/ship.concept.03.bergungswerft.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 34,
-          "sha256": "108723453a9e50b4a9a4acdda3ccbc32265c3f167af178aded5ef8a5ab13acac",
+          "sha256": "c202e06cb2c0c3144c089ad0ef2668e029b5d5ea1d23048296dc889c2ea0f464",
           "source": "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend",
           "source_part_count": 57
         },
@@ -4245,7 +4644,7 @@
           "path": "assets/runtime/construction_ships/ship.concept.03.bergungswerft_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 4,
-          "sha256": "db2a244f22fad2cbdbdee0cfb558e494c806d3f5ae6f13e991eb14cb5e572e38",
+          "sha256": "1d1c3f579f0184fc8b1bc770c63a119e26655c246dbbde61b2dbca9d5cedaf5e",
           "source": "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend",
           "source_part_count": 4
         }
@@ -4253,12 +4652,13 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 254485,
+          "bytes": 250430,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.three_quarter.png",
           "review_state": "attached",
-          "sha256": "c3d30eca27727694f25c404533c72e78fe7a4bd06662a40c4cd64e1043871cac",
+          "sha256": "95856d39113504572ef665b061b29c60cd3968958b8e0bf57d416173bdf3cbfb",
           "source": [
             "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
           ],
@@ -4268,12 +4668,13 @@
           "width": 640
         },
         {
-          "bytes": 222384,
+          "bytes": 220207,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.side.png",
           "review_state": "attached",
-          "sha256": "a3be0375cd0c732992085109371cc99da5b441725b254e9cbfc9626da544a992",
+          "sha256": "3d22808e54f722d0ac428a3dade35ab0d532ab7f4f2333b3b22c71ea98b52ae3",
           "source": [
             "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
           ],
@@ -4283,13 +4684,205 @@
           "width": 640
         },
         {
-          "bytes": 581649,
+          "bytes": 315246,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.front.png",
+          "review_state": "attached",
+          "sha256": "a1e00ce692d4015656dafb14ae586af54ee0a3f16c78f951e05cd71ce2afd3f2",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "view": "front",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 316623,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.rear.png",
+          "review_state": "attached",
+          "sha256": "e52ac7629c9afae16c151b4a86535149ec0e5bb96fe91b80b1f0df79af71df99",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "view": "rear",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 247864,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.side_port.png",
+          "review_state": "attached",
+          "sha256": "04ae2d162bfd87060925576dd4c8b10a916c9af314661a5fbe3c1f428fa094b2",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "view": "side_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 285584,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.rear_three_quarter.png",
+          "review_state": "attached",
+          "sha256": "e198ab31439d18d5a66237fba40f0641939d8e9485c4218f4b71d7b09c94b46f",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "view": "rear_three_quarter",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 283500,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.top.png",
+          "review_state": "attached",
+          "sha256": "e9eb71dc1da8d9a6557b7ac1eca97dc053ea4a6938e17e8b308bb7b6b9feb70b",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "view": "top",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 254829,
+          "collision_display": "not_included",
+          "framing": "far",
+          "height": 480,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.bottom.png",
+          "review_state": "attached",
+          "sha256": "ffd3a7c01d6dcc21992a07fbd0ca6ccd02e346161f04074a942fec88b2e02fd4",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "view": "bottom",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 640
+        },
+        {
+          "bytes": 568471,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.close_front_starboard.png",
+          "review_state": "attached",
+          "sha256": "70f1f02f7817daf7f87c47439570f328ab9d993189223cace5f5291b6792462e",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "target_bias": [
+            0.0,
+            0.08,
+            -0.18
+          ],
+          "view": "close_front_starboard",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 548504,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.close_rear_port.png",
+          "review_state": "attached",
+          "sha256": "76caea7aedb74c676fec3d48bbb948584fee08b0ef8ab4882553e2cf61fb4cd6",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "target_bias": [
+            0.0,
+            0.08,
+            0.18
+          ],
+          "view": "close_rear_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 441775,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.close_starboard.png",
+          "review_state": "attached",
+          "sha256": "b2a107e227d570f4d0e483398852394ac3ff93476487af1fd62e8a5a1baad771",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "view": "close_starboard",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 424251,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.close_port.png",
+          "review_state": "attached",
+          "sha256": "ab1565c99df2057eda869cb8f48badba512bd1fe124e286526d7f48141a85361",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "view": "close_port",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.48
+        },
+        {
+          "bytes": 445886,
+          "collision_display": "not_included",
+          "framing": "near",
+          "height": 512,
+          "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.close_top.png",
+          "review_state": "attached",
+          "sha256": "32dd196c6d822ef49fec5afd5c4436d8bc184c727b888a10e5d254c9252175f7",
+          "source": [
+            "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
+          ],
+          "view": "close_top",
+          "visible_hull_display": "runtime_materials",
+          "visible_state_geometry": "runtime_attached_lod0",
+          "width": 768,
+          "zoom": 0.5
+        },
+        {
+          "bytes": 666585,
           "collision_display": "not_included",
           "focus_contains": "CAPSULE__",
+          "framing": "near",
           "height": 512,
           "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.capsule_closeup.png",
           "review_state": "attached",
-          "sha256": "7985a56bf591bbff13c85e30feff93eba6a862eab867c010d4b1d58ecd3e030a",
+          "sha256": "7a45603fd2f706351f8e90793107fcd2db87d0af2c3021b47eb439e303c98329",
           "source": [
             "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
           ],
@@ -4299,12 +4892,13 @@
           "width": 768
         },
         {
-          "bytes": 328250,
+          "bytes": 323807,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 512,
           "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.capsule_separated.png",
           "review_state": "separated",
-          "sha256": "af889cc3a03d16bb14f8df56bd84ce65d710a5d918d301ee02b7624900cf9dc3",
+          "sha256": "540dcde104f3169e0c0a5ebdb6b165f0518de8594e603774529a03c91661f89a",
           "source": [
             "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
           ],
@@ -4314,13 +4908,14 @@
           "width": 768
         },
         {
-          "bytes": 201291,
+          "bytes": 200361,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.debug_collision.png",
           "review_state": "attached",
-          "sha256": "0a0e2fc0bed0191372a40e6b4e893d7867daaca473a0b448a3e02c5417433719",
+          "sha256": "3c63b94617ffa5265ed733cb2e0647bf83bcb96573797e18c72752d023c26981",
           "source": [
             "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
           ],
@@ -4331,13 +4926,14 @@
           "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
         },
         {
-          "bytes": 196813,
+          "bytes": 197099,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.debug_collision_separated.png",
           "review_state": "separated",
-          "sha256": "3cdf51f35863c37da99d74676fafdbb7a70b8a22af48ca0b0ad8e1b7a71109f7",
+          "sha256": "4f0bc85e470c45b5a393106fb9d985946a3021434cce3b97a143ada6a113f429",
           "source": [
             "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
           ],
@@ -4353,9 +4949,10 @@
             "E1",
             "E2"
           ],
-          "bytes": 255690,
+          "bytes": 234582,
           "collision_display": "not_included",
           "direction_arrows": "-Z",
+          "framing": "far",
           "hardpoint_labels": [
             "T0",
             "T1",
@@ -4367,7 +4964,7 @@
           "height": 480,
           "path": "assets/previews/construction_ships/ship.concept.03.bergungswerft.debug_hardpoints.png",
           "review_state": "attached",
-          "sha256": "ad06e5a456720ed3a4bd018780f64eb6a29bf6b1f10d1d3bee7ef82b50284b2d",
+          "sha256": "d5e1a6389ae177b57558133d0c8d557dcf8ad80ee1183a6ad9c5226a52756b4d",
           "source": [
             "assets/blender/construction_ships/ship.concept.03.bergungswerft.blend"
           ],
@@ -4631,7 +5228,7 @@
         "unapplied_recess_boolean_modifiers": 15,
         "unapplied_triangulate_modifiers": 316
       },
-      "source_sha256": "ba039cfc03234adc6d687a3f3c20762db6b997af6a84882c591b6fd1307e65c2",
+      "source_sha256": "435a68cf85bb2844aa20a304dac35a566ddd312e633a5809533e4a82c7e34a3e",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {

@@ -61,13 +61,13 @@
           "min": [
             -10.78654670715332,
             -1.0127999782562256,
-            -12.199999809265137
+            -13.399999618530273
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 114,
+        "contact_edges": 115,
         "contact_kind_counts": {
-          "embedded_volume": 16,
+          "embedded_volume": 17,
           "surface_contact": 2,
           "surface_intersection": 96
         },
@@ -89,7 +89,7 @@
           "min": [
             -10.800000190734863,
             -1.0127999782562256,
-            -12.199999809265137
+            -13.399999618530273
           ]
         },
         "connected_component_count": 1,
@@ -117,7 +117,7 @@
           "min": [
             -10.800000190734863,
             -0.9551999568939209,
-            -12.199999809265137
+            -13.399999618530273
           ]
         },
         "connected_component_count": 1,
@@ -149,7 +149,7 @@
       "min": [
         -11.0,
         -1.399999976158142,
-        -13.050000190734863
+        -13.479999542236328
       ]
     },
     "LOD0": {
@@ -161,7 +161,7 @@
       "min": [
         -10.78654670715332,
         -1.0127999782562256,
-        -12.199999809265137
+        -13.399999618530273
       ]
     },
     "LOD1": {
@@ -173,7 +173,7 @@
       "min": [
         -10.800000190734863,
         -1.0127999782562256,
-        -12.199999809265137
+        -13.399999618530273
       ]
     },
     "LOD2": {
@@ -185,7 +185,7 @@
       "min": [
         -10.800000190734863,
         -0.9551999568939209,
-        -12.199999809265137
+        -13.399999618530273
       ]
     },
     "coordinate_system": "+Y up, -Z forward, +X right",
@@ -216,13 +216,13 @@
             "min": [
               -10.78654670715332,
               -1.0127999782562256,
-              -12.199999809265137
+              -13.399999618530273
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 114,
+          "contact_edges": 115,
           "contact_kind_counts": {
-            "embedded_volume": 16,
+            "embedded_volume": 17,
             "surface_contact": 2,
             "surface_intersection": 96
           },
@@ -244,7 +244,7 @@
             "min": [
               -10.800000190734863,
               -1.0127999782562256,
-              -12.199999809265137
+              -13.399999618530273
             ]
           },
           "connected_component_count": 1,
@@ -272,7 +272,7 @@
             "min": [
               -10.800000190734863,
               -0.9551999568939209,
-              -12.199999809265137
+              -13.399999618530273
             ]
           },
           "connected_component_count": 1,
@@ -330,6 +330,8 @@
         "LOD0__HULL__WingPort",
         "LOD0__HULL__WingPlateStbd",
         "LOD0__HULL__WingPlatePort",
+        "LOD0__HULL__RedLeadingStbd",
+        "LOD0__HULL__RedLeadingPort",
         "LOD0__HULL__BombIntakeCowlPort",
         "LOD0__HULL__BombIntakeThroatPort",
         "LOD0__HULL__BombIntakeCowlStbd",
@@ -344,10 +346,8 @@
         "LOD0__HULL__AftRadFinStbd_1",
         "LOD0__HULL__AftRadFinStbd_2",
         "LOD0__HULL__AftRadFinStbd_3",
-        "LOD0__HULL__RedLeadingPort",
         "LOD0__HULL__TailFinPort",
         "LOD0__HULL__TailTipPort",
-        "LOD0__HULL__RedLeadingStbd",
         "LOD0__HULL__TailFinStbd",
         "LOD0__HULL__TailTipStbd",
         "LOD0__HULL__EngShroudPort",
@@ -435,7 +435,7 @@
           "min": [
             -11.0,
             -1.399999976158142,
-            -13.050000190734863
+            -13.479999542236328
           ]
         },
         "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -459,7 +459,7 @@
           "min": [
             -11.0,
             -1.399999976158142,
-            -13.050000190734863
+            -13.479999542236328
           ]
         },
         "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -522,13 +522,13 @@
             "min": [
               -10.78654670715332,
               -1.0127999782562256,
-              -12.199999809265137
+              -13.399999618530273
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 103,
+          "contact_edges": 104,
           "contact_kind_counts": {
-            "embedded_volume": 16,
+            "embedded_volume": 17,
             "surface_intersection": 87
           },
           "disconnected_components": [],
@@ -549,7 +549,7 @@
             "min": [
               -10.800000190734863,
               -1.0127999782562256,
-              -12.199999809265137
+              -13.399999618530273
             ]
           },
           "connected_component_count": 1,
@@ -576,7 +576,7 @@
             "min": [
               -10.800000190734863,
               -0.9551999568939209,
-              -12.199999809265137
+              -13.399999618530273
             ]
           },
           "connected_component_count": 1,
@@ -630,10 +630,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/fighters/ship.concept.04.sturmpfeil_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "9ea7c0b3c5e182da37f6a9d2c1f437edd822a4b02eff4588861c5e268dd09b6f",
+    "sha256": "258ddc19165f5ce3a48c52a3bd77f5240849ba9ccab28c2327aae52f41473227",
     "triangles": 24
   },
-  "content_hash": "00110601fc6971291f95c4ab17b3932c56298fb7d83e4bdc11a5ef7a3eb2a91a",
+  "content_hash": "57b3db83e7dfa5e849ae71310dcf9a75aa6e74474a5f5fe2ae6e9f2f9dc8dfb7",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -767,23 +767,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/ship.concept.04.sturmpfeil.lod0.glb",
-      "sha256": "00110601fc6971291f95c4ab17b3932c56298fb7d83e4bdc11a5ef7a3eb2a91a",
-      "triangles": 2732,
-      "vertices": 1480
+      "sha256": "57b3db83e7dfa5e849ae71310dcf9a75aa6e74474a5f5fe2ae6e9f2f9dc8dfb7",
+      "triangles": 2764,
+      "vertices": 1496
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/ship.concept.04.sturmpfeil.lod1.glb",
-      "sha256": "7a1e8002a14fe2c3508c4007038448977ec69bc044e0a12ee8b78543bfac10ab",
-      "triangles": 1196,
-      "vertices": 700
+      "sha256": "f1df8c8641523d8b8ca4bfd0a7b1179691d2f55915f4a4e8a5fac4a32bb1e80c",
+      "triangles": 1212,
+      "vertices": 708
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/ship.concept.04.sturmpfeil.lod2.glb",
-      "sha256": "1057e95de7bf75d3cc52bef91a7d1b03d87047a4053e1928a0f4918b7898a3a6",
-      "triangles": 880,
-      "vertices": 510
+      "sha256": "599ca1c540d8b958a7fb668f7df03732b8d5891f425055d1a3d4ca9af617490b",
+      "triangles": 896,
+      "vertices": 518
     }
   },
   "materials": {
@@ -846,46 +846,46 @@
   "output": "assets/runtime/fighters/ship.concept.04.sturmpfeil.lod0.glb",
   "outputs": [
     {
-      "bytes": 179724,
+      "bytes": 181932,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/fighters/ship.concept.04.sturmpfeil.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 19,
-      "sha256": "00110601fc6971291f95c4ab17b3932c56298fb7d83e4bdc11a5ef7a3eb2a91a",
+      "sha256": "57b3db83e7dfa5e849ae71310dcf9a75aa6e74474a5f5fe2ae6e9f2f9dc8dfb7",
       "source": "assets/blender/fighters/ship.concept.04.sturmpfeil.blend",
       "source_part_count": 57
     },
     {
-      "bytes": 86188,
+      "bytes": 87048,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/fighters/ship.concept.04.sturmpfeil.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 19,
-      "sha256": "7a1e8002a14fe2c3508c4007038448977ec69bc044e0a12ee8b78543bfac10ab",
+      "sha256": "f1df8c8641523d8b8ca4bfd0a7b1179691d2f55915f4a4e8a5fac4a32bb1e80c",
       "source": "assets/blender/fighters/ship.concept.04.sturmpfeil.blend",
       "source_part_count": 51
     },
     {
-      "bytes": 66936,
+      "bytes": 67796,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/fighters/ship.concept.04.sturmpfeil.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 16,
-      "sha256": "1057e95de7bf75d3cc52bef91a7d1b03d87047a4053e1928a0f4918b7898a3a6",
+      "sha256": "599ca1c540d8b958a7fb668f7df03732b8d5891f425055d1a3d4ca9af617490b",
       "source": "assets/blender/fighters/ship.concept.04.sturmpfeil.blend",
       "source_part_count": 35
     },
     {
-      "bytes": 4064,
+      "bytes": 4060,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/fighters/ship.concept.04.sturmpfeil_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "9ea7c0b3c5e182da37f6a9d2c1f437edd822a4b02eff4588861c5e268dd09b6f",
+      "sha256": "258ddc19165f5ce3a48c52a3bd77f5240849ba9ccab28c2327aae52f41473227",
       "source": "assets/blender/fighters/ship.concept.04.sturmpfeil.blend",
       "source_part_count": 2
     }
@@ -893,12 +893,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 221771,
+      "bytes": 218220,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.three_quarter.png",
       "review_state": "attached",
-      "sha256": "0a8217898d153743fb2c361218d649a4f50117da7db958d5dad7f5407f7236bb",
+      "sha256": "855816ad96c772a4aeb43d62e558d7a8860b2b496476112dd77f86562c36c1cd",
       "source": [
         "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
       ],
@@ -908,12 +909,13 @@
       "width": 640
     },
     {
-      "bytes": 212022,
+      "bytes": 209488,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.side.png",
       "review_state": "attached",
-      "sha256": "fa6a50fa571112258769624fc8e5a91df5378be75d59c5315ec0dc1352924552",
+      "sha256": "ee67842b8d19b1b7710c2bdb915ac71539c89f19dc600ee10ce67dd74a5e8a25",
       "source": [
         "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
       ],
@@ -923,13 +925,205 @@
       "width": 640
     },
     {
-      "bytes": 440410,
+      "bytes": 234510,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.front.png",
+      "review_state": "attached",
+      "sha256": "daa8761e9022619f85fbfa31e497fb5d08b3465669b305e64b681cc20f7000a3",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "front",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 236841,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.rear.png",
+      "review_state": "attached",
+      "sha256": "12f1e5c6e02a696850a100bd0556705efe93f2bfdb3748cc3d3c5b17ac904235",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "rear",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 237613,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.side_port.png",
+      "review_state": "attached",
+      "sha256": "1f3d032ec6cd9154666a15d515a7469688a30b7118de81983cb317c8927b3342",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "side_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 249990,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.rear_three_quarter.png",
+      "review_state": "attached",
+      "sha256": "e09ec7e0ac6e616458b7ec3d35c685ca0c508f3895d4de418faedb39ba805f88",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "rear_three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 280604,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.top.png",
+      "review_state": "attached",
+      "sha256": "deb470eafb8d66c604acbd6e474a076f2f36a831ffdc206e2585f5deb56dcb80",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 245996,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.bottom.png",
+      "review_state": "attached",
+      "sha256": "d727c3e71df4efe2e6ec91cdeb0be2414145d1f5f4807a3e34bd00f35a46e6c7",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "bottom",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 486781,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.close_front_starboard.png",
+      "review_state": "attached",
+      "sha256": "f76da7aa8c240c14ef4bfdc8834e983f79276260e260a54d1625b34cda58f51d",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "target_bias": [
+        0.0,
+        0.08,
+        -0.18
+      ],
+      "view": "close_front_starboard",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 436423,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.close_rear_port.png",
+      "review_state": "attached",
+      "sha256": "82fcb204d5cdf7bb998f87da490809a96bf59d92229a7d8644c2da57ea9f7be5",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "target_bias": [
+        0.0,
+        0.08,
+        0.18
+      ],
+      "view": "close_rear_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 393529,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.close_starboard.png",
+      "review_state": "attached",
+      "sha256": "792ed9e7f9226cadec30c31b841852f8178817a57f759f22898cb08b300af0fb",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "close_starboard",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 379721,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.close_port.png",
+      "review_state": "attached",
+      "sha256": "0615e7abe065db65373ebdebb095a54621b23cd69e84ad59fb3bdf04dca0c7a1",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "close_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 456555,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.close_top.png",
+      "review_state": "attached",
+      "sha256": "752e0ec21f9fc9afd367f954ef86f85450f62976d59ab609aca209032df67b4a",
+      "source": [
+        "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
+      ],
+      "view": "close_top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.5
+    },
+    {
+      "bytes": 438401,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
+      "framing": "near",
       "height": 512,
       "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "89f3690b9ab80a4bd39de166cd2b62aef0175963a1be4da7af2afd2783201380",
+      "sha256": "f7da7187e621fa365dc0fb2b5237b15e675a27b5737afa2347589dfb20ccad56",
       "source": [
         "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
       ],
@@ -939,12 +1133,13 @@
       "width": 768
     },
     {
-      "bytes": 285979,
+      "bytes": 281467,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 512,
       "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "ebbbb2e80d52d5d8a089273f7640cd9116eface3ec7a5935791d00b804159f0a",
+      "sha256": "6d3e1e484e26774483bf9d2a3c28ff4525595346d3c71e094380059f79e6b49a",
       "source": [
         "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
       ],
@@ -954,13 +1149,14 @@
       "width": 768
     },
     {
-      "bytes": 194698,
+      "bytes": 197102,
       "collision_display": "collision_only_edge_wire",
+      "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.debug_collision.png",
       "review_state": "attached",
-      "sha256": "fee22f7ae31be6da15c24b1b7fe27e9c43833cf13adba20691e9363421fb4a99",
+      "sha256": "9f2d87ea9c78a4faf27d7de382ed9a97690105ed3ffcfe7225fc95ba37be76d0",
       "source": [
         "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
       ],
@@ -971,13 +1167,14 @@
       "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
     },
     {
-      "bytes": 190862,
+      "bytes": 192412,
       "collision_display": "collision_only_edge_wire",
+      "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.debug_collision_separated.png",
       "review_state": "separated",
-      "sha256": "7ee0282f8e5f9d7c7b2df20be28f7b4f01b4b5ca712b4d0ec06ee9e7f6b1d785",
+      "sha256": "a5c5f66ab5b73dd0f691f35f5078b3ff9f65efdd23badfef9eae110d2ea09ce7",
       "source": [
         "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
       ],
@@ -991,9 +1188,10 @@
       "anchor_labels": [
         "E0"
       ],
-      "bytes": 224850,
+      "bytes": 220697,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
+      "framing": "far",
       "hardpoint_labels": [
         "F0",
         "F1",
@@ -1003,7 +1201,7 @@
       "height": 480,
       "path": "assets/previews/fighters/ship.concept.04.sturmpfeil.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "d50e1156a77220548047295ff9de6087ee49f643993c00aab1d687a7cc2af2b1",
+      "sha256": "6609e9069c5b703b24b95c8ad5c793a838bcad75d142abf1c2fbfa98bf900867",
       "source": [
         "assets/blender/fighters/ship.concept.04.sturmpfeil.blend"
       ],
@@ -1105,7 +1303,7 @@
     "unapplied_recess_boolean_modifiers": 3,
     "unapplied_triangulate_modifiers": 168
   },
-  "source_sha256": "50959531e07748635a5372447c810a5d7dd0919ccb011d33a7de911f9d1db112",
+  "source_sha256": "aaf02a781db41c14b95ba7d890e5e9f856d881c20d0679dd1ada92416a5c9ebc",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

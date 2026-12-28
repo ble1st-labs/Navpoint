@@ -5,6 +5,13 @@
     "turret_pulse_module"
   ],
   "anchors": [],
+  "assembly_audit": {
+    "asset_id": "turret_pulse",
+    "category": "weapon",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
   "asset_id": "turret_pulse",
   "bounds": {
     "COLLISION": {
@@ -58,6 +65,7 @@
     "coordinate_system": "+Y up, -Z forward, +X right",
     "units": "navpoint_world_units"
   },
+  "capsule_states": null,
   "category": "weapon",
   "collision": {
     "export_mode": "separate_*_collision.glb",
@@ -82,10 +90,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/reference/turret_pulse_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "60debaa3a64ee5a2b10fab407a17b82270ea9f1fa396f294dcba2b5f9c980aa3",
+    "sha256": "d13cc8a7ee9189b6127fc6262cd1dcc56a200b01ca3e6600b6b0d08140111c4a",
     "triangles": 28
   },
-  "content_hash": "750cf7b523c83730dad061c69d071f57bfbdf60ae4b1e8ed836b5811cc089b4c",
+  "content_hash": "b04e65cdd7d3b29b260176db8a8163d14468f08e969e5bb0fbc9efb5c6c3426e",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -113,21 +121,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/reference/turret_pulse.lod0.glb",
-      "sha256": "750cf7b523c83730dad061c69d071f57bfbdf60ae4b1e8ed836b5811cc089b4c",
+      "sha256": "b04e65cdd7d3b29b260176db8a8163d14468f08e969e5bb0fbc9efb5c6c3426e",
       "triangles": 312,
       "vertices": 176
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/reference/turret_pulse.lod1.glb",
-      "sha256": "d70d7da8023e702c796368e5c19cd60784e5e1b6724335961484e6c8450f23da",
+      "sha256": "db5a2ede2be12ea17110dc49b610f0675b7078e68e69101b70a37c85d300de87",
       "triangles": 224,
       "vertices": 128
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/reference/turret_pulse.lod2.glb",
-      "sha256": "5e084cf5d0762a4e797af5ba3ed6b495ecf947faa7b9c5caf2a8538207313285",
+      "sha256": "e2f88e5603e8008a6846090f05b59f08ebc376c7254820c8169a296455fb0088",
       "triangles": 100,
       "vertices": 60
     }
@@ -243,7 +251,7 @@
       "path": "assets/runtime/reference/turret_pulse.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 9,
-      "sha256": "750cf7b523c83730dad061c69d071f57bfbdf60ae4b1e8ed836b5811cc089b4c",
+      "sha256": "b04e65cdd7d3b29b260176db8a8163d14468f08e969e5bb0fbc9efb5c6c3426e",
       "source": "assets/blender/reference/turret_pulse.blend",
       "source_part_count": 11
     },
@@ -254,7 +262,7 @@
       "path": "assets/runtime/reference/turret_pulse.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 8,
-      "sha256": "d70d7da8023e702c796368e5c19cd60784e5e1b6724335961484e6c8450f23da",
+      "sha256": "db5a2ede2be12ea17110dc49b610f0675b7078e68e69101b70a37c85d300de87",
       "source": "assets/blender/reference/turret_pulse.blend",
       "source_part_count": 9
     },
@@ -265,7 +273,7 @@
       "path": "assets/runtime/reference/turret_pulse.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 5,
-      "sha256": "5e084cf5d0762a4e797af5ba3ed6b495ecf947faa7b9c5caf2a8538207313285",
+      "sha256": "e2f88e5603e8008a6846090f05b59f08ebc376c7254820c8169a296455fb0088",
       "source": "assets/blender/reference/turret_pulse.blend",
       "source_part_count": 5
     },
@@ -276,7 +284,7 @@
       "path": "assets/runtime/reference/turret_pulse_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "60debaa3a64ee5a2b10fab407a17b82270ea9f1fa396f294dcba2b5f9c980aa3",
+      "sha256": "d13cc8a7ee9189b6127fc6262cd1dcc56a200b01ca3e6600b6b0d08140111c4a",
       "source": "assets/blender/reference/turret_pulse.blend",
       "source_part_count": 2
     }
@@ -339,19 +347,186 @@
   ],
   "previews": [
     {
-      "bytes": 249755,
+      "bytes": 245939,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/reference/turret_pulse.three_quarter.png",
-      "sha256": "638f9039d7797d0479561547ce0f025756272cbe450ca9fcf2638ced57a9df82",
+      "review_state": "attached",
+      "sha256": "c11a715082accf4d654c56bf11e5a74149fd2d020f0cb4e0ece491abe1956ca7",
       "source": [
         "assets/blender/reference/turret_pulse.blend"
       ],
       "view": "three_quarter",
       "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
+    },
+    {
+      "bytes": 249967,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/turret_pulse.side.png",
+      "review_state": "attached",
+      "sha256": "d1f1a6182d1a7a523ca41580be93e061ed8fd9e25733c69238cbb69ea489b435",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 347311,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/turret_pulse.front.png",
+      "review_state": "attached",
+      "sha256": "b318cf343eca707205d3488cce65355b795ad7ec122305ef06d72889d2f6e5d1",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend"
+      ],
+      "view": "front",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 329359,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/turret_pulse.rear.png",
+      "review_state": "attached",
+      "sha256": "71a8662c9f74c9beac18e3808f5f2ec4fd37358ed5b7ffac9d3cfe6e498716ac",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend"
+      ],
+      "view": "rear",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 292593,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/turret_pulse.side_port.png",
+      "review_state": "attached",
+      "sha256": "e44c0d88ded1a180551aa46742152fde2ce08e7f52ef696534040ac477a50d52",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend"
+      ],
+      "view": "side_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 278121,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/turret_pulse.rear_three_quarter.png",
+      "review_state": "attached",
+      "sha256": "2d314d6b6c7933b0c70a72bd5dc6b58af035d1d32d7f3e5a6360ae7d48574315",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend"
+      ],
+      "view": "rear_three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 276694,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/turret_pulse.top.png",
+      "review_state": "attached",
+      "sha256": "6b55bdc0a84c1f0253805c1213184d69ccd1e4ec682c4a82dc83c71b036fa25b",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend"
+      ],
+      "view": "top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 254308,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/turret_pulse.bottom.png",
+      "review_state": "attached",
+      "sha256": "b230eacd497e8645a0af97aa2b2eb6a95e5060fe67b818da47b4622d7b2d2b12",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend"
+      ],
+      "view": "bottom",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 539383,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/reference/turret_pulse.close_front_starboard.png",
+      "review_state": "attached",
+      "sha256": "8cb3621de70f9774dd4398daa3876c5b81e4a2d72d5bf4eac41af787c4f24811",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend"
+      ],
+      "view": "close_front_starboard",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
+    },
+    {
+      "bytes": 500783,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/reference/turret_pulse.close_rear_port.png",
+      "review_state": "attached",
+      "sha256": "a25e6ebc60cac8cbe7fddf839b946f01dd82099f8b114a236200fb4727ad0a97",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend"
+      ],
+      "view": "close_rear_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
+    },
+    {
+      "bytes": 419475,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/reference/turret_pulse.close_top.png",
+      "review_state": "attached",
+      "sha256": "d5f215b09582db8f133478fb97e0aba8e44c75c2bfa7bc24824cfa2afd45ad71",
+      "source": [
+        "assets/blender/reference/turret_pulse.blend"
+      ],
+      "view": "close_top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
     }
   ],
+  "recess_audit": [],
   "schema_version": 1,
   "simulation_note": "Canonical existing M2 identity is turret_pulse; weapon.turret_pulse_1.s is an alias. These references do not integrate or runtime-verify this new graybox GLB.",
   "simulation_refs": [
@@ -365,13 +540,10 @@
       "COL__turret_pulse__Base",
       "COL__turret_pulse__Cupola"
     ],
+    "construction_objects": [],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
     "frames": [
-      {
-        "name": "ASSET__turret_pulse",
-        "role": "asset_root"
-      },
       {
         "name": "ASSET__turret_pulse",
         "role": "asset_root"
@@ -398,9 +570,10 @@
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 0,
+    "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 30
   },
-  "source_sha256": "4f31619084b298840ed4de98422487080a4b0ac483e3fe816ad7de5b7211ddb4",
+  "source_sha256": "f38285839a6b36148a72994ada726b1643c2a7120f5ba2e1f937dceb17b395db",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

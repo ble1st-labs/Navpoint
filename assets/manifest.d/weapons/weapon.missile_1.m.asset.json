@@ -86,10 +86,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/weapon.missile_1.m_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "56f6873102fb92c184b685a6bdb5410bd3d77027027fa04b0a5206df646b36e3",
+    "sha256": "f780615c5101c3da2128966ab78ccc4f2890aee167b060a1f1d45859a1eee92b",
     "triangles": 40
   },
-  "content_hash": "c98d47ec20ccc262e8586bddfc3c341932f80eee8b35a9131c4697491ecd1edb",
+  "content_hash": "06d5e30d2c73cf7f3e8dbf69cd8725edee5813ab93b6ebf38307d9cfaf2451e2",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -115,21 +115,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.missile_1.m.lod0.glb",
-      "sha256": "c98d47ec20ccc262e8586bddfc3c341932f80eee8b35a9131c4697491ecd1edb",
+      "sha256": "06d5e30d2c73cf7f3e8dbf69cd8725edee5813ab93b6ebf38307d9cfaf2451e2",
       "triangles": 544,
       "vertices": 324
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.missile_1.m.lod1.glb",
-      "sha256": "c5f5837579d9b95a282c4f151e6f2dae7063d703d4073efe64b4a9c034054d86",
+      "sha256": "4d38db53311eb7f5d90a9864450e4ca9c7a9ddcc9cf1f79b6ed4284e8dbffcb1",
       "triangles": 312,
       "vertices": 192
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.missile_1.m.lod2.glb",
-      "sha256": "a07c6a334546204a61742fdceb4cae7d1c9532d009241b5e74ae35c40503c1f5",
+      "sha256": "e93d7d4214f07a2ecf3ce74909db52be170c3dc4650c6c9a31472fd9d54c4371",
       "triangles": 212,
       "vertices": 134
     }
@@ -360,7 +360,7 @@
       "path": "assets/runtime/weapons/weapon.missile_1.m.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 11,
-      "sha256": "c98d47ec20ccc262e8586bddfc3c341932f80eee8b35a9131c4697491ecd1edb",
+      "sha256": "06d5e30d2c73cf7f3e8dbf69cd8725edee5813ab93b6ebf38307d9cfaf2451e2",
       "source": "assets/blender/weapons/weapon.missile_1.m.blend",
       "source_part_count": 27
     },
@@ -371,7 +371,7 @@
       "path": "assets/runtime/weapons/weapon.missile_1.m.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 10,
-      "sha256": "c5f5837579d9b95a282c4f151e6f2dae7063d703d4073efe64b4a9c034054d86",
+      "sha256": "4d38db53311eb7f5d90a9864450e4ca9c7a9ddcc9cf1f79b6ed4284e8dbffcb1",
       "source": "assets/blender/weapons/weapon.missile_1.m.blend",
       "source_part_count": 19
     },
@@ -382,7 +382,7 @@
       "path": "assets/runtime/weapons/weapon.missile_1.m.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 6,
-      "sha256": "a07c6a334546204a61742fdceb4cae7d1c9532d009241b5e74ae35c40503c1f5",
+      "sha256": "e93d7d4214f07a2ecf3ce74909db52be170c3dc4650c6c9a31472fd9d54c4371",
       "source": "assets/blender/weapons/weapon.missile_1.m.blend",
       "source_part_count": 14
     },
@@ -393,7 +393,7 @@
       "path": "assets/runtime/weapons/weapon.missile_1.m_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "56f6873102fb92c184b685a6bdb5410bd3d77027027fa04b0a5206df646b36e3",
+      "sha256": "f780615c5101c3da2128966ab78ccc4f2890aee167b060a1f1d45859a1eee92b",
       "source": "assets/blender/weapons/weapon.missile_1.m.blend",
       "source_part_count": 2
     }
@@ -456,12 +456,13 @@
   ],
   "previews": [
     {
-      "bytes": 266837,
+      "bytes": 265850,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.missile_1.m.three_quarter.png",
       "review_state": "attached",
-      "sha256": "daf4e12b9e439ee779e648d64c75aff4eca0efa462373caf925b176eacf64d9e",
+      "sha256": "6affe8a5b8411a714ea76ac201f06853d7f8ba693909d34728c7bc9e5bed6d13",
       "source": [
         "assets/blender/weapons/weapon.missile_1.m.blend"
       ],
@@ -469,6 +470,169 @@
       "visible_hull_display": "runtime_materials",
       "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
+    },
+    {
+      "bytes": 274084,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.missile_1.m.side.png",
+      "review_state": "attached",
+      "sha256": "e027b4d2c3a1466767ba0d1d3f115a055732669c642cd4833302484a3731f67f",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.m.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 343394,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.missile_1.m.front.png",
+      "review_state": "attached",
+      "sha256": "e45dadc95658c2da04c7f6bdace8ff5fb8fc52755a45ab031e1a069b2f491c87",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.m.blend"
+      ],
+      "view": "front",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 328136,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.missile_1.m.rear.png",
+      "review_state": "attached",
+      "sha256": "19f02b30f4451c3ea2f031dfafae9640cb039438d2628d707c38d05955655ad7",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.m.blend"
+      ],
+      "view": "rear",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 304655,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.missile_1.m.side_port.png",
+      "review_state": "attached",
+      "sha256": "0352251b9c723d146a2054f74c06eb97b32f92e6833bc5b01765fa5f68b44978",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.m.blend"
+      ],
+      "view": "side_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 296554,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.missile_1.m.rear_three_quarter.png",
+      "review_state": "attached",
+      "sha256": "bd3a1e46f92af68969f86419928ba90d9363f91897cd5080ebf18525556b9fbb",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.m.blend"
+      ],
+      "view": "rear_three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 289014,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.missile_1.m.top.png",
+      "review_state": "attached",
+      "sha256": "41779b3b641ba2e7dfe848a937dc82faf47a0cb55f93ccc1088006433cd8bef4",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.m.blend"
+      ],
+      "view": "top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 265622,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.missile_1.m.bottom.png",
+      "review_state": "attached",
+      "sha256": "4539783708a257abb84a5a86459b83e8f834e37798bf98406d940e233b7797b4",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.m.blend"
+      ],
+      "view": "bottom",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 606167,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/weapons/weapon.missile_1.m.close_front_starboard.png",
+      "review_state": "attached",
+      "sha256": "234a50b3242f03f3c641f59fa053ff561f9a02623f277573414f35e0caf39771",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.m.blend"
+      ],
+      "view": "close_front_starboard",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
+    },
+    {
+      "bytes": 518374,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/weapons/weapon.missile_1.m.close_rear_port.png",
+      "review_state": "attached",
+      "sha256": "b42be506fb497fb5275792e51ecfe3c35dbcdaba1c772097e43a0531a13eec7a",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.m.blend"
+      ],
+      "view": "close_rear_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
+    },
+    {
+      "bytes": 444218,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/weapons/weapon.missile_1.m.close_top.png",
+      "review_state": "attached",
+      "sha256": "a5e8c0619280d9a45e9cfe134ae5e5de4999e1da6bb5469f0de89cac669a0951",
+      "source": [
+        "assets/blender/weapons/weapon.missile_1.m.blend"
+      ],
+      "view": "close_top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
     }
   ],
   "recess_audit": [],
@@ -534,7 +698,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 62
   },
-  "source_sha256": "ba3741c6010ac7eec7230ec6865f38a805f5e02c88c91f4b57c4c2ad22e148f7",
+  "source_sha256": "08170dc8c7cb43a3aae90223db56b9c946f47e3790cf7592023d4b9743dd1a76",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

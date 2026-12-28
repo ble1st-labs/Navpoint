@@ -78,10 +78,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "6125685b8eb8f207ac256cbfc0c665fc117e28e595b52bc53f2f2eeab0d2011a",
+    "sha256": "d8ccb4cb1468d168a27a456216f64c83e729f517240e17456936dc8108fcea71",
     "triangles": 12
   },
-  "content_hash": "82e4565aa4e8a3c07c1ae98721d7162c545eba5da9e6dce3e83f4e50c736a787",
+  "content_hash": "26de04ff9afca9a7893d4f0bf0d3117937b78e1ead9d136e4d63a44b5b3af242",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -107,21 +107,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod0.glb",
-      "sha256": "82e4565aa4e8a3c07c1ae98721d7162c545eba5da9e6dce3e83f4e50c736a787",
+      "sha256": "26de04ff9afca9a7893d4f0bf0d3117937b78e1ead9d136e4d63a44b5b3af242",
       "triangles": 220,
       "vertices": 136
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod1.glb",
-      "sha256": "f184bf1cbb8a7758f65e12a59d0c71d91f1a871243965932916d3b55d5f10523",
+      "sha256": "c188d4ad3fc0cfe709588fb9c648b1623592cc8fc745398132f5749ef184b4a0",
       "triangles": 168,
       "vertices": 108
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod2.glb",
-      "sha256": "5c1beccf1fe082ed04cb063afb371ca858c85e92260e6fc352ba8557e1555ce4",
+      "sha256": "bdfcb4a224469ebb35ef3cdeed3c303d29cd2e5e28e8d88758df39d222c00f32",
       "triangles": 104,
       "vertices": 68
     }
@@ -237,7 +237,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 6,
-      "sha256": "82e4565aa4e8a3c07c1ae98721d7162c545eba5da9e6dce3e83f4e50c736a787",
+      "sha256": "26de04ff9afca9a7893d4f0bf0d3117937b78e1ead9d136e4d63a44b5b3af242",
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend",
       "source_part_count": 13
     },
@@ -248,7 +248,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 6,
-      "sha256": "f184bf1cbb8a7758f65e12a59d0c71d91f1a871243965932916d3b55d5f10523",
+      "sha256": "c188d4ad3fc0cfe709588fb9c648b1623592cc8fc745398132f5749ef184b4a0",
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend",
       "source_part_count": 12
     },
@@ -259,7 +259,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 5,
-      "sha256": "5c1beccf1fe082ed04cb063afb371ca858c85e92260e6fc352ba8557e1555ce4",
+      "sha256": "bdfcb4a224469ebb35ef3cdeed3c303d29cd2e5e28e8d88758df39d222c00f32",
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend",
       "source_part_count": 8
     },
@@ -270,7 +270,7 @@
       "path": "assets/runtime/weapons/weapon.mining_beam_fixed_1.m_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 1,
-      "sha256": "6125685b8eb8f207ac256cbfc0c665fc117e28e595b52bc53f2f2eeab0d2011a",
+      "sha256": "d8ccb4cb1468d168a27a456216f64c83e729f517240e17456936dc8108fcea71",
       "source": "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend",
       "source_part_count": 1
     }
@@ -278,12 +278,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 290753,
+      "bytes": 289375,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.three_quarter.png",
       "review_state": "attached",
-      "sha256": "0f5682da1ce7a5173e45c82ca3f70adc11866b90ac499865480e36d22c39bfc8",
+      "sha256": "5363201f3bc0085600ac436e2350da249bb380d898cb9aed77c04667997e9492",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
       ],
@@ -291,6 +292,169 @@
       "visible_hull_display": "runtime_materials",
       "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
+    },
+    {
+      "bytes": 250461,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.side.png",
+      "review_state": "attached",
+      "sha256": "50c5e72da4a816b95fcd1e3fd34799e544dd7aee34e64d311031f00907b8884b",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 475443,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.front.png",
+      "review_state": "attached",
+      "sha256": "6948a018450469d95005ac5125db7ef1a6677e25d8857793a7bd89d87d66f16f",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
+      ],
+      "view": "front",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 408043,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.rear.png",
+      "review_state": "attached",
+      "sha256": "1d530bdfe9984c64c1d8c30d162ea4f2d1fa77f1d748b472d6b09066f93c5099",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
+      ],
+      "view": "rear",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 282960,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.side_port.png",
+      "review_state": "attached",
+      "sha256": "b986e33dea7f7f490ea737fcc343ebda43ca54acce9d794adb995be827b9dd3c",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
+      ],
+      "view": "side_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 334129,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.rear_three_quarter.png",
+      "review_state": "attached",
+      "sha256": "af31dc9ce267eb93aba39724f666bba20917d6f6a459c18b5b217dc9d2623994",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
+      ],
+      "view": "rear_three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 289852,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.top.png",
+      "review_state": "attached",
+      "sha256": "8d32ab66f3ced502e707f98d2d03c0160d1452f8365c87b751d6c2f748552a81",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
+      ],
+      "view": "top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 266062,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.bottom.png",
+      "review_state": "attached",
+      "sha256": "4e4d0f8df29089d844adc0bc071e18fe5936a8badd9f384320c1ed38ae434073",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
+      ],
+      "view": "bottom",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 689215,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.close_front_starboard.png",
+      "review_state": "attached",
+      "sha256": "7dafcb6186ed1783b5865ea0827cd021f58f46c4d91dbe52150081a60094621f",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
+      ],
+      "view": "close_front_starboard",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
+    },
+    {
+      "bytes": 603400,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.close_rear_port.png",
+      "review_state": "attached",
+      "sha256": "1ef9c749eaf4443fbe208c867f5efa12cc70a53a6d0a68f52ee55c911a9fea04",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
+      ],
+      "view": "close_rear_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
+    },
+    {
+      "bytes": 425447,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/weapons/weapon.mining_beam_fixed_1.m.close_top.png",
+      "review_state": "attached",
+      "sha256": "a971b3d9aa3d29a32e011105fd90ef3ab51d4d8d46f6ca9ef3612b4827bd49d9",
+      "source": [
+        "assets/blender/weapons/weapon.mining_beam_fixed_1.m.blend"
+      ],
+      "view": "close_top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
     }
   ],
   "recess_audit": [],
@@ -327,7 +491,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 34
   },
-  "source_sha256": "8d5ce3b1c24b528bc2469db60e114f4345766b73a5d0ebaf3f746d82b9277d36",
+  "source_sha256": "f72a0e3ec7a1cdc5fc2bdb0b9da5ede79471864f72fc40cd82fcfa05ea30e1ae",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

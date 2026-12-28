@@ -21,9 +21,10 @@ def build_minengeleit_29(ctx):
     belly = -2.35
     # Sweeping hull: flush T0 foredeck (Y=3.02 at Z=-14..-6), sweeping UP to integrated bridge
     # crest (Y=4.88 at Z=1..11 for flush T1!), then tapering cleanly aft!
+    # Pull front main hull station cleanly BEHIND the yellow bow plow (Z=-20.4, hx=5.0) so olive hull corners NEVER poke through the plow!
     hull = [
-        fc.st(-24.2, -1.85, 2.25, 6.2, chamfer=1.15),
-        fc.st(-15.5, belly, 3.02, 8.6, chamfer=1.45),  # flush T0 foredeck
+        fc.st(-20.4, -1.85, 2.25, 5.0, chamfer=1.15),
+        fc.st(-15.5, belly, 3.02, 8.2, chamfer=1.45),  # flush T0 foredeck
         fc.st(-4.5, belly, 3.02, 8.4, chamfer=1.45),
         fc.st(0.8, belly, 4.88, 7.6, chamfer=1.35),    # integrated bridge crest + flush T1 deck
         fc.st(6.2, belly, 4.88, 7.5, chamfer=1.35),
@@ -86,12 +87,13 @@ def build_minenjaeger_30(ctx):
         # Signature sleek twin bow sensor prongs + violet neutralization pods!
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             prong = [
-                fc.st(-25.2, -1.45, 1.35, 1.25, cx=side * 4.35, chamfer=0.45),
+                fc.prow_tip(-26.4, -1.25, 1.05, hx=0.38, cx=side * 4.35),
+                fc.st(-24.4, -1.45, 1.35, 1.25, cx=side * 4.35, chamfer=0.45),
                 fc.st(-17.0, -1.75, 1.85, 1.95, cx=side * 4.95, chamfer=0.65),
                 fc.st(-5.5, belly, 2.15, 2.25, cx=side * 5.65, chamfer=0.72),
             ]
             fc.loft(ctx, lod, f"HULL__SensorProng{tag}", prong, mat="pearl", bevel=0.05)
-            fc.box(ctx, lod, f"HULL__ProngEmitter{tag}", (side * 4.35, -0.05, -24.8), (1.75, 1.05, 1.6), mat="emerald", bevel=0.02)
+            fc.box(ctx, lod, f"HULL__ProngEmitter{tag}", (side * 4.35, -0.05, -24.4), (1.75, 1.05, 1.4), mat="emerald", bevel=0.02)
             if lod != "LOD2":
                 fc.box(ctx, lod, f"HULL__ProngStripe{tag}", (side * 6.25, 0.15, -16.5), (0.45, 0.55, 10.5), mat="violet")
             # Sculpted flanking neutralization pods (U2/U3) with chamfered armor trim ribs.

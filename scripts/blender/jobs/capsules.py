@@ -266,7 +266,7 @@ CAPSULE_SPECS: dict[str, dict] = {
         (-6.60, 3.30, 1.0, "HULL__MainBody", "port"),
         (6.60, 3.30, 1.0, "HULL__MainBody", "stbd"),
     ], military=True),
-    "ship.concept.16.tiefenjaeger": _shared_entry("ship.concept.16.tiefenjaeger", "large", 32, [(-1.85, 3.60, -8.2), (1.85, 3.60, -8.2)], military=True),
+    "ship.concept.16.tiefenjaeger": _shared_entry("ship.concept.16.tiefenjaeger", "large", 32, [(-1.85, 3.55, -6.2), (1.85, 3.55, -6.2)], military=True),
     "ship.concept.17.konvoischild": _shared_entry("ship.concept.17.konvoischild", "large", 32, [
         (-4.58, 4.85, 5.5, "HULL__AegisBase", "port"),
         (4.58, 4.85, 5.5, "HULL__AegisBase", "stbd"),

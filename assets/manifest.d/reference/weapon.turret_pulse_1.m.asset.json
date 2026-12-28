@@ -1,6 +1,13 @@
 {
   "aliases": [],
   "anchors": [],
+  "assembly_audit": {
+    "asset_id": "weapon.turret_pulse_1.m",
+    "category": "weapon",
+    "reason": "ship_assembly_audit_only",
+    "schema_version": 1,
+    "status": "not_applicable"
+  },
   "asset_id": "weapon.turret_pulse_1.m",
   "bounds": {
     "COLLISION": {
@@ -54,6 +61,7 @@
     "coordinate_system": "+Y up, -Z forward, +X right",
     "units": "navpoint_world_units"
   },
+  "capsule_states": null,
   "category": "weapon",
   "collision": {
     "export_mode": "separate_*_collision.glb",
@@ -78,10 +86,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/reference/weapon.turret_pulse_1.m_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "fe3084eb37a854d8b380273c91921cf50c8524d88797d04444bf3907b71f6a6c",
+    "sha256": "98c612c85f9be8b1ae6223f3657286d236853e4e61b2f472d18b99af4a660451",
     "triangles": 28
   },
-  "content_hash": "fbf22bd62012f461ba33aebe9f3bcd51d73b1e7744105a9b9772751827e50a7c",
+  "content_hash": "0d1e1cbf9964d22435085c329901528fea1c55960e59988db62f98fd3aece04e",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -110,21 +118,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/reference/weapon.turret_pulse_1.m.lod0.glb",
-      "sha256": "fbf22bd62012f461ba33aebe9f3bcd51d73b1e7744105a9b9772751827e50a7c",
+      "sha256": "0d1e1cbf9964d22435085c329901528fea1c55960e59988db62f98fd3aece04e",
       "triangles": 652,
       "vertices": 380
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/reference/weapon.turret_pulse_1.m.lod1.glb",
-      "sha256": "6b5fe823864ab202fb202a3d707ed678e83f38f444960b3391637592ac17922e",
+      "sha256": "d8e634fa1ba481d8ea7bcf9b4cc983ef4b6b564ee0578e37af9c10758a291369",
       "triangles": 356,
       "vertices": 216
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/reference/weapon.turret_pulse_1.m.lod2.glb",
-      "sha256": "2a3ead19722764e3f65c88f92cd00265dd1c5d08225bae26288fe39e1924d4e3",
+      "sha256": "7a925f7075c08f6d4beea4804d8fe331ce87ff5ee912d39313b08b2bf874bdad",
       "triangles": 184,
       "vertices": 116
     }
@@ -263,7 +271,7 @@
       "path": "assets/runtime/reference/weapon.turret_pulse_1.m.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 11,
-      "sha256": "fbf22bd62012f461ba33aebe9f3bcd51d73b1e7744105a9b9772751827e50a7c",
+      "sha256": "0d1e1cbf9964d22435085c329901528fea1c55960e59988db62f98fd3aece04e",
       "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
       "source_part_count": 29
     },
@@ -274,7 +282,7 @@
       "path": "assets/runtime/reference/weapon.turret_pulse_1.m.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 11,
-      "sha256": "6b5fe823864ab202fb202a3d707ed678e83f38f444960b3391637592ac17922e",
+      "sha256": "d8e634fa1ba481d8ea7bcf9b4cc983ef4b6b564ee0578e37af9c10758a291369",
       "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
       "source_part_count": 20
     },
@@ -285,7 +293,7 @@
       "path": "assets/runtime/reference/weapon.turret_pulse_1.m.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 7,
-      "sha256": "2a3ead19722764e3f65c88f92cd00265dd1c5d08225bae26288fe39e1924d4e3",
+      "sha256": "7a925f7075c08f6d4beea4804d8fe331ce87ff5ee912d39313b08b2bf874bdad",
       "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
       "source_part_count": 12
     },
@@ -296,7 +304,7 @@
       "path": "assets/runtime/reference/weapon.turret_pulse_1.m_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "fe3084eb37a854d8b380273c91921cf50c8524d88797d04444bf3907b71f6a6c",
+      "sha256": "98c612c85f9be8b1ae6223f3657286d236853e4e61b2f472d18b99af4a660451",
       "source": "assets/blender/reference/weapon.turret_pulse_1.m.blend",
       "source_part_count": 2
     }
@@ -359,19 +367,186 @@
   ],
   "previews": [
     {
-      "bytes": 259016,
+      "bytes": 258273,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/reference/weapon.turret_pulse_1.m.three_quarter.png",
-      "sha256": "441b0eb6ad7a9c50133fb630679651734459d6eb3eb8134102c20e93099d595d",
+      "review_state": "attached",
+      "sha256": "62b805a9625d4cfec89230183c4b040fdaf2f722064f8308627840b679b83595",
       "source": [
         "assets/blender/reference/weapon.turret_pulse_1.m.blend"
       ],
       "view": "three_quarter",
       "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
       "width": 640
+    },
+    {
+      "bytes": 245492,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/weapon.turret_pulse_1.m.side.png",
+      "review_state": "attached",
+      "sha256": "7b6e307167646dde93ccf83c08b77ab46361d4e461c535ae74b52ad387137352",
+      "source": [
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+      ],
+      "view": "side",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 364273,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/weapon.turret_pulse_1.m.front.png",
+      "review_state": "attached",
+      "sha256": "d101f56ac6e06f4f8238543fa83bcdbd371e3a8f627804dd748330bed1a3caa2",
+      "source": [
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+      ],
+      "view": "front",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 338357,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/weapon.turret_pulse_1.m.rear.png",
+      "review_state": "attached",
+      "sha256": "cbfe3a82f79766e655ab13f33f81422218832c58ef0f4658668ead199a2fda34",
+      "source": [
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+      ],
+      "view": "rear",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 279311,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/weapon.turret_pulse_1.m.side_port.png",
+      "review_state": "attached",
+      "sha256": "180b27a17a29eadce468e490b28b77ea4cd9a83089cd6a6389f03be2d13e4cb5",
+      "source": [
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+      ],
+      "view": "side_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 283190,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/weapon.turret_pulse_1.m.rear_three_quarter.png",
+      "review_state": "attached",
+      "sha256": "6d846201380ad1d2e8de9be86e34d9739c350670d7d203ba78f332ac145c7e17",
+      "source": [
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+      ],
+      "view": "rear_three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 276469,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/weapon.turret_pulse_1.m.top.png",
+      "review_state": "attached",
+      "sha256": "1046669e6553cf0019bad6a14884845dddf536f405e0d09acafc11974d99f49a",
+      "source": [
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+      ],
+      "view": "top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 242314,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/reference/weapon.turret_pulse_1.m.bottom.png",
+      "review_state": "attached",
+      "sha256": "76856c1c09c947f4e98039ff9c8e97a80ef7b09961ca02920ab622a428108469",
+      "source": [
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+      ],
+      "view": "bottom",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 553817,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/reference/weapon.turret_pulse_1.m.close_front_starboard.png",
+      "review_state": "attached",
+      "sha256": "ccc07d8bb19b2e1608b26238238d0ad37f6edcc3d639c49a4dae06181d88d274",
+      "source": [
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+      ],
+      "view": "close_front_starboard",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
+    },
+    {
+      "bytes": 510611,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/reference/weapon.turret_pulse_1.m.close_rear_port.png",
+      "review_state": "attached",
+      "sha256": "58b7e5a81160f246c81d0099edcd3245a059e6ffd31d548290d4bd3da08e3cd9",
+      "source": [
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+      ],
+      "view": "close_rear_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
+    },
+    {
+      "bytes": 417440,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/reference/weapon.turret_pulse_1.m.close_top.png",
+      "review_state": "attached",
+      "sha256": "41377ba7706415ce7172cd9193b7bb40bc23275de140f15b45b99995347bf700",
+      "source": [
+        "assets/blender/reference/weapon.turret_pulse_1.m.blend"
+      ],
+      "view": "close_top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.55
     }
   ],
+  "recess_audit": [],
   "schema_version": 1,
   "simulation_note": "Universal Turret Pulse 1 M is a catalog concept without its own simulation weapon/module definition; no compatibility or gameplay implementation is claimed.",
   "simulation_refs": [],
@@ -381,13 +556,10 @@
       "COL__weapon.turret_pulse_1.m__Base",
       "COL__weapon.turret_pulse_1.m__YokeCradle"
     ],
+    "construction_objects": [],
     "destructive_join_used": false,
     "destructive_modifier_apply_used": false,
     "frames": [
-      {
-        "name": "ASSET__weapon.turret_pulse_1.m",
-        "role": "asset_root"
-      },
       {
         "name": "ASSET__weapon.turret_pulse_1.m",
         "role": "asset_root"
@@ -418,9 +590,10 @@
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 0,
+    "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 67
   },
-  "source_sha256": "29084021a6d586ecd9dd7826143ee546bd5718cff96586248b42fdeedd4cd13c",
+  "source_sha256": "81094ea548b8f6e3cdb7eaca4ac38469c2d405154dea478892fefc3ef786c228",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

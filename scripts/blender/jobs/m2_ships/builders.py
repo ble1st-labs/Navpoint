@@ -24,7 +24,8 @@ def build_standard(ctx):
     # Integrated bridge crest rises smoothly from Z=-11 to Z=-2.5, then drops cleanly
     # to exact Y=1.55 at Z=3..11 so standard_rotating_turret (0, 1.55, 6.0) sits flush!
     hull = [
-        fc.st(-15.5, -0.95, 0.45, 1.25, chamfer=0.32),
+        fc.prow_tip(-16.8, -0.78, 0.25, hx=0.26),
+        fc.st(-15.0, -0.95, 0.58, 1.45, chamfer=0.35),
         fc.st(-12.5, belly, 1.10, 2.85, chamfer=0.58),
         fc.st(-8.0, belly, 1.75, 4.45, chamfer=0.82),
         fc.st(-4.2, belly, 2.48, 5.25, chamfer=0.92),  # integrated command crest
@@ -116,6 +117,7 @@ def build_hauler(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="sand", bevel=0.08)
+        fc.bow_cap(ctx, lod, "HULL__BowProwCap", -30.0, -2.4, 1.8, 2.4, depth=1.5, mat="dark_steel", accent_mat="hazard")
 
         # Integrated sloped cockpit visor sculpted right into the forward brow.
         fc.integrated_visor(ctx, lod, "HULL__CockpitVisor", -25.4, -21.6, 3.45, 5.65, 2.4, 3.2, glass_mat="sensor", brow_mat="rust", style="industrial")

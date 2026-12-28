@@ -29,12 +29,14 @@ def build_glaskanne_21(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", core, mat="steel", bevel=0.05)
+        fc.bow_cap(ctx, lod, "HULL__CoreBowCap", -8.8, -0.95, 1.15, 2.35, depth=1.1, mat="dark_steel", accent_mat="hazard")
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -6.2, -3.2, 1.45, 2.35, 1.45, 2.05, glass_mat="sensor", brow_mat="dark_steel")
 
-        # Signature armored twin forward weapon prongs (F0-F3 paired inside!).
+        # Signature armored twin forward weapon prongs (F0-F3 paired inside!) with tapered armored nose tips.
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             prong = [
-                fc.st(-17.2, -1.15, 1.05, 1.25, cx=side * 4.4, chamfer=0.35),
+                fc.prow_tip(-18.4, -0.95, 0.85, hx=0.38, cx=side * 4.4),
+                fc.st(-16.8, -1.15, 1.05, 1.25, cx=side * 4.4, chamfer=0.35),
                 fc.st(-9.5, belly, 1.38, 1.85, cx=side * 4.8, chamfer=0.48),
                 fc.st(4.5, belly, 1.55, 2.05, cx=side * 5.2, chamfer=0.52),
                 fc.st(9.5, -1.10, 1.15, 1.45, cx=side * 4.5, chamfer=0.38),
@@ -67,7 +69,8 @@ def build_salve_22(ctx):
     belly = -1.35
     # Integrated sweeping command crest at Z=-5..+3 tapering down cleanly to flush T0 deck (Y=1.95)!
     hull = [
-        fc.st(-16.2, -0.88, 0.82, 1.65, chamfer=0.45),
+        fc.prow_tip(-17.6, -0.75, 0.55, hx=0.32),
+        fc.st(-15.2, -0.95, 0.95, 1.95, chamfer=0.50),
         fc.st(-8.5, belly, 1.95, 4.75, chamfer=0.88),
         fc.st(-3.5, belly, 3.05, 6.25, chamfer=1.10),  # integrated minimal command crest
         fc.st(3.0, belly, 2.95, 7.65, chamfer=1.15),
@@ -79,23 +82,24 @@ def build_salve_22(ctx):
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="olive", bevel=0.06)
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -7.8, -4.0, 1.98, 2.98, 1.8, 2.4, glass_mat="sensor", brow_mat="dark_steel")
 
-        # Stepped steel cheek ammo ribs & ammo feed chutes (100% clear of the center escape capsule!).
+        # Stepped steel cheek ammo ribs & flush deck ammo rails anchored cleanly on the flat aft deck (zero angled-hull poking!).
         if lod != "LOD2":
             for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-                fc.box(ctx, lod, f"HULL__AmmoRib{tag}", (side * 4.6, 2.75, 2.6), (2.2, 0.28, 0.95), mat="steel", bevel=0.02)
-        fc.conduit_pair(ctx, lod, "HULL__AmmoChute", 4.4, 2.25, -4.5, 9.5, 0.26, mat="dark_steel", clamp_mat="red", clamps=3)
+                fc.box(ctx, lod, f"HULL__AmmoRib{tag}", (side * 4.2, 2.98, 0.5), (1.8, 0.24, 4.6), mat="steel", bevel=0.02)
+                fc.box(ctx, lod, f"HULL__AftDeckRail{tag}", (side * 4.6, 2.02, 10.0), (0.62, 0.28, 4.8), mat="dark_steel", bevel=0.02)
 
-        # Signature 3x2 stepped red armored missile shoulder pods (M0-M5) + blast deflectors!
+        # Signature 3x2 stepped red armored missile shoulder pods (M0-M5) mounted cleanly OUTBOARD on steel pylons (zero hull bevel clipping!).
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-            for row, (z_r, y_r, x_r) in enumerate(((-0.5, 0.05, 6.6), (3.2, 0.72, 7.6), (6.9, 1.42, 8.2))):
-                fc.box(ctx, lod, f"HULL__SalvoPod{tag}_{row}", (side * x_r, y_r, z_r), (2.3, 1.45, 3.3), mat="red", bevel=0.035)
+            for row, (z_r, y_r, x_r) in enumerate(((-0.5, 0.22, 7.85), (3.2, 0.85, 8.85), (6.9, 1.45, 9.35))):
+                fc.box(ctx, lod, f"HULL__SalvoPylon{tag}_{row}", (side * (x_r - 1.55), y_r, z_r), (2.2, 0.95, 2.4), mat="dark_steel", bevel=0.025)
+                fc.box(ctx, lod, f"HULL__SalvoPod{tag}_{row}", (side * x_r, y_r, z_r), (2.2, 1.45, 3.2), mat="red", bevel=0.035)
                 if lod != "LOD2":
-                    fc.box(ctx, lod, f"HULL__SalvoTrim{tag}_{row}", (side * (x_r + 1.05), y_r, z_r), (0.38, 1.05, 2.6), mat="dark_steel")
+                    fc.box(ctx, lod, f"HULL__SalvoTrim{tag}_{row}", (side * (x_r + 1.02), y_r, z_r), (0.34, 1.02, 2.5), mat="dark_steel")
 
         fc.shrouded_engine_pair(ctx, lod, 2.5, 0.25, 16.8, 1.18, 3.4, shroud_mat="steel", nozzle_mat="dark_steel", collar_mat="red", glow_mat="engine", segments=12)
 
     fc.add_job_hardpoints(ctx, accent="red", scale=0.80)
-    fc.col_box(ctx, "CoreHull", (0.0, 0.8, 0.5), (19.4, 4.8, 34.8))
+    fc.col_box(ctx, "CoreHull", (0.0, 0.8, 0.5), (21.6, 4.8, 36.2))
     caps.attach_ship_capsule(ctx)
     fc.ensure_col_bounds(ctx)
 

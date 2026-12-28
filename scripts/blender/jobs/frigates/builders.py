@@ -23,7 +23,8 @@ def build_dauerwache_15(ctx):
     # Organic rising command crest (Y=5.15 over Z=-2..+6 for flush T0) stepping down smoothly
     # to aft flush T1 deck (Y=3.05 over Z=13..22) — zero stacked citadel box!
     hull = [
-        fc.st(-29.0, -1.65, 1.05, 1.65, chamfer=0.48),
+        fc.prow_tip(-31.2, -1.45, 0.85, hx=0.38),
+        fc.st(-28.4, -1.75, 1.25, 1.95, chamfer=0.52),
         fc.st(-21.5, belly, 2.15, 3.85, chamfer=0.88),
         fc.st(-17.0, belly, 3.05, 5.25, chamfer=1.08),  # flush bow T2 foredeck
         fc.st(-10.0, belly, 3.05, 5.85, chamfer=1.15),
@@ -74,23 +75,25 @@ def build_tiefenjaeger_16(ctx):
     belly = -1.95
     # Landing-safe flat belly (deep protruding ventral keel replaced by sleek dorsal/flank
     # sonar fins so ship lands cleanly!). Flush T0 deck at Y=2.72 over Z=12..21!
+    # Pointed prow + extended flat dorsal crest (Y=3.60 at Z=-10.2..-3.0) so both escape capsules at Z=-6.2 sit 100% clear behind BridgeVisor!
     hull = [
-        fc.st(-28.0, -1.15, 0.85, 1.15, chamfer=0.45),
+        fc.prow_tip(-30.0, -1.05, 0.65, hx=0.30),
+        fc.st(-27.2, -1.25, 1.05, 1.45, chamfer=0.48),
         fc.st(-20.2, belly, 2.35, 3.45, chamfer=1.02),  # flush bow T1 foredeck
         fc.st(-14.2, belly, 2.35, 4.05, chamfer=1.15),
-        fc.st(-10.5, belly, 3.65, 4.35, chamfer=1.35),  # integrated sleek command crest
-        fc.st(-2.5, belly, 3.55, 4.65, chamfer=1.42),
+        fc.st(-10.8, belly, 3.60, 4.35, chamfer=1.25),  # integrated sleek command crest
+        fc.st(-2.8, belly, 3.60, 4.65, chamfer=1.35),   # flat dorsal capsule bay deck
         fc.st(6.5, belly, 2.72, 4.65, chamfer=1.35),    # flush T0 deck
         fc.st(21.5, belly, 2.72, 4.05, chamfer=1.18),
         fc.st(27.8, -1.55, 1.85, 2.65, chamfer=0.80),
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="utility", bevel=0.06)
-        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -13.8, -10.6, 2.38, 3.58, 1.65, 2.25, glass_mat="sensor", brow_mat="violet")
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -14.2, -11.2, 2.38, 3.55, 1.65, 2.20, glass_mat="sensor", brow_mat="violet")
 
-        # Sleek low-profile dorsal sonar crest (lowered for clearer T0/T1 fire arcs; 100% landing safe!).
+        # Sleek low-profile dorsal sonar crest shifted aft of capsule bays (Z=-2.2..+8.5)!
         fc.loft(ctx, lod, "HULL__SonarCrest", [
-            fc.st(-3.0, 2.8, 3.65, 0.58, chamfer=0.18),
+            fc.st(-2.2, 2.8, 3.65, 0.58, chamfer=0.18),
             fc.st(2.5, 2.6, 3.85, 0.64, chamfer=0.20),
             fc.st(8.5, 2.4, 3.25, 0.48, chamfer=0.15),
         ], mat="violet", bevel=0.03)
@@ -126,7 +129,8 @@ def build_konvoischild_17(ctx):
     belly = -2.55
     # Flat landing-safe belly; sweeping glacis up to integrated bridge/radar base!
     hull = [
-        fc.st(-29.6, -1.85, 1.35, 2.25, chamfer=0.65),
+        fc.prow_tip(-31.6, -1.65, 1.15, hx=0.45),
+        fc.st(-28.8, -1.95, 1.65, 2.65, chamfer=0.72),
         fc.st(-24.2, belly, 2.78, 5.25, chamfer=1.12),  # flush bow T4 foredeck
         fc.st(-17.8, belly, 2.78, 6.15, chamfer=1.22),
         fc.st(-6.0, belly, 3.18, 7.45, chamfer=1.40),

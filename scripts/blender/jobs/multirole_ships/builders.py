@@ -21,7 +21,8 @@ def build_wechselwerk_13(ctx):
     belly = -1.45
     # Closed armored center fuselage with smoothly integrated command ridge!
     core = [
-        fc.st(-19.5, -1.05, 0.95, 2.1, chamfer=0.52),
+        fc.prow_tip(-21.2, -0.85, 0.72, hx=0.35),
+        fc.st(-18.6, -1.10, 1.15, 2.35, chamfer=0.55),
         fc.st(-12.5, belly, 2.15, 4.1, chamfer=0.85),
         fc.st(-6.0, belly, 3.18, 4.6, chamfer=0.95),  # integrated command crest
         fc.st(3.5, belly, 3.05, 4.6, chamfer=0.95),
@@ -35,7 +36,8 @@ def build_wechselwerk_13(ctx):
         # Signature twin heavy sculpted weapon-sponson hulls (top Y=2.78 over Z=-10..+11 for E0-E3!).
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             sponson = [
-                fc.st(-19.0, -1.15, 1.85, 1.85, cx=side * 8.2, chamfer=0.52),
+                fc.prow_tip(-20.8, -0.95, 1.45, hx=0.48, cx=side * 8.2),
+                fc.st(-18.2, -1.15, 1.95, 2.05, cx=side * 8.2, chamfer=0.55),
                 fc.st(-12.0, belly, 2.78, 2.75, cx=side * 8.5, chamfer=0.68),
                 fc.st(11.5, belly, 2.78, 2.75, cx=side * 8.5, chamfer=0.68),
                 fc.st(18.6, -1.15, 1.95, 2.15, cx=side * 7.8, chamfer=0.55),
@@ -62,7 +64,8 @@ def build_allrounder_14(ctx):
     belly = -2.35
     # Flat bow foredeck (Y=2.85 at Z=-20.0..-16.0 for T1), integrated bridge crest at Z=-12..-6.5, flat T0 deck at Y=3.08!
     hull = [
-        fc.st(-21.8, -1.65, 1.25, 2.35, chamfer=0.62),
+        fc.prow_tip(-23.6, -1.35, 0.95, hx=0.40),
+        fc.st(-21.4, -1.75, 1.65, 2.85, chamfer=0.68),
         fc.st(-20.2, belly, 2.85, 4.25, chamfer=0.95),  # flush bow T1 foredeck
         fc.st(-15.8, belly, 2.85, 4.75, chamfer=1.05),
         fc.st(-12.0, belly, 4.65, 5.25, chamfer=1.15),  # integrated command crest

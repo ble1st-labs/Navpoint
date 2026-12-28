@@ -23,15 +23,15 @@
           "min": [
             -25.354999542236328,
             -6.380000114440918,
-            -60.17000198364258
+            -61.758399963378906
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 281,
+        "contact_edges": 282,
         "contact_kind_counts": {
           "embedded_volume": 17,
           "surface_contact": 11,
-          "surface_intersection": 253
+          "surface_intersection": 254
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -39,7 +39,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 138
+        "visible_parts": 139
       },
       "LOD1": {
         "base_bounds": {
@@ -51,15 +51,15 @@
           "min": [
             -25.354999542236328,
             -6.380000114440918,
-            -60.17000198364258
+            -61.758399963378906
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 215,
+        "contact_edges": 216,
         "contact_kind_counts": {
           "embedded_volume": 11,
           "surface_contact": 11,
-          "surface_intersection": 193
+          "surface_intersection": 194
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -67,7 +67,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 110
+        "visible_parts": 111
       },
       "LOD2": {
         "base_bounds": {
@@ -79,7 +79,7 @@
           "min": [
             -25.354999542236328,
             -6.380000114440918,
-            -60.17000198364258
+            -61.599998474121094
           ]
         },
         "connected_component_count": 1,
@@ -149,7 +149,8 @@
       "LOD0__HULL__BridgeVisorBrow",
       "LOD0__HULL__BridgeVisorSensorBar",
       "LOD0__HULL__WorkApron",
-      "LOD0__HULL__ApronBumper",
+      "LOD0__HULL__ApronCap",
+      "LOD0__HULL__ApronCap__Trim",
       "LOD0__HULL__ToolBolsterPort",
       "LOD0__HULL__PartsCanisterPort",
       "LOD0__HULL__CanisterBandPort_F",
@@ -274,7 +275,7 @@
         "min": [
           -25.520000457763672,
           -7.920000076293945,
-          -60.250003814697266
+          -61.838401794433594
         ]
       },
       "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -301,7 +302,7 @@
         "min": [
           -25.520000457763672,
           -7.920000076293945,
-          -60.250003814697266
+          -61.838401794433594
         ]
       },
       "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -385,15 +386,15 @@
           "min": [
             -25.354999542236328,
             -6.380000114440918,
-            -60.17000198364258
+            -61.758399963378906
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 143,
+        "contact_edges": 144,
         "contact_kind_counts": {
           "embedded_volume": 11,
           "surface_contact": 3,
-          "surface_intersection": 129
+          "surface_intersection": 130
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -401,7 +402,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 82
+        "visible_parts": 83
       },
       "LOD1": {
         "base_bounds": {
@@ -413,15 +414,15 @@
           "min": [
             -25.354999542236328,
             -6.380000114440918,
-            -60.17000198364258
+            -61.758399963378906
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 113,
+        "contact_edges": 114,
         "contact_kind_counts": {
           "embedded_volume": 9,
           "surface_contact": 3,
-          "surface_intersection": 101
+          "surface_intersection": 102
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -429,7 +430,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 70
+        "visible_parts": 71
       },
       "LOD2": {
         "base_bounds": {
@@ -441,7 +442,7 @@
           "min": [
             -25.354999542236328,
             -6.380000114440918,
-            -60.17000198364258
+            -61.599998474121094
           ]
         },
         "connected_component_count": 1,

@@ -103,39 +103,118 @@
   "runtime_prefix": "assets/runtime/scout_capsule/ship.m2.scout",
   "previews": [
     {
-      "view": "three_quarter",
-      "path": "assets/previews/scout_capsule/ship.m2.scout.three_quarter.png"
+      "path": "assets/previews/scout_capsule/ship.m2.scout.three_quarter.png",
+      "view": "three_quarter"
     },
     {
-      "view": "side",
-      "path": "assets/previews/scout_capsule/ship.m2.scout.side.png"
+      "path": "assets/previews/scout_capsule/ship.m2.scout.side.png",
+      "view": "side"
     },
     {
-      "view": "debug_collision",
-      "path": "assets/previews/scout_capsule/ship.m2.scout.debug_collision.png"
+      "path": "assets/previews/scout_capsule/ship.m2.scout.front.png",
+      "view": "front"
     },
     {
-      "view": "debug_hardpoints",
-      "path": "assets/previews/scout_capsule/ship.m2.scout.debug_hardpoints.png"
+      "path": "assets/previews/scout_capsule/ship.m2.scout.rear.png",
+      "view": "rear"
     },
     {
-      "view": "capsule_closeup",
+      "path": "assets/previews/scout_capsule/ship.m2.scout.side_port.png",
+      "view": "side_port"
+    },
+    {
+      "path": "assets/previews/scout_capsule/ship.m2.scout.rear_three_quarter.png",
+      "view": "rear_three_quarter"
+    },
+    {
+      "path": "assets/previews/scout_capsule/ship.m2.scout.top.png",
+      "view": "top"
+    },
+    {
+      "path": "assets/previews/scout_capsule/ship.m2.scout.bottom.png",
+      "view": "bottom"
+    },
+    {
+      "path": "assets/previews/scout_capsule/ship.m2.scout.close_front_starboard.png",
+      "view": "close_front_starboard",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48,
+        "target_bias": [
+          0.0,
+          0.08,
+          -0.18
+        ]
+      }
+    },
+    {
+      "path": "assets/previews/scout_capsule/ship.m2.scout.close_rear_port.png",
+      "view": "close_rear_port",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48,
+        "target_bias": [
+          0.0,
+          0.08,
+          0.18
+        ]
+      }
+    },
+    {
+      "path": "assets/previews/scout_capsule/ship.m2.scout.close_starboard.png",
+      "view": "close_starboard",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48
+      }
+    },
+    {
+      "path": "assets/previews/scout_capsule/ship.m2.scout.close_port.png",
+      "view": "close_port",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.48
+      }
+    },
+    {
+      "path": "assets/previews/scout_capsule/ship.m2.scout.close_top.png",
+      "view": "close_top",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.5
+      }
+    },
+    {
       "path": "assets/previews/scout_capsule/ship.m2.scout.capsule_closeup.png",
+      "view": "capsule_closeup",
+      "width": 768,
+      "height": 512,
       "options": {
         "focus_contains": "CAPSULE__"
-      },
-      "width": 768,
-      "height": 512
+      }
     },
     {
-      "view": "capsule_separated",
       "path": "assets/previews/scout_capsule/ship.m2.scout.capsule_separated.png",
+      "view": "capsule_separated",
       "width": 768,
       "height": 512
     },
     {
-      "view": "debug_collision_separated",
-      "path": "assets/previews/scout_capsule/ship.m2.scout.debug_collision_separated.png"
+      "path": "assets/previews/scout_capsule/ship.m2.scout.debug_collision.png",
+      "view": "debug_collision"
+    },
+    {
+      "path": "assets/previews/scout_capsule/ship.m2.scout.debug_collision_separated.png",
+      "view": "debug_collision_separated"
+    },
+    {
+      "path": "assets/previews/scout_capsule/ship.m2.scout.debug_hardpoints.png",
+      "view": "debug_hardpoints"
     }
   ],
   "validation": {
@@ -380,11 +459,22 @@
     "required_views": [
       "three_quarter",
       "side",
-      "debug_collision",
-      "debug_hardpoints",
+      "front",
+      "rear",
+      "side_port",
+      "rear_three_quarter",
+      "top",
+      "bottom",
+      "close_front_starboard",
+      "close_rear_port",
+      "close_starboard",
+      "close_port",
+      "close_top",
       "capsule_closeup",
       "capsule_separated",
-      "debug_collision_separated"
+      "debug_collision",
+      "debug_collision_separated",
+      "debug_hardpoints"
     ],
     "debug_hardpoints": {
       "direction": "-Z"

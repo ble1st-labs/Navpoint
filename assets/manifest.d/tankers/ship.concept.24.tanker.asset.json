@@ -95,7 +95,7 @@
           "min": [
             -26.901960372924805,
             -6.830999851226807,
-            -78.30000305175781
+            -84.23999786376953
           ]
         },
         "connected_component_count": 1,
@@ -123,7 +123,7 @@
           "min": [
             -26.901960372924805,
             -6.614999771118164,
-            -78.30000305175781
+            -84.23999786376953
           ]
         },
         "connected_component_count": 1,
@@ -151,7 +151,7 @@
           "min": [
             -26.864999771118164,
             -6.614999771118164,
-            -78.30000305175781
+            -84.23999786376953
           ]
         },
         "connected_component_count": 1,
@@ -183,7 +183,7 @@
       "min": [
         -28.079999923706055,
         -7.289999961853027,
-        -81.67500305175781
+        -84.31999969482422
       ]
     },
     "LOD0": {
@@ -195,7 +195,7 @@
       "min": [
         -26.901960372924805,
         -6.830999851226807,
-        -78.30000305175781
+        -84.23999786376953
       ]
     },
     "LOD1": {
@@ -207,7 +207,7 @@
       "min": [
         -26.901960372924805,
         -6.614999771118164,
-        -78.30000305175781
+        -84.23999786376953
       ]
     },
     "LOD2": {
@@ -219,7 +219,7 @@
       "min": [
         -26.864999771118164,
         -6.614999771118164,
-        -78.30000305175781
+        -84.23999786376953
       ]
     },
     "coordinate_system": "+Y up, -Z forward, +X right",
@@ -250,7 +250,7 @@
             "min": [
               -26.901960372924805,
               -6.830999851226807,
-              -78.30000305175781
+              -84.23999786376953
             ]
           },
           "connected_component_count": 1,
@@ -278,7 +278,7 @@
             "min": [
               -26.901960372924805,
               -6.614999771118164,
-              -78.30000305175781
+              -84.23999786376953
             ]
           },
           "connected_component_count": 1,
@@ -306,7 +306,7 @@
             "min": [
               -26.864999771118164,
               -6.614999771118164,
-              -78.30000305175781
+              -84.23999786376953
             ]
           },
           "connected_component_count": 1,
@@ -518,7 +518,7 @@
           "min": [
             -28.079999923706055,
             -7.289999961853027,
-            -81.67500305175781
+            -84.31999969482422
           ]
         },
         "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -543,7 +543,7 @@
           "min": [
             -28.079999923706055,
             -7.289999961853027,
-            -81.67500305175781
+            -84.31999969482422
           ]
         },
         "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -613,7 +613,7 @@
             "min": [
               -26.901960372924805,
               -6.830999851226807,
-              -78.30000305175781
+              -84.23999786376953
             ]
           },
           "connected_component_count": 1,
@@ -641,7 +641,7 @@
             "min": [
               -26.901960372924805,
               -6.614999771118164,
-              -78.30000305175781
+              -84.23999786376953
             ]
           },
           "connected_component_count": 1,
@@ -669,7 +669,7 @@
             "min": [
               -26.864999771118164,
               -6.614999771118164,
-              -78.30000305175781
+              -84.23999786376953
             ]
           },
           "connected_component_count": 1,
@@ -731,10 +731,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/tankers/ship.concept.24.tanker_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "9319e1c8fc358d813281f598b2da1117f801e6834c68c28c6d2bb39ec4b301d5",
+    "sha256": "aee0c504a012149829843f7192f2712ea48251b9cdff57c7745a83c018889689",
     "triangles": 36
   },
-  "content_hash": "7cc391a82641454cafc519f41c5c88edbee404d140703aff6ceb90ce9b0a2f5d",
+  "content_hash": "31417c42d8b9d6061488342447dfba4b5477695cd4ba571cf6b64c4bea3ff3f2",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -975,23 +975,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/tankers/ship.concept.24.tanker.lod0.glb",
-      "sha256": "7cc391a82641454cafc519f41c5c88edbee404d140703aff6ceb90ce9b0a2f5d",
-      "triangles": 6718,
-      "vertices": 3567
+      "sha256": "31417c42d8b9d6061488342447dfba4b5477695cd4ba571cf6b64c4bea3ff3f2",
+      "triangles": 6750,
+      "vertices": 3583
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/tankers/ship.concept.24.tanker.lod1.glb",
-      "sha256": "d8fec02ff4ba2bd8adb4055197188096f58cd0d55068c46a4f197d5a51ebe9f1",
-      "triangles": 3094,
-      "vertices": 1717
+      "sha256": "3918367f50f6acda616851f2ecba420763a36cae05f46f926dd30f0c7641a4b2",
+      "triangles": 3110,
+      "vertices": 1725
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/tankers/ship.concept.24.tanker.lod2.glb",
-      "sha256": "5968b8df13fbc49cf9db075e555f4a71c8b4b54598a1694680e6605f9633570e",
-      "triangles": 1898,
-      "vertices": 1049
+      "sha256": "b2205e49d0638acafd405a5850d487d9a284275e0c5407e72597400469a8c1a8",
+      "triangles": 1914,
+      "vertices": 1057
     }
   },
   "materials": {
@@ -1062,46 +1062,46 @@
   "output": "assets/runtime/tankers/ship.concept.24.tanker.lod0.glb",
   "outputs": [
     {
-      "bytes": 377156,
+      "bytes": 379652,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/tankers/ship.concept.24.tanker.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 35,
-      "sha256": "7cc391a82641454cafc519f41c5c88edbee404d140703aff6ceb90ce9b0a2f5d",
+      "sha256": "31417c42d8b9d6061488342447dfba4b5477695cd4ba571cf6b64c4bea3ff3f2",
       "source": "assets/blender/tankers/ship.concept.24.tanker.blend",
       "source_part_count": 112
     },
     {
-      "bytes": 185228,
+      "bytes": 186092,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/tankers/ship.concept.24.tanker.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 35,
-      "sha256": "d8fec02ff4ba2bd8adb4055197188096f58cd0d55068c46a4f197d5a51ebe9f1",
+      "sha256": "3918367f50f6acda616851f2ecba420763a36cae05f46f926dd30f0c7641a4b2",
       "source": "assets/blender/tankers/ship.concept.24.tanker.blend",
       "source_part_count": 93
     },
     {
-      "bytes": 121988,
+      "bytes": 122852,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/tankers/ship.concept.24.tanker.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 27,
-      "sha256": "5968b8df13fbc49cf9db075e555f4a71c8b4b54598a1694680e6605f9633570e",
+      "sha256": "b2205e49d0638acafd405a5850d487d9a284275e0c5407e72597400469a8c1a8",
       "source": "assets/blender/tankers/ship.concept.24.tanker.blend",
       "source_part_count": 54
     },
     {
-      "bytes": 5876,
+      "bytes": 5872,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/tankers/ship.concept.24.tanker_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 3,
-      "sha256": "9319e1c8fc358d813281f598b2da1117f801e6834c68c28c6d2bb39ec4b301d5",
+      "sha256": "aee0c504a012149829843f7192f2712ea48251b9cdff57c7745a83c018889689",
       "source": "assets/blender/tankers/ship.concept.24.tanker.blend",
       "source_part_count": 3
     }
@@ -1109,12 +1109,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 255812,
+      "bytes": 252309,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/tankers/ship.concept.24.tanker.three_quarter.png",
       "review_state": "attached",
-      "sha256": "5c616edb46e4ceb90f697e62dde9cd3fa794244d2a8d29fe8ebbe70efdbbd988",
+      "sha256": "082308b4418e63e96da458be52ab03af712efebe828809d0da289e8b725de21f",
       "source": [
         "assets/blender/tankers/ship.concept.24.tanker.blend"
       ],
@@ -1124,12 +1125,13 @@
       "width": 640
     },
     {
-      "bytes": 215856,
+      "bytes": 213437,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/tankers/ship.concept.24.tanker.side.png",
       "review_state": "attached",
-      "sha256": "8143807af040dd7c92d2ed1ab4c987386b97d57086b63ccb87fd442ed31dd8d8",
+      "sha256": "383c08439f976d4dd10476c0aca5f34254a1fbb2338c49c254c79f0c83f0f550",
       "source": [
         "assets/blender/tankers/ship.concept.24.tanker.blend"
       ],
@@ -1139,13 +1141,205 @@
       "width": 640
     },
     {
-      "bytes": 622690,
+      "bytes": 300356,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.front.png",
+      "review_state": "attached",
+      "sha256": "7e6d971fa37beeec9f5bb1458e70e888d64efb02cb1b609c179ce6f5971f1056",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "view": "front",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 304529,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.rear.png",
+      "review_state": "attached",
+      "sha256": "3a6c7557ec597cccb5db978ffa3260405baa7d36556ab51cbfb9f243160d64b7",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "view": "rear",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 242866,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.side_port.png",
+      "review_state": "attached",
+      "sha256": "04d6bfe728948389f03ae91044cb1584b21b1248f1d7483d6873c85b04ef7d82",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "view": "side_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 284975,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.rear_three_quarter.png",
+      "review_state": "attached",
+      "sha256": "1b59ddc67688dcf5c7f49e81b0ea08daa293650349d42215fa4cb4c828b0c4a6",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "view": "rear_three_quarter",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 275825,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.top.png",
+      "review_state": "attached",
+      "sha256": "b0b94eb152a1de667b616189f48b3487789241ce16e5dbf2c3b3aeb067e8b32e",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "view": "top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 260679,
+      "collision_display": "not_included",
+      "framing": "far",
+      "height": 480,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.bottom.png",
+      "review_state": "attached",
+      "sha256": "ed5edf59185d9138fa5c3caee3df68f0ed84da5d0c307377a2e6ea20c151f9eb",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "view": "bottom",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 640
+    },
+    {
+      "bytes": 555192,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.close_front_starboard.png",
+      "review_state": "attached",
+      "sha256": "d8bd16471d211f837dacaf9dc98960befbc39c438cc8f577c65c9af35a9be515",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "target_bias": [
+        0.0,
+        0.08,
+        -0.18
+      ],
+      "view": "close_front_starboard",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 533323,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.close_rear_port.png",
+      "review_state": "attached",
+      "sha256": "97dc43813bf2ecaedfd793ff53c16e396687df7667dd19506a288dea13dcc5a2",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "target_bias": [
+        0.0,
+        0.08,
+        0.18
+      ],
+      "view": "close_rear_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 411225,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.close_starboard.png",
+      "review_state": "attached",
+      "sha256": "bb90df91c76aeb23be7ecb5197515bdadfe4c2838d6aa97c979bd61d7f33544c",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "view": "close_starboard",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 398660,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.close_port.png",
+      "review_state": "attached",
+      "sha256": "a87f752135441c493ee3c0cbdf789d7bc01eac53e7df7fa3c8e64ea992e2cdf8",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "view": "close_port",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.48
+    },
+    {
+      "bytes": 441921,
+      "collision_display": "not_included",
+      "framing": "near",
+      "height": 512,
+      "path": "assets/previews/tankers/ship.concept.24.tanker.close_top.png",
+      "review_state": "attached",
+      "sha256": "1cea07b8e79d75dad6755c8a4bb8f77d5e9374fd929956c02a894b001cac5a97",
+      "source": [
+        "assets/blender/tankers/ship.concept.24.tanker.blend"
+      ],
+      "view": "close_top",
+      "visible_hull_display": "runtime_materials",
+      "visible_state_geometry": "runtime_attached_lod0",
+      "width": 768,
+      "zoom": 0.5
+    },
+    {
+      "bytes": 703268,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
+      "framing": "near",
       "height": 512,
       "path": "assets/previews/tankers/ship.concept.24.tanker.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "40650399fabbd04121c11c0e669bbadde38e647c1e0170fa79f372a82de18385",
+      "sha256": "b3a651cd51deea42b3a3e5c2766c81dd013df1bd33a11f2aee26d5afc902a6d7",
       "source": [
         "assets/blender/tankers/ship.concept.24.tanker.blend"
       ],
@@ -1155,12 +1349,13 @@
       "width": 768
     },
     {
-      "bytes": 331061,
+      "bytes": 325657,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 512,
       "path": "assets/previews/tankers/ship.concept.24.tanker.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "9b1bc10eee4aaba96d9a627b3833f8c975b68c7e3271fd1256f174d23ee36483",
+      "sha256": "41bcafda22ea8a3760e26311b94956680cbbbe58003982616789f9e70b0ac9d1",
       "source": [
         "assets/blender/tankers/ship.concept.24.tanker.blend"
       ],
@@ -1170,13 +1365,14 @@
       "width": 768
     },
     {
-      "bytes": 198274,
+      "bytes": 197134,
       "collision_display": "collision_only_edge_wire",
+      "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/tankers/ship.concept.24.tanker.debug_collision.png",
       "review_state": "attached",
-      "sha256": "3eafb78cae7bbdd211f7bd600d597920fefff9cf8a2eb1f0575adb05912b704b",
+      "sha256": "a8346dad250852e6129f2a2945b1a694bc05a23b10bc6322c51db6b563af6327",
       "source": [
         "assets/blender/tankers/ship.concept.24.tanker.blend"
       ],
@@ -1187,13 +1383,14 @@
       "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
     },
     {
-      "bytes": 195134,
+      "bytes": 193621,
       "collision_display": "collision_only_edge_wire",
+      "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/tankers/ship.concept.24.tanker.debug_collision_separated.png",
       "review_state": "separated",
-      "sha256": "f68ef412bfec258e6c1bd17ab1e515b4145c6cc1ca17db67fe54568e90a76f37",
+      "sha256": "a5e52e8962a9327ef1f63c242aff2d679cea2834020993dd33472b3175842414",
       "source": [
         "assets/blender/tankers/ship.concept.24.tanker.blend"
       ],
@@ -1208,9 +1405,10 @@
         "E0",
         "E1"
       ],
-      "bytes": 263276,
+      "bytes": 237590,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
+      "framing": "far",
       "hardpoint_labels": [
         "T0",
         "T1",
@@ -1224,7 +1422,7 @@
       "height": 480,
       "path": "assets/previews/tankers/ship.concept.24.tanker.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "93717a7bf16d9558f607c060e25482dd5e7d4de8f61ad3b4cdf6382177e7c0af",
+      "sha256": "29379f2c73ded302d81ff4406f556f3270200ca5722b8be6a35704e868bfabf5",
       "source": [
         "assets/blender/tankers/ship.concept.24.tanker.blend"
       ],
@@ -1521,7 +1719,7 @@
     "unapplied_recess_boolean_modifiers": 18,
     "unapplied_triangulate_modifiers": 312
   },
-  "source_sha256": "ac85396da20f3b73ab0c051e0e62882be7c02f9ad56d527be000935bcdd0ca10",
+  "source_sha256": "67d4bac97b0ef4632ccf656683c693919d1cfce6b706775c84a15fc9ee177042",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

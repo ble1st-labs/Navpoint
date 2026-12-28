@@ -33,6 +33,7 @@ def build_karawane_07(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="sand", bevel=0.07)
+        fc.bow_cap(ctx, lod, "HULL__BowProwCap", -29.6, -2.2, 2.8, 3.6, depth=1.5, mat="dark_steel", accent_mat="hazard")
         fc.integrated_visor(ctx, lod, "HULL__BowVisor", -28.8, -25.6, 2.75, 4.75, 2.2, 3.0, glass_mat="sensor", brow_mat="rust", style="industrial")
 
         # Three distinct chamfered armored cargo cars + ribbed red coupler rings!
@@ -52,8 +53,9 @@ def build_karawane_07(ctx):
                     fc.box(ctx, lod, f"HULL__CouplerCollar_{idx}", (0.0, 0.45, zc + 6.75), (13.3, 4.2, 0.85), mat="dark_steel")
 
         fc.conduit_pair(ctx, lod, "HULL__TrainConduit", 1.7, 3.85, -18.0, 20.0, 0.32, mat="dark_steel", clamp_mat="hazard", clamps=5)
-        fc.shrouded_engine_pair(ctx, lod, 3.4, 1.4, 30.6, 1.75, 5.6, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=12, tag="Up")
-        fc.shrouded_engine_pair(ctx, lod, 3.4, -1.3, 30.6, 1.75, 5.6, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=12, tag="Lo")
+        # Spaced stacked 2x2 engine pairs (ΔY=3.20 > 2*1.45, bottom -2.40 > belly -2.80 -> zero vertical clipping!).
+        fc.shrouded_engine_pair(ctx, lod, 3.4, 2.25, 30.6, 1.45, 5.6, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=12, tag="Up")
+        fc.shrouded_engine_pair(ctx, lod, 3.4, -0.95, 30.6, 1.45, 5.6, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=12, tag="Lo")
 
     fc.add_job_hardpoints(ctx, accent="hazard", scale=1.15)
     fc.col_box(ctx, "CoreHull", (0.0, 1.5, 0.5), (18.8, 9.2, 62.5))
@@ -77,6 +79,7 @@ def build_kontor_08(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="utility", bevel=0.07)
+        fc.bow_cap(ctx, lod, "HULL__TugBowFender", -21.8, -1.8, 1.8, 3.2, depth=1.35, mat="dark_steel", accent_mat="signal")
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 6.2, 9.2, 4.55, 6.45, 3.2, 3.8, glass_mat="sensor", brow_mat="signal")
 
         # Forward working deck container holds + slimmer aft-shifted crane arch for cleaner T1 firing arc!
@@ -108,7 +111,8 @@ def build_kurier_09(ctx):
     belly = -0.82
     # Clean flat landing belly! Dorsal deck sits at Y=1.42 over Z=2..8 for flush T0!
     hull = [
-        fc.st(-14.2, -0.45, 0.42, 0.70, chamfer=0.28),
+        fc.prow_tip(-15.4, -0.38, 0.30, hx=0.20),
+        fc.st(-13.4, -0.52, 0.55, 0.92, chamfer=0.32),
         fc.st(-8.8, belly, 1.15, 2.25, chamfer=0.80),
         fc.st(-6.2, belly, 1.38, 2.65, chamfer=0.90),
         fc.st(-1.0, belly, 1.46, 3.15, chamfer=1.05),
@@ -133,11 +137,11 @@ def build_kurier_09(ctx):
         fc.mirror_prism(ctx, lod, "HULL__Wing", wing_pts, 0.05, 0.66, mat="pearl", bevel=0.03)
 
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-            # Oversized courier engine nacelles (signature silhouette) with multi-ring glow!
+            # Matched 16-segment violet intake cap (radius_top=1.60 inset cleanly inside 1.72 body -> zero clipping triangles!).
             fc.cyl(ctx, lod, f"HULL__BigNacelle{tag}", (side * 6.0, 0.38, 6.0), 1.72, 11.4, mat="pearl", axis="Z", segments=16)
-            fc.cyl(ctx, lod, f"HULL__NacIntake{tag}", (side * 6.0, 0.38, 0.1), 1.48, 1.2, mat="violet", axis="Z", segments=14, radius_top=1.72)
-            fc.cyl(ctx, lod, f"HULL__NacGlowRing{tag}", (side * 6.0, 0.38, 11.6), 1.50, 0.78, mat="emerald", axis="Z", segments=14)
-            fc.cyl(ctx, lod, f"HULL__NacNozzle{tag}", (side * 6.0, 0.38, 12.15), 1.15, 0.65, mat="dark_steel", axis="Z", segments=12)
+            fc.cyl(ctx, lod, f"HULL__NacIntake{tag}", (side * 6.0, 0.38, -0.05), 1.18, 1.25, mat="violet", axis="Z", segments=16, radius_top=1.60)
+            fc.cyl(ctx, lod, f"HULL__NacGlowRing{tag}", (side * 6.0, 0.38, 11.6), 1.50, 0.78, mat="emerald", axis="Z", segments=16)
+            fc.cyl(ctx, lod, f"HULL__NacNozzle{tag}", (side * 6.0, 0.38, 12.15), 1.15, 0.65, mat="dark_steel", axis="Z", segments=14)
             if lod != "LOD2":
                 fc.box(ctx, lod, f"HULL__NacStrake{tag}", (side * 7.65, 0.38, 6.2), (0.45, 0.42, 8.6), mat="violet", bevel=0.02)
                 fc.cyl(ctx, lod, f"HULL__NacBand{tag}", (side * 6.0, 0.38, 5.2), 1.82, 0.75, mat="violet", axis="Z", segments=14)

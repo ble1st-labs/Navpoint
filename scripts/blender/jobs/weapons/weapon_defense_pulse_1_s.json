@@ -31,6 +31,61 @@
     {
       "path": "assets/previews/weapons/weapon.defense_pulse_1.s.three_quarter.png",
       "view": "three_quarter"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.s.side.png",
+      "view": "side"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.s.front.png",
+      "view": "front"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.s.rear.png",
+      "view": "rear"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.s.side_port.png",
+      "view": "side_port"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.s.rear_three_quarter.png",
+      "view": "rear_three_quarter"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.s.top.png",
+      "view": "top"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.s.bottom.png",
+      "view": "bottom"
+    },
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.s.close_front_starboard.png",
+      "view": "close_front_starboard",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.55
+      }
+    },
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.s.close_rear_port.png",
+      "view": "close_rear_port",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.55
+      }
+    },
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse_1.s.close_top.png",
+      "view": "close_top",
+      "width": 768,
+      "height": 512,
+      "options": {
+        "zoom": 0.55
+      }
     }
   ],
   "runtime_prefix": "assets/runtime/weapons/weapon.defense_pulse_1.s",
@@ -162,7 +217,17 @@
       "source": "design.md mobile-first weapon budget (Core-M6 / A15)"
     },
     "required_views": [
-      "three_quarter"
+      "three_quarter",
+      "side",
+      "front",
+      "rear",
+      "side_port",
+      "rear_three_quarter",
+      "top",
+      "bottom",
+      "close_front_starboard",
+      "close_rear_port",
+      "close_top"
     ]
   }
 }

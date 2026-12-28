@@ -17,11 +17,12 @@ import fleet_common as fc
 
 
 def build_vermessungsstern_10(ctx):
-    """10 Vermessungsstern (G): 46u sculpted asymmetric cartography ship with dorsal crossbar."""
+    """10 Vermessungsstern (G): 46u sculpted symmetric cartography ship with twin lab nacelles & dorsal crossbar."""
     belly = -1.95
-    # Flat bow foredeck (Y=2.38 at Z=-20.0..-15.0 for T1), rising bridge crest at Z=-11..-4.5, flat T0 deck at Y=2.75!
+    # Pointed sleek prow -> flat bow foredeck (Y=2.38 at Z=-20.0..-15.0 for T1), rising bridge crest, flat T0 deck at Y=2.75!
     hull = [
-        fc.st(-22.8, -1.25, 0.95, 1.45, chamfer=0.55),
+        fc.prow_tip(-24.2, -1.05, 0.75, hx=0.35),
+        fc.st(-22.2, -1.35, 1.35, 1.85, chamfer=0.60),
         fc.st(-20.0, belly, 2.38, 3.45, chamfer=0.95),  # flush bow T1 foredeck
         fc.st(-14.8, belly, 2.38, 4.15, chamfer=1.10),
         fc.st(-10.5, belly, 3.45, 4.95, chamfer=1.35),  # integrated sleek bridge crest
@@ -35,24 +36,25 @@ def build_vermessungsstern_10(ctx):
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="pearl", bevel=0.06)
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -14.2, -10.8, 2.38, 3.48, 1.95, 2.55, glass_mat="sensor", brow_mat="violet")
 
-        # Signature asymmetric starboard laboratory outrigger (clear above landing belly!).
+        # Symmetric port & starboard laboratory outrigger nacelles (clear above landing belly!).
         arm_pts = [(4.8, -9.5), (9.4, -7.0), (9.6, 3.5), (4.8, 5.5)]
-        fc.prism(ctx, lod, "HULL__AsymArm", arm_pts, 0.45, 1.65, mat="pearl", bevel=0.04)
-        fc.cyl(ctx, lod, "HULL__AsymLab", (9.4, 0.45, -1.8), 2.15, 14.5, mat="utility", axis="Z", segments=14)
-        if lod != "LOD2":
-            for zb, bt in ((-6.5, "F"), (-1.8, "M"), (2.8, "A")):
-                fc.cyl(ctx, lod, f"HULL__LabRing_{bt}", (9.4, 0.45, zb), 2.32, 0.65, mat="violet", axis="Z", segments=14)
-            fc.dome(ctx, lod, "HULL__LabCap", (9.4, 0.45, -9.2), (1.85, 1.85, 1.15), mat="emerald", segments=12, rings=5)
-
-        # Signature sculpted dorsal sensor crossbar (shifted slightly aft & lower for cleaner T0/T1 fire arcs!).
-        fc.loft(ctx, lod, "HULL__SensorMast", [
-            fc.st(2.6, 2.5, 4.65, 1.35, chamfer=0.42),
-            fc.st(6.0, 2.5, 4.65, 1.35, chamfer=0.42),
-        ], mat="violet", bevel=0.04)
-        fc.box(ctx, lod, "HULL__SensorCrossbar", (0.0, 4.55, 4.3), (19.6, 1.20, 2.5), mat="utility", bevel=0.04)
+        fc.mirror_prism(ctx, lod, "HULL__LabArm", arm_pts, 0.45, 1.65, mat="pearl", bevel=0.04)
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-            fc.ring(ctx, lod, f"HULL__SurveyRing{tag}", (side * 8.4, 4.55, 4.3), 2.35, 1.60, 1.10, mat="pearl", axis="Z", segments=16)
-            fc.cyl(ctx, lod, f"HULL__SurveyHub{tag}", (side * 8.4, 4.55, 4.3), 0.76, 2.8, mat="emerald", axis="Z", segments=12)
+            fc.cyl(ctx, lod, f"HULL__LabNacelle{tag}", (side * 9.4, 0.45, -1.8), 2.15, 14.5, mat="utility", axis="Z", segments=14)
+            if lod != "LOD2":
+                for zb, bt in ((-6.5, "F"), (-1.8, "M"), (2.8, "A")):
+                    fc.cyl(ctx, lod, f"HULL__LabRing{tag}_{bt}", (side * 9.4, 0.45, zb), 2.30, 0.65, mat="violet", axis="Z", segments=14)
+            fc.dome(ctx, lod, f"HULL__LabCap{tag}", (side * 9.4, 0.45, -9.2), (1.85, 1.85, 1.15), mat="emerald", segments=12, rings=5)
+
+        # Signature sculpted dorsal sensor crossbar raised +1.05u so both sensor rings clear both lab nacelles cleanly!
+        fc.loft(ctx, lod, "HULL__SensorMast", [
+            fc.st(2.6, 2.5, 5.75, 1.35, chamfer=0.42),
+            fc.st(6.0, 2.5, 5.75, 1.35, chamfer=0.42),
+        ], mat="violet", bevel=0.04)
+        fc.box(ctx, lod, "HULL__SensorCrossbar", (0.0, 5.65, 4.3), (19.6, 1.20, 2.5), mat="utility", bevel=0.04)
+        for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
+            fc.ring(ctx, lod, f"HULL__SurveyRing{tag}", (side * 8.4, 5.65, 4.3), 2.28, 1.56, 1.10, mat="pearl", axis="Z", segments=16)
+            fc.cyl(ctx, lod, f"HULL__SurveyHub{tag}", (side * 8.4, 5.65, 4.3), 0.76, 2.8, mat="emerald", axis="Z", segments=12)
             # Sculpted forward flank sensor cheeks (U0/U1).
             fc.loft(ctx, lod, f"HULL__FlankPod{tag}", [
                 fc.st(-16.2, -1.45, 1.18, 0.95, cx=side * 5.0, chamfer=0.32),
@@ -64,19 +66,18 @@ def build_vermessungsstern_10(ctx):
         fc.shrouded_engine_pair(ctx, lod, 2.6, 0.35, 23.6, 1.48, 5.4, shroud_mat="violet", nozzle_mat="dark_steel", collar_mat="emerald", glow_mat="emerald", segments=14)
 
     fc.add_job_hardpoints(ctx, accent="utility", scale=0.95)
-    fc.col_box(ctx, "CoreHull", (0.5, 1.8, 0.5), (21.5, 9.8, 48.0))
+    fc.col_box(ctx, "CoreHull", (0.0, 2.0, 0.5), (24.0, 10.8, 50.0))
     caps.attach_ship_capsule(ctx)
     fc.ensure_col_bounds(ctx)
 
 
 def build_gassammler_12(ctx):
-    """12 Gassammler (G): 48u ram-scoop funnel bow, 3 pressure tanks, flat belly & dorsal scoop U2."""
+    """12 Gassammler (G): 48u open ram-scoop funnel bow, 3 pressure tanks, flat belly & dorsal scoop U2."""
     belly = -2.4
-    # Sweeping hull: wide landing-safe scoop bow (flat top Y=4.40 over Z=-20..-13.5 for flush T1!) rising smoothly into
-    # integrated stern bridge crest at Y=5.28 over Z=16..23 for flush T0!
+    # Pull main hull front station back to Z=-20.6 behind the open ram-scoop funnel so the purple/emerald
+    # collector ring frames a deep open dark intake throat (zero white wall blocking the scoop!).
     hull = [
-        fc.st(-23.6, -2.2, 4.4, 7.6, chamfer=2.1),
-        fc.st(-19.5, belly, 4.40, 6.6, chamfer=1.8),  # flush bow T1 collar deck
+        fc.st(-20.6, belly, 4.40, 6.2, chamfer=1.7),  # recessed bulkhead behind open funnel + flush bow T1 deck
         fc.st(-13.5, belly, 4.40, 5.4, chamfer=1.5),
         fc.st(-11.0, belly, 3.0, 4.8, chamfer=1.4),
         fc.st(-5.0, belly, 2.7, 4.3, chamfer=1.25),
@@ -90,13 +91,13 @@ def build_gassammler_12(ctx):
         # Clearly readable armored industrial stern bridge crest overlooking the three gas tanks!
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 11.2, 14.8, 4.65, 6.25, 2.4, 3.0, glass_mat="sensor", brow_mat="dark_steel", style="industrial")
 
-        # Signature glowing compression collar inside the flared bow scoop (centered at Y=1.1 -> clears belly!).
-        fc.ring(ctx, lod, "HULL__ScoopRingOuter", (0.0, 1.1, -23.3), 5.6, 3.8, 1.45, mat="violet", axis="Z", segments=16)
-        fc.ring(ctx, lod, "HULL__ScoopRingGlow", (0.0, 1.1, -21.9), 4.2, 2.8, 1.10, mat="emerald", axis="Z", segments=16)
-        fc.cyl(ctx, lod, "HULL__ScoopThroat", (0.0, 1.1, -19.2), 3.1, 3.4, mat="dark_steel", axis="Z", segments=12)
-        if lod != "LOD2":
-            for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-                fc.box(ctx, lod, f"HULL__ScoopFin{tag}", (side * 7.6, 1.1, -21.0), (1.1, 4.6, 5.6), mat="violet", bevel=0.04)
+        # Open stepped ram-scoop collector funnel projecting forward ahead of the hull bulkhead (Y=1.0 -> clears belly -2.4!).
+        fc.ring(ctx, lod, "HULL__ScoopRingOuter", (0.0, 1.0, -23.6), 4.6, 3.1, 2.4, mat="violet", axis="Z", segments=16)
+        fc.ring(ctx, lod, "HULL__ScoopRingGlow", (0.0, 1.0, -22.3), 3.35, 2.35, 1.4, mat="emerald", axis="Z", segments=16)
+        fc.cyl(ctx, lod, "HULL__ScoopThroat", (0.0, 1.0, -21.2), 2.55, 2.2, mat="dark_steel", axis="Z", segments=14)
+        fc.cyl(ctx, lod, "HULL__ScoopCore", (0.0, 1.0, -22.0), 0.75, 2.0, mat="emerald", axis="Z", segments=10, radius_top=0.32)
+        for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
+            fc.box(ctx, lod, f"HULL__ScoopFin{tag}", (side * 6.0, 1.0, -21.2), (1.5, 4.2, 5.2), mat="violet", bevel=0.04)
 
         # Signature 3 parallel pressurized gas cylinders (raised cleanly above belly datum!).
         for idx, (tx, ty) in enumerate(((-4.9, 0.55), (4.9, 0.55), (0.0, 3.55))):
