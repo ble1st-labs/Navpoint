@@ -63,6 +63,21 @@ type Models<'w, 's> = Query<
     (Without<DockDoor>, Without<DockReach>),
 >;
 
+/// Front face of the station and the opening of a horizontal bay.
+const MOUTH_Z: f32 = -70.0;
+const MOUTH_HEIGHT: f32 = 11.0;
+/// Depth of a deck leaf and the height of the deck it was made for.
+const LEAF_DEPTH: f32 = 38.0;
+const DECK_Y: f32 = 5.0;
+
+/// Stand a deck leaf up in the front face of a horizontal bay.
+fn upright(rest: Vec3, closed: Vec3) -> (Vec3, Transform) {
+    let place = Vec3::new(closed.x, rest.y + 1.2, MOUTH_Z - (closed.y - DECK_Y));
+    let turn = Transform::from_rotation(Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2))
+        .with_scale(Vec3::new(1.0, 1.0, MOUTH_HEIGHT / LEAF_DEPTH));
+    (place, turn)
+}
+
 /// Transform of a reaching part stretched to `reach` (`0..=1`).
 fn reach_transform(base: Vec3, section: Vec2, reach: f32) -> Transform {
     let length = 0.2 + (SHIP_FLANK - ARM_FACE) * reach;
@@ -96,7 +111,14 @@ fn spawn_site(
                 let Some(bay) = berth.door else {
                     continue;
                 };
+                // A bay approached level has its doors upright in the front face.
+                let front = berth.approach.y == berth.rest.y;
                 for (closed, slide) in hangar::bay_doors(berth.rest.x, berth.rest.z) {
+                    let (closed, turn) = if front {
+                        upright(berth.rest, closed)
+                    } else {
+                        (closed, Transform::IDENTITY)
+                    };
                     dock.spawn((
                         DockDoor {
                             site: index,
@@ -104,7 +126,7 @@ fn spawn_site(
                             closed,
                             slide,
                         },
-                        Transform::from_translation(closed),
+                        turn.with_translation(closed),
                         Visibility::Inherited,
                         scene(hangar::DOOR),
                     ));

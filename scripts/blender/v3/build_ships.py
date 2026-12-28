@@ -714,6 +714,20 @@ def salvage_station(s: Ship):
         for y in (-8.0, 1.0):
             s.window_row(side * 52.06, y, -66.0, -20.0, side, skip=4)
         s.box("DeckStripe", (side * 52.06, -3.6, -43.0), (0.2, 1.4, 52.0), "accent")
+    # Two horizontal bays below the deck, open to the front.
+    s.box("LowerFloor", (0.0, -24.0, -43.0), (104.0, 2.0, 54.0), "second")
+    s.box("LowerBack", (0.0, -17.5, -23.0), (104.0, 11.0, 14.0), "hull")
+    for x, width in ((0.0, 21.0), (-46.75, 10.5), (46.75, 10.5)):
+        s.box("LowerWall", (x, -17.5, -50.0), (width, 11.0, 40.0), "hull")
+    for c in (-26.0, 26.0):
+        for y in (-22.6, -12.4):
+            s.box("MouthRim", (c, y, -69.9), (31.0, 0.8, 0.4), "accent")
+        if fine:
+            for side in (-1, 1):
+                s.box("LowerStripe", (c + side * 13.6, -22.9, -50.0), (0.5, 0.12, 36.0), "accent")
+                for z in (-62.0, -52.0, -42.0, -34.0):
+                    s.box("LowerLamp", (c + side * 15.42, -17.5, z), (0.2, 0.6, 3.0), "window")
+                    s.box("LowerFloorLamp", (c + side * 9.0, -22.88, z), (0.8, 0.12, 0.8), "window")
     # Tractor projector between the bays, on the front edge of the deck.
     s.cyl("ProjectorRim", (0.0, 5.0, -68.0), 2.9, 0.24, "accent", axis="Y", segments=8)
     s.cyl("ProjectorSocket", (0.0, 5.1, -68.0), 2.2, 0.28, "dark", axis="Y", segments=8)
@@ -761,7 +775,7 @@ def salvage_station(s: Ship):
     if detail:
         for x in (-34.0, -17.0, 17.0, 34.0):
             s.box("DeckPlate", (x, 5.0, -21.0), (10.0, 0.3, 7.0), "second")
-    s.collision([((0, 2.5, 0), (30, 85, 30)), ((0, -8.5, -43), (104, 7, 54)), ((98, 0, 10), (166, 8, 8)),
+    s.collision([((0, 2.5, 0), (30, 85, 30)), ((0, -15, -43), (104, 20, 54)), ((98, 0, 10), (166, 8, 8)),
                  ((-50, 0, 10), (62, 31, 41))])
 
 

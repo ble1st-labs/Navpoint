@@ -412,6 +412,8 @@ fn encode_site(site: &DockSite) -> String {
         site.yaw,
         site.doors[0],
         site.doors[1],
+        site.doors[2],
+        site.doors[3],
         site.reach,
         site.speed,
     ];
@@ -429,8 +431,8 @@ fn decode_site(text: &str) -> Result<DockSite> {
         .map(|value| value.parse::<u32>().map_err(|_| invalid()))
         .collect::<Result<Vec<_>>>()?;
     let [kind, sector, phase, berth, floats @ ..] =
-        <[u32; 12]>::try_from(numbers).map_err(|_| invalid())?;
-    let [x, y, z, yaw, first, second, reach, speed] = floats.map(f32::from_bits);
+        <[u32; 14]>::try_from(numbers).map_err(|_| invalid())?;
+    let [x, y, z, yaw, first, second, third, fourth, reach, speed] = floats.map(f32::from_bits);
     let kind = *DOCK_KINDS.get(kind as usize).ok_or_else(invalid)?;
     if berth as usize >= kind.berths().len() {
         return Err(invalid());
@@ -442,7 +444,7 @@ fn decode_site(text: &str) -> Result<DockSite> {
         yaw,
         phase: *DOCK_PHASES.get(phase as usize).ok_or_else(invalid)?,
         berth: berth as usize,
-        doors: [first, second],
+        doors: [first, second, third, fourth],
         reach,
         speed,
     })

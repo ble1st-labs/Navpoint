@@ -57,7 +57,7 @@ fn there_and_back(world: &mut World, player: Entity) -> &'static Berth {
         step(world);
     }
     assert!(local(world, player).distance(berth.rest) < 0.1);
-    assert_eq!(site(world, player).doors, [0.0; 2]);
+    assert_eq!(site(world, player).doors, [0.0; 4]);
     assert_eq!(
         site(world, player).reach,
         if berth.clamps { 1.0 } else { 0.0 }
@@ -85,6 +85,8 @@ fn the_scout_docks_at_the_station_bays_and_the_nose_coupling() {
         (Vec3::new(-40.0, 60.0, -60.0), "Bucht 1"),
         (Vec3::new(40.0, 60.0, -60.0), "Bucht 2"),
         (Vec3::new(160.0, 10.0, -90.0), "Stirnkupplung"),
+        (Vec3::new(-30.0, -20.0, -160.0), "Frontbucht 1"),
+        (Vec3::new(30.0, -20.0, -160.0), "Frontbucht 2"),
     ] {
         let (mut world, player) = ship_near(DockKind::Salvage, start);
         assert_eq!(there_and_back(&mut world, player).name, name);
@@ -100,9 +102,20 @@ fn a_large_ship_docks_alongside_the_arm() {
 }
 
 #[test]
+fn the_assignment_follows_the_nearest_bay() {
+    let (mut world, player) = ship_near(DockKind::Amboss, Vec3::new(0.0, 80.0, -180.0));
+    press_e(&mut world);
+    assert_eq!(site(&world, player).assigned_berth().name, "Bucht 1");
+    let beside_second = site(&world, player).approach(1) + Vec3::new(0.0, 0.0, 140.0);
+    world.get_mut::<Position>(player).unwrap().0 = beside_second;
+    step(&mut world);
+    assert_eq!(site(&world, player).assigned_berth().name, "Bucht 2");
+}
+
+#[test]
 fn the_guidance_waits_while_the_station_is_in_the_way() {
-    // Behind the deck: the straight line to the bay leads through the hull.
-    let (mut world, player) = ship_near(DockKind::Salvage, Vec3::new(26.0, -20.0, -45.0));
+    // Behind the core: the straight line to the bay leads through the hull.
+    let (mut world, player) = ship_near(DockKind::Salvage, Vec3::new(0.0, -20.0, 50.0));
     press_e(&mut world);
     step(&mut world);
     assert_eq!(site(&world, player).phase, DockPhase::Assigned);
@@ -114,7 +127,7 @@ fn a_far_request_is_ignored_and_an_assigned_berth_can_be_cancelled() {
     press_e(&mut world);
     assert_eq!(site(&world, player).phase, DockPhase::Free);
 
-    let (mut world, player) = ship_near(DockKind::Amboss, Vec3::new(120.0, 30.0, 0.0));
+    let (mut world, player) = ship_near(DockKind::Amboss, Vec3::new(200.0, 30.0, 0.0));
     press_e(&mut world);
     assert_eq!(site(&world, player).phase, DockPhase::Assigned);
     press_e(&mut world);

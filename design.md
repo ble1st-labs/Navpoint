@@ -290,8 +290,8 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 ### 4.14 Andocken am Werftschiff
 
 - **Im Sektor:** Ein Amboss steht zum Spielstart an Steuerbord des Lotsen. Er bewegt sich nicht.
-- **Anfragen:** `E` innerhalb von `150 u` um einen Anflugpunkt weist die nähere Bucht zu, deren Tore öffnen. In dieser Reichweite gilt `E` dem Amboss, nicht einer Station.
-- **Leitführung:** Ab `60 u` vor dem Anflugpunkt übernimmt der Autopilot: um den Rumpf herum zum Punkt, waagerecht in Buchtrichtung ausrichten, senkrecht absenken. Die Düsen zeigen Schub und Gegenschub.
+- **Anfragen:** `E` innerhalb von `300 u` um einen Anflugpunkt weist den nächsten passenden Platz zu, dessen Tore öffnen. Solange der Pilot noch selbst fliegt, wandert die Zuweisung auf einen Platz mit, der mehr als `10 u` näher ist, auch zum anderen Dock. Direkt an einer Sektorstation gilt `E` weiter der Station. In dieser Reichweite gilt `E` dem Amboss, nicht einer Station.
+- **Leitführung:** Ab `120 u` vor dem Anflugpunkt übernimmt der Autopilot: um den Rumpf herum zum Punkt, waagerecht in Buchtrichtung ausrichten, senkrecht absenken. Die Düsen zeigen Schub und Gegenschub.
 - **Angedockt:** Die Tore schließen, die Steuerung ist ohne Wirkung. `E` legt ab: Tore auf, senkrecht hinaus, am Anflugpunkt übernimmt wieder der Pilot.
 - **Abbrechen:** `E` bricht ab, solange das Schiff noch über dem Deck ist.
 - **Sperren:** Nur der Lotse; nicht während Container oder Kapsel geholt werden. In der Bucht wird nichts ab- oder angekoppelt. Eine mitgebrachte Kapsel geht beim Andocken an den Amboss über.
@@ -302,10 +302,13 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 
 Koordinaten relativ zur Stationsmitte (`+X` rechts, `+Y` oben, `−Z` Buchtenseite). Asset `station.salvage`, Akzent Grün `#3F9E6B`. Im Sektor bei `(−480, 0, 140)`.
 
+Die Station mischt senkrechte und waagerechte Buchten; an Stationen haben waagerechte Vorrang.
+
 | Bauteil | Lage und Maße |
 |---|---|
 | Kern | Achteckturm, Radius `16`, `y −40…+45`, Leitstand-Glasring `y +31,5`, Antennen bis `y +65` |
-| Hangardeck | `x −52…+52`, `z −70…−16`, `y −12…+5` |
+| Hangardeck | `x −52…+52`, `z −70…−16`, `y −25…+5` |
+| Frontbuchten 1 / 2 | unter dem Deck, Öffnung `31 × 11` in der Front (`z −70`), Einflug waagerecht, Tore schieben seitlich |
 | Buchten 1 / 2 | Mitte `x ∓26`, `z −45`, je `31 × 10 × 38`, Panzertore wie beim Amboss |
 | Dockarm | `x +16…+180`, `8 × 8`, `z +10`, mit Leitlichtern |
 | Klammern / Schleuse | `x 46` und `164` / `x 156`, fahren von `z 14` bis `31` aus |
@@ -316,6 +319,7 @@ Koordinaten relativ zur Stationsmitte (`+X` rechts, `+Y` oben, `−Z` Buchtensei
 | Liegeplatz | Schiffe | Anflugpunkt | Endlage | Bug |
 |---|---|---|---|---|
 | Bucht 1 / 2 | Lotse | `(∓26, 32,5, −45)` | `(∓26, −1,2, −45)` | `−Z` |
+| Frontbucht 1 / 2 | Lotse | `(∓26, −18,7, −130)` | `(∓26, −18,7, −49)` | `+Z` |
 | Stirnkupplung | Lotse | `(150, 0, −70)` | `(150, 0, −12)` | `+Z` |
 | Dockarm | Holk | `(112, 0, 110)` | `(112, 0, 46)` | `+X`, Backbord zum Arm |
 
