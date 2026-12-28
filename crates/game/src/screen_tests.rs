@@ -211,7 +211,10 @@ fn previous_next_wrap_and_despawn_the_previous_root() {
     assert!(!app.world().entities().contains(first));
     {
         let state = app.world().resource::<ModelViewerState>();
-        assert_eq!(state.selected_index(), catalog_entries().len() - 1);
+        assert_eq!(
+            state.selected_index(),
+            catalog_entries().len() + crate::viewer_exhibits::EXHIBITS.len() - 1
+        );
         assert_eq!(state.camera().yaw(), yaw);
         assert_eq!(state.camera().pitch(), pitch);
         assert_eq!(state.camera().target(), VIEWER_TARGET);

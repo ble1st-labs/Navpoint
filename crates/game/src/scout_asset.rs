@@ -64,7 +64,7 @@ fn attach_runtime_model(world: &mut World, owner: Entity, scene: &Handle<WorldAs
         .spawn((
             ChildOf(owner),
             WorldAssetRoot(scene.clone()),
-            Visibility::Visible,
+            Visibility::Inherited,
             ScoutGltfVisual,
         ))
         .id();
@@ -290,7 +290,7 @@ pub(crate) fn sync_scout_lods(world: &mut World) {
         let visibility = world
             .get::<Visibility>(old_visual)
             .copied()
-            .unwrap_or(Visibility::Visible);
+            .unwrap_or(Visibility::Inherited);
         if let Ok(entity) = world.get_entity_mut(old_visual) {
             entity.despawn();
         }
@@ -414,7 +414,7 @@ mod tests {
             for child in direct_children(&mut world, ship) {
                 assert_eq!(
                     world.get::<Visibility>(child).unwrap(),
-                    &Visibility::Visible
+                    &Visibility::Inherited
                 );
             }
         }
@@ -444,7 +444,7 @@ mod tests {
                 if hull || capsule {
                     assert_eq!(visibility, &Visibility::Hidden, "child {child:?}");
                 } else {
-                    assert_eq!(visibility, &Visibility::Visible, "child {child:?}");
+                    assert_eq!(visibility, &Visibility::Inherited, "child {child:?}");
                 }
             }
         }
@@ -501,7 +501,7 @@ mod tests {
         for child in direct_children(&mut world, sector.player) {
             let visibility = world.get::<Visibility>(child).unwrap();
             if world.get::<CapsuleVisual>(child).is_some() {
-                assert_eq!(visibility, &Visibility::Visible, "child {child:?}");
+                assert_eq!(visibility, &Visibility::Inherited, "child {child:?}");
             } else {
                 assert_eq!(visibility, &Visibility::Hidden, "child {child:?}");
             }

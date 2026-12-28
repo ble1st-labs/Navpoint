@@ -7,6 +7,7 @@
 //! much smaller independent weapons remain usable.  Leaving and re-entering
 //! the viewer resets selection and the complete orbit to their defaults.
 
+use crate::viewer_exhibits::{self, EXHIBITS, Exhibit, ExhibitRoot};
 use crate::{
     AppScreen,
     model_catalog::{
@@ -208,6 +209,13 @@ impl ModelViewerState {
         catalog_entries()
             .get(self.selected_index)
             .unwrap_or_else(|| &catalog_entries()[0])
+    }
+
+    /// The shown model if the selection is past the catalog entries.
+    pub fn selected_exhibit(&self) -> Option<&'static Exhibit> {
+        self.selected_index
+            .checked_sub(catalog_entries().len())
+            .and_then(|index| EXHIBITS.get(index))
     }
 
     pub fn root(&self) -> Option<Entity> {
@@ -584,7 +592,9 @@ fn update_thruster_button(
     state: Res<ModelViewerState>,
     mut buttons: Query<&mut Node, With<ViewerThrusterButton>>,
 ) {
-    let display = if state.selected_entry().category == ModelCategory::Ship {
+    let display = if state.selected_exhibit().is_none()
+        && state.selected_entry().category == ModelCategory::Ship
+    {
         Display::Flex
     } else {
         Display::None
@@ -645,7 +655,8 @@ fn update_capsule_button(world: &mut World) {
     }
     let state = world.resource::<ModelViewerState>();
     let state_id = state.selected_entry().id;
-    let is_ship = state.selected_entry().category == ModelCategory::Ship;
+    let is_ship = state.selected_exhibit().is_none()
+        && state.selected_entry().category == ModelCategory::Ship;
     let Some(root) = state.root else {
         return;
     };
@@ -980,7 +991,7 @@ pub(crate) fn leave_viewer(world: &mut World) {
         .get_resource_mut::<ModelViewerState>()
         .and_then(|mut state| state.root.take());
     if let Some(root) = root
-        && let Err(error) = despawn_catalog_model(world, root)
+        && let Err(error) = despawn_model(world, root)
     {
         bevy::log::error!(target: "navpoint::viewer", ?error, "Could not despawn viewer model");
     }
@@ -998,7 +1009,7 @@ pub fn previous_model(world: &mut World) -> Result<Entity, ModelCatalogError> {
 }
 
 fn select_relative(world: &mut World, direction: isize) -> Result<Entity, ModelCatalogError> {
-    let len = catalog_entries().len();
+    let len = model_count();
     if len == 0 {
         return Err(ModelCatalogError::UnknownModelId(
             "<empty catalog>".to_string(),
@@ -1020,19 +1031,36 @@ fn replace_model(
     index: usize,
     reset_orbit: bool,
 ) -> Result<Entity, ModelCatalogError> {
-    let entry = catalog_entries()
-        .get(index)
-        .ok_or_else(|| ModelCatalogError::UnknownModelId(format!("index {index}")))?;
+    if index >= model_count() {
+        return Err(ModelCatalogError::UnknownModelId(format!("index {index}")));
+    }
     let previous = world
         .get_resource::<ModelViewerState>()
         .and_then(|state| state.root);
     if let Some(root) = previous {
-        despawn_catalog_model(world, root)?;
+        despawn_model(world, root)?;
         if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
             state.root = None;
         }
     }
 
+    let Some(entry) = catalog_entries().get(index) else {
+        let exhibit = &EXHIBITS[index - catalog_entries().len()];
+        let root = viewer_exhibits::spawn(world, exhibit);
+        let mut state = world.resource_mut::<ModelViewerState>();
+        state.selected_index = index;
+        state.root = Some(root);
+        state.last_error = None;
+        if reset_orbit {
+            state.camera = OrbitCamera::default();
+        }
+        state.camera.set_distance(
+            exhibit
+                .camera_distance()
+                .clamp(MIN_ORBIT_DISTANCE, MAX_ORBIT_DISTANCE),
+        );
+        return Ok(root);
+    };
     let root = spawn_catalog_model(world, entry.id, Transform::from_translation(VIEWER_TARGET))?;
     crate::fleet_assets::attach_catalog_runtime_assets(world, root, entry);
     let mut state = world.resource_mut::<ModelViewerState>();
@@ -1051,6 +1079,18 @@ fn replace_model(
         state.camera.orbit_radians(core::f32::consts::PI, 0.3);
     }
     Ok(root)
+}
+
+fn model_count() -> usize {
+    catalog_entries().len() + EXHIBITS.len()
+}
+
+fn despawn_model(world: &mut World, root: Entity) -> Result<(), ModelCatalogError> {
+    if world.get::<ExhibitRoot>(root).is_some() {
+        world.despawn(root);
+        return Ok(());
+    }
+    despawn_catalog_model(world, root).map(|_| ())
 }
 
 fn recommended_distance(entry: &ModelCatalogEntry) -> f32 {
@@ -1321,23 +1361,25 @@ fn update_viewer_metadata(
     let position = format!(
         "Modell {}/{} - Ziel (0, 0, 0)",
         state.selected_index + 1,
-        catalog_entries().len()
+        model_count()
     );
+    let exhibit = state.selected_exhibit();
     for (mut text, mut color, name, id, category_flag, status_flag, position_flag, error) in
         &mut texts
     {
         if name {
-            **text = ascii_ui_text(entry.display_name);
+            **text = ascii_ui_text(exhibit.map_or(entry.display_name, |e| e.display_name));
         }
         if id {
-            **text = entry.id.to_string();
+            **text = exhibit.map_or(entry.id, |e| e.id).to_string();
         }
         if category_flag {
-            **text = format!("Kategorie: {category}");
+            **text = format!("Kategorie: {}", exhibit.map_or(category, |e| e.category));
         }
         if status_flag {
+            let status = exhibit.map_or(status, |_| "Asset");
             **text = format!("Status: {status}");
-            color.0 = if entry.status == ModelStatus::Concept {
+            color.0 = if exhibit.is_none() && entry.status == ModelStatus::Concept {
                 CONCEPT
             } else {
                 IMPLEMENTED
@@ -1351,7 +1393,7 @@ fn update_viewer_metadata(
         }
     }
     for mut node in &mut warnings {
-        node.display = if entry.status == ModelStatus::Concept {
+        node.display = if exhibit.is_none() && entry.status == ModelStatus::Concept {
             Display::Flex
         } else {
             Display::None

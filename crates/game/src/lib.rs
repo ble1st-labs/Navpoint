@@ -31,6 +31,7 @@ mod shield_view;
 mod ship_switch;
 mod skybox;
 mod thrusters;
+mod viewer_exhibits;
 mod weapon_assets;
 mod zoom;
 

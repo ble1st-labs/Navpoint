@@ -111,7 +111,7 @@ pub(crate) fn mount_rest_rotation(definition: &HardpointDefinition) -> Quat {
 
 fn visibility(visible: bool) -> Visibility {
     if visible {
-        Visibility::Visible
+        Visibility::Inherited
     } else {
         Visibility::Hidden
     }
@@ -311,7 +311,7 @@ fn spawn_view(
         .spawn((
             ChildOf(owner),
             Transform::from_translation(definition.local_position),
-            Visibility::Visible,
+            Visibility::Inherited,
         ))
         .id();
     let marker_visible = marker_is_visible(definition, occupied);
@@ -754,7 +754,7 @@ mod tests {
         let mesh = empty.module_mesh;
         assert_eq!(
             app.world().entity(marker).get::<Visibility>(),
-            Some(&Visibility::Visible)
+            Some(&Visibility::Inherited)
         );
         assert_eq!(
             app.world().entity(mesh).get::<Visibility>(),
@@ -779,7 +779,7 @@ mod tests {
         );
         assert_eq!(
             app.world().entity(mesh).get::<Visibility>(),
-            Some(&Visibility::Visible)
+            Some(&Visibility::Inherited)
         );
         assert_eq!(view(&app, player, 1).marker, marker);
         assert_eq!(view(&app, player, 1).pivot, pivot);
@@ -789,7 +789,7 @@ mod tests {
         app.update();
         assert_eq!(
             app.world().entity(marker).get::<Visibility>(),
-            Some(&Visibility::Visible)
+            Some(&Visibility::Inherited)
         );
         assert_eq!(
             app.world().entity(mesh).get::<Visibility>(),

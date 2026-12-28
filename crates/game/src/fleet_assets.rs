@@ -131,6 +131,10 @@ pub(crate) fn attach_catalog_runtime_assets(
         return;
     }
 
+    // Without a released file the procedural stand-in stays visible.
+    if !has_released_model(entry) {
+        return;
+    }
     hide_procedural_catalog_parts(world, root);
 
     match entry.category {
@@ -173,6 +177,28 @@ pub(crate) fn attach_catalog_runtime_assets(
                 .insert(FleetWeaponMountRequest { weapon_glb });
         }
     }
+}
+
+/// GLBs on disk that belong to a catalog entry. The APK cannot be asked which
+/// files it holds; a test keeps this list in step with `assets/runtime`.
+const RELEASED_CATALOG_IDS: &[&str] = &[
+    "ship.m2.scout",
+    "ship.m2.hauler",
+    "ship.concept.11.schuerfer",
+    "ship.concept.01.werft",
+    "turret_pulse",
+    "weapon.turret_pulse_1.m",
+];
+
+fn has_released_model(entry: &ModelCatalogEntry) -> bool {
+    RELEASED_CATALOG_IDS.contains(&entry.id)
+}
+
+/// Whether `path` is the `LOD0` model of a ship or weapon in the catalog.
+#[cfg(test)]
+pub(crate) fn is_catalog_model(path: &str) -> bool {
+    FLEET_SHIP_ASSETS.iter().any(|spec| spec.lod0_glb == path)
+        || WEAPON_ASSET_GLBS.iter().any(|&(_, glb)| glb == path)
 }
 
 fn hide_procedural_catalog_parts(world: &mut World, root: Entity) {
@@ -570,6 +596,23 @@ mod tests {
                     assert_valid_glb(rel);
                 }
             }
+        }
+    }
+
+    #[test]
+    fn released_catalog_ids_match_the_files_on_disk() {
+        let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        for entry in catalog_entries() {
+            let path = match entry.category {
+                ModelCategory::Ship => fleet_ship_asset(entry.id).map(|spec| spec.lod0_glb),
+                ModelCategory::Weapon => weapon_asset_glb(entry.id),
+            };
+            assert_eq!(
+                has_released_model(entry),
+                path.is_some_and(|path| runtime.join(path).is_file()),
+                "{}",
+                entry.id
+            );
         }
     }
 

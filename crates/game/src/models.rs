@@ -769,7 +769,7 @@ fn spawn_child(
             Mesh3d(mesh),
             MeshMaterial3d(material.clone()),
             transform,
-            Visibility::Visible,
+            Visibility::Inherited,
         ))
         .id()
 }
@@ -879,7 +879,7 @@ pub(crate) fn sync_escape_pod_visuals(world: &mut World) {
         };
         for (child, capsule) in children {
             if capsule {
-                world.entity_mut(child).insert(Visibility::Visible);
+                world.entity_mut(child).insert(Visibility::Inherited);
                 if let Some(mut transform) = world.get_mut::<Transform>(child) {
                     transform.translation -= capsule_offset;
                 }
@@ -975,6 +975,17 @@ mod tests {
         );
     }
 
+    /// A child with `Visibility::Visible` would show through its hidden sector
+    /// root and cover the model in the viewer.
+    #[test]
+    fn no_presented_child_overrides_its_hidden_root() {
+        let mut world = world_with_models();
+        let mut meshes = world.query_filtered::<&Visibility, (With<Mesh3d>, With<ChildOf>)>();
+        let found = meshes.iter(&world).copied().collect::<Vec<_>>();
+        assert!(!found.is_empty());
+        assert!(!found.contains(&Visibility::Visible));
+    }
+
     #[test]
     fn ejection_hides_hull_and_hardpoints_and_recenters_only_the_capsule() {
         let mut world = world_with_models();
@@ -1022,7 +1033,7 @@ mod tests {
         for (child, capsule) in direct_children(&mut world, npc) {
             let visibility = world.get::<Visibility>(child).unwrap();
             if capsule {
-                assert_eq!(visibility, &Visibility::Visible);
+                assert_eq!(visibility, &Visibility::Inherited);
             } else {
                 assert_eq!(visibility, &Visibility::Hidden, "child {child:?}");
             }
@@ -1055,7 +1066,7 @@ mod tests {
             for (child, capsule) in direct_children(&mut world, npc) {
                 let visibility = world.get::<Visibility>(child).unwrap();
                 if capsule {
-                    assert_eq!(visibility, &Visibility::Visible);
+                    assert_eq!(visibility, &Visibility::Inherited);
                 } else {
                     assert_eq!(visibility, &Visibility::Hidden, "child {child:?}");
                 }
