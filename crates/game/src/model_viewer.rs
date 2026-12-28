@@ -235,6 +235,8 @@ pub(crate) enum ViewerRequest {
     ZoomOut,
     ToggleContainers,
     ToggleCapsules,
+    ToggleHangar,
+    FireThrusters,
 }
 
 #[derive(Resource, Default)]
@@ -297,6 +299,17 @@ struct ViewerCapsuleButton;
 #[derive(Component)]
 struct ViewerCapsuleLabel;
 
+/// Dock button, shown for carriers with a closed bay.
+#[derive(Component)]
+struct ViewerHangarButton;
+
+#[derive(Component)]
+struct ViewerHangarLabel;
+
+/// Test button that fires every nozzle of the shown ship.
+#[derive(Component)]
+struct ViewerThrusterButton;
+
 #[derive(Component)]
 struct ViewerScaledText(f32);
 
@@ -328,6 +341,8 @@ impl Plugin for ModelViewerPlugin {
                     update_viewer_buttons,
                     update_container_button,
                     update_capsule_button,
+                    update_hangar_button,
+                    update_thruster_button,
                 )
                     .chain(),
             );
@@ -451,7 +466,7 @@ fn container_button(scale: f32) -> impl Bundle {
             display: Display::None,
             position_type: PositionType::Absolute,
             top: px(96.0 * scale),
-            right: px(16.0 * scale),
+            right: px(104.0 * scale),
             width: px(260.0 * scale),
             height: px(64.0 * scale),
             border: UiRect::all(px(2.0 * scale)),
@@ -482,7 +497,7 @@ fn capsule_button(scale: f32) -> impl Bundle {
             display: Display::None,
             position_type: PositionType::Absolute,
             top: px(168.0 * scale),
-            right: px(16.0 * scale),
+            right: px(104.0 * scale),
             width: px(260.0 * scale),
             height: px(64.0 * scale),
             border: UiRect::all(px(2.0 * scale)),
@@ -498,6 +513,126 @@ fn capsule_button(scale: f32) -> impl Bundle {
             text("Cockpit auswerfen", 18.0, scale, TEXT, Justify::Center)
         )],
     )
+}
+
+fn hangar_button(scale: f32) -> impl Bundle {
+    (
+        ViewerHangarButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::ToggleHangar),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(240.0 * scale),
+            right: px(104.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![(
+            ViewerHangarLabel,
+            text("Scout starten", 18.0, scale, TEXT, Justify::Center)
+        )],
+    )
+}
+
+fn thruster_button(scale: f32) -> impl Bundle {
+    (
+        ViewerThrusterButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::FireThrusters),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(312.0 * scale),
+            right: px(104.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text(
+            "Alle Duesen zuenden",
+            18.0,
+            scale,
+            TEXT,
+            Justify::Center
+        )],
+    )
+}
+
+fn update_thruster_button(
+    state: Res<ModelViewerState>,
+    mut buttons: Query<&mut Node, With<ViewerThrusterButton>>,
+) {
+    let display = if state.selected_entry().category == ModelCategory::Ship {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    for mut node in &mut buttons {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+}
+
+fn update_hangar_button(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let Some(root) = world.resource::<ModelViewerState>().root else {
+        return;
+    };
+    let open = crate::hangar::is_open(world, root);
+    let display = if open.is_some() {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    let label = if open == Some(true) {
+        "Scout andocken"
+    } else {
+        "Scout starten"
+    };
+    for mut node in world
+        .query_filtered::<&mut Node, With<ViewerHangarButton>>()
+        .iter_mut(world)
+    {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+    for mut text in world
+        .query_filtered::<&mut Text, With<ViewerHangarLabel>>()
+        .iter_mut(world)
+    {
+        if text.0 != label {
+            text.0 = label.to_string();
+        }
+    }
 }
 
 /// Show the eject button for ships and keep its label current.
@@ -702,6 +837,8 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
             back_button(scale),
             container_button(scale),
             capsule_button(scale),
+            hangar_button(scale),
+            thruster_button(scale),
             edge_button(ViewerRequest::Previous, "<", true, scale),
             edge_button(ViewerRequest::Next, ">", false, scale),
             (
@@ -803,6 +940,18 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
                 }
                 Ok(())
             }
+            ViewerRequest::ToggleHangar => {
+                if let Some(root) = world.resource::<ModelViewerState>().root {
+                    crate::hangar::toggle_hangar(world, root);
+                }
+                Ok(())
+            }
+            ViewerRequest::FireThrusters => {
+                if let Some(root) = world.resource::<ModelViewerState>().root {
+                    crate::rcs::fire_all(world, root);
+                }
+                Ok(())
+            }
             ViewerRequest::ToggleContainers => {
                 if let Some(root) = world.resource::<ModelViewerState>().root {
                     crate::cargo_containers::toggle_jettison(world, root);
@@ -898,6 +1047,12 @@ fn replace_model(
         state.camera = OrbitCamera::default();
     }
     state.camera.set_distance(recommended_distance(entry));
+    if entry.id == "ship.concept.01.werft" {
+        // Look down onto the dock doors.
+        state.camera = OrbitCamera::default();
+        state.camera.set_distance(recommended_distance(entry));
+        state.camera.orbit_radians(core::f32::consts::PI, 0.3);
+    }
     Ok(root)
 }
 

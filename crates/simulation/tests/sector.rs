@@ -67,7 +67,7 @@ fn player_brakes_to_stop_without_thrust() {
 }
 
 #[test]
-fn negative_throttle_brakes_without_reversing() {
+fn negative_throttle_brakes_to_a_stop_then_reverses() {
     let (mut world, sector) = test_sector();
     let config = *world.resource::<SimulationConfig>();
     let initial_position = position(&world, sector.player);
@@ -83,8 +83,9 @@ fn negative_throttle_brakes_without_reversing() {
     for _ in 0..60 {
         step(&mut world);
     }
-    assert_eq!(velocity(&world, sector.player), Vec3::ZERO);
-    assert!((position(&world, sector.player) - initial_position).dot(forward) >= 0.0);
+    // Stopped well within that second, now slowly going backwards.
+    assert!(velocity(&world, sector.player).dot(forward) < 0.0);
+    assert!((position(&world, sector.player) - initial_position).dot(forward) < 20.0);
 }
 
 #[test]

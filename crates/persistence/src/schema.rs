@@ -317,6 +317,9 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
             return Err(PersistenceError::UnsupportedSchemaVersion(other));
         }
     }
+    if matches!(role, DatabaseRole::Save) {
+        connection.execute_batch(crate::motion::CREATE_TABLE)?;
+    }
     sync_table_status(connection, role)?;
     Ok(())
 }
@@ -372,6 +375,18 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
         hash_query(
             connection,
             &format!("SELECT * FROM \"{table}\" ORDER BY {order}"),
+            &mut hasher,
+        )?;
+    }
+    // Only hashed when used: saves from before this table keep their checksum.
+    if connection.query_row(
+        "SELECT EXISTS(SELECT 1 FROM ship_motion_state)",
+        [],
+        |row| row.get::<_, bool>(0),
+    )? {
+        hash_query(
+            connection,
+            "SELECT * FROM ship_motion_state ORDER BY ship_id",
             &mut hasher,
         )?;
     }

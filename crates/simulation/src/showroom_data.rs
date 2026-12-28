@@ -195,6 +195,16 @@ pub const SHOWROOM_SHIPS: &[ShowroomShipSpec] = &[
         max_z: 62.15,
     },
     ShowroomShipSpec {
+        asset_id: "ship.concept.01.werft",
+        length: 126.0,
+        width: 60.0,
+        height: 24.3204,
+        min_x: -30.0,
+        max_x: 30.0,
+        min_z: -66.0,
+        max_z: 60.0,
+    },
+    ShowroomShipSpec {
         asset_id: "ship.concept.02.reparaturwerft",
         length: 126.8608,
         width: 50.71,
@@ -213,16 +223,6 @@ pub const SHOWROOM_SHIPS: &[ShowroomShipSpec] = &[
         max_x: 26.8251,
         min_z: -61.325,
         max_z: 67.2496,
-    },
-    ShowroomShipSpec {
-        asset_id: "ship.concept.01.werft",
-        length: 130.0118,
-        width: 50.3625,
-        height: 29.6608,
-        min_x: -25.1812,
-        max_x: 25.1812,
-        min_z: -62.254,
-        max_z: 67.7578,
     },
     ShowroomShipSpec {
         asset_id: "ship.concept.03.bergungswerft",

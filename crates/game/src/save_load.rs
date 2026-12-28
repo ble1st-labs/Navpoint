@@ -11,11 +11,12 @@ use navpoint_persistence::{
 };
 use navpoint_simulation::{
     ActiveSector, Activity, Asteroid, CargoHold, CombatEvents, CommandQueue, CommandResults,
-    ControlInput, DockedTo, EnergyState, EscapePodEjected, GameStockMode, Heading, MiningBeams,
-    ModuleInventory, NpcMiner, NpcShip, NpcTrader, PlayerShip, Position, SectorBounds,
-    SectorGeneration, SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState,
-    SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
-    StationHull, StationInventory, StationModuleInventory, StationTrade, TestSector, Velocity,
+    ControlInput, DockedTo, EnergyState, EscapePodDrift, EscapePodEjected, GameStockMode, Heading,
+    MainDriveOff, MiningBeams, ModuleInventory, NpcMiner, NpcShip, NpcTrader, PlayerShip, Position,
+    SectorBounds, SectorGeneration, SectorRegistry, SectorStore, ShieldState, ShipControlInput,
+    ShipState, SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
+    StationHull, StationInventory, StationModuleInventory, StationTrade, TestSector, ThrusterState,
+    Velocity,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -283,6 +284,15 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
             live.entity_mut(new).insert(c.clone());
         }
         if let Some(c) = loaded.get::<Asteroid>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if let Some(c) = loaded.get::<ThrusterState>(old) {
+            live.entity_mut(new).insert(*c);
+        }
+        if loaded.get::<MainDriveOff>(old).is_some() {
+            live.entity_mut(new).insert(MainDriveOff);
+        }
+        if let Some(c) = loaded.get::<EscapePodDrift>(old) {
             live.entity_mut(new).insert(*c);
         }
         if loaded.get::<EscapePodEjected>(old).is_some() {

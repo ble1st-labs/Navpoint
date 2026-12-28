@@ -122,6 +122,8 @@ fn restore_ship(
         .entity_mut(entity)
         .insert((state, shield, modules, cargo, energy));
 
+    snapshot.motion.restore(world, entity);
+
     if let Some(input) = snapshot.control.component {
         world
             .entity_mut(entity)

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
-    "sha256": "7dbf3bbb62a719e1ecd247dc8cf1947194f0b6ec69107854e5266a08fb2f5ced"
+    "sha256": "bfb0c3890ca3fa2b9a8d699f6999892aeaec43316a6e4838c260f332514a7f12"
   },
   "simulation_refs": [
     "crates/simulation/src/definitions.rs:MINER_HARDPOINTS"
@@ -17,7 +17,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 2524,
+      "triangles": 3276,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -25,19 +25,19 @@
       ],
       "bounds": {
         "min": [
-          -15.859999656677246,
+          -16.80000114440918,
           -4.599999904632568,
           -51.20000076293945
         ],
         "max": [
-          15.859999656677246,
+          16.80000114440918,
           13.559042930603027,
           58.0
         ]
       }
     },
     "LOD1": {
-      "triangles": 1596,
+      "triangles": 2092,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -45,31 +45,31 @@
       ],
       "bounds": {
         "min": [
-          -15.859999656677246,
+          -16.80000114440918,
           -4.599999904632568,
           -51.20000076293945
         ],
         "max": [
-          15.859999656677246,
+          16.80000114440918,
           8.460000038146973,
           58.0
         ]
       }
     },
     "LOD2": {
-      "triangles": 1368,
+      "triangles": 1416,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -15.800000190734863,
+          -16.524999618530273,
           -4.599999904632568,
           -51.20000076293945
         ],
         "max": [
-          15.800000190734863,
+          16.524999618530273,
           8.460000038146973,
           58.0
         ]
@@ -79,41 +79,41 @@
   "outputs": [
     {
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
-      "bytes": 347332,
-      "sha256": "f0cc27b454a1e80b50004b4d711373eb46f72302a0f7fda2d69eafc711cecc01"
+      "bytes": 451108,
+      "sha256": "8b49a961c3f32792704cbe31a87fe87677dee8ba3e5eeae16ca78dd755d159f7"
     },
     {
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod1.glb",
-      "bytes": 221280,
-      "sha256": "2d033f15826522e840984667e77a1cf13528e8e52f410e88ad1b72f7c3b5fdcf"
+      "bytes": 289728,
+      "sha256": "10fcae940ad94065d75a193dd625990c91b7d80f8d9e84e5bcaed280c5688b39"
     },
     {
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod2.glb",
-      "bytes": 192848,
-      "sha256": "4e48b79cfa0d65c696fa15db6ed7843346a78f646a962bd879a9f889992961dd"
+      "bytes": 199476,
+      "sha256": "532d77539f5aba14cf6b8e9b3d7b586f876aa569bc2b082e49c5a23bbefba396"
     },
     {
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer_collision.glb",
       "bytes": 3576,
-      "sha256": "edd7f050cb2712604a73dcb1a53a9f79896a82f79dcd5c1705e980db22f79b82"
+      "sha256": "163e74dca5335cad9d91db182044275823d30f299151ca9eb1c3c6e30ac95d01"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.three_quarter.png",
-      "sha256": "1cf2ab5a33d22ec95a40a52b32595a2566757ab2705b958b5b331b86e8aaef50"
+      "sha256": "f1fb029d274ac988e8770b168ce67274821a12f066713a23bb4d7a9e45d4c346"
     },
     {
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.chase.png",
-      "sha256": "7c022936315dabb4dc51a339b0e4a68c82a72f720e9d56b254d7d4a791477056"
+      "sha256": "2da7e05602857dd983277d3965cd668777b9b71b032f0a33df4750a1dead095b"
     },
     {
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.top.png",
-      "sha256": "1a3f21efabe4d8ee37ceb5a84187672ff845b3dbe4c5a718da75547247092bb0"
+      "sha256": "d98008b13f593fa7acd9c3b5566fe28612dff3b700c57512ee8b6428d245080a"
     },
     {
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.side.png",
-      "sha256": "bf244daab4294a1a7881cca0f55e1240504a0bf7a1c85e4fa8a5d2320bbd7197"
+      "sha256": "543876666ee7d46ac5af26e928ebdd86489a02f6bdcc51499d6e3673d9ea3151"
     }
   ],
   "verification": {

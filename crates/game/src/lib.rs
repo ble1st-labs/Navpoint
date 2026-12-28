@@ -5,6 +5,7 @@ mod controls;
 mod escape_capsules;
 mod fleet_assets;
 mod fleet_manifest_data;
+mod hangar;
 mod hardpoint_view;
 mod hud;
 mod logging;
@@ -14,6 +15,7 @@ mod mining_view;
 pub mod model_catalog;
 pub mod model_viewer;
 mod models;
+mod rcs;
 mod save_load;
 mod scout_asset;
 #[cfg(test)]
@@ -67,6 +69,7 @@ impl Plugin for InputPipelinePlugin {
                 actions::read_action_keyboard,
                 actions::process_action_requests,
                 controls::read_input,
+                controls::read_thruster_keys,
                 model_viewer::read_keyboard_input,
                 model_viewer::sync_viewer_camera,
             )
@@ -185,7 +188,11 @@ pub fn main() {
                             .run_if(screens::in_sector_or_viewer),
                         escape_capsules::launch_ejected_capsules.run_if(screens::in_sector),
                         escape_capsules::animate_capsules.run_if(screens::in_sector_or_viewer),
+                        hangar::attach_hangars.run_if(screens::in_sector_or_viewer),
+                        hangar::animate_hangars.run_if(screens::in_sector_or_viewer),
                         thrusters::emit_puffs.run_if(screens::in_sector_or_viewer),
+                        rcs::attach_nozzles.run_if(screens::in_sector_or_viewer),
+                        rcs::emit_rcs_puffs.run_if(screens::in_sector_or_viewer),
                         thrusters::animate_puffs.run_if(screens::in_sector_or_viewer),
                     )
                         .chain(),

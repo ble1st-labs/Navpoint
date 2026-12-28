@@ -290,8 +290,9 @@ fn standard_full_supply_matches_legacy_motion_bit_for_bit() {
                 pitch: 0.2,
                 dock_requested: false,
             },
+            // Gentle enough not to reach the standstill, where reversing begins.
             120..=179 => ControlInput {
-                throttle: -1.0,
+                throttle: -0.1,
                 turn: 0.4,
                 pitch: -0.3,
                 dock_requested: false,

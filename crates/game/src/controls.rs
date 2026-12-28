@@ -16,7 +16,7 @@ use bevy::{
         SliderStep, SliderThumb, SliderValue, TrackClick, observe, slider_self_update,
     },
 };
-use navpoint_simulation::{ControlInput, DockedTo, PlayerShip};
+use navpoint_simulation::{ControlInput, DockedTo, MainDriveOff, PlayerShip, ThrusterInput};
 
 const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
 const TRACK: Color = Color::srgb(0.12, 0.2, 0.28);
@@ -75,6 +75,9 @@ struct ActionButton;
 struct DockButton;
 
 #[derive(Component)]
+struct DriveButton;
+
+#[derive(Component)]
 struct ControlsRoot;
 
 #[derive(Component)]
@@ -107,6 +110,7 @@ type ControlNodeData = (
     Has<FlightJoystick>,
     Has<JoystickThumb>,
     Has<DockButton>,
+    Has<DriveButton>,
 );
 
 pub(crate) struct ControlPlugin;
@@ -128,6 +132,7 @@ impl Plugin for ControlPlugin {
                     update_joystick,
                     update_buttons,
                     update_dock_label,
+                    update_drive_label,
                 )
                     .chain()
                     .run_if(crate::screens::in_sector),
@@ -174,6 +179,7 @@ fn spawn_controls(mut commands: Commands, user: Res<UserSettings>) {
                     text("GAS / BREMSE", 18.0, scale),
                     (ThrottleLabel, text("0 %", 24.0, scale)),
                     throttle_slider(scale),
+                    drive_button(scale),
                 ],
             ),
             (
@@ -240,6 +246,64 @@ fn action_button(label: &str, scale: f32) -> impl Bundle {
         BackgroundColor(BUTTON),
         children![text(label, 22.0, scale)],
     )
+}
+
+fn drive_button(scale: f32) -> impl Bundle {
+    (
+        DriveButton,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        observe(drive_on_activate),
+        Node {
+            width: px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("ANTRIEB AN", 16.0, scale)],
+    )
+}
+
+fn toggle_main_drive(commands: &mut Commands, player: Entity, off: bool) {
+    if off {
+        commands.entity(player).remove::<MainDriveOff>();
+    } else {
+        commands.entity(player).insert(MainDriveOff);
+    }
+}
+
+fn drive_on_activate(
+    _: On<Activate>,
+    mut commands: Commands,
+    players: Query<(Entity, Has<MainDriveOff>), With<PlayerShip>>,
+) {
+    for (player, off) in &players {
+        toggle_main_drive(&mut commands, player, off);
+    }
+}
+
+fn update_drive_label(
+    players: Query<Has<MainDriveOff>, With<PlayerShip>>,
+    buttons: Query<&Children, With<DriveButton>>,
+    mut texts: Query<&mut Text>,
+) {
+    let off = players.iter().next().unwrap_or(false);
+    let label = if off { "NUR DUESEN" } else { "ANTRIEB AN" };
+    for children in &buttons {
+        for &child in children {
+            if let Ok(mut text) = texts.get_mut(child)
+                && text.as_str() != label
+            {
+                **text = label.to_string();
+            }
+        }
+    }
 }
 
 fn dock_button(scale: f32) -> impl Bundle {
@@ -512,6 +576,8 @@ pub(crate) fn read_input(
         return;
     }
 
+    // With Shift held the flight keys command the manoeuvring thrusters.
+    let shift = keys.pressed(KeyCode::ShiftLeft) || keys.pressed(KeyCode::ShiftRight);
     let forward = keys.pressed(KeyCode::KeyW) || keys.pressed(KeyCode::ArrowUp);
     let brake = keys.pressed(KeyCode::KeyS) || keys.pressed(KeyCode::ArrowDown);
     let keyboard_throttle = match (forward, brake) {
@@ -541,6 +607,11 @@ pub(crate) fn read_input(
         .next()
         .map_or((0.0, 0.0), |state| joystick_control(state.value));
 
+    let (keyboard_throttle, keyboard_turn, keyboard_pitch) = if shift {
+        (0.0, 0.0, 0.0)
+    } else {
+        (keyboard_throttle, keyboard_turn, keyboard_pitch)
+    };
     let (throttle, turn, pitch) = merge_control(
         keyboard_throttle,
         slider_throttle,
@@ -567,6 +638,42 @@ pub(crate) fn read_input(
             dock_requested = control.dock_requested,
             "Control input changed"
         );
+    }
+}
+
+/// Shift + W/S, A/D, R/F: thrust forwards/back, left/right, up/down.
+pub(crate) fn read_thruster_keys(
+    mut commands: Commands,
+    keys: Res<ButtonInput<KeyCode>>,
+    screen: Option<Res<AppScreen>>,
+    players: Query<(Entity, Has<MainDriveOff>), With<PlayerShip>>,
+) {
+    let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
+    let shift =
+        in_sector && (keys.pressed(KeyCode::ShiftLeft) || keys.pressed(KeyCode::ShiftRight));
+    let axis = |positive: [KeyCode; 2], negative: [KeyCode; 2]| {
+        let held = |codes: [KeyCode; 2]| shift && codes.into_iter().any(|key| keys.pressed(key));
+        f32::from(i8::from(held(positive)) - i8::from(held(negative)))
+    };
+    let input = ThrusterInput {
+        surge: axis(
+            [KeyCode::KeyW, KeyCode::ArrowUp],
+            [KeyCode::KeyS, KeyCode::ArrowDown],
+        ),
+        strafe: axis(
+            [KeyCode::KeyD, KeyCode::ArrowRight],
+            [KeyCode::KeyA, KeyCode::ArrowLeft],
+        ),
+        lift: axis(
+            [KeyCode::KeyR, KeyCode::KeyR],
+            [KeyCode::KeyF, KeyCode::KeyF],
+        ),
+    };
+    for (player, off) in &players {
+        commands.entity(player).insert(input);
+        if in_sector && keys.just_pressed(KeyCode::KeyV) {
+            toggle_main_drive(&mut commands, player, off);
+        }
     }
 }
 
@@ -637,8 +744,15 @@ fn apply_control_scale(
         is_joystick,
         is_joystick_thumb,
         is_dock_button,
+        is_drive_button,
     ) in &mut nodes
     {
+        if is_drive_button {
+            node.width = px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale);
+            node.height = px(DOCK_BUTTON_HEIGHT * scale);
+            node.border = UiRect::all(px(CONTROL_BORDER * scale));
+            node.border_radius = BorderRadius::all(px(CONTROL_RADIUS * scale));
+        }
         if is_root {
             node.padding = UiRect::axes(
                 px(CONTROLS_PADDING * scale),

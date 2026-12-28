@@ -244,6 +244,7 @@ pub(crate) struct ShipSnapshot {
     pub modules: ModuleInventorySnapshot,
     pub cargo: CargoHoldSnapshot,
     pub energy: EnergyStateSnapshot,
+    pub motion: crate::motion::MotionSnapshot,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -1119,6 +1120,7 @@ fn capture_ship(
         modules,
         cargo,
         energy,
+        motion: crate::motion::MotionSnapshot::capture(world, entity),
     })
 }
 

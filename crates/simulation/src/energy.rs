@@ -454,7 +454,21 @@ pub fn ship_consumer_requests_with_delta(
         return Vec::new();
     };
     let docked = world.get::<DockedTo>(ship).is_some();
-    let demand = propulsion_demand(&state.class.engine_definition, control, docked);
+    let drive_off = world.get::<crate::MainDriveOff>(ship).is_some();
+    let mut main = control;
+    let mut thruster_load = world
+        .get::<crate::ThrusterInput>(ship)
+        .map_or(0.0, |input| input.magnitude());
+    if drive_off {
+        main.throttle = 0.0;
+        if control.throttle.is_finite() {
+            thruster_load += control.throttle.abs().min(1.0);
+        }
+    }
+    let mut demand = propulsion_demand(&state.class.engine_definition, main, docked);
+    if !docked {
+        demand += thruster_load * state.class.engine_definition.maneuver_demand;
+    }
     let mut requests = vec![EnergyConsumerRequest::new(
         ConsumerId::Propulsion,
         EnergyPriority::Propulsion,

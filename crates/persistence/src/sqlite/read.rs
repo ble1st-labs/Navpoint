@@ -399,6 +399,7 @@ fn read_ship(
         modules,
         cargo,
         energy,
+        motion: crate::motion::MotionSnapshot::read(save, entity_id)?,
     })
 }
 

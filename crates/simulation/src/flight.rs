@@ -7,6 +7,56 @@ use crate::definitions::{FlightDefinition, ShipClassId};
 use crate::state::recompute_ship_derived;
 use crate::{ControlInput, DockedTo, Heading, ShipState, SimulationConfig};
 
+/// RCS speed cap and acceleration relative to the main engine values.
+pub const RCS_SPEED_FACTOR: f32 = 0.35;
+pub const RCS_ACCELERATION_FACTOR: f32 = 0.6;
+/// Backwards is deliberately slow: speed cap relative to the main engine value.
+pub const REVERSE_SPEED_FACTOR: f32 = 0.1;
+
+/// Manoeuvring thruster command of any ship, each axis in `[-1, 1]`:
+/// `surge` forwards, `strafe` to starboard, `lift` up.
+#[derive(Component, Debug, Clone, Copy, Default, PartialEq)]
+pub struct ThrusterInput {
+    pub surge: f32,
+    pub strafe: f32,
+    pub lift: f32,
+}
+
+impl ThrusterInput {
+    /// Finite, clamped axes as `(starboard, up, forwards)`.
+    fn axes(self) -> Vec3 {
+        let clean = |value: f32| {
+            if value.is_finite() {
+                value.clamp(-1.0, 1.0)
+            } else {
+                0.0
+            }
+        };
+        Vec3::new(clean(self.strafe), clean(self.lift), clean(self.surge))
+    }
+
+    pub fn magnitude(self) -> f32 {
+        self.axes().abs().element_sum()
+    }
+}
+
+/// Marks a ship whose main drive is switched off: the throttle then commands the
+/// manoeuvring thrusters and leftover main speed is braked away.
+#[derive(Component, Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct MainDriveOff;
+
+/// Result of the RCS part of the last flight tick.
+#[derive(Component, Debug, Clone, Copy, Default, PartialEq)]
+pub struct ThrusterState {
+    /// World velocity contributed by the thrusters, on top of the main drive.
+    pub velocity: Vec3,
+    /// Commanded acceleration as `(starboard, up, forwards)`, for presentation.
+    pub thrust: Vec3,
+    /// Turn and pitch command served by the thrusters, for presentation.
+    pub turn: f32,
+    pub pitch: f32,
+}
+
 /// Values used by one flight tick.  The six M2 mass-scaled values are
 /// acceleration, max_speed, both brake rates, turn_speed, and pitch_speed.
 /// `max_pitch` is a geometric limit and remains the class limit as specified
@@ -108,6 +158,9 @@ pub fn update_player_flight(
     recompute_ship_derived(world, player);
 
     if let Some(docked) = world.get::<DockedTo>(player).copied() {
+        if let Some(mut state) = world.get_mut::<ThrusterState>(player) {
+            *state = ThrusterState::default();
+        }
         let station_position = crate::position(world, docked.station);
         crate::set_motion(world, player, station_position, Vec3::ZERO);
         return;
@@ -139,6 +192,11 @@ pub fn update_player_flight(
     // brake the old vector.  clamp_motion still applies sector boundaries and
     // can zero only the component that hit a boundary, as in M1.
     if effective.supply_ratio == 0.0 || effective.mass_factor == 0.0 {
+        if let Some(mut state) = world.get_mut::<ThrusterState>(player) {
+            state.thrust = Vec3::ZERO;
+            state.turn = 0.0;
+            state.pitch = 0.0;
+        }
         let current_velocity = crate::velocity(world, player);
         let next_position = crate::position(world, player) + current_velocity * dt;
         let (next_position, next_velocity) =
@@ -158,8 +216,14 @@ pub fn update_player_flight(
         .get_mut::<Heading>(player)
         .expect("player heading missing") = heading;
 
-    let throttle = control.throttle.clamp(-1.0, 1.0);
-    let current_speed = crate::velocity(world, player).length();
+    let drive_off = world.get::<MainDriveOff>(player).is_some();
+    let command = control.throttle.clamp(-1.0, 1.0);
+    let throttle = if drive_off { 0.0 } else { command };
+    let turn = control.turn.clamp(-1.0, 1.0);
+    let pitch = control.pitch.clamp(-1.0, 1.0);
+    let thrusters = world.get::<ThrusterState>(player).copied();
+    let previous = thrusters.map_or(Vec3::ZERO, |state| state.velocity);
+    let current_speed = (crate::velocity(world, player) - previous).length();
     let speed = if throttle > 0.0 {
         (current_speed + throttle * effective.acceleration * dt).min(effective.max_speed)
     } else if throttle < 0.0 {
@@ -167,7 +231,49 @@ pub fn update_player_flight(
     } else {
         (current_speed - effective.brake_deceleration * dt).max(0.0)
     };
-    let velocity = heading.forward() * speed;
+    // Thrusters translate without turning the ship; up stays the world Y.  With
+    // no command they counter their own drift until it is gone.
+    let mut axes = world
+        .get::<ThrusterInput>(player)
+        .map_or(Vec3::ZERO, |input| input.axes());
+    // Without the main drive the throttle is a thruster command; with it,
+    // holding the brake at a standstill reverses.
+    if drive_off || (command < 0.0 && speed == 0.0) {
+        axes.z = (axes.z + command).clamp(-1.0, 1.0);
+    }
+    let forward = heading.forward();
+    let right = forward.cross(Vec3::Y).normalize_or_zero();
+    let surge_factor = if axes.z < 0.0 {
+        REVERSE_SPEED_FACTOR
+    } else {
+        RCS_SPEED_FACTOR
+    };
+    let target = ((right * axes.x + Vec3::Y * axes.y) * RCS_SPEED_FACTOR
+        + forward * axes.z * surge_factor)
+        * effective.max_speed;
+    let rcs = previous.move_towards(
+        target,
+        effective.acceleration * RCS_ACCELERATION_FACTOR * dt,
+    );
+    if thrusters.is_some() || axes != Vec3::ZERO || turn != 0.0 || pitch != 0.0 {
+        let change = rcs - previous;
+        let mut thrust = if change.length_squared() > 1e-8 {
+            Vec3::new(change.dot(right), change.y, change.dot(forward)).normalize_or_zero()
+        } else {
+            axes
+        };
+        // Without the main drive the thrusters also brake its leftover speed.
+        if drive_off && speed < current_speed {
+            thrust.z = -1.0;
+        }
+        world.entity_mut(player).insert(ThrusterState {
+            velocity: rcs,
+            thrust,
+            turn,
+            pitch,
+        });
+    }
+    let velocity = forward * speed + rcs;
     let next_position = crate::position(world, player) + velocity * dt;
     let (next_position, next_velocity) = crate::clamp_motion(next_position, velocity, bounds);
     crate::set_motion(world, player, next_position, next_velocity);

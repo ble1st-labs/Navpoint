@@ -223,6 +223,24 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - Keine Türme und keine anderen Hardpoints an abwerfbaren Teilen. Der Rumpf muss auch ohne sie vollständig und geschlossen aussehen.
 - **Stand:** Am Holk (`6` Container) umgesetzt, Abwurf als Darstellung im Modellviewer. Die Simulation kennt noch keinen Frachtverlust, keine Massenänderung und keine abgeworfenen Objekte im Sektor.
 
+### 4.9 Verschlossene Docks
+
+- **Amboss ist keine Großwerft**, sondern ein schlankes, strömförmiges Dockschiff (`126 u`, spitzer Bug) mit **einer** nach oben offenen Bucht (`31 × 10 × 38 u`) mittschiffs für Schiffe der Klasse S.
+- **Panzertore:** vier gleiche Deckplatten (`part.v3.blast_door`), je zwei pro Seite, die teleskopartig seitlich auf die Schultern fahren. Die Tore öffnen in `3 s`; erst dann steigt das Schiff waagerecht und senkrecht heraus. Flug wie beim Abstoßen: `10 s`, Gegenschub ab `7 s`.
+- Der Ablauf ist rückwärts abspielbar (Andocken) und so angelegt, dass Stationen ihn später übernehmen können.
+- **Aufgaben des Werksschiffs (Zielbild, noch keine Spielregeln):** kleine Schiffe bauen; sie im geschlossenen Dock reparieren; Module und Waffen umrüsten; Energie und Munition nachladen; Rettungskapseln und kleine Wracks bergen; beim Stationsbau Bauteile mit den Montagearmen setzen.
+- **Stand:** Darstellung im Modellviewer. Die Simulation kennt weder Docken an Schiffen noch Bauen.
+
+### 4.10 Manöverdüsen
+
+- **Jedes Schiff** hat sichtbare Düsen in alle sechs Richtungen: vier Blöcke an den Flanken (vorn und hinten, je Seite) plus die Hauptantriebe.
+- **Funktion:** Die Simulation verschiebt das Schiff damit vor/zurück, seitlich und auf/ab, ohne es zu drehen; ohne Kommando bremst Gegenschub ab. Grenzen: `35 %` der Höchstgeschwindigkeit, `60 %` der Hauptbeschleunigung; der Energiebedarf zählt zum Antrieb.
+- **Wenden:** Gieren und Nicken feuern Bug- und Heckdüsen gegenläufig, beim Loslassen folgt ein kurzer Gegenstoß. Die Drehrate selbst bleibt unverändert.
+- **Haupttriebwerk abschaltbar** (HUD-Knopf oder `V`): Gas/Bremse steuert dann nur die Düsen (vor/zurück), Restfahrt des Haupttriebwerks wird abgebremst.
+- **Rückwärts:** Die Bremse hält am Stillstand nicht an, sondern fährt langsam rückwärts (höchstens `10 %` der Höchstgeschwindigkeit, auch mit `Shift` + `S`).
+- **Speichern:** Düsenzustand, Triebwerksschalter und Kapselflug bleiben im Spielstand erhalten.
+- **Steuerung:** `Shift` + `W/S`, `A/D`, `R/F`. Seitlich und auf/ab fehlt auf Touch noch.
+
 ## 5. Technischer Asset-Vertrag
 
 ### 5.1 Koordinaten, Maßstab und Ursprünge

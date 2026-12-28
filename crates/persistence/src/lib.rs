@@ -8,6 +8,7 @@ mod command;
 mod content;
 mod ids;
 mod inactive;
+mod motion;
 #[cfg(feature = "postgresql")]
 mod postgres;
 mod restore;

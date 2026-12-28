@@ -8,6 +8,7 @@ use navpoint_simulation::EscapePodEjected;
 
 use crate::cargo_containers::CargoContainer;
 use crate::fleet_assets::FleetShipLodState;
+use crate::hangar::HangarDoor;
 use crate::miner_asset::MinerRuntimeAttached;
 use crate::model_catalog::{CatalogModelRoot, GeometryParameters, catalog_entries};
 use crate::models::CapsuleVisual;
@@ -58,6 +59,9 @@ pub(crate) fn capsule_slots(asset_id: &str) -> Vec<CapsuleSlot> {
                     Vec3::new(side * 0.6, 1.0, 0.0).normalize(),
                 )
             })
+            .to_vec(),
+        "ship.concept.01.werft" => [-9.0_f32, 9.0]
+            .map(|x| slot(MEDIUM, Vec3::new(x, 8.7, 31.0), 0.0, Vec3::Y))
             .to_vec(),
         _ => placeholder_slots(asset_id),
     }
@@ -271,6 +275,7 @@ pub(crate) fn launch_ejected_capsules(world: &mut World) {
         let hull = children.iter().find_map(|&child| {
             if world.get::<DetachableCapsule>(child).is_some()
                 || world.get::<CargoContainer>(child).is_some()
+                || world.get::<HangarDoor>(child).is_some()
             {
                 return None;
             }
@@ -288,7 +293,9 @@ pub(crate) fn launch_ejected_capsules(world: &mut World) {
             ));
         }
         for child in children {
-            if world.get::<CargoContainer>(child).is_some() {
+            if world.get::<CargoContainer>(child).is_some()
+                || world.get::<HangarDoor>(child).is_some()
+            {
                 world
                     .entity_mut(child)
                     .insert((ChildOf(wreck), Visibility::Inherited));

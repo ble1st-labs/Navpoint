@@ -81,9 +81,6 @@ pub(crate) fn emit_puffs(
     materials: Option<ResMut<Assets<StandardMaterial>>>,
     mut thrusters: Query<(Entity, &mut Thrusting)>,
 ) {
-    if thrusters.is_empty() {
-        return;
-    }
     let assets = if let Some(cached) = cached {
         cached.clone()
     } else {
@@ -121,23 +118,44 @@ pub(crate) fn emit_puffs(
             (thruster.brake_nozzles, -thruster.exhaust)
         };
         for nozzle in nozzles {
-            // Small deterministic spread so the jet reads as gas, not as a rod.
-            let phase = thruster.count as f32 * 2.4;
-            let spread = Vec3::new(phase.sin(), (phase * 1.7).cos(), (phase * 0.6).sin()) * 0.16;
-            commands.spawn((
-                ChildOf(entity),
-                Puff {
-                    velocity: (exhaust + spread) * PUFF_SPEED,
-                    size: thruster.size,
-                    age: 0.0,
-                },
-                Mesh3d(assets.mesh.clone()),
-                MeshMaterial3d(assets.material.clone()),
-                Transform::from_translation(nozzle).with_scale(Vec3::splat(thruster.size * 0.5)),
-                Visibility::Inherited,
-            ));
+            spawn_puff(
+                &mut commands,
+                &assets,
+                entity,
+                nozzle,
+                exhaust,
+                thruster.size,
+                thruster.count,
+            );
         }
     }
+}
+
+/// One gas puff as a child of `parent`, in its local frame.
+pub(crate) fn spawn_puff(
+    commands: &mut Commands,
+    assets: &PuffAssets,
+    parent: Entity,
+    nozzle: Vec3,
+    exhaust: Vec3,
+    size: f32,
+    count: u32,
+) {
+    // Small deterministic spread so the jet reads as gas, not as a rod.
+    let phase = count as f32 * 2.4;
+    let spread = Vec3::new(phase.sin(), (phase * 1.7).cos(), (phase * 0.6).sin()) * 0.16;
+    commands.spawn((
+        ChildOf(parent),
+        Puff {
+            velocity: (exhaust + spread) * PUFF_SPEED,
+            size,
+            age: 0.0,
+        },
+        Mesh3d(assets.mesh.clone()),
+        MeshMaterial3d(assets.material.clone()),
+        Transform::from_translation(nozzle).with_scale(Vec3::splat(size * 0.5)),
+        Visibility::Inherited,
+    ));
 }
 
 /// Move, grow and finally remove the puffs.

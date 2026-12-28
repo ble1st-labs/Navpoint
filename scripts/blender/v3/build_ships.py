@@ -244,6 +244,18 @@ class Ship:
                 self.box("NacelleRail", (x + side * radius * 0.98, y, z0 + length * 0.58),
                          (radius * 0.16, radius * 0.34, length * 0.46), "second")
 
+    def rcs(self, front, rear, size):
+        """Four flank blocks (x, y, z) with nozzles in all six directions.
+        Mirrored in crates/game/src/rcs.rs."""
+        for (x, y, z), along in ((front, -1), (rear, 1)):
+            for side in (-1, 1):
+                self.box("RcsBlock", (side * x, y, z), (size * 1.5,) * 3, "second")
+                if self.lod == "LOD2":
+                    continue
+                for dx, dy, dz, axis in ((side, 0, 0, "X"), (0, 1, 0, "Y"), (0, -1, 0, "Y"), (0, 0, along, "Z")):
+                    self.cyl("RcsNozzle", (side * x + dx * size * 0.85, y + dy * size * 0.85, z + dz * size * 0.85),
+                             size * 0.42, size * 0.3, "dark", axis=axis)
+
     def collision(self, boxes):
         self.lod = "LOD0"
         for center, size in boxes:
@@ -278,6 +290,7 @@ def scout(s: Ship):
         s.cyl("MainNozzle", (x, 0.0, 11.9), 0.75, 0.9, "dark", radius_top=0.55)
         s.cyl("MainGlow", (x, 0.0, 12.4), 0.45, 0.12, "engine")
     s.box("GunPort", (0.0, -0.55, -12.6), (0.7, 0.5, 2.2), "dark")
+    s.rcs((10.8, 0.0, 4.0), (10.8, 0.0, 11.0), 0.5)
     s.windows_on_loft(hull, 0.35, 1.6, 3.4, skip=5)
     if detail:
         for side in (-1, 1):
@@ -319,6 +332,7 @@ def miner(s: Ship):
         s.windows_on_loft([(z, x, lo, hi, ch) for z, x, lo, hi, ch in core if side > 0], 3.9, -22.0, 9.0)
         for y in (0.4, -1.1):
             s.window_row(side * (11.8 + 4.06), y, -13.0, 6.0, side, skip=5)
+    s.rcs((15.7, 1.0, -28.0), (14.6, -0.5, 30.0), 1.1)
     # Throat of the collector between the arms.
     s.box("MawBack", (0.0, 0.8, -32.4), (10.0, 5.0, 1.6), "dark")
     for y in (-0.7, 0.8, 2.3):
@@ -460,6 +474,7 @@ def hauler(s: Ship):
                 s.box("Clamp", (side * 9.4, 1.0, z + strut), (3.0, 1.6, 1.8), "dark")
         # Side defence turrets sit on the command block, never on cargo.
         s.cyl("SideTurretRing", (side * 15.2, 2.6, -52.0), 3.0, 0.6, "dark", axis="X")
+    s.rcs((15.2, -2.0, -58.0), (14.2, -2.0, 70.0), 1.6)
     # Engine block and the separated nacelles.
     stern = [(48.0, 9.0, -7.0, 10.0, 2.0), (56.0, 14.0, -8.8, 11.0, 3.0), (76.0, 14.0, -8.8, 11.0, 3.0),
              (84.0, 10.0, -6.0, 8.0, 2.0)]
@@ -487,7 +502,84 @@ def hauler(s: Ship):
     s.collision([((0, 2, -62), (30, 22, 48)), ((0, 2, 5), (18, 18, 90)), ((0, 3, 66), (60, 24, 40))])
 
 
+def blast_door(s: Ship):
+    """Armoured deck leaf, 7.75 u wide and 38.4 u long; four of them close the dock."""
+    s.box("Slab", (0.0, 0.0, 0.0), (7.75, 0.7, 38.4), "dark")
+    if s.lod == "LOD2":
+        return
+    for z in (-12.8, 0.0, 12.8):
+        s.box("Plate", (0.0, 0.42, z), (5.6, 0.18, 11.4), "second")
+    for x in (-3.4, 3.4):
+        s.box("Seam", (x, 0.44, 0.0), (0.55, 0.2, 37.6), "accent")
+    if s.lod == "LOD0":
+        for z in (-17.6, -6.4, 6.4, 17.6):
+            s.box("Latch", (0.0, 0.5, z), (2.6, 0.22, 0.6), "hull")
+    s.collision([((0, 0, 0), (7.75, 0.9, 38.4))])
+
+
+def werft(s: Ship):
+    """Amboss (126 u): slender dock ship, bay for small craft opening upwards amidships."""
+    detail = s.lod == "LOD0"
+    # The bay (x +-15.5, y -5..5, z -24..14) is the gap between nose, stern,
+    # floor and walls; the deck leaves slide out onto the shoulders.
+    nose = [(-66.0, 1.2, -1.6, 0.6, 0.5), (-54.0, 8.0, -5.0, 3.0, 2.6), (-38.0, 17.0, -8.0, 4.8, 4.5),
+            (-24.0, 23.0, -8.6, 5.0, 4.0)]
+    stern = [(14.0, 23.0, -8.6, 5.0, 4.0), (26.0, 19.0, -8.6, 8.0, 5.0), (44.0, 13.0, -6.6, 7.6, 4.5),
+             (56.0, 8.0, -3.6, 4.6, 3.0)]
+    s.loft("Nose", nose)
+    s.loft("Stern", stern)
+    s.loft("BayFloor", [(-24.0, 18.0, -9.2, -5.0, 3.6), (14.0, 18.0, -9.2, -5.0, 3.6)], "second")
+    for side in (-1, 1):
+        s.box("BayWall", (side * 17.0, -1.6, -5.0), (3.0, 13.2, 38.0), "second")
+        s.loft("Shoulder", [(-24.0, 2.8, -8.4, 4.9, 2.6, side * 20.4), (14.0, 2.8, -8.4, 4.9, 2.6, side * 20.4)])
+        s.window_row(side * 23.26, -1.6, -20.0, 10.0, side, skip=4)
+        s.windows_on_loft(nose if side > 0 else nose, -1.6, -40.0, -26.0, skip=4)
+        s.windows_on_loft(stern, -1.6, 16.0, 40.0, skip=4)
+    # Door tracks bridging the shoulders at both ends of the bay.
+    for z in (-24.9, 14.9):
+        s.box("Track", (0.0, 4.9, z), (46.6, 0.7, 1.4), "dark")
+    s.box("RimFront", (0.0, 4.4, -24.1), (31.0, 1.0, 0.4), "accent")
+    s.box("RimBack", (0.0, 4.4, 14.1), (31.0, 1.0, 0.4), "accent")
+    if s.lod != "LOD2":
+        for side in (-1, 1):
+            s.box("GuideStripe", (side * 13.6, -4.9, -5.0), (0.5, 0.12, 34.0), "accent")
+            for z in (-20.0, -10.0, 0.0, 10.0):
+                s.box("BayLamp", (side * 15.42, 1.0, z), (0.2, 0.6, 3.0), "window")
+                s.box("FloorLamp", (side * 9.0, -4.88, z), (0.8, 0.12, 0.8), "window")
+        s.box("Cradle", (0.0, -4.6, -4.0), (9.0, 0.8, 12.0), "dark")
+    # Engines on swept pylons, fins along the stern.
+    for side in (-1, 1):
+        s.nacelle(side * 19.5, -1.0, 28.0, 60.0, 3.2)
+        s.plate("Pylon", [(side * 10.0, 26.0), (side * 19.0, 42.0), (side * 19.0, 50.0), (side * 10.0, 44.0)],
+                -1.0, 1.2, "second")
+        s.plate("Fin", [(side * 22.0, 4.0), (side * 30.0, 24.0), (side * 30.0, 28.0), (side * 21.0, 16.0)],
+                -3.0, 0.6, "accent")
+        s.plate("Canard", [(side * 8.0, -52.0), (side * 19.0, -38.0), (side * 19.0, -35.0), (side * 12.0, -40.0)],
+                -2.0, 0.6, "accent")
+        s.cyl("MainNozzle", (side * 4.0, 0.5, 56.6), 2.4, 1.6, "dark", radius_top=1.8)
+        s.cyl("MainGlow", (side * 4.0, 0.5, 57.6), 1.5, 0.3, "engine")
+        s.box("CapsuleBay", (side * 9.0, 8.02, 31.0), (4.8, 0.14, 7.2), "dark")
+        for z, y in ((-32.0, 4.9), (19.0, 6.1)):
+            s.cyl("ArmSocket", (side * 12.0, y, z), 1.6, 0.6, "dark", axis="Y", segments=8)
+    s.rcs((20.6, -1.6, -30.0), (21.0, -1.6, 19.0), 1.4)
+    # Low, streamlined control deck on the stern.
+    s.loft("DeckBase", [(18.0, 3.4, 5.6, 8.6, 0.6), (24.0, 5.0, 6.6, 9.2, 0.8), (36.0, 3.4, 6.6, 8.8, 0.8)],
+           "second")
+    s.loft("DeckGlass", [(19.6, 2.4, 8.0, 8.6, 0.2), (23.0, 3.4, 8.6, 10.8, 1.0), (27.0, 3.4, 8.6, 10.8, 1.0)],
+           "canopy")
+    s.loft("DeckAft", [(27.0, 3.4, 8.6, 10.9, 1.0), (33.0, 2.2, 8.4, 9.8, 0.6), (38.0, 1.0, 7.8, 8.6, 0.3)])
+    s.cyl("TurretDeck", (0.0, 5.0, -36.0), 3.0, 0.4, "dark", axis="Y")
+    s.cyl("TurretDeck", (0.0, 7.7, 43.0), 3.0, 0.5, "dark", axis="Y")
+    if detail:
+        for side in (-1, 1):
+            s.between("Mast", (side * 2.0, 10.6, 28.0), (side * 2.6, 15.0, 33.0), 0.16)
+    s.collision([((0, -1.5, -45), (30, 12, 42)), ((-19.5, -1.5, -5), (7.6, 14, 38)),
+                 ((19.5, -1.5, -5), (7.6, 14, 38)), ((0, -7, -5), (31, 4, 38)), ((0, 0, 35), (44, 16, 42))])
+
+
 SHIPS = {
+    "werft": ("ship.concept.01.werft", "construction_ships", "#D9A521", werft, None),
+    "blast_door": ("part.v3.blast_door", "construction_ships", "#D9A521", blast_door, None),
     "scout": ("ship.m2.scout", "scout_capsule", "#2E86AB", scout, "SCOUT_HARDPOINTS"),
     "miner": ("ship.concept.11.schuerfer", "mining_capsule", "#E5831F", miner, "MINER_HARDPOINTS"),
     "hauler": ("ship.m2.hauler", "m2_ships", "#B4492F", hauler, "HAULER_HARDPOINTS"),

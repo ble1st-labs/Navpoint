@@ -1,0 +1,210 @@
+//! Verschlossene Docks (design.md §4.9): Panzerplatten fahren seitlich vom
+//! Deck, danach steigt ein kleines Schiff waagerecht
+//! und senkrecht heraus.  Der Ablauf hängt nur an einer
+//! [`HangarSpec`], damit Stationen ihn später nutzen können.  Derzeit eine
+//! reine Darstellung im Modellviewer ohne Regeln in der Simulation.
+
+use bevy::{asset::AssetServer, prelude::*};
+
+use crate::fleet_assets::FleetShipLodState;
+use crate::model_catalog::CatalogModelRoot;
+use crate::thrusters::{DRIFT_SECONDS, Thrusting, drift_progress};
+
+const DOOR: &str = "construction_ships/part.v3.blast_door.lod0.glb";
+const SCOUT_HULL: &str = "scout_capsule/ship.m2.scout.lod0.glb";
+const SCOUT_COCKPIT: &str = "scout_capsule/utility.escape_capsule.scout.lod0.glb";
+
+/// Time the doors need to open before the craft may move.
+const DOOR_SECONDS: f32 = 3.0;
+const TOTAL_SECONDS: f32 = DOOR_SECONDS + DRIFT_SECONDS;
+
+/// A closed dock in carrier-local coordinates.
+pub(crate) struct HangarSpec {
+    /// Centres of the closed leaves and the way each one slides.
+    doors: [(Vec3, Vec3); 4],
+    /// Where the craft rests inside the bay.
+    cradle: Vec3,
+    /// Height gained straight up out of the bay; the craft stays level.
+    rise: f32,
+}
+
+/// Amboss: mirrors the bay in `scripts/blender/v3/build_ships.py::werft`.
+const AMBOSS: HangarSpec = HangarSpec {
+    // Two telescoping leaves per side; the inner one rides on top and both end
+    // up stacked on the shoulder.
+    doors: [
+        (Vec3::new(-11.625, 5.6, -5.0), Vec3::new(-7.75, 0.0, 0.0)),
+        (Vec3::new(-3.875, 6.4, -5.0), Vec3::new(-15.5, 0.0, 0.0)),
+        (Vec3::new(3.875, 6.4, -5.0), Vec3::new(15.5, 0.0, 0.0)),
+        (Vec3::new(11.625, 5.6, -5.0), Vec3::new(7.75, 0.0, 0.0)),
+    ],
+    cradle: Vec3::new(0.0, -1.5, -5.0),
+    rise: 34.0,
+};
+
+fn hangar_spec(asset_id: &str) -> Option<&'static HangarSpec> {
+    (asset_id == "ship.concept.01.werft").then_some(&AMBOSS)
+}
+
+/// Progress of the sequence; it runs forwards to launch and backwards to dock.
+#[derive(Component, Default)]
+pub(crate) struct Hangar {
+    time: f32,
+    open: bool,
+}
+
+#[derive(Component)]
+pub(crate) struct HangarDoor {
+    closed: Vec3,
+    slide: Vec3,
+}
+
+#[derive(Component)]
+pub(crate) struct HangarCraft {
+    cradle: Vec3,
+    rise: f32,
+}
+
+/// Door opening and flight progress (both `0..=1`) at `time`.
+fn pose(time: f32) -> (f32, f32) {
+    let door = (time / DOOR_SECONDS).clamp(0.0, 1.0);
+    let door = door * door * (3.0 - 2.0 * door);
+    (door, drift_progress(time - DOOR_SECONDS))
+}
+
+type Carriers<'w, 's> = Query<
+    'w,
+    's,
+    (
+        Entity,
+        Option<&'static FleetShipLodState>,
+        Option<&'static CatalogModelRoot>,
+    ),
+    Without<Hangar>,
+>;
+
+pub(crate) fn attach_hangars(
+    mut commands: Commands,
+    server: Option<Res<AssetServer>>,
+    carriers: Carriers,
+) {
+    let Some(server) = server else {
+        return;
+    };
+    let scene =
+        |path: &'static str| WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path)));
+    for (carrier, fleet, catalog) in &carriers {
+        let asset_id = match (catalog, fleet) {
+            (Some(model), _) => model.entry.id,
+            (None, Some(state)) => state.asset_id,
+            (None, None) => continue,
+        };
+        let Some(spec) = hangar_spec(asset_id) else {
+            continue;
+        };
+        commands.entity(carrier).insert(Hangar::default());
+        for (closed, slide) in spec.doors {
+            commands.spawn((
+                ChildOf(carrier),
+                HangarDoor { closed, slide },
+                Transform::from_translation(closed),
+                Visibility::Inherited,
+                scene(DOOR),
+            ));
+        }
+        commands.spawn((
+            ChildOf(carrier),
+            HangarCraft {
+                cradle: spec.cradle,
+                rise: spec.rise,
+            },
+            Transform::from_translation(spec.cradle),
+            Visibility::Inherited,
+            children![
+                (
+                    Transform::default(),
+                    Visibility::Inherited,
+                    scene(SCOUT_HULL)
+                ),
+                (
+                    Transform::from_xyz(0.0, 1.2, -3.3),
+                    Visibility::Inherited,
+                    scene(SCOUT_COCKPIT)
+                ),
+            ],
+        ));
+    }
+}
+
+pub(crate) fn toggle_hangar(world: &mut World, carrier: Entity) {
+    if let Some(mut hangar) = world.get_mut::<Hangar>(carrier) {
+        hangar.open = !hangar.open;
+    }
+}
+
+pub(crate) fn animate_hangars(
+    mut commands: Commands,
+    time: Res<Time>,
+    mut hangars: Query<(&mut Hangar, &Children)>,
+    mut doors: Query<(&HangarDoor, &mut Transform), Without<HangarCraft>>,
+    mut craft: Query<(&HangarCraft, &mut Transform), Without<HangarDoor>>,
+) {
+    for (mut hangar, children) in &mut hangars {
+        let before = hangar.time;
+        let step = if hangar.open { 1.0 } else { -1.0 } * time.delta_secs();
+        hangar.time = (hangar.time + step).clamp(0.0, TOTAL_SECONDS);
+        let (door, flight) = pose(hangar.time);
+        for child in children.iter() {
+            if let Ok((leaf, mut transform)) = doors.get_mut(child) {
+                transform.translation = leaf.closed + leaf.slide * door;
+            } else if let Ok((ship, mut transform)) = craft.get_mut(child) {
+                transform.translation = ship.cradle + Vec3::Y * ship.rise * flight;
+                if hangar.open && before <= DOOR_SECONDS && hangar.time > DOOR_SECONDS {
+                    commands.entity(child).insert(Thrusting::new(
+                        [Vec3::new(-2.5, -1.8, 3.0), Vec3::new(2.5, -1.8, 3.0)],
+                        [Vec3::new(-2.0, 1.9, 5.0), Vec3::new(2.0, 1.9, 5.0)],
+                        Vec3::NEG_Y,
+                        0.7,
+                    ));
+                } else if !hangar.open {
+                    commands.entity(child).remove::<Thrusting>();
+                }
+            }
+        }
+    }
+}
+
+/// Whether the dock of `carrier` is open or opening; `None` without a dock.
+pub(crate) fn is_open(world: &World, carrier: Entity) -> Option<bool> {
+    world.get::<Hangar>(carrier).map(|hangar| hangar.open)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn doors_are_fully_open_before_the_craft_moves() {
+        assert_eq!(pose(0.0), (0.0, 0.0));
+        assert_eq!(pose(DOOR_SECONDS), (1.0, 0.0));
+        assert_eq!(pose(TOTAL_SECONDS), (1.0, 1.0));
+    }
+
+    #[test]
+    fn scout_rises_vertically_through_the_open_deck() {
+        // Scout bounds x +-13, y -1.75..3.8, z -14.5..13.4; bay z -24..14.
+        const { assert!(AMBOSS.cradle.z - 14.5 > -24.0 && AMBOSS.cradle.z + 13.4 < 14.0) };
+        // It ends above the stacked deck leaves (top at y = 6.8).
+        const { assert!(AMBOSS.cradle.y + AMBOSS.rise - 1.75 > 6.8) };
+    }
+
+    #[test]
+    fn door_and_craft_assets_exist() {
+        for path in [DOOR, SCOUT_HULL, SCOUT_COCKPIT] {
+            let full = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../assets/runtime")
+                .join(path);
+            assert!(full.is_file(), "missing asset {}", full.display());
+        }
+    }
+}
