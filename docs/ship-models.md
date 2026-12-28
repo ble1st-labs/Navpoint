@@ -1,4 +1,4 @@
-# Schiffsmodelle: die 13 noch nicht gebauten Schiffe
+# Schiffsmodelle: die 19 noch nicht gebauten Schiffe
 
 - **Status:** Designvorschlag. Lotse, Dachs, Holk und Amboss sind gebaut und hier nicht enthalten.
 - **Grundlage:** Schiffsliste `design.md` §3.1, Längen aus [Schiffskonzepte](ship-concepts.md), Bewaffnung aus [universelle Loadouts](universal-loadouts.md), Docks und Türme wie im [Stationsdesign](station-design.md).
@@ -211,3 +211,96 @@
 - **Rolle:** Tanker.
 - **Funktionen:** Treibstoff und Kühlmittel liefern, andere Schiffe betanken.
 - **Türme (4 × S):** `(±14, −64)`, `(±14, 64)`
+
+## Passagiere und Dienste (sechs zusätzliche Schiffe)
+
+**Passagierregeln (Vorschlag):** Ein- und Aussteigen nur angedockt. Jedes Schiff hat mindestens so viele Kapselplätze wie Besatzung und Passagiere zusammen (mittlere Kapsel `8`, große `16`). Gold `#D4A93A` ist der Akzent der Passagierschiffe.
+
+| Schiff | `asset_id` | Klasse | Länge | Besatzung + Passagiere | F | T | M | U | Container | Strahlen | Rettung | Dock |
+|---|---|---|---:|---|---:|---:|---:|---:|---|---:|---|---|
+| Schwalbe | `ship.concept.32.zubringer` | S | 30 | 1 + 6 | 0 | 1 | 0 | 0 | – | 1 | 1 × mittel | Bucht |
+| Kranich | `ship.concept.33.faehre` | M | 90 | 4 + 60 | 0 | 2 | 0 | 1 | 1 × 30 | 1 | 4 × groß | Arm |
+| Albatros | `ship.concept.34.liner` | L | 190 | 16 + 144 | 0 | 4 | 0 | 2 | 2 × 100 | 2 | 10 × groß | Arm |
+| Storch | `ship.concept.35.rettung` | S | 32 | 2 + 4 | 0 | 1 | 0 | 1 | – | 2 | 1 × mittel | Bucht |
+| Biber | `ship.concept.36.schlepper` | M | 60 | 3 + 2 | 0 | 2 | 0 | 2 | – | 4 | 1 × mittel | Arm |
+| Habicht | `ship.concept.37.patrouille` | S | 30 | 2 + 2 | 2 | 1 | 0 | 0 | – | 1 | 1 × mittel | Bucht |
+
+### Schwalbe
+
+```text
+            ╱─────────────╲
+      <────┤ ▫▫▫  [T]  ▫▫▫ ├══
+            ╲─────────────╱
+```
+
+- **Rolle:** Zubringer.
+- **Funktionen:** Kleine Gruppen und VIPs zwischen nahen Stationen.
+- **Turm (1 × S):** `(0, 4)`
+
+### Kranich
+
+```text
+                  [T]
+          ┌──────────────────┐
+    <─────┤ ▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫ ╞═══
+          │ ▫▫▫▫▫▫ (U) ▫▫▫▫▫ │
+          └──────────────────┘
+                  [T]
+```
+
+- **Rolle:** Linienfähre.
+- **Funktionen:** Passagierkontrakte im Linienverkehr, Arbeiter zu Habitat und Farm.
+- **Türme (2 × S):** `(±9, 0)`
+
+### Albatros
+
+```text
+              [T]                        [T]
+         ┌───────────╮  ╭─────────────────────┐
+   <─────┤ ▫▫▫▫▫▫▫▫▫ │▦▦│ ▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫ ╞════
+         │ ▫▫▫ (U) ▫ │▦▦│ ▫▫▫▫▫▫▫ (U) ▫▫▫▫▫ │
+         └───────────╯  ╰─────────────────────┘
+              [T]                        [T]
+```
+
+- **Rolle:** Fernliner.
+- **Funktionen:** Viele Passagiere über Jumpgates, hoher Ertrag, lohnendes Ziel für Piraten.
+- **Türme (4 × S):** `(±14, −55)`, `(±14, 55)`
+
+### Storch
+
+```text
+            ┌────────────┐
+      <─────┤ [+] [T] (U)╞══
+            └──◎──────◎──┘      ◎ Traktorstrahl
+```
+
+- **Rolle:** Rettungsschiff, Weiß mit rotem Streifen.
+- **Funktionen:** Rettungskapseln holen und zum Habitat oder zur Bergungsstation bringen, Verwundete versorgen.
+- **Turm (1 × S):** `(0, 2)`
+
+### Biber
+
+```text
+           ◎   [T]           ◎
+      ╔════╧═══════════╗─────╧─┐
+    <═╣  (U)      (U)  ╟───────╞═══
+      ╚════╤═══════════╝─────╤─┘
+           ◎   [T]           ◎
+```
+
+- **Rolle:** Bergungsschlepper, Akzent Grün wie die Bergungsstation.
+- **Funktionen:** Wracks, Container und steuerlose Schiffe abschleppen.
+- **Türme (2 × S):** `(±8, −10)`
+
+### Habicht
+
+```text
+           [F]───╲
+      <───────[T]─╞═══
+           [F]───╱
+```
+
+- **Rolle:** Patrouillenboot, Akzent Dunkelblau wie die Wache.
+- **Funktionen:** Kontrollen, Verfolgung, Geleit für Liner.
+- **Turm (1 × S):** `(0, 3)`

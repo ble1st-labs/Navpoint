@@ -117,7 +117,7 @@ Wenige Spezialisten, mehr Generalisten: Spezialrollen sind Ausstattung oder Vari
 | Kampf | Gespaltener Bug, breite Panzerschultern | je Fraktion |
 | Industrie | Portal oder Ausleger um einen offenen Arbeitsraum | Orange |
 
-### 3.1 Die 17 Schiffe
+### 3.1 Die 23 Schiffe
 
 Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben stabil; nur der Anzeigename würde sich ändern.
 
@@ -140,6 +140,12 @@ Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben
 | Kampf | **Horst** (Kronenträger) | `ship.concept.25.kronentraeger` | XXL | 26 | offen |
 | Industrie | **Amboss** (Werft) | `ship.concept.01.werft` | M | 02, 03 | offen |
 | Industrie | **Zisterne** (Tanker) | `ship.concept.24.tanker` | L | 23 | offen |
+| Passagier | **Schwalbe** (neu: Zubringer) | `ship.concept.32.zubringer` | S | | offen |
+| Passagier | **Kranich** (neu: Fähre) | `ship.concept.33.faehre` | M | | offen |
+| Passagier | **Albatros** (neu: Liner) | `ship.concept.34.liner` | L | | offen |
+| Dienst | **Storch** (neu: Rettungsschiff) | `ship.concept.35.rettung` | S | | offen |
+| Dienst | **Biber** (neu: Schlepper) | `ship.concept.36.schlepper` | M | | offen |
+| Dienst | **Habicht** (neu: Patrouillenboot) | `ship.concept.37.patrouille` | S | | offen |
 
 Reihenfolge: erst die Abnahme von Lotse, Dachs und Holk aus der Verfolgerkamera auf dem Zielgerät, dann die übrigen S- und M-Schiffe, L bis XXL zuletzt. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge.
 
