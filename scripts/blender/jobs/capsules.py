@@ -407,14 +407,15 @@ def _body_sections(style: str, sx: float, sy: float, sz: float, lod: str) -> lis
             {"z": 2.35 * sz, "cy": -0.02 * sy, "hx": 0.68 * sx, "hy": 0.30 * sy, "chamfer": 0.18 * sx},
         ]
     elif style in ("sw_medium", "sw_large"):
-        # Iconic Star-Wars-style conical-octagonal pressure capsule (blunt heatshield nose -> ribbed barrel -> stern thrust ring)!
+        # True Star-Wars-style sharply faceted conical-octagonal escape pod (NOT a soft pillow!):
+        # Blunt narrow heatshield nose -> steep octagonal cone -> stout octagonal stern thrust ring.
         full = [
-            {"z": -2.18 * sz, "cy": 0.10 * sy, "hx": 0.48 * sx, "hy": 0.32 * sy, "chamfer": 0.18 * sx},
-            {"z": -1.48 * sz, "cy": 0.22 * sy, "hx": 0.96 * sx, "hy": 0.58 * sy, "chamfer": 0.36 * sx},
-            {"z": -0.95 * sz, "cy": 0.26 * sy, "hx": 1.22 * sx, "hy": 0.72 * sy, "chamfer": 0.46 * sx},
-            {"z": 1.15 * sz, "cy": 0.26 * sy, "hx": 1.22 * sx, "hy": 0.72 * sy, "chamfer": 0.46 * sx},
-            {"z": 1.85 * sz, "cy": 0.20 * sy, "hx": 1.02 * sx, "hy": 0.60 * sy, "chamfer": 0.38 * sx},
-            {"z": 2.15 * sz, "cy": 0.14 * sy, "hx": 0.80 * sx, "hy": 0.48 * sy, "chamfer": 0.28 * sx},
+            {"z": -2.24 * sz, "cy": 0.04 * sy, "hx": 0.42 * sx, "hy": 0.28 * sy, "chamfer": 0.16 * sx},
+            {"z": -1.52 * sz, "cy": 0.12 * sy, "hx": 0.80 * sx, "hy": 0.50 * sy, "chamfer": 0.31 * sx},
+            {"z": -0.60 * sz, "cy": 0.18 * sy, "hx": 1.14 * sx, "hy": 0.70 * sy, "chamfer": 0.44 * sx},
+            {"z": 1.05 * sz, "cy": 0.20 * sy, "hx": 1.24 * sx, "hy": 0.76 * sy, "chamfer": 0.48 * sx},
+            {"z": 1.78 * sz, "cy": 0.16 * sy, "hx": 1.08 * sx, "hy": 0.66 * sy, "chamfer": 0.42 * sx},
+            {"z": 2.16 * sz, "cy": 0.10 * sy, "hx": 0.84 * sx, "hy": 0.52 * sy, "chamfer": 0.32 * sx},
         ]
     else:  # small armor (standard)
         full = [
@@ -438,49 +439,49 @@ def build_capsule_geometry(ctx, lod: str, parent, spec: dict, state: str = "atta
     is_sw = style in ("sw_medium", "sw_large")
     is_cockpit = style == "cockpit"
 
-    fc.loft(ctx, lod, f"{prefix}__Body", _body_sections(style, sx, sy, sz, lod), mat=body_mat, parent=parent, bevel=0.04, unscaled=True, capsule_state=state)
+    fc.loft(ctx, lod, f"{prefix}__Body", _body_sections(style, sx, sy, sz, lod), mat=body_mat, parent=parent, bevel=(0.0 if is_sw else 0.03), unscaled=True, capsule_state=state)
 
-    # Flush separation collar wrapping lower pressure hull (slightly wider than recess so LOD0-2 keep crisp contact!).
-    hx_c = (1.16 if is_cockpit else (1.26 if is_sw else 1.44)) * sx
-    z_c = (1.80 if is_cockpit else (1.58 if is_sw else 1.66)) * sz
+    # Flush recessed armored bay-socket coaming collar wrapping lower pressure hull.
+    hx_c = (1.16 if is_cockpit else (1.28 if is_sw else 1.44)) * sx
+    z_c = (1.80 if is_cockpit else (1.62 if is_sw else 1.66)) * sz
     collar = [
-        {"z": -z_c, "cy": -0.26 * sy, "hx": hx_c * 0.78, "hy": 0.15 * sy, "chamfer": 0.12 * sx},
-        {"z": -z_c * 0.45, "cy": -0.26 * sy, "hx": hx_c, "hy": 0.17 * sy, "chamfer": 0.14 * sx},
-        {"z": z_c * 0.45, "cy": -0.26 * sy, "hx": hx_c, "hy": 0.17 * sy, "chamfer": 0.14 * sx},
-        {"z": z_c, "cy": -0.26 * sy, "hx": hx_c * 0.80, "hy": 0.15 * sy, "chamfer": 0.12 * sx},
+        {"z": -z_c, "cy": -0.26 * sy, "hx": hx_c * 0.74, "hy": 0.15 * sy, "chamfer": 0.14 * sx},
+        {"z": -z_c * 0.45, "cy": -0.26 * sy, "hx": hx_c, "hy": 0.17 * sy, "chamfer": 0.18 * sx},
+        {"z": z_c * 0.45, "cy": -0.26 * sy, "hx": hx_c, "hy": 0.17 * sy, "chamfer": 0.18 * sx},
+        {"z": z_c, "cy": -0.26 * sy, "hx": hx_c * 0.82, "hy": 0.15 * sy, "chamfer": 0.14 * sx},
     ]
-    fc.loft(ctx, lod, f"{prefix}__Collar", collar, mat=collar_mat, parent=parent, bevel=0.02, unscaled=True, capsule_state=state)
+    fc.loft(ctx, lod, f"{prefix}__Collar", collar, mat=("dark_steel" if is_sw else collar_mat), parent=parent, bevel=0.015, unscaled=True, capsule_state=state)
 
     if is_sw:
-        # --- Star-Wars-style conical-octagonal escape pod detailing ---
-        # 1. Blunt dark armored nose heatshield cap!
-        fc.cyl(ctx, lod, f"{prefix}__NoseShield", (0.0, 0.10 * sy, -2.22 * sz), 0.44 * sx, 0.24 * sz, mat="dark_steel", axis="Z", segments=8, radius_top=0.36 * sx, parent=parent, unscaled=True, capsule_state=state)
-        # 2. Iconic flush structural rib rings hugging the octagonal barrel cleanly!
-        rib_zs = (-0.75, 0.95) if style == "sw_large" else (-0.65, 0.95)
+        # --- Crisp conical-octagonal Star-Wars-style escape pod detailing ---
+        # 1. Blunt dark armored conical nose heatshield cap!
+        fc.cyl(ctx, lod, f"{prefix}__NoseShield", (0.0, 0.04 * sy, -2.28 * sz), 0.42 * sx, 0.28 * sz, mat="dark_steel", axis="Z", segments=8, radius_top=0.30 * sx, parent=parent, unscaled=True, capsule_state=state)
+        # 2. Faceted octagonal structural rib rings matching the tapered cone!
         if lod != "LOD2":
-            for ridx, zr in enumerate(rib_zs):
-                z0 = (zr - 0.14) * sz
-                z1 = (zr + 0.14) * sz
+            for ridx, (z0, z1, hx_r, hy_r, cy_r) in enumerate((
+                (-0.74, -0.46, 1.18, 0.74, 0.18),
+                (0.90, 1.18, 1.28, 0.80, 0.20),
+            )):
                 rib_sec = [
-                    {"z": z0, "cy": 0.26 * sy, "hx": 1.26 * sx, "hy": 0.76 * sy, "chamfer": 0.48 * sx},
-                    {"z": z1, "cy": 0.26 * sy, "hx": 1.26 * sx, "hy": 0.76 * sy, "chamfer": 0.48 * sx},
+                    {"z": z0 * sz, "cy": cy_r * sy, "hx": hx_r * sx, "hy": hy_r * sy, "chamfer": hx_r * 0.39 * sx},
+                    {"z": z1 * sz, "cy": cy_r * sy, "hx": hx_r * sx, "hy": hy_r * sy, "chamfer": hx_r * 0.39 * sx},
                 ]
-                fc.loft(ctx, lod, f"{prefix}__RibRing_{ridx}", rib_sec, mat="dark_steel", parent=parent, bevel=0.015, unscaled=True, capsule_state=state)
-        # 3. Signature top circular/octagonal docking & boarding hatch with recessed inner door!
-        fc.cyl(ctx, lod, f"{prefix}__HatchRing", (0.0, 0.96 * sy, 0.15 * sz), 0.62 * sx, 0.22 * sy, mat=trim_mat, axis="Y", segments=8, parent=parent, unscaled=True, capsule_state=state)
-        fc.cyl(ctx, lod, f"{prefix}__HatchDoor", (0.0, 1.04 * sy, 0.15 * sz), 0.42 * sx, 0.14 * sy, mat="dark_steel", axis="Y", segments=8, parent=parent, unscaled=True, capsule_state=state)
-        # 4. Small armored conical nose viewport slit (straddles body surface Y~0.84*sy -> visible + guaranteed surface_intersection!).
-        fc.box(ctx, lod, f"{prefix}__Viewport", (0.0, 0.72 * sy, -1.32 * sz), (0.88 * sx, 0.44 * sy, 0.58 * sz), mat="sensor", parent=parent, bevel=0.015, unscaled=True, capsule_state=state)
+                fc.loft(ctx, lod, f"{prefix}__RibRing_{ridx}", rib_sec, mat="dark_steel", parent=parent, bevel=0.0, unscaled=True, capsule_state=state)
+        # 3. Signature top octagonal docking & boarding hatch with recessed inner door!
+        fc.cyl(ctx, lod, f"{prefix}__HatchRing", (0.0, 0.90 * sy, 0.22 * sz), 0.60 * sx, 0.20 * sy, mat=trim_mat, axis="Y", segments=8, parent=parent, unscaled=True, capsule_state=state)
+        fc.cyl(ctx, lod, f"{prefix}__HatchDoor", (0.0, 0.98 * sy, 0.22 * sz), 0.40 * sx, 0.14 * sy, mat="dark_steel", axis="Y", segments=8, parent=parent, unscaled=True, capsule_state=state)
+        # 4. Small recessed conical nose viewport slit!
+        fc.box(ctx, lod, f"{prefix}__Viewport", (0.0, 0.62 * sy, -1.28 * sz), (0.76 * sx, 0.36 * sy, 0.48 * sz), mat="sensor", parent=parent, bevel=0.01, unscaled=True, capsule_state=state)
         # 5. Rescue beacon perched aft of the boarding hatch!
-        fc.cyl(ctx, lod, f"{prefix}__Beacon", (0.0, 0.96 * sy, 1.38 * sz), 0.18 * sx, 0.34 * sy, mat=collar_mat, axis="Y", segments=8, radius_top=0.11 * sx, parent=parent, unscaled=True, capsule_state=state)
-        # 6. Heavy stern ejection drive ring & glowing thruster cluster!
-        fc.cyl(ctx, lod, f"{prefix}__DriveCollar", (0.0, 0.18 * sy, 2.08 * sz), 0.78 * sx, 0.38 * sz, mat="dark_steel", axis="Z", segments=8, radius_top=0.66 * sx, parent=parent, unscaled=True, capsule_state=state)
-        fc.cyl(ctx, lod, f"{prefix}__DriveGlow", (0.0, 0.18 * sy, 2.24 * sz), 0.48 * sx, 0.16 * sz, mat="engine", axis="Z", segments=8, parent=parent, unscaled=True, capsule_state=state)
+        fc.cyl(ctx, lod, f"{prefix}__Beacon", (0.0, 0.90 * sy, 1.38 * sz), 0.17 * sx, 0.32 * sy, mat=collar_mat, axis="Y", segments=8, radius_top=0.10 * sx, parent=parent, unscaled=True, capsule_state=state)
+        # 6. Heavy octagonal stern ejection drive ring & restrained thruster core!
+        fc.cyl(ctx, lod, f"{prefix}__DriveCollar", (0.0, 0.12 * sy, 2.08 * sz), 0.80 * sx, 0.38 * sz, mat="dark_steel", axis="Z", segments=8, radius_top=0.66 * sx, parent=parent, unscaled=True, capsule_state=state)
+        fc.cyl(ctx, lod, f"{prefix}__DriveGlow", (0.0, 0.12 * sy, 2.24 * sz), 0.42 * sx, 0.14 * sz, mat="engine", axis="Z", segments=8, parent=parent, unscaled=True, capsule_state=state)
         if lod == "LOD0":
-            # Lateral RCS attitude thruster blocks + crisp hazard rescue stripes along upper shoulders!
+            # Lateral RCS attitude thruster blocks + slim hazard rescue stripes along upper shoulders!
             for side, stag in ((-1.0, "Port"), (1.0, "Stbd")):
-                fc.box(ctx, lod, f"{prefix}__RCS_{stag}", (side * 1.18 * sx, 0.24 * sy, 0.15 * sz), (0.34 * sx, 0.34 * sy, 0.62 * sz), mat="dark_steel", parent=parent, bevel=0.015, unscaled=True, capsule_state=state)
-                fc.box(ctx, lod, f"{prefix}__RescueStripe_{stag}", (side * 0.94 * sx, 0.78 * sy, 0.15 * sz), (0.24 * sx, 0.22 * sy, 1.32 * sz), mat=collar_mat, parent=parent, bevel=0.01, unscaled=True, capsule_state=state)
+                fc.box(ctx, lod, f"{prefix}__RCS_{stag}", (side * 1.18 * sx, 0.18 * sy, 0.25 * sz), (0.30 * sx, 0.30 * sy, 0.56 * sz), mat="dark_steel", parent=parent, bevel=0.01, unscaled=True, capsule_state=state)
+                fc.box(ctx, lod, f"{prefix}__RescueStripe_{stag}", (side * 0.90 * sx, 0.72 * sy, 0.20 * sz), (0.18 * sx, 0.18 * sy, 1.18 * sz), mat=collar_mat, parent=parent, bevel=0.0, unscaled=True, capsule_state=state)
     elif is_cockpit:
         fc.dome(ctx, lod, f"{prefix}__Canopy", (0.0, 0.44 * sy, -0.15 * sz), (0.98 * sx, 0.72 * sy, 1.92 * sz), mat="sensor", parent=parent, segments=12, rings=6, unscaled=True, capsule_state=state)
         fc.cyl(ctx, lod, f"{prefix}__Beacon", (0.0, 0.54 * sy, 1.82 * sz), 0.16 * sx, 0.34 * sy, mat=collar_mat, axis="Y", segments=8, radius_top=0.10 * sx, parent=parent, unscaled=True, capsule_state=state)

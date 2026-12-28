@@ -88,7 +88,7 @@ def build_tiefenjaeger_16(ctx):
         fc.st(27.8, -1.55, 1.85, 2.65, chamfer=0.80),
     ]
     for lod in fc.LODS:
-        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="utility", bevel=0.06)
+        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="gunmetal", bevel=0.06)
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -14.2, -11.2, 2.38, 3.55, 1.65, 2.20, glass_mat="sensor", brow_mat="violet")
 
         # Sleek low-profile dorsal sonar crest shifted aft of capsule bays (Z=-2.2..+8.5)!
@@ -101,7 +101,7 @@ def build_tiefenjaeger_16(ctx):
 
         # Swept midship missile shoulders (M0/M1) + outer emerald sensor blades + flank fins.
         wing_pts = [(4.2, -5.0), (8.6, 1.0), (8.4, 11.5), (4.0, 14.0)]
-        fc.mirror_prism(ctx, lod, "HULL__FlankWing", wing_pts, -0.35, 0.75, mat="utility", bevel=0.03)
+        fc.mirror_prism(ctx, lod, "HULL__FlankWing", wing_pts, -0.35, 0.75, mat="steel", bevel=0.03)
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.loft(ctx, lod, f"HULL__MissilePod{tag}", [
                 fc.st(-5.5, -1.45, 1.25, 1.15, cx=side * 5.2, chamfer=0.35),

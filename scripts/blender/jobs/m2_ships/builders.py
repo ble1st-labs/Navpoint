@@ -38,8 +38,8 @@ def build_standard(ctx):
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="steel", bevel=0.06)
 
-        # Integrated sloped command visor + brow cowling (zero stacked box!).
-        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -7.5, -4.6, 1.72, 2.52, 1.55, 1.95, glass_mat="sensor", brow_mat="olive")
+        # Integrated compact sloped command visor (1-crew patrol craft -> NOT oversized!).
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -7.2, -4.6, 1.80, 2.50, 1.05, 1.38, glass_mat="sensor", brow_mat="olive")
 
         # Stepped olive cheek armor & forward air/thermal intakes.
         fc.intake_pair(ctx, lod, "HULL__Intake", 4.95, 0.05, -6.8, 1.8, 1.95, 1.55, mat="olive", throat_mat="dark_steel")
@@ -105,22 +105,22 @@ def build_hauler(ctx):
     # Sweeping industrial hull: forward flat-flank command brow at Z=-21..-15.5 (hx=6.3 for flush ±X side escape pods!),
     # flat 5.08u dorsal cargo/defense spine at Z=-11..+25.2 so hauler_external_defense (0, 5.05, 9.0) recesses flush!
     hull = [
-        fc.st(-30.0, -2.4, 1.8, 2.4, chamfer=0.75),
-        fc.st(-25.5, belly, 3.4, 4.8, chamfer=1.15),
+        fc.st(-30.0, -2.4, 1.8, 1.9, chamfer=1.05),
+        fc.st(-25.5, belly, 3.4, 4.6, chamfer=1.45),
         fc.st(-21.0, belly, 5.8, 6.3, chamfer=1.15),  # integrated forward command brow (flat ±X wall for side pods)
         fc.st(-15.5, belly, 5.7, 6.3, chamfer=1.15),
-        fc.st(-11.0, belly, 5.08, 6.7, chamfer=1.45),  # smooth transition to main spine
-        fc.st(16.0, belly, 5.08, 6.7, chamfer=1.45),
-        fc.st(25.2, belly, 5.08, 6.2, chamfer=1.35),
-        fc.st(32.0, -2.9, 3.85, 5.0, chamfer=1.10),
-        fc.st(36.0, -2.4, 2.85, 3.8, chamfer=0.85),
+        fc.st(-11.0, belly, 5.08, 6.7, chamfer=1.95),  # smooth sloped chamfer transition to main spine
+        fc.st(16.0, belly, 5.08, 6.7, chamfer=1.95),
+        fc.st(25.2, belly, 5.08, 6.0, chamfer=1.75),
+        fc.st(32.0, -2.9, 3.85, 4.5, chamfer=1.35),
+        fc.st(36.0, -2.4, 2.85, 3.1, chamfer=1.05),
     ]
     for lod in fc.LODS:
-        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="sand", bevel=0.08)
-        fc.bow_cap(ctx, lod, "HULL__BowProwCap", -30.0, -2.4, 1.8, 2.4, depth=1.5, mat="dark_steel", accent_mat="hazard")
+        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="gunmetal", bevel=0.08)
+        fc.bow_cap(ctx, lod, "HULL__BowProwCap", -30.0, -2.4, 1.8, 1.9, depth=1.8, mat="dark_steel", accent_mat="hazard")
 
         # Integrated sloped cockpit visor sculpted right into the forward brow.
-        fc.integrated_visor(ctx, lod, "HULL__CockpitVisor", -25.4, -21.6, 3.45, 5.65, 2.4, 3.2, glass_mat="sensor", brow_mat="rust", style="industrial")
+        fc.integrated_visor(ctx, lod, "HULL__CockpitVisor", -25.4, -21.6, 3.45, 5.65, 2.4, 3.2, glass_mat="sensor", brow_mat="steel", style="industrial")
 
         # Stepped rust dorsal spine armor ribs & industrial piping along deck (clear of dorsal T0 at Z=9.0!).
         fc.armor_ribs(ctx, lod, "HULL__SpineRib", 5.06, [-10.5, -2.0, 3.0, 15.0, 25.4], 5.1, thickness=0.38, depth=1.35, mat="rust")

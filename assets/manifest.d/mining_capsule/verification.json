@@ -10,7 +10,7 @@
         "LOD0": {
           "max": [
             18.479999542236328,
-            11.618639945983887,
+            11.527779579162598,
             54.97800064086914
           ],
           "min": [
@@ -22,7 +22,7 @@
         "LOD1": {
           "max": [
             18.479999542236328,
-            11.618639945983887,
+            11.527779579162598,
             54.97800064086914
           ],
           "min": [
@@ -83,8 +83,8 @@
       },
       "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
       "triangles": {
-        "LOD0": 5572,
-        "LOD1": 2520,
+        "LOD0": 5024,
+        "LOD1": 2544,
         "LOD2": 1772
       }
     }
@@ -255,7 +255,7 @@
     "ship.concept.11.schuerfer: LOD2 exported",
     "ship.concept.11.schuerfer: strictly decreasing positive LOD triangle counts",
     "ship.concept.11.schuerfer: primary output/content_hash",
-    "ship.concept.11.schuerfer: LOD0 within job working budget (600, 11000) from design.md §3.1 and §7.1 mobile-first budget (110u medium catamaran + fixed command bridge + shared medium capsule); actual 5572 (graybox deviations are reported, not hidden)",
+    "ship.concept.11.schuerfer: LOD0 within job working budget (600, 11000) from design.md §3.1 and §7.1 mobile-first budget (110u medium catamaran + fixed command bridge + shared medium capsule); actual 5024 (graybox deviations are reported, not hidden)",
     "ship.concept.11.schuerfer: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.11.schuerfer: collision is coarser than visible LOD0",
     "ship.concept.11.schuerfer: job-required source assembly LOD0/HULL__MainBody",
@@ -938,8 +938,8 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.11.schuerfer": {
-      "LOD0": 5572,
-      "LOD1": 2520,
+      "LOD0": 5024,
+      "LOD1": 2544,
       "LOD2": 1772
     }
   },

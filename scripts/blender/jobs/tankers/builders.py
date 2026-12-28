@@ -21,25 +21,25 @@ def build_aussenpostentank_23(ctx):
     belly = -3.35
     # Integrated rising bow & stern armored bulkheads (top Y=5.68 at Z=-29..-23 and Z=23..29 for flush T0/T1!).
     hull = [
-        fc.st(-31.8, -2.5, 3.2, 4.4, chamfer=1.0),
+        fc.st(-31.8, -2.5, 3.2, 3.8, chamfer=1.3),
         fc.st(-28.8, belly, 5.68, 7.4, chamfer=1.15),  # integrated bow command shield (flat ±X wall for 2x side pods)
         fc.st(-19.8, belly, 5.68, 7.4, chamfer=1.15),
-        fc.st(-17.5, belly, 3.85, 7.6, chamfer=1.45),
-        fc.st(19.5, belly, 3.85, 7.6, chamfer=1.45),
-        fc.st(22.5, belly, 5.68, 7.4, chamfer=1.45),   # integrated stern protection shield
-        fc.st(29.2, belly, 5.68, 6.2, chamfer=1.3),
-        fc.st(31.8, -2.5, 3.6, 5.4, chamfer=1.1),
+        fc.st(-17.5, belly, 3.85, 7.6, chamfer=1.95),
+        fc.st(19.5, belly, 3.85, 7.6, chamfer=1.95),
+        fc.st(22.5, belly, 5.68, 7.2, chamfer=1.75),   # integrated stern protection shield
+        fc.st(29.2, belly, 5.68, 5.8, chamfer=1.55),
+        fc.st(31.8, -2.5, 3.6, 4.8, chamfer=1.3),
     ]
     for lod in fc.LODS:
-        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="rust", bevel=0.08)
+        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="gunmetal", bevel=0.08)
         # Sculpted armored bow cap + central refueling docking collar breaking up the previously blank monolithic bow!
-        fc.bow_cap(ctx, lod, "HULL__BowProwCap", -31.8, -2.5, 3.2, 4.4, depth=1.8, mat="dark_steel", accent_mat="hazard")
-        fc.ring(ctx, lod, "HULL__BowDockRing", (0.0, 0.35, -33.65), 1.65, 1.05, 0.55, mat="hazard", axis="Z", segments=12)
+        fc.bow_cap(ctx, lod, "HULL__BowProwCap", -31.8, -2.5, 3.2, 3.8, depth=2.0, mat="dark_steel", accent_mat="hazard")
+        fc.ring(ctx, lod, "HULL__BowDockRing", (0.0, 0.35, -33.85), 1.65, 1.05, 0.55, mat="hazard", axis="Z", segments=12)
         fc.integrated_visor(ctx, lod, "HULL__BowVisor", -31.2, -28.8, 3.45, 5.45, 2.8, 3.6, glass_mat="sensor", brow_mat="dark_steel", style="industrial")
 
         # Signature tri-barrel pressure tanks — fully encased with armored end domes & dorsal shrouds!
         for idx, (tx, ty) in enumerate(((-6.9, 0.75), (6.9, 0.75), (0.0, 4.95))):
-            fc.cyl(ctx, lod, f"HULL__GiantTank_{idx}", (tx, ty, 0.5), 3.85, 36.0, mat="signal", axis="Z", segments=16)
+            fc.cyl(ctx, lod, f"HULL__GiantTank_{idx}", (tx, ty, 0.5), 3.85, 36.0, mat="sand", axis="Z", segments=16)
             # Sealed hemispherical/conical pressure end domes encapsulating both cylinder ends.
             fc.dome(ctx, lod, f"HULL__TankCapFwd_{idx}", (tx, ty, -17.5), (3.72, 3.72, 1.85), mat="dark_steel", segments=12, rings=5)
             fc.dome(ctx, lod, f"HULL__TankCapAft_{idx}", (tx, ty, 18.5), (3.72, 3.72, 1.85), mat="dark_steel", segments=12, rings=5)
@@ -50,22 +50,23 @@ def build_aussenpostentank_23(ctx):
         fc.loft(ctx, lod, "HULL__TopTankShroud", [
             fc.st(-17.8, 7.6, 9.25, 2.75, chamfer=0.65),
             fc.st(18.8, 7.6, 9.25, 2.75, chamfer=0.65),
-        ], mat="rust", bevel=0.05)
+        ], mat="steel", bevel=0.05)
         for z_rib in (-16.5, -5.5, 5.5, 16.5):
             fc.loft(ctx, lod, f"HULL__TankBulkhead_{int(z_rib)}", [
-                fc.st(z_rib - 1.2, -3.15, 6.2, 10.9, chamfer=1.6),
-                fc.st(z_rib + 1.2, -3.15, 6.2, 10.9, chamfer=1.6),
-            ], mat="rust", bevel=0.05)
+                fc.st(z_rib - 1.2, -3.15, 6.2, 10.9, chamfer=2.1),
+                fc.st(z_rib + 1.2, -3.15, 6.2, 10.9, chamfer=2.1),
+            ], mat="steel", bevel=0.05)
 
-        # Fully encased armored side transfer pipe housings hosting 2x 90° ±X side turrets at (X=±12.20, Y=2.15, Z=0.5)!
+        # Fully encased armored side transfer pipe housings + high-contrast recessed docking transfer bays!
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.loft(ctx, lod, f"HULL__ArmoredPipeCasing{tag}", [
-                fc.st(-18.2, 0.15, 4.15, 1.35, cx=side * 10.85, chamfer=0.40),
-                fc.st(18.6, 0.15, 4.15, 1.35, cx=side * 10.85, chamfer=0.40),
+                fc.st(-18.2, 0.15, 4.15, 1.35, cx=side * 10.85, chamfer=0.45),
+                fc.st(18.6, 0.15, 4.15, 1.35, cx=side * 10.85, chamfer=0.45),
             ], mat="dark_steel", bevel=0.04)
             if lod != "LOD2":
                 for zc, ctag in ((-11.0, "F"), (11.0, "A")):
-                    fc.box(ctx, lod, f"HULL__CasingHatch{tag}_{ctag}", (side * 12.15, 2.15, zc), (0.85, 1.85, 3.2), mat="hazard", bevel=0.02)
+                    fc.box(ctx, lod, f"HULL__CasingHatch{tag}_{ctag}", (side * 12.10, 2.15, zc), (0.85, 2.25, 4.2), mat="hazard", bevel=0.02)
+                    fc.box(ctx, lod, f"HULL__TransferBay{tag}_{ctag}", (side * 12.42, 2.15, zc), (0.38, 1.55, 2.8), mat="dark_steel", bevel=0.015)
 
         fc.shrouded_engine_pair(ctx, lod, 4.8, 0.55, 33.0, 2.55, 6.6, shroud_mat="rust", nozzle_mat="dark_steel", collar_mat="hazard", glow_mat="engine", segments=14)
 

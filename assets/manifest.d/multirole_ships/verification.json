@@ -9,7 +9,7 @@
         "LOD0": {
           "max": [
             18.440000534057617,
-            6.551400184631348,
+            6.454800128936768,
             36.089599609375
           ],
           "min": [
@@ -21,7 +21,7 @@
         "LOD1": {
           "max": [
             18.440000534057617,
-            6.551400184631348,
+            6.454800128936768,
             36.089599609375
           ],
           "min": [
@@ -33,7 +33,7 @@
         "LOD2": {
           "max": [
             18.440000534057617,
-            6.551400184631348,
+            6.454800128936768,
             36.089599609375
           ],
           "min": [
@@ -81,7 +81,7 @@
       },
       "source": "assets/blender/multirole_ships/ship.concept.13.wechselwerk.blend",
       "triangles": {
-        "LOD0": 4110,
+        "LOD0": 3774,
         "LOD1": 1850,
         "LOD2": 1466
       }
@@ -96,7 +96,7 @@
         "LOD0": {
           "max": [
             19.030000686645508,
-            11.503399848937988,
+            11.406800270080566,
             56.45640182495117
           ],
           "min": [
@@ -108,7 +108,7 @@
         "LOD1": {
           "max": [
             19.030000686645508,
-            11.503399848937988,
+            11.406800270080566,
             56.45640182495117
           ],
           "min": [
@@ -120,7 +120,7 @@
         "LOD2": {
           "max": [
             19.030000686645508,
-            11.503399848937988,
+            11.406800270080566,
             56.45640182495117
           ],
           "min": [
@@ -164,14 +164,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 3,
-        "LOD0": 36,
-        "LOD1": 36,
+        "LOD0": 38,
+        "LOD1": 38,
         "LOD2": 29
       },
       "source": "assets/blender/multirole_ships/ship.concept.14.allrounder.blend",
       "triangles": {
-        "LOD0": 5508,
-        "LOD1": 2300,
+        "LOD0": 5408,
+        "LOD1": 2420,
         "LOD2": 1588
       }
     }
@@ -326,7 +326,7 @@
     "ship.concept.13.wechselwerk: LOD2 exported",
     "ship.concept.13.wechselwerk: strictly decreasing positive LOD triangle counts",
     "ship.concept.13.wechselwerk: primary output/content_hash",
-    "ship.concept.13.wechselwerk: LOD0 within job working budget (600, 7200) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 4110 (graybox deviations are reported, not hidden)",
+    "ship.concept.13.wechselwerk: LOD0 within job working budget (600, 7200) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 3774 (graybox deviations are reported, not hidden)",
     "ship.concept.13.wechselwerk: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.13.wechselwerk: collision is coarser than visible LOD0",
     "ship.concept.13.wechselwerk: job-required source assembly LOD0/HULL__MainBody",
@@ -943,7 +943,7 @@
     "ship.concept.14.allrounder: LOD2 exported",
     "ship.concept.14.allrounder: strictly decreasing positive LOD triangle counts",
     "ship.concept.14.allrounder: primary output/content_hash",
-    "ship.concept.14.allrounder: LOD0 within job working budget (600, 8100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5508 (graybox deviations are reported, not hidden)",
+    "ship.concept.14.allrounder: LOD0 within job working budget (600, 8100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5408 (graybox deviations are reported, not hidden)",
     "ship.concept.14.allrounder: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.14.allrounder: collision is coarser than visible LOD0",
     "ship.concept.14.allrounder: job-required source assembly LOD0/HULL__MainBody",
@@ -1620,13 +1620,13 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.13.wechselwerk": {
-      "LOD0": 4110,
+      "LOD0": 3774,
       "LOD1": 1850,
       "LOD2": 1466
     },
     "ship.concept.14.allrounder": {
-      "LOD0": 5508,
-      "LOD1": 2300,
+      "LOD0": 5408,
+      "LOD1": 2420,
       "LOD2": 1588
     }
   },

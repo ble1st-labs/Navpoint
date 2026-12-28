@@ -92,15 +92,15 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 8,
-        "LOD0": 76,
-        "LOD1": 76,
+        "LOD0": 85,
+        "LOD1": 85,
         "LOD2": 60
       },
       "source": "assets/blender/carriers/ship.concept.25.kronentraeger.blend",
       "triangles": {
-        "LOD0": 13860,
-        "LOD1": 6060,
-        "LOD2": 4276
+        "LOD0": 13820,
+        "LOD1": 6564,
+        "LOD2": 4300
       }
     },
     {
@@ -116,38 +116,38 @@
       "bounds": {
         "LOD0": {
           "max": [
-            43.39500045776367,
-            30.25349998474121,
+            43.57500076293945,
+            30.270999908447266,
             126.89399719238281
           ],
           "min": [
-            -43.39500045776367,
+            -43.57500076293945,
             -12.600000381469727,
-            -120.35999298095703
+            -120.99600219726562
           ]
         },
         "LOD1": {
           "max": [
-            43.39500045776367,
-            30.25349998474121,
+            43.57500076293945,
+            30.270999908447266,
             126.89399719238281
           ],
           "min": [
-            -43.39500045776367,
+            -43.57500076293945,
             -12.600000381469727,
-            -120.35999298095703
+            -120.99600219726562
           ]
         },
         "LOD2": {
           "max": [
-            43.349998474121094,
-            29.214000701904297,
+            43.57500076293945,
+            29.708999633789062,
             126.89399719238281
           ],
           "min": [
-            -43.349998474121094,
+            -43.57500076293945,
             -12.600000381469727,
-            -120.0
+            -120.5999984741211
           ]
         }
       },
@@ -191,15 +191,15 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 7,
-        "LOD0": 65,
-        "LOD1": 65,
-        "LOD2": 53
+        "LOD0": 73,
+        "LOD1": 73,
+        "LOD2": 55
       },
       "source": "assets/blender/carriers/ship.concept.26.landungsfalke.blend",
       "triangles": {
-        "LOD0": 12496,
-        "LOD1": 5208,
-        "LOD2": 3560
+        "LOD0": 11924,
+        "LOD1": 5544,
+        "LOD2": 3608
       }
     }
   ],
@@ -425,7 +425,7 @@
     "ship.concept.25.kronentraeger: LOD2 exported",
     "ship.concept.25.kronentraeger: strictly decreasing positive LOD triangle counts",
     "ship.concept.25.kronentraeger: primary output/content_hash",
-    "ship.concept.25.kronentraeger: LOD0 within job working budget (1000, 20500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 13860 (graybox deviations are reported, not hidden)",
+    "ship.concept.25.kronentraeger: LOD0 within job working budget (1000, 20500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 13820 (graybox deviations are reported, not hidden)",
     "ship.concept.25.kronentraeger: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.25.kronentraeger: collision is coarser than visible LOD0",
     "ship.concept.25.kronentraeger: job-required source assembly LOD0/HULL__MainBody",
@@ -2107,7 +2107,7 @@
     "ship.concept.26.landungsfalke: LOD2 exported",
     "ship.concept.26.landungsfalke: strictly decreasing positive LOD triangle counts",
     "ship.concept.26.landungsfalke: primary output/content_hash",
-    "ship.concept.26.landungsfalke: LOD0 within job working budget (900, 19100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 12496 (graybox deviations are reported, not hidden)",
+    "ship.concept.26.landungsfalke: LOD0 within job working budget (900, 19100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 11924 (graybox deviations are reported, not hidden)",
     "ship.concept.26.landungsfalke: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.26.landungsfalke: collision is coarser than visible LOD0",
     "ship.concept.26.landungsfalke: job-required source assembly LOD0/HULL__MainBody",
@@ -3376,14 +3376,14 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.25.kronentraeger": {
-      "LOD0": 13860,
-      "LOD1": 6060,
-      "LOD2": 4276
+      "LOD0": 13820,
+      "LOD1": 6564,
+      "LOD2": 4300
     },
     "ship.concept.26.landungsfalke": {
-      "LOD0": 12496,
-      "LOD1": 5208,
-      "LOD2": 3560
+      "LOD0": 11924,
+      "LOD1": 5544,
+      "LOD2": 3608
     }
   },
   "validator": "scripts/blender/validate.py",

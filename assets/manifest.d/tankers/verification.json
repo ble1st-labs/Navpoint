@@ -9,26 +9,26 @@
       "bounds": {
         "LOD0": {
           "max": [
-            33.95249938964844,
+            34.047000885009766,
             24.975000381469727,
             98.54460144042969
           ],
           "min": [
-            -33.95249938964844,
+            -34.047000885009766,
             -9.045000076293945,
-            -91.59750366210938
+            -92.13749694824219
           ]
         },
         "LOD1": {
           "max": [
-            33.95249938964844,
+            34.047000885009766,
             24.975000381469727,
             98.54460144042969
           ],
           "min": [
-            -33.95249938964844,
+            -34.047000885009766,
             -9.045000076293945,
-            -91.59750366210938
+            -92.13749694824219
           ]
         },
         "LOD2": {
@@ -40,7 +40,7 @@
           "min": [
             -32.939998626708984,
             -9.045000076293945,
-            -91.59750366210938
+            -92.13749694824219
           ]
         }
       },
@@ -81,14 +81,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 3,
-        "LOD0": 40,
-        "LOD1": 40,
-        "LOD2": 31
+        "LOD0": 45,
+        "LOD1": 45,
+        "LOD2": 33
       },
       "source": "assets/blender/tankers/ship.concept.23.aussenpostentank.blend",
       "triangles": {
-        "LOD0": 7116,
-        "LOD1": 3308,
+        "LOD0": 7400,
+        "LOD1": 3524,
         "LOD2": 2104
       }
     },
@@ -102,7 +102,7 @@
         "LOD0": {
           "max": [
             26.901960372924805,
-            13.030200004577637,
+            12.814199447631836,
             88.21979522705078
           ],
           "min": [
@@ -114,7 +114,7 @@
         "LOD1": {
           "max": [
             26.901960372924805,
-            13.030200004577637,
+            12.814199447631836,
             88.21979522705078
           ],
           "min": [
@@ -172,14 +172,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 3,
-        "LOD0": 35,
-        "LOD1": 35,
+        "LOD0": 39,
+        "LOD1": 39,
         "LOD2": 27
       },
       "source": "assets/blender/tankers/ship.concept.24.tanker.blend",
       "triangles": {
-        "LOD0": 6750,
-        "LOD1": 3110,
+        "LOD0": 7098,
+        "LOD1": 3326,
         "LOD2": 1914
       }
     }
@@ -334,7 +334,7 @@
     "ship.concept.23.aussenpostentank: LOD2 exported",
     "ship.concept.23.aussenpostentank: strictly decreasing positive LOD triangle counts",
     "ship.concept.23.aussenpostentank: primary output/content_hash",
-    "ship.concept.23.aussenpostentank: LOD0 within job working budget (900, 11100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7116 (graybox deviations are reported, not hidden)",
+    "ship.concept.23.aussenpostentank: LOD0 within job working budget (900, 11100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7400 (graybox deviations are reported, not hidden)",
     "ship.concept.23.aussenpostentank: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.23.aussenpostentank: collision is coarser than visible LOD0",
     "ship.concept.23.aussenpostentank: job-required source assembly LOD0/HULL__MainBody",
@@ -1318,7 +1318,7 @@
     "ship.concept.24.tanker: LOD2 exported",
     "ship.concept.24.tanker: strictly decreasing positive LOD triangle counts",
     "ship.concept.24.tanker: primary output/content_hash",
-    "ship.concept.24.tanker: LOD0 within job working budget (800, 10900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6750 (graybox deviations are reported, not hidden)",
+    "ship.concept.24.tanker: LOD0 within job working budget (800, 10900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 7098 (graybox deviations are reported, not hidden)",
     "ship.concept.24.tanker: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.24.tanker: collision is coarser than visible LOD0",
     "ship.concept.24.tanker: job-required source assembly LOD0/HULL__MainBody",
@@ -2111,13 +2111,13 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.23.aussenpostentank": {
-      "LOD0": 7116,
-      "LOD1": 3308,
+      "LOD0": 7400,
+      "LOD1": 3524,
       "LOD2": 2104
     },
     "ship.concept.24.tanker": {
-      "LOD0": 6750,
-      "LOD1": 3110,
+      "LOD0": 7098,
+      "LOD1": 3326,
       "LOD2": 1914
     }
   },

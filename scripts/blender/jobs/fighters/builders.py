@@ -32,14 +32,14 @@ def build_sturmpfeil_04(ctx):
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="olive", bevel=0.05)
 
-        # Forward-swept sculpted fighter-bomber wings + layered upper armor strakes + swept red leading-edge strips!
+        # Forward-swept sculpted fighter-bomber wings (beefed up thickness so they don't look wafer-thin!).
         wing_pts = [(3.0, -0.8), (9.8, -4.4), (10.8, -1.6), (3.2, 5.6)]
-        fc.mirror_prism(ctx, lod, "HULL__Wing", wing_pts, -0.05, 0.78, mat="olive", bevel=0.04)
+        fc.mirror_prism(ctx, lod, "HULL__Wing", wing_pts, -0.05, 1.04, mat="olive", bevel=0.05)
         strake_pts = [(3.4, 0.2), (8.4, -2.5), (9.0, -0.8), (3.6, 4.0)]
-        fc.mirror_prism(ctx, lod, "HULL__WingPlate", strake_pts, 0.36, 0.22, mat="steel", bevel=0.02)
+        fc.mirror_prism(ctx, lod, "HULL__WingPlate", strake_pts, 0.46, 0.28, mat="steel", bevel=0.02)
         # Swept red leading-edge stripes following the EXACT forward-sweep wing angle (flush on top, zero underside poke!).
         lead_pts = [(3.2, -0.72), (9.65, -4.15), (9.95, -3.35), (3.45, 0.05)]
-        fc.mirror_prism(ctx, lod, "HULL__RedLeading", lead_pts, 0.37, 0.16, mat="red", bevel=0.015)
+        fc.mirror_prism(ctx, lod, "HULL__RedLeading", lead_pts, 0.47, 0.18, mat="red", bevel=0.015)
 
         # Heavy armored forward intakes & bomb-bay cheeks.
         fc.intake_pair(ctx, lod, "HULL__BombIntake", 2.45, -0.15, -9.2, -2.6, 1.45, 1.15, mat="steel", throat_mat="dark_steel")
@@ -86,7 +86,7 @@ def build_pfeil_05(ctx):
             fc.cyl(ctx, lod, f"HULL__NacelleBody{tag}", (side * 6.85, 0.12, 3.6), 1.12, 8.6, mat="pearl", axis="Z", segments=14)
             fc.cyl(ctx, lod, f"HULL__NacelleIntake{tag}", (side * 6.85, 0.12, -1.45), 0.58, 1.75, mat="dark_steel", axis="Z", segments=14, radius_top=1.02)
             fc.cyl(ctx, lod, f"HULL__NacelleNozzle{tag}", (side * 6.85, 0.12, 8.55), 0.94, 1.8, mat="dark_steel", axis="Z", segments=14, radius_top=0.68)
-            fc.cyl(ctx, lod, f"HULL__NacelleGlow{tag}", (side * 6.85, 0.12, 9.45), 0.58, 0.34, mat="engine", axis="Z", segments=10)
+            fc.cyl(ctx, lod, f"HULL__NacelleGlow{tag}", (side * 6.85, 0.12, 9.45), 0.44, 0.22, mat="engine", axis="Z", segments=10)
             if lod != "LOD2":
                 for zb, bt in ((0.8, "F"), (3.6, "M"), (6.4, "A")):
                     fc.cyl(ctx, lod, f"HULL__NacBand{tag}_{bt}", (side * 6.85, 0.12, zb), 1.20, 0.62, mat="utility", axis="Z", segments=12)

@@ -49,7 +49,7 @@ def build_werft_01(ctx):
                 fc.st(4.5, -2.4, 6.4, 1.85, cx=side * 7.8, chamfer=0.52),
                 fc.st(9.5, -1.8, 5.2, 1.45, cx=side * 7.4, chamfer=0.42),
             ]
-            fc.loft(ctx, lod, f"HULL__BayWall{tag}", wall, mat="signal", bevel=0.05)
+            fc.loft(ctx, lod, f"HULL__BayWall{tag}", wall, mat="gunmetal", bevel=0.05)
             # Outer armored manipulator shoulders (hosting U2/U3).
             sh = [
                 fc.st(-12.5, -2.0, 2.9, 1.45, cx=side * 9.8, chamfer=0.42),
@@ -105,7 +105,7 @@ def build_reparaturwerft_02(ctx):
         fc.st(25.5, -2.4, 3.0, 5.2, chamfer=0.95),
     ]
     for lod in fc.LODS:
-        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="signal", bevel=0.07)
+        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="gunmetal", bevel=0.07)
 
         # Integrated angled repair-bay bridge visor.
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -12.6, -8.4, 4.25, 5.85, 2.8, 3.4, glass_mat="sensor", brow_mat="dark_steel")
@@ -158,7 +158,7 @@ def build_bergungswerft_03(ctx):
         fc.st(26.2, -2.5, 3.4, 6.8, chamfer=1.15),
     ]
     for lod in fc.LODS:
-        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="rust", bevel=0.07)
+        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="gunmetal", bevel=0.07)
 
         # Integrated bridge visor sloping down toward the salvage jaw throat.
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -6.2, -2.0, 4.55, 6.08, 3.0, 3.6, glass_mat="sensor", brow_mat="dark_steel")
@@ -172,7 +172,7 @@ def build_bergungswerft_03(ctx):
                 fc.st(-12.5, -2.8, 2.78, 2.95, cx=side * 7.6, chamfer=0.78),
                 fc.st(-3.0, -2.8, 2.85, 2.45, cx=side * 7.4, chamfer=0.68),
             ]
-            fc.loft(ctx, lod, f"HULL__SalvageJaw{tag}", jaw, mat="rust", bevel=0.05)
+            fc.loft(ctx, lod, f"HULL__SalvageJaw{tag}", jaw, mat="steel", bevel=0.05)
             # Inner armored magnetic grapple jaws + hazard bumper teeth.
             fc.box(ctx, lod, f"HULL__JawTeeth{tag}", (side * 2.95, -0.3, -24.8), (1.35, 2.5, 4.6), mat="hazard", bevel=0.04)
             fc.cyl(ctx, lod, f"HULL__WinchDrum{tag}", (side * 6.7, 2.75, -14.5), 1.25, 3.0, mat="dark_steel", axis="X", segments=10)

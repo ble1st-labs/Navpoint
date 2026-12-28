@@ -16,23 +16,23 @@ import bmesh
 from mathutils import Matrix, Vector
 
 PALETTE = {
-    "gunmetal": ("NP_Gunmetal", "#4C5660", 0.24, 0.56, 0.0),
-    "dark_steel": ("NP_DarkSteel", "#232A31", 0.58, 0.44, 0.0),
-    "olive": ("NP_MilitaryOlive", "#5B644C", 0.14, 0.70, 0.0),
-    "warm_grey": ("NP_WarmGrey", "#C4C6BF", 0.18, 0.56, 0.0),
-    "hazard": ("NP_HazardOrange", "#E07E20", 0.12, 0.52, 0.0),
-    "engine": ("NP_EngineCyan", "#5AD2F2", 0.10, 0.26, 2.4),
-    "utility": ("NP_UtilityBlue", "#5282B8", 0.22, 0.50, 0.0),
-    "sensor": ("NP_SensorGlass", "#1F5B78", 0.55, 0.14, 0.28),
-    # Family paints from docs/ship-design-proposals.md (U: used universe, B: armor, G: glide form).
-    "sand": ("NP_UtilitySand", "#8A8271", 0.16, 0.72, 0.0),
-    "rust": ("NP_RustBrown", "#8C5A3C", 0.20, 0.78, 0.0),
-    "signal": ("NP_SignalYellow", "#E0B020", 0.10, 0.55, 0.0),
-    "steel": ("NP_BattleSteel", "#6B7580", 0.30, 0.52, 0.0),
-    "red": ("NP_HostileRed", "#C23B2E", 0.12, 0.55, 0.0),
-    "pearl": ("NP_PearlWhite", "#E4E6EE", 0.35, 0.30, 0.0),
-    "violet": ("NP_DeepViolet", "#6A4C9C", 0.40, 0.34, 0.0),
-    "emerald": ("NP_EmeraldGlow", "#2FA58A", 0.10, 0.30, 1.6),
+    "gunmetal": ("NP_Gunmetal", "#4C5660", 0.24, 0.58, 0.0),
+    "dark_steel": ("NP_DarkSteel", "#232A31", 0.56, 0.46, 0.0),
+    "olive": ("NP_MilitaryOlive", "#525B47", 0.14, 0.72, 0.0),
+    "warm_grey": ("NP_WarmGrey", "#A8ABA5", 0.18, 0.60, 0.0),
+    "hazard": ("NP_HazardOrange", "#C47224", 0.12, 0.56, 0.0),
+    "engine": ("NP_EngineCyan", "#4DAAC7", 0.10, 0.30, 1.15),
+    "utility": ("NP_UtilityBlue", "#46688A", 0.22, 0.56, 0.0),
+    "sensor": ("NP_SensorGlass", "#1C465C", 0.52, 0.16, 0.14),
+    # Muted industrial/military family paints per design.md §2.2 (role colors as restrained panels/stripes).
+    "sand": ("NP_UtilitySand", "#7D7768", 0.14, 0.74, 0.0),
+    "rust": ("NP_RustBrown", "#665143", 0.20, 0.78, 0.0),
+    "signal": ("NP_SignalYellow", "#A68D45", 0.12, 0.62, 0.0),
+    "steel": ("NP_BattleSteel", "#656F78", 0.30, 0.54, 0.0),
+    "red": ("NP_HostileRed", "#8C3B34", 0.14, 0.62, 0.0),
+    "pearl": ("NP_PearlWhite", "#9CA2A8", 0.24, 0.48, 0.0),
+    "violet": ("NP_DeepViolet", "#494D63", 0.28, 0.52, 0.0),
+    "emerald": ("NP_EmeraldGlow", "#3C7A72", 0.12, 0.38, 0.65),
 }
 
 

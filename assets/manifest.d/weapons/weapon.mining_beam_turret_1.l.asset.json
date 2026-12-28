@@ -89,7 +89,7 @@
     "sha256": "afe7a20f1ab15d64189dfd3bc25f95b74c3e66fe5d4670d5b57f6833c8a62cf6",
     "triangles": 40
   },
-  "content_hash": "1cae4d26f9e2d177e731bd13d9a2e36c5caff60b0ad363b17f8a156efeeaaf1d",
+  "content_hash": "884ac197e632a77f3da290b2bf0180ff6f7199d96bb0ce40d002385267dd7feb",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -115,21 +115,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod0.glb",
-      "sha256": "1cae4d26f9e2d177e731bd13d9a2e36c5caff60b0ad363b17f8a156efeeaaf1d",
+      "sha256": "884ac197e632a77f3da290b2bf0180ff6f7199d96bb0ce40d002385267dd7feb",
       "triangles": 552,
       "vertices": 332
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod1.glb",
-      "sha256": "d9e72a5dd370b3f98014a0eff682fa313d38852100cb65831d23411635ad7908",
+      "sha256": "bb7fdfb240ab3e834272de9ab1182a518d3e61941acda49fb104f3637e5c4781",
       "triangles": 312,
       "vertices": 194
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod2.glb",
-      "sha256": "aaddae78bfc5fbf4bcb8d446b6be3a7aa91e0061c350721a29a3c3b41d30ea6c",
+      "sha256": "4d698a4fd1c3ab9c47c75ecce67360bf3bd19d1032a8f824e81581a446b30e45",
       "triangles": 160,
       "vertices": 104
     }
@@ -140,18 +140,18 @@
       {
         "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.58,
+        "metallic": 0.56,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.44
+        "roughness": 0.46
       },
       {
-        "base_color_hex": "#5AD2F2",
-        "emission_strength": 2.4,
+        "base_color_hex": "#4DAAC7",
+        "emission_strength": 1.15,
         "metallic": 0.1,
         "name": "NP_EngineCyan",
         "role": "engine",
-        "roughness": 0.26
+        "roughness": 0.3
       },
       {
         "base_color_hex": "#4C5660",
@@ -159,31 +159,31 @@
         "metallic": 0.24,
         "name": "NP_Gunmetal",
         "role": "gunmetal",
-        "roughness": 0.56
+        "roughness": 0.58
       },
       {
-        "base_color_hex": "#E07E20",
+        "base_color_hex": "#C47224",
         "emission_strength": 0.0,
         "metallic": 0.12,
         "name": "NP_HazardOrange",
         "role": "hazard",
-        "roughness": 0.52
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#5282B8",
+        "base_color_hex": "#46688A",
         "emission_strength": 0.0,
         "metallic": 0.22,
         "name": "NP_UtilityBlue",
         "role": "utility",
-        "roughness": 0.5
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#C4C6BF",
+        "base_color_hex": "#A8ABA5",
         "emission_strength": 0.0,
         "metallic": 0.18,
         "name": "NP_WarmGrey",
         "role": "warm_grey",
-        "roughness": 0.56
+        "roughness": 0.6
       }
     ],
     "textures": [],
@@ -239,35 +239,35 @@
   "output": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod0.glb",
   "outputs": [
     {
-      "bytes": 43792,
+      "bytes": 43684,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 12,
-      "sha256": "1cae4d26f9e2d177e731bd13d9a2e36c5caff60b0ad363b17f8a156efeeaaf1d",
+      "sha256": "884ac197e632a77f3da290b2bf0180ff6f7199d96bb0ce40d002385267dd7feb",
       "source": "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend",
       "source_part_count": 29
     },
     {
-      "bytes": 30256,
+      "bytes": 30148,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 10,
-      "sha256": "d9e72a5dd370b3f98014a0eff682fa313d38852100cb65831d23411635ad7908",
+      "sha256": "bb7fdfb240ab3e834272de9ab1182a518d3e61941acda49fb104f3637e5c4781",
       "source": "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend",
       "source_part_count": 20
     },
     {
-      "bytes": 20280,
+      "bytes": 20156,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/weapons/weapon.mining_beam_turret_1.l.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 8,
-      "sha256": "aaddae78bfc5fbf4bcb8d446b6be3a7aa91e0061c350721a29a3c3b41d30ea6c",
+      "sha256": "4d698a4fd1c3ab9c47c75ecce67360bf3bd19d1032a8f824e81581a446b30e45",
       "source": "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend",
       "source_part_count": 12
     },
@@ -341,13 +341,13 @@
   ],
   "previews": [
     {
-      "bytes": 297620,
+      "bytes": 290470,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.three_quarter.png",
       "review_state": "attached",
-      "sha256": "42635f1e57eb12a33523232dcd0ca55aed19c805800a2e86a12b49d03b3635a4",
+      "sha256": "899efe830d5100cd63e9fc5935325289ed50cc2a050423996b1cb43f5fff718b",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -357,13 +357,13 @@
       "width": 640
     },
     {
-      "bytes": 287149,
+      "bytes": 278308,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.side.png",
       "review_state": "attached",
-      "sha256": "b8a48f3b94c035343239f4d60a17bc1e0f2ffefa33d0d60b74935c0d47c87d44",
+      "sha256": "91bf35897f008817b8d66f5299699f977d59abec52f1f47048a29e2a2e41048f",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -373,13 +373,13 @@
       "width": 640
     },
     {
-      "bytes": 393796,
+      "bytes": 382235,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.front.png",
       "review_state": "attached",
-      "sha256": "47f6338eac41e60453d529168227a463ce95b3151e13d6eb19b72a23fa9f76a5",
+      "sha256": "2e999c42ae6417baab2d3c1023de5ec455dde5c8771898fd72340ab6fab67ff3",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -389,13 +389,13 @@
       "width": 640
     },
     {
-      "bytes": 358673,
+      "bytes": 352839,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.rear.png",
       "review_state": "attached",
-      "sha256": "41d0da9074b46cb2d199f71e302718e9b8df054457073d74bb2ecd38fcdc3e54",
+      "sha256": "1cafc9de4e1e91331f2c6e0d7643de3804a8abe4418fbb2bf19a6f66db3624c6",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -405,13 +405,13 @@
       "width": 640
     },
     {
-      "bytes": 315477,
+      "bytes": 307707,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.side_port.png",
       "review_state": "attached",
-      "sha256": "ab5d047087b200bc120b9dc2fdc157c4f3d66894fa1dec6b1c5d3ef7db4f6eb3",
+      "sha256": "7883b9f3ab8654c316fa87182c6c4a03917ac8461143008f660c4d008250b3f4",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -421,13 +421,13 @@
       "width": 640
     },
     {
-      "bytes": 324676,
+      "bytes": 319240,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.rear_three_quarter.png",
       "review_state": "attached",
-      "sha256": "99f6193ada1d5a558d0a7230c2e12de107f8c657122d7aeaf7b8b77d2fd01db9",
+      "sha256": "e305a2372a6dc591c8c11bdce67ea67f870df7e7229829d81e03ec68403afd53",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -437,13 +437,13 @@
       "width": 640
     },
     {
-      "bytes": 306994,
+      "bytes": 301100,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.top.png",
       "review_state": "attached",
-      "sha256": "490900c330b40cbdfc486bed50446efff74c496373fa8406981a208e92023bef",
+      "sha256": "4eba4bbb37c9d745898d4a63228bf0c7b86a9fe57610061f67a6268983419f14",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -453,13 +453,13 @@
       "width": 640
     },
     {
-      "bytes": 273506,
+      "bytes": 267901,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.bottom.png",
       "review_state": "attached",
-      "sha256": "49c403d6795925d42578049bdeff1642a251a5c661bfe7e7ce051deabad61313",
+      "sha256": "f2a9f0f1a724c7dd5762eb2b293d05ce0eb1aa1eab49ad885d1b0b24ffb53cd3",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -469,13 +469,13 @@
       "width": 640
     },
     {
-      "bytes": 688033,
+      "bytes": 667937,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.close_front_starboard.png",
       "review_state": "attached",
-      "sha256": "2a3d85c029d965b6279b016eaa1dcaa924e5bb2d85357f8ca59ca7954fd25ae9",
+      "sha256": "9ef201b2a3b19d6dcf71bfb2c6192b9a96e0207843614d5ae2ccbd1a266b8252",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -486,13 +486,13 @@
       "zoom": 0.55
     },
     {
-      "bytes": 627412,
+      "bytes": 605365,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.close_rear_port.png",
       "review_state": "attached",
-      "sha256": "92c80af7c39aae0874e4bb763e3e5f576417328605ce9cd3318deea7aa3aa427",
+      "sha256": "01bf8a1740cb223afb4a883754db8a952343d832c8ab0b795d8ba009f7abdb00",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -503,13 +503,13 @@
       "zoom": 0.55
     },
     {
-      "bytes": 488815,
+      "bytes": 474758,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/weapons/weapon.mining_beam_turret_1.l.close_top.png",
       "review_state": "attached",
-      "sha256": "67c438dc2e39bc529eb71738d743732dd63bc0eeeb8d64a0dbd371b617177842",
+      "sha256": "5593b473972b84c6500ac452dc4fa4f696972576f74f70a4ce0455f0be2612a6",
       "source": [
         "assets/blender/weapons/weapon.mining_beam_turret_1.l.blend"
       ],
@@ -563,7 +563,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 63
   },
-  "source_sha256": "48c30255d69def9e264c66e680b3c98e7acba3a976e64cd8b025170c1f722f64",
+  "source_sha256": "4191bba2ee020b5ae8757357f9e960882f094646173560e2c1b61436ae4596b1",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

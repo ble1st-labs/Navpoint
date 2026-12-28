@@ -67,11 +67,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 100,
+        "contact_edges": 104,
         "contact_kind_counts": {
           "embedded_volume": 2,
           "surface_contact": 3,
-          "surface_intersection": 95
+          "surface_intersection": 99
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -79,7 +79,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 58
+        "visible_parts": 60
       },
       "LOD1": {
         "base_bounds": {
@@ -95,11 +95,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 81,
+        "contact_edges": 84,
         "contact_kind_counts": {
           "embedded_volume": 3,
           "surface_contact": 3,
-          "surface_intersection": 75
+          "surface_intersection": 78
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -107,7 +107,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 48
+        "visible_parts": 49
       },
       "LOD2": {
         "base_bounds": {
@@ -223,11 +223,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 100,
+          "contact_edges": 104,
           "contact_kind_counts": {
             "embedded_volume": 2,
             "surface_contact": 3,
-            "surface_intersection": 95
+            "surface_intersection": 99
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -235,7 +235,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 58
+          "visible_parts": 60
         },
         "LOD1": {
           "base_bounds": {
@@ -251,11 +251,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 81,
+          "contact_edges": 84,
           "contact_kind_counts": {
             "embedded_volume": 3,
             "surface_contact": 3,
-            "surface_intersection": 75
+            "surface_intersection": 78
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -263,7 +263,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 48
+          "visible_parts": 49
         },
         "LOD2": {
           "base_bounds": {
@@ -369,8 +369,10 @@
         "LOD0__BAY__standard_fixed_forward__Cheek_R",
         "LOD0__BAY__standard_external_fixed__UniversalBay",
         "LOD0__BAY__standard_external_fixed__LockRing",
+        "LOD0__BAY__standard_rotating_turret__ArmorPlate",
         "LOD0__BAY__standard_rotating_turret__RecessLip",
         "LOD0__BAY__standard_rotating_turret__SlewBearing",
+        "LOD0__BAY__standard_rotating_turret__SlewTrack",
         "LOD0__BAY__standard_rotating_turret__BayFloor"
       ],
       "overlaps": [],
@@ -528,11 +530,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 89,
+          "contact_edges": 93,
           "contact_kind_counts": {
             "embedded_volume": 2,
             "surface_contact": 1,
-            "surface_intersection": 86
+            "surface_intersection": 90
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -540,7 +542,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 51
+          "visible_parts": 53
         },
         "LOD1": {
           "base_bounds": {
@@ -556,11 +558,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 73,
+          "contact_edges": 76,
           "contact_kind_counts": {
             "embedded_volume": 3,
             "surface_contact": 1,
-            "surface_intersection": 69
+            "surface_intersection": 72
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -568,7 +570,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 44
+          "visible_parts": 45
         },
         "LOD2": {
           "base_bounds": {
@@ -654,7 +656,7 @@
     "sha256": "8aec9490c0c45aa4b7bce313fee5584ed5ad3c01af906e381a0831b2d46d244c",
     "triangles": 48
   },
-  "content_hash": "ce176634a96805e7a958260b88d20c1e76193985ed1008e88031c4deec2cfb79",
+  "content_hash": "b6555fc3ebab6857edfd301c573df59ff52ca890f3c41b16b174b00e6dc5567f",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -783,21 +785,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/m2_ships/ship.m2.standard.lod0.glb",
-      "sha256": "ce176634a96805e7a958260b88d20c1e76193985ed1008e88031c4deec2cfb79",
-      "triangles": 3662,
-      "vertices": 1941
+      "sha256": "b6555fc3ebab6857edfd301c573df59ff52ca890f3c41b16b174b00e6dc5567f",
+      "triangles": 3886,
+      "vertices": 2053
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/m2_ships/ship.m2.standard.lod1.glb",
-      "sha256": "f506335060a9d4f56db8d24677ec1262121bea9ea0d335b019389b3798df2e04",
-      "triangles": 1366,
-      "vertices": 773
+      "sha256": "032ea59c1ec8efd98bc68200e2857e11f9afbea41ec443fc973afb316bf5bbc4",
+      "triangles": 1414,
+      "vertices": 797
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/m2_ships/ship.m2.standard.lod2.glb",
-      "sha256": "fae7d79c114fdadf7e6a0e18629406a2d71cb48e707995bdfa3a62edf6b2b8ef",
+      "sha256": "9097c8dfd6fba13ea2000b751ccc27504da2b62bd7b3c1637495236455cf4c12",
       "triangles": 1166,
       "vertices": 653
     }
@@ -806,52 +808,52 @@
     "atlas": null,
     "items": [
       {
-        "base_color_hex": "#6B7580",
+        "base_color_hex": "#656F78",
         "emission_strength": 0.0,
         "metallic": 0.3,
         "name": "NP_BattleSteel",
         "role": "steel",
-        "roughness": 0.52
+        "roughness": 0.54
       },
       {
         "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.58,
+        "metallic": 0.56,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.44
+        "roughness": 0.46
       },
       {
-        "base_color_hex": "#5AD2F2",
-        "emission_strength": 2.4,
+        "base_color_hex": "#4DAAC7",
+        "emission_strength": 1.15,
         "metallic": 0.1,
         "name": "NP_EngineCyan",
         "role": "engine",
-        "roughness": 0.26
+        "roughness": 0.3
       },
       {
-        "base_color_hex": "#C23B2E",
+        "base_color_hex": "#8C3B34",
         "emission_strength": 0.0,
-        "metallic": 0.12,
+        "metallic": 0.14,
         "name": "NP_HostileRed",
         "role": "red",
-        "roughness": 0.55
+        "roughness": 0.62
       },
       {
-        "base_color_hex": "#5B644C",
+        "base_color_hex": "#525B47",
         "emission_strength": 0.0,
         "metallic": 0.14,
         "name": "NP_MilitaryOlive",
         "role": "olive",
-        "roughness": 0.7
+        "roughness": 0.72
       },
       {
-        "base_color_hex": "#1F5B78",
-        "emission_strength": 0.28,
-        "metallic": 0.55,
+        "base_color_hex": "#1C465C",
+        "emission_strength": 0.14,
+        "metallic": 0.52,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.14
+        "roughness": 0.16
       }
     ],
     "textures": [],
@@ -862,35 +864,35 @@
   "output": "assets/runtime/m2_ships/ship.m2.standard.lod0.glb",
   "outputs": [
     {
-      "bytes": 230420,
+      "bytes": 240404,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/m2_ships/ship.m2.standard.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 17,
-      "sha256": "ce176634a96805e7a958260b88d20c1e76193985ed1008e88031c4deec2cfb79",
+      "runtime_mesh_nodes": 18,
+      "sha256": "b6555fc3ebab6857edfd301c573df59ff52ca890f3c41b16b174b00e6dc5567f",
       "source": "assets/blender/m2_ships/ship.m2.standard.blend",
-      "source_part_count": 58
+      "source_part_count": 60
     },
     {
-      "bytes": 89044,
+      "bytes": 91672,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/m2_ships/ship.m2.standard.lod1.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 17,
-      "sha256": "f506335060a9d4f56db8d24677ec1262121bea9ea0d335b019389b3798df2e04",
+      "runtime_mesh_nodes": 18,
+      "sha256": "032ea59c1ec8efd98bc68200e2857e11f9afbea41ec443fc973afb316bf5bbc4",
       "source": "assets/blender/m2_ships/ship.m2.standard.blend",
-      "source_part_count": 48
+      "source_part_count": 49
     },
     {
-      "bytes": 77460,
+      "bytes": 77348,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/m2_ships/ship.m2.standard.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 15,
-      "sha256": "fae7d79c114fdadf7e6a0e18629406a2d71cb48e707995bdfa3a62edf6b2b8ef",
+      "sha256": "9097c8dfd6fba13ea2000b751ccc27504da2b62bd7b3c1637495236455cf4c12",
       "source": "assets/blender/m2_ships/ship.m2.standard.blend",
       "source_part_count": 37
     },
@@ -909,13 +911,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 223318,
+      "bytes": 220504,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/m2_ships/ship.m2.standard.three_quarter.png",
       "review_state": "attached",
-      "sha256": "2e70a80f287ea068600e50f8bb69a2a689488709fc59ac32dcf0354af3febe02",
+      "sha256": "b7050954ea50a732856b664dc22f7969c98dd5a4e3f7180bcc921c49c6310937",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -925,13 +927,13 @@
       "width": 640
     },
     {
-      "bytes": 208187,
+      "bytes": 207134,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/m2_ships/ship.m2.standard.side.png",
       "review_state": "attached",
-      "sha256": "951b5a651b76cdcce6312e94054a41e6a6753e1efd7a908d6c81c9fed7f4ce8c",
+      "sha256": "c5d44c49910e63da1fcac4197dd180028acbf4e97e2929b5b6975a871496f34f",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -941,13 +943,13 @@
       "width": 640
     },
     {
-      "bytes": 237635,
+      "bytes": 236047,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/m2_ships/ship.m2.standard.front.png",
       "review_state": "attached",
-      "sha256": "f72a7d4a36976ac1882554ac03a4bfaf9ace2a787e826a7fae150ed9de7e9f58",
+      "sha256": "730b8befda646bc025aaadfd610c497bc03de763ce37447fce2e2c80e5a78a01",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -957,13 +959,13 @@
       "width": 640
     },
     {
-      "bytes": 238381,
+      "bytes": 237024,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/m2_ships/ship.m2.standard.rear.png",
       "review_state": "attached",
-      "sha256": "dda1d3fe4640b7d55499641daf9449e7d1ee06ae8dcee0319b39d351cdf7202f",
+      "sha256": "9b49f98b3e6a3cea3a2aed8bb1c6f3d6fa9d7c88c0219e930b18b0962ed91d95",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -973,13 +975,13 @@
       "width": 640
     },
     {
-      "bytes": 238323,
+      "bytes": 238073,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/m2_ships/ship.m2.standard.side_port.png",
       "review_state": "attached",
-      "sha256": "96c3291eb2eba1320a3ded7ced3eb8de39348369b6c53fdb58d517675ccd1d6c",
+      "sha256": "e6e009196d7f71d9dd6bca99ddc9d8e6612df639470b47483d560909df78992c",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -989,13 +991,13 @@
       "width": 640
     },
     {
-      "bytes": 257439,
+      "bytes": 255921,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/m2_ships/ship.m2.standard.rear_three_quarter.png",
       "review_state": "attached",
-      "sha256": "8f43902311673050628ffa146f7d72bee6800818312c02fa5177b94807f04e05",
+      "sha256": "a0ca314cf7267776173c6916efb154dc1d557bca898b727cc91feda97a69137f",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1005,13 +1007,13 @@
       "width": 640
     },
     {
-      "bytes": 289913,
+      "bytes": 287073,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/m2_ships/ship.m2.standard.top.png",
       "review_state": "attached",
-      "sha256": "2651acdecfca10eefbc1c0337e4f333ee35ceb9ab9c84b354aa7ce3adc235550",
+      "sha256": "14071bbcee1e3e30674abb9c46c4fde9f28328394e6ded262fde14eb76906dd2",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1021,13 +1023,13 @@
       "width": 640
     },
     {
-      "bytes": 252067,
+      "bytes": 256631,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/m2_ships/ship.m2.standard.bottom.png",
       "review_state": "attached",
-      "sha256": "8f0c4c80dfa567aef271efbc34d1bd9087886f09a2a475adc9e9192c0a0b8b4c",
+      "sha256": "e845140990d4c2575868a06f0b62027b2f7f8d3c929bbc4831c3afaac9bdf7e2",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1037,13 +1039,13 @@
       "width": 640
     },
     {
-      "bytes": 501240,
+      "bytes": 495391,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/m2_ships/ship.m2.standard.close_front_starboard.png",
       "review_state": "attached",
-      "sha256": "43bf8c428d7bbb4f3abbe690581547af911662e438a50c1959d3bc9f47bc4925",
+      "sha256": "754cc6e8ca25a27116bee538364336fae82f86b98dfdfc873fced387cc72fa8d",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1059,13 +1061,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 469108,
+      "bytes": 458375,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/m2_ships/ship.m2.standard.close_rear_port.png",
       "review_state": "attached",
-      "sha256": "dfe68419782b719d7c2624949e719dc88526f37b3dea0dff60dcfaee9457819b",
+      "sha256": "a750cd0a0980ed663b42b0fa6b850172cb4117149e4de510a225565659660faf",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1081,13 +1083,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 411587,
+      "bytes": 406293,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/m2_ships/ship.m2.standard.close_starboard.png",
       "review_state": "attached",
-      "sha256": "0f113d532f3100052e84e9e11a7de1928b3814c25514113b6cae4e884de43dae",
+      "sha256": "5a2e1ecfe869de0ac59cae9537eef7df8bf32282f89d1ac7b00848f9cd71d21b",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1098,13 +1100,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 393242,
+      "bytes": 387393,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/m2_ships/ship.m2.standard.close_port.png",
       "review_state": "attached",
-      "sha256": "e0e672fdb33c8eb3e0662b25e267488c15f98a1df7f2cb17168bd0c6590265ac",
+      "sha256": "d217f86e05a260146b76df0f6776ed6a276f05ea832f04548c5217214842bae6",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1115,13 +1117,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 481041,
+      "bytes": 472259,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/m2_ships/ship.m2.standard.close_top.png",
       "review_state": "attached",
-      "sha256": "4b797a160a1f3febabb9116a4b8144be11a32b9f1c4e9d8978062bd2b1f0cafb",
+      "sha256": "1ca8289718c9a55414753ce759f41e9901b57ef1600b648164510eec87b8f9f5",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1132,14 +1134,14 @@
       "zoom": 0.5
     },
     {
-      "bytes": 469098,
+      "bytes": 459579,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/m2_ships/ship.m2.standard.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "7120db75cf66e4f05da3432cbb5e77e3b8fe3f28ca3c37e0a08c5567cbdad837",
+      "sha256": "426700699df82818fb7bf7a4a1e6c1a533634bd90bcf4e9a3332fc5f1f68cf16",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1149,13 +1151,13 @@
       "width": 768
     },
     {
-      "bytes": 288075,
+      "bytes": 284650,
       "collision_display": "not_included",
       "framing": "far",
       "height": 512,
       "path": "assets/previews/m2_ships/ship.m2.standard.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "e79b37538f76f404af53242a6c1ae51740e4626f42929440f53057ca19d1742b",
+      "sha256": "f9036424805149e51d9e88f8745b8eac19a62647176595c1c983024baaa00552",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1204,7 +1206,7 @@
       "anchor_labels": [
         "E0"
       ],
-      "bytes": 222784,
+      "bytes": 222611,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "framing": "far",
@@ -1216,7 +1218,7 @@
       "height": 480,
       "path": "assets/previews/m2_ships/ship.m2.standard.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "f999164a4a0c59769c661a8f8c74f62393d334dd1ee0bdb291fc200e8867586f",
+      "sha256": "5f98fb697d666d66824825d7dd12c0cf6c315ad70b748a59836d4140e57d0676",
       "source": [
         "assets/blender/m2_ships/ship.m2.standard.blend"
       ],
@@ -1342,14 +1344,14 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 168,
+    "separate_mesh_parts": 171,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
     "unapplied_bevel_modifiers": 40,
     "unapplied_recess_boolean_modifiers": 6,
-    "unapplied_triangulate_modifiers": 168
+    "unapplied_triangulate_modifiers": 171
   },
-  "source_sha256": "26b88e99fb41a7995534dbe5c8648acdfbd95e89507a7477d599761ee20c6db8",
+  "source_sha256": "d36fcd8e571ec503a683e693e2d020e635377723a46a3ba9441cb1f97b88e8bc",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

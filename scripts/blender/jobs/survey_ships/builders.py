@@ -38,9 +38,9 @@ def build_vermessungsstern_10(ctx):
 
         # Symmetric port & starboard laboratory outrigger nacelles (clear above landing belly!).
         arm_pts = [(4.8, -9.5), (9.4, -7.0), (9.6, 3.5), (4.8, 5.5)]
-        fc.mirror_prism(ctx, lod, "HULL__LabArm", arm_pts, 0.45, 1.65, mat="pearl", bevel=0.04)
+        fc.mirror_prism(ctx, lod, "HULL__LabArm", arm_pts, 0.45, 1.65, mat="steel", bevel=0.04)
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-            fc.cyl(ctx, lod, f"HULL__LabNacelle{tag}", (side * 9.4, 0.45, -1.8), 2.15, 14.5, mat="utility", axis="Z", segments=14)
+            fc.cyl(ctx, lod, f"HULL__LabNacelle{tag}", (side * 9.4, 0.45, -1.8), 2.15, 14.5, mat="gunmetal", axis="Z", segments=14)
             if lod != "LOD2":
                 for zb, bt in ((-6.5, "F"), (-1.8, "M"), (2.8, "A")):
                     fc.cyl(ctx, lod, f"HULL__LabRing{tag}_{bt}", (side * 9.4, 0.45, zb), 2.30, 0.65, mat="violet", axis="Z", segments=14)
@@ -101,7 +101,7 @@ def build_gassammler_12(ctx):
 
         # Signature 3 parallel pressurized gas cylinders (raised cleanly above belly datum!).
         for idx, (tx, ty) in enumerate(((-4.9, 0.55), (4.9, 0.55), (0.0, 3.55))):
-            fc.cyl(ctx, lod, f"HULL__GasTank_{idx}", (tx, ty, 0.8), 2.45, 23.0, mat="pearl", axis="Z", segments=16)
+            fc.cyl(ctx, lod, f"HULL__GasTank_{idx}", (tx, ty, 0.8), 2.45, 23.0, mat="warm_grey", axis="Z", segments=16)
             if lod != "LOD2":
                 for zb, bt in ((-7.5, "F"), (-2.0, "M1"), (3.5, "M2"), (9.0, "A")):
                     fc.cyl(ctx, lod, f"HULL__TankBand{bt}_{idx}", (tx, ty, zb), 2.66, 0.92, mat="violet", axis="Z", segments=14)

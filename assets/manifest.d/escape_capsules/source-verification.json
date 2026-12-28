@@ -32,21 +32,21 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  1.9170000553131104,
-                  1.559399962425232,
-                  3.4336001873016357
+                  1.8886001110076904,
+                  1.4628000259399414,
+                  3.418800115585327
                 ],
                 "min": [
-                  -1.9170000553131104,
-                  -0.8592000007629395,
-                  -3.4631998538970947
+                  -1.8886001110076904,
+                  -0.9704000353813171,
+                  -3.5815999507904053
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 29,
+              "contact_edges": 25,
               "contact_kind_counts": {
                 "surface_contact": 2,
-                "surface_intersection": 27
+                "surface_intersection": 23
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -59,21 +59,20 @@
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  1.789199948310852,
-                  1.559399962425232,
-                  3.4336001873016357
+                  1.8176000118255615,
+                  1.4628000259399414,
+                  3.418800115585327
                 ],
                 "min": [
-                  -1.789199948310852,
-                  -0.8592000007629395,
-                  -3.4631998538970947
+                  -1.8176000118255615,
+                  -0.9704000353813171,
+                  -3.5815999507904053
                 ]
               },
               "connected_component_count": 1,
               "contact_edges": 21,
               "contact_kind_counts": {
-                "surface_contact": 2,
-                "surface_intersection": 19
+                "surface_intersection": 21
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -86,14 +85,14 @@
             "LOD2": {
               "base_bounds": {
                 "max": [
-                  1.789199948310852,
-                  1.559399962425232,
-                  3.4336001873016357
+                  1.8176000118255615,
+                  1.4628000259399414,
+                  3.418800115585327
                 ],
                 "min": [
-                  -1.789199948310852,
-                  -0.8592000007629395,
-                  -3.4631998538970947
+                  -1.8176000118255615,
+                  -0.9704000353813171,
+                  -3.5815999507904053
                 ]
               },
               "connected_component_count": 1,
@@ -134,7 +133,7 @@
       },
       "separate_mesh_parts": 44,
       "source": "assets/blender/escape_capsules/utility.escape_capsule.medium.blend",
-      "source_sha256": "b6ba3ad415bd7138c653a05b72061e2e4134254873986d961e2148e04eeddfb9",
+      "source_sha256": "c5e2a732d2dc0f83f6724a559d02ab1f3808465e291961e64e9bcf89fb92ef22",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -147,7 +146,7 @@
           "LOD2": []
         }
       },
-      "unapplied_bevel_modifiers": 11,
+      "unapplied_bevel_modifiers": 6,
       "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 44,
       "visible_part_names": {
@@ -235,21 +234,21 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  2.7674999237060547,
-                  2.169600009918213,
-                  4.98799991607666
+                  2.7265000343322754,
+                  2.0352001190185547,
+                  4.9664998054504395
                 ],
                 "min": [
-                  -2.7674999237060547,
-                  -1.2533999681472778,
-                  -5.030999660491943
+                  -2.7265000343322754,
+                  -1.409600019454956,
+                  -5.203000068664551
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 27,
+              "contact_edges": 25,
               "contact_kind_counts": {
                 "surface_contact": 2,
-                "surface_intersection": 25
+                "surface_intersection": 23
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -262,21 +261,20 @@
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  2.5829999446868896,
-                  2.169600009918213,
-                  4.98799991607666
+                  2.624000072479248,
+                  2.0352001190185547,
+                  4.9664998054504395
                 ],
                 "min": [
-                  -2.5829999446868896,
-                  -1.2533999681472778,
-                  -5.030999660491943
+                  -2.624000072479248,
+                  -1.409600019454956,
+                  -5.203000068664551
                 ]
               },
               "connected_component_count": 1,
               "contact_edges": 21,
               "contact_kind_counts": {
-                "surface_contact": 2,
-                "surface_intersection": 19
+                "surface_intersection": 21
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -289,14 +287,14 @@
             "LOD2": {
               "base_bounds": {
                 "max": [
-                  2.5829999446868896,
-                  2.169600009918213,
-                  4.98799991607666
+                  2.624000072479248,
+                  2.0352001190185547,
+                  4.9664998054504395
                 ],
                 "min": [
-                  -2.5829999446868896,
-                  -1.2533999681472778,
-                  -5.030999660491943
+                  -2.624000072479248,
+                  -1.409600019454956,
+                  -5.203000068664551
                 ]
               },
               "connected_component_count": 1,
@@ -337,7 +335,7 @@
       },
       "separate_mesh_parts": 44,
       "source": "assets/blender/escape_capsules/utility.escape_capsule.large.blend",
-      "source_sha256": "900d680d8cb12a91e9f07808982199c7ce2a385580b6bf54c8e6d696205a4da3",
+      "source_sha256": "abd350176f11a435fb4f336528db108affb07ffeb565036267cbd989d79d89f5",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -350,7 +348,7 @@
           "LOD2": []
         }
       },
-      "unapplied_bevel_modifiers": 11,
+      "unapplied_bevel_modifiers": 6,
       "unapplied_recess_boolean_modifiers": 0,
       "unapplied_triangulate_modifiers": 44,
       "visible_part_names": {

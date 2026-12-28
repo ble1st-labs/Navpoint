@@ -31,8 +31,8 @@ def build_kuestenschwarm_18(ctx):
         fc.st(19.0, -1.35, 2.05, 4.35, chamfer=0.82),
     ]
     for lod in fc.LODS:
-        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="rust", bevel=0.06)
-        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -2.2, 1.8, 2.55, 3.78, 2.4, 3.0, glass_mat="sensor", brow_mat="utility")
+        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="olive", bevel=0.06)
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -2.2, 1.8, 2.55, 3.78, 2.4, 3.0, glass_mat="sensor", brow_mat="dark_steel")
 
         # Welded mismatched 2x2 armored missile launcher shoulders (signature U-family look!).
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):

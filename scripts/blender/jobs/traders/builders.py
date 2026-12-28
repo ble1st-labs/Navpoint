@@ -22,25 +22,27 @@ def build_karawane_07(ctx):
     belly = -2.8
     # Hull sweeps smoothly up at bow (T0 Y=4.98 at Z=-22.5) and aft (T1 Y=5.58 at Z=24.5)!
     hull = [
-        fc.st(-29.6, -2.2, 2.8, 3.6, chamfer=0.85),
+        fc.st(-29.6, -2.2, 2.8, 3.0, chamfer=1.2),
         fc.st(-25.2, belly, 4.98, 6.0, chamfer=1.00),  # integrated bow cab + T0 deck + flat ±X wall for 2x side pods
         fc.st(-19.2, belly, 4.98, 6.0, chamfer=1.00),
-        fc.st(-17.0, belly, 3.65, 6.4, chamfer=1.25),
-        fc.st(18.0, belly, 3.65, 6.4, chamfer=1.25),
-        fc.st(21.2, belly, 5.58, 6.0, chamfer=1.20),   # integrated aft command crest + T1 deck
-        fc.st(27.5, belly, 5.58, 5.6, chamfer=1.10),
-        fc.st(29.8, -2.3, 4.0, 4.8, chamfer=0.95),
+        fc.st(-17.0, belly, 3.65, 6.4, chamfer=1.85),
+        fc.st(18.0, belly, 3.65, 6.4, chamfer=1.85),
+        fc.st(21.2, belly, 5.58, 6.0, chamfer=1.45),   # integrated aft command crest + T1 deck
+        fc.st(27.5, belly, 5.58, 5.4, chamfer=1.35),
+        fc.st(29.8, -2.3, 4.0, 4.2, chamfer=1.15),
     ]
     for lod in fc.LODS:
-        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="sand", bevel=0.07)
-        fc.bow_cap(ctx, lod, "HULL__BowProwCap", -29.6, -2.2, 2.8, 3.6, depth=1.5, mat="dark_steel", accent_mat="hazard")
-        fc.integrated_visor(ctx, lod, "HULL__BowVisor", -28.8, -25.6, 2.75, 4.75, 2.2, 3.0, glass_mat="sensor", brow_mat="rust", style="industrial")
+        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="gunmetal", bevel=0.07)
+        fc.bow_cap(ctx, lod, "HULL__BowProwCap", -29.6, -2.2, 2.8, 3.0, depth=1.8, mat="dark_steel", accent_mat="hazard")
+        fc.integrated_visor(ctx, lod, "HULL__BowVisor", -28.8, -25.6, 2.75, 4.75, 2.2, 3.0, glass_mat="sensor", brow_mat="steel", style="industrial")
 
-        # Three distinct chamfered armored cargo cars + ribbed red coupler rings!
+        # Three distinct angled-shoulder armored cargo cars + ribbed coupler rings!
         for idx, zc in enumerate((-13.0, 0.5, 14.0)):
             car = [
-                fc.st(zc - 4.8, -2.5, 3.92, 7.1, chamfer=1.05),
-                fc.st(zc + 4.8, -2.5, 3.92, 7.1, chamfer=1.05),
+                fc.st(zc - 5.0, -2.5, 3.92, 6.5, chamfer=1.85),
+                fc.st(zc - 3.6, -2.5, 3.92, 7.1, chamfer=1.85),
+                fc.st(zc + 3.6, -2.5, 3.92, 7.1, chamfer=1.85),
+                fc.st(zc + 5.0, -2.5, 3.92, 6.5, chamfer=1.85),
             ]
             fc.loft(ctx, lod, f"HULL__CargoCar_{idx}", car, mat="sand", bevel=0.05)
             for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
@@ -68,19 +70,19 @@ def build_kontor_08(ctx):
     belly = -2.4
     # Integrated rising aft bridge (sweeps from Z=5.5 up to flush T0 deck at Y=6.88, Z=10..19!).
     hull = [
-        fc.st(-21.8, -1.8, 1.8, 3.2, chamfer=0.8),
-        fc.st(-16.5, belly, 3.28, 6.0, chamfer=1.10),  # elevated bow T1 defense deck
-        fc.st(-10.5, belly, 3.28, 6.2, chamfer=1.10),
-        fc.st(-7.5, belly, 2.65, 6.5, chamfer=1.2),
-        fc.st(4.5, belly, 2.65, 6.6, chamfer=1.2),
-        fc.st(9.5, belly, 6.88, 5.8, chamfer=1.25),   # sweeping integrated aft bridge glacis
-        fc.st(19.2, belly, 6.88, 5.6, chamfer=1.20),  # flush T0 roof deck
-        fc.st(22.0, -2.0, 4.2, 4.6, chamfer=0.95),
+        fc.st(-21.8, -1.8, 1.8, 2.4, chamfer=0.95),
+        fc.st(-16.5, belly, 3.28, 5.8, chamfer=1.35),  # elevated bow T1 defense deck
+        fc.st(-10.5, belly, 3.28, 6.2, chamfer=1.35),
+        fc.st(-7.5, belly, 2.65, 6.5, chamfer=1.55),
+        fc.st(4.5, belly, 2.65, 6.6, chamfer=1.55),
+        fc.st(9.5, belly, 6.88, 5.8, chamfer=1.45),   # sweeping integrated aft bridge glacis
+        fc.st(19.2, belly, 6.88, 5.4, chamfer=1.35),  # flush T0 roof deck
+        fc.st(22.0, -2.0, 4.2, 4.2, chamfer=1.15),
     ]
     for lod in fc.LODS:
-        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="utility", bevel=0.07)
-        fc.bow_cap(ctx, lod, "HULL__TugBowFender", -21.8, -1.8, 1.8, 3.2, depth=1.35, mat="dark_steel", accent_mat="signal")
-        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 6.2, 9.2, 4.55, 6.45, 3.2, 3.8, glass_mat="sensor", brow_mat="signal")
+        fc.loft(ctx, lod, "HULL__MainBody", hull, mat="gunmetal", bevel=0.07)
+        fc.bow_cap(ctx, lod, "HULL__TugBowFender", -21.8, -1.8, 1.8, 2.4, depth=1.6, mat="dark_steel", accent_mat="signal")
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 6.2, 9.2, 4.55, 6.45, 2.4, 3.0, glass_mat="sensor", brow_mat="steel")
 
         # Forward working deck container holds + slimmer aft-shifted crane arch for cleaner T1 firing arc!
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):

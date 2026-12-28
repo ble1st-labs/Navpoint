@@ -16,12 +16,12 @@
       "max": [
         0.6069999933242798,
         0.4150000214576721,
-        1.659999966621399
+        1.6599998474121094
       ],
       "min": [
         -0.6069999933242798,
         -0.5960000157356262,
-        -1.8700000047683716
+        -1.8650000095367432
       ]
     },
     "LOD0": {
@@ -33,7 +33,7 @@
       "min": [
         -0.4870000183582306,
         -0.47600001096725464,
-        -1.75
+        -1.7450000047683716
       ]
     },
     "LOD1": {
@@ -45,7 +45,7 @@
       "min": [
         -0.4870000183582306,
         -0.47600001096725464,
-        -1.75
+        -1.7450000047683716
       ]
     },
     "LOD2": {
@@ -57,7 +57,7 @@
       "min": [
         -0.4180000126361847,
         -0.47600001096725464,
-        -1.75
+        -1.7450000047683716
       ]
     },
     "coordinate_system": "+Y up, -Z forward, +X right",
@@ -80,10 +80,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "81a7cd7967162ac4a9fec9a5b9de8be32d158419a36b495215580d1336a02026",
+    "sha256": "c866008ed2f031e2c7aad46e01e876c534e3e3d45497cdacb24ebb4c0aacbfee",
     "triangles": 12
   },
-  "content_hash": "ab92e03df2b42803c63284b1406a735561a2cf4ae3648191992d0922866830c8",
+  "content_hash": "4ec42215ab4b7843f70a96d807e628eba3da6c7229762ee9d49d26e413d85ea2",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -109,21 +109,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod0.glb",
-      "sha256": "ab92e03df2b42803c63284b1406a735561a2cf4ae3648191992d0922866830c8",
+      "sha256": "4ec42215ab4b7843f70a96d807e628eba3da6c7229762ee9d49d26e413d85ea2",
       "triangles": 140,
       "vertices": 88
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod1.glb",
-      "sha256": "ad364aaeea447ca7625bf3c387389eb009b055d1cab943750da1bf5d85b780e0",
+      "sha256": "c7c6c812477495c1dfc77b007f85af2a77556fe05226d81cac46517710513577",
       "triangles": 128,
       "vertices": 80
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod2.glb",
-      "sha256": "7b6a045d27ae6a9dbfc787c01557b393168957563333d47fd0514b42aa4e234f",
+      "sha256": "1491c92944a7b2ea5e0836d1ee5a626d3b2facad646f118fc0fb75e42d4fbebb",
       "triangles": 64,
       "vertices": 40
     }
@@ -134,18 +134,18 @@
       {
         "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.58,
+        "metallic": 0.56,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.44
+        "roughness": 0.46
       },
       {
-        "base_color_hex": "#5AD2F2",
-        "emission_strength": 2.4,
+        "base_color_hex": "#4DAAC7",
+        "emission_strength": 1.15,
         "metallic": 0.1,
         "name": "NP_EngineCyan",
         "role": "engine",
-        "roughness": 0.26
+        "roughness": 0.3
       },
       {
         "base_color_hex": "#4C5660",
@@ -153,31 +153,31 @@
         "metallic": 0.24,
         "name": "NP_Gunmetal",
         "role": "gunmetal",
-        "roughness": 0.56
+        "roughness": 0.58
       },
       {
-        "base_color_hex": "#5B644C",
+        "base_color_hex": "#525B47",
         "emission_strength": 0.0,
         "metallic": 0.14,
         "name": "NP_MilitaryOlive",
         "role": "olive",
-        "roughness": 0.7
+        "roughness": 0.72
       },
       {
-        "base_color_hex": "#5282B8",
+        "base_color_hex": "#46688A",
         "emission_strength": 0.0,
         "metallic": 0.22,
         "name": "NP_UtilityBlue",
         "role": "utility",
-        "roughness": 0.5
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#C4C6BF",
+        "base_color_hex": "#A8ABA5",
         "emission_strength": 0.0,
         "metallic": 0.18,
         "name": "NP_WarmGrey",
         "role": "warm_grey",
-        "roughness": 0.56
+        "roughness": 0.6
       }
     ],
     "textures": [],
@@ -233,35 +233,35 @@
   "output": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod0.glb",
   "outputs": [
     {
-      "bytes": 16468,
+      "bytes": 16380,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 6,
-      "sha256": "ab92e03df2b42803c63284b1406a735561a2cf4ae3648191992d0922866830c8",
+      "sha256": "4ec42215ab4b7843f70a96d807e628eba3da6c7229762ee9d49d26e413d85ea2",
       "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
       "source_part_count": 9
     },
     {
-      "bytes": 14672,
+      "bytes": 14564,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 5,
-      "sha256": "ad364aaeea447ca7625bf3c387389eb009b055d1cab943750da1bf5d85b780e0",
+      "sha256": "c7c6c812477495c1dfc77b007f85af2a77556fe05226d81cac46517710513577",
       "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
       "source_part_count": 8
     },
     {
-      "bytes": 9640,
+      "bytes": 9532,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "7b6a045d27ae6a9dbfc787c01557b393168957563333d47fd0514b42aa4e234f",
+      "sha256": "1491c92944a7b2ea5e0836d1ee5a626d3b2facad646f118fc0fb75e42d4fbebb",
       "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
       "source_part_count": 4
     },
@@ -272,7 +272,7 @@
       "path": "assets/runtime/weapons/weapon.fixed_pulse_1.s.h40_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 1,
-      "sha256": "81a7cd7967162ac4a9fec9a5b9de8be32d158419a36b495215580d1336a02026",
+      "sha256": "c866008ed2f031e2c7aad46e01e876c534e3e3d45497cdacb24ebb4c0aacbfee",
       "source": "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend",
       "source_part_count": 1
     }
@@ -280,13 +280,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 254211,
+      "bytes": 251394,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.three_quarter.png",
       "review_state": "attached",
-      "sha256": "ce4eb51853689e0f91172e44e2da5e530e3cb8ccbfcdaedad8cfd9d1cba7f436",
+      "sha256": "d1aa44032eb941987d517b45befae2e13aa655cddf671d6d1a57d76607f6dc75",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -296,13 +296,13 @@
       "width": 640
     },
     {
-      "bytes": 222461,
+      "bytes": 220056,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.side.png",
       "review_state": "attached",
-      "sha256": "4c4eb52cab2c876ee64394f4257cc230cadb20daa900fdd9b9332df4e8428cc9",
+      "sha256": "e7270f1855db3f38ad3174566b85a5d186f6cc634ad01f8eccb54a734e7b2c52",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -312,13 +312,13 @@
       "width": 640
     },
     {
-      "bytes": 403138,
+      "bytes": 384400,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.front.png",
       "review_state": "attached",
-      "sha256": "16ea35938a76ab51dcea1e8cb3d8ea905294e09a36381fb280711aa79ffd45f0",
+      "sha256": "f60a5a00fa92b3090972d603ae397ba0855e4078d220aa836a76af9d65a945ef",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -328,13 +328,13 @@
       "width": 640
     },
     {
-      "bytes": 342959,
+      "bytes": 338819,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.rear.png",
       "review_state": "attached",
-      "sha256": "3d1cb0e02a828f66c9fc07c88cac32ca668335182327de6e5cdc257bb3dece1a",
+      "sha256": "ff99a071d9e99f389ef219cf071b47fa8bfd08098bd9448ef435949ccd508f72",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -344,13 +344,13 @@
       "width": 640
     },
     {
-      "bytes": 255032,
+      "bytes": 253462,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.side_port.png",
       "review_state": "attached",
-      "sha256": "932f28f227457f822f0919ebc1a9a24ab4f4faab6220839b25a64ec912238a7d",
+      "sha256": "1466b3205260b952d8ff7953f21b1273715f1e82a40941cfbba3d1d61faf150f",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -360,13 +360,13 @@
       "width": 640
     },
     {
-      "bytes": 290501,
+      "bytes": 287615,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.rear_three_quarter.png",
       "review_state": "attached",
-      "sha256": "2c9672b4e6a2a7bf710c6d02e99cb6d4c59d4be9a238630b771ec74f0aea2295",
+      "sha256": "c86d90dc6ed0424bb1a96a880a85c7b0a3b66b8c45cda48647e66f84eeb132c3",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -376,13 +376,13 @@
       "width": 640
     },
     {
-      "bytes": 259714,
+      "bytes": 259022,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.top.png",
       "review_state": "attached",
-      "sha256": "cf29064d6bae8cf02eba7e218ab10262238bec179d3c70056f4d04be0168fe6d",
+      "sha256": "061ff6ea6007de09c8f76878b71345eadfd7ff89d6c8fa2e644d166fd74d087d",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -392,13 +392,13 @@
       "width": 640
     },
     {
-      "bytes": 241204,
+      "bytes": 239400,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.bottom.png",
       "review_state": "attached",
-      "sha256": "91592c8bcdaa55d4130081ecd2a71f62aab9f3f4323175d0c6b8043074faccfd",
+      "sha256": "5881c69e2cf31dc3a9bbd048397bcf1443bdf86257b3c6449be97f4440ed8d7f",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -408,13 +408,13 @@
       "width": 640
     },
     {
-      "bytes": 599474,
+      "bytes": 587973,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.close_front_starboard.png",
       "review_state": "attached",
-      "sha256": "4cd0234751494de31d98e509ac38b4c25ac9471ec5ec3ddf470f8c2b35036376",
+      "sha256": "7a53a7199e440ba2ce9babe6f77e91d716bc024fed44a79d559f0f415d42efcc",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -425,13 +425,13 @@
       "zoom": 0.55
     },
     {
-      "bytes": 521615,
+      "bytes": 512901,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.close_rear_port.png",
       "review_state": "attached",
-      "sha256": "da0870cd8f82d01201b6a3885317e72713641f9b4cb7e186411e9153474e7ae4",
+      "sha256": "510870f5d5679a7cecb643f1bb4ee54b20100208d3ca54bc7836b484a7f3940e",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -442,13 +442,13 @@
       "zoom": 0.55
     },
     {
-      "bytes": 371487,
+      "bytes": 369173,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/weapons/weapon.fixed_pulse_1.s.h40.close_top.png",
       "review_state": "attached",
-      "sha256": "42465d3612fbd635fd9e22a2dddcd6a8eb81a7852e6fe681455e5ac0bdb8619e",
+      "sha256": "14902b5d27142d77a9462707de11c5b0e3d325be4cd838e02bd0443942678d8d",
       "source": [
         "assets/blender/weapons/weapon.fixed_pulse_1.s.h40.blend"
       ],
@@ -496,7 +496,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 22
   },
-  "source_sha256": "f2d13bcd9821e1878eb8a05bb80925ed4a56ef8d30ae532054f75a00b621afba",
+  "source_sha256": "c9bf5fd86c547c858147aef921cba95bfc579e0b029c8324e0962de942db32db",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

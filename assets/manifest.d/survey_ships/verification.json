@@ -78,14 +78,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 3,
-        "LOD0": 30,
-        "LOD1": 30,
-        "LOD2": 28
+        "LOD0": 34,
+        "LOD1": 34,
+        "LOD2": 30
       },
       "source": "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend",
       "triangles": {
-        "LOD0": 6186,
-        "LOD1": 2798,
+        "LOD0": 6086,
+        "LOD1": 2918,
         "LOD2": 1806
       }
     },
@@ -99,7 +99,7 @@
         "LOD0": {
           "max": [
             16.485279083251953,
-            14.946800231933594,
+            14.78279972076416,
             62.20280075073242
           ],
           "min": [
@@ -111,7 +111,7 @@
         "LOD1": {
           "max": [
             16.543094635009766,
-            14.946800231933594,
+            14.78279972076416,
             62.20280075073242
           ],
           "min": [
@@ -166,14 +166,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 3,
-        "LOD0": 30,
-        "LOD1": 30,
-        "LOD2": 25
+        "LOD0": 33,
+        "LOD1": 33,
+        "LOD2": 26
       },
       "source": "assets/blender/survey_ships/ship.concept.12.gassammler.blend",
       "triangles": {
-        "LOD0": 5744,
-        "LOD1": 2696,
+        "LOD0": 5652,
+        "LOD1": 2816,
         "LOD2": 1548
       }
     }
@@ -320,7 +320,7 @@
     "ship.concept.10.vermessungsstern: LOD2 exported",
     "ship.concept.10.vermessungsstern: strictly decreasing positive LOD triangle counts",
     "ship.concept.10.vermessungsstern: primary output/content_hash",
-    "ship.concept.10.vermessungsstern: LOD0 within job working budget (700, 8300) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6186 (graybox deviations are reported, not hidden)",
+    "ship.concept.10.vermessungsstern: LOD0 within job working budget (700, 8300) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6086 (graybox deviations are reported, not hidden)",
     "ship.concept.10.vermessungsstern: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.10.vermessungsstern: collision is coarser than visible LOD0",
     "ship.concept.10.vermessungsstern: job-required source assembly LOD0/HULL__MainBody",
@@ -1114,7 +1114,7 @@
     "ship.concept.12.gassammler: LOD2 exported",
     "ship.concept.12.gassammler: strictly decreasing positive LOD triangle counts",
     "ship.concept.12.gassammler: primary output/content_hash",
-    "ship.concept.12.gassammler: LOD0 within job working budget (700, 8700) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5744 (graybox deviations are reported, not hidden)",
+    "ship.concept.12.gassammler: LOD0 within job working budget (700, 8700) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5652 (graybox deviations are reported, not hidden)",
     "ship.concept.12.gassammler: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.12.gassammler: collision is coarser than visible LOD0",
     "ship.concept.12.gassammler: job-required source assembly LOD0/HULL__MainBody",
@@ -1733,13 +1733,13 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.10.vermessungsstern": {
-      "LOD0": 6186,
-      "LOD1": 2798,
+      "LOD0": 6086,
+      "LOD1": 2918,
       "LOD2": 1806
     },
     "ship.concept.12.gassammler": {
-      "LOD0": 5744,
-      "LOD1": 2696,
+      "LOD0": 5652,
+      "LOD1": 2816,
       "LOD2": 1548
     }
   },

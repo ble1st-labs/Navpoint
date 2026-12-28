@@ -132,8 +132,7 @@
           "connected_component_count": 1,
           "contact_edges": 11,
           "contact_kind_counts": {
-            "surface_contact": 2,
-            "surface_intersection": 9
+            "surface_intersection": 11
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -159,8 +158,7 @@
           "connected_component_count": 1,
           "contact_edges": 9,
           "contact_kind_counts": {
-            "surface_contact": 2,
-            "surface_intersection": 7
+            "surface_intersection": 9
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -221,7 +219,7 @@
     "sha256": "bdf782f65cbf6d480de871dfecddc476243574a94473110c3f5bbbc12158ab1d",
     "triangles": 12
   },
-  "content_hash": "8e0615079af48bb9f2939f22d51efab34397315ff6caba98e4baa6252a228312",
+  "content_hash": "0834979ae0a9118f999cf9dabdce5530628d7b91041615a8f07090823a1cd50e",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -246,21 +244,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/traders/utility.escape_capsule.kurier.lod0.glb",
-      "sha256": "8e0615079af48bb9f2939f22d51efab34397315ff6caba98e4baa6252a228312",
+      "sha256": "0834979ae0a9118f999cf9dabdce5530628d7b91041615a8f07090823a1cd50e",
       "triangles": 620,
       "vertices": 326
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/traders/utility.escape_capsule.kurier.lod1.glb",
-      "sha256": "6c8c6ca8ebbc3acc5d7889115ddb4798b4bfa19e2346fdfa71e87974e4500a15",
+      "sha256": "5dbb9add9023b55cb4b094bcc3b00a1e72cef2f2d22ce7f3e38e93ce7d12ab24",
       "triangles": 228,
       "vertices": 126
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/traders/utility.escape_capsule.kurier.lod2.glb",
-      "sha256": "e9cda3d50ae2e108f82afaaca16290ad33d4cdbb4bd0d50962daab0f27cfbc78",
+      "sha256": "631f4ea6a68c18888e047a3fb4b191913a372f659120217f267737f61071a68a",
       "triangles": 160,
       "vertices": 88
     }
@@ -271,34 +269,34 @@
       {
         "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.58,
+        "metallic": 0.56,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.44
+        "roughness": 0.46
       },
       {
-        "base_color_hex": "#2FA58A",
-        "emission_strength": 1.6,
-        "metallic": 0.1,
+        "base_color_hex": "#3C7A72",
+        "emission_strength": 0.65,
+        "metallic": 0.12,
         "name": "NP_EmeraldGlow",
         "role": "emerald",
-        "roughness": 0.3
+        "roughness": 0.38
       },
       {
-        "base_color_hex": "#E4E6EE",
+        "base_color_hex": "#9CA2A8",
         "emission_strength": 0.0,
-        "metallic": 0.35,
+        "metallic": 0.24,
         "name": "NP_PearlWhite",
         "role": "pearl",
-        "roughness": 0.3
+        "roughness": 0.48
       },
       {
-        "base_color_hex": "#1F5B78",
-        "emission_strength": 0.28,
-        "metallic": 0.55,
+        "base_color_hex": "#1C465C",
+        "emission_strength": 0.14,
+        "metallic": 0.52,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.14
+        "roughness": 0.16
       }
     ],
     "textures": [],
@@ -309,35 +307,35 @@
   "output": "assets/runtime/traders/utility.escape_capsule.kurier.lod0.glb",
   "outputs": [
     {
-      "bytes": 42984,
+      "bytes": 43664,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/traders/utility.escape_capsule.kurier.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "8e0615079af48bb9f2939f22d51efab34397315ff6caba98e4baa6252a228312",
+      "sha256": "0834979ae0a9118f999cf9dabdce5530628d7b91041615a8f07090823a1cd50e",
       "source": "assets/blender/traders/utility.escape_capsule.kurier.blend",
       "source_part_count": 8
     },
     {
-      "bytes": 19308,
+      "bytes": 19316,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/traders/utility.escape_capsule.kurier.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "6c8c6ca8ebbc3acc5d7889115ddb4798b4bfa19e2346fdfa71e87974e4500a15",
+      "sha256": "5dbb9add9023b55cb4b094bcc3b00a1e72cef2f2d22ce7f3e38e93ce7d12ab24",
       "source": "assets/blender/traders/utility.escape_capsule.kurier.blend",
       "source_part_count": 6
     },
     {
-      "bytes": 14180,
+      "bytes": 14184,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/traders/utility.escape_capsule.kurier.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 3,
-      "sha256": "e9cda3d50ae2e108f82afaaca16290ad33d4cdbb4bd0d50962daab0f27cfbc78",
+      "sha256": "631f4ea6a68c18888e047a3fb4b191913a372f659120217f267737f61071a68a",
       "source": "assets/blender/traders/utility.escape_capsule.kurier.blend",
       "source_part_count": 4
     },
@@ -356,12 +354,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 258758,
+      "bytes": 253174,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/utility.escape_capsule.kurier.three_quarter.png",
       "review_state": "attached",
-      "sha256": "3e9b23e6543c05f05176b8663cadcedbdef07e42f2bbdf423be077d1f57cfb1d",
+      "sha256": "73a84abe0d7f3a88792ce124541a4f1b1842475ec90f31a2896edfe3541f0c9c",
       "source": [
         "assets/blender/traders/utility.escape_capsule.kurier.blend"
       ],
@@ -371,12 +370,13 @@
       "width": 640
     },
     {
-      "bytes": 237997,
+      "bytes": 227838,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/utility.escape_capsule.kurier.side.png",
       "review_state": "attached",
-      "sha256": "a2382745f03af01fd39d30c3a8f2fc6bd5df7275eff4e479720d6f5652ebcf8e",
+      "sha256": "f0471026b22a3cd4b2fdabb59030c6fa9fd9087a3ea8dd0f8c696663f25fb6f2",
       "source": [
         "assets/blender/traders/utility.escape_capsule.kurier.blend"
       ],
@@ -386,13 +386,14 @@
       "width": 640
     },
     {
-      "bytes": 201292,
+      "bytes": 201545,
       "collision_display": "collision_only_edge_wire",
+      "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/traders/utility.escape_capsule.kurier.debug_collision.png",
       "review_state": "attached",
-      "sha256": "d4469ab916c7ffeb7b969b9665ae7aea43defedd1260de1204a5160460ecdf14",
+      "sha256": "b9de3702e00c19b26a0faad11bc0870ccf9b5cc88ad036b0913dc9be13562258",
       "source": [
         "assets/blender/traders/utility.escape_capsule.kurier.blend"
       ],
@@ -437,7 +438,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 22
   },
-  "source_sha256": "96a1dd080e9e801ace4d49dc1fa626df024db59d5cb20d493a4f71ce596c5d52",
+  "source_sha256": "d75e94fe119b76f8d514f6dbea811619e93eb187e96931c168a223601db92bd4",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {
