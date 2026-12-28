@@ -147,7 +147,8 @@ Zeichen in den Modellen: `[▓1▓]` Bucht mit Tor, `S` `M` `L` Turm, `═▣` D
 ```
 
 - **Funktionen:** Bauteile, Module und **Waffen** herstellen, dazu Munition, Reparatursätze und Nachladen.
-- **Türme (6 S, 2 M):** S `(±20,20,0)` `(±60,20,0)` `(150,25,0)` `(170,25,0)`, M `(136,0,0)` `(184,0,0)`
+- **Bunker:** hinter den Hallen bei `(0,0,170)`, damit die Arme zu beiden Seiten frei bleiben.
+- **Türme (6 S, 2 M):** S `(±20,20,0)` `(±60,20,0)` `(±10,25,170)`, M `(±24,0,170)`
 
 ### G. Versorgungsdepot
 
@@ -196,7 +197,7 @@ Zeichen in den Modellen: `[▓1▓]` Bucht mit Tor, `S` `M` `L` Turm, `═▣` D
 ```
 
 - **Funktionen:** Gebietsverteidigung und Blockade, Patrouillen, Kontrollen, Verfolgung, Flotten und Eskorten.
-- **Türme (8 S, 6 M, 4 L):** L `(±110,20,±60)`, M `(±70,20,0)` `(±40,−24,0)` `(0,−40,±30)`, S `(±20,44,±20)` `(±48,0,±30)`
+- **Türme (8 S, 6 M, 4 L):** L `(±110,48,±60)`, M `(±70,20,0)` `(±40,−24,0)` `(0,−40,±30)`, S `(±20,44,±20)` `(±48,0,±30)`
 
 ### J. Hauptquartier
 
