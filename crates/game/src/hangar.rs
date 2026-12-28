@@ -59,6 +59,8 @@ fn hangar_bays(asset_id: &str) -> &'static [HangarSpec] {
 pub(crate) struct Hangar {
     time: f32,
     open: bool,
+    /// Direction of the last frame, to notice a turn-around.
+    was_open: bool,
 }
 
 #[derive(Component)]
@@ -148,6 +150,19 @@ pub(crate) fn attach_hangars(
     }
 }
 
+/// Thrust of a craft entering or leaving a dock (design.md §4.9): leaving, the
+/// ventral nozzles push it out; docking, the dorsal ones push it in and the
+/// ventral ones brake it.  Later station docks use the same rule.
+fn dock_thrust(launching: bool) -> Thrusting {
+    let ventral = [Vec3::new(-2.5, -1.8, 3.0), Vec3::new(2.5, -1.8, 3.0)];
+    let dorsal = [Vec3::new(-2.0, 1.9, 5.0), Vec3::new(2.0, 1.9, 5.0)];
+    if launching {
+        Thrusting::new(ventral, dorsal, Vec3::NEG_Y, 0.7)
+    } else {
+        Thrusting::new(dorsal, ventral, Vec3::Y, 0.7)
+    }
+}
+
 pub(crate) fn toggle_hangar(world: &mut World, carrier: Entity) {
     if let Some(mut hangar) = world.get_mut::<Hangar>(carrier) {
         hangar.open = !hangar.open;
@@ -166,19 +181,19 @@ pub(crate) fn animate_hangars(
         let step = if hangar.open { 1.0 } else { -1.0 } * time.delta_secs();
         hangar.time = (hangar.time + step).clamp(0.0, TOTAL_SECONDS);
         let (door, flight) = pose(hangar.time);
+        let turned = hangar.was_open != hangar.open;
+        hangar.was_open = hangar.open;
+        // The craft starts to move, or turns around on its way.
+        let starts = (hangar.open && before <= DOOR_SECONDS && hangar.time > DOOR_SECONDS)
+            || (turned && hangar.time > DOOR_SECONDS);
         for child in children.iter() {
             if let Ok((leaf, mut transform)) = doors.get_mut(child) {
                 transform.translation = leaf.closed + leaf.slide * door;
             } else if let Ok((ship, mut transform)) = craft.get_mut(child) {
                 transform.translation = ship.cradle + Vec3::Y * ship.rise * flight;
-                if hangar.open && before <= DOOR_SECONDS && hangar.time > DOOR_SECONDS {
-                    commands.entity(child).insert(Thrusting::new(
-                        [Vec3::new(-2.5, -1.8, 3.0), Vec3::new(2.5, -1.8, 3.0)],
-                        [Vec3::new(-2.0, 1.9, 5.0), Vec3::new(2.0, 1.9, 5.0)],
-                        Vec3::NEG_Y,
-                        0.7,
-                    ));
-                } else if !hangar.open {
+                if starts {
+                    commands.entity(child).insert(dock_thrust(hangar.open));
+                } else if !hangar.open && hangar.time <= DOOR_SECONDS {
                     commands.entity(child).remove::<Thrusting>();
                 }
             }
@@ -210,6 +225,36 @@ mod tests {
             // It ends above the stacked deck leaves (top at y = 6.8).
             assert!(bay.cradle.y + bay.rise - 1.75 > 6.8);
         }
+    }
+
+    #[test]
+    fn the_craft_shows_thrust_leaving_and_docking() {
+        let mut world = World::new();
+        world.init_resource::<Time>();
+        let craft = world
+            .spawn((
+                HangarCraft {
+                    cradle: Vec3::ZERO,
+                    rise: 30.0,
+                },
+                Transform::default(),
+            ))
+            .id();
+        let carrier = world.spawn(Hangar::default()).add_child(craft).id();
+        let animate = world.register_system(animate_hangars);
+        let run = |world: &mut World, seconds: f32| {
+            let step = std::time::Duration::from_secs_f32(seconds);
+            world.resource_mut::<Time>().advance_by(step);
+            world.run_system(animate).unwrap();
+            world.get::<Thrusting>(craft).map(Thrusting::exhaust)
+        };
+
+        toggle_hangar(&mut world, carrier);
+        assert_eq!(run(&mut world, 1.0), None, "the doors open first");
+        assert_eq!(run(&mut world, TOTAL_SECONDS), Some(Vec3::NEG_Y));
+        toggle_hangar(&mut world, carrier);
+        assert_eq!(run(&mut world, 1.0), Some(Vec3::Y));
+        assert_eq!(run(&mut world, TOTAL_SECONDS), None, "landed");
     }
 
     #[test]

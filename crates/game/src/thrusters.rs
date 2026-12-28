@@ -42,6 +42,11 @@ pub(crate) struct Thrusting {
 }
 
 impl Thrusting {
+    #[cfg(test)]
+    pub(crate) fn exhaust(&self) -> Vec3 {
+        self.exhaust
+    }
+
     pub(crate) fn new(
         nozzles: [Vec3; 2],
         brake_nozzles: [Vec3; 2],
