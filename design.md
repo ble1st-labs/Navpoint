@@ -143,6 +143,8 @@ Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben
 
 Reihenfolge: erst die Abnahme von Lotse, Dachs und Holk aus der Verfolgerkamera auf dem Zielgerät, dann die übrigen S- und M-Schiffe, L bis XXL zuletzt. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge.
 
+Modelle, Turmpositionen, Container und Docks der noch nicht gebauten Schiffe: [Schiffsmodelle](docs/ship-models.md).
+
 ### 3.2 Rundumschutz: 360°-Schilde, gestaffelte Turm-Kurve und No-Fire-Selbstschutz
 
 - **Landefähigkeit bleibt verbindlich:** Alle Schiffe behalten eine flache, hardpointfreie `-Y`-Unterseite. Zusätzliche Türme größerer Klassen sitzen ausschließlich bündig versenkt auf `+Y`-Decks (Bug, Heck und seitliche Schulter-/Flankensponsons deutlich über der Landeebene, ohne Turmhügel).
