@@ -1,15 +1,17 @@
 # Navpoint – Game Asset Design
 
 - **Dokumentstatus:** Designvorschlag und Arbeitsgrundlage für finale Game-Assets; noch keine Asset-Freigabe.
-- **Umsetzungsstatus:** Die vorhandenen prozeduralen Low-poly-Modelle und der Modellviewer sind implementiert. Die in diesem Dokument beschriebenen finalen PBR-, LOD-, Animations-, VFX- und Audio-Assets sind **nicht** bereits umgesetzt.
-- **Gestaltungsziel:** futuristisch, utilitarian und militaristisch – als industrielle Militärtechnik, nicht als Luxus-, Organic- oder Neon-Sci-Fi.
-- **Verbindliche Formvorgabe:** Schiffe besitzen immer eine geschlossene Außenhülle (keine offenen Gitter-/Skelettkonzepte) und dürfen deutlich länger und gestreckter sein; militärische Schiffe erhalten eine klare Pfeilform. Hauler und Händler werden keine unbearbeiteten Rechteckklötze. Details und Ausnahmen stehen in Abschnitt 3.
-- **Verbindliche Brücken-/Cockpit-Proportion:** Brücke oder Cockpit müssen zur Modellgröße passen. Jäger und leichte Kleinschiffe (`1.0×`, `22–34 u`) erhalten stromlinienförmige, tropfenförmige **Kampfjet-Cockpits (Bubble Canopy)** direkt auf dem Rücken. Alle größeren Schiffe ab Korvette (`1.6×–3.0×`, `51–264 u`) erhalten **vergrößerte, mehrstufige, fest im Rumpf integrierte Kommandobrücken** (Panoramavisiere, seitliche Brückennocks, Feuerleit-/Sensorleiste) — diese Brücken sind **keine** Rettungskapseln.
-- **Verbindliche Maßstabskurve:** Gestaffelte Schiffsgrößen relativ zum Scout (`28 u`): Klein `1.0×` (`22–34 u`), Korvetten/Kanonenboote `1.46×–1.8×` (`51–68 u`), Mittel inkl. Schürfer/Werften `2.125×–2.2×` (`97–130 u`), Groß (Fregatten, Karawane, Hauler, Tanker) `2.6×–2.7×` (`151–185 u`), Capital (Zerstörer, Träger) `2.94×–3.3×` (`210–264 u`).
+- **Umsetzungsstatus:** Stand v3. Als Graybox mit gemeinsamem Trimsheet gebaut sind **Scout, Schürfer und Hauler** (`scripts/blender/v3/build_ships.py`). Die übrigen 14 Schiffe, PBR-Zusatzkarten, VFX und Audio sind **nicht** umgesetzt; Spiel- und Gerätetest stehen aus.
+- **Gestaltungsziel („Industrielle Expedition“):** eine klare Masse-Idee pro Rolle, sichtbare Fracht und Werkzeuge, kräftiges Color Blocking (Prinzipien aus *Galaxy on Fire*) und lange facettierte Rümpfe, Negativräume, abgesetzte Triebwerksgondeln, Fensterreihen (Prinzipien aus *Star Trek: Discovery*). Es werden keine Schiffe, Logos oder Formen übernommen.
+- **Verbindliche Formvorgabe:** Geschlossene Hüllen ohne Gitter und Drahtskelette. Jedes Schiff hat **mindestens einen Negativraum** (Bugspalt, Gondelabstand, Frachtlücke), der auf dem Handybildschirm lesbar bleibt. Silhouettentest: Die Rolle ist bei etwa `64 px` als schwarze Fläche erkennbar.
+- **Verbindliche Brücken-/Cockpit-Proportion:** Die Brücke ist klein. Kleinschiff-Canopy `12–15 %` der Länge; mittlere Schiffe höchstens `6 %`; große höchstens `4 %` und nur etwa ein Deck über dem Rumpf.
+- **Verbindliche Maßstabsteile:** Fenster (`0,8 × 0,4 u`), Fensterraster (`1,7 u`), Deckabstand (`3 u`) und Luken sind auf allen Schiffen gleich groß. Große Schiffe bekommen mehr davon, nie größere.
+- **Verbindliche Maßstabskurve:** S `22–34 u`, M `51–130 u`, L `151–185 u`, XL `210–230 u`, XXL `245–264 u`.
 - **Verbindliche Rettungskapsel- & Max-Crew-Regel:** Bei Kleinschiffen (`1.0×`, Max-Crew `1–2`) ist das Cockpit selbst die individuelle Rettungskapsel. Alle größeren Schiffe verwenden **standardisierte, separate konisch-oktogonale Rettungskapseln im Star-Wars-Escape-Pod-Stil** (`utility.escape_capsule.medium` mit `8` Plätzen und `utility.escape_capsule.large` mit `16` Plätze in Gruppe `escape_capsules`), bündig im Rumpf abseits der festen Brücke integriert. Jedes Schiff trägt immer mindestens so viele Kapseln, dass `Kapselanzahl × Plätze >= Max-Crew` erfüllt ist (`1×` bis `6×` pro Schiff). Angedockt und nach der Trennung bleibt jeweils eine geschlossene Hülle bestehen; Details stehen in Abschnitt 4.7 und [Rettungskapseln](docs/escape-capsules.md).
-- **Verbindliche Detail-Entscheidung:** Silhouette und Texturdetails haben Vorrang vor zusätzlicher Geometrie; Material-/Primitive-Reduktion hat Vorrang vor pauschaler Dreiecksreduktion. Details stehen in Abschnitten 4.1 und 7.
+- **Verbindliche Detail-Entscheidung:** Drei Stufen: 3–5 Hauptmassen; Fasen, Gondeln, Container und Einzüge als Geometrie; Panelfugen und Luken im gemeinsamen Trimsheet. Ziel sind höchstens drei Materialien je Schiff (Hülle, Fensterlicht, Triebwerk); Farbe kommt aus Vertex-Colors.
+- **Verbindliche Container- & Tank-Regel:** Externe Cargo-Container sind **eigene Assets** und **abwerfbar**. An Containern und Tanks sitzen **nie** Türme oder andere Hardpoints. Details in Abschnitt 4.8.
 - **Verbindliche Turret- & Unterseiten-Regel:** Türme sitzen ausschließlich auf der Oberseite (`+Y`, bei kleinen Schiffen mittig auf `X = 0`, ohne Turrethügel/Podeste). Da Schiffe später landen können, bleibt die Unterseite (`−Y`) frei von vorstehenden Hardpoints, Türmen oder tiefen Kiel-/Bauchaufbauten; Brücken und Aufbauten sind fließend in die Hülle integriert statt als aufgesetzte Kästen.
-- **Verbindliche Werftschiff-Regel:** Die drei Arbeitsschiffe besitzen klar getrennte Konzeptrollen auf einer geschlossenen industriellen Hülle (kein offenes Konzept): **Bauschiff** (`ship.concept.01.werft`) wird zum Bau von Stationen benötigt und kann mobil kleinere Schiffe bauen; **Reparaturwerft** (`ship.concept.02.reparaturwerft`) ist für das mobile Reparieren von Schiffen vorgesehen; **Bergungsschiff** (`ship.concept.03.bergungswerft`) ist ausschließlich ein Bergungsschiff (Wrackbergung/-zerlegung, keine Werft- oder Reparaturfunktion). Alle drei tragen externe Werkzeuge an Utility-Hardpoints.
+- **Verbindliche Werftschiff-Regel:** Bau, Reparatur und Bergung sind Ausstattungen **eines** Werftschiffs (`ship.concept.01.werft`) mit externen Werkzeugen an Utility-Hardpoints.
 - **Verbindliche Hardpoint-Integration:** Physische Aufnahmen werden vertieft und möglichst bündig in die Hülle eingesetzt, nicht als aufgeschraubte Außenringe oder Klotz-Anbauten ergänzt; Details in Abschnitten 4.2 und 5.1.
 - **Verbindliche Spielentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System; Details in Abschnitt 4.6.
 - **Beweisgrenze:** Dieses Dokument ändert keine Analyseaussagen und verlieht keinem Konzeptmodell den Status `implemented` oder `runtime_verified`.
@@ -79,6 +81,8 @@ Die folgenden Werte sind die abgestimmte Materialpalette für Graybox- und Mater
 
 Fraktionsfarben sollen bevorzugt als Lackpanels, Streifen und Beschriftungen erscheinen. Das gesamte Schiff nicht für jede Fraktion neu modellieren.
 
+**v3-Farbregel 70/20/10:** Grundton mittelhell (`#C3C7C4`), Sekundärton (`#68737F`), dazu **ein** Akzent je Rolle: Generalist `#2E86AB`, Händler `#B4492F`, Bergbau `#E5831F` mit Erzbraun `#8A6247`. Fensterlicht warm (`#FFD9A0`), Triebwerke Cyan (`#63D8FF`). Die Tabelle oben bleibt für Stationen, Waffen und spätere Fraktionen gültig.
+
 ### 2.3 Materialien und Oberflächen
 
 | Material | Startrichtung | Gestaltungshinweis |
@@ -100,67 +104,43 @@ Abnutzung entsteht bevorzugt an Kanten, Wartungsöffnungen, Docking-Kontakten un
 - Neutrales Schlüssellicht, kühles Kantenlicht und eine schwache Umgebungsaufhellung als Ausgangsbasis für Preview-Render verwenden.
 - Emissive Materialien im Viewer bei gleicher Beleuchtung prüfen; ein Modell darf nicht nur durch seine Leuchtflächen lesbar sein.
 
-## 3. Silhouetten nach Schiffsklasse
+## 3. Rollen und Schiffsliste (v3)
 
-Die folgenden Regeln geben den Klassen ein gemeinsames visuelles Vokabular, ohne jedes Schiff als Unikat zu behandeln.
+Wenige Spezialisten, mehr Generalisten: Spezialrollen sind Ausstattung oder Variante eines Rumpfs, keine eigenen Schiffe.
 
-| Klasse | Hauptsilhouette | Funktionale Details | Hardpoint- und Funktionslesbarkeit |
-|---|---|---|---|
-| **Standard** | Gestreckter Rumpf mit pfeilförmig zulaufender Nase, tragender Mittelstruktur, geschlossener Hülle und sichtbarem Heck | Modulare Panzerpanels, zwei Triebwerksgruppen, wartbare Seitenteile | Feste Aufnahmen sind bündig in Bug/Flügel eingelassen; der Turm sitzt mittig (`X = 0`) auf dem Rücken |
-| **Scout** | Lange, leichte Pfeilform mit großem Heckantrieb und flachem, integriertem Cockpit | Minimale Panzerung, große Sensoren, kleine Radiatoren | Hohe Beschleunigung und geringe Masse; der Turm sitzt mittig (`X = 0`) |
-| **Hauler** | Gestreckter, strömungsgeglätteter Frachtkörper statt Rechteckklotz mit konzentriertem vorderem Arbeitsbereich | Containerracks, Ladeklappen, geschützte Triebwerke | Frachtfunktion dominiert; 3 versenkte `+Y`-Verteidigungstürme (Bug, Mitte, Heck) für 360°-Nahschutz |
-| **Bauschiff / Wartung / Bergung** | Geschlossener, schwerer industrieller Rumpf (kein offenes Rahmen-/Skelettkonzept) | Geschützte Außenpanzerung, externe Kräne, Reparatur-/Bergungsarme und Modulanschlüsse | Klar getrennte Rollen: `01` Bauschiff (Stationsbau + mobiler Bau kleinerer Schiffe), `02` Reparaturwerft (mobiles Reparieren von Schiffen), `03` Bergungsschiff (ausschließlich Bergung/Zerlegung von Wracks); externe Werkzeuge sichtbar an Utility-Hardpoints |
-| **Jäger** | Ausgeprägte gepanzerte Pfeilform mit zulaufender Nase, flachem Cockpit/Canopy und starkem Heck | Kleine Tragflächen, große Triebwerke, wenige wartbare Panels | Keine überdimensionierte Schiffsbrücke; Vorderwaffen und Triebwerksachse bilden eine klare Linie |
-| **Händler** | Gestreckter Transportkörper mit modularen Anordnungen statt unbearbeitetem Rechteckklotz | Container, Ladearme, Navigations- und Kommunikationsantennen | Fracht und Utility haben Vorrang vor Waffenoptik |
-| **Schürfschiff** | Gestreckter Arbeitsbug mit Laser-Emitter, Sammler oder späterem Bohrer und voluminösem Heck | Erzbehälter, Förderwege, Staub- und Strahlenschutz | Mining- und Utility-Aufnahmen sind unmittelbar erkennbar |
-| **Multiklass** | Gestreckter neutraler Grundrahmen mit standardisierten Wechselsektionen | Sichtbare Wechselverschlüsse und alternative Modulräume | Unterschiedliche Konfigurationen bleiben am selben Grundrumpf erkennbar |
-| **Fregatte** | Lange Pfeilform mit geschichtetem Rumpf, Sensor- und Kommandoaufbau | Panzergürtel, Radiatoren, mehrere versorgte Baugruppen | Feste und drehbare Waffen sind entlang des Rumpfs verteilbar |
-| **Korvette** | Wendiger Eskortenrumpf in klarer Pfeilform statt breitem Block | Kurze Panzerplatten, wendige Triebwerksanordnung | Point Defense und kurze Reichweiten sind optisch nachvollziehbar |
-| **Kanonenboot** | Pfeilförmig zulaufender, verbreiterter Waffenrahmen mit dominanter Hauptwaffe | Rückstoßstrukturen, Missile-Racks und Munitionszuführungen | Glaskannone und Missile-Launcher besitzen unterschiedliche Silhouetten |
-| **Tankschiff** | Gestreckte zylindrische oder kapselförmige Tanks mit schmalem Kontrollbereich | Tanks, Pumpen, Leitungen und thermische Abgrenzungen | Utility und Fracht dominieren; Panzerung schützt kritische Sektionen |
-| **Träger** | Lange, pfeilförmig zulaufende Start- und Landeplattform mit kompaktem Brückenaufbau | Aufzüge, Fangsysteme, Hangaröffnungen und Versorgungsarme | Startbereich bleibt frei von unnötigen Aufbauten |
-| **Zerstörer** | Massiver, langer Pfeilrumpf mit nach vorn konzentrierter Kampfstruktur | Schwere Panzerung, große Energieversorgung und schwere Waffenrahmen | Hauptbatterie und Begleitwaffen sind klar getrennt |
-| **Minenabwehr** | Gestreckte Sensor- und Arbeitsplattform mit pfeilförmigem Bug und geschützten Suchsystemen | Minensuchgeräte, Räumsysteme und Utility-Ausleger | Utility- und Defense-Funktionen sind vorrangig sichtbar |
+| Rolle | Masse-Idee | Akzent |
+|---|---|---|
+| Generalist | Keil-Vorschiff, offene Modulbucht, abgesetzte Gondeln | Blau |
+| Händler | Schmales Rückgrat mit sichtbaren Containern hinter offenen Spalten | Rotbraun |
+| Bergbau | Offene Arbeitsarme vorn, Erzsilos hinten | Orange |
+| Kampf | Gespaltener Bug, breite Panzerschultern | je Fraktion |
+| Industrie | Portal oder Ausleger um einen offenen Arbeitsraum | Orange |
 
-### 3.1 Individuelle Schiffs-Designvorschläge (alle 33 Katalogeinträge)
+### 3.1 Die 17 Schiffe
 
-Jedes Schiff besitzt eine eigene, aus der Ferne unverwechselbare Silhouette und bleibt zugleich performant auf schwachen Android-Geräten (z. B. Crosscall Core-M6 / Adreno 613, Galaxy A15 / Mali-G57 MC2). Alle übrigen Concept-Einträge bleiben bis zur eigenen Umsetzung reine Designvorschläge (`CatalogProposal`), ohne Simulationswerte zu erfinden. Beim bereits integrierten Schürfer ist das Viewermodell weiterhin `Concept`; ausschließlich seine vier Hardpoint-Transforms referenzieren als benannte Ausnahme exakt `MINER_HARDPOINTS`. Das ist keine Hochstufung des Modells und keine zusätzliche Modul- oder Runtime-Freigabe.
+Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben stabil; nur der Anzeigename würde sich ändern.
 
-| ID / Name | HP | Einzigartiges Silhouetten-Merkmal & bündige Hardpoint-Lage | Mobile-Ziel (LOD0) |
-|---|---|---|---|
-| `ship.m2.standard` **Standard** | `2F·1T` | Kompakter Allzweck-Keil mit flacher Bunkerbrücke und niedriger Heckflosse; `F0` bündig im Bug, `F1` bündig an der Steuerbord-Flügelspitze (`X=13.5`), `T0` versenkt auf `X=0`. | ~3.500 |
-| `ship.m2.scout` **Scout** | `1F·1T` | Langer Nadel-Pfeil mit geschlossenen Sichelflügeln **ohne aufgesetzte Rechteckpaneele**, integrierter Cockpit-Rettungskapsel mit opaker Bubble-Canopy und Zwillingsdüsen; `F0` im Nasenkegel, `T0` flach im Rückgrat (`X=0`). | ~2.800 |
-| `ship.m2.hauler` **Hauler** | `3T` | Gestreckter 178u-Frachter (`2.6×`) mit spitzem Arbeitsbug, fester Kommandobrücke und 4 Container-Kapseln je Flanke; `T0–T2` bündig versenkt entlang des glatten Rückendecks (Bug, Mitte, Heck, alle `+Y` ohne Sockel). | ~6.500 |
-| `ship.concept.01.werft` **Bauschiff (Werft)** | `2T·4U` | Geschlossenes mobiles Bauschiff (Stationsbau + mobiler Bau kleinerer Schiffe) mit massivem Portal-Brückenkran (Kastenprofile, kein Drahtgitter) und geschütztem Fertigungsdeck; `T0–T1` bündig auf Bug-/Brückendeck und Heckdeck, `U0–U1` am Oberdeck, `U2–U3` an seitlichen Schultern. | ~7.500 |
-| `ship.concept.02.reparaturwerft` **Reparaturwerft** | `3T·3U` | Verbreiterter Werkstatt-Rumpf für mobiles Reparieren von Schiffen mit massiven Seiten-Bolstern und Front-Arbeitsplattform; `T0–T2` bündig auf zentralem Schutzdeck und Heckflanken, `U0` vorn, `U1–U2` in stabilen Seiten-Bolstern. | ~7.800 |
-| `ship.concept.03.bergungswerft` **Bergungsschiff (Bergungswerft)** | `2T·4U` | Reines Bergungsschiff (keine Bau-/Reparaturwerft): massiver, geschlossener Wrack-Zangen-Bug + schwere Heck-Sponsons als Schrottbunker; `T0–T1` bündig auf Bug-/Mitteldeck und Heckdeck, `U0–U1` innen an Bug-Zangen, `U2–U3` an Bug-Schultern. | ~7.500 |
-| `ship.concept.04.sturmpfeil` **Sturmpfeil** | `2F·2M` | Schwerer Jagdbomber-Keil mit breitem Schulteransatz und negativ gepfeilten Stummelflügeln; `F0–F1` in Bug-Wangen, `M0–M1` halbversenkt an Flügelwurzeln. | ~3.000 |
-| `ship.concept.05.pfeil` **Pfeil** | `2F` | Ultraleichter Abfang-Delta mit flachem V-Leitwerk und eng anliegenden Zwillingsdüsen; `F0–F1` eng links/rechts der Nadelspitze. | ~2.400 |
-| `ship.concept.06.spaehpfeil` **Spähpfeil** | `1F·2U` | Langstrecken-Aufklärer mit großem Einzel-Triebwerk, abgewinkelten Winglets und flachem Sensorgrat; `F0` unter/in der Nase, `U0–U1` bündig in Flügel-/Flanken-Pods. | ~2.800 |
-| `ship.concept.07.karawane` **Karawane** | `4T·6U` | Gegliederter Schwerlast-Zug mit 3 abgestuften Fracht-Sektionen unter Panzerspangen und 4er-Heckblock; `U0–U5` 3×2 seitlich, `T0–T3` bündig auf Bug-Deck, Mittel-Flankenschultern und Heck-Brücke. | ~8.000 |
-| `ship.concept.08.kontor` **Kontor** | `2T·2U` | Kompakter Küstenfrachter mit hochgesetzter Heck-Brücke und tiefem Arbeits-Mitteldeck; `U0–U1` als 2 Containerbuchten vor der Brücke, `T0–T1` auf Bugdeck und Brückendach (`X=0`). | ~4.500 |
-| `ship.concept.09.kurier` **Kurier** | `1T·1U` | Gestreckter Hochgeschwindigkeits-Kurierjet mit übergroßen Triebwerksgondeln; `U0` als bündiger Bauch-Tresor-Pod, `T0` mittig hinter Cockpit (`X=0`). | ~2.800 |
-| `ship.concept.10.vermessungsstern` **Vermessungsstern** | `2T·4U` | Asymmetrisches Forschungs-/Kartografieschiff mit stabilem Dorsal-Sensor-Querbalken (Utility-Blue); `U0–U1` an Bug-Flanken, `U2–U3` am Sensorbalken, `T0–T1` auf Bugdeck und vor Heckantrieb. | ~4.800 |
-| `ship.concept.11.schuerfer` **Schürfer** | `2T·3U` | Erz-Katamaran (`2.2×`, `110 u`) mit Staubschild, zentralem Erz-Einzugskanal, fester Kommandobrücke und gedrungenem Silo-Heck; `U0–U2` im Dreieck um den Bug-Einzug, `T0–T1` bündig auf Bug-/Mitteldeck und Heckdeck (`MINER_HARDPOINTS`). | ~5.200 |
-| `ship.concept.12.gassammler` **Gassammler** | `2T·3U` | Breiter Ram-Scoop-Einlass-Diffusor vorn, Verdichter-Kragen und 3 lange Drucktanks dahinter; `U0–U2` bündig am vorderen Scoop-Kragen, `T0–T1` auf Bug-Kragen und Heck-Kabine. | ~5.400 |
-| `ship.concept.13.wechselwerk` **Wechselwerk** | `4E` *(4F/4T)* | Symmetrischer Doppel-Holm-Kampfrahmen mit zwei parallelen Waffen-Sponsons; exakt 4 Wechselbuchsen (je 2 pro Sponson) mit freiem Vorwärts- und 360°-Schussfeld. | ~4.600 |
-| `ship.concept.14.allrounder` **Allrounder** | `1F·2T·3U` | Gestreckter Keilrumpf mit 3 deutlich abgesetzten Kassetten-Wechselbuchten (`U0–U2` links, rechts, dorsal); `F0` unter dem Bug, `T0–T1` vor/hinter kompakter Brücke und Heckdeck. | ~4.800 |
-| `ship.concept.15.dauerwache` **Dauerwache** | `2F·5T·3U` | Klassische Langstrecken-Pfeilfregatte mit Versorgungs-Mittelbau und 3er-Heckantrieb; `F0–F1` in Bug-Kasematten, `T0–T4` gestuft auf Bugdeck, Mittschiffs-Schultern (Backbord/Steuerbord) und Heckdeck, `U0–U2` im Mittelbau. | ~7.200 |
-| `ship.concept.16.tiefenjaeger` **Tiefenjäger** | `2F·4T·2M·2U` | Schmaler U-Boot-Jäger mit markanter gepanzerter Ventral-Kielflosse; `F0–F1` im scharfen Bug, `M0–M1` seitlich mittschiffs, `T0–T3` auf Bugdeck, Flanken-Schultern und Heckdeck, `U0–U1` in Bug-Kiel/Heck. | ~7.000 |
-| `ship.concept.17.konvoischild` **Konvoischild** | `6T·2M·2U` | Breitschultrige Aegis-Eskortfregatte mit achteckigem Radar-Aufbau; `M0–M1` auf breitem Vorderdeck, `T0–T5` auf Bugdeck, erhöhten Flanken-Sponsons (2× Backbord, 2× Steuerbord) und Heckdeck, `U0–U1` an Radar-Sockel/Heck. | ~7.400 |
-| `ship.concept.18.kuestenschwarm` **Küstenschwarm** | `2T·4M·1U` | Kurzer, breiter Schnellboot-Keil mit abgewinkelten Schulter-Wangen; `M0–M3` 2×2 bündig an den Flanken, `T0–T1` auf Bugdeck und Brücken-Heck, `U0` im Heck-Bauch. | ~4.400 |
-| `ship.concept.19.kuestenspeer` **Küstenspeer** | `2F·2T·1U` | Schmaler, gestreckter Speer-Keil mit langer Zweisitzer-Canopy und Kurz-Canards; `F0–F1` entlang der Speer-Nase, `T0–T1` hinter Cockpit und vor Heckantrieb (`X=0`), `U0` mittig. | ~3.800 |
-| `ship.concept.20.tarnessel` **Tarnessel** | `1F·2T·2U` | Facettiertes Stealth-Dreieck mit einheitlichen Knickschott-Winkeln ohne abstehende Flossen; `F0` bündig im Bug, `T0–T1` tief versenkt auf Vorder- und Heckrücken, `U0–U1` in Seiten-Facetten. | ~3.600 |
-| `ship.concept.21.glaskanne` **Glaskanne** | `4F·1T·2M` | Gepfeilter Doppel-Gabel-Waffenrahmen um minimalen Cockpit-Kern + große offene Radiatoren; `F0–F3` paarig in den vorderen Waffenholmen, `M0–M1` außen an Wurzeln, `T0` hinter Cockpit. | ~4.600 |
-| `ship.concept.22.salve` **Salve** | `1T·6M` | Fächerförmige Pfeilspitzen-Raketenbatterie mit minimalistischem Heckantrieb; `M0–M5` als 3×2 gestaffelte Fächer-Buchten auf beiden Schultern, `T0` mittig vor Heck. | ~4.400 |
-| `ship.concept.23.aussenpostentank` **Außenpostentank** | `3T·6U` | Breites Depot-Schiff (abgekapselter Tri-Barrel-Großtank-Cluster + gekapselte Leitungskanäle); `U0–U5` 3×2 massive Transfer-/Andockbuchten an Flanken, `T0–T2` auf Bug-Brückendeck, Mittelschild und Heckdeck (`X=0`). | ~7.600 |
-| `ship.concept.24.tanker` **Tanker** | `4T·4U` | Schneller Flotten-Versorger mit 2 langen Tank-Röhren an schlankem Pfeil-Rückgrat + Transfer-Schultern mittschiffs; `U0–U3` 2×2 seitlich mittschiffs, `T0–T3` vorn, mittschiffs auf beiden Flankenschultern und hinten. | ~6.800 |
-| `ship.concept.25.kronentraeger` **Kronenträger** | `8T·8U` | Klassischer Flotten-Flugdeck-Träger mit pfeilförmigem Oberdeck und Steuerbord-Insel; `T0–T7` als 8 Punktverteidigungs-Türme entlang beider Flugdeck-Ränder (4× Backbord, 4× Steuerbord/Insel), `U0–U1` große Hangartore, `U2–U7` seitliche Galeriebuchten. | ~10.500 |
-| `ship.concept.26.landungsfalke` **Landungsfalke** | `6T·6U` | Gepanzerter amphibischer Sturm-Dockträger mit zweiflügeliger Bug-Sturmschleuse (ohne offenes Ober-Flugdeck); `U0–U1` Bug-/Seiten-Abwurfbuchten, `U2–U5` Flanken, `T0–T5` auf Bugdeck, Flanken-Schultern und Heckdeck. | ~9.200 |
-| `ship.concept.27.luftschild` **Luftschild** | `2F·8T·4M·2U` | Flächen-Luftabwehr-Zerstörer mit dominanter Feuerleit-Pyramide und langem Vorderdeck-VLS-Feld; `M0–M3` 2×2 auf Vorderdeck, `T0–T7` gestaffelt auf Bug, Backbord-/Steuerbord-Flanken (2×2) und Doppel-Heckdeck, `F0–F1` Bug-Flanken, `U0–U1` Mittelschiff. | ~9.800 |
-| `ship.concept.28.sturmgeleit` **Sturmgeleit** | `4F·6T·2M·2U` | Schwerer Angriffs-Breitkeil mit 2×2 terrassierten Bug-Batterien (`F0–F3`); `M0–M1` in Schulter-Wangen, `T0–T5` auf Bug-Zitadelle, Mittel-Flankenschultern und Doppel-Heckflanken, `U0–U1` hinter geduckter Gefechtsbrücke. | ~10.200 |
-| `ship.concept.29.minengeleit` **Minengeleit** | `4T·4U` | Breiter Routen-Räumer mit nach vorn gepfeilten Räum-Schultern und Bug-Abweiser; `U0–U1` vorn außen, `U2–U3` am Heck-/Schulter-Rahmen, `T0–T3` auf Bugdeck, beiden Schultern und Heckdeck. | ~4.800 |
-| `ship.concept.30.minenjaeger` **Minenjäger** | `2T·4U` | Schmaler Präzisions-Katamaran-Kopf mit flacher Lande-Unterseite; `U0–U1` im Doppelbug, `U2–U3` flankierende Neutralisationsbuchten, `T0–T1` auf Bug-Mitteldeck und Heckbrücke. | ~4.600 |
+| Rolle | Neuer Name (bisher) | `asset_id` | Größe | Übernimmt | Stand |
+|---|---|---|---|---|---|
+| Generalist | **Lotse** (Scout) | `ship.m2.scout` | S | 06 Spähpfeil | v3-Graybox |
+| Generalist | **Kompass** (Standard) | `ship.m2.standard` | S | | offen |
+| Generalist | **Meridian** (Allrounder) | `ship.concept.14.allrounder` | M | 10, 13 | offen |
+| Generalist | **Passat** (Küstenspeer) | `ship.concept.19.kuestenspeer` | M | 18, 20 | offen |
+| Generalist | **Horizont** (Dauerwache) | `ship.concept.15.dauerwache` | L | 16, 17, 29, 30 | offen |
+| Händler | **Depesche** (Kurier) | `ship.concept.09.kurier` | S | | offen |
+| Händler | **Kogge** (Kontor) | `ship.concept.08.kontor` | M | | offen |
+| Händler | **Holk** (Hauler) | `ship.m2.hauler` | L | | v3-Graybox |
+| Händler | **Galeone** (Karawane) | `ship.concept.07.karawane` | L | | offen |
+| Bergbau | **Maulwurf** (neu: Kleinschürfer) | `ship.concept.31.kleinschuerfer` | S | | offen |
+| Bergbau | **Dachs** (Schürfer) | `ship.concept.11.schuerfer` | M | 12 Gassammler als Variante | v3-Graybox |
+| Kampf | **Sperber** (Pfeil) | `ship.concept.05.pfeil` | S | 04 | offen |
+| Kampf | **Hornisse** (Glaskanne) | `ship.concept.21.glaskanne` | M | 22 als Variante | offen |
+| Kampf | **Seeadler** (Sturmgeleit) | `ship.concept.28.sturmgeleit` | XL | 27 | offen |
+| Kampf | **Horst** (Kronenträger) | `ship.concept.25.kronentraeger` | XXL | 26 | offen |
+| Industrie | **Amboss** (Werft) | `ship.concept.01.werft` | M | 02, 03 | offen |
+| Industrie | **Zisterne** (Tanker) | `ship.concept.24.tanker` | L | 23 | offen |
+
+Reihenfolge: erst die Abnahme von Lotse, Dachs und Holk aus der Verfolgerkamera auf dem Zielgerät, dann die übrigen S- und M-Schiffe, L bis XXL zuletzt. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge.
 
 ### 3.2 Rundumschutz: 360°-Schilde, gestaffelte Turm-Kurve und No-Fire-Selbstschutz
 
@@ -232,7 +212,16 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - Im angedockten Zustand bildet die Kapsel einen bündigen Teil der geschlossenen Außenhülle. Nach der Trennung schließt eine gepanzerte Schottwand den Rumpf; es bleibt kein offenes Cockpitloch. Aufgeschraubte Außenringe sind unzulässig.
 - Die Trennrichtung wird pro Schiff im vollen 3D-Raum gegen Bugwaffen, Turmrotation, Triebwerke und Kollision geprüft. Für den Scout ist `+Y` asset-seitig eine vorläufige Annahme und ein separates Property; der Anker selbst behält kanonisch `-Z`. Der App-Prototyp nutzt derzeit ebenfalls eine feste `+Y`-Drift, ohne daraus eine kontinuierliche Kollisions- oder Korridorfreigabe abzuleiten.
 - Nur Kapseln mit aktiver Trennfunktion bleiben zur Laufzeit separate Nodes. Nicht trennbare Kapseln werden mit der statischen Hülle zusammengeführt; die separate Kapsel besitzt eigene LODs und Kollision.
+- **Verbindlich für alle abgetrennten Teile:** Kapseln und Container haben sichtbare Schubdüsen mit kurzen Gasstößen, treiben `10 s` und stehen dann fest; ab `7 s` bremsen Gegendüsen mit sichtbarem Gegenschub. Beim Scout ist das Cockpit die Kapsel; bei größeren Schiffen liegen die Kapseln nahe der Brücke (Holk: je eine links und rechts). Ein zerstörtes Schiff, auch das des Spielers, lässt sein Wrack zurück.
 - Die App implementiert bereits eine sofortige NPC-Ejection als Prototyp: Die bisherige Entität wird inert, alle ihr betreffenden Kommandos werden zentral abgelehnt und die prozedurale Kapsel driftet mit festem 60-Hz-Schritt nach `+Y`. Rumpf und Hardpoints werden ausgeblendet. Die vollständige Zustandsmaschine `attached → separating → free → recovered`, Bergung, Save/Load und der Geräte-Laufzeitnachweis bleiben offen; Details stehen in [Rettungskapseln](docs/escape-capsules.md) Abschnitt 5.
+
+### 4.8 Externe Container und Tanks
+
+- Jeder externe Container ist ein eigenes Asset (`cargo.container.*`) mit Ursprung in seiner Mittelachse. Die Halterungen (Klammern) bleiben am Rumpf.
+- Container und Tanks sitzen nah am Rumpf; der Spalt bleibt als Negativraum lesbar (Holk: `2,5 u`).
+- Abgeworfene Container haben Schubdüsen mit sichtbaren Gasstößen, treiben `10 s` (Gegenschub ab `7 s`) und stehen dann fest.
+- Keine Türme und keine anderen Hardpoints an abwerfbaren Teilen. Der Rumpf muss auch ohne sie vollständig und geschlossen aussehen.
+- **Stand:** Am Holk (`6` Container) umgesetzt, Abwurf als Darstellung im Modellviewer. Die Simulation kennt noch keinen Frachtverlust, keine Massenänderung und keine abgeworfenen Objekte im Sektor.
 
 ## 5. Technischer Asset-Vertrag
 
@@ -465,7 +454,7 @@ Ein Asset ist erst fertig, wenn Quelle, Manifest, Lizenz, Mesh, Materialien, LOD
 
 Diese Gegenüberstellung ist eine Produktionsroadmap, **kein Implementierungsnachweis für das Zielbild**.
 
-## 13. Umgesetzte Designverbesserungen (Graybox-Stand)
+## 13. Historie: Designverbesserungen vor v3 (Graybox, archiviert unter `assets/oldv2/`)
 
 Der folgende Abschnitt beschreibt den **historischen Graybox-Stand vor der Archivierung der 33 Schiffs-Asset-Sets** unter `assets/assets-old/`; er ist kein Nachweis für eine aktive Runtime-Integration oder den neuen Scout-Piloten:
 

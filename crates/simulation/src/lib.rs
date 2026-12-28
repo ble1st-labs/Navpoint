@@ -661,6 +661,9 @@ pub fn step(world: &mut World) {
     update_activity(world, &sector, config, &registry.npcs);
     update_npcs(world, config, bounds, &registry.npcs);
     update_escape_pods(world, config, bounds, &registry.npcs);
+    if !registry.npcs.contains(&sector.player) {
+        update_escape_pods(world, config, bounds, &[sector.player]);
+    }
     advance_npc_traders_and_inactive_sectors(world, config, bounds);
     resolve_asteroid_collisions(world, bounds);
 

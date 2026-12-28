@@ -1,0 +1,983 @@
+{
+  "schema_version": 1,
+  "group": "v3_ships",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "asset_ids": [
+    "cargo.container.m2.light",
+    "cargo.container.m2.rust",
+    "ship.concept.11.schuerfer",
+    "ship.m2.hauler",
+    "ship.m2.scout",
+    "utility.escape_capsule.large",
+    "utility.escape_capsule.medium",
+    "utility.escape_capsule.scout"
+  ],
+  "textures": [
+    {
+      "asset_id": "material.v3.trim_basecolor",
+      "path": "assets/runtime/v3/np_trim_basecolor.png",
+      "sha256": "446f4b657398cb81b6e322146506a1f32bb7057258c345a807aa276de0372af1",
+      "generator": "scripts/blender/v3/build_ships.py",
+      "license": "project_internal_original_procedural",
+      "note": "Also embedded in every v3 ship GLB."
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "cargo.container.m2.light",
+      "category": "cargo",
+      "status": "graybox",
+      "design": "v3",
+      "generator": "scripts/blender/v3/build_ships.py",
+      "source": {
+        "path": "assets/blender/m2_ships/cargo.container.m2.light.blend",
+        "sha256": "c823a227f12d9028c6c0ebee322b7cec7cf547e2ff535265726c927216dbe66b"
+      },
+      "simulation_refs": [],
+      "license": {
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lods": {
+        "LOD0": {
+          "triangles": 320,
+          "materials": [
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -6.199999809265137,
+              -5.150000095367432,
+              -12.0
+            ],
+            "max": [
+              6.199999809265137,
+              7.575000286102295,
+              12.0
+            ]
+          }
+        },
+        "LOD1": {
+          "triangles": 208,
+          "materials": [
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -6.199999809265137,
+              -5.150000095367432,
+              -12.0
+            ],
+            "max": [
+              6.199999809265137,
+              7.450000286102295,
+              12.0
+            ]
+          }
+        },
+        "LOD2": {
+          "triangles": 140,
+          "materials": [
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -6.199999809265137,
+              -5.0,
+              -12.0
+            ],
+            "max": [
+              6.199999809265137,
+              7.300000190734863,
+              12.0
+            ]
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "assets/runtime/m2_ships/cargo.container.m2.light.lod0.glb",
+          "bytes": 48480,
+          "sha256": "1183334e72461b4d84a543a19a97f37147fa6a28b716537aaefde384c7fcb4a7"
+        },
+        {
+          "path": "assets/runtime/m2_ships/cargo.container.m2.light.lod1.glb",
+          "bytes": 33020,
+          "sha256": "04cd3212c833f24e9e81cb39d8b7b2b1e61cdae9463cd63764925cd417208c7e"
+        },
+        {
+          "path": "assets/runtime/m2_ships/cargo.container.m2.light.lod2.glb",
+          "bytes": 23620,
+          "sha256": "2828aad5774ac3cdfec1cc184e8acc97e07c8b87f112341c0502f1969d0e7ee6"
+        },
+        {
+          "path": "assets/runtime/m2_ships/cargo.container.m2.light_collision.glb",
+          "bytes": 1536,
+          "sha256": "9670ec680683af4ef8df626331b908be5f26660c5c7194b102a6043ff0872aa5"
+        }
+      ],
+      "previews": [
+        {
+          "path": "assets/previews/m2_ships/cargo.container.m2.light.three_quarter.png",
+          "sha256": "f343c4d1750c6ce3232ed45c6046cbbf317b878f7ae51c336182e3a03905bd32"
+        },
+        {
+          "path": "assets/previews/m2_ships/cargo.container.m2.light.chase.png",
+          "sha256": "adf566e11117601d85109c36e74f19200f41b4ec99c92a51d06fede77103e14a"
+        },
+        {
+          "path": "assets/previews/m2_ships/cargo.container.m2.light.top.png",
+          "sha256": "0595a0df784b26a01d732e0422f17161578432d7cbab12deba3035ecd72ff009"
+        },
+        {
+          "path": "assets/previews/m2_ships/cargo.container.m2.light.side.png",
+          "sha256": "6a69906ef63db44d6f8225815aa36209a4f6c39c7e095f414be42fea7052bafc"
+        }
+      ],
+      "verification": {
+        "viewer": "not_checked",
+        "device": "not_checked"
+      }
+    },
+    {
+      "asset_id": "cargo.container.m2.rust",
+      "category": "cargo",
+      "status": "graybox",
+      "design": "v3",
+      "generator": "scripts/blender/v3/build_ships.py",
+      "source": {
+        "path": "assets/blender/m2_ships/cargo.container.m2.rust.blend",
+        "sha256": "4508dccb3d06938b7ed91d1ce7f843cb4551e5264f291b938412415a6def3aa2"
+      },
+      "simulation_refs": [],
+      "license": {
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lods": {
+        "LOD0": {
+          "triangles": 320,
+          "materials": [
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -6.199999809265137,
+              -5.150000095367432,
+              -12.0
+            ],
+            "max": [
+              6.199999809265137,
+              7.575000286102295,
+              12.0
+            ]
+          }
+        },
+        "LOD1": {
+          "triangles": 208,
+          "materials": [
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -6.199999809265137,
+              -5.150000095367432,
+              -12.0
+            ],
+            "max": [
+              6.199999809265137,
+              7.450000286102295,
+              12.0
+            ]
+          }
+        },
+        "LOD2": {
+          "triangles": 140,
+          "materials": [
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -6.199999809265137,
+              -5.0,
+              -12.0
+            ],
+            "max": [
+              6.199999809265137,
+              7.300000190734863,
+              12.0
+            ]
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "assets/runtime/m2_ships/cargo.container.m2.rust.lod0.glb",
+          "bytes": 48480,
+          "sha256": "900f188e02dbfd01e9338824101f70104977ca0a8fdbab7d5fdd1a13b82abf73"
+        },
+        {
+          "path": "assets/runtime/m2_ships/cargo.container.m2.rust.lod1.glb",
+          "bytes": 33020,
+          "sha256": "c264a83152cbb1d6df5754c0169a5dfdc467e5dd235313b2c60677f0d33cc60b"
+        },
+        {
+          "path": "assets/runtime/m2_ships/cargo.container.m2.rust.lod2.glb",
+          "bytes": 23620,
+          "sha256": "a59158b56d6a4188a0da6d63751ab6d3ed7ffc6051adb3cf5b1ccfb34e5aec34"
+        },
+        {
+          "path": "assets/runtime/m2_ships/cargo.container.m2.rust_collision.glb",
+          "bytes": 1532,
+          "sha256": "821c0b72809d4aca8bf3cfaafbbf9cefd1385ce23d21c7b85a1a64a4281d80a4"
+        }
+      ],
+      "previews": [
+        {
+          "path": "assets/previews/m2_ships/cargo.container.m2.rust.three_quarter.png",
+          "sha256": "8675c37464b36f76f880742aa743b33e2775c940be9d9c3f2b3b7a6201e2276a"
+        },
+        {
+          "path": "assets/previews/m2_ships/cargo.container.m2.rust.chase.png",
+          "sha256": "1730f00cbf7ddb773ef21d9ad1fc3dbb6a471da9924c7d39425f894de9013933"
+        },
+        {
+          "path": "assets/previews/m2_ships/cargo.container.m2.rust.top.png",
+          "sha256": "1956e4bb05460fdb56453abc0e2ed4b1985fe7776cdcefc19009caf48dabe918"
+        },
+        {
+          "path": "assets/previews/m2_ships/cargo.container.m2.rust.side.png",
+          "sha256": "3c0ae2b39ee76d5d82e6986d9aa59b4372a9cbaac3000000d42456aa0ca4df42"
+        }
+      ],
+      "verification": {
+        "viewer": "not_checked",
+        "device": "not_checked"
+      }
+    },
+    {
+      "asset_id": "ship.concept.11.schuerfer",
+      "category": "ship",
+      "status": "graybox",
+      "design": "v3",
+      "generator": "scripts/blender/v3/build_ships.py",
+      "source": {
+        "path": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
+        "sha256": "7dbf3bbb62a719e1ecd247dc8cf1947194f0b6ec69107854e5266a08fb2f5ced"
+      },
+      "simulation_refs": [
+        "crates/simulation/src/definitions.rs:MINER_HARDPOINTS"
+      ],
+      "license": {
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lods": {
+        "LOD0": {
+          "triangles": 2524,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull",
+            "NP3_Window"
+          ],
+          "bounds": {
+            "min": [
+              -15.859999656677246,
+              -4.599999904632568,
+              -51.20000076293945
+            ],
+            "max": [
+              15.859999656677246,
+              13.559042930603027,
+              58.0
+            ]
+          }
+        },
+        "LOD1": {
+          "triangles": 1596,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull",
+            "NP3_Window"
+          ],
+          "bounds": {
+            "min": [
+              -15.859999656677246,
+              -4.599999904632568,
+              -51.20000076293945
+            ],
+            "max": [
+              15.859999656677246,
+              8.460000038146973,
+              58.0
+            ]
+          }
+        },
+        "LOD2": {
+          "triangles": 1368,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -15.800000190734863,
+              -4.599999904632568,
+              -51.20000076293945
+            ],
+            "max": [
+              15.800000190734863,
+              8.460000038146973,
+              58.0
+            ]
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
+          "bytes": 347332,
+          "sha256": "f0cc27b454a1e80b50004b4d711373eb46f72302a0f7fda2d69eafc711cecc01"
+        },
+        {
+          "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod1.glb",
+          "bytes": 221280,
+          "sha256": "2d033f15826522e840984667e77a1cf13528e8e52f410e88ad1b72f7c3b5fdcf"
+        },
+        {
+          "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod2.glb",
+          "bytes": 192848,
+          "sha256": "4e48b79cfa0d65c696fa15db6ed7843346a78f646a962bd879a9f889992961dd"
+        },
+        {
+          "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer_collision.glb",
+          "bytes": 3576,
+          "sha256": "edd7f050cb2712604a73dcb1a53a9f79896a82f79dcd5c1705e980db22f79b82"
+        }
+      ],
+      "previews": [
+        {
+          "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.three_quarter.png",
+          "sha256": "1cf2ab5a33d22ec95a40a52b32595a2566757ab2705b958b5b331b86e8aaef50"
+        },
+        {
+          "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.chase.png",
+          "sha256": "7c022936315dabb4dc51a339b0e4a68c82a72f720e9d56b254d7d4a791477056"
+        },
+        {
+          "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.top.png",
+          "sha256": "1a3f21efabe4d8ee37ceb5a84187672ff845b3dbe4c5a718da75547247092bb0"
+        },
+        {
+          "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.side.png",
+          "sha256": "bf244daab4294a1a7881cca0f55e1240504a0bf7a1c85e4fa8a5d2320bbd7197"
+        }
+      ],
+      "verification": {
+        "viewer": "not_checked",
+        "device": "not_checked"
+      }
+    },
+    {
+      "asset_id": "ship.m2.hauler",
+      "category": "ship",
+      "status": "graybox",
+      "design": "v3",
+      "generator": "scripts/blender/v3/build_ships.py",
+      "source": {
+        "path": "assets/blender/m2_ships/ship.m2.hauler.blend",
+        "sha256": "94a23a6c6a4456ac202d19b055acee2c67ee48e914c60e4c94dfa110fa3fbd6e"
+      },
+      "simulation_refs": [
+        "crates/simulation/src/definitions.rs:HAULER_HARDPOINTS"
+      ],
+      "license": {
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lods": {
+        "LOD0": {
+          "triangles": 2648,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull",
+            "NP3_Window"
+          ],
+          "bounds": {
+            "min": [
+              -29.875999450683594,
+              -10.0,
+              -86.0
+            ],
+            "max": [
+              29.875999450683594,
+              21.118877410888672,
+              86.75
+            ]
+          }
+        },
+        "LOD1": {
+          "triangles": 2024,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull",
+            "NP3_Window"
+          ],
+          "bounds": {
+            "min": [
+              -29.875999450683594,
+              -10.0,
+              -86.0
+            ],
+            "max": [
+              29.875999450683594,
+              15.199999809265137,
+              86.75
+            ]
+          }
+        },
+        "LOD2": {
+          "triangles": 1032,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -29.222740173339844,
+              -10.0,
+              -86.0
+            ],
+            "max": [
+              29.222740173339844,
+              15.199999809265137,
+              86.75
+            ]
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "assets/runtime/m2_ships/ship.m2.hauler.lod0.glb",
+          "bytes": 339196,
+          "sha256": "b9272669a3f74c09d645308e826d9ed35287fbb2c47df5d0c2c69a297a183002"
+        },
+        {
+          "path": "assets/runtime/m2_ships/ship.m2.hauler.lod1.glb",
+          "bytes": 256248,
+          "sha256": "354ab8e999969df081c9542fc0cbaeae24d89093529ac98b7a31fc6145cd7642"
+        },
+        {
+          "path": "assets/runtime/m2_ships/ship.m2.hauler.lod2.glb",
+          "bytes": 144992,
+          "sha256": "fbc278ae77d1b6ca39fbb6c53ffb673e80b0f7ab0369816d9cddd35967f5818d"
+        },
+        {
+          "path": "assets/runtime/m2_ships/ship.m2.hauler_collision.glb",
+          "bytes": 3500,
+          "sha256": "238c2686c1a492c2c4e55e81f68016c90a9b5d6391fea474407d18e80a509733"
+        }
+      ],
+      "previews": [
+        {
+          "path": "assets/previews/m2_ships/ship.m2.hauler.three_quarter.png",
+          "sha256": "098211c38e5996196b0a6e4562967843b8c2de278775779384ff6001c558f42d"
+        },
+        {
+          "path": "assets/previews/m2_ships/ship.m2.hauler.chase.png",
+          "sha256": "f3d9eb5b3092ccd3b870a10de3f6792be41ba083c25d2e5f4e9f9a933e3902ce"
+        },
+        {
+          "path": "assets/previews/m2_ships/ship.m2.hauler.top.png",
+          "sha256": "56e58d59513540b268f5b01494071f474764bcea93bb323f3d938ec2f77176e8"
+        },
+        {
+          "path": "assets/previews/m2_ships/ship.m2.hauler.side.png",
+          "sha256": "48ff1cdcd4f5623881b17f6ec471b13925e41b9207f65bf72b630cfda3f626ab"
+        }
+      ],
+      "verification": {
+        "viewer": "not_checked",
+        "device": "not_checked"
+      }
+    },
+    {
+      "asset_id": "ship.m2.scout",
+      "category": "ship",
+      "status": "graybox",
+      "design": "v3",
+      "generator": "scripts/blender/v3/build_ships.py",
+      "source": {
+        "path": "assets/blender/scout_capsule/ship.m2.scout.blend",
+        "sha256": "95c01a0188e806f867f5f2b3903737b43324d909d1cec9b35ccff3f07bf2e726"
+      },
+      "simulation_refs": [
+        "crates/simulation/src/definitions.rs:SCOUT_HARDPOINTS"
+      ],
+      "license": {
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lods": {
+        "LOD0": {
+          "triangles": 1168,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -13.0,
+              -1.75,
+              -14.5
+            ],
+            "max": [
+              13.0,
+              3.799999952316284,
+              13.5
+            ]
+          }
+        },
+        "LOD1": {
+          "triangles": 744,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -13.0,
+              -1.75,
+              -14.5
+            ],
+            "max": [
+              13.0,
+              3.799999952316284,
+              13.5
+            ]
+          }
+        },
+        "LOD2": {
+          "triangles": 624,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -13.0,
+              -1.75,
+              -14.5
+            ],
+            "max": [
+              13.0,
+              3.799999952316284,
+              13.5
+            ]
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "assets/runtime/scout_capsule/ship.m2.scout.lod0.glb",
+          "bytes": 160292,
+          "sha256": "da6a805f5796d25b2b620899464fc4720b7852510b6de52366d44e74c2b13de6"
+        },
+        {
+          "path": "assets/runtime/scout_capsule/ship.m2.scout.lod1.glb",
+          "bytes": 104080,
+          "sha256": "64d94be6e3434e33bca964ad5f8a99c1ebec4b18593c9e12820c4ad1a9b5f57d"
+        },
+        {
+          "path": "assets/runtime/scout_capsule/ship.m2.scout.lod2.glb",
+          "bytes": 88668,
+          "sha256": "355a0a8851fe6b4e22e601f5f9b2be9349854db5cc614ce178085dd228c6dbaa"
+        },
+        {
+          "path": "assets/runtime/scout_capsule/ship.m2.scout_collision.glb",
+          "bytes": 3664,
+          "sha256": "211e8ba033809d846c0fb4d7a7339ca4b6a96561d65264551091667055a64e86"
+        }
+      ],
+      "previews": [
+        {
+          "path": "assets/previews/scout_capsule/ship.m2.scout.three_quarter.png",
+          "sha256": "e691ac7c2cc59485bc6acfccf9c681d11a80227d3d54e47ab9eb0105778fa8c7"
+        },
+        {
+          "path": "assets/previews/scout_capsule/ship.m2.scout.chase.png",
+          "sha256": "ff37ee1c2d4d01a389df123cd1c5f82f4ad0e49250ed9fefde806ddb8039b9a6"
+        },
+        {
+          "path": "assets/previews/scout_capsule/ship.m2.scout.top.png",
+          "sha256": "984e72519f7021c014145aebd0b0b0fad3c67c4e9b5412e0b24087d0a515dde0"
+        },
+        {
+          "path": "assets/previews/scout_capsule/ship.m2.scout.side.png",
+          "sha256": "3d10101a565cbc8a2122d4d4f320a81e58af0c5beea751fa39b5910ae33a0cba"
+        }
+      ],
+      "verification": {
+        "viewer": "not_checked",
+        "device": "not_checked"
+      }
+    },
+    {
+      "asset_id": "utility.escape_capsule.large",
+      "category": "utility",
+      "status": "graybox",
+      "design": "v3",
+      "generator": "scripts/blender/v3/build_ships.py",
+      "source": {
+        "path": "assets/blender/escape_capsules/utility.escape_capsule.large.blend",
+        "sha256": "49efc9033643f121abee4346d91fb3ce24d0ff4964966cb2ebc39e74f76b315b"
+      },
+      "simulation_refs": [],
+      "license": {
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lods": {
+        "LOD0": {
+          "triangles": 480,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -3.193000078201294,
+              -1.5499999523162842,
+              -4.900000095367432
+            ],
+            "max": [
+              3.193000078201294,
+              1.4300000667572021,
+              4.948999881744385
+            ]
+          }
+        },
+        "LOD1": {
+          "triangles": 344,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -3.193000078201294,
+              -1.5499999523162842,
+              -4.900000095367432
+            ],
+            "max": [
+              3.193000078201294,
+              1.4300000667572021,
+              4.948999881744385
+            ]
+          }
+        },
+        "LOD2": {
+          "triangles": 248,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -3.193000078201294,
+              -1.5499999523162842,
+              -4.900000095367432
+            ],
+            "max": [
+              3.193000078201294,
+              1.4300000667572021,
+              4.948999881744385
+            ]
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "assets/runtime/escape_capsules/utility.escape_capsule.large.lod0.glb",
+          "bytes": 68588,
+          "sha256": "2415a845be4559570f4a51d0a2279d363683978a6995e5ec34174caa97ba58a7"
+        },
+        {
+          "path": "assets/runtime/escape_capsules/utility.escape_capsule.large.lod1.glb",
+          "bytes": 50968,
+          "sha256": "a262a712d7e39ecaad33ce86f4e8599006943b9920eb7a1bc54a094e9acfffcf"
+        },
+        {
+          "path": "assets/runtime/escape_capsules/utility.escape_capsule.large.lod2.glb",
+          "bytes": 38292,
+          "sha256": "6938e376fa9fa4d3f3499826449aeb102ea9c0ff94cf5eca7b93da402819e8e7"
+        },
+        {
+          "path": "assets/runtime/escape_capsules/utility.escape_capsule.large_collision.glb",
+          "bytes": 1588,
+          "sha256": "39069930a01153f6f3a2cff073f390485eca0840c50c57808ba246a9e7298f21"
+        }
+      ],
+      "previews": [
+        {
+          "path": "assets/previews/escape_capsules/utility.escape_capsule.large.three_quarter.png",
+          "sha256": "fe31b3c8093de878f0e4db41c111f42b37579e0a7dd1a0da033908c03fce04d7"
+        },
+        {
+          "path": "assets/previews/escape_capsules/utility.escape_capsule.large.chase.png",
+          "sha256": "9a1242b86c0adb129feb5ee1694a99961bc47dab0beb9ac971a3870db84be127"
+        },
+        {
+          "path": "assets/previews/escape_capsules/utility.escape_capsule.large.top.png",
+          "sha256": "8f4283b6990d2700876eb7d8e8fefea0a186a10d5cd31d597182c94403202b14"
+        },
+        {
+          "path": "assets/previews/escape_capsules/utility.escape_capsule.large.side.png",
+          "sha256": "0daaaa367d9582042dc5a34f7cd7fa54fdf5ef8ef0383c9d8a4a2bcee50f10ed"
+        }
+      ],
+      "verification": {
+        "viewer": "not_checked",
+        "device": "not_checked"
+      }
+    },
+    {
+      "asset_id": "utility.escape_capsule.medium",
+      "category": "utility",
+      "status": "graybox",
+      "design": "v3",
+      "generator": "scripts/blender/v3/build_ships.py",
+      "source": {
+        "path": "assets/blender/escape_capsules/utility.escape_capsule.medium.blend",
+        "sha256": "3e29d3effebe587f65dcbaef4c4faf5b15582bd843cc4e4805856050f5545c36"
+      },
+      "simulation_refs": [],
+      "license": {
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lods": {
+        "LOD0": {
+          "triangles": 480,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -2.1115000247955322,
+              -1.100000023841858,
+              -3.1500000953674316
+            ],
+            "max": [
+              2.1115000247955322,
+              0.9800000190734863,
+              3.18149995803833
+            ]
+          }
+        },
+        "LOD1": {
+          "triangles": 344,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -2.1115000247955322,
+              -1.100000023841858,
+              -3.1500000953674316
+            ],
+            "max": [
+              2.1115000247955322,
+              0.9800000190734863,
+              3.18149995803833
+            ]
+          }
+        },
+        "LOD2": {
+          "triangles": 248,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -2.1115000247955322,
+              -1.100000023841858,
+              -3.1500000953674316
+            ],
+            "max": [
+              2.1115000247955322,
+              0.9799999594688416,
+              3.18149995803833
+            ]
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "assets/runtime/escape_capsules/utility.escape_capsule.medium.lod0.glb",
+          "bytes": 68596,
+          "sha256": "ec1a570d81efaf9ea8cc2f64de85e9f0bca687ed278f4db9d16ff2681191f895"
+        },
+        {
+          "path": "assets/runtime/escape_capsules/utility.escape_capsule.medium.lod1.glb",
+          "bytes": 50972,
+          "sha256": "5d8a3d9e6e69f9560019bbfd3dc54c6d7b1b620f59e6bf954a4b1f390e37b709"
+        },
+        {
+          "path": "assets/runtime/escape_capsules/utility.escape_capsule.medium.lod2.glb",
+          "bytes": 38296,
+          "sha256": "6da6f8057e4e4a19d67f9c42928a3daffc7a072c5a3cb33d56278d3d60e2fbd7"
+        },
+        {
+          "path": "assets/runtime/escape_capsules/utility.escape_capsule.medium_collision.glb",
+          "bytes": 1588,
+          "sha256": "e32ca9e5db5576b25d3604652ec1a2373fce76ca68d5a537662ec77432950543"
+        }
+      ],
+      "previews": [
+        {
+          "path": "assets/previews/escape_capsules/utility.escape_capsule.medium.three_quarter.png",
+          "sha256": "0c7922ad174b9779548f99966d09005f1b1f99959785ec5d65e0e811da69c35f"
+        },
+        {
+          "path": "assets/previews/escape_capsules/utility.escape_capsule.medium.chase.png",
+          "sha256": "a2b43f8b4cf6a317166b2d3df805763ccc07536bfb40074df89510dd2db796b4"
+        },
+        {
+          "path": "assets/previews/escape_capsules/utility.escape_capsule.medium.top.png",
+          "sha256": "7bac11e2a9152f9a7425747b5046e887e86a4b2c91e28b244335e71abc25626b"
+        },
+        {
+          "path": "assets/previews/escape_capsules/utility.escape_capsule.medium.side.png",
+          "sha256": "68c4572328f81ab2712fe6fe7bb131a871688b2e26ed72bf93aeef07525595b1"
+        }
+      ],
+      "verification": {
+        "viewer": "not_checked",
+        "device": "not_checked"
+      }
+    },
+    {
+      "asset_id": "utility.escape_capsule.scout",
+      "category": "utility",
+      "status": "graybox",
+      "design": "v3",
+      "generator": "scripts/blender/v3/build_ships.py",
+      "source": {
+        "path": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
+        "sha256": "bc4efdeed39ba77836665ab4bb89b60c7b198e7836b890cc946a788fd6898e89"
+      },
+      "simulation_refs": [],
+      "license": {
+        "status": "project_internal_original_procedural",
+        "third_party_assets": []
+      },
+      "lods": {
+        "LOD0": {
+          "triangles": 352,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -1.2799999713897705,
+              -1.4499999284744263,
+              -4.099999904632568
+            ],
+            "max": [
+              1.2799999713897705,
+              0.949999988079071,
+              4.099999904632568
+            ]
+          }
+        },
+        "LOD1": {
+          "triangles": 272,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -1.2799999713897705,
+              -1.4499999284744263,
+              -4.099999904632568
+            ],
+            "max": [
+              1.2799999713897705,
+              0.949999988079071,
+              4.099999904632568
+            ]
+          }
+        },
+        "LOD2": {
+          "triangles": 232,
+          "materials": [
+            "NP3_Engine",
+            "NP3_Hull"
+          ],
+          "bounds": {
+            "min": [
+              -1.2558846473693848,
+              -1.4499999284744263,
+              -4.099999904632568
+            ],
+            "max": [
+              1.2558846473693848,
+              0.949999988079071,
+              4.099999904632568
+            ]
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb",
+          "bytes": 52448,
+          "sha256": "756f366608e67572b743cbf0e32563661ac1a679d2fad8e7bafdf190617e1472"
+        },
+        {
+          "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod1.glb",
+          "bytes": 41976,
+          "sha256": "70b29fc70e30d102d8a6fd672b95c67eee91dfec1d0fe82d9d1f3b97fd109461"
+        },
+        {
+          "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod2.glb",
+          "bytes": 36772,
+          "sha256": "0a078b65b438ad0afe1393ed0bfc34f74ff1635b2497578eddd412a8329fc083"
+        },
+        {
+          "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout_collision.glb",
+          "bytes": 1560,
+          "sha256": "56668a0c82c35d522bbf7f538ec77760c96d70ddfaf128eb8ae01987a31b1d46"
+        }
+      ],
+      "previews": [
+        {
+          "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.three_quarter.png",
+          "sha256": "db86c58cb8a6da94e211238638b4f5aef93eda52ef57e70b67c872daea00df87"
+        },
+        {
+          "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.chase.png",
+          "sha256": "1e9a12a0571f4ff0d1a26b2ec5e6ea29b793e00e330052ea94d9cc9a87428ade"
+        },
+        {
+          "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.top.png",
+          "sha256": "8a290c7342a2110955332a1ae6aca8672a2ec19f54ec7f2eae5c10a1c73be1dd"
+        },
+        {
+          "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.side.png",
+          "sha256": "9df4ab0d720b7c8a859e85bde325c1245a2d008f5cab21c2d5ead52b2bed58c4"
+        }
+      ],
+      "verification": {
+        "viewer": "not_checked",
+        "device": "not_checked"
+      }
+    }
+  ]
+}

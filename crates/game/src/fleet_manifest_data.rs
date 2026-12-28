@@ -1282,13 +1282,13 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
             },
             FleetHardpointMount {
                 id: "hauler_defense_port",
-                local_position: Vec3::new(-29.12, 2.6, 3.9),
+                local_position: Vec3::new(-15.5, 2.6, -52.0),
                 local_rotation: Quat::from_xyzw(0.0, 0.0, FRAC_1_SQRT_2, FRAC_1_SQRT_2),
                 weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb",
             },
             FleetHardpointMount {
                 id: "hauler_defense_stbd",
-                local_position: Vec3::new(29.12, 2.6, 3.9),
+                local_position: Vec3::new(15.5, 2.6, -52.0),
                 local_rotation: Quat::from_xyzw(0.0, 0.0, -FRAC_1_SQRT_2, FRAC_1_SQRT_2),
                 weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb",
             },

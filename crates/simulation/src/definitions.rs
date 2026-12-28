@@ -1387,13 +1387,19 @@ pub static SCOUT_SELF_OCCLUSION: &[LocalAabb] = &[
 ];
 
 pub static HAULER_SELF_OCCLUSION: &[LocalAabb] = &[
-    // Core spine hull below dorsal turret deck (Y <= 12.6)
-    LocalAabb::new(Vec3::new(-17.4, -8.8, -68.0), Vec3::new(17.4, 12.6, 86.0)),
-    // Elevated forward command brow & escape-pod deck ahead of fwd turret
-    LocalAabb::new(Vec3::new(-15.5, 8.0, -66.0), Vec3::new(15.5, 15.2, -39.0)),
-    // Port & starboard cargo pod banks
-    LocalAabb::new(Vec3::new(-28.6, -5.0, -36.0), Vec3::new(-16.4, 7.3, 44.0)),
-    LocalAabb::new(Vec3::new(16.4, -5.0, -36.0), Vec3::new(28.6, 7.3, 44.0)),
+    // Forward command block (carries the side turrets on its walls)
+    LocalAabb::new(Vec3::new(-15.0, -10.0, -86.0), Vec3::new(15.0, 12.4, -38.0)),
+    // Brow, bridge and the two escape capsules ahead of the dorsal turret
+    LocalAabb::new(Vec3::new(-12.8, 12.4, -64.0), Vec3::new(12.8, 15.2, -42.0)),
+    // Spine below the dorsal turret deck (Y <= 12.6)
+    LocalAabb::new(Vec3::new(-8.1, -6.0, -40.0), Vec3::new(8.1, 12.6, 50.0)),
+    // Engine block and the two outboard nacelles
+    LocalAabb::new(Vec3::new(-14.1, -8.8, 48.0), Vec3::new(14.1, 11.0, 86.0)),
+    LocalAabb::new(Vec3::new(-29.8, 5.2, 48.0), Vec3::new(-20.2, 14.8, 84.0)),
+    LocalAabb::new(Vec3::new(20.2, 5.2, 48.0), Vec3::new(29.8, 14.8, 84.0)),
+    // Port & starboard cargo containers
+    LocalAabb::new(Vec3::new(-22.4, -5.0, -36.0), Vec3::new(-10.4, 7.6, 42.0)),
+    LocalAabb::new(Vec3::new(10.4, -5.0, -36.0), Vec3::new(22.4, 7.6, 42.0)),
 ];
 
 pub static MINER_SELF_OCCLUSION: &[LocalAabb] = &[
@@ -1539,7 +1545,7 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "hauler_defense_port",
         hardpoint_type: HardpointType::External,
-        local_position: Vec3::new(-29.12, 2.6, 3.9),
+        local_position: Vec3::new(-15.5, 2.6, -52.0),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::NEG_X,
         accepted_module_types: DEFENSE_TYPES,
@@ -1559,7 +1565,7 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "hauler_defense_stbd",
         hardpoint_type: HardpointType::External,
-        local_position: Vec3::new(29.12, 2.6, 3.9),
+        local_position: Vec3::new(15.5, 2.6, -52.0),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::X,
         accepted_module_types: DEFENSE_TYPES,

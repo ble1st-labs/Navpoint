@@ -7,15 +7,17 @@ All noise, stars, sun, and planet shading are evaluated directly in 3D unit
 sphere directions so there is no horizontal seam and no polar pinching.
 
 Outputs:
-  - assets/runtime/skyboxes/<id>.png (2048x1024 RGBA/RGB PNG)
+  - assets/runtime/skyboxes/<id>.png (4096x2048 RGB PNG)
   - assets/manifest.d/skyboxes/manifest.json (stable IDs, SHA-256, license)
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -24,8 +26,8 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 
-WIDTH = 2048
-HEIGHT = 1024
+WIDTH = 4096
+HEIGHT = 2048
 OUT_DIR = Path("assets/runtime/skyboxes")
 MANIFEST_PATH = Path("assets/manifest.d/skyboxes/manifest.json")
 GENERATOR_SCRIPT = "scripts/generate_skyboxes.py"
@@ -252,7 +254,7 @@ def fbm3d(dirs: np.ndarray, seed: int, octaves: int = 5, base_grid: int = 4) -> 
     norm = 0.0
     for i in range(octaves):
         # Cap lattice size to keep memory reasonable while preserving crisp detail.
-        grid = min(base_grid * (2 ** i), 96)
+        grid = min(base_grid * (2 ** i), 192)
         acc += amp * sample_3d_noise(dirs, grid, seed + i * 31)
         norm += amp
         amp *= 0.52
@@ -264,7 +266,7 @@ def ridged3d(dirs: np.ndarray, seed: int, octaves: int = 4, base_grid: int = 6) 
     amp = 0.5
     norm = 0.0
     for i in range(octaves):
-        grid = min(base_grid * (2 ** i), 96)
+        grid = min(base_grid * (2 ** i), 192)
         n = sample_3d_noise(dirs, grid, seed + i * 37)
         acc += amp * (1.0 - np.abs(2.0 * n - 1.0)) ** 2.2
         norm += amp
@@ -318,7 +320,7 @@ def render_skybox(spec: SkyboxSpec, dirs: np.ndarray) -> np.ndarray:
     rng = np.random.default_rng(spec.seed)
     h, w, _ = dirs.shape
     img = np.zeros((h, w, 3), dtype=np.float32)
-    img += np.array(spec.bg_color, dtype=np.float32)
+    img += np.array(spec.bg_color, dtype=np.float32) * 0.35
 
     # Tilted galactic plane.
     tilt = rng.uniform(-0.65, 0.65)
@@ -327,28 +329,41 @@ def render_skybox(spec: SkyboxSpec, dirs: np.ndarray) -> np.ndarray:
     band_dist = np.abs(np.einsum("ijk,k->ij", dirs, plane_normal))
     band = np.exp(-((band_dist / 0.23) ** 2)).astype(np.float32)
 
-    n1 = fbm3d(dirs, spec.seed + 7, octaves=6, base_grid=4)
-    n2 = fbm3d(dirs, spec.seed + 97, octaves=5, base_grid=6)
-    ridge = ridged3d(dirs, spec.seed + 151, octaves=4, base_grid=6)
-    dust = fbm3d(dirs, spec.seed + 211, octaves=5, base_grid=8)
+    # Domain warp: bend the sample directions so clouds curl instead of blobbing.
+    warp = np.stack(
+        [fbm3d(dirs, spec.seed + 301 + axis * 13, octaves=3, base_grid=4) for axis in range(3)],
+        axis=-1,
+    )
+    warped = normalize(dirs + (warp - 0.5) * 0.9).astype(np.float32)
+    del warp
 
-    nebula_mask_a = np.clip((n1 - 0.33) * 2.35, 0.0, 1.0) ** 1.35
-    nebula_mask_b = np.clip((n2 - 0.37) * 2.55, 0.0, 1.0) ** 1.45
-    filament = np.clip((ridge - 0.42) * 2.4, 0.0, 1.0) ** 1.6
-    lane = np.clip(1.0 - (dust - 0.43) * 2.8, 0.16, 1.0)
+    n1 = fbm3d(warped, spec.seed + 7, octaves=7, base_grid=4)
+    n2 = fbm3d(warped, spec.seed + 97, octaves=6, base_grid=5)
+    ridge = ridged3d(warped, spec.seed + 151, octaves=5, base_grid=6)
+    dust = fbm3d(warped, spec.seed + 211, octaves=6, base_grid=8)
 
-    img += (band * (0.26 + 0.74 * n1) * lane)[..., None] * np.array(spec.band_color, dtype=np.float32) * spec.nebula_strength
-    img += (nebula_mask_a * (0.32 + 0.68 * band) * (0.55 + 0.45 * lane))[..., None] * np.array(spec.nebula_a, dtype=np.float32) * (0.72 * spec.nebula_strength)
-    img += (nebula_mask_b * (0.24 + 0.76 * band))[..., None] * np.array(spec.nebula_b, dtype=np.float32) * (0.54 * spec.nebula_strength)
-    # Bright ionization ridges for extra cosmic structure.
-    ridge_col = (np.array(spec.nebula_a, dtype=np.float32) * 0.45 + np.array(spec.nebula_b, dtype=np.float32) * 0.55)
-    img += (filament * (0.22 + 0.78 * band) * lane)[..., None] * ridge_col * (0.36 * spec.nebula_strength)
+    nebula_mask_a = np.clip((n1 - 0.42) * 3.4, 0.0, 1.0) ** 1.7
+    nebula_mask_b = np.clip((n2 - 0.47) * 3.6, 0.0, 1.0) ** 1.8
+    filament = np.clip((ridge - 0.50) * 3.0, 0.0, 1.0) ** 2.0
+    lane = np.clip(1.0 - (dust - 0.47) * 4.2, 0.06, 1.0)
+
+    img += (band * n1 * lane * 0.55)[..., None] * np.array(spec.band_color, dtype=np.float32) * spec.nebula_strength
+    img += (nebula_mask_a * (0.35 + 0.65 * band) * lane)[..., None] * np.array(spec.nebula_a, dtype=np.float32) * (1.15 * spec.nebula_strength)
+    # Second hue is pushed towards its complement so both cloud layers separate.
+    second = np.array(spec.nebula_b, dtype=np.float32)[[2, 0, 1]] * 0.45 + np.array(spec.nebula_b, dtype=np.float32) * 0.55
+    img += (nebula_mask_b * (0.30 + 0.70 * band) * (0.4 + 0.6 * lane))[..., None] * second * (0.95 * spec.nebula_strength)
+    ridge_col = np.array(spec.nebula_b, dtype=np.float32) * 0.6 + 0.4
+    img += (filament * nebula_mask_a * lane)[..., None] * ridge_col * (0.85 * spec.nebula_strength)
 
     # Stars behind sun/planet.
     add_starfield(img, rng, spec.star_density)
 
-    # Distant starlight sun disc + corona.
-    sun_dir = normalize(np.array(spec.sun_dir, dtype=np.float32))
+    # Distant starlight sun disc + corona.  Planet skies move the sun to the
+    # side (same left/right as specified) so the planet shows a lit day side.
+    sun = spec.sun_dir
+    if spec.planet is not None:
+        sun = (math.copysign(0.92, sun[0]), sun[1], 0.12)
+    sun_dir = normalize(np.array(sun, dtype=np.float32))
     sun_dot = np.clip(np.einsum("ijk,k->ij", dirs, sun_dir), -1.0, 1.0)
     sun_corona = np.exp(-((1.0 - sun_dot) / 0.008)) * 0.45 + np.exp(-((1.0 - sun_dot) / 0.0005)) * 1.4
     sun_disc = np.clip((sun_dot - 0.99945) / 0.00035, 0.0, 1.0) ** 2 * 3.0
@@ -522,33 +537,41 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def render_one(spec: SkyboxSpec) -> dict:
+    out_path = OUT_DIR / spec.filename
+    pixels = render_skybox(spec, sphere_directions(WIDTH, HEIGHT))
+    Image.fromarray(pixels, mode="RGB").save(out_path, format="PNG", compress_level=9)
+    return {
+        "id": spec.asset_id,
+        "path": out_path.as_posix(),
+        "category": "close_planet" if spec.planet is not None else "nebula_only",
+        "format": "equirectangular_png",
+        "width": WIDTH,
+        "height": HEIGHT,
+        "bytes": out_path.stat().st_size,
+        "sha256": sha256_file(out_path),
+        "seed": spec.seed,
+        "source": GENERATOR_SCRIPT,
+        "license": "CC0-1.0",
+    }
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--jobs", type=int, default=1, help="parallel worker processes (~2 GB RAM each)")
+    parser.add_argument("--only", nargs="*", help="render only these file names; skips the manifest")
+    args = parser.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
-    dirs = sphere_directions(WIDTH, HEIGHT)
+    specs = [s for s in SKYBOX_SPECS if not args.only or s.filename in args.only]
 
     entries = []
-    for index, spec in enumerate(SKYBOX_SPECS, start=1):
-        out_path = OUT_DIR / spec.filename
-        pixels = render_skybox(spec, dirs)
-        Image.fromarray(pixels, mode="RGB").save(out_path, format="PNG", optimize=True)
-        size = out_path.stat().st_size
-        digest = sha256_file(out_path)
-        category = "close_planet" if spec.planet is not None else "nebula_only"
-        print(f"[{index:02d}/{len(SKYBOX_SPECS)}] {spec.filename} ({category}) - {size / 1024:.1f} KiB")
-        entries.append({
-            "id": spec.asset_id,
-            "path": str(out_path).replace("\\", "/"),
-            "category": category,
-            "format": "equirectangular_png",
-            "width": WIDTH,
-            "height": HEIGHT,
-            "bytes": size,
-            "sha256": digest,
-            "seed": spec.seed,
-            "source": GENERATOR_SCRIPT,
-            "license": "CC0-1.0",
-        })
+    with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+        for index, entry in enumerate(pool.map(render_one, specs), start=1):
+            entries.append(entry)
+            print(f"[{index:02d}/{len(specs)}] {entry['path']} - {entry['bytes'] / 1024:.1f} KiB", flush=True)
+    if args.only:
+        return
 
     manifest = {
         "schema_version": 1,

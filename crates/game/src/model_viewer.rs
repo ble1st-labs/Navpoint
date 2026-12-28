@@ -233,6 +233,8 @@ pub(crate) enum ViewerRequest {
     Next,
     ZoomIn,
     ZoomOut,
+    ToggleContainers,
+    ToggleCapsules,
 }
 
 #[derive(Resource, Default)]
@@ -281,6 +283,20 @@ struct ViewerErrorText;
 #[derive(Component)]
 struct ViewerConceptWarning;
 
+/// Jettison button, shown only for ships with external containers.
+#[derive(Component)]
+struct ViewerContainerButton;
+
+#[derive(Component)]
+struct ViewerContainerLabel;
+
+/// Cockpit/capsule eject button, shown for every ship.
+#[derive(Component)]
+struct ViewerCapsuleButton;
+
+#[derive(Component)]
+struct ViewerCapsuleLabel;
+
 #[derive(Component)]
 struct ViewerScaledText(f32);
 
@@ -310,6 +326,8 @@ impl Plugin for ModelViewerPlugin {
                     sync_viewer_visibility,
                     update_viewer_metadata,
                     update_viewer_buttons,
+                    update_container_button,
+                    update_capsule_button,
                 )
                     .chain(),
             );
@@ -418,6 +436,155 @@ fn edge_button(request: ViewerRequest, label: &str, left: bool, scale: f32) -> i
         BackgroundColor(BUTTON),
         children![text(label, 30.0, scale, TEXT, Justify::Center)],
     )
+}
+
+fn container_button(scale: f32) -> impl Bundle {
+    (
+        ViewerContainerButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::ToggleContainers),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(96.0 * scale),
+            right: px(16.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![(
+            ViewerContainerLabel,
+            text("Container abwerfen", 18.0, scale, TEXT, Justify::Center)
+        )],
+    )
+}
+
+fn capsule_button(scale: f32) -> impl Bundle {
+    (
+        ViewerCapsuleButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::ToggleCapsules),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(168.0 * scale),
+            right: px(16.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![(
+            ViewerCapsuleLabel,
+            text("Cockpit auswerfen", 18.0, scale, TEXT, Justify::Center)
+        )],
+    )
+}
+
+/// Show the eject button for ships and keep its label current.
+fn update_capsule_button(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let state = world.resource::<ModelViewerState>();
+    let state_id = state.selected_entry().id;
+    let is_ship = state.selected_entry().category == ModelCategory::Ship;
+    let Some(root) = state.root else {
+        return;
+    };
+    let display = if is_ship {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    let cockpit = crate::escape_capsules::capsule_slots(state_id).len() == 1;
+    let launched = crate::escape_capsules::is_launched(world, root);
+    let label = match (cockpit, launched) {
+        (true, false) => "Cockpit auswerfen",
+        (true, true) => "Cockpit andocken",
+        (false, false) => "Kapseln auswerfen",
+        (false, true) => "Kapseln andocken",
+    };
+    for mut node in world
+        .query_filtered::<&mut Node, With<ViewerCapsuleButton>>()
+        .iter_mut(world)
+    {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+    for mut text in world
+        .query_filtered::<&mut Text, With<ViewerCapsuleLabel>>()
+        .iter_mut(world)
+    {
+        if text.0 != label {
+            text.0 = label.to_string();
+        }
+    }
+}
+
+/// Show the jettison button for the hauler and keep its label current.
+fn update_container_button(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let Some(root) = world.resource::<ModelViewerState>().root else {
+        return;
+    };
+    let has_containers = world
+        .get::<crate::cargo_containers::CargoContainersAttached>(root)
+        .is_some();
+    let display = if has_containers {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    let label = if crate::cargo_containers::is_jettisoned(world, root) {
+        "Container andocken"
+    } else {
+        "Container abwerfen"
+    };
+    for mut node in world
+        .query_filtered::<&mut Node, With<ViewerContainerButton>>()
+        .iter_mut(world)
+    {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+    for mut text in world
+        .query_filtered::<&mut Text, With<ViewerContainerLabel>>()
+        .iter_mut(world)
+    {
+        if text.0 != label {
+            text.0 = label.to_string();
+        }
+    }
 }
 
 fn back_button(scale: f32) -> impl Bundle {
@@ -533,6 +700,8 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
                 ],
             ),
             back_button(scale),
+            container_button(scale),
+            capsule_button(scale),
             edge_button(ViewerRequest::Previous, "<", true, scale),
             edge_button(ViewerRequest::Next, ">", false, scale),
             (
@@ -625,6 +794,18 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
             ViewerRequest::ZoomOut => {
                 if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
                     state.camera.zoom(ZOOM_OUT_FACTOR);
+                }
+                Ok(())
+            }
+            ViewerRequest::ToggleCapsules => {
+                if let Some(root) = world.resource::<ModelViewerState>().root {
+                    crate::escape_capsules::toggle_capsules(world, root);
+                }
+                Ok(())
+            }
+            ViewerRequest::ToggleContainers => {
+                if let Some(root) = world.resource::<ModelViewerState>().root {
+                    crate::cargo_containers::toggle_jettison(world, root);
                 }
                 Ok(())
             }

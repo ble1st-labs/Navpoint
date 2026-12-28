@@ -1,6 +1,8 @@
 mod actions;
+mod cargo_containers;
 mod combat_beams;
 mod controls;
+mod escape_capsules;
 mod fleet_assets;
 mod fleet_manifest_data;
 mod hardpoint_view;
@@ -21,6 +23,7 @@ mod settings;
 mod settings_store;
 mod shield_view;
 mod skybox;
+mod thrusters;
 mod weapon_assets;
 mod zoom;
 
@@ -165,6 +168,9 @@ pub fn main() {
                     skybox::sync_sector_skybox.run_if(screens::in_sector),
                     models::sync_models.run_if(screens::in_sector),
                     fleet_assets::sync_fleet_assets.run_if(screens::in_sector_or_viewer),
+                    cargo_containers::attach_cargo_containers.run_if(screens::in_sector_or_viewer),
+                    cargo_containers::animate_jettisoned_containers
+                        .run_if(screens::in_sector_or_viewer),
                     scout_asset::sync_scout_model.run_if(screens::in_sector),
                     scout_asset::sync_scout_lods.run_if(screens::in_sector),
                     miner_asset::sync_miner_model.run_if(screens::in_sector),
@@ -174,6 +180,15 @@ pub fn main() {
                     hardpoint_view::sync_aim_pivots.run_if(screens::in_sector),
                     weapon_assets::sync_articulated_turrets.run_if(screens::in_sector),
                     models::sync_escape_pod_visuals.run_if(screens::in_sector),
+                    (
+                        escape_capsules::attach_escape_capsules
+                            .run_if(screens::in_sector_or_viewer),
+                        escape_capsules::launch_ejected_capsules.run_if(screens::in_sector),
+                        escape_capsules::animate_capsules.run_if(screens::in_sector_or_viewer),
+                        thrusters::emit_puffs.run_if(screens::in_sector_or_viewer),
+                        thrusters::animate_puffs.run_if(screens::in_sector_or_viewer),
+                    )
+                        .chain(),
                 )
                     .chain(),
                 (
@@ -457,10 +472,18 @@ fn log_events(world: &mut World) {
                 {
                     targets.selected = None;
                 }
+                let player = world.get::<PlayerShip>(ship).is_some();
                 world.init_resource::<actions::CommandFeedback>();
                 let mut feedback = world.resource_mut::<actions::CommandFeedback>();
                 feedback.last_error = None;
-                feedback.last_result = Some("EJECT OK - NPC commands disabled".to_string());
+                feedback.last_result = Some(
+                    if player {
+                        "SCHIFF VERLOREN - in der Rettungskapsel (F9 laedt)"
+                    } else {
+                        "EJECT OK - NPC commands disabled"
+                    }
+                    .to_string(),
+                );
             }
             navpoint_simulation::SimulationEvent::EscapePodEjectionFailed { ship, error } => {
                 bevy::log::error!(

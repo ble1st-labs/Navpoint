@@ -55,6 +55,47 @@ fn ship_reaching_zero_hull_in_game_mode_ejects_escape_pod() {
 }
 
 #[test]
+fn destroyed_player_ship_leaves_in_its_escape_pod_and_drifts() {
+    let mut world = World::new();
+    spawn_game_sector(&mut world);
+    let sector = world.resource::<TestSector>().clone();
+    let shot = PendingShot {
+        source: WeaponSource::Ship,
+        owner: sector.npcs[0],
+        target: sector.player,
+        hardpoint_index: 0,
+        weapon_id: "fixed_pulse",
+        damage: 9999.0,
+        muzzle_position: Vec3::ZERO,
+        direction: Vec3::NEG_Z,
+    };
+    apply_volley(&mut world, &[shot]);
+    assert!(world.get::<EscapePodEjected>(sector.player).is_some());
+
+    let before = world.get::<Position>(sector.player).unwrap().0;
+    world.resource_mut::<ControlInput>().throttle = 1.0;
+    step(&mut world);
+    let moved = world.get::<Position>(sector.player).unwrap().0 - before;
+    assert!(
+        moved.abs_diff_eq(Vec3::Y * ESCAPE_POD_SPEED * FIXED_DELTA_SECONDS, 1e-4),
+        "{moved}"
+    );
+
+    for _ in 1..ESCAPE_POD_DRIFT_TICKS {
+        step(&mut world);
+    }
+    let resting = world.get::<Position>(sector.player).unwrap().0;
+    let drifted = (resting - before).y;
+    // 7 s at full speed, then 3 s braking at half the average speed.
+    assert!((drifted - ESCAPE_POD_SPEED * 8.5).abs() < 0.1, "{drifted}");
+    assert_eq!(world.get::<Velocity>(sector.player).unwrap().0, Vec3::ZERO);
+    for _ in 0..60 {
+        step(&mut world);
+    }
+    assert_eq!(world.get::<Position>(sector.player).unwrap().0, resting);
+}
+
+#[test]
 fn station_reaching_zero_hull_in_game_mode_is_destroyed_and_despawned() {
     let mut world = World::new();
     spawn_game_sector(&mut world);

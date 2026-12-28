@@ -62,6 +62,8 @@ Die äußere Form bleibt schiffs- und familienspezifisch: **gemeinsame Schnittst
 
 ## 5. Implementierter Prototyp und spielmechanische Grenze
 
+**Stand v3:** Die Simulation lässt bei Zerstörung auch das Spielerschiff in die Kapsel wechseln; die Kapsel driftet `600` Schritte (`10 s`) nach `+Y`, bremst in den letzten `180` Schritten per Gegenschub ab und hält dann ihre Position. Die App lädt für Scout (Cockpit), Schürfer (`2× medium`) und Holk (`2× large` neben der Brücke) die Kapsel-GLBs, lässt den Rumpf als reines Darstellungs-Wrack zurück und zeigt Schubdüsen-Partikel. Der Modellviewer hat für jedes Schiff einen Auswurfknopf; nicht neu gebaute Schiffe nutzen Platzhalter-Positionen. Der Kapselzustand wird nicht gespeichert. Die folgenden Absätze beschreiben den früheren NPC-Prototyp.
+
 Der reale `spawn_game_sector` bestückt das Spielerschiff jetzt mit `SCOUT_SHIP_CLASS`; `spawn_test_sector` und die NPC-Regressionen bleiben unverändert. In der App löst **X** oder **EJECT X** die Ejection ausschließlich beim aktuell ausgewählten `NpcShip` aus. Spieler, Stationen und bereits ausgejectete NPCs werden lokal abgelehnt. Der separate `EscapePodRequestQueue`-Request wird zu Beginn von `navpoint_simulation::step` vor den übrigen Kommandos verarbeitet.
 
 Bei Erfolg wird **dieselbe Entität** mit `EscapePodEjected` markiert, statt ein NPC zu despawnen und eine neue Kapsel-Entität zu erzeugen:

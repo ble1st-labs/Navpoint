@@ -1062,7 +1062,7 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
         }
 
         // In live game mode, reaching 0 hull triggers real destruction:
-        // NPC ships eject their escape pod (hull & hardpoints vanish);
+        // player and NPC ships abandon into their escape pod;
         // stations are destroyed and despawned from the sector.
         let game_mode = world
             .get_resource::<crate::GameStockMode>()
@@ -1070,8 +1070,7 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
         if game_mode && new_hull <= 0.0 {
             if is_ship {
                 if world.get::<crate::EscapePodEjected>(target).is_none()
-                    && world.get::<crate::NpcShip>(target).is_some()
-                    && crate::escape_pods::eject_escape_pod(world, target).is_ok()
+                    && crate::escape_pods::abandon_ship(world, target).is_ok()
                 {
                     if let Some(mut beams) = world.get_mut::<crate::MiningBeams>(target) {
                         beams.beams.clear();

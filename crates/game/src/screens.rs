@@ -269,6 +269,7 @@ type SectorVisibilityFilter = Or<(
     With<ShowroomShip>,
     With<JumpGate>,
     With<Asteroid>,
+    With<crate::escape_capsules::Wreck>,
 )>;
 
 /// Hide the complete sector hierarchy outside the sector screen.  Hardpoint
