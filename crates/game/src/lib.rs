@@ -1,5 +1,6 @@
 mod actions;
 mod cargo_containers;
+mod cargo_panel;
 mod combat_beams;
 mod controls;
 mod escape_capsules;
@@ -15,6 +16,7 @@ mod mining_view;
 pub mod model_catalog;
 pub mod model_viewer;
 mod models;
+mod projectors;
 mod rcs;
 mod save_load;
 mod scout_asset;
@@ -70,6 +72,7 @@ impl Plugin for InputPipelinePlugin {
                 actions::process_action_requests,
                 controls::read_input,
                 controls::read_thruster_keys,
+                cargo_containers::read_cargo_key,
                 model_viewer::read_keyboard_input,
                 model_viewer::sync_viewer_camera,
             )
@@ -153,6 +156,7 @@ pub fn main() {
         .add_plugins(zoom::CameraZoomPlugin)
         .add_plugins(InputPipelinePlugin)
         .add_plugins(hud::HudPlugin)
+        .add_plugins(cargo_panel::CargoPanelPlugin)
         .add_plugins(hardpoint_view::HardpointViewPlugin)
         .init_resource::<combat_beams::PendingWeaponBeams>()
         .init_resource::<combat_beams::ActiveCombatBeams>()
@@ -171,9 +175,17 @@ pub fn main() {
                     skybox::sync_sector_skybox.run_if(screens::in_sector),
                     models::sync_models.run_if(screens::in_sector),
                     fleet_assets::sync_fleet_assets.run_if(screens::in_sector_or_viewer),
-                    cargo_containers::attach_cargo_containers.run_if(screens::in_sector_or_viewer),
-                    cargo_containers::animate_jettisoned_containers
-                        .run_if(screens::in_sector_or_viewer),
+                    (
+                        cargo_containers::attach_cargo_containers
+                            .run_if(screens::in_sector_or_viewer),
+                        cargo_containers::sync_player_containers.run_if(screens::in_sector),
+                        cargo_containers::animate_viewer_containers
+                            .run_if(screens::in_sector_or_viewer),
+                        cargo_containers::emit_container_puffs.run_if(screens::in_sector_or_viewer),
+                        cargo_containers::draw_tractor_beams.run_if(screens::in_sector_or_viewer),
+                        projectors::attach_projectors.run_if(screens::in_sector_or_viewer),
+                        projectors::animate_projectors.run_if(screens::in_sector_or_viewer),
+                    ),
                     scout_asset::sync_scout_model.run_if(screens::in_sector),
                     scout_asset::sync_scout_lods.run_if(screens::in_sector),
                     miner_asset::sync_miner_model.run_if(screens::in_sector),

@@ -729,7 +729,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "construction_ships/ship.concept.01.werft.lod2.glb",
         length: 126.0,
         width: 60.0,
-        height: 24.3204,
+        height: 32.7704,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.01.werft.T.0",

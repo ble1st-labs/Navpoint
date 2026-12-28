@@ -256,6 +256,46 @@ class Ship:
                     self.cyl("RcsNozzle", (side * x + dx * size * 0.85, y + dy * size * 0.85, z + dz * size * 0.85),
                              size * 0.42, size * 0.3, "dark", axis=axis)
 
+    def niche(self, targets, centre, size, opening):
+        """Recess a container berth: cut `targets`, then line, frame and clamp it.
+        `centre` and `size` are the container's, `opening` the hull face's y."""
+        x, y, z = centre
+        w, h, length = size
+        ceiling = y + h / 2 + 0.2
+        cutter_name = f"{self.lod}__Cutter"
+        cutter = components.box(cutter_name, (x, (ceiling + y - h) / 2, z), (w + 0.6, ceiling - y + h, length + 0.4),
+                                self.materials["hull"], self.collections[self.lod], self.root,
+                                self.asset_id, self.lod)
+        for target in targets:
+            modifier = target.modifiers.new("Niche", "BOOLEAN")
+            modifier.operation = "DIFFERENCE"
+            modifier.solver = "EXACT"
+            modifier.object = cutter
+            target.modifiers.move(len(target.modifiers) - 1, 0)
+            bpy.context.view_layer.objects.active = target
+            bpy.ops.object.modifier_apply(modifier=modifier.name)
+        bpy.data.objects.remove(cutter)
+        self.box("BayCeiling", (x, ceiling - 0.08, z), (w + 0.6, 0.14, length + 0.4), "dark")
+        for side in (-1, 1):
+            self.box("BayRail", (x + side * (w / 2 + 0.5), opening - 0.06, z), (0.45, 0.3, length + 1.4), "accent")
+            self.box("BayEnd", (x, opening - 0.06, z + side * (length / 2 + 0.48)), (w + 0.55, 0.3, 0.5), "accent")
+        if self.lod == "LOD2":
+            return
+        for side in (-1, 1):
+            for end in (-1, 1):
+                self.box("BayClamp", (x + side * (w / 2 + 0.16), (ceiling + y) / 2, z + end * length * 0.3),
+                         (0.24, ceiling - y, 0.6), "dark")
+
+    def projectors(self, rig):
+        """Flush sockets of the tractor projectors; flaps and lens are drawn by
+        crates/game/src/projectors.rs."""
+        for projector in RIGS[rig]["projectors"]:
+            position, facing, radius = projector["at"], projector["facing"], projector["radius"]
+            axis = "XYZ"[[abs(v) for v in facing].index(1)]
+            at = lambda lift: tuple(p + f * lift for p, f in zip(position, facing))
+            self.cyl("ProjectorRim", at(0.04), radius * 1.3, 0.24, "accent", axis=axis, segments=8)
+            self.cyl("ProjectorSocket", at(0.1), radius, 0.28, "dark", axis=axis, segments=8)
+
     def collision(self, boxes):
         self.lod = "LOD0"
         for center, size in boxes:
@@ -263,14 +303,20 @@ class Ship:
 
 
 # --------------------------------------------------------------------------- ships
+RIGS = json.loads((ROOT / "assets/container_rigs.json").read_text())
+SMALL_BOX = (4.0, 3.6, 8.0)
+
+
 def scout(s: Ship):
     """Lotse (28 u): arrowhead hull, two outboard nacelles with open slots."""
     detail = s.lod == "LOD0"
     hull = [(-14.5, 0.25, -0.75, -0.25, 0.1), (-9.0, 1.7, -1.2, 0.55, 0.45),
             (-2.0, 3.2, -1.4, 1.25, 0.7), (6.0, 3.0, -1.4, 1.25, 0.7), (11.5, 2.1, -0.9, 1.0, 0.5)]
-    s.loft("Hull", hull)
-    s.loft("Belly", [(-10.0, 0.6, -1.5, -0.9, 0.2), (-2.0, 2.2, -1.75, -1.2, 0.2),
-                     (9.0, 1.8, -1.75, -1.1, 0.2)], "second")
+    body = s.loft("Hull", hull)
+    belly = s.loft("Belly", [(-10.0, 0.6, -1.5, -0.9, 0.2), (-2.0, 2.2, -1.75, -1.2, 0.2),
+                             (9.0, 1.8, -1.75, -1.1, 0.2)], "second")
+    s.niche([body, belly], RIGS["scout"]["berths"][0], SMALL_BOX, -1.45)
+    s.projectors("scout")
     for side in (-1, 1):
         s.plate("Strake", [(side * 1.2, -8.0), (side * 3.4, -1.0), (side * 2.8, -1.0)], 0.05, 0.45, "second")
         s.plate("Pylon", [(side * 2.6, -0.5), (side * 8.2, 5.0), (side * 8.2, 8.6), (side * 2.6, 6.4)],
@@ -307,8 +353,11 @@ def miner(s: Ship):
     detail = s.lod == "LOD0"
     core = [(-33.0, 5.0, -2.5, 4.6, 1.2), (-27.0, 6.6, -3.5, 5.5, 1.4), (10.0, 6.6, -3.5, 5.5, 1.4),
             (34.0, 7.0, -3.5, 5.0, 1.4), (47.0, 6.0, -2.5, 4.0, 1.2)]
-    s.loft("Core", core)
-    s.loft("Keel", [(-24.0, 3.0, -4.6, -3.0, 0.6), (38.0, 3.8, -4.6, -3.0, 0.6)], "dark")
+    body = s.loft("Core", core)
+    keel = s.loft("Keel", [(-24.0, 3.0, -4.6, -3.0, 0.6), (38.0, 3.8, -4.6, -3.0, 0.6)], "dark")
+    for berth in RIGS["miner"]["berths"]:
+        s.niche([body, keel], berth, SMALL_BOX, -4.55)
+    s.projectors("miner")
     for side in (-1, 1):
         cx = side * 11.8
         arm = [(-49.0, 1.9, -0.6, 3.0, 0.6, side * 11.2), (-40.0, 3.6, -2.0, 4.1, 0.9, cx),
@@ -432,6 +481,17 @@ def rescue_capsule(length, width, height):
     return build_capsule
 
 
+def small_container(s: Ship):
+    """Jettisonable 8 u cargo pod for small ships, 4 u wide and 3.6 u high."""
+    s.loft("Container", [(-4.0, 1.5, -1.4, 1.4, 0.4), (-3.5, 2.0, -1.8, 1.8, 0.5),
+                         (3.5, 2.0, -1.8, 1.8, 0.5), (4.0, 1.5, -1.4, 1.4, 0.4)], "hull")
+    if s.lod != "LOD2":
+        for z in (-2.4, 2.4):
+            s.box("Band", (0.0, 0.0, z), (4.08, 3.68, 0.5), "dark")
+        s.box("Label", (0.0, 1.82, 0.0), (2.2, 0.1, 2.6), "accent")
+    s.collision([((0, 0, 0), (4.0, 3.6, 8.0))])
+
+
 def hauler(s: Ship):
     """Holk (172 u): command block, slim spine, six jettisonable containers."""
     detail = s.lod == "LOD0"
@@ -472,9 +532,16 @@ def hauler(s: Ship):
         for z in CONTAINER_Z:
             for strut in (-6.0, 6.0):
                 s.box("Clamp", (side * 9.4, 1.0, z + strut), (3.0, 1.6, 1.8), "dark")
+        # Frame: two strips and four ribs cover two thirds of each container.
+        for y, h in ((8.2, 1.2), (-5.9, 1.2)):
+            s.box("BayStrip", (side * 13.1, y, 3.5), (10.2, h, 83.0), "second")
+            s.box("BayLip", (side * 18.35, y, 3.5), (0.35, h * 0.6, 83.0), "accent")
+        for z, depth in ((-37.2, 1.7), (-10.5, 2.4), (16.5, 2.4), (43.8, 2.4)):
+            s.box("BayRib", (side * 13.1, 1.15, z), (10.2, 13.0, depth), "second")
         # Side defence turrets sit on the command block, never on cargo.
         s.cyl("SideTurretRing", (side * 15.2, 2.6, -52.0), 3.0, 0.6, "dark", axis="X")
     s.rcs((15.2, -2.0, -58.0), (14.2, -2.0, 70.0), 1.6)
+    s.projectors("hauler")
     # Engine block and the separated nacelles.
     stern = [(48.0, 9.0, -7.0, 10.0, 2.0), (56.0, 14.0, -8.8, 11.0, 3.0), (76.0, 14.0, -8.8, 11.0, 3.0),
              (84.0, 10.0, -6.0, 8.0, 2.0)]
@@ -562,6 +629,17 @@ def werft(s: Ship):
         for z, y in ((-32.0, 4.9), (19.0, 6.1)):
             s.cyl("ArmSocket", (side * 12.0, y, z), 1.6, 0.6, "dark", axis="Y", segments=8)
     s.rcs((20.6, -1.6, -30.0), (21.0, -1.6, 19.0), 1.4)
+    for side in (-1, 1):
+        s.loft("BaySkirt", [(-19.0, 1.0, -13.0, -8.8, 0.3, side * 14.5), (-16.0, 1.1, -17.4, -8.8, 0.3, side * 14.5),
+                            (6.0, 1.1, -17.4, -8.8, 0.3, side * 14.5), (9.0, 1.0, -13.0, -8.8, 0.3, side * 14.5)],
+               "second")
+        s.box("BayLip", (side * 14.5, -17.5, -5.0), (1.2, 0.3, 21.0), "accent")
+    s.box("BayKeel", (0.0, -13.3, -5.0), (1.6, 8.6, 22.0), "second")
+    if s.lod != "LOD2":
+        for x in (-13.1, -1.1, 1.1, 13.1):
+            for z in (-12.0, 2.0):
+                s.box("BayClamp", (x, -12.8, z), (0.5, 7.4, 1.0), "dark")
+    s.projectors("amboss")
     # Low, streamlined control deck on the stern.
     s.loft("DeckBase", [(18.0, 3.4, 5.6, 8.6, 0.6), (24.0, 5.0, 6.6, 9.2, 0.8), (36.0, 3.4, 6.6, 8.8, 0.8)],
            "second")
@@ -588,6 +666,7 @@ SHIPS = {
                        rescue_capsule(6.3, 4.1, 1.8), None),
     "capsule_large": ("utility.escape_capsule.large", "escape_capsules", "#B4492F",
                       rescue_capsule(9.8, 6.2, 2.7), None),
+    "container_small": ("cargo.container.v3.small", "m2_ships", "#D9A521", small_container, None),
     "container_light": ("cargo.container.m2.light", "m2_ships", "#B4492F", container("hull"), None),
     "container_rust": ("cargo.container.m2.rust", "m2_ships", "#B4492F", container("accent"), None),
 }

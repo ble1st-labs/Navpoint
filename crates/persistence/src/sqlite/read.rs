@@ -400,6 +400,7 @@ fn read_ship(
         cargo,
         energy,
         motion: crate::motion::MotionSnapshot::read(save, entity_id)?,
+        containers: crate::motion::ContainerSnapshot::read(save, entity_id)?,
     })
 }
 

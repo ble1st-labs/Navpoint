@@ -15,8 +15,9 @@ use crate::{
 };
 use bevy::{input::mouse::MouseButton, prelude::*, ui_widgets::Activate};
 use navpoint_simulation::{
-    Asteroid, ControlInput, EscapePodRequestQueue, Heading, JumpGate, NpcShip, PlayerShip,
-    Position, ShipControlInput, ShowroomShip, Station, TestSector, spawn_game_sector,
+    Asteroid, CargoHold, ControlInput, EscapePodRequestQueue, FOOD_CARGO, Heading, JumpGate,
+    NpcShip, ORE_CARGO, PlayerShip, Position, ShipControlInput, ShowroomShip, Station, TestSector,
+    recompute_ship_derived, spawn_game_sector,
 };
 
 /// The top-level application state.  `MainMenu` is the default so constructing
@@ -158,6 +159,7 @@ pub(crate) fn apply_screen_request(world: &mut World) {
 
 fn initialize_sector(world: &mut World) {
     spawn_game_sector(world);
+    load_starting_cargo(world);
     // 3 stationary test ships ahead of the Scout spawn (-180, 0, 140) so
     // 360° shield absorption, collapse, recharge, and turret fire can be tested.
     navpoint_simulation::spawn_stationary_target_npc(
@@ -178,6 +180,19 @@ fn initialize_sector(world: &mut World) {
     // Visuals and hardpoint views are presented by `present_sector` on the
     // first in-sector frame (the simulation bumped SectorGeneration).
     logging::log_sector_initialized(world);
+}
+
+/// Fills the scout's hull (110) and puts 10 volume into its container, so that
+/// the cargo rule can be tried right away.
+fn load_starting_cargo(world: &mut World) {
+    let player = world.resource::<TestSector>().player;
+    if let Some(mut cargo) = world.get_mut::<CargoHold>(player) {
+        let loaded = cargo
+            .add(&FOOD_CARGO, 110.0)
+            .and_then(|()| cargo.add(&ORE_CARGO, 5.0));
+        debug_assert!(loaded.is_ok(), "starting load must fit the scout");
+    }
+    recompute_ship_derived(world, player);
 }
 
 /// Clear latched input without resetting the sector or discarding legitimate

@@ -10,7 +10,7 @@
 - **Verbindliche Rettungskapsel- & Max-Crew-Regel:** Bei Kleinschiffen (`1.0×`, Max-Crew `1–2`) ist das Cockpit selbst die individuelle Rettungskapsel. Alle größeren Schiffe verwenden **standardisierte, separate konisch-oktogonale Rettungskapseln im Star-Wars-Escape-Pod-Stil** (`utility.escape_capsule.medium` mit `8` Plätzen und `utility.escape_capsule.large` mit `16` Plätze in Gruppe `escape_capsules`), bündig im Rumpf abseits der festen Brücke integriert. Jedes Schiff trägt immer mindestens so viele Kapseln, dass `Kapselanzahl × Plätze >= Max-Crew` erfüllt ist (`1×` bis `6×` pro Schiff). Angedockt und nach der Trennung bleibt jeweils eine geschlossene Hülle bestehen; Details stehen in Abschnitt 4.7 und [Rettungskapseln](docs/escape-capsules.md).
 - **Verbindliche Detail-Entscheidung:** Drei Stufen: 3–5 Hauptmassen; Fasen, Gondeln, Container und Einzüge als Geometrie; Panelfugen und Luken im gemeinsamen Trimsheet. Ziel sind höchstens drei Materialien je Schiff (Hülle, Fensterlicht, Triebwerk); Farbe kommt aus Vertex-Colors.
 - **Verbindliche Container- & Tank-Regel:** Externe Cargo-Container sind **eigene Assets** und **abwerfbar**. An Containern und Tanks sitzen **nie** Türme oder andere Hardpoints. Details in Abschnitt 4.8.
-- **Verbindliche Turret- & Unterseiten-Regel:** Türme sitzen ausschließlich auf der Oberseite (`+Y`, bei kleinen Schiffen mittig auf `X = 0`, ohne Turrethügel/Podeste). Da Schiffe später landen können, bleibt die Unterseite (`−Y`) frei von vorstehenden Hardpoints, Türmen oder tiefen Kiel-/Bauchaufbauten; Brücken und Aufbauten sind fließend in die Hülle integriert statt als aufgesetzte Kästen.
+- **Verbindliche Turret- & Unterseiten-Regel:** Türme sitzen ausschließlich auf der Oberseite (`+Y`, bei kleinen Schiffen mittig auf `X = 0`, ohne Turrethügel/Podeste). Da Schiffe später landen können, bleibt die Unterseite (`−Y`) frei von vorstehenden Hardpoints, Türmen oder tiefen Kiel-/Bauchaufbauten (einzige Ausnahme: abwerfbare Container im Mittelstreifen, §4.11); Brücken und Aufbauten sind fließend in die Hülle integriert statt als aufgesetzte Kästen.
 - **Verbindliche Werftschiff-Regel:** Bau, Reparatur und Bergung sind Ausstattungen **eines** Werftschiffs (`ship.concept.01.werft`) mit externen Werkzeugen an Utility-Hardpoints.
 - **Verbindliche Hardpoint-Integration:** Physische Aufnahmen werden vertieft und möglichst bündig in die Hülle eingesetzt, nicht als aufgeschraubte Außenringe oder Klotz-Anbauten ergänzt; Details in Abschnitten 4.2 und 5.1.
 - **Verbindliche Spielentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System; Details in Abschnitt 4.6.
@@ -218,10 +218,10 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 ### 4.8 Externe Container und Tanks
 
 - Jeder externe Container ist ein eigenes Asset (`cargo.container.*`) mit Ursprung in seiner Mittelachse. Die Halterungen (Klammern) bleiben am Rumpf.
-- Container und Tanks sitzen nah am Rumpf; der Spalt bleibt als Negativraum lesbar (Holk: `2,5 u`).
+- Container und Tanks sitzen in Nischen des Rumpfs (§4.11).
 - Abgeworfene Container haben Schubdüsen mit sichtbaren Gasstößen, treiben `10 s` (Gegenschub ab `7 s`) und stehen dann fest.
 - Keine Türme und keine anderen Hardpoints an abwerfbaren Teilen. Der Rumpf muss auch ohne sie vollständig und geschlossen aussehen.
-- **Stand:** Am Holk (`6` Container) umgesetzt, Abwurf als Darstellung im Modellviewer. Die Simulation kennt noch keinen Frachtverlust, keine Massenänderung und keine abgeworfenen Objekte im Sektor.
+- **Stand:** an den vier v3-Schiffen umgesetzt, Regeln in §4.11.
 
 ### 4.9 Verschlossene Docks
 
@@ -240,6 +240,40 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - **Rückwärts:** Die Bremse hält am Stillstand nicht an, sondern fährt langsam rückwärts (höchstens `10 %` der Höchstgeschwindigkeit, auch mit `Shift` + `S`).
 - **Speichern:** Düsenzustand, Triebwerksschalter und Kapselflug bleiben im Spielstand erhalten.
 - **Steuerung:** `Shift` + `W/S`, `A/D`, `R/F`. Seitlich und auf/ab fehlt auf Touch noch.
+
+### 4.11 Frachtregel der Außencontainer
+
+- **Zwei Größen:** Großcontainer `100`, Kleincontainer `30` Volumeneinheiten. Die Massegrenze teilt sich im selben Verhältnis wie das Volumen.
+- **Ausstattung** (Kapazität mit Standard-Frachtmodul):
+
+| Klasse | gesamt | Rumpf | Container | Lage | Traktorstrahlen |
+|---|---|---|---|---|---|
+| Scout | 140 | 110 | 1 × 30 | unten mittig | 1 |
+| Schürfer | 60 | 0 | 2 × 30 | unten hintereinander | 1 |
+| Holk (Hauler) | 800 | 200 | 6 × 100 | seitlich im Spantenrahmen | 3 |
+| Standard | 300 | 100 | 2 × 100 | unten | 1 |
+| Amboss (nur Modell) | – | – | 2 groß | unten nebeneinander | 2 |
+
+(Traktorstrahlen = Projektoren am Modell.)
+
+- **Füllfolge:** zuerst der Rumpf, dann ein Container nach dem anderen.
+- **Startladung** im Spiel: `110` Nahrung und `5` Erz, damit der Container belegt ist.
+- **Abdocken** (HUD-Knopf oder `C`, nicht an einer Station angedockt): Alle Container gehen gemeinsam ab, behalten ihre Ladung, treiben `30 u` vom Rumpf weg und stehen nach `10 s`. Kapazität und Masse des Schiffs sinken.
+- **Zurückholen** (derselbe Knopf, nochmals für Abbruch): nur über Traktorstrahlen, Reichweite `100 u`. Gleichzeitig werden so viele geholt, wie das Schiff Strahlen hat. Wer schon am Wartepunkt nahe beim Schiff steht (`12 u`), braucht keinen Strahl.
+- **Andocken:** Die letzten Meter fliegt der Container mit eigenen Schubdüsen, aber nur an ein stehendes Schiff (unter `0,5 u/s`). In Fahrt halten die Traktorstrahlen ihn nahe am Schiff und nehmen ihn mit. Er fliegt um den Rumpf herum, nie hindurch.
+- **Sektorwechsel:** Container bleiben im Sektor zurück, bis das Schiff wiederkommt.
+- **Speichern:** Ort, Phase, Anteil und Ladung bleiben im Spielstand erhalten.
+- **Anzeige:** Container sind außen sichtbar; der Füllstand steht im HUD (je ein Feld für Rumpf und jeden Container, nach Warenart gefärbt). Der Modellviewer zeigt Abdocken, Traktorstrahl und Andocken mit demselben Ablauf.
+- **Nischen statt Anbau:** Jeder Liegeplatz ist eine Mulde, in der der Container zu etwa zwei Dritteln verschwindet, mit Rahmen in Akzentfarbe und vier Klammern. Leer zeigt er einen dunklen Boden. Lotse und Dachs haben ausgeschnittene Bodennischen, der Holk einen aufgebauten Spantenrahmen, der Amboss zwei Seitenschürzen mit Mittelkiel.
+- **Projektoren:** bündige achteckige Fassung im Rumpf, darin drei Klappen und eine Linse, die beim Halten öffnen bzw. ausfahren und pulsiert. Zwei Größen (`0,9 u` und `2,2 u` Radius) auf allen Schiffen. Sie sitzen neben den Liegeplätzen, nie auf Containern: Lotse und Dachs je `1` hinter den Nischen, Holk `3` (je Seite am Kommandoblock, einer oben am Heck), Amboss `2` vor und hinter den Containern. Ein seitlicher Projektor greift nur auf seiner Seite.
+- **Eine Quelle:** Liegeplätze und Projektoren stehen in `assets/container_rigs.json`; Blender liest die Datei, `scripts/blender/export_container_rigs.py` erzeugt daraus die Rust-Tabelle.
+- **Platz fürs Landefahrwerk:** Unten sitzen Container nur im Mittelstreifen. Bug, Heck und die äußeren Flanken der Unterseite bleiben frei; die Beine müssen länger sein als der überstehende Teil. Beim Amboss können die Schürzen selbst als Kufen dienen.
+- **Offen:** Die übrigen 13 Schiffe bekommen Nischen und Projektoren beim Neubau.
+
+### 4.12 Schiffskollision
+
+- Das Spielerschiff kann nicht durch andere Schiffe fliegen. Jede Klasse ist eine Kette von Kugeln entlang der Längsachse; nur der Spieler weicht, die NPC-Routen bleiben unverändert.
+- Stationen, Container und NPCs untereinander haben noch keine Kollision.
 
 ## 5. Technischer Asset-Vertrag
 

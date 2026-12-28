@@ -319,6 +319,7 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
     }
     if matches!(role, DatabaseRole::Save) {
         connection.execute_batch(crate::motion::CREATE_TABLE)?;
+        connection.execute_batch(crate::motion::CREATE_CARGO_TABLE)?;
     }
     sync_table_status(connection, role)?;
     Ok(())
@@ -378,17 +379,20 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
             &mut hasher,
         )?;
     }
-    // Only hashed when used: saves from before this table keep their checksum.
-    if connection.query_row(
-        "SELECT EXISTS(SELECT 1 FROM ship_motion_state)",
-        [],
-        |row| row.get::<_, bool>(0),
-    )? {
-        hash_query(
-            connection,
-            "SELECT * FROM ship_motion_state ORDER BY ship_id",
-            &mut hasher,
+    // Only hashed when used: saves from before these tables keep their checksum.
+    for table in ["ship_motion_state", "ship_container_state"] {
+        let used = connection.query_row(
+            &format!("SELECT EXISTS(SELECT 1 FROM {table})"),
+            [],
+            |row| row.get::<_, bool>(0),
         )?;
+        if used {
+            hash_query(
+                connection,
+                &format!("SELECT * FROM {table} ORDER BY ship_id"),
+                &mut hasher,
+            )?;
+        }
     }
     Ok(hex_digest(hasher.finalize()))
 }

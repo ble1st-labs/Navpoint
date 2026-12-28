@@ -174,7 +174,9 @@ pub fn recompute_ship_derived(world: &mut World, ship: Entity) -> bool {
         let Some(cargo) = world.get::<CargoHold>(ship) else {
             return false;
         };
-        (derive_ship_state(class, inventory, cargo), state.hull)
+        let derived = derive_ship_state(class, inventory, cargo);
+        let detached = world.get::<crate::DetachedContainers>(ship);
+        (crate::without_containers(derived, detached), state.hull)
     };
 
     // Preflight the capacitor before touching any derived component.  A
@@ -235,7 +237,10 @@ fn preflight_inventory_transaction(
     let cargo = world
         .get::<CargoHold>(ship)
         .ok_or(ModuleError::UnknownModule)?;
-    let derived = derive_ship_state(class, inventory, cargo);
+    let derived = crate::without_containers(
+        derive_ship_state(class, inventory, cargo),
+        world.get::<crate::DetachedContainers>(ship),
+    );
     if !cargo.used_volume().is_finite()
         || !cargo.used_mass().is_finite()
         || cargo.used_volume() > derived.cargo_volume_capacity

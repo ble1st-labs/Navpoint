@@ -1,0 +1,20 @@
+{
+  "scout": {"ship": "ship.m2.scout", "volume": 30, "side": false, "hold_gap": 9, "hull": [13, 1.8, 14.5],
+    "berths": [[0, -1.15, 1]],
+    "projectors": [{"at": [0, -1.75, 7.2], "facing": [0, -1, 0], "radius": 0.9, "side": 0}]},
+  "miner": {"ship": "ship.concept.11.schuerfer", "volume": 30, "side": false, "hold_gap": 10, "hull": [16, 4.6, 58],
+    "berths": [[0, -4.0, -9], [0, -4.0, 3]],
+    "projectors": [{"at": [0, -4.6, 12], "facing": [0, -1, 0], "radius": 0.9, "side": 0}]},
+  "hauler": {"ship": "ship.m2.hauler", "volume": 100, "side": true, "hold_gap": 14, "hull": [22, 12, 86],
+    "berths": [[-16.3, 0, -24], [-16.3, 0, 3], [-16.3, 0, 30], [16.3, 0, -24], [16.3, 0, 3], [16.3, 0, 30]],
+    "projectors": [{"at": [-15.1, 6, -43.8], "facing": [-1, 0, 0], "radius": 2.2, "side": -1},
+                   {"at": [15.1, 6, -43.8], "facing": [1, 0, 0], "radius": 2.2, "side": 1},
+                   {"at": [0, 12.7, 45], "facing": [0, 1, 0], "radius": 2.2, "side": 0}]},
+  "standard": {"ship": "ship.m2.standard", "volume": 100, "side": false, "hold_gap": 14, "hull": [10, 4, 20],
+    "berths": [[0, -8, -7], [0, -8, 7]],
+    "projectors": [{"at": [0, -4, 16], "facing": [0, -1, 0], "radius": 0.9, "side": 0}]},
+  "amboss": {"ship": "ship.concept.01.werft", "volume": 100, "side": false, "hold_gap": 14, "hull": [34, 10, 66],
+    "berths": [[-7, -16.5, -5], [7, -16.5, -5]],
+    "projectors": [{"at": [0, -9.2, -21], "facing": [0, -1, 0], "radius": 2.2, "side": 0},
+                   {"at": [0, -9.2, 11], "facing": [0, -1, 0], "radius": 2.2, "side": 0}]}
+}

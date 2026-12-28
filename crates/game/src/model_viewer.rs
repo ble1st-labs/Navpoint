@@ -479,7 +479,7 @@ fn container_button(scale: f32) -> impl Bundle {
         BackgroundColor(BUTTON),
         children![(
             ViewerContainerLabel,
-            text("Container abwerfen", 18.0, scale, TEXT, Justify::Center)
+            text("Container abdocken", 18.0, scale, TEXT, Justify::Center)
         )],
     )
 }
@@ -699,11 +699,7 @@ fn update_container_button(world: &mut World) {
     } else {
         Display::None
     };
-    let label = if crate::cargo_containers::is_jettisoned(world, root) {
-        "Container andocken"
-    } else {
-        "Container abwerfen"
-    };
+    let label = crate::cargo_containers::viewer_label(world, root);
     for mut node in world
         .query_filtered::<&mut Node, With<ViewerContainerButton>>()
         .iter_mut(world)
@@ -954,7 +950,7 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
             }
             ViewerRequest::ToggleContainers => {
                 if let Some(root) = world.resource::<ModelViewerState>().root {
-                    crate::cargo_containers::toggle_jettison(world, root);
+                    crate::cargo_containers::viewer_toggle(world, root);
                 }
                 Ok(())
             }

@@ -77,6 +77,13 @@ struct DockButton;
 #[derive(Component)]
 struct DriveButton;
 
+/// Full-width button below the throttle slider.
+#[derive(Component)]
+struct PanelButton;
+
+#[derive(Component)]
+struct CargoButton;
+
 #[derive(Component)]
 struct ControlsRoot;
 
@@ -110,7 +117,7 @@ type ControlNodeData = (
     Has<FlightJoystick>,
     Has<JoystickThumb>,
     Has<DockButton>,
-    Has<DriveButton>,
+    Has<PanelButton>,
 );
 
 pub(crate) struct ControlPlugin;
@@ -133,6 +140,7 @@ impl Plugin for ControlPlugin {
                     update_buttons,
                     update_dock_label,
                     update_drive_label,
+                    update_cargo_label,
                 )
                     .chain()
                     .run_if(crate::screens::in_sector),
@@ -180,6 +188,7 @@ fn spawn_controls(mut commands: Commands, user: Res<UserSettings>) {
                     (ThrottleLabel, text("0 %", 24.0, scale)),
                     throttle_slider(scale),
                     drive_button(scale),
+                    cargo_button(scale),
                 ],
             ),
             (
@@ -251,6 +260,7 @@ fn action_button(label: &str, scale: f32) -> impl Bundle {
 fn drive_button(scale: f32) -> impl Bundle {
     (
         DriveButton,
+        PanelButton,
         ActionButton,
         Button,
         Hovered::default(),
@@ -270,6 +280,33 @@ fn drive_button(scale: f32) -> impl Bundle {
     )
 }
 
+fn cargo_button(scale: f32) -> impl Bundle {
+    (
+        CargoButton,
+        PanelButton,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        observe(cargo_on_activate),
+        Node {
+            width: px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("CONTAINER ABDOCKEN", 14.0, scale)],
+    )
+}
+
+fn cargo_on_activate(_: On<Activate>, mut commands: Commands) {
+    commands.queue(crate::cargo_containers::toggle_player_containers);
+}
+
 fn toggle_main_drive(commands: &mut Commands, player: Entity, off: bool) {
     if off {
         commands.entity(player).remove::<MainDriveOff>();
@@ -285,6 +322,28 @@ fn drive_on_activate(
 ) {
     for (player, off) in &players {
         toggle_main_drive(&mut commands, player, off);
+    }
+}
+
+fn update_cargo_label(
+    players: Query<Option<&navpoint_simulation::DetachedContainers>, With<PlayerShip>>,
+    buttons: Query<&Children, With<CargoButton>>,
+    mut texts: Query<&mut Text>,
+) {
+    let state = players
+        .iter()
+        .next()
+        .flatten()
+        .map(|detached| detached.recall);
+    let label = crate::cargo_containers::action_label(state).to_uppercase();
+    for children in &buttons {
+        for &child in children {
+            if let Ok(mut text) = texts.get_mut(child)
+                && text.as_str() != label
+            {
+                **text = label.clone();
+            }
+        }
     }
 }
 
@@ -744,10 +803,10 @@ fn apply_control_scale(
         is_joystick,
         is_joystick_thumb,
         is_dock_button,
-        is_drive_button,
+        is_panel_button,
     ) in &mut nodes
     {
-        if is_drive_button {
+        if is_panel_button {
             node.width = px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale);
             node.height = px(DOCK_BUTTON_HEIGHT * scale);
             node.border = UiRect::all(px(CONTROL_BORDER * scale));

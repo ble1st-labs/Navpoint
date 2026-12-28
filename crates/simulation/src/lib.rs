@@ -1,5 +1,8 @@
 pub mod cargo;
+pub mod collision;
 pub mod commands;
+mod container_rig_data;
+pub mod containers;
 pub mod definitions;
 pub mod energy;
 pub mod escape_pods;
@@ -17,7 +20,9 @@ pub mod turrets;
 pub mod weapon_geometry;
 
 pub use cargo::*;
+pub use collision::hull_spheres;
 pub use commands::*;
+pub use containers::*;
 pub use definitions::*;
 pub use energy::*;
 pub use escape_pods::*;
@@ -555,6 +560,7 @@ pub fn step(world: &mut World) {
     // Processing them first also rejects any older commands for that NPC in
     // the same tick through the central ejected-entity command barrier.
     process_escape_pod_requests(world);
+    containers::process_container_requests(world);
     let sector = world.resource::<TestSector>().clone();
     let config = *world.resource::<SimulationConfig>();
     let legacy_input = *world.resource::<ControlInput>();
@@ -666,6 +672,8 @@ pub fn step(world: &mut World) {
     }
     advance_npc_traders_and_inactive_sectors(world, config, bounds);
     resolve_asteroid_collisions(world, bounds);
+    collision::resolve_ship_collisions(world, &registry.npcs);
+    containers::update_containers(world, config);
 
     // 9. One-shot input reset, independently per ship and on the legacy
     // resource.  Explicit weapon triggers are persistent until their own FIFO

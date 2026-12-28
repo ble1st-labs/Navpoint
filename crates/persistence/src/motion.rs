@@ -3,7 +3,10 @@
 //! Spielstände ladbar bleiben.
 
 use bevy_ecs::prelude::{Entity, World};
-use navpoint_simulation::{EscapePodDrift, EscapePodEjected, MainDriveOff, ThrusterState};
+use navpoint_simulation::{
+    CARGO_CLASSES, CargoStack, ContainerPhase, ContainerUnit, DetachedContainers, EscapePodDrift,
+    EscapePodEjected, MainDriveOff, ThrusterState,
+};
 use rusqlite::{Connection, OptionalExtension};
 
 use crate::snapshot::F32Bits;
@@ -129,4 +132,147 @@ impl MotionSnapshot {
             drift_ticks,
         })
     }
+}
+
+pub(crate) const CREATE_CARGO_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_container_state (
+    ship_id TEXT PRIMARY KEY,
+    sector INTEGER NOT NULL,
+    recall INTEGER NOT NULL,
+    units TEXT NOT NULL
+);";
+
+/// Detached containers.  Each unit is stored as comma separated integers (floats
+/// as bit patterns) followed by `|class=bits` cargo entries; units are joined
+/// with `;`.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct ContainerSnapshot {
+    pub sector: u32,
+    pub recall: bool,
+    pub units: String,
+}
+
+fn encode(unit: &ContainerUnit) -> String {
+    let (phase, elapsed, velocity) = match unit.phase {
+        ContainerPhase::Drifting { elapsed, velocity } => (0, elapsed, velocity),
+        ContainerPhase::Floating => (1, 0.0, Default::default()),
+        ContainerPhase::Towed { beam: None } => (2, 0.0, Default::default()),
+        ContainerPhase::Towed { beam: Some(beam) } => (3 + beam as u32, 0.0, Default::default()),
+        ContainerPhase::Docking => (100, 0.0, Default::default()),
+    };
+    let p = unit.position;
+    let floats = [
+        elapsed,
+        velocity.x,
+        velocity.y,
+        velocity.z,
+        p.x,
+        p.y,
+        p.z,
+        unit.volume,
+        unit.mass,
+    ]
+    .map(|value| value.to_bits().to_string())
+    .join(",");
+    let mut out = format!("{},{phase},{floats}", unit.berth);
+    for stack in &unit.cargo {
+        out += &format!("|{}={}", stack.class.id, stack.quantity.to_bits());
+    }
+    out
+}
+
+fn decode(text: &str) -> Result<ContainerUnit> {
+    let mut parts = text.split('|');
+    let numbers = parts
+        .next()
+        .unwrap_or_default()
+        .split(',')
+        .map(|value| value.parse::<u32>().map_err(|_| invalid()))
+        .collect::<Result<Vec<_>>>()?;
+    let numbers = <[u32; 11]>::try_from(numbers).map_err(|_| invalid())?;
+    let [berth, phase, floats @ ..] = numbers;
+    let [elapsed, vx, vy, vz, x, y, z, volume, mass] = floats.map(f32::from_bits);
+    let phase = match phase {
+        0 => ContainerPhase::Drifting {
+            elapsed,
+            velocity: [vx, vy, vz].into(),
+        },
+        1 => ContainerPhase::Floating,
+        2 => ContainerPhase::Towed { beam: None },
+        3..100 => ContainerPhase::Towed {
+            beam: Some(phase as usize - 3),
+        },
+        100 => ContainerPhase::Docking,
+        _ => return Err(invalid()),
+    };
+    let cargo = parts
+        .map(|entry| {
+            let (id, bits) = entry.split_once('=').ok_or_else(invalid)?;
+            let quantity = f32::from_bits(bits.parse().map_err(|_| invalid())?);
+            CARGO_CLASSES
+                .iter()
+                .find(|class| class.id == id)
+                .map(|class| CargoStack::new(class, quantity))
+                .ok_or_else(invalid)
+        })
+        .collect::<Result<Vec<_>>>()?;
+    Ok(ContainerUnit {
+        berth: berth as usize,
+        position: [x, y, z].into(),
+        phase,
+        volume,
+        mass,
+        cargo,
+    })
+}
+
+impl ContainerSnapshot {
+    pub fn capture(world: &World, ship: Entity) -> Option<Self> {
+        let detached = world.get::<DetachedContainers>(ship)?;
+        Some(Self {
+            sector: detached.sector,
+            recall: detached.recall,
+            units: detached
+                .units
+                .iter()
+                .map(encode)
+                .collect::<Vec<_>>()
+                .join(";"),
+        })
+    }
+
+    pub fn component(&self) -> Result<DetachedContainers> {
+        Ok(DetachedContainers {
+            sector: self.sector,
+            recall: self.recall,
+            units: self.units.split(';').map(decode).collect::<Result<_>>()?,
+        })
+    }
+
+    pub fn write(&self, connection: &Connection, ship_id: &str) -> Result<()> {
+        connection.execute(
+            "INSERT INTO ship_container_state(ship_id, sector, recall, units) VALUES (?1, ?2, ?3, ?4)",
+            rusqlite::params![ship_id, self.sector, self.recall, self.units],
+        )?;
+        Ok(())
+    }
+
+    pub fn read(connection: &Connection, ship_id: &str) -> Result<Option<Self>> {
+        Ok(connection
+            .query_row(
+                "SELECT sector, recall, units FROM ship_container_state WHERE ship_id = ?1",
+                [ship_id],
+                |row| {
+                    Ok(Self {
+                        sector: row.get(0)?,
+                        recall: row.get(1)?,
+                        units: row.get(2)?,
+                    })
+                },
+            )
+            .optional()?)
+    }
+}
+
+fn invalid() -> PersistenceError {
+    PersistenceError::InvalidState("invalid container state".to_string())
 }

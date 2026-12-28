@@ -12,6 +12,7 @@ use crate::hangar::HangarDoor;
 use crate::miner_asset::MinerRuntimeAttached;
 use crate::model_catalog::{CatalogModelRoot, GeometryParameters, catalog_entries};
 use crate::models::CapsuleVisual;
+use crate::projectors::ProjectorFixture;
 use crate::scout_asset::ScoutRuntimeAttached;
 use crate::thrusters::{Thrusting, drift_progress};
 
@@ -276,6 +277,7 @@ pub(crate) fn launch_ejected_capsules(world: &mut World) {
             if world.get::<DetachableCapsule>(child).is_some()
                 || world.get::<CargoContainer>(child).is_some()
                 || world.get::<HangarDoor>(child).is_some()
+                || world.get::<ProjectorFixture>(child).is_some()
             {
                 return None;
             }
@@ -295,6 +297,7 @@ pub(crate) fn launch_ejected_capsules(world: &mut World) {
         for child in children {
             if world.get::<CargoContainer>(child).is_some()
                 || world.get::<HangarDoor>(child).is_some()
+                || world.get::<ProjectorFixture>(child).is_some()
             {
                 world
                     .entity_mut(child)

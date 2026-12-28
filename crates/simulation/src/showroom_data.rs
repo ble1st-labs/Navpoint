@@ -198,7 +198,7 @@ pub const SHOWROOM_SHIPS: &[ShowroomShipSpec] = &[
         asset_id: "ship.concept.01.werft",
         length: 126.0,
         width: 60.0,
-        height: 24.3204,
+        height: 32.7704,
         min_x: -30.0,
         max_x: 30.0,
         min_z: -66.0,

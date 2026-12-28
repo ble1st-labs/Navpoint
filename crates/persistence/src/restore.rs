@@ -116,13 +116,27 @@ fn restore_ship(
     let cargo = restore_cargo(&snapshot.cargo)?;
     let energy = restore_energy(ids, entity, &saved.entity_id, &snapshot.energy)?;
     let state = snapshot.state.restore(class);
-    validate_ship_derived(&state, &modules, &cargo, &snapshot.energy)?;
+    let containers = snapshot
+        .containers
+        .as_ref()
+        .map(|containers| containers.component())
+        .transpose()?;
+    validate_ship_derived(
+        &state,
+        &modules,
+        &cargo,
+        &snapshot.energy,
+        containers.as_ref(),
+    )?;
     let shield = navpoint_simulation::ShieldState::full(class.shield);
     world
         .entity_mut(entity)
         .insert((state, shield, modules, cargo, energy));
 
     snapshot.motion.restore(world, entity);
+    if let Some(containers) = containers {
+        world.entity_mut(entity).insert(containers);
+    }
 
     if let Some(input) = snapshot.control.component {
         world

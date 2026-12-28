@@ -245,6 +245,7 @@ pub(crate) struct ShipSnapshot {
     pub cargo: CargoHoldSnapshot,
     pub energy: EnergyStateSnapshot,
     pub motion: crate::motion::MotionSnapshot,
+    pub containers: Option<crate::motion::ContainerSnapshot>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -1078,6 +1079,7 @@ fn capture_ship(
         inventory,
         world.get::<CargoHold>(entity).expect("checked"),
         &energy,
+        world.get::<navpoint_simulation::DetachedContainers>(entity),
     )?;
     let legacy = (entity == player)
         .then(|| {
@@ -1121,6 +1123,7 @@ fn capture_ship(
         cargo,
         energy,
         motion: crate::motion::MotionSnapshot::capture(world, entity),
+        containers: crate::motion::ContainerSnapshot::capture(world, entity),
     })
 }
 
@@ -1325,8 +1328,12 @@ pub(crate) fn validate_ship_derived(
     inventory: &ModuleInventory,
     cargo: &CargoHold,
     energy: &EnergyStateSnapshot,
+    detached: Option<&navpoint_simulation::DetachedContainers>,
 ) -> Result<()> {
-    let derived = derive_ship_state(state.class, inventory, cargo);
+    let derived = navpoint_simulation::without_containers(
+        derive_ship_state(state.class, inventory, cargo),
+        detached,
+    );
     let expected = ShipStateSnapshot {
         hull: state.hull.into(),
         hull_max: F32Bits::new(derived.hull_max),
