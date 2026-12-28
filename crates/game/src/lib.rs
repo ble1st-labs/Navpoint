@@ -28,6 +28,7 @@ mod screens;
 mod settings;
 mod settings_store;
 mod shield_view;
+mod ship_switch;
 mod skybox;
 mod thrusters;
 mod weapon_assets;
@@ -75,7 +76,7 @@ impl Plugin for InputPipelinePlugin {
                 controls::read_input,
                 controls::read_thruster_keys,
                 cargo_containers::read_cargo_key,
-                salvage_pod::read_salvage_key,
+                (salvage_pod::read_salvage_key, ship_switch::read_switch_key).chain(),
                 model_viewer::read_keyboard_input,
                 model_viewer::sync_viewer_camera,
             )
@@ -193,6 +194,7 @@ pub fn main() {
                         projectors::animate_projectors.run_if(screens::in_sector_or_viewer),
                         docks::sync_docks,
                         docks::draw_approach_point.run_if(screens::in_sector),
+                        docks::draw_pod_beams.run_if(screens::in_sector),
                         docks::update_guidance_panel,
                         salvage_pod::sync_salvage_pod.run_if(screens::in_sector),
                         salvage_pod::draw_salvage_beam.run_if(screens::in_sector),

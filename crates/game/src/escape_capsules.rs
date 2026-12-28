@@ -155,7 +155,8 @@ fn sector_target(capsule: &CapsuleSlot, count: usize) -> Vec3 {
     if count == 1 {
         Vec3::ZERO
     } else {
-        capsule.anchor + capsule.direction * COCKPIT_TRAVEL
+        // Close to the root, so that a tractor beam takes them along.
+        capsule.direction * 3.0
     }
 }
 

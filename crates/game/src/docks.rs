@@ -3,8 +3,8 @@
 
 use bevy::{asset::AssetServer, ecs::system::SystemParam, prelude::*};
 use navpoint_simulation::{
-    AMBOSS_RIG, DockKind, DockPhase, DockSite, Docks, GUIDE_REQUEST_RANGE, PlayerShip, Position,
-    ShipClassId, ShipState, TestSector,
+    AMBOSS_RIG, DockKind, DockPhase, DockSite, Docks, GUIDE_REQUEST_RANGE, POD_DOOR, POD_MOUTH,
+    POD_MOUTH_SIZE, PlayerShip, PodBeams, Position, ShipClassId, ShipState, TestSector,
 };
 
 use crate::{AppScreen, hangar, settings_store::UserSettings};
@@ -16,7 +16,7 @@ const CONTAINERS: [&str; 2] = [
     "m2_ships/cargo.container.m2.light.lod0.glb",
 ];
 /// Arm face and ship hull at the outside berth, along the station's Z.
-const ARM_FACE: f32 = 14.0;
+const ARM_FACE: f32 = 15.0;
 const SHIP_FLANK: f32 = 31.0;
 /// The Holk's engine block is narrower than its command block.
 const STERN_FLANK: f32 = 32.0;
@@ -35,6 +35,8 @@ pub(crate) struct DockDoor {
     slide: Vec3,
     /// Away from the hull.
     out: Vec3,
+    /// Narrower openings use squeezed leaves: factor on the sideways slide.
+    stretch: f32,
 }
 
 /// A clamp or the airlock tube reaching from the arm to a docked ship.
@@ -72,6 +74,8 @@ type Models<'w, 's> = Query<
 /// Front face of the station and the opening of a horizontal bay.
 const MOUTH_Z: f32 = -70.0;
 const MOUTH_HEIGHT: f32 = 11.0;
+/// Width covered by four closed leaves.
+const LEAF_SPAN: f32 = 31.0;
 /// Depth of a deck leaf and the height of the deck it was made for.
 const LEAF_DEPTH: f32 = 38.0;
 const DECK_Y: f32 = 5.0;
@@ -132,6 +136,7 @@ fn spawn_site(
                             closed,
                             slide,
                             out: turn.rotation * Vec3::Y,
+                            stretch: 1.0,
                         },
                         turn.with_translation(closed),
                         Visibility::Inherited,
@@ -150,6 +155,33 @@ fn spawn_site(
                     }
                 }
                 DockKind::Salvage => {
+                    // The pod bay uses the same leaves, squeezed to its opening.
+                    let (width, height) = POD_MOUTH_SIZE;
+                    let stretch = width / LEAF_SPAN;
+                    for (closed, slide) in hangar::bay_doors(0.0, 0.0) {
+                        let place = Vec3::new(
+                            POD_MOUTH.x + closed.x * stretch,
+                            POD_MOUTH.y,
+                            POD_MOUTH.z - (closed.y - DECK_Y),
+                        );
+                        let turn = Transform::from_rotation(Quat::from_rotation_x(
+                            -core::f32::consts::FRAC_PI_2,
+                        ));
+                        let scale = Vec3::new(stretch, 1.0, height / LEAF_DEPTH);
+                        dock.spawn((
+                            DockDoor {
+                                site: index,
+                                bay: POD_DOOR,
+                                closed: place,
+                                slide,
+                                out: turn.rotation * Vec3::Y,
+                                stretch,
+                            },
+                            turn.with_translation(place).with_scale(scale),
+                            Visibility::Inherited,
+                            scene(hangar::DOOR),
+                        ));
+                    }
                     let cube = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
                     let steel = materials.add(Color::srgb(0.16, 0.19, 0.22));
                     let lock = materials.add(Color::srgb(0.25, 0.62, 0.42));
@@ -255,11 +287,32 @@ pub(crate) fn sync_docks(
             .get(door.site)
             .map_or(0.0, |s| s.doors[door.bay]);
         let eased = open * open * (3.0 - 2.0 * open);
-        transform.translation = door.closed + hangar::leaf_shift(door.slide, eased, door.out);
+        let mut shift = hangar::leaf_shift(door.slide, eased, door.out);
+        shift.x *= door.stretch;
+        transform.translation = door.closed + shift;
     }
     for (part, mut transform) in &mut parts.reaching {
         let reach = docks.sites.get(part.site).map_or(0.0, |s| s.reach);
         *transform = reach_transform(part.base, part.section, part.tip, reach);
+    }
+}
+
+/// The tractor beams that are pulling pods into the station.
+pub(crate) fn draw_pod_beams(mut gizmos: Gizmos, beams: Option<Res<PodBeams>>, time: Res<Time>) {
+    let colour = Color::srgb(0.4, 0.9, 1.0);
+    for &(from, to) in beams.iter().flat_map(|beams| &beams.0) {
+        gizmos.line(from, to, colour.with_alpha(0.8));
+        for ring in 0..5 {
+            // Rings travel from the pod towards the projector.
+            let along = (time.elapsed_secs() * 0.7 + ring as f32 * 0.2).fract();
+            let centre = to.lerp(from, along);
+            let facing = Quat::from_rotation_arc(Vec3::Z, (from - to).normalize_or(Vec3::Z));
+            gizmos.circle(
+                Isometry3d::new(centre, facing),
+                2.6 - 1.4 * along,
+                colour.with_alpha(0.5),
+            );
+        }
     }
 }
 

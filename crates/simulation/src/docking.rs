@@ -77,19 +77,9 @@ static AMBOSS_BERTHS: [Berth; 2] = [
 ];
 
 /// Mirrored in `build_ships.py::salvage_station`.
-static SALVAGE_BERTHS: [Berth; 6] = [
-    bay(-26.0, -45.0, 0, "Bucht 1"),
-    bay(26.0, -45.0, 1, "Bucht 2"),
-    // Nose first against the arm, bow to +Z.
-    Berth {
-        approach: Vec3::new(150.0, 0.0, -70.0),
-        rest: Vec3::new(150.0, 0.0, -12.0),
-        yaw: core::f32::consts::PI,
-        door: None,
-        class: ShipClassId::Scout,
-        clamps: false,
-        name: "Stirnkupplung",
-    },
+static SALVAGE_BERTHS: [Berth; 3] = [
+    front_bay(-26.0, 0, "Bucht 2"),
+    front_bay(26.0, 1, "Bucht 1"),
     // Alongside, port side to the arm, bow to +X.
     Berth {
         approach: Vec3::new(112.0, 0.0, 110.0),
@@ -100,8 +90,6 @@ static SALVAGE_BERTHS: [Berth; 6] = [
         clamps: true,
         name: "Dockarm",
     },
-    front_bay(-26.0, 2, "Frontbucht 1"),
-    front_bay(26.0, 3, "Frontbucht 2"),
 ];
 
 /// Hull boxes `(min, max)` a free ship is kept out of.
@@ -111,7 +99,7 @@ static SALVAGE_HULL: [(Vec3, Vec3); 4] = [
     (Vec3::new(-18.0, -42.0, -18.0), Vec3::new(18.0, 48.0, 18.0)),
     (Vec3::new(-54.0, -27.0, -72.0), Vec3::new(54.0, 7.0, -16.0)),
     (Vec3::new(16.0, -6.0, 4.0), Vec3::new(182.0, 6.0, 16.0)),
-    (Vec3::new(-82.0, -17.0, -12.0), Vec3::new(-16.0, 17.0, 32.0)),
+    (Vec3::new(-86.0, -17.0, -12.0), Vec3::new(-16.0, 17.0, 32.0)),
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -233,7 +221,7 @@ impl DockSite {
     }
 
     /// Whether the straight line from `from` to `to` stays outside the hull.
-    fn clear_line(&self, from: Vec3, to: Vec3) -> bool {
+    pub(crate) fn clear_line(&self, from: Vec3, to: Vec3) -> bool {
         let (from, to) = (self.local(from), self.local(to));
         (0..=40).all(|step| {
             let p = from.lerp(to, step as f32 / 40.0);
@@ -425,7 +413,8 @@ pub(crate) fn fly_dock(world: &mut World, ship: Entity, delta: f32) -> bool {
             site.phase,
             DockPhase::Assigned | DockPhase::Aligning | DockPhase::Entering | DockPhase::Leaving
         );
-        for (door, opening) in site.doors.iter_mut().enumerate() {
+        // The first two doors belong to the bays.
+        for (door, opening) in site.doors.iter_mut().enumerate().take(2) {
             let target = if open && berth.door == Some(door) {
                 1.0
             } else {
@@ -562,6 +551,10 @@ pub(crate) fn resolve_dock_collisions(world: &mut World) {
     let Some((sector, ship)) = world.get_resource::<TestSector>().map(|s| (s.id, s.player)) else {
         return;
     };
+    // A pod on the station's beam passes through the hull.
+    if world.get::<EscapePodEjected>(ship).is_some() {
+        return;
+    }
     let Some(docks) = world.get::<Docks>(ship).cloned() else {
         return;
     };

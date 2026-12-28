@@ -300,30 +300,30 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 
 ### 4.15 Bergungsstation
 
-Koordinaten relativ zur Stationsmitte (`+X` rechts, `+Y` oben, `−Z` Buchtenseite). Asset `station.salvage`, Akzent Grün `#3F9E6B`. Im Sektor bei `(−480, 0, 140)`.
-
-Die Station mischt senkrechte und waagerechte Buchten; an Stationen haben waagerechte Vorrang. Zum Erproben des Dockarms fliegt der Spieler derzeit den Holk; eine bergbare Kapsel liegt deshalb nicht aus. Geschlossene Torplatten liegen bündig im Rumpf, die inneren heben sich erst beim Öffnen.
+Koordinaten relativ zur Stationsmitte (`+X` rechts, `+Y` oben, `−Z` Buchtenseite). Asset `station.salvage`, Akzent Grün `#3F9E6B`, Warnfarbe `#E0B23A`. Im Sektor bei `(−480, 0, 140)`. An Stationen haben waagerechte Buchten Vorrang.
 
 | Bauteil | Lage und Maße |
 |---|---|
-| Kern | Achteckturm, Radius `16`, `y −40…+45`, Leitstand-Glasring `y +31,5`, Antennen bis `y +65` |
-| Hangardeck | `x −52…+52`, `z −70…−16`, `y −25…+5` |
-| Frontbuchten 1 / 2 | unter dem Deck, Öffnung `31 × 11` in der Front (`z −70`), Einflug waagerecht, Tore schieben seitlich |
-| Buchten 1 / 2 | Mitte `x ∓26`, `z −45`, je `31 × 10 × 38`, Panzertore wie beim Amboss |
-| Dockarm | `x +16…+180`, `8 × 8`, `z +10`, mit Leitlichtern |
-| Klammern / Schleuse | `x 46` und `164` / `x 156`, fahren von `z 14` bis `31` aus |
-| Stirnkupplung | `x 150`, Seite `−Z` |
-| Schrottkäfig / Greifarm | `x −80…−20` / auf dem Kern, über den Käfig |
-| Traktorprojektor | Deckfront `(0, 5, −68)`, groß (noch ohne Funktion) |
+| Kern | Achteckturm, Radius `16`, `y −40…+45`, Umlaufstege, Leitstand-Glasring, Schüsseln und Mast |
+| Hangarblock | `x −52…+52`, `z −70…−16`, `y −25…+5`; auf dem Dach Luken, Lüfter, Fracht und zwei Kräne |
+| Buchten 1 / 2 | Öffnung `31 × 11` in der Front, Mitte `x ±26` (Bucht 1 aus Anflugsicht links), Einflug waagerecht |
+| Kapselbucht | Öffnung `16 × 10` mittig darüber, vier Halterungen |
+| Dockarm | geschlossene Röhre `x +16…+180`, Durchmesser `11`, `z +10`, Fensterband, Kontrollkopf an der Spitze |
+| Klammern / Schleuse | `x 46` und `164` / `x 156`, fahren von `z 15` bis zum Rumpf aus |
+| Lagerhalle / Radiatoren | `x −44…−16` mit Rolltor / drei Platten bis `x −84` |
+| Traktorprojektoren | Ring mit acht Köpfen bei `y 24`, je einer oben, unten und über der Kapselbucht |
 
 | Liegeplatz | Schiffe | Anflugpunkt | Endlage | Bug |
 |---|---|---|---|---|
-| Bucht 1 / 2 | Lotse | `(∓26, 32,5, −45)` | `(∓26, −1,2, −45)` | `−Z` |
-| Frontbucht 1 / 2 | Lotse | `(∓26, −18,7, −130)` | `(∓26, −18,7, −49)` | `+Z` |
-| Stirnkupplung | Lotse | `(150, 0, −70)` | `(150, 0, −12)` | `+Z` |
+| Bucht 1 / 2 | Lotse | `(±26, −18,7, −130)` | `(±26, −18,7, −49)` | `+Z` |
 | Dockarm | Holk | `(112, 0, 110)` | `(112, 0, 46)` | `+X`, Backbord zum Arm |
 
 Ablauf wie in §4.14, mit zwei Unterschieden: Die Leitführung übernimmt an der Station nur, wenn die gerade Linie zum Anflugpunkt frei ist. Am Dockarm fahren nach dem Ankommen Klammern und Schleuse in `2 s` aus und vor dem Ablegen ein.
+
+- **Mannschaftstüren:** In den Buchten sitzen Türen für das Personal. Sie sind nur Grafik und Maßstab.
+- **Torplatten:** Geschlossen liegen sie bündig im Rumpf, die inneren heben sich erst beim Öffnen.
+- **Kapselstrahl:** Eine treibende Kapsel näher als `300 u` wird mit `14 u/s` um den Rumpf herum in die Kapselbucht gezogen, die Tore öffnen und schließen dabei. Das gilt für ausgestoßene Schiffe (nach der Abstoßphase) und für eine losgelassene Bergungskapsel.
+- **Testhilfe:** `Tab` wechselt zwischen Lotse und Holk.
 
 ## 5. Technischer Asset-Vertrag
 

@@ -476,7 +476,7 @@ fn motion_state_survives_and_saves_without_it_still_load() {
             DockSite::new(DockKind::Amboss, 3, Vec3::new(1.0, 2.0, 3.0)),
             DockSite {
                 phase: DockPhase::Entering,
-                berth: 5,
+                berth: 2,
                 doors: [0.0, 0.75, 0.5, 0.0],
                 reach: 0.25,
                 speed: 4.0,

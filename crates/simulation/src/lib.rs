@@ -11,6 +11,7 @@ pub mod flight;
 pub mod hardpoints;
 pub mod mining;
 pub mod modules;
+mod pod_beam;
 pub mod salvage;
 pub mod sectors;
 pub mod shields;
@@ -36,6 +37,9 @@ pub use flight::*;
 pub use hardpoints::*;
 pub use mining::*;
 pub use modules::*;
+pub use pod_beam::{
+    POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS, PodBeams, station_projectors,
+};
 pub use salvage::{SalvagePod, SalvageRequestQueue, queue_salvage_toggle, spawn_salvage_pod};
 pub use sectors::*;
 pub use shields::*;
@@ -361,6 +365,7 @@ pub fn spawn_test_sector(world: &mut World) {
     world.init_resource::<ControlInput>();
     world.init_resource::<SimulationEvents>();
     world.init_resource::<EscapePodRequestQueue>();
+    world.init_resource::<PodBeams>();
     world.init_resource::<CombatEvents>();
     world.init_resource::<CommandQueue>();
     world.init_resource::<CommandResults>();
@@ -725,6 +730,7 @@ pub fn step(world: &mut World) {
     collision::resolve_ship_collisions(world, &registry.npcs);
     docking::resolve_dock_collisions(world);
     salvage::update_salvage(world, config);
+    pod_beam::update_pod_beam(world, config.fixed_delta_seconds);
     containers::update_containers(world, config);
 
     // 9. One-shot input reset, independently per ship and on the legacy

@@ -201,7 +201,7 @@ fn initialize_sector(world: &mut World) {
 }
 
 /// Some cargo, so that the cargo rule can be tried right away.
-fn load_starting_cargo(world: &mut World) {
+pub(crate) fn load_starting_cargo(world: &mut World) {
     let player = world.resource::<TestSector>().player;
     if let Some(mut cargo) = world.get_mut::<CargoHold>(player) {
         let loaded = cargo

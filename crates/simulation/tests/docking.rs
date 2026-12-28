@@ -80,13 +80,10 @@ fn the_guidance_takes_the_scout_into_an_amboss_bay_and_out_again() {
 }
 
 #[test]
-fn the_scout_docks_at_the_station_bays_and_the_nose_coupling() {
+fn the_scout_docks_in_both_station_bays() {
     for (start, name) in [
-        (Vec3::new(-40.0, 60.0, -60.0), "Bucht 1"),
-        (Vec3::new(40.0, 60.0, -60.0), "Bucht 2"),
-        (Vec3::new(160.0, 10.0, -90.0), "Stirnkupplung"),
-        (Vec3::new(-30.0, -20.0, -160.0), "Frontbucht 1"),
-        (Vec3::new(30.0, -20.0, -160.0), "Frontbucht 2"),
+        (Vec3::new(-30.0, -20.0, -160.0), "Bucht 2"),
+        (Vec3::new(30.0, -20.0, -160.0), "Bucht 1"),
     ] {
         let (mut world, player) = ship_near(DockKind::Salvage, start);
         assert_eq!(there_and_back(&mut world, player).name, name);

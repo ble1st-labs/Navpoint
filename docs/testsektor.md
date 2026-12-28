@@ -42,7 +42,7 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 | Pfeil links/rechts | Kamera um das Schiff schwenken |
 | Pfeil hoch/runter | Kamera heben/senken (auch unter das Schiff) |
 | `Pos1` | Kamera zurück hinter das Schiff |
-| (Schiff) | Der Spieler fliegt zum Erproben derzeit den Holk; Amboss- und Stationsbuchten sind nur für den Lotsen |
+| `Tab` | Zwischen Holk (Start) und Scout wechseln; Amboss- und Stationsbuchten sind nur für den Scout, der Dockarm nur für den Holk |
 | `E` nahe am Amboss oder an der Bergungsstation (links vom Start) | Andocken anfragen, abbrechen, ablegen (Leitführung, `design.md` §4.14 und §4.15) |
 | `DOCKEN`/`UNDOCKEN` oder `E` | Nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen |
 | `MENU` | Einstellungsfenster und Log-Export öffnen |
