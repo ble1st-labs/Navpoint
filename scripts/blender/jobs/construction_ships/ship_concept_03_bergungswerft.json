@@ -14,10 +14,10 @@
   "geometry": {
     "role": "Shipyard",
     "variant": 2,
-    "length": 118.8,
-    "body_width": 41.8,
-    "body_height": 26.4,
-    "hull_scale": 2.2
+    "length": 118.3,
+    "body_width": 41.6,
+    "body_height": 26.3,
+    "hull_scale": 2.19
   },
   "capsule_interface": {
     "interface_id": "EscapeCapsuleMedium.Interface.V1",
@@ -27,25 +27,25 @@
     "total_escape_seats": 24,
     "max_crew": 24,
     "origin": [
-      -5.94,
-      13.64,
-      4.4
+      -5.913,
+      13.578,
+      4.38
     ],
     "origins": [
       [
-        -5.94,
-        13.64,
-        4.4
+        -5.913,
+        13.578,
+        4.38
       ],
       [
         0.0,
-        13.64,
-        4.95
+        13.578,
+        4.928
       ],
       [
-        5.94,
-        13.64,
-        4.4
+        5.913,
+        13.578,
+        4.38
       ]
     ],
     "anchor_direction": [
@@ -91,8 +91,8 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        10.164,
-        -23.43
+        10.118,
+        -23.323
       ],
       "local_direction": [
         0.0,
@@ -144,8 +144,8 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        10.56,
-        45.1
+        10.512,
+        44.895
       ],
       "local_direction": [
         0.0,
@@ -196,9 +196,9 @@
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
-        -9.9,
-        0.44,
-        -50.6
+        -9.855,
+        0.438,
+        -50.37
       ],
       "local_direction": [
         0.0,
@@ -249,9 +249,9 @@
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
-        9.9,
-        0.44,
-        -50.6
+        9.855,
+        0.438,
+        -50.37
       ],
       "local_direction": [
         0.0,
@@ -302,9 +302,9 @@
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
-        -16.72,
-        6.05,
-        -26.4
+        -16.644,
+        6.022,
+        -26.28
       ],
       "local_direction": [
         0.0,
@@ -355,9 +355,9 @@
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
-        16.72,
-        6.05,
-        -26.4
+        16.644,
+        6.022,
+        -26.28
       ],
       "local_direction": [
         0.0,
@@ -405,7 +405,7 @@
     }
   ],
   "design_notes": [
-    "Individuelles Design (U - Used Universe, Maßstab 2.2x -> 118.8u): 54u Bergungsschiff mit massiven Bug-Zangen, Bug-/Heck-Türmen, Schrottbunkern und integrierter Brücke.",
+    "Individuelles Design (U - Used Universe, Maßstab 2.2x -> 118.3u): 54u Bergungsschiff mit massiven Bug-Zangen, Bug-/Heck-Türmen, Schrottbunkern und integrierter Brücke.",
     "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
     "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Mittel-Rettungskapsel (EscapeCapsuleMedium.Interface.V1 / utility.escape_capsule.medium) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead.",
     "Konzeptrolle: ausschließlich Bergungsschiff (Wrackbergung/-zerlegung; keine Bau- oder Reparaturwerft).",
@@ -560,9 +560,9 @@
           -1.0
         ],
         "local_position": [
-          -5.94,
-          13.64,
-          4.4
+          -5.913,
+          13.578,
+          4.38
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -596,8 +596,8 @@
         ],
         "local_position": [
           0.0,
-          13.64,
-          4.95
+          13.578,
+          4.928
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -630,9 +630,9 @@
           -1.0
         ],
         "local_position": [
-          5.94,
-          13.64,
-          4.4
+          5.913,
+          13.578,
+          4.38
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -666,8 +666,8 @@
           -0.148,
           0.0
         ],
-        "radius": 2.398,
-        "depth": 1.006,
+        "radius": 2.391,
+        "depth": 1.004,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -688,8 +688,8 @@
           -0.148,
           0.0
         ],
-        "radius": 2.457,
-        "depth": 1.006,
+        "radius": 2.45,
+        "depth": 1.004,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -857,7 +857,7 @@
       {
         "type": "job_value",
         "path": "geometry.length",
-        "value": 118.8
+        "value": 118.3
       }
     ],
     "budget": {

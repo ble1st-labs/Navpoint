@@ -14,10 +14,10 @@
   "geometry": {
     "role": "Multirole",
     "variant": 0,
-    "length": 64.0,
-    "body_width": 22.4,
-    "body_height": 12.8,
-    "hull_scale": 1.6
+    "length": 58.4,
+    "body_width": 20.4,
+    "body_height": 11.7,
+    "hull_scale": 1.46
   },
   "capsule_interface": {
     "interface_id": "EscapeCapsuleMedium.Interface.V1",
@@ -28,14 +28,14 @@
     "max_crew": 8,
     "origin": [
       0.0,
-      4.992,
-      -4.0
+      4.555,
+      -3.65
     ],
     "origins": [
       [
         0.0,
-        4.992,
-        -4.0
+        4.555,
+        -3.65
       ]
     ],
     "anchor_direction": [
@@ -83,9 +83,9 @@
         "Turret"
       ],
       "local_position": [
-        -13.6,
-        4.416,
-        -12.0
+        -12.41,
+        4.03,
+        -10.95
       ],
       "local_direction": [
         0.0,
@@ -139,9 +139,9 @@
         "Turret"
       ],
       "local_position": [
-        13.6,
-        4.416,
-        -12.0
+        12.41,
+        4.03,
+        -10.95
       ],
       "local_direction": [
         0.0,
@@ -195,9 +195,9 @@
         "Turret"
       ],
       "local_position": [
-        -13.6,
-        4.416,
-        13.6
+        -12.41,
+        4.03,
+        12.41
       ],
       "local_direction": [
         0.0,
@@ -251,9 +251,9 @@
         "Turret"
       ],
       "local_position": [
-        13.6,
-        4.416,
-        13.6
+        12.41,
+        4.03,
+        12.41
       ],
       "local_direction": [
         0.0,
@@ -301,7 +301,7 @@
     }
   ],
   "design_notes": [
-    "Individuelles Design (B - Bogenpanzer, Maßstab 1.6x -> 64.0u): 40u Doppel-Holm-Kampfrahmen mit integrierter Brücke und vier versenkten Wechselbuchsen.",
+    "Individuelles Design (B - Bogenpanzer, Maßstab 1.5x -> 58.4u): 40u Doppel-Holm-Kampfrahmen mit integrierter Brücke und vier versenkten Wechselbuchsen.",
     "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
     "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Mittel-Rettungskapsel (EscapeCapsuleMedium.Interface.V1 / utility.escape_capsule.medium) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
   ],
@@ -455,8 +455,8 @@
         ],
         "local_position": [
           0.0,
-          4.992,
-          -4.0
+          4.555,
+          -3.65
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -487,11 +487,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.124,
+          -0.118,
           0.0
         ],
-        "radius": 1.798,
-        "depth": 0.843,
+        "radius": 1.717,
+        "depth": 0.805,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -509,11 +509,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.124,
+          -0.118,
           0.0
         ],
-        "radius": 1.798,
-        "depth": 0.843,
+        "radius": 1.717,
+        "depth": 0.805,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -531,11 +531,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.124,
+          -0.118,
           0.0
         ],
-        "radius": 1.798,
-        "depth": 0.843,
+        "radius": 1.717,
+        "depth": 0.805,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -553,11 +553,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.124,
+          -0.118,
           0.0
         ],
-        "radius": 1.798,
-        "depth": 0.843,
+        "radius": 1.717,
+        "depth": 0.805,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -639,7 +639,7 @@
       {
         "type": "job_value",
         "path": "geometry.length",
-        "value": 64.0
+        "value": 58.4
       }
     ],
     "budget": {

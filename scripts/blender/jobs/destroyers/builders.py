@@ -37,8 +37,8 @@ def build_luftschild_27(ctx):
         fc.box(ctx, lod, "HULL__BowDeckPlate", (0.0, 3.08, -28.0), (4.2, 0.22, 6.8), mat="dark_steel", bevel=0.02)
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.loft(ctx, lod, f"HULL__BowGunFairing{tag}", [
-                fc.st(-29.2, -0.45, 1.05, 0.72, cx=side * 5.2, chamfer=0.22),
-                fc.st(-22.5, -0.75, 1.35, 1.10, cx=side * 5.4, chamfer=0.30),
+                fc.st(-29.2, -0.60, 1.15, 0.90, cx=side * 5.2, chamfer=0.22),
+                fc.st(-22.5, -0.80, 1.45, 1.25, cx=side * 5.4, chamfer=0.30),
             ], mat="dark_steel", bevel=0.03)
 
         # Sculpted sloping Gleitform AESA citadel (extended flat flank Z=2.5..13.5 hosting 4x ±X side pods!)

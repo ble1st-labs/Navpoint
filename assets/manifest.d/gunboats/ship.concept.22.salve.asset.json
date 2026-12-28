@@ -668,7 +668,7 @@
     "sha256": "28f4afdbf155b4a7eae3cde45f2756d315fe28e9b8779f9146eb5a14044b87bf",
     "triangles": 24
   },
-  "content_hash": "6b79dee8ba7e5e0bf93e47ae62d86af8081053e526589155f765235f1e9b82cb",
+  "content_hash": "1c72a7baedc52df037cb411e015b15391642cb5dae7fcb8a522899561673b965",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -882,21 +882,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/gunboats/ship.concept.22.salve.lod0.glb",
-      "sha256": "6b79dee8ba7e5e0bf93e47ae62d86af8081053e526589155f765235f1e9b82cb",
+      "sha256": "1c72a7baedc52df037cb411e015b15391642cb5dae7fcb8a522899561673b965",
       "triangles": 3460,
       "vertices": 1884
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/gunboats/ship.concept.22.salve.lod1.glb",
-      "sha256": "103d22fbe365f115ac74a31de81eade6bcd9ebcd941dadf520b5c3495cbe2abe",
+      "sha256": "7d8b3aeb11381baca4352b69fb2e55612e5ae267a48279f5e03b6c2f31d910c9",
       "triangles": 1708,
       "vertices": 1000
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/gunboats/ship.concept.22.salve.lod2.glb",
-      "sha256": "3d3af7c99b5b7660cda19b027f7eee43ef96794cb35c0e51b5a0e5c26f2d7704",
+      "sha256": "444720a0917de7e8ec81586362f69be75dd17e4c49590764c6d29e39e5c1ebf9",
       "triangles": 1076,
       "vertices": 624
     }
@@ -969,13 +969,13 @@
   "output": "assets/runtime/gunboats/ship.concept.22.salve.lod0.glb",
   "outputs": [
     {
-      "bytes": 216976,
+      "bytes": 217024,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/gunboats/ship.concept.22.salve.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 26,
-      "sha256": "6b79dee8ba7e5e0bf93e47ae62d86af8081053e526589155f765235f1e9b82cb",
+      "sha256": "1c72a7baedc52df037cb411e015b15391642cb5dae7fcb8a522899561673b965",
       "source": "assets/blender/gunboats/ship.concept.22.salve.blend",
       "source_part_count": 81
     },
@@ -986,7 +986,7 @@
       "path": "assets/runtime/gunboats/ship.concept.22.salve.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 26,
-      "sha256": "103d22fbe365f115ac74a31de81eade6bcd9ebcd941dadf520b5c3495cbe2abe",
+      "sha256": "7d8b3aeb11381baca4352b69fb2e55612e5ae267a48279f5e03b6c2f31d910c9",
       "source": "assets/blender/gunboats/ship.concept.22.salve.blend",
       "source_part_count": 76
     },
@@ -997,7 +997,7 @@
       "path": "assets/runtime/gunboats/ship.concept.22.salve.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 24,
-      "sha256": "3d3af7c99b5b7660cda19b027f7eee43ef96794cb35c0e51b5a0e5c26f2d7704",
+      "sha256": "444720a0917de7e8ec81586362f69be75dd17e4c49590764c6d29e39e5c1ebf9",
       "source": "assets/blender/gunboats/ship.concept.22.salve.blend",
       "source_part_count": 44
     },
@@ -1016,13 +1016,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 226683,
+      "bytes": 226682,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.22.salve.three_quarter.png",
       "review_state": "attached",
-      "sha256": "8b1870c56b564cfe2748afd9694e921145d5182eb04900d98e628ef9943b858b",
+      "sha256": "629c9fb04347202529098bde1ead4c45eed15cc83ec886be9b7bffff1f9c8d0c",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1032,13 +1032,13 @@
       "width": 640
     },
     {
-      "bytes": 207935,
+      "bytes": 208014,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.22.salve.side.png",
       "review_state": "attached",
-      "sha256": "12c836fac44049804247b116b0d6323e25eecabb94895fb5948d365d85e7696d",
+      "sha256": "eb6af77a124eba7f0c6cf5fae8e1176a540197522ac9ce1dd5312b8bff905e42",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1048,13 +1048,13 @@
       "width": 640
     },
     {
-      "bytes": 262248,
+      "bytes": 262266,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.22.salve.front.png",
       "review_state": "attached",
-      "sha256": "1fd505b5c9b945160248638f1b2147723aa9fea077ac45084d4347ad6c5f7960",
+      "sha256": "72f45edaf11ad00d4f3342c0e208c9cf47496039df2cfd0f596410775b834acf",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1080,13 +1080,13 @@
       "width": 640
     },
     {
-      "bytes": 237231,
+      "bytes": 237229,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.22.salve.side_port.png",
       "review_state": "attached",
-      "sha256": "7df3d554cc1ab01d9dfb8723efca4df47f1f1299dfe43fbfff20c44976499721",
+      "sha256": "2dd76bc9c25028e258fb85e813e99f269a8c1125310f2467127d17847a2832be",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1096,13 +1096,13 @@
       "width": 640
     },
     {
-      "bytes": 263228,
+      "bytes": 263237,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.22.salve.rear_three_quarter.png",
       "review_state": "attached",
-      "sha256": "5b92dcdd2f74decb2e4d40c708cacf0630412e3755489b13250b88931e4d1f9c",
+      "sha256": "af636105d6df0abf40778b01b92c5fee5c56f62f93ef4d395acb91debc399f17",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1112,13 +1112,13 @@
       "width": 640
     },
     {
-      "bytes": 278448,
+      "bytes": 278530,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.22.salve.top.png",
       "review_state": "attached",
-      "sha256": "2ce61133efc0ed20fa82c425c39fbb52fa76f2c47212aa66f47aa8452e92b38c",
+      "sha256": "51ecfab2ed5b86a5ffcc6d06ba67b090b5e008b89509bdcb5e25bd8b25ca84a6",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1144,13 +1144,13 @@
       "width": 640
     },
     {
-      "bytes": 520509,
+      "bytes": 520503,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/gunboats/ship.concept.22.salve.close_front_starboard.png",
       "review_state": "attached",
-      "sha256": "055035ffbce5a61571fb852fcd0a271c12e87ccb76f0de2e6a0126b55545080f",
+      "sha256": "fb638aff718e8c46c357ad6058b0c32bec30fbf731cb300e31bfbaff81030f58",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1166,13 +1166,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 484452,
+      "bytes": 484478,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/gunboats/ship.concept.22.salve.close_rear_port.png",
       "review_state": "attached",
-      "sha256": "3489eed749def052eee579f4882edcfed0431910464d7221a05e9bd491a58e4b",
+      "sha256": "e6cf35556458fd78a4d693e33d0e66f14849e0892dc96821950504764616edb8",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1188,13 +1188,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 420469,
+      "bytes": 420363,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/gunboats/ship.concept.22.salve.close_starboard.png",
       "review_state": "attached",
-      "sha256": "18aeec304aff77dc004bbe1545220f4b32dda4c3723a31111e73a30fef1037b8",
+      "sha256": "7c862c23ceb60d48b8ef0c9873cbb7ee33ca90c6ec8e864acda2418de9917816",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1205,13 +1205,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 402770,
+      "bytes": 402843,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/gunboats/ship.concept.22.salve.close_port.png",
       "review_state": "attached",
-      "sha256": "b9c0eba1c3f8a81e3622de754baf167095599a750a86cc49b92bd887d931edb7",
+      "sha256": "d145fcd13f853c4b881f2d80c462c572811a36d66b02189ca13aa9442306b5ae",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1222,13 +1222,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 454563,
+      "bytes": 454590,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/gunboats/ship.concept.22.salve.close_top.png",
       "review_state": "attached",
-      "sha256": "79b45b9754faba223b82a32a0302747227d0770e5e90612e06b73881fdf7d1a3",
+      "sha256": "e4508fc691c701e71a4a843cfc04478cfffd20bee90bc33c398b9ab0547bdcf7",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1239,14 +1239,14 @@
       "zoom": 0.5
     },
     {
-      "bytes": 459848,
+      "bytes": 459841,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/gunboats/ship.concept.22.salve.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "f544972ccc6e989a0a27946bb100955d3122daec8adc80bf03b9c656998c3238",
+      "sha256": "6af28fa9064ad68f854ddb3b02d0b024c861504ccd459f8212eee0d0227109c8",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1256,13 +1256,13 @@
       "width": 768
     },
     {
-      "bytes": 291798,
+      "bytes": 291794,
       "collision_display": "not_included",
       "framing": "far",
       "height": 512,
       "path": "assets/previews/gunboats/ship.concept.22.salve.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "753427206401eef9a9b3f6371d7b8b96ccdacff0433576e4dd12d266e522ba96",
+      "sha256": "694e80e329187a3be6152a81e22008de5e22dee5082c933b99590256fde67df3",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1311,7 +1311,7 @@
       "anchor_labels": [
         "E0"
       ],
-      "bytes": 227449,
+      "bytes": 227414,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "framing": "far",
@@ -1327,7 +1327,7 @@
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.22.salve.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "6bb1d3a648c63c07222a169a8dd15a70e96f77abc4a2045a83daabf9aa877923",
+      "sha256": "2faaece415a8509dac763aa1b000b7a5a06183a58ae46755aa6c744bf3c81774",
       "source": [
         "assets/blender/gunboats/ship.concept.22.salve.blend"
       ],
@@ -1475,7 +1475,7 @@
     "unapplied_recess_boolean_modifiers": 6,
     "unapplied_triangulate_modifiers": 236
   },
-  "source_sha256": "f91d9db705b2801bcac59074b0d91547ac051760265e2247b2cec2622eaecdff",
+  "source_sha256": "2ac4314b3b9489938a05d8cc60f621364c7180d8adf0420deedc0ceca6a4f91b",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

@@ -14,10 +14,10 @@
   "geometry": {
     "role": "Gunboat",
     "variant": 0,
-    "length": 54.4,
-    "body_width": 20.8,
-    "body_height": 11.2,
-    "hull_scale": 1.6
+    "length": 61.2,
+    "body_width": 23.4,
+    "body_height": 12.6,
+    "hull_scale": 1.8
   },
   "capsule_interface": {
     "interface_id": "EscapeCapsuleMedium.Interface.V1",
@@ -28,14 +28,14 @@
     "max_crew": 8,
     "origin": [
       0.0,
-      2.496,
-      3.52
+      2.808,
+      3.96
     ],
     "origins": [
       [
         0.0,
-        2.496,
-        3.52
+        2.808,
+        3.96
       ]
     ],
     "anchor_direction": [
@@ -80,9 +80,9 @@
       "kind": "Fixed",
       "alternative_kinds": [],
       "local_position": [
-        -7.04,
-        -0.16,
-        -25.92
+        -7.92,
+        -0.18,
+        -29.16
       ],
       "local_direction": [
         0.0,
@@ -133,9 +133,9 @@
       "kind": "Fixed",
       "alternative_kinds": [],
       "local_position": [
-        7.04,
-        -0.16,
-        -25.92
+        7.92,
+        -0.18,
+        -29.16
       ],
       "local_direction": [
         0.0,
@@ -186,9 +186,9 @@
       "kind": "Fixed",
       "alternative_kinds": [],
       "local_position": [
-        -7.68,
-        2.208,
-        -16.8
+        -8.64,
+        2.484,
+        -18.9
       ],
       "local_direction": [
         0.0,
@@ -239,9 +239,9 @@
       "kind": "Fixed",
       "alternative_kinds": [],
       "local_position": [
-        7.68,
-        2.208,
-        -16.8
+        8.64,
+        2.484,
+        -18.9
       ],
       "local_direction": [
         0.0,
@@ -293,8 +293,8 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        2.48,
-        9.92
+        2.79,
+        11.16
       ],
       "local_direction": [
         0.0,
@@ -345,9 +345,9 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        -10.88,
-        0.608,
-        5.6
+        -12.24,
+        0.684,
+        6.3
       ],
       "local_direction": [
         0.0,
@@ -398,9 +398,9 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        10.88,
-        0.608,
-        5.6
+        12.24,
+        0.684,
+        6.3
       ],
       "local_direction": [
         0.0,
@@ -448,7 +448,7 @@
     }
   ],
   "design_notes": [
-    "Individuelles Design (B - Bogenpanzer, Maßstab 1.6x -> 54.4u): 34u Doppel-Holm-Waffenrahmen um minimalen Kern mit großen Lamellen-Radiatorflügeln.",
+    "Individuelles Design (B - Bogenpanzer, Maßstab 1.8x -> 61.2u): 34u Doppel-Holm-Waffenrahmen um minimalen Kern mit großen Lamellen-Radiatorflügeln.",
     "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
     "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Mittel-Rettungskapsel (EscapeCapsuleMedium.Interface.V1 / utility.escape_capsule.medium) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
   ],
@@ -602,8 +602,8 @@
         ],
         "local_position": [
           0.0,
-          2.496,
-          3.52
+          2.808,
+          3.96
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -634,11 +634,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.124,
+          -0.132,
           0.0
         ],
-        "radius": 1.538,
-        "depth": 0.719,
+        "radius": 1.637,
+        "depth": 0.766,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -720,7 +720,7 @@
       {
         "type": "job_value",
         "path": "geometry.length",
-        "value": 54.4
+        "value": 61.2
       }
     ],
     "budget": {

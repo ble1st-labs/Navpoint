@@ -56,17 +56,17 @@ SHIP_SCALE: dict[str, float] = {
     "ship.concept.05.pfeil": 1.0,
     "ship.concept.06.spaehpfeil": 1.0,
     "ship.concept.09.kurier": 1.0,
-    # Corvettes / Gunboats / Multirole frame (1.6x): 51-64u
-    "ship.concept.13.wechselwerk": 1.6,
+    # Corvettes / Gunboats / Multirole frame (1.46x-1.8x): 58-68u
+    "ship.concept.13.wechselwerk": 1.46,
     "ship.concept.18.kuestenschwarm": 1.6,
     "ship.concept.19.kuestenspeer": 1.6,
     "ship.concept.20.tarnessel": 1.6,
-    "ship.concept.21.glaskanne": 1.6,
+    "ship.concept.21.glaskanne": 1.8,
     "ship.concept.22.salve": 1.6,
     # Medium work / survey / miner / MCM / construction ships (2.2x): 97-123u
-    "ship.concept.01.werft": 2.2,
+    "ship.concept.01.werft": 2.125,
     "ship.concept.02.reparaturwerft": 2.2,
-    "ship.concept.03.bergungswerft": 2.2,
+    "ship.concept.03.bergungswerft": 2.19,
     "ship.concept.08.kontor": 2.2,
     "ship.concept.10.vermessungsstern": 2.2,
     "ship.concept.11.schuerfer": 2.2,
@@ -80,13 +80,13 @@ SHIP_SCALE: dict[str, float] = {
     "ship.concept.15.dauerwache": 2.7,
     "ship.concept.16.tiefenjaeger": 2.7,
     "ship.concept.17.konvoischild": 2.7,
-    "ship.concept.23.aussenpostentank": 2.7,
+    "ship.concept.23.aussenpostentank": 2.62,
     "ship.concept.24.tanker": 2.7,
-    # Capital Destroyers & Carriers (3.0x): 210-264u
-    "ship.concept.25.kronentraeger": 3.0,
-    "ship.concept.26.landungsfalke": 3.0,
-    "ship.concept.27.luftschild": 3.0,
-    "ship.concept.28.sturmgeleit": 3.0,
+    # Capital Destroyers & Carriers (2.94x-3.3x): 254-264u (destroyers/carriers are clearly longer than 166-191u frigates)
+    "ship.concept.25.kronentraeger": 2.94,
+    "ship.concept.26.landungsfalke": 3.19,
+    "ship.concept.27.luftschild": 3.3,
+    "ship.concept.28.sturmgeleit": 3.3,
 }
 
 # Two standardized Star-Wars-style conical-octagonal escape pod assets (1:1 world size!).

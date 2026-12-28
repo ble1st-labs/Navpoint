@@ -14,10 +14,10 @@
   "geometry": {
     "role": "Destroyer",
     "variant": 0,
-    "length": 216.0,
-    "body_width": 66.0,
-    "body_height": 36.0,
-    "hull_scale": 3.0
+    "length": 237.6,
+    "body_width": 72.6,
+    "body_height": 39.6,
+    "hull_scale": 3.3
   },
   "capsule_interface": {
     "interface_id": "EscapeCapsuleLarge.Interface.V1",
@@ -27,30 +27,30 @@
     "total_escape_seats": 64,
     "max_crew": 64,
     "origin": [
-      -15.54,
-      14.55,
-      15.6
+      -17.094,
+      16.005,
+      17.16
     ],
     "origins": [
       [
-        -15.54,
-        14.55,
-        15.6
+        -17.094,
+        16.005,
+        17.16
       ],
       [
-        15.54,
-        14.55,
-        15.6
+        17.094,
+        16.005,
+        17.16
       ],
       [
-        -15.54,
-        14.55,
-        31.8
+        -17.094,
+        16.005,
+        34.98
       ],
       [
-        15.54,
-        14.55,
-        31.8
+        17.094,
+        16.005,
+        34.98
       ]
     ],
     "anchor_direction": [
@@ -95,9 +95,9 @@
       "kind": "Fixed",
       "alternative_kinds": [],
       "local_position": [
-        -15.6,
-        1.05,
-        -79.5
+        -17.16,
+        1.155,
+        -87.45
       ],
       "local_direction": [
         0.0,
@@ -148,9 +148,9 @@
       "kind": "Fixed",
       "alternative_kinds": [],
       "local_position": [
-        15.6,
-        1.05,
-        -79.5
+        17.16,
+        1.155,
+        -87.45
       ],
       "local_direction": [
         0.0,
@@ -202,8 +202,8 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        11.1,
-        -14.4
+        12.21,
+        -15.84
       ],
       "local_direction": [
         0.0,
@@ -255,8 +255,8 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        10.35,
-        70.5
+        11.385,
+        77.55
       ],
       "local_direction": [
         0.0,
@@ -307,9 +307,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -16.2,
-        11.1,
-        -37.5
+        -17.82,
+        12.21,
+        -41.25
       ],
       "local_direction": [
         0.0,
@@ -360,9 +360,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        16.2,
-        11.1,
-        -37.5
+        17.82,
+        12.21,
+        -41.25
       ],
       "local_direction": [
         0.0,
@@ -413,9 +413,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -33.45,
-        0.45,
-        12.0
+        -36.795,
+        0.495,
+        13.2
       ],
       "local_direction": [
         0.0,
@@ -466,9 +466,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        33.45,
-        0.45,
-        12.0
+        36.795,
+        0.495,
+        13.2
       ],
       "local_direction": [
         0.0,
@@ -519,9 +519,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -33.45,
-        0.45,
-        48.0
+        -36.795,
+        0.495,
+        52.8
       ],
       "local_direction": [
         0.0,
@@ -572,9 +572,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        33.45,
-        0.45,
-        48.0
+        36.795,
+        0.495,
+        52.8
       ],
       "local_direction": [
         0.0,
@@ -625,9 +625,9 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        -6.6,
-        11.55,
-        -58.5
+        -7.26,
+        12.705,
+        -64.35
       ],
       "local_direction": [
         0.0,
@@ -678,9 +678,9 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        6.6,
-        11.55,
-        -58.5
+        7.26,
+        12.705,
+        -64.35
       ],
       "local_direction": [
         0.0,
@@ -731,9 +731,9 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        -6.6,
-        11.55,
-        -37.5
+        -7.26,
+        12.705,
+        -41.25
       ],
       "local_direction": [
         0.0,
@@ -784,9 +784,9 @@
       "kind": "Missile",
       "alternative_kinds": [],
       "local_position": [
-        6.6,
-        11.55,
-        -37.5
+        7.26,
+        12.705,
+        -41.25
       ],
       "local_direction": [
         0.0,
@@ -838,8 +838,8 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        25.95,
-        21.0
+        28.545,
+        23.1
       ],
       "local_direction": [
         0.0,
@@ -891,8 +891,8 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        10.44,
-        87.0
+        11.484,
+        95.7
       ],
       "local_direction": [
         0.0,
@@ -940,7 +940,7 @@
     }
   ],
   "design_notes": [
-    "Individuelles Design (G - Gleitform, Maßstab 3.0x -> 216.0u): 72u Flächen-Luftabwehr-Zerstörer mit flachem Phased-Array-Radar, 4x +Y + 4x 90°-Seitenturrets und seitlichen Rettungskapseln.",
+    "Individuelles Design (G - Gleitform, Maßstab 3.3x -> 237.6u): 72u Flächen-Luftabwehr-Zerstörer mit flachem Phased-Array-Radar, 4x +Y + 4x 90°-Seitenturrets und seitlichen Rettungskapseln.",
     "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
     "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
   ],
@@ -1093,9 +1093,9 @@
           -1.0
         ],
         "local_position": [
-          -15.54,
-          14.55,
-          15.6
+          -17.094,
+          16.005,
+          17.16
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -1128,9 +1128,9 @@
           -1.0
         ],
         "local_position": [
-          15.54,
-          14.55,
-          15.6
+          17.094,
+          16.005,
+          17.16
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -1163,9 +1163,9 @@
           -1.0
         ],
         "local_position": [
-          -15.54,
-          14.55,
-          31.8
+          -17.094,
+          16.005,
+          34.98
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -1198,9 +1198,9 @@
           -1.0
         ],
         "local_position": [
-          15.54,
-          14.55,
-          31.8
+          17.094,
+          16.005,
+          34.98
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -1231,11 +1231,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.192,
           0.0
         ],
-        "radius": 3.168,
-        "depth": 1.224,
+        "radius": 3.379,
+        "depth": 1.306,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1253,11 +1253,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.192,
           0.0
         ],
-        "radius": 3.168,
-        "depth": 1.224,
+        "radius": 3.379,
+        "depth": 1.306,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1275,11 +1275,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.192,
           0.0
         ],
-        "radius": 3.024,
-        "depth": 1.224,
+        "radius": 3.226,
+        "depth": 1.306,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1297,11 +1297,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.192,
           0.0
         ],
-        "radius": 3.024,
-        "depth": 1.224,
+        "radius": 3.226,
+        "depth": 1.306,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1319,11 +1319,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.192,
           0.0
         ],
-        "radius": 2.808,
-        "depth": 1.224,
+        "radius": 2.995,
+        "depth": 1.306,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1341,11 +1341,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.192,
           0.0
         ],
-        "radius": 2.808,
-        "depth": 1.224,
+        "radius": 2.995,
+        "depth": 1.306,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1363,11 +1363,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.192,
           0.0
         ],
-        "radius": 2.808,
-        "depth": 1.224,
+        "radius": 2.995,
+        "depth": 1.306,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1385,11 +1385,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.192,
           0.0
         ],
-        "radius": 2.808,
-        "depth": 1.224,
+        "radius": 2.995,
+        "depth": 1.306,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1600,7 +1600,7 @@
       {
         "type": "job_value",
         "path": "geometry.length",
-        "value": 216.0
+        "value": 237.6
       }
     ],
     "budget": {

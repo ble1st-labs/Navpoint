@@ -30,7 +30,7 @@ def build_glaskanne_21(ctx):
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", core, mat="steel", bevel=0.05)
         fc.bow_cap(ctx, lod, "HULL__CoreBowCap", -8.8, -0.95, 1.15, 2.35, depth=1.1, mat="dark_steel", accent_mat="hazard")
-        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -6.2, -3.2, 1.45, 2.35, 1.45, 2.05, glass_mat="sensor", brow_mat="dark_steel")
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", -6.2, -3.4, 1.30, 2.10, 0.95, 1.20, glass_mat="sensor", brow_mat="dark_steel", style="cockpit")
 
         # Signature armored twin forward weapon prongs (F0-F3 paired inside!) with tapered armored nose tips.
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):

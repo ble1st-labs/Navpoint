@@ -14,10 +14,10 @@
   "geometry": {
     "role": "Carrier",
     "variant": 1,
-    "length": 228.0,
-    "body_width": 84.0,
-    "body_height": 45.0,
-    "hull_scale": 3.0
+    "length": 242.4,
+    "body_width": 89.3,
+    "body_height": 47.9,
+    "hull_scale": 3.19
   },
   "capsule_interface": {
     "interface_id": "EscapeCapsuleLarge.Interface.V1",
@@ -27,40 +27,40 @@
     "total_escape_seats": 96,
     "max_crew": 80,
     "origin": [
-      -36.54,
-      12.45,
-      -48.0
+      -38.854,
+      13.239,
+      -51.04
     ],
     "origins": [
       [
-        -36.54,
-        12.45,
-        -48.0
+        -38.854,
+        13.239,
+        -51.04
       ],
       [
-        36.54,
-        12.45,
-        -48.0
+        38.854,
+        13.239,
+        -51.04
       ],
       [
-        -36.54,
-        12.45,
-        -12.0
+        -38.854,
+        13.239,
+        -12.76
       ],
       [
-        36.54,
-        12.45,
-        -12.0
+        38.854,
+        13.239,
+        -12.76
       ],
       [
-        -36.54,
-        12.45,
-        18.0
+        -38.854,
+        13.239,
+        19.14
       ],
       [
-        36.54,
-        12.45,
-        18.0
+        38.854,
+        13.239,
+        19.14
       ]
     ],
     "anchor_direction": [
@@ -106,8 +106,8 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        18.54,
-        -72.0
+        19.714,
+        -76.56
       ],
       "local_direction": [
         0.0,
@@ -159,8 +159,8 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        18.96,
-        95.4
+        20.161,
+        101.442
       ],
       "local_direction": [
         0.0,
@@ -211,9 +211,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -43.35,
-        -0.45,
-        -36.0
+        -46.095,
+        -0.478,
+        -38.28
       ],
       "local_direction": [
         0.0,
@@ -264,9 +264,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        43.35,
-        -0.45,
-        -36.0
+        46.095,
+        -0.478,
+        -38.28
       ],
       "local_direction": [
         0.0,
@@ -317,9 +317,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -43.35,
-        -0.45,
-        30.0
+        -46.095,
+        -0.478,
+        31.9
       ],
       "local_direction": [
         0.0,
@@ -370,9 +370,9 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        43.35,
-        -0.45,
-        30.0
+        46.095,
+        -0.478,
+        31.9
       ],
       "local_direction": [
         0.0,
@@ -423,9 +423,9 @@
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
-        -10.5,
-        2.4,
-        -115.5
+        -11.165,
+        2.552,
+        -122.815
       ],
       "local_direction": [
         0.0,
@@ -476,9 +476,9 @@
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
-        10.5,
-        2.4,
-        -115.5
+        11.165,
+        2.552,
+        -122.815
       ],
       "local_direction": [
         0.0,
@@ -529,9 +529,9 @@
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
-        -38.4,
-        8.94,
-        -24.0
+        -40.832,
+        9.506,
+        -25.52
       ],
       "local_direction": [
         0.0,
@@ -582,9 +582,9 @@
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
-        38.4,
-        8.94,
-        -24.0
+        40.832,
+        9.506,
+        -25.52
       ],
       "local_direction": [
         0.0,
@@ -635,9 +635,9 @@
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
-        -38.4,
-        8.94,
-        30.0
+        -40.832,
+        9.506,
+        31.9
       ],
       "local_direction": [
         0.0,
@@ -688,9 +688,9 @@
       "kind": "Utility",
       "alternative_kinds": [],
       "local_position": [
-        38.4,
-        8.94,
-        30.0
+        40.832,
+        9.506,
+        31.9
       ],
       "local_direction": [
         0.0,
@@ -738,7 +738,7 @@
     }
   ],
   "design_notes": [
-    "Individuelles Design (B - Bogenpanzer, Maßstab 3.0x -> 228.0u): 76u Sturm-Dockträger mit Bug-Sturmschleuse, 4x 90°-Seitenturrets für Landeschutz und 6x seitlichen Rettungskapseln.",
+    "Individuelles Design (B - Bogenpanzer, Maßstab 3.2x -> 242.4u): 76u Sturm-Dockträger mit Bug-Sturmschleuse, 4x 90°-Seitenturrets für Landeschutz und 6x seitlichen Rettungskapseln.",
     "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
     "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
   ],
@@ -891,9 +891,9 @@
           -1.0
         ],
         "local_position": [
-          -36.54,
-          12.45,
-          -48.0
+          -38.854,
+          13.239,
+          -51.04
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -926,9 +926,9 @@
           -1.0
         ],
         "local_position": [
-          36.54,
-          12.45,
-          -48.0
+          38.854,
+          13.239,
+          -51.04
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -961,9 +961,9 @@
           -1.0
         ],
         "local_position": [
-          -36.54,
-          12.45,
-          -12.0
+          -38.854,
+          13.239,
+          -12.76
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -996,9 +996,9 @@
           -1.0
         ],
         "local_position": [
-          36.54,
-          12.45,
-          -12.0
+          38.854,
+          13.239,
+          -12.76
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -1031,9 +1031,9 @@
           -1.0
         ],
         "local_position": [
-          -36.54,
-          12.45,
-          18.0
+          -38.854,
+          13.239,
+          19.14
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -1066,9 +1066,9 @@
           -1.0
         ],
         "local_position": [
-          36.54,
-          12.45,
-          18.0
+          38.854,
+          13.239,
+          19.14
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -1099,11 +1099,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.188,
           0.0
         ],
-        "radius": 3.33,
-        "depth": 1.224,
+        "radius": 3.471,
+        "depth": 1.276,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1121,11 +1121,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.188,
           0.0
         ],
-        "radius": 3.33,
-        "depth": 1.224,
+        "radius": 3.471,
+        "depth": 1.276,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1143,11 +1143,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.188,
           0.0
         ],
-        "radius": 2.97,
-        "depth": 1.224,
+        "radius": 3.095,
+        "depth": 1.276,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1165,11 +1165,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.188,
           0.0
         ],
-        "radius": 2.97,
-        "depth": 1.224,
+        "radius": 3.095,
+        "depth": 1.276,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1187,11 +1187,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.188,
           0.0
         ],
-        "radius": 2.97,
-        "depth": 1.224,
+        "radius": 3.095,
+        "depth": 1.276,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1209,11 +1209,11 @@
         "shape": "cylinder",
         "center": [
           0.0,
-          -0.18,
+          -0.188,
           0.0
         ],
-        "radius": 2.97,
-        "depth": 1.224,
+        "radius": 3.095,
+        "depth": 1.276,
         "axis": "Y",
         "segments": 12,
         "targets": [
@@ -1510,7 +1510,7 @@
       {
         "type": "job_value",
         "path": "geometry.length",
-        "value": 228.0
+        "value": 242.4
       }
     ],
     "budget": {

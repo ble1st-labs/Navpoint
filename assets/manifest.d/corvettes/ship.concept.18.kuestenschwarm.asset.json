@@ -663,7 +663,7 @@
     "sha256": "da15f50966387fe27e05df9e0cdf1d6b5edf641aac1a3e09bbf68eb72a467f73",
     "triangles": 24
   },
-  "content_hash": "9c395ec85b857905dfdc160dd3427c2757e32a3e2453635289a033b580ee69ef",
+  "content_hash": "10f1d1ff2a06c363d6f6e61c30db83e12991aefaee6ef34946a9c673e707c2f6",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -877,21 +877,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod0.glb",
-      "sha256": "9c395ec85b857905dfdc160dd3427c2757e32a3e2453635289a033b580ee69ef",
+      "sha256": "10f1d1ff2a06c363d6f6e61c30db83e12991aefaee6ef34946a9c673e707c2f6",
       "triangles": 3948,
       "vertices": 2110
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod1.glb",
-      "sha256": "9b4f25401175dbf126218dd3e9d1c6e9049ea5de63e7a76dc60229265ab319f9",
+      "sha256": "d87019af8c0b7f7d6d1068c73cc2c77d467e8e02e53f392e5b879810926ec3c9",
       "triangles": 1816,
       "vertices": 1022
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod2.glb",
-      "sha256": "4cb2035e3287494deef39b329f3cde1ac000db616407b19510ec9c7064cfbf07",
+      "sha256": "96e5bb9241526f5bac603dd180359d6ef4c0d723e82d6850eb3a8ace869c6155",
       "triangles": 1156,
       "vertices": 646
     }
@@ -972,13 +972,13 @@
   "output": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod0.glb",
   "outputs": [
     {
-      "bytes": 235608,
+      "bytes": 235268,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 29,
-      "sha256": "9c395ec85b857905dfdc160dd3427c2757e32a3e2453635289a033b580ee69ef",
+      "sha256": "10f1d1ff2a06c363d6f6e61c30db83e12991aefaee6ef34946a9c673e707c2f6",
       "source": "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend",
       "source_part_count": 76
     },
@@ -989,7 +989,7 @@
       "path": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 29,
-      "sha256": "9b4f25401175dbf126218dd3e9d1c6e9049ea5de63e7a76dc60229265ab319f9",
+      "sha256": "d87019af8c0b7f7d6d1068c73cc2c77d467e8e02e53f392e5b879810926ec3c9",
       "source": "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend",
       "source_part_count": 63
     },
@@ -1000,7 +1000,7 @@
       "path": "assets/runtime/corvettes/ship.concept.18.kuestenschwarm.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 23,
-      "sha256": "4cb2035e3287494deef39b329f3cde1ac000db616407b19510ec9c7064cfbf07",
+      "sha256": "96e5bb9241526f5bac603dd180359d6ef4c0d723e82d6850eb3a8ace869c6155",
       "source": "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend",
       "source_part_count": 36
     },
@@ -1019,13 +1019,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 233335,
+      "bytes": 233356,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.three_quarter.png",
       "review_state": "attached",
-      "sha256": "de6b57e28966f8d8e8f6e9a514684790670edf7e3e4b5b4dec5d4e51c91f657c",
+      "sha256": "7591d3d6c510569bbd98e42978fbf8da0accd27a4a95625390be996084ce818f",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1035,13 +1035,13 @@
       "width": 640
     },
     {
-      "bytes": 209160,
+      "bytes": 209315,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.side.png",
       "review_state": "attached",
-      "sha256": "778f4fa5cca327a6640fa69914f668789cc4976b1e5258117e1fe7c6da80e9c1",
+      "sha256": "ab5bf2cadbfe24d78ae4921a587338ac598e8f6195f1a4a404ee0d279aa46005",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1051,13 +1051,13 @@
       "width": 640
     },
     {
-      "bytes": 286895,
+      "bytes": 287363,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.front.png",
       "review_state": "attached",
-      "sha256": "84baeed7206c10c26ef771a7b4d04f88b591f2aa31d74a9ebe4c36d3d37ba903",
+      "sha256": "f404d05aeea60016e61d88e25e3edf7213c4e7a8d7ca0fa1c41b4d4585eebe1a",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1083,13 +1083,13 @@
       "width": 640
     },
     {
-      "bytes": 237931,
+      "bytes": 237969,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.side_port.png",
       "review_state": "attached",
-      "sha256": "829fd55e854ea892ee497ba2fd23047074496dfb0a5fe5e4820c8ac7a6cd38da",
+      "sha256": "811a8249a6b0d17268986a23648a4b6543eb69614f7721ab9c399ed305465f7b",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1099,13 +1099,13 @@
       "width": 640
     },
     {
-      "bytes": 268029,
+      "bytes": 268115,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.rear_three_quarter.png",
       "review_state": "attached",
-      "sha256": "47a124355ae0ae9feeeaa8473ab59bad3db0f15cc8133b5df17310b925cacaa5",
+      "sha256": "87d91d5dd2e18b456f4d0029b053e8a400d693a300dc30a3047289b4cb46c0b7",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1115,13 +1115,13 @@
       "width": 640
     },
     {
-      "bytes": 268952,
+      "bytes": 269090,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.top.png",
       "review_state": "attached",
-      "sha256": "66eba296927cd943f5cbe65450e1991e214dafe86ad6bda4782a5d6ed1d999e9",
+      "sha256": "46b51b6cdb92534b1551fc1fc71352522f540586e524308fd03e558ac70a80c8",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1147,13 +1147,13 @@
       "width": 640
     },
     {
-      "bytes": 526009,
+      "bytes": 525762,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.close_front_starboard.png",
       "review_state": "attached",
-      "sha256": "8da1c86bee8e19497db138ea69f54fea4de93adbff4d8b2700c884f4b88aca72",
+      "sha256": "296b0f564b5e1b5ba4ba7a8c3e7fa2e84d696f171f0951fdb81e3aca4aca53c2",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1169,13 +1169,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 487619,
+      "bytes": 487822,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.close_rear_port.png",
       "review_state": "attached",
-      "sha256": "aae10293ddb658f9716f230729121e4355712db0873467d92b9d64f462bf089b",
+      "sha256": "062c798d91ace12dc76d43ee6a91b51afa1ad8473b87900d6e73d948937d13cb",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1191,13 +1191,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 403025,
+      "bytes": 403183,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.close_starboard.png",
       "review_state": "attached",
-      "sha256": "6b5e5b9f766622ac6a255603b30ddff8e78e80d43021621889da316de53ebc6b",
+      "sha256": "f30ed9f2c8e755c1cb7ea487548cbc36c8bbfcc5d3d4b731fa5c53c0403c807b",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1208,13 +1208,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 390303,
+      "bytes": 390594,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.close_port.png",
       "review_state": "attached",
-      "sha256": "b2cbc4fc0220317c80bd54f0bde15e4ad5e8a69ff8c4c227a2b35d526d8ee648",
+      "sha256": "3ce974e5026004b0e902179e432a3f8effcec924d9242f0ff336c9a864e9b41e",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1225,13 +1225,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 423419,
+      "bytes": 423883,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.close_top.png",
       "review_state": "attached",
-      "sha256": "5f8288dc87e681c79f1db82159de485456ebc0adb9c89ccfd60809ae6e97f6bc",
+      "sha256": "907ca37af9863e4c06952e33c4a4de5fa24a84989b64877bf442ce843e51d961",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1242,14 +1242,14 @@
       "zoom": 0.5
     },
     {
-      "bytes": 461888,
+      "bytes": 462066,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "653ce726bb9254b3d4ff7bbda3ccbf8b46913214008f2b16574b38bb67fd63e8",
+      "sha256": "a75c6acccc206350077b2fa2a15744797fac7f2b586c8a5848ae67c8f1f48fb3",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1259,13 +1259,13 @@
       "width": 768
     },
     {
-      "bytes": 300704,
+      "bytes": 300773,
       "collision_display": "not_included",
       "framing": "far",
       "height": 512,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "0f558174f4e5fa94b659873f6d7ef5a5099b1de1347f84d0809d204e66f58fd2",
+      "sha256": "2b2bd86df810030bf78f853fe9826a34c9154d2cd27e183a805ef60ec333ae60",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1314,7 +1314,7 @@
       "anchor_labels": [
         "E0"
       ],
-      "bytes": 236045,
+      "bytes": 235991,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "framing": "far",
@@ -1330,7 +1330,7 @@
       "height": 480,
       "path": "assets/previews/corvettes/ship.concept.18.kuestenschwarm.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "a2f25589eca5cfd7e70f5ed3d01aac340976fe2c8db117a4107f84dccd596279",
+      "sha256": "f1401dc077c10af0c7ebd1f709f646670d12f4bf57de445f1118cb91fbc3427e",
       "source": [
         "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend"
       ],
@@ -1512,7 +1512,7 @@
     "unapplied_recess_boolean_modifiers": 9,
     "unapplied_triangulate_modifiers": 211
   },
-  "source_sha256": "701f39a660e36598803186c7e43fc78e4a92d9ba00d4109a6367d61c30051d86",
+  "source_sha256": "180c1375bcee7a5eeecd76c03fcce245495c6201bf350370fbda0a052fa00014",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

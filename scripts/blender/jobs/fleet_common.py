@@ -295,15 +295,27 @@ def integrated_visor(
     so large warships read at true 100-260u scale instead of showing giant scout-sized glass panes.
 
     - Small (<= 1.05x): flush single cockpit visor.
-    - Corvettes / Gunboats (1.05x..1.85x): compact low armored tactical bridge (~3.2-4.4u wide,
+    - Corvettes / Gunboats (1.05x..1.85x): compact low armored tactical bridge (~3.2-5.5u wide,
       human-scaled narrow viewport slit, low sensor bar).
     - Medium & Industrial (1.85x..2.45x or style='industrial'): crisp armored single-tier bridge
       with narrow mullioned panoramic slit, subtle wing nocks, and sensor bar (max ~12u wide).
     - Large / Capital Warships (> 2.45x, default style): readable two-tier command citadel with
       two thin human-scaled recessed window bands, dark mullions, wing nocks, and elevated sensor bar
-      (max ~15u wide — never a single giant windshield).
+      (max ~15u wide for frigates, ~21u for capital warships >= 2.9x — never a single giant windshield).
+    - style='cockpit': forces the small flush cockpit canopy on a larger hull (e.g. Glaskanne minimal cockpit core).
     """
     s = hull_scale(ctx)
+    if style == "cockpit":
+        zc = (z_front + z_rear) * 0.5
+        hz = max(0.8, (z_rear - z_front) * 0.5)
+        hx = max(0.6, (hx_front + hx_rear) * 0.5)
+        hy = max(0.45, (y_top - y_bot) * 0.72)
+        dome(ctx, lod, f"{name}Glass", (0.0, y_bot + hy * 0.18, zc), (hx * 0.88, hy, hz), mat=glass_mat, segments=12, rings=6)
+        if lod != "LOD2":
+            box(ctx, lod, f"{name}Collar", (0.0, y_bot + 0.08, zc), (hx * 1.92, 0.24, hz * 1.96), mat=brow_mat, bevel=0.02)
+            box(ctx, lod, f"{name}Spine", (0.0, y_bot + hy * 0.52, z_rear - hz * 0.24), (hx * 0.42, hy * 0.85, hz * 0.95), mat=brow_mat, bevel=0.02)
+        return
+
     if s <= 1.05:
         visor = [
             st(z_front, y_bot, y_bot + (y_top - y_bot) * 0.55, hx_front, chamfer=min(hx_front * 0.28, 0.25)),
@@ -323,8 +335,8 @@ def integrated_visor(
     z_mid = (z_front + z_rear) * 0.5
 
     if s <= 1.85:
-        # Compact low-profile tactical bridge for 55-70u corvettes & gunboats (max ~4.4u world width, ~0.58u slit).
-        max_hx_u = 2.2 / s
+        # Compact low-profile tactical bridge for 55-70u corvettes & gunboats (max ~5.5u world width, ~0.58u slit).
+        max_hx_u = 2.75 / s
         w_f = min(hx_front * 0.54, max_hx_u * 0.88)
         w_r = min(hx_rear * 0.58, max_hx_u)
         cap_h = min(h * 0.78, 1.85 / s)
@@ -421,7 +433,8 @@ def integrated_visor(
 
     # Large / Capital Warships (Frigates, Destroyers, Landungsfalke):
     # Prominent stepped 2-tier command citadel, BUT with human-scaled narrow horizontal slits (~1.0-1.2u world)!
-    max_hx_u = 7.4 / s
+    # Frigates/freighters: max ~15.4u wide; capital warships (>= 2.9x): max ~21u wide (8-9% of hull length).
+    max_hx_u = (10.5 if s >= 2.9 else 7.7) / s
     w_f = min(hx_front * 0.76, max_hx_u * 0.88)
     w_r = min(hx_rear * 0.80, max_hx_u)
     slit_h1 = min(h * 0.18, 1.18 / s)
@@ -731,7 +744,7 @@ def build_socket(ctx, lod: str, frame, kind: str, accent: str = "hazard", scale:
         box(ctx, lod, f"{prefix}__QuickConnect", (0.0, -0.16 * s, -0.12 * s), (0.85 * s, 0.50 * s, 0.34 * s), mat=accent, parent=frame, unscaled=True)
         if lod != "LOD2":
             for side, tag in ((-1.0, "L"), (1.0, "R")):
-                box(ctx, lod, f"{prefix}__Clamp_{tag}", (side * 0.56 * s, -0.22 * s, -0.05 * s), (0.18 * s, 0.70 * s, 0.46 * s), mat="utility", parent=frame, unscaled=True)
+                box(ctx, lod, f"{prefix}__Clamp_{tag}", (side * 0.62 * s, -0.18 * s, -0.05 * s), (0.20 * s, 0.76 * s, 0.46 * s), mat="utility", parent=frame, unscaled=True)
     else:  # External / universal bay
         box(ctx, lod, f"{prefix}__UniversalBay", (0.0, -0.24 * s, 0.10 * s), (1.65 * s, 0.80 * s, 1.65 * s), mat="dark_steel", parent=frame, unscaled=True)
         ring(ctx, lod, f"{prefix}__LockRing", (0.0, 0.14 * s, 0.10 * s), 0.76 * s, 0.50 * s, 0.20 * s, mat=accent, parent=frame, axis="Y", segments=12 if lod == "LOD0" else 6, minimum=6, unscaled=True)
