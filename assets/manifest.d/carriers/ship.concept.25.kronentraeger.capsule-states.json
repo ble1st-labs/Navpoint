@@ -27,11 +27,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 421,
+        "contact_edges": 476,
         "contact_kind_counts": {
-          "embedded_volume": 43,
-          "surface_contact": 14,
-          "surface_intersection": 364
+          "embedded_volume": 45,
+          "surface_contact": 22,
+          "surface_intersection": 409
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -39,7 +39,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 229
+        "visible_parts": 255
       },
       "LOD1": {
         "base_bounds": {
@@ -55,11 +55,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 378,
+        "contact_edges": 426,
         "contact_kind_counts": {
-          "embedded_volume": 42,
-          "surface_contact": 14,
-          "surface_intersection": 322
+          "embedded_volume": 45,
+          "surface_contact": 10,
+          "surface_intersection": 371
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -67,7 +67,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 199
+        "visible_parts": 217
       },
       "LOD2": {
         "base_bounds": {
@@ -83,11 +83,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 198,
+        "contact_edges": 202,
         "contact_kind_counts": {
-          "embedded_volume": 16,
+          "embedded_volume": 14,
           "surface_contact": 1,
-          "surface_intersection": 181
+          "surface_intersection": 187
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -95,7 +95,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 127
+        "visible_parts": 129
       }
     },
     "review_state": "attached",
@@ -205,10 +205,18 @@
       "LOD0__HULL__DeckEdgePort",
       "LOD0__HULL__DeckEdgeStbd",
       "LOD0__HULL__DeckDeflector_F",
+      "LOD0__HULL__DeckDeflectorLip_F",
       "LOD0__HULL__DeckDeflector_M",
+      "LOD0__HULL__DeckDeflectorLip_M",
       "LOD0__HULL__DeckDeflector_A",
+      "LOD0__HULL__DeckDeflectorLip_A",
+      "LOD0__HULL__ArrestorWire_0",
+      "LOD0__HULL__ArrestorWire_1",
+      "LOD0__HULL__ArrestorWire_2",
+      "LOD0__HULL__DeckLiftFrame_Fwd",
       "LOD0__HULL__DeckLift_Fwd",
       "LOD0__HULL__DeckLiftTrim_Fwd",
+      "LOD0__HULL__DeckLiftFrame_Aft",
       "LOD0__HULL__DeckLift_Aft",
       "LOD0__HULL__DeckLiftTrim_Aft",
       "LOD0__HULL__StarboardIsland",
@@ -225,6 +233,7 @@
       "LOD0__HULL__GalleryWalkPort",
       "LOD0__HULL__HangarFramePort",
       "LOD0__HULL__HangarPortalPort",
+      "LOD0__HULL__HangarInteriorPort",
       "LOD0__HULL__HangarDoorPort",
       "LOD0__HULL__SponsonFwdStbd",
       "LOD0__HULL__SponsonMidFwdStbd",
@@ -233,6 +242,7 @@
       "LOD0__HULL__GalleryWalkStbd",
       "LOD0__HULL__HangarFrameStbd",
       "LOD0__HULL__HangarPortalStbd",
+      "LOD0__HULL__HangarInteriorStbd",
       "LOD0__HULL__HangarDoorStbd",
       "LOD0__HULL__AftRadBasePort",
       "LOD0__HULL__AftRadFinPort_0",
@@ -264,29 +274,45 @@
       "LOD0__HULL__EngNozzleInStbd",
       "LOD0__HULL__EngGlowInStbd",
       "LOD0__HULL__EngCollarInStbd",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.0__ArmorPlate",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.0__RecessLip",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.0__SlewBearing",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.0__SlewTrack",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.0__BayFloor",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.1__ArmorPlate",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.1__RecessLip",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.1__SlewBearing",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.1__SlewTrack",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.1__BayFloor",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.2__ArmorPlate",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.2__RecessLip",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.2__SlewBearing",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.2__SlewTrack",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.2__BayFloor",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.3__ArmorPlate",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.3__RecessLip",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.3__SlewBearing",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.3__SlewTrack",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.3__BayFloor",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.4__ArmorPlate",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.4__RecessLip",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.4__SlewBearing",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.4__SlewTrack",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.4__BayFloor",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.5__ArmorPlate",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.5__RecessLip",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.5__SlewBearing",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.5__SlewTrack",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.5__BayFloor",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.6__ArmorPlate",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.6__RecessLip",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.6__SlewBearing",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.6__SlewTrack",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.6__BayFloor",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.7__ArmorPlate",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.7__RecessLip",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.7__SlewBearing",
+      "LOD0__BAY__ship.concept.25.kronentraeger.T.7__SlewTrack",
       "LOD0__BAY__ship.concept.25.kronentraeger.T.7__BayFloor",
       "LOD0__BAY__ship.concept.25.kronentraeger.U.0__Backplate",
       "LOD0__BAY__ship.concept.25.kronentraeger.U.0__QuickConnect",
@@ -514,11 +540,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 237,
+        "contact_edges": 290,
         "contact_kind_counts": {
           "embedded_volume": 45,
-          "surface_contact": 2,
-          "surface_intersection": 190
+          "surface_contact": 4,
+          "surface_intersection": 241
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -526,7 +552,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 145
+        "visible_parts": 171
       },
       "LOD1": {
         "base_bounds": {
@@ -542,11 +568,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 229,
+        "contact_edges": 274,
         "contact_kind_counts": {
           "embedded_volume": 43,
-          "surface_contact": 2,
-          "surface_intersection": 184
+          "surface_contact": 4,
+          "surface_intersection": 227
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -554,7 +580,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 139
+        "visible_parts": 157
       },
       "LOD2": {
         "base_bounds": {
@@ -570,11 +596,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 124,
+        "contact_edges": 130,
         "contact_kind_counts": {
           "embedded_volume": 14,
           "surface_contact": 1,
-          "surface_intersection": 109
+          "surface_intersection": 115
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -582,7 +608,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 79
+        "visible_parts": 81
       }
     },
     "review_state": "separated",

@@ -27,11 +27,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 117,
+        "contact_edges": 123,
         "contact_kind_counts": {
           "embedded_volume": 3,
-          "surface_contact": 5,
-          "surface_intersection": 109
+          "surface_contact": 8,
+          "surface_intersection": 112
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -39,7 +39,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 70
+        "visible_parts": 74
       },
       "LOD1": {
         "base_bounds": {
@@ -55,11 +55,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 98,
+        "contact_edges": 104,
         "contact_kind_counts": {
           "embedded_volume": 2,
-          "surface_contact": 5,
-          "surface_intersection": 91
+          "surface_contact": 4,
+          "surface_intersection": 98
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -67,7 +67,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 62
+        "visible_parts": 64
       },
       "LOD2": {
         "base_bounds": {
@@ -180,11 +180,15 @@
       "LOD0__BAY__ship.concept.19.kuestenspeer.F.1__Rail",
       "LOD0__BAY__ship.concept.19.kuestenspeer.F.1__Cheek_L",
       "LOD0__BAY__ship.concept.19.kuestenspeer.F.1__Cheek_R",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.T.0__ArmorPlate",
       "LOD0__BAY__ship.concept.19.kuestenspeer.T.0__RecessLip",
       "LOD0__BAY__ship.concept.19.kuestenspeer.T.0__SlewBearing",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.T.0__SlewTrack",
       "LOD0__BAY__ship.concept.19.kuestenspeer.T.0__BayFloor",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.T.1__ArmorPlate",
       "LOD0__BAY__ship.concept.19.kuestenspeer.T.1__RecessLip",
       "LOD0__BAY__ship.concept.19.kuestenspeer.T.1__SlewBearing",
+      "LOD0__BAY__ship.concept.19.kuestenspeer.T.1__SlewTrack",
       "LOD0__BAY__ship.concept.19.kuestenspeer.T.1__BayFloor",
       "LOD0__BAY__ship.concept.19.kuestenspeer.U.0__Backplate",
       "LOD0__BAY__ship.concept.19.kuestenspeer.U.0__QuickConnect",
@@ -342,11 +346,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 84,
+        "contact_edges": 93,
         "contact_kind_counts": {
           "embedded_volume": 3,
-          "surface_contact": 3,
-          "surface_intersection": 78
+          "surface_contact": 4,
+          "surface_intersection": 86
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -354,7 +358,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 56
+        "visible_parts": 60
       },
       "LOD1": {
         "base_bounds": {
@@ -370,11 +374,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 73,
+        "contact_edges": 80,
         "contact_kind_counts": {
           "embedded_volume": 2,
-          "surface_contact": 3,
-          "surface_intersection": 68
+          "surface_contact": 4,
+          "surface_intersection": 74
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -382,7 +386,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 52
+        "visible_parts": 54
       },
       "LOD2": {
         "base_bounds": {

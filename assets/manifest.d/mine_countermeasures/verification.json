@@ -10,7 +10,7 @@
         "LOD0": {
           "max": [
             26.825138092041016,
-            12.251399993896484,
+            12.154800415039062,
             67.24959564208984
           ],
           "min": [
@@ -22,7 +22,7 @@
         "LOD1": {
           "max": [
             26.84000015258789,
-            12.251399993896484,
+            12.154800415039062,
             67.24959564208984
           ],
           "min": [
@@ -34,7 +34,7 @@
         "LOD2": {
           "max": [
             26.84000015258789,
-            12.251399993896484,
+            12.154800415039062,
             67.24959564208984
           ],
           "min": [
@@ -80,14 +80,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 3,
-        "LOD0": 36,
-        "LOD1": 36,
+        "LOD0": 40,
+        "LOD1": 40,
         "LOD2": 28
       },
       "source": "assets/blender/mine_countermeasures/ship.concept.29.minengeleit.blend",
       "triangles": {
-        "LOD0": 6204,
-        "LOD1": 2698,
+        "LOD0": 6552,
+        "LOD1": 2914,
         "LOD2": 1902
       }
     },
@@ -101,7 +101,7 @@
         "LOD0": {
           "max": [
             19.525001525878906,
-            11.019399642944336,
+            10.922800064086914,
             62.14999771118164
           ],
           "min": [
@@ -113,7 +113,7 @@
         "LOD1": {
           "max": [
             19.525001525878906,
-            11.019399642944336,
+            10.922800064086914,
             62.14999771118164
           ],
           "min": [
@@ -125,7 +125,7 @@
         "LOD2": {
           "max": [
             19.25,
-            11.019399642944336,
+            10.922800064086914,
             62.14999771118164
           ],
           "min": [
@@ -169,14 +169,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 3,
-        "LOD0": 31,
-        "LOD1": 31,
+        "LOD0": 33,
+        "LOD1": 33,
         "LOD2": 25
       },
       "source": "assets/blender/mine_countermeasures/ship.concept.30.minenjaeger.blend",
       "triangles": {
-        "LOD0": 5834,
-        "LOD1": 2448,
+        "LOD0": 5734,
+        "LOD1": 2568,
         "LOD2": 1662
       }
     }
@@ -339,7 +339,7 @@
     "ship.concept.29.minengeleit: LOD2 exported",
     "ship.concept.29.minengeleit: strictly decreasing positive LOD triangle counts",
     "ship.concept.29.minengeleit: primary output/content_hash",
-    "ship.concept.29.minengeleit: LOD0 within job working budget (700, 9300) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6204 (graybox deviations are reported, not hidden)",
+    "ship.concept.29.minengeleit: LOD0 within job working budget (700, 9300) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6552 (graybox deviations are reported, not hidden)",
     "ship.concept.29.minengeleit: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.29.minengeleit: collision is coarser than visible LOD0",
     "ship.concept.29.minengeleit: job-required source assembly LOD0/HULL__MainBody",
@@ -1249,7 +1249,7 @@
     "ship.concept.30.minenjaeger: LOD2 exported",
     "ship.concept.30.minenjaeger: strictly decreasing positive LOD triangle counts",
     "ship.concept.30.minenjaeger: primary output/content_hash",
-    "ship.concept.30.minenjaeger: LOD0 within job working budget (700, 8100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5834 (graybox deviations are reported, not hidden)",
+    "ship.concept.30.minenjaeger: LOD0 within job working budget (700, 8100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5734 (graybox deviations are reported, not hidden)",
     "ship.concept.30.minenjaeger: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.30.minenjaeger: collision is coarser than visible LOD0",
     "ship.concept.30.minenjaeger: job-required source assembly LOD0/HULL__MainBody",
@@ -1926,13 +1926,13 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.29.minengeleit": {
-      "LOD0": 6204,
-      "LOD1": 2698,
+      "LOD0": 6552,
+      "LOD1": 2914,
       "LOD2": 1902
     },
     "ship.concept.30.minenjaeger": {
-      "LOD0": 5834,
-      "LOD1": 2448,
+      "LOD0": 5734,
+      "LOD1": 2568,
       "LOD2": 1662
     }
   },

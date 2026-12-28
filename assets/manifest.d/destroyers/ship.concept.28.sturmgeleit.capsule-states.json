@@ -17,7 +17,7 @@
         "base_bounds": {
           "max": [
             36.192481994628906,
-            24.60900115966797,
+            24.423999786376953,
             118.45800018310547
           ],
           "min": [
@@ -27,11 +27,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 307,
+        "contact_edges": 334,
         "contact_kind_counts": {
-          "embedded_volume": 15,
+          "embedded_volume": 18,
           "surface_contact": 10,
-          "surface_intersection": 282
+          "surface_intersection": 306
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -39,13 +39,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 168
+        "visible_parts": 184
       },
       "LOD1": {
         "base_bounds": {
           "max": [
             36.192481994628906,
-            24.60900115966797,
+            24.423999786376953,
             118.45800018310547
           ],
           "min": [
@@ -55,11 +55,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 270,
+        "contact_edges": 290,
         "contact_kind_counts": {
-          "embedded_volume": 15,
-          "surface_contact": 12,
-          "surface_intersection": 243
+          "embedded_volume": 17,
+          "surface_contact": 4,
+          "surface_intersection": 269
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -67,13 +67,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 145
+        "visible_parts": 151
       },
       "LOD2": {
         "base_bounds": {
           "max": [
             36.150001525878906,
-            23.285999298095703,
+            23.916000366210938,
             118.45800018310547
           ],
           "min": [
@@ -190,6 +190,10 @@
       "LOD0__HULL__BridgeVisorUpperGlass",
       "LOD0__HULL__BridgeVisorWingPort",
       "LOD0__HULL__BridgeVisorWingStbd",
+      "LOD0__HULL__BridgeVisorMullionLo_L2",
+      "LOD0__HULL__BridgeVisorMullionLo_L1",
+      "LOD0__HULL__BridgeVisorMullionLo_R1",
+      "LOD0__HULL__BridgeVisorMullionLo_R2",
       "LOD0__HULL__BridgeVisorSensorBar",
       "LOD0__HULL__BowPlateUpper",
       "LOD0__HULL__AftSpinePlate",
@@ -249,23 +253,35 @@
       "LOD0__BAY__ship.concept.28.sturmgeleit.F.3__Rail",
       "LOD0__BAY__ship.concept.28.sturmgeleit.F.3__Cheek_L",
       "LOD0__BAY__ship.concept.28.sturmgeleit.F.3__Cheek_R",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.0__ArmorPlate",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.0__RecessLip",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.0__SlewBearing",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.0__SlewTrack",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.0__BayFloor",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.1__ArmorPlate",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.1__RecessLip",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.1__SlewBearing",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.1__SlewTrack",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.1__BayFloor",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.2__ArmorPlate",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.2__RecessLip",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.2__SlewBearing",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.2__SlewTrack",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.2__BayFloor",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.3__ArmorPlate",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.3__RecessLip",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.3__SlewBearing",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.3__SlewTrack",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.3__BayFloor",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.4__ArmorPlate",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.4__RecessLip",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.4__SlewBearing",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.4__SlewTrack",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.4__BayFloor",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.5__ArmorPlate",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.5__RecessLip",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.5__SlewBearing",
+      "LOD0__BAY__ship.concept.28.sturmgeleit.T.5__SlewTrack",
       "LOD0__BAY__ship.concept.28.sturmgeleit.T.5__BayFloor",
       "LOD0__BAY__ship.concept.28.sturmgeleit.M.0__LauncherBay",
       "LOD0__BAY__ship.concept.28.sturmgeleit.M.0__BlastFrame",
@@ -338,7 +354,7 @@
       "bounds": {
         "max": [
           36.599998474121094,
-          24.689001083374023,
+          24.503999710083008,
           118.53800201416016
         ],
         "min": [
@@ -365,7 +381,7 @@
       "bounds": {
         "max": [
           36.599998474121094,
-          24.689001083374023,
+          24.503999710083008,
           118.53800201416016
         ],
         "min": [
@@ -449,7 +465,7 @@
         "base_bounds": {
           "max": [
             36.192481994628906,
-            24.60900115966797,
+            24.423999786376953,
             118.45800018310547
           ],
           "min": [
@@ -459,11 +475,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 182,
+        "contact_edges": 206,
         "contact_kind_counts": {
           "embedded_volume": 14,
           "surface_contact": 2,
-          "surface_intersection": 166
+          "surface_intersection": 190
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -471,13 +487,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 112
+        "visible_parts": 128
       },
       "LOD1": {
         "base_bounds": {
           "max": [
             36.192481994628906,
-            24.60900115966797,
+            24.423999786376953,
             118.45800018310547
           ],
           "min": [
@@ -487,11 +503,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 167,
+        "contact_edges": 185,
         "contact_kind_counts": {
           "embedded_volume": 12,
           "surface_contact": 4,
-          "surface_intersection": 151
+          "surface_intersection": 169
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -499,13 +515,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 105
+        "visible_parts": 111
       },
       "LOD2": {
         "base_bounds": {
           "max": [
             36.150001525878906,
-            23.285999298095703,
+            23.916000366210938,
             118.45800018310547
           ],
           "min": [

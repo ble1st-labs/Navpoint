@@ -89,7 +89,7 @@
     "sha256": "6f536c57bee1f09f877f7f3f9a553e0e4437cd46417f6156f1abb715eed71719",
     "triangles": 40
   },
-  "content_hash": "1f673f1bd9178b666917429b186441a66866f1c1e81d343eb4e01e88a96a7f9e",
+  "content_hash": "dd03085d7298b615220004a86dd5748d6ecc9bd6157b83bb5e7bc14dec09db6d",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -115,21 +115,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.point_defense_1.l.lod0.glb",
-      "sha256": "1f673f1bd9178b666917429b186441a66866f1c1e81d343eb4e01e88a96a7f9e",
+      "sha256": "dd03085d7298b615220004a86dd5748d6ecc9bd6157b83bb5e7bc14dec09db6d",
       "triangles": 492,
       "vertices": 300
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.point_defense_1.l.lod1.glb",
-      "sha256": "0ef75e2a8d42379a2275d35ae0b01df0e23d11f11e2672e2939af92a9b933830",
+      "sha256": "a8ab1990e20e7668cf29617ac57d9deccbf3e3deb6c90e77750dc9d2eb5f1720",
       "triangles": 284,
       "vertices": 178
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/weapons/weapon.point_defense_1.l.lod2.glb",
-      "sha256": "cec237df8f70441d1dacec2f744303800b9d9d70c6629fca8444a24acd65cdaa",
+      "sha256": "40290ddcfdbf95bc9bcb253eee56d868be9321956eae05f1750e0a773a13c986",
       "triangles": 172,
       "vertices": 112
     }
@@ -140,10 +140,10 @@
       {
         "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.58,
+        "metallic": 0.56,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.44
+        "roughness": 0.46
       },
       {
         "base_color_hex": "#4C5660",
@@ -151,31 +151,31 @@
         "metallic": 0.24,
         "name": "NP_Gunmetal",
         "role": "gunmetal",
-        "roughness": 0.56
+        "roughness": 0.58
       },
       {
-        "base_color_hex": "#E07E20",
+        "base_color_hex": "#C47224",
         "emission_strength": 0.0,
         "metallic": 0.12,
         "name": "NP_HazardOrange",
         "role": "hazard",
-        "roughness": 0.52
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#1F5B78",
-        "emission_strength": 0.28,
-        "metallic": 0.55,
+        "base_color_hex": "#1C465C",
+        "emission_strength": 0.14,
+        "metallic": 0.52,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.14
+        "roughness": 0.16
       },
       {
-        "base_color_hex": "#C4C6BF",
+        "base_color_hex": "#A8ABA5",
         "emission_strength": 0.0,
         "metallic": 0.18,
         "name": "NP_WarmGrey",
         "role": "warm_grey",
-        "roughness": 0.56
+        "roughness": 0.6
       }
     ],
     "textures": [],
@@ -254,35 +254,35 @@
   "output": "assets/runtime/weapons/weapon.point_defense_1.l.lod0.glb",
   "outputs": [
     {
-      "bytes": 39652,
+      "bytes": 39656,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/weapons/weapon.point_defense_1.l.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 11,
-      "sha256": "1f673f1bd9178b666917429b186441a66866f1c1e81d343eb4e01e88a96a7f9e",
+      "sha256": "dd03085d7298b615220004a86dd5748d6ecc9bd6157b83bb5e7bc14dec09db6d",
       "source": "assets/blender/weapons/weapon.point_defense_1.l.blend",
       "source_part_count": 28
     },
     {
-      "bytes": 27492,
+      "bytes": 27496,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/weapons/weapon.point_defense_1.l.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 9,
-      "sha256": "0ef75e2a8d42379a2275d35ae0b01df0e23d11f11e2672e2939af92a9b933830",
+      "sha256": "a8ab1990e20e7668cf29617ac57d9deccbf3e3deb6c90e77750dc9d2eb5f1720",
       "source": "assets/blender/weapons/weapon.point_defense_1.l.blend",
       "source_part_count": 19
     },
     {
-      "bytes": 19752,
+      "bytes": 19756,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/weapons/weapon.point_defense_1.l.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 7,
-      "sha256": "cec237df8f70441d1dacec2f744303800b9d9d70c6629fca8444a24acd65cdaa",
+      "sha256": "40290ddcfdbf95bc9bcb253eee56d868be9321956eae05f1750e0a773a13c986",
       "source": "assets/blender/weapons/weapon.point_defense_1.l.blend",
       "source_part_count": 13
     },
@@ -356,13 +356,13 @@
   ],
   "previews": [
     {
-      "bytes": 260615,
+      "bytes": 255408,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.three_quarter.png",
       "review_state": "attached",
-      "sha256": "fb4da61a841fb7c504f8b612631ddff1a3ac2313b4691b83ecfb01fe624ececd",
+      "sha256": "e3587024dbdd1aa4e10f96d000d83cbab0eb252cceb48f917841ef7dcb6670da",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -372,13 +372,13 @@
       "width": 640
     },
     {
-      "bytes": 273086,
+      "bytes": 267056,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.side.png",
       "review_state": "attached",
-      "sha256": "fd7bf034c6f40b0f4f23ba66d0f7107bd88355963a80a939a63d79a344e44703",
+      "sha256": "c9d03b32d372b96517b18f9aad0eb16f1cff86a41dc78dd7e8e92be17d9b0163",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -388,13 +388,13 @@
       "width": 640
     },
     {
-      "bytes": 347120,
+      "bytes": 338233,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.front.png",
       "review_state": "attached",
-      "sha256": "62b6de18458fdb8d09b0f15e5fdb30933cb271c01f1d010ce3e7e0e78af10219",
+      "sha256": "0d5a44af553f7815b2a75398fb654aa1a47c0757399cd424925961e88fe8ee57",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -404,13 +404,13 @@
       "width": 640
     },
     {
-      "bytes": 340403,
+      "bytes": 335526,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.rear.png",
       "review_state": "attached",
-      "sha256": "feb77acd5fcabaf8a2d3570df35b2977ce278d89a885e8a671bc072bed72d57e",
+      "sha256": "c68c52ffbf68d8f9cc96303c60c30d2aec84bed996bb448d6c2c0c9cb85a204b",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -420,13 +420,13 @@
       "width": 640
     },
     {
-      "bytes": 319011,
+      "bytes": 314656,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.side_port.png",
       "review_state": "attached",
-      "sha256": "aaf4203a7bcfb2be9d3b0316523fcdfde5bf1469580f63a48f5a7c9006d2286f",
+      "sha256": "b25a9e8d2b790514c5c7fff3726064003f499a53d71ad0968b36078244ea7c3f",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -436,13 +436,13 @@
       "width": 640
     },
     {
-      "bytes": 298491,
+      "bytes": 295209,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.rear_three_quarter.png",
       "review_state": "attached",
-      "sha256": "983c2e599329a02ab6b1e17896e5ab363d093ad1165af1077f0194db68732bfc",
+      "sha256": "4ca9e2c1bcb05e77b54761a141c4e4309ecfca879933e12a1f885ec2a049cb0d",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -452,13 +452,13 @@
       "width": 640
     },
     {
-      "bytes": 308334,
+      "bytes": 304017,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.top.png",
       "review_state": "attached",
-      "sha256": "b50363f0a94a49f7e503c29d8f005d6e84f17c6e531ca4009d507cafff35d118",
+      "sha256": "7341b736febebb902d0a926566c2d0905e440ae0b064c0c77db0ceb81bc3929f",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -468,13 +468,13 @@
       "width": 640
     },
     {
-      "bytes": 242197,
+      "bytes": 240139,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.bottom.png",
       "review_state": "attached",
-      "sha256": "0c389fa7801bfcddd34f2c1c733ef09181be2bf5631cad569edd48fa15f91a25",
+      "sha256": "4a90e4510bc9501975fbc9ddff6becefadda647eff1e76eb35e989afdbfe6c0c",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -484,13 +484,13 @@
       "width": 640
     },
     {
-      "bytes": 569698,
+      "bytes": 554620,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.close_front_starboard.png",
       "review_state": "attached",
-      "sha256": "53721ce3aa3cec6ae1aab5857d7c2fca3d5e0d6d604ef14db4c6697f1034589e",
+      "sha256": "3603e49644329e30c827bc3c54d2836ccc2014f350fb6f2257e0e7ed703abc96",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -501,13 +501,13 @@
       "zoom": 0.55
     },
     {
-      "bytes": 540975,
+      "bytes": 527659,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.close_rear_port.png",
       "review_state": "attached",
-      "sha256": "be17481ccc729d9d4bda166a57179321963cf43ff8f334a42627cd858656e94a",
+      "sha256": "f6ce73f6eddc2ca880858277715cccff45119f959a0ccc56022aa7290e03149e",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -518,13 +518,13 @@
       "zoom": 0.55
     },
     {
-      "bytes": 510888,
+      "bytes": 499441,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/weapons/weapon.point_defense_1.l.close_top.png",
       "review_state": "attached",
-      "sha256": "18ef561c6a6718a1f47a0d226addc993b3aebf6b7f5dc86df283d8b00c922c03",
+      "sha256": "9ce93a5eef49b6e537e88c2e840db9b78da96cb6f898bf8d1d5f2c1b69b62def",
       "source": [
         "assets/blender/weapons/weapon.point_defense_1.l.blend"
       ],
@@ -582,7 +582,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 62
   },
-  "source_sha256": "5aad3a295a4908d97f8b56991e25d607b54ca936820efe00fa92f05ebb2d4aa3",
+  "source_sha256": "160a352573bb28a643e46b90ccf6f40c028eddc6093c35d8669c3ff5eaa0190f",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

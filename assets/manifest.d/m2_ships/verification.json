@@ -74,14 +74,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 4,
-        "LOD0": 17,
-        "LOD1": 17,
+        "LOD0": 18,
+        "LOD1": 18,
         "LOD2": 15
       },
       "source": "assets/blender/m2_ships/ship.m2.standard.blend",
       "triangles": {
-        "LOD0": 3662,
-        "LOD1": 1366,
+        "LOD0": 3886,
+        "LOD1": 1414,
         "LOD2": 1166
       }
     },
@@ -161,25 +161,25 @@
         "LOD0": {
           "max": [
             29.612001419067383,
-            16.63479995727539,
+            16.030799865722656,
             99.69960021972656
           ],
           "min": [
             -29.612001419067383,
             -8.84000015258789,
-            -82.13399505615234
+            -82.96080017089844
           ]
         },
         "LOD1": {
           "max": [
             29.612001419067383,
-            16.63479995727539,
+            16.030799865722656,
             99.69960021972656
           ],
           "min": [
             -29.612001419067383,
             -8.84000015258789,
-            -82.13399505615234
+            -82.96080017089844
           ]
         },
         "LOD2": {
@@ -191,7 +191,7 @@
           "min": [
             -29.612001419067383,
             -8.84000015258789,
-            -81.9000015258789
+            -82.68000030517578
           ]
         }
       },
@@ -226,14 +226,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 7,
-        "LOD0": 23,
-        "LOD1": 23,
-        "LOD2": 22
+        "LOD0": 24,
+        "LOD1": 24,
+        "LOD2": 23
       },
       "source": "assets/blender/m2_ships/ship.m2.hauler.blend",
       "triangles": {
-        "LOD0": 6728,
-        "LOD1": 2892,
+        "LOD0": 6172,
+        "LOD1": 2916,
         "LOD2": 1716
       }
     }
@@ -364,7 +364,7 @@
     "ship.m2.standard: LOD2 exported",
     "ship.m2.standard: strictly decreasing positive LOD triangle counts",
     "ship.m2.standard: primary output/content_hash",
-    "ship.m2.standard: LOD0 within job working budget (400, 6000) from design.md §3.1 and §7.1 mobile-first budget (incl. integrated escape capsule); actual 3662 (graybox deviations are reported, not hidden)",
+    "ship.m2.standard: LOD0 within job working budget (400, 6000) from design.md §3.1 and §7.1 mobile-first budget (incl. integrated escape capsule); actual 3886 (graybox deviations are reported, not hidden)",
     "ship.m2.standard: coarse collision AABB envelops visible LOD0 bounds",
     "ship.m2.standard: collision is coarser than visible LOD0",
     "ship.m2.standard: job-required source assembly LOD0/HULL__MainBody",
@@ -1167,7 +1167,7 @@
     "ship.m2.hauler: LOD2 exported",
     "ship.m2.hauler: strictly decreasing positive LOD triangle counts",
     "ship.m2.hauler: primary output/content_hash",
-    "ship.m2.hauler: LOD0 within job working budget (600, 13000) from design.md §3.1 and §7.1 mobile-first budget (incl. larger command bridge, shared large capsules, and 3x recessed 360° defense turrets); actual 6728 (graybox deviations are reported, not hidden)",
+    "ship.m2.hauler: LOD0 within job working budget (600, 13000) from design.md §3.1 and §7.1 mobile-first budget (incl. larger command bridge, shared large capsules, and 3x recessed 360° defense turrets); actual 6172 (graybox deviations are reported, not hidden)",
     "ship.m2.hauler: coarse collision AABB envelops visible LOD0 bounds",
     "ship.m2.hauler: collision is coarser than visible LOD0",
     "ship.m2.hauler: job-required source assembly LOD0/HULL__MainBody",
@@ -1706,13 +1706,13 @@
   "status": "failed",
   "triangle_summary": {
     "ship.m2.hauler": {
-      "LOD0": 6728,
-      "LOD1": 2892,
+      "LOD0": 6172,
+      "LOD1": 2916,
       "LOD2": 1716
     },
     "ship.m2.standard": {
-      "LOD0": 3662,
-      "LOD1": 1366,
+      "LOD0": 3886,
+      "LOD1": 1414,
       "LOD2": 1166
     },
     "utility.escape_capsule.standard": {

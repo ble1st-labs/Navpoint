@@ -90,14 +90,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 5,
-        "LOD0": 62,
-        "LOD1": 62,
+        "LOD0": 70,
+        "LOD1": 70,
         "LOD2": 50
       },
       "source": "assets/blender/destroyers/ship.concept.27.luftschild.blend",
       "triangles": {
-        "LOD0": 11136,
-        "LOD1": 4976,
+        "LOD0": 11620,
+        "LOD1": 5360,
         "LOD2": 3460
       }
     },
@@ -113,7 +113,7 @@
         "LOD0": {
           "max": [
             36.192481994628906,
-            24.60900115966797,
+            24.423999786376953,
             118.45800018310547
           ],
           "min": [
@@ -125,7 +125,7 @@
         "LOD1": {
           "max": [
             36.192481994628906,
-            24.60900115966797,
+            24.423999786376953,
             118.45800018310547
           ],
           "min": [
@@ -137,7 +137,7 @@
         "LOD2": {
           "max": [
             36.150001525878906,
-            23.285999298095703,
+            23.916000366210938,
             118.45800018310547
           ],
           "min": [
@@ -189,14 +189,14 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 5,
-        "LOD0": 59,
-        "LOD1": 59,
+        "LOD0": 65,
+        "LOD1": 65,
         "LOD2": 47
       },
       "source": "assets/blender/destroyers/ship.concept.28.sturmgeleit.blend",
       "triangles": {
-        "LOD0": 10528,
-        "LOD1": 4604,
+        "LOD0": 10556,
+        "LOD1": 4892,
         "LOD2": 3220
       }
     }
@@ -407,7 +407,7 @@
     "ship.concept.27.luftschild: LOD2 exported",
     "ship.concept.27.luftschild: strictly decreasing positive LOD triangle counts",
     "ship.concept.27.luftschild: primary output/content_hash",
-    "ship.concept.27.luftschild: LOD0 within job working budget (900, 17500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 11136 (graybox deviations are reported, not hidden)",
+    "ship.concept.27.luftschild: LOD0 within job working budget (900, 17500) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 11620 (graybox deviations are reported, not hidden)",
     "ship.concept.27.luftschild: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.27.luftschild: collision is coarser than visible LOD0",
     "ship.concept.27.luftschild: job-required source assembly LOD0/HULL__MainBody",
@@ -1951,7 +1951,7 @@
     "ship.concept.28.sturmgeleit: LOD2 exported",
     "ship.concept.28.sturmgeleit: strictly decreasing positive LOD triangle counts",
     "ship.concept.28.sturmgeleit: primary output/content_hash",
-    "ship.concept.28.sturmgeleit: LOD0 within job working budget (900, 16900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 10528 (graybox deviations are reported, not hidden)",
+    "ship.concept.28.sturmgeleit: LOD0 within job working budget (900, 16900) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 10556 (graybox deviations are reported, not hidden)",
     "ship.concept.28.sturmgeleit: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.28.sturmgeleit: collision is coarser than visible LOD0",
     "ship.concept.28.sturmgeleit: job-required source assembly LOD0/HULL__MainBody",
@@ -3214,13 +3214,13 @@
   "status": "failed",
   "triangle_summary": {
     "ship.concept.27.luftschild": {
-      "LOD0": 11136,
-      "LOD1": 4976,
+      "LOD0": 11620,
+      "LOD1": 5360,
       "LOD2": 3460
     },
     "ship.concept.28.sturmgeleit": {
-      "LOD0": 10528,
-      "LOD1": 4604,
+      "LOD0": 10556,
+      "LOD1": 4892,
       "LOD2": 3220
     }
   },

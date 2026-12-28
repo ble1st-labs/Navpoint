@@ -17,7 +17,7 @@
         "base_bounds": {
           "max": [
             17.917097091674805,
-            4.0553998947143555,
+            3.9588000774383545,
             31.062400817871094
           ],
           "min": [
@@ -27,11 +27,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 147,
+        "contact_edges": 149,
         "contact_kind_counts": {
           "embedded_volume": 17,
-          "surface_contact": 2,
-          "surface_intersection": 128
+          "surface_contact": 5,
+          "surface_intersection": 127
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -39,13 +39,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 77
+        "visible_parts": 79
       },
       "LOD1": {
         "base_bounds": {
           "max": [
             17.920000076293945,
-            4.0553998947143555,
+            3.9588000774383545,
             31.062400817871094
           ],
           "min": [
@@ -55,11 +55,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 140,
+        "contact_edges": 143,
         "contact_kind_counts": {
           "embedded_volume": 18,
-          "surface_contact": 2,
-          "surface_intersection": 120
+          "surface_contact": 1,
+          "surface_intersection": 124
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -67,13 +67,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 73
+        "visible_parts": 74
       },
       "LOD2": {
         "base_bounds": {
           "max": [
             17.920000076293945,
-            4.0553998947143555,
+            3.9588000774383545,
             31.062400817871094
           ],
           "min": [
@@ -196,8 +196,10 @@
       "LOD0__BAY__ship.concept.21.glaskanne.F.3__Rail",
       "LOD0__BAY__ship.concept.21.glaskanne.F.3__Cheek_L",
       "LOD0__BAY__ship.concept.21.glaskanne.F.3__Cheek_R",
+      "LOD0__BAY__ship.concept.21.glaskanne.T.0__ArmorPlate",
       "LOD0__BAY__ship.concept.21.glaskanne.T.0__RecessLip",
       "LOD0__BAY__ship.concept.21.glaskanne.T.0__SlewBearing",
+      "LOD0__BAY__ship.concept.21.glaskanne.T.0__SlewTrack",
       "LOD0__BAY__ship.concept.21.glaskanne.T.0__BayFloor",
       "LOD0__BAY__ship.concept.21.glaskanne.M.0__LauncherBay",
       "LOD0__BAY__ship.concept.21.glaskanne.M.0__BlastFrame",
@@ -349,7 +351,7 @@
         "base_bounds": {
           "max": [
             17.917097091674805,
-            3.839200019836426,
+            3.525822639465332,
             31.062400817871094
           ],
           "min": [
@@ -359,10 +361,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 114,
+        "contact_edges": 119,
         "contact_kind_counts": {
           "embedded_volume": 17,
-          "surface_intersection": 97
+          "surface_contact": 1,
+          "surface_intersection": 101
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -370,13 +373,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 63
+        "visible_parts": 65
       },
       "LOD1": {
         "base_bounds": {
           "max": [
             17.920000076293945,
-            3.839200019836426,
+            3.525952100753784,
             31.062400817871094
           ],
           "min": [
@@ -386,10 +389,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 115,
+        "contact_edges": 119,
         "contact_kind_counts": {
           "embedded_volume": 18,
-          "surface_intersection": 97
+          "surface_contact": 1,
+          "surface_intersection": 100
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -397,13 +401,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 63
+        "visible_parts": 64
       },
       "LOD2": {
         "base_bounds": {
           "max": [
             17.920000076293945,
-            3.5871999263763428,
+            3.375808000564575,
             31.062400817871094
           ],
           "min": [

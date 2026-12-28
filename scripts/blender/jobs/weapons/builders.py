@@ -71,7 +71,7 @@ def _build_fixed_pulse(ctx, lod, mount, body):
             sections = [sections[0], sections[-1]]
         wk.loft(ctx, lod, "BODY__ArmoredHousing", sections, "gunmetal", body)
         wk.box(ctx, lod, "EMITTER_0__Aperture", (mx, my, mz + 0.12), (w * 0.46, h * 0.26, 0.18), "warm_grey", body)
-        wk.box(ctx, lod, "EMITTER_0__PulseCore", (mx, my, mz + 0.03), (w * 0.28, h * 0.14, 0.06), "engine", body)
+        wk.box(ctx, lod, "EMITTER_0__PulseCore", (mx, my, mz + 0.03), (w * 0.16, h * 0.09, 0.05), "engine", body)
         if lod != "LOD2":
             for side in (-1, 1):
                 wk.box(ctx, lod, f"BODY__FlushFairing_{side}", (side * w * 0.46, 0.02, 0.05),
@@ -87,7 +87,7 @@ def _build_fixed_pulse(ctx, lod, mount, body):
             sections = [sections[0], sections[-1]]
         wk.loft(ctx, lod, "BODY__ArmoredHousing", sections, "gunmetal", body)
         wk.box(ctx, lod, "EMITTER_0__Frame", (mx, my, mz + 0.16), (w * 0.56, h * 0.46, 0.26), "warm_grey", body)
-        wk.box(ctx, lod, "EMITTER_0__PulseCore", (mx, my, mz + 0.03), (w * 0.32, h * 0.24, 0.08), "engine", body)
+        wk.box(ctx, lod, "EMITTER_0__PulseCore", (mx, my, mz + 0.03), (w * 0.18, h * 0.14, 0.06), "engine", body)
         if lod != "LOD2":
             wk.w_radiator_bank(ctx, lod, body, "BODY__DorsalRad", (0.0, h * 0.48, l * 0.08),
                                (w * 0.54, 0.24, l * 0.44), fin_count=3)
@@ -111,10 +111,10 @@ def _build_fixed_pulse(ctx, lod, mount, body):
         # Open central channel + glowing core at muzzle.
         wk.box(ctx, lod, "EMITTER_0__ChannelFloor", (0.0, -h * 0.14, -l * 0.22),
                (w * 0.36, 0.16, l * 0.48), "warm_grey", body)
-        wk.box(ctx, lod, "EMITTER_0__PulseCore", (mx, my, mz + 0.10), (w * 0.28, h * 0.24, 0.16), "engine", body)
+        wk.box(ctx, lod, "EMITTER_0__PulseCore", (mx, my, mz + 0.10), (w * 0.18, h * 0.14, 0.12), "engine", body)
         if lod == "LOD0":
             wk.box(ctx, lod, "EMITTER_0__ChannelGlow", (0.0, 0.02, -l * 0.22),
-                   (w * 0.16, 0.10, l * 0.42), "engine", body)
+                   (w * 0.08, 0.06, l * 0.38), "engine", body)
             wk.w_radiator_bank(ctx, lod, body, "BODY__RearRad", (0.0, h * 0.44, l * 0.22),
                                (w * 0.58, 0.26, l * 0.36), fin_count=3)
     else:
@@ -128,7 +128,7 @@ def _build_fixed_pulse(ctx, lod, mount, body):
         wk.box(ctx, lod, "BODY__RailBed", (0.0, -h * 0.16, -l * 0.22),
                (w * 0.56, h * 0.30, l * 0.54), "dark_steel", body)
         wk.box(ctx, lod, "EMITTER_0__PulseCore", (mx, my, mz + 0.14),
-               (w * 0.34, h * 0.26, 0.24), "engine", body)
+               (w * 0.20, h * 0.16, 0.18), "engine", body)
         # 3 stepped magnetic yoke bridges over the open accelerator track.
         yoke_z = (-l * 0.42, -l * 0.26, -l * 0.10) if lod != "LOD2" else (-l * 0.38, -l * 0.14)
         for idx, z in enumerate(yoke_z):
@@ -145,7 +145,7 @@ def _build_fixed_pulse(ctx, lod, mount, body):
                        (0.14, h * 0.58, l * 0.30), "warm_grey", body)
         if lod == "LOD0":
             wk.box(ctx, lod, "EMITTER_0__TrackGlow", (0.0, 0.04, -l * 0.24),
-                   (w * 0.22, 0.10, l * 0.44), "engine", body)
+                   (w * 0.10, 0.06, l * 0.40), "engine", body)
 
 
 # ---------------------------------------------------------------------------
@@ -360,7 +360,7 @@ def _build_heavy_energy(ctx, lod, mount, body):
         for side in (-1, 1):
             wk.box(ctx, lod, f"PRISM__Cheek_{side}", (side * w * 0.26, 0.08, mz + 0.55),
                    (w * 0.20, h * 0.56, 1.05), "dark_steel", body)
-        wk.box(ctx, lod, "EMITTER_0__Lens", (mx, my, mz + 0.14), (w * 0.18, h * 0.40, 0.22), "engine", body)
+        wk.box(ctx, lod, "EMITTER_0__Lens", (mx, my, mz + 0.14), (w * 0.11, h * 0.24, 0.16), "engine", body)
         if lod != "LOD2":
             wk.w_radiator_bank(ctx, lod, body, "BODY__Cooler", (0.0, h * 0.48, l * 0.14),
                                (w * 0.62, 0.28, l * 0.42), fin_count=3)
@@ -382,7 +382,7 @@ def _build_heavy_energy(ctx, lod, mount, body):
         ring_zs = (-l * 0.42, -l * 0.24, -l * 0.06) if lod == "LOD0" else (-l * 0.38, -l * 0.12)
         for i, z in enumerate(ring_zs):
             wk.ring(ctx, lod, f"COIL_{i}__Ring", (0.0, 0.08, z), w * 0.34, w * 0.20, 0.16, "warm_grey", body, axis="Z", segments=8)
-        wk.cyl(ctx, lod, "EMITTER_0__Lens", (mx, my, mz + 0.08), w * 0.18, 0.14, "engine", body, axis="Z", segments=8)
+        wk.cyl(ctx, lod, "EMITTER_0__Lens", (mx, my, mz + 0.08), w * 0.11, 0.12, "engine", body, axis="Z", segments=8)
     else:
         # L: Spinal 3-rail triangular magnetic cage projector + V-angled side radiator wings!
         wk.loft(ctx, lod, "BODY__RearCapacitor", [
@@ -409,7 +409,7 @@ def _build_heavy_energy(ctx, lod, mount, body):
         coils = (-l * 0.44, -l * 0.28, -l * 0.12) if lod != "LOD2" else (-l * 0.40, -l * 0.16)
         for i, z in enumerate(coils):
             wk.ring(ctx, lod, f"COIL_{i}__Ring", (0.0, 0.10, z), w * 0.40, w * 0.26, 0.16, "warm_grey", body, axis="Z", segments=9)
-        wk.cyl(ctx, lod, "EMITTER_0__Lens", (mx, my, mz + 0.10), w * 0.22, 0.16, "engine", body, axis="Z", segments=8)
+        wk.cyl(ctx, lod, "EMITTER_0__Lens", (mx, my, mz + 0.10), w * 0.13, 0.14, "engine", body, axis="Z", segments=8)
 
 
 # ---------------------------------------------------------------------------

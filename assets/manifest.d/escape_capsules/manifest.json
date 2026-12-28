@@ -62,44 +62,44 @@
           ],
           "min": [
             -2.030600070953369,
-            -0.9391999840736389,
+            -1.0504000186920166,
             -3.8539199829101562
           ]
         },
         "LOD0": {
           "max": [
-            1.9170000553131104,
-            1.559399962425232,
-            3.4336001873016357
+            1.8886001110076904,
+            1.4628000259399414,
+            3.418800115585327
           ],
           "min": [
-            -1.9170000553131104,
-            -0.8592000007629395,
-            -3.4631998538970947
+            -1.8886001110076904,
+            -0.9704000353813171,
+            -3.5815999507904053
           ]
         },
         "LOD1": {
           "max": [
-            1.789199948310852,
-            1.559399962425232,
-            3.4336001873016357
+            1.8176000118255615,
+            1.4628000259399414,
+            3.418800115585327
           ],
           "min": [
-            -1.789199948310852,
-            -0.8592000007629395,
-            -3.4631998538970947
+            -1.8176000118255615,
+            -0.9704000353813171,
+            -3.5815999507904053
           ]
         },
         "LOD2": {
           "max": [
-            1.789199948310852,
-            1.559399962425232,
-            3.4336001873016357
+            1.8176000118255615,
+            1.4628000259399414,
+            3.418800115585327
           ],
           "min": [
-            -1.789199948310852,
-            -0.8592000007629395,
-            -3.4631998538970947
+            -1.8176000118255615,
+            -0.9704000353813171,
+            -3.5815999507904053
           ]
         },
         "coordinate_system": "+Y up, -Z forward, +X right",
@@ -125,21 +125,21 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  1.9170000553131104,
-                  1.559399962425232,
-                  3.4336001873016357
+                  1.8886001110076904,
+                  1.4628000259399414,
+                  3.418800115585327
                 ],
                 "min": [
-                  -1.9170000553131104,
-                  -0.8592000007629395,
-                  -3.4631998538970947
+                  -1.8886001110076904,
+                  -0.9704000353813171,
+                  -3.5815999507904053
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 29,
+              "contact_edges": 25,
               "contact_kind_counts": {
                 "surface_contact": 2,
-                "surface_intersection": 27
+                "surface_intersection": 23
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -152,21 +152,20 @@
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  1.789199948310852,
-                  1.559399962425232,
-                  3.4336001873016357
+                  1.8176000118255615,
+                  1.4628000259399414,
+                  3.418800115585327
                 ],
                 "min": [
-                  -1.789199948310852,
-                  -0.8592000007629395,
-                  -3.4631998538970947
+                  -1.8176000118255615,
+                  -0.9704000353813171,
+                  -3.5815999507904053
                 ]
               },
               "connected_component_count": 1,
               "contact_edges": 21,
               "contact_kind_counts": {
-                "surface_contact": 2,
-                "surface_intersection": 19
+                "surface_intersection": 21
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -179,14 +178,14 @@
             "LOD2": {
               "base_bounds": {
                 "max": [
-                  1.789199948310852,
-                  1.559399962425232,
-                  3.4336001873016357
+                  1.8176000118255615,
+                  1.4628000259399414,
+                  3.418800115585327
                 ],
                 "min": [
-                  -1.789199948310852,
-                  -0.8592000007629395,
-                  -3.4631998538970947
+                  -1.8176000118255615,
+                  -0.9704000353813171,
+                  -3.5815999507904053
                 ]
               },
               "connected_component_count": 1,
@@ -232,10 +231,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/escape_capsules/utility.escape_capsule.medium_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "f0026776d76fb82d4a0c8ceaf75cb88fab62244ca241e1a42445f008a0502387",
+        "sha256": "31ded753e26c9a53f6ed741b40b188ae32299c942a83eb5c0e2cee245744e068",
         "triangles": 24
       },
-      "content_hash": "402f2fdb2f0f15dc073cb495db391126675faed79d76b84189df6f19076f977a",
+      "content_hash": "53f26f5e7a929a386ec424d0543228f21790c4ff4dd18e3ca94ababe3fa6883e",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -259,21 +258,21 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/escape_capsules/utility.escape_capsule.medium.lod0.glb",
-          "sha256": "402f2fdb2f0f15dc073cb495db391126675faed79d76b84189df6f19076f977a",
-          "triangles": 1052,
-          "vertices": 560
+          "sha256": "53f26f5e7a929a386ec424d0543228f21790c4ff4dd18e3ca94ababe3fa6883e",
+          "triangles": 716,
+          "vertices": 392
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/escape_capsules/utility.escape_capsule.medium.lod1.glb",
-          "sha256": "de3d4c792a49e4a620fcf7d5ac7b444b7d11424bca210e3b5a4554baab9156a7",
+          "sha256": "801ddf7d1d7196ae2b0c116b6ffdb23f06f00a8398ef9778dff557f33c533cbe",
           "triangles": 364,
           "vertices": 208
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/escape_capsules/utility.escape_capsule.medium.lod2.glb",
-          "sha256": "0fe7e064c81d7991bfee26c4e3fd6ed85c650831a199b102d595a66f5ab396e2",
+          "sha256": "f5fc3f2b907ee3dc81f559b9f779a50baf6065ae053782defd7ee81df20333f2",
           "triangles": 236,
           "vertices": 136
         }
@@ -283,52 +282,52 @@
         "atlas": null,
         "items": [
           {
-            "base_color_hex": "#6B7580",
+            "base_color_hex": "#656F78",
             "emission_strength": 0.0,
             "metallic": 0.3,
             "name": "NP_BattleSteel",
             "role": "steel",
-            "roughness": 0.52
+            "roughness": 0.54
           },
           {
             "base_color_hex": "#232A31",
             "emission_strength": 0.0,
-            "metallic": 0.58,
+            "metallic": 0.56,
             "name": "NP_DarkSteel",
             "role": "dark_steel",
-            "roughness": 0.44
+            "roughness": 0.46
           },
           {
-            "base_color_hex": "#5AD2F2",
-            "emission_strength": 2.4,
+            "base_color_hex": "#4DAAC7",
+            "emission_strength": 1.15,
             "metallic": 0.1,
             "name": "NP_EngineCyan",
             "role": "engine",
-            "roughness": 0.26
+            "roughness": 0.3
           },
           {
-            "base_color_hex": "#E07E20",
+            "base_color_hex": "#C47224",
             "emission_strength": 0.0,
             "metallic": 0.12,
             "name": "NP_HazardOrange",
             "role": "hazard",
-            "roughness": 0.52
+            "roughness": 0.56
           },
           {
-            "base_color_hex": "#E4E6EE",
+            "base_color_hex": "#9CA2A8",
             "emission_strength": 0.0,
-            "metallic": 0.35,
+            "metallic": 0.24,
             "name": "NP_PearlWhite",
             "role": "pearl",
-            "roughness": 0.3
+            "roughness": 0.48
           },
           {
-            "base_color_hex": "#1F5B78",
-            "emission_strength": 0.28,
-            "metallic": 0.55,
+            "base_color_hex": "#1C465C",
+            "emission_strength": 0.14,
+            "metallic": 0.52,
             "name": "NP_SensorGlass",
             "role": "sensor",
-            "roughness": 0.14
+            "roughness": 0.16
           }
         ],
         "textures": [],
@@ -339,35 +338,35 @@
       "output": "assets/runtime/escape_capsules/utility.escape_capsule.medium.lod0.glb",
       "outputs": [
         {
-          "bytes": 70012,
+          "bytes": 48820,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/escape_capsules/utility.escape_capsule.medium.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 6,
-          "sha256": "402f2fdb2f0f15dc073cb495db391126675faed79d76b84189df6f19076f977a",
+          "sha256": "53f26f5e7a929a386ec424d0543228f21790c4ff4dd18e3ca94ababe3fa6883e",
           "source": "assets/blender/escape_capsules/utility.escape_capsule.medium.blend",
           "source_part_count": 17
         },
         {
-          "bytes": 28376,
+          "bytes": 28264,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/escape_capsules/utility.escape_capsule.medium.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 6,
-          "sha256": "de3d4c792a49e4a620fcf7d5ac7b444b7d11424bca210e3b5a4554baab9156a7",
+          "sha256": "801ddf7d1d7196ae2b0c116b6ffdb23f06f00a8398ef9778dff557f33c533cbe",
           "source": "assets/blender/escape_capsules/utility.escape_capsule.medium.blend",
           "source_part_count": 13
         },
         {
-          "bytes": 21840,
+          "bytes": 21720,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/escape_capsules/utility.escape_capsule.medium.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 6,
-          "sha256": "0fe7e064c81d7991bfee26c4e3fd6ed85c650831a199b102d595a66f5ab396e2",
+          "sha256": "f5fc3f2b907ee3dc81f559b9f779a50baf6065ae053782defd7ee81df20333f2",
           "source": "assets/blender/escape_capsules/utility.escape_capsule.medium.blend",
           "source_part_count": 9
         },
@@ -378,7 +377,7 @@
           "path": "assets/runtime/escape_capsules/utility.escape_capsule.medium_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 2,
-          "sha256": "f0026776d76fb82d4a0c8ceaf75cb88fab62244ca241e1a42445f008a0502387",
+          "sha256": "31ded753e26c9a53f6ed741b40b188ae32299c942a83eb5c0e2cee245744e068",
           "source": "assets/blender/escape_capsules/utility.escape_capsule.medium.blend",
           "source_part_count": 2
         }
@@ -386,12 +385,13 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 273858,
+          "bytes": 265533,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/escape_capsules/utility.escape_capsule.medium.three_quarter.png",
           "review_state": "attached",
-          "sha256": "a913d999d4316c8164f0ed36b96e9ec143584f2a34ab8c703f461f138460c32f",
+          "sha256": "32b1a24b0b5f6ccda4462eddb4b9bb69bb4d39474024df224e70a185756cb4c1",
           "source": [
             "assets/blender/escape_capsules/utility.escape_capsule.medium.blend"
           ],
@@ -401,12 +401,13 @@
           "width": 640
         },
         {
-          "bytes": 264726,
+          "bytes": 245839,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/escape_capsules/utility.escape_capsule.medium.side.png",
           "review_state": "attached",
-          "sha256": "c3436d30e176017f4310cd415a6cdc65050e32fb99068b9b49f0b14f456f9833",
+          "sha256": "c7c058136040b3dbbc1fa16b52a70957dd8e1d9983177eb397ee0805af6a0f86",
           "source": [
             "assets/blender/escape_capsules/utility.escape_capsule.medium.blend"
           ],
@@ -416,13 +417,14 @@
           "width": 640
         },
         {
-          "bytes": 204136,
+          "bytes": 202428,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/escape_capsules/utility.escape_capsule.medium.debug_collision.png",
           "review_state": "attached",
-          "sha256": "11b7fd2842e6f4c96416fc5b7c13d173c2578e071d5ff73c4a84f8ed4bc3bd6b",
+          "sha256": "49091d62903191cca8cb8c6b9bf7c4a3110912964009302396340bb0141042eb",
           "source": [
             "assets/blender/escape_capsules/utility.escape_capsule.medium.blend"
           ],
@@ -464,11 +466,11 @@
         "separate_mesh_parts": 44,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 11,
+        "unapplied_bevel_modifiers": 6,
         "unapplied_recess_boolean_modifiers": 0,
         "unapplied_triangulate_modifiers": 44
       },
-      "source_sha256": "b6ba3ad415bd7138c653a05b72061e2e4134254873986d961e2148e04eeddfb9",
+      "source_sha256": "c5e2a732d2dc0f83f6724a559d02ab1f3808465e291961e64e9bcf89fb92ef22",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {
@@ -540,44 +542,44 @@
           ],
           "min": [
             -2.93149995803833,
-            -1.333400011062622,
+            -1.4895999431610107,
             -5.598599910736084
           ]
         },
         "LOD0": {
           "max": [
-            2.7674999237060547,
-            2.169600009918213,
-            4.98799991607666
+            2.7265000343322754,
+            2.0352001190185547,
+            4.9664998054504395
           ],
           "min": [
-            -2.7674999237060547,
-            -1.2533999681472778,
-            -5.030999660491943
+            -2.7265000343322754,
+            -1.409600019454956,
+            -5.203000068664551
           ]
         },
         "LOD1": {
           "max": [
-            2.5829999446868896,
-            2.169600009918213,
-            4.98799991607666
+            2.624000072479248,
+            2.0352001190185547,
+            4.9664998054504395
           ],
           "min": [
-            -2.5829999446868896,
-            -1.2533999681472778,
-            -5.030999660491943
+            -2.624000072479248,
+            -1.409600019454956,
+            -5.203000068664551
           ]
         },
         "LOD2": {
           "max": [
-            2.5829999446868896,
-            2.169600009918213,
-            4.98799991607666
+            2.624000072479248,
+            2.0352001190185547,
+            4.9664998054504395
           ],
           "min": [
-            -2.5829999446868896,
-            -1.2533999681472778,
-            -5.030999660491943
+            -2.624000072479248,
+            -1.409600019454956,
+            -5.203000068664551
           ]
         },
         "coordinate_system": "+Y up, -Z forward, +X right",
@@ -603,21 +605,21 @@
             "LOD0": {
               "base_bounds": {
                 "max": [
-                  2.7674999237060547,
-                  2.169600009918213,
-                  4.98799991607666
+                  2.7265000343322754,
+                  2.0352001190185547,
+                  4.9664998054504395
                 ],
                 "min": [
-                  -2.7674999237060547,
-                  -1.2533999681472778,
-                  -5.030999660491943
+                  -2.7265000343322754,
+                  -1.409600019454956,
+                  -5.203000068664551
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 27,
+              "contact_edges": 25,
               "contact_kind_counts": {
                 "surface_contact": 2,
-                "surface_intersection": 25
+                "surface_intersection": 23
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -630,21 +632,20 @@
             "LOD1": {
               "base_bounds": {
                 "max": [
-                  2.5829999446868896,
-                  2.169600009918213,
-                  4.98799991607666
+                  2.624000072479248,
+                  2.0352001190185547,
+                  4.9664998054504395
                 ],
                 "min": [
-                  -2.5829999446868896,
-                  -1.2533999681472778,
-                  -5.030999660491943
+                  -2.624000072479248,
+                  -1.409600019454956,
+                  -5.203000068664551
                 ]
               },
               "connected_component_count": 1,
               "contact_edges": 21,
               "contact_kind_counts": {
-                "surface_contact": 2,
-                "surface_intersection": 19
+                "surface_intersection": 21
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -657,14 +658,14 @@
             "LOD2": {
               "base_bounds": {
                 "max": [
-                  2.5829999446868896,
-                  2.169600009918213,
-                  4.98799991607666
+                  2.624000072479248,
+                  2.0352001190185547,
+                  4.9664998054504395
                 ],
                 "min": [
-                  -2.5829999446868896,
-                  -1.2533999681472778,
-                  -5.030999660491943
+                  -2.624000072479248,
+                  -1.409600019454956,
+                  -5.203000068664551
                 ]
               },
               "connected_component_count": 1,
@@ -710,10 +711,10 @@
         "preview": "separate edge-wire proof; never solid in visible previews",
         "runtime_file": "assets/runtime/escape_capsules/utility.escape_capsule.large_collision.glb",
         "runtime_usage": "collision_only_not_visible_render_geometry",
-        "sha256": "263b6062beb0ea3abf5103efc4216bf8bf7d317f1adeb4e4a6a7ab43366481eb",
+        "sha256": "3bd3eef493de38e363af668bc3770d70e98543b87550bf1e8572f68396f8ac2f",
         "triangles": 24
       },
-      "content_hash": "1cc195b36c2745c33c27e6cdfa95e3e2e70503fb71d28ae8e8100f868873894f",
+      "content_hash": "51f43b89aac2003a0ddf2fdfb0b3458632ad7b9b9e56f784ff179edb0b897413",
       "content_hash_algorithm": "SHA-256",
       "design": {
         "features": [],
@@ -737,21 +738,21 @@
         "LOD0": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/escape_capsules/utility.escape_capsule.large.lod0.glb",
-          "sha256": "1cc195b36c2745c33c27e6cdfa95e3e2e70503fb71d28ae8e8100f868873894f",
-          "triangles": 1052,
-          "vertices": 560
+          "sha256": "51f43b89aac2003a0ddf2fdfb0b3458632ad7b9b9e56f784ff179edb0b897413",
+          "triangles": 716,
+          "vertices": 392
         },
         "LOD1": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/escape_capsules/utility.escape_capsule.large.lod1.glb",
-          "sha256": "cd78212e8ff568f635a466dddee7dab0930de56742613e70b6f0eba3a42b2035",
+          "sha256": "3f06e79b05dfb470fc3a9c7bfbbef1ecad73e6922b15dc10f0b758c632f3e15f",
           "triangles": 364,
           "vertices": 208
         },
         "LOD2": {
           "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
           "file": "assets/runtime/escape_capsules/utility.escape_capsule.large.lod2.glb",
-          "sha256": "277a87a59d09712cd52ad17ec96e4523fde7bbf91c21942a2f398190fa022ce3",
+          "sha256": "09c8dbed49693975fc655d52ed5757c399db6446d5710de094a91bf400d43b9d",
           "triangles": 236,
           "vertices": 136
         }
@@ -763,42 +764,42 @@
           {
             "base_color_hex": "#232A31",
             "emission_strength": 0.0,
-            "metallic": 0.58,
+            "metallic": 0.56,
             "name": "NP_DarkSteel",
             "role": "dark_steel",
-            "roughness": 0.44
+            "roughness": 0.46
           },
           {
-            "base_color_hex": "#5AD2F2",
-            "emission_strength": 2.4,
+            "base_color_hex": "#4DAAC7",
+            "emission_strength": 1.15,
             "metallic": 0.1,
             "name": "NP_EngineCyan",
             "role": "engine",
-            "roughness": 0.26
+            "roughness": 0.3
           },
           {
-            "base_color_hex": "#E07E20",
+            "base_color_hex": "#C47224",
             "emission_strength": 0.0,
             "metallic": 0.12,
             "name": "NP_HazardOrange",
             "role": "hazard",
-            "roughness": 0.52
+            "roughness": 0.56
           },
           {
-            "base_color_hex": "#E4E6EE",
+            "base_color_hex": "#9CA2A8",
             "emission_strength": 0.0,
-            "metallic": 0.35,
+            "metallic": 0.24,
             "name": "NP_PearlWhite",
             "role": "pearl",
-            "roughness": 0.3
+            "roughness": 0.48
           },
           {
-            "base_color_hex": "#1F5B78",
-            "emission_strength": 0.28,
-            "metallic": 0.55,
+            "base_color_hex": "#1C465C",
+            "emission_strength": 0.14,
+            "metallic": 0.52,
             "name": "NP_SensorGlass",
             "role": "sensor",
-            "roughness": 0.14
+            "roughness": 0.16
           }
         ],
         "textures": [],
@@ -809,35 +810,35 @@
       "output": "assets/runtime/escape_capsules/utility.escape_capsule.large.lod0.glb",
       "outputs": [
         {
-          "bytes": 69020,
+          "bytes": 47444,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD0",
           "path": "assets/runtime/escape_capsules/utility.escape_capsule.large.lod0.glb",
           "role": "visible",
           "runtime_mesh_nodes": 5,
-          "sha256": "1cc195b36c2745c33c27e6cdfa95e3e2e70503fb71d28ae8e8100f868873894f",
+          "sha256": "51f43b89aac2003a0ddf2fdfb0b3458632ad7b9b9e56f784ff179edb0b897413",
           "source": "assets/blender/escape_capsules/utility.escape_capsule.large.blend",
           "source_part_count": 17
         },
         {
-          "bytes": 26956,
+          "bytes": 26832,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD1",
           "path": "assets/runtime/escape_capsules/utility.escape_capsule.large.lod1.glb",
           "role": "visible",
           "runtime_mesh_nodes": 5,
-          "sha256": "cd78212e8ff568f635a466dddee7dab0930de56742613e70b6f0eba3a42b2035",
+          "sha256": "3f06e79b05dfb470fc3a9c7bfbbef1ecad73e6922b15dc10f0b758c632f3e15f",
           "source": "assets/blender/escape_capsules/utility.escape_capsule.large.blend",
           "source_part_count": 13
         },
         {
-          "bytes": 20420,
+          "bytes": 20292,
           "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
           "lod": "LOD2",
           "path": "assets/runtime/escape_capsules/utility.escape_capsule.large.lod2.glb",
           "role": "visible",
           "runtime_mesh_nodes": 5,
-          "sha256": "277a87a59d09712cd52ad17ec96e4523fde7bbf91c21942a2f398190fa022ce3",
+          "sha256": "09c8dbed49693975fc655d52ed5757c399db6446d5710de094a91bf400d43b9d",
           "source": "assets/blender/escape_capsules/utility.escape_capsule.large.blend",
           "source_part_count": 9
         },
@@ -848,7 +849,7 @@
           "path": "assets/runtime/escape_capsules/utility.escape_capsule.large_collision.glb",
           "role": "collision",
           "runtime_mesh_nodes": 2,
-          "sha256": "263b6062beb0ea3abf5103efc4216bf8bf7d317f1adeb4e4a6a7ab43366481eb",
+          "sha256": "3bd3eef493de38e363af668bc3770d70e98543b87550bf1e8572f68396f8ac2f",
           "source": "assets/blender/escape_capsules/utility.escape_capsule.large.blend",
           "source_part_count": 2
         }
@@ -856,12 +857,13 @@
       "pivots": [],
       "previews": [
         {
-          "bytes": 270768,
+          "bytes": 263296,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/escape_capsules/utility.escape_capsule.large.three_quarter.png",
           "review_state": "attached",
-          "sha256": "81e334b72427f348dd4073855b16140ccf77f4806417199e4fa1388a033ab010",
+          "sha256": "4267953520f0bbcd9cd1ce46a38ffea9b756649d4972bf1ca4ac2a1e233541db",
           "source": [
             "assets/blender/escape_capsules/utility.escape_capsule.large.blend"
           ],
@@ -871,12 +873,13 @@
           "width": 640
         },
         {
-          "bytes": 262014,
+          "bytes": 243011,
           "collision_display": "not_included",
+          "framing": "far",
           "height": 480,
           "path": "assets/previews/escape_capsules/utility.escape_capsule.large.side.png",
           "review_state": "attached",
-          "sha256": "cc07249b81f78befc1e487d8b840acec2ce8ffa021fd4dd021a8c22c545f4c3c",
+          "sha256": "990c5dc1bb304b9a040015a51d89a119b5655d8754b5ff142be103797fc1d13a",
           "source": [
             "assets/blender/escape_capsules/utility.escape_capsule.large.blend"
           ],
@@ -886,13 +889,14 @@
           "width": 640
         },
         {
-          "bytes": 204199,
+          "bytes": 204250,
           "collision_display": "collision_only_edge_wire",
+          "framing": "far",
           "hardpoint_labels": "separate_debug_hardpoints_preview",
           "height": 480,
           "path": "assets/previews/escape_capsules/utility.escape_capsule.large.debug_collision.png",
           "review_state": "attached",
-          "sha256": "af1fa2af70b34418260533028d7d4fb8cca7520daa2fa38b2d3b4bbc813a4e26",
+          "sha256": "9be4b8ea3234bc1a1ab230c882bcf50b9f1935beac32a6889a4e8c043f7ee020",
           "source": [
             "assets/blender/escape_capsules/utility.escape_capsule.large.blend"
           ],
@@ -934,11 +938,11 @@
         "separate_mesh_parts": 44,
         "shared_mesh_datablocks": [],
         "single_editable_source_per_asset": true,
-        "unapplied_bevel_modifiers": 11,
+        "unapplied_bevel_modifiers": 6,
         "unapplied_recess_boolean_modifiers": 0,
         "unapplied_triangulate_modifiers": 44
       },
-      "source_sha256": "900d680d8cb12a91e9f07808982199c7ce2a385580b6bf54c8e6d696205a4da3",
+      "source_sha256": "abd350176f11a435fb4f336528db108affb07ffeb565036267cbd989d79d89f5",
       "status": "graybox",
       "validation_schema_version": 1,
       "verification": {

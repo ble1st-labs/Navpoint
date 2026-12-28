@@ -95,15 +95,15 @@
           "min": [
             -25.110000610351562,
             -7.559999942779541,
-            -84.21300506591797
+            -85.07159423828125
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 227,
+        "contact_edges": 258,
         "contact_kind_counts": {
-          "embedded_volume": 32,
-          "surface_contact": 10,
-          "surface_intersection": 185
+          "embedded_volume": 40,
+          "surface_contact": 14,
+          "surface_intersection": 204
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -111,7 +111,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 122
+        "visible_parts": 135
       },
       "LOD1": {
         "base_bounds": {
@@ -123,15 +123,15 @@
           "min": [
             -25.110000610351562,
             -7.559999942779541,
-            -84.21300506591797
+            -85.07159423828125
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 189,
+        "contact_edges": 207,
         "contact_kind_counts": {
-          "embedded_volume": 34,
-          "surface_contact": 10,
-          "surface_intersection": 145
+          "embedded_volume": 36,
+          "surface_contact": 6,
+          "surface_intersection": 165
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -139,7 +139,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 104
+        "visible_parts": 110
       },
       "LOD2": {
         "base_bounds": {
@@ -151,13 +151,13 @@
           "min": [
             -24.299999237060547,
             -7.559999942779541,
-            -83.97000122070312
+            -84.77999877929688
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 86,
+        "contact_edges": 87,
         "contact_kind_counts": {
-          "embedded_volume": 7,
+          "embedded_volume": 8,
           "surface_contact": 6,
           "surface_intersection": 73
         },
@@ -184,7 +184,7 @@
       "min": [
         -25.3799991607666,
         -8.369999885559082,
-        -84.29300689697266
+        -85.15159606933594
       ]
     },
     "LOD0": {
@@ -196,7 +196,7 @@
       "min": [
         -25.110000610351562,
         -7.559999942779541,
-        -84.21300506591797
+        -85.07159423828125
       ]
     },
     "LOD1": {
@@ -208,7 +208,7 @@
       "min": [
         -25.110000610351562,
         -7.559999942779541,
-        -84.21300506591797
+        -85.07159423828125
       ]
     },
     "LOD2": {
@@ -220,7 +220,7 @@
       "min": [
         -24.299999237060547,
         -7.559999942779541,
-        -83.97000122070312
+        -84.77999877929688
       ]
     },
     "coordinate_system": "+Y up, -Z forward, +X right",
@@ -251,15 +251,15 @@
             "min": [
               -25.110000610351562,
               -7.559999942779541,
-              -84.21300506591797
+              -85.07159423828125
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 227,
+          "contact_edges": 258,
           "contact_kind_counts": {
-            "embedded_volume": 32,
-            "surface_contact": 10,
-            "surface_intersection": 185
+            "embedded_volume": 40,
+            "surface_contact": 14,
+            "surface_intersection": 204
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -267,7 +267,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 122
+          "visible_parts": 135
         },
         "LOD1": {
           "base_bounds": {
@@ -279,15 +279,15 @@
             "min": [
               -25.110000610351562,
               -7.559999942779541,
-              -84.21300506591797
+              -85.07159423828125
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 189,
+          "contact_edges": 207,
           "contact_kind_counts": {
-            "embedded_volume": 34,
-            "surface_contact": 10,
-            "surface_intersection": 145
+            "embedded_volume": 36,
+            "surface_contact": 6,
+            "surface_intersection": 165
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -295,7 +295,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 104
+          "visible_parts": 110
         },
         "LOD2": {
           "base_bounds": {
@@ -307,13 +307,13 @@
             "min": [
               -24.299999237060547,
               -7.559999942779541,
-              -83.97000122070312
+              -84.77999877929688
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 86,
+          "contact_edges": 87,
           "contact_kind_counts": {
-            "embedded_volume": 7,
+            "embedded_volume": 8,
             "surface_contact": 6,
             "surface_intersection": 73
           },
@@ -397,6 +397,11 @@
         "LOD0__HULL__BowVisorBridgeDeck",
         "LOD0__HULL__BowVisorGlass",
         "LOD0__HULL__BowVisorBrow",
+        "LOD0__HULL__BowVisorWingPort",
+        "LOD0__HULL__BowVisorWingStbd",
+        "LOD0__HULL__BowVisorMullion_L",
+        "LOD0__HULL__BowVisorMullion_C",
+        "LOD0__HULL__BowVisorMullion_R",
         "LOD0__HULL__BowVisorSensorBar",
         "LOD0__HULL__CargoCar_0",
         "LOD0__HULL__CargoPodPort_0",
@@ -443,17 +448,25 @@
         "LOD0__HULL__EngNozzleLoStbd",
         "LOD0__HULL__EngGlowLoStbd",
         "LOD0__HULL__EngCollarLoStbd",
+        "LOD0__BAY__ship.concept.07.karawane.T.0__ArmorPlate",
         "LOD0__BAY__ship.concept.07.karawane.T.0__RecessLip",
         "LOD0__BAY__ship.concept.07.karawane.T.0__SlewBearing",
+        "LOD0__BAY__ship.concept.07.karawane.T.0__SlewTrack",
         "LOD0__BAY__ship.concept.07.karawane.T.0__BayFloor",
+        "LOD0__BAY__ship.concept.07.karawane.T.1__ArmorPlate",
         "LOD0__BAY__ship.concept.07.karawane.T.1__RecessLip",
         "LOD0__BAY__ship.concept.07.karawane.T.1__SlewBearing",
+        "LOD0__BAY__ship.concept.07.karawane.T.1__SlewTrack",
         "LOD0__BAY__ship.concept.07.karawane.T.1__BayFloor",
+        "LOD0__BAY__ship.concept.07.karawane.T.2__ArmorPlate",
         "LOD0__BAY__ship.concept.07.karawane.T.2__RecessLip",
         "LOD0__BAY__ship.concept.07.karawane.T.2__SlewBearing",
+        "LOD0__BAY__ship.concept.07.karawane.T.2__SlewTrack",
         "LOD0__BAY__ship.concept.07.karawane.T.2__BayFloor",
+        "LOD0__BAY__ship.concept.07.karawane.T.3__ArmorPlate",
         "LOD0__BAY__ship.concept.07.karawane.T.3__RecessLip",
         "LOD0__BAY__ship.concept.07.karawane.T.3__SlewBearing",
+        "LOD0__BAY__ship.concept.07.karawane.T.3__SlewTrack",
         "LOD0__BAY__ship.concept.07.karawane.T.3__BayFloor",
         "LOD0__BAY__ship.concept.07.karawane.U.0__Backplate",
         "LOD0__BAY__ship.concept.07.karawane.U.0__QuickConnect",
@@ -540,7 +553,7 @@
           "min": [
             -25.3799991607666,
             -8.369999885559082,
-            -84.29300689697266
+            -85.15159606933594
           ]
         },
         "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -565,7 +578,7 @@
           "min": [
             -25.3799991607666,
             -8.369999885559082,
-            -84.29300689697266
+            -85.15159606933594
           ]
         },
         "check": "closed coarse collision union envelops the reviewed visible LOD0 bounds",
@@ -635,15 +648,15 @@
             "min": [
               -25.110000610351562,
               -7.559999942779541,
-              -84.21300506591797
+              -85.07159423828125
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 165,
+          "contact_edges": 198,
           "contact_kind_counts": {
-            "embedded_volume": 32,
+            "embedded_volume": 40,
             "surface_contact": 6,
-            "surface_intersection": 127
+            "surface_intersection": 152
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -651,7 +664,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 94
+          "visible_parts": 107
         },
         "LOD1": {
           "base_bounds": {
@@ -663,15 +676,15 @@
             "min": [
               -25.110000610351562,
               -7.559999942779541,
-              -84.21300506591797
+              -85.07159423828125
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 139,
+          "contact_edges": 158,
           "contact_kind_counts": {
-            "embedded_volume": 34,
+            "embedded_volume": 35,
             "surface_contact": 6,
-            "surface_intersection": 99
+            "surface_intersection": 117
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -679,7 +692,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 84
+          "visible_parts": 90
         },
         "LOD2": {
           "base_bounds": {
@@ -691,7 +704,7 @@
             "min": [
               -24.299999237060547,
               -7.559999942779541,
-              -83.97000122070312
+              -84.77999877929688
             ]
           },
           "connected_component_count": 1,
@@ -754,10 +767,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/traders/ship.concept.07.karawane_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "c84c7dddb5ea70736b22328383fa30bc28ac0da9479bfc19c2fa2d9f9716ce47",
+    "sha256": "a536d6822a4e3f6856fb2afc0a0800584585a1366bea488aad40013fb37e17f4",
     "triangles": 36
   },
-  "content_hash": "51a90fd124963936fc3ebcd3993a48986537fcc42265430d48f20d62f11504ba",
+  "content_hash": "68403ae6ad31423bd6a520fb1d126a2127bca48bd2ba8013c12261f075e037b9",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -1052,70 +1065,86 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/traders/ship.concept.07.karawane.lod0.glb",
-      "sha256": "51a90fd124963936fc3ebcd3993a48986537fcc42265430d48f20d62f11504ba",
-      "triangles": 6604,
-      "vertices": 3530
+      "sha256": "68403ae6ad31423bd6a520fb1d126a2127bca48bd2ba8013c12261f075e037b9",
+      "triangles": 7152,
+      "vertices": 3814
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/traders/ship.concept.07.karawane.lod1.glb",
-      "sha256": "8ae82c8678519650ae840d81f32b03b422317c827aac5941a165c124e982be32",
-      "triangles": 2984,
-      "vertices": 1684
+      "sha256": "a50f4c27deb7f77c9c8b4c96ae177f6b927f480877c8bb635a1f430c73fad734",
+      "triangles": 3296,
+      "vertices": 1844
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/traders/ship.concept.07.karawane.lod2.glb",
-      "sha256": "1d4847db7e77da0cf2d34e6327dc58b1ee07a923056b812ba77d33564e897448",
-      "triangles": 2020,
-      "vertices": 1132
+      "sha256": "34690e2d7bc091d9086b636bc29c46338a343c2b08ba4409bff7f79f2ca45555",
+      "triangles": 2116,
+      "vertices": 1180
     }
   },
   "materials": {
     "atlas": null,
     "items": [
       {
-        "base_color_hex": "#232A31",
+        "base_color_hex": "#656F78",
         "emission_strength": 0.0,
-        "metallic": 0.58,
-        "name": "NP_DarkSteel",
-        "role": "dark_steel",
-        "roughness": 0.44
+        "metallic": 0.3,
+        "name": "NP_BattleSteel",
+        "role": "steel",
+        "roughness": 0.54
       },
       {
-        "base_color_hex": "#5AD2F2",
-        "emission_strength": 2.4,
+        "base_color_hex": "#232A31",
+        "emission_strength": 0.0,
+        "metallic": 0.56,
+        "name": "NP_DarkSteel",
+        "role": "dark_steel",
+        "roughness": 0.46
+      },
+      {
+        "base_color_hex": "#4DAAC7",
+        "emission_strength": 1.15,
         "metallic": 0.1,
         "name": "NP_EngineCyan",
         "role": "engine",
-        "roughness": 0.26
+        "roughness": 0.3
       },
       {
-        "base_color_hex": "#E07E20",
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.58
+      },
+      {
+        "base_color_hex": "#C47224",
         "emission_strength": 0.0,
         "metallic": 0.12,
         "name": "NP_HazardOrange",
         "role": "hazard",
-        "roughness": 0.52
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#C23B2E",
+        "base_color_hex": "#8C3B34",
         "emission_strength": 0.0,
-        "metallic": 0.12,
+        "metallic": 0.14,
         "name": "NP_HostileRed",
         "role": "red",
-        "roughness": 0.55
+        "roughness": 0.62
       },
       {
-        "base_color_hex": "#E4E6EE",
+        "base_color_hex": "#9CA2A8",
         "emission_strength": 0.0,
-        "metallic": 0.35,
+        "metallic": 0.24,
         "name": "NP_PearlWhite",
         "role": "pearl",
-        "roughness": 0.3
+        "roughness": 0.48
       },
       {
-        "base_color_hex": "#8C5A3C",
+        "base_color_hex": "#665143",
         "emission_strength": 0.0,
         "metallic": 0.2,
         "name": "NP_RustBrown",
@@ -1123,28 +1152,28 @@
         "roughness": 0.78
       },
       {
-        "base_color_hex": "#1F5B78",
-        "emission_strength": 0.28,
-        "metallic": 0.55,
+        "base_color_hex": "#1C465C",
+        "emission_strength": 0.14,
+        "metallic": 0.52,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.14
+        "roughness": 0.16
       },
       {
-        "base_color_hex": "#5282B8",
+        "base_color_hex": "#46688A",
         "emission_strength": 0.0,
         "metallic": 0.22,
         "name": "NP_UtilityBlue",
         "role": "utility",
-        "roughness": 0.5
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#8A8271",
+        "base_color_hex": "#7D7768",
         "emission_strength": 0.0,
-        "metallic": 0.16,
+        "metallic": 0.14,
         "name": "NP_UtilitySand",
         "role": "sand",
-        "roughness": 0.72
+        "roughness": 0.74
       }
     ],
     "textures": [],
@@ -1155,35 +1184,35 @@
   "output": "assets/runtime/traders/ship.concept.07.karawane.lod0.glb",
   "outputs": [
     {
-      "bytes": 390456,
+      "bytes": 410724,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/traders/ship.concept.07.karawane.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 43,
-      "sha256": "51a90fd124963936fc3ebcd3993a48986537fcc42265430d48f20d62f11504ba",
+      "runtime_mesh_nodes": 49,
+      "sha256": "68403ae6ad31423bd6a520fb1d126a2127bca48bd2ba8013c12261f075e037b9",
       "source": "assets/blender/traders/ship.concept.07.karawane.blend",
-      "source_part_count": 122
+      "source_part_count": 135
     },
     {
-      "bytes": 192112,
+      "bytes": 212332,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/traders/ship.concept.07.karawane.lod1.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 43,
-      "sha256": "8ae82c8678519650ae840d81f32b03b422317c827aac5941a165c124e982be32",
+      "runtime_mesh_nodes": 49,
+      "sha256": "a50f4c27deb7f77c9c8b4c96ae177f6b927f480877c8bb635a1f430c73fad734",
       "source": "assets/blender/traders/ship.concept.07.karawane.blend",
-      "source_part_count": 104
+      "source_part_count": 110
     },
     {
-      "bytes": 135792,
+      "bytes": 143428,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/traders/ship.concept.07.karawane.lod2.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 32,
-      "sha256": "1d4847db7e77da0cf2d34e6327dc58b1ee07a923056b812ba77d33564e897448",
+      "runtime_mesh_nodes": 34,
+      "sha256": "34690e2d7bc091d9086b636bc29c46338a343c2b08ba4409bff7f79f2ca45555",
       "source": "assets/blender/traders/ship.concept.07.karawane.blend",
       "source_part_count": 65
     },
@@ -1194,7 +1223,7 @@
       "path": "assets/runtime/traders/ship.concept.07.karawane_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 3,
-      "sha256": "c84c7dddb5ea70736b22328383fa30bc28ac0da9479bfc19c2fa2d9f9716ce47",
+      "sha256": "a536d6822a4e3f6856fb2afc0a0800584585a1366bea488aad40013fb37e17f4",
       "source": "assets/blender/traders/ship.concept.07.karawane.blend",
       "source_part_count": 3
     }
@@ -1202,13 +1231,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 253712,
+      "bytes": 246957,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.three_quarter.png",
       "review_state": "attached",
-      "sha256": "d14477c21c61457d6c881583ebffe696a8711fe70f275f661fc26dcaa15671b9",
+      "sha256": "595c5920ecd9785cb37b436831d0ad5d9c54152a7c6347618c95f1d9a06da271",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1218,13 +1247,13 @@
       "width": 640
     },
     {
-      "bytes": 219271,
+      "bytes": 214236,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.side.png",
       "review_state": "attached",
-      "sha256": "101620751c507d830929138b721152a4a7309dc1961a1ec9f4979d24f3d7a2c8",
+      "sha256": "875a3745130376ff801b7b9506cacb352b481159070b2c5fbfa2ed12270430fa",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1234,13 +1263,13 @@
       "width": 640
     },
     {
-      "bytes": 328104,
+      "bytes": 313835,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.front.png",
       "review_state": "attached",
-      "sha256": "bac34f3a382a2699adfed91af5d3eb4e2de4ac78512c146731c6933d279c3d0c",
+      "sha256": "d0b2482467d4ef39fd1ad54a7b4871769dae7b442e6c42368a241c637f31597d",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1250,13 +1279,13 @@
       "width": 640
     },
     {
-      "bytes": 341225,
+      "bytes": 328342,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.rear.png",
       "review_state": "attached",
-      "sha256": "3e0d77a476ce483ef4ea8fdaab7d0814ef21f23725b0ef1cb7a34fdfba3c163d",
+      "sha256": "73711394543c51837e3de07d7b04c6d1a997b2b761aa25d8c429ae467e09008b",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1266,13 +1295,13 @@
       "width": 640
     },
     {
-      "bytes": 247156,
+      "bytes": 244254,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.side_port.png",
       "review_state": "attached",
-      "sha256": "85d31bf2d722583f7c5bb39901cf77d79c2273abcdb389e53775b7b25409e813",
+      "sha256": "9c7689334f7d2b83872066cbafb83b79325af0ce8d13a324f4764016b825082c",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1282,13 +1311,13 @@
       "width": 640
     },
     {
-      "bytes": 285698,
+      "bytes": 281140,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.rear_three_quarter.png",
       "review_state": "attached",
-      "sha256": "b9edd59bc4898fc1017091c630a20519d44639862b2f52a85adaef2add760360",
+      "sha256": "aee3f311aa6f49e2b02a73f7a600199d7fab1f5cc680b038a85461cdb3b97e75",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1298,13 +1327,13 @@
       "width": 640
     },
     {
-      "bytes": 268459,
+      "bytes": 262505,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.top.png",
       "review_state": "attached",
-      "sha256": "40dae8e3f9c3c3955a039ba73a9e043e7303a05dc55349da6a12ded1ea059f6f",
+      "sha256": "809f85b9afe87dcd3a468586b1c506f5a7efdfa94c9755ab176c530e9d6cd1b5",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1314,13 +1343,13 @@
       "width": 640
     },
     {
-      "bytes": 243179,
+      "bytes": 240106,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.bottom.png",
       "review_state": "attached",
-      "sha256": "1619c418191ec0c388bb610b6211280378953a04e869346d1695dbeccd57d83a",
+      "sha256": "e381307e9f9de708228a3d669db4ffc95b7e7cea1cc8934b314a5f3b78f278c9",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1330,13 +1359,13 @@
       "width": 640
     },
     {
-      "bytes": 545411,
+      "bytes": 532775,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/traders/ship.concept.07.karawane.close_front_starboard.png",
       "review_state": "attached",
-      "sha256": "52c427417afd8b418659a7194c01921ce41066e86e5033600c34667b7abe9add",
+      "sha256": "5a43a2228b69983f028c3587b65c8ab02d226b715081a65f436df7b64be08a67",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1352,13 +1381,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 516136,
+      "bytes": 498417,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/traders/ship.concept.07.karawane.close_rear_port.png",
       "review_state": "attached",
-      "sha256": "8933e6303566f2d9077fe9dde0a01a416cc721ac0bdcc8c67c882bea7a4d03dd",
+      "sha256": "5a60a7ad2436fc7b4497c7a09f090b8c5f1f54853f9bf33bc482de042f07c0d4",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1374,13 +1403,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 400735,
+      "bytes": 387432,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/traders/ship.concept.07.karawane.close_starboard.png",
       "review_state": "attached",
-      "sha256": "04698027c38436c227e6d2b138a65a29d596205b73d8093a71de0c6cb32acd14",
+      "sha256": "32113b5129502ab4febe7e793594770a24ae0823664d20fe2b60e9db6a3ba000",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1391,13 +1420,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 388338,
+      "bytes": 379814,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/traders/ship.concept.07.karawane.close_port.png",
       "review_state": "attached",
-      "sha256": "d2b12ab6fbd84ee8b771661b540b20fa0ad6c03ff57417868b23d11af83d6841",
+      "sha256": "662982d7012ef366afd59fa7b8cf95102af9efdaca70870dd2ba6ef28ffa88f3",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1408,13 +1437,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 420245,
+      "bytes": 402673,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/traders/ship.concept.07.karawane.close_top.png",
       "review_state": "attached",
-      "sha256": "01e1671578292e719f770c27d7d2c7a21ac184159a876d269d2eed521cd2fcd2",
+      "sha256": "0d50f541f6359568a6f0b7c48d7e3da316172091f2708657fc2c6bc85a1e278f",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1425,14 +1454,14 @@
       "zoom": 0.5
     },
     {
-      "bytes": 331594,
+      "bytes": 399271,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/traders/ship.concept.07.karawane.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "ac0d0861ae82addf67fd39698aa00fa259ae76408d9d71f865190ccedda424e0",
+      "sha256": "a1986d8cde2b3fd987593b021ab024487e57ff8211fd0d7c480cf088325fcc98",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1442,13 +1471,13 @@
       "width": 768
     },
     {
-      "bytes": 327422,
+      "bytes": 318725,
       "collision_display": "not_included",
       "framing": "far",
       "height": 512,
       "path": "assets/previews/traders/ship.concept.07.karawane.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "3494413b336266f5b9ad58eb0ec1fec1c98702ca9590512d871a6f5a7c59ed42",
+      "sha256": "4b2edb3e737a3f84033d5c3703e5608c3d1cf2892292da2dd5a3d528941ecd1f",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1458,14 +1487,14 @@
       "width": 768
     },
     {
-      "bytes": 201282,
+      "bytes": 200813,
       "collision_display": "collision_only_edge_wire",
       "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.debug_collision.png",
       "review_state": "attached",
-      "sha256": "ca4336d87d54a0e2be8251d690d813129020504f1894f206183d248d4893fc17",
+      "sha256": "f24565f9d517043def8ea439ace15285b805896e08d257efa9da309671953148",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1476,14 +1505,14 @@
       "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
     },
     {
-      "bytes": 197185,
+      "bytes": 196599,
       "collision_display": "collision_only_edge_wire",
       "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.debug_collision_separated.png",
       "review_state": "separated",
-      "sha256": "11ddd1d23c2c7f140e846b83066a60e7d0a4a3675a2e0fc01554339728679f37",
+      "sha256": "6dc5d60404e8236dc7ea0e8f81b83ce6bbbf646fee34300d18da1d01fc87ae66",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1498,7 +1527,7 @@
         "E0",
         "E1"
       ],
-      "bytes": 243617,
+      "bytes": 242259,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "framing": "far",
@@ -1517,7 +1546,7 @@
       "height": 480,
       "path": "assets/previews/traders/ship.concept.07.karawane.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "a849b0ab5f02de43b7706958383a9bfa82b9644881441eebec3e75ac2ad14f03",
+      "sha256": "a4c9bc241875a5ab88f8c1f863a72636fd91e9e00b9f239f1d2367a3949748a8",
       "source": [
         "assets/blender/traders/ship.concept.07.karawane.blend"
       ],
@@ -1815,14 +1844,14 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 350,
+    "separate_mesh_parts": 369,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
-    "unapplied_bevel_modifiers": 42,
+    "unapplied_bevel_modifiers": 34,
     "unapplied_recess_boolean_modifiers": 18,
-    "unapplied_triangulate_modifiers": 350
+    "unapplied_triangulate_modifiers": 369
   },
-  "source_sha256": "093af0325907c47b8cc8e3ff46a61525d03269a0bb133f7225d9e553589bb3fb",
+  "source_sha256": "480611f19f5f3e290e411c56773bf41b7a03a40ce106969d60bafb5fa8f9b19f",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

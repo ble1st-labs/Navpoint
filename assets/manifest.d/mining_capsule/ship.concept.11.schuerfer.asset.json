@@ -91,7 +91,7 @@
         "base_bounds": {
           "max": [
             18.479999542236328,
-            11.618639945983887,
+            11.527779579162598,
             54.97800064086914
           ],
           "min": [
@@ -113,13 +113,13 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 81
+        "visible_parts": 86
       },
       "LOD1": {
         "base_bounds": {
           "max": [
             18.479999542236328,
-            11.618639945983887,
+            11.527779579162598,
             54.97800064086914
           ],
           "min": [
@@ -129,11 +129,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 152,
+        "contact_edges": 157,
         "contact_kind_counts": {
           "embedded_volume": 2,
-          "surface_contact": 6,
-          "surface_intersection": 144
+          "surface_contact": 2,
+          "surface_intersection": 153
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -141,7 +141,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 73
+        "visible_parts": 75
       },
       "LOD2": {
         "base_bounds": {
@@ -192,7 +192,7 @@
     "LOD0": {
       "max": [
         18.479999542236328,
-        11.618639945983887,
+        11.527779579162598,
         54.97800064086914
       ],
       "min": [
@@ -204,7 +204,7 @@
     "LOD1": {
       "max": [
         18.479999542236328,
-        11.618639945983887,
+        11.527779579162598,
         54.97800064086914
       ],
       "min": [
@@ -247,7 +247,7 @@
           "base_bounds": {
             "max": [
               18.479999542236328,
-              11.618639945983887,
+              11.527779579162598,
               54.97800064086914
             ],
             "min": [
@@ -269,13 +269,13 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 81
+          "visible_parts": 86
         },
         "LOD1": {
           "base_bounds": {
             "max": [
               18.479999542236328,
-              11.618639945983887,
+              11.527779579162598,
               54.97800064086914
             ],
             "min": [
@@ -285,11 +285,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 152,
+          "contact_edges": 157,
           "contact_kind_counts": {
             "embedded_volume": 2,
-            "surface_contact": 6,
-            "surface_intersection": 144
+            "surface_contact": 2,
+            "surface_intersection": 153
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -297,7 +297,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 73
+          "visible_parts": 75
         },
         "LOD2": {
           "base_bounds": {
@@ -372,6 +372,11 @@
         "LOD0__HULL__CommandBridgeBridgeDeck",
         "LOD0__HULL__CommandBridgeGlass",
         "LOD0__HULL__CommandBridgeBrow",
+        "LOD0__HULL__CommandBridgeWingPort",
+        "LOD0__HULL__CommandBridgeWingStbd",
+        "LOD0__HULL__CommandBridgeMullion_L",
+        "LOD0__HULL__CommandBridgeMullion_C",
+        "LOD0__HULL__CommandBridgeMullion_R",
         "LOD0__HULL__CommandBridgeSensorBar",
         "LOD0__HULL__Keel",
         "LOD0__HULL__IntakeThroat",
@@ -573,7 +578,7 @@
           "base_bounds": {
             "max": [
               18.479999542236328,
-              11.618639945983887,
+              11.527779579162598,
               54.97800064086914
             ],
             "min": [
@@ -583,11 +588,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 101,
+          "contact_edges": 111,
           "contact_kind_counts": {
             "embedded_volume": 3,
             "surface_contact": 2,
-            "surface_intersection": 96
+            "surface_intersection": 106
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -595,13 +600,13 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 53
+          "visible_parts": 58
         },
         "LOD1": {
           "base_bounds": {
             "max": [
               18.479999542236328,
-              11.618639945983887,
+              11.527779579162598,
               54.97800064086914
             ],
             "min": [
@@ -611,11 +616,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 101,
+          "contact_edges": 108,
           "contact_kind_counts": {
             "embedded_volume": 1,
             "surface_contact": 2,
-            "surface_intersection": 98
+            "surface_intersection": 105
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -623,7 +628,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 53
+          "visible_parts": 55
         },
         "LOD2": {
           "base_bounds": {
@@ -733,7 +738,7 @@
     "sha256": "5bc9e23afa85b98f2e7c346e541a3adc4b351e9bdd06a1fb272f3aa632df96dd",
     "triangles": 84
   },
-  "content_hash": "ad150809affab7fc5583014e1fd6e0cf2d72e88fce11aef735c0c9a6e2a216b8",
+  "content_hash": "f06e88f61613cd9159c02b5d6d2d6b90cf513553a98d9fe4f4fdd8ceb5cc7c74",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -933,21 +938,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
-      "sha256": "ad150809affab7fc5583014e1fd6e0cf2d72e88fce11aef735c0c9a6e2a216b8",
-      "triangles": 5572,
-      "vertices": 2940
+      "sha256": "f06e88f61613cd9159c02b5d6d2d6b90cf513553a98d9fe4f4fdd8ceb5cc7c74",
+      "triangles": 5024,
+      "vertices": 2676
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod1.glb",
-      "sha256": "a22a128d1b0154aac31924092374f1bb5d31f846a9500c7039519216d6a7ef6e",
-      "triangles": 2520,
-      "vertices": 1398
+      "sha256": "a25b82ae974317a17e06f72fb0734e7c8a5818ac4b4ca012614ffe000f34650f",
+      "triangles": 2544,
+      "vertices": 1414
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod2.glb",
-      "sha256": "f854facf23a53a226024866b7b220ce1748fa29d24315424baaf3801db46a574",
+      "sha256": "caa71aeae554eb48869dab1ef13e37bf427b0688370ec6883c642fddb4a4a64b",
       "triangles": 1772,
       "vertices": 978
     }
@@ -956,28 +961,28 @@
     "atlas": null,
     "items": [
       {
-        "base_color_hex": "#6B7580",
+        "base_color_hex": "#656F78",
         "emission_strength": 0.0,
         "metallic": 0.3,
         "name": "NP_BattleSteel",
         "role": "steel",
-        "roughness": 0.52
+        "roughness": 0.54
       },
       {
         "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.58,
+        "metallic": 0.56,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.44
+        "roughness": 0.46
       },
       {
-        "base_color_hex": "#5AD2F2",
-        "emission_strength": 2.4,
+        "base_color_hex": "#4DAAC7",
+        "emission_strength": 1.15,
         "metallic": 0.1,
         "name": "NP_EngineCyan",
         "role": "engine",
-        "roughness": 0.26
+        "roughness": 0.3
       },
       {
         "base_color_hex": "#4C5660",
@@ -985,26 +990,26 @@
         "metallic": 0.24,
         "name": "NP_Gunmetal",
         "role": "gunmetal",
-        "roughness": 0.56
+        "roughness": 0.58
       },
       {
-        "base_color_hex": "#E07E20",
+        "base_color_hex": "#C47224",
         "emission_strength": 0.0,
         "metallic": 0.12,
         "name": "NP_HazardOrange",
         "role": "hazard",
-        "roughness": 0.52
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#E4E6EE",
+        "base_color_hex": "#9CA2A8",
         "emission_strength": 0.0,
-        "metallic": 0.35,
+        "metallic": 0.24,
         "name": "NP_PearlWhite",
         "role": "pearl",
-        "roughness": 0.3
+        "roughness": 0.48
       },
       {
-        "base_color_hex": "#8C5A3C",
+        "base_color_hex": "#665143",
         "emission_strength": 0.0,
         "metallic": 0.2,
         "name": "NP_RustBrown",
@@ -1012,28 +1017,28 @@
         "roughness": 0.78
       },
       {
-        "base_color_hex": "#1F5B78",
-        "emission_strength": 0.28,
-        "metallic": 0.55,
+        "base_color_hex": "#1C465C",
+        "emission_strength": 0.14,
+        "metallic": 0.52,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.14
+        "roughness": 0.16
       },
       {
-        "base_color_hex": "#5282B8",
+        "base_color_hex": "#46688A",
         "emission_strength": 0.0,
         "metallic": 0.22,
         "name": "NP_UtilityBlue",
         "role": "utility",
-        "roughness": 0.5
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#8A8271",
+        "base_color_hex": "#7D7768",
         "emission_strength": 0.0,
-        "metallic": 0.16,
+        "metallic": 0.14,
         "name": "NP_UtilitySand",
         "role": "sand",
-        "roughness": 0.72
+        "roughness": 0.74
       }
     ],
     "textures": [],
@@ -1044,35 +1049,35 @@
   "output": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
   "outputs": [
     {
-      "bytes": 341800,
+      "bytes": 308736,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 33,
-      "sha256": "ad150809affab7fc5583014e1fd6e0cf2d72e88fce11aef735c0c9a6e2a216b8",
+      "sha256": "f06e88f61613cd9159c02b5d6d2d6b90cf513553a98d9fe4f4fdd8ceb5cc7c74",
       "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
-      "source_part_count": 81
+      "source_part_count": 86
     },
     {
-      "bytes": 161736,
+      "bytes": 162932,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 33,
-      "sha256": "a22a128d1b0154aac31924092374f1bb5d31f846a9500c7039519216d6a7ef6e",
+      "sha256": "a25b82ae974317a17e06f72fb0734e7c8a5818ac4b4ca012614ffe000f34650f",
       "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
-      "source_part_count": 73
+      "source_part_count": 75
     },
     {
-      "bytes": 121836,
+      "bytes": 121732,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 28,
-      "sha256": "f854facf23a53a226024866b7b220ce1748fa29d24315424baaf3801db46a574",
+      "sha256": "caa71aeae554eb48869dab1ef13e37bf427b0688370ec6883c642fddb4a4a64b",
       "source": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
       "source_part_count": 48
     },
@@ -1091,13 +1096,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 247846,
+      "bytes": 244832,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.three_quarter.png",
       "review_state": "attached",
-      "sha256": "6be208fb8a54db39303c3b0c56c6caf1600790effce3404990dd16b7bdc67089",
+      "sha256": "dfe6d4423a031fd1f40e8a1ef8b339a6b140bdc8a610567031a21e138b72f269",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1107,13 +1112,13 @@
       "width": 640
     },
     {
-      "bytes": 208408,
+      "bytes": 207960,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.side.png",
       "review_state": "attached",
-      "sha256": "f79a9d5083e17543dea732e8c14a68eafc28b3670af3d4dd6add99449b50fa2e",
+      "sha256": "cfc6dcac4a9384be4171163b75378eabdc330f696fae6b024c9374d0b38d9627",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1123,13 +1128,13 @@
       "width": 640
     },
     {
-      "bytes": 310741,
+      "bytes": 304618,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.front.png",
       "review_state": "attached",
-      "sha256": "4c9a4f3b95047ba5cb51d3badfa173a5009143ae9443a6f8af521c69d4bc0f5c",
+      "sha256": "d3612a449f95f9bc48fdff5b64f42fde7eb4472bee78da1e67b3a863909e4f6f",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1139,13 +1144,13 @@
       "width": 640
     },
     {
-      "bytes": 304315,
+      "bytes": 297928,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.rear.png",
       "review_state": "attached",
-      "sha256": "29e3fce3f345406f5daaf9659e421fb59beaa68899fe8726d22dc76eb3014c64",
+      "sha256": "686d54c9902d5a4b77b921b54bc1c487d11a71d0fc0909160043491345a5cf8d",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1155,13 +1160,13 @@
       "width": 640
     },
     {
-      "bytes": 237257,
+      "bytes": 236090,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.side_port.png",
       "review_state": "attached",
-      "sha256": "12e755e6bf8e7afe3c61f171094929c500ee191d6e3aa15b88bb4afd9f8e0102",
+      "sha256": "0a754f3afe3ebb07634988214107bc0120dc14bd16705092ce67dbb3d1e55919",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1171,13 +1176,13 @@
       "width": 640
     },
     {
-      "bytes": 280184,
+      "bytes": 276335,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.rear_three_quarter.png",
       "review_state": "attached",
-      "sha256": "bd4a28ef7bcfa6673266e139d2440186104eec5e4f0cdf5406a67b236e4258fb",
+      "sha256": "e25817de23a036229752d47de0c5537e90748a853588c29b0ca3e89befe89022",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1187,13 +1192,13 @@
       "width": 640
     },
     {
-      "bytes": 280098,
+      "bytes": 276670,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.top.png",
       "review_state": "attached",
-      "sha256": "eeb7b7eb1cdea8c34ddf4c00f3e1065f66adb041ca477d0056d0284e4623cadc",
+      "sha256": "fea86fa8fd67af588c5ccf3503995dd8f52b0a9395c18589968f7b486fa51f05",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1203,13 +1208,13 @@
       "width": 640
     },
     {
-      "bytes": 255471,
+      "bytes": 253619,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.bottom.png",
       "review_state": "attached",
-      "sha256": "39d9458ea2f326279e00bf9f5fd16b234d5efec72224d53688514198518e22d3",
+      "sha256": "da92465d2ec5e8dd16310fa62a4f4858497be3dac165deec1acbfe7f40340631",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1219,13 +1224,13 @@
       "width": 640
     },
     {
-      "bytes": 550428,
+      "bytes": 540750,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.close_front_starboard.png",
       "review_state": "attached",
-      "sha256": "3c02527690756ebe118c7212b03e0fa1112f832f95b2bbb9d6e557656a936859",
+      "sha256": "2b0dd55d2ad6e4e2c90faefda69718dde552fd7cea01689fa1d391fe22c42ef3",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1241,13 +1246,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 511302,
+      "bytes": 493673,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.close_rear_port.png",
       "review_state": "attached",
-      "sha256": "ee741909bd21595ea80bb8f8081dddded1ea0294e79587dcf360ad3752b599b3",
+      "sha256": "f5a2748e36f2d0dd2ad6399a63729a3465b5401bad46dc23d23e899ffe84631a",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1263,13 +1268,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 390787,
+      "bytes": 384589,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.close_starboard.png",
       "review_state": "attached",
-      "sha256": "370987db797306f1242f73104e256fcfd01ad22130e259620489bf36778167a3",
+      "sha256": "d0f932045d503c9e779859f8b2e9871329ef78c40d78f1f4ab394c1dcd7a0f3c",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1280,13 +1285,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 377646,
+      "bytes": 368910,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.close_port.png",
       "review_state": "attached",
-      "sha256": "4f32125c75f44ee615667b6e5ce8c3781a711ed41efec4098f96a475acaaed5d",
+      "sha256": "2b90112c770dee547a83a0b47380b5f80895dd8ff5be42313ac98b15a2ba711b",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1297,13 +1302,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 443680,
+      "bytes": 432816,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.close_top.png",
       "review_state": "attached",
-      "sha256": "2de04fef183a6c90c2f00dc975c652a7a071fb70e6a5162046b04fcc1d611f6a",
+      "sha256": "835b1fef4fdf23e02d2f2583a4490eca15152eaae4247bb56428089c281d5de4",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1314,14 +1319,14 @@
       "zoom": 0.5
     },
     {
-      "bytes": 671905,
+      "bytes": 635932,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "0734934651f2734852afcd0f7ccc04ebb3842df6c1b752bc33094fce1c79ebc3",
+      "sha256": "beb05815db8eb1ca1cdd70463aa00ca388b534738f5a80defd46471f0d675c47",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1331,13 +1336,13 @@
       "width": 768
     },
     {
-      "bytes": 320052,
+      "bytes": 315569,
       "collision_display": "not_included",
       "framing": "far",
       "height": 512,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "c069ad42f05d32f96e44f918395f942e9b2f88cd7be132f91c8589d0c6e996e9",
+      "sha256": "66da5aa8dbb9c83710e50221cfc6bda488f5c42ebad982493b5f33ba6e4a108f",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1387,7 +1392,7 @@
         "E0",
         "E1"
       ],
-      "bytes": 250377,
+      "bytes": 250206,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "framing": "far",
@@ -1401,7 +1406,7 @@
       "height": 480,
       "path": "assets/previews/mining_capsule/ship.concept.11.schuerfer.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "1ba9339e36ea207d96733b9b5f7600a929674eeb8cc716a8409dc1eed8393565",
+      "sha256": "902afd91c747dd9d487dc90a160d2dde9db3a99e24873e5e0df6da12b40f2677",
       "source": [
         "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend"
       ],
@@ -1718,14 +1723,14 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 251,
+    "separate_mesh_parts": 258,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
-    "unapplied_bevel_modifiers": 40,
+    "unapplied_bevel_modifiers": 32,
     "unapplied_recess_boolean_modifiers": 21,
-    "unapplied_triangulate_modifiers": 251
+    "unapplied_triangulate_modifiers": 258
   },
-  "source_sha256": "48f4f612ec080cb5b36393c6b82d4a23329012fb9f0e74961623d278f8091796",
+  "source_sha256": "fcaa3a20cc94d68004f0c767ce60bd0e0e6c0969b59e56d66db77cf56fc3e365",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

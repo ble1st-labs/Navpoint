@@ -84,7 +84,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod1_glb: "fighters/ship.concept.04.sturmpfeil.lod1.glb",
         lod2_glb: "fighters/ship.concept.04.sturmpfeil.lod2.glb",
         length: 27.542,
-        width: 21.5731,
+        width: 21.5664,
         height: 3.9728,
         hardpoints: &[
             FleetHardpointMount {
@@ -195,7 +195,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "gunboats/ship.concept.22.salve.lod2.glb",
         length: 57.9232,
         width: 33.728,
-        height: 8.4874,
+        height: 8.3908,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.22.salve.T.0",
@@ -248,7 +248,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "gunboats/ship.concept.21.glaskanne.lod2.glb",
         length: 60.5024,
         width: 35.8342,
-        height: 6.0554,
+        height: 5.9588,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.21.glaskanne.F.0",
@@ -301,7 +301,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "corvettes/ship.concept.20.tarnessel.lod2.glb",
         length: 63.376,
         width: 34.08,
-        height: 5.4314,
+        height: 5.3348,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.20.tarnessel.F.0",
@@ -383,7 +383,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "corvettes/ship.concept.18.kuestenschwarm.lod2.glb",
         length: 68.5408,
         width: 26.4,
-        height: 10.4714,
+        height: 10.3748,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.18.kuestenschwarm.T.0",
@@ -436,7 +436,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "multirole_ships/ship.concept.13.wechselwerk.lod2.glb",
         length: 70.0096,
         width: 36.88,
-        height: 9.2954,
+        height: 9.1988,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.13.wechselwerk.E.0",
@@ -465,48 +465,13 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         ],
     },
     FleetShipAssetSpec {
-        asset_id: "ship.concept.08.kontor",
-        lod0_glb: "traders/ship.concept.08.kontor.lod0.glb",
-        lod1_glb: "traders/ship.concept.08.kontor.lod1.glb",
-        lod2_glb: "traders/ship.concept.08.kontor.lod2.glb",
-        length: 108.0046,
-        width: 32.23,
-        height: 21.9314,
-        hardpoints: &[
-            FleetHardpointMount {
-                id: "ship.concept.08.kontor.T.0",
-                local_position: Vec3::new(0.0, 15.07, 36.08),
-                local_rotation: Quat::IDENTITY,
-                weapon_glb: "weapons/weapon.defense_pulse_1.m.lod0.glb",
-            },
-            FleetHardpointMount {
-                id: "ship.concept.08.kontor.T.1",
-                local_position: Vec3::new(0.0, 7.15, -29.7),
-                local_rotation: Quat::IDENTITY,
-                weapon_glb: "weapons/weapon.defense_pulse_1.m.lod0.glb",
-            },
-            FleetHardpointMount {
-                id: "ship.concept.08.kontor.U.0",
-                local_position: Vec3::new(-11.0, 6.71, -18.7),
-                local_rotation: Quat::IDENTITY,
-                weapon_glb: "weapons/weapon.mining_beam_fixed_1.m.lod0.glb",
-            },
-            FleetHardpointMount {
-                id: "ship.concept.08.kontor.U.1",
-                local_position: Vec3::new(11.0, 6.71, -18.7),
-                local_rotation: Quat::IDENTITY,
-                weapon_glb: "weapons/weapon.mining_beam_fixed_1.m.lod0.glb",
-            },
-        ],
-    },
-    FleetShipAssetSpec {
         asset_id: "ship.concept.14.allrounder",
         lod0_glb: "multirole_ships/ship.concept.14.allrounder.lod0.glb",
         lod1_glb: "multirole_ships/ship.concept.14.allrounder.lod1.glb",
         lod2_glb: "multirole_ships/ship.concept.14.allrounder.lod2.glb",
         length: 108.3764,
         width: 38.06,
-        height: 16.6734,
+        height: 16.5768,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.14.allrounder.F.0",
@@ -547,13 +512,48 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         ],
     },
     FleetShipAssetSpec {
+        asset_id: "ship.concept.08.kontor",
+        lod0_glb: "traders/ship.concept.08.kontor.lod0.glb",
+        lod1_glb: "traders/ship.concept.08.kontor.lod1.glb",
+        lod2_glb: "traders/ship.concept.08.kontor.lod2.glb",
+        length: 108.5876,
+        width: 32.23,
+        height: 21.8348,
+        hardpoints: &[
+            FleetHardpointMount {
+                id: "ship.concept.08.kontor.T.0",
+                local_position: Vec3::new(0.0, 15.07, 36.08),
+                local_rotation: Quat::IDENTITY,
+                weapon_glb: "weapons/weapon.defense_pulse_1.m.lod0.glb",
+            },
+            FleetHardpointMount {
+                id: "ship.concept.08.kontor.T.1",
+                local_position: Vec3::new(0.0, 7.15, -29.7),
+                local_rotation: Quat::IDENTITY,
+                weapon_glb: "weapons/weapon.defense_pulse_1.m.lod0.glb",
+            },
+            FleetHardpointMount {
+                id: "ship.concept.08.kontor.U.0",
+                local_position: Vec3::new(-11.0, 6.71, -18.7),
+                local_rotation: Quat::IDENTITY,
+                weapon_glb: "weapons/weapon.mining_beam_fixed_1.m.lod0.glb",
+            },
+            FleetHardpointMount {
+                id: "ship.concept.08.kontor.U.1",
+                local_position: Vec3::new(11.0, 6.71, -18.7),
+                local_rotation: Quat::IDENTITY,
+                weapon_glb: "weapons/weapon.mining_beam_fixed_1.m.lod0.glb",
+            },
+        ],
+    },
+    FleetShipAssetSpec {
         asset_id: "ship.concept.11.schuerfer",
         lod0_glb: "mining_capsule/ship.concept.11.schuerfer.lod0.glb",
         lod1_glb: "mining_capsule/ship.concept.11.schuerfer.lod1.glb",
         lod2_glb: "mining_capsule/ship.concept.11.schuerfer.lod2.glb",
         length: 110.858,
         width: 36.96,
-        height: 14.9186,
+        height: 14.8278,
         hardpoints: &[
             FleetHardpointMount {
                 id: "miner_turret_0",
@@ -641,7 +641,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "survey_ships/ship.concept.12.gassammler.lod2.glb",
         length: 116.7628,
         width: 32.9706,
-        height: 22.8668,
+        height: 22.7028,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.12.gassammler.T.0",
@@ -682,7 +682,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "mine_countermeasures/ship.concept.30.minenjaeger.lod2.glb",
         length: 120.23,
         width: 39.05,
-        height: 15.3094,
+        height: 15.2128,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.30.minenjaeger.T.0",
@@ -729,7 +729,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "construction_ships/ship.concept.02.reparaturwerft.lod2.glb",
         length: 126.8608,
         width: 50.71,
-        height: 20.4468,
+        height: 20.2828,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.02.reparaturwerft.T.0",
@@ -776,7 +776,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "mine_countermeasures/ship.concept.29.minengeleit.lod2.glb",
         length: 128.5746,
         width: 53.6503,
-        height: 17.4214,
+        height: 17.3248,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.29.minengeleit.T.0",
@@ -835,7 +835,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "construction_ships/ship.concept.03.bergungswerft.lod2.glb",
         length: 130.6624,
         width: 56.188,
-        height: 22.0194,
+        height: 21.9228,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.03.bergungswerft.T.0",
@@ -929,7 +929,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "frigates/ship.concept.16.tiefenjaeger.lod2.glb",
         length: 165.9474,
         width: 46.4369,
-        height: 17.7879,
+        height: 17.9205,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.16.tiefenjaeger.F.0",
@@ -1000,7 +1000,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "frigates/ship.concept.15.dauerwache.lod2.glb",
         length: 169.4736,
         width: 54.3406,
-        height: 24.4998,
+        height: 24.5308,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.15.dauerwache.F.0",
@@ -1071,7 +1071,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "tankers/ship.concept.24.tanker.lod2.glb",
         length: 172.4598,
         width: 53.8039,
-        height: 19.8612,
+        height: 19.6452,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.24.tanker.T.0",
@@ -1128,7 +1128,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod0_glb: "traders/ship.concept.07.karawane.lod0.glb",
         lod1_glb: "traders/ship.concept.07.karawane.lod1.glb",
         lod2_glb: "traders/ship.concept.07.karawane.lod2.glb",
-        length: 174.8466,
+        length: 175.7052,
         width: 50.22,
         height: 22.626,
         hardpoints: &[
@@ -1270,9 +1270,9 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod0_glb: "m2_ships/ship.m2.hauler.lod0.glb",
         lod1_glb: "m2_ships/ship.m2.hauler.lod1.glb",
         lod2_glb: "m2_ships/ship.m2.hauler.lod2.glb",
-        length: 181.8336,
+        length: 182.6604,
         width: 59.224,
-        height: 25.4748,
+        height: 24.8708,
         hardpoints: &[
             FleetHardpointMount {
                 id: "hauler_external_defense",
@@ -1299,8 +1299,8 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod0_glb: "tankers/ship.concept.23.aussenpostentank.lod0.glb",
         lod1_glb: "tankers/ship.concept.23.aussenpostentank.lod1.glb",
         lod2_glb: "tankers/ship.concept.23.aussenpostentank.lod2.glb",
-        length: 190.1421,
-        width: 67.905,
+        length: 190.6821,
+        width: 68.094,
         height: 34.02,
         hardpoints: &[
             FleetHardpointMount {
@@ -1366,7 +1366,7 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod2_glb: "destroyers/ship.concept.28.sturmgeleit.lod2.glb",
         length: 230.658,
         width: 72.385,
-        height: 34.059,
+        height: 33.874,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.28.sturmgeleit.F.0",
@@ -1566,9 +1566,9 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod0_glb: "carriers/ship.concept.26.landungsfalke.lod0.glb",
         lod1_glb: "carriers/ship.concept.26.landungsfalke.lod1.glb",
         lod2_glb: "carriers/ship.concept.26.landungsfalke.lod2.glb",
-        length: 247.254,
-        width: 86.79,
-        height: 42.8535,
+        length: 247.89,
+        width: 87.15,
+        height: 42.871,
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.26.landungsfalke.T.0",

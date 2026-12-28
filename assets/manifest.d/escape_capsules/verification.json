@@ -8,38 +8,38 @@
       "bounds": {
         "LOD0": {
           "max": [
-            1.9170000553131104,
-            1.559399962425232,
-            3.4336001873016357
+            1.8886001110076904,
+            1.4628000259399414,
+            3.418800115585327
           ],
           "min": [
-            -1.9170000553131104,
-            -0.8592000007629395,
-            -3.4631998538970947
+            -1.8886001110076904,
+            -0.9704000353813171,
+            -3.5815999507904053
           ]
         },
         "LOD1": {
           "max": [
-            1.789199948310852,
-            1.559399962425232,
-            3.4336001873016357
+            1.8176000118255615,
+            1.4628000259399414,
+            3.418800115585327
           ],
           "min": [
-            -1.789199948310852,
-            -0.8592000007629395,
-            -3.4631998538970947
+            -1.8176000118255615,
+            -0.9704000353813171,
+            -3.5815999507904053
           ]
         },
         "LOD2": {
           "max": [
-            1.789199948310852,
-            1.559399962425232,
-            3.4336001873016357
+            1.8176000118255615,
+            1.4628000259399414,
+            3.418800115585327
           ],
           "min": [
-            -1.789199948310852,
-            -0.8592000007629395,
-            -3.4631998538970947
+            -1.8176000118255615,
+            -0.9704000353813171,
+            -3.5815999507904053
           ]
         }
       },
@@ -61,7 +61,7 @@
       },
       "source": "assets/blender/escape_capsules/utility.escape_capsule.medium.blend",
       "triangles": {
-        "LOD0": 1052,
+        "LOD0": 716,
         "LOD1": 364,
         "LOD2": 236
       }
@@ -74,38 +74,38 @@
       "bounds": {
         "LOD0": {
           "max": [
-            2.7674999237060547,
-            2.169600009918213,
-            4.98799991607666
+            2.7265000343322754,
+            2.0352001190185547,
+            4.9664998054504395
           ],
           "min": [
-            -2.7674999237060547,
-            -1.2533999681472778,
-            -5.030999660491943
+            -2.7265000343322754,
+            -1.409600019454956,
+            -5.203000068664551
           ]
         },
         "LOD1": {
           "max": [
-            2.5829999446868896,
-            2.169600009918213,
-            4.98799991607666
+            2.624000072479248,
+            2.0352001190185547,
+            4.9664998054504395
           ],
           "min": [
-            -2.5829999446868896,
-            -1.2533999681472778,
-            -5.030999660491943
+            -2.624000072479248,
+            -1.409600019454956,
+            -5.203000068664551
           ]
         },
         "LOD2": {
           "max": [
-            2.5829999446868896,
-            2.169600009918213,
-            4.98799991607666
+            2.624000072479248,
+            2.0352001190185547,
+            4.9664998054504395
           ],
           "min": [
-            -2.5829999446868896,
-            -1.2533999681472778,
-            -5.030999660491943
+            -2.624000072479248,
+            -1.409600019454956,
+            -5.203000068664551
           ]
         }
       },
@@ -127,13 +127,13 @@
       },
       "source": "assets/blender/escape_capsules/utility.escape_capsule.large.blend",
       "triangles": {
-        "LOD0": 1052,
+        "LOD0": 716,
         "LOD1": 364,
         "LOD2": 236
       }
     }
   ],
-  "branch": "fix/schuerfer-hardpoints",
+  "branch": "devel",
   "checks_passed": [
     "escape_capsules: unique job asset IDs",
     "escape_capsules: finalized group manifest exists",
@@ -221,7 +221,7 @@
     "utility.escape_capsule.medium: LOD2 exported",
     "utility.escape_capsule.medium: strictly decreasing positive LOD triangle counts",
     "utility.escape_capsule.medium: primary output/content_hash",
-    "utility.escape_capsule.medium: LOD0 within job working budget (60, 1800) from docs/escape-capsules.md §7 shared medium escape capsule budget; actual 1052 (graybox deviations are reported, not hidden)",
+    "utility.escape_capsule.medium: LOD0 within job working budget (60, 1800) from docs/escape-capsules.md §7 shared medium escape capsule budget; actual 716 (graybox deviations are reported, not hidden)",
     "utility.escape_capsule.medium: coarse collision AABB envelops visible LOD0 bounds",
     "utility.escape_capsule.medium: collision is coarser than visible LOD0",
     "utility.escape_capsule.medium: job-required source assembly LOD0/CAPSULE__Body",
@@ -421,7 +421,7 @@
     "utility.escape_capsule.large: LOD2 exported",
     "utility.escape_capsule.large: strictly decreasing positive LOD triangle counts",
     "utility.escape_capsule.large: primary output/content_hash",
-    "utility.escape_capsule.large: LOD0 within job working budget (60, 1800) from docs/escape-capsules.md §7 shared large escape capsule budget; actual 1052 (graybox deviations are reported, not hidden)",
+    "utility.escape_capsule.large: LOD0 within job working budget (60, 1800) from docs/escape-capsules.md §7 shared large escape capsule budget; actual 716 (graybox deviations are reported, not hidden)",
     "utility.escape_capsule.large: coarse collision AABB envelops visible LOD0 bounds",
     "utility.escape_capsule.large: collision is coarser than visible LOD0",
     "utility.escape_capsule.large: job-required source assembly LOD0/CAPSULE__Body",
@@ -545,25 +545,25 @@
     "escape_capsules: no unreferenced/missing previews; extra=[], missing=[]",
     "git: branch name available",
     "git: diff --check",
+    "git: no simulation crate changes",
     "git: no new binary files outside assets/: []",
     "repository: no Blender backups/temp/caches: []"
   ],
   "device_tested": false,
   "errors": [
-    "escape_capsules: verification_files reference existing reports only: {'automated': 'assets/manifest.d/escape_capsules/verification.json', 'persistent_sources': 'assets/manifest.d/escape_capsules/source-verification.json', 'visual_self_review': 'assets/manifest.d/escape_capsules/visual-review.json'}",
-    "git: no simulation crate changes"
+    "escape_capsules: verification_files reference existing reports only: {'automated': 'assets/manifest.d/escape_capsules/verification.json', 'persistent_sources': 'assets/manifest.d/escape_capsules/source-verification.json', 'visual_self_review': 'assets/manifest.d/escape_capsules/visual-review.json'}"
   ],
   "group": "escape_capsules",
   "runtime_verified": false,
   "status": "failed",
   "triangle_summary": {
     "utility.escape_capsule.large": {
-      "LOD0": 1052,
+      "LOD0": 716,
       "LOD1": 364,
       "LOD2": 236
     },
     "utility.escape_capsule.medium": {
-      "LOD0": 1052,
+      "LOD0": 716,
       "LOD1": 364,
       "LOD2": 236
     }

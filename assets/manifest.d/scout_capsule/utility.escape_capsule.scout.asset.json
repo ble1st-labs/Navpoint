@@ -216,10 +216,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/scout_capsule/utility.escape_capsule.scout_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "a4847e6af9f65bb537c20632d152515688f6cd15696d134da61e8354c20dfb24",
+    "sha256": "0e189c39ea431b41778fe1a3cf9a952ca7c9968fe36a0c45d804918c03c6730d",
     "triangles": 12
   },
-  "content_hash": "8b876a17b08dc198911392aa65250eab926be8b11ea0accb7aa3060094d27405",
+  "content_hash": "42d9ee38297636034da99429047dd10e3f03e7a713803efc892493760553842c",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [
@@ -251,21 +251,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb",
-      "sha256": "8b876a17b08dc198911392aa65250eab926be8b11ea0accb7aa3060094d27405",
+      "sha256": "42d9ee38297636034da99429047dd10e3f03e7a713803efc892493760553842c",
       "triangles": 468,
       "vertices": 254
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod1.glb",
-      "sha256": "b2350b16771cbfd6a6dbcc0f7aa1443be4e360e1a129a162a10bc90e3f427b2b",
+      "sha256": "267d8442a5bcaafcdfdfa67078f0620ac531beee4c74ebaedef563fef48d5ef7",
       "triangles": 212,
       "vertices": 122
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod2.glb",
-      "sha256": "b330e0922261211296ca15a3b04701aafe49118d7a526101054fa769f5632d45",
+      "sha256": "73a5b757f3de00bc990dad0a1208225d9048b3b73c5e0b6b72fe33e6a92e17a8",
       "triangles": 104,
       "vertices": 62
     }
@@ -276,50 +276,50 @@
       {
         "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.58,
+        "metallic": 0.56,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.44
+        "roughness": 0.46
       },
       {
-        "base_color_hex": "#6A4C9C",
+        "base_color_hex": "#494D63",
         "emission_strength": 0.0,
-        "metallic": 0.4,
+        "metallic": 0.28,
         "name": "NP_DeepViolet",
         "role": "violet",
-        "roughness": 0.34
+        "roughness": 0.52
       },
       {
-        "base_color_hex": "#2FA58A",
-        "emission_strength": 1.6,
-        "metallic": 0.1,
+        "base_color_hex": "#3C7A72",
+        "emission_strength": 0.65,
+        "metallic": 0.12,
         "name": "NP_EmeraldGlow",
         "role": "emerald",
-        "roughness": 0.3
+        "roughness": 0.38
       },
       {
-        "base_color_hex": "#E4E6EE",
+        "base_color_hex": "#9CA2A8",
         "emission_strength": 0.0,
-        "metallic": 0.35,
+        "metallic": 0.24,
         "name": "NP_PearlWhite",
         "role": "pearl",
-        "roughness": 0.3
+        "roughness": 0.48
       },
       {
-        "base_color_hex": "#1F5B78",
-        "emission_strength": 0.28,
-        "metallic": 0.55,
+        "base_color_hex": "#1C465C",
+        "emission_strength": 0.14,
+        "metallic": 0.52,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.14
+        "roughness": 0.16
       },
       {
-        "base_color_hex": "#5282B8",
+        "base_color_hex": "#46688A",
         "emission_strength": 0.0,
         "metallic": 0.22,
         "name": "NP_UtilityBlue",
         "role": "utility",
-        "roughness": 0.5
+        "roughness": 0.56
       }
     ],
     "textures": [],
@@ -330,35 +330,35 @@
   "output": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb",
   "outputs": [
     {
-      "bytes": 36012,
+      "bytes": 36036,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 6,
-      "sha256": "8b876a17b08dc198911392aa65250eab926be8b11ea0accb7aa3060094d27405",
+      "sha256": "42d9ee38297636034da99429047dd10e3f03e7a713803efc892493760553842c",
       "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
       "source_part_count": 10
     },
     {
-      "bytes": 20240,
+      "bytes": 20264,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 5,
-      "sha256": "b2350b16771cbfd6a6dbcc0f7aa1443be4e360e1a129a162a10bc90e3f427b2b",
+      "sha256": "267d8442a5bcaafcdfdfa67078f0620ac531beee4c74ebaedef563fef48d5ef7",
       "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
       "source_part_count": 8
     },
     {
-      "bytes": 13956,
+      "bytes": 13976,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 5,
-      "sha256": "b330e0922261211296ca15a3b04701aafe49118d7a526101054fa769f5632d45",
+      "sha256": "73a5b757f3de00bc990dad0a1208225d9048b3b73c5e0b6b72fe33e6a92e17a8",
       "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
       "source_part_count": 5
     },
@@ -369,7 +369,7 @@
       "path": "assets/runtime/scout_capsule/utility.escape_capsule.scout_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 1,
-      "sha256": "a4847e6af9f65bb537c20632d152515688f6cd15696d134da61e8354c20dfb24",
+      "sha256": "0e189c39ea431b41778fe1a3cf9a952ca7c9968fe36a0c45d804918c03c6730d",
       "source": "assets/blender/scout_capsule/utility.escape_capsule.scout.blend",
       "source_part_count": 1
     }
@@ -377,12 +377,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 261907,
+      "bytes": 250395,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.three_quarter.png",
       "review_state": "attached",
-      "sha256": "cb5f13785f56abb02792079d07d7b50a7efac5b3d8946298d32f48f1857e029d",
+      "sha256": "868d0a2b5f95d55d894289ac215c06386942d4e23a866507d68120671e27b1aa",
       "source": [
         "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
       ],
@@ -392,12 +393,13 @@
       "width": 640
     },
     {
-      "bytes": 286522,
+      "bytes": 261807,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.side.png",
       "review_state": "attached",
-      "sha256": "1543baf256264803cd5425aac0df3f56a7b0732135031054b07c28f86c9610f0",
+      "sha256": "78b3f990a49ceb7845a8424617b7a1d9d3c04a8424ba35cceaf5f3bee3292bc9",
       "source": [
         "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
       ],
@@ -407,13 +409,14 @@
       "width": 640
     },
     {
-      "bytes": 206144,
+      "bytes": 199358,
       "collision_display": "collision_only_edge_wire",
+      "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_collision.png",
       "review_state": "attached",
-      "sha256": "4777d017ce02adbee5d61ebd56904dce36869a9791dbabaccb9bb47c162f315a",
+      "sha256": "ceb316e9f5e199da1f2a571eda9261ed4a8e2c56a1cfc3ded5c5d92643dcbae3",
       "source": [
         "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
       ],
@@ -427,14 +430,15 @@
       "anchor_labels": [
         "E0"
       ],
-      "bytes": 249952,
+      "bytes": 239220,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
+      "framing": "far",
       "hardpoint_labels": [],
       "height": 480,
       "path": "assets/previews/scout_capsule/utility.escape_capsule.scout.debug_anchors.png",
       "review_state": "attached",
-      "sha256": "ca51cc483fd6097c4c3f6e4aa932d5d15f034234d700f91a5d6855aadc6c9a13",
+      "sha256": "0265d5ee10bcb53785af49474ae3d990840eb817fe56b5d0e52b7dff2661965e",
       "source": [
         "assets/blender/scout_capsule/utility.escape_capsule.scout.blend"
       ],
@@ -478,7 +482,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 27
   },
-  "source_sha256": "a95fbaa629b05e432a35f0229548e090894160affa5230eeb5a1e8299c68a6de",
+  "source_sha256": "8f453392ee6296f60d0eadbb76a821d4d875fcf7e287cc6adb207b9caaf6dbef",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

@@ -132,8 +132,7 @@
           "connected_component_count": 1,
           "contact_edges": 11,
           "contact_kind_counts": {
-            "surface_contact": 2,
-            "surface_intersection": 9
+            "surface_intersection": 11
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -159,8 +158,7 @@
           "connected_component_count": 1,
           "contact_edges": 9,
           "contact_kind_counts": {
-            "surface_contact": 2,
-            "surface_intersection": 7
+            "surface_intersection": 9
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -221,7 +219,7 @@
     "sha256": "813278a68cb839966b873db0fe2504939f0a8ee95b4778d69404087d20600fcc",
     "triangles": 12
   },
-  "content_hash": "753a71ed178c2988add9ba846f8addf871b12935629a189b57313fce029fe700",
+  "content_hash": "66fa8adb08baeaabd7dd02338fa37fb7b0e0f716c6fd6fb24a6b3377c3049dbe",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -246,21 +244,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/utility.escape_capsule.sturmpfeil.lod0.glb",
-      "sha256": "753a71ed178c2988add9ba846f8addf871b12935629a189b57313fce029fe700",
+      "sha256": "66fa8adb08baeaabd7dd02338fa37fb7b0e0f716c6fd6fb24a6b3377c3049dbe",
       "triangles": 620,
       "vertices": 326
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/utility.escape_capsule.sturmpfeil.lod1.glb",
-      "sha256": "e9878c5e8d63a83f43df18f5f2ecd795c58f1cf3045e412748446b87f1a85d3a",
+      "sha256": "61d0c7cd96c6981c314f79f00ef8f4af879b16d8e463e140af47885cc21ab8cc",
       "triangles": 228,
       "vertices": 126
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/utility.escape_capsule.sturmpfeil.lod2.glb",
-      "sha256": "38af345cd33511330f3967dad276605d281f2e385043484061a7d68d69ae299e",
+      "sha256": "5effefe8a237b4bbacd38c9ed8e36319b434cc50964e9c26f23743764de29399",
       "triangles": 160,
       "vertices": 88
     }
@@ -271,34 +269,34 @@
       {
         "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.58,
+        "metallic": 0.56,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.44
+        "roughness": 0.46
       },
       {
-        "base_color_hex": "#C23B2E",
+        "base_color_hex": "#8C3B34",
         "emission_strength": 0.0,
-        "metallic": 0.12,
+        "metallic": 0.14,
         "name": "NP_HostileRed",
         "role": "red",
-        "roughness": 0.55
+        "roughness": 0.62
       },
       {
-        "base_color_hex": "#5B644C",
+        "base_color_hex": "#525B47",
         "emission_strength": 0.0,
         "metallic": 0.14,
         "name": "NP_MilitaryOlive",
         "role": "olive",
-        "roughness": 0.7
+        "roughness": 0.72
       },
       {
-        "base_color_hex": "#1F5B78",
-        "emission_strength": 0.28,
-        "metallic": 0.55,
+        "base_color_hex": "#1C465C",
+        "emission_strength": 0.14,
+        "metallic": 0.52,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.14
+        "roughness": 0.16
       }
     ],
     "textures": [],
@@ -309,35 +307,35 @@
   "output": "assets/runtime/fighters/utility.escape_capsule.sturmpfeil.lod0.glb",
   "outputs": [
     {
-      "bytes": 43792,
+      "bytes": 43656,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/fighters/utility.escape_capsule.sturmpfeil.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "753a71ed178c2988add9ba846f8addf871b12935629a189b57313fce029fe700",
+      "sha256": "66fa8adb08baeaabd7dd02338fa37fb7b0e0f716c6fd6fb24a6b3377c3049dbe",
       "source": "assets/blender/fighters/utility.escape_capsule.sturmpfeil.blend",
       "source_part_count": 8
     },
     {
-      "bytes": 19348,
+      "bytes": 19356,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/fighters/utility.escape_capsule.sturmpfeil.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "e9878c5e8d63a83f43df18f5f2ecd795c58f1cf3045e412748446b87f1a85d3a",
+      "sha256": "61d0c7cd96c6981c314f79f00ef8f4af879b16d8e463e140af47885cc21ab8cc",
       "source": "assets/blender/fighters/utility.escape_capsule.sturmpfeil.blend",
       "source_part_count": 6
     },
     {
-      "bytes": 14116,
+      "bytes": 14120,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/fighters/utility.escape_capsule.sturmpfeil.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 3,
-      "sha256": "38af345cd33511330f3967dad276605d281f2e385043484061a7d68d69ae299e",
+      "sha256": "5effefe8a237b4bbacd38c9ed8e36319b434cc50964e9c26f23743764de29399",
       "source": "assets/blender/fighters/utility.escape_capsule.sturmpfeil.blend",
       "source_part_count": 4
     },
@@ -356,12 +354,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 248298,
+      "bytes": 243670,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/fighters/utility.escape_capsule.sturmpfeil.three_quarter.png",
       "review_state": "attached",
-      "sha256": "8bdd7ed4928a57a7d9e885a2db4ee813399e2285482e3cf964a00b69d9472bcc",
+      "sha256": "ad1a2ecc62d7b28810f80ddb899723b6a4117d8a361dd81f082c576d80a2a53d",
       "source": [
         "assets/blender/fighters/utility.escape_capsule.sturmpfeil.blend"
       ],
@@ -371,12 +370,13 @@
       "width": 640
     },
     {
-      "bytes": 231186,
+      "bytes": 225839,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/fighters/utility.escape_capsule.sturmpfeil.side.png",
       "review_state": "attached",
-      "sha256": "e4f2ef93d594fc02a3f6397a0ff6e2d6df2bb5f2a84955ca2654c3bd8e4641f1",
+      "sha256": "8252804c0844ab94691a9915225f7978bc7a9cf27de13e74f70e82aebb7529df",
       "source": [
         "assets/blender/fighters/utility.escape_capsule.sturmpfeil.blend"
       ],
@@ -386,13 +386,14 @@
       "width": 640
     },
     {
-      "bytes": 205416,
+      "bytes": 205316,
       "collision_display": "collision_only_edge_wire",
+      "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/fighters/utility.escape_capsule.sturmpfeil.debug_collision.png",
       "review_state": "attached",
-      "sha256": "50fa2dd3d43a7e0d4a0bf42e3a3d3c03757fc1ab5f999caaf5d83f0302db80a1",
+      "sha256": "a882ee583ee5517be79cf77448693f1dd6e79906c5c0df48e018ce40874a9aff",
       "source": [
         "assets/blender/fighters/utility.escape_capsule.sturmpfeil.blend"
       ],
@@ -437,7 +438,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 22
   },
-  "source_sha256": "7e42878a8742746b1ea08b85c7750bf000668c50bdc050b95eaa261e6b0f27b4",
+  "source_sha256": "65c1308efd5b01a67194b8ca2f699a3d392d20a3cca3601c87fdba0001ef52f2",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

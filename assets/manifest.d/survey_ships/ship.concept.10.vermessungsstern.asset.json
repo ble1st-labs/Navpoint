@@ -99,11 +99,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 167,
+        "contact_edges": 181,
         "contact_kind_counts": {
           "embedded_volume": 11,
           "surface_contact": 8,
-          "surface_intersection": 148
+          "surface_intersection": 162
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -111,7 +111,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 99
+        "visible_parts": 108
       },
       "LOD1": {
         "base_bounds": {
@@ -127,11 +127,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 143,
+        "contact_edges": 156,
         "contact_kind_counts": {
           "embedded_volume": 9,
-          "surface_contact": 8,
-          "surface_intersection": 126
+          "surface_contact": 4,
+          "surface_intersection": 143
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -139,7 +139,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 87
+        "visible_parts": 91
       },
       "LOD2": {
         "base_bounds": {
@@ -255,11 +255,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 167,
+          "contact_edges": 181,
           "contact_kind_counts": {
             "embedded_volume": 11,
             "surface_contact": 8,
-            "surface_intersection": 148
+            "surface_intersection": 162
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -267,7 +267,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 99
+          "visible_parts": 108
         },
         "LOD1": {
           "base_bounds": {
@@ -283,11 +283,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 143,
+          "contact_edges": 156,
           "contact_kind_counts": {
             "embedded_volume": 9,
-            "surface_contact": 8,
-            "surface_intersection": 126
+            "surface_contact": 4,
+            "surface_intersection": 143
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -295,7 +295,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 87
+          "visible_parts": 91
         },
         "LOD2": {
           "base_bounds": {
@@ -375,6 +375,11 @@
         "LOD0__HULL__BridgeVisorBridgeDeck",
         "LOD0__HULL__BridgeVisorGlass",
         "LOD0__HULL__BridgeVisorBrow",
+        "LOD0__HULL__BridgeVisorWingPort",
+        "LOD0__HULL__BridgeVisorWingStbd",
+        "LOD0__HULL__BridgeVisorMullion_L",
+        "LOD0__HULL__BridgeVisorMullion_C",
+        "LOD0__HULL__BridgeVisorMullion_R",
         "LOD0__HULL__BridgeVisorSensorBar",
         "LOD0__HULL__LabArmStbd",
         "LOD0__HULL__LabArmPort",
@@ -414,11 +419,15 @@
         "LOD0__HULL__EngNozzleStbd",
         "LOD0__HULL__EngGlowStbd",
         "LOD0__HULL__EngCollarStbd",
+        "LOD0__BAY__ship.concept.10.vermessungsstern.T.0__ArmorPlate",
         "LOD0__BAY__ship.concept.10.vermessungsstern.T.0__RecessLip",
         "LOD0__BAY__ship.concept.10.vermessungsstern.T.0__SlewBearing",
+        "LOD0__BAY__ship.concept.10.vermessungsstern.T.0__SlewTrack",
         "LOD0__BAY__ship.concept.10.vermessungsstern.T.0__BayFloor",
+        "LOD0__BAY__ship.concept.10.vermessungsstern.T.1__ArmorPlate",
         "LOD0__BAY__ship.concept.10.vermessungsstern.T.1__RecessLip",
         "LOD0__BAY__ship.concept.10.vermessungsstern.T.1__SlewBearing",
+        "LOD0__BAY__ship.concept.10.vermessungsstern.T.1__SlewTrack",
         "LOD0__BAY__ship.concept.10.vermessungsstern.T.1__BayFloor",
         "LOD0__BAY__ship.concept.10.vermessungsstern.U.0__Backplate",
         "LOD0__BAY__ship.concept.10.vermessungsstern.U.0__QuickConnect",
@@ -596,11 +605,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 101,
+          "contact_edges": 119,
           "contact_kind_counts": {
             "embedded_volume": 11,
             "surface_contact": 4,
-            "surface_intersection": 86
+            "surface_intersection": 104
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -608,7 +617,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 71
+          "visible_parts": 80
         },
         "LOD1": {
           "base_bounds": {
@@ -624,11 +633,11 @@
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 93,
+          "contact_edges": 106,
           "contact_kind_counts": {
             "embedded_volume": 9,
             "surface_contact": 4,
-            "surface_intersection": 80
+            "surface_intersection": 93
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -636,7 +645,7 @@
           "non_manifold_meshes": [],
           "semantic_errors": [],
           "status": "passed",
-          "visible_parts": 67
+          "visible_parts": 71
         },
         "LOD2": {
           "base_bounds": {
@@ -714,7 +723,7 @@
     "sha256": "62b83c6f4ec81123d30283bfdfea5b8685a6bd9bd755b22c8e4d001fb36fa210",
     "triangles": 36
   },
-  "content_hash": "5fbcf7cf6ee08f6e77c579c8dc019d5551159c2a741ea605df7c0c88e71c9b69",
+  "content_hash": "fb5177471f5c726c00dd73c511953b6270c13f5e56387ab52d0c42faa475505e",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -901,21 +910,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/survey_ships/ship.concept.10.vermessungsstern.lod0.glb",
-      "sha256": "5fbcf7cf6ee08f6e77c579c8dc019d5551159c2a741ea605df7c0c88e71c9b69",
-      "triangles": 6186,
-      "vertices": 3279
+      "sha256": "fb5177471f5c726c00dd73c511953b6270c13f5e56387ab52d0c42faa475505e",
+      "triangles": 6086,
+      "vertices": 3239
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/survey_ships/ship.concept.10.vermessungsstern.lod1.glb",
-      "sha256": "b428b59ff8684db410393e2a83e1d646cf108cc6f885819e9c7d9a37ba70e253",
-      "triangles": 2798,
-      "vertices": 1561
+      "sha256": "531fb4c7ff5279e96632ad5a16c8c682f7c41f5d502660404d12240d7527d0af",
+      "triangles": 2918,
+      "vertices": 1625
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/survey_ships/ship.concept.10.vermessungsstern.lod2.glb",
-      "sha256": "d201bf93fb75ccf2150a828680eb6f82597edc08f67eb6c11a78975c783eb41c",
+      "sha256": "bbdbaa859fabd97751fb3f208a0643cf2075abe4e30152395895ea56a347d71b",
       "triangles": 1806,
       "vertices": 1005
     }
@@ -924,76 +933,84 @@
     "atlas": null,
     "items": [
       {
-        "base_color_hex": "#6B7580",
+        "base_color_hex": "#656F78",
         "emission_strength": 0.0,
         "metallic": 0.3,
         "name": "NP_BattleSteel",
         "role": "steel",
-        "roughness": 0.52
+        "roughness": 0.54
       },
       {
         "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.58,
+        "metallic": 0.56,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.44
+        "roughness": 0.46
       },
       {
-        "base_color_hex": "#6A4C9C",
+        "base_color_hex": "#494D63",
         "emission_strength": 0.0,
-        "metallic": 0.4,
+        "metallic": 0.28,
         "name": "NP_DeepViolet",
         "role": "violet",
-        "roughness": 0.34
+        "roughness": 0.52
       },
       {
-        "base_color_hex": "#2FA58A",
-        "emission_strength": 1.6,
-        "metallic": 0.1,
+        "base_color_hex": "#3C7A72",
+        "emission_strength": 0.65,
+        "metallic": 0.12,
         "name": "NP_EmeraldGlow",
         "role": "emerald",
-        "roughness": 0.3
+        "roughness": 0.38
       },
       {
-        "base_color_hex": "#5AD2F2",
-        "emission_strength": 2.4,
+        "base_color_hex": "#4DAAC7",
+        "emission_strength": 1.15,
         "metallic": 0.1,
         "name": "NP_EngineCyan",
         "role": "engine",
-        "roughness": 0.26
+        "roughness": 0.3
       },
       {
-        "base_color_hex": "#E07E20",
+        "base_color_hex": "#4C5660",
+        "emission_strength": 0.0,
+        "metallic": 0.24,
+        "name": "NP_Gunmetal",
+        "role": "gunmetal",
+        "roughness": 0.58
+      },
+      {
+        "base_color_hex": "#C47224",
         "emission_strength": 0.0,
         "metallic": 0.12,
         "name": "NP_HazardOrange",
         "role": "hazard",
-        "roughness": 0.52
+        "roughness": 0.56
       },
       {
-        "base_color_hex": "#E4E6EE",
+        "base_color_hex": "#9CA2A8",
         "emission_strength": 0.0,
-        "metallic": 0.35,
+        "metallic": 0.24,
         "name": "NP_PearlWhite",
         "role": "pearl",
-        "roughness": 0.3
+        "roughness": 0.48
       },
       {
-        "base_color_hex": "#1F5B78",
-        "emission_strength": 0.28,
-        "metallic": 0.55,
+        "base_color_hex": "#1C465C",
+        "emission_strength": 0.14,
+        "metallic": 0.52,
         "name": "NP_SensorGlass",
         "role": "sensor",
-        "roughness": 0.14
+        "roughness": 0.16
       },
       {
-        "base_color_hex": "#5282B8",
+        "base_color_hex": "#46688A",
         "emission_strength": 0.0,
         "metallic": 0.22,
         "name": "NP_UtilityBlue",
         "role": "utility",
-        "roughness": 0.5
+        "roughness": 0.56
       }
     ],
     "textures": [],
@@ -1004,35 +1021,35 @@
   "output": "assets/runtime/survey_ships/ship.concept.10.vermessungsstern.lod0.glb",
   "outputs": [
     {
-      "bytes": 361544,
+      "bytes": 350796,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/survey_ships/ship.concept.10.vermessungsstern.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 30,
-      "sha256": "5fbcf7cf6ee08f6e77c579c8dc019d5551159c2a741ea605df7c0c88e71c9b69",
+      "runtime_mesh_nodes": 34,
+      "sha256": "fb5177471f5c726c00dd73c511953b6270c13f5e56387ab52d0c42faa475505e",
       "source": "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend",
-      "source_part_count": 99
+      "source_part_count": 108
     },
     {
-      "bytes": 171840,
+      "bytes": 181280,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/survey_ships/ship.concept.10.vermessungsstern.lod1.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 30,
-      "sha256": "b428b59ff8684db410393e2a83e1d646cf108cc6f885819e9c7d9a37ba70e253",
+      "runtime_mesh_nodes": 34,
+      "sha256": "531fb4c7ff5279e96632ad5a16c8c682f7c41f5d502660404d12240d7527d0af",
       "source": "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend",
-      "source_part_count": 87
+      "source_part_count": 91
     },
     {
-      "bytes": 123144,
+      "bytes": 125628,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/survey_ships/ship.concept.10.vermessungsstern.lod2.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 28,
-      "sha256": "d201bf93fb75ccf2150a828680eb6f82597edc08f67eb6c11a78975c783eb41c",
+      "runtime_mesh_nodes": 30,
+      "sha256": "bbdbaa859fabd97751fb3f208a0643cf2075abe4e30152395895ea56a347d71b",
       "source": "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend",
       "source_part_count": 55
     },
@@ -1051,13 +1068,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 259340,
+      "bytes": 247173,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.three_quarter.png",
       "review_state": "attached",
-      "sha256": "f639a2ee11b3787845118a50c5174880d64b4db3dd619c05e6d602595f320d0a",
+      "sha256": "4478dc04c4d485bb0ed61022c0c32399d5a09615fca94eb28a3e055c7cfb4d9a",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1067,13 +1084,13 @@
       "width": 640
     },
     {
-      "bytes": 222414,
+      "bytes": 213186,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.side.png",
       "review_state": "attached",
-      "sha256": "79bc3b22dfe8f2008fffae1371787baecdf4c00db1a23c08f1b3bbd6f15479fb",
+      "sha256": "711fdd04c3ca898b6115a3e3350747b8ee4de081a3ec23bac4b3f2a9178b96d4",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1083,13 +1100,13 @@
       "width": 640
     },
     {
-      "bytes": 325689,
+      "bytes": 311149,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.front.png",
       "review_state": "attached",
-      "sha256": "62d889e15d379a15e0e97220de0b70c403ff4316db97b2ef1d1e01cb345266da",
+      "sha256": "67247d33ba63ec5c754cd5c4bfe1f80698db8fd3821c992a7268c3204d30487d",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1099,13 +1116,13 @@
       "width": 640
     },
     {
-      "bytes": 320555,
+      "bytes": 300077,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.rear.png",
       "review_state": "attached",
-      "sha256": "108bc5c05ffce1c22c6cd5280d1cad2db1b05282285b5fe605648837ac72d50e",
+      "sha256": "695d09b91bc216b555985baa55ea8fd89d1e85377151c3c755692fd30963193c",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1115,13 +1132,13 @@
       "width": 640
     },
     {
-      "bytes": 253426,
+      "bytes": 244432,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.side_port.png",
       "review_state": "attached",
-      "sha256": "724d79b75142f89faf37524a0f25363807951a68374b7ab0e46e61165351864e",
+      "sha256": "1d6ce03d5fa66ccbe6d640bcc6808765ae9b936f87a6a692035409ba25205714",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1131,13 +1148,13 @@
       "width": 640
     },
     {
-      "bytes": 276931,
+      "bytes": 270512,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.rear_three_quarter.png",
       "review_state": "attached",
-      "sha256": "926eba7855847dd382360f88802d66224c692dc50936d3961c3c1bfb09942b66",
+      "sha256": "250d888625908aaba8a10398d3ab9289f2a8179202d2a742f66d8016d0c67d8a",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1147,13 +1164,13 @@
       "width": 640
     },
     {
-      "bytes": 288361,
+      "bytes": 275740,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.top.png",
       "review_state": "attached",
-      "sha256": "0d439db50bf26233b49e54221d65a395ad7d18ec798edb748e9ba516d2eb0441",
+      "sha256": "e42829d77682e0c03f226918cc1ac99cd5b625012136d759d25ca8541b4ac85e",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1163,13 +1180,13 @@
       "width": 640
     },
     {
-      "bytes": 268941,
+      "bytes": 253774,
       "collision_display": "not_included",
       "framing": "far",
       "height": 480,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.bottom.png",
       "review_state": "attached",
-      "sha256": "45dd5802d5487a0979c752ccee1cb7fc6519b304d9322aeabdb1cab21a047b3e",
+      "sha256": "2e36a5637d618ae6419dbcd249eac5c16ea590738b011b760c81cc19c3f9c885",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1179,13 +1196,13 @@
       "width": 640
     },
     {
-      "bytes": 540359,
+      "bytes": 568759,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.close_front_starboard.png",
       "review_state": "attached",
-      "sha256": "0a80aabc764d55f905356b814f1324fb3a21850ca359101c8685b5e21bfe67e3",
+      "sha256": "4a3888d98640299fdc9c713124a5d6b88ade75a64a87e3f4c4954e0f164c07de",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1201,13 +1218,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 560294,
+      "bytes": 507918,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.close_rear_port.png",
       "review_state": "attached",
-      "sha256": "344e06f87ec7fe54a7205b1329f850aa526ef9b26a0d7464e1ad26b9658776fa",
+      "sha256": "03dab168d2718684a06ae2e34cf601e0b4fb3fffc764700f40e9fa112aa6aef5",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1223,13 +1240,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 470127,
+      "bytes": 423268,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.close_starboard.png",
       "review_state": "attached",
-      "sha256": "c9eb3b81c373df53812768fd1242ca1f1acf19787fe7a0e46f2e3b480ad75929",
+      "sha256": "f5c7f66bf412c3f94ee468e0362ee2b23fc98674658a5087a22680d92aaee6d2",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1240,13 +1257,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 460515,
+      "bytes": 409990,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.close_port.png",
       "review_state": "attached",
-      "sha256": "c668edb44533721d88e8fd8713ed4effd28bfb9dfc13a5b48d366e52b9baa6cb",
+      "sha256": "62ddff1e555de2c4fd5b6c6b7766d634eb83da20a8922d753d80ce99a6b6a520",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1257,13 +1274,13 @@
       "zoom": 0.48
     },
     {
-      "bytes": 514612,
+      "bytes": 450205,
       "collision_display": "not_included",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.close_top.png",
       "review_state": "attached",
-      "sha256": "077f7b74c37bd9a6eb2c4bd11688e6fa980d6430d85ae5942847a0cb30873b3d",
+      "sha256": "14e5688d21fd2b7cc9d18e7bd40ceb5c8f3fb06601c1bb325eee50075c846e72",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1274,14 +1291,14 @@
       "zoom": 0.5
     },
     {
-      "bytes": 722539,
+      "bytes": 637682,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "framing": "near",
       "height": 512,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "f10e9cbdbbb589ddcb272a3037e70e72425dc2fadadaad40b5a1588c418d8e4a",
+      "sha256": "ea522f901657e3c99068485ac55c5dc9820c4d656ff082f15abb9a5172e9477a",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1291,13 +1308,13 @@
       "width": 768
     },
     {
-      "bytes": 339064,
+      "bytes": 322026,
       "collision_display": "not_included",
       "framing": "far",
       "height": 512,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "a848237ac2588451a5769d2d72f27c4ac7de4d477d5614a470757eaba2cb5c0a",
+      "sha256": "068beff1b80258c51f4dbff29e9641bb175a48b50463ba080ac9bf7ed6486761",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1347,7 +1364,7 @@
         "E0",
         "E1"
       ],
-      "bytes": 233257,
+      "bytes": 233266,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "framing": "far",
@@ -1362,7 +1379,7 @@
       "height": 480,
       "path": "assets/previews/survey_ships/ship.concept.10.vermessungsstern.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "c12e650c2f118b2510c1847956791dd54422aaa68ed033ae26b42a830354f1ac",
+      "sha256": "604730a9a6d43e1689b31a9d18f43a78833b380b74f577ff28d6462215f052c0",
       "source": [
         "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend"
       ],
@@ -1576,14 +1593,14 @@
       }
     ],
     "mesh_object_transforms_applied": true,
-    "separate_mesh_parts": 286,
+    "separate_mesh_parts": 299,
     "shared_mesh_datablocks": [],
     "single_editable_source_per_asset": true,
-    "unapplied_bevel_modifiers": 45,
+    "unapplied_bevel_modifiers": 37,
     "unapplied_recess_boolean_modifiers": 12,
-    "unapplied_triangulate_modifiers": 286
+    "unapplied_triangulate_modifiers": 299
   },
-  "source_sha256": "95605856bb8db34ee4267fc763174df95f6187df0ab7005a08722a028deb5614",
+  "source_sha256": "51505613bf4bd7e0c47a1b349e5029835993accbb49a26b436ab8a9ab8322542",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

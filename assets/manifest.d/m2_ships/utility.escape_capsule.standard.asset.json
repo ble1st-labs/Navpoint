@@ -221,7 +221,7 @@
     "sha256": "2af43bb04f00d1979405b9c5f6f01bc5b4a501e488a9eddcbe168e998bd2e877",
     "triangles": 12
   },
-  "content_hash": "a0c0e6c35a798d2d9803111a429e0189a3ab76f2b50723b4baf81d92deff2ce4",
+  "content_hash": "e43d8ed13a8020c91fa83af15ed76c51aa88a1646ce34ab7cf3ae444932c68cd",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -246,21 +246,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod0.glb",
-      "sha256": "a0c0e6c35a798d2d9803111a429e0189a3ab76f2b50723b4baf81d92deff2ce4",
+      "sha256": "e43d8ed13a8020c91fa83af15ed76c51aa88a1646ce34ab7cf3ae444932c68cd",
       "triangles": 584,
       "vertices": 312
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod1.glb",
-      "sha256": "c0d86a591e6cdf3e73376ea7f70ca69fac1dafab306d96a353df036cdebbcdd3",
+      "sha256": "ce0add9b629e0597317d0eff36dd7122fd458397055e66b8d7ff0b00e4238187",
       "triangles": 204,
       "vertices": 116
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod2.glb",
-      "sha256": "371148a4e6a1d5471b433c2183ca6a39df5276b708f7ae580d050ad064d04387",
+      "sha256": "4df77f6e8d6dcde510433eb07f1aa1c975322a13258ca0b5b8425e57f9cc2686",
       "triangles": 164,
       "vertices": 92
     }
@@ -269,36 +269,36 @@
     "atlas": null,
     "items": [
       {
-        "base_color_hex": "#6B7580",
+        "base_color_hex": "#656F78",
         "emission_strength": 0.0,
         "metallic": 0.3,
         "name": "NP_BattleSteel",
         "role": "steel",
-        "roughness": 0.52
+        "roughness": 0.54
       },
       {
         "base_color_hex": "#232A31",
         "emission_strength": 0.0,
-        "metallic": 0.58,
+        "metallic": 0.56,
         "name": "NP_DarkSteel",
         "role": "dark_steel",
-        "roughness": 0.44
+        "roughness": 0.46
       },
       {
-        "base_color_hex": "#C23B2E",
+        "base_color_hex": "#8C3B34",
         "emission_strength": 0.0,
-        "metallic": 0.12,
+        "metallic": 0.14,
         "name": "NP_HostileRed",
         "role": "red",
-        "roughness": 0.55
+        "roughness": 0.62
       },
       {
-        "base_color_hex": "#5B644C",
+        "base_color_hex": "#525B47",
         "emission_strength": 0.0,
         "metallic": 0.14,
         "name": "NP_MilitaryOlive",
         "role": "olive",
-        "roughness": 0.7
+        "roughness": 0.72
       }
     ],
     "textures": [],
@@ -309,35 +309,35 @@
   "output": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod0.glb",
   "outputs": [
     {
-      "bytes": 40348,
+      "bytes": 40352,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "a0c0e6c35a798d2d9803111a429e0189a3ab76f2b50723b4baf81d92deff2ce4",
+      "sha256": "e43d8ed13a8020c91fa83af15ed76c51aa88a1646ce34ab7cf3ae444932c68cd",
       "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
       "source_part_count": 10
     },
     {
-      "bytes": 16968,
+      "bytes": 16972,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "c0d86a591e6cdf3e73376ea7f70ca69fac1dafab306d96a353df036cdebbcdd3",
+      "sha256": "ce0add9b629e0597317d0eff36dd7122fd458397055e66b8d7ff0b00e4238187",
       "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
       "source_part_count": 7
     },
     {
-      "bytes": 14852,
+      "bytes": 14856,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/m2_ships/utility.escape_capsule.standard.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "371148a4e6a1d5471b433c2183ca6a39df5276b708f7ae580d050ad064d04387",
+      "sha256": "4df77f6e8d6dcde510433eb07f1aa1c975322a13258ca0b5b8425e57f9cc2686",
       "source": "assets/blender/m2_ships/utility.escape_capsule.standard.blend",
       "source_part_count": 5
     },
@@ -356,12 +356,13 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 252135,
+      "bytes": 247678,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/m2_ships/utility.escape_capsule.standard.three_quarter.png",
       "review_state": "attached",
-      "sha256": "c20f1ea6dedd3bc24e592b898c3a3fd0f8cc01ce5020af843f737aca5681303b",
+      "sha256": "3a882fc064d7b470cdba00775b389e6ab3e83dd91c8ce6a04e4a20bae5103053",
       "source": [
         "assets/blender/m2_ships/utility.escape_capsule.standard.blend"
       ],
@@ -371,12 +372,13 @@
       "width": 640
     },
     {
-      "bytes": 229880,
+      "bytes": 224842,
       "collision_display": "not_included",
+      "framing": "far",
       "height": 480,
       "path": "assets/previews/m2_ships/utility.escape_capsule.standard.side.png",
       "review_state": "attached",
-      "sha256": "5e305aa3f990bf2bc0742a4c48409621fba16d6c42208aced6c1e19f0d6bd854",
+      "sha256": "0e59cb61ce328830ca35f695736dee642ab153181012f10de36eafac3c90a33d",
       "source": [
         "assets/blender/m2_ships/utility.escape_capsule.standard.blend"
       ],
@@ -386,13 +388,14 @@
       "width": 640
     },
     {
-      "bytes": 209202,
+      "bytes": 209129,
       "collision_display": "collision_only_edge_wire",
+      "framing": "far",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/m2_ships/utility.escape_capsule.standard.debug_collision.png",
       "review_state": "attached",
-      "sha256": "cc56aa08773c78c598026e031b0f464030ff7d6fcc3796af3a7c120f39be37fc",
+      "sha256": "4d31ea78f946e41b7d67417dc72609a1c7f75097e5081c73bb6fbcd295230ae2",
       "source": [
         "assets/blender/m2_ships/utility.escape_capsule.standard.blend"
       ],
@@ -437,7 +440,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 26
   },
-  "source_sha256": "10d6fac26e65c988243aa4f2efa50acd9d2062df5aab59c885c62eaea043cef2",
+  "source_sha256": "ff4dd85129a73ecb937dfc6485b438415763b33ab09dc250f2e669ed630f1469",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

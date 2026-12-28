@@ -13,7 +13,7 @@
           "min": [
             -0.6000000238418579,
             -0.5600000023841858,
-            -2.109999895095825
+            -2.0999999046325684
           ]
         },
         "LOD1": {
@@ -25,7 +25,7 @@
           "min": [
             -0.527999997138977,
             -0.5600000023841858,
-            -2.109999895095825
+            -2.0999999046325684
           ]
         },
         "LOD2": {
@@ -37,7 +37,7 @@
           "min": [
             -0.4729999899864197,
             -0.5600000023841858,
-            -2.109999895095825
+            -2.0999999046325684
           ]
         }
       },
@@ -89,7 +89,7 @@
           "min": [
             -0.4870000183582306,
             -0.47600001096725464,
-            -1.75
+            -1.7450000047683716
           ]
         },
         "LOD1": {
@@ -101,7 +101,7 @@
           "min": [
             -0.4870000183582306,
             -0.47600001096725464,
-            -1.75
+            -1.7450000047683716
           ]
         },
         "LOD2": {
@@ -113,7 +113,7 @@
           "min": [
             -0.4180000126361847,
             -0.47600001096725464,
-            -1.75
+            -1.7450000047683716
           ]
         }
       },
@@ -165,7 +165,7 @@
           "min": [
             -1.250999927520752,
             -0.7000000476837158,
-            -2.679999828338623
+            -2.6599998474121094
           ]
         },
         "LOD1": {
@@ -177,7 +177,7 @@
           "min": [
             -1.2090933322906494,
             -0.7000000476837158,
-            -2.679999828338623
+            -2.6599998474121094
           ]
         },
         "LOD2": {
@@ -189,7 +189,7 @@
           "min": [
             -1.0080000162124634,
             -0.7000000476837158,
-            -2.679999828338623
+            -2.6599998474121094
           ]
         }
       },
@@ -241,7 +241,7 @@
           "min": [
             -1.8509600162506104,
             -0.9240000247955322,
-            -3.379999876022339
+            -3.3499999046325684
           ]
         },
         "LOD1": {
@@ -253,7 +253,7 @@
           "min": [
             -1.7913881540298462,
             -0.9240000247955322,
-            -3.379999876022339
+            -3.3499999046325684
           ]
         },
         "LOD2": {
@@ -265,7 +265,7 @@
           "min": [
             -1.7913881540298462,
             -0.9240000247955322,
-            -3.379999876022339
+            -3.3499999046325684
           ]
         }
       },
@@ -884,7 +884,7 @@
           "min": [
             -0.8880000114440918,
             -0.7839999794960022,
-            -3.68999981880188
+            -3.679999828338623
           ]
         },
         "LOD1": {
@@ -896,7 +896,7 @@
           "min": [
             -0.8880000114440918,
             -0.7839999794960022,
-            -3.68999981880188
+            -3.679999828338623
           ]
         },
         "LOD2": {
@@ -908,7 +908,7 @@
           "min": [
             -0.8880000114440918,
             -0.7839999794960022,
-            -3.68999981880188
+            -3.679999828338623
           ]
         }
       },
@@ -960,7 +960,7 @@
           "min": [
             -2.1030502319335938,
             -1.0360000133514404,
-            -4.679999828338623
+            -4.670000076293945
           ]
         },
         "LOD1": {
@@ -972,7 +972,7 @@
           "min": [
             -2.1030502319335938,
             -1.0360000133514404,
-            -4.679999828338623
+            -4.670000076293945
           ]
         },
         "LOD2": {
@@ -984,7 +984,7 @@
           "min": [
             -2.1030502319335938,
             -1.0360000133514404,
-            -4.679999828338623
+            -4.670000076293945
           ]
         }
       },
@@ -10233,10 +10233,8 @@
     "reproducibility: explicit non-empty identical build-input scope",
     "reproducibility: current build input scripts/blender/assembly_audit.py",
     "reproducibility: current build input scripts/blender/build.py",
-    "reproducibility: current build input scripts/blender/components.py",
     "reproducibility: current build input scripts/blender/finalize.py",
     "reproducibility: current build input scripts/blender/job_schema.py",
-    "reproducibility: current build input scripts/blender/jobs/weapons/builders.py",
     "reproducibility: current build input scripts/blender/jobs/weapons/group.json",
     "reproducibility: current build input scripts/blender/jobs/weapons/test_point_defense_s_centering.py",
     "reproducibility: current build input scripts/blender/pipeline.py",
@@ -10651,6 +10649,8 @@
     "reproducibility: test-asset preview A/B/current hash assets/previews/weapons/fixed_pulse.close_rear_port.png",
     "reproducibility: test-asset preview A/B/current hash assets/previews/weapons/fixed_pulse.close_top.png",
     "reproducibility: current build input scripts/blender/capsule_states.py",
+    "reproducibility: current build input scripts/blender/components.py",
+    "reproducibility: current build input scripts/blender/jobs/weapons/builders.py",
     "reproducibility: current build input scripts/blender/jobs/weapons/fixed_pulse.json",
     "reproducibility: current build input scripts/blender/jobs/weapons/weapon_defense_pulse_1_l.json",
     "reproducibility: current build input scripts/blender/jobs/weapons/weapon_defense_pulse_1_m.json",
