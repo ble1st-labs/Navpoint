@@ -28,15 +28,32 @@ pub(crate) struct HangarSpec {
     rise: f32,
 }
 
+/// Closed leaves lie flush in the deck, whose top is at `y 5`.
+const LEAF_Y: f32 = 5.3;
+/// The inner leaves rise this far to ride over the outer ones.
+const LEAF_LIFT: f32 = 0.8;
+
+/// How far a leaf has moved at `open` (`0..=1`): sideways, and for an inner
+/// leaf first away from the hull, along `out`.
+pub(crate) fn leaf_shift(slide: Vec3, open: f32, out: Vec3) -> Vec3 {
+    let inner = slide.x.abs() > 10.0;
+    let lift = if inner {
+        LEAF_LIFT * (open * 6.0).min(1.0)
+    } else {
+        0.0
+    };
+    slide * open + out * lift
+}
+
 /// Two telescoping leaves per side; the inner one rides on top and both end up
 /// stacked on the shoulder.
 const fn bay(z: f32) -> HangarSpec {
     HangarSpec {
         doors: [
-            (Vec3::new(-11.625, 5.6, z), Vec3::new(-7.75, 0.0, 0.0)),
-            (Vec3::new(-3.875, 6.4, z), Vec3::new(-15.5, 0.0, 0.0)),
-            (Vec3::new(3.875, 6.4, z), Vec3::new(15.5, 0.0, 0.0)),
-            (Vec3::new(11.625, 5.6, z), Vec3::new(7.75, 0.0, 0.0)),
+            (Vec3::new(-11.625, LEAF_Y, z), Vec3::new(-7.75, 0.0, 0.0)),
+            (Vec3::new(-3.875, LEAF_Y, z), Vec3::new(-15.5, 0.0, 0.0)),
+            (Vec3::new(3.875, LEAF_Y, z), Vec3::new(15.5, 0.0, 0.0)),
+            (Vec3::new(11.625, LEAF_Y, z), Vec3::new(7.75, 0.0, 0.0)),
         ],
         cradle: Vec3::new(0.0, -1.5, z),
         rise: 34.0,
@@ -195,7 +212,7 @@ pub(crate) fn animate_hangars(
             || (turned && hangar.time > DOOR_SECONDS);
         for child in children.iter() {
             if let Ok((leaf, mut transform)) = doors.get_mut(child) {
-                transform.translation = leaf.closed + leaf.slide * door;
+                transform.translation = leaf.closed + leaf_shift(leaf.slide, door, Vec3::Y);
             } else if let Ok((ship, mut transform)) = craft.get_mut(child) {
                 transform.translation = ship.cradle + Vec3::Y * ship.rise * flight;
                 if starts {

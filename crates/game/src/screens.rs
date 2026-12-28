@@ -159,14 +159,18 @@ pub(crate) fn apply_screen_request(world: &mut World) {
 
 fn initialize_sector(world: &mut World) {
     spawn_game_sector(world);
-    load_starting_cargo(world);
-    // A foreign medium pod adrift beside the scout, to be recovered (§4.13).
+    // The playable ship is the Holk for now, to try the dock arm (§4.15).
     let player = world.resource::<TestSector>().player;
+    navpoint_simulation::initialize_ship_runtime(
+        world,
+        player,
+        &navpoint_simulation::HAULER_SHIP_CLASS,
+    );
+    load_starting_cargo(world);
     if let Some(at) = world
         .get::<navpoint_simulation::Position>(player)
         .map(|p| p.0)
     {
-        navpoint_simulation::spawn_salvage_pod(world, player, at + Vec3::new(24.0, -2.0, 0.0));
         // The dock ship waits off the starboard side (§4.14).
         let amboss = navpoint_simulation::DockKind::Amboss;
         navpoint_simulation::spawn_dock(world, player, amboss, at + Vec3::new(130.0, -20.0, 20.0));
@@ -196,15 +200,14 @@ fn initialize_sector(world: &mut World) {
     logging::log_sector_initialized(world);
 }
 
-/// Fills the scout's hull (110) and puts 10 volume into its container, so that
-/// the cargo rule can be tried right away.
+/// Some cargo, so that the cargo rule can be tried right away.
 fn load_starting_cargo(world: &mut World) {
     let player = world.resource::<TestSector>().player;
     if let Some(mut cargo) = world.get_mut::<CargoHold>(player) {
         let loaded = cargo
             .add(&FOOD_CARGO, 110.0)
             .and_then(|()| cargo.add(&ORE_CARGO, 5.0));
-        debug_assert!(loaded.is_ok(), "starting load must fit the scout");
+        debug_assert!(loaded.is_ok(), "starting load must fit the ship");
     }
     recompute_ship_derived(world, player);
 }

@@ -361,6 +361,12 @@ fn preserved_commands_run_before_disarm_without_firing_on_sector_return() {
     activate(&mut app, start);
     let sector = app.world().resource::<TestSector>().clone();
     let player = sector.player;
+    // The fixed gun of the Scout, whatever ship the game starts with.
+    navpoint_simulation::initialize_ship_runtime(
+        app.world_mut(),
+        player,
+        &navpoint_simulation::SCOUT_SHIP_CLASS,
+    );
     let target = sector.npcs[0];
     let preserved = SimulationCommand::AssignTarget {
         owner: player,

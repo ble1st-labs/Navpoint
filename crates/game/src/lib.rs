@@ -347,18 +347,26 @@ fn present_sector(world: &mut World) {
 pub(crate) struct PresentedSectorGeneration(pub(crate) u64);
 
 fn follow_player(
-    players: Query<(&Position, &Heading), With<PlayerShip>>,
+    players: Query<
+        (&Position, &Heading, Option<&navpoint_simulation::ShipState>),
+        With<PlayerShip>,
+    >,
     zoom: Res<zoom::SectorCameraZoom>,
     orbit: Res<zoom::CameraOrbit>,
     mut cameras: Query<&mut Transform, With<screens::AppCamera>>,
 ) {
-    let Some((position, heading)) = players.iter().next() else {
+    let Some((position, heading, state)) = players.iter().next() else {
         return;
     };
     let Some(mut transform) = cameras.iter_mut().next() else {
         return;
     };
-    let chase = screens::camera_transform(position.0, *heading, zoom.factor());
+    // The long Holk needs the camera further out.
+    let size = match state.map(|state| state.class.id) {
+        Some(navpoint_simulation::ShipClassId::Hauler) => 1.8,
+        _ => 1.0,
+    };
+    let chase = screens::camera_transform(position.0, *heading, zoom.factor() * size);
     *transform = orbit.apply(chase, position.0, heading.rotation());
 }
 

@@ -18,6 +18,8 @@ const CONTAINERS: [&str; 2] = [
 /// Arm face and ship hull at the outside berth, along the station's Z.
 const ARM_FACE: f32 = 14.0;
 const SHIP_FLANK: f32 = 31.0;
+/// The Holk's engine block is narrower than its command block.
+const STERN_FLANK: f32 = 32.0;
 
 #[derive(Component)]
 pub(crate) struct DockModel {
@@ -31,6 +33,8 @@ pub(crate) struct DockDoor {
     bay: usize,
     closed: Vec3,
     slide: Vec3,
+    /// Away from the hull.
+    out: Vec3,
 }
 
 /// A clamp or the airlock tube reaching from the arm to a docked ship.
@@ -39,6 +43,8 @@ pub(crate) struct DockReach {
     site: usize,
     base: Vec3,
     section: Vec2,
+    /// Station Z where it meets the ship.
+    tip: f32,
 }
 
 type Players<'w, 's> = Query<
@@ -79,8 +85,8 @@ fn upright(rest: Vec3, closed: Vec3) -> (Vec3, Transform) {
 }
 
 /// Transform of a reaching part stretched to `reach` (`0..=1`).
-fn reach_transform(base: Vec3, section: Vec2, reach: f32) -> Transform {
-    let length = 0.2 + (SHIP_FLANK - ARM_FACE) * reach;
+fn reach_transform(base: Vec3, section: Vec2, tip: f32, reach: f32) -> Transform {
+    let length = 0.2 + (tip - ARM_FACE) * reach;
     Transform::from_translation(base + Vec3::Z * length / 2.0)
         .with_scale(Vec3::new(section.x, section.y, length))
 }
@@ -125,6 +131,7 @@ fn spawn_site(
                             bay,
                             closed,
                             slide,
+                            out: turn.rotation * Vec3::Y,
                         },
                         turn.with_translation(closed),
                         Visibility::Inherited,
@@ -146,20 +153,22 @@ fn spawn_site(
                     let cube = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
                     let steel = materials.add(Color::srgb(0.16, 0.19, 0.22));
                     let lock = materials.add(Color::srgb(0.25, 0.62, 0.42));
-                    for (base, section, material) in [
-                        (Vec3::new(46.0, 0.0, ARM_FACE), Vec2::new(2.0, 3.0), &steel),
-                        (Vec3::new(164.0, 0.0, ARM_FACE), Vec2::new(2.0, 3.0), &steel),
-                        (Vec3::new(156.0, -2.0, ARM_FACE), Vec2::new(4.0, 4.0), &lock),
+                    for (x, y, section, tip, material) in [
+                        (46.0, 0.0, Vec2::new(2.0, 3.0), STERN_FLANK, &steel),
+                        (164.0, 0.0, Vec2::new(2.0, 3.0), SHIP_FLANK, &steel),
+                        (156.0, -2.0, Vec2::new(4.0, 4.0), SHIP_FLANK, &lock),
                     ] {
+                        let base = Vec3::new(x, y, ARM_FACE);
                         dock.spawn((
                             DockReach {
                                 site: index,
                                 base,
                                 section,
+                                tip,
                             },
                             Mesh3d(cube.clone()),
                             MeshMaterial3d(material.clone()),
-                            reach_transform(base, section, 0.0),
+                            reach_transform(base, section, tip, 0.0),
                             Visibility::Inherited,
                         ));
                     }
@@ -246,11 +255,11 @@ pub(crate) fn sync_docks(
             .get(door.site)
             .map_or(0.0, |s| s.doors[door.bay]);
         let eased = open * open * (3.0 - 2.0 * open);
-        transform.translation = door.closed + door.slide * eased;
+        transform.translation = door.closed + hangar::leaf_shift(door.slide, eased, door.out);
     }
     for (part, mut transform) in &mut parts.reaching {
         let reach = docks.sites.get(part.site).map_or(0.0, |s| s.reach);
-        *transform = reach_transform(part.base, part.section, reach);
+        *transform = reach_transform(part.base, part.section, part.tip, reach);
     }
 }
 

@@ -302,7 +302,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 
 Koordinaten relativ zur Stationsmitte (`+X` rechts, `+Y` oben, `−Z` Buchtenseite). Asset `station.salvage`, Akzent Grün `#3F9E6B`. Im Sektor bei `(−480, 0, 140)`.
 
-Die Station mischt senkrechte und waagerechte Buchten; an Stationen haben waagerechte Vorrang.
+Die Station mischt senkrechte und waagerechte Buchten; an Stationen haben waagerechte Vorrang. Zum Erproben des Dockarms fliegt der Spieler derzeit den Holk; eine bergbare Kapsel liegt deshalb nicht aus. Geschlossene Torplatten liegen bündig im Rumpf, die inneren heben sich erst beim Öffnen.
 
 | Bauteil | Lage und Maße |
 |---|---|
