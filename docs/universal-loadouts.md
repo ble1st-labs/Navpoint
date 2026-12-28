@@ -247,6 +247,20 @@ Beide behalten den Glaskannen-Tradeoff: nur S-Core, keine U-Reserve, keine Repar
 
 Wechselwerk-Fest/Drehbar und Allrounder-Paketwechsel sind nur angedockt vorgesehen. Wechselwerk nutzt in beiden Alternativen dieselben vier physischen externen Plätze.
 
+### 13. Zusätzliche v3-Schiffe (Vorschlag)
+
+Diese sieben Schiffe gehören nicht zu den 30 Katalogschiffen und sind noch nicht im Code; Modelle in [Schiffsmodelle](ship-models.md). Passagier- und Rettungspakete sind als `UTL` geführt.
+
+| Schiff | HP | Intern | F | T | M | U |
+|---|---|---|---|---|---|---|
+| 31 – Maulwurf | 1F·1T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | 1×MB-F-S | 1×TP-S (SD) | — | 1×MIN-S (Ore) |
+| 32 – Schwalbe | 0F·1T·0M·0U | ENG-S; GEN-S; CAP-S; CRG-S | — | 1×TP-S (SD) | — | — |
+| 33 – Kranich | 0F·2T·0M·1U | ENG-M; GEN-M; CAP-M; CRG-M | — | 2×TP-S (SD) | — | 1×UTL-M (Passagiere) |
+| 34 – Albatros | 0F·4T·0M·2U | ENG-L; 2×GEN-L; CAP-L; CRG-L | — | 4×TP-S (SD) | — | 2×UTL-L (Passagiere) |
+| 35 – Storch | 0F·1T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | — | 1×TP-S (SD) | — | 1×UTL-S (Medizin) |
+| 36 – Biber | 0F·2T·0M·2U | ENG-M; GEN-L; CAP-M; CRG-M | — | 2×TP-S (SD) | — | 2×UTL-M (Schleppen) |
+| 37 – Habicht | 2F·1T·0M·0U | ENG-S; GEN-S; CAP-S; CRG-S | 2×FP-S/H40 | 1×TP-S (SD) | — | — |
+
 ## 7. Nachgerechnete Sonderfälle
 
 ### 7.1 Glaskannen

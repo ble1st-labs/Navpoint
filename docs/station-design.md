@@ -273,7 +273,14 @@ Die Waffenwerte stehen im [universellen Waffenkatalog](universal-loadouts.md). H
 | Mining Beam 1-F | 1 / 1 / 1 | 2 / 2 / 2 | nein |
 | Mining Beam 1-T | 2 / 1 / 1 | 3 / 2 / 2 | nein |
 
-## 5. Offene technische Punkte
+## 5. Passagiere
+
+- **Dienst:** Jede bemannte Station bietet Ein- und Aussteigen an (`station-catalog.md`); ein eigenes Terminal gibt es nicht. Ein- und Aussteigen nur angedockt.
+- **Schwerpunkte:** Habitat (H) als Wohnort, Handelszentrum (C) als Umsteigepunkt, Farm (K) und Förderstationen (E) mit Arbeitern, Hauptquartier (J) mit hochrangigen Gästen. Gerettete Personen nehmen Habitat und Bergungsstation (A) an.
+- **Docks:** Schwalbe, Storch und Habicht nutzen die Buchten, Kranich und Albatros die Arme. Der Albatros ist `190` lang; C und H brauchen dafür je einen Linerarm von mindestens `200`.
+- **Schiffe:** [Schiffsmodelle](ship-models.md).
+
+## 6. Offene technische Punkte
 
 - Das Dock-System rechnet mit zwei Buchten und einer Kapselbucht je Station; mehr Buchten erweitern es samt Speicherstand.
 - Entladen angedockter Schiffsmodelle ist noch nicht umgesetzt.

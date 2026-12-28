@@ -82,7 +82,7 @@ Die folgenden Werte sind die abgestimmte Materialpalette für Graybox- und Mater
 
 Fraktionsfarben sollen bevorzugt als Lackpanels, Streifen und Beschriftungen erscheinen. Das gesamte Schiff nicht für jede Fraktion neu modellieren.
 
-**v3-Farbregel 70/20/10:** Grundton mittelhell (`#C3C7C4`), Sekundärton (`#68737F`), dazu **ein** Akzent je Rolle: Generalist `#2E86AB`, Händler `#B4492F`, Bergbau `#E5831F` mit Erzbraun `#8A6247`. Fensterlicht warm (`#FFD9A0`), Triebwerke Cyan (`#63D8FF`). Die Tabelle oben bleibt für Stationen, Waffen und spätere Fraktionen gültig.
+**v3-Farbregel 70/20/10:** Grundton mittelhell (`#C3C7C4`), Sekundärton (`#68737F`), dazu **ein** Akzent je Rolle: Generalist `#2E86AB`, Händler `#B4492F`, Bergbau `#E5831F` mit Erzbraun `#8A6247`, Passagier `#D4A93A` (Dienstschiffe nach §3). Fensterlicht warm (`#FFD9A0`), Triebwerke Cyan (`#63D8FF`). Die Tabelle oben bleibt für Stationen, Waffen und spätere Fraktionen gültig.
 
 ### 2.3 Materialien und Oberflächen
 
@@ -116,6 +116,8 @@ Wenige Spezialisten, mehr Generalisten: Spezialrollen sind Ausstattung oder Vari
 | Bergbau | Offene Arbeitsarme vorn, Erzsilos hinten | Orange |
 | Kampf | Gespaltener Bug, breite Panzerschultern | je Fraktion |
 | Industrie | Portal oder Ausleger um einen offenen Arbeitsraum | Orange |
+| Passagier | Geschlossener, langer Rumpf mit dichten Fensterreihen, viele Kapselluken | Gold `#D4A93A` |
+| Dienst | Werkzeug der Aufgabe sichtbar: Kreuz und Strahlen (Rettung), offenes Schleppgerüst (Schlepper), schlanker Pfeil (Patrouille) | Rettung Weiß mit Rot, Schlepper Grün `#3F9E6B`, Patrouille Dunkelblau `#3A5A8C` |
 
 ### 3.1 Die 23 Schiffe
 
@@ -267,6 +269,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 
 (Traktorstrahlen = Projektoren am Modell.)
 
+- **Geplant, noch nicht umgesetzt:** Der Standard (Kompass) bekommt `2 × 30` statt `2 × 100`, damit er samt Containern in eine Bucht passt. Die Gesamtkapazität bleibt `300`, davon `240` im Rumpf.
 - **Füllfolge:** zuerst der Rumpf, dann ein Container nach dem anderen.
 - **Startladung** im Spiel: `110` Nahrung und `5` Erz, damit der Container belegt ist.
 - **Abdocken** (HUD-Knopf oder `C`, nicht an einer Station angedockt): Alle Container gehen gemeinsam ab, behalten ihre Ladung, treiben `30 u` vom Rumpf weg und stehen nach `10 s`. Kapazität und Masse des Schiffs sinken.

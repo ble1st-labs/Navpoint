@@ -29,7 +29,7 @@
 | Seeadler | XL | 225 | 4 | 6 | 2 | 2 | 2 × 100 | 3 | 4 × groß | Arm |
 | Horst | XXL | 260 | 0 | 8 | 0 | 8 | 4 × 100 | 4 | 6 × groß | Arm |
 
-**Abweichung:** `design.md` §4.11 sieht für den Kompass `2 × 100` vor. Damit passt er in keine Bucht, deshalb hier `2 × 30`. §4.11 ist noch nicht geändert.
+**Kompass:** Er bekommt `2 × 30` statt `2 × 100`, damit er in eine Bucht passt (`design.md` §4.11, geplant; das Spiel rechnet noch mit `2 × 100`).
 
 ## Generalisten
 
