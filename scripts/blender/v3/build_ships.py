@@ -402,7 +402,7 @@ def miner(s: Ship):
     s.cyl("AftTurretDeck", (0.0, 8.07, 20.9), 3.2, 0.36, "dark", axis="Y")
     for side in (-1, 1):
         s.window_row(side * 4.67, 6.4, 16.8, 26.4, side)
-        s.box("CapsuleBay", (side * 3.2, 5.52, 4.0), (3.4, 0.14, 5.8), "dark")
+        s.box("CapsuleBay", (side * 3.2, 5.52, 4.0), (4.8, 0.14, 7.6), "dark")
     if detail:
         for side in (-1, 1):
             s.between("OreFeed", (side * 5.0, 5.9, -2.0), (side * 9.5, 7.6, 14.0), 0.7, "second")
@@ -459,14 +459,16 @@ def cockpit_capsule(s: Ship):
     s.collision([((0, 0, 0), (2.5, 2.2, 8.2))])
 
 
-def rescue_capsule(length, width, height):
+def rescue_capsule(length, width, height, door=False):
     """Conical octagonal pressure capsule, nose to -Z, origin at its centre."""
     def build_capsule(s: Ship):
         half, w, h = length / 2, width / 2, height / 2
-        s.loft("Pod", [(-half, w * 0.35, -h * 0.35, h * 0.35, h * 0.2), (-half * 0.45, w, -h, h, h * 0.55),
-                       (half * 0.6, w, -h, h, h * 0.55), (half * 0.85, w * 0.7, -h * 0.7, h * 0.7, h * 0.35)], "hull")
-        s.loft("Collar", [(half * 0.15, w * 1.03, -h * 1.03, h * 1.03, h * 0.55),
-                          (half * 0.38, w * 1.03, -h * 1.03, h * 1.03, h * 0.55)], "accent")
+        # A door needs a taller flat flank, so the edges are cut less.
+        cut = h * (0.35 if door else 0.55)
+        s.loft("Pod", [(-half, w * 0.35, -h * 0.35, h * 0.35, h * 0.2), (-half * 0.45, w, -h, h, cut),
+                       (half * 0.6, w, -h, h, cut), (half * 0.85, w * 0.7, -h * 0.7, h * 0.7, h * 0.35)], "hull")
+        s.loft("Collar", [(half * 0.15, w * 1.03, -h * 1.03, h * 1.03, cut),
+                          (half * 0.38, w * 1.03, -h * 1.03, h * 1.03, cut)], "accent")
         for x in (-w * 0.35, w * 0.35):
             s.cyl("Thruster", (x, 0.0, half * 0.92), h * 0.35, length * 0.09, "dark")
             s.cyl("ThrusterGlow", (x, 0.0, half * 0.97), h * 0.22, 0.1, "engine")
@@ -477,6 +479,14 @@ def rescue_capsule(length, width, height):
         if s.lod != "LOD2":
             s.cyl("Hatch", (0.0, h, -half * 0.15), w * 0.4, 0.16, "dark", axis="Y", segments=8)
             s.box("Visor", (0.0, h * 0.55, -half * 0.68), (w * 0.8, h * 0.25, length * 0.07), "glass")
+        if door and s.lod != "LOD2":
+            # Boarding hatch and windows in the standard sizes, on both flanks.
+            for side in (-1, 1):
+                s.box("DoorFrame", (side * (w + 0.02), -0.15, -0.1), (0.08, 2.0, 1.3), "accent")
+                s.box("Door", (side * (w + 0.06), -0.15, -0.1), (0.08, 1.8, 1.1), "dark")
+                s.box("DoorHandle", (side * (w + 0.12), -0.2, 0.25), (0.06, 0.3, 0.1), "hull")
+                for z in (-1.35, half * 0.5):
+                    s.window(side * (w * (1.03 if z > 0 and z < half * 0.38 else 1.0) + 0.04), 0.4, z, side)
         s.collision([((0, 0, 0), (width, height, length))])
     return build_capsule
 
@@ -625,7 +635,7 @@ def werft(s: Ship):
                 -2.0, 0.6, "accent")
         s.cyl("MainNozzle", (side * 4.0, 0.5, 56.6), 2.4, 1.6, "dark", radius_top=1.8)
         s.cyl("MainGlow", (side * 4.0, 0.5, 57.6), 1.5, 0.3, "engine")
-        s.box("CapsuleBay", (side * 9.0, 8.02, 31.0), (4.8, 0.14, 7.2), "dark")
+        s.box("CapsuleBay", (side * 9.0, 8.02, 31.0), (5.0, 0.14, 8.2), "dark")
         for z, y in ((-32.0, 4.9), (19.0, 6.1)):
             s.cyl("ArmSocket", (side * 12.0, y, z), 1.6, 0.6, "dark", axis="Y", segments=8)
     s.rcs((20.6, -1.6, -30.0), (21.0, -1.6, 19.0), 1.4)
@@ -663,7 +673,7 @@ SHIPS = {
     "hauler": ("ship.m2.hauler", "m2_ships", "#B4492F", hauler, "HAULER_HARDPOINTS"),
     "capsule_scout": ("utility.escape_capsule.scout", "scout_capsule", "#2E86AB", cockpit_capsule, None),
     "capsule_medium": ("utility.escape_capsule.medium", "escape_capsules", "#E5831F",
-                       rescue_capsule(6.3, 4.1, 1.8), None),
+                       rescue_capsule(7.2, 4.4, 3.0, door=True), None),
     "capsule_large": ("utility.escape_capsule.large", "escape_capsules", "#B4492F",
                       rescue_capsule(9.8, 6.2, 2.7), None),
     "container_small": ("cargo.container.v3.small", "m2_ships", "#D9A521", small_container, None),

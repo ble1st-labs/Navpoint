@@ -33,11 +33,15 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 
 | Eingabe | Wirkung |
 | --- | --- |
-| Slider oben / `W` oder Pfeil hoch | Vorwärtsschub |
+| Slider oben / `W` | Vorwärtsschub |
 | Slider Mitte | Automatische Bremsung |
-| Slider unten / `S` oder Pfeil runter | Verstärkte Bremsung, kein Rückwärtsgang |
+| Slider unten / `S` | Verstärkte Bremsung, kein Rückwärtsgang |
 | `Joystick horizontal` oder `A`/`D` | Gier nach links/rechts |
 | `Joystick vertikal` oder `R`/`F` | Nick nach oben/unten und damit Höhenkurs |
+| `,` / `.` | Rollen nach links/rechts |
+| Pfeil links/rechts | Kamera um das Schiff schwenken |
+| Pfeil hoch/runter | Kamera heben/senken (auch unter das Schiff) |
+| `Pos1` | Kamera zurück hinter das Schiff |
 | `DOCKEN`/`UNDOCKEN` oder `E` | Nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen |
 | `MENU` | Einstellungsfenster und Log-Export öffnen |
 | `Esc` | Einstellungsfenster schließen beziehungsweise Anwendung beenden |

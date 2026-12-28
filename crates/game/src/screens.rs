@@ -160,6 +160,14 @@ pub(crate) fn apply_screen_request(world: &mut World) {
 fn initialize_sector(world: &mut World) {
     spawn_game_sector(world);
     load_starting_cargo(world);
+    // A foreign medium pod adrift beside the scout, to be recovered (§4.13).
+    let player = world.resource::<TestSector>().player;
+    if let Some(at) = world
+        .get::<navpoint_simulation::Position>(player)
+        .map(|p| p.0)
+    {
+        navpoint_simulation::spawn_salvage_pod(world, player, at + Vec3::new(24.0, -2.0, 0.0));
+    }
     // 3 stationary test ships ahead of the Scout spawn (-180, 0, 140) so
     // 360° shield absorption, collapse, recharge, and turret fire can be tested.
     navpoint_simulation::spawn_stationary_target_npc(
@@ -264,17 +272,23 @@ pub(crate) fn sector_camera_transform(world: &World) -> Option<Transform> {
     let zoom = world
         .get_resource::<crate::zoom::SectorCameraZoom>()
         .map_or(crate::zoom::DEFAULT_ZOOM_FACTOR, |zoom| zoom.factor());
-    Some(camera_transform(position, heading, zoom))
+    let chase = camera_transform(position, heading, zoom);
+    let orbit = world
+        .get_resource::<crate::zoom::CameraOrbit>()
+        .copied()
+        .unwrap_or_default();
+    Some(orbit.apply(chase, position, heading.rotation()))
 }
 
 /// Chase camera: the complete rig — eye offset behind/above and the look
 /// target ahead — is scaled by the [`crate::zoom::SectorCameraZoom`] factor,
 /// so zooming changes only the distance, never the view direction.
 pub(crate) fn camera_transform(position: Vec3, heading: Heading, zoom: f32) -> Transform {
-    let forward = heading.forward();
-    let eye = position - forward * 140.0 * zoom + Vec3::Y * 80.0 * zoom;
-    let target = position + forward * 50.0 * zoom;
-    Transform::from_translation(eye).looking_at(target, Vec3::Y)
+    // The rig is fixed to the ship, so the view rolls and loops with it.
+    let rotation = heading.rotation();
+    let eye = position + rotation * Vec3::new(0.0, 80.0, 140.0) * zoom;
+    let target = position + rotation * Vec3::new(0.0, 0.0, -50.0) * zoom;
+    Transform::from_translation(eye).looking_at(target, rotation * Vec3::Y)
 }
 
 type SectorVisibilityFilter = Or<(

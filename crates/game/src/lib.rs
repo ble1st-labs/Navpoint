@@ -18,6 +18,7 @@ pub mod model_viewer;
 mod models;
 mod projectors;
 mod rcs;
+mod salvage_pod;
 mod save_load;
 mod scout_asset;
 #[cfg(test)]
@@ -73,6 +74,7 @@ impl Plugin for InputPipelinePlugin {
                 controls::read_input,
                 controls::read_thruster_keys,
                 cargo_containers::read_cargo_key,
+                salvage_pod::read_salvage_key,
                 model_viewer::read_keyboard_input,
                 model_viewer::sync_viewer_camera,
             )
@@ -171,7 +173,9 @@ pub fn main() {
                     logging::log_fps,
                     models::sync_lighting_mode,
                     present_sector.run_if(screens::in_sector),
-                    follow_player.run_if(screens::in_sector),
+                    (zoom::read_orbit_keys, follow_player)
+                        .chain()
+                        .run_if(screens::in_sector),
                     skybox::sync_sector_skybox.run_if(screens::in_sector),
                     models::sync_models.run_if(screens::in_sector),
                     fleet_assets::sync_fleet_assets.run_if(screens::in_sector_or_viewer),
@@ -185,6 +189,9 @@ pub fn main() {
                         cargo_containers::draw_tractor_beams.run_if(screens::in_sector_or_viewer),
                         projectors::attach_projectors.run_if(screens::in_sector_or_viewer),
                         projectors::animate_projectors.run_if(screens::in_sector_or_viewer),
+                        salvage_pod::sync_salvage_pod.run_if(screens::in_sector),
+                        salvage_pod::draw_salvage_beam.run_if(screens::in_sector),
+                        salvage_pod::emit_salvage_puffs.run_if(screens::in_sector),
                     ),
                     scout_asset::sync_scout_model.run_if(screens::in_sector),
                     scout_asset::sync_scout_lods.run_if(screens::in_sector),
@@ -337,6 +344,7 @@ pub(crate) struct PresentedSectorGeneration(pub(crate) u64);
 fn follow_player(
     players: Query<(&Position, &Heading), With<PlayerShip>>,
     zoom: Res<zoom::SectorCameraZoom>,
+    orbit: Res<zoom::CameraOrbit>,
     mut cameras: Query<&mut Transform, With<screens::AppCamera>>,
 ) {
     let Some((position, heading)) = players.iter().next() else {
@@ -345,7 +353,8 @@ fn follow_player(
     let Some(mut transform) = cameras.iter_mut().next() else {
         return;
     };
-    *transform = screens::camera_transform(position.0, *heading, zoom.factor());
+    let chase = screens::camera_transform(position.0, *heading, zoom.factor());
+    *transform = orbit.apply(chase, position.0, heading.rotation());
 }
 
 #[allow(clippy::too_many_arguments)]

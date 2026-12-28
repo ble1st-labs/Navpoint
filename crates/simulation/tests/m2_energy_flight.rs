@@ -80,6 +80,7 @@ fn first_tick_energy_uses_rates_and_delta_exactly_once() {
         turn: 1.0,
         pitch: 1.0,
         dock_requested: false,
+        roll: 0.0,
     };
 
     step(&mut world);
@@ -116,6 +117,7 @@ fn propulsion_formula_has_no_extra_brake_coefficient_and_docks_to_zero() {
         turn: 1.0,
         pitch: 1.0,
         dock_requested: false,
+        roll: 0.0,
     };
     step(&mut world);
     assert_eq!(
@@ -239,12 +241,12 @@ fn legacy_tick(
     control: ControlInput,
     bounds: Vec3,
 ) -> LegacyMotion {
-    motion.heading.yaw = (motion.heading.yaw
-        + control.turn.clamp(-1.0, 1.0) * config.player_turn_speed * config.fixed_delta_seconds)
-        .rem_euclid(core::f32::consts::TAU);
-    motion.heading.pitch = (motion.heading.pitch
-        + control.pitch.clamp(-1.0, 1.0) * config.player_pitch_speed * config.fixed_delta_seconds)
-        .clamp(-config.player_max_pitch, config.player_max_pitch);
+    // Rotation is free around the ship's own axes; translation is still M1.
+    motion.heading.rotate(
+        control.turn.clamp(-1.0, 1.0) * config.player_turn_speed * config.fixed_delta_seconds,
+        control.pitch.clamp(-1.0, 1.0) * config.player_pitch_speed * config.fixed_delta_seconds,
+        0.0,
+    );
     let throttle = control.throttle.clamp(-1.0, 1.0);
     let current_speed = motion.velocity.length();
     let speed = if throttle > 0.0 {
@@ -283,12 +285,14 @@ fn standard_full_supply_matches_legacy_motion_bit_for_bit() {
                 turn: 0.0,
                 pitch: 0.0,
                 dock_requested: false,
+                roll: 0.0,
             },
             60..=119 => ControlInput {
                 throttle: 0.25,
                 turn: -0.9,
                 pitch: 0.2,
                 dock_requested: false,
+                roll: 0.0,
             },
             // Gentle enough not to reach the standstill, where reversing begins.
             120..=179 => ControlInput {
@@ -296,6 +300,7 @@ fn standard_full_supply_matches_legacy_motion_bit_for_bit() {
                 turn: 0.4,
                 pitch: -0.3,
                 dock_requested: false,
+                roll: 0.0,
             },
             _ => ControlInput::default(),
         };
@@ -335,6 +340,7 @@ fn standard_supply_stays_one_for_sustained_max_and_a15_profile() {
         turn: 1.0,
         pitch: 1.0,
         dock_requested: false,
+        roll: 0.0,
     };
     for _ in 0..600 {
         step(&mut world);
@@ -354,6 +360,7 @@ fn standard_supply_stays_one_for_sustained_max_and_a15_profile() {
             turn: 0.0,
             pitch: 0.0,
             dock_requested: false,
+            roll: 0.0,
         };
         step(&mut world);
     }
@@ -363,6 +370,7 @@ fn standard_supply_stays_one_for_sustained_max_and_a15_profile() {
             turn: -0.919_224_56,
             pitch: 1.972_056_8e-7,
             dock_requested: false,
+            roll: 0.0,
         };
         step(&mut world);
         assert_eq!(
@@ -398,6 +406,7 @@ fn partial_supply_scales_rates_and_is_deterministic() {
         turn: 1.0,
         pitch: 1.0,
         dock_requested: false,
+        roll: 0.0,
     };
     *first.resource_mut::<ControlInput>() = control;
     *second.resource_mut::<ControlInput>() = control;
@@ -444,6 +453,7 @@ fn zero_supply_preserves_velocity_vector_and_heading_while_drifting() {
         turn: 1.0,
         pitch: 1.0,
         dock_requested: false,
+        roll: 0.0,
     };
 
     step(&mut world);
@@ -483,6 +493,7 @@ fn zero_supply_still_clamps_sector_bounds() {
         turn: 1.0,
         pitch: 1.0,
         dock_requested: false,
+        roll: 0.0,
     };
     step(&mut world);
     let dt = world.resource::<SimulationConfig>().fixed_delta_seconds;
@@ -530,6 +541,7 @@ fn partial_supply_scales_brake_input_without_reversing() {
         turn: 0.0,
         pitch: 0.0,
         dock_requested: false,
+        roll: 0.0,
     };
 
     step(&mut world);

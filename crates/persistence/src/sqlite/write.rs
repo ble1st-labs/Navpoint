@@ -23,6 +23,8 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "ship_modules",
         "ship_motion_state",
         "ship_container_state",
+        "ship_salvage_state",
+        "ship_roll_state",
         "control_state",
         "npc_motion_state",
         "ship_state",
@@ -222,6 +224,9 @@ fn write_ship(
     ship.motion.write(connection, &saved.entity_id)?;
     if let Some(containers) = &ship.containers {
         containers.write(connection, &saved.entity_id)?;
+    }
+    if let Some(salvage) = &ship.salvage {
+        salvage.write(connection, &saved.entity_id)?;
     }
     connection.execute(
         "INSERT INTO ship_state(ship_id, hull, hull_max, mass_dry, reference_mass, module_mass, cargo_mass, total_mass, mass_factor, propulsion_supply_ratio, last_propulsion_demand) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",

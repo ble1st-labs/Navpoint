@@ -5,7 +5,7 @@
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
     CARGO_CLASSES, CargoStack, ContainerPhase, ContainerUnit, DetachedContainers, EscapePodDrift,
-    EscapePodEjected, MainDriveOff, ThrusterState,
+    EscapePodEjected, Heading, MainDriveOff, SalvagePod, ThrusterState,
 };
 use rusqlite::{Connection, OptionalExtension};
 
@@ -27,6 +27,8 @@ pub(crate) struct MotionSnapshot {
     pub main_drive_off: bool,
     pub escape_pod: bool,
     pub drift_ticks: Option<u32>,
+    /// Bank angle; only stored when the ship is rolled.
+    pub roll: Option<F32Bits>,
 }
 
 impl MotionSnapshot {
@@ -39,6 +41,10 @@ impl MotionSnapshot {
                 [v.x, v.y, v.z, t.x, t.y, t.z, state.turn, state.pitch].map(F32Bits::new)
             });
         Self {
+            roll: world
+                .get::<Heading>(ship)
+                .filter(|heading| heading.roll != 0.0)
+                .map(|heading| F32Bits::new(heading.roll)),
             thrusters,
             main_drive_off: world.get::<MainDriveOff>(ship).is_some(),
             escape_pod: world.get::<EscapePodEjected>(ship).is_some(),
@@ -49,6 +55,9 @@ impl MotionSnapshot {
     }
 
     pub fn restore(&self, world: &mut World, ship: Entity) {
+        if let (Some(roll), Some(mut heading)) = (self.roll, world.get_mut::<Heading>(ship)) {
+            heading.roll = roll.get();
+        }
         let mut entity = world.entity_mut(ship);
         if let Some(values) = self.thrusters {
             let v = values.map(F32Bits::get);
@@ -57,6 +66,8 @@ impl MotionSnapshot {
                 thrust: [v[3], v[4], v[5]].into(),
                 turn: v[6],
                 pitch: v[7],
+                // Presentation only, set again by the next flight tick.
+                roll: 0.0,
             });
         }
         if self.main_drive_off {
@@ -91,6 +102,12 @@ impl MotionSnapshot {
                 self.drift_ticks
             ],
         )?;
+        if let Some(roll) = self.roll {
+            connection.execute(
+                "INSERT INTO ship_roll_state(ship_id, roll) VALUES (?1, ?2)",
+                rusqlite::params![ship_id, roll.get().to_bits()],
+            )?;
+        }
         Ok(())
     }
 
@@ -112,6 +129,14 @@ impl MotionSnapshot {
         let Some((blob, main_drive_off, escape_pod, drift_ticks)) = row else {
             return Ok(Self::default());
         };
+        let roll = connection
+            .query_row(
+                "SELECT roll FROM ship_roll_state WHERE ship_id = ?1",
+                [ship_id],
+                |row| row.get::<_, u32>(0),
+            )
+            .optional()?
+            .map(|bits| F32Bits::new(f32::from_bits(bits)));
         let thrusters = blob
             .map(|bytes| {
                 let values: Vec<F32Bits> = bytes
@@ -130,9 +155,15 @@ impl MotionSnapshot {
             main_drive_off,
             escape_pod,
             drift_ticks,
+            roll,
         })
     }
 }
+
+pub(crate) const CREATE_ROLL_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_roll_state (
+    ship_id TEXT PRIMARY KEY,
+    roll INTEGER NOT NULL
+);";
 
 pub(crate) const CREATE_CARGO_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_container_state (
     ship_id TEXT PRIMARY KEY,
@@ -266,6 +297,74 @@ impl ContainerSnapshot {
                         sector: row.get(0)?,
                         recall: row.get(1)?,
                         units: row.get(2)?,
+                    })
+                },
+            )
+            .optional()?)
+    }
+}
+
+pub(crate) const CREATE_SALVAGE_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_salvage_state (
+    ship_id TEXT PRIMARY KEY,
+    sector INTEGER NOT NULL,
+    own INTEGER NOT NULL,
+    recall INTEGER NOT NULL,
+    mounted INTEGER,
+    unit TEXT NOT NULL
+);";
+
+/// The recoverable pod of a ship, its motion encoded like a container.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct SalvageSnapshot {
+    sector: u32,
+    own: bool,
+    recall: bool,
+    mounted: Option<bool>,
+    unit: String,
+}
+
+impl SalvageSnapshot {
+    pub fn capture(world: &World, ship: Entity) -> Option<Self> {
+        let pod = world.get::<SalvagePod>(ship)?;
+        Some(Self {
+            sector: pod.sector,
+            own: pod.own,
+            recall: pod.recall,
+            mounted: pod.mounted,
+            unit: encode(&pod.unit),
+        })
+    }
+
+    pub fn component(&self) -> Result<SalvagePod> {
+        Ok(SalvagePod {
+            sector: self.sector,
+            own: self.own,
+            recall: self.recall,
+            mounted: self.mounted,
+            unit: decode(&self.unit)?,
+        })
+    }
+
+    pub fn write(&self, connection: &Connection, ship_id: &str) -> Result<()> {
+        connection.execute(
+            "INSERT INTO ship_salvage_state(ship_id, sector, own, recall, mounted, unit) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            rusqlite::params![ship_id, self.sector, self.own, self.recall, self.mounted, self.unit],
+        )?;
+        Ok(())
+    }
+
+    pub fn read(connection: &Connection, ship_id: &str) -> Result<Option<Self>> {
+        Ok(connection
+            .query_row(
+                "SELECT sector, own, recall, mounted, unit FROM ship_salvage_state WHERE ship_id = ?1",
+                [ship_id],
+                |row| {
+                    Ok(Self {
+                        sector: row.get(0)?,
+                        own: row.get(1)?,
+                        recall: row.get(2)?,
+                        mounted: row.get(3)?,
+                        unit: row.get(4)?,
                     })
                 },
             )

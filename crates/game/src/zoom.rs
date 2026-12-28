@@ -38,6 +38,65 @@ const BUTTON_PRESSED: Color = Color::srgb(0.2, 0.55, 0.65);
 const BORDER: Color = Color::srgb(0.25, 0.45, 0.6);
 const TEXT: Color = Color::srgb(0.85, 0.95, 1.0);
 
+const ORBIT_SPEED: f32 = 1.5;
+/// Raising the camera stops short of looking straight down.
+const ORBIT_PITCH_MIN: f32 = -1.2;
+const ORBIT_PITCH_MAX: f32 = 1.0;
+
+/// How far the chase camera is swung around the ship (arrow keys).
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
+pub(crate) struct CameraOrbit {
+    /// Positive looks further left.
+    pub(crate) yaw: f32,
+    /// Positive raises the camera.
+    pub(crate) pitch: f32,
+}
+
+impl CameraOrbit {
+    /// `turn` and `raise` are -1, 0 or 1.
+    pub(crate) fn steer(&mut self, turn: f32, raise: f32, seconds: f32) {
+        let step = ORBIT_SPEED * seconds;
+        self.yaw = (self.yaw + turn * step).rem_euclid(core::f32::consts::TAU);
+        self.pitch = (self.pitch + raise * step).clamp(ORBIT_PITCH_MIN, ORBIT_PITCH_MAX);
+    }
+
+    /// Swing the finished chase transform around the ship, so that the ship
+    /// keeps its place on screen.
+    pub(crate) fn apply(&self, mut chase: Transform, ship: Vec3, attitude: Quat) -> Transform {
+        // Swung in the ship's own frame.
+        let local = Quat::from_rotation_y(self.yaw) * Quat::from_rotation_x(-self.pitch);
+        let swing = attitude * local * attitude.inverse();
+        chase.rotate_around(ship, swing);
+        chase
+    }
+}
+
+/// Arrow keys swing the sector camera, `Home` puts it back behind the ship.
+pub(crate) fn read_orbit_keys(
+    keys: Option<Res<ButtonInput<KeyCode>>>,
+    time: Res<Time>,
+    settings: Option<Res<crate::settings::SettingsState>>,
+    mut orbit: ResMut<CameraOrbit>,
+) {
+    let Some(keys) = keys else {
+        return;
+    };
+    if settings.is_some_and(|settings| settings.open) {
+        return;
+    }
+    if keys.just_pressed(KeyCode::Home) {
+        *orbit = CameraOrbit::default();
+    }
+    let axis = |positive, negative| {
+        f32::from(i8::from(keys.pressed(positive)) - i8::from(keys.pressed(negative)))
+    };
+    let turn = axis(KeyCode::ArrowLeft, KeyCode::ArrowRight);
+    let raise = axis(KeyCode::ArrowUp, KeyCode::ArrowDown);
+    if turn != 0.0 || raise != 0.0 {
+        orbit.steer(turn, raise, time.delta_secs());
+    }
+}
+
 /// Finite, begrenzter Abstandsfaktor der Sektor-Kamera.
 #[derive(Resource, Debug, Clone, Copy, PartialEq)]
 pub(crate) struct SectorCameraZoom {
@@ -113,6 +172,7 @@ pub(crate) struct CameraZoomPlugin;
 impl Plugin for CameraZoomPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<SectorCameraZoom>()
+            .init_resource::<CameraOrbit>()
             .add_observer(activate_zoom_button)
             .add_systems(Startup, spawn_zoom_ui)
             .add_systems(
@@ -315,21 +375,42 @@ mod tests {
     }
 
     #[test]
+    fn orbit_swings_around_the_ship_and_keeps_its_distance() {
+        let ship = Vec3::new(10.0, 5.0, -20.0);
+        let chase = screens::camera_transform(ship, Heading::new(0.0, 0.0), 1.0);
+        let mut orbit = CameraOrbit::default();
+        orbit.steer(1.0, 0.0, 1.0);
+        let turned = orbit.apply(chase, ship, Quat::IDENTITY);
+        assert!(
+            (turned.translation.distance(ship) - chase.translation.distance(ship)).abs() < 1e-3
+        );
+        assert!(turned.forward().x < -0.5, "left arrow looks to the left");
+
+        orbit = CameraOrbit::default();
+        orbit.steer(0.0, 1.0, 0.5);
+        assert!(orbit.apply(chase, ship, Quat::IDENTITY).translation.y > chase.translation.y);
+        orbit.steer(0.0, -1.0, 10.0);
+        assert_eq!(orbit.pitch, ORBIT_PITCH_MIN);
+        assert!(orbit.apply(chase, ship, Quat::IDENTITY).translation.y < ship.y);
+    }
+
+    #[test]
     fn camera_transform_scales_the_chase_offset_completely() {
         let position = Position(Vec3::new(50.0, -20.0, 130.0));
         let heading = Heading::new(0.6, 0.2);
         let normal = screens::camera_transform(position.0, heading, DEFAULT_ZOOM_FACTOR);
         let near = screens::camera_transform(position.0, heading, 0.5);
-        assert_eq!(
+        let close = |a: Vec3, b: Vec3| a.distance(b) < 1e-3;
+        assert!(close(
             near.translation,
             position.0 + (normal.translation - position.0) * 0.5
-        );
+        ));
         assert_eq!(near.rotation, normal.rotation);
         let far = screens::camera_transform(position.0, heading, 2.0);
-        assert_eq!(
+        assert!(close(
             far.translation,
             position.0 + (normal.translation - position.0) * 2.0
-        );
+        ));
     }
 
     fn pointer() -> Pointer {

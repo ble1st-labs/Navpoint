@@ -246,6 +246,7 @@ pub(crate) struct ShipSnapshot {
     pub energy: EnergyStateSnapshot,
     pub motion: crate::motion::MotionSnapshot,
     pub containers: Option<crate::motion::ContainerSnapshot>,
+    pub salvage: Option<crate::motion::SalvageSnapshot>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -321,6 +322,8 @@ impl ControlInputSnapshot {
 
     pub fn restore(self) -> ControlInput {
         ControlInput {
+            // Input, not state: saves from before rolling have none.
+            roll: 0.0,
             throttle: self.throttle.get(),
             turn: self.turn.get(),
             pitch: self.pitch.get(),
@@ -1124,6 +1127,7 @@ fn capture_ship(
         energy,
         motion: crate::motion::MotionSnapshot::capture(world, entity),
         containers: crate::motion::ContainerSnapshot::capture(world, entity),
+        salvage: crate::motion::SalvageSnapshot::capture(world, entity),
     })
 }
 

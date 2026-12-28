@@ -10,6 +10,7 @@ pub mod flight;
 pub mod hardpoints;
 pub mod mining;
 pub mod modules;
+pub mod salvage;
 pub mod sectors;
 pub mod shields;
 pub mod showroom;
@@ -30,6 +31,7 @@ pub use flight::*;
 pub use hardpoints::*;
 pub use mining::*;
 pub use modules::*;
+pub use salvage::{SalvagePod, SalvageRequestQueue, queue_salvage_toggle, spawn_salvage_pod};
 pub use sectors::*;
 pub use shields::*;
 pub use showroom::*;
@@ -39,7 +41,7 @@ pub use turrets::*;
 pub use weapon_geometry::*;
 
 use bevy_ecs::prelude::*;
-use bevy_math::Vec3;
+use bevy_math::{EulerRot, Quat, Vec3};
 
 pub const FIXED_DELTA_SECONDS: f32 = 1.0 / 60.0;
 
@@ -53,11 +55,47 @@ pub struct Velocity(pub Vec3);
 pub struct Heading {
     pub yaw: f32,
     pub pitch: f32,
+    /// Bank around the nose axis; positive lifts the starboard side.
+    pub roll: f32,
 }
 
 impl Heading {
     pub const fn new(yaw: f32, pitch: f32) -> Self {
-        Self { yaw, pitch }
+        Self {
+            yaw,
+            pitch,
+            roll: 0.0,
+        }
+    }
+
+    pub fn rotation(self) -> Quat {
+        Quat::from_rotation_y(self.yaw)
+            * Quat::from_rotation_x(self.pitch)
+            * Quat::from_rotation_z(self.roll)
+    }
+
+    /// Turn around the ship's own axes by the given angles (radians).
+    pub fn rotate(&mut self, turn: f32, pitch: f32, roll: f32) {
+        use core::f32::consts::{PI, TAU};
+        // Pure nose up/down, and pure turning while level, stay plain angle sums.
+        if roll == 0.0 && self.roll == 0.0 && (turn == 0.0 || (pitch == 0.0 && self.pitch == 0.0)) {
+            self.yaw = (self.yaw + turn).rem_euclid(TAU);
+            if pitch != 0.0 {
+                self.pitch = (self.pitch + pitch + PI).rem_euclid(TAU) - PI;
+            }
+            return;
+        }
+        let rotation = (self.rotation()
+            * Quat::from_rotation_y(turn)
+            * Quat::from_rotation_x(pitch)
+            * Quat::from_rotation_z(roll))
+        .normalize();
+        let (yaw, pitch, roll) = rotation.to_euler(EulerRot::YXZ);
+        *self = Self {
+            yaw: yaw.rem_euclid(TAU),
+            pitch,
+            roll,
+        };
     }
 
     pub fn forward(self) -> Vec3 {
@@ -161,6 +199,8 @@ pub struct ControlInput {
     pub throttle: f32,
     pub turn: f32,
     pub pitch: f32,
+    /// Positive rolls to port.
+    pub roll: f32,
     pub dock_requested: bool,
 }
 
@@ -561,6 +601,7 @@ pub fn step(world: &mut World) {
     // the same tick through the central ejected-entity command barrier.
     process_escape_pod_requests(world);
     containers::process_container_requests(world);
+    salvage::process_salvage_requests(world);
     let sector = world.resource::<TestSector>().clone();
     let config = *world.resource::<SimulationConfig>();
     let legacy_input = *world.resource::<ControlInput>();
@@ -673,6 +714,7 @@ pub fn step(world: &mut World) {
     advance_npc_traders_and_inactive_sectors(world, config, bounds);
     resolve_asteroid_collisions(world, bounds);
     collision::resolve_ship_collisions(world, &registry.npcs);
+    salvage::update_salvage(world, config);
     containers::update_containers(world, config);
 
     // 9. One-shot input reset, independently per ship and on the legacy

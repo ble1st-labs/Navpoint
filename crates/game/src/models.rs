@@ -819,7 +819,7 @@ pub(crate) fn sync_models(
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
     for (position, heading, docked, mut transform, primary) in &mut players {
-        let next_tf = model_transform(position.0, heading.forward());
+        let next_tf = Transform::from_translation(position.0).with_rotation(heading.rotation());
         if *transform != next_tf {
             *transform = next_tf;
         }

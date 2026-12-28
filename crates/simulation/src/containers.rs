@@ -95,7 +95,7 @@ impl ShipPose {
     pub fn new(position: Vec3, heading: Heading, velocity: Vec3) -> Self {
         Self {
             position,
-            rotation: Quat::from_rotation_y(heading.yaw) * Quat::from_rotation_x(heading.pitch),
+            rotation: heading.rotation(),
             velocity,
         }
     }
@@ -353,6 +353,12 @@ pub(crate) fn process_container_requests(world: &mut World) {
     };
     for ship in std::mem::take(&mut queue.requests) {
         if world.get::<EscapePodEjected>(ship).is_some() || world.get::<DockedTo>(ship).is_some() {
+            continue;
+        }
+        if world
+            .get::<crate::salvage::SalvagePod>(ship)
+            .is_some_and(crate::salvage::SalvagePod::blocks_containers)
+        {
             continue;
         }
         if let Some(mut detached) = world.get_mut::<DetachedContainers>(ship) {

@@ -51,6 +51,8 @@ pub(crate) fn restore_m2_snapshot(
                 Heading {
                     yaw: saved.heading_yaw.get(),
                     pitch: saved.heading_pitch.get(),
+                    // Kept in its own table, see `motion.rs`.
+                    roll: 0.0,
                 },
                 saved.activity.restore(),
             ))
@@ -136,6 +138,9 @@ fn restore_ship(
     snapshot.motion.restore(world, entity);
     if let Some(containers) = containers {
         world.entity_mut(entity).insert(containers);
+    }
+    if let Some(salvage) = &snapshot.salvage {
+        world.entity_mut(entity).insert(salvage.component()?);
     }
 
     if let Some(input) = snapshot.control.component {

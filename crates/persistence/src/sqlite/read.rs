@@ -401,6 +401,7 @@ fn read_ship(
         energy,
         motion: crate::motion::MotionSnapshot::read(save, entity_id)?,
         containers: crate::motion::ContainerSnapshot::read(save, entity_id)?,
+        salvage: crate::motion::SalvageSnapshot::read(save, entity_id)?,
     })
 }
 

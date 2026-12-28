@@ -149,27 +149,30 @@ fn fires(nozzle: &Nozzle, thrust: Vec3, throttle: f32) -> bool {
 /// How long the counter pulse lasts that stops a turn.
 const COUNTER_SECONDS: f32 = 0.3;
 
-/// Whether a flank nozzle fires for a `(turn, pitch)` command: bow and stern
-/// push in opposite directions (turn > 0 moves the nose to port).
-fn fires_to_turn(nozzle: &Nozzle, rotation: Vec2) -> bool {
+/// Whether a flank nozzle fires for a `(turn, pitch, roll)` command: turning
+/// and pitching push bow and stern in opposite directions (turn > 0 moves the
+/// nose to port), rolling pushes the two flanks up and down (roll > 0 lifts the
+/// starboard side).
+fn fires_to_turn(nozzle: &Nozzle, rotation: Vec3) -> bool {
     let Some(bow) = nozzle.bow else {
         return false;
     };
     let end = if bow { 1.0 } else { -1.0 };
-    let push = Vec3::new(-rotation.x * end, rotation.y * end, 0.0);
+    let lift = rotation.y * end + rotation.z * nozzle.position.x.signum();
+    let push = Vec3::new(-rotation.x * end, lift, 0.0);
     nozzle.exhaust.dot(push) < -0.3
 }
 
 /// Command to show: the live one, or briefly the opposite one after release.
 #[derive(Default)]
 struct TurnPulse {
-    last: Vec2,
+    last: Vec3,
     counter: f32,
 }
 
 impl TurnPulse {
-    fn advance(&mut self, command: Vec2, delta: f32) -> Vec2 {
-        if command != Vec2::ZERO {
+    fn advance(&mut self, command: Vec3, delta: f32) -> Vec3 {
+        if command != Vec3::ZERO {
             self.last = command;
             self.counter = COUNTER_SECONDS;
             command
@@ -177,7 +180,7 @@ impl TurnPulse {
             self.counter -= delta;
             -self.last
         } else {
-            Vec2::ZERO
+            Vec3::ZERO
         }
     }
 }
@@ -277,7 +280,9 @@ pub(crate) fn emit_rcs_puffs(
         } else {
             false
         };
-        let command = state.map_or(Vec2::ZERO, |state| Vec2::new(state.turn, state.pitch));
+        let command = state.map_or(Vec3::ZERO, |state| {
+            Vec3::new(state.turn, state.pitch, state.roll)
+        });
         let rotation = equipped.turn.advance(command, time.delta_secs());
         equipped.since_puff += time.delta_secs();
         if equipped.since_puff < PUFF_INTERVAL {
@@ -329,7 +334,7 @@ mod tests {
     #[test]
     fn turning_fires_bow_and_stern_in_opposite_directions_then_counters() {
         let all = nozzles("ship.m2.scout");
-        let firing = |rotation: Vec2| {
+        let firing = |rotation: Vec3| {
             all.iter()
                 .filter(|nozzle| fires_to_turn(nozzle, rotation))
                 .map(|nozzle| (nozzle.bow.unwrap(), nozzle.exhaust))
@@ -337,22 +342,22 @@ mod tests {
         };
         // Nose to port: bow blows to starboard, stern to port.
         assert!(
-            firing(Vec2::X)
+            firing(Vec3::X)
                 .iter()
                 .all(|&(bow, e)| e == if bow { Vec3::X } else { Vec3::NEG_X })
         );
         assert!(
-            firing(Vec2::Y)
+            firing(Vec3::Y)
                 .iter()
                 .all(|&(bow, e)| e == if bow { Vec3::NEG_Y } else { Vec3::Y })
         );
-        assert!(!firing(Vec2::X).is_empty() && !firing(Vec2::Y).is_empty());
+        assert!(!firing(Vec3::X).is_empty() && !firing(Vec3::Y).is_empty());
 
         let mut pulse = TurnPulse::default();
-        assert_eq!(pulse.advance(Vec2::X, 0.1), Vec2::X);
-        assert_eq!(pulse.advance(Vec2::ZERO, 0.2), -Vec2::X);
-        assert_eq!(pulse.advance(Vec2::ZERO, 0.2), -Vec2::X);
-        assert_eq!(pulse.advance(Vec2::ZERO, 0.2), Vec2::ZERO);
+        assert_eq!(pulse.advance(Vec3::X, 0.1), Vec3::X);
+        assert_eq!(pulse.advance(Vec3::ZERO, 0.2), -Vec3::X);
+        assert_eq!(pulse.advance(Vec3::ZERO, 0.2), -Vec3::X);
+        assert_eq!(pulse.advance(Vec3::ZERO, 0.2), Vec3::ZERO);
     }
 
     #[test]

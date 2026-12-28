@@ -12,7 +12,7 @@ use navpoint_simulation::{
     ControlInput, DetachedContainers, DockedTo, EnergyPriority, EnergyState, EscapePodDrift,
     EscapePodEjected, FIXED_WEAPON_MODULE, FOOD_CARGO, Heading, MainDriveOff, ModuleInventory,
     ModuleSlot, ModuleType, NpcShip, ORE_CARGO, Position, ProductionStartCommand,
-    RepairRequestCommand, RepairTarget, ShipControlInput, ShipState, SimulationCommand,
+    RepairRequestCommand, RepairTarget, SalvagePod, ShipControlInput, ShipState, SimulationCommand,
     StationDefense, StationHull, StationInventory, StationModuleInventory, StationTrade,
     TestSector, ThrusterState, Velocity, queue_command, recompute_ship_derived, spawn_test_sector,
 };
@@ -184,6 +184,7 @@ fn complex_world() -> (World, StableIdRegistry) {
         turn: -0.25,
         pitch: 0.125,
         dock_requested: true,
+        roll: 0.0,
     });
     world.entity_mut(player).insert(DockedTo {
         station: station_zero,
@@ -195,6 +196,7 @@ fn complex_world() -> (World, StableIdRegistry) {
             turn: 0.75,
             pitch: -0.125,
             dock_requested: true,
+            roll: 0.0,
         }));
     {
         let mut npc = world.get_mut::<NpcShip>(active_npc).unwrap();
@@ -429,6 +431,7 @@ fn motion_state_survives_and_saves_without_it_still_load() {
         thrust: Vec3::Y,
         turn: -1.0,
         pitch: 0.5,
+        roll: 0.0,
     };
     let drift = EscapePodDrift {
         remaining_ticks: 123,
@@ -459,6 +462,15 @@ fn motion_state_survives_and_saves_without_it_still_load() {
         ],
     };
     original.entity_mut(player).insert(containers.clone());
+    let pod = SalvagePod {
+        sector: 3,
+        own: false,
+        recall: false,
+        mounted: Some(true),
+        unit: unit(0, ContainerPhase::Floating),
+    };
+    original.entity_mut(player).insert(pod.clone());
+    original.get_mut::<Heading>(player).expect("heading").roll = 2.25;
     recompute_ship_derived(&mut original, player);
     SqlitePersistence::open(paths.clone())
         .expect("open")
@@ -473,6 +485,11 @@ fn motion_state_survives_and_saves_without_it_still_load() {
     assert_eq!(
         loaded.get::<DetachedContainers>(loaded_player),
         Some(&containers)
+    );
+    assert_eq!(loaded.get::<SalvagePod>(loaded_player), Some(&pod));
+    assert_eq!(
+        loaded.get::<Heading>(loaded_player).expect("heading").roll,
+        2.25
     );
 }
 

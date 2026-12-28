@@ -240,6 +240,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - **Rückwärts:** Die Bremse hält am Stillstand nicht an, sondern fährt langsam rückwärts (höchstens `10 %` der Höchstgeschwindigkeit, auch mit `Shift` + `S`).
 - **Speichern:** Düsenzustand, Triebwerksschalter und Kapselflug bleiben im Spielstand erhalten.
 - **Steuerung:** `Shift` + `W/S`, `A/D`, `R/F`. Seitlich und auf/ab fehlt auf Touch noch.
+- **Lage:** Das Spielerschiff dreht frei um alle drei eigenen Achsen: Gieren, Nicken ohne Grenze (Looping) und Rollen. Die Kamera sitzt fest am Schiff und dreht mit; es gibt kein selbsttätiges Aufrichten. NPCs rollen nicht.
 
 ### 4.11 Frachtregel der Außencontainer
 
@@ -274,6 +275,16 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 
 - Das Spielerschiff kann nicht durch andere Schiffe fliegen. Jede Klasse ist eine Kette von Kugeln entlang der Längsachse; nur der Spieler weicht, die NPC-Routen bleiben unverändert.
 - Stationen, Container und NPCs untereinander haben noch keine Kollision.
+
+### 4.13 Kapselbergung
+
+- **Ziel:** Nur fremde Rettungskapseln. Eigene Kapseln kann ein Schiff nie andocken. Zum Spielstart treibt eine mittlere Kapsel (§4.9) neben dem Lotsen.
+- **Ablauf:** `B` oder „KAPSEL BERGEN“; der Traktorprojektor holt die Kapsel wie einen Container (Reichweite `100 u`, Andocken nur im Stand). Ein zweiter Druck bricht ab bzw. löst die Kapsel, die dann `10 s` lang `30 u` abtreibt.
+- **Platz:** Ist die Containernische leer, sitzt die Kapsel darin, sonst direkt unter dem Container.
+- **Sperre:** Solange die Kapsel geholt oder festgehalten wird, lassen sich keine Container abdocken oder holen; während Container geholt werden, beginnt keine Bergung.
+- **Anflug:** Wie ein Container: erst im Strahl heran, die letzten Meter mit eigenen Schubdüsen (sichtbare Gasstöße).
+- **Größe:** Die mittlere Kapsel misst `4,4 × 3,0 × 7,2 u`, ist also ein Deck hoch, mit Einstiegsluke (`1,1 × 1,8 u`) und Fenstern in Standardgröße auf beiden Flanken; `8` Plätze.
+- **Stand:** nur für den Lotsen. Die geborgene Kapsel hat noch keine Masse und keinen Inhalt.
 
 ## 5. Technischer Asset-Vertrag
 

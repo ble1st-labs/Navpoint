@@ -85,6 +85,9 @@ struct PanelButton;
 struct CargoButton;
 
 #[derive(Component)]
+struct SalvageButton;
+
+#[derive(Component)]
 struct ControlsRoot;
 
 #[derive(Component)]
@@ -141,6 +144,7 @@ impl Plugin for ControlPlugin {
                     update_dock_label,
                     update_drive_label,
                     update_cargo_label,
+                    update_salvage_label,
                 )
                     .chain()
                     .run_if(crate::screens::in_sector),
@@ -189,6 +193,7 @@ fn spawn_controls(mut commands: Commands, user: Res<UserSettings>) {
                     throttle_slider(scale),
                     drive_button(scale),
                     cargo_button(scale),
+                    salvage_button(scale),
                 ],
             ),
             (
@@ -303,6 +308,29 @@ fn cargo_button(scale: f32) -> impl Bundle {
     )
 }
 
+fn salvage_button(scale: f32) -> impl Bundle {
+    (
+        SalvageButton,
+        PanelButton,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        observe(salvage_on_activate),
+        Node {
+            width: px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("KAPSEL BERGEN", 14.0, scale)],
+    )
+}
+
 fn cargo_on_activate(_: On<Activate>, mut commands: Commands) {
     commands.queue(crate::cargo_containers::toggle_player_containers);
 }
@@ -322,6 +350,28 @@ fn drive_on_activate(
 ) {
     for (player, off) in &players {
         toggle_main_drive(&mut commands, player, off);
+    }
+}
+
+fn salvage_on_activate(_: On<Activate>, mut commands: Commands) {
+    commands.queue(crate::salvage_pod::toggle_player_salvage);
+}
+
+fn update_salvage_label(
+    players: Query<Option<&navpoint_simulation::SalvagePod>, With<PlayerShip>>,
+    buttons: Query<&Children, With<SalvageButton>>,
+    mut texts: Query<&mut Text>,
+) {
+    let pod = players.iter().next().flatten();
+    let label = crate::salvage_pod::action_label(pod).to_uppercase();
+    for children in &buttons {
+        for &child in children {
+            if let Ok(mut text) = texts.get_mut(child)
+                && text.as_str() != label
+            {
+                **text = label.clone();
+            }
+        }
     }
 }
 
@@ -637,8 +687,8 @@ pub(crate) fn read_input(
 
     // With Shift held the flight keys command the manoeuvring thrusters.
     let shift = keys.pressed(KeyCode::ShiftLeft) || keys.pressed(KeyCode::ShiftRight);
-    let forward = keys.pressed(KeyCode::KeyW) || keys.pressed(KeyCode::ArrowUp);
-    let brake = keys.pressed(KeyCode::KeyS) || keys.pressed(KeyCode::ArrowDown);
+    let forward = keys.pressed(KeyCode::KeyW);
+    let brake = keys.pressed(KeyCode::KeyS);
     let keyboard_throttle = match (forward, brake) {
         (true, false) => 1.0,
         (false, true) => -1.0,
@@ -646,8 +696,8 @@ pub(crate) fn read_input(
     };
     let slider_throttle = sliders.iter().next().map_or(0.0, |value| value.0);
 
-    let left = keys.pressed(KeyCode::KeyA) || keys.pressed(KeyCode::ArrowLeft);
-    let right = keys.pressed(KeyCode::KeyD) || keys.pressed(KeyCode::ArrowRight);
+    let left = keys.pressed(KeyCode::KeyA);
+    let right = keys.pressed(KeyCode::KeyD);
     let keyboard_turn = match (left, right) {
         (true, false) => 1.0,
         (false, true) => -1.0,
@@ -683,10 +733,17 @@ pub(crate) fn read_input(
     control.throttle = throttle;
     control.turn = turn;
     control.pitch = pitch;
+    // `,` rolls to port, `.` to starboard.
+    control.roll = if shift {
+        0.0
+    } else {
+        f32::from(i8::from(keys.pressed(KeyCode::Comma)) - i8::from(keys.pressed(KeyCode::Period)))
+    };
     control.dock_requested |= keys.just_pressed(KeyCode::KeyE);
     if previous.throttle != control.throttle
         || previous.turn != control.turn
         || previous.pitch != control.pitch
+        || previous.roll != control.roll
         || previous.dock_requested != control.dock_requested
     {
         bevy::log::trace!(
@@ -710,23 +767,14 @@ pub(crate) fn read_thruster_keys(
     let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
     let shift =
         in_sector && (keys.pressed(KeyCode::ShiftLeft) || keys.pressed(KeyCode::ShiftRight));
-    let axis = |positive: [KeyCode; 2], negative: [KeyCode; 2]| {
-        let held = |codes: [KeyCode; 2]| shift && codes.into_iter().any(|key| keys.pressed(key));
+    let axis = |positive: KeyCode, negative: KeyCode| {
+        let held = |key| shift && keys.pressed(key);
         f32::from(i8::from(held(positive)) - i8::from(held(negative)))
     };
     let input = ThrusterInput {
-        surge: axis(
-            [KeyCode::KeyW, KeyCode::ArrowUp],
-            [KeyCode::KeyS, KeyCode::ArrowDown],
-        ),
-        strafe: axis(
-            [KeyCode::KeyD, KeyCode::ArrowRight],
-            [KeyCode::KeyA, KeyCode::ArrowLeft],
-        ),
-        lift: axis(
-            [KeyCode::KeyR, KeyCode::KeyR],
-            [KeyCode::KeyF, KeyCode::KeyF],
-        ),
+        surge: axis(KeyCode::KeyW, KeyCode::KeyS),
+        strafe: axis(KeyCode::KeyD, KeyCode::KeyA),
+        lift: axis(KeyCode::KeyR, KeyCode::KeyF),
     };
     for (player, off) in &players {
         commands.entity(player).insert(input);

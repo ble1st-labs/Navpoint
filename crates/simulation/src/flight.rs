@@ -55,6 +55,7 @@ pub struct ThrusterState {
     /// Turn and pitch command served by the thrusters, for presentation.
     pub turn: f32,
     pub pitch: f32,
+    pub roll: f32,
 }
 
 /// Values used by one flight tick.  The six M2 mass-scaled values are
@@ -196,6 +197,7 @@ pub fn update_player_flight(
             state.thrust = Vec3::ZERO;
             state.turn = 0.0;
             state.pitch = 0.0;
+            state.roll = 0.0;
         }
         let current_velocity = crate::velocity(world, player);
         let next_position = crate::position(world, player) + current_velocity * dt;
@@ -208,10 +210,12 @@ pub fn update_player_flight(
     let mut heading = *world
         .get::<Heading>(player)
         .expect("player heading missing");
-    heading.yaw = (heading.yaw + control.turn.clamp(-1.0, 1.0) * effective.turn_speed * dt)
-        .rem_euclid(core::f32::consts::TAU);
-    heading.pitch = (heading.pitch + control.pitch.clamp(-1.0, 1.0) * effective.pitch_speed * dt)
-        .clamp(-effective.max_pitch, effective.max_pitch);
+    // The player's ship turns freely around all three of its own axes.
+    heading.rotate(
+        control.turn.clamp(-1.0, 1.0) * effective.turn_speed * dt,
+        control.pitch.clamp(-1.0, 1.0) * effective.pitch_speed * dt,
+        control.roll.clamp(-1.0, 1.0) * effective.turn_speed * dt,
+    );
     *world
         .get_mut::<Heading>(player)
         .expect("player heading missing") = heading;
@@ -221,6 +225,7 @@ pub fn update_player_flight(
     let throttle = if drive_off { 0.0 } else { command };
     let turn = control.turn.clamp(-1.0, 1.0);
     let pitch = control.pitch.clamp(-1.0, 1.0);
+    let roll = control.roll.clamp(-1.0, 1.0);
     let thrusters = world.get::<ThrusterState>(player).copied();
     let previous = thrusters.map_or(Vec3::ZERO, |state| state.velocity);
     let current_speed = (crate::velocity(world, player) - previous).length();
@@ -231,7 +236,7 @@ pub fn update_player_flight(
     } else {
         (current_speed - effective.brake_deceleration * dt).max(0.0)
     };
-    // Thrusters translate without turning the ship; up stays the world Y.  With
+    // Thrusters translate along the ship's own axes without turning it.  With
     // no command they counter their own drift until it is gone.
     let mut axes = world
         .get::<ThrusterInput>(player)
@@ -242,23 +247,24 @@ pub fn update_player_flight(
         axes.z = (axes.z + command).clamp(-1.0, 1.0);
     }
     let forward = heading.forward();
-    let right = forward.cross(Vec3::Y).normalize_or_zero();
+    let right = heading.rotation() * Vec3::X;
+    let up = heading.rotation() * Vec3::Y;
     let surge_factor = if axes.z < 0.0 {
         REVERSE_SPEED_FACTOR
     } else {
         RCS_SPEED_FACTOR
     };
-    let target = ((right * axes.x + Vec3::Y * axes.y) * RCS_SPEED_FACTOR
+    let target = ((right * axes.x + up * axes.y) * RCS_SPEED_FACTOR
         + forward * axes.z * surge_factor)
         * effective.max_speed;
     let rcs = previous.move_towards(
         target,
         effective.acceleration * RCS_ACCELERATION_FACTOR * dt,
     );
-    if thrusters.is_some() || axes != Vec3::ZERO || turn != 0.0 || pitch != 0.0 {
+    if thrusters.is_some() || axes != Vec3::ZERO || turn != 0.0 || pitch != 0.0 || roll != 0.0 {
         let change = rcs - previous;
         let mut thrust = if change.length_squared() > 1e-8 {
-            Vec3::new(change.dot(right), change.y, change.dot(forward)).normalize_or_zero()
+            Vec3::new(change.dot(right), change.dot(up), change.dot(forward)).normalize_or_zero()
         } else {
             axes
         };
@@ -271,6 +277,7 @@ pub fn update_player_flight(
             thrust,
             turn,
             pitch,
+            roll,
         });
     }
     let velocity = forward * speed + rcs;

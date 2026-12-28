@@ -541,6 +541,7 @@ fn mounted_mass_changes_the_next_flight_tick_immediately() {
         turn: 0.0,
         pitch: 0.0,
         dock_requested: false,
+        roll: 0.0,
     };
 
     step(&mut world);

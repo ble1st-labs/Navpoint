@@ -3,7 +3,7 @@
 //! solange der Projektor einen Container hält.
 
 use bevy::prelude::*;
-use navpoint_simulation::{ContainerPhase, DetachedContainers, TestSector};
+use navpoint_simulation::{ContainerPhase, DetachedContainers, SalvagePod, TestSector};
 
 use crate::cargo_containers::{CargoContainersAttached, ViewerCargo, units_of};
 
@@ -118,6 +118,7 @@ type Ships<'w, 's> = Query<
     (
         Option<&'static DetachedContainers>,
         Option<&'static ViewerCargo>,
+        Option<&'static SalvagePod>,
     ),
 >;
 
@@ -140,11 +141,12 @@ pub(crate) fn animate_projectors(
     mut lenses: Lenses,
 ) {
     for (mut fixture, children) in &mut fixtures {
-        let Ok((detached, viewer)) = ships.get(fixture.owner) else {
+        let Ok((detached, viewer, pod)) = ships.get(fixture.owner) else {
             continue;
         };
         let active = units_of(detached, viewer, sector.as_deref())
             .iter()
+            .chain(pod.map(|pod| &pod.unit))
             .any(|unit| {
                 unit.phase
                     == ContainerPhase::Towed {

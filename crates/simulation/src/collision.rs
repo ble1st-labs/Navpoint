@@ -3,7 +3,7 @@
 //! die Routen der NPCs unverändert bleiben.
 
 use bevy_ecs::prelude::*;
-use bevy_math::{Quat, Vec3};
+use bevy_math::Vec3;
 
 use crate::definitions::ShipClassId;
 use crate::state::ShipState;
@@ -38,7 +38,7 @@ fn spheres(world: &World, ship: Entity) -> Option<Vec<(Vec3, f32)>> {
     }
     let position = world.get::<Position>(ship)?.0;
     let heading = *world.get::<Heading>(ship)?;
-    let rotation = Quat::from_rotation_y(heading.yaw) * Quat::from_rotation_x(heading.pitch);
+    let rotation = heading.rotation();
     let class = world.get::<ShipState>(ship)?.class.id;
     Some(
         hull_spheres(class)

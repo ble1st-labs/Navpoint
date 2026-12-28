@@ -5,7 +5,7 @@
 //! explicit state in these instances.
 
 use bevy_ecs::prelude::*;
-use bevy_math::Vec3;
+use bevy_math::{Quat, Vec3};
 
 use crate::Heading;
 use crate::definitions::{HardpointDefinition, WeaponDefinition, validate_hardpoint_rest};
@@ -200,8 +200,9 @@ pub fn local_to_world_direction(local: Vec3, heading: Heading) -> Vec3 {
     let (sin_pitch, cos_pitch) = heading.pitch.sin_cos();
     let (sin_yaw, cos_yaw) = heading.yaw.sin_cos();
 
-    // Pitch about local X, then yaw about world Y.  With zero angles this
+    // Roll about local Z first, then pitch about local X, then yaw.  With zero angles this
     // maps local -Z to world -Z and local +Y to world +Y exactly.
+    let local = Quat::from_rotation_z(heading.roll) * local;
     let pitched = Vec3::new(
         local.x,
         cos_pitch * local.y - sin_pitch * local.z,
@@ -224,11 +225,12 @@ pub fn world_to_local_direction(world: Vec3, heading: Heading) -> Vec3 {
         sin_yaw * world.x + cos_yaw * world.z,
     );
     let (sin_pitch, cos_pitch) = heading.pitch.sin_cos();
-    Vec3::new(
-        unyawed.x,
-        cos_pitch * unyawed.y + sin_pitch * unyawed.z,
-        -sin_pitch * unyawed.y + cos_pitch * unyawed.z,
-    )
+    Quat::from_rotation_z(-heading.roll)
+        * Vec3::new(
+            unyawed.x,
+            cos_pitch * unyawed.y + sin_pitch * unyawed.z,
+            -sin_pitch * unyawed.y + cos_pitch * unyawed.z,
+        )
 }
 
 /// Muzzle position in world space.  The local offset is rotated with the
