@@ -26,6 +26,7 @@
 - [Schiffskonzepte](docs/ship-concepts.md)
 - [Universelle Module, Waffen und Loadouts](docs/universal-loadouts.md)
 - [Stationskatalog](docs/station-catalog.md)
+- [Stationsdesign](docs/station-design.md)
 - [Jumpgates und Sektorverbindungen](docs/jumpgates.md)
 - [Performance-Messungen und A15-Baseline](docs/performance.md)
 - [Repository- und Lieferregeln](AGENTS.md)
@@ -185,7 +186,7 @@ Feste und drehbare Varianten besitzen unterschiedliche Basen, teilen sich aber d
 
 ### 4.4 Stationen
 
-Stationen bestehen aus einem gemeinsamen Kern und rollenspezifischen Modulen. Werft-, Handels-, Raffinerie-, Modulhersteller-, HQ-, Polizei- und Jumpgate-Funktionen werden durch Anbauten und Ausstattung lesbar, nicht durch zwanzig vollständig unabhängige Grundformen.
+Stationen bestehen aus einem gemeinsamen Kern und rollenspezifischen Modulen. Werft-, Handels-, Raffinerie-, Modulhersteller-, HQ-, Polizei- und Jumpgate-Funktionen werden durch Anbauten und Ausstattung lesbar, nicht durch zwanzig vollständig unabhängige Grundformen. Die Standorte, ihre Modelle, Docks und Turmhardpoints beschreibt das [Stationsdesign](docs/station-design.md).
 
 Passagierfunktionen werden in die jeweilige Station integriert; daraus folgt nicht automatisch ein eigenes Passagierterminal.
 

@@ -3,7 +3,7 @@
 - **Status:** Reine Designvorlage, nicht implementiert, nicht gebaut und nicht gerätetestet.
 - **Umfang:** Ressourcenketten, Stationswirtschaft, Preise, Transaktionen, Produktion und schrittweise Umsetzung.
 - **Verbindliche Werkzeugentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System; Details in Abschnitt 3.3. Die Entscheidung ändert den Nicht-Implementierungsstatus nicht.
-- **Ergänzende Dokumente:** [Stationskatalog mit 20 Rollen](station-catalog.md) und [Jumpgates und Sektorverbindungen](jumpgates.md).
+- **Ergänzende Dokumente:** [Stationskatalog mit 22 Rollen](station-catalog.md) und [Jumpgates und Sektorverbindungen](jumpgates.md).
 - **Konzeptgrundlage:** [Schiffskonzepte](ship-concepts.md) und [universelle Module, Waffen und Loadouts](universal-loadouts.md).
 
 Dieser Entwurf beschreibt einen möglichen zukünftigen Navpoint-Wirtschaftsraum. Er ist keine Beschreibung des aktuellen Spiels und keine Übernahme von Interstellar-Pilot-Mechaniken. Die Bezeichnung „Bestand“ bezieht sich nur auf den in `universal-loadouts.md` dokumentierten M2-Stand aus Commit `9123513052588bf1e0833c2fcb0a5bae5341e39c`; sie ist keine neue Laufzeitprüfung in diesem Dokumentationsbranch.
@@ -50,7 +50,7 @@ Dynamische Preise, Credits und echte Kauf-/Verkaufstransaktionen gehören nach d
 
 | Stufe | Güter | Quelle und vorgesehene Senke |
 |---|---|---|
-| Bestand | `ore`, `food`, `alloy` | Vorhandene M2-Frachtklassen. `food` bleibt zunächst ein endlicher Handelsbestand; eine eigene `food`-Produktion und -Nachfrage ist ein späterer Slice. |
+| Bestand | `ore`, `food`, `alloy` | Vorhandene M2-Frachtklassen. `food` bleibt zunächst ein endlicher Handelsbestand; die Produktion in der Farmstation (Rolle 21) und die Nachfrage sind ein späterer Slice. |
 | Neue Rohstoffe | `ice`, `silicate`, `gas` | Eis- und Silikatasteroiden beziehungsweise Gaswolken; Verarbeitung in Raffinerie oder Gasraffinerie. |
 | Neue Raffinate | `water`, `silicon`, `fuel`, `coolant` | `water` und `silicon` aus der Raffinerie; `fuel` und `coolant` aus der Gasraffinerie. Verwendung in Baugruppen und Modulrezepten. |
 | Neue Baugruppen | `structure`, `electronics`, `power_cell` | Herstellung im Modulwerk aus Raffinaten; Verwendung in langlebigen Modulen und später in Schiffs-Stücklisten. |
@@ -107,10 +107,13 @@ Alle Mengen sind abstrakte Spieleinheiten, keine zugesagte physikalische Massene
 | Modulwerk | `2 alloy + 3 s + 16 E/s -> 1 structure` |
 | Modulwerk | `1 silicon + 1 alloy + 4 s + 24 E/s -> 1 electronics` |
 | Modulwerk | `1 fuel + 1 alloy + 3 s + 20 E/s -> 1 power_cell` |
+| Farmstation | `1 water + 4 s + 10 E/s -> 2 food` |
 
 Bei getrennten Lagern für `water` und `gas` muss die Reservierung für `coolant` über beide Reservoirs atomar erfolgen oder als ausdrücklicher interner Transfer modelliert werden.
 
 ### 4.2 Beispielhafte Endprodukt-Stücklisten
+
+Vorläufige Waffenrezepte für die Größen S und M stehen im [Stationsdesign](station-design.md), Abschnitt 4.
 
 Die folgenden Beispiele zeigen nur die gewünschte Tiefe der Kette. Sie sind **keine vollständige und keine freigegebene BOM-Matrix**:
 

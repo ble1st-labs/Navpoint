@@ -1,11 +1,12 @@
-# Stationskatalog für Navpoint – 20 Rollen
+# Stationskatalog für Navpoint – 22 Rollen
 
 - **Status:** Reine Designvorlage, nicht implementiert, nicht gebaut und nicht gerätetestet.
-- **Umfang:** Genau **20 logische Rollentypen**, nicht 20 zwingende physische Stationen in einem Sektor.
+- **Umfang:** Genau **22 logische Rollentypen**, nicht 22 zwingende physische Stationen in einem Sektor.
 - **Wirtschaftlicher Bezug:** [Handels- und Produktionskonzept](trade-concept.md).
+- **Aussehen, Docks und Türme:** [Stationsdesign](station-design.md).
 - **Sektorverbindungen:** [Jumpgates und Sektorverbindungen](jumpgates.md).
 
-Passagierdienste, physische Stationskomplexe, Jumpgates, Gatepaare und Routen sind **keine zusätzlichen Katalogrollen**. Die Nummern 1–20 bleiben deshalb auch dann stabil, wenn mehrere Rollen an einem gemeinsamen Standort untergebracht werden.
+Passagierdienste, physische Stationskomplexe, Jumpgates, Gatepaare und Routen sind **keine zusätzlichen Katalogrollen**. Die Nummern 1–22 bleiben deshalb auch dann stabil, wenn mehrere Rollen an einem gemeinsamen Standort untergebracht werden.
 
 ## 1. Passagierdienste als Standardfunktion
 
@@ -17,7 +18,7 @@ Der Passagierdienst umfasst Docking, Wartebereich, Ein- und Aussteigen, Grundver
 
 Die Spezialfunktionen Siedlung/Hydroponik und Medizin bleiben eigene Rollen; sie sind nicht mit einem allgemeinen Passagierterminal gleichzusetzen.
 
-## 2. Die 20 Rollen
+## 2. Die 22 Rollen
 
 | Nr. | Stationsrolle | Zivile Funktion | Konkrete militärische Nutzung | Passagierdienst |
 |---:|---|---|---|---|
@@ -33,7 +34,7 @@ Die Spezialfunktionen Siedlung/Hydroponik und Medizin bleiben eigene Rollen; sie
 | **10** | **Bergungs- und Recyclingstation** | Verlustbehaftete Wrackdemontage in `salvage` sowie begrenzte geborgene Materialien oder Modulinstanzen. | Bergung und Wiederverwendung militärischer Wracks und Module. | Standard, wenn bemannt |
 | **11** | **Arsenal / Munitions- und Verbrauchsmaterialwerk** | Herstellung und Lagerung von Munition und späteren Repair-Kits; außerdem Nachladeleistungen. Keine allgemeine Rumpfreparatur. | Munitionsversorgung, Nachladen und Verbrauchsmaterial für militärische Verbände. | Besatzung/berechtigte Personen |
 | **12** | **Forschungs- und Vermessungszentrum** | Vermessungsdaten von Schiffen oder Sensoren; mit Elektronik und Energie zu Vorkommens-/Routeninformationen und Forschungsfreischaltungen. | Aufklärung, Routeninformationen und Forschung an militärischer Technik. | Standard, wenn bemannt |
-| **13** | **Siedlungs- und Hydroponikstation** | Siedlung, Wohnraum, Produktion und Nachfrage von `food` und `water`, Arbeitskräfte und lokale Kontrakte. | Garnison, Verpflegung, Rekrutierung und lokale Versorgungslogistik. | Standard/zentral |
+| **13** | **Siedlungs- und Hydroponikstation** | Siedlung, Wohnraum, Nachfrage nach `food` und `water`, Arbeitskräfte und lokale Kontrakte. | Garnison, Verpflegung, Rekrutierung und lokale Versorgungslogistik. | Standard/zentral |
 | **14** | **Medizinische Station** | Medizinische Versorgung von Besatzung und Passagieren; spätere Kette für medizinische Versorgungsgüter. | Verwundetenbergung, Evakuierung und Wiederherstellung von Besatzungen. | Standard/zentral |
 | **15** | **Kommunikations- und Navigationsrelais** | Kommunikation, Navigation, Jumpgate-/Routeninformationen und Notrufe. | Frühwarnung, Führungsunterstützung und Koordination von Patrouillen und Geleiten. | Automatisiert/eingeschränkt |
 | **16** | **Verteidigungsstation** | Dedizierte stationäre Gebietsverteidigung mit Türmen, Munition und Energie. | Physische Gebietsverteidigung und Blockaden; **keine** Zoll-, Maut- oder Jumpgate-Regelkompetenz. | Besatzung/eingeschränkt |
@@ -41,6 +42,8 @@ Die Spezialfunktionen Siedlung/Hydroponik und Medizin bleiben eigene Rollen; sie
 | **18** | **Flottenstützpunkt** | Flottenbereitstellung, militärische Logistik sowie Patrouillen-/Eskortenkommandos. | Militärische Einsatzbereitstellung und Geleitführung; Werft-, Depot- und Nachladefunktionen nur über ausdrückliche Bündel mit Rollen 2/7/11. Keine Sektorhoheit. | Besatzung/berechtigte Personen |
 | **19** | **Fraktionshauptquartier** | Verwaltung einer großen Fraktion, Diplomatie, Fraktionskasse und fraktionsweite Rahmenrichtlinien. | Strategische Führung und fraktionsweite Logistik; kein paralleles sektor-lokales Zoll- oder Jumpgate-Register. | Berechtigte Personen |
 | **20** | **Sektorhauptquartier** | **Genau eine autoritative logische Richtlinieninstanz pro Sektor** für Sicherheits-/Kontrollrichtlinien, Zoll, Jumpgate-Berechtigungen und Maut. | Sektorweite Sicherungs- und Kontrollkoordination; ersetzt nicht die physische Ausführung durch Rollen 16–18. | Berechtigte/eingeschränkte Personen |
+| **21** | **Farmstation** | Erzeugt `food` aus `water` und Energie in Gewächskuppeln; keine Siedlung. | Verpflegung von Garnisonen und Flotten. | Standard, wenn bemannt |
+| **22** | **Ausstatter** | Verkauf, Ankauf und Einbau von Waffen und Modulen für Schiffe der Klassen S und M, Nachladen; keine eigene Fertigung und kein Schiffbau. | Umrüsten militärischer Schiffe bis Klasse M. | Standard, wenn bemannt |
 
 ### Kardinalität und Zuständigkeit
 
@@ -58,11 +61,11 @@ Die Spezialfunktionen Siedlung/Hydroponik und Medizin bleiben eigene Rollen; sie
 | **Industriekomplex** | 5 + 11 | Langlebige Module und Verbrauchsmaterialien werden auf getrennten Linien gefertigt. |
 | **Werft-/Bergungskomplex** | 2 + 10 | Bau/Reparatur und Wrackdemontage bleiben getrennte Prozesse. |
 | **Gaskomplex** | 9 + 4 | Sammlung und Raffination bleiben getrennt und sind vom Raffineriekomplex 3 + 4 zu unterscheiden. |
-| **Siedlungszentrum** | 13 + 1, optional 14 | `food`-Quelle, `food`-Nachfrage, Markt und medizinische Versorgung können am selben Standort liegen. |
+| **Siedlungszentrum** | 13 + 1, optional 14 | `food`-Nachfrage, Markt und medizinische Versorgung können am selben Standort liegen. |
 | **Sicherheitszentrum** | 20 + 17, optional 16/18 | Nur Rolle 20 besitzt die sektorweite Richtlinienhoheit; Polizei, Verteidigung und Flottenstützpunkt führen ausdrückliche Aufgaben aus. |
 | **Flottenversorgungskomplex** | 18 + 2/7/11 | Der Stützpunkt koordiniert; die eigentlichen Werft-, Depot- und Nachladeleistungen kommen aus den ausdrücklich gebündelten Rollen. |
 
-**Jumpgates sind keine 21. Stationsrolle.** Ihre physischen Endpunkte, Links, Transitregeln und die Zusammenarbeit mit Rolle 20 stehen in [Jumpgates und Sektorverbindungen](jumpgates.md).
+**Jumpgates sind keine eigene Stationsrolle.** Ihre physischen Endpunkte, Links, Transitregeln und die Zusammenarbeit mit Rolle 20 stehen in [Jumpgates und Sektorverbindungen](jumpgates.md).
 
 ## 4. Militärische Nutzung ohne Rollenvermischung
 
