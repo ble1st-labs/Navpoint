@@ -128,8 +128,8 @@ pub(crate) fn process_salvage_requests(world: &mut World) {
             || world.get::<EscapePodEjected>(ship).is_some()
             || world.get::<DockedTo>(ship).is_some()
             || world
-                .get::<crate::carrier::CarrierDock>(ship)
-                .is_some_and(|dock| dock.phase.in_bay())
+                .get::<crate::docking::Docks>(ship)
+                .is_some_and(crate::docking::Docks::in_berth)
         {
             continue;
         }

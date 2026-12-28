@@ -1,9 +1,9 @@
 mod actions;
 mod cargo_containers;
 mod cargo_panel;
-mod carrier;
 mod combat_beams;
 mod controls;
+mod docks;
 mod escape_capsules;
 mod fleet_assets;
 mod fleet_manifest_data;
@@ -160,7 +160,7 @@ pub fn main() {
         .add_plugins(InputPipelinePlugin)
         .add_plugins(hud::HudPlugin)
         .add_plugins(cargo_panel::CargoPanelPlugin)
-        .add_systems(Startup, carrier::spawn_guidance_panel)
+        .add_systems(Startup, docks::spawn_guidance_panel)
         .add_plugins(hardpoint_view::HardpointViewPlugin)
         .init_resource::<combat_beams::PendingWeaponBeams>()
         .init_resource::<combat_beams::ActiveCombatBeams>()
@@ -191,9 +191,9 @@ pub fn main() {
                         cargo_containers::draw_tractor_beams.run_if(screens::in_sector_or_viewer),
                         projectors::attach_projectors.run_if(screens::in_sector_or_viewer),
                         projectors::animate_projectors.run_if(screens::in_sector_or_viewer),
-                        carrier::sync_carrier,
-                        carrier::draw_approach_point.run_if(screens::in_sector),
-                        carrier::update_guidance_panel,
+                        docks::sync_docks,
+                        docks::draw_approach_point.run_if(screens::in_sector),
+                        docks::update_guidance_panel,
                         salvage_pod::sync_salvage_pod.run_if(screens::in_sector),
                         salvage_pod::draw_salvage_beam.run_if(screens::in_sector),
                         salvage_pod::emit_salvage_puffs.run_if(screens::in_sector),

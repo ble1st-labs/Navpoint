@@ -46,12 +46,11 @@ const fn bay(z: f32) -> HangarSpec {
 /// Amboss: mirrors the bays in `scripts/blender/v3/build_ships.py::werft`.
 const AMBOSS: [HangarSpec; 2] = [bay(-26.0), bay(16.0)];
 
-/// Door leaves of the Amboss as `(bay, (closed, slide))`.
-pub(crate) fn amboss_doors() -> impl Iterator<Item = (usize, (Vec3, Vec3))> {
-    AMBOSS
-        .iter()
-        .enumerate()
-        .flat_map(|(bay, spec)| spec.doors.map(|door| (bay, door)))
+/// Closed centres and slides of the leaves over a bay at `(x, z)`.
+pub(crate) fn bay_doors(x: f32, z: f32) -> [(Vec3, Vec3); 4] {
+    bay(z)
+        .doors
+        .map(|(closed, slide)| (closed + Vec3::X * x, slide))
 }
 
 fn hangar_bays(asset_id: &str) -> &'static [HangarSpec] {

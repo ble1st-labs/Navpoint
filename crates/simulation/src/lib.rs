@@ -1,10 +1,10 @@
 pub mod cargo;
-pub mod carrier;
 pub mod collision;
 pub mod commands;
 mod container_rig_data;
 pub mod containers;
 pub mod definitions;
+pub mod docking;
 pub mod energy;
 pub mod escape_pods;
 pub mod flight;
@@ -22,13 +22,14 @@ pub mod turrets;
 pub mod weapon_geometry;
 
 pub use cargo::*;
-pub use carrier::{
-    BAY_Z, CarrierDock, DockPhase, GUIDE_CAPTURE_RANGE, GUIDE_REQUEST_RANGE, spawn_carrier,
-};
 pub use collision::hull_spheres;
 pub use commands::*;
 pub use containers::*;
 pub use definitions::*;
+pub use docking::{
+    BAY_Z, Berth, DockKind, DockPhase, DockSite, Docks, GUIDE_CAPTURE_RANGE, GUIDE_REQUEST_RANGE,
+    spawn_dock,
+};
 pub use energy::*;
 pub use escape_pods::*;
 pub use flight::*;
@@ -641,8 +642,8 @@ pub fn step(world: &mut World) {
     // the per-ship `ControlInput` component for dynamic ships.
     for ship in &flight_ships {
         let input = control_input_for(world, sector.player, *ship, legacy_input);
-        // Near the dock ship `E` belongs to it.
-        if input.dock_requested && carrier::request_dock(world, *ship) {
+        // Near a dock `E` belongs to it.
+        if input.dock_requested && docking::request_dock(world, *ship) {
             continue;
         }
         toggle_docking(world, *ship, &stations, config, input.dock_requested);
@@ -722,7 +723,7 @@ pub fn step(world: &mut World) {
     advance_npc_traders_and_inactive_sectors(world, config, bounds);
     resolve_asteroid_collisions(world, bounds);
     collision::resolve_ship_collisions(world, &registry.npcs);
-    carrier::resolve_carrier_collision(world);
+    docking::resolve_dock_collisions(world);
     salvage::update_salvage(world, config);
     containers::update_containers(world, config);
 

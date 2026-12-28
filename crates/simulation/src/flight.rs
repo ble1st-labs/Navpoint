@@ -158,8 +158,8 @@ pub fn update_player_flight(
 ) {
     recompute_ship_derived(world, player);
 
-    // The dock ship's guidance flies the ship itself.
-    if crate::carrier::fly_dock(world, player, config.fixed_delta_seconds) {
+    // A dock's guidance flies the ship itself.
+    if crate::docking::fly_dock(world, player, config.fixed_delta_seconds) {
         return;
     }
 

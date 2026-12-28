@@ -1,0 +1,352 @@
+//! Darstellung der Docks im Sektor und HUD-Anzeige der Leitführung
+//! (design.md §4.14, §4.15).
+
+use bevy::{asset::AssetServer, ecs::system::SystemParam, prelude::*};
+use navpoint_simulation::{
+    AMBOSS_RIG, DockKind, DockPhase, DockSite, Docks, GUIDE_REQUEST_RANGE, PlayerShip, Position,
+    ShipClassId, ShipState, TestSector,
+};
+
+use crate::{AppScreen, hangar, settings_store::UserSettings};
+
+const AMBOSS_HULL: &str = "construction_ships/ship.concept.01.werft.lod0.glb";
+const STATION_HULL: &str = "stations/station.salvage.lod0.glb";
+const CONTAINERS: [&str; 2] = [
+    "m2_ships/cargo.container.m2.rust.lod0.glb",
+    "m2_ships/cargo.container.m2.light.lod0.glb",
+];
+/// Arm face and ship hull at the outside berth, along the station's Z.
+const ARM_FACE: f32 = 14.0;
+const SHIP_FLANK: f32 = 31.0;
+
+#[derive(Component)]
+pub(crate) struct DockModel {
+    site: usize,
+}
+
+/// One sliding deck leaf.
+#[derive(Component)]
+pub(crate) struct DockDoor {
+    site: usize,
+    bay: usize,
+    closed: Vec3,
+    slide: Vec3,
+}
+
+/// A clamp or the airlock tube reaching from the arm to a docked ship.
+#[derive(Component)]
+pub(crate) struct DockReach {
+    site: usize,
+    base: Vec3,
+    section: Vec2,
+}
+
+type Players<'w, 's> = Query<
+    'w,
+    's,
+    (
+        &'static Position,
+        Option<&'static Docks>,
+        Option<&'static ShipState>,
+    ),
+    With<PlayerShip>,
+>;
+
+type Models<'w, 's> = Query<
+    'w,
+    's,
+    (
+        &'static DockModel,
+        &'static mut Transform,
+        &'static mut Visibility,
+    ),
+    (Without<DockDoor>, Without<DockReach>),
+>;
+
+/// Transform of a reaching part stretched to `reach` (`0..=1`).
+fn reach_transform(base: Vec3, section: Vec2, reach: f32) -> Transform {
+    let length = 0.2 + (SHIP_FLANK - ARM_FACE) * reach;
+    Transform::from_translation(base + Vec3::Z * length / 2.0)
+        .with_scale(Vec3::new(section.x, section.y, length))
+}
+
+fn spawn_site(
+    commands: &mut Commands,
+    server: &AssetServer,
+    meshes: &mut Assets<Mesh>,
+    materials: &mut Assets<StandardMaterial>,
+    index: usize,
+    site: &DockSite,
+) {
+    let scene =
+        |path: &'static str| WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path)));
+    let hull = match site.kind {
+        DockKind::Amboss => AMBOSS_HULL,
+        DockKind::Salvage => STATION_HULL,
+    };
+    commands
+        .spawn((
+            DockModel { site: index },
+            Transform::from_translation(site.position).with_rotation(site.rotation()),
+            Visibility::Inherited,
+            scene(hull),
+        ))
+        .with_children(|dock| {
+            for berth in site.kind.berths() {
+                let Some(bay) = berth.door else {
+                    continue;
+                };
+                for (closed, slide) in hangar::bay_doors(berth.rest.x, berth.rest.z) {
+                    dock.spawn((
+                        DockDoor {
+                            site: index,
+                            bay,
+                            closed,
+                            slide,
+                        },
+                        Transform::from_translation(closed),
+                        Visibility::Inherited,
+                        scene(hangar::DOOR),
+                    ));
+                }
+            }
+            match site.kind {
+                DockKind::Amboss => {
+                    for (&berth, path) in AMBOSS_RIG.berths.iter().zip(CONTAINERS) {
+                        dock.spawn((
+                            Transform::from_translation(berth),
+                            Visibility::Inherited,
+                            scene(path),
+                        ));
+                    }
+                }
+                DockKind::Salvage => {
+                    let cube = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
+                    let steel = materials.add(Color::srgb(0.16, 0.19, 0.22));
+                    let lock = materials.add(Color::srgb(0.25, 0.62, 0.42));
+                    for (base, section, material) in [
+                        (Vec3::new(46.0, 0.0, ARM_FACE), Vec2::new(2.0, 3.0), &steel),
+                        (Vec3::new(164.0, 0.0, ARM_FACE), Vec2::new(2.0, 3.0), &steel),
+                        (Vec3::new(156.0, -2.0, ARM_FACE), Vec2::new(4.0, 4.0), &lock),
+                    ] {
+                        dock.spawn((
+                            DockReach {
+                                site: index,
+                                base,
+                                section,
+                            },
+                            Mesh3d(cube.clone()),
+                            MeshMaterial3d(material.clone()),
+                            reach_transform(base, section, 0.0),
+                            Visibility::Inherited,
+                        ));
+                    }
+                }
+            }
+        });
+}
+
+#[derive(SystemParam)]
+pub(crate) struct DockParts<'w, 's> {
+    models: Models<'w, 's>,
+    doors: Doors<'w, 's>,
+    reaching: Reaching<'w, 's>,
+}
+
+type Doors<'w, 's> = Query<
+    'w,
+    's,
+    (&'static DockDoor, &'static mut Transform),
+    (Without<DockModel>, Without<DockReach>),
+>;
+
+type Reaching<'w, 's> = Query<
+    'w,
+    's,
+    (&'static DockReach, &'static mut Transform),
+    (Without<DockModel>, Without<DockDoor>),
+>;
+
+#[derive(SystemParam)]
+pub(crate) struct DockAssets<'w> {
+    server: Option<Res<'w, AssetServer>>,
+    meshes: Option<ResMut<'w, Assets<Mesh>>>,
+    materials: Option<ResMut<'w, Assets<StandardMaterial>>>,
+}
+
+pub(crate) fn sync_docks(
+    mut commands: Commands,
+    assets: DockAssets,
+    screen: Option<Res<AppScreen>>,
+    sector: Option<Res<TestSector>>,
+    players: Players,
+    mut parts: DockParts,
+) {
+    let Some(docks) = players.iter().find_map(|(_, docks, _)| docks) else {
+        return;
+    };
+    if parts.models.is_empty() {
+        let (Some(server), Some(mut meshes), Some(mut materials)) =
+            (assets.server, assets.meshes, assets.materials)
+        else {
+            return;
+        };
+        for (index, site) in docks.sites.iter().enumerate() {
+            spawn_site(
+                &mut commands,
+                &server,
+                &mut meshes,
+                &mut materials,
+                index,
+                site,
+            );
+        }
+        return;
+    }
+    let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
+    for (model, mut transform, mut visibility) in &mut parts.models {
+        let Some(site) = docks.sites.get(model.site) else {
+            continue;
+        };
+        transform
+            .set_if_neq(Transform::from_translation(site.position).with_rotation(site.rotation()));
+        visibility.set_if_neq(
+            if in_sector && sector.as_ref().is_some_and(|s| s.id == site.sector) {
+                Visibility::Inherited
+            } else {
+                Visibility::Hidden
+            },
+        );
+    }
+    for (door, mut transform) in &mut parts.doors {
+        let open = docks
+            .sites
+            .get(door.site)
+            .map_or(0.0, |s| s.doors[door.bay]);
+        let eased = open * open * (3.0 - 2.0 * open);
+        transform.translation = door.closed + door.slide * eased;
+    }
+    for (part, mut transform) in &mut parts.reaching {
+        let reach = docks.sites.get(part.site).map_or(0.0, |s| s.reach);
+        *transform = reach_transform(part.base, part.section, reach);
+    }
+}
+
+/// Marks the approach point while the pilot has to fly there.
+pub(crate) fn draw_approach_point(mut gizmos: Gizmos, players: Players) {
+    for (_, docks, _) in &players {
+        let Some(site) = docks
+            .and_then(Docks::active)
+            .filter(|site| site.phase == DockPhase::Assigned)
+        else {
+            continue;
+        };
+        let point = site.approach(site.berth);
+        let colour = Color::srgb(0.35, 0.95, 0.55);
+        gizmos.sphere(point, 4.0, colour);
+        gizmos.line(point, site.rest(site.berth), colour.with_alpha(0.5));
+    }
+}
+
+/// The guidance line of the HUD; empty hides it.  ASCII like the other HUD text.
+pub(crate) fn guidance_text(
+    docks: &Docks,
+    class: ShipClassId,
+    sector: u32,
+    position: Vec3,
+) -> String {
+    let Some(site) = docks.active().filter(|site| site.sector == sector) else {
+        return match docks.nearest(class, sector, position) {
+            Some((site, _, distance)) if distance <= GUIDE_REQUEST_RANGE => format!(
+                "{} in Reichweite - E: Andocken anfragen",
+                docks.sites[site].kind.name().to_uppercase()
+            ),
+            _ => String::new(),
+        };
+    };
+    let dock = site.kind.name();
+    let berth = site.assigned_berth().name;
+    match site.phase {
+        DockPhase::Free => String::new(),
+        DockPhase::Assigned => format!(
+            "LEITSTRAHL {dock}, {berth} - Anflugpunkt {:.0} u - E: Abbrechen",
+            site.approach(site.berth).distance(position)
+        ),
+        DockPhase::Aligning => "LEITFUEHRUNG AKTIV - Ausrichten".to_string(),
+        DockPhase::Entering => "LEITFUEHRUNG AKTIV - Einfahren".to_string(),
+        DockPhase::Docked => format!("ANGEDOCKT: {dock}, {berth} - E: Ablegen"),
+        DockPhase::Leaving => "LEITFUEHRUNG AKTIV - Ablegen".to_string(),
+    }
+}
+
+#[derive(Component)]
+pub(crate) struct GuidancePanel;
+
+#[derive(Component)]
+pub(crate) struct GuidanceText;
+
+pub(crate) fn spawn_guidance_panel(mut commands: Commands) {
+    commands.spawn((
+        GuidancePanel,
+        Node {
+            position_type: PositionType::Absolute,
+            width: percent(100.0),
+            bottom: px(28.0),
+            justify_content: JustifyContent::Center,
+            ..default()
+        },
+        Visibility::Hidden,
+        Pickable::IGNORE,
+        children![(
+            GuidanceText,
+            Text::new(""),
+            TextColor(Color::srgb(0.45, 1.0, 0.65)),
+            BackgroundColor(Color::srgba(0.02, 0.08, 0.05, 0.8)),
+            Node {
+                padding: UiRect::axes(px(14.0), px(8.0)),
+                ..default()
+            },
+            Pickable::IGNORE,
+        )],
+    ));
+}
+
+pub(crate) fn update_guidance_panel(
+    user: Option<Res<UserSettings>>,
+    screen: Option<Res<AppScreen>>,
+    sector: Option<Res<TestSector>>,
+    players: Players,
+    mut panels: Query<&mut Visibility, With<GuidancePanel>>,
+    mut texts: Query<(&mut Text, &mut TextFont), With<GuidanceText>>,
+) {
+    let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
+    let label = players
+        .iter()
+        .find_map(|(position, docks, state)| {
+            Some(guidance_text(
+                docks?,
+                state?.class.id,
+                sector.as_ref()?.id,
+                position.0,
+            ))
+        })
+        .filter(|_| in_sector)
+        .unwrap_or_default();
+    for mut visibility in &mut panels {
+        visibility.set_if_neq(if label.is_empty() {
+            Visibility::Hidden
+        } else {
+            Visibility::Inherited
+        });
+    }
+    let size = 20.0 * user.map_or(1.0, |user| user.ui_scale);
+    for (mut text, mut font) in &mut texts {
+        if text.as_str() != label {
+            **text = label.clone();
+        }
+        font.set_if_neq(TextFont {
+            font_size: FontSize::Px(size),
+            ..font.clone()
+        });
+    }
+}

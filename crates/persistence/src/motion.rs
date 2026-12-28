@@ -4,8 +4,9 @@
 
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
-    CARGO_CLASSES, CargoStack, CarrierDock, ContainerPhase, ContainerUnit, DetachedContainers,
-    DockPhase, EscapePodDrift, EscapePodEjected, Heading, MainDriveOff, SalvagePod, ThrusterState,
+    CARGO_CLASSES, CargoStack, ContainerPhase, ContainerUnit, DetachedContainers, DockKind,
+    DockPhase, DockSite, Docks, EscapePodDrift, EscapePodEjected, Heading, MainDriveOff,
+    SalvagePod, ThrusterState,
 };
 use rusqlite::{Connection, OptionalExtension};
 
@@ -372,83 +373,108 @@ impl SalvageSnapshot {
     }
 }
 
-pub(crate) const CREATE_CARRIER_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_carrier_state (
+pub(crate) const CREATE_DOCK_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_dock_state (
     ship_id TEXT PRIMARY KEY,
-    sector INTEGER NOT NULL,
-    phase INTEGER NOT NULL,
-    bay INTEGER NOT NULL,
-    data TEXT NOT NULL
+    sites TEXT NOT NULL
 );";
 
+const DOCK_KINDS: [DockKind; 2] = [DockKind::Amboss, DockKind::Salvage];
 const DOCK_PHASES: [DockPhase; 6] = [
     DockPhase::Free,
     DockPhase::Assigned,
     DockPhase::Aligning,
-    DockPhase::Descending,
+    DockPhase::Entering,
     DockPhase::Docked,
-    DockPhase::Rising,
+    DockPhase::Leaving,
 ];
 
-/// The dock ship and the docking manoeuvre; `data` holds position, yaw, door
-/// openings and speed as float bit patterns.
+/// The docks and a running manoeuvre.  Each site is stored as comma separated
+/// integers (floats as bit patterns); sites are joined with `;`.
 #[derive(Debug, Clone, PartialEq)]
-pub(crate) struct CarrierSnapshot {
-    sector: u32,
-    phase: u32,
-    bay: u32,
-    data: String,
+pub(crate) struct DockSnapshot {
+    sites: String,
 }
 
-impl CarrierSnapshot {
+fn encode_site(site: &DockSite) -> String {
+    let p = site.position;
+    let kind = DOCK_KINDS.iter().position(|kind| *kind == site.kind);
+    let phase = DOCK_PHASES.iter().position(|phase| *phase == site.phase);
+    let head = [
+        kind.unwrap_or_default() as u32,
+        site.sector,
+        phase.unwrap_or_default() as u32,
+        site.berth as u32,
+    ];
+    let floats = [
+        p.x,
+        p.y,
+        p.z,
+        site.yaw,
+        site.doors[0],
+        site.doors[1],
+        site.reach,
+        site.speed,
+    ];
+    head.into_iter()
+        .chain(floats.map(f32::to_bits))
+        .map(|value| value.to_string())
+        .collect::<Vec<_>>()
+        .join(",")
+}
+
+fn decode_site(text: &str) -> Result<DockSite> {
+    let invalid = || PersistenceError::InvalidState("invalid dock state".to_string());
+    let numbers = text
+        .split(',')
+        .map(|value| value.parse::<u32>().map_err(|_| invalid()))
+        .collect::<Result<Vec<_>>>()?;
+    let [kind, sector, phase, berth, floats @ ..] =
+        <[u32; 12]>::try_from(numbers).map_err(|_| invalid())?;
+    let [x, y, z, yaw, first, second, reach, speed] = floats.map(f32::from_bits);
+    let kind = *DOCK_KINDS.get(kind as usize).ok_or_else(invalid)?;
+    if berth as usize >= kind.berths().len() {
+        return Err(invalid());
+    }
+    Ok(DockSite {
+        kind,
+        sector,
+        position: [x, y, z].into(),
+        yaw,
+        phase: *DOCK_PHASES.get(phase as usize).ok_or_else(invalid)?,
+        berth: berth as usize,
+        doors: [first, second],
+        reach,
+        speed,
+    })
+}
+
+impl DockSnapshot {
     pub fn capture(world: &World, ship: Entity) -> Option<Self> {
-        let dock = world.get::<CarrierDock>(ship)?;
-        let p = dock.position;
-        let data = [
-            p.x,
-            p.y,
-            p.z,
-            dock.yaw,
-            dock.doors[0],
-            dock.doors[1],
-            dock.speed,
-        ]
-        .map(|value| value.to_bits().to_string())
-        .join(",");
+        let docks = world.get::<Docks>(ship)?;
         Some(Self {
-            sector: dock.sector,
-            phase: DOCK_PHASES.iter().position(|phase| *phase == dock.phase)? as u32,
-            bay: dock.bay as u32,
-            data,
+            sites: docks
+                .sites
+                .iter()
+                .map(encode_site)
+                .collect::<Vec<_>>()
+                .join(";"),
         })
     }
 
-    pub fn component(&self) -> Result<CarrierDock> {
-        let invalid = || PersistenceError::InvalidState("invalid dock state".to_string());
-        let values = self
-            .data
-            .split(',')
-            .map(|value| value.parse().map(f32::from_bits).map_err(|_| invalid()))
-            .collect::<Result<Vec<f32>>>()?;
-        let [x, y, z, yaw, first, second, speed] =
-            <[f32; 7]>::try_from(values).map_err(|_| invalid())?;
-        if self.bay > 1 {
-            return Err(invalid());
-        }
-        Ok(CarrierDock {
-            sector: self.sector,
-            position: [x, y, z].into(),
-            yaw,
-            phase: *DOCK_PHASES.get(self.phase as usize).ok_or_else(invalid)?,
-            bay: self.bay as usize,
-            doors: [first, second],
-            speed,
+    pub fn component(&self) -> Result<Docks> {
+        Ok(Docks {
+            sites: self
+                .sites
+                .split(';')
+                .map(decode_site)
+                .collect::<Result<_>>()?,
         })
     }
 
     pub fn write(&self, connection: &Connection, ship_id: &str) -> Result<()> {
         connection.execute(
-            "INSERT INTO ship_carrier_state(ship_id, sector, phase, bay, data) VALUES (?1, ?2, ?3, ?4, ?5)",
-            rusqlite::params![ship_id, self.sector, self.phase, self.bay, self.data],
+            "INSERT INTO ship_dock_state(ship_id, sites) VALUES (?1, ?2)",
+            rusqlite::params![ship_id, self.sites],
         )?;
         Ok(())
     }
@@ -456,16 +482,9 @@ impl CarrierSnapshot {
     pub fn read(connection: &Connection, ship_id: &str) -> Result<Option<Self>> {
         Ok(connection
             .query_row(
-                "SELECT sector, phase, bay, data FROM ship_carrier_state WHERE ship_id = ?1",
+                "SELECT sites FROM ship_dock_state WHERE ship_id = ?1",
                 [ship_id],
-                |row| {
-                    Ok(Self {
-                        sector: row.get(0)?,
-                        phase: row.get(1)?,
-                        bay: row.get(2)?,
-                        data: row.get(3)?,
-                    })
-                },
+                |row| Ok(Self { sites: row.get(0)? }),
             )
             .optional()?)
     }

@@ -356,8 +356,8 @@ pub(crate) fn process_container_requests(world: &mut World) {
             continue;
         }
         if world
-            .get::<crate::carrier::CarrierDock>(ship)
-            .is_some_and(|dock| dock.phase.in_bay())
+            .get::<crate::docking::Docks>(ship)
+            .is_some_and(crate::docking::Docks::in_berth)
         {
             continue;
         }

@@ -1,0 +1,549 @@
+//! Andocken an Amboss und Bergungsstation (design.md §4.14, §4.15).  Der Pilot
+//! fragt mit `E` an und fliegt zum Anflugpunkt des zugewiesenen Liegeplatzes;
+//! ab dort übernimmt die Leitführung: ausrichten, gerade hineinfahren und
+//! wieder heraus.
+
+use bevy_ecs::prelude::*;
+use bevy_math::{EulerRot, Quat, Vec3};
+
+use crate::containers::DetachedContainers;
+use crate::definitions::ShipClassId;
+use crate::salvage::SalvagePod;
+use crate::state::ShipState;
+use crate::{DockedTo, EscapePodEjected, Heading, Position, TestSector, ThrusterState, Velocity};
+
+/// `E` asks for a berth this close to its approach point.
+pub const GUIDE_REQUEST_RANGE: f32 = 150.0;
+/// The guidance takes over this close to the approach point.
+pub const GUIDE_CAPTURE_RANGE: f32 = 60.0;
+/// Bay centres along the Amboss, as modelled in `build_ships.py::werft`.
+pub const BAY_Z: [f32; 2] = [-26.0, 16.0];
+/// Further than this from its rest position a ship may still break off.
+const CLEAR_DISTANCE: f32 = 12.0;
+const GUIDE_SPEED: f32 = 12.0;
+const GUIDE_ACCELERATION: f32 = 6.0;
+const ALIGN_RATE: f32 = 0.9;
+const DOOR_SECONDS: f32 = 3.0;
+/// Clamps and airlock of an outside berth close and open in this time.
+const CLAMP_SECONDS: f32 = 2.0;
+
+/// One place to dock, in the coordinates of its dock.
+#[derive(Debug, PartialEq)]
+pub struct Berth {
+    pub approach: Vec3,
+    pub rest: Vec3,
+    /// Bow direction, relative to the dock.
+    pub yaw: f32,
+    /// Index into [`DockSite::doors`] for a bay.
+    pub door: Option<usize>,
+    pub class: ShipClassId,
+    /// Ship clamps and airlock reach out to it.
+    pub clamps: bool,
+    pub name: &'static str,
+}
+
+const fn bay(x: f32, z: f32, door: usize, name: &'static str) -> Berth {
+    Berth {
+        approach: Vec3::new(x, 32.5, z),
+        rest: Vec3::new(x, -1.2, z),
+        yaw: 0.0,
+        door: Some(door),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name,
+    }
+}
+
+static AMBOSS_BERTHS: [Berth; 2] = [
+    bay(0.0, BAY_Z[0], 0, "Bucht 1"),
+    bay(0.0, BAY_Z[1], 1, "Bucht 2"),
+];
+
+/// Mirrored in `build_ships.py::salvage_station`.
+static SALVAGE_BERTHS: [Berth; 4] = [
+    bay(-26.0, -45.0, 0, "Bucht 1"),
+    bay(26.0, -45.0, 1, "Bucht 2"),
+    // Nose first against the arm, bow to +Z.
+    Berth {
+        approach: Vec3::new(150.0, 0.0, -70.0),
+        rest: Vec3::new(150.0, 0.0, -12.0),
+        yaw: core::f32::consts::PI,
+        door: None,
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Stirnkupplung",
+    },
+    // Alongside, port side to the arm, bow to +X.
+    Berth {
+        approach: Vec3::new(112.0, 0.0, 110.0),
+        rest: Vec3::new(112.0, 0.0, 46.0),
+        yaw: -core::f32::consts::FRAC_PI_2,
+        door: None,
+        class: ShipClassId::Hauler,
+        clamps: true,
+        name: "Dockarm",
+    },
+];
+
+/// Hull boxes `(min, max)` a free ship is kept out of.
+static AMBOSS_HULL: [(Vec3, Vec3); 1] =
+    [(Vec3::new(-28.0, -20.0, -90.0), Vec3::new(28.0, 9.0, 84.0))];
+static SALVAGE_HULL: [(Vec3, Vec3); 4] = [
+    (Vec3::new(-18.0, -42.0, -18.0), Vec3::new(18.0, 48.0, 18.0)),
+    (Vec3::new(-54.0, -14.0, -72.0), Vec3::new(54.0, 7.0, -16.0)),
+    (Vec3::new(16.0, -6.0, 4.0), Vec3::new(182.0, 6.0, 16.0)),
+    (Vec3::new(-82.0, -17.0, -12.0), Vec3::new(-16.0, 17.0, 32.0)),
+];
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DockKind {
+    Amboss,
+    Salvage,
+}
+
+impl DockKind {
+    pub fn berths(self) -> &'static [Berth] {
+        match self {
+            Self::Amboss => &AMBOSS_BERTHS,
+            Self::Salvage => &SALVAGE_BERTHS,
+        }
+    }
+
+    fn hull(self) -> &'static [(Vec3, Vec3)] {
+        match self {
+            Self::Amboss => &AMBOSS_HULL,
+            Self::Salvage => &SALVAGE_HULL,
+        }
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Amboss => "Amboss",
+            Self::Salvage => "Bergungsstation",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum DockPhase {
+    #[default]
+    Free,
+    /// A berth is assigned; the pilot flies to its approach point.
+    Assigned,
+    Aligning,
+    /// Moving from the approach point into the berth.
+    Entering,
+    Docked,
+    Leaving,
+}
+
+impl DockPhase {
+    /// The guidance flies the ship.
+    pub fn guided(self) -> bool {
+        matches!(self, Self::Aligning | Self::Entering | Self::Leaving)
+    }
+
+    /// The ship is in the berth or on its way: nothing may be released.
+    pub fn in_berth(self) -> bool {
+        matches!(self, Self::Entering | Self::Docked | Self::Leaving)
+    }
+}
+
+/// One dock a player ship knows about.  It stands still.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DockSite {
+    pub kind: DockKind,
+    pub sector: u32,
+    pub position: Vec3,
+    pub yaw: f32,
+    pub phase: DockPhase,
+    pub berth: usize,
+    /// How far the doors of each bay are open, `0..=1`.
+    pub doors: [f32; 2],
+    /// How far clamps and airlock are out, `0..=1`.
+    pub reach: f32,
+    /// Speed along the guided path.
+    pub speed: f32,
+}
+
+impl DockSite {
+    pub fn new(kind: DockKind, sector: u32, position: Vec3) -> Self {
+        Self {
+            kind,
+            sector,
+            position,
+            yaw: 0.0,
+            phase: DockPhase::Free,
+            berth: 0,
+            doors: [0.0; 2],
+            reach: 0.0,
+            speed: 0.0,
+        }
+    }
+
+    pub fn rotation(&self) -> Quat {
+        Quat::from_rotation_y(self.yaw)
+    }
+
+    pub fn world(&self, local: Vec3) -> Vec3 {
+        self.position + self.rotation() * local
+    }
+
+    pub fn local(&self, world: Vec3) -> Vec3 {
+        self.rotation().inverse() * (world - self.position)
+    }
+
+    pub fn assigned_berth(&self) -> &'static Berth {
+        &self.kind.berths()[self.berth]
+    }
+
+    pub fn approach(&self, berth: usize) -> Vec3 {
+        self.world(self.kind.berths()[berth].approach)
+    }
+
+    pub fn rest(&self, berth: usize) -> Vec3 {
+        self.world(self.kind.berths()[berth].rest)
+    }
+
+    /// The closest berth for this class and the distance to its approach point.
+    pub fn nearest_berth(&self, class: ShipClassId, from: Vec3) -> Option<(usize, f32)> {
+        (0..self.kind.berths().len())
+            .filter(|&berth| self.kind.berths()[berth].class == class)
+            .map(|berth| (berth, self.approach(berth).distance(from)))
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+    }
+
+    /// Whether the straight line from `from` to `to` stays outside the hull.
+    fn clear_line(&self, from: Vec3, to: Vec3) -> bool {
+        let (from, to) = (self.local(from), self.local(to));
+        (0..=40).all(|step| {
+            let p = from.lerp(to, step as f32 / 40.0);
+            self.kind
+                .hull()
+                .iter()
+                .all(|(min, max)| p.cmple(*min).any() || p.cmpge(*max).any())
+        })
+    }
+
+    /// Whether the guidance can take over from here.  The Amboss guides around
+    /// its own hull, the station only along a free line.
+    fn captures(&self, from: Vec3) -> bool {
+        let approach = self.approach(self.berth);
+        approach.distance(from) <= GUIDE_CAPTURE_RANGE
+            && (self.kind == DockKind::Amboss || self.clear_line(from, approach))
+    }
+
+    /// Next point towards the approach point that does not lead through the hull.
+    fn route(&self, from: Vec3) -> Vec3 {
+        let goal = self.assigned_berth().approach;
+        let p = self.local(from);
+        if self.kind != DockKind::Amboss || p.y >= goal.y - 0.5 {
+            return self.world(goal);
+        }
+        // Below the Amboss: first out past the flank, then up.
+        if p.x.abs() < 44.0 && p.y < 12.0 && p.z.abs() < 100.0 {
+            let side = if p.x < 0.0 { -45.0 } else { 45.0 };
+            return self.world(Vec3::new(side, p.y, p.z));
+        }
+        self.world(Vec3::new(p.x, goal.y, p.z))
+    }
+}
+
+/// The docks around one player ship, tracked on that ship.
+#[derive(Component, Debug, Clone, PartialEq, Default)]
+pub struct Docks {
+    pub sites: Vec<DockSite>,
+}
+
+impl Docks {
+    /// The dock a manoeuvre is running with.
+    pub fn active(&self) -> Option<&DockSite> {
+        self.sites.iter().find(|site| site.phase != DockPhase::Free)
+    }
+
+    pub fn in_berth(&self) -> bool {
+        self.active().is_some_and(|site| site.phase.in_berth())
+    }
+
+    /// The free dock and berth whose approach point is closest.
+    pub fn nearest(
+        &self,
+        class: ShipClassId,
+        sector: u32,
+        from: Vec3,
+    ) -> Option<(usize, usize, f32)> {
+        self.sites
+            .iter()
+            .enumerate()
+            .filter(|(_, site)| site.sector == sector)
+            .filter_map(|(index, site)| {
+                site.nearest_berth(class, from)
+                    .map(|(berth, distance)| (index, berth, distance))
+            })
+            .min_by(|a, b| a.2.total_cmp(&b.2))
+    }
+}
+
+/// Add a dock at `position` for `ship` in the current sector.
+pub fn spawn_dock(world: &mut World, ship: Entity, kind: DockKind, position: Vec3) {
+    let site = DockSite::new(kind, world.resource::<TestSector>().id, position);
+    match world.get_mut::<Docks>(ship) {
+        Some(mut docks) => docks.sites.push(site),
+        None => {
+            world.entity_mut(ship).insert(Docks { sites: vec![site] });
+        }
+    }
+}
+
+/// Handle `E`.  Returns `true` if the request was meant for a dock.
+pub(crate) fn request_dock(world: &mut World, ship: Entity) -> bool {
+    let Some(sector) = world.get_resource::<TestSector>().map(|sector| sector.id) else {
+        return false;
+    };
+    let Some(class) = world.get::<ShipState>(ship).map(|state| state.class.id) else {
+        return false;
+    };
+    let allowed = world.get::<DockedTo>(ship).is_none()
+        && world.get::<EscapePodEjected>(ship).is_none()
+        && !world
+            .get::<DetachedContainers>(ship)
+            .is_some_and(|out| out.recall)
+        && !world.get::<SalvagePod>(ship).is_some_and(|pod| pod.recall);
+    let Some(position) = world.get::<Position>(ship).map(|position| position.0) else {
+        return false;
+    };
+    let Some(mut docks) = world.get_mut::<Docks>(ship) else {
+        return false;
+    };
+    let active = docks
+        .sites
+        .iter()
+        .position(|site| site.sector == sector && site.phase != DockPhase::Free);
+    let Some(active) = active else {
+        let Some((site, berth, distance)) = docks.nearest(class, sector, position) else {
+            return false;
+        };
+        if !allowed || distance > GUIDE_REQUEST_RANGE {
+            return false;
+        }
+        let site = &mut docks.sites[site];
+        site.berth = berth;
+        site.phase = DockPhase::Assigned;
+        return true;
+    };
+    let site = &mut docks.sites[active];
+    match site.phase {
+        DockPhase::Assigned | DockPhase::Aligning => site.phase = DockPhase::Free,
+        // Close to the berth the manoeuvre is finished.
+        DockPhase::Entering if site.rest(site.berth).distance(position) > CLEAR_DISTANCE => {
+            site.phase = DockPhase::Leaving;
+        }
+        DockPhase::Docked => site.phase = DockPhase::Leaving,
+        DockPhase::Free | DockPhase::Entering | DockPhase::Leaving => {}
+    }
+    true
+}
+
+fn towards(value: &mut f32, target: f32, step: f32) {
+    *value += (target - *value).clamp(-step, step);
+}
+
+/// One tick of the docks.  Returns `true` while they, not the pilot, move the ship.
+pub(crate) fn fly_dock(world: &mut World, ship: Entity, delta: f32) -> bool {
+    let Some(sector) = world.get_resource::<TestSector>().map(|sector| sector.id) else {
+        return false;
+    };
+    let ejected = world.get::<EscapePodEjected>(ship).is_some();
+    let (Some(mut docks), Some(position), Some(heading)) = (
+        world.get::<Docks>(ship).cloned(),
+        world.get::<Position>(ship).map(|position| position.0),
+        world.get::<Heading>(ship).copied(),
+    ) else {
+        return false;
+    };
+    let mut moves = None;
+    for (index, site) in docks.sites.iter_mut().enumerate() {
+        if site.sector != sector {
+            continue;
+        }
+        if ejected {
+            site.phase = DockPhase::Free;
+        }
+        let berth = site.assigned_berth();
+        let open = matches!(
+            site.phase,
+            DockPhase::Assigned | DockPhase::Aligning | DockPhase::Entering | DockPhase::Leaving
+        );
+        for (door, opening) in site.doors.iter_mut().enumerate() {
+            let target = if open && berth.door == Some(door) {
+                1.0
+            } else {
+                0.0
+            };
+            towards(opening, target, delta / DOOR_SECONDS);
+        }
+        let clamped = site.phase == DockPhase::Docked && berth.clamps;
+        towards(
+            &mut site.reach,
+            if clamped { 1.0 } else { 0.0 },
+            delta / CLAMP_SECONDS,
+        );
+        if site.phase == DockPhase::Assigned && site.captures(position) {
+            site.phase = DockPhase::Aligning;
+            site.speed = 0.0;
+        }
+        if site.phase.guided() || site.phase == DockPhase::Docked {
+            moves = Some(index);
+        } else {
+            site.speed = 0.0;
+        }
+    }
+    let Some(active) = moves else {
+        world.entity_mut(ship).insert(docks);
+        return false;
+    };
+    let site = &mut docks.sites[active];
+    let berth = site.assigned_berth();
+    // Doors open and clamps let go before the ship moves.
+    let doors_open = berth.door.is_none_or(|door| site.doors[door] >= 1.0);
+    let goal = match site.phase {
+        DockPhase::Aligning => site.route(position),
+        DockPhase::Entering | DockPhase::Docked => site.rest(site.berth),
+        DockPhase::Leaving if !doors_open || site.reach > 0.0 => position,
+        _ => site.approach(site.berth),
+    };
+    let distance = position.distance(goal);
+    let previous = site.speed;
+    let limit = (2.0 * GUIDE_ACCELERATION * distance)
+        .sqrt()
+        .clamp(0.5, GUIDE_SPEED);
+    site.speed = (site.speed + GUIDE_ACCELERATION * delta).min(limit);
+    let direction = (goal - position).normalize_or_zero();
+    let arrived = distance <= site.speed * delta;
+    let next = if arrived {
+        goal
+    } else {
+        position + direction * site.speed * delta
+    };
+
+    let target_yaw = (site.yaw + berth.yaw).rem_euclid(core::f32::consts::TAU);
+    let level = Quat::from_rotation_y(target_yaw);
+    let rotation = heading.rotation();
+    let angle = rotation.angle_between(level);
+    let turned = if angle <= ALIGN_RATE * delta {
+        level
+    } else {
+        rotation.slerp(level, ALIGN_RATE * delta / angle)
+    };
+    let aligned = turned == level;
+    let next_heading = if aligned {
+        Heading::new(target_yaw, 0.0)
+    } else {
+        let (yaw, pitch, roll) = turned.to_euler(EulerRot::YXZ);
+        Heading {
+            yaw: yaw.rem_euclid(core::f32::consts::TAU),
+            pitch,
+            roll,
+        }
+    };
+
+    // Thrust for presentation, in the ship's frame; braking fires against travel.
+    let local = turned.inverse() * direction;
+    let sign = if site.speed < previous { -1.0 } else { 1.0 };
+    let thrust = if arrived {
+        Vec3::ZERO
+    } else {
+        Vec3::new(local.x, local.y, -local.z) * sign
+    };
+    let velocity = if arrived {
+        Vec3::ZERO
+    } else {
+        direction * site.speed
+    };
+    if arrived {
+        site.speed = 0.0;
+    }
+    let mut hand_over = false;
+    match site.phase {
+        DockPhase::Aligning
+            if aligned && doors_open && next.distance(site.approach(site.berth)) < 0.05 =>
+        {
+            site.phase = DockPhase::Entering;
+        }
+        DockPhase::Entering if arrived => {
+            site.phase = DockPhase::Docked;
+            hand_over = true;
+        }
+        DockPhase::Leaving
+            if arrived
+                && doors_open
+                && site.reach <= 0.0
+                && next.distance(site.approach(site.berth)) < 0.05 =>
+        {
+            site.phase = DockPhase::Free;
+        }
+        _ => {}
+    }
+    // A recovered pod is handed over to the dock.
+    if hand_over
+        && world
+            .get::<SalvagePod>(ship)
+            .is_some_and(|pod| pod.mounted.is_some())
+    {
+        world.entity_mut(ship).remove::<SalvagePod>();
+    }
+
+    world.entity_mut(ship).insert((
+        docks,
+        Position(next),
+        Velocity(velocity),
+        next_heading,
+        ThrusterState {
+            thrust,
+            ..ThrusterState::default()
+        },
+    ));
+    true
+}
+
+/// Keep a free ship out of the hulls.
+pub(crate) fn resolve_dock_collisions(world: &mut World) {
+    let Some((sector, ship)) = world.get_resource::<TestSector>().map(|s| (s.id, s.player)) else {
+        return;
+    };
+    let Some(docks) = world.get::<Docks>(ship).cloned() else {
+        return;
+    };
+    if docks
+        .active()
+        .is_some_and(|site| site.phase != DockPhase::Assigned)
+    {
+        return;
+    }
+    for site in docks.sites.iter().filter(|site| site.sector == sector) {
+        for &(min, max) in site.kind.hull() {
+            let Some(position) = world.get::<Position>(ship).map(|position| position.0) else {
+                return;
+            };
+            let p = site.local(position);
+            if p.cmple(min).any() || p.cmpge(max).any() {
+                continue;
+            }
+            // Out through the nearest face.
+            let (axis, value) = (0..3)
+                .flat_map(|axis| [(axis, min[axis]), (axis, max[axis])])
+                .min_by(|a, b| (p[a.0] - a.1).abs().total_cmp(&(p[b.0] - b.1).abs()))
+                .expect("six faces");
+            let mut out = p;
+            out[axis] = value;
+            if let Some(mut position) = world.get_mut::<Position>(ship) {
+                position.0 = site.world(out);
+            }
+            if let Some(mut velocity) = world.get_mut::<Velocity>(ship) {
+                let mut local = site.rotation().inverse() * velocity.0;
+                local[axis] = 0.0;
+                velocity.0 = site.rotation() * local;
+            }
+        }
+    }
+}

@@ -292,7 +292,7 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         if let Some(c) = loaded.get::<navpoint_simulation::DetachedContainers>(old) {
             live.entity_mut(new).insert(c.clone());
         }
-        if let Some(c) = loaded.get::<navpoint_simulation::CarrierDock>(old) {
+        if let Some(c) = loaded.get::<navpoint_simulation::Docks>(old) {
             live.entity_mut(new).insert(c.clone());
         }
         if let Some(c) = loaded.get::<navpoint_simulation::SalvagePod>(old) {

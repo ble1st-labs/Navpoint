@@ -168,7 +168,11 @@ fn initialize_sector(world: &mut World) {
     {
         navpoint_simulation::spawn_salvage_pod(world, player, at + Vec3::new(24.0, -2.0, 0.0));
         // The dock ship waits off the starboard side (§4.14).
-        navpoint_simulation::spawn_carrier(world, player, at + Vec3::new(130.0, -20.0, 20.0));
+        let amboss = navpoint_simulation::DockKind::Amboss;
+        navpoint_simulation::spawn_dock(world, player, amboss, at + Vec3::new(130.0, -20.0, 20.0));
+        // The salvage station lies to port, its arm towards the start (§4.15).
+        let salvage = navpoint_simulation::DockKind::Salvage;
+        navpoint_simulation::spawn_dock(world, player, salvage, Vec3::new(-480.0, 0.0, 140.0));
     }
     // 3 stationary test ships ahead of the Scout spawn (-180, 0, 140) so
     // 360° shield absorption, collapse, recharge, and turret fire can be tested.

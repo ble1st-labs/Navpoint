@@ -672,8 +672,102 @@ def werft(s: Ship):
                  ((0, 0, 56), (44, 16, 42))])
 
 
+def salvage_station(s: Ship):
+    """Bergungsstation (design.md §4.15): core tower, hangar deck with two bays
+    in front, dock arm to +X, scrap cage to -X.  Mirrored in
+    crates/simulation/src/carrier.rs and crates/game/src/carrier.rs."""
+    detail = s.lod == "LOD0"
+    fine = s.lod != "LOD2"
+    # Core tower with control ring and antennas.
+    s.cyl("Core", (0.0, 2.5, 0.0), 16.0, 85.0, "hull", axis="Y", segments=8)
+    for y in (-30.0, 10.0, 40.0):
+        s.cyl("CoreBand", (0.0, y, 0.0), 16.5, 1.6, "second", axis="Y", segments=8)
+    s.cyl("ControlRing", (0.0, 31.5, 0.0), 16.6, 3.0, "canopy", axis="Y", segments=8)
+    s.cyl("Crown", (0.0, 46.0, 0.0), 11.0, 3.0, "second", axis="Y", segments=8)
+    for x, z, top in ((-5.0, 3.0, 65.0), (4.0, -4.0, 58.0)):
+        s.between("Antenna", (x, 46.0, z), (x, top, z), 0.4)
+    for side in (-1, 1):
+        s.box("WindowSpine", (side * 15.6, -8.0, 0.0), (1.0, 64.0, 7.0), "second")
+        if fine:
+            for level in range(-12, 10):
+                if level % 5:
+                    s.window_row(side * 16.16, -8.0 + level * DECK, -2.6, 2.6, side, skip=9)
+    # Hangar deck: the two bays have exactly the Amboss dimensions.
+    s.box("DeckFloor", (0.0, -8.5, -43.0), (104.0, 7.0, 54.0), "second")
+    for z, depth in ((-67.0, 6.0), (-21.0, 10.0)):
+        s.box("DeckWall", (0.0, -0.05, z), (104.0, 9.9, depth), "hull")
+    for x, width in ((0.0, 21.0), (-46.75, 10.5), (46.75, 10.5)):
+        s.box("DeckWall", (x, -0.05, -45.0), (width, 9.9, 38.0), "hull")
+    for z in (-64.9, -25.1):
+        s.box("Track", (0.0, 4.9, z), (105.0, 0.7, 1.4), "dark")
+    for c in (-26.0, 26.0):
+        for z in (-64.2, -25.8):
+            s.box("BayRim", (c, 4.4, z), (31.0, 1.0, 0.4), "accent")
+        s.box("Cradle", (c, -4.6, -44.0), (9.0, 0.8, 12.0), "dark")
+        if fine:
+            for side in (-1, 1):
+                s.box("GuideStripe", (c + side * 13.6, -4.9, -45.0), (0.5, 0.12, 34.0), "accent")
+                for z in (-15.0, -5.0, 5.0, 15.0):
+                    s.box("BayLamp", (c + side * 15.42, 1.0, -45.0 + z), (0.2, 0.6, 3.0), "window")
+                    s.box("FloorLamp", (c + side * 9.0, -4.88, -45.0 + z), (0.8, 0.12, 0.8), "window")
+    for side in (-1, 1):
+        for y in (-8.0, 1.0):
+            s.window_row(side * 52.06, y, -66.0, -20.0, side, skip=4)
+        s.box("DeckStripe", (side * 52.06, -3.6, -43.0), (0.2, 1.4, 52.0), "accent")
+    # Tractor projector between the bays, on the front edge of the deck.
+    s.cyl("ProjectorRim", (0.0, 5.0, -68.0), 2.9, 0.24, "accent", axis="Y", segments=8)
+    s.cyl("ProjectorSocket", (0.0, 5.1, -68.0), 2.2, 0.28, "dark", axis="Y", segments=8)
+    # Dock arm: four chords with struts and guide lights.
+    for y in (-3.4, 3.4):
+        for z in (6.6, 13.4):
+            s.box("ArmChord", (98.0, y, z), (164.0, 1.2, 1.2), "second")
+    for i in range(13):
+        x = 18.0 + i * 13.5
+        s.box("ArmFrame", (x, 0.0, 10.0), (1.4, 8.0, 8.0), "hull")
+        if fine and i < 12:
+            s.between("ArmBrace", (x, -3.4, 13.4), (x + 13.5, 3.4, 13.4), 0.45)
+            s.between("ArmBrace", (x, 3.4, 6.6), (x + 13.5, -3.4, 6.6), 0.45)
+        if fine:
+            s.box("ArmLight", (x, 4.3, 10.0), (0.9, 0.5, 0.9), "engine")
+    s.box("ArmEnd", (180.0, 0.0, 10.0), (3.0, 9.0, 9.0), "accent")
+    # Clamp mounts and the airlock collar on the berth side; the moving parts
+    # are drawn by the game.
+    for x in (46.0, 164.0):
+        s.box("ClampMount", (x, 0.0, 14.2), (5.0, 7.0, 1.4), "dark")
+    s.cyl("AirlockCollar", (156.0, -2.0, 14.0), 3.2, 1.0, "accent", segments=8)
+    # Nose coupling for small craft on the front side.
+    s.cyl("Coupling", (150.0, 0.0, 4.4), 1.6, 3.4, "dark", segments=8)
+    s.cyl("CouplingRim", (150.0, 0.0, 2.8), 2.2, 0.5, "accent", segments=8)
+    # Scrap cage with a few wrecked hull pieces.
+    for y in (-15.0, 15.0):
+        for z in (-10.0, 30.0):
+            s.box("CageRail", (-50.0, y, z), (60.0, 1.2, 1.2), "dark")
+    for x in (-80.0, -60.0, -40.0, -20.0):
+        for z in (-10.0, 30.0):
+            s.box("CagePost", (x, 0.0, z), (1.2, 30.0, 1.2), "dark")
+        for y in (-15.0, 15.0):
+            s.box("CageBar", (x, y, 10.0), (1.2, 1.2, 40.0), "dark")
+    s.box("CageBoom", (-18.0, 0.0, 10.0), (6.0, 6.0, 10.0), "second")
+    s.box("Wreck", (-64.0, -6.0, 6.0), (16.0, 7.0, 11.0), "ore", rotation=Matrix.Rotation(0.5, 4, 'Y') @ Matrix.Rotation(0.3, 4, 'X'))
+    s.box("Wreck", (-44.0, 2.0, 18.0), (11.0, 5.0, 8.0), "second", rotation=Matrix.Rotation(0.6, 4, 'Z') @ Matrix.Rotation(0.8, 4, 'X'))
+    if fine:
+        s.cyl("Wreck", (-34.0, -7.0, 2.0), 3.2, 12.0, "ore", axis="X", segments=8)
+    # Grabber arm from the core reaching over the cage.
+    s.between("Grabber", (-8.0, 47.0, 4.0), (-40.0, 62.0, 10.0), 1.6, "second")
+    s.between("Grabber", (-40.0, 62.0, 10.0), (-54.0, 30.0, 10.0), 1.2, "second")
+    s.cyl("GrabberJoint", (-40.0, 62.0, 10.0), 2.6, 4.0, "accent", segments=8)
+    for dx, dz in ((-3.0, 0.0), (3.0, 0.0), (0.0, -3.0), (0.0, 3.0)):
+        s.between("Claw", (-54.0, 30.0, 10.0), (-54.0 + dx, 23.0, 10.0 + dz), 0.5)
+    if detail:
+        for x in (-34.0, -17.0, 17.0, 34.0):
+            s.box("DeckPlate", (x, 5.0, -21.0), (10.0, 0.3, 7.0), "second")
+    s.collision([((0, 2.5, 0), (30, 85, 30)), ((0, -8.5, -43), (104, 7, 54)), ((98, 0, 10), (166, 8, 8)),
+                 ((-50, 0, 10), (62, 31, 41))])
+
+
 SHIPS = {
     "werft": ("ship.concept.01.werft", "construction_ships", "#D9A521", werft, None),
+    "salvage_station": ("station.salvage", "stations", "#3F9E6B", salvage_station, None),
     "blast_door": ("part.v3.blast_door", "construction_ships", "#D9A521", blast_door, None),
     "scout": ("ship.m2.scout", "scout_capsule", "#2E86AB", scout, "SCOUT_HARDPOINTS"),
     "miner": ("ship.concept.11.schuerfer", "mining_capsule", "#E5831F", miner, "MINER_HARDPOINTS"),
