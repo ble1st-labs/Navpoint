@@ -27,20 +27,20 @@
     "total_escape_seats": 32,
     "max_crew": 24,
     "origin": [
-      -5.4,
-      10.53,
-      -35.1
+      -16.146,
+      4.86,
+      -59.94
     ],
     "origins": [
       [
-        -5.4,
-        10.53,
-        -35.1
+        -16.146,
+        4.86,
+        -59.94
       ],
       [
-        5.4,
-        10.53,
-        -35.1
+        16.146,
+        4.86,
+        -59.94
       ]
     ],
     "anchor_direction": [
@@ -49,16 +49,16 @@
       -1.0
     ],
     "preliminary_separation_direction": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ]
   },
   "capsule_review": {
     "anchor_id": "escape_capsule",
     "separation_direction": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ],
     "travel": 16.0,
@@ -191,8 +191,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -11.88,
-        10.611,
+        -24.3,
+        1.215,
         1.35
       ],
       "local_direction": [
@@ -203,8 +203,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -244,8 +244,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        11.88,
-        10.611,
+        24.3,
+        1.215,
         1.35
       ],
       "local_direction": [
@@ -256,8 +256,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -686,15 +686,15 @@
           -1.0
         ],
         "local_position": [
-          -5.4,
-          10.53,
-          -35.1
+          -16.146,
+          4.86,
+          -59.94
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -702,8 +702,8 @@
           "debug_label": "E0",
           "debug_material": "debug_fixed",
           "separation_direction": [
+            -1.0,
             0.0,
-            1.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -721,15 +721,15 @@
           -1.0
         ],
         "local_position": [
-          5.4,
-          10.53,
-          -35.1
+          16.146,
+          4.86,
+          -59.94
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          -0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -737,8 +737,8 @@
           "debug_label": "E1",
           "debug_material": "debug_fixed",
           "separation_direction": [
-            0.0,
             1.0,
+            0.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -801,12 +801,12 @@
           -0.168,
           0.0
         ],
-        "radius": 2.89,
+        "radius": 2.722,
         "depth": 1.142,
         "axis": "Y",
         "segments": 12,
         "targets": [
-          "HULL__CargoCar_1"
+          "HULL__CargoPodPort_1"
         ],
         "lods": [
           "LOD0",
@@ -823,12 +823,12 @@
           -0.168,
           0.0
         ],
-        "radius": 2.89,
+        "radius": 2.722,
         "depth": 1.142,
         "axis": "Y",
         "segments": 12,
         "targets": [
-          "HULL__CargoCar_1"
+          "HULL__CargoPodStbd_1"
         ],
         "lods": [
           "LOD0",
@@ -871,7 +871,6 @@
           }
         ],
         "targets": [
-          "HULL__CargoCar_0",
           "HULL__MainBody"
         ],
         "lods": [
@@ -915,7 +914,6 @@
           }
         ],
         "targets": [
-          "HULL__CargoCar_0",
           "HULL__MainBody"
         ],
         "lods": [

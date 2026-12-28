@@ -150,6 +150,7 @@ pub static STATION_DEFENSE_HARDPOINT: HardpointDefinition = HardpointDefinition 
     hardpoint_type: HardpointType::RotatingTurret,
     local_position: Vec3::new(0.0, 13.0, -6.0),
     local_direction: Vec3::NEG_Z,
+    local_up: Vec3::Y,
     accepted_module_types: DEFENSE_TYPES,
     accepted_sizes: MEDIUM_LARGE,
     accepted_weapon_ids: TURRET_WEAPON_IDS,

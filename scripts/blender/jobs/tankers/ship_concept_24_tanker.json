@@ -191,8 +191,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -17.01,
-        9.585,
+        -26.865,
+        0.324,
         1.35
       ],
       "local_direction": [
@@ -203,8 +203,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -244,8 +244,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        17.01,
-        9.585,
+        26.865,
+        0.324,
         1.35
       ],
       "local_direction": [
@@ -256,8 +256,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -506,7 +506,7 @@
     }
   ],
   "design_notes": [
-    "Individuelles Design (B - Bogenpanzer, Maßstab 2.7x -> 156.6u): 58u Flotten-Versorger mit integrierter Bugbrücke, Pfeil-Wirbelsäule und zwei langen Tankröhren.",
+    "Individuelles Design (B - Bogenpanzer, Maßstab 2.7x -> 156.6u): 58u Flotten-Versorger mit integrierter Bugbrücke, Pfeil-Wirbelsäule, zwei Tankröhren und 90°-Seitenturrets.",
     "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
     "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
   ],
@@ -695,12 +695,12 @@
           -0.168,
           0.0
         ],
-        "radius": 2.621,
+        "radius": 2.486,
         "depth": 1.142,
         "axis": "Y",
         "segments": 12,
         "targets": [
-          "HULL__TurretDeckPort"
+          "HULL__TransferShoulderPort"
         ],
         "lods": [
           "LOD0",
@@ -717,12 +717,12 @@
           -0.168,
           0.0
         ],
-        "radius": 2.621,
+        "radius": 2.486,
         "depth": 1.142,
         "axis": "Y",
         "segments": 12,
         "targets": [
-          "HULL__TurretDeckStbd"
+          "HULL__TransferShoulderStbd"
         ],
         "lods": [
           "LOD0",

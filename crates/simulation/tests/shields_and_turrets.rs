@@ -324,3 +324,117 @@ fn standard_dorsal_turret_is_blocked_by_own_stern_fins_and_bridge_but_clear_abov
             .is_some()
     );
 }
+
+#[test]
+fn hauler_side_mounted_90_deg_turrets_cover_ventral_hemisphere_without_crossing_hull() {
+    let dorsal_def = &HAULER_HARDPOINTS[0]; // +Y
+    let port_def = &HAULER_HARDPOINTS[1]; // -X (90° port hull wall)
+    let stbd_def = &HAULER_HARDPOINTS[2]; // +X (90° starboard hull wall)
+    assert_eq!(dorsal_def.local_up, Vec3::Y);
+    assert_eq!(port_def.local_up, Vec3::NEG_X);
+    assert_eq!(stbd_def.local_up, Vec3::X);
+
+    let owner = Entity::from_bits(20);
+    let target = Entity::from_bits(21);
+    let make_ctx = |def: &'static HardpointDefinition, idx: usize, pos: Vec3| WeaponContext {
+        source: WeaponSource::Ship,
+        owner,
+        hardpoint_index: idx,
+        owner_position: Vec3::ZERO,
+        heading: Heading::new(0.0, 0.0),
+        definition: def,
+        weapon: &TURRET_PULSE_WEAPON,
+        module_active: true,
+        owner_docked: false,
+        target_position: Some(pos),
+        target_damageable: true,
+        self_occlusion_boxes: HAULER_SHIP_CLASS.self_occlusion_boxes,
+        fixed_delta_seconds: FIXED_DELTA_SECONDS,
+    };
+
+    // Target directly below the port belly (-Y): dorsal turret cannot depress below deck,
+    // starboard turret is blocked by its own hull (+X outward), while the 90° port turret
+    // fires cleanly straight down into the ventral hemisphere!
+    let below_port = Vec3::new(-45.0, -90.0, 3.9);
+    let mut dorsal_state = HardpointInstance::new(0, dorsal_def);
+    dorsal_state.enabled = true;
+    dorsal_state.triggered = true;
+    dorsal_state.target = Some(target);
+    dorsal_state.ammo = TURRET_PULSE_WEAPON.ammo_capacity;
+    dorsal_state.charge = TURRET_PULSE_WEAPON.required_charge_energy();
+    assert_eq!(
+        solve_weapon(&mut dorsal_state, &make_ctx(dorsal_def, 0, below_port)).blocked,
+        Some(FireBlockReason::OutsideArc)
+    );
+
+    let mut stbd_state = HardpointInstance::new(2, stbd_def);
+    stbd_state.enabled = true;
+    stbd_state.triggered = true;
+    stbd_state.target = Some(target);
+    stbd_state.ammo = TURRET_PULSE_WEAPON.ammo_capacity;
+    stbd_state.charge = TURRET_PULSE_WEAPON.required_charge_energy();
+    assert_eq!(
+        solve_weapon(&mut stbd_state, &make_ctx(stbd_def, 2, below_port)).blocked,
+        Some(FireBlockReason::OutsideArc)
+    );
+
+    let mut port_state = HardpointInstance::new(1, port_def);
+    port_state.enabled = true;
+    port_state.triggered = true;
+    port_state.target = Some(target);
+    port_state.ammo = TURRET_PULSE_WEAPON.ammo_capacity;
+    port_state.charge = TURRET_PULSE_WEAPON.required_charge_energy();
+    port_state.aim_direction = (below_port - port_def.local_position).normalize();
+    let port_res = solve_weapon(&mut port_state, &make_ctx(port_def, 1, below_port));
+    assert!(
+        port_res.shot.is_some(),
+        "90° port side turret must fire cleanly into ventral (-Y) hemisphere: {:?}",
+        port_res.blocked
+    );
+
+    // Symmetric check on starboard ventral target!
+    let below_stbd = Vec3::new(45.0, -90.0, 3.9);
+    stbd_state.aim_direction = (below_stbd - stbd_def.local_position).normalize();
+    let stbd_res = solve_weapon(&mut stbd_state, &make_ctx(stbd_def, 2, below_stbd));
+    assert!(
+        stbd_res.shot.is_some(),
+        "90° starboard side turret must fire cleanly into ventral (-Y) hemisphere: {:?}",
+        stbd_res.blocked
+    );
+}
+
+#[test]
+fn scout_dorsal_turret_is_blocked_by_own_stern_tail_fin() {
+    let turret_def = &SCOUT_HARDPOINTS[1]; // (0, 1.55, 6.0)
+    let owner = Entity::from_bits(30);
+    let target = Entity::from_bits(31);
+    let behind_fin = Vec3::new(0.0, 2.2, 80.0);
+
+    let mut state = HardpointInstance::new(1, turret_def);
+    state.enabled = true;
+    state.triggered = true;
+    state.target = Some(target);
+    state.ammo = TURRET_PULSE_WEAPON.ammo_capacity;
+    state.charge = TURRET_PULSE_WEAPON.required_charge_energy();
+    state.aim_direction = (behind_fin - turret_def.local_position).normalize();
+
+    let ctx = WeaponContext {
+        source: WeaponSource::Ship,
+        owner,
+        hardpoint_index: 1,
+        owner_position: Vec3::ZERO,
+        heading: Heading::new(0.0, 0.0),
+        definition: turret_def,
+        weapon: &TURRET_PULSE_WEAPON,
+        module_active: true,
+        owner_docked: false,
+        target_position: Some(behind_fin),
+        target_damageable: true,
+        self_occlusion_boxes: SCOUT_SHIP_CLASS.self_occlusion_boxes,
+        fixed_delta_seconds: FIXED_DELTA_SECONDS,
+    };
+    assert_eq!(
+        solve_weapon(&mut state, &ctx).blocked,
+        Some(FireBlockReason::SelfOccluded)
+    );
+}

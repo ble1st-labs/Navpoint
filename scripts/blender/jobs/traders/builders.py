@@ -23,8 +23,8 @@ def build_karawane_07(ctx):
     # Hull sweeps smoothly up at bow (T0 Y=4.98 at Z=-22.5) and aft (T1 Y=5.58 at Z=24.5)!
     hull = [
         fc.st(-29.6, -2.2, 2.8, 3.6, chamfer=0.85),
-        fc.st(-25.0, belly, 4.98, 5.4, chamfer=1.15),  # integrated bow cab + T0 deck
-        fc.st(-19.5, belly, 4.98, 6.2, chamfer=1.25),
+        fc.st(-25.2, belly, 4.98, 6.0, chamfer=1.00),  # integrated bow cab + T0 deck + flat ±X wall for 2x side pods
+        fc.st(-19.2, belly, 4.98, 6.0, chamfer=1.00),
         fc.st(-17.0, belly, 3.65, 6.4, chamfer=1.25),
         fc.st(18.0, belly, 3.65, 6.4, chamfer=1.25),
         fc.st(21.2, belly, 5.58, 6.0, chamfer=1.20),   # integrated aft command crest + T1 deck
@@ -44,7 +44,7 @@ def build_karawane_07(ctx):
             fc.loft(ctx, lod, f"HULL__CargoCar_{idx}", car, mat="sand", bevel=0.05)
             for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
                 fc.box(ctx, lod, f"HULL__CargoPod{tag}_{idx}", (side * 7.9, 0.45, zc), (2.2, 4.2, 7.8), mat="rust", bevel=0.04)
-                if lod != "LOD2":
+                if lod != "LOD2" and idx != 1:
                     fc.box(ctx, lod, f"HULL__PodStrap{tag}_{idx}", (side * 8.1, 0.45, zc), (2.4, 4.5, 1.2), mat="dark_steel")
             if idx < 2:
                 fc.box(ctx, lod, f"HULL__CouplerRing_{idx}", (0.0, 0.45, zc + 6.75), (12.8, 5.4, 2.1), mat="red", bevel=0.04)
@@ -67,7 +67,9 @@ def build_kontor_08(ctx):
     # Integrated rising aft bridge (sweeps from Z=5.5 up to flush T0 deck at Y=6.88, Z=10..19!).
     hull = [
         fc.st(-21.8, -1.8, 1.8, 3.2, chamfer=0.8),
-        fc.st(-16.0, belly, 2.55, 6.2, chamfer=1.15),
+        fc.st(-16.5, belly, 3.28, 6.0, chamfer=1.10),  # elevated bow T1 defense deck
+        fc.st(-10.5, belly, 3.28, 6.2, chamfer=1.10),
+        fc.st(-7.5, belly, 2.65, 6.5, chamfer=1.2),
         fc.st(4.5, belly, 2.65, 6.6, chamfer=1.2),
         fc.st(9.5, belly, 6.88, 5.8, chamfer=1.25),   # sweeping integrated aft bridge glacis
         fc.st(19.2, belly, 6.88, 5.6, chamfer=1.20),  # flush T0 roof deck
@@ -77,20 +79,20 @@ def build_kontor_08(ctx):
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="utility", bevel=0.07)
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 6.2, 9.2, 4.55, 6.45, 3.2, 3.8, glass_mat="sensor", brow_mat="signal")
 
-        # Forward working deck container holds + ribbed yellow bumper curbs + closed crane arch.
+        # Forward working deck container holds + slimmer aft-shifted crane arch for cleaner T1 firing arc!
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.loft(ctx, lod, f"HULL__CargoHold{tag}", [
                 fc.st(-14.5, 0.8, 3.05, 1.35, cx=side * 5.0, chamfer=0.32),
                 fc.st(-0.5, 0.8, 3.05, 1.45, cx=side * 5.0, chamfer=0.35),
             ], mat="signal", bevel=0.04)
             fc.loft(ctx, lod, f"HULL__CranePillar{tag}", [
-                fc.st(-4.2, 2.6, 6.2, 0.72, cx=side * 5.8, chamfer=0.22),
-                fc.st(-1.4, 2.6, 6.2, 0.72, cx=side * 5.8, chamfer=0.22),
+                fc.st(0.2, 2.6, 5.1, 0.58, cx=side * 5.8, chamfer=0.18),
+                fc.st(2.2, 2.6, 5.1, 0.58, cx=side * 5.8, chamfer=0.18),
             ], mat="signal", bevel=0.03)
             # Outer rub-rail fender along coastal tug hull.
             fc.box(ctx, lod, f"HULL__Fender{tag}", (side * 6.85, 0.2, -2.0), (0.95, 1.35, 24.0), mat="dark_steel", bevel=0.03)
-        fc.box(ctx, lod, "HULL__CraneBridge", (0.0, 5.95, -2.8), (13.0, 1.25, 2.5), mat="dark_steel", bevel=0.03)
-        fc.armor_ribs(ctx, lod, "HULL__DeckRib", 2.68, [-16.2, -9.0, -5.0, 0.5, 3.5], 3.4, thickness=0.25, depth=0.85, mat="dark_steel")
+        fc.box(ctx, lod, "HULL__CraneBridge", (0.0, 4.95, 1.2), (12.6, 0.85, 1.75), mat="dark_steel", bevel=0.03)
+        fc.armor_ribs(ctx, lod, "HULL__DeckRib", 2.68, [-6.5, -2.5, 3.5], 3.4, thickness=0.25, depth=0.85, mat="dark_steel")
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 6.2, 1.2, 11.0, 19.5, 1.0, 2.2, count=4, fin_mat="dark_steel", base_mat="signal")
 
         fc.shrouded_engine_pair(ctx, lod, 3.1, 0.4, 23.0, 1.85, 5.4, shroud_mat="utility", nozzle_mat="dark_steel", collar_mat="signal", glow_mat="engine", segments=12)

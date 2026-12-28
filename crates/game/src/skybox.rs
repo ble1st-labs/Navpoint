@@ -6,9 +6,9 @@
 
 use bevy::light::{NotShadowCaster, NotShadowReceiver};
 use bevy::prelude::*;
-use navpoint_simulation::{AMBER_SECTOR, ActiveSector, BLUE_SECTOR, HOME_SECTOR};
+use navpoint_simulation::{AMBER_SECTOR, ActiveSector, BLUE_SECTOR, HOME_SECTOR, SHOWROOM_SECTOR};
 
-const SKYBOX_RADIUS: f32 = 2200.0;
+const SKYBOX_RADIUS: f32 = 5000.0;
 
 #[derive(Component)]
 pub(crate) struct SectorSkyboxDome;
@@ -24,6 +24,7 @@ pub(crate) fn skybox_asset_path(sector_id: u32) -> &'static str {
         HOME_SECTOR => "skyboxes/planet_01_ring_amber.png",
         BLUE_SECTOR => "skyboxes/nebula_01_deep_blue.png",
         AMBER_SECTOR => "skyboxes/planet_02_terran_blue.png",
+        SHOWROOM_SECTOR => "skyboxes/nebula_07_cold_void.png",
         _ => "skyboxes/nebula_07_cold_void.png",
     }
 }
@@ -106,10 +107,14 @@ mod tests {
         let home = skybox_asset_path(HOME_SECTOR);
         let blue = skybox_asset_path(BLUE_SECTOR);
         let amber = skybox_asset_path(AMBER_SECTOR);
+        let showroom = skybox_asset_path(SHOWROOM_SECTOR);
         assert_ne!(home, blue);
         assert_ne!(home, amber);
         assert_ne!(blue, amber);
-        for rel in [home, blue, amber] {
+        assert_ne!(showroom, home);
+        assert_ne!(showroom, blue);
+        assert_ne!(showroom, amber);
+        for rel in [home, blue, amber, showroom] {
             let full = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
                 .join("../../assets/runtime")
                 .join(rel);

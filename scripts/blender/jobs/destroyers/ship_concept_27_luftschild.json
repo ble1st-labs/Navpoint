@@ -27,30 +27,30 @@
     "total_escape_seats": 64,
     "max_crew": 64,
     "origin": [
-      -7.5,
-      10.38,
-      55.8
+      -15.54,
+      14.55,
+      15.6
     ],
     "origins": [
       [
-        -7.5,
-        10.38,
-        55.8
+        -15.54,
+        14.55,
+        15.6
       ],
       [
-        7.5,
-        10.38,
-        55.8
+        15.54,
+        14.55,
+        15.6
       ],
       [
-        -11.4,
-        10.38,
-        73.5
+        -15.54,
+        14.55,
+        31.8
       ],
       [
-        11.4,
-        10.38,
-        73.5
+        15.54,
+        14.55,
+        31.8
       ]
     ],
     "anchor_direction": [
@@ -59,16 +59,16 @@
       -1.0
     ],
     "preliminary_separation_direction": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ]
   },
   "capsule_review": {
     "anchor_id": "escape_capsule",
     "separation_direction": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ],
     "travel": 16.0,
@@ -413,8 +413,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -26.4,
-        8.25,
+        -33.45,
+        0.45,
         12.0
       ],
       "local_direction": [
@@ -425,8 +425,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -466,8 +466,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        26.4,
-        8.25,
+        33.45,
+        0.45,
         12.0
       ],
       "local_direction": [
@@ -478,8 +478,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -519,8 +519,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -26.4,
-        8.25,
+        -33.45,
+        0.45,
         48.0
       ],
       "local_direction": [
@@ -531,8 +531,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -572,8 +572,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        26.4,
-        8.25,
+        33.45,
+        0.45,
         48.0
       ],
       "local_direction": [
@@ -584,8 +584,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -838,7 +838,7 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        31.95,
+        25.95,
         21.0
       ],
       "local_direction": [
@@ -940,7 +940,7 @@
     }
   ],
   "design_notes": [
-    "Individuelles Design (G - Gleitform, Maßstab 3.0x -> 216.0u): 72u Flächen-Luftabwehr-Zerstörer mit skulptierter AESA-Pyramide und langem Vorderdeck-VLS-Feld.",
+    "Individuelles Design (G - Gleitform, Maßstab 3.0x -> 216.0u): 72u Flächen-Luftabwehr-Zerstörer mit flachem Phased-Array-Radar, 4x +Y + 4x 90°-Seitenturrets und seitlichen Rettungskapseln.",
     "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
     "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
   ],
@@ -1014,15 +1014,15 @@
           -1.0
         ],
         "local_position": [
-          -7.5,
-          10.38,
-          55.8
+          -15.54,
+          14.55,
+          15.6
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -1030,8 +1030,8 @@
           "debug_label": "E0",
           "debug_material": "debug_fixed",
           "separation_direction": [
+            -1.0,
             0.0,
-            1.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -1049,15 +1049,15 @@
           -1.0
         ],
         "local_position": [
-          7.5,
-          10.38,
-          55.8
+          15.54,
+          14.55,
+          15.6
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          -0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -1065,8 +1065,8 @@
           "debug_label": "E1",
           "debug_material": "debug_fixed",
           "separation_direction": [
-            0.0,
             1.0,
+            0.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -1084,15 +1084,15 @@
           -1.0
         ],
         "local_position": [
-          -11.4,
-          10.38,
-          73.5
+          -15.54,
+          14.55,
+          31.8
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -1100,8 +1100,8 @@
           "debug_label": "E2",
           "debug_material": "debug_fixed",
           "separation_direction": [
+            -1.0,
             0.0,
-            1.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -1119,15 +1119,15 @@
           -1.0
         ],
         "local_position": [
-          11.4,
-          10.38,
-          73.5
+          15.54,
+          14.55,
+          31.8
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
           0.0,
-          0.0,
-          1.0
+          -0.70710678,
+          0.70710678
         ],
         "properties": {
           "anchor_type": "escape_capsule",
@@ -1135,8 +1135,8 @@
           "debug_label": "E3",
           "debug_material": "debug_fixed",
           "separation_direction": [
-            0.0,
             1.0,
+            0.0,
             0.0
           ],
           "separation_status": "preliminary_graybox_review_not_simulation",
@@ -1243,7 +1243,7 @@
           -0.18,
           0.0
         ],
-        "radius": 2.916,
+        "radius": 2.808,
         "depth": 1.224,
         "axis": "Y",
         "segments": 12,
@@ -1265,7 +1265,7 @@
           -0.18,
           0.0
         ],
-        "radius": 2.916,
+        "radius": 2.808,
         "depth": 1.224,
         "axis": "Y",
         "segments": 12,
@@ -1287,7 +1287,7 @@
           -0.18,
           0.0
         ],
-        "radius": 2.916,
+        "radius": 2.808,
         "depth": 1.224,
         "axis": "Y",
         "segments": 12,
@@ -1309,7 +1309,7 @@
           -0.18,
           0.0
         ],
-        "radius": 2.916,
+        "radius": 2.808,
         "depth": 1.224,
         "axis": "Y",
         "segments": 12,
@@ -1357,7 +1357,7 @@
           }
         ],
         "targets": [
-          "HULL__MainBody"
+          "HULL__AesaCitadel"
         ],
         "lods": [
           "LOD0",
@@ -1400,7 +1400,7 @@
           }
         ],
         "targets": [
-          "HULL__MainBody"
+          "HULL__AesaCitadel"
         ],
         "lods": [
           "LOD0",
@@ -1443,7 +1443,7 @@
           }
         ],
         "targets": [
-          "HULL__MainBody"
+          "HULL__AesaCitadel"
         ],
         "lods": [
           "LOD0",
@@ -1486,7 +1486,7 @@
           }
         ],
         "targets": [
-          "HULL__MainBody"
+          "HULL__AesaCitadel"
         ],
         "lods": [
           "LOD0",
@@ -1527,7 +1527,7 @@
     "budget": {
       "lod0_triangles": [
         900,
-        17100
+        17500
       ],
       "source": "design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew)"
     },

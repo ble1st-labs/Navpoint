@@ -255,18 +255,21 @@ pub fn firing_direction_local(
     }
 }
 
-/// Orthonormal rest frame for a hardpoint.  The returned tuple is
-/// `(right, up, forward)` in ship-local coordinates.  For the canonical -Z
-/// rest direction it is exactly `(+X, +Y, -Z)`; a rotated `local_direction`
-/// therefore cannot be accidentally treated as canonical -Z.
-pub fn hardpoint_rest_basis(rest_direction: Vec3) -> (Vec3, Vec3, Vec3) {
+/// Orthonormal rest frame for a hardpoint given a rest forward direction and an
+/// outward mount-normal (`up_hint`, e.g. `+Y` for dorsal decks or `±X` for 90°
+/// side-wall turrets).  The returned tuple is `(right, up, forward)` in
+/// ship-local coordinates.
+pub fn hardpoint_rest_basis_with_up(rest_direction: Vec3, up_hint: Vec3) -> (Vec3, Vec3, Vec3) {
     let forward = normalized_local_direction(rest_direction);
-    let up_hint = if forward.dot(Vec3::Y).abs() < 0.999 {
+    let candidate = up_hint.normalize_or_zero();
+    let up_ref = if candidate != Vec3::ZERO && forward.dot(candidate).abs() < 0.999 {
+        candidate
+    } else if forward.dot(Vec3::Y).abs() < 0.999 {
         Vec3::Y
     } else {
         Vec3::NEG_Z
     };
-    let mut right = forward.cross(up_hint).normalize_or_zero();
+    let mut right = forward.cross(up_ref).normalize_or_zero();
     if right == Vec3::ZERO {
         right = forward.cross(Vec3::X).normalize_or_zero();
     }
@@ -277,9 +280,20 @@ pub fn hardpoint_rest_basis(rest_direction: Vec3) -> (Vec3, Vec3, Vec3) {
     (right, up, forward)
 }
 
+/// Orthonormal rest frame for a hardpoint using the canonical `+Y` mount normal.
+pub fn hardpoint_rest_basis(rest_direction: Vec3) -> (Vec3, Vec3, Vec3) {
+    hardpoint_rest_basis_with_up(rest_direction, Vec3::Y)
+}
+
+/// Full orthonormal rest frame `(right, up, forward)` for a `HardpointDefinition`,
+/// honoring both `local_direction` and `local_up` (including 90° side mounts).
+pub fn hardpoint_frame_basis(definition: &HardpointDefinition) -> (Vec3, Vec3, Vec3) {
+    hardpoint_rest_basis_with_up(definition.local_direction, definition.local_up)
+}
+
 /// Convert a ship-local direction into the mount's rest frame.  The returned
 /// vector uses the same canonical -Z-forward/+Y-up/+X-right convention as
-/// `FiringArc`, regardless of the mount's rotated rest direction.
+/// `FiringArc`, regardless of the mount's rotated rest direction or `local_up`.
 pub fn ship_to_hardpoint_direction(direction: Vec3, definition: &HardpointDefinition) -> Vec3 {
     let direction = direction.normalize_or_zero();
     if direction == Vec3::ZERO {
@@ -291,7 +305,7 @@ pub fn ship_to_hardpoint_direction(direction: Vec3, definition: &HardpointDefini
     if !definition.is_rotating() {
         return direction;
     }
-    let (right, up, forward) = hardpoint_rest_basis(definition.local_direction);
+    let (right, up, forward) = hardpoint_frame_basis(definition);
     Vec3::new(
         direction.dot(right),
         direction.dot(up),
@@ -309,7 +323,7 @@ pub fn hardpoint_to_ship_direction(direction: Vec3, definition: &HardpointDefini
     if !definition.is_rotating() {
         return direction;
     }
-    let (right, up, forward) = hardpoint_rest_basis(definition.local_direction);
+    let (right, up, forward) = hardpoint_frame_basis(definition);
     (right * direction.x + up * direction.y - forward * direction.z).normalize_or_zero()
 }
 

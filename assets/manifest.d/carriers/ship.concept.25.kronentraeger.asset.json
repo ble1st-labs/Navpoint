@@ -16,21 +16,21 @@
         -1.0
       ],
       "local_position": [
-        28.26,
-        36.57,
-        41.52
+        -45.24,
+        4.65,
+        -37.5
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.7071067690849304,
+        0.7071067690849304
       ],
       "parent": "ASSET__ship.concept.25.kronentraeger",
       "role": "anchor",
       "separation_direction": [
+        -1.0,
         0.0,
-        1.0,
         0.0
       ],
       "separation_status": "preliminary_graybox_review_not_simulation",
@@ -50,21 +50,21 @@
         -1.0
       ],
       "local_position": [
-        28.26,
-        36.57,
-        54.12
+        45.24,
+        4.65,
+        -37.5
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.7071067690849304,
+        0.7071067690849304
       ],
       "parent": "ASSET__ship.concept.25.kronentraeger",
       "role": "anchor",
       "separation_direction": [
-        0.0,
         1.0,
+        0.0,
         0.0
       ],
       "separation_status": "preliminary_graybox_review_not_simulation",
@@ -84,21 +84,21 @@
         -1.0
       ],
       "local_position": [
-        24.69,
-        14.7,
-        -38.88
+        -45.24,
+        4.65,
+        9.6
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.7071067690849304,
+        0.7071067690849304
       ],
       "parent": "ASSET__ship.concept.25.kronentraeger",
       "role": "anchor",
       "separation_direction": [
+        -1.0,
         0.0,
-        1.0,
         0.0
       ],
       "separation_status": "preliminary_graybox_review_not_simulation",
@@ -118,21 +118,21 @@
         -1.0
       ],
       "local_position": [
-        24.69,
-        14.7,
-        -20.88
+        45.24,
+        4.65,
+        9.6
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.7071067690849304,
+        0.7071067690849304
       ],
       "parent": "ASSET__ship.concept.25.kronentraeger",
       "role": "anchor",
       "separation_direction": [
-        0.0,
         1.0,
+        0.0,
         0.0
       ],
       "separation_status": "preliminary_graybox_review_not_simulation",
@@ -152,21 +152,21 @@
         -1.0
       ],
       "local_position": [
-        24.69,
-        14.7,
-        79.62
+        -45.24,
+        4.65,
+        58.5
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.7071067690849304,
+        0.7071067690849304
       ],
       "parent": "ASSET__ship.concept.25.kronentraeger",
       "role": "anchor",
       "separation_direction": [
+        -1.0,
         0.0,
-        1.0,
         0.0
       ],
       "separation_status": "preliminary_graybox_review_not_simulation",
@@ -186,21 +186,21 @@
         -1.0
       ],
       "local_position": [
-        24.69,
-        14.7,
-        97.62
+        45.24,
+        4.65,
+        58.5
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.7071067690849304,
+        0.7071067690849304
       ],
       "parent": "ASSET__ship.concept.25.kronentraeger",
       "role": "anchor",
       "separation_direction": [
-        0.0,
         1.0,
+        0.0,
         0.0
       ],
       "separation_status": "preliminary_graybox_review_not_simulation",
@@ -224,22 +224,22 @@
       "LOD0": {
         "base_bounds": {
           "max": [
-            50.25,
+            49.695003509521484,
             46.79999923706055,
             138.29400634765625
           ],
           "min": [
-            -50.25,
+            -49.695003509521484,
             -12.600000381469727,
             -125.4000015258789
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 393,
+        "contact_edges": 400,
         "contact_kind_counts": {
-          "embedded_volume": 42,
+          "embedded_volume": 45,
           "surface_contact": 13,
-          "surface_intersection": 338
+          "surface_intersection": 342
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -252,22 +252,22 @@
       "LOD1": {
         "base_bounds": {
           "max": [
-            50.25,
+            49.695003509521484,
             46.79999923706055,
             138.29400634765625
           ],
           "min": [
-            -50.25,
+            -49.695003509521484,
             -12.600000381469727,
             -125.4000015258789
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 353,
+        "contact_edges": 355,
         "contact_kind_counts": {
-          "embedded_volume": 46,
+          "embedded_volume": 44,
           "surface_contact": 13,
-          "surface_intersection": 294
+          "surface_intersection": 298
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -280,22 +280,22 @@
       "LOD2": {
         "base_bounds": {
           "max": [
-            50.25,
+            49.650001525878906,
             46.79999923706055,
             138.29400634765625
           ],
           "min": [
-            -50.25,
+            -49.650001525878906,
             -12.600000381469727,
             -125.4000015258789
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 192,
+        "contact_edges": 194,
         "contact_kind_counts": {
-          "embedded_volume": 20,
+          "embedded_volume": 18,
           "surface_contact": 1,
-          "surface_intersection": 171
+          "surface_intersection": 175
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -313,48 +313,48 @@
   "bounds": {
     "COLLISION": {
       "max": [
-        50.33000183105469,
+        49.77500534057617,
         46.880001068115234,
         138.37400817871094
       ],
       "min": [
-        -50.33000183105469,
+        -49.77500534057617,
         -13.799999237060547,
         -129.0
       ]
     },
     "LOD0": {
       "max": [
-        50.25,
+        49.695003509521484,
         46.79999923706055,
         138.29400634765625
       ],
       "min": [
-        -50.25,
+        -49.695003509521484,
         -12.600000381469727,
         -125.4000015258789
       ]
     },
     "LOD1": {
       "max": [
-        50.25,
+        49.695003509521484,
         46.79999923706055,
         138.29400634765625
       ],
       "min": [
-        -50.25,
+        -49.695003509521484,
         -12.600000381469727,
         -125.4000015258789
       ]
     },
     "LOD2": {
       "max": [
-        50.25,
+        49.650001525878906,
         46.79999923706055,
         138.29400634765625
       ],
       "min": [
-        -50.25,
+        -49.650001525878906,
         -12.600000381469727,
         -125.4000015258789
       ]
@@ -380,22 +380,22 @@
         "LOD0": {
           "base_bounds": {
             "max": [
-              50.25,
+              49.695003509521484,
               46.79999923706055,
               138.29400634765625
             ],
             "min": [
-              -50.25,
+              -49.695003509521484,
               -12.600000381469727,
               -125.4000015258789
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 393,
+          "contact_edges": 400,
           "contact_kind_counts": {
-            "embedded_volume": 42,
+            "embedded_volume": 45,
             "surface_contact": 13,
-            "surface_intersection": 338
+            "surface_intersection": 342
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -408,22 +408,22 @@
         "LOD1": {
           "base_bounds": {
             "max": [
-              50.25,
+              49.695003509521484,
               46.79999923706055,
               138.29400634765625
             ],
             "min": [
-              -50.25,
+              -49.695003509521484,
               -12.600000381469727,
               -125.4000015258789
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 353,
+          "contact_edges": 355,
           "contact_kind_counts": {
-            "embedded_volume": 46,
+            "embedded_volume": 44,
             "surface_contact": 13,
-            "surface_intersection": 294
+            "surface_intersection": 298
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -436,22 +436,22 @@
         "LOD2": {
           "base_bounds": {
             "max": [
-              50.25,
+              49.650001525878906,
               46.79999923706055,
               138.29400634765625
             ],
             "min": [
-              -50.25,
+              -49.650001525878906,
               -12.600000381469727,
               -125.4000015258789
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 192,
+          "contact_edges": 194,
           "contact_kind_counts": {
-            "embedded_volume": 20,
+            "embedded_volume": 18,
             "surface_contact": 1,
-            "surface_intersection": 171
+            "surface_intersection": 175
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -469,51 +469,51 @@
     },
     "clearance": {
       "direction_root_local": [
+        -1.0,
         0.0,
-        1.0,
         0.0
       ],
       "errors": [],
       "hardpoint_positions_root_local": {
         "ship.concept.25.kronentraeger.T.0": [
-          -41.4,
-          11.25,
-          -72.0
+          -44.25,
+          5.25,
+          -60.0
         ],
         "ship.concept.25.kronentraeger.T.1": [
-          41.4,
-          11.25,
-          -72.0
+          44.25,
+          5.25,
+          -60.0
         ],
         "ship.concept.25.kronentraeger.T.2": [
-          -41.4,
-          11.25,
-          84.0
+          -47.25,
+          5.25,
+          82.5
         ],
         "ship.concept.25.kronentraeger.T.3": [
-          41.4,
-          11.25,
-          84.0
+          47.25,
+          5.25,
+          82.5
         ],
         "ship.concept.25.kronentraeger.T.4": [
-          -43.8,
-          11.25,
-          -18.0
+          -49.65,
+          5.25,
+          -15.0
         ],
         "ship.concept.25.kronentraeger.T.5": [
-          43.8,
-          11.25,
-          -18.0
+          49.65,
+          5.25,
+          -15.0
         ],
         "ship.concept.25.kronentraeger.T.6": [
-          -43.8,
-          11.25,
-          36.0
+          -49.65,
+          5.25,
+          34.5
         ],
         "ship.concept.25.kronentraeger.T.7": [
-          43.8,
-          11.25,
-          36.0
+          49.65,
+          5.25,
+          34.5
         ],
         "ship.concept.25.kronentraeger.U.0": [
           -15.6,
@@ -686,8 +686,8 @@
         {
           "fraction": 0.25,
           "offset_root_local": [
+            -4.0,
             0.0,
-            4.0,
             0.0
           ],
           "overlap_count": 0
@@ -695,8 +695,8 @@
         {
           "fraction": 0.5,
           "offset_root_local": [
+            -8.0,
             0.0,
-            8.0,
             0.0
           ],
           "overlap_count": 0
@@ -704,8 +704,8 @@
         {
           "fraction": 0.75,
           "offset_root_local": [
+            -12.0,
             0.0,
-            12.0,
             0.0
           ],
           "overlap_count": 0
@@ -713,8 +713,8 @@
         {
           "fraction": 1.0,
           "offset_root_local": [
+            -16.0,
             0.0,
-            16.0,
             0.0
           ],
           "overlap_count": 0
@@ -727,12 +727,12 @@
       "attached": {
         "bounds": {
           "max": [
-            50.33000183105469,
+            49.77500534057617,
             46.880001068115234,
             138.37400817871094
           ],
           "min": [
-            -50.33000183105469,
+            -49.77500534057617,
             -13.799999237060547,
             -129.0
           ]
@@ -757,12 +757,12 @@
       "separated": {
         "bounds": {
           "max": [
-            50.33000183105469,
+            49.77500534057617,
             46.880001068115234,
             138.37400817871094
           ],
           "min": [
-            -50.33000183105469,
+            -49.77500534057617,
             -13.799999237060547,
             -129.0
           ]
@@ -856,22 +856,22 @@
         "LOD0": {
           "base_bounds": {
             "max": [
-              50.25,
+              49.695003509521484,
               46.79999923706055,
               138.29400634765625
             ],
             "min": [
-              -50.25,
+              -49.695003509521484,
               -12.600000381469727,
               -125.4000015258789
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 207,
+          "contact_edges": 216,
           "contact_kind_counts": {
-            "embedded_volume": 42,
+            "embedded_volume": 47,
             "surface_contact": 1,
-            "surface_intersection": 164
+            "surface_intersection": 168
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -884,22 +884,22 @@
         "LOD1": {
           "base_bounds": {
             "max": [
-              50.25,
+              49.695003509521484,
               46.79999923706055,
               138.29400634765625
             ],
             "min": [
-              -50.25,
+              -49.695003509521484,
               -12.600000381469727,
               -125.4000015258789
             ]
           },
           "connected_component_count": 1,
-          "contact_edges": 203,
+          "contact_edges": 206,
           "contact_kind_counts": {
-            "embedded_volume": 46,
+            "embedded_volume": 45,
             "surface_contact": 1,
-            "surface_intersection": 156
+            "surface_intersection": 160
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -912,12 +912,12 @@
         "LOD2": {
           "base_bounds": {
             "max": [
-              50.25,
+              49.650001525878906,
               46.79999923706055,
               138.29400634765625
             ],
             "min": [
-              -50.25,
+              -49.650001525878906,
               -12.600000381469727,
               -125.4000015258789
             ]
@@ -925,9 +925,9 @@
           "connected_component_count": 1,
           "contact_edges": 120,
           "contact_kind_counts": {
-            "embedded_volume": 20,
+            "embedded_volume": 16,
             "surface_contact": 1,
-            "surface_intersection": 99
+            "surface_intersection": 103
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -1022,16 +1022,16 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/carriers/ship.concept.25.kronentraeger_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "ccb3973398b3ed5085988f32cb4a116cda64c3e1bb989db920ccd14137e2bfd8",
+    "sha256": "65ef6d22082311c247546768ddc668cdc990fc8adbdf5bd4c61e3cd69a66e68a",
     "triangles": 96
   },
-  "content_hash": "fa916b5aa85b5eb5698cd8fb358a17cdbd6855ce66b13d5bcba1891110e11faf",
+  "content_hash": "8b0e120cc35b6f9a3e6a9612bcbd5f634e15ee62214238a0bb4dc6b72007e658",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
     "gameplay_values_inferred_from_optics": false,
     "notes": [
-      "Individuelles Design (B - Bogenpanzer, Maßstab 3.0x -> 252.0u): 84u Flugdeck-Träger mit freiem Pfeil-Oberdeck, skulptierter Steuerbord-Insel und Heck-Hangartoren (+Z).",
+      "Individuelles Design (B - Bogenpanzer, Maßstab 3.0x -> 252.0u): 84u Flugdeck-Träger mit komplett freiem Pfeil-Oberdeck, 8x 90°-Seitenturrets, seitlichen Rettungskapseln und Heck-Hangars.",
       "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
       "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
     ]
@@ -1052,15 +1052,15 @@
         -1.0
       ],
       "local_position": [
-        -41.4,
-        11.25,
-        -72.0
+        -44.25,
+        5.25,
+        -60.0
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -1079,15 +1079,15 @@
         -1.0
       ],
       "local_position": [
-        41.4,
-        11.25,
-        -72.0
+        44.25,
+        5.25,
+        -60.0
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -1106,15 +1106,15 @@
         -1.0
       ],
       "local_position": [
-        -41.4,
-        11.25,
-        84.0
+        -47.25,
+        5.25,
+        82.5
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -1133,15 +1133,15 @@
         -1.0
       ],
       "local_position": [
-        41.4,
-        11.25,
-        84.0
+        47.25,
+        5.25,
+        82.5
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -1160,15 +1160,15 @@
         -1.0
       ],
       "local_position": [
-        -43.8,
-        11.25,
-        -18.0
+        -49.65,
+        5.25,
+        -15.0
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -1187,15 +1187,15 @@
         -1.0
       ],
       "local_position": [
-        43.8,
-        11.25,
-        -18.0
+        49.65,
+        5.25,
+        -15.0
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -1214,15 +1214,15 @@
         -1.0
       ],
       "local_position": [
-        -43.8,
-        11.25,
-        36.0
+        -49.65,
+        5.25,
+        34.5
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -1241,15 +1241,15 @@
         -1.0
       ],
       "local_position": [
-        43.8,
-        11.25,
-        36.0
+        49.65,
+        5.25,
+        34.5
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.7071067811865476,
+        0.7071067811865476
       ],
       "physical_socket_required": true,
       "source_path": "docs/ship-concepts.md",
@@ -1482,23 +1482,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/carriers/ship.concept.25.kronentraeger.lod0.glb",
-      "sha256": "fa916b5aa85b5eb5698cd8fb358a17cdbd6855ce66b13d5bcba1891110e11faf",
-      "triangles": 13130,
-      "vertices": 6969
+      "sha256": "8b0e120cc35b6f9a3e6a9612bcbd5f634e15ee62214238a0bb4dc6b72007e658",
+      "triangles": 13128,
+      "vertices": 6968
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/carriers/ship.concept.25.kronentraeger.lod1.glb",
-      "sha256": "e05069eea1ec7f43fbfb7fd5e170a9f616d4845466df9d65eea5e763566950d4",
-      "triangles": 5810,
-      "vertices": 3249
+      "sha256": "5d4a7dd2d2abb8757731e18a2d43a77ef14533811670c57552a2a54df32fcbee",
+      "triangles": 5808,
+      "vertices": 3248
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/carriers/ship.concept.25.kronentraeger.lod2.glb",
-      "sha256": "7dbdf0e747e4d00da72905ae5928cb3bb4058055d7d4f43e1b6f9bcb2f423861",
-      "triangles": 4090,
-      "vertices": 2273
+      "sha256": "7681d614b15f27880b231b5d2dcc05bbb3884e111811146dfdfc4534e5b06487",
+      "triangles": 4088,
+      "vertices": 2272
     }
   },
   "materials": {
@@ -1545,14 +1545,6 @@
         "roughness": 0.7
       },
       {
-        "base_color_hex": "#E4E6EE",
-        "emission_strength": 0.0,
-        "metallic": 0.35,
-        "name": "NP_PearlWhite",
-        "role": "pearl",
-        "roughness": 0.3
-      },
-      {
         "base_color_hex": "#1F5B78",
         "emission_strength": 0.28,
         "metallic": 0.55,
@@ -1577,46 +1569,46 @@
   "output": "assets/runtime/carriers/ship.concept.25.kronentraeger.lod0.glb",
   "outputs": [
     {
-      "bytes": 747684,
+      "bytes": 750048,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/carriers/ship.concept.25.kronentraeger.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 76,
-      "sha256": "fa916b5aa85b5eb5698cd8fb358a17cdbd6855ce66b13d5bcba1891110e11faf",
+      "sha256": "8b0e120cc35b6f9a3e6a9612bcbd5f634e15ee62214238a0bb4dc6b72007e658",
       "source": "assets/blender/carriers/ship.concept.25.kronentraeger.blend",
       "source_part_count": 218
     },
     {
-      "bytes": 354484,
+      "bytes": 357028,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/carriers/ship.concept.25.kronentraeger.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 76,
-      "sha256": "e05069eea1ec7f43fbfb7fd5e170a9f616d4845466df9d65eea5e763566950d4",
+      "sha256": "5d4a7dd2d2abb8757731e18a2d43a77ef14533811670c57552a2a54df32fcbee",
       "source": "assets/blender/carriers/ship.concept.25.kronentraeger.blend",
       "source_part_count": 188
     },
     {
-      "bytes": 259440,
+      "bytes": 261620,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/carriers/ship.concept.25.kronentraeger.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 60,
-      "sha256": "7dbdf0e747e4d00da72905ae5928cb3bb4058055d7d4f43e1b6f9bcb2f423861",
+      "sha256": "7681d614b15f27880b231b5d2dcc05bbb3884e111811146dfdfc4534e5b06487",
       "source": "assets/blender/carriers/ship.concept.25.kronentraeger.blend",
       "source_part_count": 122
     },
     {
-      "bytes": 14344,
+      "bytes": 15240,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/carriers/ship.concept.25.kronentraeger_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 8,
-      "sha256": "ccb3973398b3ed5085988f32cb4a116cda64c3e1bb989db920ccd14137e2bfd8",
+      "sha256": "65ef6d22082311c247546768ddc668cdc990fc8adbdf5bd4c61e3cd69a66e68a",
       "source": "assets/blender/carriers/ship.concept.25.kronentraeger.blend",
       "source_part_count": 8
     }
@@ -1624,12 +1616,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 253667,
+      "bytes": 251492,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/carriers/ship.concept.25.kronentraeger.three_quarter.png",
       "review_state": "attached",
-      "sha256": "c9e481fda1f486a3c3140cfc850380bf146188c5a840fc9a44966390833c279c",
+      "sha256": "623f8ca60f40bb459046af69dadef5939ed8cdf84e0304435d170a6affa4c80a",
       "source": [
         "assets/blender/carriers/ship.concept.25.kronentraeger.blend"
       ],
@@ -1639,12 +1631,12 @@
       "width": 640
     },
     {
-      "bytes": 221809,
+      "bytes": 222479,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/carriers/ship.concept.25.kronentraeger.side.png",
       "review_state": "attached",
-      "sha256": "1c449aef09d0e2e6ca1689979e07d04a3dcdc096539e6cb7718db28ee9ac748e",
+      "sha256": "1f586d08d70e97509407f363908d0bfcfdc25c295ee9e57618df4f79b630c027",
       "source": [
         "assets/blender/carriers/ship.concept.25.kronentraeger.blend"
       ],
@@ -1654,13 +1646,13 @@
       "width": 640
     },
     {
-      "bytes": 585388,
+      "bytes": 435327,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/carriers/ship.concept.25.kronentraeger.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "8801bbae16b6dcfa637c291c92fb8b180b20d337e358201a217d1c27833aa73f",
+      "sha256": "1956977bff4d00157e7a0feaab0883becf961ed4fcc44af188aa9a1dd81543d3",
       "source": [
         "assets/blender/carriers/ship.concept.25.kronentraeger.blend"
       ],
@@ -1670,12 +1662,12 @@
       "width": 768
     },
     {
-      "bytes": 326893,
+      "bytes": 326490,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/carriers/ship.concept.25.kronentraeger.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "a590a9b3526f803daf5a2e201c7209e0a6aef675dcf427196a65ec681d270901",
+      "sha256": "437d695b71d2c477cb653ce15cb1cc40db5d06c04ef22df8dc5e5d6944319712",
       "source": [
         "assets/blender/carriers/ship.concept.25.kronentraeger.blend"
       ],
@@ -1685,13 +1677,13 @@
       "width": 768
     },
     {
-      "bytes": 210755,
+      "bytes": 216123,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/carriers/ship.concept.25.kronentraeger.debug_collision.png",
       "review_state": "attached",
-      "sha256": "ce5319d89813b2cc1c96f8d4688134d0a98570980a4d2598d3970d200e8670d2",
+      "sha256": "b86b5249592e2607bb94ecde45b03baabe8f909d6412db84b83d371427854841",
       "source": [
         "assets/blender/carriers/ship.concept.25.kronentraeger.blend"
       ],
@@ -1702,13 +1694,13 @@
       "wire_source": "coarse_collision_base_mesh_edges_only_no_triangulation_diagonals"
     },
     {
-      "bytes": 206163,
+      "bytes": 209679,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/carriers/ship.concept.25.kronentraeger.debug_collision_separated.png",
       "review_state": "separated",
-      "sha256": "d1c64b173f27e6ae532adf719d1befa6cfb30e3bf38c226c11b5e55e36d46b64",
+      "sha256": "75a86372cb8c72c0022d15d084953babcc16329c3e4db1fdf119e8eda7376b3e",
       "source": [
         "assets/blender/carriers/ship.concept.25.kronentraeger.blend"
       ],
@@ -1727,7 +1719,7 @@
         "E4",
         "E5"
       ],
-      "bytes": 297517,
+      "bytes": 297362,
       "collision_display": "not_included",
       "direction_arrows": "mixed(-Z/+Z)",
       "hardpoint_labels": [
@@ -1751,7 +1743,7 @@
       "height": 480,
       "path": "assets/previews/carriers/ship.concept.25.kronentraeger.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "f79aaf3eb8e196c3d96a34db56738ad4b35c71b91a3dcd5428b5e6e56bdd978e",
+      "sha256": "6fb4155c6a24420c1100d80cf8ca81a6823c7f0c7c710a156f82f761c5b5113b",
       "source": [
         "assets/blender/carriers/ship.concept.25.kronentraeger.blend"
       ],
@@ -2033,26 +2025,26 @@
       "lods": {
         "LOD0": {
           "changed_targets": [
-            "LOD0__HULL__StarboardIsland"
+            "LOD0__HULL__GalleryWalkPort"
           ],
           "targets": [
-            "LOD0__HULL__StarboardIsland"
+            "LOD0__HULL__GalleryWalkPort"
           ]
         },
         "LOD1": {
           "changed_targets": [
-            "LOD1__HULL__StarboardIsland"
+            "LOD1__HULL__GalleryWalkPort"
           ],
           "targets": [
-            "LOD1__HULL__StarboardIsland"
+            "LOD1__HULL__GalleryWalkPort"
           ]
         },
         "LOD2": {
           "changed_targets": [
-            "LOD2__HULL__StarboardIsland"
+            "LOD2__HULL__GalleryWalkPort"
           ],
           "targets": [
-            "LOD2__HULL__StarboardIsland"
+            "LOD2__HULL__GalleryWalkPort"
           ]
         }
       },
@@ -2066,26 +2058,26 @@
       "lods": {
         "LOD0": {
           "changed_targets": [
-            "LOD0__HULL__StarboardIsland"
+            "LOD0__HULL__GalleryWalkStbd"
           ],
           "targets": [
-            "LOD0__HULL__StarboardIsland"
+            "LOD0__HULL__GalleryWalkStbd"
           ]
         },
         "LOD1": {
           "changed_targets": [
-            "LOD1__HULL__StarboardIsland"
+            "LOD1__HULL__GalleryWalkStbd"
           ],
           "targets": [
-            "LOD1__HULL__StarboardIsland"
+            "LOD1__HULL__GalleryWalkStbd"
           ]
         },
         "LOD2": {
           "changed_targets": [
-            "LOD2__HULL__StarboardIsland"
+            "LOD2__HULL__GalleryWalkStbd"
           ],
           "targets": [
-            "LOD2__HULL__StarboardIsland"
+            "LOD2__HULL__GalleryWalkStbd"
           ]
         }
       },
@@ -2099,26 +2091,26 @@
       "lods": {
         "LOD0": {
           "changed_targets": [
-            "LOD0__HULL__FlightDeckStbd"
+            "LOD0__HULL__GalleryWalkPort"
           ],
           "targets": [
-            "LOD0__HULL__FlightDeckStbd"
+            "LOD0__HULL__GalleryWalkPort"
           ]
         },
         "LOD1": {
           "changed_targets": [
-            "LOD1__HULL__FlightDeckStbd"
+            "LOD1__HULL__GalleryWalkPort"
           ],
           "targets": [
-            "LOD1__HULL__FlightDeckStbd"
+            "LOD1__HULL__GalleryWalkPort"
           ]
         },
         "LOD2": {
           "changed_targets": [
-            "LOD2__HULL__FlightDeckStbd"
+            "LOD2__HULL__GalleryWalkPort"
           ],
           "targets": [
-            "LOD2__HULL__FlightDeckStbd"
+            "LOD2__HULL__GalleryWalkPort"
           ]
         }
       },
@@ -2132,26 +2124,26 @@
       "lods": {
         "LOD0": {
           "changed_targets": [
-            "LOD0__HULL__FlightDeckStbd"
+            "LOD0__HULL__GalleryWalkStbd"
           ],
           "targets": [
-            "LOD0__HULL__FlightDeckStbd"
+            "LOD0__HULL__GalleryWalkStbd"
           ]
         },
         "LOD1": {
           "changed_targets": [
-            "LOD1__HULL__FlightDeckStbd"
+            "LOD1__HULL__GalleryWalkStbd"
           ],
           "targets": [
-            "LOD1__HULL__FlightDeckStbd"
+            "LOD1__HULL__GalleryWalkStbd"
           ]
         },
         "LOD2": {
           "changed_targets": [
-            "LOD2__HULL__FlightDeckStbd"
+            "LOD2__HULL__GalleryWalkStbd"
           ],
           "targets": [
-            "LOD2__HULL__FlightDeckStbd"
+            "LOD2__HULL__GalleryWalkStbd"
           ]
         }
       },
@@ -2165,26 +2157,26 @@
       "lods": {
         "LOD0": {
           "changed_targets": [
-            "LOD0__HULL__FlightDeckStbd"
+            "LOD0__HULL__GalleryWalkPort"
           ],
           "targets": [
-            "LOD0__HULL__FlightDeckStbd"
+            "LOD0__HULL__GalleryWalkPort"
           ]
         },
         "LOD1": {
           "changed_targets": [
-            "LOD1__HULL__FlightDeckStbd"
+            "LOD1__HULL__GalleryWalkPort"
           ],
           "targets": [
-            "LOD1__HULL__FlightDeckStbd"
+            "LOD1__HULL__GalleryWalkPort"
           ]
         },
         "LOD2": {
           "changed_targets": [
-            "LOD2__HULL__FlightDeckStbd"
+            "LOD2__HULL__GalleryWalkPort"
           ],
           "targets": [
-            "LOD2__HULL__FlightDeckStbd"
+            "LOD2__HULL__GalleryWalkPort"
           ]
         }
       },
@@ -2198,26 +2190,26 @@
       "lods": {
         "LOD0": {
           "changed_targets": [
-            "LOD0__HULL__FlightDeckStbd"
+            "LOD0__HULL__GalleryWalkStbd"
           ],
           "targets": [
-            "LOD0__HULL__FlightDeckStbd"
+            "LOD0__HULL__GalleryWalkStbd"
           ]
         },
         "LOD1": {
           "changed_targets": [
-            "LOD1__HULL__FlightDeckStbd"
+            "LOD1__HULL__GalleryWalkStbd"
           ],
           "targets": [
-            "LOD1__HULL__FlightDeckStbd"
+            "LOD1__HULL__GalleryWalkStbd"
           ]
         },
         "LOD2": {
           "changed_targets": [
-            "LOD2__HULL__FlightDeckStbd"
+            "LOD2__HULL__GalleryWalkStbd"
           ],
           "targets": [
-            "LOD2__HULL__FlightDeckStbd"
+            "LOD2__HULL__GalleryWalkStbd"
           ]
         }
       },
@@ -2389,7 +2381,7 @@
     "unapplied_recess_boolean_modifiers": 42,
     "unapplied_triangulate_modifiers": 658
   },
-  "source_sha256": "c66d757efb5669cb4490f1c6a8502f4909c0a4b5ac059555db2efcb7161103db",
+  "source_sha256": "f387cc828784375232dd723cfce11887b55e8933e475b584dd3bf253f6f71927",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

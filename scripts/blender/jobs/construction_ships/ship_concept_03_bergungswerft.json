@@ -29,23 +29,23 @@
     "origin": [
       -5.94,
       13.64,
-      3.96
+      4.4
     ],
     "origins": [
       [
         -5.94,
         13.64,
-        3.96
+        4.4
       ],
       [
         0.0,
         13.64,
-        3.96
+        4.95
       ],
       [
         5.94,
         13.64,
-        3.96
+        4.4
       ]
     ],
     "anchor_direction": [
@@ -91,8 +91,8 @@
       "alternative_kinds": [],
       "local_position": [
         0.0,
-        13.64,
-        14.96
+        10.164,
+        -23.43
       ],
       "local_direction": [
         0.0,
@@ -405,7 +405,7 @@
     }
   ],
   "design_notes": [
-    "Individuelles Design (U - Used Universe, Maßstab 2.2x -> 118.8u): 54u Bergungsschiff mit massiven Bug-Zangen, Schrottbunkern und integrierter Brücke.",
+    "Individuelles Design (U - Used Universe, Maßstab 2.2x -> 118.8u): 54u Bergungsschiff mit massiven Bug-Zangen, Bug-/Heck-Türmen, Schrottbunkern und integrierter Brücke.",
     "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
     "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Mittel-Rettungskapsel (EscapeCapsuleMedium.Interface.V1 / utility.escape_capsule.medium) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead.",
     "Konzeptrolle: ausschließlich Bergungsschiff (Wrackbergung/-zerlegung; keine Bau- oder Reparaturwerft).",
@@ -483,7 +483,7 @@
         "local_position": [
           -5.94,
           13.64,
-          3.96
+          4.4
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -518,7 +518,7 @@
         "local_position": [
           0.0,
           13.64,
-          3.96
+          4.95
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -553,7 +553,7 @@
         "local_position": [
           5.94,
           13.64,
-          3.96
+          4.4
         ],
         "local_rotation_quaternion_xyzw": [
           0.0,
@@ -579,7 +579,7 @@
     ],
     "recesses": [
       {
-        "id": "berg_t0_deck",
+        "id": "berg_t0_bow",
         "hardpoint_id": "ship.concept.03.bergungswerft.T.0",
         "shape": "cylinder",
         "center": [
@@ -587,7 +587,7 @@
           -0.148,
           0.0
         ],
-        "radius": 2.457,
+        "radius": 2.398,
         "depth": 1.006,
         "axis": "Y",
         "segments": 12,

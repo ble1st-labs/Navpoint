@@ -76,8 +76,8 @@
       },
       "source": "assets/blender/tankers/ship.concept.23.aussenpostentank.blend",
       "triangles": {
-        "LOD0": 6908,
-        "LOD1": 3212,
+        "LOD0": 6820,
+        "LOD1": 3188,
         "LOD2": 2012
       }
     },
@@ -90,24 +90,24 @@
       "bounds": {
         "LOD0": {
           "max": [
-            26.864999771118164,
+            26.901960372924805,
             13.030200004577637,
             88.21979522705078
           ],
           "min": [
-            -26.864999771118164,
+            -26.901960372924805,
             -6.830999851226807,
             -78.30000305175781
           ]
         },
         "LOD1": {
           "max": [
-            26.864999771118164,
+            26.901960372924805,
             13.030200004577637,
             88.21979522705078
           ],
           "min": [
-            -26.864999771118164,
+            -26.901960372924805,
             -6.614999771118164,
             -78.30000305175781
           ]
@@ -209,22 +209,22 @@
     "ship.concept.23.aussenpostentank: exact manifest recess IDs",
     "ship.concept.23.aussenpostentank: persistent recess stack passed",
     "ship.concept.23.aussenpostentank: exact reopen recess/LOD checks",
-    "ship.concept.23.aussenpostentank/auss_t0_deck: frame and non-destructive mode",
-    "ship.concept.23.aussenpostentank/auss_t0_deck: exact changed LOD set",
-    "ship.concept.23.aussenpostentank/auss_t0_deck/LOD0: cutter changed a declared target",
-    "ship.concept.23.aussenpostentank/auss_t0_deck/LOD0: persistent hidden cutter and modifier",
-    "ship.concept.23.aussenpostentank/auss_t0_deck/LOD1: cutter changed a declared target",
-    "ship.concept.23.aussenpostentank/auss_t0_deck/LOD1: persistent hidden cutter and modifier",
-    "ship.concept.23.aussenpostentank/auss_t0_deck/LOD2: cutter changed a declared target",
-    "ship.concept.23.aussenpostentank/auss_t0_deck/LOD2: persistent hidden cutter and modifier",
-    "ship.concept.23.aussenpostentank/auss_t1_deck: frame and non-destructive mode",
-    "ship.concept.23.aussenpostentank/auss_t1_deck: exact changed LOD set",
-    "ship.concept.23.aussenpostentank/auss_t1_deck/LOD0: cutter changed a declared target",
-    "ship.concept.23.aussenpostentank/auss_t1_deck/LOD0: persistent hidden cutter and modifier",
-    "ship.concept.23.aussenpostentank/auss_t1_deck/LOD1: cutter changed a declared target",
-    "ship.concept.23.aussenpostentank/auss_t1_deck/LOD1: persistent hidden cutter and modifier",
-    "ship.concept.23.aussenpostentank/auss_t1_deck/LOD2: cutter changed a declared target",
-    "ship.concept.23.aussenpostentank/auss_t1_deck/LOD2: persistent hidden cutter and modifier",
+    "ship.concept.23.aussenpostentank/auss_t0_port: frame and non-destructive mode",
+    "ship.concept.23.aussenpostentank/auss_t0_port: exact changed LOD set",
+    "ship.concept.23.aussenpostentank/auss_t0_port/LOD0: cutter changed a declared target",
+    "ship.concept.23.aussenpostentank/auss_t0_port/LOD0: persistent hidden cutter and modifier",
+    "ship.concept.23.aussenpostentank/auss_t0_port/LOD1: cutter changed a declared target",
+    "ship.concept.23.aussenpostentank/auss_t0_port/LOD1: persistent hidden cutter and modifier",
+    "ship.concept.23.aussenpostentank/auss_t0_port/LOD2: cutter changed a declared target",
+    "ship.concept.23.aussenpostentank/auss_t0_port/LOD2: persistent hidden cutter and modifier",
+    "ship.concept.23.aussenpostentank/auss_t1_stbd: frame and non-destructive mode",
+    "ship.concept.23.aussenpostentank/auss_t1_stbd: exact changed LOD set",
+    "ship.concept.23.aussenpostentank/auss_t1_stbd/LOD0: cutter changed a declared target",
+    "ship.concept.23.aussenpostentank/auss_t1_stbd/LOD0: persistent hidden cutter and modifier",
+    "ship.concept.23.aussenpostentank/auss_t1_stbd/LOD1: cutter changed a declared target",
+    "ship.concept.23.aussenpostentank/auss_t1_stbd/LOD1: persistent hidden cutter and modifier",
+    "ship.concept.23.aussenpostentank/auss_t1_stbd/LOD2: cutter changed a declared target",
+    "ship.concept.23.aussenpostentank/auss_t1_stbd/LOD2: persistent hidden cutter and modifier",
     "ship.concept.23.aussenpostentank/auss_t2_shroud: frame and non-destructive mode",
     "ship.concept.23.aussenpostentank/auss_t2_shroud: exact changed LOD set",
     "ship.concept.23.aussenpostentank/auss_t2_shroud/LOD0: cutter changed a declared target",
@@ -312,7 +312,7 @@
     "ship.concept.23.aussenpostentank: LOD2 exported",
     "ship.concept.23.aussenpostentank: strictly decreasing positive LOD triangle counts",
     "ship.concept.23.aussenpostentank: primary output/content_hash",
-    "ship.concept.23.aussenpostentank: LOD0 within job working budget (900, 11100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6908 (graybox deviations are reported, not hidden)",
+    "ship.concept.23.aussenpostentank: LOD0 within job working budget (900, 11100) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 6820 (graybox deviations are reported, not hidden)",
     "ship.concept.23.aussenpostentank: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.23.aussenpostentank: collision is coarser than visible LOD0",
     "ship.concept.23.aussenpostentank: job-required source assembly LOD0/HULL__MainBody",
@@ -1899,22 +1899,22 @@
     "tankers: exactly one referenced editable .blend per asset and no extras",
     "tankers: no unreferenced/missing previews; extra=[], missing=[]",
     "git: branch name available",
-    "git: diff --check",
-    "git: no new binary files outside assets/: []",
-    "repository: no Blender backups/temp/caches: []"
+    "git: diff --check"
   ],
   "device_tested": false,
   "errors": [
     "tankers: verification_files reference existing reports only: {'automated': 'assets/manifest.d/tankers/verification.json', 'persistent_sources': 'assets/manifest.d/tankers/source-verification.json', 'visual_self_review': 'assets/manifest.d/tankers/visual-review.json'}",
-    "git: no simulation crate changes"
+    "git: no simulation crate changes",
+    "git: no new binary files outside assets/: ['scripts/blender/jobs/__pycache__/capsules.cpython-314.pyc']",
+    "repository: no Blender backups/temp/caches: ['/home/gerd/Navpoint/scripts/blender/jobs/__pycache__']"
   ],
   "group": "tankers",
   "runtime_verified": false,
   "status": "failed",
   "triangle_summary": {
     "ship.concept.23.aussenpostentank": {
-      "LOD0": 6908,
-      "LOD1": 3212,
+      "LOD0": 6820,
+      "LOD1": 3188,
       "LOD2": 2012
     },
     "ship.concept.24.tanker": {

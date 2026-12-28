@@ -18,7 +18,7 @@
       "local_position": [
         0.0,
         2.496,
-        1.28
+        3.52
       ],
       "local_rotation_quaternion_xyzw": [
         0.0,
@@ -654,10 +654,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/gunboats/ship.concept.21.glaskanne_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "1aea02335def9795ef1f049171ca5cfb2c302243d34665007becd6e80b7fd552",
+    "sha256": "ec569d012acac6567e2059d3105fafb28e2954ce3a26d3c7eebd15378817a517",
     "triangles": 24
   },
-  "content_hash": "a2b00ff7f593a0ba26722e785f0484d1fcc0f22b7f62effcfc7cfdd2a5146354",
+  "content_hash": "8a1817add435bc7cf6c96d9c69b004981b68a1854dc0abfe0e8ef5b28eebc3dd",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -871,23 +871,23 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod0.glb",
-      "sha256": "a2b00ff7f593a0ba26722e785f0484d1fcc0f22b7f62effcfc7cfdd2a5146354",
-      "triangles": 3692,
-      "vertices": 1992
+      "sha256": "8a1817add435bc7cf6c96d9c69b004981b68a1854dc0abfe0e8ef5b28eebc3dd",
+      "triangles": 3690,
+      "vertices": 1991
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod1.glb",
-      "sha256": "d763324ff737b50e98a1d70d0f1d317e64b5f4a8ef4d21eecf192abf24f13f86",
-      "triangles": 1660,
-      "vertices": 968
+      "sha256": "2fdd2b827d344db6f0a87805f55cf0a51c736e195e53819d6f68be1e1c63e98a",
+      "triangles": 1658,
+      "vertices": 967
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod2.glb",
-      "sha256": "5ef451bcceb0621ee94035509e131f4bcd65106405192455662398bdedcf2ed0",
-      "triangles": 1052,
-      "vertices": 600
+      "sha256": "8b3dfd05445e557616e73df848b25aad2658bb0de3896ed6a2200a285e366df6",
+      "triangles": 1050,
+      "vertices": 599
     }
   },
   "materials": {
@@ -926,14 +926,6 @@
         "roughness": 0.52
       },
       {
-        "base_color_hex": "#E4E6EE",
-        "emission_strength": 0.0,
-        "metallic": 0.35,
-        "name": "NP_PearlWhite",
-        "role": "pearl",
-        "roughness": 0.3
-      },
-      {
         "base_color_hex": "#1F5B78",
         "emission_strength": 0.28,
         "metallic": 0.55,
@@ -950,46 +942,46 @@
   "output": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod0.glb",
   "outputs": [
     {
-      "bytes": 239060,
+      "bytes": 237588,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod0.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 29,
-      "sha256": "a2b00ff7f593a0ba26722e785f0484d1fcc0f22b7f62effcfc7cfdd2a5146354",
+      "runtime_mesh_nodes": 28,
+      "sha256": "8a1817add435bc7cf6c96d9c69b004981b68a1854dc0abfe0e8ef5b28eebc3dd",
       "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
       "source_part_count": 75
     },
     {
-      "bytes": 119196,
+      "bytes": 117732,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD1",
       "path": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod1.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 29,
-      "sha256": "d763324ff737b50e98a1d70d0f1d317e64b5f4a8ef4d21eecf192abf24f13f86",
+      "runtime_mesh_nodes": 28,
+      "sha256": "2fdd2b827d344db6f0a87805f55cf0a51c736e195e53819d6f68be1e1c63e98a",
       "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
       "source_part_count": 71
     },
     {
-      "bytes": 83224,
+      "bytes": 81760,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD2",
       "path": "assets/runtime/gunboats/ship.concept.21.glaskanne.lod2.glb",
       "role": "visible",
-      "runtime_mesh_nodes": 24,
-      "sha256": "5ef451bcceb0621ee94035509e131f4bcd65106405192455662398bdedcf2ed0",
+      "runtime_mesh_nodes": 23,
+      "sha256": "8b3dfd05445e557616e73df848b25aad2658bb0de3896ed6a2200a285e366df6",
       "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
       "source_part_count": 38
     },
     {
-      "bytes": 4060,
+      "bytes": 4116,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/gunboats/ship.concept.21.glaskanne_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 2,
-      "sha256": "1aea02335def9795ef1f049171ca5cfb2c302243d34665007becd6e80b7fd552",
+      "sha256": "ec569d012acac6567e2059d3105fafb28e2954ce3a26d3c7eebd15378817a517",
       "source": "assets/blender/gunboats/ship.concept.21.glaskanne.blend",
       "source_part_count": 2
     }
@@ -997,12 +989,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 236998,
+      "bytes": 236284,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.21.glaskanne.three_quarter.png",
       "review_state": "attached",
-      "sha256": "e067ad7ad27a9a545794aad0cabe4bf16a8b7404250356910db4bd82059ff1ff",
+      "sha256": "45fccd32dede8400d9cae5d09a22ebba34ff001d9e7e5ce16d3e8a305d2b2007",
       "source": [
         "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
       ],
@@ -1012,12 +1004,12 @@
       "width": 640
     },
     {
-      "bytes": 209207,
+      "bytes": 208731,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.21.glaskanne.side.png",
       "review_state": "attached",
-      "sha256": "01965f55244f34f392a3827e04c2078893a2dfa8441c78131274c5756d58fae0",
+      "sha256": "687b8847e3ab1aaa88c216e7b8745873d3ff0536ff64f85014383bb981e796f2",
       "source": [
         "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
       ],
@@ -1027,13 +1019,13 @@
       "width": 640
     },
     {
-      "bytes": 551672,
+      "bytes": 518700,
       "collision_display": "not_included",
       "focus_contains": "CAPSULE__",
       "height": 512,
       "path": "assets/previews/gunboats/ship.concept.21.glaskanne.capsule_closeup.png",
       "review_state": "attached",
-      "sha256": "141e77164ced26b0a343466dbc253022472346454eb3289269a3aadacd607a6e",
+      "sha256": "5ee7b028886d7d3fda46a15476dc79ae7b2ac6b0031f3ecf80bfc2e0bcbbe60e",
       "source": [
         "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
       ],
@@ -1043,12 +1035,12 @@
       "width": 768
     },
     {
-      "bytes": 304567,
+      "bytes": 304552,
       "collision_display": "not_included",
       "height": 512,
       "path": "assets/previews/gunboats/ship.concept.21.glaskanne.capsule_separated.png",
       "review_state": "separated",
-      "sha256": "42b0328d02c1040e21ff79cc10b79cacb426f63e8e623ef8dfe3f50dc8a35a5a",
+      "sha256": "939dfb67d5b543b675e14338a7cb02ecdfb8b12c3b3d8eda29bd9b29c197b079",
       "source": [
         "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
       ],
@@ -1058,13 +1050,13 @@
       "width": 768
     },
     {
-      "bytes": 192793,
+      "bytes": 193366,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.21.glaskanne.debug_collision.png",
       "review_state": "attached",
-      "sha256": "a999f25a5072931507ba2d07ed43f17a12940fa605de0d3d217f9fd713c3e5eb",
+      "sha256": "824a52e00c6f74834b39376aa0a0f3448c0128eaeec19fa86859656522814b25",
       "source": [
         "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
       ],
@@ -1095,7 +1087,7 @@
       "anchor_labels": [
         "E0"
       ],
-      "bytes": 237793,
+      "bytes": 237087,
       "collision_display": "not_included",
       "direction_arrows": "-Z",
       "hardpoint_labels": [
@@ -1110,7 +1102,7 @@
       "height": 480,
       "path": "assets/previews/gunboats/ship.concept.21.glaskanne.debug_hardpoints.png",
       "review_state": "attached",
-      "sha256": "649fc427488c2a357656bc2a60430099fa6a27f094f810846b8c64ba50c4107b",
+      "sha256": "f14d6ebfd7e3383d4f9ff4abe85be590198e49ee51083625d6f2fd754228803d",
       "source": [
         "assets/blender/gunboats/ship.concept.21.glaskanne.blend"
       ],
@@ -1258,7 +1250,7 @@
     "unapplied_recess_boolean_modifiers": 6,
     "unapplied_triangulate_modifiers": 219
   },
-  "source_sha256": "8cfbaeb58cc0ec2b85051ee5503a18facb5da1216deae857074653e70120511a",
+  "source_sha256": "7d5439c1689683d844afb2c44b3c34defc3a9dec5db9afc065c174d0e2603021",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

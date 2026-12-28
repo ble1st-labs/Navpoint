@@ -100,6 +100,15 @@ pub(crate) fn aim_rotation(direction: Vec3) -> Quat {
     Quat::from_rotation_arc(Vec3::NEG_Z, normalized_local_direction(direction))
 }
 
+/// Full rest orientation of a hardpoint mount, mapping canonical `(+X, +Y, -Z)`
+/// to `(right, up, forward)` from `hardpoint_frame_basis(definition)`.
+/// Dorsal mounts return identity; 90° port/starboard wall turrets roll `±90°`
+/// around Z so local `+Y` (the turret yaw axis) points outward along `±X`.
+pub(crate) fn mount_rest_rotation(definition: &HardpointDefinition) -> Quat {
+    let (right, up, forward) = navpoint_simulation::hardpoint_frame_basis(definition);
+    Quat::from_mat3(&Mat3::from_cols(right, up, -forward))
+}
+
 fn visibility(visible: bool) -> Visibility {
     if visible {
         Visibility::Visible
@@ -312,7 +321,7 @@ fn spawn_view(
             HardpointMarker,
             Mesh3d(assets.marker_mesh.clone()),
             MeshMaterial3d(assets.marker_material.clone()),
-            Transform::from_rotation(aim_rotation(definition.local_direction)),
+            Transform::from_rotation(mount_rest_rotation(definition)),
             visibility(marker_visible),
         ))
         .id();
@@ -321,7 +330,7 @@ fn spawn_view(
     let initial_rotation = if rotating {
         aim_rotation(aim_direction)
     } else {
-        aim_rotation(definition.local_direction)
+        mount_rest_rotation(definition)
     };
     let module_visible = module.is_some();
     let (mesh, material) = assets.module_assets(module, definition);
@@ -437,8 +446,8 @@ pub(crate) fn reconcile_hardpoint_views(
                 ));
             commands
                 .entity(view.marker)
-                .insert(Transform::from_rotation(aim_rotation(
-                    snapshot.definition.local_direction,
+                .insert(Transform::from_rotation(mount_rest_rotation(
+                    snapshot.definition,
                 )));
             commands.entity(view.pivot).insert(HardpointAimPivot {
                 owner: view.owner,
@@ -449,8 +458,8 @@ pub(crate) fn reconcile_hardpoint_views(
             if !snapshot.definition.is_rotating() {
                 commands
                     .entity(view.pivot)
-                    .insert(Transform::from_rotation(aim_rotation(
-                        snapshot.definition.local_direction,
+                    .insert(Transform::from_rotation(mount_rest_rotation(
+                        snapshot.definition,
                     )));
             }
         }

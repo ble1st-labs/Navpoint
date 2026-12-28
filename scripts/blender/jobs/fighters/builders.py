@@ -78,9 +78,9 @@ def build_pfeil_05(ctx):
         fc.conduit_pair(ctx, lod, "HULL__FuelFeed", 3.9, 0.42, 1.8, 4.8, 0.18, mat="dark_steel", clamp_mat="hazard", clamps=2)
 
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-            # Tapered intake + ribbed engine nacelle + glowing nozzle.
+            # Sleeker tapered intake + ribbed engine nacelle + glowing nozzle.
             fc.cyl(ctx, lod, f"HULL__NacelleBody{tag}", (side * 6.85, 0.12, 3.6), 1.12, 8.6, mat="pearl", axis="Z", segments=14)
-            fc.cyl(ctx, lod, f"HULL__NacelleIntake{tag}", (side * 6.85, 0.12, -1.1), 0.95, 1.4, mat="dark_steel", axis="Z", segments=12, radius_top=1.12)
+            fc.cyl(ctx, lod, f"HULL__NacelleIntake{tag}", (side * 6.85, 0.12, -1.35), 0.72, 1.9, mat="dark_steel", axis="Z", segments=12, radius_top=1.12)
             fc.cyl(ctx, lod, f"HULL__NacelleNozzle{tag}", (side * 6.85, 0.12, 8.5), 0.96, 1.9, mat="dark_steel", axis="Z", segments=12, radius_top=0.72)
             fc.cyl(ctx, lod, f"HULL__NacelleGlow{tag}", (side * 6.85, 0.12, 9.45), 0.58, 0.34, mat="engine", axis="Z", segments=10)
             if lod != "LOD2":

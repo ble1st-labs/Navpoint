@@ -107,8 +107,9 @@ pub(crate) fn sync_articulated_turrets(
         if !view.definition.is_rotating() || !attached.contains(view.module_mesh) {
             continue;
         }
-        // Keep the turret base plate strictly flat in its mount rest orientation.
-        let rest_rot = crate::hardpoint_view::aim_rotation(view.definition.local_direction);
+        // Keep the turret base plate strictly flush in its mount rest frame
+        // (identity on +Y dorsal decks; ±90° roll around Z on ±X hull walls).
+        let rest_rot = crate::hardpoint_view::mount_rest_rotation(view.definition);
         if let Ok(mut base_tf) = transforms.get_mut(view.module_mesh)
             && base_tf.rotation != rest_rot
         {
@@ -141,8 +142,10 @@ pub(crate) fn sync_articulated_turrets(
         let Some(aim) = aim else {
             continue;
         };
-        let (yaw, raw_pitch) = turret_yaw_pitch(aim);
-        // Never allow a dorsal turret barrel to tilt down into its own ship hull.
+        let mount_local_aim =
+            navpoint_simulation::ship_to_hardpoint_direction(aim, view.definition);
+        let (yaw, raw_pitch) = turret_yaw_pitch(mount_local_aim);
+        // Never allow a turret barrel to depress below its own deck or hull wall.
         let pitch = clamp_dorsal_turret_pitch(raw_pitch);
         let yaw_rot = Quat::from_rotation_y(yaw);
         let pitch_rot = Quat::from_rotation_x(pitch);
@@ -357,6 +360,35 @@ mod tests {
         assert_eq!(clamp_dorsal_turret_pitch(-0.7), MIN_TURRET_PITCH);
         assert_eq!(clamp_dorsal_turret_pitch(1.8), MAX_TURRET_PITCH);
         assert!((clamp_dorsal_turret_pitch(0.45) - 0.45).abs() < 1e-6);
+
+        // Verify 90° port/starboard hull-wall mounts reconstruct exact ship-local
+        // ventral (-Y) and outward (±X) aim directions via rest_rot * yaw * pitch.
+        for (def, aim) in [
+            (
+                &navpoint_simulation::HAULER_HARDPOINTS[1],
+                Vec3::new(-0.5, -0.8, -0.3),
+            ),
+            (
+                &navpoint_simulation::HAULER_HARDPOINTS[2],
+                Vec3::new(0.6, -0.7, 0.4),
+            ),
+        ] {
+            let expected = aim.normalize();
+            let rest_rot = crate::hardpoint_view::mount_rest_rotation(def);
+            let local = navpoint_simulation::ship_to_hardpoint_direction(expected, def);
+            let (yaw, pitch) = turret_yaw_pitch(local);
+            assert!(
+                pitch >= 0.0,
+                "outward target must have non-negative pitch in side-mount frame"
+            );
+            let actual =
+                rest_rot * Quat::from_rotation_y(yaw) * Quat::from_rotation_x(pitch) * Vec3::NEG_Z;
+            assert!(
+                (actual - expected).length() < 1e-4,
+                "side turret {}: expected={expected:?} actual={actual:?}",
+                def.id
+            );
+        }
     }
 
     #[test]

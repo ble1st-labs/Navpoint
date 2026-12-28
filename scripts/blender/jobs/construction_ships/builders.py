@@ -24,9 +24,9 @@ def build_werft_01(ctx):
     # Hull sweeps smoothly UP into the integrated aft command crest (Z=12..24 -> top Y=6.78)
     # where T0 sits recessed flush at (0, 6.75, 17.5)!
     hull = [
-        fc.st(-27.6, -2.5, 2.2, 4.8, chamfer=1.1),
-        fc.st(-24.2, belly, 3.22, 7.2, chamfer=1.35),  # flush bow T1 foredeck
-        fc.st(-17.8, belly, 3.22, 8.2, chamfer=1.45),
+        fc.st(-27.6, -2.5, 2.6, 4.8, chamfer=1.1),
+        fc.st(-24.2, belly, 4.12, 7.2, chamfer=1.35),  # elevated bow T1 foredeck for cleaner fire arc
+        fc.st(-17.8, belly, 4.12, 8.2, chamfer=1.45),
         fc.st(-14.0, belly, 3.5, 8.6, chamfer=1.5),
         fc.st(4.5, belly, 3.5, 8.8, chamfer=1.5),
         fc.st(10.5, belly, 6.78, 6.4, chamfer=1.3),  # sweeping integrated bridge glacis
@@ -37,8 +37,8 @@ def build_werft_01(ctx):
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="steel", bevel=0.07)
 
-        # Integrated sloped bridge visor looking directly over the fabrication bay!
-        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 7.8, 10.6, 4.65, 6.35, 3.2, 3.8, glass_mat="sensor", brow_mat="dark_steel")
+        # Elevated clearly visible integrated bridge overlooking the gantry & fabrication bay!
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 7.4, 11.2, 6.45, 8.25, 3.0, 3.6, glass_mat="sensor", brow_mat="dark_steel", style="industrial")
 
         # Heavy armored side build-bay walls + chamfered closed portal gantry arch.
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
@@ -97,8 +97,8 @@ def build_reparaturwerft_02(ctx):
         fc.st(-25.2, -2.2, 1.8, 4.2, chamfer=0.95),
         fc.st(-19.5, belly, 3.2, 6.6, chamfer=1.25),
         fc.st(-13.5, belly, 4.4, 7.4, chamfer=1.35),
-        fc.st(-7.5, belly, 5.98, 6.2, chamfer=1.25),  # sweeping glacis into integrated spine
-        fc.st(11.0, belly, 5.98, 6.2, chamfer=1.25),  # flush T0/T1 dorsal defense deck
+        fc.st(-7.5, belly, 5.98, 6.2, chamfer=0.95),  # sweeping glacis into integrated spine (flat ±X wall for 4x side pods)
+        fc.st(11.0, belly, 5.98, 6.2, chamfer=0.95),  # flush T0 dorsal defense deck
         fc.st(16.0, belly, 4.42, 6.8, chamfer=1.25),  # flush stern T2 deck
         fc.st(23.0, belly, 4.42, 6.2, chamfer=1.15),
         fc.st(25.5, -2.4, 3.0, 5.2, chamfer=0.95),
@@ -129,8 +129,9 @@ def build_reparaturwerft_02(ctx):
             if lod != "LOD2":
                 for zb, bt in ((9.5, "F"), (13.5, "M"), (17.5, "A")):
                     fc.cyl(ctx, lod, f"HULL__CanisterBand{tag}_{bt}", (side * 6.5, 2.9, zb), 1.70, 0.55, mat="dark_steel", axis="Z", segments=12)
-            # Armored welded cheek bumper along bolster outer flank.
-            fc.box(ctx, lod, f"HULL__BolsterGuard{tag}", (side * 11.1, 0.2, 1.5), (0.85, 1.6, 18.0), mat="hazard", bevel=0.03)
+            # Armored welded cheek bumpers framing the 90° side turret bay at Z=1.5 cleanly!
+            fc.box(ctx, lod, f"HULL__BolsterGuardFwd{tag}", (side * 11.1, 0.2, -5.8), (0.85, 1.6, 5.6), mat="hazard", bevel=0.03)
+            fc.box(ctx, lod, f"HULL__BolsterGuardAft{tag}", (side * 11.1, 0.2, 8.8), (0.85, 1.6, 5.6), mat="hazard", bevel=0.03)
 
         fc.conduit_pair(ctx, lod, "HULL__RepairPipe", 4.6, 5.88, -5.5, 9.5, 0.34, mat="dark_steel", clamp_mat="hazard", clamps=4)
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 6.2, 0.4, 16.5, 24.0, 1.1, 2.2, count=4, fin_mat="dark_steel", base_mat="rust")
@@ -145,12 +146,12 @@ def build_reparaturwerft_02(ctx):
 def build_bergungswerft_03(ctx):
     """03 Bergungsschiff (U): 54u salvage-only tug with massive sculpted pincer jaws & scrap bunkers."""
     belly = -3.1
-    # Organic integrated command crest peaking at Y=6.22 over Z=0..12 for flush T0!
+    # Organic bow T0 foredeck ahead of bridge (Y=4.64 at Z=-14.6..-7.4) + integrated command crest (Y=6.22)!
     hull = [
-        fc.st(-14.5, -2.5, 2.6, 5.2, chamfer=1.0),
-        fc.st(-6.5, belly, 4.6, 7.2, chamfer=1.3),
+        fc.st(-14.6, -2.5, 4.64, 6.2, chamfer=1.1),   # flush bow T0 deck overlooking salvage jaws
+        fc.st(-7.4, belly, 4.64, 7.0, chamfer=1.25),
         fc.st(-1.0, belly, 6.22, 6.6, chamfer=1.3),   # integrated command bridge crest
-        fc.st(11.5, belly, 6.22, 6.8, chamfer=1.3),   # flush T0 deck
+        fc.st(11.5, belly, 6.22, 6.8, chamfer=1.3),
         fc.st(16.8, belly, 4.82, 7.8, chamfer=1.4),   # flush stern T1 deck
         fc.st(24.0, belly, 4.82, 7.2, chamfer=1.25),
         fc.st(26.2, -2.5, 3.4, 6.8, chamfer=1.15),

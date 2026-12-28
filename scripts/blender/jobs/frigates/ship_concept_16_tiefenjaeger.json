@@ -297,8 +297,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        -15.66,
-        5.13,
+        -21.735,
+        2.565,
         29.7
       ],
       "local_direction": [
@@ -309,8 +309,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -350,8 +350,8 @@
       "kind": "Turret",
       "alternative_kinds": [],
       "local_position": [
-        15.66,
-        5.13,
+        21.735,
+        2.565,
         29.7
       ],
       "local_direction": [
@@ -362,8 +362,8 @@
       "local_rotation_quaternion_xyzw": [
         0.0,
         0.0,
-        0.0,
-        1.0
+        -0.70710678,
+        0.70710678
       ],
       "transform_source": "catalog_proposal",
       "source_path": "docs/ship-concepts.md",
@@ -612,7 +612,7 @@
     }
   ],
   "design_notes": [
-    "Individuelles Design (G - Gleitform, Maßstab 2.7x -> 151.2u): 56u schlanke Jäger-Spindel mit flacher Lande-Unterseite und dorsalem Sonargrat.",
+    "Individuelles Design (G - Gleitform, Maßstab 2.7x -> 151.2u): 56u schlanke Jäger-Spindel mit flacher Lande-Unterseite, 90°-Seitenturrets und flachem Sonargrat.",
     "Kein Schiffskit; landefähige flache Unterseite (unten frei); Turrets nur auf +Y mit echten Boolean-Vertiefungen ohne Turrethügel.",
     "Vergrößerte, mehrstufige feste Kommandobrücke (kein Escape Pod!); separate standardisierte Groß-Rettungskapsel (EscapeCapsuleLarge.Interface.V1 / utility.escape_capsule.large) bündig im Rumpf mit Boolean-Bucht und SEPARATED__Bulkhead."
   ],
@@ -801,7 +801,7 @@
           -0.168,
           0.0
         ],
-        "radius": 2.486,
+        "radius": 2.318,
         "depth": 1.142,
         "axis": "Y",
         "segments": 12,
@@ -823,7 +823,7 @@
           -0.168,
           0.0
         ],
-        "radius": 2.486,
+        "radius": 2.318,
         "depth": 1.142,
         "axis": "Y",
         "segments": 12,

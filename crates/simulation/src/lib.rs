@@ -9,6 +9,8 @@ pub mod mining;
 pub mod modules;
 pub mod sectors;
 pub mod shields;
+pub mod showroom;
+mod showroom_data;
 pub mod state;
 pub mod station_modules;
 pub mod turrets;
@@ -25,6 +27,7 @@ pub use mining::*;
 pub use modules::*;
 pub use sectors::*;
 pub use shields::*;
+pub use showroom::*;
 pub use state::*;
 pub use station_modules::*;
 pub use turrets::*;
@@ -412,7 +415,7 @@ impl NpcRandomNav {
     }
 
     pub fn pick_gate_target(&mut self, current_sector: u32) -> Option<u32> {
-        let targets = gate_target_sectors(current_sector);
+        let targets = npc_gate_target_sectors(current_sector);
         if targets.is_empty() {
             return None;
         }

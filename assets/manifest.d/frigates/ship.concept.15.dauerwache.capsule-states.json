@@ -16,22 +16,22 @@
       "LOD0": {
         "base_bounds": {
           "max": [
-            27.135000228881836,
+            27.17028045654297,
             18.15479850769043,
             85.23359680175781
           ],
           "min": [
-            -27.135000228881836,
+            -27.17028045654297,
             -6.34499979019165,
             -78.30000305175781
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 189,
+        "contact_edges": 192,
         "contact_kind_counts": {
-          "embedded_volume": 17,
+          "embedded_volume": 18,
           "surface_contact": 7,
-          "surface_intersection": 165
+          "surface_intersection": 167
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -44,20 +44,20 @@
       "LOD1": {
         "base_bounds": {
           "max": [
-            27.135000228881836,
+            27.17028045654297,
             18.15479850769043,
             85.23359680175781
           ],
           "min": [
-            -27.135000228881836,
+            -27.17028045654297,
             -6.34499979019165,
             -78.30000305175781
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 167,
+        "contact_edges": 165,
         "contact_kind_counts": {
-          "embedded_volume": 17,
+          "embedded_volume": 15,
           "surface_contact": 7,
           "surface_intersection": 143
         },
@@ -83,9 +83,9 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 86,
+        "contact_edges": 85,
         "contact_kind_counts": {
-          "embedded_volume": 5,
+          "embedded_volume": 4,
           "surface_contact": 3,
           "surface_intersection": 78
         },
@@ -105,8 +105,8 @@
   },
   "clearance": {
     "direction_root_local": [
+      -1.0,
       0.0,
-      1.0,
       0.0
     ],
     "errors": [],
@@ -123,7 +123,7 @@
       ],
       "ship.concept.15.dauerwache.T.0": [
         0.0,
-        13.824,
+        14.364,
         10.8
       ],
       "ship.concept.15.dauerwache.T.1": [
@@ -137,13 +137,13 @@
         -36.18
       ],
       "ship.concept.15.dauerwache.T.3": [
-        -20.79,
-        5.454,
+        -27.135,
+        0.27,
         -4.05
       ],
       "ship.concept.15.dauerwache.T.4": [
-        20.79,
-        5.454,
+        27.135,
+        0.27,
         -4.05
       ],
       "ship.concept.15.dauerwache.U.0": [
@@ -255,8 +255,8 @@
       {
         "fraction": 0.25,
         "offset_root_local": [
+          -4.0,
           0.0,
-          4.0,
           0.0
         ],
         "overlap_count": 0
@@ -264,8 +264,8 @@
       {
         "fraction": 0.5,
         "offset_root_local": [
+          -8.0,
           0.0,
-          8.0,
           0.0
         ],
         "overlap_count": 0
@@ -273,8 +273,8 @@
       {
         "fraction": 0.75,
         "offset_root_local": [
+          -12.0,
           0.0,
-          12.0,
           0.0
         ],
         "overlap_count": 0
@@ -282,8 +282,8 @@
       {
         "fraction": 1.0,
         "offset_root_local": [
+          -16.0,
           0.0,
-          16.0,
           0.0
         ],
         "overlap_count": 0
@@ -296,12 +296,12 @@
     "attached": {
       "bounds": {
         "max": [
-          27.21500015258789,
+          27.250280380249023,
           18.234798431396484,
           85.3135986328125
         ],
         "min": [
-          -27.21500015258789,
+          -27.250280380249023,
           -7.425000190734863,
           -83.0250015258789
         ]
@@ -321,12 +321,12 @@
     "separated": {
       "bounds": {
         "max": [
-          27.21500015258789,
+          27.250280380249023,
           18.234798431396484,
           85.3135986328125
         ],
         "min": [
-          -27.21500015258789,
+          -27.250280380249023,
           -7.425000190734863,
           -83.0250015258789
         ]
@@ -391,12 +391,12 @@
       "LOD0": {
         "base_bounds": {
           "max": [
-            27.135000228881836,
+            27.17028045654297,
             18.15479850769043,
             85.23359680175781
           ],
           "min": [
-            -27.135000228881836,
+            -27.17028045654297,
             -6.34499979019165,
             -78.30000305175781
           ]
@@ -404,9 +404,9 @@
         "connected_component_count": 1,
         "contact_edges": 127,
         "contact_kind_counts": {
-          "embedded_volume": 17,
+          "embedded_volume": 15,
           "surface_contact": 3,
-          "surface_intersection": 107
+          "surface_intersection": 109
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -419,20 +419,20 @@
       "LOD1": {
         "base_bounds": {
           "max": [
-            27.135000228881836,
+            27.17028045654297,
             18.15479850769043,
             85.23359680175781
           ],
           "min": [
-            -27.135000228881836,
+            -27.17028045654297,
             -6.34499979019165,
             -78.30000305175781
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 117,
+        "contact_edges": 116,
         "contact_kind_counts": {
-          "embedded_volume": 17,
+          "embedded_volume": 16,
           "surface_contact": 3,
           "surface_intersection": 97
         },
@@ -458,9 +458,9 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 62,
+        "contact_edges": 61,
         "contact_kind_counts": {
-          "embedded_volume": 5,
+          "embedded_volume": 4,
           "surface_contact": 3,
           "surface_intersection": 54
         },

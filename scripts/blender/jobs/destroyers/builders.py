@@ -33,31 +33,36 @@ def build_luftschild_27(ctx):
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="pearl", bevel=0.08)
 
-        # Sculpted sloping Gleitform AESA citadel & glowing phased-array pyramid!
+        # Sculpted sloping Gleitform AESA citadel (extended flat flank Z=2.5..13.5 hosting 4x ±X side pods!)
+        # + realistic low-profile phased-array radar housing (replaces bright arcade crystal!).
         fc.loft(ctx, lod, "HULL__AesaCitadel", [
-            fc.st(-0.5, 3.2, 5.4, 4.2, chamfer=1.35),
-            fc.st(3.5, 3.2, 6.8, 5.2, chamfer=1.55),
-            fc.st(11.0, 3.2, 6.8, 5.2, chamfer=1.55),
-            fc.st(15.5, 3.2, 4.8, 4.0, chamfer=1.25),
+            fc.st(-0.5, 3.2, 5.4, 4.2, chamfer=1.10),
+            fc.st(2.5, 3.2, 6.8, 5.2, chamfer=0.85),
+            fc.st(13.5, 3.2, 6.8, 5.2, chamfer=0.85),
+            fc.st(16.5, 3.2, 4.8, 4.0, chamfer=1.05),
         ], mat="violet", bevel=0.06)
         fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 0.4, 3.6, 5.1, 6.65, 2.6, 3.4, glass_mat="sensor", brow_mat="pearl")
-        fc.cyl(ctx, lod, "HULL__AesaPyramid", (0.0, 8.7, 7.0), 3.8, 3.8, mat="pearl", axis="Y", segments=4, radius_top=1.15)
+        fc.loft(ctx, lod, "HULL__AesaMast", [
+            fc.st(4.6, 6.5, 8.45, 2.65, chamfer=0.65),
+            fc.st(9.4, 6.5, 8.45, 2.65, chamfer=0.65),
+        ], mat="dark_steel", bevel=0.03)
+        fc.box(ctx, lod, "HULL__AesaCap", (0.0, 8.60, 7.0), (4.4, 0.45, 4.2), mat="steel", bevel=0.02)
         if lod != "LOD2":
             for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-                fc.box(ctx, lod, f"HULL__AesaFace{tag}", (side * 2.55, 8.3, 7.0), (0.65, 2.1, 2.9), mat="emerald", bevel=0.02)
-            fc.box(ctx, lod, "HULL__AesaFaceFwd", (0.0, 8.3, 4.45), (2.9, 2.1, 0.65), mat="emerald", bevel=0.02)
+                fc.box(ctx, lod, f"HULL__AesaFace{tag}", (side * 2.62, 7.65, 7.0), (0.28, 0.72, 3.4), mat="emerald", bevel=0.015)
+            fc.box(ctx, lod, "HULL__AesaFaceFwd", (0.0, 7.65, 4.58), (3.4, 0.72, 0.28), mat="emerald", bevel=0.015)
 
-        # Recessed violet foredeck VLS surround + sleek outer flank armor strakes + emerald strips!
+        # Recessed violet foredeck VLS surround + sleek outer flank armor strakes hosting 4x 90° ±X side PD turrets!
         fc.box(ctx, lod, "HULL__ForeVlsArmor", (0.0, 3.68, -16.0), (7.8, 0.42, 14.5), mat="violet", bevel=0.03)
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
             fc.loft(ctx, lod, f"HULL__FlankStrake{tag}", [
                 fc.st(-20.0, -2.25, 2.15, 1.45, cx=side * 8.4, chamfer=0.42),
-                fc.st(-1.5, -2.55, 2.78, 2.35, cx=side * 8.8, chamfer=0.55),  # flush flank T4-T7 sponson deck
+                fc.st(-1.5, -2.55, 2.78, 2.35, cx=side * 8.8, chamfer=0.55),  # flush 90° ±X T4-T7 wall at X=±11.15
                 fc.st(21.0, -2.55, 2.78, 2.35, cx=side * 8.8, chamfer=0.55),
                 fc.st(26.5, -2.25, 2.05, 1.35, cx=side * 8.2, chamfer=0.38),
             ], mat="violet", bevel=0.04)
             if lod != "LOD2":
-                fc.box(ctx, lod, f"HULL__FlankGlow{tag}", (side * 11.2, 0.35, 9.0), (0.35, 0.55, 22.0), mat="emerald")
+                fc.box(ctx, lod, f"HULL__FlankGlow{tag}", (side * 11.2, -1.75, 9.5), (0.32, 0.38, 21.0), mat="emerald")
 
         fc.radiator_bank(ctx, lod, "HULL__AftRad", 7.8, 0.5, 20.0, 32.0, 1.1, 2.2, count=5, fin_mat="dark_steel", base_mat="violet")
         fc.shrouded_engine_pair(ctx, lod, 4.2, 1.15, 36.8, 1.82, 6.2, shroud_mat="violet", nozzle_mat="dark_steel", collar_mat="emerald", glow_mat="emerald", segments=14, tag="Up")
@@ -79,9 +84,9 @@ def build_sturmgeleit_28(ctx):
         fc.st(-25.0, belly, 2.25, 7.65, chamfer=1.42),
         fc.st(-21.5, belly, 3.78, 8.45, chamfer=1.55),  # stepped upper bow battery terrace
         fc.st(-11.0, belly, 3.78, 9.65, chamfer=1.65),
-        fc.st(-4.5, belly, 6.38, 8.85, chamfer=1.65),   # sweeping integrated hunched battle bridge
-        fc.st(2.0, belly, 6.38, 9.05, chamfer=1.65),
-        fc.st(9.5, belly, 6.38, 9.25, chamfer=1.65),
+        fc.st(-4.5, belly, 6.60, 9.15, chamfer=0.95),   # sweeping integrated hunched battle bridge (flat ±X wall for 4x side pods)
+        fc.st(2.0, belly, 6.60, 9.15, chamfer=0.95),
+        fc.st(9.5, belly, 6.60, 9.15, chamfer=0.95),
         fc.st(15.0, belly, 3.85, 10.2, chamfer=1.65),
         fc.st(30.5, belly, 3.45, 8.25, chamfer=1.35),
         fc.st(35.0, -2.45, 2.65, 6.45, chamfer=1.08),

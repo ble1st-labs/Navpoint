@@ -12,10 +12,12 @@
 | **Klein (`1.0×`, `22–34 u`): Jäger (`04–06`), Kurier (`09`), Scout, Standard** | `1–2` | **1×** individuelle Cockpit-Kapsel (`2` Plätze, `utility.escape_capsule.<schiff>`). |
 | **Korvetten / Kanonenboote (`1.6×`, `51–68 u`): `13`, `18–22`** | `8` | Feste mehrstufige Kommandobrücke (kein Escape Pod) + **1×** `utility.escape_capsule.medium` (`8` Plätze, konisch-oktogonaler Druckkapsel-Stil). |
 | **Mittel (`2.2×`, `97–130 u`): `08`, `10`, `11 Schürfer`, `12`, `14`, `29`, `30`** | `16` | Feste mehrstufige Kommandobrücke + **2×** `utility.escape_capsule.medium` (`16` Plätze). |
-| **Mittel – Werft-/Bauschiffe (`2.2×`, `114–123 u`): `01`, `02`, `03`** | `24` | Feste mehrstufige Kommandobrücke + **3×** `utility.escape_capsule.medium` (`24` Plätze). |
-| **Groß (`2.6×–2.7×`, `151–178 u`): Fregatten (`15–17`), Karawane, Hauler, Tanker (`23–24`)** | `24–32` | Feste mehrstufige Kommandobrücke + **2×** `utility.escape_capsule.large` (`32` Plätze, schweres konisch-oktogonales 16-Mann-Rettungsboot). |
-| **Capital – Zerstörer (`3.0×`, `210–228 u`): `27`, `28`** | `64` | Feste große Gefechtsbrücke + **4×** `utility.escape_capsule.large` (`64` Plätze). |
-| **Capital – Träger (`3.0×`, `245–264 u`): `25`, `26`** | `80` | Feste große Trägerinsel / Zitadelle + **5×** (`26`, `80` Plätze) bzw. **6×** (`25`, `96` Plätze) `utility.escape_capsule.large`. |
+| **Mittel – Werft-/Bauschiffe (`2.2×`, `114–131 u`): `01`, `02`, `03`** | `24` | Feste Kommandobrücke + **3×** (`01`, `03` dorsal, `24` Plätze) bzw. **4×** (`02 Reparaturwerft` seitlich `±X`, `32` Plätze inkl. 1 Reservekapsel) `utility.escape_capsule.medium`. |
+| **Groß (`2.6×–2.7×`, `151–184 u`): Fregatten (`15–17`), Karawane, Hauler, Tanker (`23–24`)** | `24–32` | Feste Kommandobrücke + **2×** `utility.escape_capsule.large` (`32` Plätze; bei Hauler, `07`, `15`, `17`, `23` als seitliche `±X`-Ausstoßbuchten, bei `16`, `24` dorsal). |
+| **Capital – Zerstörer (`3.0×`, `224–228 u`): `27`, `28`** | `64` | Feste Gefechtsbrücke + **4×** `utility.escape_capsule.large` seitlich `±X` (`2 BB / 2 StB`, `64` Plätze, dunkle Militärvariante). |
+| **Capital – Träger (`3.0×`, `245–264 u`): `25`, `26`** | `80` | Feste Trägerinsel / Zitadelle + **6×** `utility.escape_capsule.large` seitlich `±X` (`3 BB / 3 StB`, `96` Plätze = 1 Reservekapsel, dunkle Militärvariante; Flugdeck bei `25 Kronenträger` 100 % frei). |
+
+**Militär-Farbvariante:** Alle Kampfschiffe (`ship.m2.standard` als gepanzerte Druckluke ohne Doppel-Cockpit-Visier, `13`, `15–22`, `25–30`) verwenden auf denselben Schnittstellen und Geometrien eine dunkle Militär-Ausführung (`dark_steel` / `steel` mit `hazard`-Markierung), während zivile und Industrieschiffe bei `pearl` bleiben. Seitliche `±X`-Kapselbuchten besitzen eigene `Q_PORT`/`Q_STBD`-Anker-Quaternions und seitliche Trennkorridore (`[-1, 0, 0]` / `[1, 0, 0]`), die pro Bucht gegen die Rumpf-BVH geprüft werden.
 
 ## 2. Gemeinsame Schnittstelle, individuelle Form
 

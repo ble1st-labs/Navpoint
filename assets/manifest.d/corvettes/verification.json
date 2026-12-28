@@ -67,9 +67,9 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 2,
-        "LOD0": 27,
-        "LOD1": 27,
-        "LOD2": 23
+        "LOD0": 26,
+        "LOD1": 26,
+        "LOD2": 22
       },
       "source": "assets/blender/corvettes/ship.concept.18.kuestenschwarm.blend",
       "triangles": {
@@ -143,9 +143,9 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 2,
-        "LOD0": 24,
-        "LOD1": 24,
-        "LOD2": 19
+        "LOD0": 23,
+        "LOD1": 23,
+        "LOD2": 18
       },
       "source": "assets/blender/corvettes/ship.concept.19.kuestenspeer.blend",
       "triangles": {
@@ -219,9 +219,9 @@
       ],
       "runtime_mesh_nodes": {
         "COLLISION": 2,
-        "LOD0": 24,
-        "LOD1": 24,
-        "LOD2": 19
+        "LOD0": 23,
+        "LOD1": 23,
+        "LOD2": 18
       },
       "source": "assets/blender/corvettes/ship.concept.20.tarnessel.blend",
       "triangles": {
@@ -2095,14 +2095,14 @@
     "corvettes: exactly one referenced editable .blend per asset and no extras",
     "corvettes: no unreferenced/missing previews; extra=[], missing=[]",
     "git: branch name available",
-    "git: diff --check",
-    "git: no new binary files outside assets/: []",
-    "repository: no Blender backups/temp/caches: []"
+    "git: diff --check"
   ],
   "device_tested": false,
   "errors": [
     "corvettes: verification_files reference existing reports only: {'automated': 'assets/manifest.d/corvettes/verification.json', 'persistent_sources': 'assets/manifest.d/corvettes/source-verification.json', 'visual_self_review': 'assets/manifest.d/corvettes/visual-review.json'}",
-    "git: no simulation crate changes"
+    "git: no simulation crate changes",
+    "git: no new binary files outside assets/: ['scripts/blender/jobs/__pycache__/capsules.cpython-314.pyc']",
+    "repository: no Blender backups/temp/caches: ['/home/gerd/Navpoint/scripts/blender/jobs/__pycache__']"
   ],
   "group": "corvettes",
   "runtime_verified": false,

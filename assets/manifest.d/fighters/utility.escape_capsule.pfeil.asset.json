@@ -50,14 +50,14 @@
   "bounds": {
     "COLLISION": {
       "max": [
-        1.1016600131988525,
-        1.1615999937057495,
-        2.7220001220703125
+        1.1272799968719482,
+        1.2848000526428223,
+        2.7720000743865967
       ],
       "min": [
-        -1.1016600131988525,
-        -0.527999997138977,
-        -2.822000026702881
+        -1.1272799968719482,
+        -0.5455999970436096,
+        -2.7720000743865967
       ]
     },
     "LOD0": {
@@ -68,7 +68,7 @@
       ],
       "min": [
         -0.974399983882904,
-        -0.3871999979019165,
+        -0.3783999979496002,
         -2.450000047683716
       ]
     },
@@ -80,7 +80,7 @@
       ],
       "min": [
         -0.974399983882904,
-        -0.3871999979019165,
+        -0.3783999979496002,
         -2.450000047683716
       ]
     },
@@ -92,7 +92,7 @@
       ],
       "min": [
         -0.974399983882904,
-        -0.3871999979019165,
+        -0.3783999979496002,
         -2.450000047683716
       ]
     },
@@ -125,7 +125,7 @@
             ],
             "min": [
               -0.974399983882904,
-              -0.3871999979019165,
+              -0.3783999979496002,
               -2.450000047683716
             ]
           },
@@ -151,7 +151,7 @@
             ],
             "min": [
               -0.974399983882904,
-              -0.3871999979019165,
+              -0.3783999979496002,
               -2.450000047683716
             ]
           },
@@ -177,7 +177,7 @@
             ],
             "min": [
               -0.974399983882904,
-              -0.3871999979019165,
+              -0.3783999979496002,
               -2.450000047683716
             ]
           },
@@ -216,10 +216,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/fighters/utility.escape_capsule.pfeil_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "0782edd3edb2b6fa5a45b4ba9f47b74b632991ac6e9ddf2d579e016a2bd2faf8",
+    "sha256": "6720bc00433b52e0553f772777bb5af61d95ab63df624610039a1241ef84a4bd",
     "triangles": 12
   },
-  "content_hash": "1d2284943e633d81261113bee18745bea13bb0b625cd69a959824d4547d04d7f",
+  "content_hash": "5f7f4f5357fb2178748de40279b3ec2c7d0b6bf8464cc82d7829588c3f207474",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -244,21 +244,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/utility.escape_capsule.pfeil.lod0.glb",
-      "sha256": "1d2284943e633d81261113bee18745bea13bb0b625cd69a959824d4547d04d7f",
+      "sha256": "5f7f4f5357fb2178748de40279b3ec2c7d0b6bf8464cc82d7829588c3f207474",
       "triangles": 620,
       "vertices": 326
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/utility.escape_capsule.pfeil.lod1.glb",
-      "sha256": "60aceae09cb608cd1152a5d9336b4a08bffdb03abeefbdd370291ba7ce2ec0bd",
+      "sha256": "85ce6f04c73e251360f1c58166191b63522a04af1940d90de21728bc0b227963",
       "triangles": 228,
       "vertices": 126
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/utility.escape_capsule.pfeil.lod2.glb",
-      "sha256": "ecd69d11b7205bc4e64705231cbb714503901ab04f65015abf978cc564a8ad98",
+      "sha256": "679b1a16c6a00bfb0ef59a626ad24e431f3a6a7804dea1812716989a19c6a766",
       "triangles": 160,
       "vertices": 88
     }
@@ -307,13 +307,13 @@
   "output": "assets/runtime/fighters/utility.escape_capsule.pfeil.lod0.glb",
   "outputs": [
     {
-      "bytes": 43664,
+      "bytes": 43712,
       "derivation": "evaluated duplicates joined by parent+material; editable source untouched",
       "lod": "LOD0",
       "path": "assets/runtime/fighters/utility.escape_capsule.pfeil.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "1d2284943e633d81261113bee18745bea13bb0b625cd69a959824d4547d04d7f",
+      "sha256": "5f7f4f5357fb2178748de40279b3ec2c7d0b6bf8464cc82d7829588c3f207474",
       "source": "assets/blender/fighters/utility.escape_capsule.pfeil.blend",
       "source_part_count": 8
     },
@@ -324,7 +324,7 @@
       "path": "assets/runtime/fighters/utility.escape_capsule.pfeil.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "60aceae09cb608cd1152a5d9336b4a08bffdb03abeefbdd370291ba7ce2ec0bd",
+      "sha256": "85ce6f04c73e251360f1c58166191b63522a04af1940d90de21728bc0b227963",
       "source": "assets/blender/fighters/utility.escape_capsule.pfeil.blend",
       "source_part_count": 6
     },
@@ -335,18 +335,18 @@
       "path": "assets/runtime/fighters/utility.escape_capsule.pfeil.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 3,
-      "sha256": "ecd69d11b7205bc4e64705231cbb714503901ab04f65015abf978cc564a8ad98",
+      "sha256": "679b1a16c6a00bfb0ef59a626ad24e431f3a6a7804dea1812716989a19c6a766",
       "source": "assets/blender/fighters/utility.escape_capsule.pfeil.blend",
       "source_part_count": 4
     },
     {
-      "bytes": 2556,
+      "bytes": 2532,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/fighters/utility.escape_capsule.pfeil_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 1,
-      "sha256": "0782edd3edb2b6fa5a45b4ba9f47b74b632991ac6e9ddf2d579e016a2bd2faf8",
+      "sha256": "6720bc00433b52e0553f772777bb5af61d95ab63df624610039a1241ef84a4bd",
       "source": "assets/blender/fighters/utility.escape_capsule.pfeil.blend",
       "source_part_count": 1
     }
@@ -354,12 +354,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 259380,
+      "bytes": 258646,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/fighters/utility.escape_capsule.pfeil.three_quarter.png",
       "review_state": "attached",
-      "sha256": "a4ce59873492c5d6d936d26fb404c7d05a319f589676749561553533a7fb8bb4",
+      "sha256": "addfb4029574d555bb1a6210cca3170d24f150967124b0f3bd15d0b6e7cc7296",
       "source": [
         "assets/blender/fighters/utility.escape_capsule.pfeil.blend"
       ],
@@ -369,12 +369,12 @@
       "width": 640
     },
     {
-      "bytes": 239317,
+      "bytes": 238507,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/fighters/utility.escape_capsule.pfeil.side.png",
       "review_state": "attached",
-      "sha256": "f83823a888c5bc1071f65735ca2fb0ceaae5d75896c672a0c6b1f349b709c1c2",
+      "sha256": "fc2c7b7504c83c487f94cd1eaae92c51171f3fe05d045a6fb8027638ad94ac5a",
       "source": [
         "assets/blender/fighters/utility.escape_capsule.pfeil.blend"
       ],
@@ -384,13 +384,13 @@
       "width": 640
     },
     {
-      "bytes": 204881,
+      "bytes": 205844,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/fighters/utility.escape_capsule.pfeil.debug_collision.png",
       "review_state": "attached",
-      "sha256": "cfb9b32f38299407d080c7495de76a162664a62515a78ccb32eff4b587a2a65b",
+      "sha256": "406654d3e6e233f32d9e7ae8635d8ba82e2d207e525fc914949cc753287c845f",
       "source": [
         "assets/blender/fighters/utility.escape_capsule.pfeil.blend"
       ],
@@ -435,7 +435,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 22
   },
-  "source_sha256": "6cf75744ff4c35a8c6cccc236e9145f7d7f1174c1d9d2b7f959ac53c0bffbee6",
+  "source_sha256": "99a7743e8ed1bd30dace31f266cbf5291951934fdd08f4aa2863097e6c079825",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

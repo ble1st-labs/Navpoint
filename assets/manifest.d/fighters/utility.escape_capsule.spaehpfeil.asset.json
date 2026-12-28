@@ -50,14 +50,14 @@
   "bounds": {
     "COLLISION": {
       "max": [
-        1.2065800428390503,
-        1.187999963760376,
-        2.885319948196411
+        1.2346400022506714,
+        1.3140000104904175,
+        2.9383199214935303
       ],
       "min": [
-        -1.2065800428390503,
-        -0.5400000214576721,
-        -2.9913198947906494
+        -1.2346400022506714,
+        -0.5579999685287476,
+        -2.9383199214935303
       ]
     },
     "LOD0": {
@@ -68,7 +68,7 @@
       ],
       "min": [
         -1.067199945449829,
-        -0.3959999978542328,
+        -0.3869999945163727,
         -2.5969998836517334
       ]
     },
@@ -80,7 +80,7 @@
       ],
       "min": [
         -1.067199945449829,
-        -0.3959999978542328,
+        -0.3869999945163727,
         -2.5969998836517334
       ]
     },
@@ -92,7 +92,7 @@
       ],
       "min": [
         -1.067199945449829,
-        -0.3959999978542328,
+        -0.3869999945163727,
         -2.5969998836517334
       ]
     },
@@ -125,14 +125,15 @@
             ],
             "min": [
               -1.067199945449829,
-              -0.3959999978542328,
+              -0.3869999945163727,
               -2.5969998836517334
             ]
           },
           "connected_component_count": 1,
           "contact_edges": 11,
           "contact_kind_counts": {
-            "surface_intersection": 11
+            "surface_contact": 2,
+            "surface_intersection": 9
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -151,14 +152,15 @@
             ],
             "min": [
               -1.067199945449829,
-              -0.3959999978542328,
+              -0.3869999945163727,
               -2.5969998836517334
             ]
           },
           "connected_component_count": 1,
           "contact_edges": 9,
           "contact_kind_counts": {
-            "surface_intersection": 9
+            "surface_contact": 2,
+            "surface_intersection": 7
           },
           "disconnected_components": [],
           "duplicate_groups": [],
@@ -177,7 +179,7 @@
             ],
             "min": [
               -1.067199945449829,
-              -0.3959999978542328,
+              -0.3869999945163727,
               -2.5969998836517334
             ]
           },
@@ -216,10 +218,10 @@
     "preview": "separate edge-wire proof; never solid in visible previews",
     "runtime_file": "assets/runtime/fighters/utility.escape_capsule.spaehpfeil_collision.glb",
     "runtime_usage": "collision_only_not_visible_render_geometry",
-    "sha256": "9a306342a3072cdf32b6c8c3b37684583d5f2ada284f1093703a94b12620ba0b",
+    "sha256": "e8a37b8cea70f6ae74077131bc2f13c6c4938b4e353a5f54828a98dfb83e47a2",
     "triangles": 12
   },
-  "content_hash": "cce8d3aec6830f6631e9254e5ec1838fdfedaa0d92b36c8dc5dc46e66324798b",
+  "content_hash": "e1e115c7d4701e3400a4a409a8f9456e0a2c17ea0130de64021b5c1145d8060e",
   "content_hash_algorithm": "SHA-256",
   "design": {
     "features": [],
@@ -244,21 +246,21 @@
     "LOD0": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/utility.escape_capsule.spaehpfeil.lod0.glb",
-      "sha256": "cce8d3aec6830f6631e9254e5ec1838fdfedaa0d92b36c8dc5dc46e66324798b",
+      "sha256": "e1e115c7d4701e3400a4a409a8f9456e0a2c17ea0130de64021b5c1145d8060e",
       "triangles": 620,
       "vertices": 326
     },
     "LOD1": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/utility.escape_capsule.spaehpfeil.lod1.glb",
-      "sha256": "96cc6700abed1cac34513f16348fbe42c478f93f1dde0db4f679c0b767920f88",
+      "sha256": "a990fd63dd27119900f9f1c7a391c12460c72dbd77cb89e17f0fc64254401d7f",
       "triangles": 228,
       "vertices": 126
     },
     "LOD2": {
       "derivation": "same parameters; reduced segments and optional small parts; no uniform scaling",
       "file": "assets/runtime/fighters/utility.escape_capsule.spaehpfeil.lod2.glb",
-      "sha256": "f59660f36660e5b3eb5b83bcf44a28debc61e3b4cdf1d6882f695158d160ee0e",
+      "sha256": "e3595fe99b253d283e77face03a3fdecc279c64be763bebfac2d2e60dd180ad0",
       "triangles": 160,
       "vertices": 88
     }
@@ -313,7 +315,7 @@
       "path": "assets/runtime/fighters/utility.escape_capsule.spaehpfeil.lod0.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "cce8d3aec6830f6631e9254e5ec1838fdfedaa0d92b36c8dc5dc46e66324798b",
+      "sha256": "e1e115c7d4701e3400a4a409a8f9456e0a2c17ea0130de64021b5c1145d8060e",
       "source": "assets/blender/fighters/utility.escape_capsule.spaehpfeil.blend",
       "source_part_count": 8
     },
@@ -324,7 +326,7 @@
       "path": "assets/runtime/fighters/utility.escape_capsule.spaehpfeil.lod1.glb",
       "role": "visible",
       "runtime_mesh_nodes": 4,
-      "sha256": "96cc6700abed1cac34513f16348fbe42c478f93f1dde0db4f679c0b767920f88",
+      "sha256": "a990fd63dd27119900f9f1c7a391c12460c72dbd77cb89e17f0fc64254401d7f",
       "source": "assets/blender/fighters/utility.escape_capsule.spaehpfeil.blend",
       "source_part_count": 6
     },
@@ -335,18 +337,18 @@
       "path": "assets/runtime/fighters/utility.escape_capsule.spaehpfeil.lod2.glb",
       "role": "visible",
       "runtime_mesh_nodes": 3,
-      "sha256": "f59660f36660e5b3eb5b83bcf44a28debc61e3b4cdf1d6882f695158d160ee0e",
+      "sha256": "e3595fe99b253d283e77face03a3fdecc279c64be763bebfac2d2e60dd180ad0",
       "source": "assets/blender/fighters/utility.escape_capsule.spaehpfeil.blend",
       "source_part_count": 4
     },
     {
-      "bytes": 2580,
+      "bytes": 2576,
       "derivation": "separate coarse collision nodes; no join",
       "lod": "COLLISION",
       "path": "assets/runtime/fighters/utility.escape_capsule.spaehpfeil_collision.glb",
       "role": "collision",
       "runtime_mesh_nodes": 1,
-      "sha256": "9a306342a3072cdf32b6c8c3b37684583d5f2ada284f1093703a94b12620ba0b",
+      "sha256": "e8a37b8cea70f6ae74077131bc2f13c6c4938b4e353a5f54828a98dfb83e47a2",
       "source": "assets/blender/fighters/utility.escape_capsule.spaehpfeil.blend",
       "source_part_count": 1
     }
@@ -354,12 +356,12 @@
   "pivots": [],
   "previews": [
     {
-      "bytes": 261098,
+      "bytes": 260393,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/fighters/utility.escape_capsule.spaehpfeil.three_quarter.png",
       "review_state": "attached",
-      "sha256": "d2815cb26de73fd58926064afbc727697d11c60176048ab76c8e17bd35f32d4e",
+      "sha256": "f4241a610e1dc394b2bb79b515942e5c1dac3bc0f0d38ae23d0898864519092d",
       "source": [
         "assets/blender/fighters/utility.escape_capsule.spaehpfeil.blend"
       ],
@@ -369,12 +371,12 @@
       "width": 640
     },
     {
-      "bytes": 242367,
+      "bytes": 240670,
       "collision_display": "not_included",
       "height": 480,
       "path": "assets/previews/fighters/utility.escape_capsule.spaehpfeil.side.png",
       "review_state": "attached",
-      "sha256": "36748913df7ac7288a975c096783c71055c66c9e7d66a87c890d1493134f1aa5",
+      "sha256": "23cb31596f6890a09267a962e51c1c4dde459b8724ce87a270ea254509dc79d3",
       "source": [
         "assets/blender/fighters/utility.escape_capsule.spaehpfeil.blend"
       ],
@@ -384,13 +386,13 @@
       "width": 640
     },
     {
-      "bytes": 204403,
+      "bytes": 206399,
       "collision_display": "collision_only_edge_wire",
       "hardpoint_labels": "separate_debug_hardpoints_preview",
       "height": 480,
       "path": "assets/previews/fighters/utility.escape_capsule.spaehpfeil.debug_collision.png",
       "review_state": "attached",
-      "sha256": "800e05b90d4bf28746c6c36fa666a3103b27ec34ceb511af3e9fee104bac7e7f",
+      "sha256": "34039c602a6e10526088b52452ca90b1b1da13e8dd4a0431e6f40ecf6940e7eb",
       "source": [
         "assets/blender/fighters/utility.escape_capsule.spaehpfeil.blend"
       ],
@@ -435,7 +437,7 @@
     "unapplied_recess_boolean_modifiers": 0,
     "unapplied_triangulate_modifiers": 22
   },
-  "source_sha256": "0764929c37ec68e9a0c7647f51fd9a962e9a096818d0d22d798773165e9fc06a",
+  "source_sha256": "58575bd8b82a4965abfb194d8f7487fd6738b04ec496649a088a1bbe76284cc9",
   "status": "graybox",
   "validation_schema_version": 1,
   "verification": {

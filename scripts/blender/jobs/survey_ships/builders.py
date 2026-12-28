@@ -44,15 +44,15 @@ def build_vermessungsstern_10(ctx):
                 fc.cyl(ctx, lod, f"HULL__LabRing_{bt}", (9.4, 0.45, zb), 2.32, 0.65, mat="violet", axis="Z", segments=14)
             fc.dome(ctx, lod, "HULL__LabCap", (9.4, 0.45, -9.2), (1.85, 1.85, 1.15), mat="emerald", segments=12, rings=5)
 
-        # Signature sculpted dorsal sensor crossbar with twin measurement rings & emerald hubs.
+        # Signature sculpted dorsal sensor crossbar (shifted slightly aft & lower for cleaner T0/T1 fire arcs!).
         fc.loft(ctx, lod, "HULL__SensorMast", [
-            fc.st(0.2, 2.5, 5.4, 1.45, chamfer=0.45),
-            fc.st(3.8, 2.5, 5.4, 1.45, chamfer=0.45),
+            fc.st(2.6, 2.5, 4.65, 1.35, chamfer=0.42),
+            fc.st(6.0, 2.5, 4.65, 1.35, chamfer=0.42),
         ], mat="violet", bevel=0.04)
-        fc.box(ctx, lod, "HULL__SensorCrossbar", (0.0, 5.2, 2.0), (19.6, 1.35, 2.8), mat="utility", bevel=0.04)
+        fc.box(ctx, lod, "HULL__SensorCrossbar", (0.0, 4.55, 4.3), (19.6, 1.20, 2.5), mat="utility", bevel=0.04)
         for side, tag in ((-1.0, "Port"), (1.0, "Stbd")):
-            fc.ring(ctx, lod, f"HULL__SurveyRing{tag}", (side * 8.4, 5.2, 2.0), 2.45, 1.68, 1.15, mat="pearl", axis="Z", segments=16)
-            fc.cyl(ctx, lod, f"HULL__SurveyHub{tag}", (side * 8.4, 5.2, 2.0), 0.78, 2.9, mat="emerald", axis="Z", segments=12)
+            fc.ring(ctx, lod, f"HULL__SurveyRing{tag}", (side * 8.4, 4.55, 4.3), 2.35, 1.60, 1.10, mat="pearl", axis="Z", segments=16)
+            fc.cyl(ctx, lod, f"HULL__SurveyHub{tag}", (side * 8.4, 4.55, 4.3), 0.76, 2.8, mat="emerald", axis="Z", segments=12)
             # Sculpted forward flank sensor cheeks (U0/U1).
             fc.loft(ctx, lod, f"HULL__FlankPod{tag}", [
                 fc.st(-16.2, -1.45, 1.18, 0.95, cx=side * 5.0, chamfer=0.32),
@@ -87,7 +87,8 @@ def build_gassammler_12(ctx):
     ]
     for lod in fc.LODS:
         fc.loft(ctx, lod, "HULL__MainBody", hull, mat="pearl", bevel=0.07)
-        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 11.4, 14.2, 3.65, 5.15, 2.4, 3.0, glass_mat="sensor", brow_mat="violet")
+        # Clearly readable armored industrial stern bridge crest overlooking the three gas tanks!
+        fc.integrated_visor(ctx, lod, "HULL__BridgeVisor", 11.2, 14.8, 4.65, 6.25, 2.4, 3.0, glass_mat="sensor", brow_mat="dark_steel", style="industrial")
 
         # Signature glowing compression collar inside the flared bow scoop (centered at Y=1.1 -> clears belly!).
         fc.ring(ctx, lod, "HULL__ScoopRingOuter", (0.0, 1.1, -23.3), 5.6, 3.8, 1.45, mat="violet", axis="Z", segments=16)

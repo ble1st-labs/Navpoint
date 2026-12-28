@@ -180,17 +180,31 @@ def audit_clearance(ctx, review: dict) -> dict:
         errors.append("no_attached_capsule_mesh")
     if not obstacle_source:
         errors.append("no_remaining_hull_obstacle_mesh")
-    capsule = [_mesh_data(ctx.root, obj) for obj in capsule_source]
+    capsule = []
+    default_dir = Vector(review["separation_direction"])
+    for obj in capsule_source:
+        raw_dir = obj.get("separation_direction")
+        if raw_dir is None and obj.parent is not None:
+            raw_dir = obj.parent.get("separation_direction")
+        part_dir = Vector(raw_dir) if raw_dir is not None else default_dir
+        if part_dir.length_squared <= 1e-12:
+            part_dir = default_dir
+        else:
+            part_dir = part_dir.normalized()
+        data = _mesh_data(ctx.root, obj)
+        data["separation_direction"] = part_dir
+        capsule.append(data)
     obstacles = [(obj.name, _tree(_mesh_data(ctx.root, obj))) for obj in obstacle_source]
-    direction = Vector(review["separation_direction"])
+    direction = default_dir
     samples = []
     overlaps = []
     for fraction in review["sample_fractions"]:
         offset = direction * (review["travel"] * fraction)
         sample_overlaps = []
         for part in capsule:
+            part_offset = part["separation_direction"] * (review["travel"] * fraction)
             moved = dict(part)
-            moved["vertices"] = [vertex + offset for vertex in part["vertices"]]
+            moved["vertices"] = [vertex + part_offset for vertex in part["vertices"]]
             tree = _tree(moved)
             for obstacle_name, obstacle_tree in obstacles:
                 pairs = tree.overlap(obstacle_tree)

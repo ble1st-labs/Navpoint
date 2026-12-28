@@ -34,7 +34,8 @@
             "contact_edges": 114,
             "contact_kind_counts": {
               "embedded_volume": 16,
-              "surface_intersection": 98
+              "surface_contact": 2,
+              "surface_intersection": 96
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -61,7 +62,8 @@
             "contact_edges": 104,
             "contact_kind_counts": {
               "embedded_volume": 16,
-              "surface_intersection": 88
+              "surface_contact": 2,
+              "surface_intersection": 86
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -135,7 +137,8 @@
               "contact_edges": 114,
               "contact_kind_counts": {
                 "embedded_volume": 16,
-                "surface_intersection": 98
+                "surface_contact": 2,
+                "surface_intersection": 96
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -162,7 +165,8 @@
               "contact_edges": 104,
               "contact_kind_counts": {
                 "embedded_volume": 16,
-                "surface_intersection": 88
+                "surface_contact": 2,
+                "surface_intersection": 86
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -570,7 +574,7 @@
       },
       "separate_mesh_parts": 168,
       "source": "assets/blender/fighters/ship.concept.04.sturmpfeil.blend",
-      "source_sha256": "232252bea50d07d26c554e353b4b064d0afcdf7cc92f3b64495be2952315618d",
+      "source_sha256": "50959531e07748635a5372447c810a5d7dd0919ccb011d33a7de911f9d1db112",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -791,14 +795,15 @@
                 ],
                 "min": [
                   -1.1019999980926514,
-                  -0.4180000126361847,
+                  -0.40849998593330383,
                   -2.572499990463257
                 ]
               },
               "connected_component_count": 1,
               "contact_edges": 11,
               "contact_kind_counts": {
-                "surface_intersection": 11
+                "surface_contact": 2,
+                "surface_intersection": 9
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -817,14 +822,15 @@
                 ],
                 "min": [
                   -1.1019999980926514,
-                  -0.4180000126361847,
+                  -0.40849998593330383,
                   -2.572499990463257
                 ]
               },
               "connected_component_count": 1,
               "contact_edges": 9,
               "contact_kind_counts": {
-                "surface_intersection": 9
+                "surface_contact": 2,
+                "surface_intersection": 7
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -843,7 +849,7 @@
                 ],
                 "min": [
                   -1.1019999980926514,
-                  -0.4180000126361847,
+                  -0.40849998593330383,
                   -2.572499990463257
                 ]
               },
@@ -885,7 +891,7 @@
       },
       "separate_mesh_parts": 22,
       "source": "assets/blender/fighters/utility.escape_capsule.sturmpfeil.blend",
-      "source_sha256": "ca4f587a0f68ea74060786cddfaa353f8ad01577a03b02cebeff824d84117df3",
+      "source_sha256": "7e42878a8742746b1ea08b85c7750bf000668c50bdc050b95eaa261e6b0f27b4",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -991,9 +997,9 @@
               ]
             },
             "connected_component_count": 1,
-            "contact_edges": 51,
+            "contact_edges": 50,
             "contact_kind_counts": {
-              "embedded_volume": 2,
+              "embedded_volume": 1,
               "surface_intersection": 49
             },
             "disconnected_components": [],
@@ -1091,9 +1097,9 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 51,
+              "contact_edges": 50,
               "contact_kind_counts": {
-                "embedded_volume": 2,
+                "embedded_volume": 1,
                 "surface_intersection": 49
               },
               "disconnected_components": [],
@@ -1371,9 +1377,9 @@
                 ]
               },
               "connected_component_count": 1,
-              "contact_edges": 44,
+              "contact_edges": 43,
               "contact_kind_counts": {
-                "embedded_volume": 2,
+                "embedded_volume": 1,
                 "surface_intersection": 42
               },
               "disconnected_components": [],
@@ -1475,7 +1481,7 @@
       },
       "separate_mesh_parts": 123,
       "source": "assets/blender/fighters/ship.concept.05.pfeil.blend",
-      "source_sha256": "0872dc3c90fbefe096bae99bd87073bf0b0808df76b2115a6b2042eb5464d8e2",
+      "source_sha256": "2ddebf63352ac52617efbd436e52c81782088194a4e22850d9d1a56122aa3767",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -1657,7 +1663,7 @@
                 ],
                 "min": [
                   -0.974399983882904,
-                  -0.3871999979019165,
+                  -0.3783999979496002,
                   -2.450000047683716
                 ]
               },
@@ -1683,7 +1689,7 @@
                 ],
                 "min": [
                   -0.974399983882904,
-                  -0.3871999979019165,
+                  -0.3783999979496002,
                   -2.450000047683716
                 ]
               },
@@ -1709,7 +1715,7 @@
                 ],
                 "min": [
                   -0.974399983882904,
-                  -0.3871999979019165,
+                  -0.3783999979496002,
                   -2.450000047683716
                 ]
               },
@@ -1751,7 +1757,7 @@
       },
       "separate_mesh_parts": 22,
       "source": "assets/blender/fighters/utility.escape_capsule.pfeil.blend",
-      "source_sha256": "6cf75744ff4c35a8c6cccc236e9145f7d7f1174c1d9d2b7f959ac53c0bffbee6",
+      "source_sha256": "99a7743e8ed1bd30dace31f266cbf5291951934fdd08f4aa2863097e6c079825",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -1833,8 +1839,8 @@
             "contact_edges": 51,
             "contact_kind_counts": {
               "embedded_volume": 3,
-              "surface_contact": 6,
-              "surface_intersection": 42
+              "surface_contact": 8,
+              "surface_intersection": 40
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1861,8 +1867,8 @@
             "contact_edges": 48,
             "contact_kind_counts": {
               "embedded_volume": 4,
-              "surface_contact": 6,
-              "surface_intersection": 38
+              "surface_contact": 8,
+              "surface_intersection": 36
             },
             "disconnected_components": [],
             "duplicate_groups": [],
@@ -1937,8 +1943,8 @@
               "contact_edges": 51,
               "contact_kind_counts": {
                 "embedded_volume": 3,
-                "surface_contact": 6,
-                "surface_intersection": 42
+                "surface_contact": 8,
+                "surface_intersection": 40
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -1965,8 +1971,8 @@
               "contact_edges": 48,
               "contact_kind_counts": {
                 "embedded_volume": 4,
-                "surface_contact": 6,
-                "surface_intersection": 38
+                "surface_contact": 8,
+                "surface_intersection": 36
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2117,7 +2123,7 @@
             "bounds": {
               "max": [
                 10.100000381469727,
-                2.6700000762939453,
+                2.5999999046325684,
                 14.142000198364258
               ],
               "min": [
@@ -2350,7 +2356,7 @@
       },
       "separate_mesh_parts": 112,
       "source": "assets/blender/fighters/ship.concept.06.spaehpfeil.blend",
-      "source_sha256": "508864896380436e326f114177cb0cd172ddf4313b0594c076b2fac7834440a6",
+      "source_sha256": "9430d35314b254aa23ecc35423cfd003544aec265355b2f59f924fcc53d9be23",
       "state_part_names": {
         "attached": {
           "LOD0": [],
@@ -2518,14 +2524,15 @@
                 ],
                 "min": [
                   -1.067199945449829,
-                  -0.3959999978542328,
+                  -0.3869999945163727,
                   -2.5969998836517334
                 ]
               },
               "connected_component_count": 1,
               "contact_edges": 11,
               "contact_kind_counts": {
-                "surface_intersection": 11
+                "surface_contact": 2,
+                "surface_intersection": 9
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2544,14 +2551,15 @@
                 ],
                 "min": [
                   -1.067199945449829,
-                  -0.3959999978542328,
+                  -0.3869999945163727,
                   -2.5969998836517334
                 ]
               },
               "connected_component_count": 1,
               "contact_edges": 9,
               "contact_kind_counts": {
-                "surface_intersection": 9
+                "surface_contact": 2,
+                "surface_intersection": 7
               },
               "disconnected_components": [],
               "duplicate_groups": [],
@@ -2570,7 +2578,7 @@
                 ],
                 "min": [
                   -1.067199945449829,
-                  -0.3959999978542328,
+                  -0.3869999945163727,
                   -2.5969998836517334
                 ]
               },
@@ -2612,7 +2620,7 @@
       },
       "separate_mesh_parts": 22,
       "source": "assets/blender/fighters/utility.escape_capsule.spaehpfeil.blend",
-      "source_sha256": "0764929c37ec68e9a0c7647f51fd9a962e9a096818d0d22d798773165e9fc06a",
+      "source_sha256": "58575bd8b82a4965abfb194d8f7487fd6738b04ec496649a088a1bbe76284cc9",
       "state_part_names": {
         "attached": {
           "LOD0": [],

@@ -10,11 +10,11 @@
         "LOD0": {
           "max": [
             25.65603256225586,
-            16.829999923706055,
+            15.180000305175781,
             58.216400146484375
           ],
           "min": [
-            -23.869998931884766,
+            -23.649999618530273,
             -4.289999961853027,
             -50.15999984741211
           ]
@@ -22,11 +22,11 @@
         "LOD1": {
           "max": [
             25.706459045410156,
-            16.566194534301758,
+            14.926961898803711,
             58.216400146484375
           ],
           "min": [
-            -23.869998931884766,
+            -23.649999618530273,
             -4.289999961853027,
             -50.15999984741211
           ]
@@ -34,11 +34,11 @@
         "LOD2": {
           "max": [
             24.77630043029785,
-            16.10787582397461,
+            14.487351417541504,
             58.216400146484375
           ],
           "min": [
-            -23.869998931884766,
+            -23.649999618530273,
             -4.289999961853027,
             -50.15999984741211
           ]
@@ -73,9 +73,9 @@
       },
       "source": "assets/blender/survey_ships/ship.concept.10.vermessungsstern.blend",
       "triangles": {
-        "LOD0": 5804,
-        "LOD1": 2600,
-        "LOD2": 1692
+        "LOD0": 5798,
+        "LOD1": 2594,
+        "LOD2": 1686
       }
     },
     {
@@ -88,7 +88,7 @@
         "LOD0": {
           "max": [
             17.93000030517578,
-            14.739999771118164,
+            14.946800231933594,
             62.20280075073242
           ],
           "min": [
@@ -100,7 +100,7 @@
         "LOD1": {
           "max": [
             17.93000030517578,
-            14.137016296386719,
+            14.946800231933594,
             62.20280075073242
           ],
           "min": [
@@ -112,7 +112,7 @@
         "LOD2": {
           "max": [
             16.719999313354492,
-            13.199999809265137,
+            14.10200023651123,
             62.20280075073242
           ],
           "min": [
@@ -150,7 +150,7 @@
       },
       "source": "assets/blender/survey_ships/ship.concept.12.gassammler.blend",
       "triangles": {
-        "LOD0": 5740,
+        "LOD0": 5732,
         "LOD1": 2688,
         "LOD2": 1520
       }
@@ -298,7 +298,7 @@
     "ship.concept.10.vermessungsstern: LOD2 exported",
     "ship.concept.10.vermessungsstern: strictly decreasing positive LOD triangle counts",
     "ship.concept.10.vermessungsstern: primary output/content_hash",
-    "ship.concept.10.vermessungsstern: LOD0 within job working budget (700, 8300) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5804 (graybox deviations are reported, not hidden)",
+    "ship.concept.10.vermessungsstern: LOD0 within job working budget (700, 8300) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5798 (graybox deviations are reported, not hidden)",
     "ship.concept.10.vermessungsstern: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.10.vermessungsstern: collision is coarser than visible LOD0",
     "ship.concept.10.vermessungsstern: job-required source assembly LOD0/HULL__MainBody",
@@ -1004,7 +1004,7 @@
     "ship.concept.12.gassammler: LOD2 exported",
     "ship.concept.12.gassammler: strictly decreasing positive LOD triangle counts",
     "ship.concept.12.gassammler: primary output/content_hash",
-    "ship.concept.12.gassammler: LOD0 within job working budget (700, 8700) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5740 (graybox deviations are reported, not hidden)",
+    "ship.concept.12.gassammler: LOD0 within job working budget (700, 8700) from design.md §3.1 and §7.1 mobile-first graybox target (incl. larger command bridge + multi-pod escape capsules for max crew); actual 5732 (graybox deviations are reported, not hidden)",
     "ship.concept.12.gassammler: coarse collision AABB envelops visible LOD0 bounds",
     "ship.concept.12.gassammler: collision is coarser than visible LOD0",
     "ship.concept.12.gassammler: job-required source assembly LOD0/HULL__MainBody",
@@ -1521,26 +1521,26 @@
     "survey_ships: exactly one referenced editable .blend per asset and no extras",
     "survey_ships: no unreferenced/missing previews; extra=[], missing=[]",
     "git: branch name available",
-    "git: diff --check",
-    "git: no new binary files outside assets/: []",
-    "repository: no Blender backups/temp/caches: []"
+    "git: diff --check"
   ],
   "device_tested": false,
   "errors": [
     "survey_ships: verification_files reference existing reports only: {'automated': 'assets/manifest.d/survey_ships/verification.json', 'persistent_sources': 'assets/manifest.d/survey_ships/source-verification.json', 'visual_self_review': 'assets/manifest.d/survey_ships/visual-review.json'}",
-    "git: no simulation crate changes"
+    "git: no simulation crate changes",
+    "git: no new binary files outside assets/: ['scripts/blender/jobs/__pycache__/capsules.cpython-314.pyc']",
+    "repository: no Blender backups/temp/caches: ['/home/gerd/Navpoint/scripts/blender/jobs/__pycache__']"
   ],
   "group": "survey_ships",
   "runtime_verified": false,
   "status": "failed",
   "triangle_summary": {
     "ship.concept.10.vermessungsstern": {
-      "LOD0": 5804,
-      "LOD1": 2600,
-      "LOD2": 1692
+      "LOD0": 5798,
+      "LOD1": 2594,
+      "LOD2": 1686
     },
     "ship.concept.12.gassammler": {
-      "LOD0": 5740,
+      "LOD0": 5732,
       "LOD1": 2688,
       "LOD2": 1520
     }

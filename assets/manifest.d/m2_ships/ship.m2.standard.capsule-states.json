@@ -27,11 +27,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 100,
+        "contact_edges": 103,
         "contact_kind_counts": {
           "embedded_volume": 5,
           "surface_contact": 3,
-          "surface_intersection": 92
+          "surface_intersection": 95
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -39,7 +39,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 56
+        "visible_parts": 58
       },
       "LOD1": {
         "base_bounds": {
@@ -55,11 +55,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 77,
+        "contact_edges": 81,
         "contact_kind_counts": {
           "embedded_volume": 3,
           "surface_contact": 3,
-          "surface_intersection": 71
+          "surface_intersection": 75
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -67,7 +67,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 46
+        "visible_parts": 48
       },
       "LOD2": {
         "base_bounds": {
@@ -83,11 +83,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 51,
+        "contact_edges": 55,
         "contact_kind_counts": {
           "embedded_volume": 1,
           "surface_contact": 1,
-          "surface_intersection": 49
+          "surface_intersection": 53
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -95,7 +95,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 35
+        "visible_parts": 37
       }
     },
     "review_state": "attached",
@@ -152,6 +152,7 @@
       "LOD0__HULL__WingArmorStbd",
       "LOD0__HULL__WingArmorPort",
       "LOD0__HULL__WingtipPodPort",
+      "LOD0__HULL__PortWingSensor",
       "LOD0__HULL__SternFinPort",
       "LOD0__HULL__FinTipPort",
       "LOD0__HULL__ThrustCowlPort",
@@ -331,11 +332,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 90,
+        "contact_edges": 92,
         "contact_kind_counts": {
           "embedded_volume": 5,
           "surface_contact": 1,
-          "surface_intersection": 84
+          "surface_intersection": 86
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -343,7 +344,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 50
+        "visible_parts": 51
       },
       "LOD1": {
         "base_bounds": {
@@ -359,11 +360,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 71,
+        "contact_edges": 73,
         "contact_kind_counts": {
           "embedded_volume": 3,
           "surface_contact": 1,
-          "surface_intersection": 67
+          "surface_intersection": 69
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -371,7 +372,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 43
+        "visible_parts": 44
       },
       "LOD2": {
         "base_bounds": {
@@ -387,11 +388,11 @@
           ]
         },
         "connected_component_count": 1,
-        "contact_edges": 47,
+        "contact_edges": 49,
         "contact_kind_counts": {
           "embedded_volume": 1,
           "surface_contact": 1,
-          "surface_intersection": 45
+          "surface_intersection": 47
         },
         "disconnected_components": [],
         "duplicate_groups": [],
@@ -399,7 +400,7 @@
         "non_manifold_meshes": [],
         "semantic_errors": [],
         "status": "passed",
-        "visible_parts": 32
+        "visible_parts": 33
       }
     },
     "review_state": "separated",
