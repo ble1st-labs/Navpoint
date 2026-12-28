@@ -8,13 +8,14 @@ use navpoint_persistence::{
 };
 use navpoint_simulation::{
     ALLOY_CARGO, ALLOY_PRODUCTION_RECIPE, CargoHold, CargoStack, CargoTransferCommand,
-    CargoTransferDirection, CommandQueue, ConsumerId, ConsumerState, ContainerPhase, ContainerUnit,
-    ControlInput, DetachedContainers, DockedTo, EnergyPriority, EnergyState, EscapePodDrift,
-    EscapePodEjected, FIXED_WEAPON_MODULE, FOOD_CARGO, Heading, MainDriveOff, ModuleInventory,
-    ModuleSlot, ModuleType, NpcShip, ORE_CARGO, Position, ProductionStartCommand,
-    RepairRequestCommand, RepairTarget, SalvagePod, ShipControlInput, ShipState, SimulationCommand,
-    StationDefense, StationHull, StationInventory, StationModuleInventory, StationTrade,
-    TestSector, ThrusterState, Velocity, queue_command, recompute_ship_derived, spawn_test_sector,
+    CargoTransferDirection, CarrierDock, CommandQueue, ConsumerId, ConsumerState, ContainerPhase,
+    ContainerUnit, ControlInput, DetachedContainers, DockPhase, DockedTo, EnergyPriority,
+    EnergyState, EscapePodDrift, EscapePodEjected, FIXED_WEAPON_MODULE, FOOD_CARGO, Heading,
+    MainDriveOff, ModuleInventory, ModuleSlot, ModuleType, NpcShip, ORE_CARGO, Position,
+    ProductionStartCommand, RepairRequestCommand, RepairTarget, SalvagePod, ShipControlInput,
+    ShipState, SimulationCommand, StationDefense, StationHull, StationInventory,
+    StationModuleInventory, StationTrade, TestSector, ThrusterState, Velocity, queue_command,
+    recompute_ship_derived, spawn_test_sector,
 };
 
 use common::{paths, registered_world};
@@ -470,6 +471,16 @@ fn motion_state_survives_and_saves_without_it_still_load() {
         unit: unit(0, ContainerPhase::Floating),
     };
     original.entity_mut(player).insert(pod.clone());
+    let dock = CarrierDock {
+        sector: 3,
+        position: Vec3::new(1.0, 2.0, 3.0),
+        yaw: 0.5,
+        phase: DockPhase::Descending,
+        bay: 1,
+        doors: [0.0, 0.75],
+        speed: 4.0,
+    };
+    original.entity_mut(player).insert(dock.clone());
     original.get_mut::<Heading>(player).expect("heading").roll = 2.25;
     recompute_ship_derived(&mut original, player);
     SqlitePersistence::open(paths.clone())
@@ -487,6 +498,7 @@ fn motion_state_survives_and_saves_without_it_still_load() {
         Some(&containers)
     );
     assert_eq!(loaded.get::<SalvagePod>(loaded_player), Some(&pod));
+    assert_eq!(loaded.get::<CarrierDock>(loaded_player), Some(&dock));
     assert_eq!(
         loaded.get::<Heading>(loaded_player).expect("heading").roll,
         2.25

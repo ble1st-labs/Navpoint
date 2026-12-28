@@ -42,6 +42,7 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 | Pfeil links/rechts | Kamera um das Schiff schwenken |
 | Pfeil hoch/runter | Kamera heben/senken (auch unter das Schiff) |
 | `Pos1` | Kamera zurück hinter das Schiff |
+| `E` nahe am Amboss | Andocken anfragen, abbrechen, ablegen (Leitführung, `design.md` §4.14) |
 | `DOCKEN`/`UNDOCKEN` oder `E` | Nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen |
 | `MENU` | Einstellungsfenster und Log-Export öffnen |
 | `Esc` | Einstellungsfenster schließen beziehungsweise Anwendung beenden |

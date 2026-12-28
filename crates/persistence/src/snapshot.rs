@@ -247,6 +247,7 @@ pub(crate) struct ShipSnapshot {
     pub motion: crate::motion::MotionSnapshot,
     pub containers: Option<crate::motion::ContainerSnapshot>,
     pub salvage: Option<crate::motion::SalvageSnapshot>,
+    pub carrier: Option<crate::motion::CarrierSnapshot>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -1128,6 +1129,7 @@ fn capture_ship(
         motion: crate::motion::MotionSnapshot::capture(world, entity),
         containers: crate::motion::ContainerSnapshot::capture(world, entity),
         salvage: crate::motion::SalvageSnapshot::capture(world, entity),
+        carrier: crate::motion::CarrierSnapshot::capture(world, entity),
     })
 }
 

@@ -287,6 +287,17 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - **Größe:** Die mittlere Kapsel misst `4,4 × 3,0 × 7,2 u`, ist also ein Deck hoch, mit Einstiegsluke (`1,1 × 1,8 u`) und Fenstern in Standardgröße auf beiden Flanken; `8` Plätze.
 - **Stand:** nur für den Lotsen. Die geborgene Kapsel hat noch keine Masse und keinen Inhalt.
 
+### 4.14 Andocken am Werftschiff
+
+- **Im Sektor:** Ein Amboss steht zum Spielstart an Steuerbord des Lotsen. Er bewegt sich nicht.
+- **Anfragen:** `E` innerhalb von `150 u` um einen Anflugpunkt weist die nähere Bucht zu, deren Tore öffnen. In dieser Reichweite gilt `E` dem Amboss, nicht einer Station.
+- **Leitführung:** Ab `60 u` vor dem Anflugpunkt übernimmt der Autopilot: um den Rumpf herum zum Punkt, waagerecht in Buchtrichtung ausrichten, senkrecht absenken. Die Düsen zeigen Schub und Gegenschub.
+- **Angedockt:** Die Tore schließen, die Steuerung ist ohne Wirkung. `E` legt ab: Tore auf, senkrecht hinaus, am Anflugpunkt übernimmt wieder der Pilot.
+- **Abbrechen:** `E` bricht ab, solange das Schiff noch über dem Deck ist.
+- **Sperren:** Nur der Lotse; nicht während Container oder Kapsel geholt werden. In der Bucht wird nichts ab- oder angekoppelt. Eine mitgebrachte Kapsel geht beim Andocken an den Amboss über.
+- **HUD:** Unten in der Mitte stehen Reichweite, Leitstrahl mit Entfernung, „LEITFUEHRUNG AKTIV“ mit Schritt und „ANGEDOCKT“.
+- **Noch offen:** Reparieren, Umrüsten und Nachladen im Dock; Kampfsperre; größere Schiffe und Stationen.
+
 ## 5. Technischer Asset-Vertrag
 
 ### 5.1 Koordinaten, Maßstab und Ursprünge

@@ -142,6 +142,9 @@ fn restore_ship(
     if let Some(salvage) = &snapshot.salvage {
         world.entity_mut(entity).insert(salvage.component()?);
     }
+    if let Some(carrier) = &snapshot.carrier {
+        world.entity_mut(entity).insert(carrier.component()?);
+    }
 
     if let Some(input) = snapshot.control.component {
         world

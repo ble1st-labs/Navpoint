@@ -158,6 +158,11 @@ pub fn update_player_flight(
 ) {
     recompute_ship_derived(world, player);
 
+    // The dock ship's guidance flies the ship itself.
+    if crate::carrier::fly_dock(world, player, config.fixed_delta_seconds) {
+        return;
+    }
+
     if let Some(docked) = world.get::<DockedTo>(player).copied() {
         if let Some(mut state) = world.get_mut::<ThrusterState>(player) {
             *state = ThrusterState::default();

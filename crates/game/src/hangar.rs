@@ -10,7 +10,7 @@ use crate::fleet_assets::FleetShipLodState;
 use crate::model_catalog::CatalogModelRoot;
 use crate::thrusters::{DRIFT_SECONDS, Thrusting, drift_progress};
 
-const DOOR: &str = "construction_ships/part.v3.blast_door.lod0.glb";
+pub(crate) const DOOR: &str = "construction_ships/part.v3.blast_door.lod0.glb";
 const SCOUT_HULL: &str = "scout_capsule/ship.m2.scout.lod0.glb";
 const SCOUT_COCKPIT: &str = "scout_capsule/utility.escape_capsule.scout.lod0.glb";
 
@@ -45,6 +45,14 @@ const fn bay(z: f32) -> HangarSpec {
 
 /// Amboss: mirrors the bays in `scripts/blender/v3/build_ships.py::werft`.
 const AMBOSS: [HangarSpec; 2] = [bay(-26.0), bay(16.0)];
+
+/// Door leaves of the Amboss as `(bay, (closed, slide))`.
+pub(crate) fn amboss_doors() -> impl Iterator<Item = (usize, (Vec3, Vec3))> {
+    AMBOSS
+        .iter()
+        .enumerate()
+        .flat_map(|(bay, spec)| spec.doors.map(|door| (bay, door)))
+}
 
 fn hangar_bays(asset_id: &str) -> &'static [HangarSpec] {
     if asset_id == "ship.concept.01.werft" {

@@ -4,8 +4,8 @@
 
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
-    CARGO_CLASSES, CargoStack, ContainerPhase, ContainerUnit, DetachedContainers, EscapePodDrift,
-    EscapePodEjected, Heading, MainDriveOff, SalvagePod, ThrusterState,
+    CARGO_CLASSES, CargoStack, CarrierDock, ContainerPhase, ContainerUnit, DetachedContainers,
+    DockPhase, EscapePodDrift, EscapePodEjected, Heading, MainDriveOff, SalvagePod, ThrusterState,
 };
 use rusqlite::{Connection, OptionalExtension};
 
@@ -365,6 +365,105 @@ impl SalvageSnapshot {
                         recall: row.get(2)?,
                         mounted: row.get(3)?,
                         unit: row.get(4)?,
+                    })
+                },
+            )
+            .optional()?)
+    }
+}
+
+pub(crate) const CREATE_CARRIER_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_carrier_state (
+    ship_id TEXT PRIMARY KEY,
+    sector INTEGER NOT NULL,
+    phase INTEGER NOT NULL,
+    bay INTEGER NOT NULL,
+    data TEXT NOT NULL
+);";
+
+const DOCK_PHASES: [DockPhase; 6] = [
+    DockPhase::Free,
+    DockPhase::Assigned,
+    DockPhase::Aligning,
+    DockPhase::Descending,
+    DockPhase::Docked,
+    DockPhase::Rising,
+];
+
+/// The dock ship and the docking manoeuvre; `data` holds position, yaw, door
+/// openings and speed as float bit patterns.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct CarrierSnapshot {
+    sector: u32,
+    phase: u32,
+    bay: u32,
+    data: String,
+}
+
+impl CarrierSnapshot {
+    pub fn capture(world: &World, ship: Entity) -> Option<Self> {
+        let dock = world.get::<CarrierDock>(ship)?;
+        let p = dock.position;
+        let data = [
+            p.x,
+            p.y,
+            p.z,
+            dock.yaw,
+            dock.doors[0],
+            dock.doors[1],
+            dock.speed,
+        ]
+        .map(|value| value.to_bits().to_string())
+        .join(",");
+        Some(Self {
+            sector: dock.sector,
+            phase: DOCK_PHASES.iter().position(|phase| *phase == dock.phase)? as u32,
+            bay: dock.bay as u32,
+            data,
+        })
+    }
+
+    pub fn component(&self) -> Result<CarrierDock> {
+        let invalid = || PersistenceError::InvalidState("invalid dock state".to_string());
+        let values = self
+            .data
+            .split(',')
+            .map(|value| value.parse().map(f32::from_bits).map_err(|_| invalid()))
+            .collect::<Result<Vec<f32>>>()?;
+        let [x, y, z, yaw, first, second, speed] =
+            <[f32; 7]>::try_from(values).map_err(|_| invalid())?;
+        if self.bay > 1 {
+            return Err(invalid());
+        }
+        Ok(CarrierDock {
+            sector: self.sector,
+            position: [x, y, z].into(),
+            yaw,
+            phase: *DOCK_PHASES.get(self.phase as usize).ok_or_else(invalid)?,
+            bay: self.bay as usize,
+            doors: [first, second],
+            speed,
+        })
+    }
+
+    pub fn write(&self, connection: &Connection, ship_id: &str) -> Result<()> {
+        connection.execute(
+            "INSERT INTO ship_carrier_state(ship_id, sector, phase, bay, data) VALUES (?1, ?2, ?3, ?4, ?5)",
+            rusqlite::params![ship_id, self.sector, self.phase, self.bay, self.data],
+        )?;
+        Ok(())
+    }
+
+    pub fn read(connection: &Connection, ship_id: &str) -> Result<Option<Self>> {
+        Ok(connection
+            .query_row(
+                "SELECT sector, phase, bay, data FROM ship_carrier_state WHERE ship_id = ?1",
+                [ship_id],
+                |row| {
+                    Ok(Self {
+                        sector: row.get(0)?,
+                        phase: row.get(1)?,
+                        bay: row.get(2)?,
+                        data: row.get(3)?,
                     })
                 },
             )
