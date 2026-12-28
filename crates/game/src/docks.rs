@@ -151,6 +151,15 @@ fn hull_model(kind: DockKind) -> &'static str {
         DockKind::Headquarters => "stations/station.headquarters.lod0.glb",
         DockKind::Farm => "stations/station.farm.lod0.glb",
         DockKind::Outfitter => "stations/station.outfitter.lod0.glb",
+        DockKind::Exchange => "stations/station.exchange.lod0.glb",
+        DockKind::SectorHq => "stations/station.sector_hq.lod0.glb",
+        DockKind::Research => "stations/station.research.lod0.glb",
+        DockKind::PlatformLight => "stations/station.platform_light.lod0.glb",
+        DockKind::PlatformMedium => "stations/station.platform_medium.lod0.glb",
+        DockKind::PlatformHeavy => "stations/station.platform_heavy.lod0.glb",
+        DockKind::SatelliteRelay => "stations/station.satellite_relay.lod0.glb",
+        DockKind::SatelliteSurvey => "stations/station.satellite_survey.lod0.glb",
+        DockKind::SatelliteBeacon => "stations/station.satellite_beacon.lod0.glb",
     }
 }
 

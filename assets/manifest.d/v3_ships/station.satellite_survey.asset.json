@@ -1,0 +1,120 @@
+{
+  "asset_id": "station.satellite_survey",
+  "category": "station",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/stations/station.satellite_survey.blend",
+    "sha256": "fbcb85b838ea9546f320817681a3dc1d4b25bebd5a2ab29eb7ecaea39124e838"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 1344,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -9.050000190734863,
+          -6.449999809265137,
+          -8.0
+        ],
+        "max": [
+          9.050000190734863,
+          6.849999904632568,
+          6.650000095367432
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 848,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -8.895929336547852,
+          -6.449999809265137,
+          -8.0
+        ],
+        "max": [
+          8.895929336547852,
+          6.849999904632568,
+          6.650000095367432
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 652,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -8.895929336547852,
+          -6.449999809265137,
+          -7.269999980926514
+        ],
+        "max": [
+          8.895929336547852,
+          6.849999904632568,
+          6.650000095367432
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/stations/station.satellite_survey.lod0.glb",
+      "bytes": 187340,
+      "sha256": "2d0ecf7aef29575b11e9817def3bbe04c2b161ffbdff1ecc84c7896b21466a43"
+    },
+    {
+      "path": "assets/runtime/stations/station.satellite_survey.lod1.glb",
+      "bytes": 119052,
+      "sha256": "bfc4d1f358ccf83f39bcbd264d9adf10790e2e44211ad6c5f5ad11921701cb22"
+    },
+    {
+      "path": "assets/runtime/stations/station.satellite_survey.lod2.glb",
+      "bytes": 92452,
+      "sha256": "4b0543986031113bad81834b33486afbfbcfa85e78514ba3a4a6f5eb3ddba011"
+    },
+    {
+      "path": "assets/runtime/stations/station.satellite_survey_collision.glb",
+      "bytes": 1580,
+      "sha256": "b7a6d9bad0a5ee98b1cd55ce46ad97724cf3ee7f3102afdacd005ca1ace091c7"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/stations/station.satellite_survey.three_quarter.png",
+      "sha256": "bdc823e7de209f897910ac1073014ae6e9161cf76f1cf3702898e95dc03a0311"
+    },
+    {
+      "path": "assets/previews/stations/station.satellite_survey.chase.png",
+      "sha256": "d153ae357782730ad5d690c4c4770f82bf9ed871beb8a49d45c3b4164267440f"
+    },
+    {
+      "path": "assets/previews/stations/station.satellite_survey.top.png",
+      "sha256": "796bca2736bdd7f85c927606ce75366b96bee191df876da05137400f530a2a23"
+    },
+    {
+      "path": "assets/previews/stations/station.satellite_survey.side.png",
+      "sha256": "889d5f141406ab44c4ad04cb4b27b5c954ddb3edb8c56271b9db730e9e92bc63"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

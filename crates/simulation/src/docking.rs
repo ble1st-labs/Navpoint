@@ -118,11 +118,20 @@ pub enum DockKind {
     Headquarters,
     Farm,
     Outfitter,
+    Exchange,
+    SectorHq,
+    Research,
+    PlatformLight,
+    PlatformMedium,
+    PlatformHeavy,
+    SatelliteRelay,
+    SatelliteSurvey,
+    SatelliteBeacon,
 }
 
 impl DockKind {
     /// The order is part of the save format: append only.
-    pub const ALL: [Self; 11] = [
+    pub const ALL: [Self; 20] = [
         Self::Amboss,
         Self::Salvage,
         Self::Trade,
@@ -134,6 +143,15 @@ impl DockKind {
         Self::Headquarters,
         Self::Farm,
         Self::Outfitter,
+        Self::Exchange,
+        Self::SectorHq,
+        Self::Research,
+        Self::PlatformLight,
+        Self::PlatformMedium,
+        Self::PlatformHeavy,
+        Self::SatelliteRelay,
+        Self::SatelliteSurvey,
+        Self::SatelliteBeacon,
     ];
 
     /// Berths with doors; they come first in [`DockKind::berths`].
@@ -157,6 +175,15 @@ impl DockKind {
             Self::Headquarters => &data::HEADQUARTERS_BERTHS,
             Self::Farm => &data::FARM_BERTHS,
             Self::Outfitter => &data::OUTFITTER_BERTHS,
+            Self::Exchange => &data::EXCHANGE_BERTHS,
+            Self::SectorHq => &data::SECTOR_HQ_BERTHS,
+            Self::Research => &data::RESEARCH_BERTHS,
+            Self::PlatformLight => &data::PLATFORM_LIGHT_BERTHS,
+            Self::PlatformMedium => &data::PLATFORM_MEDIUM_BERTHS,
+            Self::PlatformHeavy => &data::PLATFORM_HEAVY_BERTHS,
+            Self::SatelliteRelay => &data::SATELLITE_RELAY_BERTHS,
+            Self::SatelliteSurvey => &data::SATELLITE_SURVEY_BERTHS,
+            Self::SatelliteBeacon => &data::SATELLITE_BEACON_BERTHS,
         }
     }
 
@@ -173,6 +200,15 @@ impl DockKind {
             Self::Headquarters => &data::HEADQUARTERS_HULL,
             Self::Farm => &data::FARM_HULL,
             Self::Outfitter => &data::OUTFITTER_HULL,
+            Self::Exchange => &data::EXCHANGE_HULL,
+            Self::SectorHq => &data::SECTOR_HQ_HULL,
+            Self::Research => &data::RESEARCH_HULL,
+            Self::PlatformLight => &data::PLATFORM_LIGHT_HULL,
+            Self::PlatformMedium => &data::PLATFORM_MEDIUM_HULL,
+            Self::PlatformHeavy => &data::PLATFORM_HEAVY_HULL,
+            Self::SatelliteRelay => &data::SATELLITE_RELAY_HULL,
+            Self::SatelliteSurvey => &data::SATELLITE_SURVEY_HULL,
+            Self::SatelliteBeacon => &data::SATELLITE_BEACON_HULL,
         }
     }
 
@@ -186,9 +222,18 @@ impl DockKind {
             Self::Depot => "Versorgungsdepot",
             Self::Habitat => "Habitat",
             Self::Guard => "Wache",
-            Self::Headquarters => "Hauptquartier",
+            Self::Headquarters => "Fraktionshauptquartier",
             Self::Farm => "Farm",
             Self::Outfitter => "Ausstatter",
+            Self::Exchange => "Rohstoffboerse",
+            Self::SectorHq => "Sektorhauptquartier",
+            Self::Research => "Forschungsstation",
+            Self::PlatformLight => "Wachboje",
+            Self::PlatformMedium => "Bastion",
+            Self::PlatformHeavy => "Zitadelle",
+            Self::SatelliteRelay => "Relaissatellit",
+            Self::SatelliteSurvey => "Vermessungssatellit",
+            Self::SatelliteBeacon => "Gate-Bake",
         }
     }
 }
@@ -470,7 +515,10 @@ pub(crate) fn fly_dock(world: &mut World, ship: Entity, delta: f32) -> bool {
         if ejected {
             site.phase = DockPhase::Free;
         }
-        let berth = site.assigned_berth();
+        // Platforms and satellites may have no berth at all.
+        let Some(berth) = site.kind.berths().get(site.berth) else {
+            continue;
+        };
         let open = matches!(
             site.phase,
             DockPhase::Assigned | DockPhase::Aligning | DockPhase::Entering | DockPhase::Leaving

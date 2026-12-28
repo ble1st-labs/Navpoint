@@ -1,6 +1,6 @@
 # Stationsdesign
 
-- **Status:** Gebaut sind die Bergungsstation (`design.md` §4.15, zwei Buchten, ohne Türme) und die Standorte C, D und F bis L als Modelle mit andockbaren Buchten und Armen. Werft (B) und Förderstationen (E) sind Entwurf. Türme sind nur Fassungen; Containerplätze und Projektoren an den Stationen sind noch ohne Funktion.
+- **Status:** Gebaut und im Spiel aufgestellt sind die Bergungsstation (`design.md` §4.15), die Standorte C, D und F bis L, Rohstoffbörse, Sektor-HQ, Forschungsstation, die drei Waffenplattformen und die drei Satelliten. Offen ist nur die Werft (B). Die Förderstationen (E) sind durch die Rohstoffbörse ersetzt. Türme sind nur Fassungen; Containerplätze und Projektoren sind noch ohne Funktion.
 - **Rollen:** [Stationskatalog](station-catalog.md). **Waren:** [Handels- und Produktionskonzept](trade-concept.md).
 
 ## 1. Regeln für Buchten und Docks
@@ -45,7 +45,7 @@ Vor Buchten und Liegeplätzen steht kein Turm, und kein Turm schießt durch eine
 | K Farm | 21 | 4 | 2 | 4 | 0 | 0 |
 | L Ausstatter | 22 | 4 | 2 | 4 | 2 | 0 |
 
-Die Rollen 12 (Forschung) und 15 (Relais) sind Module an J oder E.
+Rolle 12 ist eine eigene Forschungsstation (§7), Rolle 15 der Relaissatellit (§9).
 
 Zeichen in den Modellen: `[▓1▓]` Bucht mit Tor, `S` `M` `L` Turm, `═▣` Dockarm, `×2` vorn und hinten. Koordinaten sind `(x, y, z)` ab Stationsmitte, `−Z` ist die Buchtenseite. Die Zeichnungen sind schematisch und nicht maßstäblich.
 
@@ -287,9 +287,45 @@ Die Waffenwerte stehen im [universellen Waffenkatalog](universal-loadouts.md). H
 - `scripts/blender/export_station_layouts.py` erzeugt daraus die Andockdaten `crates/simulation/src/station_data.rs`.
 - Wo die Maße oder Turmpositionen oben nicht in das Modell passten (Überschneidung mit Körper, Bucht oder Liegeplatz), gilt das `LAYOUT` im Modul.
 - Die Wache hat ihren dritten Arm nach `−X` unter dem Block statt nach hinten.
-- Im Spiel stehen die neun Stationen auf einem Ring mit Radius `1400` um den Start; der Sektor ist dafür auf `±2000` vergrößert.
+- Im Spiel stehen elf Stationen auf einem Ring mit Radius `1400` um den Start; der Sektor ist dafür auf `±2000` vergrößert. Das Sektor-HQ liegt hinter den Jumpgates, die Plattformen an den Flanken, je eine Gate-Bake über jedem Gate.
 
-## 7. Offene technische Punkte
+## 7. Rohstoffbörse, Sektor-HQ, Forschungsstation
+
+| Modul | Standort | Buchten | Arme | S | M | L | Containerplätze | Projektoren | Akzent |
+|---|---|---:|---:|---:|---:|---:|---|---|---|
+| `exchange` | Rohstoffbörse (Rolle 8, mit 9) | 4 | 4 | 4 | 2 | 0 | mindestens 16 | mindestens 4 | Erzbraun `#8A6247` mit Orange |
+| `sector_hq` | Sektorhauptquartier (Rolle 20) | 4 | 2 | 6 | 2 | 0 | mindestens 6 | mindestens 2 | Weiß mit Gelb `#E0B23A` |
+| `research` | Forschungsstation (Rolle 12) | 2 | 1 | 4 | 0 | 0 | 4 | 2 | Violettblau `#6C7BD9` |
+
+- **Rohstoffbörse:** Schiffe fördern, die Station handelt nur: ankaufen, lagern, weiterverkaufen. Zwei Arme auf der Erzseite (`−X`) mit offenen Erzsilos, zwei auf der Gasseite (`+X`) mit Gastanks, in der Mitte Waage, Kontor und große Preistafel.
+- **Sektor-HQ:** flache, breite Zollstation für den Platz am Jumpgate: Gate-Radar (großer Ring), Kontrollschleuse, Scannerbögen, Zollhof für beschlagnahmte Container. Das Fraktionshauptquartier (Rolle 19) ist das bisherige Modell J.
+- **Forschungsstation:** eine große Parabolschüssel (Durchmesser etwa 90), Laborringe, Sensorausleger und Sondenstartrampe.
+
+## 8. Waffenplattformen (unbemannt, Rolle 16)
+
+Plattformen landen nicht und tragen Türme auch unten. Grundton wie oben, Akzent Dunkelblau `#3A5A8C` mit Warnstreifen. Jede hat Traktorstrahlen.
+
+| Modul | Name | Maße | S | M | L | Containerplätze | Projektoren | Buchten |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| `platform_light` | Wachboje | etwa 30 breit | 2 | 0 | 0 | 1 | 1 | 0 |
+| `platform_medium` | Bastion | etwa 90 × 30 × 50 | 2 | 2 | 0 | 2 | 1 | 0 |
+| `platform_heavy` | Zitadelle | etwa 200 × 80 × 200 | 4 | 4 | 2 | 4 | 2 | 2 |
+
+- **Wachboje:** kleiner Kern mit Sensorauge, zwei Solarflügel, je ein S-Turm oben und unten. Auch zivil erlaubt.
+- **Bastion:** gepanzerter Kern, zwei Ausleger mit M-Türmen, S-Türme oben und unten. Jumpgates und Handelsrouten.
+- **Zitadelle:** Festung mit vier diagonalen Auslegern für die M-Türme, L-Türme oben und unten, Wartungsdeck. Nur Militär.
+
+## 9. Satelliten
+
+Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetzen und bergen können.
+
+| Modul | Name | Maße | Aussehen und Aufgabe |
+|---|---|---|---|
+| `satellite_relay` | Relaissatellit | 24 × 20 | Schüssel, Stabantenne, zwei Solarflügel; **ist das Relais (Rolle 15)**: Funk, Navigation, Notrufe |
+| `satellite_survey` | Vermessungssatellit | 18 × 14 | große Linse, Sensorarme; liefert Messdaten |
+| `satellite_beacon` | Gate-Bake | 8 × 16 | Leuchtkörper oben und unten; markiert die Anflugschneise am Jumpgate |
+
+## 10. Offene technische Punkte
 
 - Containerlieferung an Stationen (Einziehen, Lagerbestand, Gutschrift) ist noch nicht umgesetzt.
 - Der Ring des Habitats dreht sich noch nicht.

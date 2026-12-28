@@ -1,0 +1,121 @@
+{
+  "asset_id": "station.satellite_relay",
+  "category": "station",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/stations/station.satellite_relay.blend",
+    "sha256": "fb68252aa604bcd8fa2e965b3ae0a4676848525130c38d2bc2106c87c1e01d4c"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 1540,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -12.0,
+          -7.0,
+          -9.792974472045898
+        ],
+        "max": [
+          12.0,
+          13.399999618530273,
+          3.924999952316284
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 920,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -12.0,
+          -7.0,
+          -9.792974472045898
+        ],
+        "max": [
+          12.0,
+          13.399999618530273,
+          3.75
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 536,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -12.0,
+          -7.0,
+          -9.792974472045898
+        ],
+        "max": [
+          12.0,
+          13.399999618530273,
+          3.593109130859375
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/stations/station.satellite_relay.lod0.glb",
+      "bytes": 216660,
+      "sha256": "afa00263b48393f9d9c470d9b77fafcc651dcdd96067abb160b81360d1231dd7"
+    },
+    {
+      "path": "assets/runtime/stations/station.satellite_relay.lod1.glb",
+      "bytes": 131084,
+      "sha256": "a953e28cfff13d42409eaa2d18435ee0267c15b657b77ff488411f326874ee82"
+    },
+    {
+      "path": "assets/runtime/stations/station.satellite_relay.lod2.glb",
+      "bytes": 78568,
+      "sha256": "8c01b5504bcdc626abe7af11df0fcf0fb8f9a2b203c016b60a76e084e9704744"
+    },
+    {
+      "path": "assets/runtime/stations/station.satellite_relay_collision.glb",
+      "bytes": 4828,
+      "sha256": "9a7f104237a1ae7fd27a74a0ad156df381b0274d8e950a66dc75bd31e6495657"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/stations/station.satellite_relay.three_quarter.png",
+      "sha256": "3d2bcfab42fdf174148a6cded4b92be288553e6acbae59a79eb284e8cbe4f220"
+    },
+    {
+      "path": "assets/previews/stations/station.satellite_relay.chase.png",
+      "sha256": "d164051edad30b72985e4395e703d914e05c1ee3a5bff3af18782e0fe5a4ff31"
+    },
+    {
+      "path": "assets/previews/stations/station.satellite_relay.top.png",
+      "sha256": "20a09fdc5c0bf5614f874f06c7a3461be2a61a207ccd91d21357041904a53c93"
+    },
+    {
+      "path": "assets/previews/stations/station.satellite_relay.side.png",
+      "sha256": "490cfbd970413a376dae6bba71eb9b7da203e8b82c4564ada3ceea9f9be7dd71"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

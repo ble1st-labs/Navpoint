@@ -856,3 +856,286 @@ pub(crate) static OUTFITTER_HULL: [(Vec3, Vec3); 11] = [
     (Vec3::new(40.0, 4.0, -6.0), Vec3::new(206.0, 16.0, 6.0)),
     (Vec3::new(-206.0, 4.0, -6.0), Vec3::new(-40.0, 16.0, 6.0)),
 ];
+
+pub(crate) static EXCHANGE_BERTHS: [Berth; 8] = [
+    Berth {
+        approach: Vec3::new(26.0, -9.8, -94.0),
+        rest: Vec3::new(26.0, -9.8, -16.0),
+        yaw: core::f32::consts::PI,
+        door: Some(0),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 1",
+    },
+    Berth {
+        approach: Vec3::new(-26.0, -9.8, -94.0),
+        rest: Vec3::new(-26.0, -9.8, -16.0),
+        yaw: core::f32::consts::PI,
+        door: Some(1),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 2",
+    },
+    Berth {
+        approach: Vec3::new(26.0, 8.2, -94.0),
+        rest: Vec3::new(26.0, 8.2, -16.0),
+        yaw: core::f32::consts::PI,
+        door: Some(2),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 3",
+    },
+    Berth {
+        approach: Vec3::new(-26.0, 8.2, -94.0),
+        rest: Vec3::new(-26.0, 8.2, -16.0),
+        yaw: core::f32::consts::PI,
+        door: Some(3),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 4",
+    },
+    Berth {
+        approach: Vec3::new(-146.0, -20.0, 110.0),
+        rest: Vec3::new(-146.0, -20.0, 46.0),
+        yaw: core::f32::consts::FRAC_PI_2,
+        door: None,
+        class: ShipClassId::Hauler,
+        clamps: true,
+        name: "Dockarm 1",
+    },
+    Berth {
+        approach: Vec3::new(-146.0, 20.0, 110.0),
+        rest: Vec3::new(-146.0, 20.0, 46.0),
+        yaw: core::f32::consts::FRAC_PI_2,
+        door: None,
+        class: ShipClassId::Hauler,
+        clamps: true,
+        name: "Dockarm 2",
+    },
+    Berth {
+        approach: Vec3::new(146.0, -20.0, 110.0),
+        rest: Vec3::new(146.0, -20.0, 46.0),
+        yaw: -core::f32::consts::FRAC_PI_2,
+        door: None,
+        class: ShipClassId::Hauler,
+        clamps: true,
+        name: "Dockarm 3",
+    },
+    Berth {
+        approach: Vec3::new(146.0, 20.0, 110.0),
+        rest: Vec3::new(146.0, 20.0, 46.0),
+        yaw: -core::f32::consts::FRAC_PI_2,
+        door: None,
+        class: ShipClassId::Hauler,
+        clamps: true,
+        name: "Dockarm 4",
+    },
+];
+pub(crate) static EXCHANGE_HULL: [(Vec3, Vec3); 16] = [
+    (Vec3::new(-24.0, 17.0, -18.0), Vec3::new(24.0, 42.0, 12.0)),
+    (Vec3::new(-42.0, 50.0, -9.0), Vec3::new(42.0, 82.0, -3.0)),
+    (Vec3::new(-14.0, -56.0, -24.0), Vec3::new(14.0, -17.0, 8.0)),
+    (Vec3::new(-138.0, -4.0, -24.0), Vec3::new(-52.0, 0.0, 2.0)),
+    (Vec3::new(52.0, -4.0, -24.0), Vec3::new(138.0, 0.0, 2.0)),
+    (Vec3::new(-125.0, 0.0, -23.0), Vec3::new(-55.0, 38.0, -1.0)),
+    (Vec3::new(56.0, 0.0, -22.0), Vec3::new(124.0, 36.0, -2.0)),
+    (
+        Vec3::new(-112.0, -54.0, -28.0),
+        Vec3::new(-54.0, -39.0, 28.0),
+    ),
+    (Vec3::new(54.0, -54.0, -28.0), Vec3::new(112.0, -39.0, 28.0)),
+    (Vec3::new(-24.0, -8.0, 12.0), Vec3::new(24.0, -4.8, 50.0)),
+    (Vec3::new(-52.0, -17.0, -34.0), Vec3::new(52.0, -1.0, 6.0)),
+    (Vec3::new(-52.0, 1.0, -34.0), Vec3::new(52.0, 17.0, 6.0)),
+    (Vec3::new(-220.0, -26.0, 4.0), Vec3::new(-50.0, -14.0, 16.0)),
+    (Vec3::new(-220.0, 14.0, 4.0), Vec3::new(-50.0, 26.0, 16.0)),
+    (Vec3::new(50.0, -26.0, 4.0), Vec3::new(220.0, -14.0, 16.0)),
+    (Vec3::new(50.0, 14.0, 4.0), Vec3::new(220.0, 26.0, 16.0)),
+];
+
+pub(crate) static SECTOR_HQ_BERTHS: [Berth; 6] = [
+    Berth {
+        approach: Vec3::new(92.0, -0.8, -100.0),
+        rest: Vec3::new(92.0, -0.8, -22.0),
+        yaw: core::f32::consts::PI,
+        door: Some(0),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 1",
+    },
+    Berth {
+        approach: Vec3::new(40.0, -0.8, -100.0),
+        rest: Vec3::new(40.0, -0.8, -22.0),
+        yaw: core::f32::consts::PI,
+        door: Some(1),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 2",
+    },
+    Berth {
+        approach: Vec3::new(-40.0, -0.8, -100.0),
+        rest: Vec3::new(-40.0, -0.8, -22.0),
+        yaw: core::f32::consts::PI,
+        door: Some(2),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 3",
+    },
+    Berth {
+        approach: Vec3::new(-92.0, -0.8, -100.0),
+        rest: Vec3::new(-92.0, -0.8, -22.0),
+        yaw: core::f32::consts::PI,
+        door: Some(3),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 4",
+    },
+    Berth {
+        approach: Vec3::new(136.0, 0.0, 120.0),
+        rest: Vec3::new(136.0, 0.0, 56.0),
+        yaw: -core::f32::consts::FRAC_PI_2,
+        door: None,
+        class: ShipClassId::Hauler,
+        clamps: true,
+        name: "Dockarm 1",
+    },
+    Berth {
+        approach: Vec3::new(-136.0, 0.0, 120.0),
+        rest: Vec3::new(-136.0, 0.0, 56.0),
+        yaw: core::f32::consts::FRAC_PI_2,
+        door: None,
+        class: ShipClassId::Hauler,
+        clamps: true,
+        name: "Dockarm 2",
+    },
+];
+pub(crate) static SECTOR_HQ_HULL: [(Vec3, Vec3); 13] = [
+    (Vec3::new(-44.0, -14.0, 0.0), Vec3::new(44.0, 18.0, 26.0)),
+    (Vec3::new(-14.0, -12.0, -58.0), Vec3::new(14.0, 18.0, 0.0)),
+    (Vec3::new(26.0, 8.0, -33.0), Vec3::new(106.0, 21.0, -7.0)),
+    (Vec3::new(-106.0, 8.0, -33.0), Vec3::new(-26.0, 21.0, -7.0)),
+    (Vec3::new(-38.0, 27.0, 9.0), Vec3::new(38.0, 34.0, 17.0)),
+    (Vec3::new(-38.0, 98.0, 9.0), Vec3::new(38.0, 105.0, 17.0)),
+    (Vec3::new(31.0, 34.0, 9.0), Vec3::new(39.0, 98.0, 17.0)),
+    (Vec3::new(-39.0, 34.0, 9.0), Vec3::new(-31.0, 98.0, 17.0)),
+    (Vec3::new(-8.0, 58.0, 8.0), Vec3::new(8.0, 74.0, 18.0)),
+    (Vec3::new(14.0, -8.0, -40.0), Vec3::new(118.0, 8.0, 0.0)),
+    (Vec3::new(-118.0, -8.0, -40.0), Vec3::new(-14.0, 8.0, 0.0)),
+    (Vec3::new(40.0, -6.0, 14.0), Vec3::new(215.0, 6.0, 26.0)),
+    (Vec3::new(-215.0, -6.0, 14.0), Vec3::new(-40.0, 6.0, 26.0)),
+];
+
+pub(crate) static RESEARCH_BERTHS: [Berth; 3] = [
+    Berth {
+        approach: Vec3::new(26.0, -0.8, -100.0),
+        rest: Vec3::new(26.0, -0.8, -22.0),
+        yaw: core::f32::consts::PI,
+        door: Some(0),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 1",
+    },
+    Berth {
+        approach: Vec3::new(-26.0, -0.8, -100.0),
+        rest: Vec3::new(-26.0, -0.8, -22.0),
+        yaw: core::f32::consts::PI,
+        door: Some(1),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 2",
+    },
+    Berth {
+        approach: Vec3::new(108.0, 0.0, 108.0),
+        rest: Vec3::new(108.0, 0.0, 44.0),
+        yaw: -core::f32::consts::FRAC_PI_2,
+        door: None,
+        class: ShipClassId::Hauler,
+        clamps: true,
+        name: "Dockarm 1",
+    },
+];
+pub(crate) static RESEARCH_HULL: [(Vec3, Vec3); 9] = [
+    (Vec3::new(-14.0, -46.0, 1.0), Vec3::new(14.0, 34.0, 29.0)),
+    (Vec3::new(-43.0, -23.0, -27.0), Vec3::new(43.0, -17.0, 57.0)),
+    (Vec3::new(-32.0, -36.0, -16.0), Vec3::new(32.0, -32.0, 46.0)),
+    (Vec3::new(-35.0, 8.0, -36.0), Vec3::new(35.0, 19.0, -4.0)),
+    (Vec3::new(-44.0, 38.0, -4.0), Vec3::new(44.0, 80.0, 40.0)),
+    (Vec3::new(-78.0, -9.0, 9.0), Vec3::new(-14.0, -6.0, 39.0)),
+    (Vec3::new(-5.0, -47.0, 29.0), Vec3::new(5.0, -28.0, 100.0)),
+    (Vec3::new(-52.0, -8.0, -40.0), Vec3::new(52.0, 8.0, 0.0)),
+    (Vec3::new(12.0, -6.0, 2.0), Vec3::new(182.0, 6.0, 14.0)),
+];
+
+pub(crate) static PLATFORM_LIGHT_BERTHS: [Berth; 0] = [];
+pub(crate) static PLATFORM_LIGHT_HULL: [(Vec3, Vec3); 4] = [
+    (Vec3::new(-6.0, -6.0, -11.0), Vec3::new(6.0, 6.0, 7.0)),
+    (Vec3::new(-16.5, -1.0, -8.0), Vec3::new(-6.0, 1.0, 6.0)),
+    (Vec3::new(6.0, -1.0, -8.0), Vec3::new(16.5, 1.0, 6.0)),
+    (Vec3::new(-6.5, -8.0, 7.0), Vec3::new(6.5, -5.8, 35.0)),
+];
+
+pub(crate) static PLATFORM_MEDIUM_BERTHS: [Berth; 0] = [];
+pub(crate) static PLATFORM_MEDIUM_HULL: [(Vec3, Vec3); 5] = [
+    (Vec3::new(-14.0, -12.0, -24.0), Vec3::new(14.0, 12.0, 18.0)),
+    (Vec3::new(14.0, -6.0, -9.0), Vec3::new(31.5, 10.8, 16.0)),
+    (Vec3::new(-31.5, -6.0, -9.0), Vec3::new(-14.0, 10.8, 16.0)),
+    (Vec3::new(31.5, -7.0, -14.0), Vec3::new(45.5, 10.0, 11.0)),
+    (Vec3::new(-45.5, -7.0, -14.0), Vec3::new(-31.5, 10.0, 11.0)),
+];
+
+pub(crate) static PLATFORM_HEAVY_BERTHS: [Berth; 2] = [
+    Berth {
+        approach: Vec3::new(26.0, -0.8, -122.0),
+        rest: Vec3::new(26.0, -0.8, -44.0),
+        yaw: core::f32::consts::PI,
+        door: Some(0),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 1",
+    },
+    Berth {
+        approach: Vec3::new(-26.0, -0.8, -122.0),
+        rest: Vec3::new(-26.0, -0.8, -44.0),
+        yaw: core::f32::consts::PI,
+        door: Some(1),
+        class: ShipClassId::Scout,
+        clamps: false,
+        name: "Bucht 2",
+    },
+];
+pub(crate) static PLATFORM_HEAVY_HULL: [(Vec3, Vec3); 15] = [
+    (Vec3::new(-44.0, -26.0, -22.0), Vec3::new(44.0, 26.0, 40.0)),
+    (Vec3::new(-60.0, 8.0, -64.0), Vec3::new(60.0, 19.0, -22.0)),
+    (Vec3::new(-60.0, -19.0, -64.0), Vec3::new(60.0, -8.0, -22.0)),
+    (Vec3::new(-60.0, -8.0, -62.0), Vec3::new(-52.0, 8.0, -22.0)),
+    (Vec3::new(52.0, -8.0, -62.0), Vec3::new(60.0, 8.0, -22.0)),
+    (Vec3::new(-66.0, -12.0, -9.0), Vec3::new(-44.0, 12.0, 9.0)),
+    (Vec3::new(44.0, -12.0, -9.0), Vec3::new(66.0, 12.0, 9.0)),
+    (Vec3::new(-12.0, 26.0, -6.0), Vec3::new(12.0, 36.0, 18.0)),
+    (Vec3::new(-12.0, -36.0, -6.0), Vec3::new(12.0, -26.0, 18.0)),
+    (Vec3::new(-32.0, -16.0, 40.0), Vec3::new(32.0, -11.0, 84.0)),
+    (Vec3::new(-94.0, 1.0, -94.0), Vec3::new(-70.0, 24.0, -70.0)),
+    (Vec3::new(-94.0, 1.0, 70.0), Vec3::new(-70.0, 24.0, 94.0)),
+    (Vec3::new(70.0, 1.0, -94.0), Vec3::new(94.0, 24.0, -70.0)),
+    (Vec3::new(70.0, 1.0, 70.0), Vec3::new(94.0, 24.0, 94.0)),
+    (Vec3::new(-52.0, -8.0, -62.0), Vec3::new(52.0, 8.0, -22.0)),
+];
+
+pub(crate) static SATELLITE_RELAY_BERTHS: [Berth; 0] = [];
+pub(crate) static SATELLITE_RELAY_HULL: [(Vec3, Vec3); 4] = [
+    (Vec3::new(-3.4, -4.6, -3.4), Vec3::new(3.4, 4.6, 3.4)),
+    (Vec3::new(-12.0, -3.4, -3.6), Vec3::new(-3.4, -0.6, 3.6)),
+    (Vec3::new(3.4, -3.4, -3.6), Vec3::new(12.0, -0.6, 3.6)),
+    (Vec3::new(-5.5, 0.4, -9.0), Vec3::new(5.5, 9.4, -3.4)),
+];
+
+pub(crate) static SATELLITE_SURVEY_BERTHS: [Berth; 0] = [];
+pub(crate) static SATELLITE_SURVEY_HULL: [(Vec3, Vec3); 1] =
+    [(Vec3::new(-4.3, -4.3, -7.4), Vec3::new(4.3, 4.3, 5.8))];
+
+pub(crate) static SATELLITE_BEACON_BERTHS: [Berth; 0] = [];
+pub(crate) static SATELLITE_BEACON_HULL: [(Vec3, Vec3); 3] = [
+    (Vec3::new(-2.2, -8.0, -2.2), Vec3::new(2.2, 8.0, 2.2)),
+    (Vec3::new(-4.0, -1.7, -0.4), Vec3::new(4.0, 1.7, 0.4)),
+    (Vec3::new(-0.4, -1.7, -4.0), Vec3::new(0.4, 1.7, 4.0)),
+];

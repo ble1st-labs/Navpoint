@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "blender" / "v3"))
 from stations import common  # noqa: E402
 
-KEYS = ("trade", "refinery", "industry", "depot", "habitat", "guard", "headquarters", "farm", "outfitter")
+KEYS = ("trade", "refinery", "industry", "depot", "habitat", "guard", "headquarters", "farm", "outfitter",
+        "exchange", "sector_hq", "research", "platform_light", "platform_medium", "platform_heavy",
+        "satellite_relay", "satellite_survey", "satellite_beacon")
 
 
 def vec(p):

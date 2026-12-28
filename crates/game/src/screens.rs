@@ -211,17 +211,34 @@ fn spawn_stations(world: &mut World, player: Entity) {
     let stations = [
         DockKind::Trade,
         DockKind::Refinery,
+        DockKind::Exchange,
         DockKind::Industry,
         DockKind::Depot,
         DockKind::Habitat,
         DockKind::Guard,
         DockKind::Headquarters,
+        DockKind::Research,
         DockKind::Farm,
         DockKind::Outfitter,
     ];
     for (index, kind) in stations.into_iter().enumerate() {
         let angle = core::f32::consts::TAU * index as f32 / stations.len() as f32;
         let at = Vec3::new(angle.sin(), 0.0, -angle.cos()) * STATION_RING;
+        navpoint_simulation::spawn_dock(world, player, kind, at);
+    }
+    // Inside the ring: the customs station behind the jumpgates, platforms on
+    // the flanks, a beacon above each gate and the two other satellites.
+    for (kind, at) in [
+        (DockKind::SectorHq, Vec3::new(0.0, 0.0, 820.0)),
+        (DockKind::PlatformLight, Vec3::new(-700.0, 0.0, 520.0)),
+        (DockKind::PlatformMedium, Vec3::new(700.0, 0.0, 520.0)),
+        (DockKind::PlatformHeavy, Vec3::new(750.0, 0.0, -450.0)),
+        (DockKind::SatelliteRelay, Vec3::new(-250.0, 130.0, -600.0)),
+        (DockKind::SatelliteSurvey, Vec3::new(250.0, 110.0, -700.0)),
+        (DockKind::SatelliteBeacon, Vec3::new(-420.0, 80.0, 420.0)),
+        (DockKind::SatelliteBeacon, Vec3::new(0.0, 80.0, 420.0)),
+        (DockKind::SatelliteBeacon, Vec3::new(420.0, 80.0, 420.0)),
+    ] {
         navpoint_simulation::spawn_dock(world, player, kind, at);
     }
 }

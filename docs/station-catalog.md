@@ -29,8 +29,8 @@ Die Spezialfunktionen Siedlung/Hydroponik und Medizin bleiben eigene Rollen; sie
 | **5** | **Modulwerk** | `structure`, `electronics`, `power_cell` und Montage langlebiger Module für Waffen, Triebwerke, Generatoren, Capacitoren und Cargo. | Fertigung militärischer Waffen, Triebwerke, Generatoren und anderer Module. | Standard, wenn bemannt |
 | **6** | **Fracht- und Umschlagterminal** | Unpreislicher Massengutumschlag, Sortierung, Lagerung und Transfer; keine eigene Preisbildung. | Militärischer Fracht- und Truppenumschlag sowie Versorgungslogistik. | Standard, wenn bemannt |
 | **7** | **Tank- und Versorgungsdepot** | Spezialisierter Puffer für `fuel`, `water`, `coolant` und `power_cell`; später direkter Schiff-zu-Schiff-Transfer. | Betankung und Versorgung militärischer Flotten. | Standard mit Sicherheitsauflagen |
-| **8** | **Asteroidenbergwerk** | Förderung endlicher Vorkommen zu `ore`, `ice` und `silicate`; keine Raffination. | Rohstoffversorgung für militärischen Bau, Munition und Reparatur. | Automatisiert/eingeschränkt |
-| **9** | **Gassammelstation** | Sammlung und Verdichtung von Gaswolken zu `gas`; keine Raffination ohne Bündel. | Bereitstellung von `fuel`-Vorprodukten für militärische Flotten. | Automatisiert/eingeschränkt |
+| **8** | **Rohstoffbörse** | Kauft `ore`, `ice`, `silicate` und `gas` von Förderschiffen, lagert und verkauft weiter; fördert und verarbeitet nicht selbst. | Rohstoffversorgung für militärischen Bau, Munition und Treibstoff. | Standard, wenn bemannt |
+| **9** | *(in Rolle 8 aufgegangen)* | Gas sammeln Schiffe; die Station dazu ist die Rohstoffbörse. Die Nummer bleibt frei. | – | – |
 | **10** | **Bergungs- und Recyclingstation** | Verlustbehaftete Wrackdemontage in `salvage` sowie begrenzte geborgene Materialien oder Modulinstanzen. | Bergung und Wiederverwendung militärischer Wracks und Module. | Standard, wenn bemannt |
 | **11** | **Arsenal / Munitions- und Verbrauchsmaterialwerk** | Herstellung und Lagerung von Munition und späteren Repair-Kits; außerdem Nachladeleistungen. Keine allgemeine Rumpfreparatur. | Munitionsversorgung, Nachladen und Verbrauchsmaterial für militärische Verbände. | Besatzung/berechtigte Personen |
 | **12** | **Forschungs- und Vermessungszentrum** | Vermessungsdaten von Schiffen oder Sensoren; mit Elektronik und Energie zu Vorkommens-/Routeninformationen und Forschungsfreischaltungen. | Aufklärung, Routeninformationen und Forschung an militärischer Technik. | Standard, wenn bemannt |
@@ -60,7 +60,7 @@ Die Spezialfunktionen Siedlung/Hydroponik und Medizin bleiben eigene Rollen; sie
 | **Handels- und Logistikzentrum** | 1 + 6 | Markt und unpreislicher Transit bleiben getrennte Bestandsführungen; Passagiere sind Standarddienst, keine Terminalrolle. |
 | **Industriekomplex** | 5 + 11 | Langlebige Module und Verbrauchsmaterialien werden auf getrennten Linien gefertigt. |
 | **Werft-/Bergungskomplex** | 2 + 10 | Bau/Reparatur und Wrackdemontage bleiben getrennte Prozesse. |
-| **Gaskomplex** | 9 + 4 | Sammlung und Raffination bleiben getrennt und sind vom Raffineriekomplex 3 + 4 zu unterscheiden. |
+| **Gaskomplex** | 8 + 4 | Gasankauf und Raffination bleiben getrennt und sind vom Raffineriekomplex 3 + 4 zu unterscheiden. |
 | **Siedlungszentrum** | 13 + 1, optional 14 | `food`-Nachfrage, Markt und medizinische Versorgung können am selben Standort liegen. |
 | **Sicherheitszentrum** | 20 + 17, optional 16/18 | Nur Rolle 20 besitzt die sektorweite Richtlinienhoheit; Polizei, Verteidigung und Flottenstützpunkt führen ausdrückliche Aufgaben aus. |
 | **Flottenversorgungskomplex** | 18 + 2/7/11 | Der Stützpunkt koordiniert; die eigentlichen Werft-, Depot- und Nachladeleistungen kommen aus den ausdrücklich gebündelten Rollen. |
