@@ -92,7 +92,7 @@ pub static AMBOSS_RIG: ContainerRig = ContainerRig {
     volume: 100.0,
     side: false,
     hold_gap: 14.0,
-    hull: Vec3::new(34.0, 10.0, 66.0),
+    hull: Vec3::new(34.0, 10.0, 87.0),
     projectors: &[
         Projector {
             position: Vec3::new(0.0, -9.2, -21.0),

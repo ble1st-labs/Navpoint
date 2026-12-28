@@ -1046,7 +1046,8 @@ fn replace_model(
     if entry.id == "ship.concept.01.werft" {
         // Look down onto the dock doors.
         state.camera = OrbitCamera::default();
-        state.camera.set_distance(recommended_distance(entry));
+        // The rebuilt ship is a third longer than its catalog entry.
+        state.camera.set_distance(recommended_distance(entry) * 1.3);
         state.camera.orbit_radians(core::f32::consts::PI, 0.3);
     }
     Ok(root)

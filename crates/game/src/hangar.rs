@@ -18,7 +18,7 @@ const SCOUT_COCKPIT: &str = "scout_capsule/utility.escape_capsule.scout.lod0.glb
 const DOOR_SECONDS: f32 = 3.0;
 const TOTAL_SECONDS: f32 = DOOR_SECONDS + DRIFT_SECONDS;
 
-/// A closed dock in carrier-local coordinates.
+/// One closed dock bay in carrier-local coordinates.
 pub(crate) struct HangarSpec {
     /// Centres of the closed leaves and the way each one slides.
     doors: [(Vec3, Vec3); 4],
@@ -28,22 +28,30 @@ pub(crate) struct HangarSpec {
     rise: f32,
 }
 
-/// Amboss: mirrors the bay in `scripts/blender/v3/build_ships.py::werft`.
-const AMBOSS: HangarSpec = HangarSpec {
-    // Two telescoping leaves per side; the inner one rides on top and both end
-    // up stacked on the shoulder.
-    doors: [
-        (Vec3::new(-11.625, 5.6, -5.0), Vec3::new(-7.75, 0.0, 0.0)),
-        (Vec3::new(-3.875, 6.4, -5.0), Vec3::new(-15.5, 0.0, 0.0)),
-        (Vec3::new(3.875, 6.4, -5.0), Vec3::new(15.5, 0.0, 0.0)),
-        (Vec3::new(11.625, 5.6, -5.0), Vec3::new(7.75, 0.0, 0.0)),
-    ],
-    cradle: Vec3::new(0.0, -1.5, -5.0),
-    rise: 34.0,
-};
+/// Two telescoping leaves per side; the inner one rides on top and both end up
+/// stacked on the shoulder.
+const fn bay(z: f32) -> HangarSpec {
+    HangarSpec {
+        doors: [
+            (Vec3::new(-11.625, 5.6, z), Vec3::new(-7.75, 0.0, 0.0)),
+            (Vec3::new(-3.875, 6.4, z), Vec3::new(-15.5, 0.0, 0.0)),
+            (Vec3::new(3.875, 6.4, z), Vec3::new(15.5, 0.0, 0.0)),
+            (Vec3::new(11.625, 5.6, z), Vec3::new(7.75, 0.0, 0.0)),
+        ],
+        cradle: Vec3::new(0.0, -1.5, z),
+        rise: 34.0,
+    }
+}
 
-fn hangar_spec(asset_id: &str) -> Option<&'static HangarSpec> {
-    (asset_id == "ship.concept.01.werft").then_some(&AMBOSS)
+/// Amboss: mirrors the bays in `scripts/blender/v3/build_ships.py::werft`.
+const AMBOSS: [HangarSpec; 2] = [bay(-26.0), bay(16.0)];
+
+fn hangar_bays(asset_id: &str) -> &'static [HangarSpec] {
+    if asset_id == "ship.concept.01.werft" {
+        &AMBOSS
+    } else {
+        &[]
+    }
 }
 
 /// Progress of the sequence; it runs forwards to launch and backwards to dock.
@@ -99,11 +107,13 @@ pub(crate) fn attach_hangars(
             (None, Some(state)) => state.asset_id,
             (None, None) => continue,
         };
-        let Some(spec) = hangar_spec(asset_id) else {
+        let bays = hangar_bays(asset_id);
+        if bays.is_empty() {
             continue;
-        };
+        }
         commands.entity(carrier).insert(Hangar::default());
-        for (closed, slide) in spec.doors {
+        // All bays open together.
+        for (closed, slide) in bays.iter().flat_map(|bay| bay.doors) {
             commands.spawn((
                 ChildOf(carrier),
                 HangarDoor { closed, slide },
@@ -112,27 +122,29 @@ pub(crate) fn attach_hangars(
                 scene(DOOR),
             ));
         }
-        commands.spawn((
-            ChildOf(carrier),
-            HangarCraft {
-                cradle: spec.cradle,
-                rise: spec.rise,
-            },
-            Transform::from_translation(spec.cradle),
-            Visibility::Inherited,
-            children![
-                (
-                    Transform::default(),
-                    Visibility::Inherited,
-                    scene(SCOUT_HULL)
-                ),
-                (
-                    Transform::from_xyz(0.0, 1.2, -3.3),
-                    Visibility::Inherited,
-                    scene(SCOUT_COCKPIT)
-                ),
-            ],
-        ));
+        for spec in bays {
+            commands.spawn((
+                ChildOf(carrier),
+                HangarCraft {
+                    cradle: spec.cradle,
+                    rise: spec.rise,
+                },
+                Transform::from_translation(spec.cradle),
+                Visibility::Inherited,
+                children![
+                    (
+                        Transform::default(),
+                        Visibility::Inherited,
+                        scene(SCOUT_HULL)
+                    ),
+                    (
+                        Transform::from_xyz(0.0, 1.2, -3.3),
+                        Visibility::Inherited,
+                        scene(SCOUT_COCKPIT)
+                    ),
+                ],
+            ));
+        }
     }
 }
 
@@ -191,11 +203,13 @@ mod tests {
     }
 
     #[test]
-    fn scout_rises_vertically_through_the_open_deck() {
-        // Scout bounds x +-13, y -1.75..3.8, z -14.5..13.4; bay z -24..14.
-        const { assert!(AMBOSS.cradle.z - 14.5 > -24.0 && AMBOSS.cradle.z + 13.4 < 14.0) };
-        // It ends above the stacked deck leaves (top at y = 6.8).
-        const { assert!(AMBOSS.cradle.y + AMBOSS.rise - 1.75 > 6.8) };
+    fn a_scout_fits_each_bay_and_rises_through_the_open_deck() {
+        // Scout bounds x +-13, y -1.75..3.8, z -14.5..13.4; bays are 38 u long.
+        for (bay, centre) in AMBOSS.iter().zip([-26.0_f32, 16.0]) {
+            assert!(bay.cradle.z - 14.5 > centre - 19.0 && bay.cradle.z + 13.4 < centre + 19.0);
+            // It ends above the stacked deck leaves (top at y = 6.8).
+            assert!(bay.cradle.y + bay.rise - 1.75 > 6.8);
+        }
     }
 
     #[test]

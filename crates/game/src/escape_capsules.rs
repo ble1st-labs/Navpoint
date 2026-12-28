@@ -62,7 +62,7 @@ pub(crate) fn capsule_slots(asset_id: &str) -> Vec<CapsuleSlot> {
             })
             .to_vec(),
         "ship.concept.01.werft" => [-9.0_f32, 9.0]
-            .map(|x| slot(MEDIUM, Vec3::new(x, 9.1, 31.0), 0.0, Vec3::Y))
+            .map(|x| slot(MEDIUM, Vec3::new(x, 9.1, 52.0), 0.0, Vec3::Y))
             .to_vec(),
         _ => placeholder_slots(asset_id),
     }

@@ -225,7 +225,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 
 ### 4.9 Verschlossene Docks
 
-- **Amboss ist keine Großwerft**, sondern ein schlankes, strömförmiges Dockschiff (`126 u`, spitzer Bug) mit **einer** nach oben offenen Bucht (`31 × 10 × 38 u`) mittschiffs für Schiffe der Klasse S.
+- **Amboss ist keine Großwerft**, sondern ein schlankes, strömförmiges Dockschiff (`168 u`, spitzer Bug) mit **zwei** hintereinander liegenden, nach oben offenen Buchten (je `31 × 10 × 38 u`, getrennt durch ein `4 u` breites Zwischendeck) für Schiffe der Klasse S. Beide Tore öffnen derzeit gemeinsam.
 - **Panzertore:** vier gleiche Deckplatten (`part.v3.blast_door`), je zwei pro Seite, die teleskopartig seitlich auf die Schultern fahren. Die Tore öffnen in `3 s`; erst dann steigt das Schiff waagerecht und senkrecht heraus. Flug wie beim Abstoßen: `10 s`, Gegenschub ab `7 s`.
 - Der Ablauf ist rückwärts abspielbar (Andocken) und so angelegt, dass Stationen ihn später übernehmen können.
 - **Aufgaben des Werksschiffs (Zielbild, noch keine Spielregeln):** kleine Schiffe bauen; sie im geschlossenen Dock reparieren; Module und Waffen umrüsten; Energie und Munition nachladen; Rettungskapseln und kleine Wracks bergen; beim Stationsbau Bauteile mit den Montagearmen setzen.

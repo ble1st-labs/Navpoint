@@ -595,50 +595,56 @@ def blast_door(s: Ship):
 
 
 def werft(s: Ship):
-    """Amboss (126 u): slender dock ship, bay for small craft opening upwards amidships."""
+    """Amboss (168 u): slender dock ship, two bays for small craft in a row,
+    both opening upwards."""
     detail = s.lod == "LOD0"
-    # The bay (x +-15.5, y -5..5, z -24..14) is the gap between nose, stern,
-    # floor and walls; the deck leaves slide out onto the shoulders.
-    nose = [(-66.0, 1.2, -1.6, 0.6, 0.5), (-54.0, 8.0, -5.0, 3.0, 2.6), (-38.0, 17.0, -8.0, 4.8, 4.5),
-            (-24.0, 23.0, -8.6, 5.0, 4.0)]
-    stern = [(14.0, 23.0, -8.6, 5.0, 4.0), (26.0, 19.0, -8.6, 8.0, 5.0), (44.0, 13.0, -6.6, 7.6, 4.5),
-             (56.0, 8.0, -3.6, 4.6, 3.0)]
+    # Each bay (x +-15.5, y -5..5, 38 u long) is the gap between floor and
+    # walls; the deck leaves slide out onto the shoulders.  Mirrored in
+    # crates/game/src/hangar.rs.
+    bays = (-26.0, 16.0)
+    nose = [(-87.0, 1.2, -1.6, 0.6, 0.5), (-75.0, 8.0, -5.0, 3.0, 2.6), (-59.0, 17.0, -8.0, 4.8, 4.5),
+            (-45.0, 23.0, -8.6, 5.0, 4.0)]
+    stern = [(35.0, 23.0, -8.6, 5.0, 4.0), (47.0, 19.0, -8.6, 8.0, 5.0), (65.0, 13.0, -6.6, 7.6, 4.5),
+             (77.0, 8.0, -3.6, 4.6, 3.0)]
     s.loft("Nose", nose)
     s.loft("Stern", stern)
-    s.loft("BayFloor", [(-24.0, 18.0, -9.2, -5.0, 3.6), (14.0, 18.0, -9.2, -5.0, 3.6)], "second")
-    for side in (-1, 1):
-        s.box("BayWall", (side * 17.0, -1.6, -5.0), (3.0, 13.2, 38.0), "second")
-        s.loft("Shoulder", [(-24.0, 2.8, -8.4, 4.9, 2.6, side * 20.4), (14.0, 2.8, -8.4, 4.9, 2.6, side * 20.4)])
-        s.window_row(side * 23.26, -1.6, -20.0, 10.0, side, skip=4)
-        s.windows_on_loft(nose if side > 0 else nose, -1.6, -40.0, -26.0, skip=4)
-        s.windows_on_loft(stern, -1.6, 16.0, 40.0, skip=4)
-    # Door tracks bridging the shoulders at both ends of the bay.
-    for z in (-24.9, 14.9):
-        s.box("Track", (0.0, 4.9, z), (46.6, 0.7, 1.4), "dark")
-    s.box("RimFront", (0.0, 4.4, -24.1), (31.0, 1.0, 0.4), "accent")
-    s.box("RimBack", (0.0, 4.4, 14.1), (31.0, 1.0, 0.4), "accent")
-    if s.lod != "LOD2":
+    s.loft("Midship", [(-7.0, 23.0, -8.6, 4.9, 4.0), (-3.0, 23.0, -8.6, 4.9, 4.0)])
+    for c in bays:
+        ends = (c - 19.0, c + 19.0)
+        s.loft("BayFloor", [(z, 18.0, -9.2, -5.0, 3.6) for z in ends], "second")
         for side in (-1, 1):
-            s.box("GuideStripe", (side * 13.6, -4.9, -5.0), (0.5, 0.12, 34.0), "accent")
-            for z in (-20.0, -10.0, 0.0, 10.0):
-                s.box("BayLamp", (side * 15.42, 1.0, z), (0.2, 0.6, 3.0), "window")
-                s.box("FloorLamp", (side * 9.0, -4.88, z), (0.8, 0.12, 0.8), "window")
-        s.box("Cradle", (0.0, -4.6, -4.0), (9.0, 0.8, 12.0), "dark")
+            s.box("BayWall", (side * 17.0, -1.6, c), (3.0, 13.2, 38.0), "second")
+            s.loft("Shoulder", [(z, 2.8, -8.4, 4.9, 2.6, side * 20.4) for z in ends])
+            s.window_row(side * 23.26, -1.6, c - 15.0, c + 15.0, side, skip=4)
+        # Door tracks bridging the shoulders at both ends of the bay.
+        for z in (c - 19.9, c + 19.9):
+            s.box("Track", (0.0, 4.9, z), (46.6, 0.7, 1.4), "dark")
+        s.box("RimFront", (0.0, 4.4, c - 19.1), (31.0, 1.0, 0.4), "accent")
+        s.box("RimBack", (0.0, 4.4, c + 19.1), (31.0, 1.0, 0.4), "accent")
+        if s.lod != "LOD2":
+            for side in (-1, 1):
+                s.box("GuideStripe", (side * 13.6, -4.9, c), (0.5, 0.12, 34.0), "accent")
+                for z in (-15.0, -5.0, 5.0, 15.0):
+                    s.box("BayLamp", (side * 15.42, 1.0, c + z), (0.2, 0.6, 3.0), "window")
+                    s.box("FloorLamp", (side * 9.0, -4.88, c + z), (0.8, 0.12, 0.8), "window")
+            s.box("Cradle", (0.0, -4.6, c + 1.0), (9.0, 0.8, 12.0), "dark")
+    s.windows_on_loft(nose, -1.6, -61.0, -47.0, skip=4)
+    s.windows_on_loft(stern, -1.6, 37.0, 61.0, skip=4)
     # Engines on swept pylons, fins along the stern.
     for side in (-1, 1):
-        s.nacelle(side * 19.5, -1.0, 28.0, 60.0, 3.2)
-        s.plate("Pylon", [(side * 10.0, 26.0), (side * 19.0, 42.0), (side * 19.0, 50.0), (side * 10.0, 44.0)],
+        s.nacelle(side * 19.5, -1.0, 49.0, 81.0, 3.2)
+        s.plate("Pylon", [(side * 10.0, 47.0), (side * 19.0, 63.0), (side * 19.0, 71.0), (side * 10.0, 65.0)],
                 -1.0, 1.2, "second")
-        s.plate("Fin", [(side * 22.0, 4.0), (side * 30.0, 24.0), (side * 30.0, 28.0), (side * 21.0, 16.0)],
+        s.plate("Fin", [(side * 22.0, 25.0), (side * 30.0, 45.0), (side * 30.0, 49.0), (side * 21.0, 37.0)],
                 -3.0, 0.6, "accent")
-        s.plate("Canard", [(side * 8.0, -52.0), (side * 19.0, -38.0), (side * 19.0, -35.0), (side * 12.0, -40.0)],
+        s.plate("Canard", [(side * 8.0, -73.0), (side * 19.0, -59.0), (side * 19.0, -56.0), (side * 12.0, -61.0)],
                 -2.0, 0.6, "accent")
-        s.cyl("MainNozzle", (side * 4.0, 0.5, 56.6), 2.4, 1.6, "dark", radius_top=1.8)
-        s.cyl("MainGlow", (side * 4.0, 0.5, 57.6), 1.5, 0.3, "engine")
-        s.box("CapsuleBay", (side * 9.0, 8.02, 31.0), (5.0, 0.14, 8.2), "dark")
-        for z, y in ((-32.0, 4.9), (19.0, 6.1)):
+        s.cyl("MainNozzle", (side * 4.0, 0.5, 77.6), 2.4, 1.6, "dark", radius_top=1.8)
+        s.cyl("MainGlow", (side * 4.0, 0.5, 78.6), 1.5, 0.3, "engine")
+        s.box("CapsuleBay", (side * 9.0, 8.02, 52.0), (5.0, 0.14, 8.2), "dark")
+        for z, y in ((-53.0, 4.9), (40.0, 6.1)):
             s.cyl("ArmSocket", (side * 12.0, y, z), 1.6, 0.6, "dark", axis="Y", segments=8)
-    s.rcs((20.6, -1.6, -30.0), (21.0, -1.6, 19.0), 1.4)
+    s.rcs((20.6, -1.6, -51.0), (21.0, -1.6, 40.0), 1.4)
     for side in (-1, 1):
         s.loft("BaySkirt", [(-19.0, 1.0, -13.0, -8.8, 0.3, side * 14.5), (-16.0, 1.1, -17.4, -8.8, 0.3, side * 14.5),
                             (6.0, 1.1, -17.4, -8.8, 0.3, side * 14.5), (9.0, 1.0, -13.0, -8.8, 0.3, side * 14.5)],
@@ -651,18 +657,19 @@ def werft(s: Ship):
                 s.box("BayClamp", (x, -12.8, z), (0.5, 7.4, 1.0), "dark")
     s.projectors("amboss")
     # Low, streamlined control deck on the stern.
-    s.loft("DeckBase", [(18.0, 3.4, 5.6, 8.6, 0.6), (24.0, 5.0, 6.6, 9.2, 0.8), (36.0, 3.4, 6.6, 8.8, 0.8)],
+    s.loft("DeckBase", [(39.0, 3.4, 5.6, 8.6, 0.6), (45.0, 5.0, 6.6, 9.2, 0.8), (57.0, 3.4, 6.6, 8.8, 0.8)],
            "second")
-    s.loft("DeckGlass", [(19.6, 2.4, 8.0, 8.6, 0.2), (23.0, 3.4, 8.6, 10.8, 1.0), (27.0, 3.4, 8.6, 10.8, 1.0)],
+    s.loft("DeckGlass", [(40.6, 2.4, 8.0, 8.6, 0.2), (44.0, 3.4, 8.6, 10.8, 1.0), (48.0, 3.4, 8.6, 10.8, 1.0)],
            "canopy")
-    s.loft("DeckAft", [(27.0, 3.4, 8.6, 10.9, 1.0), (33.0, 2.2, 8.4, 9.8, 0.6), (38.0, 1.0, 7.8, 8.6, 0.3)])
-    s.cyl("TurretDeck", (0.0, 5.0, -36.0), 3.0, 0.4, "dark", axis="Y")
-    s.cyl("TurretDeck", (0.0, 7.7, 43.0), 3.0, 0.5, "dark", axis="Y")
+    s.loft("DeckAft", [(48.0, 3.4, 8.6, 10.9, 1.0), (54.0, 2.2, 8.4, 9.8, 0.6), (59.0, 1.0, 7.8, 8.6, 0.3)])
+    s.cyl("TurretDeck", (0.0, 5.0, -57.0), 3.0, 0.4, "dark", axis="Y")
+    s.cyl("TurretDeck", (0.0, 7.7, 64.0), 3.0, 0.5, "dark", axis="Y")
     if detail:
         for side in (-1, 1):
-            s.between("Mast", (side * 2.0, 10.6, 28.0), (side * 2.6, 15.0, 33.0), 0.16)
-    s.collision([((0, -1.5, -45), (30, 12, 42)), ((-19.5, -1.5, -5), (7.6, 14, 38)),
-                 ((19.5, -1.5, -5), (7.6, 14, 38)), ((0, -7, -5), (31, 4, 38)), ((0, 0, 35), (44, 16, 42))])
+            s.between("Mast", (side * 2.0, 10.6, 49.0), (side * 2.6, 15.0, 54.0), 0.16)
+    s.collision([((0, -1.5, -66), (30, 12, 42)), ((-19.5, -1.5, -5), (7.6, 14, 80)),
+                 ((19.5, -1.5, -5), (7.6, 14, 80)), ((0, -7, -5), (31, 4, 80)), ((0, -1.5, -5), (38, 13, 4)),
+                 ((0, 0, 56), (44, 16, 42))])
 
 
 SHIPS = {
