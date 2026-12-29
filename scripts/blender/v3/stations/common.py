@@ -524,13 +524,16 @@ def quay(s, data):
     x0, x1, y, z = data["x0"], data["x1"], data["y"], data["z"]
     sign, length = quay_sign(data), abs(x1 - x0)
     (h0, f0), (h1, f1) = quay_section(data, x0), quay_section(data, x1)
-    vertices = [(x0, y - h0, f0), (x0, y + h0, f0), (x0, y + h0, z), (x0, y - h0, z),
-                (x1, y - h1, f1), (x1, y + h1, f1), (x1, y + h1, z), (x1, y - h1, z)]
+    # The wing stops just short of the quay face and the tip, so that rail and
+    # tip cap stand proud of it (shared faces flicker) without entering the berth.
+    face, end = z - 0.05, x1 - sign * 0.05
+    vertices = [(x0, y - h0, f0), (x0, y + h0, f0), (x0, y + h0, face), (x0, y - h0, face),
+                (end, y - h1, f1), (end, y + h1, f1), (end, y + h1, face), (end, y - h1, face)]
     faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 4, 7, 3), (1, 2, 6, 5), (0, 1, 5, 4), (3, 7, 6, 2)]
     if sign < 0:  # mirrored along x: turn every face around
         faces = [face[::-1] for face in faces]
     s.mesh("QuayWing", vertices, faces, "hull")
-    low, high = _span(x0, x1)
+    low, high = _span(x0, x1 - sign * 5.0)
     _box(s, "QuayRail", (low, y - 2.0, z - 1.2), (high, y + 2.0, z), "accent")
     low, high = _span(x1 - sign * 5.0, x1)
     _box(s, "QuayTip", (low, y - 2.4, f1), (high, y + 2.4, z), "second")

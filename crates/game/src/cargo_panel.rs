@@ -112,7 +112,7 @@ fn caption(
         .iter()
         .filter(|c| matches!(c.link, FreightLink::Fetching(_)));
     if fetching.clone().count() > 0 {
-        let beams = container_rig(ship.class.id).projectors.len();
+        let beams = container_rig(ship.class.id).holds;
         let on = fetching
             .filter(|c| matches!(c.unit.phase, ContainerPhase::Towed { beam: Some(_) }))
             .count();

@@ -12,12 +12,70 @@ pub static SCOUT_RIG: ContainerRig = ContainerRig {
     side: false,
     hold_gap: 9.0,
     hull: Vec3::new(13.0, 1.8, 14.5),
-    projectors: &[Projector {
-        position: Vec3::new(0.0, -1.75, 7.2),
-        facing: Vec3::new(0.0, -1.0, 0.0),
-        radius: 0.9,
-        side: 0,
-    }],
+    holds: 1,
+    occluders: &[crate::definitions::SCOUT_SELF_OCCLUSION],
+    projectors: &[
+        Projector {
+            position: Vec3::new(0.0, -1.75, 7.2),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(0.0, -1.64, -5.5),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.6,
+        },
+        Projector {
+            position: Vec3::new(-9.4, -1.35, 7.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.5,
+        },
+        Projector {
+            position: Vec3::new(9.4, -1.35, 7.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.5,
+        },
+        Projector {
+            position: Vec3::new(0.0, 1.25, 2.8),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(-9.4, 1.35, 7.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 0.5,
+        },
+        Projector {
+            position: Vec3::new(9.4, 1.35, 7.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 0.5,
+        },
+        Projector {
+            position: Vec3::new(-13.0, 0.0, 11.25),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 0.45,
+        },
+        Projector {
+            position: Vec3::new(13.0, 0.0, 11.25),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 0.45,
+        },
+        Projector {
+            position: Vec3::new(0.0, -0.5, -14.5),
+            facing: Vec3::new(0.0, 0.0, -1.0),
+            radius: 0.35,
+        },
+        Projector {
+            position: Vec3::new(-9.4, 0.9, 13.26),
+            facing: Vec3::new(0.0, 0.0, 1.0),
+            radius: 0.35,
+        },
+        Projector {
+            position: Vec3::new(9.4, 0.9, 13.26),
+            facing: Vec3::new(0.0, 0.0, 1.0),
+            radius: 0.35,
+        },
+    ],
 };
 
 /// `ship.concept.11.schuerfer`
@@ -27,12 +85,88 @@ pub static MINER_RIG: ContainerRig = ContainerRig {
     side: false,
     hold_gap: 10.0,
     hull: Vec3::new(16.0, 4.6, 58.0),
-    projectors: &[Projector {
-        position: Vec3::new(0.0, -4.6, 12.0),
-        facing: Vec3::new(0.0, -1.0, 0.0),
-        radius: 0.9,
-        side: 0,
-    }],
+    holds: 1,
+    occluders: &[
+        crate::definitions::MINER_SELF_OCCLUSION,
+        crate::tractor::MINER_KEEL_OCCLUSION,
+    ],
+    projectors: &[
+        Projector {
+            position: Vec3::new(0.0, -4.6, 12.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(0.0, -4.6, -18.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(-11.8, -2.5, -14.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(11.8, -2.5, -14.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(0.0, 5.5, -18.2),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(0.0, 7.9, 25.6),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(-16.0, 1.0, -14.0),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(16.0, 1.0, -14.0),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(-15.6, 4.4, 23.0),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(15.6, 4.4, 23.0),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(-11.2, -0.45, -49.6),
+            facing: Vec3::new(0.0, 0.0, -1.0),
+            radius: 0.5,
+        },
+        Projector {
+            position: Vec3::new(11.2, -0.45, -49.6),
+            facing: Vec3::new(0.0, 0.0, -1.0),
+            radius: 0.5,
+        },
+        Projector {
+            position: Vec3::new(0.0, 4.9, -34.9),
+            facing: Vec3::new(0.0, 0.0, -1.0),
+            radius: 0.6,
+        },
+        Projector {
+            position: Vec3::new(-11.8, 5.6, 40.5),
+            facing: Vec3::new(0.0, 0.0, 1.0),
+            radius: 0.7,
+        },
+        Projector {
+            position: Vec3::new(11.8, 5.6, 40.5),
+            facing: Vec3::new(0.0, 0.0, 1.0),
+            radius: 0.7,
+        },
+    ],
 };
 
 /// `ship.m2.hauler`
@@ -47,26 +181,115 @@ pub static HAULER_RIG: ContainerRig = ContainerRig {
     ],
     volume: 100.0,
     side: true,
-    hold_gap: 14.0,
-    hull: Vec3::new(22.0, 12.0, 86.0),
+    hold_gap: 22.0,
+    hull: Vec3::new(36.0, 18.0, 90.0),
+    holds: 3,
+    occluders: &[crate::tractor::HAULER_BEAM_HULL],
     projectors: &[
         Projector {
             position: Vec3::new(-15.1, 6.0, -43.8),
             facing: Vec3::new(-1.0, 0.0, 0.0),
             radius: 2.2,
-            side: -1,
         },
         Projector {
             position: Vec3::new(15.1, 6.0, -43.8),
             facing: Vec3::new(1.0, 0.0, 0.0),
             radius: 2.2,
-            side: 1,
         },
         Projector {
             position: Vec3::new(0.0, 12.7, 45.0),
             facing: Vec3::new(0.0, 1.0, 0.0),
             radius: 2.2,
-            side: 0,
+        },
+        Projector {
+            position: Vec3::new(0.0, 15.2, -53.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 1.6,
+        },
+        Projector {
+            position: Vec3::new(0.0, 12.6, -9.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 1.6,
+        },
+        Projector {
+            position: Vec3::new(-18.55, 8.2, -24.0),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 0.55,
+        },
+        Projector {
+            position: Vec3::new(18.55, 8.2, -24.0),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 0.55,
+        },
+        Projector {
+            position: Vec3::new(-18.55, 8.2, 30.0),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 0.55,
+        },
+        Projector {
+            position: Vec3::new(18.55, 8.2, 30.0),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 0.55,
+        },
+        Projector {
+            position: Vec3::new(-18.55, -5.9, 3.0),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 0.55,
+        },
+        Projector {
+            position: Vec3::new(18.55, -5.9, 3.0),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 0.55,
+        },
+        Projector {
+            position: Vec3::new(-25.0, 14.6, 66.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 1.4,
+        },
+        Projector {
+            position: Vec3::new(25.0, 14.6, 66.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 1.4,
+        },
+        Projector {
+            position: Vec3::new(-29.9, 10.0, 66.0),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 1.4,
+        },
+        Projector {
+            position: Vec3::new(29.9, 10.0, 66.0),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 1.4,
+        },
+        Projector {
+            position: Vec3::new(0.0, -10.0, -55.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 1.6,
+        },
+        Projector {
+            position: Vec3::new(0.0, -6.0, -20.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 1.6,
+        },
+        Projector {
+            position: Vec3::new(0.0, -6.0, 22.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 1.6,
+        },
+        Projector {
+            position: Vec3::new(0.0, -8.8, 66.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 1.6,
+        },
+        Projector {
+            position: Vec3::new(0.0, -0.5, -86.0),
+            facing: Vec3::new(0.0, 0.0, -1.0),
+            radius: 1.5,
+        },
+        Projector {
+            position: Vec3::new(0.0, 6.5, 84.0),
+            facing: Vec3::new(0.0, 0.0, 1.0),
+            radius: 1.2,
         },
     ],
 };
@@ -76,14 +299,52 @@ pub static STANDARD_RIG: ContainerRig = ContainerRig {
     berths: &[Vec3::new(-6.5, -10.5, 0.0), Vec3::new(6.5, -10.5, 0.0)],
     volume: 100.0,
     side: false,
-    hold_gap: 14.0,
-    hull: Vec3::new(10.0, 4.0, 20.0),
-    projectors: &[Projector {
-        position: Vec3::new(0.0, -4.0, 16.0),
-        facing: Vec3::new(0.0, -1.0, 0.0),
-        radius: 0.9,
-        side: 0,
-    }],
+    hold_gap: 20.0,
+    hull: Vec3::new(15.0, 4.0, 20.0),
+    holds: 1,
+    occluders: &[crate::definitions::STANDARD_SELF_OCCLUSION],
+    projectors: &[
+        Projector {
+            position: Vec3::new(0.0, -1.2, -13.5),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(0.0, -1.2, 15.5),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(0.0, 2.55, -4.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(0.0, 1.35, 8.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(-12.6, 0.0, 4.0),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 0.5,
+        },
+        Projector {
+            position: Vec3::new(12.6, 0.0, 4.0),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 0.5,
+        },
+        Projector {
+            position: Vec3::new(0.0, 0.0, -13.5),
+            facing: Vec3::new(0.0, 0.0, -1.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(0.0, 0.0, 15.5),
+            facing: Vec3::new(0.0, 0.0, 1.0),
+            radius: 0.9,
+        },
+    ],
 };
 
 /// `ship.concept.01.werft`
@@ -91,20 +352,95 @@ pub static AMBOSS_RIG: ContainerRig = ContainerRig {
     berths: &[Vec3::new(-7.0, -16.5, -5.0), Vec3::new(7.0, -16.5, -5.0)],
     volume: 100.0,
     side: false,
-    hold_gap: 14.0,
+    hold_gap: 20.0,
     hull: Vec3::new(34.0, 10.0, 87.0),
+    holds: 2,
+    occluders: &[crate::tractor::AMBOSS_BEAM_HULL],
     projectors: &[
         Projector {
             position: Vec3::new(0.0, -9.2, -21.0),
             facing: Vec3::new(0.0, -1.0, 0.0),
             radius: 2.2,
-            side: 0,
         },
         Projector {
             position: Vec3::new(0.0, -9.2, 11.0),
             facing: Vec3::new(0.0, -1.0, 0.0),
             radius: 2.2,
-            side: 0,
+        },
+        Projector {
+            position: Vec3::new(-14.5, -17.65, -5.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(14.5, -17.65, -5.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(0.0, -8.6, -48.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 1.5,
+        },
+        Projector {
+            position: Vec3::new(0.0, -8.6, 41.0),
+            facing: Vec3::new(0.0, -1.0, 0.0),
+            radius: 1.5,
+        },
+        Projector {
+            position: Vec3::new(0.0, 5.0, -48.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 1.5,
+        },
+        Projector {
+            position: Vec3::new(-20.4, 4.9, -26.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 1.5,
+        },
+        Projector {
+            position: Vec3::new(20.4, 4.9, 16.0),
+            facing: Vec3::new(0.0, 1.0, 0.0),
+            radius: 1.5,
+        },
+        Projector {
+            position: Vec3::new(-15.6, -13.0, -5.0),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(15.6, -13.0, -5.0),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 0.9,
+        },
+        Projector {
+            position: Vec3::new(-23.2, -2.0, -26.0),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 1.5,
+        },
+        Projector {
+            position: Vec3::new(23.2, -2.0, -26.0),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 1.5,
+        },
+        Projector {
+            position: Vec3::new(-23.2, -2.0, 16.0),
+            facing: Vec3::new(-1.0, 0.0, 0.0),
+            radius: 1.5,
+        },
+        Projector {
+            position: Vec3::new(23.2, -2.0, 16.0),
+            facing: Vec3::new(1.0, 0.0, 0.0),
+            radius: 1.5,
+        },
+        Projector {
+            position: Vec3::new(0.0, -0.5, -87.0),
+            facing: Vec3::new(0.0, 0.0, -1.0),
+            radius: 1.0,
+        },
+        Projector {
+            position: Vec3::new(0.0, 3.7, 77.0),
+            facing: Vec3::new(0.0, 0.0, 1.0),
+            radius: 1.5,
         },
     ],
 };

@@ -4,8 +4,8 @@
 use bevy::{asset::AssetServer, ecs::system::SystemParam, prelude::*};
 use navpoint_simulation::{
     AMBOSS_RIG, Berth, DockKind, DockPhase, DockSite, Docks, FreightContainer, GUIDE_REQUEST_RANGE,
-    POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, PlayerShip, PodBeams, Position, Quay, QuayShip,
-    ShipClassId, ShipState, TestSector,
+    POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, PlayerShip, Position, Quay, QuayShip, ShipClassId,
+    ShipState, TestSector,
 };
 
 use crate::{AppScreen, hangar, settings_store::UserSettings};
@@ -422,25 +422,6 @@ pub(crate) fn sync_docks(
         };
         visibility.set_if_neq(Visibility::Inherited);
         transform.set_if_neq(reach_transform(&parts[part.part], reach));
-    }
-}
-
-/// The tractor beams that are pulling pods into the station.
-pub(crate) fn draw_pod_beams(mut gizmos: Gizmos, beams: Option<Res<PodBeams>>, time: Res<Time>) {
-    let colour = Color::srgb(0.4, 0.9, 1.0);
-    for &(from, to) in beams.iter().flat_map(|beams| &beams.0) {
-        gizmos.line(from, to, colour.with_alpha(0.8));
-        for ring in 0..5 {
-            // Rings travel from the pod towards the projector.
-            let along = (time.elapsed_secs() * 0.7 + ring as f32 * 0.2).fract();
-            let centre = to.lerp(from, along);
-            let facing = Quat::from_rotation_arc(Vec3::Z, (from - to).normalize_or(Vec3::Z));
-            gizmos.circle(
-                Isometry3d::new(centre, facing),
-                2.6 - 1.4 * along,
-                colour.with_alpha(0.5),
-            );
-        }
     }
 }
 

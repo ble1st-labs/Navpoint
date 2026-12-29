@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/m2_ships/ship.m2.hauler.blend",
-    "sha256": "935293ec7b07b87232a76a93f7c8a95c293b5892901409354721f5e42d5d8be7"
+    "sha256": "b48ee686f7791114dc3992818f1bbe55da186aeeaa0868cdd91e6f38a4e69f2f"
   },
   "simulation_refs": [
     "crates/simulation/src/definitions.rs:HAULER_HARDPOINTS"
@@ -17,7 +17,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 3760,
+      "triangles": 4768,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -25,19 +25,19 @@
       ],
       "bounds": {
         "min": [
-          -29.875999450683594,
-          -10.0,
-          -86.0
+          -30.139999389648438,
+          -10.24000072479248,
+          -86.23999786376953
         ],
         "max": [
-          29.875999450683594,
+          30.139999389648438,
           21.118877410888672,
           86.75
         ]
       }
     },
     "LOD1": {
-      "triangles": 2832,
+      "triangles": 3552,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -45,32 +45,32 @@
       ],
       "bounds": {
         "min": [
-          -29.875999450683594,
-          -10.0,
-          -86.0
+          -30.139999389648438,
+          -10.24000072479248,
+          -86.23999786376953
         ],
         "max": [
-          29.875999450683594,
-          15.199999809265137,
+          30.139999389648438,
+          15.440000534057617,
           86.75
         ]
       }
     },
     "LOD2": {
-      "triangles": 1392,
+      "triangles": 2112,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -29.222740173339844,
-          -10.0,
-          -86.0
+          -30.139999389648438,
+          -10.24000072479248,
+          -86.23999786376953
         ],
         "max": [
-          29.222740173339844,
-          15.199999809265137,
+          30.139999389648438,
+          15.440000534057617,
           86.75
         ]
       }
@@ -79,41 +79,41 @@
   "outputs": [
     {
       "path": "assets/runtime/m2_ships/ship.m2.hauler.lod0.glb",
-      "bytes": 492656,
-      "sha256": "b2c58ca0c59fcac5e293dd51199ebb3fb9482f63a0e6744a5b6411da25418899"
+      "bytes": 631796,
+      "sha256": "9b494b0f7c564328e580b7e2cef735bf1f78b3421f93b35133fca0c93d78bea3"
     },
     {
       "path": "assets/runtime/m2_ships/ship.m2.hauler.lod1.glb",
-      "bytes": 367752,
-      "sha256": "3fe5a4cec336236c57a71331af7909a1cf5d23d82ee2ab8bd9dc229bbba2204d"
+      "bytes": 467144,
+      "sha256": "955a5e3c16f1970e38fbc11eb06f56ea2c3a4330db09a88613f81b71eade1e43"
     },
     {
       "path": "assets/runtime/m2_ships/ship.m2.hauler.lod2.glb",
-      "bytes": 194672,
-      "sha256": "e0d732eee73a0715de46a52ef90b2c599de4467e283364213a796f8e5bd52fbf"
+      "bytes": 294064,
+      "sha256": "9e2fc486e17ae91c3c0aeb362ac51b6665f359e1d7727b23ba6b3593d1eca5c0"
     },
     {
       "path": "assets/runtime/m2_ships/ship.m2.hauler_collision.glb",
       "bytes": 3500,
-      "sha256": "ae5ee37c7738b47abaa8d644c063cd147a57a4b98de45bd6f45ba05a44010952"
+      "sha256": "05a88e258b4a5f6b655f8993411d6c3b84f144bd791fbeb1e17ddd8baf6493dc"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/m2_ships/ship.m2.hauler.three_quarter.png",
-      "sha256": "86df09b0ed820e52c67bf52a899474f34f9f9709ed732a82152a1a381ed56c6f"
+      "sha256": "e1ec4626978d3502a8d8e2abbdaa22b6dfcd1a7d6a575064552b8efb59fbbdc2"
     },
     {
       "path": "assets/previews/m2_ships/ship.m2.hauler.chase.png",
-      "sha256": "0fefeaf093dcd9741c06a18a03d23a1888514af3b02026adab0b64b3cd955fe9"
+      "sha256": "511a45a512fbdc6c4cdbf00f7d5a4a6a2e564531c0bfee7f66ebb0d3b642d2c0"
     },
     {
       "path": "assets/previews/m2_ships/ship.m2.hauler.top.png",
-      "sha256": "a26b2c2b190d48221d4bdc024cf97b2fb6f81bc463b3d8a4d5d99d62f1e84e0d"
+      "sha256": "9b7db168947245f6ae4c31acb187e6581cb227da025e4b43c503d43179ffe5aa"
     },
     {
       "path": "assets/previews/m2_ships/ship.m2.hauler.side.png",
-      "sha256": "da248e7a8347b442f30fae83bc6ac09b2b2217f79c780900b2f3b681040ff8eb"
+      "sha256": "9e5887bcc6452e08a0960a78435c34d514ca9dea7cc2b08db35ea0188e58d974"
     }
   ],
   "verification": {

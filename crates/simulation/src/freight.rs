@@ -14,12 +14,15 @@ use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
 use crate::containers::{
-    ContainerPhase, ContainerRig, ContainerUnit, LARGE_CONTAINER_VOLUME, MINER_RIG, Projector,
-    SCOUT_RIG, SMALL_CONTAINER_VOLUME, ShipPose, TRACTOR_RANGE, advance_containers, container_rig,
-    release_unit,
+    ContainerPhase, ContainerRig, ContainerUnit, LARGE_CONTAINER_VOLUME, MINER_RIG, SCOUT_RIG,
+    SMALL_CONTAINER_VOLUME, ShipPose, Surroundings, TRACTOR_RANGE, advance_containers,
+    container_rig, release_unit,
 };
-use crate::definitions::{CargoClassDefinition, ShipClassDefinition, ShipClassId};
+use crate::definitions::{CargoClassDefinition, LocalAabb, ShipClassDefinition, ShipClassId};
 use crate::state::ShipState;
+use crate::tractor::{
+    LARGE_CONTAINER_SHAPE, ObjectShape, SMALL_CONTAINER_SHAPE, TractorHold, TractorHolds, obstacles,
+};
 use crate::{
     CargoHold, CargoStack, DockedTo, EscapePodEjected, HOME_SECTOR, Heading, Position, SalvagePod,
     SectorStore, SimulationConfig, TestSector, Velocity, recompute_ship_derived,
@@ -36,6 +39,14 @@ impl FreightSize {
         match self {
             Self::Small => SMALL_CONTAINER_VOLUME,
             Self::Large => LARGE_CONTAINER_VOLUME,
+        }
+    }
+
+    /// The box the tractor beams grip.
+    pub const fn shape(self) -> ObjectShape {
+        match self {
+            Self::Small => SMALL_CONTAINER_SHAPE,
+            Self::Large => LARGE_CONTAINER_SHAPE,
         }
     }
 }
@@ -91,20 +102,28 @@ static SCOUT_LARGE: ContainerRig = hitch(
     &[Vec3::new(0.0, -9.9, 1.0)],
     19.0,
     14.5,
-    SCOUT_RIG.projectors,
+    ContainerRig {
+        projectors: SCOUT_RIG.projectors,
+        occluders: SCOUT_RIG.occluders,
+        ..SCOUT_RIG
+    },
 );
 static MINER_LARGE: ContainerRig = hitch(
     &[Vec3::new(0.0, -12.7, -3.0)],
     23.0,
     58.0,
-    MINER_RIG.projectors,
+    ContainerRig {
+        projectors: MINER_RIG.projectors,
+        occluders: MINER_RIG.occluders,
+        ..MINER_RIG
+    },
 );
 
 const fn hitch(
     berths: &'static [Vec3],
     half_width: f32,
     half_length: f32,
-    projectors: &'static [Projector],
+    base: ContainerRig,
 ) -> ContainerRig {
     ContainerRig {
         berths,
@@ -113,7 +132,7 @@ const fn hitch(
         hold_gap: 10.0,
         // Fetched containers pass below this box.
         hull: Vec3::new(half_width, -berths[0].y - 1.0, half_length),
-        projectors,
+        ..base
     }
 }
 
@@ -287,6 +306,25 @@ fn mounted_on(world: &mut World, ship: Entity) -> Vec<(Entity, FreightContainer)
     let mut found = containers_of(world, ship);
     found.retain(|(_, container)| container.link == FreightLink::Mounted(ship));
     found
+}
+
+/// The boxes of the containers clamped to `ship`, in ship coordinates.  Its
+/// tractor beams do not pass through them.
+pub(crate) fn carried_boxes(world: &mut World, ship: Entity) -> Vec<LocalAabb> {
+    let Some(class) = class_of(world, ship) else {
+        return Vec::new();
+    };
+    mounted_on(world, ship)
+        .iter()
+        .filter_map(|(_, container)| {
+            let home = freight_rig(class, container.size)
+                .berths
+                .get(container.unit.berth)?;
+            let shape = container.size.shape();
+            let centre = *home + shape.offset;
+            Some(LocalAabb::new(centre - shape.half, centre + shape.half))
+        })
+        .collect()
 }
 
 /// Weight of the cargo in the containers clamped to `ship`.
@@ -645,7 +683,15 @@ pub(crate) fn update_containers(world: &mut World, config: SimulationConfig) {
                     let mut unit = container.unit.clone();
                     unit.berth = 0;
                     let mut units = vec![unit];
-                    advance_containers(&SCOUT_RIG, &pose, &mut units, false, delta);
+                    advance_containers(
+                        &SCOUT_RIG,
+                        &pose,
+                        &mut units,
+                        &[container.size.shape()],
+                        &Surroundings::default(),
+                        false,
+                        delta,
+                    );
                     if let Some(mut unit) = units.pop() {
                         unit.berth = container.unit.berth;
                         container.unit = unit;
@@ -674,11 +720,31 @@ pub(crate) fn update_containers(world: &mut World, config: SimulationConfig) {
             .iter()
             .map(|(_, c)| c.unit.clone())
             .collect::<Vec<_>>();
-        let docked = advance_containers(rig, &pose, &mut units, true, delta);
-        let arrived = !docked.is_empty();
+        let shapes = fetching
+            .iter()
+            .map(|(_, c)| c.size.shape())
+            .collect::<Vec<_>>();
+        let carried = carried_boxes(world, ship);
+        let others = obstacles(world, &[ship]);
+        let around = Surroundings {
+            carried: &carried,
+            obstacles: &others,
+        };
+        let towing = advance_containers(rig, &pose, &mut units, &shapes, &around, true, delta);
+        let arrived = !towing.docked.is_empty();
         for (entity, mut container) in fetching {
             let berth = container.unit.berth;
-            if let Some(unit) = docked.iter().find(|unit| unit.berth == berth) {
+            if let Some((_, grip)) = towing.grips.iter().find(|(held, _)| *held == berth) {
+                let hold = TractorHold::new(
+                    ship,
+                    entity,
+                    grip,
+                    |index| rig.projectors[index].position,
+                    |local| pose.world(local),
+                );
+                world.get_resource_or_init::<TractorHolds>().0.push(hold);
+            }
+            if let Some(unit) = towing.docked.iter().find(|unit| unit.berth == berth) {
                 container.unit = unit.clone();
                 container.unit.phase = ContainerPhase::Floating;
                 container.link = FreightLink::Mounted(ship);

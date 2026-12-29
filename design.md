@@ -261,7 +261,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - **Plätze:** Wie viele Container ein Schiff tragen kann, hängt von seiner Größe ab. Jedes Schiff kann jeden Container holen. Ein Großcontainer belegt beim Dachs beide Plätze; der Lotse kann einen mittig unter sich tragen.
 - **Ausstattung** (Kapazität mit Standard-Frachtmodul und den Containern der Klasse):
 
-| Klasse | gesamt | Rumpf | Container | Lage | Traktorstrahlen |
+| Klasse | gesamt | Rumpf | Container | Lage | gleichzeitig im Strahl |
 |---|---|---|---|---|---|
 | Scout | 140 | 110 | 1 × 30 | unten mittig | 1 |
 | Schürfer | 60 | 0 | 2 × 30 | unten hintereinander | 1 |
@@ -269,13 +269,13 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 | Standard | 300 | 100 | 2 × 100 | unten nebeneinander | 1 |
 | Amboss (nur Modell) | – | – | 2 groß | unten nebeneinander | 2 |
 
-(Traktorstrahlen = Projektoren am Modell.)
+(Ein Griff besteht aus vier Strahlen; die Zahl der Emitter am Modell ist davon unabhängig.)
 
 - **Geplant, noch nicht umgesetzt:** Der Standard (Kompass) bekommt `2 × 30` statt `2 × 100`, damit er samt Containern in eine Bucht passt. Die Gesamtkapazität bleibt `300`, davon `240` im Rumpf.
 - **Füllfolge:** Beladen füllt zuerst den Rumpf, dann ein Container nach dem anderen; Entladen leert zuerst die Container. Umgebucht wird nichts: Jeder Container behält, was in ihm liegt.
 - **Startladung** im Spiel: `110` Nahrung und `5` Erz, damit der Container belegt ist. Daneben treiben ein Kleincontainer mit Nahrung und ein Großcontainer mit Erz.
 - **Abdocken** (HUD-Knopf oder `C`, nicht an einer Station angedockt): Alle Container gehen gemeinsam ab, behalten ihre Ladung, treiben `30 u` vom Rumpf weg und stehen nach `10 s`. Kapazität und Masse des Schiffs sinken.
-- **Zurückholen** (derselbe Knopf, nochmals für Abbruch): Ohne Container holt das Schiff die nächsten freien, eigene oder fremde, soweit Platz ist. Nur über Traktorstrahlen, Reichweite `100 u`. Gleichzeitig werden so viele geholt, wie das Schiff Strahlen hat. Wer schon am Wartepunkt nahe beim Schiff steht (`12 u`), braucht keinen Strahl.
+- **Zurückholen** (derselbe Knopf, nochmals für Abbruch): Ohne Container holt das Schiff die nächsten freien, eigene oder fremde, soweit Platz ist. Nur über Traktorstrahlen, Reichweite `100 u`. Gleichzeitig werden so viele geholt, wie die Tabelle nennt. Was schon gehalten wird, darf auf seinem Weg um den Rumpf `20 u` weiter weg sein. Wer schon am Wartepunkt nahe beim Schiff steht (`6 u`), braucht keinen Strahl.
 - **Dazuholen** (Knopf „CONTAINER DAZUHOLEN“ oder `K`): Trägt das Schiff schon welche und hat noch freie Plätze, holt es weitere.
 - **NPCs:** Auch ihre Container sind eigene Einträge und reisen mit ihnen durch die Sektoren. Wird ein Schiff zerstört, treiben sie frei.
 - **Andocken:** Die letzten Meter fliegt der Container mit eigenen Schubdüsen, aber nur an ein stehendes Schiff (unter `0,5 u/s`). In Fahrt halten die Traktorstrahlen ihn nahe am Schiff und nehmen ihn mit. Er fliegt um den Rumpf herum, nie hindurch.
@@ -283,7 +283,8 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - **Speichern:** Je Container eine Zeile mit Größe, Sektor, Ort, Phase und dem Schiff, das ihn gerade hält, dazu seine Ladung.
 - **Anzeige:** Container sind außen sichtbar; der Füllstand steht im HUD (je ein Feld für Rumpf, jeden Container mit seiner Ladung und jeden freien Platz, nach Warenart gefärbt). Der Modellviewer zeigt Abdocken, Traktorstrahl und Andocken mit demselben Ablauf.
 - **Nischen statt Anbau:** Jeder Liegeplatz ist eine Mulde, in der der Container zu etwa zwei Dritteln verschwindet, mit Rahmen in Akzentfarbe und vier Klammern. Leer zeigt er einen dunklen Boden. Lotse und Dachs haben ausgeschnittene Bodennischen, der Holk einen aufgebauten Spantenrahmen, der Amboss zwei Seitenschürzen mit Mittelkiel.
-- **Projektoren:** bündige achteckige Fassung im Rumpf, darin drei Klappen und eine Linse, die beim Halten öffnen bzw. ausfahren und pulsiert. Zwei Größen (`0,9 u` und `2,2 u` Radius) auf allen Schiffen. Sie sitzen neben den Liegeplätzen, nie auf Containern: Lotse und Dachs je `1` hinter den Nischen, Holk `3` (je Seite am Kommandoblock, einer oben am Heck), Amboss `2` vor und hinter den Containern. Ein seitlicher Projektor greift nur auf seiner Seite.
+- **Vierpunktgriff:** Jeder Halt fasst das Objekt an vier Punkten einer Seitenfläche, möglichst von verschiedenen Emittern. Jeder Emitter zeigt zu seinem Punkt und sieht ihn frei; kein Strahl führt durch die eigene Hülle, angedockte Container, Stationen oder andere Schiffe. Ohne Griff wird nichts bewegt, und der Flugweg wird so gewählt, dass der Griff erhalten bleibt. Die Anzeige sind vier Strahlen und der Rahmen zwischen den Punkten. Dasselbe gilt für die Kapselbergung und den Kapselstrahl der Bergungsstation.
+- **Projektoren:** bündige achteckige Fassung im Rumpf, darin drei Klappen und eine Linse, die beim Halten öffnen bzw. ausfahren und pulsiert. Sie sitzen rundum (oben, unten, beide Seiten, Bug und Heck), nie auf Containern: Lotse `12`, Dachs `15`, Holk `21`, Amboss `17`; Radius `0,35 u` bis `2,2 u`.
 - **Eine Quelle:** Liegeplätze und Projektoren stehen in `assets/container_rigs.json`; Blender liest die Datei, `scripts/blender/export_container_rigs.py` erzeugt daraus die Rust-Tabelle.
 - **Platz fürs Landefahrwerk:** Unten sitzen Container nur im Mittelstreifen. Bug, Heck und die äußeren Flanken der Unterseite bleiben frei; die Beine müssen länger sein als der überstehende Teil. Beim Amboss können die Schürzen selbst als Kufen dienen.
 - **Offen:** Die übrigen 13 Schiffe bekommen Nischen und Projektoren beim Neubau.

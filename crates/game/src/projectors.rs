@@ -1,16 +1,21 @@
-//! Traktorstrahlprojektoren (design.md §4.11).  Die bündige Fassung gehört zum
-//! Rumpfmodell; hier öffnen sich die drei Klappen und die Linse fährt aus,
-//! solange der Projektor einen Container hält.
+//! Traktorstrahlen (design.md §4.11).  Die bündige Fassung gehört zum Schiffs-
+//! oder Stationsmodell; hier öffnen sich die drei Klappen und die Linse fährt
+//! aus, solange der Emitter etwas hält.  Jeder Griff wird mit vier Strahlen und
+//! dem Rahmen zwischen den Griffpunkten gezeichnet.
 
 use bevy::prelude::*;
-use navpoint_simulation::{ContainerPhase, FreightContainer, FreightLink, SalvagePod, TestSector};
+use navpoint_simulation::{Heading, Installation, Position, TestSector, TractorHold, TractorHolds};
 
+use crate::AppScreen;
 use crate::cargo_containers::{CargoContainersAttached, ViewerCargo};
 
 const OPEN_SECONDS: f32 = 0.6;
 const FLAPS: u8 = 3;
+/// Socket of a station emitter, as in `stations/common.py::projector`.
+const STATION_RADIUS: f32 = 1.8;
+const STATION_LIFT: f32 = 0.6;
 
-/// One projector of a ship, at the root of its moving parts.
+/// One emitter of a ship or station, at the root of its moving parts.
 #[derive(Component)]
 pub(crate) struct ProjectorFixture {
     owner: Entity,
@@ -29,6 +34,10 @@ pub(crate) struct ProjectorLens;
 
 #[derive(Component)]
 pub(crate) struct ProjectorsAttached;
+
+/// A fixture at a station emitter; it only exists while open.
+#[derive(Component)]
+pub(crate) struct StationProjector;
 
 #[derive(Resource)]
 pub(crate) struct ProjectorAssets {
@@ -49,6 +58,46 @@ fn flap_transform(angle: f32, open: f32, radius: f32) -> Transform {
         rotation: turn * lift,
         scale: Vec3::new(radius * 0.8, radius * 0.1, radius * 0.8),
     }
+}
+
+fn spawn_fixture(
+    commands: &mut Commands,
+    assets: &ProjectorAssets,
+    owner: Entity,
+    index: usize,
+    radius: f32,
+    place: Transform,
+) -> Entity {
+    let root = commands
+        .spawn((
+            ProjectorFixture {
+                owner,
+                index,
+                radius,
+                open: 0.0,
+            },
+            place,
+            Visibility::Inherited,
+        ))
+        .id();
+    commands.spawn((
+        ChildOf(root),
+        ProjectorLens,
+        Mesh3d(assets.lens.clone()),
+        MeshMaterial3d(assets.glow.clone()),
+        Transform::from_scale(Vec3::new(radius * 0.45, radius * 0.25, radius * 0.45)),
+    ));
+    for flap in 0..FLAPS {
+        let angle = f32::from(flap) * core::f32::consts::TAU / f32::from(FLAPS);
+        commands.spawn((
+            ChildOf(root),
+            ProjectorFlap { angle },
+            Mesh3d(assets.flap.clone()),
+            MeshMaterial3d(assets.dark.clone()),
+            flap_transform(angle, 0.0, radius),
+        ));
+    }
+    root
 }
 
 pub(crate) fn attach_projectors(
@@ -76,43 +125,13 @@ pub(crate) fn attach_projectors(
     for (ship, attached) in &ships {
         commands.entity(ship).insert(ProjectorsAttached);
         for (index, projector) in attached.rig.projectors.iter().enumerate() {
-            let radius = projector.radius;
-            let root = commands
-                .spawn((
-                    ChildOf(ship),
-                    ProjectorFixture {
-                        owner: ship,
-                        index,
-                        radius,
-                        open: 0.0,
-                    },
-                    Transform::from_translation(projector.position)
-                        .with_rotation(Quat::from_rotation_arc(Vec3::Y, projector.facing)),
-                    Visibility::Inherited,
-                ))
-                .id();
-            commands.spawn((
-                ChildOf(root),
-                ProjectorLens,
-                Mesh3d(assets.lens.clone()),
-                MeshMaterial3d(assets.glow.clone()),
-                Transform::from_scale(Vec3::new(radius * 0.45, radius * 0.25, radius * 0.45)),
-            ));
-            for flap in 0..FLAPS {
-                let angle = f32::from(flap) * core::f32::consts::TAU / f32::from(FLAPS);
-                commands.spawn((
-                    ChildOf(root),
-                    ProjectorFlap { angle },
-                    Mesh3d(assets.flap.clone()),
-                    MeshMaterial3d(assets.dark.clone()),
-                    flap_transform(angle, 0.0, radius),
-                ));
-            }
+            let place = Transform::from_translation(projector.position)
+                .with_rotation(Quat::from_rotation_arc(Vec3::Y, projector.facing));
+            let root = spawn_fixture(&mut commands, &assets, ship, index, projector.radius, place);
+            commands.entity(root).insert(ChildOf(ship));
         }
     }
 }
-
-type Ships<'w, 's> = Query<'w, 's, (Option<&'static ViewerCargo>, Option<&'static SalvagePod>)>;
 
 type Flaps<'w, 's> = Query<
     'w,
@@ -126,35 +145,19 @@ type Lenses<'w, 's> =
 
 pub(crate) fn animate_projectors(
     time: Res<Time>,
-    sector: Option<Res<TestSector>>,
-    ships: Ships,
-    containers: Query<&FreightContainer>,
+    screen: Option<Res<AppScreen>>,
+    holds: Option<Res<TractorHolds>>,
+    viewers: Query<&ViewerCargo>,
     mut fixtures: Query<(&mut ProjectorFixture, &Children)>,
     mut flaps: Flaps,
     mut lenses: Lenses,
 ) {
+    let holds = shown_holds(screen.as_deref(), holds.as_deref(), viewers.iter());
     for (mut fixture, children) in &mut fixtures {
-        let Ok((viewer, pod)) = ships.get(fixture.owner) else {
-            continue;
-        };
-        let fetched = containers
-            .iter()
-            .filter(|container| {
-                container.link == FreightLink::Fetching(fixture.owner)
-                    && sector.as_ref().is_some_and(|s| s.id == container.sector)
-            })
-            .map(|container| &container.unit);
-        let active = viewer
-            .into_iter()
-            .flat_map(ViewerCargo::units)
-            .chain(pod.map(|pod| &pod.unit))
-            .chain(fetched)
-            .any(|unit| {
-                unit.phase
-                    == ContainerPhase::Towed {
-                        beam: Some(fixture.index),
-                    }
-            });
+        let active = holds.iter().any(|hold| {
+            hold.holder == fixture.owner
+                && hold.beams.iter().any(|beam| beam.emitter == fixture.index)
+        });
         let target = if active { 1.0 } else { 0.0 };
         let step = time.delta_secs() / OPEN_SECONDS;
         fixture.open = fixture.open + (target - fixture.open).clamp(-step, step);
@@ -169,5 +172,177 @@ pub(crate) fn animate_projectors(
                 transform.scale = Vec3::new(r * 0.45, r * 0.25, r * 0.45) * pulse;
             }
         }
+    }
+}
+
+/// The holds of what is shown: the sector's, or the cargo demo of the viewer.
+fn shown_holds<'a>(
+    screen: Option<&AppScreen>,
+    sector: Option<&'a TractorHolds>,
+    viewers: impl Iterator<Item = &'a ViewerCargo>,
+) -> Vec<&'a TractorHold> {
+    if screen.is_none_or(|screen| *screen == AppScreen::Sector) {
+        sector.into_iter().flat_map(|holds| &holds.0).collect()
+    } else {
+        viewers.flat_map(ViewerCargo::holds).collect()
+    }
+}
+
+type StationFixtures<'w, 's> = Query<
+    'w,
+    's,
+    (Entity, &'static ProjectorFixture, &'static mut Visibility),
+    With<StationProjector>,
+>;
+
+/// Open a fixture at every station emitter that holds something, and remove
+/// those that have closed again.
+pub(crate) fn sync_station_projectors(
+    mut commands: Commands,
+    screen: Option<Res<AppScreen>>,
+    sector: Option<Res<TestSector>>,
+    holds: Option<Res<TractorHolds>>,
+    assets: Option<Res<ProjectorAssets>>,
+    stations: Query<(&Installation, &Position, &Heading)>,
+    mut fixtures: StationFixtures,
+) {
+    let (Some(assets), Some(sector)) = (assets, sector) else {
+        return;
+    };
+    let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
+    let mut wanted = holds
+        .iter()
+        .flat_map(|holds| &holds.0)
+        .flat_map(|hold| hold.beams.map(|beam| (hold.holder, beam.emitter)))
+        .collect::<Vec<_>>();
+    wanted.sort_unstable();
+    wanted.dedup();
+    for (entity, fixture, mut visibility) in &mut fixtures {
+        let held = wanted
+            .iter()
+            .position(|&key| key == (fixture.owner, fixture.index));
+        if let Some(index) = held {
+            wanted.remove(index);
+        }
+        let here = stations
+            .get(fixture.owner)
+            .is_ok_and(|(station, ..)| station.sector == sector.id);
+        if !here || (held.is_none() && fixture.open <= 0.0) {
+            commands.entity(entity).despawn();
+            continue;
+        }
+        visibility.set_if_neq(if in_sector {
+            Visibility::Inherited
+        } else {
+            Visibility::Hidden
+        });
+    }
+    if !in_sector {
+        return;
+    }
+    for (owner, index) in wanted {
+        let Ok((station, position, heading)) = stations.get(owner) else {
+            continue;
+        };
+        let Some(emitter) = station.kind.spec().emitters.get(index) else {
+            continue;
+        };
+        let turn = Quat::from_rotation_y(heading.yaw);
+        let facing = turn * emitter.facing;
+        let place = Transform::from_translation(
+            position.0 + turn * emitter.position + facing * STATION_LIFT,
+        )
+        .with_rotation(Quat::from_rotation_arc(Vec3::Y, facing));
+        let root = spawn_fixture(&mut commands, &assets, owner, index, STATION_RADIUS, place);
+        commands.entity(root).insert(StationProjector);
+    }
+}
+
+/// Four beams to the four grip points and the frame between them.
+pub(crate) fn draw_tractor_beams(
+    mut gizmos: Gizmos,
+    screen: Option<Res<AppScreen>>,
+    holds: Option<Res<TractorHolds>>,
+    viewers: Query<&ViewerCargo>,
+) {
+    let colour = Color::srgb(0.35, 0.85, 1.0);
+    for hold in shown_holds(screen.as_deref(), holds.as_deref(), viewers.iter()) {
+        for (index, beam) in hold.beams.iter().enumerate() {
+            gizmos.line(beam.from, beam.to, colour.with_alpha(0.55));
+            gizmos.line(beam.to, hold.beams[(index + 1) % 4].to, colour);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::time::Duration;
+
+    use bevy::ecs::system::RunSystemOnce;
+    use navpoint_simulation::{DockKind, TractorBeam};
+
+    use super::*;
+
+    #[test]
+    fn station_emitters_open_while_holding_and_disappear_afterwards() {
+        let mut world = World::new();
+        world.init_resource::<Time>();
+        navpoint_simulation::spawn_test_sector(&mut world);
+        let sector = world.resource::<TestSector>().id;
+        world.insert_resource(ProjectorAssets {
+            flap: Handle::default(),
+            lens: Handle::default(),
+            dark: Handle::default(),
+            glow: Handle::default(),
+        });
+        let station = world
+            .spawn((
+                Installation {
+                    kind: DockKind::Salvage,
+                    sector,
+                },
+                Position(Vec3::new(100.0, 0.0, 0.0)),
+                Heading {
+                    yaw: 0.0,
+                    pitch: 0.0,
+                    roll: 0.0,
+                },
+            ))
+            .id();
+        let beams = [0, 1, 1, 0].map(|emitter| TractorBeam {
+            emitter,
+            from: Vec3::ZERO,
+            to: Vec3::ONE,
+        });
+        world.insert_resource(TractorHolds(vec![TractorHold {
+            holder: station,
+            object: station,
+            beams,
+        }]));
+        let frame = |world: &mut World| {
+            world
+                .resource_mut::<Time>()
+                .advance_by(Duration::from_millis(200));
+            world.run_system_once(sync_station_projectors).unwrap();
+            world.run_system_once(animate_projectors).unwrap();
+        };
+        let fixtures = |world: &mut World| {
+            world
+                .query_filtered::<&ProjectorFixture, With<StationProjector>>()
+                .iter(world)
+                .map(|fixture| (fixture.index, fixture.open))
+                .collect::<Vec<_>>()
+        };
+        for _ in 0..4 {
+            frame(&mut world);
+        }
+        let mut open = fixtures(&mut world);
+        open.sort_by_key(|(index, _)| *index);
+        assert_eq!(open, [(0, 1.0), (1, 1.0)]);
+        world.resource_mut::<TractorHolds>().0.clear();
+        for _ in 0..5 {
+            frame(&mut world);
+        }
+        assert!(fixtures(&mut world).is_empty());
     }
 }

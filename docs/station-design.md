@@ -1,6 +1,6 @@
 # Stationsdesign
 
-- **Status:** Gebaut und im Spiel aufgestellt sind die Bergungsstation (`design.md` §4.15), die Standorte C, D und F bis L, Rohstoffbörse, Sektor-HQ, Forschungsstation, die drei Waffenplattformen und die drei Satelliten. Offen ist nur die Werft (B). Die Förderstationen (E) sind durch die Rohstoffbörse ersetzt. Türme sind nur Fassungen; Containerplätze und Projektoren sind noch ohne Funktion. **Beschlossener, noch nicht gebauter Umbau:** Schlund und Flügelkai (§11). **Vorschlag:** Frachtterminals (§12).
+- **Status:** Alle Stationen, Plattformen und Satelliten sind gebaut und im Spiel aufgestellt (Stand 2026-12-29), einschließlich Elektronikwerk, Arsenal, Manufaktur und Werft. Die Förderstationen (E) sind durch die Rohstoffbörse ersetzt. Türme sind nur Fassungen; Containerplätze und Projektoren sind noch ohne Funktion. **Beschlossener, noch nicht gebauter Umbau:** Schlund und Flügelkai (§11). **Vorschlag:** Frachtterminals (§12).
 - **Rollen:** [Stationskatalog](station-catalog.md). **Waren:** [Handels- und Produktionskonzept](trade-concept.md).
 
 ## 1. Regeln für Buchten und Docks
@@ -342,7 +342,7 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 
 **Beschlossen:** Kleine Schiffe docken durch einen **Schlund** in den Stationskern, große an **Flügelkais**.
 
-**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an 14 Stationen und am neuen Chemiewerk (nur Chemiewerk steht auf dem zweiten Ring). Die Maße und Turmplätze der neu gebauten Rümpfe stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Noch offen: Elektronikwerk, Arsenal, Manufaktur, Werft (nur Platzhaltermodelle), Wachboje, Bastion und die drei Satelliten, außerdem Stationstürme, Traktorstrahl mit Sichtprüfung und Vierpunktgriff sowie die LOD-Umschaltung.
+**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Helling der Werft ist mit rund `158 × 86` kleiner als die geplanten `220 × 90`. Noch offen: Stationstürme und die LOD-Umschaltung.
 
 ### 11.1 Bauregeln
 

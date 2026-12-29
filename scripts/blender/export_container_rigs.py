@@ -26,10 +26,12 @@ for name, rig in rigs.items():
     out.append(f"    side: {str(rig['side']).lower()},")
     out.append(f"    hold_gap: {float(rig['hold_gap'])},")
     out.append(f"    hull: {vec(rig['hull'])},")
+    out.append(f"    holds: {int(rig['holds'])},")
+    out.append("    occluders: &[" + ", ".join(rig["occluders"]) + "],")
     out.append("    projectors: &[")
     for p in rig["projectors"]:
         out.append(f"        Projector {{ position: {vec(p['at'])}, facing: {vec(p['facing'])}, "
-                   f"radius: {float(p['radius'])}, side: {p['side']} }},")
+                   f"radius: {float(p['radius'])} }},")
     out.append("    ],")
     out.append("};")
     out.append("")

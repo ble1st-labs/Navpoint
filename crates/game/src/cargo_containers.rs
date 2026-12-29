@@ -9,9 +9,10 @@ use std::collections::HashMap;
 use bevy::{asset::AssetServer, prelude::*};
 use navpoint_simulation::{
     AMBOSS_RIG, ContainerPhase, ContainerRig, ContainerUnit, EscapePodEjected, FreightContainer,
-    FreightLink, FreightSize, HAULER_RIG, MINER_RIG, PlayerShip, RELEASE_SECONDS, SCOUT_RIG,
-    ShipClassId, ShipPose, ShipState, TestSector, advance_containers, freight_rig, places,
-    places_taken, queue_container_pickup, queue_container_toggle, release_unit,
+    FreightLink, FreightSize, HAULER_RIG, LARGE_CONTAINER_VOLUME, LocalAabb, MINER_RIG, PlayerShip,
+    RELEASE_SECONDS, SCOUT_RIG, ShipClassId, ShipPose, ShipState, Surroundings, TestSector,
+    TractorHold, advance_containers, freight_rig, places, places_taken, queue_container_pickup,
+    queue_container_toggle, release_unit,
 };
 
 use crate::AppScreen;
@@ -59,12 +60,14 @@ pub(crate) struct SimContainerModel(Entity);
 pub(crate) struct ViewerCargo {
     units: Vec<ContainerUnit>,
     recall: bool,
+    /// Grips of the last frame.
+    holds: Vec<TractorHold>,
 }
 
 impl ViewerCargo {
-    /// The released containers.
-    pub(crate) fn units(&self) -> &[ContainerUnit] {
-        &self.units
+    /// The beams of the demo, like [`navpoint_simulation::TractorHolds`].
+    pub(crate) fn holds(&self) -> &[TractorHold] {
+        &self.holds
     }
 }
 
@@ -276,6 +279,7 @@ pub(crate) fn viewer_toggle(world: &mut World, ship: Entity) {
                     .map(|berth| release_unit(rig, &pose, berth))
                     .collect(),
                 recall: false,
+                holds: Vec::new(),
             });
         }
     }
@@ -356,7 +360,49 @@ pub(crate) fn animate_viewer_containers(world: &mut World) {
         let pose = viewer_pose(world, ship);
         let mut cargo = world.get_mut::<ViewerCargo>(ship).expect("queried");
         let recall = cargo.recall;
-        advance_containers(rig, &pose, &mut cargo.units, recall, delta);
+        let shape = if rig.volume < LARGE_CONTAINER_VOLUME {
+            FreightSize::Small.shape()
+        } else {
+            FreightSize::Large.shape()
+        };
+        // The containers still aboard are in the way of the beams.
+        let carried = rig
+            .berths
+            .iter()
+            .enumerate()
+            .filter(|(berth, _)| cargo.units.iter().all(|unit| unit.berth != *berth))
+            .map(|(_, &home)| {
+                let centre = home + shape.offset;
+                LocalAabb::new(centre - shape.half, centre + shape.half)
+            })
+            .collect::<Vec<_>>();
+        let around = Surroundings {
+            carried: &carried,
+            obstacles: &[],
+        };
+        let shapes = vec![shape; cargo.units.len()];
+        let towing = advance_containers(
+            rig,
+            &pose,
+            &mut cargo.units,
+            &shapes,
+            &around,
+            recall,
+            delta,
+        );
+        cargo.holds = towing
+            .grips
+            .iter()
+            .map(|(_, grip)| {
+                TractorHold::new(
+                    ship,
+                    ship,
+                    grip,
+                    |index| rig.projectors[index].position,
+                    |local| pose.world(local),
+                )
+            })
+            .collect();
         let units = cargo.units.clone();
         place(world, ship, &units, true);
     }
@@ -413,43 +459,6 @@ type Carriers<'w, 's> = Query<
         Option<&'static ViewerCargo>,
     ),
 >;
-
-/// Tractor beams from the projectors to the containers they hold.
-pub(crate) fn draw_tractor_beams(
-    mut gizmos: Gizmos,
-    sector: Option<Res<TestSector>>,
-    ships: Carriers,
-    containers: Query<&FreightContainer>,
-) {
-    let mut draw = |transform: &Transform, rig: &ContainerRig, unit: &ContainerUnit| {
-        let ContainerPhase::Towed { beam: Some(beam) } = unit.phase else {
-            return;
-        };
-        let Some(projector) = rig.projectors.get(beam) else {
-            return;
-        };
-        let emitter = transform
-            .transform_point(projector.position + projector.facing * projector.radius * 0.6);
-        let across = transform.rotation * Vec3::X * 1.6;
-        let colour = Color::srgb(0.35, 0.85, 1.0);
-        gizmos.line(emitter, unit.position, colour);
-        gizmos.line(emitter, unit.position + across, colour.with_alpha(0.4));
-        gizmos.line(emitter, unit.position - across, colour.with_alpha(0.4));
-    };
-    for (_, transform, attached, viewer) in &ships {
-        for unit in viewer.into_iter().flat_map(|cargo| &cargo.units) {
-            draw(transform, attached.rig, unit);
-        }
-    }
-    for container in &containers {
-        if let FreightLink::Fetching(ship) = container.link
-            && sector.as_ref().is_some_and(|s| s.id == container.sector)
-            && let Ok((_, transform, attached, _)) = ships.get(ship)
-        {
-            draw(transform, attached.rig, &container.unit);
-        }
-    }
-}
 
 /// Direction of the gas, leaving against the wanted acceleration.
 fn exhaust(phase: ContainerPhase, outward: Vec3) -> Option<Vec3> {
@@ -614,6 +623,45 @@ mod tests {
             SCOUT_RIG.berths[0]
         );
         assert_eq!(viewer_label(&world, ship), "Container abdocken");
+    }
+
+    #[test]
+    fn viewer_fetches_every_container_back_with_four_beams_each() {
+        for id in [
+            "ship.m2.scout",
+            "ship.concept.11.schuerfer",
+            "ship.m2.hauler",
+            "ship.concept.01.werft",
+        ] {
+            let (rig, _) = rig_and_models(id).expect("rig");
+            let mut world = World::new();
+            world.init_resource::<Time>();
+            let ship = world
+                .spawn((CargoContainersAttached { rig }, Transform::default()))
+                .id();
+            viewer_toggle(&mut world, ship);
+            run(&mut world, 11);
+            viewer_toggle(&mut world, ship);
+            let mut most = 0;
+            for _ in 0..180 * 20 {
+                world
+                    .resource_mut::<Time>()
+                    .advance_by(Duration::from_millis(50));
+                animate_viewer_containers(&mut world);
+                let cargo = world.get::<ViewerCargo>(ship).unwrap();
+                most = most.max(cargo.holds().len());
+                for hold in cargo.holds() {
+                    for beam in hold.beams {
+                        assert!(rig.projectors[beam.emitter].position.distance(beam.from) < 0.01);
+                    }
+                }
+            }
+            assert!(
+                world.get::<ViewerCargo>(ship).unwrap().units.is_empty(),
+                "{id}: containers left outside"
+            );
+            assert_eq!(most, rig.holds.min(rig.berths.len()), "{id}");
+        }
     }
 
     #[test]

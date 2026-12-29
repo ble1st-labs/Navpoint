@@ -23,6 +23,7 @@ pub mod state;
 mod station_data;
 pub mod station_layout;
 pub mod station_modules;
+pub mod tractor;
 pub mod turrets;
 pub mod weapon_geometry;
 
@@ -43,7 +44,7 @@ pub use hardpoints::*;
 pub use installation::*;
 pub use mining::*;
 pub use modules::*;
-pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS, PodBeams};
+pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS};
 pub use salvage::{SalvagePod, SalvageRequestQueue, queue_salvage_toggle, spawn_salvage_pod};
 pub use sectors::*;
 pub use shields::*;
@@ -51,6 +52,7 @@ pub use showroom::*;
 pub use state::*;
 pub use station_layout::*;
 pub use station_modules::*;
+pub use tractor::*;
 pub use turrets::*;
 pub use weapon_geometry::*;
 
@@ -377,7 +379,7 @@ pub fn spawn_test_sector(world: &mut World) {
     world.init_resource::<ControlInput>();
     world.init_resource::<SimulationEvents>();
     world.init_resource::<EscapePodRequestQueue>();
-    world.init_resource::<PodBeams>();
+    world.init_resource::<TractorHolds>();
     world.init_resource::<CombatEvents>();
     world.init_resource::<CommandQueue>();
     world.init_resource::<CommandResults>();
@@ -763,6 +765,8 @@ pub fn step(world: &mut World) {
     resolve_asteroid_collisions(world, bounds);
     collision::resolve_ship_collisions(world, &registry.npcs);
     collision::resolve_station_collisions(world, config);
+    // Tractor beams: every system below adds the grips of this tick.
+    world.get_resource_or_init::<TractorHolds>().0.clear();
     salvage::update_salvage(world, config);
     pod_beam::update_pod_beam(world, config.fixed_delta_seconds);
     freight::update_containers(world, config);

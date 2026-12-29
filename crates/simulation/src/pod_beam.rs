@@ -1,16 +1,20 @@
 //! Kapselstrahl der Bergungsstation (design.md §4.15): Eine treibende
-//! Rettungskapsel in der Nähe wird in die Kapselbucht gezogen.  Die Bewegung
-//! hängt nur an den Positionen, es gibt keinen eigenen Zustand.
+//! Rettungskapsel in der Nähe wird an vier Punkten gefasst und in die
+//! Kapselbucht gezogen.  Die Bewegung hängt nur an den Positionen, es gibt
+//! keinen eigenen Zustand.
 
 use bevy_ecs::prelude::*;
-use bevy_math::Vec3;
+use bevy_math::{Quat, Vec3};
 
 use crate::containers::ContainerPhase;
+use crate::definitions::LocalAabb;
 use crate::docking::{DockKind, DockSite, Docks};
 use crate::escape_pods::EscapePodDrift;
-use crate::salvage::SalvagePod;
-use crate::station_layout::StationEmitter;
-use crate::{EscapePodEjected, NpcShip, Position, SectorRegistry, TestSector, Velocity};
+use crate::installation::stations_in;
+use crate::salvage::{SALVAGE_POD_SHAPE, SalvagePod};
+use crate::state::ShipState;
+use crate::tractor::{ObjectShape, StationTow, pod_shape, tow_by_station};
+use crate::{EscapePodEjected, Heading, NpcShip, Position, SectorRegistry, TestSector, Velocity};
 
 /// Pods this close to the station centre are fetched.
 pub const POD_BEAM_RANGE: f32 = 300.0;
@@ -30,9 +34,9 @@ pub const POD_SLOTS: [Vec3; 4] = [
     Vec3::new(4.0, -5.0, -61.0),
 ];
 
-/// Beams of the last tick as `(projector, pod)` in world coordinates.
-#[derive(Resource, Debug, Default)]
-pub struct PodBeams(pub Vec<(Vec3, Vec3)>);
+/// The closed leaves of the pod bay, in station coordinates.
+const DOOR_BOX: LocalAabb =
+    LocalAabb::new(Vec3::new(-8.0, -10.0, -70.4), Vec3::new(8.0, 0.0, -69.6));
 
 #[derive(Clone, Copy)]
 enum Pod {
@@ -75,12 +79,13 @@ fn loose_pods(world: &World, player: Entity) -> Vec<(Pod, Vec3)> {
     pods
 }
 
-/// Next point on the way into slot `slot`, and whether the doors must be open.
-fn path(site: &DockSite, from: Vec3, slot: Vec3) -> (Vec3, bool) {
+/// Points to head for on the way into slot `slot`, the preferred one first, and
+/// whether the doors must be open.
+fn path(site: &DockSite, from: Vec3, slot: Vec3) -> (Vec<Vec3>, bool) {
     let local = site.local(from);
     let lined_up = local.x.abs() < 8.0 && (local.y - APPROACH.y).abs() < 5.0;
     if lined_up && local.z > APPROACH.z - 1.0 && local.z < -40.0 {
-        return (site.world(slot), true);
+        return (vec![site.world(slot)], true);
     }
     let approach = site.world(APPROACH);
     // Around the hull: forward, or first below or above everything.
@@ -91,19 +96,34 @@ fn path(site: &DockSite, from: Vec3, slot: Vec3) -> (Vec3, bool) {
         site.world(Vec3::new(local.x, -68.0, local.z)),
         site.world(Vec3::new(local.x, 85.0, local.z)),
     ];
-    let next = detours
+    let mut goals = detours
         .into_iter()
-        .find(|&to| to.distance(from) > 0.5 && site.clear_line(from, to))
-        .unwrap_or(approach);
-    (next, false)
+        .filter(|&to| to.distance(from) > 0.5 && site.clear_line(from, to))
+        .collect::<Vec<_>>();
+    if goals.is_empty() {
+        goals.push(approach);
+    }
+    (goals, false)
+}
+
+/// The box of a pod, with the attitude it keeps.
+fn pod_box(world: &World, pod: Pod) -> (Entity, ObjectShape, Quat) {
+    match pod {
+        Pod::Ship(ship) => (
+            ship,
+            world
+                .get::<ShipState>(ship)
+                .map_or(SALVAGE_POD_SHAPE, |state| pod_shape(state.class.id)),
+            world
+                .get::<Heading>(ship)
+                .map_or(Quat::IDENTITY, |heading| heading.rotation()),
+        ),
+        Pod::Salvaged(owner) => (owner, SALVAGE_POD_SHAPE, Quat::IDENTITY),
+    }
 }
 
 /// One tick of the beam: move loose pods and work the pod bay doors.
 pub(crate) fn update_pod_beam(world: &mut World, delta: f32) {
-    world.init_resource::<PodBeams>();
-    if let Some(mut beams) = world.get_resource_mut::<PodBeams>() {
-        beams.0.clear();
-    }
     let Some((sector, player)) = world.get_resource::<TestSector>().map(|s| (s.id, s.player))
     else {
         return;
@@ -119,30 +139,54 @@ pub(crate) fn update_pod_beam(world: &mut World, delta: f32) {
         return;
     };
     let mut site = docks.sites[index].clone();
+    let Some(station) = stations_in(world, sector)
+        .into_iter()
+        .find(|station| station.kind == site.kind && station.position == site.position)
+    else {
+        return;
+    };
     let pods = loose_pods(world, player)
         .into_iter()
         .filter(|(_, position)| position.distance(site.position) <= POD_BEAM_RANGE);
-    let mut beams = Vec::new();
     let mut open = false;
     for ((pod, position), slot) in pods.zip(POD_SLOTS) {
         let rest = site.world(slot);
-        let stored = position.distance(rest) < 0.05;
-        let (goal, needs_door) = if stored {
-            (rest, false)
+        let next = if position.distance(rest) < 0.05 {
+            rest
         } else {
-            path(&site, position, slot)
-        };
-        open |= needs_door;
-        // Wait in front of the mouth until the doors are fully open.
-        let waiting =
-            needs_door && site.doors[POD_DOOR] < 1.0 && site.local(position).z < POD_MOUTH.z - 4.0;
-        let step = goal - position;
-        let next = if waiting {
-            position
-        } else if step.length() <= POD_BEAM_SPEED * delta {
-            goal
-        } else {
-            position + step.normalize() * POD_BEAM_SPEED * delta
+            let (mut goals, needs_door) = path(&site, position, slot);
+            open |= needs_door;
+            // Wait in front of the mouth until the doors are fully open.
+            if needs_door
+                && site.doors[POD_DOOR] < 1.0
+                && site.local(position).z < POD_MOUTH.z - 4.0
+            {
+                goals = vec![position];
+            }
+            let (object, shape, rotation) = pod_box(world, pod);
+            let closed: &[LocalAabb] = if site.doors[POD_DOOR] < 1.0 {
+                &[DOOR_BOX]
+            } else {
+                &[]
+            };
+            let object_box = shape.at(position, rotation);
+            // The beam aims at the centre of the box, the pod at its origin.
+            let lift = object_box.centre - position;
+            for goal in &mut goals {
+                *goal += lift;
+            }
+            tow_by_station(
+                world,
+                &station,
+                StationTow {
+                    object,
+                    object_box,
+                    goals: &goals,
+                    reach: POD_BEAM_SPEED * delta,
+                    closed,
+                },
+            )
+            .map_or(position, |centre| centre - lift)
         };
         match pod {
             Pod::Ship(ship) => {
@@ -159,25 +203,6 @@ pub(crate) fn update_pod_beam(world: &mut World, delta: f32) {
                 }
             }
         }
-        if !stored {
-            let towards = site.local(next);
-            let projector = site
-                .kind
-                .spec()
-                .emitters
-                .iter()
-                .max_by(|a, b| {
-                    let facing = |emitter: &StationEmitter| {
-                        emitter
-                            .facing
-                            .dot((towards - emitter.position).normalize_or_zero())
-                    };
-                    facing(a).total_cmp(&facing(b))
-                })
-                .map(|emitter| site.world(emitter.position))
-                .unwrap_or(site.position);
-            beams.push((projector, next));
-        }
     }
     let target = if open { 1.0 } else { 0.0 };
     let step = delta / DOOR_SECONDS;
@@ -185,5 +210,4 @@ pub(crate) fn update_pod_beam(world: &mut World, delta: f32) {
     if let Some(mut docks) = world.get_mut::<Docks>(player) {
         docks.sites[index] = site;
     }
-    world.resource_mut::<PodBeams>().0 = beams;
 }

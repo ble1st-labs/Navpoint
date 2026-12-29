@@ -8,16 +8,20 @@ use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
 use crate::containers::{
-    ContainerPhase, ContainerRig, ContainerUnit, ShipPose, TRACTOR_RANGE, advance_containers,
-    release_unit,
+    ContainerPhase, ContainerRig, ContainerUnit, ShipPose, Surroundings, TRACTOR_RANGE,
+    advance_containers, release_unit,
 };
 use crate::definitions::ShipClassId;
-use crate::freight::{FreightLink, FreightSize, containers_of};
+use crate::freight::{FreightLink, FreightSize, carried_boxes, containers_of};
 use crate::state::ShipState;
+use crate::tractor::{ObjectShape, TractorHold, TractorHolds, obstacles, pod_shape};
 use crate::{
     DockedTo, EscapePodEjected, Heading, Position, SCOUT_RIG, SimulationConfig, TestSector,
     Velocity,
 };
+
+/// The medium pod the beams grip.
+pub const SALVAGE_POD_SHAPE: ObjectShape = pod_shape(ShipClassId::Standard);
 
 /// The pod takes the scout's container niche while that is empty.
 pub static POD_NICHE_RIG: ContainerRig = ContainerRig {
@@ -26,6 +30,8 @@ pub static POD_NICHE_RIG: ContainerRig = ContainerRig {
     side: false,
     hold_gap: 9.0,
     hull: Vec3::new(13.0, 1.8, 14.5),
+    holds: 1,
+    occluders: SCOUT_RIG.occluders,
     projectors: SCOUT_RIG.projectors,
 };
 
@@ -36,6 +42,8 @@ pub static POD_BELOW_RIG: ContainerRig = ContainerRig {
     side: false,
     hold_gap: 7.0,
     hull: Vec3::new(13.0, 3.0, 14.5),
+    holds: 1,
+    occluders: SCOUT_RIG.occluders,
     projectors: SCOUT_RIG.projectors,
 };
 
@@ -189,8 +197,35 @@ pub(crate) fn update_salvage(world: &mut World, config: SimulationConfig) {
     }
     let mut units = vec![pod.unit.clone()];
     let recall = pod.recall;
-    let docked = advance_containers(rig, &pose, &mut units, recall, config.fixed_delta_seconds);
-    if let Some(mut unit) = docked.into_iter().next() {
+    let carried = carried_boxes(world, ship);
+    let others = obstacles(world, &[ship]);
+    let around = Surroundings {
+        carried: &carried,
+        obstacles: &others,
+    };
+    let towing = advance_containers(
+        rig,
+        &pose,
+        &mut units,
+        &[SALVAGE_POD_SHAPE],
+        &around,
+        recall,
+        config.fixed_delta_seconds,
+    );
+    for (_, grip) in &towing.grips {
+        let hold = TractorHold::new(
+            ship,
+            ship,
+            grip,
+            |index| rig.projectors[index].position,
+            |local| pose.world(local),
+        );
+        world.get_resource_or_init::<TractorHolds>().0.push(hold);
+    }
+    let Some(mut pod) = world.get_mut::<SalvagePod>(ship) else {
+        return;
+    };
+    if let Some(mut unit) = towing.docked.into_iter().next() {
         unit.phase = ContainerPhase::Floating;
         pod.mounted = Some(free);
         pod.recall = false;

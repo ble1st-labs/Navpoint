@@ -9,7 +9,9 @@
 use bevy_math::{Quat, Vec3};
 
 pub use crate::container_rig_data::*;
-use crate::definitions::ShipClassId;
+use crate::definitions::{LocalAabb, ShipClassId};
+use crate::installation::segment_hits_hull;
+use crate::tractor::{Grip, ObjectShape, Obstacle, four_point_grip};
 use crate::{CargoStack, Heading};
 
 pub const LARGE_CONTAINER_VOLUME: f32 = 100.0;
@@ -21,29 +23,25 @@ pub const RELEASE_SECONDS: f32 = 10.0;
 const RELEASE_BRAKE_SECONDS: f32 = 3.0;
 /// A tractor beam reaches this far from the ship's centre.
 pub const TRACTOR_RANGE: f32 = 100.0;
+/// What a beam already holds may be this much farther, on its way round.
+const HELD_SLACK: f32 = 20.0;
+/// Two large containers this far apart along the ship do not overlap.
+const PAST_CONTAINER: f32 = 27.0;
 pub const TRACTOR_SPEED: f32 = 14.0;
 /// This close to its hold point a container needs no beam.
-pub const NEAR_RANGE: f32 = 12.0;
+pub const NEAR_RANGE: f32 = 6.0;
 /// Final approach under the container's own thrusters.
 pub const DOCK_SPEED: f32 = 3.0;
 /// A ship slower than this counts as standing still.
 pub const STATIONARY_SPEED: f32 = 0.5;
 
-/// A tractor beam projector on the hull.
+/// A tractor beam emitter on the hull.
 #[derive(Debug, PartialEq)]
 pub struct Projector {
     pub position: Vec3,
     /// Outward normal of the hull face it sits in.
     pub facing: Vec3,
     pub radius: f32,
-    /// Only berths with this sign of x, or all of them with 0.
-    pub side: i8,
-}
-
-impl Projector {
-    fn serves(&self, berth: Vec3) -> bool {
-        self.side == 0 || f32::from(self.side) * berth.x > 0.0
-    }
 }
 
 /// Where the containers of one kind of ship sit and how they are fetched.
@@ -60,8 +58,65 @@ pub struct ContainerRig {
     pub hold_gap: f32,
     /// Half extents of the hull that fetched containers fly around.
     pub hull: Vec3,
-    /// Each pulls one distant container at a time.
+    /// So many distant objects the beams hold at once.
+    pub holds: usize,
+    /// Hit boxes of the ship itself, which stop its beams.
+    pub occluders: &'static [&'static [LocalAabb]],
+    /// Emitters all around the ship; each hold uses up to four of them.
     pub projectors: &'static [Projector],
+}
+
+impl ContainerRig {
+    /// Whether the straight line `from..to`, in ship coordinates, leads
+    /// through the ship.
+    pub fn blocks(&self, from: Vec3, to: Vec3) -> bool {
+        self.occluders
+            .iter()
+            .any(|boxes| segment_hits_hull(boxes, from, to))
+    }
+}
+
+/// What besides the ship itself stops its beams.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Surroundings<'a> {
+    /// Boxes of the containers clamped to the ship, in its coordinates.
+    pub carried: &'a [LocalAabb],
+    /// Other hulls, in world coordinates.
+    pub obstacles: &'a [Obstacle],
+}
+
+/// What one tick of [`advance_containers`] did.
+#[derive(Debug, Default)]
+pub struct Towing {
+    /// Units that reached their berth; they are no longer in the list.
+    pub docked: Vec<ContainerUnit>,
+    /// The beams' grips by berth, in ship coordinates.
+    pub grips: Vec<(usize, Grip)>,
+}
+
+/// The four-point grip of the ship's emitters on an object of `shape` at the
+/// world position `position`.  It hangs with the attitude of the ship.
+pub fn ship_grip(
+    rig: &ContainerRig,
+    pose: &ShipPose,
+    shape: ObjectShape,
+    position: Vec3,
+    around: &Surroundings,
+) -> Option<Grip> {
+    let mut emitters = [(Vec3::ZERO, Vec3::ZERO); 32];
+    let count = rig.projectors.len().min(emitters.len());
+    for (slot, projector) in emitters.iter_mut().zip(rig.projectors) {
+        *slot = (projector.position, projector.facing);
+    }
+    let object = shape.at(pose.local(position), Quat::IDENTITY);
+    four_point_grip(&object, &emitters[..count], |from, to| {
+        rig.blocks(from, to)
+            || segment_hits_hull(around.carried, from, to)
+            || around
+                .obstacles
+                .iter()
+                .any(|other| other.blocks(pose.world(from), pose.world(to)))
+    })
 }
 
 pub fn container_rig(class: ShipClassId) -> &'static ContainerRig {
@@ -144,25 +199,57 @@ pub fn hold_point(rig: &ContainerRig, berth: usize) -> Vec3 {
     berth + dock_axis(rig, berth) * rig.hold_gap
 }
 
-/// Next ship-local waypoint from `from` to the hold point that stays outside the
-/// hull box.
+/// Next ship-local waypoint from `from` to the hold point.  It stays outside the
+/// hull box and passes below, or outboard of, what is already clamped on, so
+/// that the emitters keep sight of the container.
 fn route(rig: &ContainerRig, berth: usize, from: Vec3) -> Vec3 {
     const MARGIN: f32 = 4.0;
     let hold = hold_point(rig, berth);
     let axis = dock_axis(rig, rig.berths[berth]);
     let face = rig.hull.dot(axis.abs()) + 1.0;
-    if from.dot(axis) >= face {
+    // Depth below the belly, or distance outboard, that is free to cross.
+    let lane = if rig.side { face } else { hold.dot(axis) };
+    let depth = from.dot(axis);
+    // A berth beside the keel is reached from its own side only: what hangs on
+    // the other one hides the space below it from every emitter.  Cross in
+    // front of or behind the containers.
+    let beside = if rig.side { 0.0 } else { hold.x.signum() };
+    let inward = rig.berths[berth].x != 0.0 && (from.x - hold.x) * beside < -0.1;
+    if inward && depth >= face {
+        if depth < lane - 0.1 {
+            return from + axis * (lane - depth);
+        }
+        let ahead = if from.z > hold.z { 1.0 } else { -1.0 };
+        let across_keel = from.x * beside < -0.1;
+        return if across_keel && (from.z - hold.z).abs() < PAST_CONTAINER - 0.1 {
+            Vec3::new(from.x, from.y, hold.z + ahead * PAST_CONTAINER)
+        } else {
+            Vec3::new(hold.x, from.y, from.z)
+        };
+    }
+    if depth >= lane - 0.1 {
         return hold;
     }
-    // Not yet on the docking side: first clear the hull sideways, then go round.
     let across = if rig.side { Vec3::Y } else { Vec3::X };
     let clear = rig.hull.dot(across) + MARGIN;
     let off = from.dot(across);
-    if off.abs() < clear - 0.1 {
-        let sign = if off < 0.0 { -1.0 } else { 1.0 };
-        from + across * (sign * clear - off)
+    let side = if off.abs() < 0.1 {
+        hold.dot(across)
     } else {
-        from + axis * (face + 1.0 - from.dot(axis))
+        off
+    };
+    let sign = if side < 0.0 { -1.0 } else { 1.0 };
+    if off.abs() >= clear - 0.1 {
+        // Past the hull: straight for its corner on the docking side.
+        let mut corner = from + axis * (lane + 1.0 - depth) + across * (sign * clear - off);
+        corner.z = hold.z;
+        corner
+    } else if depth >= face {
+        // Already on the docking side: further out, then across.
+        from + axis * (lane - depth)
+    } else {
+        // First clear the hull sideways, then go round.
+        from + across * (sign * clear - off)
     }
 }
 
@@ -196,35 +283,42 @@ pub fn release_unit(rig: &ContainerRig, pose: &ShipPose, berth: usize) -> Contai
 }
 
 /// Advance all containers of one ship.  With `recall` the tractor beams fetch
-/// them; returns those that reached their berth and are removed from `units`.
+/// them; `shapes` gives the size of each unit.  A beam only moves what it holds
+/// at four points, and only to a place where it can still hold it.
 pub fn advance_containers(
     rig: &ContainerRig,
     pose: &ShipPose,
     units: &mut Vec<ContainerUnit>,
+    shapes: &[ObjectShape],
+    around: &Surroundings,
     recall: bool,
     delta: f32,
-) -> Vec<ContainerUnit> {
-    // Each projector keeps what it pulls, otherwise takes the nearest.
-    let wanting: Vec<usize> = (0..units.len())
-        .filter(|&index| {
-            let unit = &units[index];
+) -> Towing {
+    // What the beams hold travels along with the ship.
+    let carry = pose.velocity * delta;
+    let grips: Vec<Option<Grip>> = units
+        .iter()
+        .zip(shapes)
+        .map(|(unit, &shape)| {
             let near = unit
                 .position
                 .distance(pose.world(hold_point(rig, unit.berth)));
+            let held = matches!(unit.phase, ContainerPhase::Towed { beam: Some(_) });
+            let reach = TRACTOR_RANGE + if held { HELD_SLACK } else { 0.0 };
             // A moving ship needs a beam even for containers close by.
-            recall
+            let wanted = recall
                 && (near > NEAR_RANGE || !pose.stationary())
-                && unit.position.distance(pose.position) <= TRACTOR_RANGE
+                && unit.position.distance(pose.position) <= reach;
+            wanted
+                .then(|| ship_grip(rig, pose, shape, unit.position + carry, around))
+                .flatten()
         })
         .collect();
+    // Each beam keeps what it holds, otherwise takes the nearest.
     let mut beams: Vec<Option<usize>> = vec![None; units.len()];
-    for (number, projector) in rig.projectors.iter().enumerate() {
-        let chosen = wanting
-            .iter()
-            .copied()
-            .filter(|&index| {
-                beams[index].is_none() && projector.serves(rig.berths[units[index].berth])
-            })
+    for number in 0..rig.holds {
+        let chosen = (0..units.len())
+            .filter(|&index| grips[index].is_some() && beams[index].is_none())
             .min_by(|&a, &b| {
                 let rank = |index: usize| {
                     let unit = &units[index];
@@ -239,7 +333,7 @@ pub fn advance_containers(
         }
     }
 
-    let mut docked = Vec::new();
+    let mut towing = Towing::default();
     let mut index = 0;
     units.retain_mut(|unit| {
         let this = index;
@@ -269,19 +363,26 @@ pub fn advance_containers(
                 if unit.position.distance(berth) > 0.05 {
                     return true;
                 }
-                docked.push(unit.clone());
+                towing.docked.push(unit.clone());
                 return false;
             }
             // The ship moved off: back into the beam's care.
             unit.phase = ContainerPhase::Towed { beam };
         }
         if beam.is_some() || (pose.stationary() && unit.position.distance(hold) <= NEAR_RANGE) {
-            // Whatever the beam holds travels along with the ship.
+            let mut grip = grips[this].filter(|_| beam.is_some());
             if beam.is_some() {
-                unit.position += pose.velocity * delta;
+                unit.position += carry;
             }
             let target = pose.world(route(rig, unit.berth, pose.local(unit.position)));
-            unit.position = step_towards(unit.position, target, TRACTOR_SPEED * delta);
+            let next = step_towards(unit.position, target, TRACTOR_SPEED * delta);
+            if beam.is_none() {
+                unit.position = next;
+            } else if let Some(kept) = ship_grip(rig, pose, shapes[this], next, around) {
+                unit.position = next;
+                grip = Some(kept);
+            }
+            towing.grips.extend(grip.map(|grip| (unit.berth, grip)));
             unit.phase = ContainerPhase::Towed { beam };
             if pose.stationary() && unit.position.distance(hold) < 0.1 {
                 unit.phase = ContainerPhase::Docking;
@@ -291,5 +392,5 @@ pub fn advance_containers(
         }
         true
     });
-    docked
+    towing
 }

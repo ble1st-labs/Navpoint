@@ -240,7 +240,17 @@ fn station_places() -> Vec<(navpoint_simulation::DockKind, Vec3)> {
         INNER_RING,
         0.0,
     );
-    places.extend(ring(&[DockKind::Chemistry], OUTER_RING, 0.5));
+    places.extend(ring(
+        &[
+            DockKind::Chemistry,
+            DockKind::Electronics,
+            DockKind::Arsenal,
+            DockKind::Manufactory,
+            DockKind::Shipyard,
+        ],
+        OUTER_RING,
+        0.5,
+    ));
     // Inside the inner ring: the salvage station to port (§4.15), the customs
     // station behind the jumpgates, platforms on the flanks, a beacon above
     // each gate and the two other satellites.
@@ -466,18 +476,11 @@ mod tests {
         let docks = world.get::<Docks>(player).unwrap().sites.len();
         let stations = stations_in(&mut world, HOME_SECTOR);
         assert_eq!(stations.len(), docks);
-        // Every kind but those which have no real model yet; three beacons.
-        let stubs = [
-            DockKind::Electronics,
-            DockKind::Arsenal,
-            DockKind::Manufactory,
-            DockKind::Shipyard,
-        ];
+        // Every kind once; three beacons.
         for kind in DockKind::ALL {
             let count = stations.iter().filter(|s| s.kind == kind).count();
             let wanted = match kind {
                 DockKind::SatelliteBeacon => 3,
-                kind if stubs.contains(&kind) => 0,
                 _ => 1,
             };
             assert_eq!(count, wanted, "{kind:?}");

@@ -32,7 +32,7 @@ Commit `f71d377` hat die alten Assets nach `assets/oldv2/` verschoben. Unter `as
 v3-Schiffe baut ein eigenes Skript, nicht die ältere Job-Pipeline (Design: `design.md` §3):
 
 ```bash
-blender --background --factory-startup --python scripts/blender/v3/build_ships.py -- --ship scout   # miner, hauler, container_light, container_rust, capsule_scout, capsule_medium, capsule_large, werft, salvage_station, blast_door
+blender --background --factory-startup --python scripts/blender/v3/build_ships.py -- --ship scout   # miner, hauler, container_light, container_rust, capsule_scout, capsule_medium, capsule_large, werft, station_salvage, blast_door
 blender --background --factory-startup --python scripts/blender/v3/build_ships.py -- --merge
 python3 scripts/generate_skyboxes.py --jobs 4   # --only <datei.png> für einzelne
 ```

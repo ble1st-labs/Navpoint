@@ -112,21 +112,6 @@ pub(crate) fn emit_salvage_puffs(
     }
 }
 
-pub(crate) fn draw_salvage_beam(mut gizmos: Gizmos, players: Players) {
-    for (ship, pod) in &players {
-        let Some(pod) = pod else {
-            continue;
-        };
-        let ContainerPhase::Towed { beam: Some(beam) } = pod.unit.phase else {
-            continue;
-        };
-        let projector = &pod.rig(false).projectors[beam];
-        let emitter =
-            ship.transform_point(projector.position + projector.facing * projector.radius * 0.6);
-        gizmos.line(emitter, pod.unit.position, Color::srgb(0.35, 0.85, 1.0));
-    }
-}
-
 /// Caption of the next pod action.
 pub(crate) fn action_label(pod: Option<&SalvagePod>) -> &'static str {
     match pod {

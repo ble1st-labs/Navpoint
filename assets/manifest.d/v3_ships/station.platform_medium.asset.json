@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.platform_medium.blend",
-    "sha256": "e2eee5a951ae3fcdbdd11f8237a7951d806c20b4b1e06666f37de5e673067b6b"
+    "sha256": "4b6ac0d6de1757865756b276cfc9cfbea4e067551010f6a8acb9d7b41390fc4d"
   },
   "simulation_refs": [],
   "license": {
@@ -15,59 +15,61 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 2580,
+      "triangles": 3028,
       "materials": [
         "NP3_Engine",
-        "NP3_Hull"
+        "NP3_Hull",
+        "NP3_Window"
       ],
       "bounds": {
         "min": [
-          -46.75,
-          -12.299999237060547,
+          -47.470001220703125,
+          -27.899999618530273,
           -25.600000381469727
         ],
         "max": [
-          46.75,
+          47.470001220703125,
           18.849998474121094,
-          23.5
+          22.020000457763672
         ]
       }
     },
     "LOD1": {
-      "triangles": 1956,
+      "triangles": 2420,
       "materials": [
         "NP3_Engine",
-        "NP3_Hull"
+        "NP3_Hull",
+        "NP3_Window"
       ],
       "bounds": {
         "min": [
-          -46.75,
-          -12.299999237060547,
+          -47.470001220703125,
+          -27.899999618530273,
           -25.600000381469727
         ],
         "max": [
-          46.75,
+          47.470001220703125,
           18.849998474121094,
-          23.5
+          22.020000457763672
         ]
       }
     },
     "LOD2": {
-      "triangles": 1256,
+      "triangles": 1314,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -46.75,
-          -12.299999237060547,
+          -47.5,
+          -27.5,
           -25.600000381469727
         ],
         "max": [
-          46.75,
+          47.5,
           18.849998474121094,
-          23.5
+          22.020000457763672
         ]
       }
     }
@@ -75,41 +77,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.platform_medium.lod0.glb",
-      "bytes": 354464,
-      "sha256": "ea21ad5aadf46a3f7f06ab4736c51a9805da5b228e47bebe6449ad6de242915a"
+      "bytes": 418580,
+      "sha256": "575ba92895a974f35f1586f534e8a2cc6c9787381f9478d7f29cadfbc04d3ad9"
     },
     {
       "path": "assets/runtime/stations/station.platform_medium.lod1.glb",
-      "bytes": 270364,
-      "sha256": "293ba31be5c8ad6eaafb6871090bc71451df17feca65e615d59982e9c5dad2fb"
+      "bytes": 335824,
+      "sha256": "4c1fa913ae94668a74ea5c1a5f0b085242fb2f9c831918a76120cdc965f9b76c"
     },
     {
       "path": "assets/runtime/stations/station.platform_medium.lod2.glb",
-      "bytes": 175488,
-      "sha256": "5586a7ffb7620b9295f39aefb626e173a0bd748a1a3efaeab03e82b1f077e84b"
+      "bytes": 181592,
+      "sha256": "47c6aab14ec0339dfae2e23ef3db0e664db5cff4a3ecd762fb45b506e1283d73"
     },
     {
       "path": "assets/runtime/stations/station.platform_medium_collision.glb",
-      "bytes": 5608,
-      "sha256": "52911a924bc80b70335a0f07925e2c2f12605c2514203c01ce6143c31d10a28e"
+      "bytes": 52436,
+      "sha256": "10002d1b86969f773754fcec5eff63651115936a1927327dd835d75ca2dcf93d"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.platform_medium.three_quarter.png",
-      "sha256": "a7f96a37acfad8f791253c14d354a90c6dfdce1a61eec267b04317006273698e"
+      "sha256": "b836b685e21b2582c13e9e0382f826522654d9a80ec82a71f9de5a3612d23157"
     },
     {
       "path": "assets/previews/stations/station.platform_medium.chase.png",
-      "sha256": "32a15e98a72c63102343c5a0ee1094cbfc499e611092042cff99fc5c057c4a24"
+      "sha256": "c478b04ad75a7b29471ea8ba41e525ac9790fe94a30447f736db9e2565d27962"
     },
     {
       "path": "assets/previews/stations/station.platform_medium.top.png",
-      "sha256": "4b6aade9bc1a65f61ccdbd98e153a51b4d26dcfdc9dd84188d27e712226d90df"
+      "sha256": "d819d5da04a9b1a36bf5dd2ed1243d1924d2b6c67a6c50bf105aa7589b161e73"
     },
     {
       "path": "assets/previews/stations/station.platform_medium.side.png",
-      "sha256": "2cd741bf6de0414f78e524ffa970900a45384c5ec123d1769ba0c3283bc0a5f6"
+      "sha256": "c90cfc4547e6efc6772a598fe8f591c04087d3acad802b40a56774704069204e"
     }
   ],
   "verification": {

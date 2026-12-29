@@ -413,12 +413,14 @@ fn a_hauler_pulls_only_as_many_containers_as_it_has_beams() {
             unit
         })
         .collect();
-    advance_containers(&HAULER_RIG, &pose, &mut units, true, 0.1);
+    let shapes = [LARGE_CONTAINER_SHAPE; 6];
+    let around = Surroundings::default();
+    advance_containers(&HAULER_RIG, &pose, &mut units, &shapes, &around, true, 0.1);
     let pulled = units
         .iter()
         .filter(|unit| matches!(unit.phase, ContainerPhase::Towed { beam: Some(_) }))
         .count();
-    assert_eq!(pulled, HAULER_RIG.projectors.len());
+    assert_eq!(pulled, HAULER_RIG.holds);
 }
 
 #[test]
@@ -438,8 +440,12 @@ fn fetched_containers_fly_around_the_hull() {
                 unit.phase = ContainerPhase::Floating;
                 unit.position = from;
                 let mut units = vec![unit];
+                let shapes = [size.shape()];
+                let around = Surroundings::default();
                 for _ in 0..6000 {
-                    if !advance_containers(rig, &pose, &mut units, true, 0.05).is_empty() {
+                    let towing =
+                        advance_containers(rig, &pose, &mut units, &shapes, &around, true, 0.05);
+                    if !towing.docked.is_empty() {
                         break;
                     }
                     let unit = &units[0];

@@ -1,0 +1,465 @@
+//! Traktorstrahlen: Jeder Griff fasst ein Objekt an vier Punkten einer
+//! Seitenfläche seines Quaders.  Jeden Punkt bedient ein Emitter, der zu ihm
+//! zeigt und ihn frei sieht; kein Strahl führt durch eine Hülle.  Ohne
+//! Vierpunktgriff wird nichts bewegt.
+//!
+//! Schiffe ([`crate::advance_containers`]) und Stationen ([`tow_by_station`])
+//! tragen jeden aktiven Griff in [`TractorHolds`] ein; die App zeichnet daraus
+//! die Strahlen und öffnet die Emitter.
+
+use bevy_ecs::prelude::*;
+use bevy_math::{Quat, Vec3};
+
+use crate::definitions::{LocalAabb, ShipClassId};
+use crate::installation::{StationFrame, segment_hits_hull, stations_in};
+use crate::state::ShipState;
+use crate::{EscapePodEjected, Heading, Position, TestSector};
+
+/// So weit liegen die Griffpunkte von der Flächenmitte zu den Kanten.
+const INSET: f32 = 0.8;
+
+/// Der Quader eines gehaltenen Objekts, im Koordinatensystem der Emitter.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct GripBox {
+    pub centre: Vec3,
+    pub rotation: Quat,
+    pub half: Vec3,
+}
+
+/// Maße eines Objekts um seine Position, in seinen eigenen Koordinaten.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ObjectShape {
+    pub half: Vec3,
+    /// Mitte des Quaders relativ zur Position (Ursprung des Modells).
+    pub offset: Vec3,
+}
+
+impl ObjectShape {
+    /// Der Quader bei `position` mit Lage `rotation`.
+    pub fn at(&self, position: Vec3, rotation: Quat) -> GripBox {
+        GripBox {
+            centre: position + rotation * self.offset,
+            rotation,
+            half: self.half,
+        }
+    }
+}
+
+/// Wie in `build_ships.py::small_container`.
+pub const SMALL_CONTAINER_SHAPE: ObjectShape = ObjectShape {
+    half: Vec3::new(2.0, 1.8, 4.0),
+    offset: Vec3::ZERO,
+};
+/// Wie in `build_ships.py::container`; der Ursprung liegt unter der Mitte.
+pub const LARGE_CONTAINER_SHAPE: ObjectShape = ObjectShape {
+    half: Vec3::new(5.8, 6.15, 12.0),
+    offset: Vec3::new(0.0, 1.15, 0.0),
+};
+
+/// Die Rettungskapsel eines Schiffs der Klasse `class`.
+pub const fn pod_shape(class: ShipClassId) -> ObjectShape {
+    let half = match class {
+        ShipClassId::Scout => Vec3::new(1.25, 1.1, 4.1),
+        ShipClassId::Miner | ShipClassId::Standard => Vec3::new(2.2, 1.5, 3.6),
+        ShipClassId::Hauler => Vec3::new(3.1, 1.35, 4.9),
+    };
+    ObjectShape {
+        half,
+        offset: Vec3::ZERO,
+    }
+}
+
+/// Ein Strahl eines Griffs: Emitterindex und Griffpunkt.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct GripBeam {
+    pub emitter: usize,
+    pub point: Vec3,
+}
+
+/// Vier Punkte einer Fläche, reihum: Benachbarte Einträge bilden den Rahmen.
+pub type Grip = [GripBeam; 4];
+
+/// Der Griff an `object`.  `emitters` sind `(Position, Richtung)`, `blocked`
+/// sagt, ob die Strecke von einem Emitter zu einem Punkt durch eine Hülle
+/// führt.  Unter den Flächen mit vier bedienbaren Punkten gewinnt die mit den
+/// meisten verschiedenen Emittern, dann die am geradesten angestrahlte.
+pub fn four_point_grip(
+    object: &GripBox,
+    emitters: &[(Vec3, Vec3)],
+    blocked: impl Fn(Vec3, Vec3) -> bool,
+) -> Option<Grip> {
+    let mut best: Option<((usize, f32), Grip)> = None;
+    for axis in 0..3 {
+        for side in [-1.0, 1.0] {
+            let mut normal = Vec3::ZERO;
+            normal[axis] = side;
+            let normal = object.rotation * normal;
+            let (u, v) = ((axis + 1) % 3, (axis + 2) % 3);
+            let points = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)].map(|(a, b)| {
+                let mut local = Vec3::ZERO;
+                local[axis] = side * object.half[axis];
+                local[u] = a * INSET * object.half[u];
+                local[v] = b * INSET * object.half[v];
+                object.centre + object.rotation * local
+            });
+            let Some(candidates) = candidates(&points, normal, emitters, &blocked) else {
+                continue;
+            };
+            let (chosen, distinct) = assign(&candidates);
+            let frontal = (0..4)
+                .map(|i| normal.dot((emitters[chosen[i]].0 - points[i]).normalize_or_zero()))
+                .sum::<f32>();
+            let score = (distinct, frontal);
+            if best.as_ref().is_none_or(|(old, _)| {
+                score.0 > old.0 || (score.0 == old.0 && score.1 > old.1 + 1e-3)
+            }) {
+                let grip = core::array::from_fn(|i| GripBeam {
+                    emitter: chosen[i],
+                    point: points[i],
+                });
+                best = Some((score, grip));
+            }
+        }
+    }
+    best.map(|(_, grip)| grip)
+}
+
+/// Je Punkt bis zu vier Emitter, die ihn frei von der Seite der Fläche her
+/// sehen, der nächste zuerst.  `None`, wenn ein Punkt keinen hat.
+fn candidates(
+    points: &[Vec3; 4],
+    normal: Vec3,
+    emitters: &[(Vec3, Vec3)],
+    blocked: &impl Fn(Vec3, Vec3) -> bool,
+) -> Option<[Vec<usize>; 4]> {
+    let mut found: [Vec<usize>; 4] = Default::default();
+    for (point, list) in points.iter().zip(&mut found) {
+        let mut near = emitters
+            .iter()
+            .enumerate()
+            .filter(|(_, (position, facing))| {
+                (*position - *point).dot(normal) > 0.05 && facing.dot(*point - *position) > 0.05
+            })
+            .map(|(index, (position, _))| (position.distance_squared(*point), index))
+            .collect::<Vec<_>>();
+        near.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        // Vier Kandidaten reichen für vier verschiedene Emitter.
+        list.extend(
+            near.into_iter()
+                .map(|(_, index)| index)
+                .filter(|&index| !blocked(emitters[index].0, *point))
+                .take(4),
+        );
+        if list.is_empty() {
+            return None;
+        }
+    }
+    Some(found)
+}
+
+/// Emitter je Punkt, möglichst viele verschiedene (bipartite Zuordnung), und
+/// ihre Anzahl.
+fn assign(candidates: &[Vec<usize>; 4]) -> ([usize; 4], usize) {
+    fn augment(
+        point: usize,
+        candidates: &[Vec<usize>; 4],
+        owner: &mut Vec<(usize, usize)>,
+        seen: &mut Vec<usize>,
+    ) -> bool {
+        for &emitter in &candidates[point] {
+            if seen.contains(&emitter) {
+                continue;
+            }
+            seen.push(emitter);
+            match owner.iter().position(|&(used, _)| used == emitter) {
+                None => {
+                    owner.push((emitter, point));
+                    return true;
+                }
+                Some(slot) => {
+                    if augment(owner[slot].1, candidates, owner, seen) {
+                        owner[slot].1 = point;
+                        return true;
+                    }
+                }
+            }
+        }
+        false
+    }
+    let mut owner = Vec::with_capacity(4);
+    for point in 0..4 {
+        augment(point, candidates, &mut owner, &mut Vec::new());
+    }
+    let mut chosen = [usize::MAX; 4];
+    for &(emitter, point) in &owner {
+        chosen[point] = emitter;
+    }
+    for (point, emitter) in chosen.iter_mut().enumerate() {
+        if *emitter == usize::MAX {
+            *emitter = candidates[point][0];
+        }
+    }
+    (chosen, owner.len())
+}
+
+// ---------------------------------------------------------------------------
+// Active holds
+// ---------------------------------------------------------------------------
+
+/// Ein Strahl in Weltkoordinaten.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TractorBeam {
+    /// Index in den Emittern des Halters: `ContainerRig::projectors` eines
+    /// Schiffs oder `StationSpec::emitters` einer Station.
+    pub emitter: usize,
+    pub from: Vec3,
+    pub to: Vec3,
+}
+
+/// Ein Vierpunktgriff dieses Ticks.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TractorHold {
+    /// Schiff oder Stationsentität, deren Emitter halten.
+    pub holder: Entity,
+    /// Gehaltener Container oder die Kapsel (ihr Schiff).
+    pub object: Entity,
+    /// Reihum: `beams[i].to` und `beams[(i + 1) % 4].to` bilden den Rahmen.
+    pub beams: [TractorBeam; 4],
+}
+
+impl TractorHold {
+    /// Der Griff `grip` aus dem Koordinatensystem der Emitter in die Welt.
+    pub fn new(
+        holder: Entity,
+        object: Entity,
+        grip: &Grip,
+        emitter: impl Fn(usize) -> Vec3,
+        world: impl Fn(Vec3) -> Vec3,
+    ) -> Self {
+        Self {
+            holder,
+            object,
+            beams: grip.map(|beam| TractorBeam {
+                emitter: beam.emitter,
+                from: world(emitter(beam.emitter)),
+                to: world(beam.point),
+            }),
+        }
+    }
+}
+
+/// Alle Griffe des letzten Ticks.  Wird zu Beginn jedes Schritts geleert.
+#[derive(Resource, Debug, Default)]
+pub struct TractorHolds(pub Vec<TractorHold>);
+
+// ---------------------------------------------------------------------------
+// Hulls in the way
+// ---------------------------------------------------------------------------
+
+/// Eine fremde Hülle, die Strahlen aufhält.
+#[derive(Debug, Clone, Copy)]
+pub struct Obstacle {
+    pub position: Vec3,
+    pub rotation: Quat,
+    /// Radius um `position`, der alle Boxen einschließt.
+    pub radius: f32,
+    pub hull: &'static [LocalAabb],
+}
+
+impl Obstacle {
+    pub fn station(frame: &StationFrame) -> Self {
+        Self {
+            position: frame.position,
+            rotation: frame.rotation(),
+            radius: frame.radius,
+            hull: frame.hull(),
+        }
+    }
+
+    pub fn blocks(&self, from: Vec3, to: Vec3) -> bool {
+        let line = to - from;
+        let along = (self.position - from).dot(line) / line.length_squared().max(1e-6);
+        let nearest = from + line * along.clamp(0.0, 1.0);
+        if nearest.distance_squared(self.position) > self.radius * self.radius {
+            return false;
+        }
+        let inverse = self.rotation.inverse();
+        segment_hits_hull(
+            self.hull,
+            inverse * (from - self.position),
+            inverse * (to - self.position),
+        )
+    }
+}
+
+/// Stationen und Schiffe des Sektors außer `except`.
+pub fn obstacles(world: &mut World, except: &[Entity]) -> Vec<Obstacle> {
+    let Some(sector) = world.get_resource::<TestSector>().map(|sector| sector.id) else {
+        return Vec::new();
+    };
+    let mut found = stations_in(world, sector)
+        .iter()
+        .filter(|station| !except.contains(&station.entity))
+        .map(Obstacle::station)
+        .collect::<Vec<_>>();
+    found.extend(
+        world
+            .query_filtered::<(Entity, &ShipState, &Position, &Heading), Without<EscapePodEjected>>(
+            )
+            .iter(world)
+            .filter(|(entity, ..)| !except.contains(entity))
+            .map(|(_, state, position, heading)| {
+                let hull = state.class.self_occlusion_boxes;
+                Obstacle {
+                    position: position.0,
+                    rotation: heading.rotation(),
+                    radius: hull
+                        .iter()
+                        .map(|b| b.min.abs().max(b.max.abs()).length())
+                        .fold(0.0, f32::max),
+                    hull,
+                }
+            }),
+    );
+    found
+}
+
+// ---------------------------------------------------------------------------
+// Stations
+// ---------------------------------------------------------------------------
+
+/// Was die Emitter einer Station ziehen sollen.
+#[derive(Debug, Clone, Copy)]
+pub struct StationTow<'a> {
+    /// Das gezogene Ding, für [`TractorHold::object`].
+    pub object: Entity,
+    /// Sein Quader in Weltkoordinaten.
+    pub object_box: GripBox,
+    /// Ziele für die Quadermitte, das bevorzugte zuerst.  Genommen wird das
+    /// erste, bei dem der Griff erhalten bleibt.
+    pub goals: &'a [Vec3],
+    /// Strecke dieses Ticks.
+    pub reach: f32,
+    /// Geschlossene Tore in Stationskoordinaten, zusätzlich zur Hülle.
+    pub closed: &'a [LocalAabb],
+}
+
+/// Ein Tick, in dem die Emitter von `station` ein Objekt geradewegs auf ein
+/// Ziel zu ziehen.  Gibt die neue Quadermitte zurück (unverändert, wenn kein
+/// Schritt den Griff erhält) und trägt den Griff in [`TractorHolds`] ein.
+/// `None` ohne Vierpunktgriff: Das Objekt darf dann nicht bewegt werden.
+pub fn tow_by_station(world: &mut World, station: &StationFrame, tow: StationTow) -> Option<Vec3> {
+    let others = obstacles(world, &[station.entity, tow.object]);
+    let spec = station.kind.spec();
+    let emitters = spec
+        .emitters
+        .iter()
+        .map(|e| (e.position, e.facing))
+        .collect::<Vec<_>>();
+    let blocked = |from: Vec3, to: Vec3| {
+        segment_hits_hull(spec.hull, from, to)
+            || segment_hits_hull(tow.closed, from, to)
+            || others
+                .iter()
+                .any(|other| other.blocks(station.world(from), station.world(to)))
+    };
+    let grip_at = |centre: Vec3| {
+        let local = GripBox {
+            centre: station.local(centre),
+            rotation: station.rotation().inverse() * tow.object_box.rotation,
+            half: tow.object_box.half,
+        };
+        four_point_grip(&local, &emitters, blocked)
+    };
+    let mut held = (tow.object_box.centre, grip_at(tow.object_box.centre)?);
+    for &goal in tow.goals {
+        let step = goal - held.0;
+        let next = if step.length() <= tow.reach {
+            goal
+        } else {
+            held.0 + step.normalize() * tow.reach
+        };
+        if let Some(grip) = grip_at(next) {
+            held = (next, grip);
+            break;
+        }
+    }
+    let hold = TractorHold::new(
+        station.entity,
+        tow.object,
+        &held.1,
+        |index| emitters[index].0,
+        |local| station.world(local),
+    );
+    world.get_resource_or_init::<TractorHolds>().0.push(hold);
+    Some(held.0)
+}
+
+// ---------------------------------------------------------------------------
+// Ship hulls for the beams
+// ---------------------------------------------------------------------------
+
+const fn aabb(min: [f32; 3], max: [f32; 3]) -> LocalAabb {
+    LocalAabb::new(Vec3::from_array(min), Vec3::from_array(max))
+}
+
+/// Kiel des Schürfers um die beiden Containernischen.
+pub static MINER_KEEL_OCCLUSION: &[LocalAabb] = &[
+    aabb([-3.8, -4.6, -24.0], [3.8, -3.5, -13.2]),
+    aabb([-3.8, -4.6, -4.8], [3.8, -3.5, -1.2]),
+    aabb([-3.8, -4.6, 7.2], [3.8, -3.5, 38.0]),
+];
+
+/// Rumpf und Containerrahmen des Haulers.  Anders als
+/// `HAULER_SELF_OCCLUSION` ohne die Containerquader: Es zählen die Container,
+/// die wirklich angedockt sind.
+pub static HAULER_BEAM_HULL: &[LocalAabb] = &[
+    // Command block, bridge, spine and engine block with its nozzles.
+    aabb([-15.0, -10.0, -86.0], [15.0, 12.4, -38.0]),
+    aabb([-12.8, 12.4, -64.0], [12.8, 15.2, -42.0]),
+    aabb([-8.1, -6.0, -40.0], [8.1, 12.6, 50.0]),
+    aabb([-14.1, -8.8, 48.0], [14.1, 11.0, 84.0]),
+    aabb([-10.2, -4.2, 84.0], [-1.8, 4.2, 86.7]),
+    aabb([1.8, -4.2, 84.0], [10.2, 4.2, 86.7]),
+    // Outboard nacelles.
+    aabb([-29.8, 5.4, 48.0], [-20.2, 14.6, 84.0]),
+    aabb([20.2, 5.4, 48.0], [29.8, 14.6, 84.0]),
+    // Upper and lower frame strips beside the containers.
+    aabb([-18.5, 7.6, -38.0], [-8.0, 8.8, 45.0]),
+    aabb([8.0, 7.6, -38.0], [18.5, 8.8, 45.0]),
+    aabb([-18.5, -6.5, -38.0], [-8.0, -5.3, 45.0]),
+    aabb([8.0, -6.5, -38.0], [18.5, -5.3, 45.0]),
+    // Ribs between the containers.
+    aabb([-18.2, -5.35, -38.0], [-8.0, 7.65, -36.4]),
+    aabb([8.0, -5.35, -38.0], [18.2, 7.65, -36.4]),
+    aabb([-18.2, -5.35, -11.7], [-8.0, 7.65, -9.3]),
+    aabb([8.0, -5.35, -11.7], [18.2, 7.65, -9.3]),
+    aabb([-18.2, -5.35, 15.3], [-8.0, 7.65, 17.7]),
+    aabb([8.0, -5.35, 15.3], [18.2, 7.65, 17.7]),
+    aabb([-18.2, -5.35, 42.6], [-8.0, 7.65, 45.0]),
+    aabb([8.0, -5.35, 42.6], [18.2, 7.65, 45.0]),
+];
+
+/// Der Amboss als Träger seiner beiden Containerplätze.
+pub static AMBOSS_BEAM_HULL: &[LocalAabb] = &[
+    // Nose.
+    aabb([-8.0, -5.0, -87.0], [8.0, 3.0, -75.0]),
+    aabb([-17.0, -8.0, -75.0], [17.0, 4.8, -59.0]),
+    aabb([-23.0, -8.6, -59.0], [23.0, 5.0, -45.0]),
+    // Bay floors, walls with shoulders, midship.
+    aabb([-23.2, -9.2, -45.0], [23.2, -5.0, 35.0]),
+    aabb([-23.2, -8.4, -45.0], [-15.5, 4.9, 35.0]),
+    aabb([15.5, -8.4, -45.0], [23.2, 4.9, 35.0]),
+    aabb([-23.0, -8.6, -7.0], [23.0, 4.9, -3.0]),
+    // Stern, control deck and nacelles.
+    aabb([-23.0, -8.6, 35.0], [23.0, 5.0, 47.0]),
+    aabb([-19.0, -8.6, 47.0], [19.0, 8.0, 65.0]),
+    aabb([-13.0, -6.6, 65.0], [13.0, 7.6, 77.0]),
+    aabb([-5.0, 8.0, 39.0], [5.0, 11.0, 59.0]),
+    aabb([-22.7, -4.2, 49.0], [-16.3, 2.2, 81.0]),
+    aabb([16.3, -4.2, 49.0], [22.7, 2.2, 81.0]),
+    // Skirts and keel of the belly bays.
+    aabb([-15.6, -17.5, -19.0], [-13.4, -9.2, 9.0]),
+    aabb([13.4, -17.5, -19.0], [15.6, -9.2, 9.0]),
+    aabb([-0.8, -17.5, -16.0], [0.8, -9.2, 6.0]),
+];

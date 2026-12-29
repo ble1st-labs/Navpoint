@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.satellite_relay.blend",
-    "sha256": "fb68252aa604bcd8fa2e965b3ae0a4676848525130c38d2bc2106c87c1e01d4c"
+    "sha256": "7e2b6939f4aba12cb7df1197e14cb33f1f3671e486addf3108a968970ee60b1a"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 1540,
+      "triangles": 1974,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -29,13 +29,13 @@
         ],
         "max": [
           12.0,
-          13.399999618530273,
+          13.829999923706055,
           3.924999952316284
         ]
       }
     },
     "LOD1": {
-      "triangles": 920,
+      "triangles": 902,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -49,13 +49,13 @@
         ],
         "max": [
           12.0,
-          13.399999618530273,
-          3.75
+          13.829999923706055,
+          3.630000114440918
         ]
       }
     },
     "LOD2": {
-      "triangles": 536,
+      "triangles": 492,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -68,8 +68,8 @@
         ],
         "max": [
           12.0,
-          13.399999618530273,
-          3.593109130859375
+          13.800000190734863,
+          3.6222167015075684
         ]
       }
     }
@@ -77,41 +77,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.satellite_relay.lod0.glb",
-      "bytes": 216660,
-      "sha256": "afa00263b48393f9d9c470d9b77fafcc651dcdd96067abb160b81360d1231dd7"
+      "bytes": 276900,
+      "sha256": "dbb9a63c94cb6981d70ce92428aa0e2c19958b59482f9bc1dee318dc98e7fd37"
     },
     {
       "path": "assets/runtime/stations/station.satellite_relay.lod1.glb",
-      "bytes": 131084,
-      "sha256": "a953e28cfff13d42409eaa2d18435ee0267c15b657b77ff488411f326874ee82"
+      "bytes": 129108,
+      "sha256": "a84a50cd5e053ae6a76ed84c3cb66f1ac655c64dcda09e6036c431900d867cbd"
     },
     {
       "path": "assets/runtime/stations/station.satellite_relay.lod2.glb",
-      "bytes": 78568,
-      "sha256": "8c01b5504bcdc626abe7af11df0fcf0fb8f9a2b203c016b60a76e084e9704744"
+      "bytes": 71188,
+      "sha256": "cf625f20dedf220c881c35c4378af0f064ac6f96c9ab0b1ef483a1dba55d511c"
     },
     {
       "path": "assets/runtime/stations/station.satellite_relay_collision.glb",
-      "bytes": 4828,
-      "sha256": "9a7f104237a1ae7fd27a74a0ad156df381b0274d8e950a66dc75bd31e6495657"
+      "bytes": 16656,
+      "sha256": "69af935584c7720857c534e7747de88f5e432b84cf201e61a0c7d19bd9ba0e3d"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.satellite_relay.three_quarter.png",
-      "sha256": "3d2bcfab42fdf174148a6cded4b92be288553e6acbae59a79eb284e8cbe4f220"
+      "sha256": "beb7a03c787a705d8bfb7e99f2e9b8e42941b01ff769ec59b6117fa1628630bc"
     },
     {
       "path": "assets/previews/stations/station.satellite_relay.chase.png",
-      "sha256": "d164051edad30b72985e4395e703d914e05c1ee3a5bff3af18782e0fe5a4ff31"
+      "sha256": "fb8ede356bde0d523d22aff26623beb2948a4c717de054dee3803bcbee83a411"
     },
     {
       "path": "assets/previews/stations/station.satellite_relay.top.png",
-      "sha256": "20a09fdc5c0bf5614f874f06c7a3461be2a61a207ccd91d21357041904a53c93"
+      "sha256": "6a0e3e9dfec1d470afa2350764cd598a8e3d2df9ab1bd2f1fd087fea6666a5d1"
     },
     {
       "path": "assets/previews/stations/station.satellite_relay.side.png",
-      "sha256": "490cfbd970413a376dae6bba71eb9b7da203e8b82c4564ada3ceea9f9be7dd71"
+      "sha256": "c402c858e4d015a1c742f0e71e0d4403dc78c4a7dfac016962683933502dcdbc"
     }
   ],
   "verification": {
