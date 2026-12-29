@@ -361,7 +361,7 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 
 **Beschlossen:** Kleine Schiffe docken durch einen **Schlund** in den Stationskern, große an **Flügelkais**.
 
-**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Helling der Werft ist mit rund `158 × 86` kleiner als die geplanten `220 × 90`. Die Stationstürme (§2.1) sind gebaut. Noch offen: die LOD-Umschaltung.
+**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Helling der Werft ist mit rund `158 × 86` kleiner als die geplanten `220 × 90`. Die Stationstürme (§2.1) sind gebaut. Die LOD-Umschaltung nach Kameraabstand ist eingebaut (LOD1 ab 4, LOD2 ab 8 Hüllradien, mindestens 25 u; zurück erst 10 % darunter); auf einem Gerät ist sie noch nicht geprüft.
 
 ### 11.1 Bauregeln
 

@@ -11,6 +11,7 @@ mod freight_terminal;
 mod hangar;
 mod hardpoint_view;
 mod hud;
+mod lod;
 mod logging;
 mod menu;
 mod miner_asset;
@@ -215,6 +216,7 @@ pub fn main() {
                     scout_asset::sync_scout_model.run_if(screens::in_sector),
                     scout_asset::sync_scout_lods.run_if(screens::in_sector),
                     miner_asset::sync_miner_model.run_if(screens::in_sector),
+                    lod::update_lods.run_if(screens::in_sector),
                     mining_view::sync_mining_beams.run_if(screens::in_sector),
                     hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
                     weapon_assets::sync_weapon_models.run_if(screens::in_sector),

@@ -3,8 +3,17 @@
 
 use bevy::{asset::AssetServer, prelude::*};
 
+use crate::lod::LodModel;
+
 /// Relative to the configured asset root (`assets/runtime`).
 pub(crate) const MINER_LOD0_ASSET: &str = "mining_capsule/ship.concept.11.schuerfer.lod0.glb";
+const MINER_LOD_ASSETS: [&str; 3] = [
+    MINER_LOD0_ASSET,
+    "mining_capsule/ship.concept.11.schuerfer.lod1.glb",
+    "mining_capsule/ship.concept.11.schuerfer.lod2.glb",
+];
+/// Half the length of the hull.
+const MINER_RADIUS: f32 = 58.0;
 
 #[derive(Component)]
 pub(crate) struct MinerGltfVisual;
@@ -21,12 +30,25 @@ pub(crate) struct MinerModelRequests {
 }
 
 fn attach_runtime_model(world: &mut World, owner: Entity, scene: &Handle<WorldAsset>) {
-    world.spawn((
-        ChildOf(owner),
-        WorldAssetRoot(scene.clone()),
-        Visibility::Visible,
-        MinerGltfVisual,
-    ));
+    let visual = world
+        .spawn((
+            ChildOf(owner),
+            Transform::default(),
+            Visibility::Visible,
+            MinerGltfVisual,
+        ))
+        .id();
+    let lod0 = world
+        .spawn((
+            ChildOf(visual),
+            WorldAssetRoot(scene.clone()),
+            Visibility::Inherited,
+        ))
+        .id();
+    let paths = MINER_LOD_ASSETS.map(String::from);
+    world
+        .entity_mut(visual)
+        .insert(LodModel::showing(paths, MINER_RADIUS, lod0));
     world.entity_mut(owner).insert(MinerRuntimeAttached);
     crate::models::hide_procedural_scout_visuals(world, owner);
 }
@@ -134,17 +156,20 @@ mod tests {
     use super::*;
 
     #[test]
-    fn miner_asset_path_points_to_the_released_runtime_glb() {
-        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../assets/runtime")
-            .join(MINER_LOD0_ASSET);
-        let bytes = std::fs::read(&path)
-            .unwrap_or_else(|error| panic!("missing released asset {}: {error}", path.display()));
-        assert_eq!(
-            &bytes[0..4],
-            b"glTF",
-            "not a binary glTF: {}",
-            path.display()
-        );
+    fn miner_asset_paths_point_to_released_runtime_glbs() {
+        for asset in MINER_LOD_ASSETS {
+            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../assets/runtime")
+                .join(asset);
+            let bytes = std::fs::read(&path).unwrap_or_else(|error| {
+                panic!("missing released asset {}: {error}", path.display())
+            });
+            assert_eq!(
+                &bytes[0..4],
+                b"glTF",
+                "not a binary glTF: {}",
+                path.display()
+            );
+        }
     }
 }

@@ -8,9 +8,9 @@ use navpoint_simulation::{
     ShipState, TestSector,
 };
 
-use crate::{AppScreen, hangar, settings_store::UserSettings};
+use crate::{AppScreen, hangar, lod::LodModel, settings_store::UserSettings};
 
-const AMBOSS_HULL: &str = "construction_ships/ship.concept.01.werft.lod0.glb";
+const AMBOSS_HULL: &str = "construction_ships/ship.concept.01.werft";
 const CONTAINERS: [&str; 2] = [
     "m2_ships/cargo.container.m2.rust.lod0.glb",
     "m2_ships/cargo.container.m2.light.lod0.glb",
@@ -104,12 +104,22 @@ fn upright(mouth: &Mouth, closed: Vec3) -> (Vec3, Transform) {
     (place, turn)
 }
 
-/// Path of the model of a dock, relative to `assets/runtime`.
-fn hull_model(kind: DockKind) -> String {
-    match kind.asset_key() {
-        Some(key) => format!("stations/station.{key}.lod0.glb"),
+/// Paths of the three levels of a dock's model, relative to `assets/runtime`.
+fn hull_models(kind: DockKind) -> [String; 3] {
+    let stem = match kind.asset_key() {
+        Some(key) => format!("stations/station.{key}"),
         None => AMBOSS_HULL.to_string(),
-    }
+    };
+    [0, 1, 2].map(|level| format!("{stem}.lod{level}.glb"))
+}
+
+/// Radius around the origin of a dock that holds its hull.
+fn hull_radius(kind: DockKind) -> f32 {
+    kind.spec()
+        .hull
+        .iter()
+        .map(|b| b.min.abs().max(b.max.abs()).length())
+        .fold(0.0, f32::max)
 }
 
 /// One clamp or the airlock: where it starts, its cross section and the
@@ -196,14 +206,12 @@ fn spawn_site(
 ) {
     let scene =
         |path: &'static str| WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path)));
-    let hull =
-        WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(hull_model(site.kind))));
     commands
         .spawn((
             DockModel { site: index },
             Transform::from_translation(site.position).with_rotation(site.rotation()),
             Visibility::Inherited,
-            hull,
+            LodModel::new(hull_models(site.kind), hull_radius(site.kind)),
         ))
         .with_children(|dock| {
             // A gate has one pair of doors for both of its lanes.
@@ -567,10 +575,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn every_dock_has_its_model() {
+    fn every_dock_has_all_levels_of_its_model() {
         let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
         for kind in DockKind::ALL {
-            assert!(runtime.join(hull_model(kind)).is_file(), "{kind:?}");
+            for path in hull_models(kind) {
+                assert!(runtime.join(&path).is_file(), "{path}");
+            }
+            assert!(hull_radius(kind) > 0.0, "{kind:?}");
         }
     }
 
