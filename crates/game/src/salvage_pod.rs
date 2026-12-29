@@ -6,6 +6,7 @@ use navpoint_simulation::{
 };
 
 use crate::AppScreen;
+use crate::lod::{SMALL_PART_RADIUS, attach_lods};
 use crate::thrusters::{PuffAssets, spawn_puff};
 
 const MODEL: &str = "escape_capsules/utility.escape_capsule.medium.lod0.glb";
@@ -46,12 +47,14 @@ pub(crate) fn sync_salvage_pod(
     };
     if models.is_empty() {
         if let Some(server) = server {
-            commands.spawn((
-                SalvagePodModel,
-                Transform::from_translation(pod.unit.position),
-                visibility,
-                WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(MODEL))),
-            ));
+            let model = commands
+                .spawn((
+                    SalvagePodModel,
+                    Transform::from_translation(pod.unit.position),
+                    visibility,
+                ))
+                .id();
+            attach_lods(&mut commands, &server, model, MODEL, SMALL_PART_RADIUS);
         }
         return;
     }

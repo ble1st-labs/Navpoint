@@ -354,7 +354,6 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 
 - Containerlieferung an Stationen: Das Frachtterminal zieht ein, lagert und gibt aus (§12.4). Verkauf und Gutschrift fehlen noch.
 - Einzelne Stationstürme lassen sich nicht zerstören, und eine Station bei `0` Trefferpunkten wird nicht repariert (§2.1).
-- Container und Rettungskapseln schalten ihre Detailstufe nicht um: Das Spiel lädt immer LOD0, obwohl LOD1 und LOD2 gebaut sind.
 - Der Ring des Habitats dreht sich noch nicht.
 - Kollisionsboxen bilden Ausleger und andere dünne Anbauten nicht ab.
 - Ohne NPC-Verkehr stehen die meisten Buchten leer.
@@ -363,7 +362,7 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 
 **Beschlossen:** Kleine Schiffe docken durch einen **Schlund** in den Stationskern, große an **Flügelkais**.
 
-**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Helling der Werft ist mit rund `158 × 86` kleiner als die geplanten `220 × 90`. Die Stationstürme (§2.1) sind gebaut. Die LOD-Umschaltung nach Kameraabstand ist eingebaut (LOD1 ab 4, LOD2 ab 8 Hüllradien, mindestens 25 u; zurück erst 10 % darunter); auf einem Gerät ist sie noch nicht geprüft.
+**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Helling der Werft ist mit rund `158 × 86` kleiner als die geplanten `220 × 90`. Die Stationstürme (§2.1) sind gebaut. Die LOD-Umschaltung nach Kameraabstand ist eingebaut (LOD1 ab 4, LOD2 ab 8 Hüllradien, mindestens 25 u; zurück erst 10 % darunter). Container und Rettungskapseln schalten ebenso um: kleine Container und Kapseln bei `180` und `360` u, große Container bei `360` und `720` u, damit die eigene Fracht in der Standardansicht in LOD0 bleibt. Auf einem Gerät ist die Umschaltung noch nicht geprüft.
 
 ### 11.1 Bauregeln
 

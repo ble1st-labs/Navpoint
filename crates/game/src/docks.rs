@@ -8,7 +8,11 @@ use navpoint_simulation::{
     ShipState, TestSector,
 };
 
-use crate::{AppScreen, hangar, lod::LodModel, settings_store::UserSettings};
+use crate::{
+    AppScreen, hangar,
+    lod::{LARGE_PART_RADIUS, LodModel, attach_lods},
+    settings_store::UserSettings,
+};
 
 const AMBOSS_HULL: &str = "construction_ships/ship.concept.01.werft";
 const CONTAINERS: [&str; 2] = [
@@ -276,11 +280,10 @@ fn spawn_site(
             match site.kind {
                 DockKind::Amboss => {
                     for (&berth, path) in AMBOSS_RIG.berths.iter().zip(CONTAINERS) {
-                        dock.spawn((
-                            Transform::from_translation(berth),
-                            Visibility::Inherited,
-                            scene(path),
-                        ));
+                        let model = dock
+                            .spawn((Transform::from_translation(berth), Visibility::Inherited))
+                            .id();
+                        attach_lods(dock.commands_mut(), server, model, path, LARGE_PART_RADIUS);
                     }
                 }
                 DockKind::Salvage => {

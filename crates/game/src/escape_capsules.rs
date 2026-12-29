@@ -9,6 +9,7 @@ use navpoint_simulation::EscapePodEjected;
 use crate::cargo_containers::CargoContainer;
 use crate::fleet_assets::FleetShipLodState;
 use crate::hangar::HangarDoor;
+use crate::lod::{SMALL_PART_RADIUS, attach_lods};
 use crate::miner_asset::MinerRuntimeAttached;
 use crate::model_catalog::{CatalogModelRoot, GeometryParameters, catalog_entries};
 use crate::models::CapsuleVisual;
@@ -206,13 +207,21 @@ pub(crate) fn attach_escape_capsules(
         }
         commands.entity(ship).insert(ShipCapsules);
         for capsule in slots {
-            commands.spawn((
-                ChildOf(ship),
-                DetachableCapsule(capsule),
-                docked_transform(&capsule),
-                Visibility::Inherited,
-                WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(capsule.path))),
-            ));
+            let model = commands
+                .spawn((
+                    ChildOf(ship),
+                    DetachableCapsule(capsule),
+                    docked_transform(&capsule),
+                    Visibility::Inherited,
+                ))
+                .id();
+            attach_lods(
+                &mut commands,
+                &server,
+                model,
+                capsule.path,
+                SMALL_PART_RADIUS,
+            );
         }
     }
 }
@@ -346,10 +355,12 @@ mod tests {
                 entry.id
             );
             for capsule in slots {
-                let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                    .join("../../assets/runtime")
-                    .join(capsule.path);
-                assert!(path.is_file(), "missing {}", path.display());
+                for level in 0..3 {
+                    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("../../assets/runtime")
+                        .join(capsule.path.replace(".lod0.", &format!(".lod{level}.")));
+                    assert!(path.is_file(), "missing {}", path.display());
+                }
             }
         }
     }

@@ -1,10 +1,11 @@
 //! Detailstufen nach Kameraabstand für Modelle mit drei GLBs (`design.md` §7):
-//! Stationen, Plattformen, Satelliten, Amboss und Schürfer.
+//! Stationen, Plattformen, Satelliten, Amboss, Schürfer, Container und
+//! Rettungskapseln.
 //!
 //! Geladen wird nur, was gebraucht wird.  Die bisherige Stufe bleibt sichtbar,
 //! bis die neue eingehängt ist, und wird dann entfernt.  Alles Bewegliche
 //! (Tore, Klammern, Türme, Projektoren, Container) sind eigene Entitäten
-//! außerhalb der GLBs und vom Wechsel nicht betroffen.
+//! außerhalb der GLBs und vom Wechsel des Rumpfs nicht betroffen.
 
 use bevy::{
     asset::AssetServer, gltf::GltfAssetLabel, prelude::*, world_serialization::WorldInstanceReady,
@@ -18,6 +19,31 @@ const ENTER: [f32; 2] = [4.0, 8.0];
 const HYSTERESIS: f32 = 0.1;
 /// Small satellites keep their detail up to a sensible distance.
 const MIN_RADIUS: f32 = 25.0;
+/// Radius used for small containers and capsules.  Larger than the models, so
+/// that the player's own stay at LOD0 in the default view.
+pub(crate) const SMALL_PART_RADIUS: f32 = 45.0;
+/// The same for large containers, whose carrier is filmed from further out.
+pub(crate) const LARGE_PART_RADIUS: f32 = 90.0;
+
+/// The three files of a model, named after its LOD0.
+fn levels(lod0: &str) -> [String; 3] {
+    [0, 1, 2].map(|level| lod0.replace(".lod0.", &format!(".lod{level}.")))
+}
+
+/// Give `entity` a model which follows the camera distance.  LOD0 is there at
+/// once, also where [`update_lods`] does not run (model viewer).
+pub(crate) fn attach_lods(
+    commands: &mut Commands,
+    server: &AssetServer,
+    entity: Entity,
+    lod0: &str,
+    radius: f32,
+) {
+    let visual = spawn_level(commands, server, entity, lod0, Visibility::Inherited);
+    commands
+        .entity(entity)
+        .insert(LodModel::showing(levels(lod0), radius, visual));
+}
 
 /// The level for a model of `radius` at `distance`, coming from `current`.
 pub(crate) fn level(distance: f32, current: usize, radius: f32) -> usize {
@@ -159,6 +185,48 @@ mod tests {
         assert_eq!(level(799.0, 2, radius), 2);
         assert_eq!(level(721.0, 2, radius), 2);
         assert_eq!(level(719.0, 2, radius), 1);
+    }
+
+    #[test]
+    fn small_parts_keep_their_detail_in_the_default_view() {
+        // The sector camera sits about 161 u from the ship, 290 u from a Holk.
+        assert_eq!(level(161.0, 0, SMALL_PART_RADIUS), 0);
+        assert_eq!(level(180.0, 0, SMALL_PART_RADIUS), 1);
+        assert_eq!(level(360.0, 0, SMALL_PART_RADIUS), 2);
+        assert_eq!(level(290.0, 0, LARGE_PART_RADIUS), 0);
+        assert_eq!(level(360.0, 0, LARGE_PART_RADIUS), 1);
+        assert_eq!(level(720.0, 0, LARGE_PART_RADIUS), 2);
+    }
+
+    #[test]
+    fn the_levels_are_named_after_lod0() {
+        assert_eq!(
+            levels("a/b.lod0.glb"),
+            ["a/b.lod0.glb", "a/b.lod1.glb", "a/b.lod2.glb"].map(String::from)
+        );
+    }
+
+    #[test]
+    fn an_attached_model_shows_lod0_without_an_update() {
+        let mut app = App::new();
+        app.add_plugins((TaskPoolPlugin::default(), AssetPlugin::default()))
+            .init_asset::<WorldAsset>();
+        let server = app.world().resource::<AssetServer>().clone();
+        let root = app.world_mut().spawn(Transform::default()).id();
+        attach_lods(
+            &mut app.world_mut().commands(),
+            &server,
+            root,
+            "a.lod0.glb",
+            SMALL_PART_RADIUS,
+        );
+        app.world_mut().flush();
+        let model = app.world().get::<LodModel>(root).unwrap();
+        let (0, visual) = model.shown.unwrap() else {
+            panic!("{:?}", model.shown);
+        };
+        assert!(app.world().get::<WorldAssetRoot>(visual).is_some());
+        assert_eq!(app.world().get::<ChildOf>(visual).unwrap().parent(), root);
     }
 
     #[test]

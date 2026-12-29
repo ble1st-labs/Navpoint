@@ -17,6 +17,7 @@ use navpoint_simulation::{
 
 use crate::AppScreen;
 use crate::fleet_assets::FleetShipLodState;
+use crate::lod::{LARGE_PART_RADIUS, SMALL_PART_RADIUS, attach_lods};
 use crate::miner_asset::MinerRuntimeAttached;
 use crate::model_catalog::CatalogModelRoot;
 use crate::scout_asset::ScoutRuntimeAttached;
@@ -35,6 +36,15 @@ fn rig_and_models(asset_id: &str) -> Option<(&'static ContainerRig, &'static [&'
         "ship.m2.hauler" => Some((&HAULER_RIG, &[RUST, LIGHT, RUST, LIGHT, RUST, LIGHT])),
         "ship.concept.01.werft" => Some((&AMBOSS_RIG, &[RUST, LIGHT])),
         _ => None,
+    }
+}
+
+/// Distance rule of a container model, see [`crate::lod`].
+pub(crate) fn container_radius(path: &str) -> f32 {
+    if path == SMALL {
+        SMALL_PART_RADIUS
+    } else {
+        LARGE_PART_RADIUS
     }
 }
 
@@ -114,17 +124,19 @@ pub(crate) fn attach_cargo_containers(
             continue;
         }
         for (berth, (&home, &path)) in rig.berths.iter().zip(models).enumerate() {
-            commands.spawn((
-                ChildOf(ship),
-                CargoContainer { berth, owner: ship },
-                Transform::from_translation(home),
-                if ejected {
-                    Visibility::Hidden
-                } else {
-                    Visibility::Inherited
-                },
-                WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path))),
-            ));
+            let model = commands
+                .spawn((
+                    ChildOf(ship),
+                    CargoContainer { berth, owner: ship },
+                    Transform::from_translation(home),
+                    if ejected {
+                        Visibility::Hidden
+                    } else {
+                        Visibility::Inherited
+                    },
+                ))
+                .id();
+            attach_lods(&mut commands, &server, model, path, container_radius(path));
         }
     }
 }
@@ -220,18 +232,25 @@ pub(crate) fn sync_sim_containers(world: &mut World) {
     let stations = sector.map_or_else(Vec::new, |sector| stations_in(world, sector));
     for (entity, container) in containers {
         let model = models.remove(&entity).unwrap_or_else(|| {
-            let mut model = world.spawn((
-                SimContainerModel(entity),
-                Transform::from_translation(container.unit.position),
-                Visibility::Hidden,
-            ));
+            let model = world
+                .spawn((
+                    SimContainerModel(entity),
+                    Transform::from_translation(container.unit.position),
+                    Visibility::Hidden,
+                ))
+                .id();
             if let Some(server) = &server {
                 let path = model_path(container.size, container.id);
-                model.insert(WorldAssetRoot(
-                    server.load(GltfAssetLabel::Scene(0).from_asset(path)),
-                ));
+                attach_lods(
+                    &mut world.commands(),
+                    server,
+                    model,
+                    path,
+                    container_radius(path),
+                );
+                world.flush();
             }
-            model.id()
+            model
         });
         let ship = container.link.ship().and_then(|ship| {
             let class = world.get::<ShipState>(ship)?.class.id;
@@ -726,10 +745,12 @@ mod tests {
             let (rig, models) = rig_and_models(id).expect("rig");
             assert_eq!(rig.berths.len(), models.len(), "{id}");
             for path in models {
-                let full = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                    .join("../../assets/runtime")
-                    .join(path);
-                assert!(full.is_file(), "missing container asset {}", full.display());
+                for level in 0..3 {
+                    let full = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("../../assets/runtime")
+                        .join(path.replace(".lod0.", &format!(".lod{level}.")));
+                    assert!(full.is_file(), "missing container asset {}", full.display());
+                }
             }
         }
     }
