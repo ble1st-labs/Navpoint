@@ -10,7 +10,6 @@ use navpoint_simulation::{
 use crate::{AppScreen, hangar, settings_store::UserSettings};
 
 const AMBOSS_HULL: &str = "construction_ships/ship.concept.01.werft.lod0.glb";
-const STATION_HULL: &str = "stations/station.salvage.lod0.glb";
 const CONTAINERS: [&str; 2] = [
     "m2_ships/cargo.container.m2.rust.lod0.glb",
     "m2_ships/cargo.container.m2.light.lod0.glb",
@@ -138,28 +137,10 @@ fn mouth(kind: DockKind, rest: Vec3) -> Mouth {
 }
 
 /// Path of the model of a dock, relative to `assets/runtime`.
-fn hull_model(kind: DockKind) -> &'static str {
-    match kind {
-        DockKind::Amboss => AMBOSS_HULL,
-        DockKind::Salvage => STATION_HULL,
-        DockKind::Trade => "stations/station.trade.lod0.glb",
-        DockKind::Refinery => "stations/station.refinery.lod0.glb",
-        DockKind::Industry => "stations/station.industry.lod0.glb",
-        DockKind::Depot => "stations/station.depot.lod0.glb",
-        DockKind::Habitat => "stations/station.habitat.lod0.glb",
-        DockKind::Guard => "stations/station.guard.lod0.glb",
-        DockKind::Headquarters => "stations/station.headquarters.lod0.glb",
-        DockKind::Farm => "stations/station.farm.lod0.glb",
-        DockKind::Outfitter => "stations/station.outfitter.lod0.glb",
-        DockKind::Exchange => "stations/station.exchange.lod0.glb",
-        DockKind::SectorHq => "stations/station.sector_hq.lod0.glb",
-        DockKind::Research => "stations/station.research.lod0.glb",
-        DockKind::PlatformLight => "stations/station.platform_light.lod0.glb",
-        DockKind::PlatformMedium => "stations/station.platform_medium.lod0.glb",
-        DockKind::PlatformHeavy => "stations/station.platform_heavy.lod0.glb",
-        DockKind::SatelliteRelay => "stations/station.satellite_relay.lod0.glb",
-        DockKind::SatelliteSurvey => "stations/station.satellite_survey.lod0.glb",
-        DockKind::SatelliteBeacon => "stations/station.satellite_beacon.lod0.glb",
+fn hull_model(kind: DockKind) -> String {
+    match kind.asset_key() {
+        Some(key) => format!("stations/station.{key}.lod0.glb"),
+        None => AMBOSS_HULL.to_string(),
     }
 }
 
@@ -208,13 +189,14 @@ fn spawn_site(
 ) {
     let scene =
         |path: &'static str| WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path)));
-    let hull = hull_model(site.kind);
+    let hull =
+        WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(hull_model(site.kind))));
     commands
         .spawn((
             DockModel { site: index },
             Transform::from_translation(site.position).with_rotation(site.rotation()),
             Visibility::Inherited,
-            scene(hull),
+            hull,
         ))
         .with_children(|dock| {
             for berth in site.kind.berths() {

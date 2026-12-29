@@ -20,6 +20,7 @@ pub mod showroom;
 mod showroom_data;
 pub mod state;
 mod station_data;
+pub mod station_layout;
 pub mod station_modules;
 pub mod turrets;
 pub mod weapon_geometry;
@@ -40,14 +41,13 @@ pub use freight::*;
 pub use hardpoints::*;
 pub use mining::*;
 pub use modules::*;
-pub use pod_beam::{
-    POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS, PodBeams, station_projectors,
-};
+pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS, PodBeams};
 pub use salvage::{SalvagePod, SalvageRequestQueue, queue_salvage_toggle, spawn_salvage_pod};
 pub use sectors::*;
 pub use shields::*;
 pub use showroom::*;
 pub use state::*;
+pub use station_layout::*;
 pub use station_modules::*;
 pub use turrets::*;
 pub use weapon_geometry::*;

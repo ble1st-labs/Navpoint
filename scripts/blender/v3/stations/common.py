@@ -1,33 +1,164 @@
-"""Shared parts of the stations (docs/station-design.md).
+"""Shared parts of the stations (docs/station-design.md §11 and §12).
 
 A station module `stations/<key>.py` holds `ACCENT`, a pure-data `LAYOUT` and
 `build(s)`, which calls `assemble(s, LAYOUT, body)`.  `body(s)` models only what
-makes the station special; bays, arms, turret sockets, container racks,
-projectors and collision boxes come from here, so that the game can dock at them.
-This module must stay importable without Blender (the layout is exported to Rust).
+makes the station special; gate, quays, freight fork, turret sockets, emitters
+and the collision boxes of all these come from here, so that the game can use
+them.  The module must stay importable without Blender (the layout is exported
+to Rust); import `bpy`, `bmesh` or `mathutils` inside functions only.
 
-Coordinates are +Y up, -Z forward (the bay side), +X right.
+Coordinates are +Y up, -Z forward (the gate side), +X right, all in station
+space and world units.  The game draws the gate leaves, clamps, airlock,
+containers and turrets; do not model them.
 
-LAYOUT keys:
-  decks       [(cx, yc, face_z)]  two level bays at cx +- 26, opening 30 x 9,
-                                  depth 34, the deck is 104 x 16 x 40
-  arms        [{"x0", "x1", "y", "z"}]  dock arm along X from x0 (core) to x1
-                                  (tip); |x1 - x0| >= 165, a liner arm >= 210
-  turrets     [("S"|"M"|"L", x, y, z)]  y >= 0 faces up, y < 0 faces down
-  containers  [(x, y, z, yaw_degrees)]  centre of a visible cargo slot,
-                                  container 11.6 x 12.3 x 24 (long axis Z)
-  projectors  [(x, y, z, (fx, fy, fz))]  tractor projector, facing an axis
-  hull        [((minx, miny, minz), (maxx, maxy, maxz))]  collision boxes of
-                                  the body; decks and arms are added here
+Check one station without Blender (writes nothing, safe to run in parallel):
+
+    PYTHONDONTWRITEBYTECODE=1 python3 scripts/blender/export_station_layouts.py --check <key>
+
+Build one station (geometry keep-outs and triangle budgets are checked here):
+
+    PYTHONDONTWRITEBYTECODE=1 blender --background --factory-startup \\
+        --python scripts/blender/v3/build_ships.py -- --ship station_<key> [--no-previews]
+
+A station is *converted* as soon as its LAYOUT has any of `gate`, `bays`,
+`quays`, `terminal`, `reserve`.  Converted stations fail on exceeded triangle
+budgets (LOD0 16000, LOD1 7000, LOD2 2500) and on every check; the old keys
+`decks`, `arms`, `containers` are then not allowed.  A satellite opts in with
+`"bays": 0`.
+
+LAYOUT keys (all optional except `hull`)
+----------------------------------------
+    "gate": (cx, cy, face_z)
+        Schlund: opening 62 x 13 centred (cx, cy) in the front face at face_z,
+        40 deep, two lanes at cx +- 15.5.  Built here: a solid gate block
+        (|x-cx| <= 51, |y-cy| <= 10, z face_z .. face_z+40, back wall to
+        face_z+44) with an accent frame 1.5 proud of face_z, lane lines,
+        numbers, stripes and lamps.  Keep your own front faces at z >= face_z
+        + 0.5 (or behind the block), else they z-fight with it, and carve your
+        hull where it would fill the tunnel (`carve_gate`).  Its hit boxes are
+        added automatically.
+    "bays": 4
+        Capacity behind the gate (HUD only).
+    "quays": [{"x0": 40.0, "x1": 250.0, "y": 0.0, "z": 10.0}]
+        Fluegelkai: flat tapering wing from the hull flank x0 to the tip x1
+        (|x1-x0| >= 150, typically 200-250), straight rear edge at z with an
+        edge rail; ships park behind it (+Z).  Optional "chord" (root chord,
+        default 46), "tip" (tip chord, 16), "thick" (root half thickness, 3.5).
+        The wing runs from z-chord to z; your hull must not reach behind z
+        outside x0.  Two quays on the same side need >= 60 height spacing.
+        Hit boxes are added.  Quay order gives the names "Kai 1", "Kai 2", ...
+    "terminal": {"at": (x, y, z), "field": "large"|"small"|"holder",
+                 "cells": [(x, y, style)], "emitters": 1..4}
+        Freight fork at the stern.  `at` is the centre of the open face of the
+        cell wall; booms run along +Z.  Field (width x height, length):
+        large 150 x 40, 100; small 60 x 40, 40; holder 40 x 30, 30 (no booms,
+        no boom emitters).  Cells are 14 x 14 x 26 from z-26 to z, pitch 15,
+        cell x/y are absolute station coordinates (`cell_grid` helps); they
+        may exceed the field height (several rows), but must fit between the
+        booms.  Styles "comb" (accent rim), "tipper" (ore), "tap" (cyan),
+        "cold" (white), "armored" (dark), "holder" (open cradle).
+        `emitters` is how many containers the station holds at once.
+        Built here: cells, booms, beams from the cell block to the booms, six
+        boom emitters (large/small).  Hit boxes: booms, beams and an outer
+        shell around every block of adjacent cells.  Your body leaves the
+        cells empty and ENDS AT z-26 behind them.
+    "turrets": [("S"|"M"|"L", x, y, z)]
+        Socket only (radius 3 / 4.5 / 7).  y >= 0 faces up, y < 0 faces down.
+        The gun sits 2.4 / 3.6 / 5.6 beyond the socket and must be outside
+        every hit box.  `quay_turret(quay)` places one on a quay tip.
+    "projectors": [(x, y, z, (fx, fy, fz))]
+        Tractor emitters ALL AROUND the station; facing is a unit axis.  The
+        position lies on a surface (socket and lens are built from there
+        outwards) and must be outside every hit box; put it 0.2 off the box.
+    "hull": [((minx, miny, minz), (maxx, maxy, maxz))]
+        Hit boxes of the body only; tight, several.  They must not fill the
+        gate tunnel, quay berths, terminal field or cells.
+    "reserve": [((minx, miny, minz), (maxx, maxy, maxz))]
+        Extra volumes the body must keep free.
+
+Keep-outs (geometry and hit boxes are refused inside them)
+----------------------------------------------------------
+    gate corridor   x cx+-30.8, y cy+-6.3, z face-70 .. face+39.5
+    gate leaves     x cx+-47,   y cy+-6.4, z face-3 .. face
+    quay            x x0 .. x0+-280, y+-26, z .. z+140
+    terminal field  x at+-W/2,  y at+-H/2, z at .. at+L+30
+    cell            x+-6.3, y+-6.4, z at-25.5 .. at+22
+    reserve         as given
+Gate, quays and terminal keep-outs must not intersect each other (so a quay
+whose berth reaches over a large terminal needs 46 more height than it).
+
+Export checks on top (`--check`)
+--------------------------------
+Every berth (both gate lanes; every quay for Miner, Hauler, Standard) has its
+approach point outside all hit boxes and a free straight line to the rest
+position; every cell centre and mouth is seen by an emitter (free line, in
+front of its facing); at least 95 % of 200 directions around the station are
+seen by an emitter; no emitter and no gun inside a hit box.
+
+Helpers for bodies
+------------------
+    s.box(name, centre, size, paint)            s.cyl(name, centre, radius, depth,
+    s.loft(name, sections, paint)                     paint, axis, segments, radius_top)
+    s.plate(name, xz_points, y, thickness, paint)
+    s.between(name, start, end, radius, paint)  s.quad(name, corners, paint)
+    s.mesh(name, vertices, faces, paint)        faces wound CCW seen from outside
+    s.lod  "LOD0" | "LOD1" | "LOD2"             LOD2 <= 2500 triangles in total
+    paints: "hull", "second", "dark", "glass", "canopy", "ore", "warn",
+            "accent", "window" (warm light), "engine" (cyan light); add own
+            colours with s.paint["name"] = "#RRGGBB"
+    decal(s, name, centre, size, facing, paint)  flat 2-triangle rectangle:
+            light slits, stripes; put it 0.02 off the surface
+    carve(s, [parts], cutter)   boolean cut of the object `cutter` out of parts
+    carve_gate(s, LAYOUT, *parts)   cut the gate tunnel out of lofted hulls
+    quay_section(quay, x)   -> (half thickness, front z) of the wing at x
+    quay_turret(quay, "S")  -> turret tuple on the tip, facing away from y = 0
+    cell_grid(x, y, columns, rows, style)  -> cells of one block centred (x, y)
+
+Old keys of stations not yet converted: `decks` [(cx, yc, face_z)], `arms`
+[{"x0", "x1", "y", "z"}], `containers` [(x, y, z, yaw_degrees)].  `legacy`
+and `berths` are only for the salvage station until it is rebuilt.
 """
 import math
 
+# Old bays and dock arms.
 BAY_DX, BAY_W, BAY_H, BAY_DEPTH = 26.0, 30.0, 9.0, 34.0
 DECK_W, DECK_H, DECK_D = 104.0, 16.0, 40.0
 ARM_RADIUS, SHIP_OFFSET, ARM_REACH = 5.5, 36.0, 96.0
 TURRET_RADIUS = {"S": 3.0, "M": 4.5, "L": 7.0}
+# Height of the gun above its socket.
+TURRET_LIFT = {"S": 2.4, "M": 3.6, "L": 5.6}
+
+# Schlund: opening, depth and lane offset; the berth positions in it.
+GATE_W, GATE_H, GATE_DEPTH, GATE_LANE = 62.0, 13.0, 40.0, 15.5
+GATE_APPROACH, GATE_REST, GATE_DROP = 60.0, 18.0, 0.8
+# Half width and half height of the solid gate block, depth of its back wall.
+GATE_HALF, GATE_RISE, GATE_BACK = 51.0, 10.0, 4.0
+
+# Fluegelkai.
+QUAY_MIN_LENGTH, QUAY_SPACING = 150.0, 60.0
+QUAY_CHORD, QUAY_TIP, QUAY_THICK, QUAY_TIP_THICK = 46.0, 16.0, 3.5, 1.5
+# (stern, bow, half width, flank) of the ships that dock at a quay.
+SHIP_SIZES = {"Miner": (58.0, 52.0, 17.0, 16.0), "Hauler": (87.0, 86.0, 30.0, 15.0),
+              "Standard": (16.0, 14.0, 14.0, 5.0), "Scout": (14.0, 15.0, 13.0, 3.0)}
+
+# Freight terminal: (width, height, length) of the field.
+FIELDS = {"large": (150.0, 40.0, 100.0), "small": (60.0, 40.0, 40.0), "holder": (40.0, 30.0, 30.0)}
+CELL_SIZE, CELL_DEPTH, CELL_PITCH, CELL_WALL = 14.0, 26.0, 15.0, 0.55
+# A container waits this far in front of the face before it is pushed in.
+CELL_MOUTH = 10.0
+CELL_PAINT = {"comb": "accent", "tipper": "ore", "tap": "canopy", "cold": "hull", "armored": "dark",
+              "holder": "accent"}
+
+BUDGETS = {"LOD0": 16000, "LOD1": 7000, "LOD2": 2500}
+NEW_KEYS = ("gate", "bays", "quays", "terminal", "reserve")
+
 # Segments of a seven-segment digit: a top, b c right, d bottom, e f left, g mid.
 DIGITS = {1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg"}
+
+
+# ------------------------------------------------------------------------- data
+def converted(layout):
+    return any(key in layout for key in NEW_KEYS)
 
 
 def arm_berth(arm):
@@ -36,8 +167,184 @@ def arm_berth(arm):
     return sign, arm["x0"] + sign * ARM_REACH
 
 
+def quay_sign(quay):
+    return 1.0 if quay["x1"] > quay["x0"] else -1.0
+
+
+def quay_section(quay, x):
+    """(half thickness, front z) of the wing at station x."""
+    along = min(max((x - quay["x0"]) / (quay["x1"] - quay["x0"]), 0.0), 1.0)
+    chord, thick = quay.get("chord", QUAY_CHORD), quay.get("thick", QUAY_THICK)
+    chord += (quay.get("tip", QUAY_TIP) - chord) * along
+    thick += (QUAY_TIP_THICK - thick) * along
+    return thick, quay["z"] - chord
+
+
+def quay_turret(quay, size="S", below=None, inset=10.0):
+    """A turret on the tip of a quay, above or (below the mid plane) under it."""
+    below = quay["y"] < 0.0 if below is None else below
+    x = quay["x1"] - quay_sign(quay) * inset
+    half, front = quay_section(quay, x)
+    y = quay["y"] - half - 0.3 if below else quay["y"] + half + 0.3
+    if (y < 0.0) != below:
+        raise ValueError(f"a turret at y={y:.1f} faces {'down' if y < 0 else 'up'}, not away from {quay}")
+    return (size, x, round(y, 3), round((front + quay["z"]) / 2.0, 3))
+
+
+def quay_berth(quay, ship):
+    """(approach, rest) of a ship of `SHIP_SIZES` behind a quay."""
+    stern, _, half_width, _ = SHIP_SIZES[ship]
+    rest = (quay["x0"] + quay_sign(quay) * (6.0 + stern), quay["y"], quay["z"] + 4.0 + half_width)
+    return (rest[0], rest[1], rest[2] + 64.0), rest
+
+
+def cell_grid(x, y, columns, rows, style, pitch=CELL_PITCH):
+    """Cells of one block centred at (x, y)."""
+    return [(x + (column - (columns - 1) / 2.0) * pitch, y + (row - (rows - 1) / 2.0) * pitch, style)
+            for row in range(rows) for column in range(columns)]
+
+
+def _span(a, b):
+    return (min(a, b), max(a, b))
+
+
+def gate_parts(gate):
+    """(name, low, high, paint) of the boxes of a gate."""
+    cx, cy, face = gate
+    half, rise, width, height = GATE_HALF, GATE_RISE, GATE_W / 2.0, GATE_H / 2.0
+    end, front = face + GATE_DEPTH, face - 1.5
+    parts = [("GateSlab", (cx - width, cy - rise, face), (cx + width, cy - height, end), "second"),
+             ("GateSlab", (cx - width, cy + height, face), (cx + width, cy + rise, end), "second"),
+             ("GateBack", (cx - width, cy - height, end), (cx + width, cy + height, end + GATE_BACK), "dark"),
+             # The frame stands proud of the face, clear of the sliding leaves.
+             ("GateLintel", (cx - 47.2, cy + 6.6, front), (cx + 47.2, cy + rise, face), "accent"),
+             ("GateSill", (cx - 47.2, cy - rise, front), (cx + 47.2, cy - 6.6, face), "accent")]
+    for side in (-1.0, 1.0):
+        x0, x1 = _span(cx + side * width, cx + side * half)
+        parts.append(("GateShoulder", (x0, cy - rise, face), (x1, cy + rise, end), "second"))
+        x0, x1 = _span(cx + side * 47.2, cx + side * half)
+        parts.append(("GatePost", (x0, cy - rise, front), (x1, cy + rise, face), "accent"))
+    return parts
+
+
+def quay_boxes(quay):
+    """Three stepped hit boxes along the tapering wing."""
+    x0, x1, y = quay["x0"], quay["x1"], quay["y"]
+    boxes = []
+    for step in range(3):
+        a, b = x0 + (x1 - x0) * step / 3.0, x0 + (x1 - x0) * (step + 1) / 3.0
+        half, front = quay_section(quay, a)
+        half = max(half, 2.0)  # the edge rail
+        low, high = _span(a, b)
+        boxes.append(((low, y - half, front), (high, y + half, quay["z"])))
+    return boxes
+
+
+def cell_blocks(cells):
+    """Groups of adjacent cells."""
+    blocks = []
+    for cell in cells:
+        near = [block for block in blocks
+                if any(abs(cell[0] - o[0]) <= 16.0 and abs(cell[1] - o[1]) <= 16.0 for o in block)]
+        merged = [cell]
+        for block in near:
+            merged += block
+            blocks.remove(block)
+        blocks.append(merged)
+    return blocks
+
+
+def cell_boxes(terminal):
+    """Hit boxes of the cell wall: an outer shell around every block, so that
+    the open faces stay free; a floor under every holder."""
+    face, half = terminal["at"][2], CELL_SIZE / 2.0
+    back, boxes = face - CELL_DEPTH, []
+    cells = [cell for cell in terminal["cells"] if cell[2] != "holder"]
+    for block in cell_blocks(cells):
+        x0, x1 = min(c[0] for c in block) - half, max(c[0] for c in block) + half
+        y0, y1 = min(c[1] for c in block) - half, max(c[1] for c in block) + half
+        boxes += [((x0, y0, back), (x1, y0 + CELL_WALL, face)), ((x0, y1 - CELL_WALL, back), (x1, y1, face)),
+                  ((x0, y0, back), (x0 + CELL_WALL, y1, face)), ((x1 - CELL_WALL, y0, back), (x1, y1, face))]
+    boxes += [((x - half, y - half, back), (x + half, y - half + CELL_WALL, face))
+              for x, y, style in terminal["cells"] if style == "holder"]
+    return boxes
+
+
+def boom_parts(terminal):
+    """(name, low, high, paint) of the booms and the beams that carry them."""
+    if terminal["field"] == "holder":
+        return []
+    x, y, z = terminal["at"]
+    width, _, length = FIELDS[terminal["field"]]
+    cells, half, back = terminal["cells"], width / 2.0, z - CELL_DEPTH
+    low = min(c[1] for c in cells) - CELL_SIZE / 2.0
+    high = max(c[1] for c in cells) + CELL_SIZE / 2.0
+    beam = min(max(y, low + 2.5), high - 2.5)
+    parts = []
+    for side in (-1.0, 1.0):
+        def part(name, near, far, y0, y1, z0, z1, paint):
+            x0, x1 = _span(x + side * near, x + side * far)
+            parts.append((name, (x0, y0, z0), (x1, y1, z1), paint))
+
+        part("BoomArm", half + 1.5, half + 5.5, y - 3.5, y + 3.5, back, z + length - 6.0, "second")
+        part("BoomHead", half + 1.0, half + 6.5, y - 6.0, y + 6.0, z + length - 6.0, z + length, "accent")
+        part("BoomRoot", half + 1.0, half + 6.5, min(y - 6.0, beam - 3.0), max(y + 6.0, beam + 3.0),
+             back, back + 8.0, "hull")
+        edge = max(side * (c[0] - x) for c in cells) + CELL_SIZE / 2.0
+        if edge < half + 1.4:
+            part("BoomBeam", edge, half + 1.5, beam - 2.5, beam + 2.5, back, back + 5.0, "second")
+    return parts
+
+
+def terminal_emitters(terminal):
+    """(position, facing, mount depth) of the boom emitters."""
+    if terminal["field"] == "holder":
+        return []
+    x, y, z = terminal["at"]
+    width, _, length = FIELDS[terminal["field"]]
+    result = []
+    for side in (-1.0, 1.0):
+        inward = (-side, 0.0, 0.0)
+        near, outer = x + side * (width / 2.0 + 0.3), x + side * (width / 2.0 + 3.0)
+        result += [((near, y, z + length - 3.0), inward, 0.7),  # inner face of the head
+                   ((near, y, z + 3.0), inward, 1.2),  # on the arm at its root
+                   ((outer, y + 4.8, z + length - 6.4), (0.0, 0.0, -1.0), 0.4)]  # into the cells
+    return result
+
+
+def emitters(layout):
+    """(position, facing) of all tractor emitters."""
+    result = [((x, y, z), facing) for x, y, z, facing in layout.get("projectors", [])]
+    if "terminal" in layout:
+        result += [(position, facing) for position, facing, _ in terminal_emitters(layout["terminal"])]
+    return result
+
+
+def added_hull(layout):
+    """Hit boxes of the parts built here."""
+    boxes = [((cx - 52.0, yc - 8.0, face), (cx + 52.0, yc + 8.0, face + DECK_D))
+             for cx, yc, face in layout.get("decks", [])]
+    boxes += [((min(a["x0"], a["x1"]), a["y"] - 6.0, a["z"] - 6.0), (max(a["x0"], a["x1"]), a["y"] + 6.0, a["z"] + 6.0))
+              for a in layout.get("arms", [])]
+    if "gate" in layout:
+        boxes += [(low, high) for name, low, high, _ in gate_parts(layout["gate"])
+                  if name in ("GateSlab", "GateBack", "GateShoulder")]
+    for quay in layout.get("quays", []):
+        boxes += quay_boxes(quay)
+    if "terminal" in layout:
+        boxes += [(low, high) for _, low, high, _ in boom_parts(layout["terminal"])]
+        boxes += cell_boxes(layout["terminal"])
+    return boxes
+
+
+def hull_boxes(layout):
+    """All hit boxes `(min, max)` of a station."""
+    boxes = list(layout.get("hull", []))
+    return boxes if layout.get("legacy") else boxes + added_hull(layout)
+
+
 def keep_outs(layout):
-    """Volumes that must stay empty: bay corridors and the berths at the arms."""
+    """Volumes that must stay empty, as `(name, low, high)`."""
     boxes = []
     for cx, yc, face in layout.get("decks", []):
         for x in (cx - BAY_DX, cx + BAY_DX):
@@ -46,6 +353,25 @@ def keep_outs(layout):
         _, x = arm_berth(arm)
         boxes.append(("arm berth", (x - 90.0, arm["y"] - 16.0, arm["z"] + 7.0),
                       (x + 90.0, arm["y"] + 16.0, arm["z"] + 130.0)))
+    if "gate" in layout:
+        cx, cy, face = layout["gate"]
+        boxes.append(("gate corridor", (cx - 30.8, cy - 6.3, face - 70.0), (cx + 30.8, cy + 6.3, face + 39.5)))
+        boxes.append(("gate leaves", (cx - 47.0, cy - 6.4, face - 3.0), (cx + 47.0, cy + 6.4, face)))
+    for number, quay in enumerate(layout.get("quays", []), 1):
+        low, high = _span(quay["x0"], quay["x0"] + quay_sign(quay) * 280.0)
+        boxes.append((f"quay {number}", (low, quay["y"] - 26.0, quay["z"]),
+                      (high, quay["y"] + 26.0, quay["z"] + 140.0)))
+    if "terminal" in layout:
+        terminal = layout["terminal"]
+        x, y, z = terminal["at"]
+        width, height, length = FIELDS[terminal["field"]]
+        boxes.append(("terminal field", (x - width / 2, y - height / 2, z),
+                      (x + width / 2, y + height / 2, z + length + 30.0)))
+        for number, (cx, cy, _) in enumerate(terminal["cells"], 1):
+            boxes.append((f"terminal cell {number}", (cx - 6.3, cy - 6.4, z - CELL_DEPTH + 0.5),
+                          (cx + 6.3, cy + 6.4, z + 22.0)))
+    for number, (low, high) in enumerate(layout.get("reserve", []), 1):
+        boxes.append((f"reserve {number}", low, high))
     return boxes
 
 
@@ -54,6 +380,299 @@ def overlaps(low, high, box):
     return all(low[i] < b[i] - 0.05 and high[i] > a[i] + 0.05 for i in range(3))
 
 
+def validate(layout):
+    """Problems of the LAYOUT data itself."""
+    problems = []
+    if converted(layout):
+        problems += [f"'{key}' is an old key, remove it from a converted station"
+                     for key in ("decks", "arms", "containers") if layout.get(key)]
+    problems += [f"arm shorter than 165: {arm}" for arm in layout.get("arms", [])
+                 if abs(arm["x1"] - arm["x0"]) < 165.0]
+    quays = layout.get("quays", [])
+    for number, quay in enumerate(quays, 1):
+        if abs(quay["x1"] - quay["x0"]) < QUAY_MIN_LENGTH:
+            problems.append(f"quay {number} is shorter than {QUAY_MIN_LENGTH:g}")
+        for other_number, other in enumerate(quays[number:], number + 1):
+            if quay_sign(quay) == quay_sign(other) and abs(quay["y"] - other["y"]) < QUAY_SPACING:
+                problems.append(f"quays {number} and {other_number} need {QUAY_SPACING:g} height spacing")
+    terminal = layout.get("terminal")
+    if terminal:
+        cells = terminal["cells"]
+        if terminal["field"] not in FIELDS:
+            return problems + [f"unknown terminal field {terminal['field']!r}"]
+        if not cells:
+            problems.append("a terminal needs at least one cell")
+        if terminal["emitters"] not in (1, 2, 3, 4):
+            problems.append("terminal emitters must be 1..4")
+        problems += [f"unknown cell style {c[2]!r}" for c in cells if c[2] not in CELL_PAINT]
+        problems += [f"cells {a[:2]} and {b[:2]} overlap" for i, a in enumerate(cells) for b in cells[i + 1:]
+                     if abs(a[0] - b[0]) < CELL_SIZE - 0.01 and abs(a[1] - b[1]) < CELL_SIZE - 0.01]
+    problems += [f"unknown turret size {t[0]!r}" for t in layout.get("turrets", []) if t[0] not in TURRET_RADIUS]
+    if not layout.get("legacy"):
+        problems += [f"projector at {(x, y, z)}: facing {f} is not a unit axis"
+                     for x, y, z, f in layout.get("projectors", []) if sorted(abs(v) for v in f) != [0, 0, 1]]
+
+    def group(name):
+        head = name.split(" ")[0]
+        return name if head == "quay" else head
+
+    if converted(layout):
+        boxes = [box for box in keep_outs(layout) if not box[0].startswith("reserve")]
+        clashes = {(group(a[0]), group(b[0])) for i, a in enumerate(boxes) for b in boxes[i + 1:]
+                   if group(a[0]) != group(b[0]) and overlaps(a[1], a[2], b)}
+        problems += [f"the keep-outs of {a} and {b} intersect" for a, b in sorted(clashes)]
+    return problems
+
+
+# --------------------------------------------------------------------- builders
+def _box(s, name, low, high, paint):
+    return s.box(name, tuple((a + b) / 2 for a, b in zip(low, high)), tuple(b - a for a, b in zip(low, high)), paint)
+
+
+def decal(s, name, centre, size, facing, paint):
+    """A flat rectangle (two triangles), visible from where the unit axis
+    `facing` points to.  `size` is along x, y, z; the value along `facing` is
+    ignored."""
+    axis = next(i for i in range(3) if facing[i])
+    u, v = {0: (1, 2), 1: (2, 0), 2: (0, 1)}[axis]
+    if facing[axis] < 0:
+        u, v = v, u
+    corners = []
+    for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        point = list(centre)
+        point[u] += a * size[u] / 2
+        point[v] += b * size[v] / 2
+        corners.append(tuple(point))
+    s.quad(name, corners, paint)
+
+
+def _level(s, name, corners, up, paint):
+    """A quad on a top (up=1) or bottom (up=-1) surface, in either order."""
+    a, b, c = corners[:3]
+    normal = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
+    s.quad(name, corners if (normal > 0) == (up > 0) else corners[::-1], paint)
+
+
+def carve(s, parts, cutter):
+    """Cut the object `cutter` out of the `parts` (exact boolean) and remove it."""
+    import bpy
+    bpy.context.view_layer.update()
+    for part in parts:
+        modifier = part.modifiers.new("Carve", "BOOLEAN")
+        modifier.operation = "DIFFERENCE"
+        modifier.solver = "EXACT"
+        modifier.object = cutter
+        part.modifiers.move(len(part.modifiers) - 1, 0)
+        bpy.context.view_layer.objects.active = part
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+    bpy.data.objects.remove(cutter)
+
+
+def carve_gate(s, layout, *parts):
+    """Cut the gate tunnel (and its front opening) out of `parts`."""
+    cx, cy, face = layout["gate"]
+    carve(s, parts, _box(s, "Cutter", (cx - 31.15, cy - 6.65, face - 2.0),
+                         (cx + 31.15, cy + 6.65, face + GATE_DEPTH + 0.5), "dark"))
+
+
+def _front_digit(s, number, x, y, z):
+    """A bay number on a front face.  Seen from the front +X is on the left."""
+    bars = {"a": (0.0, 1.44, 2.88, 0.36), "g": (0.0, 0.0, 2.88, 0.36), "d": (0.0, -1.44, 2.88, 0.36),
+            "f": (1.2, 0.72, 0.72, 1.44), "e": (1.2, -0.72, 0.72, 1.44),
+            "b": (-1.2, 0.72, 0.72, 1.44), "c": (-1.2, -0.72, 0.72, 1.44)}
+    for key in DIGITS[number]:
+        dx, dy, w, h = bars[key]
+        decal(s, "Digit", (x + dx, y + dy, z), (w, h, 0.0), (0, 0, -1), "window")
+
+
+def gate(s, layout_gate):
+    """The Schlund (LAYOUT["gate"]); `assemble` calls it."""
+    cx, cy, face = layout_gate
+    for name, low, high, paint in gate_parts(layout_gate):
+        _box(s, name, low, high, paint)
+    front, ahead = face - 1.52, (0, 0, -1)
+    if s.lod == "LOD2":
+        for side in (-1, 1):
+            decal(s, "GateLamp", (cx + side * 49.1, cy, front), (1.8, 12.0, 0.0), ahead, "engine")
+        return
+    floor, roof, depth = cy - GATE_H / 2 + 0.02, cy + GATE_H / 2 - 0.02, face + GATE_DEPTH / 2
+    for side in (-1, 1):
+        lane = cx + side * GATE_LANE
+        decal(s, "LaneFloor", (lane, floor, depth), (0.8, 0.0, 38.0), (0, 1, 0), "accent")
+        decal(s, "LaneRoof", (lane, roof, depth), (0.8, 0.0, 38.0), (0, -1, 0), "engine")
+        for dy in (-5.0, 0.0, 5.0):
+            decal(s, "GateLamp", (cx + side * 49.1, cy + dy, front), (1.8, 1.8, 0.0), ahead, "engine")
+    decal(s, "LaneDivider", (cx, floor, depth), (0.5, 0.0, 40.0), (0, 1, 0), "warn")
+    for i in range(22):
+        decal(s, "Stripe", (cx - 42.0 + i * 4.0, cy - 8.3, front), (4.0, 1.4, 0.0), ahead,
+              "warn" if i % 2 == 0 else "dark")
+    # Lane +x is bay 1.
+    for number, side in ((1, 1), (2, -1)):
+        _front_digit(s, number, cx + side * GATE_LANE, cy + 8.3, front)
+    if s.lod != "LOD0":
+        return
+    for side in (-1, 1):
+        for z in (8.0, 18.0, 28.0, 36.0):
+            decal(s, "TunnelLamp", (cx + side * (GATE_W / 2 - 0.02), cy + 2.0, face + z), (0.0, 0.6, 3.0),
+                  (-side, 0, 0), "window")
+        decal(s, "BackSlit", (cx + side * GATE_LANE, cy + 3.5, face + GATE_DEPTH - 0.02), (12.0, 0.5, 0.0),
+              ahead, "window")
+
+
+def quay(s, data):
+    """One Fluegelkai (an entry of LAYOUT["quays"]); `assemble` calls it."""
+    x0, x1, y, z = data["x0"], data["x1"], data["y"], data["z"]
+    sign, length = quay_sign(data), abs(x1 - x0)
+    (h0, f0), (h1, f1) = quay_section(data, x0), quay_section(data, x1)
+    vertices = [(x0, y - h0, f0), (x0, y + h0, f0), (x0, y + h0, z), (x0, y - h0, z),
+                (x1, y - h1, f1), (x1, y + h1, f1), (x1, y + h1, z), (x1, y - h1, z)]
+    faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 4, 7, 3), (1, 2, 6, 5), (0, 1, 5, 4), (3, 7, 6, 2)]
+    if sign < 0:  # mirrored along x: turn every face around
+        faces = [face[::-1] for face in faces]
+    s.mesh("QuayWing", vertices, faces, "hull")
+    low, high = _span(x0, x1)
+    _box(s, "QuayRail", (low, y - 2.0, z - 1.2), (high, y + 2.0, z), "accent")
+    low, high = _span(x1 - sign * 5.0, x1)
+    _box(s, "QuayTip", (low, y - 2.4, f1), (high, y + 2.4, z), "second")
+    pitch = {"LOD0": 12.0, "LOD1": 30.0, "LOD2": 70.0}[s.lod]
+    offset = 8.0
+    while offset < length - 6.0:
+        decal(s, "QuayLight", (x0 + sign * offset, y, z + 0.02), (1.8, 0.7, 0.0), (0, 0, 1), "engine")
+        offset += pitch
+    if s.lod == "LOD2":
+        return
+    # A stripe near the front edge, above and below; walkway lights on LOD0.
+    a, b = x0 + sign * 4.0, x1 - sign * 16.0
+    for up in (1, -1):
+        def at(x, share, lift):
+            half, front = quay_section(data, x)
+            return (x, y + up * (half + lift), front + (z - front) * share)
+
+        _level(s, "QuayStripe", [at(a, 0.08, 0.03), at(a, 0.16, 0.03), at(b, 0.16, 0.03), at(b, 0.08, 0.03)],
+               up, "accent")
+        if s.lod == "LOD0":
+            offset = 16.0
+            while offset < length - 30.0:
+                x = x0 + sign * offset
+                _level(s, "QuaySlit", [at(x, 0.62, 0.04), at(x, 0.68, 0.04), at(x + sign * 4.0, 0.68, 0.04),
+                                       at(x + sign * 4.0, 0.62, 0.04)], up, "window")
+                offset += 14.0
+
+
+def cell(s, x, y, face, style):
+    """One freight cell, open towards +Z at `face`."""
+    back, half, inner = face - CELL_DEPTH, CELL_SIZE / 2, CELL_SIZE / 2 - CELL_WALL
+    if style == "holder":
+        _box(s, "Cradle", (x - half, y - half, back), (x + half, y - inner, face), "second")
+        if s.lod != "LOD2":
+            for side in (-1, 1):
+                for z in (back + 6.0, face - 6.0):
+                    low, high = _span(x + side * inner, x + side * half)
+                    _box(s, "Claw", (low, y - inner, z - 1.0), (high, y - 2.0, z + 1.0), "accent")
+        return
+
+    def ring(reach, z):
+        return [(x - reach, y - reach, z), (x + reach, y - reach, z), (x + reach, y + reach, z),
+                (x - reach, y + reach, z)]
+
+    # 0..3 outer back, 4..7 outer face, 8..11 inner back, 12..15 inner face.
+    vertices = ring(half, back) + ring(half, face) + ring(inner, back + 0.4) + ring(inner, face)
+    faces = []
+    for i in range(4):
+        j = (i + 1) % 4
+        faces += [(i, j, 4 + j, 4 + i), (12 + i, 12 + j, 8 + j, 8 + i)]
+    faces.append((8, 9, 10, 11))
+    paint = CELL_PAINT[style]
+    if s.lod == "LOD2":
+        s.mesh("Cell", vertices, faces, paint)
+        return
+    s.mesh("Cell", vertices, faces + [(0, 3, 2, 1)], "second")
+    rim = [(4 + i, 4 + (i + 1) % 4, 12 + (i + 1) % 4, 12 + i) for i in range(4)]
+    s.mesh("CellRim", vertices, rim, paint)
+
+    front, out, edge = face + 0.02, (0, 0, 1), half - CELL_WALL / 2
+    floor = y - inner + 0.02
+    if style == "comb":
+        for dx in (-1, 1):
+            for dy in (-1, 1):
+                decal(s, "CellMark", (x + dx * 4.0, y + dy * edge, front), (1.4, 0.45, 0.0), out, "dark")
+    elif style == "tipper":
+        for dx in (-4.0, 0.0, 4.0):
+            decal(s, "CellMark", (x + dx, y - edge, front), (2.4, 0.45, 0.0), out, "warn")
+        for dx in (-3.5, 3.5):
+            decal(s, "TipRail", (x + dx, floor, face - 13.0), (0.8, 0.0, 24.0), (0, 1, 0), "dark")
+    elif style == "tap":
+        for dx in (-1, 1):
+            decal(s, "CellMark", (x + dx * edge, y - 4.0, front), (0.45, 2.4, 0.0), out, "engine")
+        decal(s, "TapPipe", (x, floor, face - 13.0), (1.0, 0.0, 24.0), (0, 1, 0), "engine")
+    elif style == "cold":
+        for dx in (-3.0, 3.0):
+            decal(s, "CellMark", (x + dx, y + edge, front), (3.0, 0.45, 0.0), out, "canopy")
+        decal(s, "ColdSlit", (x, y + inner - 0.02, face - 13.0), (0.7, 0.0, 20.0), (0, -1, 0), "engine")
+    elif style == "armored":
+        for dx in (-1, 1):
+            for dy in (-1, 1):
+                decal(s, "CellMark", (x + dx * edge, y + dy * (inner - 1.4), front), (0.45, 2.8, 0.0), out, "warn")
+
+
+def emitter(s, position, facing, depth):
+    """A boom emitter: a mount `depth` behind the lens at `position`."""
+    axis = next(i for i in range(3) if facing[i])
+    size = [2.4, 2.4, 2.4]
+    if s.lod != "LOD2":
+        size[axis] = depth
+        s.box("EmitterMount", tuple(p - f * depth / 2 for p, f in zip(position, facing)), tuple(size), "dark")
+    decal(s, "EmitterLens", tuple(p + f * 0.02 for p, f in zip(position, facing)), (1.6, 1.6, 1.6), facing,
+          "engine")
+
+
+def terminal(s, data):
+    """The freight fork (LAYOUT["terminal"]); `assemble` calls it."""
+    x, y, z = data["at"]
+    for cx, cy, style in data["cells"]:
+        cell(s, cx, cy, z, style)
+    for name, low, high, paint in boom_parts(data):
+        _box(s, name, low, high, paint)
+    for item in terminal_emitters(data):
+        emitter(s, *item)
+    if data["field"] == "holder" or s.lod == "LOD2":
+        return
+    width, _, length = FIELDS[data["field"]]
+    pitch = 10.0 if s.lod == "LOD0" else 30.0
+    for side in (-1, 1):
+        decal(s, "BoomLamp", (x + side * (width / 2 + 3.75), y, z + length + 0.02), (3.0, 3.0, 0.0),
+              (0, 0, 1), "warn")
+        offset = 8.0
+        while offset < length - 8.0:
+            decal(s, "BoomGuide", (x + side * (width / 2 + 1.48), y, z + offset), (0.0, 0.8, 2.4),
+                  (-side, 0, 0), "window")
+            offset += pitch
+        decal(s, "BoomStripe", (x + side * (width / 2 + 3.5), y + 3.52, z + (length - 6.0) / 2),
+              (1.4, 0.0, length - 8.0), (0, 1, 0), "accent")
+
+
+def turret_socket(s, size, x, y, z):
+    radius, up = TURRET_RADIUS[size], 1.0 if y >= 0 else -1.0
+    s.cyl("TurretPad", (x, y, z), radius * 1.35, 0.6, "second", axis="Y", segments=8)
+    if s.lod == "LOD2":
+        return
+    s.cyl("TurretRing", (x, y + up * 0.5, z), radius, 0.6, "accent", axis="Y", segments=8)
+    s.cyl("TurretBore", (x, y + up * 0.85, z), radius * 0.7, 0.3, "dark", axis="Y", segments=8)
+
+
+def projector(s, x, y, z, facing):
+    axis = "XYZ"[[abs(v) for v in facing].index(1)]
+    at = lambda lift: tuple(p + f * lift for p, f in zip((x, y, z), facing))
+    if s.lod == "LOD2":
+        size = tuple(0.7 if f else 3.2 for f in facing)
+        s.box("Projector", at(0.35), size, "engine")
+        return
+    s.cyl("ProjectorRim", at(0.2), 2.4, 0.4, "accent", axis=axis, segments=8)
+    s.cyl("ProjectorSocket", at(0.5), 1.7, 0.3, "dark", axis=axis, segments=8)
+    decal(s, "ProjectorLens", at(0.67), (1.8, 1.8, 1.8), facing, "engine")
+
+
+# ------------------------------------------------------------------- old parts
 def digit(s, number, x, y, z):
     """A bay number on a front face.  Seen from the front +X is on the left."""
     bars = {"a": (0.0, 2.4, 2.4, 0.6), "g": (0.0, 0.0, 2.4, 0.6), "d": (0.0, -2.4, 2.4, 0.6),
@@ -110,13 +729,6 @@ def dock_arm(s, arm):
     s.cyl("AirlockCollar", (berth + sign * 44.0, y - 2.0, z + 5.0), 3.2, 1.2, "accent", segments=8)
 
 
-def turret_socket(s, size, x, y, z):
-    radius, up = TURRET_RADIUS[size], 1.0 if y >= 0 else -1.0
-    s.cyl("TurretPad", (x, y, z), radius * 1.35, 0.6, "second", axis="Y", segments=8)
-    s.cyl("TurretRing", (x, y + up * 0.5, z), radius, 0.6, "accent", axis="Y", segments=8)
-    s.cyl("TurretBore", (x, y + up * 0.85, z), radius * 0.7, 0.3, "dark", axis="Y", segments=8)
-
-
 def container_slot(s, x, y, z, yaw, filled):
     turned = round(yaw / 90.0) % 2 == 1
     size = (lambda w, h, d: (d, h, w)) if turned else (lambda w, h, d: (w, h, d))
@@ -131,45 +743,106 @@ def container_slot(s, x, y, z, yaw, filled):
             s.box("ContainerRib", (x + dx, y + 1.15, z + dz), size(12.0, 12.0, 0.8), "dark")
 
 
-def projector(s, x, y, z, facing):
-    axis = "XYZ"[[abs(v) for v in facing].index(1)]
-    at = lambda lift: tuple(p + f * lift for p, f in zip((x, y, z), facing))
-    s.cyl("ProjectorRim", at(0.2), 2.4, 0.4, "accent", axis=axis, segments=8)
-    s.cyl("ProjectorSocket", at(0.5), 1.7, 0.3, "dark", axis=axis, segments=8)
-
-
+# ------------------------------------------------------------------- assembly
 def _objects(s):
     return set(s.collections[s.lod].objects)
 
 
+def _cuts(triangle, low, high):
+    """Whether a triangle reaches into the box (separating axis test)."""
+    centre = [(a + b) / 2 for a, b in zip(low, high)]
+    half = [(b - a) / 2 - 0.05 for a, b in zip(low, high)]
+    if min(half) <= 0.0:
+        return False
+    v = [[p[i] - centre[i] for i in range(3)] for p in triangle]
+    edges = [[v[(k + 1) % 3][i] - v[k][i] for i in range(3)] for k in range(3)]
+
+    def cross(a, b):
+        return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+    axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1], cross(edges[0], edges[1])]
+    axes += [cross(axis, edge) for axis in ([1, 0, 0], [0, 1, 0], [0, 0, 1]) for edge in edges]
+    for axis in axes:
+        if max(abs(a) for a in axis) < 1e-9:
+            continue
+        projected = [sum(p[i] * axis[i] for i in range(3)) for p in v]
+        reach = sum(half[i] * abs(axis[i]) for i in range(3))
+        if min(projected) >= reach or max(projected) <= -reach:
+            return False
+    return True
+
+
+def _encloses(triangles, point):
+    """Whether a closed mesh surrounds the point (ray parity)."""
+    edges = {}
+    for triangle in triangles:
+        keys = [tuple(round(c, 3) for c in p) for p in triangle]
+        for k in range(3):
+            edge = frozenset((keys[k], keys[(k + 1) % 3]))
+            edges[edge] = edges.get(edge, 0) + 1
+    if any(count % 2 for count in edges.values()):
+        return False
+    ray, hits = (0.43231, 0.61213, 0.66229), 0
+    for a, b, c in triangles:
+        e1, e2 = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)]
+        p = (ray[1] * e2[2] - ray[2] * e2[1], ray[2] * e2[0] - ray[0] * e2[2], ray[0] * e2[1] - ray[1] * e2[0])
+        det = sum(e1[i] * p[i] for i in range(3))
+        if abs(det) < 1e-12:
+            continue
+        t = [point[i] - a[i] for i in range(3)]
+        u = sum(t[i] * p[i] for i in range(3)) / det
+        q = (t[1] * e1[2] - t[2] * e1[1], t[2] * e1[0] - t[0] * e1[2], t[0] * e1[1] - t[1] * e1[0])
+        w = sum(ray[i] * q[i] for i in range(3)) / det
+        if u >= 0.0 and w >= 0.0 and u + w <= 1.0 and sum(e2[i] * q[i] for i in range(3)) / det > 0.0:
+            hits += 1
+    return hits % 2 == 1
+
+
 def _check(s, layout, exempt):
-    """Fail the build if anything blocks a bay corridor or an arm berth."""
+    """Fail the build if the model reaches into a keep-out."""
     import bpy
-    from mathutils import Vector
     bpy.context.view_layer.update()
+    depsgraph = bpy.context.evaluated_depsgraph_get()
     boxes, problems = keep_outs(layout), []
     for obj in _objects(s) - exempt:
-        points = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
+        evaluated = obj.evaluated_get(depsgraph)
+        mesh = evaluated.to_mesh()
+        mesh.calc_loop_triangles()
+        points = [tuple(obj.matrix_world @ vertex.co) for vertex in mesh.vertices]
+        triangles = [tuple(points[i] for i in t.vertices) for t in mesh.loop_triangles]
+        evaluated.to_mesh_clear()
         low = [min(p[i] for p in points) for i in range(3)]
         high = [max(p[i] for p in points) for i in range(3)]
         for box in boxes:
-            if overlaps(low, high, box):
+            if not overlaps(low, high, box):
+                continue
+            name, a, b = box
+            if any(_cuts(t, a, b) for t in triangles) or _encloses(triangles, [(x + y) / 2 for x, y in zip(a, b)]):
                 problems.append(f"{obj.name} {[round(v, 1) for v in low]}..{[round(v, 1) for v in high]} "
-                                f"blocks {box[0]} {box[1]}..{box[2]}")
-    for arm in layout.get("arms", []):
-        if abs(arm["x1"] - arm["x0"]) < 165.0:
-            problems.append(f"arm shorter than 165: {arm}")
+                                f"blocks {name} {a}..{b}")
     if problems:
         raise SystemExit("station layout check failed:\n" + "\n".join(sorted(problems)[:30]))
 
 
 def assemble(s, layout, body):
+    if layout.get("legacy"):
+        body(s)  # models and collision boxes are all the module's own
+        return
+    problems = validate(layout)
+    if problems:
+        raise SystemExit("station layout is invalid:\n" + "\n".join(problems))
     before = _objects(s)
     for index, (cx, yc, face) in enumerate(layout.get("decks", [])):
         deck(s, cx, yc, face, 1 + index * 2)
-    exempt = _objects(s) - before
+    exempt = _objects(s) - before  # their stripes are older than the keep-outs
     for arm in layout.get("arms", []):
         dock_arm(s, arm)
+    if "gate" in layout:
+        gate(s, layout["gate"])
+    for data in layout.get("quays", []):
+        quay(s, data)
+    if "terminal" in layout:
+        terminal(s, layout["terminal"])
     for turret in layout.get("turrets", []):
         turret_socket(s, *turret)
     for index, (x, y, z, yaw) in enumerate(layout.get("containers", [])):
@@ -179,10 +852,5 @@ def assemble(s, layout, body):
     body(s)
     if s.lod == "LOD0":
         _check(s, layout, exempt)
-    boxes = list(layout.get("hull", []))
-    boxes += [((cx - 52.0, yc - 8.0, face), (cx + 52.0, yc + 8.0, face + DECK_D))
-              for cx, yc, face in layout.get("decks", [])]
-    boxes += [((min(a["x0"], a["x1"]), a["y"] - 6.0, a["z"] - 6.0), (max(a["x0"], a["x1"]), a["y"] + 6.0, a["z"] + 6.0))
-              for a in layout.get("arms", [])]
     s.collision([(tuple((lo + hi) / 2 for lo, hi in zip(a, b)), tuple(hi - lo for lo, hi in zip(a, b)))
-                 for a, b in boxes])
+                 for a, b in hull_boxes(layout)])

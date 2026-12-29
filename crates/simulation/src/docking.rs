@@ -6,10 +6,11 @@
 use bevy_ecs::prelude::*;
 use bevy_math::{EulerRot, Quat, Vec3};
 
-use crate::definitions::ShipClassId;
+use crate::definitions::{LocalAabb, ShipClassId};
 use crate::salvage::SalvagePod;
 use crate::state::ShipState;
 use crate::station_data as data;
+use crate::station_layout::StationSpec;
 use crate::{
     DockedTo, EscapePodEjected, Heading, Position, Station, TestSector, ThrusterState, Velocity,
 };
@@ -60,49 +61,25 @@ const fn bay(x: f32, z: f32, door: usize, name: &'static str) -> Berth {
     }
 }
 
-/// A horizontal bay below the deck: straight in from the front, bow to +Z.
-const fn front_bay(x: f32, door: usize, name: &'static str) -> Berth {
-    Berth {
-        approach: Vec3::new(x, -18.7, -130.0),
-        rest: Vec3::new(x, -18.7, -49.0),
-        yaw: core::f32::consts::PI,
-        door: Some(door),
-        class: ShipClassId::Scout,
-        clamps: false,
-        name,
-    }
-}
-
 static AMBOSS_BERTHS: [Berth; 2] = [
     bay(0.0, BAY_Z[0], 0, "Bucht 1"),
     bay(0.0, BAY_Z[1], 1, "Bucht 2"),
 ];
 
-/// Mirrored in `build_ships.py::salvage_station`.
-static SALVAGE_BERTHS: [Berth; 3] = [
-    front_bay(-26.0, 0, "Bucht 2"),
-    front_bay(26.0, 1, "Bucht 1"),
-    // Alongside, port side to the arm, bow to +X.
-    Berth {
-        approach: Vec3::new(112.0, 0.0, 110.0),
-        rest: Vec3::new(112.0, 0.0, 46.0),
-        yaw: -core::f32::consts::FRAC_PI_2,
-        door: None,
-        class: ShipClassId::Hauler,
-        clamps: true,
-        name: "Dockarm",
-    },
-];
-
-/// Hull boxes `(min, max)` a free ship is kept out of.
-static AMBOSS_HULL: [(Vec3, Vec3); 1] =
-    [(Vec3::new(-28.0, -20.0, -90.0), Vec3::new(28.0, 9.0, 84.0))];
-static SALVAGE_HULL: [(Vec3, Vec3); 4] = [
-    (Vec3::new(-18.0, -42.0, -18.0), Vec3::new(18.0, 48.0, 18.0)),
-    (Vec3::new(-54.0, -27.0, -72.0), Vec3::new(54.0, 7.0, -16.0)),
-    (Vec3::new(16.0, -6.0, 4.0), Vec3::new(182.0, 6.0, 16.0)),
-    (Vec3::new(-86.0, -17.0, -12.0), Vec3::new(-16.0, 17.0, 32.0)),
-];
+/// The Amboss is a ship, not a station module: its data is written here.
+static AMBOSS: StationSpec = StationSpec {
+    berths: &AMBOSS_BERTHS,
+    gates: &[],
+    bays: 2,
+    quays: &[],
+    terminal: None,
+    turrets: &[],
+    emitters: &[],
+    hull: &[LocalAabb::new(
+        Vec3::new(-28.0, -20.0, -90.0),
+        Vec3::new(28.0, 9.0, 84.0),
+    )],
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DockKind {
@@ -126,11 +103,16 @@ pub enum DockKind {
     SatelliteRelay,
     SatelliteSurvey,
     SatelliteBeacon,
+    Chemistry,
+    Electronics,
+    Arsenal,
+    Manufactory,
+    Shipyard,
 }
 
 impl DockKind {
     /// The order is part of the save format: append only.
-    pub const ALL: [Self; 20] = [
+    pub const ALL: [Self; 25] = [
         Self::Amboss,
         Self::Salvage,
         Self::Trade,
@@ -151,6 +133,11 @@ impl DockKind {
         Self::SatelliteRelay,
         Self::SatelliteSurvey,
         Self::SatelliteBeacon,
+        Self::Chemistry,
+        Self::Electronics,
+        Self::Arsenal,
+        Self::Manufactory,
+        Self::Shipyard,
     ];
 
     /// Berths with doors; they come first in [`DockKind::berths`].
@@ -161,54 +148,72 @@ impl DockKind {
             .count()
     }
 
-    pub fn berths(self) -> &'static [Berth] {
+    /// Everything fixed about this dock (`station_data.rs`).
+    pub fn spec(self) -> &'static StationSpec {
         match self {
-            Self::Amboss => &AMBOSS_BERTHS,
-            Self::Salvage => &SALVAGE_BERTHS,
-            Self::Trade => &data::TRADE_BERTHS,
-            Self::Refinery => &data::REFINERY_BERTHS,
-            Self::Industry => &data::INDUSTRY_BERTHS,
-            Self::Depot => &data::DEPOT_BERTHS,
-            Self::Habitat => &data::HABITAT_BERTHS,
-            Self::Guard => &data::GUARD_BERTHS,
-            Self::Headquarters => &data::HEADQUARTERS_BERTHS,
-            Self::Farm => &data::FARM_BERTHS,
-            Self::Outfitter => &data::OUTFITTER_BERTHS,
-            Self::Exchange => &data::EXCHANGE_BERTHS,
-            Self::SectorHq => &data::SECTOR_HQ_BERTHS,
-            Self::Research => &data::RESEARCH_BERTHS,
-            Self::PlatformLight => &data::PLATFORM_LIGHT_BERTHS,
-            Self::PlatformMedium => &data::PLATFORM_MEDIUM_BERTHS,
-            Self::PlatformHeavy => &data::PLATFORM_HEAVY_BERTHS,
-            Self::SatelliteRelay => &data::SATELLITE_RELAY_BERTHS,
-            Self::SatelliteSurvey => &data::SATELLITE_SURVEY_BERTHS,
-            Self::SatelliteBeacon => &data::SATELLITE_BEACON_BERTHS,
+            Self::Amboss => &AMBOSS,
+            Self::Salvage => &data::SALVAGE,
+            Self::Trade => &data::TRADE,
+            Self::Refinery => &data::REFINERY,
+            Self::Industry => &data::INDUSTRY,
+            Self::Depot => &data::DEPOT,
+            Self::Habitat => &data::HABITAT,
+            Self::Guard => &data::GUARD,
+            Self::Headquarters => &data::HEADQUARTERS,
+            Self::Farm => &data::FARM,
+            Self::Outfitter => &data::OUTFITTER,
+            Self::Exchange => &data::EXCHANGE,
+            Self::SectorHq => &data::SECTOR_HQ,
+            Self::Research => &data::RESEARCH,
+            Self::PlatformLight => &data::PLATFORM_LIGHT,
+            Self::PlatformMedium => &data::PLATFORM_MEDIUM,
+            Self::PlatformHeavy => &data::PLATFORM_HEAVY,
+            Self::SatelliteRelay => &data::SATELLITE_RELAY,
+            Self::SatelliteSurvey => &data::SATELLITE_SURVEY,
+            Self::SatelliteBeacon => &data::SATELLITE_BEACON,
+            Self::Chemistry => &data::CHEMISTRY,
+            Self::Electronics => &data::ELECTRONICS,
+            Self::Arsenal => &data::ARSENAL,
+            Self::Manufactory => &data::MANUFACTORY,
+            Self::Shipyard => &data::SHIPYARD,
         }
     }
 
-    fn hull(self) -> &'static [(Vec3, Vec3)] {
-        match self {
-            Self::Amboss => &AMBOSS_HULL,
-            Self::Salvage => &SALVAGE_HULL,
-            Self::Trade => &data::TRADE_HULL,
-            Self::Refinery => &data::REFINERY_HULL,
-            Self::Industry => &data::INDUSTRY_HULL,
-            Self::Depot => &data::DEPOT_HULL,
-            Self::Habitat => &data::HABITAT_HULL,
-            Self::Guard => &data::GUARD_HULL,
-            Self::Headquarters => &data::HEADQUARTERS_HULL,
-            Self::Farm => &data::FARM_HULL,
-            Self::Outfitter => &data::OUTFITTER_HULL,
-            Self::Exchange => &data::EXCHANGE_HULL,
-            Self::SectorHq => &data::SECTOR_HQ_HULL,
-            Self::Research => &data::RESEARCH_HULL,
-            Self::PlatformLight => &data::PLATFORM_LIGHT_HULL,
-            Self::PlatformMedium => &data::PLATFORM_MEDIUM_HULL,
-            Self::PlatformHeavy => &data::PLATFORM_HEAVY_HULL,
-            Self::SatelliteRelay => &data::SATELLITE_RELAY_HULL,
-            Self::SatelliteSurvey => &data::SATELLITE_SURVEY_HULL,
-            Self::SatelliteBeacon => &data::SATELLITE_BEACON_HULL,
-        }
+    /// Key of the station module and of the model `station.<key>`.  The Amboss
+    /// is a ship and has none.
+    pub fn asset_key(self) -> Option<&'static str> {
+        Some(match self {
+            Self::Amboss => return None,
+            Self::Salvage => "salvage",
+            Self::Trade => "trade",
+            Self::Refinery => "refinery",
+            Self::Industry => "industry",
+            Self::Depot => "depot",
+            Self::Habitat => "habitat",
+            Self::Guard => "guard",
+            Self::Headquarters => "headquarters",
+            Self::Farm => "farm",
+            Self::Outfitter => "outfitter",
+            Self::Exchange => "exchange",
+            Self::SectorHq => "sector_hq",
+            Self::Research => "research",
+            Self::PlatformLight => "platform_light",
+            Self::PlatformMedium => "platform_medium",
+            Self::PlatformHeavy => "platform_heavy",
+            Self::SatelliteRelay => "satellite_relay",
+            Self::SatelliteSurvey => "satellite_survey",
+            Self::SatelliteBeacon => "satellite_beacon",
+            Self::Chemistry => "chemistry",
+            Self::Electronics => "electronics",
+            Self::Arsenal => "arsenal",
+            Self::Manufactory => "manufactory",
+            Self::Shipyard => "shipyard",
+        })
+    }
+
+    /// The fixed berths.  Those at quays depend on the ship and are not listed.
+    pub fn berths(self) -> &'static [Berth] {
+        self.spec().berths
     }
 
     pub fn name(self) -> &'static str {
@@ -233,6 +238,11 @@ impl DockKind {
             Self::SatelliteRelay => "Relaissatellit",
             Self::SatelliteSurvey => "Vermessungssatellit",
             Self::SatelliteBeacon => "Gate-Bake",
+            Self::Chemistry => "Chemiewerk",
+            Self::Electronics => "Elektronikwerk",
+            Self::Arsenal => "Arsenal",
+            Self::Manufactory => "Manufaktur",
+            Self::Shipyard => "Werft",
         }
     }
 }
@@ -332,9 +342,10 @@ impl DockSite {
         (0..=40).all(|step| {
             let p = from.lerp(to, step as f32 / 40.0);
             self.kind
-                .hull()
+                .spec()
+                .hull
                 .iter()
-                .all(|(min, max)| p.cmple(*min).any() || p.cmpge(*max).any())
+                .all(|b| p.cmple(b.min).any() || p.cmpge(b.max).any())
         })
     }
 
@@ -676,7 +687,7 @@ pub(crate) fn resolve_dock_collisions(world: &mut World) {
         return;
     }
     for site in docks.sites.iter().filter(|site| site.sector == sector) {
-        for &(min, max) in site.kind.hull() {
+        for &LocalAabb { min, max } in site.kind.spec().hull {
             let Some(position) = world.get::<Position>(ship).map(|position| position.0) else {
                 return;
             };

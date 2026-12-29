@@ -1,0 +1,104 @@
+{
+  "asset_id": "station.shipyard",
+  "category": "station",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/stations/station.shipyard.blend",
+    "sha256": "79cf5fd873959c882d8a1e7ab8e943258b273c07cdee763d801be1d526db64cb"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 1868,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -256.0,
+          -67.30000305175781,
+          -61.52000045776367
+        ],
+        "max": [
+          256.0,
+          45.30000305175781,
+          156.02000427246094
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 1460,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -256.0,
+          -67.30000305175781,
+          -61.52000045776367
+        ],
+        "max": [
+          256.0,
+          45.30000305175781,
+          156.02000427246094
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 704,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -256.0,
+          -66.9000015258789,
+          -61.52000045776367
+        ],
+        "max": [
+          256.0,
+          44.89999771118164,
+          156.0
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/stations/station.shipyard.lod0.glb",
+      "bytes": 254948,
+      "sha256": "10b9d817ebbcb2ddd373c14fcfc624a73cdeba6f9d138a08da835ab87a7833c2"
+    },
+    {
+      "path": "assets/runtime/stations/station.shipyard.lod1.glb",
+      "bytes": 204708,
+      "sha256": "f8eb569395aeff94fdd812b53d6535c3d33ab952fa95edce035ffc9f7e46c935"
+    },
+    {
+      "path": "assets/runtime/stations/station.shipyard.lod2.glb",
+      "bytes": 99004,
+      "sha256": "3764d58d20837f75df7b246867c27a3f199578fc81d504100902b41012ff57e1"
+    },
+    {
+      "path": "assets/runtime/stations/station.shipyard_collision.glb",
+      "bytes": 29396,
+      "sha256": "cd1db8a46a6bd465cac36494fd0fdb089d5a787e814f2e7b5479af4aafaf8b5e"
+    }
+  ],
+  "previews": [],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

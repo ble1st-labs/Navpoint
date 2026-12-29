@@ -1,0 +1,104 @@
+{
+  "asset_id": "station.manufactory",
+  "category": "station",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/stations/station.manufactory.blend",
+    "sha256": "16a2c877154457fc7e7c7ec13aa26cae27fcc9641915733048212e6df71ce25c"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 1600,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -256.0,
+          -49.30000305175781,
+          -61.52000045776367
+        ],
+        "max": [
+          256.0,
+          45.30000305175781,
+          96.0199966430664
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 1256,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -256.0,
+          -49.30000305175781,
+          -61.52000045776367
+        ],
+        "max": [
+          256.0,
+          45.30000305175781,
+          96.0199966430664
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 628,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -256.0,
+          -48.89999771118164,
+          -61.52000045776367
+        ],
+        "max": [
+          256.0,
+          44.89999771118164,
+          96.0
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/stations/station.manufactory.lod0.glb",
+      "bytes": 218684,
+      "sha256": "37d7752aa211c85cc099c791f7595f3a17fba234f6d7e810b82d234808faab7b"
+    },
+    {
+      "path": "assets/runtime/stations/station.manufactory.lod1.glb",
+      "bytes": 176704,
+      "sha256": "2b56c017fbaec3cf50fb07131a28ffa0a65e158088a1e81b5773a80db7d65ccf"
+    },
+    {
+      "path": "assets/runtime/stations/station.manufactory.lod2.glb",
+      "bytes": 88520,
+      "sha256": "43b128d40d3ba5e09fd30c0562f2641361f154cabad628bcc2f32aa9e61526e3"
+    },
+    {
+      "path": "assets/runtime/stations/station.manufactory_collision.glb",
+      "bytes": 29376,
+      "sha256": "d8afb41980cb8a2709d51c8254d3e394386a2fe0300867c96116b2a45bbf6af9"
+    }
+  ],
+  "previews": [],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

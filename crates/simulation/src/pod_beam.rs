@@ -9,6 +9,7 @@ use crate::containers::ContainerPhase;
 use crate::docking::{DockKind, DockSite, Docks};
 use crate::escape_pods::EscapePodDrift;
 use crate::salvage::SalvagePod;
+use crate::station_layout::StationEmitter;
 use crate::{EscapePodEjected, NpcShip, Position, SectorRegistry, TestSector, Velocity};
 
 /// Pods this close to the station centre are fetched.
@@ -28,21 +29,6 @@ pub const POD_SLOTS: [Vec3; 4] = [
     Vec3::new(-4.0, -5.0, -61.0),
     Vec3::new(4.0, -5.0, -61.0),
 ];
-
-/// Tractor projectors all around the station as `(position, outward)`;
-/// mirrored in `build_ships.py::salvage_station`.
-pub fn station_projectors() -> impl Iterator<Item = (Vec3, Vec3)> {
-    let ring = (0..8).map(|step| {
-        let angle = step as f32 * core::f32::consts::FRAC_PI_4;
-        let out = Vec3::new(angle.cos(), 0.0, angle.sin());
-        (out * 22.0 + Vec3::Y * 24.0, out)
-    });
-    ring.chain([
-        (Vec3::new(0.0, 66.0, 0.0), Vec3::Y),
-        (Vec3::new(0.0, -46.0, 0.0), Vec3::NEG_Y),
-        (Vec3::new(0.0, 3.0, -70.5), Vec3::NEG_Z),
-    ])
-}
 
 /// Beams of the last tick as `(projector, pod)` in world coordinates.
 #[derive(Resource, Debug, Default)]
@@ -175,13 +161,20 @@ pub(crate) fn update_pod_beam(world: &mut World, delta: f32) {
         }
         if !stored {
             let towards = site.local(next);
-            let projector = station_projectors()
+            let projector = site
+                .kind
+                .spec()
+                .emitters
+                .iter()
                 .max_by(|a, b| {
-                    let facing =
-                        |(at, out): &(Vec3, Vec3)| out.dot((towards - *at).normalize_or_zero());
+                    let facing = |emitter: &StationEmitter| {
+                        emitter
+                            .facing
+                            .dot((towards - emitter.position).normalize_or_zero())
+                    };
                     facing(a).total_cmp(&facing(b))
                 })
-                .map(|(at, _)| site.world(at))
+                .map(|emitter| site.world(emitter.position))
                 .unwrap_or(site.position);
             beams.push((projector, next));
         }

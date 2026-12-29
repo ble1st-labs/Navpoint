@@ -1,0 +1,104 @@
+{
+  "asset_id": "station.chemistry",
+  "category": "station",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/stations/station.chemistry.blend",
+    "sha256": "b7a7c85cd2056a25240d31fefdf89e5435d0b837642cbc8ffa81fb8c55768174"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 1968,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -256.0,
+          -67.30000305175781,
+          -61.52000045776367
+        ],
+        "max": [
+          256.0,
+          71.30000305175781,
+          156.02000427246094
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 1498,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -256.0,
+          -67.30000305175781,
+          -61.52000045776367
+        ],
+        "max": [
+          256.0,
+          71.30000305175781,
+          156.02000427246094
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 746,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -256.0,
+          -66.9000015258789,
+          -61.52000045776367
+        ],
+        "max": [
+          256.0,
+          70.9000015258789,
+          156.0
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/stations/station.chemistry.lod0.glb",
+      "bytes": 264864,
+      "sha256": "82c5027683afefe743d75e8a2088361450ae512197d61122c1a170971f17d6b1"
+    },
+    {
+      "path": "assets/runtime/stations/station.chemistry.lod1.glb",
+      "bytes": 208300,
+      "sha256": "80935fe88fb88f59ee9eb03cfd3f7e933dd0c83f44ced44bbdd44d82acf98de7"
+    },
+    {
+      "path": "assets/runtime/stations/station.chemistry.lod2.glb",
+      "bytes": 104584,
+      "sha256": "9d5e94ff766aada52f42035576e4841510a939f61094d307cb9ea0d473570037"
+    },
+    {
+      "path": "assets/runtime/stations/station.chemistry_collision.glb",
+      "bytes": 32596,
+      "sha256": "b96c203b752fa9cae2de1e0bd99e534b0ebb967219d59b443bfc4e2cbb075cc3"
+    }
+  ],
+  "previews": [],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

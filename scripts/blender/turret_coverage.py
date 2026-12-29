@@ -2,8 +2,9 @@
 
     blender --background --factory-startup --python scripts/blender/turret_coverage.py -- [--propose] [key ...]
 
-Rays are cast against the released LOD0 mesh of each station.  Bay corridors and
-arm berths count as blocked, because no turret may fire through them
+Rays are cast against the released LOD0 mesh of each station.  Bay and gate
+corridors, the berths at arms and quays and the terminal field count as
+blocked, because no turret may fire through them
 (docs/station-design.md).  A turret fires into its own half, up or down by the
 sign of its height, and ten degrees past the horizon.  Targets are spread evenly
 on a sphere of 600 units.  `--propose` also searches better mounts for the same
@@ -25,7 +26,8 @@ sys.path.insert(0, str(ROOT / "scripts" / "blender" / "v3"))
 from stations import common  # noqa: E402
 
 KEYS = ("trade", "exchange", "refinery", "industry", "depot", "habitat", "guard", "headquarters", "sector_hq",
-        "research", "farm", "outfitter", "salvage", "platform_light", "platform_medium", "platform_heavy")
+        "research", "farm", "outfitter", "salvage", "platform_light", "platform_medium", "platform_heavy",
+        "chemistry", "electronics", "arsenal", "manufactory", "shipyard")
 MIN_ELEVATION = math.sin(math.radians(-10.0))
 # Height of the gun above its socket.
 LIFT = {"S": 2.4, "M": 3.6, "L": 5.6}
@@ -43,15 +45,32 @@ SEARCH, TARGETS = list(sphere(600)), list(sphere(2000))
 
 
 def layout(key):
-    """Turrets, arms and the volumes no shot may cross."""
-    if key == "salvage":
-        # Built in build_ships.py, not from a station module.
-        turrets = [("S", 46, 7, -30), ("S", -46, 7, -30), ("S", 0, 46, 14), ("S", 0, -42, 0)]
+    """Turrets, wing tips and the volumes no shot may cross."""
+    data = importlib.import_module(f"stations.{key}").LAYOUT
+    if data.get("legacy"):
+        # The salvage station before its rebuild: two bays and the dock arm.
         blocked = [((x - 14.8, -23.0, -130.0), (x + 14.8, -14.4, -32.0)) for x in (-26, 26)]
         blocked.append(((22.0, -16.0, 17.0), (202.0, 16.0, 140.0)))
-        return turrets, [], blocked
-    data = importlib.import_module(f"stations.{key}").LAYOUT
-    return data["turrets"], data.get("arms", []), [(a, b) for _, a, b in common.keep_outs(data)]
+        return data["turrets"], [], blocked
+    # (x of the tip, sign, y, half thickness, z) of arms and quays.
+    tips = [(a["x1"] + (4.0 if a["x1"] > a["x0"] else -4.0), a["y"], 5.8, a["z"]) for a in data.get("arms", [])]
+    for quay in data.get("quays", []):
+        x = quay["x1"] - common.quay_sign(quay) * 10.0
+        half, front = common.quay_section(quay, x)
+        tips.append((x, quay["y"], half + 0.3, (front + quay["z"]) / 2.0))
+    blocked = []
+    for name, low, high in common.keep_outs(data):
+        if name.startswith(("quay ", "gate leaves", "terminal cell", "reserve")):
+            continue
+        blocked.append((low, high))
+    # Where the largest ship lies at a quay and comes in from; the keep-out is
+    # far longer than that.
+    for quay in data.get("quays", []):
+        stern, bow, half_width, _ = common.SHIP_SIZES["Hauler"]
+        approach, rest = common.quay_berth(quay, "Hauler")
+        ends = sorted((quay["x0"], rest[0] + common.quay_sign(quay) * bow))
+        blocked.append(((ends[0], quay["y"] - 16.0, quay["z"] + 4.0), (ends[1], quay["y"] + 16.0, approach[2] + half_width)))
+    return data["turrets"], tips, blocked
 
 
 def load(key):
@@ -112,7 +131,7 @@ def coverage(masks, count):
     return round(100 * bin(one).count("1") / count), round(100 * bin(two).count("1") / count)
 
 
-def surfaces(tree, turrets, arms, blocked, low, high):
+def surfaces(tree, turrets, tips, blocked, low, high):
     """Flat places on top and underneath where a socket fits, +X half only."""
     def hit(x, z, up):
         at, normal, *_ = tree.ray_cast(Vector((x, up * 2000.0, z)), Vector((0.0, -up, 0.0)))
@@ -135,17 +154,16 @@ def surfaces(tree, turrets, arms, blocked, low, high):
                     found.append((round(x, 1), round(at.y + up * 0.3, 1), round(z, 1)))
                 z += step
             x += step
-    for arm in arms:
-        sign = 1.0 if arm["x1"] > arm["x0"] else -1.0
-        found += [(abs(arm["x1"] + sign * 4.0), arm["y"] + side, arm["z"]) for side in (5.8, -5.8)]
+    for x, y, lift, z in tips:
+        found += [(abs(x), y + side, z) for side in (lift, -lift)]
     found += [(abs(x), y, z) for _, x, y, z in turrets]
     both = [p for p in found if clear(p) and clear((-p[0], p[1], p[2]))]
     return list(dict.fromkeys(both + [(-x, y, z) for x, y, z in both]))
 
 
-def propose(tree, turrets, arms, blocked, low, high):
+def propose(tree, turrets, tips, blocked, low, high):
     """Greedy mirrored mounts, large turrets first, then single-turret swaps."""
-    places = surfaces(tree, turrets, arms, blocked, low, high)
+    places = surfaces(tree, turrets, tips, blocked, low, high)
     cache = {}
 
     def score(points):
@@ -188,11 +206,11 @@ def main():
     wanted = [a for a in arguments if a != "--propose"] or KEYS
     for key in wanted:
         tree, low, high = load(key)
-        turrets, arms, blocked = layout(key)
+        turrets, tips, blocked = layout(key)
         now = coverage([seen(tree, blocked, s, (x, y, z), TARGETS) for s, x, y, z in turrets], len(TARGETS))
         line = f"COVERAGE {key:16} {now[0]:3}% (twice {now[1]:3}%)"
         if "--propose" in arguments:
-            chosen = propose(tree, turrets, arms, blocked, low, high)
+            chosen = propose(tree, turrets, tips, blocked, low, high)
             new = coverage([seen(tree, blocked, s, p, TARGETS) for s, p in chosen], len(TARGETS))
             line += f" -> {new[0]:3}% (twice {new[1]:3}%) "
             line += " ".join(f"{s}({p[0]:g},{p[1]:.0f},{p[2]:.0f})" for s, p in chosen)
