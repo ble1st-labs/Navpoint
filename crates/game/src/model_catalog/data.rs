@@ -8,9 +8,9 @@ const NO_ALIASES: &[&str] = &[];
 const NO_ALTERNATIVE_KINDS: &[HardpointKind] = &[];
 const EXTERNAL_ALTERNATIVES: &[HardpointKind] = &[HardpointKind::Fixed, HardpointKind::Turret];
 
-const M2_SHIP_NOTE: &str = "Implemented bezeichnet die vorhandene M2-Simulationsklasse. Das Katalogmesh ist eine separate Viewer-Darstellung; Hardpoint-Definitionen werden direkt referenziert und ihre Default-Waffen werden nicht gespawnt.";
-const CONCEPT_SHIP_NOTE: &str = "Concept: nur prozedurale Viewer-Geometrie und Hardpoint-Metadaten. Dokumentiert sind Namen/Klassen/Anzahlen, nicht Koordinaten oder Klassenbudgets; IDs und Transforms sind Katalogvorschläge ohne Spielmechanik oder Modulfreigabe.";
-const CONCEPT_WEAPON_NOTE: &str = "Concept: nur separate prozedurale Viewer-Geometrie und Mount-/Muzzle-Metadaten. Keine Simulationsdefinition, Modulfreigabe, automatische Montage oder Feuerlogik.";
+const M2_SHIP_NOTE: &str = "Implemented bezeichnet die vorhandene M2-Simulationsklasse. Der Katalogeintrag ist eine separate Viewer-Angabe; Hardpoint-Definitionen werden direkt referenziert und ihre Default-Waffen werden nicht gespawnt.";
+const CONCEPT_SHIP_NOTE: &str = "Concept: nur Viewer- und Hardpoint-Metadaten. Dokumentiert sind Namen/Klassen/Anzahlen, nicht Koordinaten oder Klassenbudgets; IDs und Transforms sind Katalogvorschläge ohne Spielmechanik oder Modulfreigabe.";
+const CONCEPT_WEAPON_NOTE: &str = "Concept: nur Maß- und Mount-/Muzzle-Metadaten. Keine Simulationsdefinition, Modulfreigabe, automatische Montage oder Feuerlogik.";
 const FIXED_PULSE_NOTE: &str = "Implemented bezieht sich auf die M2-Waffe fixed_pulse und ihr bestehendes Render-Mesh. Die universellen Namen/H50-Aliase sind Katalogzuordnungen, keine neuen universellen Moduldefinitionen oder Whitelist-Freigaben.";
 const FIXED_H40_NOTE: &str = "Concept-Gehäusemodell: 40/20 und scout_fixed_pulse_module sind M2-Bestand; die universelle H40-Bezeichnung und diese separate Viewer-Geometrie sind Konzept. Sie referenziert bewusst dieselbe Waffen-ID fixed_pulse wie H50, bleibt aber ein eigenes Gehäusemodell.";
 const TURRET_PULSE_NOTE: &str = "Implemented bezieht sich auf die M2-Waffe turret_pulse und ihr bestehendes Render-Mesh. Die universellen Namen/H70-Aliase sind Katalogzuordnungen, keine neuen universellen Moduldefinitionen oder Whitelist-Freigaben.";
@@ -820,7 +820,7 @@ fn build_m2_ship(spec: &M2ShipSpec) -> ModelCatalogEntry {
         status: ModelStatus::Implemented,
         source: SourceMetadata {
             reference: format!(
-                "crates/simulation/src/definitions.rs: {} / {}; crates/game/src/models.rs: spawn_ship; crates/game/src/hardpoint_view.rs: spawn_view",
+                "crates/simulation/src/definitions.rs: {} / {}; crates/game/src/hardpoint_view.rs: spawn_view",
                 spec.class_definition_name, spec.hardpoints_definition_name
             ),
             note: M2_SHIP_NOTE,

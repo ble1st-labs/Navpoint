@@ -19,7 +19,7 @@
 ## Verwandte Dokumente
 
 - [Architektur und Simulationsgrenze](docs/architecture.md)
-- [Vorhandener prozeduraler Modellkatalog](docs/procedural-model-catalog.md)
+- [Vorhandener Modellkatalog](docs/procedural-model-catalog.md)
 - [Schiffs-Designvorschläge und Stilfamilien](docs/ship-design-proposals.md)
 - [Hardpoint-Empfehlung für Ober- und Unterseite](docs/ship-hardpoint-surface-recommendation.md)
 - [Rettungskapseln und Cockpit-Trennmodule](docs/escape-capsules.md)
@@ -224,7 +224,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - Die Trennrichtung wird pro Schiff im vollen 3D-Raum gegen Bugwaffen, Turmrotation, Triebwerke und Kollision geprüft. Für den Scout ist `+Y` asset-seitig eine vorläufige Annahme und ein separates Property; der Anker selbst behält kanonisch `-Z`. Der App-Prototyp nutzt derzeit ebenfalls eine feste `+Y`-Drift, ohne daraus eine kontinuierliche Kollisions- oder Korridorfreigabe abzuleiten.
 - Nur Kapseln mit aktiver Trennfunktion bleiben zur Laufzeit separate Nodes. Nicht trennbare Kapseln werden mit der statischen Hülle zusammengeführt; die separate Kapsel besitzt eigene LODs und Kollision.
 - **Verbindlich für alle abgetrennten Teile:** Kapseln und Container haben sichtbare Schubdüsen mit kurzen Gasstößen, treiben `10 s` und stehen dann fest; ab `7 s` bremsen Gegendüsen mit sichtbarem Gegenschub. Beim Scout ist das Cockpit die Kapsel; bei größeren Schiffen liegen die Kapseln nahe der Brücke (Holk: je eine links und rechts). Ein zerstörtes Schiff, auch das des Spielers, lässt sein Wrack zurück.
-- Die App implementiert bereits eine sofortige NPC-Ejection als Prototyp: Die bisherige Entität wird inert, alle ihr betreffenden Kommandos werden zentral abgelehnt und die prozedurale Kapsel driftet mit festem 60-Hz-Schritt nach `+Y`. Rumpf und Hardpoints werden ausgeblendet. Die vollständige Zustandsmaschine `attached → separating → free → recovered`, Bergung, Save/Load und der Geräte-Laufzeitnachweis bleiben offen; Details stehen in [Rettungskapseln](docs/escape-capsules.md) Abschnitt 5.
+- Die App implementiert bereits eine sofortige NPC-Ejection als Prototyp: Die bisherige Entität wird inert, alle ihr betreffenden Kommandos werden zentral abgelehnt und die Kapsel driftet mit festem 60-Hz-Schritt nach `+Y`. Rumpf und Hardpoints werden ausgeblendet. Die vollständige Zustandsmaschine `attached → separating → free → recovered`, Bergung, Save/Load und der Geräte-Laufzeitnachweis bleiben offen; Details stehen in [Rettungskapseln](docs/escape-capsules.md) Abschnitt 5.
 
 ### 4.8 Externe Container und Tanks
 
@@ -439,7 +439,7 @@ Textgeneratoren bleiben für prozedurale und wiederholt erzeugte Baugruppen empf
 
 ### 6.2 glTF und Bevy
 
-Falls glTF verwendet wird, sind vor der Integration die benötigten Bevy-Features, der Exportweg, Materialunterstützung und der Android-Build zu prüfen. Die vorhandene prozedurale Rust-Darstellung bleibt funktionsfähig, bis ein alternativer Pfad vollständig validiert ist.
+Falls glTF verwendet wird, sind vor der Integration die benötigten Bevy-Features, der Exportweg, Materialunterstützung und der Android-Build zu prüfen. Schiffe zeigen nur freigegebene GLBs; aus Code erzeugt werden noch Stationen der M1-Simulation, Jumpgates, Asteroiden, Waffen und Türme ohne Modell, Projektoren und Dockklammern.
 
 ### 6.3 Arbeitsablauf pro Asset
 
@@ -565,18 +565,18 @@ Ein Asset ist erst fertig, wenn Quelle, Manifest, Lizenz, Mesh, Materialien, LOD
 
 | Bereich | Vorhandener Ist-Zustand | Zielbild dieses Dokuments |
 |---|---|---|
-| Modelle | Prozeduraler Rust-/Bevy-Viewer; die Sektoransicht lädt das freigegebene Graybox-Runtime-GLB `ship.m2.scout.lod0.glb` (LOD0) für alle Schiffe (Spieler und NPCs) und fällt bei fehlendem Asset auf die prozeduralen Meshes zurück; zwei über je ein Jumpgate (lila Raute) verbundene Sektoren mit atomarem Ein-Sektor-Wechsel sind Prototyp; `utility.escape_capsule.scout` ist noch nicht runtime-integriert; 33 ältere Schiffs-Asset-Sets archiviert | Reproduzierbar erzeugte, modulare und materialbasierte Final-Assets |
+| Modelle | Viewer und Sektor zeigen die freigegebenen v3-GLBs; keine aus Code erzeugten Schiffs-Platzhalter mehr; zwei über je ein Jumpgate (lila Raute) verbundene Sektoren mit atomarem Ein-Sektor-Wechsel sind Prototyp | Reproduzierbar erzeugte, modulare und materialbasierte Final-Assets |
 | Katalog | 33 Schiffseinträge und 28 Waffenmodell-Einträge; die beiden Piloten ändern keine Spielmechanik | Derselbe stabile ID-Raum mit geprüften finalen Varianten |
-| Hardpoints | Sichtbare Viewer-Marker plus physische Scout-Sockets im Graybox; Runtime-Integration bisher nur für das Scout-Hüllengeometrie-GLB, nicht für Waffen-GLBs oder Hardpoint-Anker | Physische Aufnahmen plus separate Debug-Darstellung und exakte Simulations-Transforms |
+| Hardpoints | Transform-Frames im Katalog, Türme an den v3-Sockeln | Physische Aufnahmen plus separate Debug-Darstellung und exakte Simulations-Transforms |
 | Materialien | Einfache StandardMaterial-Farben und untexturierte konstante PBR-Graybox-Materialien | Gemeinsame PBR-Materialien, Atlanten und kontrollierte Emissive-Masken |
 | LOD/Animation/VFX/Audio | LOD0–LOD2 und Kollision für aktive Waffen und die beiden Graybox-Piloten; kein finales LOD-/Animationssystem im Spiel | Versionierte und budgetierte Asset-Familien |
 | Nachweis | Headless-/Desktop-Tests sowie Asset-Builds und Persistent-Reopen; keine A15-Messung der neuen Piloten | Zusätzlich Integrationstests und benannte A15-Laufzeitnachweise |
 
 Diese Gegenüberstellung ist eine Produktionsroadmap, **kein Implementierungsnachweis für das Zielbild**.
 
-## 13. Historie: Designverbesserungen vor v3 (Graybox, archiviert unter `assets/oldv2/`)
+## 13. Historie: Designverbesserungen vor v3 (Graybox, Assets gelöscht)
 
-Der folgende Abschnitt beschreibt den **historischen Graybox-Stand vor der Archivierung der 33 Schiffs-Asset-Sets** unter `assets/assets-old/`; er ist kein Nachweis für eine aktive Runtime-Integration oder den neuen Scout-Piloten:
+Der folgende Abschnitt beschreibt den **historischen Graybox-Stand vor der Archivierung der 33 Schiffs-Asset-Sets**, deren Dateien inzwischen gelöscht sind; er ist kein Nachweis für eine aktive Runtime-Integration oder den neuen Scout-Piloten:
 
 - **Geschlossene Schiffshüllen:** Alle Schiffe nutzen geschlossene Außenhüllen; die bisherigen offenen Rahmen-/Skelettkonzepte der Bauschiffe wurden durch gepanzerte industrielle Hüllen ersetzt.
 - **Bauschiffe mit externen Werkzeugen & Utility-Hardpoints:** `ship.concept.01.werft`, `ship.concept.02.reparaturwerft` und `ship.concept.03.bergungswerft` behalten ihre Utility-Hardpoints (`U.*`) für externe Arbeitsarme, Reparatur- und Bergungswerkzeuge an einer geschlossenen Hülle.

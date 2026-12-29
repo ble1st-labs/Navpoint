@@ -1,17 +1,13 @@
-//! Lädt das freigegebene Graybox-Runtime-Modell `ship.m2.scout` und ersetzt
-//! die prozeduralen Scout-Meshes, sobald das Asset verfügbar ist.
+//! Lädt das freigegebene Runtime-Modell `ship.m2.scout` und hängt es an jedes
+//! Schiff der Scout-Klasse.
 //!
-//! Alle Schiffe verwenden die Scout-Hülle, daher verwaltet dieses Modul
-//! mehrere Eigentümer: Der GLB-Load startet genau einmal, die gelöste
-//! Standard-Szene wird als Handle gehalten und für jeden angefragten
-//! Eigentümer eingehängt (Handle-Klone teilen sich dasselbe Asset). Die
-//! prozeduralen Meshes aus [`crate::models`] bleiben der deterministische
-//! Fallback: Ohne `AssetServer` (Headless-Tests) oder bei fehlendem Asset
-//! ändert sich an der Darstellung nichts. Erst wenn das GLB geladen ist,
-//! werden die prozeduralen Rumpf- und Kapsel-Kinder desselben Schiffs
-//! versteckt. Hardpoint-Ansichten und alle anderen Kinder bleiben sichtbar,
-//! und die Rettungskapsel-Logik ([`crate::models::sync_escape_pod_visuals`])
-//! versteckt das GLB bei einer Ejektion wie jeden anderen Rumpf-Anteil.
+//! Das Modul verwaltet mehrere Eigentümer: Der GLB-Load startet genau einmal,
+//! die gelöste Standard-Szene wird als Handle gehalten und für jeden
+//! angefragten Eigentümer eingehängt (Handle-Klone teilen sich dasselbe
+//! Asset).  Ohne `AssetServer` (Headless-Tests) oder bei fehlendem Asset bleibt
+//! das Schiff ohne Rumpf.  Die Rettungskapsel-Logik
+//! ([`crate::models::sync_escape_pod_visuals`]) versteckt das GLB bei einer
+//! Ejektion wie jeden anderen Rumpf-Anteil.
 
 use bevy::{asset::AssetServer, prelude::*};
 
@@ -57,8 +53,7 @@ pub(crate) struct ScoutModelRequests {
     owners: Vec<Entity>,
 }
 
-/// Attach the loaded scene to `owner` and hide exactly the procedural hull
-/// and capsule children of that ship.
+/// Attach the loaded scene to `owner`.
 fn attach_runtime_model(world: &mut World, owner: Entity, scene: &Handle<WorldAsset>) {
     let visual = world
         .spawn((
@@ -71,13 +66,11 @@ fn attach_runtime_model(world: &mut World, owner: Entity, scene: &Handle<WorldAs
     world
         .entity_mut(owner)
         .insert((ScoutRuntimeAttached, ScoutLodState { lod: 0, visual }));
-    crate::models::hide_procedural_scout_visuals(world, owner);
 }
 
 /// Request the runtime scout model for `owner`.  Idempotent per ship: an
 /// already attached or already requested owner is skipped.  Without an
-/// `AssetServer` (headless tests, headless embedders) this is a no-op and
-/// the procedural fallback stays visible.
+/// `AssetServer` (headless tests, headless embedders) this is a no-op.
 pub(crate) fn request_scout_model(world: &mut World, owner: Entity) {
     if world.get::<ScoutRuntimeAttached>(owner).is_some() {
         return;
@@ -143,8 +136,7 @@ pub(crate) fn sync_scout_model(world: &mut World) {
         .and_then(|gltfs| gltfs.get(&gltf_handle))
     else {
         // A broken or missing runtime asset must not spin forever: drop the
-        // requests once the server reports the failure and keep the
-        // deterministic procedural fallback.
+        // requests once the server reports the failure.
         if let Some(server) = world.get_resource::<AssetServer>()
             && server
                 .get_load_state(&gltf_handle)
@@ -153,7 +145,7 @@ pub(crate) fn sync_scout_model(world: &mut World) {
             bevy::log::error!(
                 target: "navpoint::models",
                 asset = SCOUT_LOD0_ASSET,
-                "Runtime scout model failed to load; keeping procedural fallback"
+                "Runtime scout model failed to load"
             );
             let mut requests = world.resource_mut::<ScoutModelRequests>();
             requests.gltf = None;
@@ -166,7 +158,7 @@ pub(crate) fn sync_scout_model(world: &mut World) {
         bevy::log::error!(
             target: "navpoint::models",
             asset = SCOUT_LOD0_ASSET,
-            "Runtime scout model has no default scene; keeping procedural fallback"
+            "Runtime scout model has no default scene"
         );
         let mut requests = world.resource_mut::<ScoutModelRequests>();
         requests.gltf = None;
@@ -312,7 +304,7 @@ pub(crate) fn sync_scout_lods(world: &mut World) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::models::{self, CapsuleVisual, HullVisual};
+    use crate::models;
     use navpoint_simulation::{ShipClassId, TestSector, spawn_game_sector};
 
     fn world_with_models() -> World {
@@ -390,7 +382,7 @@ mod tests {
     }
 
     #[test]
-    fn without_asset_server_the_procedural_fallback_stays() {
+    fn without_asset_server_nothing_is_queued_or_attached() {
         let mut world = world_with_models();
         let sector = world.resource::<TestSector>().clone();
         assert_eq!(
@@ -411,12 +403,7 @@ mod tests {
                 .is_empty()
         );
         for ship in std::iter::once(sector.player).chain(sector.npcs.iter().copied()) {
-            for child in direct_children(&mut world, ship) {
-                assert_eq!(
-                    world.get::<Visibility>(child).unwrap(),
-                    &Visibility::Inherited
-                );
-            }
+            assert!(direct_children(&mut world, ship).is_empty());
         }
     }
 
@@ -438,14 +425,11 @@ mod tests {
                 "ship {ship:?} must carry the runtime model"
             );
             for child in children {
-                let hull = world.get::<HullVisual>(child).is_some();
-                let capsule = world.get::<CapsuleVisual>(child).is_some();
-                let visibility = world.get::<Visibility>(child).unwrap();
-                if hull || capsule {
-                    assert_eq!(visibility, &Visibility::Hidden, "child {child:?}");
-                } else {
-                    assert_eq!(visibility, &Visibility::Inherited, "child {child:?}");
-                }
+                assert_eq!(
+                    world.get::<Visibility>(child),
+                    Some(&Visibility::Inherited),
+                    "child {child:?}"
+                );
             }
         }
         assert!(
@@ -487,7 +471,7 @@ mod tests {
     }
 
     #[test]
-    fn ejection_after_attach_hides_the_gltf_and_shows_the_capsule() {
+    fn ejection_after_attach_hides_the_gltf() {
         let mut world = world_with_models();
         let sector = world.resource::<TestSector>().clone();
         attach_all_pending(&mut world);
@@ -498,13 +482,14 @@ mod tests {
             .insert(navpoint_simulation::EscapePodEjected);
         models::sync_escape_pod_visuals(&mut world);
 
-        for child in direct_children(&mut world, sector.player) {
-            let visibility = world.get::<Visibility>(child).unwrap();
-            if world.get::<CapsuleVisual>(child).is_some() {
-                assert_eq!(visibility, &Visibility::Inherited, "child {child:?}");
-            } else {
-                assert_eq!(visibility, &Visibility::Hidden, "child {child:?}");
-            }
+        let children = direct_children(&mut world, sector.player);
+        assert!(!children.is_empty());
+        for child in children {
+            assert_eq!(
+                world.get::<Visibility>(child),
+                Some(&Visibility::Hidden),
+                "child {child:?}"
+            );
         }
     }
 

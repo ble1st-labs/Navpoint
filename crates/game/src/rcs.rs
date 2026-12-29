@@ -9,7 +9,7 @@ use navpoint_simulation::{
 
 use crate::fleet_assets::FleetShipLodState;
 use crate::miner_asset::MinerRuntimeAttached;
-use crate::model_catalog::{CatalogModelRoot, GeometryParameters, catalog_entries};
+use crate::model_catalog::CatalogModelRoot;
 use crate::scout_asset::ScoutRuntimeAttached;
 use crate::ship_layouts::{ViewerShip, shown_asset_id};
 use crate::thrusters::{PuffAssets, spawn_puff};
@@ -85,28 +85,11 @@ fn layout(asset_id: &str) -> Option<Layout> {
                 ]
             },
         ),
-        // Ships built from their own module carry their blocks in the layout;
-        // the rest get blocks derived from the catalog dimensions.
+        // Ships built from their own module carry their blocks in the layout.
         _ => {
-            if let Some((ship, rcs)) =
-                crate::ship_layouts::layout(asset_id).and_then(|ship| Some((ship, ship.rcs?)))
-            {
-                return built(rcs.front, rcs.rear, rcs.size, ship.mains);
-            }
-            let GeometryParameters::Ship(ship) = catalog_entries()
-                .iter()
-                .find(|entry| entry.id == asset_id)?
-                .geometry
-            else {
-                return None;
-            };
-            let x = ship.body_width * 0.5;
-            built(
-                Vec3::new(x, 0.0, -ship.length * 0.3),
-                Vec3::new(x, 0.0, ship.length * 0.3),
-                ship.length / 120.0 + 0.3,
-                &[],
-            )
+            let ship = crate::ship_layouts::layout(asset_id)?;
+            let rcs = ship.rcs?;
+            built(rcs.front, rcs.rear, rcs.size, ship.mains)
         }
     }
 }
@@ -317,14 +300,13 @@ pub(crate) fn emit_rcs_puffs(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model_catalog::ModelCategory;
+    use crate::model_catalog::{ModelCategory, catalog_entries};
 
     #[test]
-    fn every_catalog_ship_can_thrust_in_all_six_directions() {
-        for entry in catalog_entries()
-            .iter()
-            .filter(|entry| entry.category == ModelCategory::Ship)
-        {
+    fn every_released_catalog_ship_can_thrust_in_all_six_directions() {
+        for entry in catalog_entries().iter().filter(|entry| {
+            entry.category == ModelCategory::Ship && crate::fleet_assets::has_released_model(entry)
+        }) {
             let all = nozzles(entry.id);
             for axis in [Vec3::X, Vec3::Y, Vec3::Z] {
                 for direction in [axis, -axis] {

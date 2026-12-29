@@ -3,7 +3,7 @@
 - **Status:** Verbindliche Designregel, gebauter Graybox-Pilot (`graybox`) und implementierte, headless getestete **Prototyp-Ejection** in Simulation und App. Bergung, vollständige Zustandsmaschine, Save/Load und Runtime-/Gerätenachweis bleiben offen.
 - **Erster Asset-Pilot:** Gruppe `scout_capsule` mit `ship.m2.scout` und integrierter Cockpit-Kapsel sowie `utility.escape_capsule.scout` als eigenständigem Review-/Schnittstellenasset, jedoch nicht als zweite Kapsel am Scout.
 - **Zugehörige Regeln:** `design.md` Abschnitte 4.1, 4.7 und 7 sowie `docs/ship-design-proposals.md`.
-- **Beweisgrenze:** Die Graybox-GLB-Assets und ihre Review-Zustände sind nicht in die App integriert. Die Ejection verwendet die vorhandene prozedurale Darstellung; ein modellierter Anker verändert keine vorhandene `HardpointDefinition`.
+- **Beweisgrenze:** Die Graybox-GLB-Assets und ihre Review-Zustände sind nicht in die App integriert. Die Ejection zeigt die v3-Kapsel-GLBs; ein modellierter Anker verändert keine vorhandene `HardpointDefinition`.
 
 ## 1. Verbindliche Zuordnung nach Schiffsgröße
 
@@ -76,7 +76,7 @@ Bei Erfolg wird **dieselbe Entität** mit `EscapePodEjected` markiert, statt ein
 - Die Kapsel driftet deterministisch mit `6.0` World Units/s nach `+Y` und wird an den Sektorgrenzen begrenzt. Eine kontinuierliche Kollisionsprüfung findet nicht statt.
 - Alle vorhandenen Hardpoint- und Stationsverteidigungs-Ziele auf das NPC werden in derselben Transaktion entfernt; das schließt unabhängige Ziel-Snapshots verstauter Waffen ein, damit ein Remounting sie nicht zurückbringen kann. Neue Referenzen werden zentral abgelehnt. Die Zielzyklus-Logik überspringt Kapseln und leitet den nächsten Treffer aus der aktuellen gefilterten Liste ab. Die App leert nur noch ihre eigene Auswahl.
 
-Die App blendet alle direkten Nicht-Kapsel-Kinder einschließlich Rumpf und Hardpoint-Root sofort aus. Kapsel und Canopy bleiben als vorhandene **prozedurale Meshes** sichtbar und werden einmalig auf den Kapsel-Mount zentriert. Die Graybox-GLB-Assets, ihr getrennter Schottwand-Zustand und das eigenständige Kapsel-Review-Asset werden dabei nicht geladen.
+Die App blendet Rumpf und Hardpoint-Root sofort aus und lässt die Kapsel-GLBs ausfliegen; der Rumpf bleibt als Darstellungs-Wrack stehen. Die früheren prozeduralen Kapsel-Meshes sind entfernt.
 
 Die Simulationstests `crates/simulation/tests/escape_pods.rs` und die App-Tests decken unter anderem Scout-Spawn, erfolgreiche und ungültige Ejection, Wiederholungsschutz, Command-Lockdown einschließlich deferred Cargo, ausbleibenden Beschuss des leeren Rumpfs, Determinismus, Target-Cleanup für Spieler/andere NPCs/Stationen, doppelt registrierte NPCs, den echten Keyboard-Pfad, Touch-Release, den gefilterten Zielzyklus und die Feedback-Reihenfolge ab. Mehrere Reconcile-Frames prüfen außerdem, dass Rumpf/Hardpoints verborgen und Kapsel-Transformationen stabil bleiben.
 

@@ -1,5 +1,7 @@
 # Schiffsdesign v3 – Empfehlung
 
+> Die Ordner `assets/assets-old/` und `assets/oldv2/` sind gelöscht; Pfade dorthin in diesem Dokument sind Historie.
+
 - **Status:** Vorschlag zur Entscheidung. `design.md` und `docs/ship-concepts.md` sind unverändert.
 - **Grundlage:** `design.md`, `docs/ship-concepts.md`, Sichtung der 33 `three_quarter`-Previews unter `assets/oldv2/previews/`, Messung der LOD0-GLBs, Webrecherche zu Galaxy on Fire und Star Trek: Discovery.
 - **Grenzen der Recherche:** Zu Galaxy on Fire konnten keine Bilder angesehen werden; Aussagen zur Optik sind Text und Einschätzung. Die Discovery-Quellen sind überwiegend Fanseiten. Alle Zahlenwerte hier sind eigene Startwerte, nicht aus den Vorlagen gemessen.

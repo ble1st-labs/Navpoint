@@ -12,8 +12,7 @@ use crate::fleet_assets::FleetShipLodState;
 use crate::hangar::HangarDoor;
 use crate::lod::{SMALL_PART_RADIUS, attach_lods};
 use crate::miner_asset::MinerRuntimeAttached;
-use crate::model_catalog::{CatalogModelRoot, GeometryParameters, catalog_entries};
-use crate::models::CapsuleVisual;
+use crate::model_catalog::CatalogModelRoot;
 use crate::projectors::ProjectorFixture;
 use crate::scout_asset::ScoutRuntimeAttached;
 use crate::ship_layouts::{Cockpit, ViewerShip, layout, shown_asset_id};
@@ -79,13 +78,13 @@ fn cockpit_slot(cockpit: &Cockpit) -> CapsuleSlot {
 }
 
 /// Capsules of a ship: its cockpit, else the capsule berths of its
-/// layout.  Unbuilt catalog ships get dorsal placeholders sized by length.
+/// layout.  Ships without a released model have none.
 pub(crate) fn capsule_slots(asset_id: &str) -> Vec<CapsuleSlot> {
     if asset_id == "ship.m2.scout" {
         return vec![slot(COCKPIT, Vec3::new(0.0, 1.2, -3.3), 0.0, Vec3::Y)];
     }
     let Some(ship) = layout(asset_id) else {
-        return placeholder_slots(asset_id);
+        return Vec::new();
     };
     if let Some(cockpit) = &ship.cockpit {
         return vec![cockpit_slot(cockpit)];
@@ -113,30 +112,6 @@ pub(crate) fn capsule_noun(asset_id: &str) -> Option<&'static str> {
         [_] => Some("Kapsel"),
         _ => Some("Kapseln"),
     }
-}
-
-fn placeholder_slots(asset_id: &str) -> Vec<CapsuleSlot> {
-    let Some(GeometryParameters::Ship(ship)) = catalog_entries()
-        .iter()
-        .find(|entry| entry.id == asset_id)
-        .map(|entry| entry.geometry)
-    else {
-        return Vec::new();
-    };
-    let (path, count) = match ship.length {
-        length if length < 40.0 => (COCKPIT, 1),
-        length if length < 80.0 => (MEDIUM, 1),
-        length if length < 150.0 => (MEDIUM, 2),
-        length if length < 200.0 => (LARGE, 2),
-        length if length < 240.0 => (LARGE, 4),
-        _ => (LARGE, 6),
-    };
-    (0..count)
-        .map(|index| {
-            let z = (index as f32 - (count - 1) as f32 * 0.5) * 12.0;
-            slot(path, Vec3::new(0.0, 3.0, z), 0.0, Vec3::Y)
-        })
-        .collect()
 }
 
 /// Thruster exits under the capsule.
@@ -336,9 +311,6 @@ pub(crate) fn launch_ejected_capsules(world: &mut World) {
                 world
                     .entity_mut(child)
                     .insert((ChildOf(wreck), Visibility::Inherited));
-            } else if world.get::<CapsuleVisual>(child).is_some() {
-                // The procedural stand-in gives way to the released capsule.
-                world.entity_mut(child).insert(Visibility::Hidden);
             }
         }
         let count = capsules.len();
@@ -366,15 +338,16 @@ pub(crate) fn animate_capsules(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model_catalog::ModelCategory;
+    use crate::model_catalog::{ModelCategory, catalog_entries};
 
     #[test]
-    fn every_catalog_ship_has_capsules_with_released_assets() {
+    fn every_released_ship_has_capsules_with_released_assets() {
         for entry in catalog_entries() {
             let slots = capsule_slots(entry.id);
             assert_eq!(
-                slots.is_empty(),
-                entry.category != ModelCategory::Ship,
+                !slots.is_empty(),
+                entry.category == ModelCategory::Ship
+                    && crate::fleet_assets::has_released_model(entry),
                 "{}",
                 entry.id
             );
@@ -415,18 +388,32 @@ mod tests {
     fn ejection_leaves_a_wreck_and_removes_it_with_the_owner_state() {
         let mut world = World::new();
         let ship = world
-            .spawn((ShipCapsules, EscapePodEjected, Transform::default()))
+            .spawn((
+                ShipCapsules,
+                crate::models::Presented,
+                EscapePodEjected,
+                Transform::default(),
+            ))
             .id();
+        // Stands for the attached GLB hull.
+        let hull = world.spawn((ChildOf(ship), Visibility::Inherited)).id();
         let capsule = capsule_slots("ship.m2.scout")[0];
-        world.spawn((
-            ChildOf(ship),
-            DetachableCapsule(capsule),
-            docked_transform(&capsule),
-        ));
+        let pod = world
+            .spawn((
+                ChildOf(ship),
+                DetachableCapsule(capsule),
+                docked_transform(&capsule),
+                Visibility::Inherited,
+            ))
+            .id();
 
+        // The order of the app: the hull is hidden, the capsule flies out.
+        crate::models::sync_escape_pod_visuals(&mut world);
         launch_ejected_capsules(&mut world);
         launch_ejected_capsules(&mut world);
         assert!(is_launched(&mut world, ship));
+        assert_eq!(world.get::<Visibility>(hull), Some(&Visibility::Hidden));
+        assert_eq!(world.get::<Visibility>(pod), Some(&Visibility::Inherited));
         assert_eq!(world.query::<&Wreck>().iter(&world).count(), 1);
 
         world.entity_mut(ship).remove::<EscapePodEjected>();

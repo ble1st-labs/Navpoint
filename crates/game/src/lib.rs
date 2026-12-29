@@ -361,7 +361,7 @@ fn present_sector(world: &mut World) {
         .map_or(0, |presented| presented.0);
     let has_unpresented_npc = {
         let mut query =
-            world.query_filtered::<Entity, (With<NpcShip>, Without<models::PrimaryMaterial>)>();
+            world.query_filtered::<Entity, (With<NpcShip>, Without<models::Presented>)>();
         query.iter(world).next().is_some()
     };
     if generation == presented && !has_unpresented_npc {
@@ -693,13 +693,10 @@ mod tests {
             .clone()
             .player;
         let count_player_children = |world: &mut World| {
-            let mut query = world.query::<(
-                &bevy::ecs::hierarchy::ChildOf,
-                Has<crate::models::HullVisual>,
-            )>();
+            let mut query = world.query::<&bevy::ecs::hierarchy::ChildOf>();
             query
                 .iter(world)
-                .filter(|(child, _)| child.parent() == player)
+                .filter(|child| child.parent() == player)
                 .count()
         };
         let player_children_before = count_player_children(&mut world);
@@ -723,7 +720,7 @@ mod tests {
         assert_eq!(sector.stations.len(), 1);
         assert!(
             world
-                .get::<crate::models::PrimaryMaterial>(sector.stations[0])
+                .get::<crate::models::Presented>(sector.stations[0])
                 .is_some()
         );
         assert_eq!(sector.gates.len(), 2);

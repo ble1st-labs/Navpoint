@@ -186,7 +186,7 @@ fn spawn_main_menu(mut commands: Commands, user: Res<UserSettings>) {
             Pickable::default(),
             children![
                 text("NAVPOINT", 36.0, scale, TEXT),
-                text("M2 Sektor - prozeduraler Modellkatalog", 14.0, scale, TEXT),
+                text("M2 Sektor - Modellviewer", 14.0, scale, TEXT),
                 screen_button(AppScreen::Sector, "Start", scale),
                 settings_button(scale),
                 screen_button(AppScreen::ModelViewer, "Modellviewer", scale),

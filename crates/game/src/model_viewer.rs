@@ -1,5 +1,5 @@
-//! Procedural catalog viewer with a fixed-target orbit camera.
-//! Procedural catalog viewer with touch, mouse and keyboard orbit controls.
+//! Viewer for the released models with a fixed-target orbit camera and touch,
+//! mouse and keyboard orbit controls.
 //!
 //! Model switches replace exactly one catalog hierarchy.  The orbit target is
 //! always the world origin.  Yaw/pitch are preserved on a model switch, while
@@ -28,7 +28,10 @@ use bevy::{
     ui::Pressed,
     ui_widgets::{Activate, Button},
 };
-use std::collections::{HashMap, VecDeque};
+use std::{
+    collections::{HashMap, VecDeque},
+    sync::OnceLock,
+};
 
 pub const VIEWER_TARGET: Vec3 = Vec3::ZERO;
 pub const MIN_ORBIT_DISTANCE: f32 = 3.0;
@@ -190,6 +193,18 @@ impl OrbitCamera {
     }
 }
 
+/// Catalog entries with a released model, in catalog order.  The others are
+/// catalog data only and are not shown.
+pub(crate) fn viewer_entries() -> &'static [&'static ModelCatalogEntry] {
+    static ENTRIES: OnceLock<Vec<&ModelCatalogEntry>> = OnceLock::new();
+    ENTRIES.get_or_init(|| {
+        catalog_entries()
+            .iter()
+            .filter(|entry| crate::fleet_assets::has_released_model(entry))
+            .collect()
+    })
+}
+
 /// Runtime viewer state.  The root is an entity handle only; all model data
 /// continues to come from the static catalog entry.
 #[derive(Resource, Default)]
@@ -206,15 +221,15 @@ impl ModelViewerState {
     }
 
     pub fn selected_entry(&self) -> &'static ModelCatalogEntry {
-        catalog_entries()
+        viewer_entries()
             .get(self.selected_index)
-            .unwrap_or_else(|| &catalog_entries()[0])
+            .unwrap_or(&viewer_entries()[0])
     }
 
     /// The shown model if the selection is past the catalog entries.
     pub fn selected_exhibit(&self) -> Option<&'static Exhibit> {
         self.selected_index
-            .checked_sub(catalog_entries().len())
+            .checked_sub(viewer_entries().len())
             .and_then(|index| EXHIBITS.get(index))
     }
 
@@ -1187,8 +1202,8 @@ fn replace_model(
         }
     }
 
-    let Some(entry) = catalog_entries().get(index) else {
-        let exhibit = &EXHIBITS[index - catalog_entries().len()];
+    let Some(&entry) = viewer_entries().get(index) else {
+        let exhibit = &EXHIBITS[index - viewer_entries().len()];
         let root = viewer_exhibits::spawn(world, exhibit);
         let mut state = world.resource_mut::<ModelViewerState>();
         state.selected_index = index;
@@ -1225,7 +1240,7 @@ fn replace_model(
 }
 
 fn model_count() -> usize {
-    catalog_entries().len() + EXHIBITS.len()
+    viewer_entries().len() + EXHIBITS.len()
 }
 
 fn despawn_model(world: &mut World, root: Entity) -> Result<(), ModelCatalogError> {
@@ -1238,13 +1253,10 @@ fn despawn_model(world: &mut World, root: Entity) -> Result<(), ModelCatalogErro
 
 fn recommended_distance(entry: &ModelCatalogEntry) -> f32 {
     let distance = match entry.geometry {
-        GeometryParameters::Ship(ship) => {
-            if let Some(spec) = crate::fleet_assets::fleet_ship_asset(entry.id) {
+        GeometryParameters::Ship(_) => crate::fleet_assets::fleet_ship_asset(entry.id)
+            .map_or(DEFAULT_ORBIT_DISTANCE, |spec| {
                 spec.length.max(spec.width) * 1.65 + spec.height
-            } else {
-                ship.length.max(ship.wing_span) * 2.0 + ship.tail_height
-            }
-        }
+            }),
         GeometryParameters::Weapon(weapon) => {
             (weapon.body_dimensions.max_element() + weapon.barrel_length * 2.0) * 4.0
         }
@@ -1635,6 +1647,20 @@ mod tests {
             next_model(&mut world).unwrap();
         }
         assert_eq!(seen.len(), SHIP_LAYOUTS.len(), "every ship is shown");
+    }
+
+    /// No entry without a released GLB is listed.
+    #[test]
+    fn the_viewer_lists_the_released_models_only() {
+        let count = |category| {
+            viewer_entries()
+                .iter()
+                .filter(|entry| entry.category == category)
+                .count()
+        };
+        assert_eq!(count(ModelCategory::Ship), 16);
+        assert_eq!(count(ModelCategory::Weapon), 2);
+        assert_eq!(model_count(), 18 + EXHIBITS.len());
     }
 
     #[test]

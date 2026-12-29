@@ -1,10 +1,12 @@
-# Prozeduraler Schiff- und Waffenmodellkatalog
+# Schiff- und Waffenmodellkatalog
 
-- **Status:** Rendering-/Viewer-Katalog mit Headless-Tests und manuellem Desktop-Test. Alle 30 Schiffskonzepte und alle neuen universellen Waffenmodelle bleiben **Concept**, nicht implementierte Spielmechanik.
+> **Stand:** Die aus Code erzeugten Katalogmeshes und Hardpoint-Marker sind entfernt. Der Katalog enthält nur noch Daten und Transform-Frames; der Modellviewer zeigt ausschließlich die Einträge mit freigegebenem GLB (16 Schiffe, 2 Waffen). Die Abschnitte 1–7 beschreiben die Katalogdaten; Angaben zu Meshes und Markerformen sind Historie.
+
+- **Status:** Datenkatalog mit Headless-Tests. Alle 30 Schiffskonzepte und alle neuen universellen Waffenmodelle bleiben **Concept**, nicht implementierte Spielmechanik.
 - **Umfang:** 33 kanonische Schiffseinträge und 28 kanonische Waffenmodell-Einträge, insgesamt 61 Einträge. Lookup-Aliase erzeugen keine zusätzlichen Identitäten.
-- **Technik und Scope:** Dieser aktive Rust-/Bevy-Viewer erzeugt seine Meshes zur Laufzeit aus Parametern, ohne Binärassets oder neue Abhängigkeiten. Archivierte und künftige Blender-/GLB-Assets unter `assets/` sind ein separater Bestand und werden durch diesen Katalog nicht als integriert oder laufzeitverifiziert ausgegeben.
+- **Technik und Scope:** `spawn_catalog_model` erzeugt nur Transform-Hierarchien. Sichtbar wird ein Eintrag durch die GLBs aus `assets/runtime/`, die `crates/game/src/fleet_assets.rs` anhängt.
 - **Architekturgrenze:** `crates/game/src/model_catalog/` enthält nur Darstellung und Metadaten. Es werden keine Simulationsentitäten erzeugt, keine Module gemountet, keine Ziele gewählt und keine Waffen abgefeuert.
-- **Nachweisgrenze:** Die automatisierten Tests sind Headless-/ECS- und Mesh-Daten-Tests. Startmenü, Einstellungen und Viewer wurden zusätzlich auf dem Desktop visuell geprüft; ein Android-/Touch-Gerätetest wird nicht behauptet.
+- **Nachweisgrenze:** Die automatisierten Tests sind Headless-/ECS-Tests; ein Android-/Touch-Gerätetest wird nicht behauptet.
 
 ## 1. Abdeckung und Lücken
 
@@ -141,11 +143,7 @@ Die Geometrieparameter (`body_dimensions`, `barrel_length`, `barrel_radius`, `de
 ### Schiffe
 
 - Kanonische Basis: **-Z vorn, +Y oben, +X rechts**.
-- Jeder dokumentierte physische Hardpoint erhält eine eigene `CatalogHardpoint`-Entität mit lokaler `Transform` und genau einem sichtbaren Mesh-Kind mit `CatalogGeometryRole::HardpointMarker`.
-- Markerformen/-farben: F = langer oranger Quader, T = grüner achteckiger Zylinder, M = roter Quader, U = blauer Würfel, E = gelber Zylinder mit vier Ecken. Die maschinenlesbare Art steht zusätzlich in `HardpointMetadata.kind`.
-- Schiffsbasis-Hierarchien enthalten `ShipHull`/`ShipDetail`, aber keine `WeaponBody`/`WeaponDetail`, kein `CatalogWeaponMount` und kein `CatalogMuzzle`.
-- M2-Einträge referenzieren mit `simulation_definition` direkt die jeweilige `HardpointDefinition`. ID, Position, Richtung und gespawnter Transform werden gegen `STANDARD_HARDPOINTS`, `SCOUT_HARDPOINTS` und `HAULER_HARDPOINTS` getestet.
-- Auch M2-`FixedForward`-Marker sind im Katalog sichtbar. Das Feld `HardpointDefinition.weapon` wird für diese Basismodelle ignoriert; vorhandene Standard-Defaultbelegung erzeugt daher keine Waffen-Kinder.
+- Jeder dokumentierte physische Hardpoint erhält eine eigene `CatalogHardpoint`-Entität mit lokaler `Transform`, ohne Mesh. Die Art steht in `HardpointMetadata.kind`.
 - Concept-IDs und -Transforms sind grundsätzlich deterministisch aus Schiff-ID, Art, Index und Geometrie abgeleitet und als `HardpointTransformSource::CatalogProposal` markiert. Beim Schürfer ist das eine ausdrücklich dokumentierte Ausnahme: Sein Viewermodell bleibt `Concept`, aber seine vier Hardpoints referenzieren exakt `MINER_HARDPOINTS` als `SimulationDefinition`. Das ändert weder Modellstatus noch Modulfreigabe oder Runtime-Verifikation.
 
 ### Wechselwerk
@@ -201,12 +199,11 @@ Wichtige öffentliche Lesetypen für den Viewer:
 
 - `ModelCatalogEntry`: `id`, `display_name`, `aliases`, `category`, `status`, `source`, `geometry`, `ship_class`, `hardpoints`, `weapon`.
 - `CatalogModelRoot.entry`: Verknüpfung zur statischen Katalogdefinition der gespawnten Root.
-- `CatalogHardpoint.definition` und `.marker`: Mount-Metadaten und sichtbare Marker-Entität.
-- `CatalogGeometryPart.role`: Unterscheidung von Schiff, Marker und Waffe.
+- `CatalogHardpoint.definition`: Mount-Metadaten.
 - `CatalogWeaponMount` und `CatalogMuzzle`: explizite Waffen-Frames.
-- `ModelCatalogError::{UnknownModelId, NotCatalogRoot}`: Fehlerfälle ohne stille Fallback-Geometrie.
+- `ModelCatalogError::{UnknownModelId, NotCatalogRoot}`: Fehlerfälle.
 
-Der Modellviewer beschriftet `entry.status` sichtbar als `Implemented` oder `Concept` und kennzeichnet `Concept` ausdrücklich als nicht installierbar und nicht gameplay-implementiert. `spawn_catalog_model` initialisiert fehlende `Assets<Mesh>`- und `Assets<StandardMaterial>`-Ressourcen, sodass dieselbe API in App und Headless-`World` funktioniert.
+Der Modellviewer beschriftet `entry.status` sichtbar als `Implemented` oder `Concept` und kennzeichnet `Concept` ausdrücklich als nicht installierbar und nicht gameplay-implementiert. `spawn_catalog_model` braucht keine Asset-Ressourcen und funktioniert in App und Headless-`World` gleich.
 
 ## 9. Headless-Nachweise
 
@@ -216,12 +213,12 @@ Die Integrationstests in `crates/game/tests/model_catalog.rs` lesen beide Markdo
 - 27/27 Waffen-Familien-/Größenzellen plus H40;
 - kanonische IDs, Aliase und globale Hardpoint-IDs sowie nicht stapelnde Markerpositionen;
 - exakte M2-Definitionen und gespawnte M2-Transforms;
-- sichtbare Marker und dokumentierte Anzahlen für jeden Schiffseintrag;
-- echte, indizierte Low-poly-Meshes für alle 61 Einträge;
+- dokumentierte Hardpoint-Anzahlen für jeden Schiffseintrag;
+- keine aus Code erzeugten Meshes bei allen 61 Einträgen;
 - keine Waffen an Schiffsbasismodellen, unabhängige Waffen mit -Z-Muzzle;
 - Alias-Spawning, Fehlerfälle, unabhängige Roots und rekursives Spawn/Despawn.
 
-Fokussiert ausgeführter Stand:
+Historischer Stand (vor dem Entfernen der Katalogmeshes):
 
 ```text
 cargo test -p navpoint --test model_catalog --locked
@@ -249,6 +246,6 @@ erfolgreich (Exitcode 0)
 
 ## 10. Interaktiver Viewer
 
-Das Hauptmenü startet lazy in den M2-Sektor, öffnet die vorhandenen Einstellungen oder den Modellviewer. Der Viewer nutzt die oben dokumentierte Spawn-/Despawn-API, zeigt Hardpoint-Marker ohne aufgesetzte Waffen und hält Waffen als separate Hierarchien. Bildschirmrand-Buttons wechseln mit Wrap; Drag/Touch und WASD/Pfeiltasten steuern den Orbit um `Vec3::ZERO`, Pinch sowie +/- Buttons oder Tasten den Zoom.
+Das Hauptmenü startet lazy in den M2-Sektor, öffnet die vorhandenen Einstellungen oder den Modellviewer. Der Viewer nutzt die oben dokumentierte Spawn-/Despawn-API, listet nur Einträge mit freigegebenem GLB und dahinter die Modelle ohne Katalogeintrag. Bildschirmrand-Buttons wechseln mit Wrap; Drag/Touch und WASD/Pfeiltasten steuern den Orbit um `Vec3::ZERO`, Pinch sowie +/- Buttons oder Tasten den Zoom.
 
 Die Screen-Tests decken lazy Initialisierung, Sektor-Erhalt, Einstellungs-Wiederverwendung, Katalog-Spawn/Despawn, Wrap, ASCII-Anzeige, Orbit-Grenzen und die Kommando-/Disarm-Sicherheit ab. Startmenü, Einstellungen und Viewer wurden auf dem Desktop visuell geprüft. Auf dem Integrationsbranch wurden Hauptmenü, Viewer und erster Sektorstart erneut per Fensteraufnahme geprüft; `Sector initialized`, `Simulation configuration` und drei `Station spawned`-Einträge erschienen im Log. Touch/Pinch und die Android-Darstellung bleiben bis zu einem Gerätetest ausdrücklich offen.

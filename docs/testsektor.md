@@ -14,7 +14,7 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 
 ## Sichtbare Elemente
 
-- **Scout-Runtime-GLB:** alle Schiffe (Spieler und NPCs) verwenden das freigegebene `ship.m2.scout.lod0.glb`; prozedurale Meshes bleiben Fallback
+- **Scout-Runtime-GLB:** alle Schiffe (Spieler und NPCs) verwenden das freigegebene `ship.m2.scout.lod0.glb`; ohne Asset bleibt das Schiff unsichtbar (kein Platzhalter mehr)
 - **Lila Raute (Jumpgate):** je Sektor ein Gate-Platzhalter; das Beispiel verbindet Startsektor und Blausektor
 - **Zweiter Sektor:** Blausektor mit genau einer blauen Station; beim Sprung wird der alte Sektor entladen und der neue geladen und simuliert
 - **Cyanes Low-poly-Schiff:** freies Spielerschiff

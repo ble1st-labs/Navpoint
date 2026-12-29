@@ -1,6 +1,6 @@
-//! Attaches released weapon and utility GLB models (`assets/runtime/weapons/`
-//! and `assets/runtime/reference/`) onto matching `HardpointView` mounts,
-//! replacing the procedural placeholder cuboids once loaded.
+//! Attaches released turret GLB models (`assets/runtime/reference/`) onto
+//! matching `HardpointView` mounts, replacing the code-built cuboids once
+//! loaded.  Modules without a released model keep their cuboid.
 
 use std::collections::HashMap;
 
@@ -20,8 +20,6 @@ pub(crate) fn weapon_glb_for_hardpoint(
         return Some("reference/weapon.turret_pulse_1.m.lod0.glb");
     }
     match module_id {
-        "mining_laser" => Some("weapons/weapon.mining_beam_fixed_1.m.lod0.glb"),
-        "fixed_pulse_module" | "scout_fixed_pulse_module" => Some("weapons/fixed_pulse.lod0.glb"),
         "turret_pulse_module" | "station_defense" => Some("reference/turret_pulse.lod0.glb"),
         _ => None,
     }
@@ -394,9 +392,6 @@ mod tests {
     #[test]
     fn weapon_asset_paths_point_to_released_runtime_glbs() {
         for (hardpoint_id, module_id) in [
-            ("miner_utility_0", "mining_laser"),
-            ("scout_fixed_forward", "scout_fixed_pulse_module"),
-            ("standard_fixed_forward", "fixed_pulse_module"),
             ("standard_rotating_turret", "turret_pulse_module"),
             ("miner_turret_0", "turret_pulse_module"),
             ("station_defense", "station_defense"),
@@ -414,6 +409,14 @@ mod tests {
                 "not a binary glTF: {}",
                 path.display()
             );
+        }
+        // No released model: the code-built weapon stays.
+        for (hardpoint_id, module_id) in [
+            ("miner_utility_0", "mining_laser"),
+            ("scout_fixed_forward", "scout_fixed_pulse_module"),
+            ("standard_fixed_forward", "fixed_pulse_module"),
+        ] {
+            assert_eq!(weapon_glb_for_hardpoint(hardpoint_id, module_id), None);
         }
     }
 }

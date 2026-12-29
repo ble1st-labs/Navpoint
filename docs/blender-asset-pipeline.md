@@ -1,5 +1,7 @@
 # Navpoint Blender-Asset-Pipeline
 
+> Historie: Die hier beschriebene Job-Pipeline baut keine aktuellen Modelle mehr. `assets/assets-old/` und `assets/oldv2/` sind gelöscht, ebenso die Gruppen `weapons` und die Piloten dieser Pipeline; aktuelle Modelle baut `scripts/blender/v3/build_ships.py` (`design.md` §3).
+
 **Status:** Graybox-Grundlage mit offenen Reproduzierbarkeits- und Sichtprüfungsbefunden; keine A15-Messung und kein `runtime_verified`. Aktiv sind 28 Waffen in `reference` und `weapons`, die beiden Graybox-Piloten `ship.m2.scout` und `utility.escape_capsule.scout` in `scout_capsule` sowie `ship.concept.11.schuerfer` und `utility.escape_capsule.schuerfer` in `mining_capsule`. Die 33 älteren Schiffs-Asset-Sets sind unter `assets/assets-old/` und `scripts/blender/jobs-old/` archiviert. Für die Referenz gelten weiterhin `turret_pulse` (Alias `weapon.turret_pulse_1.s`), `weapon.turret_pulse_1.m` und `weapon.turret_pulse_1.l`.
 
 ## 1. Verbindliche Konventionen

@@ -15,8 +15,8 @@ Navpoint
 └── crates/game
     ├── Bevy-App und Fenster
     ├── Tastatur-, Touch-UI- und Kamera-Systeme
-    ├── 3D-Mesh- und Gizmo-Darstellung ohne externe Assets
-    ├── Startmenü, Bildschirm-Barriere und prozeduraler Modellviewer
+    ├── 3D-Darstellung aus GLB-Modellen, wenigen Code-Meshes und Gizmos
+    ├── Startmenü, Bildschirm-Barriere und Modellviewer
     ├── Logging-Capture, FPS-Diagnose und Log-Export
     └── modales Einstellungsfenster, persistente Benutzerwerte und FPS-Anzeige
 ```
@@ -65,7 +65,7 @@ Tastatureingaben, der Touch-Schieberegler, der virtuelle Joystick für Gier und 
 
 Die feste Simulation läuft ausschließlich mit `screens::in_sector`; `step_simulation` besitzt zusätzlich eine defensive Screen- und Sektor-Prüfung. Bildschirmwechsel neutralisieren Flug-, Docking-, Pointer- und Waffen-Arming-Eingaben. Legitime FIFO-Kommandos, Ergebnisse und Ereignisse werden nicht pauschal gelöscht. Angehängte Disarm-Kommandos laufen vor der nächsten Waffenberechnung; ein Regressionstest bestätigt erhaltene Kommando-Reihenfolge ohne Schuss bei der Rückkehr in den Sektor.
 
-Der Viewer umkreist den fixierten Zielpunkt `Vec3::ZERO`. Bildschirmrand-Buttons wechseln deterministisch mit Wrap zwischen den 61 Katalogeinträgen. Maus-/Touch-Drag und WASD/Pfeiltasten steuern den Orbit; Pinch, +/- Buttons und Tastatur +/- skalieren den Abstand. Yaw und Pitch bleiben beim Modellwechsel erhalten, der Abstand wird aus der neuen Geometrie abgeleitet. Schiffsbasismodelle zeigen Hardpoint-Marker ohne Waffen, Waffenmodelle bleiben separate Hierarchien mit Mount- und Muzzle-Frames. `Concept` ist sichtbar von `Implemented` unterschieden und erzeugt keine Simulationsregeln oder Modulfreigaben. Für die Standardschrift werden ausschließlich die angezeigten Viewer-Texte zu ASCII transliteriert; Katalog-IDs und Dokumentnamen bleiben kanonisch.
+Der Viewer umkreist den fixierten Zielpunkt `Vec3::ZERO`. Bildschirmrand-Buttons wechseln deterministisch mit Wrap zwischen den Katalogeinträgen mit GLB und den Modellen ohne Katalogeintrag. Maus-/Touch-Drag und WASD/Pfeiltasten steuern den Orbit; Pinch, +/- Buttons und Tastatur +/- skalieren den Abstand. Yaw und Pitch bleiben beim Modellwechsel erhalten, der Abstand wird aus den Modellmaßen abgeleitet. Schiffe tragen ihre Türme an den Sockeln, Waffenmodelle bleiben separate Hierarchien mit Mount- und Muzzle-Frames. `Concept` ist sichtbar von `Implemented` unterschieden und erzeugt keine Simulationsregeln oder Modulfreigaben. Für die Standardschrift werden ausschließlich die angezeigten Viewer-Texte zu ASCII transliteriert; Katalog-IDs und Dokumentnamen bleiben kanonisch.
 
 ## Logging und Export
 

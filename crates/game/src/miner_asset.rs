@@ -1,5 +1,5 @@
-//! Loads the released graybox runtime model `ship.concept.11.schuerfer` and
-//! replaces the procedural miner fallback meshes once available.
+//! Loads the released runtime model `ship.concept.11.schuerfer` and attaches it
+//! to every miner.
 
 use bevy::{asset::AssetServer, prelude::*};
 
@@ -50,7 +50,6 @@ fn attach_runtime_model(world: &mut World, owner: Entity, scene: &Handle<WorldAs
         .entity_mut(visual)
         .insert(LodModel::showing(paths, MINER_RADIUS, lod0));
     world.entity_mut(owner).insert(MinerRuntimeAttached);
-    crate::models::hide_procedural_scout_visuals(world, owner);
 }
 
 pub(crate) fn request_miner_model(world: &mut World, owner: Entity) {
@@ -111,7 +110,7 @@ pub(crate) fn sync_miner_model(world: &mut World) {
             bevy::log::error!(
                 target: "navpoint::models",
                 asset = MINER_LOD0_ASSET,
-                "Runtime miner model failed to load; keeping procedural fallback"
+                "Runtime miner model failed to load"
             );
             let mut requests = world.resource_mut::<MinerModelRequests>();
             requests.gltf = None;
@@ -124,7 +123,7 @@ pub(crate) fn sync_miner_model(world: &mut World) {
         bevy::log::error!(
             target: "navpoint::models",
             asset = MINER_LOD0_ASSET,
-            "Runtime miner model has no default scene; keeping procedural fallback"
+            "Runtime miner model has no default scene"
         );
         let mut requests = world.resource_mut::<MinerModelRequests>();
         requests.gltf = None;
