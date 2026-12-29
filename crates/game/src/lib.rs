@@ -542,6 +542,15 @@ fn log_events(world: &mut World) {
                 feedback.last_result = None;
                 feedback.last_error = Some(format!("EJECT: {error:?}"));
             }
+            navpoint_simulation::SimulationEvent::DockingRefusedContainers { ship } => {
+                if world.get::<PlayerShip>(ship).is_some() {
+                    world.init_resource::<actions::CommandFeedback>();
+                    let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                    feedback.last_result = None;
+                    feedback.last_error =
+                        Some("DOCK: erst Frachtcontainer abwerfen (C)".to_string());
+                }
+            }
             navpoint_simulation::SimulationEvent::SectorTransition { from, to } => {
                 info!(
                     target: "navpoint::simulation",

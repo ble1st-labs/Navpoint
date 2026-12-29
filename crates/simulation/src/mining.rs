@@ -8,10 +8,10 @@ use bevy_math::Vec3;
 
 use crate::{
     Activity, BLUE_SECTOR, CargoHold, DockedTo, EscapePodEjected, HOME_SECTOR, HardpointDefinition,
-    HardpointType, Heading, MINER_SHIP_CLASS, ModuleInventory, ModuleType, NpcShip, ORE_CARGO,
-    Position, SectorBounds, ShipClassDefinition, ShipClassId, ShipState, SimulationConfig,
-    SimulationEvent, SimulationEvents, Velocity, clamp_motion, heading_along,
-    initialize_ship_runtime, muzzle_world_position, register_npc_entity,
+    HardpointType, Heading, MINER_SHIP_CLASS, ModuleInventory, ModuleType, NPC_HULL_RADIUS,
+    NpcShip, ORE_CARGO, Position, SectorBounds, ShipClassDefinition, ShipClassId, ShipState,
+    SimulationConfig, SimulationEvent, SimulationEvents, StationFrame, Velocity, clamp_motion,
+    heading_along, initialize_ship_runtime, muzzle_world_position, register_npc_entity, way_around,
 };
 
 /// Default asteroid radius in the start sector.
@@ -617,6 +617,7 @@ pub fn default_sector_bounds() -> Vec3 {
 /// Helper to step simple straight-line miner motion toward `target_pos`.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn step_miner_kinematics(
+    stations: &[StationFrame],
     pos: &mut Vec3,
     vel: &mut Vec3,
     heading: &mut Heading,
@@ -631,7 +632,8 @@ pub(crate) fn step_miner_kinematics(
         *vel = Vec3::ZERO;
         return true;
     }
-    let desired_velocity = to_target.normalize_or_zero() * speed;
+    let aim = way_around(stations, *pos, target_pos, NPC_HULL_RADIUS);
+    let desired_velocity = (aim - *pos).normalize_or_zero() * speed;
     let next_position = *pos + desired_velocity * dt;
     let (clamped_pos, clamped_vel) = clamp_motion(next_position, desired_velocity, bounds);
     *pos = clamped_pos;

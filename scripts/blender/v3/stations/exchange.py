@@ -1,44 +1,76 @@
-"""Rohstoffbörse (docs/station-design.md §7): a trading house with two stacked
-bay decks, the Kontor above them and a large price board on top, open ore silos
-on the -X wing, upright gas tanks on the +X wing, a container yard below each
-wing and the weighbridge behind the core.  It only buys, stores and resells."""
+"""Rohstoffbörse (docs/station-design.md §11, §12): one wedge hull with the
+Schlund in its bow and the price board above it.  Three open ore silos (-X) and
+three gas tanks (+X) are sunk halfway into the flanks; they are the roots of the
+four Fluegelkais.  The stern carries the freight fork (ore tippers left, gas taps
+right), the dial of the scale above it and the weighbridge below.  It only buys,
+stores and resells."""
 import math
 
 from stations import common
 
 ACCENT = "#8A6247"
-ORANGE = "#E07B24"
 
-FACE = -34.0
-SILO_X = (66.0, 90.0, 114.0)
-SILO_Z, SILO_R = -12.0, 10.5
-ARM_Y, ARM_Z = 20.0, 10.0
-YARD_Y = -46.0
+FACE = -78.0
+STERN = 40.0  # transom: the cells end here
+FORK = STERN + common.CELL_DEPTH
+QUAY_X, QUAY_TIP_X, QUAY_Y = 76.0, 286.0, 34.0
+SILO_X, SILO_R, SILO_Z = 66.0, 10.5, (-13.0, 8.0, 29.5)
+BOARD_Z = -60.0
+
+# (z, half width of the flank, chine height, half width of deck and of keel).
+# All chamfers rise 3:4, which keeps every face of the hull flat.
+PROFILE = ((FACE + 0.5, 54.0, 11.0, 50.0, 50.0), (-62.0, 57.0, 13.0, 49.0, 49.0),
+           (-36.0, 62.0, 15.0, 46.0, 44.0), (-10.0, 66.0, 17.0, 38.0, 40.0), (STERN, 68.0, 17.0, 40.0, 42.0))
+
+# Ore on the -X flank, gas on the +X flank; upper pair first.
+QUAYS = [{"x0": sx * QUAY_X, "x1": sx * QUAY_TIP_X, "y": sy * QUAY_Y, "z": STERN}
+         for sy in (1.0, -1.0) for sx in (-1.0, 1.0)]
 
 LAYOUT = {
-    "decks": [(0.0, -9.0, FACE), (0.0, 9.0, FACE)],
-    "arms": [{"x0": sx * 50.0, "x1": sx * 220.0, "y": sy * ARM_Y, "z": ARM_Z}
-             for sx in (-1.0, 1.0) for sy in (-1.0, 1.0)],
-    "turrets": [("S", sx * 132.0, 0.3, -11.0) for sx in (-1.0, 1.0)]
-               + [("S", sx * 83.0, -54.0, 0.0) for sx in (-1.0, 1.0)]
-               + [("M", sx * 45.0, 17.3, -24.0) for sx in (-1.0, 1.0)],
-    # The second slot (a filled one) lies on the weighbridge.
-    "containers": [(-62.0, YARD_Y, -14.0, 0.0), (0.0, 1.0, 31.0, 0.0)]
-                  + [(sx * x, YARD_Y, z, 0.0) for sx in (-1.0, 1.0) for x in (62.0, 76.0, 90.0, 104.0)
-                     for z in (-14.0, 14.0) if (sx, x, z) != (-1.0, 62.0, -14.0)],
-    "projectors": [(14.0, -45.0, 0.0, (1, 0, 0)), (-14.0, -45.0, 0.0, (-1, 0, 0)),
-                   (122.0, -4.0, -11.0, (0, -1, 0)), (-122.0, -4.0, -11.0, (0, -1, 0)),
-                   (0.0, 22.0, 31.0, (0, -1, 0))],
-    "hull": [((-24.0, 17.0, -18.0), (24.0, 42.0, 12.0)),
-             ((-42.0, 50.0, -9.0), (42.0, 82.0, -3.0)),
-             ((-14.0, -56.0, -24.0), (14.0, -17.0, 8.0)),
-             ((-138.0, -4.0, -24.0), (-52.0, 0.0, 2.0)),
-             ((52.0, -4.0, -24.0), (138.0, 0.0, 2.0)),
-             ((-125.0, 0.0, -23.0), (-55.0, 38.0, -1.0)),
-             ((56.0, 0.0, -22.0), (124.0, 36.0, -2.0)),
-             ((-112.0, -54.0, -28.0), (-54.0, -39.0, 28.0)),
-             ((54.0, -54.0, -28.0), (112.0, -39.0, 28.0)),
-             ((-24.0, -8.0, 12.0), (24.0, -4.8, 50.0))],
+    "gate": (0.0, 0.0, FACE),
+    "bays": 4,
+    "quays": QUAYS,
+    "terminal": {"at": (0.0, 0.0, FORK), "field": "large",
+                 "cells": common.cell_grid(-15.0, 0.0, 8, 2, "tipper") + common.cell_grid(60.0, 0.0, 2, 2, "tap"),
+                 "emitters": 4},
+    # Heavy guns at the poles, light ones on the quay tips (two up, two down).
+    "turrets": [("M", 0.0, 38.3, 8.0), ("M", 0.0, -36.8, 8.0)]
+               + [common.quay_turret(quay, "S") for quay in QUAYS],
+    "projectors": [(sx * 26.0, 38.2, 28.0, (0, 1, 0)) for sx in (-1.0, 1.0)]
+                  + [(sx * 26.0, -36.7, 28.0, (0, -1, 0)) for sx in (-1.0, 1.0)]
+                  + [(sx * 41.4, 43.0, BOARD_Z - 2.4, (0, 0, -1)) for sx in (-1.0, 1.0)]
+                  + [(sx * 40.0, 27.0, STERN + 0.2, (0, 0, 1)) for sx in (-1.0, 1.0)]
+                  + [(sx * 44.0, -27.0, STERN + 0.2, (0, 0, 1)) for sx in (-1.0, 1.0)]
+                  + [(sx * 66.2, 0.0, -35.0, (int(sx), 0, 0)) for sx in (-1.0, 1.0)]
+                  + [(quay["x1"] + common.quay_sign(quay) * 0.2, quay["y"], STERN - 7.0,
+                      (int(common.quay_sign(quay)), 0, 0)) for quay in QUAYS],
+    "hull": [
+        # Bow, around the gate block: flanks, forehead, chin.
+        ((-55.5, -13.0, -77.5), (-51.0, 13.0, -62.0)), ((51.0, -13.0, -77.5), (55.5, 13.0, -62.0)),
+        ((-51.0, 10.0, -77.5), (51.0, 16.5, -62.0)), ((-51.0, -16.5, -77.5), (51.0, -10.0, -62.0)),
+        ((-59.5, -17.0, -62.0), (-51.0, 17.0, -36.0)), ((51.0, -17.0, -62.0), (59.5, 17.0, -36.0)),
+        ((-49.0, 10.0, -62.0), (49.0, 23.0, -36.0)), ((-49.0, -23.5, -62.0), (49.0, -10.0, -36.0)),
+        # Middle and stern: flank band, deck, keel.
+        ((-64.0, -18.0, -36.0), (64.0, 18.0, -10.0)),
+        ((-56.0, 18.0, -36.0), (56.0, 23.0, -10.0)), ((-56.0, -23.0, -36.0), (56.0, -18.0, -10.0)),
+        ((-48.0, 22.0, -36.0), (48.0, 32.5, -10.0)), ((-46.0, -32.0, -36.0), (46.0, -22.0, -10.0)),
+        ((-67.0, -19.0, -10.0), (67.0, 19.0, STERN)),
+        ((-59.0, 19.0, -10.0), (59.0, 27.0, STERN)), ((-47.0, 27.0, -10.0), (47.0, 38.0, STERN)),
+        ((-59.0, -27.0, -10.0), (59.0, -19.0, STERN)), ((-49.0, -36.5, -10.0), (49.0, -27.0, STERN)),
+        # Kontor, price board, dial, weighbridge.
+        ((-15.0, 23.0, -46.0), (15.0, 35.0, -36.0)), ((-18.2, 30.0, -36.0), (18.2, 42.0, -10.0)),
+        ((-42.8, 23.0, BOARD_Z - 2.2), (42.8, 47.0, BOARD_Z + 2.2)),
+        ((-9.0, 18.0, STERN), (9.0, 36.0, STERN + 2.6)),
+        ((-30.0, -29.0, STERN), (30.0, -24.6, 88.0)),
+        # Silos (with their hoppers) and tanks, conveyor and manifold on top.
+        ((-76.5, -40.0, -23.5), (-55.5, 45.0, STERN)), ((55.5, -43.0, -23.5), (76.5, 43.0, STERN)),
+        ((-74.0, -49.0, -21.0), (-58.0, -40.0, 37.5)),
+        ((-69.0, 49.5, -16.0), (-63.0, 54.5, 32.5)), ((64.5, 43.0, -15.0), (67.5, 49.0, 31.5)),
+    ]
+    # Flank emitter pads and the fairings of the quay roots.
+    + [((min(sx * 58.0, sx * 66.0), -4.0, -39.0), (max(sx * 58.0, sx * 66.0), 4.0, -31.0)) for sx in (-1.0, 1.0)]
+    + [((min(sx * 66.0, sx * 76.0), sy * QUAY_Y - 4.0, -12.0), (max(sx * 66.0, sx * 76.0), sy * QUAY_Y + 4.0, STERN))
+       for sx in (-1.0, 1.0) for sy in (-1.0, 1.0)],
 }
 
 
@@ -47,196 +79,321 @@ def build(s):
 
 
 def body(s):
-    s.paint["orange"] = ORANGE
+    s.paint["shell"] = "#6C757E"
+    s.paint["plate"] = "#8B9298"
+    s.paint["rock"] = "#6B4A33"
     detail, fine = s.lod == "LOD0", s.lod != "LOD2"
-    core(s, detail, fine)
+    hull(s, fine)
+    plating(s, detail, fine)
+    kontor(s, detail, fine)
     price_board(s, detail, fine)
-    wings(s, detail, fine)
-    for index, x in enumerate(SILO_X):
-        silo(s, -x, (27.0, 33.0, 20.0)[index])
-        gas_tank(s, x, index)
-    ore_loader(s, detail, fine)
-    gas_pipes(s, detail, fine)
-    yards(s, detail, fine)
+    quay_roots(s, fine)
+    for z in SILO_Z:
+        silo(s, -SILO_X, z, detail, fine)
+        tank(s, SILO_X, z, detail, fine)
+    conveyor(s, detail, fine)
+    manifold(s, detail, fine)
+    for side in (-1.0, 1.0):
+        s.box("EmitterPad", (side * 62.0, 0.0, -35.0), (8.0, 8.0, 8.0), "shell")
+    dial(s, detail, fine)
     weighbridge(s, detail, fine)
 
 
-def core(s, detail, fine):
-    # Back of the decks, arm roots and the keel down to the container yards.
-    s.box("Spine", (0.0, 0.0, 8.9), (60.0, 34.0, 6.2), "hull")
+# ------------------------------------------------------------------------- hull
+def section(z):
+    """Outline of the hull at z, counter-clockwise seen from behind."""
+    for a, b in zip(PROFILE, PROFILE[1:]):
+        if z <= b[0]:
+            break
+    t = (z - a[0]) / (b[0] - a[0])
+    flank, chine, deck, keel = (a[i] + (b[i] - a[i]) * t for i in range(1, 5))
+    top, bottom = chine + 0.75 * (flank - deck), -chine - 0.75 * (flank - keel)
+    return [(keel, bottom), (flank, -chine), (flank, chine), (deck, top), (-deck, top), (-flank, chine),
+            (-flank, -chine), (-keel, bottom)]
+
+
+# Faces of the outline: 0 lower right, 1 right flank, 2 upper right, 3 deck,
+# 4 upper left, 5 left flank, 6 lower left, 7 keel.
+def on_hull(face, t, z, lift=0.07):
+    points = section(z)
+    (ax, ay), (bx, by) = points[face], points[(face + 1) % 8]
+    length = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5
+    return (ax + (bx - ax) * t + (by - ay) / length * lift, ay + (by - ay) * t - (bx - ax) / length * lift, z)
+
+
+def band(s, face, t0, t1, z0, z1, paint, lift=0.07):
+    """A strip lying on one face of the hull, from z0 to z1."""
+    cuts = [z0] + [row[0] for row in PROFILE if z0 < row[0] < z1] + [z1]
+    for a, b in zip(cuts, cuts[1:]):
+        s.quad("Band", [on_hull(face, t0, a, lift), on_hull(face, t1, a, lift), on_hull(face, t1, b, lift),
+                        on_hull(face, t0, b, lift)], paint)
+
+
+def hull(s, fine):
+    stations = [row[0] for row in PROFILE if fine or row[0] != -62.0]
+    vertices = [(x, y, z) for z in stations for x, y in section(z)]
+    faces = [tuple(range(7, -1, -1))]
+    for ring in range(len(stations) - 1):
+        a, b = ring * 8, ring * 8 + 8
+        faces += [(a + i, a + (i + 1) % 8, b + (i + 1) % 8, b + i) for i in range(8)]
+    faces.append(tuple(range(len(vertices) - 8, len(vertices))))
+    part = s.mesh("Hull", vertices, faces, "shell")
+    common.carve_gate(s, LAYOUT, part)
+
+
+def plating(s, detail, fine):
+    """Chine stripes, plates, seams and a few narrow light slits."""
+    front = FACE + 1.0
+    # Accent lines along the upper chines: they draw the wedge from afar.
+    for face, t0, t1 in ((1, 0.86, 0.99), (5, 0.01, 0.14)):
+        band(s, face, t0, t1, front, STERN - 0.2, "accent")
+    # Dark recess along the flanks in front of the silos.
+    for face in (1, 5):
+        band(s, face, 0.3, 0.7, front + 3.0, -41.0, "dark")
+        band(s, face, 0.47, 0.53, front + 6.0, -45.0, "window", 0.12)
+    for face in (2, 4):
+        inner = (0.62, 0.68) if face == 2 else (0.32, 0.38)
+        for z0, z1 in ((-72.0, -63.0), (-58.0, -48.0), (-6.0, 6.0), (11.0, 23.0)):
+            band(s, face, *inner, z0, z1, "window")
+    if not fine:
+        return
+    # Armour plates on the deck and the keel.
+    band(s, 3, 0.08, 0.3, -34.0, STERN - 3.0, "plate")
+    band(s, 3, 0.7, 0.92, -34.0, STERN - 3.0, "plate")
+    band(s, 7, 0.1, 0.34, -58.0, STERN - 3.0, "dark")
+    band(s, 7, 0.66, 0.9, -58.0, STERN - 3.0, "dark")
+    band(s, 7, 0.48, 0.52, -70.0, STERN - 4.0, "accent")
+    for face in (2, 4):
+        span = (0.04, 0.5) if face == 2 else (0.5, 0.96)
+        band(s, face, *span, -44.0, -30.0, "plate")
+    for face in (0, 6):
+        span = (0.2, 0.8)
+        band(s, face, *span, -54.0, -30.0, "plate")
+        band(s, face, 0.47, 0.53, -22.0, -8.0, "window")
+        band(s, face, 0.47, 0.53, 0.0, 14.0, "window")
+    # Slits beside the gate numbers, above and below the frame.
     for side in (-1.0, 1.0):
-        s.box("ArmRoot", (side * 47.0, 0.0, 10.2), (14.0, 52.0, 11.6), "second")
-        s.box("ArmRootBand", (side * 47.0, 0.0, 16.1), (12.0, 2.0, 0.4), "orange")
-        s.box("DeckBand", (side * 52.15, 0.0, -14.0), (0.3, 3.0, 40.0), "orange")
-    s.box("Keel", (0.0, -34.0, -8.0), (24.0, 36.0, 32.0), "second")
-    s.box("KeelBand", (0.0, -28.0, -8.0), (24.6, 2.4, 32.6), "accent")
-    s.cyl("KeelFoot", (0.0, -54.0, -8.0), 9.0, 4.4, "dark", axis="Y", segments=8, radius_top=12.0)
-    s.cyl("KeelGlow", (0.0, -56.3, -8.0), 6.0, 0.4, "engine", axis="Y", segments=8)
-    # Kontor: the trading office with its lit floors and a glazed control level.
-    s.box("Kontor", (0.0, 28.0, -3.0), (48.0, 22.2, 30.0), "hull")
-    s.box("KontorBase", (0.0, 18.2, -3.0), (50.0, 2.2, 32.0), "accent")
-    s.box("KontorGlass", (0.0, 34.0, -3.0), (49.0, 4.0, 31.0), "canopy")
-    s.box("KontorRoof", (0.0, 39.8, -3.0), (52.0, 1.8, 34.0), "second")
-    s.box("RoofTrim", (0.0, 39.8, -20.2), (50.0, 0.8, 0.4), "orange")
-    if fine:
-        for y in (22.5, 27.0):
-            for i in range(14):
-                if i % 5 != 4:
-                    s.box("OfficeWindow", (-19.5 + i * 3.0, y, -18.1), (1.8, 1.4, 0.2), "window")
-            for side in (-1, 1):
-                s.window_row(side * 24.08, y, -16.0, 10.0, side, skip=5)
-                s.window_row(side * 30.08, y - 18.0, 7.0, 11.0, side, skip=9)
+        for y in (-12.0, 12.0):
+            common.decal(s, "BowSlit", (side * 35.0, y, FACE + 0.46), (18.0, 0.7, 0.0), (0, 0, -1), "window")
+    if not detail:
+        return
+    for z in (-54.0, -24.0, 2.0, 20.0, 34.0):
+        for face in range(8):
+            if z < FACE + common.GATE_DEPTH + 1.0 and face in (1, 5):
+                continue
+            band(s, face, 0.0, 1.0, z, z + 0.45, "dark", 0.1)
+    for side in (-1.0, 1.0):
+        for z in (15.0, 34.0):
+            s.box("DeckVent", (side * 16.0, 38.3, z), (9.0, 0.6, 3.2), "dark")
+        s.box("KeelTank", (side * 16.0, -36.9, -6.0), (10.0, 0.8, 14.0), "dark")
+        s.between("Mast", (side * 34.0, 38.0, 36.0), (side * 34.0, 50.0, 39.0), 0.3)
+        s.box("MastLamp", (side * 34.0, 50.4, 39.0), (0.9, 0.9, 0.9), "warn")
+
+
+def kontor(s, detail, fine):
+    """The trading office: a low blister sunk into the forehead."""
+    s.loft("Kontor", [(-46.0, 12.0, 20.0, 29.0, 2.5), (-34.0, 18.0, 24.0, 39.0, 5.0),
+                      (-18.0, 18.0, 30.0, 42.0, 5.0), (-9.0, 12.0, 32.0, 40.0, 3.0)], "plate")
+    s.loft("KontorGlass", [(-34.2, 18.15, 33.0, 35.4, 0.3), (-18.0, 18.15, 34.6, 37.0, 0.3)], "canopy")
     if detail:
-        for x in range(-20, 21, 5):
-            s.box("Mullion", (x, 34.0, -18.6), (0.4, 4.2, 0.3), "dark")
-        for x in (-22.0, 22.0):
-            s.between("Antenna", (x, 40.0, 9.0), (x, 56.0, 9.0), 0.35)
-            s.box("AntennaLamp", (x, 56.4, 9.0), (1.0, 1.0, 1.0), "engine")
+        for side in (-1.0, 1.0):
+            common.decal(s, "Skylight", (side * 5.0, 42.03, -23.0), (1.0, 0.0, 8.0), (0, 1, 0), "window")
+            for z in (-31.0, -27.0, -23.0):
+                y = 34.2 + (z + 34.2) * 0.099
+                s.box("Mullion", (side * 18.2, y, z), (0.3, 2.6, 0.35), "dark")
+
+
+# ------------------------------------------------------------------- price board
+def seven(s, number, x, y, z, facing):
+    """A small seven-segment figure; `facing` is -1 (front) or 1 (back)."""
+    bars = {"a": (0.0, 1.5, 1.5, 0.4), "g": (0.0, 0.0, 1.5, 0.4), "d": (0.0, -1.5, 1.5, 0.4),
+            "f": (0.75, 0.75, 0.4, 1.5), "e": (0.75, -0.75, 0.4, 1.5),
+            "b": (-0.75, 0.75, 0.4, 1.5), "c": (-0.75, -0.75, 0.4, 1.5)}
+    for key in common.DIGITS[number]:
+        dx, dy, w, h = bars[key]
+        common.decal(s, "Price", (x - facing * dx, y + dy, z), (w, h, 0.0), (0, 0, facing), "window")
 
 
 def price_board(s, detail, fine):
-    for x in (-18.0, 18.0):
-        s.box("BoardMast", (x, 46.0, -6.0), (4.0, 12.0, 4.0), "second")
-    s.box("Board", (0.0, 66.0, -6.0), (82.0, 30.0, 4.0), "dark")
-    for y in (50.4, 81.6):
-        s.box("BoardFrame", (0.0, y, -6.0), (85.0, 2.0, 6.0), "orange")
-    for x in (-41.6, 41.6):
-        s.box("BoardPost", (x, 66.0, -6.0), (2.4, 29.6, 5.2), "accent")
-        s.box("BoardLamp", (x, 83.4, -6.0), (1.6, 1.8, 1.6), "engine")
-    wares = ("ore", "canopy", "hull", "warn", "accent")
-    lengths = ((5, 3, 4), (4, 4, 2), (6, 2, 5), (3, 5, 3), (5, 4, 4))
-    # Both faces; `left` mirrors the columns so each reads from its own side.
-    for z, left in ((-8.15, 1.0), (-3.85, -1.0)):
-        for row, ware in enumerate(wares):
-            y = 76.0 - row * 5.0
-            s.box("WareIcon", (left * 34.0, y, z), (5.0, 3.2, 0.3), ware)
-            up = row in (0, 2, 3)
-            s.box("Trend", (left * -34.0, y, z), (4.0, 2.6, 0.3), "engine" if up else "orange")
-            start = 28.0
-            for group, count in enumerate(lengths[row]):
-                paint = "orange" if group == 2 else "window"
-                # Single glyphs on the front; the back gets plain bars.
-                if fine and left > 0:
-                    for i in range(count):
-                        s.box("Glyph", (left * (start - i * 2.4), y, z), (1.7, 2.6, 0.3), paint)
+    z = BOARD_Z
+    for side in (-1.0, 1.0):
+        s.box("BoardStrut", (side * 27.0, 21.5, z), (4.0, 7.0, 3.0), "dark")
+        s.box("BoardPost", (side * 41.4, 35.0, z), (2.8, 24.0, 4.4), "accent")
+    s.box("Board", (0.0, 35.0, z), (80.0, 21.0, 3.0), "dark")
+    for y in (24.0, 46.0):
+        s.box("BoardFrame", (0.0, y, z), (80.0, 1.8, 3.8), "accent")
+    wares = ("ore", "canopy", "hull", "warn", "rock", "glass", "plate", "accent")
+    figures = ((247, 318), (176, 425), (531, 264), (382, 147))
+    trends = ((1, 0), (0, 1), (1, 1), (0, 1))
+    # Front (-Z, its left is +X) and back.
+    for facing in (-1, 1):
+        face = z + facing * 1.52
+        for row in range(4 if fine else 3):
+            y = 42.0 - row * (4.7 if fine else 6.0)
+            for column, centre in enumerate((20.0, -18.0)):
+                left = -facing  # screen left as a sign of x
+                x = centre * left
+                if not fine:
+                    common.decal(s, "Price", (x, y, face), (20.0, 2.6, 0.0), (0, 0, facing), "window")
+                    continue
+                ware = wares[row * 2 + column]
+                common.decal(s, "Ware", (x + left * 12.5, y, face), (4.6, 3.0, 0.0), (0, 0, facing), ware)
+                up = trends[row][column]
+                common.decal(s, "Trend", (x - left * 10.5, y, face), (3.0, 1.4, 0.0), (0, 0, facing),
+                             "engine" if up else "warn")
+                if detail and facing < 0:
+                    for place, digit in enumerate(str(figures[row][column])):
+                        seven(s, int(digit), x + left * (5.0 - place * 3.6), y, face, facing)
                 else:
-                    s.box("Price", (left * (start - (count - 1) * 1.2), y, z), (count * 2.4, 2.6, 0.3), paint)
-                start -= (24.0, 19.0, 0.0)[group]
-
-
-def wings(s, detail, fine):
-    for side in (-1.0, 1.0):
-        s.box("Girder", (side * 93.0, -2.0, -11.0), (90.0, 4.0, 26.0), "second")
-        s.box("GirderStripe", (side * 93.0, -2.0, -24.2), (88.0, 1.4, 0.4), "warn")
-        s.box("GirderEnd", (side * 138.4, -2.0, -11.0), (0.8, 4.6, 26.6), "orange")
-        for x in (54.5, 111.5):
-            s.between("YardPost", (side * x, -52.5, -1.0), (side * x, -3.0, -1.0), 1.4, "dark")
-        if fine:
-            s.between("YardBrace", (side * 11.0, -22.0, -1.0), (side * 54.5, -42.0, -1.0), 1.2, "dark")
-        if detail:
-            for x in (60.0, 78.0, 102.0, 124.0, 136.0):
-                s.box("GirderLamp", (side * x, -3.2, -24.5), (1.0, 0.8, 0.6), "engine")
-
-
-def silo(s, x, fill):
-    """An open silo of eight wall staves with the ore heap visible from above."""
-    height, inner = 36.0, SILO_R - 1.0
-    s.cyl("SiloFoot", (x, 1.0, SILO_Z), SILO_R + 0.4, 2.2, "dark", axis="Y", segments=8)
-    if s.lod == "LOD2":
-        s.cyl("Silo", (x, fill / 2, SILO_Z), SILO_R, fill, "accent", axis="Y", segments=8)
-        s.cyl("Ore", (x, fill + 2.0, SILO_Z), inner, 4.0, "ore", axis="Y", segments=8, radius_top=2.0)
-        return
-    from mathutils import Matrix
-    width = 2.0 * inner * math.tan(math.pi / 8.0)
-    for i in range(8):
-        angle = i * math.pi / 4.0
-        turn = Matrix.Rotation(angle, 4, "Y")
-        # Local +Z of the stave points away from the silo's axis.
-        out = lambda r, y: (x + math.sin(angle) * r, y, SILO_Z + math.cos(angle) * r)
-        # The front stave is cut down to the fill level, which shows the ore.
-        front = i == 4
-        top = fill if front else height
-        s.box("Stave", out(inner + 0.5, top / 2 + 1.0), (width, top, 1.0), "accent", rotation=turn)
-        s.box("StaveBand", out(inner + 1.2, 9.0), (width, 1.8, 0.5), "hull", rotation=turn)
-        s.box("Sill", out(inner + 0.55, top + 1.5), (width - 0.2, 1.0, 1.5), "orange", rotation=turn)
-        corner = angle + math.pi / 8.0
-        r = inner / math.cos(math.pi / 8.0) + 0.6
-        cx, cz = x + math.sin(corner) * r, SILO_Z + math.cos(corner) * r
-        s.between("SiloRib", (cx, 1.0, cz), (cx, height + 2.0, cz), 0.8, "second")
-    s.cyl("OreBody", (x, fill / 2 + 1.0, SILO_Z), inner - 0.1, fill, "ore", axis="Y", segments=8)
-    s.cyl("OreHeap", (x, fill + 3.5, SILO_Z), inner - 0.6, 5.0, "ore", axis="Y", segments=7, radius_top=1.2)
-
-
-def gas_tank(s, x, index):
-    band = ("canopy", "orange", "accent")[index]
-    s.cyl("TankFoot", (x, 2.5, SILO_Z), 7.5, 5.2, "dark", axis="Y", segments=10)
-    s.cyl("TankBelly", (x, 7.0, SILO_Z), 6.0, 4.0, "hull", axis="Y", segments=12, radius_top=10.0)
-    s.cyl("Tank", (x, 18.0, SILO_Z), 10.0, 18.0, "hull", axis="Y", segments=12)
-    s.cyl("TankShoulder", (x, 29.5, SILO_Z), 10.0, 5.0, "hull", axis="Y", segments=12, radius_top=6.5)
-    s.cyl("TankDome", (x, 33.5, SILO_Z), 6.5, 3.0, "hull", axis="Y", segments=12, radius_top=2.0)
-    for y, thick in ((11.0, 1.6), (21.0, 5.0)):
-        s.cyl("TankBand", (x, y, SILO_Z), 10.3, thick, band, axis="Y", segments=12)
-    s.cyl("TankValve", (x, 35.8, SILO_Z), 1.8, 2.0, "dark", axis="Y", segments=8)
-    if s.lod == "LOD0":
-        s.box("TankLamp", (x, 37.3, SILO_Z), (0.9, 1.0, 0.9), "engine")
-        s.between("TankLadder", (x, 5.0, SILO_Z - 10.7), (x, 29.0, SILO_Z - 10.7), 0.3)
-        s.box("Gauge", (x, 21.0, SILO_Z - 10.35), (1.4, 4.0, 0.3), "window")
-
-
-def ore_loader(s, detail, fine):
-    """A bridge crane over the silos that drops the bought ore in."""
-    for x in (-78.0, -102.0):
-        s.between("CranePost", (x, -1.0, SILO_Z), (x, 45.0, SILO_Z), 0.9, "second")
-    for x in (-53.0, -130.0):
-        s.between("CranePost", (x, -1.0, SILO_Z), (x, 45.0, SILO_Z), 1.4, "second")
-    s.box("CraneRail", (-91.5, 45.6, SILO_Z), (80.0, 2.0, 4.0), "warn")
-    s.box("Trolley", (-90.0, 43.4, SILO_Z), (8.0, 3.0, 7.0), "orange")
-    s.between("Chute", (-90.0, 42.0, SILO_Z), (-90.0, 39.0, SILO_Z), 1.8, "dark")
-    if detail:
-        s.box("TrolleyCab", (-90.0, 43.4, SILO_Z - 3.7), (4.0, 1.8, 0.5), "window")
-
-
-def gas_pipes(s, detail, fine):
-    s.between("Manifold", (50.0, 38.6, SILO_Z), (114.0, 38.6, SILO_Z), 1.2, "accent")
-    for x in SILO_X:
-        s.between("Riser", (x, 36.0, SILO_Z), (x, 38.6, SILO_Z), 0.9, "accent")
-    s.between("Downpipe", (52.0, 38.6, SILO_Z), (52.0, -1.0, SILO_Z), 1.4, "accent")
+                    common.decal(s, "Price", (x - left * 0.5, y, face), (11.0, 2.4, 0.0), (0, 0, facing), "window")
     if fine:
-        for x in (78.0, 102.0):
-            s.between("LowPipe", (x, 1.4, SILO_Z - 6.0), (x, 1.4, SILO_Z + 6.0), 1.2, "orange")
-        s.between("LowMain", (52.0, 1.4, SILO_Z - 11.0), (114.0, 1.4, SILO_Z - 11.0), 0.9, "second")
+        common.decal(s, "BoardDivider", (0.0, 35.0, z - 1.52), (0.6, 18.0, 0.0), (0, 0, -1), "accent")
 
 
-def yards(s, detail, fine):
+# ------------------------------------------------------------------------- flanks
+def quay_roots(s, fine):
+    """Fairings that carry the wings out of the silos and tanks."""
     for side in (-1.0, 1.0):
-        for z in (-22.0, 22.0):
-            s.box("YardBeam", (side * 61.5, -52.8, z), (101.0, 1.7, 3.0), "second")
-        for x in (54.5, 83.0, 111.5):
-            s.box("YardCross", (side * x, -52.95, 0.0), (3.0, 1.7, 47.0), "dark")
-        s.box("YardSpine", (side * 61.5, -53.1, 0.0), (101.0, 1.7, 3.0), "dark")
-        s.box("YardEdge", (side * 112.3, -52.8, 0.0), (0.6, 2.2, 47.0), "warn")
-        if fine:
-            for z in (-27.0, 27.0):
-                s.box("YardLamp", (side * 111.5, -51.4, z - math.copysign(3.6, z)), (1.0, 1.2, 1.0), "engine")
+        for up in (-1.0, 1.0):
+            y = up * QUAY_Y
+            s.plate("QuayRoot", [(side * 56.0, -22.0), (side * 76.2, -6.0), (side * 76.2, STERN),
+                                 (side * 56.0, STERN)], y, 8.0, "shell")
+            if fine:
+                s.box("RootBand", (side * 76.2, y, 17.0), (0.5, 2.0, 45.0), "accent")
+
+
+def ring(s, name, x, y0, y1, z, outer, inner, segments, paint):
+    """An open octagonal collar (the mouth of a silo)."""
+    loops = []
+    for radius, y in ((outer, y0), (outer, y1), (inner, y1), (inner, y0)):
+        loops += [(x + radius * math.cos(2 * math.pi * (i + 0.5) / segments), y,
+                   z + radius * math.sin(2 * math.pi * (i + 0.5) / segments)) for i in range(segments)]
+    faces = []
+    for loop in range(3):
+        for i in range(segments):
+            a, b = loop * segments, (loop + 1) * segments
+            j = (i + 1) % segments
+            faces.append((a + i, b + i, b + j, a + j))
+    s.mesh(name, loops, faces, paint)
+
+
+def silo(s, x, z, detail, fine):
+    """An open ore silo: hopper below, the heap visible from above."""
+    if not fine:
+        s.cyl("Silo", (x, 0.0, z), SILO_R, 82.0, "accent", axis="Y")
+        s.cyl("Heap", (x, 43.5, z), SILO_R - 1.0, 5.0, "rock", axis="Y", radius_top=1.5)
+        return
+    s.cyl("Silo", (x, 0.0, z), SILO_R, 80.0, "accent", axis="Y", segments=10)
+    s.cyl("Hopper", (x, -43.0, z), 5.0, 6.0, "second", axis="Y", segments=10, radius_top=SILO_R)
+    s.cyl("Outlet", (x, -47.5, z), 3.4, 3.0, "dark", axis="Y", segments=8)
+    ring(s, "Mouth", x, 39.6, 44.6, z, SILO_R + 0.4, SILO_R - 1.2, 10 if detail else 8, "dark")
+    s.cyl("Heap", (x, 43.5, z), SILO_R - 1.3, 7.0, "rock", axis="Y", segments=7, radius_top=1.2)
+    for y in (-27.0, 27.0):
+        s.cyl("SiloBand", (x, y, z), SILO_R + 0.35, 2.0, "dark", axis="Y", segments=10)
+    if detail:
+        for y in (-12.0, 12.0):
+            s.cyl("SiloHoop", (x, y, z), SILO_R + 0.2, 0.6, "plate", axis="Y", segments=10)
+        s.box("SiloGauge", (x - SILO_R - 0.1, 16.0, z), (0.4, 6.0, 1.0), "window")
+        s.box("OutletLamp", (x, -49.3, z), (1.2, 0.6, 1.2), "warn")
+
+
+def tank(s, x, z, detail, fine):
+    """A gas tank with domed ends."""
+    if not fine:
+        s.cyl("Tank", (x, 0.0, z), SILO_R, 74.0, "hull", axis="Y")
+        for up in (-1.0, 1.0):
+            s.cyl("Dome", (x, up * 40.0, z), SILO_R if up > 0 else 4.0, 6.0, "hull", axis="Y",
+                  radius_top=4.0 if up > 0 else SILO_R)
+        s.cyl("TankBand", (x, 20.0, z), SILO_R + 0.3, 5.0, "accent", axis="Y")
+        return
+    s.cyl("Tank", (x, 0.0, z), SILO_R, 74.0, "hull", axis="Y")
+    s.cyl("Shoulder", (x, 39.0, z), SILO_R, 4.0, "hull", axis="Y", radius_top=7.4)
+    s.cyl("Dome", (x, 42.0, z), 7.4, 2.0, "hull", axis="Y", radius_top=3.0)
+    s.cyl("Shoulder", (x, -39.0, z), 7.4, 4.0, "hull", axis="Y", radius_top=SILO_R)
+    s.cyl("Dome", (x, -42.0, z), 3.0, 2.0, "hull", axis="Y", radius_top=7.4)
+    s.cyl("Valve", (x, 44.0, z), 1.8, 2.4, "dark", axis="Y", segments=8)
+    s.cyl("Drain", (x, -44.0, z), 1.8, 2.4, "dark", axis="Y", segments=8)
+    for y, thick in ((-22.0, 6.0), (-12.0, 1.4), (20.0, 6.0)):
+        s.cyl("TankBand", (x, y, z), SILO_R + 0.3, thick, "accent", axis="Y")
+    if detail:
+        s.box("TankGauge", (x + SILO_R + 0.1, 6.0, z), (0.4, 8.0, 1.0), "window")
+        s.box("TankLamp", (x, 45.6, z), (0.9, 0.9, 0.9), "engine")
+
+
+def conveyor(s, detail, fine):
+    """Drops the bought ore into the silos, fed from the deck."""
+    x, first, last = -SILO_X, SILO_Z[0], SILO_Z[-1]
+    s.box("Conveyor", (x, 51.5, (first + last) / 2), (5.0, 3.4, last - first + 5.0), "shell")
+    if not fine:
+        return
+    s.box("ConveyorCover", (x, 53.5, (first + last) / 2), (3.6, 0.8, last - first + 3.0), "warn")
+    s.between("Feeder", (-36.0, 37.0, first), (x, 51.0, first), 1.7, "shell")
+    for z in SILO_Z:
+        s.between("Chute", (x, 50.0, z), (x, 46.0, z), 1.4, "dark")
+    if detail:
+        for z in (-2.5, 18.75):
+            s.between("Brace", (x - SILO_R, 44.0, z), (x, 50.0, z), 0.5, "plate")
+            s.between("Brace", (x + SILO_R, 44.0, z), (x, 50.0, z), 0.5, "plate")
+            s.box("ConveyorLamp", (x, 54.2, z), (0.9, 0.7, 0.9), "warn")
+
+
+def manifold(s, detail, fine):
+    """Connects the valves of the gas tanks and runs down into the deck."""
+    if not fine:
+        return
+    x, first, last = SILO_X, SILO_Z[0], SILO_Z[-1]
+    s.between("Manifold", (x, 46.6, first), (x, 46.6, last), 1.1, "accent")
+    s.between("Downpipe", (x, 46.6, first), (36.0, 36.5, first), 1.5, "accent")
+    if detail:
+        s.between("Return", (x - 7.0, 38.0, last), (38.0, 37.0, last), 0.9, "plate")
+        for z in SILO_Z:
+            s.cyl("Wheel", (x, 48.2, z), 2.0, 0.5, "warn", axis="Y", segments=8)
+
+
+# -------------------------------------------------------------------------- stern
+def dial(s, detail, fine):
+    """The dial of the scale above the freight cells."""
+    y = 27.0
+    s.cyl("DialRim", (0.0, y, STERN + 1.0), 9.0, 2.2, "accent", segments=16)
+    s.cyl("DialFace", (0.0, y, STERN + 2.15), 7.4, 0.3, "window", segments=16)
+    s.between("Needle", (0.0, y, STERN + 2.55), (3.8, y + 4.2, STERN + 2.55), 0.45, "dark")
+    if not fine:
+        return
+    s.cyl("Hub", (0.0, y, STERN + 2.5), 1.0, 0.5, "dark", segments=8)
+    for dx, dy, w, h in ((0, 6.0, 0.6, 1.8), (6.0, 0, 1.8, 0.6), (-6.0, 0, 1.8, 0.6),
+                         (4.3, 4.3, 0.9, 0.9), (-4.3, 4.3, 0.9, 0.9), (-4.3, -4.3, 0.9, 0.9), (4.3, -4.3, 0.9, 0.9)):
+        if detail:
+            common.decal(s, "Tick", (dx, y + dy, STERN + 2.33), (w, h, 0.0), (0, 0, 1), "dark")
+    # Light slits beside the dial and under the cells.
+    for side in (-1.0, 1.0):
+        common.decal(s, "SternSlit", (side * 24.0, 31.0, STERN + 0.03), (20.0, 0.7, 0.0), (0, 0, 1), "window")
+        common.decal(s, "SternSlit", (side * 24.0, 23.0, STERN + 0.03), (20.0, 0.7, 0.0), (0, 0, 1), "window")
+        common.decal(s, "SternSlit", (side * 24.0, -19.0, STERN + 0.03), (20.0, 0.7, 0.0), (0, 0, 1), "window")
 
 
 def weighbridge(s, detail, fine):
-    s.box("Scale", (0.0, -6.4, 31.0), (48.0, 3.2, 38.4), "second")
+    """The scale under the fork: a deck with a load plate and hazard stripes."""
+    s.box("Weighbridge", (0.0, -26.9, (STERN - 0.3 + 88.0) / 2), (60.0, 4.0, 88.0 - STERN + 0.3), "shell")
+    common.decal(s, "LoadPlate", (0.0, -24.88, 66.0), (38.0, 0.0, 30.0), (0, 1, 0), "plate")
+    for side in (-1.0, 1.0):
+        s.between("ScaleStrut", (side * 22.0, -35.5, STERN - 2.0), (side * 24.0, -28.6, 74.0), 1.5, "dark")
+    if not fine:
+        return
     for i in range(12):
-        s.box("ScaleStripe", (-22.0 + i * 4.0, -6.4, 50.3), (4.0, 1.6, 0.3), "warn" if i % 2 == 0 else "dark")
-    s.box("ScaleNeck", (0.0, -10.0, 10.0), (18.0, 6.0, 6.0), "dark")
-    for x in (-18.0, 18.0):
-        s.between("ScaleStrut", (x * 0.6, -26.0, 7.0), (x, -7.0, 44.0), 1.4, "dark")
-        s.box("GantryLeg", (x * 1.1, 9.0, 31.0), (3.0, 28.0, 5.0), "hull")
-        s.box("GantryFoot", (x * 1.1, -3.6, 31.0), (4.0, 2.6, 8.0), "orange")
-    s.box("GantryBeam", (0.0, 24.0, 31.0), (46.0, 4.0, 6.0), "accent")
-    # The dial of the scale, readable from behind.
-    s.cyl("DialRim", (0.0, 31.5, 31.0), 7.0, 2.0, "orange", segments=12)
-    s.cyl("DialFace", (0.0, 31.5, 32.2), 5.6, 0.6, "window", segments=12)
-    s.between("Needle", (0.0, 31.5, 32.7), (3.0, 34.8, 32.7), 0.45)
-    for x in (-4.0, 4.0) if fine else ():
-        for z in (24.0, 38.0):
-            s.between("Sling", (x * 0.6, 22.0, 31.0), (x, 7.4, z), 0.25, "warn")
-    if fine:
-        s.box("WeighHut", (-16.0, -1.6, 45.0), (9.0, 6.6, 8.0), "hull")
-        s.box("WeighGlass", (-16.0, -0.4, 45.0), (9.4, 2.0, 8.4), "canopy")
+        common.decal(s, "ScaleStripe", (-27.5 + i * 5.0, -26.9, 88.02), (5.0, 2.6, 0.0), (0, 0, 1),
+                     "warn" if i % 2 == 0 else "dark")
+    for i in range(10):
+        common.decal(s, "ScaleStripe", (-22.5 + i * 5.0, -24.86, 85.5), (5.0, 0.0, 3.0), (0, 1, 0),
+                     "warn" if i % 2 == 0 else "dark")
+    for side in (-1.0, 1.0):
+        common.decal(s, "ScaleEdge", (side * 20.0, -24.86, 66.0), (1.4, 0.0, 32.0), (0, 1, 0), "warn")
+        common.decal(s, "ScaleRail", (side * 28.0, -24.86, 64.0), (1.2, 0.0, 44.0), (0, 1, 0), "accent")
+        for z in (44.0, 64.0, 84.0):
+            s.box("ScaleLamp", (side * 29.2, -24.5, z), (1.0, 0.9, 1.0), "engine")
+    if detail:
+        # The weigh hut with its glazing, clear of the load plate.
+        s.loft("WeighHut", [(42.0, 4.0, -25.0, -19.0, 1.0), (48.0, 4.0, -25.0, -19.0, 1.0)], "plate")
+        common.decal(s, "HutGlass", (0.0, -21.0, 48.02), (6.0, 1.6, 0.0), (0, 0, 1), "canopy")
+        for x in (-12.0, 12.0):
+            for z in (54.0, 78.0):
+                s.cyl("LoadCell", (x, -24.6, z), 1.8, 0.6, "dark", axis="Y", segments=8)

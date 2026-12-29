@@ -340,7 +340,9 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 
 ## 11. Umbau: Schlund und Flügelkai
 
-**Beschlossen:** Kleine Schiffe docken durch einen **Schlund** in den Stationskern, große an **Flügelkais**. **Noch nicht gebaut.**
+**Beschlossen:** Kleine Schiffe docken durch einen **Schlund** in den Stationskern, große an **Flügelkais**.
+
+**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an 14 Stationen und am neuen Chemiewerk (nur Chemiewerk steht auf dem zweiten Ring). Die Maße und Turmplätze der neu gebauten Rümpfe stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Noch offen: Elektronikwerk, Arsenal, Manufaktur, Werft (nur Platzhaltermodelle), Wachboje, Bastion und die drei Satelliten, außerdem Stationstürme, Traktorstrahl mit Sichtprüfung und Vierpunktgriff sowie die LOD-Umschaltung.
 
 ### 11.1 Bauregeln
 
@@ -463,7 +465,7 @@ Die neuen Rümpfe verdecken anders; nach dem Umbau wird neu gemessen. Die Satell
 
 ## 12. Frachtterminals
 
-**Vorschlag, noch nicht gebaut.** Die heutigen Racks an den Flanken sind Dekoration. Ein Terminal ist ein Ort, an dem man Container abgibt und abholt. Jeder Container bleibt dabei ein eigenes Ding mit eigener Ladung (`design.md` §4.11).
+**Stand 2026-12-29:** Gabel und Zellen sind an den umgebauten Stationen modelliert, die Spielmechanik (abwerfen, einziehen, lagern, abholen) fehlt noch. Die Racks an den Flanken alter Modelle sind Dekoration. Ein Terminal ist ein Ort, an dem man Container abgibt und abholt. Jeder Container bleibt dabei ein eigenes Ding mit eigener Ladung (`design.md` §4.11).
 
 ### 12.1 Gemeinsamer Aufbau: die Frachtgabel
 

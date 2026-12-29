@@ -17,16 +17,16 @@ use std::collections::BTreeMap;
 
 use crate::{
     Activity, Asteroid, CargoClassDefinition, CargoHold, EnergyState, EscapePodEjected,
-    FreightContainer, FreightLink, Heading, MiningBeams, MiningPhase, ModuleInventory, NpcMiner,
-    NpcShip, ORE_CARGO, Position, STANDARD_SHIP_CLASS, ShipControlInput, ShipState,
-    SimulationConfig, SimulationEvent, SimulationEvents, Station, StationBufferCapacity,
-    StationDefense, StationHull, StationInventory, StationModuleInventory, StationTrade,
-    StoredAsteroid, TestSector, Velocity, advance_station_energy, advance_station_modules,
-    cargo_aboard, cargo_with_containers, clamp_motion, emit_ore_mined, initialize_ship_runtime,
-    mass_per_volume, miner_cargo_almost_full, mining_standoff_position, push_out_of_asteroid,
-    recompute_ship_derived, register_npc_entity, register_station_entity, ship_collision_radius,
-    spawn_asteroid, spawn_station, step_miner_kinematics, step_mining_extraction, stow_cargo,
-    stow_in,
+    FreightContainer, FreightLink, Heading, MiningBeams, MiningPhase, ModuleInventory,
+    NPC_HULL_RADIUS, NpcMiner, NpcShip, ORE_CARGO, Position, STANDARD_SHIP_CLASS, ShipControlInput,
+    ShipState, SimulationConfig, SimulationEvent, SimulationEvents, Station, StationBufferCapacity,
+    StationDefense, StationFrame, StationHull, StationInventory, StationModuleInventory,
+    StationTrade, StoredAsteroid, TestSector, Velocity, advance_station_energy,
+    advance_station_modules, cargo_aboard, cargo_with_containers, clamp_motion, emit_ore_mined,
+    initialize_ship_runtime, mass_per_volume, miner_cargo_almost_full, mining_standoff_position,
+    push_out_of_asteroid, recompute_ship_derived, register_npc_entity, register_station_entity,
+    ship_collision_radius, spawn_asteroid, spawn_station, stations_in, step_miner_kinematics,
+    step_mining_extraction, stow_cargo, stow_in, way_around,
 };
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -799,6 +799,8 @@ pub fn load_sector(world: &mut World, id: u32) {
     world.insert_resource(crate::SectorBounds {
         half_extents: crate::sector_bounds_half_extents(id),
     });
+    // Stations stay in the world across transitions and may stand far out.
+    crate::fit_sector_bounds(world, id);
     world.insert_resource(TestSector {
         id,
         player,
@@ -962,6 +964,7 @@ enum TraderStepOutcome {
 
 #[allow(clippy::too_many_arguments)]
 fn step_trader_kinematics(
+    stations: &[StationFrame],
     pos: &mut Vec3,
     vel: &mut Vec3,
     heading: &mut Heading,
@@ -976,7 +979,8 @@ fn step_trader_kinematics(
         *vel = Vec3::ZERO;
         return true;
     }
-    let desired_velocity = to_target.normalize_or_zero() * speed;
+    let aim = way_around(stations, *pos, target_pos, NPC_HULL_RADIUS);
+    let desired_velocity = (aim - *pos).normalize_or_zero() * speed;
     let next_position = *pos + desired_velocity * dt;
     let (clamped_pos, clamped_vel) = clamp_motion(next_position, desired_velocity, bounds);
     *pos = clamped_pos;
@@ -1002,6 +1006,7 @@ fn step_miner_for_jump(
     dt: f32,
     outbound_jumps: &mut Vec<(Entity, u32, StoredNpc)>,
 ) {
+    let stations = stations_in(world, sector.id);
     // Clear any lingering mining beams on ejected pods so shots never freeze in space.
     for &npc in &sector.npcs {
         if world.get::<EscapePodEjected>(npc).is_some()
@@ -1050,6 +1055,7 @@ fn step_miner_for_jump(
                         let standoff =
                             mining_standoff_position(pos, ast_pos, miner.standoff_distance);
                         if step_miner_kinematics(
+                            &stations,
                             &mut pos,
                             &mut vel,
                             &mut heading,
@@ -1122,6 +1128,7 @@ fn step_miner_for_jump(
                     .iter()
                     .find(|g| g.target_sector == miner.sell_sector)
                     && step_miner_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
@@ -1144,6 +1151,7 @@ fn step_miner_for_jump(
                 if let Some(&station) = sector.stations.first() {
                     let station_pos = crate::position(world, station);
                     if step_miner_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
@@ -1187,6 +1195,7 @@ fn step_miner_for_jump(
                     .iter()
                     .find(|g| g.target_sector == miner.home_sector)
                     && step_miner_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
@@ -1257,6 +1266,8 @@ pub fn advance_npc_traders_and_inactive_sectors(
         .is_some_and(|mode| mode.0);
     let dt = config.fixed_delta_seconds;
 
+    let stations = stations_in(world, sector.id);
+
     // 1. Active-sector NPC traders.
     let mut outbound_jumps: Vec<(Entity, u32, StoredNpc)> = Vec::new();
     let trader_entities = sector
@@ -1281,6 +1292,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                 if let Some(&station) = sector.stations.first() {
                     let station_pos = crate::position(world, station);
                     if step_trader_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
@@ -1325,6 +1337,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                     .find(|g| g.target_sector == trader.sell_sector)
                 {
                     if step_trader_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
@@ -1349,6 +1362,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                 if let Some(&station) = sector.stations.first() {
                     let station_pos = crate::position(world, station);
                     if step_trader_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
@@ -1394,6 +1408,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                     .find(|g| g.target_sector == trader.home_sector)
                 {
                     if step_trader_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
@@ -1516,6 +1531,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                     NpcTradePhase::GoToBuyStation if sector_id == trader.home_sector => {
                         if let Some(station) = stored.stations.first_mut()
                             && step_trader_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1554,6 +1570,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             .iter()
                             .find(|g| g.target_sector == trader.sell_sector)
                             && step_trader_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1575,6 +1592,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                     NpcTradePhase::GoToSellStation if sector_id == trader.sell_sector => {
                         if let Some(station) = stored.stations.first_mut()
                             && step_trader_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1614,6 +1632,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             .iter()
                             .find(|g| g.target_sector == trader.home_sector)
                             && step_trader_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1675,6 +1694,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                                     miner.standoff_distance,
                                 );
                                 if step_miner_kinematics(
+                                    &[],
                                     &mut npc.position,
                                     &mut npc.velocity,
                                     &mut npc.heading,
@@ -1736,6 +1756,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             .iter()
                             .find(|g| g.target_sector == miner.sell_sector)
                             && step_miner_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1757,6 +1778,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                     MiningPhase::GoToSellStation if sector_id == miner.sell_sector => {
                         if let Some(station) = stored.stations.first_mut()
                             && step_miner_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1795,6 +1817,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             .iter()
                             .find(|g| g.target_sector == miner.home_sector)
                             && step_miner_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1859,6 +1882,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         .iter()
                         .find(|g| g.target_sector == target_sector)
                         && step_trader_kinematics(
+                            &[],
                             &mut npc.position,
                             &mut npc.velocity,
                             &mut npc.heading,
@@ -1892,6 +1916,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                 } else {
                     let target = npc.npc.waypoints[npc.npc.target_index];
                     if step_trader_kinematics(
+                        &[],
                         &mut npc.position,
                         &mut npc.velocity,
                         &mut npc.heading,
@@ -2024,6 +2049,7 @@ fn step_roamers_for_jump(
         })
         .collect::<Vec<_>>();
 
+    let stations = stations_in(world, sector.id);
     for (npc, mut nav, target_sector) in roamers {
         let Some(gate_spec) = gate_specs(sector.id)
             .iter()
@@ -2035,6 +2061,7 @@ fn step_roamers_for_jump(
         let mut vel = crate::velocity(world, npc);
         let mut heading = *world.get::<Heading>(npc).expect("heading missing");
         let reached = step_trader_kinematics(
+            &stations,
             &mut pos,
             &mut vel,
             &mut heading,

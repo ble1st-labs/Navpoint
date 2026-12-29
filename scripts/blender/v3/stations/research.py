@@ -1,40 +1,117 @@
-"""Forschungsstation (docs/station-design.md §7): a big parabolic dish tilted
-towards the bay side, two lab rings around the core, sensor booms and a probe
-launch ramp under the stern."""
+"""Forschungsstation (docs/station-design.md §7, §11, §12): one flat octagonal
+hull with the Schlund in the bow, the big parabolic dish recessed as a bowl
+into its back, two lab rings around a keel spindle, one Fluegelkai to +X, a
+sensor boom to -X, a probe launch ramp under the stern and the sample lock
+(freight fork) below the dish."""
 import math
 
 from stations import common
 
 ACCENT = "#6C7BD9"
 
+FACE = -62.0
+QUAY = {"x0": 46.0, "x1": 256.0, "y": 0.0, "z": 10.0}
+# Sensor boom opposite the quay: instrument head, pods along the truss.
+HEAD_X, BOOM_Z = -136.0, -18.0
+PODS = (-76.0, -104.0)
+# Keel spindle and its lab rings as (y, radius, half tube).
+SPINDLE_Z, KEEL_Y = -12.0, -56.0
+RINGS = ((-35.0, 49.0, 3.0), (-49.0, 34.0, 2.4))
+
+# Dish: opening axis tilted towards the bow, its rim centred over z = -10.
+TILT = math.radians(18.0)
+RADIUS, DEPTH, LIP = 38.0, 12.0, 3.0
+AXIS = (0.0, math.cos(TILT), -math.sin(TILT))
+UP = (0.0, math.sin(TILT), math.cos(TILT))
+VERTEX = (0.0, 19.0, -10.0 + DEPTH * math.sin(TILT))
+# Feed pod at the focus of the bowl.
+FEED = (0.0, 47.5, -15.5)
+
+# Hull sections along Z:
+# (z, flank x, bottom y, flank low y, flank high y, top y, bottom x, top x)
+HULL = (
+    (FACE + 0.5, 46.0, -13.0, -5.0, 5.0, 13.0, 36.0, 37.0),
+    (-46.0, 52.0, -18.0, -5.0, 5.0, 15.0, 34.0, 40.0),
+    (-18.0, 52.0, -19.0, -5.0, 5.0, 15.0, 34.0, 40.0),
+    (10.0, 46.0, -18.0, -5.0, 5.0, 15.0, 30.0, 34.0),
+    (26.0, 36.0, -11.0, -3.0, 5.0, 14.0, 24.0, 27.0),
+    (44.0, 22.0, 0.0, 2.0, 8.0, 12.0, 17.0, 16.0),
+)
+# Keel bulge that carries the four sample cells; it ends at their backs.
+LOCK = (
+    (-4.0, 22.0, -21.0, -19.0, -16.0, -13.0, 16.0, 18.0),
+    (6.0, 32.0, -31.0, -27.0, -15.0, -12.0, 28.0, 28.0),
+    (20.0, 32.0, -31.0, -27.0, -15.0, -12.0, 28.0, 28.0),
+)
+
+
+def _ring_boxes(y, radius, tube, diagonal_steps):
+    """Hit boxes along a lab ring: four straight bars, the diagonals in steps."""
+    spans = [(k * 90.0 - 22.5, k * 90.0 + 22.5) for k in range(4)]
+    for k in range(4):
+        start, width = k * 90.0 + 22.5, 45.0 / diagonal_steps
+        spans += [(start + i * width, start + (i + 1) * width) for i in range(diagonal_steps)]
+    boxes = []
+    for a, b in spans:
+        points = [(r * math.cos(math.radians(t)), SPINDLE_Z + r * math.sin(math.radians(t)))
+                  for t in (a, (a + b) / 2.0, b) for r in (radius - tube, radius + tube * 0.6)]
+        xs, zs = [p[0] for p in points], [p[1] for p in points]
+        boxes.append(((round(min(xs), 2), y - tube, round(min(zs), 2)),
+                      (round(max(xs), 2), y + tube, round(max(zs), 2))))
+    return boxes
+
+
 LAYOUT = {
-    "decks": [(0.0, 0.0, -40.0)],
-    "arms": [{"x0": 12.0, "x1": 182.0, "y": 0.0, "z": 8.0}],
+    "gate": (0.0, 0.0, FACE),
+    "bays": 2,
+    "quays": [QUAY],
+    "terminal": {"at": (0.0, -22.0, 46.0), "field": "small",
+                 "cells": common.cell_grid(0.0, -22.0, 4, 1, "comb"), "emitters": 2},
+    # Above and below at both far ends, where the dish hides nothing.
     "turrets": [
-        ("S", -45.0, 8.2, -30.0), ("S", 45.0, 8.2, -30.0),
-        ("S", -45.0, -8.2, -30.0), ("S", 45.0, -8.2, -30.0),
+        common.quay_turret(QUAY, "S"),
+        common.quay_turret(QUAY, "S", below=True, inset=24.0),
+        ("S", HEAD_X, 5.3, BOOM_Z),
+        ("S", HEAD_X, -5.3, BOOM_Z),
     ],
-    # Delivery apron on -X behind the deck, served by the two projectors.
-    "containers": [(x, 0.0, 24.0, 0.0) for x in (-28.0, -42.0, -56.0, -70.0)],
-    "projectors": [(-30.0, 3.0, 0.0, (0, 0, 1)), (-46.0, 3.0, 0.0, (0, 0, 1))],
+    "projectors": [
+        (FEED[0], FEED[1] + 2.2, FEED[2], (0, 1, 0)),           # on the feed pod
+        (0.0, KEEL_Y - 2.2, SPINDLE_Z, (0, -1, 0)),             # keel cap
+        (46.0, 10.5, -44.2, (0, 0, -1)), (-46.0, 10.5, -44.2, (0, 0, -1)),  # side labs
+        (0.0, 6.0, 44.2, (0, 0, 1)),                            # stern
+        (32.2, -21.5, 13.0, (1, 0, 0)), (-32.2, -21.5, 13.0, (-1, 0, 0)),   # sample lock
+        (QUAY["x1"] + 0.2, 0.0, 2.0, (1, 0, 0)),                # quay tip
+        (HEAD_X - 7.2, 0.0, BOOM_Z, (-1, 0, 0)),                # sensor head
+    ],
     "hull": [
-        ((-14.0, -46.0, 1.0), (14.0, 34.0, 29.0)),        # core
-        ((-43.0, -23.0, -27.0), (43.0, -17.0, 57.0)),     # upper lab ring
-        ((-32.0, -36.0, -16.0), (32.0, -32.0, 46.0)),     # lower lab ring
-        ((-35.0, 8.0, -36.0), (35.0, 19.0, -4.0)),        # deck labs
-        ((-44.0, 38.0, -4.0), (44.0, 80.0, 40.0)),        # dish
-        ((-78.0, -9.0, 9.0), (-14.0, -6.0, 39.0)),        # apron
-        ((-5.0, -47.0, 29.0), (5.0, -28.0, 100.0)),       # launch ramp
+        # Brow and chin beside the gate block, then midships and stern.
+        ((-44.0, 10.0, -61.5), (44.0, 15.0, -18.0)),
+        ((-40.0, -18.0, -61.5), (40.0, -10.0, -18.0)),
+        ((-50.0, -18.5, -18.0), (50.0, 15.0, 10.0)),
+        ((-41.0, -15.0, 10.0), (41.0, 15.0, 26.0)),
+        ((-28.0, -4.0, 26.0), (28.0, 13.0, 44.0)),
+        # Collar of the dish, rising towards the stern.
+        ((-30.0, 15.0, -50.0), (30.0, 23.0, -32.0)),
+        ((-41.0, 15.0, -32.0), (41.0, 31.0, -10.0)),
+        ((-41.0, 15.0, -10.0), (41.0, 38.0, 10.0)),
+        ((-31.0, 15.0, 10.0), (31.0, 43.0, 29.0)),
+        ((-3.6, FEED[1] - 2.0, FEED[2] - 3.6), (3.6, FEED[1] + 2.0, FEED[2] + 3.6)),
+        # Side labs.
+        ((40.0, 10.0, -44.0), (52.0, 16.5, -20.0)),
+        ((-52.0, 10.0, -44.0), (-40.0, 16.5, -20.0)),
+        # Sample lock, keel spindle and probe ramp.
+        ((-32.0, -31.0, 2.0), (32.0, -15.0, 20.0)),
+        ((-11.0, KEEL_Y - 2.0, SPINDLE_Z - 11.0), (11.0, -19.0, SPINDLE_Z + 11.0)),
+        ((-5.4, -58.5, -1.0), (5.4, -50.0, 30.0)),
+        ((-5.4, -54.0, 30.0), (5.4, -43.0, 63.0)),
+        # Sensor boom, its pods and the head.
+        ((-129.0, -1.9, BOOM_Z - 1.0), (-52.0, 1.9, BOOM_Z + 1.0)),
+        *[((x - 3.5, -3.2, BOOM_Z - 3.2), (x + 3.5, 3.2, BOOM_Z + 3.2)) for x in PODS],
+        ((HEAD_X - 7.0, -6.0, BOOM_Z - 10.5), (HEAD_X + 7.0, 6.0, BOOM_Z + 7.0)),
+        *_ring_boxes(*RINGS[0], diagonal_steps=2),
+        *_ring_boxes(*RINGS[1], diagonal_steps=1),
     ],
 }
-
-# Dish: vertex, opening axis (up and towards the bays), in-plane vectors.
-TILT = math.radians(35.0)
-VERTEX = (0.0, 52.0, 22.0)
-AXIS = (0.0, math.cos(TILT), -math.sin(TILT))
-SIDE = (1.0, 0.0, 0.0)
-UP = (0.0, math.sin(TILT), math.cos(TILT))
-RADIUS, DEPTH, SHELL = 45.0, 14.0, 1.6
 
 
 def build(s):
@@ -44,202 +121,305 @@ def build(s):
 def body(s):
     detail = s.lod == "LOD0"
     fine = s.lod != "LOD2"
-    core(s, detail, fine)
+    hull(s, detail, fine)
     dish(s, detail, fine)
-    lab_ring(s, detail, fine, 41.0, -20.0, 2.8)
-    lab_ring(s, detail, fine, 30.0, -34.0, 2.3)
-    deck_labs(s, detail, fine)
-    apron(s, detail, fine)
-    sensor_boom(s, detail, fine)
-    probe_boom(s, detail, fine)
+    side_labs(s, detail, fine)
+    sample_lock(s, detail, fine)
+    spindle(s, detail, fine)
+    for index, (y, radius, tube) in enumerate(RINGS):
+        lab_ring(s, detail, fine, index, y, radius, tube)
     launch_ramp(s, detail, fine)
+    sensor_boom(s, detail, fine)
 
 
+# ------------------------------------------------------------------------ helpers
+def octagon_loft(s, name, sections, paint):
+    """A hull along Z with free chamfers, sections as in `HULL`."""
+    vertices = []
+    for z, hx, bottom, low, high, top, bx, tx in sections:
+        vertices += [(-bx, bottom, z), (bx, bottom, z), (hx, low, z), (hx, high, z),
+                     (tx, top, z), (-tx, top, z), (-hx, high, z), (-hx, low, z)]
+    faces = [tuple(range(7, -1, -1))]
+    for k in range(len(sections) - 1):
+        a, b = 8 * k, 8 * (k + 1)
+        faces += [(a + i, a + (i + 1) % 8, b + (i + 1) % 8, b + i) for i in range(8)]
+    faces.append(tuple(range(8 * len(sections) - 8, 8 * len(sections))))
+    return s.mesh(name, vertices, faces, paint)
+
+
+def section_at(z):
+    """The hull section at z, linear between the given ones."""
+    for a, b in zip(HULL, HULL[1:]):
+        if z <= b[0]:
+            t = min(max((z - a[0]) / (b[0] - a[0]), 0.0), 1.0)
+            return tuple(p + (q - p) * t for p, q in zip(a, b))
+    return HULL[-1]
+
+
+def breaks(z0, z1):
+    """z0, the hull sections between, z1."""
+    return [z0] + [row[0] for row in HULL if z0 < row[0] < z1] + [z1]
+
+
+def flank_strip(s, name, side, z0, z1, y0, y1, paint):
+    """A strip on the vertical flank that follows its taper."""
+    for a, b in zip(breaks(z0, z1), breaks(z0, z1)[1:]):
+        xa, xb = side * (section_at(a)[1] + 0.06), side * (section_at(b)[1] + 0.06)
+        corners = [(xb, y0, b), (xa, y0, a), (xa, y1, a), (xb, y1, b)]
+        s.quad(name, corners if side > 0 else corners[::-1], paint)
+
+
+def chamfer_panel(s, name, side, z0, z1, from_share, to_share, paint):
+    """A panel on the upper chamfer between flank (0) and deck (1)."""
+    def at(z, share):
+        row = section_at(z)
+        hx, high, top, tx = row[1], row[4], row[5], row[7]
+        return (side * (hx + (tx - hx) * share + 0.05), high + (top - high) * share + 0.08, z)
+
+    for a, b in zip(breaks(z0, z1), breaks(z0, z1)[1:]):
+        corners = [at(b, from_share), at(a, from_share), at(a, to_share), at(b, to_share)]
+        s.quad(name, corners if side > 0 else corners[::-1], paint)
+
+
+# --------------------------------------------------------------------------- hull
+def hull(s, detail, fine):
+    main = octagon_loft(s, "Hull", HULL, "hull")
+    common.carve_gate(s, LAYOUT, main)
+    for side in (-1, 1):
+        flank_strip(s, "FlankStripe", side, -61.0, 43.0, -4.4, -3.0, "accent")
+        chamfer_panel(s, "Panel", side, -16.0, 8.0, 0.12, 0.8, "second")
+        chamfer_panel(s, "Panel", side, 14.0, 40.0, 0.12, 0.8, "second")
+        if not fine:
+            continue
+        # One narrow band of light slits; on +X the wing covers the middle.
+        spans = [(-57.0, -51.0), (-47.0, -41.0)] + ([(-11.0, -5.0), (-1.0, 5.0)] if side < 0 else [])
+        for z0, z1 in spans + [(14.0, 19.0), (30.0, 35.0)]:
+            flank_strip(s, "Slit", side, z0, z1, 1.6, 2.7, "window")
+    ahead = (0, 0, -1)
+    front = FACE + 0.48
+    # Sensor strip on the chin and the brow, seen around the gate frame.
+    common.decal(s, "ChinPlate", (0.0, -11.6, front), (50.0, 2.2, 0.0), ahead, "dark")
+    if not fine:
+        return
+    for x in (-18.0, -6.0, 6.0, 18.0):
+        common.decal(s, "ChinSlit", (x, -11.6, front - 0.03), (6.0, 0.7, 0.0), ahead, "window")
+    for x in (-24.0, 24.0):
+        common.decal(s, "BrowSlit", (x, 11.4, front), (12.0, 0.8, 0.0), ahead, "window")
+    # Deck plate ahead of the dish.
+    deck = lambda z: section_at(z)[5] + 0.08
+    s.quad("BrowPlate", [(16.0, deck(-46.5), -46.5), (16.0, deck(-55.0), -55.0), (-16.0, deck(-55.0), -55.0),
+                         (-16.0, deck(-46.5), -46.5)], "second")
+    if not detail:
+        return
+    for side in (-1, 1):
+        for z in (-12.0, -4.0, 4.0):
+            chamfer_panel(s, "Vent", side, z, z + 3.0, 0.3, 0.6, "dark")
+        for x in (9.0, 17.0, 25.0):
+            s.box("RoofPod", (side * x, deck(-57.0) + 0.5, -57.0), (4.0, 1.2, 3.0), "second")
+
+
+# --------------------------------------------------------------------------- dish
 def on_dish(radius, phi, lift=0.0):
     """Point of the paraboloid, `lift` along the opening axis."""
     across, along = radius * math.cos(phi), radius * math.sin(phi)
     height = DEPTH * (radius / RADIUS) ** 2 + lift
-    return tuple(VERTEX[i] + SIDE[i] * across + UP[i] * along + AXIS[i] * height for i in range(3))
+    return tuple(VERTEX[i] + (across if i == 0 else 0.0) + UP[i] * along + AXIS[i] * height for i in range(3))
 
 
-def on_axis(height):
-    return tuple(v + a * height for v, a in zip(VERTEX, AXIS))
+def rim_point(radius, phi):
+    """Point of the plane of the rim."""
+    across, along = radius * math.cos(phi), radius * math.sin(phi)
+    return tuple(VERTEX[i] + (across if i == 0 else 0.0) + UP[i] * along + AXIS[i] * DEPTH for i in range(3))
 
 
 def dish(s, detail, fine):
     sectors = 24 if detail else 16 if fine else 10
-    radii = (4.0, 15.0, 26.0, 36.0, RADIUS) if detail else (4.0, 20.0, 34.0, RADIUS) if fine else (4.0, 26.0, RADIUS)
+    radii = (5.0, 14.0, 23.0, 31.0, RADIUS) if detail else (5.0, 19.0, 30.0, RADIUS) if fine \
+        else (5.0, 24.0, RADIUS)
     step = 2.0 * math.pi / sectors
+    outer = RADIUS + LIP
+    flare = outer + 5.0
+    base = lambda phi: (flare * math.cos(phi), 8.0, -10.0 + flare * math.sin(phi))
     for i in range(sectors):
         a, b = i * step, (i + 1) * step
         for ring, (r0, r1) in enumerate(zip(radii, radii[1:])):
-            front = [on_dish(r0, a), on_dish(r0, b), on_dish(r1, b), on_dish(r1, a)]
-            # One darker panel ring and accent marks on the outer ring.
             paint = "second" if ring == 1 else "hull"
-            if r1 == RADIUS and i % (sectors // 4) == 0:
+            if r1 == RADIUS and i % max(sectors // 4, 1) == 1:
                 paint = "accent"
-            s.quad("DishFace", front, paint)
-            back = [on_dish(r0, a, -SHELL), on_dish(r1, a, -SHELL), on_dish(r1, b, -SHELL), on_dish(r0, b, -SHELL)]
-            s.quad("DishBack", back, "second")
-        s.quad("DishLip", [on_dish(RADIUS, a), on_dish(RADIUS, b),
-                           on_dish(RADIUS, b, -SHELL), on_dish(RADIUS, a, -SHELL)], "accent")
-        if fine:
-            s.between("DishRim", on_dish(RADIUS, a), on_dish(RADIUS, b), 1.0, "accent")
-    s.between("DishHub", on_axis(-3.5), on_axis(1.4), 6.0, "dark")
-    # Feed at the focus on four struts.
-    focus = RADIUS * RADIUS / (4.0 * DEPTH)
-    s.between("FeedHorn", on_axis(focus - 4.0), on_axis(focus + 2.0), 3.6, "second")
-    s.between("FeedCap", on_axis(focus + 2.0), on_axis(focus + 4.0), 2.0, "accent")
-    s.between("FeedEye", on_axis(focus - 5.0), on_axis(focus - 4.0), 2.2, "engine")
-    for k in range(4):
-        phi = math.pi / 4.0 + k * math.pi / 2.0
-        s.between("FeedStrut", on_dish(RADIUS - 2.0, phi), on_axis(focus), 0.8, "second")
+            s.quad("DishFace", [on_dish(r0, a), on_dish(r0, b), on_dish(r1, b), on_dish(r1, a)], paint)
+        # The collar that sinks the bowl into the hull, and its accent lip.
+        s.quad("Collar", [base(b), base(a), rim_point(outer, a), rim_point(outer, b)], "second")
+        s.quad("DishLip", [rim_point(outer, a), rim_point(RADIUS, a), rim_point(RADIUS, b),
+                           rim_point(outer, b)], "accent")
+    s.between("DishFloor", on_dish(0.0, 0.0, -1.0), on_dish(0.0, 0.0, 1.2), 5.8, "dark")
     if fine:
-        s.between("FeedSpike", on_axis(1.0), on_axis(10.0), 0.7, "dark")
-        # Ribs on the back of the shell.
+        # Eight buttresses on the collar and four warm slits towards the stern.
         for k in range(8):
             phi = k * math.pi / 4.0
-            for r0, r1 in zip((4.0, 24.0), (24.0, 43.0)):
-                s.between("DishRib", on_dish(r0, phi, -SHELL - 0.6), on_dish(r1, phi, -SHELL - 0.6), 0.9, "dark")
-    # Mount: a fork on the core plus struts to the lower and upper dish.
-    s.cyl("Turntable", (0.0, 35.0, 16.0), 11.0, 3.0, "accent", axis="Y", segments=10)
-    s.between("Column", (0.0, 34.0, 19.0), on_axis(-2.5), 4.0, "second")
-    for side, phi in ((-1.0, math.pi), (1.0, 0.0)):
-        s.between("Fork", (side * 8.0, 35.0, 17.0), on_dish(17.0, phi, -SHELL - 0.3), 2.0, "hull")
-    s.between("BackStrut", (0.0, 34.0, 23.0), on_dish(29.0, math.pi / 2.0, -SHELL - 0.4), 1.4, "dark")
-    s.between("FrontStrut", (0.0, 32.0, 6.0), on_dish(29.0, -math.pi / 2.0, -SHELL - 0.4), 1.4, "dark")
+            low, high = base(phi), rim_point(outer, phi)
+            s.between("CollarRib", low, high, 1.3, "hull")
 
+        def wall(index, along, share):
+            """Point on one flat face of the collar, a little outwards."""
+            ends = []
+            for phi in (index * step, (index + 1) * step):
+                low, high = base(phi), rim_point(outer, phi)
+                ends.append([p + (q - p) * share for p, q in zip(low, high)])
+            x, y, z = [p + (q - p) * along for p, q in zip(*ends)]
+            middle = (index + 0.5) * step
+            return (x + 0.15 * math.cos(middle), y, z + 0.15 * math.sin(middle))
 
-def core(s, detail, fine):
-    s.cyl("Core", (0.0, -6.0, 15.0), 14.0, 80.0, "hull", axis="Y", segments=10)
-    s.box("Neck", (0.0, 0.0, 2.0), (23.0, 14.0, 7.0), "second")
-    for y in (-42.0, -12.0, 10.0, 30.0):
-        s.cyl("CoreBand", (0.0, y, 15.0), 14.6, 1.8, "accent" if y == 10.0 else "second", axis="Y", segments=10)
-    s.cyl("Observatory", (0.0, 22.0, 15.0), 15.6, 3.6, "canopy", axis="Y", segments=10)
-    s.cyl("Keel", (0.0, -48.0, 15.0), 9.0, 5.0, "dark", axis="Y", segments=10)
-    s.cyl("KeelGlow", (0.0, -48.0, 15.0), 9.4, 1.2, "engine", axis="Y", segments=10)
-    for x in (-5.0, 5.0):
-        s.between("KeelAntenna", (x, -50.0, 15.0), (x * 2.2, -68.0, 15.0), 0.4)
+        for target in (25.0, 65.0, 115.0, 155.0):
+            i = int(math.radians(target) / step)
+            s.quad("CollarSlit", [wall(i, 0.8, 0.6), wall(i, 0.2, 0.6), wall(i, 0.2, 0.68), wall(i, 0.8, 0.68)],
+                   "window")
+    # Feed pod at the focus on four struts.
+    for k in range(4):
+        phi = math.pi / 4.0 + k * math.pi / 2.0
+        s.between("FeedStrut", rim_point(RADIUS - 0.5, phi), FEED, 0.8 if fine else 1.0, "second")
+    s.cyl("FeedPod", FEED, 3.4, 4.0, "second", axis="Y", segments=10)
+    s.cyl("FeedBand", FEED, 3.7, 1.2, "accent", axis="Y", segments=10)
+    s.cyl("FeedEye", (FEED[0], FEED[1] - 2.6, FEED[2]), 2.0, 1.2, "engine", axis="Y", segments=8)
     if fine:
-        for y in (-27.0, -6.0, 3.0, 16.0):
-            for side in (-1, 1):
-                s.window_row(side * 13.95, y, 11.0, 19.0, side, skip=9)
-        for x in (-7.0, 0.0, 7.0):
-            for y in (16.0, 27.0):
-                s.box("CoreWindow", (x, y, 15.0 + (13.6 if x == 0.0 else 12.0)), (2.4, 1.4, 1.0), "window")
+        s.between("FeedSpike", on_dish(0.0, 0.0, 0.0), on_dish(0.0, 0.0, 9.0), 0.8, "second")
+        s.cyl("FeedSpikeTip", on_dish(0.0, 0.0, 9.6), 1.4, 1.4, "engine", axis="Y", segments=8)
 
 
-def lab_ring(s, detail, fine, radius, y, tube):
-    """Ring of laboratory segments on four spokes."""
+# ----------------------------------------------------------------------- modules
+def side_labs(s, detail, fine):
+    """Two lab drums, half sunk into the shoulders beside the dish."""
+    for side in (-1.0, 1.0):
+        x = side * 46.0
+        s.cyl("Lab", (x, 10.5, -32.0), 5.8, 22.0, "hull", axis="Z", segments=10)
+        for z in (-43.0, -21.0):
+            s.cyl("LabCap", (x, 10.5, z), 6.0, 2.0, "accent", axis="Z", segments=10)
+        if fine:
+            for z in (-38.0, -32.0, -26.0):
+                s.box("LabSlit", (x + side * 5.7, 11.0, z), (0.5, 0.9, 3.6), "window")
+        if detail:
+            s.between("LabAerial", (x, 15.5, -23.0), (x + side * 3.0, 25.0, -23.0), 0.3)
+
+
+def sample_lock(s, detail, fine):
+    octagon_loft(s, "Lock", LOCK, "second")
+    aft = (0, 0, 1)
+    common.decal(s, "LockBrow", (0.0, -13.6, 20.03), (54.0, 1.2, 0.0), aft, "accent")
+    common.decal(s, "LockSill", (0.0, -30.0, 20.03), (52.0, 1.0, 0.0), aft, "accent")
+    if not fine:
+        return
+    for side in (-1, 1):
+        for z in (7.0, 18.0):
+            common.decal(s, "LockSlit", (side * 32.04, -17.5, z), (0.0, 0.8, 2.6), (side, 0, 0), "window")
+    if detail:
+        for x in (-15.0, 0.0, 15.0):
+            common.decal(s, "LockLamp", (x, -13.6, 20.06), (3.0, 0.6, 0.0), aft, "engine")
+
+
+def spindle(s, detail, fine):
+    z = SPINDLE_Z
+    top = -16.0
+    s.cyl("Spindle", (0.0, (top + KEEL_Y) / 2.0, z), 10.0, top - KEEL_Y, "second", axis="Y", segments=8)
+    s.cyl("SpindleRoot", (0.0, -20.5, z), 13.0, 5.0, "hull", axis="Y", segments=8, radius_top=14.0)
+    s.cyl("Observatory", (0.0, -42.0, z), 11.6, 4.0, "canopy", axis="Y", segments=8)
+    for y, paint in ((-27.0, "accent"), (-55.0, "accent")):
+        s.cyl("SpindleBand", (0.0, y, z), 10.9, 1.8, paint, axis="Y", segments=8)
+    s.cyl("KeelCap", (0.0, KEEL_Y - 1.0, z), 7.0, 2.0, "dark", axis="Y", segments=8)
+    s.cyl("KeelGlow", (0.0, KEEL_Y - 0.5, z), 8.6, 0.8, "engine", axis="Y", segments=8)
+    if fine:
+        for x in (-5.0, 5.0):
+            s.between("KeelAntenna", (x, KEEL_Y - 1.0, z), (x * 2.4, KEEL_Y - 17.0, z), 0.4)
+
+
+def lab_ring(s, detail, fine, index, y, radius, tube):
+    """A ring of laboratory segments on four spokes around the spindle."""
     count = 16 if fine else 8
     step = 2.0 * math.pi / count
-    point = lambda angle, r: (math.cos(angle) * r, y, 15.0 + math.sin(angle) * r)
+    half = tube * 0.55
+    profile = ((-tube * 0.9, -half), (-half, -tube * 0.8), (half, -tube * 0.8), (tube * 0.9, -half),
+               (tube * 0.9, half), (half, tube * 0.8), (-half, tube * 0.8), (-tube * 0.9, half))
+    if not fine:
+        profile = ((-tube * 0.9, -tube * 0.8), (tube * 0.9, -tube * 0.8), (tube * 0.9, tube * 0.8),
+                   (-tube * 0.9, tube * 0.8))
+
+    def point(angle, reach, dy=0.0):
+        return (math.cos(angle) * reach, y + dy, SPINDLE_Z + math.sin(angle) * reach)
+
+    for paint in ("hull", "accent"):
+        vertices, faces = [], []
+        for i in range(count):
+            if (paint == "accent") != (i % (count // 4) == 0):
+                continue
+            first = len(vertices)
+            for angle in (i * step, (i + 1) * step):
+                vertices += [point(angle, radius + dr, dy) for dr, dy in profile]
+            n = len(profile)
+            faces += [(first + k, first + (k + 1) % n, first + n + (k + 1) % n, first + n + k) for k in range(n)]
+        s.mesh("Ring", vertices, faces, paint)
     for i in range(count):
-        a, b = i * step, (i + 1) * step
-        s.between("Ring", point(a, radius), point(b, radius), tube, "hull" if i % 4 else "accent")
-        mid = (a + b) / 2.0
-        out = radius * math.cos(step / 2.0) + tube * 0.92
-        if fine and i % 4:
-            s.box("RingWindow", point(mid, out), (1.1, 1.0, 1.1), "window")
+        middle = (i + 0.5) * step
+        reach = (radius + tube * 0.9) * math.cos(step / 2.0)
+        if fine and i % (count // 4):
+            # A short light slit on the outside of the segment.
+            turn = step * 0.22
+            ends = [point(middle + d, (reach + 0.08) / math.cos(d)) for d in (turn, -turn)]
+            s.quad("RingSlit", [(ends[0][0], y - 0.5, ends[0][2]), (ends[1][0], y - 0.5, ends[1][2]),
+                                (ends[1][0], y + 0.5, ends[1][2]), (ends[0][0], y + 0.5, ends[0][2])], "window")
         if detail:
-            s.cyl("RingJoint", (point(a, radius)[0], y, point(a, radius)[2]), tube + 0.4, 1.6, "second",
-                  axis="Y", segments=8)
+            angle = i * step
+            s.between("RingJoint", point(angle, radius, -tube * 0.95), point(angle, radius, tube * 0.95),
+                      tube * 0.55, "dark")
     for k in range(4):
         angle = math.pi / 4.0 + k * math.pi / 2.0
-        s.between("Spoke", point(angle, 12.0), point(angle, radius - 0.5), 1.2, "second")
-
-
-def deck_labs(s, detail, fine):
-    for side in (-1.0, 1.0):
-        x = side * 24.0
-        s.cyl("Lab", (x, 13.0, -20.0), 6.0, 30.0, "hull", axis="Z", segments=10)
-        for z in (-33.0, -7.0):
-            s.cyl("LabCap", (x, 13.0, z), 6.4, 2.4, "accent", axis="Z", segments=10)
-        s.box("LabFoot", (x, 8.4, -20.0), (8.0, 1.6, 26.0), "dark")
-        if fine:
-            for z in (-28.0, -22.0, -16.0, -10.0):
-                for edge in (-1.0, 1.0):
-                    s.box("LabWindow", (x + edge * 5.75, 13.5, z), (0.4, 1.4, 2.4), "window")
-    s.box("LabBridge", (0.0, 11.0, -10.0), (38.0, 4.0, 6.0), "second")
-    s.box("BridgeGlass", (0.0, 11.8, -13.1), (20.0, 1.4, 0.3), "canopy")
-    s.box("DeckEdge", (0.0, 8.3, -38.5), (102.0, 0.8, 2.0), "accent")
-    if detail:
-        for x, z, top in ((-8.0, -26.0, 22.0), (0.0, -31.0, 18.0), (8.0, -24.0, 20.0)):
-            s.between("Instrument", (x, 7.8, z), (x, top, z), 0.4)
-            s.box("InstrumentHead", (x, top, z), (2.0, 1.2, 2.0), "accent")
-
-
-def apron(s, detail, fine):
-    s.box("Apron", (-45.0, -7.3, 24.0), (66.0, 2.8, 30.0), "second")
-    s.box("ApronEdge", (-45.0, -7.3, 39.2), (66.0, 1.4, 0.6), "warn")
-    for x in (-72.0, -50.0, -30.0):
-        s.between("ApronBrace", (x, -8.0, 14.0), (-11.0, -28.0, 15.0), 1.2, "dark")
-    s.box("ApronRoot", (-13.0, -6.5, 14.0), (6.0, 5.0, 22.0), "dark")
-    s.box("ApronBeam", (-45.0, -8.2, 6.0), (6.0, 2.0, 14.0), "dark")
-    if detail:
-        for x in (-77.0, -63.0, -49.0, -35.0, -21.0):
-            s.box("ApronLamp", (x, -5.6, 38.2), (0.8, 0.8, 0.8), "engine")
-
-
-def truss(s, detail, fine, x0, x1, y, z):
-    """Flat lattice along X."""
-    for dy in (-1.3, 1.3):
-        s.between("BoomChord", (x0, y + dy, z), (x1, y + dy, z), 0.7, "second")
-    bays = 10 if fine else 4
-    step = (x1 - x0) / bays
-    for i in range(bays + 1):
-        x = x0 + i * step
-        s.between("BoomPost", (x, y - 1.3, z), (x, y + 1.3, z), 0.45, "dark")
-        if fine and i < bays:
-            sign = 1.0 if i % 2 == 0 else -1.0
-            s.between("BoomBrace", (x, y - sign * 1.3, z), (x + step, y + sign * 1.3, z), 0.35, "dark")
-
-
-def sensor_boom(s, detail, fine):
-    truss(s, detail, fine, -12.0, -122.0, 24.0, 15.0)
-    s.between("BoomStay", (-9.0, 33.0, 15.0), (-70.0, 25.0, 15.0), 0.35, "dark")
-    # Head: instrument box with a small dish looking forward and whip aerials.
-    s.box("SensorHead", (-126.0, 24.0, 15.0), (10.0, 9.0, 11.0), "hull")
-    s.box("SensorBand", (-126.0, 24.0, 15.0), (10.4, 1.8, 11.4), "accent")
-    s.cyl("SensorDish", (-126.0, 24.0, 7.6), 8.0, 3.6, "second", segments=10, radius_top=3.0)
-    s.cyl("SensorEye", (-126.0, 24.0, 5.6), 2.0, 0.6, "engine", segments=8)
-    for dy in (-1, 1):
-        s.between("Whip", (-129.0, 24.0 + dy * 4.0, 15.0), (-140.0, 24.0 + dy * 16.0, 15.0), 0.35)
-    for x, paint in ((-56.0, "accent"), (-90.0, "second")):
-        s.box("SensorPod", (x, 24.0, 15.0), (7.0, 6.0, 6.0), paint)
-        s.cyl("PodLens", (x, 24.0, 11.6), 2.0, 1.0, "canopy", segments=8)
-        if fine:
-            s.between("PodAerial", (x, 26.0, 15.0), (x, 36.0, 15.0), 0.3)
-
-
-def probe_boom(s, detail, fine):
-    truss(s, detail, fine, 8.0, 92.0, -41.0, 15.0)
-    s.cyl("Magnetometer", (95.0, -41.0, 15.0), 4.5, 8.0, "hull", axis="X", segments=10)
-    s.cyl("MagnetBand", (95.0, -41.0, 15.0), 4.9, 1.8, "accent", axis="X", segments=10)
-    s.cyl("MagnetTip", (100.2, -41.0, 15.0), 2.6, 2.6, "engine", axis="X", segments=8, radius_top=1.0)
-    for dz in (-1, 1):
-        s.between("ProbeWhip", (95.0, -41.0, 15.0 + dz * 4.0), (103.0, -41.0, 15.0 + dz * 17.0), 0.35)
-    if fine:
-        s.box("BoomPod", (52.0, -41.0, 15.0), (8.0, 5.0, 5.0), "second")
-        s.between("BoomDrop", (52.0, -43.0, 15.0), (52.0, -54.0, 15.0), 0.35)
+        s.between("Spoke", point(angle, 8.0), point(angle, radius - 0.5), 1.4 - 0.3 * index, "second")
 
 
 def launch_ramp(s, detail, fine):
-    """Twin rails rising towards the stern with probes ready to go."""
-    start, end = (-44.0, 18.0), (-30.0, 100.0)
+    """Twin rails from the keel to the stern with probes ready to go."""
+    start, end = (-57.0, -2.0), (-48.0, 62.0)
     at = lambda z: start[0] + (end[0] - start[0]) * (z - start[1]) / (end[1] - start[1])
-    for x in (-4.6, 4.6):
-        s.between("Rail", (x, start[0], start[1]), (x, end[0], end[1]), 1.3, "second")
-    for i in range(9 if fine else 4):
-        z = 30.0 + i * (8.6 if fine else 22.0)
-        s.box("Tie", (0.0, at(z) - 0.6, z), (12.4, 0.9, 2.0), "warn" if i % 2 == 0 else "dark")
-    s.box("Catapult", (0.0, at(28.0) + 0.6, 29.0), (13.0, 6.0, 8.0), "dark")
-    s.between("RampStay", (0.0, -36.0, 22.0), (0.0, at(76.0) - 1.0, 76.0), 0.6, "dark")
-    for z in (60.0, 86.0):
-        s.between("ProbeBody", (0.0, at(z - 6.0) + 2.4, z - 6.0), (0.0, at(z + 5.0) + 2.4, z + 5.0), 1.9, "hull")
-        s.between("ProbeNose", (0.0, at(z + 5.0) + 2.4, z + 5.0), (0.0, at(z + 8.0) + 2.4, z + 8.0), 1.0, "accent")
-        s.box("ProbeFins", (0.0, at(z - 5.0) + 2.4, z - 5.0), (7.0, 0.4, 2.6), "accent")
-        s.box("ProbeJet", (0.0, at(z - 7.0) + 2.4, z - 6.8), (1.8, 1.8, 1.2), "engine")
-        s.box("ProbeSled", (0.0, at(z) + 0.7, z), (6.0, 1.2, 4.0), "dark")
-    for x in (-4.6, 4.6):
-        s.box("RampLamp", (x, end[0] + 0.6, end[1]), (1.4, 1.4, 1.4), "engine")
+    for x in (-4.0, 4.0):
+        s.between("Rail", (x, start[0], start[1]), (x, end[0], end[1]), 1.1, "second")
+    for i in range(8 if fine else 3):
+        z = 12.0 + i * (6.8 if fine else 22.0)
+        s.box("Tie", (0.0, at(z) - 0.5, z), (10.6, 0.8, 1.8), "warn" if i % 2 == 0 else "dark")
+    s.box("Catapult", (0.0, at(3.0) + 0.4, 3.0), (10.0, 5.0, 8.0), "dark")
+    s.between("RampStay", (0.0, -30.0, 16.0), (0.0, at(44.0) - 0.8, 44.0), 0.8, "dark")
+    for z in (34.0, 52.0):
+        s.between("ProbeBody", (0.0, at(z - 6.0) + 2.4, z - 6.0), (0.0, at(z + 4.0) + 2.4, z + 4.0), 1.8, "hull")
+        s.between("ProbeNose", (0.0, at(z + 4.0) + 2.4, z + 4.0), (0.0, at(z + 7.0) + 2.4, z + 7.0), 1.0, "accent")
+        s.box("ProbeJet", (0.0, at(z - 7.0) + 2.4, z - 6.6), (1.8, 1.8, 1.2), "engine")
+        if fine:
+            s.box("ProbeFins", (0.0, at(z - 4.0) + 2.4, z - 4.0), (6.4, 0.4, 2.4), "accent")
+    for x in (-4.0, 4.0):
+        s.box("RampLamp", (x, end[0] + 0.4, end[1]), (1.3, 1.3, 1.3), "engine")
+
+
+def sensor_boom(s, detail, fine):
+    """Lattice to -X with two instrument pods and a head with a small dish."""
+    x0, x1, z = -50.0, HEAD_X + 7.0, BOOM_Z
+    s.cyl("BoomMount", (x0 - 1.5, 0.0, z), 4.2, 5.0, "dark", axis="X", segments=8)
+    for dy in (-1.4, 1.4):
+        s.between("BoomChord", (x0, dy, z), (x1, dy, z), 0.7, "second")
+    bays = 14 if detail else 8 if fine else 3
+    step = (x1 - x0) / bays
+    for i in range(bays + 1):
+        x = x0 + i * step
+        s.between("BoomPost", (x, -1.4, z), (x, 1.4, z), 0.45, "dark")
+        if fine and i < bays:
+            sign = 1.0 if i % 2 == 0 else -1.0
+            s.between("BoomBrace", (x, -sign * 1.4, z), (x + step, sign * 1.4, z), 0.35, "dark")
+    for x, paint in zip(PODS, ("accent", "second")):
+        s.cyl("SensorPod", (x, 0.0, z), 3.2, 7.0, paint, axis="X", segments=8)
+        s.cyl("PodLens", (x, 0.0, z - 3.4), 1.6, 1.0, "canopy", segments=8)
+        if fine:
+            s.between("PodAerial", (x, 2.0, z), (x, 13.0, z), 0.3)
+    s.loft("SensorHead", [(z - 7.0, 5.0, -3.5, 3.5, 1.5, HEAD_X), (z - 5.0, 7.0, -5.0, 5.0, 2.0, HEAD_X),
+                          (z + 7.0, 7.0, -5.0, 5.0, 2.0, HEAD_X)], "hull")
+    for side in (-1, 1):
+        common.decal(s, "SensorBand", (HEAD_X + side * 7.04, 0.0, z + 1.0), (0.0, 1.4, 11.0), (side, 0, 0),
+                     "accent")
+    s.cyl("SensorDish", (HEAD_X, 0.0, z - 8.4), 6.0, 3.0, "second", segments=10, radius_top=2.6)
+    s.cyl("SensorEye", (HEAD_X, 0.0, z - 10.1), 1.8, 0.6, "engine", segments=8)
+    if fine:
+        for dy in (-1, 1):
+            s.between("Whip", (HEAD_X - 3.0, dy * 3.0, z + 6.0), (HEAD_X - 12.0, dy * 15.0, z + 14.0), 0.35)

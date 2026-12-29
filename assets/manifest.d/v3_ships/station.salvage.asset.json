@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.salvage.blend",
-    "sha256": "5b15365bdb03d618d693ce756106176db0a7674612f3ad9edf69558ca4fdc311"
+    "sha256": "8c03a59a41d82c67a613d2e2e092be5ceb0ab9582b5671fe42ee993e6dad2c6c"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 7408,
+      "triangles": 6102,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -84.5,
-          -46.20000076293945,
-          -70.5999984741211
+          -104.87000274658203,
+          -46.869998931884766,
+          -118.87000274658203
         ],
         "max": [
-          188.14999389648438,
-          66.0,
-          30.0
+          266.8699951171875,
+          66.87000274658203,
+          146.8699951171875
         ]
       }
     },
     "LOD1": {
-      "triangles": 6992,
+      "triangles": 4982,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,19 +43,19 @@
       ],
       "bounds": {
         "min": [
-          -84.5,
-          -46.20000076293945,
-          -70.5999984741211
+          -104.87000274658203,
+          -46.869998931884766,
+          -118.87000274658203
         ],
         "max": [
-          188.14999389648438,
-          66.0,
-          30.0
+          266.8699951171875,
+          66.87000274658203,
+          146.8699951171875
         ]
       }
     },
     "LOD2": {
-      "triangles": 3340,
+      "triangles": 2114,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -63,14 +63,14 @@
       ],
       "bounds": {
         "min": [
-          -84.5,
-          -46.20000076293945,
-          -70.5999984741211
+          -104.9000015258789,
+          -46.89999771118164,
+          -118.9000015258789
         ],
         "max": [
-          188.14999389648438,
-          66.0,
-          30.0
+          266.8999938964844,
+          66.9000015258789,
+          146.90000915527344
         ]
       }
     }
@@ -78,41 +78,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.salvage.lod0.glb",
-      "bytes": 927984,
-      "sha256": "a682c4a435fb7407855521189a7e6b9b414d3a0273fa46a90f37f684f26e5d58"
+      "bytes": 825520,
+      "sha256": "f039f3948344c8b811f9df8cbc6f2e8d2aac717d230caf4baefce157bc8ced13"
     },
     {
       "path": "assets/runtime/stations/station.salvage.lod1.glb",
-      "bytes": 870864,
-      "sha256": "b829edf7c830f4c10e9d8ec3f1caae5c0b2e0ed34e35c2cc2d50044835ba2b06"
+      "bytes": 677876,
+      "sha256": "f74da378379e041dd15a41cb2a44561cf1bab2a7977bbf571afb98ecb879f1cf"
     },
     {
       "path": "assets/runtime/stations/station.salvage.lod2.glb",
-      "bytes": 459900,
-      "sha256": "9b41229a8abd755e7e645e85b4c68c1a32ee97ec990c30c1f019574293b70056"
+      "bytes": 287904,
+      "sha256": "ef6e3a885d44dd41dff01421debd57162685654b01d20a21a60869024794afb1"
     },
     {
       "path": "assets/runtime/stations/station.salvage_collision.glb",
-      "bytes": 4520,
-      "sha256": "443e0a83a017edd26c7d105062e95e37a7975fd810e06785e08b6f7f8861edac"
+      "bytes": 98740,
+      "sha256": "759c9eff09b64cdf8b49554b09d7737d48c6ed3f0d79a8a86788ea7a96bdd6c1"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.salvage.three_quarter.png",
-      "sha256": "cbc11abd1aea283594931bb0c7f177fc07cd475270368ce66335427ccdacc0ab"
+      "sha256": "583f30056e28b56c20e1709922d931c6fbe194d15446bab99d6606d37599e8a3"
     },
     {
       "path": "assets/previews/stations/station.salvage.chase.png",
-      "sha256": "9d562635364431c6169e2509dedd234bfc1c3fd03d063a9d549f23b95ad96756"
+      "sha256": "a014eadde552f52bdcdbeeafce0a7e4e10215f31b8a8fb24cd9637c68da60630"
     },
     {
       "path": "assets/previews/stations/station.salvage.top.png",
-      "sha256": "9eb6faa1bda323c00092a899046b14c7f23a17b16e2eadeaaf98a95ebe1be45d"
+      "sha256": "422a4865ddddc78abceebf46e8f2ffe9f28356986b4f4725abd0db2f5b874593"
     },
     {
       "path": "assets/previews/stations/station.salvage.side.png",
-      "sha256": "55e92e5abfb856d3537d7c42ea0a64e49117027db89f4b0e705a78fc8417c822"
+      "sha256": "2ade0fe6e970a21fdeab84ca651264aab58d6e765736091026f37641415292a1"
     }
   ],
   "verification": {

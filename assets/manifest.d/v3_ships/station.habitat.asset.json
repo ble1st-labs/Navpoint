@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.habitat.blend",
-    "sha256": "85e99d4288791afc3371fddcffa9ed8b8fd09638daea0feddda97d94fb6d1ed3"
+    "sha256": "f6377f29e9b333f9526a1885f31ba64aba62567ccc04eca564b556239b8e9f8c"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 15856,
+      "triangles": 5940,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -298.1499938964844,
-          -69.5999984741211,
-          -98.0
+          -290.0,
+          -64.9000015258789,
+          -99.54106140136719
         ],
         "max": [
-          238.14999389648438,
-          131.39999389648438,
-          98.0
+          254.0,
+          120.5,
+          140.02000427246094
         ]
       }
     },
     "LOD1": {
-      "triangles": 8272,
+      "triangles": 4108,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,19 +43,19 @@
       ],
       "bounds": {
         "min": [
-          -298.1499938964844,
-          -69.5999984741211,
-          -98.0
+          -290.0,
+          -64.9000015258789,
+          -98.52294158935547
         ],
         "max": [
-          238.14999389648438,
-          131.39999389648438,
-          98.0
+          254.0,
+          120.5,
+          140.02000427246094
         ]
       }
     },
     "LOD2": {
-      "triangles": 5976,
+      "triangles": 2066,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -63,14 +63,14 @@
       ],
       "bounds": {
         "min": [
-          -298.1499938964844,
-          -69.5999984741211,
+          -290.0,
+          -64.5999984741211,
           -98.0
         ],
         "max": [
-          238.14999389648438,
-          131.39999389648438,
-          98.0
+          254.0,
+          120.5,
+          140.0
         ]
       }
     }
@@ -78,41 +78,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.habitat.lod0.glb",
-      "bytes": 1959552,
-      "sha256": "8758f7c185cd7918bc70d7a5b21c49e0b9fe2fe2e9ed620f397949b3697228d4"
+      "bytes": 790596,
+      "sha256": "cf117af653c54b143a5b1498029cb907310b040fc230f38bb122aae2c4ce00a0"
     },
     {
       "path": "assets/runtime/stations/station.habitat.lod1.glb",
-      "bytes": 1100720,
-      "sha256": "a3df2e1a49d4d9f9050dbf189dfce90acab6a8b27827b0095811c57c546637e9"
+      "bytes": 553072,
+      "sha256": "a37b8170025b710413e4ee025a88dd92edfa908475fa2c07d986abfc855ba40e"
     },
     {
       "path": "assets/runtime/stations/station.habitat.lod2.glb",
-      "bytes": 818304,
-      "sha256": "1200f17908cfafcd43e78ee6f17c69fee4e7d4020b495b2acccd2de4705dc82d"
+      "bytes": 280784,
+      "sha256": "66d8de61e642e074389d60743b4f7b8a5eb79de4903dadd58f96d1427a75fe9b"
     },
     {
       "path": "assets/runtime/stations/station.habitat_collision.glb",
-      "bytes": 19804,
-      "sha256": "20cbc57ee1cb0d5b5df50ae23079e7e32bd0f25e3d61d51ae61e49c7d98d6b6b"
+      "bytes": 146120,
+      "sha256": "72fa022edf43a5da4674e31aa8ef7c5c80d8af274f3b13187a3d9953185cb890"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.habitat.three_quarter.png",
-      "sha256": "fa18688927df737c4f29debd8986db98239d8e3784771f47a70e4949e0a7c121"
+      "sha256": "9a72bfff6de8288d38a8292b51e5ffa22b814c92b96ac48b724470e098c1e81c"
     },
     {
       "path": "assets/previews/stations/station.habitat.chase.png",
-      "sha256": "79e58add89ee8a75c202548ac4caeff85fcea813ce0985e03150a453de053c36"
+      "sha256": "a5651f1e91955e7b0e7009f9793015dc60dac747db42280dec2346b8020bf0a9"
     },
     {
       "path": "assets/previews/stations/station.habitat.top.png",
-      "sha256": "86805102b87211f711fcd1da39188b181d075b49098bcfbedb73886e6f9619d2"
+      "sha256": "610e818754a7708624a86d7f120f7aadd1d5f17107450d983705e6d4ca9b9745"
     },
     {
       "path": "assets/previews/stations/station.habitat.side.png",
-      "sha256": "3e253fbf134828b2387b5df44164a109f1292ff10e1527c6b4b485aee2cf46cd"
+      "sha256": "be4225f74a3189f2754d6c5b685c9cbaeb2c4156b60a02fe7b1b260874207c1f"
     }
   ],
   "verification": {

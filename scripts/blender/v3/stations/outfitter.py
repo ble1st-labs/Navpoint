@@ -1,222 +1,511 @@
 """Ausstatter (station role 22): weapon and module dealer for classes S and M.
 
-A workshop hall with two open gates full of weapon racks sits on two stacked
-bay decks; weapon models stand on its roof.  Each mounting arm carries two
-grippers that reach over the berth and hold a weapon above the docked ship.
+An armoured workshop: a hammerhead bow with the Schlund, narrowing to a waist
+that carries open weapon racks on both flanks.  On its spine a great twin cannon
+points out past the bow between two missiles standing in their silos, with a missile
+pod and a beam emitter bedded into the roof behind them; ammunition drums lie
+half sunk in the keel.  From the roots of the two Fluegelkais gripper
+arms reach over the docked ship, holding the weapon to be mounted.  At the stern
+the small freight fork (six cells) has a module crane above it.
 """
 from stations import common
 
 ACCENT = "#D94B4B"
 
-FACE = -40.0  # front face of the bay decks
-ARM_Y = 10.0
-ARM_ROOT, ARM_TIP = 40.0, 206.0
-GRIPPER_X = (108.0, 162.0)
+GATE_FACE = -70.0
+QUAY_Z = -10.0
+STERN_Z = 36.0                         # the hull ends here, the cells begin
+FACE_Z = STERN_Z + common.CELL_DEPTH  # open face of the cell wall
+TERMINAL_Y = -12.0
+
+# (z, half width, bottom, top, chamfer) of the hull, bow to stern.
+HULL = (
+    (GATE_FACE + 0.6, 54.0, -15.0, 17.0, 7.0),
+    (-56.0, 54.0, -24.0, 26.0, 11.0),
+    (-40.0, 54.0, -30.0, 30.0, 13.0),
+    (QUAY_Z, 54.0, -32.0, 30.0, 13.0),
+    (-4.0, 46.0, -32.0, 30.0, 12.0),   # the waist: room for the racks
+    (24.0, 46.0, -32.0, 30.0, 12.0),
+    (STERN_Z, 42.0, -32.0, 24.0, 9.0),
+)
+
+QUAYS = [{"x0": side * 54.0, "x1": side * 264.0, "y": 0.0, "z": QUAY_Z} for side in (1.0, -1.0)]
+
+GRIPPER_X = (74.0, 114.0)
+GRIPPER_Z = -30.0
+
+
+def section(z):
+    """(half width, bottom, top, chamfer) of the hull at `z`."""
+    if z <= HULL[0][0]:
+        return HULL[0][1:]
+    for a, b in zip(HULL, HULL[1:]):
+        if z <= b[0]:
+            t = (z - a[0]) / (b[0] - a[0])
+            return tuple(a[i] + (b[i] - a[i]) * t for i in (1, 2, 3, 4))
+    return HULL[-1][1:]
+
+
+def hull_slab(z0, z1, floor=None):
+    """Three nested hit boxes that follow the octagon between `z0` and `z1`; with
+    `floor` they leave the gate block free."""
+    hx, low, high, chamfer = section((z0 + z1) / 2.0)
+    boxes = []
+    for inset, rise in ((0.0, 0.8), (0.5, 0.4), (0.9, 0.0)):
+        half = round(hx - inset * chamfer, 1)
+        y0, y1 = round(low + rise * chamfer, 1), round(high - rise * chamfer, 1)
+        if floor is None:
+            boxes.append(((-half, y0, z0), (half, y1, z1)))
+            continue
+        if y1 > floor:
+            boxes.append(((-half, floor, z0), (half, y1, z1)))
+        if y0 < -floor:
+            boxes.append(((-half, y0, z0), (half, -floor, z1)))
+    if floor is not None:
+        boxes += [((-round(hx, 1), -floor, z0), (-common.GATE_HALF, floor, z1)),
+                  ((common.GATE_HALF, -floor, z0), (round(hx, 1), floor, z1))]
+    return boxes
+
+
+def mirrored(low, high):
+    """The box and its mirror image across x = 0."""
+    return [(low, high), ((-high[0], low[1], low[2]), (-low[0], high[1], high[2]))]
+
+
+HIT_BOXES = (
+    hull_slab(GATE_FACE + 0.6, -63.0, common.GATE_RISE)
+    + hull_slab(-63.0, -56.0, common.GATE_RISE)
+    + hull_slab(-56.0, -40.0, common.GATE_RISE)
+    + hull_slab(-40.0, -26.0, common.GATE_RISE)
+    + hull_slab(-26.0, QUAY_Z)
+    + hull_slab(QUAY_Z, -4.0)
+    + hull_slab(-4.0, 24.0)
+    + hull_slab(24.0, STERN_Z)
+    + [
+        # Ridge on the spine.
+        ((-19.0, 30.0, -40.0), (19.0, 40.0, 20.0)),
+        ((-14.0, 30.0, -50.0), (14.0, 36.0, -40.0)),
+        ((-15.0, 30.0, 20.0), (15.0, 36.0, 28.0)),
+        # Great cannon: breech and barrels.
+        ((-11.5, 40.0, -48.0), (11.5, 49.0, -9.0)),
+        ((-8.3, 39.8, -98.5), (8.3, 46.2, -48.0)),
+        # Keel magazine.
+        ((-12.0, -44.0, -24.0), (12.0, -32.0, 18.0)),
+        # Module crane over the freight fork.
+        ((-2.6, 15.5, STERN_Z), (2.6, 21.0, 84.0)),
+        ((-5.0, 9.0, 68.0), (5.0, 15.5, 80.0)),
+    ]
+    # Display models on the roof: missile pod and beam emitter.
+    + mirrored((23.5, 30.0, 5.0), (32.5, 36.0, 24.5))
+    # Missile silos, ammunition drums, racks, quay roots.
+    + mirrored((31.5, 29.0, -47.5), (42.5, 44.0, -36.5))
+    + mirrored((34.5, 44.0, -44.5), (39.5, 54.0, -39.5))
+    + mirrored((11.5, -39.5, -28.0), (26.5, -32.0, 12.0))
+    + mirrored((46.0, -16.0, -3.6), (53.6, 18.0, 27.6))
+    + mirrored((54.0, -5.0, -52.0), (65.0, 5.0, QUAY_Z - 0.6))
+    # Gripper arms: post, upper boom, and the reach over the berth (26 above it).
+    + [box for x in GRIPPER_X for box in (
+        mirrored((x - 2.6, 3.0, GRIPPER_Z - 3.0), (x + 2.6, 37.0, GRIPPER_Z + 3.0))
+        + mirrored((x - 2.6, 37.0, GRIPPER_Z - 3.0), (x + 2.6, 47.0, QUAY_Z))
+        + mirrored((x - 4.5, 28.5, QUAY_Z), (x + 4.5, 46.0, 19.0))
+    )]
+)
 
 LAYOUT = {
-    "decks": [(0.0, -8.0, FACE), (0.0, -24.0, FACE)],
-    "arms": [{"x0": side * ARM_ROOT, "x1": side * ARM_TIP, "y": ARM_Y, "z": 0.0} for side in (1.0, -1.0)],
-    "turrets": [("S", 46.0, 0.0, -20.0), ("S", -46.0, 0.0, -20.0),
-                ("S", 20.0, -32.2, 17.0), ("S", -20.0, -32.2, 17.0),
-                ("M", 31.0, 40.2, 19.0), ("M", -31.0, 40.2, 19.0)],
-    "containers": [(side * x, -20.0, 19.0, 0.0) for side in (1.0, -1.0) for x in (38.0, 51.5, 65.0)],
-    "projectors": [(30.0, -10.0, 19.0, (1.0, 0.0, 0.0)), (-30.0, -10.0, 19.0, (-1.0, 0.0, 0.0)),
-                   (0.0, -14.0, 28.0, (0.0, 0.0, 1.0))],
-    "hull": [((-40.0, 0.0, -30.0), (40.0, 40.0, 30.0)),
-             ((-30.0, -32.0, 0.0), (30.0, 0.0, 28.0)),
-             ((30.0, -27.0, 6.0), (72.0, -13.0, 32.0)),
-             ((-72.0, -27.0, 6.0), (-30.0, -13.0, 32.0)),
-             ((-16.0, 40.0, -30.0), (16.0, 50.0, 8.0)),
-             ((-37.0, 40.0, -22.0), (-29.0, 63.0, -14.0)),
-             ((29.0, 40.0, -22.0), (37.0, 63.0, -14.0))],
+    "gate": (0.0, 0.0, GATE_FACE),
+    "bays": 4,
+    "quays": QUAYS,
+    "terminal": {
+        "at": (0.0, TERMINAL_Y, FACE_Z), "field": "small", "emitters": 2,
+        "cells": common.cell_grid(0.0, TERMINAL_Y, 3, 2, "comb"),
+    },
+    # Half of the guns above, half below; the heavy ones at the poles.
+    "turrets": [
+        ("M", 0.0, 40.3, 12.0), ("M", 0.0, -44.3, -4.0),
+        common.quay_turret(QUAYS[0]), common.quay_turret(QUAYS[1]),
+        ("S", 30.0, -32.3, 14.0), ("S", -30.0, -32.3, 14.0),
+    ],
+    "projectors": (
+        # Bow, above and below the gate.
+        [(sx * 40.0, y, GATE_FACE + 0.4, (0, 0, -1)) for sx in (1, -1) for y in (13.2, -12.4)]
+        # Roof, belly and the flanks of the bow.
+        + [(sx * 32.0, 30.2, 2.0, (0, 1, 0)) for sx in (1, -1)]
+        + [(sx * 33.0, -32.2, -22.0, (0, -1, 0)) for sx in (1, -1)]
+        + [(sx * 54.2, y, -24.0, (sx, 0, 0)) for sx in (1, -1) for y in (11.0, -14.0)]
+        # Quay tips.
+        + [(q["x1"] + common.quay_sign(q) * 0.2, q["y"], QUAY_Z - 7.0, (int(common.quay_sign(q)), 0, 0))
+           for q in QUAYS]
+        # Stern face and the ends of the fork booms, looking astern.
+        + [(sx * 30.0, 13.0, STERN_Z + 0.2, (0, 0, 1)) for sx in (1, -1)]
+        + [(sx * 33.75, TERMINAL_Y, FACE_Z + 40.2, (0, 0, 1)) for sx in (1, -1)]
+    ),
+    "hull": HIT_BOXES,
 }
 
 
 def build(s):
+    s.paint["hull"] = "#8E959B"
+    s.paint["second"] = "#4A535E"
     common.assemble(s, LAYOUT, body)
 
 
 def body(s):
-    _hall(s)
-    _gates(s)
-    _spine(s)
-    _roof_display(s)
+    _hull(s)
+    _bow(s)
+    _flanks(s)
+    _ridge(s)
+    _cannon(s)
+    _roof_models(s)
+    _keel(s)
+    _stern(s)
+    _crane(s)
     for side in (-1.0, 1.0):
-        _arm_root(s, side)
+        _silo(s, side)
+        _racks(s, side)
+        _quay_root(s, side)
         for x in GRIPPER_X:
-            _gripper(s, side * x, ARM_Y, 0.0)
+            _gripper(s, side * x)
 
 
-def _hall(s):
-    fine = s.lod != "LOD2"
-    # Back of the hall; the front 9 units are the two open gates.
-    s.box("Hall", (0.0, 19.75, 4.5), (80.0, 40.5, 51.0), "hull")
-    for x, width in ((-36.5, 7.0), (0.0, 8.0), (36.5, 7.0)):
-        s.box("GatePillar", (x, 16.0, -25.5), (width, 33.0, 9.0), "hull")
-    s.box("Lintel", (0.0, 36.0, -25.5), (80.0, 8.0, 9.0), "hull")
-    s.box("RoofRim", (0.0, 40.3, -28.6), (80.6, 1.4, 3.4), "accent")
-    s.box("RoofPlate", (0.0, 40.3, 3.0), (44.0, 0.8, 50.0), "second")
+# ---------------------------------------------------------------------- helpers
+def _face(s, name, corners, out, paint):
+    """A quad that is visible from the side the vector `out` points to."""
+    a, b, c = corners[0], corners[1], corners[2]
+    u, v = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)]
+    normal = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+    s.quad(name, corners if sum(normal[i] * out[i] for i in range(3)) > 0 else corners[::-1], paint)
+
+
+def _box(s, name, low, high, paint):
+    return s.box(name, tuple((a + b) / 2 for a, b in zip(low, high)), tuple(b - a for a, b in zip(low, high)), paint)
+
+
+def _flank(side):
+    """t runs from the bottom to the top of the upright side."""
+    def at(z, t, lift):
+        hx, low, high, c = section(z)
+        return (side * (hx + lift), low + c + (high - low - 2.0 * c) * t, z)
+    return at, (side, 0.0, 0.0)
+
+
+def _deck(up):
+    """Roof (up=1) or belly (up=-1); t runs from -X to +X."""
+    def at(z, t, lift):
+        hx, low, high, c = section(z)
+        return ((hx - c) * (2.0 * t - 1.0), (high + lift) if up > 0 else (low - lift), z)
+    return at, (0.0, up, 0.0)
+
+
+def _slope(side, up):
+    """A sloping side; t runs from the flank to the roof or belly."""
+    def at(z, t, lift):
+        hx, low, high, c = section(z)
+        y = high - c + c * t if up > 0 else low + c - c * t
+        return (side * (hx - c * t + lift * 0.7), y + up * lift * 0.7, z)
+    return at, (side, up, 0.0)
+
+
+def _patch(s, name, surface, z0, z1, t0, t1, paint, lift=0.05):
+    """A strip lying on a surface of the hull, split where the hull bends."""
+    at, out = surface
+    cuts = [z0] + [row[0] for row in HULL if z0 < row[0] < z1] + [z1]
+    for a, b in zip(cuts, cuts[1:]):
+        _face(s, name, [at(a, t0, lift), at(b, t0, lift), at(b, t1, lift), at(a, t1, lift)], out, paint)
+
+
+def _slits(s, surface, z0, z1, t0, t1, length, gap, lift=0.08):
+    """A broken band of warm light."""
+    z = z0
+    while z + length <= z1 + 0.01:
+        _patch(s, "Slit", surface, z, z + length, t0, t1, "window", lift)
+        z += length + gap
+
+
+# ----------------------------------------------------------------------- hull
+def _hull(s):
+    hull = s.loft("Hall", [(z, hx, low, high, c) for z, hx, low, high, c in HULL], "hull")
+    common.carve_gate(s, LAYOUT, hull)
+
+
+def _bow(s):
+    """Accent brow, the sign with the crossed barrels and the light slits."""
+    front, ahead = GATE_FACE + 0.56, (0, 0, -1)
+    # Armoured rim along the sloping brow and chin.
+    for side in (-1.0, 1.0):
+        for up in (-1.0, 1.0):
+            _patch(s, "BowChamfer", _slope(side, up), GATE_FACE + 0.6, -40.0, 0.08, 0.92, "second")
+            _patch(s, "BowEdge", _slope(side, up), GATE_FACE + 0.6, -40.0, 0.4, 0.6, "accent", 0.1)
+    _patch(s, "Brow", _deck(1.0), GATE_FACE + 0.6, -56.0, 0.28, 0.72, "dark")
+    _patch(s, "BrowStripe", _deck(1.0), GATE_FACE + 2.0, -56.0, 0.16, 0.24, "accent")
+    _patch(s, "BrowStripe", _deck(1.0), GATE_FACE + 2.0, -56.0, 0.76, 0.84, "accent")
+    _patch(s, "Chin", _deck(-1.0), GATE_FACE + 0.6, -40.0, 0.3, 0.7, "dark")
+    for t in (0.14, 0.8):
+        _patch(s, "ChinSide", _deck(-1.0), GATE_FACE + 2.0, -40.0, t, t + 0.06, "accent")
+    if s.lod != "LOD2":
+        for t in (0.25, 0.73):
+            _slits(s, _deck(-1.0), -54.0, -16.0, t, t + 0.02, 7.0, 5.0)
+    # The sign: two crossed gun barrels over the gate.
+    common.decal(s, "Sign", (0.0, 13.5, front), (24.0, 5.8, 0.0), ahead, "dark")
     for side in (-1, 1):
-        x = side * 40.0
-        s.box("SideStripe", (x, 30.0, 0.0), (0.5, 4.0, 56.0), "accent")
-        s.box("SidePanel", (x, 21.0, -2.0), (0.3, 8.0, 46.0), "second")
-        if fine:
-            for y in (21.0, 36.0):
-                s.window_row(side * 40.24, y, -24.0, 26.0, side, skip=5)
-    # Rear wall: workshop windows, a roller door and vents.
-    s.box("RearDoor", (0.0, 10.0, 30.1), (26.0, 18.0, 0.4), "second")
-    for y in (4.0, 8.0, 12.0, 16.0):
-        s.box("RearSlat", (0.0, y, 30.35), (26.0, 0.4, 0.2), "dark")
-    for side in (-1, 1):
-        s.box("RearPost", (side * 13.8, 10.0, 30.25), (1.4, 19.0, 0.6), "warn")
-    for x in (-28.0, -21.0, 21.0, 28.0):
-        s.box("RearWindow", (x, 24.0, 30.1), (4.6, 2.2, 0.3), "window")
-    s.box("RearBand", (0.0, 33.0, 30.1), (76.0, 3.0, 0.3), "accent")
-    if s.lod == "LOD0":
-        for x in (-30.0, -18.0, 18.0, 30.0):
-            s.box("Vent", (x, 8.0, 30.4), (7.0, 5.0, 0.9), "dark")
-        for x in (-36.0, 36.0):
-            s.box("RearHatch", (x, 1.7, 30.2), (2.0, 3.4, 0.3), "dark")
+        common.decal(s, "SignEdge", (side * 13.0, 13.5, front - 0.02), (1.4, 5.8, 0.0), ahead, "accent")
+        if s.lod == "LOD2":
+            common.decal(s, "SignMark", (side * 5.0, 13.5, front - 0.02), (6.0, 2.4, 0.0), ahead, "warn")
+        else:
+            s.between("SignBarrel", (-8.5, 13.5 - side * 2.0, front - 0.35), (8.5, 13.5 + side * 2.0, front - 0.35),
+                      0.55, "warn")
+            _box(s, "SignBreech", (-side * 8.8 - 1.7, 10.6, front - 1.0), (-side * 8.8 + 1.7, 12.8, front), "accent")
+            _box(s, "SignMuzzle", (side * 8.3 - 0.7, 14.6, front - 1.0), (side * 8.3 + 0.7, 16.4, front), "second")
+        for x0 in (17.0, 24.0):
+            common.decal(s, "BowSlit", (side * (x0 + 2.5), 13.4, front), (5.0, 0.8, 0.0), ahead, "window")
+            common.decal(s, "BowSlit", (side * (x0 + 2.5), -12.4, front), (5.0, 0.8, 0.0), ahead, "window")
+        common.decal(s, "ChinStripe", (side * 8.0, -12.4, front), (11.0, 2.2, 0.0), ahead, "accent")
 
 
-def _gates(s):
-    """The two open gates with weapon racks, sign and rolled-up doors."""
-    fine = s.lod != "LOD2"
-    for c in (-18.5, 18.5):
-        s.box("GateBack", (c, 16.0, -21.2), (29.0, 32.0, 0.4), "dark")
-        s.box("GateLampBar", (c, 30.6, -27.0), (27.0, 0.5, 1.2), "window")
-        s.box("RolledDoor", (c, 32.4, -28.6), (29.0, 2.2, 2.4), "second")
-        for side in (-1, 1):
-            s.box("GatePost", (c + side * 14.8, 16.0, -30.15), (1.0, 33.0, 0.5), "accent")
-        for level, y in enumerate((5.0, 14.0, 23.0)):
-            s.box("RackShelf", (c, y - 2.2, -25.0), (29.4, 0.7, 7.6), "second")
-            for slot in range(3):
-                x = c - 9.3 + slot * 9.3
-                _rack_weapon(s, (level + slot) % 3, x, y, -25.2)
-        if fine:
-            for side in (-1, 1):
-                s.box("RackUpright", (c + side * 4.65, 14.0, -22.0), (0.6, 28.0, 0.8), "second")
-    # Sign above the gates: two crossed barrels in a warning frame.
-    s.box("Sign", (0.0, 36.2, -30.2), (30.0, 6.4, 0.5), "dark")
-    for side in (-1, 1):
-        s.box("SignEdge", (0.0, 36.2 + side * 3.5, -30.3), (31.0, 0.7, 0.6), "accent")
-        s.between("SignBarrel", (-7.0, 36.2 - side * 2.2, -30.7), (7.0, 36.2 + side * 2.2, -30.7), 0.55, "warn")
-        for i in range(3):
-            s.box("SignMark", (side * (10.0 + i * 2.0), 36.2, -30.5), (1.0, 3.4, 0.2), "accent")
-    # Apron in front of the gates, on the upper deck.
-    for i in range(16):
-        s.box("ApronStripe", (-37.5 + i * 5.0, 0.12, -32.0), (5.0, 0.3, 1.2), "warn" if i % 2 == 0 else "dark")
-
-
-def _rack_weapon(s, kind, x, y, z):
-    """One weapon on a shelf: cannon, missile box or beam emitter."""
-    if s.lod == "LOD2":
-        s.box("RackGun", (x, y, z), (7.0, 2.6, 3.0), "accent" if kind == 1 else "hull")
-        return
-    if kind == 0:
-        s.box("GunBreech", (x - 2.0, y, z), (3.4, 2.8, 3.0), "accent")
-        for dy in (-0.6, 0.6):
-            s.cyl("GunBarrel", (x + 1.7, y + dy, z), 0.4, 4.4, "hull", axis="X", segments=6)
-    elif kind == 1:
-        s.box("MissileBox", (x, y, z), (6.4, 3.0, 3.2), "hull")
-        for dx in (-1.8, 0.0, 1.8):
-            s.box("MissileTip", (x + dx, y, z - 1.75), (1.1, 1.8, 0.4), "warn")
-    else:
-        s.cyl("BeamBody", (x - 1.2, y, z), 1.4, 4.6, "second", axis="X", segments=8)
-        s.cyl("BeamNeck", (x + 2.1, y, z), 0.6, 2.2, "hull", axis="X", segments=6)
-        s.box("BeamLens", (x + 3.5, y, z), (0.6, 1.6, 1.6), "engine")
-
-
-def _spine(s):
-    """Reactor block behind the decks, carrying the container platforms."""
-    fine = s.lod != "LOD2"
-    s.box("Spine", (0.0, -16.0, 14.0), (60.0, 32.0, 28.0), "hull")
-    s.box("SpineBand", (0.0, -4.0, 14.2), (60.6, 2.4, 28.2), "accent")
-    for side in (-1, 1):
-        s.box("Platform", (side * 51.0, -26.6, 19.0), (43.0, 1.8, 26.6), "second")
-        s.box("PlatformEdge", (side * 72.8, -26.6, 19.0), (1.2, 2.6, 27.0), "accent")
-        for z in (9.0, 29.0):
-            s.between("PlatformStrut", (side * 29.0, -31.0, z), (side * 66.0, -27.0, z), 0.9, "dark")
-        if fine:
-            s.window_row(side * 30.06, -22.0, 3.0, 25.0, side, skip=4)
-    for x in (-18.0, 18.0):
-        s.box("Exhaust", (x, -20.0, 28.4), (12.0, 8.0, 1.0), "dark")
-        s.box("ExhaustGlow", (x, -20.0, 29.0), (9.0, 1.2, 0.3), "engine")
-    if fine:
-        for x in (-9.0, 9.0):
-            s.cyl("Tank", (x, -32.0, 14.0), 5.0, 22.0, "second", axis="Z", segments=8)
-
-
-def _roof_display(s):
-    """Oversized weapon models on the roof: the landmark of the outfitter."""
-    fine = s.lod != "LOD2"
-    top = 40.5
-    # A twin heavy cannon on a plinth, pointing forward and past the roof edge.
-    s.box("Plinth", (0.0, top + 1.3, -6.0), (14.0, 2.6, 18.0), "dark")
-    s.box("CannonBreech", (0.0, top + 5.8, -4.0), (11.0, 6.6, 14.0), "accent")
-    s.box("CannonCap", (0.0, top + 9.4, -2.0), (7.0, 1.2, 8.0), "second")
-    for x in (-2.8, 2.8):
-        s.cyl("CannonBarrel", (x, top + 6.0, -22.0), 1.5, 23.0, "hull", axis="Z", segments=8)
-        s.cyl("CannonMuzzle", (x, top + 6.0, -34.0), 2.1, 3.0, "dark", axis="Z", segments=8)
-        if fine:
-            s.cyl("CannonSleeve", (x, top + 6.0, -15.0), 2.0, 4.0, "second", axis="Z", segments=8)
-    # Missile rack on the left, mining beam on the right of the roof.
-    s.box("PodStand", (-15.0, top + 2.0, -13.0), (4.0, 4.0, 6.0), "dark")
-    s.box("MissilePod", (-15.0, top + 6.0, -13.0), (9.0, 5.0, 12.0), "hull")
-    s.box("MissilePodBand", (-15.0, top + 6.0, -13.0), (9.3, 5.3, 2.0), "accent")
-    s.box("BeamStand", (15.0, top + 2.0, -13.0), (4.0, 4.0, 6.0), "dark")
-    s.cyl("BeamModel", (15.0, top + 6.0, -12.0), 3.0, 11.0, "second", axis="Z", segments=8)
-    s.cyl("BeamTip", (15.0, top + 6.0, -20.0), 1.2, 6.0, "hull", axis="Z", segments=8)
-    s.box("BeamGlow", (15.0, top + 6.0, -23.4), (1.8, 1.8, 0.9), "engine")
-    if fine:
-        for x in (-16.8, -13.2):
-            for y in (4.8, 7.2):
-                s.box("Warhead", (x, top + y, -19.3), (1.8, 1.4, 0.8), "warn")
-    # Two display missiles standing at the front corners.
-    for x in (-33.0, 33.0):
-        s.cyl("StandBase", (x, top + 1.0, -18.0), 4.2, 2.0, "dark", axis="Y", segments=8)
-        s.cyl("StandMissile", (x, top + 10.0, -18.0), 2.4, 16.0, "hull", axis="Y", segments=8)
-        s.cyl("StandBand", (x, top + 13.0, -18.0), 2.6, 2.4, "accent", axis="Y", segments=8)
-        s.cyl("StandTip", (x, top + 20.5, -18.0), 2.4, 5.0, "accent", axis="Y", segments=8, radius_top=0.3)
-        s.box("StandFins", (x, top + 4.0, -18.0), (8.0, 4.0, 0.7), "accent")
-        s.box("StandFins", (x, top + 3.9, -18.0), (0.7, 3.6, 8.0), "accent")
-    # Office with mast behind the models.
-    s.box("Office", (0.0, top + 3.2, 20.0), (24.0, 6.4, 12.0), "hull")
-    s.box("OfficeGlass", (0.0, top + 3.8, 20.0), (24.3, 1.8, 12.3), "canopy")
-    s.box("OfficeRoof", (0.0, top + 6.8, 20.0), (26.0, 1.0, 14.0), "accent")
-    s.between("Mast", (7.0, top + 7.0, 21.0), (7.0, top + 19.0, 21.0), 0.5, "dark")
-    s.box("MastLight", (7.0, top + 19.4, 21.0), (1.2, 1.2, 1.2), "engine")
-
-
-def _arm_root(s, side):
-    s.box("ArmRoot", (side * 41.5, ARM_Y, 0.0), (4.0, 17.0, 13.6), "second")
-    s.box("ArmRootTrim", (side * 43.6, ARM_Y, 0.0), (0.6, 14.0, 12.4), "accent")
-
-
-def _gripper(s, x, y, z):
-    """A jointed mounting arm: post on the dock arm, jib over the berth (above
-    the 16 units a docked ship may use) and a claw holding a weapon."""
-    detail = s.lod == "LOD0"
-    shoulder, elbow, wrist = (x, y + 27.0, z), (x, y + 32.0, z + 18.0), (x, y + 25.0, z + 36.0)
-    s.box("GripperFoot", (x, y + 6.0, z), (8.0, 2.4, 8.0), "second")
-    s.box("GripperPost", (x, y + 16.5, z), (4.4, 21.0, 4.4), "hull")
-    s.between("GripperBoom", shoulder, elbow, 2.3, "accent")
-    s.between("GripperFore", elbow, wrist, 1.8, "hull")
-    s.box("GripperHead", (x, y + 23.8, z + 36.0), (10.0, 2.4, 6.0), "accent")
-    # The held weapon, with its barrel along the docked ship.
-    s.box("HeldBreech", (x, y + 19.2, z + 36.0), (4.6, 3.6, 7.0), "second")
-    s.cyl("HeldBarrel", (x, y + 19.2, z + 27.5), 0.9, 10.0, "dark", axis="Z", segments=6)
-    for side in (-1, 1):
-        s.box("Claw", (x + side * 3.6, y + 20.4, z + 36.0), (1.2, 5.6, 3.0), "warn")
+def _flanks(s):
+    """Bands of light and accent along the hammerhead, plates and vents."""
+    for side in (-1.0, 1.0):
+        flank = _flank(side)
+        _patch(s, "FlankBand", flank, -66.0, -13.0, 0.66, 0.82, "accent")
+        if s.lod == "LOD2":
+            _patch(s, "FlankLight", flank, -60.0, -16.0, 0.55, 0.59, "window")
+        else:
+            _slits(s, flank, -62.0, -30.0, 0.54, 0.59, 6.0, 4.0)
+            _patch(s, "FlankPlate", flank, -62.0, -30.0, 0.08, 0.34, "second")
+        for up in (-1.0, 1.0):
+            _patch(s, "Shoulder", _slope(side, up), -38.0, -12.0, 0.15, 0.85, "second")
+        _patch(s, "WaistStripe", _slope(side, 1.0), -2.0, 24.0, 0.35, 0.65, "accent")
         if s.lod != "LOD2":
-            s.box("ClawTip", (x + side * 2.9, y + 17.6, z + 36.0), (2.2, 0.8, 3.0), "warn")
+            _slits(s, _slope(side, -1.0), -2.0, 24.0, 0.46, 0.54, 5.0, 4.0)
+        # Roof hatches and the lift plate beside the ridge.
+        x0, x1 = sorted((side * 0.64, side * 0.88))
+        t0, t1 = 0.5 + x0 / 2.0, 0.5 + x1 / 2.0
+        _patch(s, "RoofPlate", _deck(1.0), -30.0, -10.0, t0, t1, "second")
+        _patch(s, "RoofPlate", _deck(1.0), 8.0, 22.0, t0, t1, "second")
+        if s.lod == "LOD0":
+            for z in (-27.0, -20.0, -13.0):
+                _patch(s, "RoofBar", _deck(1.0), z, z + 1.2, t0 + 0.01, t1 - 0.01, "dark", 0.09)
+            for z in (-58.0, -52.0, -46.0, -36.0):
+                _patch(s, "Seam", flank, z, z + 0.4, 0.05, 0.5, "dark", 0.09)
+
+
+def _ridge(s):
+    """The workshop ridge on the spine, with a clerestory of light."""
+    s.loft("Ridge", [(-52.0, 12.0, 24.0, 33.0, 3.0), (-40.0, 19.0, 24.0, 40.0, 3.5),
+                     (20.0, 19.0, 24.0, 40.0, 3.5), (31.0, 12.0, 21.0, 32.0, 3.0)], "second")
+    for side in (-1, 1):
+        if s.lod == "LOD2":
+            common.decal(s, "Clerestory", (side * 19.03, 33.5, -10.0), (0.0, 1.4, 54.0), (side, 0, 0), "window")
+        else:
+            for z in (-32.0, -20.0, -8.0, 4.0, 14.0):
+                common.decal(s, "Clerestory", (side * 19.03, 33.5, z), (0.0, 1.4, 7.0), (side, 0, 0), "window")
+        common.decal(s, "RidgeStripe", (side * 14.0, 40.02, -10.0), (2.4, 0.0, 58.0), (0, 1, 0), "accent")
+
+
+def _cannon(s):
+    """The landmark: a twin heavy cannon half sunk in the ridge."""
+    s.loft("Breech", [(-52.0, 7.5, 37.0, 46.0, 2.5), (-44.0, 11.5, 36.0, 49.0, 3.5),
+                      (-20.0, 11.5, 36.0, 49.0, 3.5), (-9.0, 7.5, 36.0, 44.0, 2.5)], "accent")
+    for x in (-5.0, 5.0):
+        if s.lod == "LOD2":
+            _box(s, "Barrel", (x - 2.2, 41.0, -92.0), (x + 2.2, 45.0, -50.0), "hull")
+            _box(s, "Muzzle", (x - 3.0, 40.2, -98.5), (x + 3.0, 45.8, -92.0), "dark")
+            continue
+        s.cyl("Barrel", (x, 43.0, -70.0), 2.2, 48.0, "hull", axis="Z", segments=10)
+        s.cyl("Muzzle", (x, 43.0, -95.0), 3.2, 7.0, "dark", axis="Z", segments=10)
+        s.cyl("Sleeve", (x, 43.0, -55.0), 3.0, 8.0, "second", axis="Z", segments=10)
+        if s.lod == "LOD0":
+            for z in (-84.0, -74.0):
+                s.cyl("BarrelRing", (x, 43.0, z), 2.6, 1.6, "second", axis="Z", segments=10)
+            s.cyl("Bore", (x, 43.0, -98.6), 1.6, 0.3, "engine", axis="Z", segments=8)
     if s.lod == "LOD2":
         return
-    for name, point, radius in (("Shoulder", shoulder, 3.0), ("Elbow", elbow, 2.4), ("Wrist", wrist, 1.9)):
+    _box(s, "Brace", (-6.0, 42.0, -66.0), (6.0, 44.0, -63.0), "dark")
+    _box(s, "BreechCap", (-6.0, 49.0, -40.0), (6.0, 50.0, -22.0), "second")
+    _box(s, "Optic", (7.0, 46.5, -48.0), (10.5, 49.5, -40.0), "dark")
+    common.decal(s, "OpticLens", (8.75, 48.0, -48.02), (2.2, 1.8, 0.0), (0, 0, -1), "engine")
+    for side in (-1, 1):
+        common.decal(s, "BreechStripe", (side * 11.52, 42.5, -32.0), (0.0, 1.2, 20.0), (side, 0, 0), "warn")
+
+
+def _roof_models(s):
+    """Display models bedded into the roof: missile pod left, beam emitter right."""
+    _box(s, "MissilePod", (-32.0, 27.0, 9.0), (-24.0, 35.5, 24.0), "hull")
+    _box(s, "PodBand", (-32.3, 27.0, 14.0), (-23.7, 35.8, 18.0), "accent")
+    s.cyl("BeamBody", (28.0, 30.5, 17.0), 4.4, 14.0, "hull", axis="Z", segments=10)
+    s.cyl("BeamBand", (28.0, 30.5, 18.0), 4.7, 3.6, "accent", axis="Z", segments=10)
+    s.cyl("BeamTip", (28.0, 30.5, 8.0), 1.7, 5.0, "second", axis="Z", segments=8)
+    common.decal(s, "BeamLens", (28.0, 30.5, 5.48), (2.4, 2.4, 0.0), (0, 0, -1), "engine")
+    if s.lod == "LOD2":
+        return
+    for x in (-30.0, -26.0):
+        for y in (31.5, 34.0):
+            common.decal(s, "Warhead", (x, y, 8.98), (2.4, 1.6, 0.0), (0, 0, -1), "warn")
+
+
+def _silo(s, side):
+    """A missile standing in its silo, half of it inside the hull."""
+    x, z = side * 37.0, -42.0
+    s.cyl("SiloCollar", (x, 30.2, z), 7.4, 2.8, "dark", axis="Y", segments=10)
+    s.cyl("Missile", (x, 30.0, z), 4.8, 28.0, "hull", axis="Y", segments=10)
+    s.cyl("MissileNose", (x, 49.0, z), 4.8, 10.0, "accent", axis="Y", segments=10, radius_top=0.4)
+    s.cyl("MissileBand", (x, 40.0, z), 5.1, 3.0, "accent", axis="Y", segments=10)
+    if s.lod == "LOD2":
+        return
+    _box(s, "Fin", (x - 7.2, 31.5, z - 0.4), (x + 7.2, 36.0, z + 0.4), "accent")
+    _box(s, "Fin", (x - 0.4, 31.4, z - 7.2), (x + 0.4, 35.9, z + 7.2), "accent")
+    if s.lod == "LOD0":
+        s.cyl("MissileRing", (x, 43.0, z), 5.0, 0.8, "warn", axis="Y", segments=10)
+
+
+def _keel(s):
+    """Magazine in the keel with two ammunition drums half sunk beside it."""
+    s.loft("Magazine", [(-36.0, 8.0, -37.0, -28.0, 3.0), (-24.0, 12.0, -44.0, -28.0, 5.0),
+                        (18.0, 12.0, -44.0, -28.0, 5.0), (31.0, 8.0, -37.0, -28.0, 3.0)], "second")
+    for side in (-1, 1):
+        x = side * 19.0
+        s.cyl("Drum", (x, -32.0, -8.0), 7.5, 40.0, "hull", axis="Z", segments=12)
+        if s.lod == "LOD2":
+            continue
+        for z in (-22.0, -8.0, 6.0):
+            s.cyl("DrumBand", (x, -32.0, z), 7.8, 2.6, "accent", axis="Z", segments=12)
+        for z in (-28.6, 12.6):
+            s.cyl("DrumCap", (x, -32.0, z), 4.6, 1.4, "dark", axis="Z", segments=12)
+        common.decal(s, "KeelSlit", (side * 12.02, -38.0, -4.0), (0.0, 0.8, 30.0), (side, 0, 0), "window")
+        if s.lod == "LOD0":
+            for z in (-16.0, -12.0, -4.0, 0.0):
+                s.cyl("DrumRib", (x, -32.0, z), 7.65, 0.7, "dark", axis="Z", segments=12)
+
+
+def _stern(s):
+    """Accent rim round the stern, louvres and light slits beside the cells."""
+    s.loft("SternRim", [(31.0, 44.4, -32.6, 27.2, 10.0), (STERN_Z - 0.3, 43.0, -32.6, 25.2, 9.4)], "accent")
+    aft = (0, 0, 1)
+    for side in (-1, 1):
+        common.decal(s, "SternPlate", (side * 30.0, -3.0, STERN_Z + 0.02), (13.0, 22.0, 0.0), aft, "second")
+        if s.lod == "LOD2":
+            continue
+        for y in (-9.0, -5.0, -1.0, 3.0):
+            common.decal(s, "Louvre", (side * 30.0, y, STERN_Z + 0.04), (10.0, 1.4, 0.0), aft, "dark")
+        common.decal(s, "SternSlit", (side * 29.0, -24.0, STERN_Z + 0.02), (10.0, 0.9, 0.0), aft, "window")
+        common.decal(s, "SternSlit", (side * 14.0, 8.0, STERN_Z + 0.02), (11.0, 0.9, 0.0), aft, "window")
+        common.decal(s, "SternGlow", (side * 14.0, -30.0, STERN_Z + 0.02), (8.0, 1.6, 0.0), aft, "engine")
+
+
+def _crane(s):
+    """The module crane: lifts modules out of the containers below."""
+    _box(s, "Jib", (-2.2, 16.0, STERN_Z - 1.0), (2.2, 20.0, 84.0), "second")
+    _box(s, "JibStripe", (-2.4, 19.6, STERN_Z), (2.4, 20.6, 84.0), "accent")
+    _box(s, "Trolley", (-4.0, 14.2, 70.0), (4.0, 16.0, 78.0), "dark")
+    _box(s, "Module", (-3.2, 9.0, 70.5), (3.2, 12.6, 77.5), "accent")
+    if s.lod == "LOD2":
+        return
+    for side in (-1, 1):
+        s.between("JibBrace", (side * 9.0, 22.0, STERN_Z - 0.5), (side * 1.6, 19.0, 62.0), 0.8, "dark")
+        for z in (71.5, 76.5):
+            s.between("Cable", (side * 2.4, 14.4, z), (side * 3.6, 11.0, z), 0.25, "dark")
+            _box(s, "ModuleClaw", (side * 3.2 - 0.6, 9.4, z - 0.8), (side * 3.2 + 0.6, 12.0, z + 0.8), "warn")
+    common.decal(s, "ModuleLight", (0.0, 12.62, 74.0), (2.0, 0.0, 4.0), (0, 1, 0), "engine")
+    common.decal(s, "JibLamp", (0.0, 18.0, 84.02), (2.4, 2.4, 0.0), (0, 0, 1), "warn")
+
+
+# ------------------------------------------------------------------- the waist
+def _racks(s, side):
+    """Open weapon racks on the flank of the waist."""
+    def span(a, b):
+        return tuple(sorted((side * a, side * b)))
+
+    x0, x1 = span(45.8, 53.4)
+    _box(s, "RackRoof", (x0, 15.8, -3.6), (x1, 18.0, 27.6), "accent")
+    _box(s, "RackFloor", (x0, -16.0, -3.6), (x1, -14.2, 27.6), "second")
+    for z in (-3.4, 26.2):
+        _box(s, "RackPost", (x0, -14.2, z), (x1, 15.8, z + 1.2), "accent")
+    common.decal(s, "RackBack", (side * 46.03, 0.8, 12.0), (0.0, 30.0, 29.0), (side, 0, 0), "dark")
+    if s.lod == "LOD2":
+        low, high = span(46.0, 52.0)
+        for y in (-8.0, 4.0):
+            _box(s, "RackGun", (low, y, 1.0), (high, y + 3.0, 23.0), "hull")
+        return
+    common.decal(s, "RackLamp", (side * 50.0, 15.78, 12.0), (1.2, 0.0, 27.0), (0, -1, 0), "window")
+    for level, y in enumerate((-14.2, -4.2, 5.8)):
+        if level:
+            _box(s, "Shelf", (x0, y - 0.7, -2.2), (x1, y, 26.2), "second")
+        for slot, z in enumerate((5.0, 19.0)):
+            _weapon(s, (level + slot) % 3, side * 49.6, y + 2.4, z)
+
+
+def _weapon(s, kind, x, y, z):
+    """One weapon on a shelf, lying along the flank: cannon, missile box or beam."""
+    if kind == 0:
+        _box(s, "GunBreech", (x - 1.8, y - 2.2, z + 0.5), (x + 1.8, y + 1.4, z + 5.5), "accent")
+        for dy in (-1.1, 0.3):
+            if s.lod == "LOD0":
+                s.cyl("GunBarrel", (x, y + dy, z - 2.4), 0.45, 6.0, "hull", axis="Z", segments=6)
+            else:
+                _box(s, "GunBarrel", (x - 0.4, y + dy - 0.4, z - 5.4), (x + 0.4, y + dy + 0.4, z + 0.6), "hull")
+    elif kind == 1:
+        _box(s, "MissileBox", (x - 2.2, y - 2.4, z - 4.5), (x + 2.2, y + 1.2, z + 4.5), "hull")
+        side = 1 if x > 0 else -1
+        for dz in (-2.6, 0.0, 2.6):
+            common.decal(s, "MissileTip", (x + side * 2.22, y - 0.6, z + dz), (0.0, 1.8, 1.6), (side, 0, 0),
+                         "warn")
+    else:
+        s.cyl("BeamBody", (x, y - 0.6, z + 1.0), 1.8, 7.0, "second", axis="Z", segments=8)
+        s.cyl("BeamNeck", (x, y - 0.6, z - 3.6), 0.8, 2.4, "hull", axis="Z", segments=6)
+        _box(s, "BeamLens", (x - 0.8, y - 1.4, z - 5.8), (x + 0.8, y + 0.2, z - 4.8), "engine")
+
+
+# ----------------------------------------------------------------- quays, arms
+def _quay_root(s, side):
+    """The fairing that carries the wing out of the hammerhead."""
+    back, front = QUAY_Z - 0.6, -53.0
+    inner = [(side * 50.0, -9.0, front - 2.0), (side * 50.0, 9.0, front - 2.0),
+             (side * 50.0, 9.0, back), (side * 50.0, -9.0, back)]
+    outer = [(side * 65.0, -4.5, front), (side * 65.0, 4.5, front),
+             (side * 65.0, 4.5, back), (side * 65.0, -4.5, back)]
+    middle = [sum(p[i] for p in inner + outer) / 8.0 for i in range(3)]
+    sides = [outer] + [[inner[i], inner[(i + 1) % 4], outer[(i + 1) % 4], outer[i]] for i in range(4)]
+    for corners in sides:
+        away = [sum(p[i] for p in corners) / 4.0 - middle[i] for i in range(3)]
+        _face(s, "QuayRoot", corners, away, "second")
+    if s.lod == "LOD2":
+        return
+    x0, x1 = sorted((side * 61.0, side * 65.6))
+    _box(s, "RootCollar", (x0, -5.0, front - 0.6), (x1, 5.0, back - 0.4), "accent")
+    common.decal(s, "RootLamp", (side * 58.0, 0.0, back + 0.02), (6.0, 1.2, 0.0), (0, 0, 1), "engine")
+
+
+def _gripper(s, x):
+    """A mounting arm: post on the quay root, jib up and back over the berth
+    (26 above the quay, the docked ship has that much room) and a claw holding
+    the weapon to be mounted."""
+    z = GRIPPER_Z
+    shoulder, elbow, wrist = (x, 37.0, z), (x, 43.5, QUAY_Z - 2.0), (x, 40.0, 14.0)
+    _box(s, "ArmFoot", (x - 4.5, 2.4, z - 4.5), (x + 4.5, 5.6, z + 4.5), "second")
+    _box(s, "ArmPost", (x - 2.2, 5.0, z - 2.2), (x + 2.2, 36.0, z + 2.2), "hull")
+    _box(s, "ArmHead", (x - 4.5, 35.8, 9.0), (x + 4.5, 38.4, 18.0), "accent")
+    # The held weapon, with its barrel along the docked ship.
+    _box(s, "HeldBreech", (x - 2.4, 30.4, 9.5), (x + 2.4, 34.4, 17.5), "second")
+    if s.lod == "LOD2":
+        _box(s, "ArmBoom", (x - 1.6, 36.0, z - 1.6), (x + 1.6, 43.0, QUAY_Z), "accent")
+        _box(s, "ArmFore", (x - 1.3, 39.0, QUAY_Z), (x + 1.3, 42.5, 12.0), "hull")
+        _box(s, "HeldBarrel", (x - 0.9, 31.6, -1.0), (x + 0.9, 33.4, 9.5), "dark")
+        for side in (-1, 1):
+            _box(s, "Claw", (x + side * 3.4 - 0.6, 30.0, 11.5), (x + side * 3.4 + 0.6, 36.0, 15.5), "warn")
+        return
+    s.between("ArmBoom", shoulder, elbow, 2.2, "accent")
+    s.between("ArmFore", elbow, wrist, 1.7, "hull")
+    for name, point, radius in (("Shoulder", shoulder, 3.0), ("Elbow", elbow, 2.5), ("Wrist", wrist, 2.0)):
         s.cyl(name, point, radius, 5.0, "second", axis="X", segments=8)
-    s.box("Counterweight", (x, y + 27.0, z - 5.0), (5.0, 4.0, 5.0), "dark")
-    if detail:
-        s.between("GripperPiston", (x, y + 20.0, z + 1.6), (x, y + 29.0, z + 8.0), 0.6, "dark")
-        s.between("GripperCable", (x + 1.8, y + 29.0, z), (x + 1.8, y + 34.0, z + 18.0), 0.25, "dark")
-        s.box("GripperLamp", (x, y + 25.4, z + 39.1), (1.2, 0.8, 0.4), "window")
-        s.box("WorkLight", (x, y + 22.4, z + 36.0), (2.0, 0.3, 2.0), "window")
+    s.cyl("HeldBarrel", (x, 32.4, 3.5), 0.9, 12.0, "dark", axis="Z", segments=6)
+    for side in (-1, 1):
+        _box(s, "Claw", (x + side * 3.4 - 0.6, 30.0, 11.5), (x + side * 3.4 + 0.6, 36.0, 15.5), "warn")
+        _box(s, "ClawTip", (x + side * 2.6 - 0.8, 29.2, 11.5), (x + side * 2.6 + 0.8, 30.2, 15.5), "warn")
+    _box(s, "Counterweight", (x - 2.6, 34.5, z - 7.0), (x + 2.6, 39.5, z - 2.0), "dark")
+    if s.lod != "LOD0":
+        return
+    s.between("ArmPiston", (x, 24.0, z + 2.4), (x, 38.5, z + 10.0), 0.7, "dark")
+    s.between("ArmCable", (x + 2.0, 39.0, z), (x + 2.0, 45.5, QUAY_Z - 2.0), 0.3, "dark")
+    for y in (12.0, 26.0):
+        _box(s, "PostRing", (x - 2.6, y, z - 2.6), (x + 2.6, y + 1.2, z + 2.6), "accent")
+    common.decal(s, "ArmLamp", (x, 37.0, 18.02), (1.4, 1.0, 0.0), (0, 0, 1), "window")
+    common.decal(s, "WorkLight", (x, 35.78, 13.5), (3.0, 0.0, 3.0), (0, -1, 0), "window")

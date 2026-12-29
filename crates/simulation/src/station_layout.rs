@@ -6,7 +6,7 @@
 
 use bevy_math::Vec3;
 
-use crate::definitions::{LocalAabb, ModuleSize};
+use crate::definitions::{LocalAabb, ModuleSize, ShipClassId};
 use crate::docking::Berth;
 
 #[derive(Debug, PartialEq)]
@@ -39,9 +39,8 @@ pub struct DockGate {
     pub door: usize,
 }
 
-/// Flügelkai.  Der Liegeplatz liegt hinter der geraden Hinterkante:
-/// `rest = (x0 + side * (6 + Heck), y, z + 4 + halbe Breite)`,
-/// `approach = rest + (0, 0, 64)`, `yaw = -side * PI / 2`.
+/// Flügelkai.  Der Liegeplatz liegt hinter der geraden Hinterkante und hängt
+/// von den Schiffsmaßen ab, siehe [`Quay::berth`].
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Quay {
     /// Flügelwurzel an der Rumpfflanke.
@@ -58,6 +57,65 @@ impl Quay {
     /// `1` für einen Kai nach +X, sonst `-1`.
     pub fn side(&self) -> f32 {
         (self.x1 - self.x0).signum()
+    }
+
+    /// Der Liegeplatz eines Schiffs der Klasse `class`, parallel zur
+    /// Hinterkante mit dem Heck zum Rumpf; keiner für den Scout.
+    pub fn berth(&self, class: ShipClassId) -> Option<Berth> {
+        let ship = QuayShip::of(class)?;
+        let side = self.side();
+        let rest = Vec3::new(
+            self.x0 + side * (QUAY_ROOT_GAP + ship.stern),
+            self.y,
+            self.z + QUAY_EDGE_GAP + ship.half_width,
+        );
+        Some(Berth {
+            approach: rest + Vec3::Z * QUAY_APPROACH,
+            rest,
+            yaw: -side * core::f32::consts::FRAC_PI_2,
+            door: None,
+            class,
+            clamps: true,
+            name: self.name,
+        })
+    }
+}
+
+/// Abstand zwischen Flügelwurzel und Heck eines Schiffs am Kai.
+pub const QUAY_ROOT_GAP: f32 = 6.0;
+/// Abstand zwischen Hinterkante und Bordwand an der breitesten Stelle.
+pub const QUAY_EDGE_GAP: f32 = 4.0;
+/// Vom Liegeplatz zum Anflugpunkt, nach +Z.
+pub const QUAY_APPROACH: f32 = 64.0;
+
+/// Maße eines Schiffs am Flügelkai, wie `SHIP_SIZES` in
+/// `scripts/blender/v3/stations/common.py`.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct QuayShip {
+    /// Von der Schiffsmitte zum Heck und zum Bug.
+    pub stern: f32,
+    pub bow: f32,
+    /// Halbe Breite an der breitesten Stelle.
+    pub half_width: f32,
+    /// Halbe Breite dort, wo Klammern und Schleuse anliegen.
+    pub flank: f32,
+}
+
+impl QuayShip {
+    /// Der Scout ist zu klein für die Kais und nutzt Buchten.
+    pub const fn of(class: ShipClassId) -> Option<Self> {
+        let (stern, bow, half_width, flank) = match class {
+            ShipClassId::Scout => return None,
+            ShipClassId::Miner => (58.0, 52.0, 17.0, 16.0),
+            ShipClassId::Hauler => (87.0, 86.0, 30.0, 15.0),
+            ShipClassId::Standard => (16.0, 14.0, 14.0, 5.0),
+        };
+        Some(Self {
+            stern,
+            bow,
+            half_width,
+            flank,
+        })
     }
 }
 

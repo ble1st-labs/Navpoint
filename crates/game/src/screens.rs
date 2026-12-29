@@ -174,9 +174,6 @@ fn initialize_sector(world: &mut World) {
         // The dock ship waits off the starboard side (§4.14).
         let amboss = navpoint_simulation::DockKind::Amboss;
         navpoint_simulation::spawn_dock(world, player, amboss, at + Vec3::new(130.0, -20.0, 20.0));
-        // The salvage station lies to port, its arm towards the start (§4.15).
-        let salvage = navpoint_simulation::DockKind::Salvage;
-        navpoint_simulation::spawn_dock(world, player, salvage, Vec3::new(-480.0, 0.0, 140.0));
         spawn_stations(world, player);
     }
     // 3 stationary test ships ahead of the Scout spawn (-180, 0, 140) so
@@ -201,35 +198,55 @@ fn initialize_sector(world: &mut World) {
     logging::log_sector_initialized(world);
 }
 
-/// The stations stand on a wide ring around the start, their bays towards -Z
-/// (docs/station-design.md).  The sector grows to hold them.
+/// The stations stand on two wide rings around the start, their gates towards
+/// -Z (docs/station-design.md).  They are up to 660 wide; the sector grows to
+/// hold them.
 fn spawn_stations(world: &mut World, player: Entity) {
-    use navpoint_simulation::DockKind;
-    world
-        .resource_mut::<navpoint_simulation::SectorBounds>()
-        .half_extents = Vec3::new(STATION_RING + 600.0, 400.0, STATION_RING + 600.0);
-    let stations = [
-        DockKind::Trade,
-        DockKind::Refinery,
-        DockKind::Exchange,
-        DockKind::Industry,
-        DockKind::Depot,
-        DockKind::Habitat,
-        DockKind::Guard,
-        DockKind::Headquarters,
-        DockKind::Research,
-        DockKind::Farm,
-        DockKind::Outfitter,
-    ];
-    for (index, kind) in stations.into_iter().enumerate() {
-        let angle = core::f32::consts::TAU * index as f32 / stations.len() as f32;
-        let at = Vec3::new(angle.sin(), 0.0, -angle.cos()) * STATION_RING;
+    for (kind, at) in station_places() {
         navpoint_simulation::spawn_dock(world, player, kind, at);
     }
-    // Inside the ring: the customs station behind the jumpgates, platforms on
-    // the flanks, a beacon above each gate and the two other satellites.
-    for (kind, at) in [
-        (DockKind::SectorHq, Vec3::new(0.0, 0.0, 820.0)),
+    let sector = world.resource::<TestSector>().id;
+    navpoint_simulation::fit_sector_bounds(world, sector);
+}
+
+/// Where the stations of the home sector stand; the Amboss is not among them.
+fn station_places() -> Vec<(navpoint_simulation::DockKind, Vec3)> {
+    use navpoint_simulation::DockKind;
+    let ring = |kinds: &[DockKind], radius: f32, turn: f32| {
+        let count = kinds.len() as f32;
+        kinds
+            .iter()
+            .enumerate()
+            .map(|(index, &kind)| {
+                let angle = core::f32::consts::TAU * (index as f32 + turn) / count;
+                (kind, Vec3::new(angle.sin(), 0.0, -angle.cos()) * radius)
+            })
+            .collect::<Vec<_>>()
+    };
+    let mut places = ring(
+        &[
+            DockKind::Trade,
+            DockKind::Refinery,
+            DockKind::Exchange,
+            DockKind::Industry,
+            DockKind::Depot,
+            DockKind::Habitat,
+            DockKind::Guard,
+            DockKind::Headquarters,
+            DockKind::Research,
+            DockKind::Farm,
+            DockKind::Outfitter,
+        ],
+        INNER_RING,
+        0.0,
+    );
+    places.extend(ring(&[DockKind::Chemistry], OUTER_RING, 0.5));
+    // Inside the inner ring: the salvage station to port (§4.15), the customs
+    // station behind the jumpgates, platforms on the flanks, a beacon above
+    // each gate and the two other satellites.
+    places.extend([
+        (DockKind::Salvage, Vec3::new(-760.0, 0.0, 140.0)),
+        (DockKind::SectorHq, Vec3::new(0.0, 0.0, 850.0)),
         (DockKind::PlatformLight, Vec3::new(-700.0, 0.0, 520.0)),
         (DockKind::PlatformMedium, Vec3::new(700.0, 0.0, 520.0)),
         (DockKind::PlatformHeavy, Vec3::new(750.0, 0.0, -450.0)),
@@ -238,12 +255,12 @@ fn spawn_stations(world: &mut World, player: Entity) {
         (DockKind::SatelliteBeacon, Vec3::new(-420.0, 80.0, 420.0)),
         (DockKind::SatelliteBeacon, Vec3::new(0.0, 80.0, 420.0)),
         (DockKind::SatelliteBeacon, Vec3::new(420.0, 80.0, 420.0)),
-    ] {
-        navpoint_simulation::spawn_dock(world, player, kind, at);
-    }
+    ]);
+    places
 }
 
-const STATION_RING: f32 = 1_400.0;
+const INNER_RING: f32 = 1_500.0;
+const OUTER_RING: f32 = 2_300.0;
 
 /// Some cargo, so that the cargo rule can be tried right away.
 pub(crate) fn load_starting_cargo(world: &mut World) {
@@ -371,6 +388,147 @@ fn sync_sector_visibility(
     for mut visibility in &mut roots {
         if *visibility != visible {
             *visibility = visible;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use navpoint_simulation::{
+        DockKind, Docks, HOME_SECTOR, QUAY_APPROACH, QuayShip, SectorBounds, ShipClassId,
+        line_of_sight, stations_in,
+    };
+
+    /// Corners of everything a station takes up: its hit boxes and the room of
+    /// every ship at every berth.
+    fn footprint(kind: DockKind) -> (Vec3, Vec3) {
+        let mut low = Vec3::splat(-20.0);
+        let mut high = Vec3::splat(20.0);
+        for b in kind.spec().hull {
+            low = low.min(b.min);
+            high = high.max(b.max);
+        }
+        for quay in kind.spec().quays {
+            let ship = QuayShip::of(ShipClassId::Hauler).unwrap();
+            let rest = quay.berth(ShipClassId::Hauler).unwrap().rest;
+            let end = rest + Vec3::new(quay.side() * ship.bow, 0.0, 0.0);
+            low = low.min(end - Vec3::splat(ship.half_width));
+            high = high.max(end + Vec3::new(0.0, 0.0, QUAY_APPROACH + ship.half_width));
+        }
+        for berth in kind.berths() {
+            low = low.min(berth.approach);
+            high = high.max(berth.approach);
+        }
+        (low, high)
+    }
+
+    fn apart(a: (Vec3, Vec3), b: (Vec3, Vec3)) -> bool {
+        a.1.cmplt(b.0).any() || b.1.cmplt(a.0).any()
+    }
+
+    #[test]
+    fn the_stations_keep_clear_of_each_other_and_of_the_start() {
+        let places = station_places();
+        let area = |(kind, at): (DockKind, Vec3)| {
+            let (low, high) = footprint(kind);
+            (at + low, at + high)
+        };
+        for (index, &a) in places.iter().enumerate() {
+            for &b in &places[index + 1..] {
+                assert!(apart(area(a), area(b)), "{a:?} overlaps {b:?}");
+            }
+        }
+        // The start, the target ships, the asteroid and the three jumpgates.
+        for (spot, room) in [
+            (Vec3::new(-180.0, 0.0, 140.0), 150.0),
+            (Vec3::new(-180.0, 0.0, 20.0), 120.0),
+            (Vec3::new(40.0, 10.0, -10.0), 60.0),
+            (Vec3::new(-420.0, 0.0, 420.0), 60.0),
+            (Vec3::new(0.0, 0.0, 420.0), 60.0),
+            (Vec3::new(420.0, 0.0, 420.0), 60.0),
+        ] {
+            let spot = (spot - Vec3::splat(room), spot + Vec3::splat(room));
+            for &place in &places {
+                // Beacons stand above their gates.
+                if place.0 != DockKind::SatelliteBeacon {
+                    assert!(apart(area(place), spot), "{place:?} crowds {spot:?}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_home_sector_holds_every_station_and_leaves_the_routes_free() {
+        let mut world = World::new();
+        initialize_sector(&mut world);
+        let player = world.resource::<TestSector>().player;
+        let docks = world.get::<Docks>(player).unwrap().sites.len();
+        let stations = stations_in(&mut world, HOME_SECTOR);
+        assert_eq!(stations.len(), docks);
+        // Every kind but those which have no real model yet; three beacons.
+        let stubs = [
+            DockKind::Electronics,
+            DockKind::Arsenal,
+            DockKind::Manufactory,
+            DockKind::Shipyard,
+        ];
+        for kind in DockKind::ALL {
+            let count = stations.iter().filter(|s| s.kind == kind).count();
+            let wanted = match kind {
+                DockKind::SatelliteBeacon => 3,
+                kind if stubs.contains(&kind) => 0,
+                _ => 1,
+            };
+            assert_eq!(count, wanted, "{kind:?}");
+        }
+        let bounds = world.resource::<SectorBounds>().half_extents;
+        for station in stations {
+            let (low, high) = footprint(station.kind);
+            let reach = (station.position + low)
+                .abs()
+                .max((station.position + high).abs());
+            assert!(reach.cmple(bounds).all(), "{:?} {reach}", station.kind);
+        }
+        // The patrols of the two home NPCs.
+        for (from, to) in [
+            (Vec3::new(0.0, 40.0, 140.0), Vec3::new(-360.0, 40.0, 140.0)),
+            (
+                Vec3::new(360.0, -80.0, -220.0),
+                Vec3::new(360.0, -80.0, 220.0),
+            ),
+        ] {
+            assert!(line_of_sight(&mut world, HOME_SECTOR, from, to));
+        }
+        // Traders and miners fly between these stations, gates and asteroids.
+        // Only the dock ship beside the start lies on a lane; they pass it.
+        let lanes = [
+            Vec3::new(-180.0, 0.0, 0.0),
+            Vec3::new(220.0, 120.0, -160.0),
+            Vec3::new(-260.0, -100.0, -280.0),
+            Vec3::new(40.0, 10.0, -10.0),
+            Vec3::new(-420.0, 0.0, 420.0),
+            Vec3::new(0.0, 0.0, 420.0),
+            Vec3::new(420.0, 0.0, 420.0),
+        ];
+        let fixed = stations_in(&mut world, HOME_SECTOR)
+            .into_iter()
+            .filter(|station| station.kind != DockKind::Amboss)
+            .collect::<Vec<_>>();
+        for from in lanes {
+            for station in stations_in(&mut world, HOME_SECTOR) {
+                assert!(!station.covers(from, 8.0), "{:?} {from}", station.kind);
+            }
+            for to in lanes {
+                for station in &fixed {
+                    assert!(
+                        !station.blocks(from, to),
+                        "{:?} at {} blocks {from} - {to}",
+                        station.kind,
+                        station.position
+                    );
+                }
+            }
         }
     }
 }

@@ -3,8 +3,9 @@
 
 use bevy::{asset::AssetServer, ecs::system::SystemParam, prelude::*};
 use navpoint_simulation::{
-    AMBOSS_RIG, DockKind, DockPhase, DockSite, Docks, GUIDE_REQUEST_RANGE, POD_DOOR, POD_MOUTH,
-    POD_MOUTH_SIZE, PlayerShip, PodBeams, Position, ShipClassId, ShipState, TestSector,
+    AMBOSS_RIG, Berth, DockKind, DockPhase, DockSite, Docks, FreightContainer, GUIDE_REQUEST_RANGE,
+    POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, PlayerShip, PodBeams, Position, Quay, QuayShip,
+    ShipClassId, ShipState, TestSector,
 };
 
 use crate::{AppScreen, hangar, settings_store::UserSettings};
@@ -14,13 +15,6 @@ const CONTAINERS: [&str; 2] = [
     "m2_ships/cargo.container.m2.rust.lod0.glb",
     "m2_ships/cargo.container.m2.light.lod0.glb",
 ];
-/// From the centre of a docked Holk to the arm face and to its hull, along
-/// the station's Z.
-const ARM_GAP: f32 = 31.0;
-const SHIP_FLANK: f32 = 15.0;
-/// The Holk's engine block is narrower than its command block.
-const STERN_FLANK: f32 = 14.0;
-
 #[derive(Component)]
 pub(crate) struct DockModel {
     site: usize,
@@ -39,22 +33,21 @@ pub(crate) struct DockDoor {
     stretch: f32,
 }
 
-/// A clamp or the airlock tube reaching from the arm to a docked ship.
+/// A clamp or the airlock tube reaching from the rear edge of a quay to a
+/// docked ship.  Its shape depends on the class of the ship.
 #[derive(Component)]
 pub(crate) struct DockReach {
     site: usize,
-    base: Vec3,
-    section: Vec2,
-    /// Station Z of the arm face it starts from.
-    face: f32,
-    /// Station Z where it meets the ship.
-    tip: f32,
+    berth: usize,
+    /// Index into [`reaching_parts`].
+    part: usize,
 }
 
 type Players<'w, 's> = Query<
     'w,
     's,
     (
+        Entity,
         &'static Position,
         Option<&'static Docks>,
         Option<&'static ShipState>,
@@ -65,12 +58,12 @@ type Players<'w, 's> = Query<
 type Hulls<'w, 's> = Query<'w, 's, &'static mut Visibility, (With<PlayerShip>, Without<DockModel>)>;
 
 /// Whether the ship is in a bay with the doors shut: then it is not drawn.
-fn stowed(docks: &Docks) -> bool {
+fn stowed(docks: &Docks, class: ShipClassId) -> bool {
     docks.active().is_some_and(|site| {
         site.phase == DockPhase::Docked
             && site
-                .assigned_berth()
-                .door
+                .assigned_berth(class)
+                .and_then(|berth| berth.door)
                 .is_some_and(|door| site.doors[door] <= 0.0)
     })
 }
@@ -86,14 +79,6 @@ type Models<'w, 's> = Query<
     (Without<DockDoor>, Without<DockReach>),
 >;
 
-/// Front face of the salvage station and the opening of its bays.
-const MOUTH_Z: f32 = -70.0;
-const MOUTH_HEIGHT: f32 = 11.0;
-/// Opening of the bays of the other stations (docs/station-design.md).
-const BAY_WIDTH: f32 = 30.0;
-const BAY_HEIGHT: f32 = 9.0;
-/// From the front face of a station to the rest position in a bay.
-const BAY_REST: f32 = 18.0;
 /// Width covered by four closed leaves.
 const LEAF_SPAN: f32 = 31.0;
 /// Depth of a deck leaf and the height of the deck it was made for.
@@ -107,7 +92,7 @@ struct Mouth {
     stretch: f32,
 }
 
-/// Stand a deck leaf up in the front face of a horizontal bay.
+/// Stand a deck leaf up in the front face of a gate.
 fn upright(mouth: &Mouth, closed: Vec3) -> (Vec3, Transform) {
     let place = Vec3::new(
         mouth.centre.x + closed.x * mouth.stretch,
@@ -119,23 +104,6 @@ fn upright(mouth: &Mouth, closed: Vec3) -> (Vec3, Transform) {
     (place, turn)
 }
 
-/// The mouth of a level bay whose ship rests at `rest`.
-fn mouth(kind: DockKind, rest: Vec3) -> Mouth {
-    if kind == DockKind::Salvage {
-        Mouth {
-            centre: Vec3::new(rest.x, rest.y + 1.2, MOUTH_Z),
-            height: MOUTH_HEIGHT,
-            stretch: 1.0,
-        }
-    } else {
-        Mouth {
-            centre: Vec3::new(rest.x, rest.y + 0.8, rest.z - BAY_REST),
-            height: BAY_HEIGHT,
-            stretch: BAY_WIDTH / LEAF_SPAN,
-        }
-    }
-}
-
 /// Path of the model of a dock, relative to `assets/runtime`.
 fn hull_model(kind: DockKind) -> String {
     match kind.asset_key() {
@@ -144,39 +112,78 @@ fn hull_model(kind: DockKind) -> String {
     }
 }
 
-/// Clamps and airlock of an outside berth: base on the arm and where they end.
-fn reaching_parts(rest: Vec3, yaw: f32) -> [(Vec3, Vec2, f32, bool); 3] {
-    // Along the arm: +X for a bow to +X.
-    let sign = -yaw.signum();
-    let face = rest.z - ARM_GAP;
-    let at = |along: f32, drop: f32| Vec3::new(rest.x + sign * along, rest.y - drop, face);
-    [
-        (
-            at(-66.0, 0.0),
-            Vec2::new(2.0, 3.0),
-            rest.z - STERN_FLANK,
-            false,
+/// One clamp or the airlock: where it starts, its cross section and the
+/// station Z where it meets the ship.
+struct Reaching3d {
+    base: Vec3,
+    section: Vec2,
+    tip: f32,
+}
+
+/// Clamps and airlock from the rear edge of a quay to the hull, sized by the
+/// ship.
+fn quay_parts(quay: &Quay, berth: &Berth) -> Option<[Reaching3d; 3]> {
+    let ship = QuayShip::of(berth.class)?;
+    let girth = match berth.class {
+        ShipClassId::Hauler => 1.0,
+        ShipClassId::Miner => 0.8,
+        ShipClassId::Scout | ShipClassId::Standard => 0.5,
+    };
+    let part = |along: f32, drop: f32, section: Vec2| Reaching3d {
+        base: Vec3::new(
+            berth.rest.x + quay.side() * along,
+            berth.rest.y - drop * girth,
+            quay.z,
         ),
-        (
-            at(52.0, 0.0),
-            Vec2::new(2.0, 3.0),
-            rest.z - SHIP_FLANK,
-            false,
-        ),
-        (
-            at(44.0, 2.0),
-            Vec2::new(4.0, 4.0),
-            rest.z - SHIP_FLANK,
-            true,
-        ),
-    ]
+        section: section * girth,
+        tip: berth.rest.z - ship.flank,
+    };
+    Some([
+        part(-0.75 * ship.stern, 0.0, Vec2::new(2.0, 3.0)),
+        part(0.6 * ship.bow, 0.0, Vec2::new(2.0, 3.0)),
+        // The airlock.
+        part(0.45 * ship.bow, 2.0, Vec2::new(4.0, 4.0)),
+    ])
+}
+
+/// Clamps and airlock of berth `index` as a ship of `class` uses it.  Only the
+/// berths at the quays have them; they follow the fixed ones.
+fn reaching_parts(kind: DockKind, index: usize, class: ShipClassId) -> Option<[Reaching3d; 3]> {
+    let quay = kind
+        .spec()
+        .quays
+        .get(index.checked_sub(kind.berths().len())?)?;
+    quay_parts(quay, &quay.berth(class)?)
 }
 
 /// Transform of a reaching part stretched to `reach` (`0..=1`).
-fn reach_transform(base: Vec3, section: Vec2, face: f32, tip: f32, reach: f32) -> Transform {
-    let length = 0.2 + (tip - face) * reach;
-    Transform::from_translation(base + Vec3::Z * length / 2.0)
-        .with_scale(Vec3::new(section.x, section.y, length))
+fn reach_transform(part: &Reaching3d, reach: f32) -> Transform {
+    let length = 0.2 + (part.tip - part.base.z) * reach;
+    Transform::from_translation(part.base + Vec3::Z * length / 2.0).with_scale(Vec3::new(
+        part.section.x,
+        part.section.y,
+        length,
+    ))
+}
+
+/// A deck leaf in front of a mouth.
+fn upright_door(
+    site: usize,
+    bay: usize,
+    opening: &Mouth,
+    closed: Vec3,
+    slide: Vec3,
+) -> (DockDoor, Transform) {
+    let (place, turn) = upright(opening, closed);
+    let door = DockDoor {
+        site,
+        bay,
+        closed: place,
+        slide,
+        out: turn.rotation * Vec3::Y,
+        stretch: opening.stretch,
+    };
+    (door, turn.with_translation(place))
 }
 
 fn spawn_site(
@@ -199,30 +206,40 @@ fn spawn_site(
             hull,
         ))
         .with_children(|dock| {
-            for berth in site.kind.berths() {
+            // A gate has one pair of doors for both of its lanes.
+            for gate in site.kind.spec().gates {
+                let opening = Mouth {
+                    centre: gate.centre,
+                    height: gate.size.y,
+                    stretch: gate.size.x / LEAF_SPAN,
+                };
+                for (closed, slide) in hangar::bay_doors(0.0, 0.0) {
+                    let leaf = upright_door(index, gate.door, &opening, closed, slide);
+                    dock.spawn((leaf, Visibility::Inherited, scene(hangar::DOOR)));
+                }
+            }
+            // Without a gate the bays lie in a deck, each with its own doors.
+            let bays = site
+                .kind
+                .berths()
+                .iter()
+                .filter(|_| site.kind.spec().gates.is_empty());
+            for berth in bays {
                 let Some(bay) = berth.door else {
                     continue;
                 };
-                // A bay approached level has its doors upright in the front face.
-                let front = berth.approach.y == berth.rest.y;
                 for (closed, slide) in hangar::bay_doors(berth.rest.x, berth.rest.z) {
-                    let opening = mouth(site.kind, berth.rest);
-                    let (closed, turn, stretch) = if front {
-                        let (place, turn) = upright(&opening, closed - Vec3::X * berth.rest.x);
-                        (place, turn, opening.stretch)
-                    } else {
-                        (closed, Transform::IDENTITY, 1.0)
+                    let door = DockDoor {
+                        site: index,
+                        bay,
+                        closed,
+                        slide,
+                        out: Vec3::Y,
+                        stretch: 1.0,
                     };
                     dock.spawn((
-                        DockDoor {
-                            site: index,
-                            bay,
-                            closed,
-                            slide,
-                            out: turn.rotation * Vec3::Y,
-                            stretch,
-                        },
-                        turn.with_translation(closed),
+                        door,
+                        Transform::from_translation(closed),
                         Visibility::Inherited,
                         scene(hangar::DOOR),
                     ));
@@ -231,21 +248,20 @@ fn spawn_site(
             let cube = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
             let steel = materials.add(Color::srgb(0.16, 0.19, 0.22));
             let lock = materials.add(Color::srgb(0.25, 0.62, 0.42));
-            for berth in site.kind.berths().iter().filter(|berth| berth.clamps) {
-                for (base, section, tip, airlock) in reaching_parts(berth.rest, berth.yaw) {
-                    let face = base.z;
+            for berth in site.kind.berths().len()..site.kind.berth_slots() {
+                for part in 0..3 {
+                    // The last part is the airlock; its shape follows the ship.
+                    let material = if part == 2 { &lock } else { &steel };
                     dock.spawn((
                         DockReach {
                             site: index,
-                            base,
-                            section,
-                            face,
-                            tip,
+                            berth,
+                            part,
                         },
                         Mesh3d(cube.clone()),
-                        MeshMaterial3d(if airlock { lock.clone() } else { steel.clone() }),
-                        reach_transform(base, section, face, tip, 0.0),
-                        Visibility::Inherited,
+                        MeshMaterial3d(material.clone()),
+                        Transform::default(),
+                        Visibility::Hidden,
                     ));
                 }
             }
@@ -310,8 +326,12 @@ type Doors<'w, 's> = Query<
 type Reaching<'w, 's> = Query<
     'w,
     's,
-    (&'static DockReach, &'static mut Transform),
-    (Without<DockModel>, Without<DockDoor>),
+    (
+        &'static DockReach,
+        &'static mut Transform,
+        &'static mut Visibility,
+    ),
+    (Without<DockModel>, Without<DockDoor>, Without<PlayerShip>),
 >;
 
 #[derive(SystemParam)]
@@ -330,11 +350,14 @@ pub(crate) fn sync_docks(
     mut hulls: Hulls,
     mut parts: DockParts,
 ) {
-    let Some(docks) = players.iter().find_map(|(_, docks, _)| docks) else {
+    let Some((docks, class)) = players.iter().find_map(|(_, _, docks, state)| {
+        let class = state.map_or(ShipClassId::Hauler, |state| state.class.id);
+        Some((docks?, class))
+    }) else {
         return;
     };
     for mut visibility in &mut hulls {
-        visibility.set_if_neq(if stowed(docks) {
+        visibility.set_if_neq(if stowed(docks, class) {
             Visibility::Hidden
         } else {
             Visibility::Inherited
@@ -383,9 +406,22 @@ pub(crate) fn sync_docks(
         shift.x *= door.stretch;
         transform.translation = door.closed + shift;
     }
-    for (part, mut transform) in &mut parts.reaching {
-        let reach = docks.sites.get(part.site).map_or(0.0, |s| s.reach);
-        *transform = reach_transform(part.base, part.section, part.face, part.tip, reach);
+    for (part, mut transform, mut visibility) in &mut parts.reaching {
+        let Some(site) = docks.sites.get(part.site) else {
+            continue;
+        };
+        // Berths this ship cannot use show nothing.
+        let Some(parts) = reaching_parts(site.kind, part.berth, class) else {
+            visibility.set_if_neq(Visibility::Hidden);
+            continue;
+        };
+        let reach = if site.berth == part.berth {
+            site.reach
+        } else {
+            0.0
+        };
+        visibility.set_if_neq(Visibility::Inherited);
+        transform.set_if_neq(reach_transform(&parts[part.part], reach));
     }
 }
 
@@ -410,43 +446,59 @@ pub(crate) fn draw_pod_beams(mut gizmos: Gizmos, beams: Option<Res<PodBeams>>, t
 
 /// Marks the approach point while the pilot has to fly there.
 pub(crate) fn draw_approach_point(mut gizmos: Gizmos, players: Players) {
-    for (_, docks, _) in &players {
+    for (_, _, docks, state) in &players {
         let Some(site) = docks
             .and_then(Docks::active)
             .filter(|site| site.phase == DockPhase::Assigned)
         else {
             continue;
         };
-        let point = site.approach(site.berth);
+        let Some(berth) = state.and_then(|state| site.assigned_berth(state.class.id)) else {
+            continue;
+        };
+        let point = site.world(berth.approach);
         let colour = Color::srgb(0.35, 0.95, 0.55);
         gizmos.sphere(point, 4.0, colour);
-        gizmos.line(point, site.rest(site.berth), colour.with_alpha(0.5));
+        gizmos.line(point, site.world(berth.rest), colour.with_alpha(0.5));
     }
 }
 
-/// The guidance line of the HUD; empty hides it.  ASCII like the other HUD text.
+/// The guidance line of the HUD; empty hides it.  ASCII like the other HUD
+/// text.  `containers` says whether the ship carries or fetches any.
 pub(crate) fn guidance_text(
     docks: &Docks,
     class: ShipClassId,
     sector: u32,
     position: Vec3,
+    containers: bool,
 ) -> String {
     let Some(site) = docks.active().filter(|site| site.sector == sector) else {
         return match docks.nearest(class, sector, position) {
-            Some((site, _, distance)) if distance <= GUIDE_REQUEST_RANGE => format!(
-                "{} in Reichweite - E: Andocken anfragen",
-                docks.sites[site].kind.name().to_uppercase()
-            ),
+            Some((site, index, distance)) if distance <= GUIDE_REQUEST_RANGE => {
+                let kind = docks.sites[site].kind;
+                let name = kind.name().to_uppercase();
+                let bay = kind
+                    .berth(index, class)
+                    .is_some_and(|berth| berth.door.is_some());
+                if bay && containers {
+                    format!("{name} in Reichweite - erst Container abwerfen (C), dann E")
+                } else {
+                    format!("{name} in Reichweite - E: Andocken anfragen")
+                }
+            }
             _ => String::new(),
         };
     };
+    let Some(assigned) = site.assigned_berth(class) else {
+        return String::new();
+    };
     let dock = site.kind.name();
-    let berth = site.assigned_berth().name;
+    let berth = assigned.name;
     match site.phase {
         DockPhase::Free => String::new(),
         DockPhase::Assigned => format!(
             "LEITSTRAHL {dock}, {berth} - Anflugpunkt {:.0} u - E: Abbrechen",
-            site.approach(site.berth).distance(position)
+            site.world(assigned.approach).distance(position)
         ),
         DockPhase::Aligning => "LEITFUEHRUNG AKTIV - Ausrichten".to_string(),
         DockPhase::Entering => "LEITFUEHRUNG AKTIV - Einfahren".to_string(),
@@ -492,18 +544,20 @@ pub(crate) fn update_guidance_panel(
     screen: Option<Res<AppScreen>>,
     sector: Option<Res<TestSector>>,
     players: Players,
+    containers: Query<&FreightContainer>,
     mut panels: Query<&mut Visibility, With<GuidancePanel>>,
     mut texts: Query<(&mut Text, &mut TextFont), With<GuidanceText>>,
 ) {
     let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
     let label = players
         .iter()
-        .find_map(|(position, docks, state)| {
+        .find_map(|(ship, position, docks, state)| {
             Some(guidance_text(
                 docks?,
                 state?.class.id,
                 sector.as_ref()?.id,
                 position.0,
+                containers.iter().any(|c| c.link.ship() == Some(ship)),
             ))
         })
         .filter(|_| in_sector)
@@ -537,5 +591,39 @@ mod tests {
         for kind in DockKind::ALL {
             assert!(runtime.join(hull_model(kind)).is_file(), "{kind:?}");
         }
+    }
+
+    #[test]
+    fn clamps_reach_from_the_quay_edge_to_the_hull() {
+        let kind = DockKind::Chemistry;
+        let index = kind.berths().len();
+        let quay = &kind.spec().quays[0];
+        assert!(reaching_parts(kind, index, ShipClassId::Scout).is_none());
+        for class in [
+            ShipClassId::Miner,
+            ShipClassId::Hauler,
+            ShipClassId::Standard,
+        ] {
+            let berth = kind.berth(index, class).unwrap();
+            let flank = QuayShip::of(class).unwrap().flank;
+            for part in reaching_parts(kind, index, class).unwrap() {
+                let out = reach_transform(&part, 1.0);
+                let near = out.translation.z - out.scale.z / 2.0;
+                let far = out.translation.z + out.scale.z / 2.0;
+                assert!((near - quay.z).abs() < 1e-3, "{class:?} {near}");
+                assert!((far - (berth.rest.z - flank + 0.2)).abs() < 1e-3);
+            }
+        }
+    }
+
+    #[test]
+    fn the_hud_asks_for_containers_to_be_released_before_a_bay() {
+        let docks = Docks {
+            sites: vec![DockSite::new(DockKind::Chemistry, 0, Vec3::ZERO)],
+        };
+        let approach = DockKind::Chemistry.berths()[0].approach;
+        let text = |containers| guidance_text(&docks, ShipClassId::Scout, 0, approach, containers);
+        assert!(text(true).contains("erst Container abwerfen"));
+        assert!(text(false).contains("E: Andocken anfragen"));
     }
 }

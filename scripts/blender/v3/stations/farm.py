@@ -1,6 +1,7 @@
-"""Farm (docs/station-design.md K): three glowing greenhouse domes in a row on
-a garden slab, four bays below, a freight arm to each side, water tanks under
-the core."""
+"""Farm (docs/station-design.md §11 und §12): ein gefasster Rückenrumpf mit
+drei halb versenkten Gewächskuppeln, Schlund im Bug, zwei Flügelkais, darunter
+die Wassertanks und am Heck das Kühllager mit acht Zellen. Ein sichtbares
+Förderband trägt die Ernte von den Kuppeln hinunter zu den Zellen."""
 import math
 
 from stations import common
@@ -9,144 +10,295 @@ ACCENT = "#8BC34A"
 # Violet grow light; not emissive, it tints the glazing next to the green.
 VIOLET = "#9C6ADE"
 
-DOMES = (-48.0, 0.0, 48.0)
-DOME_R, DOME_BASE, DOME_H, SLAB_TOP = 22.0, 18.0, 22.0, 10.0
+# The hull: (z, half width, bottom, top, chamfer).
+HULL = [(-89.5, 54.0, -15.0, 16.5, 7.0), (-80.0, 55.5, -16.5, 18.0, 8.0), (-48.0, 55.5, -18.0, 18.0, 8.0),
+        (-32.0, 46.0, -20.0, 18.0, 9.0), (8.0, 44.0, -21.0, 18.0, 10.0), (28.0, 40.0, -22.0, 18.0, 9.0),
+        (32.0, 34.0, -24.0, 14.0, 8.0)]
+# Cold store under the stern; the cells stand on its transom.
+STORE = [(-4.0, 30.0, -27.0, -18.0, 3.0), (13.0, 62.0, -39.0, -20.0, 6.0), (32.0, 62.0, -39.0, -20.0, 6.0)]
+# (z, radius) of the domes; their equator lies just above the roof.
+DOMES = ((-68.0, 19.0), (-26.0, 23.0), (13.0, 16.0))
+ROOF, EQUATOR = 18.0, 19.4
+# The cupolas stand a little higher than a sphere.
+RISE = 1.15
+# Roof conveyors beside the domes, ramp down the stern, cross belt on the cells.
+BELT_X, BELT_END = 27.5, 28.0
+RAMP = ((0.0, 19.0, 31.0), (0.0, -20.4, 53.0))
+CROSS_Y, CROSS_Z = -20.6, 52.5
+
+QUAYS = [{"x0": 44.0, "x1": 250.0, "y": 16.0, "z": 8.0},
+         {"x0": -44.0, "x1": -250.0, "y": 16.0, "z": 8.0}]
+
+
+def _dome_boxes():
+    boxes = []
+    for z, r in DOMES:
+        a, b, middle = 0.88 * r, 0.62 * r, EQUATOR + 0.6 * r
+        boxes += [((-a, ROOF, z - a), (a, middle, z + a)), ((-b, middle, z - b), (b, EQUATOR + RISE * r + 3.0, z + b))]
+    return boxes
+
 
 LAYOUT = {
-    "decks": [(0.0, -20.0, -40.0), (0.0, -4.0, -40.0)],
-    "arms": [{"x0": 30.0, "x1": 210.0, "y": -24.0, "z": 8.0},
-             {"x0": -30.0, "x1": -210.0, "y": -24.0, "z": 8.0}],
-    "turrets": [("S", x, SLAB_TOP, z) for x in (-70.0, 70.0) for z in (-20.0, 20.0)],
-    # Four on the cargo wings beside the domes, four slung under the lower deck.
-    "containers": [(x, 15.9, 0.0, 0.0) for x in (-102.0, -88.0, 88.0, 102.0)]
-    + [(x, -35.0, -18.0, 0.0) for x in (-46.0, -32.0, 32.0, 46.0)],
-    "projectors": [(70.2, 14.0, 0.0, (1, 0, 0)), (-70.2, 14.0, 0.0, (-1, 0, 0)),
-                   (62.0, 7.0, -28.0, (0, 0, -1)), (-62.0, 7.0, -28.0, (0, 0, -1))],
-    "hull": [((-30.0, -30.0, 0.0), (30.0, 4.0, 22.0)),
-             ((-80.0, 4.0, -28.0), (80.0, 10.0, 28.0)),
-             ((-70.0, 10.0, -22.0), (70.0, 40.0, 22.0)),
-             ((80.0, 7.0, -13.0), (110.0, 22.0, 13.0)),
-             ((-110.0, 7.0, -13.0), (-80.0, 22.0, 13.0)),
-             ((-27.0, -48.0, -1.0), (27.0, -30.0, 17.0)),
-             ((25.5, -42.0, -31.0), (52.5, -28.0, -5.0)),
-             ((-52.5, -42.0, -31.0), (-25.5, -28.0, -5.0))],
+    "gate": (0.0, 0.0, -90.0),
+    "bays": 4,
+    "quays": QUAYS,
+    "terminal": {"at": (0.0, -30.0, 58.0), "field": "large",
+                 "cells": common.cell_grid(0.0, -30.0, 8, 1, "cold"), "emitters": 2},
+    # Up on the quay tips, down under the bow and under the cold store.
+    "turrets": [common.quay_turret(QUAYS[0]), common.quay_turret(QUAYS[1]),
+                ("S", 0.0, -17.2, -70.0), ("S", 0.0, -39.3, 22.0)],
+    "projectors": [
+        # bow, above the gate
+        (36.0, 13.0, -89.7, (0, 0, -1)), (-36.0, 13.0, -89.7, (0, 0, -1)),
+        # roof
+        (38.0, 18.2, -77.0, (0, 1, 0)), (-38.0, 18.2, -77.0, (0, 1, 0)),
+        (32.4, 18.2, -4.0, (0, 1, 0)), (-32.4, 18.2, -4.0, (0, 1, 0)),
+        # keel and cold store floor
+        (36.0, -16.9, -76.0, (0, -1, 0)), (-36.0, -16.9, -76.0, (0, -1, 0)),
+        (40.0, -39.2, 22.0, (0, -1, 0)), (-40.0, -39.2, 22.0, (0, -1, 0)),
+        # flanks
+        (55.7, -1.0, -64.0, (1, 0, 0)), (-55.7, -1.0, -64.0, (-1, 0, 0)),
+        (45.4, -4.0, -14.0, (1, 0, 0)), (-45.4, -4.0, -14.0, (-1, 0, 0)),
+        # quay tips
+        (250.2, 16.0, 0.0, (1, 0, 0)), (-250.2, 16.0, 0.0, (-1, 0, 0)),
+        # stern
+        (22.0, 3.0, 32.2, (0, 0, 1)), (-22.0, 3.0, 32.2, (0, 0, 1)),
+    ],
+    # Gate, quays, booms and cell wall come with their own boxes.
+    "hull": [
+        # bow around the gate block
+        ((-48.0, 10.0, -89.5), (48.0, 18.0, -46.0)),
+        ((-48.0, -16.6, -89.5), (48.0, -10.0, -64.0)),
+        ((-48.0, -18.0, -64.0), (48.0, -10.0, -46.0)),
+        ((51.0, -10.0, -89.5), (55.5, 10.0, -46.0)),
+        ((-55.5, -10.0, -89.5), (-51.0, 10.0, -46.0)),
+        # spine
+        ((-45.0, -13.0, -46.0), (45.0, 12.0, 8.0)),
+        ((-36.0, 12.0, -46.0), (36.0, 18.0, 8.0)),
+        ((-36.0, -20.0, -46.0), (36.0, -13.0, 8.0)),
+        ((-40.0, -18.0, 8.0), (40.0, 14.0, 28.0)),
+        ((-30.0, 14.0, 8.0), (30.0, 18.0, 28.0)),
+        ((-33.0, -22.0, 8.0), (33.0, -18.0, 32.0)),
+        ((-33.0, -18.0, 28.0), (33.0, 13.0, 32.0)),
+        # quay sponsons
+        ((36.0, 10.0, -40.0), (45.0, 20.0, 8.0)),
+        ((-45.0, 10.0, -40.0), (-36.0, 20.0, 8.0)),
+        # cold store
+        ((-40.0, -35.0, 4.0), (40.0, -22.0, 13.0)),
+        ((-62.0, -39.0, 13.0), (62.0, -22.0, 32.0)),
+        # water tanks
+        ((11.0, -32.5, -43.0), (31.0, -20.0, -3.0)),
+        ((-31.0, -32.5, -43.0), (-11.0, -20.0, -3.0)),
+        # conveyor
+        ((-6.0, -1.0, 31.0), (6.0, 19.5, 43.0)),
+        ((-6.0, -21.0, 41.0), (6.0, -1.0, 53.0)),
+        ((-58.0, -22.4, 49.5), (58.0, -19.0, 55.5)),
+    ] + _dome_boxes(),
 }
 
 
 def build(s):
     s.paint["violet"] = VIOLET
+    s.paint["shell"] = "#8E988F"
     common.assemble(s, LAYOUT, body)
 
 
-def dome(s, cx, height):
-    """Drum with a lit plant deck, a faceted glazed cupola and a lantern."""
+def at_z(sections, z):
+    """(half width, bottom, top, chamfer) of a loft at z."""
+    for a, b in zip(sections, sections[1:]):
+        if a[0] <= z <= b[0]:
+            t = (z - a[0]) / (b[0] - a[0])
+            return tuple(a[i] + (b[i] - a[i]) * t for i in range(1, 5))
+    raise ValueError(f"z={z} is outside the loft")
+
+
+def flank_strip(s, name, sections, z0, z1, y0, y1, paint):
+    """A stripe on both side faces of a loft, following its taper."""
+    stops = [z0] + [a[0] for a in sections if z0 < a[0] < z1] + [z1]
+    for a, b in zip(stops, stops[1:]):
+        xa, xb = at_z(sections, a)[0] + 0.06, at_z(sections, b)[0] + 0.06
+        s.quad(name, [(xa, y0, a), (xa, y1, a), (xb, y1, b), (xb, y0, b)][::-1], paint)
+        s.quad(name, [(-xa, y0, a), (-xa, y1, a), (-xb, y1, b), (-xb, y0, b)], paint)
+
+
+def dome(s, z, r):
+    """A greenhouse cupola sunk into the roof: collar, lit plant deck, glazing."""
     lod = s.lod
-    sides = {"LOD0": 12, "LOD1": 12, "LOD2": 8}[lod]
-    levels = (0.0, 30.0, 54.0, 72.0) if lod != "LOD2" else (0.0, 42.0, 72.0)
+    sides = {"LOD0": 16, "LOD1": 12, "LOD2": 8}[lod]
+    levels = (0.0, 27.0, 51.0, 70.0) if lod != "LOD2" else (0.0, 40.0, 70.0)
+    base = EQUATOR + 1.6
 
     def point(i, level, lift=0.0):
         a, e = i * 2.0 * math.pi / sides, math.radians(level)
-        r = (DOME_R + lift) * math.cos(e)
-        return (cx + r * math.cos(a), DOME_BASE + (height + lift) * math.sin(e), r * math.sin(a))
+        flat = (r + lift) * math.cos(e)
+        return (flat * math.cos(a), base + (r + lift) * RISE * math.sin(e), z + flat * math.sin(a))
 
-    s.cyl("Drum", (cx, (SLAB_TOP + DOME_BASE) / 2, 0.0), DOME_R, DOME_BASE - SLAB_TOP, "hull",
-          axis="Y", segments=12)
-    s.cyl("DrumFoot", (cx, SLAB_TOP + 0.7, 0.0), DOME_R + 0.8, 1.6, "second", axis="Y", segments=12)
-    s.cyl("DrumLip", (cx, DOME_BASE, 0.0), DOME_R + 0.9, 1.2, "accent", axis="Y", segments=12)
-    s.cyl("GrowLight", (cx, 15.2, 0.0), DOME_R + 0.15, 2.0, "window", axis="Y", segments=12)
+    s.cyl("DomeCollar", (0.0, ROOF, z), r + 1.8, 3.2, "second", axis="Y", segments=16,
+          radius_top=r + 0.8)
+    s.cyl("GrowLight", (0.0, base - 0.8, z), r + 0.15, 1.6, "window", axis="Y", segments=16)
     if lod != "LOD2":
-        for i in range(12):
-            a = i * math.pi / 6.0
-            s.between("Mullion", (cx + (DOME_R + 0.2) * math.cos(a), 13.8, (DOME_R + 0.2) * math.sin(a)),
-                      (cx + (DOME_R + 0.2) * math.cos(a), 16.6, (DOME_R + 0.2) * math.sin(a)), 0.45, "second")
-    # Glazing: plant light shines green and violet, a few panes are lit warm.
-    paints = (("accent", "window", "violet", "accent", "window", "accent"),
-              ("glass", "accent", "glass", "violet", "accent", "window"),
-              ("glass", "glass", "window", "glass", "accent", "glass"))
+        s.cyl("DomeLip", (0.0, base + 0.1, z), r + 0.7, 0.6, "accent", axis="Y", segments=16)
+        for i in range(8):
+            a = (i + 0.5) * math.pi / 4.0
+            x, dz = (r + 0.3) * math.cos(a), (r + 0.3) * math.sin(a)
+            s.between("Mullion", (x, ROOF + 1.4, z + dz), (x, base, z + dz), 0.45, "second")
+    # Plant light shines green and violet, a few panes are lit warm.
+    paints = (("accent", "window", "accent", "violet"),
+              ("accent", "violet", "accent", "glass"),
+              ("glass", "accent", "glass", "glass"))
     for ring, (low, high) in enumerate(zip(levels, levels[1:])):
+        row = paints[ring]
         for i in range(sides):
-            row = paints[ring]
             s.quad("Pane", [point(i, low), point(i, high), point(i + 1, high), point(i + 1, low)],
-                   row[(i + ring + int(cx // 48)) % len(row)])
+                   row[(i + ring + int(r)) % len(row)])
     if lod != "LOD2":
-        for i in range(sides):
+        for i in range(0, sides, 1 if lod == "LOD0" else 3):
             for low, high in zip(levels, levels[1:]):
-                s.between("Rib", point(i, low, 0.15), point(i, high, 0.15), 0.55, "hull")
+                s.between("Rib", point(i, low, 0.1), point(i, high, 0.1), 0.45, "hull")
+        if lod == "LOD0":
             for level in levels[1:-1]:
-                s.between("Hoop", point(i, level, 0.15), point(i + 1, level, 0.15), 0.4, "hull")
-    top = DOME_BASE + height * math.sin(math.radians(72.0))
-    cap = DOME_R * math.cos(math.radians(72.0))
-    s.cyl("Crown", (cx, top + 0.3, 0.0), cap + 0.6, 1.2, "second", axis="Y", segments=12)
-    s.cyl("Lantern", (cx, top + 1.7, 0.0), cap * 0.6, 1.8, "window", axis="Y", segments=8)
-    s.cyl("LanternCap", (cx, top + 3.2, 0.0), cap * 0.8, 1.2, "accent", radius_top=1.2, axis="Y", segments=8)
+                for i in range(sides):
+                    s.between("Hoop", point(i, level, 0.1), point(i + 1, level, 0.1), 0.3, "hull")
+    top = base + r * RISE * math.sin(math.radians(70.0))
+    cap = r * math.cos(math.radians(70.0))
+    s.cyl("Crown", (0.0, top + 0.2, z), cap + 0.7, 1.0, "second", axis="Y", segments=12)
+    if lod != "LOD2":
+        s.cyl("Lantern", (0.0, top + 1.3, z), cap * 0.55, 1.2, "window", axis="Y", segments=8)
+    s.cyl("LanternCap", (0.0, top + 2.4, z), cap * 0.75, 1.0, "accent", radius_top=0.8, axis="Y", segments=8)
+
+
+def crates(s, start, end, pitch, size=2.6):
+    """Harvest riding on a belt; `start` and `end` are points on its surface."""
+    if s.lod == "LOD2":
+        return
+    length = math.dist(start, end)
+    count = int(length // (pitch if s.lod == "LOD0" else pitch * 2.0))
+    for i in range(count):
+        t = (i + 0.5) / count
+        centre = [a + (b - a) * t for a, b in zip(start, end)]
+        centre[1] += size * 0.36
+        s.box("Crate", tuple(centre), (size, size * 0.72, size), ("accent", "warn", "ore")[i % 3])
+
+
+def conveyor(s):
+    """Belts from the domes down to the cold cells (§12.3)."""
+    fine = s.lod != "LOD2"
+    top = ROOF + 0.9
+    for side in (-1, 1):
+        x = side * BELT_X
+        s.box("RoofBelt", (x, ROOF + 0.45, (-70.0 + BELT_END) / 2), (4.0, 0.9, BELT_END + 70.0), "dark")
+        crates(s, (x, top, -70.0), (x, top, BELT_END - 3.0), 7.0)
+        if fine:
+            for dx in (-2.3, 2.3):
+                s.box("BeltRail", (x + dx, ROOF + 0.9, (-70.0 + BELT_END) / 2), (0.5, 0.7, BELT_END + 70.0),
+                      "accent")
+            s.box("BeltHead", (x, ROOF + 1.9, -71.5), (5.6, 3.8, 4.0), "second")
+            # Feeders from the dome collars onto the belt.
+            for z, r in DOMES:
+                if r + 0.8 < BELT_X - 2.0:
+                    s.box("Feeder", (side * (r + 0.6 + BELT_X - 2.0) / 2, ROOF + 0.5, z),
+                          (BELT_X - 2.0 - r - 0.6 + 0.6, 1.0, 3.0), "second")
+    # Collector across the stern roof.
+    s.box("Collector", (0.0, ROOF + 0.45, BELT_END + 1.0), (BELT_X * 2 + 4.0, 0.9, 4.0), "dark")
+    crates(s, (-BELT_X, top, BELT_END + 1.0), (BELT_X, top, BELT_END + 1.0), 9.0)
+    # The ramp down to the cold store.
+    (_, y0, z0), (_, y1, z1) = RAMP
+    half, thick = 3.6, 0.9
+    s.mesh("RampBelt", [(-half, y0, z0), (half, y0, z0), (half, y1, z1), (-half, y1, z1),
+                        (-half, y0 - thick, z0), (half, y0 - thick, z0), (half, y1 - thick, z1),
+                        (-half, y1 - thick, z1)],
+           [(0, 3, 2, 1), (4, 5, 6, 7), (0, 4, 7, 3), (1, 2, 6, 5), (0, 1, 5, 4), (3, 7, 6, 2)], "dark")
+    crates(s, (0.0, y0, z0), (0.0, y1, z1), 6.0, 3.0)
+    if fine:
+        for x in (-half - 0.3, half + 0.3):
+            s.between("RampRail", (x, y0 + 0.3, z0), (x, y1 + 0.3, z1), 0.55, "accent")
+        for t in (0.3, 0.65):
+            y, z = y0 + (y1 - y0) * t - thick, z0 + (z1 - z0) * t
+            for x in (-2.8, 2.8):
+                s.between("RampStrut", (x, y, z), (x, y - 3.0, 31.5), 0.55, "second")
+    # Cross belt on top of the cell wall, one chute head per cell.
+    s.box("CrossBelt", (0.0, CROSS_Y, CROSS_Z), (114.0, 0.9, 4.6), "dark")
+    crates(s, (6.0, CROSS_Y + 0.45, CROSS_Z), (56.0, CROSS_Y + 0.45, CROSS_Z), 8.0, 2.4)
+    crates(s, (-56.0, CROSS_Y + 0.45, CROSS_Z), (-6.0, CROSS_Y + 0.45, CROSS_Z), 8.0, 2.4)
+    for side in (-1, 1):
+        s.box("CrossDrive", (side * 56.6, CROSS_Y - 0.1, CROSS_Z), (2.6, 2.6, 5.6), "accent")
+    if not fine:
+        return
+    for dz in (-2.6, 2.6):
+        s.box("CrossRail", (0.0, CROSS_Y + 0.4, CROSS_Z + dz), (112.0, 0.6, 0.45), "accent")
+    for i in range(9):
+        s.box("CrossLeg", (-60.0 + i * 15.0 + (1.2 if i == 0 else -1.2 if i == 8 else 0.0), -22.0, CROSS_Z),
+              (1.0, 2.0, 3.4), "second")
+
+
+def water_tanks(s):
+    """Two tanks half sunk into the keel, the water glowing in their bands."""
+    fine = s.lod != "LOD2"
+    for side in (-1, 1):
+        x = side * 21.0
+        s.cyl("Tank", (x, -22.0, -23.0), 11.0, 32.0, "hull", segments=12)
+        s.cyl("TankNose", (x, -22.0, -41.5), 5.0, 5.0, "second", radius_top=11.0, segments=12)
+        s.cyl("TankTail", (x, -22.0, -4.5), 11.0, 5.0, "second", radius_top=5.0, segments=12)
+        for z in (-32.0, -14.0):
+            s.cyl("WaterBand", (x, -22.0, z), 11.25, 3.0, "engine", segments=12)
+        if not fine:
+            continue
+        for z in (-23.0,):
+            s.cyl("TankStrap", (x, -22.0, z), 11.5, 3.0, "accent", segments=12)
+        # Riser up the flank to the roof belts.
+        path = [(side * 27.0, -19.0, -42.0), (side * 54.0, -12.5, -44.0), (side * 56.2, -9.0, -44.0),
+                (side * 56.2, 10.0, -44.0), (side * 47.0, 18.6, -44.0), (side * 26.0, 18.6, -46.0)]
+        for a, b in zip(path, path[1:]):
+            s.between("Riser", a, b, 1.1, "accent")
+    if fine:
+        s.between("TankPipe", (-11.0, -27.0, -23.0), (11.0, -27.0, -23.0), 1.4, "dark")
 
 
 def body(s):
     fine, detail = s.lod != "LOD2", s.lod == "LOD0"
-    # Garden slab on the upper deck, carrying the domes and the turrets.
-    s.box("Slab", (0.0, 7.0, 0.0), (160.0, 6.0, 56.0), "second")
-    for z in (-28.0, 28.0):
-        s.box("SlabStripe", (0.0, 8.6, z), (158.0, 1.2, 0.3), "accent")
-    for x in DOMES:
-        dome(s, x, DOME_H + (3.0 if x == 0.0 else 0.0))
-    # Glazed walkways between the domes.
-    for x in (-24.0, 24.0):
-        s.box("Link", (x, 13.5, 0.0), (8.0, 6.0, 8.0), "hull")
-        s.box("LinkGlass", (x, 14.2, 0.0), (7.0, 2.0, 8.3), "window")
-    # Core behind the decks: holds the arms, the slab and the water plant.
-    s.box("Core", (0.0, -13.0, 11.0), (60.0, 34.0, 22.0), "hull")
-    s.box("CoreBand", (0.0, -12.0, 11.0), (61.0, 2.0, 22.6), "accent")
+    hull = s.loft("Hull", HULL, "shell")
+    common.carve_gate(s, LAYOUT, hull)
+    store = s.loft("ColdStore", STORE, "second")
+    # The sponsons the quays grow out of.
     for side in (-1, 1):
-        s.box("ProjectorMount", (side * 69.4, 14.0, 0.0), (1.6, 5.4, 5.4), "second")
-        s.box("ArmRoot", (side * 30.0, -24.0, 8.0), (6.0, 14.0, 14.0), "second")
-        # Struts carry the slab ends and the cargo wings.
-        s.between("SlabStrut", (side * 76.0, 5.0, 8.0), (side * 29.0, -8.0, 8.0), 1.6, "second")
-        s.between("SlabStrut", (side * 74.0, 5.0, -20.0), (side * 51.0, -8.0, -20.0), 1.3, "second")
-        s.box("Wing", (side * 95.0, 8.6, 0.0), (32.0, 2.4, 26.0), "second")
-        s.box("WingSpar", (side * 92.0, 6.4, 0.0), (28.0, 2.4, 4.0), "dark")
-        s.between("WingStrut", (side * 106.0, 7.0, 0.0), (side * 78.0, 4.6, 0.0), 1.0, "dark")
-        s.between("WingBrace", (side * 104.0, 7.0, 4.0), (side * 30.0, -18.0, 12.0), 1.0, "second")
-        # Cradles of the containers slung under the lower deck.
-        for x in (side * 32.0, side * 46.0):
-            for z in (-28.0, -8.0):
-                for dx in (-6.4, 6.4):
-                    s.between("Sling", (x + dx, -28.0, z), (x + dx, -40.4, z), 0.35, "dark")
-        # Window bands beside the bays.
-        if fine:
-            for y in (-20.0, -4.0):
-                for dz in (-1.8, 1.8):
-                    s.box("BayBand", (side * 46.5, y + dz, -40.05), (8.0, 0.7, 0.2), "window")
-                s.window_row(side * 52.06, y + 1.0, -36.0, -6.0, side, skip=5)
-    # Water tanks under the core with their risers to the domes.
+        s.loft("Sponson", [(-47.0, 2.0, 9.0, 15.0, 1.0, side * 45.0), (-36.0, 6.0, 9.0, 20.0, 2.5, side * 39.0),
+                           (8.0, 6.0, 9.0, 20.0, 2.5, side * 39.0)], "second")
+    for z, r in DOMES:
+        dome(s, z, r)
+    conveyor(s)
+    water_tanks(s)
+
+    # One accent line runs around the hull, over the cold store a second one.
+    flank_strip(s, "Band", HULL, -89.3, 31.8, -12.0, -10.4, "accent")
+    flank_strip(s, "StoreBand", STORE, 13.0, 31.8, -26.0, -24.4, "accent")
+    if not fine:
+        for side in (-1, 1):
+            common.decal(s, "Slit", (side * 55.6, 4.6, -68.0), (0.0, 0.9, 30.0), (side, 0, 0), "window")
+        return
+    # A few narrow light slits in bands.
+    for z0, z1, y in ((-85.0, -74.0, 4.4), (-70.0, -59.0, 4.4), (-55.0, -48.5, 4.4), (-28.0, -18.0, 2.4),
+                      (-10.0, 4.0, 2.4), (12.0, 24.0, 2.4)):
+        flank_strip(s, "Slit", HULL, z0, z1, y, y + 0.8, "window")
+    flank_strip(s, "FrostLine", STORE, 15.0, 30.0, -34.0, -33.4, "engine")
     for side in (-1, 1):
-        x = side * 17.0
-        s.cyl("Tank", (x, -39.0, 8.0), 9.0, 10.0, "hull", axis="Y", segments=10)
-        s.cyl("TankTop", (x, -32.0, 8.0), 9.0, 4.0, "second", radius_top=4.0, axis="Y", segments=10)
-        s.cyl("TankFoot", (x, -46.0, 8.0), 4.0, 4.0, "second", radius_top=9.0, axis="Y", segments=10)
-        s.cyl("WaterBand", (x, -39.0, 8.0), 9.3, 2.4, "engine", axis="Y", segments=10)
-        s.between("Riser", (side * 12.0, -32.0, 14.0), (side * 12.0, -28.0, 23.0), 1.1, "accent")
-        s.between("Riser", (side * 12.0, -28.0, 23.0), (side * 12.0, 5.0, 23.0), 1.1, "accent")
-    s.between("TankPipe", (-10.0, -41.0, 8.0), (10.0, -41.0, 8.0), 1.4, "dark")
-    # Rear face of the core: control room and crew windows.
-    s.box("Control", (0.0, -2.0, 22.2), (18.0, 4.0, 0.5), "canopy")
-    if fine:
-        for y in (-22.0, -18.0):
-            for x in range(-8, 9, 4):
-                s.box("RearWindow", (float(x), y, 22.05), (1.8, 1.0, 0.2), "window")
-        # Farm sign on the slab front: a sprout.
-        s.box("Sprout", (0.0, 6.6, -28.1), (0.8, 4.0, 0.2), "accent")
-        for side in (-1, 1):
-            s.between("Leaf", (side * 0.2, 6.8, -28.2), (side * 3.4, 8.8, -28.2), 0.7, "accent")
-        for side in (-1, 1):
-            for i in range(12):
-                s.box("SlabWindow", (side * (10.0 + i * 3.6), 6.4, -28.05), (1.8, 1.0, 0.2), "window")
-                s.box("SlabWindow", (side * (10.0 + i * 3.6), 6.4, 28.05), (1.8, 1.0, 0.2), "window")
-    if detail:
-        # Open planter trays with lamps on the free corners of the slab.
-        for side in (-1, 1):
-            for z in (-9.0, -3.0, 3.0, 9.0):
-                s.box("Planter", (side * 75.0, 10.4, z), (7.0, 1.2, 4.0), "dark")
-                s.box("Crop", (side * 75.0, 11.3, z), (6.2, 0.8, 3.2), "accent")
-            for x in (25.0, 55.0, 62.0):
-                s.box("Vent", (side * x, 10.6, -24.0), (4.0, 1.4, 4.0), "dark")
-                s.box("Hatch", (side * x, 10.15, 24.0), (3.0, 0.4, 3.0), "dark")
+        # Armour plates on the roof corners of the bow, hatches on the stern.
+        s.box("RoofPlate", (side * 38.0, ROOF + 0.2, -58.0), (12.0, 0.6, 16.0), "second")
+        s.box("RoofPlate", (side * 33.0, ROOF + 0.2, 14.0), (8.0, 0.6, 14.0), "second")
+        # Slits of the control room beside the ramp.
+        common.decal(s, "SternSlit", (side * 14.0, 9.0, 32.05), (10.0, 0.9, 0.0), (0, 0, 1), "window")
+        common.decal(s, "SternSlit", (side * 14.0, -6.0, 32.05), (10.0, 0.9, 0.0), (0, 0, 1), "window")
+    # The farm's sign above the gate: a sprout.
+    common.decal(s, "SproutStem", (0.0, 12.6, -89.55), (0.9, 4.6, 0.0), (0, 0, -1), "accent")
+    for side in (-1, 1):
+        s.quad("SproutLeaf", [(side * 0.3, 12.6, -89.56), (side * 3.2, 12.9, -89.56), (side * 4.8, 15.4, -89.56),
+                              (side * 1.6, 15.0, -89.56)][::side], "accent")
+    if not detail:
+        return
+    for side in (-1, 1):
+        # Cold radiators on the store's flanks and vents on the roof.
+        for z in (17.0, 22.0, 27.0):
+            s.box("Radiator", (side * 62.4, -29.5, z), (1.2, 9.0, 2.6), "hull")
+        for z in (-48.0, -10.0, 20.0):
+            s.box("Vent", (side * 16.0 if z == -48.0 else side * 19.0, ROOF + 0.3, z), (4.0, 0.9, 4.0), "dark")
+    s.between("Mast", (7.0, ROOF, 24.0), (7.0, ROOF + 12.0, 24.0), 0.4, "second")
+    s.between("Mast", (-7.0, ROOF, 24.0), (-7.0, ROOF + 9.0, 24.0), 0.4, "second")

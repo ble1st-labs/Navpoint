@@ -12,11 +12,12 @@ use navpoint_persistence::{
 use navpoint_simulation::{
     ActiveSector, Activity, Asteroid, CargoHold, CombatEvents, CommandQueue, CommandResults,
     ControlInput, DockedTo, EnergyState, EscapePodDrift, EscapePodEjected, FreightContainer,
-    FreightLink, GameStockMode, Heading, MainDriveOff, MiningBeams, ModuleInventory, NpcMiner,
-    NpcShip, NpcTrader, PlayerShip, Position, SectorBounds, SectorGeneration, SectorRegistry,
-    SectorStore, ShieldState, ShipControlInput, ShipState, SimulationConfig, SimulationEvents,
-    Station, StationBufferCapacity, StationDefense, StationHull, StationInventory,
-    StationModuleInventory, StationTrade, TestSector, ThrusterState, Velocity,
+    FreightLink, GameStockMode, Heading, Installation, MainDriveOff, MiningBeams, ModuleInventory,
+    NpcMiner, NpcShip, NpcTrader, PlayerShip, Position, SectorBounds, SectorGeneration,
+    SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState, SimulationConfig,
+    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
+    StationInventory, StationModuleInventory, StationTrade, TestSector, ThrusterState, Velocity,
+    ensure_installations,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -246,6 +247,10 @@ fn despawn_live_sector_entities(world: &mut World) {
         let mut query = world.query_filtered::<Entity, With<FreightContainer>>();
         to_despawn.extend(query.iter(world));
     }
+    {
+        let mut query = world.query_filtered::<Entity, With<Installation>>();
+        to_despawn.extend(query.iter(world));
+    }
     to_despawn.sort_by_key(|e| e.to_bits());
     to_despawn.dedup();
     for entity in to_despawn {
@@ -417,6 +422,8 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         npcs: npcs.clone(),
         gates,
     });
+    // The stations of the loaded docks.
+    ensure_installations(live);
     live.insert_resource(ActiveSector(sector_id));
     live.insert_resource(*loaded.resource::<SectorBounds>());
     live.insert_resource(*loaded.resource::<SimulationConfig>());

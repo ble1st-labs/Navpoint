@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.chemistry.blend",
-    "sha256": "b7a7c85cd2056a25240d31fefdf89e5435d0b837642cbc8ffa81fb8c55768174"
+    "sha256": "5501d621ee92df5e9ef6cb8b9737c72b8725d7ff1a5461f02865c98e1e6fb7d2"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 1968,
+      "triangles": 9532,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -256.0,
-          -67.30000305175781,
-          -61.52000045776367
+          -284.8699951171875,
+          -61.900001525878906,
+          -131.52000427246094
         ],
         "max": [
-          256.0,
-          71.30000305175781,
-          156.02000427246094
+          300.8699951171875,
+          58.30000305175781,
+          156.8699951171875
         ]
       }
     },
     "LOD1": {
-      "triangles": 1498,
+      "triangles": 6558,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,33 +43,34 @@
       ],
       "bounds": {
         "min": [
-          -256.0,
-          -67.30000305175781,
-          -61.52000045776367
+          -284.8699951171875,
+          -61.900001525878906,
+          -131.52000427246094
         ],
         "max": [
-          256.0,
-          71.30000305175781,
-          156.02000427246094
+          300.8699951171875,
+          58.30000305175781,
+          156.8699951171875
         ]
       }
     },
     "LOD2": {
-      "triangles": 746,
+      "triangles": 1934,
       "materials": [
         "NP3_Engine",
-        "NP3_Hull"
+        "NP3_Hull",
+        "NP3_Window"
       ],
       "bounds": {
         "min": [
-          -256.0,
-          -66.9000015258789,
-          -61.52000045776367
+          -284.8999938964844,
+          -61.20000076293945,
+          -131.52000427246094
         ],
         "max": [
-          256.0,
-          70.9000015258789,
-          156.0
+          300.8999938964844,
+          57.599998474121094,
+          156.90000915527344
         ]
       }
     }
@@ -77,26 +78,43 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.chemistry.lod0.glb",
-      "bytes": 264864,
-      "sha256": "82c5027683afefe743d75e8a2088361450ae512197d61122c1a170971f17d6b1"
+      "bytes": 1301908,
+      "sha256": "c1b9ca0062c3edb462ec7e458d34d473c125ba212deb703911bcb2eff61a0e9f"
     },
     {
       "path": "assets/runtime/stations/station.chemistry.lod1.glb",
-      "bytes": 208300,
-      "sha256": "80935fe88fb88f59ee9eb03cfd3f7e933dd0c83f44ced44bbdd44d82acf98de7"
+      "bytes": 900508,
+      "sha256": "7c36dea74f4fdcd2585aab235d29e48afe65daf131cb401d5bf68c1dbc9e8fa0"
     },
     {
       "path": "assets/runtime/stations/station.chemistry.lod2.glb",
-      "bytes": 104584,
-      "sha256": "9d5e94ff766aada52f42035576e4841510a939f61094d307cb9ea0d473570037"
+      "bytes": 262380,
+      "sha256": "ea18b44764564d6d60c96928f157916f141f7d7f5fb36b156c4e41674c877081"
     },
     {
       "path": "assets/runtime/stations/station.chemistry_collision.glb",
-      "bytes": 32596,
-      "sha256": "b96c203b752fa9cae2de1e0bd99e534b0ebb967219d59b443bfc4e2cbb075cc3"
+      "bytes": 114968,
+      "sha256": "91dc3df8eb6d9c5cd42da6fffa002425c3521aebac7d811e124d49e7bf193491"
     }
   ],
-  "previews": [],
+  "previews": [
+    {
+      "path": "assets/previews/stations/station.chemistry.three_quarter.png",
+      "sha256": "9c5416f594f2a9a8a02285870a1ce08e34c47004cd944f418ffc1f0cecfac69c"
+    },
+    {
+      "path": "assets/previews/stations/station.chemistry.chase.png",
+      "sha256": "e9cf3a048d91dfe9c32c8a5c312bf4fbe66f867fe3cff7b7210864d6792924b9"
+    },
+    {
+      "path": "assets/previews/stations/station.chemistry.top.png",
+      "sha256": "25b9550ef1ba8e4ddbea975137765d9a2c6658528c788e3819ad2fe8e03e3f91"
+    },
+    {
+      "path": "assets/previews/stations/station.chemistry.side.png",
+      "sha256": "afdad6e9ccb51ddce7b063c5b6a0d4638dc1149f4396cba77eabdcb8ba0e800d"
+    }
+  ],
   "verification": {
     "viewer": "not_checked",
     "device": "not_checked"

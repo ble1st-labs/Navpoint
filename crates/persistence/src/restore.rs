@@ -8,7 +8,8 @@ use navpoint_simulation::{
     ProductionRuntime, RepairRuntime, RepairTarget, SectorBounds, SectorGeneration, SectorRegistry,
     SectorStore, ShipControlInput, SimulationEvents, Station, StationBufferCapacity,
     StationDefense, StationHull, StationInventory, StationModuleInstance, StationModuleInventory,
-    StationPermissions, StationTrade, TestSector, Velocity, spawn_gates_for_sector,
+    StationPermissions, StationTrade, TestSector, Velocity, ensure_installations,
+    spawn_gates_for_sector,
 };
 
 use crate::codec::{
@@ -78,7 +79,10 @@ pub(crate) fn restore_m2_snapshot(
         }
     }
     restore_resources(world, ids, snapshot)?;
-    restore_freight(world, ids, &snapshot.freight)
+    restore_freight(world, ids, &snapshot.freight)?;
+    // Stations are not saved themselves; every one has a dock on a ship.
+    ensure_installations(world);
+    Ok(())
 }
 
 fn carried_mass_of(freight: &[FreightSnapshot], ship: &str) -> Result<f32> {

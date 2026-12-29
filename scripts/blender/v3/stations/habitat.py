@@ -1,42 +1,137 @@
-"""Habitat (docs/station-design.md H): four bay decks, one dock arm and one liner
-arm, a flat living ring above the docks, three garden domes on top, a white
-medical wing below deck 1 and a cargo yard under the keel."""
+"""Habitat (docs/station-design.md H, §11, §12): the Schlund sits in the front of
+one broad hub, a white medical chin under it; two quay wings, the non-rotating
+freight fork (four cold, four comb cells) under the hub, above it the neck with
+the living ring and the garden crown with three domes half sunk into it."""
 import math
 
 from stations import common
 
 ACCENT = "#E8A06A"
 
-# Paints of this station only (medical white and red, plants in the domes).
-PAINTS = {"medic": "#F0F2F1", "red": "#C8332E", "leaf": "#5E9B55"}
+# Paints of this station only (neutral shell, medical white and red, plants).
+PAINTS = {"shell": "#858F99", "medic": "#E6EAE9", "red": "#C8332E", "leaf": "#4F8A4C"}
 
 FACE = -60.0
-DECK_Y = (-24.0, -8.0, 8.0, 24.0)
-ARM_ROOT = 22.0
-RING_Y, RING_IN, RING_OUT, RING_HALF = 70.0, 82.0, 98.0, 6.0
-YARD_Y, YARD_Z = -60.0, 4.0
-SLOTS_X = (-52.0, -38.0, -24.0, -10.0, 10.0, 24.0, 38.0, 52.0)
+QUAYS = [{"x0": 54.0, "x1": 254.0, "y": 0.0, "z": -6.0},      # Kai 1, dock wing
+         {"x0": -54.0, "x1": -290.0, "y": 0.0, "z": -6.0}]    # Kai 2, liner wing
+CELL_Y, TERMINAL_Z = -48.0, 40.0
+
+# Octagonal lofts along Z: (z, half width, bottom, top, chamfer).
+HUB = ((-59.5, 55.0, -17.0, 18.0, 10.0), (-46.0, 60.0, -23.0, 25.0, 13.0), (-28.0, 60.0, -27.0, 30.0, 16.0),
+       (-6.0, 54.0, -29.0, 34.0, 16.0), (14.0, 44.0, -29.0, 34.0, 14.0), (30.0, 28.0, -24.0, 30.0, 11.0),
+       (44.0, 16.0, -14.0, 22.0, 6.0))
+# Cargo keel: carries the cell wall, which starts at z = TERMINAL_Z - 26.
+KEEL = ((-44.0, 24.0, -36.0, -22.0, 6.0), (-24.0, 46.0, -52.0, -22.0, 10.0), (-6.0, 64.0, -58.0, -27.0, 8.0),
+        (14.0, 64.0, -58.0, -27.0, 8.0))
+# Medical chin under the gate.
+CHIN = ((-59.5, 32.0, -31.0, -15.0, 5.0), (-46.0, 36.0, -38.0, -16.0, 8.0), (-28.0, 28.0, -42.0, -22.0, 8.0))
+# Octagonal lofts along Y: (y, half width x, half width z, chamfer).
+NECK = ((20.0, 30.0, 34.0, 14.0), (36.0, 22.0, 24.0, 10.0), (46.0, 15.0, 15.0, 6.0), (61.0, 15.0, 15.0, 6.0))
+GARDEN = ((77.0, 50.0, 14.0, 9.0), (82.0, 66.0, 28.0, 15.0), (88.0, 66.0, 28.0, 15.0), (91.0, 60.0, 22.0, 12.0))
+# (x, radius, height) of the domes on the crown.
+DOMES = ((0.0, 22.0, 20.0), (-42.0, 15.0, 13.0), (42.0, 15.0, 13.0))
+DOME_Y = 90.5
+
+RING_Y, RING_R, RING_W, RING_H = 70.0, 90.0, 8.0, 6.0
+TANK_X = 44.0
+SPOKE_CAR = 50.0
+
+
+def thick(i):
+    """Stations of the ring (of 48) that belong to one of its eight modules."""
+    return i % 6 in (1, 2, 3)
+
+
+def ring_boxes():
+    """One box per LOD0 segment of the living ring: short arcs keep them tight."""
+    boxes = []
+    for k in range(48):
+        ends = [(math.tau * i / 48, 1.3 if thick(i % 48) else 1.0) for i in (k, k + 1)]
+        points = [((RING_R + side * RING_W * f) * math.cos(a), (RING_R + side * RING_W * f) * math.sin(a))
+                  for a, f in ends for side in (-1.0, 1.0)]
+        xs, zs = [p[0] for p in points], [p[1] for p in points]
+        half = RING_H * max(f for _, f in ends)
+        boxes.append(((round(min(xs), 2), round(RING_Y - half, 2), round(min(zs), 2)),
+                      (round(max(xs), 2), round(RING_Y + half, 2), round(max(zs), 2))))
+    return boxes
+
+
+def mirrored(x0, x1, y0, y1, z0, z1):
+    return [((x0, y0, z0), (x1, y1, z1)), ((-x1, y0, z0), (-x0, y1, z1))]
+
+
+def hub_boxes():
+    boxes = []
+    # Around the gate block: roof, floor and both flanks, the tunnel stays free.
+    for z0, z1, x, low, high, flank in ((-59.5, -46.0, 55.0, -21.0, 23.0, 57.5),
+                                        (-46.0, -28.0, 57.0, -26.0, 28.5, 60.0),
+                                        (-28.0, -20.0, 56.0, -28.0, 31.0, 58.5)):
+        boxes += [((-x, 10.0, z0), (x, high, z1)), ((-x, low, z0), (x, -10.0, z1))]
+        boxes += mirrored(51.0, flank, -10.0, 10.0, z0, z1)
+    boxes += [((-55.0, -28.0, -20.0), (55.0, 32.0, -6.0)),
+              ((-50.0, -29.0, -6.0), (50.0, 34.0, 14.0)),
+              # The tapering stern: a wide and a tall box per step follow the octagon.
+              ((-40.0, -16.0, 14.0), (40.0, 22.0, 22.0)), ((-28.0, -28.0, 14.0), (28.0, 33.0, 22.0)),
+              ((-34.0, -22.0, 14.0), (34.0, 28.0, 22.0)),
+              ((-33.0, -14.0, 22.0), (33.0, 20.0, 30.0)), ((-22.0, -26.0, 22.0), (22.0, 31.0, 30.0)),
+              ((-28.0, -20.0, 22.0), (28.0, 26.0, 30.0)),
+              ((-26.0, -12.0, 30.0), (26.0, 19.0, 36.0)), ((-18.0, -21.0, 30.0), (18.0, 28.0, 36.0)),
+              ((-20.0, -15.0, 36.0), (20.0, 23.0, 44.0))]
+    return boxes
+
+
+def body_boxes():
+    boxes = hub_boxes()
+    # Brow and sill over and under the gate frame.
+    boxes += [((-52.0, 10.4, FACE - 4.6), (52.0, 15.6, -59.5)), ((-52.0, -15.0, FACE - 3.0), (52.0, -10.4, -59.5))]
+    # Water tanks half sunk into the belly.
+    boxes += mirrored(TANK_X - 6.0, TANK_X + 6.0, -65.0, -58.0, -13.0, 13.0)
+    # Chin, keel and the supply trunk between the two cell blocks.
+    boxes += [((-33.0, -33.0, -59.5), (33.0, -17.0, -46.0)), ((-33.0, -41.0, -46.0), (33.0, -21.0, -28.0)),
+              ((-36.0, -46.0, -36.0), (36.0, -23.0, -26.0)), ((-48.0, -53.0, -26.0), (48.0, -27.0, -18.0)),
+              ((-58.0, -57.0, -18.0), (58.0, -27.0, -6.0)), ((-63.0, -58.0, -6.0), (63.0, -27.0, 14.0)),
+              ((-3.0, -60.0, 14.0), (3.0, -27.0, 37.0))]
+    # Fairings of the quay roots.
+    boxes += mirrored(58.0, 74.0, -6.0, 6.0, -44.0, -8.0)
+    # Neck, bearing and hub of the ring.
+    boxes += [((-24.0, 32.0, -27.0), (24.0, 42.0, 27.0)), ((-15.0, 42.0, -15.0), (15.0, 60.0, 15.0)),
+              ((-18.0, 60.0, -18.0), (18.0, 66.0, 18.0)), ((-16.0, 66.0, -16.0), (16.0, 77.0, 16.0))]
+    # Garden crown and domes.
+    boxes += [((-57.0, 77.0, -21.0), (57.0, 82.0, 21.0)), ((-66.0, 82.0, -14.0), (66.0, 89.0, 14.0)),
+              ((-52.0, 82.0, -27.0), (52.0, 89.0, 27.0)),
+              ((-60.0, 82.0, -21.0), (60.0, 89.0, 21.0)),
+              ((-60.0, 89.0, -22.0), (60.0, 91.0, 22.0)), ((-21.0, 91.0, -14.0), (21.0, 101.0, 14.0)),
+              ((-14.0, 91.0, -21.0), (14.0, 101.0, 21.0)),
+              ((-17.0, 101.0, -11.0), (17.0, 108.0, 11.0)),
+              ((-11.0, 101.0, -17.0), (11.0, 108.0, 17.0)), ((-8.0, 108.0, -8.0), (8.0, 112.8, 8.0))]
+    boxes += mirrored(28.0, 56.0, 91.0, 98.0, -14.0, 14.0)
+    boxes += mirrored(33.0, 51.0, 98.0, 104.0, -9.0, 9.0)
+    boxes.append(((-43.0, 104.0, -1.0), (-41.0, 120.5, 1.0)))  # mast
+    # Spokes along the four axes, their lift cars, and the ring itself.
+    boxes += mirrored(15.0, 80.0, 67.0, 73.0, -3.0, 3.0)
+    boxes += [((-3.0, 67.0, 15.0), (3.0, 73.0, 80.0)), ((-3.0, 67.0, -80.0), (3.0, 73.0, -15.0))]
+    for x, z in ((SPOKE_CAR, 0.0), (-SPOKE_CAR, 0.0), (0.0, SPOKE_CAR), (0.0, -SPOKE_CAR)):
+        boxes.append(((x - 4.2, 66.0, z - 4.2), (x + 4.2, 74.0, z + 4.2)))
+    return boxes + ring_boxes()
+
 
 LAYOUT = {
-    "decks": [(0.0, y, FACE) for y in DECK_Y],
-    # +X dock arm (tip 230), -X liner arm (tip -290): 520 overall.
-    "arms": [{"x0": ARM_ROOT, "x1": 230.0, "y": 0.0, "z": 0.0},
-             {"x0": -ARM_ROOT, "x1": -290.0, "y": 0.0, "z": 0.0}],
-    # The front pair sits on the roof of deck 4: (20, 20, -20) lies inside the decks.
-    "turrets": [("S", -42.0, 32.3, -42.0), ("S", 42.0, 32.3, -42.0),
-                ("S", -22.0, 20.0, 22.0), ("S", 22.0, 20.0, 22.0)],
-    "containers": [(x, YARD_Y, YARD_Z, 0.0) for x in SLOTS_X],
-    "projectors": [(-62.0, -66.0, 4.0, (-1, 0, 0)), (62.0, -66.0, 4.0, (1, 0, 0)),
-                   (0.0, -66.0, 20.0, (0, 0, 1))],
-    "hull": [((-24.0, -48.0, -20.0), (24.0, 84.0, 24.0)),
-             ((-44.0, -48.0, -58.0), (44.0, -32.0, -18.0)),
-             ((-20.0, -46.0, 18.0), (20.0, -20.0, 40.0)),
-             ((-62.0, -68.0, -10.0), (62.0, -53.0, 20.0)),
-             ((-66.0, 82.0, -18.0), (66.0, 116.0, 18.0)),
-             ((82.0, 64.0, -40.0), (98.0, 76.0, 40.0)), ((-98.0, 64.0, -40.0), (-82.0, 76.0, 40.0)),
-             ((-40.0, 64.0, 82.0), (40.0, 76.0, 98.0)), ((-40.0, 64.0, -98.0), (40.0, 76.0, -82.0)),
-             ((48.0, 64.0, 48.0), (76.0, 76.0, 76.0)), ((-76.0, 64.0, 48.0), (-48.0, 76.0, 76.0)),
-             ((48.0, 64.0, -76.0), (76.0, 76.0, -48.0)), ((-76.0, 64.0, -76.0), (-48.0, 76.0, -48.0))],
+    "gate": (0.0, 0.0, FACE),
+    "bays": 8,
+    "quays": QUAYS,
+    "terminal": {"at": (0.0, CELL_Y, TERMINAL_Z), "field": "large", "emitters": 2,
+                 "cells": common.cell_grid(-32.5, CELL_Y, 4, 1, "cold")
+                 + common.cell_grid(32.5, CELL_Y, 4, 1, "comb")},
+    # Poles on the crown and under the keel, one more on each quay tip.
+    "turrets": [("S", 0.0, 112.9, 0.0), ("S", 0.0, -58.3, 2.0),
+                common.quay_turret(QUAYS[0], "S", below=False), common.quay_turret(QUAYS[1], "S", below=True)],
+    "projectors": [(26.0, -24.0, -59.7, (0, 0, -1)), (-26.0, -24.0, -59.7, (0, 0, -1)),
+                   (60.2, 10.0, -37.0, (1, 0, 0)), (-60.2, 10.0, -37.0, (-1, 0, 0)),
+                   (66.2, 85.0, 0.0, (1, 0, 0)), (-66.2, 85.0, 0.0, (-1, 0, 0)),
+                   (42.0, 91.2, 19.0, (0, 1, 0)), (-42.0, 91.2, -19.0, (0, 1, 0)),
+                   (30.0, -58.2, 4.0, (0, -1, 0)), (-30.0, -58.2, 4.0, (0, -1, 0)),
+                   (0.0, 6.0, 44.2, (0, 0, 1))],
+    "hull": body_boxes(),
 }
 
 
@@ -46,125 +141,240 @@ def build(s):
 
 def body(s):
     s.paint.update(PAINTS)
-    core(s)
-    deck_fronts(s)
-    medical_wing(s)
+    hub(s)
+    stern(s)
+    keel(s)
+    tanks(s)
+    medical_chin(s)
+    quay_roots(s)
+    neck(s)
     ring(s)
-    domes(s)
-    cargo_yard(s)
+    crown(s)
 
 
-def core(s):
+# ----------------------------------------------------------------------- helpers
+def section(sections, z):
+    """(half width, bottom, top, chamfer) of a loft along Z at z."""
+    for a, b in zip(sections, sections[1:]):
+        if a[0] <= z <= b[0]:
+            t = (z - a[0]) / (b[0] - a[0])
+            ends = [(row[1], row[2], row[3], min(row[4], row[1] * 0.45, (row[3] - row[2]) / 2 * 0.45))
+                    for row in (a, b)]
+            return tuple(u + (v - u) * t for u, v in zip(*ends))
+    raise ValueError(f"z={z} is outside the loft")
+
+
+def spans(sections, z0, z1):
+    """z0..z1 split at the sections of a loft."""
+    cuts = [z0] + [row[0] for row in sections if z0 < row[0] < z1] + [z1]
+    return list(zip(cuts, cuts[1:]))
+
+
+def flank(s, sections, z0, z1, y, height, paint, lift=0.08):
+    """A narrow strip on both flanks of a loft."""
+    for a, b in spans(sections, z0, z1):
+        xa, xb = section(sections, a)[0] + lift, section(sections, b)[0] + lift
+        low, high = y - height / 2, y + height / 2
+        for side in (-1, 1):
+            corners = [(side * xa, low, a), (side * xa, high, a), (side * xb, high, b), (side * xb, low, b)]
+            s.quad("Slit" if paint == "window" else "Stripe", corners if side > 0 else corners[::-1], paint)
+
+
+def strake(s, sections, z0, z1, upper, share, paint, lift=0.14):
+    """A strip in the middle of a chamfer face, both sides."""
+    for a, b in spans(sections, z0, z1):
+        ends = []
+        for z in (a, b):
+            hx, low, high, c = section(sections, z)
+            edge, flat = (hx, high - c if upper else low + c), (hx - c, high if upper else low)
+            up = 1.0 if upper else -1.0
+            ends.append([(edge[0] + (flat[0] - edge[0]) * t + lift * 0.7,
+                          edge[1] + (flat[1] - edge[1]) * t + up * lift * 0.7, z) for t in share])
+        for side in (-1, 1):
+            corners = [(side * p[0], p[1], p[2]) for p in (ends[0][0], ends[0][1], ends[1][1], ends[1][0])]
+            forward = (side > 0) != upper
+            s.quad("Strake", corners if forward else corners[::-1], paint)
+
+
+def octagon(hx, hz, chamfer, y):
+    c = min(chamfer, hx * 0.6, hz * 0.6)
+    return [(hx, y, hz - c), (hx, y, -hz + c), (hx - c, y, -hz), (-hx + c, y, -hz), (-hx, y, -hz + c),
+            (-hx, y, hz - c), (-hx + c, y, hz), (hx - c, y, hz)]
+
+
+def loft_y(s, name, sections, paint):
+    """A closed octagonal hull lofted along Y."""
+    vertices = [p for y, hx, hz, c in sections for p in octagon(hx, hz, c, y)]
+    faces = [tuple(range(7, -1, -1))]
+    for row in range(len(sections) - 1):
+        a, b = row * 8, row * 8 + 8
+        faces += [(a + k, a + (k + 1) % 8, b + (k + 1) % 8, b + k) for k in range(8)]
+    faces.append(tuple(range(len(vertices) - 8, len(vertices))))
+    return s.mesh(name, vertices, faces, paint)
+
+
+def band(s, name, y, height, hx, hz, chamfer, paint):
+    """A thin octagonal collar."""
+    return loft_y(s, name, ((y - height / 2, hx, hz, chamfer), (y + height / 2, hx, hz, chamfer)), paint)
+
+
+# -------------------------------------------------------------------------- hull
+def hub(s):
     fine, detail = s.lod != "LOD2", s.lod == "LOD0"
-    s.cyl("Core", (0.0, 7.0, 0.0), 24.0, 110.0, "hull", axis="Y", segments=8)
-    for y in (-30.0, 30.0, 56.0):
-        s.cyl("CoreBand", (0.0, y, 0.0), 24.8, 2.0, "accent", axis="Y", segments=8)
-    for y in (-17.5, 40.0):
-        s.cyl("Walkway", (0.0, y, 0.0), 27.0, 0.7, "dark", axis="Y", segments=8)
-    s.cyl("ControlRing", (0.0, 48.0, 0.0), 25.0, 4.0, "canopy", axis="Y", segments=8)
-    s.cyl("Keel", (0.0, -50.0, 0.0), 14.0, 5.0, "second", axis="Y", segments=8)
-    # Flat window strips on the four faces of the core between the octagon edges.
-    if fine:
-        for step in (1, 3, 5, 7):
-            angle = step * math.pi / 8.0
-            nx, nz = math.cos(angle), math.sin(angle)
-            reach = 24.0 * math.cos(math.pi / 8.0) + 0.08
-            for y in (-44.0, -39.0, -26.0, 24.0, 35.0, 52.0, 59.0):
-                for k in range(-3, 4) if detail else (0,):
-                    half = 0.55 if detail else 6.0
-                    mx, mz = nx * reach - nz * k * 2.4, nz * reach + nx * k * 2.4
-                    ax, az = -nz * half, nx * half
-                    s.quad("CoreWindow", [(mx + ax, y - 0.5, mz + az), (mx - ax, y - 0.5, mz - az),
-                                          (mx - ax, y + 0.5, mz - az), (mx + ax, y + 0.5, mz + az)], "window")
-    # Platforms of the rear turrets.
+    shell = s.loft("Hub", HUB, "shell")
+    common.carve_gate(s, LAYOUT, shell)
+    strake(s, HUB, -59.0, 43.5, True, (0.2, 0.62), "accent")
+    # Heavy brow and sill above and below the gate frame.
+    for name, y0, y1, reach in (("Brow", 10.4, 15.6, 4.6), ("Sill", -15.0, -10.4, 3.0)):
+        near, far = (y0, y1 - 2.6) if y0 > 0 else (y0 + 2.6, y1)
+        front, back = FACE - reach, FACE + 2.0
+        vertices = [(-50.0, near, front), (50.0, near, front), (50.0, far, front), (-50.0, far, front),
+                    (-54.0, y0, back), (54.0, y0, back), (54.0, y1, back), (-54.0, y1, back)]
+        faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (3, 7, 6, 2), (0, 4, 7, 3), (1, 2, 6, 5)]
+        s.mesh(name, vertices, faces, "accent")
+    if not fine:
+        for side in (-1, 1):
+            common.decal(s, "Slit", (side * 60.2, 9.5, -46.0), (0.0, 1.0, 12.0), (side, 0, 0), "window")
+        return
+    # Two bands of light slits along the flanks.
+    for z0, z1 in ((-56.0, -47.0), (-33.0, -18.0), (-15.0, -7.5), (-3.0, 12.0)):
+        flank(s, HUB, z0, z1, 9.5, 0.8, "window")
+    for z0, z1 in ((-52.0, -38.0), (-22.0, -8.0), (-3.0, 10.0)):
+        flank(s, HUB, z0, z1, -10.0, 0.7, "window")
+    flank(s, HUB, -59.0, 42.0, -7.0, 1.6, "second", lift=0.05)
+    flank(s, HUB, -4.0, 40.0, 6.0, 3.0, "accent", lift=0.06)
+    strake(s, HUB, -40.0, 28.0, False, (0.3, 0.7), "second")
+    for z in (-52.0, -40.0):
+        for side in (-1, 1):
+            top = section(HUB, z)[2]
+            common.decal(s, "RoofPlate", (side * 24.0, top + 0.12, z), (30.0, 0.0, 8.0), (0, 1, 0), "second")
     for side in (-1, 1):
-        s.box("TurretDeck", (side * 20.5, 19.1, 20.5), (13.0, 1.4, 13.0), "second")
-        s.between("TurretStrut", (side * 14.0, 10.0, 14.0), (side * 24.0, 18.6, 24.0), 0.9, "second")
-    # Flats at the back, below the arms.
-    s.box("Flats", (0.0, -33.0, 29.0), (40.0, 26.0, 18.0), "second")
-    s.box("FlatsRoof", (0.0, -19.6, 29.0), (34.0, 1.2, 14.0), "accent")
-    for y in (-42.0, -37.0, -32.0, -27.0):
+        common.decal(s, "RoofPlate", (side * 41.0, 34.08, 4.0), (6.0, 0.0, 14.0), (0, 1, 0), "second")
         if detail:
-            for k in range(11):
-                pane(s, "FlatsWindow", -15.0 + k * 3.0, y, 38.08, 1.4, 1.1, 1)
-        elif fine:
-            s.box("FlatsWindow", (0.0, y, 38.05), (32.0, 1.0, 0.14), "window")
-    if fine:
-        for x in (-10.0, 10.0):
-            s.between("CorePipe", (x, -18.0, 22.4), (x, 62.0, 22.4), 0.8)
-
-
-def pane(s, name, x, y, z, width, height, facing):
-    """One flat lit window on a face with normal +Z (facing=1) or -Z."""
-    w, h = width / 2, height / 2
-    corners = [(x - w, y - h, z), (x + w, y - h, z), (x + w, y + h, z), (x - w, y + h, z)]
-    s.quad(name, corners if facing > 0 else corners[::-1], "window")
-
-
-def deck_fronts(s):
-    """Window bands between the gates, the sides of the stack and its roof."""
-    fine, detail = s.lod != "LOD2", s.lod == "LOD0"
-    for y in (-16.0, 0.0, 16.0):
-        if detail:
-            for k in range(36):
-                x = -49.0 + k * 2.8
-                if k % 6 != 5:
-                    pane(s, "FrontWindow", x, y, FACE - 0.08, 1.5, 1.0, -1)
-        elif fine:
-            s.box("FrontWindow", (0.0, y, FACE - 0.04), (96.0, 0.9, 0.16), "window")
-    for side in (-1, 1):
-        x = side * 52.06
-        for y in (-16.0, 0.0, 16.0):
-            s.box("SideBand", (side * 52.1, y, -40.0), (0.3, 2.6, 38.0), "accent")
-        if detail:
-            for y in DECK_Y:
-                s.window_row(x, y + 2.0, -56.0, -24.0, side, skip=5)
-                s.window_row(x, y - 2.5, -56.0, -24.0, side, skip=4)
-        # Frame pylons that tie the four decks together.
-        s.box("Pylon", (side * 53.0, 0.0, -57.5), (2.4, 66.0, 4.0), "accent")
-        s.box("Pylon", (side * 53.0, 0.0, -22.5), (2.4, 66.0, 4.0), "second")
-    s.box("RoofPlate", (0.0, 32.4, -40.0), (60.0, 1.0, 30.0), "second")
-    s.box("Lounge", (0.0, 35.6, -36.0), (30.0, 6.0, 18.0), "hull")
-    s.box("LoungeGlass", (0.0, 36.0, -36.0), (30.4, 2.2, 18.4), "window")
-    s.box("LoungeRoof", (0.0, 39.0, -36.0), (26.0, 1.2, 15.0), "accent")
+            for k in range(5):
+                common.decal(s, "Radiator", (side * 35.0, 34.1, -2.0 + k * 3.4), (4.0, 0.0, 1.6),
+                             (0, 1, 0), "dark")
     if detail:
-        for x in (-24.0, -20.0, 20.0, 24.0):
-            for z in (-50.0, -30.0):
-                s.box("Vent", (x, 33.6, z), (3.0, 1.6, 4.0), "dark")
+        for x in (-30.0, -10.0, 10.0, 30.0):
+            common.decal(s, "BrowLamp", (x, 12.4, FACE - 4.62), (6.0, 0.7, 0.0), (0, 0, -1), "window")
+
+
+def stern(s):
+    """Traffic control: a glazed slit over the freight fork."""
+    common.decal(s, "ControlFrame", (0.0, 14.0, 44.06), (22.0, 6.4, 0.0), (0, 0, 1), "dark")
+    common.decal(s, "ControlGlass", (0.0, 14.0, 44.12), (20.0, 3.8, 0.0), (0, 0, 1), "canopy")
+    common.decal(s, "ControlSlit", (0.0, 18.4, 44.1), (16.0, 0.8, 0.0), (0, 0, 1), "window")
+    if s.lod == "LOD2":
+        return
+    common.decal(s, "SternSlit", (0.0, -3.0, 44.1), (20.0, 0.8, 0.0), (0, 0, 1), "window")
+    common.decal(s, "SternBand", (0.0, -8.0, 44.1), (22.0, 2.4, 0.0), (0, 0, 1), "accent")
+
+
+def tanks(s):
+    """Two water tanks, sunk halfway into the belly of the keel."""
+    detail = s.lod == "LOD0"
+    for x in (-TANK_X, TANK_X):
+        s.cyl("Tank", (x, -58.0, 0.0), 6.6, 18.0, "hull", axis="Z")
+        s.cyl("TankNose", (x, -58.0, -11.0), 3.6, 4.0, "second", axis="Z", radius_top=6.6)
+        s.cyl("TankTail", (x, -58.0, 11.0), 6.6, 4.0, "second", axis="Z", radius_top=3.6)
+        if s.lod == "LOD2":
+            continue
+        for z in (-5.0, 5.0) if detail else (0.0,):
+            s.cyl("TankBand", (x, -58.0, z), 6.9, 1.8, "accent", axis="Z")
+
+
+def keel(s):
+    fine, detail = s.lod != "LOD2", s.lod == "LOD0"
+    s.loft("Keel", KEEL, "second")
+    strake(s, KEEL, -42.0, 13.5, False, (0.15, 0.6), "accent")
+    # Supply trunk between the cold and the comb block.
+    s.box("Trunk", (0.0, -43.0, 25.0), (5.4, 32.0, 22.0), "shell")
+    s.box("TrunkFin", (0.0, -58.6, 25.0), (3.0, 2.8, 22.0), "accent")
+    common.decal(s, "TrunkLight", (0.0, -48.0, 36.06), (1.0, 20.0, 0.0), (0, 0, 1), "engine")
+    if not fine:
+        return
+    flank(s, KEEL, -3.0, 12.0, -41.0, 0.9, "window")
+    flank(s, KEEL, -34.0, -10.0, -35.0, 0.7, "window")
+    for side in (-1, 1):
+        common.decal(s, "KeelBay", (side * 14.0, -58.08, -0.5), (12.0, 0.0, 9.0), (0, -1, 0), "dark")
+    if detail:
+        # Hazard stripes along the lintel of the cell wall.
+        for k in range(20):
+            for side in (-1, 1):
+                common.decal(s, "Hazard", (side * (6.0 + k * 2.7), -35.5, 14.06), (2.7, 1.5, 0.0), (0, 0, 1),
+                             "warn" if k % 2 == 0 else "dark")
 
 
 def cross(s, x, y, z, size):
-    """A red cross on a white field, on a face towards -Z."""
-    s.box("CrossField", (x, y, z), (size * 1.35, size * 1.35, 0.3), "medic")
-    s.box("CrossBar", (x, y, z - 0.25), (size, size * 0.32, 0.24), "red")
-    s.box("CrossStem", (x, y, z - 0.28), (size * 0.32, size, 0.24), "red")
+    """A red cross on a face towards -Z."""
+    common.decal(s, "CrossBar", (x, y, z), (size, size * 0.32, 0.0), (0, 0, -1), "red")
+    common.decal(s, "CrossStem", (x, y, z - 0.02), (size * 0.32, size, 0.0), (0, 0, -1), "red")
 
 
-def medical_wing(s):
-    """White wing under deck 1 with the capsule bay; deck 1 holds the two
-    emergency bays."""
+def medical_chin(s):
+    """White chin under the gate with the capsule hatch."""
     fine, detail = s.lod != "LOD2", s.lod == "LOD0"
-    s.box("MedicalWing", (0.0, -39.9, -38.0), (88.0, 16.2, 40.0), "medic")
-    s.box("MedicalKeel", (0.0, -48.4, -36.0), (64.0, 1.6, 30.0), "red")
-    s.box("MedicalBand", (0.0, -33.4, -38.0), (88.4, 1.4, 40.4), "red")
+    s.loft("MedicalChin", CHIN, "medic")
+    for x in (-15.5, 15.5):
+        cross(s, x, -23.0, -59.56, 9.0)
+    common.decal(s, "CapsuleFrame", (0.0, -23.5, -59.55), (15.0, 10.0, 0.0), (0, 0, -1), "red")
+    common.decal(s, "CapsuleHatch", (0.0, -23.5, -59.6), (13.0, 8.0, 0.0), (0, 0, -1), "dark")
+    strake(s, CHIN, -58.5, -29.0, False, (0.2, 0.7), "red")
+    if not fine:
+        return
+    for x in (-3.2, 3.2):
+        s.cyl("Capsule", (x, -23.5, -59.9), 2.5, 0.7, "medic", segments=8)
+        s.cyl("CapsuleEye", (x, -23.5, -60.35), 1.0, 0.3, "engine", segments=8)
     for side in (-1, 1):
-        cross(s, side * 30.0, -41.0, -58.1, 9.0)
-        cross(s, side * 46.5, DECK_Y[0], FACE - 0.1, 5.6)
-        x = side * 44.1
-        s.box("SideCrossBar", (x, -41.0, -38.0), (0.3, 3.0, 10.0), "red")
-        s.box("SideCrossStem", (x + side * 0.03, -41.0, -38.0), (0.3, 10.0, 3.0), "red")
-        if detail:
-            s.window_row(side * 44.06, -38.0, -56.0, -46.0, side, skip=9)
-            s.window_row(side * 44.06, -38.0, -30.0, -20.0, side, skip=9)
-    # Capsule bay: a framed hatch with two cradles.
-    s.box("CapsuleFrame", (0.0, -41.0, -58.1), (24.0, 11.0, 0.4), "red")
-    s.box("CapsuleHatch", (0.0, -41.0, -58.3), (21.0, 8.6, 0.4), "dark")
-    for x in (-5.0, 5.0):
-        s.cyl("Capsule", (x, -41.0, -59.0), 3.0, 1.4, "medic", segments=8)
-        s.cyl("CapsuleEye", (x, -41.0, -59.8), 1.2, 0.4, "engine", segments=8)
-    if fine:
-        for side in (-1, 1):
-            s.box("CapsuleLamp", (side * 13.6, -41.0, -58.3), (0.8, 8.0, 0.4), "engine")
+        x = side * (section(CHIN, -44.0)[0] + 0.1)
+        common.decal(s, "SideCrossBar", (x, -26.0, -44.0), (0.0, 2.4, 7.4), (side, 0, 0), "red")
+        common.decal(s, "SideCrossStem", (x + side * 0.02, -26.0, -44.0), (0.0, 7.4, 2.4), (side, 0, 0), "red")
+    if detail:
+        flank(s, CHIN, -56.0, -50.0, -22.0, 0.7, "window")
+        flank(s, CHIN, -38.0, -30.0, -28.0, 0.7, "window")
+
+
+def quay_roots(s):
+    """Wedge fairings that carry the quay wings."""
+    for side in (-1.0, 1.0):
+        # (x, z front, z back, half height)
+        rows = ((56.0, -54.0, -6.5, 8.0), (76.0, -44.0, -8.0, 3.2))
+        vertices = []
+        for x, front, back, half in rows:
+            vertices += [(side * x, -half, front), (side * x, half, front), (side * x, half, back),
+                         (side * x, -half, back)]
+        faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 4, 7, 3), (1, 2, 6, 5), (0, 1, 5, 4), (3, 7, 6, 2)]
+        if side < 0:
+            faces = [face[::-1] for face in faces]
+        s.mesh("QuayRoot", vertices, faces, "second")
+        if s.lod == "LOD2":
+            continue
+        for up in (1.0, -1.0):
+            corners = [(side * 60.0, up * 7.1, -30.0), (side * 60.0, up * 7.1, -12.0),
+                       (side * 73.0, up * 4.0, -12.0), (side * 73.0, up * 4.0, -30.0)]
+            s.quad("RootStripe", corners if (side > 0) == (up > 0) else corners[::-1], "accent")
+
+
+# ------------------------------------------------------------------- neck, ring
+def neck(s):
+    """The mast that holds ring and crown, with the bearing of the ring."""
+    fine, detail = s.lod != "LOD2", s.lod == "LOD0"
+    loft_y(s, "Neck", NECK, "shell")
+    band(s, "NeckCollar", 38.0, 2.0, 22.4, 24.0, 9.5, "accent")
+    band(s, "Bearing", 61.6, 2.6, 18.0, 18.0, 8.0, "dark")
+    band(s, "BearingGlow", 63.6, 1.4, 14.0, 14.0, 6.0, "engine")
+    band(s, "RingHub", 70.0, 11.6, 16.0, 16.0, 7.0, "second")
+    band(s, "CrownNeck", 76.6, 2.0, 13.0, 13.0, 5.0, "dark")
+    if not fine:
+        return
+    band(s, "HubCollar", 70.0, 2.4, 16.5, 16.5, 7.2, "accent")
+    for facing in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1)):
+        along_x = facing[2] != 0
+        for offset in (-4.0, 0.0, 4.0) if detail else (0.0,):
+            centre = (facing[0] * 15.06 + (offset if along_x else 0.0), 53.0,
+                      facing[2] * 15.06 + (0.0 if along_x else offset))
+            size = (1.0, 10.0, 1.0) if detail else (3.0, 10.0, 3.0)
+            common.decal(s, "NeckSlit", centre, size, facing, "window")
 
 
 def ring_point(radius, angle, y):
@@ -172,100 +382,138 @@ def ring_point(radius, angle, y):
 
 
 def ring(s):
-    """Living ring above all docks: an open octagonal section swept around Y."""
+    """The living ring: an octagonal section swept around Y, swollen at its
+    eight modules, one narrow band of light inside and outside."""
     fine, detail = s.lod != "LOD2", s.lod == "LOD0"
-    count = {"LOD0": 40, "LOD1": 24, "LOD2": 12}[s.lod]
-    lo, hi, c = RING_Y - RING_HALF, RING_Y + RING_HALF, 2.5
-    profile = [(RING_IN, lo + c), (RING_IN + c, lo), (RING_OUT - c, lo), (RING_OUT, lo + c),
-               (RING_OUT, hi - c), (RING_OUT - c, hi), (RING_IN + c, hi), (RING_IN, hi - c)]
-    paints = ["accent", "second", "accent", "hull", "accent", "hull", "accent", "hull"]
+    count, c = {"LOD0": 48, "LOD1": 32, "LOD2": 16}[s.lod], 2.5
+    swollen = {"LOD0": thick, "LOD1": lambda i: i % 4 in (1, 2), "LOD2": lambda i: i % 2 == 1}[s.lod]
+
+    def profile(i):
+        f = 1.3 if swollen(i % count) else 1.0
+        w, h, k = RING_W * f, RING_H * f, c * f
+        return [(RING_R + dr, RING_Y + dy) for dr, dy in
+                ((-w, -h + k), (-w + k, -h), (w - k, -h), (w, -h + k), (w, h - k), (w - k, h), (-w + k, h),
+                 (-w, h - k))]
+
     for i in range(count):
-        a, b = 2 * math.pi * i / count, 2 * math.pi * (i + 1) / count
+        a, b = math.tau * i / count, math.tau * (i + 1) / count
+        first, second = profile(i), profile(i + 1)
+        module = swollen(i) and swollen((i + 1) % count)
+        paints = ["accent", "second", "accent", "shell", "accent", "hull", "accent", "shell"]
+        if module:
+            paints[3] = paints[5] = paints[7] = "second" if s.lod == "LOD2" else "shell"
+            paints[5] = "second"
         for k, paint in enumerate(paints):
-            (r0, y0), (r1, y1) = profile[k], profile[(k + 1) % 8]
-            if k == 5 and i % 5 == 0:
-                paint = "second"
+            (r0, y0), (r1, y1) = first[k], first[(k + 1) % 8]
+            (s0, t0), (s1, t1) = second[k], second[(k + 1) % 8]
             s.quad("Ring", [ring_point(r0, a, y0), ring_point(r1, a, y1),
-                            ring_point(r1, b, y1), ring_point(r0, b, y0)], paint)
+                            ring_point(s1, b, t1), ring_point(s0, b, t0)], paint)
+        # Light slits: one narrow band on the outer and, up close, the inner face.
+        for k, turn in ((3, 1), (7, -1)) if fine else ((3, 1),):
+            p, q = ring_point(first[k][0] + 0.12 * turn, a, 0.0), ring_point(second[k][0] + 0.12 * turn, b, 0.0)
+            (x0, z0), (x1, z1) = (((p[0] + (q[0] - p[0]) * t), (p[2] + (q[2] - p[2]) * t)) for t in (0.14, 0.86))
+            corners = [(x0, RING_Y - 0.55, z0), (x0, RING_Y + 0.55, z0), (x1, RING_Y + 0.55, z1),
+                       (x1, RING_Y - 0.55, z1)]
+            s.quad("RingSlit", corners if turn > 0 else corners[::-1], "window")
         if not fine:
             continue
-        # Windows on the chord faces, outside and inside, and skylights on top.
-        for radius, turn in ((RING_OUT, 1), (RING_IN, -1)):
-            p, q = ring_point(radius, a, 0.0), ring_point(radius, b, 0.0)
-            mid = (a + b) / 2
-            out = (math.cos(mid) * 0.12 * turn, math.sin(mid) * 0.12 * turn)
-            spans = ((0.14, 0.30), (0.42, 0.58), (0.70, 0.86)) if detail else ((0.2, 0.8),)
-            for y in (RING_Y - 1.6, RING_Y + 1.6):
-                for t0, t1 in spans:
-                    x0, z0 = (p[j] + (q[j] - p[j]) * t0 + out[n] for n, j in enumerate((0, 2)))
-                    x1, z1 = (p[j] + (q[j] - p[j]) * t1 + out[n] for n, j in enumerate((0, 2)))
-                    corners = [(x0, y - 0.7, z0), (x0, y + 0.7, z0), (x1, y + 0.7, z1), (x1, y - 0.7, z1)]
-                    s.quad("RingWindow", corners if turn > 0 else corners[::-1], "window")
-        if detail and i % 5:
-            r0, r1, y = RING_IN + 6.0, RING_OUT - 6.0, hi + 0.08
-            u, v = a + (b - a) * 0.3, a + (b - a) * 0.7
-            s.quad("Skylight", [ring_point(r0, u, y), ring_point(r0, v, y),
-                                ring_point(r1, v, y), ring_point(r1, u, y)], "glass")
-    # Hub, bearing and four spokes.
-    s.cyl("Hub", (0.0, 72.0, 0.0), 14.0, 22.0, "second", axis="Y", segments=8)
-    s.cyl("Bearing", (0.0, 63.0, 0.0), 18.0, 2.6, "dark", axis="Y", segments=8)
-    s.cyl("BearingGlow", (0.0, 65.0, 0.0), 15.0, 1.2, "engine", axis="Y", segments=8)
-    s.cyl("SpokeHub", (0.0, RING_Y, 0.0), 17.0, 6.0, "hull", axis="Y", segments=8)
-    for step in range(4):
-        angle = math.pi / 4.0 + step * math.pi / 2.0
-        s.between("Spoke", ring_point(13.0, angle, RING_Y), ring_point(RING_IN + 2.0, angle, RING_Y), 3.0, "hull")
-        if fine:
-            s.between("SpokeRail", ring_point(16.0, angle, RING_Y + 3.6),
-                      ring_point(RING_IN + 1.0, angle, RING_Y + 3.6), 0.7, "accent")
-            x, _, z = ring_point(48.0, angle, RING_Y)
-            s.cyl("SpokeCar", (x, RING_Y, z), 4.4, 5.0, "accent", axis="Y", segments=8)
+        # Skylights of the modules, a seam across the roof between them.
+        lift = RING_H * (1.3 if module else 1.0) + 0.1
+        if module:
+            u, v = a + (b - a) * 0.16, a + (b - a) * 0.84
+            s.quad("Skylight", [ring_point(RING_R - 3.0, u, RING_Y + lift), ring_point(RING_R - 3.0, v, RING_Y + lift),
+                                ring_point(RING_R + 3.0, v, RING_Y + lift), ring_point(RING_R + 3.0, u, RING_Y + lift)],
+                   "glass")
+        elif detail and i % 6 == 5:
+            u, v = a - 0.008, a + 0.008
+            s.quad("Seam", [ring_point(RING_R - 5.4, u, RING_Y + lift), ring_point(RING_R - 5.4, v, RING_Y + lift),
+                            ring_point(RING_R + 5.4, v, RING_Y + lift), ring_point(RING_R + 5.4, u, RING_Y + lift)],
+                   "dark")
+    # Four spokes with their lift cars.
+    inner = RING_R - RING_W + 1.5
+    for axis, side in ((0, 1), (0, -1), (2, 1), (2, -1)):
+        centre, size = [0.0, RING_Y, 0.0], [5.0, 5.0, 5.0]
+        centre[axis] = side * (14.0 + inner) / 2
+        size[axis] = inner - 14.0
+        s.box("Spoke", tuple(centre), tuple(size), "hull")
+        if not fine:
+            continue
+        centre[1] = RING_Y + 2.9
+        size = [1.4, 0.8, 1.4]
+        size[axis] = inner - 16.0
+        s.box("SpokeRail", tuple(centre), tuple(size), "accent")
+        car = [0.0, RING_Y, 0.0]
+        car[axis] = side * SPOKE_CAR
+        s.cyl("SpokeCar", tuple(car), 4.2, 7.6, "second", axis="Y", segments=8)
+        s.cyl("SpokeCarGlow", tuple(car), 4.35, 1.0, "window", axis="Y", segments=8)
 
 
-def domes(s):
-    """Three garden domes on a beam above the hub."""
+# ------------------------------------------------------------------------- crown
+def dome(s, x, y, radius, height):
+    """A garden dome: a belt of green, glass above it, white ribs."""
     fine, detail = s.lod != "LOD2", s.lod == "LOD0"
-    s.box("GardenDeck", (0.0, 84.0, 0.0), (100.0, 4.0, 24.0), "second")
-    s.box("GardenKeel", (0.0, 81.4, 0.0), (68.0, 2.0, 12.0), "dark")
-    for x, radius in ((-46.0, 18.0), (0.0, 24.0), (46.0, 18.0)):
-        base = 86.0
-        s.cyl("DomeDrum", (x, base + 0.9, 0.0), radius, 3.0, "accent", axis="Y", segments=12)
-        s.cyl("DomeGarden", (x, base + 4.0, 0.0), radius * 0.95, 3.4, "leaf", axis="Y", segments=12)
-        s.cyl("DomeLight", (x, base + 6.6, 0.0), radius * 0.93, 1.8, "window", axis="Y", segments=12)
-        y = base + 7.5
-        for share, (bottom, top) in zip((0.36, 0.30, 0.20), ((0.95, 0.84), (0.84, 0.57), (0.57, 0.20))):
-            height = radius * share
-            s.cyl("DomeGlass", (x, y + height / 2, 0.0), radius * bottom, height, "glass",
-                  axis="Y", segments=12, radius_top=radius * top)
-            y += height
-            if fine:
-                s.cyl("DomeHoop", (x, y, 0.0), radius * top + 0.5, 0.7, "medic", axis="Y", segments=12)
-        s.cyl("DomeCap", (x, y + 1.0, 0.0), radius * 0.2, 2.0, "accent", axis="Y", segments=8)
-        if detail:
-            for step in range(6):
-                angle = step * math.pi / 3.0
-                dx, dz = math.cos(angle), math.sin(angle)
-                points, height = [(radius * 0.95, base + 7.5)], base + 7.5
-                for share, top in ((0.36, 0.84), (0.30, 0.57), (0.20, 0.20)):
-                    height += radius * share
-                    points.append((radius * top, height))
-                for (r0, y0), (r1, y1) in zip(points, points[1:]):
-                    s.between("DomeRib", (x + dx * r0, y0, dz * r0), (x + dx * r1, y1, dz * r1), 0.4, "medic")
-    s.between("Mast", (0.0, 108.0, 0.0), (0.0, 130.0, 0.0), 0.7, "second")
-    s.box("MastLamp", (0.0, 130.5, 0.0), (1.8, 1.8, 1.8), "engine")
+    count = {"LOD0": 16, "LOD1": 12, "LOD2": 8}[s.lod]
+    levels = (0.0, 24.0, 50.0, 72.0) if fine else (0.0, 24.0, 55.0)
+
+    def point(phi, theta, out=0.0):
+        r = (radius + out) * math.cos(math.radians(phi))
+        return (x + r * math.cos(theta), y + (height + out) * math.sin(math.radians(phi)), -r * math.sin(theta))
+
+    def cap(name, bands, paint, apex):
+        angles = [math.tau * k / count for k in range(count)]
+        vertices = [point(phi, theta) for phi in bands for theta in angles]
+        faces = []
+        for row in range(len(bands) - 1):
+            a, b = row * count, row * count + count
+            faces += [(a + k, a + (k + 1) % count, b + (k + 1) % count, b + k) for k in range(count)]
+        if apex:
+            vertices.append((x, y + height, 0.0))
+            a = (len(bands) - 1) * count
+            faces += [(a + k, a + (k + 1) % count, len(vertices) - 1) for k in range(count)]
+        s.mesh(name, vertices, faces, paint)
+
+    cap("DomeGarden", levels[:2], "leaf", False)
+    cap("DomeGlass", levels[1:], "glass", True)
+    s.cyl("DomeCollar", (x, y + 0.2, 0.0), radius + 1.2, 1.6, "accent", axis="Y", segments=count)
+    s.cyl("DomeGlow", (x, y + 1.4, 0.0), radius + 0.3, 0.9, "window", axis="Y", segments=count)
+    if not fine:
+        return
+    ribs = 8 if detail else 4
+    for k in range(ribs):
+        theta = math.tau * (k + 0.5) / ribs
+        wide = 0.45 / radius
+        for low, high in zip(levels, levels[1:] + (86.0,)):
+            corners = [point(low, theta - wide, 0.18), point(low, theta + wide, 0.18),
+                       point(high, theta + wide, 0.18), point(high, theta - wide, 0.18)]
+            s.quad("DomeRib", corners, "medic")
+    if detail:
+        for level in (levels[1], levels[2]):
+            for k in range(count):
+                a, b = math.tau * k / count, math.tau * (k + 1) / count
+                s.quad("DomeHoop", [point(level - 1.2, a, 0.16), point(level - 1.2, b, 0.16),
+                                    point(level + 1.2, b, 0.16), point(level + 1.2, a, 0.16)], "medic")
 
 
-def cargo_yard(s):
-    """Eight cargo slots on a pallet under the keel, with the tractor projectors."""
-    fine = s.lod != "LOD2"
-    s.cyl("YardMast", (0.0, -58.0, -2.0), 3.4, 16.0, "second", axis="Y", segments=8)
-    s.box("YardDeck", (0.0, -66.8, YARD_Z), (120.0, 2.0, 30.0), "second")
-    s.box("YardSpine", (0.0, -68.6, YARD_Z), (110.0, 2.0, 8.0), "dark")
+def crown(s):
+    """The garden deck: a long hull across the neck, the domes sunk into it."""
+    fine, detail = s.lod != "LOD2", s.lod == "LOD0"
+    loft_y(s, "Crown", GARDEN, "shell")
+    band(s, "CrownBelt", 83.0, 1.6, 66.4, 28.4, 15.2, "accent")
+    for x, radius, height in DOMES:
+        dome(s, x, DOME_Y, radius, height)
+    # The cap of the middle dome carries the upper pole turret.
+    s.cyl("PoleCap", (0.0, 111.0, 0.0), 6.0, 3.2, "accent", axis="Y", segments=8)
+    # Mast on the dock side dome.
+    s.box("Mast", (-42.0, 111.0, 0.0), (1.0, 16.0, 1.0), "second")
+    s.box("MastLamp", (-42.0, 119.6, 0.0), (1.8, 1.8, 1.8), "engine")
+    if not fine:
+        return
     for side in (-1, 1):
-        s.box("YardHead", (side * 60.6, -66.0, YARD_Z), (3.0, 6.0, 8.0), "hull")
-        s.between("YardBrace", (side * 34.0, -66.0, -9.0), (side * 30.0, -47.0, -26.0), 1.2, "second")
-    s.box("YardHead", (0.0, -66.0, 19.4), (8.0, 6.0, 1.6), "hull")
-    if fine:
-        for side in (-1, 1):
-            for k in range(20):
-                s.box("YardStripe", (-57.0 + k * 6.0, -66.8, YARD_Z + side * 15.05), (6.0, 1.0, 0.16),
-                      "warn" if k % 2 == 0 else "dark")
+        for x in (-34.0, 0.0, 34.0):
+            common.decal(s, "CrownSlit", (x, 86.0, side * 28.06), (22.0, 0.8, 0.0), (0, 0, side), "window")
+        common.decal(s, "CrownSlit", (side * 66.06, 85.0, 8.0), (0.0, 0.8, 8.0), (side, 0, 0), "window")
+        common.decal(s, "CrownSlit", (side * 66.06, 85.0, -8.0), (0.0, 0.8, 8.0), (side, 0, 0), "window")
+    if detail:
+        for x in (-24.5, 24.5):
+            for z in (-10.0, 10.0):
+                common.decal(s, "Planter", (x, 91.08, z), (3.6, 0.0, 8.0), (0, 1, 0), "leaf")

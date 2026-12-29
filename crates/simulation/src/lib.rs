@@ -10,6 +10,7 @@ pub mod escape_pods;
 pub mod flight;
 pub mod freight;
 pub mod hardpoints;
+pub mod installation;
 pub mod mining;
 pub mod modules;
 mod pod_beam;
@@ -39,6 +40,7 @@ pub use escape_pods::*;
 pub use flight::*;
 pub use freight::*;
 pub use hardpoints::*;
+pub use installation::*;
 pub use mining::*;
 pub use modules::*;
 pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS, PodBeams};
@@ -56,6 +58,8 @@ use bevy_ecs::prelude::*;
 use bevy_math::{EulerRot, Quat, Vec3};
 
 pub const FIXED_DELTA_SECONDS: f32 = 1.0 / 60.0;
+/// Hull radius of the Standard NPCs.
+pub(crate) const NPC_HULL_RADIUS: f32 = 8.0;
 
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct Position(pub Vec3);
@@ -264,6 +268,11 @@ pub enum SimulationEvent {
     SectorTransition {
         from: u32,
         to: u32,
+    },
+    /// A bay was refused or given up: `ship` still carries or fetches freight
+    /// containers, which do not fit through.
+    DockingRefusedContainers {
+        ship: Entity,
     },
     /// An NPC trader bought (`bought == true`) or sold (`bought == false`)
     /// cargo at a station in `sector`.
@@ -753,10 +762,11 @@ pub fn step(world: &mut World) {
     advance_npc_traders_and_inactive_sectors(world, config, bounds);
     resolve_asteroid_collisions(world, bounds);
     collision::resolve_ship_collisions(world, &registry.npcs);
-    docking::resolve_dock_collisions(world);
+    collision::resolve_station_collisions(world, config);
     salvage::update_salvage(world, config);
     pod_beam::update_pod_beam(world, config.fixed_delta_seconds);
     freight::update_containers(world, config);
+    collision::resolve_drifter_collisions(world, config);
 
     // 9. One-shot input reset, independently per ship and on the legacy
     // resource.  Explicit weapon triggers are persistent until their own FIFO
@@ -954,6 +964,10 @@ fn update_activity(
 }
 
 fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: &[Entity]) {
+    let stations = match world.get_resource::<TestSector>().map(|sector| sector.id) {
+        Some(sector) => stations_in(world, sector),
+        None => Vec::new(),
+    };
     for entity in npcs.iter().copied() {
         if world.get::<EscapePodEjected>(entity).is_some()
             || world.get::<NpcTrader>(entity).is_some()
@@ -983,7 +997,13 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
 
         let mut npc = *world.get::<NpcShip>(entity).expect("NPC component missing");
         let target = npc.waypoints[npc.target_index];
-        if current_position.distance_squared(target) <= npc.arrival_radius * npc.arrival_radius {
+        // A waypoint inside a station can never be reached: go on.
+        let blocked = stations
+            .iter()
+            .any(|station| station.covers(target, NPC_HULL_RADIUS));
+        if blocked
+            || current_position.distance_squared(target) <= npc.arrival_radius * npc.arrival_radius
+        {
             let current_sector = world
                 .get_resource::<TestSector>()
                 .map_or(HOME_SECTOR, |s| s.id);
@@ -1010,7 +1030,8 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
         }
 
         let target = npc.waypoints[npc.target_index];
-        let desired_velocity = (target - current_position).normalize_or_zero() * config.npc_speed;
+        let aim = way_around(&stations, current_position, target, NPC_HULL_RADIUS);
+        let desired_velocity = (aim - current_position).normalize_or_zero() * config.npc_speed;
         let blend = (config.fixed_delta_seconds * 3.0).clamp(0.0, 1.0);
         let next_velocity = current_velocity.lerp(desired_velocity, blend);
         let next_position = current_position + next_velocity * config.fixed_delta_seconds;
