@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.platform_heavy.blend",
-    "sha256": "17cdeda3d93999ecddba58790400093964c71cae6b511c350562d57c23285479"
+    "sha256": "bed04f76104a8af4efad696f787a3e18b8f066e5e3a5e4f91481e0d5646d83b1"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 5674,
+      "triangles": 5678,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,13 +23,13 @@
       ],
       "bounds": {
         "min": [
-          -97.06999969482422,
-          -44.20000076293945,
-          -89.06999969482422
+          -125.98999786376953,
+          -70.72000122070312,
+          -125.06999969482422
         ],
         "max": [
-          97.06999969482422,
-          47.0,
+          125.98999786376953,
+          75.19999694824219,
           90.0199966430664
         ]
       }
@@ -43,13 +43,13 @@
       ],
       "bounds": {
         "min": [
-          -97.06999969482422,
-          -44.20000076293945,
-          -89.06999969482422
+          -125.98999786376953,
+          -70.72000122070312,
+          -125.06999969482422
         ],
         "max": [
-          97.06999969482422,
-          47.0,
+          125.98999786376953,
+          75.19999694824219,
           90.0199966430664
         ]
       }
@@ -62,13 +62,13 @@
       ],
       "bounds": {
         "min": [
-          -97.0999984741211,
-          -43.0,
-          -89.0999984741211
+          -126.0199966430664,
+          -68.80000305175781,
+          -125.0999984741211
         ],
         "max": [
-          97.0999984741211,
-          47.0,
+          126.0199966430664,
+          75.19999694824219,
           90.0
         ]
       }
@@ -77,41 +77,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.platform_heavy.lod0.glb",
-      "bytes": 774200,
-      "sha256": "c2fe0867628477f46e4a198f48507637bfc96669304eba02953da78e1e4bd805"
+      "bytes": 774656,
+      "sha256": "1a656c48b5e00fe2b797bac70ff34f4565b75660d4a8054234d8872fc65195e8"
     },
     {
       "path": "assets/runtime/stations/station.platform_heavy.lod1.glb",
-      "bytes": 637988,
-      "sha256": "767381d5a83ad0af184088f57d2385d9a52a7363285f915c7b67780d6597a678"
+      "bytes": 638036,
+      "sha256": "e635276ab75df4e8b05f22d71dc85679a78ee7fbf29e426e140015ad6d9e829e"
     },
     {
       "path": "assets/runtime/stations/station.platform_heavy.lod2.glb",
-      "bytes": 305240,
-      "sha256": "264daeec9fd41d7d57304a4f51f2866ba3db1301882b6eab23fa7a9d0bb558d2"
+      "bytes": 305276,
+      "sha256": "d186294cffa81fabc3cff90da01a0f1fda076f2520ad5bef5e0fd41b441b7629"
     },
     {
       "path": "assets/runtime/stations/station.platform_heavy_collision.glb",
-      "bytes": 75136,
-      "sha256": "ae0d7ef49e922bcd95e1446081d1ab0d64f4d6c8326df9e602454ca75f90974e"
+      "bytes": 77652,
+      "sha256": "85aee15c2240aaea9eac81d9aee4a4c078540825f9ef8722f76fc5e7dfe920f5"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.platform_heavy.three_quarter.png",
-      "sha256": "b20da633578ab771aaac7a5cf5f76acda2918dc78564d4492c5f6cad415d8c64"
+      "sha256": "aec37db30137b9240b3b4e9347097f6a1e56ecb89e4dc961da89060cd113b78d"
     },
     {
       "path": "assets/previews/stations/station.platform_heavy.chase.png",
-      "sha256": "214afc0012976873a313572c12bd5325415cacecde5e2dc639a309133ef57497"
+      "sha256": "e094728f6372b8f686f40aa1bacde0202181815d8e20c52280394f3c6359c4bd"
     },
     {
       "path": "assets/previews/stations/station.platform_heavy.top.png",
-      "sha256": "4cbab8baa90bd6c4f8c5abf6fa7579922fc176d2dc6e875173804d75d210185d"
+      "sha256": "20040e4cc99960b33a0511e1860f4d411e282fc3d554275f38f1c7a1c67fc053"
     },
     {
       "path": "assets/previews/stations/station.platform_heavy.side.png",
-      "sha256": "252ab823d70ce95216feaa8b512ae7e434792290bbf3397441a2cf3bd5f183b1"
+      "sha256": "c8cb5ef9b0eaf854108c0ac855f157021cc4b356de7aa466dc8ef2f8fbca60fc"
     }
   ],
   "verification": {

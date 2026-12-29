@@ -62,8 +62,8 @@ def hull_slab(z0, z1, floor=None):
         if y0 < -floor:
             boxes.append(((-half, y0, z0), (half, -floor, z1)))
     if floor is not None:
-        boxes += [((-round(hx, 1), -floor, z0), (-common.GATE_HALF, floor, z1)),
-                  ((common.GATE_HALF, -floor, z0), (round(hx, 1), floor, z1))]
+        boxes += [((-round(hx, 1), -floor, z0), (-common.DESIGN_HALF, floor, z1)),
+                  ((common.DESIGN_HALF, -floor, z0), (round(hx, 1), floor, z1))]
     return boxes
 
 
@@ -73,10 +73,10 @@ def mirrored(low, high):
 
 
 HIT_BOXES = (
-    hull_slab(GATE_FACE + 0.6, -63.0, common.GATE_RISE)
-    + hull_slab(-63.0, -56.0, common.GATE_RISE)
-    + hull_slab(-56.0, -40.0, common.GATE_RISE)
-    + hull_slab(-40.0, -26.0, common.GATE_RISE)
+    hull_slab(GATE_FACE + 0.6, -63.0, common.DESIGN_RISE)
+    + hull_slab(-63.0, -56.0, common.DESIGN_RISE)
+    + hull_slab(-56.0, -40.0, common.DESIGN_RISE)
+    + hull_slab(-40.0, -26.0, common.DESIGN_RISE)
     + hull_slab(-26.0, QUAY_Z)
     + hull_slab(QUAY_Z, -4.0)
     + hull_slab(-4.0, 24.0)

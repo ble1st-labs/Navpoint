@@ -23,20 +23,22 @@ const POD_BEAM_SPEED: f32 = 14.0;
 pub const POD_DOOR: usize = 2;
 const DOOR_SECONDS: f32 = 2.0;
 /// Opening of the pod bay in the front face, `(width, height)`, and its centre.
-pub const POD_MOUTH: Vec3 = Vec3::new(0.0, -5.0, -70.0);
-pub const POD_MOUTH_SIZE: (f32, f32) = (16.0, 10.0);
-const APPROACH: Vec3 = Vec3::new(0.0, -5.0, -100.0);
+pub const POD_MOUTH: Vec3 = Vec3::new(0.0, -8.0, -106.0);
+pub const POD_MOUTH_SIZE: (f32, f32) = (20.8, 16.0);
+const APPROACH: Vec3 = Vec3::new(0.0, -8.0, -136.0);
 /// Where stored pods rest, in station coordinates.
 pub const POD_SLOTS: [Vec3; 4] = [
-    Vec3::new(-4.0, -5.0, -50.0),
-    Vec3::new(4.0, -5.0, -50.0),
-    Vec3::new(-4.0, -5.0, -61.0),
-    Vec3::new(4.0, -5.0, -61.0),
+    Vec3::new(-5.2, -8.0, -68.0),
+    Vec3::new(5.2, -8.0, -68.0),
+    Vec3::new(-5.2, -8.0, -88.9),
+    Vec3::new(5.2, -8.0, -88.9),
 ];
 
 /// The closed leaves of the pod bay, in station coordinates.
-const DOOR_BOX: LocalAabb =
-    LocalAabb::new(Vec3::new(-8.0, -10.0, -70.4), Vec3::new(8.0, 0.0, -69.6));
+const DOOR_BOX: LocalAabb = LocalAabb::new(
+    Vec3::new(-10.4, -16.0, -106.4),
+    Vec3::new(10.4, 0.0, -105.6),
+);
 
 #[derive(Clone, Copy)]
 enum Pod {
@@ -83,8 +85,8 @@ fn loose_pods(world: &World, player: Entity) -> Vec<(Pod, Vec3)> {
 /// whether the doors must be open.
 fn path(site: &DockSite, from: Vec3, slot: Vec3) -> (Vec<Vec3>, bool) {
     let local = site.local(from);
-    let lined_up = local.x.abs() < 8.0 && (local.y - APPROACH.y).abs() < 5.0;
-    if lined_up && local.z > APPROACH.z - 1.0 && local.z < -40.0 {
+    let lined_up = local.x.abs() < 10.4 && (local.y - APPROACH.y).abs() < 6.5;
+    if lined_up && local.z > APPROACH.z - 1.0 && local.z < -55.0 {
         return (vec![site.world(slot)], true);
     }
     let approach = site.world(APPROACH);
@@ -92,9 +94,9 @@ fn path(site: &DockSite, from: Vec3, slot: Vec3) -> (Vec<Vec3>, bool) {
     let detours = [
         approach,
         site.world(Vec3::new(local.x, local.y, APPROACH.z)),
-        site.world(Vec3::new(local.x, -68.0, APPROACH.z)),
-        site.world(Vec3::new(local.x, -68.0, local.z)),
-        site.world(Vec3::new(local.x, 85.0, local.z)),
+        site.world(Vec3::new(local.x, -100.0, APPROACH.z)),
+        site.world(Vec3::new(local.x, -100.0, local.z)),
+        site.world(Vec3::new(local.x, 130.0, local.z)),
     ];
     let mut goals = detours
         .into_iter()

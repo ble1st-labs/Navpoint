@@ -325,18 +325,20 @@ SMALL_BOX = (4.0, 3.6, 8.0)
 def scout(s: Ship):
     """Lotse (28 u): arrowhead hull, two outboard nacelles with open slots."""
     detail = s.lod == "LOD0"
-    hull = [(-14.5, 0.25, -0.75, -0.25, 0.1), (-9.0, 1.7, -1.2, 0.55, 0.45),
-            (-2.0, 3.2, -1.4, 1.25, 0.7), (6.0, 3.0, -1.4, 1.25, 0.7), (11.5, 2.1, -0.9, 1.0, 0.5)]
-    body = s.loft("Hull", hull)
-    belly = s.loft("Belly", [(-10.0, 0.6, -1.5, -0.9, 0.2), (-2.0, 2.2, -1.75, -1.2, 0.2),
-                             (9.0, 1.8, -1.75, -1.1, 0.2)], "second")
-    s.niche([body, belly], RIGS["scout"]["berths"][0], SMALL_BOX, -1.45)
+    # Broad flanks: tanks and reactor sit beside the sunk container berth
+    # (ships/retrofit.py).
+    hull = [(-14.5, 0.25, -0.75, -0.25, 0.1), (-9.0, 2.1, -1.3, 0.55, 0.45),
+            (-2.0, 4.1, -1.65, 1.25, 0.7), (6.0, 4.0, -1.65, 1.25, 0.7), (11.5, 2.8, -1.1, 1.0, 0.5)]
+    s.loft("Hull", hull)
+    # The belly only touches the hull: the berth cut leaves no double faces.
+    s.loft("Belly", [(-10.0, 0.6, -1.5, -0.9, 0.2), (-4.0, 3.3, -1.75, -1.55, 0.2), (-2.0, 3.3, -1.75, -1.65, 0.2),
+                     (6.0, 3.2, -1.75, -1.65, 0.2), (9.0, 3.2, -1.75, -1.35, 0.2)], "second")
     s.projectors("scout")
     for side in (-1, 1):
-        s.plate("Strake", [(side * 1.2, -8.0), (side * 3.4, -1.0), (side * 2.8, -1.0)], 0.05, 0.45, "second")
+        s.plate("Strake", [(side * 1.4, -8.0), (side * 4.3, -1.0), (side * 3.4, -1.0)], 0.05, 0.45, "second")
         s.plate("Pylon", [(side * 2.6, -0.5), (side * 8.2, 5.0), (side * 8.2, 8.6), (side * 2.6, 6.4)],
                 0.0, 0.5, "hull")
-        s.plate("Stripe", [(side * 3.6, 1.25), (side * 7.4, 4.95), (side * 7.4, 5.9), (side * 3.6, 2.2)],
+        s.plate("Stripe", [(side * 4.2, 1.83), (side * 7.4, 4.95), (side * 7.4, 5.9), (side * 4.2, 2.78)],
                 0.28, 0.08, "accent")
         s.nacelle(side * 9.4, 0.0, 1.5, 13.5, 1.35)
         s.plate("Wingtip", [(side * 10.5, 6.0), (side * 13.0, 10.5), (side * 13.0, 12.0), (side * 10.5, 10.5)],
@@ -353,27 +355,27 @@ def scout(s: Ship):
     s.box("GunPort", (0.0, -0.55, -12.6), (0.7, 0.5, 2.2), "dark")
     s.rcs((10.8, 0.0, 4.0), (10.8, 0.0, 11.0), 0.5)
     s.windows_on_loft(hull, 0.35, 1.6, 3.4, skip=5)
+    s.windows_on_loft(hull, -0.5, -1.5, 5.0, skip=4)
     if detail:
         for side in (-1, 1):
-            s.box("Intake", (side * 2.85, -0.15, 8.2), (0.5, 0.9, 2.6), "dark")
+            s.box("Intake", (side * 3.6, -0.15, 8.2), (0.5, 0.9, 2.6), "dark")
             s.box("Sensor", (side * 1.0, 0.65, -9.2), (0.5, 0.18, 1.4), "accent")
             s.between("Antenna", (side * 9.4, 1.3, 4.0), (side * 9.4, 2.5, 6.0), 0.08)
             for z in (2.6, 4.0):
                 s.box("Vent", (side * 1.9, 1.29, z), (0.9, 0.08, 0.5), "dark")
     lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
-    s.collision([((0, 0, -1.5), (6.4, 3.0, 26)), ((-9.4, 0, 7.5), (2.8, 2.8, 12)), ((9.4, 0, 7.5), (2.8, 2.8, 12))])
+    s.collision([((0, -0.2, -1.5), (8.2, 3.1, 26)), ((-9.4, 0, 7.5), (2.8, 2.8, 12)), ((9.4, 0, 7.5), (2.8, 2.8, 12))])
     s.lod = lod
 
 
 def miner(s: Ship):
     """Dachs (110 u): open collector maw between two work arms, ore silos aft."""
     detail = s.lod == "LOD0"
-    core = [(-33.0, 5.0, -2.5, 4.6, 1.2), (-27.0, 6.6, -3.5, 5.5, 1.4), (10.0, 6.6, -3.5, 5.5, 1.4),
-            (34.0, 7.0, -3.5, 5.0, 1.4), (47.0, 6.0, -2.5, 4.0, 1.2)]
-    body = s.loft("Core", core)
-    keel = s.loft("Keel", [(-24.0, 3.0, -4.6, -3.0, 0.6), (38.0, 3.8, -4.6, -3.0, 0.6)], "dark")
-    for berth in RIGS["miner"]["berths"]:
-        s.niche([body, keel], berth, SMALL_BOX, -4.55)
+    core = [(-31.6, 6.6, -2.9, 4.7, 1.2), (-27.0, 7.7, -3.5, 5.5, 1.4), (10.0, 7.7, -3.5, 5.5, 1.4),
+            (34.0, 7.7, -3.5, 5.0, 1.4), (47.0, 6.6, -2.5, 4.0, 1.2)]
+    s.loft("Core", core)
+    # The two container berths are sunk into the keel (ships/retrofit.py).
+    s.loft("Keel", [(-24.0, 4.0, -4.6, -3.5, 0.5), (34.0, 4.2, -4.6, -3.5, 0.5)], "dark")
     s.projectors("miner")
     for side in (-1, 1):
         cx = side * 11.8
@@ -383,7 +385,7 @@ def miner(s: Ship):
         s.loft("Arm", arm, "second")
         s.loft("ArmCap", [(-49.6, 2.1, -0.8, 3.2, 0.6, side * 11.2), (-44.0, 3.45, -1.6, 4.3, 0.9, side * 11.5)],
                "accent")
-        s.box("ArmStripe", (cx, 4.28, -27.0), (2.2, 0.18, 24.0), "accent")
+        s.box("ArmStripe", (cx, 4.36, -27.0), (2.2, 0.18, 24.0), "accent")
         s.cyl("Emitter", (side * 11.2, 1.2, -50.2), 0.9, 2.0, "dark", radius_top=0.55)
         s.cyl("ToolSocket", (side * 11.22, 3.9, -47.08), 1.3, 1.35, "dark", axis="Y", segments=8)
         for z in (-27.0, -8.0, 24.0):
@@ -400,14 +402,15 @@ def miner(s: Ship):
             s.window_row(side * (11.8 + 4.06), y, -13.0, 6.0, side, skip=5)
     s.rcs((15.7, 1.0, -28.0), (14.6, -0.5, 30.0), 1.1)
     # Throat of the collector between the arms. The grate only frames the two
-    # mining drone hatches (ships/retrofit.py), so their way out stays clear.
-    s.box("MawBack", (0.0, 0.8, -32.4), (12.2, 5.0, 1.6), "dark")
-    for y in (-1.45, 3.05):
-        s.box("MawGrate", (0.0, y, -33.4), (12.8, 0.5, 0.7), "accent")
-    for x in (-6.2, 0.0, 6.2):
-        s.box("MawPost", (x, 0.8, -33.4), (0.36, 4.0, 0.7), "accent")
-    s.box("Gantry", (0.0, 4.9, -33.6), (16.0, 1.4, 2.6), "second")
-    s.cyl("GantrySocket", (0.0, 5.68, -33.88), 1.3, 0.16, "dark", axis="Y", segments=8)
+    # stacked mining drone hatches (ships/retrofit.py); their door halves slide
+    # sideways over the free face.
+    s.box("MawBack", (0.0, 0.9, -32.4), (13.6, 7.7, 1.6), "dark")
+    for y in (-2.75, 4.55):
+        s.box("MawGrate", (0.0, y, -33.4), (13.8, 0.5, 0.7), "accent")
+    for x in (-6.3, 6.3):
+        s.box("MawPost", (x, 0.9, -33.4), (0.36, 6.8, 0.7), "accent")
+    s.box("Gantry", (0.0, 5.3, -33.6), (16.0, 1.3, 2.6), "second")
+    s.cyl("GantrySocket", (0.0, 6.03, -33.88), 1.3, 0.16, "dark", axis="Y", segments=8)
     # A small ship: one glazed, framed cockpit instead of a bridge deck.
     s.loft("CockpitBase", [(-16.0, 1.6, 5.3, 5.8, 0.15), (-14.0, 2.8, 5.3, 6.3, 0.3), (-8.0, 2.8, 5.3, 6.3, 0.3),
                            (-6.6, 2.0, 5.3, 6.0, 0.2)], "dark")
@@ -422,10 +425,9 @@ def miner(s: Ship):
     s.cyl("AftTurretDeck", (0.0, 8.07, 20.9), 3.2, 0.36, "dark", axis="Y")
     for side in (-1, 1):
         s.window_row(side * 4.67, 6.4, 16.8, 26.4, side)
-        s.box("CapsuleBay", (side * 3.2, 5.52, 4.0), (4.8, 0.14, 7.6), "dark")
     if detail:
         for side in (-1, 1):
-            s.between("OreFeed", (side * 5.0, 5.9, -2.0), (side * 9.5, 7.6, 14.0), 0.7, "second")
+            s.between("OreFeed", (side * 6.9, 5.9, -2.0), (side * 9.5, 7.6, 14.0), 0.7, "second")
             s.between("Pipe", (side * 6.9, 2.4, -20.0), (side * 6.9, 2.4, 33.0), 0.45)
             s.between("Mast", (side * 3.2, 9.2, -7.5), (side * 3.2, 13.5, -5.5), 0.14)
             s.box("Lamp", (side * 11.2, 3.35, -46.6), (0.9, 0.35, 0.5), "window")
@@ -438,7 +440,7 @@ def miner(s: Ship):
             for z in (38.0, 41.0, 44.0):
                 s.box("Radiator", (0.0 + side * 3.0, 4.75 - (z - 38.0) * 0.1, z), (3.6, 0.5, 1.6), "dark")
     lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
-    s.collision([((0, 1, 7), (14, 10, 80)), ((-11.8, 2, -3), (8.5, 8, 93)), ((11.8, 2, -3), (8.5, 8, 93))])
+    s.collision([((0, 1, 7), (15.4, 10, 80)), ((-11.8, 2, -3), (8.5, 8, 93)), ((11.8, 2, -3), (8.5, 8, 93))])
     s.lod = lod
 
 
@@ -525,7 +527,8 @@ def small_container(s: Ship):
 
 
 def hauler(s: Ship):
-    """Holk (172 u): command block, slim spine, six jettisonable containers."""
+    """Holk (172 u): command block, broad cargo hull with six containers sunk
+    into its flanks (ships/retrofit.py)."""
     detail = s.lod == "LOD0"
     bow = [(-86.0, 3.0, -3.0, 2.0, 1.0), (-72.0, 11.0, -7.0, 8.0, 2.5), (-60.0, 15.0, -8.4, 12.4, 3.0),
            (-44.0, 15.0, -8.4, 12.4, 3.0), (-38.0, 10.0, -7.0, 10.0, 2.0)]
@@ -535,8 +538,9 @@ def hauler(s: Ship):
     for y in (-4.5, -4.5 + DECK, -4.5 + 2 * DECK, -4.5 + 3 * DECK, -4.5 + 4 * DECK):
         s.windows_on_loft(bow, y, -72.0, -41.0, keep_clear=(-52.0, 2.6, 4.2))
     # A single-deck bridge: small against the hull, which is the point.
-    s.loft("Brow", [(-64.0, 7.0, 11.8, 12.8, 0.3), (-58.0, 12.8, 11.8, 13.2, 0.4), (-46.0, 12.8, 11.8, 13.2, 0.4),
-                    (-42.0, 8.0, 11.8, 12.6, 0.3)], "second")
+    # Wide enough to take the two capsule berths (ships/retrofit.py).
+    s.loft("Brow", [(-64.0, 7.0, 10.8, 12.8, 0.3), (-60.0, 12.0, 12.4, 13.2, 0.4), (-58.0, 13.9, 12.4, 13.2, 0.4),
+                    (-45.0, 13.9, 12.4, 13.2, 0.4), (-42.0, 9.0, 11.8, 12.6, 0.3)], "second")
     # Panorama bridge: one glazed deck, five slanted panes, small against the hull.
     s.loft("BridgeGlass", [(-58.0, 4.6, 12.9, 13.2, 0.1), (-55.5, 5.5, 12.9, 14.7, 0.15),
                            (-52.6, 5.5, 12.9, 14.7, 0.15)], "canopy")
@@ -549,33 +553,26 @@ def hauler(s: Ship):
         for side in (-1, 1):
             s.box("SideMullion", (side * 5.52, 13.8, -54.2), (0.12, 1.8, 0.25), "dark")
     for side in (-1, 1):
-        s.box("CapsuleBay", (side * 9.6, 13.25, -51.0), (6.0, 0.14, 10.0), "dark")
         s.box("BowStripe", (side * 15.06, 9.4, -52.0), (0.2, 1.4, 16.0), "accent")
-    # Spine.
-    spine = [(-40.0, 8.0, -6.0, 10.0, 2.0), (50.0, 8.0, -6.0, 10.0, 2.0)]
-    s.loft("Spine", spine, "second")
-    s.loft("SpineDeck", [(-38.0, 4.5, 9.4, 12.6, 1.0), (48.0, 4.5, 9.4, 12.6, 1.0)])
+    # Cargo hull: reactor, tanks and decks between the two rows of berths.
+    s.loft("Spine", [(-40.0, 15.0, -8.5, 10.6, 1.4), (-37.5, 18.4, -8.5, 10.6, 1.4),
+                     (44.0, 18.4, -8.5, 10.6, 1.4), (48.0, 14.0, -8.5, 10.6, 1.4)], "second")
+    s.loft("SpineDeck", [(-38.0, 4.5, 9.4, 12.6, 1.0), (48.1, 4.5, 9.4, 12.6, 1.0)])
     s.cyl("DorsalTurretDeck", (0.0, 12.86, 23.4), 3.8, 0.54, "dark", axis="Y")
     for side in (-1, 1):
-        for y in (-1.0, 2.0, 5.0):
-            s.window_row(side * 8.06, y, -36.0, 46.0, side, skip=3)
+        s.box("SpineStripe", (side * 14.0, 10.62, 3.2), (1.0, 0.12, 76.0), "accent")
         s.between("SpinePipe", (side * 5.6, 10.8, -37.0), (side * 5.6, 10.8, 47.0), 0.7)
-        # Mounting clamps stay on the hull; the containers are separate assets.
-        for z in CONTAINER_Z:
-            for strut in (-6.0, 6.0):
-                s.box("Clamp", (side * 9.4, 1.0, z + strut), (3.0, 1.6, 1.8), "dark")
-        # Frame: two strips and four ribs cover two thirds of each container.
-        for y, h in ((8.2, 1.2), (-5.9, 1.2)):
-            s.box("BayStrip", (side * 13.1, y, 3.5), (10.2, h, 83.0), "second")
-            s.box("BayLip", (side * 18.35, y, 3.5), (0.35, h * 0.6, 83.0), "accent")
-        for z, depth in ((-37.2, 1.7), (-10.5, 2.4), (16.5, 2.4), (43.8, 2.4)):
-            s.box("BayRib", (side * 13.1, 1.15, z), (10.2, 13.0, depth), "second")
+        # Deck windows on the walls between the berths.
+        if s.lod != "LOD2":
+            for z in (-10.5, 16.5):
+                for y in (-3.0, 0.0, 3.0, 6.0):
+                    s.window(side * 18.46, y, z, side)
         # Side defence turrets sit on the command block, never on cargo.
         s.cyl("SideTurretRing", (side * 15.2, 2.6, -52.0), 3.0, 0.6, "dark", axis="X")
     s.rcs((15.2, -2.0, -58.0), (14.2, -2.0, 70.0), 1.6)
     s.projectors("hauler")
     # Engine block and the separated nacelles.
-    stern = [(48.0, 9.0, -7.0, 10.0, 2.0), (56.0, 14.0, -8.8, 11.0, 3.0), (76.0, 14.0, -8.8, 11.0, 3.0),
+    stern = [(48.0, 9.0, -7.0, 10.0, 2.0), (54.0, 14.0, -8.8, 11.0, 3.0), (76.0, 14.0, -8.8, 11.0, 3.0),
              (84.0, 10.0, -6.0, 8.0, 2.0)]
     s.loft("EngineBlock", stern)
     # No row above y=0: the drone hatches sit there (ships/retrofit.py).
@@ -600,108 +597,117 @@ def hauler(s: Ship):
             for z in (58.0, 63.0, 68.0, 73.0):
                 s.box("Radiator", (side * 8.0, 11.3, z), (7.0, 0.7, 2.6), "dark")
     lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
-    s.collision([((0, 2, -62), (30, 22, 48)), ((0, 2, 5), (18, 18, 90)), ((0, 3, 66), (60, 24, 40))])
+    s.collision([((0, 2, -62), (30, 22, 48)), ((0, 1.2, 3), (36.8, 19, 84)), ((0, 3, 66), (60, 24, 40))])
     s.lod = lod
 
 
 def blast_door(s: Ship):
-    """Armoured deck leaf, 7.75 u wide and 38.4 u long; four of them close the dock."""
-    s.box("Slab", (0.0, 0.0, 0.0), (7.75, 0.7, 38.4), "dark")
+    """Armoured deck leaf, 9 u wide and 70.4 u long; four of them close a
+    deck bay of ships/common.DECK_BAY."""
+    s.box("Slab", (0.0, 0.0, 0.0), (9.0, 0.7, 70.4), "dark")
     if s.lod == "LOD2":
         return
-    for z in (-12.8, 0.0, 12.8):
-        s.box("Plate", (0.0, 0.42, z), (5.6, 0.18, 11.4), "second")
-    for x in (-3.4, 3.4):
-        s.box("Seam", (x, 0.44, 0.0), (0.55, 0.2, 37.6), "accent")
+    for z in (-28.0, -14.0, 0.0, 14.0, 28.0):
+        s.box("Plate", (0.0, 0.42, z), (6.6, 0.18, 12.2), "second")
+    for x in (-4.0, 4.0):
+        s.box("Seam", (x, 0.44, 0.0), (0.55, 0.2, 69.6), "accent")
     if s.lod == "LOD0":
-        for z in (-17.6, -6.4, 6.4, 17.6):
-            s.box("Latch", (0.0, 0.5, z), (2.6, 0.22, 0.6), "hull")
-    s.collision([((0, 0, 0), (7.75, 0.9, 38.4))])
+        for z in (-21.0, -7.0, 7.0, 21.0):
+            s.box("Latch", (0.0, 0.5, z), (3.0, 0.22, 0.6), "hull")
+    s.collision([((0, 0, 0), (9.0, 0.9, 70.4))])
+
+
+# Amboss: hull top, bay deck (top of the bay), centre of the bay along z.
+# The deck sits 0.05 proud of the hull, so their faces do not flicker.
+WERFT_TOP, WERFT_DECK, WERFT_BAY_Z = 8.95, 9.0, -5.0
+# (z, half_width, y_bottom, y_top, bottom chamfer, top chamfer)
+WERFT_HULL = [
+    (-87.0, 1.5, -2.5, 1.0, 0.6, 0.6), (-74.0, 11.0, -9.0, 5.0, 3.5, 2.0),
+    (-60.0, 22.0, -15.0, 8.5, 5.5, 2.0), (-46.0, 29.0, -18.0, WERFT_TOP, 6.0, 2.0),
+    (34.0, 29.0, -18.0, WERFT_TOP, 6.0, 2.0), (46.0, 25.0, -16.0, WERFT_TOP, 6.0, 2.0),
+    (62.0, 18.0, -11.0, WERFT_TOP, 5.0, 2.0), (77.0, 10.0, -6.0, 6.0, 3.5, 2.0),
+]
+
+
+def octagon_loft(s: Ship, name, sections, paint="hull"):
+    """Like ``Ship.loft`` with separate bottom and top chamfers, so the deck
+    stays flat almost up to the flanks."""
+    vertices, faces = [], []
+    for z, x, low, high, under, over in sections:
+        under, over = min(under, x * 0.45), min(over, x * 0.45)
+        vertices += [(px, py, z) for px, py in (
+            (-x + under, low), (x - under, low), (x, low + under), (x, high - over),
+            (x - over, high), (-x + over, high), (-x, high - over), (-x, low + under))]
+    faces.append(tuple(range(7, -1, -1)))
+    for ring in range(len(sections) - 1):
+        first = ring * 8
+        for index in range(8):
+            after = (index + 1) % 8
+            faces.append((first + index, first + after, first + 8 + after, first + 8 + index))
+    faces.append(tuple(range(len(vertices) - 8, len(vertices))))
+    return s.mesh(name, vertices, faces, paint)
 
 
 def werft(s: Ship):
-    """Amboss (168 u): slender dock ship, two bays for small craft in a row,
-    both opening upwards."""
+    """Amboss (169 u): broad dock ship with one deck bay for any craft with
+    landing gear and four large containers in two rows under the belly."""
+    common = importlib.import_module("ships.common")
     detail = s.lod == "LOD0"
-    # Each bay (x +-15.5, y -5..5, 38 u long) is the gap between floor and
-    # walls; the deck leaves slide out onto the shoulders.  Mirrored in
-    # crates/game/src/hangar.rs.
-    bays = (-26.0, 16.0)
-    nose = [(-87.0, 1.2, -1.6, 0.6, 0.5), (-75.0, 8.0, -5.0, 3.0, 2.6), (-59.0, 17.0, -8.0, 4.8, 4.5),
-            (-45.0, 23.0, -8.6, 5.0, 4.0)]
-    stern = [(35.0, 23.0, -8.6, 5.0, 4.0), (47.0, 19.0, -8.6, 8.0, 5.0), (65.0, 13.0, -6.6, 7.6, 4.5),
-             (77.0, 8.0, -3.6, 4.6, 3.0)]
-    s.loft("Nose", nose)
-    s.loft("Stern", stern)
-    s.loft("Midship", [(-7.0, 23.0, -8.6, 4.9, 4.0), (-3.0, 23.0, -8.6, 4.9, 4.0)])
-    for c in bays:
-        ends = (c - 19.0, c + 19.0)
-        s.loft("BayFloor", [(z, 18.0, -9.2, -5.0, 3.6) for z in ends], "second")
-        for side in (-1, 1):
-            s.box("BayWall", (side * 17.0, -1.6, c), (3.0, 13.2, 38.0), "second")
-            s.loft("Shoulder", [(z, 2.8, -8.4, 4.9, 2.6, side * 20.4) for z in ends])
-            s.window_row(side * 23.26, -1.6, c - 15.0, c + 15.0, side, skip=4)
-        # Door tracks bridging the shoulders at both ends of the bay.
-        for z in (c - 19.9, c + 19.9):
-            s.box("Track", (0.0, 4.9, z), (46.6, 0.7, 1.4), "dark")
-        s.box("RimFront", (0.0, 4.4, c - 19.1), (31.0, 1.0, 0.4), "accent")
-        s.box("RimBack", (0.0, 4.4, c + 19.1), (31.0, 1.0, 0.4), "accent")
-        if s.lod != "LOD2":
-            for side in (-1, 1):
-                s.box("GuideStripe", (side * 13.6, -4.9, c), (0.5, 0.12, 34.0), "accent")
-                for z in (-15.0, -5.0, 5.0, 15.0):
-                    s.box("BayLamp", (side * 15.42, 1.0, c + z), (0.2, 0.6, 3.0), "window")
-                    s.box("FloorLamp", (side * 9.0, -4.88, c + z), (0.8, 0.12, 0.8), "window")
-            s.box("Cradle", (0.0, -4.6, c + 1.0), (9.0, 0.8, 12.0), "dark")
-    s.windows_on_loft(nose, -1.6, -61.0, -47.0, skip=4)
-    s.windows_on_loft(stern, -1.6, 37.0, 61.0, skip=4)
-    # Drone garages: the stern flanks taper, so two stepped sponsons per side give
-    # the hatches (ships/retrofit.py) a flat face above the nacelles, behind the doors.
-    for side in (-1, 1):
-        for z0, face in ((37.4, 22.0), (44.2, 20.2)):
-            s.loft("DroneBay", [(z, (face - 15.0) / 2, 1.6, 6.0, 0.3, side * (face + 15.0) / 2)
-                                for z in (z0, z0 + 6.0)], "second")
-    # Engines on swept pylons, fins along the stern.
-    for side in (-1, 1):
-        s.nacelle(side * 19.5, -1.0, 49.0, 81.0, 3.2)
-        s.plate("Pylon", [(side * 10.0, 47.0), (side * 19.0, 63.0), (side * 19.0, 71.0), (side * 10.0, 65.0)],
-                -1.0, 1.2, "second")
-        s.plate("Fin", [(side * 22.0, 25.0), (side * 30.0, 45.0), (side * 30.0, 49.0), (side * 21.0, 37.0)],
-                -3.0, 0.6, "accent")
-        s.plate("Canard", [(side * 8.0, -73.0), (side * 19.0, -59.0), (side * 19.0, -56.0), (side * 12.0, -61.0)],
-                -2.0, 0.6, "accent")
-        s.cyl("MainNozzle", (side * 4.0, 0.5, 77.6), 2.4, 1.6, "dark", radius_top=1.8)
-        s.cyl("MainGlow", (side * 4.0, 0.5, 78.6), 1.5, 0.3, "engine")
-        s.box("CapsuleBay", (side * 9.0, 8.02, 52.0), (5.0, 0.14, 8.2), "dark")
-        for z, y in ((-53.0, 4.9), (40.0, 6.1)):
-            s.cyl("ArmSocket", (side * 12.0, y, z), 1.6, 0.6, "dark", axis="Y", segments=8)
-    s.rcs((20.6, -1.6, -51.0), (21.0, -1.6, 40.0), 1.4)
-    for side in (-1, 1):
-        s.loft("BaySkirt", [(-19.0, 1.0, -13.0, -8.8, 0.3, side * 14.5), (-16.0, 1.1, -17.4, -8.8, 0.3, side * 14.5),
-                            (6.0, 1.1, -17.4, -8.8, 0.3, side * 14.5), (9.0, 1.0, -13.0, -8.8, 0.3, side * 14.5)],
-               "second")
-        s.box("BayLip", (side * 14.5, -17.5, -5.0), (1.2, 0.3, 21.0), "accent")
-    s.box("BayKeel", (0.0, -13.3, -5.0), (1.6, 8.6, 22.0), "second")
+    deck, z = WERFT_DECK, WERFT_BAY_Z
+    width, depth, length = common.DECK_BAY
+    floor, half = deck - depth, length / 2
+    octagon_loft(s, "Hull", WERFT_HULL)
+    # The slot for the bay; its floor and walls (deck_bay) hide the cut faces.
+    common.cut(s, (0.0, (floor - 2.5 + deck + 1.0) / 2, z), (width + 0.4, deck + 1.0 - floor + 2.5, length))
+    common.deck_bay(s, 0.0, deck, z)
     if s.lod != "LOD2":
-        for x in (-13.1, -1.1, 1.1, 13.1):
-            for z in (-12.0, 2.0):
-                s.box("BayClamp", (x, -12.8, z), (0.5, 7.4, 1.0), "dark")
+        # One pad for each of the two berths (crates/simulation/src/docking.rs).
+        for centre in (z - 17.5, z + 17.5):
+            s.box("Cradle", (0.0, floor + 0.2, centre), (9.0, 0.4, 14.0), "dark")
+            for side in (-1, 1):
+                for offset in (-9.0, 9.0):
+                    s.box("FloorLamp", (side * 9.0, floor + 0.08, centre + offset), (0.8, 0.14, 0.8), "window")
+    # Flanks: accent line under the deck, grey armour belt low on the sides.
+    for side in (-1, 1):
+        s.box("FlankStripe", (side * 29.02, 4.6, -6.0), (0.2, 1.0, 72.0), "accent")
+        s.box("Belt", (side * 28.98, -10.0, -6.0), (0.2, 3.6, 72.0), "second")
+        for y in (1.2, 2.8):
+            s.window_row(side * 29.06, y, -38.0, 30.0, side, skip=4)
+    bow = [(a, b, c, d, e) for a, b, c, d, e, _ in WERFT_HULL]
+    for y in (-8.0, -3.0, 1.0):
+        s.windows_on_loft(bow[:4], y, -58.0, -47.0, skip=4)
+    for y in (-3.0, 1.0):
+        s.windows_on_loft(bow[4:], y, 36.0, 60.0, skip=4)
+    # Engines on short pylons, fins behind them.
+    for side in (-1, 1):
+        s.nacelle(side * 25.0, -4.0, 47.0, 82.0, 4.0)
+        s.plate("Pylon", [(side * 14.0, 50.0), (side * 23.0, 58.0), (side * 23.0, 72.0), (side * 14.0, 66.0)],
+                -4.0, 1.6, "second")
+        s.plate("Fin", [(side * 28.0, 60.0), (side * 33.0, 76.0), (side * 33.0, 80.0), (side * 28.0, 78.0)],
+                -4.0, 0.6, "accent")
+        s.plate("Canard", [(side * 14.0, -70.0), (side * 30.0, -53.0), (side * 30.0, -50.0), (side * 22.0, -54.0)],
+                -3.0, 0.6, "accent")
+        s.cyl("MainNozzle", (side * 5.0, 0.0, 77.6), 2.8, 1.6, "dark", radius_top=2.1)
+        s.cyl("MainGlow", (side * 5.0, 0.0, 78.6), 1.8, 0.3, "engine")
+        s.cyl("ArmSocket", (side * 12.0, 8.75, -53.0), 1.6, 0.6, "dark", axis="Y", segments=8)
+        s.cyl("ArmSocket", (side * 12.0, 9.1, 39.0), 1.6, 0.6, "dark", axis="Y", segments=8)
+    s.rcs((26.9, -4.0, -51.0), (27.4, -4.0, 40.0), 1.4)
     s.projectors("amboss")
     # Low, streamlined control deck on the stern.
-    s.loft("DeckBase", [(39.0, 3.4, 5.6, 8.6, 0.6), (45.0, 5.0, 6.6, 9.2, 0.8), (57.0, 3.4, 6.6, 8.8, 0.8)],
+    s.loft("DeckBase", [(37.0, 3.4, 8.7, 11.4, 0.6), (43.0, 5.0, 8.7, 12.4, 0.8), (57.0, 3.4, 8.7, 11.8, 0.8)],
            "second")
-    s.loft("DeckGlass", [(40.6, 2.4, 8.0, 8.6, 0.2), (44.0, 3.4, 8.6, 10.8, 1.0), (48.0, 3.4, 8.6, 10.8, 1.0)],
+    s.loft("DeckGlass", [(38.6, 2.4, 11.0, 11.6, 0.2), (42.0, 3.4, 11.8, 14.0, 1.0), (46.0, 3.4, 11.8, 14.0, 1.0)],
            "canopy")
-    s.loft("DeckAft", [(48.0, 3.4, 8.6, 10.9, 1.0), (54.0, 2.2, 8.4, 9.8, 0.6), (59.0, 1.0, 7.8, 8.6, 0.3)])
-    s.cyl("TurretDeck", (0.0, 5.0, -57.0), 3.0, 0.4, "dark", axis="Y")
-    s.cyl("TurretDeck", (0.0, 7.7, 64.0), 3.0, 0.5, "dark", axis="Y")
+    s.loft("DeckAft", [(46.0, 3.4, 11.8, 14.1, 1.0), (52.0, 2.2, 11.4, 13.0, 0.6), (58.0, 1.0, 10.6, 11.6, 0.3)])
+    s.cyl("TurretDeck", (0.0, 8.75, -57.0), 3.0, 0.4, "dark", axis="Y")
+    s.cyl("TurretDeck", (0.0, 8.2, 66.0), 3.0, 0.5, "dark", axis="Y")
     if detail:
         for side in (-1, 1):
-            s.between("Mast", (side * 2.0, 10.6, 49.0), (side * 2.6, 15.0, 54.0), 0.16)
+            s.between("Mast", (side * 2.0, 13.8, 47.0), (side * 2.6, 18.5, 52.0), 0.16)
     lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
-    s.collision([((0, -1.5, -66), (30, 12, 42)), ((-19.5, -1.5, -5), (7.6, 14, 80)),
-                 ((19.5, -1.5, -5), (7.6, 14, 80)), ((0, -7, -5), (31, 4, 80)), ((0, -1.5, -5), (38, 13, 4)),
-                 ((0, 0, 56), (44, 16, 42))])
+    s.collision([((0, -5, -66), (34, 22, 40)), ((-23.5, -4.5, -5), (11, 27, 82)),
+                 ((23.5, -4.5, -5), (11, 27, 82)), ((0, -12.5, -5), (36, 11, 82)),
+                 ((0, -3, 57), (48, 22, 42))])
     s.lod = lod
 
 

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.31.kleinschuerfer.blend",
-    "sha256": "41f9cccbc98d55be243d4343c26ce3facecb9421794daa239934fa0e523fb06d"
+    "sha256": "b8364a0d3c3f3d2ece764df40cf94924cc2b983f56ade3d090cf159790c63734"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 2374,
+      "triangles": 2868,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -8.020000457763672,
-          -2.640000104904175,
-          -15.0
+          -9.440000534057617,
+          -3.240000009536743,
+          -15.199999809265137
         ],
         "max": [
-          9.579999923706055,
-          4.832039833068848,
-          15.0
+          9.440000534057617,
+          6.0,
+          16.0
         ]
       }
     },
     "LOD1": {
-      "triangles": 1146,
+      "triangles": 1596,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,33 +43,33 @@
       ],
       "bounds": {
         "min": [
-          -7.749371528625488,
-          -2.640000104904175,
-          -15.0
+          -9.440000534057617,
+          -3.240000009536743,
+          -15.199999809265137
         ],
         "max": [
-          9.579999923706055,
-          4.599999904632568,
-          15.0
+          9.440000534057617,
+          6.0,
+          16.0
         ]
       }
     },
     "LOD2": {
-      "triangles": 548,
+      "triangles": 640,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -7.645448207855225,
-          -2.640000104904175,
-          -14.199999809265137
+          -9.440000534057617,
+          -3.240000009536743,
+          -14.5
         ],
         "max": [
-          9.579999923706055,
-          4.400000095367432,
-          15.0
+          9.440000534057617,
+          5.800000190734863,
+          16.0
         ]
       }
     }
@@ -77,41 +77,41 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.31.kleinschuerfer.lod0.glb",
-      "bytes": 330380,
-      "sha256": "5b0925b7c54d14a36bc39e2efbe46040c7399ee26589c7d0826202e5da4ee16a"
+      "bytes": 397236,
+      "sha256": "337197a56ff5e4739c2772f3f9d0e973c9602852653797dfd95ee6ba16776563"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.31.kleinschuerfer.lod1.glb",
-      "bytes": 162512,
-      "sha256": "3ca752d932aefdc6900ccae089d46d8af98fc95afcfdfb470123b1f04c10780c"
+      "bytes": 223708,
+      "sha256": "ddf64f73e6422769bce459f6b6e622d795e727ad3d925f0ff663ce548e2dd567"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.31.kleinschuerfer.lod2.glb",
-      "bytes": 80244,
-      "sha256": "94ff721e2a5ffa6f4f38effa145b29156deb9c7d38f5aa16a43f97880350feab"
+      "bytes": 92940,
+      "sha256": "7314959501129ac381507061287b214d7c33a038f72033e4b00902dd7324687b"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.31.kleinschuerfer_collision.glb",
-      "bytes": 4744,
-      "sha256": "8e1ae8ab3d975b383cae828e3408215d51b13f2784f07c829d7ede7cd3408994"
+      "bytes": 5776,
+      "sha256": "8b1924c20bfd2f10f80687aa243cf982acc19370c33ab5ff25f4ac88cefec9a3"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.concept.31.kleinschuerfer.three_quarter.png",
-      "sha256": "10de95bce7c57155c1e99e6770b1cb59dfb8eacf92b60ab8366c2c8553bd0d38"
+      "sha256": "a3ca72706da7996d0c8c48fbd04edfd0d4f2e93919abe4f04800eb7146f8ead7"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.31.kleinschuerfer.chase.png",
-      "sha256": "412a1e4e5b1610e6ae38f065389e0dcd757123ec95ce5587e697cb92ca6867e9"
+      "sha256": "c411910f8ad73e119049528d6bff84d1ebd0cefe681c1c04f59f532267dba3e2"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.31.kleinschuerfer.top.png",
-      "sha256": "9b770502f32b5fc079a5cd29b8996f0f22b3f70cfb0bfda0d6d3f92ee79d8052"
+      "sha256": "68dc2193755e680b6f21f8ca6b3658061cdb25090a0f5b2dae60d11a6c40ab5c"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.31.kleinschuerfer.side.png",
-      "sha256": "23458b959127d7fa9e60b1ed72d7a641bb7e53b648132a577e27b858e931b007"
+      "sha256": "5a15174850f60d40fb68b84f7ebe0a800a92558d0265f94a1b202259650e586c"
     }
   ],
   "verification": {

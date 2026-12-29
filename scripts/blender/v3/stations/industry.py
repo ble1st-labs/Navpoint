@@ -156,7 +156,7 @@ def hull(s):
             hx, low, high, chamfer = section(at)
             sections.append((at, hx + 1.5, low - 1.5, high + 1.5, chamfer + 0.7))
         rib = s.loft("Rib", sections, "accent")
-        if z < FACE + common.GATE_DEPTH + common.GATE_BACK:
+        if z < FACE + common.DESIGN_DEPTH + common.GATE_BACK:
             parts.append(rib)
     common.carve_gate(s, LAYOUT, *parts)
     # Fairings the quay wings grow out of.

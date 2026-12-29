@@ -94,15 +94,15 @@ pub const EXHIBITS: &[Exhibit] = &[
     Exhibit::new("cargo.container.m2.light", "Container hell", "Container", "m2_ships/cargo.container.m2.light.lod0.glb", [0.0, 1.2, 0.0], 24.0),
     Exhibit::new("cargo.container.m2.rust", "Container Rost", "Container", "m2_ships/cargo.container.m2.rust.lod0.glb", [0.0, 1.2, 0.0], 24.0),
     Exhibit::new("cargo.container.v3.small", "Container klein", "Container", "m2_ships/cargo.container.v3.small.lod0.glb", [0.0, 0.0, 0.0], 8.0),
-    Exhibit::new("part.v3.blast_door", "Panzertor", "Bauteil", "construction_ships/part.v3.blast_door.lod0.glb", [0.0, 0.1, 0.0], 38.4),
+    Exhibit::new("part.v3.blast_door", "Panzertor", "Bauteil", "construction_ships/part.v3.blast_door.lod0.glb", [0.0, 0.0, 0.0], 70.4),
     Exhibit::new("drone.v3.guard", "Waechterdrohne", "Drohne", "drones/drone.v3.guard.lod0.glb", [0.0, 0.1, 0.0], 5.0),
     Exhibit::new("drone.v3.grab", "Greiferdrohne", "Drohne", "drones/drone.v3.grab.lod0.glb", [0.0, 0.0, 0.1], 4.8),
     Exhibit::new("drone.v3.mine", "Bergbaudrohne", "Drohne", "drones/drone.v3.mine.lod0.glb", [0.0, 0.0, 0.0], 5.0),
     Exhibit::new("drone.v3.mend", "Reparaturdrohne", "Drohne", "drones/drone.v3.mend.lod0.glb", [0.0, 0.0, -0.1], 4.9),
     Exhibit::new("part.v3.gear_strut", "Landebein-Strebe", "Bauteil", "parts/part.v3.gear_strut.lod0.glb", [0.0, -0.5, 0.0], 1.0),
     Exhibit::new("part.v3.gear_foot", "Fussteller", "Bauteil", "parts/part.v3.gear_foot.lod0.glb", [0.0, -0.15, 0.0], 1.8),
-    Exhibit::new("part.v3.drone_hatch", "Drohnenklappe", "Bauteil", "parts/part.v3.drone_hatch.lod0.glb", [0.0, 0.0, 0.0], 5.0),
-    Exhibit::new("part.v3.bay_leaf_flank", "Flankentor", "Bauteil", "parts/part.v3.bay_leaf_flank.lod0.glb", [0.0, 0.0, 0.0], 31.0),
+    Exhibit::new("part.v3.drone_hatch", "Drohnenklappe", "Bauteil", "parts/part.v3.drone_hatch.lod0.glb", [0.0, 0.0, 0.0], 3.0),
+    Exhibit::new("part.v3.bay_leaf_flank", "Flankentor", "Bauteil", "parts/part.v3.bay_leaf_flank.lod0.glb", [0.0, 0.0, 0.0], 70.4),
 ];
 
 /// Root entity of the exhibit shown in the viewer.

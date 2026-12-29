@@ -195,6 +195,10 @@ fn detour(hull: &[LocalAabb], from: Vec3, goal: Vec3, margin: f32) -> Option<Vec
         };
         nodes.push(Vec3::new(pick(0), pick(1), pick(2)));
     }
+    // Die Lotpunkte des Starts wandern mit dem Schiff.  Sie dienen deshalb nur
+    // als erster Schritt; sonst entstehen Wege, die nach einem Takt wieder
+    // verschwinden, und das Schiff pendelt.
+    let moving = nodes.len()..nodes.len() + 6;
     for point in [from, goal] {
         for axis in 0..3 {
             for side in [low, high] {
@@ -219,7 +223,11 @@ fn detour(hull: &[LocalAabb], from: Vec3, goal: Vec3, margin: f32) -> Option<Vec
         done[here] = true;
         for next in 0..nodes.len() {
             let total = length[here] + nodes[here].distance(nodes[next]);
-            if !done[next] && total < length[next] && sees(nodes[here], nodes[next]) {
+            if !done[next]
+                && (here == 0 || !moving.contains(&next))
+                && total < length[next]
+                && sees(nodes[here], nodes[next])
+            {
                 length[next] = total;
                 previous[next] = here;
             }

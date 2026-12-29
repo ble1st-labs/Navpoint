@@ -4,7 +4,7 @@
 
 Sources are ``LAYOUT`` of every ``ships/<stem>.py``, ``LAYOUTS`` of
 ``ships/retrofit.py``, the model bounds in ``assets/manifest.d/v3_ships`` and
-the released LOD0 GLBs (to find the way each drone hatch cover can slide).
+the released LOD0 GLBs (to find the way the leaves of each drone hatch part).
 Plain Python, no bpy.
 """
 from __future__ import annotations
@@ -23,6 +23,8 @@ MANIFESTS = ROOT / "assets/manifest.d/v3_ships"
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE))
+
+from ships import common  # noqa: E402
 
 # Ships built in build_ships.py: retrofit key, asset id, runtime folder.
 BUILT = (("scout", "ship.m2.scout", "scout_capsule"),
@@ -136,36 +138,52 @@ def overlaps(triangle, low, high):
     return True
 
 
-def slide_direction(mesh, at, out):
-    """Way the cover can slide along the hull: nothing in the way and hull
-    underneath.  ``(0, 0, 0)``: nowhere, the game rolls the cover up instead."""
+def hatch_size(out):
+    """Extent of the closed leaves over a face with normal ``out``."""
+    width, height = common.HATCH
+    if out[0]:
+        return [0.25, height, width]
+    if out[2]:
+        return [width, height, 0.25]
+    return [width, 0.25, width]
+
+
+def leaf_has_room(mesh, at, out, axis, sign):
+    """Whether the leaf on side ``sign`` of ``axis`` can slide off the opening:
+    nothing in the way and hull underneath."""
     normal = next(i for i in range(3) if out[i])
-    # Extent of the closed cover, as in ships/common.py::hatch_size.
-    size = {0: [0.25, 3.0, 5.0], 1: [5.0, 0.25, 5.0], 2: [5.0, 3.0, 0.25]}[normal]
-    best, best_support = (0, 0, 0), 9  # at least 10 of 25 samples on the hull
-    for axis, sign in ((1, 1), (2, 1), (2, -1), (1, -1), (0, 1), (0, -1)):
-        if axis == normal:
-            continue
-        centre = [at[i] + out[i] * 0.45 for i in range(3)]
-        centre[axis] += sign * (size[axis] + 0.4)
-        low = [centre[i] - size[i] / 2 for i in range(3)]
-        high = [centre[i] + size[i] / 2 for i in range(3)]
-        if any(overlaps(t, low, high) for t in mesh):
-            continue
-        first, second = [i for i in range(3) if i != normal]
-        support = 0
-        for u in range(5):
-            for v in range(5):
-                probe_low, probe_high = [0.0] * 3, [0.0] * 3
-                for i, step in ((first, u), (second, v)):
-                    p = low[i] + (step + 0.5) / 5 * (high[i] - low[i])
-                    probe_low[i], probe_high[i] = p - 0.05, p + 0.05
-                probe_low[normal] = at[normal] - (0.6 if out[normal] > 0 else 0.2)
-                probe_high[normal] = at[normal] + (0.2 if out[normal] > 0 else 0.6)
-                support += any(overlaps(t, probe_low, probe_high) for t in mesh)
-        if support > best_support:
-            best, best_support = tuple(sign if i == axis else 0 for i in range(3)), support
-    return best
+    size = hatch_size(out)
+    half = size[axis] / 2
+    size[axis] = half
+    centre = [at[i] + out[i] * 0.45 for i in range(3)]
+    centre[axis] += sign * (1.5 * half + 0.2)
+    low = [centre[i] - size[i] / 2 for i in range(3)]
+    high = [centre[i] + size[i] / 2 for i in range(3)]
+    if any(overlaps(t, low, high) for t in mesh):
+        return False
+    first, second = [i for i in range(3) if i != normal]
+    support = 0
+    for u in range(5):
+        for v in range(5):
+            probe_low, probe_high = [0.0] * 3, [0.0] * 3
+            for i, step in ((first, u), (second, v)):
+                p = low[i] + (step + 0.5) / 5 * (high[i] - low[i])
+                probe_low[i], probe_high[i] = p - 0.05, p + 0.05
+            probe_low[normal] = at[normal] - (0.6 if out[normal] > 0 else 0.2)
+            probe_high[normal] = at[normal] + (0.2 if out[normal] > 0 else 0.6)
+            support += any(overlaps(t, probe_low, probe_high) for t in mesh)
+    return support >= 10  # of 25 samples
+
+
+def leaf_parting(mesh, at, out):
+    """Axis the two leaves part along and whether they have to squeeze into the
+    frame.  Sideways first (deck hatches: across the ship), else the other
+    axis of the face."""
+    axes = {0: (2, 1), 1: (0, 2), 2: (0, 1)}[next(i for i in range(3) if out[i])]
+    for axis in axes:
+        if all(leaf_has_room(mesh, at, out, axis, sign) for sign in (-1, 1)):
+            return tuple(int(i == axis) for i in range(3)), False
+    return tuple(int(i == axes[0]) for i in range(3)), True
 
 
 # --------------------------------------------------------------------------- output
@@ -224,9 +242,15 @@ def layout_entry(ship):
     for spec in layout.get("drones", ()):
         if mesh is None:
             mesh = triangles(RUNTIME / ship["folder"] / f"{ship['id']}.lod0.glb")
-        slide = slide_direction(mesh, spec["at"], spec["out"])
+        split, squeeze = leaf_parting(mesh, spec["at"], spec["out"])
         hatches.append(f"DroneHatch {{ kind: DroneKind::{spec['kind'].title()}, at: {vec3(spec['at'])}, "
-                       f"out: {vec3(spec['out'])}, slide: {vec3(slide)} }}")
+                       f"out: {vec3(spec['out'])}, split: {vec3(split)}, squeeze: {str(squeeze).lower()} }}")
+    containers = [f"ContainerBerth {{ large: {str(spec['size'][2] > 10).lower()}, "
+                  f"centre: {vec3(spec['centre'])}, out: {vec3(spec['out'])} }}"
+                  for spec in layout.get("containers", ())]
+    capsules = [f"CapsuleBerth {{ large: {str(spec['size'] == 'large').lower()}, "
+                f"centre: {vec3(spec['centre'])}, out: {vec3(spec['out'])} }}"
+                for spec in layout.get("capsules", ())]
     bays = []
     for spec in layout.get("bays", ()):
         if spec["type"] == "deck":
@@ -245,6 +269,8 @@ def layout_entry(ship):
             f"        gear: {slice_of([vec3(p) for p in layout.get('gear', ())])},\n"
             f"        ground: {number(layout.get('ground', 0.0))},\n"
             f"        bays: {lines_of(bays, 8)},\n"
+            f"        containers: {lines_of(containers, 8)},\n"
+            f"        capsules: {lines_of(capsules, 8)},\n"
             f"        rcs: {rcs},\n"
             f"        mains: {slice_of([vec3(p) for p in ship['mains']])},\n"
             f"    }},\n")
@@ -274,7 +300,8 @@ def main():
     text = ("//! Generated by `scripts/blender/v3/export_ship_layouts.py`; do not edit.\n\n"
             "use bevy::math::{Quat, Vec3};\n\n"
             "use crate::fleet_manifest_data::{FleetHardpointMount, FleetShipAssetSpec};\n"
-            "use crate::ship_layouts::{Bay, DroneHatch, DroneKind, Rcs, ShipLayout};\n\n"
+            "use crate::ship_layouts::{\n"
+            "    Bay, CapsuleBerth, ContainerBerth, DroneHatch, DroneKind, Rcs, ShipLayout,\n};\n\n"
             "/// Every v3 ship, sorted by asset id.\n"
             "#[rustfmt::skip]\n"
             "pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[\n"

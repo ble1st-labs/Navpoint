@@ -82,13 +82,13 @@ def section(z):
 def hull_slices():
     """Hit boxes following the octagonal plan; in the bow they leave the gate
     block free and only cover what lies above, below and beside it."""
-    cuts = (GATE_FACE + 0.6, -60.0, -46.0, GATE_FACE + common.GATE_DEPTH + common.GATE_BACK, 12.0, 26.0, STERN_Z)
+    cuts = (GATE_FACE + 0.6, -60.0, -46.0, GATE_FACE + common.DESIGN_DEPTH + common.GATE_BACK, 12.0, 26.0, STERN_Z)
     boxes = []
     for z0, z1 in zip(cuts, cuts[1:]):
         hx, hy, chamfer = (round(value, 1) for value in section((z0 + z1) / 2.0))
         inner, low = round(hx - 0.7 * chamfer, 1), round(hy - 0.7 * chamfer, 1)
-        if z1 <= GATE_FACE + common.GATE_DEPTH + common.GATE_BACK:
-            rise, half = common.GATE_RISE, common.GATE_HALF
+        if z1 <= GATE_FACE + common.DESIGN_DEPTH + common.GATE_BACK:
+            rise, half = common.DESIGN_RISE, common.DESIGN_HALF
             boxes += [((-inner, rise, z0), (inner, hy, z1)), ((-inner, -hy, z0), (inner, -rise, z1)),
                       ((-hx, -low, z0), (-half, low, z1)), ((half, -low, z0), (hx, low, z1))]
         else:
@@ -511,9 +511,9 @@ def airlock(s):
             for k in range(-2, 3):
                 flat(s, "HoodSlit", k * 5.0, HOOD_OUT + 0.02, STERN_Z + 6.0, 0.8, 8.0, "window")
     for sx in (-1.0, 1.0):
-        s.box("LockPost", (sx * 15.25, 0.0, FACE_Z - 4.0), (1.1, 2.0 * HOOD_IN, 8.0), "accent")
+        s.box("LockPost", (sx * 15.25 / common.FAT_X, 0.0, FACE_Z - 4.0), (1.1, 2.0 * HOOD_IN, 8.0), "accent")
         if s.lod != "LOD2":
-            common.decal(s, "PostLight", (sx * 15.25, 0.0, FACE_Z + 0.02), (0.5, 24.0, 0.0), (0, 0, 1), "engine")
+            common.decal(s, "PostLight", (sx * 15.25 / common.FAT_X, 0.0, FACE_Z + 0.02), (0.5, 24.0, 0.0), (0, 0, 1), "engine")
 
 
 def stern(s):

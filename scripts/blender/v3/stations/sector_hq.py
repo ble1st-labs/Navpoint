@@ -72,17 +72,17 @@ def hull_slices():
     cuts = (HULL[0][0], -84.0, -72.0, -59.0, -46.0, -28.0, 8.0, QUAY_Z, 34.0, STERN_Z)
     for z0, z1 in zip(cuts, cuts[1:]):
         w, low, high, deck, keel, clo, chi = section((z0 + z1) / 2.0)
-        gated = z0 < GATE_FACE + common.GATE_DEPTH + common.GATE_BACK
+        gated = z0 < GATE_FACE + common.DESIGN_DEPTH + common.GATE_BACK
         if gated:
-            rise = common.GATE_RISE
+            rise = common.DESIGN_RISE
             for side in (-1.0, 1.0):
-                boxes.append(span_box((side * common.GATE_HALF, side * w), (-rise, rise), (z0, z1)))
+                boxes.append(span_box((side * common.DESIGN_HALF, side * w), (-rise, rise), (z0, z1)))
         for edge, flat, chine, sign in ((high, deck, chi, 1.0), (low, keel, clo, -1.0)):
-            base = sign * common.GATE_RISE if gated else 0.0
+            base = sign * common.DESIGN_RISE if gated else 0.0
             steps = [(w - (w - flat) * (i + 0.4) / 3.0, chine + (edge - chine) * i / 3.0,
                       chine + (edge - chine) * (i + 1) / 3.0) for i in range(3)]
             for half, y0, y1 in [(w, base, chine)] + steps:
-                if gated and sign * y0 < common.GATE_RISE:
+                if gated and sign * y0 < common.DESIGN_RISE:
                     y0 = base
                 if sign * (y1 - y0) > 0.1:
                     boxes.append(span_box((-half, half), (y0, y1), (z0, z1)))

@@ -11,6 +11,16 @@ Coordinates are +Y up, -Z forward (the gate side), +X right, all in station
 space and world units.  The game draws the gate leaves, clamps, airlock,
 containers and turrets; do not model them.
 
+Design coordinates and fattening
+--------------------------------
+Stations with a gate are modelled in *design coordinates*: LAYOUT and body()
+describe a Schlund of 62 x 13, 40 deep.  `fatten` turns this into the final
+station: the body grows by FAT_X and FAT_Y, the gate section by GATE_EXTRA in
+length (the gate face moves that far forward).  Gate, quays, booms, cells,
+turrets and projectors keep their own sizes and are built at the mapped
+places; the exporter and the build only ever check the final layout.  Every
+map is monotonic per axis, so what is clear in design coordinates stays clear.
+
 Check one station without Blender (writes nothing, safe to run in parallel):
 
     PYTHONDONTWRITEBYTECODE=1 python3 scripts/blender/export_station_layouts.py --check <key>
@@ -29,9 +39,10 @@ budgets (LOD0 16000, LOD1 7000, LOD2 2500) and on every check; the old keys
 LAYOUT keys (all optional except `hull`)
 ----------------------------------------
     "gate": (cx, cy, face_z)
-        Schlund: opening 62 x 13 centred (cx, cy) in the front face at face_z,
-        40 deep, two lanes at cx +- 15.5.  Built here: a solid gate block
-        (|x-cx| <= 51, |y-cy| <= 10, z face_z .. face_z+40, back wall to
+        Schlund (final size): opening 74 x 18 centred (cx, cy) in the front
+        face, 76 deep, two lanes at cx +- 18.5.  In design coordinates it is
+        62 x 13, 40 deep.  Built here: a solid gate block (design
+        |x-cx| <= 51, |y-cy| <= 10, z face_z .. face_z+40, back wall to
         face_z+44) with an accent frame 1.5 proud of face_z, lane lines,
         numbers, stripes and lamps.  Keep your own front faces at z >= face_z
         + 0.5 (or behind the block), else they z-fight with it, and carve your
@@ -76,10 +87,10 @@ LAYOUT keys (all optional except `hull`)
     "reserve": [((minx, miny, minz), (maxx, maxy, maxz))]
         Extra volumes the body must keep free.
 
-Keep-outs (geometry and hit boxes are refused inside them)
-----------------------------------------------------------
-    gate corridor   x cx+-30.8, y cy+-6.3, z face-70 .. face+39.5
-    gate leaves     x cx+-47,   y cy+-6.4, z face-3 .. face
+Keep-outs (geometry and hit boxes are refused inside them, final coordinates)
+-----------------------------------------------------------------------------
+    gate corridor   x cx+-36.8, y cy+-8.8, z face-70 .. face+75.5
+    gate leaves     x cx+-56.4, y cy+-9,   z face-3 .. face
     quay            x x0 .. x0+-280, y+-26, z .. z+140
     terminal field  x at+-W/2,  y at+-H/2, z at .. at+L+30
     cell            x+-6.3, y+-6.4, z at-25.5 .. at+22
@@ -128,11 +139,21 @@ TURRET_RADIUS = {"S": 3.0, "M": 4.5, "L": 7.0}
 # Height of the gun above its socket.
 TURRET_LIFT = {"S": 2.4, "M": 3.6, "L": 5.6}
 
-# Schlund: opening, depth and lane offset; the berth positions in it.
-GATE_W, GATE_H, GATE_DEPTH, GATE_LANE = 62.0, 13.0, 40.0, 15.5
-GATE_APPROACH, GATE_REST, GATE_DROP = 60.0, 18.0, 0.8
-# Half width and half height of the solid gate block, depth of its back wall.
-GATE_HALF, GATE_RISE, GATE_BACK = 51.0, 10.0, 4.0
+# The Schlund as the station modules design it: opening, depth, half width and
+# half height of the solid gate block, depth of its back wall.
+DESIGN_W, DESIGN_H, DESIGN_DEPTH = 62.0, 13.0, 40.0
+DESIGN_HALF, DESIGN_RISE, GATE_BACK = 51.0, 10.0, 4.0
+# Fattening of the stations with a gate (see `fatten`).
+FAT_X, FAT_Y, GATE_EXTRA = 1.3, 1.6, 36.0
+
+# The built Schlund: opening, depth and lane offset; the berth positions in it.
+# Every ship with landing gear (32 x 14 x 66) fits one lane.
+GATE_W, GATE_H, GATE_LANE = 74.0, 18.0, 18.5
+GATE_DEPTH = DESIGN_DEPTH + GATE_EXTRA
+GATE_APPROACH, GATE_REST, GATE_DROP = 60.0, 38.0, 2.0
+GATE_HALF, GATE_RISE = DESIGN_HALF * FAT_X, DESIGN_RISE * FAT_Y
+# Inner edges of the accent frame: clear of the leaves stacked beside the mouth.
+FRAME_X, FRAME_Y = 56.6, GATE_H / 2.0 + 0.1
 
 # Fluegelkai.
 QUAY_MIN_LENGTH, QUAY_SPACING = 150.0, 60.0
@@ -208,21 +229,104 @@ def _span(a, b):
     return (min(a, b), max(a, b))
 
 
+def _design_z(face, z):
+    """Final z: the gate section grows by GATE_EXTRA towards the front."""
+    if z <= face:
+        return z - GATE_EXTRA
+    if z < face + DESIGN_DEPTH:
+        return face - GATE_EXTRA + (z - face) * (1.0 + GATE_EXTRA / DESIGN_DEPTH)
+    return z
+
+
+def _round(point):
+    return tuple(round(v, 4) for v in point)
+
+
+def _moved_terminal(layout):
+    """The final terminal.  Cells keep their size; they move away from the
+    middle planes by as much as the body beside their inner edge does, so that
+    they stay attached and a spine between two blocks finds room."""
+    terminal = layout["terminal"]
+    x, y, z = terminal["at"]
+    gaps = [max(0.0, min(abs(c[i]) for c in terminal["cells"]) - CELL_SIZE / 2) for i in (0, 1)]
+
+    def moved(value, axis):
+        sign = (value > 0.0) - (value < 0.0)
+        return value + sign * ((FAT_X, FAT_Y)[axis] - 1.0) * gaps[axis]
+
+    return dict(terminal, at=_round((moved(x, 0), moved(y, 1), _design_z(layout["gate"][2], z))),
+                cells=[(round(moved(cx, 0), 4), round(moved(cy, 1), 4), style)
+                       for cx, cy, style in terminal["cells"]])
+
+
+def point_map(layout):
+    """Design point -> final point of a LAYOUT with a gate.  Whatever sits on a
+    quay wing or on a boom of the fork moves with it, without being stretched."""
+    face = layout["gate"][2]
+    quays = layout.get("quays", [])
+    fork = layout.get("terminal")
+    if fork and fork["field"] == "holder":
+        fork = None
+    moved = _moved_terminal(layout) if fork else None
+
+    def place(point, on_quays=True):
+        x, y, z = point
+        if on_quays and fork:
+            (ax, ay, az), (width, _, length) = fork["at"], FIELDS[fork["field"]]
+            if 0.0 <= abs(x - ax) - width / 2 <= 9.0 and abs(y - ay) <= 9.0 and az - 1.0 <= z <= az + length + 4.0:
+                return (x + moved["at"][0] - ax, y + moved["at"][1] - ay, _design_z(face, z))
+        height = FAT_Y * y
+        for quay in quays if on_quays else ():
+            along = (x - quay["x0"]) * quay_sign(quay)
+            if (8.0 <= along <= abs(quay["x1"] - quay["x0"]) + 1.0
+                    and abs(y - quay["y"]) <= quay.get("thick", QUAY_THICK) + 3.0
+                    and quay["z"] - quay.get("chord", QUAY_CHORD) - 1.0 <= z <= quay["z"] + 1.0):
+                height = FAT_Y * quay["y"] + (y - quay["y"])
+                break
+        return (FAT_X * x, height, _design_z(face, z))
+
+    return place
+
+
+def fatten(layout):
+    """The final LAYOUT of a module's design LAYOUT (unchanged without gate)."""
+    if "gate" not in layout:
+        return layout
+    place = point_map(layout)
+
+    def box(pair):
+        return tuple(_round(place(p, on_quays=False)) for p in pair)
+
+    final = dict(layout)
+    final["gate"] = _round(place(layout["gate"], on_quays=False))
+    final["quays"] = [dict(q, x0=round(q["x0"] * FAT_X, 4), x1=round(q["x1"] * FAT_X, 4),
+                           y=round(q["y"] * FAT_Y, 4), z=round(_design_z(layout["gate"][2], q["z"]), 4))
+                      for q in layout.get("quays", [])]
+    if "terminal" in layout:
+        final["terminal"] = _moved_terminal(layout)
+    final["turrets"] = [(size, *_round(place((x, y, z)))) for size, x, y, z in layout.get("turrets", [])]
+    final["projectors"] = [(*_round(place((x, y, z))), f) for x, y, z, f in layout.get("projectors", [])]
+    for key in ("hull", "reserve"):
+        final[key] = [box(pair) for pair in layout.get(key, [])]
+    return final
+
+
 def gate_parts(gate):
     """(name, low, high, paint) of the boxes of a gate."""
     cx, cy, face = gate
     half, rise, width, height = GATE_HALF, GATE_RISE, GATE_W / 2.0, GATE_H / 2.0
+    frame, lip = FRAME_X, FRAME_Y
     end, front = face + GATE_DEPTH, face - 1.5
     parts = [("GateSlab", (cx - width, cy - rise, face), (cx + width, cy - height, end), "second"),
              ("GateSlab", (cx - width, cy + height, face), (cx + width, cy + rise, end), "second"),
              ("GateBack", (cx - width, cy - height, end), (cx + width, cy + height, end + GATE_BACK), "dark"),
              # The frame stands proud of the face, clear of the sliding leaves.
-             ("GateLintel", (cx - 47.2, cy + 6.6, front), (cx + 47.2, cy + rise, face), "accent"),
-             ("GateSill", (cx - 47.2, cy - rise, front), (cx + 47.2, cy - 6.6, face), "accent")]
+             ("GateLintel", (cx - frame, cy + lip, front), (cx + frame, cy + rise, face), "accent"),
+             ("GateSill", (cx - frame, cy - rise, front), (cx + frame, cy - lip, face), "accent")]
     for side in (-1.0, 1.0):
         x0, x1 = _span(cx + side * width, cx + side * half)
         parts.append(("GateShoulder", (x0, cy - rise, face), (x1, cy + rise, end), "second"))
-        x0, x1 = _span(cx + side * 47.2, cx + side * half)
+        x0, x1 = _span(cx + side * frame, cx + side * half)
         parts.append(("GatePost", (x0, cy - rise, front), (x1, cy + rise, face), "accent"))
     return parts
 
@@ -355,8 +459,10 @@ def keep_outs(layout):
                       (x + 90.0, arm["y"] + 16.0, arm["z"] + 130.0)))
     if "gate" in layout:
         cx, cy, face = layout["gate"]
-        boxes.append(("gate corridor", (cx - 30.8, cy - 6.3, face - 70.0), (cx + 30.8, cy + 6.3, face + 39.5)))
-        boxes.append(("gate leaves", (cx - 47.0, cy - 6.4, face - 3.0), (cx + 47.0, cy + 6.4, face)))
+        width, height = GATE_W / 2.0 - 0.2, GATE_H / 2.0 - 0.2
+        boxes.append(("gate corridor", (cx - width, cy - height, face - 70.0),
+                      (cx + width, cy + height, face + GATE_DEPTH - 0.5)))
+        boxes.append(("gate leaves", (cx - 56.4, cy - 9.0, face - 3.0), (cx + 56.4, cy + 9.0, face)))
     for number, quay in enumerate(layout.get("quays", []), 1):
         low, high = _span(quay["x0"], quay["x0"] + quay_sign(quay) * 280.0)
         boxes.append((f"quay {number}", (low, quay["y"] - 26.0, quay["z"]),
@@ -469,10 +575,12 @@ def carve(s, parts, cutter):
 
 
 def carve_gate(s, layout, *parts):
-    """Cut the gate tunnel (and its front opening) out of `parts`."""
+    """Cut the gate tunnel (and its front opening) out of `parts`, in design
+    coordinates."""
     cx, cy, face = layout["gate"]
-    carve(s, parts, _box(s, "Cutter", (cx - 31.15, cy - 6.65, face - 2.0),
-                         (cx + 31.15, cy + 6.65, face + GATE_DEPTH + 0.5), "dark"))
+    half, rise = DESIGN_W / 2.0 + 0.15, DESIGN_H / 2.0 + 0.15
+    carve(s, parts, _box(s, "Cutter", (cx - half, cy - rise, face - 2.0),
+                         (cx + half, cy + rise, face + DESIGN_DEPTH + 0.5), "dark"))
 
 
 def _front_digit(s, number, x, y, z):
@@ -482,7 +590,7 @@ def _front_digit(s, number, x, y, z):
             "b": (-1.2, 0.72, 0.72, 1.44), "c": (-1.2, -0.72, 0.72, 1.44)}
     for key in DIGITS[number]:
         dx, dy, w, h = bars[key]
-        decal(s, "Digit", (x + dx, y + dy, z), (w, h, 0.0), (0, 0, -1), "window")
+        decal(s, "Digit", (x + 1.4 * dx, y + 1.4 * dy, z), (1.4 * w, 1.4 * h, 0.0), (0, 0, -1), "window")
 
 
 def gate(s, layout_gate):
@@ -491,31 +599,33 @@ def gate(s, layout_gate):
     for name, low, high, paint in gate_parts(layout_gate):
         _box(s, name, low, high, paint)
     front, ahead = face - 1.52, (0, 0, -1)
+    lamp = (FRAME_X + GATE_HALF) / 2.0
     if s.lod == "LOD2":
         for side in (-1, 1):
-            decal(s, "GateLamp", (cx + side * 49.1, cy, front), (1.8, 12.0, 0.0), ahead, "engine")
+            decal(s, "GateLamp", (cx + side * lamp, cy, front), (2.4, 17.0, 0.0), ahead, "engine")
         return
     floor, roof, depth = cy - GATE_H / 2 + 0.02, cy + GATE_H / 2 - 0.02, face + GATE_DEPTH / 2
     for side in (-1, 1):
         lane = cx + side * GATE_LANE
-        decal(s, "LaneFloor", (lane, floor, depth), (0.8, 0.0, 38.0), (0, 1, 0), "accent")
-        decal(s, "LaneRoof", (lane, roof, depth), (0.8, 0.0, 38.0), (0, -1, 0), "engine")
-        for dy in (-5.0, 0.0, 5.0):
-            decal(s, "GateLamp", (cx + side * 49.1, cy + dy, front), (1.8, 1.8, 0.0), ahead, "engine")
-    decal(s, "LaneDivider", (cx, floor, depth), (0.5, 0.0, 40.0), (0, 1, 0), "warn")
+        decal(s, "LaneFloor", (lane, floor, depth), (1.0, 0.0, GATE_DEPTH - 2.0), (0, 1, 0), "accent")
+        decal(s, "LaneRoof", (lane, roof, depth), (1.0, 0.0, GATE_DEPTH - 2.0), (0, -1, 0), "engine")
+        for dy in (-7.0, 0.0, 7.0):
+            decal(s, "GateLamp", (cx + side * lamp, cy + dy, front), (2.4, 2.4, 0.0), ahead, "engine")
+    decal(s, "LaneDivider", (cx, floor, depth), (0.6, 0.0, GATE_DEPTH), (0, 1, 0), "warn")
+    band = (FRAME_Y + GATE_RISE) / 2.0
     for i in range(22):
-        decal(s, "Stripe", (cx - 42.0 + i * 4.0, cy - 8.3, front), (4.0, 1.4, 0.0), ahead,
+        decal(s, "Stripe", (cx - 52.5 + i * 5.0, cy - band, front), (5.0, 2.0, 0.0), ahead,
               "warn" if i % 2 == 0 else "dark")
     # Lane +x is bay 1.
     for number, side in ((1, 1), (2, -1)):
-        _front_digit(s, number, cx + side * GATE_LANE, cy + 8.3, front)
+        _front_digit(s, number, cx + side * GATE_LANE, cy + band, front)
     if s.lod != "LOD0":
         return
     for side in (-1, 1):
-        for z in (8.0, 18.0, 28.0, 36.0):
-            decal(s, "TunnelLamp", (cx + side * (GATE_W / 2 - 0.02), cy + 2.0, face + z), (0.0, 0.6, 3.0),
+        for z in (10.0, 24.0, 38.0, 52.0, 68.0):
+            decal(s, "TunnelLamp", (cx + side * (GATE_W / 2 - 0.02), cy + 3.0, face + z), (0.0, 0.8, 4.0),
                   (-side, 0, 0), "window")
-        decal(s, "BackSlit", (cx + side * GATE_LANE, cy + 3.5, face + GATE_DEPTH - 0.02), (12.0, 0.5, 0.0),
+        decal(s, "BackSlit", (cx + side * GATE_LANE, cy + 5.0, face + GATE_DEPTH - 0.02), (16.0, 0.7, 0.0),
               ahead, "window")
 
 
@@ -827,7 +937,26 @@ def _check(s, layout, exempt):
         raise SystemExit("station layout check failed:\n" + "\n".join(sorted(problems)[:30]))
 
 
-def assemble(s, layout, body):
+def _warp(objects, place):
+    """Move the mesh vertices of the body from design to final coordinates."""
+    seen = set()
+    for obj in objects:
+        if obj.data.users > 1:
+            obj.data = obj.data.copy()
+        if obj.data.name in seen:
+            continue
+        seen.add(obj.data.name)
+        matrix = obj.matrix_world
+        inverse = matrix.inverted()
+        for vertex in obj.data.vertices:
+            vertex.co = inverse @ type(vertex.co)(place(tuple(matrix @ vertex.co)))
+        obj.data.update()
+
+
+def assemble(s, design, body):
+    """`design` is the module's LAYOUT; everything built here uses `fatten` of
+    it, the body is modelled in design coordinates and then moved."""
+    layout = fatten(design)
     if layout.get("legacy"):
         body(s)  # models and collision boxes are all the module's own
         return
@@ -852,7 +981,12 @@ def assemble(s, layout, body):
         container_slot(s, x, y, z, yaw, (None, "accent", "ore")[index % 3])
     for item in layout.get("projectors", []):
         projector(s, *item)
+    fixtures = _objects(s)
     body(s)
+    if "gate" in design:
+        import bpy
+        bpy.context.view_layer.update()
+        _warp(_objects(s) - fixtures, point_map(design))
     if s.lod == "LOD0":
         _check(s, layout, exempt)
     s.collision([(tuple((lo + hi) / 2 for lo, hi in zip(a, b)), tuple(hi - lo for lo, hi in zip(a, b)))

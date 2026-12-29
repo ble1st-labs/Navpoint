@@ -35,8 +35,29 @@ pub(crate) struct DroneHatch {
     pub(crate) at: Vec3,
     /// Axis unit vector out of the face.
     pub(crate) out: Vec3,
-    /// Way the cover slides along the hull; zero: it rolls up.
-    pub(crate) slide: Vec3,
+    /// Axis in the face along which the two leaves part.
+    pub(crate) split: Vec3,
+    /// No room beside the opening: the leaves squeeze into the frame.
+    pub(crate) squeeze: bool,
+}
+
+/// One place for an external container.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct ContainerBerth {
+    /// Large (11.6 x 12.3 x 24) instead of small (4 x 3.6 x 8).
+    pub(crate) large: bool,
+    /// Centre of the docked container.
+    pub(crate) centre: Vec3,
+    /// Axis unit vector it leaves along.
+    pub(crate) out: Vec3,
+}
+
+/// One place for an escape capsule.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct CapsuleBerth {
+    pub(crate) large: bool,
+    pub(crate) centre: Vec3,
+    pub(crate) out: Vec3,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -68,6 +89,9 @@ pub(crate) struct ShipLayout {
     /// Sole height of the extended legs.
     pub(crate) ground: f32,
     pub(crate) bays: &'static [Bay],
+    pub(crate) containers: &'static [ContainerBerth],
+    /// Empty on the Lotse: its cockpit is the capsule.
+    pub(crate) capsules: &'static [CapsuleBerth],
     /// `None` for the four ships whose thrusters `rcs.rs` lists itself.
     pub(crate) rcs: Option<Rcs>,
     pub(crate) mains: &'static [Vec3],
@@ -130,7 +154,22 @@ mod tests {
             assert!(ship.bays.is_empty() || size.z > 100.0);
             for hatch in ship.drones {
                 assert_eq!(hatch.out.length_squared(), 1.0);
-                assert_eq!(hatch.slide.dot(hatch.out), 0.0);
+                assert_eq!(hatch.split.length_squared(), 1.0);
+                assert_eq!(hatch.split.dot(hatch.out), 0.0);
+            }
+            assert!(!ship.containers.is_empty(), "{} {}", ship.asset_id, "cargo");
+            assert!(
+                !ship.capsules.is_empty() || ship.asset_id == "ship.m2.scout",
+                "{} without capsule",
+                ship.asset_id
+            );
+            for out in ship
+                .containers
+                .iter()
+                .map(|berth| berth.out)
+                .chain(ship.capsules.iter().map(|berth| berth.out))
+            {
+                assert_eq!(out.length_squared(), 1.0);
             }
         }
     }

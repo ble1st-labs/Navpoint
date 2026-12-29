@@ -369,12 +369,13 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 ```text
                  Schlund (vorn)                        Flügelkai (von oben)
           ╱‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾╲                  Rumpf▐███▆▆▆▅▅▅▄▄▄▃▃▃▂▂▂▁▁▁   ≈ 250
-         │   ⟨▓▓▓▓▓▓▓▓▓▓▓▓▓▓⟩   │   62 × 13           ▐        ┃           ┃        Klammern
+         │   ⟨▓▓▓▓▓▓▓▓▓▓▓▓▓▓⟩   │   74 × 18           ▐        ┃           ┃        Klammern
          │   ⟨▓▓▓▓▓▓▓▓▓▓▓▓▓▓⟩   │   2 Bahnen          ▐   ◁████████ Schiff ███████▷
           ╲___________________╱
 ```
 
-- **Schlund:** ein Tor `62 × 13` mit zwei Bahnen nebeneinander (der Lotse ist `26` breit), Einflug waagerecht, Torflügel bündig im Rumpf. Alle Buchten liegen dahinter. Keine Deckstapel, keine Fensterreihen um das Tor.
+- **Schlund:** ein Tor `74 × 18`, `76` tief, mit zwei Bahnen nebeneinander bei `±18,5`; jede Bahn nimmt jedes Schiff mit Fahrwerk auf (`32 × 14 × 66`). Einflug waagerecht, Torflügel bündig im Rumpf. Alle Buchten liegen dahinter. Keine Deckstapel, keine Fensterreihen um das Tor.
+- **Entwurfsmaß und Aufblähen:** Die Stationsmodule beschreiben Stationen mit Schlund im Entwurfsmaß (Schlund `62 × 13`, `40` tief). `common.fatten` streckt den Körper auf das `1,3`-Fache in der Breite und das `1,6`-Fache in der Höhe und verlängert den Torabschnitt um `36` nach vorn. Kais, Gabel, Zellen, Türme und Emitter behalten ihre Größe und sitzen an den gestreckten Stellen; Kaihöhen und -längen wachsen mit.
 - **Flügelkai:** flacher, spitz zulaufender Flügel aus dem Rumpf statt Rohrarm, Hinterkante gerade, Klammern und Schleuse fahren aus der Kante aus.
 - **Liegeposition nach Schiffsgröße:** längs = Rumpfflanke + `6` + halbe Länge, seitlich = Kaikante + `4` + halbe Breite. Kleine Schiffe liegen nah am Kern, große weiter außen; das Heck darf über die Spitze ragen.
 - **Großmaß je Kai:** `270 × 110 × 50` (Länge, Breite, Höhe).
@@ -382,13 +383,13 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 
 | Größtes Schiff | Klasse | Länge × Breite | Stand |
 |---|---|---|---|
-| Amboss | M | `168 × 60` | gebaut, gemessen |
+| Amboss | M | `169 × 66` | gebaut, gemessen |
 | Holk | L | `173 × 60` | gebaut, gemessen; am heutigen Arm nur `0,5` Luft |
-| Albatros | L | `190 × ?` | geplant |
-| Seeadler | XL | `225 × ?` | geplant |
-| Horst | XXL | `260 × ?` | geplant |
+| Albatros | L | `225 × 126` | Modell, gemessen |
+| Seeadler | XL | `244 × 124` | Modell, gemessen |
+| Horst | XXL | `268 × 91` | Modell, gemessen |
 
-Die Breiten der ungebauten Schiffe sind nicht festgelegt. `110` ist eine Annahme; die Turmplätze des Trägers (`±40`) verlangen mindestens rund `90`.
+Albatros und Seeadler sind breiter als die früher angenommenen `110 u`. Liegeplätze an Kais oder Armen für diese beiden sind noch nicht geprüft.
 
 ### 11.2 Vorschlag je Station
 

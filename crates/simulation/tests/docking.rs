@@ -178,14 +178,10 @@ fn the_assignment_follows_the_nearest_bay() {
 
 #[test]
 fn the_guidance_waits_while_the_station_is_in_the_way() {
-    // Behind the station: the straight line to the bay leads through the hull.
-    let stern = DockKind::Salvage
-        .spec()
-        .hull
-        .iter()
-        .fold(f32::MIN, |z, b| z.max(b.max.z));
+    // Behind the station, still in request range: the straight line to the bay
+    // leads through the back wall of the gate.
     let bay = DockKind::Salvage.berth(0, ShipClassId::Scout).unwrap();
-    let behind = Vec3::new(bay.approach.x, bay.approach.y, stern + 20.0);
+    let behind = bay.approach + Vec3::Z * (GUIDE_REQUEST_RANGE - 10.0);
     let (mut world, player) = ship_near(DockKind::Salvage, behind);
     press_e(&mut world);
     step(&mut world);

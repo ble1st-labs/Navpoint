@@ -779,25 +779,20 @@ fn update_capsule_button(world: &mut World) {
         return;
     }
     let state = world.resource::<ModelViewerState>();
-    let slots = state
+    let noun = state
         .selected_ship()
-        .map_or(0, |id| crate::escape_capsules::capsule_slots(id).len());
+        .and_then(crate::escape_capsules::capsule_noun);
     let Some(root) = state.root else {
         return;
     };
-    let display = if slots > 0 {
+    let display = if noun.is_some() {
         Display::Flex
     } else {
         Display::None
     };
-    let cockpit = slots == 1;
     let launched = crate::escape_capsules::is_launched(world, root);
-    let label = match (cockpit, launched) {
-        (true, false) => "Cockpit auswerfen",
-        (true, true) => "Cockpit andocken",
-        (false, false) => "Kapseln auswerfen",
-        (false, true) => "Kapseln andocken",
-    };
+    let verb = if launched { "andocken" } else { "auswerfen" };
+    let label = format!("{} {verb}", noun.unwrap_or_default());
     for mut node in world
         .query_filtered::<&mut Node, With<ViewerCapsuleButton>>()
         .iter_mut(world)
@@ -811,12 +806,12 @@ fn update_capsule_button(world: &mut World) {
         .iter_mut(world)
     {
         if text.0 != label {
-            text.0 = label.to_string();
+            text.0 = label.clone();
         }
     }
 }
 
-/// Show the jettison button for the hauler and keep its label current.
+/// Show the jettison button for ships with containers and keep it current.
 fn update_container_button(world: &mut World) {
     if world
         .get_resource::<AppScreen>()
@@ -827,10 +822,7 @@ fn update_container_button(world: &mut World) {
     let Some(root) = world.resource::<ModelViewerState>().root else {
         return;
     };
-    let has_containers = world
-        .get::<crate::cargo_containers::CargoContainersAttached>(root)
-        .is_some();
-    let display = if has_containers {
+    let display = if crate::cargo_containers::has_containers(world, root) {
         Display::Flex
     } else {
         Display::None

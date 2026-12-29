@@ -2,7 +2,9 @@
 //! eigenes Asset (§4.8).  Im Sektor hat jede Container-Entität der Simulation
 //! ein eigenes Modell, gleich welches Schiff sie gerade trägt.  Der
 //! Modellviewer zeigt die Container des gewählten Schiffs und bewegt sie mit
-//! denselben Funktionen bei stehendem Schiff.
+//! denselben Funktionen bei stehendem Schiff.  Schiffe ohne Container-Rig in
+//! der Simulation bekommen Container in die Mulden ihres Layouts; abdocken und
+//! holen sind dort reine Darstellung.
 
 use std::collections::HashMap;
 
@@ -21,6 +23,7 @@ use crate::lod::{LARGE_PART_RADIUS, SMALL_PART_RADIUS, attach_lods};
 use crate::miner_asset::MinerRuntimeAttached;
 use crate::model_catalog::CatalogModelRoot;
 use crate::scout_asset::ScoutRuntimeAttached;
+use crate::ship_layouts::{ContainerBerth, ViewerShip, layout, shown_asset_id};
 use crate::thrusters::{PuffAssets, spawn_puff};
 
 const LIGHT: &str = "m2_ships/cargo.container.m2.light.lod0.glb";
@@ -29,12 +32,20 @@ const SMALL: &str = "m2_ships/cargo.container.v3.small.lod0.glb";
 
 const PUFF_INTERVAL: f32 = 0.05;
 
+/// The large models sit this far below the centre of their container
+/// (`navpoint_simulation::tractor::LARGE_CONTAINER_SHAPE`).
+const LARGE_MODEL_OFFSET: Vec3 = Vec3::new(0.0, -1.15, 0.0);
+/// Seconds a berthed display container needs to leave or return.
+const DRIFT_TIME: f32 = 3.0;
+/// Free space between hull and a released display container.
+const DRIFT_GAP: f32 = 8.0;
+
 fn rig_and_models(asset_id: &str) -> Option<(&'static ContainerRig, &'static [&'static str])> {
     match asset_id {
         "ship.m2.scout" => Some((&SCOUT_RIG, &[SMALL])),
         "ship.concept.11.schuerfer" => Some((&MINER_RIG, &[SMALL, SMALL])),
         "ship.m2.hauler" => Some((&HAULER_RIG, &[RUST, LIGHT, RUST, LIGHT, RUST, LIGHT])),
-        "ship.concept.01.werft" => Some((&AMBOSS_RIG, &[RUST, LIGHT])),
+        "ship.concept.01.werft" => Some((&AMBOSS_RIG, &[RUST, LIGHT, LIGHT, RUST])),
         _ => None,
     }
 }
@@ -52,6 +63,28 @@ pub(crate) fn container_radius(path: &str) -> f32 {
 #[derive(Component)]
 pub(crate) struct CargoContainersAttached {
     pub(crate) rig: &'static ContainerRig,
+}
+
+/// Containers of a ship without a rig: `out` is what they should do, `time`
+/// how far they are (`0..=DRIFT_TIME`).
+#[derive(Component)]
+pub(crate) struct BerthedContainers {
+    berths: &'static [ContainerBerth],
+    out: bool,
+    time: f32,
+}
+
+/// Model, docked model position and way out of display container `index`.
+fn berthed(berth: &ContainerBerth, index: usize) -> (&'static str, Vec3, Vec3) {
+    let (path, home, size) = if berth.large {
+        let path = if index.is_multiple_of(2) { RUST } else { LIGHT };
+        let size = Vec3::new(11.6, 12.3, 24.0);
+        (path, berth.centre + LARGE_MODEL_OFFSET, size)
+    } else {
+        (SMALL, berth.centre, Vec3::new(4.0, 3.6, 8.0))
+    };
+    let travel = berth.out * (size.dot(berth.out.abs()) + DRIFT_GAP);
+    (path, home, travel)
 }
 
 /// One external container model of a ship that only exists for display.
@@ -88,12 +121,13 @@ type Unequipped<'w, 's> = Query<
         Entity,
         Option<&'static FleetShipLodState>,
         Option<&'static CatalogModelRoot>,
+        Option<&'static ViewerShip>,
         Has<ScoutRuntimeAttached>,
         Has<MinerRuntimeAttached>,
         Has<EscapePodEjected>,
         Has<ShipState>,
     ),
-    Without<CargoContainersAttached>,
+    (Without<CargoContainersAttached>, Without<BerthedContainers>),
 >;
 
 /// Once a ship model is shown (sector, showroom, viewer), note its places; a
@@ -106,24 +140,47 @@ pub(crate) fn attach_cargo_containers(
     let Some(server) = server else {
         return;
     };
-    for (ship, fleet, catalog, scout, miner, ejected, simulated) in &ships {
-        let asset_id = match (catalog, fleet) {
-            (Some(model), _) => model.entry.id,
-            (None, Some(state)) => state.asset_id,
-            (None, None) if scout => "ship.m2.scout",
-            (None, None) if miner => "ship.concept.11.schuerfer",
-            _ => continue,
-        };
-        let Some((rig, models)) = rig_and_models(asset_id) else {
+    for (ship, fleet, catalog, viewer, scout, miner, ejected, simulated) in &ships {
+        let Some(asset_id) = shown_asset_id(catalog, viewer, fleet)
+            .or(scout.then_some("ship.m2.scout"))
+            .or(miner.then_some("ship.concept.11.schuerfer"))
+        else {
             continue;
         };
-        commands
-            .entity(ship)
-            .insert(CargoContainersAttached { rig });
+        // Where each model sits and which one it is.
+        let models: Vec<(Vec3, &'static str)> =
+            if let Some((rig, models)) = rig_and_models(asset_id) {
+                commands
+                    .entity(ship)
+                    .insert(CargoContainersAttached { rig });
+                let homes = rig.berths.iter().copied();
+                homes.zip(models.iter().copied()).collect()
+            } else {
+                // A simulated ship gets its models from the simulation.
+                let Some(berths) = layout(asset_id)
+                    .map(|layout| layout.containers)
+                    .filter(|berths| !berths.is_empty() && !simulated)
+                else {
+                    continue;
+                };
+                commands.entity(ship).insert(BerthedContainers {
+                    berths,
+                    out: false,
+                    time: 0.0,
+                });
+                berths
+                    .iter()
+                    .enumerate()
+                    .map(|(index, berth)| {
+                        let (path, home, _) = berthed(berth, index);
+                        (home, path)
+                    })
+                    .collect()
+            };
         if simulated {
             continue;
         }
-        for (berth, (&home, &path)) in rig.berths.iter().zip(models).enumerate() {
+        for (berth, (home, path)) in models.into_iter().enumerate() {
             let model = commands
                 .spawn((
                     ChildOf(ship),
@@ -139,6 +196,42 @@ pub(crate) fn attach_cargo_containers(
             attach_lods(&mut commands, &server, model, path, container_radius(path));
         }
     }
+}
+
+/// Move the display containers of ships without a rig out of their berths and
+/// back.
+pub(crate) fn animate_berthed_containers(
+    time: Res<Time>,
+    mut ships: Query<&mut BerthedContainers>,
+    mut models: Query<(&CargoContainer, &mut Transform)>,
+) {
+    for mut ship in &mut ships {
+        let step = if ship.out { 1.0 } else { -1.0 } * time.delta_secs();
+        let next = (ship.time + step).clamp(0.0, DRIFT_TIME);
+        if next != ship.time {
+            ship.time = next;
+        }
+    }
+    for (container, mut transform) in &mut models {
+        let Ok(ship) = ships.get(container.owner) else {
+            continue;
+        };
+        let Some(berth) = ship.berths.get(container.berth) else {
+            continue;
+        };
+        let (_, home, travel) = berthed(berth, container.berth);
+        let t = ship.time / DRIFT_TIME;
+        let position = home + travel * (t * t * (3.0 - 2.0 * t));
+        if transform.translation != position {
+            transform.translation = position;
+        }
+    }
+}
+
+/// Whether the viewer shows external containers on `ship`.
+pub(crate) fn has_containers(world: &World, ship: Entity) -> bool {
+    world.get::<CargoContainersAttached>(ship).is_some()
+        || world.get::<BerthedContainers>(ship).is_some()
 }
 
 /// Put the models of `ship` where `units` are; all others sit in their berth.
@@ -191,11 +284,7 @@ pub(crate) fn remove_orphan_models(world: &mut World) {
     let orphans = world
         .query_filtered::<(Entity, &CargoContainer), Without<ChildOf>>()
         .iter(world)
-        .filter(|(_, container)| {
-            world
-                .get::<CargoContainersAttached>(container.owner)
-                .is_none()
-        })
+        .filter(|(_, container)| !has_containers(world, container.owner))
         .map(|(entity, _)| entity)
         .collect::<Vec<_>>();
     for entity in orphans {
@@ -300,6 +389,10 @@ pub(crate) fn sync_sim_containers(world: &mut World) {
 
 /// Viewer button: release all containers, then start or stop fetching them.
 pub(crate) fn viewer_toggle(world: &mut World, ship: Entity) {
+    if let Some(mut berthed) = world.get_mut::<BerthedContainers>(ship) {
+        berthed.out = !berthed.out;
+        return;
+    }
     let Some(rig) = world.get::<CargoContainersAttached>(ship).map(|a| a.rig) else {
         return;
     };
@@ -329,6 +422,9 @@ pub(crate) fn action_label(state: Option<bool>) -> &'static str {
 }
 
 pub(crate) fn viewer_label(world: &World, ship: Entity) -> &'static str {
+    if let Some(berthed) = world.get::<BerthedContainers>(ship) {
+        return action_label(berthed.out.then_some(false));
+    }
     action_label(
         world
             .get::<ViewerCargo>(ship)
@@ -732,6 +828,44 @@ mod tests {
             world.query::<&SimContainerModel>().iter(&world).count(),
             count - 1
         );
+    }
+
+    #[test]
+    fn display_containers_leave_their_berths_and_return() {
+        let mut world = World::new();
+        world.init_resource::<Time>();
+        let berths = layout("ship.concept.07.karawane").unwrap().containers;
+        let ship = world
+            .spawn(BerthedContainers {
+                berths,
+                out: false,
+                time: 0.0,
+            })
+            .id();
+        let (_, home, travel) = berthed(&berths[0], 0);
+        let model = world
+            .spawn((
+                CargoContainer {
+                    berth: 0,
+                    owner: ship,
+                },
+                Transform::from_translation(home),
+            ))
+            .id();
+        let animate = world.register_system(animate_berthed_containers);
+        let run = |world: &mut World| {
+            world
+                .resource_mut::<Time>()
+                .advance_by(Duration::from_secs_f32(DRIFT_TIME));
+            world.run_system(animate).unwrap();
+            world.get::<Transform>(model).unwrap().translation
+        };
+        assert_eq!(viewer_label(&world, ship), "Container abdocken");
+        viewer_toggle(&mut world, ship);
+        assert_eq!(run(&mut world), home + travel);
+        assert_eq!(viewer_label(&world, ship), "Container holen");
+        viewer_toggle(&mut world, ship);
+        assert_eq!(run(&mut world), home);
     }
 
     #[test]

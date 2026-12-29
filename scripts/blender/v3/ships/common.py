@@ -26,36 +26,48 @@ plain Python (no bpy): the game tables are generated from ``LAYOUT``.
 ``ground``      y                      sole height of the extended legs
 ``bays``        [{"type": "deck", "centre": (x, deck_top, z)}]  or
                 [{"type": "flank", "side": +-1, "centre": (face_x, floor_y, z)}]
-``containers``  [{"centre": (x, y, z), "size": (w, h, l)}]  empty niches
+``containers``  [{"centre", "size": (w, h, l), "out": axis, "face": f}]  berths
+``capsules``    [{"size": "medium"|"large", "centre", "out": axis, "face": f}]
+                ``centre`` is where the docked container/capsule sits, ``out``
+                the way it leaves, optional ``face`` the hull surface coordinate
+                on that axis (draws an accent rim).  Sink them into the hull:
+                at most 0.5 above the surface (containers: at most a third).
 
-``finish`` adds turret decks, projector sockets, landing gear wells and drone
-hatches from that data, so ``build`` only shapes the hull and the bays.  Gear
-legs, hatch covers and bay doors are drawn by the game.
+``finish`` cuts the recesses for containers, capsules and drones out of the
+hull and adds turret decks, projector sockets, landing gear wells and hatch
+frames, so ``build`` only shapes the hull and the bays.  Containers, capsules,
+gear legs, hatch covers and bay doors are drawn by the game.
 """
 from __future__ import annotations
 
 # Triangle budgets (LOD0, LOD1, LOD2), design.md §7.1.
 BUDGETS = {
-    "S": (3500, 1500, 550),
-    "M": (6000, 2800, 1000),
-    "L": (9000, 4200, 1600),
-    "XL": (12000, 5500, 2200),
-    "XXL": (12000, 5500, 2200),
+    "S": (4500, 2200, 700),
+    "M": (7500, 3600, 1300),
+    "L": (11000, 5200, 2000),
+    "XL": (14000, 6800, 2700),
+    "XXL": (15000, 7000, 2800),
     "drone": (900, 400, 150),
     "part": (900, 400, 150),
 }
-# Class S must fit a bay: width, height including extended gear, length.
-S_LIMIT = (26.0, 8.0, 33.0)
+# Width, height including extended gear and hanging containers, length.
+S_LIMIT = (30.0, 11.0, 38.0)
+# Every ship with landing gear must fit every bay.
+GEAR_LIMIT = (32.0, 14.0, 66.0)
 # Ships that get extendable landing gear: all of class S and the small M.
 GEAR_SHIPS = ("ship.m2.scout", "ship.m2.standard", "ship.concept.05.pfeil", "ship.concept.09.kurier",
               "ship.concept.19.kuestenspeer", "ship.concept.21.glaskanne", "ship.concept.31.kleinschuerfer",
               "ship.concept.32.zubringer", "ship.concept.35.rettung", "ship.concept.36.schlepper",
               "ship.concept.37.patrouille")
-# Deck bay: width x, depth y, length z.  Flank bay: depth x, height y, width z.
-DECK_BAY = (31.0, 10.0, 38.0)
-FLANK_BAY = (38.0, 11.0, 31.0)
+# Clear size of every ship bay, on ships and stations: the craft lies along z.
+# Deck bay: width x, depth y, length z.  Flank bay: depth x, height y, length z.
+DECK_BAY = (36.0, 16.0, 70.0)
+FLANK_BAY = (36.0, 16.0, 70.0)
 # Half width the hull needs beside a deck bay, so the door leaves can slide out.
-DECK_BAY_OUTER = 23.3
+DECK_BAY_OUTER = 27.2
+CAPSULE_SIZES = {"medium": (4.4, 3.0, 7.2), "large": (6.2, 2.7, 9.8)}
+# Depth of a drone shaft behind a side hatch / a deck hatch.
+SHAFT_SIDE, SHAFT_TOP = 6.5, 4.5
 DRONE_SIZE = (4.0, 2.0, 5.0)  # width, height, length
 HATCH = (5.0, 3.0)  # width along the face, height
 DRONE_KINDS = ("guard", "grab", "mine", "mend")
@@ -101,13 +113,123 @@ def hatch_size(out):
     return (width, 0.0, width)
 
 
+def cut(s, centre, size):
+    """Remove the box from every part of the current LOD (windows excepted)."""
+    import bpy
+    from mathutils import Vector
+
+    bpy.context.view_layer.update()
+    collection = s.collections[s.lod]
+    low = [c - v / 2 for c, v in zip(centre, size)]
+    high = [c + v / 2 for c, v in zip(centre, size)]
+    targets = []
+    for obj in collection.objects:
+        if "Window" in obj.name:
+            continue
+        points = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+        if all(min(p[i] for p in points) < high[i] and max(p[i] for p in points) > low[i] for i in range(3)):
+            targets.append(obj)
+    if not targets:
+        return
+    before = set(collection.objects)
+    s.box("Cutter", centre, size, "dark")
+    cutter = next(obj for obj in collection.objects if obj not in before)
+    for target in targets:
+        modifier = target.modifiers.new("Recess", "BOOLEAN")
+        modifier.operation = "DIFFERENCE"
+        modifier.solver = "EXACT"
+        modifier.object = cutter
+        target.modifiers.move(len(target.modifiers) - 1, 0)
+        bpy.context.view_layer.objects.active = target
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+    bpy.data.objects.remove(cutter)
+
+
+def recess(s, centre, size, out, inner, outer, surface=None):
+    """Cut a pocket open towards ``out`` and line it.  ``centre``/``size`` give
+    its cross section; along ``out`` it runs from ``inner`` to ``outer``
+    (offsets from ``centre``).  The lining stops at ``surface``, the hull face,
+    so that it never stands proud of a shallow pocket."""
+    normal = "XYZ".index(_axis(out))
+    sign = out[normal]
+
+    def span(low, high, grow=(0.0, 0.0, 0.0)):
+        middle, extent = list(centre), [v + g for v, g in zip(size, grow)]
+        middle[normal] = centre[normal] + sign * (low + high) / 2
+        extent[normal] = abs(high - low)
+        return middle, extent
+
+    cut(s, *[tuple(v) for v in span(inner, outer + 0.6)])
+    middle, extent = span(inner + 0.03, inner + 0.2, (-0.06, -0.06, -0.06))
+    s.box("RecessFloor", tuple(middle), tuple(extent), "dark")
+    for axis in range(3):
+        if axis == normal:
+            continue
+        for side in (-1, 1):
+            end = outer - 0.6 if outer - inner > 1.2 else outer - 0.1
+            if surface is not None:
+                end = min(end, surface - 0.05)
+            if end - inner <= 0.25:
+                continue
+            middle, extent = span(inner + 0.2, end)
+            middle[axis] = centre[axis] + side * (size[axis] / 2 - 0.12)
+            extent[axis] = 0.18
+            s.box("RecessWall", tuple(middle), tuple(extent), "dark")
+
+
+def berth(s, spec, size):
+    """Recess a container or capsule so it sits inside the hull."""
+    centre, out = spec["centre"], spec["out"]
+    normal = "XYZ".index(_axis(out))
+    half = size[normal] / 2
+    pocket = tuple(v + 0.4 for v in size)
+    face = spec.get("face")
+    surface = None if face is None else (face - centre[normal]) * out[normal]
+    recess(s, centre, pocket, out, -half - 0.2, half, surface)
+    if face is None or s.lod == "LOD2":
+        return
+    first, second = [i for i in range(3) if i != normal]
+    for along, across in ((first, second), (second, first)):
+        for side in (-1, 1):
+            position, extent = list(centre), [0.4, 0.4, 0.4]
+            position[across] += side * (pocket[across] / 2 + 0.22)
+            position[normal] = face + out[normal] * 0.06
+            extent[along] = pocket[along] + 0.84
+            extent[normal] = 0.16
+            s.box("BerthRim", tuple(position), tuple(extent), "accent")
+
+
+def drone_shaft(s, spec):
+    """Visible shaft behind a drone hatch, with rails and lamps."""
+    at, out = spec["at"], spec["out"]
+    normal = "XYZ".index(_axis(out))
+    depth = SHAFT_TOP if out[1] else SHAFT_SIDE
+    size = tuple(v if v else 1.0 for v in hatch_size(out))
+    recess(s, at, size, out, -depth, 0.0)
+    across = 0 if normal != 0 else 2
+    height = 1 if normal != 1 else 2
+    for side in (-1, 1):
+        position, extent = list(at), [0.2, 0.2, 0.2]
+        position[normal] = at[normal] - out[normal] * (depth / 2 + 0.3)
+        position[across] += side * (size[across] / 2 - 0.3)
+        position[height] -= size[height] / 2 - 0.3
+        extent[normal] = depth - 1.0
+        s.box("ShaftRail", tuple(position), tuple(extent), "accent")
+        position[normal] = at[normal] - out[normal] * (depth - 0.35)
+        position[height] += size[height] - 0.6
+        extent = [0.3, 0.3, 0.3]
+        extent[across] = 0.9
+        extent[normal] = 0.12
+        s.box("ShaftLamp", tuple(position), tuple(extent), "window")
+
+
 def drone_hatch(s, spec):
-    """Dark opening with an accent frame; the sliding cover is drawn by the game."""
+    """Frame of a drone shaft; the sliding cover is drawn by the game."""
     at, out = spec["at"], spec["out"]
     size = hatch_size(out)
     centre = tuple(a + o * 0.04 for a, o in zip(at, out))
-    s.box("DroneMouth", centre, tuple(v if v else 0.08 for v in size), "dark")
     if s.lod == "LOD2":
+        s.box("DroneMouth", centre, tuple(v if v else 0.08 for v in size), "dark")
         return
     normal = "XYZ".index(_axis(out))
     first, second = [i for i in range(3) if i != normal]
@@ -123,6 +245,14 @@ def drone_hatch(s, spec):
 
 
 def finish(s, layout):
+    for spec in layout.get("containers", ()):
+        if "out" in spec:
+            berth(s, spec, spec["size"])
+    for spec in layout.get("capsules", ()):
+        berth(s, spec, CAPSULE_SIZES[spec["size"]])
+    if s.lod != "LOD2":
+        for spec in layout.get("drones", ()):
+            drone_shaft(s, spec)
     for at in layout.get("turrets", ()):
         turret_deck(s, at)
     for spec in layout.get("projectors", ()):
@@ -134,9 +264,9 @@ def finish(s, layout):
 
 
 def deck_bay(s, x, top, z, outer=DECK_BAY_OUTER):
-    """Bay for one class S ship, opening upwards: floor, walls, shoulders out to
-    ``outer`` and door tracks.  Keep all other geometry out of
-    x +-15.5, y top-10..top+1, z +-19; put bulkheads before and behind it."""
+    """Ship bay opening upwards: floor, walls, shoulders out to ``outer`` and
+    door tracks.  Keep all other geometry out of x +-18, y top-16..top+1,
+    z +-35; put bulkheads before and behind it."""
     width, depth, length = DECK_BAY
     floor = top - depth
     half, ends = length / 2, (z - length / 2, z + length / 2)
@@ -155,15 +285,16 @@ def deck_bay(s, x, top, z, outer=DECK_BAY_OUTER):
     if s.lod == "LOD2":
         return
     for side in (-1, 1):
-        s.box("GuideStripe", (x + side * 13.6, floor + 0.08, z), (0.5, 0.12, length - 4.0), "accent")
-        for offset in (-15.0, -5.0, 5.0, 15.0):
-            s.box("BayLamp", (x + side * (width / 2 - 0.08), top - 4.0, z + offset), (0.2, 0.6, 3.0), "window")
+        s.box("GuideStripe", (x + side * 16.0, floor + 0.08, z), (0.5, 0.12, length - 4.0), "accent")
+        for offset in (-28.0, -14.0, 0.0, 14.0, 28.0):
+            s.box("BayLamp", (x + side * (width / 2 - 0.08), top - 5.0, z + offset), (0.2, 0.6, 3.0), "window")
 
 
 def flank_bay(s, side, face, floor, z):
-    """Bay for one class S ship, entered sideways through the face x = ``face``
-    (``side`` +1 starboard, -1 port).  Keep all other geometry out of the box
-    38 deep from the face, y floor..floor+11, z +-15.5."""
+    """Ship bay entered sideways through the face x = ``face`` (``side`` +1
+    starboard, -1 port).  Keep all other geometry out of the box 36 deep from
+    the face, y floor..floor+16, z +-35.  Above and below the opening the face
+    needs 8 u of wall for the door halves."""
     depth, height, width = FLANK_BAY
     inner = face - side * depth
     middle = (face + inner) / 2
@@ -177,9 +308,9 @@ def flank_bay(s, side, face, floor, z):
     if s.lod == "LOD2":
         return
     for end in (-1, 1):
-        s.box("GuideStripe", (middle, floor + 0.08, z + end * 13.6), (depth - 4.0, 0.12, 0.5), "accent")
-        for offset in (8.0, 19.0, 30.0):
-            s.box("BayLamp", (face - side * offset, floor + 7.0, z + end * (width / 2 - 0.08)), (3.0, 0.6, 0.2),
+        s.box("GuideStripe", (middle, floor + 0.08, z + end * 31.0), (depth - 4.0, 0.12, 0.5), "accent")
+        for offset in (8.0, 18.0, 28.0):
+            s.box("BayLamp", (face - side * offset, floor + 10.0, z + end * (width / 2 - 0.08)), (3.0, 0.6, 0.2),
                   "window")
 
 
@@ -187,10 +318,12 @@ def bay_box(spec):
     """(min, max) of the free volume of a bay, shrunk by 1 u against its linings."""
     x, y, z = spec["centre"]
     if spec["type"] == "deck":
-        low, high = (x - 15.5, y - 10.0, z - 19.0), (x + 15.5, y + 1.0, z + 19.0)
+        width, depth, length = DECK_BAY
+        low, high = (x - width / 2, y - depth, z - length / 2), (x + width / 2, y + 1.0, z + length / 2)
     else:
-        inner = x - spec["side"] * FLANK_BAY[0]
-        low, high = (min(x, inner), y, z - 15.5), (max(x, inner), y + FLANK_BAY[1], z + 15.5)
+        depth, height, length = FLANK_BAY
+        inner = x - spec["side"] * depth
+        low, high = (min(x, inner), y, z - length / 2), (max(x, inner), y + height, z + length / 2)
     return tuple(v + 1.0 for v in low), tuple(v - 1.0 for v in high)
 
 
@@ -215,13 +348,42 @@ def check(asset_id, cls, layout, points, triangles):
         for x, y, z in gear:
             if ground is not None and y - ground < 0.6:
                 errors.append(f"leg at {(x, y, z)} is shorter than 0.6")
-    if cls == "S":
-        width = high[0] - low[0]
-        height = high[1] - min(bottom, ground if ground is not None else bottom)
-        length = high[2] - low[2]
-        for name, value, limit in zip(("width", "height with gear", "length"), (width, height, length), S_LIMIT):
-            if value > limit + 0.05:
-                errors.append(f"class S {name} {value:.2f} exceeds {limit}")
+    size = (high[0] - low[0], high[1] - min(bottom, ground if ground is not None else bottom), high[2] - low[2])
+    limits = [("class S", S_LIMIT)] if cls == "S" else []
+    if asset_id in GEAR_SHIPS:
+        limits.append(("bay fit", GEAR_LIMIT))
+    for label, limit in limits:
+        for name, value, most in zip(("width", "height with gear", "length"), size, limit):
+            if value > most + 0.05:
+                errors.append(f"{label} {name} {value:.2f} exceeds {most}")
+    if asset_id.startswith("ship."):
+        if not layout.get("containers") or any("out" not in c for c in layout.get("containers", ())):
+            errors.append("needs at least one container berth, each with an out direction")
+        if not layout.get("capsules"):
+            errors.append("needs at least one rescue capsule berth")
+    pockets = []
+    for spec in layout.get("containers", ()):
+        pockets.append(("container", spec["centre"], spec["size"]))
+    for spec in layout.get("capsules", ()):
+        pockets.append(("capsule", spec["centre"], CAPSULE_SIZES[spec["size"]]))
+    for spec in layout.get("drones", ()):
+        depth = SHAFT_TOP if spec["out"][1] else SHAFT_SIDE
+        centre = tuple(a - o * depth / 2 for a, o in zip(spec["at"], spec["out"]))
+        extent = tuple(depth if o else (v or 1.0) for o, v in zip(spec["out"], hatch_size(spec["out"])))
+        pockets.append(("drone shaft", centre, extent))
+
+    def overlap(a_low, a_high, b_low, b_high):
+        return all(a_low[i] < b_high[i] - 0.05 and a_high[i] > b_low[i] + 0.05 for i in range(3))
+
+    boxes = [(name, [c - v / 2 for c, v in zip(centre, extent)], [c + v / 2 for c, v in zip(centre, extent)])
+             for name, centre, extent in pockets]
+    for index, (name, a_low, a_high) in enumerate(boxes):
+        for number, spec in enumerate(layout.get("bays", ())):
+            if overlap(a_low, a_high, *bay_box(spec)):
+                errors.append(f"{name} at {pockets[index][1]} reaches into ship bay {number}")
+        for other, b_low, b_high in boxes[index + 1:]:
+            if overlap(a_low, a_high, b_low, b_high):
+                errors.append(f"{name} at {pockets[index][1]} overlaps a {other}")
     for spec in layout.get("drones", ()):
         _axis(spec["out"])
         if spec["kind"] not in DRONE_KINDS:

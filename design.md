@@ -236,7 +236,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 
 ### 4.9 Verschlossene Docks
 
-- **Amboss ist keine Großwerft**, sondern ein schlankes, strömförmiges Dockschiff (`168 u`, spitzer Bug) mit **zwei** hintereinander liegenden, nach oben offenen Buchten (je `31 × 10 × 38 u`, getrennt durch ein `4 u` breites Zwischendeck) für Schiffe der Klasse S. Beide Tore öffnen derzeit gemeinsam.
+- **Amboss ist keine Großwerft**, sondern ein schlankes, strömförmiges Dockschiff (`168 u`, spitzer Bug) mit **einer** nach oben offenen Bucht (`36 × 16 × 70 u`) mit zwei Liegeplätzen hintereinander. Die Bucht fasst jedes Schiff mit Fahrwerk; dasselbe Maß gilt für alle Buchten auf Schiffen und an Stationen.
 - **Panzertore:** vier gleiche Deckplatten (`part.v3.blast_door`), je zwei pro Seite, die teleskopartig seitlich auf die Schultern fahren. Die Tore öffnen in `3 s`; erst dann steigt das Schiff waagerecht und senkrecht heraus. Flug wie beim Abstoßen: `10 s`, Gegenschub ab `7 s`.
 - Der Ablauf ist rückwärts abspielbar (Andocken) und so angelegt, dass Stationen ihn später übernehmen können.
 - **Schub beim An- und Abdocken (allgemeine Regel, auch für spätere Stationen):** Jedes Schiff, das ein Dock verlässt oder anfliegt, zeigt seine Düsen: beim Start schieben die unteren, beim Andocken die oberen hinein, gebremst wird mit den jeweils anderen.
@@ -267,7 +267,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 | Schürfer | 60 | 0 | 2 × 30 | unten hintereinander | 1 |
 | Holk (Hauler) | 800 | 200 | 6 × 100 | seitlich im Spantenrahmen | 3 |
 | Standard | 300 | 100 | 2 × 100 | unten nebeneinander | 1 |
-| Amboss (nur Modell) | – | – | 2 groß | unten nebeneinander | 2 |
+| Amboss (nur Modell) | – | – | 4 groß | unten in zwei Reihen | 2 |
 
 (Ein Griff besteht aus vier Strahlen; die Zahl der Emitter am Modell ist davon unabhängig.)
 
@@ -283,7 +283,8 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - **Frachtterminal:** Stationen mit Terminal ziehen freie Container in ihre Zellen und geben sie auf Wunsch wieder aus; die Ladung bleibt im Container (`docs/station-design.md` §12.4).
 - **Speichern:** Je Container eine Zeile mit Größe, Sektor, Ort, Phase und dem Schiff, das ihn gerade hält, dazu seine Ladung.
 - **Anzeige:** Container sind außen sichtbar; der Füllstand steht im HUD (je ein Feld für Rumpf, jeden Container mit seiner Ladung und jeden freien Platz, nach Warenart gefärbt). Der Modellviewer zeigt Abdocken, Traktorstrahl und Andocken mit demselben Ablauf.
-- **Nischen statt Anbau:** Jeder Liegeplatz ist eine Mulde, in der der Container zu etwa zwei Dritteln verschwindet, mit Rahmen in Akzentfarbe und vier Klammern. Leer zeigt er einen dunklen Boden. Lotse und Dachs haben ausgeschnittene Bodennischen, der Holk einen aufgebauten Spantenrahmen, der Amboss zwei Seitenschürzen mit Mittelkiel.
+- **Modell und Container sind getrennt:** Das Schiffsmodell enthält nur die leere Mulde; der Container ist ein eigenes Modell. Schiffe, die noch nicht fliegbar sind, haben in der Simulation keine Container: Im Modellviewer sind diese dort reine Darstellung ohne Ladung und werden erst mit dem Schiff zu eigenen Einträgen.
+- **Nischen statt Anbau:** Jeder Liegeplatz ist eine Mulde, in der der Container zu etwa zwei Dritteln verschwindet, mit Rahmen in Akzentfarbe und vier Klammern. Leer zeigt er einen dunklen Boden. Lotse und Dachs haben ausgeschnittene Bodennischen, der Holk einen aufgebauten Spantenrahmen, der Amboss zwei Containerreihen unter dem Rumpf.
 - **Vierpunktgriff:** Jeder Halt fasst das Objekt an vier Punkten einer Seitenfläche, möglichst von verschiedenen Emittern. Jeder Emitter zeigt zu seinem Punkt und sieht ihn frei; kein Strahl führt durch die eigene Hülle, angedockte Container, Stationen oder andere Schiffe. Ohne Griff wird nichts bewegt, und der Flugweg wird so gewählt, dass der Griff erhalten bleibt. Die Anzeige sind vier Strahlen und der Rahmen zwischen den Punkten. Dasselbe gilt für die Kapselbergung und den Kapselstrahl der Bergungsstation.
 - **Projektoren:** bündige achteckige Fassung im Rumpf, darin drei Klappen und eine Linse, die beim Halten öffnen bzw. ausfahren und pulsiert. Sie sitzen rundum (oben, unten, beide Seiten, Bug und Heck), nie auf Containern: Lotse `12`, Dachs `15`, Holk `21`, Amboss `17`; Radius `0,35 u` bis `2,2 u`.
 - **Eine Quelle:** Liegeplätze und Projektoren stehen in `assets/container_rigs.json`; Blender liest die Datei, `scripts/blender/export_container_rigs.py` erzeugt daraus die Rust-Tabelle.

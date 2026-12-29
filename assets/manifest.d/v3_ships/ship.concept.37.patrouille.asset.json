@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.37.patrouille.blend",
-    "sha256": "8b85edfac5bbfb1f4da90ef71b84fff6eb5e477e05810ef38dc57881a074c48a"
+    "sha256": "12e691f8b6bcb71cc4bfcb9c36933a2b8241331aab17d4b90b5082e50e9f25c4"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 2012,
+      "triangles": 2224,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -24,18 +24,18 @@
       "bounds": {
         "min": [
           -12.449999809265137,
-          -2.140000104904175,
+          -2.640000104904175,
           -15.0
         ],
         "max": [
           12.449999809265137,
-          4.199999809265137,
-          15.0
+          5.599999904632568,
+          15.210000038146973
         ]
       }
     },
     "LOD1": {
-      "triangles": 1460,
+      "triangles": 1672,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -44,18 +44,18 @@
       "bounds": {
         "min": [
           -12.449999809265137,
-          -2.140000104904175,
+          -2.640000104904175,
           -15.0
         ],
         "max": [
           12.449999809265137,
-          4.199999809265137,
-          15.0
+          5.599999904632568,
+          15.210000038146973
         ]
       }
     },
     "LOD2": {
-      "triangles": 548,
+      "triangles": 692,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -63,13 +63,13 @@
       "bounds": {
         "min": [
           -12.199999809265137,
-          -2.140000104904175,
+          -2.640000104904175,
           -15.0
         ],
         "max": [
           12.199999809265137,
-          4.099999904632568,
-          15.0
+          5.400000095367432,
+          15.210000038146973
         ]
       }
     }
@@ -77,41 +77,41 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.37.patrouille.lod0.glb",
-      "bytes": 280660,
-      "sha256": "b1354d19f430222bd9bc11827e722e41d82336f2a3653980749afa7abd21be11"
+      "bytes": 309936,
+      "sha256": "e05c9553b57aa1b71887eb1b593f98c3a243a14f399e11a2e26c6d9c161c28f6"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.37.patrouille.lod1.glb",
-      "bytes": 205636,
-      "sha256": "d3192a2821ee0b77d8976e001cd08ee8ff930e2c6081a1ab9b53de90fe42842c"
+      "bytes": 234912,
+      "sha256": "81b590f6854b692c38f15ca22da5a337e2995aa1c5a36dd40ce73db2525ec76f"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.37.patrouille.lod2.glb",
-      "bytes": 80240,
-      "sha256": "169b22674faa1b45b0b20eb7c9603be17d484b49718a8716a2a793c708727713"
+      "bytes": 100104,
+      "sha256": "9206370f4e29f54df679e3795d10e872618318990023574824ff86516714d616"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.37.patrouille_collision.glb",
-      "bytes": 4760,
-      "sha256": "70ee67d9d6e406f0ab76b41fe8d339a8a276ec91041ba50a4d133bad7edddc38"
+      "bytes": 4744,
+      "sha256": "f1b143b5f2c7663c37b09d354577733aac494910f1602ccea074a845a52fd0c4"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.concept.37.patrouille.three_quarter.png",
-      "sha256": "1a5f7b3dd071fd0f9d2956a67d33e4eaa802a23ba165f52ad0b572746f89ae5f"
+      "sha256": "3669e26724cf46cf80cf6dbd7c8fb1e0a4d05a514c30cecdb279b200c847f426"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.37.patrouille.chase.png",
-      "sha256": "811b39708dfd783023d630700cc1663b26cb6c7ab0a0dddc404768a93ec05dda"
+      "sha256": "595fd2eeee0ca7d2e8633109a7d7deaf7c8287259202241396d883fdcc86787b"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.37.patrouille.top.png",
-      "sha256": "24fc42c32b8c8385e4ea519de46a52923dad6f31cdbb2f78de25a079cd5333e7"
+      "sha256": "22de11c0bf9498f76579d1db713d1e883747df9c210258a750fd88138ae9543f"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.37.patrouille.side.png",
-      "sha256": "8daab5641a2bbc4e00d5661e16aea2e46305366205b9b154dccf84a38927fa80"
+      "sha256": "0731632c73bc9e22af615e8f3161e5f12beef4deebb9b963eca1a61a469823f6"
     }
   ],
   "verification": {

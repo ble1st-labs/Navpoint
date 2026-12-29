@@ -7,7 +7,9 @@
 
 - **Zeichen:** Draufsicht, Bug links (`<`). `[T]` Turm, `[F]` feste Waffe, `[M]` Raketenwerfer, `(U)` Utility, `▦` Container, `◯` Tank.
 - **Türme** sitzen bündig auf den `+Y`-Decks, die Unterseite bleibt frei für die Landung. Koordinaten `(x, z)` ab Schiffsmitte, `−Z` ist der Bug.
-- **Klasse S** passt in eine Bucht: höchstens `26` breit, `33` lang und mit Container `8` hoch.
+- **Jedes Schiff mit Fahrwerk** passt in jede Bucht: höchstens `32` breit, `66` lang und mit Fahrwerk `14` hoch (Klasse S zusätzlich `30 × 11 × 38`).
+- **Mulden:** Container, Rettungskapseln und Drohnen sitzen in echten Aussparungen des Rumpfs. Die Modelle enthalten nur die Mulden; Container, Kapseln, Klappen, Fahrwerk und Tore zeichnet das Spiel.
+- **Platz für Innereien:** Neben Buchten und Mulden bleibt Rumpfvolumen für Reaktor, Tanks und Decks.
 - **Ab Klasse M** wird außen am Dockarm angedockt.
 - **Projektoren:** Jedes Schiff hat mindestens einen Traktorstrahl. Die Modelle der neuen Schiffe tragen die bündigen Fassungen; sie öffnen sich noch nicht.
 
@@ -17,20 +19,21 @@ Alles hier ist Darstellung. Die Daten stehen als `LAYOUT` in den Schiffsmodulen 
 
 ### Buchten der Träger
 
-Jede Bucht fasst ein Schiff der Klasse S. Die Tore liegen nah an der Hülle und sind zu, ein gedocktes Schiff wird entladen. Der Hangar-Knopf öffnet alle Buchten eines Schiffs gemeinsam (wie beim Amboss), dann kommt je ein Lotse auf seinem Fahrwerk heraus.
+Jede Bucht misst innen `36 × 16 × 70 u` und fasst jedes Schiff mit Fahrwerk, auf Schiffen wie an Stationen. Die Tore liegen nah an der Hülle und sind zu, ein gedocktes Schiff wird entladen. Der Hangar-Knopf öffnet alle Buchten eines Schiffs gemeinsam, dann kommt je ein Lotse auf seinem Fahrwerk heraus.
 
 | Träger | Buchten | Art | Tor | Ablauf |
 |---|---:|---|---|---|
-| Horizont | 2 | Deck (`31 × 10 × 38 u`) | 4 Panzerblätter je Bucht | senkrecht nach oben |
+| Amboss | 1 | Deck | 4 Panzerblätter | senkrecht nach oben |
+| Horizont | 2 | Deck | wie oben | wie oben |
 | Albatros | 2 | Deck | wie oben | wie oben |
-| Galeone | 1 | Deck | wie oben | wie oben |
+| Galeone | 1 | Deck, in den Rumpf eingelassen | wie oben | wie oben |
 | Zisterne | 1 | Deck | wie oben | wie oben |
-| Seeadler | 4 | Flanke (`38` tief, `11` hoch, `31` breit) | 2 Hälften, nach unten und oben | waagerecht zur Seite, Bug voran |
-| Horst | 8 | Flanke | wie oben | wie oben |
+| Seeadler | 4 | Flanke | 2 Hälften, nach unten und oben | waagerecht zur Seite, Bug voran |
+| Horst | 8 | Flanke, in zwei Ebenen | wie oben | wie oben |
 
 ### Drohnen
 
-Jede Drohnenklappe ist ein Hartpunkt. Die Klappe schiebt an der Hülle auf (wo nichts sie trägt, rollt sie zur Oberkante), die Drohne fährt aus dem Rumpf heraus und schwebt davor. Zurück fährt sie hinein, wird dort entladen, und die Klappe schließt. Der Ablauf lässt sich jederzeit umkehren. Modelle: Wächter, Greifer, Bergbau, Reparatur (`assets/runtime/drones/`, je `4 × 2 × 5 u`).
+Jede Drohnenklappe ist ein Hartpunkt über einem sichtbaren Schacht (seitlich `6,5 u`, im Deck `4,5 u` tief). Die Tür besteht aus zwei Flügeln, die von der Mitte auseinanderfahren; die Drohne fährt aus dem Schacht heraus und schwebt davor. Zurück fährt sie hinein, wird dort entladen, und die Klappe schließt. Der Ablauf lässt sich jederzeit umkehren. Modelle: Wächter, Greifer, Bergbau, Reparatur (`assets/runtime/drones/`, je `4 × 2 × 5 u`).
 
 | Schiff | Wächter | Greifer | Bergbau | Reparatur |
 |---|---:|---:|---:|---:|
@@ -55,7 +58,7 @@ Kompass, Depesche, Sperber, Hornisse, Schwalbe, Habicht und Lotse haben keine Dr
 
 ### Landefahrwerk
 
-Ausfahrbar an allen Schiffen der Klasse S (Lotse, Kompass, Depesche, Maulwurf, Sperber, Schwalbe, Storch, Habicht) und an Passat, Hornisse und Biber. Die drei mittleren passen mit `55`–`64 u` Länge nicht in die heutigen Buchten. Eingefahren ist das Fahrwerk nicht zu sehen. Im Sektor fährt der Lotse es von der Anfrage einer Bucht bis nach dem Ablegen selbst aus.
+Ausfahrbar an allen Schiffen der Klasse S (Lotse, Kompass, Depesche, Maulwurf, Sperber, Schwalbe, Storch, Habicht) und an Passat, Hornisse und Biber. Alle passen in die Buchten. Eingefahren ist das Fahrwerk nicht zu sehen. Im Sektor fährt der Lotse es von der Anfrage einer Bucht bis nach dem Ablegen selbst aus.
 
 ### Modellviewer
 
@@ -64,24 +67,28 @@ Ausfahrbar an allen Schiffen der Klasse S (Lotse, Kompass, Depesche, Maulwurf, S
 | Drohnen abdocken / andocken | `X` | mit Drohnenklappen |
 | Fahrwerk ausfahren / einfahren | `G` | mit Fahrwerk |
 | Scout starten / andocken | – | Träger und Amboss |
+| Container abdocken / andocken | – | mit Containerplätzen |
+| Kapseln auswerfen | – | mit Kapselplätzen |
 
 ## Übersicht
 
+Die ASCII-Draufsichten weiter unten zeigen den ersten Entwurf. Längen, Container und Kapseln dieser Tabelle entsprechen den Modellen.
+
 | Schiff | Klasse | Länge | F | T | M | U | Container | Strahlen | Rettung | Dock |
 |---|---|---:|---:|---:|---:|---:|---|---:|---|---|
-| Kompass | S | 33 | 0 | 1 | 0 | 0 | 2 × 30 | 1 | Cockpit | Bucht |
-| Depesche | S | 27 | 0 | 1 | 0 | 1 | 1 × 30 | 1 | Cockpit | Bucht |
-| Maulwurf | S | 30 | 1 | 1 | 0 | 1 | 1 × 30 | 1 | Cockpit | Bucht |
-| Sperber | S | 24 | 2 | 0 | 0 | 0 | – | 1 | Cockpit | Bucht |
-| Passat | M | 64 | 2 | 2 | 0 | 1 | 1 × 30 | 1 | 1 × mittel | Arm |
-| Hornisse | M | 55 | 4 | 1 | 2 | 0 | – | 1 | 1 × mittel | Arm |
-| Meridian | M | 97 | 1 | 2 | 0 | 3 | 2 × 100 | 2 | 2 × mittel | Arm |
+| Kompass | S | 32 | 0 | 1 | 0 | 0 | 2 × 30 | 1 | 1 × mittel | Bucht |
+| Depesche | S | 28 | 0 | 1 | 0 | 1 | 1 × 30 | 1 | 1 × mittel | Bucht |
+| Maulwurf | S | 31 | 1 | 1 | 0 | 1 | 1 × 30 | 1 | 1 × mittel | Bucht |
+| Sperber | S | 27 | 2 | 0 | 0 | 0 | 1 × 30 | 1 | 1 × mittel | Bucht |
+| Passat | M | 64 | 2 | 2 | 0 | 1 | 2 × 30 | 1 | 2 × mittel | Arm |
+| Hornisse | M | 54 | 4 | 1 | 2 | 0 | 1 × 30 | 1 | 2 × mittel | Arm |
+| Meridian | M | 98 | 1 | 2 | 0 | 3 | 2 × 100 | 2 | 2 × mittel | Arm |
 | Kogge | M | 97 | 0 | 2 | 0 | 2 | 4 × 100 | 2 | 2 × mittel | Arm |
-| Horizont | L | 165 | 2 | 5 | 0 | 3 | 2 × 100 | 3 | 2 × groß | Arm |
-| Galeone | L | 162 | 0 | 4 | 0 | 6 | 10 × 100 | 4 | 2 × groß | Arm |
-| Zisterne | L | 160 | 0 | 4 | 0 | 4 | – (Tanks) | 2 | 2 × groß | Arm |
-| Seeadler | XL | 225 | 4 | 6 | 2 | 2 | 2 × 100 | 3 | 4 × groß | Arm |
-| Horst | XXL | 260 | 0 | 8 | 0 | 8 | 4 × 100 | 4 | 6 × groß | Arm |
+| Horizont | L | 214 | 2 | 5 | 0 | 3 | 2 × 100 | 3 | 4 × groß | Arm |
+| Galeone | L | 182 | 0 | 4 | 0 | 6 | 10 × 100 | 4 | 4 × groß | Arm |
+| Zisterne | L | 204 | 0 | 4 | 0 | 4 | 4 × 30 | 2 | 4 × groß | Arm |
+| Seeadler | XL | 244 | 4 | 6 | 2 | 2 | 2 × 100 | 3 | 6 × groß | Arm |
+| Horst | XXL | 268 | 0 | 8 | 0 | 8 | 4 × 100 | 4 | 8 × groß | Arm |
 
 **Kompass:** Er bekommt `2 × 30` statt `2 × 100`, damit er in eine Bucht passt (`design.md` §4.11, geplant; das Spiel rechnet noch mit `2 × 100`).
 
@@ -183,11 +190,7 @@ Ausfahrbar an allen Schiffen der Klasse S (Lotse, Kompass, Depesche, Maulwurf, S
 
 ### Maulwurf (`ship.concept.31.kleinschuerfer`, neu)
 
-```text
-      [F]════╗  ┌─────────┐
-        (U)  ╟──┤   [T]   ╞══
-             ╝  └─────────┘
-```
+Spiegelsymmetrisch: je ein Erzsilo an beiden Flanken, Cockpit und Laserkopf mittig, Drohnenschacht im Deck.
 
 - **Rolle:** Einstiegs-Schürfer.
 - **Funktionen:** Mining-Laser am Arm, Erz einsammeln.
@@ -209,17 +212,11 @@ Ausfahrbar an allen Schiffen der Klasse S (Lotse, Kompass, Depesche, Maulwurf, S
 
 ### Hornisse (`ship.concept.21.glaskanne`)
 
-```text
-      [F]══════╗        [M]
-      [F]══════╩════┬────────┐
-                    │  [T]   ╞══
-      [F]══════╦════┴────────┘
-      [F]══════╝        [M]
-```
+Schlanker Rumpf ohne Ausleger; vier Geschützläufe und die Raketenbehälter liegen direkt am Rumpf.
 
 - **Rolle:** Glaskanone: viel Schaden, wenig Schutz.
 - **Funktionen:** Angriff auf große Ziele.
-- **Turm (1 × S):** `(0, 10)`
+- **Turm (1 × S):** `(0, −1,5)`
 
 ### Seeadler (`ship.concept.28.sturmgeleit`)
 

@@ -204,6 +204,8 @@ pub fn main() {
                         cargo_containers::remove_orphan_models.run_if(screens::in_sector_or_viewer),
                         cargo_containers::animate_viewer_containers
                             .run_if(screens::in_sector_or_viewer),
+                        cargo_containers::animate_berthed_containers
+                            .run_if(screens::in_sector_or_viewer),
                         cargo_containers::emit_container_puffs.run_if(screens::in_sector_or_viewer),
                         projectors::attach_projectors.run_if(screens::in_sector_or_viewer),
                         projectors::sync_station_projectors.run_if(screens::in_sector_or_viewer),

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.chemistry.blend",
-    "sha256": "9fe111e93688db6429f706c6039f71cffd488db5ac2ab5f3d2d6c45019d45219"
+    "sha256": "99895e0d4fde902c2d6a1995151f4b00ae647c9e4c52881ab45d6c17c1aaeb3b"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 9532,
+      "triangles": 9620,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -284.8699951171875,
-          -61.900001525878906,
-          -131.52000427246094
+          -370.1300048828125,
+          -98.44000244140625,
+          -167.52000427246094
         ],
         "max": [
-          300.8699951171875,
-          58.30000305175781,
+          390.92999267578125,
+          92.68000030517578,
           156.8699951171875
         ]
       }
     },
     "LOD1": {
-      "triangles": 6558,
+      "triangles": 6570,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,19 +43,19 @@
       ],
       "bounds": {
         "min": [
-          -284.8699951171875,
-          -61.900001525878906,
-          -131.52000427246094
+          -370.1300048828125,
+          -98.44000244140625,
+          -167.52000427246094
         ],
         "max": [
-          300.8699951171875,
-          58.30000305175781,
+          390.92999267578125,
+          92.68000030517578,
           156.8699951171875
         ]
       }
     },
     "LOD2": {
-      "triangles": 1934,
+      "triangles": 1940,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -63,13 +63,13 @@
       ],
       "bounds": {
         "min": [
-          -284.8999938964844,
-          -61.20000076293945,
-          -131.52000427246094
+          -370.1600036621094,
+          -97.74000549316406,
+          -167.52000427246094
         ],
         "max": [
-          300.8999938964844,
-          57.599998474121094,
+          390.9599914550781,
+          91.9800033569336,
           156.90000915527344
         ]
       }
@@ -78,41 +78,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.chemistry.lod0.glb",
-      "bytes": 1301908,
-      "sha256": "7f2a13075ca85786e648b6a4d00cff2453bcbfbf90af41028c8427fb3e0e756c"
+      "bytes": 1310916,
+      "sha256": "8898298ff8c078c2dbb1b93bc048279d563c148dc7e1c564b335945f25613563"
     },
     {
       "path": "assets/runtime/stations/station.chemistry.lod1.glb",
-      "bytes": 900508,
-      "sha256": "782526f5cdb7b2bc1a8a5986789e170a8eee0a499ff964ad6d395b068619500d"
+      "bytes": 901732,
+      "sha256": "5e121c291068348ce8d65abcf443194887f2ff061bf86e1c4d2c9cda893bd64a"
     },
     {
       "path": "assets/runtime/stations/station.chemistry.lod2.glb",
-      "bytes": 262380,
-      "sha256": "b54fe5a409e2414c4426344c453539f28e75736ed18c2408737eb342c354cbd3"
+      "bytes": 263032,
+      "sha256": "edf3a8bad95d9a2a160cd50655af96f77e16fac91309c5e976178bdebd516bfd"
     },
     {
       "path": "assets/runtime/stations/station.chemistry_collision.glb",
-      "bytes": 114968,
-      "sha256": "91dc3df8eb6d9c5cd42da6fffa002425c3521aebac7d811e124d49e7bf193491"
+      "bytes": 117364,
+      "sha256": "6051ad494b81cb662665d88d4832ecd86105f1bdbc9fad6854aacd64a6cbf32e"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.chemistry.three_quarter.png",
-      "sha256": "a6ab47b21b1728afec04e69f7483033e680113f71178bd62257f1278a417ad63"
+      "sha256": "e11aab2c5f0bd0ad14adcbeaafe551b120920826230ff69397f601f6425d4019"
     },
     {
       "path": "assets/previews/stations/station.chemistry.chase.png",
-      "sha256": "c693a5c103c65a7c88c8555abcd002d836ec968d4d3ecf66b529a5f3f56491c7"
+      "sha256": "a6aa9a7e1e90aa3b0f3f00d9af26c276219b13ddff025a0c05249e7d22181354"
     },
     {
       "path": "assets/previews/stations/station.chemistry.top.png",
-      "sha256": "e5e3640cbab7ff6891608649b4bfc5d745f4834f986b5f3828172425b5ea42bb"
+      "sha256": "9858a3f0421a7e2b51b61594091043c38307043000c3f4ea7b71f128b8cfeee5"
     },
     {
       "path": "assets/previews/stations/station.chemistry.side.png",
-      "sha256": "9fbcb3db3be115e0cab95349a16b96f49818eccf2774169e661e2f8c3b55cbd1"
+      "sha256": "7a713d5050a709101a00a194e581a1ba207d79011a5696317380cfd18e5975db"
     }
   ],
   "verification": {

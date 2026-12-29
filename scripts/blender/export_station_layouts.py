@@ -28,7 +28,8 @@ DIRECTIONS = 200
 
 
 def load(key):
-    return importlib.import_module(f"stations.{key}").LAYOUT
+    """The final LAYOUT, as the build uses it."""
+    return common.fatten(importlib.import_module(f"stations.{key}").LAYOUT)
 
 
 # ----------------------------------------------------------------------- berths

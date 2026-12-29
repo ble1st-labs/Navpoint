@@ -24,8 +24,9 @@ pub const GUIDE_REQUEST_RANGE: f32 = 300.0;
 pub const GUIDE_CAPTURE_RANGE: f32 = 120.0;
 /// A berth must be this much closer before the assignment moves to it.
 const RETARGET_MARGIN: f32 = 10.0;
-/// Bay centres along the Amboss, as modelled in `build_ships.py::werft`.
-pub const BAY_Z: [f32; 2] = [-26.0, 16.0];
+/// The two places along the one deck bay of the Amboss, as modelled in
+/// `build_ships.py::werft` (bay 36 x 16 x 70 around `z -5`, deck top `y 9`).
+pub const BAY_Z: [f32; 2] = [-22.5, 12.5];
 /// Further than this from its rest position a ship may still break off.
 const CLEAR_DISTANCE: f32 = 12.0;
 const GUIDE_SPEED: f32 = 12.0;
@@ -54,8 +55,8 @@ pub struct Berth {
 
 const fn bay(x: f32, z: f32, door: usize, name: &'static str) -> Berth {
     Berth {
-        approach: Vec3::new(x, 32.5, z),
-        rest: Vec3::new(x, -1.2, z),
+        approach: Vec3::new(x, 36.5, z),
+        rest: Vec3::new(x, -3.2, z),
         yaw: 0.0,
         door: Some(door),
         class: ShipClassId::Scout,
@@ -66,21 +67,21 @@ const fn bay(x: f32, z: f32, door: usize, name: &'static str) -> Berth {
 
 static AMBOSS_BERTHS: [Berth; 2] = [
     bay(0.0, BAY_Z[0], 0, "Bucht 1"),
-    bay(0.0, BAY_Z[1], 1, "Bucht 2"),
+    bay(0.0, BAY_Z[1], 0, "Bucht 2"),
 ];
 
 /// The Amboss is a ship, not a station module: its data is written here.
 static AMBOSS: StationSpec = StationSpec {
     berths: &AMBOSS_BERTHS,
     gates: &[],
-    bays: 2,
+    bays: 1,
     quays: &[],
     terminal: None,
     turrets: &[],
     emitters: &[],
     hull: &[LocalAabb::new(
-        Vec3::new(-28.0, -20.0, -90.0),
-        Vec3::new(28.0, 9.0, 84.0),
+        Vec3::new(-33.0, -20.0, -90.0),
+        Vec3::new(33.0, 14.5, 84.0),
     )],
 };
 

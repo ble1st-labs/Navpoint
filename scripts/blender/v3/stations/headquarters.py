@@ -121,8 +121,8 @@ def keep_boxes(z0, z1, floor=None):
             boxes.append(((-half, -height, z0), (half, -floor, z1)))
     if floor is not None:
         side = round(hx, 1)
-        boxes += [((-side, -floor, z0), (-common.GATE_HALF, floor, z1)),
-                  ((common.GATE_HALF, -floor, z0), (side, floor, z1))]
+        boxes += [((-side, -floor, z0), (-common.DESIGN_HALF, floor, z1)),
+                  ((common.DESIGN_HALF, -floor, z0), (side, floor, z1))]
     return boxes
 
 
@@ -172,10 +172,10 @@ def fin_boxes():
 
 HIT_BOXES = (
     # The keep around the gate block, then solid, then the stern.
-    keep_boxes(GATE_FACE + 0.6, -86.0, common.GATE_RISE)
-    + keep_boxes(-86.0, -70.0, common.GATE_RISE)
-    + keep_boxes(-70.0, GATE_FACE + common.GATE_DEPTH + common.GATE_BACK, common.GATE_RISE)
-    + keep_boxes(GATE_FACE + common.GATE_DEPTH + common.GATE_BACK, QUAY_Z)
+    keep_boxes(GATE_FACE + 0.6, -86.0, common.DESIGN_RISE)
+    + keep_boxes(-86.0, -70.0, common.DESIGN_RISE)
+    + keep_boxes(-70.0, GATE_FACE + common.DESIGN_DEPTH + common.GATE_BACK, common.DESIGN_RISE)
+    + keep_boxes(GATE_FACE + common.DESIGN_DEPTH + common.GATE_BACK, QUAY_Z)
     + keep_boxes(QUAY_Z, 16.0)
     + keep_boxes(16.0, STERN_Z)
     # Housing of the cell wall.

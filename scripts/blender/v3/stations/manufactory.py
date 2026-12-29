@@ -74,14 +74,14 @@ def octagon_boxes(z0, z1, open_gate=False):
         if not open_gate:
             boxes.append(((-x, y0, z0), (x, y1, z1)))
             continue
-        if y1 > common.GATE_RISE:
-            boxes.append(((-x, common.GATE_RISE, z0), (x, y1, z1)))
-        if y0 < -common.GATE_RISE:
-            boxes.append(((-x, y0, z0), (x, -common.GATE_RISE, z1)))
+        if y1 > common.DESIGN_RISE:
+            boxes.append(((-x, common.DESIGN_RISE, z0), (x, y1, z1)))
+        if y0 < -common.DESIGN_RISE:
+            boxes.append(((-x, y0, z0), (x, -common.DESIGN_RISE, z1)))
     if open_gate:
-        rise, outer = common.GATE_RISE, round(hx, 1)
-        boxes += [((-outer, -rise, z0), (-common.GATE_HALF, rise, z1)),
-                  ((common.GATE_HALF, -rise, z0), (outer, rise, z1))]
+        rise, outer = common.DESIGN_RISE, round(hx, 1)
+        boxes += [((-outer, -rise, z0), (-common.DESIGN_HALF, rise, z1)),
+                  ((common.DESIGN_HALF, -rise, z0), (outer, rise, z1))]
     return boxes
 
 

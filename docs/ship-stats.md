@@ -23,6 +23,8 @@
 
 Der Massengrenzwert des Frachtraums steht nicht in der Tabelle; er bleibt Sache der Klassendefinition.
 
+**Amboss:** Unter dem Bauch sitzen in zwei Reihen **4** Großcontainer (zusammen `400` Volumeneinheiten, `assets/container_rigs.json`). Als Außencontainer zählen sie nicht zu `cargo_hull_volume`; der Rumpfwert bleibt `160`.
+
 ## Werte
 
 „Sim“ heißt: heutiger Simulationswert, durch einen Test abgesichert. Alles andere ist ein Startwert.

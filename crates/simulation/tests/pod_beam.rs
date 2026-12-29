@@ -16,7 +16,10 @@ fn world_with_station() -> (World, Entity) {
 fn assert_beams_clear(world: &World, player: Entity) {
     let doors = world.get::<Docks>(player).unwrap().sites[0].doors[POD_DOOR];
     // Just inside the mouth plane, where the leaves are.
-    let leaves = LocalAabb::new(Vec3::new(-7.9, -9.9, -70.2), Vec3::new(7.9, -0.1, -69.8));
+    let leaves = LocalAabb::new(
+        Vec3::new(-10.3, -15.9, -106.2),
+        Vec3::new(10.3, -0.1, -105.8),
+    );
     for hold in &world.resource::<TractorHolds>().0 {
         for beam in hold.beams {
             let (from, to) = (beam.from - STATION, beam.to - STATION);

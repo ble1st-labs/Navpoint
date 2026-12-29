@@ -62,16 +62,16 @@ def octagon_boxes(z0, z1, floor=None):
             boxes.append(((-half, floor, z0), (half, height, z1)))
             boxes.append(((-half, -height, z0), (half, -floor, z1)))
     if floor is not None:
-        boxes += [((-round(hx, 1), -floor, z0), (-common.GATE_HALF, floor, z1)),
-                  ((common.GATE_HALF, -floor, z0), (round(hx, 1), floor, z1))]
+        boxes += [((-round(hx, 1), -floor, z0), (-common.DESIGN_HALF, floor, z1)),
+                  ((common.DESIGN_HALF, -floor, z0), (round(hx, 1), floor, z1))]
     return boxes
 
 
 HIT_BOXES = (
     # Bow around the gate block, spindle, stern.
-    octagon_boxes(GATE_FACE + 0.6, -148.0, common.GATE_RISE)
-    + octagon_boxes(-148.0, -132.0, common.GATE_RISE)
-    + octagon_boxes(-132.0, -116.0, common.GATE_RISE)
+    octagon_boxes(GATE_FACE + 0.6, -148.0, common.DESIGN_RISE)
+    + octagon_boxes(-148.0, -132.0, common.DESIGN_RISE)
+    + octagon_boxes(-132.0, -116.0, common.DESIGN_RISE)
     + octagon_boxes(-116.0, -92.0)
     + octagon_boxes(-92.0, -78.0)
     + octagon_boxes(-78.0, 16.0)

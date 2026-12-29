@@ -1400,7 +1400,7 @@ pub static STANDARD_SELF_OCCLUSION: &[LocalAabb] = &[
 
 pub static SCOUT_SELF_OCCLUSION: &[LocalAabb] = &[
     // Core fuselage below dorsal turret deck
-    LocalAabb::new(Vec3::new(-3.4, -1.4, -13.5), Vec3::new(3.4, 1.25, 12.5)),
+    LocalAabb::new(Vec3::new(-4.1, -1.65, -13.5), Vec3::new(4.1, 1.25, 12.5)),
     // Forward cockpit canopy ahead of dorsal turret
     LocalAabb::new(Vec3::new(-1.8, 0.9, -6.5), Vec3::new(1.8, 2.30, -0.8)),
     // Swept crescent wings
@@ -1414,13 +1414,15 @@ pub static HAULER_SELF_OCCLUSION: &[LocalAabb] = &[
     // Forward command block (carries the side turrets on its walls)
     LocalAabb::new(Vec3::new(-15.0, -10.0, -86.0), Vec3::new(15.0, 12.4, -38.0)),
     // Brow, bridge and the two escape capsules ahead of the dorsal turret
-    LocalAabb::new(Vec3::new(-12.8, 12.4, -64.0), Vec3::new(12.8, 15.2, -42.0)),
+    LocalAabb::new(Vec3::new(-13.9, 12.4, -64.0), Vec3::new(13.9, 15.2, -42.0)),
     // Spine below the dorsal turret deck (Y <= 12.6)
     LocalAabb::new(Vec3::new(-8.1, -6.0, -40.0), Vec3::new(8.1, 12.6, 50.0)),
     // Engine block and the two outboard nacelles
     LocalAabb::new(Vec3::new(-14.1, -8.8, 48.0), Vec3::new(14.1, 11.0, 86.0)),
     LocalAabb::new(Vec3::new(-29.8, 5.2, 48.0), Vec3::new(-20.2, 14.8, 84.0)),
     LocalAabb::new(Vec3::new(20.2, 5.2, 48.0), Vec3::new(29.8, 14.8, 84.0)),
+    // Broad cargo hull around the container niches
+    LocalAabb::new(Vec3::new(-18.4, -8.5, -37.5), Vec3::new(18.4, 10.6, 44.0)),
     // Port & starboard cargo containers
     LocalAabb::new(Vec3::new(-22.4, -5.0, -36.0), Vec3::new(-10.4, 7.6, 42.0)),
     LocalAabb::new(Vec3::new(10.4, -5.0, -36.0), Vec3::new(22.4, 7.6, 42.0)),

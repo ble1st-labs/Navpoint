@@ -15,9 +15,11 @@ use crate::{
 };
 
 const AMBOSS_HULL: &str = "construction_ships/ship.concept.01.werft";
-const CONTAINERS: [&str; 2] = [
+const CONTAINERS: [&str; 4] = [
     "m2_ships/cargo.container.m2.rust.lod0.glb",
     "m2_ships/cargo.container.m2.light.lod0.glb",
+    "m2_ships/cargo.container.m2.light.lod0.glb",
+    "m2_ships/cargo.container.m2.rust.lod0.glb",
 ];
 #[derive(Component)]
 pub(crate) struct DockModel {
@@ -84,10 +86,9 @@ type Models<'w, 's> = Query<
 >;
 
 /// Width covered by four closed leaves.
-const LEAF_SPAN: f32 = 31.0;
-/// Depth of a deck leaf and the height of the deck it was made for.
-const LEAF_DEPTH: f32 = 38.0;
-const DECK_Y: f32 = 5.0;
+const LEAF_SPAN: f32 = 36.0;
+/// Depth of a deck leaf (`part.v3.blast_door`).
+const LEAF_DEPTH: f32 = 70.4;
 
 /// A mouth in a front face: centre, height and width over the leaves' span.
 struct Mouth {
@@ -101,7 +102,7 @@ fn upright(mouth: &Mouth, closed: Vec3) -> (Vec3, Transform) {
     let place = Vec3::new(
         mouth.centre.x + closed.x * mouth.stretch,
         mouth.centre.y,
-        mouth.centre.z - (closed.y - DECK_Y),
+        mouth.centre.z - (closed.y - hangar::AMBOSS_DECK),
     );
     let turn = Transform::from_rotation(Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2))
         .with_scale(Vec3::new(mouth.stretch, 1.0, mouth.height / LEAF_DEPTH));
@@ -180,6 +181,23 @@ fn reach_transform(part: &Reaching3d, reach: f32) -> Transform {
     ))
 }
 
+/// Door index and middle of every deck bay of a dock without gates.
+fn deck_bays(kind: DockKind) -> Vec<(usize, f32, f32)> {
+    if !kind.spec().gates.is_empty() {
+        return Vec::new();
+    }
+    let berths = kind.berths();
+    (0..kind.bays())
+        .filter_map(|door| {
+            let rests = berths.iter().filter(|berth| berth.door == Some(door));
+            let count = rests.clone().count();
+            let sum: Vec3 = rests.map(|berth| berth.rest).sum();
+            let middle = sum / count as f32;
+            (count > 0).then_some((door, middle.x, middle.z))
+        })
+        .collect()
+}
+
 /// A deck leaf in front of a mouth.
 fn upright_door(
     site: usize,
@@ -234,17 +252,10 @@ fn spawn_site(
                     dock.spawn((leaf, Visibility::Inherited, scene(hangar::DOOR)));
                 }
             }
-            // Without a gate the bays lie in a deck, each with its own doors.
-            let bays = site
-                .kind
-                .berths()
-                .iter()
-                .filter(|_| site.kind.spec().gates.is_empty());
-            for berth in bays {
-                let Some(bay) = berth.door else {
-                    continue;
-                };
-                for (closed, slide) in hangar::bay_doors(berth.rest.x, berth.rest.z) {
+            // Without a gate the bays lie in a deck; berths sharing a door
+            // share one bay.
+            for (bay, x, z) in deck_bays(site.kind) {
+                for (closed, slide) in hangar::bay_doors(x, z) {
                     let door = DockDoor {
                         site: index,
                         bay,
@@ -298,7 +309,7 @@ fn spawn_site(
                         let place = Vec3::new(
                             POD_MOUTH.x + closed.x * stretch,
                             POD_MOUTH.y,
-                            POD_MOUTH.z - (closed.y - DECK_Y),
+                            POD_MOUTH.z - (closed.y - hangar::AMBOSS_DECK),
                         );
                         let turn = Transform::from_rotation(Quat::from_rotation_x(
                             -core::f32::consts::FRAC_PI_2,
@@ -590,6 +601,11 @@ mod tests {
             }
             assert!(hull_radius(kind) > 0.0, "{kind:?}");
         }
+    }
+
+    #[test]
+    fn the_amboss_has_one_deck_bay_for_both_of_its_places() {
+        assert_eq!(deck_bays(DockKind::Amboss), [(0, 0.0, -5.0)]);
     }
 
     #[test]

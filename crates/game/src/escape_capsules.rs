@@ -16,6 +16,7 @@ use crate::model_catalog::{CatalogModelRoot, GeometryParameters, catalog_entries
 use crate::models::CapsuleVisual;
 use crate::projectors::ProjectorFixture;
 use crate::scout_asset::ScoutRuntimeAttached;
+use crate::ship_layouts::{ViewerShip, layout, shown_asset_id};
 use crate::thrusters::{Thrusting, drift_progress};
 
 const COCKPIT: &str = "scout_capsule/utility.escape_capsule.scout.lod0.glb";
@@ -45,30 +46,37 @@ const fn slot(path: &'static str, anchor: Vec3, roll: f32, direction: Vec3) -> C
     }
 }
 
-/// Capsules of a ship.  The four first v3 ships have modelled bays, the other v3
-/// models carry none yet; unbuilt catalog ships get dorsal placeholders sized by
-/// length.
+/// Capsules of a ship: the Lotse's cockpit, else the capsule berths of its
+/// layout.  Unbuilt catalog ships get dorsal placeholders sized by length.
 pub(crate) fn capsule_slots(asset_id: &str) -> Vec<CapsuleSlot> {
-    match asset_id {
-        "ship.m2.scout" => vec![slot(COCKPIT, Vec3::new(0.0, 1.2, -3.3), 0.0, Vec3::Y)],
-        "ship.concept.11.schuerfer" => [-3.2, 3.2]
-            .map(|x| slot(MEDIUM, Vec3::new(x, 6.1, 4.0), 0.0, Vec3::Y))
-            .to_vec(),
-        "ship.m2.hauler" => [-1.0_f32, 1.0]
-            .map(|side| {
-                slot(
-                    LARGE,
-                    Vec3::new(side * 9.6, 13.8, -51.0),
-                    0.0,
-                    Vec3::new(side * 0.6, 1.0, 0.0).normalize(),
-                )
-            })
-            .to_vec(),
-        "ship.concept.01.werft" => [-9.0_f32, 9.0]
-            .map(|x| slot(MEDIUM, Vec3::new(x, 9.1, 52.0), 0.0, Vec3::Y))
-            .to_vec(),
-        _ if crate::ship_layouts::layout(asset_id).is_some() => Vec::new(),
-        _ => placeholder_slots(asset_id),
+    if asset_id == "ship.m2.scout" {
+        return vec![slot(COCKPIT, Vec3::new(0.0, 1.2, -3.3), 0.0, Vec3::Y)];
+    }
+    let Some(ship) = layout(asset_id) else {
+        return placeholder_slots(asset_id);
+    };
+    ship.capsules
+        .iter()
+        .map(|berth| {
+            let path = if berth.large { LARGE } else { MEDIUM };
+            // A belly capsule hangs upside down, its thrusters towards the ship.
+            let roll = if berth.out.y < 0.0 {
+                core::f32::consts::PI
+            } else {
+                0.0
+            };
+            slot(path, berth.centre, roll, berth.out)
+        })
+        .collect()
+}
+
+/// What the eject button of the viewer is about.
+pub(crate) fn capsule_noun(asset_id: &str) -> Option<&'static str> {
+    match capsule_slots(asset_id).as_slice() {
+        [] => None,
+        [only] if only.path == COCKPIT => Some("Cockpit"),
+        [_] => Some("Kapsel"),
+        _ => Some("Kapseln"),
     }
 }
 
@@ -177,6 +185,7 @@ type ShipsWithoutCapsules<'w, 's> = Query<
         Entity,
         Option<&'static FleetShipLodState>,
         Option<&'static CatalogModelRoot>,
+        Option<&'static ViewerShip>,
         Has<ScoutRuntimeAttached>,
         Has<MinerRuntimeAttached>,
     ),
@@ -192,16 +201,11 @@ pub(crate) fn attach_escape_capsules(
     let Some(server) = server else {
         return;
     };
-    for (ship, fleet, catalog, scout, miner) in &ships {
-        let asset_id = if let Some(model) = catalog {
-            model.entry.id
-        } else if let Some(state) = fleet {
-            state.asset_id
-        } else if scout {
-            "ship.m2.scout"
-        } else if miner {
-            "ship.concept.11.schuerfer"
-        } else {
+    for (ship, fleet, catalog, viewer, scout, miner) in &ships {
+        let Some(asset_id) = shown_asset_id(catalog, viewer, fleet)
+            .or(scout.then_some("ship.m2.scout"))
+            .or(miner.then_some("ship.concept.11.schuerfer"))
+        else {
             continue;
         };
         let slots = capsule_slots(asset_id);
@@ -352,12 +356,9 @@ mod tests {
     fn every_catalog_ship_has_capsules_with_released_assets() {
         for entry in catalog_entries() {
             let slots = capsule_slots(entry.id);
-            let v3_without_bays = crate::ship_layouts::V3_SHIP_ASSETS
-                .iter()
-                .any(|spec| spec.asset_id == entry.id);
             assert_eq!(
                 slots.is_empty(),
-                entry.category != ModelCategory::Ship || v3_without_bays,
+                entry.category != ModelCategory::Ship,
                 "{}",
                 entry.id
             );
@@ -370,6 +371,16 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn every_v3_ship_has_capsules_in_its_berths() {
+        for ship in crate::ship_layouts::SHIP_LAYOUTS {
+            assert!(capsule_noun(ship.asset_id).is_some(), "{}", ship.asset_id);
+        }
+        assert_eq!(capsule_noun("ship.m2.scout"), Some("Cockpit"));
+        assert_eq!(capsule_noun("ship.concept.09.kurier"), Some("Kapsel"));
+        assert_eq!(capsule_slots("ship.concept.25.kronentraeger").len(), 8);
     }
 
     #[test]

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.sector_hq.blend",
-    "sha256": "22655da42053c15b230b9566b5c2f83e80e8724936ec8764a3a41e17bc2d0515"
+    "sha256": "59a82b12286d7efd8611f506d48ec0615cae85f99beb539eb8d92c9b14fea54c"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 6726,
+      "triangles": 6790,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -262.8699951171875,
-          -94.9000015258789,
-          -97.5199966430664
+          -341.5299987792969,
+          -151.83999633789062,
+          -133.52000427246094
         ],
         "max": [
-          262.8699951171875,
-          94.9000015258789,
+          341.5299987792969,
+          151.83999633789062,
           173.0500030517578
         ]
       }
     },
     "LOD1": {
-      "triangles": 4932,
+      "triangles": 4940,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,19 +43,19 @@
       ],
       "bounds": {
         "min": [
-          -262.8699951171875,
-          -86.30000305175781,
-          -97.5199966430664
+          -341.5299987792969,
+          -137.47999572753906,
+          -133.52000427246094
         ],
         "max": [
-          262.8699951171875,
-          86.30000305175781,
+          341.5299987792969,
+          137.47999572753906,
           173.0500030517578
         ]
       }
     },
     "LOD2": {
-      "triangles": 2234,
+      "triangles": 2238,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -63,13 +63,13 @@
       ],
       "bounds": {
         "min": [
-          -262.8999938964844,
-          -85.60000610351562,
-          -97.5199966430664
+          -341.55999755859375,
+          -136.77999877929688,
+          -133.52000427246094
         ],
         "max": [
-          262.8999938964844,
-          85.60000610351562,
+          341.55999755859375,
+          136.77999877929688,
           173.0500030517578
         ]
       }
@@ -78,41 +78,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.sector_hq.lod0.glb",
-      "bytes": 901896,
-      "sha256": "eb40aee158723b4e7f1838e77b2a020e0638620896bacbf73ea1ccf5b92ed488"
+      "bytes": 908500,
+      "sha256": "20d70dbcab233b5124de0ac5ac22684700548be79302b1adf3f6dd26fb2fa665"
     },
     {
       "path": "assets/runtime/stations/station.sector_hq.lod1.glb",
-      "bytes": 670260,
-      "sha256": "8a437298377bf2e8815517c8299636ba3efb3fcd4dcac6cc395972bd4574a5ff"
+      "bytes": 671096,
+      "sha256": "958a1cf7e21eb9904032e41b0480c85fa551d0a618f5811c4c7a564ad1646c3d"
     },
     {
       "path": "assets/runtime/stations/station.sector_hq.lod2.glb",
-      "bytes": 297604,
-      "sha256": "96ea6fe3cbd6bee545f452fa9949a3b8cf6560a02cba6e8cb2a4ecde672aa71d"
+      "bytes": 298076,
+      "sha256": "35cc39a284ac107e5ddcab9b982578eeb49b13defc19e8a9fe15751bfcf15272"
     },
     {
       "path": "assets/runtime/stations/station.sector_hq_collision.glb",
-      "bytes": 170480,
-      "sha256": "a25f1199a847b90330b29548492c810599013e69105bb410bddf8ada3519b560"
+      "bytes": 173708,
+      "sha256": "73a612d1d5992c3c0f7c040f13ccaf2745fb37a51bfdb7c3e6a845af428e428f"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.sector_hq.three_quarter.png",
-      "sha256": "3b5c095c702c45dce320e5ccaf45cda70d51605d01953df4b15f5de7847a8f46"
+      "sha256": "101968c808bce21c2d37f5be796f2571b3045e04c26f091c6a322599b81d186a"
     },
     {
       "path": "assets/previews/stations/station.sector_hq.chase.png",
-      "sha256": "8b8b5e1e0b575fea661fb740863f76dd259174fee6e5f603bbcbf56bb5195653"
+      "sha256": "c9e46cd4bcb6bdbc2f0d1b8218fa6d2320771d1db8d73682f08836f98cf09792"
     },
     {
       "path": "assets/previews/stations/station.sector_hq.top.png",
-      "sha256": "78433a23558480b0a3e3019da89d1aeeb4ed7db18324c47dfc4f4e5076092dec"
+      "sha256": "04116c122be031dad1f937b2c890a1f8606fab6d4c897a67d8ccd6a44e13504b"
     },
     {
       "path": "assets/previews/stations/station.sector_hq.side.png",
-      "sha256": "2446ec177442c6dde815a5b1090209b73fb89be4867a2df87b0aac2e14af49be"
+      "sha256": "df67cf263320ef7de3f156de4ecd952498aaaa35e3d24adefc63e94ba59cb8f5"
     }
   ],
   "verification": {

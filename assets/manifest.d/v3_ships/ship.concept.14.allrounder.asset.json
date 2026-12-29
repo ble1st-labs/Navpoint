@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.14.allrounder.blend",
-    "sha256": "331596c7d2d43501803024c1ccdb7f11cf83e97ef9199839bee87e58bf095d0f"
+    "sha256": "e89dd0f2ef4a3d5788d50cba9354e31fd00c38ef2e4c51737463ad4e5e221112"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 2948,
+      "triangles": 3548,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -24,18 +24,18 @@
       "bounds": {
         "min": [
           -16.80000114440918,
-          -5.239999771118164,
+          -7.340000152587891,
           -49.099998474121094
         ],
         "max": [
           16.80000114440918,
-          9.492124557495117,
+          10.479812622070312,
           48.5
         ]
       }
     },
     "LOD1": {
-      "triangles": 2100,
+      "triangles": 2700,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -44,18 +44,18 @@
       "bounds": {
         "min": [
           -16.80000114440918,
-          -5.239999771118164,
+          -7.340000152587891,
           -49.099998474121094
         ],
         "max": [
           16.80000114440918,
-          8.84000015258789,
+          9.440000534057617,
           48.5
         ]
       }
     },
     "LOD2": {
-      "triangles": 920,
+      "triangles": 1248,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -63,12 +63,12 @@
       "bounds": {
         "min": [
           -16.524999618530273,
-          -5.239999771118164,
+          -7.199999809265137,
           -48.5
         ],
         "max": [
           16.524999618530273,
-          8.84000015258789,
+          9.440000534057617,
           48.5
         ]
       }
@@ -77,41 +77,41 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.14.allrounder.lod0.glb",
-      "bytes": 403400,
-      "sha256": "08f9500c7a96d53b9b1408fec679e7c6102de284af5da8ad68f6b4c900515288"
+      "bytes": 484188,
+      "sha256": "29fb619d0071698aa078aacf0b039aad1c133c53255ca3b6bef5e41f206bf7cc"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.14.allrounder.lod1.glb",
-      "bytes": 287524,
-      "sha256": "a87a23411b6b44ab6052237fbf7acbb443c166a0f2e24abd5e938c00fc853aae"
+      "bytes": 368308,
+      "sha256": "23e26e5fc14f9375d3f823b650597a693703e6f821ec6985f275e9f623f743cf"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.14.allrounder.lod2.glb",
-      "bytes": 130996,
-      "sha256": "2bddbec19d65510461643d5ebce0f78e162c837c536efd27b75be78cf5b44bef"
+      "bytes": 176264,
+      "sha256": "26b786ae4f889ad7bdb760914c7e33fb61d0150b26f79e827b87eb6bce7f6bbb"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.14.allrounder_collision.glb",
-      "bytes": 7704,
-      "sha256": "c65612520408cb7911c5b8ccd31ac46083040f08cf296f11b3086be4658c8946"
+      "bytes": 7696,
+      "sha256": "6a2e2b63107539e337220230c3cf90427a2715e23e26454b7c0162a65a6b4691"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.concept.14.allrounder.three_quarter.png",
-      "sha256": "7f80a0522b40b3124554bbbac4f81ba569410a02d7b88c9567cfac9bf84b3973"
+      "sha256": "a7499a5c1a7f0339cc61d72a60f9e883ad6043eadd16bb257cff8c0d4c1815d9"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.14.allrounder.chase.png",
-      "sha256": "97ebf99961e0c8c6cc6e5257b82d3aa62d8e54bfdb35bf486589125e7d949ee5"
+      "sha256": "81a0eb4205f279151a61543474361a6fd70aee6142e881368f888b2c68febae3"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.14.allrounder.top.png",
-      "sha256": "933f3a175ab7de39bf897b654ea080da6371d6c2c1dd5363b28c292d071eec19"
+      "sha256": "2a2aee707521217504e8eec5b5963782963a74e9140a457fd45987c86912de17"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.14.allrounder.side.png",
-      "sha256": "943f71c836fd78080755d7412fa5af4789434854bdd66bdda24c52d132501631"
+      "sha256": "6d84282cec3e0ff91960a56e439a3f3e0b36b8c82243b91d147fd5d7205addf3"
     }
   ],
   "verification": {

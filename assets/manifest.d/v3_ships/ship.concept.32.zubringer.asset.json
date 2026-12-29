@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.32.zubringer.blend",
-    "sha256": "698c66aa371a916e34bbbf0217b9c11ea988cc02789510c7501d52f26d39d61b"
+    "sha256": "563af62147e89afa4d4f0d9ebcdfbcd609c08191bb6816f5e282b88f375b3567"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 2172,
+      "triangles": 2458,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -12.800000190734863,
-          -1.6399999856948853,
+          -14.0,
+          -2.440000057220459,
           -14.5
         ],
         "max": [
-          12.800000190734863,
-          3.9000000953674316,
-          15.5
+          14.0,
+          5.0,
+          16.5
         ]
       }
     },
     "LOD1": {
-      "triangles": 1480,
+      "triangles": 1790,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,33 +43,33 @@
       ],
       "bounds": {
         "min": [
-          -12.800000190734863,
-          -1.6399999856948853,
+          -14.0,
+          -2.440000057220459,
           -14.5
         ],
         "max": [
-          12.800000190734863,
-          3.9000000953674316,
-          15.5
+          14.0,
+          5.0,
+          16.5
         ]
       }
     },
     "LOD2": {
-      "triangles": 548,
+      "triangles": 674,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -12.800000190734863,
-          -1.6399999856948853,
+          -14.0,
+          -2.440000057220459,
           -14.5
         ],
         "max": [
-          12.800000190734863,
-          3.9000000953674316,
-          15.5
+          14.0,
+          4.699999809265137,
+          16.5
         ]
       }
     }
@@ -77,41 +77,41 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer.lod0.glb",
-      "bytes": 302316,
-      "sha256": "6338e73d8bcabe7a32a41e88bb590b78381012f3d7d1b115e3270ec1a2fcf1a4"
+      "bytes": 341580,
+      "sha256": "dd25cedd1258192599593d666244d1431a0f237ba08416294d081ec634a8d2f4"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer.lod1.glb",
-      "bytes": 207972,
-      "sha256": "d872329fdfc42ab6f0ddf92fd4e78f2c20061b7a93b3d138a36ed39a87e50ffe"
+      "bytes": 250548,
+      "sha256": "afbc3c7a4665eea5227b9258116c8c2eadeb371907bc19b3ca962447210d19bb"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer.lod2.glb",
-      "bytes": 79664,
-      "sha256": "e28f54598ef1089812d062928fa3e26e46f8fa4ee3c1923c15466e99b30a45ba"
+      "bytes": 98312,
+      "sha256": "aef0eaa20c7e79ea7de4749b479ee40dcbb4a8d4b828bfb90c9f2b67cfa02d85"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer_collision.glb",
-      "bytes": 3700,
-      "sha256": "ac03aff4c913586a7130d48806f130555e892e724231101d1e9c86292186db14"
+      "bytes": 3636,
+      "sha256": "90d845b692a436eb04e1f0390277471abc57ac5db9075788c829cdd6a6df1a07"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.three_quarter.png",
-      "sha256": "25ffe1f86a69533d612755ba4419cae4db76585dad26e6e16b1e45df25bc38ef"
+      "sha256": "eb176f2fa56830450af5853c61c87762fcdaef874a6223029c90c769a7841a66"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.chase.png",
-      "sha256": "0ead013906cb72ef360cf5cf3479ace1346d3d28d6c490cea67c03756ebd6794"
+      "sha256": "02b19aff17caa40c18854c31ee70eef3ac7c7302bb0f93255e48163940f47f62"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.top.png",
-      "sha256": "01bb4b8434015d53931876799895e9404469acc1d891dfa0885f3a8c6b3e872f"
+      "sha256": "721cb7105f6a9829d7cff5d0dddedce7d82488f3166dfb3f3b2dc7fa2a0d4ddf"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.side.png",
-      "sha256": "499e27cef14c2d696e12cec6ca8f11616fecc4d3c9f9fc0afba7ec71996c558b"
+      "sha256": "88a3f6c683bff3a059243e1a6fbc4bc871ad44d1700d691918baa26adf3e9f55"
     }
   ],
   "verification": {

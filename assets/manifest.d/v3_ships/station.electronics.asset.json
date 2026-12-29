@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.electronics.blend",
-    "sha256": "fed350a3af6b43fd61bec8aa6ffbd4f248f67b15f9277049c5c46b8fa916fbe7"
+    "sha256": "f5cd89193220a99dd2b5f0399442f34036a3d054ec9a07a956d80bcb9e786813"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 6540,
+      "triangles": 6604,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -270.8699951171875,
-          -59.869998931884766,
-          -73.5199966430664
+          -351.92999267578125,
+          -95.38999938964844,
+          -109.5199966430664
         ],
         "max": [
-          270.8699951171875,
-          41.29999923706055,
+          351.92999267578125,
+          66.08000183105469,
           106.0199966430664
         ]
       }
     },
     "LOD1": {
-      "triangles": 4852,
+      "triangles": 4860,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,19 +43,19 @@
       ],
       "bounds": {
         "min": [
-          -270.8699951171875,
-          -59.869998931884766,
-          -73.5199966430664
+          -351.92999267578125,
+          -95.38999938964844,
+          -109.5199966430664
         ],
         "max": [
-          270.8699951171875,
-          41.29999923706055,
+          351.92999267578125,
+          66.08000183105469,
           106.0199966430664
         ]
       }
     },
     "LOD2": {
-      "triangles": 1730,
+      "triangles": 1734,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -63,13 +63,13 @@
       ],
       "bounds": {
         "min": [
-          -270.8999938964844,
-          -59.89999771118164,
-          -73.5199966430664
+          -351.9599914550781,
+          -95.41999816894531,
+          -109.5199966430664
         ],
         "max": [
-          270.8999938964844,
-          41.29999923706055,
+          351.9599914550781,
+          66.08000183105469,
           106.0
         ]
       }
@@ -78,41 +78,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.electronics.lod0.glb",
-      "bytes": 893876,
-      "sha256": "8c4323141dd8ee72be49fa9c2e2fbb6acd610391c5c0be2fb9e6f478cff0432e"
+      "bytes": 900408,
+      "sha256": "e7b084d83fbedae737cf5448338754119e9fab7fede9ae28d9e4b4c1fb0a43db"
     },
     {
       "path": "assets/runtime/stations/station.electronics.lod1.glb",
-      "bytes": 667008,
-      "sha256": "2cf9cd694c0f707590313e696a05c2d40365e96bf6f25de998335a177a4fdb25"
+      "bytes": 667828,
+      "sha256": "efa2961ae99f05a5a0c6c904eee99b18455b1eae558505b73ec10b751ccaa7e1"
     },
     {
       "path": "assets/runtime/stations/station.electronics.lod2.glb",
-      "bytes": 236848,
-      "sha256": "3f8c2c1631fe2711213ad193e1a04884f92ad150fa6f4cd8a1d36f0767bb2192"
+      "bytes": 237300,
+      "sha256": "0b5866c15d1b1858f880938351b5d25ee35fa6305c7ac75dd93526dd044a8c52"
     },
     {
       "path": "assets/runtime/stations/station.electronics_collision.glb",
-      "bytes": 74612,
-      "sha256": "a7555c4010753348d23b4be8e4f14a08c87a7f512b6ab6814d2cfdcaa49bdc7b"
+      "bytes": 76316,
+      "sha256": "827b47fe64ceef58bf36a812572cc7f243c803bac17bf92ac3edf6273246fac2"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.electronics.three_quarter.png",
-      "sha256": "5c0e7f094049b442e7b3fe7c5359aa8d331e4cfdf6820a5659c36fbea9c00420"
+      "sha256": "b6eb87feb5eacb8458531bfea37d15d7901664da8ae0ae863800057ecb455f44"
     },
     {
       "path": "assets/previews/stations/station.electronics.chase.png",
-      "sha256": "b9c2810586ce55cbbb6adfee44732b718d51d2fd8934c2314f4ca821a446c020"
+      "sha256": "bbbad7c580f953ee4e2a8835943523f6bf8d6a1517fb3371f5484bb72eaa4436"
     },
     {
       "path": "assets/previews/stations/station.electronics.top.png",
-      "sha256": "eb703ecf15f909f9bc23afd6736893001ad2c5385bf60a916b3ead54acb238d6"
+      "sha256": "a8f1ddaa5db1a061925771dcf5c35d7db5e14769445541b7e3bda71ee8cd1fac"
     },
     {
       "path": "assets/previews/stations/station.electronics.side.png",
-      "sha256": "87240eb21bfee860c416619be0bc5d74a70ba8543c8aaac7da56023aa9430f2c"
+      "sha256": "f7a9baf63a63479e68736a9a41df3c56949c5d4cb67af7ac3cbf9110407ef4c4"
     }
   ],
   "verification": {

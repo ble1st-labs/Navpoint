@@ -26,13 +26,13 @@ const TOTAL_SECONDS: f32 = DOOR_SECONDS + DRIFT_SECONDS;
 /// Height of a craft above the bay floor: it stands on its gear.
 const REST_HEIGHT: f32 = 3.35;
 /// Depth of a deck bay below its deck (`ships/common.py::DECK_BAY`).
-const DECK_DEPTH: f32 = 10.0;
+const DECK_DEPTH: f32 = 16.0;
 /// Distance of the parked craft from the face of a flank bay.
-const FLANK_REST: f32 = 19.0;
+const FLANK_REST: f32 = 18.0;
 /// Way a craft flies out of a flank bay.
 const FLANK_TRAVEL: f32 = 44.0;
 /// Way a craft rises out of a deck bay.
-const DECK_RISE: f32 = 34.0;
+const DECK_RISE: f32 = 44.0;
 
 /// One door leaf in carrier-local coordinates.
 struct Leaf {
@@ -56,11 +56,13 @@ pub(crate) struct HangarSpec {
     yaw: f32,
 }
 
-/// Closed leaves lie flush in the Amboss deck, whose top is at `y 5`.
-const LEAF_Y: f32 = 5.3;
-const AMBOSS_DECK: f32 = 5.0;
+/// Closed leaves lie flush in the Amboss deck, whose top is at `y 9`.
+const LEAF_Y: f32 = 9.3;
+pub(crate) const AMBOSS_DECK: f32 = 9.0;
+/// Middle of the Amboss deck bay along the ship.
+const AMBOSS_BAY_Z: f32 = -5.0;
 /// The inner leaves rise this far to ride over the outer ones.
-const LEAF_LIFT: f32 = 0.8;
+const LEAF_LIFT: f32 = 1.0;
 
 /// How far a leaf has moved at `open` (`0..=1`): sideways, and for an inner
 /// leaf first away from the hull, along `out`.
@@ -74,17 +76,12 @@ pub(crate) fn leaf_shift(slide: Vec3, open: f32, out: Vec3) -> Vec3 {
     slide * open + out * lift
 }
 
-/// Closed centres and slides of the leaves over a bay at `(x, z)`: two
-/// telescoping leaves per side, the inner one rides on top and both end up
+/// Closed centres and slides of the leaves (9 x 70.4) over a bay at `(x, z)`:
+/// two telescoping leaves per side, the inner one rides on top and both end up
 /// stacked on the shoulder.
 pub(crate) fn bay_doors(x: f32, z: f32) -> [(Vec3, Vec3); 4] {
-    [
-        (-11.625, -7.75),
-        (-3.875, -15.5),
-        (3.875, 15.5),
-        (11.625, 7.75),
-    ]
-    .map(|(at, slide)| (Vec3::new(x + at, LEAF_Y, z), Vec3::X * slide))
+    [(-13.5, -9.0), (-4.5, -18.0), (4.5, 18.0), (13.5, 9.0)]
+        .map(|(at, slide)| (Vec3::new(x + at, LEAF_Y, z), Vec3::X * slide))
 }
 
 /// A bay below a deck whose top is at `centre.y`.
@@ -116,8 +113,8 @@ fn flank_bay(side: f32, centre: Vec3) -> HangarSpec {
         Quat::IDENTITY
     };
     HangarSpec {
-        // The lower half sinks, the upper one rises.
-        leaves: [(2.75, -5.5), (8.25, 5.5)]
+        // The lower half (0.5 x 8 x 70.4) sinks, the upper one rises.
+        leaves: [(4.0, -8.0), (12.0, 8.0)]
             .map(|(height, slide)| Leaf {
                 closed: centre + out * 0.3 + Vec3::Y * height,
                 slide: Vec3::Y * slide,
@@ -137,9 +134,8 @@ fn flank_bay(side: f32, centre: Vec3) -> HangarSpec {
 /// carriers take theirs from their layouts.
 fn hangar_bays(asset_id: &str) -> Vec<HangarSpec> {
     if asset_id == "ship.concept.01.werft" {
-        return [-26.0, 16.0]
-            .map(|z| deck_bay(Vec3::new(0.0, AMBOSS_DECK, z), -1.5))
-            .into();
+        let deck = Vec3::new(0.0, AMBOSS_DECK, AMBOSS_BAY_Z);
+        return vec![deck_bay(deck, deck.y - DECK_DEPTH + REST_HEIGHT)];
     }
     layout(asset_id)
         .map_or(&[][..], |ship| ship.bays)
@@ -394,15 +390,16 @@ mod tests {
                 let end = spec.cradle + spec.travel;
                 match *bay {
                     Bay::Deck { centre } => {
-                        assert!(low.z > centre.z - 19.0 && high.z < centre.z + 19.0);
+                        assert!(low.x > centre.x - 18.0 && high.x < centre.x + 18.0);
+                        assert!(low.z > centre.z - 35.0 && high.z < centre.z + 35.0);
                         assert!(low.y > centre.y - DECK_DEPTH && high.y < centre.y);
                         // Above the stacked deck leaves.
                         assert!(end.y + LOW.y > centre.y + 1.8, "{}", ship.asset_id);
                     }
                     Bay::Flank { side, centre } => {
-                        assert!(low.z > centre.z - 15.5 && high.z < centre.z + 15.5);
-                        assert!(low.y > centre.y && high.y < centre.y + 11.0);
-                        let inner = centre.x - side * 38.0;
+                        assert!(low.z > centre.z - 35.0 && high.z < centre.z + 35.0);
+                        assert!(low.y > centre.y && high.y < centre.y + 16.0);
+                        let inner = centre.x - side * 36.0;
                         assert!(low.x > centre.x.min(inner) && high.x < centre.x.max(inner));
                         let (a, b) = (turn * LOW, turn * HIGH);
                         let nearest = (end + a.min(b)).x * side;
@@ -413,9 +410,10 @@ mod tests {
             }
         }
         assert_eq!(bays, 2 + 1 + 1 + 2 + 4 + 8);
-        for spec in hangar_bays("ship.concept.01.werft") {
-            assert!(spec.cradle.y + spec.travel.y - 1.75 > 6.8);
-        }
+        let amboss = hangar_bays("ship.concept.01.werft");
+        assert_eq!(amboss.len(), 1);
+        let spec = &amboss[0];
+        assert!(spec.cradle.y + spec.travel.y + LOW.y > AMBOSS_DECK + 1.8);
     }
 
     #[test]
@@ -431,13 +429,12 @@ mod tests {
                     };
                     let open = door_position(&door, 1.0);
                     match *bay {
-                        // Leaves are 7.75 wide, the opening 31.
-                        Bay::Deck { centre } => assert!((open.x - centre.x).abs() >= 19.3),
-                        // Halves are 5.5 high, the opening 11.
+                        // Leaves are 9 wide, the opening 36.
+                        Bay::Deck { centre } => assert!((open.x - centre.x).abs() >= 22.4),
+                        // Halves are 8 high, the opening 16.
                         Bay::Flank { centre, .. } => {
                             assert!(
-                                open.y + 2.75 <= centre.y + 0.01
-                                    || open.y - 2.75 >= centre.y + 10.99
+                                open.y + 4.0 <= centre.y + 0.01 || open.y - 4.0 >= centre.y + 15.99
                             );
                         }
                     }

@@ -179,7 +179,7 @@ def plating(s, detail, fine):
         return
     for z in (-54.0, -24.0, 2.0, 20.0, 34.0):
         for face in range(8):
-            if z < FACE + common.GATE_DEPTH + 1.0 and face in (1, 5):
+            if z < FACE + common.DESIGN_DEPTH + 1.0 and face in (1, 5):
                 continue
             band(s, face, 0.0, 1.0, z, z + 0.45, "dark", 0.1)
     for side in (-1.0, 1.0):

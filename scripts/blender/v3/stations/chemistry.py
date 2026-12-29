@@ -76,8 +76,8 @@ def octagon_boxes(z0, z1, floor=None):
             if y0 < -floor:
                 boxes.append(((-half, y0, z0), (half, -floor, z1)))
     if floor is not None:
-        boxes += [((-round(hx, 1), -floor, z0), (-common.GATE_HALF, floor, z1)),
-                  ((common.GATE_HALF, -floor, z0), (round(hx, 1), floor, z1))]
+        boxes += [((-round(hx, 1), -floor, z0), (-common.DESIGN_HALF, floor, z1)),
+                  ((common.DESIGN_HALF, -floor, z0), (round(hx, 1), floor, z1))]
     return boxes
 
 
@@ -112,9 +112,9 @@ def root_boxes(quay):
 
 
 HIT_BOXES = (
-    octagon_boxes(FACE + 0.6, -118.0, common.GATE_RISE)
-    + octagon_boxes(-118.0, -106.0, common.GATE_RISE)
-    + octagon_boxes(-106.0, -86.0, common.GATE_RISE)
+    octagon_boxes(FACE + 0.6, -118.0, common.DESIGN_RISE)
+    + octagon_boxes(-118.0, -106.0, common.DESIGN_RISE)
+    + octagon_boxes(-106.0, -86.0, common.DESIGN_RISE)
     + octagon_boxes(-86.0, -14.0)
     + octagon_boxes(-14.0, -3.0)
     + octagon_boxes(-3.0, 8.0)
