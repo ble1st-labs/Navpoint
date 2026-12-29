@@ -16,7 +16,9 @@ use bevy::{
         SliderStep, SliderThumb, SliderValue, TrackClick, observe, slider_self_update,
     },
 };
-use navpoint_simulation::{ControlInput, DockedTo, MainDriveOff, PlayerShip, ThrusterInput};
+use navpoint_simulation::{
+    ControlInput, DockedTo, FreightContainer, MainDriveOff, PlayerShip, ShipState, ThrusterInput,
+};
 
 const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
 const TRACK: Color = Color::srgb(0.12, 0.2, 0.28);
@@ -83,6 +85,9 @@ struct PanelButton;
 
 #[derive(Component)]
 struct CargoButton;
+
+#[derive(Component)]
+struct PickupButton;
 
 #[derive(Component)]
 struct SalvageButton;
@@ -193,6 +198,7 @@ fn spawn_controls(mut commands: Commands, user: Res<UserSettings>) {
                     throttle_slider(scale),
                     drive_button(scale),
                     cargo_button(scale),
+                    pickup_button(scale),
                     salvage_button(scale),
                 ],
             ),
@@ -308,6 +314,35 @@ fn cargo_button(scale: f32) -> impl Bundle {
     )
 }
 
+/// Only shown while the ship holds containers and has places left.
+fn pickup_button(scale: f32) -> impl Bundle {
+    (
+        PickupButton,
+        PanelButton,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        observe(pickup_on_activate),
+        Node {
+            display: Display::None,
+            width: px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("CONTAINER DAZUHOLEN", 13.0, scale)],
+    )
+}
+
+fn pickup_on_activate(_: On<Activate>, mut commands: Commands) {
+    commands.queue(crate::cargo_containers::pick_up_player_containers);
+}
+
 fn salvage_button(scale: f32) -> impl Bundle {
     (
         SalvageButton,
@@ -376,16 +411,17 @@ fn update_salvage_label(
 }
 
 fn update_cargo_label(
-    players: Query<Option<&navpoint_simulation::DetachedContainers>, With<PlayerShip>>,
+    players: Query<(Entity, &ShipState), With<PlayerShip>>,
+    containers: Query<&FreightContainer>,
     buttons: Query<&Children, With<CargoButton>>,
+    mut pickups: Query<&mut Node, With<PickupButton>>,
     mut texts: Query<&mut Text>,
 ) {
-    let state = players
-        .iter()
-        .next()
-        .flatten()
-        .map(|detached| detached.recall);
-    let label = crate::cargo_containers::action_label(state).to_uppercase();
+    let Some((player, state)) = players.iter().next() else {
+        return;
+    };
+    let held = crate::cargo_containers::action_state(player, containers.iter());
+    let label = crate::cargo_containers::action_label(held).to_uppercase();
     for children in &buttons {
         for &child in children {
             if let Ok(mut text) = texts.get_mut(child)
@@ -393,6 +429,13 @@ fn update_cargo_label(
             {
                 **text = label.clone();
             }
+        }
+    }
+    let more = crate::cargo_containers::can_pick_up(player, state.class.id, containers.iter());
+    let display = if more { Display::Flex } else { Display::None };
+    for mut node in &mut pickups {
+        if node.display != display {
+            node.display = display;
         }
     }
 }

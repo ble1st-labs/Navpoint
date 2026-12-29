@@ -1,23 +1,16 @@
-//! Außencontainer (design.md §4.11): Die Fracht füllt zuerst den Rumpf, dann die
-//! Container.  Abgedockte Container bleiben mit ihrer Ladung im Sektor.  Zurück
-//! holt sie nur der Traktorstrahl; die letzten Meter fliegen sie mit eigenen
-//! Schubdüsen, und nur an ein stehendes Schiff.
+//! Bewegung der Außencontainer (design.md §4.11): Abgedockte Container driften
+//! ab und bleiben stehen.  Zurück holt sie nur der Traktorstrahl; die letzten
+//! Meter fliegen sie mit eigenen Schubdüsen, und nur an ein stehendes Schiff.
 //!
-//! Die Bewegungsfunktionen hängen nur von [`ContainerRig`] und [`ShipPose`] ab,
-//! damit der Modellviewer denselben Ablauf zeigt wie der Sektor.
+//! Die Funktionen hängen nur von [`ContainerRig`] und [`ShipPose`] ab, damit
+//! der Modellviewer denselben Ablauf zeigt wie der Sektor.  Wem ein Container
+//! gerade dient, steht in `freight`.
 
-use std::collections::VecDeque;
-
-use bevy_ecs::prelude::*;
 use bevy_math::{Quat, Vec3};
 
 pub use crate::container_rig_data::*;
 use crate::definitions::ShipClassId;
-use crate::state::{ShipDerivedState, ShipState};
-use crate::{
-    CargoHold, CargoStack, DockedTo, EscapePodEjected, Heading, Position, SimulationConfig,
-    TestSector, Velocity, recompute_ship_derived,
-};
+use crate::{CargoStack, Heading};
 
 pub const LARGE_CONTAINER_VOLUME: f32 = 100.0;
 pub const SMALL_CONTAINER_VOLUME: f32 = 30.0;
@@ -131,7 +124,7 @@ pub struct ContainerUnit {
     pub berth: usize,
     pub position: Vec3,
     pub phase: ContainerPhase,
-    /// Its share of the hold and what is inside.
+    /// Capacity of the rig it was released from and what is inside.
     pub volume: f32,
     pub mass: f32,
     pub cargo: Vec<CargoStack>,
@@ -299,207 +292,4 @@ pub fn advance_containers(
         true
     });
     docked
-}
-
-/// Containers of a ship that are away from it.
-#[derive(Component, Debug, Clone, PartialEq)]
-pub struct DetachedContainers {
-    pub sector: u32,
-    /// The tractor beams are fetching them.
-    pub recall: bool,
-    pub units: Vec<ContainerUnit>,
-}
-
-impl DetachedContainers {
-    pub fn volume(&self) -> f32 {
-        self.units.iter().map(|unit| unit.volume).sum()
-    }
-
-    pub fn mass(&self) -> f32 {
-        self.units.iter().map(|unit| unit.mass).sum()
-    }
-}
-
-/// Capacities without the detached containers.
-pub fn without_containers(
-    mut derived: ShipDerivedState,
-    detached: Option<&DetachedContainers>,
-) -> ShipDerivedState {
-    if let Some(detached) = detached {
-        derived.cargo_volume_capacity =
-            (derived.cargo_volume_capacity - detached.volume()).max(0.0);
-        derived.cargo_mass_capacity = (derived.cargo_mass_capacity - detached.mass()).max(0.0);
-    }
-    derived
-}
-
-#[derive(Resource, Debug, Default)]
-pub struct ContainerRequestQueue {
-    requests: VecDeque<Entity>,
-}
-
-/// Release the containers of `ship`; while they are out, start or stop fetching.
-pub fn queue_container_toggle(world: &mut World, ship: Entity) {
-    world.init_resource::<ContainerRequestQueue>();
-    world
-        .resource_mut::<ContainerRequestQueue>()
-        .requests
-        .push_back(ship);
-}
-
-pub(crate) fn process_container_requests(world: &mut World) {
-    let Some(mut queue) = world.get_resource_mut::<ContainerRequestQueue>() else {
-        return;
-    };
-    for ship in std::mem::take(&mut queue.requests) {
-        if world.get::<EscapePodEjected>(ship).is_some() || world.get::<DockedTo>(ship).is_some() {
-            continue;
-        }
-        if world
-            .get::<crate::docking::Docks>(ship)
-            .is_some_and(crate::docking::Docks::in_berth)
-        {
-            continue;
-        }
-        if world
-            .get::<crate::salvage::SalvagePod>(ship)
-            .is_some_and(crate::salvage::SalvagePod::blocks_containers)
-        {
-            continue;
-        }
-        if let Some(mut detached) = world.get_mut::<DetachedContainers>(ship) {
-            detached.recall = !detached.recall;
-        } else {
-            release(world, ship);
-        }
-    }
-}
-
-fn pose_of(world: &World, ship: Entity) -> Option<ShipPose> {
-    Some(ShipPose::new(
-        world.get::<Position>(ship)?.0,
-        *world.get::<Heading>(ship)?,
-        world.get::<Velocity>(ship)?.0,
-    ))
-}
-
-/// Move up to `space` (volume, mass) of whole cargo units out of `stacks`.
-fn take(stacks: &mut Vec<CargoStack>, mut volume: f32, mut mass: f32) -> Vec<CargoStack> {
-    let mut taken = Vec::new();
-    for stack in stacks.iter_mut() {
-        let fits = (volume / stack.class.unit_volume).min(mass / stack.class.unit_mass);
-        let quantity = if stack.quantity <= fits {
-            stack.quantity
-        } else {
-            fits.floor()
-        };
-        if quantity > 0.0 {
-            stack.quantity -= quantity;
-            volume -= stack.class.volume(quantity);
-            mass -= stack.class.mass(quantity);
-            taken.push(CargoStack::new(stack.class, quantity));
-        }
-    }
-    stacks.retain(|stack| stack.quantity > 0.0);
-    taken
-}
-
-fn release(world: &mut World, ship: Entity) {
-    recompute_ship_derived(world, ship);
-    let (Some(state), Some(cargo), Some(pose), Some(sector)) = (
-        world.get::<ShipState>(ship),
-        world.get::<CargoHold>(ship),
-        pose_of(world, ship),
-        world.get_resource::<TestSector>(),
-    ) else {
-        return;
-    };
-    let rig = container_rig(state.class.id);
-    let total = cargo.volume_capacity;
-    let count = rig.berths.len();
-    if total < rig.volume * count as f32 {
-        return;
-    }
-    // Mass capacity is shared in the same proportion as volume.
-    let share = cargo.mass_capacity * rig.volume / total;
-    let sector = sector.id;
-
-    // Hull first, then one container after the other.
-    let mut rest = cargo.stacks.clone();
-    let hull_volume = total - rig.volume * count as f32;
-    let hull_mass = cargo.mass_capacity - share * count as f32;
-    let mut hull = take(&mut rest, hull_volume, hull_mass);
-    let mut units: Vec<ContainerUnit> = (0..count)
-        .map(|berth| {
-            let mut unit = release_unit(rig, &pose, berth);
-            unit.mass = share;
-            unit.cargo = take(&mut rest, rig.volume, share);
-            unit
-        })
-        .collect();
-    // Whole units may not pack perfectly; a remainder stays aboard the last one.
-    if let Some(last) = units.last_mut() {
-        last.cargo.append(&mut rest);
-    }
-    if let Some(mut cargo) = world.get_mut::<CargoHold>(ship) {
-        hull.retain(|stack| stack.quantity > 0.0);
-        cargo.stacks = hull;
-    }
-    world.entity_mut(ship).insert(DetachedContainers {
-        sector,
-        recall: false,
-        units,
-    });
-    recompute_ship_derived(world, ship);
-}
-
-/// Move released containers and take back those that reach their berth.
-pub(crate) fn update_containers(world: &mut World, config: SimulationConfig) {
-    let Some(sector) = world.get_resource::<TestSector>().map(|s| (s.id, s.player)) else {
-        return;
-    };
-    let (sector, ship) = sector;
-    let (Some(state), Some(pose)) = (world.get::<ShipState>(ship), pose_of(world, ship)) else {
-        return;
-    };
-    let rig = container_rig(state.class.id);
-    let ejected = world.get::<EscapePodEjected>(ship).is_some();
-    let Some(mut detached) = world.get_mut::<DetachedContainers>(ship) else {
-        return;
-    };
-    // Containers left in another sector wait there.
-    if detached.sector != sector {
-        detached.recall = false;
-        return;
-    }
-    let recall = detached.recall && !ejected;
-    let docked = advance_containers(
-        rig,
-        &pose,
-        &mut detached.units,
-        recall,
-        config.fixed_delta_seconds,
-    );
-    let empty = detached.units.is_empty();
-    if docked.is_empty() {
-        return;
-    }
-    if empty {
-        world.entity_mut(ship).remove::<DetachedContainers>();
-    }
-    // Capacity first, so that the returning cargo has room.
-    recompute_ship_derived(world, ship);
-    if let Some(mut cargo) = world.get_mut::<CargoHold>(ship) {
-        for stack in docked.iter().flat_map(|unit| &unit.cargo) {
-            match cargo
-                .stacks
-                .iter_mut()
-                .find(|own| own.class.id == stack.class.id)
-            {
-                Some(own) => own.quantity += stack.quantity,
-                None => cargo.stacks.push(*stack),
-            }
-        }
-    }
-    recompute_ship_derived(world, ship);
 }

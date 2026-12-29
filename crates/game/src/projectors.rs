@@ -3,9 +3,9 @@
 //! solange der Projektor einen Container hält.
 
 use bevy::prelude::*;
-use navpoint_simulation::{ContainerPhase, DetachedContainers, SalvagePod, TestSector};
+use navpoint_simulation::{ContainerPhase, FreightContainer, FreightLink, SalvagePod, TestSector};
 
-use crate::cargo_containers::{CargoContainersAttached, ViewerCargo, units_of};
+use crate::cargo_containers::{CargoContainersAttached, ViewerCargo};
 
 const OPEN_SECONDS: f32 = 0.6;
 const FLAPS: u8 = 3;
@@ -112,15 +112,7 @@ pub(crate) fn attach_projectors(
     }
 }
 
-type Ships<'w, 's> = Query<
-    'w,
-    's,
-    (
-        Option<&'static DetachedContainers>,
-        Option<&'static ViewerCargo>,
-        Option<&'static SalvagePod>,
-    ),
->;
+type Ships<'w, 's> = Query<'w, 's, (Option<&'static ViewerCargo>, Option<&'static SalvagePod>)>;
 
 type Flaps<'w, 's> = Query<
     'w,
@@ -136,17 +128,27 @@ pub(crate) fn animate_projectors(
     time: Res<Time>,
     sector: Option<Res<TestSector>>,
     ships: Ships,
+    containers: Query<&FreightContainer>,
     mut fixtures: Query<(&mut ProjectorFixture, &Children)>,
     mut flaps: Flaps,
     mut lenses: Lenses,
 ) {
     for (mut fixture, children) in &mut fixtures {
-        let Ok((detached, viewer, pod)) = ships.get(fixture.owner) else {
+        let Ok((viewer, pod)) = ships.get(fixture.owner) else {
             continue;
         };
-        let active = units_of(detached, viewer, sector.as_deref())
+        let fetched = containers
             .iter()
+            .filter(|container| {
+                container.link == FreightLink::Fetching(fixture.owner)
+                    && sector.as_ref().is_some_and(|s| s.id == container.sector)
+            })
+            .map(|container| &container.unit);
+        let active = viewer
+            .into_iter()
+            .flat_map(ViewerCargo::units)
             .chain(pod.map(|pod| &pod.unit))
+            .chain(fetched)
             .any(|unit| {
                 unit.phase
                     == ContainerPhase::Towed {

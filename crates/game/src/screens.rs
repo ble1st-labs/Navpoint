@@ -15,9 +15,9 @@ use crate::{
 };
 use bevy::{input::mouse::MouseButton, prelude::*, ui_widgets::Activate};
 use navpoint_simulation::{
-    Asteroid, CargoHold, ControlInput, EscapePodRequestQueue, FOOD_CARGO, Heading, JumpGate,
-    NpcShip, ORE_CARGO, PlayerShip, Position, ShipControlInput, ShowroomShip, Station, TestSector,
-    recompute_ship_derived, spawn_game_sector,
+    Asteroid, ControlInput, EscapePodRequestQueue, FOOD_CARGO, Heading, JumpGate, NpcShip,
+    ORE_CARGO, PlayerShip, Position, ShipControlInput, ShowroomShip, Station, TestSector,
+    cargo_aboard, recompute_ship_derived, spawn_game_sector, stow_cargo,
 };
 
 /// The top-level application state.  `MainMenu` is the default so constructing
@@ -248,11 +248,13 @@ const STATION_RING: f32 = 1_400.0;
 /// Some cargo, so that the cargo rule can be tried right away.
 pub(crate) fn load_starting_cargo(world: &mut World) {
     let player = world.resource::<TestSector>().player;
-    if let Some(mut cargo) = world.get_mut::<CargoHold>(player) {
-        let loaded = cargo
+    // Hull first, what does not fit goes into the ship's containers.
+    if let Some(mut aboard) = cargo_aboard(world, player) {
+        let loaded = aboard
             .add(&FOOD_CARGO, 110.0)
-            .and_then(|()| cargo.add(&ORE_CARGO, 5.0));
+            .and_then(|()| aboard.add(&ORE_CARGO, 5.0));
         debug_assert!(loaded.is_ok(), "starting load must fit the ship");
+        stow_cargo(world, player, &aboard);
     }
     recompute_ship_derived(world, player);
 }

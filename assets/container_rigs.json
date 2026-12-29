@@ -11,7 +11,7 @@
                    {"at": [15.1, 6, -43.8], "facing": [1, 0, 0], "radius": 2.2, "side": 1},
                    {"at": [0, 12.7, 45], "facing": [0, 1, 0], "radius": 2.2, "side": 0}]},
   "standard": {"ship": "ship.m2.standard", "volume": 100, "side": false, "hold_gap": 14, "hull": [10, 4, 20],
-    "berths": [[0, -8, -7], [0, -8, 7]],
+    "berths": [[-6.5, -10.5, 0], [6.5, -10.5, 0]],
     "projectors": [{"at": [0, -4, 16], "facing": [0, -1, 0], "radius": 0.9, "side": 0}]},
   "amboss": {"ship": "ship.concept.01.werft", "volume": 100, "side": false, "hold_gap": 14, "hull": [34, 10, 87],
     "berths": [[-7, -16.5, -5], [7, -16.5, -5]],

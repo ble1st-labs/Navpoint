@@ -696,6 +696,7 @@ pub(crate) fn restore_inactive_sectors(
                 shield: navpoint_simulation::ShieldState::full(class.shield),
                 modules,
                 cargo,
+                containers: Vec::new(),
                 energy,
                 control_input: None,
             });

@@ -3,12 +3,12 @@ use std::collections::{BTreeSet, VecDeque};
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
     ActiveSector, CargoHold, CombatEvents, CommandQueue, CommandResults, ConsumerId, ConsumerState,
-    DockedTo, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, Heading, IsPlanetSector,
-    ModuleInstance, ModuleInventory, NpcShip, PlayerShip, Position, ProductionRuntime,
-    RepairRuntime, RepairTarget, SectorBounds, SectorGeneration, SectorRegistry, ShipControlInput,
-    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
-    StationInventory, StationModuleInstance, StationModuleInventory, StationPermissions,
-    StationTrade, TestSector, Velocity, spawn_gates_for_sector,
+    DockedTo, EnergyState, FIXED_DELTA_SECONDS, FreightLink, GameStockMode, Heading,
+    IsPlanetSector, ModuleInstance, ModuleInventory, NpcShip, PlayerShip, Position,
+    ProductionRuntime, RepairRuntime, RepairTarget, SectorBounds, SectorGeneration, SectorRegistry,
+    SectorStore, ShipControlInput, SimulationEvents, Station, StationBufferCapacity,
+    StationDefense, StationHull, StationInventory, StationModuleInstance, StationModuleInventory,
+    StationPermissions, StationTrade, TestSector, Velocity, spawn_gates_for_sector,
 };
 
 use crate::codec::{
@@ -17,11 +17,12 @@ use crate::codec::{
 use crate::command::restore_command;
 use crate::content::validate_identifier;
 use crate::ids::StableIdRegistry;
+use crate::motion::{FreightHolder, FreightSnapshot};
 use crate::snapshot::{
     CargoHoldSnapshot, ConsumerIdSnapshot, ConsumerSnapshot, EntityKindSnapshot, EntitySnapshot,
     LegacyRole, M2Snapshot, ModuleInstanceSnapshot, ModuleInventorySnapshot, ModuleRef,
     RepairSnapshot, SlotKind, SlotSnapshot, StationModuleInventorySnapshot, StationSnapshot,
-    WeaponRuntimeSnapshot, WeaponScope, consumer_key, validate_ship_derived,
+    WeaponRuntimeSnapshot, WeaponScope, carried_cargo_mass, consumer_key, validate_ship_derived,
     validate_snapshot_identifiers,
 };
 use crate::{PersistenceError, Result};
@@ -67,13 +68,73 @@ pub(crate) fn restore_m2_snapshot(
     for saved in &snapshot.entities {
         let entity = resolve_entity(ids, &saved.entity_id)?;
         match &saved.kind {
-            EntityKindSnapshot::Ship(ship) => restore_ship(world, ids, entity, saved, ship)?,
+            EntityKindSnapshot::Ship(ship) => {
+                let carried = carried_mass_of(&snapshot.freight, &saved.entity_id)?;
+                restore_ship(world, ids, entity, saved, ship, carried)?
+            }
             EntityKindSnapshot::Station(station) => {
                 restore_station(world, ids, entity, saved, station)?
             }
         }
     }
     restore_resources(world, ids, snapshot)?;
+    restore_freight(world, ids, &snapshot.freight)
+}
+
+fn carried_mass_of(freight: &[FreightSnapshot], ship: &str) -> Result<f32> {
+    let mounted = freight
+        .iter()
+        .filter(|saved| {
+            matches!(&saved.holder, FreightHolder::Ship { id, mounted: true } if id == ship)
+        })
+        .map(FreightSnapshot::component)
+        .collect::<Result<Vec<_>>>()?;
+    Ok(carried_cargo_mass(mounted.iter()))
+}
+
+/// Containers go back to their ships, or into the stored sector's NPC.
+fn restore_freight(
+    world: &mut World,
+    ids: &StableIdRegistry,
+    freight: &[FreightSnapshot],
+) -> Result<()> {
+    for saved in freight {
+        let mut container = saved.component()?;
+        match &saved.holder {
+            FreightHolder::None => {
+                world.spawn(container);
+            }
+            FreightHolder::Ship { id, mounted } => {
+                let ship = resolve_entity(ids, id)?;
+                container.link = if *mounted {
+                    FreightLink::Mounted(ship)
+                } else {
+                    FreightLink::Fetching(ship)
+                };
+                world.spawn(container);
+            }
+            FreightHolder::Stored { sector, npc } => {
+                let missing = || {
+                    PersistenceError::InvalidState(format!(
+                        "container {} belongs to a missing stored NPC",
+                        saved.id
+                    ))
+                };
+                let mut store = world
+                    .get_resource_mut::<SectorStore>()
+                    .ok_or_else(missing)?;
+                let stored = store
+                    .sectors
+                    .get_mut(sector)
+                    .and_then(|state| state.npcs.get_mut(*npc as usize))
+                    .ok_or_else(missing)?;
+                stored.containers.push(container);
+                stored
+                    .containers
+                    .sort_by_key(|container| (container.unit.berth, container.id));
+            }
+        }
+    }
     Ok(())
 }
 
@@ -112,33 +173,20 @@ fn restore_ship(
     entity: Entity,
     saved: &EntitySnapshot,
     snapshot: &crate::snapshot::ShipSnapshot,
+    carried: f32,
 ) -> Result<()> {
     let class = ship_class(&snapshot.class_id)?;
     let modules = restore_ship_modules(ids, entity, &saved.entity_id, class, &snapshot.modules)?;
     let cargo = restore_cargo(&snapshot.cargo)?;
     let energy = restore_energy(ids, entity, &saved.entity_id, &snapshot.energy)?;
     let state = snapshot.state.restore(class);
-    let containers = snapshot
-        .containers
-        .as_ref()
-        .map(|containers| containers.component())
-        .transpose()?;
-    validate_ship_derived(
-        &state,
-        &modules,
-        &cargo,
-        &snapshot.energy,
-        containers.as_ref(),
-    )?;
+    validate_ship_derived(&state, &modules, &cargo, &snapshot.energy, carried)?;
     let shield = navpoint_simulation::ShieldState::full(class.shield);
     world
         .entity_mut(entity)
         .insert((state, shield, modules, cargo, energy));
 
     snapshot.motion.restore(world, entity);
-    if let Some(containers) = containers {
-        world.entity_mut(entity).insert(containers);
-    }
     if let Some(salvage) = &snapshot.salvage {
         world.entity_mut(entity).insert(salvage.component()?);
     }

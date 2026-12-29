@@ -64,6 +64,13 @@ Dazu kommt `rng_streams` ausschließlich als **`foundation_only`**: Die Rows bil
 
 `content_package_manifest` ist **`implemented_metadata`**, aber kein M2-Spielinhalt.
 
+Außerhalb der versionierten Migration liegen Zusatztabellen, darunter seit den eigenständigen Containern:
+
+- `freight_containers`: eine Zeile je Außencontainer mit `container_id`, Sektor, Größe, Ort und Phase. `towed_by` nennt das Schiff, das ihn gerade zieht oder trägt (kein Eigentümer), `stored_sector`/`stored_npc` den NPC eines nicht geladenen Sektors.
+- `freight_container_cargo`: die Ladung je Container in Stapelreihenfolge.
+
+`cargo_holds` eines Schiffs enthält nur noch den Rumpfraum. Ältere Spielstände, in denen die Container zum Laderaum zählten, werden beim Laden abgewiesen (`DerivedStateMismatch`); die App meldet das und bittet um erneutes Speichern. `ship_container_state` wird nicht mehr beschrieben. Die PostgreSQL-Variante kennt die Zusatztabellen nicht.
+
 ### 3.3 Leere Content-Tabellen (10 plus gemeinsame Fraktionstabelle)
 
 `ship_variants`, `deposit_types`, `mining_module_yields`, `station_type_definitions`, `gate_class_definitions`, `gate_link_types`, `gate_link_type_compatibility`, `formation_definitions`, `research_definitions`, `research_links`.

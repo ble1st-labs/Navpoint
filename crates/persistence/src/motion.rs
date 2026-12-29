@@ -4,14 +4,14 @@
 
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
-    CARGO_CLASSES, CargoStack, ContainerPhase, ContainerUnit, DetachedContainers, DockKind,
-    DockPhase, DockSite, Docks, EscapePodDrift, EscapePodEjected, Heading, MAX_DOORS, MainDriveOff,
-    SalvagePod, ThrusterState,
+    CARGO_CLASSES, CargoStack, ContainerPhase, ContainerUnit, DockKind, DockPhase, DockSite, Docks,
+    EscapePodDrift, EscapePodEjected, FreightContainer, FreightLink, FreightSize, Heading,
+    MAX_DOORS, MainDriveOff, SalvagePod, SectorStore, ThrusterState,
 };
 use rusqlite::{Connection, OptionalExtension};
 
 use crate::snapshot::F32Bits;
-use crate::{PersistenceError, Result};
+use crate::{PersistenceError, Result, StableIdRegistry};
 
 pub(crate) const CREATE_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_motion_state (
     ship_id TEXT PRIMARY KEY,
@@ -166,6 +166,8 @@ pub(crate) const CREATE_ROLL_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_roll
     roll INTEGER NOT NULL
 );";
 
+/// Tabelle früherer Stände; sie wird nicht mehr beschrieben, muss für deren
+/// Prüfsumme aber existieren.
 pub(crate) const CREATE_CARGO_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_container_state (
     ship_id TEXT PRIMARY KEY,
     sector INTEGER NOT NULL,
@@ -173,15 +175,27 @@ pub(crate) const CREATE_CARGO_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_con
     units TEXT NOT NULL
 );";
 
-/// Detached containers.  Each unit is stored as comma separated integers (floats
-/// as bit patterns) followed by `|class=bits` cargo entries; units are joined
-/// with `;`.
-#[derive(Debug, Clone, PartialEq)]
-pub(crate) struct ContainerSnapshot {
-    pub sector: u32,
-    pub recall: bool,
-    pub units: String,
-}
+/// Ein Eintrag je Außencontainer; seine Ladung steht in einer zweiten Tabelle.
+/// `towed_by` nennt das Schiff, das ihn gerade zieht oder trägt, keinen
+/// Eigentümer.
+pub(crate) const CREATE_FREIGHT_TABLE: &str = "CREATE TABLE IF NOT EXISTS freight_containers (
+    container_id INTEGER PRIMARY KEY,
+    sector INTEGER NOT NULL,
+    large INTEGER NOT NULL,
+    towed_by TEXT,
+    mounted INTEGER NOT NULL,
+    stored_sector INTEGER,
+    stored_npc INTEGER,
+    unit TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS freight_container_cargo (
+    container_id INTEGER NOT NULL,
+    ordinal INTEGER NOT NULL,
+    cargo_id TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    PRIMARY KEY (container_id, ordinal),
+    FOREIGN KEY (container_id) REFERENCES freight_containers(container_id) ON DELETE CASCADE
+);";
 
 fn encode(unit: &ContainerUnit) -> String {
     let (phase, elapsed, velocity) = match unit.phase {
@@ -257,51 +271,171 @@ fn decode(text: &str) -> Result<ContainerUnit> {
     })
 }
 
-impl ContainerSnapshot {
-    pub fn capture(world: &World, ship: Entity) -> Option<Self> {
-        let detached = world.get::<DetachedContainers>(ship)?;
-        Some(Self {
-            sector: detached.sector,
-            recall: detached.recall,
-            units: detached
-                .units
-                .iter()
-                .map(encode)
-                .collect::<Vec<_>>()
-                .join(";"),
-        })
+/// Who handles a saved container.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) enum FreightHolder {
+    None,
+    /// A saved ship, by its stable ID.
+    Ship {
+        id: String,
+        mounted: bool,
+    },
+    /// Clamped to an NPC stored with an inactive sector.
+    Stored {
+        sector: u32,
+        npc: u32,
+    },
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct FreightSnapshot {
+    pub id: u32,
+    pub sector: u32,
+    pub large: bool,
+    pub holder: FreightHolder,
+    /// Position and movement, without the cargo.
+    unit: String,
+    /// Cargo IDs and quantity bits, in stack order.
+    cargo: Vec<(String, u32)>,
+}
+
+impl FreightSnapshot {
+    fn new(container: &FreightContainer, holder: FreightHolder) -> Self {
+        let mut unit = container.unit.clone();
+        let cargo = std::mem::take(&mut unit.cargo)
+            .into_iter()
+            .map(|stack| (stack.class.id.to_string(), stack.quantity.to_bits()))
+            .collect();
+        Self {
+            id: container.id,
+            sector: container.sector,
+            large: container.size == FreightSize::Large,
+            holder,
+            unit: encode(&unit),
+            cargo,
+        }
     }
 
-    pub fn component(&self) -> Result<DetachedContainers> {
-        Ok(DetachedContainers {
+    /// Every container of the world, including those stored with NPCs.
+    /// `ships` are the stable IDs of the saved entities.
+    pub fn capture_all(world: &World, ids: &StableIdRegistry, ships: &[&str]) -> Vec<Self> {
+        let mut out = world
+            .iter_entities()
+            .filter_map(|entity| entity.get::<FreightContainer>())
+            .map(|container| {
+                let holder = container
+                    .link
+                    .ship()
+                    .and_then(|ship| ids.entity_id(ship))
+                    .filter(|id| ships.contains(id))
+                    .map_or(FreightHolder::None, |id| FreightHolder::Ship {
+                        id: id.to_string(),
+                        mounted: matches!(container.link, FreightLink::Mounted(_)),
+                    });
+                Self::new(container, holder)
+            })
+            .collect::<Vec<_>>();
+        if let Some(store) = world.get_resource::<SectorStore>() {
+            for (&sector, state) in &store.sectors {
+                for (npc, stored) in state.npcs.iter().enumerate() {
+                    let holder = FreightHolder::Stored {
+                        sector,
+                        npc: npc as u32,
+                    };
+                    out.extend(
+                        stored
+                            .containers
+                            .iter()
+                            .map(|container| Self::new(container, holder.clone())),
+                    );
+                }
+            }
+        }
+        out.sort_by_key(|snapshot| snapshot.id);
+        out
+    }
+
+    /// The container without a ship; the caller links it.
+    pub fn component(&self) -> Result<FreightContainer> {
+        let mut unit = decode(&self.unit)?;
+        unit.cargo = self
+            .cargo
+            .iter()
+            .map(|(id, bits)| {
+                let class = CARGO_CLASSES
+                    .iter()
+                    .find(|class| class.id == id)
+                    .ok_or_else(invalid)?;
+                Ok(CargoStack::new(class, f32::from_bits(*bits)))
+            })
+            .collect::<Result<_>>()?;
+        Ok(FreightContainer {
+            id: self.id,
             sector: self.sector,
-            recall: self.recall,
-            units: self.units.split(';').map(decode).collect::<Result<_>>()?,
+            size: if self.large {
+                FreightSize::Large
+            } else {
+                FreightSize::Small
+            },
+            link: FreightLink::Free,
+            unit,
         })
     }
 
-    pub fn write(&self, connection: &Connection, ship_id: &str) -> Result<()> {
+    pub fn write(&self, connection: &Connection) -> Result<()> {
+        let (towed_by, mounted, stored_sector, stored_npc) = match &self.holder {
+            FreightHolder::None => (None, false, None, None),
+            FreightHolder::Ship { id, mounted } => (Some(id.as_str()), *mounted, None, None),
+            FreightHolder::Stored { sector, npc } => (None, true, Some(*sector), Some(*npc)),
+        };
         connection.execute(
-            "INSERT INTO ship_container_state(ship_id, sector, recall, units) VALUES (?1, ?2, ?3, ?4)",
-            rusqlite::params![ship_id, self.sector, self.recall, self.units],
+            "INSERT INTO freight_containers(container_id, sector, large, towed_by, mounted, stored_sector, stored_npc, unit) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+            rusqlite::params![self.id, self.sector, self.large, towed_by, mounted, stored_sector, stored_npc, self.unit],
         )?;
+        for (ordinal, (cargo_id, bits)) in self.cargo.iter().enumerate() {
+            connection.execute(
+                "INSERT INTO freight_container_cargo(container_id, ordinal, cargo_id, quantity) VALUES (?1, ?2, ?3, ?4)",
+                rusqlite::params![self.id, ordinal as u32, cargo_id, bits],
+            )?;
+        }
         Ok(())
     }
 
-    pub fn read(connection: &Connection, ship_id: &str) -> Result<Option<Self>> {
-        Ok(connection
-            .query_row(
-                "SELECT sector, recall, units FROM ship_container_state WHERE ship_id = ?1",
-                [ship_id],
-                |row| {
-                    Ok(Self {
-                        sector: row.get(0)?,
-                        recall: row.get(1)?,
-                        units: row.get(2)?,
-                    })
+    pub fn read_all(connection: &Connection) -> Result<Vec<Self>> {
+        let mut cargo_of = connection.prepare(
+            "SELECT cargo_id, quantity FROM freight_container_cargo WHERE container_id = ?1 ORDER BY ordinal",
+        )?;
+        let mut statement = connection.prepare(
+            "SELECT container_id, sector, large, towed_by, mounted, stored_sector, stored_npc, unit FROM freight_containers ORDER BY container_id",
+        )?;
+        let mut rows = statement.query([])?;
+        let mut out = Vec::new();
+        while let Some(row) = rows.next()? {
+            let id: u32 = row.get(0)?;
+            let towed_by: Option<String> = row.get(3)?;
+            let stored: (Option<u32>, Option<u32>) = (row.get(5)?, row.get(6)?);
+            let holder = match (towed_by, stored) {
+                (Some(ship), (None, None)) => FreightHolder::Ship {
+                    id: ship,
+                    mounted: row.get(4)?,
                 },
-            )
-            .optional()?)
+                (None, (Some(sector), Some(npc))) => FreightHolder::Stored { sector, npc },
+                (None, (None, None)) => FreightHolder::None,
+                _ => return Err(invalid()),
+            };
+            let cargo = cargo_of
+                .query_map([id], |row| Ok((row.get(0)?, row.get(1)?)))?
+                .collect::<std::result::Result<Vec<_>, _>>()?;
+            out.push(Self {
+                id,
+                sector: row.get(1)?,
+                large: row.get(2)?,
+                holder,
+                unit: row.get(7)?,
+                cargo,
+            });
+        }
+        Ok(out)
     }
 }
 

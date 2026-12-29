@@ -364,11 +364,9 @@ fn cargo_module_cannot_be_unmounted_if_it_would_overfill_the_hold() {
 
     unload_cargo(&mut world, player, station, &FOOD_CARGO, 200.0).unwrap();
     unmount_module(&mut world, player, cargo_module).unwrap();
-    assert_eq!(
-        world.get::<CargoHold>(player).unwrap().volume_capacity,
-        160.0
-    );
-    assert_eq!(world.get::<CargoHold>(player).unwrap().mass_capacity, 160.0);
+    // The two containers take 200 of the 160 left: no hull space remains.
+    assert_eq!(world.get::<CargoHold>(player).unwrap().volume_capacity, 0.0);
+    assert_eq!(world.get::<CargoHold>(player).unwrap().mass_capacity, 0.0);
     assert_eq!(ship_mass(&world, player), 1_380.0);
     assert_eq!(
         world.get::<ShipState>(player).unwrap().mass_factor,
@@ -412,8 +410,11 @@ fn fifo_commands_keep_order_and_continue_after_atomic_failure() {
         results[1].result,
         Ok(CommandSuccess::CargoTransferred(_))
     ));
+    // 25 units fill the hull by mass, the rest goes into a container.
     assert_eq!(
-        world.get::<CargoHold>(player).unwrap().quantity(&ORE_CARGO),
+        cargo_aboard(&mut world, player)
+            .unwrap()
+            .quantity(&ORE_CARGO),
         30.0
     );
     assert_eq!(
@@ -459,7 +460,9 @@ fn fifo_commands_keep_order_and_continue_after_atomic_failure() {
         Ok(CommandSuccess::CargoTransferred(_))
     ));
     assert_eq!(
-        world.get::<CargoHold>(player).unwrap().quantity(&ORE_CARGO),
+        cargo_aboard(&mut world, player)
+            .unwrap()
+            .quantity(&ORE_CARGO),
         35.0
     );
     assert_eq!(

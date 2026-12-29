@@ -11,12 +11,12 @@ use navpoint_persistence::{
 };
 use navpoint_simulation::{
     ActiveSector, Activity, Asteroid, CargoHold, CombatEvents, CommandQueue, CommandResults,
-    ControlInput, DockedTo, EnergyState, EscapePodDrift, EscapePodEjected, GameStockMode, Heading,
-    MainDriveOff, MiningBeams, ModuleInventory, NpcMiner, NpcShip, NpcTrader, PlayerShip, Position,
-    SectorBounds, SectorGeneration, SectorRegistry, SectorStore, ShieldState, ShipControlInput,
-    ShipState, SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
-    StationHull, StationInventory, StationModuleInventory, StationTrade, TestSector, ThrusterState,
-    Velocity,
+    ControlInput, DockedTo, EnergyState, EscapePodDrift, EscapePodEjected, FreightContainer,
+    FreightLink, GameStockMode, Heading, MainDriveOff, MiningBeams, ModuleInventory, NpcMiner,
+    NpcShip, NpcTrader, PlayerShip, Position, SectorBounds, SectorGeneration, SectorRegistry,
+    SectorStore, ShieldState, ShipControlInput, ShipState, SimulationConfig, SimulationEvents,
+    Station, StationBufferCapacity, StationDefense, StationHull, StationInventory,
+    StationModuleInventory, StationTrade, TestSector, ThrusterState, Velocity,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -211,7 +211,15 @@ pub(crate) fn load_game_from(world: &mut World, directory: &Path) -> Result<u32,
     let mut loaded_ids = StableIdRegistry::new();
     store
         .load_m2(&mut loaded, &mut loaded_ids)
-        .map_err(|e| format!("{e:?}"))?;
+        .map_err(|error| match error {
+            // Saves from before containers had their own entries count them
+            // as part of the ship's hold.
+            PersistenceError::DerivedStateMismatch(_) => {
+                "alter Spielstand passt nicht zum aktuellen Stand (mit SAVE F5 neu speichern)"
+                    .to_string()
+            }
+            error => format!("{error:?}"),
+        })?;
 
     let sector_id = apply_loaded_simulation(world, &loaded);
     Ok(sector_id)
@@ -232,6 +240,10 @@ fn despawn_live_sector_entities(world: &mut World) {
     }
     {
         let mut query = world.query_filtered::<Entity, With<Asteroid>>();
+        to_despawn.extend(query.iter(world));
+    }
+    {
+        let mut query = world.query_filtered::<Entity, With<FreightContainer>>();
         to_despawn.extend(query.iter(world));
     }
     to_despawn.sort_by_key(|e| e.to_bits());
@@ -288,9 +300,6 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         }
         if let Some(c) = loaded.get::<ThrusterState>(old) {
             live.entity_mut(new).insert(*c);
-        }
-        if let Some(c) = loaded.get::<navpoint_simulation::DetachedContainers>(old) {
-            live.entity_mut(new).insert(c.clone());
         }
         if let Some(c) = loaded.get::<navpoint_simulation::Docks>(old) {
             live.entity_mut(new).insert(c.clone());
@@ -380,6 +389,24 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         if let Some(mut def) = live.get_mut::<StationDefense>(new) {
             def.target = def.target.and_then(|t| remap.get(&t).copied());
         }
+    }
+
+    // Containers keep their own entry; only their ship gets a new handle.
+    for container in loaded
+        .iter_entities()
+        .filter_map(|entity| entity.get::<FreightContainer>())
+    {
+        let mut container = container.clone();
+        container.link = match container.link {
+            FreightLink::Mounted(ship) => remap
+                .get(&ship)
+                .map_or(FreightLink::Free, |&ship| FreightLink::Mounted(ship)),
+            FreightLink::Fetching(ship) => remap
+                .get(&ship)
+                .map_or(FreightLink::Free, |&ship| FreightLink::Fetching(ship)),
+            FreightLink::Free => FreightLink::Free,
+        };
+        live.spawn(container);
     }
 
     let sector_id = loaded_sector.id;

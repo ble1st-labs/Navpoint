@@ -173,6 +173,7 @@ pub(super) fn read_snapshot(
         entities: entity_rows,
         commands,
         asteroids,
+        freight: crate::motion::FreightSnapshot::read_all(save)?,
         inactive_sectors,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;
@@ -400,7 +401,6 @@ fn read_ship(
         cargo,
         energy,
         motion: crate::motion::MotionSnapshot::read(save, entity_id)?,
-        containers: crate::motion::ContainerSnapshot::read(save, entity_id)?,
         salvage: crate::motion::SalvageSnapshot::read(save, entity_id)?,
         docks: crate::motion::DockSnapshot::read(save, entity_id)?,
     })

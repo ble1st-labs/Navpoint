@@ -47,7 +47,9 @@ fn the_scout_takes_a_foreign_pod_below_itself() {
     // The containers stay put while the pod hangs below them.
     queue_container_toggle(&mut world, player);
     step(&mut world);
-    assert!(world.get::<DetachedContainers>(player).is_none());
+    let containers = containers_of(&mut world, player);
+    assert_eq!(containers.len(), 1);
+    assert_eq!(containers[0].1.link, FreightLink::Mounted(player));
 
     toggle(&mut world, player);
     run(&mut world, 11);

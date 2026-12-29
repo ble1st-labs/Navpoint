@@ -6,7 +6,6 @@
 use bevy_ecs::prelude::*;
 use bevy_math::{EulerRot, Quat, Vec3};
 
-use crate::containers::DetachedContainers;
 use crate::definitions::ShipClassId;
 use crate::salvage::SalvagePod;
 use crate::state::ShipState;
@@ -417,11 +416,12 @@ pub(crate) fn request_dock(world: &mut World, ship: Entity) -> bool {
     let Some(class) = world.get::<ShipState>(ship).map(|state| state.class.id) else {
         return false;
     };
-    let allowed = world.get::<DockedTo>(ship).is_none()
+    let fetching = crate::freight::containers_of(world, ship)
+        .iter()
+        .any(|(_, c)| c.link == crate::freight::FreightLink::Fetching(ship));
+    let allowed = !fetching
+        && world.get::<DockedTo>(ship).is_none()
         && world.get::<EscapePodEjected>(ship).is_none()
-        && !world
-            .get::<DetachedContainers>(ship)
-            .is_some_and(|out| out.recall)
         && !world.get::<SalvagePod>(ship).is_some_and(|pod| pod.recall);
     let Some(position) = world.get::<Position>(ship).map(|position| position.0) else {
         return false;

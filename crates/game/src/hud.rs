@@ -16,9 +16,9 @@ use bevy::{
     ui_widgets::Button,
 };
 use navpoint_simulation::{
-    CargoHold, DockedTo, EnergyState, ModuleInventory, ModuleType, ORE_CARGO, PlayerShip,
-    ShieldState, ShipState, Station, StationHull, StationInventory, StationModuleInventory,
-    TestSector,
+    CargoHold, DockedTo, EnergyState, FreightContainer, FreightLink, ModuleInventory, ModuleType,
+    ORE_CARGO, PlayerShip, ShieldState, ShipState, Station, StationHull, StationInventory,
+    StationModuleInventory, TestSector, cargo_with_containers, mass_per_volume,
 };
 
 const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
@@ -365,6 +365,7 @@ pub(crate) fn update_hud(
     other_ships: Query<(&ShipState, Option<&ShieldState>), Without<PlayerShip>>,
     stations: Query<StationHudData>,
     gates: Query<&navpoint_simulation::JumpGate>,
+    containers: Query<&FreightContainer>,
     mut texts: Query<HudTextData>,
 ) {
     let now = time.elapsed_secs_f64();
@@ -375,10 +376,17 @@ pub(crate) fn update_hud(
     let Some(sector) = sector.as_deref() else {
         return;
     };
-    let Ok((_entity, state, shield, energy, cargo, inventory, docked)) = players.get(sector.player)
+    let Ok((player, state, shield, energy, hull_cargo, inventory, docked)) =
+        players.get(sector.player)
     else {
         return;
     };
+    // The summary counts everything aboard, clamped containers included.
+    let clamped = containers
+        .iter()
+        .filter(|container| container.link == FreightLink::Mounted(player))
+        .collect::<Vec<_>>();
+    let cargo = cargo_with_containers(hull_cargo, mass_per_volume(state.class), &clamped);
 
     let first_target = inventory
         .hardpoints

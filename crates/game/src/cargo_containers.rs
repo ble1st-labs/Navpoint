@@ -1,13 +1,17 @@
 //! Darstellung der Außencontainer (design.md §4.11).  Jeder Container ist ein
-//! eigenes Asset (§4.8).  Ablauf und Bewegung stammen aus
-//! `navpoint_simulation::containers`: im Sektor aus dem Spielzustand, im
-//! Modellviewer aus denselben Funktionen mit stehendem Schiff.
+//! eigenes Asset (§4.8).  Im Sektor hat jede Container-Entität der Simulation
+//! ein eigenes Modell, gleich welches Schiff sie gerade trägt.  Der
+//! Modellviewer zeigt die Container des gewählten Schiffs und bewegt sie mit
+//! denselben Funktionen bei stehendem Schiff.
+
+use std::collections::HashMap;
 
 use bevy::{asset::AssetServer, prelude::*};
 use navpoint_simulation::{
-    AMBOSS_RIG, ContainerPhase, ContainerRig, ContainerUnit, DetachedContainers, EscapePodEjected,
-    HAULER_RIG, MINER_RIG, PlayerShip, RELEASE_SECONDS, SCOUT_RIG, ShipPose, TestSector,
-    advance_containers, queue_container_toggle, release_unit,
+    AMBOSS_RIG, ContainerPhase, ContainerRig, ContainerUnit, EscapePodEjected, FreightContainer,
+    FreightLink, FreightSize, HAULER_RIG, MINER_RIG, PlayerShip, RELEASE_SECONDS, SCOUT_RIG,
+    ShipClassId, ShipPose, ShipState, TestSector, advance_containers, freight_rig, places,
+    places_taken, queue_container_pickup, queue_container_toggle, release_unit,
 };
 
 use crate::AppScreen;
@@ -39,18 +43,29 @@ pub(crate) struct CargoContainersAttached {
     pub(crate) rig: &'static ContainerRig,
 }
 
-/// One external container model.
+/// One external container model of a ship that only exists for display.
 #[derive(Component)]
 pub(crate) struct CargoContainer {
     pub(crate) berth: usize,
     pub(crate) owner: Entity,
 }
 
+/// The model of one simulated container.
+#[derive(Component)]
+pub(crate) struct SimContainerModel(Entity);
+
 /// What the model viewer has released from the shown ship.
 #[derive(Component, Default)]
 pub(crate) struct ViewerCargo {
     units: Vec<ContainerUnit>,
     recall: bool,
+}
+
+impl ViewerCargo {
+    /// The released containers.
+    pub(crate) fn units(&self) -> &[ContainerUnit] {
+        &self.units
+    }
 }
 
 type Unequipped<'w, 's> = Query<
@@ -63,11 +78,13 @@ type Unequipped<'w, 's> = Query<
         Has<ScoutRuntimeAttached>,
         Has<MinerRuntimeAttached>,
         Has<EscapePodEjected>,
+        Has<ShipState>,
     ),
     Without<CargoContainersAttached>,
 >;
 
-/// Spawn the containers once a ship model is shown (sector, showroom, viewer).
+/// Once a ship model is shown (sector, showroom, viewer), note its places; a
+/// ship without simulation also gets its containers as part of the model.
 pub(crate) fn attach_cargo_containers(
     mut commands: Commands,
     server: Option<Res<AssetServer>>,
@@ -76,7 +93,7 @@ pub(crate) fn attach_cargo_containers(
     let Some(server) = server else {
         return;
     };
-    for (ship, fleet, catalog, scout, miner, ejected) in &ships {
+    for (ship, fleet, catalog, scout, miner, ejected, simulated) in &ships {
         let asset_id = match (catalog, fleet) {
             (Some(model), _) => model.entry.id,
             (None, Some(state)) => state.asset_id,
@@ -90,6 +107,9 @@ pub(crate) fn attach_cargo_containers(
         commands
             .entity(ship)
             .insert(CargoContainersAttached { rig });
+        if simulated {
+            continue;
+        }
         for (berth, (&home, &path)) in rig.berths.iter().zip(models).enumerate() {
             commands.spawn((
                 ChildOf(ship),
@@ -151,26 +171,8 @@ fn place(world: &mut World, ship: Entity, units: &[ContainerUnit], shown: bool) 
     }
 }
 
-/// Keep the player's container models in step with the simulation and remove
-/// floating models whose ship is gone.
-pub(crate) fn sync_player_containers(world: &mut World) {
-    let sector = world.get_resource::<TestSector>().map(|sector| sector.id);
-    let players = world
-        .query_filtered::<(Entity, Option<&DetachedContainers>), (
-            With<PlayerShip>,
-            With<CargoContainersAttached>,
-            Without<EscapePodEjected>,
-        )>()
-        .iter(world)
-        .map(|(ship, detached)| {
-            let shown = detached.is_none_or(|out| Some(out.sector) == sector);
-            let units = detached.map_or_else(Vec::new, |out| out.units.clone());
-            (ship, units, shown)
-        })
-        .collect::<Vec<_>>();
-    for (ship, units, shown) in players {
-        place(world, ship, &units, shown);
-    }
+/// Remove floating viewer models whose ship is gone.
+pub(crate) fn remove_orphan_models(world: &mut World) {
     let orphans = world
         .query_filtered::<(Entity, &CargoContainer), Without<ChildOf>>()
         .iter(world)
@@ -183,6 +185,79 @@ pub(crate) fn sync_player_containers(world: &mut World) {
         .collect::<Vec<_>>();
     for entity in orphans {
         world.despawn(entity);
+    }
+}
+
+fn model_path(size: FreightSize, id: u32) -> &'static str {
+    match size {
+        FreightSize::Small => SMALL,
+        FreightSize::Large if id.is_multiple_of(2) => LIGHT,
+        FreightSize::Large => RUST,
+    }
+}
+
+/// Keep one model per simulated container: clamped ones ride the ship model,
+/// the others are where the simulation has them.
+pub(crate) fn sync_sim_containers(world: &mut World) {
+    let sector = world.get_resource::<TestSector>().map(|sector| sector.id);
+    let in_sector = world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen == AppScreen::Sector);
+    let containers = world
+        .query::<(Entity, &FreightContainer)>()
+        .iter(world)
+        .map(|(entity, container)| (entity, container.clone()))
+        .collect::<Vec<_>>();
+    let mut models = world
+        .query::<(Entity, &SimContainerModel)>()
+        .iter(world)
+        .map(|(model, of)| (of.0, model))
+        .collect::<HashMap<_, _>>();
+    let server = world.get_resource::<AssetServer>().cloned();
+    for (entity, container) in containers {
+        let model = models.remove(&entity).unwrap_or_else(|| {
+            let mut model = world.spawn((
+                SimContainerModel(entity),
+                Transform::from_translation(container.unit.position),
+                Visibility::Hidden,
+            ));
+            if let Some(server) = &server {
+                let path = model_path(container.size, container.id);
+                model.insert(WorldAssetRoot(
+                    server.load(GltfAssetLabel::Scene(0).from_asset(path)),
+                ));
+            }
+            model.id()
+        });
+        let ship = container.link.ship().and_then(|ship| {
+            let class = world.get::<ShipState>(ship)?.class.id;
+            Some((*world.get::<Transform>(ship)?, class))
+        });
+        let mut transform = world.get::<Transform>(model).copied().unwrap_or_default();
+        match (container.link, ship) {
+            (FreightLink::Mounted(_), Some((ship, class))) => {
+                let rig = freight_rig(class, container.size);
+                if let Some(&home) = rig.berths.get(container.unit.berth) {
+                    transform.translation = ship.transform_point(home);
+                    transform.rotation = ship.rotation;
+                }
+            }
+            (FreightLink::Fetching(_), Some((ship, _))) => {
+                transform.translation = container.unit.position;
+                transform.rotation = ship.rotation;
+            }
+            // A free container keeps the attitude it was left with.
+            _ => transform.translation = container.unit.position,
+        }
+        let visibility = if in_sector && sector == Some(container.sector) {
+            Visibility::Inherited
+        } else {
+            Visibility::Hidden
+        };
+        world.entity_mut(model).insert((transform, visibility));
+    }
+    for model in models.into_values() {
+        world.despawn(model);
     }
 }
 
@@ -224,6 +299,41 @@ pub(crate) fn viewer_label(world: &World, ship: Entity) -> &'static str {
     )
 }
 
+/// Label state of the player's containers for [`action_label`].
+pub(crate) fn action_state<'a>(
+    player: Entity,
+    containers: impl Iterator<Item = &'a FreightContainer>,
+) -> Option<bool> {
+    let mut held = false;
+    for container in containers {
+        match container.link {
+            FreightLink::Fetching(ship) if ship == player => return Some(true),
+            FreightLink::Mounted(ship) if ship == player => held = true,
+            _ => {}
+        }
+    }
+    (!held).then_some(false)
+}
+
+/// Whether fetching more makes sense: some are held and places are left.
+pub(crate) fn can_pick_up<'a>(
+    player: Entity,
+    class: ShipClassId,
+    containers: impl Iterator<Item = &'a FreightContainer>,
+) -> bool {
+    let mut used = 0;
+    for container in containers {
+        match container.link {
+            FreightLink::Fetching(ship) if ship == player => return false,
+            FreightLink::Mounted(ship) if ship == player => {
+                used += places_taken(class, container.size);
+            }
+            _ => {}
+        }
+    }
+    used > 0 && used < places(class)
+}
+
 fn viewer_pose(world: &World, ship: Entity) -> ShipPose {
     let transform = world.get::<Transform>(ship).copied().unwrap_or_default();
     ShipPose {
@@ -252,85 +362,152 @@ pub(crate) fn animate_viewer_containers(world: &mut World) {
     }
 }
 
-/// `C` releases, fetches or lets go of the player's containers.
+/// `C` releases, fetches or lets go of the player's containers; `K` fetches
+/// further ones into empty places.
 pub(crate) fn read_cargo_key(world: &mut World) {
-    let pressed = world
-        .get_resource::<ButtonInput<KeyCode>>()
-        .is_some_and(|keys| keys.just_pressed(KeyCode::KeyC));
     let in_sector = world
         .get_resource::<AppScreen>()
         .is_none_or(|screen| *screen == AppScreen::Sector);
-    if pressed && in_sector {
+    let Some(keys) = world.get_resource::<ButtonInput<KeyCode>>() else {
+        return;
+    };
+    let (toggle, pickup) = (
+        keys.just_pressed(KeyCode::KeyC),
+        keys.just_pressed(KeyCode::KeyK),
+    );
+    if toggle && in_sector {
         toggle_player_containers(world);
+    }
+    if pickup && in_sector {
+        pick_up_player_containers(world);
     }
 }
 
-pub(crate) fn toggle_player_containers(world: &mut World) {
-    let players = world
+fn players(world: &mut World) -> Vec<Entity> {
+    world
         .query_filtered::<Entity, (With<PlayerShip>, Without<EscapePodEjected>)>()
         .iter(world)
-        .collect::<Vec<_>>();
-    for player in players {
+        .collect()
+}
+
+pub(crate) fn toggle_player_containers(world: &mut World) {
+    for player in players(world) {
         queue_container_toggle(world, player);
     }
 }
 
-/// Containers of the player (sector) and of the viewed ship.
-type Fetching<'w, 's> = Query<
+pub(crate) fn pick_up_player_containers(world: &mut World) {
+    for player in players(world) {
+        queue_container_pickup(world, player);
+    }
+}
+
+/// Ships with places, and what the viewer has released from them.
+type Carriers<'w, 's> = Query<
     'w,
     's,
     (
         Entity,
         &'static Transform,
         &'static CargoContainersAttached,
-        Option<&'static DetachedContainers>,
         Option<&'static ViewerCargo>,
     ),
 >;
-
-pub(crate) fn units_of<'a>(
-    detached: Option<&'a DetachedContainers>,
-    viewer: Option<&'a ViewerCargo>,
-    sector: Option<&TestSector>,
-) -> &'a [ContainerUnit] {
-    match (detached, viewer) {
-        (Some(out), _) if sector.is_some_and(|sector| sector.id == out.sector) => &out.units,
-        (None, Some(cargo)) => &cargo.units,
-        _ => &[],
-    }
-}
 
 /// Tractor beams from the projectors to the containers they hold.
 pub(crate) fn draw_tractor_beams(
     mut gizmos: Gizmos,
     sector: Option<Res<TestSector>>,
-    ships: Fetching,
+    ships: Carriers,
+    containers: Query<&FreightContainer>,
 ) {
-    for (_, transform, attached, detached, viewer) in &ships {
-        for unit in units_of(detached, viewer, sector.as_deref()) {
-            let ContainerPhase::Towed { beam: Some(beam) } = unit.phase else {
-                continue;
-            };
-            let projector = &attached.rig.projectors[beam];
-            let emitter = transform
-                .transform_point(projector.position + projector.facing * projector.radius * 0.6);
-            let across = transform.rotation * Vec3::X * 1.6;
-            let colour = Color::srgb(0.35, 0.85, 1.0);
-            gizmos.line(emitter, unit.position, colour);
-            gizmos.line(emitter, unit.position + across, colour.with_alpha(0.4));
-            gizmos.line(emitter, unit.position - across, colour.with_alpha(0.4));
+    let mut draw = |transform: &Transform, rig: &ContainerRig, unit: &ContainerUnit| {
+        let ContainerPhase::Towed { beam: Some(beam) } = unit.phase else {
+            return;
+        };
+        let Some(projector) = rig.projectors.get(beam) else {
+            return;
+        };
+        let emitter = transform
+            .transform_point(projector.position + projector.facing * projector.radius * 0.6);
+        let across = transform.rotation * Vec3::X * 1.6;
+        let colour = Color::srgb(0.35, 0.85, 1.0);
+        gizmos.line(emitter, unit.position, colour);
+        gizmos.line(emitter, unit.position + across, colour.with_alpha(0.4));
+        gizmos.line(emitter, unit.position - across, colour.with_alpha(0.4));
+    };
+    for (_, transform, attached, viewer) in &ships {
+        for unit in viewer.into_iter().flat_map(|cargo| &cargo.units) {
+            draw(transform, attached.rig, unit);
+        }
+    }
+    for container in &containers {
+        if let FreightLink::Fetching(ship) = container.link
+            && sector.as_ref().is_some_and(|s| s.id == container.sector)
+            && let Ok((_, transform, attached, _)) = ships.get(ship)
+        {
+            draw(transform, attached.rig, &container.unit);
         }
     }
 }
 
+/// Direction of the gas, leaving against the wanted acceleration.
+fn exhaust(phase: ContainerPhase, outward: Vec3) -> Option<Vec3> {
+    match phase {
+        ContainerPhase::Drifting { elapsed, .. } if elapsed < 2.0 => Some(-outward),
+        ContainerPhase::Drifting { elapsed, .. } if elapsed > RELEASE_SECONDS - 3.0 => {
+            Some(outward)
+        }
+        ContainerPhase::Docking => Some(outward),
+        _ => None,
+    }
+}
+
+/// Local direction from the ship to a place on it.
+fn berth_outward(rig: &ContainerRig, berth: usize) -> Vec3 {
+    if rig.side {
+        rig.berths
+            .get(berth)
+            .map_or(Vec3::X, |home| Vec3::X * home.x.signum())
+    } else {
+        Vec3::NEG_Y
+    }
+}
+
+fn container_puffs(
+    commands: &mut Commands,
+    assets: &PuffAssets,
+    model: Entity,
+    exhaust: Vec3,
+    small: bool,
+    count: u32,
+) {
+    let (reach, spread) = if small { (2.2, 2.6) } else { (6.2, 9.0) };
+    for z in [-spread, spread] {
+        spawn_puff(
+            commands,
+            assets,
+            model,
+            exhaust * reach + Vec3::Z * z,
+            exhaust,
+            reach / 6.0,
+            count,
+        );
+    }
+}
+
 /// Gas puffs of drifting and docking containers.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn emit_container_puffs(
     mut commands: Commands,
     time: Res<Time>,
     assets: Option<Res<PuffAssets>>,
     sector: Option<Res<TestSector>>,
-    ships: Fetching,
+    ships: Carriers,
     models: Query<(Entity, &CargoContainer)>,
+    containers: Query<&FreightContainer>,
+    sim_models: Query<(Entity, &SimContainerModel, &Transform)>,
+    states: Query<&ShipState>,
     mut since: Local<(f32, u32)>,
 ) {
     let Some(assets) = assets else {
@@ -341,46 +518,42 @@ pub(crate) fn emit_container_puffs(
         return;
     }
     *since = (0.0, since.1 + 1);
-    for (owner, _, attached, detached, viewer) in &ships {
-        for unit in units_of(detached, viewer, sector.as_deref()) {
-            let berth = attached.rig.berths[unit.berth];
-            // Local direction from the ship to the container's station.
-            let outward = if attached.rig.side {
-                Vec3::X * berth.x.signum()
-            } else {
-                Vec3::NEG_Y
-            };
-            // Gas leaves against the wanted acceleration.
-            let exhaust = match unit.phase {
-                ContainerPhase::Drifting { elapsed, .. } if elapsed < 2.0 => -outward,
-                ContainerPhase::Drifting { elapsed, .. } if elapsed > RELEASE_SECONDS - 3.0 => {
-                    outward
-                }
-                ContainerPhase::Docking => outward,
-                _ => continue,
-            };
-            let Some((model, _)) = models
-                .iter()
-                .find(|(_, c)| c.owner == owner && c.berth == unit.berth)
-            else {
+    for (owner, _, attached, viewer) in &ships {
+        for unit in viewer.into_iter().flat_map(|cargo| &cargo.units) {
+            let outward = berth_outward(attached.rig, unit.berth);
+            let Some(exhaust) = exhaust(unit.phase, outward) else {
                 continue;
             };
-            let (reach, spread) = if attached.rig.volume < 50.0 {
-                (2.2, 2.6)
-            } else {
-                (6.2, 9.0)
-            };
-            for z in [-spread, spread] {
-                spawn_puff(
-                    &mut commands,
-                    &assets,
-                    model,
-                    exhaust * reach + Vec3::Z * z,
-                    exhaust,
-                    reach / 6.0,
-                    since.1,
-                );
+            if let Some((model, _)) = models
+                .iter()
+                .find(|(_, c)| c.owner == owner && c.berth == unit.berth)
+            {
+                let small = attached.rig.volume < 50.0;
+                container_puffs(&mut commands, &assets, model, exhaust, small, since.1);
             }
+        }
+    }
+    for (model, of, transform) in &sim_models {
+        let Ok(container) = containers.get(of.0) else {
+            continue;
+        };
+        if sector.as_ref().is_none_or(|s| s.id != container.sector) {
+            continue;
+        }
+        let unit = &container.unit;
+        let carrier = container.link.ship().and_then(|ship| states.get(ship).ok());
+        let outward = match (unit.phase, carrier) {
+            (ContainerPhase::Drifting { velocity, .. }, _) => {
+                (transform.rotation.inverse() * velocity).normalize_or_zero()
+            }
+            (ContainerPhase::Docking, Some(state)) => {
+                berth_outward(freight_rig(state.class.id, container.size), unit.berth)
+            }
+            _ => continue,
+        };
+        if let Some(exhaust) = exhaust(unit.phase, outward) {
+            let small = container.size == FreightSize::Small;
+            container_puffs(&mut commands, &assets, model, exhaust, small, since.1);
         }
     }
 }
@@ -441,6 +614,37 @@ mod tests {
             SCOUT_RIG.berths[0]
         );
         assert_eq!(viewer_label(&world, ship), "Container abdocken");
+    }
+
+    #[test]
+    fn every_simulated_container_has_a_model_that_follows_it() {
+        let mut world = World::new();
+        navpoint_simulation::spawn_game_sector(&mut world);
+        let player = world.resource::<TestSector>().player;
+        let at = Vec3::new(5.0, 6.0, 7.0);
+        world
+            .entity_mut(player)
+            .insert(Transform::from_translation(at));
+        sync_sim_containers(&mut world);
+        let count = world.query::<&FreightContainer>().iter(&world).count();
+        let models = world
+            .query::<(&SimContainerModel, &Transform)>()
+            .iter(&world)
+            .map(|(of, transform)| (of.0, transform.translation))
+            .collect::<HashMap<_, _>>();
+        assert_eq!(models.len(), count);
+        for (entity, container) in world.query::<(Entity, &FreightContainer)>().iter(&world) {
+            if container.link == FreightLink::Mounted(player) {
+                assert_eq!(models[&entity], at + SCOUT_RIG.berths[0]);
+            }
+        }
+        let gone = *models.keys().next().unwrap();
+        world.despawn(gone);
+        sync_sim_containers(&mut world);
+        assert_eq!(
+            world.query::<&SimContainerModel>().iter(&world).count(),
+            count - 1
+        );
     }
 
     #[test]

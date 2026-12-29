@@ -8,6 +8,7 @@ pub mod docking;
 pub mod energy;
 pub mod escape_pods;
 pub mod flight;
+pub mod freight;
 pub mod hardpoints;
 pub mod mining;
 pub mod modules;
@@ -35,6 +36,7 @@ pub use docking::{
 pub use energy::*;
 pub use escape_pods::*;
 pub use flight::*;
+pub use freight::*;
 pub use hardpoints::*;
 pub use mining::*;
 pub use modules::*;
@@ -419,6 +421,28 @@ pub fn spawn_game_sector(world: &mut World) {
     );
     let miner = spawn_mining_ship(world, HOME_MINER_POSITION, 0);
     world.resource_mut::<TestSector>().npcs.push(miner);
+    // Two free containers within tractor range of the start.
+    let start = world
+        .get::<Position>(sector.player)
+        .map_or(Vec3::ZERO, |position| position.0);
+    for (size, offset, class, quantity) in [
+        (
+            FreightSize::Small,
+            Vec3::new(-55.0, -12.0, -30.0),
+            &FOOD_CARGO,
+            30.0,
+        ),
+        (
+            FreightSize::Large,
+            Vec3::new(55.0, -14.0, -50.0),
+            &ORE_CARGO,
+            40.0,
+        ),
+    ] {
+        let load = CargoStack::new(class, quantity);
+        let spawned = spawn_freight_container(world, size, start + offset, Some(load));
+        debug_assert!(spawned.is_some(), "the start load fits its container");
+    }
 }
 
 /// Deterministic per-ship PRNG state for NPCs that continuously navigate to
@@ -611,7 +635,7 @@ pub fn step(world: &mut World) {
     // Processing them first also rejects any older commands for that NPC in
     // the same tick through the central ejected-entity command barrier.
     process_escape_pod_requests(world);
-    containers::process_container_requests(world);
+    freight::process_container_requests(world);
     salvage::process_salvage_requests(world);
     let sector = world.resource::<TestSector>().clone();
     let config = *world.resource::<SimulationConfig>();
@@ -732,7 +756,7 @@ pub fn step(world: &mut World) {
     docking::resolve_dock_collisions(world);
     salvage::update_salvage(world, config);
     pod_beam::update_pod_beam(world, config.fixed_delta_seconds);
-    containers::update_containers(world, config);
+    freight::update_containers(world, config);
 
     // 9. One-shot input reset, independently per ship and on the legacy
     // resource.  Explicit weapon triggers are persistent until their own FIFO

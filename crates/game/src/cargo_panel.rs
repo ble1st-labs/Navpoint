@@ -1,10 +1,11 @@
-//! HUD-Anzeige der Frachtregel: ein Feld für den Rumpf und eines je Container,
-//! gefüllt in Ladereihenfolge und nach Warenart gefärbt.
+//! HUD-Anzeige der Frachtregel: ein Feld für den Rumpf und eines je Container.
+//! Jedes Containerfeld zeigt dessen eigene Ladung, nach Warenart gefärbt.
 
 use bevy::prelude::*;
 use navpoint_simulation::{
-    ALLOY_CARGO, CargoHold, CargoStack, ContainerPhase, DetachedContainers, FOOD_CARGO, ORE_CARGO,
-    PlayerShip, ShipState, TestSector, container_rig,
+    ALLOY_CARGO, CargoHold, CargoStack, ContainerPhase, FOOD_CARGO, FreightContainer, FreightLink,
+    FreightSize, ORE_CARGO, PlayerShip, ShipState, TestSector, container_rig, native_size, places,
+    places_taken,
 };
 
 use crate::{AppScreen, settings_store::UserSettings};
@@ -29,6 +30,7 @@ struct CargoPanel;
 #[derive(Debug, Clone, PartialEq)]
 struct Field {
     capacity: f32,
+    /// No container clamped here: an empty place, or one still on its way.
     detached: bool,
     pieces: Vec<(f32, [f32; 3])>,
 }
@@ -42,143 +44,123 @@ fn colour(stack: &CargoStack) -> [f32; 3] {
     }
 }
 
-/// Distribute `stacks` over fields of the given capacities, in order.
-fn fill(fields: &mut [Field], stacks: &[CargoStack]) {
-    let mut index = 0;
-    let mut used = 0.0;
-    for stack in stacks {
-        let mut left = stack.volume();
-        while left > 1e-3 && index < fields.len() {
-            let take = left.min(fields[index].capacity - used);
-            if take > 1e-3 {
-                fields[index].pieces.push((take, colour(stack)));
-                left -= take;
-                used += take;
-            }
-            if fields[index].capacity - used <= 1e-3 {
-                index += 1;
-                used = 0.0;
-            }
-        }
+fn field(capacity: f32, detached: bool, stacks: &[CargoStack]) -> Field {
+    Field {
+        capacity,
+        detached,
+        pieces: stacks
+            .iter()
+            .filter(|stack| stack.volume() > 1e-3)
+            .map(|stack| (stack.volume(), colour(stack)))
+            .collect(),
     }
 }
 
-/// Hull field followed by one field per berth.  `floating` holds the cargo of
-/// the containers that are away, by berth.
-fn fields(
-    total: f32,
-    count: usize,
-    container: f32,
-    cargo: &[CargoStack],
-    floating: &[(usize, &[CargoStack])],
-) -> Vec<Field> {
-    let hull = (total - count as f32 * container).max(0.0);
-    let field = |capacity, detached| Field {
-        capacity,
-        detached,
-        pieces: Vec::new(),
-    };
-    let mut aboard = Vec::new();
-    if hull > 0.0 {
-        aboard.push(field(hull, false));
+/// Hull field followed by the places in order: each held container with its
+/// own load, then one field per place still empty.
+fn fields(hull: &CargoHold, ship: &ShipState, held: &[&FreightContainer]) -> Vec<Field> {
+    let class = ship.class.id;
+    let mut out = Vec::new();
+    if hull.volume_capacity > 0.0 {
+        out.push(field(hull.volume_capacity, false, &hull.stacks));
     }
-    let first_container = aboard.len();
-    let away = |berth| floating.iter().find(|entry| entry.0 == berth);
-    aboard.extend(
-        (0..count)
-            .filter(|&berth| away(berth).is_none())
-            .map(|_| field(container, false)),
+    let mut taken = 0;
+    for container in held {
+        let away = !matches!(container.link, FreightLink::Mounted(_));
+        out.push(field(container.size.volume(), away, &container.unit.cargo));
+        taken += places_taken(class, container.size);
+    }
+    let empty = places(class).saturating_sub(taken);
+    out.extend((0..empty).map(|_| field(native_size(class).volume(), true, &[])));
+    out
+}
+
+/// Caption above the bar.
+fn caption(
+    ship: &ShipState,
+    hull: &CargoHold,
+    held: &[&FreightContainer],
+    nearest_free: Option<f32>,
+) -> String {
+    let mounted = held
+        .iter()
+        .filter(|c| matches!(c.link, FreightLink::Mounted(_)));
+    let (used, capacity) = mounted.clone().fold(
+        (hull.used_volume(), hull.volume_capacity),
+        |(used, capacity), c| (used + c.load_volume(), capacity + c.size.volume()),
     );
-    fill(&mut aboard, cargo);
-    let mut aboard = aboard.into_iter();
-    let mut out: Vec<Field> = aboard.by_ref().take(first_container).collect();
-    for berth in 0..count {
-        match away(berth) {
-            Some((_, stacks)) => {
-                let mut one = [field(container, true)];
-                fill(&mut one, stacks);
-                out.extend(one);
-            }
-            None => out.extend(aboard.next()),
+    let mut label = format!(
+        "FRACHT {used:.0}/{capacity:.0} | Container {}",
+        mounted.count()
+    );
+    let large = held.iter().filter(|c| c.size == FreightSize::Large).count();
+    if large > 0 && native_size(ship.class.id) == FreightSize::Small {
+        label += " (gross)";
+    }
+    let taken: usize = held
+        .iter()
+        .map(|c| places_taken(ship.class.id, c.size))
+        .sum();
+    let free = places(ship.class.id).saturating_sub(taken);
+    if free > 0 {
+        label += &format!(" | {free} Platz frei");
+        if let Some(distance) = nearest_free {
+            label += &format!(", naechster Container {distance:.0} u");
         }
     }
-    out
+    let fetching = held
+        .iter()
+        .filter(|c| matches!(c.link, FreightLink::Fetching(_)));
+    if fetching.clone().count() > 0 {
+        let beams = container_rig(ship.class.id).projectors.len();
+        let on = fetching
+            .filter(|c| matches!(c.unit.phase, ContainerPhase::Towed { beam: Some(_) }))
+            .count();
+        label += &format!(" | Strahl {on}/{beams}");
+    }
+    label
 }
 
 type Player<'w, 's> = Query<
     'w,
     's,
     (
+        Entity,
         &'static ShipState,
         &'static CargoHold,
         &'static Transform,
-        Option<&'static DetachedContainers>,
     ),
     With<PlayerShip>,
 >;
 
+#[allow(clippy::too_many_arguments)]
 fn update_cargo_panel(
     mut commands: Commands,
     screen: Option<Res<AppScreen>>,
     user: Res<UserSettings>,
     sector: Option<Res<TestSector>>,
     players: Player,
+    containers: Query<&FreightContainer>,
     panels: Query<Entity, With<CargoPanel>>,
     mut shown: Local<Option<(String, Vec<Field>, f32)>>,
 ) {
     let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
     let state = players.iter().next().filter(|_| in_sector).map(|player| {
-        let (ship, cargo, transform, detached) = player;
-        let rig = container_rig(ship.class.id);
-        let count = rig.berths.len();
-        let total = cargo.volume_capacity + detached.map_or(0.0, DetachedContainers::volume);
-        let mut label = format!(
-            "FRACHT {:.0}/{:.0}",
-            cargo.used_volume(),
-            cargo.volume_capacity
-        );
-        match detached {
-            Some(out) if sector.as_ref().is_some_and(|s| s.id != out.sector) => {
-                label += &format!(" | Container in Sektor {}", out.sector);
-            }
-            Some(out) => {
-                let load: f32 = out
-                    .units
-                    .iter()
-                    .flat_map(|unit| &unit.cargo)
-                    .map(CargoStack::volume)
-                    .sum();
-                let nearest = out
-                    .units
-                    .iter()
-                    .map(|unit| transform.translation.distance(unit.position))
-                    .fold(f32::INFINITY, f32::min);
-                let held = out
-                    .units
-                    .iter()
-                    .filter(|unit| matches!(unit.phase, ContainerPhase::Towed { beam: Some(_) }))
-                    .count();
-                label += &format!(
-                    " | {} Container ab ({load:.0} geladen), naechster {nearest:.0} u",
-                    out.units.len()
-                );
-                if out.recall {
-                    label += &format!(" | Strahl {held}/{}", rig.projectors.len());
-                    if ship.class.id == navpoint_simulation::ShipClassId::Scout && held == 0 {
-                        label += " (Reichweite 100 u)";
-                    }
-                }
-            }
-            None => label += &format!(" | Container {count} x {:.0}", rig.volume),
-        }
-        let floating: Vec<(usize, &[CargoStack])> = detached.map_or_else(Vec::new, |out| {
-            out.units
-                .iter()
-                .map(|unit| (unit.berth, unit.cargo.as_slice()))
-                .collect()
-        });
-        let fields = fields(total, count, rig.volume, &cargo.stacks, &floating);
-        (label, fields, user.ui_scale)
+        let (entity, ship, cargo, transform) = player;
+        let mut held = containers
+            .iter()
+            .filter(|c| c.link.ship() == Some(entity))
+            .collect::<Vec<_>>();
+        held.sort_by_key(|c| (c.unit.berth, c.id));
+        let nearest_free = containers
+            .iter()
+            .filter(|c| {
+                c.link == FreightLink::Free && sector.as_ref().is_some_and(|s| s.id == c.sector)
+            })
+            .map(|c| transform.translation.distance(c.unit.position))
+            .min_by(f32::total_cmp);
+        let label = caption(ship, cargo, &held, nearest_free);
+        (label, fields(cargo, ship, &held), user.ui_scale)
     });
     if *shown == state && state.is_some() == !panels.is_empty() {
         return;
@@ -270,24 +252,53 @@ fn update_cargo_panel(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use bevy::ecs::world::World;
+    use navpoint_simulation::{
+        HAULER_SHIP_CLASS, cargo_aboard, containers_of, initialize_ship_runtime, spawn_game_sector,
+        stow_cargo,
+    };
 
-    #[test]
-    fn cargo_fills_the_hull_first_then_the_containers() {
-        let food = [CargoStack::new(&FOOD_CARGO, 100.0)];
-        let bar = fields(140.0, 2, 30.0, &food, &[]);
-        let filled: Vec<f32> = bar
-            .iter()
+    fn bar(world: &mut World, ship: Entity) -> Vec<Field> {
+        let held = containers_of(world, ship);
+        let held = held.iter().map(|(_, c)| c).collect::<Vec<_>>();
+        fields(
+            world.get::<CargoHold>(ship).unwrap(),
+            world.get::<ShipState>(ship).unwrap(),
+            &held,
+        )
+    }
+
+    fn filled(bar: &[Field]) -> Vec<f32> {
+        bar.iter()
             .map(|field| field.pieces.iter().map(|piece| piece.0).sum())
-            .collect();
-        assert_eq!(filled, [80.0, 20.0, 0.0]);
+            .collect()
     }
 
     #[test]
-    fn detached_fields_show_the_floating_load_at_their_berth() {
-        let hull = [CargoStack::new(&FOOD_CARGO, 80.0)];
-        let floating = [CargoStack::new(&ORE_CARGO, 10.0)];
-        let bar = fields(140.0, 2, 30.0, &hull, &[(1, &floating)]);
-        assert!(!bar[0].detached && !bar[1].detached && bar[2].detached);
-        assert_eq!(bar[2].pieces, [(20.0, colour(&floating[0]))]);
+    fn the_hull_and_every_container_show_their_own_load() {
+        let mut world = World::new();
+        spawn_game_sector(&mut world);
+        let ship = world.resource::<TestSector>().player;
+        initialize_ship_runtime(&mut world, ship, &HAULER_SHIP_CLASS);
+        let mut aboard = cargo_aboard(&mut world, ship).unwrap();
+        aboard.stacks.clear();
+        aboard.add(&FOOD_CARGO, 350.0).unwrap();
+        stow_cargo(&mut world, ship, &aboard);
+        let shown = bar(&mut world, ship);
+        assert_eq!(filled(&shown), [200.0, 100.0, 50.0, 0.0, 0.0, 0.0, 0.0]);
+        assert!(shown.iter().all(|field| !field.detached));
+    }
+
+    #[test]
+    fn places_without_a_container_are_shown_empty() {
+        let mut world = World::new();
+        spawn_game_sector(&mut world);
+        let ship = world.resource::<TestSector>().player;
+        let (entity, _) = containers_of(&mut world, ship)[0].clone();
+        world.despawn(entity);
+        let shown = bar(&mut world, ship);
+        assert_eq!(shown.len(), 2);
+        assert!(!shown[0].detached && shown[1].detached);
+        assert_eq!(shown[1].capacity, 30.0);
     }
 }

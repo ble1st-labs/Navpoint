@@ -9,13 +9,12 @@ use navpoint_persistence::{
 use navpoint_simulation::{
     ALLOY_CARGO, ALLOY_PRODUCTION_RECIPE, CargoHold, CargoStack, CargoTransferCommand,
     CargoTransferDirection, CommandQueue, ConsumerId, ConsumerState, ContainerPhase, ContainerUnit,
-    ControlInput, DetachedContainers, DockKind, DockPhase, DockSite, DockedTo, Docks,
-    EnergyPriority, EnergyState, EscapePodDrift, EscapePodEjected, FIXED_WEAPON_MODULE, FOOD_CARGO,
-    Heading, MainDriveOff, ModuleInventory, ModuleSlot, ModuleType, NpcShip, ORE_CARGO, Position,
-    ProductionStartCommand, RepairRequestCommand, RepairTarget, SalvagePod, ShipControlInput,
-    ShipState, SimulationCommand, StationDefense, StationHull, StationInventory,
-    StationModuleInventory, StationTrade, TestSector, ThrusterState, Velocity, queue_command,
-    recompute_ship_derived, spawn_test_sector,
+    ControlInput, DockKind, DockPhase, DockSite, DockedTo, Docks, EnergyPriority, EnergyState,
+    EscapePodDrift, EscapePodEjected, FIXED_WEAPON_MODULE, FOOD_CARGO, Heading, MainDriveOff,
+    ModuleInventory, ModuleSlot, ModuleType, NpcShip, ORE_CARGO, Position, ProductionStartCommand,
+    RepairRequestCommand, RepairTarget, SalvagePod, ShipControlInput, ShipState, SimulationCommand,
+    StationDefense, StationHull, StationInventory, StationModuleInventory, StationTrade,
+    TestSector, ThrusterState, Velocity, queue_command, recompute_ship_derived, spawn_test_sector,
 };
 
 use common::{paths, registered_world};
@@ -448,21 +447,6 @@ fn motion_state_survives_and_saves_without_it_still_load() {
         mass: 5.0,
         cargo: vec![CargoStack::new(&FOOD_CARGO, 2.0)],
     };
-    let containers = DetachedContainers {
-        sector: 3,
-        recall: true,
-        units: vec![
-            unit(
-                0,
-                ContainerPhase::Drifting {
-                    elapsed: 1.5,
-                    velocity: Vec3::NEG_Y,
-                },
-            ),
-            unit(1, ContainerPhase::Towed { beam: Some(1) }),
-        ],
-    };
-    original.entity_mut(player).insert(containers.clone());
     let pod = SalvagePod {
         sector: 3,
         own: false,
@@ -498,10 +482,6 @@ fn motion_state_survives_and_saves_without_it_still_load() {
     assert_eq!(loaded.get::<EscapePodDrift>(loaded_player), Some(&drift));
     assert!(loaded.get::<MainDriveOff>(loaded_player).is_some());
     assert!(loaded.get::<EscapePodEjected>(loaded_player).is_some());
-    assert_eq!(
-        loaded.get::<DetachedContainers>(loaded_player),
-        Some(&containers)
-    );
     assert_eq!(loaded.get::<SalvagePod>(loaded_player), Some(&pod));
     assert_eq!(loaded.get::<Docks>(loaded_player), Some(&dock));
     assert_eq!(

@@ -21,6 +21,8 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "weapon_runtime",
         "station_modules",
         "ship_modules",
+        "freight_container_cargo",
+        "freight_containers",
         "ship_motion_state",
         "ship_container_state",
         "ship_salvage_state",
@@ -140,6 +142,9 @@ pub(super) fn write_snapshot(
             }
         }
     }
+    for container in &snapshot.freight {
+        container.write(connection)?;
+    }
     write_commands(connection, snapshot)?;
     write_legacy_mappings(connection, snapshot)?;
     write_rng_streams(connection, snapshot)?;
@@ -223,9 +228,6 @@ fn write_ship(
 ) -> Result<()> {
     let state = &ship.state;
     ship.motion.write(connection, &saved.entity_id)?;
-    if let Some(containers) = &ship.containers {
-        containers.write(connection, &saved.entity_id)?;
-    }
     if let Some(salvage) = &ship.salvage {
         salvage.write(connection, &saved.entity_id)?;
     }

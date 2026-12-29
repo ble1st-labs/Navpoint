@@ -5,7 +5,7 @@ use bevy::prelude::*;
 use navpoint_simulation::{
     Activity, ContainerPhase, DockPhase, Docks, HAULER_SHIP_CLASS, Heading, ModuleInventory,
     PlayerShip, Position, SCOUT_SHIP_CLASS, SalvagePod, SectorRegistry, ShipClassId, ShipState,
-    TestSector, Velocity, initialize_ship_runtime, spawn_salvage_pod,
+    TestSector, Velocity, despawn_containers_of, initialize_ship_runtime, spawn_salvage_pod,
 };
 
 use crate::{AppScreen, actions::TargetControlState, screens};
@@ -74,6 +74,8 @@ pub(crate) fn switch_ship(world: &mut World) -> Option<Entity> {
         targets.selected = None;
     }
     crate::hardpoint_view::despawn_hardpoint_views_for_owner(world, old);
+    // Its clamped containers leave with it; released ones stay out there.
+    despawn_containers_of(world, old);
     world.despawn(old);
     screens::load_starting_cargo(world);
     if !has_pod && class.id == ShipClassId::Scout {

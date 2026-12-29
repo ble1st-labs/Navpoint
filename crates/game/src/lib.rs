@@ -186,7 +186,8 @@ pub fn main() {
                     (
                         cargo_containers::attach_cargo_containers
                             .run_if(screens::in_sector_or_viewer),
-                        cargo_containers::sync_player_containers.run_if(screens::in_sector),
+                        cargo_containers::sync_sim_containers,
+                        cargo_containers::remove_orphan_models.run_if(screens::in_sector_or_viewer),
                         cargo_containers::animate_viewer_containers
                             .run_if(screens::in_sector_or_viewer),
                         cargo_containers::emit_container_puffs.run_if(screens::in_sector_or_viewer),

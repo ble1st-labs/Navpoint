@@ -8,10 +8,11 @@ use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
 use crate::containers::{
-    ContainerPhase, ContainerRig, ContainerUnit, DetachedContainers, ShipPose, TRACTOR_RANGE,
-    advance_containers, release_unit,
+    ContainerPhase, ContainerRig, ContainerUnit, ShipPose, TRACTOR_RANGE, advance_containers,
+    release_unit,
 };
 use crate::definitions::ShipClassId;
+use crate::freight::{FreightLink, FreightSize, containers_of};
 use crate::state::ShipState;
 use crate::{
     DockedTo, EscapePodEjected, Heading, Position, SCOUT_RIG, SimulationConfig, TestSector,
@@ -107,10 +108,11 @@ fn pose_of(world: &World, ship: Entity) -> Option<ShipPose> {
     ))
 }
 
-fn niche_free(world: &World, ship: Entity) -> bool {
-    world
-        .get::<DetachedContainers>(ship)
-        .is_some_and(|out| out.units.iter().any(|unit| unit.berth == 0))
+/// The pod takes the scout's container place while no container sits in it.
+fn niche_free(world: &mut World, ship: Entity) -> bool {
+    !containers_of(world, ship)
+        .iter()
+        .any(|(_, c)| c.link == FreightLink::Mounted(ship) && c.unit.berth == 0)
 }
 
 pub(crate) fn process_salvage_requests(world: &mut World) {
@@ -121,10 +123,14 @@ pub(crate) fn process_salvage_requests(world: &mut World) {
         let scout = world
             .get::<ShipState>(ship)
             .is_some_and(|state| state.class.id == ShipClassId::Scout);
-        let fetching_containers = world
-            .get::<DetachedContainers>(ship)
-            .is_some_and(|out| out.recall);
+        // The beams do one job at a time, and a large container below the
+        // scout leaves no room for a capsule.
+        let containers = containers_of(world, ship);
+        let fetching_containers = containers
+            .iter()
+            .any(|(_, c)| c.link == FreightLink::Fetching(ship));
         if !scout
+            || containers.iter().any(|(_, c)| c.size == FreightSize::Large)
             || world.get::<EscapePodEjected>(ship).is_some()
             || world.get::<DockedTo>(ship).is_some()
             || world

@@ -60,6 +60,8 @@ pub struct M2Snapshot {
     pub(crate) entities: Vec<EntitySnapshot>,
     pub(crate) commands: Vec<CommandSnapshot>,
     pub(crate) asteroids: Vec<crate::inactive::InactiveAsteroidSnapshot>,
+    /// All external containers, active and stored.
+    pub(crate) freight: Vec<crate::motion::FreightSnapshot>,
     pub(crate) inactive_sectors: Vec<crate::inactive::InactiveSectorSnapshot>,
 }
 
@@ -245,7 +247,6 @@ pub(crate) struct ShipSnapshot {
     pub cargo: CargoHoldSnapshot,
     pub energy: EnergyStateSnapshot,
     pub motion: crate::motion::MotionSnapshot,
-    pub containers: Option<crate::motion::ContainerSnapshot>,
     pub salvage: Option<crate::motion::SalvageSnapshot>,
     pub docks: Option<crate::motion::DockSnapshot>,
 }
@@ -933,6 +934,13 @@ pub fn capture_m2_snapshot(
     let is_planet_sector = world
         .get_resource::<IsPlanetSector>()
         .map_or_else(|| default_is_planet_sector(sector.id), |flag| flag.0);
+    let freight = {
+        let saved = entities
+            .iter()
+            .map(|entity| entity.entity_id.as_str())
+            .collect::<Vec<_>>();
+        crate::motion::FreightSnapshot::capture_all(world, ids, &saved)
+    };
     Ok(M2Snapshot {
         metadata: normalized_metadata,
         sector: SectorSnapshot {
@@ -945,6 +953,7 @@ pub fn capture_m2_snapshot(
         },
         entities,
         commands,
+        freight,
         asteroids: crate::inactive::capture_active_asteroids(world),
         inactive_sectors: crate::inactive::capture_inactive_sectors(world),
     })
@@ -1083,7 +1092,14 @@ fn capture_ship(
         inventory,
         world.get::<CargoHold>(entity).expect("checked"),
         &energy,
-        world.get::<navpoint_simulation::DetachedContainers>(entity),
+        carried_cargo_mass(
+            world
+                .iter_entities()
+                .filter_map(|other| other.get::<navpoint_simulation::FreightContainer>())
+                .filter(|container| {
+                    container.link == navpoint_simulation::FreightLink::Mounted(entity)
+                }),
+        ),
     )?;
     let legacy = (entity == player)
         .then(|| {
@@ -1127,7 +1143,6 @@ fn capture_ship(
         cargo,
         energy,
         motion: crate::motion::MotionSnapshot::capture(world, entity),
-        containers: crate::motion::ContainerSnapshot::capture(world, entity),
         salvage: crate::motion::SalvageSnapshot::capture(world, entity),
         docks: crate::motion::DockSnapshot::capture(world, entity),
     })
@@ -1329,16 +1344,30 @@ fn capture_energy_with_world(
     EnergyStateSnapshot::capture(energy, world, owner, owner_id, ids)
 }
 
+/// Weight of the mounted containers, summed in place order as the simulation
+/// does it, so that the bits agree.
+pub(crate) fn carried_cargo_mass<'a>(
+    containers: impl Iterator<Item = &'a navpoint_simulation::FreightContainer>,
+) -> f32 {
+    let mut containers = containers.collect::<Vec<_>>();
+    containers.sort_by_key(|container| (container.unit.berth, container.id));
+    containers
+        .iter()
+        .map(|container| container.load_mass())
+        .sum()
+}
+
 pub(crate) fn validate_ship_derived(
     state: &ShipState,
     inventory: &ModuleInventory,
     cargo: &CargoHold,
     energy: &EnergyStateSnapshot,
-    detached: Option<&navpoint_simulation::DetachedContainers>,
+    carried: f32,
 ) -> Result<()> {
-    let derived = navpoint_simulation::without_containers(
+    let derived = navpoint_simulation::with_carried_mass(
+        state.class,
         derive_ship_state(state.class, inventory, cargo),
-        detached,
+        carried,
     );
     let expected = ShipStateSnapshot {
         hull: state.hull.into(),

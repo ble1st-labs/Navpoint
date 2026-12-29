@@ -323,6 +323,7 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
         connection.execute_batch(crate::motion::CREATE_SALVAGE_TABLE)?;
         connection.execute_batch(crate::motion::CREATE_ROLL_TABLE)?;
         connection.execute_batch(crate::motion::CREATE_DOCK_TABLE)?;
+        connection.execute_batch(crate::motion::CREATE_FREIGHT_TABLE)?;
     }
     sync_table_status(connection, role)?;
     Ok(())
@@ -399,6 +400,23 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
             hash_query(
                 connection,
                 &format!("SELECT * FROM {table} ORDER BY ship_id"),
+                &mut hasher,
+            )?;
+        }
+    }
+    for (table, order) in [
+        ("freight_containers", "container_id"),
+        ("freight_container_cargo", "container_id, ordinal"),
+    ] {
+        let used = connection.query_row(
+            &format!("SELECT EXISTS(SELECT 1 FROM {table})"),
+            [],
+            |row| row.get::<_, bool>(0),
+        )?;
+        if used {
+            hash_query(
+                connection,
+                &format!("SELECT * FROM {table} ORDER BY {order}"),
                 &mut hasher,
             )?;
         }

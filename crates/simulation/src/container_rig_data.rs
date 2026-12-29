@@ -73,7 +73,7 @@ pub static HAULER_RIG: ContainerRig = ContainerRig {
 
 /// `ship.m2.standard`
 pub static STANDARD_RIG: ContainerRig = ContainerRig {
-    berths: &[Vec3::new(0.0, -8.0, -7.0), Vec3::new(0.0, -8.0, 7.0)],
+    berths: &[Vec3::new(-6.5, -10.5, 0.0), Vec3::new(6.5, -10.5, 0.0)],
     volume: 100.0,
     side: false,
     hold_gap: 14.0,

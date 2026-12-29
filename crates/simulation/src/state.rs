@@ -136,6 +136,11 @@ pub fn derive_ship_state(
     cargo: &CargoHold,
 ) -> ShipDerivedState {
     let module_mass = inventory.module_mass();
+    let (cargo_volume_capacity, cargo_mass_capacity) = crate::freight::hull_capacity(
+        class.id,
+        class.cargo_capacity.volume + inventory.cargo_volume_capacity(),
+        class.cargo_capacity.mass + inventory.cargo_mass_capacity(),
+    );
     let cargo_mass = cargo.cargo_mass();
     let total_mass = class.mass_dry + module_mass + cargo_mass;
     let mass_factor = if class.reference_mass.is_finite()
@@ -153,11 +158,25 @@ pub fn derive_ship_state(
         cargo_mass,
         total_mass,
         mass_factor,
-        cargo_volume_capacity: class.cargo_capacity.volume + inventory.cargo_volume_capacity(),
-        cargo_mass_capacity: class.cargo_capacity.mass + inventory.cargo_mass_capacity(),
+        cargo_volume_capacity,
+        cargo_mass_capacity,
         energy_capacity: class.energy_capacity + inventory.capacitor_capacity(),
         energy_production: class.energy_production + inventory.energy_production(),
     }
+}
+
+/// The derived state of a ship that carries `mass` of cargo outside its hull.
+pub fn with_carried_mass(
+    class: &ShipClassDefinition,
+    mut derived: ShipDerivedState,
+    mass: f32,
+) -> ShipDerivedState {
+    derived.cargo_mass += mass;
+    derived.total_mass += mass;
+    if derived.total_mass.is_finite() && derived.total_mass > 0.0 && derived.mass_factor > 0.0 {
+        derived.mass_factor = class.reference_mass / derived.total_mass;
+    }
+    derived
 }
 
 /// Recompute all derived values after any direct or commanded mutation.
@@ -167,6 +186,10 @@ pub fn recompute_ship_derived(world: &mut World, ship: Entity) -> bool {
         return false;
     };
     let class = state.class;
+    let carried = crate::freight::carried_cargo_mass(world, ship);
+    let Some(state) = world.get::<ShipState>(ship) else {
+        return false;
+    };
     let (derived, old_hull) = {
         let Some(inventory) = world.get::<ModuleInventory>(ship) else {
             return false;
@@ -175,8 +198,7 @@ pub fn recompute_ship_derived(world: &mut World, ship: Entity) -> bool {
             return false;
         };
         let derived = derive_ship_state(class, inventory, cargo);
-        let detached = world.get::<crate::DetachedContainers>(ship);
-        (crate::without_containers(derived, detached), state.hull)
+        (with_carried_mass(class, derived, carried), state.hull)
     };
 
     // Preflight the capacitor before touching any derived component.  A
@@ -237,10 +259,7 @@ fn preflight_inventory_transaction(
     let cargo = world
         .get::<CargoHold>(ship)
         .ok_or(ModuleError::UnknownModule)?;
-    let derived = crate::without_containers(
-        derive_ship_state(class, inventory, cargo),
-        world.get::<crate::DetachedContainers>(ship),
-    );
+    let derived = derive_ship_state(class, inventory, cargo);
     if !cargo.used_volume().is_finite()
         || !cargo.used_mass().is_finite()
         || cargo.used_volume() > derived.cargo_volume_capacity
@@ -419,7 +438,9 @@ pub fn initialize_ship_runtime(
     class: &'static ShipClassDefinition,
 ) {
     let inventory = ModuleInventory::new(class);
-    let cargo = CargoHold::with_capacity(class.standard_cargo_capacity());
+    let total = class.standard_cargo_capacity();
+    let (volume, mass) = crate::freight::hull_capacity(class.id, total.volume, total.mass);
+    let cargo = CargoHold::new(volume, mass);
     let state = ShipState::new(class, &inventory, &cargo);
     let energy = EnergyState::full(
         class.standard_energy_capacity(),
@@ -429,6 +450,7 @@ pub fn initialize_ship_runtime(
     world
         .entity_mut(ship)
         .insert((state, inventory, cargo, energy, shield));
+    crate::freight::fit_containers(world, ship, class);
 }
 
 /// Spawn a dynamic ship with a complete runtime.  Unlike `sector.player`,

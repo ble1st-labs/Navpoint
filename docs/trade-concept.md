@@ -399,6 +399,25 @@ Massengut lastet große Frachter aus, hohe Stufen bringen je Frachtraum ein Viel
 
 Das Frachtterminal (Rolle 6) lagert und schlägt um, bildet aber keine Preise.
 
+#### Warum die Rohstoffbörse am Feld liegt
+
+Die Börse ist die befestigte Sammelstelle zwischen Förderern und Raffinerie:
+
+```text
+Feld ──kurz, sicher──▶ Rohstoffbörse ══lang, gefährlich, mit Geleit══▶ Raffinerie
+```
+
+- **Förderer:** Schürfer haben kleine Laderäume (Dachs `60` Volumen), dünne Hüllen und kein Geld für Geleitschutz. An der Börse verkaufen sie sofort, bekommen etwas weniger und bleiben dafür heil und nah an der Ader.
+- **Transport:** Die Börse sammelt, bis sich eine große Fuhre lohnt. Dann fährt ein Frachter (Holk, `600` in Containern) im Geleit zur Raffinerie.
+- **Standort der Raffinerie:** Öfen und Gastanks gehören nicht zwischen Trümmer. Sie steht näher an den Abnehmern und bedient mehrere Felder.
+- **Lohnrechnung:** Der Schürfer verdient an der Börse weniger je Fahrt als an einer leeren Raffinerie (Richtwert für `30` Erz: `282` statt `348` Credits), spart aber den langen und gefährlichen Weg.
+
+Dafür fehlt im Spiel noch:
+
+1. **Lage:** Börse am Asteroidenfeld, Raffinerie weit entfernt, am besten hinter einem Jumpgate. Heute stehen beide rund `1370 u` vom Asteroiden.
+2. **Gefahr:** Auf dem langen Weg gibt es noch keine Angreifer.
+3. **NPCs:** Schürfer verkaufen heute im Nachbarsektor. Sie sollen an die Börse liefern, und NPC-Frachter übernehmen die lange Strecke.
+
 ### 6.3 Geld
 
 - Jede Station hat endliche Credits. Reichen sie nicht, wird die ganze Bestellung abgelehnt.
@@ -408,10 +427,12 @@ Das Frachtterminal (Rolle 6) lagert und schlägt um, bildet aber keine Preise.
 
 ### 6.4 Lieferung per Container und Traktorstrahl
 
+**Container sind Dinge, keine Güter.** Jeder hat einen eigenen Eintrag mit seiner Ladung und gehört keinem Schiff (`design.md` §4.11). Gebaut werden sie am **Handelszentrum** und an der **Werft**; Rohstoffbörse und Depot halten sie auf Lager. Vorschlag: Der Bau kostet Legierung (klein `2`, groß `6`), ein neuer Container wird leer verkauft. Umgesetzt ist davon noch nichts: Im Spiel treiben nur zwei Container am Start.
+
 1. Der Frachter wirft Außencontainer in der Lieferzone ab (höchstens `120` Einheiten vom Projektor).
 2. Die Station nimmt nur Güter an, die sie kauft, für die Lager und Credits reichen. Sie nennt den Preis und reserviert Platz und Geld.
 3. Die Projektoren ziehen ein, gleichzeitig so viele Container wie Projektoren.
-4. **Mit dem Einlagern** wechseln Ware und Credits in einem Schritt den Besitzer. Der leere Container fliegt zum Schiff zurück.
+4. **Mit dem Einlagern** wechseln Ware und Credits in einem Schritt den Besitzer. Der leere Container fliegt zum Schiff zurück oder bleibt als leerer Container bei der Station.
 5. Abbruch (Schiff oder Container zerstört, Zeit abgelaufen) löst die Reservierungen; die Ware bleibt beim Besitzer.
 
 - Rumpffracht wird nur angedockt umgeschlagen; Kaufen ebenfalls, zunächst.
