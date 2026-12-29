@@ -1,0 +1,121 @@
+{
+  "asset_id": "ship.concept.21.glaskanne",
+  "category": "ship",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/fleet_v3/ship.concept.21.glaskanne.blend",
+    "sha256": "8bae972b656c73c22ce16fe69309df505a5625ec0d051bbcb25618cb202e7f9a"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 2816,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -12.699999809265137,
+          -2.8400001525878906,
+          -27.549999237060547
+        ],
+        "max": [
+          12.699999809265137,
+          4.0,
+          27.5
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 2056,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -12.699999809265137,
+          -2.8400001525878906,
+          -27.549999237060547
+        ],
+        "max": [
+          12.699999809265137,
+          4.0,
+          27.5
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 904,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -11.199999809265137,
+          -2.8400001525878906,
+          -27.5
+        ],
+        "max": [
+          11.199999809265137,
+          4.0,
+          27.5
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.21.glaskanne.lod0.glb",
+      "bytes": 389448,
+      "sha256": "e8d4dc3b1fe5d0243468c1506e37d34b9c48dcbe1d5ccd842a9296efff5eb3b3"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.21.glaskanne.lod1.glb",
+      "bytes": 286292,
+      "sha256": "ce09f01dfe4fc688b50bedb629d1793bacba382778708a884cc9a99047cef6fd"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.21.glaskanne.lod2.glb",
+      "bytes": 128792,
+      "sha256": "dcd13373f6071c79a805d85a30146353dd9569f6fd1cc13410b3d1758e10eaa5"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.21.glaskanne_collision.glb",
+      "bytes": 10004,
+      "sha256": "8ccdede51e7f3dbc1bb750be88acd3758014b588d03160d1f39e1dd7ef8b440c"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.21.glaskanne.three_quarter.png",
+      "sha256": "f9dccd3792f0f38d2f45e4a9c12bc529ef41c25e0afe48a56aaac6f311b89b61"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.21.glaskanne.chase.png",
+      "sha256": "ceab82e7fdb16eb9cac4f2090f90010181d541cca53286a117cc08431fc7c016"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.21.glaskanne.top.png",
+      "sha256": "fb750af825f4d4b79a77681fdf31805dd4988b109ca3a9484ece0138c0c3844f"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.21.glaskanne.side.png",
+      "sha256": "32cd624937ede1c917ec4a3bc06ece946af941ce558120c25cb518b39f3a36ec"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

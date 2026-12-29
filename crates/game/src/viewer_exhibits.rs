@@ -1,9 +1,11 @@
-//! Released models without a catalog entry (stations, capsules, containers,
-//! parts). The model viewer lists them after the ships and weapons.
+//! Released models without a catalog entry (the new v3 ships, stations,
+//! capsules, containers, drones, parts). The model viewer lists them after the
+//! ships and weapons.
 
 use bevy::{gltf::GltfAssetLabel, prelude::*, world_serialization::WorldAssetRoot};
 
 use crate::model_viewer::VIEWER_TARGET;
+use crate::ship_layouts::{ViewerShip, layout};
 
 /// One released GLB shown as it is.
 #[derive(Debug, Clone, Copy)]
@@ -38,7 +40,16 @@ impl Exhibit {
         }
     }
 
+    /// A ship shown like the catalog ships, with turrets and its own buttons.
+    const fn ship(id: &'static str, display_name: &'static str, path: &'static str) -> Self {
+        Self::new(id, display_name, "Schiff", path, [0.0; 3], 0.0)
+    }
+
     pub fn camera_distance(&self) -> f32 {
+        if let Some(ship) = layout(self.id) {
+            let size = ship.max - ship.min;
+            return size.x.max(size.z) * 1.65 + size.y;
+        }
         // Stations are long and flat, small parts need more room around them.
         self.extent * if self.extent > 100.0 { 1.1 } else { 2.0 }
     }
@@ -46,6 +57,13 @@ impl Exhibit {
 
 #[rustfmt::skip]
 pub const EXHIBITS: &[Exhibit] = &[
+    Exhibit::ship("ship.concept.31.kleinschuerfer", "Maulwurf", "fleet_v3/ship.concept.31.kleinschuerfer.lod0.glb"),
+    Exhibit::ship("ship.concept.32.zubringer", "Schwalbe", "fleet_v3/ship.concept.32.zubringer.lod0.glb"),
+    Exhibit::ship("ship.concept.33.faehre", "Kranich", "fleet_v3/ship.concept.33.faehre.lod0.glb"),
+    Exhibit::ship("ship.concept.34.liner", "Albatros", "fleet_v3/ship.concept.34.liner.lod0.glb"),
+    Exhibit::ship("ship.concept.35.rettung", "Storch", "fleet_v3/ship.concept.35.rettung.lod0.glb"),
+    Exhibit::ship("ship.concept.36.schlepper", "Biber", "fleet_v3/ship.concept.36.schlepper.lod0.glb"),
+    Exhibit::ship("ship.concept.37.patrouille", "Habicht", "fleet_v3/ship.concept.37.patrouille.lod0.glb"),
     Exhibit::new("station.trade", "Handelsstation", "Station", "stations/station.trade.lod0.glb", [11.0, 8.6, 9.7], 572.0),
     Exhibit::new("station.refinery", "Raffinerie", "Station", "stations/station.refinery.lod0.glb", [3.0, 19.8, 59.3], 530.0),
     Exhibit::new("station.exchange", "Rohstoffboerse", "Station", "stations/station.exchange.lod0.glb", [0.0, 2.5, 43.3], 574.0),
@@ -77,6 +95,14 @@ pub const EXHIBITS: &[Exhibit] = &[
     Exhibit::new("cargo.container.m2.rust", "Container Rost", "Container", "m2_ships/cargo.container.m2.rust.lod0.glb", [0.0, 1.2, 0.0], 24.0),
     Exhibit::new("cargo.container.v3.small", "Container klein", "Container", "m2_ships/cargo.container.v3.small.lod0.glb", [0.0, 0.0, 0.0], 8.0),
     Exhibit::new("part.v3.blast_door", "Panzertor", "Bauteil", "construction_ships/part.v3.blast_door.lod0.glb", [0.0, 0.1, 0.0], 38.4),
+    Exhibit::new("drone.v3.guard", "Waechterdrohne", "Drohne", "drones/drone.v3.guard.lod0.glb", [0.0, 0.1, 0.0], 5.0),
+    Exhibit::new("drone.v3.grab", "Greiferdrohne", "Drohne", "drones/drone.v3.grab.lod0.glb", [0.0, 0.0, 0.1], 4.8),
+    Exhibit::new("drone.v3.mine", "Bergbaudrohne", "Drohne", "drones/drone.v3.mine.lod0.glb", [0.0, 0.0, 0.0], 5.0),
+    Exhibit::new("drone.v3.mend", "Reparaturdrohne", "Drohne", "drones/drone.v3.mend.lod0.glb", [0.0, 0.0, -0.1], 4.9),
+    Exhibit::new("part.v3.gear_strut", "Landebein-Strebe", "Bauteil", "parts/part.v3.gear_strut.lod0.glb", [0.0, -0.5, 0.0], 1.0),
+    Exhibit::new("part.v3.gear_foot", "Fussteller", "Bauteil", "parts/part.v3.gear_foot.lod0.glb", [0.0, -0.15, 0.0], 1.8),
+    Exhibit::new("part.v3.drone_hatch", "Drohnenklappe", "Bauteil", "parts/part.v3.drone_hatch.lod0.glb", [0.0, 0.0, 0.0], 5.0),
+    Exhibit::new("part.v3.bay_leaf_flank", "Flankentor", "Bauteil", "parts/part.v3.bay_leaf_flank.lod0.glb", [0.0, 0.0, 0.0], 31.0),
 ];
 
 /// Root entity of the exhibit shown in the viewer.
@@ -93,6 +119,15 @@ pub(crate) fn spawn(world: &mut World, exhibit: &'static Exhibit) -> Entity {
             Visibility::Visible,
         ))
         .id();
+    if layout(exhibit.id).is_some() {
+        world.entity_mut(root).insert(ViewerShip(exhibit.id));
+        if world.get_resource::<AssetServer>().is_some()
+            && let Some(spec) = crate::fleet_assets::fleet_ship_asset(exhibit.id)
+        {
+            crate::fleet_assets::attach_viewer_ship(world, root, spec);
+        }
+        return root;
+    }
     if let Some(server) = world.get_resource::<AssetServer>() {
         let scene = server.load(GltfAssetLabel::Scene(0).from_asset(exhibit.path));
         world.spawn((

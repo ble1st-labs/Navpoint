@@ -1,6 +1,6 @@
-# Schiffsmodelle: die 19 noch nicht gebauten Schiffe
+# Schiffsmodelle: die 19 neuen v3-Schiffe
 
-- **Status:** Designvorschlag. Lotse, Dachs, Holk und Amboss sind gebaut und hier nicht enthalten.
+- **Status:** Als v3-Graybox gebaut (`scripts/blender/v3/ships/`, Modelle unter `assets/runtime/fleet_v3/`) und im Modellviewer zu sehen. Waffen, Rollen und Funktionen bleiben Designvorschlag ohne Regeln in der Simulation. Lotse, Dachs, Holk und Amboss wurden früher gebaut; hier stehen nur ihre Drohnen und das Fahrwerk des Lotsen.
 - **Grundlage:** Schiffsliste `design.md` §3.1, Längen aus [Schiffskonzepte](ship-concepts.md), Bewaffnung aus [universelle Loadouts](universal-loadouts.md), Docks und Türme wie im [Stationsdesign](station-design.md).
 
 ## Regeln
@@ -9,7 +9,61 @@
 - **Türme** sitzen bündig auf den `+Y`-Decks, die Unterseite bleibt frei für die Landung. Koordinaten `(x, z)` ab Schiffsmitte, `−Z` ist der Bug.
 - **Klasse S** passt in eine Bucht: höchstens `26` breit, `33` lang und mit Container `8` hoch.
 - **Ab Klasse M** wird außen am Dockarm angedockt.
-- **Projektoren:** Jedes Schiff hat mindestens einen Traktorstrahl.
+- **Projektoren:** Jedes Schiff hat mindestens einen Traktorstrahl. Die Modelle der neuen Schiffe tragen die bündigen Fassungen; sie öffnen sich noch nicht.
+
+## Buchten, Drohnen und Fahrwerk
+
+Alles hier ist Darstellung. Die Daten stehen als `LAYOUT` in den Schiffsmodulen (für die vier früheren Schiffe in `ships/retrofit.py`). `python3 scripts/blender/v3/export_ship_layouts.py` erzeugt daraus `crates/game/src/ship_layout_data.rs`; diese Datei nicht von Hand ändern.
+
+### Buchten der Träger
+
+Jede Bucht fasst ein Schiff der Klasse S. Die Tore liegen nah an der Hülle und sind zu, ein gedocktes Schiff wird entladen. Der Hangar-Knopf öffnet alle Buchten eines Schiffs gemeinsam (wie beim Amboss), dann kommt je ein Lotse auf seinem Fahrwerk heraus.
+
+| Träger | Buchten | Art | Tor | Ablauf |
+|---|---:|---|---|---|
+| Horizont | 2 | Deck (`31 × 10 × 38 u`) | 4 Panzerblätter je Bucht | senkrecht nach oben |
+| Albatros | 2 | Deck | wie oben | wie oben |
+| Galeone | 1 | Deck | wie oben | wie oben |
+| Zisterne | 1 | Deck | wie oben | wie oben |
+| Seeadler | 4 | Flanke (`38` tief, `11` hoch, `31` breit) | 2 Hälften, nach unten und oben | waagerecht zur Seite, Bug voran |
+| Horst | 8 | Flanke | wie oben | wie oben |
+
+### Drohnen
+
+Jede Drohnenklappe ist ein Hartpunkt. Die Klappe schiebt an der Hülle auf (wo nichts sie trägt, rollt sie zur Oberkante), die Drohne fährt aus dem Rumpf heraus und schwebt davor. Zurück fährt sie hinein, wird dort entladen, und die Klappe schließt. Der Ablauf lässt sich jederzeit umkehren. Modelle: Wächter, Greifer, Bergbau, Reparatur (`assets/runtime/drones/`, je `4 × 2 × 5 u`).
+
+| Schiff | Wächter | Greifer | Bergbau | Reparatur |
+|---|---:|---:|---:|---:|
+| Dachs | 1 | – | 2 | – |
+| Holk | 2 | 2 | – | – |
+| Amboss | – | 2 | – | 2 |
+| Maulwurf | – | – | 1 | – |
+| Storch | – | 1 | – | – |
+| Passat | 2 | – | – | – |
+| Meridian | 2 | – | – | – |
+| Kogge | – | 2 | – | – |
+| Biber | – | 4 | – | – |
+| Kranich | – | 1 | – | – |
+| Horizont | 4 | – | – | – |
+| Galeone | 2 | 2 | – | – |
+| Zisterne | – | 2 | – | – |
+| Albatros | 2 | – | – | 2 |
+| Seeadler | 6 | – | – | – |
+| Horst | 8 | – | – | 4 |
+
+Kompass, Depesche, Sperber, Hornisse, Schwalbe, Habicht und Lotse haben keine Drohnen.
+
+### Landefahrwerk
+
+Ausfahrbar an allen Schiffen der Klasse S (Lotse, Kompass, Depesche, Maulwurf, Sperber, Schwalbe, Storch, Habicht) und an Passat, Hornisse und Biber. Die drei mittleren passen mit `55`–`64 u` Länge nicht in die heutigen Buchten. Eingefahren ist das Fahrwerk nicht zu sehen. Im Sektor fährt der Lotse es von der Anfrage einer Bucht bis nach dem Ablegen selbst aus.
+
+### Modellviewer
+
+| Knopf | Taste | Schiffe |
+|---|---|---|
+| Drohnen abdocken / andocken | `X` | mit Drohnenklappen |
+| Fahrwerk ausfahren / einfahren | `G` | mit Fahrwerk |
+| Scout starten / andocken | – | Träger und Amboss |
 
 ## Übersicht
 
@@ -83,7 +137,7 @@
 
 - **Rolle:** Fregatte für lange Einsätze.
 - **Funktionen:** Eskorte, Konvoischutz, Dauerpatrouille.
-- **Türme (5 × S):** `(±14, −50)`, `(0, −10)`, `(±14, 45)`
+- **Türme (5 × S):** `(±14, −50)`, `(0, −68)`, `(±25,5, 40)` (hinten auf Auslegern neben den Buchttoren)
 
 ## Händler
 
@@ -123,7 +177,7 @@
 
 - **Rolle:** Großfrachter.
 - **Funktionen:** Massengut über lange Strecken.
-- **Türme (4 × S):** `(±9, −68)`, `(±9, 68)`
+- **Türme (4 × S):** `(±9, −68)`, `(±9, 69)`
 
 ## Bergbau
 

@@ -218,6 +218,10 @@ fn spawn_site(
             LodModel::new(hull_models(site.kind), hull_radius(site.kind)),
         ))
         .with_children(|dock| {
+            // The Amboss hull has open drone mouths (ships/retrofit.py).
+            if site.kind == DockKind::Amboss {
+                crate::drones::spawn_closed_covers(dock, server, "ship.concept.01.werft");
+            }
             // A gate has one pair of doors for both of its lanes.
             for gate in site.kind.spec().gates {
                 let opening = Mouth {

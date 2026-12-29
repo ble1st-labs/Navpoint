@@ -1,0 +1,116 @@
+{
+  "asset_id": "part.v3.gear_strut",
+  "category": "part",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/parts/part.v3.gear_strut.blend",
+    "sha256": "5e427c9f687b6094af639c529f53f0ebb5e3947edd587d8b24a18caa5c89ea65"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 220,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.20000000298023224,
+          -1.0,
+          -0.20000000298023224
+        ],
+        "max": [
+          0.20000000298023224,
+          7.450580596923828e-09,
+          0.20000000298023224
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 140,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.20000000298023224,
+          -1.0,
+          -0.20000000298023224
+        ],
+        "max": [
+          0.20000000298023224,
+          7.450580596923828e-09,
+          0.20000000298023224
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 24,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.20000000298023224,
+          -1.0,
+          -0.20000000298023224
+        ],
+        "max": [
+          0.20000000298023224,
+          0.0,
+          0.20000000298023224
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/parts/part.v3.gear_strut.lod0.glb",
+      "bytes": 34696,
+      "sha256": "8ea1fa7e7daec78c9319fc0ae104bd19a8b40b207bf69324de97e622219b8b20"
+    },
+    {
+      "path": "assets/runtime/parts/part.v3.gear_strut.lod1.glb",
+      "bytes": 23656,
+      "sha256": "88e045756e8cbedf96a88ff97e82c8905f2b06c3c5fe09c9a62fc0eb2a2906a3"
+    },
+    {
+      "path": "assets/runtime/parts/part.v3.gear_strut.lod2.glb",
+      "bytes": 7612,
+      "sha256": "a0001fbb0f06a84f118cb7067a99d7d018085388392cd745a8d07f9bb156ad7e"
+    },
+    {
+      "path": "assets/runtime/parts/part.v3.gear_strut_collision.glb",
+      "bytes": 1552,
+      "sha256": "de172cfdd08f22c8d1d5a2869b11385e0138dba12df35f073639c7f69582f235"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/parts/part.v3.gear_strut.three_quarter.png",
+      "sha256": "a3135b3a77502f30f5aefccbd6f8621e4d7a304dc0ca34eee096d61056e5d101"
+    },
+    {
+      "path": "assets/previews/parts/part.v3.gear_strut.chase.png",
+      "sha256": "44532e21904c763405a32d9c3db2968f8e2065c0e6aa92108abf76d0271007d0"
+    },
+    {
+      "path": "assets/previews/parts/part.v3.gear_strut.top.png",
+      "sha256": "f57579c12072ff2c97a1c6c4d4ff23d293c48b38a0f5591714f15f761f797f6a"
+    },
+    {
+      "path": "assets/previews/parts/part.v3.gear_strut.side.png",
+      "sha256": "93e784654fb116c22c2d5a924b867043ac2a4093c457abdd3ba1f2a362880a3f"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

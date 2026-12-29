@@ -311,9 +311,10 @@ class Ship:
             self.cyl("ProjectorSocket", at(0.1), radius, 0.28, "dark", axis=axis, segments=8)
 
     def collision(self, boxes):
-        self.lod = "LOD0"
+        lod, self.lod = self.lod, "LOD0"
         for center, size in boxes:
             self.box("Collision", center, size, "dark", collection="COLLISION")
+        self.lod = lod
 
 
 # --------------------------------------------------------------------------- ships
@@ -359,7 +360,9 @@ def scout(s: Ship):
             s.between("Antenna", (side * 9.4, 1.3, 4.0), (side * 9.4, 2.5, 6.0), 0.08)
             for z in (2.6, 4.0):
                 s.box("Vent", (side * 1.9, 1.29, z), (0.9, 0.08, 0.5), "dark")
+    lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
     s.collision([((0, 0, -1.5), (6.4, 3.0, 26)), ((-9.4, 0, 7.5), (2.8, 2.8, 12)), ((9.4, 0, 7.5), (2.8, 2.8, 12))])
+    s.lod = lod
 
 
 def miner(s: Ship):
@@ -396,10 +399,13 @@ def miner(s: Ship):
         for y in (0.4, -1.1):
             s.window_row(side * (11.8 + 4.06), y, -13.0, 6.0, side, skip=5)
     s.rcs((15.7, 1.0, -28.0), (14.6, -0.5, 30.0), 1.1)
-    # Throat of the collector between the arms.
-    s.box("MawBack", (0.0, 0.8, -32.4), (10.0, 5.0, 1.6), "dark")
-    for y in (-0.7, 0.8, 2.3):
-        s.box("MawGrate", (0.0, y, -33.4), (10.6, 0.5, 0.7), "accent")
+    # Throat of the collector between the arms. The grate only frames the two
+    # mining drone hatches (ships/retrofit.py), so their way out stays clear.
+    s.box("MawBack", (0.0, 0.8, -32.4), (12.2, 5.0, 1.6), "dark")
+    for y in (-1.45, 3.05):
+        s.box("MawGrate", (0.0, y, -33.4), (12.8, 0.5, 0.7), "accent")
+    for x in (-6.2, 0.0, 6.2):
+        s.box("MawPost", (x, 0.8, -33.4), (0.36, 4.0, 0.7), "accent")
     s.box("Gantry", (0.0, 4.9, -33.6), (16.0, 1.4, 2.6), "second")
     s.cyl("GantrySocket", (0.0, 5.68, -33.88), 1.3, 0.16, "dark", axis="Y", segments=8)
     # A small ship: one glazed, framed cockpit instead of a bridge deck.
@@ -431,7 +437,9 @@ def miner(s: Ship):
                 s.box("Tooth", (side * 7.9, 1.0, z - 2.0), (0.9, 1.2, 1.4), "dark")
             for z in (38.0, 41.0, 44.0):
                 s.box("Radiator", (0.0 + side * 3.0, 4.75 - (z - 38.0) * 0.1, z), (3.6, 0.5, 1.6), "dark")
+    lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
     s.collision([((0, 1, 7), (14, 10, 80)), ((-11.8, 2, -3), (8.5, 8, 93)), ((11.8, 2, -3), (8.5, 8, 93))])
+    s.lod = lod
 
 
 CONTAINER_X, CONTAINER_Z = 16.3, (-24.0, 3.0, 30.0)  # mirrored in crates/game/src/cargo_containers.rs
@@ -570,7 +578,8 @@ def hauler(s: Ship):
     stern = [(48.0, 9.0, -7.0, 10.0, 2.0), (56.0, 14.0, -8.8, 11.0, 3.0), (76.0, 14.0, -8.8, 11.0, 3.0),
              (84.0, 10.0, -6.0, 8.0, 2.0)]
     s.loft("EngineBlock", stern)
-    for y in (-3.0, 0.0, 3.0):
+    # No row above y=0: the drone hatches sit there (ships/retrofit.py).
+    for y in (-3.0, 0.0):
         s.windows_on_loft(stern, y, 58.0, 74.0, skip=3)
     for x in (-6.0, 6.0):
         s.cyl("MainNozzle", (x, 0.0, 84.8), 4.2, 3.4, "dark", radius_top=3.2)
@@ -590,7 +599,9 @@ def hauler(s: Ship):
             s.box("DockLight", (side * 15.28, 0.6, -43.8), (0.12, 0.3, 3.0), "engine")
             for z in (58.0, 63.0, 68.0, 73.0):
                 s.box("Radiator", (side * 8.0, 11.3, z), (7.0, 0.7, 2.6), "dark")
+    lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
     s.collision([((0, 2, -62), (30, 22, 48)), ((0, 2, 5), (18, 18, 90)), ((0, 3, 66), (60, 24, 40))])
+    s.lod = lod
 
 
 def blast_door(s: Ship):
@@ -644,6 +655,12 @@ def werft(s: Ship):
             s.box("Cradle", (0.0, -4.6, c + 1.0), (9.0, 0.8, 12.0), "dark")
     s.windows_on_loft(nose, -1.6, -61.0, -47.0, skip=4)
     s.windows_on_loft(stern, -1.6, 37.0, 61.0, skip=4)
+    # Drone garages: the stern flanks taper, so two stepped sponsons per side give
+    # the hatches (ships/retrofit.py) a flat face above the nacelles, behind the doors.
+    for side in (-1, 1):
+        for z0, face in ((37.4, 22.0), (44.2, 20.2)):
+            s.loft("DroneBay", [(z, (face - 15.0) / 2, 1.6, 6.0, 0.3, side * (face + 15.0) / 2)
+                                for z in (z0, z0 + 6.0)], "second")
     # Engines on swept pylons, fins along the stern.
     for side in (-1, 1):
         s.nacelle(side * 19.5, -1.0, 49.0, 81.0, 3.2)
@@ -681,9 +698,11 @@ def werft(s: Ship):
     if detail:
         for side in (-1, 1):
             s.between("Mast", (side * 2.0, 10.6, 49.0), (side * 2.6, 15.0, 54.0), 0.16)
+    lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
     s.collision([((0, -1.5, -66), (30, 12, 42)), ((-19.5, -1.5, -5), (7.6, 14, 80)),
                  ((19.5, -1.5, -5), (7.6, 14, 80)), ((0, -7, -5), (31, 4, 80)), ((0, -1.5, -5), (38, 13, 4)),
                  ((0, 0, 56), (44, 16, 42))])
+    s.lod = lod
 
 
 SHIPS = {
@@ -706,6 +725,45 @@ SHIPS = {
 # Every other station has a module of its own, imported only when it is built.
 STATION_MODULES = {f"station_{p.stem}": p.stem for p in sorted((Path(__file__).parent / "stations").glob("*.py"))
                    if p.stem not in ("__init__", "common")}
+
+
+# Fleet ships, drones and parts have a module each (ships/common.py).
+SHIP_MODULES = {p.stem: p.stem for p in sorted((Path(__file__).parent / "ships").glob("*.py"))
+                if p.stem not in ("__init__", "common", "retrofit")}
+
+
+def module_entry(stem):
+    module = importlib.import_module(f"ships.{stem}")
+
+    def builder(ship):
+        module.build(ship)
+        importlib.import_module("ships.common").finish(ship, module.LAYOUT)
+
+    return (module.ASSET_ID, module.GROUP, module.ACCENT, builder, None)
+
+
+def check_module(ship: Ship, stem: str):
+    """Sizes, bays, landing gear and triangle budgets of a ship module."""
+    from ships import common
+
+    module = importlib.import_module(f"ships.{stem}")
+    counts, points = [], []
+    for lod in LODS:
+        derived = derive(ship, lod)
+        total = 0
+        for obj in derived:
+            obj.data.calc_loop_triangles()
+            total += len(obj.data.loop_triangles)
+            if lod == "LOD0":
+                points.extend(tuple(v.co) for v in obj.data.vertices)
+        counts.append(total)
+        for obj in derived:
+            mesh = obj.data
+            bpy.data.objects.remove(obj)
+            bpy.data.meshes.remove(mesh)
+    errors = common.check(module.ASSET_ID, module.CLASS, module.LAYOUT, points, counts)
+    if errors:
+        raise SystemExit(f"{module.ASSET_ID}: " + "; ".join(errors))
 
 
 def station_entry(stem):
@@ -855,20 +913,27 @@ def check_budget(ship: Ship, stem: str):
 
 
 def build(key: str, previews=True):
-    asset_id, group, accent, builder, symbol = (
-        station_entry(STATION_MODULES[key]) if key in STATION_MODULES else SHIPS[key])
+    if key in STATION_MODULES:
+        entry = station_entry(STATION_MODULES[key])
+    else:
+        entry = module_entry(key) if key in SHIP_MODULES else SHIPS[key]
+    asset_id, group, accent, builder, symbol = entry
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ship = Ship(asset_id, accent)
     random.seed(1)
     for lod in LODS:
         ship.lod = lod
         builder(ship)
+        if key in SHIPS:
+            importlib.import_module("ships.retrofit").apply(ship, key)
     # builder() also appends collision boxes per LOD; keep a single set.
     collision = list(ship.collections["COLLISION"].objects)
     for obj in collision[len(collision) // len(LODS):]:
         bpy.data.objects.remove(obj)
     if key in STATION_MODULES:
         check_budget(ship, STATION_MODULES[key])
+    if key in SHIP_MODULES:
+        check_module(ship, key)
 
     folder = ROOT / "assets"
     source = folder / "blender" / group / f"{asset_id}.blend"
@@ -939,7 +1004,7 @@ def merge():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--ship", choices=[*SHIPS, *STATION_MODULES])
+    parser.add_argument("--ship", choices=[*SHIPS, *STATION_MODULES, *SHIP_MODULES])
     parser.add_argument("--merge", action="store_true")
     parser.add_argument("--trim", action="store_true", help="only write the shared trim texture")
     parser.add_argument("--no-previews", action="store_true")

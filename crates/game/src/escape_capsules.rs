@@ -7,6 +7,7 @@ use bevy::{asset::AssetServer, prelude::*};
 use navpoint_simulation::EscapePodEjected;
 
 use crate::cargo_containers::CargoContainer;
+use crate::drones::DroneStation;
 use crate::fleet_assets::FleetShipLodState;
 use crate::hangar::HangarDoor;
 use crate::lod::{SMALL_PART_RADIUS, attach_lods};
@@ -44,8 +45,9 @@ const fn slot(path: &'static str, anchor: Vec3, roll: f32, direction: Vec3) -> C
     }
 }
 
-/// Capsules of a ship.  The three v3 ships have modelled bays; all other
-/// catalog ships get dorsal placeholders sized by length until they are built.
+/// Capsules of a ship.  The four first v3 ships have modelled bays, the other v3
+/// models carry none yet; unbuilt catalog ships get dorsal placeholders sized by
+/// length.
 pub(crate) fn capsule_slots(asset_id: &str) -> Vec<CapsuleSlot> {
     match asset_id {
         "ship.m2.scout" => vec![slot(COCKPIT, Vec3::new(0.0, 1.2, -3.3), 0.0, Vec3::Y)],
@@ -65,6 +67,7 @@ pub(crate) fn capsule_slots(asset_id: &str) -> Vec<CapsuleSlot> {
         "ship.concept.01.werft" => [-9.0_f32, 9.0]
             .map(|x| slot(MEDIUM, Vec3::new(x, 9.1, 52.0), 0.0, Vec3::Y))
             .to_vec(),
+        _ if crate::ship_layouts::layout(asset_id).is_some() => Vec::new(),
         _ => placeholder_slots(asset_id),
     }
 }
@@ -308,6 +311,7 @@ pub(crate) fn launch_ejected_capsules(world: &mut World) {
             if world.get::<CargoContainer>(child).is_some()
                 || world.get::<HangarDoor>(child).is_some()
                 || world.get::<ProjectorFixture>(child).is_some()
+                || world.get::<DroneStation>(child).is_some()
             {
                 world
                     .entity_mut(child)
@@ -348,9 +352,12 @@ mod tests {
     fn every_catalog_ship_has_capsules_with_released_assets() {
         for entry in catalog_entries() {
             let slots = capsule_slots(entry.id);
+            let v3_without_bays = crate::ship_layouts::V3_SHIP_ASSETS
+                .iter()
+                .any(|spec| spec.asset_id == entry.id);
             assert_eq!(
                 slots.is_empty(),
-                entry.category != ModelCategory::Ship,
+                entry.category != ModelCategory::Ship || v3_without_bays,
                 "{}",
                 entry.id
             );

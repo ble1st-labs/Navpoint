@@ -15,12 +15,15 @@ use navpoint_simulation::{EscapePodEjected, Heading, Position, ShipClassId, Show
 
 use crate::fleet_manifest_data::{FLEET_SHIP_ASSETS, FleetShipAssetSpec, WEAPON_ASSET_GLBS};
 use crate::model_catalog::{CatalogGeometryPart, ModelCatalogEntry, ModelCategory};
+use crate::ship_layouts::V3_SHIP_ASSETS;
 
 /// Look up released GLB paths, real LOD0 dimensions, and hardpoint weapon
-/// mounts for a canonical ship asset ID (`ship.m2.*` or `ship.concept.*`).
+/// mounts for a canonical ship asset ID (`ship.m2.*` or `ship.concept.*`).  A
+/// rebuilt v3 model replaces the older manifest data.
 pub(crate) fn fleet_ship_asset(asset_id: &str) -> Option<&'static FleetShipAssetSpec> {
-    FLEET_SHIP_ASSETS
+    V3_SHIP_ASSETS
         .iter()
+        .chain(FLEET_SHIP_ASSETS)
         .find(|spec| spec.asset_id == asset_id)
 }
 
@@ -147,21 +150,7 @@ pub(crate) fn attach_catalog_runtime_assets(
                 );
                 return;
             };
-            world.entity_mut(root).insert(FleetShipModelRequest {
-                asset_id: spec.asset_id,
-                use_lods: false,
-            });
-            for hp in spec.hardpoints {
-                world.spawn((
-                    Name::new(hp.id),
-                    ChildOf(root),
-                    Transform::from_translation(hp.local_position).with_rotation(hp.local_rotation),
-                    Visibility::Inherited,
-                    FleetWeaponMountRequest {
-                        weapon_glb: hp.weapon_glb,
-                    },
-                ));
-            }
+            attach_viewer_ship(world, root, spec);
         }
         ModelCategory::Weapon => {
             let Some(weapon_glb) = weapon_asset_glb(entry.id) else {
@@ -179,6 +168,25 @@ pub(crate) fn attach_catalog_runtime_assets(
     }
 }
 
+/// Queue the hull of `spec` and the turrets on its sockets for a viewer root.
+pub(crate) fn attach_viewer_ship(world: &mut World, root: Entity, spec: &FleetShipAssetSpec) {
+    world.entity_mut(root).insert(FleetShipModelRequest {
+        asset_id: spec.asset_id,
+        use_lods: false,
+    });
+    for hp in spec.hardpoints {
+        world.spawn((
+            Name::new(hp.id),
+            ChildOf(root),
+            Transform::from_translation(hp.local_position).with_rotation(hp.local_rotation),
+            Visibility::Inherited,
+            FleetWeaponMountRequest {
+                weapon_glb: hp.weapon_glb,
+            },
+        ));
+    }
+}
+
 /// GLBs on disk that belong to a catalog entry. The APK cannot be asked which
 /// files it holds; a test keeps this list in step with `assets/runtime`.
 const RELEASED_CATALOG_IDS: &[&str] = &[
@@ -192,12 +200,16 @@ const RELEASED_CATALOG_IDS: &[&str] = &[
 
 fn has_released_model(entry: &ModelCatalogEntry) -> bool {
     RELEASED_CATALOG_IDS.contains(&entry.id)
+        || V3_SHIP_ASSETS.iter().any(|spec| spec.asset_id == entry.id)
 }
 
 /// Whether `path` is the `LOD0` model of a ship or weapon in the catalog.
 #[cfg(test)]
 pub(crate) fn is_catalog_model(path: &str) -> bool {
-    FLEET_SHIP_ASSETS.iter().any(|spec| spec.lod0_glb == path)
+    V3_SHIP_ASSETS
+        .iter()
+        .chain(FLEET_SHIP_ASSETS)
+        .any(|spec| spec.lod0_glb == path)
         || WEAPON_ASSET_GLBS.iter().any(|&(_, glb)| glb == path)
 }
 
@@ -573,9 +585,14 @@ mod tests {
                     assert_valid_glb(spec.lod0_glb);
                     assert_valid_glb(spec.lod1_glb);
                     assert_valid_glb(spec.lod2_glb);
+                    // Rebuilt v3 models only mount turrets so far.
+                    let mounts = V3_SHIP_ASSETS
+                        .iter()
+                        .find(|v3| v3.asset_id == entry.id)
+                        .map_or(entry.hardpoints.len(), |v3| v3.hardpoints.len());
                     assert_eq!(
                         spec.hardpoints.len(),
-                        entry.hardpoints.len(),
+                        mounts,
                         "hardpoint count mismatch for {}",
                         entry.id
                     );

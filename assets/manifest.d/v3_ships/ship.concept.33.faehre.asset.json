@@ -1,0 +1,121 @@
+{
+  "asset_id": "ship.concept.33.faehre",
+  "category": "ship",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/fleet_v3/ship.concept.33.faehre.blend",
+    "sha256": "01b74a041941889315acfd686be339248c61f79a780d966ff771afcb58d9ecb3"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 2640,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -14.699999809265137,
+          -4.239999771118164,
+          -45.0
+        ],
+        "max": [
+          14.699999809265137,
+          10.5,
+          45.0
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 1988,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -14.699999809265137,
+          -4.239999771118164,
+          -45.0
+        ],
+        "max": [
+          14.699999809265137,
+          10.5,
+          45.0
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 952,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -14.425000190734863,
+          -4.239999771118164,
+          -45.0
+        ],
+        "max": [
+          14.425000190734863,
+          10.5,
+          45.0
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.33.faehre.lod0.glb",
+      "bytes": 356376,
+      "sha256": "e80fad2afbeff79650aba6f0f325979451305f7fda8c9208702a8a216aa47cbd"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.33.faehre.lod1.glb",
+      "bytes": 267552,
+      "sha256": "2c0400d7698e75674f4544619a6f945bb564ba29943bc5900256eacacb78af33"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.33.faehre.lod2.glb",
+      "bytes": 135408,
+      "sha256": "4c3ccfac3ca03d6618cbd3e927fb1673602a6a573c09227e8c481b563a9b720c"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.33.faehre_collision.glb",
+      "bytes": 5620,
+      "sha256": "0622dd91b5b72da2574c3883f9d451ec9e1b4e714b68fc2082272dc6d2fcf86a"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.33.faehre.three_quarter.png",
+      "sha256": "c190b1f8838538b9f3f5c9126fed02eefa9add4501729eba755f1f78c5f0fe74"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.33.faehre.chase.png",
+      "sha256": "b3f2f4662b95d6db6a6108abdcd2e512c80fc410ebdb5ed4a57b912ea7436bb0"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.33.faehre.top.png",
+      "sha256": "23d0f245ee533cf875b72ade6a4ad6176d86e75abb48dd28e0d638dab30e31d8"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.33.faehre.side.png",
+      "sha256": "fc0f7df094f6496e6d54847377b3f243b6ba9018139e8444d179c3057c3f0b2c"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

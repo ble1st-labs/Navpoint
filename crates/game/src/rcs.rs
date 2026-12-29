@@ -11,6 +11,7 @@ use crate::fleet_assets::FleetShipLodState;
 use crate::miner_asset::MinerRuntimeAttached;
 use crate::model_catalog::{CatalogModelRoot, GeometryParameters, catalog_entries};
 use crate::scout_asset::ScoutRuntimeAttached;
+use crate::ship_layouts::{ViewerShip, shown_asset_id};
 use crate::thrusters::{PuffAssets, spawn_puff};
 
 const BURST_SECONDS: f32 = 3.0;
@@ -84,8 +85,14 @@ fn layout(asset_id: &str) -> Option<Layout> {
                 ]
             },
         ),
-        // Not yet rebuilt: blocks derived from the catalog dimensions.
+        // Ships built from their own module carry their blocks in the layout;
+        // the rest get blocks derived from the catalog dimensions.
         _ => {
+            if let Some((ship, rcs)) =
+                crate::ship_layouts::layout(asset_id).and_then(|ship| Some((ship, ship.rcs?)))
+            {
+                return built(rcs.front, rcs.rear, rcs.size, ship.mains);
+            }
             let GeometryParameters::Ship(ship) = catalog_entries()
                 .iter()
                 .find(|entry| entry.id == asset_id)?
@@ -214,6 +221,7 @@ type Unequipped<'w, 's> = Query<
         Entity,
         Option<&'static FleetShipLodState>,
         Option<&'static CatalogModelRoot>,
+        Option<&'static ViewerShip>,
         Has<ScoutRuntimeAttached>,
         Has<MinerRuntimeAttached>,
     ),
@@ -221,13 +229,12 @@ type Unequipped<'w, 's> = Query<
 >;
 
 pub(crate) fn attach_nozzles(mut commands: Commands, ships: Unequipped) {
-    for (ship, fleet, catalog, scout, miner) in &ships {
-        let asset_id = match (catalog, fleet) {
-            (Some(model), _) => model.entry.id,
-            (None, Some(state)) => state.asset_id,
-            (None, None) if scout => "ship.m2.scout",
-            (None, None) if miner => "ship.concept.11.schuerfer",
-            _ => continue,
+    for (ship, fleet, catalog, viewer, scout, miner) in &ships {
+        let Some(asset_id) = shown_asset_id(catalog, viewer, fleet)
+            .or(scout.then_some("ship.m2.scout"))
+            .or(miner.then_some("ship.concept.11.schuerfer"))
+        else {
+            continue;
         };
         let nozzles = nozzles(asset_id);
         if !nozzles.is_empty() {
@@ -325,6 +332,22 @@ mod tests {
                         all.iter().any(|nozzle| nozzle.exhaust == direction),
                         "{} lacks {direction}",
                         entry.id
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn every_built_ship_has_its_own_blocks_in_all_six_directions() {
+        for ship in crate::ship_layouts::SHIP_LAYOUTS {
+            let all = nozzles(ship.asset_id);
+            for axis in [Vec3::X, Vec3::Y, Vec3::Z] {
+                for direction in [axis, -axis] {
+                    assert!(
+                        all.iter().any(|nozzle| nozzle.exhaust == direction),
+                        "{} lacks {direction}",
+                        ship.asset_id
                     );
                 }
             }

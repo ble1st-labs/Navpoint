@@ -1,0 +1,121 @@
+{
+  "asset_id": "ship.concept.15.dauerwache",
+  "category": "ship",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/fleet_v3/ship.concept.15.dauerwache.blend",
+    "sha256": "2c25a9cb343e2039c70ea8874a7c505bdf2e0e917d507ff12c58139e2413453a"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 4400,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -31.22800064086914,
+          -9.74000072479248,
+          -82.5
+        ],
+        "max": [
+          31.22800064086914,
+          15.145306587219238,
+          82.5
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 3400,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -31.22800064086914,
+          -9.74000072479248,
+          -82.5
+        ],
+        "max": [
+          31.22800064086914,
+          10.600000381469727,
+          82.5
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 1532,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -30.49089813232422,
+          -9.74000072479248,
+          -82.5
+        ],
+        "max": [
+          30.49089813232422,
+          10.600000381469727,
+          82.44999694824219
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.15.dauerwache.lod0.glb",
+      "bytes": 587772,
+      "sha256": "87f4f19980238294e51358661c221bf4afa31d98f4260ed549d1fcf9365c99de"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.15.dauerwache.lod1.glb",
+      "bytes": 452064,
+      "sha256": "53f92be798ed1cace3bd7df70e437c631b5c13c531ef37b1a6d3b37ce94d2fce"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.15.dauerwache.lod2.glb",
+      "bytes": 215468,
+      "sha256": "b0c281d0ed66f32badd9e6f45c39eaab3c374c0dad95eaa6307a3c330abe395c"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.15.dauerwache_collision.glb",
+      "bytes": 10840,
+      "sha256": "f39b5868eb5e9f176fad86998a78076697b937a67b15277b22f47b943c3ba472"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.15.dauerwache.three_quarter.png",
+      "sha256": "e6b032fe68f5d727935db33ea324595f4ad29f97eba0fab5f35cac2287cd8c27"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.15.dauerwache.chase.png",
+      "sha256": "36eb685bda8fb61787a557c10ad0c1ea683a8b0f97677c4959f58e644a10b887"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.15.dauerwache.top.png",
+      "sha256": "d78136cbe84de11cb7994d36c60bf1a0177bd3609b88ceb80c4b2142604d4826"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.15.dauerwache.side.png",
+      "sha256": "00d99888677cf36e14db80e2bcdebacdc9a4ca2734fbe868b2db3ee5b794f8ab"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

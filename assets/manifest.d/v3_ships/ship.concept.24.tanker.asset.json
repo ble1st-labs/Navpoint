@@ -1,0 +1,121 @@
+{
+  "asset_id": "ship.concept.24.tanker",
+  "category": "ship",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/fleet_v3/ship.concept.24.tanker.blend",
+    "sha256": "c65619149f71f49b58f9b6eb10d655ce38483ca11112c9f7bd64534e06c46142"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 4268,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -23.53999900817871,
+          -10.24000072479248,
+          -80.23999786376953
+        ],
+        "max": [
+          23.53999900817871,
+          16.057586669921875,
+          79.1500015258789
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 3332,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -23.53999900817871,
+          -10.24000072479248,
+          -80.23999786376953
+        ],
+        "max": [
+          23.53999900817871,
+          11.899999618530273,
+          79.1500015258789
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 1584,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -23.53999900817871,
+          -10.24000072479248,
+          -80.23999786376953
+        ],
+        "max": [
+          23.53999900817871,
+          11.600000381469727,
+          79.1500015258789
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.24.tanker.lod0.glb",
+      "bytes": 582104,
+      "sha256": "925aaaa22257585c76545605ff4099629158fb8d45fe16840724aa3658091f70"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.24.tanker.lod1.glb",
+      "bytes": 455232,
+      "sha256": "899d94f1d8dd51995782962d713adc676acdf35ecd66113393b7866a454bb8a9"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.24.tanker.lod2.glb",
+      "bytes": 221228,
+      "sha256": "9dc4135edf9f9ea6448e0b15d27b4ae551f4f76b0cc69ed625a0b71215dfce5f"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.24.tanker_collision.glb",
+      "bytes": 9676,
+      "sha256": "8fabf61a443821a1e4712a1194b41391403d82aab79f87c64c8042f9ce1af25a"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.24.tanker.three_quarter.png",
+      "sha256": "854f895df3a75ea2070acb2813e1090ca935d1d87a792c5311245febe2e5177c"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.24.tanker.chase.png",
+      "sha256": "cb724293c406999b555ce02416c0ba70da776b58409b55d00131d4600dd4e1bc"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.24.tanker.top.png",
+      "sha256": "360498b6adab7f871aaa207138e9e4dbaabca0e13fdc39f7c6d8781253e30bc8"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.24.tanker.side.png",
+      "sha256": "a4c9bfdb27c802b672b210b5f59ab9149a7938da2cca60c8db57cd967ba4aff6"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

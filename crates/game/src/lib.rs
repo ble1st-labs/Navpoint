@@ -4,6 +4,7 @@ mod cargo_panel;
 mod combat_beams;
 mod controls;
 mod docks;
+mod drones;
 mod escape_capsules;
 mod fleet_assets;
 mod fleet_manifest_data;
@@ -11,6 +12,7 @@ mod freight_terminal;
 mod hangar;
 mod hardpoint_view;
 mod hud;
+mod landing_gear;
 mod lod;
 mod logging;
 mod menu;
@@ -30,6 +32,8 @@ mod screens;
 mod settings;
 mod settings_store;
 mod shield_view;
+mod ship_layout_data;
+mod ship_layouts;
 mod ship_switch;
 mod skybox;
 mod station_turrets;
@@ -230,6 +234,15 @@ pub fn main() {
                         escape_capsules::animate_capsules.run_if(screens::in_sector_or_viewer),
                         hangar::attach_hangars.run_if(screens::in_sector_or_viewer),
                         hangar::animate_hangars.run_if(screens::in_sector_or_viewer),
+                        (
+                            drones::attach_drone_bays,
+                            drones::animate_drones,
+                            landing_gear::attach_landing_gear,
+                            landing_gear::follow_dock_gear.run_if(screens::in_sector),
+                            landing_gear::animate_landing_gear,
+                        )
+                            .chain()
+                            .run_if(screens::in_sector_or_viewer),
                         thrusters::emit_puffs.run_if(screens::in_sector_or_viewer),
                         rcs::attach_nozzles.run_if(screens::in_sector_or_viewer),
                         rcs::emit_rcs_puffs.run_if(screens::in_sector_or_viewer),

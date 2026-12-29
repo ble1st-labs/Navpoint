@@ -1,0 +1,116 @@
+{
+  "asset_id": "part.v3.bay_leaf_flank",
+  "category": "part",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/parts/part.v3.bay_leaf_flank.blend",
+    "sha256": "28ab243b1e0c1fe426cd2f5e1e9daff6a772e0bfc4ee75ae73d561b356e24099"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 120,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          -15.5
+        ],
+        "max": [
+          0.25,
+          2.75,
+          15.5
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 72,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          -15.5
+        ],
+        "max": [
+          0.25,
+          2.75,
+          15.5
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 12,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          -15.5
+        ],
+        "max": [
+          0.25,
+          2.75,
+          15.5
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/parts/part.v3.bay_leaf_flank.lod0.glb",
+      "bytes": 20824,
+      "sha256": "c77d9d5edefc44730c6e832f823bcda5be351821b137f64e2f076fa6d1be430e"
+    },
+    {
+      "path": "assets/runtime/parts/part.v3.bay_leaf_flank.lod1.glb",
+      "bytes": 14200,
+      "sha256": "e97a3253ee2883e343e2c6750583c8cf9a0cf63091a2e026ac241cf331c6ffdb"
+    },
+    {
+      "path": "assets/runtime/parts/part.v3.bay_leaf_flank.lod2.glb",
+      "bytes": 5904,
+      "sha256": "fc73b585c5a743a4e28b81a935c0a38e21d4c5b70f798ea8519c376ee31c443b"
+    },
+    {
+      "path": "assets/runtime/parts/part.v3.bay_leaf_flank_collision.glb",
+      "bytes": 1500,
+      "sha256": "7241047259e4e157658c8b9bf44153be2b868bd969528d72e15796d671529f08"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/parts/part.v3.bay_leaf_flank.three_quarter.png",
+      "sha256": "f56660ee2d4a10009e2a968f1fb20710f864c2e8d4a6ceed92bad31a3f3e8d8f"
+    },
+    {
+      "path": "assets/previews/parts/part.v3.bay_leaf_flank.chase.png",
+      "sha256": "5f66b732e418028e74911575edd2aa78d917d621dfb4884bc417a12dace5387a"
+    },
+    {
+      "path": "assets/previews/parts/part.v3.bay_leaf_flank.top.png",
+      "sha256": "70ae7de096e244cdcec149d41ea92cc0e8010437037c9926e86a82c10c85fa9c"
+    },
+    {
+      "path": "assets/previews/parts/part.v3.bay_leaf_flank.side.png",
+      "sha256": "35eff8dc5b5d2bf51fc07241d6f5a74aee78c65b1e048e0f52dc58590ff2a5da"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

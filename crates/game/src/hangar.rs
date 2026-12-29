@@ -1,35 +1,64 @@
-//! Verschlossene Docks (design.md §4.9): Panzerplatten fahren seitlich vom
-//! Deck, danach steigt ein kleines Schiff waagerecht
-//! und senkrecht heraus.  Der Ablauf hängt nur an einer
-//! [`HangarSpec`], damit Stationen ihn später nutzen können.  Derzeit eine
-//! reine Darstellung im Modellviewer ohne Regeln in der Simulation.
+//! Verschlossene Docks (design.md §4.9): die Tore fahren an der Hülle
+//! auseinander, danach kommt ein kleines Schiff heraus – aus einer Deckbucht
+//! senkrecht, aus einer Flankenbucht waagerecht zur Seite.  Ein gedocktes
+//! Schiff wird entladen.  Der Ablauf hängt nur an einer [`HangarSpec`], damit
+//! Stationen ihn später nutzen können.  Derzeit eine reine Darstellung ohne
+//! Regeln in der Simulation.
 
 use bevy::{asset::AssetServer, prelude::*};
 
 use crate::fleet_assets::FleetShipLodState;
+use crate::landing_gear::{LandingGear, spawn_gear};
 use crate::model_catalog::CatalogModelRoot;
+use crate::ship_layouts::{Bay, ViewerShip, layout, shown_asset_id};
 use crate::thrusters::{DRIFT_SECONDS, Thrusting, drift_progress};
 
 pub(crate) const DOOR: &str = "construction_ships/part.v3.blast_door.lod0.glb";
+const FLANK_DOOR: &str = "parts/part.v3.bay_leaf_flank.lod0.glb";
 const SCOUT_HULL: &str = "scout_capsule/ship.m2.scout.lod0.glb";
 const SCOUT_COCKPIT: &str = "scout_capsule/utility.escape_capsule.scout.lod0.glb";
+const SCOUT: &str = "ship.m2.scout";
 
 /// Time the doors need to open before the craft may move.
 const DOOR_SECONDS: f32 = 3.0;
 const TOTAL_SECONDS: f32 = DOOR_SECONDS + DRIFT_SECONDS;
 
-/// One closed dock bay in carrier-local coordinates.
-pub(crate) struct HangarSpec {
-    /// Centres of the closed leaves and the way each one slides.
-    doors: [(Vec3, Vec3); 4],
-    /// Where the craft rests inside the bay.
-    cradle: Vec3,
-    /// Height gained straight up out of the bay; the craft stays level.
-    rise: f32,
+/// Height of a craft above the bay floor: it stands on its gear.
+const REST_HEIGHT: f32 = 3.35;
+/// Depth of a deck bay below its deck (`ships/common.py::DECK_BAY`).
+const DECK_DEPTH: f32 = 10.0;
+/// Distance of the parked craft from the face of a flank bay.
+const FLANK_REST: f32 = 19.0;
+/// Way a craft flies out of a flank bay.
+const FLANK_TRAVEL: f32 = 44.0;
+/// Way a craft rises out of a deck bay.
+const DECK_RISE: f32 = 34.0;
+
+/// One door leaf in carrier-local coordinates.
+struct Leaf {
+    closed: Vec3,
+    slide: Vec3,
+    /// Away from the hull, and how far the leaf steps out before it slides.
+    out: Vec3,
+    lift: f32,
+    turn: Quat,
+    model: &'static str,
 }
 
-/// Closed leaves lie flush in the deck, whose top is at `y 5`.
+/// One closed dock bay in carrier-local coordinates.
+pub(crate) struct HangarSpec {
+    leaves: Vec<Leaf>,
+    /// Where the craft rests inside the bay.
+    cradle: Vec3,
+    /// From the cradle to the end of the flight; the craft stays level.
+    travel: Vec3,
+    /// Heading of the parked craft: nose out of a flank bay.
+    yaw: f32,
+}
+
+/// Closed leaves lie flush in the Amboss deck, whose top is at `y 5`.
 const LEAF_Y: f32 = 5.3;
+const AMBOSS_DECK: f32 = 5.0;
 /// The inner leaves rise this far to ride over the outer ones.
 const LEAF_LIFT: f32 = 0.8;
 
@@ -45,37 +74,81 @@ pub(crate) fn leaf_shift(slide: Vec3, open: f32, out: Vec3) -> Vec3 {
     slide * open + out * lift
 }
 
-/// Two telescoping leaves per side; the inner one rides on top and both end up
+/// Closed centres and slides of the leaves over a bay at `(x, z)`: two
+/// telescoping leaves per side, the inner one rides on top and both end up
 /// stacked on the shoulder.
-const fn bay(z: f32) -> HangarSpec {
-    HangarSpec {
-        doors: [
-            (Vec3::new(-11.625, LEAF_Y, z), Vec3::new(-7.75, 0.0, 0.0)),
-            (Vec3::new(-3.875, LEAF_Y, z), Vec3::new(-15.5, 0.0, 0.0)),
-            (Vec3::new(3.875, LEAF_Y, z), Vec3::new(15.5, 0.0, 0.0)),
-            (Vec3::new(11.625, LEAF_Y, z), Vec3::new(7.75, 0.0, 0.0)),
-        ],
-        cradle: Vec3::new(0.0, -1.5, z),
-        rise: 34.0,
-    }
-}
-
-/// Amboss: mirrors the bays in `scripts/blender/v3/build_ships.py::werft`.
-const AMBOSS: [HangarSpec; 2] = [bay(-26.0), bay(16.0)];
-
-/// Closed centres and slides of the leaves over a bay at `(x, z)`.
 pub(crate) fn bay_doors(x: f32, z: f32) -> [(Vec3, Vec3); 4] {
-    bay(z)
-        .doors
-        .map(|(closed, slide)| (closed + Vec3::X * x, slide))
+    [
+        (-11.625, -7.75),
+        (-3.875, -15.5),
+        (3.875, 15.5),
+        (11.625, 7.75),
+    ]
+    .map(|(at, slide)| (Vec3::new(x + at, LEAF_Y, z), Vec3::X * slide))
 }
 
-fn hangar_bays(asset_id: &str) -> &'static [HangarSpec] {
-    if asset_id == "ship.concept.01.werft" {
-        &AMBOSS
-    } else {
-        &[]
+/// A bay below a deck whose top is at `centre.y`.
+fn deck_bay(centre: Vec3, cradle_y: f32) -> HangarSpec {
+    let raise = Vec3::Y * (centre.y - AMBOSS_DECK);
+    HangarSpec {
+        leaves: bay_doors(centre.x, centre.z)
+            .map(|(closed, slide)| Leaf {
+                closed: closed + raise,
+                slide,
+                out: Vec3::Y,
+                lift: 0.0,
+                turn: Quat::IDENTITY,
+                model: DOOR,
+            })
+            .into(),
+        cradle: Vec3::new(centre.x, cradle_y, centre.z),
+        travel: Vec3::Y * DECK_RISE,
+        yaw: 0.0,
     }
+}
+
+/// A bay entered through the face at `centre`, whose `y` is the floor.
+fn flank_bay(side: f32, centre: Vec3) -> HangarSpec {
+    let out = Vec3::X * side;
+    let turn = if side < 0.0 {
+        Quat::from_rotation_y(core::f32::consts::PI)
+    } else {
+        Quat::IDENTITY
+    };
+    HangarSpec {
+        // The lower half sinks, the upper one rises.
+        leaves: [(2.75, -5.5), (8.25, 5.5)]
+            .map(|(height, slide)| Leaf {
+                closed: centre + out * 0.3 + Vec3::Y * height,
+                slide: Vec3::Y * slide,
+                out,
+                lift: 0.4,
+                turn,
+                model: FLANK_DOOR,
+            })
+            .into(),
+        cradle: centre - out * FLANK_REST + Vec3::Y * REST_HEIGHT,
+        travel: out * FLANK_TRAVEL,
+        yaw: -side * core::f32::consts::FRAC_PI_2,
+    }
+}
+
+/// Amboss mirrors the bays in `scripts/blender/v3/build_ships.py::werft`, the
+/// carriers take theirs from their layouts.
+fn hangar_bays(asset_id: &str) -> Vec<HangarSpec> {
+    if asset_id == "ship.concept.01.werft" {
+        return [-26.0, 16.0]
+            .map(|z| deck_bay(Vec3::new(0.0, AMBOSS_DECK, z), -1.5))
+            .into();
+    }
+    layout(asset_id)
+        .map_or(&[][..], |ship| ship.bays)
+        .iter()
+        .map(|bay| match *bay {
+            Bay::Deck { centre } => deck_bay(centre, centre.y - DECK_DEPTH + REST_HEIGHT),
+            Bay::Flank { side, centre } => flank_bay(side, centre),
+        })
+        .collect()
 }
 
 /// Progress of the sequence; it runs forwards to launch and backwards to dock.
@@ -91,13 +164,19 @@ pub(crate) struct Hangar {
 pub(crate) struct HangarDoor {
     closed: Vec3,
     slide: Vec3,
+    out: Vec3,
+    lift: f32,
 }
 
 #[derive(Component)]
 pub(crate) struct HangarCraft {
     cradle: Vec3,
-    rise: f32,
+    travel: Vec3,
 }
+
+/// The loaded ship of a [`HangarCraft`]; it only exists while the bay is used.
+#[derive(Component)]
+pub(crate) struct HangarCraftModel;
 
 /// Door opening and flight progress (both `0..=1`) at `time`.
 fn pose(time: f32) -> (f32, f32) {
@@ -106,13 +185,20 @@ fn pose(time: f32) -> (f32, f32) {
     (door, drift_progress(time - DOOR_SECONDS))
 }
 
+fn door_position(leaf: &HangarDoor, open: f32) -> Vec3 {
+    leaf.closed
+        + leaf_shift(leaf.slide, open, leaf.out)
+        + leaf.out * leaf.lift * (open * 6.0).min(1.0)
+}
+
 type Carriers<'w, 's> = Query<
     'w,
     's,
     (
         Entity,
-        Option<&'static FleetShipLodState>,
         Option<&'static CatalogModelRoot>,
+        Option<&'static ViewerShip>,
+        Option<&'static FleetShipLodState>,
     ),
     Without<Hangar>,
 >;
@@ -122,16 +208,9 @@ pub(crate) fn attach_hangars(
     server: Option<Res<AssetServer>>,
     carriers: Carriers,
 ) {
-    let Some(server) = server else {
-        return;
-    };
-    let scene =
-        |path: &'static str| WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path)));
-    for (carrier, fleet, catalog) in &carriers {
-        let asset_id = match (catalog, fleet) {
-            (Some(model), _) => model.entry.id,
-            (None, Some(state)) => state.asset_id,
-            (None, None) => continue,
+    for (carrier, catalog, viewer, fleet) in &carriers {
+        let Some(asset_id) = shown_asset_id(catalog, viewer, fleet) else {
+            continue;
         };
         let bays = hangar_bays(asset_id);
         if bays.is_empty() {
@@ -139,51 +218,84 @@ pub(crate) fn attach_hangars(
         }
         commands.entity(carrier).insert(Hangar::default());
         // All bays open together.
-        for (closed, slide) in bays.iter().flat_map(|bay| bay.doors) {
-            commands.spawn((
+        for leaf in bays.iter().flat_map(|bay| &bay.leaves) {
+            let mut door = commands.spawn((
                 ChildOf(carrier),
-                HangarDoor { closed, slide },
-                Transform::from_translation(closed),
+                HangarDoor {
+                    closed: leaf.closed,
+                    slide: leaf.slide,
+                    out: leaf.out,
+                    lift: leaf.lift,
+                },
+                Transform::from_translation(leaf.closed).with_rotation(leaf.turn),
                 Visibility::Inherited,
-                scene(DOOR),
             ));
+            if let Some(server) = &server {
+                door.insert(WorldAssetRoot(
+                    server.load(GltfAssetLabel::Scene(0).from_asset(leaf.model)),
+                ));
+            }
         }
-        for spec in bays {
+        for spec in &bays {
             commands.spawn((
                 ChildOf(carrier),
                 HangarCraft {
                     cradle: spec.cradle,
-                    rise: spec.rise,
+                    travel: spec.travel,
                 },
-                Transform::from_translation(spec.cradle),
+                Transform::from_translation(spec.cradle)
+                    .with_rotation(Quat::from_rotation_y(spec.yaw)),
                 Visibility::Inherited,
-                children![
-                    (
-                        Transform::default(),
-                        Visibility::Inherited,
-                        scene(SCOUT_HULL)
-                    ),
-                    (
-                        Transform::from_xyz(0.0, 1.2, -3.3),
-                        Visibility::Inherited,
-                        scene(SCOUT_COCKPIT)
-                    ),
-                ],
             ));
         }
     }
 }
 
+/// Load the craft standing on its gear.
+fn spawn_craft(commands: &mut Commands, server: Option<&AssetServer>, craft: Entity) {
+    let model = commands
+        .spawn((
+            ChildOf(craft),
+            HangarCraftModel,
+            Transform::default(),
+            Visibility::Inherited,
+        ))
+        .id();
+    if let Some(server) = server {
+        let scene = |path: &'static str| {
+            WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path)))
+        };
+        commands.entity(model).with_children(|ship| {
+            ship.spawn((
+                Transform::default(),
+                Visibility::Inherited,
+                scene(SCOUT_HULL),
+            ));
+            ship.spawn((
+                Transform::from_xyz(0.0, 1.2, -3.3),
+                Visibility::Inherited,
+                scene(SCOUT_COCKPIT),
+            ));
+        });
+    }
+    spawn_gear(commands, server, model, SCOUT, true);
+}
+
 /// Thrust of a craft entering or leaving a dock (design.md §4.9): leaving, the
 /// ventral nozzles push it out; docking, the dorsal ones push it in and the
-/// ventral ones brake it.  Later station docks use the same rule.
-fn dock_thrust(launching: bool) -> Thrusting {
-    let ventral = [Vec3::new(-2.5, -1.8, 3.0), Vec3::new(2.5, -1.8, 3.0)];
-    let dorsal = [Vec3::new(-2.0, 1.9, 5.0), Vec3::new(2.0, 1.9, 5.0)];
-    if launching {
-        Thrusting::new(ventral, dorsal, Vec3::NEG_Y, 0.7)
+/// ventral ones brake it.  Later station docks use the same rule.  Out of a
+/// flank bay the stern nozzles push it, back in the bow nozzles do.
+fn dock_thrust(launching: bool, sideways: bool) -> Thrusting {
+    let pair = |x: f32, y: f32, z: f32| [Vec3::new(-x, y, z), Vec3::new(x, y, z)];
+    let (from, to, exhaust) = if sideways {
+        (pair(1.15, 0.0, 12.6), pair(1.15, -0.4, -12.5), Vec3::Z)
     } else {
-        Thrusting::new(dorsal, ventral, Vec3::Y, 0.7)
+        (pair(2.5, -1.8, 3.0), pair(2.0, 1.9, 5.0), Vec3::NEG_Y)
+    };
+    if launching {
+        Thrusting::new(from, to, exhaust, 0.7)
+    } else {
+        Thrusting::new(to, from, -exhaust, 0.7)
     }
 }
 
@@ -196,9 +308,11 @@ pub(crate) fn toggle_hangar(world: &mut World, carrier: Entity) {
 pub(crate) fn animate_hangars(
     mut commands: Commands,
     time: Res<Time>,
+    server: Option<Res<AssetServer>>,
     mut hangars: Query<(&mut Hangar, &Children)>,
     mut doors: Query<(&HangarDoor, &mut Transform), Without<HangarCraft>>,
-    mut craft: Query<(&HangarCraft, &mut Transform), Without<HangarDoor>>,
+    mut craft: Query<(&HangarCraft, &mut Transform, Option<&Children>), Without<HangarDoor>>,
+    mut models: Query<Option<&mut LandingGear>, With<HangarCraftModel>>,
 ) {
     for (mut hangar, children) in &mut hangars {
         let before = hangar.time;
@@ -212,13 +326,34 @@ pub(crate) fn animate_hangars(
             || (turned && hangar.time > DOOR_SECONDS);
         for child in children.iter() {
             if let Ok((leaf, mut transform)) = doors.get_mut(child) {
-                transform.translation = leaf.closed + leaf_shift(leaf.slide, door, Vec3::Y);
-            } else if let Ok((ship, mut transform)) = craft.get_mut(child) {
-                transform.translation = ship.cradle + Vec3::Y * ship.rise * flight;
+                transform.translation = door_position(leaf, door);
+            } else if let Ok((ship, mut transform, parts)) = craft.get_mut(child) {
+                transform.translation = ship.cradle + ship.travel * flight;
                 if starts {
-                    commands.entity(child).insert(dock_thrust(hangar.open));
+                    let sideways = ship.travel.x != 0.0;
+                    commands
+                        .entity(child)
+                        .insert(dock_thrust(hangar.open, sideways));
                 } else if !hangar.open && hangar.time <= DOOR_SECONDS {
                     commands.entity(child).remove::<Thrusting>();
+                }
+                let loaded = parts
+                    .into_iter()
+                    .flatten()
+                    .copied()
+                    .find(|&part| models.contains(part));
+                match loaded {
+                    Some(model) if hangar.time <= 0.0 => commands.entity(model).despawn(),
+                    Some(model) => {
+                        // The gear goes in once the craft has left the floor.
+                        if let Ok(Some(mut gear)) = models.get_mut(model) {
+                            gear.extended = flight < 0.02;
+                        }
+                    }
+                    None if hangar.time > 0.0 => {
+                        spawn_craft(&mut commands, server.as_deref(), child);
+                    }
+                    None => {}
                 }
             }
         }
@@ -233,6 +368,12 @@ pub(crate) fn is_open(world: &World, carrier: Entity) -> Option<bool> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ship_layouts::SHIP_LAYOUTS;
+    use std::time::Duration;
+
+    /// Scout bounds with gear down.
+    const LOW: Vec3 = Vec3::new(-13.3, -3.3, -14.8);
+    const HIGH: Vec3 = Vec3::new(13.3, 3.8, 13.5);
 
     #[test]
     fn doors_are_fully_open_before_the_craft_moves() {
@@ -242,48 +383,120 @@ mod tests {
     }
 
     #[test]
-    fn a_scout_fits_each_bay_and_rises_through_the_open_deck() {
-        // Scout bounds x +-13, y -1.75..3.8, z -14.5..13.4; bays are 38 u long.
-        for (bay, centre) in AMBOSS.iter().zip([-26.0_f32, 16.0]) {
-            assert!(bay.cradle.z - 14.5 > centre - 19.0 && bay.cradle.z + 13.4 < centre + 19.0);
-            // It ends above the stacked deck leaves (top at y = 6.8).
-            assert!(bay.cradle.y + bay.rise - 1.75 > 6.8);
+    fn a_scout_fits_each_bay_and_leaves_through_the_open_door() {
+        let mut bays = 0;
+        for ship in SHIP_LAYOUTS {
+            for (bay, spec) in ship.bays.iter().zip(hangar_bays(ship.asset_id)) {
+                bays += 1;
+                let turn = Quat::from_rotation_y(spec.yaw);
+                let (a, b) = (turn * LOW, turn * HIGH);
+                let (low, high) = (spec.cradle + a.min(b), spec.cradle + a.max(b));
+                let end = spec.cradle + spec.travel;
+                match *bay {
+                    Bay::Deck { centre } => {
+                        assert!(low.z > centre.z - 19.0 && high.z < centre.z + 19.0);
+                        assert!(low.y > centre.y - DECK_DEPTH && high.y < centre.y);
+                        // Above the stacked deck leaves.
+                        assert!(end.y + LOW.y > centre.y + 1.8, "{}", ship.asset_id);
+                    }
+                    Bay::Flank { side, centre } => {
+                        assert!(low.z > centre.z - 15.5 && high.z < centre.z + 15.5);
+                        assert!(low.y > centre.y && high.y < centre.y + 11.0);
+                        let inner = centre.x - side * 38.0;
+                        assert!(low.x > centre.x.min(inner) && high.x < centre.x.max(inner));
+                        let (a, b) = (turn * LOW, turn * HIGH);
+                        let nearest = (end + a.min(b)).x * side;
+                        let nearest = nearest.min((end + a.max(b)).x * side);
+                        assert!(nearest > centre.x * side, "still in the bay");
+                    }
+                }
+            }
+        }
+        assert_eq!(bays, 2 + 1 + 1 + 2 + 4 + 8);
+        for spec in hangar_bays("ship.concept.01.werft") {
+            assert!(spec.cradle.y + spec.travel.y - 1.75 > 6.8);
         }
     }
 
     #[test]
-    fn the_craft_shows_thrust_leaving_and_docking() {
+    fn open_doors_leave_the_openings_free() {
+        for ship in SHIP_LAYOUTS {
+            for (bay, spec) in ship.bays.iter().zip(hangar_bays(ship.asset_id)) {
+                for leaf in &spec.leaves {
+                    let door = HangarDoor {
+                        closed: leaf.closed,
+                        slide: leaf.slide,
+                        out: leaf.out,
+                        lift: leaf.lift,
+                    };
+                    let open = door_position(&door, 1.0);
+                    match *bay {
+                        // Leaves are 7.75 wide, the opening 31.
+                        Bay::Deck { centre } => assert!((open.x - centre.x).abs() >= 19.3),
+                        // Halves are 5.5 high, the opening 11.
+                        Bay::Flank { centre, .. } => {
+                            assert!(
+                                open.y + 2.75 <= centre.y + 0.01
+                                    || open.y - 2.75 >= centre.y + 10.99
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_craft_shows_thrust_and_is_unloaded_once_docked() {
         let mut world = World::new();
         world.init_resource::<Time>();
-        let craft = world
+        let carrier = world
             .spawn((
-                HangarCraft {
-                    cradle: Vec3::ZERO,
-                    rise: 30.0,
-                },
+                ViewerShip("ship.concept.28.sturmgeleit"),
                 Transform::default(),
             ))
             .id();
-        let carrier = world.spawn(Hangar::default()).add_child(craft).id();
+        let attach = world.register_system(attach_hangars);
+        world.run_system(attach).unwrap();
         let animate = world.register_system(animate_hangars);
+        let gear = world.register_system(crate::landing_gear::animate_landing_gear);
         let run = |world: &mut World, seconds: f32| {
-            let step = std::time::Duration::from_secs_f32(seconds);
-            world.resource_mut::<Time>().advance_by(step);
+            world
+                .resource_mut::<Time>()
+                .advance_by(Duration::from_secs_f32(seconds));
             world.run_system(animate).unwrap();
-            world.get::<Thrusting>(craft).map(Thrusting::exhaust)
+            world.run_system(gear).unwrap();
         };
+        let craft = |world: &mut World| {
+            world
+                .query::<(&HangarCraft, Option<&Thrusting>)>()
+                .iter(world)
+                .map(|(craft, thrust)| (craft.travel.signum().x, thrust.map(Thrusting::exhaust)))
+                .collect::<Vec<_>>()
+        };
+        let loaded = |world: &mut World| world.query::<&HangarCraftModel>().iter(world).count();
+        run(&mut world, 0.1);
+        assert_eq!(loaded(&mut world), 0, "nothing in the closed bays");
+        assert_eq!(craft(&mut world).len(), 4);
 
         toggle_hangar(&mut world, carrier);
-        assert_eq!(run(&mut world, 1.0), None, "the doors open first");
-        assert_eq!(run(&mut world, TOTAL_SECONDS), Some(Vec3::NEG_Y));
+        run(&mut world, 1.0);
+        assert_eq!(loaded(&mut world), 4);
+        assert!(craft(&mut world).iter().all(|(_, thrust)| thrust.is_none()));
+        run(&mut world, TOTAL_SECONDS);
+        // Stern nozzles push the craft out, nose first.
+        assert!(craft(&mut world).iter().all(|c| c.1 == Some(Vec3::Z)));
         toggle_hangar(&mut world, carrier);
-        assert_eq!(run(&mut world, 1.0), Some(Vec3::Y));
-        assert_eq!(run(&mut world, TOTAL_SECONDS), None, "landed");
+        run(&mut world, 1.0);
+        assert!(craft(&mut world).iter().all(|c| c.1 == Some(Vec3::NEG_Z)));
+        run(&mut world, TOTAL_SECONDS);
+        assert!(craft(&mut world).iter().all(|c| c.1.is_none()), "landed");
+        assert_eq!(loaded(&mut world), 0, "docked ships are unloaded");
     }
 
     #[test]
     fn door_and_craft_assets_exist() {
-        for path in [DOOR, SCOUT_HULL, SCOUT_COCKPIT] {
+        for path in [DOOR, FLANK_DOOR, SCOUT_HULL, SCOUT_COCKPIT] {
             let full = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
                 .join("../../assets/runtime")
                 .join(path);

@@ -1,0 +1,137 @@
+//! Darstellungsdaten der v3-Schiffe: Drohnenklappen, Fahrwerk, Buchten und
+//! Düsen.  Die Werte erzeugt
+//! `scripts/blender/v3/export_ship_layouts.py` aus den Modellskripten.
+
+use bevy::prelude::*;
+
+use crate::fleet_assets::FleetShipLodState;
+use crate::model_catalog::CatalogModelRoot;
+pub(crate) use crate::ship_layout_data::{SHIP_LAYOUTS, V3_SHIP_ASSETS};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum DroneKind {
+    Guard,
+    Grab,
+    Mine,
+    Mend,
+}
+
+impl DroneKind {
+    pub(crate) const fn model(self) -> &'static str {
+        match self {
+            Self::Guard => "drones/drone.v3.guard.lod0.glb",
+            Self::Grab => "drones/drone.v3.grab.lod0.glb",
+            Self::Mine => "drones/drone.v3.mine.lod0.glb",
+            Self::Mend => "drones/drone.v3.mend.lod0.glb",
+        }
+    }
+}
+
+/// One drone hatch in ship-local coordinates.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct DroneHatch {
+    pub(crate) kind: DroneKind,
+    /// Centre of the opening on the hull face.
+    pub(crate) at: Vec3,
+    /// Axis unit vector out of the face.
+    pub(crate) out: Vec3,
+    /// Way the cover slides along the hull; zero: it rolls up.
+    pub(crate) slide: Vec3,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) enum Bay {
+    /// Opens upwards; `centre.y` is the deck top.
+    Deck { centre: Vec3 },
+    /// Opens sideways towards `side` (+1 starboard); `centre` is on the face at
+    /// floor height.
+    Flank { side: f32, centre: Vec3 },
+}
+
+/// Four flank thruster blocks, see `Ship.rcs` in the builder.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Rcs {
+    pub(crate) front: Vec3,
+    pub(crate) rear: Vec3,
+    pub(crate) size: f32,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct ShipLayout {
+    pub(crate) asset_id: &'static str,
+    /// Bounds of the LOD0 model.
+    pub(crate) min: Vec3,
+    pub(crate) max: Vec3,
+    pub(crate) drones: &'static [DroneHatch],
+    /// Top of each landing leg on the belly.
+    pub(crate) gear: &'static [Vec3],
+    /// Sole height of the extended legs.
+    pub(crate) ground: f32,
+    pub(crate) bays: &'static [Bay],
+    /// `None` for the four ships whose thrusters `rcs.rs` lists itself.
+    pub(crate) rcs: Option<Rcs>,
+    pub(crate) mains: &'static [Vec3],
+}
+
+pub(crate) fn layout(asset_id: &str) -> Option<&'static ShipLayout> {
+    SHIP_LAYOUTS
+        .iter()
+        .find(|layout| layout.asset_id == asset_id)
+}
+
+/// A ship shown in the model viewer without a catalog entry.
+#[derive(Component)]
+pub(crate) struct ViewerShip(pub(crate) &'static str);
+
+/// Which ship a presented entity shows.
+pub(crate) fn shown_asset_id(
+    catalog: Option<&CatalogModelRoot>,
+    viewer: Option<&ViewerShip>,
+    fleet: Option<&FleetShipLodState>,
+) -> Option<&'static str> {
+    catalog
+        .map(|model| model.entry.id)
+        .or_else(|| viewer.map(|ship| ship.0))
+        .or_else(|| fleet.map(|state| state.asset_id))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_table_holds_all_23_ships_with_released_models() {
+        assert_eq!(SHIP_LAYOUTS.len(), 23);
+        assert_eq!(V3_SHIP_ASSETS.len(), 19);
+        let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        for spec in V3_SHIP_ASSETS {
+            for path in [spec.lod0_glb, spec.lod1_glb, spec.lod2_glb] {
+                assert!(runtime.join(path).is_file(), "missing {path}");
+            }
+            for mount in spec.hardpoints {
+                assert!(runtime.join(mount.weapon_glb).is_file());
+            }
+            let ship = layout(spec.asset_id).unwrap();
+            assert!(ship.rcs.is_some(), "{} without thrusters", ship.asset_id);
+        }
+    }
+
+    #[test]
+    fn gear_bays_and_hatches_are_consistent() {
+        for ship in SHIP_LAYOUTS {
+            for &top in ship.gear {
+                assert!(top.y - ship.ground >= 0.59, "{} {top}", ship.asset_id);
+            }
+            // Everything that fits a bay lands on its gear.
+            let size = ship.max - ship.min;
+            if size.x <= 26.0 && size.z <= 33.0 {
+                assert!(ship.gear.len() >= 3, "{} needs gear", ship.asset_id);
+            }
+            assert!(ship.bays.is_empty() || size.z > 100.0);
+            for hatch in ship.drones {
+                assert_eq!(hatch.out.length_squared(), 1.0);
+                assert_eq!(hatch.slide.dot(hatch.out), 0.0);
+            }
+        }
+    }
+}

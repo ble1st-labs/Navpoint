@@ -1,0 +1,116 @@
+{
+  "asset_id": "part.v3.gear_foot",
+  "category": "part",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/parts/part.v3.gear_foot.blend",
+    "sha256": "844bb1c705f5d3be5e875a23a2cfea437a80e4d9ea2335ffc1a8566d92219b02"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 120,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.6000000238418579,
+          -0.30000001192092896,
+          -0.8999999761581421
+        ],
+        "max": [
+          0.6000000238418579,
+          0.0,
+          0.8999999761581421
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 96,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.6000000238418579,
+          -0.30000001192092896,
+          -0.8999999761581421
+        ],
+        "max": [
+          0.6000000238418579,
+          0.0,
+          0.8999999761581421
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 72,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.6000000238418579,
+          -0.30000001192092896,
+          -0.8999999761581421
+        ],
+        "max": [
+          0.6000000238418579,
+          0.0,
+          0.8999999761581421
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/parts/part.v3.gear_foot.lod0.glb",
+      "bytes": 20888,
+      "sha256": "dfa681f208f0f4624aba38b3aa68fb93080204429a60fbc01e477bc6d51644e5"
+    },
+    {
+      "path": "assets/runtime/parts/part.v3.gear_foot.lod1.glb",
+      "bytes": 17576,
+      "sha256": "dd5aba8c585638437c2489f1c6550c4abaa82d526a70cc6295791c4fbaf13e89"
+    },
+    {
+      "path": "assets/runtime/parts/part.v3.gear_foot.lod2.glb",
+      "bytes": 14260,
+      "sha256": "f8d1a00678d8884abcc42dd4d13e78bbe55b5aa2dc15536a4893262f2da5be18"
+    },
+    {
+      "path": "assets/runtime/parts/part.v3.gear_foot_collision.glb",
+      "bytes": 1564,
+      "sha256": "c2175d788ec121f5c23403ee445165f670dc908da1b4aeb0b6e92e9b56147435"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/parts/part.v3.gear_foot.three_quarter.png",
+      "sha256": "192aa84dd50361cc99e410b91ba87276e83dea0cbcd132ad9a624346d464dc5e"
+    },
+    {
+      "path": "assets/previews/parts/part.v3.gear_foot.chase.png",
+      "sha256": "f797c7567bf5e728c4024e0c838f50fc3f7219152fef2d21c0e38e5bbb11b788"
+    },
+    {
+      "path": "assets/previews/parts/part.v3.gear_foot.top.png",
+      "sha256": "6d755397e0338e75a7a159972a87e7ba7c325e6abb5094aa79473609a38557f1"
+    },
+    {
+      "path": "assets/previews/parts/part.v3.gear_foot.side.png",
+      "sha256": "050b4715931330c313b58f84e83ea01495882159dffc287fc40cb55f10325bcf"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

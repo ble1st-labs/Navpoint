@@ -126,32 +126,32 @@ Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben
 | Rolle | Neuer Name (bisher) | `asset_id` | Größe | Übernimmt | Stand |
 |---|---|---|---|---|---|
 | Generalist | **Lotse** (Scout) | `ship.m2.scout` | S | 06 Spähpfeil | v3-Graybox |
-| Generalist | **Kompass** (Standard) | `ship.m2.standard` | S | | offen |
-| Generalist | **Meridian** (Allrounder) | `ship.concept.14.allrounder` | M | 10, 13 | offen |
-| Generalist | **Passat** (Küstenspeer) | `ship.concept.19.kuestenspeer` | M | 18, 20 | offen |
-| Generalist | **Horizont** (Dauerwache) | `ship.concept.15.dauerwache` | L | 16, 17, 29, 30 | offen |
-| Händler | **Depesche** (Kurier) | `ship.concept.09.kurier` | S | | offen |
-| Händler | **Kogge** (Kontor) | `ship.concept.08.kontor` | M | | offen |
+| Generalist | **Kompass** (Standard) | `ship.m2.standard` | S | | v3-Graybox |
+| Generalist | **Meridian** (Allrounder) | `ship.concept.14.allrounder` | M | 10, 13 | v3-Graybox |
+| Generalist | **Passat** (Küstenspeer) | `ship.concept.19.kuestenspeer` | M | 18, 20 | v3-Graybox |
+| Generalist | **Horizont** (Dauerwache) | `ship.concept.15.dauerwache` | L | 16, 17, 29, 30 | v3-Graybox |
+| Händler | **Depesche** (Kurier) | `ship.concept.09.kurier` | S | | v3-Graybox |
+| Händler | **Kogge** (Kontor) | `ship.concept.08.kontor` | M | | v3-Graybox |
 | Händler | **Holk** (Hauler) | `ship.m2.hauler` | L | | v3-Graybox |
-| Händler | **Galeone** (Karawane) | `ship.concept.07.karawane` | L | | offen |
-| Bergbau | **Maulwurf** (neu: Kleinschürfer) | `ship.concept.31.kleinschuerfer` | S | | offen |
+| Händler | **Galeone** (Karawane) | `ship.concept.07.karawane` | L | | v3-Graybox |
+| Bergbau | **Maulwurf** (neu: Kleinschürfer) | `ship.concept.31.kleinschuerfer` | S | | v3-Graybox |
 | Bergbau | **Dachs** (Schürfer) | `ship.concept.11.schuerfer` | M | 12 Gassammler als Variante | v3-Graybox |
-| Kampf | **Sperber** (Pfeil) | `ship.concept.05.pfeil` | S | 04 | offen |
-| Kampf | **Hornisse** (Glaskanne) | `ship.concept.21.glaskanne` | M | 22 als Variante | offen |
-| Kampf | **Seeadler** (Sturmgeleit) | `ship.concept.28.sturmgeleit` | XL | 27 | offen |
-| Kampf | **Horst** (Kronenträger) | `ship.concept.25.kronentraeger` | XXL | 26 | offen |
-| Industrie | **Amboss** (Werft) | `ship.concept.01.werft` | M | 02, 03 | offen |
-| Industrie | **Zisterne** (Tanker) | `ship.concept.24.tanker` | L | 23 | offen |
-| Passagier | **Schwalbe** (neu: Zubringer) | `ship.concept.32.zubringer` | S | | offen |
-| Passagier | **Kranich** (neu: Fähre) | `ship.concept.33.faehre` | M | | offen |
-| Passagier | **Albatros** (neu: Liner) | `ship.concept.34.liner` | L | | offen |
-| Dienst | **Storch** (neu: Rettungsschiff) | `ship.concept.35.rettung` | S | | offen |
-| Dienst | **Biber** (neu: Schlepper) | `ship.concept.36.schlepper` | M | | offen |
-| Dienst | **Habicht** (neu: Patrouillenboot) | `ship.concept.37.patrouille` | S | | offen |
+| Kampf | **Sperber** (Pfeil) | `ship.concept.05.pfeil` | S | 04 | v3-Graybox |
+| Kampf | **Hornisse** (Glaskanne) | `ship.concept.21.glaskanne` | M | 22 als Variante | v3-Graybox |
+| Kampf | **Seeadler** (Sturmgeleit) | `ship.concept.28.sturmgeleit` | XL | 27 | v3-Graybox |
+| Kampf | **Horst** (Kronenträger) | `ship.concept.25.kronentraeger` | XXL | 26 | v3-Graybox |
+| Industrie | **Amboss** (Werft) | `ship.concept.01.werft` | M | 02, 03 | v3-Graybox |
+| Industrie | **Zisterne** (Tanker) | `ship.concept.24.tanker` | L | 23 | v3-Graybox |
+| Passagier | **Schwalbe** (neu: Zubringer) | `ship.concept.32.zubringer` | S | | v3-Graybox |
+| Passagier | **Kranich** (neu: Fähre) | `ship.concept.33.faehre` | M | | v3-Graybox |
+| Passagier | **Albatros** (neu: Liner) | `ship.concept.34.liner` | L | | v3-Graybox |
+| Dienst | **Storch** (neu: Rettungsschiff) | `ship.concept.35.rettung` | S | | v3-Graybox |
+| Dienst | **Biber** (neu: Schlepper) | `ship.concept.36.schlepper` | M | | v3-Graybox |
+| Dienst | **Habicht** (neu: Patrouillenboot) | `ship.concept.37.patrouille` | S | | v3-Graybox |
 
-Reihenfolge: erst die Abnahme von Lotse, Dachs und Holk aus der Verfolgerkamera auf dem Zielgerät, dann die übrigen S- und M-Schiffe, L bis XXL zuletzt. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge.
+Alle 23 Schiffe sind als v3-Graybox gebaut. Offen ist die Abnahme aus der Verfolgerkamera auf dem Zielgerät. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge; die sieben neuen Schiffe (31–37) zeigt der Modellviewer ohne Katalogeintrag.
 
-Modelle, Turmpositionen, Container und Docks der noch nicht gebauten Schiffe: [Schiffsmodelle](docs/ship-models.md).
+Modelle, Turmpositionen, Container, Docks, Buchten, Drohnen und Fahrwerk: [Schiffsmodelle](docs/ship-models.md).
 
 ### 3.2 Rundumschutz: 360°-Schilde, gestaffelte Turm-Kurve und No-Fire-Selbstschutz
 
