@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.37.patrouille.blend",
-    "sha256": "12e691f8b6bcb71cc4bfcb9c36933a2b8241331aab17d4b90b5082e50e9f25c4"
+    "sha256": "ae2853427a18645e62c559778b50af22b8155edf3148d2ba56fe69d7a257bf68"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 2224,
+      "triangles": 2130,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -25,7 +25,7 @@
         "min": [
           -12.449999809265137,
           -2.640000104904175,
-          -15.0
+          -15.24000072479248
         ],
         "max": [
           12.449999809265137,
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 1672,
+      "triangles": 1546,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -45,7 +45,7 @@
         "min": [
           -12.449999809265137,
           -2.640000104904175,
-          -15.0
+          -15.24000072479248
         ],
         "max": [
           12.449999809265137,
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 692,
+      "triangles": 668,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -64,7 +64,7 @@
         "min": [
           -12.199999809265137,
           -2.640000104904175,
-          -15.0
+          -15.24000072479248
         ],
         "max": [
           12.199999809265137,
@@ -77,18 +77,18 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.37.patrouille.lod0.glb",
-      "bytes": 309936,
-      "sha256": "e05c9553b57aa1b71887eb1b593f98c3a243a14f399e11a2e26c6d9c161c28f6"
+      "bytes": 297256,
+      "sha256": "6c20981f0e3357a4fc8f1fa363fcbcd1e6b3d9c2da2fb7ba7ab7b54123c43021"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.37.patrouille.lod1.glb",
-      "bytes": 234912,
-      "sha256": "81b590f6854b692c38f15ca22da5a337e2995aa1c5a36dd40ce73db2525ec76f"
+      "bytes": 217812,
+      "sha256": "c18c05d968ca3d262042b1cc60db34d87c5da30cd34899ae79a5b314c373dce2"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.37.patrouille.lod2.glb",
-      "bytes": 100104,
-      "sha256": "9206370f4e29f54df679e3795d10e872618318990023574824ff86516714d616"
+      "bytes": 96808,
+      "sha256": "1e55df9631a3e6fa32878b9be6d2fcdfabb7b4c895f8f21e6265f1bfef30daac"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.37.patrouille_collision.glb",
@@ -99,19 +99,19 @@
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.concept.37.patrouille.three_quarter.png",
-      "sha256": "3669e26724cf46cf80cf6dbd7c8fb1e0a4d05a514c30cecdb279b200c847f426"
+      "sha256": "4f2ec2131c300b3dc913edcf7124e0acab38187a28c88f58dd54148bb1beff8c"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.37.patrouille.chase.png",
-      "sha256": "595fd2eeee0ca7d2e8633109a7d7deaf7c8287259202241396d883fdcc86787b"
+      "sha256": "1bf38b0627d986ccef8a9c3436dead33fe4d1d0654af5d644e0d4e562a53696d"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.37.patrouille.top.png",
-      "sha256": "22de11c0bf9498f76579d1db713d1e883747df9c210258a750fd88138ae9543f"
+      "sha256": "fafd16528705d4763af1e995e633719184a5789384946046f3875a08c7e3a46e"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.37.patrouille.side.png",
-      "sha256": "0731632c73bc9e22af615e8f3161e5f12beef4deebb9b963eca1a61a469823f6"
+      "sha256": "53867a739c60382d6b2d492493090922d632f7c1058f8a2b63777439f929ae42"
     }
   ],
   "verification": {

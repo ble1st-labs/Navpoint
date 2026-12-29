@@ -1,5 +1,5 @@
-//! Rettungskapseln als eigene Assets (design.md §4.7).  Beim Scout ist das
-//! Cockpit die Kapsel; größere Schiffe tragen separate Kapseln.  Nach einem
+//! Rettungskapseln als eigene Assets (design.md §4.7).  Bei den kleinen
+//! Schiffen ist das Cockpit die Kapsel; größere tragen separate Kapseln.  Nach einem
 //! Ausstoß in der Simulation bleibt der Rumpf als reines Darstellungs-Wrack
 //! stehen.  Im Modellviewer lösen Knöpfe den Auswurf ohne Simulation aus.
 
@@ -16,7 +16,7 @@ use crate::model_catalog::{CatalogModelRoot, GeometryParameters, catalog_entries
 use crate::models::CapsuleVisual;
 use crate::projectors::ProjectorFixture;
 use crate::scout_asset::ScoutRuntimeAttached;
-use crate::ship_layouts::{ViewerShip, layout, shown_asset_id};
+use crate::ship_layouts::{Cockpit, ViewerShip, layout, shown_asset_id};
 use crate::thrusters::{Thrusting, drift_progress};
 
 const COCKPIT: &str = "scout_capsule/utility.escape_capsule.scout.lod0.glb";
@@ -35,18 +35,50 @@ pub(crate) struct CapsuleSlot {
     /// Roll around the ship axis for capsules that lie against a side wall.
     pub(crate) roll: f32,
     pub(crate) direction: Vec3,
+    /// The ship's cockpit, not a capsule in a berth.
+    cockpit: bool,
+    /// Separation and brake jets relative to the anchor, and their puff size.
+    nozzles: [Vec3; 2],
+    brakes: [Vec3; 2],
+    size: f32,
 }
 
-const fn slot(path: &'static str, anchor: Vec3, roll: f32, direction: Vec3) -> CapsuleSlot {
+/// The Lotse's cockpit or a medium or large capsule; the jets mirror the
+/// builder functions.
+fn slot(path: &'static str, anchor: Vec3, roll: f32, direction: Vec3) -> CapsuleSlot {
+    let pair = |x: f32, y: f32, z: f32| [Vec3::new(-x, y, z), Vec3::new(x, y, z)];
+    let along = |y: f32, z: f32| [Vec3::new(0.0, y, -z), Vec3::new(0.0, y, z)];
+    let (nozzles, brakes, size) = match path {
+        COCKPIT => (pair(0.5, -1.45, 1.5), pair(1.1, 0.75, 0.3), 0.35),
+        MEDIUM => (along(-1.05, 1.6), pair(1.02, 0.98, 1.58), 0.55),
+        _ => (along(-1.5, 2.45), pair(1.55, 1.43, 2.45), 0.8),
+    };
     CapsuleSlot {
         path,
         anchor,
         roll,
         direction,
+        cockpit: path == COCKPIT,
+        nozzles,
+        brakes,
+        size,
     }
 }
 
-/// Capsules of a ship: the Lotse's cockpit, else the capsule berths of its
+fn cockpit_slot(cockpit: &Cockpit) -> CapsuleSlot {
+    CapsuleSlot {
+        path: cockpit.model,
+        anchor: cockpit.anchor,
+        roll: 0.0,
+        direction: Vec3::Y,
+        cockpit: true,
+        nozzles: cockpit.nozzles,
+        brakes: cockpit.brakes,
+        size: cockpit.size,
+    }
+}
+
+/// Capsules of a ship: its cockpit, else the capsule berths of its
 /// layout.  Unbuilt catalog ships get dorsal placeholders sized by length.
 pub(crate) fn capsule_slots(asset_id: &str) -> Vec<CapsuleSlot> {
     if asset_id == "ship.m2.scout" {
@@ -55,6 +87,9 @@ pub(crate) fn capsule_slots(asset_id: &str) -> Vec<CapsuleSlot> {
     let Some(ship) = layout(asset_id) else {
         return placeholder_slots(asset_id);
     };
+    if let Some(cockpit) = &ship.cockpit {
+        return vec![cockpit_slot(cockpit)];
+    }
     ship.capsules
         .iter()
         .map(|berth| {
@@ -74,7 +109,7 @@ pub(crate) fn capsule_slots(asset_id: &str) -> Vec<CapsuleSlot> {
 pub(crate) fn capsule_noun(asset_id: &str) -> Option<&'static str> {
     match capsule_slots(asset_id).as_slice() {
         [] => None,
-        [only] if only.path == COCKPIT => Some("Cockpit"),
+        [only] if only.cockpit => Some("Cockpit"),
         [_] => Some("Kapsel"),
         _ => Some("Kapseln"),
     }
@@ -104,29 +139,10 @@ fn placeholder_slots(asset_id: &str) -> Vec<CapsuleSlot> {
         .collect()
 }
 
-/// Thruster exits under the capsule; mirrors the builder functions.
+/// Thruster exits under the capsule.
 fn thrusting(capsule: &CapsuleSlot) -> Thrusting {
-    let (nozzles, size) = match capsule.path {
-        COCKPIT => (
-            [Vec3::new(-0.5, -1.45, 1.5), Vec3::new(0.5, -1.45, 1.5)],
-            0.35,
-        ),
-        MEDIUM => (
-            [Vec3::new(0.0, -1.05, -1.6), Vec3::new(0.0, -1.05, 1.6)],
-            0.55,
-        ),
-        _ => (
-            [Vec3::new(0.0, -1.5, -2.45), Vec3::new(0.0, -1.5, 2.45)],
-            0.8,
-        ),
-    };
     let exhaust = Quat::from_rotation_z(-capsule.roll) * -capsule.direction;
-    let brake = match capsule.path {
-        COCKPIT => [Vec3::new(-1.1, 0.75, 0.3), Vec3::new(1.1, 0.75, 0.3)],
-        MEDIUM => [Vec3::new(-1.02, 0.98, 1.58), Vec3::new(1.02, 0.98, 1.58)],
-        _ => [Vec3::new(-1.55, 1.43, 2.45), Vec3::new(1.55, 1.43, 2.45)],
-    };
-    Thrusting::new(nozzles, brake, exhaust, size)
+    Thrusting::new(capsule.nozzles, capsule.brakes, exhaust, capsule.size)
 }
 
 /// Marks a ship whose capsules have been spawned.
@@ -153,7 +169,7 @@ impl Launched {
 }
 
 fn viewer_target(capsule: &CapsuleSlot) -> Vec3 {
-    let travel = if capsule.path == COCKPIT {
+    let travel = if capsule.cockpit {
         COCKPIT_TRAVEL
     } else {
         CAPSULE_TRAVEL
@@ -379,7 +395,19 @@ mod tests {
             assert!(capsule_noun(ship.asset_id).is_some(), "{}", ship.asset_id);
         }
         assert_eq!(capsule_noun("ship.m2.scout"), Some("Cockpit"));
-        assert_eq!(capsule_noun("ship.concept.09.kurier"), Some("Kapsel"));
+        for small in [
+            "ship.m2.standard",
+            "ship.concept.05.pfeil",
+            "ship.concept.09.kurier",
+            "ship.concept.21.glaskanne",
+            "ship.concept.31.kleinschuerfer",
+            "ship.concept.32.zubringer",
+            "ship.concept.35.rettung",
+            "ship.concept.37.patrouille",
+        ] {
+            assert_eq!(capsule_noun(small), Some("Cockpit"), "{small}");
+        }
+        assert_eq!(capsule_noun("ship.concept.36.schlepper"), Some("Kapsel"));
         assert_eq!(capsule_slots("ship.concept.25.kronentraeger").len(), 8);
     }
 

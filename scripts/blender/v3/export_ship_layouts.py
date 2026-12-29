@@ -220,7 +220,7 @@ def read_ships():
             continue
         recorder = Recorder()
         module.build(recorder)
-        ships.append({"id": module.ASSET_ID, "class": module.CLASS, "folder": module.GROUP,
+        ships.append({"id": module.ASSET_ID, "stem": path.stem, "class": module.CLASS, "folder": module.GROUP,
                       "layout": module.LAYOUT, "rcs": recorder.thrusters, "mains": main_engines(recorder.mains),
                       "built": False})
     retrofit = importlib.import_module("ships.retrofit")
@@ -230,9 +230,36 @@ def read_ships():
                       "layout": retrofit.LAYOUTS[key], "rcs": None, "mains": [], "built": True})
     ships.sort(key=lambda ship: ship["id"])
     for ship in ships:
-        manifest = json.loads((MANIFESTS / f"{ship['id']}.asset.json").read_text(encoding="utf-8"))
-        ship["bounds"] = manifest["lods"]["LOD0"]["bounds"]
+        ship["bounds"] = lod0_bounds(ship["id"])
+        cockpit = ship["layout"].get("cockpit")
+        if cockpit:  # the docked cockpit belongs to the ship's size
+            part = lod0_bounds(f"utility.escape_capsule.{ship['stem']}")
+            ship["bounds"] = {
+                "min": [min(a, b + o) for a, b, o in zip(ship["bounds"]["min"], part["min"], cockpit["at"])],
+                "max": [max(a, b + o) for a, b, o in zip(ship["bounds"]["max"], part["max"], cockpit["at"])],
+            }
     return ships
+
+
+def lod0_bounds(asset_id):
+    manifest = json.loads((MANIFESTS / f"{asset_id}.asset.json").read_text(encoding="utf-8"))
+    return manifest["lods"]["LOD0"]["bounds"]
+
+
+def cockpit_entry(ship):
+    """Model, place and jets of a cockpit that is the escape capsule; the jets
+    are relative to the cockpit's own origin."""
+    spec = ship["layout"].get("cockpit")
+    if not spec:
+        return "None"
+    local = lambda points: ", ".join(vec3([p - o for p, o in zip(point, spec["at"])]) for point in points)
+    return (f"Some(Cockpit {{\n"
+            f"            model: \"escape_capsules/utility.escape_capsule.{ship['stem']}.lod0.glb\",\n"
+            f"            anchor: {vec3(spec['at'])},\n"
+            f"            nozzles: [{local(spec['nozzles'])}],\n"
+            f"            brakes: [{local(spec['brakes'])}],\n"
+            f"            size: {number(spec['size'])},\n"
+            f"        }})")
 
 
 def layout_entry(ship):
@@ -271,6 +298,7 @@ def layout_entry(ship):
             f"        bays: {lines_of(bays, 8)},\n"
             f"        containers: {lines_of(containers, 8)},\n"
             f"        capsules: {lines_of(capsules, 8)},\n"
+            f"        cockpit: {cockpit_entry(ship)},\n"
             f"        rcs: {rcs},\n"
             f"        mains: {slice_of([vec3(p) for p in ship['mains']])},\n"
             f"    }},\n")
@@ -301,7 +329,7 @@ def main():
             "use bevy::math::{Quat, Vec3};\n\n"
             "use crate::fleet_manifest_data::{FleetHardpointMount, FleetShipAssetSpec};\n"
             "use crate::ship_layouts::{\n"
-            "    Bay, CapsuleBerth, ContainerBerth, DroneHatch, DroneKind, Rcs, ShipLayout,\n};\n\n"
+            "    Bay, CapsuleBerth, Cockpit, ContainerBerth, DroneHatch, DroneKind, Rcs, ShipLayout,\n};\n\n"
             "/// Every v3 ship, sorted by asset id.\n"
             "#[rustfmt::skip]\n"
             "pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[\n"

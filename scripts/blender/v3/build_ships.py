@@ -748,6 +748,40 @@ def module_entry(stem):
     return (module.ASSET_ID, module.GROUP, module.ACCENT, builder, None)
 
 
+def cockpit_of(stem: str):
+    """Cockpit capsule of a ship module, or None."""
+    return importlib.import_module(f"ships.{stem}").LAYOUT.get("cockpit")
+
+
+# Ships whose cockpit is their escape capsule: a second model each.
+COCKPITS = {f"capsule_{stem}": stem for stem in SHIP_MODULES if cockpit_of(stem)}
+
+
+def split_cockpit(ship: Ship, spec, keep: str):
+    """Keep the hull or the cockpit of a finished module; the latter moves to
+    its own origin and gets its jets and a box collision."""
+    from ships import common
+
+    for lod in LODS:
+        ship.lod = lod
+        common.split(ship, spec, keep)
+        if keep == "cockpit":
+            common.cockpit_jets(ship, spec)
+    if keep != "cockpit":
+        return
+    bpy.context.view_layer.update()
+    shift = Matrix.Translation(-Vector(spec["at"]))
+    for lod in LODS:
+        for obj in ship.collections[lod].objects:
+            obj.data.transform(shift)
+    for obj in list(ship.collections["COLLISION"].objects):
+        bpy.data.objects.remove(obj)
+    points = [v.co for obj in ship.collections["LOD0"].objects for v in obj.data.vertices]
+    low = [min(p[i] for p in points) for i in range(3)]
+    high = [max(p[i] for p in points) for i in range(3)]
+    ship.collision([(tuple((a + b) / 2 for a, b in zip(low, high)), tuple(b - a for a, b in zip(low, high)))])
+
+
 def check_module(ship: Ship, stem: str):
     """Sizes, bays, landing gear and triangle budgets of a ship module."""
     from ships import common
@@ -919,8 +953,12 @@ def check_budget(ship: Ship, stem: str):
 
 
 def build(key: str, previews=True):
+    stem = COCKPITS.get(key, key)
     if key in STATION_MODULES:
         entry = station_entry(STATION_MODULES[key])
+    elif key in COCKPITS:
+        _, _, accent, builder, _ = module_entry(stem)
+        entry = (f"utility.escape_capsule.{stem}", "escape_capsules", accent, builder, None)
     else:
         entry = module_entry(key) if key in SHIP_MODULES else SHIPS[key]
     asset_id, group, accent, builder, symbol = entry
@@ -938,8 +976,11 @@ def build(key: str, previews=True):
         bpy.data.objects.remove(obj)
     if key in STATION_MODULES:
         check_budget(ship, STATION_MODULES[key])
-    if key in SHIP_MODULES:
-        check_module(ship, key)
+    if stem in SHIP_MODULES:
+        check_module(ship, stem)
+        spec = cockpit_of(stem)
+        if spec:
+            split_cockpit(ship, spec, "cockpit" if key in COCKPITS else "hull")
 
     folder = ROOT / "assets"
     source = folder / "blender" / group / f"{asset_id}.blend"
@@ -995,6 +1036,8 @@ def build(key: str, previews=True):
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("NP3", asset_id, {lod: lods[lod]["triangles"] for lod in LODS})
+    if key in SHIP_MODULES and cockpit_of(key):
+        build(f"capsule_{key}", previews)
 
 
 def merge():
@@ -1010,7 +1053,7 @@ def merge():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--ship", choices=[*SHIPS, *STATION_MODULES, *SHIP_MODULES])
+    parser.add_argument("--ship", choices=[*SHIPS, *STATION_MODULES, *SHIP_MODULES, *COCKPITS])
     parser.add_argument("--merge", action="store_true")
     parser.add_argument("--trim", action="store_true", help="only write the shared trim texture")
     parser.add_argument("--no-previews", action="store_true")

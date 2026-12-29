@@ -11,7 +11,8 @@
 - **Mulden:** Container, Rettungskapseln und Drohnen sitzen in echten Aussparungen des Rumpfs. Die Modelle enthalten nur die Mulden; Container, Kapseln, Klappen, Fahrwerk und Tore zeichnet das Spiel.
 - **Platz für Innereien:** Neben Buchten und Mulden bleibt Rumpfvolumen für Reaktor, Tanks und Decks.
 - **Ab Klasse M** wird außen am Dockarm angedockt.
-- **Projektoren:** Jedes Schiff hat mindestens einen Traktorstrahl. Die Modelle der neuen Schiffe tragen die bündigen Fassungen; sie öffnen sich noch nicht.
+- **Projektoren:** Jedes Schiff hat mindestens einen Traktorstrahl. Die Modelle der 19 neuen Schiffe tragen bündige Fassungen in alle sechs Richtungen (oben, unten, beide Seiten, Bug, Heck), sichtbar in LOD0 und LOD1; sie öffnen sich noch nicht. Die Positionen des Kompass stammen aus `assets/container_rigs.json`.
+- **Cockpit als Rettungskapsel:** Bei Kompass, Depesche, Sperber, Hornisse, Maulwurf, Schwalbe, Storch und Habicht ist die Cockpitsektion die Kapsel. `LAYOUT["cockpit"]` beschreibt sie als Seitenprofil `(z, y)` mit halber Breite, Ursprung und Düsen; der Bau schneidet sie aus dem fertigen Rumpf und erzeugt `utility.escape_capsule.<modul>` (`--ship <modul>` baut beide, `--ship capsule_<modul>` nur die Kapsel). Angedockt ergeben beide Teile das unveränderte Schiff. Die Schnittflächen sind dunkle Schotts, die angedockt im jeweils anderen Teil liegen.
 
 ## Buchten, Drohnen und Fahrwerk
 
@@ -29,7 +30,7 @@ Jede Bucht misst innen `36 × 16 × 70 u` und fasst jedes Schiff mit Fahrwerk, a
 | Galeone | 1 | Deck, in den Rumpf eingelassen | wie oben | wie oben |
 | Zisterne | 1 | Deck | wie oben | wie oben |
 | Seeadler | 4 | Flanke | 2 Hälften, nach unten und oben | waagerecht zur Seite, Bug voran |
-| Horst | 8 | Flanke, in zwei Ebenen | wie oben | wie oben |
+| Horst | 8 | Flanke, in einer Ebene (4 je Seite) | wie oben | wie oben |
 
 ### Drohnen
 
@@ -68,7 +69,7 @@ Ausfahrbar an allen Schiffen der Klasse S (Lotse, Kompass, Depesche, Maulwurf, S
 | Fahrwerk ausfahren / einfahren | `G` | mit Fahrwerk |
 | Scout starten / andocken | – | Träger und Amboss |
 | Container abdocken / andocken | – | mit Containerplätzen |
-| Kapseln auswerfen | – | mit Kapselplätzen |
+| Cockpit / Kapsel(n) auswerfen | – | alle Schiffe |
 
 ## Übersicht
 
@@ -76,19 +77,19 @@ Die ASCII-Draufsichten weiter unten zeigen den ersten Entwurf. Längen, Containe
 
 | Schiff | Klasse | Länge | F | T | M | U | Container | Strahlen | Rettung | Dock |
 |---|---|---:|---:|---:|---:|---:|---|---:|---|---|
-| Kompass | S | 32 | 0 | 1 | 0 | 0 | 2 × 30 | 1 | 1 × mittel | Bucht |
-| Depesche | S | 28 | 0 | 1 | 0 | 1 | 1 × 30 | 1 | 1 × mittel | Bucht |
-| Maulwurf | S | 31 | 1 | 1 | 0 | 1 | 1 × 30 | 1 | 1 × mittel | Bucht |
-| Sperber | S | 27 | 2 | 0 | 0 | 0 | 1 × 30 | 1 | 1 × mittel | Bucht |
+| Kompass | S | 32 | 0 | 1 | 0 | 0 | 2 × 30 | 1 | Cockpit | Bucht |
+| Depesche | S | 28 | 0 | 1 | 0 | 1 | 1 × 30 | 1 | Cockpit | Bucht |
+| Maulwurf | S | 31 | 1 | 1 | 0 | 1 | 1 × 30 | 1 | Cockpit | Bucht |
+| Sperber | S | 27 | 2 | 0 | 0 | 0 | 1 × 30 | 1 | Cockpit | Bucht |
 | Passat | M | 64 | 2 | 2 | 0 | 1 | 2 × 30 | 1 | 2 × mittel | Arm |
-| Hornisse | M | 54 | 4 | 1 | 2 | 0 | 1 × 30 | 1 | 2 × mittel | Arm |
+| Hornisse | M | 54 | 4 | 1 | 2 | 0 | 1 × 30 | 1 | Cockpit (8) | Arm |
 | Meridian | M | 98 | 1 | 2 | 0 | 3 | 2 × 100 | 2 | 2 × mittel | Arm |
 | Kogge | M | 97 | 0 | 2 | 0 | 2 | 4 × 100 | 2 | 2 × mittel | Arm |
 | Horizont | L | 214 | 2 | 5 | 0 | 3 | 2 × 100 | 3 | 4 × groß | Arm |
 | Galeone | L | 182 | 0 | 4 | 0 | 6 | 10 × 100 | 4 | 4 × groß | Arm |
 | Zisterne | L | 204 | 0 | 4 | 0 | 4 | 4 × 30 | 2 | 4 × groß | Arm |
 | Seeadler | XL | 244 | 4 | 6 | 2 | 2 | 2 × 100 | 3 | 6 × groß | Arm |
-| Horst | XXL | 268 | 0 | 8 | 0 | 8 | 4 × 100 | 4 | 8 × groß | Arm |
+| Horst | XXL | 385 | 0 | 8 | 0 | 8 | 4 × 100 | 4 | 8 × groß | Arm |
 
 ## Generalisten
 
@@ -233,17 +234,17 @@ Schlanker Rumpf ohne Ausleger; vier Geschützläufe und die Raketenbehälter lie
 ### Horst (`ship.concept.25.kronentraeger`)
 
 ```text
-         [T]        [T]        [T]        [T]
-       ┌──────────────────────────────────────┬────┐
-    <──┤  ═════════════ Flugdeck ═════════    │▓▓▓▓├═══  Insel
-       │  (U) (U) (U) (U)    (U) (U) (U) (U)  │    │
-       └──────────────────────────────────────┴────┘
-         [T]        [T]        [T]        [T]
+          [T]           [T]           [T]           [T]
+      ╱─┬──────────────────────────────────────────────┬─╲
+   <──   ═════════════════ Flugdeck ═══════════  Insel    ═══
+      ╲─┴──────────────────────────────────────────────┴─╱
+          [T]           [T]           [T]           [T]
 ```
 
 - **Rolle:** Träger.
 - **Funktionen:** Jäger starten und bergen, reparieren, versorgen.
-- **Türme (8 × S, Punktabwehr):** `(±40, −90)`, `(±40, −35)`, `(±40, 25)`, `(±40, 85)`
+- **Form:** Lang und flach (385 × 80 × 32 u ohne Aufbauten), gegabelter spitzer Bug um den Startschlitz, je vier Flankenbuchten in einer Ebene. Die Flanken bleiben über die ganze Höhe eben, damit die Torhälften fahren können; zwei gegenüberliegende Buchten (je 36 u tief) legen die Breite fest.
+- **Türme (8 × S, Punktabwehr):** `(±32, −108)`, `(±32, −36)`, `(±32, 36)`, `(±32, 108)`
 
 ## Industrie
 
@@ -267,12 +268,12 @@ Schlanker Rumpf ohne Ausleger; vier Geschützläufe und die Raketenbehälter lie
 
 | Schiff | `asset_id` | Klasse | Länge | Besatzung + Passagiere | F | T | M | U | Container | Strahlen | Rettung | Dock |
 |---|---|---|---:|---|---:|---:|---:|---:|---|---:|---|---|
-| Schwalbe | `ship.concept.32.zubringer` | S | 30 | 1 + 6 | 0 | 1 | 0 | 0 | – | 1 | 1 × mittel | Bucht |
+| Schwalbe | `ship.concept.32.zubringer` | S | 30 | 1 + 6 | 0 | 1 | 0 | 0 | – | 1 | Cockpit | Bucht |
 | Kranich | `ship.concept.33.faehre` | M | 90 | 4 + 60 | 0 | 2 | 0 | 1 | 1 × 30 | 1 | 4 × groß | Arm |
 | Albatros | `ship.concept.34.liner` | L | 190 | 16 + 144 | 0 | 4 | 0 | 2 | 2 × 100 | 2 | 10 × groß | Arm |
-| Storch | `ship.concept.35.rettung` | S | 32 | 2 + 4 | 0 | 1 | 0 | 1 | – | 2 | 1 × mittel | Bucht |
-| Biber | `ship.concept.36.schlepper` | M | 60 | 3 + 2 | 0 | 2 | 0 | 2 | – | 4 | 1 × mittel | Arm |
-| Habicht | `ship.concept.37.patrouille` | S | 30 | 2 + 2 | 2 | 1 | 0 | 0 | – | 1 | 1 × mittel | Bucht |
+| Storch | `ship.concept.35.rettung` | S | 32 | 2 + 4 | 0 | 1 | 0 | 1 | – | 2 | Cockpit | Bucht |
+| Biber | `ship.concept.36.schlepper` | M | 60 | 3 + 2 | 0 | 2 | 0 | 2 | – | 4 | 1 × mittel, bündig unter Luke | Arm |
+| Habicht | `ship.concept.37.patrouille` | S | 30 | 2 + 2 | 2 | 1 | 0 | 0 | – | 1 | Cockpit | Bucht |
 
 ### Schwalbe
 
@@ -284,7 +285,7 @@ Schlanker Rumpf ohne Ausleger; vier Geschützläufe und die Raketenbehälter lie
 
 - **Rolle:** Zubringer.
 - **Funktionen:** Kleine Gruppen und VIPs zwischen nahen Stationen.
-- **Turm (1 × S):** `(0, 4)`
+- **Turm (1 × S):** `(0, 3,6)`
 
 ### Kranich
 

@@ -37,6 +37,9 @@ const DOOR_SECONDS: f32 = 3.0;
 const CLAMP_SECONDS: f32 = 2.0;
 /// Doors a dock can have.
 pub const MAX_DOORS: usize = 8;
+/// So many fixed berths keep their index below those of the quays: the two
+/// lanes which every gate station had before it got one gate per two bays.
+const BERTHS_BEFORE_QUAYS: usize = 2;
 
 /// One place to dock, in the coordinates of its dock.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -215,24 +218,54 @@ impl DockKind {
         })
     }
 
-    /// The fixed berths.  Those at quays depend on the ship and are not listed.
+    /// The fixed berths, bay by bay.  Those at quays depend on the ship and are
+    /// not listed.  Their position here is not their berth index, see
+    /// [`DockKind::fixed_index`].
     pub fn berths(self) -> &'static [Berth] {
         self.spec().berths
     }
 
-    /// Berth indices of this dock: the fixed berths first, then one per quay.
+    /// Number of berth indices of this dock: two fixed berths, one per quay,
+    /// then the other fixed berths.  The index is part of the save format.
     pub fn berth_slots(self) -> usize {
         self.spec().berths.len() + self.spec().quays.len()
+    }
+
+    /// Berth index of fixed berth `number` of [`DockKind::berths`].
+    pub fn fixed_index(self, number: usize) -> usize {
+        if number < BERTHS_BEFORE_QUAYS {
+            number
+        } else {
+            number + self.spec().quays.len()
+        }
+    }
+
+    /// Berth index of quay `number`.
+    pub fn quay_index(self, number: usize) -> usize {
+        self.spec().berths.len().min(BERTHS_BEFORE_QUAYS) + number
+    }
+
+    /// The quay behind berth index `index`, if it is one.
+    pub fn quay_number(self, index: usize) -> Option<usize> {
+        index
+            .checked_sub(self.quay_index(0))
+            .filter(|&number| number < self.spec().quays.len())
     }
 
     /// Berth `index` as a ship of `class` uses it; `None` if it is not for
     /// that class.  Those at quays are computed from the size of the ship.
     pub fn berth(self, index: usize, class: ShipClassId) -> Option<Berth> {
         let spec = self.spec();
-        match spec.berths.get(index) {
-            Some(berth) => (berth.class == class).then_some(*berth),
-            None => spec.quays.get(index - spec.berths.len())?.berth(class),
+        if let Some(number) = self.quay_number(index) {
+            return spec.quays[number].berth(class);
         }
+        let number = if index < self.quay_index(0) {
+            index
+        } else {
+            index - spec.quays.len()
+        };
+        let berth = spec.berths.get(number)?;
+        (berth.class == class).then_some(*berth)
     }
 
     pub fn name(self) -> &'static str {

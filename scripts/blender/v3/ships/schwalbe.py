@@ -1,5 +1,6 @@
 """Schwalbe (31 u): shuttle with a roomy cabin, sickle wings, two slim engines
-and a forked tail.  Container in the belly, rescue capsule in the aft deck."""
+and a forked tail.  The forward cabin with the cockpit is the escape capsule for
+seven; container and turret sit behind it."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.32.zubringer"
@@ -9,27 +10,33 @@ ACCENT = "#D4A93A"
 CLASS = "S"
 
 BELLY, DECK = -2.2, 3.0
-BERTH = (0.0, -0.6, -3.2)
-CAPSULE = (0.0, 1.8, 4.6)
+BERTH = (0.0, -0.6, 5.6)
 
 LAYOUT = {
-    "turrets": [(0.0, DECK, -2.2)],
+    "turrets": [(0.0, DECK, 3.6)],
     "projectors": [
-        {"at": (0.0, BELLY, 7.2), "facing": (0, -1, 0), "radius": 0.55},
-        {"at": (-4.0, -0.2, -6.3), "facing": (-1, 0, 0), "radius": 0.4},
-        {"at": (4.0, -0.2, -6.3), "facing": (1, 0, 0), "radius": 0.4},
+        {"at": (0.0, BELLY, -4.0), "facing": (0, -1, 0), "radius": 0.55},
+        {"at": (-4.0, -0.45, -6.3), "facing": (-1, 0, 0), "radius": 0.4},
+        {"at": (4.0, -0.45, -6.3), "facing": (1, 0, 0), "radius": 0.4},
         {"at": (0.0, 0.4, 12.5), "facing": (0, 0, 1), "radius": 0.5},
+        {"at": (0.0, DECK, 7.0), "facing": (0, 1, 0), "radius": 0.5},
+        {"at": (0.0, -0.3, -14.5), "facing": (0, 0, -1), "radius": 0.3},
     ],
-    "gear": [(0.0, -2.15, -9.6), (-2.3, BELLY, 4.0), (2.3, BELLY, 4.0)],
+    "gear": [(0.0, -2.15, -9.6), (-3.0, BELLY, 4.0), (3.0, BELLY, 4.0)],
     "ground": -3.1,
     "containers": [{"centre": BERTH, "size": (4.0, 3.6, 8.0), "out": (0, -1, 0), "face": BELLY}],
-    "capsules": [{"size": "medium", "centre": CAPSULE, "out": (0, 1, 0), "face": DECK}],
+    "cockpit": {
+        "profile": [(-15.0, 0.25), (1.2, 0.25), (1.2, 6.0), (-15.0, 6.0)],
+        "half": 4.5, "at": (0.0, 1.8, -6.0), "size": 0.55,
+        "nozzles": [(-2.2, 0.1, -1.0), (2.2, 0.1, -1.0)],
+        "brakes": [(-2.6, 0.1, -7.0), (2.6, 0.1, -7.0)],
+    },
 }
 
 
 def build(s):
     detail = s.lod == "LOD0"
-    hull = [(-14.5, 0.3, -0.5, 0.2, 0.1), (-11.0, 2.9, -2.1, 1.8, 0.7), (-7.8, 4.0, BELLY, DECK, 1.0),
+    hull = [(-14.5, 0.55, -0.75, 0.2, 0.12), (-11.0, 2.9, -2.1, 1.8, 0.7), (-7.8, 4.0, BELLY, DECK, 1.0),
             (9.0, 4.0, BELLY, DECK, 1.0), (12.5, 2.0, -1.2, 2.0, 0.6)]
     far = s.lod == "LOD2"
     s.loft("Cabin", [hull[0], hull[2], hull[3], hull[4]] if far else hull)
@@ -62,18 +69,18 @@ def build(s):
         s.loft("Fin", [(8.8, 0.18, 2.4, 3.1, 0.04), (11.4, 0.22, 1.6, 5.0, 0.05), (12.9, 0.12, 3.4, 4.8, 0.04)],
                "accent")
     if s.lod != "LOD2":
-        s.rcs((3.3, 0.0, -10.0), (7.2, 0.1, 8.4), 0.45)
+        s.rcs((3.3, -0.45, -10.0), (7.2, 0.1, 8.4), 0.45)
         # Golden cheat line under the passenger windows: one thin strip per side
         # following the cabin taper (a solid across the cabin would share the
         # walls of the recesses).  It ends short of the stern cap.
         for side in (-1, 1):
             s.loft("CheatLine", [(z, 0.08, -0.7, -0.25, 0.0, side * (half + 0.02)) for z, half in
                                  ((-11.0, 2.9), (-7.8, 4.0), (9.0, 4.0), (12.2, 2.17))], "accent")
-    s.windows_on_loft(hull, 0.7, -3.2, 7.6, skip=9)
+    s.windows_on_loft(hull, 1.4, -3.2, 7.6, skip=9)
     if s.lod != "LOD2":
         for side in (-1, 1):
-            s.box("DoorFrame", (side * 4.03, 0.45, -4.8), (0.1, 1.75, 1.35), "accent")
-            s.box("Door", (side * 4.08, 0.45, -4.8), (0.1, 1.55, 1.1), "dark")
+            s.box("DoorFrame", (side * 4.03, 1.15, -4.8), (0.1, 1.75, 1.35), "accent")
+            s.box("Door", (side * 4.08, 1.15, -4.8), (0.1, 1.55, 1.1), "dark")
     if detail:
         for side in (-1, 1):
             s.box("Sensor", (side * 0.8, 1.2, -12.4), (0.35, 0.14, 1.1), "accent")

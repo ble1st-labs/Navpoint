@@ -322,7 +322,7 @@ Die Waffenwerte stehen im [universellen Waffenkatalog](universal-loadouts.md). H
 | `sector_hq` | Sektorhauptquartier (Rolle 20) | 4 | 2 | 6 | 2 | 0 | mindestens 6 | mindestens 2 | Weiß mit Gelb `#E0B23A` |
 | `research` | Forschungsstation (Rolle 12) | 2 | 1 | 4 | 0 | 0 | 4 | 2 | Violettblau `#6C7BD9` |
 
-- **Rohstoffbörse:** Schiffe fördern, die Station handelt nur: ankaufen, lagern, weiterverkaufen. Zwei Arme auf der Erzseite (`−X`) mit offenen Erzsilos, zwei auf der Gasseite (`+X`) mit Gastanks, in der Mitte Waage, Kontor und große Preistafel.
+- **Rohstoffbörse:** Schiffe fördern, die Station handelt nur: ankaufen, lagern, weiterverkaufen. Zwei Arme auf der Erzseite (`−X`) mit offenen Erzsilos, zwei auf der Gasseite (`+X`) mit Gastanks, in der Mitte Kontor und Waage.
 - **Sektor-HQ:** flache, breite Zollstation für den Platz am Jumpgate: Gate-Radar (großer Ring), Kontrollschleuse, Scannerbögen, Zollhof für beschlagnahmte Container. Das Fraktionshauptquartier (Rolle 19) ist das bisherige Modell J.
 - **Forschungsstation:** eine große Parabolschüssel (Durchmesser etwa 90), Laborringe, Sensorausleger und Sondenstartrampe.
 
@@ -374,7 +374,9 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
           ╲___________________╱
 ```
 
-- **Schlund:** ein Tor `74 × 18`, `76` tief, mit zwei Bahnen nebeneinander bei `±18,5`; jede Bahn nimmt jedes Schiff mit Fahrwerk auf (`32 × 14 × 66`). Einflug waagerecht, Torflügel bündig im Rumpf. Alle Buchten liegen dahinter. Keine Deckstapel, keine Fensterreihen um das Tor.
+- **Schlund:** ein Tor `74 × 18`, `76` tief, mit zwei Bahnen nebeneinander bei `±18,5`; jede Bahn nimmt jedes Schiff mit Fahrwerk auf (`32 × 14 × 66`). Einflug waagerecht, Torflügel bündig im Rumpf. Je zwei Buchten haben einen eigenen Schlund. Keine Fensterreihen um die Tore.
+- **Mehrere Schlunde:** Eine Station zeigt so viele Bahnen, wie sie Buchten nennt: `Buchten / 2` Schlunde, übereinander im Abstand `32`, Bahn `1` oben links (von vorn gesehen). Handelszentrum, Habitat und Wache haben vier, Hauptquartier und Manufaktur drei, Raffinerie, Industriewerk, Farm, Ausstatter, Rohstoffbörse, Sektor-HQ, Elektronikwerk und Werft zwei. Jeder Schlund hat eigene Torflügel (Tür `0` bis `3`; Tür `2` der Bergungsstation bleibt die Kapselbucht). Die Module beschreiben den Körper um einen Schlund; `common.spread` schiebt ihn in der Höhe auseinander (`gate_room`, sonst `10` Entwurfseinheiten je weiterem Schlund), sodass er den Torblock umschließt.
+- **Liegeplatznummern (Spielstand):** Die beiden ersten Bahnen behalten `0` und `1`, dann folgen die Kais, dann die weiteren Bahnen (`DockKind::fixed_index`, `quay_index`).
 - **Entwurfsmaß und Aufblähen:** Die Stationsmodule beschreiben Stationen mit Schlund im Entwurfsmaß (Schlund `62 × 13`, `40` tief). `common.fatten` streckt den Körper auf das `1,3`-Fache in der Breite und das `1,6`-Fache in der Höhe und verlängert den Torabschnitt um `36` nach vorn. Kais, Gabel, Zellen, Türme und Emitter behalten ihre Größe und sitzen an den gestreckten Stellen; Kaihöhen und -längen wachsen mit.
 - **Flügelkai:** flacher, spitz zulaufender Flügel aus dem Rumpf statt Rohrarm, Hinterkante gerade, Klammern und Schleuse fahren aus der Kante aus.
 - **Liegeposition nach Schiffsgröße:** längs = Rumpfflanke + `6` + halbe Länge, seitlich = Kaikante + `4` + halbe Breite. Kleine Schiffe liegen nah am Kern, große weiter außen; das Heck darf über die Spitze ragen.
@@ -398,7 +400,7 @@ Buchten und Kais behalten die heutige Anzahl.
 | Station | Buchten | Kais | Rumpf und Besonderheit |
 |---|---:|---:|---|
 | Handelszentrum | 8 | 4 | lange achteckige Spindel, Containerzellen bündig in den Flanken |
-| Rohstoffbörse | 4 | 4 | Keilrumpf, Erz links und Gas rechts, Silos und Tanks halb in den Kaiwurzeln, Preisband über dem Tor |
+| Rohstoffbörse | 4 | 4 | Keilrumpf, Erz links und Gas rechts, Silos und Tanks halb in den Kaiwurzeln, zwei Schlunde übereinander |
 | Raffinerie | 4 | 3 | ein Kern statt zweier Blöcke, Öfen als Rückengrat, Gastanks am Kiel |
 | Industriewerk | 4 | 2 | gerippter Hallenrumpf, Tor zwischen den Hallen, Bunker wird Zellenlager |
 | Depot | 2 | 4 | schlanke Spindel, Tankkugeln als eingebetteter Ring |
@@ -480,7 +482,7 @@ Die neuen Rümpfe verdecken anders; nach dem Umbau wird neu gemessen. Die Satell
 ### 11.5 Was dafür geändert werden muss
 
 - **Modelle:** `common.py` erhält Schlund und Flügelkai; jeder Stationsrumpf wird neu gebaut. Dabei die LOD-Budgets aus `design.md` §7.1 einhalten.
-- **Daten:** ein Tor für alle Buchten; der Kai als Kante statt als feste Liegeposition.
+- **Daten:** ein Tor je zwei Buchten; der Kai als Kante statt als feste Liegeposition.
 - **Spiel:** ein Torpaar je Schlund in Torgröße, Liegeposition und Klammern aus den Schiffsmaßen (heute fest für den Holk), größere Sperrzonen.
 - **Sektor:** Stationen werden bis etwa `660` breit. Auf dem heutigen Ring (elf Stationen, Abstand rund `790`) passt das; mit vier weiteren nicht mehr, dann braucht es einen zweiten Ring oder die Verteilung auf zwei Sektoren.
 
@@ -550,13 +552,13 @@ Zwei Decks trennen Kommen und Gehen; zwei Holks laden gleichzeitig.
 
 ```text
      ◉   ▼▼▼▼   ▕ WAAGE ▏   ⊕ ⊕   ◉
-         ▼▼▼▼   ▕ PREIS ▏   ⊕ ⊕
-        ▦ ▦ ▦ ▦ ▕▁▁▁▁▁▁▁▏ ▦ ▦ ▦ ▦
+         ▼▼▼▼   ▕▁▁▁▁▁▁▁▏   ⊕ ⊕
+        ▦ ▦ ▦ ▦             ▦ ▦ ▦ ▦
         ▦ ▦ ▦ ▦            ▦ ▦ ▦ ▦
          Erz, Eis, Silikat     Gas
 ```
 
-Links Schüttgut, rechts Gas, dazwischen Waage und Preistafel. Die unteren Zellen sammeln die Fuhre für den Geleitfrachter.
+Links Schüttgut, rechts Gas, dazwischen die Waage. Die unteren Zellen sammeln die Fuhre für den Geleitfrachter.
 
 #### Raffinerie: Kippmaul und Walzstraße
 

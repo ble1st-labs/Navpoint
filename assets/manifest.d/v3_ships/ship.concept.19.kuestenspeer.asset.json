@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.19.kuestenspeer.blend",
-    "sha256": "6bb7409c0a6f6f1c793a2c7de8f198d780556957016e2ed026b67f8f42aaf7cf"
+    "sha256": "60dd530ca225f8648e5b885e64d66db03f5caa728c0c76d784836adde93197b6"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 3748,
+      "triangles": 3916,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 2912,
+      "triangles": 3032,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -77,13 +77,13 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.19.kuestenspeer.lod0.glb",
-      "bytes": 514212,
-      "sha256": "76881c7a70558dbb843ac678d9897731eafc41750b3e1e54fd68b358bb533359"
+      "bytes": 537396,
+      "sha256": "a0505ed2497b8b10e3513eb6a4c9cb9a7446be75448917b067cf14126ed18d72"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.19.kuestenspeer.lod1.glb",
-      "bytes": 401140,
-      "sha256": "86fb048235b3482054e4a6cd92ec3463c5f8e36bb77b978d23b988b5e2ced1dc"
+      "bytes": 417704,
+      "sha256": "1937a357d2e5321d57dd2da04b27d6b6b5c97e656eba223c663033f75c98e48f"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.19.kuestenspeer.lod2.glb",
@@ -99,19 +99,19 @@
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.concept.19.kuestenspeer.three_quarter.png",
-      "sha256": "20cac4f0d32618954de3da8ddb9c94381b792ae4fdbbf9577e5dad83e55e3832"
+      "sha256": "3824c633a60ff3c9eea39aa4b7d6ebe496f0b60e5e5838af59ad78fd88d720dd"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.19.kuestenspeer.chase.png",
-      "sha256": "b719a47a3b99d8cb422ac89303d59089fbb9fae08c45319a36a077d97e119d94"
+      "sha256": "1056c623daaa890f59940e23eff4264170841884c56a1260e68b9b2344e12db9"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.19.kuestenspeer.top.png",
-      "sha256": "ab5ab3e962bfec5912713f8c3e592c3b8df3fc808293345fdcc365dbc76b2cb6"
+      "sha256": "95a2a4a5c3afe410a72e6f4846048949f653a56c2fcbc8c1034ec538f8273fcd"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.19.kuestenspeer.side.png",
-      "sha256": "b4538dcb0e583615fabce8b7e11fc57576c8528e6668287d4a82e47d5aa6e358"
+      "sha256": "9246ef569fe17375c41934fb67d21ad5cf0777876f4a06d166c7118866aa19b3"
     }
   ],
   "verification": {

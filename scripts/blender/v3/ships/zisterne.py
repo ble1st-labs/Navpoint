@@ -21,7 +21,7 @@ LAYOUT = {
         {"at": (-BOW_HALF, 6.0, -68.0), "facing": (-1, 0, 0), "radius": 1.2},
         {"at": (BOW_HALF, 6.0, -68.0), "facing": (1, 0, 0), "radius": 1.2},
         {"at": (0.0, 12.0, -76.0), "facing": (0, 1, 0), "radius": 1.6},
-        {"at": (0.0, -11.0, -14.0), "facing": (0, -1, 0), "radius": 1.0},
+        {"at": (0.0, -16.5, -14.0), "facing": (0, -1, 0), "radius": 1.0},
         {"at": (-HALF, 2.0, 98.0), "facing": (-1, 0, 0), "radius": 1.2},
         {"at": (HALF, 2.0, 98.0), "facing": (1, 0, 0), "radius": 1.2},
         {"at": (0.0, LOW, 68.0), "facing": (0, -1, 0), "radius": 1.6},

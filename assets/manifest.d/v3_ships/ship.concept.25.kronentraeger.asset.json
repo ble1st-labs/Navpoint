@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.25.kronentraeger.blend",
-    "sha256": "327f345724ee092ebf47529e329c2a0b04fcc54cac36301df9579f1e250998d5"
+    "sha256": "7c3867f49aaacb108d99c9a0510b32ea2b126003b0af8ed4c932abfda2b88aa1"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 9424,
+      "triangles": 9402,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -45.599998474121094,
-          -33.23999786376953,
-          -130.24000549316406
+          -41.5,
+          -16.239999771118164,
+          -196.24000549316406
         ],
         "max": [
-          45.599998474121094,
-          55.5,
-          137.6999969482422
+          41.5,
+          43.45000076293945,
+          188.1999969482422
         ]
       }
     },
     "LOD1": {
-      "triangles": 6812,
+      "triangles": 6902,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,32 +43,33 @@
       ],
       "bounds": {
         "min": [
-          -45.599998474121094,
-          -33.23999786376953,
-          -130.24000549316406
+          -41.5,
+          -16.239999771118164,
+          -196.24000549316406
         ],
         "max": [
-          45.599998474121094,
-          55.5,
-          137.6999969482422
+          41.5,
+          43.45000076293945,
+          188.1999969482422
         ]
       }
     },
     "LOD2": {
-      "triangles": 2580,
+      "triangles": 2736,
       "materials": [
+        "NP3_Engine",
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -43.25,
-          -33.23999786376953,
-          -130.24000549316406
+          -41.5,
+          -16.239999771118164,
+          -196.24000549316406
         ],
         "max": [
-          43.25,
-          55.081581115722656,
-          137.8000030517578
+          41.5,
+          43.09367370605469,
+          188.3000030517578
         ]
       }
     }
@@ -76,41 +77,41 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.25.kronentraeger.lod0.glb",
-      "bytes": 1247564,
-      "sha256": "8fe48799c851bae7e319ae16604841ccce9ef3d62e1fd2920fb92726eb71e56c"
+      "bytes": 1256616,
+      "sha256": "1f34efa4301d0dc1652f523a014e2ae2b51b3bb985685547d1263e8daf65539f"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.25.kronentraeger.lod1.glb",
-      "bytes": 934756,
-      "sha256": "16e19840d2623f9f67529f08d28ef103fa685a5713491560277d038e22fa7df6"
+      "bytes": 951640,
+      "sha256": "c28432476f092cdb138a17941554e7fbfb243d6d34e7e1e6db91c6f1632146b2"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.25.kronentraeger.lod2.glb",
-      "bytes": 360388,
-      "sha256": "7848b4ddd78bdebddb5c9bed53ccdddf5e007fb51f9db920efcbfbd81c60461e"
+      "bytes": 381264,
+      "sha256": "4a297c9831587beb170fa00f6c3698ebbaf6699eb4f2fa218c41d7a5a0541985"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.25.kronentraeger_collision.glb",
       "bytes": 15748,
-      "sha256": "bdb948405312688a6d73218a5ed3a46eb1680bd4fd3730a0b0b93a7847ea154f"
+      "sha256": "e620d1c33694be0425053442e458dbb65c3115a35b7787cbc42943fe1ac99415"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.concept.25.kronentraeger.three_quarter.png",
-      "sha256": "7ef3dde442667fd09726aee8f0da757d95fee0b1ddf5333f497f801d77d3a0d5"
+      "sha256": "657490f156437f3910b03656f1e6ff3409174e760beea9bd1d0c1ae0923d5584"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.25.kronentraeger.chase.png",
-      "sha256": "1330d1f43a38e991b9d33044542bf4fcf07191e6321cb7e4ad2830ddf3e23c8d"
+      "sha256": "4e561c71051fa4b2b278b3b43317c2d7e0f7dc13fe187c36407162298d1c6b92"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.25.kronentraeger.top.png",
-      "sha256": "d246a6a55a6e712314a48722898026981acdaaf09c5e4d35067cbb1367a44ccd"
+      "sha256": "c464708c8cf2816b483227be7795410720b8fd2ff8487d1f2d3c2006b4af51b6"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.25.kronentraeger.side.png",
-      "sha256": "6368e055b8ec2aa800012a5434b8eb0c1d1a33f2fdf3bdc5eb445b413d2cfaa1"
+      "sha256": "460bbfa6d11fa3cf7e4273ba228aedaa6f854e28f1ab73ba9527992d8d3da86b"
     }
   ],
   "verification": {

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.shipyard.blend",
-    "sha256": "05f8f2d2588c4a37778142038247e2d3fc25555eeda95f81a755fdf6dcd94c3c"
+    "sha256": "19b9a1593c714922e31a421fa25ba57a80d65e24980fa319ab9fd7659148b3ec"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 6818,
+      "triangles": 6950,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -24,18 +24,18 @@
       "bounds": {
         "min": [
           -346.7300109863281,
-          -94.27999877929688,
+          -110.27999877929688,
           -137.52000427246094
         ],
         "max": [
           346.7300109863281,
-          90.72000122070312,
+          106.72000122070312,
           190.02000427246094
         ]
       }
     },
     "LOD1": {
-      "triangles": 5002,
+      "triangles": 5110,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -44,18 +44,18 @@
       "bounds": {
         "min": [
           -346.7300109863281,
-          -94.27999877929688,
+          -110.27999877929688,
           -137.52000427246094
         ],
         "max": [
           346.7300109863281,
-          90.72000122070312,
+          106.72000122070312,
           190.02000427246094
         ]
       }
     },
     "LOD2": {
-      "triangles": 2348,
+      "triangles": 2326,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -64,12 +64,12 @@
       "bounds": {
         "min": [
           -346.760009765625,
-          -93.81999969482422,
+          -109.81999969482422,
           -137.52000427246094
         ],
         "max": [
           346.760009765625,
-          90.72000122070312,
+          106.72000122070312,
           190.0
         ]
       }
@@ -78,41 +78,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.shipyard.lod0.glb",
-      "bytes": 923784,
-      "sha256": "85243c43d3793fe10e8c1dd993012ee1f2b93cf0cfe9b6d408b8b409cb904a8d"
+      "bytes": 939916,
+      "sha256": "c240afb1190d9b50f5d896325d6290ec6706c5b8c02e947bae18fe9a850f6b5d"
     },
     {
       "path": "assets/runtime/stations/station.shipyard.lod1.glb",
-      "bytes": 684780,
-      "sha256": "77d9960e85c1e31cb5f41b916d1466cc7e4ec8b42b0d684dabb97edc7fb002cd"
+      "bytes": 699520,
+      "sha256": "50512f8dddf1868a61b93ec0b40b052eaedf3a89ab0b7d9492e791af16e5f41b"
     },
     {
       "path": "assets/runtime/stations/station.shipyard.lod2.glb",
-      "bytes": 318520,
-      "sha256": "2206022860f25b068c4027d064118ec69737895f8fc162803a6d64ff79ee754f"
+      "bytes": 315344,
+      "sha256": "6cd5399922eb1074e60a58f4de4131de8ccb1c039bc75e78a0fdfbc833ca87a2"
     },
     {
       "path": "assets/runtime/stations/station.shipyard_collision.glb",
-      "bytes": 98516,
-      "sha256": "83231bf99711f1a505b23be372ae647870f735f3fe61700cc71c341ed25f914a"
+      "bytes": 99464,
+      "sha256": "f5c30fd1e4bbcb2afb8acf3d3a4f41ddbba95d2c6f1794f4ef0342e94a1e2ac6"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.shipyard.three_quarter.png",
-      "sha256": "f627489f5ec8ac7c0eaa519f96e6e903675d8a48b184fa3c4d0420bdabb8a75d"
+      "sha256": "73a0608b62e2c1006918caf22d8468e1d500fdf7e7b6e02ba9cd426087bf5a2a"
     },
     {
       "path": "assets/previews/stations/station.shipyard.chase.png",
-      "sha256": "d416407e662d9005ee1469cfdd7880707fc929bf7ce3d94165b9e1affabc0afb"
+      "sha256": "1ee46db1a049da5429bef8a10959066d2f647e022db8ab35d0f6f8a80efe5967"
     },
     {
       "path": "assets/previews/stations/station.shipyard.top.png",
-      "sha256": "59b079349900ce249566b1ffa3937216b54a9defbcc74086f46e56b48961b2cb"
+      "sha256": "973d69b157ac80c10f9d32d5ee7d535e504bb0274f66a15f5a56beb9c2f2219b"
     },
     {
       "path": "assets/previews/stations/station.shipyard.side.png",
-      "sha256": "1bb3a817440b008324d6a052c83015c02ae1891522abba957b54bbf74ffe517c"
+      "sha256": "e69ae759bca9684bacc47400e62962f1fd8c3808962425bc6953174b2a3afd8b"
     }
   ],
   "verification": {

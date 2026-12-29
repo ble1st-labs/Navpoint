@@ -1,6 +1,6 @@
 """Biber (60 u): salvage tug.  A broad blunt working deck with fenders, a deep
 midship between two engine booms, a short open tow bay, a crossbar with winch and
-a tow arch."""
+a tow arch.  One rescue capsule lies flush under a hatch in the midship deck."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.36.schlepper"
@@ -27,6 +27,7 @@ LAYOUT = {
         {"at": (6.0, -4.5, -17.0), "facing": (0, -1, 0), "radius": 1.0},
         {"at": (-BOOM_X, -4.5, 9.0), "facing": (0, -1, 0), "radius": 1.0},
         {"at": (BOOM_X, -4.5, 9.0), "facing": (0, -1, 0), "radius": 1.0},
+        {"at": (0.0, 3.52, 11.8), "facing": (0, 1, 0), "radius": 1.0},
     ],
     "drones": [
         {"kind": "grab", "at": (-11.5, -0.5, -16.0), "out": (-1, 0, 0)},
@@ -38,8 +39,8 @@ LAYOUT = {
     "ground": -5.2,
     "containers": [{"centre": (side * 2.45, -2.7, 6.0), "size": SMALL_BOX, "out": (0, -1, 0), "face": -4.42}
                    for side in (-1, 1)],
-    "capsules": [{"size": "medium", "centre": (side * 2.9, 2.35, 6.0), "out": (0, 1, 0), "face": 3.52}
-                 for side in (-1, 1)],
+    "capsules": [{"size": "medium", "centre": (0.0, 2.1, 5.4), "out": (0, 1, 0), "face": 3.52,
+                  "flush": (1.85, -1.75, 2.3, 1.3)}],
 }
 
 

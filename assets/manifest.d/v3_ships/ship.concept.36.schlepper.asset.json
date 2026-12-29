@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.36.schlepper.blend",
-    "sha256": "74453df9813eb59c1306d3512bcf1e95f3cbedcd84819546c99900edd48744dc"
+    "sha256": "5be273e7940a38e6b9a5f45c0359a3169e9e7bf187539225982330ea8473cffc"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 4132,
+      "triangles": 3968,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 3180,
+      "triangles": 3000,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 1292,
+      "triangles": 1208,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -77,18 +77,18 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.36.schlepper.lod0.glb",
-      "bytes": 567472,
-      "sha256": "f31bf0d7bb4188b2fef87f4c36df89772c77ee55e0682e0b955e8ca7bbc84c86"
+      "bytes": 544840,
+      "sha256": "c9d8b97d59213eb97b857ace6eeb1745ecbc0e92c5d3ccbbf9bee37aa46e0a17"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.36.schlepper.lod1.glb",
-      "bytes": 438972,
-      "sha256": "ee49b602b8012d36d628f1c0f8841fc0cbc89321934a7bb18b2e15738a6cd308"
+      "bytes": 414132,
+      "sha256": "e4b8fc982abc3fd4afdc72d140fa827503b6b7ff82ab6406fb852b2610866d05"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.36.schlepper.lod2.glb",
-      "bytes": 182920,
-      "sha256": "54e0dc43eac4402de36b10eecfed309f92a0bf71b7dcd5dfdb94d2cf7107135b"
+      "bytes": 171328,
+      "sha256": "0dbc9c0ccde76bfa209c8be5f450ff6b34127b2bd8f07dd1c605fb0b18b741b4"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.36.schlepper_collision.glb",
@@ -99,19 +99,19 @@
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.concept.36.schlepper.three_quarter.png",
-      "sha256": "c2296805616a636f74ee67c1f2d2a4ca3531df6f312b8e0c423ed695d2129d28"
+      "sha256": "558261f48ec096625cc7b249a42f6f47c90c1ef7e6b7d8ed4d58fef5afdcc79a"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.36.schlepper.chase.png",
-      "sha256": "dbf4a511f32e8a0b6a313833902cee88e07e784112b0e7200a0eec500e427ef1"
+      "sha256": "4fa4a58cd9bce0399a132d2384d9634924ff0009667640ea0c7387369cc70755"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.36.schlepper.top.png",
-      "sha256": "ecdcf8c3cde9ccf3da266a90d2fbbf1d74939625e10d926580c8c6a6f02811ee"
+      "sha256": "3e8b74c8a8ca70442e1ff50d4efe514443a421226ee312cc939631ef1f2bb28f"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.36.schlepper.side.png",
-      "sha256": "f27ab1d26ed3d0273424d01c22e4335df692aa1bd9d485d9ddd11202c8e6f1f0"
+      "sha256": "8061e64c1c711313fff2ab7441d61e061b7ed1e9e20e187c2ff77490aaf84e2e"
     }
   ],
   "verification": {

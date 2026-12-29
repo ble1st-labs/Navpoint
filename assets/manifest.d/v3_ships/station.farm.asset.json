@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.farm.blend",
-    "sha256": "458022acb6f3b8c04a1570b4130f82dfbcf04672bde6dd808cf1549f62f3984c"
+    "sha256": "870c2bf1939744b9cf4f87a6cc5cab47fa45fb621d3be25b58d30d535a019ad6"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 11202,
+      "triangles": 11334,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -24,18 +24,18 @@
       "bounds": {
         "min": [
           -325.92999267578125,
-          -63.880001068115234,
+          -79.8800048828125,
           -127.5199966430664
         ],
         "max": [
           325.92999267578125,
-          78.00779724121094,
+          94.00779724121094,
           158.02000427246094
         ]
       }
     },
     "LOD1": {
-      "triangles": 5498,
+      "triangles": 5606,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -44,18 +44,18 @@
       "bounds": {
         "min": [
           -325.92999267578125,
-          -63.880001068115234,
+          -79.8800048828125,
           -127.5199966430664
         ],
         "max": [
           325.92999267578125,
-          78.00779724121094,
+          94.00779724121094,
           158.02000427246094
         ]
       }
     },
     "LOD2": {
-      "triangles": 1664,
+      "triangles": 1642,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -64,12 +64,12 @@
       "bounds": {
         "min": [
           -325.9599914550781,
-          -63.41999816894531,
+          -79.41999816894531,
           -127.5199966430664
         ],
         "max": [
           325.9599914550781,
-          78.00779724121094,
+          94.00779724121094,
           158.0
         ]
       }
@@ -78,41 +78,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.farm.lod0.glb",
-      "bytes": 1521096,
-      "sha256": "2d315539a8b57ac9c17543427cd2612c6c8f0bcb763f4c939d279571dfb2b1d2"
+      "bytes": 1537224,
+      "sha256": "99630966f36ff80de8d52228d4d3791031a92d7451f97ba1d274b223293f6921"
     },
     {
       "path": "assets/runtime/stations/station.farm.lod1.glb",
-      "bytes": 747240,
-      "sha256": "09a3bb595836c2d24bc2036e3208b7c92c5a575527af0dc3bf431693d7aefb62"
+      "bytes": 760920,
+      "sha256": "d9204c9fb7c65b34c987368bc3d1c41a21578728c00033a416905714cbbb5f2f"
     },
     {
       "path": "assets/runtime/stations/station.farm.lod2.glb",
-      "bytes": 221684,
-      "sha256": "6dbf956c0624b0aefbdbda2ca82d3d200e1d26308b5bc30266260683c9d5563a"
+      "bytes": 218504,
+      "sha256": "84aaecf559ba7c42111e0f98282d6d6c92be727ab3b8d63e3ad40aff6d36056b"
     },
     {
       "path": "assets/runtime/stations/station.farm_collision.glb",
-      "bytes": 53840,
-      "sha256": "5ecfd037ac1617cf19c4bd959bd6a0bc3085f25160f10bca94a20e1d3e94f9c2"
+      "bytes": 54912,
+      "sha256": "21ea5771e59886bb04b2fd37bdefec3704eca92304bd604bbc1595071dc9ca08"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.farm.three_quarter.png",
-      "sha256": "f10ab10bd30010a50d5c3a515d8da2c4a6b91c74d029d8e398015fdfc11dd99a"
+      "sha256": "43c2b975e312eac3117f66fabc4a2a6ce61d31023a7fd08fd39799a229f05cde"
     },
     {
       "path": "assets/previews/stations/station.farm.chase.png",
-      "sha256": "a50ef8e7fb74d03054b5895f4f9a029e22324bad62f8e803401bc97830fc1965"
+      "sha256": "8e42655625465853bb7bdeb91c7b8eb423755638e2d6cd203fa808ac794ff5d9"
     },
     {
       "path": "assets/previews/stations/station.farm.top.png",
-      "sha256": "eee63b80c6f1d7bf5ed13d1eef3495aab45a67dbc3a8df52f4507cbbdf80d8ed"
+      "sha256": "95e81142a857b01055a49c53c3e0eaaa13bb3cd7c30834a0a0ae4ae07a2d4643"
     },
     {
       "path": "assets/previews/stations/station.farm.side.png",
-      "sha256": "00bb20d621ae5da795d15569d48e1d52a7372ac0e1382bc414d3ab415645f4cf"
+      "sha256": "7787efac60c7a3cdaabe68d3974b2d5ff7e5dd2d961cb956f1f7c90ca9820935"
     }
   ],
   "verification": {

@@ -16,9 +16,12 @@ LAYOUT = {
     "turrets": [(-12.0, 4.5, 0.0), (12.0, 4.5, 0.0)],
     "fixed": [(0.0, -0.5, -48.8)],
     "projectors": [
+        {"at": (0.0, -0.5, -48.5), "facing": (0, 0, -1), "radius": 0.65, "near": True},
+        {"at": (0.0, 1.5, 37.0), "facing": (0, 0, 1), "radius": 1.2, "near": True},
         {"at": (-10.0, 5.4, -25.5), "facing": (0, 1, 0), "radius": 1.2},
         {"at": (10.0, 5.4, -25.5), "facing": (0, 1, 0), "radius": 1.2},
-        {"at": (0.0, -5.6, -26.0), "facing": (0, -1, 0), "radius": 1.4},
+        {"at": (-10.0, -5.6, -25.5), "facing": (0, -1, 0), "radius": 1.2},
+        {"at": (10.0, -5.6, -25.5), "facing": (0, -1, 0), "radius": 1.2},
         {"at": (-15.5, 0.5, -12.0), "facing": (-1, 0, 0), "radius": 1.1},
         {"at": (15.5, 0.5, -12.0), "facing": (1, 0, 0), "radius": 1.1},
         {"at": (-12.0, -3.5, 22.0), "facing": (0, -1, 0), "radius": 1.2},
@@ -62,8 +65,6 @@ def build(s):
             continue
         s.box("SpineStripe", (side * 1.7, 9.22, 2.0), (0.6, 0.08, 46.0), "accent")
         s.box("HoldStripe", (side * 6.6, 8.04, 4.0), (0.7, 0.12, 48.0), "accent")
-    if not far:
-        s.box("GunPort", (0.0, -0.5, -48.3), (1.0, 0.7, 1.6), "dark")
     # Small bridge at the front of the hold.
     s.loft("BridgeGlass", [(-36.6, 1.2, 3.8, 5.2, 0.2), (-34.0, 2.6, 4.4, 7.6, 1.0), (-31.4, 2.6, 4.6, 7.6, 1.0)],
            "canopy")

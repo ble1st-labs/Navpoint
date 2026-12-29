@@ -17,6 +17,7 @@ CONTAINER = (11.6, 12.3, 24.0)
 LAYOUT = {
     "turrets": [(side * 16.0, DECK, z) for z in (-80.0, 78.0) for side in (-1.0, 1.0)],
     "projectors": [
+        {"at": (0.0, 1.0, -118.15), "facing": (0, 0, -1), "radius": 0.55},
         {"at": (0.0, LOW, -60.0), "facing": (0, -1, 0), "radius": 2.0},
         {"at": (-HALF, -4.0, -10.0), "facing": (-1, 0, 0), "radius": 1.3},
         {"at": (HALF, -4.0, -10.0), "facing": (1, 0, 0), "radius": 1.3},

@@ -47,9 +47,9 @@ fn a_ship_at_a_quay_keeps_its_berth_over_save_and_load() {
     let player = world.resource::<TestSector>().player;
     world.entity_mut(player).remove::<DockedTo>();
     initialize_ship_runtime(&mut world, player, &HAULER_SHIP_CLASS);
-    // The last quay, whose index lies past all fixed berths.
+    // The last quay, whose index lies past the first fixed berths.
     let kind = DockKind::Chemistry;
-    let index = kind.berth_slots() - 1;
+    let index = kind.quay_index(kind.spec().quays.len() - 1);
     let berth = kind.berth(index, ShipClassId::Hauler).unwrap();
     let from = Vec3::new(0.0, 150.0, 400.0);
     world.get_mut::<Position>(player).unwrap().0 = from;

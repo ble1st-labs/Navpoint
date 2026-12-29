@@ -777,7 +777,7 @@ fn decode_site(text: &str) -> Result<DockSite> {
     }
     let (reach, speed) = (f32::from_bits(*reach), f32::from_bits(*speed));
     let kind = *DockKind::ALL.get(kind as usize).ok_or_else(invalid)?;
-    // Fixed berths first, then one per quay.
+    // Two fixed berths, one per quay, then the other fixed berths.
     if berth as usize >= kind.berth_slots().max(1) {
         return Err(invalid());
     }

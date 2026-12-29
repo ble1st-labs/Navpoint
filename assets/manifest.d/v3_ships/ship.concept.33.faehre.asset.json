@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.33.faehre.blend",
-    "sha256": "dbbd8c0e5d2a3f3bf72470575ffabde84d855f9fe2c05e4c46af94493614bd3b"
+    "sha256": "2a38f5682be6f1137287ff975e96abf808b588f9f626550a42c99f63866994ad"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 3068,
+      "triangles": 3292,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 2416,
+      "triangles": 2576,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -77,13 +77,13 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.33.faehre.lod0.glb",
-      "bytes": 416432,
-      "sha256": "27a062599dc73ce79d19688d8e1d4a12720f02a0bf553ced01648f2d0dff8a5b"
+      "bytes": 447348,
+      "sha256": "5ec0230bed846819a6dcd0d85c9ad9825d042192a19b9b8174d0c85e53552341"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.33.faehre.lod1.glb",
-      "bytes": 327608,
-      "sha256": "c170f3baf9405f81c8201b3875426dc0b4f3cc488141cb8f489522fcd0c39caf"
+      "bytes": 349688,
+      "sha256": "35cc3da3f03ab4333b283c4fb78eec552c9faf91731de0b2e2734697bb8e9d68"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.33.faehre.lod2.glb",
@@ -99,19 +99,19 @@
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.concept.33.faehre.three_quarter.png",
-      "sha256": "6d40feddc43814c70e482696547d5484367c0fc474e2cdb6388b06566dadda0e"
+      "sha256": "b36c2cda7d80f6222592da3b3cb60ab51bf30763fa10838cdbce6facbbb5760b"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.33.faehre.chase.png",
-      "sha256": "bd6421f9dc7335602d4c7deb643028e12bc511268062d0ac2404aee41eac2298"
+      "sha256": "0a29f5b7b6e95f91e608b176f75e983aadd18be301d2956357bbecda08fe4499"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.33.faehre.top.png",
-      "sha256": "23142f67857b9e06c722d5efcfc31bcdac5bc35f44907b3c3fd7aab0caf5a2fd"
+      "sha256": "540efe65ce601e1f11eaf81bbba737442485d1f48647f0e8e9289a34bd101582"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.33.faehre.side.png",
-      "sha256": "befd6e2bc0f85ab85a43c2753d98d13a3f7a88dccc6e465f3d3f6b5bcf084b73"
+      "sha256": "cde1f8412b336d965951be5a771d84f7610040c4423a0673c415cb273c1ead58"
     }
   ],
   "verification": {

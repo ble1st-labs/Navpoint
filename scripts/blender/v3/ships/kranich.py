@@ -14,6 +14,10 @@ SMALL_BOX = (4.0, 3.6, 8.0)
 LAYOUT = {
     "turrets": [(-HULL_X, 5.5, 0.0), (HULL_X, 5.5, 0.0)],
     "projectors": [
+        {"at": (0.0, 4.8, -14.0), "facing": (0, 1, 0), "radius": 1.0, "near": True},
+        {"at": (-HULL_X, 0.2, -27.0), "facing": (0, 0, -1), "radius": 0.8, "near": True},
+        {"at": (HULL_X, 0.2, -27.0), "facing": (0, 0, -1), "radius": 0.8, "near": True},
+        {"at": (0.0, -2.8, 40.0), "facing": (0, 0, 1), "radius": 0.8, "near": True},
         {"at": (-HULL_X, -4.5, -11.0), "facing": (0, -1, 0), "radius": 1.2},
         {"at": (HULL_X, -4.5, -11.0), "facing": (0, -1, 0), "radius": 1.2},
         {"at": (0.0, -4.4, 30.0), "facing": (0, -1, 0), "radius": 1.2},

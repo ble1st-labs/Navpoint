@@ -48,12 +48,11 @@ def fixed_berths(layout):
             number = index * 2 + offset
             berth((x, yc - 0.8, face - 60.0), (x, yc - 0.8, face + 18.0), math.pi, number, "Scout",
                   f"Bucht {number + 1}")
-    if "gate" in layout:
-        cx, cy, face = layout["gate"]
-        for number, side in enumerate((1.0, -1.0), 1):
+    for door, (cx, cy, face) in enumerate(gates(layout)):
+        for lane, side in enumerate((1.0, -1.0)):
             x, y = cx + side * common.GATE_LANE, cy - common.GATE_DROP
-            berth((x, y, face - common.GATE_APPROACH), (x, y, face + common.GATE_REST), math.pi, 0, "Scout",
-                  f"Bucht {number}")
+            berth((x, y, face - common.GATE_APPROACH), (x, y, face + common.GATE_REST), math.pi, door, "Scout",
+                  f"Bucht {2 * door + lane + 1}")
     for number, arm in enumerate(layout.get("arms", []), 1):
         sign, x = common.arm_berth(arm)
         y, z = arm["y"], arm["z"] + common.SHIP_OFFSET
@@ -62,7 +61,7 @@ def fixed_berths(layout):
 
 
 def gates(layout):
-    return [layout["gate"]] if "gate" in layout else []
+    return common.gate_centres(layout) if "gate" in layout else []
 
 
 def bays(layout):
@@ -223,7 +222,7 @@ def station(key, layout):
     fields = {
         "berths": array([berth(b) for b in fixed_berths(layout)]),
         "gates": array([f"DockGate {{ centre: {vec(g)}, size: {vec(gate_size)}, "
-                        f"lane: {num(common.GATE_LANE)}, door: 0 }}" for g in gates(layout)]),
+                        f"lane: {num(common.GATE_LANE)}, door: {door} }}" for door, g in enumerate(gates(layout))]),
         "bays": str(bays(layout)),
         "quays": array([f"Quay {{ x0: {num(q['x0'])}, x1: {num(q['x1'])}, y: {num(q['y'])}, z: {num(q['z'])}, "
                         f"name: \"Kai {n}\" }}" for n, q in enumerate(layout.get("quays", []), 1)]),

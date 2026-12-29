@@ -18,7 +18,8 @@ plain Python (no bpy): the game tables are generated from ``LAYOUT``.
 ``turrets``     [(x, y, z)]            socket centre on the deck surface
 ``fixed``       [(x, y, z)]            muzzle of a fixed forward weapon
 ``missiles``    [(x, y, z)]            launcher position
-``projectors``  [{"at", "facing", "radius"}]   facing is an axis unit vector
+``projectors``  [{"at", "facing", "radius"}]   facing is an axis unit vector;
+                optional ``near``: left out of LOD2
 ``drones``      [{"kind", "at", "out"}]        kind: guard, grab, mine, mend;
                                        ``at`` hatch centre on the hull face,
                                        ``out`` axis unit vector out of it
@@ -32,6 +33,15 @@ plain Python (no bpy): the game tables are generated from ``LAYOUT``.
                 the way it leaves, optional ``face`` the hull surface coordinate
                 on that axis (draws an accent rim).  Sink them into the hull:
                 at most 0.5 above the surface (containers: at most a third).
+
+``cockpit``     {"profile": [(z, y)], "half", "at", "nozzles", "brakes", "size"}:
+                the cockpit that is the escape capsule.  Everything inside the
+                side profile (extruded across x +-half) is cut out of the
+                finished hull and built as ``utility.escape_capsule.<stem>``
+                with its origin at ``at``; nozzles and brakes are in ship
+                coordinates.  Docked, both parts give the whole ship again.
+A medium capsule with ``"flush": (half_x, z0, z1, depth)`` (relative to its
+centre) lies under a shaped hatch opening of that size instead of an open berth.
 
 ``finish`` cuts the recesses for containers, capsules and drones out of the
 hull and adds turret decks, projector sockets, landing gear wells and hatch
@@ -177,8 +187,163 @@ def recess(s, centre, size, out, inner, outer, surface=None):
             s.box("RecessWall", tuple(middle), tuple(extent), "dark")
 
 
+def flush_pocket(s, spec):
+    """Shaped pocket in a deck whose opening just frames the capsule's back."""
+    (x, _, z), face = spec["centre"], spec["face"]
+    half, z0, z1, depth = spec["flush"]
+    chamfer = min(0.9, half / 2)
+    outline = [(x - half + chamfer, z + z0), (x + half - chamfer, z + z0), (x + half, z + z0 + chamfer),
+               (x + half, z + z1 - chamfer), (x + half - chamfer, z + z1), (x - half + chamfer, z + z1),
+               (x - half, z + z1 - chamfer), (x - half, z + z0 + chamfer)]
+    prism_cut(s, [(px, face - depth, pz) for px, pz in outline], (0.0, depth + 0.6, 0.0))
+    s.box("RecessFloor", (x, face - depth + 0.12, z + (z0 + z1) / 2),
+          (half * 2 - 0.2, 0.18, z1 - z0 - 2 * chamfer), "dark")
+
+
+def prism_object(s, base, along):
+    """Closed mesh from the polygon ``base`` pushed by ``along``, outward normals."""
+    import bmesh
+    import bpy
+
+    count = len(base)
+    vertices = list(base) + [tuple(a + b for a, b in zip(p, along)) for p in base]
+    faces = [tuple(range(count)), tuple(range(2 * count - 1, count - 1, -1))]
+    faces += [(i, i + count, (i + 1) % count + count, (i + 1) % count) for i in range(count)]
+    mesh = bpy.data.meshes.new("Cutter")
+    mesh.from_pydata(vertices, [], faces)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.materials.append(s.materials["hull"])
+    obj = bpy.data.objects.new("Cutter", mesh)
+    s.collections[s.lod].objects.link(obj)
+    obj.parent = s.root
+    return obj
+
+
+def boolean(target, cutter, operation):
+    import bpy
+
+    modifier = target.modifiers.new("Split", "BOOLEAN")
+    modifier.operation = operation
+    modifier.solver = "EXACT"
+    modifier.object = cutter
+    target.modifiers.move(len(target.modifiers) - 1, 0)
+    bpy.context.view_layer.objects.active = target
+    bpy.ops.object.modifier_apply(modifier=modifier.name)
+
+
+def prism_cut(s, base, along):
+    """Like ``cut`` with a prism instead of a box."""
+    import bpy
+    from mathutils import Vector
+
+    bpy.context.view_layer.update()
+    low = [min(p[i] + min(along[i], 0.0) for p in base) for i in range(3)]
+    high = [max(p[i] + max(along[i], 0.0) for p in base) for i in range(3)]
+    targets = []
+    for obj in s.collections[s.lod].objects:
+        if "Window" not in obj.name and _touches(obj, low, high, Vector):
+            targets.append(obj)
+    cutter = prism_object(s, base, along)
+    for target in targets:
+        boolean(target, cutter, "DIFFERENCE")
+    bpy.data.objects.remove(cutter)
+
+
+def _touches(obj, low, high, Vector):
+    points = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+    return all(min(p[i] for p in points) < high[i] and max(p[i] for p in points) > low[i] for i in range(3))
+
+
+def _in_profile(z, y, profile):
+    inside = False
+    for (z0, y0), (z1, y1) in zip(profile, profile[1:] + profile[:1]):
+        if (y0 > y) != (y1 > y) and z < z0 + (y - y0) / (y1 - y0) * (z1 - z0):
+            inside = not inside
+    return inside
+
+
+def _on_cut(points, normal, spec):
+    """Whether a face lies on the surface of the cockpit region."""
+    half, profile = spec["half"], spec["profile"]
+    for side in (-half, half):
+        if abs(normal.x) > 0.99 and all(abs(p.x - side) < 2e-3 for p in points):
+            return True
+    for (z0, y0), (z1, y1) in zip(profile, profile[1:] + profile[:1]):
+        dz, dy = z1 - z0, y1 - y0
+        length = (dz * dz + dy * dy) ** 0.5
+        if abs(normal.y * dz - normal.z * dy) / length < 0.99:
+            continue
+        if all(abs((p.y - y0) * dz - (p.z - z0) * dy) / length < 2e-3
+               and -1e-2 <= ((p.z - z0) * dz + (p.y - y0) * dy) / length <= length + 1e-2 for p in points):
+            return True
+    return False
+
+
+def split(s, spec, keep):
+    """Cut the cockpit out of the current LOD (``keep="hull"``) or keep nothing
+    else (``keep="cockpit"``).  The cut faces get a dark bulkhead skin, which
+    lies inside the other part while both are docked."""
+    import bpy
+    from mathutils import Vector
+
+    bpy.context.view_layer.update()
+    half, profile = spec["half"], spec["profile"]
+    cockpit = keep == "cockpit"
+    low = (-half, min(y for _, y in profile), min(z for z, _ in profile))
+    high = (half, max(y for _, y in profile), max(z for z, _ in profile))
+    collection = s.collections[s.lod]
+    objects = list(collection.objects)
+    cutter = prism_object(s, [(-half, y, z) for z, y in profile], (2 * half, 0.0, 0.0))
+    skin_vertices, skin_faces = [], []
+    for obj in objects:
+        if len(obj.data.polygons) == 1:  # windows and glows: all or nothing
+            centre = sum((v.co for v in obj.data.vertices), Vector()) / len(obj.data.vertices)
+            inside = abs(centre.x) < half and _in_profile(centre.z, centre.y, profile)
+            if inside != cockpit:
+                bpy.data.objects.remove(obj)
+            continue
+        if not _touches(obj, low, high, Vector):
+            if cockpit:
+                bpy.data.objects.remove(obj)
+            continue
+        boolean(obj, cutter, "INTERSECT" if cockpit else "DIFFERENCE")
+        if not obj.data.polygons:
+            bpy.data.objects.remove(obj)
+            continue
+        matrix = obj.matrix_world
+        for polygon in obj.data.polygons:
+            points = [matrix @ obj.data.vertices[i].co for i in polygon.vertices]
+            normal = (matrix.to_3x3() @ polygon.normal).normalized()
+            if polygon.area < 0.05 or not _on_cut(points, normal, spec):
+                continue
+            centre = sum(points, Vector()) / len(points)
+            start = len(skin_vertices)
+            skin_vertices += [tuple(centre + (p - centre) * 0.99 + normal * 0.03) for p in points]
+            skin_faces.append(tuple(range(start, len(skin_vertices))))
+    bpy.data.objects.remove(cutter)
+    if skin_faces and s.lod != "LOD2":  # too far to tell the faces apart
+        s.mesh("Bulkhead", skin_vertices, skin_faces, "dark")
+
+
+def cockpit_jets(s, spec):
+    """Separation nozzles (hidden in the hull while docked) and brake jets."""
+    size = spec["size"]
+    for at in spec["nozzles"]:
+        s.cyl("Thruster", at, size * 0.55, 0.3, "dark", axis="Y", radius_top=size * 0.4)
+    if s.lod != "LOD2":
+        for at in spec["brakes"]:
+            s.cyl("BrakeThruster", at, size * 0.35, 0.16, "dark", axis="Y")
+
+
 def berth(s, spec, size):
     """Recess a container or capsule so it sits inside the hull."""
+    if "flush" in spec:
+        flush_pocket(s, spec)
+        return
     centre, out = spec["centre"], spec["out"]
     normal = "XYZ".index(_axis(out))
     half = size[normal] / 2
@@ -360,8 +525,8 @@ def check(asset_id, cls, layout, points, triangles):
     if asset_id.startswith("ship."):
         if not layout.get("containers") or any("out" not in c for c in layout.get("containers", ())):
             errors.append("needs at least one container berth, each with an out direction")
-        if not layout.get("capsules"):
-            errors.append("needs at least one rescue capsule berth")
+        if not layout.get("capsules") and not layout.get("cockpit"):
+            errors.append("needs a rescue capsule berth or a cockpit capsule")
     pockets = []
     for spec in layout.get("containers", ()):
         pockets.append(("container", spec["centre"], spec["size"]))

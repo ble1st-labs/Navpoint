@@ -287,8 +287,13 @@ fn fly_every_berth(class: &'static ShipClassDefinition) -> usize {
 
 #[test]
 fn every_bay_of_every_dock_takes_the_scout() {
-    // Both Amboss bays and at least the two lanes of the five gate stations.
-    assert!(fly_every_berth(&SCOUT_SHIP_CLASS) >= 2 + 5 * 2);
+    // Both Amboss bays and every lane of every gate station.
+    let lanes: usize = DockKind::ALL
+        .iter()
+        .filter(|&&kind| kind != DockKind::Amboss)
+        .map(|kind| usize::from(kind.spec().bays))
+        .sum();
+    assert_eq!(fly_every_berth(&SCOUT_SHIP_CLASS), 2 + lanes);
 }
 
 #[test]
@@ -310,7 +315,7 @@ fn every_wing_quay_takes_the_standard_ship() {
 fn every_quay_takes_every_class_but_the_scout() {
     for kind in DockKind::ALL {
         let spec = kind.spec();
-        for index in spec.berths.len()..kind.berth_slots() {
+        for index in (0..spec.quays.len()).map(|n| kind.quay_index(n)) {
             assert!(kind.berth(index, ShipClassId::Scout).is_none());
             for class in [
                 ShipClassId::Miner,

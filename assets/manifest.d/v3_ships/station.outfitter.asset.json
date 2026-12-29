@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.outfitter.blend",
-    "sha256": "22169e315f131309e95e0fcab5a0309fd0a95cf69279c9624682fe7742dd9350"
+    "sha256": "9e58d6c2d4628b5c64421a81629ec48de6de63549c81672448e7d42ac82de89c"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 7260,
+      "triangles": 7392,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -24,18 +24,18 @@
       "bounds": {
         "min": [
           -344.1300048828125,
-          -71.8800048828125,
+          -87.8800048828125,
           -134.75
         ],
         "max": [
           344.1300048828125,
-          86.4000015258789,
+          102.4000015258789,
           102.87000274658203
         ]
       }
     },
     "LOD1": {
-      "triangles": 5036,
+      "triangles": 5144,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -44,18 +44,18 @@
       "bounds": {
         "min": [
           -344.1300048828125,
-          -71.8800048828125,
+          -87.8800048828125,
           -134.5
         ],
         "max": [
           344.1300048828125,
-          86.4000015258789,
+          102.4000015258789,
           102.87000274658203
         ]
       }
     },
     "LOD2": {
-      "triangles": 2210,
+      "triangles": 2188,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -64,12 +64,12 @@
       "bounds": {
         "min": [
           -344.1600036621094,
-          -71.18000030517578,
+          -87.18000030517578,
           -134.5
         ],
         "max": [
           344.1600036621094,
-          86.4000015258789,
+          102.4000015258789,
           102.9000015258789
         ]
       }
@@ -78,41 +78,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.outfitter.lod0.glb",
-      "bytes": 988060,
-      "sha256": "aef286e64777e2d7aec9b50f84ba4e3a46a8d43c4b7ea066b3d654cd4fcbe0b2"
+      "bytes": 1004196,
+      "sha256": "28690fdd52e615a4d427fde696931651a270fdc91a9a2b7cf66ee8d547515434"
     },
     {
       "path": "assets/runtime/stations/station.outfitter.lod1.glb",
-      "bytes": 691680,
-      "sha256": "f1f9b924c5f59d9e50f49a3ae8236379fb9356e8cda1637944adb725c122c0b1"
+      "bytes": 705360,
+      "sha256": "00a9843f3c3c50589c709f3ccdb8e3278cae3251ab0682f9594117254ef7af16"
     },
     {
       "path": "assets/runtime/stations/station.outfitter.lod2.glb",
-      "bytes": 301436,
-      "sha256": "e2584dc65dc2477fecd73f921dfe8dffb467aa09abc198490d75cde0593f359c"
+      "bytes": 298256,
+      "sha256": "b25826bd542de24880369550fe2874c5cb9635473726bd17fd0d952860307263"
     },
     {
       "path": "assets/runtime/stations/station.outfitter_collision.glb",
-      "bytes": 106668,
-      "sha256": "c76048ea703459676f99e334e49864a4584e6198c9ad576ec2b29a75229b59d7"
+      "bytes": 107656,
+      "sha256": "30294ca631b26e2ddc117d840b33f70028db0327a55f0d159c8866665556a038"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.outfitter.three_quarter.png",
-      "sha256": "a36531bc88db53ed56f38091647ea0acfc9270e13b70d23c553603b7da5e80cc"
+      "sha256": "33782ecb5b3d1ed92a1472d5a6c2180621b893fef6db234974c3ec243aebe885"
     },
     {
       "path": "assets/previews/stations/station.outfitter.chase.png",
-      "sha256": "2f7a5445ddaeca03704b5c7e92617b6286056683dad2dd7c9ec9a3ef913163dc"
+      "sha256": "c3f10603c7d9873fe742b11108cda617c723234c157d2cd4caad1b40b2426683"
     },
     {
       "path": "assets/previews/stations/station.outfitter.top.png",
-      "sha256": "39908e78ab1a82934a59410dc44af73493ad75973c57222520b47f0fe137249e"
+      "sha256": "0369332dc9c45709dbf697d3353df64579becd2a1c54a83d255c6ffec1ab2db8"
     },
     {
       "path": "assets/previews/stations/station.outfitter.side.png",
-      "sha256": "7c20ab6733f4dcf766a2dbb8af9ef7702f4b0f4dc91a842ddae04f3164a4c53c"
+      "sha256": "8211abff493bd1333f94fbd69e9688005de423bf01a7b9865661f314db27f959"
     }
   ],
   "verification": {

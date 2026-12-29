@@ -162,12 +162,9 @@ fn quay_parts(quay: &Quay, berth: &Berth) -> Option<[Reaching3d; 3]> {
 }
 
 /// Clamps and airlock of berth `index` as a ship of `class` uses it.  Only the
-/// berths at the quays have them; they follow the fixed ones.
+/// berths at the quays have them.
 fn reaching_parts(kind: DockKind, index: usize, class: ShipClassId) -> Option<[Reaching3d; 3]> {
-    let quay = kind
-        .spec()
-        .quays
-        .get(index.checked_sub(kind.berths().len())?)?;
+    let quay = &kind.spec().quays[kind.quay_number(index)?];
     quay_parts(quay, &quay.berth(class)?)
 }
 
@@ -240,7 +237,7 @@ fn spawn_site(
             if site.kind == DockKind::Amboss {
                 crate::drones::spawn_closed_covers(dock, server, "ship.concept.01.werft");
             }
-            // A gate has one pair of doors for both of its lanes.
+            // Every gate has one pair of doors for both of its lanes.
             for gate in site.kind.spec().gates {
                 let opening = Mouth {
                     centre: gate.centre,
@@ -275,7 +272,7 @@ fn spawn_site(
             let cube = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
             let steel = materials.add(Color::srgb(0.16, 0.19, 0.22));
             let lock = materials.add(Color::srgb(0.25, 0.62, 0.42));
-            for berth in site.kind.berths().len()..site.kind.berth_slots() {
+            for berth in (0..site.kind.spec().quays.len()).map(|n| site.kind.quay_index(n)) {
                 for part in 0..3 {
                     // The last part is the airlock; its shape follows the ship.
                     let material = if part == 2 { &lock } else { &steel };
@@ -611,7 +608,7 @@ mod tests {
     #[test]
     fn clamps_reach_from_the_quay_edge_to_the_hull() {
         let kind = DockKind::Chemistry;
-        let index = kind.berths().len();
+        let index = kind.quay_index(0);
         let quay = &kind.spec().quays[0];
         assert!(reaching_parts(kind, index, ShipClassId::Scout).is_none());
         for class in [

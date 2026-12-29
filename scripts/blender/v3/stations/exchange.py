@@ -1,9 +1,8 @@
-"""Rohstoffbörse (docs/station-design.md §11, §12): one wedge hull with the
-Schlund in its bow and the price board above it.  Three open ore silos (-X) and
+"""Rohstoffbörse (docs/station-design.md §11, §12): one wedge hull with the two
+Schlunde in its bow and the trading office above them.  Three open ore silos (-X) and
 three gas tanks (+X) are sunk halfway into the flanks; they are the roots of the
 four Fluegelkais.  The stern carries the freight fork (ore tippers left, gas taps
-right), the dial of the scale above it and the weighbridge below.  It only buys,
-stores and resells."""
+right) and the weighbridge below.  It only buys, stores and resells."""
 import math
 
 from stations import common
@@ -15,7 +14,6 @@ STERN = 40.0  # transom: the cells end here
 FORK = STERN + common.CELL_DEPTH
 QUAY_X, QUAY_TIP_X, QUAY_Y = 76.0, 286.0, 34.0
 SILO_X, SILO_R, SILO_Z = 66.0, 10.5, (-13.0, 8.0, 29.5)
-BOARD_Z = -60.0
 
 # (z, half width of the flank, chine height, half width of deck and of keel).
 # All chamfers rise 3:4, which keeps every face of the hull flat.
@@ -38,7 +36,8 @@ LAYOUT = {
                + [common.quay_turret(quay, "S") for quay in QUAYS],
     "projectors": [(sx * 26.0, 38.2, 28.0, (0, 1, 0)) for sx in (-1.0, 1.0)]
                   + [(sx * 26.0, -36.7, 28.0, (0, -1, 0)) for sx in (-1.0, 1.0)]
-                  + [(sx * 41.4, 43.0, BOARD_Z - 2.4, (0, 0, -1)) for sx in (-1.0, 1.0)]
+                  # On the front of the trading office.
+                  + [(sx * 7.0, 25.0, -46.2, (0, 0, -1)) for sx in (-1.0, 1.0)]
                   + [(sx * 40.0, 27.0, STERN + 0.2, (0, 0, 1)) for sx in (-1.0, 1.0)]
                   + [(sx * 44.0, -27.0, STERN + 0.2, (0, 0, 1)) for sx in (-1.0, 1.0)]
                   + [(sx * 66.2, 0.0, -35.0, (int(sx), 0, 0)) for sx in (-1.0, 1.0)]
@@ -57,10 +56,8 @@ LAYOUT = {
         ((-67.0, -19.0, -10.0), (67.0, 19.0, STERN)),
         ((-59.0, 19.0, -10.0), (59.0, 27.0, STERN)), ((-47.0, 27.0, -10.0), (47.0, 38.0, STERN)),
         ((-59.0, -27.0, -10.0), (59.0, -19.0, STERN)), ((-49.0, -36.5, -10.0), (49.0, -27.0, STERN)),
-        # Kontor, price board, dial, weighbridge.
+        # Kontor and weighbridge.
         ((-15.0, 23.0, -46.0), (15.0, 35.0, -36.0)), ((-18.2, 30.0, -36.0), (18.2, 42.0, -10.0)),
-        ((-42.8, 23.0, BOARD_Z - 2.2), (42.8, 47.0, BOARD_Z + 2.2)),
-        ((-9.0, 18.0, STERN), (9.0, 36.0, STERN + 2.6)),
         ((-30.0, -29.0, STERN), (30.0, -24.6, 88.0)),
         # Silos (with their hoppers) and tanks, conveyor and manifold on top.
         ((-76.5, -40.0, -23.5), (-55.5, 45.0, STERN)), ((55.5, -43.0, -23.5), (76.5, 43.0, STERN)),
@@ -86,7 +83,6 @@ def body(s):
     hull(s, fine)
     plating(s, detail, fine)
     kontor(s, detail, fine)
-    price_board(s, detail, fine)
     quay_roots(s, fine)
     for z in SILO_Z:
         silo(s, -SILO_X, z, detail, fine)
@@ -95,7 +91,7 @@ def body(s):
     manifold(s, detail, fine)
     for side in (-1.0, 1.0):
         s.box("EmitterPad", (side * 62.0, 0.0, -35.0), (8.0, 8.0, 8.0), "shell")
-    dial(s, detail, fine)
+    stern_slits(s, fine)
     weighbridge(s, detail, fine)
 
 
@@ -203,53 +199,6 @@ def kontor(s, detail, fine):
                 s.box("Mullion", (side * 18.2, y, z), (0.3, 2.6, 0.35), "dark")
 
 
-# ------------------------------------------------------------------- price board
-def seven(s, number, x, y, z, facing):
-    """A small seven-segment figure; `facing` is -1 (front) or 1 (back)."""
-    bars = {"a": (0.0, 1.5, 1.5, 0.4), "g": (0.0, 0.0, 1.5, 0.4), "d": (0.0, -1.5, 1.5, 0.4),
-            "f": (0.75, 0.75, 0.4, 1.5), "e": (0.75, -0.75, 0.4, 1.5),
-            "b": (-0.75, 0.75, 0.4, 1.5), "c": (-0.75, -0.75, 0.4, 1.5)}
-    for key in common.DIGITS[number]:
-        dx, dy, w, h = bars[key]
-        common.decal(s, "Price", (x - facing * dx, y + dy, z), (w, h, 0.0), (0, 0, facing), "window")
-
-
-def price_board(s, detail, fine):
-    z = BOARD_Z
-    for side in (-1.0, 1.0):
-        s.box("BoardStrut", (side * 27.0, 21.5, z), (4.0, 7.0, 3.0), "dark")
-        s.box("BoardPost", (side * 41.4, 35.0, z), (2.8, 24.0, 4.4), "accent")
-    s.box("Board", (0.0, 35.0, z), (80.0, 21.0, 3.0), "dark")
-    for y in (24.0, 46.0):
-        s.box("BoardFrame", (0.0, y, z), (80.0, 1.8, 3.8), "accent")
-    wares = ("ore", "canopy", "hull", "warn", "rock", "glass", "plate", "accent")
-    figures = ((247, 318), (176, 425), (531, 264), (382, 147))
-    trends = ((1, 0), (0, 1), (1, 1), (0, 1))
-    # Front (-Z, its left is +X) and back.
-    for facing in (-1, 1):
-        face = z + facing * 1.52
-        for row in range(4 if fine else 3):
-            y = 42.0 - row * (4.7 if fine else 6.0)
-            for column, centre in enumerate((20.0, -18.0)):
-                left = -facing  # screen left as a sign of x
-                x = centre * left
-                if not fine:
-                    common.decal(s, "Price", (x, y, face), (20.0, 2.6, 0.0), (0, 0, facing), "window")
-                    continue
-                ware = wares[row * 2 + column]
-                common.decal(s, "Ware", (x + left * 12.5, y, face), (4.6, 3.0, 0.0), (0, 0, facing), ware)
-                up = trends[row][column]
-                common.decal(s, "Trend", (x - left * 10.5, y, face), (3.0, 1.4, 0.0), (0, 0, facing),
-                             "engine" if up else "warn")
-                if detail and facing < 0:
-                    for place, digit in enumerate(str(figures[row][column])):
-                        seven(s, int(digit), x + left * (5.0 - place * 3.6), y, face, facing)
-                else:
-                    common.decal(s, "Price", (x - left * 0.5, y, face), (11.0, 2.4, 0.0), (0, 0, facing), "window")
-    if fine:
-        common.decal(s, "BoardDivider", (0.0, 35.0, z - 1.52), (0.6, 18.0, 0.0), (0, 0, -1), "accent")
-
-
 # ------------------------------------------------------------------------- flanks
 def quay_roots(s, fine):
     """Fairings that carry the wings out of the silos and tanks."""
@@ -351,24 +300,13 @@ def manifold(s, detail, fine):
 
 
 # -------------------------------------------------------------------------- stern
-def dial(s, detail, fine):
-    """The dial of the scale above the freight cells."""
-    y = 27.0
-    s.cyl("DialRim", (0.0, y, STERN + 1.0), 9.0, 2.2, "accent", segments=16)
-    s.cyl("DialFace", (0.0, y, STERN + 2.15), 7.4, 0.3, "window", segments=16)
-    s.between("Needle", (0.0, y, STERN + 2.55), (3.8, y + 4.2, STERN + 2.55), 0.45, "dark")
+def stern_slits(s, fine):
+    """Light slits above and below the freight cells."""
     if not fine:
         return
-    s.cyl("Hub", (0.0, y, STERN + 2.5), 1.0, 0.5, "dark", segments=8)
-    for dx, dy, w, h in ((0, 6.0, 0.6, 1.8), (6.0, 0, 1.8, 0.6), (-6.0, 0, 1.8, 0.6),
-                         (4.3, 4.3, 0.9, 0.9), (-4.3, 4.3, 0.9, 0.9), (-4.3, -4.3, 0.9, 0.9), (4.3, -4.3, 0.9, 0.9)):
-        if detail:
-            common.decal(s, "Tick", (dx, y + dy, STERN + 2.33), (w, h, 0.0), (0, 0, 1), "dark")
-    # Light slits beside the dial and under the cells.
     for side in (-1.0, 1.0):
-        common.decal(s, "SternSlit", (side * 24.0, 31.0, STERN + 0.03), (20.0, 0.7, 0.0), (0, 0, 1), "window")
-        common.decal(s, "SternSlit", (side * 24.0, 23.0, STERN + 0.03), (20.0, 0.7, 0.0), (0, 0, 1), "window")
-        common.decal(s, "SternSlit", (side * 24.0, -19.0, STERN + 0.03), (20.0, 0.7, 0.0), (0, 0, 1), "window")
+        for y in (31.0, 23.0, -19.0):
+            common.decal(s, "SternSlit", (side * 24.0, y, STERN + 0.03), (20.0, 0.7, 0.0), (0, 0, 1), "window")
 
 
 def weighbridge(s, detail, fine):

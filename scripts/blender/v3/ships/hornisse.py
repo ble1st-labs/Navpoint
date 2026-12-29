@@ -1,6 +1,7 @@
 """Hornisse (55 u): glass cannon.  A slim wasp body with a long glazed nose,
 four short gun barrels in fairings on the hull, a banded abdomen and two missile
-pods hugging its flanks."""
+pods hugging its flanks.  The whole upper bow with the glazing is the escape
+capsule for up to eight."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.21.glaskanne"
@@ -21,15 +22,22 @@ LAYOUT = {
         {"at": (0.0, -3.4, 17.0), "facing": (0, -1, 0), "radius": 1.0},
         {"at": (-4.4, 0.1, 4.6), "facing": (-1, 0, 0), "radius": 0.7},
         {"at": (4.4, 0.1, 4.6), "facing": (1, 0, 0), "radius": 0.7},
+        {"at": (0.0, 3.4, 10.0), "facing": (0, 1, 0), "radius": 0.9},
+        {"at": (0.0, -0.25, -27.0), "facing": (0, 0, -1), "radius": 0.3},
+        {"at": (0.0, 1.85, 25.0), "facing": (0, 0, 1), "radius": 0.4},
     ],
     "gear": [(-1.8, -2.85, -9.0), (1.8, -2.85, -9.0), (-2.6, -3.4, 18.0), (2.6, -3.4, 18.0)],
     "ground": -4.2,
     "containers": [{"centre": (0.0, -1.6, 9.0), "size": SMALL_BOX, "out": (0, -1, 0), "face": -3.4}],
-    "capsules": [{"size": "medium", "centre": (0.0, 2.2, z), "out": (0, 1, 0), "face": 3.4}
-                 for z in (5.4, 14.4)],
+    "cockpit": {
+        "profile": [(-24.0, 0.5), (-3.2, 0.5), (-3.2, 7.0), (-24.0, 7.0)],
+        "half": 3.6, "at": (0.0, 2.2, -12.5), "size": 0.6,
+        "nozzles": [(-1.8, 0.35, -6.0), (1.8, 0.35, -6.0)],
+        "brakes": [(-2.0, 0.35, -16.0), (2.0, 0.35, -16.0)],
+    },
 }
 
-CORE = [(-27.0, 0.3, -0.8, 0.4, 0.1), (-20.0, 1.8, -2.0, 1.6, 0.5), (-10.0, 3.0, -2.8, 2.7, 0.9),
+CORE = [(-27.0, 0.55, -0.9, 0.5, 0.15), (-20.0, 1.8, -2.0, 1.6, 0.5), (-10.0, 3.0, -2.8, 2.7, 0.9),
         (-3.0, 3.4, -3.4, 3.4, 1.0), (1.0, 4.4, -3.4, 3.4, 1.2), (19.0, 4.4, -3.4, 3.4, 1.2),
         (25.0, 3.0, -2.2, 2.4, 0.8)]
 
@@ -81,7 +89,7 @@ def build(s):
                       (-5.4, 1.8, 2.4, 4.3, 0.6)], "canopy")
     if not far:
         s.loft("CanopyHood", [(-5.45, 2.0, 2.4, 4.45, 0.6), (-3.4, 1.4, 2.6, 3.7, 0.3)], "second")
-        s.rcs((3.1, 1.2, -12.0), (3.7, -0.4, 23.6), 0.8)
+        s.rcs((2.6, -1.2, -16.0), (3.7, -0.4, 23.6), 0.8)
     for side in (-1, 1):
         s.window_row(side * 4.46, 1.0, 1.6, 2.8, side, skip=5)
         s.window_row(side * 4.46, -1.2, 1.6, 2.8, side, skip=5)

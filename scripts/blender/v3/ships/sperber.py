@@ -1,6 +1,6 @@
 """Sperber (26 u): interceptor with a deep fuselage.  Two gun pods sit well aft
 beside it, swept wings behind them, canted twin fins at the tail.  One small
-container in the belly, the rescue capsule in the aft deck."""
+container in the belly; the cockpit with its canopy is the escape capsule."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.05.pfeil"
@@ -12,19 +12,26 @@ CLASS = "S"
 BELLY, DECK = -2.2, 3.0
 POD_X = 5.5
 BERTH = (0.0, -0.6, -1.0)
-CAPSULE = (0.0, 1.8, 6.6)
 
 LAYOUT = {
     "fixed": [(-POD_X, -0.2, -4.0), (POD_X, -0.2, -4.0)],
     "projectors": [
         {"at": (0.0, BELLY, 5.6), "facing": (0, -1, 0), "radius": 0.5},
-        {"at": (-6.35, -0.2, 3.0), "facing": (-1, 0, 0), "radius": 0.34},
-        {"at": (6.35, -0.2, 3.0), "facing": (1, 0, 0), "radius": 0.34},
+        {"at": (-6.35, -0.2, 0.2), "facing": (-1, 0, 0), "radius": 0.34},
+        {"at": (6.35, -0.2, 0.2), "facing": (1, 0, 0), "radius": 0.34},
+        {"at": (0.0, DECK, 7.0), "facing": (0, 1, 0), "radius": 0.5},
+        {"at": (0.0, -0.25, -13.0), "facing": (0, 0, -1), "radius": 0.3},
+        {"at": (0.0, -0.8, 12.4), "facing": (0, 0, 1), "radius": 0.42},
     ],
     "gear": [(0.0, BELLY, -6.8), (-POD_X, -0.8, 7.0), (POD_X, -0.8, 7.0)],
     "ground": -3.2,
     "containers": [{"centre": BERTH, "size": (4.0, 3.6, 8.0), "out": (0, -1, 0), "face": BELLY}],
-    "capsules": [{"size": "medium", "centre": CAPSULE, "out": (0, 1, 0), "face": DECK}],
+    "cockpit": {
+        "profile": [(-9.2, 0.8), (-5.6, 0.8), (-5.6, 1.5), (1.2, 1.5), (1.2, 6.0), (-9.2, 6.0)],
+        "half": 2.2, "at": (0.0, 2.3, -3.8), "size": 0.4,
+        "nozzles": [(-1.2, 1.35, -0.6), (1.2, 1.35, -0.6)],
+        "brakes": [(-1.5, 1.35, -4.8), (1.5, 1.35, -4.8)],
+    },
 }
 
 
@@ -38,7 +45,7 @@ def fin(s, name, outline, half, paint):
 
 def build(s):
     detail, far = s.lod == "LOD0", s.lod == "LOD2"
-    hull = [(-13.0, 0.2, -0.4, 0.0, 0.05), (-8.5, 2.4, -1.9, 1.4, 0.6), (-6.4, 3.3, BELLY, 2.3, 0.7),
+    hull = [(-13.0, 0.55, -0.75, 0.25, 0.12), (-8.5, 2.4, -1.9, 1.4, 0.6), (-6.4, 3.3, BELLY, 2.3, 0.7),
             (-3.0, 3.8, BELLY, DECK, 0.9), (10.6, 3.8, BELLY, DECK, 0.9), (12.4, 2.6, -1.5, 2.1, 0.6)]
     s.loft("Fuselage", [hull[0], hull[2], hull[3], hull[4]] if far else hull)
     for side in (-1, 1):
@@ -73,7 +80,7 @@ def build(s):
         s.rcs((3.75, -0.2, -4.6), (3.9, 0.9, 9.6), 0.34)
         s.box("CanopyBow", (0.0, 4.12, -3.4), (1.7, 0.14, 0.22), "dark")
         for side in (-1, 1):
-            s.box("Intake", (side * 2.3, DECK + 0.12, 0.6), (0.7, 0.34, 2.4), "dark")
+            s.box("Intake", (side * 2.75, DECK + 0.12, 2.6), (0.7, 0.34, 2.4), "dark")
             s.plate("WingStripe", [(side * 6.8, 3.4), (side * 7.6, 4.5), (side * 7.6, 7.6), (side * 6.8, 7.1)],
                     -0.05, 0.05, "accent")
     if detail:

@@ -60,6 +60,21 @@ pub(crate) struct CapsuleBerth {
     pub(crate) out: Vec3,
 }
 
+/// A cockpit that leaves the ship as its escape capsule: a model of its own
+/// which completes the hull.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct Cockpit {
+    /// LOD0 path of the model.
+    pub(crate) model: &'static str,
+    /// Where its origin sits on the ship.
+    pub(crate) anchor: Vec3,
+    /// Separation and brake jets relative to that origin.
+    pub(crate) nozzles: [Vec3; 2],
+    pub(crate) brakes: [Vec3; 2],
+    /// Size of the exhaust puffs.
+    pub(crate) size: f32,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) enum Bay {
     /// Opens upwards; `centre.y` is the deck top.
@@ -90,8 +105,10 @@ pub(crate) struct ShipLayout {
     pub(crate) ground: f32,
     pub(crate) bays: &'static [Bay],
     pub(crate) containers: &'static [ContainerBerth],
-    /// Empty on the Lotse: its cockpit is the capsule.
+    /// Empty where the cockpit is the capsule (and on the Lotse, whose cockpit
+    /// `escape_capsules.rs` knows itself).
     pub(crate) capsules: &'static [CapsuleBerth],
+    pub(crate) cockpit: Option<Cockpit>,
     /// `None` for the four ships whose thrusters `rcs.rs` lists itself.
     pub(crate) rcs: Option<Rcs>,
     pub(crate) mains: &'static [Vec3],
@@ -159,10 +176,19 @@ mod tests {
             }
             assert!(!ship.containers.is_empty(), "{} {}", ship.asset_id, "cargo");
             assert!(
-                !ship.capsules.is_empty() || ship.asset_id == "ship.m2.scout",
+                !ship.capsules.is_empty()
+                    || ship.cockpit.is_some()
+                    || ship.asset_id == "ship.m2.scout",
                 "{} without capsule",
                 ship.asset_id
             );
+            if let Some(cockpit) = ship.cockpit {
+                let runtime =
+                    std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+                assert!(runtime.join(cockpit.model).is_file(), "{}", cockpit.model);
+                assert!(cockpit.anchor.cmpge(ship.min).all(), "{}", ship.asset_id);
+                assert!(cockpit.anchor.cmple(ship.max).all(), "{}", ship.asset_id);
+            }
             for out in ship
                 .containers
                 .iter()

@@ -1,6 +1,7 @@
 """Habicht (31 u): patrol boat.  Two gun booms reach forward beside a deep
-central hull, broad cranked wings and a long tail with twin fins.  Container in
-the belly, rescue capsule in the aft deck."""
+central hull, broad cranked wings and a long tail with twin fins.  The forward
+cabin with the cockpit is the escape capsule for four, the container sits
+behind it in the belly."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.37.patrouille"
@@ -10,8 +11,7 @@ ACCENT = "#3A5A8C"
 CLASS = "S"
 
 BELLY, DECK = -2.4, 3.0
-BERTH = (0.0, -0.8, -1.2)
-CAPSULE = (0.0, 1.8, 7.0)
+BERTH = (0.0, -0.8, 5.0)
 
 LAYOUT = {
     "turrets": [(0.0, DECK, 0.6)],
@@ -19,19 +19,26 @@ LAYOUT = {
     "projectors": [
         {"at": (-9.2, -0.4, -5.0), "facing": (-1, 0, 0), "radius": 0.45},
         {"at": (9.2, -0.4, -5.0), "facing": (1, 0, 0), "radius": 0.45},
-        {"at": (0.0, BELLY, 9.0), "facing": (0, -1, 0), "radius": 0.55},
+        {"at": (0.0, BELLY, 10.2), "facing": (0, -1, 0), "radius": 0.55},
         {"at": (0.0, 1.6, 13.0), "facing": (0, 0, 1), "radius": 0.45},
+        {"at": (0.0, DECK, 5.0), "facing": (0, 1, 0), "radius": 0.55},
+        {"at": (0.0, -0.4, -15.0), "facing": (0, 0, -1), "radius": 0.3},
     ],
-    "gear": [(0.0, BELLY, -7.6), (-2.4, BELLY, 5.6), (2.4, BELLY, 5.6)],
+    "gear": [(0.0, BELLY, -7.6), (-2.4, BELLY, 10.2), (2.4, BELLY, 10.2)],
     "ground": -3.1,
     "containers": [{"centre": BERTH, "size": (4.0, 3.6, 8.0), "out": (0, -1, 0), "face": BELLY}],
-    "capsules": [{"size": "medium", "centre": CAPSULE, "out": (0, 1, 0), "face": DECK}],
+    "cockpit": {
+        "profile": [(-15.5, 0.15), (-1.1, 0.15), (-1.1, 7.0), (-15.5, 7.0)],
+        "half": 4.0, "at": (0.0, 2.0, -6.6), "size": 0.55,
+        "nozzles": [(-2.0, 0.0, -3.0), (2.0, 0.0, -3.0)],
+        "brakes": [(-2.4, 0.0, -8.0), (2.4, 0.0, -8.0)],
+    },
 }
 
 
 def build(s):
     detail, far = s.lod == "LOD0", s.lod == "LOD2"
-    hull = [(-15.0, 0.3, -0.7, 0.0, 0.1), (-10.0, 2.4, -2.1, 1.6, 0.6), (-8.8, 3.1, BELLY, 2.3, 0.7),
+    hull = [(-15.0, 0.55, -0.9, 0.1, 0.12), (-10.0, 2.4, -2.1, 1.6, 0.6), (-8.8, 3.1, BELLY, 2.3, 0.7),
             (-5.0, 3.9, BELLY, DECK, 0.9), (11.4, 3.9, BELLY, DECK, 0.9), (13.0, 3.0, -1.6, 2.4, 0.7)]
     s.loft("Hull", [hull[0], hull[2], hull[3], hull[4]] if far else hull)
     for side in (-1, 1):
@@ -58,7 +65,7 @@ def build(s):
                 0.07, 0.08, "accent")
         s.loft("BoomCap", [(-13.05, 0.58, -0.93, 0.13, 0.2, side * 8.0), (-11.6, 0.9, -1.14, 0.38, 0.3, side * 8.0)],
                "accent")
-        s.window_row(side * 3.96, 0.9, -3.4, 1.6, side, skip=4)
+        s.window_row(side * 3.96, 1.3, -3.4, 1.6, side, skip=4)
     canopy = [(-9.4, 0.3, 1.1, 1.8, 0.1), (-6.4, 1.5, 1.8, 4.2, 0.8), (-3.8, 1.5, 2.7, 4.2, 0.8)]
     s.loft("Canopy", canopy[::2] if far else canopy, "canopy")
     if not far:

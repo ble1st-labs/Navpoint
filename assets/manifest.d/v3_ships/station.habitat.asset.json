@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.habitat.blend",
-    "sha256": "5707e2ce807ecbf6fdcfc7692d7ea54409b5a5e702052f4a1418174256736f8c"
+    "sha256": "9133d68215ab274537b9904a7a8e3619621a8a2660f71d1f654a920089f8b6d3"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 6006,
+      "triangles": 6408,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -24,18 +24,18 @@
       "bounds": {
         "min": [
           -377.0,
-          -103.84000396728516,
+          -151.83999633789062,
           -135.5410614013672
         ],
         "max": [
           330.20001220703125,
-          192.8000030517578,
+          240.8000030517578,
           140.02000427246094
         ]
       }
     },
     "LOD1": {
-      "triangles": 4116,
+      "triangles": 4446,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -44,18 +44,18 @@
       "bounds": {
         "min": [
           -377.0,
-          -103.84000396728516,
+          -151.83999633789062,
           -134.52294921875
         ],
         "max": [
           330.20001220703125,
-          192.8000030517578,
+          240.8000030517578,
           140.02000427246094
         ]
       }
     },
     "LOD2": {
-      "triangles": 2070,
+      "triangles": 2084,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -64,12 +64,12 @@
       "bounds": {
         "min": [
           -377.0,
-          -103.36000061035156,
+          -151.36000061035156,
           -134.0
         ],
         "max": [
           330.20001220703125,
-          192.8000030517578,
+          240.8000030517578,
           140.0
         ]
       }
@@ -78,41 +78,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.habitat.lod0.glb",
-      "bytes": 797384,
-      "sha256": "a5bcb48160d3903366aeaa2940e82e01e740c0e56e4c7f8141746d87fc78eea6"
+      "bytes": 846384,
+      "sha256": "c862702d09ef6c7f08443e5cb631289c0e383025a71c8de1fd8e15124c166208"
     },
     {
       "path": "assets/runtime/stations/station.habitat.lod1.glb",
-      "bytes": 553912,
-      "sha256": "bd6b47beb2b39f94ccf298df223a37acd45ef00b1fc165405aa83283dca7656c"
+      "bytes": 595564,
+      "sha256": "696cc2c882bf6ff1280d21c85c92b2e6d008b5116fed087119bda187cfc3d1f2"
     },
     {
       "path": "assets/runtime/stations/station.habitat.lod2.glb",
-      "bytes": 281248,
-      "sha256": "7284460640dec79652cd7502d4f2e66b891653bfc0a5b4264cab15f8635930db"
+      "bytes": 282752,
+      "sha256": "28b2d8ef7fa33a94cffdd915118b12c2cbb6a1deb95fe2123c4915158d2787fa"
     },
     {
       "path": "assets/runtime/stations/station.habitat_collision.glb",
-      "bytes": 150872,
-      "sha256": "b78ea4805b2737226f9bb59a4c8dc400792d1fcf6bf207bc3b3d7559c642199f"
+      "bytes": 158292,
+      "sha256": "89fb479a423cfe49caa59e1f2e755f5a2efd24e2236aeb8a60772b200fc93471"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.habitat.three_quarter.png",
-      "sha256": "22d3af93f046c7bc433abdbbc38cf994a83a34365ef0948a9954b0d8fe909b3d"
+      "sha256": "4557a0dbefe9b6c675bc1bfbd9d52cb5b4e4b587406c59dcb53d74bafb963f1d"
     },
     {
       "path": "assets/previews/stations/station.habitat.chase.png",
-      "sha256": "b8618765571a0443e00a15d19cf41b14044356c58614bf035585446b4367c57f"
+      "sha256": "ef07ff122d7ff96669d3189e094e941b758b9ec1f2111533b509f8cc9a4e5eab"
     },
     {
       "path": "assets/previews/stations/station.habitat.top.png",
-      "sha256": "844315ba6c649c6b91d357ddf4209cfde4f167870da169fd817c2005f5c3d797"
+      "sha256": "399c1b4516ca600eeed398982bc05c26d685edb2281b2919a8c3040cee5de505"
     },
     {
       "path": "assets/previews/stations/station.habitat.side.png",
-      "sha256": "84070b664bd82411fdea550d0103fa39cbbc2e86c5f92c674a30ce0aed8de1a5"
+      "sha256": "0ebf75559cc43119d9ff331e9d709e0293ea94825f832368a778b24a01a13d6b"
     }
   ],
   "verification": {

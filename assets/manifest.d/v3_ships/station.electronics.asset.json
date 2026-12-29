@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.electronics.blend",
-    "sha256": "f5cd89193220a99dd2b5f0399442f34036a3d054ec9a07a956d80bcb9e786813"
+    "sha256": "e269a473aa4704ea1713a4a6996be5d604e7024fb141782f2e129db21a21661d"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 6604,
+      "triangles": 6736,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -24,18 +24,18 @@
       "bounds": {
         "min": [
           -351.92999267578125,
-          -95.38999938964844,
+          -111.38999938964844,
           -109.5199966430664
         ],
         "max": [
           351.92999267578125,
-          66.08000183105469,
+          82.08000183105469,
           106.0199966430664
         ]
       }
     },
     "LOD1": {
-      "triangles": 4860,
+      "triangles": 4968,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -44,18 +44,18 @@
       "bounds": {
         "min": [
           -351.92999267578125,
-          -95.38999938964844,
+          -111.38999938964844,
           -109.5199966430664
         ],
         "max": [
           351.92999267578125,
-          66.08000183105469,
+          82.08000183105469,
           106.0199966430664
         ]
       }
     },
     "LOD2": {
-      "triangles": 1734,
+      "triangles": 1712,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -64,12 +64,12 @@
       "bounds": {
         "min": [
           -351.9599914550781,
-          -95.41999816894531,
+          -111.41999816894531,
           -109.5199966430664
         ],
         "max": [
           351.9599914550781,
-          66.08000183105469,
+          82.08000183105469,
           106.0
         ]
       }
@@ -78,41 +78,41 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.electronics.lod0.glb",
-      "bytes": 900408,
-      "sha256": "e7b084d83fbedae737cf5448338754119e9fab7fede9ae28d9e4b4c1fb0a43db"
+      "bytes": 916540,
+      "sha256": "c9fbb3f65cc727947b1212ca392c29d5aa5d04af0b35721766273caa2be37286"
     },
     {
       "path": "assets/runtime/stations/station.electronics.lod1.glb",
-      "bytes": 667828,
-      "sha256": "efa2961ae99f05a5a0c6c904eee99b18455b1eae558505b73ec10b751ccaa7e1"
+      "bytes": 681508,
+      "sha256": "5f873d0060bde62cd0afc80dd522e78115c309fba3a404e779b191337ba6272f"
     },
     {
       "path": "assets/runtime/stations/station.electronics.lod2.glb",
-      "bytes": 237300,
-      "sha256": "0b5866c15d1b1858f880938351b5d25ee35fa6305c7ac75dd93526dd044a8c52"
+      "bytes": 234120,
+      "sha256": "6c3e569a5ac10af3966ee81bfe37b2bbbc3265f37699534d450a76c99bbda6de"
     },
     {
       "path": "assets/runtime/stations/station.electronics_collision.glb",
-      "bytes": 76316,
-      "sha256": "827b47fe64ceef58bf36a812572cc7f243c803bac17bf92ac3edf6273246fac2"
+      "bytes": 77304,
+      "sha256": "853e2b7b55bff86d2ef169d957940033ec3ffd573d49e027b9f1156cb91a68ec"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/stations/station.electronics.three_quarter.png",
-      "sha256": "b6eb87feb5eacb8458531bfea37d15d7901664da8ae0ae863800057ecb455f44"
+      "sha256": "9b35a31789292c7895273a041a0568d450b78ee352f27690b6b8d7a15d31da59"
     },
     {
       "path": "assets/previews/stations/station.electronics.chase.png",
-      "sha256": "bbbad7c580f953ee4e2a8835943523f6bf8d6a1517fb3371f5484bb72eaa4436"
+      "sha256": "a4a17c672ab64de0df1e644f67634d7ed339fc3fa513dda977fb789d9103dd24"
     },
     {
       "path": "assets/previews/stations/station.electronics.top.png",
-      "sha256": "a8f1ddaa5db1a061925771dcf5c35d7db5e14769445541b7e3bda71ee8cd1fac"
+      "sha256": "294c9f85b53c56ee94febe40a6d644a07c30f20b923de523cd003d870dd71e1a"
     },
     {
       "path": "assets/previews/stations/station.electronics.side.png",
-      "sha256": "f7a9baf63a63479e68736a9a41df3c56949c5d4cb67af7ac3cbf9110407ef4c4"
+      "sha256": "e8befc829a4dfe10a9db1f9f3633773d974074284848392d27f177c8167091a0"
     }
   ],
   "verification": {

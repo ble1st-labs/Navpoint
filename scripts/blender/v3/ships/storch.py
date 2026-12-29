@@ -1,6 +1,6 @@
 """Storch (32 u): rescue boat.  A forked bow takes escape capsules in between
-its two prongs, engines sit on white wings carrying the red cross.  Its own
-capsule rides in the aft deck, one small container below it."""
+its two prongs, engines sit on white wings carrying the red cross.  The bridge
+above the fork is the escape capsule for all six, one small container sits aft."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.35.rettung"
@@ -13,22 +13,27 @@ WHITE = "#E8EAE6"
 BELLY, DECK = -2.6, 3.8
 HALF = 5.6
 BERTH = (0.0, -1.0, 7.4)
-CAPSULE = (0.0, 2.6, 8.0)
 
 LAYOUT = {
     "turrets": [(0.0, DECK, 1.6)],
     "projectors": [
         # The bow projector pulls capsules into the fork.
         {"at": (0.0, 1.1, -8.0), "facing": (0, 0, -1), "radius": 0.5},
-        {"at": (-6.84, -0.3, -8.6), "facing": (-1, 0, 0), "radius": 0.55},
-        {"at": (6.84, -0.3, -8.6), "facing": (1, 0, 0), "radius": 0.55},
+        {"at": (-6.88, -0.3, -8.6), "facing": (-1, 0, 0), "radius": 0.55},
+        {"at": (6.88, -0.3, -8.6), "facing": (1, 0, 0), "radius": 0.55},
         {"at": (0.0, BELLY, -4.0), "facing": (0, -1, 0), "radius": 0.55},
         {"at": (0.0, BELLY, 1.4), "facing": (0, -1, 0), "radius": 0.55},
         {"at": (0.0, 0.2, 14.0), "facing": (0, 0, 1), "radius": 0.5},
+        {"at": (0.0, DECK, 8.0), "facing": (0, 1, 0), "radius": 0.6},
     ],
     "drones": [{"kind": "grab", "at": (HALF, 0.4, 0.4), "out": (1, 0, 0)}],
     "containers": [{"centre": BERTH, "size": (4.0, 3.6, 8.0), "out": (0, -1, 0), "face": BELLY}],
-    "capsules": [{"size": "medium", "centre": CAPSULE, "out": (0, 1, 0), "face": DECK}],
+    "cockpit": {
+        "profile": [(-8.6, 2.0), (-0.65, 2.0), (-0.65, 7.0), (-8.6, 7.0)],
+        "half": 5.75, "at": (0.0, 3.6, -4.4), "size": 0.6,
+        "nozzles": [(-3.0, 1.85, -2.2), (3.0, 1.85, -2.2)],
+        "brakes": [(-3.8, 1.85, -6.4), (3.8, 1.85, -6.4)],
+    },
     "gear": [(-3.9, BELLY, -2.5), (3.9, BELLY, -2.5), (-3.9, BELLY, 10.0), (3.9, BELLY, 10.0)],
     "ground": -3.4,
 }

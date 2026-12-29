@@ -1,6 +1,6 @@
 """Depesche (29 u, class S): courier with a pointed nose, a deep fuselage
-holding one small container and a rescue capsule, and twin engine booms closed
-by a tailplane.  The slots beside the fuselage are the negative space."""
+holding one small container, the cockpit section as escape capsule, and twin
+engine booms closed by a tailplane.  The slots beside the fuselage are the negative space."""
 
 ASSET_ID = "ship.concept.09.kurier"
 NAME = "Depesche"
@@ -11,7 +11,6 @@ CLASS = "S"
 BOOM_X = 6.6
 BELLY, DECK = -2.4, 3.0
 BERTH = (0.0, -0.8, -3.4)
-CAPSULE = (0.0, 1.8, 5.2)
 SMALL_BOX = (4.0, 3.6, 8.0)
 
 LAYOUT = {
@@ -22,11 +21,17 @@ LAYOUT = {
         {"at": (-8.15, -0.2, 4.0), "facing": (-1, 0, 0), "radius": 0.45},
         {"at": (8.15, -0.2, 4.0), "facing": (1, 0, 0), "radius": 0.45},
         {"at": (0.0, -0.25, -14.5), "facing": (0, 0, -1), "radius": 0.2},
+        {"at": (0.0, -0.75, 11.2), "facing": (0, 0, 1), "radius": 0.45},
     ],
     "gear": [(0.0, -2.28, -9.0), (-BOOM_X, -1.6, 6.3), (BOOM_X, -1.6, 6.3)],
     "ground": -3.4,
     "containers": [{"centre": BERTH, "size": SMALL_BOX, "out": (0, -1, 0), "face": BELLY}],
-    "capsules": [{"size": "medium", "centre": CAPSULE, "out": (0, 1, 0), "face": DECK}],
+    "cockpit": {
+        "profile": [(-10.8, 0.85), (-7.8, 0.85), (-7.8, 1.3), (-4.4, 1.3), (-4.4, 6.0), (-10.8, 6.0)],
+        "half": 2.4, "at": (0.0, 2.4, -7.2), "size": 0.4,
+        "nozzles": [(-1.2, 1.15, -5.4), (1.2, 1.15, -5.4)],
+        "brakes": [(-1.5, 1.15, -7.2), (1.5, 1.15, -7.2)],
+    },
 }
 
 

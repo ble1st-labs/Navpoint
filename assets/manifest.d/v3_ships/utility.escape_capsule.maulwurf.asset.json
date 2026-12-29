@@ -1,0 +1,116 @@
+{
+  "asset_id": "utility.escape_capsule.maulwurf",
+  "category": "utility",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/escape_capsules/utility.escape_capsule.maulwurf.blend",
+    "sha256": "db6e45aa309bf09167dfb41582a499dd0e13ef409fd298cfa668f616ea1451c4"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 310,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.930000066757202,
+          -2.0500001907348633,
+          -4.3428568840026855
+        ],
+        "max": [
+          2.930000066757202,
+          2.0999999046325684,
+          4.130000114440918
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 246,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.930000066757202,
+          -2.0500001907348633,
+          -4.3428568840026855
+        ],
+        "max": [
+          2.930000066757202,
+          2.0999999046325684,
+          4.130000114440918
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 88,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.9000000953674316,
+          -2.0500001907348633,
+          -4.327272891998291
+        ],
+        "max": [
+          2.9000000953674316,
+          1.9000000953674316,
+          4.100000381469727
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.maulwurf.lod0.glb",
+      "bytes": 47140,
+      "sha256": "e371856f75be0516d29eca43e020ab7a57639493cf85a531e4cdf9ccaeb866f8"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.maulwurf.lod1.glb",
+      "bytes": 38304,
+      "sha256": "6c1fadf54c7d52449fc7a310a2d62d5a2463451bc8f6eea2952b9873c2587430"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.maulwurf.lod2.glb",
+      "bytes": 16500,
+      "sha256": "5ca32d9fdfd59e61d2148a70b24e36bb3375775196c470d026ad99f8608eafa3"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.maulwurf_collision.glb",
+      "bytes": 1588,
+      "sha256": "3d0659a186f9aa9f7f69693af5a2be51d0bb6cad2b3e21f3106fd0baee93b655"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.maulwurf.three_quarter.png",
+      "sha256": "ea6fc96069d269ac1ce601c83ee9bb729d7699100aa1b4f49303d2032900fd5c"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.maulwurf.chase.png",
+      "sha256": "cc274db4034fcf27fb7c718de732757216f652b3d1d0c03b2219af5715aeb66f"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.maulwurf.top.png",
+      "sha256": "383dda643617614d53869856dd53f5efbd5c017d26101da3f11fc1d408d66c35"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.maulwurf.side.png",
+      "sha256": "bd4edd75a7d91ef622d7bcfe96fabcbf101df60c4257ec19fe95f75bd6592c39"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

@@ -25,6 +25,7 @@ LAYOUT = {
            for side in (-1, 1) for y, z in ((9.0, 73.0), (0.0, -8.0))]
         + [{"at": (x, -4.5, -122.0), "facing": (0, 0, -1), "radius": 1.3} for x in (-20.0, 20.0)]
         + [{"at": (0.0, 6.0, 116.0), "facing": (0, 0, 1), "radius": 1.8}]
+        + [{"at": (0.0, TOP + 3.0, -4.0), "facing": (0, 1, 0), "radius": 1.8}]
     ),
     "drones": (
         [{"kind": "guard", "at": (side * HALF, 0.0, side * 73.0), "out": (side, 0, 0)} for side in (-1, 1)]

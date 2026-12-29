@@ -1,6 +1,6 @@
 """Kompass (32 u, class S): chisel nose, a deep hull with two side-by-side
-container berths in its belly, a rescue capsule in the aft deck and two close
-engine pods, each framing an open slot."""
+container berths in its belly, the cockpit section on its foredeck as escape
+capsule and two close engine pods, each framing an open slot."""
 from __future__ import annotations
 
 import json
@@ -17,7 +17,6 @@ BELLY, DECK = -2.4, 3.0
 RIG = json.loads((Path(__file__).resolve().parents[4] / "assets/container_rigs.json")
                  .read_text(encoding="utf-8"))["standard"]
 BERTHS = tuple(tuple(berth) for berth in RIG["berths"])
-CAPSULE = (0.0, 1.8, 9.2)
 POD_X = 10.8
 
 LAYOUT = {
@@ -28,7 +27,12 @@ LAYOUT = {
     "gear": [(0.0, BELLY, -7.4), (-5.3, BELLY, 9.0), (5.3, BELLY, 9.0)],
     "ground": -3.4,
     "containers": [{"centre": centre, "size": SMALL_BOX, "out": (0, -1, 0), "face": BELLY} for centre in BERTHS],
-    "capsules": [{"size": "medium", "centre": CAPSULE, "out": (0, 1, 0), "face": DECK}],
+    "cockpit": {
+        "profile": [(-11.6, 0.6), (-1.2, 0.6), (-1.2, 6.0), (-11.6, 6.0)],
+        "half": 3.0, "at": (0.0, 2.2, -6.4), "size": 0.5,
+        "nozzles": [(-1.7, 0.45, -3.0), (1.7, 0.45, -3.0)],
+        "brakes": [(-2.4, 0.45, -8.6), (2.4, 0.45, -8.6)],
+    },
 }
 
 
@@ -61,7 +65,7 @@ def build(s):
             s.loft("Fin", [(9.0, 0.14, 1.2, 1.8, 0.03, side * POD_X), (13.0, 0.16, 1.2, 3.6, 0.04, side * POD_X),
                            (14.4, 0.1, 2.2, 3.5, 0.02, side * POD_X)], "accent")
         if not far:
-            s.loft("NoseStripe", [(-14.4, 0.3, 0.38, 0.6, 0.0, side * 2.2), (-10.0, 0.35, 1.8, 2.02, 0.0, side * 3.9)],
+            s.loft("NoseStripe", [(-14.4, 0.3, 0.38, 0.6, 0.0, side * 3.4), (-10.0, 0.35, 1.8, 2.02, 0.0, side * 4.6)],
                    "accent")
             s.box("DeckStripe", (side * 4.6, DECK + 0.03, 6.0), (0.8, 0.1, 9.0), "accent")
     if not far:

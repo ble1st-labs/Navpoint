@@ -1,7 +1,7 @@
 """Maulwurf (31 u): entry miner, mirrored about x = 0.  A broad hull with one
 ore silo on each flank, the cab on the centre line and a laser head on a boom
-under the chin.  Container and rescue capsule in the belly, the mining drone
-leaves through a hatch in the aft deck."""
+under the chin.  The cab is the escape capsule, the container sits in the
+belly, the mining drone leaves through a hatch in the aft deck."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.31.kleinschuerfer"
@@ -12,7 +12,6 @@ CLASS = "S"
 
 BELLY, DECK = -3.0, 4.2
 CONTAINER = (0.0, -1.4, -2.4)
-CAPSULE = (0.0, -1.8, 6.8)
 SILO_X = 7.3
 LASER_Y = -1.9
 
@@ -24,10 +23,17 @@ LAYOUT = {
         {"at": (-9.2, 0.4, 1.6), "facing": (-1, 0, 0), "radius": 0.45},
         {"at": (9.2, 0.4, 1.6), "facing": (1, 0, 0), "radius": 0.45},
         {"at": (0.0, BELLY, -7.7), "facing": (0, -1, 0), "radius": 0.5},
+        {"at": (0.0, DECK, 8.8), "facing": (0, 1, 0), "radius": 0.5},
+        {"at": (0.0, -0.8, 12.4), "facing": (0, 0, 1), "radius": 0.5},
     ],
     "drones": [{"kind": "mine", "at": (0.0, DECK, 4.2), "out": (0, 1, 0)}],
     "containers": [{"centre": CONTAINER, "size": (4.0, 3.6, 8.0), "out": (0, -1, 0), "face": BELLY}],
-    "capsules": [{"size": "medium", "centre": CAPSULE, "out": (0, -1, 0), "face": BELLY}],
+    "cockpit": {
+        "profile": [(-11.5, 2.15), (-2.3, 2.15), (-2.3, 7.0), (-11.5, 7.0)],
+        "half": 2.9, "at": (0.0, 3.9, -6.4), "size": 0.45,
+        "nozzles": [(-1.6, 2.0, -4.0), (1.6, 2.0, -4.0)],
+        "brakes": [(-2.0, 2.0, -8.0), (2.0, 2.0, -8.0)],
+    },
     "gear": [(-4.3, BELLY, -4.5), (4.3, BELLY, -4.5), (-4.3, BELLY, 7.6), (4.3, BELLY, 7.6)],
     "ground": -3.8,
 }

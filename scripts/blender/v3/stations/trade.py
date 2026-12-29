@@ -1,6 +1,6 @@
 """Handelszentrum (station C): a long octagonal spindle with the Schlund in its
 bow and four Fluegelkais at its shoulders, containers lying flush in its flanks,
-the exchange dome and price board on top of it, the promenade as a collar round
+the exchange dome on top of it, the price boards on the bow flanks, the promenade as a collar round
 its waist and at the stern the double freight fork: two decks of fourteen cells
 each with the glazed Kontor between them."""
 import math
@@ -16,9 +16,9 @@ FACE_Z = STERN_Z + common.CELL_DEPTH  # open face of the cell wall
 
 # (z, half width, half height, chamfer) of the spindle, bow to stern.
 HULL = (
-    (GATE_FACE + 0.6, 53.0, 18.0, 8.0),
-    (-142.0, 55.0, 32.0, 14.0),
-    (-122.0, 55.0, 42.0, 18.0),
+    (GATE_FACE + 0.6, 53.0, 41.0, 12.0),
+    (-142.0, 55.0, 43.0, 15.0),
+    (-122.0, 55.0, 44.0, 18.0),
     (-92.0, 54.0, 45.0, 19.0),
     (-78.0, 50.0, 46.0, 20.0),
     (16.0, 50.0, 46.0, 20.0),
@@ -98,6 +98,9 @@ HIT_BOXES = (
 LAYOUT = {
     "gate": (0.0, 0.0, GATE_FACE),
     "bays": 8,
+    # Four gates above each other fill the spindle.  It does not move apart (the
+    # Kontor sits tightly between the cell decks); its bow is blunt instead.
+    "gate_room": 0.0,
     "quays": QUAYS,
     "terminal": {
         "at": (0.0, 0.0, FACE_Z), "field": "large", "emitters": 4,
@@ -109,8 +112,8 @@ LAYOUT = {
         ("S", 0.0, 46.3, 6.0), ("S", 0.0, -46.3, 6.0),
     ] + [common.quay_turret(quay) for quay in QUAYS],
     "projectors": (
-        # Bow, above and below the gate.
-        [(sx * 40.0, sy * 14.0, GATE_FACE + 0.4, (0, 0, -1)) for sx in (1, -1) for sy in (1, -1)]
+        # Bow, on the posts of the gate frames, between the upper and lower two.
+        [(sx * 47.0, sy * 9.1, GATE_FACE - 1.7, (0, 0, -1)) for sx in (1, -1) for sy in (1, -1)]
         # Spine, keel and flanks.
         + [(sx * 22.0, sy * 46.2, -5.0, (0, sy, 0)) for sx in (1, -1) for sy in (1, -1)]
         + [(sx * 50.2, 0.0, 2.0, (sx, 0, 0)) for sx in (1, -1)]
@@ -219,8 +222,8 @@ def spindle(s):
     common.carve_gate(s, LAYOUT, hull)
     # Accent rim round the bow, a little proud of the bow face.
     z0, z1 = GATE_FACE + 0.25, GATE_FACE + 4.0
-    outer_a, outer_b = octagon(54.6, 19.6, 8.6, z0), octagon(55.6, 22.8, 10.0, z1)
-    inner, seat = octagon(51.6, 16.8, 7.4, z0), octagon(51.6, 16.8, 7.4, GATE_FACE + 0.6)
+    outer_a, outer_b = octagon(54.6, 42.4, 12.6, z0), octagon(55.6, 43.8, 13.6, z1)
+    inner, seat = octagon(51.6, 40.2, 11.6, z0), octagon(51.6, 40.2, 11.6, GATE_FACE + 0.6)
     for i in range(8):
         j = (i + 1) % 8
         mid = [(outer_a[i][k] + outer_a[j][k]) / 2.0 for k in (0, 1)]
@@ -231,22 +234,16 @@ def spindle(s):
     band(s, "SternRim", ((STERN_Z - 4.0, 54.0, 41.0, 8.0), (STERN_Z - 0.2, 54.0, 41.0, 8.0)), "accent")
 
 
-def price_board(s):
-    front = GATE_FACE + 0.58
-    common.decal(s, "Board", (0.0, 14.0, front), (46.0, 5.2, 0.0), (0, 0, -1), "dark")
-    if s.lod == "LOD2":
-        common.decal(s, "Ticker", (0.0, 14.0, front - 0.02), (42.0, 1.6, 0.0), (0, 0, -1), "window")
-        return
-    for row, y in enumerate((15.5, 14.0, 12.5)):
-        x = -21.0
+def price_board(s, side):
+    """The exchange prices on the dark band of a bow flank (the bow face is
+    all gates)."""
+    for row, t in enumerate((0.44, 0.5, 0.56)):
+        z = -128.0
         for i in range(8):
-            width = 2.6 + (i * 3 + row) % 4 * 0.9
-            common.decal(s, "Ticker", (x + width / 2.0, y, front - 0.02), (width, 0.8, 0.0), (0, 0, -1),
-                         "engine" if (i + row) % 3 == 0 else "window")
-            x += width + 1.3
-    for side in (-1, 1):
-        common.decal(s, "BowSlit", (side * 30.0, -14.2, front), (9.0, 0.9, 0.0), (0, 0, -1), "window")
-        common.decal(s, "BowSlit", (side * 17.0, -14.2, front), (9.0, 0.9, 0.0), (0, 0, -1), "window")
+            length = 2.6 + (i * 3 + row) % 4 * 0.9
+            patch(s, "Ticker", side, z, z + length, t - 0.008, t + 0.008, 0.1,
+                  "engine" if (i + row) % 3 == 0 else "window")
+            z += length + 1.3
 
 
 def bow_slope(s):
@@ -341,8 +338,7 @@ def bow_cheeks(s):
         if s.lod == "LOD2":
             patch(s, "CheekLight", side, -142.0, -96.0, 0.47, 0.53, 0.09, "window")
             continue
-        slits(s, side, -142.0, -124.0, 0.47, 0.53, lift=0.1)
-        slits(s, side, -118.0, -96.0, 0.47, 0.53, lift=0.1)
+        price_board(s, side)
 
 
 def yokes(s):
@@ -464,7 +460,6 @@ def dome(s):
 
 def body(s):
     spindle(s)
-    price_board(s)
     bow_slope(s)
     quay_roots(s)
     bow_cheeks(s)
