@@ -12,6 +12,7 @@ use crate::content::{
 };
 use crate::ids::StableIdRegistry;
 use crate::schema::{SCHEMA_VERSION, migrate, runtime_checksum, validate_future_tables_empty};
+use crate::ship_stats::sync_ship_stats;
 use crate::snapshot::capture_m2_snapshot;
 use crate::{DatabaseRole, PersistenceError, Result};
 
@@ -78,6 +79,7 @@ impl SqlitePersistence {
         migrate(&mut save, DatabaseRole::Save)?;
         migrate(&mut infrastructure, DatabaseRole::Infrastructure)?;
         let manifest = initialize_content(&mut content, &mut infrastructure)?;
+        sync_ship_stats(&mut content)?;
         Ok(Self {
             paths,
             content,

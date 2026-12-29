@@ -17,6 +17,7 @@ mod pod_beam;
 pub mod salvage;
 pub mod sectors;
 pub mod shields;
+pub mod ship_stats;
 pub mod showroom;
 mod showroom_data;
 pub mod state;
@@ -50,6 +51,7 @@ pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOT
 pub use salvage::{SalvagePod, SalvageRequestQueue, queue_salvage_toggle, spawn_salvage_pod};
 pub use sectors::*;
 pub use shields::*;
+pub use ship_stats::*;
 pub use showroom::*;
 pub use state::*;
 pub use station_layout::*;

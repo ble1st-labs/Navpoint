@@ -14,6 +14,7 @@ mod motion;
 mod postgres;
 mod restore;
 mod schema;
+mod ship_stats;
 mod snapshot;
 mod sqlite;
 

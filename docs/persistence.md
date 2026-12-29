@@ -93,6 +93,17 @@ Zusätzlich ist `faction_definitions` leer. `station_trade_offers` bleibt leer, 
 
 Es gibt keine Serverweltregistrierung, keinen Export-/Import-Cutover und keinen Multiplayer-Runtime-Pfad.
 
+### 3.6 Schiffs-Fixwerte (`ship_stats`, Content-Datei)
+
+Die Content-Datei enthält zusätzlich die Tabelle `ship_stats`: eine Zeile je Schiff aus `design.md` §3.1 mit `asset_id` (Schlüssel), `name`, `size`, `ship_class_id` (nur bei den vier fliegbaren Klassen), `hull_max`, `cargo_hull_volume` und `shield_max`. Bedeutung und Werte stehen in [Fixwerte der Schiffe](ship-stats.md).
+
+- Sie liegt **außerhalb der versionierten Migration und außerhalb des Content-Hashs**. Spielstände pinnen diesen Hash; gehashte Zeilen würden jeden vorhandenen Spielstand aussperren.
+- Sie ist nur ein Abbild von `SHIP_STATS` und wird nach der Content-Prüfung bei jedem `open` in einer Transaktion neu geschrieben. So bekommen auch schon befüllte Content-Dateien die Werte, und von Hand geänderte Zeilen werden zurückgesetzt.
+- Sie zählt nicht zu den 98 Fachtabellen und steht nicht in `persistence_table_status`.
+- Die PostgreSQL-Variante befüllt keinen Content (nur Migrationen) und kennt die Tabelle deshalb nicht.
+
+Belegt durch `crates/persistence/tests/ship_stats.rs`: unveränderter Content-Hash, Befüllen einer Content-Datei ohne die Tabelle und Laden des zuvor gespeicherten Standes.
+
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 
 Die Headless-Tests verwenden echte temporäre SQLite-Dateien und ein Standard-Schiff im aktuellen Sektor. Der komplexe Test verändert und vergleicht unter anderem:
