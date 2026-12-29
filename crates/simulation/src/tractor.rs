@@ -344,32 +344,53 @@ pub struct StationTow<'a> {
     pub closed: &'a [LocalAabb],
 }
 
+/// Emitter der Station als Ort und Blickrichtung, in Stationskoordinaten.
+pub(crate) fn station_emitters(station: &StationFrame) -> Vec<(Vec3, Vec3)> {
+    station
+        .kind
+        .spec()
+        .emitters
+        .iter()
+        .map(|e| (e.position, e.facing))
+        .collect()
+}
+
+/// Der Vierpunktgriff der Stationsstrahlen am Quader `object` (Weltkoordinaten).
+pub(crate) fn station_grip(
+    station: &StationFrame,
+    emitters: &[(Vec3, Vec3)],
+    others: &[Obstacle],
+    closed: &[LocalAabb],
+    object: &GripBox,
+) -> Option<Grip> {
+    let hull = station.hull();
+    let local = GripBox {
+        centre: station.local(object.centre),
+        rotation: station.rotation().inverse() * object.rotation,
+        half: object.half,
+    };
+    four_point_grip(&local, emitters, |from, to| {
+        segment_hits_hull(hull, from, to)
+            || segment_hits_hull(closed, from, to)
+            || others
+                .iter()
+                .any(|other| other.blocks(station.world(from), station.world(to)))
+    })
+}
+
 /// Ein Tick, in dem die Emitter von `station` ein Objekt geradewegs auf ein
 /// Ziel zu ziehen.  Gibt die neue Quadermitte zurück (unverändert, wenn kein
 /// Schritt den Griff erhält) und trägt den Griff in [`TractorHolds`] ein.
 /// `None` ohne Vierpunktgriff: Das Objekt darf dann nicht bewegt werden.
 pub fn tow_by_station(world: &mut World, station: &StationFrame, tow: StationTow) -> Option<Vec3> {
     let others = obstacles(world, &[station.entity, tow.object]);
-    let spec = station.kind.spec();
-    let emitters = spec
-        .emitters
-        .iter()
-        .map(|e| (e.position, e.facing))
-        .collect::<Vec<_>>();
-    let blocked = |from: Vec3, to: Vec3| {
-        segment_hits_hull(spec.hull, from, to)
-            || segment_hits_hull(tow.closed, from, to)
-            || others
-                .iter()
-                .any(|other| other.blocks(station.world(from), station.world(to)))
-    };
+    let emitters = station_emitters(station);
     let grip_at = |centre: Vec3| {
-        let local = GripBox {
-            centre: station.local(centre),
-            rotation: station.rotation().inverse() * tow.object_box.rotation,
-            half: tow.object_box.half,
+        let object = GripBox {
+            centre,
+            ..tow.object_box
         };
-        four_point_grip(&local, &emitters, blocked)
+        station_grip(station, &emitters, &others, tow.closed, &object)
     };
     let mut held = (tow.object_box.centre, grip_at(tow.object_box.centre)?);
     for &goal in tow.goals {

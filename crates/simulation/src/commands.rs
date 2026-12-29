@@ -13,6 +13,7 @@ use crate::station_modules::{
     request_repair, set_production_enabled, set_station_module_active, start_production,
     station_defense_module,
 };
+use crate::terminal::{TerminalError, hand_out_container, transfer_container_cargo};
 use crate::turrets::WeaponError;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -104,6 +105,20 @@ pub enum SimulationCommand {
         instance_id: u64,
         enabled: bool,
     },
+    /// Have the terminal put the stored container with this number out.
+    HandOutContainer {
+        ship: Entity,
+        container: u32,
+    },
+    /// Move cargo between a ship docked at the station and a container stored
+    /// there: `Load` into the ship, `Unload` into the container.
+    ContainerTransfer {
+        ship: Entity,
+        container: u32,
+        class: &'static CargoClassDefinition,
+        quantity: f32,
+        direction: CargoTransferDirection,
+    },
 }
 
 impl SimulationCommand {
@@ -178,6 +193,7 @@ pub enum CommandError {
     Weapon(WeaponError),
     StationModule(StationModuleError),
     EscapePod(EscapePodError),
+    Terminal(TerminalError),
 }
 
 impl From<CargoError> for CommandError {
@@ -204,6 +220,12 @@ impl From<StationModuleError> for CommandError {
     }
 }
 
+impl From<TerminalError> for CommandError {
+    fn from(error: TerminalError) -> Self {
+        Self::Terminal(error)
+    }
+}
+
 impl From<EscapePodError> for CommandError {
     fn from(error: EscapePodError) -> Self {
         Self::EscapePod(error)
@@ -227,6 +249,8 @@ pub enum CommandSuccess {
     RepairCancelled,
     ProductionStarted(u64),
     ProductionEnableChanged,
+    ContainerHandOutStarted,
+    ContainerTransferred(CargoTransferReceipt),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -607,6 +631,20 @@ pub fn execute_command(
             enabled,
         } => set_production_enabled(world, station, instance_id, enabled)
             .map(|()| CommandSuccess::ProductionEnableChanged)
+            .map_err(CommandError::from),
+        SimulationCommand::HandOutContainer { ship, container } => {
+            hand_out_container(world, ship, container)
+                .map(|()| CommandSuccess::ContainerHandOutStarted)
+                .map_err(CommandError::from)
+        }
+        SimulationCommand::ContainerTransfer {
+            ship,
+            container,
+            class,
+            quantity,
+            direction,
+        } => transfer_container_cargo(world, ship, container, class, quantity, direction)
+            .map(CommandSuccess::ContainerTransferred)
             .map_err(CommandError::from),
     }
 }

@@ -21,6 +21,8 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "weapon_runtime",
         "station_modules",
         "ship_modules",
+        "freight_terminal_state",
+        "terminal_stock",
         "freight_container_cargo",
         "freight_containers",
         "ship_motion_state",
@@ -144,6 +146,9 @@ pub(super) fn write_snapshot(
     }
     for container in &snapshot.freight {
         container.write(connection)?;
+    }
+    for stack in &snapshot.terminal_stock {
+        stack.write(connection)?;
     }
     write_commands(connection, snapshot)?;
     write_legacy_mappings(connection, snapshot)?;
@@ -780,6 +785,23 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
                 columns.station = Some(station_id.clone());
                 columns.module = Some(module.stable_id.clone());
                 columns.flag = Some(*enabled);
+            }
+            CommandState::HandOutContainer { ship_id, container } => {
+                columns.ship = Some(ship_id.clone());
+                columns.slot_ordinal = Some(*container as usize);
+            }
+            CommandState::ContainerTransfer {
+                ship_id,
+                container,
+                resource_id,
+                quantity,
+                direction,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.slot_ordinal = Some(*container as usize);
+                columns.resource = Some(resource_id.clone());
+                columns.quantity = Some(*quantity);
+                columns.direction = Some(*direction);
             }
         }
         let payload = encode_command(&command.command);

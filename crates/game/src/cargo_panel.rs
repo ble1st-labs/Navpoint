@@ -8,7 +8,11 @@ use navpoint_simulation::{
     places_taken,
 };
 
-use crate::{AppScreen, settings_store::UserSettings};
+use crate::{
+    AppScreen,
+    freight_terminal::{TerminalView, update_terminal_view},
+    settings_store::UserSettings,
+};
 
 // Below the HUD summary panel (top 76, height 160 at scale 1).
 const TOP: f32 = 76.0;
@@ -19,7 +23,8 @@ pub(crate) struct CargoPanelPlugin;
 
 impl Plugin for CargoPanelPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Update, update_cargo_panel);
+        app.init_resource::<TerminalView>()
+            .add_systems(Update, (update_terminal_view, update_cargo_panel).chain());
     }
 }
 
@@ -121,6 +126,9 @@ fn caption(
     label
 }
 
+/// What the panel last showed: caption, bar, UI scale and terminal text.
+type Shown = (String, Vec<Field>, f32, Option<String>);
+
 type Player<'w, 's> = Query<
     'w,
     's,
@@ -142,7 +150,8 @@ fn update_cargo_panel(
     players: Player,
     containers: Query<&FreightContainer>,
     panels: Query<Entity, With<CargoPanel>>,
-    mut shown: Local<Option<(String, Vec<Field>, f32)>>,
+    terminal: Res<TerminalView>,
+    mut shown: Local<Option<Shown>>,
 ) {
     let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
     let state = players.iter().next().filter(|_| in_sector).map(|player| {
@@ -154,13 +163,12 @@ fn update_cargo_panel(
         held.sort_by_key(|c| (c.unit.berth, c.id));
         let nearest_free = containers
             .iter()
-            .filter(|c| {
-                c.link == FreightLink::Free && sector.as_ref().is_some_and(|s| s.id == c.sector)
-            })
+            .filter(|c| c.link.is_free() && sector.as_ref().is_some_and(|s| s.id == c.sector))
             .map(|c| transform.translation.distance(c.unit.position))
             .min_by(f32::total_cmp);
         let label = caption(ship, cargo, &held, nearest_free);
-        (label, fields(cargo, ship, &held), user.ui_scale)
+        let held = fields(cargo, ship, &held);
+        (label, held, user.ui_scale, terminal.0.clone())
     });
     if *shown == state && state.is_some() == !panels.is_empty() {
         return;
@@ -169,7 +177,7 @@ fn update_cargo_panel(
         commands.entity(panel).despawn();
     }
     shown.clone_from(&state);
-    let Some((label, fields, scale)) = state else {
+    let Some((label, fields, scale, terminal)) = state else {
         return;
     };
     let panel = commands
@@ -246,6 +254,18 @@ fn update_cargo_panel(
                 Pickable::IGNORE,
             ));
         }
+    }
+    if let Some(terminal) = terminal {
+        commands.spawn((
+            ChildOf(panel),
+            Text::new(terminal),
+            TextFont {
+                font_size: FontSize::Px(11.0 * scale),
+                ..default()
+            },
+            TextColor(Color::WHITE),
+            Pickable::IGNORE,
+        ));
     }
 }
 

@@ -68,6 +68,8 @@ Außerhalb der versionierten Migration liegen Zusatztabellen, darunter seit den 
 
 - `freight_containers`: eine Zeile je Außencontainer mit `container_id`, Sektor, Größe, Ort und Phase. `towed_by` nennt das Schiff, das ihn gerade zieht oder trägt (kein Eigentümer), `stored_sector`/`stored_npc` den NPC eines nicht geladenen Sektors.
 - `freight_container_cargo`: die Ladung je Container in Stapelreihenfolge.
+- `freight_terminal_state`: nur für Container in der Obhut eines Frachtterminals: Zustand (einlagern, gelagert, ausgeben, bereitgestellt), Stationsart, Zelle, Viertel und das wartende Schiff. Die Wege der Strahlen werden nicht gespeichert, sondern nach dem Laden neu erprobt.
+- `terminal_stock`: der Warenbestand je Sektor und Station mit Terminal.
 
 `cargo_holds` eines Schiffs enthält nur noch den Rumpfraum. Ältere Spielstände, in denen die Container zum Laderaum zählten, werden beim Laden abgewiesen (`DerivedStateMismatch`); die App meldet das und bittet um erneutes Speichern. `ship_container_state` wird nicht mehr beschrieben. Die PostgreSQL-Variante kennt die Zusatztabellen nicht.
 

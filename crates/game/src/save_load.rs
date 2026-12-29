@@ -16,8 +16,8 @@ use navpoint_simulation::{
     NpcMiner, NpcShip, NpcTrader, PlayerShip, Position, SectorBounds, SectorGeneration,
     SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState, SimulationConfig,
     SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
-    StationInventory, StationModuleInventory, StationTrade, TestSector, ThrusterState, Velocity,
-    ensure_installations,
+    StationInventory, StationModuleInventory, StationTrade, TerminalStocks, TestSector,
+    ThrusterState, Velocity, ensure_installations,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -409,10 +409,21 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
             FreightLink::Fetching(ship) => remap
                 .get(&ship)
                 .map_or(FreightLink::Free, |&ship| FreightLink::Fetching(ship)),
-            FreightLink::Free => FreightLink::Free,
+            FreightLink::HandingOut { slot, to } => FreightLink::HandingOut {
+                slot,
+                to: to.and_then(|ship| remap.get(&ship).copied()),
+            },
+            // Free, or in a terminal's care without a ship.
+            link => link,
         };
         live.spawn(container);
     }
+    live.insert_resource(
+        loaded
+            .get_resource::<TerminalStocks>()
+            .cloned()
+            .unwrap_or_default(),
+    );
 
     let sector_id = loaded_sector.id;
     live.insert_resource(TestSector {

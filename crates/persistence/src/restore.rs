@@ -80,6 +80,7 @@ pub(crate) fn restore_m2_snapshot(
     }
     restore_resources(world, ids, snapshot)?;
     restore_freight(world, ids, &snapshot.freight)?;
+    crate::motion::StockSnapshot::restore_all(world, &snapshot.terminal_stock)?;
     // Stations are not saved themselves; every one has a dock on a ship.
     ensure_installations(world);
     Ok(())
@@ -106,6 +107,16 @@ fn restore_freight(
         let mut container = saved.component()?;
         match &saved.holder {
             FreightHolder::None => {
+                world.spawn(container);
+            }
+            FreightHolder::Terminal { link, to } => {
+                container.link = match (*link, to) {
+                    (FreightLink::HandingOut { slot, .. }, Some(id)) => FreightLink::HandingOut {
+                        slot,
+                        to: Some(resolve_entity(ids, id)?),
+                    },
+                    (link, _) => link,
+                };
                 world.spawn(container);
             }
             FreightHolder::Ship { id, mounted } => {

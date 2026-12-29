@@ -94,6 +94,17 @@ pub(crate) enum CommandState {
         module: ModuleRef,
         enabled: bool,
     },
+    HandOutContainer {
+        ship_id: String,
+        container: u32,
+    },
+    ContainerTransfer {
+        ship_id: String,
+        container: u32,
+        resource_id: String,
+        quantity: F32Bits,
+        direction: CargoTransferDirection,
+    },
 }
 
 impl CommandState {
@@ -121,6 +132,8 @@ impl CommandState {
             Self::CancelRepair { .. } => "cancel_repair",
             Self::StartProduction { .. } => "start_production",
             Self::SetProductionEnabled { .. } => "set_production_enabled",
+            Self::HandOutContainer { .. } => "hand_out_container",
+            Self::ContainerTransfer { .. } => "container_transfer",
         }
     }
 
@@ -282,6 +295,32 @@ pub(crate) fn capture_command(
             module: station_module(ids, station, instance_id)?,
             enabled,
         }),
+        SimulationCommand::HandOutContainer { ship, container } => {
+            Ok(CommandState::HandOutContainer {
+                ship_id: ids.require_entity(ship)?,
+                container,
+            })
+        }
+        SimulationCommand::ContainerTransfer {
+            ship,
+            container,
+            class,
+            quantity,
+            direction,
+        } => {
+            if !std::ptr::eq(cargo_class(class.id)?, class) {
+                return Err(PersistenceError::InvalidState(
+                    "command cargo content mismatch".to_string(),
+                ));
+            }
+            Ok(CommandState::ContainerTransfer {
+                ship_id: ids.require_entity(ship)?,
+                container,
+                resource_id: class.id.to_string(),
+                quantity: F32Bits::new(quantity),
+                direction,
+            })
+        }
     }
 }
 
@@ -392,6 +431,25 @@ pub(crate) fn restore_command(
                 SimulationCommand::CargoTransfer(command)
             })
         }
+        CommandState::HandOutContainer { ship_id, container } => {
+            Ok(SimulationCommand::HandOutContainer {
+                ship: entity(ids, ship_id)?,
+                container: *container,
+            })
+        }
+        CommandState::ContainerTransfer {
+            ship_id,
+            container,
+            resource_id,
+            quantity,
+            direction,
+        } => Ok(SimulationCommand::ContainerTransfer {
+            ship: entity(ids, ship_id)?,
+            container: *container,
+            class: cargo_class(resource_id)?,
+            quantity: quantity.get(),
+            direction: *direction,
+        }),
         CommandState::MountModule {
             ship_id,
             definition_id,
@@ -776,6 +834,25 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
             put_str(&mut output, station_id);
             put_module(&mut output, module);
             put_bool(&mut output, *enabled);
+        }
+        CommandState::HandOutContainer { ship_id, container } => {
+            put_str(&mut output, "hand_out_container");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *container);
+        }
+        CommandState::ContainerTransfer {
+            ship_id,
+            container,
+            resource_id,
+            quantity,
+            direction,
+        } => {
+            put_str(&mut output, "container_transfer");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *container);
+            put_str(&mut output, resource_id);
+            put_u32(&mut output, quantity.0);
+            put_str(&mut output, direction_name(*direction));
         }
     }
     output

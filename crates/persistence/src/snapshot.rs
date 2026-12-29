@@ -62,6 +62,8 @@ pub struct M2Snapshot {
     pub(crate) asteroids: Vec<crate::inactive::InactiveAsteroidSnapshot>,
     /// All external containers, active and stored.
     pub(crate) freight: Vec<crate::motion::FreightSnapshot>,
+    /// The stocks of the stations with a freight terminal.
+    pub(crate) terminal_stock: Vec<crate::motion::StockSnapshot>,
     pub(crate) inactive_sectors: Vec<crate::inactive::InactiveSectorSnapshot>,
 }
 
@@ -954,6 +956,7 @@ pub fn capture_m2_snapshot(
         entities,
         commands,
         freight,
+        terminal_stock: crate::motion::StockSnapshot::capture_all(world),
         asteroids: crate::inactive::capture_active_asteroids(world),
         inactive_sectors: crate::inactive::capture_inactive_sectors(world),
     })

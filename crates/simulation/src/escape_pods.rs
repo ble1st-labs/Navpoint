@@ -226,7 +226,9 @@ pub(crate) fn command_involves_ejected(world: &World, command: crate::Simulation
         | crate::SimulationCommand::UnmountModule { ship, .. }
         | crate::SimulationCommand::SetModuleActive { ship, .. }
         | crate::SimulationCommand::SetWeaponEnabled { ship, .. }
-        | crate::SimulationCommand::SetWeaponTrigger { ship, .. } => check(ship),
+        | crate::SimulationCommand::SetWeaponTrigger { ship, .. }
+        | crate::SimulationCommand::HandOutContainer { ship, .. }
+        | crate::SimulationCommand::ContainerTransfer { ship, .. } => check(ship),
         crate::SimulationCommand::AssignTarget { owner, target, .. } => {
             check(owner);
             if let Some(target) = target {

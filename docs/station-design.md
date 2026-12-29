@@ -465,7 +465,7 @@ Die neuen Rümpfe verdecken anders; nach dem Umbau wird neu gemessen. Die Satell
 
 ## 12. Frachtterminals
 
-**Stand 2026-12-29:** Gabel und Zellen sind an den umgebauten Stationen modelliert, die Spielmechanik (abwerfen, einziehen, lagern, abholen) fehlt noch. Die Racks an den Flanken alter Modelle sind Dekoration. Ein Terminal ist ein Ort, an dem man Container abgibt und abholt. Jeder Container bleibt dabei ein eigenes Ding mit eigener Ladung (`design.md` §4.11).
+**Stand 2026-12-29:** Gabel und Zellen sind an den umgebauten Stationen modelliert; die Grundmechanik läuft (§12.4). Preise und Handel fehlen noch, ebenso die eigenen Abläufe von Kipphof, Zapfleiste, Kühlkammer und Panzerschleuse. Die Racks an den Flanken alter Modelle sind Dekoration. Ein Terminal ist ein Ort, an dem man Container abgibt und abholt. Jeder Container bleibt dabei ein eigenes Ding mit eigener Ladung (`design.md` §4.11).
 
 ### 12.1 Gemeinsamer Aufbau: die Frachtgabel
 
@@ -691,9 +691,16 @@ Beschlagnahmte Container wandern sichtbar in den Zollhof hinter Gitter.
 - **Wachboje:** `1` Halter, `1` Projektor; Versorgung durch Abwerfen in der Nähe.
 - **Satelliten:** kein Terminal.
 
-### 12.4 Was dafür nötig ist
+### 12.4 Stand der Spielmechanik
 
-1. **Spiel:** Container-Zustand „in Zelle“ (Station und Zellennummer), mit Speicherung; Stationsprojektoren ziehen ein und geben aus.
-2. **Modelle:** Gabel, Zellen und die fünf Bauarten in `common.py`; Feld und Zellen über `export_station_layouts.py` ins Spiel.
-3. **Reihenfolge:** Terminals zusammen mit Schlund und Flügelkai bauen (§11), damit jeder Rumpf nur einmal neu entsteht. Zuerst Rohstoffbörse und Handelszentrum.
-4. **Ohne Handelssystem nutzbar:** Vorerst wandert die Ladung in den Stationsbestand und der Container leer zurück; Preise kommen später.
+- **Annehmen:** Jeder freie, ruhende Container im Fangfeld (Feld plus `30 u`, weil abgeworfene so weit treiben) wandert in eine freie Zelle, Kleincontainer zu viert. Angenommen wird nur, wenn eine Probefahrt bis in die Zelle durchgehend einen Vierpunktgriff hat. Außerhalb der Ausleger greifen die Strahlen nicht; dort bleibt der Container frei.
+- **Ausgeben:** `N` schiebt einen Container vor seine Zelle. Wer im Feld mit `C` oder `K` holt und nichts Freies findet, bekommt ihn direkt an den Strahl; `C` bricht ab.
+- **Füllen und Leeren** (`I`, `O`): nur angedockt, zwischen Schiffsfracht und dem ersten passenden Container. Plattformen ohne Liegeplatz lagern nur.
+- **Stationsbestand:** je Station ein Warenlager, mit dem Container gefüllt und geleert werden können (`fill_from_stock`, `empty_into_stock`), noch ohne Bedienung.
+- **Speichern:** Zellen, laufende Züge, Bestand und wartende Befehle stehen im Spielstand.
+
+### 12.5 Was noch fehlt
+
+1. **Handel:** Preise, Kauf und Verkauf über den Stationsbestand (Handelskonzept §6.4).
+2. **Bauarten:** Kippen, Zapfen, Kühlklappe und Panzertor als eigene Abläufe.
+3. **Trennwände:** Die Zwischenwände der Zellen haben noch keine Trefferboxen.

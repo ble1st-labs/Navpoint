@@ -280,6 +280,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - **NPCs:** Auch ihre Container sind eigene Einträge und reisen mit ihnen durch die Sektoren. Wird ein Schiff zerstört, treiben sie frei.
 - **Andocken:** Die letzten Meter fliegt der Container mit eigenen Schubdüsen, aber nur an ein stehendes Schiff (unter `0,5 u/s`). In Fahrt halten die Traktorstrahlen ihn nahe am Schiff und nehmen ihn mit. Er fliegt um den Rumpf herum, nie hindurch.
 - **Sektorwechsel:** Angedockte Container reisen mit. Freie und noch im Strahl hängende bleiben in ihrem Sektor.
+- **Frachtterminal:** Stationen mit Terminal ziehen freie Container in ihre Zellen und geben sie auf Wunsch wieder aus; die Ladung bleibt im Container (`docs/station-design.md` §12.4).
 - **Speichern:** Je Container eine Zeile mit Größe, Sektor, Ort, Phase und dem Schiff, das ihn gerade hält, dazu seine Ladung.
 - **Anzeige:** Container sind außen sichtbar; der Füllstand steht im HUD (je ein Feld für Rumpf, jeden Container mit seiner Ladung und jeden freien Platz, nach Warenart gefärbt). Der Modellviewer zeigt Abdocken, Traktorstrahl und Andocken mit demselben Ablauf.
 - **Nischen statt Anbau:** Jeder Liegeplatz ist eine Mulde, in der der Container zu etwa zwei Dritteln verschwindet, mit Rahmen in Akzentfarbe und vier Klammern. Leer zeigt er einen dunklen Boden. Lotse und Dachs haben ausgeschnittene Bodennischen, der Holk einen aufgebauten Spantenrahmen, der Amboss zwei Seitenschürzen mit Mittelkiel.

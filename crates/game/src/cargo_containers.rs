@@ -12,7 +12,7 @@ use navpoint_simulation::{
     FreightLink, FreightSize, HAULER_RIG, LARGE_CONTAINER_VOLUME, LocalAabb, MINER_RIG, PlayerShip,
     RELEASE_SECONDS, SCOUT_RIG, ShipClassId, ShipPose, ShipState, Surroundings, TestSector,
     TractorHold, advance_containers, freight_rig, places, places_taken, queue_container_pickup,
-    queue_container_toggle, release_unit,
+    queue_container_toggle, release_unit, stations_in,
 };
 
 use crate::AppScreen;
@@ -217,6 +217,7 @@ pub(crate) fn sync_sim_containers(world: &mut World) {
         .map(|(model, of)| (of.0, model))
         .collect::<HashMap<_, _>>();
     let server = world.get_resource::<AssetServer>().cloned();
+    let stations = sector.map_or_else(Vec::new, |sector| stations_in(world, sector));
     for (entity, container) in containers {
         let model = models.remove(&entity).unwrap_or_else(|| {
             let mut model = world.spawn((
@@ -249,8 +250,22 @@ pub(crate) fn sync_sim_containers(world: &mut World) {
                 transform.translation = container.unit.position;
                 transform.rotation = ship.rotation;
             }
-            // A free container keeps the attitude it was left with.
-            _ => transform.translation = container.unit.position,
+            // A free container keeps the attitude it was left with; a
+            // terminal's sits square in the station.
+            (link, _) => {
+                transform.translation = container.unit.position;
+                if let Some(slot) = link.slot()
+                    && let Some(station) = stations
+                        .iter()
+                        .filter(|station| station.kind == slot.station)
+                        .min_by(|a, b| {
+                            let near = |p: Vec3| p.distance_squared(container.unit.position);
+                            near(a.position).total_cmp(&near(b.position))
+                        })
+                {
+                    transform.rotation = station.rotation();
+                }
+            }
         }
         let visibility = if in_sector && sector == Some(container.sector) {
             Visibility::Inherited
@@ -312,6 +327,10 @@ pub(crate) fn action_state<'a>(
     for container in containers {
         match container.link {
             FreightLink::Fetching(ship) if ship == player => return Some(true),
+            // Waiting for a terminal can be called off like fetching.
+            FreightLink::HandingOut { to: Some(ship), .. } if ship == player => {
+                return Some(true);
+            }
             FreightLink::Mounted(ship) if ship == player => held = true,
             _ => {}
         }
@@ -329,6 +348,7 @@ pub(crate) fn can_pick_up<'a>(
     for container in containers {
         match container.link {
             FreightLink::Fetching(ship) if ship == player => return false,
+            FreightLink::HandingOut { to: Some(ship), .. } if ship == player => return false,
             FreightLink::Mounted(ship) if ship == player => {
                 used += places_taken(class, container.size);
             }

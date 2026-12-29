@@ -20,6 +20,7 @@ use crate::containers::{
 };
 use crate::definitions::{CargoClassDefinition, LocalAabb, ShipClassDefinition, ShipClassId};
 use crate::state::ShipState;
+use crate::terminal::CellSlot;
 use crate::tractor::{
     LARGE_CONTAINER_SHAPE, ObjectShape, SMALL_CONTAINER_SHAPE, TractorHold, TractorHolds, obstacles,
 };
@@ -60,14 +61,39 @@ pub enum FreightLink {
     Fetching(Entity),
     /// Clamped to the ship.
     Mounted(Entity),
+    /// A station's beams are taking it to its cell (docs/station-design.md §12).
+    Stowing(CellSlot),
+    /// In its cell of a station's terminal.
+    Stored(CellSlot),
+    /// A station's beams are putting it out, for the ship `to` if given.
+    HandingOut {
+        slot: CellSlot,
+        to: Option<Entity>,
+    },
+    /// Put out: it waits in front of its cell for any ship.
+    Offered,
 }
 
 impl FreightLink {
+    /// The ship whose beams or clamps hold it.
     pub fn ship(self) -> Option<Entity> {
         match self {
-            Self::Free => None,
             Self::Fetching(ship) | Self::Mounted(ship) => Some(ship),
+            _ => None,
         }
+    }
+
+    /// The terminal cell it has or is on its way to or from.
+    pub fn slot(self) -> Option<CellSlot> {
+        match self {
+            Self::Stowing(slot) | Self::Stored(slot) | Self::HandingOut { slot, .. } => Some(slot),
+            _ => None,
+        }
+    }
+
+    /// Whether any ship may fetch it.
+    pub fn is_free(self) -> bool {
+        matches!(self, Self::Free | Self::Offered)
     }
 }
 
@@ -540,7 +566,85 @@ pub fn release_containers(world: &mut World, ship: Entity) {
     recompute_ship_derived(world, ship);
 }
 
-/// Send the beams after the nearest free containers that still fit.
+/// Whether the beams of `ship` are free for containers at all.
+fn may_handle(world: &World, ship: Entity) -> bool {
+    world.get::<EscapePodEjected>(ship).is_none()
+        && world.get::<DockedTo>(ship).is_none()
+        && !world
+            .get::<crate::docking::Docks>(ship)
+            .is_some_and(crate::docking::Docks::in_berth)
+        // The beams do one job at a time, and a capsule hangs in the way.
+        && !world
+            .get::<SalvagePod>(ship)
+            .is_some_and(SalvagePod::blocks_containers)
+}
+
+/// The places of a ship that are spoken for.
+struct Room {
+    class: ShipClassId,
+    used: usize,
+    berths: Vec<usize>,
+}
+
+impl Room {
+    fn of(world: &mut World, ship: Entity, class: ShipClassId) -> Self {
+        let held = containers_of(world, ship);
+        Self {
+            class,
+            used: held.iter().map(|(_, c)| places_taken(class, c.size)).sum(),
+            berths: held.iter().map(|(_, c)| c.unit.berth).collect(),
+        }
+    }
+
+    /// The place a further container of `size` would take.
+    fn berth_for(&self, size: FreightSize) -> Option<usize> {
+        if self.used + places_taken(self.class, size) > places(self.class) {
+            return None;
+        }
+        (0..freight_rig(self.class, size).berths.len()).find(|berth| !self.berths.contains(berth))
+    }
+
+    /// Set the beams of `ship` on `container`, if it still fits.
+    fn take(
+        &mut self,
+        world: &mut World,
+        ship: Entity,
+        container: Entity,
+        size: FreightSize,
+    ) -> bool {
+        let Some(berth) = self.berth_for(size) else {
+            return false;
+        };
+        let Some(mut taken) = world.get_mut::<FreightContainer>(container) else {
+            return false;
+        };
+        taken.link = FreightLink::Fetching(ship);
+        taken.unit.berth = berth;
+        self.used += places_taken(self.class, size);
+        self.berths.push(berth);
+        true
+    }
+}
+
+/// A terminal has put out `container` for `ship`: fetch it, if the ship still
+/// can and is in reach.
+pub(crate) fn hand_to_ship(world: &mut World, ship: Entity, container: Entity) -> bool {
+    let (Some(class), Some(position), Some((size, at))) = (
+        class_of(world, ship),
+        world.get::<Position>(ship).map(|position| position.0),
+        world
+            .get::<FreightContainer>(container)
+            .map(|c| (c.size, c.unit.position)),
+    ) else {
+        return false;
+    };
+    may_handle(world, ship)
+        && position.distance(at) <= TRACTOR_RANGE
+        && Room::of(world, ship, class).take(world, ship, container, size)
+}
+
+/// Send the beams after the nearest free containers that still fit.  Without
+/// any, a terminal around the ship puts out a stored one.
 fn fetch(world: &mut World, ship: Entity) {
     let (Some(pose), Some(class), Some(sector)) = (
         pose_of(world, ship),
@@ -549,13 +653,11 @@ fn fetch(world: &mut World, ship: Entity) {
     ) else {
         return;
     };
-    let held = containers_of(world, ship);
-    let mut used: usize = held.iter().map(|(_, c)| places_taken(class, c.size)).sum();
-    let mut berths = held.iter().map(|(_, c)| c.unit.berth).collect::<Vec<_>>();
+    let mut room = Room::of(world, ship, class);
     let mut free = world
         .query::<(Entity, &FreightContainer)>()
         .iter(world)
-        .filter(|(_, c)| c.link == FreightLink::Free && c.sector == sector)
+        .filter(|(_, c)| c.link.is_free() && c.sector == sector)
         .map(|(entity, c)| {
             (
                 entity,
@@ -567,22 +669,12 @@ fn fetch(world: &mut World, ship: Entity) {
         .filter(|(_, distance, ..)| *distance <= TRACTOR_RANGE)
         .collect::<Vec<_>>();
     free.sort_by(|a, b| a.1.total_cmp(&b.1).then(a.2.cmp(&b.2)));
+    let mut taken = false;
     for (entity, _, _, size) in free {
-        let cost = places_taken(class, size);
-        if used + cost > places(class) {
-            continue;
-        }
-        let Some(berth) =
-            (0..freight_rig(class, size).berths.len()).find(|berth| !berths.contains(berth))
-        else {
-            continue;
-        };
-        if let Some(mut container) = world.get_mut::<FreightContainer>(entity) {
-            container.link = FreightLink::Fetching(ship);
-            container.unit.berth = berth;
-            used += cost;
-            berths.push(berth);
-        }
+        taken |= room.take(world, ship, entity, size);
+    }
+    if !taken {
+        crate::terminal::hand_out_for(world, ship, |size| room.berth_for(size).is_some());
     }
 }
 
@@ -592,22 +684,15 @@ pub(crate) fn process_container_requests(world: &mut World) {
     };
     for request in std::mem::take(&mut queue.requests) {
         let (ContainerRequest::Toggle(ship) | ContainerRequest::PickUp(ship)) = request;
-        if world.get::<EscapePodEjected>(ship).is_some()
-            || world.get::<DockedTo>(ship).is_some()
-            || world
-                .get::<crate::docking::Docks>(ship)
-                .is_some_and(crate::docking::Docks::in_berth)
-            // The beams do one job at a time, and a capsule hangs in the way.
-            || world
-                .get::<SalvagePod>(ship)
-                .is_some_and(SalvagePod::blocks_containers)
-        {
+        if !may_handle(world, ship) {
             continue;
         }
         if matches!(request, ContainerRequest::PickUp(_)) {
             fetch(world, ship);
             continue;
         }
+        // Calling off also ends the wait for a stored container.
+        let called_off = crate::terminal::cancel_hand_out(world, ship);
         let held = containers_of(world, ship);
         if held
             .iter()
@@ -619,6 +704,8 @@ pub(crate) fn process_container_requests(world: &mut World) {
                     world.entity_mut(entity).insert(container);
                 }
             }
+        } else if called_off {
+            continue;
         } else if held.is_empty() {
             fetch(world, ship);
         } else {
@@ -672,6 +759,8 @@ pub(crate) fn update_containers(world: &mut World, config: SimulationConfig) {
             }
             // Handled per ship below, so that the beams share the work.
             (FreightLink::Fetching(_), Some(_)) if container.sector == sector => continue,
+            // In a terminal's care; `update_terminals` moves it.
+            (link, _) if link.slot().is_some() || link == FreightLink::Offered => continue,
             _ => {
                 if container.link != FreightLink::Free {
                     set_adrift(&mut container);

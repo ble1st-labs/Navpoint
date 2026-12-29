@@ -4,9 +4,9 @@
 
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
-    CARGO_CLASSES, CargoStack, ContainerPhase, ContainerUnit, DockKind, DockPhase, DockSite, Docks,
-    EscapePodDrift, EscapePodEjected, FreightContainer, FreightLink, FreightSize, Heading,
-    MAX_DOORS, MainDriveOff, SalvagePod, SectorStore, ThrusterState,
+    CARGO_CLASSES, CargoStack, CellSlot, ContainerPhase, ContainerUnit, DockKind, DockPhase,
+    DockSite, Docks, EscapePodDrift, EscapePodEjected, FreightContainer, FreightLink, FreightSize,
+    Heading, MAX_DOORS, MainDriveOff, SalvagePod, SectorStore, TerminalStocks, ThrusterState,
 };
 use rusqlite::{Connection, OptionalExtension};
 
@@ -285,6 +285,190 @@ pub(crate) enum FreightHolder {
         sector: u32,
         npc: u32,
     },
+    /// In the care of a station's terminal.
+    Terminal {
+        /// Without the ship waiting for it.
+        link: FreightLink,
+        /// That ship, by its stable ID.
+        to: Option<String>,
+    },
+}
+
+impl FreightHolder {
+    /// The holder of a container that is not stored with an NPC.
+    fn of(container: &FreightContainer, ids: &StableIdRegistry, ships: &[&str]) -> Self {
+        let saved = |ship: Entity| {
+            ids.entity_id(ship)
+                .filter(|id| ships.contains(id))
+                .map(str::to_string)
+        };
+        match container.link {
+            FreightLink::Fetching(ship) | FreightLink::Mounted(ship) => {
+                saved(ship).map_or(Self::None, |id| Self::Ship {
+                    id,
+                    mounted: matches!(container.link, FreightLink::Mounted(_)),
+                })
+            }
+            FreightLink::HandingOut { slot, to } => Self::Terminal {
+                link: FreightLink::HandingOut { slot, to: None },
+                to: to.and_then(saved),
+            },
+            link @ (FreightLink::Stowing(_) | FreightLink::Stored(_) | FreightLink::Offered) => {
+                Self::Terminal { link, to: None }
+            }
+            FreightLink::Free => Self::None,
+        }
+    }
+}
+
+pub(crate) const CREATE_TERMINAL_TABLE: &str = "CREATE TABLE IF NOT EXISTS freight_terminal_state (
+    container_id INTEGER PRIMARY KEY,
+    state INTEGER NOT NULL,
+    station INTEGER NOT NULL,
+    cell INTEGER NOT NULL,
+    quarter INTEGER NOT NULL,
+    to_ship TEXT
+);";
+
+/// State, station kind, cell and quarter of a terminal's container.
+fn encode_terminal(link: FreightLink) -> Result<(u32, u32, u8, u8)> {
+    let state = match link {
+        FreightLink::Stowing(_) => 0,
+        FreightLink::Stored(_) => 1,
+        FreightLink::HandingOut { .. } => 2,
+        FreightLink::Offered => 3,
+        _ => return Err(invalid()),
+    };
+    let Some(slot) = link.slot() else {
+        return Ok((state, 0, 0, 0));
+    };
+    Ok((state, station_index(slot.station)?, slot.cell, slot.quarter))
+}
+
+fn decode_terminal(state: u32, station: u32, cell: u8, quarter: u8) -> Result<FreightLink> {
+    if state == 3 {
+        return Ok(FreightLink::Offered);
+    }
+    let station = *DockKind::ALL.get(station as usize).ok_or_else(invalid)?;
+    let cells = station
+        .spec()
+        .terminal
+        .map_or(0, |terminal| terminal.cells.len());
+    if usize::from(cell) >= cells || quarter >= 4 {
+        return Err(invalid());
+    }
+    let slot = CellSlot {
+        station,
+        cell,
+        quarter,
+    };
+    match state {
+        0 => Ok(FreightLink::Stowing(slot)),
+        1 => Ok(FreightLink::Stored(slot)),
+        2 => Ok(FreightLink::HandingOut { slot, to: None }),
+        _ => Err(invalid()),
+    }
+}
+
+fn station_index(kind: DockKind) -> Result<u32> {
+    DockKind::ALL
+        .iter()
+        .position(|other| *other == kind)
+        .map(|index| index as u32)
+        .ok_or_else(invalid)
+}
+
+pub(crate) const CREATE_STOCK_TABLE: &str = "CREATE TABLE IF NOT EXISTS terminal_stock (
+    sector INTEGER NOT NULL,
+    station INTEGER NOT NULL,
+    ordinal INTEGER NOT NULL,
+    cargo_id TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    PRIMARY KEY(sector, station, ordinal)
+);";
+
+/// One stack in the stock of a station with a terminal.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct StockSnapshot {
+    sector: u32,
+    station: u32,
+    ordinal: u32,
+    cargo_id: String,
+    bits: u32,
+}
+
+impl StockSnapshot {
+    pub fn capture_all(world: &World) -> Vec<Self> {
+        let Some(stocks) = world.get_resource::<TerminalStocks>() else {
+            return Vec::new();
+        };
+        stocks
+            .stocks
+            .iter()
+            .flat_map(|(&(sector, station), stacks)| {
+                stacks.iter().enumerate().map(move |(ordinal, stack)| Self {
+                    sector,
+                    station: station as u32,
+                    ordinal: ordinal as u32,
+                    cargo_id: stack.class.id.to_string(),
+                    bits: stack.quantity.to_bits(),
+                })
+            })
+            .collect()
+    }
+
+    /// `saved` in the order [`Self::read_all`] gives.
+    pub fn restore_all(world: &mut World, saved: &[Self]) -> Result<()> {
+        let mut stocks = TerminalStocks::default();
+        for entry in saved {
+            let station = entry.station as usize;
+            let quantity = f32::from_bits(entry.bits);
+            if station >= DockKind::ALL.len() || !(quantity.is_finite() && quantity > 0.0) {
+                return Err(invalid());
+            }
+            let class = CARGO_CLASSES
+                .iter()
+                .find(|class| class.id == entry.cargo_id)
+                .ok_or_else(invalid)?;
+            stocks
+                .stocks
+                .entry((entry.sector, station))
+                .or_default()
+                .push(CargoStack::new(class, quantity));
+        }
+        world.insert_resource(stocks);
+        Ok(())
+    }
+
+    pub fn write(&self, connection: &Connection) -> Result<()> {
+        connection.execute(
+            "INSERT INTO terminal_stock(sector, station, ordinal, cargo_id, quantity) VALUES (?1, ?2, ?3, ?4, ?5)",
+            rusqlite::params![
+                self.sector,
+                self.station,
+                self.ordinal,
+                self.cargo_id,
+                self.bits
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn read_all(connection: &Connection) -> Result<Vec<Self>> {
+        let mut statement = connection.prepare(
+            "SELECT sector, station, ordinal, cargo_id, quantity FROM terminal_stock ORDER BY sector, station, ordinal",
+        )?;
+        let rows = statement.query_map([], |row| {
+            Ok(Self {
+                sector: row.get(0)?,
+                station: row.get(1)?,
+                ordinal: row.get(2)?,
+                cargo_id: row.get(3)?,
+                bits: row.get(4)?,
+            })
+        })?;
+        Ok(rows.collect::<std::result::Result<Vec<_>, _>>()?)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -322,18 +506,7 @@ impl FreightSnapshot {
         let mut out = world
             .iter_entities()
             .filter_map(|entity| entity.get::<FreightContainer>())
-            .map(|container| {
-                let holder = container
-                    .link
-                    .ship()
-                    .and_then(|ship| ids.entity_id(ship))
-                    .filter(|id| ships.contains(id))
-                    .map_or(FreightHolder::None, |id| FreightHolder::Ship {
-                        id: id.to_string(),
-                        mounted: matches!(container.link, FreightLink::Mounted(_)),
-                    });
-                Self::new(container, holder)
-            })
+            .map(|container| Self::new(container, FreightHolder::of(container, ids, ships)))
             .collect::<Vec<_>>();
         if let Some(store) = world.get_resource::<SectorStore>() {
             for (&sector, state) in &store.sectors {
@@ -384,7 +557,7 @@ impl FreightSnapshot {
 
     pub fn write(&self, connection: &Connection) -> Result<()> {
         let (towed_by, mounted, stored_sector, stored_npc) = match &self.holder {
-            FreightHolder::None => (None, false, None, None),
+            FreightHolder::None | FreightHolder::Terminal { .. } => (None, false, None, None),
             FreightHolder::Ship { id, mounted } => (Some(id.as_str()), *mounted, None, None),
             FreightHolder::Stored { sector, npc } => (None, true, Some(*sector), Some(*npc)),
         };
@@ -392,6 +565,13 @@ impl FreightSnapshot {
             "INSERT INTO freight_containers(container_id, sector, large, towed_by, mounted, stored_sector, stored_npc, unit) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
             rusqlite::params![self.id, self.sector, self.large, towed_by, mounted, stored_sector, stored_npc, self.unit],
         )?;
+        if let FreightHolder::Terminal { link, to } = &self.holder {
+            let (state, station, cell, quarter) = encode_terminal(*link)?;
+            connection.execute(
+                "INSERT INTO freight_terminal_state(container_id, state, station, cell, quarter, to_ship) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                rusqlite::params![self.id, state, station, cell, quarter, to],
+            )?;
+        }
         for (ordinal, (cargo_id, bits)) in self.cargo.iter().enumerate() {
             connection.execute(
                 "INSERT INTO freight_container_cargo(container_id, ordinal, cargo_id, quantity) VALUES (?1, ?2, ?3, ?4)",
@@ -404,6 +584,9 @@ impl FreightSnapshot {
     pub fn read_all(connection: &Connection) -> Result<Vec<Self>> {
         let mut cargo_of = connection.prepare(
             "SELECT cargo_id, quantity FROM freight_container_cargo WHERE container_id = ?1 ORDER BY ordinal",
+        )?;
+        let mut terminal_of = connection.prepare(
+            "SELECT state, station, cell, quarter, to_ship FROM freight_terminal_state WHERE container_id = ?1",
         )?;
         let mut statement = connection.prepare(
             "SELECT container_id, sector, large, towed_by, mounted, stored_sector, stored_npc, unit FROM freight_containers ORDER BY container_id",
@@ -421,6 +604,27 @@ impl FreightSnapshot {
                 },
                 (None, (Some(sector), Some(npc))) => FreightHolder::Stored { sector, npc },
                 (None, (None, None)) => FreightHolder::None,
+                _ => return Err(invalid()),
+            };
+            let terminal = terminal_of
+                .query_row([id], |row| {
+                    Ok((
+                        row.get(0)?,
+                        row.get(1)?,
+                        row.get(2)?,
+                        row.get(3)?,
+                        row.get::<_, Option<String>>(4)?,
+                    ))
+                })
+                .optional()?;
+            let holder = match (holder, terminal) {
+                (holder, None) => holder,
+                (FreightHolder::None, Some((state, station, cell, quarter, to))) => {
+                    FreightHolder::Terminal {
+                        link: decode_terminal(state, station, cell, quarter)?,
+                        to,
+                    }
+                }
                 _ => return Err(invalid()),
             };
             let cargo = cargo_of

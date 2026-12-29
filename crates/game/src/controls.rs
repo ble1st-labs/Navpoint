@@ -17,7 +17,8 @@ use bevy::{
     },
 };
 use navpoint_simulation::{
-    ControlInput, DockedTo, FreightContainer, MainDriveOff, PlayerShip, ShipState, ThrusterInput,
+    ControlInput, DockedTo, FreightContainer, MainDriveOff, PlayerShip, ShipState, TerminalAction,
+    ThrusterInput,
 };
 
 const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
@@ -44,6 +45,7 @@ const THROTTLE_TRACK_TOP: f32 = THROTTLE_THUMB_HEIGHT;
 const THROTTLE_THUMB_INSET: f32 = 8.0;
 const DOCK_BUTTON_WIDTH: f32 = 132.0;
 const DOCK_BUTTON_HEIGHT: f32 = 52.0;
+const TERMINAL_BUTTON_WIDTH: f32 = 84.0;
 const CONTROL_BORDER: f32 = 2.0;
 const CONTROL_RADIUS: f32 = 12.0;
 const CONTROLS_PADDING: f32 = 16.0;
@@ -92,6 +94,13 @@ struct PickupButton;
 #[derive(Component)]
 struct SalvageButton;
 
+/// The buttons of a freight terminal, shown only next to one.
+#[derive(Component)]
+struct TerminalRow;
+
+#[derive(Component, Clone, Copy)]
+struct TerminalButton(TerminalAction);
+
 #[derive(Component)]
 struct ControlsRoot;
 
@@ -126,6 +135,7 @@ type ControlNodeData = (
     Has<JoystickThumb>,
     Has<DockButton>,
     Has<PanelButton>,
+    Has<TerminalButton>,
 );
 
 pub(crate) struct ControlPlugin;
@@ -150,6 +160,7 @@ impl Plugin for ControlPlugin {
                     update_drive_label,
                     update_cargo_label,
                     update_salvage_label,
+                    update_terminal_row,
                 )
                     .chain()
                     .run_if(crate::screens::in_sector),
@@ -212,6 +223,7 @@ fn spawn_controls(mut commands: Commands, user: Res<UserSettings>) {
                 },
                 children![
                     (JoystickLabel, text("GIER / NICK", 18.0, scale)),
+                    terminal_row(scale),
                     dock_button(scale),
                     flight_joystick(scale),
                 ],
@@ -341,6 +353,69 @@ fn pickup_button(scale: f32) -> impl Bundle {
 
 fn pickup_on_activate(_: On<Activate>, mut commands: Commands) {
     commands.queue(crate::cargo_containers::pick_up_player_containers);
+}
+
+fn terminal_row(scale: f32) -> impl Bundle {
+    (
+        TerminalRow,
+        Node {
+            display: Display::None,
+            column_gap: px(4.0),
+            ..default()
+        },
+        children![
+            terminal_button(TerminalAction::HandOut, "AUSGEBEN", scale),
+            terminal_button(TerminalAction::Fill, "FUELLEN", scale),
+            terminal_button(TerminalAction::Empty, "LEEREN", scale),
+        ],
+    )
+}
+
+fn terminal_button(action: TerminalAction, label: &str, scale: f32) -> impl Bundle {
+    (
+        TerminalButton(action),
+        ActionButton,
+        Button,
+        Hovered::default(),
+        observe(terminal_on_activate),
+        Node {
+            width: px(TERMINAL_BUTTON_WIDTH * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text(label, 13.0, scale)],
+    )
+}
+
+fn terminal_on_activate(
+    activate: On<Activate>,
+    buttons: Query<&TerminalButton>,
+    mut commands: Commands,
+) {
+    if let Ok(&TerminalButton(action)) = buttons.get(activate.entity) {
+        commands.queue(move |world: &mut World| {
+            crate::freight_terminal::request_terminal(world, action);
+        });
+    }
+}
+
+fn update_terminal_row(
+    view: Option<Res<crate::freight_terminal::TerminalView>>,
+    mut rows: Query<&mut Node, With<TerminalRow>>,
+) {
+    let shown = view.is_some_and(|view| view.0.is_some());
+    let display = if shown { Display::Flex } else { Display::None };
+    for mut node in &mut rows {
+        if node.display != display {
+            node.display = display;
+        }
+    }
 }
 
 fn salvage_button(scale: f32) -> impl Bundle {
@@ -895,8 +970,15 @@ fn apply_control_scale(
         is_joystick_thumb,
         is_dock_button,
         is_panel_button,
+        is_terminal_button,
     ) in &mut nodes
     {
+        if is_terminal_button {
+            node.width = px(TERMINAL_BUTTON_WIDTH * scale);
+            node.height = px(DOCK_BUTTON_HEIGHT * scale);
+            node.border = UiRect::all(px(CONTROL_BORDER * scale));
+            node.border_radius = BorderRadius::all(px(CONTROL_RADIUS * scale));
+        }
         if is_panel_button {
             node.width = px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale);
             node.height = px(DOCK_BUTTON_HEIGHT * scale);

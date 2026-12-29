@@ -7,6 +7,7 @@ mod docks;
 mod escape_capsules;
 mod fleet_assets;
 mod fleet_manifest_data;
+mod freight_terminal;
 mod hangar;
 mod hardpoint_view;
 mod hud;
@@ -77,6 +78,7 @@ impl Plugin for InputPipelinePlugin {
                 controls::read_input,
                 controls::read_thruster_keys,
                 cargo_containers::read_cargo_key,
+                freight_terminal::read_terminal_keys,
                 (salvage_pod::read_salvage_key, ship_switch::read_switch_key).chain(),
                 model_viewer::read_keyboard_input,
                 model_viewer::sync_viewer_camera,

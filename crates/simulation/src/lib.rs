@@ -23,6 +23,7 @@ pub mod state;
 mod station_data;
 pub mod station_layout;
 pub mod station_modules;
+pub mod terminal;
 pub mod tractor;
 pub mod turrets;
 pub mod weapon_geometry;
@@ -52,6 +53,7 @@ pub use showroom::*;
 pub use state::*;
 pub use station_layout::*;
 pub use station_modules::*;
+pub use terminal::*;
 pub use tractor::*;
 pub use turrets::*;
 pub use weapon_geometry::*;
@@ -770,6 +772,7 @@ pub fn step(world: &mut World) {
     salvage::update_salvage(world, config);
     pod_beam::update_pod_beam(world, config.fixed_delta_seconds);
     freight::update_containers(world, config);
+    terminal::update_terminals(world, config);
     collision::resolve_drifter_collisions(world, config);
 
     // 9. One-shot input reset, independently per ship and on the legacy

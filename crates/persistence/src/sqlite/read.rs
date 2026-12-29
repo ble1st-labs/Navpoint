@@ -174,6 +174,7 @@ pub(super) fn read_snapshot(
         commands,
         asteroids,
         freight: crate::motion::FreightSnapshot::read_all(save)?,
+        terminal_stock: crate::motion::StockSnapshot::read_all(save)?,
         inactive_sectors,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;
@@ -1049,6 +1050,11 @@ fn decode_command(
 ) -> Result<CommandState> {
     let ship = || required(columns.ship.clone(), "command ship");
     let station = || required(columns.station.clone(), "command station");
+    // The number of a container is its stable ID; it shares the ordinal column.
+    let container = || -> Result<u32> {
+        u32::try_from(required(columns.slot_ordinal, "command container")?)
+            .map_err(|_| PersistenceError::InvalidState("command container".to_string()))
+    };
     let module = |owner: &str, stable: Option<String>, kind: ModuleOwner| -> Result<ModuleRef> {
         let stable = required(stable, "command module")?;
         let local_id = match kind {
@@ -1184,6 +1190,17 @@ fn decode_command(
                 enabled: required(columns.flag, "command flag")?,
             })
         }
+        "hand_out_container" => Ok(CommandState::HandOutContainer {
+            ship_id: ship()?,
+            container: container()?,
+        }),
+        "container_transfer" => Ok(CommandState::ContainerTransfer {
+            ship_id: ship()?,
+            container: container()?,
+            resource_id: required(columns.resource.clone(), "command resource")?,
+            quantity: required(columns.quantity, "command quantity")?,
+            direction: required(columns.direction, "command direction")?,
+        }),
         other => Err(PersistenceError::UnsupportedCommand(other.to_string())),
     }
 }
