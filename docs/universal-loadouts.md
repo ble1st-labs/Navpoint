@@ -89,6 +89,8 @@ Weitere Regeln:
 
 **Mounts:** F = fest/nicht rotierend, T = drehbar, M = neuer rotierender Missile-Starter.
 
+Die M- und L-Werte von Turret Pulse 1 sind im Code, bisher nur an Stationstürmen (`station-design.md` §2.1).
+
 | Familie | S | M | L | Kompatibilität und Status |
 |---|---|---|---|---|
 | **Fixed Pulse 1** | 40/20 mit H40 **oder** 50/25 mit H50; 0,75/0,35; 120/12/8 | 90/45; 0,90/0,40; 100/24/16 | 160/80; 1,10/0,50; 80/40/28 | Nur F; S-Waffenwerte Bestand, M/L Konzept |

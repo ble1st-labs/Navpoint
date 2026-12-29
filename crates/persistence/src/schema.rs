@@ -326,6 +326,8 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
         connection.execute_batch(crate::motion::CREATE_FREIGHT_TABLE)?;
         connection.execute_batch(crate::motion::CREATE_TERMINAL_TABLE)?;
         connection.execute_batch(crate::motion::CREATE_STOCK_TABLE)?;
+        connection.execute_batch(crate::installations::CREATE_TABLE)?;
+        connection.execute_batch(crate::installations::CREATE_GRIEVANCE_TABLE)?;
     }
     sync_table_status(connection, role)?;
     Ok(())
@@ -411,6 +413,11 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
         ("freight_container_cargo", "container_id, ordinal"),
         ("freight_terminal_state", "container_id"),
         ("terminal_stock", "sector, station, ordinal"),
+        ("installation_state", "sector, station, x, y, z"),
+        (
+            "installation_grievance",
+            "sector, station, x, y, z, ship_id",
+        ),
     ] {
         let used = connection.query_row(
             &format!("SELECT EXISTS(SELECT 1 FROM {table})"),

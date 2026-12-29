@@ -661,6 +661,14 @@ fn log_combat_event(event: CombatEvent) {
                 "Shield damaged"
             );
         }
+        CombatEvent::StationHostile { station, ship } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?station,
+                ?ship,
+                "Station turns hostile"
+            );
+        }
         CombatEvent::HullDamaged {
             target,
             requested_damage,

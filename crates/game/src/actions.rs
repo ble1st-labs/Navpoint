@@ -5,11 +5,11 @@ use bevy::{prelude::*, ui_widgets::Activate};
 use navpoint_simulation::{
     CargoTransferCommand, CargoTransferDirection, CommandQueue, CommandResults, CommandSuccess,
     DockedTo, EscapePodEjected, EscapePodRequestQueue, FIXED_WEAPON_MODULE, HardpointType,
-    ModuleInventory, ModuleSlot, ModuleType, NpcShip, ORE_CARGO, PlayerShip,
+    ModuleInventory, ModuleSlot, ModuleType, NpcShip, ORE_CARGO, PlayerShip, Position,
     ProductionStartCommand, RepairRequestCommand, ShipClassId, ShipState, SimulationCommand,
-    Station, StationDefense, StationModuleInventory, TURRET_WEAPON_MODULE, TestSector,
+    Station, StationDefense, StationHull, StationModuleInventory, TURRET_WEAPON_MODULE, TestSector,
     first_station_module, queue_cargo_transfer, queue_command, queue_escape_pod_ejection,
-    queue_repair_request, queue_weapon_target,
+    queue_repair_request, queue_weapon_target, stations_in,
 };
 use std::collections::VecDeque;
 
@@ -566,8 +566,35 @@ fn toggle_turret(world: &mut World) {
     );
 }
 
+/// Modelled stations join the target list this close to the player.
+const STATION_TARGET_RANGE: f32 = 900.0;
+
+/// Modelled stations of the sector whose hull is in reach, nearest first.
+/// Wrecks have nothing left to shoot.
+fn nearby_installations(world: &mut World, sector: u32, player: Entity) -> Vec<Entity> {
+    let Some(from) = world.get::<Position>(player).map(|position| position.0) else {
+        return Vec::new();
+    };
+    let mut near = stations_in(world, sector)
+        .into_iter()
+        .filter(|station| {
+            world
+                .get::<StationHull>(station.entity)
+                .is_some_and(|hull| hull.hull > 0.0)
+        })
+        .map(|station| {
+            let distance = station.hit_point(from, None).distance(from);
+            (station.entity, distance)
+        })
+        .filter(|&(_, distance)| distance <= STATION_TARGET_RANGE)
+        .collect::<Vec<_>>();
+    near.sort_by(|a, b| a.1.total_cmp(&b.1));
+    near.into_iter().map(|(entity, _)| entity).collect()
+}
+
 /// The manual target order is NPCs in TestSector order, then stations in
-/// TestSector order.  No proximity scan or automatic acquisition is done.
+/// TestSector order, then the modelled stations within reach.  No automatic
+/// acquisition is done.
 fn cycle_target(world: &mut World) {
     let Some(sector) = world.get_resource::<TestSector>().cloned() else {
         local_error(world, "TARGET: no TestSector");
@@ -577,11 +604,13 @@ fn cycle_target(world: &mut World) {
         local_error(world, "TARGET: no player ship");
         return;
     };
+    let installations = nearby_installations(world, sector.id, player);
     let targets = sector
         .npcs
         .into_iter()
         .filter(|npc| world.get::<EscapePodEjected>(*npc).is_none())
         .chain(sector.stations)
+        .chain(installations)
         .collect::<Vec<_>>();
     if targets.is_empty() {
         local_error(world, "TARGET: no NPC or station entities");

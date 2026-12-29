@@ -16,9 +16,9 @@ use bevy::{
     ui_widgets::Button,
 };
 use navpoint_simulation::{
-    CargoHold, DockedTo, EnergyState, FreightContainer, FreightLink, ModuleInventory, ModuleType,
-    ORE_CARGO, PlayerShip, ShieldState, ShipState, Station, StationHull, StationInventory,
-    StationModuleInventory, TestSector, cargo_with_containers, mass_per_volume,
+    CargoHold, DockedTo, EnergyState, FreightContainer, FreightLink, Installation, ModuleInventory,
+    ModuleType, ORE_CARGO, PlayerShip, ShieldState, ShipState, Station, StationHull,
+    StationInventory, StationModuleInventory, TestSector, cargo_with_containers, mass_per_volume,
 };
 
 const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
@@ -364,6 +364,7 @@ pub(crate) fn update_hud(
     players: Query<PlayerHudData, With<PlayerShip>>,
     other_ships: Query<(&ShipState, Option<&ShieldState>), Without<PlayerShip>>,
     stations: Query<StationHudData>,
+    installations: Query<(&Installation, &StationHull)>,
     gates: Query<&navpoint_simulation::JumpGate>,
     containers: Query<&FreightContainer>,
     mut texts: Query<HudTextData>,
@@ -397,7 +398,12 @@ pub(crate) fn update_hud(
         .iter()
         .all(|hardpoint| hardpoint.target == first_target)
     {
-        let label = target_label(first_target, sector);
+        let label = first_target
+            .and_then(|entity| installations.get(entity).ok())
+            .map_or_else(
+                || target_label(first_target, sector),
+                |(station, _)| station.kind.name().to_uppercase(),
+            );
         let hull_info = first_target.and_then(|entity| {
             if let Ok((ship, target_shield)) = other_ships.get(entity) {
                 let pct = if ship.hull_max > 0.0 {
@@ -419,7 +425,12 @@ pub(crate) fn update_hud(
                         ship.hull, ship.hull_max, pct
                     ))
                 }
-            } else if let Ok((_, _, _, st_hull)) = stations.get(entity) {
+            } else if let Some(st_hull) = stations
+                .get(entity)
+                .map(|(_, _, _, hull)| hull)
+                .ok()
+                .or_else(|| installations.get(entity).map(|(_, hull)| hull).ok())
+            {
                 let pct = if st_hull.hull_max > 0.0 {
                     (st_hull.hull / st_hull.hull_max * 100.0).clamp(0.0, 100.0)
                 } else {
@@ -535,7 +546,11 @@ pub(crate) fn update_hud(
             hardpoint.cooldown_remaining,
             hardpoint.ammo,
             ammo_capacity,
-            compact_target_label(hardpoint.target, sector),
+            if hardpoint.target.is_some_and(|t| installations.contains(t)) {
+                "ST".to_string()
+            } else {
+                compact_target_label(hardpoint.target, sector)
+            },
         ));
     }
 
@@ -648,6 +663,7 @@ pub(crate) fn update_action_labels(
     targets: Option<Res<TargetControlState>>,
     players: Query<(Entity, &ModuleInventory, Option<&DockedTo>), With<PlayerShip>>,
     stations: Query<&StationModuleInventory>,
+    installations: Query<&Installation>,
     mut buttons: Query<(&M2Action, &M2ActionButton, &Children, &mut Node)>,
     mut texts: Query<&mut Text>,
     screen: Option<Res<AppScreen>>,
@@ -707,7 +723,13 @@ pub(crate) fn update_action_labels(
                 .map(|target| {
                     sector.map_or_else(
                         || format!("TGT {}", target.to_bits()),
-                        |sector| format!("TGT {}", target_label(Some(target), sector)),
+                        |sector| {
+                            let label = installations.get(target).map_or_else(
+                                |_| target_label(Some(target), sector),
+                                |station| station.kind.name().to_uppercase(),
+                            );
+                            format!("TGT {label}")
+                        },
                     )
                 })
                 .unwrap_or_else(|| "TARGET".to_string()),

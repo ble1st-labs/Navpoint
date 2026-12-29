@@ -175,6 +175,7 @@ pub(super) fn read_snapshot(
         asteroids,
         freight: crate::motion::FreightSnapshot::read_all(save)?,
         terminal_stock: crate::motion::StockSnapshot::read_all(save)?,
+        installations: crate::installations::InstallationSnapshot::read_all(save)?,
         inactive_sectors,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;

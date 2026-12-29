@@ -19,6 +19,7 @@ use crate::hardpoints::{
     StationDefense, hardpoint_frame_basis, hardpoint_to_ship_direction, local_to_world_direction,
     ship_to_hardpoint_direction, world_to_local_direction,
 };
+use crate::installation::{Installation, installation_frame, stations_in};
 use crate::modules::ModuleInventory;
 use crate::shields::ShieldState;
 use crate::state::ShipState;
@@ -241,6 +242,11 @@ pub enum CombatEvent {
         requested_damage: f32,
         applied_damage: f32,
         hull_remaining: f32,
+    },
+    /// A station with turrets now counts `ship` as hostile: it was shot.
+    StationHostile {
+        station: Entity,
+        ship: Entity,
     },
     RepairApplied {
         station: Entity,
@@ -481,9 +487,27 @@ fn context_for_mount(
     target: Option<Entity>,
     fixed_delta_seconds: f32,
 ) -> WeaponContext {
-    let target_position = target
-        .and_then(|entity| world.get::<Position>(entity))
-        .map(|p| p.0);
+    let owner_position = world
+        .get::<Position>(identity.owner)
+        .map_or(Vec3::ZERO, |p| p.0);
+    let heading = world
+        .get::<Heading>(identity.owner)
+        .copied()
+        .unwrap_or_else(|| Heading::new(0.0, 0.0));
+    // A station is aimed at on its hull, not at its origin deep inside.
+    let target_position = target.and_then(|entity| {
+        let station = installation_frame(world, entity);
+        station.map_or_else(
+            || world.get::<Position>(entity).map(|p| p.0),
+            |station| {
+                let muzzle =
+                    crate::hardpoints::muzzle_world_position(owner_position, heading, definition);
+                let along = (!definition.is_rotating())
+                    .then(|| local_to_world_direction(Vec3::NEG_Z, heading));
+                Some(station.hit_point(muzzle, along))
+            },
+        )
+    });
     let target_damageable = target.is_some_and(|entity| target_is_damageable(world, entity));
     let self_occlusion_boxes: &'static [LocalAabb] = if identity.source == WeaponSource::Ship {
         world
@@ -496,13 +520,8 @@ fn context_for_mount(
         source: identity.source,
         owner: identity.owner,
         hardpoint_index: identity.hardpoint_index,
-        owner_position: world
-            .get::<Position>(identity.owner)
-            .map_or(Vec3::ZERO, |p| p.0),
-        heading: world
-            .get::<Heading>(identity.owner)
-            .copied()
-            .unwrap_or_else(|| Heading::new(0.0, 0.0)),
+        owner_position,
+        heading,
         definition,
         weapon,
         module_active,
@@ -931,12 +950,35 @@ pub fn solve_ship_weapons(
             target,
             fixed_delta_seconds,
         );
+        let before = inventory.hardpoints[index].clone();
         let result = solve_weapon(&mut inventory.hardpoints[index], &context);
         if let Some(shot) = result.shot {
-            shots.push(shot);
+            // No fire through a station: the mount keeps aiming but the shot
+            // and what it would have cost are taken back.
+            if context
+                .target_position
+                .is_some_and(|aim| station_in_the_way(world, &shot, aim))
+            {
+                let mount = &mut inventory.hardpoints[index];
+                mount.charge = before.charge;
+                mount.ammo = before.ammo;
+                mount.cooldown_remaining = before.cooldown_remaining;
+            } else {
+                shots.push(shot);
+            }
         }
     }
     world.entity_mut(ship).insert(inventory);
+}
+
+/// Whether another station stands between muzzle and `aim`.
+fn station_in_the_way(world: &mut World, shot: &PendingShot, aim: Vec3) -> bool {
+    let Some(sector) = world.get_resource::<crate::TestSector>().map(|s| s.id) else {
+        return false;
+    };
+    stations_in(world, sector)
+        .iter()
+        .any(|station| station.entity != shot.target && station.blocks(shot.muzzle_position, aim))
 }
 
 /// Station defense entry point using the exact same [`solve_weapon`] path.
@@ -977,9 +1019,16 @@ pub fn solve_station_weapons(
         defense.target,
         fixed_delta_seconds,
     );
-    let result = solve_weapon(&mut defense, &context);
-    if let Some(shot) = result.shot {
-        shots.push(shot);
+    let before = (defense.charge, defense.ammo, defense.cooldown_remaining);
+    if let Some(shot) = solve_weapon(&mut defense, &context).shot {
+        if context
+            .target_position
+            .is_some_and(|aim| station_in_the_way(world, &shot, aim))
+        {
+            (defense.charge, defense.ammo, defense.cooldown_remaining) = before;
+        } else {
+            shots.push(shot);
+        }
     }
     world.entity_mut(station).insert(defense);
 }
@@ -998,6 +1047,9 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
             .resource_mut::<CombatEvents>()
             .items
             .push(CombatEvent::WeaponFired { shot: *shot });
+        if shot.source == WeaponSource::Ship {
+            crate::station_turrets::provoke(world, shot.target, shot.owner);
+        }
         if let Some((_, total)) = totals.iter_mut().find(|(target, _)| *target == shot.target) {
             *total += shot.damage;
         } else {
@@ -1081,6 +1133,9 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
                         .items
                         .push(crate::SimulationEvent::EscapePodEjected { ship: target });
                 }
+            } else if is_station && world.get::<Installation>(target).is_some() {
+                // The wreck stays; its turrets fall silent.
+                crate::escape_pods::clear_target_references(world, target);
             } else if is_station {
                 crate::escape_pods::clear_target_references(world, target);
                 let docked_ships = {

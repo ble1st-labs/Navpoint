@@ -17,7 +17,7 @@ use navpoint_simulation::{
     SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState, SimulationConfig,
     SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
     StationInventory, StationModuleInventory, StationTrade, TerminalStocks, TestSector,
-    ThrusterState, Velocity, ensure_installations,
+    ThrusterState, Velocity, apply_installation_state, ensure_installations, installation_states,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -433,8 +433,16 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         npcs: npcs.clone(),
         gates,
     });
-    // The stations of the loaded docks.
+    // The stations of the loaded docks, with their damage and grudges.
     ensure_installations(live);
+    for mut state in installation_states(loaded) {
+        state.grievances.retain_mut(|grievance| {
+            let mapped = remap.get(&grievance.ship).copied();
+            grievance.ship = mapped.unwrap_or(grievance.ship);
+            mapped.is_some()
+        });
+        apply_installation_state(live, &state);
+    }
     live.insert_resource(ActiveSector(sector_id));
     live.insert_resource(*loaded.resource::<SectorBounds>());
     live.insert_resource(*loaded.resource::<SimulationConfig>());
@@ -530,6 +538,50 @@ mod tests {
             stored_home.stations[0].inventory.cargo.quantity(&ORE_CARGO),
             15.0
         );
+    }
+
+    #[test]
+    fn a_station_grudge_follows_the_loaded_player() {
+        use navpoint_simulation::{
+            DockKind, PendingShot, WeaponSource, apply_volley, hostile_stations, spawn_dock,
+        };
+        let dir = tempfile::tempdir().expect("tempdir");
+        let mut live = World::new();
+        spawn_game_sector(&mut live);
+        let player = live.resource::<TestSector>().player;
+        spawn_dock(
+            &mut live,
+            player,
+            DockKind::PlatformMedium,
+            Vec3::X * 2_000.0,
+        );
+        let station = live
+            .query_filtered::<Entity, With<Installation>>()
+            .single(&live)
+            .expect("one station");
+        apply_volley(
+            &mut live,
+            &[PendingShot {
+                source: WeaponSource::Ship,
+                owner: player,
+                hardpoint_index: 0,
+                target: station,
+                weapon_id: "turret_pulse",
+                damage: 100.0,
+                muzzle_position: Vec3::ZERO,
+                direction: Vec3::X,
+            }],
+        );
+        live.resource_mut::<CombatEvents>().clear();
+        save_game_to(&mut live, dir.path()).expect("save game");
+        load_game_from(&mut live, dir.path()).expect("load game");
+
+        let loaded_player = live.resource::<TestSector>().player;
+        assert_ne!(loaded_player, player);
+        let hostile = hostile_stations(&mut live, loaded_player);
+        assert_eq!(hostile.len(), 1);
+        assert_eq!(hostile[0].1, DockKind::PlatformMedium);
+        assert!(live.get::<StationHull>(hostile[0].0).unwrap().hull < 1_200.0);
     }
 
     #[test]

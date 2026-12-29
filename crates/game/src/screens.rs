@@ -406,8 +406,8 @@ fn sync_sector_visibility(
 mod tests {
     use super::*;
     use navpoint_simulation::{
-        DockKind, Docks, HOME_SECTOR, QUAY_APPROACH, QuayShip, SectorBounds, ShipClassId,
-        line_of_sight, stations_in,
+        CombatEvent, CombatEvents, DockKind, Docks, HOME_SECTOR, QUAY_APPROACH, QuayShip,
+        SectorBounds, ShipClassId, ShipState, line_of_sight, stations_in,
     };
 
     /// Corners of everything a station takes up: its hit boxes and the room of
@@ -533,5 +533,37 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn the_armed_home_sector_is_not_a_battlefield() {
+        let mut world = World::new();
+        initialize_sector(&mut world);
+        let sector = world.resource::<TestSector>().clone();
+        let hulls = |world: &World| {
+            sector
+                .npcs
+                .iter()
+                .chain([&sector.player])
+                // A trader may have left through a gate.
+                .filter_map(|&ship| {
+                    let state = world.get::<ShipState>(ship)?;
+                    Some((ship, state.hull, state.hull_max))
+                })
+                .collect::<Vec<_>>()
+        };
+        for _ in 0..30 * 60 {
+            navpoint_simulation::step(&mut world);
+            for event in world.resource_mut::<CombatEvents>().drain() {
+                assert!(
+                    !matches!(
+                        event,
+                        CombatEvent::WeaponFired { .. } | CombatEvent::StationHostile { .. }
+                    ),
+                    "{event:?}"
+                );
+            }
+        }
+        assert!(hulls(&world).iter().all(|&(_, hull, max)| hull == max));
     }
 }

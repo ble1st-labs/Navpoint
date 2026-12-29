@@ -64,6 +64,8 @@ pub struct M2Snapshot {
     pub(crate) freight: Vec<crate::motion::FreightSnapshot>,
     /// The stocks of the stations with a freight terminal.
     pub(crate) terminal_stock: Vec<crate::motion::StockSnapshot>,
+    /// Stations with damage, spent turrets or a grudge.
+    pub(crate) installations: Vec<crate::installations::InstallationSnapshot>,
     pub(crate) inactive_sectors: Vec<crate::inactive::InactiveSectorSnapshot>,
 }
 
@@ -936,13 +938,12 @@ pub fn capture_m2_snapshot(
     let is_planet_sector = world
         .get_resource::<IsPlanetSector>()
         .map_or_else(|| default_is_planet_sector(sector.id), |flag| flag.0);
-    let freight = {
-        let saved = entities
-            .iter()
-            .map(|entity| entity.entity_id.as_str())
-            .collect::<Vec<_>>();
-        crate::motion::FreightSnapshot::capture_all(world, ids, &saved)
-    };
+    let saved = entities
+        .iter()
+        .map(|entity| entity.entity_id.as_str())
+        .collect::<Vec<_>>();
+    let freight = crate::motion::FreightSnapshot::capture_all(world, ids, &saved);
+    let installations = crate::installations::InstallationSnapshot::capture_all(world, ids, &saved);
     Ok(M2Snapshot {
         metadata: normalized_metadata,
         sector: SectorSnapshot {
@@ -957,6 +958,7 @@ pub fn capture_m2_snapshot(
         commands,
         freight,
         terminal_stock: crate::motion::StockSnapshot::capture_all(world),
+        installations,
         asteroids: crate::inactive::capture_active_asteroids(world),
         inactive_sectors: crate::inactive::capture_inactive_sectors(world),
     })

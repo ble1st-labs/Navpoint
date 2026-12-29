@@ -3,7 +3,7 @@
 //! events (never creating firing logic in presentation).
 
 use bevy::prelude::*;
-use navpoint_simulation::{PendingShot, Position};
+use navpoint_simulation::{Installation, PendingShot, Position, WeaponSource, installation_frame};
 
 /// Visible duration in seconds for one discrete pulse shot (followed by the
 /// weapon's simulation recharge/cooldown gap).
@@ -106,6 +106,19 @@ fn beam_transform(start: Vec3, end: Vec3, remaining_seconds: f32) -> Transform {
         .with_scale(Vec3::new(thickness, length, thickness))
 }
 
+/// A station shot is solved from the turret's pivot and drawn from the ends
+/// of its barrels.
+fn muzzle_tip(world: &World, shot: &PendingShot) -> Vec3 {
+    let mount = (shot.source == WeaponSource::Station)
+        .then(|| world.get::<Installation>(shot.owner))
+        .flatten()
+        .and_then(|station| station.kind.spec().turrets.get(shot.hardpoint_index));
+    mount.map_or(shot.muzzle_position, |mount| {
+        let reach = crate::station_turrets::barrel_reach(mount.size);
+        shot.muzzle_position + shot.direction * reach
+    })
+}
+
 /// Consume newly fired shots, advance fade timers, and sync pooled 3D laser
 /// pulse cylinders and impact flashes.
 pub(crate) fn sync_combat_beams(world: &mut World) {
@@ -118,12 +131,13 @@ pub(crate) fn sync_combat_beams(world: &mut World) {
     let new_shots = std::mem::take(&mut world.resource_mut::<PendingWeaponBeams>().shots);
     let mut new_beams = Vec::with_capacity(new_shots.len());
     for shot in new_shots {
-        let end = world
-            .get::<Position>(shot.target)
-            .map(|p| p.0)
+        // A station is hit on its hull, along the barrel if it points there.
+        let end = installation_frame(world, shot.target)
+            .map(|station| station.hit_point(shot.muzzle_position, Some(shot.direction)))
+            .or_else(|| world.get::<Position>(shot.target).map(|p| p.0))
             .unwrap_or_else(|| shot.muzzle_position + shot.direction.normalize_or_zero() * 250.0);
         new_beams.push(ActiveCombatBeam {
-            start: shot.muzzle_position,
+            start: muzzle_tip(world, &shot),
             end,
             turret: shot.weapon_id.contains("turret"),
             remaining_seconds: COMBAT_BEAM_PULSE_SECONDS,

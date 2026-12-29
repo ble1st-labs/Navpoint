@@ -23,6 +23,8 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "ship_modules",
         "freight_terminal_state",
         "terminal_stock",
+        "installation_grievance",
+        "installation_state",
         "freight_container_cargo",
         "freight_containers",
         "ship_motion_state",
@@ -149,6 +151,9 @@ pub(super) fn write_snapshot(
     }
     for stack in &snapshot.terminal_stock {
         stack.write(connection)?;
+    }
+    for station in &snapshot.installations {
+        station.write(connection)?;
     }
     write_commands(connection, snapshot)?;
     write_legacy_mappings(connection, snapshot)?;

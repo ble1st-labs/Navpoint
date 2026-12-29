@@ -31,6 +31,7 @@ mod settings_store;
 mod shield_view;
 mod ship_switch;
 mod skybox;
+mod station_turrets;
 mod thrusters;
 mod viewer_exhibits;
 mod weapon_assets;
@@ -164,7 +165,13 @@ pub fn main() {
         .add_plugins(InputPipelinePlugin)
         .add_plugins(hud::HudPlugin)
         .add_plugins(cargo_panel::CargoPanelPlugin)
-        .add_systems(Startup, docks::spawn_guidance_panel)
+        .add_systems(
+            Startup,
+            (
+                docks::spawn_guidance_panel,
+                station_turrets::spawn_warning_panel,
+            ),
+        )
         .add_plugins(hardpoint_view::HardpointViewPlugin)
         .init_resource::<combat_beams::PendingWeaponBeams>()
         .init_resource::<combat_beams::ActiveCombatBeams>()
@@ -200,6 +207,8 @@ pub fn main() {
                         docks::sync_docks,
                         docks::draw_approach_point.run_if(screens::in_sector),
                         docks::update_guidance_panel,
+                        station_turrets::sync_station_turrets,
+                        station_turrets::update_warning_panel,
                         salvage_pod::sync_salvage_pod.run_if(screens::in_sector),
                         salvage_pod::emit_salvage_puffs.run_if(screens::in_sector),
                     ),

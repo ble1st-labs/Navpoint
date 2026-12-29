@@ -1,5 +1,6 @@
 //! Stationen als Weltentitäten (auch der Amboss) und Sichtlinien gegen ihre
-//! Trefferboxen.  Die Entität entsteht zusammen mit dem ersten Dock
+//! Trefferboxen.  Hülle und Türme hängen an ihnen, siehe
+//! [`crate::station_turrets`].  Die Entität entsteht zusammen mit dem ersten Dock
 //! ([`crate::spawn_dock`]) und bleibt über Sektorwechsel hinweg bestehen; sie
 //! wird nicht gespeichert, sondern nach dem Laden aus den Docks neu angelegt
 //! ([`ensure_installations`]).
@@ -9,6 +10,8 @@ use bevy_math::{Quat, Vec3};
 
 use crate::definitions::LocalAabb;
 use crate::docking::{DockKind, Docks};
+use crate::station_modules::StationHull;
+use crate::station_turrets::{Grievances, StationTurrets, installation_hull_max};
 use crate::{Heading, Position, SectorBounds};
 
 /// Eine Station eines Sektors.  [`Position`] ist ihr Ursprung, `Heading::yaw`
@@ -63,6 +66,50 @@ impl StationFrame {
             outside.length_squared() <= margin * margin
         })
     }
+}
+
+impl StationFrame {
+    /// Punkt der Hülle, auf den ein Schiffsgeschütz bei `from` hält: entlang
+    /// `along`, falls der Strahl die Station trifft, sonst der nächste Punkt.
+    /// Das Stück davor führt durch keine Box der Station.
+    pub fn hit_point(&self, from: Vec3, along: Option<Vec3>) -> Vec3 {
+        let p = self.local(from);
+        let entry = along.and_then(|along| {
+            let dir = self.rotation().inverse() * along.normalize_or_zero();
+            self.hull()
+                .iter()
+                .filter_map(|&b| ray_entry(p, dir, b))
+                .min_by(f32::total_cmp)
+                .map(|t| p + dir * t)
+        });
+        let nearest = || {
+            self.hull()
+                .iter()
+                .map(|b| p.clamp(b.min, b.max))
+                .min_by(|a, b| a.distance_squared(p).total_cmp(&b.distance_squared(p)))
+        };
+        entry
+            .or_else(nearest)
+            .map_or(self.position, |local| self.world(local))
+    }
+}
+
+/// Entfernung, bei der der Strahl ab `from` in die Box eintritt.
+fn ray_entry(from: Vec3, dir: Vec3, b: LocalAabb) -> Option<f32> {
+    let (mut near, mut far) = (0.0_f32, f32::MAX);
+    for axis in 0..3 {
+        if dir[axis].abs() < 1e-6 {
+            if from[axis] < b.min[axis] || from[axis] > b.max[axis] {
+                return None;
+            }
+            continue;
+        }
+        let u = (b.min[axis] - from[axis]) / dir[axis];
+        let v = (b.max[axis] - from[axis]) / dir[axis];
+        near = near.max(u.min(v));
+        far = far.min(u.max(v));
+    }
+    (near <= far && dir != Vec3::ZERO).then_some(near)
 }
 
 /// Ob die Strecke `from..to` durch das Innere der Box führt (Koordinaten der
@@ -191,24 +238,40 @@ fn detour(hull: &[LocalAabb], from: Vec3, goal: Vec3, margin: f32) -> Option<Vec
         .find(|point| point.distance(from) > REACHED)
 }
 
+fn frame(entity: Entity, kind: DockKind, position: Vec3, yaw: f32) -> StationFrame {
+    StationFrame {
+        entity,
+        kind,
+        position,
+        yaw,
+        radius: kind
+            .spec()
+            .hull
+            .iter()
+            .map(|b| b.min.abs().max(b.max.abs()).length())
+            .fold(0.0, f32::max),
+    }
+}
+
+/// Die Lage der Station `entity`, falls sie eine ist.
+pub fn installation_frame(world: &World, entity: Entity) -> Option<StationFrame> {
+    let station = world.get::<Installation>(entity)?;
+    Some(frame(
+        entity,
+        station.kind,
+        world.get::<Position>(entity)?.0,
+        world.get::<Heading>(entity)?.yaw,
+    ))
+}
+
 /// Alle Stationen des Sektors in fester Reihenfolge.
 pub fn stations_in(world: &mut World, sector: u32) -> Vec<StationFrame> {
     let mut found = world
         .query::<(Entity, &Installation, &Position, &Heading)>()
         .iter(world)
         .filter(|(_, station, ..)| station.sector == sector)
-        .map(|(entity, station, position, heading)| StationFrame {
-            entity,
-            kind: station.kind,
-            position: position.0,
-            yaw: heading.yaw,
-            radius: station
-                .kind
-                .spec()
-                .hull
-                .iter()
-                .map(|b| b.min.abs().max(b.max.abs()).length())
-                .fold(0.0, f32::max),
+        .map(|(entity, station, position, heading)| {
+            frame(entity, station.kind, position.0, heading.yaw)
         })
         .collect::<Vec<_>>();
     found.sort_by_key(|station| station.entity.to_bits());
@@ -240,13 +303,22 @@ pub fn spawn_installation(
         })
         .map(|(entity, ..)| entity);
     existing.unwrap_or_else(|| {
-        world
+        let entity = world
             .spawn((
                 Installation { kind, sector },
                 Position(position),
                 Heading::new(yaw, 0.0),
             ))
-            .id()
+            .id();
+        // Der Amboss ist ein Schiff ohne Trefferpunkte und Türme.
+        if kind.asset_key().is_some() {
+            world.entity_mut(entity).insert((
+                StationHull::new(installation_hull_max(kind)),
+                StationTurrets::new(kind),
+                Grievances::default(),
+            ));
+        }
+        entity
     })
 }
 

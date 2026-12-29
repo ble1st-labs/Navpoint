@@ -808,6 +808,30 @@ pub static TURRET_PULSE_WEAPON: WeaponDefinition = WeaponDefinition {
     shot_energy: 0.0,
 };
 
+/// Turret Pulse 1 in M and L, values from `docs/universal-loadouts.md`.  Only
+/// station turrets carry them so far.
+pub static TURRET_PULSE_M_WEAPON: WeaponDefinition = WeaponDefinition {
+    id: "turret_pulse_m",
+    charge_time_seconds: 1.25,
+    cooldown_seconds: 0.6,
+    ammo_capacity: 70,
+    damage: 32.0,
+    rotating: true,
+    charge_energy: 22.0,
+    shot_energy: 0.0,
+};
+
+pub static TURRET_PULSE_L_WEAPON: WeaponDefinition = WeaponDefinition {
+    id: "turret_pulse_l",
+    charge_time_seconds: 1.45,
+    cooldown_seconds: 0.7,
+    ammo_capacity: 60,
+    damage: 52.0,
+    rotating: true,
+    charge_energy: 36.0,
+    shot_energy: 0.0,
+};
+
 pub static ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
     id: "standard_engine",
     module_type: ModuleType::Engine,

@@ -70,6 +70,8 @@ Außerhalb der versionierten Migration liegen Zusatztabellen, darunter seit den 
 - `freight_container_cargo`: die Ladung je Container in Stapelreihenfolge.
 - `freight_terminal_state`: nur für Container in der Obhut eines Frachtterminals: Zustand (einlagern, gelagert, ausgeben, bereitgestellt), Stationsart, Zelle, Viertel und das wartende Schiff. Die Wege der Strahlen werden nicht gespeichert, sondern nach dem Laden neu erprobt.
 - `terminal_stock`: der Warenbestand je Sektor und Station mit Terminal.
+- `installation_state`: je beschädigter oder gefechtsbereiter Station Trefferpunkte und Turmzustand (Richtung, Ladung, Cooldown, Munition). Schlüssel sind Sektor, Stationsart und Lage, weil es Baken mehrfach gibt. Die Ziele wählen die Türme nach dem Laden neu.
+- `installation_grievance`: die Schiffe, auf die eine Station schießt, mit der Restzeit.
 
 `cargo_holds` eines Schiffs enthält nur noch den Rumpfraum. Ältere Spielstände, in denen die Container zum Laderaum zählten, werden beim Laden abgewiesen (`DerivedStateMismatch`); die App meldet das und bittet um erneutes Speichern. `ship_container_state` wird nicht mehr beschrieben. Die PostgreSQL-Variante kennt die Zusatztabellen nicht.
 

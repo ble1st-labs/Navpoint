@@ -1,6 +1,6 @@
 # Stationsdesign
 
-- **Status:** Alle Stationen, Plattformen und Satelliten sind gebaut und im Spiel aufgestellt (Stand 2026-12-29), einschließlich Elektronikwerk, Arsenal, Manufaktur und Werft. Die Förderstationen (E) sind durch die Rohstoffbörse ersetzt. Türme sind nur Fassungen; Containerplätze und Projektoren sind noch ohne Funktion. **Beschlossener, noch nicht gebauter Umbau:** Schlund und Flügelkai (§11). **Vorschlag:** Frachtterminals (§12).
+- **Status:** Alle Stationen, Plattformen und Satelliten sind gebaut und im Spiel aufgestellt (Stand 2026-12-29), einschließlich Elektronikwerk, Arsenal, Manufaktur und Werft. Die Förderstationen (E) sind durch die Rohstoffbörse ersetzt. Auf den Turmfassungen sitzen Türme, die zielen und feuern (§2.1); die Modelle selbst tragen nur die Fassungen. **Beschlossener, noch nicht gebauter Umbau:** Schlund und Flügelkai (§11). **Vorschlag:** Frachtterminals (§12).
 - **Rollen:** [Stationskatalog](station-catalog.md). **Waren:** [Handels- und Produktionskonzept](trade-concept.md).
 
 ## 1. Regeln für Buchten und Docks
@@ -28,7 +28,26 @@ Diese Regeln beschreiben die gebauten Modelle. Für den Umbau gilt §11.
 | M | gegen mittlere Schiffe | große Handels- und Industrieanlagen, Militär |
 | L | schwere Gebietsverteidigung | nur Militär |
 
-Vor Buchten und Liegeplätzen steht kein Turm, und kein Turm schießt durch eine Anflugschneise. Zuerst kommen nur die Fassungen ans Modell; Zielen und Feuern ist eine eigene Spielregel.
+Vor Buchten und Liegeplätzen steht kein Turm, und kein Turm schießt durch eine Anflugschneise. Die Modelle tragen die Fassungen; Zielen und Feuern ist eine eigene Spielregel (§2.1).
+
+### 2.1 Turmlogik
+
+Code: `crates/simulation/src/station_turrets.rs`, Darstellung: `crates/game/src/station_turrets.rs`.
+
+| Größe | Waffe | Reichweite | Drehung | Ladung / Cooldown | Schaden | Munition |
+|---|---|---:|---:|---|---:|---:|
+| S | Turret Pulse 1-S | 500 | 1,5 rad/s | 1,10 / 0,55 s | 18 | 80 |
+| M | Turret Pulse 1-M | 650 | 1,0 rad/s | 1,25 / 0,60 s | 32 | 70 |
+| L | Turret Pulse 1-L | 800 | 0,7 rad/s | 1,45 / 0,70 s | 52 | 60 |
+
+- **Bestückung:** jede Fassung aller Stationen und Plattformen. Satelliten und Amboss haben keine.
+- **Bereich:** rundum um die Achse der Fassung (oben oder unten), Höhe von `0,35` rad unter ihrer Ebene bis senkrecht.
+- **Ziele:** nur Schiffe, die die Station getroffen haben (`60` s Gedächtnis, jeder Treffer erneuert), oder mit der Markierung `Hostile` (setzt im Spiel noch nichts, wird nicht gespeichert). Je Turm das nächste in Reichweite, Bereich und Sicht. Schiffe in einer Bucht und Rettungskapseln werden nicht beschossen. Jede Station führt ihr Gedächtnis für sich.
+- **Sicht:** Kein Schuss durch eine Hülle, auch nicht durch die eigene; das gilt auch für Schiffsgeschütze, die ihre eigene Zielstation auf der Hülle treffen.
+- **Energie und Munition:** Der Reaktor speist jeden Turm voll, es gibt kein Stationsbudget. Ist niemand mehr Feind, sind die Magazine wieder voll.
+- **Schaden:** Stationen haben Trefferpunkte (Satellit 300, Plattform 600/1200/2400, Station 3000, Wache und Hauptquartier 6000) und keinen Schild. Bei `0` schweigen die Türme, die Station bleibt stehen und wird nicht repariert. Einzelne Türme sind nicht gesondert zerstörbar.
+- **Nicht geladene Sektoren:** Dort wird nicht gefeuert; nur Cooldown und Gedächtnis laufen weiter. NPCs, die den Sektor verlassen, sind vergessen.
+- **Anzeige:** Turmmodelle auf den Fassungen, Strahlen wie bei Schiffstürmen, Warnzeile `WARNING: … IS HOSTILE`. `TARGET` erfasst auch Stationen, deren Hülle höchstens `900` entfernt ist.
 
 ## 3. Stationsliste
 
@@ -342,7 +361,7 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 
 **Beschlossen:** Kleine Schiffe docken durch einen **Schlund** in den Stationskern, große an **Flügelkais**.
 
-**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Helling der Werft ist mit rund `158 × 86` kleiner als die geplanten `220 × 90`. Noch offen: Stationstürme und die LOD-Umschaltung.
+**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Helling der Werft ist mit rund `158 × 86` kleiner als die geplanten `220 × 90`. Die Stationstürme (§2.1) sind gebaut. Noch offen: die LOD-Umschaltung.
 
 ### 11.1 Bauregeln
 

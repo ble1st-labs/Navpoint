@@ -23,6 +23,7 @@ pub mod state;
 mod station_data;
 pub mod station_layout;
 pub mod station_modules;
+pub mod station_turrets;
 pub mod terminal;
 pub mod tractor;
 pub mod turrets;
@@ -53,6 +54,7 @@ pub use showroom::*;
 pub use state::*;
 pub use station_layout::*;
 pub use station_modules::*;
+pub use station_turrets::*;
 pub use terminal::*;
 pub use tractor::*;
 pub use turrets::*;
@@ -739,6 +741,7 @@ pub fn step(world: &mut World) {
     for station in &stations {
         solve_station_weapons(world, *station, config.fixed_delta_seconds, &mut shots);
     }
+    step_station_turrets(world, sector.id, config.fixed_delta_seconds, &mut shots);
     apply_volley(world, &shots);
 
     // 6. Station modules, then 7. atomic cargo/mass refresh.  Production
