@@ -3,9 +3,10 @@
     python3 scripts/blender/v3/export_ship_layouts.py
 
 Sources are ``LAYOUT`` of every ``ships/<stem>.py``, ``LAYOUTS`` of
-``ships/retrofit.py``, the model bounds in ``assets/manifest.d/v3_ships`` and
-the released LOD0 GLBs (to find the way the leaves of each drone hatch part).
-Plain Python, no bpy.
+``ships/retrofit.py``, the model bounds in ``assets/manifest.d/v3_ships``,
+``assets/container_rigs.json`` (tractor projectors of the four older ships) and
+the released LOD0 GLBs (to find the way the leaves of each drone hatch part and
+which projectors see a display container).  Python with numpy, no bpy.
 """
 from __future__ import annotations
 
@@ -14,6 +15,8 @@ import json
 import struct
 import sys
 from pathlib import Path
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
@@ -26,11 +29,15 @@ sys.path.insert(0, str(HERE))
 
 from ships import common  # noqa: E402
 
-# Ships built in build_ships.py: retrofit key, asset id, runtime folder.
-BUILT = (("scout", "ship.m2.scout", "scout_capsule"),
-         ("miner", "ship.concept.11.schuerfer", "mining_capsule"),
-         ("hauler", "ship.m2.hauler", "m2_ships"),
-         ("werft", "ship.concept.01.werft", "construction_ships"))
+RIGS = json.loads((ROOT / "assets/container_rigs.json").read_text(encoding="utf-8"))
+# Ships built in build_ships.py: retrofit key, asset id, runtime folder, rig.
+BUILT = (("scout", "ship.m2.scout", "scout_capsule", "scout"),
+         ("miner", "ship.concept.11.schuerfer", "mining_capsule", "miner"),
+         ("hauler", "ship.m2.hauler", "m2_ships", "hauler"),
+         ("werft", "ship.concept.01.werft", "construction_ships", "amboss"))
+# Ships whose containers the simulation moves (crates/game/src/cargo_containers.rs);
+# all others get their grips computed here.
+RIGGED = {"ship.m2.standard"} | {asset_id for _, asset_id, _, _ in BUILT}
 SMALL_TURRET = "reference/turret_pulse.lod0.glb"
 LARGE_TURRET = "reference/weapon.turret_pulse_1.m.lod0.glb"
 
@@ -186,6 +193,187 @@ def leaf_parting(mesh, at, out):
     return tuple(int(i == axes[0]) for i in range(3)), True
 
 
+# --------------------------------------------------------------------------- grips
+
+# The display containers of crates/game/src/cargo_containers.rs: size of the
+# box, free space they drift out to and the samples of that way.
+BOXES = {False: (4.0, 3.6, 8.0), True: (11.6, 12.3, 24.0)}
+DRIFT_GAP = 8.0
+GRIP_STEPS = 10
+# As in crates/simulation/src/tractor.rs::four_point_grip.
+INSET = 0.8
+CORNERS = ((-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0))
+FACES = tuple((axis, side) for axis in range(3) for side in (-1.0, 1.0))
+
+
+def is_large(spec):
+    return spec["size"][2] > 10
+
+
+def box_at(spec, progress):
+    """Centre and half extents of a display container ``progress`` of the way out."""
+    size, out = np.array(BOXES[is_large(spec)]), np.array(spec["out"], float)
+    travel = out * (size @ np.abs(out) + DRIFT_GAP)
+    return np.array(spec["centre"], float) + travel * progress, size / 2
+
+
+class Hull:
+    """The triangles of a ship, to test whether a beam runs through them."""
+
+    def __init__(self, triangles_):
+        points = np.array(triangles_, float)
+        self.corner = points[:, 0]
+        self.first = points[:, 1] - points[:, 0]
+        self.second = points[:, 2] - points[:, 0]
+
+    def blocks(self, start, end):
+        """Moeller-Trumbore against every triangle at once."""
+        line = end - start
+        p = np.cross(line, self.second)
+        det = np.einsum("ij,ij->i", self.first, p)
+        usable = np.abs(det) > 1e-9
+        inverse = np.divide(1.0, det, out=np.zeros_like(det), where=usable)
+        s = start - self.corner
+        u = np.einsum("ij,ij->i", s, p) * inverse
+        q = np.cross(s, self.first)
+        v = (q @ line) * inverse
+        t = np.einsum("ij,ij->i", self.second, q) * inverse
+        return bool(np.any(usable & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 1e-3) & (t < 0.999)))
+
+
+def segment_hits_box(start, end, centre, half):
+    enter, leave = 0.0, 1.0
+    for i in range(3):
+        step = end[i] - start[i]
+        low, high = centre[i] - half[i] + 0.05 - start[i], centre[i] + half[i] - 0.05 - start[i]
+        if abs(step) < 1e-9:
+            if low > 0 or high < 0:
+                return False
+            continue
+        a, b = sorted((low / step, high / step))
+        enter, leave = max(enter, a), min(leave, b)
+    return enter < leave
+
+
+def face_points(centre, half, axis, side):
+    u, v = (axis + 1) % 3, (axis + 2) % 3
+    points = []
+    for a, b in CORNERS:
+        local = np.zeros(3)
+        local[axis] = side * half[axis]
+        local[u] = a * INSET * half[u]
+        local[v] = b * INSET * half[v]
+        points.append(centre + local)
+    return points
+
+
+def distinct_emitters(candidates):
+    """One emitter per point, as many different ones as possible."""
+    owner = {}
+
+    def augment(point, seen):
+        for emitter in candidates[point]:
+            if emitter in seen:
+                continue
+            seen.add(emitter)
+            if emitter not in owner or augment(owner[emitter], seen):
+                owner[emitter] = point
+                return True
+        return False
+
+    for point in range(4):
+        augment(point, set())
+    chosen = [None] * 4
+    for emitter, point in owner.items():
+        chosen[point] = emitter
+    return [candidates[i][0] if e is None else e for i, e in enumerate(chosen)], len(owner)
+
+
+def grip_at(hull, projectors, places_, previous):
+    """``((axis, side), emitters)`` of the best four point grip, or ``None``.
+    ``places_`` are the ``(centre, half, others)`` the container passes while
+    the app shows this sample, the sample itself in the middle; the grip has to
+    work at all of them.  ``previous`` is kept while it still works, so that the
+    beams do not jump."""
+    places = [np.array(p["at"], float) for p in projectors]
+    facings = [np.array(p["facing"], float) for p in projectors]
+
+    def holds(index, corner, axis, side):
+        for centre, half, others in places_:
+            point = face_points(centre, half, axis, side)[corner]
+            if (places[index][axis] - point[axis]) * side <= 0.05 or facings[index] @ (point - places[index]) <= 0.05:
+                return False
+            start = places[index] + facings[index] * 0.35  # clear of its own socket
+            if any(segment_hits_box(start, point, c, h) for c, h in others) or hull.blocks(start, point):
+                return False
+        return True
+
+    if previous:
+        (axis, side), emitters = previous
+        if all(holds(e, corner, axis, side) for corner, e in enumerate(emitters)):
+            return previous
+    centre, half, _ = places_[len(places_) // 2]
+    best = None
+    for axis, side in FACES:
+        points = face_points(centre, half, axis, side)
+        candidates = []
+        for corner, point in enumerate(points):
+            near = sorted((float(np.sum((places[i] - point) ** 2)), i) for i in range(len(projectors))
+                          if (places[i][axis] - point[axis]) * side > 0.05)
+            found, reach = [], 0.0
+            for square, index in near:
+                # Rather one emitter twice than a beam along the whole ship.
+                if found and square ** 0.5 > 2 * reach + 6:
+                    break
+                if holds(index, corner, axis, side):
+                    reach = reach or square ** 0.5
+                    found.append(index)
+                    if len(found) == 4:
+                        break
+            if not found:
+                break
+            candidates.append(found)
+        if len(candidates) < 4:
+            continue
+        chosen, distinct = distinct_emitters(candidates)
+        normal = np.zeros(3)
+        normal[axis] = side
+        frontal = sum(float(normal @ (places[e] - p)) / float(np.linalg.norm(places[e] - p))
+                      for e, p in zip(chosen, points))
+        if best is None or (distinct, frontal) > (best[0][0], best[0][1] + 1e-3):
+            best = ((distinct, frontal), ((axis, side), chosen))
+    return best and best[1]
+
+
+def berth_grips(ship, projectors):
+    """For every container berth the grip at each sample of its way out; all
+    containers of a ship move together."""
+    containers = ship["layout"].get("containers", ())
+    mesh = triangles(RUNTIME / ship["folder"] / f"{ship['id']}.lod0.glb")
+    cockpit = ship["layout"].get("cockpit")
+    if cockpit:
+        path = RUNTIME / "escape_capsules" / f"utility.escape_capsule.{ship['stem']}.lod0.glb"
+        mesh += [[tuple(a + b for a, b in zip(p, cockpit["at"])) for p in t] for t in triangles(path)]
+    hull = Hull(mesh)
+    result = []
+    for number, spec in enumerate(containers):
+
+        def passed(progress):
+            others = [box_at(other, progress) for i, other in enumerate(containers) if i != number]
+            return (*box_at(spec, progress), others)
+
+        grips, previous = [], None
+        for step in range(GRIP_STEPS + 1):
+            # The app shows this sample half a step to either side of it.
+            around = [passed(min(max((step + part / 4) / GRIP_STEPS, 0.0), 1.0)) for part in range(-2, 3)]
+            previous = grip_at(hull, projectors, around, previous)
+            grips.append(previous)
+        if not any(grips):
+            print(f"warning: {ship['id']} berth {number}: no projector can grip it", file=sys.stderr)
+        result.append(grips)
+    return result
+
+
 # --------------------------------------------------------------------------- output
 
 def number(value):
@@ -225,9 +413,10 @@ def read_ships():
                       "built": False})
     retrofit = importlib.import_module("ships.retrofit")
     # Their turrets and thrusters are listed elsewhere.
-    for key, asset_id, folder in BUILT:
+    for key, asset_id, folder, rig in BUILT:
         ships.append({"id": asset_id, "folder": folder,
-                      "layout": retrofit.LAYOUTS[key], "rcs": None, "mains": [], "built": True})
+                      "layout": {**retrofit.LAYOUTS[key], "projectors": RIGS[rig]["projectors"]},
+                      "rcs": None, "mains": [], "built": True})
     ships.sort(key=lambda ship: ship["id"])
     for ship in ships:
         ship["bounds"] = lod0_bounds(ship["id"])
@@ -262,6 +451,14 @@ def cockpit_entry(ship):
             f"        }})")
 
 
+def grip_entry(grip):
+    if not grip:
+        return "None"
+    (axis, side), emitters = grip
+    normal = f"Vec3::{'NEG_' if side < 0 else ''}{'XYZ'[axis]}"
+    return f"Some(BerthGrip {{ normal: {normal}, emitters: {list(emitters)} }})"
+
+
 def layout_entry(ship):
     layout, bounds = ship["layout"], ship["bounds"]
     mesh = None
@@ -272,9 +469,13 @@ def layout_entry(ship):
         split, squeeze = leaf_parting(mesh, spec["at"], spec["out"])
         hatches.append(f"DroneHatch {{ kind: DroneKind::{spec['kind'].title()}, at: {vec3(spec['at'])}, "
                        f"out: {vec3(spec['out'])}, split: {vec3(split)}, squeeze: {str(squeeze).lower()} }}")
-    containers = [f"ContainerBerth {{ large: {str(spec['size'][2] > 10).lower()}, "
-                  f"centre: {vec3(spec['centre'])}, out: {vec3(spec['out'])} }}"
-                  for spec in layout.get("containers", ())]
+    projectors = [f"Projector {{ position: {vec3(p['at'])}, facing: {vec3(p['facing'])}, "
+                  f"radius: {number(p['radius'])} }}" for p in layout.get("projectors", ())]
+    grips = [] if ship["id"] in RIGGED else berth_grips(ship, layout.get("projectors", ()))
+    containers = [f"ContainerBerth {{ large: {str(is_large(spec)).lower()}, "
+                  f"centre: {vec3(spec['centre'])}, out: {vec3(spec['out'])}, "
+                  f"grips: {slice_of([grip_entry(g) for g in grips[index]] if grips else [])} }}"
+                  for index, spec in enumerate(layout.get("containers", ()))]
     capsules = [f"CapsuleBerth {{ large: {str(spec['size'] == 'large').lower()}, "
                 f"centre: {vec3(spec['centre'])}, out: {vec3(spec['out'])} }}"
                 for spec in layout.get("capsules", ())]
@@ -297,6 +498,7 @@ def layout_entry(ship):
             f"        ground: {number(layout.get('ground', 0.0))},\n"
             f"        bays: {lines_of(bays, 8)},\n"
             f"        containers: {lines_of(containers, 8)},\n"
+            f"        projectors: {lines_of(projectors, 8)},\n"
             f"        capsules: {lines_of(capsules, 8)},\n"
             f"        cockpit: {cockpit_entry(ship)},\n"
             f"        rcs: {rcs},\n"
@@ -326,10 +528,12 @@ def asset_entry(ship):
 def main():
     ships = read_ships()
     text = ("//! Generated by `scripts/blender/v3/export_ship_layouts.py`; do not edit.\n\n"
-            "use bevy::math::{Quat, Vec3};\n\n"
+            "use bevy::math::{Quat, Vec3};\n"
+            "use navpoint_simulation::Projector;\n\n"
             "use crate::fleet_manifest_data::{FleetHardpointMount, FleetShipAssetSpec};\n"
             "use crate::ship_layouts::{\n"
-            "    Bay, CapsuleBerth, Cockpit, ContainerBerth, DroneHatch, DroneKind, Rcs, ShipLayout,\n};\n\n"
+            "    Bay, BerthGrip, CapsuleBerth, Cockpit, ContainerBerth, DroneHatch, DroneKind, Rcs,\n"
+            "    ShipLayout,\n};\n\n"
             "/// Every v3 ship, sorted by asset id.\n"
             "#[rustfmt::skip]\n"
             "pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[\n"

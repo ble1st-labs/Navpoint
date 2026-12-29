@@ -1,7 +1,8 @@
 //! Drohnen (docs/ship-models.md): jede Klappe gehört zu einem Hartpunkt.  Die
 //! beiden Flügel fahren von der Mitte auseinander, die Drohne kommt aus dem
-//! Schacht und schwebt draußen; zurück fährt sie wieder hinein, wird dort
-//! entladen und die Flügel schließen.  Nur Darstellung, keine Regeln in der
+//! Schacht und schwebt draußen; zurück fährt sie wieder hinein, die Flügel
+//! schließen und sie wird entladen.  Erscheinen und Verschwinden geschieht nur
+//! hinter der ganz geschlossenen Klappe.  Nur Darstellung, keine Regeln in der
 //! Simulation.
 
 use bevy::{asset::AssetServer, gltf::GltfAssetLabel, prelude::*};
@@ -15,9 +16,12 @@ use crate::ship_layouts::{DroneHatch, ViewerShip, layout, shown_asset_id};
 
 pub(crate) const HATCH_MODEL: &str = "parts/part.v3.drone_hatch.lod0.glb";
 
+/// The drone stands in its closed shaft this long, so that its scene is there
+/// before the cover moves.
+const LEAD_SECONDS: f32 = 0.3;
 const COVER_SECONDS: f32 = 1.0;
 const FLIGHT_SECONDS: f32 = 3.0;
-const TOTAL_SECONDS: f32 = COVER_SECONDS + FLIGHT_SECONDS;
+const TOTAL_SECONDS: f32 = LEAD_SECONDS + COVER_SECONDS + FLIGHT_SECONDS;
 /// Half width, height and length of every drone model.
 const DRONE_HALF: Vec3 = Vec3::new(2.0, 1.0, 2.5);
 /// Width and height of the model of one leaf.
@@ -41,6 +45,8 @@ pub(crate) struct DroneStation {
     hatch: DroneHatch,
     time: f32,
     drone: Option<Entity>,
+    /// Keeps the drone model loaded while the drone is put away.
+    _model: Option<Handle<WorldAsset>>,
 }
 
 /// One leaf of a hatch; `.0` is the side of the split axis it covers (±1).
@@ -56,6 +62,7 @@ fn pose(time: f32) -> (f32, f32) {
         let t = t.clamp(0.0, 1.0);
         t * t * (3.0 - 2.0 * t)
     };
+    let time = time - LEAD_SECONDS;
     (
         smooth(time / COVER_SECONDS),
         smooth((time - COVER_SECONDS) / FLIGHT_SECONDS),
@@ -128,8 +135,12 @@ fn drone_position(hatch: &DroneHatch, flight: f32) -> Vec3 {
     inside.lerp(outside, flight)
 }
 
+fn model(server: &AssetServer, path: &'static str) -> Handle<WorldAsset> {
+    server.load(GltfAssetLabel::Scene(0).from_asset(path))
+}
+
 fn scene(server: &AssetServer, path: &'static str) -> WorldAssetRoot {
-    WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path)))
+    WorldAssetRoot(model(server, path))
 }
 
 /// Closed covers on a model that never opens them, such as the Amboss dock.
@@ -189,6 +200,9 @@ pub(crate) fn attach_drone_bays(
                         hatch,
                         time: 0.0,
                         drone: None,
+                        _model: server
+                            .as_ref()
+                            .map(|server| model(server, hatch.kind.model())),
                     },
                     Transform::default(),
                     Visibility::Inherited,
@@ -250,8 +264,9 @@ pub(crate) fn animate_drones(
                 Vec3::ZERO
             };
             let position = drone_position(&hatch, flight) + bob;
+            // In the shaft from before the cover opens until after it is shut.
             match station.drone {
-                Some(drone) if flight <= 0.0 => {
+                Some(drone) if station.time <= 0.0 => {
                     commands.entity(drone).despawn();
                     station.drone = None;
                 }
@@ -260,7 +275,7 @@ pub(crate) fn animate_drones(
                         transform.translation = position;
                     }
                 }
-                None if flight > 0.0 => {
+                None if station.time > 0.0 => {
                     let mut drone = commands.spawn((
                         ChildOf(child),
                         Drone,
@@ -346,7 +361,7 @@ mod tests {
 
         assert_eq!(is_deployed(&world, ship), Some(false));
         toggle_drones(&mut world, ship);
-        assert_eq!(run(&mut world, 0.5), 0, "the cover opens first");
+        assert_eq!(run(&mut world, 0.1), 2, "loaded behind the shut cover");
         assert_eq!(run(&mut world, 1.0), 2);
         assert_eq!(run(&mut world, TOTAL_SECONDS), 2);
 
@@ -368,6 +383,49 @@ mod tests {
                 assert!(covers.contains(&leaf_transform(hatch, side, 0.0).translation));
             }
         }
+    }
+
+    #[test]
+    fn drones_appear_and_vanish_only_behind_a_shut_cover() {
+        let mut world = World::new();
+        world.init_resource::<Time>();
+        let ship = world
+            .spawn((
+                ViewerShip("ship.concept.19.kuestenspeer"),
+                Transform::default(),
+            ))
+            .id();
+        let attach = world.register_system(attach_drone_bays);
+        let animate = world.register_system(animate_drones);
+        world.run_system(attach).unwrap();
+        let hatch = layout("ship.concept.19.kuestenspeer").unwrap().drones[0];
+        let shut = [-1.0, 1.0].map(|side| leaf_transform(&hatch, side, 0.0).translation);
+        let mut before = 0;
+        let mut changes = 0;
+        // Frames at which the button is pressed, also in the middle of a move.
+        for frame in 0..720 {
+            if [0, 4, 20, 60, 70, 220, 380, 420, 425, 580].contains(&frame) {
+                toggle_drones(&mut world, ship);
+            }
+            world
+                .resource_mut::<Time>()
+                .advance_by(Duration::from_millis(33));
+            world.run_system(animate).unwrap();
+            let drones = world.query::<&Drone>().iter(&world).count();
+            let closed = world
+                .query_filtered::<&Transform, With<HatchCover>>()
+                .iter(&world)
+                .filter(|cover| shut.contains(&cover.translation))
+                .count()
+                == 2;
+            if drones != before {
+                assert!(closed, "frame {frame}: {before} -> {drones} drones");
+                changes += 1;
+            }
+            assert!(closed || drones == 2, "frame {frame}: open empty shaft");
+            before = drones;
+        }
+        assert!(changes >= 6, "{changes}");
     }
 
     #[test]

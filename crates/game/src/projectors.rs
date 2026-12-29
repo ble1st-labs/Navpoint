@@ -1,19 +1,26 @@
 //! Traktorstrahlen (design.md §4.11).  Die bündige Fassung gehört zum Schiffs-
-//! oder Stationsmodell; hier öffnen sich die drei Klappen und die Linse fährt
+//! oder Stationsmodell (jedes Schiff mit Containern hat welche); hier öffnen sich die drei Klappen und die Linse fährt
 //! aus, solange der Emitter etwas hält.  Jeder Griff wird mit vier Strahlen und
 //! dem Rahmen zwischen den Griffpunkten gezeichnet.
 
 use bevy::prelude::*;
-use navpoint_simulation::{Heading, Installation, Position, TestSector, TractorHold, TractorHolds};
+use navpoint_simulation::{
+    Heading, Installation, Position, Projector, TestSector, TractorHold, TractorHolds,
+};
 
 use crate::AppScreen;
-use crate::cargo_containers::{CargoContainersAttached, ViewerCargo};
+use crate::cargo_containers::{BerthedContainers, CargoContainersAttached, ViewerCargo};
 
 const OPEN_SECONDS: f32 = 0.6;
 const FLAPS: u8 = 3;
 /// Socket of a station emitter, as in `stations/common.py::projector`.
 const STATION_RADIUS: f32 = 1.8;
 const STATION_LIFT: f32 = 0.6;
+/// Top of a ship's socket above the projector position
+/// (`ships/common.py::projector`).
+const SOCKET_TOP: f32 = 0.24;
+/// Underside of a closed flap above its fixture, per unit of radius.
+const FLAP_BASE: f32 = 0.17;
 
 /// One emitter of a ship or station, at the root of its moving parts.
 #[derive(Component)]
@@ -100,12 +107,35 @@ fn spawn_fixture(
     root
 }
 
+/// Where the moving parts of a ship's emitter sit: small ones would vanish in
+/// their socket, so they are lifted until the closed flaps lie on it.
+fn ship_place(projector: &Projector) -> Transform {
+    let lift = (SOCKET_TOP - FLAP_BASE * projector.radius).max(0.0);
+    Transform::from_translation(projector.position + projector.facing * lift)
+        .with_rotation(Quat::from_rotation_arc(Vec3::Y, projector.facing))
+}
+
+/// Ships with containers whose emitters are still missing.
+type Unfitted<'w, 's> = Query<
+    'w,
+    's,
+    (
+        Entity,
+        Option<&'static CargoContainersAttached>,
+        Option<&'static BerthedContainers>,
+    ),
+    (
+        Or<(With<CargoContainersAttached>, With<BerthedContainers>)>,
+        Without<ProjectorsAttached>,
+    ),
+>;
+
 pub(crate) fn attach_projectors(
     mut commands: Commands,
     meshes: Option<ResMut<Assets<Mesh>>>,
     materials: Option<ResMut<Assets<StandardMaterial>>>,
     assets: Option<Res<ProjectorAssets>>,
-    ships: Query<(Entity, &CargoContainersAttached), Without<ProjectorsAttached>>,
+    ships: Unfitted,
 ) {
     let Some(assets) = assets else {
         if let (Some(mut meshes), Some(mut materials)) = (meshes, materials) {
@@ -122,11 +152,14 @@ pub(crate) fn attach_projectors(
         }
         return;
     };
-    for (ship, attached) in &ships {
+    for (ship, rigged, berthed) in &ships {
         commands.entity(ship).insert(ProjectorsAttached);
-        for (index, projector) in attached.rig.projectors.iter().enumerate() {
-            let place = Transform::from_translation(projector.position)
-                .with_rotation(Quat::from_rotation_arc(Vec3::Y, projector.facing));
+        let projectors = rigged
+            .map(|attached| attached.rig.projectors)
+            .or_else(|| berthed.map(BerthedContainers::projectors))
+            .unwrap_or_default();
+        for (index, projector) in projectors.iter().enumerate() {
+            let place = ship_place(projector);
             let root = spawn_fixture(&mut commands, &assets, ship, index, projector.radius, place);
             commands.entity(root).insert(ChildOf(ship));
         }
@@ -143,16 +176,18 @@ type Flaps<'w, 's> = Query<
 type Lenses<'w, 's> =
     Query<'w, 's, &'static mut Transform, (With<ProjectorLens>, Without<ProjectorFixture>)>;
 
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn animate_projectors(
     time: Res<Time>,
     screen: Option<Res<AppScreen>>,
     holds: Option<Res<TractorHolds>>,
     viewers: Query<&ViewerCargo>,
+    display: Query<&BerthedContainers>,
     mut fixtures: Query<(&mut ProjectorFixture, &Children)>,
     mut flaps: Flaps,
     mut lenses: Lenses,
 ) {
-    let holds = shown_holds(screen.as_deref(), holds.as_deref(), viewers.iter());
+    let holds = shown_holds(screen.as_deref(), holds.as_deref(), &viewers, &display);
     for (mut fixture, children) in &mut fixtures {
         let active = holds.iter().any(|hold| {
             hold.holder == fixture.owner
@@ -175,16 +210,21 @@ pub(crate) fn animate_projectors(
     }
 }
 
-/// The holds of what is shown: the sector's, or the cargo demo of the viewer.
+/// The holds of what is shown: the sector's, or the cargo demos of the viewer.
 fn shown_holds<'a>(
     screen: Option<&AppScreen>,
     sector: Option<&'a TractorHolds>,
-    viewers: impl Iterator<Item = &'a ViewerCargo>,
+    viewers: &'a Query<&ViewerCargo>,
+    display: &'a Query<&BerthedContainers>,
 ) -> Vec<&'a TractorHold> {
     if screen.is_none_or(|screen| *screen == AppScreen::Sector) {
         sector.into_iter().flat_map(|holds| &holds.0).collect()
     } else {
-        viewers.flat_map(ViewerCargo::holds).collect()
+        viewers
+            .iter()
+            .flat_map(ViewerCargo::holds)
+            .chain(display.iter().flat_map(BerthedContainers::holds))
+            .collect()
     }
 }
 
@@ -264,9 +304,10 @@ pub(crate) fn draw_tractor_beams(
     screen: Option<Res<AppScreen>>,
     holds: Option<Res<TractorHolds>>,
     viewers: Query<&ViewerCargo>,
+    display: Query<&BerthedContainers>,
 ) {
     let colour = Color::srgb(0.35, 0.85, 1.0);
-    for hold in shown_holds(screen.as_deref(), holds.as_deref(), viewers.iter()) {
+    for hold in shown_holds(screen.as_deref(), holds.as_deref(), &viewers, &display) {
         for (index, beam) in hold.beams.iter().enumerate() {
             gizmos.line(beam.from, beam.to, colour.with_alpha(0.55));
             gizmos.line(beam.to, hold.beams[(index + 1) % 4].to, colour);

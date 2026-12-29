@@ -34,7 +34,7 @@ Jede Bucht misst innen `36 × 16 × 70 u` und fasst jedes Schiff mit Fahrwerk, a
 
 ### Drohnen
 
-Jede Drohnenklappe ist ein Hartpunkt über einem sichtbaren Schacht (seitlich `6,5 u`, im Deck `4,5 u` tief). Die Tür besteht aus zwei Flügeln, die von der Mitte auseinanderfahren; die Drohne fährt aus dem Schacht heraus und schwebt davor. Zurück fährt sie hinein, wird dort entladen, und die Klappe schließt. Der Ablauf lässt sich jederzeit umkehren. Modelle: Wächter, Greifer, Bergbau, Reparatur (`assets/runtime/drones/`, je `4 × 2 × 5 u`).
+Jede Drohnenklappe ist ein Hartpunkt über einem sichtbaren Schacht (seitlich `6,5 u`, im Deck `4,5 u` tief). Die Tür besteht aus zwei Flügeln, die von der Mitte auseinanderfahren; die Drohne fährt aus dem Schacht heraus und schwebt davor. Sie steht schon im geschlossenen Schacht, bevor die Klappe aufgeht. Zurück fährt sie hinein, die Klappe schließt, und erst dann verschwindet sie (dabei wird sie entladen). Der Ablauf lässt sich jederzeit umkehren. Modelle: Wächter, Greifer, Bergbau, Reparatur (`assets/runtime/drones/`, je `4 × 2 × 5 u`).
 
 | Schiff | Wächter | Greifer | Bergbau | Reparatur |
 |---|---:|---:|---:|---:|

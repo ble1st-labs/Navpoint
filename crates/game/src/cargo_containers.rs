@@ -4,17 +4,19 @@
 //! Modellviewer zeigt die Container des gewählten Schiffs und bewegt sie mit
 //! denselben Funktionen bei stehendem Schiff.  Schiffe ohne Container-Rig in
 //! der Simulation bekommen Container in die Mulden ihres Layouts; abdocken und
-//! holen sind dort reine Darstellung.
+//! holen sind dort reine Darstellung: Die Emitter halten den Container, wo der
+//! Rumpf den Blick darauf freigibt, sonst schieben seine eigenen Düsen.
 
 use std::collections::HashMap;
 
 use bevy::{asset::AssetServer, prelude::*};
 use navpoint_simulation::{
     AMBOSS_RIG, ContainerPhase, ContainerRig, ContainerUnit, EscapePodEjected, FreightContainer,
-    FreightLink, FreightSize, HAULER_RIG, LARGE_CONTAINER_VOLUME, LocalAabb, MINER_RIG, PlayerShip,
-    RELEASE_SECONDS, SCOUT_RIG, STANDARD_RIG, ShipClassId, ShipPose, ShipState, Surroundings,
-    TestSector, TractorHold, advance_containers, freight_rig, places, places_taken,
-    queue_container_pickup, queue_container_toggle, release_unit, stations_in,
+    FreightLink, FreightSize, Grip, GripBeam, HAULER_RIG, LARGE_CONTAINER_VOLUME, LocalAabb,
+    MINER_RIG, PlayerShip, Projector, RELEASE_SECONDS, SCOUT_RIG, STANDARD_RIG, ShipClassId,
+    ShipPose, ShipState, Surroundings, TestSector, TractorHold, advance_containers, freight_rig,
+    places, places_taken, queue_container_pickup, queue_container_toggle, release_unit,
+    stations_in,
 };
 
 use crate::AppScreen;
@@ -36,9 +38,16 @@ const PUFF_INTERVAL: f32 = 0.05;
 /// (`navpoint_simulation::tractor::LARGE_CONTAINER_SHAPE`).
 const LARGE_MODEL_OFFSET: Vec3 = Vec3::new(0.0, -1.15, 0.0);
 /// Seconds a berthed display container needs to leave or return.
-const DRIFT_TIME: f32 = 3.0;
+const DRIFT_TIME: f32 = 5.0;
 /// Free space between hull and a released display container.
+/// The same value is in `export_ship_layouts.py`, which computes the grips.
 const DRIFT_GAP: f32 = 8.0;
+/// Grip points sit this far from the middle of a face towards its edges, as in
+/// `navpoint_simulation::four_point_grip`.
+const GRIP_INSET: f32 = 0.8;
+/// Near the berth and at the far end of its way a display container fires its
+/// jets; in between it coasts.
+const JET_SHARE: f32 = 0.35;
 
 fn rig_and_models(asset_id: &str) -> Option<(&'static ContainerRig, &'static [&'static str])> {
     match asset_id {
@@ -71,21 +80,98 @@ pub(crate) struct CargoContainersAttached {
 #[derive(Component)]
 pub(crate) struct BerthedContainers {
     berths: &'static [ContainerBerth],
+    projectors: &'static [Projector],
     out: bool,
     time: f32,
+    /// Grips of the last frame.
+    holds: Vec<TractorHold>,
+}
+
+impl BerthedContainers {
+    fn new(berths: &'static [ContainerBerth], projectors: &'static [Projector]) -> Self {
+        Self {
+            berths,
+            projectors,
+            out: false,
+            time: 0.0,
+            holds: Vec::new(),
+        }
+    }
+
+    pub(crate) fn projectors(&self) -> &'static [Projector] {
+        self.projectors
+    }
+
+    /// The beams of the demo, like [`navpoint_simulation::TractorHolds`].
+    pub(crate) fn holds(&self) -> &[TractorHold] {
+        &self.holds
+    }
+
+    /// Covered share of the way out.
+    fn progress(&self) -> f32 {
+        let t = (self.time / DRIFT_TIME).clamp(0.0, 1.0);
+        t * t * (3.0 - 2.0 * t)
+    }
+
+    fn moving(&self) -> bool {
+        self.time > 0.0 && self.time < DRIFT_TIME
+    }
+
+    /// Direction of the gas of the container in `berth`, in the ship's frame.
+    fn exhaust(&self, berth: usize) -> Option<Vec3> {
+        let out = self.berths.get(berth)?.out;
+        match self.progress() {
+            _ if !self.moving() => None,
+            progress if progress < JET_SHARE => Some(-out),
+            progress if progress > 1.0 - JET_SHARE => Some(out),
+            _ => None,
+        }
+    }
+}
+
+fn freight_size(berth: &ContainerBerth) -> FreightSize {
+    if berth.large {
+        FreightSize::Large
+    } else {
+        FreightSize::Small
+    }
 }
 
 /// Model, docked model position and way out of display container `index`.
 fn berthed(berth: &ContainerBerth, index: usize) -> (&'static str, Vec3, Vec3) {
-    let (path, home, size) = if berth.large {
+    let (path, home) = if berth.large {
         let path = if index.is_multiple_of(2) { RUST } else { LIGHT };
-        let size = Vec3::new(11.6, 12.3, 24.0);
-        (path, berth.centre + LARGE_MODEL_OFFSET, size)
+        (path, berth.centre + LARGE_MODEL_OFFSET)
     } else {
-        (SMALL, berth.centre, Vec3::new(4.0, 3.6, 8.0))
+        (SMALL, berth.centre)
     };
+    let size = 2.0 * freight_size(berth).shape().half;
     let travel = berth.out * (size.dot(berth.out.abs()) + DRIFT_GAP);
     (path, home, travel)
+}
+
+/// The grip on the container of `berth` after `progress` of its way, in ship
+/// coordinates.
+fn berth_grip(berth: &ContainerBerth, index: usize, progress: f32) -> Option<Grip> {
+    let last = berth.grips.len().checked_sub(1)?;
+    let grip = berth.grips[(progress.clamp(0.0, 1.0) * last as f32).round() as usize]?;
+    let (_, _, travel) = berthed(berth, index);
+    let centre = berth.centre + travel * progress;
+    let half = freight_size(berth).shape().half;
+    let axis = grip.normal.abs().max_position();
+    let (u, v) = ((axis + 1) % 3, (axis + 2) % 3);
+    let corners = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)];
+    Some(core::array::from_fn(|i| {
+        let (a, b) = corners[i];
+        let mut local = Vec3::ZERO;
+        local[axis] = grip.normal[axis] * half[axis];
+        local[u] = a * GRIP_INSET * half[u];
+        local[v] = b * GRIP_INSET * half[v];
+        GripBeam {
+            emitter: grip.emitters[i],
+            point: centre + local,
+        }
+    }))
 }
 
 /// One external container model of a ship that only exists for display.
@@ -158,17 +244,15 @@ pub(crate) fn attach_cargo_containers(
                 homes.zip(models.iter().copied()).collect()
             } else {
                 // A simulated ship gets its models from the simulation.
-                let Some(berths) = layout(asset_id)
-                    .map(|layout| layout.containers)
-                    .filter(|berths| !berths.is_empty() && !simulated)
+                let Some(shown) =
+                    layout(asset_id).filter(|layout| !layout.containers.is_empty() && !simulated)
                 else {
                     continue;
                 };
-                commands.entity(ship).insert(BerthedContainers {
-                    berths,
-                    out: false,
-                    time: 0.0,
-                });
+                let berths = shown.containers;
+                commands
+                    .entity(ship)
+                    .insert(BerthedContainers::new(berths, shown.projectors));
                 berths
                     .iter()
                     .enumerate()
@@ -200,29 +284,51 @@ pub(crate) fn attach_cargo_containers(
 }
 
 /// Move the display containers of ships without a rig out of their berths and
-/// back.
+/// back, held by the ship's projectors.
 pub(crate) fn animate_berthed_containers(
     time: Res<Time>,
-    mut ships: Query<&mut BerthedContainers>,
+    mut ships: Query<(Entity, Option<&Transform>, &mut BerthedContainers), Without<CargoContainer>>,
     mut models: Query<(&CargoContainer, &mut Transform)>,
 ) {
-    for mut ship in &mut ships {
+    for (entity, place, mut ship) in &mut ships {
         let step = if ship.out { 1.0 } else { -1.0 } * time.delta_secs();
         let next = (ship.time + step).clamp(0.0, DRIFT_TIME);
         if next != ship.time {
             ship.time = next;
         }
+        let place = place.copied().unwrap_or_default();
+        let holds = if ship.moving() {
+            let progress = ship.progress();
+            ship.berths
+                .iter()
+                .enumerate()
+                .filter_map(|(index, berth)| berth_grip(berth, index, progress))
+                .map(|grip| {
+                    TractorHold::new(
+                        entity,
+                        entity,
+                        &grip,
+                        |emitter| ship.projectors[emitter].position,
+                        |local| place.transform_point(local),
+                    )
+                })
+                .collect()
+        } else {
+            Vec::new()
+        };
+        if ship.holds != holds {
+            ship.holds = holds;
+        }
     }
     for (container, mut transform) in &mut models {
-        let Ok(ship) = ships.get(container.owner) else {
+        let Ok((.., ship)) = ships.get(container.owner) else {
             continue;
         };
         let Some(berth) = ship.berths.get(container.berth) else {
             continue;
         };
         let (_, home, travel) = berthed(berth, container.berth);
-        let t = ship.time / DRIFT_TIME;
-        let position = home + travel * (t * t * (3.0 - 2.0 * t));
+        let position = home + travel * ship.progress();
         if transform.translation != position {
             transform.translation = position;
         }
@@ -619,25 +725,37 @@ fn berth_outward(rig: &ContainerRig, berth: usize) -> Vec3 {
     }
 }
 
+/// Place and direction of the four jets of a container, in the frame of its
+/// model: at the ends of two opposite flanks, near the edge `outward` from the
+/// ship and angled away from the flank, so that neither the container itself nor
+/// the berth around it swallows the gas.
+fn jets(size: FreightSize, outward: Vec3, exhaust: Vec3) -> [(Vec3, Vec3); 4] {
+    let shape = size.shape();
+    // The large models have their origin below the centre of the box.
+    let centre = shape.offset + outward * shape.half.dot(outward.abs()) * 0.85;
+    let side = exhaust.cross(Vec3::Z).try_normalize().unwrap_or(Vec3::X);
+    let flank = side * (shape.half.dot(side.abs()) + 0.4);
+    let end = Vec3::Z * shape.half.z * 0.75;
+    [(-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0), (1.0, 1.0)].map(|(a, b)| {
+        let nozzle = centre + flank * a + end * b;
+        (nozzle, (exhaust + side * a * 0.6).normalize())
+    })
+}
+
 fn container_puffs(
     commands: &mut Commands,
     assets: &PuffAssets,
     model: Entity,
-    exhaust: Vec3,
-    small: bool,
+    (outward, exhaust): (Vec3, Vec3),
+    size: FreightSize,
     count: u32,
 ) {
-    let (reach, spread) = if small { (2.2, 2.6) } else { (6.2, 9.0) };
-    for z in [-spread, spread] {
-        spawn_puff(
-            commands,
-            assets,
-            model,
-            exhaust * reach + Vec3::Z * z,
-            exhaust,
-            reach / 6.0,
-            count,
-        );
+    let puff = match size {
+        FreightSize::Small => 0.4,
+        FreightSize::Large => 1.2,
+    };
+    for (nozzle, direction) in jets(size, outward, exhaust) {
+        spawn_puff(commands, assets, model, nozzle, direction, puff, count);
     }
 }
 
@@ -649,6 +767,7 @@ pub(crate) fn emit_container_puffs(
     assets: Option<Res<PuffAssets>>,
     sector: Option<Res<TestSector>>,
     ships: Carriers,
+    display: Query<&BerthedContainers>,
     models: Query<(Entity, &CargoContainer)>,
     containers: Query<&FreightContainer>,
     sim_models: Query<(Entity, &SimContainerModel, &Transform)>,
@@ -673,9 +792,25 @@ pub(crate) fn emit_container_puffs(
                 .iter()
                 .find(|(_, c)| c.owner == owner && c.berth == unit.berth)
             {
-                let small = attached.rig.volume < 50.0;
-                container_puffs(&mut commands, &assets, model, exhaust, small, since.1);
+                let size = if attached.rig.volume < LARGE_CONTAINER_VOLUME {
+                    FreightSize::Small
+                } else {
+                    FreightSize::Large
+                };
+                let gas = (outward, exhaust);
+                container_puffs(&mut commands, &assets, model, gas, size, since.1);
             }
+        }
+    }
+    for (model, container) in &models {
+        let Ok(ship) = display.get(container.owner) else {
+            continue;
+        };
+        if let Some(exhaust) = ship.exhaust(container.berth) {
+            let berth = &ship.berths[container.berth];
+            let gas = (berth.out, exhaust);
+            let size = freight_size(berth);
+            container_puffs(&mut commands, &assets, model, gas, size, since.1);
         }
     }
     for (model, of, transform) in &sim_models {
@@ -697,8 +832,14 @@ pub(crate) fn emit_container_puffs(
             _ => continue,
         };
         if let Some(exhaust) = exhaust(unit.phase, outward) {
-            let small = container.size == FreightSize::Small;
-            container_puffs(&mut commands, &assets, model, exhaust, small, since.1);
+            container_puffs(
+                &mut commands,
+                &assets,
+                model,
+                (outward, exhaust),
+                container.size,
+                since.1,
+            );
         }
     }
 }
@@ -836,13 +977,10 @@ mod tests {
     fn display_containers_leave_their_berths_and_return() {
         let mut world = World::new();
         world.init_resource::<Time>();
-        let berths = layout("ship.concept.07.karawane").unwrap().containers;
+        let shown = layout("ship.concept.07.karawane").unwrap();
+        let berths = shown.containers;
         let ship = world
-            .spawn(BerthedContainers {
-                berths,
-                out: false,
-                time: 0.0,
-            })
+            .spawn(BerthedContainers::new(berths, shown.projectors))
             .id();
         let (_, home, travel) = berthed(&berths[0], 0);
         let model = world
@@ -868,6 +1006,79 @@ mod tests {
         assert_eq!(viewer_label(&world, ship), "Container holen");
         viewer_toggle(&mut world, ship);
         assert_eq!(run(&mut world), home);
+    }
+
+    #[test]
+    fn projectors_hold_display_containers_on_their_way_in_both_directions() {
+        let mut ships = 0;
+        for shown in crate::ship_layouts::SHIP_LAYOUTS {
+            assert!(!shown.projectors.is_empty(), "{}", shown.asset_id);
+            if rig_and_models(shown.asset_id).is_some() {
+                continue;
+            }
+            ships += 1;
+            for (index, berth) in shown.containers.iter().enumerate() {
+                assert!(
+                    (0..=10).any(|step| berth_grip(berth, index, step as f32 / 10.0).is_some()),
+                    "{} berth {index} is never held",
+                    shown.asset_id
+                );
+                for grip in berth.grips.iter().flatten() {
+                    for emitter in grip.emitters {
+                        assert!(emitter < shown.projectors.len(), "{}", shown.asset_id);
+                    }
+                }
+            }
+            let mut world = World::new();
+            world.init_resource::<Time>();
+            let ship = world
+                .spawn((
+                    BerthedContainers::new(shown.containers, shown.projectors),
+                    Transform::default(),
+                ))
+                .id();
+            let animate = world.register_system(animate_berthed_containers);
+            for _ in 0..2 {
+                viewer_toggle(&mut world, ship);
+                let mut held = 0;
+                for _ in 0..12 {
+                    world
+                        .resource_mut::<Time>()
+                        .advance_by(Duration::from_millis(500));
+                    world.run_system(animate).unwrap();
+                    let containers = world.get::<BerthedContainers>(ship).unwrap();
+                    held = held.max(containers.holds().len());
+                    for hold in containers.holds() {
+                        for beam in hold.beams {
+                            let from = shown.projectors[beam.emitter].position;
+                            assert!(beam.from.distance(from) < 0.01);
+                        }
+                    }
+                }
+                assert_eq!(held, shown.containers.len(), "{}", shown.asset_id);
+                let containers = world.get::<BerthedContainers>(ship).unwrap();
+                assert!(containers.holds().is_empty(), "beams off at rest");
+            }
+        }
+        assert_eq!(ships, 18);
+    }
+
+    #[test]
+    fn container_jets_sit_outside_the_box_and_blow_away_from_it() {
+        for size in [FreightSize::Small, FreightSize::Large] {
+            let shape = size.shape();
+            for outward in [Vec3::X, Vec3::NEG_X, Vec3::Y, Vec3::NEG_Y] {
+                for exhaust in [outward, -outward] {
+                    for (nozzle, direction) in jets(size, outward, exhaust) {
+                        let local = nozzle - shape.offset;
+                        assert!(local.abs().cmpgt(shape.half).any(), "hidden at {nozzle}");
+                        assert!(local.dot(outward) > 0.5 * shape.half.dot(outward.abs()));
+                        assert!(direction.dot(exhaust) > 0.5);
+                        assert!(direction.dot(local - local.project_onto(exhaust)) > 0.0);
+                    }
+                }
+            }
+        }
     }
 
     #[test]

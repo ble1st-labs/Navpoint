@@ -1,8 +1,9 @@
-//! Darstellungsdaten der v3-Schiffe: Drohnenklappen, Fahrwerk, Buchten und
-//! Düsen.  Die Werte erzeugt
+//! Darstellungsdaten der v3-Schiffe: Drohnenklappen, Fahrwerk, Buchten,
+//! Traktor-Emitter und Düsen.  Die Werte erzeugt
 //! `scripts/blender/v3/export_ship_layouts.py` aus den Modellskripten.
 
 use bevy::prelude::*;
+use navpoint_simulation::Projector;
 
 use crate::fleet_assets::FleetShipLodState;
 use crate::model_catalog::CatalogModelRoot;
@@ -50,6 +51,18 @@ pub(crate) struct ContainerBerth {
     pub(crate) centre: Vec3,
     /// Axis unit vector it leaves along.
     pub(crate) out: Vec3,
+    /// How the projectors hold the container at evenly spaced points of its
+    /// way out, docked first; `None` where the hull hides it.  Empty for the
+    /// ships whose containers the simulation moves.
+    pub(crate) grips: &'static [Option<BerthGrip>],
+}
+
+/// Four point grip on the face of a container that looks along `normal`; the
+/// emitters are indices into [`ShipLayout::projectors`].
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct BerthGrip {
+    pub(crate) normal: Vec3,
+    pub(crate) emitters: [usize; 4],
 }
 
 /// One place for an escape capsule.
@@ -105,6 +118,8 @@ pub(crate) struct ShipLayout {
     pub(crate) ground: f32,
     pub(crate) bays: &'static [Bay],
     pub(crate) containers: &'static [ContainerBerth],
+    /// Tractor projectors; the model carries their sockets.
+    pub(crate) projectors: &'static [Projector],
     /// Empty where the cockpit is the capsule (and on the Lotse, whose cockpit
     /// `escape_capsules.rs` knows itself).
     pub(crate) capsules: &'static [CapsuleBerth],
