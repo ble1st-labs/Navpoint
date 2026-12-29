@@ -256,7 +256,8 @@ def finish(s, layout):
     for at in layout.get("turrets", ()):
         turret_deck(s, at)
     for spec in layout.get("projectors", ()):
-        projector(s, spec)
+        if s.lod != "LOD2" or not spec.get("near"):
+            projector(s, spec)
     for at in layout.get("gear", ()):
         gear_well(s, at)
     for spec in layout.get("drones", ()):

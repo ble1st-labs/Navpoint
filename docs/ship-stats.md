@@ -17,7 +17,7 @@
 | Klasse | `cargo_capacity` | + Frachtmodul | − Container | Rumpf | Hülle mit Standardmodulen |
 |---|---:|---:|---:|---:|---:|
 | Lotse | 80 | 60 | 1 × 30 | **110** | 495 |
-| Kompass | 160 | 140 | 2 × 100 | **100** | 730 |
+| Kompass | 160 | 140 | 2 × 30 | **240** | 730 |
 | Holk | 500 | 300 | 6 × 100 | **200** | 1 260 |
 | Dachs | 40 | 20 | 2 × 30 | **0** | 1 055 |
 
@@ -32,7 +32,7 @@ Der Massengrenzwert des Frachtraums steht nicht in der Tabelle; er bleibt Sache 
 | Name | `asset_id` | Größe | Hülle | Cargo (Rumpf) | Schild | Herkunft |
 |---|---|---|---:|---:|---:|---|
 | Lotse | `ship.m2.scout` | S | 320 | 110 | 160 | Sim |
-| Kompass | `ship.m2.standard` | S | 500 | 100 | 260 | Sim |
+| Kompass | `ship.m2.standard` | S | 500 | 240 | 260 | Sim |
 | Meridian | `ship.concept.14.allrounder` | M | 700 | 150 | 700 | Startwert |
 | Passat | `ship.concept.19.kuestenspeer` | M | 600 | 60 | 480 | Startwert |
 | Horizont | `ship.concept.15.dauerwache` | L | 1 400 | 200 | 2 200 | Startwert |
@@ -64,5 +64,4 @@ Der Massengrenzwert des Frachtraums steht nicht in der Tabelle; er bleibt Sache 
 
 ## Offen
 
-- Kompass: Mit den geplanten `2 × 30`-Containern (`design.md` §4.11) steigt sein Rumpfraum von 100 auf 240. Die Tabelle wird mit dieser Änderung angepasst; der Test schlägt sonst fehl.
 - Kein Balancing: Die Startwerte sind weder im Spiel noch auf einem Gerät erprobt.

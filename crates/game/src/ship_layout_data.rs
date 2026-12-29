@@ -549,7 +549,7 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
     },
     ShipLayout {
         asset_id: "ship.m2.standard",
-        min: Vec3::new(-12.7, -2.64, -16.1),
+        min: Vec3::new(-12.7, -2.69, -16.29),
         max: Vec3::new(12.7, 4.548, 15.8),
         drones: &[],
         gear: &[Vec3::new(0.0, -2.4, -7.4), Vec3::new(-5.3, -2.4, 9.0), Vec3::new(5.3, -2.4, 9.0)],
@@ -819,9 +819,9 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod0_glb: "fleet_v3/ship.m2.standard.lod0.glb",
         lod1_glb: "fleet_v3/ship.m2.standard.lod1.glb",
         lod2_glb: "fleet_v3/ship.m2.standard.lod2.glb",
-        length: 31.9,
+        length: 32.09,
         width: 25.4,
-        height: 7.188,
+        height: 7.238,
         hardpoints: &[
             FleetHardpointMount { id: "ship.m2.standard.T.0", local_position: Vec3::new(0.0, 3.0, 1.4), local_rotation: Quat::IDENTITY, weapon_glb: "reference/turret_pulse.lod0.glb" },
         ],

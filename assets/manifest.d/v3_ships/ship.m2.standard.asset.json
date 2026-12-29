@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.m2.standard.blend",
-    "sha256": "38fc662fdcabc1acf590fb3623b44916abb29aef101d78fdd4a24f07f2da828d"
+    "sha256": "5c7d1bd4f4604c4f4531c02ea29fae60f9c52f67abed12136709cb9f51a02697"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 2530,
+      "triangles": 2754,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -24,8 +24,8 @@
       "bounds": {
         "min": [
           -12.699999809265137,
-          -2.640000104904175,
-          -16.100000381469727
+          -2.690000057220459,
+          -16.28999900817871
         ],
         "max": [
           12.699999809265137,
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 1170,
+      "triangles": 1330,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,12 +43,12 @@
       ],
       "bounds": {
         "min": [
-          -12.574999809265137,
-          -2.640000104904175,
-          -16.100000381469727
+          -12.59000015258789,
+          -2.690000057220459,
+          -16.28999900817871
         ],
         "max": [
-          12.574999809265137,
+          12.59000015258789,
           4.150000095367432,
           15.619999885559082
         ]
@@ -62,12 +62,12 @@
       ],
       "bounds": {
         "min": [
-          -12.539999961853027,
-          -2.640000104904175,
-          -16.0
+          -12.59000015258789,
+          -2.690000057220459,
+          -16.28999900817871
         ],
         "max": [
-          12.539999961853027,
+          12.099038124084473,
           4.0,
           15.619999885559082
         ]
@@ -77,18 +77,18 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.m2.standard.lod0.glb",
-      "bytes": 351728,
-      "sha256": "9e560112ad6ee59a63d69ec2f2e153b409c7726b0f660b185232a76e75eb3de1"
+      "bytes": 382640,
+      "sha256": "7aa93152402f4a6d96bce96a609571f32bc99c9fb851ad0f0916d07842ff91ee"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.m2.standard.lod1.glb",
-      "bytes": 167076,
-      "sha256": "a208a777bf97c45241251fd4916bcc2dd6ac690d99db7e7d00ab8d0a1b5a68c0"
+      "bytes": 189152,
+      "sha256": "834b10fbef59c21b9e7859d5709a63e71c6f7d1acce2d603c7d80e68a921b6df"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.m2.standard.lod2.glb",
-      "bytes": 100544,
-      "sha256": "43e93752b5ccfc8fdfa87d2dd04c543e71cae97274c14271360020057403b339"
+      "bytes": 100556,
+      "sha256": "71194b660b8a71a5f03e49dfdd0da95f354cda4a45bb863415b4e61229debcfc"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.m2.standard_collision.glb",
@@ -99,19 +99,19 @@
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.m2.standard.three_quarter.png",
-      "sha256": "8d4fcb2b89df1de708181b1307ec86413ac712c1d7a05ff524086187aa1acd52"
+      "sha256": "f89abefa940a0d09698f2daf62dd597b4346f1329fe20ec5b2d1eb8c9841bcde"
     },
     {
       "path": "assets/previews/fleet_v3/ship.m2.standard.chase.png",
-      "sha256": "eed9ceb88784e4e8e73a71d80ba008bf5d336e44b96dd582d5a53567bd1508b5"
+      "sha256": "764f216b721cf66c4a63cabc125b9bb6dd683c4f9d1d08446a0d712c9b4f1f55"
     },
     {
       "path": "assets/previews/fleet_v3/ship.m2.standard.top.png",
-      "sha256": "ddfee5a50d03c56f7be5a218dd2582ba948c4de86f60b78036da08b013f88129"
+      "sha256": "49437c3b89ebf55df214b4f7f8f959a7c3ed5400465a3203a4d7d82c02278e68"
     },
     {
       "path": "assets/previews/fleet_v3/ship.m2.standard.side.png",
-      "sha256": "ffb87484dd6e6991f53ef23a0b8caba5e970aad5575b5bd80bf78be186dff683"
+      "sha256": "ca04fd41af43a7f250be9ef2620b0b70b051a7e291db29b8dd47647ef83e02c3"
     }
   ],
   "verification": {

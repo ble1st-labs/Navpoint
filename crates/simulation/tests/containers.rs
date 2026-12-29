@@ -75,7 +75,7 @@ fn only_the_hull_is_ship_cargo_and_every_class_brings_its_containers() {
         (&SCOUT_SHIP_CLASS, 110.0, 1, FreightSize::Small, 140.0),
         (&MINER_SHIP_CLASS, 0.0, 2, FreightSize::Small, 60.0),
         (&HAULER_SHIP_CLASS, 200.0, 6, FreightSize::Large, 800.0),
-        (&STANDARD_SHIP_CLASS, 100.0, 2, FreightSize::Large, 300.0),
+        (&STANDARD_SHIP_CLASS, 240.0, 2, FreightSize::Small, 300.0),
     ] {
         initialize_ship_runtime(&mut world, player, class);
         let containers = held(&mut world, player);

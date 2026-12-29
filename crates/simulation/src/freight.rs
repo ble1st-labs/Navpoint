@@ -15,8 +15,8 @@ use bevy_math::Vec3;
 
 use crate::containers::{
     ContainerPhase, ContainerRig, ContainerUnit, LARGE_CONTAINER_VOLUME, MINER_RIG, SCOUT_RIG,
-    SMALL_CONTAINER_VOLUME, ShipPose, Surroundings, TRACTOR_RANGE, advance_containers,
-    container_rig, release_unit,
+    SMALL_CONTAINER_VOLUME, STANDARD_RIG, ShipPose, Surroundings, TRACTOR_RANGE,
+    advance_containers, container_rig, release_unit,
 };
 use crate::definitions::{CargoClassDefinition, LocalAabb, ShipClassDefinition, ShipClassId};
 use crate::state::ShipState;
@@ -145,6 +145,17 @@ static MINER_LARGE: ContainerRig = hitch(
     },
 );
 
+static STANDARD_LARGE: ContainerRig = hitch(
+    &[Vec3::new(0.0, -10.5, 0.5)],
+    15.0,
+    20.0,
+    ContainerRig {
+        projectors: STANDARD_RIG.projectors,
+        occluders: STANDARD_RIG.occluders,
+        ..STANDARD_RIG
+    },
+);
+
 const fn hitch(
     berths: &'static [Vec3],
     half_width: f32,
@@ -167,6 +178,7 @@ pub fn freight_rig(class: ShipClassId, size: FreightSize) -> &'static ContainerR
     match (class, size) {
         (ShipClassId::Scout, FreightSize::Large) => &SCOUT_LARGE,
         (ShipClassId::Miner, FreightSize::Large) => &MINER_LARGE,
+        (ShipClassId::Standard, FreightSize::Large) => &STANDARD_LARGE,
         _ => container_rig(class),
     }
 }

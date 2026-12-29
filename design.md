@@ -266,12 +266,11 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 | Scout | 140 | 110 | 1 × 30 | unten mittig | 1 |
 | Schürfer | 60 | 0 | 2 × 30 | unten hintereinander | 1 |
 | Holk (Hauler) | 800 | 200 | 6 × 100 | seitlich im Spantenrahmen | 3 |
-| Standard | 300 | 100 | 2 × 100 | unten nebeneinander | 1 |
+| Standard (Kompass) | 300 | 240 | 2 × 30 | unten nebeneinander | 1 |
 | Amboss (nur Modell) | – | – | 4 groß | unten in zwei Reihen | 2 |
 
 (Ein Griff besteht aus vier Strahlen; die Zahl der Emitter am Modell ist davon unabhängig.)
 
-- **Geplant, noch nicht umgesetzt:** Der Standard (Kompass) bekommt `2 × 30` statt `2 × 100`, damit er samt Containern in eine Bucht passt. Die Gesamtkapazität bleibt `300`, davon `240` im Rumpf.
 - **Füllfolge:** Beladen füllt zuerst den Rumpf, dann ein Container nach dem anderen; Entladen leert zuerst die Container. Umgebucht wird nichts: Jeder Container behält, was in ihm liegt.
 - **Startladung** im Spiel: `110` Nahrung und `5` Erz, damit der Container belegt ist. Daneben treiben ein Kleincontainer mit Nahrung und ein Großcontainer mit Erz.
 - **Abdocken** (HUD-Knopf oder `C`, nicht an einer Station angedockt): Alle Container gehen gemeinsam ab, behalten ihre Ladung, treiben `30 u` vom Rumpf weg und stehen nach `10 s`. Kapazität und Masse des Schiffs sinken.

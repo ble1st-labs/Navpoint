@@ -3,6 +3,9 @@ container berths in its belly, a rescue capsule in the aft deck and two close
 engine pods, each framing an open slot."""
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 ASSET_ID = "ship.m2.standard"
 NAME = "Kompass"
 GROUP = "fleet_v3"
@@ -11,18 +14,17 @@ CLASS = "S"
 
 SMALL_BOX = (4.0, 3.6, 8.0)
 BELLY, DECK = -2.4, 3.0
-BERTHS = ((-2.5, -0.8, 0.5), (2.5, -0.8, 0.5))
+RIG = json.loads((Path(__file__).resolve().parents[4] / "assets/container_rigs.json")
+                 .read_text(encoding="utf-8"))["standard"]
+BERTHS = tuple(tuple(berth) for berth in RIG["berths"])
 CAPSULE = (0.0, 1.8, 9.2)
 POD_X = 10.8
 
 LAYOUT = {
     "turrets": [(0.0, DECK, 1.4)],
-    "projectors": [
-        {"at": (0.0, BELLY, -5.2), "facing": (0, -1, 0), "radius": 0.6},
-        {"at": (0.0, DECK, 4.0), "facing": (0, 1, 0), "radius": 0.65},
-        {"at": (-12.3, 0.1, 6.0), "facing": (-1, 0, 0), "radius": 0.5},
-        {"at": (12.3, 0.1, 6.0), "facing": (1, 0, 0), "radius": 0.5},
-    ],
+    # Every second socket is left out of the far model (triangle budget).
+    "projectors": [{**p, "at": tuple(p["at"]), "facing": tuple(p["facing"]), "near": i % 2 == 1}
+                   for i, p in enumerate(RIG["projectors"])],
     "gear": [(0.0, BELLY, -7.4), (-5.3, BELLY, 9.0), (5.3, BELLY, 9.0)],
     "ground": -3.4,
     "containers": [{"centre": centre, "size": SMALL_BOX, "out": (0, -1, 0), "face": BELLY} for centre in BERTHS],

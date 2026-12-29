@@ -81,7 +81,7 @@ pub const SHIP_STATS: &[ShipStats] = &[
     flyable(ShipClassId::Scout,
         ship("ship.m2.scout",                     "Lotse",     S,          320.0,  110.0,    160.0)),
     flyable(ShipClassId::Standard,
-        ship("ship.m2.standard",                  "Kompass",   S,          500.0,  100.0,    260.0)),
+        ship("ship.m2.standard",                  "Kompass",   S,          500.0,  240.0,    260.0)),
     ship("ship.concept.14.allrounder",            "Meridian",  M,          700.0,  150.0,    700.0),
     ship("ship.concept.19.kuestenspeer",          "Passat",    M,          600.0,   60.0,    480.0),
     ship("ship.concept.15.dauerwache",            "Horizont",  L,        1_400.0,  200.0,  2_200.0),

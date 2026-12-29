@@ -12,9 +12,9 @@ use bevy::{asset::AssetServer, prelude::*};
 use navpoint_simulation::{
     AMBOSS_RIG, ContainerPhase, ContainerRig, ContainerUnit, EscapePodEjected, FreightContainer,
     FreightLink, FreightSize, HAULER_RIG, LARGE_CONTAINER_VOLUME, LocalAabb, MINER_RIG, PlayerShip,
-    RELEASE_SECONDS, SCOUT_RIG, ShipClassId, ShipPose, ShipState, Surroundings, TestSector,
-    TractorHold, advance_containers, freight_rig, places, places_taken, queue_container_pickup,
-    queue_container_toggle, release_unit, stations_in,
+    RELEASE_SECONDS, SCOUT_RIG, STANDARD_RIG, ShipClassId, ShipPose, ShipState, Surroundings,
+    TestSector, TractorHold, advance_containers, freight_rig, places, places_taken,
+    queue_container_pickup, queue_container_toggle, release_unit, stations_in,
 };
 
 use crate::AppScreen;
@@ -44,6 +44,7 @@ fn rig_and_models(asset_id: &str) -> Option<(&'static ContainerRig, &'static [&'
     match asset_id {
         "ship.m2.scout" => Some((&SCOUT_RIG, &[SMALL])),
         "ship.concept.11.schuerfer" => Some((&MINER_RIG, &[SMALL, SMALL])),
+        "ship.m2.standard" => Some((&STANDARD_RIG, &[SMALL, SMALL])),
         "ship.m2.hauler" => Some((&HAULER_RIG, &[RUST, LIGHT, RUST, LIGHT, RUST, LIGHT])),
         "ship.concept.01.werft" => Some((&AMBOSS_RIG, &[RUST, LIGHT, LIGHT, RUST])),
         _ => None,
@@ -767,6 +768,7 @@ mod tests {
             "ship.concept.11.schuerfer",
             "ship.m2.hauler",
             "ship.concept.01.werft",
+            "ship.m2.standard",
         ] {
             let (rig, _) = rig_and_models(id).expect("rig");
             let mut world = World::new();
@@ -875,6 +877,7 @@ mod tests {
             "ship.concept.11.schuerfer",
             "ship.m2.hauler",
             "ship.concept.01.werft",
+            "ship.m2.standard",
         ] {
             let (rig, models) = rig_and_models(id).expect("rig");
             assert_eq!(rig.berths.len(), models.len(), "{id}");

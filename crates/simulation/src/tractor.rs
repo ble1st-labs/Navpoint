@@ -462,6 +462,23 @@ pub static HAULER_BEAM_HULL: &[LocalAabb] = &[
     aabb([8.0, -5.2, 42.4], [18.4, 7.5, 45.5]),
 ];
 
+/// Der Kompass als Träger seiner zwei kleinen Container: Die Mulden im Bauch
+/// bleiben frei.
+pub static KOMPASS_BEAM_HULL: &[LocalAabb] = &[
+    // Nose and midship before and behind the two berths.
+    aabb([-3.0, -1.0, -16.0], [3.0, 0.2, -10.0]),
+    aabb([-7.0, -2.4, -10.0], [7.0, 3.0, -3.6]),
+    aabb([-7.0, -2.4, 4.6], [7.0, 3.0, 13.0]),
+    aabb([-5.0, -1.6, 13.0], [5.0, 2.6, 14.6]),
+    // Deck above the berths and the flanks beside them.
+    aabb([-7.0, 1.1, -3.6], [7.0, 3.0, 4.6]),
+    aabb([-7.0, -2.4, -3.6], [-4.6, 1.1, 4.6]),
+    aabb([4.6, -2.4, -3.6], [7.0, 1.1, 4.6]),
+    // Engine pods.
+    aabb([-12.3, -1.4, 1.4], [-9.3, 1.6, 15.8]),
+    aabb([9.3, -1.4, 1.4], [12.3, 1.6, 15.8]),
+];
+
 /// Der Amboss als Träger seiner vier Containerplätze.  Die vier Mulden unter
 /// dem Bauch bleiben frei.
 pub static AMBOSS_BEAM_HULL: &[LocalAabb] = &[

@@ -90,8 +90,6 @@ Die ASCII-Draufsichten weiter unten zeigen den ersten Entwurf. Längen, Containe
 | Seeadler | XL | 244 | 4 | 6 | 2 | 2 | 2 × 100 | 3 | 6 × groß | Arm |
 | Horst | XXL | 268 | 0 | 8 | 0 | 8 | 4 × 100 | 4 | 8 × groß | Arm |
 
-**Kompass:** Er bekommt `2 × 30` statt `2 × 100`, damit er in eine Bucht passt (`design.md` §4.11, geplant; das Spiel rechnet noch mit `2 × 100`).
-
 ## Generalisten
 
 ### Kompass (`ship.m2.standard`)

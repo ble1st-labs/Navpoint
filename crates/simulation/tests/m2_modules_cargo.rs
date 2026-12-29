@@ -364,9 +364,12 @@ fn cargo_module_cannot_be_unmounted_if_it_would_overfill_the_hold() {
 
     unload_cargo(&mut world, player, station, &FOOD_CARGO, 200.0).unwrap();
     unmount_module(&mut world, player, cargo_module).unwrap();
-    // The two containers take 200 of the 160 left: no hull space remains.
-    assert_eq!(world.get::<CargoHold>(player).unwrap().volume_capacity, 0.0);
-    assert_eq!(world.get::<CargoHold>(player).unwrap().mass_capacity, 0.0);
+    // The two containers take 60 of the 160 left: 100 remain in the hull.
+    assert_eq!(
+        world.get::<CargoHold>(player).unwrap().volume_capacity,
+        100.0
+    );
+    assert_eq!(world.get::<CargoHold>(player).unwrap().mass_capacity, 100.0);
     assert_eq!(ship_mass(&world, player), 1_380.0);
     assert_eq!(
         world.get::<ShipState>(player).unwrap().mass_factor,
