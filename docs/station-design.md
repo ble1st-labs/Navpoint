@@ -1,9 +1,11 @@
 # Stationsdesign
 
-- **Status:** Gebaut und im Spiel aufgestellt sind die Bergungsstation (`design.md` §4.15), die Standorte C, D und F bis L, Rohstoffbörse, Sektor-HQ, Forschungsstation, die drei Waffenplattformen und die drei Satelliten. Offen ist nur die Werft (B). Die Förderstationen (E) sind durch die Rohstoffbörse ersetzt. Türme sind nur Fassungen; Containerplätze und Projektoren sind noch ohne Funktion.
+- **Status:** Gebaut und im Spiel aufgestellt sind die Bergungsstation (`design.md` §4.15), die Standorte C, D und F bis L, Rohstoffbörse, Sektor-HQ, Forschungsstation, die drei Waffenplattformen und die drei Satelliten. Offen ist nur die Werft (B). Die Förderstationen (E) sind durch die Rohstoffbörse ersetzt. Türme sind nur Fassungen; Containerplätze und Projektoren sind noch ohne Funktion. **Beschlossener, noch nicht gebauter Umbau:** Schlund und Flügelkai (§11).
 - **Rollen:** [Stationskatalog](station-catalog.md). **Waren:** [Handels- und Produktionskonzept](trade-concept.md).
 
 ## 1. Regeln für Buchten und Docks
+
+Diese Regeln beschreiben die gebauten Modelle. Für den Umbau gilt §11.
 
 ```text
   offen            schließt           geschlossen
@@ -254,11 +256,15 @@ Zeichen in den Modellen: `[▓1▓]` Bucht mit Tor, `S` `M` `L` Turm, `═▣` D
 
 | Schritt | Station |
 |---|---|
-| Rohstoffe fördern | E |
+| Rohstoffe fördern | Förderschiffe, Verkauf an die Rohstoffbörse |
 | Raffinieren | D |
-| Baugruppen und Waffen herstellen | F |
+| Strukturteile und Energiezellen | F |
+| Elektronik | Elektronikwerk (neu) |
+| Waffen und Munition | Arsenal (neu); Mining Beam als Werkzeug in F |
 | Verkaufen und einbauen, Klassen S und M | L |
 | Einbauen, Klasse L (auch Holk) | B |
+
+Die Arbeitsteilung folgt dem [Handels- und Produktionskonzept](trade-concept.md) (Vorschlag, Änderungen Ä1–Ä4). Damit sind zwei Funktionszeilen in §3 überholt: F stellt weder Waffen noch Munition oder Reparatursätze her, und K braucht für Nahrung zusätzlich Nährlösung.
 
 Die Waffenwerte stehen im [universellen Waffenkatalog](universal-loadouts.md). Herstellbar sind hier die Größen **S und M**; die Rezepte sind vorläufig und nicht ausbalanciert. Größe L bleibt späteren Schiffen L und dem Militär vorbehalten.
 
@@ -278,7 +284,7 @@ Die Waffenwerte stehen im [universellen Waffenkatalog](universal-loadouts.md). H
 
 - **Dienst:** Jede bemannte Station bietet Ein- und Aussteigen an (`station-catalog.md`); ein eigenes Terminal gibt es nicht. Ein- und Aussteigen nur angedockt.
 - **Schwerpunkte:** Habitat (H) als Wohnort, Handelszentrum (C) als Umsteigepunkt, Farm (K) und Förderstationen (E) mit Arbeitern, Hauptquartier (J) mit hochrangigen Gästen. Gerettete Personen nehmen Habitat und Bergungsstation (A) an.
-- **Docks:** Schwalbe, Storch und Habicht nutzen die Buchten, Kranich und Albatros die Arme. Der Albatros ist `190` lang; C und H brauchen dafür je einen Linerarm von mindestens `200`.
+- **Docks:** Schwalbe, Storch und Habicht nutzen die Buchten, Kranich und Albatros die Arme. Der Albatros ist `190` lang; C und H brauchen dafür je einen Linerarm von mindestens `200`. Mit dem Umbau nimmt jeder Flügelkai den Albatros auf (§11).
 - **Schiffe:** [Schiffsmodelle](ship-models.md).
 
 ## 6. Gebaute Modelle
@@ -331,3 +337,126 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 - Der Ring des Habitats dreht sich noch nicht.
 - Kollisionsboxen bilden Ausleger und andere dünne Anbauten nicht ab.
 - Ohne NPC-Verkehr stehen die meisten Buchten leer.
+
+## 11. Umbau: Schlund und Flügelkai
+
+**Beschlossen:** Kleine Schiffe docken durch einen **Schlund** in den Stationskern, große an **Flügelkais**. **Noch nicht gebaut.**
+
+### 11.1 Bauregeln
+
+```text
+                 Schlund (vorn)                        Flügelkai (von oben)
+          ╱‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾╲                  Rumpf▐███▆▆▆▅▅▅▄▄▄▃▃▃▂▂▂▁▁▁   ≈ 250
+         │   ⟨▓▓▓▓▓▓▓▓▓▓▓▓▓▓⟩   │   62 × 13           ▐        ┃           ┃        Klammern
+         │   ⟨▓▓▓▓▓▓▓▓▓▓▓▓▓▓⟩   │   2 Bahnen          ▐   ◁████████ Schiff ███████▷
+          ╲___________________╱
+```
+
+- **Schlund:** ein Tor `62 × 13` mit zwei Bahnen nebeneinander (der Lotse ist `26` breit), Einflug waagerecht, Torflügel bündig im Rumpf. Alle Buchten liegen dahinter. Keine Deckstapel, keine Fensterreihen um das Tor.
+- **Flügelkai:** flacher, spitz zulaufender Flügel aus dem Rumpf statt Rohrarm, Hinterkante gerade, Klammern und Schleuse fahren aus der Kante aus.
+- **Liegeposition nach Schiffsgröße:** längs = Rumpfflanke + `6` + halbe Länge, seitlich = Kaikante + `4` + halbe Breite. Kleine Schiffe liegen nah am Kern, große weiter außen; das Heck darf über die Spitze ragen.
+- **Großmaß je Kai:** `270 × 110 × 50` (Länge, Breite, Höhe).
+- **Höhenabstand:** Übereinander liegende Kais brauchen mindestens `60`. Heute zu eng: Depot (`48`), Rohstoffbörse (`40`), Raffinerie (`40`).
+
+| Größtes Schiff | Klasse | Länge × Breite | Stand |
+|---|---|---|---|
+| Amboss | M | `168 × 60` | gebaut, gemessen |
+| Holk | L | `173 × 60` | gebaut, gemessen; am heutigen Arm nur `0,5` Luft |
+| Albatros | L | `190 × ?` | geplant |
+| Seeadler | XL | `225 × ?` | geplant |
+| Horst | XXL | `260 × ?` | geplant |
+
+Die Breiten der ungebauten Schiffe sind nicht festgelegt. `110` ist eine Annahme; die Turmplätze des Trägers (`±40`) verlangen mindestens rund `90`.
+
+### 11.2 Vorschlag je Station
+
+Buchten und Kais behalten die heutige Anzahl.
+
+| Station | Buchten | Kais | Rumpf und Besonderheit |
+|---|---:|---:|---|
+| Handelszentrum | 8 | 4 | lange achteckige Spindel, Containerzellen bündig in den Flanken |
+| Rohstoffbörse | 4 | 4 | Keilrumpf, Erz links und Gas rechts, Silos und Tanks halb in den Kaiwurzeln, Preisband über dem Tor |
+| Raffinerie | 4 | 3 | ein Kern statt zweier Blöcke, Öfen als Rückengrat, Gastanks am Kiel |
+| Industriewerk | 4 | 2 | gerippter Hallenrumpf, Tor zwischen den Hallen, Bunker wird Zellenlager |
+| Depot | 2 | 4 | schlanke Spindel, Tankkugeln als eingebetteter Ring |
+| Habitat | 8 | 2 | Drehring bleibt, Schlund in der Nabe, Fensterwand entfällt |
+| Wache | 8 | 3 | Keilfestung, schwerer Torrahmen |
+| Fraktionshauptquartier | 6 | 2 | Turm wächst als Spitze aus dem Kern, Goldrahmen am Tor |
+| Sektorhauptquartier | 4 | 2 | Radarring umfasst den Rumpf, Kais mit Scannerlinien |
+| Forschung | 2 | 1 | Schüssel als Schale in den Rumpf eingelassen |
+| Farm | 4 | 2 | Kuppeln halb im Rückenrumpf versenkt, Tor im Bug |
+| Ausstatter | 4 | 2 | Greifarme an den Kaiwurzeln greifen über das Schiff |
+| Bergung | 2 | 1 | Fangmaul: Schlund zwischen zwei Traktorprojektoren |
+| Zitadelle | 2 | 0 | Schlund im Festungskern |
+| Werft (ungebaut) | 4 | 2 | Helling bleibt offen, Buchten hinter einem Schlund |
+| Bastion, Wachboje, Satelliten | 0 | 0 | keine Docks, unverändert |
+
+### 11.3 Neue Stationen aus dem Handelskonzept
+
+Waren und Liegeplätze: [Handelskonzept](trade-concept.md) §5.2 (dort noch als Vorschlag). Turmzahlen und Akzente sind neu vorgeschlagen.
+
+| Station | Buchten | Kais | S | M | Akzent |
+|---|---:|---:|---:|---:|---|
+| Chemiewerk | 2 | 3 | 4 | 2 | Giftgrün `#A8B83A` |
+| Elektronikwerk | 4 | 2 | 4 | 0 | Cyan `#2FA9C4` |
+| Arsenal | 2 | 3 | 6 | 2 | Oliv `#6B7340` mit Warnstreifen |
+| Manufaktur | 6 | 2 | 4 | 0 | Weinrot `#9E3D6E` |
+
+```text
+  Chemiewerk                  [S]  [M]  [S]
+                             ╭─┴───┴───┴─╮
+        ◀━━━━━━ Kai ━━━━━━━━━┤  ◯  ◯  ◯  │
+                             │ ⟨Schlund⟩ ├━━━━━━━━ Kai ━━━━━━▶
+        ◀━━━━━━ Kai ━━━━━━━━━┤  ◯  ◯  ◯  │              ◯ Reaktorkugeln
+                             ╰─┬───┬───┬─╯
+                              [S]  [M]  [S]
+
+  Elektronikwerk                [S]     [S]
+                             ┌───┴───────┴───┐
+        ◀━━━━━━ Kai ━━━━━━━━━┤▦▦ ⟨Schlund⟩ ▦▦├━━━━━━ Kai ━━━━━━▶   ▦ Reinraumplatten
+                             └┬┬┬┬┬┬┬┬┬┬┬┬┬┬┬┘                     ┬ Kühlrippen
+                                [S]     [S]
+
+  Arsenal                    [S]  [S][M]  [S]
+                               ╭──┴───┴───┴──╮
+        ◀━━━━━━ Kai ━━━━━━━━━━━┫  ⟨Schlund⟩  ┣━━━━━━━━ Kai ━━━━━━▶
+        ◀━━━━━━ Kai ━━━━━━━━━━━┫   ▣  ▣  ▣   │            ▣ gepanzerte Magazine
+                               ╰──┬───┬───┬──╯
+                             [S]  [S][M]  [S]
+
+  Manufaktur                     [S]  [S]
+                             ╱‾‾◠◠◠◠◠◠◠◠◠‾‾╲                       ◠ Glasgalerie
+        ◀━━━━━━ Kai ━━━━━━━━┥   ⟨Schlund⟩   ┝━━━━━ Linerkai ━━━━━▶
+                             ╲_____________╱
+                                 [S]  [S]
+```
+
+### 11.4 Türme: rundum mit gleicher Anzahl
+
+Regel: die Hälfte nach unten, große Kaliber an die Pole (Mitte oben und unten), S auf Rücken, Kiel und Kaispitzen, keine in Schneisen. Messung mit `scripts/blender/turret_coverage.py` an den heutigen Modellen, Ziele auf `600` Abstand, hier mit den großen Kais als Sperrzone:
+
+| Station | S / M / L | heutige Plätze | neu verteilt |
+|---|---|---:|---:|
+| Handelszentrum | 6 / 2 / 0 | 97 % | 98 % |
+| Rohstoffbörse | 4 / 2 / 0 | 90 % | 98 % |
+| Raffinerie | 4 / 2 / 0 | 54 % | 99 % |
+| Industriewerk | 6 / 2 / 0 | 52 % | 100 % |
+| Depot | 4 / 0 / 0 | 37 % | 98 % |
+| Habitat | 4 / 0 / 0 | 52 % | 100 % |
+| Wache | 8 / 6 / 4 | 98 % | 99 % |
+| Fraktionshauptquartier | 8 / 4 / 2 | 100 % | 100 % |
+| Sektorhauptquartier | 6 / 2 / 0 | 95 % | 98 % |
+| Forschung | 4 / 0 / 0 | 95 % | 99 % |
+| Farm | 4 / 0 / 0 | 55 % | 99 % |
+| Ausstatter | 4 / 2 / 0 | 99 % | 100 % |
+| Bergung | 4 / 0 / 0 | 55 % | 100 % |
+| Wachboje, Bastion, Zitadelle | unverändert | 97–100 % | 100 % |
+
+Die neuen Rümpfe verdecken anders; nach dem Umbau wird neu gemessen. Die Satelliten bleiben unbewaffnet.
+
+### 11.5 Was dafür geändert werden muss
+
+- **Modelle:** `common.py` erhält Schlund und Flügelkai; jeder Stationsrumpf wird neu gebaut. Dabei die LOD-Budgets aus `design.md` §7.1 einhalten.
+- **Daten:** ein Tor für alle Buchten; der Kai als Kante statt als feste Liegeposition.
+- **Spiel:** ein Torpaar je Schlund in Torgröße, Liegeposition und Klammern aus den Schiffsmaßen (heute fest für den Holk), größere Sperrzonen.
+- **Sektor:** Stationen werden bis etwa `660` breit. Auf dem heutigen Ring (elf Stationen, Abstand rund `790`) passt das; mit vier weiteren nicht mehr, dann braucht es einen zweiten Ring oder die Verteilung auf zwei Sektoren.

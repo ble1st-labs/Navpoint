@@ -196,7 +196,7 @@ Feste und drehbare Varianten besitzen unterschiedliche Basen, teilen sich aber d
 
 ### 4.4 Stationen
 
-Stationen bestehen aus einem gemeinsamen Kern und rollenspezifischen Modulen. Werft-, Handels-, Raffinerie-, Modulhersteller-, HQ-, Polizei- und Jumpgate-Funktionen werden durch Anbauten und Ausstattung lesbar, nicht durch zwanzig vollständig unabhängige Grundformen. Die Standorte, ihre Modelle, Docks und Turmhardpoints beschreibt das [Stationsdesign](docs/station-design.md).
+Stationen bestehen aus einem gemeinsamen Kern und rollenspezifischen Modulen. Werft-, Handels-, Raffinerie-, Modulhersteller-, HQ-, Polizei- und Jumpgate-Funktionen werden durch Anbauten und Ausstattung lesbar, nicht durch zwanzig vollständig unabhängige Grundformen. Die Standorte, ihre Modelle, Docks und Turmhardpoints beschreibt das [Stationsdesign](docs/station-design.md). Beschlossen für den Umbau (Stationsdesign §11): Buchten liegen hinter einem gemeinsamen Schlund im Stationskern, große Schiffe docken an Flügelkais, die aus dem Rumpf wachsen; Deckstapel und Rohrarme werden abgelöst.
 
 Passagierfunktionen werden in die jeweilige Station integriert; daraus folgt nicht automatisch ein eigenes Passagierterminal.
 
