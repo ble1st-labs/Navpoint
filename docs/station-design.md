@@ -1,6 +1,6 @@
 # Stationsdesign
 
-- **Status:** Gebaut und im Spiel aufgestellt sind die Bergungsstation (`design.md` §4.15), die Standorte C, D und F bis L, Rohstoffbörse, Sektor-HQ, Forschungsstation, die drei Waffenplattformen und die drei Satelliten. Offen ist nur die Werft (B). Die Förderstationen (E) sind durch die Rohstoffbörse ersetzt. Türme sind nur Fassungen; Containerplätze und Projektoren sind noch ohne Funktion. **Beschlossener, noch nicht gebauter Umbau:** Schlund und Flügelkai (§11).
+- **Status:** Gebaut und im Spiel aufgestellt sind die Bergungsstation (`design.md` §4.15), die Standorte C, D und F bis L, Rohstoffbörse, Sektor-HQ, Forschungsstation, die drei Waffenplattformen und die drei Satelliten. Offen ist nur die Werft (B). Die Förderstationen (E) sind durch die Rohstoffbörse ersetzt. Türme sind nur Fassungen; Containerplätze und Projektoren sind noch ohne Funktion. **Beschlossener, noch nicht gebauter Umbau:** Schlund und Flügelkai (§11). **Vorschlag:** Frachtterminals (§12).
 - **Rollen:** [Stationskatalog](station-catalog.md). **Waren:** [Handels- und Produktionskonzept](trade-concept.md).
 
 ## 1. Regeln für Buchten und Docks
@@ -460,3 +460,238 @@ Die neuen Rümpfe verdecken anders; nach dem Umbau wird neu gemessen. Die Satell
 - **Daten:** ein Tor für alle Buchten; der Kai als Kante statt als feste Liegeposition.
 - **Spiel:** ein Torpaar je Schlund in Torgröße, Liegeposition und Klammern aus den Schiffsmaßen (heute fest für den Holk), größere Sperrzonen.
 - **Sektor:** Stationen werden bis etwa `660` breit. Auf dem heutigen Ring (elf Stationen, Abstand rund `790`) passt das; mit vier weiteren nicht mehr, dann braucht es einen zweiten Ring oder die Verteilung auf zwei Sektoren.
+
+## 12. Frachtterminals
+
+**Vorschlag, noch nicht gebaut.** Die heutigen Racks an den Flanken sind Dekoration. Ein Terminal ist ein Ort, an dem man Container abgibt und abholt. Jeder Container bleibt dabei ein eigenes Ding mit eigener Ladung (`design.md` §4.11).
+
+### 12.1 Gemeinsamer Aufbau: die Frachtgabel
+
+Von oben, das Schiff fährt rückwärtig in die Gabel ein:
+
+```text
+                        Stationsrumpf
+          ┌──────────────────────────────────┐
+          │     ▦  ▦  ▦  ▦  ▦  ▦  ▦  ▦      │   Zellenwand am Heck
+          └──◉────────────────────────────◉──┘   Projektor an der Wurzel
+             ║              ▲             ║
+             ║            ▌███▐           ║      ▌▐ Container am Schiff
+             ║   ◇        ▌███▐        ◇  ║      ◇  Ausgabepunkt
+             ║            ▌███▐           ║      Zinken mit Leitlichtern
+             ◉                            ◉      Projektor und Ampel
+```
+
+- **Lage:** Heck (`+Z`), gegenüber dem Schlund, ein Deck unter den Flügelkais. So kreuzt das Terminal weder Einflug noch Liegeplätze.
+- **Abgeben:** ins Feld fahren, anhalten, `C`. Die Station zieht ein, so viele Container gleichzeitig, wie sie Projektoren hat. Ware und Geld wechseln erst beim Einlagern (Handelskonzept §6.4).
+- **Abholen:** Die Station schiebt den gekauften Container an den Ausgabepunkt, das Schiff holt ihn mit `C` oder `K`.
+- **Leere Container:** gehen zurück oder bleiben in einer Zelle.
+- **Kein Besitz:** Was noch im Feld liegt, kann jeder nehmen. Erst der Strahl der Station bindet ihn.
+- **Zellen:** `14 × 14 × 26`, für einen Großcontainer (`12,4 × 12,7 × 24`) oder einen Einsatz mit vier Kleincontainern.
+
+| Feld | Zinken | Lichte Weite | Für |
+|---|---:|---:|---|
+| groß | `100` | `150` | Holk (wirft seitlich ab, dann gut `105` breit) und alle kleineren |
+| klein | `40` | `60` | Lotse, Dachs, Standard |
+
+### 12.2 Fünf Bauarten
+
+| Bauart | Lagerart | Aussehen | Ablauf |
+|---|---|---|---|
+| **Wabe** | `general` | Raster offener Zellen mit Klammern | Container wird eingeschoben |
+| **Kipphof** | `bulk` | Trichter mit Kippgabel, Erzsilos | Container wird gekippt, Schüttgut fällt in den Trichter, leer zurück |
+| **Zapfleiste** | `tank` | Schiene mit Schlauchkupplungen, Kugeltanks | Tankcontainer wird angekuppelt und leergepumpt |
+| **Kühlkammer** | `cool` | weiße Klappen, Radiatorfächer | wie Wabe, Klappe schließt |
+| **Panzerschleuse** | `secure` | schweres Schiebetor, ein Container zur Zeit | Scan, dann ins Innere; von außen kein Lager sichtbar |
+
+### 12.3 Je Station
+
+Zellen und Projektoren; die Ansichten zeigen das Heck von hinten. `▦` Zelle, `▼` Trichter, `⊕` Zapfkupplung, `❄` Kühlzelle, `▣` Panzertor, `◉` Projektor.
+
+#### Handelszentrum: Doppelgabel
+
+`28` Zellen, `4` Projektoren, zwei große Felder. Alle verarbeiteten Güter, dazu Verkauf leerer Container.
+
+```text
+       ◉   ▦ ▦ ▦ ▦ ▦ ▦ ▦   ◉      Ausgabe (oberes Deck)
+           ▦ ▦ ▦ ▦ ▦ ▦ ▦
+          ═══════ K ═══════        Kontor mit Sichtfenster
+           ▦ ▦ ▦ ▦ ▦ ▦ ▦
+       ◉   ▦ ▦ ▦ ▦ ▦ ▦ ▦   ◉      Annahme (unteres Deck)
+```
+
+Zwei Decks trennen Kommen und Gehen; zwei Holks laden gleichzeitig.
+
+#### Rohstoffbörse: Kipphof und Zapfleiste
+
+`16` Zellen und `4` Zapfplätze, `4` Projektoren, groß. Annahme Rohstoffe, Ausgabe volle Großfuhren.
+
+```text
+     ◉   ▼▼▼▼   ▕ WAAGE ▏   ⊕ ⊕   ◉
+         ▼▼▼▼   ▕ PREIS ▏   ⊕ ⊕
+        ▦ ▦ ▦ ▦ ▕▁▁▁▁▁▁▁▏ ▦ ▦ ▦ ▦
+        ▦ ▦ ▦ ▦            ▦ ▦ ▦ ▦
+         Erz, Eis, Silikat     Gas
+```
+
+Links Schüttgut, rechts Gas, dazwischen Waage und Preistafel. Die unteren Zellen sammeln die Fuhre für den Geleitfrachter.
+
+#### Raffinerie: Kippmaul und Walzstraße
+
+`12` Zellen, `4` Projektoren, groß. Annahme Erz, Eis, Silikat, Gas, Schrott; Ausgabe Legierung, Wasser, Silizium, Treibstoff, Kühlmittel, Panzerplatten.
+
+```text
+     ◉      ▼▼▼▼▼▼            ⊕ ⊕     ◉
+              ▼▼▼▼   Ofenglut   ⊕ ⊕
+     Ausgabe ▦ ▦ ▦ ▦ ▦ ▦   ▦ ▦ ▦ ▦ ▦ ▦
+```
+
+Rohstoff oben hinein, fertige Ware unten heraus. Die Ofenöffnung glüht über dem Trichter.
+
+#### Chemiewerk: Zapfgalerie
+
+`8` Zellen, `4` Projektoren, groß. Annahme Gas, Wasser, Treibstoff, Kräuter; Ausgabe Polymer, Nährlösung, Treibladung, Bio-Extrakt.
+
+```text
+     ◉   ⊕ ⊕ ⊕ ⊕   ◯ ◯ ◯   ⊕ ⊕ ⊕ ⊕   ◉
+              ▦ ▦ ▦ ▦      ❄ ❄ ❄ ❄
+```
+
+#### Farm: Erntelader
+
+`8` Kühlzellen, `2` Projektoren, groß. Annahme Wasser und Nährlösung; Ausgabe Nahrung, Feldfrüchte, Fasern, Kräuter.
+
+```text
+         ╭─Kuppel─╮   ╭─Kuppel─╮
+     ◉   ⊕ ⊕   ═════ Förderband ═════
+              ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄         ◉
+```
+
+Ein sichtbares Förderband bringt die Ernte aus den Kuppeln in die Kühlzellen.
+
+#### Elektronikwerk: Reinschleuse
+
+`8` Zellen, `2` Projektoren, klein. Annahme Silizium, Wasser, Rohkristall, Legierung, Polymer; Ausgabe Wafer, Optik, Elektronik, Sensoreinheiten, Module.
+
+```text
+         ◉   ┌──▣──┐   ◉
+      ▦ ▦ ▦ ▦│ ▪▪▪ │▦ ▦ ▦ ▦      Schleuse mit Scanlicht
+             └─────┘
+```
+
+#### Industriewerk: Portallager
+
+`16` Zellen, `4` Projektoren, groß. Der alte Munitionsbunker wird zum Terminal (Ä1). Annahme Legierung, Treibstoff, Elektronik, Kühlmittel, Optik; Ausgabe Strukturteile, Energiezellen, Module.
+
+```text
+        ╤════════ Portalkran ═══════╤
+     ◉  │  ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦        │  ◉
+        │  ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦        │
+```
+
+#### Arsenal: Magazinschleuse
+
+`8` Zellen, `2` Projektoren, klein, weit abgesetzt am Ende eines Stegs. Ausgabe Waffen, Munition, Raketen (`restricted`) und Reparatursätze.
+
+```text
+            Rumpf
+              ║  Steg (60 lang)
+     ◉   ┌────╨────┐   ◉
+         │ ▣     ▣ │        zwei Panzertore, nie beide offen
+         └─────────┘
+```
+
+#### Depot: Tankrechen
+
+`16` Zapfplätze, `4` Projektoren, groß. Treibstoff, Wasser, Kühlmittel, Energiezellen; Puffer und später Betankung.
+
+```text
+     ◉  ◯ ◯ ◯ ◯ ◯ ◯ ◯ ◯  ◉
+        ⊕ ⊕ ⊕ ⊕ ⊕ ⊕ ⊕ ⊕
+        ⊕ ⊕ ⊕ ⊕ ⊕ ⊕ ⊕ ⊕
+```
+
+#### Habitat: Versorgungsrüssel
+
+`8` Zellen (Kühl und Wabe), `2` Projektoren, groß, unter der Nabe und damit frei vom Drehring.
+
+```text
+        ═════ Drehring ═════
+                 ║
+     ◉   ❄ ❄ ❄ ❄ ║ ▦ ▦ ▦ ▦   ◉    steht still, der Ring dreht darüber
+```
+
+#### Manufaktur: Boutiquekai
+
+`6` Zellen, `2` Projektoren, klein. Kleincontainer überwiegen: wenig Menge, hoher Wert.
+
+```text
+     ◉   ❄ ❄   ▣   ▦ ▦   ◉        warme Lichtleiste in Weinrot
+```
+
+#### Ausstatter: Werkbankrutsche
+
+`6` Zellen, `2` Projektoren, klein. Module und Munition; ein Greifarm hebt das Modul vom Container direkt auf den Montageplatz.
+
+```text
+     ◉   ▦ ▦ ▦ ══⌐ Greifarm        ◉
+         ▦ ▦ ▦
+```
+
+#### Wache: Nachschubtor
+
+`8` Zellen, `2` Projektoren, klein, gepanzert im Heck zwischen den Triebwerksblöcken. Annahme Munition, Raketen, Medikamente, Reparatursätze, Energiezellen.
+
+```text
+      ▟▙ ◉  ▣  ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦  ▣  ◉ ▟▙
+```
+
+#### Fraktionshauptquartier: Ehrenfracht
+
+`12` Zellen, `2` Projektoren, klein, am Turmfuß. Luxusgüter; goldgerahmtes Tor wie am Schlund.
+
+```text
+     ◉   ▦ ▦ ▦ ▦ ▦ ▦  ▣  ▦ ▦ ▦ ▦ ▦ ▦   ◉
+```
+
+#### Sektorhauptquartier: Zollgasse
+
+`6` Zellen und `6` Plätze im Zollhof, `4` Projektoren, groß. Container fliegen einzeln durch den Scannerbogen.
+
+```text
+     ◉     ╭──── Scannerbogen ────╮     ◉
+           │       Abwurffeld     │
+     Zollhof ▣▣▣▣▣▣          ▦▦▦▦▦▦ frei
+```
+
+Beschlagnahmte Container wandern sichtbar in den Zollhof hinter Gitter.
+
+#### Forschungsstation: Probenschleuse
+
+`4` Zellen, `2` Projektoren, klein, unter der Schüssel. Sensoreinheiten, Elektronik, Optik, Schliffsteine.
+
+#### Bergungsstation: Fundhof
+
+`8` offene Zellen, `3` Projektoren, groß. Nimmt Wracks, Schrott und **herrenlose Container** an; Fundsachen werden zum Verkauf ausgestellt.
+
+```text
+     ◉   ▦ ▦ ⌐¬ ▦ ▦   ◉
+         ▦ ▦ Presse ▦ ▦        ◉
+```
+
+#### Werft: Materialgabel und Containerbau
+
+`8` Zellen, `2` Projektoren, groß. Annahme Strukturteile, Panzerplatten, Elektronik; hier entstehen neue Container, sichtbar auf einer Fertigungsbahn neben der Helling.
+
+#### Plattformen
+
+- **Zitadelle:** Nachschubschacht an der Unterseite, `4` Zellen, `2` Projektoren.
+- **Bastion:** `2` Halter unter dem Kern, `1` Projektor.
+- **Wachboje:** `1` Halter, `1` Projektor; Versorgung durch Abwerfen in der Nähe.
+- **Satelliten:** kein Terminal.
+
+### 12.4 Was dafür nötig ist
+
+1. **Spiel:** Container-Zustand „in Zelle“ (Station und Zellennummer), mit Speicherung; Stationsprojektoren ziehen ein und geben aus.
+2. **Modelle:** Gabel, Zellen und die fünf Bauarten in `common.py`; Feld und Zellen über `export_station_layouts.py` ins Spiel.
+3. **Reihenfolge:** Terminals zusammen mit Schlund und Flügelkai bauen (§11), damit jeder Rumpf nur einmal neu entsteht. Zuerst Rohstoffbörse und Handelszentrum.
+4. **Ohne Handelssystem nutzbar:** Vorerst wandert die Ladung in den Stationsbestand und der Container leer zurück; Preise kommen später.
