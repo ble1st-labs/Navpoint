@@ -352,7 +352,9 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 
 ## 10. Offene technische Punkte
 
-- Containerlieferung an Stationen (Einziehen, Lagerbestand, Gutschrift) ist noch nicht umgesetzt.
+- Containerlieferung an Stationen: Das Frachtterminal zieht ein, lagert und gibt aus (§12.4). Verkauf und Gutschrift fehlen noch.
+- Einzelne Stationstürme lassen sich nicht zerstören, und eine Station bei `0` Trefferpunkten wird nicht repariert (§2.1).
+- Container und Rettungskapseln schalten ihre Detailstufe nicht um: Das Spiel lädt immer LOD0, obwohl LOD1 und LOD2 gebaut sind.
 - Der Ring des Habitats dreht sich noch nicht.
 - Kollisionsboxen bilden Ausleger und andere dünne Anbauten nicht ab.
 - Ohne NPC-Verkehr stehen die meisten Buchten leer.

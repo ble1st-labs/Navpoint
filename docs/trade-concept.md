@@ -35,7 +35,7 @@ Der Spieler kann schürfen, Gas sammeln, handeln und tanken, produzierende Stati
 
 ## 2. Vorhandene Grundlage
 
-Im Code gibt es die Güter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `alloy` (1,5 / 3), das Rezept `2 ore + 2 s + 16 E/s -> 1 alloy` mit Reservierung und Pending-Output, atomare Frachttransfers beim Andocken und NPC-Schürfer, die `ore` mit Mining-Strahlen abbauen und abliefern. Es gibt **keine** Credits, Preise, Käufe oder weiteren Güter. Containerplätze und Projektoren der Stationsmodelle sind ohne Funktion.
+Im Code gibt es die Güter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `alloy` (1,5 / 3), das Rezept `2 ore + 2 s + 16 E/s -> 1 alloy` mit Reservierung und Pending-Output, atomare Frachttransfers beim Andocken und NPC-Schürfer, die `ore` mit Mining-Strahlen abbauen und abliefern. Es gibt **keine** Credits, Preise, Käufe oder weiteren Güter. Container lassen sich an den Frachtterminals abgeben, lagern, abholen, füllen und leeren; die Projektoren der Stationen ziehen sie ein ([Stationsdesign](station-design.md) §12.4).
 
 ## 3. Güterkatalog
 
@@ -427,7 +427,7 @@ Dafür fehlt im Spiel noch:
 
 ### 6.4 Lieferung per Container und Traktorstrahl
 
-**Container sind Dinge, keine Güter.** Jeder hat einen eigenen Eintrag mit seiner Ladung und gehört keinem Schiff (`design.md` §4.11). Gebaut werden sie am **Handelszentrum** und an der **Werft**; Rohstoffbörse und Depot halten sie auf Lager. Vorschlag: Der Bau kostet Legierung (klein `2`, groß `6`), ein neuer Container wird leer verkauft. Umgesetzt ist davon noch nichts: Im Spiel treiben nur zwei Container am Start.
+**Container sind Dinge, keine Güter.** Jeder hat einen eigenen Eintrag mit seiner Ladung und gehört keinem Schiff (`design.md` §4.11). Gebaut werden sie am **Handelszentrum** und an der **Werft**; Rohstoffbörse und Depot halten sie auf Lager. Vorschlag: Der Bau kostet Legierung (klein `2`, groß `6`), ein neuer Container wird leer verkauft. Bau und Verkauf sind noch nicht umgesetzt: Am Start treiben zwei Container im Spiel.
 
 1. Der Frachter wirft Außencontainer in der Lieferzone ab (höchstens `120` Einheiten vom Projektor).
 2. Die Station nimmt nur Güter an, die sie kauft, für die Lager und Credits reichen. Sie nennt den Preis und reserviert Platz und Geld.
@@ -435,6 +435,7 @@ Dafür fehlt im Spiel noch:
 4. **Mit dem Einlagern** wechseln Ware und Credits in einem Schritt den Besitzer. Der leere Container fliegt zum Schiff zurück oder bleibt als leerer Container bei der Station.
 5. Abbruch (Schiff oder Container zerstört, Zeit abgelaufen) löst die Reservierungen; die Ware bleibt beim Besitzer.
 
+- **Stand im Spiel:** Abwerfen, Einziehen, Einlagern und Ausgeben laufen ([Stationsdesign](station-design.md) §12.4). Preise, Reservierung und Zahlung (Schritte 2, 4 und 5) fehlen.
 - Rumpffracht wird nur angedockt umgeschlagen; Kaufen ebenfalls, zunächst.
 - **Lagerbestand außen:** `min(Plätze, ceil(Lagervolumen / 100))` Container, Aussehen nach Lagerart. Die Anzeige ist reine Darstellung und erzeugt keine Fracht.
 
