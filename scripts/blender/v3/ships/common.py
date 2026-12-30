@@ -23,6 +23,12 @@ plain Python (no bpy): the game tables are generated from ``LAYOUT``.
 ``drones``      [{"kind", "at", "out"}]        kind: guard, grab, mine, mend;
                                        ``at`` hatch centre on the hull face,
                                        ``out`` axis unit vector out of it
+``utility``     [{"at", "size"}]       square utility socket, ``at`` centre on a
+                deck surface, ``size`` its edge length; ``built``: the
+                builder already shapes it
+``decoys``      [{"at", "out", "size"}]  fixed decoy launcher, ``at`` centre on
+                the hull face, ``out`` axis unit vector it ejects along,
+                ``size`` its short edge (long 1.6 x, proud 0.5 x)
 ``gear``        [(x, y, z)]            top of each landing leg on the belly
 ``ground``      y                      sole height of the extended legs
 ``bays``        [{"type": "deck", "centre": (x, deck_top, z)}]  or
@@ -103,6 +109,47 @@ def projector(s, spec):
     at = lambda lift: tuple(p + f * lift for p, f in zip(position, facing))
     s.cyl("ProjectorRim", at(0.04), radius * 1.3, 0.24, "accent", axis=axis, segments=8)
     s.cyl("ProjectorSocket", at(0.1), radius, 0.28, "dark", axis=axis, segments=8)
+
+
+def utility_socket(s, spec):
+    """Square warning-yellow socket with two bus bars: unlike the round turret
+    rings and the octagonal projectors.  The equipment is a separate asset."""
+    if spec.get("built"):  # the hull builder shapes it itself
+        return
+    (x, y, z), size = spec["at"], spec["size"]
+    if s.lod != "LOD0":  # one flat tile; the larger ships have no triangles to spare
+        h, top = size / 2, y + 0.12
+        s.quad("UtilityTile", [(x - h, top, z - h), (x - h, top, z + h), (x + h, top, z + h), (x + h, top, z - h)],
+               "warn")
+        return
+    s.box("UtilityFrame", (x, y + 0.02, z), (size, 0.2, size), "warn")
+    s.box("UtilityBed", (x, y + 0.1, z), (size * 0.72, 0.12, size * 0.72), "dark")
+    for side in (-1, 1):
+        s.box("UtilityBar", (x + side * size * 0.17, y + 0.17, z), (size * 0.12, 0.08, size * 0.56), "second")
+
+
+def decoy_launcher(s, spec):
+    """Low box with three tube mouths and a heat band.  The game ejects the
+    decoys from the middle of its outer face."""
+    at, out, size = spec["at"], spec["out"], spec["size"]
+    if s.lod != "LOD0":
+        return
+    normal = "XYZ".index(_axis(out))
+    along = 0 if normal == 2 else 2
+    across = 3 - normal - along
+    sign = out[normal]
+
+    def part(name, lift, height, shift, length, width, paint):
+        centre, extent = list(at), [0.0, 0.0, 0.0]
+        centre[normal] += sign * lift * size
+        centre[along] += shift * size
+        extent[normal], extent[along], extent[across] = height * size, length * size, width * size
+        s.box(name, tuple(centre), tuple(extent), paint)
+
+    part("DecoyCase", 0.15, 0.7, 0.0, 1.6, 1.0, "second")
+    for shift in (-0.45, 0.0, 0.45):
+        part("DecoyMouth", 0.52, 0.08, shift, 0.34, 0.56, "dark")
+    part("DecoyBand", 0.51, 0.04, 0.0, 1.5, 0.12, "flare")
 
 
 def gear_well(s, at):
@@ -440,6 +487,10 @@ def finish(s, layout):
     for spec in layout.get("projectors", ()):
         if s.lod != "LOD2" or not spec.get("near"):
             projector(s, spec)
+    for spec in layout.get("utility", ()):
+        utility_socket(s, spec)
+    for spec in layout.get("decoys", ()):
+        decoy_launcher(s, spec)
     for at in layout.get("gear", ()):
         gear_well(s, at)
     for spec in layout.get("drones", ()):
@@ -544,6 +595,8 @@ def check(asset_id, cls, layout, points, triangles):
             errors.append("needs at least one container berth, each with an out direction")
         if not layout.get("capsules") and not layout.get("cockpit"):
             errors.append("needs a rescue capsule berth or a cockpit capsule")
+        if not layout.get("utility") or not layout.get("decoys"):
+            errors.append("needs a utility socket and decoy launchers")
     pockets = []
     for spec in layout.get("containers", ()):
         pockets.append(("container", spec["centre"], spec["size"]))
@@ -554,6 +607,17 @@ def check(asset_id, cls, layout, points, triangles):
         centre = tuple(a - o * depth / 2 for a, o in zip(spec["at"], spec["out"]))
         extent = tuple(depth if o else (v or 1.0) for o, v in zip(spec["out"], hatch_size(spec["out"])))
         pockets.append(("drone shaft", centre, extent))
+    for spec in layout.get("utility", ()):
+        size = spec["size"]
+        x, y, z = spec["at"]
+        pockets.append(("utility socket", (x, y + 0.17, z), (size, 0.1, size)))
+    for spec in layout.get("decoys", ()):
+        normal = "XYZ".index(_axis(spec["out"]))
+        along = 0 if normal == 2 else 2
+        centre = tuple(a + o * 0.35 * spec["size"] for a, o in zip(spec["at"], spec["out"]))
+        extent = [spec["size"]] * 3
+        extent[normal], extent[along] = 0.3 * spec["size"], 1.6 * spec["size"]
+        pockets.append(("decoy launcher", centre, tuple(extent)))
 
     def overlap(a_low, a_high, b_low, b_high):
         return all(a_low[i] < b_high[i] - 0.05 and a_high[i] > b_low[i] + 0.05 for i in range(3))

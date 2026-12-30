@@ -5,7 +5,8 @@ use navpoint_simulation::Projector;
 
 use crate::fleet_manifest_data::{FleetHardpointMount, FleetShipAssetSpec};
 use crate::ship_layouts::{
-    Bay, BerthGrip, CapsuleBerth, Cockpit, ContainerBerth, DroneHatch, DroneKind, Rcs, ShipLayout,
+    Bay, BerthGrip, CapsuleBerth, Cockpit, ContainerBerth, DecoyLauncher, DroneHatch, DroneKind,
+    Rcs, ShipLayout,
 };
 
 /// Every v3 ship, sorted by asset id.
@@ -53,6 +54,12 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: false, centre: Vec3::new(-9.5, 7.75, 50.0), out: Vec3::new(0.0, 1.0, 0.0) },
             CapsuleBerth { large: false, centre: Vec3::new(9.5, 7.75, 50.0), out: Vec3::new(0.0, 1.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(30.12, 0.0, 32.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-30.12, 0.0, 32.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(30.18, 1.5, -26.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-30.18, 1.5, -26.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: None,
         rcs: None,
         mains: &[],
@@ -77,6 +84,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             Projector { position: Vec3::new(0.0, -0.8, 12.4), facing: Vec3::new(0.0, 0.0, 1.0), radius: 0.42 },
         ],
         capsules: &[],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(4.192, 1.0, 7.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-4.192, 1.0, 7.0), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: Some(Cockpit {
             model: "escape_capsules/utility.escape_capsule.sperber.lod0.glb",
             anchor: Vec3::new(0.0, 2.3, -3.8),
@@ -134,6 +145,12 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: true, centre: Vec3::new(-29.1, 3.0, 8.0), out: Vec3::new(-1.0, 0.0, 0.0) },
             CapsuleBerth { large: true, centre: Vec3::new(29.1, 3.0, 8.0), out: Vec3::new(1.0, 0.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(33.18, 0.0, 50.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-33.18, 0.0, 50.0), out: Vec3::new(-1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(33.12, 2.25, -26.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-33.12, 2.25, -26.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(32.0, 6.5, -67.0), rear: Vec3::new(32.0, 6.5, 60.0), size: 1.6 }),
         mains: &[Vec3::new(-40.0, 3.0, 90.0), Vec3::new(-15.0, -5.0, 78.4), Vec3::new(-5.0, -5.0, 78.4), Vec3::new(5.0, -5.0, 78.4), Vec3::new(15.0, -5.0, 78.4), Vec3::new(40.0, 3.0, 90.0)],
@@ -170,6 +187,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: false, centre: Vec3::new(-3.6, 10.8, 32.0), out: Vec3::new(0.0, 1.0, 0.0) },
             CapsuleBerth { large: false, centre: Vec3::new(3.6, 10.8, 32.0), out: Vec3::new(0.0, 1.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(12.672, -0.75, 30.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-12.672, -0.75, 30.0), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(12.9, -3.0, -37.0), rear: Vec3::new(12.4, -2.2, 40.0), size: 1.0 }),
         mains: &[Vec3::new(-5.4, 0.0, 48.3), Vec3::new(5.4, 0.0, 48.3)],
@@ -194,6 +215,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             Projector { position: Vec3::new(0.0, -0.75, 11.2), facing: Vec3::new(0.0, 0.0, 1.0), radius: 0.45 },
         ],
         capsules: &[],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(8.542, -0.75, 6.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-8.542, -0.75, 6.0), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: Some(Cockpit {
             model: "escape_capsules/utility.escape_capsule.depesche.lod0.glb",
             anchor: Vec3::new(0.0, 2.4, -7.2),
@@ -241,6 +266,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: false, centre: Vec3::new(-3.2, 4.3, 4.0), out: Vec3::new(0.0, 1.0, 0.0) },
             CapsuleBerth { large: false, centre: Vec3::new(3.2, 4.3, 4.0), out: Vec3::new(0.0, 1.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(5.2, 5.792, 29.5), out: Vec3::new(0.0, 1.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-5.2, 5.792, 29.5), out: Vec3::new(0.0, 1.0, 0.0) },
+        ],
         cockpit: None,
         rcs: None,
         mains: &[],
@@ -276,6 +305,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
         capsules: &[
             CapsuleBerth { large: false, centre: Vec3::new(-12.0, 3.3, 7.0), out: Vec3::new(0.0, 1.0, 0.0) },
             CapsuleBerth { large: false, centre: Vec3::new(12.0, 3.3, 7.0), out: Vec3::new(0.0, 1.0, 0.0) },
+        ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(16.172, 0.0, 23.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-16.172, 0.0, 23.0), out: Vec3::new(-1.0, 0.0, 0.0) },
         ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(13.6, 0.0, -31.0), rear: Vec3::new(15.7, -1.6, 27.0), size: 1.1 }),
@@ -319,6 +352,12 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: true, centre: Vec3::new(-27.1, -16.0, 70.0), out: Vec3::new(-1.0, 0.0, 0.0) },
             CapsuleBerth { large: true, centre: Vec3::new(27.1, -16.0, 70.0), out: Vec3::new(1.0, 0.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(36.92, 1.25, 53.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-36.92, 1.25, 53.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(31.12, 0.0, -27.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-31.12, 0.0, -27.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(30.0, -12.0, -46.0), rear: Vec3::new(30.0, -12.0, 76.0), size: 1.6 }),
         mains: &[Vec3::new(-39.0, -10.0, 108.0), Vec3::new(-13.5, -8.0, 108.4), Vec3::new(-5.0, -8.0, 108.4), Vec3::new(5.0, -8.0, 108.4), Vec3::new(13.5, -8.0, 108.4), Vec3::new(39.0, -10.0, 108.0)],
@@ -352,14 +391,18 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: false, centre: Vec3::new(-2.65, 2.6, 8.0), out: Vec3::new(0.0, 1.0, 0.0) },
             CapsuleBerth { large: false, centre: Vec3::new(2.65, 2.6, 8.0), out: Vec3::new(0.0, 1.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(10.872, -0.25, 12.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-10.872, -0.25, 12.0), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(8.9, -0.8, -21.0), rear: Vec3::new(14.5, 0.0, 27.0), size: 0.8 }),
         mains: &[Vec3::new(-12.5, 0.0, 32.0), Vec3::new(-2.1, -0.3, 30.4), Vec3::new(2.1, -0.3, 30.4), Vec3::new(12.5, 0.0, 32.0)],
     },
     ShipLayout {
         asset_id: "ship.concept.21.glaskanne",
-        min: Vec3::new(-6.32, -3.64, -27.24),
-        max: Vec3::new(6.32, 5.0, 27.1),
+        min: Vec3::new(-6.922, -3.64, -27.24),
+        max: Vec3::new(6.922, 5.0, 27.1),
         drones: &[],
         gear: &[Vec3::new(-1.8, -2.85, -9.0), Vec3::new(1.8, -2.85, -9.0), Vec3::new(-2.6, -3.4, 18.0), Vec3::new(2.6, -3.4, 18.0)],
         ground: -4.2,
@@ -377,6 +420,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             Projector { position: Vec3::new(0.0, 1.85, 25.0), facing: Vec3::new(0.0, 0.0, 1.0), radius: 0.4 },
         ],
         capsules: &[],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(6.922, 0.0, 13.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-6.922, 0.0, 13.0), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: Some(Cockpit {
             model: "escape_capsules/utility.escape_capsule.hornisse.lod0.glb",
             anchor: Vec3::new(0.0, 2.4, -12.0),
@@ -422,6 +469,12 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: true, centre: Vec3::new(27.1, -13.0, 46.0), out: Vec3::new(1.0, 0.0, 0.0) },
             CapsuleBerth { large: true, centre: Vec3::new(-27.1, -13.0, 90.0), out: Vec3::new(-1.0, 0.0, 0.0) },
             CapsuleBerth { large: true, centre: Vec3::new(27.1, -13.0, 90.0), out: Vec3::new(1.0, 0.0, 0.0) },
+        ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(31.12, 1.25, 65.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-31.12, 1.25, 65.0), out: Vec3::new(-1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(31.12, 0.0, -11.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-31.12, 0.0, -11.0), out: Vec3::new(-1.0, 0.0, 0.0) },
         ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(28.0, -10.0, -74.0), rear: Vec3::new(30.0, -8.0, 101.0), size: 1.6 }),
@@ -491,6 +544,12 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: true, centre: Vec3::new(29.0, -14.85, 36.0), out: Vec3::new(0.0, -1.0, 0.0) },
             CapsuleBerth { large: true, centre: Vec3::new(29.0, -14.85, 108.0), out: Vec3::new(0.0, -1.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(40.456, -3.75, 147.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-40.456, -3.75, 147.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(40.456, -3.75, -147.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-40.456, -3.75, -147.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(38.9, -10.0, -150.0), rear: Vec3::new(38.9, -10.0, 150.0), size: 2.2 }),
         mains: &[Vec3::new(-18.0, -1.0, 187.8), Vec3::new(-6.2, -1.0, 187.8), Vec3::new(6.2, -1.0, 187.8), Vec3::new(18.0, -1.0, 187.8)],
@@ -541,6 +600,12 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: true, centre: Vec3::new(28.0, -15.85, 0.0), out: Vec3::new(0.0, -1.0, 0.0) },
             CapsuleBerth { large: true, centre: Vec3::new(28.0, -15.85, 24.0), out: Vec3::new(0.0, -1.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(37.6, 21.144, 58.5), out: Vec3::new(0.0, 1.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-37.6, 21.144, 58.5), out: Vec3::new(0.0, 1.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(37.6, 21.144, -44.0), out: Vec3::new(0.0, 1.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-37.6, 21.144, -44.0), out: Vec3::new(0.0, 1.0, 0.0) },
+        ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(35.5, -2.0, -96.0), rear: Vec3::new(36.0, 8.0, 98.0), size: 2.2 }),
         mains: &[Vec3::new(-48.0, -6.0, 122.0), Vec3::new(-7.0, -4.0, 121.6), Vec3::new(7.0, -4.0, 121.6), Vec3::new(48.0, -6.0, 122.0)],
@@ -567,6 +632,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             Projector { position: Vec3::new(0.0, -0.8, 12.4), facing: Vec3::new(0.0, 0.0, 1.0), radius: 0.5 },
         ],
         capsules: &[],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(6.592, 0.5, 8.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-6.592, 0.5, 8.0), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: Some(Cockpit {
             model: "escape_capsules/utility.escape_capsule.maulwurf.lod0.glb",
             anchor: Vec3::new(0.0, 3.9, -6.8),
@@ -597,6 +666,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             Projector { position: Vec3::new(0.0, -0.3, -14.5), facing: Vec3::new(0.0, 0.0, -1.0), radius: 0.3 },
         ],
         capsules: &[],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(12.4, 0.362, 8.5), out: Vec3::new(0.0, 1.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-12.4, 0.362, 8.5), out: Vec3::new(0.0, 1.0, 0.0) },
+        ],
         cockpit: Some(Cockpit {
             model: "escape_capsules/utility.escape_capsule.schwalbe.lod0.glb",
             anchor: Vec3::new(0.0, 2.0, -9.6),
@@ -635,6 +708,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
         capsules: &[
             CapsuleBerth { large: true, centre: Vec3::new(-9.6, 4.45, 13.0), out: Vec3::new(0.0, 1.0, 0.0) },
             CapsuleBerth { large: true, centre: Vec3::new(9.6, 4.45, 13.0), out: Vec3::new(0.0, 1.0, 0.0) },
+        ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(15.732, -1.75, 21.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-15.732, -1.75, 21.5), out: Vec3::new(-1.0, 0.0, 0.0) },
         ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(15.1, -2.2, -16.0), rear: Vec3::new(15.1, -2.2, 33.0), size: 1.1 }),
@@ -678,6 +755,12 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: true, centre: Vec3::new(-27.1, -12.0, 12.0), out: Vec3::new(-1.0, 0.0, 0.0) },
             CapsuleBerth { large: true, centre: Vec3::new(27.1, -12.0, 12.0), out: Vec3::new(1.0, 0.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(31.12, 0.0, 48.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-31.12, 0.0, 48.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(31.18, -1.5, -37.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-31.18, -1.5, -37.0), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(29.4, -2.0, -76.0), rear: Vec3::new(30.0, -12.0, 66.0), size: 2.0 }),
         mains: &[Vec3::new(-42.0, -7.0, 104.0), Vec3::new(-5.0, 1.0, 105.1), Vec3::new(5.0, 1.0, 105.1), Vec3::new(42.0, -7.0, 104.0)],
@@ -705,6 +788,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             Projector { position: Vec3::new(0.0, 3.8, 8.0), facing: Vec3::new(0.0, 1.0, 0.0), radius: 0.6 },
         ],
         capsules: &[],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(5.992, 2.5, 7.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-5.992, 2.5, 7.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: Some(Cockpit {
             model: "escape_capsules/utility.escape_capsule.storch.lod0.glb",
             anchor: Vec3::new(0.0, 3.4, -5.2),
@@ -750,6 +837,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
         capsules: &[
             CapsuleBerth { large: false, centre: Vec3::new(0.0, 2.1, 5.4), out: Vec3::new(0.0, 1.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(4.8, 4.192, 14.0), out: Vec3::new(0.0, 1.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-4.8, 4.192, 14.0), out: Vec3::new(0.0, 1.0, 0.0) },
+        ],
         cockpit: None,
         rcs: Some(Rcs { front: Vec3::new(11.9, 1.0, -24.0), rear: Vec3::new(12.3, 0.8, 5.0), size: 1.2 }),
         mains: &[Vec3::new(-9.0, -1.1, 29.8), Vec3::new(9.0, -1.1, 29.8)],
@@ -774,6 +865,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             Projector { position: Vec3::new(0.0, -0.4, -15.0), facing: Vec3::new(0.0, 0.0, -1.0), radius: 0.3 },
         ],
         capsules: &[],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(4.292, 0.75, 7.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-4.292, 0.75, 7.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: Some(Cockpit {
             model: "escape_capsules/utility.escape_capsule.habicht.lod0.glb",
             anchor: Vec3::new(0.0, 2.6, -6.4),
@@ -832,6 +927,12 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             CapsuleBerth { large: true, centre: Vec3::new(-9.6, 12.15, -51.0), out: Vec3::new(0.0, 1.0, 0.0) },
             CapsuleBerth { large: true, centre: Vec3::new(9.6, 12.15, -51.0), out: Vec3::new(0.0, 1.0, 0.0) },
         ],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(15.18, -0.25, 56.0), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-15.18, -0.25, 56.0), out: Vec3::new(-1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(16.37, -1.25, -43.5), out: Vec3::new(1.0, 0.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-16.37, -1.25, -43.5), out: Vec3::new(-1.0, 0.0, 0.0) },
+        ],
         cockpit: None,
         rcs: None,
         mains: &[],
@@ -862,6 +963,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             Projector { position: Vec3::new(9.4, 0.9, 13.26), facing: Vec3::new(0.0, 0.0, 1.0), radius: 0.35 },
         ],
         capsules: &[],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(7.6, 0.712, 6.0), out: Vec3::new(0.0, 1.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-7.6, 0.712, 6.0), out: Vec3::new(0.0, 1.0, 0.0) },
+        ],
         cockpit: None,
         rcs: None,
         mains: &[],
@@ -889,6 +994,10 @@ pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[
             Projector { position: Vec3::new(0.0, 1.9, 14.65), facing: Vec3::new(0.0, 0.0, 1.0), radius: 0.4 },
         ],
         capsules: &[],
+        decoys: &[
+            DecoyLauncher { mouth: Vec3::new(5.6, 3.392, 7.5), out: Vec3::new(0.0, 1.0, 0.0) },
+            DecoyLauncher { mouth: Vec3::new(-5.6, 3.392, 7.5), out: Vec3::new(0.0, 1.0, 0.0) },
+        ],
         cockpit: Some(Cockpit {
             model: "escape_capsules/utility.escape_capsule.kompass.lod0.glb",
             anchor: Vec3::new(0.0, 2.4, -8.0),
@@ -1002,7 +1111,7 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         lod1_glb: "fleet_v3/ship.concept.21.glaskanne.lod1.glb",
         lod2_glb: "fleet_v3/ship.concept.21.glaskanne.lod2.glb",
         length: 54.34,
-        width: 12.64,
+        width: 13.844,
         height: 8.64,
         hardpoints: &[
             FleetHardpointMount { id: "ship.concept.21.glaskanne.T.0", local_position: Vec3::new(0.0, 3.4, -1.5), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },

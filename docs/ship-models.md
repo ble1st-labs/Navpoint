@@ -1,11 +1,11 @@
 # Schiffsmodelle: die 19 neuen v3-Schiffe
 
-- **Status:** Als v3-Graybox gebaut (`scripts/blender/v3/ships/`, Modelle unter `assets/runtime/fleet_v3/`) und im Modellviewer zu sehen. Waffen, Rollen und Funktionen bleiben Designvorschlag ohne Regeln in der Simulation. Lotse, Dachs, Holk und Amboss wurden früher gebaut; hier stehen nur ihre Drohnen und das Fahrwerk des Lotsen.
+- **Status:** Als v3-Graybox gebaut (`scripts/blender/v3/ships/`, Modelle unter `assets/runtime/fleet_v3/`) und im Modellviewer zu sehen. Waffen, Rollen und Funktionen bleiben Designvorschlag ohne Regeln in der Simulation. Lotse, Dachs, Holk und Amboss wurden früher gebaut; hier stehen nur ihre Drohnen, U-Plätze, Werfer und das Fahrwerk des Lotsen.
 - **Grundlage:** Schiffsliste `design.md` §3.1, Längen aus [Schiffskonzepte](ship-concepts.md), Bewaffnung aus [universelle Loadouts](universal-loadouts.md), Docks und Türme wie im [Stationsdesign](station-design.md).
 
 ## Regeln
 
-- **Zeichen:** Draufsicht, Bug links (`<`). `[T]` Turm, `[F]` feste Waffe, `[M]` Raketenwerfer, `(U)` Utility, `▦` Container, `◯` Tank.
+- **Zeichen:** Draufsicht, Bug links (`<`). `[T]` Turm, `[F]` feste Waffe, `[M]` Raketenwerfer, `(U)` Utility (die ASCII-Skizzen zeigen weder alle U-Plätze noch die Täuschkörperwerfer; maßgeblich sind die Tabellen), `▦` Container, `◯` Tank.
 - **Türme** sitzen bündig auf den `+Y`-Decks, die Unterseite bleibt frei für die Landung. Koordinaten `(x, z)` ab Schiffsmitte, `−Z` ist der Bug.
 - **Jedes Schiff mit Fahrwerk** passt in jede Bucht: höchstens `32` breit, `66` lang und mit Fahrwerk `14` hoch (Klasse S zusätzlich `30 × 11 × 38`).
 - **Mulden:** Container, Rettungskapseln und Drohnen sitzen in echten Aussparungen des Rumpfs. Die Modelle enthalten nur die Mulden; Container, Kapseln, Klappen, Fahrwerk und Tore zeichnet das Spiel.
@@ -71,6 +71,7 @@ Ausfahrbar an allen Schiffen der Klasse S (Lotse, Kompass, Depesche, Maulwurf, S
 | Container abdocken / andocken | – | mit Containerplätzen |
 | Cockpit / Kapsel(n) auswerfen | – | alle Schiffe |
 | Bauen / Bau abbrechen | `B` | alle Schiffe und Stationen |
+| Täuschkörper werfen | `T` | alle Schiffe |
 
 **Bauanimation:** `crates/game/src/build_anim.rs` zerlegt beim Start die sichtbaren Netze in ihre getrennten Körper; die Modelle brauchen dafür nichts Eigenes. Große Körper kommen zuerst (die halbe Zeit, sie wachsen in ihre Länge), dann mittlere Teile und Kleinteile von innen nach außen, zuletzt Fenster und Triebwerke. Jede Baugruppe glüht kurz nach, fünf Reparaturdrohnen mit Funken folgen der Baustelle. Schiffe brauchen `8 s`, große Stationen bis `14 s`. Es ist reine Darstellung im Modellviewer; im Sektor wird noch nichts gebaut.
 
@@ -78,21 +79,36 @@ Ausfahrbar an allen Schiffen der Klasse S (Lotse, Kompass, Depesche, Maulwurf, S
 
 Die ASCII-Draufsichten weiter unten zeigen den ersten Entwurf. Längen, Container und Kapseln dieser Tabelle entsprechen den Modellen.
 
-| Schiff | Klasse | Länge | F | T | M | U | Container | Strahlen | Rettung | Dock |
-|---|---|---:|---:|---:|---:|---:|---|---:|---|---|
-| Kompass | S | 32 | 0 | 1 | 0 | 0 | 2 × 30 | 1 | Cockpit | Bucht |
-| Depesche | S | 28 | 0 | 1 | 0 | 1 | 1 × 30 | 1 | Cockpit | Bucht |
-| Maulwurf | S | 31 | 1 | 1 | 0 | 1 | 1 × 30 | 1 | Cockpit | Bucht |
-| Sperber | S | 27 | 2 | 0 | 0 | 0 | 1 × 30 | 1 | Cockpit | Bucht |
-| Passat | M | 64 | 2 | 2 | 0 | 1 | 2 × 30 | 1 | 2 × mittel | Arm |
-| Hornisse | M | 54 | 4 | 1 | 2 | 0 | 1 × 30 | 1 | Cockpit (8) | Arm |
-| Meridian | M | 98 | 1 | 2 | 0 | 3 | 2 × 100 | 2 | 2 × mittel | Arm |
-| Kogge | M | 97 | 0 | 2 | 0 | 2 | 4 × 100 | 2 | 2 × mittel | Arm |
-| Horizont | L | 214 | 2 | 5 | 0 | 3 | 2 × 100 | 3 | 4 × groß | Arm |
-| Galeone | L | 182 | 0 | 4 | 0 | 6 | 10 × 100 | 4 | 4 × groß | Arm |
-| Zisterne | L | 204 | 0 | 4 | 0 | 4 | 4 × 30 | 2 | 4 × groß | Arm |
-| Seeadler | XL | 244 | 4 | 6 | 2 | 2 | 2 × 100 | 3 | 6 × groß | Arm |
-| Horst | XXL | 385 | 0 | 8 | 0 | 8 | 4 × 100 | 4 | 8 × groß | Arm |
+| Schiff | Klasse | Länge | F | T | M | U | Werfer | Container | Strahlen | Rettung | Dock |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- | --- |
+| Kompass | S | 32 | 0 | 1 | 0 | 1 | 2 | 2 × 30 | 1 | Cockpit | Bucht |
+| Depesche | S | 28 | 0 | 1 | 0 | 1 | 2 | 1 × 30 | 1 | Cockpit | Bucht |
+| Maulwurf | S | 31 | 1 | 1 | 0 | 1 | 2 | 1 × 30 | 1 | Cockpit | Bucht |
+| Sperber | S | 27 | 2 | 0 | 0 | 1 | 2 | 1 × 30 | 1 | Cockpit | Bucht |
+| Passat | M | 64 | 2 | 2 | 0 | 1 | 2 | 2 × 30 | 1 | 2 × mittel | Arm |
+| Hornisse | M | 54 | 4 | 1 | 2 | 1 | 2 | 1 × 30 | 1 | Cockpit (8) | Arm |
+| Meridian | M | 98 | 1 | 2 | 0 | 3 | 2 | 2 × 100 | 2 | 2 × mittel | Arm |
+| Kogge | M | 97 | 0 | 2 | 0 | 2 | 2 | 4 × 100 | 2 | 2 × mittel | Arm |
+| Horizont | L | 214 | 2 | 5 | 0 | 3 | 4 | 2 × 100 | 3 | 4 × groß | Arm |
+| Galeone | L | 182 | 0 | 4 | 0 | 6 | 4 | 10 × 100 | 4 | 4 × groß | Arm |
+| Zisterne | L | 204 | 0 | 4 | 0 | 4 | 4 | 4 × 30 | 2 | 4 × groß | Arm |
+| Seeadler | XL | 244 | 4 | 6 | 2 | 2 | 4 | 2 × 100 | 3 | 6 × groß | Arm |
+| Horst | XXL | 385 | 0 | 8 | 0 | 8 | 4 | 4 × 100 | 4 | 8 × groß | Arm |
+
+## U-Plätze und Täuschkörperwerfer
+
+- **Jedes Schiff hat mindestens einen U-Platz.** Die Fassung ist ein **quadratischer warngelber Rahmen** mit dunklem Bett und zwei Kontaktschienen, deutlich anders als die runden Turmringe und die achteckigen Projektorfassungen. Beim Dachs sind es die drei quadratischen Werkzeugsockel. Die Zahl der Fassungen am Modell entspricht der Zahl der U-Plätze.
+- **Jedes Schiff hat fest eingebaute Täuschkörperwerfer**, zusätzlich zu den U-Plätzen: grauer Kasten mit drei Rohrmündungen und orangerotem Hitzestreifen; 2 an Klasse S und M, 4 ab Klasse L. Täuschkörper sind heiße, glühende Kugeln und **Munition, die fabriziert werden muss** (Vorschlag: [universelle Loadouts, Abschnitt 4a](universal-loadouts.md#4a-täuschkörper-munition)).
+- Die Werfer sind nur in LOD0 modelliert, die U-Fassung wird ab LOD1 zu einer flachen gelben Fläche.
+
+| Früher gebautes Schiff | Klasse | U | Werfer |
+|---|---|---:|---:|
+| Lotse | S | 1 | 2 |
+| Dachs | M | 3 | 2 |
+| Holk | L | 2 | 4 |
+| Amboss | L | 4 | 4 |
+
+**Abweichung zu Katalog und Simulation:** Lotse, Kompass und Holk haben am Modell U-Plätze, ihre Hardpoint-Definitionen in `crates/simulation` führen aber noch keinen. Das ändert sich erst mit einer Regeländerung samt Spielstand-Migration.
 
 ## Generalisten
 
@@ -269,14 +285,14 @@ Schlanker Rumpf ohne Ausleger; vier Geschützläufe und die Raketenbehälter lie
 
 **Passagierregeln (Vorschlag):** Ein- und Aussteigen nur angedockt. Jedes Schiff hat mindestens so viele Kapselplätze wie Besatzung und Passagiere zusammen (mittlere Kapsel `8`, große `16`). Gold `#D4A93A` ist der Akzent der Passagierschiffe.
 
-| Schiff | `asset_id` | Klasse | Länge | Besatzung + Passagiere | F | T | M | U | Container | Strahlen | Rettung | Dock |
-|---|---|---|---:|---|---:|---:|---:|---:|---|---:|---|---|
-| Schwalbe | `ship.concept.32.zubringer` | S | 30 | 1 + 6 | 0 | 1 | 0 | 0 | – | 1 | Cockpit | Bucht |
-| Kranich | `ship.concept.33.faehre` | M | 90 | 4 + 60 | 0 | 2 | 0 | 1 | 1 × 30 | 1 | 4 × groß | Arm |
-| Albatros | `ship.concept.34.liner` | L | 190 | 16 + 144 | 0 | 4 | 0 | 2 | 2 × 100 | 2 | 10 × groß | Arm |
-| Storch | `ship.concept.35.rettung` | S | 32 | 2 + 4 | 0 | 1 | 0 | 1 | – | 2 | Cockpit | Bucht |
-| Biber | `ship.concept.36.schlepper` | M | 60 | 3 + 2 | 0 | 2 | 0 | 2 | – | 4 | 1 × mittel, bündig unter Luke | Arm |
-| Habicht | `ship.concept.37.patrouille` | S | 30 | 2 + 2 | 2 | 1 | 0 | 0 | – | 1 | Cockpit | Bucht |
+| Schiff | `asset_id` | Klasse | Länge | Besatzung + Passagiere | F | T | M | U | Werfer | Container | Strahlen | Rettung | Dock |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- | --- |
+| Schwalbe | `ship.concept.32.zubringer` | S | 30 | 1 + 6 | 0 | 1 | 0 | 1 | 2 | – | 1 | Cockpit | Bucht |
+| Kranich | `ship.concept.33.faehre` | M | 90 | 4 + 60 | 0 | 2 | 0 | 1 | 2 | 1 × 30 | 1 | 4 × groß | Arm |
+| Albatros | `ship.concept.34.liner` | L | 190 | 16 + 144 | 0 | 4 | 0 | 2 | 4 | 2 × 100 | 2 | 10 × groß | Arm |
+| Storch | `ship.concept.35.rettung` | S | 32 | 2 + 4 | 0 | 1 | 0 | 1 | 2 | – | 2 | Cockpit | Bucht |
+| Biber | `ship.concept.36.schlepper` | M | 60 | 3 + 2 | 0 | 2 | 0 | 2 | 2 | – | 4 | 1 × mittel, bündig unter Luke | Arm |
+| Habicht | `ship.concept.37.patrouille` | S | 30 | 2 + 2 | 2 | 1 | 0 | 1 | 2 | – | 1 | Cockpit | Bucht |
 
 ### Schwalbe
 

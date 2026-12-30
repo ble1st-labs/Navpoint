@@ -274,6 +274,7 @@ pub(crate) enum ViewerRequest {
     ToggleDrones,
     ToggleGear,
     ToggleBuild,
+    LaunchDecoys,
 }
 
 #[derive(Resource, Default)]
@@ -347,6 +348,10 @@ struct ViewerHangarLabel;
 #[derive(Component)]
 struct ViewerThrusterButton;
 
+/// Decoy button, shown for every ship.
+#[derive(Component)]
+struct ViewerDecoyButton;
+
 /// Drone button, shown for ships with drone hatches.
 #[derive(Component)]
 struct ViewerDroneButton;
@@ -386,6 +391,7 @@ impl Plugin for ModelViewerPlugin {
             .init_resource::<ViewerRequests>()
             .init_resource::<crate::build_anim::BuildState>()
             .add_systems(Update, crate::build_anim::animate_build)
+            .add_systems(Update, crate::decoys::animate_decoys)
             .add_observer(activate_viewer_button)
             .add_observer(viewer_pointer_press)
             .add_observer(viewer_pointer_drag)
@@ -406,6 +412,7 @@ impl Plugin for ModelViewerPlugin {
                     update_drone_button,
                     update_gear_button,
                     update_build_button,
+                    update_decoy_button,
                 )
                     .chain(),
             );
@@ -780,6 +787,22 @@ fn update_thruster_button(
     }
 }
 
+fn update_decoy_button(
+    state: Res<ModelViewerState>,
+    mut buttons: Query<&mut Node, With<ViewerDecoyButton>>,
+) {
+    let display = if state.selected_ship().is_some() {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    for mut node in &mut buttons {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+}
+
 fn update_hangar_button(world: &mut World) {
     if world
         .get_resource::<AppScreen>()
@@ -921,6 +944,41 @@ fn back_button(scale: f32) -> impl Bundle {
     )
 }
 
+/// In the top row, so that it does not cover the model.
+fn decoy_button(scale: f32) -> impl Bundle {
+    (
+        ViewerDecoyButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::LaunchDecoys),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(16.0 * scale),
+            right: px(212.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text(
+            "Taeuschkoerper werfen",
+            18.0,
+            scale,
+            TEXT,
+            Justify::Center
+        )],
+    )
+}
+
 fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
     let scale = scaled(user.ui_scale);
     // This separate, lower-Z surface receives only empty-space drags.  Edge
@@ -1012,6 +1070,7 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
             capsule_button(scale),
             hangar_button(scale),
             thruster_button(scale),
+            decoy_button(scale),
             toggle_button(
                 (ViewerDroneButton, ViewerDroneLabel),
                 ViewerRequest::ToggleDrones,
@@ -1057,7 +1116,7 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
                 BorderColor::all(BORDER),
                 Pickable::default(),
                 children![text(
-                    "Drag/Touch: Orbit - Pinch oder +/-: Zoom - WASD/Pfeile: Orbit - X: Drohnen - G: Fahrwerk - B: Bauen",
+                    "Drag/Touch: Orbit - Pinch oder +/-: Zoom - WASD/Pfeile: Orbit - X: Drohnen - G: Fahrwerk - B: Bauen - T: Taeuschkoerper",
                     13.0,
                     scale,
                     TEXT,
@@ -1120,6 +1179,10 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
         ) {
             crate::build_anim::finish_build(world);
         }
+        // The build animation must not take the burning decoys apart.
+        if request == ViewerRequest::ToggleBuild {
+            crate::decoys::clear(world);
+        }
         let result = match request {
             ViewerRequest::Previous => previous_model(world).map(|_| ()),
             ViewerRequest::Next => next_model(world).map(|_| ()),
@@ -1162,6 +1225,13 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
             ViewerRequest::ToggleGear => {
                 if let Some(root) = world.resource::<ModelViewerState>().root {
                     crate::landing_gear::toggle_gear(world, root);
+                }
+                Ok(())
+            }
+            ViewerRequest::LaunchDecoys => {
+                let state = world.resource::<ModelViewerState>();
+                if let (Some(root), Some(asset_id)) = (state.root, state.selected_ship()) {
+                    crate::decoys::launch(world, root, asset_id);
                 }
                 Ok(())
             }
@@ -1338,6 +1408,7 @@ pub(crate) fn read_keyboard_input(
             (KeyCode::KeyX, ViewerRequest::ToggleDrones),
             (KeyCode::KeyG, ViewerRequest::ToggleGear),
             (KeyCode::KeyB, ViewerRequest::ToggleBuild),
+            (KeyCode::KeyT, ViewerRequest::LaunchDecoys),
         ] {
             if keys.just_pressed(key) {
                 requests.items.push_back(request);
@@ -1703,6 +1774,17 @@ mod tests {
                 crate::landing_gear::is_extended(&world, root),
                 legs.then_some(true)
             );
+            // A salvo from every launcher of a ship, gone with the model.
+            let mut flying = world.query::<&crate::decoys::Decoy>();
+            assert_eq!(flying.iter(&world).count(), 0, "left over");
+            let requests = &mut world.resource_mut::<ViewerRequests>().items;
+            requests.push_back(ViewerRequest::LaunchDecoys);
+            process_viewer_requests(&mut world);
+            assert_eq!(
+                flying.iter(&world).count(),
+                layout.map_or(0, |layout| layout.decoys.len() * 4),
+                "{ship:?}"
+            );
             next_model(&mut world).unwrap();
         }
         assert_eq!(seen.len(), SHIP_LAYOUTS.len(), "every ship is shown");
@@ -1723,7 +1805,7 @@ mod tests {
     }
 
     #[test]
-    fn x_g_and_b_request_drones_gear_and_build() {
+    fn x_g_b_and_t_request_drones_gear_build_and_decoys() {
         let mut world = World::new();
         world.init_resource::<ModelViewerState>();
         world.init_resource::<ViewerRequests>();
@@ -1734,6 +1816,7 @@ mod tests {
         keys.press(KeyCode::KeyX);
         keys.press(KeyCode::KeyG);
         keys.press(KeyCode::KeyB);
+        keys.press(KeyCode::KeyT);
         world.insert_resource(keys);
         let read = world.register_system(read_keyboard_input);
         world.run_system(read).unwrap();
@@ -1742,7 +1825,8 @@ mod tests {
             [
                 ViewerRequest::ToggleDrones,
                 ViewerRequest::ToggleGear,
-                ViewerRequest::ToggleBuild
+                ViewerRequest::ToggleBuild,
+                ViewerRequest::LaunchDecoys
             ]
         );
     }

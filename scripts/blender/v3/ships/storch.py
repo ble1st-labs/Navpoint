@@ -15,6 +15,13 @@ HALF = 5.6
 BERTH = (0.0, -1.0, 7.4)
 
 LAYOUT = {
+    "utility": [
+        {"at": (0.0, 3.8, 5.5), "size": 1.2},
+    ],
+    "decoys": [
+        {"at": (5.6, 2.5, 7.5), "out": (1, 0, 0), "size": 0.7},
+        {"at": (-5.6, 2.5, 7.5), "out": (-1, 0, 0), "size": 0.7},
+    ],
     "turrets": [(0.0, DECK, 1.6)],
     "projectors": [
         # The bow projector pulls capsules into the fork.

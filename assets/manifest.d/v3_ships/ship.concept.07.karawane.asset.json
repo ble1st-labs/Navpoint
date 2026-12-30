@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.07.karawane.blend",
-    "sha256": "bd4bc9fac31caad7a6bb3571c4b0c785329fb530db22fd44b3efb4cfc6d50808"
+    "sha256": "7ade2c298978ce59bab7dd64c72ab563b2561897525588fce49de2ab64156757"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 6792,
+      "triangles": 7320,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 5056,
+      "triangles": 5068,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 1848,
+      "triangles": 1860,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -77,18 +77,18 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.07.karawane.lod0.glb",
-      "bytes": 906504,
-      "sha256": "4a76cdeff722cb230d96acca47ea277f98ed7aaac8b7192443403bc2a012b7f0"
+      "bytes": 979368,
+      "sha256": "5eca877ca5376f65ba857b16a334b0d101302552024f6614d493d0fe35053856"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.07.karawane.lod1.glb",
-      "bytes": 689104,
-      "sha256": "68b41d955e5642273b2385b9898256f9c9e18f94b28a9d704d9448cc2b3c3740"
+      "bytes": 690760,
+      "sha256": "3c51a90a9be79f999fecc4991f27dcda6f3e948e6efd73e012c4415d8dbbc61a"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.07.karawane.lod2.glb",
-      "bytes": 256212,
-      "sha256": "d8c0497a509c346c36b7506fdbe78eb7e1fb536892e5a67764e17d6b96c7e12b"
+      "bytes": 257868,
+      "sha256": "c75d338046f16b6b7161424568701e0c04f6c2ce96b76f79ca96dde7f1bd4c79"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.07.karawane_collision.glb",
@@ -98,20 +98,20 @@
   ],
   "previews": [
     {
-      "path": "assets/previews/fleet_v3/ship.concept.07.karawane.three_quarter.png",
-      "sha256": "e907176484752d0bfc21e8d62fb872bb1e0e6085784ae43763ed90745a5ad79d"
-    },
-    {
       "path": "assets/previews/fleet_v3/ship.concept.07.karawane.chase.png",
       "sha256": "42dd74a80906e35e33dccc1274729751c53721b8c96543ac86eabdf578a118ed"
     },
     {
-      "path": "assets/previews/fleet_v3/ship.concept.07.karawane.top.png",
-      "sha256": "9f6ac756987383348f81f050c6b1dab4b8ad63b1a7de12ec5a49306a6cadf7ed"
-    },
-    {
       "path": "assets/previews/fleet_v3/ship.concept.07.karawane.side.png",
       "sha256": "ef9fb904f86cb95a599668457f9ef1f20a6e18f03cd77ab45aa5680fbe080264"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.07.karawane.three_quarter.png",
+      "sha256": "e907176484752d0bfc21e8d62fb872bb1e0e6085784ae43763ed90745a5ad79d"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.07.karawane.top.png",
+      "sha256": "9f6ac756987383348f81f050c6b1dab4b8ad63b1a7de12ec5a49306a6cadf7ed"
     }
   ],
   "verification": {

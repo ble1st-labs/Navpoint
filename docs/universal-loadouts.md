@@ -116,6 +116,26 @@ Die **Extraktionsnennrate** von Mining Beam beträgt S/M/L `2/4/8 Einheiten/s`. 
 
 Missile-Nutzlast-tags wie `Standard`, `Tiefe`, `Flächenabwehr` und `Salve` sind keine Größen. Flug-, Führungs- und Trefferregeln müssen separat spezifiziert werden. Point Defense erfasst nur ausdrücklich freigegebene anfliegende Bedrohungen und umgeht keine M2-Gates. Heavy Fixed Cannon und Mining Beam bleiben Katalogoptionen; die folgenden Loadouts widmen keine vorhandenen Selbstverteidigungstürme um.
 
+## 4a. Täuschkörper (Munition)
+
+**Festgelegt:** Jedes Schiff hat fest eingebaute Täuschkörperwerfer; sie belegen weder U- noch Waffenplätze. Ein Täuschkörper ist eine heiße, glühende Kugel, die Raketen ablenken soll. Täuschkörper sind **Munition** und müssen **fabriziert** werden. Im Modellviewer lässt sich eine Salve werfen (4 je Werfer); Bestand, Verbrauch, Fertigung und eine Wirkung auf Raketen gibt es in der Simulation noch nicht.
+
+**Alles Folgende ist ein Vorschlag:**
+
+- **Rezept:** `1 Alloy + 1 Ore + 4 s + 16 E/s → 10 Täuschkörper`, herstellbar in Stationsfertigung und mit PRD-Modul.
+- **Frachtvolumen:** `0,1` je Täuschkörper.
+- **Salve:** je Werfer 4 Stück, danach 3 s Nachladezeit.
+
+| Schiffsklasse | Werfer | Magazin je Werfer | Magazin gesamt | Salven |
+|---|---:|---:|---:|---:|
+| S | 2 | 12 | 24 | 3 |
+| M | 2 | 16 | 32 | 4 |
+| L | 4 | 20 | 80 | 5 |
+| XL | 4 | 24 | 96 | 6 |
+| XXL | 4 | 32 | 128 | 8 |
+
+- **Nachladen:** angedockt an Station oder Werft aus deren Lager (gekauft oder fertigen gelassen), 8 Stück je Sekunde; unterwegs aus eigener Fracht nur ohne Schub, 1 Stück je Sekunde.
+
 ## 5. Rückwärtskompatibilität und Gehäusemarken
 
 **Empfehlung:** wertidentische, vorgeschlagene universelle Gehäuse verwenden. H40/H50/H70 sind dabei **keine bereits implementierten universellen Definitionen**.
@@ -168,7 +188,7 @@ Alle Zeilen sind Zielkonzepte. U-seitige Core-Pakete und neue Waffen-IDs benöti
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
 | 04 – Sturmpfeil | 2F·0T·2M·0U | ENG-S; GEN-M; CAP-S; CRG-S | 2×FP-S/H40 | — | 2×MSL-S | — |
-| 05 – Pfeil | 2F·0T·0M·0U | ENG-S; GEN-S; CAP-S; CRG-S | 2×FP-S/H40 | — | — | — |
+| 05 – Pfeil | 2F·0T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | 2×FP-S/H40 | — | — | frei (1×U) |
 | 06 – Spähpfeil | 1F·0T·0M·2U | ENG-S; GEN-S; CAP-S; CRG-S | 1×FP-S/H40 (SD) | — | — | 2×SRV-S |
 
 ### 3. Händler
@@ -214,10 +234,10 @@ Alle Zeilen sind Zielkonzepte. U-seitige Core-Pakete und neue Waffen-IDs benöti
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
-| 21 – Glaskanne | 4F·1T·2M·0U | ENG-S; GEN-S; CAP-S; CRG-S | 4×HFE-M | 1×PD-S (Punkt/SD) | 2×MSL-S | — |
+| 21 – Glaskanne | 4F·1T·2M·1U | ENG-S; GEN-S; CAP-S; CRG-S | 4×HFE-M | 1×PD-S (Punkt/SD) | 2×MSL-S | frei (1×U) |
 | 22 – Salve | 0F·1T·6M·0U | ENG-S; GEN-S; CAP-S; CRG-S | — | 1×PD-S (Punkt/SD) | 6×MSL-S | — |
 
-Beide behalten den Glaskannen-Tradeoff: nur S-Core, keine U-Reserve, keine Reparatur und keine zusätzlichen Energie-/Frachtmodule. Konkrete Klassen-Hull- und Energiebudgets bleiben festzulegen.
+Beide behalten den Glaskannen-Tradeoff: nur S-Core, kein U-Modul verbaut, keine Reparatur und keine zusätzlichen Energie-/Frachtmodule. Konkrete Klassen-Hull- und Energiebudgets bleiben festzulegen.
 
 ### 9. Tankschiff
 
@@ -256,12 +276,12 @@ Diese sieben Schiffe gehören nicht zu den 30 Katalogschiffen und sind noch nich
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
 | 31 – Maulwurf | 1F·1T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | 1×MB-F-S | 1×TP-S (SD) | — | 1×MIN-S (Ore) |
-| 32 – Schwalbe | 0F·1T·0M·0U | ENG-S; GEN-S; CAP-S; CRG-S | — | 1×TP-S (SD) | — | — |
+| 32 – Schwalbe | 0F·1T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | — | 1×TP-S (SD) | — | frei (1×U) |
 | 33 – Kranich | 0F·2T·0M·1U | ENG-M; GEN-M; CAP-M; CRG-M | — | 2×TP-S (SD) | — | 1×UTL-M (Passagiere) |
 | 34 – Albatros | 0F·4T·0M·2U | ENG-L; 2×GEN-L; CAP-L; CRG-L | — | 4×TP-S (SD) | — | 2×UTL-L (Passagiere) |
 | 35 – Storch | 0F·1T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | — | 1×TP-S (SD) | — | 1×UTL-S (Medizin) |
 | 36 – Biber | 0F·2T·0M·2U | ENG-M; GEN-L; CAP-M; CRG-M | — | 2×TP-S (SD) | — | 2×UTL-M (Schleppen) |
-| 37 – Habicht | 2F·1T·0M·0U | ENG-S; GEN-S; CAP-S; CRG-S | 2×FP-S/H40 | 1×TP-S (SD) | — | — |
+| 37 – Habicht | 2F·1T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | 2×FP-S/H40 | 1×TP-S (SD) | — | frei (1×U) |
 
 ## 7. Nachgerechnete Sonderfälle
 
@@ -280,7 +300,7 @@ Die folgenden Werte beziehen sich auf die **Primärwaffen ohne PD-S**:
 
 Die Hull-Werte enthalten den PD-S und sind keine Gesamt-Schiffshull. Würde der PD-S zusätzlich in dieselbe Salve eingerechnet, kämen je 4 Schaden und 3 Ladeenergie hinzu: 344/259 beziehungsweise 184/111. Es existiert keine implementierte Salvenmechanik.
 
-Beide Glaskannen besitzen nur die minimale Core-Bestückung S, keine U-Reserve, keine Reparatur und keine zusätzlichen internen Generator-, Capacitor- oder Cargo-Module. Bei Energieknappheit hat der Antrieb weiterhin Vorrang. Die hohen Ladeenergien begrenzen die Feuerfolge, ohne die M2-Priorität umzukehren.
+Beide Glaskannen besitzen nur die minimale Core-Bestückung S, kein verbautes U-Modul (die Glaskanne hat einen freien U-Platz, die Salve keinen; nicht eingerechnet), keine Reparatur und keine zusätzlichen internen Generator-, Capacitor- oder Cargo-Module. Bei Energieknappheit hat der Antrieb weiterhin Vorrang. Die hohen Ladeenergien begrenzen die Feuerfolge, ohne die M2-Priorität umzukehren.
 
 ### 7.2 Wechselwerk
 
@@ -299,7 +319,7 @@ Allrounder behält genau drei U-Plätze. Die gezeigten CRG/GEN/CAP-M-Pakete kön
 
 **Neue Mechanik:** U-/Nichtwaffen-Hardpoints und External-Modi; Raketen-, Kanonen- und Point-Defense-Flug-/Trefferlogik; Mining, Gas, Survey und Ship-zu-Ship-Transfer; schiffseigene Konstruktion/Produktion/Reparatur/Bergung; Hangar/Start/Bergung, amphibische Funktionen, Signatur/EW sowie Minenerkennung, Klassifikation, Räumung und Neutralisation. Diese Punkte sowie neue IDs, Slotlisten, EngineDefinitions und Klassenbudgets müssen überprüfbar und testbar spezifiziert werden.
 
-- **Anzahl und Klassen:** 30 eindeutige Schiffszeilen in zwölf Klassen. Alle vorhandenen F/T/M/U-Zahlen und U-Zuweisungssummen stimmen mit `ship-concepts.md` überein. Wechselwerk bleibt eine Schiffzeile mit **Fest 4F·0T·0M·0U** und **Drehbar 0F·4T·0M·0U** auf denselben vier externen Plätzen.
+- **Anzahl und Klassen:** 30 eindeutige Schiffszeilen in zwölf Klassen. Alle vorhandenen F/T/M/U-Zahlen und U-Zuweisungssummen (freie Plätze mitgezählt) stimmen mit `ship-concepts.md` überein. Wechselwerk bleibt eine Schiffzeile mit **Fest 4F·0T·0M·0U** und **Drehbar 0F·4T·0M·0U** auf denselben vier externen Plätzen.
 - **Core-Vollständigkeit:** Jede der 30 internen Listen enthält `ENG`, `GEN`, `CAP` und `CRG`; mindestens ein Generator ist stets intern enthalten.
 - **Glaskannen:** Die unter Abschnitt 7 genannten Schadens-, Energie- und Modul-Hull-Summen wurden rechnerisch geprüft.
 - **Wechselwerk:** Fest `200 Masse / 100 Hull / 48 Schaden / 32 Ladeenergie / 480 Ammo`; Drehbar `280 / 140 / 72 / 48 / 320` in derselben Reihenfolge.

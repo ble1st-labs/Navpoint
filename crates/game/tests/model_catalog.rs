@@ -55,7 +55,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         5,
         "jaeger",
         "Jäger",
-        HardpointCounts::ftmu(2, 0, 0, 0),
+        HardpointCounts::ftmu(2, 0, 0, 1),
     ),
     (
         "ship.concept.06.spaehpfeil",
@@ -183,7 +183,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         21,
         "kanonenboot",
         "Kanonenboot",
-        HardpointCounts::ftmu(4, 1, 2, 0),
+        HardpointCounts::ftmu(4, 1, 2, 1),
     ),
     (
         "ship.concept.22.salve",

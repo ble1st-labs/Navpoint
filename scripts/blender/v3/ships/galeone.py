@@ -17,6 +17,20 @@ BERTH_X, BERTH_Y = HALF - 3.8, -11.0  # 2 u proud of the flank
 UPPER_Y = 3.0  # drone hatches and capsules above the containers
 
 LAYOUT = {
+    "utility": [
+        {"at": (2.4, 11.94, 63.0), "size": 3.6},
+        {"at": (-2.4, 11.94, 63.0), "size": 3.6},
+        {"at": (2.4, 11.94, -48.0), "size": 3.6},
+        {"at": (-2.4, 11.94, -48.0), "size": 3.6},
+        {"at": (6.4, 11.94, -43.0), "size": 3.6},
+        {"at": (-6.4, 11.94, -43.0), "size": 3.6},
+    ],
+    "decoys": [
+        {"at": (32.06, 0.0, 50.0), "out": (1, 0, 0), "size": 2.0},
+        {"at": (-32.06, 0.0, 50.0), "out": (-1, 0, 0), "size": 2.0},
+        {"at": (32.0, 2.25, -26.5), "out": (1, 0, 0), "size": 2.0},
+        {"at": (-32.0, 2.25, -26.5), "out": (-1, 0, 0), "size": 2.0},
+    ],
     "turrets": [(x, DECK, z) for z in (-48.0, 58.0) for x in (-22.0, 22.0)],
     "projectors": [
         {"at": (0.0, -2.0, -92.0), "facing": (0, 0, -1), "radius": 1.5},

@@ -146,7 +146,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         "jaeger",
         "Jäger",
         concept_geometry(ShipRole::Fighter, 1, 22.0, 6.0, 4.0, 1),
-        HardpointCounts::ftmu(2, 0, 0, 0)
+        HardpointCounts::ftmu(2, 0, 0, 1)
     ),
     concept_ship!(
         "ship.concept.06.spaehpfeil",
@@ -307,7 +307,7 @@ const CONCEPT_SHIPS: &[ConceptShipSpec] = &[
         "kanonenboot",
         "Kanonenboot",
         concept_geometry(ShipRole::Gunboat, 0, 54.4, 20.8, 11.2, 4),
-        HardpointCounts::ftmu(4, 1, 2, 0)
+        HardpointCounts::ftmu(4, 1, 2, 1)
     ),
     concept_ship!(
         "ship.concept.22.salve",

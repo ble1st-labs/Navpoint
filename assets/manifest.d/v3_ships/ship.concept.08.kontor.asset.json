@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.08.kontor.blend",
-    "sha256": "6e522fe813c6838bae2e95bd6825a8549b1746b20f9a02f066a1443b69ae90d8"
+    "sha256": "dc5219d100ef8fe756ffcfc3331488a349efbf2605e9b36d2894d19740ae4390"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 3428,
+      "triangles": 3644,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 2784,
+      "triangles": 2788,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 1296,
+      "triangles": 1300,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -77,18 +77,18 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.08.kontor.lod0.glb",
-      "bytes": 470776,
-      "sha256": "7190f467f06e699c9dd2830d5d2db428c154bc1d5ef09cdfc00bbd60aa2072c8"
+      "bytes": 500588,
+      "sha256": "f717fe1b16d133a7d258c5e43e491628e8c9401e530cbc6a9ed7de3c157add4a"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.08.kontor.lod1.glb",
-      "bytes": 383052,
-      "sha256": "95b429115f0e431641030db6e52d37094dbf4a06303eb9a05b4552338d5716f4"
+      "bytes": 383604,
+      "sha256": "ff98760cc413f858fb661d8d15c38dccf127729975383d312f5e9b3ba659c6b0"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.08.kontor.lod2.glb",
-      "bytes": 182904,
-      "sha256": "4f32ba07a94afb0e2ca1bd0f82059fb415d534e1324e20290fafb3f3bb16dbca"
+      "bytes": 183456,
+      "sha256": "9cd48c71c24fdaf3642a79c5be41d744f4fc71566016346c48798d47108d97a9"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.08.kontor_collision.glb",
@@ -98,20 +98,20 @@
   ],
   "previews": [
     {
-      "path": "assets/previews/fleet_v3/ship.concept.08.kontor.three_quarter.png",
-      "sha256": "6c0aba18dbdd0ed5d6454ef025131df44890885b4905689e051078535c87eb11"
-    },
-    {
       "path": "assets/previews/fleet_v3/ship.concept.08.kontor.chase.png",
       "sha256": "055f770c2fc07b1e5007cf2e3e4be705f6b818abcca1017180b8301ab467f6c3"
     },
     {
-      "path": "assets/previews/fleet_v3/ship.concept.08.kontor.top.png",
-      "sha256": "3c46c5a0f7066d8027c1b22951ad8e2d7996b56d811e52a86de4cdc358feb3eb"
-    },
-    {
       "path": "assets/previews/fleet_v3/ship.concept.08.kontor.side.png",
       "sha256": "e8b328bbeff97b34b42cc7e061970b30da89c24a706e5c88a090ee8a8a10a2fa"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.08.kontor.three_quarter.png",
+      "sha256": "6c0aba18dbdd0ed5d6454ef025131df44890885b4905689e051078535c87eb11"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.08.kontor.top.png",
+      "sha256": "3c46c5a0f7066d8027c1b22951ad8e2d7996b56d811e52a86de4cdc358feb3eb"
     }
   ],
   "verification": {

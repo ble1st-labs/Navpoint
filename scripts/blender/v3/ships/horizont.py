@@ -17,6 +17,17 @@ LARGE_BOX = (11.6, 12.3, 24.0)
 SPONSON_TOP = DECK - 0.14
 
 LAYOUT = {
+    "utility": [
+        {"at": (0.0, 7.2, -62.0), "size": 3.6},
+        {"at": (7.2, 7.94, -69.0), "size": 3.6},
+        {"at": (-7.2, 7.94, -69.0), "size": 3.6},
+    ],
+    "decoys": [
+        {"at": (35.8, 1.25, 53.5), "out": (1, 0, 0), "size": 2.0},
+        {"at": (-35.8, 1.25, 53.5), "out": (-1, 0, 0), "size": 2.0},
+        {"at": (30.0, 0.0, -27.5), "out": (1, 0, 0), "size": 2.0},
+        {"at": (-30.0, 0.0, -27.5), "out": (-1, 0, 0), "size": 2.0},
+    ],
     # The aft pair sits on sponsons outboard of the sliding bay doors.
     "turrets": [(-19.0, DECK, -72.0), (19.0, DECK, -72.0), (0.0, DECK, -72.0),
                 (-32.5, SPONSON_TOP, 57.0), (32.5, SPONSON_TOP, 57.0)],

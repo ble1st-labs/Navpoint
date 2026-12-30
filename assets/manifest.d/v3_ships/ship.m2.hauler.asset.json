@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/m2_ships/ship.m2.hauler.blend",
-    "sha256": "8a416440c90092cabe23db78f02761c5ce74ba974f52f6b6b49acd02e39f7a0b"
+    "sha256": "0d9c69464e3f9eeb97a46d817516c06fc08473ccc8b188f748bd898837863db9"
   },
   "simulation_refs": [
     "crates/simulation/src/definitions.rs:HAULER_HARDPOINTS"
@@ -17,7 +17,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 5946,
+      "triangles": 6282,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -37,7 +37,7 @@
       }
     },
     "LOD1": {
-      "triangles": 4730,
+      "triangles": 4734,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -57,7 +57,7 @@
       }
     },
     "LOD2": {
-      "triangles": 2624,
+      "triangles": 2628,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -79,18 +79,18 @@
   "outputs": [
     {
       "path": "assets/runtime/m2_ships/ship.m2.hauler.lod0.glb",
-      "bytes": 805020,
-      "sha256": "025dd6605e520d42f188523c1c5df3168f9800ac62a4459b2999aa2c8c973627"
+      "bytes": 851388,
+      "sha256": "415d8de1492ea8e2fd32f5cda77216a5c7e13bb20e37358938286196bb728ee5"
     },
     {
       "path": "assets/runtime/m2_ships/ship.m2.hauler.lod1.glb",
-      "bytes": 640376,
-      "sha256": "bdc43057ad1fc5f487b689132ca1136b795e550150b29d862e6b7ece080314fe"
+      "bytes": 640928,
+      "sha256": "b4491150ebf6ac7d1d6bc2aba969e3316dbb5598662254da24174caaed8cd7af"
     },
     {
       "path": "assets/runtime/m2_ships/ship.m2.hauler.lod2.glb",
-      "bytes": 364720,
-      "sha256": "6a499be358677a8d578d19e64263bace2ae3fc3fa7caed6d5a268a42b2e44b7a"
+      "bytes": 365272,
+      "sha256": "7c4726ca777eeca7383d0130e8e5dc801ded7ee667c3a674f2097d36a6ef83a3"
     },
     {
       "path": "assets/runtime/m2_ships/ship.m2.hauler_collision.glb",
@@ -100,20 +100,20 @@
   ],
   "previews": [
     {
-      "path": "assets/previews/m2_ships/ship.m2.hauler.three_quarter.png",
-      "sha256": "586a655548240ca2900129bb9faf6b1b669f039816a2eeaf6038b03f9c4e6a79"
-    },
-    {
       "path": "assets/previews/m2_ships/ship.m2.hauler.chase.png",
       "sha256": "927ed22ae0a18a9c767eda54599a037821ab5f7bc85c0b0e7269abf79c79b948"
     },
     {
-      "path": "assets/previews/m2_ships/ship.m2.hauler.top.png",
-      "sha256": "4bdf65463749cb1badc67c044fd8ac73a7adcefa31c20c0b6bbaa2b5cc730d5d"
-    },
-    {
       "path": "assets/previews/m2_ships/ship.m2.hauler.side.png",
       "sha256": "5e3109c16c266d2be579d267a010bf11cc3fe994574f967e21dbdb8b0d47ee2c"
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.hauler.three_quarter.png",
+      "sha256": "586a655548240ca2900129bb9faf6b1b669f039816a2eeaf6038b03f9c4e6a79"
+    },
+    {
+      "path": "assets/previews/m2_ships/ship.m2.hauler.top.png",
+      "sha256": "4bdf65463749cb1badc67c044fd8ac73a7adcefa31c20c0b6bbaa2b5cc730d5d"
     }
   ],
   "verification": {

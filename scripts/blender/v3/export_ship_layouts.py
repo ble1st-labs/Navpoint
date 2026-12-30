@@ -479,6 +479,10 @@ def layout_entry(ship):
     capsules = [f"CapsuleBerth {{ large: {str(spec['size'] == 'large').lower()}, "
                 f"centre: {vec3(spec['centre'])}, out: {vec3(spec['out'])} }}"
                 for spec in layout.get("capsules", ())]
+    if not layout.get("utility") or not layout.get("decoys"):
+        raise SystemExit(f"{ship['id']}: needs a utility socket and decoy launchers")
+    decoys = [f"DecoyLauncher {{ mouth: {vec3([a + o * 0.56 * p['size'] for a, o in zip(p['at'], p['out'])])}, "
+              f"out: {vec3(p['out'])} }}" for p in layout["decoys"]]
     bays = []
     for spec in layout.get("bays", ()):
         if spec["type"] == "deck":
@@ -500,6 +504,7 @@ def layout_entry(ship):
             f"        containers: {lines_of(containers, 8)},\n"
             f"        projectors: {lines_of(projectors, 8)},\n"
             f"        capsules: {lines_of(capsules, 8)},\n"
+            f"        decoys: {lines_of(decoys, 8)},\n"
             f"        cockpit: {cockpit_entry(ship)},\n"
             f"        rcs: {rcs},\n"
             f"        mains: {slice_of([vec3(p) for p in ship['mains']])},\n"
@@ -532,8 +537,8 @@ def main():
             "use navpoint_simulation::Projector;\n\n"
             "use crate::fleet_manifest_data::{FleetHardpointMount, FleetShipAssetSpec};\n"
             "use crate::ship_layouts::{\n"
-            "    Bay, BerthGrip, CapsuleBerth, Cockpit, ContainerBerth, DroneHatch, DroneKind, Rcs,\n"
-            "    ShipLayout,\n};\n\n"
+            "    Bay, BerthGrip, CapsuleBerth, Cockpit, ContainerBerth, DecoyLauncher, DroneHatch,\n"
+            "    DroneKind, Rcs, ShipLayout,\n};\n\n"
             "/// Every v3 ship, sorted by asset id.\n"
             "#[rustfmt::skip]\n"
             "pub(crate) const SHIP_LAYOUTS: &[ShipLayout] = &[\n"

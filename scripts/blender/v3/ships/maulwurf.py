@@ -16,6 +16,13 @@ SILO_X = 7.3
 LASER_Y = -1.9
 
 LAYOUT = {
+    "utility": [
+        {"at": (0.0, -0.86, -13.5), "size": 1.2},
+    ],
+    "decoys": [
+        {"at": (6.2, 0.5, 8.0), "out": (1, 0, 0), "size": 0.7},
+        {"at": (-6.2, 0.5, 8.0), "out": (-1, 0, 0), "size": 0.7},
+    ],
     "turrets": [(0.0, DECK, -0.6)],
     "fixed": [(0.0, LASER_Y, -15.2)],
     "projectors": [

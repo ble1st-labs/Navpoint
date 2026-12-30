@@ -22,6 +22,13 @@ def _capsule(size, centre, face):
 
 LAYOUTS: dict[str, dict] = {
     "scout": {
+        "utility": [
+            {"at": (0.0, 0.47, -10.0), "size": 0.9},
+        ],
+        "decoys": [
+            {"at": (7.6, 0.32, 6.0), "out": (0, 1, 0), "size": 0.7},
+            {"at": (-7.6, 0.32, 6.0), "out": (0, 1, 0), "size": 0.7},
+        ],
         # Nose leg under the belly, main legs under the two nacelles.  The sole
         # clears the small container, which reaches down to y=-2.95.
         "gear": [(0.0, -1.6, -7.6), (-9.4, -1.33, 9.8), (9.4, -1.33, 9.8)],
@@ -30,6 +37,16 @@ LAYOUTS: dict[str, dict] = {
         "containers": [_berth((0.0, -1.15, 1.0), SMALL_BOX, DOWN, -1.75)],
     },
     "miner": {
+        # The three tool pedestals of build_ships.miner.
+        "utility": [
+            {"at": (11.22, 4.575, -47.08), "size": 2.5, "built": True},
+            {"at": (-11.22, 4.575, -47.08), "size": 2.5, "built": True},
+            {"at": (0.0, 6.11, -33.88), "size": 2.5, "built": True},
+        ],
+        "decoys": [
+            {"at": (5.2, 5.12, 29.5), "out": (0, 1, 0), "size": 1.2},
+            {"at": (-5.2, 5.12, 29.5), "out": (0, 1, 0), "size": 1.2},
+        ],
         "drones": [
             {"kind": "mine", "at": (0.0, -0.9, -33.2), "out": (0, 0, -1)},
             {"kind": "mine", "at": (0.0, 2.7, -33.2), "out": (0, 0, -1)},
@@ -39,6 +56,16 @@ LAYOUTS: dict[str, dict] = {
         "capsules": [_capsule("medium", (x, 4.3, 4.0), 5.5) for x in (-3.2, 3.2)],
     },
     "hauler": {
+        "utility": [
+            {"at": (8.8, 10.6, 9.0), "size": 3.6},
+            {"at": (-8.8, 10.6, 9.0), "size": 3.6},
+        ],
+        "decoys": [
+            {"at": (14.06, -0.25, 56.0), "out": (1, 0, 0), "size": 2.0},
+            {"at": (-14.06, -0.25, 56.0), "out": (-1, 0, 0), "size": 2.0},
+            {"at": (15.25, -1.25, -43.5), "out": (1, 0, 0), "size": 2.0},
+            {"at": (-15.25, -1.25, -43.5), "out": (-1, 0, 0), "size": 2.0},
+        ],
         "drones": [
             {"kind": "grab", "at": (-14.0, 3.2, 59.5), "out": (-1, 0, 0)},
             {"kind": "grab", "at": (14.0, 3.2, 59.5), "out": (1, 0, 0)},
@@ -50,6 +77,18 @@ LAYOUTS: dict[str, dict] = {
         "capsules": [_capsule("large", (x, 12.15, -51.0), 13.2) for x in (-9.6, 9.6)],
     },
     "werft": {
+        "utility": [
+            {"at": (2.4, 8.95, 35.0), "size": 3.6},
+            {"at": (-2.4, 8.95, 35.0), "size": 3.6},
+            {"at": (3.2, 8.95, 59.0), "size": 3.6},
+            {"at": (-3.2, 8.95, 59.0), "size": 3.6},
+        ],
+        "decoys": [
+            {"at": (29.0, 0.0, 32.5), "out": (1, 0, 0), "size": 2.0},
+            {"at": (-29.0, 0.0, 32.5), "out": (-1, 0, 0), "size": 2.0},
+            {"at": (29.06, 1.5, -26.5), "out": (1, 0, 0), "size": 2.0},
+            {"at": (-29.06, 1.5, -26.5), "out": (-1, 0, 0), "size": 2.0},
+        ],
         "drones": [
             {"kind": "mend", "at": (-29.0, -6.0, 12.0), "out": (-1, 0, 0)},
             {"kind": "mend", "at": (29.0, -6.0, 12.0), "out": (1, 0, 0)},

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.19.kuestenspeer.blend",
-    "sha256": "60dd530ca225f8648e5b885e64d66db03f5caa728c0c76d784836adde93197b6"
+    "sha256": "0c737377d8da43a38445b1a582f6f6eeec590c9c40ffccd0ae9d53a5b07f16c4"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 3916,
+      "triangles": 4084,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 3032,
+      "triangles": 3034,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 1282,
+      "triangles": 1284,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -77,18 +77,18 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.19.kuestenspeer.lod0.glb",
-      "bytes": 537396,
-      "sha256": "a0505ed2497b8b10e3513eb6a4c9cb9a7446be75448917b067cf14126ed18d72"
+      "bytes": 560580,
+      "sha256": "160e309894d9ddc5e20fa25851dc3a310e68435ddda0543347d89ee852ff5c7a"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.19.kuestenspeer.lod1.glb",
-      "bytes": 417704,
-      "sha256": "1937a357d2e5321d57dd2da04b27d6b6b5c97e656eba223c663033f75c98e48f"
+      "bytes": 417980,
+      "sha256": "9724521a6568bb1e1467e6b26e0eb3b17c22bd89e98865b2bbdd0c9ed23d9cb7"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.19.kuestenspeer.lod2.glb",
-      "bytes": 180956,
-      "sha256": "f8c338a7761b1ba1fce9b89ad8a91f577acd152c417b6518216b0516a03fa6c6"
+      "bytes": 181232,
+      "sha256": "671c6bbe6ad56d51d19bf0dfc3d9cc985e48b5eb4710e3e47bee923d762f3926"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.19.kuestenspeer_collision.glb",
@@ -98,20 +98,20 @@
   ],
   "previews": [
     {
-      "path": "assets/previews/fleet_v3/ship.concept.19.kuestenspeer.three_quarter.png",
-      "sha256": "3824c633a60ff3c9eea39aa4b7d6ebe496f0b60e5e5838af59ad78fd88d720dd"
-    },
-    {
       "path": "assets/previews/fleet_v3/ship.concept.19.kuestenspeer.chase.png",
       "sha256": "1056c623daaa890f59940e23eff4264170841884c56a1260e68b9b2344e12db9"
     },
     {
-      "path": "assets/previews/fleet_v3/ship.concept.19.kuestenspeer.top.png",
-      "sha256": "95a2a4a5c3afe410a72e6f4846048949f653a56c2fcbc8c1034ec538f8273fcd"
-    },
-    {
       "path": "assets/previews/fleet_v3/ship.concept.19.kuestenspeer.side.png",
       "sha256": "9246ef569fe17375c41934fb67d21ad5cf0777876f4a06d166c7118866aa19b3"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.19.kuestenspeer.three_quarter.png",
+      "sha256": "3824c633a60ff3c9eea39aa4b7d6ebe496f0b60e5e5838af59ad78fd88d720dd"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.19.kuestenspeer.top.png",
+      "sha256": "95a2a4a5c3afe410a72e6f4846048949f653a56c2fcbc8c1034ec538f8273fcd"
     }
   ],
   "verification": {

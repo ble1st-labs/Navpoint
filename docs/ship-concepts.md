@@ -111,7 +111,7 @@ Kleine, schnelle Schiffe für Abfangen, Aufklärung und kurze Angriffe. Wenig Ca
 
 - **Rolle:** Schneller Abfangjäger.
 - **Funktion:** Geringe Masse und auf Vortrieb konzentrierte Energie unterstützen schnelle Abfangmanöver. Die beiden vorhandenen `fixed_pulse` bilden die gesamte Bewaffnung.
-- **Hardpoints:** `2F · 0T · 0M · 0U`; beide F sind Primärwaffen.
+- **Hardpoints:** `2F · 0T · 0M · 1U`; beide F sind Primärwaffen, der eine U-Platz ist frei für Ausrüstung.
 
 ### 06 – Spähpfeil
 
@@ -231,7 +231,7 @@ Ausdrückliche **Glaskannen**: sehr hohe Schadensspitzen gegen sehr niedrige Hul
 
 - **Rolle:** Kombinierte Energie- und Raketen-Glaskanne.
 - **Funktion:** Vier schwere feste Energiewaffen und zwei Raketenstarter erzeugen extreme Schadensspitzen. Die hohe Ladeenergie konkurriert mit dem Antrieb um den sehr kleinen Capacitor; jeder Treffer ist kritisch.
-- **Hardpoints:** `4F · 1T · 2M · 0U`; F und M sind Primärwaffen, der einzige T bietet minimale Punktverteidigung.
+- **Hardpoints:** `4F · 1T · 2M · 1U`; F und M sind Primärwaffen, der einzige T bietet minimale Punktverteidigung, der eine U-Platz ist frei für Ausrüstung.
 
 ### 22 – Salve
 

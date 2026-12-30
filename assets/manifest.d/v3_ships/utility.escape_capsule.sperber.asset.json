@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/escape_capsules/utility.escape_capsule.sperber.blend",
-    "sha256": "8da9885f1d445c3a4dd972963b2a34ab035d336aab9f25a702c845604f691576"
+    "sha256": "3d50da0bc0b135112a3e221f32fc7fa4fc3d95820d24d0ee6411d8f01012c33f"
   },
   "simulation_refs": [],
   "license": {
@@ -88,25 +88,25 @@
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.sperber_collision.glb",
       "bytes": 1588,
-      "sha256": "be6b4194e9799dcfa12ffb38ea4100b7da458ede305260d5fbddd520715aeda6"
+      "sha256": "84fd08902f1e8f6a51695e383fbf60e56b5ccc49f305d0f970873a561e3d63eb"
     }
   ],
   "previews": [
-    {
-      "path": "assets/previews/escape_capsules/utility.escape_capsule.sperber.three_quarter.png",
-      "sha256": "4f15421d86a15c2e7304b61cfd2d33b60ee3eaedcd43020d9eb35350a0246abd"
-    },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.sperber.chase.png",
       "sha256": "7b0a9a171698b236b3dcf90d020db2fc9e6eb4b98edac64ae5f7939e7c944e58"
     },
     {
-      "path": "assets/previews/escape_capsules/utility.escape_capsule.sperber.top.png",
-      "sha256": "cef0dfe8a6fd477aa6ad9d717a2ef388c18b76ef86ead5c2b535ea3bfa1d3764"
-    },
-    {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.sperber.side.png",
       "sha256": "9b3c9f4ca5b76377b59f2efe23263bd2262a09ad34aa56a7292e2d13d1e8862e"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.sperber.three_quarter.png",
+      "sha256": "4f15421d86a15c2e7304b61cfd2d33b60ee3eaedcd43020d9eb35350a0246abd"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.sperber.top.png",
+      "sha256": "cef0dfe8a6fd477aa6ad9d717a2ef388c18b76ef86ead5c2b535ea3bfa1d3764"
     }
   ],
   "verification": {

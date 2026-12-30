@@ -38,7 +38,7 @@ TRIM_UNITS = 12.0  # world units covered by one repeat of the trim texture
 TRIM_PATH = ROOT / "assets" / "runtime" / "v3" / "np_trim_basecolor.png"
 GENERATOR = "scripts/blender/v3/build_ships.py"
 
-BASE_PAINT = {"hull": "#C3C7C4", "second": "#68737F", "dark": "#2B323A", "glass": "#1D5474", "ore": "#8A6247", "canopy": "#2FA4E7", "warn": "#E0B23A"}
+BASE_PAINT = {"hull": "#C3C7C4", "second": "#68737F", "dark": "#2B323A", "glass": "#1D5474", "ore": "#8A6247", "canopy": "#2FA4E7", "warn": "#E0B23A", "flare": "#E2552B"}
 
 
 def linear(hex_color):
@@ -388,7 +388,8 @@ def miner(s: Ship):
                "accent")
         s.box("ArmStripe", (cx, 4.36, -27.0), (2.2, 0.18, 24.0), "accent")
         s.cyl("Emitter", (side * 11.2, 1.2, -50.2), 0.9, 2.0, "dark", radius_top=0.55)
-        s.cyl("ToolSocket", (side * 11.22, 3.9, -47.08), 1.3, 1.35, "dark", axis="Y", segments=8)
+        # Square like every utility socket (ships/common.utility_socket).
+        s.box("UtilitySocket", (side * 11.22, 3.9, -47.08), (2.5, 1.35, 2.5), "warn")
         for z in (-27.0, -8.0, 24.0):
             s.box("Strut", (side * 7.6, 0.6, z), (3.0, 1.8, 3.2), "dark")
         # Ore silos with hazard bands.
@@ -411,7 +412,8 @@ def miner(s: Ship):
     for x in (-6.3, 6.3):
         s.box("MawPost", (x, 0.9, -33.4), (0.36, 6.8, 0.7), "accent")
     s.box("Gantry", (0.0, 5.3, -33.6), (16.0, 1.3, 2.6), "second")
-    s.cyl("GantrySocket", (0.0, 6.03, -33.88), 1.3, 0.16, "dark", axis="Y", segments=8)
+    s.box("UtilitySocket", (0.0, 6.03, -33.88), (2.5, 0.16, 2.5), "warn")
+    s.box("UtilityBed", (0.0, 6.07, -33.88), (1.8, 0.16, 1.8), "dark")
     # A small ship: one glazed, framed cockpit instead of a bridge deck.
     s.loft("CockpitBase", [(-16.0, 1.6, 5.3, 5.8, 0.15), (-14.0, 2.8, 5.3, 6.3, 0.3), (-8.0, 2.8, 5.3, 6.3, 0.3),
                            (-6.6, 2.0, 5.3, 6.0, 0.2)], "dark")

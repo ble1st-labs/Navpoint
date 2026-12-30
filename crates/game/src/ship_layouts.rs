@@ -73,6 +73,15 @@ pub(crate) struct CapsuleBerth {
     pub(crate) out: Vec3,
 }
 
+/// One fixed decoy launcher; `decoys.rs` ejects from it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct DecoyLauncher {
+    /// Middle of the face with the tube mouths.
+    pub(crate) mouth: Vec3,
+    /// Axis unit vector the decoys leave along.
+    pub(crate) out: Vec3,
+}
+
 /// A cockpit that leaves the ship as its escape capsule: a model of its own
 /// which completes the hull.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -124,6 +133,7 @@ pub(crate) struct ShipLayout {
     /// `escape_capsules.rs` knows itself).
     pub(crate) capsules: &'static [CapsuleBerth],
     pub(crate) cockpit: Option<Cockpit>,
+    pub(crate) decoys: &'static [DecoyLauncher],
     /// `None` for the four ships whose thrusters `rcs.rs` lists itself.
     pub(crate) rcs: Option<Rcs>,
     pub(crate) mains: &'static [Vec3],

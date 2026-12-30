@@ -14,6 +14,13 @@ INNER, OUTER, POD_X = (1.5, -1.7, -22.0), (3.4, -0.5, -14.5), 4.9
 SMALL_BOX = (4.0, 3.6, 8.0)
 
 LAYOUT = {
+    "utility": [
+        {"at": (0.0, 3.4, 5.0), "size": 2.2},
+    ],
+    "decoys": [
+        {"at": (6.25, 0.0, 13.0), "out": (1, 0, 0), "size": 1.2},
+        {"at": (-6.25, 0.0, 13.0), "out": (-1, 0, 0), "size": 1.2},
+    ],
     "turrets": [(0.0, 3.4, -1.5)],
     "fixed": [(side * x, y, z) for x, y, z in (OUTER, INNER) for side in (-1, 1)],
     "missiles": [(-POD_X, 0.1, 9.0), (POD_X, 0.1, 9.0)],

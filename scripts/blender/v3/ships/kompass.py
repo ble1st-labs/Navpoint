@@ -20,6 +20,13 @@ BERTHS = tuple(tuple(berth) for berth in RIG["berths"])
 POD_X = 10.8
 
 LAYOUT = {
+    "utility": [
+        {"at": (0.0, 3.0, 6.5), "size": 1.2},
+    ],
+    "decoys": [
+        {"at": (5.6, 3.0, 7.5), "out": (0, 1, 0), "size": 0.7},
+        {"at": (-5.6, 3.0, 7.5), "out": (0, 1, 0), "size": 0.7},
+    ],
     "turrets": [(0.0, DECK, 1.4)],
     # Every second socket is left out of the far model (triangle budget).
     "projectors": [{**p, "at": tuple(p["at"]), "facing": tuple(p["facing"]), "near": i % 2 == 1}

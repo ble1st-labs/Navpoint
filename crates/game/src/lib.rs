@@ -4,6 +4,7 @@ mod cargo_containers;
 mod cargo_panel;
 mod combat_beams;
 mod controls;
+mod decoys;
 mod docks;
 mod drones;
 mod escape_capsules;
