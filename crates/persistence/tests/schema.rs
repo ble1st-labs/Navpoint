@@ -103,8 +103,8 @@ fn migrations_cover_all_documented_tables_and_keep_future_tables_empty() {
     let content = Connection::open(&paths.content).expect("content connection");
     for (table, expected) in [
         ("resources", 3),
-        ("module_definitions", 23),
-        ("weapon_definitions", 2),
+        ("module_definitions", 177),
+        ("weapon_definitions", 156),
         ("flight_profiles", 4),
         ("engine_profiles", 4),
         ("ship_classes", 4),

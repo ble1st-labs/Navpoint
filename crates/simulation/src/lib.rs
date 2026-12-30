@@ -30,7 +30,9 @@ pub mod station_turrets;
 pub mod terminal;
 pub mod tractor;
 pub mod turrets;
+pub mod weapon_catalog;
 pub mod weapon_geometry;
+pub mod weapons;
 
 pub use cargo::*;
 pub use collision::hull_spheres;
@@ -68,7 +70,9 @@ pub use station_turrets::*;
 pub use terminal::*;
 pub use tractor::*;
 pub use turrets::*;
+pub use weapon_catalog::*;
 pub use weapon_geometry::*;
+pub use weapons::*;
 
 use bevy_ecs::prelude::*;
 use bevy_math::{EulerRot, Quat, Vec3};
@@ -743,6 +747,7 @@ pub fn step(world: &mut World) {
         advance_ship_weapon_timers(world, *ship, config.fixed_delta_seconds);
         advance_ship_shield_timers(world, *ship, config.fixed_delta_seconds);
         equipment::advance_equipment(world, *ship, config.fixed_delta_seconds);
+        equipment::advance_ammo_fabrication(world, *ship, config.fixed_delta_seconds);
     }
     for station in &stations {
         advance_station_weapon_timers(world, *station, config.fixed_delta_seconds);

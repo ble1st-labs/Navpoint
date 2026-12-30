@@ -311,6 +311,7 @@ fn choose_target(
     blockers: &[StationFrame],
 ) -> Option<(Entity, Vec3)> {
     let definition = turret_hardpoint(mount);
+    let arc = definition.arc_for(turret_weapon(mount.size));
     let muzzle = station.world(turret_muzzle(mount));
     let heading = Heading::new(station.yaw, 0.0);
     enemies
@@ -318,9 +319,7 @@ fn choose_target(
         .map(|ship| (ship, ship.position.distance(muzzle)))
         .filter(|&(ship, distance)| {
             let local = world_to_local_direction(ship.position - muzzle, heading);
-            definition
-                .firing_arc
-                .contains_local_direction(ship_to_hardpoint_direction(local, definition), distance)
+            arc.contains_local_direction(ship_to_hardpoint_direction(local, definition), distance)
                 && !blockers
                     .iter()
                     .any(|blocker| blocker.blocks(muzzle, ship.position))
@@ -429,12 +428,6 @@ pub(crate) fn step_station_turrets(
                 apply_allocated_charge(turret, weapon, energy);
             }
             shots.extend(solve_weapon(turret, &context).shot);
-        }
-        // With nobody left to fight the magazines are filled again.
-        if calm && let Some(installation) = world.get::<Installation>(entity) {
-            for (turret, mount) in turrets.0.iter_mut().zip(installation.kind.spec().turrets) {
-                turret.ammo = turret_weapon(mount.size).ammo_capacity;
-            }
         }
         world.entity_mut(entity).insert((turrets, grievances));
     }

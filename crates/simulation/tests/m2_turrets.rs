@@ -8,6 +8,13 @@ static ZERO_ENGINE: EngineDefinition = EngineDefinition {
     maneuver_demand: 0.0,
 };
 
+/// The fixed pulse with the reach of the test mounts: the reach of a shot is
+/// the weapon's, not the mount's.
+static SHORT_PULSE: WeaponDefinition = WeaponDefinition {
+    range: 100.0,
+    ..FIXED_PULSE_WEAPON
+};
+
 static VERTICAL_TEST_HARDPOINT: HardpointDefinition = HardpointDefinition {
     id: "vertical_test",
     hardpoint_type: HardpointType::FixedForward,
@@ -101,6 +108,8 @@ static NO_CHARGE_TEST_WEAPON: WeaponDefinition = WeaponDefinition {
     rotating: false,
     charge_energy: 0.0,
     shot_energy: 0.0,
+    range: 100.0,
+    ..WeaponDefinition::PLAIN
 };
 
 static WEAPON_TEST_CLASS: ShipClassDefinition = ShipClassDefinition {
@@ -394,9 +403,12 @@ fn fixed_weapon_fires_once_with_muzzle_distance_and_no_second_energy_draw() {
     step(&mut world);
 
     assert_eq!(fire_count(&world), 1);
-    assert_eq!(world.get::<ShipState>(target).unwrap().hull, 88.0);
+    // Energy damage does 80 % against a bare hull.
+    let dealt = 12.0 * DamageType::Energy.hull_factor();
+    assert_eq!(world.get::<ShipState>(target).unwrap().hull, 100.0 - dealt);
     let inventory = world.get::<ModuleInventory>(player).unwrap();
-    assert_eq!(inventory.hardpoints[0].ammo, 119);
+    // An energy weapon has no magazine to draw from.
+    assert_eq!(inventory.hardpoints[0].ammo, 0);
     assert_eq!(inventory.hardpoints[0].charge, 0.0);
     assert_eq!(inventory.hardpoints[0].cooldown_remaining, 0.35);
     // Zero-generation fixture: the full stored charge pays once, and firing
@@ -409,11 +421,10 @@ fn fixed_weapon_fires_once_with_muzzle_distance_and_no_second_energy_draw() {
     assert!(events.iter().any(|event| matches!(
         event,
         CombatEvent::HullDamaged {
-            requested_damage: 12.0,
-            applied_damage: 12.0,
-            hull_remaining: 88.0,
+            requested_damage,
+            hull_remaining,
             ..
-        }
+        } if *requested_damage == dealt && *hull_remaining == 100.0 - dealt
     )));
 }
 
@@ -438,8 +449,12 @@ fn fixed_range_boundaries_are_inclusive_and_just_outside_is_blocked() {
         step(&mut world);
         assert_eq!(fire_count(&world), expected_shots, "distance {distance}");
         assert_eq!(
-            world.get::<ModuleInventory>(player).unwrap().hardpoints[0].ammo,
-            if expected_shots == 1 { 119 } else { 120 }
+            world.get::<ModuleInventory>(player).unwrap().hardpoints[0].cooldown_remaining,
+            if expected_shots == 1 {
+                FIXED_PULSE_WEAPON.cooldown_seconds
+            } else {
+                0.0
+            }
         );
     }
 
@@ -667,7 +682,6 @@ fn every_basic_gate_blocks_without_ammo_damage_or_cooldown_reset() {
         (true, true, false, true, 8.0, 120, 0.0),
         (true, true, true, false, 8.0, 120, 0.0),
         (true, true, true, true, 0.0, 120, 0.0),
-        (true, true, true, true, 8.0, 0, 0.0),
         (true, true, true, true, 8.0, 120, 1.0),
     ] {
         let (mut world, sector) = weapon_sector();
@@ -701,6 +715,37 @@ fn every_basic_gate_blocks_without_ammo_damage_or_cooldown_reset() {
         } else {
             assert_eq!(hardpoint.cooldown_remaining, 0.0);
         }
+    }
+}
+
+#[test]
+fn an_empty_magazine_blocks_an_ammunition_weapon_only() {
+    for (module_id, expected) in [
+        ("module.autocannon.base.s", Some(FireBlockReason::NoAmmo)),
+        ("fixed_pulse_module", None),
+    ] {
+        let (world, sector) = weapon_sector();
+        let definition = &STANDARD_HARDPOINTS[0];
+        let weapon = MODULE_DEFINITIONS
+            .iter()
+            .find(|module| module.id == module_id)
+            .and_then(|module| module.weapon)
+            .unwrap();
+        let muzzle = muzzle_world_position(Vec3::ZERO, Heading::new(0.0, 0.0), definition);
+        let mut state = direct_state(definition, weapon, sector.npcs[0]);
+        state.ammo = 0;
+        let context = direct_context(
+            sector.player,
+            sector.npcs[0],
+            definition,
+            weapon,
+            muzzle + Vec3::NEG_Z * 50.0,
+            FIXED_DELTA_SECONDS,
+        );
+        assert_eq!(solve_weapon(&mut state, &context).blocked, expected);
+        assert_eq!(state.cooldown_remaining > 0.0, expected.is_none());
+        assert_eq!(state.ammo, 0);
+        assert!(world.get::<ShipState>(sector.npcs[0]).is_some());
     }
 }
 
@@ -762,7 +807,11 @@ fn simultaneous_volley_applies_fixed_damage_once_per_target() {
     assert_eq!(fire_count(&world), 2);
     // 12 + 12 is aggregated into one hull mutation, not two independent
     // clamp/damage transactions.
-    assert_eq!(world.get::<ShipState>(target).unwrap().hull, 76.0);
+    let dealt = 12.0 * DamageType::Energy.hull_factor();
+    assert_eq!(
+        world.get::<ShipState>(target).unwrap().hull,
+        100.0 - (dealt + dealt)
+    );
     assert_eq!(
         world
             .resource::<CombatEvents>()
@@ -835,12 +884,12 @@ fn pure_vertical_boundaries_and_muzzle_offset_are_inclusive_in_the_solver() {
     let definition = &VERTICAL_TEST_HARDPOINT;
     let muzzle = muzzle_world_position(Vec3::ZERO, Heading::new(0.0, 0.0), definition);
     for (distance, expected) in [(10.0, true), (100.0, true), (9.99, false), (100.01, false)] {
-        let mut state = direct_state(definition, &FIXED_PULSE_WEAPON, target);
+        let mut state = direct_state(definition, &SHORT_PULSE, target);
         let context = direct_context(
             owner,
             target,
             definition,
-            &FIXED_PULSE_WEAPON,
+            &SHORT_PULSE,
             muzzle + Vec3::Y * distance,
             0.0,
         );
@@ -853,23 +902,23 @@ fn pure_vertical_boundaries_and_muzzle_offset_are_inclusive_in_the_solver() {
     }
     // Exact -Y is also a pole, and a meaningful angle outside the pitch arc
     // remains blocked rather than being hidden by a 2D projection.
-    let mut state = direct_state(definition, &FIXED_PULSE_WEAPON, target);
+    let mut state = direct_state(definition, &SHORT_PULSE, target);
     let context = direct_context(
         owner,
         target,
         definition,
-        &FIXED_PULSE_WEAPON,
+        &SHORT_PULSE,
         muzzle + Vec3::NEG_Y * 10.0,
         0.0,
     );
     assert!(solve_weapon(&mut state, &context).shot.is_some());
-    let mut state = direct_state(definition, &FIXED_PULSE_WEAPON, target);
+    let mut state = direct_state(definition, &SHORT_PULSE, target);
     let outside = direction_from_local_yaw_pitch(0.0, core::f32::consts::FRAC_PI_2 + 0.01);
     let context = direct_context(
         owner,
         target,
         definition,
-        &FIXED_PULSE_WEAPON,
+        &SHORT_PULSE,
         muzzle + outside * 10.0,
         0.0,
     );
@@ -909,8 +958,8 @@ fn independent_mount_arcs_are_not_replaced_by_a_ship_wide_check() {
         Some(FireBlockReason::OutsideArc)
     );
     assert!(solve_weapon(&mut wide, &wide_context).shot.is_some());
-    assert_eq!(narrow.ammo, 120);
-    assert_eq!(wide.ammo, 119);
+    assert_eq!(narrow.cooldown_remaining, 0.0);
+    assert_eq!(wide.cooldown_remaining, FIXED_PULSE_WEAPON.cooldown_seconds);
     assert!(world.get::<ModuleInventory>(owner).is_some());
 }
 
@@ -1051,7 +1100,7 @@ fn charge_and_cooldown_boundaries_do_not_duplicate_shots() {
     assert_eq!(fire_count(&world), 2);
     assert_eq!(
         world.get::<ModuleInventory>(player).unwrap().hardpoints[0].ammo,
-        118
+        0
     );
 }
 
@@ -1182,6 +1231,7 @@ fn overkill_damage_is_clamped_at_zero_and_reported_once() {
     set_mount(&mut world, player, 0, Some(target), true, true, true, 8.0);
     step(&mut world);
     assert_eq!(world.get::<ShipState>(target).unwrap().hull, 0.0);
+    let dealt = 12.0 * DamageType::Energy.hull_factor();
     assert!(
         world
             .resource::<CombatEvents>()
@@ -1190,11 +1240,11 @@ fn overkill_damage_is_clamped_at_zero_and_reported_once() {
             .any(|event| matches!(
                 event,
                 CombatEvent::HullDamaged {
-                    requested_damage: 12.0,
+                    requested_damage,
                     applied_damage: 5.0,
                     hull_remaining: 0.0,
                     ..
-                }
+                } if *requested_damage == dealt
             ))
     );
 }

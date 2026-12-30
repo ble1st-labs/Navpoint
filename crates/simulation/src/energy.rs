@@ -479,17 +479,20 @@ pub fn ship_consumer_requests_with_delta(
         for module in &inventory.modules {
             // Ship weapons/defense use the same charge-only policy as station
             // defense.  Their nameplate continuous demand must not be added a
-            // second time alongside a hardpoint charge request (or become an
-            // inconsistent idle draw when no target is present).
-            if module.active
-                && !module.definition.is_weapon()
-                && module.definition.energy_demand > 0.0
-            {
+            // second time alongside a hardpoint charge request; only the idle
+            // demand a weapon declares (point defense, defense pulse, mining
+            // beams) is drawn on top.
+            let demand = match module.definition.weapon {
+                Some(weapon) => weapon.idle_demand,
+                None if module.definition.is_weapon() => 0.0,
+                None => module.definition.energy_demand,
+            };
+            if module.active && demand > 0.0 {
                 requests.push(EnergyConsumerRequest::new(
                     ConsumerId::Module(module.instance_id),
                     module.definition.priority(),
                     module.definition.definition_order,
-                    module.definition.energy_demand,
+                    demand,
                 ));
             }
         }

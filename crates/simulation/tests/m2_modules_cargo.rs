@@ -167,9 +167,11 @@ fn hardpoint_type_size_weapon_compatibility_and_occupancy_are_checked() {
         Err(ModuleError::Occupied)
     );
     unmount_module(&mut world, player, id).unwrap();
+    // Ship mounts take every weapon of their kind: a turret weapon fails on
+    // the fixed mount because of the mount, not because of a weapon list.
     assert_eq!(
         mount_module_at(&mut world, player, &TURRET_WEAPON_MODULE, 1),
-        Err(ModuleError::IncompatibleWeapon)
+        Err(ModuleError::IncompatibleHardpoint)
     );
 
     let turret_id = module_id(&world, player, "turret_pulse_module");

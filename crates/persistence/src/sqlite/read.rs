@@ -1097,6 +1097,11 @@ fn decode_command(
                 ship_id,
             })
         }
+        "swap_weapon" => Ok(CommandState::SwapWeapon {
+            ship_id: ship()?,
+            definition_id: columns.definition.clone(),
+            slot: slot()?,
+        }),
         "set_module_active" => {
             let ship_id = ship()?;
             Ok(CommandState::SetModuleActive {

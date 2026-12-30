@@ -155,7 +155,9 @@ fn weapon_and_station_follow_up_metadata_is_deterministic() {
     for weapon in [&FIXED_PULSE_WEAPON, &TURRET_PULSE_WEAPON] {
         assert!(weapon.charge_time_seconds > 0.0);
         assert!(weapon.cooldown_seconds > 0.0);
-        assert!(weapon.ammo_capacity > 0);
+        // Energy weapons have no ammunition.
+        assert_eq!(weapon.ammo_capacity, 0);
+        assert!(weapon.ammo.is_none());
         assert!(weapon.damage > 0.0);
         assert!(weapon.charge_energy > 0.0);
         assert_eq!(weapon.shot_energy, 0.0);
@@ -214,7 +216,7 @@ fn all_static_hardpoints_and_default_weapons_are_coherent() {
                 assert_eq!(weapon.rotating, hardpoint.is_rotating());
                 assert!(weapon.charge_time_seconds > 0.0);
                 assert!(weapon.cooldown_seconds > 0.0);
-                assert!(weapon.ammo_capacity > 0);
+                assert_eq!(weapon.ammo_capacity > 0, weapon.ammo.is_some());
                 assert!(weapon.damage > 0.0);
             }
         }

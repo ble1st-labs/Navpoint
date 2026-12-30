@@ -378,6 +378,16 @@ fn complex_world() -> (World, StableIdRegistry) {
             quantity: 2.0,
             direction: CargoTransferDirection::Load,
         }),
+        SimulationCommand::SwapWeapon {
+            ship: player,
+            hardpoint_index: 2,
+            definition: navpoint_simulation::weapon_module_for("weapon.autocannon_turret.ap.s"),
+        },
+        SimulationCommand::SwapWeapon {
+            ship: player,
+            hardpoint_index: 0,
+            definition: None,
+        },
     ];
     for command in commands {
         queue_command(&mut world, command);
@@ -500,7 +510,7 @@ fn complex_m2_roundtrip_preserves_all_required_runtime_state() {
         .resource::<navpoint_simulation::TestSector>()
         .clone();
     let queue_len = original.resource::<CommandQueue>().commands.len();
-    assert_eq!(queue_len, 17);
+    assert_eq!(queue_len, 19);
     let mut metadata = SaveMetadata::new(
         "save.slot.complex",
         "world.local",
@@ -551,7 +561,7 @@ fn complex_m2_roundtrip_preserves_all_required_runtime_state() {
         ),
         ("SELECT COUNT(*) FROM production_reservations", 1),
         ("SELECT COUNT(*) FROM pending_outputs", 1),
-        ("SELECT COUNT(*) FROM command_queue", 17),
+        ("SELECT COUNT(*) FROM command_queue", 19),
         ("SELECT COUNT(*) FROM energy_allocations", 6),
         ("SELECT COUNT(*) FROM rng_streams", 2),
         ("SELECT COUNT(*) FROM legacy_id_mappings", 30),
@@ -710,6 +720,22 @@ fn complex_m2_roundtrip_preserves_all_required_runtime_state() {
     assert!(matches!(
         loaded_queue.commands[16],
         SimulationCommand::CargoTransfer(_)
+    ));
+    assert!(matches!(
+        loaded_queue.commands[17],
+        SimulationCommand::SwapWeapon {
+            hardpoint_index: 2,
+            definition: Some(module),
+            ..
+        } if module.id == "module.autocannon_turret.ap.s"
+    ));
+    assert!(matches!(
+        loaded_queue.commands[18],
+        SimulationCommand::SwapWeapon {
+            hardpoint_index: 0,
+            definition: None,
+            ..
+        }
     ));
 
     let second_receipt = store

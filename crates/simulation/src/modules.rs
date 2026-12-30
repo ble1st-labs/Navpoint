@@ -288,6 +288,19 @@ impl ModuleInventory {
         self.next_instance_id
     }
 
+    /// Empty the magazine of a weapon: a weapon mounted during play starts
+    /// without rounds and fills them from material, see `equipment`.
+    pub(crate) fn empty_magazine(&mut self, instance_id: u64) {
+        if let Some(hardpoint) = self
+            .hardpoints
+            .iter_mut()
+            .find(|hardpoint| hardpoint.module_instance_id == Some(instance_id))
+        {
+            hardpoint.ammo = 0;
+            hardpoint.reload_progress = 0.0;
+        }
+    }
+
     pub fn module_mass(&self) -> f32 {
         self.modules.iter().map(ModuleInstance::mass).sum()
     }
@@ -665,7 +678,7 @@ impl ModuleInventory {
                 }
                 if definition
                     .weapon
-                    .is_some_and(|weapon| weapon.rotating != hardpoint_definition.is_rotating())
+                    .is_some_and(|weapon| !weapon.fits_mount(hardpoint_definition.is_rotating()))
                 {
                     return Err(ModuleError::IncompatibleHardpoint);
                 }

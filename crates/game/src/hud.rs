@@ -560,9 +560,12 @@ pub(crate) fn update_hud(
         });
         let active = module.is_some_and(|module| module.active);
         let required_charge = weapon.map_or(0.0, |weapon| weapon.required_charge_energy());
-        let ammo_capacity = weapon.map_or(0, |weapon| weapon.ammo_capacity);
+        let ammo = weapon.filter(|weapon| weapon.uses_ammo()).map_or_else(
+            || "-".to_string(),
+            |weapon| format!("{}/{}", hardpoint.ammo, weapon.ammo_capacity),
+        );
         hardpoint_text.push_str(&format!(
-            "HP{} {} A{} E{} T{} aim({:.1},{:.1},{:.1}) ch{:.1}/{:.1} cd{:.2} ammo{}/{} tgt{}\n",
+            "HP{} {} A{} E{} T{} aim({:.1},{:.1},{:.1}) ch{:.1}/{:.1} cd{:.2} ammo{} tgt{}\n",
             index,
             module_name,
             u8::from(active),
@@ -574,8 +577,7 @@ pub(crate) fn update_hud(
             hardpoint.charge,
             required_charge,
             hardpoint.cooldown_remaining,
-            hardpoint.ammo,
-            ammo_capacity,
+            ammo,
             if hardpoint.target.is_some_and(|t| installations.contains(t)) {
                 "ST".to_string()
             } else {

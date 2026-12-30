@@ -7,10 +7,13 @@ use rusqlite::Connection;
 
 use common::{paths, registered_world};
 
-/// Content hash of the databases written before `ship_stats` existed.  Saves pin
-/// it, so a changed value means that they no longer load.
+/// Content hash of a freshly seeded database; `ship_stats` stays outside of it.
+/// Saves pin the hash of the database they were written with.  An existing
+/// database is not seeded again, so it keeps its hash and its saves; before the
+/// weapon catalog a fresh one had
+/// `ad33f28552daad93610bbbfe731edb89589fce7f411f8e54d4ac0cddcf2f0dad`.
 const CONTENT_HASH_WITHOUT_SHIP_STATS: &str =
-    "ad33f28552daad93610bbbfe731edb89589fce7f411f8e54d4ac0cddcf2f0dad";
+    "61385d7301a007a1961e2778f56274e3bbe3d09ca5be3d8999b75dc243785def";
 
 type Row = (String, String, String, Option<String>, f32, f32, f32);
 

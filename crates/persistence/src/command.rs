@@ -37,6 +37,11 @@ pub(crate) enum CommandState {
         ship_id: String,
         module: ModuleRef,
     },
+    SwapWeapon {
+        ship_id: String,
+        definition_id: Option<String>,
+        slot: SlotSnapshot,
+    },
     SetModuleActive {
         ship_id: String,
         module: ModuleRef,
@@ -127,6 +132,7 @@ impl CommandState {
             } => "cargo_transfer_before_station",
             Self::MountModule { .. } => "mount_module",
             Self::UnmountModule { .. } => "unmount_module",
+            Self::SwapWeapon { .. } => "swap_weapon",
             Self::SetModuleActive { .. } => "set_module_active",
             Self::AssignTarget { .. } => "assign_target",
             Self::SetWeaponEnabled { .. } => "set_weapon_enabled",
@@ -194,6 +200,24 @@ pub(crate) fn capture_command(
             ship_id: ids.require_entity(ship)?,
             module: ship_module(ids, ship, instance_id)?,
         }),
+        SimulationCommand::SwapWeapon {
+            ship,
+            hardpoint_index,
+            definition,
+        } => {
+            if let Some(definition) = definition
+                && !std::ptr::eq(module_definition(definition.id)?, definition)
+            {
+                return Err(PersistenceError::InvalidState(
+                    "command module content mismatch".to_string(),
+                ));
+            }
+            Ok(CommandState::SwapWeapon {
+                ship_id: ids.require_entity(ship)?,
+                definition_id: definition.map(|definition| definition.id.to_string()),
+                slot: capture_hardpoint_slot(world, ids, ship, hardpoint_index)?,
+            })
+        }
         SimulationCommand::SetModuleActive {
             ship,
             instance_id,
@@ -504,6 +528,21 @@ pub(crate) fn restore_command(
                 instance_id: ship_module_local(ids, ship, module)?,
             })
         }
+        CommandState::SwapWeapon {
+            ship_id,
+            definition_id,
+            slot,
+        } => {
+            let ship = entity(ids, ship_id)?;
+            Ok(SimulationCommand::SwapWeapon {
+                ship,
+                hardpoint_index: restore_hardpoint_slot(world, ship, slot)?,
+                definition: definition_id
+                    .as_deref()
+                    .map(module_definition)
+                    .transpose()?,
+            })
+        }
         CommandState::SetModuleActive {
             ship_id,
             module,
@@ -746,6 +785,16 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
             put_str(&mut output, "mount_module");
             put_str(&mut output, ship_id);
             put_str(&mut output, definition_id);
+            put_slot(&mut output, slot);
+        }
+        CommandState::SwapWeapon {
+            ship_id,
+            definition_id,
+            slot,
+        } => {
+            put_str(&mut output, "swap_weapon");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, definition_id.as_deref().unwrap_or(""));
             put_slot(&mut output, slot);
         }
         CommandState::UnmountModule { ship_id, module } => {

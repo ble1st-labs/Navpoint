@@ -397,6 +397,7 @@ mod tests {
                 hardpoint_index: 0,
                 target: station,
                 weapon_id: "turret_pulse",
+                weapon: &navpoint_simulation::WeaponDefinition::PLAIN,
                 damage: 18.0,
                 muzzle_position: Vec3::ZERO,
                 direction: Vec3::X,

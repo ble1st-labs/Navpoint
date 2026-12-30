@@ -408,6 +408,8 @@ fn restore_ship_hardpoint(
         charge: snapshot.charge.get(),
         cooldown_remaining: snapshot.cooldown_remaining.get(),
         ammo: snapshot.ammo,
+        // Not saved yet: a half made ammunition batch starts over.
+        reload_progress: 0.0,
     })
 }
 

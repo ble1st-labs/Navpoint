@@ -378,7 +378,7 @@ fn preserved_commands_run_before_disarm_without_firing_on_sector_return() {
         target: Some(target),
     };
 
-    let ammo_before = {
+    {
         let world = app.world_mut();
         let muzzle = muzzle_world_position(
             position(world, player),
@@ -407,13 +407,11 @@ fn preserved_commands_run_before_disarm_without_firing_on_sector_return() {
         hardpoint.triggered = true;
         hardpoint.charge = FIXED_PULSE_WEAPON.required_charge_energy();
         hardpoint.cooldown_remaining = 0.0;
-        let ammo = hardpoint.ammo;
         world.entity_mut(player).insert(inventory);
         world
             .resource_mut::<navpoint_simulation::CommandQueue>()
             .push(preserved);
-        ammo
-    };
+    }
 
     request(&mut app, AppScreen::MainMenu);
     {
@@ -438,7 +436,7 @@ fn preserved_commands_run_before_disarm_without_firing_on_sector_return() {
     assert_eq!(hardpoint.target, Some(target));
     assert!(!hardpoint.enabled);
     assert!(!hardpoint.triggered);
-    assert_eq!(hardpoint.ammo, ammo_before);
+    assert_eq!(hardpoint.cooldown_remaining, 0.0);
     assert_eq!(app.world().get::<ShipState>(target).unwrap().hull, 100.0);
 }
 

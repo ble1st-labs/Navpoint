@@ -139,9 +139,14 @@ fn station_defense_reuses_charge_arc_rotation_and_damage_solver() {
 
     step(&mut world);
 
-    assert_eq!(world.get::<ShipState>(target).unwrap().hull, 82.0);
+    // Energy damage does 80 % against a bare hull.
+    assert_eq!(
+        world.get::<ShipState>(target).unwrap().hull,
+        100.0 - 18.0 * DamageType::Energy.hull_factor()
+    );
     let defense = world.get::<StationDefense>(station).unwrap();
-    assert_eq!(defense.ammo, 79);
+    // No magazine: an energy weapon.
+    assert_eq!(defense.ammo, 0);
     assert_eq!(defense.charge, 0.0);
     assert_eq!(
         defense.cooldown_remaining,
@@ -878,10 +883,16 @@ fn station_defense_rotation_is_finite_before_it_can_fire() {
     }
     step(&mut world);
     assert_eq!(
-        world.get::<StationDefense>(station).unwrap().ammo,
-        TURRET_PULSE_WEAPON.ammo_capacity - 1
+        world
+            .get::<StationDefense>(station)
+            .unwrap()
+            .cooldown_remaining,
+        TURRET_PULSE_WEAPON.cooldown_seconds
     );
-    assert_eq!(world.get::<ShipState>(target).unwrap().hull, 82.0);
+    assert_eq!(
+        world.get::<ShipState>(target).unwrap().hull,
+        100.0 - 18.0 * DamageType::Energy.hull_factor()
+    );
 }
 
 #[test]

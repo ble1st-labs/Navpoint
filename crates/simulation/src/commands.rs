@@ -8,7 +8,7 @@ use crate::coupling::{CouplingError, release_coupling, request_coupling};
 use crate::definitions::{CargoClassDefinition, ModuleDefinition, ModuleSlot};
 use crate::escape_pods::{EscapePodError, command_involves_ejected};
 use crate::modules::{ModuleError, ModuleInventory};
-use crate::state::{mount_module, set_module_active, unmount_module};
+use crate::state::{mount_module, set_module_active, swap_weapon, unmount_module};
 use crate::station_modules::{
     ProductionStartCommand, RepairRequestCommand, StationModuleError, cancel_repair,
     request_repair, set_production_enabled, set_station_module_active, start_production,
@@ -51,6 +51,12 @@ pub enum SimulationCommand {
         ship: Entity,
         definition: &'static ModuleDefinition,
         slot: ModuleSlot,
+    },
+    /// Exchange the weapon of a mount while docked; `None` removes it.
+    SwapWeapon {
+        ship: Entity,
+        hardpoint_index: usize,
+        definition: Option<&'static ModuleDefinition>,
     },
     UnmountModule {
         ship: Entity,
@@ -254,6 +260,8 @@ pub enum CommandSuccess {
     CargoTransferred(CargoTransferReceipt),
     ModuleMounted(u64),
     ModuleUnmounted(u64),
+    /// The instance on the mount after the exchange.
+    WeaponSwapped(Option<u64>),
     ModuleActivationChanged,
     TargetAssigned,
     WeaponEnableChanged,
@@ -582,6 +590,13 @@ pub fn execute_command(
                 .map(|module| CommandSuccess::ModuleUnmounted(module.instance_id))
                 .map_err(CommandError::from)
         }
+        SimulationCommand::SwapWeapon {
+            ship,
+            hardpoint_index,
+            definition,
+        } => swap_weapon(world, ship, hardpoint_index, definition)
+            .map(CommandSuccess::WeaponSwapped)
+            .map_err(CommandError::from),
         SimulationCommand::SetModuleActive {
             ship,
             instance_id,

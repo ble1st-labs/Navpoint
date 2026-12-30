@@ -32,18 +32,15 @@ pub(crate) struct HardpointAssets {
 }
 
 impl HardpointAssets {
+    /// The mesh follows the mount: launchers also sit on fixed mounts.
     fn module_assets(
         &self,
-        module: Option<&ModuleDefinition>,
         definition: &HardpointDefinition,
     ) -> (Handle<Mesh>, Handle<StandardMaterial>) {
         if definition.hardpoint_type == HardpointType::Utility {
             return (self.fixed_mesh.clone(), self.fixed_material.clone());
         }
-        let rotating = module
-            .and_then(|module| module.weapon)
-            .map_or_else(|| definition.is_rotating(), |weapon| weapon.rotating);
-        if rotating {
+        if definition.is_rotating() {
             (self.turret_mesh.clone(), self.turret_material.clone())
         } else {
             (self.fixed_mesh.clone(), self.fixed_material.clone())
@@ -333,7 +330,7 @@ fn spawn_view(
         mount_rest_rotation(definition)
     };
     let module_visible = module.is_some();
-    let (mesh, material) = assets.module_assets(module, definition);
+    let (mesh, material) = assets.module_assets(definition);
     // The visible module is also the aim pivot.  Keeping the rotation on the
     // mesh entity makes the fixed/rotating contract direct and avoids an extra
     // transform-only entity for every mount.
@@ -477,7 +474,7 @@ pub(crate) fn reconcile_hardpoint_views(
                 .entity(view.module_mesh)
                 .insert(visibility(module_visible));
         } else {
-            let (mesh, material) = assets.module_assets(snapshot.module, snapshot.definition);
+            let (mesh, material) = assets.module_assets(snapshot.definition);
             commands.entity(view.module_mesh).insert((
                 Mesh3d(mesh),
                 MeshMaterial3d(material),
@@ -636,7 +633,16 @@ pub(crate) fn draw_hardpoint_arcs(
             else {
                 continue;
             };
-            visit_arc_lines(position.0, *heading, definition, |start, end| {
+            // A mounted weapon brings its own reach.
+            let weapon = hardpoint
+                .module_instance_id
+                .and_then(|id| inventory.module(id))
+                .and_then(|module| module.definition.weapon);
+            let definition = weapon.map_or(*definition, |weapon| HardpointDefinition {
+                firing_arc: definition.arc_for(weapon),
+                ..*definition
+            });
+            visit_arc_lines(position.0, *heading, &definition, |start, end| {
                 gizmos.line(start, end, color);
             });
         }

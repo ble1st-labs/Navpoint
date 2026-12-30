@@ -78,6 +78,7 @@ fn a_fight_with_two_beacons_and_a_platform_is_saved() {
         hardpoint_index: 0,
         target,
         weapon_id: "turret_pulse",
+        weapon: &navpoint_simulation::WeaponDefinition::PLAIN,
         damage,
         muzzle_position: Vec3::ZERO,
         direction: Vec3::NEG_Z,

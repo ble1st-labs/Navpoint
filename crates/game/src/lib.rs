@@ -933,8 +933,12 @@ mod tests {
             .resource::<navpoint_simulation::TestSector>()
             .clone();
         let inventory = app.world().get::<ModuleInventory>(sector.player).unwrap();
-        assert_eq!(inventory.hardpoints[0].ammo, 119);
-        assert_eq!(app.world().get::<ShipState>(target).unwrap().hull, 88.0);
+        assert!(inventory.hardpoints[0].cooldown_remaining > 0.0);
+        // Energy damage does 80 % against a bare hull.
+        assert_eq!(
+            app.world().get::<ShipState>(target).unwrap().hull,
+            100.0 - 12.0 * navpoint_simulation::DamageType::Energy.hull_factor()
+        );
     }
 
     /// Regression: on the MENU-opening frame the Disarm request and the modal
@@ -967,12 +971,6 @@ mod tests {
         }
         let position_before = position(app.world(), player);
         let heading_before = *app.world().get::<Heading>(player).unwrap();
-        let ammo_before = app
-            .world()
-            .get::<ModuleInventory>(player)
-            .unwrap()
-            .hardpoints[0]
-            .ammo;
         let hull_before = app.world().get::<ShipState>(target).unwrap().hull;
 
         // Frame 2: release clicks the MENU button open; two fixed steps
@@ -983,10 +981,10 @@ mod tests {
         assert!(app.world().resource::<SettingsState>().open);
         assert_eq!(app.world().resource::<FixedStepCount>().0, 2);
         // The disarm commands executed before the weapons solved: no shot, no
-        // damage, ammunition untouched (CombatEvents are drained every
-        // Update, so ammo/hull are the persistent proof).
+        // damage, no cooldown (CombatEvents are drained every Update, so
+        // cooldown/hull are the persistent proof).
         let inventory = app.world().get::<ModuleInventory>(player).unwrap();
-        assert_eq!(inventory.hardpoints[0].ammo, ammo_before);
+        assert_eq!(inventory.hardpoints[0].cooldown_remaining, 0.0);
         assert_eq!(
             app.world().get::<ShipState>(target).unwrap().hull,
             hull_before

@@ -695,6 +695,15 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
                 columns.definition = Some(definition_id.clone());
                 set_slot(&mut columns, slot);
             }
+            CommandState::SwapWeapon {
+                ship_id,
+                definition_id,
+                slot,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = definition_id.clone();
+                set_slot(&mut columns, slot);
+            }
             CommandState::UnmountModule { ship_id, module } => {
                 columns.ship = Some(ship_id.clone());
                 columns.module = Some(module.stable_id.clone());

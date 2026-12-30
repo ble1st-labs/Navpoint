@@ -42,6 +42,7 @@ fn hit(world: &mut World, target: Entity, damage: f32) {
             hardpoint_index: 0,
             target,
             weapon_id: "turret_pulse",
+            weapon: &navpoint_simulation::WeaponDefinition::PLAIN,
             damage,
             muzzle_position: Vec3::ZERO,
             direction: Vec3::NEG_Z,
@@ -61,6 +62,22 @@ fn run(world: &mut World, seconds: f32) -> Vec<PendingShot> {
                 shots.push(shot);
             }
         }
+    }
+    shots
+}
+
+/// Run `seconds` and count the shots of ships.
+fn ship_shots(world: &mut World, seconds: f32) -> usize {
+    let mut shots = 0;
+    for _ in 0..(seconds * 60.0) as usize {
+        step(world);
+        shots += world
+            .resource_mut::<CombatEvents>()
+            .drain()
+            .filter(|event| {
+                matches!(event, CombatEvent::WeaponFired { shot } if shot.source == WeaponSource::Ship)
+            })
+            .count();
     }
     shots
 }
@@ -166,12 +183,13 @@ fn a_hit_station_turns_on_the_attacker_only() {
     assert_eq!(hostile.len(), 1);
     assert_eq!(hostile[0].1, DockKind::PlatformMedium);
     assert!(hostile_stations(&mut world, neutral).is_empty());
-    // The magazines are in use.
+    // Turrets fire energy weapons: there is no magazine to run out of.
     assert!(
-        turrets(&world, platform)
+        DockKind::PlatformMedium
+            .spec()
+            .turrets
             .iter()
-            .zip(DockKind::PlatformMedium.spec().turrets)
-            .any(|(t, m)| t.ammo < turret_weapon(m.size).ammo_capacity)
+            .all(|mount| !turret_weapon(mount.size).uses_ammo())
     );
 }
 
@@ -242,25 +260,13 @@ fn ship_guns_do_not_fire_through_a_station() {
     );
     let wall = station(&mut world, DockKind::PlatformHeavy, AT - Vec3::Z * 150.0);
     arm(&mut world, ship, target);
-    let ammo = |world: &World| {
-        world
-            .get::<ModuleInventory>(ship)
-            .unwrap()
-            .hardpoints
-            .iter()
-            .map(|h| h.ammo)
-            .sum::<u32>()
-    };
-    let full = ammo(&world);
-    run(&mut world, 3.0);
+    assert_eq!(ship_shots(&mut world, 3.0), 0);
     let untouched = durability(&world, target);
     assert_eq!(untouched, full_durability(&world, target));
-    assert_eq!(ammo(&world), full);
 
     world.get_mut::<Position>(wall).unwrap().0 = AT + Vec3::Z * 2_000.0;
-    run(&mut world, 3.0);
+    assert!(ship_shots(&mut world, 3.0) > 0);
     assert!(durability(&world, target) < untouched);
-    assert!(ammo(&world) < full);
 }
 
 /// Switch on and aim every weapon of `ship` at `target`.
@@ -298,7 +304,7 @@ fn ship_guns_damage_a_station_and_its_wreck_falls_silent() {
 }
 
 #[test]
-fn a_grievance_fades_and_the_magazines_are_refilled() {
+fn a_grievance_fades_and_the_turrets_fall_silent() {
     let mut world = game();
     let platform = station(&mut world, DockKind::PlatformLight, AT);
     let player = hold(&mut world, AT + Vec3::new(0.0, 100.0, 150.0));
@@ -309,7 +315,6 @@ fn a_grievance_fades_and_the_magazines_are_refilled() {
     assert!(!hostile_stations(&mut world, player).is_empty());
     run(&mut world, 2.0);
     assert!(hostile_stations(&mut world, player).is_empty());
-    assert_eq!(turrets(&world, platform)[0].ammo, 80);
     hold(&mut world, AT + Vec3::new(0.0, 100.0, 150.0));
     assert!(run(&mut world, 3.0).is_empty());
 }

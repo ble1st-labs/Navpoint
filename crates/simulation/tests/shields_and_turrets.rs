@@ -68,6 +68,7 @@ fn shield_absorbs_damage_overflows_to_hull_and_delays_regen_longer_on_collapse()
         hardpoint_index: 0,
         target,
         weapon_id: "fixed_pulse",
+        weapon: &navpoint_simulation::WeaponDefinition::PLAIN,
         damage: 60.0,
         muzzle_position: Vec3::ZERO,
         direction: Vec3::NEG_Z,

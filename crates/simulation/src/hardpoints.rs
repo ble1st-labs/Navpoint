@@ -32,6 +32,8 @@ pub struct HardpointInstance {
     pub charge: f32,
     pub cooldown_remaining: f32,
     pub ammo: u32,
+    /// Rounds of the next ammunition batch made so far while docked.
+    pub reload_progress: f32,
 }
 
 impl HardpointInstance {
@@ -47,6 +49,7 @@ impl HardpointInstance {
             charge: 0.0,
             cooldown_remaining: 0.0,
             ammo: 0,
+            reload_progress: 0.0,
         }
     }
 
@@ -80,6 +83,7 @@ impl HardpointInstance {
         self.charge = 0.0;
         self.cooldown_remaining = 0.0;
         self.ammo = 0;
+        self.reload_progress = 0.0;
     }
 
     pub fn install_weapon_state(
@@ -98,6 +102,7 @@ impl HardpointInstance {
         self.charge = 0.0;
         self.cooldown_remaining = 0.0;
         self.ammo = weapon.map_or(0, |weapon| weapon.ammo_capacity);
+        self.reload_progress = 0.0;
     }
 
     /// Angle between two local directions in radians.  This is a geometry

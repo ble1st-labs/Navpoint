@@ -14,6 +14,11 @@
 use bevy_math::Vec3;
 use core::ops::Deref;
 
+use crate::weapons::{
+    AmmoDefinition, DamageModifiers, DamageType, Delivery, WeaponEffect, WeaponFamily,
+    WeaponVariant,
+};
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ShipClassId {
     Standard,
@@ -420,12 +425,36 @@ pub fn direction_from_local_yaw_pitch(yaw: f32, pitch: f32) -> Vec3 {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct WeaponDefinition {
     pub id: &'static str,
+    pub family: WeaponFamily,
+    pub variant: WeaponVariant,
+    pub size: ModuleSize,
     pub charge_time_seconds: f32,
     pub cooldown_seconds: f32,
+    /// Rounds in a full magazine; `0` for a weapon without ammunition, which
+    /// never runs out.  Positive exactly when `ammo` is set.
     pub ammo_capacity: u32,
+    /// What the magazine is filled with; `None` for energy weapons.
+    pub ammo: Option<&'static AmmoDefinition>,
+    /// Damage of one shot, before the factors of damage type and variant.  A
+    /// burst or salvo counts as one shot.
     pub damage: f32,
+    /// `None` only for mining beams: no factor against shield or hull.
+    pub damage_type: Option<DamageType>,
+    pub modifiers: DamageModifiers,
+    /// Reach from the muzzle; replaces the `max_range` of the mount's arc.
+    /// For mine layers it is the trigger radius of the mine.
+    pub range: f32,
+    pub delivery: Delivery,
+    /// Rockets per salvo or pulses per burst, for behaviour and drawing.
+    pub projectiles: u8,
+    /// Radius of the explosion; `0` for a direct hit only.
+    pub blast_radius: f32,
+    pub effect: Option<WeaponEffect>,
+    /// Mined units per second of a mining beam, `0` otherwise.
+    pub mining_rate: f32,
     /// Whether this weapon requires a rotating external/turret mount.  Fixed
-    /// weapons use false and always fire along ship forward.
+    /// weapons use false and always fire along ship forward.  Launchers also
+    /// fit fixed mounts, see [`WeaponDefinition::fits_mount`].
     pub rotating: bool,
     /// Energy removed from the capacitor by the *charging* operation through
     /// the prioritized `EnergyState` allocation.  It is not drawn again at
@@ -436,9 +465,37 @@ pub struct WeaponDefinition {
     /// again.  The solver folds a nonzero value into the same prioritized
     /// stored-charge ledger rather than bypassing allocation at firing.
     pub shot_energy: f32,
+    /// Energy units per second the mounted weapon needs while active, on top
+    /// of charging.
+    pub idle_demand: f32,
 }
 
 impl WeaponDefinition {
+    /// Neutral values to build on; it reaches nowhere until `range` is set.
+    pub const PLAIN: Self = Self {
+        id: "",
+        family: WeaponFamily::PulseLaser,
+        variant: WeaponVariant::Base,
+        size: ModuleSize::Small,
+        charge_time_seconds: 0.0,
+        cooldown_seconds: 0.0,
+        ammo_capacity: 0,
+        ammo: None,
+        damage: 0.0,
+        damage_type: None,
+        modifiers: DamageModifiers::NEUTRAL,
+        range: 0.0,
+        delivery: Delivery::Instant,
+        projectiles: 1,
+        blast_radius: 0.0,
+        effect: None,
+        mining_rate: 0.0,
+        rotating: false,
+        charge_energy: 0.0,
+        shot_energy: 0.0,
+        idle_demand: 0.0,
+    };
+
     pub const fn charge_time(&self) -> f32 {
         self.charge_time_seconds
     }
@@ -458,8 +515,34 @@ impl WeaponDefinition {
         self.ammo_capacity
     }
 
+    /// Whether firing uses up a magazine.
+    pub const fn uses_ammo(&self) -> bool {
+        self.ammo_capacity > 0
+    }
+
     pub const fn is_rotating(&self) -> bool {
         self.rotating
+    }
+
+    /// Missile, torpedo and mine launchers go on every weapon mount, all other
+    /// weapons only on the kind they were built for.
+    pub const fn fits_mount(&self, rotating_mount: bool) -> bool {
+        self.family.is_launcher() || self.rotating == rotating_mount
+    }
+
+    /// Point defense only shoots projectiles, mines and drones.
+    pub const fn targets_ships(&self) -> bool {
+        !matches!(self.family, WeaponFamily::PointDefense)
+    }
+
+    /// Factor on damage that reaches a shield.
+    pub fn shield_multiplier(&self) -> f32 {
+        self.damage_type.map_or(1.0, DamageType::shield_factor) * self.modifiers.shield
+    }
+
+    /// Factor on damage that reaches a hull.
+    pub fn hull_multiplier(&self) -> f32 {
+        self.damage_type.map_or(1.0, DamageType::hull_factor) * self.modifiers.hull
     }
 }
 
@@ -504,6 +587,15 @@ impl HardpointDefinition {
         &self.firing_arc
     }
 
+    /// The arc this mount has with `weapon`: the angles and the minimum range
+    /// are the mount's, the reach is the weapon's.
+    pub const fn arc_for(&self, weapon: &WeaponDefinition) -> FiringArc {
+        FiringArc {
+            max_range: weapon.range,
+            ..self.firing_arc
+        }
+    }
+
     pub fn accepts(&self, module: &ModuleDefinition) -> bool {
         validate_hardpoint_rest(self).is_ok()
             && self.accepted_module_types.contains(&module.module_type)
@@ -518,7 +610,7 @@ impl HardpointDefinition {
             }
             && module
                 .weapon
-                .is_none_or(|weapon| weapon.rotating == self.is_rotating())
+                .is_none_or(|weapon| weapon.fits_mount(self.is_rotating()))
     }
 
     pub const fn is_rotating(&self) -> bool {
@@ -766,6 +858,8 @@ pub static GENERATOR_TYPES: &[ModuleType] = &[ModuleType::Generator];
 pub static CAPACITOR_TYPES: &[ModuleType] = &[ModuleType::Capacitor];
 pub static CARGO_TYPES: &[ModuleType] = &[ModuleType::Cargo];
 pub static WEAPON_TYPES: &[ModuleType] = &[ModuleType::Weapon];
+/// Turrets and defense mounts: point defense and defense pulse are `Defense`.
+pub static WEAPON_OR_DEFENSE_TYPES: &[ModuleType] = &[ModuleType::Weapon, ModuleType::Defense];
 pub static DEFENSE_TYPES: &[ModuleType] = &[ModuleType::Defense];
 pub static REPAIR_TYPES: &[ModuleType] = &[ModuleType::Repair];
 pub static PRODUCTION_TYPES: &[ModuleType] = &[ModuleType::Production];
@@ -788,48 +882,59 @@ pub static ALL_PULSE_WEAPON_IDS: &[&str] = &["fixed_pulse", "turret_pulse"];
 
 pub static FIXED_PULSE_WEAPON: WeaponDefinition = WeaponDefinition {
     id: "fixed_pulse",
+    size: ModuleSize::Small,
     charge_time_seconds: 0.75,
     cooldown_seconds: 0.35,
-    ammo_capacity: 120,
     damage: 12.0,
+    damage_type: Some(DamageType::Energy),
+    range: 500.0,
+    projectiles: 3,
     rotating: false,
     charge_energy: 8.0,
-    shot_energy: 0.0,
+    ..WeaponDefinition::PLAIN
 };
 
 pub static TURRET_PULSE_WEAPON: WeaponDefinition = WeaponDefinition {
     id: "turret_pulse",
+    size: ModuleSize::Small,
     charge_time_seconds: 1.1,
     cooldown_seconds: 0.55,
-    ammo_capacity: 80,
     damage: 18.0,
+    damage_type: Some(DamageType::Energy),
+    range: 500.0,
+    projectiles: 3,
     rotating: true,
     charge_energy: 12.0,
-    shot_energy: 0.0,
+    ..WeaponDefinition::PLAIN
 };
 
-/// Turret Pulse 1 in M and L, values from `docs/universal-loadouts.md`.  Only
-/// station turrets carry them so far.
+/// Turret Pulse 1 in M and L, values from `docs/universal-loadouts.md`.
 pub static TURRET_PULSE_M_WEAPON: WeaponDefinition = WeaponDefinition {
     id: "turret_pulse_m",
+    size: ModuleSize::Medium,
     charge_time_seconds: 1.25,
     cooldown_seconds: 0.6,
-    ammo_capacity: 70,
     damage: 32.0,
+    damage_type: Some(DamageType::Energy),
+    range: 650.0,
+    projectiles: 3,
     rotating: true,
     charge_energy: 22.0,
-    shot_energy: 0.0,
+    ..WeaponDefinition::PLAIN
 };
 
 pub static TURRET_PULSE_L_WEAPON: WeaponDefinition = WeaponDefinition {
     id: "turret_pulse_l",
+    size: ModuleSize::Large,
     charge_time_seconds: 1.45,
     cooldown_seconds: 0.7,
-    ammo_capacity: 60,
     damage: 52.0,
+    damage_type: Some(DamageType::Energy),
+    range: 800.0,
+    projectiles: 3,
     rotating: true,
     charge_energy: 36.0,
-    shot_energy: 0.0,
+    ..WeaponDefinition::PLAIN
 };
 
 pub static ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
@@ -1250,7 +1355,8 @@ pub static MINING_LASER_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: None,
 };
 
-pub static MODULE_DEFINITIONS: &[&ModuleDefinition] = &[
+/// The hand written modules; [`MODULE_DEFINITIONS`] adds the weapon catalog.
+pub(crate) const BASE_MODULE_DEFINITIONS: &[&ModuleDefinition] = &[
     &ENGINE_MODULE,
     &GENERATOR_MODULE,
     &CAPACITOR_MODULE,
@@ -1275,6 +1381,11 @@ pub static MODULE_DEFINITIONS: &[&ModuleDefinition] = &[
     &MINER_CARGO_MODULE,
     &MINING_LASER_MODULE,
 ];
+
+static ALL_MODULE_DEFINITIONS: [&ModuleDefinition; crate::weapon_catalog::MODULE_COUNT] =
+    crate::weapon_catalog::all_modules();
+/// Every module of the game.
+pub static MODULE_DEFINITIONS: &[&ModuleDefinition] = &ALL_MODULE_DEFINITIONS;
 
 pub static STANDARD_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     ModuleSlotDefinition {
@@ -1451,7 +1562,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
         local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: FIXED_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 0.0,
             max_range: 500.0,
@@ -1471,7 +1582,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
         local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: FIXED_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
             max_range: 450.0,
@@ -1489,9 +1600,9 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(0.0, 1.55, 6.0),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
-        accepted_module_types: WEAPON_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 400.0,
@@ -1514,7 +1625,7 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
         local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: FIXED_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 0.0,
             max_range: 550.0,
@@ -1532,9 +1643,9 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(0.0, 1.55, 6.0),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
-        accepted_module_types: WEAPON_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 425.0,
@@ -1555,9 +1666,9 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(0.0, 13.13, 23.4),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
-        accepted_module_types: DEFENSE_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: MEDIUM_LARGE,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
             max_range: 350.0,
@@ -1575,9 +1686,9 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(-15.5, 2.6, -52.0),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::NEG_X,
-        accepted_module_types: DEFENSE_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: MEDIUM_LARGE,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
             max_range: 350.0,
@@ -1595,9 +1706,9 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(15.5, 2.6, -52.0),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::X,
-        accepted_module_types: DEFENSE_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: MEDIUM_LARGE,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
             max_range: 350.0,
@@ -1620,9 +1731,9 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(0.0, 8.25, 20.9),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
-        accepted_module_types: WEAPON_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 400.0,
@@ -1700,9 +1811,9 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(0.0, 6.27, -23.1),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
-        accepted_module_types: WEAPON_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 400.0,

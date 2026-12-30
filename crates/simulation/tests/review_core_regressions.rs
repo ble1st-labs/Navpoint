@@ -39,6 +39,8 @@ static COOLDOWN_WEAPON: WeaponDefinition = WeaponDefinition {
     rotating: false,
     charge_energy: 0.0,
     shot_energy: 0.0,
+    range: 100.0,
+    ..WeaponDefinition::PLAIN
 };
 
 static COOLDOWN_HARDPOINTS: &[HardpointDefinition] = &[HardpointDefinition {
@@ -751,6 +753,7 @@ fn command_and_combat_drains_have_explicit_lossless_ownership() {
         hardpoint_index: 0,
         target,
         weapon_id: "long_run",
+        weapon: &navpoint_simulation::WeaponDefinition::PLAIN,
         damage: 1.0,
         muzzle_position: Vec3::ZERO,
         direction: Vec3::NEG_Z,

@@ -10,6 +10,7 @@ use bevy_ecs::prelude::*;
 
 use crate::cargo::{CargoHold, StationInventory};
 use crate::definitions::{ALLOY_CARGO, ORE_CARGO, ShipClassId};
+use crate::modules::ModuleInventory;
 use crate::shields::ShieldState;
 use crate::ship_stats::{SHIP_STATS, ShipSize};
 use crate::state::ShipState;
@@ -461,7 +462,7 @@ pub(crate) fn advance_equipment(world: &mut World, ship: Entity, dt: f32) {
     if docked && decoys < capacity {
         progress += DECOYS_PER_SECOND * dt;
         if progress >= 1.0 {
-            if take_materials(world, ship) {
+            if take_materials(world, ship, DECOY_ALLOY_COST, DECOY_ORE_COST) {
                 decoys += 1;
                 progress -= 1.0;
             } else {
@@ -488,17 +489,81 @@ pub(crate) fn advance_equipment(world: &mut World, ship: Entity, dt: f32) {
     }
 }
 
-/// Material für einen Täuschkörper abbuchen.
-fn take_materials(world: &mut World, ship: Entity) -> bool {
+/// Nachfertigung der Waffenmunition: angedockt füllt jede Fassung mit
+/// Munitionswaffe ihr Magazin paketweise aus Alloy und Erz, mit demselben
+/// Lagerzugriff wie die Täuschkörper.  Der Fortschritt zählt in Schuss und
+/// verfällt beim Abdocken.
+pub(crate) fn advance_ammo_fabrication(world: &mut World, ship: Entity, dt: f32) {
+    let docked = is_docked(world, ship);
+    let Some(inventory) = world.get::<ModuleInventory>(ship) else {
+        return;
+    };
+    let mounts = inventory
+        .hardpoints
+        .iter()
+        .enumerate()
+        .filter_map(|(index, hardpoint)| {
+            let weapon = hardpoint
+                .module_instance_id
+                .and_then(|id| inventory.module(id))
+                .and_then(|module| module.definition.weapon)?;
+            let ammo = weapon.ammo?;
+            Some((
+                index,
+                ammo,
+                weapon.ammo_capacity,
+                hardpoint.ammo,
+                hardpoint.reload_progress,
+            ))
+        })
+        .collect::<Vec<_>>();
+    for (index, ammo, capacity, mut rounds, before) in mounts {
+        let mut progress = before;
+        if docked && rounds < capacity {
+            let batch = ammo.pack_size.min(capacity - rounds);
+            progress += ammo.rounds_per_second * dt;
+            if progress + 1e-4 >= batch as f32 {
+                let packs = batch as f32 / ammo.pack_size as f32;
+                if take_materials(
+                    world,
+                    ship,
+                    ammo.alloy_per_pack * packs,
+                    ammo.ore_per_pack * packs,
+                ) {
+                    rounds += batch;
+                    progress = (progress - batch as f32).max(0.0);
+                } else {
+                    progress = 0.0;
+                }
+            }
+        }
+        if !docked || rounds >= capacity {
+            progress = 0.0;
+        }
+        if let Some(mut inventory) = world.get_mut::<ModuleInventory>(ship) {
+            // Unchanged values must not trigger change detection.
+            let hardpoint = &inventory.hardpoints[index];
+            if (rounds, progress) != (hardpoint.ammo, hardpoint.reload_progress) {
+                let hardpoint = &mut inventory.hardpoints[index];
+                hardpoint.ammo = rounds;
+                hardpoint.reload_progress = progress;
+            }
+        }
+    }
+}
+
+/// Material für eine Fertigung abbuchen: aus dem Lager der Station, sonst aus
+/// dem eigenen Frachtraum.
+fn take_materials(world: &mut World, ship: Entity, alloy_cost: f32, ore_cost: f32) -> bool {
     let take = |hold: &mut CargoHold| {
         // Toleranz für die Rundung vieler Zehntel.
-        let enough = hold.quantity(&ALLOY_CARGO) >= DECOY_ALLOY_COST - 1e-4
-            && hold.quantity(&ORE_CARGO) >= DECOY_ORE_COST - 1e-4;
+        let enough = hold.quantity(&ALLOY_CARGO) >= alloy_cost - 1e-4
+            && hold.quantity(&ORE_CARGO) >= ore_cost - 1e-4;
         if !enough {
             return false;
         }
-        let alloy = DECOY_ALLOY_COST.min(hold.quantity(&ALLOY_CARGO));
-        let ore = DECOY_ORE_COST.min(hold.quantity(&ORE_CARGO));
+        let alloy = alloy_cost.min(hold.quantity(&ALLOY_CARGO));
+        let ore = ore_cost.min(hold.quantity(&ORE_CARGO));
         hold.remove(&ALLOY_CARGO, alloy).is_ok() && hold.remove(&ORE_CARGO, ore).is_ok()
     };
     if let Some(station) = world.get::<DockedTo>(ship).map(|docked| docked.station)

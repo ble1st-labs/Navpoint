@@ -28,6 +28,7 @@ use crate::weapon_geometry::{
     aim_within_tolerance, angle_between, clamp_direction_to_arc, direction_occluded_by_self,
     energy_boundary_tolerance, range_within_arc, rotate_towards_in_arc, time_boundary_tolerance,
 };
+use crate::weapons::Delivery;
 use crate::{DockedTo, Heading, Position};
 
 /// Common mutable view used by the ship and station solvers.
@@ -158,6 +159,10 @@ pub struct PendingShot {
     pub hardpoint_index: usize,
     pub target: Entity,
     pub weapon_id: &'static str,
+    /// The weapon that fired: damage type, delivery and effect.
+    pub weapon: &'static WeaponDefinition,
+    /// Damage before the factors of damage type and variant, see
+    /// [`apply_volley`].
     pub damage: f32,
     pub muzzle_position: Vec3,
     /// Current world firing direction.  Fixed mounts use owner forward;
@@ -181,6 +186,8 @@ pub enum FireBlockReason {
     Cooldown,
     InsufficientCharge,
     InvalidWeapon,
+    /// The weapon's delivery is not simulated yet: mine layers.
+    UnsupportedDelivery,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -220,6 +227,13 @@ pub struct WeaponContext {
     pub target_damageable: bool,
     pub self_occlusion_boxes: &'static [LocalAabb],
     pub fixed_delta_seconds: f32,
+}
+
+impl WeaponContext {
+    /// Whether a shot uses up a round: ship weapons with ammunition only.
+    fn uses_magazine(&self) -> bool {
+        self.source == WeaponSource::Ship && self.weapon.uses_ammo()
+    }
 }
 
 /// Append-only combat/station events.  This is separate from the legacy
@@ -309,6 +323,7 @@ fn valid_weapon(weapon: &WeaponDefinition) -> bool {
         weapon.charge_energy,
         weapon.shot_energy,
         weapon.required_charge_energy(),
+        weapon.range,
     ]
     .iter()
     .all(|value| value.is_finite() && *value >= 0.0)
@@ -334,7 +349,8 @@ fn basic_charge_gate<S: WeaponState>(
     if context.owner_docked {
         return Err(FireBlockReason::Docked);
     }
-    if state.weapon_ammo() == 0 {
+    // Station turrets and station defense are supplied without limit.
+    if context.uses_magazine() && state.weapon_ammo() == 0 {
         return Err(FireBlockReason::NoAmmo);
     }
     let Some(target) = state.weapon_target() else {
@@ -350,6 +366,14 @@ fn basic_charge_gate<S: WeaponState>(
     }
     if !valid_weapon(context.weapon) {
         return Err(FireBlockReason::InvalidWeapon);
+    }
+    if matches!(context.weapon.delivery, Delivery::Mine) {
+        return Err(FireBlockReason::UnsupportedDelivery);
+    }
+    // Ships and stations are the only targets there are; point defense waits
+    // for projectiles, mines and drones.
+    if !context.weapon.targets_ships() {
+        return Err(FireBlockReason::InvalidTarget);
     }
     Ok(())
 }
@@ -768,7 +792,7 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
                 let desired_ship =
                     world_to_local_direction(desired_world, context.heading).normalize_or_zero();
                 let desired_local = ship_to_hardpoint_direction(desired_ship, context.definition);
-                let arc = &context.definition.firing_arc;
+                let arc = &context.definition.arc_for(context.weapon);
                 let clamped_local = clamp_direction_to_arc(desired_local, arc);
                 let current = state.weapon_aim_direction().normalize_or_zero();
                 let current_local = ship_to_hardpoint_direction(current, context.definition);
@@ -803,12 +827,13 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
     let desired_ship = world_to_local_direction(desired_world, context.heading).normalize_or_zero();
     let desired_local = ship_to_hardpoint_direction(desired_ship, context.definition);
     let rotating = context.definition.is_rotating();
+    let arc = context.definition.arc_for(context.weapon);
     let mut aim_error = None;
     let mut firing_local = Vec3::NEG_Z;
     let mut aim_recovering = false;
 
     if rotating {
-        let arc = &context.definition.firing_arc;
+        let arc = &arc;
         let clamped_local = clamp_direction_to_arc(desired_local, arc);
         let current = state.weapon_aim_direction().normalize_or_zero();
         let current_local = ship_to_hardpoint_direction(current, context.definition);
@@ -837,15 +862,11 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
         result.blocked = Some(FireBlockReason::OutsideArc);
         return result;
     }
-    if !range_within_arc(&context.definition.firing_arc, distance) {
+    if !range_within_arc(&arc, distance) {
         result.blocked = Some(FireBlockReason::OutOfRange);
         return result;
     }
-    if !context
-        .definition
-        .firing_arc
-        .contains_local_direction(desired_local, distance)
-    {
+    if !arc.contains_local_direction(desired_local, distance) {
         result.blocked = Some(FireBlockReason::OutsideArc);
         return result;
     }
@@ -883,8 +904,10 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
         return result;
     }
 
-    let ammo = state.weapon_ammo().saturating_sub(1);
-    state.set_weapon_ammo(ammo);
+    if context.uses_magazine() {
+        let ammo = state.weapon_ammo().saturating_sub(1);
+        state.set_weapon_ammo(ammo);
+    }
     state.set_weapon_charge((charge - required).max(0.0));
     state.set_weapon_cooldown(context.weapon.cooldown_seconds.max(0.0));
     let direction = if rotating {
@@ -900,6 +923,7 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
         hardpoint_index: context.hardpoint_index,
         target,
         weapon_id: context.weapon.id,
+        weapon: context.weapon,
         damage: context.weapon.damage,
         muzzle_position,
         direction,
@@ -1033,14 +1057,88 @@ pub fn solve_station_weapons(
     world.entity_mut(station).insert(defense);
 }
 
+/// One shot on its way into a target.
+#[derive(Debug, Clone, Copy)]
+struct Hit {
+    damage: f32,
+    weapon: &'static WeaponDefinition,
+}
+
+/// What a volley does to one target.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct DamageSplit {
+    /// What the shots ask of the shield, after its factors.
+    shield_requested: f32,
+    /// What the shield takes; at most what it has.
+    shield: f32,
+    /// What goes to the hull, after its factors.
+    hull: f32,
+    /// Plain damage of all shots; a hit on an empty shield still delays it.
+    raw: f32,
+}
+
+/// Run the hits in order through a shield of `shield` points.  Each shot's
+/// damage is multiplied by the shield factor while it meets the shield; what
+/// gets through is multiplied by the hull factor.
+fn split_damage(hits: &[Hit], shield: f32, is_ship: bool) -> DamageSplit {
+    let available = if shield.is_finite() {
+        shield.max(0.0)
+    } else {
+        0.0
+    };
+    let mut remaining = available;
+    let mut split = DamageSplit {
+        shield_requested: 0.0,
+        shield: 0.0,
+        hull: 0.0,
+        raw: 0.0,
+    };
+    for hit in hits {
+        let modifiers = hit.weapon.modifiers;
+        let damage = hit.damage
+            * if is_ship {
+                modifiers.ship
+            } else {
+                modifiers.station
+            };
+        if !damage.is_finite() || damage <= 0.0 {
+            continue;
+        }
+        split.raw += damage;
+        let shield_factor = hit.weapon.shield_multiplier();
+        let hull_factor = hit.weapon.hull_multiplier();
+        let mut through = damage;
+        if available > 0.0 && shield_factor > 0.0 {
+            let asked = damage * shield_factor;
+            split.shield_requested += asked;
+            if asked <= remaining {
+                remaining -= asked;
+                split.shield += asked;
+                through = 0.0;
+            } else {
+                through = damage - remaining / shield_factor;
+                split.shield += remaining;
+                remaining = 0.0;
+            }
+        }
+        split.hull += through * hull_factor;
+    }
+    // An exhausted shield takes exactly what it had, free of rounding.
+    if remaining <= 0.0 {
+        split.shield = available;
+    }
+    split
+}
+
 /// Apply a stable volley.  Shots are collected before any hull mutation;
-/// damage for each target is summed in first-seen order and applied once, so
-/// simultaneous shots cannot depend on hash iteration or clamping order.
+/// the hits on each target are gathered in first-seen order and applied once,
+/// so simultaneous shots cannot depend on hash iteration or clamping order.
+/// Every weapon hits at once here, whatever its [`Delivery`].
 pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
     if shots.is_empty() {
         return;
     }
-    let mut totals: Vec<(Entity, f32)> = Vec::new();
+    let mut volleys: Vec<(Entity, Vec<Hit>)> = Vec::new();
     world.init_resource::<CombatEvents>();
     for shot in shots {
         world
@@ -1050,38 +1148,55 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
         if shot.source == WeaponSource::Ship {
             crate::station_turrets::provoke(world, shot.target, shot.owner);
         }
-        if let Some((_, total)) = totals.iter_mut().find(|(target, _)| *target == shot.target) {
-            *total += shot.damage;
+        let hit = Hit {
+            damage: shot.damage,
+            weapon: shot.weapon,
+        };
+        if let Some((_, hits)) = volleys
+            .iter_mut()
+            .find(|(target, _)| *target == shot.target)
+        {
+            hits.push(hit);
         } else {
-            totals.push((shot.target, shot.damage));
+            volleys.push((shot.target, vec![hit]));
         }
     }
 
-    for (target, requested_damage) in totals {
+    for (target, hits) in volleys {
         let Some((old_hull, hull_max)) = target_hull(world, target) else {
             continue;
         };
-        if !old_hull.is_finite()
-            || !hull_max.is_finite()
-            || hull_max < 0.0
-            || !requested_damage.is_finite()
-            || requested_damage <= 0.0
-        {
+        if !old_hull.is_finite() || !hull_max.is_finite() || hull_max < 0.0 {
             continue;
         }
         let is_ship = world.get::<ShipState>(target).is_some();
         let is_station = !is_ship && world.get::<StationHull>(target).is_some();
-        let mut hull_requested = requested_damage;
+        let shield = if is_ship {
+            world
+                .get::<ShieldState>(target)
+                .map_or(0.0, |shield| shield.current)
+        } else {
+            0.0
+        };
+        let split = split_damage(&hits, shield, is_ship);
+        if !split.raw.is_finite() || split.raw <= 0.0 {
+            continue;
+        }
+        let hull_requested = split.hull;
         if is_ship && let Some(mut shield) = world.get_mut::<ShieldState>(target) {
-            let outcome = shield.absorb_damage(requested_damage);
+            let amount = if split.shield > 0.0 {
+                split.shield
+            } else {
+                split.raw
+            };
+            let outcome = shield.absorb_damage(amount);
             let shield_remaining = shield.current;
-            hull_requested = outcome.hull_overflow;
             if outcome.absorbed > 0.0 {
                 push_combat_event(
                     world,
                     CombatEvent::ShieldDamaged {
                         target,
-                        requested_damage,
+                        requested_damage: split.shield_requested,
                         absorbed_damage: outcome.absorbed,
                         shield_remaining,
                         collapsed: outcome.collapsed,
