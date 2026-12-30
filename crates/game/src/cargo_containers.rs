@@ -284,7 +284,8 @@ pub(crate) fn attach_cargo_containers(
 }
 
 /// Move the display containers of ships without a rig out of their berths and
-/// back, held by the ship's projectors.
+/// back.  As with a rig, they leave on their own jets; only the way back is
+/// held by the ship's projectors.
 pub(crate) fn animate_berthed_containers(
     time: Res<Time>,
     mut ships: Query<(Entity, Option<&Transform>, &mut BerthedContainers), Without<CargoContainer>>,
@@ -297,7 +298,7 @@ pub(crate) fn animate_berthed_containers(
             ship.time = next;
         }
         let place = place.copied().unwrap_or_default();
-        let holds = if ship.moving() {
+        let holds = if ship.moving() && !ship.out {
             let progress = ship.progress();
             ship.berths
                 .iter()
@@ -1009,7 +1010,7 @@ mod tests {
     }
 
     #[test]
-    fn projectors_hold_display_containers_on_their_way_in_both_directions() {
+    fn projectors_hold_display_containers_only_on_their_way_back() {
         let mut ships = 0;
         for shown in crate::ship_layouts::SHIP_LAYOUTS {
             assert!(!shown.projectors.is_empty(), "{}", shown.asset_id);
@@ -1038,7 +1039,7 @@ mod tests {
                 ))
                 .id();
             let animate = world.register_system(animate_berthed_containers);
-            for _ in 0..2 {
+            for fetching in [false, true] {
                 viewer_toggle(&mut world, ship);
                 let mut held = 0;
                 for _ in 0..12 {
@@ -1055,7 +1056,8 @@ mod tests {
                         }
                     }
                 }
-                assert_eq!(held, shown.containers.len(), "{}", shown.asset_id);
+                let expected = if fetching { shown.containers.len() } else { 0 };
+                assert_eq!(held, expected, "{}", shown.asset_id);
                 let containers = world.get::<BerthedContainers>(ship).unwrap();
                 assert!(containers.holds().is_empty(), "beams off at rest");
             }

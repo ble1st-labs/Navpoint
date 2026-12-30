@@ -11,7 +11,7 @@
 - **Mulden:** Container, Rettungskapseln und Drohnen sitzen in echten Aussparungen des Rumpfs. Die Modelle enthalten nur die Mulden; Container, Kapseln, Klappen, Fahrwerk und Tore zeichnet das Spiel.
 - **Platz für Innereien:** Neben Buchten und Mulden bleibt Rumpfvolumen für Reaktor, Tanks und Decks.
 - **Ab Klasse M** wird außen am Dockarm angedockt.
-- **Projektoren:** Jedes Schiff hat mindestens einen Traktorstrahl. Die Modelle der 19 neuen Schiffe tragen bündige Fassungen in alle sechs Richtungen (oben, unten, beide Seiten, Bug, Heck), sichtbar in LOD0 und LOD1; sie öffnen sich noch nicht. Die Positionen des Kompass stammen aus `assets/container_rigs.json`.
+- **Projektoren:** Jedes Schiff hat mindestens einen Traktorstrahl. Die Modelle der 19 neuen Schiffe tragen bündige Fassungen in alle sechs Richtungen (oben, unten, beide Seiten, Bug, Heck), sichtbar in LOD0 und LOD1; sie öffnen sich noch nicht. Die Positionen des Kompass stammen aus `assets/container_rigs.json`. Die Container stoßen sich beim Abwerfen mit ihren eigenen Düsen ab; Strahlen greifen nur beim Zurückholen.
 - **Cockpit als Rettungskapsel:** Bei Kompass, Depesche, Sperber, Hornisse, Maulwurf, Schwalbe, Storch und Habicht ist die Kanzel die Kapsel, wie beim Lotsen: Kanzel samt Rahmen auf einer Druckwanne, die angedockt im Rumpf steckt. Der Rumpf bleibt ganz, der Bug fliegt nicht mit; wo die Kanzel saß, liegt eine dunkle Sitzfläche. `LAYOUT["cockpit"]` nennt Ursprung und Düsen; der Bau erzeugt `utility.escape_capsule.<modul>` (`--ship <modul>` baut das Schiff, `--ship capsule_<modul>` die Kapsel).
 
 ## Buchten, Drohnen und Fahrwerk
