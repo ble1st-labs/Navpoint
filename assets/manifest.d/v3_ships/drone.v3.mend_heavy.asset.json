@@ -1,0 +1,121 @@
+{
+  "asset_id": "drone.v3.mend_heavy",
+  "category": "drone",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/drones/drone.v3.mend_heavy.blend",
+    "sha256": "8625f756fd84d4a3bada19a3426f68ec7d5168a8a9d567e157a2c6c58f6cd8c1"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 874,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -5.0,
+          -2.4499998092651367,
+          -6.0
+        ],
+        "max": [
+          5.0,
+          2.4200000762939453,
+          5.940000057220459
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 398,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -5.0,
+          -2.3499999046325684,
+          -5.75
+        ],
+        "max": [
+          5.0,
+          2.4200000762939453,
+          5.820000171661377
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 144,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -4.960000038146973,
+          -2.0899999141693115,
+          -5.75
+        ],
+        "max": [
+          4.960000038146973,
+          2.3499999046325684,
+          5.619999885559082
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/drones/drone.v3.mend_heavy.lod0.glb",
+      "bytes": 123784,
+      "sha256": "1001751ea16d12fd7a3afcce2f9273175f191887b9a8e6a0c8130eb696b77431"
+    },
+    {
+      "path": "assets/runtime/drones/drone.v3.mend_heavy.lod1.glb",
+      "bytes": 60816,
+      "sha256": "ecfd3a45613b1a097c11a9ee85bedecbcce3490e0c557f258a19e0e260cff232"
+    },
+    {
+      "path": "assets/runtime/drones/drone.v3.mend_heavy.lod2.glb",
+      "bytes": 25204,
+      "sha256": "04d3e9c0155ed57cbff95fd194f96ac5627b5c49048d35d2c2ae5a7c0a8c8dec"
+    },
+    {
+      "path": "assets/runtime/drones/drone.v3.mend_heavy_collision.glb",
+      "bytes": 188,
+      "sha256": "6ec3d1cbca2a5b89aff6e1ba5a96a766b91b52edb4bb1157728f227ea2dbad53"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/drones/drone.v3.mend_heavy.three_quarter.png",
+      "sha256": "924ae6a2d1b6e6aab9e947d5be99baa1629e5916053d4d98ea083fe0eeae70a6"
+    },
+    {
+      "path": "assets/previews/drones/drone.v3.mend_heavy.chase.png",
+      "sha256": "5b1922a35654a3855cf89bb5093954f83c2b1710f739fbe0858740054920fcf6"
+    },
+    {
+      "path": "assets/previews/drones/drone.v3.mend_heavy.top.png",
+      "sha256": "7192a43a3ceca7552be007151cb6ba51cb8271e65aa2fcbffc1d90dc831e95f8"
+    },
+    {
+      "path": "assets/previews/drones/drone.v3.mend_heavy.side.png",
+      "sha256": "943a3f1b24dc0710a55f5f2b8b8d3877ed724abefc3314b8ad8c60a22c9216ff"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

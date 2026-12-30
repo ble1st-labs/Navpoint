@@ -1,157 +1,206 @@
-"""Werft (B, docs/station-design.md §11 and §12): a gate head with the drawing
-office on its roof and, behind it, the open slipway.  Two dock walls frame a
-ship on the stocks (plated aft, bare frames towards the launch mouth), three
-yellow portal cranes straddle it.  On the right (+X) wall runs the container
-line (press hall, bare frame, plating, paint booth, finished boxes), on the left
-wall lie the yard master's tower and the plate store.  Under the deck sits the
-magazine with the material fork at the stern."""
+"""Werft (B, docs/station-design.md "Werft: Baudocks"): a gate head with the
+drawing office and the yard master's cab on its roof and, behind it, three open
+build docks: a large one on top (110 x 90 x 440 clear) and two small ones below
+it (80 x 55 x 200 clear), each a row of yellow portals with tractor projectors.
+No ship is part of the model; the game draws the hull under construction.  Every
+dock has its drone hatches in the aft face of the head, right in front of it.
+The container line and the plate store lie on the ledges beside the large dock,
+the magazine with the material fork under the head.  Finished ships are pulled
+aft out of their dock into one of the delivery berths beside the docks.
+
+The whole station is written in final coordinates ("final": True)."""
 from stations import common
 
 ACCENT = "#D9A521"
 
-FACE = -100.0             # front face of the gate
-HEAD_END = -50.0          # aft face of the gate head, front of the slipway
-MOUTH = 112.0             # aft end of the dock walls
-DECK_END = 108.0          # aft lip of the slip deck
-INNER, OUTER = 39.0, 54.0  # inner and outer face of the dock walls
-FLANK = 55.0              # half width of the head; the quays start here
-KEEL, DECK, WALL = -26.0, -14.0, 10.0  # underside and top of the slip deck, wall top
-QUAY_Z = -20.0
-FIELD = (0.0, -48.0, 90.0)
-STORE_END = FIELD[2] - common.CELL_DEPTH  # aft face of the magazine, behind the cells
-STORE_LOW = -58.0
-ARCHES = (-30.0, 22.0, 74.0)
-ARCH_HALF = 3.0           # half thickness of a portal crane along z
-LINE_X = 49.2             # centre of the container line
-LINE_HALF = 4.6           # half width of its containers
-LEG_IN, LEG_OUT = 39.4, 44.2  # inner and outer face of the crane legs
-LEG_X = (LEG_IN + LEG_OUT) / 2.0
-YARD_X = -49.4            # centre of the tower and plate store
-# Heights below and above which the shared template leans the body back (design
-# coordinates).  Faces across z need an edge there, else they warp and swallow
-# or lift what lies on them.  The lower one is a hair inside, off the chamfer
-# corner of the bow.
-LEAN_LOW, LEAN_HIGH = -9.9, 10.0 + common.GATE_HEAD / common.FAT_Y
+FACE = -136.0              # front face of the gates
+HEAD_END = -50.0           # aft face of the head, mouth of the docks
+CLEAR_START = -49.0        # first free section behind the hatch frames
+BIG_END, SMALL_END = 391.0, 151.0
+# Free work volume of the docks: (low, high).
+BIG_CLEAR = ((-55.0, -30.0, CLEAR_START), (55.0, 60.0, BIG_END))
+SMALL_CLEAR = ((6.0, -97.0, CLEAR_START), (86.0, -42.0, SMALL_END))
+BIG_Z = (12.0, 102.0, 196.0, 290.0, 384.0)   # portals of the large dock
+SMALL_Z = (12.0, 78.0, 144.0)                # portals of the small docks
+HALF = 3.0                 # half thickness of a portal along z
+KEEL_LOW, KEEL_TOP = -41.0, -31.0            # slab between large and small docks
+LEDGE_TOP = -38.0          # decks beside the large dock, under the quay berths
+HATCH_SMALL, HATCH_LARGE = (5.0, 3.0), (12.0, 6.0)
+SHAFT_SMALL, SHAFT_LARGE = 6.5, 14.0         # depth: drone length plus room
 
-# (z, half width, bottom, top, chamfer) of the gate head.
-HEAD = ((FACE + 0.5, 53.0, -18.0, 18.0, 8.0), (-84.0, FLANK, -28.0, 22.0, 10.0),
-        (HEAD_END, FLANK, -28.0, 22.0, 10.0))
-# (z, half width, bottom, top, chamfer) of one dock wall around x = +-WALL_X.
-# It starts well inside the head: its front face leans back with the body.
-WALLS = ((-54.0, 7.5, -28.0, WALL, 3.5), (60.0, 7.5, -28.0, WALL, 3.5), (96.0, 7.5, -26.0, WALL, 3.5),
-         (MOUTH, 5.0, -22.0, 4.0, 3.0))
-WALL_X = (INNER + OUTER) / 2.0
-# The magazine under the deck.
-STORE = ((-30.0, 26.0, -34.0, -18.0, 5.0), (0.0, 46.0, -52.0, -18.0, 8.0), (18.0, FLANK, STORE_LOW, -18.0, 9.0),
-         (STORE_END, FLANK, STORE_LOW, -18.0, 9.0))
+QUAYS = [{"x0": 66.0, "x1": 315.0, "y": 0.0, "z": -20.0},
+         {"x0": -66.0, "x1": -315.0, "y": 0.0, "z": -20.0}]
+FIELD = (0.0, -126.0, 10.0)
+STORE_END = FIELD[2] - common.CELL_DEPTH     # aft face of the magazine
 
-# Portal crane, seen from behind: an open octagonal arch on both wall tops.
-# The feet below LEAN_HIGH are boxes of their own.
-ARCH = ((-LEG_OUT, LEAN_HIGH), (-LEG_IN, LEAN_HIGH), (-LEG_IN, 39.0), (-31.0, 48.0), (31.0, 48.0), (LEG_IN, 39.0),
-        (LEG_IN, LEAN_HIGH), (LEG_OUT, LEAN_HIGH), (LEG_OUT, 43.0), (34.0, 55.0), (-34.0, 55.0), (-LEG_OUT, 43.0))
-
-# Bare frames of the ship: (z, half width, bottom, gunwale).
-FRAMES = ((31.0, 19.0, -10.0, 9.0), (41.0, 18.4, -10.0, 9.0), (51.0, 17.0, -10.0, 8.6),
-          (61.0, 15.0, -10.0, 8.2), (71.0, 12.6, -9.6, 7.8), (81.0, 9.4, -9.0, 7.4), (90.0, 5.8, -8.2, 7.0))
-
-QUAYS = [{"x0": FLANK, "x1": FLANK + 200.0, "y": 0.0, "z": QUAY_Z},
-         {"x0": -FLANK, "x1": -FLANK - 200.0, "y": 0.0, "z": QUAY_Z}]
+# (z, half width, bottom, top, chamfer) of the upper head and of the chin which
+# carries the hatches of the small docks.
+HEAD = ((FACE + 0.5, 53.0, -28.0, 36.0, 9.0), (-114.0, 63.0, -31.0, 54.0, 12.0),
+        (-96.0, 63.0, -31.0, 61.0, 14.0), (HEAD_END, 63.0, -31.0, 61.0, 14.0))
+CHIN = ((-104.0, 34.0, -62.0, -30.8, 8.0), (-84.0, 80.0, -99.0, -30.8, 14.0),
+        (-68.0, 94.0, -104.0, -30.8, 12.0), (HEAD_END, 94.0, -104.0, -30.8, 12.0))
+STORE = ((-76.0, 40.0, -116.0, -100.0, 6.0), (-60.0, 62.0, -134.0, -100.0, 9.0),
+         (STORE_END, 62.0, -134.0, -100.0, 9.0))
 
 
-def _both(low, high):
-    """A hit box and its mirror image in x."""
+def _mirror(point):
+    return (-point[0], point[1], point[2])
+
+
+def _hatch(kind, x, y):
+    large = kind == "large"
+    return {"kind": kind, "at": (x, y, HEAD_END), "out": (0, 0, 1),
+            "size": HATCH_LARGE if large else HATCH_SMALL, "depth": SHAFT_LARGE if large else SHAFT_SMALL}
+
+
+def _big_projectors():
+    return [p for z in BIG_Z[::2] for p in ((55.8, 15.0, z, (-1, 0, 0)), (-55.8, 15.0, z, (1, 0, 0)),
+                                            (0.0, 60.8, z, (0, -1, 0)), (0.0, -30.8, z, (0, 1, 0)))]
+
+
+def _small_projectors(side):
+    return [p for z in SMALL_Z[::2] for p in ((side * 86.8, -69.5, z, (-side, 0, 0)),
+                                              (side * 4.8, -69.5, z, (side, 0, 0)),
+                                              (side * 46.0, -97.8, z, (0, 1, 0)))]
+
+
+def _small_dock(side, name):
+    low, high = SMALL_CLEAR
+    if side < 0:
+        low, high = (-SMALL_CLEAR[1][0], low[1], low[2]), (-SMALL_CLEAR[0][0], high[1], high[2])
+    return {"name": name, "size": "small", "centre": (side * 46.0, -69.5, (CLEAR_START + SMALL_END) / 2),
+            "clear": (low, high), "out": (0, 0, 1), "exit": (side * 46.0, -69.5, 245.0),
+            "hatches": [_hatch("small", side * x, -56.0) for x in (22.0, 34.0, 46.0, 58.0, 70.0)],
+            "projectors": _small_projectors(side)}
+
+
+# Dock 0 is the large one, 1 and 2 the small ones to +X and -X.  "exit" is where
+# the centre of a finished ship is clear of the dock.
+DOCKS = [
+    {"name": "Grossdock", "size": "large", "centre": (0.0, 15.0, (CLEAR_START + BIG_END) / 2), "clear": BIG_CLEAR,
+     "out": (0, 0, 1), "exit": (0.0, 15.0, 600.0),
+     "hatches": [_hatch("small", -36.0, 44.0), _hatch("large", -18.0, 44.0), _hatch("small", 0.0, 44.0),
+                 _hatch("large", 18.0, 44.0), _hatch("small", 36.0, 44.0)],
+     "projectors": _big_projectors()},
+    _small_dock(1, "Kleindock Steuerbord"),
+    _small_dock(-1, "Kleindock Backbord"),
+]
+
+
+def _berth(name, size, centre, extent, stubs, at_x):
+    side = 1 if centre[0] > 0 else -1
+    return {"name": name, "class": size, "centre": centre, "size": extent, "heading": (0, 0, 1),
+            "projectors": [(side * at_x, centre[1], z, (side, 0, 0)) for z in stubs]}
+
+
+# Delivery berths of finished ships, held by the projectors on short stubs.  A
+# ship lies there as it left its dock, bow to -Z, its bounding box centred on
+# "centre" and inside "size".  "large" takes any ship up to the Horst, "medium"
+# everything up to the Amboss.
+UPPER_STUBS, LOWER_STUBS = (BIG_Z[1], BIG_Z[3]), (SMALL_Z[0], SMALL_Z[2])
+DELIVERY = [_berth("Ausliefer A", "large", (115.0, 62.0, 178.0), (86.0, 64.0, 400.0), UPPER_STUBS, 71.0),
+            _berth("Ausliefer B", "large", (-115.0, 62.0, 178.0), (86.0, 64.0, 400.0), UPPER_STUBS, 71.0),
+            _berth("Ausliefer C", "medium", (138.0, -70.0, 66.0), (62.0, 36.0, 172.0), LOWER_STUBS, 104.4),
+            _berth("Ausliefer D", "medium", (-138.0, -70.0, 66.0), (62.0, 36.0, 172.0), LOWER_STUBS, 104.4)]
+
+# Projectors on the outside of the station.
+OUTSIDE = [m for x, y, z, f in (
+    (36.0, 32.0, FACE + 0.3, (0, 0, -1)),              # bow, above the gates
+    (36.0, -26.0, FACE + 0.3, (0, 0, -1)),             # and below them
+    (63.2, 28.0, -80.0, (1, 0, 0)),                    # head flanks
+    (48.0, 61.2, -66.0, (0, 1, 0)),                    # head roof
+    (40.0, -134.2, -28.0, (0, -1, 0)),                 # belly of the magazine
+    (40.0, 68.2, BIG_Z[-1], (0, 1, 0)),                # end of the large dock
+    (59.5, 20.0, BIG_Z[-1] + HALF + 0.2, (0, 0, 1)),
+    (QUAYS[0]["x1"] + 0.2, 0.0, -28.0, (1, 0, 0)),     # quay tips
+) for m in ((x, y, z, f), (-x, y, z, (-f[0], f[1], f[2])))]
+
+
+def _sides(low, high):
+    """A box and its mirror image in x."""
     return [(low, high), ((-high[0], low[1], low[2]), (-low[0], high[1], high[2]))]
 
 
-def _mirrored(items):
-    """Projectors and their mirror images in x."""
-    return [m for x, y, z, f in items for m in ((x, y, z, f), (-x, y, z, (-f[0], f[1], f[2])))]
+def _reserve():
+    """Volumes the model must keep free: the docks, the delivery berths and the
+    ways of a finished ship from its dock into a berth."""
+    boxes = [dock["clear"] for dock in DOCKS]
+    boxes += [(tuple(c - e / 2 for c, e in zip(b["centre"], b["size"])),
+               tuple(c + e / 2 for c, e in zip(b["centre"], b["size"]))) for b in DELIVERY]
+    boxes += [((-55.0, -30.0, BIG_END), (55.0, 60.0, 800.0))]          # out of the large dock
+    boxes += _sides((6.0, -97.0, SMALL_END), (86.0, -42.0, 340.0))      # out of a small dock
+    boxes += _sides((6.0, -90.0, 156.0), (169.0, -50.0, 340.0))         # across to C and D
+    boxes += _sides((55.0, 30.0, BIG_END + 1.5), (158.0, 94.0, 800.0))  # across to A and B
+    return boxes
 
 
-def _arch_boxes(z):
-    z0, z1 = z - ARCH_HALF, z + ARCH_HALF
-    return [*_both((LEG_IN, WALL, z0), (LEG_OUT, 43.0, z1)),
-            *_both((34.0, 39.0, z0), (43.5, 47.0, z1)),
-            *_both((30.0, 46.0, z0), (39.0, 52.0, z1)),
-            ((-34.0, 48.0, z0), (34.0, 55.0, z1))]
+def _hull():
+    boxes = [
+        # Head, chin and roof.
+        ((-63.0, -31.0, -96.0), (63.0, 61.0, HEAD_END)),
+        ((-61.0, -31.0, -114.0), (61.0, 54.0, -96.0)),
+        ((-53.0, -28.0, FACE + 0.5), (53.0, 36.0, -114.0)),
+        ((-94.0, -104.0, -68.0), (94.0, -31.0, HEAD_END)),
+        ((-80.0, -99.0, -84.0), (80.0, -31.0, -68.0)),
+        ((-45.0, -80.0, -104.0), (45.0, -31.0, -84.0)),
+        ((-17.0, 61.0, -84.0), (17.0, 70.0, -56.0)),                # drawing office
+        ((-44.0, 61.0, -74.0), (-32.0, 75.0, -62.0)),               # yard cab
+        *_sides((56.0, -31.0, -52.0), (66.0, 10.0, -18.0)),         # quay roots
+        # Keel, ledges with the container line (+X) and the plate store (-X).
+        ((-64.0, KEEL_LOW, HEAD_END), (64.0, KEEL_TOP, SMALL_END)),
+        *_sides((64.0, KEEL_LOW, HEAD_END), (80.0, LEDGE_TOP, SMALL_END)),
+        ((68.0, LEDGE_TOP, -20.0), (79.0, -26.4, 148.0)),
+        ((-79.0, LEDGE_TOP, 18.0), (-68.0, -31.0, 100.0)),
+        *_sides((56.4, KEEL_LOW, SMALL_END), (63.4, KEEL_TOP, BIG_END + 1.0)),
+        ((-6.0, KEEL_LOW, SMALL_END), (6.0, -33.0, BIG_END - 5.0)),
+        # Longerons and top rails of the large dock.
+        *_sides((57.0, 53.0, BIG_Z[0]), (62.0, 59.0, BIG_Z[-1])),
+        *_sides((29.0, 68.0, BIG_Z[0]), (31.0, 71.0, BIG_Z[-1])),
+        # Longerons of the small docks.
+        ((-5.0, -104.0, -52.0), (5.0, -98.0, 147.0)),
+        *_sides((87.0, -104.0, -52.0), (94.0, -98.0, 147.0)),
+        *_sides((87.0, -48.0, -52.0), (94.0, KEEL_LOW, 147.0)),
+        # Magazine.
+        ((-62.0, -134.0, -60.0), (62.0, -100.0, STORE_END)),
+        ((-46.0, -124.0, -76.0), (46.0, -100.0, -60.0)),
+    ]
+    for z in BIG_Z:
+        z0, z1 = z - HALF, z + HALF
+        boxes += _sides((56.0, KEEL_TOP, z0), (63.0, 61.0, z1))
+        boxes.append(((-63.0, 61.0, z0), (63.0, 68.0, z1)))
+        if z > SMALL_END:
+            boxes.append(((-56.4, -40.0, z0), (56.4, KEEL_TOP, z1)))
+    for z in SMALL_Z:
+        z0, z1 = z - HALF, z + HALF
+        boxes += _sides((87.0, -98.0, z0), (94.0, -48.0, z1))
+        boxes.append(((-4.6, -98.0, z0), (4.6, KEEL_LOW, z1)))
+        boxes += _sides((5.0, -104.0, z0), (87.0, -98.0, z1))
+        boxes += _sides((80.0, KEEL_LOW, z0), (88.0, LEDGE_TOP, z1))
+    for z in UPPER_STUBS:
+        boxes += _sides((63.0, 57.0, z - 3.5), (70.8, 67.0, z + 3.5))
+    for z in LOWER_STUBS:
+        boxes += _sides((94.0, -75.0, z - 3.5), (104.2, -65.0, z + 3.5))
+    return boxes
 
 
 LAYOUT = {
+    "final": True,
     "gate": (0.0, 0.0, FACE),
     "bays": 4,
     "quays": QUAYS,
     "terminal": {"at": FIELD, "field": "large", "cells": common.cell_grid(0.0, FIELD[1], 8, 1, "comb"),
                  "emitters": 2},
-    "turrets": [("M", 0.0, 55.3, ARCHES[1]), ("M", 0.0, STORE_LOW - 0.3, 30.0),
+    "turrets": [("M", 0.0, 61.3, -92.0), ("M", 0.0, -134.3, -34.0),
                 common.quay_turret(QUAYS[0], "S", below=False), common.quay_turret(QUAYS[1], "S", below=False),
                 common.quay_turret(QUAYS[0], "S", below=True), common.quay_turret(QUAYS[1], "S", below=True)],
-    "projectors": _mirrored([
-        (36.0, 14.0, FACE + 0.3, (0, 0, -1)),                # bow, above the gate
-        (36.0, -14.0, FACE + 0.3, (0, 0, -1)),               # and below it
-        (FLANK + 0.2, 8.0, -60.0, (1, 0, 0)),                # head flanks, over the quay roots
-        (OUTER + 0.2, -9.0, 68.0, (1, 0, 0)),                # dock walls, outboard
-        (LEG_OUT + 0.2, 30.0, ARCHES[1], (1, 0, 0)),         # middle crane
-        (30.0, DECK + 0.2, 50.0, (0, 1, 0)),                 # slip deck, into the slipway
-        (32.0, -28.2, -68.0, (0, -1, 0)),                    # belly of the head
-        (40.0, STORE_LOW - 0.2, 46.0, (0, -1, 0)),           # belly of the magazine
-        (WALL_X, -9.0, MOUTH + 0.2, (0, 0, 1)),              # ends of the dock walls
-        (QUAYS[0]["x1"] + 0.2, 0.0, -28.0, (1, 0, 0)),       # quay tips
-    ]) + [(0.0, 55.2, ARCHES[0], (0, 1, 0)), (0.0, 55.2, ARCHES[2], (0, 1, 0)),
-          (0.0, -20.0, DECK_END + 0.2, (0, 0, 1))],
-    "hull": [
-        # Gate head around the gate block, in two steps of the wedge.  Cut at
-        # +-13.5, just inside the bow emitters: the bow leans back beyond them.
-        ((-52.0, 10.0, FACE + 0.5), (52.0, 13.5, -86.0)),
-        ((-52.0, 13.5, FACE + 0.5), (52.0, 19.0, -86.0)),
-        ((-52.0, -13.5, FACE + 0.5), (52.0, -10.0, -86.0)),
-        ((-52.0, -20.0, FACE + 0.5), (52.0, -13.5, -86.0)),
-        *_both((51.0, -10.0, FACE + 0.5), (54.0, 10.0, -86.0)),
-        ((-FLANK, 10.0, -86.0), (FLANK, 22.0, -56.0)),
-        ((-FLANK, -28.0, -86.0), (FLANK, -10.0, -56.0)),
-        *_both((51.0, -10.0, -86.0), (FLANK, 10.0, -56.0)),
-        ((-FLANK, -28.0, -56.0), (FLANK, 22.0, HEAD_END)),
-        ((-18.0, 22.0, -80.0), (18.0, 32.0, -53.0)),         # drawing office
-        ((-5.5, 32.0, -63.5), (5.5, 35.5, -53.0)),           # and its dish
-        # Dock walls, quay roots and slip deck.
-        *_both((INNER, -28.0, HEAD_END), (OUTER, WALL, 60.0)),
-        *_both((INNER, -26.0, 60.0), (OUTER, WALL, 96.0)),
-        *_both((41.0, -23.0, 96.0), (52.0, 6.0, MOUTH)),
-        *_both((OUTER - 1.0, -4.0, HEAD_END), (FLANK, 4.0, QUAY_Z)),
-        ((-INNER, KEEL, HEAD_END), (INNER, DECK, DECK_END)),
-        # Magazine.
-        ((-30.0, -36.0, -30.0), (30.0, KEEL, -12.0)),
-        ((-42.0, -48.0, -12.0), (42.0, KEEL, 0.0)),
-        ((-49.0, -54.0, 0.0), (49.0, KEEL, 9.0)),
-        ((-53.0, -57.0, 9.0), (53.0, KEEL, 18.0)),
-        ((-FLANK, STORE_LOW, 18.0), (FLANK, KEEL, 45.6)),   # cut at the belly emitters
-        ((-FLANK, STORE_LOW, 45.6), (FLANK, KEEL, STORE_END)),
-        # The ship on the stocks.
-        ((-12.0, -7.0, -46.0), (12.0, 7.0, -38.0)),
-        ((-20.0, -10.0, -38.0), (20.0, 13.0, 26.0)),
-        ((-8.0, 13.0, -20.0), (8.0, 19.0, 2.0)),
-        *_both((20.0, -6.0, -34.0), (26.5, 5.0, 6.0)),       # side pods
-        ((-19.0, -11.0, 26.0), (19.0, 10.0, 56.0)),
-        ((-16.0, -11.0, 56.0), (16.0, 9.0, 66.0)),
-        ((-13.0, -11.0, 66.0), (13.0, 9.0, 78.0)),
-        ((-8.0, -10.0, 78.0), (8.0, 9.0, 100.0)),
-        ((-15.0, DECK, -34.0), (15.0, -10.0, 84.0)),         # cradles
-        # Portal cranes, their rails and loads.
-        *[box for z in ARCHES for box in _arch_boxes(z)],
-        *_both((31.0, 53.0, ARCHES[0] - 4.5), (35.0, 57.0, ARCHES[2] + 4.5)),
-        ((6.0, 22.0, -36.0), (22.0, 48.0, -24.0)),
-        ((-20.0, 30.0, 70.0), (-4.0, 48.0, 78.0)),
-        # Container line.
-        ((43.8, WALL, -38.0), (54.6, WALL + 1.2, 101.0)),
-        ((44.2, WALL, -37.0), (54.4, 25.0, -12.0)),
-        ((44.1, WALL, -8.0), (54.3, 21.5, 14.0)),
-        ((44.1, WALL, 19.0), (54.3, 21.5, 41.0)),
-        ((43.3, WALL, 44.0), (55.0, 26.5, 52.0)),
-        ((44.4, WALL, 55.0), (54.0, 21.0, 100.0)),
-        # Yard master's tower and plate store.
-        ((-54.9, WALL, -6.0), (-43.9, 33.0, 14.0)),
-        ((-54.5, WALL, 34.0), (-44.4, 17.0, 66.0)),
-        ((-54.5, WALL, 82.0), (-44.4, 15.0, 98.0)),
-    ],
+    "projectors": (OUTSIDE + [p for dock in DOCKS for p in dock["projectors"]]
+                   + [p for berth in DELIVERY for p in berth["projectors"]]),
+    "hull": _hull(),
+    "reserve": _reserve(),
+    "docks": DOCKS,
+    "delivery": DELIVERY,
+    # Every hatch, for the checks (check_models.py) and the later export.
+    "drones": [dict(hatch, dock=number) for number, dock in enumerate(DOCKS) for hatch in dock["hatches"]],
 }
 
 
@@ -159,12 +208,9 @@ def build(s):
     common.assemble(s, LAYOUT, body)
 
 
-def section(sections, z):
-    """(half width, bottom, top, chamfer) of a lofted part at z."""
-    for a, b in zip(sections, sections[1:]):
-        if z <= b[0] or b is sections[-1]:
-            t = min(max((z - a[0]) / (b[0] - a[0]), 0.0), 1.0)
-            return tuple(a[i] + (b[i] - a[i]) * t for i in range(1, 5))
+# --------------------------------------------------------------------- helpers
+def block(s, name, low, high, paint):
+    return s.box(name, tuple((a + b) / 2 for a, b in zip(low, high)), tuple(b - a for a, b in zip(low, high)), paint)
 
 
 def extrude(s, name, profile, z0, z1, paint):
@@ -175,23 +221,6 @@ def extrude(s, name, profile, z0, z1, paint):
     faces = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))]
     faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
     s.mesh(name, vertices, faces, paint)
-
-
-def bow_loft(s, name, sections, paint):
-    """`s.loft` with an edge at LEAN_LOW and LEAN_HIGH across both end faces."""
-    vertices = []
-    for z, hx, low, high, c in sections:
-        cut = hx - (LEAN_HIGH - (high - c))  # on the upper chamfer
-        ring = [(-hx + c, low), (hx - c, low), (hx, low + c), (hx, LEAN_LOW), (hx, high - c), (cut, LEAN_HIGH),
-                (hx - c, high), (-hx + c, high), (-cut, LEAN_HIGH), (-hx, high - c), (-hx, LEAN_LOW),
-                (-hx, low + c)]
-        vertices += [(x, y, z) for x, y in ring]
-    n, last = 12, 12 * (len(sections) - 1)
-    strips = ((10, 11, 0, 1, 2, 3), (3, 4, 5, 8, 9, 10), (5, 6, 7, 8))
-    faces = [tuple(reversed(strip)) for strip in strips] + [tuple(last + i for i in strip) for strip in strips]
-    faces += [(a + i, a + (i + 1) % n, a + n + (i + 1) % n, a + n + i) for a in range(0, last, n) for i in range(n)]
-    s.mesh(name, vertices, faces, paint)
-    return s.collections[s.lod].objects[f"{s.lod}__{name}_{s.count:03d}"]
 
 
 def side_strip(s, name, x, side, y, z0, z1, height, paint):
@@ -209,14 +238,6 @@ def end_patch(s, name, x0, x1, y0, y1, z, facing, paint):
                  (0, 0, facing), paint)
 
 
-def slope_panel(s, name, x0, x1, z0, z1, up, paint, lift=0.05):
-    """A flat panel on the sloping bow of the head (up=1 roof, up=-1 belly)."""
-    edge = 2 if up > 0 else 1
-    y0, y1 = section(HEAD, z0)[edge] + up * lift, section(HEAD, z1)[edge] + up * lift
-    corners = [(x0, y1, z1), (x1, y1, z1), (x1, y0, z0), (x0, y0, z0)]
-    s.quad(name, corners if up > 0 else corners[::-1], paint)
-
-
 def stripes(s, name, x0, x1, y, z, height, facing, count):
     """Warning stripes along x on a face across z."""
     width = (x1 - x0) / count
@@ -225,237 +246,262 @@ def stripes(s, name, x0, x1, y, z, height, facing, count):
                   "warn" if i % 2 == 0 else "dark")
 
 
-def head(s):
-    """The gate head: wedge bow, sign, flanks and the aft wall of the slipway."""
-    shell = bow_loft(s, "Head", HEAD, "shell")
-    common.carve_gate(s, LAYOUT, shell)
-    ahead, z = -1, FACE + 0.5
-    for side in (-1, 1):
-        # Fairings the quay wings grow out of.
-        s.plate("QuayRoot", [(side * (FLANK - 6.0), -74.0), (side * FLANK, -66.0), (side * FLANK, QUAY_Z),
-                             (side * (FLANK - 6.0), QUAY_Z)], 0.0, 8.0, "second")
-    if s.lod == "LOD2":
-        end_patch(s, "Sign", -24.0, 24.0, 11.6, 17.0, z, ahead, "accent")
-        for side in (-1, 1):
-            side_strip(s, "HeadBand", side * FLANK, side, -12.0, -80.0, -54.0, 3.0, "dark")
-        return
-    for y0, y1 in ((11.2, LEAN_HIGH), (LEAN_HIGH, 17.2)):
-        end_patch(s, "Sign", -26.0, 26.0, y0, y1, z, ahead, "dark")
-    end_patch(s, "SignBar", -23.0, 23.0, 15.4, 16.4, z - 0.02, ahead, "accent")
-    end_patch(s, "SignSlit", -16.0, 16.0, 12.8, 13.5, z - 0.02, ahead, "window")
-    stripes(s, "BowStripe", -28.0, 28.0, -14.0, z, 2.4, ahead, 16 if s.lod == "LOD0" else 8)
-    for side in (-1, 1):
-        end_patch(s, "BowSlit", *sorted((side * 40.5, side * 47.0)), 13.6, 14.4, z, ahead, "window")
-        x0, x1 = sorted((side * 22.0, side * 38.0))
-        slope_panel(s, "BowPlate", x0, x1, -97.0, -87.0, 1, "dark")
-        slope_panel(s, "BowChevron", *sorted((side * 40.0, side * 44.0)), -98.0, -85.0, 1, "accent")
-        slope_panel(s, "ChinStripe", *sorted((side * 14.0, side * 19.0)), -98.0, -85.0, -1, "accent")
-        slope_panel(s, "BowSlot", x0 + 4.0, x1 - 4.0, -92.6, -91.6, 1, "window", 0.1)
-        side_strip(s, "HeadSlit", side * FLANK, side, 10.4, -80.0, -68.0, 0.8, "window")
-        side_strip(s, "HeadSlit", side * FLANK, side, -11.0, -76.0, -55.0, 0.8, "window")
-        side_strip(s, "HeadBand", side * FLANK, side, -15.5, -82.0, -52.0, 3.0, "dark")
-        top_patch(s, "RoofPlate", *sorted((side * 24.0, side * 44.0)), 22.0, -80.0, -56.0, "second")
-        # Aft wall of the head, either side of the slipway: blast doors.
-        for y0, y1 in ((-14.0, LEAN_LOW), (LEAN_LOW, 4.0)):
-            end_patch(s, "AftDoor", *sorted((side * 23.0, side * 35.0)), y0, y1, HEAD_END, 1, "dark")
-        end_patch(s, "AftDoorBar", *sorted((side * 23.0, side * 35.0)), -6.0, -3.6, HEAD_END + 0.02, 1, "warn")
-    end_patch(s, "AftSlit", -34.0, 34.0, 17.0, 17.9, HEAD_END, 1, "window")
-    if s.lod != "LOD0":
-        return
-    for side in (-1, 1):
-        for i in range(4):
-            slope_panel(s, "BowLouvre", *sorted((side * 25.0, side * 35.0)), -97.0 + i * 2.6, -96.0 + i * 2.6,
-                        1, "second", 0.1)
-        for i in range(5):
-            top_patch(s, "RoofRib", *sorted((side * 26.0, side * 42.0)), 22.04, -77.0 + i * 4.6,
-                      -75.8 + i * 4.6, "dark")
+def top_of_head(z):
+    """Height of the roof of the head at z."""
+    for a, b in zip(HEAD, HEAD[1:]):
+        if z <= b[0]:
+            return a[3] + (b[3] - a[3]) * (z - a[0]) / (b[0] - a[0])
+    return HEAD[-1][3]
 
 
-def office(s):
-    """Drawing office on the roof of the head, with a dish and two masts."""
-    s.loft("Office", [(-80.0, 13.0, 21.5, 27.0, 3.0), (-74.0, 18.0, 21.5, 32.0, 5.0),
-                      (-58.0, 18.0, 21.5, 32.0, 5.0), (-53.0, 14.0, 21.5, 29.0, 4.0)], "second")
-    for side in (-1, 1):
-        side_strip(s, "OfficeGlass", side * 18.0, side, 26.4, -73.0, -59.0, 1.6, "window")
-    if s.lod == "LOD2":
-        return
-    top_patch(s, "OfficeRoof", -11.0, 11.0, 32.0, -72.0, -60.0, "accent")
-    top_patch(s, "OfficeHatch", -8.0, 8.0, 32.02, -70.0, -62.0, "dark")
-    for side in (-1, 1):
-        s.between("Mast", (side * 12.0, 31.0, -57.0), (side * 12.0, 40.0, -55.0), 0.4, "dark")
-        s.box("MastLamp", (side * 12.0, 40.4, -54.9), (1.0, 1.0, 1.0), "engine")
-    if s.lod == "LOD0":
-        s.cyl("DishFoot", (0.0, 33.0, -58.0), 0.9, 2.6, "dark", axis="Y", segments=6)
-        s.cyl("Dish", (0.0, 34.8, -58.0), 4.6, 1.2, "hull", axis="Y", radius_top=5.4, segments=10)
+def slope_panel(s, name, x0, x1, z0, z1, paint, lift=0.08):
+    """A flat panel on the sloping roof of the bow."""
+    y0, y1 = top_of_head(z0) + lift, top_of_head(z1) + lift
+    s.quad(name, [(x0, y1, z1), (x1, y1, z1), (x1, y0, z0), (x0, y0, z0)], paint)
 
 
-def dock_walls(s):
-    """The two walls of the slipway with their light bands."""
-    sections = WALLS if s.lod != "LOD2" else (WALLS[0], WALLS[2], WALLS[3])
-    for side in (-1, 1):
-        s.loft("DockWall", [(z, hx, low, high, chamfer, side * WALL_X) for z, hx, low, high, chamfer in sections],
-               "shell")
-        # Coaming along the inner edge, crane rail for the portals.
-        s.box("Coaming", (side * LEG_X, WALL + 0.1, 24.0), (5.0, 1.6, 144.0), "second")
-        outer, inner = side * OUTER, side * INNER
-        # Pilasters carry the portal cranes down the flank.
-        lip = OUTER + 0.9
-        rib = [(OUTER - 5.0, -28.6), (OUTER - 2.7, -28.6), (lip, -25.0), (lip, LEAN_LOW), (lip, 7.0),
-               (OUTER - 2.9, 10.8), (OUTER - 5.0, 10.8), (OUTER - 5.0, LEAN_LOW)]
-        rib = [(side * x, y) for x, y in rib]
-        for z in ARCHES if s.lod != "LOD2" else ():
-            extrude(s, "Pilaster", rib if side > 0 else rib[::-1], z - 2.5, z + 2.5, "second")
-            if s.lod != "LOD2":
-                for y0, y1 in ((-20.0, LEAN_LOW), (LEAN_LOW, 2.0)):
-                    side_strip(s, "PilasterLine", side * lip, side, (y0 + y1) / 2, z - 0.6, z + 0.6, y1 - y0,
-                               "accent")
-        side_strip(s, "WallLine", outer, side, 2.6, -18.0, 95.0, 1.4, "accent")
+# ------------------------------------------------------------------------ head
+def hatches(s, part, listed):
+    """Drone hatches in the aft face of `part`: a lined shaft and its frame; the
+    two door leaves are drawn by the game."""
+    for hatch in listed:
+        (x, y, z), (width, height), depth = hatch["at"], hatch["size"], hatch["depth"]
         if s.lod == "LOD2":
-            side_strip(s, "WallSlit", outer, side, -5.0, -16.0, 92.0, 1.0, "window")
-            side_strip(s, "SlipSlit", inner, -side, -4.0, -44.0, 92.0, 1.2, "window")
+            end_patch(s, "Mouth", x - width / 2, x + width / 2, y - height / 2, y + height / 2, z, 1, "dark")
             continue
-        for z0, z1 in ((-14.0, 8.0), (38.0, 62.0), (80.0, 92.0)):
-            side_strip(s, "WallSlit", outer, side, -3.0, z0, z1, 0.8, "window")
-        side_strip(s, "WallBand", outer, side, -13.0, -18.0, 95.0, 5.0, "dark")
-        for z0 in (-44.0, -18.0, 8.0, 34.0, 60.0, 82.0):
-            side_strip(s, "SlipSlit", inner, -side, -3.0, z0, z0 + 14.0, 0.9, "window")
-        # Launch mouth: hazard collar and signal lamps.
-        for i in range(3):
-            end_patch(s, "MouthStripe", *sorted((side * (42.8 + i * 2.8), side * (44.4 + i * 2.8))), -18.0, -13.0,
-                      MOUTH, 1, "warn")
-        end_patch(s, "MouthLamp", *sorted((side * 43.0, side * 50.0)), -3.4, -1.8, MOUTH, 1, "engine")
-        if s.lod != "LOD0":
-            continue
-        for i in range(9):
-            z = -38.0 + i * 15.0
-            side_strip(s, "Buttress", inner, -side, -8.0, z, z + 2.0, 11.0, "second")
-        for i in range(12):
-            top_patch(s, "WalkLamp", side * LEG_X - 0.7, side * LEG_X + 0.7, WALL + 0.9, -40.0 + i * 11.6,
-                      -38.4 + i * 11.6, "window")
-
-
-def slip_deck(s):
-    """Floor of the slipway: launch rails, lane lamps, cradles under the ship."""
-    s.box("SlipDeck", (0.0, (KEEL + DECK) / 2, (HEAD_END - 1.0 + DECK_END) / 2),
-          (2 * INNER + 2.0, DECK - KEEL, DECK_END - HEAD_END + 1.0), "second")
-    for side in (-1, 1):
-        top_patch(s, "LaunchRail", side * 9.0 - 1.0, side * 9.0 + 1.0, DECK, HEAD_END, DECK_END, "dark")
-        top_patch(s, "DeckLine", side * 23.0 - 0.6, side * 23.0 + 0.6, DECK, HEAD_END, DECK_END - 6.0, "accent")
-    stripes(s, "LipStripe", -INNER, INNER, -17.0, DECK_END, 3.4, 1, 6 if s.lod == "LOD2" else 20)
-    cradles = (-28.0, -6.0, 16.0, 41.0, 61.0, 81.0)
-    for z in cradles if s.lod != "LOD2" else cradles[1::2]:
-        s.box("Cradle", (0.0, DECK + 2.0, z), (26.0 if z < 70 else 16.0, 4.2, 4.0), "dark")
+        cutter = block(s, "Cutter", (x - width / 2, y - height / 2, z - depth),
+                       (x + width / 2, y + height / 2, z + 1.0), "dark")
+        common.carve(s, [part], cutter)
+        inner, middle = z - depth, z - depth / 2
+        end_patch(s, "ShaftBack", x - width / 2, x + width / 2, y - height / 2, y + height / 2, inner, 1, "dark")
+        for side in (-1, 1):
+            side_strip(s, "ShaftWall", x + side * width / 2, -side, y, inner, z - 0.02, height, "dark")
+            top_patch(s, "ShaftWall", x - width / 2, x + width / 2, y + side * height / 2, inner, z - 0.02, "dark",
+                      up=-side)
+        end_patch(s, "ShaftLamp", x - 0.8, x + 0.8, y + height / 2 - 0.9, y + height / 2 - 0.5, inner + 0.05, 1,
+                  "window")
         if s.lod == "LOD0":
             for side in (-1, 1):
-                s.box("CradleChock", (side * (11.0 if z < 70 else 6.4), DECK + 4.6, z), (3.0, 1.6, 4.4), "warn")
-    if s.lod == "LOD2":
-        return
-    for side in (-1, 1):
-        for i in range(10 if s.lod == "LOD0" else 5):
-            z = -42.0 + i * (15.0 if s.lod == "LOD0" else 30.0)
-            top_patch(s, "DeckLamp", side * 34.0 - 0.8, side * 34.0 + 0.8, DECK, z, z + 3.0, "window")
+                rail = x + side * (width / 2 - 0.3)
+                top_patch(s, "ShaftRail", rail - 0.15, rail + 0.15, y - height / 2 + 0.03, inner, z, "accent")
+        if s.lod == "LOD1":
+            end_patch(s, "HatchLintel", x - width / 2, x + width / 2, y + height / 2, y + height / 2 + 0.6, z, 1,
+                      "accent")
+            continue
+        for side in (-1, 1):
+            s.box("HatchFrame", (x, y + side * (height / 2 + 0.3), z + 0.08), (width + 1.2, 0.6, 0.24), "accent")
+            s.box("HatchPost", (x + side * (width / 2 + 0.3), y, z + 0.08), (0.6, height, 0.24), "accent")
 
 
-def ship_on_stocks(s):
-    """The hull under construction: plated aft, bare frames towards the mouth."""
-    s.loft("NewHull", [(-38.0, 14.0, -7.0, 9.0, 4.0), (-24.0, 20.0, -10.0, 12.0, 6.0),
-                       (22.0, 20.0, -10.0, 12.0, 6.0), (26.0, 19.4, -10.0, 11.0, 6.0)], "hull")
-    s.loft("NewBridge", [(-20.0, 6.0, 11.5, 15.0, 1.5), (-14.0, 8.0, 11.5, 19.0, 2.5),
-                         (-2.0, 8.0, 11.5, 19.0, 2.5), (2.0, 5.0, 11.5, 14.0, 1.5)], "second")
-    for side in (-1, 1):
-        s.cyl("NewNozzle", (side * 7.0, 0.0, -41.6), 4.4, 8.0, "dark", radius_top=3.2, segments=8)
-        side_strip(s, "Primer", side * 20.0, side, 0.0, -10.0, 6.0, 9.0, "primer")
-    top_patch(s, "Primer", -12.0, 1.0, 12.0, 6.0, 20.0, "primer")
-    for side in (-1, 1):
-        x = side * 22.5
-        s.loft("NewPod", [(-34.0, 3.0, -5.0, 3.0, 1.5, x), (-26.0, 4.0, -6.0, 5.0, 2.0, x),
-                          (-4.0, 4.0, -6.0, 5.0, 2.0, x), (6.0, 2.0, -4.0, 1.0, 1.0, x - side * 1.5)], "second")
-    # Plating grows from the keel upwards and forwards.
-    s.loft("NewBelly", [(25.0, 19.3, -10.1, -2.0, 6.0), (38.0, 18.8, -10.1, -3.4, 6.0),
-                        (47.0, 17.8, -10.1, -5.0, 5.0)], "hull")
-    for x, y, z, height in ((19.0, 2.0, 30.5, 8.0), (-19.0, 3.0, 31.0, 6.0), (-18.6, 1.0, 40.5, 5.0),
-                            (17.4, 0.0, 50.0, 6.0)):
-        s.box("PatchPlate", (x, y, z), (0.9, height, 8.0), "hull" if x > 0 else "primer")
-    if s.lod != "LOD2":
-        for z, hx, _, high in FRAMES[:4:2]:
-            s.box("DeckBeam", (0.0, high - 0.5, z), (2 * hx - 1.0, 1.0, 1.0), "primer")
-    s.box("Keel", (0.0, -9.0, 60.0), (3.4, 2.0, 68.0), "primer")
-    frames = FRAMES if s.lod == "LOD0" else FRAMES[::2] if s.lod == "LOD1" else FRAMES[1::2]
-    for z, hx, low, high in frames:
-        rim = 1.6 if s.lod != "LOD2" else 2.2
-        c = min(6.0, hx * 0.45)
-        extrude(s, "Frame", [(-hx + c, low), (hx - c, low), (hx, low + c), (hx, high), (hx - rim, high),
-                             (hx - rim, low + c + 0.6), (hx - c - 0.6, low + rim), (-hx + c + 0.6, low + rim),
-                             (-hx + rim, low + c + 0.6), (-hx + rim, high), (-hx, high), (-hx, low + c)],
-                z - 0.8, z + 0.8, "primer" if z < 56 else "hull")
-    for side in (-1, 1):
-        # Stringers from the plating to the stem.
-        points = [(side * 19.2, 3.0, 26.0)] + [(side * (hx - 0.6), 3.0, z) for z, hx, _, _ in FRAMES[2::2]]
-        points.append((0.0, 3.0, 99.0))
-        if s.lod != "LOD2":
-            for a, b in zip(points, points[1:]):
-                s.between("Stringer", a, b, 0.55, "hull")
-            upper = [(side * (hx - 0.8), high, z) for z, hx, _, high in FRAMES[::3]]
-            for a, b in zip(upper, upper[1:]):
-                s.between("Gunwale", a, b, 0.55, "hull")
-        else:
-            s.between("Stringer", points[0], points[-1], 0.7, "hull")
-    s.between("Stem", (0.0, -9.0, 93.0), (0.0, 7.0, 99.0), 1.2, "primer")
+def head(s):
+    """The gate head with the wedge bow and the mouth wall of the docks."""
+    shell = s.loft("Head", list(HEAD), "shell")
+    cutter = block(s, "Cutter", (-37.15, -21.65, FACE - 4.0), (37.15, 21.65, FACE + common.GATE_DEPTH + 0.4), "dark")
+    common.carve(s, [shell], cutter)
+    hatches(s, shell, DOCKS[0]["hatches"])
+    chin = s.loft("Chin", list(CHIN), "shell")
+    hatches(s, chin, DOCKS[1]["hatches"] + DOCKS[2]["hatches"])
+    bow, aft = FACE + 0.5, HEAD_END
     if s.lod == "LOD2":
+        end_patch(s, "Sign", -24.0, 24.0, 30.0, 35.0, bow, -1, "accent")
+        for side in (-1, 1):
+            side_strip(s, "HeadBand", side * 63.0, side, 4.0, -94.0, -54.0, 4.0, "dark")
         return
+    end_patch(s, "Sign", -26.0, 26.0, 29.8, 35.4, bow, -1, "dark")
+    end_patch(s, "SignBar", -23.0, 23.0, 33.4, 34.4, bow - 0.02, -1, "accent")
+    end_patch(s, "SignSlit", -16.0, 16.0, 31.0, 31.7, bow - 0.02, -1, "window")
     for side in (-1, 1):
-        side_strip(s, "NewPorts", side * 20.0, side, 6.8, -22.0, -12.0, 0.7, "dark")
-        side_strip(s, "NewPorts", side * 20.0, side, 6.8, 9.0, 20.0, 0.7, "dark")
-        # Welders at the edge of the plating.
-        for y in (-3.0, 5.0):
-            end_patch(s, "Weld", side * 17.0 - 0.6, side * 17.0 + 0.6, y - 0.6, y + 0.6, 26.0, 1, "engine")
-    top_patch(s, "BridgeGlass", -6.0, 6.0, 19.0, -13.0, -10.0, "canopy")
+        x0, x1 = sorted((side * 20.0, side * 36.0))
+        slope_panel(s, "BowPlate", x0, x1, -132.0, -117.0, "dark")
+        slope_panel(s, "BowSlot", x0 + 3.0, x1 - 3.0, -125.0, -123.6, "window", 0.12)
+        slope_panel(s, "BowChevron", *sorted((side * 39.0, side * 43.0)), -132.0, -116.0, "accent")
+        side_strip(s, "HeadSlit", side * 63.0, side, 38.0, -94.0, -58.0, 0.9, "window")
+        side_strip(s, "HeadSlit", side * 63.0, side, 16.0, -100.0, -58.0, 0.9, "window")
+        side_strip(s, "HeadBand", side * 63.0, side, 4.0, -108.0, -54.0, 5.0, "dark")
+        side_strip(s, "HeadLine", side * 63.04, side, 7.6, -108.0, -54.0, 0.8, "accent")
+        side_strip(s, "ChinSlit", side * 94.0, side, -52.0, -66.0, -52.0, 0.9, "window")
+        side_strip(s, "ChinBand", side * 94.0, side, -86.0, -66.0, -52.0, 4.0, "dark")
+        # Mouth wall: the edges of the large dock and the pips of the dock numbers.
+        end_patch(s, "DockEdge", *sorted((side * 45.5, side * 47.0)), -27.0, 40.0, aft, 1, "accent")
+        end_patch(s, "DockSlit", *sorted((side * 24.0, side * 42.0)), 16.0, 17.0, aft, 1, "window")
+        end_patch(s, "DockSlit", *sorted((side * 30.0, side * 62.0)), -46.0, -45.2, aft, 1, "window")
+    stripes(s, "MouthStripe", -44.0, 44.0, 36.6, aft, 1.6, 1, 22 if s.lod == "LOD0" else 11)
+    for number, (x, y) in enumerate(((0.0, 52.0), (46.0, -67.0), (-46.0, -67.0)), 1):
+        for i in range(number):
+            left = x + (i - (number - 1) / 2) * 3.4
+            end_patch(s, "DockPip", left - 1.2, left + 1.2, y - 1.2, y + 1.2, aft, 1, "window")
     if s.lod != "LOD0":
         return
-    for z in (-24.0, -8.0, 8.0, 21.0):
-        top_patch(s, "Seam", -13.0, 13.0, 12.0, z, z + 0.6, "dark")
-    for x, y, z in ((-7.0, 12.0, 24.0), (9.0, 12.0, 25.0), (0.0, -7.2, 31.0), (12.0, -6.0, 41.0)):
-        s.box("Spark", (x, y + 0.4, z), (0.8, 0.8, 0.8), "window")
-
-
-def cranes(s):
-    """Three portal cranes over the slipway, joined by two top rails."""
-    for z in ARCHES:
-        extrude(s, "Portal", list(ARCH), z - ARCH_HALF, z + ARCH_HALF, "accent")
-        for side in (-1, 1):
-            s.box("PortalLeg", (side * LEG_X, (WALL - 0.5 + LEAN_HIGH) / 2, z),
-                  (LEG_OUT - LEG_IN, LEAN_HIGH - WALL + 0.5, 2 * ARCH_HALF), "accent")
-            if s.lod == "LOD2":
-                continue
-            s.box("PortalFoot", (side * LEG_X, WALL + 2.0, z), (5.4, 5.0, 2 * ARCH_HALF + 3.0), "dark")
-            for face in (-1, 1):
-                end_patch(s, "PortalSlit", side * LEG_X - 0.45, side * LEG_X + 0.45, 18.0, 36.0,
-                          z + face * ARCH_HALF, face, "window")
-                if s.lod == "LOD0":
-                    stripes(s, "PortalHazard", *sorted((side * (LEG_IN + 0.4), side * (LEG_OUT - 0.4))), 15.4,
-                            z + face * ARCH_HALF, 2.4, face, 4)
-                    end_patch(s, "PortalKnee", *sorted((side * 30.0, side * 34.0)), 48.4, 51.6,
-                              z + face * ARCH_HALF, face, "dark")
-        if s.lod != "LOD2":
-            top_patch(s, "BeamLamp", -29.0, -12.0, 48.0, z - 0.6, z + 0.6, "window", up=-1)
-            top_patch(s, "BeamLamp", 12.0, 29.0, 48.0, z - 0.6, z + 0.6, "window", up=-1)
     for side in (-1, 1):
-        s.box("TopRail", (side * 33.0, 55.2, (ARCHES[0] + ARCHES[2]) / 2),
-              (3.0, 3.0, ARCHES[2] - ARCHES[0] + 2 * ARCH_HALF + 3.0), "second")
-    # Trolleys with their loads: a hull plate and the next frame.
-    s.box("Trolley", (14.0, 46.0, ARCHES[0]), (10.0, 4.2, 7.0), "dark")
-    s.box("Plate", (14.0, 23.0, ARCHES[0]), (15.0, 1.4, 11.0), "hull")
-    s.box("Trolley", (-12.0, 46.0, ARCHES[2]), (10.0, 4.2, 7.0), "dark")
-    s.box("Girder", (-12.0, 32.0, ARCHES[2]), (15.0, 2.4, 2.4), "primer")
+        for i in range(5):
+            top_patch(s, "RoofRib", *sorted((side * 24.0, side * 44.0)), 61.0, -82.0 + i * 5.0, -80.6 + i * 5.0,
+                      "dark")
+
+
+def roof(s):
+    """Drawing office with its dish, and the cab of the yard master which looks
+    down into the large dock."""
+    s.loft("Office", [(-84.0, 12.0, 60.6, 66.0, 3.0), (-78.0, 17.0, 60.6, 70.0, 5.0),
+                      (-61.0, 17.0, 60.6, 70.0, 5.0), (-56.0, 13.0, 60.6, 68.0, 4.0)], "second")
+    for side in (-1, 1):
+        side_strip(s, "OfficeGlass", side * 17.0, side, 64.6, -77.0, -62.0, 1.6, "window")
+    x = -38.0
+    s.loft("CabShaft", [(-72.0, 3.0, 60.6, 68.0, 1.0, x), (-64.0, 3.0, 60.6, 68.0, 1.0, x)], "second")
+    s.loft("Cab", [(-74.0, 4.0, 67.5, 73.0, 1.6, x), (-70.0, 6.0, 66.5, 75.0, 2.0, x),
+                   (-62.0, 5.6, 66.5, 75.0, 2.0, x)], "accent")
+    end_patch(s, "CabGlass", x - 3.8, x + 3.8, 69.5, 73.0, -62.0, 1, "window")
     if s.lod == "LOD2":
         return
-    for x in (9.0, 19.0):
-        s.between("Cable", (14.0 + (x - 14.0) * 0.4, 44.0, ARCHES[0]), (x, 23.6, ARCHES[0]), 0.25, "dark")
-    for x in (-17.0, -7.0):
-        s.between("Cable", (-12.0 + (x + 12.0) * 0.4, 44.0, ARCHES[2]), (x, 33.0, ARCHES[2]), 0.25, "dark")
-    top_patch(s, "PlateMark", 8.0, 20.0, 23.7, ARCHES[0] - 1.0, ARCHES[0] + 1.0, "warn")
+    top_patch(s, "OfficeRoof", -10.0, 10.0, 70.0, -76.0, -64.0, "accent")
+    top_patch(s, "OfficeHatch", -7.0, 7.0, 70.03, -74.0, -66.0, "dark")
+    for side in (-1, 1):
+        s.between("Mast", (side * 11.0, 69.0, -60.0), (side * 11.0, 80.0, -58.0), 0.4, "dark")
+        s.box("MastLamp", (side * 11.0, 80.4, -57.9), (1.0, 1.0, 1.0), "engine")
+    if s.lod == "LOD0":
+        s.cyl("DishFoot", (0.0, 71.0, -61.0), 0.9, 2.4, "dark", axis="Y", segments=6)
+        s.cyl("Dish", (0.0, 72.8, -61.0), 4.0, 1.2, "hull", axis="Y", radius_top=4.8, segments=10)
 
 
+def quay_roots(s):
+    """Sponsons the quay wings grow out of, aft of the head."""
+    for side in (-1, 1):
+        s.loft("QuayRoot", [(-52.0, 5.0, -31.6, 10.0, 3.0, side * 61.0), (-30.0, 5.0, -31.6, 10.0, 3.0, side * 61.0),
+                            (-18.0, 4.0, -31.6, 6.0, 2.4, side * 60.5)], "second")
+
+
+# ----------------------------------------------------------------------- docks
+def keel(s):
+    """Slab between the large dock and the small ones, ledges beside it, and aft
+    of the small docks the two girders which carry the large one further."""
+    block(s, "Keel", (-64.0, KEEL_LOW, HEAD_END - 1.0), (64.0, KEEL_TOP, SMALL_END), "second")
+    for side in (-1, 1):
+        low, high = sorted((side * 63.6, side * 80.0))
+        block(s, "Ledge", (low, KEEL_LOW + 0.05, HEAD_END - 0.8), (high, LEDGE_TOP, SMALL_END - 0.1), "shell")
+        low, high = sorted((side * 56.4, side * 63.4))
+        block(s, "Girder", (low, KEEL_LOW + 0.1, SMALL_END - 1.0), (high, KEEL_TOP - 0.05, BIG_END + 1.0), "shell")
+        # Launch rails of the large dock.
+        top_patch(s, "LaunchRail", side * 24.0 - 1.2, side * 24.0 + 1.2, KEEL_TOP, HEAD_END + 2.0, SMALL_END, "dark")
+        top_patch(s, "DeckLine", side * 42.0 - 0.6, side * 42.0 + 0.6, KEEL_TOP, HEAD_END + 2.0, SMALL_END,
+                  "accent")
+    block(s, "AftSpine", (-6.0, KEEL_LOW + 0.2, SMALL_END - 1.0), (6.0, -33.0, BIG_END - 5.0), "second")
+    for z in BIG_Z:
+        if z > SMALL_END:
+            block(s, "CrossBeam", (-56.6, -40.0, z - HALF + 0.1), (56.6, KEEL_TOP - 0.02, z + HALF - 0.1), "second")
+    stripes(s, "LipStripe", -63.0, 63.0, -36.0, SMALL_END, 5.0, 1, 6 if s.lod == "LOD2" else 18)
+    if s.lod == "LOD2":
+        return
+    for side in (-1, 1):
+        step = 16.0 if s.lod == "LOD0" else 40.0
+        z = -36.0
+        while z < SMALL_END - 8.0:
+            top_patch(s, "FloorLamp", side * 50.0 - 0.8, side * 50.0 + 0.8, KEEL_TOP, z, z + 3.0, "window")
+            z += step
+        z = SMALL_END + 8.0
+        while z < BIG_END - 8.0:
+            top_patch(s, "GirderLamp", side * 60.0 - 0.8, side * 60.0 + 0.8, KEEL_TOP - 0.05, z, z + 3.0,
+                      "window")
+            z += step
+        side_strip(s, "KeelLine", side * 63.4, side, -35.0, SMALL_END + 1.0, BIG_END - 2.0, 1.2, "accent")
+
+
+def large_dock(s):
+    """Five portals with chamfered shoulders, corner longerons, two top rails."""
+    profile = [(-63.0, -40.6), (-56.0, -40.6), (-56.0, 61.0), (56.0, 61.0), (56.0, -40.6), (63.0, -40.6),
+               (63.0, 54.0), (49.0, 68.0), (-49.0, 68.0), (-63.0, 54.0)]
+    for z in BIG_Z:
+        extrude(s, "Portal", profile, z - HALF, z + HALF, "accent")
+        if s.lod == "LOD2":
+            continue
+        for side in (-1, 1):
+            side_strip(s, "PortalSlit", side * 63.0, side, 36.0, z - 0.7, z + 0.7, 26.0, "window")
+            side_strip(s, "PortalLamp", side * 56.0, -side, 40.0, z - 0.5, z + 0.5, 16.0, "window")
+            for face in (-1, 1):
+                end_patch(s, "PortalHazard", *sorted((side * 56.6, side * 62.4)), -20.0, -17.0, z + face * HALF,
+                          face, "dark")
+                if s.lod == "LOD0":
+                    end_patch(s, "PortalMark", *sorted((side * 56.6, side * 62.4)), -16.4, -15.0,
+                              z + face * HALF, face, "hull")
+        top_patch(s, "BeamLamp", -44.0, -14.0, 61.0, z - 0.6, z + 0.6, "window", up=-1)
+        top_patch(s, "BeamLamp", 14.0, 44.0, 61.0, z - 0.6, z + 0.6, "window", up=-1)
+    for side in (-1, 1):
+        low, high = sorted((side * 57.0, side * 62.0))
+        block(s, "Longeron", (low, 53.0, BIG_Z[0]), (high, 59.0, BIG_Z[-1]), "second")
+        low, high = sorted((side * 29.0, side * 31.0))
+        block(s, "TopRail", (low, 68.0 - 0.3, BIG_Z[0]), (high, 71.0, BIG_Z[-1]), "second")
+        if s.lod != "LOD0":
+            continue
+        # Braces of the upper side wall, outside the free volume.
+        for a, b in zip(BIG_Z, BIG_Z[1:]):
+            middle = (a + b) / 2
+            s.between("Brace", (side * 59.5, 34.0, a), (side * 59.5, 54.0, middle), 0.9, "second")
+            s.between("Brace", (side * 59.5, 54.0, middle), (side * 59.5, 34.0, b), 0.9, "second")
+    # Two travelling welders on the top rails.
+    for z, x in ((60.0, 16.0), (244.0, -16.0)):
+        if s.lod == "LOD2":
+            continue
+        block(s, "Trolley", (-32.0, 70.8, z - 3.0), (32.0, 73.0, z + 3.0), "dark")
+        block(s, "Carriage", (x - 4.0, 65.0, z - 2.5), (x + 4.0, 70.9, z + 2.5), "accent")
+        s.between("WelderArm", (x, 65.2, z), (x + 3.0, 62.0, z + 3.0), 0.6, "warn")
+        s.box("WelderHead", (x + 3.0, 61.8, z + 3.0), (1.4, 1.0, 1.4), "engine")
+
+
+def small_docks(s):
+    """Spine between the two docks, outer longerons and three portals."""
+    block(s, "Spine", (-5.0, -104.0, -52.0), (5.0, -98.0, 147.0), "second")
+    for side in (-1, 1):
+        low, high = sorted((side * 87.0, side * 94.0))
+        block(s, "LowRail", (low, -104.0, -52.0), (high, -98.0, 147.0), "shell")
+        block(s, "HighRail", (low, -48.0, -52.0), (high, KEEL_LOW - 0.05, 147.0), "shell")
+        side_strip(s, "RailLine", side * 94.0, side, -101.0, -40.0, 140.0, 1.2, "accent")
+        if s.lod != "LOD2":
+            side_strip(s, "RailSlit", side * 94.0, side, -44.0, -30.0, 136.0, 0.9, "window")
+            top_patch(s, "DockRail", side * 87.0 - 1.6, side * 87.0 + 1.6, -98.0, -46.0, 141.0, "dark")
+        for z in SMALL_Z:
+            z0, z1 = z - HALF, z + HALF
+            low, high = sorted((side * 87.2, side * 93.6))
+            block(s, "Portal", (low, -103.6, z0), (high, -41.3, z1), "accent")
+            low, high = sorted((side * 4.0, side * 87.6))
+            block(s, "FloorBeam", (low, -103.8, z0 + 0.2), (high, -98.0, z1 - 0.2), "accent")
+            if s.lod == "LOD2":
+                continue
+            low, high = sorted((side * 79.6, side * 88.0))
+            block(s, "Hanger", (low, KEEL_LOW + 0.02, z0 + 0.2), (high, LEDGE_TOP - 0.1, z1 - 0.2), "accent")
+            side_strip(s, "PortalSlit", side * 93.6, side, -70.0, z - 0.7, z + 0.7, 30.0, "window")
+            top_patch(s, "FloorLamp", *sorted((side * 14.0, side * 38.0)), -98.0, z - 0.6, z + 0.6, "window")
+            top_patch(s, "FloorLamp", *sorted((side * 54.0, side * 78.0)), -98.0, z - 0.6, z + 0.6, "window")
+            for face in (-1, 1):
+                end_patch(s, "PortalMark", *sorted((side * 87.8, side * 93.0)), -90.0, -87.0, z + face * HALF,
+                          face, "dark")
+    for z in SMALL_Z:
+        block(s, "SpinePost", (-4.6, -99.0, z - HALF + 0.3), (4.6, KEEL_LOW + 0.3, z + HALF - 0.3), "accent")
+    if s.lod != "LOD0":
+        return
+    previous = HEAD_END
+    for z in SMALL_Z:
+        s.between("SpineBrace", (0.0, -98.5, previous), (0.0, -41.5, z - HALF), 1.0, "second")
+        previous = z + HALF
+
+
+def berth_stubs(s):
+    """Short arms with a dark pad which hold a delivered ship."""
+    for side in (-1, 1):
+        for z in UPPER_STUBS:
+            low, high = sorted((side * 62.6, side * 69.8))
+            block(s, "Stub", (low, 59.0, z - 2.5), (high, 65.0, z + 2.5), "second")
+            if s.lod == "LOD2":
+                continue
+            low, high = sorted((side * 69.4, side * 70.8))
+            block(s, "StubPad", (low, 57.0, z - 3.5), (high, 67.0, z + 3.5), "dark")
+        for z in LOWER_STUBS:
+            low, high = sorted((side * 93.4, side * 103.0))
+            block(s, "Stub", (low, -73.0, z - 2.5), (high, -67.0, z + 2.5), "second")
+            if s.lod == "LOD2":
+                continue
+            low, high = sorted((side * 102.6, side * 104.2))
+            block(s, "StubPad", (low, -75.0, z - 3.5), (high, -65.0, z + 3.5), "dark")
+
+
+# ------------------------------------------------------------- yard equipment
 def open_frame(s, x, y, z0, z1, half, paint):
     """A container frame without its skin."""
     height = 2 * half
@@ -482,97 +528,72 @@ def crate(s, x, y, z0, z1, half, paint):
 
 
 def container_line(s):
-    """Press hall, bare frame, plating, paint booth and two finished boxes."""
-    x, floor, half = LINE_X, WALL + 1.2, LINE_HALF
-    s.box("LineDeck", (x, WALL + 0.55, 31.5), (10.8, 1.3, 139.0), "dark")
-    # Press hall: the sheets become frames.
-    s.loft("PressHall", [(-37.0, 4.8, WALL, 22.0, 2.5, x + 0.1), (-32.0, 5.1, WALL, 25.0, 2.5, x + 0.1),
-                         (-12.0, 5.1, WALL, 25.0, 2.5, x + 0.1)], "second")
-    end_patch(s, "PressMouth", x - 3.6, x + 3.6, floor, floor + 9.0, -12.0, 1, "window")
-    side_strip(s, "PressSlit", x + 5.2, 1, 19.0, -31.0, -15.0, 0.9, "window")
-    s.cyl("PressStack", (x + 1.5, 27.0, -28.0), 1.6, 5.0, "dark", axis="Y", segments=8)
+    """Press hall, bare frame, plating, paint booth and two finished boxes on
+    the right ledge.  Nothing rises into the berths of the quay above."""
+    x, floor, half = 73.5, LEDGE_TOP + 0.8, 4.6
+    block(s, "LineDeck", (x - 5.4, LEDGE_TOP - 0.1, -20.0), (x + 5.4, floor, 148.0), "dark")
+    s.loft("PressHall", [(-18.0, 4.6, floor - 0.2, -29.0, 2.0, x), (-14.0, 5.1, floor - 0.2, -27.0, 2.5, x),
+                         (8.0, 5.1, floor - 0.2, -27.0, 2.5, x)], "second")
+    end_patch(s, "PressMouth", x - 3.4, x + 3.4, floor, floor + 6.5, 8.0, 1, "window")
     if s.lod == "LOD2":
-        crate(s, x, floor, -6.0, 40.0, half, "hull")
-        crate(s, x, floor, 56.0, 98.0, half, "accent")
-        s.box("PaintBooth", (x, 24.0, 48.0), (11.4, 5.0, 7.0), "second")
+        crate(s, x, floor, 14.0, 56.0, half, "hull")
+        crate(s, x, floor, 76.0, 120.0, half, "accent")
         return
-    open_frame(s, x, floor, -7.0, 13.0, half, "primer")
-    # Plating: the frame gets its floor and its far wall.
-    open_frame(s, x, floor, 20.0, 40.0, half, "hull")
-    s.box("SkinFloor", (x, floor + 0.5, 30.0), (2 * half, 1.0, 20.0), "hull")
-    s.box("SkinWall", (x + half, floor + half, 26.0), (0.6, 2 * half, 12.0), "hull")
-    # Paint booth: a short portal with a glow inside.
+    side_strip(s, "PressSlit", x + 5.1, 1, -31.0, -13.0, 5.0, 0.9, "window")
+    open_frame(s, x, floor, 14.0, 30.0, half, "primer")
+    open_frame(s, x, floor, 36.0, 56.0, half, "hull")
+    s.box("SkinFloor", (x, floor + 0.5, 46.0), (2 * half, 1.0, 20.0), "hull")
+    s.box("SkinWall", (x + half, floor + half, 42.0), (0.6, 2 * half, 12.0), "hull")
     for side in (-1, 1):
-        s.box("BoothLeg", (x + side * 5.25, floor + 6.0, 48.0), (1.0, 13.0, 7.0), "second")
-        side_strip(s, "BoothGlow", x + side * 4.75, -side, floor + 6.0, 45.6, 50.4, 9.0, "engine")
-    s.box("BoothRoof", (x, floor + 13.6, 48.0), (11.5, 2.6, 7.6), "accent")
-    crate(s, x, floor, 56.0, 76.0, half, "accent")
-    crate(s, x, floor, 79.0, 99.0, half, "teal")
+        s.box("BoothLeg", (x + side * 5.25, floor + 4.8, 65.0), (1.0, 9.6, 7.0), "second")
+        side_strip(s, "BoothGlow", x + side * 4.75, -side, floor + 4.6, 62.6, 67.4, 7.0, "engine")
+    s.box("BoothRoof", (x, floor + 9.9, 65.0), (11.5, 1.2, 7.6), "accent")
+    crate(s, x, floor, 76.0, 96.0, half, "accent")
+    crate(s, x, floor, 100.0, 120.0, half, "teal")
     if s.lod != "LOD0":
         return
     for side in (-1, 1):
-        top_patch(s, "Rollers", x + side * 3.4 - 0.6, x + side * 3.4 + 0.6, floor, -12.0, 101.0, "hull")
-    # Welding arm reaching over the plating station from the outer edge.
-    s.box("ArmFoot", (x + 4.7, floor + 1.0, 35.0), (2.0, 2.0, 3.0), "dark")
-    s.between("ArmLower", (x + 4.7, floor + 1.6, 35.0), (x + 4.2, 24.6, 33.0), 0.8, "warn")
-    s.between("ArmUpper", (x + 4.2, 24.6, 33.0), (x - 0.5, 23.0, 30.0), 0.7, "warn")
-    s.box("ArmHead", (x - 0.5, 22.4, 30.0), (1.6, 1.8, 1.6), "dark")
-    s.box("ArmSpark", (x - 0.5, 21.2, 30.0), (0.8, 0.8, 0.8), "engine")
+        top_patch(s, "Rollers", x + side * 3.4 - 0.6, x + side * 3.4 + 0.6, floor, 8.0, 146.0, "hull")
+    s.box("ArmFoot", (x + 4.7, floor + 1.0, 52.0), (2.0, 2.0, 3.0), "dark")
+    s.between("ArmLower", (x + 4.7, floor + 1.6, 52.0), (x + 4.2, -27.4, 50.0), 0.7, "warn")
+    s.between("ArmUpper", (x + 4.2, -27.4, 50.0), (x - 0.5, -27.8, 46.0), 0.6, "warn")
+    s.box("ArmSpark", (x - 0.5, -28.6, 46.0), (0.8, 0.8, 0.8), "engine")
 
 
-def wall_top(s):
-    """Yard master's tower and the plate store on the left (-X) wall."""
-    x = YARD_X
-    s.loft("TowerShaft", [(-4.0, 3.5, WALL, 23.0, 1.8, x), (12.0, 3.5, WALL, 23.0, 1.8, x)], "second")
-    s.loft("TowerCab", [(-6.0, 3.8, 22.0, 29.0, 2.0, x), (-2.0, 5.5, 21.0, 31.0, 2.4, x),
-                        (10.0, 5.5, 21.0, 31.0, 2.4, x), (14.0, 3.8, 22.0, 29.0, 2.0, x)], "shell")
-    for side in (-1, 1):
-        side_strip(s, "CabGlass", x + side * 5.5, side, 26.2, -1.0, 9.0, 2.2, "window")
-    if s.lod != "LOD2":
-        top_patch(s, "CabRoof", x - 3.0, x + 3.0, 31.0, -1.0, 9.0, "accent")
-        s.between("CabMast", (x - 1.8, 30.5, 4.0), (x - 1.8, 38.0, 4.0), 0.35, "dark")
-        s.box("CabLamp", (x - 1.8, 38.4, 4.0), (1.0, 1.0, 1.0), "warn")
-    # Plate stacks and girders.
-    stacks = ((37.0, 45.0, 6.0, "hull"), (47.0, 55.0, 4.2, "primer"), (57.0, 65.0, 5.4, "second"))
+def plate_store(s):
+    """Plates and girders waiting on the left ledge."""
+    x, floor = -73.5, LEDGE_TOP
+    stacks = ((20.0, 30.0, 6.0, "hull"), (33.0, 43.0, 4.2, "primer"), (46.0, 56.0, 5.4, "second"))
     for z0, z1, height, paint in stacks:
-        s.box("PlateStack", (x, WALL + height / 2, (z0 + z1) / 2), (10.0, height, z1 - z0), paint)
+        block(s, "PlateStack", (x - 5.0, floor - 0.1, z0), (x + 5.0, floor + height, z1), paint)
         if s.lod == "LOD0":
             for level in range(1, int(height / 1.4)):
-                side_strip(s, "PlateGap", x - 5.0, -1, WALL + level * 1.4, z0, z1, 0.25, "dark")
+                side_strip(s, "PlateGap", x - 5.0, -1, floor + level * 1.4, z0, z1, 0.25, "dark")
     if s.lod == "LOD2":
-        s.box("Girders", (x, WALL + 2.0, 90.0), (10.0, 4.0, 15.0), "primer")
+        block(s, "Girders", (x - 5.0, floor - 0.1, 64.0), (x + 5.0, floor + 4.0, 98.0), "primer")
         return
     for dx in (-4.2, -1.4, 1.4, 4.2):
-        s.box("Girder", (x + dx, WALL + 1.2, 90.0), (1.6, 2.4, 15.0), "primer")
-    for dx in (-2.8, 0.0, 2.8):
-        s.box("Girder", (x + dx, WALL + 3.6, 90.0), (1.6, 2.4, 15.0), "primer")
+        s.box("Girder", (x + dx, floor + 1.1, 72.0), (1.6, 2.4, 16.0), "primer")
+        s.box("Girder", (x + dx * 0.7, floor + 1.1, 90.0), (1.4, 2.4, 14.0), "primer")
 
 
 def magazine(s):
-    """Material store under the deck; the freight cells sit on its aft face."""
-    sections = STORE if s.lod != "LOD2" else (STORE[0], STORE[2], STORE[3])
-    s.loft("Magazine", list(sections), "shell")
+    """Material store under the head; the freight cells sit on its aft face."""
+    s.loft("Magazine", list(STORE), "shell")
     for side in (-1, 1):
-        side_strip(s, "StoreBand", side * FLANK, side, -41.0, 22.0, 61.0, 8.0, "dark")
-        side_strip(s, "StoreSlit", side * (FLANK + 0.02), side, -41.0, 26.0, 57.0, 0.9, "window")
-        top_patch(s, "StoreGlow", side * 22.0 - 0.9, side * 22.0 + 0.9, STORE_LOW, 34.0, 60.0, "engine", up=-1)
-        # Hangers of the cell wall under the overhanging deck.
-        for x in (15.0, 45.0):
-            s.box("CellHanger", (side * x, (FIELD[1] + 7.0 + KEEL) / 2, 70.0),
-                  (3.0, KEEL - FIELD[1] - 7.0, 4.0), "second")
+        side_strip(s, "StoreBand", side * 62.0, side, -117.0, -58.0, -18.0, 8.0, "dark")
+        side_strip(s, "StoreSlit", side * 62.03, side, -117.0, -54.0, -22.0, 0.9, "window")
+        top_patch(s, "StoreGlow", side * 24.0 - 0.9, side * 24.0 + 0.9, -134.0, -56.0, -22.0, "engine", up=-1)
     if s.lod == "LOD2":
         return
-    end_patch(s, "StoreTop", -51.0, 51.0, -38.0, -29.0, STORE_END, 1, "dark")
-    stripes(s, "StoreStripe", -46.0, 46.0, -33.5, STORE_END + 0.02, 2.0, 1, 26 if s.lod == "LOD0" else 13)
-    for side in (-1, 1):
-        top_patch(s, "StoreHatch", *sorted((side * 26.0, side * 44.0)), STORE_LOW, 22.0, 40.0, "dark", up=-1)
+    end_patch(s, "StoreTop", -52.0, 52.0, -112.0, -103.0, STORE_END, 1, "dark")
+    stripes(s, "StoreStripe", -48.0, 48.0, -107.5, STORE_END + 0.02, 2.0, 1, 26 if s.lod == "LOD0" else 13)
     if s.lod != "LOD0":
         return
     for side in (-1, 1):
-        for i in range(5):
-            s.box("BellyFin", (side * 12.0, STORE_LOW - 0.2, 40.0 + i * 5.0), (10.0, 1.2, 1.6), "dark")
-        s.between("StorePipe", (side * 34.0, -27.4, -46.0), (side * 34.0, -27.4, -20.0), 1.6, "second")
-        s.between("StorePipe", (side * 34.0, -27.4, -20.0), (side * 40.0, -34.0, 2.0), 1.6, "second")
+        for i in range(4):
+            s.box("BellyFin", (side * 12.0, -134.2, -54.0 + i * 5.0), (10.0, 1.2, 1.6), "dark")
+        s.between("StorePipe", (side * 68.0, -96.0, -60.0), (side * 56.0, -112.0, -30.0), 1.6, "second")
 
 
 def body(s):
@@ -580,11 +601,12 @@ def body(s):
     s.paint["primer"] = "#B4603C"
     s.paint["teal"] = "#3F7C86"
     head(s)
-    office(s)
-    dock_walls(s)
-    slip_deck(s)
-    ship_on_stocks(s)
-    cranes(s)
+    roof(s)
+    quay_roots(s)
+    keel(s)
+    large_dock(s)
+    small_docks(s)
+    berth_stubs(s)
     container_line(s)
-    wall_top(s)
+    plate_store(s)
     magazine(s)

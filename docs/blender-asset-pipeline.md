@@ -6,6 +6,7 @@ Alle aktuellen Modelle baut `scripts/blender/v3/build_ships.py` aus Python-Modul
 
 - Koordinaten: **+Y oben, −Z vorn, +X rechts**. Eine Generatoreinheit ist eine World-Einheit; der glTF-Export verwendet `export_yup=False`.
 - Materialien und Grundkörper kommen aus `scripts/blender/components.py`.
+- Schiffs-, Drohnen- und Teilemodule liegen in `scripts/blender/v3/ships/`, weitere Drohnen in `scripts/blender/v3/drones/` (`--ship <modul>`, gleicher Modulvertrag).
 - Jedes Asset hat eine `.blend` unter `assets/blender/<gruppe>/`, Laufzeit-GLBs (LOD0–LOD2 und Kollision) unter `assets/runtime/<gruppe>/`, Vorschaubilder unter `assets/previews/<gruppe>/` und einen Eintrag unter `assets/manifest.d/v3_ships/`.
 
 ## Bauen und prüfen
@@ -17,6 +18,8 @@ blender --background --factory-startup --python scripts/blender/v3/build_ships.p
 blender --background --factory-startup --python scripts/blender/v3/build_ships.py -- --merge
 # Flackernde Flächen, Buchten und Drohnenwege prüfen (ohne Angabe alle Schiffe)
 blender --background --factory-startup --python scripts/blender/v3/check_models.py -- station.trade
+# Stationen mit "drones" im LAYOUT: auch die Wege aus den Klappen
+blender --background --factory-startup --python scripts/blender/v3/check_models.py -- station.shipyard
 # Erzeugte Rust-Tabellen
 python3 scripts/blender/v3/export_ship_layouts.py     # Schiffe (braucht numpy)
 python3 scripts/blender/export_station_layouts.py     # Stationen
@@ -24,6 +27,8 @@ python3 scripts/blender/export_container_rigs.py      # assets/container_rigs.js
 ```
 
 Ein Schiffsmodul mit `IN_GAME = False` ist nur Modell: `export_ship_layouts.py` lässt es aus, bis die App das Schiff kennt (derzeit keines). Die Simulation liest dieselben Module samt den Kollisionsmodellen der GLBs: nach `export_ship_layouts.py` auch `python3 scripts/blender/v3/export_ship_sim_data.py` ausführen (`crates/simulation/src/ship_model_data.rs`), danach `cargo fmt --all`.
+
+Eine Station mit Schlund, deren `LAYOUT` `"final": True` setzt, ist in Endmaßen geschrieben (kein Aufblähen, keine Stromlinienform; Werft).
 
 Stationen werden beim Bau von deckungsgleichen Flächen befreit (`scripts/blender/v3/flicker.py`): Die Fläche des kleineren Teils rückt um `0,03` Einheiten nach außen.
 

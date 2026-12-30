@@ -98,6 +98,8 @@ Zeichen in den Modellen: `[▓1▓]` Bucht mit Tor, `S` `M` `L` Turm, `═▣` D
 
 ### B. Werft
 
+Überholt: Die Werft steht heute als eigene Station mit drei offenen Baudocks, siehe §11.6.
+
 ```text
       [S]═════╦═════════╦═════════╦═════[S]     Portalkräne
        ║      ║         ║         ║      ║
@@ -371,7 +373,7 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 
 **Beschlossen:** Kleine Schiffe docken durch einen **Schlund** in den Stationskern, große an **Flügelkais**.
 
-**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Helling der Werft ist mit rund `158 × 78` kleiner als die geplanten `220 × 90`. Die Stationstürme (§2.1) sind gebaut. Die LOD-Umschaltung nach Kameraabstand ist eingebaut (LOD1 ab 4, LOD2 ab 8 Hüllradien, mindestens 25 u; zurück erst 10 % darunter). Container und Rettungskapseln schalten ebenso um: kleine Container und Kapseln bei `180` und `360` u, große Container bei `360` und `720` u, damit die eigene Fracht in der Standardansicht in LOD0 bleibt. Auf einem Gerät ist die Umschaltung noch nicht geprüft.
+**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Werft ist als Modell mit drei offenen Baudocks umgebaut (§11.6); Simulation und App kennen den Umbau noch nicht. Die Stationstürme (§2.1) sind gebaut. Die LOD-Umschaltung nach Kameraabstand ist eingebaut (LOD1 ab 4, LOD2 ab 8 Hüllradien, mindestens 25 u; zurück erst 10 % darunter). Container und Rettungskapseln schalten ebenso um: kleine Container und Kapseln bei `180` und `360` u, große Container bei `360` und `720` u, damit die eigene Fracht in der Standardansicht in LOD0 bleibt. Auf einem Gerät ist die Umschaltung noch nicht geprüft.
 
 ### 11.1 Bauregeln
 
@@ -424,7 +426,7 @@ Buchten und Kais behalten die Anzahl; die Bergung hat vier Buchten.
 | Ausstatter | 4 | 2 | Traktorstrahler auf den Waffenregalen, keine Greifarme |
 | Bergung | 4 | 1 | Fangmaul: Schlund zwischen zwei Traktorprojektoren |
 | Zitadelle | 2 | 0 | Schlund im Festungskern |
-| Werft | 4 | 2 | Helling bleibt offen, zwei Schlunde übereinander |
+| Werft | 4 | 2 | drei offene Baudocks hinter dem Kopfbau (§11.6), zwei Schlunde übereinander |
 | Bastion, Wachboje, Satelliten | 0 | 0 | keine Docks, unverändert |
 
 ### 11.3 Neue Stationen aus dem Handelskonzept
@@ -496,6 +498,70 @@ Die neuen Rümpfe verdecken anders; nach dem Umbau wird neu gemessen. Die Satell
 - **Daten:** ein Tor je zwei Buchten; der Kai als Kante statt als feste Liegeposition.
 - **Spiel:** ein Tor je Bucht, Liegeposition und Klammern aus den Schiffsmaßen (heute fest für den Holk), größere Sperrzonen.
 - **Sektor:** Stationen werden bis etwa `660` breit. Auf dem heutigen Ring (elf Stationen, Abstand rund `790`) passt das; mit vier weiteren nicht mehr, dann braucht es einen zweiten Ring oder die Verteilung auf zwei Sektoren.
+
+### 11.6 Werft: Baudocks
+
+Stand: nur Modell (`scripts/blender/v3/stations/shipyard.py`). Die Station ist in Endmaßen geschrieben (`"final": True`, kein Aufblähen, keine Stromlinienform). Im Modell liegt kein Schiff; den Rohbau, die Drohnen und die Klappenflügel zeichnet später das Spiel.
+
+```text
+ von vorn (-Z)                               von der Seite (+X)
+        ┌─ Kanzel ─ Büro ─┐                  Kopfbau        Großdock (5 Portale) 440
+   [A]  │    Großdock     │  [B]             ▛▀▀▀▜┬────┬────┬────┬────┬────┐
+  ◀━━━━━┥   110 × 90      ┝━━━━━▶ Kai        ▌Tor▐┼────┴────┴────┴────┴────┘
+      ╔═╧═════════════════╧═╗                ▙▄▄▄▟┬────┬────┐ Kleindocks 200
+   [D]║  80 × 55 ┃ 80 × 55  ║[C]              ▝▀▀▘ Gabel  ──▷
+      ╚═════════╧══════════╝
+              Magazin, Gabel
+```
+
+Koordinaten `(x, y, z)` stationslokal, `+X` rechts (Steuerbord), `−Z` Torseite.
+
+| Teil | Maß / Lage |
+|---|---|
+| Gesamt | `x ±316`, `y −135 … 81`, `z −138 … 392` |
+| Kopfbau | Tore bei `(0, 0, −136)`, Rückwand mit den Klappen bei `z = −50` |
+| Kais | `x0 = ±66`, `x1 = ±315`, `y = 0`, `z = −20` |
+| Frachtgabel | Feld groß an `(0, −126, 10)`, 8 Zellen bei `x = −52,5 … 52,5` |
+| Türme | M `(0, 61,3, −92)` und `(0, −134,3, −34)`; S an den Kaispitzen `(±305, ±1,88, −29,3)` |
+
+**Baudocks** (`LAYOUT["docks"]`, Reihenfolge = Docknummer):
+
+| Nr. | Dock | freier Arbeitsquader | Ausfahrpunkt | Portale (z) |
+|---|---|---|---|---|
+| 0 | Großdock | `x −55 … 55`, `y −30 … 60`, `z −49 … 391` (`110 × 90 × 440`) | `(0, 15, 600)` | 12, 102, 196, 290, 384 |
+| 1 | Kleindock Steuerbord | `x 6 … 86`, `y −97 … −42`, `z −49 … 151` (`80 × 55 × 200`) | `(46, −69,5, 245)` | 12, 78, 144 |
+| 2 | Kleindock Backbord | `x −86 … −6`, sonst wie 1 | `(−46, −69,5, 245)` | wie 1 |
+
+Der Horst (gemessen `83 × 60 × 384`) passt ins Großdock, der Amboss (`60 × 34 × 169`) in jedes Kleindock. Schiffe liegen mit dem Bug zum Kopfbau und werden gerade nach achtern (`+Z`) herausgezogen.
+
+**Drohnenklappen** in der Rückwand des Kopfbaus, `z = −50`, Richtung `+Z`:
+
+| Dock | klein (Öffnung `5 × 3`, Schacht `6,5`) | groß (Öffnung `12 × 6`, Schacht `14`) |
+|---|---|---|
+| 0 | `(−36, 44)`, `(0, 44)`, `(36, 44)` | `(−18, 44)`, `(18, 44)` |
+| 1 | `x = 22, 34, 46, 58, 70`, `y = −56` | – |
+| 2 | `x = −22 … −70` wie 1 | – |
+
+Kleine Baudrohne ist `drone.v3.mend` (`4 × 2 × 5`), große `drone.v3.mend_heavy` (`10 × 5 × 12`). Jede Klappe hat zwei Flügel, die von der Mitte auseinanderfahren (wie an Schiffen, `part.v3.drone_hatch`; für die großen Klappen mit Faktor `2,4 × 2`).
+
+**Projektoren in den Docks** (Position, Strahlrichtung nach innen):
+
+| Dock | Projektoren |
+|---|---|
+| 0 | je Portal `z = 12, 196, 384`: `(±55,8, 15)`, `(0, 60,8)`, `(0, −30,8)` |
+| 1 | je Portal `z = 12, 144`: `(86,8, −69,5)`, `(4,8, −69,5)`, `(46, −97,8)` |
+| 2 | wie 1, gespiegelt in `x` |
+
+**Auslieferungsplätze** für fertige Schiffe (`LAYOUT["delivery"]`, getrennt von Buchten und Kais). Das Schiff liegt wie im Dock (Bug nach `−Z`), die Mitte seines Modellquaders auf dem Platz:
+
+| Platz | Klasse | Mitte | freier Raum | Halteprojektoren |
+|---|---|---|---|---|
+| A, B | jedes Schiff bis Horst | `(±115, 62, 178)` | `86 × 64 × 400` | `(±71, 62, 102)`, `(±71, 62, 290)` |
+| C, D | bis Amboss | `(±138, −70, 66)` | `62 × 36 × 172` | `(±104,4, −70, 12)`, `(±104,4, −70, 144)` |
+
+Weg dorthin: aus dem Dock zum Ausfahrpunkt, quer zum Platz, dann in `z` hinein (C/D: bei `z = 245` quer auf `y = −70`; A/B: bei `z = 600` quer auf `(±115, 62)`). Docks, Plätze und diese Wege stehen in `LAYOUT["reserve"]`; der Bau bricht ab, wenn Modell oder Trefferboxen hineinragen. Ist kein passender Platz frei, soll das Schiff im Baudock bleiben (noch keine Spielregel).
+
+Für das Einbinden in die Simulation fehlt: `station_data.rs` neu erzeugen, Docks, Klappen und Auslieferungsplätze exportieren (der Exporter übergeht `docks`, `delivery` und `drones`) und die Modellmaße im Modellviewer nachziehen.
 
 ## 12. Frachtterminals
 
@@ -716,7 +782,7 @@ Beschlagnahmte Container wandern sichtbar in den Zollhof hinter Gitter.
 
 #### Werft: Materialgabel und Containerbau
 
-`8` Zellen, `2` Projektoren, groß. Annahme Strukturteile, Panzerplatten, Elektronik; hier entstehen neue Container, sichtbar auf einer Fertigungsbahn neben der Helling.
+`8` Zellen, `2` Projektoren, groß. Annahme Strukturteile, Panzerplatten, Elektronik; die Gabel sitzt unter dem Kopfbau am Magazin. Hier entstehen neue Container, sichtbar auf einer Fertigungsbahn auf dem Steuerbord-Sims neben dem Großdock.
 
 #### Plattformen
 

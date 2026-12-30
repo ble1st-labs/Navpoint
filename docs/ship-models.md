@@ -60,7 +60,7 @@ Jede Drohnenklappe ist ein Hartpunkt über einem sichtbaren Schacht (seitlich `6
 
 Kompass, Depesche, Sperber, Hornisse, Schwalbe, Habicht und Lotse haben keine Drohnen.
 
-**Baudrohnen** sind die Reparaturdrohnen (`drone.v3.mend`), dieselben wie in der Bauanimation; ein eigenes Drohnenmodell gibt es dafür nicht. Der Amboss hat dafür eine eigene Bucht an den vorderen Flanken (je zwei Klappen, `(±29, −6, −33)` und `(±29, −6, −22)`, mit Rahmen in Akzentfarbe), zusätzlich zu seinen Greifer- und Reparaturklappen. Er baut damit Plattformen und Satelliten; Schiffe kann er in seiner Deckbucht bauen (dort ohne Animation). Regeln dafür gibt es noch nicht. Die vier Klappen stehen in `ships/retrofit.py`.
+**Baudrohnen** sind die Reparaturdrohnen (`drone.v3.mend`), dieselben wie in der Bauanimation. Für schwere Teile an Werft und Polier gibt es zusätzlich die große Baudrohne (`drone.v3.mend_heavy`, `10 × 4,8 × 11,9`, [Stationsdesign](station-design.md) §11.6). Der Amboss hat dafür eine eigene Bucht an den vorderen Flanken (je zwei Klappen, `(±29, −6, −33)` und `(±29, −6, −22)`, mit Rahmen in Akzentfarbe), zusätzlich zu seinen Greifer- und Reparaturklappen. Er baut damit Plattformen und Satelliten; Schiffe kann er in seiner Deckbucht bauen (dort ohne Animation). Regeln dafür gibt es noch nicht. Die vier Klappen stehen in `ships/retrofit.py`.
 
 ### Landefahrwerk
 

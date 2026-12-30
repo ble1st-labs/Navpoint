@@ -101,6 +101,10 @@ LAYOUT keys (all optional except `hull`)
         gate tunnel, quay berths, terminal field or cells.
     "reserve": [((minx, miny, minz), (maxx, maxy, maxz))]
         Extra volumes the body must keep free.
+    "final": True
+        A station with a gate whose LAYOUT and body are written in final
+        coordinates: nothing is fattened or streamlined.  The body cuts its
+        gate tunnels itself (`carve_gate` works on design coordinates only).
     "rake": 0.4, "taper": 0.5
         Streamlining of a station with a gate (see `streamline`): how far the
         body above and below the block of gates leans back per unit of height,
@@ -469,8 +473,9 @@ def _fat_map(layout):
 
 
 def fatten(layout):
-    """The final LAYOUT of a module's design LAYOUT (unchanged without gate)."""
-    if "gate" not in layout:
+    """The final LAYOUT of a module's design LAYOUT (unchanged without gate or
+    with "final")."""
+    if "gate" not in layout or layout.get("final"):
         return layout
     final = _fattened(layout)
     lean = streamline(final)
@@ -1252,7 +1257,7 @@ def assemble(s, design, body):
         projector(s, *item)
     fixtures = _objects(s)
     body(s)
-    if "gate" in design:
+    if "gate" in design and not design.get("final"):
         import bpy
         bpy.context.view_layer.update()
         _warp(_objects(s) - fixtures, point_map(design))

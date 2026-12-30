@@ -218,6 +218,8 @@ Feste und drehbare Varianten besitzen unterschiedliche Basen, teilen sich aber d
 
 Stationen bestehen aus einem gemeinsamen Kern und rollenspezifischen Modulen. Werft-, Handels-, Raffinerie-, Modulhersteller-, HQ-, Polizei- und Jumpgate-Funktionen werden durch Anbauten und Ausstattung lesbar, nicht durch zwanzig vollständig unabhängige Grundformen. Die Standorte, ihre Modelle, Docks und Turmhardpoints beschreibt das [Stationsdesign](docs/station-design.md). Beschlossen für den Umbau (Stationsdesign §11): Buchten liegen hinter einem gemeinsamen Schlund im Stationskern, große Schiffe docken an Flügelkais, die aus dem Rumpf wachsen; Deckstapel und Rohrarme werden abgelöst.
 
+**Werft (Station):** Hinter dem Kopfbau mit den Toren liegen drei offene Baudocks aus gelben Portalen mit Traktorprojektoren: ein großes (`110 × 90 × 440`, für jedes Schiff bis zum Horst) und zwei kleine darunter (`80 × 55 × 200`, bis zum Amboss). Jedes Dock hat seine Drohnenklappen in der Rückwand des Kopfbaus; fertige Schiffe kommen an eigene Auslieferungsplätze neben den Docks. Maße und Koordinaten: [Stationsdesign §11.6](docs/station-design.md).
+
 Passagierfunktionen werden in die jeweilige Station integriert; daraus folgt nicht automatisch ein eigenes Passagierterminal.
 
 ### 4.5 Jumpgates
@@ -261,7 +263,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - Der Ablauf ist rückwärts abspielbar (Andocken) und so angelegt, dass Stationen ihn später übernehmen können.
 - **Schub beim An- und Abdocken (allgemeine Regel, auch für spätere Stationen):** Jedes Schiff, das ein Dock verlässt oder anfliegt, zeigt seine Düsen: beim Start schieben die unteren, beim Andocken die oberen hinein, gebremst wird mit den jeweils anderen.
 - **Aufgaben des Werksschiffs (Zielbild, noch keine Spielregeln):** kleine Schiffe bauen; sie im geschlossenen Dock reparieren; Module und Waffen umrüsten; Energie und Munition nachladen; Rettungskapseln und kleine Wracks bergen; beim Stationsbau Bauteile mit den Montagearmen setzen.
-- **Baudrohnen-Bucht:** je zwei Klappen an den vorderen Flanken, eigens für den Bau von Plattformen und Satelliten; Baudrohne ist die Reparaturdrohne (`drone.v3.mend`). Schiffe entstehen in der Deckbucht (ohne Animation). Große Stationen baut auch der Polier ([Schiffsmodelle](docs/ship-models.md#bauschiff-polier)).
+- **Baudrohnen-Bucht:** je zwei Klappen an den vorderen Flanken, eigens für den Bau von Plattformen und Satelliten; die kleine Baudrohne ist die Reparaturdrohne (`drone.v3.mend`). Die große Baudrohne (`drone.v3.mend_heavy`, etwa `10 × 5 × 12 u`, zwei Trägergreifer und zwei seitliche Triebwerke) arbeitet an der Werft und am Polier. Schiffe entstehen in der Deckbucht (ohne Animation). Große Stationen baut auch der Polier ([Schiffsmodelle](docs/ship-models.md#bauschiff-polier)).
 - **Stand:** Darstellung im Modellviewer. Die Simulation kennt weder Docken an Schiffen noch Bauen.
 
 ### 4.10 Manöverdüsen

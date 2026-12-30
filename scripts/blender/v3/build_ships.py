@@ -745,13 +745,15 @@ STATION_MODULES = {f"station_{p.stem}": p.stem for p in sorted((Path(__file__).p
                    if p.stem not in ("__init__", "common")}
 
 
-# Fleet ships, drones and parts have a module each (ships/common.py).
-SHIP_MODULES = {p.stem: p.stem for p in sorted((Path(__file__).parent / "ships").glob("*.py"))
+# Fleet ships, drones and parts have a module each (ships/common.py), some
+# drones live in drones/.  Key -> module to import.
+SHIP_MODULES = {p.stem: f"{folder}.{p.stem}" for folder in ("ships", "drones")
+                for p in sorted((Path(__file__).parent / folder).glob("*.py"))
                 if p.stem not in ("__init__", "common", "retrofit")}
 
 
 def module_entry(stem):
-    module = importlib.import_module(f"ships.{stem}")
+    module = importlib.import_module(SHIP_MODULES[stem])
 
     def builder(ship):
         module.build(ship)
@@ -762,7 +764,7 @@ def module_entry(stem):
 
 def cockpit_of(stem: str):
     """Cockpit capsule of a ship module, or None."""
-    return importlib.import_module(f"ships.{stem}").LAYOUT.get("cockpit")
+    return importlib.import_module(SHIP_MODULES[stem]).LAYOUT.get("cockpit")
 
 
 # Ships whose cockpit is their escape capsule: a second model each.
@@ -798,7 +800,7 @@ def check_module(ship: Ship, stem: str):
     """Sizes, bays, landing gear and triangle budgets of a ship module."""
     from ships import common
 
-    module = importlib.import_module(f"ships.{stem}")
+    module = importlib.import_module(SHIP_MODULES[stem])
     counts, points = [], []
     for lod in LODS:
         derived = derive(ship, lod)
@@ -997,7 +999,7 @@ def build(key: str, previews=True):
         spec = cockpit_of(stem)
         if spec:
             split_cockpit(ship, spec, "cockpit" if key in COCKPITS else "hull",
-                          importlib.import_module(f"ships.{stem}").LAYOUT.get("containers", ()))
+                          importlib.import_module(SHIP_MODULES[stem]).LAYOUT.get("containers", ()))
 
     folder = ROOT / "assets"
     source = folder / "blender" / group / f"{asset_id}.blend"
