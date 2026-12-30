@@ -15,6 +15,7 @@ use crate::salvage::SalvagePod;
 use crate::state::ShipState;
 use crate::station_data as data;
 use crate::station_layout::{BuildDock, BuildHatch, StationSpec};
+use crate::yard::{closed_berths, held_hulls, hulls_block};
 use crate::{
     DockedTo, EscapePodEjected, Heading, Position, SimulationEvent, SimulationEvents, Station,
     TestSector, ThrusterState, Velocity,
@@ -463,9 +464,16 @@ impl DockSite {
         self.kind.berth(self.berth, class)
     }
 
-    /// The closest berth for this class and the distance to its approach point.
-    pub fn nearest_berth(&self, class: ShipClassId, from: Vec3) -> Option<(usize, f32)> {
+    /// The closest `open` berth for this class and the distance to its
+    /// approach point.
+    fn nearest_berth(
+        &self,
+        class: ShipClassId,
+        from: Vec3,
+        open: impl Fn(usize) -> bool,
+    ) -> Option<(usize, f32)> {
         (0..self.kind.berth_slots())
+            .filter(|&index| open(index))
             .filter_map(|index| {
                 let berth = self.kind.berth(index, class)?;
                 Some((index, self.world(berth.approach).distance(from)))
@@ -525,12 +533,23 @@ impl Docks {
         sector: u32,
         from: Vec3,
     ) -> Option<(usize, usize, f32)> {
+        self.nearest_open(class, sector, from, &[])
+    }
+
+    /// [`Docks::nearest`] without the berths `closed`, as `(dock, berth)`.
+    fn nearest_open(
+        &self,
+        class: ShipClassId,
+        sector: u32,
+        from: Vec3,
+        closed: &[(usize, usize)],
+    ) -> Option<(usize, usize, f32)> {
         self.sites
             .iter()
             .enumerate()
             .filter(|(_, site)| site.sector == sector)
             .filter_map(|(index, site)| {
-                site.nearest_berth(class, from)
+                site.nearest_berth(class, from, |berth| !closed.contains(&(index, berth)))
                     .map(|(berth, distance)| (index, berth, distance))
             })
             .min_by(|a, b| a.2.total_cmp(&b.2))
@@ -575,6 +594,9 @@ pub(crate) fn request_dock(world: &mut World, ship: Entity) -> bool {
             .any(|(station, place)| place.0.distance(position) <= station.docking_radius)
     };
     let filled = filled_bays(world, sector);
+    let closed = world
+        .get::<Docks>(ship)
+        .map_or_else(Vec::new, |docks| closed_berths(world, sector, class, docks));
     let Some(mut docks) = world.get_mut::<Docks>(ship) else {
         return false;
     };
@@ -583,7 +605,8 @@ pub(crate) fn request_dock(world: &mut World, ship: Entity) -> bool {
         .iter()
         .position(|site| site.sector == sector && site.phase != DockPhase::Free);
     let Some(active) = active else {
-        let Some((site, berth, distance)) = docks.nearest(class, sector, position) else {
+        let Some((site, berth, distance)) = docks.nearest_open(class, sector, position, &closed)
+        else {
             return false;
         };
         // Right at a sector station `E` stays with that station.
@@ -689,8 +712,15 @@ fn filled_bays(world: &World, sector: u32) -> Vec<Vec3> {
 }
 
 /// While the pilot still flies, the assignment follows the nearest free berth.
-/// Bays at the places `filled` are not free.
-fn retarget(docks: &mut Docks, class: ShipClassId, sector: u32, position: Vec3, filled: &[Vec3]) {
+/// Bays at the places `filled` and the berths `closed` are not free.
+fn retarget(
+    docks: &mut Docks,
+    class: ShipClassId,
+    sector: u32,
+    position: Vec3,
+    filled: &[Vec3],
+    closed: &[(usize, usize)],
+) {
     let Some(current) = docks
         .sites
         .iter()
@@ -704,7 +734,7 @@ fn retarget(docks: &mut Docks, class: ShipClassId, sector: u32, position: Vec3, 
         .map_or(f32::INFINITY, |berth| {
             assigned.world(berth.approach).distance(position)
         });
-    let Some((site, berth, distance)) = docks.nearest(class, sector, position) else {
+    let Some((site, berth, distance)) = docks.nearest_open(class, sector, position, closed) else {
         return;
     };
     if distance + RETARGET_MARGIN < so_far
@@ -734,7 +764,9 @@ pub(crate) fn fly_dock(world: &mut World, ship: Entity, delta: f32) -> bool {
     ) else {
         return false;
     };
-    retarget(&mut docks, class, sector, position, &filled);
+    let closed = closed_berths(world, sector, class, &docks);
+    let held = held_hulls(world, sector);
+    retarget(&mut docks, class, sector, position, &filled, &closed);
     let mut moves = None;
     for (index, site) in docks.sites.iter_mut().enumerate() {
         if site.sector != sector {
@@ -772,7 +804,11 @@ pub(crate) fn fly_dock(world: &mut World, ship: Entity, delta: f32) -> bool {
         let Some(berth) = berth else {
             continue;
         };
-        if site.phase == DockPhase::Assigned && site.captures(&berth, position) {
+        // The guidance flies a straight line: not through a held ship.
+        if site.phase == DockPhase::Assigned
+            && site.captures(&berth, position)
+            && !hulls_block(&held, position, site.world(berth.approach))
+        {
             site.phase = DockPhase::Aligning;
             site.speed = 0.0;
         }

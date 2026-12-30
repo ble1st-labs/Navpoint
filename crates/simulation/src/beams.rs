@@ -19,6 +19,7 @@ use crate::state::ShipState;
 use crate::station_modules::StationHull;
 use crate::turrets::{Hit, PendingShot, WeaponSource, announce_miss, announce_shot, apply_hits};
 use crate::weapons::WeaponEffect;
+use crate::yard::{held_hulls, hulls_block};
 use crate::{
     DockedTo, EscapePodEjected, Heading, ORE_CARGO, Position, TestSector, cargo_aboard, stow_cargo,
 };
@@ -126,7 +127,8 @@ fn follow(world: &mut World, ship: Entity, beam: &SustainedBeam) -> Option<(Vec3
     let sector = world.get_resource::<TestSector>()?.id;
     let blocked = stations_in(world, sector)
         .iter()
-        .any(|s| s.entity != beam.target && s.blocks(muzzle, point));
+        .any(|s| s.entity != beam.target && s.blocks(muzzle, point))
+        || hulls_block(&held_hulls(world, sector), muzzle, point);
     (!blocked).then_some((muzzle, point))
 }
 

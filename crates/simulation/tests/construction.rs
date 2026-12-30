@@ -192,7 +192,8 @@ fn the_shipyard_builds_a_ship_from_partial_deliveries() {
     finished_events(&mut world);
     finish(&mut world, 0);
     let site = sites(&world)[0];
-    assert_eq!(site.phase, BuildPhase::Holding);
+    // Berth C is free: the beams take the ship out of its dock at once.
+    assert_eq!(site.phase, BuildPhase::Towing { berth: 2, leg: 0 });
     assert_eq!(site.progress(), 1.0);
     assert_eq!(
         finished_events(&mut world),
@@ -203,9 +204,10 @@ fn the_shipyard_builds_a_ship_from_partial_deliveries() {
             product: SMALL,
         }]
     );
-    // The finished ship keeps its dock.
+    // The finished ship keeps its dock until it has left it.
     step(&mut world);
     assert_eq!(sites(&world).len(), 1);
+    assert_eq!(sites(&world)[0].slot, 1);
 }
 
 #[test]
@@ -225,7 +227,7 @@ fn building_takes_the_time_of_the_cost_table() {
         BuildPhase::Building { ticks: total - 1 }
     );
     step(&mut world);
-    assert_eq!(sites(&world)[0].phase, BuildPhase::Holding);
+    assert!(sites(&world)[0].finished_ship().is_some());
 }
 
 #[test]

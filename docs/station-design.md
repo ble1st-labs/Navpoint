@@ -559,13 +559,13 @@ Kleine Baudrohne ist `drone.v3.mend` (`4 × 2 × 5`), große `drone.v3.mend_heav
 | A, B | jedes Schiff bis Horst | `(±115, 62, 178)` | `86 × 64 × 400` | `(±71, 62, 102)`, `(±71, 62, 290)` |
 | C, D | bis Amboss | `(±138, −70, 66)` | `62 × 36 × 172` | `(±104,4, −70, 12)`, `(±104,4, −70, 144)` |
 
-Weg dorthin: aus dem Dock zum Ausfahrpunkt, quer zum Platz, dann in `z` hinein (C/D: bei `z = 245` quer auf `y = −70`; A/B: bei `z = 600` quer auf `(±115, 62)`). Docks, Plätze und diese Wege stehen in `LAYOUT["reserve"]`; der Bau bricht ab, wenn Modell oder Trefferboxen hineinragen. Das Überführen auf einen Platz ist noch keine Spielregel; ein fertiges Schiff bleibt im Baudock.
+Weg dorthin: aus dem Dock zum Ausfahrpunkt, quer zum Platz, dann in `z` hinein (C/D: bei `z = 245` quer auf `y = −70`; A/B: bei `z = 600` quer auf `(±115, 62)`). Docks, Plätze und diese Wege stehen in `LAYOUT["reserve"]`; der Bau bricht ab, wenn Modell oder Trefferboxen hineinragen. Wann ein Schiff dorthin kommt, steht in §11.7.
 
-`export_station_layouts.py` schreibt Docks, Klappen (`heavy` = große Drohne), Projektoren und Auslieferungsplätze nach `station_data.rs` (`StationSpec::docks`, `::delivery`). Die Modellmaße im Modellviewer sind noch nicht nachgezogen.
+`export_station_layouts.py` schreibt Docks, Klappen (`heavy` = große Drohne), Projektoren und Auslieferungsplätze nach `station_data.rs` (`StationSpec::docks`, `::delivery`).
 
 ### 11.7 Bauen im Spiel
 
-Regeln in `crates/simulation/src/construction.rs`; Materialbedarf und Bauzeit in [Schiffswerte](ship-stats.md), „Baukosten“. Bedienung, Halte- und Überführungsstrahlen, Drohnen und Bauanimation im Sektor und das Übernehmen fertiger Schiffe fehlen noch.
+Regeln in `crates/simulation/src/construction.rs` (Aufträge, Bau) und `yard.rs` (fertige Schiffe); Materialbedarf und Bauzeit in [Schiffswerte](ship-stats.md), „Baukosten“. Bedienung, Drohnen und Bauanimation im Sektor und das Übernehmen fertiger Schiffe fehlen noch; die Strahlen halten erst das fertige Schiff, nicht den Rohbau.
 
 | Erbauer | baut | Docks |
 |---|---|---|
@@ -577,11 +577,22 @@ Amboss und Polier sind `DockKind`s ohne Stationsmodul; ihre Docks stehen von Han
 
 **Befehle** (`SimulationCommand`; Reichweite jeweils `300 u` zur Hülle des nächsten Erbauers dieser Art):
 
-- `OrderBuild`: belegt ein freies passendes Dock. Eine Station bekommt sofort ihren festen Bauplatz: mit `60 u` Abstand vor dem Bug des Erbauers, sonst an Steuerbord, Backbord oder achtern, frei von Stationen, anderen Bauplätzen, Asteroiden, Toren und den drei Prototyp-Stationen. Eine zweite Station mit Terminal derselben Art im Sektor wird abgelehnt (Bestand und Zellen werden je Sektor und Art geführt); Satelliten gehen mehrfach.
+- `OrderBuild`: belegt ein freies passendes Dock. Eine Station bekommt sofort ihren festen Bauplatz: mit `60 u` Abstand vor dem Bug des Erbauers, sonst an Steuerbord, Backbord oder achtern, danach dieselben vier Richtungen mit `310 u` und `560 u`. Der Platz ist frei von Stationen, anderen Bauplätzen, Asteroiden, Toren und den drei Prototyp-Stationen. Weder steht die neue Station in dem Raum, den eine andere für Liegeplätze, Terminal, Baudocks, Auslieferungsplätze und die Wege dorthin frei hält, noch umgekehrt. Eine zweite Station mit Terminal derselben Art im Sektor wird abgelehnt (Bestand und Zellen werden je Sektor und Art geführt); Satelliten gehen mehrfach.
 - `DeliverBuildMaterial`: bringt aus der Schiffsfracht oder aus dem Terminalbestand des Erbauers, was fehlt und da ist, in beliebig vielen Teilen. Ist alles da, beginnt der Bau.
 - `CancelBuild`: nur vor Baubeginn; Geliefertes kommt vollständig in die Schiffsfracht zurück, ohne Platz bleibt der Auftrag stehen.
 
-Eine Ablehnung ändert nichts. Der Bau läuft in allen Sektoren weiter (Schritt 6). Eine fertige Station steht als Installation an ihrem Platz und hat ein Dock in allen Schiffen; ein fertiges Schiff bleibt im Dock und belegt es. Während der Amboss ein Schiff baut, nimmt seine Bucht niemanden auf, und solange ein Schiff sie benutzt, nimmt er keinen Schiffsauftrag an. Bauplätze und wartende Befehle stehen im Spielstand.
+Eine Ablehnung ändert nichts. Der Bau läuft in allen Sektoren weiter (Schritt 6). Eine fertige Station steht als Installation an ihrem Platz und hat ein Dock in allen Schiffen. Während der Amboss ein Schiff baut oder hält, nimmt seine Bucht niemanden auf, und solange ein Schiff sie benutzt, nimmt er keinen Schiffsauftrag an. Bauplätze und wartende Befehle stehen im Spielstand.
+
+**Fertige Schiffe** (Schritt 8, nach den Terminals; in allen Sektoren):
+
+- **Halten:** Ein fertiges Schiff liegt im Dock, vier Strahlen der Dockprojektoren halten es (im Amboss liegt es ohne Strahlen in der Bucht).
+- **Überführen:** Zieht die Werft gerade kein anderes Schiff und ist ein Auslieferungsplatz frei, geht es in vier Abschnitten dorthin: aus dem Dock, nach achtern, quer, hinein (`16 u/s`, vor jeder Ecke gebremst). Es dreht dabei nie. Klasse S und M nehmen zuerst C und D, dann A und B; L und größer nur A und B. Ohne freien Platz bleibt es im Dock.
+- **Dock frei:** Sobald das Schiff das Dock verlassen hat (Ende des ersten Abschnitts), nimmt das Dock den nächsten Auftrag an.
+- **Warten:** Ohne Vierpunktgriff oder solange ein fliegendes Schiff unmittelbar im Weg ist, steht das gezogene Schiff. In nicht geladenen Sektoren wird ohne diese Prüfung gezogen.
+- **Kais und Plätze:** Ein Platz, unter dem ein Spielerschiff an einem Kai liegt oder ihm zugewiesen ist, wird nicht gewählt; umgekehrt bietet `E` keinen Kai an, über dem ein fertiges Schiff liegt oder zu dem eines unterwegs ist. Verglichen werden die Modellquader; betroffen sind derzeit nur ein Horst am Kai und die hohen Schiffe auf A und B.
+- **Hindernis, unverwundbar:** Der Rumpf hält Schiffe, treibende Dinge, Schüsse, Sichtlinien, Leitführung und fremde Strahlen auf und nimmt keinen Schaden. Er ist keine Entität; sein Ort ist `BuildSite::position` (Mitte des Modellquaders).
+
+Die App stellt jedes fertige Schiff des geladenen Sektors als Rumpfmodell mit Kapseln, Klappen und Fahrwerk (eingefahren) dar, ohne Container und Waffen (`yard_view.rs`).
 
 ## 12. Frachtterminals
 

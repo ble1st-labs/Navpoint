@@ -27,6 +27,7 @@ use crate::turrets::{
 };
 use crate::weapon_geometry::{angle_between, clamp_direction_to_arc};
 use crate::weapons::{Delivery, WeaponEffect, WeaponFamily};
+use crate::yard::held_hulls;
 use crate::{EscapePodEjected, Heading, Position, TestSector, Velocity};
 
 /// A mine that nothing set off disappears after this time.
@@ -393,6 +394,8 @@ enum Body {
         spheres: Vec<(Vec3, f32)>,
     },
     Station(StationFrame),
+    /// A finished ship held by a shipyard: it stops shots and takes no damage.
+    Held(crate::tractor::Obstacle),
     PlainStation(Vec3),
     Asteroid(Vec3, f32),
 }
@@ -420,6 +423,13 @@ impl Obstacle {
                     .map(|b| local.distance(local.clamp(b.min, b.max)))
                     .fold(f32::MAX, f32::min)
             }
+            Body::Held(hull) => {
+                let local = hull.rotation.inverse() * (point - hull.position);
+                hull.hull
+                    .iter()
+                    .map(|b| local.distance(local.clamp(b.min, b.max)))
+                    .fold(f32::MAX, f32::min)
+            }
             Body::PlainStation(center) => (center.distance(point) - PLAIN_STATION_RADIUS).max(0.0),
             Body::Asteroid(center, radius) => (center.distance(point) - radius).max(0.0),
         }
@@ -441,6 +451,14 @@ impl Obstacle {
                     .filter_map(|&b| ray_entry(local, direction, b))
                     .min_by(f32::total_cmp)
             }
+            Body::Held(hull) => {
+                let inverse = hull.rotation.inverse();
+                let local = inverse * (from - hull.position);
+                hull.hull
+                    .iter()
+                    .filter_map(|&b| ray_entry(local, inverse * direction, b))
+                    .min_by(f32::total_cmp)
+            }
             Body::PlainStation(center) => {
                 sphere_entry(from, direction, *center, PLAIN_STATION_RADIUS)
             }
@@ -452,6 +470,7 @@ impl Obstacle {
         match &self.body {
             Body::Ship { center, .. } => *center,
             Body::Station(station) => station.hit_point(from, None),
+            Body::Held(hull) => hull.position,
             Body::PlainStation(center) | Body::Asteroid(center, _) => *center,
         }
     }
@@ -514,6 +533,13 @@ fn obstacles(world: &mut World) -> Vec<Obstacle> {
             }
         }
     }
+    if let Some(sector) = world.get_resource::<TestSector>().map(|s| s.id) {
+        found.extend(held_hulls(world, sector).into_iter().map(|hull| Obstacle {
+            entity: Entity::PLACEHOLDER,
+            size: None,
+            body: Body::Held(hull),
+        }));
+    }
     let mut asteroids = world
         .query::<(Entity, &Position, &Asteroid)>()
         .iter(world)
@@ -548,7 +574,7 @@ fn explode(world: &mut World, projectile: &Projectile, point: Vec3, obstacles: &
         .filter(|obstacle| {
             obstacle.entity != projectile.owner
                 && !obstacle.dodges(projectile)
-                && !matches!(obstacle.body, Body::Asteroid(..))
+                && !matches!(obstacle.body, Body::Asteroid(..) | Body::Held(_))
                 && obstacle.distance(point) <= radius
         })
         .filter(|obstacle| {
@@ -556,6 +582,7 @@ fn explode(world: &mut World, projectile: &Projectile, point: Vec3, obstacles: &
                 Body::Station(station) if wall.entity != obstacle.entity => {
                     station.blocks(point, obstacle.aim_point(point))
                 }
+                Body::Held(hull) => hull.blocks(point, obstacle.aim_point(point)),
                 _ => false,
             })
         })
@@ -791,8 +818,9 @@ fn step_flight(
         return false;
     };
     let point = from + direction * along;
-    let rock = matches!(obstacle.body, Body::Asteroid(..));
-    // Nobody is hit by running into a rock or back into the own station.
+    let rock = matches!(obstacle.body, Body::Asteroid(..) | Body::Held(_));
+    // Nobody is hit by running into a rock, a held ship or back into the own
+    // station.
     let wall = rock || obstacle.entity == projectile.owner;
     impact(world, projectile, (!wall).then_some(obstacle.entity), point);
     if projectile.weapon.blast_radius > 0.0 {

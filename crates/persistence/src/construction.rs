@@ -7,7 +7,7 @@
 use bevy_ecs::prelude::World;
 use bevy_math::Vec3;
 use navpoint_simulation::{
-    BuildPhase, BuildProduct, BuildSite, Construction, DockKind, SHIP_STATS, builds,
+    BuildPhase, BuildProduct, BuildSite, Construction, DockKind, SHIP_STATS, TOW_LEGS, builds,
 };
 use rusqlite::Connection;
 
@@ -106,7 +106,7 @@ impl BuildSiteSnapshot {
             BuildPhase::Collecting => (0, 0),
             BuildPhase::Building { ticks } => (1, ticks),
             BuildPhase::Holding => (2, 0),
-            BuildPhase::Towing { berth } => (3, u32::from(berth)),
+            BuildPhase::Towing { berth, leg } => (3, u32::from(berth) | u32::from(leg) << 8),
             BuildPhase::Parked { berth } => (4, u32::from(berth)),
         };
         Self {
@@ -134,8 +134,8 @@ impl BuildSiteSnapshot {
     fn site(&self) -> Result<BuildSite> {
         let builder = dock_kind(self.builder)?;
         let product = decode_product(&self.product)?;
-        let berth = || {
-            u8::try_from(self.phase_value)
+        let berth = |value: u32| {
+            u8::try_from(value)
                 .ok()
                 .filter(|&berth| usize::from(berth) < builder.spec().delivery.len())
                 .ok_or_else(invalid)
@@ -146,8 +146,16 @@ impl BuildSiteSnapshot {
                 ticks: self.phase_value,
             },
             2 => BuildPhase::Holding,
-            3 => BuildPhase::Towing { berth: berth()? },
-            4 => BuildPhase::Parked { berth: berth()? },
+            3 => BuildPhase::Towing {
+                berth: berth(self.phase_value & 0xff)?,
+                leg: u8::try_from(self.phase_value >> 8)
+                    .ok()
+                    .filter(|&leg| leg < TOW_LEGS)
+                    .ok_or_else(invalid)?,
+            },
+            4 => BuildPhase::Parked {
+                berth: berth(self.phase_value)?,
+            },
             _ => return Err(invalid()),
         };
         let yaw = f32::from_bits(self.yaw);
@@ -171,8 +179,17 @@ impl BuildSiteSnapshot {
             .zip(site.required())
             .any(|(&delivered, required)| delivered > required);
         let started_short = phase != BuildPhase::Collecting && site.delivered != site.required();
+        // A ship which has left its dock has the slot of its berth.
+        let docks = builder.spec().docks.len();
+        let right_slot = match phase {
+            BuildPhase::Towing { berth, leg } if leg > 0 => {
+                usize::from(site.slot) == docks + usize::from(berth)
+            }
+            BuildPhase::Parked { berth } => usize::from(site.slot) == docks + usize::from(berth),
+            _ => site.dock().is_some(),
+        };
         if !builds(builder, product)
-            || site.dock().is_none()
+            || !right_slot
             || !yaw.is_finite()
             || finished_station
             || overfull
@@ -187,7 +204,19 @@ impl BuildSiteSnapshot {
     pub fn restore_all(world: &mut World, saved: &[Self]) -> Result<()> {
         let mut construction = Construction::default();
         for entry in saved {
-            construction.insert(entry.site()?);
+            let site = entry.site()?;
+            // No two ships in one berth.
+            let doubled = site.berth().is_some()
+                && construction.sites.iter().any(|other| {
+                    other.builder == site.builder
+                        && other.sector == site.sector
+                        && other.builder_position == site.builder_position
+                        && other.berth() == site.berth()
+                });
+            if doubled {
+                return Err(invalid());
+            }
+            construction.insert(site);
         }
         world.insert_resource(construction);
         Ok(())

@@ -169,7 +169,7 @@ const MODELS: &[Exhibit] = &[
     Exhibit::new("station.electronics", "Elektronikwerk", "Station", "stations/station.electronics.lod0.glb", [0.0, -20.2, -1.8], 633.9),
     Exhibit::new("station.arsenal", "Arsenal", "Station", "stations/station.arsenal.lod0.glb", [0.0, -4.8, 31.3], 638.4),
     Exhibit::new("station.manufactory", "Manufaktur", "Station", "stations/station.manufactory.lod0.glb", [29.9, 6.9, -11.3], 698.1),
-    Exhibit::new("station.shipyard", "Werft", "Station", "stations/station.shipyard.lod0.glb", [0.0, -27.2, 127.3], 631.9),
+    Exhibit::new("station.shipyard", "Werft", "Station", "stations/station.shipyard.lod0.glb", [0.0, -27.2, 127.2], 631.7),
     Exhibit::new("station.platform_light", "Wachboje", "Station", "stations/station.platform_light.lod0.glb", [0.0, -1.0, 11.1], 45.8),
     Exhibit::new("station.platform_medium", "Bastion", "Station", "stations/station.platform_medium.lod0.glb", [0.0, -4.5, -1.8], 94.9),
     Exhibit::new("station.platform_heavy", "Zitadelle", "Station", "stations/station.platform_heavy.lod0.glb", [0.0, 1.8, -17.5], 215.1),

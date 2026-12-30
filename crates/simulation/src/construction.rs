@@ -7,9 +7,9 @@
 //! cancel as long as building has not begun.  [`Construction`] holds the sites
 //! of all sectors, so building goes on wherever the player is.
 //!
-//! A finished station is placed and can be docked at.  A finished ship stays in
-//! its dock ([`BuildPhase::Holding`]); towing it into a delivery berth and
-//! taking it over do not exist yet.
+//! A finished station is placed and can be docked at.  A finished ship is held
+//! in its dock ([`BuildPhase::Holding`]) and, at the shipyard, towed into a
+//! delivery berth ([`crate::yard`]); taking it over does not exist yet.
 
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -25,6 +25,7 @@ use crate::ship_stats::{SHIP_STATS, ShipSize, ShipStats};
 use crate::state::ShipState;
 use crate::station_layout::BuildDock;
 use crate::terminal::TerminalStocks;
+use crate::yard::keep_out;
 use crate::{Position, SimulationEvent, SimulationEvents, TestSector};
 
 /// Simulation steps per second of building time.
@@ -138,10 +139,10 @@ pub enum BuildPhase {
     Building { ticks: u32 },
     /// A finished ship, held in its dock.
     Holding,
-    /// On its way into delivery berth `berth` of
-    /// [`StationSpec::delivery`](crate::StationSpec); nothing sets this yet.
-    Towing { berth: u8 },
-    /// In delivery berth `berth`; nothing sets this yet.
+    /// On leg `leg` (below [`TOW_LEGS`](crate::TOW_LEGS)) of the way into
+    /// delivery berth `berth` of [`StationSpec::delivery`](crate::StationSpec).
+    Towing { berth: u8, leg: u8 },
+    /// In delivery berth `berth`, until it is taken over.
     Parked { berth: u8 },
 }
 
@@ -152,7 +153,9 @@ pub struct BuildSite {
     pub sector: u32,
     /// Where the builder stands; with its kind it tells which station it is.
     pub builder_position: Vec3,
-    /// Index into [`StationSpec::docks`](crate::StationSpec).
+    /// Index into [`StationSpec::docks`](crate::StationSpec).  A ship which
+    /// has left its dock for a delivery berth has the number of docks plus the
+    /// index of that berth, so that the dock takes the next order.
     pub slot: u8,
     pub product: BuildProduct,
     /// Goods brought so far, in the order of [`BUILD_GOODS`].
@@ -325,9 +328,8 @@ fn bounds(boxes: &[LocalAabb]) -> LocalAabb {
     LocalAabb::new(min, max)
 }
 
-/// The box around `b`, given in a frame at `position` turned by `yaw`, in the
-/// frame of `station`.
-fn box_seen_from(station: &StationFrame, position: Vec3, yaw: f32, b: LocalAabb) -> LocalAabb {
+/// The box around `b`, turned by `yaw` and moved to `position`.
+pub(crate) fn turned_box(b: LocalAabb, position: Vec3, yaw: f32) -> LocalAabb {
     let turn = bevy_math::Quat::from_rotation_y(yaw);
     let (mut min, mut max) = (Vec3::MAX, Vec3::MIN);
     for corner in 0..8_u32 {
@@ -338,15 +340,30 @@ fn box_seen_from(station: &StationFrame, position: Vec3, yaw: f32, b: LocalAabb)
                 b.max[axis]
             }
         };
-        let point = station.local(position + turn * Vec3::new(pick(0), pick(1), pick(2)));
+        let point = position + turn * Vec3::new(pick(0), pick(1), pick(2));
         min = min.min(point);
         max = max.max(point);
     }
     LocalAabb::new(min, max)
 }
 
-/// The first of the four fixed building places around `builder` where a
-/// station of `kind` has room: ahead of the bow, to starboard, to port, aft.
+/// The box around `b`, given in a frame at `position` turned by `yaw`, in the
+/// frame of `station`.
+fn box_seen_from(station: &StationFrame, position: Vec3, yaw: f32, b: LocalAabb) -> LocalAabb {
+    turned_box(b, station.local(position), yaw - station.yaw)
+}
+
+/// Gaps to the builder at which a new station is tried, the closest first.
+const PLACE_GAPS: [f32; 3] = [
+    BUILD_SITE_GAP,
+    BUILD_SITE_GAP + 250.0,
+    BUILD_SITE_GAP + 500.0,
+];
+
+/// The first of the fixed building places around `builder` where a station of
+/// `kind` has room: ahead of the bow, to starboard, to port and aft, then the
+/// same further out.  Neither the new station nor another may stand in the
+/// room the other keeps free for its berths, docks and delivery berths.
 fn free_place(
     world: &mut World,
     sites: &[BuildSite],
@@ -356,22 +373,32 @@ fn free_place(
 ) -> Option<Vec3> {
     let own = bounds(builder.hull());
     let new = bounds(kind.spec().hull);
-    let mut taken = Vec::new();
-    for station in stations_in(world, sector) {
-        if station.entity != builder.entity {
-            taken.push(box_seen_from(
-                builder,
-                station.position,
-                station.yaw,
-                bounds(station.hull()),
-            ));
-        }
-    }
-    for site in sites.iter().filter(|site| site.sector == sector) {
-        if let BuildProduct::Station(other) = site.product {
-            let hull = bounds(other.spec().hull);
-            taken.push(box_seen_from(builder, site.position, site.yaw, hull));
-        }
+    let new_ways = keep_out(kind);
+    // Hulls of all stations, the builder's among them, standing or ordered,
+    // and what they keep free.
+    let mut others = stations_in(world, sector)
+        .into_iter()
+        .map(|station| (station.kind, station.position, station.yaw))
+        .collect::<Vec<_>>();
+    others.extend(
+        sites
+            .iter()
+            .filter(|site| site.sector == sector)
+            .filter_map(|site| match site.product {
+                BuildProduct::Station(other) => Some((other, site.position, site.yaw)),
+                BuildProduct::Ship(_) => None,
+            }),
+    );
+    let mut hulls = Vec::new();
+    let mut ways = Vec::new();
+    for (other, position, yaw) in others {
+        let hull = bounds(other.spec().hull);
+        hulls.push(box_seen_from(builder, position, yaw, hull));
+        ways.extend(
+            keep_out(other)
+                .into_iter()
+                .map(|b| box_seen_from(builder, position, yaw, b)),
+        );
     }
     let mut places = crate::sectors::fixed_places(sector)
         .into_iter()
@@ -385,24 +412,33 @@ fn free_place(
     );
     for (at, radius) in places {
         let cube = LocalAabb::new(Vec3::splat(-radius), Vec3::splat(radius));
-        taken.push(box_seen_from(builder, at, 0.0, cube));
+        hulls.push(box_seen_from(builder, at, 0.0, cube));
     }
-    let gap = BUILD_SITE_GAP;
-    [
-        Vec3::new(0.0, 0.0, own.min.z - gap - new.max.z),
-        Vec3::new(own.max.x + gap - new.min.x, 0.0, 0.0),
-        Vec3::new(own.min.x - gap - new.max.x, 0.0, 0.0),
-        Vec3::new(0.0, 0.0, own.max.z + gap - new.min.z),
-    ]
-    .into_iter()
-    .find(|&place| {
-        let low = new.min + place - Vec3::splat(CLEARANCE);
-        let high = new.max + place + Vec3::splat(CLEARANCE);
-        !taken
+    let meets = |b: LocalAabb, boxes: &[LocalAabb], clearance: f32| {
+        let low = b.min - Vec3::splat(clearance);
+        let high = b.max + Vec3::splat(clearance);
+        boxes
             .iter()
-            .any(|b| low.cmplt(b.max).all() && high.cmpgt(b.min).all())
-    })
-    .map(|place| builder.world(place))
+            .any(|other| low.cmplt(other.max).all() && high.cmpgt(other.min).all())
+    };
+    PLACE_GAPS
+        .into_iter()
+        .flat_map(|gap| {
+            [
+                Vec3::new(0.0, 0.0, own.min.z - gap - new.max.z),
+                Vec3::new(own.max.x + gap - new.min.x, 0.0, 0.0),
+                Vec3::new(own.min.x - gap - new.max.x, 0.0, 0.0),
+                Vec3::new(0.0, 0.0, own.max.z + gap - new.min.z),
+            ]
+        })
+        .find(|&place| {
+            let shifted = |b: LocalAabb| LocalAabb::new(b.min + place, b.max + place);
+            let hull = shifted(new);
+            !meets(hull, &hulls, CLEARANCE)
+                && !meets(hull, &ways, 0.0)
+                && !new_ways.iter().any(|&b| meets(shifted(b), &hulls, 0.0))
+        })
+        .map(|place| builder.world(place))
 }
 
 /// Order `product` from the builder of kind `builder` next to `ship`.  Returns
@@ -653,6 +689,40 @@ pub(crate) fn advance_construction(world: &mut World) {
 mod tests {
     use super::*;
     use crate::fleet::model_of;
+
+    /// A new station stands neither in the way of another nor has one in its
+    /// own: the Polier beside the delivery berths of a shipyard.
+    #[test]
+    fn building_places_keep_berths_and_delivery_ways_free() {
+        let yard = DockKind::Shipyard;
+        for (from, kind) in [
+            (Vec3::new(0.0, 0.0, 700.0), DockKind::PlatformHeavy),
+            (Vec3::new(400.0, 0.0, 300.0), DockKind::SatelliteRelay),
+            (Vec3::new(-450.0, 0.0, 100.0), DockKind::PlatformLight),
+            (Vec3::new(0.0, 0.0, -600.0), DockKind::Refinery),
+        ] {
+            let mut world = World::new();
+            spawn_installation(&mut world, yard, 0, Vec3::ZERO, 0.0);
+            spawn_installation(&mut world, DockKind::Polier, 0, from, 0.0);
+            let builder = stations_in(&mut world, 0)[1];
+            let place = free_place(&mut world, &[], 0, &builder, kind);
+            let Some(place) = place else {
+                panic!("{kind:?} finds no place");
+            };
+            let hull = turned_box(bounds(kind.spec().hull), place, 0.0);
+            let meets =
+                |a: LocalAabb, b: LocalAabb| a.min.cmplt(b.max).all() && a.max.cmpgt(b.min).all();
+            for way in keep_out(yard) {
+                assert!(!meets(hull, way), "{kind:?} at {place} blocks the yard");
+            }
+            for way in keep_out(kind) {
+                assert!(
+                    !meets(turned_box(way, place, 0.0), bounds(yard.spec().hull)),
+                    "{kind:?} at {place} has the yard in its way"
+                );
+            }
+        }
+    }
 
     #[test]
     fn every_ship_fits_the_docks_that_take_it() {

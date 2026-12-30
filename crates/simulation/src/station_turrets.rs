@@ -25,11 +25,13 @@ use crate::reactor::station_reactor;
 use crate::state::ShipState;
 use crate::station_layout::TurretMount;
 use crate::station_modules::StationHull;
+use crate::tractor::Obstacle;
 use crate::turrets::{
     CombatEvent, PendingShot, WeaponContext, WeaponSource, WeaponState, advance_weapon_cooldown,
     apply_allocated_charge, charge_request_for_state, push_combat_event, solve_weapon,
 };
 use crate::weapon_catalog::weapon_by_id;
+use crate::yard::{held_hulls, hulls_block};
 use crate::{DockedTo, EscapePodEjected, Heading, Position, TestSector};
 
 /// How long a station remembers a ship after its last hit.
@@ -331,6 +333,7 @@ fn choose_target(
     weapon: &WeaponDefinition,
     enemies: &[&Ship],
     blockers: &[StationFrame],
+    held: &[Obstacle],
 ) -> Option<(Entity, Vec3)> {
     let definition = turret_hardpoint(mount);
     let arc = definition.arc_for(weapon);
@@ -345,6 +348,7 @@ fn choose_target(
                 && !blockers
                     .iter()
                     .any(|blocker| blocker.blocks(muzzle, ship.position))
+                && !hulls_block(held, muzzle, ship.position)
         })
         .min_by(|a, b| a.1.total_cmp(&b.1))
         .map(|(ship, _)| (ship.entity, ship.position))
@@ -371,6 +375,7 @@ pub(crate) fn step_station_turrets(
     let ships = ships(world);
     let any_marked = ships.iter().any(|ship| ship.hostile);
     let mut frames: Option<Vec<StationFrame>> = None;
+    let held = held_hulls(world, resident);
 
     for (entity, sector) in stations {
         let Some(mut grievances) = world.get::<Grievances>(entity).cloned() else {
@@ -423,7 +428,7 @@ pub(crate) fn step_station_turrets(
             let blockers = frames.as_deref().unwrap_or_default();
             let weapon = turret_weapon(station.kind, index);
             let Some((target, position)) =
-                choose_target(&station, mount, weapon, &enemies, blockers)
+                choose_target(&station, mount, weapon, &enemies, blockers, &held)
             else {
                 continue;
             };

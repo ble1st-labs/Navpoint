@@ -1181,7 +1181,7 @@ pub fn solve_ship_weapons(
     world.entity_mut(ship).insert(inventory);
 }
 
-/// Whether another station stands between muzzle and `aim`.
+/// Whether another station or a held ship stands between muzzle and `aim`.
 fn station_in_the_way(world: &mut World, shot: &PendingShot, aim: Vec3) -> bool {
     let Some(sector) = world.get_resource::<crate::TestSector>().map(|s| s.id) else {
         return false;
@@ -1189,6 +1189,11 @@ fn station_in_the_way(world: &mut World, shot: &PendingShot, aim: Vec3) -> bool 
     stations_in(world, sector)
         .iter()
         .any(|station| station.entity != shot.target && station.blocks(shot.muzzle_position, aim))
+        || crate::yard::hulls_block(
+            &crate::yard::held_hulls(world, sector),
+            shot.muzzle_position,
+            aim,
+        )
 }
 
 /// Station defense entry point using the exact same [`solve_weapon`] path.

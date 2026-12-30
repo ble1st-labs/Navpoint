@@ -13,9 +13,11 @@ use crate::definitions::{LocalAabb, ShipClassId};
 use crate::docking::{DockPhase, Docks};
 use crate::escape_pods::EscapePodDrift;
 use crate::freight::{FreightContainer, FreightLink, FreightSize};
-use crate::installation::{StationFrame, stations_in};
+use crate::installation::stations_in;
 use crate::salvage::SalvagePod;
 use crate::state::ShipState;
+use crate::tractor::Obstacle;
+use crate::yard::held_hulls;
 use crate::{
     DockedTo, EscapePodEjected, Heading, NpcMiner, NpcShip, NpcTrader, Position, SimulationConfig,
     TestSector, Velocity, set_motion,
@@ -194,22 +196,37 @@ fn way_out(spheres: &[(Vec3, f32)], hull: &[LocalAabb], travel: Vec3) -> Option<
         .map(|(_, axis, shift)| (axis, shift))
 }
 
+/// What nothing flies into: the stations of the sector and the finished ships
+/// a shipyard holds.
+fn walls(world: &mut World, sector: u32) -> Vec<Obstacle> {
+    let mut walls = stations_in(world, sector)
+        .iter()
+        .map(Obstacle::station)
+        .collect::<Vec<_>>();
+    walls.extend(held_hulls(world, sector));
+    walls
+}
+
+fn local(wall: &Obstacle, point: Vec3) -> Vec3 {
+    wall.rotation.inverse() * (point - wall.position)
+}
+
 /// Push `spheres` (world) of something moving with `velocity` out of `station`.
 /// Returns the push and the remaining velocity in world coordinates.
 fn push_out(
-    station: &StationFrame,
+    station: &Obstacle,
     spheres: &[(Vec3, f32)],
     velocity: Vec3,
     delta: f32,
 ) -> Option<(Vec3, Vec3)> {
-    let rotation = station.rotation();
+    let rotation = station.rotation;
     let back = rotation.inverse();
-    let local = spheres
+    let spheres = spheres
         .iter()
-        .map(|&(centre, radius)| (station.local(centre), radius))
+        .map(|&(centre, radius)| (local(station, centre), radius))
         .collect::<Vec<_>>();
     let mut speed = back * velocity;
-    let (axis, shift) = way_out(&local, station.hull(), speed * delta)?;
+    let (axis, shift) = way_out(&spheres, station.hull, speed * delta)?;
     let mut push = Vec3::ZERO;
     push[axis] = shift;
     if speed[axis] * shift < 0.0 {
@@ -272,7 +289,7 @@ fn goal_of(world: &World, npc: Entity, position: Vec3, velocity: Vec3) -> Vec3 {
 fn steer_around(
     world: &mut World,
     npc: Entity,
-    station: &StationFrame,
+    station: &Obstacle,
     push: Vec3,
     goal: Vec3,
     config: SimulationConfig,
@@ -287,33 +304,33 @@ fn steer_around(
     let radius = hull_spheres(state.class.id)
         .iter()
         .fold(0.0_f32, |widest, &(_, radius)| widest.max(radius));
-    let out = station.rotation().inverse() * push;
+    let out = station.rotation.inverse() * push;
     let wall = out.abs().max_position();
     let step = config.npc_speed * config.fixed_delta_seconds;
     let along = detour(
-        station.hull(),
-        station.local(position),
+        station.hull,
+        local(station, position),
         radius,
         wall,
-        station.local(goal),
+        local(station, goal),
         step,
     );
-    let mut next = position + station.rotation() * along;
+    let mut next = position + station.rotation * along;
     set_motion(world, npc, next, velocity);
     // The way along the face may end at a ledge: only further out helps then.
     if let Some(spheres) = ship_spheres(world, npc) {
-        let local = spheres
+        let spheres = spheres
             .iter()
-            .map(|&(centre, radius)| (station.local(centre), radius))
+            .map(|&(centre, radius)| (local(station, centre), radius))
             .collect::<Vec<_>>();
-        if local
+        if spheres
             .iter()
-            .any(|&(centre, radius)| station.hull().iter().any(|b| touches(centre, radius, b)))
+            .any(|&(centre, radius)| station.hull.iter().any(|b| touches(centre, radius, b)))
         {
             let sign = out[wall].signum();
             let mut further = Vec3::ZERO;
-            further[wall] = sign * exit(&local, station.hull(), wall, sign);
-            next += station.rotation() * further;
+            further[wall] = sign * exit(&spheres, station.hull, wall, sign);
+            next += station.rotation * further;
             set_motion(world, npc, next, velocity);
         }
     }
@@ -332,7 +349,7 @@ pub(crate) fn resolve_station_collisions(world: &mut World, config: SimulationCo
     let Some(sector) = world.get_resource::<TestSector>().map(|sector| sector.id) else {
         return;
     };
-    let stations = stations_in(world, sector);
+    let stations = walls(world, sector);
     if stations.is_empty() {
         return;
     }
@@ -382,12 +399,12 @@ pub(crate) fn resolve_drifter_collisions(world: &mut World, config: SimulationCo
     let Some(sector) = world.get_resource::<TestSector>().map(|sector| sector.id) else {
         return;
     };
-    let stations = stations_in(world, sector);
+    let stations = walls(world, sector);
     if stations.is_empty() {
         return;
     }
     let delta = config.fixed_delta_seconds;
-    let near = |station: &&StationFrame, at: Vec3| {
+    let near = |station: &&Obstacle, at: Vec3| {
         at.distance(station.position) <= station.radius + LARGE_CONTAINER_RADIUS
     };
 

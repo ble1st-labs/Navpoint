@@ -300,8 +300,18 @@ impl Obstacle {
     }
 }
 
-/// Stationen und Schiffe des Sektors außer `except`.
+/// Stationen und Schiffe des Sektors außer `except` und die gehaltenen
+/// fertigen Schiffe der Werft.
 pub fn obstacles(world: &mut World, except: &[Entity]) -> Vec<Obstacle> {
+    let mut found = entity_obstacles(world, except);
+    if let Some(sector) = world.get_resource::<TestSector>().map(|sector| sector.id) {
+        found.extend(crate::yard::held_hulls(world, sector));
+    }
+    found
+}
+
+/// [`obstacles`] ohne die gehaltenen Schiffe.
+pub(crate) fn entity_obstacles(world: &mut World, except: &[Entity]) -> Vec<Obstacle> {
     let Some(sector) = world.get_resource::<TestSector>().map(|sector| sector.id) else {
         return Vec::new();
     };

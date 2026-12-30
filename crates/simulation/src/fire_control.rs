@@ -16,8 +16,10 @@ use crate::projectiles::Projectile;
 use crate::state::ShipState;
 use crate::station_modules::StationHull;
 use crate::station_turrets::{GRIEVANCE_SECONDS, Grievances, Hostile, StationTurrets};
+use crate::tractor::Obstacle;
 use crate::weapon_geometry::{direction_occluded_by_self, occlusion_origin_local};
 use crate::weapons::{Delivery, WeaponFamily};
+use crate::yard::{held_hulls, hulls_block};
 use crate::{DockedTo, EscapePodEjected, Heading, PlayerShip, Position, TestSector};
 
 /// One setting for every rotating gun of a player ship.  Launchers, point
@@ -221,6 +223,8 @@ struct Mount<'a> {
     muzzle: Vec3,
     heading: Heading,
     state: &'a ShipState,
+    /// Finished ships held by a shipyard.
+    held: &'a [Obstacle],
 }
 
 impl Mount<'_> {
@@ -241,7 +245,8 @@ impl Mount<'_> {
             self.state.class.self_occlusion_boxes,
         ) || stations
             .iter()
-            .any(|station| Some(station.entity) != target && station.blocks(self.muzzle, point));
+            .any(|station| Some(station.entity) != target && station.blocks(self.muzzle, point))
+            || hulls_block(self.held, self.muzzle, point);
         (arc.contains_local_direction(local, distance) && !blocked).then_some(distance)
     }
 
@@ -292,6 +297,7 @@ impl Mount<'_> {
 /// Everything about the world a ship's mounts choose from.
 struct Surroundings {
     stations: Vec<StationFrame>,
+    held: Vec<Obstacle>,
     /// Attackers still remembered.
     attackers: Vec<Candidate>,
     /// Attackers, marked ships and stations that are after the ship.
@@ -333,6 +339,7 @@ fn surroundings(world: &mut World, ship: Entity, sector: u32) -> Surroundings {
         attackers: vessels(world, &attackers),
         enemies: vessels(world, &enemies),
         stations,
+        held: held_hulls(world, sector),
     }
 }
 
@@ -430,6 +437,7 @@ pub(crate) fn select_targets(world: &mut World, ship: Entity) {
             muzzle: muzzle_world_position(position, heading, definition),
             heading,
             state: &state,
+            held: &around.held,
         };
         let stations = &around.stations;
         let target = if docked || !powered {

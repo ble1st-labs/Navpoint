@@ -46,6 +46,7 @@ pub mod turrets;
 pub mod weapon_catalog;
 pub mod weapon_geometry;
 pub mod weapons;
+pub mod yard;
 
 pub use accuracy::*;
 pub use beams::{BEAM_PULSE_TICKS, SustainedBeam, SustainedBeams};
@@ -99,6 +100,7 @@ pub use turrets::*;
 pub use weapon_catalog::*;
 pub use weapon_geometry::*;
 pub use weapons::*;
+pub use yard::{TOW_LEGS, TOW_SPEED, berth_takes, ship_bounds};
 
 use bevy_ecs::prelude::*;
 use bevy_math::{EulerRot, Quat, Vec3};
@@ -863,6 +865,7 @@ pub fn step(world: &mut World) {
     pod_beam::update_pod_beam(world, config.fixed_delta_seconds);
     freight::update_containers(world, config);
     terminal::update_terminals(world, config);
+    yard::advance_yard(world, config.fixed_delta_seconds);
     collision::resolve_drifter_collisions(world, config);
 
     // 9. One-shot input reset, independently per ship and on the legacy

@@ -47,6 +47,7 @@ mod station_turrets;
 mod thrusters;
 mod viewer_exhibits;
 mod weapon_assets;
+mod yard_view;
 mod zoom;
 
 pub use screens::AppScreen;
@@ -235,6 +236,7 @@ pub fn main() {
                         projectors::animate_projectors.run_if(screens::in_sector_or_viewer),
                         projectors::draw_tractor_beams.run_if(screens::in_sector_or_viewer),
                         docks::sync_docks,
+                        yard_view::sync_yard_ships,
                         docks::draw_approach_point.run_if(screens::in_sector),
                         docks::update_guidance_panel,
                         station_turrets::sync_station_turrets,

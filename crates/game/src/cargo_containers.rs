@@ -214,7 +214,12 @@ type Unequipped<'w, 's> = Query<
         Has<EscapePodEjected>,
         Option<&'static ShipState>,
     ),
-    (Without<CargoContainersAttached>, Without<BerthedContainers>),
+    (
+        Without<CargoContainersAttached>,
+        Without<BerthedContainers>,
+        // A new ship in a yard has none yet.
+        Without<crate::yard_view::YardShip>,
+    ),
 >;
 
 /// Once a ship model is shown (sector, showroom, viewer), note its places; a

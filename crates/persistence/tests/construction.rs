@@ -180,6 +180,81 @@ fn a_station_built_in_the_game_is_there_after_loading() {
 }
 
 #[test]
+fn a_ship_saved_on_its_way_into_a_berth_goes_on_alike() {
+    let temporary = tempfile::tempdir().expect("temporary directory");
+    let mut store = SqlitePersistence::open(paths(temporary.path())).expect("open store");
+    let metadata = metadata(&store);
+    let mut world = World::new();
+    spawn_test_sector(&mut world);
+    let player = world.resource::<TestSector>().player;
+    let here = world.resource::<TestSector>().id;
+    let at = Vec3::new(0.0, 900.0, 0.0);
+    spawn_dock(&mut world, player, DockKind::Shipyard, at);
+    fit_sector_bounds(&mut world, here);
+    set_motion(&mut world, player, at + Vec3::Y * 160.0, Vec3::ZERO);
+    order_build(
+        &mut world,
+        player,
+        DockKind::Shipyard,
+        BuildProduct::Ship(ShipClassId::Scout),
+    )
+    .expect("order");
+    {
+        let site = &mut world.resource_mut::<Construction>().sites[0];
+        site.delivered = site.required();
+        site.phase = BuildPhase::Holding;
+    }
+
+    // In the dock, on every leg of the way and parked.
+    let mut seen = Vec::new();
+    for _ in 0..60 * 90 {
+        step(&mut world);
+        let phase = world.resource::<Construction>().sites[0].phase;
+        let leg = match phase {
+            BuildPhase::Towing { leg, .. } => leg,
+            BuildPhase::Parked { .. } => TOW_LEGS,
+            other => panic!("{other:?}"),
+        };
+        if seen.contains(&leg) {
+            continue;
+        }
+        seen.push(leg);
+        // A few steps into the leg.
+        for _ in 0..30 {
+            step(&mut world);
+        }
+        world.resource_mut::<SimulationEvents>().items.clear();
+        world.resource_mut::<CombatEvents>().items.clear();
+        let ids = registered_world(&mut world);
+        store.save_m2(&world, &ids, &metadata).expect("save");
+        let mut loaded = World::new();
+        store
+            .load_m2(&mut loaded, &mut StableIdRegistry::new())
+            .expect("load");
+        assert_eq!(
+            loaded.resource::<Construction>(),
+            world.resource::<Construction>(),
+            "leg {leg}"
+        );
+        for _ in 0..30 {
+            step(&mut world);
+            step(&mut loaded);
+        }
+        assert_eq!(
+            loaded.resource::<Construction>(),
+            world.resource::<Construction>(),
+            "after loading on leg {leg}"
+        );
+        if leg == TOW_LEGS {
+            break;
+        }
+    }
+    // The crossing of a small berth lies at the end of the dock: no leg there.
+    assert!(seen.contains(&0) && seen.contains(&2) && seen.contains(&3));
+    assert!(seen.contains(&TOW_LEGS), "{seen:?}");
+}
+
+#[test]
 fn a_save_from_before_building_loads_without_sites() {
     let temporary = tempfile::tempdir().expect("temporary directory");
     let paths = paths(temporary.path());

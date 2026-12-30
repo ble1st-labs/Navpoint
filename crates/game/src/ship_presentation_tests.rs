@@ -251,3 +251,74 @@ fn a_ship_spawned_with_a_class_beside_the_player_is_shown_too() {
     }
     report(failed);
 }
+
+/// A finished ship in a yard gets its model and fittings but no containers,
+/// and a station built during the game gets its model with its dock.
+#[test]
+fn what_is_built_in_the_game_is_shown() {
+    use navpoint_simulation::{
+        BuildPhase, BuildProduct, BuildSite, Construction, DockKind, DockSite, Docks,
+    };
+
+    let mut app = app();
+    app.add_systems(
+        Update,
+        (crate::yard_view::sync_yard_ships, crate::docks::sync_docks),
+    );
+    update(&mut app);
+    let player = app.world().resource::<TestSector>().player;
+    let sector = app.world().resource::<TestSector>().id;
+    let class = ShipClassId::Amboss;
+    app.world_mut().insert_resource(Construction {
+        sites: vec![BuildSite {
+            builder: DockKind::Shipyard,
+            sector,
+            builder_position: Vec3::ZERO,
+            slot: 5,
+            product: BuildProduct::Ship(class),
+            delivered: [0; 4],
+            phase: BuildPhase::Parked { berth: 2 },
+            position: Vec3::new(138.0, -70.0, 66.0),
+            yaw: 0.0,
+        }],
+    });
+    app.world_mut().entity_mut(player).insert(Docks {
+        sites: vec![DockSite::new(
+            DockKind::PlatformLight,
+            sector,
+            Vec3::X * 900.0,
+        )],
+    });
+    update(&mut app);
+
+    let world = app.world_mut();
+    let ship = world
+        .query_filtered::<Entity, With<crate::yard_view::YardShip>>()
+        .single(world)
+        .unwrap();
+    let asset_id = fleet_assets::ship_asset_id_for_class(class);
+    assert!(
+        world
+            .get::<FleetShipLodState>(ship)
+            .is_some_and(|state| state.asset_id == asset_id)
+    );
+    assert_eq!(
+        count::<DroneStation>(world, child_of(ship)),
+        layout(asset_id).unwrap().drones.len()
+    );
+    assert!(
+        world
+            .get::<cargo_containers::CargoContainersAttached>(ship)
+            .is_none()
+    );
+    assert!(
+        world
+            .get::<cargo_containers::BerthedContainers>(ship)
+            .is_none()
+    );
+    let docks = world
+        .query_filtered::<(), With<crate::docks::DockModel>>()
+        .iter(world)
+        .count();
+    assert_eq!(docks, 1);
+}
