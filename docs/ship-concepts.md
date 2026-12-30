@@ -303,6 +303,10 @@ Spezialisierte Unterstützungsschiffe mit unbewaffneten Missionssystemen. Minene
 - **Funktion:** Hochauflösende U-Sensoren würden Objekte erkennen und klassifizieren; weitere U-Effektoren würden die bestätigte Mine neutralisieren. Die präzisere Einzeluntersuchung unterscheidet ihn vom Minengeleit.
 - **Hardpoints:** `0F · 2T · 0M · 4U`; alle U sind Sensor-/Effektorsysteme, beide T (Bug und Heck) dienen der Selbstverteidigung.
 
+## Nachtrag: Bauschiff Polier
+
+Der **Polier** (`ship.concept.39.polier`, Industrie, XL) kam nach den 30 Konzepten dazu und hat keinen Katalogeintrag. Er ist ein großes, träges Bauschiff für Stationen, Plattformen und Satelliten, mit Rundumschutz wie eine Fregatte und nur zwei Türmen zur Punktverteidigung. Werte: [Fixwerte der Schiffe](ship-stats.md), Modell: [Schiffsmodelle](ship-models.md#bauschiff-polier).
+
 ## Abgleich mit der Interstellar-Pilot-Dokumentation
 
 - **Zeitpunkt:** 2026-12-26, read-only Abgleich der lokalen Dokumente.

@@ -3,6 +3,7 @@
 //! The crate deliberately exposes repositories and checked snapshots, not SQL
 //! connections.  It has no per-tick writer and no multiplayer runtime.
 
+mod build_costs;
 mod catalog;
 mod codec;
 mod combat;

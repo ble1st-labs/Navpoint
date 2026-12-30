@@ -149,7 +149,7 @@ pub(crate) fn update_coupling_tubes(world: &mut World) {
 #[cfg(test)]
 mod tests {
     use navpoint_simulation::{
-        HAULER_SHIP_CLASS, ShipClassId, airlocks, request_coupling, spawn_ship_with_class,
+        HAULER_SHIP_CLASS, SHIP_CLASSES, airlocks, request_coupling, spawn_ship_with_class,
         spawn_test_sector, step,
     };
 
@@ -157,12 +157,8 @@ mod tests {
 
     #[test]
     fn the_airlocks_of_the_rules_match_the_models() {
-        for (asset_id, class) in [
-            ("ship.m2.scout", ShipClassId::Scout),
-            ("ship.m2.standard", ShipClassId::Standard),
-            ("ship.concept.11.schuerfer", ShipClassId::Miner),
-            ("ship.m2.hauler", ShipClassId::Hauler),
-        ] {
+        for class in SHIP_CLASSES.iter().map(|class| class.id) {
+            let asset_id = crate::fleet_assets::ship_asset_id_for_class(class);
             let shown = crate::ship_layouts::layout(asset_id).expect("layout");
             let rules = airlocks(class);
             assert_eq!(shown.airlocks.len(), rules.len(), "{asset_id}");

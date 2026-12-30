@@ -6,6 +6,7 @@
 //! der Modellviewer denselben Ablauf zeigt wie der Sektor.  Wem ein Container
 //! gerade dient, steht in `freight`.
 
+use crate::fleet::native_rig;
 use bevy_math::{Quat, Vec3};
 
 pub use crate::container_rig_data::*;
@@ -23,6 +24,18 @@ pub const RELEASE_SECONDS: f32 = 10.0;
 const RELEASE_BRAKE_SECONDS: f32 = 3.0;
 /// A tractor beam reaches this far from the ship's centre.
 pub const TRACTOR_RANGE: f32 = 100.0;
+/// How far the beams of a ship with `rig` reach from its centre.  A long ship
+/// has places which lie farther out than [`TRACTOR_RANGE`]; it still fetches
+/// what it has just let go of there.
+pub(crate) fn tractor_reach(rig: &ContainerRig) -> f32 {
+    let farthest = rig
+        .berths
+        .iter()
+        .map(|berth| berth.length())
+        .fold(0.0, f32::max);
+    TRACTOR_RANGE.max(farthest + RELEASE_DISTANCE + 5.0)
+}
+
 /// What a beam already holds may be this much farther, on its way round.
 const HELD_SLACK: f32 = 20.0;
 /// Two large containers this far apart along the ship do not overlap.
@@ -125,6 +138,7 @@ pub fn container_rig(class: ShipClassId) -> &'static ContainerRig {
         ShipClassId::Miner => &MINER_RIG,
         ShipClassId::Hauler => &HAULER_RIG,
         ShipClassId::Standard => &STANDARD_RIG,
+        _ => native_rig(class).expect("every class has a container rig"),
     }
 }
 
@@ -304,7 +318,7 @@ pub fn advance_containers(
                 .position
                 .distance(pose.world(hold_point(rig, unit.berth)));
             let held = matches!(unit.phase, ContainerPhase::Towed { beam: Some(_) });
-            let reach = TRACTOR_RANGE + if held { HELD_SLACK } else { 0.0 };
+            let reach = tractor_reach(rig) + if held { HELD_SLACK } else { 0.0 };
             // A moving ship needs a beam even for containers close by.
             let wanted = recall
                 && (near > NEAR_RANGE || !pose.stationary())

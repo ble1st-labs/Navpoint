@@ -5,6 +5,7 @@
 //! whose files still exist, and the turrets on their hardpoints.  Headless
 //! tests without an `AssetServer` attach nothing.
 
+use navpoint_simulation::model_of;
 use std::collections::HashMap;
 
 use bevy::{asset::AssetServer, prelude::*};
@@ -41,8 +42,9 @@ const SHOWN_TORPEDO: &str = "weapons/weapon.torpedo.base.l.lod0.glb";
 const SHOWN_MISSILE: &str = "weapons/weapon.missile.base.l.lod0.glb";
 
 /// Sockets of large ships which show a large weapon instead of their pulse
-/// turret.  These ships have no simulation class: this is looks only and
-/// nothing on them fires.
+/// turret in the model viewer and the showroom.  These are the mounts of the
+/// simulation class which take large weapons; a flown ship shows what it has
+/// mounted.
 const SHOWN_LARGE_WEAPONS: &[(&str, &str)] = &[
     ("ship.concept.07.karawane.T.0", SHOWN_HEAVY_LASER),
     ("ship.concept.07.karawane.T.1", SHOWN_HEAVY_LASER),
@@ -115,6 +117,10 @@ pub(crate) const fn ship_asset_id_for_class(class_id: ShipClassId) -> &'static s
         ShipClassId::Standard => "ship.m2.standard",
         ShipClassId::Miner => "ship.concept.11.schuerfer",
         ShipClassId::Hauler => "ship.m2.hauler",
+        _ => match model_of(class_id) {
+            Some(model) => model.asset_id,
+            None => "ship.m2.scout",
+        },
     }
 }
 
@@ -634,11 +640,30 @@ mod tests {
     }
 
     #[test]
-    fn large_ships_without_a_class_show_large_weapons_on_some_sockets() {
-        use navpoint_simulation::{SHIP_STATS, ShipSize};
+    fn every_class_has_the_model_of_its_ship() {
         let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        for class in navpoint_simulation::SHIP_CLASSES {
+            let asset_id = ship_asset_id_for_class(class.id);
+            let stats = navpoint_simulation::ship_stats(asset_id).expect(asset_id);
+            assert_eq!(stats.class, Some(class.id), "{asset_id}");
+            // The Scout and the Miner load their models on their own.
+            if matches!(class.id, ShipClassId::Scout | ShipClassId::Miner) {
+                continue;
+            }
+            let spec = fleet_ship_asset(asset_id).expect(asset_id);
+            for glb in [spec.lod0_glb, spec.lod1_glb, spec.lod2_glb] {
+                assert!(runtime.join(glb).is_file(), "{glb}");
+            }
+        }
+    }
+
+    #[test]
+    fn large_ships_show_large_weapons_where_their_class_takes_them() {
+        use navpoint_simulation::{ModuleSize, SHIP_STATS, ShipSize, ship_class_by_id};
+        let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        // The Holk has its own mounts, the Polier only point defence.
         let large = SHIP_STATS.iter().filter(|stats| {
-            stats.class.is_none()
+            !["ship.m2.hauler", "ship.concept.39.polier"].contains(&stats.asset_id)
                 && matches!(
                     stats.size,
                     ShipSize::Large | ShipSize::ExtraLarge | ShipSize::Huge
@@ -652,6 +677,12 @@ mod tests {
                 .inspect(|mount| assert!(runtime.join(shown_weapon(mount)).is_file()))
                 .count();
             assert!(shown > 0, "{} shows no large weapon", stats.asset_id);
+            let takes_large = ship_class_by_id(stats.class.expect("class"))
+                .hardpoint_definitions
+                .iter()
+                .filter(|mount| mount.accepted_sizes.contains(&ModuleSize::Large))
+                .count();
+            assert_eq!(shown, takes_large, "{}", stats.asset_id);
             entries += shown;
         }
         // No entry names a socket of another ship or one that does not exist.

@@ -279,6 +279,7 @@ pub const SHIP_REACTORS: &[ShipReactor] = &[
     ship("ship.concept.37.patrouille",        1, 3),  // Habicht
     ship("ship.concept.12.gassammler",        1, 3),  // Pelikan
     ship("ship.concept.38.kleingassammler",   1, 2),  // Libelle
+    ship("ship.concept.39.polier",            3, 7),  // Polier
 ];
 
 /// The standard reactors of the ship with this `asset_id`.

@@ -101,15 +101,22 @@ fn migrations_cover_all_documented_tables_and_keep_future_tables_empty() {
     assert_eq!(status_count("unimplemented_empty"), 1);
 
     let content = Connection::open(&paths.content).expect("content connection");
+    // One row per ship class, and one per piece of its standard loadout.
+    let classes = navpoint_simulation::SHIP_CLASSES.len() as i64;
+    let loadout_entries = navpoint_simulation::SHIP_CLASSES
+        .iter()
+        .map(|class| class.standard_loadout.len() as i64)
+        .sum::<i64>();
+    assert_eq!(classes, 26);
     for (table, expected) in [
         ("resources", 3),
         ("module_definitions", 207),
         ("weapon_definitions", 156),
-        ("flight_profiles", 4),
-        ("engine_profiles", 4),
-        ("ship_classes", 4),
-        ("default_loadouts", 4),
-        ("default_loadout_entries", 25),
+        ("flight_profiles", classes),
+        ("engine_profiles", classes),
+        ("ship_classes", classes),
+        ("default_loadouts", classes),
+        ("default_loadout_entries", loadout_entries),
         ("recipes", 1),
         ("recipe_stacks", 2),
     ] {

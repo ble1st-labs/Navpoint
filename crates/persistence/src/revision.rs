@@ -7,7 +7,7 @@
 
 use navpoint_simulation::{
     DockKind, ModuleDefinition, ModuleInstance, ShipClassDefinition, ShipClassId, ShipDerivedState,
-    ShipState, installation_hull_max,
+    ShipState, installation_hull_max, ship_class_by_id,
 };
 use rusqlite::{Connection, OptionalExtension};
 
@@ -78,6 +78,11 @@ fn old_class(class: ShipClassId) -> (f32, f32) {
         ShipClassId::Scout => (320.0, 700.0),
         ShipClassId::Hauler => (900.0, 1_800.0),
         ShipClassId::Miner => (620.0, 1_200.0),
+        // Added later: no older save holds one of them.
+        _ => {
+            let class = ship_class_by_id(class);
+            (class.hull_max, class.mass_dry)
+        }
     }
 }
 

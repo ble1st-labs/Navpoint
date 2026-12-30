@@ -261,7 +261,7 @@ Die Faktoren der Schadensart gelten getrennt: Der Anteil eines Schusses, der auf
 
 **Munition:** Energiewaffen haben keine. Stationstürme und die Stationsverteidigung werden unbegrenzt versorgt. Schiffe füllen angedockt jede Fassung paketweise aus `alloy` und `ore` (zuerst Stationslager, dann eigener Frachtraum), je 82 Cr Paketpreis etwa 1 `alloy` und 1 `ore`, mit dieser Rate je Fassung in Schuss/s: Kanonen- 40, Panzerbrecher- 20, Abwehr- 20, Flakmunition 10, Railgeschosse 2, Raketen, Schwarm und Minen 0,5, Torpedos 0,1. Eine im Spiel neu montierte Waffe ist leer; eine wieder eingebaute behält ihren Bestand.
 
-**Montage:** Feste Waffen passen auf feste, Turmwaffen auf drehbare Fassungen, Werfer auf beide. Die Waffenfassungen von Standard, Scout, Miner und Hauler haben keine Waffenliste mehr; drehbare nehmen auch Defense-Module. Große Waffen passen von den Spielerschiffen nur auf den Holk: feste Waffen und Werfer auf seine zwei Bugfassungen (M/L) nach vorn, Turmwaffen auf die schwere drehbare Fassung (L) auf dem Deck. Seine drei Außenfassungen nehmen nur M. Stationen bestücken ihre L-Fassungen mit großen Waffen (`station-design.md` §2.1). Die großen Schiffe ohne Simulationsklasse zeigen auf einigen Sockeln große Waffenmodelle, ohne Spielwirkung. Angedockt wird die Waffe einer Fassung in einem Schritt getauscht.
+**Montage:** Feste Waffen passen auf feste, Turmwaffen auf drehbare Fassungen, Werfer auf beide. Die Waffenfassungen von Standard, Scout, Miner und Hauler haben keine Waffenliste mehr; drehbare nehmen auch Defense-Module. Große feste Waffen passen nur auf den Holk (seine zwei Bugfassungen M/L, die auch Werfer nehmen). Große Turmwaffen nehmen der Deckturm (L) des Holk und die L-Türme von Horizont, Galeone, Seeadler, Horst, Zisterne und Albatros. Die drei Außenfassungen des Holk nehmen nur M. Stationen bestücken ihre L-Fassungen mit großen Waffen (`station-design.md` §2.1). Modellviewer und Showroom zeigen auf den L-Türmen der großen Schiffe große Waffenmodelle. Angedockt wird die Waffe einer Fassung in einem Schritt getauscht.
 
 ### 4.6 Geschosse, Wirkungen und Turmmodi (neu)
 
@@ -377,6 +377,7 @@ XL und XXL verwenden die Werte für L.
 | Galeone | 4 × Transfer, 2 × Störsender |
 | Seeadler | Störsender, EMP |
 | Horst | 4 × Hangar, 2 × Schildverstärker, 2 × Störsender |
+| Polier | 2 × Reparatur, 2 × Transfer, 2 × leer |
 
 ## 5. Rückwärtskompatibilität und Gehäusemarken
 
@@ -513,7 +514,7 @@ Wechselwerk-Fest/Drehbar und Allrounder-Paketwechsel sind nur angedockt vorgeseh
 
 ### 13. Zusätzliche v3-Schiffe (Vorschlag)
 
-Diese sieben Schiffe gehören nicht zu den 30 Katalogschiffen und sind noch nicht im Code; Modelle in [Schiffsmodelle](ship-models.md). Passagier- und Rettungspakete sind als `UTL` geführt.
+Diese Schiffe gehören nicht zu den 30 Katalogschiffen und haben keinen Katalogeintrag; Modelle in [Schiffsmodelle](ship-models.md). Ihre Simulationsklassen montieren die Standardausrüstung aus `crates/simulation/src/fleet.rs` ([Fixwerte](ship-stats.md)). Passagier- und Rettungspakete sind als `UTL` geführt.
 
 | Schiff | HP | Intern | F | T | M | U |
 |---|---|---|---|---|---|---|
@@ -524,6 +525,7 @@ Diese sieben Schiffe gehören nicht zu den 30 Katalogschiffen und sind noch nich
 | 35 – Storch | 0F·1T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | — | 1×TP-S (SD) | — | 1×UTL-S (Medizin) |
 | 36 – Biber | 0F·2T·0M·2U | ENG-M; GEN-L; CAP-M; CRG-M | — | 2×TP-S (SD) | — | 2×UTL-M (Schleppen) |
 | 37 – Habicht | 2F·1T·0M·1U | ENG-S; GEN-S; CAP-S; CRG-S | 2×FP-S/H40 | 1×TP-S (SD) | — | frei (1×U) |
+| 39 – Polier | 0F·2T·0M·6U | ENG-L; 3×GEN-M; CAP-L; CRG-L | — | 2×PD-M | — | 2×Reparatur, 2×Transfer, 2×frei |
 
 ## 7. Nachgerechnete Sonderfälle
 

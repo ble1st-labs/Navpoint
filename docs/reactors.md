@@ -1,6 +1,6 @@
 # Reaktoren und Hüllenwerte
 
-- **Status:** Im Spiel wirksam für die vier fliegbaren Schiffe und alle Stationen. Für die 21 übrigen Schiffe stehen Stufe und Anzahl als Tabelle bereit; die Simulationsklassen fehlen noch.
+- **Status:** Wirksam für alle 26 Schiffsklassen und alle Stationen.
 - **Quelle:** `crates/simulation/src/reactor.rs`. Die Datenbanktabellen werden daraus erzeugt ([Persistenz](persistence.md) §3.9).
 - **Balance:** Alle Werte sind Startwerte und nicht erprobt.
 
@@ -31,7 +31,7 @@ Die Modul-ID ist `module.reactor.<variante>.<stufe>`.
 
 **Deckel je Schiffsgröße:** S bis Stufe 3, M bis Stufe 7, L, XL und XXL bis Stufe 10. Der Deckel ergibt sich aus den Größen, die der Generatorplatz annimmt.
 
-**Energie des Schiffs** = Grundwert der Klasse + Reaktoren. Die Grundwerte sind unverändert: Lotse 50, Kompass 60, Holk 80, Dachs 60 pro Sekunde.
+**Energie des Schiffs** = Grundwert der Klasse + Reaktoren. Die Grundwerte sind unverändert: Lotse 50, Kompass 60, Holk 80, Dachs 60 pro Sekunde. Die später ergänzten Klassen haben 60 (S, M) oder 80 (ab L).
 
 ## 2. Die vier bisherigen Generatormodule
 
@@ -63,6 +63,8 @@ Die Trockenmasse der Klassen gleicht den Unterschied aus (Lotse 690, Kompass 101
 | Dachs | M | 1 × 6 | Biber | M | 1 × 5 |
 | Habicht | S | 1 × 3 | Pelikan | M | 1 × 3 |
 | Libelle | S | 1 × 2 | | | |
+
+Polier (XL): 3 × 7.
 
 ## 4. Wechseln
 

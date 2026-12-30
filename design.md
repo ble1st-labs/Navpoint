@@ -152,9 +152,9 @@ Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben
 | Gas | **Pelikan** (Gassammler) | `ship.concept.12.gassammler` | M | Variante des Dachs | v3-Graybox |
 | Gas | **Libelle** (neu: Kleingassammler) | `ship.concept.38.kleingassammler` | S | Variante des Maulwurfs | v3-Graybox |
 
-Dazu kommt als 26. Modell das Bauschiff **Polier** (`ship.concept.39.polier`, Industrie, XL, `260 u`, v3-Graybox, **nur Modell**). Es ist länger, als die Maßstabskurve für XL vorsieht (Vorgabe zum Bauschiff), und baut Stationen, Plattformen und Satelliten; Einzelheiten in [Schiffsmodelle](docs/ship-models.md#bauschiff-polier-nur-modell).
+Dazu kommt als 26. Schiff das Bauschiff **Polier** (`ship.concept.39.polier`, Industrie, XL, `260 u`, v3-Graybox). Es ist länger, als die Maßstabskurve für XL vorsieht (Vorgabe zum Bauschiff), und baut Stationen, Plattformen und Satelliten; Einzelheiten in [Schiffsmodelle](docs/ship-models.md#bauschiff-polier).
 
-Alle 25 Schiffe sind als v3-Graybox gebaut. Offen ist die Abnahme aus der Verfolgerkamera auf dem Zielgerät. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge; die neuen Schiffe (31–38) zeigt der Modellviewer ohne Katalogeintrag. Gas, Gaswolken und das Sammeln gibt es im Spiel noch nicht; die beiden Gassammler sind reine Modelle.
+Alle 25 Schiffe sind als v3-Graybox gebaut. Offen ist die Abnahme aus der Verfolgerkamera auf dem Zielgerät. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge; die neuen Schiffe (31–38) zeigt der Modellviewer ohne Katalogeintrag. Gas, Gaswolken und das Sammeln gibt es im Spiel noch nicht; die beiden Gassammler haben Klassen, aber kein Sammelwerkzeug.
 
 Modelle, Turmpositionen, Container, Docks, Buchten, Drohnen und Fahrwerk: [Schiffsmodelle](docs/ship-models.md).
 
@@ -261,7 +261,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - Der Ablauf ist rückwärts abspielbar (Andocken) und so angelegt, dass Stationen ihn später übernehmen können.
 - **Schub beim An- und Abdocken (allgemeine Regel, auch für spätere Stationen):** Jedes Schiff, das ein Dock verlässt oder anfliegt, zeigt seine Düsen: beim Start schieben die unteren, beim Andocken die oberen hinein, gebremst wird mit den jeweils anderen.
 - **Aufgaben des Werksschiffs (Zielbild, noch keine Spielregeln):** kleine Schiffe bauen; sie im geschlossenen Dock reparieren; Module und Waffen umrüsten; Energie und Munition nachladen; Rettungskapseln und kleine Wracks bergen; beim Stationsbau Bauteile mit den Montagearmen setzen.
-- **Baudrohnen-Bucht:** je zwei Klappen an den vorderen Flanken, eigens für den Bau von Plattformen und Satelliten; Baudrohne ist die Reparaturdrohne (`drone.v3.mend`). Schiffe entstehen in der Deckbucht (ohne Animation). Große Stationen baut auch der Polier ([Schiffsmodelle](docs/ship-models.md#bauschiff-polier-nur-modell)).
+- **Baudrohnen-Bucht:** je zwei Klappen an den vorderen Flanken, eigens für den Bau von Plattformen und Satelliten; Baudrohne ist die Reparaturdrohne (`drone.v3.mend`). Schiffe entstehen in der Deckbucht (ohne Animation). Große Stationen baut auch der Polier ([Schiffsmodelle](docs/ship-models.md#bauschiff-polier)).
 - **Stand:** Darstellung im Modellviewer. Die Simulation kennt weder Docken an Schiffen noch Bauen.
 
 ### 4.10 Manöverdüsen
@@ -303,7 +303,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - **Frachtterminal:** Stationen mit Terminal ziehen freie Container in ihre Zellen und geben sie auf Wunsch wieder aus; die Ladung bleibt im Container (`docs/station-design.md` §12.4).
 - **Speichern:** Je Container eine Zeile mit Größe, Sektor, Ort, Phase und dem Schiff, das ihn gerade hält, dazu seine Ladung.
 - **Anzeige:** Container sind außen sichtbar; der Füllstand steht im HUD (je ein Feld für Rumpf, jeden Container mit seiner Ladung und jeden freien Platz, nach Warenart gefärbt). Der Modellviewer zeigt Abdocken, Traktorstrahl und Andocken mit demselben Ablauf.
-- **Modell und Container sind getrennt:** Das Schiffsmodell enthält nur die leere Mulde; der Container ist ein eigenes Modell. Schiffe, die noch nicht fliegbar sind, haben in der Simulation keine Container: Im Modellviewer sind diese dort reine Darstellung ohne Ladung und werden erst mit dem Schiff zu eigenen Einträgen.
+- **Modell und Container sind getrennt:** Das Schiffsmodell enthält nur die leere Mulde; der Container ist ein eigenes Modell. Im Modellviewer sind die Container reine Darstellung ohne Ladung; in der Simulation sind sie bei jedem Schiff eigene Einträge.
 - **Nischen statt Anbau:** Jeder Liegeplatz ist eine Mulde, in der der Container zu etwa zwei Dritteln verschwindet, mit Rahmen in Akzentfarbe und vier Klammern. Leer zeigt er einen dunklen Boden. Lotse und Dachs haben ausgeschnittene Bodennischen, der Holk einen aufgebauten Spantenrahmen, der Amboss zwei Containerreihen unter dem Rumpf.
 - **Vierpunktgriff:** Jeder Halt fasst das Objekt an vier Punkten einer Seitenfläche, möglichst von verschiedenen Emittern. Jeder Emitter zeigt zu seinem Punkt und sieht ihn frei; kein Strahl führt durch die eigene Hülle, angedockte Container, Stationen oder andere Schiffe. Ohne Griff wird nichts bewegt, und der Flugweg wird so gewählt, dass der Griff erhalten bleibt. Die Anzeige sind vier Strahlen und der Rahmen zwischen den Punkten. Dasselbe gilt für die Kapselbergung und den Kapselstrahl der Bergungsstation.
 - **Projektoren:** bündige achteckige Fassung im Rumpf, darin drei Klappen und eine Linse, die beim Halten öffnen bzw. ausfahren und pulsiert. Sie sitzen rundum (oben, unten, beide Seiten, Bug und Heck), nie auf Containern: Lotse `12`, Dachs `15`, Holk `21`, Amboss `17`; Radius `0,35 u` bis `2,2 u`.

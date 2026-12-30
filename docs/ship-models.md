@@ -43,7 +43,7 @@ Jede Drohnenklappe ist ein Hartpunkt über einem sichtbaren Schacht (seitlich `6
 | Dachs | 1 | – | 2 | – |
 | Holk | 2 | 2 | – | – |
 | Amboss | – | 2 | – | 6 |
-| Polier (nur Modell) | – | – | – | 16 |
+| Polier | – | – | – | 16 |
 | Maulwurf | – | – | 1 | – |
 | Storch | – | 1 | – | – |
 | Passat | 2 | – | – | – |
@@ -60,7 +60,7 @@ Jede Drohnenklappe ist ein Hartpunkt über einem sichtbaren Schacht (seitlich `6
 
 Kompass, Depesche, Sperber, Hornisse, Schwalbe, Habicht und Lotse haben keine Drohnen.
 
-**Baudrohnen** sind die Reparaturdrohnen (`drone.v3.mend`), dieselben wie in der Bauanimation; ein eigenes Drohnenmodell gibt es dafür nicht. Der Amboss hat dafür eine eigene Bucht an den vorderen Flanken (je zwei Klappen, `(±29, −6, −33)` und `(±29, −6, −22)`, mit Rahmen in Akzentfarbe), zusätzlich zu seinen Greifer- und Reparaturklappen. Er baut damit Plattformen und Satelliten; Schiffe kann er in seiner Deckbucht bauen (dort ohne Animation). Regeln dafür gibt es noch nicht. Die vier neuen Klappen stehen in `ships/retrofit.py`; in `ship_layout_data.rs` kommen sie erst mit dem nächsten Lauf von `export_ship_layouts.py` an, bis dahin bleiben die Schächte im Spiel offen.
+**Baudrohnen** sind die Reparaturdrohnen (`drone.v3.mend`), dieselben wie in der Bauanimation; ein eigenes Drohnenmodell gibt es dafür nicht. Der Amboss hat dafür eine eigene Bucht an den vorderen Flanken (je zwei Klappen, `(±29, −6, −33)` und `(±29, −6, −22)`, mit Rahmen in Akzentfarbe), zusätzlich zu seinen Greifer- und Reparaturklappen. Er baut damit Plattformen und Satelliten; Schiffe kann er in seiner Deckbucht bauen (dort ohne Animation). Regeln dafür gibt es noch nicht. Die vier Klappen stehen in `ships/retrofit.py`.
 
 ### Landefahrwerk
 
@@ -101,6 +101,7 @@ Die ASCII-Draufsichten weiter unten zeigen den ersten Entwurf. Längen, Containe
 | Horst | XXL | 385 | 0 | 8 | 0 | 8 | 4 | 4 × 100 | 4 | 8 × groß | Arm |
 | Pelikan | M | 111 | 0 | 2 | 0 | 1 | 2 | 2 × 30 | 1 | 2 × mittel | Arm |
 | Libelle | S | 31 | 0 | 1 | 0 | 1 | 2 | 1 × 30 | 1 | Cockpit | Bucht |
+| Polier | XL | 260 | 0 | 2 | 0 | 6 | 4 | 8 × 100 | 4 | 6 × groß | Arm |
 
 Gemessene Außenmaße der schlanker gebauten Schiffe (Breite × Höhe mit Masten und Anbauten): Galeone `60 × 38`, Horizont `67 × 42`, Seeadler `81 × 43`, Albatros `77 × 40`, Holk `52 × 31`, Amboss `60 × 34`. Die Höhe geben die eingelassene Bucht und die Container darunter vor; beim Amboss verlangt die Bucht mindestens `54` Breite.
 
@@ -120,9 +121,9 @@ Gemessene Außenmaße der schlanker gebauten Schiffe (Breite × Höhe mit Masten
 
 Die Simulation führt die U-Plätze aller Schiffe (`SHIP_FITS`). Der Modellkatalog zeigt für Lotse, Kompass und Holk weiterhin keine U-Hardpoints, weil ihre Hardpoint-Definitionen unverändert sind.
 
-## Bauschiff Polier (nur Modell)
+## Bauschiff Polier
 
-`ship.concept.39.polier`, Modul `ships/polier.py`, Klasse XL, `260 u`, Akzent Baugelb `#D9A521`. Er baut Stationen, Plattformen und Satelliten. Es gibt **nur das Modell**: keinen Katalogeintrag, keine Simulationsklasse und keine Zeile in den Layouttabellen (`IN_GAME = False` im Modul). Die Werte sind festgelegt, aber nirgends im Code.
+`ship.concept.39.polier`, Modul `ships/polier.py`, Klasse XL, `260 u`, Akzent Baugelb `#D9A521`. Er baut Stationen, Plattformen und Satelliten. Er hat eine Simulationsklasse und Zeilen in den Layouttabellen, der Modellviewer zeigt ihn; einen Katalog- oder Showroom-Eintrag hat er wie die Schiffe 31–38 nicht. Bauen kann er im Spiel noch nichts.
 
 ```text
           ╔═╗              ╔═╗
@@ -133,7 +134,7 @@ Die Simulation führt die U-Plätze aller Schiffe (`SHIP_FITS`). Der Modellkatal
 ```
 
 - **Form:** Gegabelter spitzer Bug aus zwei Auslegern um den offenen Bauschlitz (`26 u` breit, rund `98 u` tief), darüber zwei nach achtern geneigte Portalkräne mit Laufkatze und zwei Greifarmen. Dahinter ein langer flacher Rumpf mit Trägerstapeln an Deck, Ladeluken, kleiner Brücke achtern, zwei Heckflossen und sechs Triebwerken in einer Reihe.
-- **Werte (Vorgabe):** Hülle `3000`, Schild `3000`, Tempo `130`, Drehen `0,5`, Rumpfladeraum `1600`.
+- **Werte (Vorgabe):** Hülle `3000`, Schild `3000` (Regen `80`), Tempo `130`, Drehen `0,5`, Rumpfladeraum `1600`, Reaktoren `3 × 7` ([Fixwerte](ship-stats.md)).
 - **Container:** 8 × 100 in den Flanken, `(±25,2, −5,2, z)` mit `z = −4, 22,5, 49, 75,5`.
 - **Baudrohnen:** 16 in vier Buchten zu je vier Klappen: innen an den Auslegern zum Schlitz `(±13, −2, z)` mit `z = −88, −77,5, −67, −56,5`; außen über den Containern `(±29, 4,6, z)` mit `z = 30, 40,5, 51, 61,5`.
 - **Punktverteidigung (2 Sockel):** `(0, 9, −11)` und `(0, 9, 106)`.

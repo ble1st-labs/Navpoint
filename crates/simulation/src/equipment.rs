@@ -280,6 +280,8 @@ pub const SHIP_FITS: &[ShipFit] = &[
     // Gas sammeln gibt es noch nicht, ihr U-Platz bleibt frei.
     fit("ship.concept.12.gassammler",    &[None]),
     fit("ship.concept.38.kleingassammler", &[None]),
+    // Bauschiff wie der Amboss, zwei Plätze noch frei.
+    fit("ship.concept.39.polier",        &[Some(Repair), Some(Repair), Some(Trans), Some(Trans), None, None]),
 ];
 
 pub fn ship_fit(asset_id: &str) -> Option<&'static ShipFit> {

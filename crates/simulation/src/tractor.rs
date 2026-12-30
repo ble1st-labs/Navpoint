@@ -7,6 +7,7 @@
 //! tragen jeden aktiven Griff in [`TractorHolds`] ein; die App zeichnet daraus
 //! die Strahlen und öffnet die Emitter.
 
+use crate::fleet::{Capsule, model_of};
 use bevy_ecs::prelude::*;
 use bevy_math::{Quat, Vec3};
 
@@ -58,10 +59,17 @@ pub const LARGE_CONTAINER_SHAPE: ObjectShape = ObjectShape {
 
 /// Die Rettungskapsel eines Schiffs der Klasse `class`.
 pub const fn pod_shape(class: ShipClassId) -> ObjectShape {
-    let half = match class {
-        ShipClassId::Scout => Vec3::new(1.25, 1.1, 4.1),
-        ShipClassId::Miner | ShipClassId::Standard => Vec3::new(2.2, 1.5, 3.6),
-        ShipClassId::Hauler => Vec3::new(3.1, 1.35, 4.9),
+    // The pod follows the capsule the model carries.
+    let capsule = match (model_of(class), class) {
+        (Some(model), _) => model.capsule,
+        (None, ShipClassId::Scout) => Capsule::Cockpit,
+        (None, ShipClassId::Hauler) => Capsule::Large,
+        (None, _) => Capsule::Medium,
+    };
+    let half = match capsule {
+        Capsule::Cockpit => Vec3::new(1.25, 1.1, 4.1),
+        Capsule::Medium => Vec3::new(2.2, 1.5, 3.6),
+        Capsule::Large => Vec3::new(3.1, 1.35, 4.9),
     };
     ObjectShape {
         half,

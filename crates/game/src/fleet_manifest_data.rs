@@ -957,13 +957,13 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         hardpoints: &[
             FleetHardpointMount {
                 id: "ship.concept.01.werft.T.0",
-                local_position: Vec3::new(0.0, 8.2, 64.0),
+                local_position: Vec3::new(0.0, 8.45, 66.0),
                 local_rotation: Quat::IDENTITY,
                 weapon_glb: "weapons/weapon.defense_pulse_1.m.lod0.glb",
             },
             FleetHardpointMount {
                 id: "ship.concept.01.werft.T.1",
-                local_position: Vec3::new(0.0, 5.4, -57.0),
+                local_position: Vec3::new(0.0, 8.95, -57.0),
                 local_rotation: Quat::IDENTITY,
                 weapon_glb: "weapons/weapon.defense_pulse_1.m.lod0.glb",
             },

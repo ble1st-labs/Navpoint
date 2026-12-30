@@ -7,6 +7,7 @@ use bevy_ecs::prelude::*;
 use bevy_math::{EulerRot, Quat, Vec3};
 
 use crate::definitions::{LocalAabb, ShipClassId};
+use crate::fleet::model_of;
 use crate::freight::{FreightLink, containers_of};
 use crate::installation::{segment_hits_hull, spawn_installation};
 use crate::salvage::SalvagePod;
@@ -40,6 +41,8 @@ pub const MAX_DOORS: usize = 8;
 /// So many fixed berths keep their index below those of the quays: the two
 /// lanes which every gate station had before it got one gate per two bays.
 const BERTHS_BEFORE_QUAYS: usize = 2;
+/// Sole height of the Scout's landing gear below its origin.
+const SCOUT_GEAR_SOLE: f32 = -3.3;
 
 /// One place to dock, in the coordinates of its dock.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -265,7 +268,21 @@ impl DockKind {
             index - spec.quays.len()
         };
         let berth = spec.berths.get(number)?;
-        (berth.class == class).then_some(*berth)
+        if berth.class == class {
+            return Some(*berth);
+        }
+        // What is built for the Scout takes the other ships of size S too.
+        let model = model_of(class).filter(|_| berth.class == ShipClassId::Scout)?;
+        model.fits_a_bay().then(|| {
+            // Set down on its own gear instead of the Scout's.
+            let lift = Vec3::Y * (SCOUT_GEAR_SOLE - model.ground);
+            Berth {
+                approach: berth.approach + lift,
+                rest: berth.rest + lift,
+                class,
+                ..*berth
+            }
+        })
     }
 
     pub fn name(self) -> &'static str {

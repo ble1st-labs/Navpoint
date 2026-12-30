@@ -8,6 +8,7 @@
 //! angedockte Container als einen Laderaum; [`stow_cargo`] bucht nur den
 //! Unterschied zurück, sodass jeder Container seine Ladung behält.
 
+use crate::fleet::{hitch_rig, model_of};
 use std::collections::VecDeque;
 
 use bevy_ecs::prelude::*;
@@ -15,8 +16,8 @@ use bevy_math::Vec3;
 
 use crate::containers::{
     ContainerPhase, ContainerRig, ContainerUnit, LARGE_CONTAINER_VOLUME, MINER_RIG, SCOUT_RIG,
-    SMALL_CONTAINER_VOLUME, STANDARD_RIG, ShipPose, Surroundings, TRACTOR_RANGE,
-    advance_containers, container_rig, release_unit,
+    SMALL_CONTAINER_VOLUME, STANDARD_RIG, ShipPose, Surroundings, advance_containers,
+    container_rig, release_unit, tractor_reach,
 };
 use crate::definitions::{CargoClassDefinition, LocalAabb, ShipClassDefinition, ShipClassId};
 use crate::state::ShipState;
@@ -179,6 +180,7 @@ pub fn freight_rig(class: ShipClassId, size: FreightSize) -> &'static ContainerR
         (ShipClassId::Scout, FreightSize::Large) => &SCOUT_LARGE,
         (ShipClassId::Miner, FreightSize::Large) => &MINER_LARGE,
         (ShipClassId::Standard, FreightSize::Large) => &STANDARD_LARGE,
+        (_, FreightSize::Large) => hitch_rig(class).unwrap_or_else(|| container_rig(class)),
         _ => container_rig(class),
     }
 }
@@ -608,12 +610,23 @@ impl Room {
         }
     }
 
-    /// The place a further container of `size` would take.
-    fn berth_for(&self, size: FreightSize) -> Option<usize> {
+    /// The place a further container of `size` would take: the first free
+    /// one.  The later ships take the free place next to `from` (ship
+    /// coordinates), so that no container has to cross their wide hulls.
+    fn berth_for(&self, size: FreightSize, from: Option<Vec3>) -> Option<usize> {
         if self.used + places_taken(self.class, size) > places(self.class) {
             return None;
         }
-        (0..freight_rig(self.class, size).berths.len()).find(|berth| !self.berths.contains(berth))
+        let berths = freight_rig(self.class, size).berths;
+        let mut free = (0..berths.len()).filter(|berth| !self.berths.contains(berth));
+        match from.filter(|_| model_of(self.class).is_some()) {
+            Some(from) => free.min_by(|&a, &b| {
+                berths[a]
+                    .distance_squared(from)
+                    .total_cmp(&berths[b].distance_squared(from))
+            }),
+            None => free.next(),
+        }
     }
 
     /// Set the beams of `ship` on `container`, if it still fits.
@@ -624,7 +637,10 @@ impl Room {
         container: Entity,
         size: FreightSize,
     ) -> bool {
-        let Some(berth) = self.berth_for(size) else {
+        let from = pose_of(world, ship)
+            .zip(world.get::<FreightContainer>(container))
+            .map(|(pose, container)| pose.local(container.unit.position));
+        let Some(berth) = self.berth_for(size, from) else {
             return false;
         };
         let Some(mut taken) = world.get_mut::<FreightContainer>(container) else {
@@ -651,7 +667,7 @@ pub(crate) fn hand_to_ship(world: &mut World, ship: Entity, container: Entity) -
         return false;
     };
     may_handle(world, ship)
-        && position.distance(at) <= TRACTOR_RANGE
+        && position.distance(at) <= tractor_reach(freight_rig(class, size))
         && Room::of(world, ship, class).take(world, ship, container, size)
 }
 
@@ -678,7 +694,7 @@ fn fetch(world: &mut World, ship: Entity) {
                 c.size,
             )
         })
-        .filter(|(_, distance, ..)| *distance <= TRACTOR_RANGE)
+        .filter(|(_, distance, _, size)| *distance <= tractor_reach(freight_rig(class, *size)))
         .collect::<Vec<_>>();
     free.sort_by(|a, b| a.1.total_cmp(&b.1).then(a.2.cmp(&b.2)));
     let mut taken = false;
@@ -686,7 +702,7 @@ fn fetch(world: &mut World, ship: Entity) {
         taken |= room.take(world, ship, entity, size);
     }
     if !taken {
-        crate::terminal::hand_out_for(world, ship, |size| room.berth_for(size).is_some());
+        crate::terminal::hand_out_for(world, ship, |size| room.berth_for(size, None).is_some());
     }
 }
 

@@ -6,6 +6,7 @@
 //! Kopplung löst.  Die Schiffe liegen Bord an Bord mit so viel Abstand, dass
 //! ihre Rümpfe sich nicht durchdringen; den Spalt überbrückt ein Schlauch.
 
+use crate::fleet::model_of;
 use bevy_ecs::prelude::*;
 use bevy_math::{EulerRot, Quat, Vec3};
 
@@ -48,6 +49,11 @@ pub const fn airlocks(class: ShipClassId) -> &'static [Vec3] {
         ShipClassId::Standard => &STANDARD_AIRLOCKS,
         ShipClassId::Miner => &MINER_AIRLOCKS,
         ShipClassId::Hauler => &HAULER_AIRLOCKS,
+        // The small fighters have none yet.
+        _ => match model_of(class) {
+            Some(model) => model.airlocks,
+            None => &[],
+        },
     }
 }
 
@@ -58,6 +64,10 @@ pub const fn coupling_half_beam(class: ShipClassId) -> f32 {
         ShipClassId::Standard => 12.7,
         ShipClassId::Miner => 16.8,
         ShipClassId::Hauler => 26.2,
+        _ => match model_of(class) {
+            Some(model) => model.half_beam(),
+            None => 0.0,
+        },
     }
 }
 

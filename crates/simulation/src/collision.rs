@@ -4,6 +4,7 @@
 //! wird dagegen jedes Schiff geschoben, ebenso treibende Kapseln und freie
 //! Container; nur Schiffe unter Leitführung dürfen hinein.
 
+use crate::fleet::model_of;
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
@@ -29,7 +30,7 @@ const LARGE_CONTAINER_RADIUS: f32 = 6.5;
 const POINT_RADIUS: f32 = 1e-3;
 /// Ships further than this from a station's hit boxes need no check: the
 /// longest hull reaches less far from its centre.
-const SHIP_REACH: f32 = 120.0;
+const SHIP_REACH: f32 = 220.0;
 
 /// `(z, radius)` along the ship, bow at negative z.
 pub fn hull_spheres(class: ShipClassId) -> &'static [(f32, f32)] {
@@ -51,6 +52,7 @@ pub fn hull_spheres(class: ShipClassId) -> &'static [(f32, f32)] {
             (72.0, 20.0),
         ],
         ShipClassId::Standard => &[(0.0, 8.0)],
+        _ => model_of(class).map_or(&[], |model| model.spheres),
     }
 }
 

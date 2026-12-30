@@ -621,7 +621,9 @@ fn launchers_fit_every_weapon_mount_and_others_only_their_own_kind() {
         assert_eq!(fixed.accepts(module(id)), on_fixed, "{id} on fixed");
         assert_eq!(turret.accepts(module(id)), on_turret, "{id} on turret");
     }
-    // Every weapon goes on a flyable ship; the large ones only on the Holk.
+    // Every weapon goes on a flyable ship.  Large turret weapons and launchers
+    // only on the ships with large mounts, large forward guns only on the Holk.
+    use ShipClassId::{Albatros, Galeone, Hauler, Horizont, Horst, Seeadler, Zisterne};
     for weapon in WEAPON_DEFINITIONS {
         let classes = SHIP_CLASSES
             .iter()
@@ -635,7 +637,14 @@ fn launchers_fit_every_weapon_mount_and_others_only_their_own_kind() {
             .collect::<Vec<_>>();
         assert!(!classes.is_empty(), "{}", weapon.id);
         if weapon.size == ModuleSize::Large {
-            assert_eq!(classes, [ShipClassId::Hauler], "{}", weapon.id);
+            let large: &[ShipClassId] = if weapon.rotating || weapon.family.is_launcher() {
+                &[
+                    Hauler, Horizont, Galeone, Seeadler, Horst, Zisterne, Albatros,
+                ]
+            } else {
+                &[Hauler]
+            };
+            assert_eq!(classes, large, "{}", weapon.id);
         }
     }
 }

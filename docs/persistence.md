@@ -95,7 +95,9 @@ Es gibt keine Serverweltregistrierung, keinen Export-/Import-Cutover und keinen 
 
 ### 3.6 Schiffs-Fixwerte (`ship_stats`, Content-Datei)
 
-Die Content-Datei enthält zusätzlich die Tabelle `ship_stats`: eine Zeile je Schiff aus `design.md` §3.1 mit `asset_id` (Schlüssel), `name`, `size`, `ship_class_id` (nur bei den vier fliegbaren Klassen), `hull_max`, `cargo_hull_volume` und `shield_max`. Bedeutung und Werte stehen in [Fixwerte der Schiffe](ship-stats.md).
+Die Content-Datei enthält zusätzlich die Tabelle `ship_stats`: eine Zeile je Schiff aus `design.md` §3.1 mit `asset_id` (Schlüssel), `name`, `size`, `ship_class_id`, `hull_max`, `cargo_hull_volume` und `shield_max`. Bedeutung und Werte stehen in [Fixwerte der Schiffe](ship-stats.md).
+
+Die Baukosten stehen ebenso außerhalb von Migration und Content-Hash in `ship_build_costs` und `ship_build_times`; sie werden bei jedem Öffnen aus der Simulation neu geschrieben (nur SQLite). Mit den Klassen für alle Schiffe hat sich der Content-Hash geändert; frühere Hashes stehen weiter in `RELEASED_CONTENT_HASHES`, eine bestehende Content-Datenbank behält ihren Stand.
 
 - Sie liegt **außerhalb der versionierten Migration und außerhalb des Content-Hashs**. Spielstände pinnen diesen Hash; gehashte Zeilen würden jeden vorhandenen Spielstand aussperren.
 - Sie ist nur ein Abbild von `SHIP_STATS` und wird nach der Content-Prüfung bei jedem `open` in einer Transaktion neu geschrieben. So bekommen auch schon befüllte Content-Dateien die Werte, und von Hand geänderte Zeilen werden zurückgesetzt.

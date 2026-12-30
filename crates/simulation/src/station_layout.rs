@@ -8,6 +8,7 @@ use bevy_math::Vec3;
 
 use crate::definitions::{LocalAabb, ModuleSize, ShipClassId};
 use crate::docking::Berth;
+use crate::fleet::model_of;
 
 #[derive(Debug, PartialEq)]
 pub struct StationSpec {
@@ -105,13 +106,27 @@ pub struct QuayShip {
 }
 
 impl QuayShip {
-    /// Der Scout ist zu klein für die Kais und nutzt Buchten.
+    /// Schiffe der Klasse S sind zu klein für die Kais und nutzen Buchten.
     pub const fn of(class: ShipClassId) -> Option<Self> {
         let (stern, bow, half_width, flank) = match class {
             ShipClassId::Scout => return None,
             ShipClassId::Miner => (58.0, 52.0, 17.0, 16.0),
             ShipClassId::Hauler => (87.0, 86.0, 30.0, 15.0),
             ShipClassId::Standard => (16.0, 14.0, 14.0, 5.0),
+            // Ships of size S use the bays, larger ones the quays.
+            _ => match model_of(class) {
+                Some(model) if !model.fits_a_bay() => (
+                    model.reach_max.z,
+                    -model.reach_min.z,
+                    model.half_beam(),
+                    match model.airlocks.first() {
+                        Some(airlock) if airlock.x < 0.0 => -airlock.x,
+                        Some(airlock) => airlock.x,
+                        None => model.half_beam(),
+                    },
+                ),
+                _ => return None,
+            },
         };
         Some(Self {
             stern,

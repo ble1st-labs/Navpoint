@@ -171,6 +171,9 @@ fn quay_parts(quay: &Quay, berth: &Berth) -> Option<[Reaching3d; 3]> {
         ShipClassId::Hauler => 1.0,
         ShipClassId::Miner => 0.8,
         ShipClassId::Scout | ShipClassId::Standard => 0.5,
+        // The broad hulls take the Holk's clamps.
+        _ if ship.half_width > 25.0 => 1.0,
+        _ => 0.8,
     };
     let part = |along: f32, drop: f32, section: Vec2| Reaching3d {
         base: Vec3::new(
@@ -679,11 +682,11 @@ mod tests {
         let index = kind.quay_index(0);
         let quay = &kind.spec().quays[0];
         assert!(reaching_parts(kind, index, ShipClassId::Scout).is_none());
-        for class in [
-            ShipClassId::Miner,
-            ShipClassId::Hauler,
-            ShipClassId::Standard,
-        ] {
+        for class in navpoint_simulation::SHIP_CLASSES
+            .iter()
+            .map(|class| class.id)
+            .filter(|&class| QuayShip::of(class).is_some())
+        {
             let berth = kind.berth(index, class).unwrap();
             let flank = QuayShip::of(class).unwrap().flank;
             // Two clamps meet the flank, the tube meets the hatch.

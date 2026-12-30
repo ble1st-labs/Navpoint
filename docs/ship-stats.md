@@ -1,8 +1,9 @@
-# Fixwerte der Schiffe: Hülle, Cargo, Schild
+# Fixwerte der Schiffe: Hülle, Cargo, Schild, Flug, Baukosten
 
-- **Status:** Die Werte stehen für alle 25 Schiffe aus `design.md` §3.1 in der Content-Datenbank. Im Spiel wirken sie nur bei den vier fliegbaren Klassen. Die Hüllenwerte sind gegenüber dem ersten Stand um rund das 1,4-Fache angehoben ([Reaktoren](reactors.md) §6, §7).
+- **Status:** Alle 26 Schiffe (die 25 aus `design.md` §3.1 und der Polier) haben eine Simulationsklasse und stehen in der Content-Datenbank. Ein neues Menü oder eine neue Taste gibt es dafür nicht: Im Spiel steuert man weiter Start- und Wechselschiff, die übrigen Klassen lassen sich nur per Code setzen. Die Hüllenwerte sind gegenüber dem ersten Stand um rund das 1,4-Fache angehoben ([Reaktoren](reactors.md) §6, §7).
 - **Quelle:** `SHIP_STATS` in `crates/simulation/src/ship_stats.rs`. Die Datenbanktabelle `ship_stats` wird daraus erzeugt ([Persistenz](persistence.md) §3.6); Änderungen nur im Code.
-- **Schilde:** Für die 21 übrigen Schiffe ist `shield_max` nur ein Zahlenwert. Eine neue Schildmechanik gibt es nicht; `shields.rs` gilt unverändert für die vier Klassen.
+- **Klassen:** Lotse, Kompass, Holk und Dachs stehen in `definitions.rs`; die übrigen 22 entstehen in `crates/simulation/src/fleet.rs` aus diesen Tabellen und aus den Modellmaßen in `ship_model_data.rs` (Fassungen, Kollision, Verdeckung, Container, Projektoren, Luftschleusen; erzeugt mit `python3 scripts/blender/v3/export_ship_sim_data.py`).
+- **Schilde:** `shields.rs` gilt unverändert für alle Klassen.
 
 ## Bedeutung der Spalten
 
@@ -22,6 +23,8 @@
 | Dachs | 40 | 20 | 2 × 30 | **0** | 1 295 |
 
 Der Massengrenzwert des Frachtraums steht nicht in der Tabelle; er bleibt Sache der Klassendefinition.
+
+Bei den 22 weiteren Klassen ergibt Standardausrüstung genau den Rumpfwert der Tabelle unten.
 
 **Amboss:** Unter dem Bauch sitzen in zwei Reihen **4** Großcontainer (zusammen `400` Volumeneinheiten, `assets/container_rigs.json`). Als Außencontainer zählen sie nicht zu `cargo_hull_volume`; der Rumpfwert bleibt `160`.
 
@@ -56,6 +59,81 @@ Der Massengrenzwert des Frachtraums steht nicht in der Tabelle; er bleibt Sache 
 | Habicht | `ship.concept.37.patrouille` | S | 670 | 20 | 280 | Startwert |
 | Pelikan | `ship.concept.12.gassammler` | M | 870 | 0 | 600 | Startwert |
 | Libelle | `ship.concept.38.kleingassammler` | S | 560 | 30 | 180 | Startwert |
+| Polier | `ship.concept.39.polier` | XL | 3 000 | 1 600 | 3 000 | Vorgabe |
+
+## Flug, Fassungen und Frachtplätze
+
+„F·T·M“ = feste Fassungen, Türme, Werfer; „L“ = Türme, die auch große Waffen nehmen. Tempo in u/s, Drehen in rad/s, Regen in Schild je Sekunde, Pause in Sekunden nach einem Treffer. „Strahlen“ = Container, die die Traktorstrahlen gleichzeitig holen.
+
+| Name | Tempo | Drehen | Schild-Regen | Pause | F·T·M | L | Container | Strahlen |
+|---|---:|---:|---:|---:|---|---:|---|---:|
+| Lotse | 380 | 3,1 | 16 | 3,0 | 1·1·0 | 0 | 1×30 | 1 |
+| Kompass | 320 | 2,5 | 22 | 3,5 | 2·1·0 | 0 | 2×30 | 1 |
+| Meridian | 250 | 1,7 | 35 | 5,5 | 1·2·0 | 0 | 2×100 | 2 |
+| Passat | 310 | 2,1 | 30 | 4,5 | 2·2·0 | 0 | 2×30 | 1 |
+| Horizont | 230 | 1,2 | 60 | 6,0 | 2·5·0 | 3 | 2×100 | 3 |
+| Depesche | 420 | 3,0 | 18 | 3,0 | 0·1·0 | 0 | 1×30 | 1 |
+| Kogge | 230 | 1,5 | 32 | 5,5 | 0·2·0 | 0 | 4×100 | 2 |
+| Holk | 240 | 1,7 | 45 | 6,5 | 2·4·0 | 3 | 6×100 | 3 |
+| Galeone | 200 | 1,1 | 50 | 6,5 | 0·4·0 | 2 | 10×100 | 4 |
+| Maulwurf | 270 | 2,5 | 18 | 3,0 | 1·1·0 | 0 | 1×30 | 1 |
+| Dachs | 260 | 1,9 | 30 | 5,5 | 3·2·0 | 0 | 2×30 | 1 |
+| Sperber | 420 | 3,4 | 16 | 3,0 | 2·0·0 | 0 | 1×30 | 1 |
+| Hornisse | 330 | 2,4 | 22 | 4,0 | 4·1·2 | 0 | 1×30 | 1 |
+| Seeadler | 180 | 0,8 | 90 | 7,5 | 4·6·2 | 4 | 2×100 | 3 |
+| Horst | 120 | 0,4 | 120 | 8,5 | 0·8·0 | 6 | 4×100 | 4 |
+| Amboss | 200 | 1,3 | 35 | 5,5 | 0·2·0 | 0 | 4×100 | 2 |
+| Zisterne | 180 | 1,0 | 45 | 6,5 | 0·4·0 | 2 | 4×30 | 2 |
+| Schwalbe | 350 | 2,8 | 16 | 3,0 | 0·1·0 | 0 | 1×30 | 1 |
+| Kranich | 270 | 1,7 | 30 | 5,5 | 0·2·0 | 0 | 2×30 | 1 |
+| Albatros | 210 | 1,2 | 50 | 6,5 | 0·4·0 | 2 | 2×100 | 2 |
+| Storch | 360 | 2,9 | 22 | 3,0 | 0·1·0 | 0 | 1×30 | 2 |
+| Biber | 230 | 2,0 | 30 | 5,5 | 0·2·0 | 0 | 2×30 | 4 |
+| Habicht | 370 | 3,1 | 24 | 3,0 | 2·1·0 | 0 | 1×30 | 1 |
+| Pelikan | 240 | 1,6 | 30 | 5,5 | 0·2·0 | 0 | 2×30 | 1 |
+| Libelle | 290 | 2,6 | 16 | 3,0 | 0·1·0 | 0 | 1×30 | 1 |
+| Polier | 130 | 0,5 | 80 | 6,5 | 0·2·0 | 0 | 8×100 | 4 |
+
+Weitere Regeln der 22 neuen Klassen:
+
+- **Flug:** Beschleunigung `1,45 ×` Tempo, Bremsen `0,5 ×` und Gegenschub `1,5 ×` Tempo, Nicken `0,7 ×` Drehen.
+- **Grundenergie** (ohne Reaktoren, [Reaktoren](reactors.md)): S und M `60`, L, XL und XXL `80` je Sekunde; Speicher `80 / 120 / 240`.
+- **Waffen:** S-Schiffe nehmen nur S, M-Schiffe S und M, ab L nur M und auf den L-Türmen auch L. Der Polier trägt ausschließlich Punktverteidigung der Größe M. Die Werferrohre der Hornisse zeigen fest nach vorn.
+- **Docking:** S-Schiffe nehmen die Buchten, in die der Lotse passt, größere die Kais. Die S-Schiffe ohne Luftschleuse (Depesche, Maulwurf, Sperber, Schwalbe, Storch, Habicht, Libelle) können noch an kein anderes Schiff koppeln.
+- **Container:** Schiffe für kleine Container tragen Großcontainer unter dem Bauch (ab vier Plätzen zwei). Auf den neuen Klassen holt ein Strahl den Container auf den freien Platz neben ihm; die Reichweite der Strahlen wächst bei langen Schiffen über `100 u` hinaus, bis zum äußersten Platz samt Abtrieb.
+
+## Baukosten
+
+Material und Bauzeit für den Rumpf, ohne Module und Waffen. Die Güter stammen aus dem [Handelskonzept](trade-concept.md). Quelle: `SHIP_BUILD_COSTS` in `crates/simulation/src/build_costs.rs`; die SQLite-Content-Datenbank spiegelt sie in `ship_build_costs` (`asset_id`, `good_id`, `quantity`) und `ship_build_times` (`asset_id`, `seconds`). Gebaut wird im Spiel noch nichts.
+
+| Name | `hull_section` | `structure` | `electronics` | `power_cell` | Bauzeit (s) |
+|---|---:|---:|---:|---:|---:|
+| Sperber | 7 | 9 | 6 | 4 | 30 |
+| Depesche | 8 | 10 | 6 | 4 | 30 |
+| Lotse | 9 | 11 | 6 | 4 | 30 |
+| Schwalbe | 10 | 12 | 6 | 4 | 30 |
+| Libelle | 11 | 14 | 6 | 4 | 30 |
+| Maulwurf | 12 | 15 | 6 | 4 | 30 |
+| Storch | 13 | 16 | 6 | 4 | 30 |
+| Habicht | 13 | 17 | 6 | 4 | 30 |
+| Kompass | 14 | 18 | 6 | 4 | 30 |
+| Hornisse | 10 | 12 | 12 | 8 | 60 |
+| Passat | 17 | 21 | 12 | 8 | 60 |
+| Dachs | 17 | 22 | 12 | 8 | 60 |
+| Pelikan | 17 | 22 | 12 | 8 | 60 |
+| Kranich | 18 | 23 | 12 | 8 | 60 |
+| Kogge | 19 | 24 | 12 | 8 | 60 |
+| Meridian | 20 | 25 | 12 | 8 | 60 |
+| Biber | 21 | 26 | 12 | 8 | 60 |
+| Amboss | 24 | 30 | 12 | 8 | 60 |
+| Holk | 25 | 32 | 24 | 16 | 120 |
+| Zisterne | 28 | 35 | 24 | 16 | 120 |
+| Galeone | 31 | 39 | 24 | 16 | 120 |
+| Albatros | 31 | 39 | 24 | 16 | 120 |
+| Horizont | 39 | 49 | 24 | 16 | 120 |
+| Polier | 60 | 75 | 48 | 32 | 240 |
+| Seeadler | 62 | 77 | 48 | 32 | 240 |
+| Horst | 90 | 113 | 72 | 48 | 240 |
 
 ## Begründung der Startwerte
 

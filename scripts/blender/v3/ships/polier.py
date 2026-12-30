@@ -10,9 +10,6 @@ NAME = "Polier"
 GROUP = "fleet_v3"
 ACCENT = "#D9A521"
 CLASS = "XL"
-# Model only: no catalog entry, simulation class or layout table row yet, so
-# export_ship_layouts.py leaves it out.  Remove once the app knows the ship.
-IN_GAME = False
 
 HALF, LOW, TOP, CHAMFER = 29.0, -14.0, 9.0, 2.5
 SLIP = 13.0  # half width of the work slip between the booms
@@ -74,7 +71,10 @@ def boom(s, side):
 def arch(s, z0):
     """Portal crane over the slip: a closed, raked arch.  Its front and back
     faces are planes, leaning aft with height and getting thinner."""
-    import bmesh
+    try:
+        import bmesh
+    except ImportError:  # export_ship_layouts.py records without Blender
+        return
 
     outer = ((-27.0, 5.8), (-24.0, 17.0), (-18.0, 22.0), (18.0, 22.0), (24.0, 17.0), (27.0, 5.8))
     inner = ((-21.0, 5.8), (-19.5, 15.0), (-15.0, 18.4), (15.0, 18.4), (19.5, 15.0), (21.0, 5.8))

@@ -8,8 +8,8 @@ use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
 use crate::containers::{
-    ContainerPhase, ContainerRig, ContainerUnit, ShipPose, Surroundings, TRACTOR_RANGE,
-    advance_containers, release_unit,
+    ContainerPhase, ContainerRig, ContainerUnit, ShipPose, Surroundings, advance_containers,
+    release_unit, tractor_reach,
 };
 use crate::definitions::ShipClassId;
 use crate::freight::{FreightLink, FreightSize, carried_boxes, containers_of};
@@ -163,7 +163,8 @@ pub(crate) fn process_salvage_requests(world: &mut World) {
         } else if pod.recall {
             pod.recall = false;
         } else if !fetching_containers {
-            pod.recall = pod.unit.position.distance(pose.position) <= TRACTOR_RANGE;
+            let reach = tractor_reach(pod.rig(free));
+            pod.recall = pod.unit.position.distance(pose.position) <= reach;
         }
     }
 }

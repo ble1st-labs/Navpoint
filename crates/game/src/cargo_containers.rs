@@ -14,9 +14,9 @@ use navpoint_simulation::{
     AMBOSS_RIG, ContainerPhase, ContainerRig, ContainerUnit, EscapePodEjected, FreightContainer,
     FreightLink, FreightSize, Grip, GripBeam, HAULER_RIG, LARGE_CONTAINER_VOLUME, LocalAabb,
     MINER_RIG, PlayerShip, Projector, RELEASE_SECONDS, SCOUT_RIG, STANDARD_RIG, ShipClassId,
-    ShipPose, ShipState, Surroundings, TestSector, TractorHold, advance_containers, freight_rig,
-    places, places_taken, queue_container_pickup, queue_container_toggle, release_unit,
-    stations_in,
+    ShipPose, ShipState, Surroundings, TestSector, TractorHold, advance_containers, container_rig,
+    freight_rig, places, places_taken, queue_container_pickup, queue_container_toggle,
+    release_unit, stations_in,
 };
 
 use crate::AppScreen;
@@ -212,7 +212,7 @@ type Unequipped<'w, 's> = Query<
         Has<ScoutRuntimeAttached>,
         Has<MinerRuntimeAttached>,
         Has<EscapePodEjected>,
-        Has<ShipState>,
+        Option<&'static ShipState>,
     ),
     (Without<CargoContainersAttached>, Without<BerthedContainers>),
 >;
@@ -242,10 +242,16 @@ pub(crate) fn attach_cargo_containers(
                     .insert(CargoContainersAttached { rig });
                 let homes = rig.berths.iter().copied();
                 homes.zip(models.iter().copied()).collect()
+            } else if let Some(state) = simulated {
+                // A simulated ship gets its models from the simulation, but
+                // still shows where its beams come from.
+                let rig = container_rig(state.class.id);
+                commands
+                    .entity(ship)
+                    .insert(CargoContainersAttached { rig });
+                continue;
             } else {
-                // A simulated ship gets its models from the simulation.
-                let Some(shown) =
-                    layout(asset_id).filter(|layout| !layout.containers.is_empty() && !simulated)
+                let Some(shown) = layout(asset_id).filter(|layout| !layout.containers.is_empty())
                 else {
                     continue;
                 };
@@ -262,7 +268,7 @@ pub(crate) fn attach_cargo_containers(
                     })
                     .collect()
             };
-        if simulated {
+        if simulated.is_some() {
             continue;
         }
         for (berth, (home, path)) in models.into_iter().enumerate() {
@@ -1062,7 +1068,7 @@ mod tests {
                 assert!(containers.holds().is_empty(), "beams off at rest");
             }
         }
-        assert_eq!(ships, 20);
+        assert_eq!(ships, 21);
     }
 
     #[test]

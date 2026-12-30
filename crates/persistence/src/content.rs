@@ -35,6 +35,8 @@ const RELEASED_CONTENT_HASHES: &[&str] = &[
     "5e4591198cea7276c4d0842db0d63153ce1124391e8378062884feac0729ea79",
     // Reactors in three variants and ten levels, hull points raised.
     "9c62fe6c6190c765879f5fe8ee32ccea63dc6fc4ac4f9431455b5efa5ce7836e",
+    // A class for every ship.
+    "36d27e782390c5855afbca8ad79442409f1e6e4095b81c7ce395a9e21acdb943",
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]

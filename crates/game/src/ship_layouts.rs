@@ -169,9 +169,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_table_holds_all_25_ships_with_released_models() {
-        assert_eq!(SHIP_LAYOUTS.len(), 25);
-        assert_eq!(V3_SHIP_ASSETS.len(), 21);
+    fn the_table_holds_all_26_ships_with_released_models() {
+        assert_eq!(SHIP_LAYOUTS.len(), 26);
+        assert_eq!(V3_SHIP_ASSETS.len(), 22);
         let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
         for spec in V3_SHIP_ASSETS {
             for path in [spec.lod0_glb, spec.lod1_glb, spec.lod2_glb] {

@@ -11,7 +11,8 @@ use crate::{
     HardpointType, Heading, MINER_SHIP_CLASS, ModuleInventory, ModuleType, NPC_HULL_RADIUS,
     NpcShip, ORE_CARGO, Position, SectorBounds, ShipClassDefinition, ShipClassId, ShipState,
     SimulationConfig, SimulationEvent, SimulationEvents, StationFrame, Velocity, clamp_motion,
-    heading_along, initialize_ship_runtime, muzzle_world_position, register_npc_entity, way_around,
+    heading_along, initialize_ship_runtime, model_of, muzzle_world_position, register_npc_entity,
+    way_around,
 };
 
 /// Default asteroid radius in the start sector.
@@ -165,6 +166,11 @@ pub const fn ship_collision_radius(class: &ShipClassDefinition) -> f32 {
         ShipClassId::Hauler => 52.0,
         ShipClassId::Standard => 14.0,
         ShipClassId::Scout => 12.0,
+        // Between half the width and half the length of the model.
+        _ => match model_of(class.id) {
+            Some(model) => (model.reach_max.x + (model.max.z - model.min.z) * 0.5) * 0.5,
+            None => 14.0,
+        },
     }
 }
 

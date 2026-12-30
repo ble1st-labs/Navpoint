@@ -423,10 +423,12 @@ fn follow_player(
     let Some(mut transform) = cameras.iter_mut().next() else {
         return;
     };
-    // The long Holk needs the camera further out.
+    // Long ships need the camera further out.
     let size = match state.map(|state| state.class.id) {
         Some(navpoint_simulation::ShipClassId::Hauler) => 1.8,
-        _ => 1.0,
+        Some(class) => navpoint_simulation::model_of(class)
+            .map_or(1.0, |model| ((model.max.z - model.min.z) / 96.0).max(1.0)),
+        None => 1.0,
     };
     let chase = screens::camera_transform(position.0, *heading, zoom.factor() * size);
     *transform = orbit.apply(chase, position.0, heading.rotation());

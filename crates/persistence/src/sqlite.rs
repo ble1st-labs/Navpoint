@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use bevy_ecs::prelude::{Entity, World};
 use rusqlite::Connection;
 
+use crate::build_costs::sync_build_costs;
 use crate::catalog::sync_catalog;
 use crate::content::{
     ContentManifest, SaveMetadata, initialize_content, validate_content_reference,
@@ -83,6 +84,7 @@ impl SqlitePersistence {
         migrate(&mut infrastructure, DatabaseRole::Infrastructure)?;
         let manifest = initialize_content(&mut content, &mut infrastructure)?;
         sync_ship_stats(&mut content)?;
+        sync_build_costs(&mut content)?;
         sync_reactors(&mut content)?;
         sync_equipment(&mut content)?;
         sync_catalog(&mut content)?;

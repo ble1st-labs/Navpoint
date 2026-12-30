@@ -327,7 +327,8 @@ fn present_ship(world: &mut World, entity: Entity) {
     ));
     match class_id {
         ShipClassId::Scout => crate::scout_asset::request_scout_model(world, entity),
-        ShipClassId::Standard | ShipClassId::Hauler => {
+        ShipClassId::Miner => crate::miner_asset::request_miner_model(world, entity),
+        _ => {
             crate::fleet_assets::request_ship_model(
                 world,
                 entity,
@@ -335,7 +336,6 @@ fn present_ship(world: &mut World, entity: Entity) {
                 true,
             );
         }
-        ShipClassId::Miner => crate::miner_asset::request_miner_model(world, entity),
     }
 }
 
