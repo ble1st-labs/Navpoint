@@ -46,7 +46,7 @@ SQL, SHA-256 und Datenbankclients liegen ausschließlich in `crates/persistence`
 
 `navpoint_simulation::step(world)` führt pro festem Schritt aus:
 
-1. Kopplungen prüfen, dann die Taste `E` auswerten: zuerst eine Kopplung lösen, sonst Dock oder Station (voller 3D-Radius), sonst das nächste Schiff anfragen (`coupling.rs`). Gekoppelte oder anfliegende Schiffe führt die Kopplung, nicht die Steuerung; ein NPC-Partner hält still.
+1. Kopplungen prüfen, dann die Taste `E` auswerten: zuerst eine Kopplung lösen, sonst Dock oder Station (voller 3D-Radius), sonst das nächste Schiff anfragen (`coupling.rs`). Gekoppelte oder anfliegende Schiffe führt die Kopplung, nicht die Steuerung (Phasen Anflug, Heranfahren, Brücke aus, gekoppelt, Brücke ein, Ablegen; die letzte nur mit S-Schiff, `design.md` §4.17); ein NPC-Partner hält still.
 2. Gier und Nick aktualisieren, Geschwindigkeit als nichtnegativen Skalar berechnen und die Position entlang der Schiffsnase bewegen.
 3. Bei neutralem Schub automatisch bremsen; bei negativem Schubwert stärker bremsen, jedoch niemals rückwärts beschleunigen.
 4. NPC-Aktivität anhand der 3D-Distanz zum Spieler neu bestimmen.

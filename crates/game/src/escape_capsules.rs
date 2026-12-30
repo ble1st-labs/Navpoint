@@ -35,7 +35,7 @@ pub(crate) struct CapsuleSlot {
     pub(crate) roll: f32,
     pub(crate) direction: Vec3,
     /// The ship's cockpit, not a capsule in a berth.
-    cockpit: bool,
+    pub(crate) cockpit: bool,
     /// Separation and brake jets relative to the anchor, and their puff size.
     nozzles: [Vec3; 2],
     brakes: [Vec3; 2],

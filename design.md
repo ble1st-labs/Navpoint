@@ -376,9 +376,27 @@ Ablauf wie in §4.14, mit zwei Unterschieden: Die Leitführung übernimmt an der
 
 ### 4.17 Luftschleusen und Kopplung
 
-- **Schleusen** sitzen an beiden Flanken (`LAYOUT["airlocks"]`): ab Klasse S je eine, L zwei, XL und XXL drei. Die vorderste ist die, an der der Schlauch eines Kais ankommt.
-- **Zwei Schiffe koppeln** Bord an Bord (`crates/simulation/src/coupling.rs`): `E` fragt das nächste Schiff in `90 u` an, das eigene fliegt selbst an die Schleuse, der Partner hält still; `E` trennt wieder. Bei Dock oder Station gehört `E` zuerst diesen. Auch `SimulationCommand::Couple` und `Uncouple`; Kopplungen und wartende Befehle werden gespeichert.
+- **Schleusen** sitzen an beiden Flanken (`LAYOUT["airlocks"]`): Lotse, Kompass und Klasse M je eine, L zwei, XL und XXL drei. Die übrigen sieben S-Schiffe (Depesche, Sperber, Habicht, Storch, Schwalbe, Maulwurf, Libelle) haben keine und brauchen keine. Die vorderste Schleuse ist die, an der der Schlauch eines Kais ankommt.
+- **Zwei Schiffe koppeln** (`crates/simulation/src/coupling.rs`): `E` fragt das nächste Schiff in `90 u` an, das eigene fliegt selbst heran, der Partner hält still; `E` trennt wieder. Bei Dock oder Station gehört `E` zuerst diesen. Auch `SimulationCommand::Couple` und `Uncouple`; Kopplungen in jeder Phase und wartende Befehle werden gespeichert.
+- **Ab Klasse M** liegen beide Schiffe Bord an Bord, Flankenschleuse an Flankenschleuse.
+- **Ein S-Schiff** legt mit dem Cockpit (Bug) voran im rechten Winkel an die Flankenschleuse seines Partners. Ist der Partner das S-Schiff und das anfragende Schiff größer, legt sich das große mit der Flanke vor den Bug. Lotse und Kompass gehen selbst mit dem Cockpit voran und nehmen als Partner ein anderes S-Schiff an ihrer Flanke auf. Zwei S-Schiffe ohne Flankenschleuse können nicht koppeln.
+- **Schleusenbrücke:** Ein Faltbalg wie eine Harmonika fährt in `1,5 s` aus der Flankenschleuse (Querschnitt `3 × 3`). Vor einem S-Schiff passt sich die Mündung der Cockpitgröße an und schließt sich um die Mitte des Cockpits. Erst wenn die Brücke angekommen ist, gilt das Paar als gekoppelt.
+
+| Schiff | Mündung (Breite × Höhe) |
+|---|---|
+| Lotse | `2,6 × 2,4` |
+| Kompass | `4,2 × 3,4` |
+| Depesche | `2,6 × 3,3` |
+| Sperber | `2,1 × 3,6` |
+| Habicht | `3,0 × 3,6` |
+| Storch | `4,2 × 3,9` |
+| Schwalbe | `3,4 × 3,3` |
+| Maulwurf, Libelle | `4,4 × 4,4` |
+
+- **Anflug ohne Hüllberührung:** Ein Paar mit S-Schiff führt den Weg um den Partner herum und dreht erst außerhalb der Reichweite, in der sich die Hüllen treffen könnten. Zuletzt geht es gerade an die Schleuse.
+- **Ablegen:** Erst fährt die Brücke ein. Ein Paar mit S-Schiff setzt danach gerade auseinander, bis Platz zum Drehen ist, dann steuert der Pilot wieder; dasselbe beim Abbrechen während des Heranfahrens. Flanke an Flanke ist das Schiff sofort frei.
 - **Beide Schiffe liegen still**, solange sie gekoppelt sind; Schleppen und Umladen gibt es nicht. NPC-Schiffe können Partner sein, aber nicht selbst anfliegen.
+- **Alte Spielstände** mit einem S-Schiff Bord an Bord bleiben so liegen, bis die Kopplung gelöst wird.
 
 ## 5. Technischer Asset-Vertrag
 

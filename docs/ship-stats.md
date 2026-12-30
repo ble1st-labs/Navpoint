@@ -99,7 +99,7 @@ Weitere Regeln der 22 neuen Klassen:
 - **Flug:** Beschleunigung `1,45 ×` Tempo, Bremsen `0,5 ×` und Gegenschub `1,5 ×` Tempo, Nicken `0,7 ×` Drehen.
 - **Grundenergie** (ohne Reaktoren, [Reaktoren](reactors.md)): S und M `60`, L, XL und XXL `80` je Sekunde; Speicher `80 / 120 / 240`.
 - **Waffen:** S-Schiffe nehmen nur S, M-Schiffe S und M, ab L nur M und auf den L-Türmen auch L. Der Polier trägt ausschließlich Punktverteidigung der Größe M. Die Werferrohre der Hornisse zeigen fest nach vorn.
-- **Docking:** S-Schiffe nehmen die Buchten, in die der Lotse passt, größere die Kais. Die S-Schiffe ohne Luftschleuse (Depesche, Maulwurf, Sperber, Schwalbe, Storch, Habicht, Libelle) können noch an kein anderes Schiff koppeln.
+- **Docking:** S-Schiffe nehmen die Buchten, in die der Lotse passt, größere die Kais. Gekoppelt wird nach `design.md` §4.17: S-Schiffe legen mit dem Cockpit voran an die Flankenschleuse des Partners, auch die ohne eigene Schleuse (Depesche, Maulwurf, Sperber, Schwalbe, Storch, Habicht, Libelle); untereinander können diese sieben nicht koppeln.
 - **Container:** Schiffe für kleine Container tragen Großcontainer unter dem Bauch (ab vier Plätzen zwei). Auf den neuen Klassen holt ein Strahl den Container auf den freien Platz neben ihm; die Reichweite der Strahlen wächst bei langen Schiffen über `100 u` hinaus, bis zum äußersten Platz samt Abtrieb.
 
 ## Baukosten

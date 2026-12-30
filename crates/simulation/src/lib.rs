@@ -52,9 +52,10 @@ pub use collision::hull_spheres;
 pub use commands::*;
 pub use containers::*;
 pub use coupling::{
-    COUPLING_GAP, COUPLING_MAX_SPEED, COUPLING_RANGE, COUPLING_STANDOFF, COUPLING_TIMEOUT,
-    Coupling, CouplingError, CouplingPhase, airlocks, coupled_pose, coupling_candidate,
-    coupling_half_beam, release_coupling, request_coupling,
+    BowPort, Bridge, COUPLING_BRIDGE_SECONDS, COUPLING_GAP, COUPLING_HATCH, COUPLING_MAX_SPEED,
+    COUPLING_RANGE, COUPLING_STANDOFF, COUPLING_TIMEOUT, Coupling, CouplingError, CouplingPhase,
+    CouplingPort, PortFrame, airlocks, bow_port, coupled_pose, coupling_box, coupling_bridge,
+    coupling_candidate, coupling_half_beam, port_frame, release_coupling, request_coupling,
 };
 pub use definitions::*;
 pub use docking::{

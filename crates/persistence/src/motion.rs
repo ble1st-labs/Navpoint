@@ -5,9 +5,9 @@
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
     CARGO_CLASSES, CargoStack, CellSlot, ContainerPhase, ContainerUnit, Coupling, CouplingPhase,
-    DockKind, DockPhase, DockSite, Docks, EscapePodDrift, EscapePodEjected, FreightContainer,
-    FreightLink, FreightSize, Heading, MAX_DOORS, MainDriveOff, SalvagePod, SectorStore,
-    TerminalStocks, ThrusterState,
+    CouplingPort, DockKind, DockPhase, DockSite, Docks, EscapePodDrift, EscapePodEjected,
+    FreightContainer, FreightLink, FreightSize, Heading, MAX_DOORS, MainDriveOff, SalvagePod,
+    SectorStore, TerminalStocks, ThrusterState,
 };
 use rusqlite::{Connection, OptionalExtension};
 
@@ -854,18 +854,26 @@ pub(crate) const CREATE_COUPLING_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_
     speed INTEGER NOT NULL
 );";
 
-const COUPLING_PHASES: [CouplingPhase; 4] = [
+/// Stored by their index; new phases are appended.
+const COUPLING_PHASES: [CouplingPhase; 7] = [
     CouplingPhase::Holding,
     CouplingPhase::Approach,
     CouplingPhase::Entering,
     CouplingPhase::Coupled,
+    CouplingPhase::Bridging,
+    CouplingPhase::Retracting,
+    CouplingPhase::Departing,
 ];
+
+/// In the column `airlock`, the cockpit of a ship which is coupled nose first.
+const BOW_PORT: i64 = -1;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct CouplingSnapshot {
     pub partner_id: String,
     pub phase: u32,
-    pub airlock: u32,
+    /// Index of the airlock, or [`BOW_PORT`].
+    pub airlock: i64,
     pub seconds: F32Bits,
     pub speed: F32Bits,
 }
@@ -880,7 +888,10 @@ impl CouplingSnapshot {
                 .iter()
                 .position(|&phase| phase == coupling.phase)
                 .unwrap_or_default() as u32,
-            airlock: coupling.airlock as u32,
+            airlock: match coupling.port {
+                CouplingPort::Airlock(index) => index as i64,
+                CouplingPort::Bow => BOW_PORT,
+            },
             seconds: F32Bits::new(coupling.seconds),
             speed: F32Bits::new(coupling.speed),
         })
@@ -893,7 +904,10 @@ impl CouplingSnapshot {
             phase: *COUPLING_PHASES
                 .get(self.phase as usize)
                 .ok_or_else(invalid)?,
-            airlock: self.airlock as usize,
+            port: match self.airlock {
+                BOW_PORT => CouplingPort::Bow,
+                index => CouplingPort::Airlock(usize::try_from(index).map_err(|_| invalid())?),
+            },
             seconds: self.seconds.get(),
             speed: self.speed.get(),
         })
