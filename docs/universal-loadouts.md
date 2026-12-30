@@ -156,19 +156,43 @@ Werte stehen als **S · M · L**. **Ladung/Cooldown** in Sekunden; beides läuft
 
 ### 4.3 Varianten (neu)
 
-Jede Variante kann etwas besser und etwas schlechter als die Grundform. Faktoren beziehen sich auf die Zeile der Grundform.
+Jede Waffe hat neben der Grundform (4.2) drei Varianten, die etwas besser und etwas schlechter können. Werte stehen als **S · M · L**, berechnet aus Grundwert und Faktor, noch nicht erprobt. Turm-Fassungen von Pulslaser und Bergbaustrahl verwenden dieselben Faktoren auf ihre eigene Grundform.
 
-| Waffe | Variante A | Variante B | Variante C |
-|---|---|---|---|
-| Pulslaser | **Salve:** Grundform | **Schnellfeuer:** 5 Stöße, Ladung ×0,6, Schaden ×0,55, Energie ×0,6; gegen Jäger | **Brecher:** 2 Stöße, Ladung ×1,4, Schaden ×1,25, Energie ×1,5; gegen Schild ×1,25 |
-| Schwerer Laser | **Lanze:** Reichweite ×1,5, Schaden ×0,85 | **Schneider:** 1,5 s Dauerstrahl, Schaden ×1,2, Reichweite ×0,6 | **Überlader:** Schaden ×1,6, Ladung ×1,3, eigener Schild 3 s aus |
-| Autokanone | **Sturm:** Cooldown ×0,6, Schaden ×0,7, streut | **Präzision:** Cooldown ×1,8, Schaden ×1,6, genau | **Panzerbrecher:** gegen Hülle ×1,4, Munition ×0,5 |
-| Railkanone | **Einzelschuss:** Schaden ×1,25, Ladung ×1,2 | **Durchschlag:** Schaden ×0,85, trifft dahinter mit 50 % | – |
-| Schwarmraketen | **Jäger:** wendig, Schaden ×0,8 | **Fläche:** explodiert in der Nähe, Schaden je Ziel ×0,7 | – |
-| Lenkraketen | **Verfolger:** schwer abzuschütteln, Schaden ×0,85 | **Schildknacker:** gegen Schild ×1,5, gegen Hülle ×0,5 | **Störfest:** ignoriert jeden zweiten Täuschkörper, Munition ×0,75 |
-| Torpedo | **Belagerung:** gegen Stationen ×1,5 | **EMP:** Schaden ×0,2, Türme und Antrieb 5 s aus | – |
-| Minenwerfer | **Kontakt:** Grundform | **Näherung:** zündet in der Nähe, Schaden ×0,7 | **Lockmine:** tarnt sich als Fracht, Munition ×0,5 |
-| Punktverteidigung | **Gatling:** Grundform mit Munition | **Laser:** keine Munition, Ladung ×1,4 | – |
+| Waffe | Variante | Besonderheit | Ladung/Cooldown | Munition | Schaden | Energie |
+|---|---|---|---|---|---|---|
+| Pulslaser (fest) | **Schnellfeuer** | 5 schwache Stöße, gegen Jäger | 0,45/0,35 · 0,54/0,4 · 0,66/0,5 | keine | 7 · 13 · 22 | 5 · 10 · 17 |
+| Pulslaser (fest) | **Brecher** | 2 starke Stöße, gegen Schild ×1,25 | 1,05/0,35 · 1,26/0,4 · 1,54/0,5 | keine | 15 · 30 · 50 | 12 · 24 · 42 |
+| Pulslaser (fest) | **Fernpuls** | Reichweite ×1,4 | 0,9/0,35 · 1,08/0,4 · 1,32/0,5 | keine | 11 · 22 · 36 | 9 · 18 · 31 |
+| Schwerer Laser | **Lanze** | Reichweite ×1,5 | 1,5/0,9 · 2/1,2 · 2,8/1,6 | keine | 30 · 60 · 102 | 28 · 55 · 90 |
+| Schwerer Laser | **Schneider** | 1,5 s Dauerstrahl, Reichweite ×0,6 | 1,5/0,9 · 2/1,2 · 2,8/1,6 | keine | 42 · 84 · 144 | 28 · 55 · 90 |
+| Schwerer Laser | **Überlader** | eigener Schild 3 s aus | 1,95/0,9 · 2,6/1,2 · 3,64/1,6 | keine | 56 · 112 · 192 | 42 · 83 · 135 |
+| Autokanone | **Sturm** | streut | 0/0,09 · 0/0,12 · 0/0,18 | 400 · 300 · 200 | 2 · 4 · 8 | 0 · 0 · 0 |
+| Autokanone | **Präzision** | genau, Reichweite ×1,3 | 0/0,27 · 0/0,36 · 0/0,54 | 400 · 300 · 200 | 5 · 10 · 18 | 0 · 0 · 0 |
+| Autokanone | **Panzerbrecher** | gegen Hülle ×1,4 | 0/0,15 · 0/0,2 · 0/0,3 | 200 · 150 · 100 | 3 · 6 · 11 | 0 · 0 · 0 |
+| Railkanone | **Wuchtgeschoss** | höchster Einzelschaden | 2,16/1,4 · 2,88/1,9 · 3,84/2,6 | 40 · 24 · 12 | 69 · 125 · 225 | 24 · 43 · 72 |
+| Railkanone | **Durchschlag** | trifft das Ziel dahinter mit 50 % | 1,8/1,4 · 2,4/1,9 · 3,2/2,6 | 40 · 24 · 12 | 47 · 85 · 153 | 20 · 36 · 60 |
+| Railkanone | **Schnelllader** | Reichweite ×0,7 | 1,26/0,98 · 1,68/1,33 · 2,24/1,82 | 50 · 30 · 15 | 36 · 65 · 117 | 14 · 25 · 42 |
+| Schwarmraketen | **Jäger** | sehr wendig | 1,2/1,6 · 1,6/2 · – | 10 · 8 · – | 29 · 51 · – | 14 · 26 · – |
+| Schwarmraketen | **Fläche** | explodiert in der Nähe, trifft mehrere | 1,2/1,6 · 1,6/2 · – | 10 · 8 · – | 25 · 45 · – | 14 · 26 · – |
+| Schwarmraketen | **Dichtschwarm** | anderthalbmal so viele Raketen, schwer abzufangen | 1,5/2 · 2/2,5 · – | 8 · 6 · – | 45 · 80 · – | 18 · 34 · – |
+| Lenkraketen | **Verfolger** | schwer abzuschütteln | 1,4/1,8 · 1,8/2,2 · 2,4/2,8 | 12 · 8 · 6 | 26 · 47 · 77 | 18 · 32 · 52 |
+| Lenkraketen | **Schildknacker** | gegen Schild ×1,5, gegen Hülle ×0,5 | 1,4/1,8 · 1,8/2,2 · 2,4/2,8 | 12 · 8 · 6 | 30 · 55 · 90 | 18 · 32 · 52 |
+| Lenkraketen | **Störfest** | ignoriert jeden zweiten Täuschkörper | 1,4/1,8 · 1,8/2,2 · 2,4/2,8 | 9 · 6 · 5 | 30 · 55 · 90 | 18 · 32 · 52 |
+| Torpedo | **Belagerung** | gegen Stationen ×1,5, gegen Schiffe ×0,7 | – · – · 4/6 | – · – · 3 | – · – · 260 | – · – · 80 |
+| Torpedo | **EMP** | Türme und Antrieb 5 s aus | – · – · 4/6 | – · – · 3 | – · – · 52 | – · – · 80 |
+| Torpedo | **Leichttorpedo** | schneller, trifft wendigere Ziele | – · – · 2,8/4,2 | – · – · 5 | – · – · 156 | – · – · 56 |
+| Minenwerfer | **Näherung** | zündet in der Nähe | 1/2 · 1,2/2,5 · 1,6/3 | 10 · 8 · 6 | 28 · 49 · 84 | 10 · 18 · 30 |
+| Minenwerfer | **Lockmine** | tarnt sich als Fracht | 1/2 · 1,2/2,5 · 1,6/3 | 5 · 4 · 3 | 40 · 70 · 120 | 10 · 18 · 30 |
+| Minenwerfer | **Haftmine** | klebt am Ziel und bremst es 5 s | 1/2 · 1,2/2,5 · 1,6/3 | 10 · 8 · 6 | 24 · 42 · 72 | 10 · 18 · 30 |
+| Punktverteidigung | **Laser** | keine Munition | 0,49/0,2 · 0,7/0,28 · 0,98/0,38 | keine | 4 · 7 · 12 | 3 · 5 · 8 |
+| Punktverteidigung | **Flak** | Splitterwolke, trifft mehrere Raketen | 0,7/0,2 · 1/0,28 · 1,4/0,38 | 160 · 120 · 90 | 6 · 11 · 18 | 5 · 8 · 12 |
+| Punktverteidigung | **Nahwächter** | Reichweite ×0,5 | 0,21/0,2 · 0,3/0,28 · 0,42/0,38 | 160 · 120 · 90 | 3 · 6 · 10 | 2 · 4 · 6 |
+| Defense Pulse | **Wachfeuer** | gegen Jäger | 0,77/0,55 · 0,77/0,55 · 0,98/0,7 | 80 · 80 · 60 | 13 · 13 · 22 | 8 · 8 · 14 |
+| Defense Pulse | **Bollwerk** | gegen Großschiffe | 1,54/0,55 · 1,54/0,55 · 1,96/0,7 | 80 · 80 · 60 | 27 · 27 · 48 | 19 · 19 · 32 |
+| Defense Pulse | **Lähmer** | Antrieb des Ziels 3 s aus | 1,1/0,55 · 1,1/0,55 · 1,4/0,7 | 80 · 80 · 60 | 7 · 7 · 13 | 12 · 12 · 20 |
+| Bergbaustrahl (fest) | **Sprengbohrer** | Förderung ×1,5, ein Viertel geht verloren | 0,8/0,4 · 1/0,5 · 1,3/0,7 | 100 · 80 · 60 | 6 · 12 · 24 | 9 · 18 · 36 |
+| Bergbaustrahl (fest) | **Feinstrahl** | Förderung ×0,75, holt wertvolles Erz zuerst | 0,8/0,4 · 1/0,5 · 1,3/0,7 | 100 · 80 · 60 | 5 · 9 · 18 | 6 · 12 · 24 |
+| Bergbaustrahl (fest) | **Weitstrahl** | Reichweite ×1,6, Förderung ×0,7 | 0,8/0,4 · 1/0,5 · 1,3/0,7 | 100 · 80 · 60 | 4 · 8 · 17 | 6 · 12 · 24 |
 
 ## 4a. Täuschkörper (Munition)
 
