@@ -82,7 +82,7 @@ CREATE TABLE weapon_modules (
     compatible_mounts TEXT NOT NULL
 );";
 
-fn size_name(size: ModuleSize) -> &'static str {
+pub(crate) fn size_name(size: ModuleSize) -> &'static str {
     match size {
         ModuleSize::Small => "S",
         ModuleSize::Medium => "M",

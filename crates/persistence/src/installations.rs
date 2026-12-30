@@ -151,9 +151,19 @@ impl InstallationSnapshot {
         })
     }
 
-    pub fn restore_all(world: &mut World, ids: &StableIdRegistry, saved: &[Self]) -> Result<()> {
+    /// `old_rules`: the hull points are those from before revision 2.
+    pub fn restore_all(
+        world: &mut World,
+        ids: &StableIdRegistry,
+        saved: &[Self],
+        old_rules: bool,
+    ) -> Result<()> {
         for station in saved {
-            apply_installation_state(world, &station.state(ids)?);
+            let mut state = station.state(ids)?;
+            if old_rules {
+                state.hull = crate::revision::installation_hull(state.kind, state.hull);
+            }
+            apply_installation_state(world, &state);
         }
         Ok(())
     }

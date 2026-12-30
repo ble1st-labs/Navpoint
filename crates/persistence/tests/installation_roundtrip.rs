@@ -103,5 +103,5 @@ fn a_fight_with_two_beacons_and_a_platform_is_saved() {
         loaded.get::<Grievances>(platform.entity).unwrap().0[0].ship,
         loaded_player
     );
-    assert!(loaded.get::<StationHull>(platform.entity).unwrap().hull < 1_200.0);
+    assert!(loaded.get::<StationHull>(platform.entity).unwrap().hull < 1_680.0);
 }

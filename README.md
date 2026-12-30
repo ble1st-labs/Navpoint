@@ -22,7 +22,7 @@ Steuerung über Touch-UI oder Hardware-Tastatur:
 - **DOCKEN / UNDOCKEN oder E:** nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen
 - **FIRE / Space:** Abzug für feste Waffen, Werfer, Minenleger und Bergbaustrahlen; Türme und Punktverteidigung arbeiten selbst
 - **TUR / Q:** Turmmodus durchschalten (Verteidigen, Mein Ziel, Feuer frei, Aus)
-- **1 bis 6 (angedockt):** Fassung, Waffe, Variante und Größe wählen, montieren, abbauen ([docs/m2.md](docs/m2.md))
+- **1 bis 6 (angedockt):** Fassung oder Reaktor, Waffe, Variante und Größe oder Stufe wählen, montieren, abbauen ([docs/m2.md](docs/m2.md), [docs/reactors.md](docs/reactors.md))
 - **TARGET / T:** manuell zwischen NPCs und Stationen als explizites Ziel wechseln; ausgejectete Kapseln werden übersprungen
 - **EJECT / X oder EJECT X:** beim ausgewählten NPC die Prototyp-Kapsel-Ejection auslösen
 - **ARCS / G:** individuelle Hardpoint-Arcs ein- oder ausblenden

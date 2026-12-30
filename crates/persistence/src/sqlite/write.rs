@@ -23,6 +23,7 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "ship_modules",
         "freight_terminal_state",
         "terminal_stock",
+        "save_rules",
         "installation_grievance",
         "installation_state",
         "freight_container_cargo",
@@ -167,6 +168,7 @@ pub(super) fn write_snapshot(
     }
     snapshot.combat.write(connection)?;
     snapshot.ordnance.write(connection)?;
+    crate::revision::write(connection, snapshot.rules_revision)?;
     write_commands(connection, snapshot)?;
     write_legacy_mappings(connection, snapshot)?;
     write_rng_streams(connection, snapshot)?;
@@ -712,6 +714,15 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
             } => {
                 columns.ship = Some(ship_id.clone());
                 columns.definition = definition_id.clone();
+                set_slot(&mut columns, slot);
+            }
+            CommandState::SwapReactor {
+                ship_id,
+                definition_id,
+                slot,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = Some(definition_id.clone());
                 set_slot(&mut columns, slot);
             }
             CommandState::SetTurretMode { ship_id, mode } => {

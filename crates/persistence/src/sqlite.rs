@@ -13,6 +13,7 @@ use crate::content::{
 };
 use crate::equipment::sync_equipment;
 use crate::ids::StableIdRegistry;
+use crate::reactors::sync_reactors;
 use crate::schema::{SCHEMA_VERSION, migrate, runtime_checksum, validate_future_tables_empty};
 use crate::ship_stats::sync_ship_stats;
 use crate::snapshot::capture_m2_snapshot;
@@ -82,6 +83,7 @@ impl SqlitePersistence {
         migrate(&mut infrastructure, DatabaseRole::Infrastructure)?;
         let manifest = initialize_content(&mut content, &mut infrastructure)?;
         sync_ship_stats(&mut content)?;
+        sync_reactors(&mut content)?;
         sync_equipment(&mut content)?;
         sync_catalog(&mut content)?;
         Ok(Self {
@@ -161,7 +163,16 @@ impl SqlitePersistence {
         let mut candidate = World::new();
         let mut candidate_ids = StableIdRegistry::new();
         crate::restore::restore_m2_snapshot(&mut candidate, &mut candidate_ids, &snapshot)?;
-        let recaptured = capture_m2_snapshot(&candidate, &candidate_ids, &snapshot.metadata)?;
+        let mut recaptured = capture_m2_snapshot(&candidate, &candidate_ids, &snapshot.metadata)?;
+        if crate::revision::is_old(snapshot.rules_revision) {
+            // Restoring brought the save to the current values.  That state
+            // has to survive a second round, which checks it in full.
+            snapshot = recaptured;
+            candidate = World::new();
+            candidate_ids = StableIdRegistry::new();
+            crate::restore::restore_m2_snapshot(&mut candidate, &mut candidate_ids, &snapshot)?;
+            recaptured = capture_m2_snapshot(&candidate, &candidate_ids, &snapshot.metadata)?;
+        }
         if recaptured != snapshot {
             return Err(PersistenceError::RoundtripMismatch(
                 "ECS restore/recapture snapshot differs after load".to_string(),

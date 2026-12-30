@@ -41,11 +41,11 @@ Installierte Module einschließlich Waffen und Gehäusen zählen voll zu `total_
 | Familie (M2-Typ) | S | M | L |
 |---|---|---|---|
 | **Engine 1** (Engine) | 90/60; 0 E/s | 120/80; 0 E/s | 180/140; 0 E/s |
-| **Generator 1** (Generator) | 60/30; 0 E/s; **50 E/s Produktion** | 80/40; 0 E/s; **60 E/s Produktion** | 120/80; 0 E/s; **80 E/s Produktion** |
+| **Generator 1** (Generator) | ersetzt durch die Reaktoren | siehe [reactors.md](reactors.md) | zehn Stufen, drei Varianten |
 | **Capacitor 1** (Capacitor) | 40/20; Kapazität 40 | 60/30; Kapazität 120 | 100/60; Kapazität 160 |
 | **Cargo 1** (Cargo) | 20/10; Volumen/Masse 60/60 | 40/20; Volumen/Masse 140/140 | 120/80; Volumen/Masse 300/300 |
 
-Die Core-Zahlen sind übernommene M2-Werte; die universellen Namen sind Vorschläge. **Generator 1 ist in jeder folgenden internen Loadout-Liste enthalten.**
+An die Stelle von Generator 1 sind die [Reaktoren](reactors.md) getreten; wo die Listen unten `GEN` nennen, sitzt ein Reaktor. Die übrigen Core-Zahlen sind übernommene M2-Werte; die universellen Namen sind Vorschläge. **Generator 1 ist in jeder folgenden internen Loadout-Liste enthalten.**
 
 Die vorhandenen klassenbasierten EngineProfile `idle/thrust/maneuver` sind:
 
@@ -261,7 +261,7 @@ Die Faktoren der Schadensart gelten getrennt: Der Anteil eines Schusses, der auf
 
 **Munition:** Energiewaffen haben keine. Stationstürme und die Stationsverteidigung werden unbegrenzt versorgt. Schiffe füllen angedockt jede Fassung paketweise aus `alloy` und `ore` (zuerst Stationslager, dann eigener Frachtraum), je 82 Cr Paketpreis etwa 1 `alloy` und 1 `ore`, mit dieser Rate je Fassung in Schuss/s: Kanonen- 40, Panzerbrecher- 20, Abwehr- 20, Flakmunition 10, Railgeschosse 2, Raketen, Schwarm und Minen 0,5, Torpedos 0,1. Eine im Spiel neu montierte Waffe ist leer; eine wieder eingebaute behält ihren Bestand.
 
-**Montage:** Feste Waffen passen auf feste, Turmwaffen auf drehbare Fassungen, Werfer auf beide. Die Waffenfassungen von Standard, Scout, Miner und Hauler haben keine Waffenliste mehr; drehbare nehmen auch Defense-Module. Große Waffen passen von den Spielerschiffen nur auf den Holk: Turmwaffen und Werfer auf seine drei Außenfassungen (M/L), große feste Waffen auf die zwei Bugfassungen (M/L) nach vorn, dazu eine schwere drehbare Fassung (L) auf dem Deck. Stationen bestücken ihre L-Fassungen mit großen Waffen (`station-design.md` §2.1). Die großen Schiffe ohne Simulationsklasse zeigen auf einigen Sockeln große Waffenmodelle, ohne Spielwirkung. Angedockt wird die Waffe einer Fassung in einem Schritt getauscht.
+**Montage:** Feste Waffen passen auf feste, Turmwaffen auf drehbare Fassungen, Werfer auf beide. Die Waffenfassungen von Standard, Scout, Miner und Hauler haben keine Waffenliste mehr; drehbare nehmen auch Defense-Module. Große Waffen passen von den Spielerschiffen nur auf den Holk: feste Waffen und Werfer auf seine zwei Bugfassungen (M/L) nach vorn, Turmwaffen auf die schwere drehbare Fassung (L) auf dem Deck. Seine drei Außenfassungen nehmen nur M. Stationen bestücken ihre L-Fassungen mit großen Waffen (`station-design.md` §2.1). Die großen Schiffe ohne Simulationsklasse zeigen auf einigen Sockeln große Waffenmodelle, ohne Spielwirkung. Angedockt wird die Waffe einer Fassung in einem Schritt getauscht.
 
 ### 4.6 Geschosse, Wirkungen und Turmmodi (neu)
 
@@ -367,7 +367,7 @@ XL und XXL verwenden die Werte für L.
 | Legacy-Definition | Vorgeschlagene universelle Zuordnung |
 |---|---|
 | `standard_engine` / `scout_engine` / `hauler_engine` | Engine 1-M / Engine 1-S / Engine 1-L; Werte und klassenbasierte EngineDefinitions unverändert |
-| `standard_generator` / `scout_generator` / `hauler_generator` | Generator 1-M / -S / -L; Werte gemäß Core-Tabelle unverändert |
+| `standard_generator` / `scout_generator` / `hauler_generator` / `miner_generator` | Standardreaktoren der Stufen 3 / 3 / 5 / 6 ([reactors.md](reactors.md) §2) |
 | `standard_capacitor` / `scout_capacitor` / `hauler_capacitor` | Capacitor 1-M / -S / -L; Werte unverändert |
 | `standard_cargo` / `scout_cargo` / `hauler_cargo` | Cargo 1-M / -S / -L; Werte unverändert |
 | `fixed_pulse_module` | Fixed Pulse 1-S/H50 mit vorhandenen 50/25; `fixed_pulse` unverändert |

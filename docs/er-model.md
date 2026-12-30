@@ -300,19 +300,19 @@ Die folgenden Werte sind **I** beziehungsweise ausdrücklich **I-abgeleitet**. S
 
 | Wert | `standard` | `scout` | `hauler` |
 |---|---:|---:|---:|
-| Klassen-`hull_max` | 500 | 320 | 900 |
-| Trockenmasse | 1.000 | 700 | 1.800 |
-| Standardmodulmasse | 420 | 250 | 520 |
-| Referenzmasse | 1.420 | 950 | 2.320 |
-| Initiale Gesamtmasse, leer | 1.420 | 950 | 2.320 |
+| Klassen-`hull_max` | 700 | 450 | 1.260 |
+| Trockenmasse | 1.010 | 690 | 1.820 |
+| Standardmodulmasse | 410 | 330 | 500 |
+| Referenzmasse | 1.420 | 1.020 | 2.320 |
+| Initiale Gesamtmasse, leer | 1.420 | 1.020 | 2.320 |
 | Initiale `mass_factor` | 1 | 1 | 1 |
-| Runtime-Hull-Max inkl. Module, **I-abgeleitet** | 730 | 460 | 1.260 |
+| Runtime-Hull-Max inkl. Module, **I-abgeleitet** | 920 | 625 | 1.590 |
 | Integrierte Cargo Volumen/Masse | 160 / 160 | 80 / 80 | 500 / 500 |
 | Cargo-Module Volumen/Masse | 140 / 140 | 60 / 60 | 300 / 300 |
 | Standard-Cargo gesamt Volumen/Masse | **300 / 300** | **140 / 140** | **800 / 800** |
 | Integrierte Energie Kapazität/Erzeugung | 120 / 60 pro s | 80 / 50 pro s | 240 / 80 pro s |
-| Module Kapazität/Erzeugung | 120 / 60 pro s | 40 / 50 pro s | 160 / 80 pro s |
-| Standard-Energie gesamt Kapazität/Erzeugung | **240 / 120 pro s** | **120 / 100 pro s** | **400 / 160 pro s** |
+| Module Kapazität/Erzeugung | 120 / 60 pro s | 40 / 60 pro s | 160 / 80 pro s |
+| Standard-Energie gesamt Kapazität/Erzeugung | **240 / 120 pro s** | **120 / 110 pro s** | **400 / 160 pro s** |
 
 ```text
 total_mass  = mass_dry + installierte Module + cargo_mass       [I]
@@ -424,7 +424,7 @@ Reichweiten- und Winkelgrenzen sind einschließlich und verwenden den vollen 3D-
 | Production-Default | Rezept zugeordnet, aber `running=false`, `enabled=false`, Progress/Energy = 0, keine Reservationen/Pending Outputs |
 | Docking-Radius je `spawn_station` | 75 |
 | Stations-Hull | 1.000 |
-| Integrierte Stationsenergie Kapazität/Erzeugung | 100 / 20 pro s |
+| Integrierte Stationsenergie Kapazität/Erzeugung | 100 / 30 pro s (Reaktor Stufe 1, [reactors.md](reactors.md)) |
 | Tatsächliche `spawn_station`-Cargo-Kapazität | 10.000 Volumen / 10.000 Masse |
 | Pending-Output-Puffer | separat und stationsweit über `StationBufferCapacity` begrenzt: 128 Volumen / 128 Masse |
 | `StationInventory::default()` | abweichend davon explizit unbegrenzte Cargo-Kapazität |

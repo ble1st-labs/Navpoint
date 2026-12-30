@@ -1,12 +1,15 @@
-//! The weapons of the player ship: every mount with weapon, variant, size and
-//! ammunition, and while docked the exchange of a mount's weapon.  Changes go
-//! through [`SimulationCommand::SwapWeapon`].
+//! The weapons and reactors of the player ship: every mount with weapon,
+//! variant, size and ammunition, and while docked the exchange of a mount's
+//! weapon or of a reactor.  Changes go through
+//! [`SimulationCommand::SwapWeapon`] and [`SimulationCommand::SwapReactor`].
 
 use bevy::prelude::*;
 use navpoint_simulation::{
     CombatEffects, DockedTo, HardpointDefinition, HardpointType, MODULE_DEFINITIONS,
-    ModuleDefinition, ModuleInventory, ModuleSize, PlayerShip, ShipClassDefinition, ShipState,
-    SimulationCommand, TurretMode, WeaponDefinition, combat_effects, queue_command, turret_mode,
+    ModuleDefinition, ModuleInventory, ModuleSize, ModuleType, PlayerShip, REACTOR_LEVELS,
+    REACTOR_MODULES, Reactor, ReactorVariant, ShipClassDefinition, ShipState, SimulationCommand,
+    TurretMode, WeaponDefinition, combat_effects, queue_command, reactor_module, reactor_of,
+    turret_mode,
 };
 
 use crate::{
@@ -22,12 +25,80 @@ const BOTTOM_DOCKED: f32 = 76.0;
 const BOTTOM_FLYING: f32 = 124.0;
 const BUTTONS_WIDTH: f32 = 3.0 * hud::ACTION_BUTTON_WIDTH + 2.0 * hud::PANEL_GAP;
 
-/// The mount the docked buttons work on and the weapon chosen for it but not
-/// yet mounted.
+/// The place the docked buttons work on (see [`places`]) and the module chosen
+/// for it but not yet mounted.
 #[derive(Resource, Default)]
 pub(crate) struct ArmorySelection {
-    mount: usize,
+    place: usize,
     preview: Option<&'static ModuleDefinition>,
+}
+
+/// What the docked buttons can work on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Place {
+    /// A weapon mount, by hardpoint index.
+    Mount(usize),
+    /// A generator slot, by internal slot index.
+    Reactor(usize),
+}
+
+/// The generator slots of a hull.
+pub(crate) fn reactor_slots(class: &ShipClassDefinition) -> Vec<usize> {
+    (0..class.internal_slots.len())
+        .filter(|&index| {
+            class.internal_slots[index]
+                .accepted_module_types
+                .contains(&ModuleType::Generator)
+        })
+        .collect()
+}
+
+/// Weapon mounts first, then the reactors.
+pub(crate) fn places(class: &ShipClassDefinition) -> Vec<Place> {
+    weapon_mounts(class)
+        .into_iter()
+        .map(Place::Mount)
+        .chain(reactor_slots(class).into_iter().map(Place::Reactor))
+        .collect()
+}
+
+/// The reactors a generator slot takes.
+pub(crate) fn reactor_candidates(
+    class: &ShipClassDefinition,
+    slot: usize,
+) -> Vec<&'static ModuleDefinition> {
+    REACTOR_MODULES
+        .iter()
+        .filter(|module| class.internal_slots[slot].accepts(module))
+        .collect()
+}
+
+/// The next variant at the same level, or the next level of the same variant up
+/// to what the slot takes.
+pub(crate) fn step_reactor(
+    list: &[&'static ModuleDefinition],
+    current: Reactor,
+    step: Step,
+) -> Option<&'static ModuleDefinition> {
+    let offered = |module: &&'static ModuleDefinition| list.iter().any(|m| m.id == module.id);
+    match step {
+        Step::Weapon => None,
+        Step::Variant => {
+            let at = ReactorVariant::ALL
+                .iter()
+                .position(|&variant| variant == current.variant)?;
+            let next = ReactorVariant::ALL[(at + 1) % ReactorVariant::ALL.len()];
+            reactor_module(next, current.level).filter(offered)
+        }
+        Step::Size => (1..=REACTOR_LEVELS)
+            .map(|add| (current.level - 1 + add) % REACTOR_LEVELS + 1)
+            .filter_map(|level| reactor_module(current.variant, level))
+            .find(offered),
+    }
+}
+
+fn reactor_name(reactor: Reactor) -> String {
+    format!("{} Stufe {}", reactor.variant.name(), reactor.level)
 }
 
 /// The weapons a mount takes, one module per weapon, sorted by weapon, variant
@@ -183,9 +254,9 @@ pub(crate) fn describe(
 ) -> String {
     let mut lines = vec![format!("BEWAFFNUNG | Tuerme: {} (Q)", mode.name())];
     lines.extend(effects_line(effects));
-    let mounts = weapon_mounts(state.class);
-    let selected = mounts.get(selection.mount % mounts.len().max(1)).copied();
-    for &index in &mounts {
+    let places = places(state.class);
+    let selected = places.get(selection.place % places.len().max(1)).copied();
+    for index in weapon_mounts(state.class) {
         let definition = &state.class.hardpoint_definitions[index];
         let hardpoint = inventory.hardpoints.get(index);
         let weapon = hardpoint
@@ -203,7 +274,7 @@ pub(crate) fn describe(
                 format!("{} | {}", weapon_name(weapon), ammunition(weapon, rounds))
             },
         );
-        let marker = if docked && selected == Some(index) {
+        let marker = if docked && selected == Some(Place::Mount(index)) {
             ">"
         } else {
             " "
@@ -215,15 +286,58 @@ pub(crate) fn describe(
         ));
     }
     if docked {
-        lines.push(match selection.preview.and_then(|module| module.weapon) {
-            Some(weapon) => format!(
-                "Wahl: {} | Schaden {:.0} | Reichweite {:.0}",
-                weapon_name(weapon),
-                weapon.damage,
-                weapon.range
-            ),
-            None => "Wahl: Taste 2-4, dann 5 montieren".to_string(),
+        let slots = reactor_slots(state.class);
+        for (number, &slot) in slots.iter().enumerate() {
+            let fitted = inventory
+                .internal_occupancy
+                .get(slot)
+                .copied()
+                .flatten()
+                .and_then(|id| inventory.module(id))
+                .and_then(|module| {
+                    let reactor = reactor_of(module.definition)?;
+                    Some(format!(
+                        "{} | {:.0} Energie/s",
+                        reactor_name(reactor),
+                        module.definition.energy_production
+                    ))
+                })
+                .unwrap_or_else(|| "leer".to_string());
+            let marker = if selected == Some(Place::Reactor(slot)) {
+                ">"
+            } else {
+                " "
+            };
+            let number = if slots.len() > 1 {
+                format!(" {}", number + 1)
+            } else {
+                String::new()
+            };
+            lines.push(format!("{marker}Reaktor{number}: {fitted}"));
+        }
+        let preview = selection.preview.and_then(|module| {
+            if let Some(weapon) = module.weapon {
+                return Some(format!(
+                    "Wahl: {} | Schaden {:.0} | Reichweite {:.0}",
+                    weapon_name(weapon),
+                    weapon.damage,
+                    weapon.range
+                ));
+            }
+            Some(format!(
+                "Wahl: Reaktor {} | {:.0} Energie/s | Masse {:.0}",
+                reactor_name(reactor_of(module)?),
+                module.energy_production,
+                module.mass
+            ))
         });
+        lines.push(preview.unwrap_or_else(|| {
+            let keys = match selected {
+                Some(Place::Reactor(_)) => "3-4",
+                _ => "2-4",
+            };
+            format!("Wahl: Taste {keys}, dann 5 montieren")
+        }));
     }
     lines.join("\n")
 }
@@ -237,88 +351,122 @@ pub(crate) fn perform(world: &mut World, action: M2Action) {
         return;
     };
     let class = state.class;
-    let mounts = weapon_mounts(class);
-    let fitted = mounts
+    let places = places(class);
+    let fitted = places
         .iter()
-        .map(|&index| {
-            inventory
-                .hardpoints
-                .get(index)
-                .and_then(|hardpoint| hardpoint.module_instance_id)
-                .and_then(|id| inventory.module(id))
+        .map(|&place| {
+            let id = match place {
+                Place::Mount(index) => inventory
+                    .hardpoints
+                    .get(index)
+                    .and_then(|hardpoint| hardpoint.module_instance_id),
+                Place::Reactor(slot) => inventory.internal_occupancy.get(slot).copied().flatten(),
+            };
+            id.and_then(|id| inventory.module(id))
                 .map(|module| module.definition)
         })
         .collect::<Vec<_>>();
     world.init_resource::<CommandFeedback>();
     if !docked {
-        world.resource_mut::<CommandFeedback>().last_error =
-            Some("ARMORY: dock before changing weapons".to_string());
+        refuse(world, "ARMORY: dock before changing weapons or reactors");
         return;
     }
-    if mounts.is_empty() {
-        world.resource_mut::<CommandFeedback>().last_error =
-            Some("ARMORY: this hull has no weapon mount".to_string());
+    if places.is_empty() {
+        refuse(
+            world,
+            "ARMORY: this hull has no weapon mount and no reactor",
+        );
         return;
     }
     world.init_resource::<ArmorySelection>();
-    let slot = world.resource::<ArmorySelection>().mount % mounts.len();
-    let index = mounts[slot];
-    let list = candidates(&class.hardpoint_definitions[index]);
+    let at = world.resource::<ArmorySelection>().place % places.len();
+    if action == M2Action::ArmoryMount {
+        let mut selection = world.resource_mut::<ArmorySelection>();
+        selection.place = (at + 1) % places.len();
+        selection.preview = None;
+        return;
+    }
+    let list = match places[at] {
+        Place::Mount(index) => candidates(&class.hardpoint_definitions[index]),
+        Place::Reactor(slot) => reactor_candidates(class, slot),
+    };
     // A choice made for another hull does not carry over.
     let preview = world
         .resource::<ArmorySelection>()
         .preview
         .filter(|module| list.iter().any(|known| std::ptr::eq(*known, *module)));
     let step = match action {
-        M2Action::ArmoryMount => {
-            let mut selection = world.resource_mut::<ArmorySelection>();
-            selection.mount = (slot + 1) % mounts.len();
-            selection.preview = None;
-            return;
-        }
         M2Action::ArmoryWeapon => Step::Weapon,
         M2Action::ArmoryVariant => Step::Variant,
         M2Action::ArmorySize => Step::Size,
         M2Action::ArmoryApply => {
             let Some(module) = preview else {
-                world.resource_mut::<CommandFeedback>().last_error =
-                    Some("ARMORY: choose a weapon first".to_string());
+                refuse(world, "ARMORY: choose a module first");
                 return;
             };
-            queue_command(
-                world,
-                SimulationCommand::SwapWeapon {
+            let command = match places[at] {
+                Place::Mount(index) => SimulationCommand::SwapWeapon {
                     ship: player,
                     hardpoint_index: index,
                     definition: Some(module),
                 },
-            );
+                Place::Reactor(slot) => SimulationCommand::SwapReactor {
+                    ship: player,
+                    internal_index: slot,
+                    definition: module,
+                },
+            };
+            queue_command(world, command);
             return;
         }
         M2Action::ArmoryRemove => {
-            if fitted[slot].is_some() {
-                queue_command(
+            match places[at] {
+                Place::Mount(index) if fitted[at].is_some() => queue_command(
                     world,
                     SimulationCommand::SwapWeapon {
                         ship: player,
                         hardpoint_index: index,
                         definition: None,
                     },
-                );
+                ),
+                Place::Mount(_) => {}
+                Place::Reactor(_) => refuse(world, "ARMORY: a reactor can only be exchanged"),
             }
             return;
         }
         _ => return,
     };
-    let current = preview.or_else(|| {
-        // The mounted module may be a twin of the listed one.
-        let weapon = fitted[slot]?.weapon?;
-        list.iter()
-            .copied()
-            .find(|module| module.weapon.is_some_and(|known| known.id == weapon.id))
-    });
-    let next = step_choice(&list, current, step);
+    let next = match places[at] {
+        Place::Mount(_) => {
+            let current = preview.or_else(|| {
+                // The mounted module may be a twin of the listed one.
+                let weapon = fitted[at]?.weapon?;
+                list.iter()
+                    .copied()
+                    .find(|module| module.weapon.is_some_and(|known| known.id == weapon.id))
+            });
+            step_choice(&list, current, step)
+        }
+        Place::Reactor(_) => {
+            if step == Step::Weapon {
+                refuse(
+                    world,
+                    "ARMORY: choose a reactor with variant (3) and level (4)",
+                );
+                return;
+            }
+            let Some(current) = preview.or(fitted[at]).and_then(reactor_of) else {
+                world.resource_mut::<ArmorySelection>().preview = list.first().copied();
+                return;
+            };
+            step_reactor(&list, current, step)
+        }
+    };
     world.resource_mut::<ArmorySelection>().preview = next;
+}
+
+fn refuse(world: &mut World, message: &str) {
+    world.resource_mut::<CommandFeedback>().last_error = Some(message.to_string());
 }
 
 #[derive(Component)]
@@ -373,7 +521,7 @@ pub(crate) fn spawn_armory_panel(mut commands: Commands, user: Res<UserSettings>
                         hud::action_button(M2Action::ArmoryMount, "FASSUNG 1", scale, true),
                         hud::action_button(M2Action::ArmoryWeapon, "WAFFE 2", scale, true),
                         hud::action_button(M2Action::ArmoryVariant, "VARIANTE 3", scale, true),
-                        hud::action_button(M2Action::ArmorySize, "GROESSE 4", scale, true),
+                        hud::action_button(M2Action::ArmorySize, "GR./STUFE 4", scale, true),
                         hud::action_button(M2Action::ArmoryApply, "MONTIEREN 5", scale, true),
                         hud::action_button(M2Action::ArmoryRemove, "ABBAUEN 6", scale, true),
                     ],
@@ -538,6 +686,53 @@ mod tests {
         press(&mut world, M2Action::ArmoryWeapon);
         press(&mut world, M2Action::ArmoryApply);
         assert!(fitted(&world, player, 1).is_some());
+    }
+
+    fn reactor(world: &World, ship: Entity) -> Reactor {
+        let inventory = world.get::<ModuleInventory>(ship).unwrap();
+        let slot = reactor_slots(world.get::<ShipState>(ship).unwrap().class)[0];
+        let id = inventory.internal_occupancy[slot].unwrap();
+        reactor_of(inventory.module(id).unwrap().definition).unwrap()
+    }
+
+    #[test]
+    fn the_docked_buttons_change_the_reactor() {
+        let (mut world, player) = docked_world();
+        let class = world.get::<ShipState>(player).unwrap().class;
+        let before = reactor(&world, player);
+        assert_eq!(before.level, 3);
+        let at = places(class)
+            .iter()
+            .position(|place| matches!(place, Place::Reactor(_)))
+            .unwrap();
+        for _ in 0..at {
+            press(&mut world, M2Action::ArmoryMount);
+        }
+        press(&mut world, M2Action::ArmoryVariant);
+        // The standard hull is size S: after level 3 it starts over.
+        press(&mut world, M2Action::ArmorySize);
+        assert_eq!(reactor(&world, player), before);
+        press(&mut world, M2Action::ArmoryApply);
+        assert_eq!(
+            reactor(&world, player),
+            Reactor {
+                variant: ReactorVariant::HighOutput,
+                level: 1
+            }
+        );
+        // There is no flying without one.
+        perform(&mut world, M2Action::ArmoryRemove);
+        assert!(world.resource::<CommandQueue>().is_empty());
+    }
+
+    #[test]
+    fn a_larger_ship_takes_higher_reactor_levels() {
+        for (class, cap) in CLASSES.into_iter().zip([3, 3, 7, 10]) {
+            for slot in reactor_slots(class) {
+                let list = reactor_candidates(class, slot);
+                assert_eq!(list.len(), 3 * cap, "{:?}", class.id);
+            }
+        }
     }
 
     #[test]

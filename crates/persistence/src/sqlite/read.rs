@@ -178,6 +178,7 @@ pub(super) fn read_snapshot(
         installations: crate::installations::InstallationSnapshot::read_all(save)?,
         combat: crate::combat::CombatSnapshot::read(save)?,
         ordnance: crate::ordnance::OrdnanceSnapshot::read(save)?,
+        rules_revision: crate::revision::read(save)?,
         inactive_sectors,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;
@@ -1105,6 +1106,11 @@ fn decode_command(
         "swap_weapon" => Ok(CommandState::SwapWeapon {
             ship_id: ship()?,
             definition_id: columns.definition.clone(),
+            slot: slot()?,
+        }),
+        "swap_reactor" => Ok(CommandState::SwapReactor {
+            ship_id: ship()?,
+            definition_id: required(columns.definition.clone(), "command definition")?,
             slot: slot()?,
         }),
         "set_turret_mode" => Ok(CommandState::SetTurretMode {

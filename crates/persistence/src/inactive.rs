@@ -528,6 +528,7 @@ fn restore_module_slot(slot_kind: &str, slot_ordinal: u32) -> Result<ModuleSlot>
 
 pub(crate) fn restore_inactive_sectors(
     snapshots: &[InactiveSectorSnapshot],
+    old_rules: bool,
 ) -> Result<SectorStore> {
     let mut store = SectorStore::default();
     for sector in snapshots {
@@ -598,7 +599,13 @@ pub(crate) fn restore_inactive_sectors(
                 module_instance_id: st.defense.module_instance_id,
                 definition: defense_def,
             };
-            let mut energy = EnergyState::full(st.energy_capacity.get(), st.energy_rate.get());
+            let (mut hull, mut hull_max) = (st.hull.get(), st.hull_max.get());
+            let mut rate = st.energy_rate.get();
+            if old_rules {
+                (hull, hull_max) = crate::revision::station_hull(hull, hull_max);
+                rate = crate::revision::station_production(rate);
+            }
+            let mut energy = EnergyState::full(st.energy_capacity.get(), rate);
             energy.stored = st.energy_stored.get();
             stations.push(StoredStation {
                 color_id: st.color_id as usize,
@@ -619,10 +626,7 @@ pub(crate) fn restore_inactive_sectors(
                 modules,
                 defense,
                 trade: StationTrade { offered_classes },
-                hull: StationHull {
-                    hull: st.hull.get(),
-                    hull_max: st.hull_max.get(),
-                },
+                hull: StationHull { hull, hull_max },
                 energy,
             });
         }
@@ -661,11 +665,24 @@ pub(crate) fn restore_inactive_sectors(
                     installed_index: s.installed_index as usize,
                 });
             }
-            let hardpoints = npc
+            let mut hardpoints = npc
                 .hardpoints
                 .iter()
                 .map(InactiveHardpointSnapshot::restore)
                 .collect::<Vec<_>>();
+            let old = old_rules.then(|| crate::revision::OldShip::new(class, &installed));
+            if old_rules {
+                installed
+                    .iter_mut()
+                    .chain(stowed.iter_mut().map(|stowed| &mut stowed.module))
+                    .for_each(crate::revision::clamp_module_hull);
+                ModuleInventory::retire_oversized_weapons(
+                    class,
+                    &mut installed,
+                    &mut stowed,
+                    &mut hardpoints,
+                );
+            }
             let modules = ModuleInventory::from_runtime_parts(
                 class,
                 installed,
@@ -678,7 +695,13 @@ pub(crate) fn restore_inactive_sectors(
             state.hull = npc.hull.get();
             state.propulsion_supply_ratio = npc.propulsion_supply_ratio.get();
             state.last_propulsion_demand = npc.last_propulsion_demand.get();
-            let mut energy = EnergyState::full(npc.energy_capacity.get(), npc.energy_rate.get());
+            let mut rate = npc.energy_rate.get();
+            if let Some(old) = old {
+                state.hull = old.hull(state.hull, state.hull_max);
+                rate = navpoint_simulation::derive_ship_state(class, &modules, &cargo)
+                    .energy_production;
+            }
+            let mut energy = EnergyState::full(npc.energy_capacity.get(), rate);
             energy.stored = npc.energy_stored.get();
             let trader = match npc.trader.as_ref() {
                 Some(t) => {

@@ -679,7 +679,7 @@ mod tests {
         let hostile = hostile_stations(&mut live, loaded_player);
         assert_eq!(hostile.len(), 1);
         assert_eq!(hostile[0].1, DockKind::PlatformMedium);
-        assert!(live.get::<StationHull>(hostile[0].0).unwrap().hull < 1_200.0);
+        assert!(live.get::<StationHull>(hostile[0].0).unwrap().hull < 1_680.0);
     }
 
     #[test]

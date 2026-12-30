@@ -16,7 +16,9 @@ mod motion;
 mod ordnance;
 #[cfg(feature = "postgresql")]
 mod postgres;
+mod reactors;
 mod restore;
+mod revision;
 mod schema;
 mod ship_stats;
 mod snapshot;

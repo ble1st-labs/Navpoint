@@ -71,10 +71,14 @@ pub(crate) fn restore_m2_snapshot(
         match &saved.kind {
             EntityKindSnapshot::Ship(ship) => {
                 let carried = carried_mass_of(&snapshot.freight, &saved.entity_id)?;
-                restore_ship(world, ids, entity, saved, ship, carried)?
+                let old = crate::revision::is_old(snapshot.rules_revision);
+                restore_ship(world, ids, entity, saved, ship, carried, old)?
             }
             EntityKindSnapshot::Station(station) => {
-                restore_station(world, ids, entity, saved, station)?
+                restore_station(world, ids, entity, saved, station)?;
+                if crate::revision::is_old(snapshot.rules_revision) {
+                    upgrade_station(world, entity)?;
+                }
             }
         }
     }
@@ -83,7 +87,12 @@ pub(crate) fn restore_m2_snapshot(
     crate::motion::StockSnapshot::restore_all(world, &snapshot.terminal_stock)?;
     // Stations are not saved themselves; every one has a dock on a ship.
     ensure_installations(world);
-    crate::installations::InstallationSnapshot::restore_all(world, ids, &snapshot.installations)?;
+    crate::installations::InstallationSnapshot::restore_all(
+        world,
+        ids,
+        &snapshot.installations,
+        crate::revision::is_old(snapshot.rules_revision),
+    )?;
     restore_station_targets(world, ids, snapshot)?;
     snapshot.combat.restore(world, ids)?;
     snapshot.ordnance.restore(world, ids)?;
@@ -124,11 +133,29 @@ fn restore_station_targets(
                 Some(index) => inventory.stowed_modules[index].hardpoint.as_mut(),
                 None => inventory.hardpoints.get_mut(hardpoint.slot_ordinal),
             };
-            if let Some(mount) = mount {
+            // A weapon taken off a narrowed mount leaves no target behind.
+            if let Some(mount) = mount
+                && (stowed.is_some() || mount.module_instance_id.is_some())
+                    == (stowed.is_some() || hardpoint.module.is_some())
+            {
                 mount.target = Some(target);
             }
         }
     }
+    Ok(())
+}
+
+/// Hull and reactor of a station of the prototype from an old save.
+fn upgrade_station(world: &mut World, station: Entity) -> Result<()> {
+    let missing = |component: &str| PersistenceError::MissingComponent(component.to_string());
+    let mut hull = world
+        .get_mut::<StationHull>(station)
+        .ok_or_else(|| missing("StationHull"))?;
+    (hull.hull, hull.hull_max) = crate::revision::station_hull(hull.hull, hull.hull_max);
+    let mut energy = world
+        .get_mut::<EnergyState>(station)
+        .ok_or_else(|| missing("EnergyState"))?;
+    energy.generation_rate = crate::revision::station_production(energy.generation_rate);
     Ok(())
 }
 
@@ -235,13 +262,33 @@ fn restore_ship(
     saved: &EntitySnapshot,
     snapshot: &crate::snapshot::ShipSnapshot,
     carried: f32,
+    old_rules: bool,
 ) -> Result<()> {
     let class = ship_class(&snapshot.class_id)?;
-    let modules = restore_ship_modules(ids, entity, &saved.entity_id, class, &snapshot.modules)?;
+    let (modules, old) = restore_ship_modules(
+        ids,
+        entity,
+        &saved.entity_id,
+        class,
+        &snapshot.modules,
+        old_rules,
+    )?;
     let cargo = restore_cargo(&snapshot.cargo)?;
-    let energy = restore_energy(ids, entity, &saved.entity_id, &snapshot.energy)?;
-    let state = snapshot.state.restore(class);
-    validate_ship_derived(&state, &modules, &cargo, &snapshot.energy, carried)?;
+    let mut energy = restore_energy(ids, entity, &saved.entity_id, &snapshot.energy)?;
+    let mut state = snapshot.state.restore(class);
+    match old {
+        None => validate_ship_derived(&state, &modules, &cargo, &snapshot.energy, carried)?,
+        Some(old) => {
+            let current = navpoint_simulation::with_carried_mass(
+                class,
+                navpoint_simulation::derive_ship_state(class, &modules, &cargo),
+                carried,
+            );
+            old.check(class, &current, &snapshot.state, &snapshot.energy)?;
+            crate::revision::upgrade_state(&mut state, &old, &current);
+            energy.generation_rate = current.energy_production;
+        }
+    }
     let shield = navpoint_simulation::ShieldState::full(class.shield);
     world
         .entity_mut(entity)
@@ -313,13 +360,14 @@ fn restore_ship_modules(
     owner_id: &str,
     class: &'static navpoint_simulation::ShipClassDefinition,
     snapshot: &ModuleInventorySnapshot,
-) -> Result<ModuleInventory> {
-    let modules = snapshot
+    old_rules: bool,
+) -> Result<(ModuleInventory, Option<crate::revision::OldShip>)> {
+    let mut modules = snapshot
         .modules
         .iter()
         .map(|module| restore_module_instance(class, module))
         .collect::<Result<Vec<_>>>()?;
-    let hardpoints = snapshot
+    let mut hardpoints = snapshot
         .hardpoints
         .iter()
         .map(|hardpoint| {
@@ -334,7 +382,7 @@ fn restore_ship_modules(
             )
         })
         .collect::<Result<Vec<_>>>()?;
-    let stowed_modules = snapshot
+    let mut stowed_modules = snapshot
         .stowed_modules
         .iter()
         .map(|stowed| {
@@ -360,14 +408,30 @@ fn restore_ship_modules(
             })
         })
         .collect::<Result<Vec<_>>>()?;
-    ModuleInventory::from_runtime_parts(
+    let old = old_rules.then(|| crate::revision::OldShip::new(class, &modules));
+    if old_rules {
+        modules
+            .iter_mut()
+            .chain(stowed_modules.iter_mut().map(|stowed| &mut stowed.module))
+            .for_each(crate::revision::clamp_module_hull);
+        ModuleInventory::retire_oversized_weapons(
+            class,
+            &mut modules,
+            &mut stowed_modules,
+            &mut hardpoints,
+        );
+    }
+    let inventory = ModuleInventory::from_runtime_parts(
         class,
         modules,
         stowed_modules,
         hardpoints,
         snapshot.next_instance_id,
     )
-    .map_err(|error| PersistenceError::InvalidState(format!("invalid restored modules: {error:?}")))
+    .map_err(|error| {
+        PersistenceError::InvalidState(format!("invalid restored modules: {error:?}"))
+    })?;
+    Ok((inventory, old))
 }
 
 fn restore_module_instance(
@@ -855,7 +919,10 @@ fn restore_resources(
     });
     world.insert_resource(snapshot.sector.config.restore());
     world.insert_resource(legacy_input.restore());
-    let sector_store = crate::inactive::restore_inactive_sectors(&snapshot.inactive_sectors)?;
+    let sector_store = crate::inactive::restore_inactive_sectors(
+        &snapshot.inactive_sectors,
+        crate::revision::is_old(snapshot.rules_revision),
+    )?;
     for ast in &snapshot.asteroids {
         let entity = navpoint_simulation::spawn_asteroid(
             world,

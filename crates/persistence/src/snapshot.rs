@@ -70,6 +70,8 @@ pub struct M2Snapshot {
     /// Turret modes, attackers, lasting effects and sustained beams.
     pub(crate) combat: crate::combat::CombatSnapshot,
     pub(crate) ordnance: crate::ordnance::OrdnanceSnapshot,
+    /// Balance revision the derived values were saved with, see `revision.rs`.
+    pub(crate) rules_revision: u32,
     pub(crate) inactive_sectors: Vec<crate::inactive::InactiveSectorSnapshot>,
 }
 
@@ -1027,6 +1029,7 @@ pub fn capture_m2_snapshot(
         installations,
         combat,
         ordnance,
+        rules_revision: crate::revision::CURRENT,
         asteroids: crate::inactive::capture_active_asteroids(world),
         inactive_sectors: crate::inactive::capture_inactive_sectors(world),
     })

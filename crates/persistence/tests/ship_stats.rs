@@ -13,7 +13,7 @@ use common::{paths, registered_world};
 /// Holk's large mounts a fresh one had
 /// `8c22f1d10a876734f4b2074471193e0576406f4d88f195f12f46569b9e76722c`.
 const CONTENT_HASH_WITHOUT_SHIP_STATS: &str =
-    "5e4591198cea7276c4d0842db0d63153ce1124391e8378062884feac0729ea79";
+    "9c62fe6c6190c765879f5fe8ee32ccea63dc6fc4ac4f9431455b5efa5ce7836e";
 
 type Row = (String, String, String, Option<String>, f32, f32, f32);
 

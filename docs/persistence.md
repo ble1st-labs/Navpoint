@@ -150,6 +150,13 @@ In einem inaktiven Sektor läuft für Geschosse, Minen und Täuschkörper nur di
 
 Belegt durch `crates/persistence/tests/weapon_state.rs`, darunter Dateien aus dem Stand vor dem Waffenkatalog (`tests/fixtures/pre_weapons/`) und ein Holk-Stand mit drei Fassungen (`tests/fixtures/holk_three_mounts/`), sowie durch `ordnance_state.rs` für Geschosse, Minen und Täuschkörper.
 
+### 3.9 Reaktoren (`reactors.rs`, `revision.rs`)
+
+- **Content-Datei:** `reactor_modules` (jede Variante und Stufe mit Größe, Masse, Hülle, Energie), `ship_reactors` (Anzahl, Stufe und Deckel aller Schiffe) und `station_reactors` (Anzahl, Stufe, Energie und Hülle je modellierter Station). Wie `ship_stats` außerhalb von Migration und Content-Hash, bei jedem `open` neu geschrieben, nur in SQLite.
+- **Spielstand:** Die eingebauten Reaktoren stehen als Module in `ship_modules`, ein wartendes `SwapReactor` in `command_queue`. `save_rules` hält die Balance-Revision. Ein Stand ohne Zeile stammt aus der Zeit vor den Reaktoren und wird beim Laden übernommen ([reactors.md](reactors.md) §7).
+
+Belegt durch `crates/persistence/tests/reactors.rs` und `weapon_state.rs`.
+
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 
 Die Headless-Tests verwenden echte temporäre SQLite-Dateien und ein Standard-Schiff im aktuellen Sektor. Der komplexe Test verändert und vergleicht unter anderem:

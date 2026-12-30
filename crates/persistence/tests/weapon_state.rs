@@ -556,6 +556,31 @@ fn assert_old_game(world: &mut World) {
     assert_eq!(world.resource::<CommandQueue>().commands.len(), 1);
     let amber = &world.resource::<SectorStore>().sectors[&AMBER_SECTOR];
     assert_eq!((amber.stations.len(), amber.npcs.len()), (2, 1));
+    // Old hull values and the old station reactor become the new ones, in the
+    // loaded sector and in a stored one.
+    for &station in &sector.stations {
+        let hull = world.get::<StationHull>(station).unwrap();
+        assert_eq!(hull.hull_max, STATION_HULL_MAX);
+        assert!(world.get::<EnergyState>(station).unwrap().generation_rate >= 30.0);
+    }
+    for station in &amber.stations {
+        assert_eq!(station.hull.hull_max, STATION_HULL_MAX);
+        assert!(station.energy.generation_rate >= 30.0);
+    }
+    for npc in &amber.npcs {
+        assert_eq!(npc.state.hull_max, 700.0 + npc.modules.module_hull_max());
+        assert_eq!(npc.state.hull, npc.state.hull_max);
+        assert_eq!(
+            npc.energy.generation_rate,
+            npc.state.class.energy_production + npc.modules.energy_production()
+        );
+    }
+    let state = world.get::<ShipState>(sector.player).unwrap();
+    assert_eq!(state.mass_dry, state.class.mass_dry);
+    assert_eq!(
+        state.hull_max,
+        state.class.hull_max + inventory.module_hull_max()
+    );
 }
 
 /// Load, save what was loaded and load that again.
@@ -665,12 +690,27 @@ fn assert_old_holk(world: &mut World) {
         mounts,
         [
             (Some(module("turret_pulse_m").id), 0, true),
-            (Some(module("weapon.missile.base.l").id), 4, true),
+            // The mount takes M now; the L launcher is in storage.
+            (None, 0, false),
             (Some(module("weapon.point_defense.base.m").id), 77, true),
             (None, 0, false),
             (None, 0, false),
             (None, 0, false),
         ]
+    );
+    let missile = inventory
+        .stowed_modules
+        .iter()
+        .find(|stowed| stowed.module.definition.id == module("weapon.missile.base.l").id)
+        .expect("the launcher is kept");
+    assert_eq!(missile.hardpoint.as_ref().unwrap().ammo, 4);
+    let ModuleSlot::Hardpoint(new_mount) = missile.module.slot else {
+        panic!("a weapon belongs to a mount");
+    };
+    assert!(
+        HAULER_HARDPOINTS[new_mount]
+            .accepted_sizes
+            .contains(&ModuleSize::Large)
     );
 }
 
@@ -691,7 +731,31 @@ fn a_holk_saved_with_three_mounts_loads_with_the_new_ones_empty() {
     store.save_m2(&world, &ids, &metadata).expect("save again");
     let (mut again, mut ids, metadata, _) = load(&mut store);
     assert_old_holk(&mut again);
+    // Old hull values become the new ones; the damage keeps its share (the
+    // saved Holk had 1260 of 1430 points).
+    let player = again.resource::<TestSector>().player;
+    let state = again.get::<ShipState>(player).unwrap();
+    assert!(state.hull_max > 1_430.0);
+    assert!((state.hull / state.hull_max - 1_260.0 / 1_430.0).abs() < 1.0e-6);
     step(&mut again);
+    drain(&mut again);
+
+    // Mounted where it fits now, the launcher has its rounds again.
+    dock(&mut again, player);
+    let launcher = module("weapon.missile.base.l");
+    let new_mount = inventory(&again, player)
+        .stowed_modules
+        .iter()
+        .find_map(|stowed| match stowed.module.slot {
+            ModuleSlot::Hardpoint(index) if std::ptr::eq(stowed.module.definition, launcher) => {
+                Some(index)
+            }
+            _ => None,
+        })
+        .expect("the launcher is kept");
+    swap_weapon(&mut again, player, new_mount, Some(launcher)).expect("mount the launcher");
+    assert_eq!(inventory(&again, player).hardpoints[new_mount].ammo, 4);
+    again.entity_mut(player).remove::<DockedTo>();
     drain(&mut again);
 
     // The new mounts take weapons and are kept from then on.

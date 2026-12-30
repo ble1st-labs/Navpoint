@@ -26,7 +26,7 @@ pub const STATION_CARGO_MASS_CAPACITY: f32 = 10_000.0;
 /// bounded module buffer rather than an unbounded side vector.
 pub const STATION_MODULE_BUFFER_VOLUME_CAPACITY: f32 = 128.0;
 pub const STATION_MODULE_BUFFER_MASS_CAPACITY: f32 = 128.0;
-pub const STATION_HULL_MAX: f32 = 1_000.0;
+pub const STATION_HULL_MAX: f32 = 1_400.0;
 
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct StationBufferCapacity {

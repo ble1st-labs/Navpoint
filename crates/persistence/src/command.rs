@@ -1,7 +1,7 @@
 use bevy_ecs::prelude::World;
 use navpoint_simulation::{
-    CargoTransferCommand, CargoTransferDirection, ProductionStartCommand, RepairRequestCommand,
-    ShipState, SimulationCommand, StationDefense, TurretMode,
+    CargoTransferCommand, CargoTransferDirection, ModuleSlot, ProductionStartCommand,
+    RepairRequestCommand, ShipState, SimulationCommand, StationDefense, TurretMode,
 };
 
 use crate::codec::{cargo_class, module_definition, module_slot_from_ref, recipe};
@@ -40,6 +40,11 @@ pub(crate) enum CommandState {
     SwapWeapon {
         ship_id: String,
         definition_id: Option<String>,
+        slot: SlotSnapshot,
+    },
+    SwapReactor {
+        ship_id: String,
+        definition_id: String,
         slot: SlotSnapshot,
     },
     SetTurretMode {
@@ -137,6 +142,7 @@ impl CommandState {
             Self::MountModule { .. } => "mount_module",
             Self::UnmountModule { .. } => "unmount_module",
             Self::SwapWeapon { .. } => "swap_weapon",
+            Self::SwapReactor { .. } => "swap_reactor",
             Self::SetTurretMode { .. } => "set_turret_mode",
             Self::SetModuleActive { .. } => "set_module_active",
             Self::AssignTarget { .. } => "assign_target",
@@ -225,6 +231,26 @@ pub(crate) fn capture_command(
                 ship_id: ids.require_entity(ship)?,
                 definition_id: definition.map(|definition| definition.id.to_string()),
                 slot: capture_hardpoint_slot(world, ids, ship, hardpoint_index)?,
+            })
+        }
+        SimulationCommand::SwapReactor {
+            ship,
+            internal_index,
+            definition,
+        } => {
+            if !std::ptr::eq(module_definition(definition.id)?, definition) {
+                return Err(PersistenceError::InvalidState(
+                    "command module content mismatch".to_string(),
+                ));
+            }
+            let class = world
+                .get::<ShipState>(ship)
+                .ok_or_else(|| PersistenceError::MissingComponent("ShipState".to_string()))?
+                .class;
+            Ok(CommandState::SwapReactor {
+                ship_id: ids.require_entity(ship)?,
+                definition_id: definition.id.to_string(),
+                slot: SlotSnapshot::capture(class, ModuleSlot::Internal(internal_index))?,
             })
         }
         SimulationCommand::SetModuleActive {
@@ -552,6 +578,29 @@ pub(crate) fn restore_command(
                     .transpose()?,
             })
         }
+        CommandState::SwapReactor {
+            ship_id,
+            definition_id,
+            slot,
+        } => {
+            let ship = entity(ids, ship_id)?;
+            let class = world
+                .get::<ShipState>(ship)
+                .ok_or_else(|| PersistenceError::MissingComponent("ShipState".to_string()))?
+                .class;
+            let ModuleSlot::Internal(internal_index) =
+                module_slot_from_ref(class, &slot.slot_id, slot.slot_kind.as_str(), slot.ordinal)?
+            else {
+                return Err(PersistenceError::InvalidState(
+                    "reactor command requires an internal slot".to_string(),
+                ));
+            };
+            Ok(SimulationCommand::SwapReactor {
+                ship,
+                internal_index,
+                definition: module_definition(definition_id)?,
+            })
+        }
         CommandState::SetTurretMode { ship_id, mode } => Ok(SimulationCommand::SetTurretMode {
             ship: entity(ids, ship_id)?,
             mode: TurretMode::from_id(mode)
@@ -809,6 +858,16 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
             put_str(&mut output, "swap_weapon");
             put_str(&mut output, ship_id);
             put_str(&mut output, definition_id.as_deref().unwrap_or(""));
+            put_slot(&mut output, slot);
+        }
+        CommandState::SwapReactor {
+            ship_id,
+            definition_id,
+            slot,
+        } => {
+            put_str(&mut output, "swap_reactor");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, definition_id);
             put_slot(&mut output, slot);
         }
         CommandState::SetTurretMode { ship_id, mode } => {

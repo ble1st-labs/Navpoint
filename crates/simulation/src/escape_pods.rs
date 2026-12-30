@@ -234,6 +234,7 @@ pub(crate) fn command_involves_ejected(world: &World, command: crate::Simulation
         crate::SimulationCommand::MountModule { ship, .. }
         | crate::SimulationCommand::UnmountModule { ship, .. }
         | crate::SimulationCommand::SwapWeapon { ship, .. }
+        | crate::SimulationCommand::SwapReactor { ship, .. }
         | crate::SimulationCommand::SetTurretMode { ship, .. }
         | crate::SimulationCommand::SetModuleActive { ship, .. }
         | crate::SimulationCommand::SetWeaponEnabled { ship, .. }

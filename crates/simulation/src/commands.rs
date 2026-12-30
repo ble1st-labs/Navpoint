@@ -9,7 +9,7 @@ use crate::definitions::{CargoClassDefinition, ModuleDefinition, ModuleSlot};
 use crate::escape_pods::{EscapePodError, command_involves_ejected};
 use crate::fire_control::{TurretMode, set_turret_mode};
 use crate::modules::{ModuleError, ModuleInventory};
-use crate::state::{mount_module, set_module_active, swap_weapon, unmount_module};
+use crate::state::{mount_module, set_module_active, swap_reactor, swap_weapon, unmount_module};
 use crate::station_modules::{
     ProductionStartCommand, RepairRequestCommand, StationModuleError, cancel_repair,
     request_repair, set_production_enabled, set_station_module_active, start_production,
@@ -58,6 +58,12 @@ pub enum SimulationCommand {
         ship: Entity,
         hardpoint_index: usize,
         definition: Option<&'static ModuleDefinition>,
+    },
+    /// Exchange the reactor of a generator slot while docked.
+    SwapReactor {
+        ship: Entity,
+        internal_index: usize,
+        definition: &'static ModuleDefinition,
     },
     UnmountModule {
         ship: Entity,
@@ -268,6 +274,8 @@ pub enum CommandSuccess {
     ModuleUnmounted(u64),
     /// The instance on the mount after the exchange.
     WeaponSwapped(Option<u64>),
+    /// The instance in the generator slot after the exchange.
+    ReactorSwapped(u64),
     TurretModeChanged,
     ModuleActivationChanged,
     TargetAssigned,
@@ -603,6 +611,13 @@ pub fn execute_command(
             definition,
         } => swap_weapon(world, ship, hardpoint_index, definition)
             .map(CommandSuccess::WeaponSwapped)
+            .map_err(CommandError::from),
+        SimulationCommand::SwapReactor {
+            ship,
+            internal_index,
+            definition,
+        } => swap_reactor(world, ship, internal_index, definition)
+            .map(CommandSuccess::ReactorSwapped)
             .map_err(CommandError::from),
         SimulationCommand::SetTurretMode { ship, mode } => {
             if set_turret_mode(world, ship, mode) {

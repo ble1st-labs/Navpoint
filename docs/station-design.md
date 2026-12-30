@@ -53,8 +53,8 @@ Die L-Fassungen tragen große Waffen, je Station in Fassungsreihenfolge im Wechs
 - **Bereich:** rundum um die Achse der Fassung (oben oder unten), Höhe von `0,35` rad unter ihrer Ebene bis senkrecht.
 - **Ziele:** nur Schiffe, die die Station getroffen haben (`60` s Gedächtnis, jeder Treffer erneuert), oder mit der Markierung `Hostile` (setzt im Spiel noch nichts, wird nicht gespeichert). Je Turm das nächste in Reichweite, Bereich und Sicht. Schiffe in einer Bucht und Rettungskapseln werden nicht beschossen. Jede Station führt ihr Gedächtnis für sich.
 - **Sicht:** Kein Schuss durch eine Hülle, auch nicht durch die eigene; das gilt auch für Schiffsgeschütze, die ihre eigene Zielstation auf der Hülle treffen.
-- **Energie und Munition:** Der Reaktor speist jeden Turm voll, es gibt kein Stationsbudget. Ist niemand mehr Feind, sind die Magazine wieder voll.
-- **Schaden:** Stationen haben Trefferpunkte (Satellit 300, Plattform 600/1200/2400, Station 3000, Wache und Hauptquartier 6000) und keinen Schild. Bei `0` schweigen die Türme, die Station bleibt stehen und wird nicht repariert. Einzelne Türme sind nicht gesondert zerstörbar.
+- **Energie und Munition:** Die Türme laden aus den fest eingebauten Reaktoren ihrer Station ([reactors.md](reactors.md) §5). Diese sind so ausgelegt, dass alle Türme zugleich voll laden. Ist niemand mehr Feind, sind die Magazine wieder voll.
+- **Schaden:** Stationen haben Trefferpunkte (Satellit 420, Plattform 840/1680/3360, Station 4200, Wache und Hauptquartier 8400) und keinen Schild. Bei `0` schweigen die Türme, die Station bleibt stehen und wird nicht repariert. Einzelne Türme sind nicht gesondert zerstörbar.
 - **Nicht geladene Sektoren:** Dort wird nicht gefeuert; nur Cooldown und Gedächtnis laufen weiter. NPCs, die den Sektor verlassen, sind vergessen.
 - **Anzeige:** Turmmodelle auf den Fassungen, Strahlen wie bei Schiffstürmen, Warnzeile `WARNING: … IS HOSTILE`. `TARGET` erfasst auch Stationen, deren Hülle höchstens `900` entfernt ist.
 

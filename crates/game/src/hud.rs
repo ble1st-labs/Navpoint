@@ -828,7 +828,7 @@ pub(crate) fn update_action_labels(
             M2Action::ArmoryMount => "FASSUNG 1".to_string(),
             M2Action::ArmoryWeapon => "WAFFE 2".to_string(),
             M2Action::ArmoryVariant => "VARIANTE 3".to_string(),
-            M2Action::ArmorySize => "GROESSE 4".to_string(),
+            M2Action::ArmorySize => "GR./STUFE 4".to_string(),
             M2Action::ArmoryApply => "MONTIEREN 5".to_string(),
             M2Action::ArmoryRemove => "ABBAUEN 6".to_string(),
         };

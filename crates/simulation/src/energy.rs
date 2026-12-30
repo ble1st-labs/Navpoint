@@ -427,7 +427,11 @@ fn sanitize_rate(value: f32) -> f32 {
 }
 
 pub const STATION_ENERGY_CAPACITY: f32 = 100.0;
-pub const STATION_ENERGY_PRODUCTION: f32 = 20.0;
+/// The reactor of a prototype station.
+pub const STATION_ENERGY_PRODUCTION: f32 = crate::reactor::reactor_energy(
+    crate::reactor::ReactorVariant::Standard,
+    crate::reactor::PROTOTYPE_STATION_REACTOR_LEVEL,
+);
 
 /// Build the deterministic ship request list without advancing time.  This
 /// compatibility wrapper uses the standard fixed delta; the step uses the

@@ -15,6 +15,7 @@ use crate::definitions::{
     ModuleDefinition, ModuleSize, ModuleType, TURRET_MOUNTS, TURRET_PULSE_L_WEAPON,
     TURRET_PULSE_M_WEAPON, TURRET_PULSE_WEAPON, WeaponDefinition,
 };
+use crate::reactor::{REACTOR_MODULE_COUNT, REACTOR_MODULES};
 use crate::weapons::*;
 
 /// Values of one size.
@@ -715,7 +716,8 @@ const fn all_weapons() -> [&'static WeaponDefinition; WEAPON_COUNT] {
 /// Every weapon of the game.
 pub static WEAPON_DEFINITIONS: [&WeaponDefinition; WEAPON_COUNT] = all_weapons();
 
-pub(crate) const MODULE_COUNT: usize = BASE_MODULE_DEFINITIONS.len() + CATALOG_LEN + 2;
+pub(crate) const MODULE_COUNT: usize =
+    BASE_MODULE_DEFINITIONS.len() + CATALOG_LEN + 2 + REACTOR_MODULE_COUNT;
 
 pub(crate) const fn all_modules() -> [&'static ModuleDefinition; MODULE_COUNT] {
     let mut out: [&'static ModuleDefinition; MODULE_COUNT] = [&DEFENSE_MODULE; MODULE_COUNT];
@@ -729,6 +731,11 @@ pub(crate) const fn all_modules() -> [&'static ModuleDefinition; MODULE_COUNT] {
     let mut index = 0;
     while index < CATALOG_LEN {
         out[next + 2 + index] = &CATALOG_MODULES[index];
+        index += 1;
+    }
+    let mut index = 0;
+    while index < REACTOR_MODULE_COUNT {
+        out[next + 2 + CATALOG_LEN + index] = &REACTOR_MODULES[index];
         index += 1;
     }
     out

@@ -7,6 +7,7 @@ use crate::cargo::CargoHold;
 use crate::definitions::{ModuleDefinition, ModuleSlot, ShipClassDefinition};
 use crate::energy::EnergyState;
 use crate::modules::{ModuleError, ModuleInstance, ModuleInventory};
+use crate::reactor::reactor_of;
 use crate::{Activity, DockedTo, Heading, PlayerShip, Position, Velocity};
 
 /// All mutable hull/mass/flight-derived state is here, never in a static
@@ -473,6 +474,49 @@ pub fn swap_weapon(
     preflight_inventory_transaction(world, ship, class, &next)?;
     commit_inventory_transaction(world, ship, previous, next)?;
     Ok(installed)
+}
+
+/// Change the reactor of a generator slot while docked: the reactor there is
+/// stowed and `definition` takes its place.  A ship never goes without one, so
+/// there is no way to only take it off.  Returns the instance now in the slot.
+pub fn swap_reactor(
+    world: &mut World,
+    ship: Entity,
+    internal_index: usize,
+    definition: &'static ModuleDefinition,
+) -> Result<u64, ModuleError> {
+    if world.get::<DockedTo>(ship).is_none() {
+        return Err(ModuleError::NotDocked);
+    }
+    let class = ship_class(world, ship).ok_or(ModuleError::UnknownModule)?;
+    let wanted = reactor_of(definition).ok_or(ModuleError::IncompatibleType)?;
+    let previous = world
+        .get::<ModuleInventory>(ship)
+        .cloned()
+        .ok_or(ModuleError::UnknownModule)?;
+    let mounted = previous
+        .internal_occupancy
+        .get(internal_index)
+        .ok_or(ModuleError::InvalidSlot)?
+        .and_then(|id| previous.module(id));
+    if let Some(module) = mounted {
+        let Some(reactor) = reactor_of(module.definition) else {
+            return Err(ModuleError::IncompatibleType);
+        };
+        if reactor == wanted {
+            return Ok(module.instance_id);
+        }
+    }
+    let mut next = previous.clone();
+    if let Some(module) = mounted {
+        next.unmount(class, module.instance_id, true)?;
+    }
+    let slot = ModuleSlot::Internal(internal_index);
+    let instance_id = next.mount(class, definition, slot, true)?;
+    next.set_active(class, instance_id, true, true)?;
+    preflight_inventory_transaction(world, ship, class, &next)?;
+    commit_inventory_transaction(world, ship, previous, next)?;
+    Ok(instance_id)
 }
 
 pub fn set_module_active(

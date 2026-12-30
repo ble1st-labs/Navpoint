@@ -14,6 +14,10 @@
 use bevy_math::Vec3;
 use core::ops::Deref;
 
+use crate::reactor::{
+    HAULER_GENERATOR_LEVEL, MINER_GENERATOR_LEVEL, ReactorVariant, SCOUT_GENERATOR_LEVEL,
+    STANDARD_GENERATOR_LEVEL, reactor_definition,
+};
 use crate::weapons::{
     AmmoDefinition, DamageModifiers, DamageType, Delivery, WeaponEffect, WeaponFamily,
     WeaponVariant,
@@ -959,23 +963,14 @@ pub static ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: None,
 };
 
-pub static GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
-    id: "standard_generator",
-    module_type: ModuleType::Generator,
-    size: ModuleSize::Medium,
-    mass: 80.0,
-    hull_max: 40.0,
-    energy_demand: 0.0,
-    energy_production: 60.0,
-    capacitor_capacity: 0.0,
-    cargo_volume_capacity: 0.0,
-    cargo_mass_capacity: 0.0,
-    priority: EnergyPriority::Other,
-    definition_order: 1,
-    compatible_hardpoint_types: NO_MOUNTS,
-    activation_rules: ActivationRules::ACTIVE,
-    weapon: None,
-};
+/// The standard reactors of the four flyable ships ([`crate::reactor`]),
+/// under the IDs saves already know.
+pub static GENERATOR_MODULE: ModuleDefinition = reactor_definition(
+    "standard_generator",
+    ReactorVariant::Standard,
+    STANDARD_GENERATOR_LEVEL,
+    1,
+);
 
 pub static CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
     id: "standard_capacitor",
@@ -1069,23 +1064,12 @@ pub static SCOUT_ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: None,
 };
 
-pub static SCOUT_GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
-    id: "scout_generator",
-    module_type: ModuleType::Generator,
-    size: ModuleSize::Small,
-    mass: 60.0,
-    hull_max: 30.0,
-    energy_demand: 0.0,
-    energy_production: 50.0,
-    capacitor_capacity: 0.0,
-    cargo_volume_capacity: 0.0,
-    cargo_mass_capacity: 0.0,
-    priority: EnergyPriority::Other,
-    definition_order: 11,
-    compatible_hardpoint_types: NO_MOUNTS,
-    activation_rules: ActivationRules::ACTIVE,
-    weapon: None,
-};
+pub static SCOUT_GENERATOR_MODULE: ModuleDefinition = reactor_definition(
+    "scout_generator",
+    ReactorVariant::Standard,
+    SCOUT_GENERATOR_LEVEL,
+    11,
+);
 
 pub static SCOUT_CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
     id: "scout_capacitor",
@@ -1159,23 +1143,12 @@ pub static HAULER_ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: None,
 };
 
-pub static HAULER_GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
-    id: "hauler_generator",
-    module_type: ModuleType::Generator,
-    size: ModuleSize::Large,
-    mass: 120.0,
-    hull_max: 80.0,
-    energy_demand: 0.0,
-    energy_production: 80.0,
-    capacitor_capacity: 0.0,
-    cargo_volume_capacity: 0.0,
-    cargo_mass_capacity: 0.0,
-    priority: EnergyPriority::Other,
-    definition_order: 21,
-    compatible_hardpoint_types: NO_MOUNTS,
-    activation_rules: ActivationRules::ACTIVE,
-    weapon: None,
-};
+pub static HAULER_GENERATOR_MODULE: ModuleDefinition = reactor_definition(
+    "hauler_generator",
+    ReactorVariant::Standard,
+    HAULER_GENERATOR_LEVEL,
+    21,
+);
 
 pub static HAULER_CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
     id: "hauler_capacitor",
@@ -1287,23 +1260,12 @@ pub static MINER_ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: None,
 };
 
-pub static MINER_GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
-    id: "miner_generator",
-    module_type: ModuleType::Generator,
-    size: ModuleSize::Large,
-    mass: 110.0,
-    hull_max: 70.0,
-    energy_demand: 0.0,
-    energy_production: 90.0,
-    capacitor_capacity: 0.0,
-    cargo_volume_capacity: 0.0,
-    cargo_mass_capacity: 0.0,
-    priority: EnergyPriority::Other,
-    definition_order: 41,
-    compatible_hardpoint_types: NO_MOUNTS,
-    activation_rules: ActivationRules::ACTIVE,
-    weapon: None,
-};
+pub static MINER_GENERATOR_MODULE: ModuleDefinition = reactor_definition(
+    "miner_generator",
+    ReactorVariant::Standard,
+    MINER_GENERATOR_LEVEL,
+    41,
+);
 
 pub static MINER_CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
     id: "miner_capacitor",
@@ -1400,7 +1362,7 @@ pub static STANDARD_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     ModuleSlotDefinition {
         id: "standard_generator_bay",
         accepted_module_types: GENERATOR_TYPES,
-        accepted_sizes: SMALL_MEDIUM,
+        accepted_sizes: SMALL_ONLY,
     },
     ModuleSlotDefinition {
         id: "standard_capacitor_bay",
@@ -1428,7 +1390,7 @@ pub static SCOUT_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     ModuleSlotDefinition {
         id: "scout_generator_bay",
         accepted_module_types: GENERATOR_TYPES,
-        accepted_sizes: SMALL_MEDIUM,
+        accepted_sizes: SMALL_ONLY,
     },
     ModuleSlotDefinition {
         id: "scout_capacitor_bay",
@@ -1451,7 +1413,7 @@ pub static HAULER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     ModuleSlotDefinition {
         id: "hauler_generator_bay",
         accepted_module_types: GENERATOR_TYPES,
-        accepted_sizes: MEDIUM_LARGE,
+        accepted_sizes: ALL_SIZES,
     },
     ModuleSlotDefinition {
         id: "hauler_capacitor_bay",
@@ -1484,7 +1446,7 @@ pub static MINER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     ModuleSlotDefinition {
         id: "miner_generator_bay",
         accepted_module_types: GENERATOR_TYPES,
-        accepted_sizes: MEDIUM_LARGE,
+        accepted_sizes: SMALL_MEDIUM,
     },
     ModuleSlotDefinition {
         id: "miner_capacitor_bay",
@@ -1498,6 +1460,8 @@ pub static MINER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     },
 ];
 
+pub static SMALL_ONLY: &[ModuleSize] = &[ModuleSize::Small];
+pub static MEDIUM_ONLY: &[ModuleSize] = &[ModuleSize::Medium];
 pub static LARGE_ONLY: &[ModuleSize] = &[ModuleSize::Large];
 
 pub static STANDARD_SELF_OCCLUSION: &[LocalAabb] = &[
@@ -1675,7 +1639,7 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
         accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
-        accepted_sizes: MEDIUM_LARGE,
+        accepted_sizes: MEDIUM_ONLY,
         accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
@@ -1695,7 +1659,7 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::NEG_X,
         accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
-        accepted_sizes: MEDIUM_LARGE,
+        accepted_sizes: MEDIUM_ONLY,
         accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
@@ -1715,7 +1679,7 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::X,
         accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
-        accepted_sizes: MEDIUM_LARGE,
+        accepted_sizes: MEDIUM_ONLY,
         accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
@@ -2038,8 +2002,8 @@ pub static MINER_LOADOUT: &[StandardLoadoutEntry] = &[
 pub static STANDARD_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     id: ShipClassId::Standard,
     name: "Standard",
-    hull_max: 500.0,
-    mass_dry: 1_000.0,
+    hull_max: 700.0,
+    mass_dry: 1_010.0,
     reference_mass: 1_420.0,
     cargo_capacity: CargoCapacity {
         volume: 160.0,
@@ -2059,8 +2023,8 @@ pub static STANDARD_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
 pub static SCOUT_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     id: ShipClassId::Scout,
     name: "Scout",
-    hull_max: 320.0,
-    mass_dry: 700.0,
+    hull_max: 450.0,
+    mass_dry: 690.0,
     reference_mass: 1_020.0,
     cargo_capacity: CargoCapacity {
         volume: 80.0,
@@ -2080,8 +2044,8 @@ pub static SCOUT_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
 pub static HAULER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     id: ShipClassId::Hauler,
     name: "Hauler",
-    hull_max: 900.0,
-    mass_dry: 1_800.0,
+    hull_max: 1_260.0,
+    mass_dry: 1_820.0,
     reference_mass: 2_320.0,
     cargo_capacity: CargoCapacity {
         volume: 500.0,
@@ -2098,14 +2062,15 @@ pub static HAULER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     standard_loadout: HAULER_LOADOUT,
 };
 
-// Module mass = 130 + 110 + 80 + 100 + 2 * 70 (turrets) + 3 * 40 (mining lasers) = 680.
+// Module mass = 130 + 110 (reactor) + 80 + 100 + 2 * 70 (turrets)
+// + 3 * 40 (mining lasers) = 680.
 // reference_mass = mass_dry (1200) + 680 = 1880.
 // Total cargo capacity = class (40 vol / 80 mass) + MINER_CARGO_MODULE (20 vol / 40 mass)
 // = 60 vol / 120 mass = 30 units of Ore (unit_volume = 2, unit_mass = 4).
 pub static MINER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     id: ShipClassId::Miner,
     name: "Schürfer",
-    hull_max: 620.0,
+    hull_max: 870.0,
     mass_dry: 1_200.0,
     reference_mass: 1_880.0,
     cargo_capacity: CargoCapacity {

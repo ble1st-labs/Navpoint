@@ -102,12 +102,12 @@ fn mount_and_unmount_are_docked_only_and_refresh_mass_immediately() {
     dock(&mut world, sector.clone());
     let id = mount_internal_module(&mut world, player, &TEST_UTILITY_MODULE, 4).unwrap();
     let state = world.get::<ShipState>(player).unwrap();
-    assert_eq!(state.module_mass, 445.0);
+    assert_eq!(state.module_mass, 435.0);
     assert_eq!(state.total_mass, 1_445.0);
     assert_eq!(state.mass_factor, 1_420.0 / 1_445.0);
-    assert_eq!(state.hull_max, 740.0);
+    assert_eq!(state.hull_max, 930.0);
     // Mounting does not silently repair existing hull damage.
-    assert_eq!(state.hull, 730.0);
+    assert_eq!(state.hull, 920.0);
     assert_eq!(
         mount_internal_module(&mut world, player, &TEST_UTILITY_MODULE, 4),
         Err(ModuleError::Occupied)

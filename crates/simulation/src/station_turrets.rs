@@ -2,7 +2,8 @@
 //! [`StationSpec::turrets`](crate::StationSpec) carries one turret, solved by
 //! the same [`solve_weapon`] as ship turrets.  A station only shoots ships that
 //! hit it (remembered for [`GRIEVANCE_SECONDS`]) or that are marked
-//! [`Hostile`]; the reactor of a station feeds its turrets in full.  Small and
+//! [`Hostile`].  The turrets draw their charge from the reactors of their
+//! station ([`station_reactor`]), which feed all of them at once.  Small and
 //! medium mounts carry pulse turrets, the large ones the heavy weapons of
 //! [`STATION_LARGE_WEAPONS`] in turn.  No turret ever runs out of rounds.
 
@@ -15,11 +16,12 @@ use crate::definitions::{
     WeaponDefinition,
 };
 use crate::docking::{DockKind, DockPhase, Docks};
-use crate::energy::ConsumerId;
+use crate::energy::{ConsumerId, EnergyState};
 use crate::hardpoints::{
     hardpoint_to_ship_direction, ship_to_hardpoint_direction, world_to_local_direction,
 };
 use crate::installation::{Installation, StationFrame, stations_in};
+use crate::reactor::station_reactor;
 use crate::state::ShipState;
 use crate::station_layout::TurretMount;
 use crate::station_modules::StationHull;
@@ -137,12 +139,12 @@ pub struct Grievances(pub Vec<Grievance>);
 
 pub fn installation_hull_max(kind: DockKind) -> f32 {
     match kind {
-        DockKind::SatelliteRelay | DockKind::SatelliteSurvey | DockKind::SatelliteBeacon => 300.0,
-        DockKind::PlatformLight => 600.0,
-        DockKind::PlatformMedium => 1_200.0,
-        DockKind::PlatformHeavy => 2_400.0,
-        DockKind::Guard | DockKind::Headquarters => 6_000.0,
-        _ => 3_000.0,
+        DockKind::SatelliteRelay | DockKind::SatelliteSurvey | DockKind::SatelliteBeacon => 420.0,
+        DockKind::PlatformLight => 840.0,
+        DockKind::PlatformMedium => 1_680.0,
+        DockKind::PlatformHeavy => 3_360.0,
+        DockKind::Guard | DockKind::Headquarters => 8_400.0,
+        _ => 4_200.0,
     }
 }
 
@@ -405,6 +407,10 @@ pub(crate) fn step_station_turrets(
         let station = station.flatten();
 
         let disrupted = crate::effects::turrets_are_off(world, entity);
+        // Every turret picks its target and asks for charge, then the reactor
+        // hands out what it makes in this step.
+        let mut aimed = Vec::new();
+        let mut requests = Vec::new();
         for (index, turret) in turrets.0.iter_mut().enumerate() {
             advance_weapon_cooldown(turret, dt);
             turret.target = None;
@@ -439,17 +445,26 @@ pub(crate) fn step_station_turrets(
                 fixed_delta_seconds: dt,
             };
             // The same rate as on a fully supplied ship.
-            if let Some(request) = charge_request_for_state(
+            requests.extend(charge_request_for_state(
                 turret,
                 &context,
-                ConsumerId::StationDefense(entity),
+                ConsumerId::Hardpoint(entity, index),
                 index,
                 dt,
-            ) {
-                let energy = request.exact_energy.unwrap_or(request.requested_rate * dt);
-                apply_allocated_charge(turret, weapon, energy);
+            ));
+            aimed.push((index, context));
+        }
+        if let Some(reactor) = station.and_then(|station| station_reactor(station.kind)) {
+            // Stations store nothing: what is not drawn is gone.
+            let mut ledger = EnergyState::new(0.0, reactor.energy(), 0.0);
+            ledger.advance(&requests, dt);
+            for (index, context) in aimed {
+                let turret = &mut turrets.0[index];
+                if let Some(consumer) = ledger.consumer(ConsumerId::Hardpoint(entity, index)) {
+                    apply_allocated_charge(turret, context.weapon, consumer.allocated_energy);
+                }
+                shots.extend(solve_weapon(turret, &context).shot);
             }
-            shots.extend(solve_weapon(turret, &context).shot);
         }
         world.entity_mut(entity).insert((turrets, grievances));
     }
