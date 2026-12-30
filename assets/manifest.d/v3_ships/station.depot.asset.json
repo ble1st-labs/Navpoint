@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.depot.blend",
-    "sha256": "be03f5ce4068771bfdcf34f624cf7d10f62996f412345a9402a2822cbe14d06a"
+    "sha256": "107fb3f85a9c8bba5309b7f267a4118ece43177e3150a2c1028013076c6986d4"
   },
   "simulation_refs": [],
   "license": {
@@ -79,17 +79,17 @@
     {
       "path": "assets/runtime/stations/station.depot.lod0.glb",
       "bytes": 1127004,
-      "sha256": "78020b78bf2fd7adcfb5f4bfd92147357488ce246173ed0dd25f2e7f87710d67"
+      "sha256": "46d2f368d301249e8edec68e8214d75cb245e046f2671bd25e1121edb06e423e"
     },
     {
       "path": "assets/runtime/stations/station.depot.lod1.glb",
       "bytes": 527652,
-      "sha256": "586dd1a95aa325be852517f9c811dad99268c066946c44fd3144b1991e75f55a"
+      "sha256": "aaca1690a1cd386dba2a36230fe36d0ec2f5fa67d9c903380e0ee7b4383724b2"
     },
     {
       "path": "assets/runtime/stations/station.depot.lod2.glb",
       "bytes": 254108,
-      "sha256": "8fd5b618edb93dbb4c6ed21bad9e074cceb30987c467b6d92a868b754d954b40"
+      "sha256": "c4cf531c304e5b6239429a78bc03a180897d882fd1596bb54ca2e64477d12d90"
     },
     {
       "path": "assets/runtime/stations/station.depot_collision.glb",
@@ -99,20 +99,20 @@
   ],
   "previews": [
     {
-      "path": "assets/previews/stations/station.depot.three_quarter.png",
-      "sha256": "b92c344e1384eb741cdaf2bf8427d6b7e0bf1d821fd2f8959fa560bdacf7e8ea"
-    },
-    {
       "path": "assets/previews/stations/station.depot.chase.png",
       "sha256": "672e36e07f205cbcc50ae069929850b3cd4e1bff07172e5333aa353663a0f292"
     },
     {
-      "path": "assets/previews/stations/station.depot.top.png",
-      "sha256": "836c3e762f5300ab76705a820807b9e88178b0c7a238e49b0a32aa8d025aa3c1"
-    },
-    {
       "path": "assets/previews/stations/station.depot.side.png",
       "sha256": "53bcb54903071b59dd9588643729d6b3271eb1fd682c732f8ce89481d27e7893"
+    },
+    {
+      "path": "assets/previews/stations/station.depot.three_quarter.png",
+      "sha256": "b92c344e1384eb741cdaf2bf8427d6b7e0bf1d821fd2f8959fa560bdacf7e8ea"
+    },
+    {
+      "path": "assets/previews/stations/station.depot.top.png",
+      "sha256": "836c3e762f5300ab76705a820807b9e88178b0c7a238e49b0a32aa8d025aa3c1"
     }
   ],
   "verification": {

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.headquarters.blend",
-    "sha256": "78d2dd185c0202b923d79d440db47cb26a8fe2776aca2db1fac133eb2904cad8"
+    "sha256": "fbff20304c37df7179790fe8d04a22c921377078e5353253feb2473f1f2a74d0"
   },
   "simulation_refs": [],
   "license": {
@@ -79,7 +79,7 @@
     {
       "path": "assets/runtime/stations/station.headquarters.lod0.glb",
       "bytes": 928200,
-      "sha256": "1f43f431ab7fe11837c90445aac5ed1eac119e5f3a80f4a23f8954cf41c32376"
+      "sha256": "ae06e476d17cfd71b16dd437b9b479e87fa577781840fe3cd1df5a4baccc58de"
     },
     {
       "path": "assets/runtime/stations/station.headquarters.lod1.glb",
@@ -99,20 +99,20 @@
   ],
   "previews": [
     {
-      "path": "assets/previews/stations/station.headquarters.three_quarter.png",
-      "sha256": "e68b75c343f275a496fd3c275da6a1b4196f09c8c73de19ec81a86653865a7ff"
-    },
-    {
       "path": "assets/previews/stations/station.headquarters.chase.png",
       "sha256": "34df417bbed39f0fa636aa56bbc27e26dc91c8d130806544b8147d5c0d1aa4c1"
     },
     {
-      "path": "assets/previews/stations/station.headquarters.top.png",
-      "sha256": "4982ae249ec9accfcf09f7b6576920b37186fe68d31c0a5a498917d1e4b17689"
-    },
-    {
       "path": "assets/previews/stations/station.headquarters.side.png",
       "sha256": "d9b0f29616f106b25aeeb56e453f478d8407a04e6dda6fd23ecceaf945019335"
+    },
+    {
+      "path": "assets/previews/stations/station.headquarters.three_quarter.png",
+      "sha256": "e68b75c343f275a496fd3c275da6a1b4196f09c8c73de19ec81a86653865a7ff"
+    },
+    {
+      "path": "assets/previews/stations/station.headquarters.top.png",
+      "sha256": "4982ae249ec9accfcf09f7b6576920b37186fe68d31c0a5a498917d1e4b17689"
     }
   ],
   "verification": {

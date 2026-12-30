@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.guard.blend",
-    "sha256": "bd4fb34f7fba904feab8ea7b63c61f1be2f59a553fb855faeadce4071cf9e04c"
+    "sha256": "18c9f3df52646be3ccc80da087251c9eb26a13fdedefe51584b29ffc9f75777f"
   },
   "simulation_refs": [],
   "license": {
@@ -79,12 +79,12 @@
     {
       "path": "assets/runtime/stations/station.guard.lod0.glb",
       "bytes": 1063280,
-      "sha256": "bbf99100fd4eabc4c21d07fd7ac298c23f8cff60571bd155f2e836748d09be52"
+      "sha256": "411d92f4edfce39f180eeb21d07a95a3c029c30e4c0cff3f6d4506530750d312"
     },
     {
       "path": "assets/runtime/stations/station.guard.lod1.glb",
       "bytes": 695872,
-      "sha256": "aa83fe84314e826134448a6c8491195fec799bc881affa20aed57c753f66cc10"
+      "sha256": "b36d1f6cde6ebfe9d922b827ebd883a1a30a3e2310c5dc776d414f9217473cec"
     },
     {
       "path": "assets/runtime/stations/station.guard.lod2.glb",
@@ -99,20 +99,20 @@
   ],
   "previews": [
     {
-      "path": "assets/previews/stations/station.guard.three_quarter.png",
-      "sha256": "216511bc06280cf708311b2a0994971b2ecd067df43a7cb258a01927d782faab"
-    },
-    {
       "path": "assets/previews/stations/station.guard.chase.png",
       "sha256": "0781cdb0cb65bdb2708c18d4c21bdb66bc1712fdc8d1110ad3a1b2a486c2de0f"
     },
     {
-      "path": "assets/previews/stations/station.guard.top.png",
-      "sha256": "1cf4502f666c76822b31acbe9e6bf86eed771dd99acb4f7562df57e4a7240a4a"
-    },
-    {
       "path": "assets/previews/stations/station.guard.side.png",
       "sha256": "8bb81bc0465236fb738246f3e9f6a105deac3f6feb90d2f7c29fe610f0e87b78"
+    },
+    {
+      "path": "assets/previews/stations/station.guard.three_quarter.png",
+      "sha256": "216511bc06280cf708311b2a0994971b2ecd067df43a7cb258a01927d782faab"
+    },
+    {
+      "path": "assets/previews/stations/station.guard.top.png",
+      "sha256": "1cf4502f666c76822b31acbe9e6bf86eed771dd99acb4f7562df57e4a7240a4a"
     }
   ],
   "verification": {

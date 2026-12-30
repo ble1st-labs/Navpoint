@@ -29,6 +29,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 import components
+import flicker
 
 LODS = ("LOD0", "LOD1", "LOD2")
 # Scale constants: identical on every ship, larger ships only get more of them.
@@ -975,6 +976,10 @@ def build(key: str, previews=True):
     for obj in collision[len(collision) // len(LODS):]:
         bpy.data.objects.remove(obj)
     if key in STATION_MODULES:
+        for lod in ("LOD0", "LOD1"):  # LOD2 is seen from too far
+            left = flicker.separate(ship.collections[lod])
+            if left:
+                print(f"WARNING: {asset_id} {lod}: {left} flickering pairs left")
         check_budget(ship, STATION_MODULES[key])
     if stem in SHIP_MODULES:
         check_module(ship, stem)
@@ -1013,10 +1018,11 @@ def build(key: str, previews=True):
     export(ship, list(ship.collections["COLLISION"].objects), path, collision=True)
     outputs.append(path)
 
-    images = []
     if previews:
         derived = derive(ship, "LOD0")
         images = render_previews(ship, derived, folder / "previews" / group, bounds)
+    else:  # keep listing the last rendered ones
+        images = sorted((folder / "previews" / group).glob(f"{asset_id}.*.png"))
 
     manifest = {
         "asset_id": asset_id,

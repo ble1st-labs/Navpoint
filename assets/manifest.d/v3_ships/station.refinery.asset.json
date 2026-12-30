@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.refinery.blend",
-    "sha256": "6aa6ad5ab3c2f5c10b84f7fe87ca05c686b4d99309a65a5c24840a06f5608bdb"
+    "sha256": "f9e6ddae28151a78b4dff7d4236e21e165032f3f9c9a38584a47c21de4573f21"
   },
   "simulation_refs": [],
   "license": {
@@ -79,12 +79,12 @@
     {
       "path": "assets/runtime/stations/station.refinery.lod0.glb",
       "bytes": 1328164,
-      "sha256": "626f7c70e159fe5d36d18149b193fa30e50306ff32b4da77b1b28dfc2e9a0b70"
+      "sha256": "0bf1e3921bb5b54472fdeb5b469b13ab1bdba407d7e87847eaa7e273047bf2e9"
     },
     {
       "path": "assets/runtime/stations/station.refinery.lod1.glb",
       "bytes": 807116,
-      "sha256": "de9849bdf88714f2fea1e7322e37fb2e13a25cfbd33ec8399d3a929bd0d62d08"
+      "sha256": "1a08c0e64e44c9c98e10e217346e8256bb4cae952455e0022a617df2531fc3d8"
     },
     {
       "path": "assets/runtime/stations/station.refinery.lod2.glb",
@@ -99,20 +99,20 @@
   ],
   "previews": [
     {
-      "path": "assets/previews/stations/station.refinery.three_quarter.png",
-      "sha256": "4611a34b579ce7461fcd310350af584bddef8f1c33a54b54e9a36b71664cbf83"
-    },
-    {
       "path": "assets/previews/stations/station.refinery.chase.png",
       "sha256": "ec6b36ff2bb8fb2a76ec268fb94984f0134ff1cde1d72d25a71566ff8a47fe03"
     },
     {
-      "path": "assets/previews/stations/station.refinery.top.png",
-      "sha256": "5e2890cd8286d476f6a9b72a357f4aed68f8c1388c2571a95087a885ac4b5865"
-    },
-    {
       "path": "assets/previews/stations/station.refinery.side.png",
       "sha256": "4e9e87aab4f91dc971b08210373a7ceab483c98816502b203afa45d017ff1b87"
+    },
+    {
+      "path": "assets/previews/stations/station.refinery.three_quarter.png",
+      "sha256": "4611a34b579ce7461fcd310350af584bddef8f1c33a54b54e9a36b71664cbf83"
+    },
+    {
+      "path": "assets/previews/stations/station.refinery.top.png",
+      "sha256": "5e2890cd8286d476f6a9b72a357f4aed68f8c1388c2571a95087a885ac4b5865"
     }
   ],
   "verification": {

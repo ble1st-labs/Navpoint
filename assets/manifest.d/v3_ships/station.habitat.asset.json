@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.habitat.blend",
-    "sha256": "9133d68215ab274537b9904a7a8e3619621a8a2660f71d1f654a920089f8b6d3"
+    "sha256": "2a8d177d7c9ed08ceddc282b84a302e00076b9e0e361f01ea0512a48cf8d6181"
   },
   "simulation_refs": [],
   "license": {
@@ -79,12 +79,12 @@
     {
       "path": "assets/runtime/stations/station.habitat.lod0.glb",
       "bytes": 846384,
-      "sha256": "c862702d09ef6c7f08443e5cb631289c0e383025a71c8de1fd8e15124c166208"
+      "sha256": "a670485444da6c558f832c5a1ca7b263595caf43ebdf6d502467dcf811ab5488"
     },
     {
       "path": "assets/runtime/stations/station.habitat.lod1.glb",
       "bytes": 595564,
-      "sha256": "696cc2c882bf6ff1280d21c85c92b2e6d008b5116fed087119bda187cfc3d1f2"
+      "sha256": "ce3cd55711e44fb3c3866e097dbc85a1cd42ea96473ddd2aa965c1ced4295fc0"
     },
     {
       "path": "assets/runtime/stations/station.habitat.lod2.glb",
@@ -99,20 +99,20 @@
   ],
   "previews": [
     {
-      "path": "assets/previews/stations/station.habitat.three_quarter.png",
-      "sha256": "4557a0dbefe9b6c675bc1bfbd9d52cb5b4e4b587406c59dcb53d74bafb963f1d"
-    },
-    {
       "path": "assets/previews/stations/station.habitat.chase.png",
       "sha256": "ef07ff122d7ff96669d3189e094e941b758b9ec1f2111533b509f8cc9a4e5eab"
     },
     {
-      "path": "assets/previews/stations/station.habitat.top.png",
-      "sha256": "399c1b4516ca600eeed398982bc05c26d685edb2281b2919a8c3040cee5de505"
-    },
-    {
       "path": "assets/previews/stations/station.habitat.side.png",
       "sha256": "0ebf75559cc43119d9ff331e9d709e0293ea94825f832368a778b24a01a13d6b"
+    },
+    {
+      "path": "assets/previews/stations/station.habitat.three_quarter.png",
+      "sha256": "4557a0dbefe9b6c675bc1bfbd9d52cb5b4e4b587406c59dcb53d74bafb963f1d"
+    },
+    {
+      "path": "assets/previews/stations/station.habitat.top.png",
+      "sha256": "399c1b4516ca600eeed398982bc05c26d685edb2281b2919a8c3040cee5de505"
     }
   ],
   "verification": {
