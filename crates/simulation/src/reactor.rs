@@ -311,7 +311,7 @@ pub const PROTOTYPE_STATION_REACTOR_LEVEL: u8 = 1;
 pub const fn station_reactor(kind: DockKind) -> Option<StationReactor> {
     use DockKind as K;
     let (count, level) = match kind {
-        K::Amboss => return None,
+        K::Amboss | K::Polier => return None,
         // Unarmed, and the two small gun platforms.
         K::SatelliteRelay | K::SatelliteSurvey | K::SatelliteBeacon | K::PlatformLight => (1, 1),
         K::Salvage
@@ -440,7 +440,7 @@ mod tests {
     fn station_reactors_charge_all_turrets_at_once() {
         for kind in DockKind::ALL {
             let Some(reactor) = station_reactor(kind) else {
-                assert_eq!(kind, DockKind::Amboss);
+                assert!(kind.is_ship(), "{kind:?}");
                 continue;
             };
             let demand: f32 = (0..kind.spec().turrets.len())

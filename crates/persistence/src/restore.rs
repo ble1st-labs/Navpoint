@@ -85,6 +85,7 @@ pub(crate) fn restore_m2_snapshot(
     restore_resources(world, ids, snapshot)?;
     restore_freight(world, ids, &snapshot.freight)?;
     crate::motion::StockSnapshot::restore_all(world, &snapshot.terminal_stock)?;
+    crate::construction::BuildSiteSnapshot::restore_all(world, &snapshot.construction)?;
     // Stations are not saved themselves; every one has a dock on a ship.
     ensure_installations(world);
     crate::installations::InstallationSnapshot::restore_all(

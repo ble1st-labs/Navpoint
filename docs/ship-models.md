@@ -43,7 +43,7 @@ Jede Drohnenklappe ist ein Hartpunkt über einem sichtbaren Schacht (seitlich `6
 | Dachs | 1 | – | 2 | – |
 | Holk | 2 | 2 | – | – |
 | Amboss | – | 2 | – | 6 |
-| Polier | – | – | – | 16 |
+| Polier | – | – | – | 16, dazu 2 große |
 | Maulwurf | – | – | 1 | – |
 | Storch | – | 1 | – | – |
 | Passat | 2 | – | – | – |
@@ -60,7 +60,7 @@ Jede Drohnenklappe ist ein Hartpunkt über einem sichtbaren Schacht (seitlich `6
 
 Kompass, Depesche, Sperber, Hornisse, Schwalbe, Habicht und Lotse haben keine Drohnen.
 
-**Baudrohnen** sind die Reparaturdrohnen (`drone.v3.mend`), dieselben wie in der Bauanimation. Für schwere Teile an Werft und Polier gibt es zusätzlich die große Baudrohne (`drone.v3.mend_heavy`, `10 × 4,8 × 11,9`, [Stationsdesign](station-design.md) §11.6). Der Amboss hat dafür eine eigene Bucht an den vorderen Flanken (je zwei Klappen, `(±29, −6, −33)` und `(±29, −6, −22)`, mit Rahmen in Akzentfarbe), zusätzlich zu seinen Greifer- und Reparaturklappen. Er baut damit Plattformen und Satelliten; Schiffe kann er in seiner Deckbucht bauen (dort ohne Animation). Regeln dafür gibt es noch nicht. Die vier Klappen stehen in `ships/retrofit.py`.
+**Baudrohnen** sind die Reparaturdrohnen (`drone.v3.mend`), dieselben wie in der Bauanimation. Für schwere Teile an Werft und Polier gibt es zusätzlich die große Baudrohne (`drone.v3.mend_heavy`, `10 × 4,8 × 11,9`, [Stationsdesign](station-design.md) §11.6). Der Amboss hat dafür eine eigene Bucht an den vorderen Flanken (je zwei Klappen, `(±29, −6, −33)` und `(±29, −6, −22)`, mit Rahmen in Akzentfarbe), zusätzlich zu seinen Greifer- und Reparaturklappen. Er baut damit Plattformen und Satelliten; Schiffe kann er in seiner Deckbucht bauen (dort ohne Animation). Die Regeln stehen im [Stationsdesign](station-design.md) §11.7. Die vier Klappen stehen in `ships/retrofit.py`. Der Polier hat zusätzlich zwei große Klappen (Öffnung `12 × 6`, Schacht `14`) im Schott am Ende des Bauschlitzes bei `(±6,9, −2, −32)`.
 
 ### Landefahrwerk
 
@@ -123,7 +123,7 @@ Die Simulation führt die U-Plätze aller Schiffe (`SHIP_FITS`). Der Modellkatal
 
 ## Bauschiff Polier
 
-`ship.concept.39.polier`, Modul `ships/polier.py`, Klasse XL, `260 u`, Akzent Baugelb `#D9A521`. Er baut Stationen, Plattformen und Satelliten. Er hat eine Simulationsklasse und Zeilen in den Layouttabellen, der Modellviewer zeigt ihn; einen Katalog- oder Showroom-Eintrag hat er wie die Schiffe 31–38 nicht. Bauen kann er im Spiel noch nichts.
+`ship.concept.39.polier`, Modul `ships/polier.py`, Klasse XL, `260 u`, Akzent Baugelb `#D9A521`. Er baut Stationen, Plattformen und Satelliten. Er hat eine Simulationsklasse und Zeilen in den Layouttabellen, der Modellviewer zeigt ihn; einen Katalog- oder Showroom-Eintrag hat er wie die Schiffe 31–38 nicht. Als Erbauer (`DockKind::Polier`) folgt er dem [Stationsdesign](station-design.md) §11.7; aufgestellt ist er noch in keinem Sektor.
 
 ```text
           ╔═╗              ╔═╗

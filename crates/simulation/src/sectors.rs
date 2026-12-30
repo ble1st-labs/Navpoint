@@ -2071,6 +2071,16 @@ pub fn apply_game_stock(world: &mut World, station: Entity) {
     world.entity_mut(station).insert(inventory);
 }
 
+/// Where the prototype stations and the gates of a sector stand; no station is
+/// built there.
+pub(crate) fn fixed_places(id: u32) -> Vec<Vec3> {
+    station_specs(id)
+        .iter()
+        .map(|spec| spec.position)
+        .chain(gate_specs(id).iter().map(|spec| spec.position))
+        .collect()
+}
+
 fn station_specs(id: u32) -> &'static [StationSpec] {
     match id {
         HOME_SECTOR => &HOME_STATIONS,

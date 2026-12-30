@@ -104,7 +104,22 @@ Weitere Regeln der 22 neuen Klassen:
 
 ## Baukosten
 
-Material und Bauzeit für den Rumpf, ohne Module und Waffen. Die Güter stammen aus dem [Handelskonzept](trade-concept.md). Quelle: `SHIP_BUILD_COSTS` in `crates/simulation/src/build_costs.rs`; die SQLite-Content-Datenbank spiegelt sie in `ship_build_costs` (`asset_id`, `good_id`, `quantity`) und `ship_build_times` (`asset_id`, `seconds`). Gebaut wird im Spiel noch nichts.
+Material und Bauzeit für den Rumpf, ohne Module und Waffen. Die Güter stammen aus dem [Handelskonzept](trade-concept.md). Quelle: `SHIP_BUILD_COSTS` in `crates/simulation/src/build_costs.rs`; die SQLite-Content-Datenbank spiegelt sie in `ship_build_costs` (`asset_id`, `good_id`, `quantity`) und `ship_build_times` (`asset_id`, `seconds`). Wie gebaut wird, steht im [Stationsdesign](station-design.md) §11.7.
+
+### Stationen, Plattformen, Satelliten
+
+Quelle: `station_build_cost` in derselben Datei; gespiegelt in `station_build_costs` (`station`, `good_id`, `quantity`) und `station_build_times` (`station`, `seconds`), `station` ist der Modulschlüssel.
+
+| Bauwerk | `hull_section` | `structure` | `electronics` | `power_cell` | Bauzeit (s) |
+|---|---:|---:|---:|---:|---:|
+| Satellit (Relais, Vermessung, Bake) | 3 | 4 | 4 | 2 | 30 |
+| Wachboje | 8 | 10 | 4 | 4 | 45 |
+| Bastion | 16 | 20 | 8 | 6 | 90 |
+| Zitadelle | 32 | 40 | 16 | 12 | 180 |
+| übrige Stationen | 60 | 75 | 32 | 24 | 300 |
+| Wache, Hauptquartier | 100 | 125 | 56 | 40 | 420 |
+
+### Schiffe
 
 | Name | `hull_section` | `structure` | `electronics` | `power_cell` | Bauzeit (s) |
 |---|---:|---:|---:|---:|---:|

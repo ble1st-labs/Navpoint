@@ -171,9 +171,17 @@ Belegt durch `crates/persistence/tests/reactors.rs` und `weapon_state.rs`.
 | `station_recipes` | `recipe_id` (Schlüssel), `station`, `line_group`, `output_kind` (`good`, `module`, `reactor`), `output_id` (Gut, Modulfamilie oder Reaktor-Modul-ID), `output_size` (`s`, `m`, `l`, nur bei `module`), `quantity`, `seconds`, `energy_per_second`; 159 Rezepte |
 | `station_recipe_inputs` | `recipe_id`, `good_id`, `quantity`; Schlüssel aus den ersten beiden, mit Fremdschlüsseln auf die zwei Tabellen oben |
 
-Es gibt dazu keinen Spielstandzustand: Handel, Lagerbestände und Produktion sind nicht implementiert. Die gehashten Tabellen `resources`, `recipes` und `recipe_stacks` bleiben unverändert.
+Es gibt dazu keinen Spielstandzustand: Handel, Lagerbestände und Produktion sind nicht implementiert. Die gehashten Tabellen `resources`, `recipes` und `recipe_stacks` gehören nicht dazu.
 
 Belegt durch `crates/persistence/tests/trade.rs`; die Werte selbst prüft `crates/simulation/tests/trade_data.rs` gegen die Tabellen des Dokuments.
+
+### 3.11 Bauplätze (`construction.rs`)
+
+**Save-Datei.** Tabelle `build_sites`, beim Öffnen angelegt und nur mit Zeilen in die Prüfsumme gerechnet; ältere Stände laden unverändert und ohne Bauplätze. Schlüssel: Sektor, Erbauer (Index in `DockKind::ALL`), Position des Erbauers und Docknummer; dazu Produkt (`ship:<Klasse>` oder `station:<Index>`), geliefertes Material, Phase mit Zählerstand sowie Lage des Produkts. Laden lehnt Zeilen ab, die keine Regel erzeugt. Die Befehle `order_build`, `deliver_build_material` und `cancel_build` stehen wie die übrigen in `command_queue`. Eine fertig gebaute Station braucht keine eigene Zeile: sie entsteht beim Laden aus den Docks der Schiffe.
+
+Die Content-Datei hat neben den Schiffstabellen auch `station_build_costs` und `station_build_times`. Die vier Baugüter sind als Frachtklassen Teil der gehashten Tabelle `resources`; der neue Content-Hash steht zusätzlich in `RELEASED_CONTENT_HASHES`.
+
+Belegt durch `crates/persistence/tests/construction.rs`.
 
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 

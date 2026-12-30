@@ -109,7 +109,7 @@ fn migrations_cover_all_documented_tables_and_keep_future_tables_empty() {
         .sum::<i64>();
     assert_eq!(classes, 26);
     for (table, expected) in [
-        ("resources", 3),
+        ("resources", 7),
         ("module_definitions", 207),
         ("weapon_definitions", 156),
         ("flight_profiles", classes),

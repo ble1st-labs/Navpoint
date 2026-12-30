@@ -11,10 +11,10 @@ use navpoint_persistence::{
 };
 use navpoint_simulation::{
     ActiveSector, Activity, Aim, Asteroid, Attackers, CargoHold, CombatEffects, CombatEvents,
-    CommandQueue, CommandResults, ControlInput, DockedTo, EnergyState, EscapePodDrift,
-    EscapePodEjected, FreightContainer, FreightLink, GameStockMode, Heading, HitRandom,
-    Installation, MainDriveOff, MiningBeams, ModuleInventory, NpcMiner, NpcShip, NpcTrader,
-    OrdnanceRef, OrdnanceStore, PlayerShip, Position, ProjectileCounter, SectorBounds,
+    CommandQueue, CommandResults, Construction, ControlInput, DockedTo, EnergyState,
+    EscapePodDrift, EscapePodEjected, FreightContainer, FreightLink, GameStockMode, Heading,
+    HitRandom, Installation, MainDriveOff, MiningBeams, ModuleInventory, NpcMiner, NpcShip,
+    NpcTrader, OrdnanceRef, OrdnanceStore, PlayerShip, Position, ProjectileCounter, SectorBounds,
     SectorGeneration, SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState,
     SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
     StationHull, StationInventory, StationModuleInventory, StationTrade, SustainedBeams,
@@ -523,6 +523,13 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
     live.insert_resource(
         loaded
             .get_resource::<TerminalStocks>()
+            .cloned()
+            .unwrap_or_default(),
+    );
+
+    live.insert_resource(
+        loaded
+            .get_resource::<Construction>()
             .cloned()
             .unwrap_or_default(),
     );

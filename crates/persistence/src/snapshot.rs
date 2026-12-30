@@ -65,6 +65,7 @@ pub struct M2Snapshot {
     pub(crate) freight: Vec<crate::motion::FreightSnapshot>,
     /// The stocks of the stations with a freight terminal.
     pub(crate) terminal_stock: Vec<crate::motion::StockSnapshot>,
+    pub(crate) construction: Vec<crate::construction::BuildSiteSnapshot>,
     /// Stations with damage, spent turrets or a grudge.
     pub(crate) installations: Vec<crate::installations::InstallationSnapshot>,
     /// Turret modes, attackers, lasting effects and sustained beams.
@@ -1026,6 +1027,7 @@ pub fn capture_m2_snapshot(
         commands,
         freight,
         terminal_stock: crate::motion::StockSnapshot::capture_all(world),
+        construction: crate::construction::BuildSiteSnapshot::capture_all(world),
         installations,
         combat,
         ordnance,

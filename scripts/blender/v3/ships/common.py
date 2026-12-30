@@ -20,7 +20,9 @@ plain Python (no bpy): the game tables are generated from ``LAYOUT``.
 ``missiles``    [(x, y, z)]            launcher position
 ``projectors``  [{"at", "facing", "radius"}]   facing is an axis unit vector;
                 optional ``near``: left out of LOD2
-``drones``      [{"kind", "at", "out"}]        kind: guard, grab, mine, mend;
+``drones``      [{"kind", "at", "out"}]        kind: guard, grab, mine, mend,
+                                       carry (large hatch for the large
+                                       build drone);
                                        ``at`` hatch centre on the hull face,
                                        ``out`` axis unit vector out of it
 ``utility``     [{"at", "size"}]       square utility socket, ``at`` centre on a
@@ -90,7 +92,9 @@ CAPSULE_SIZES = {"medium": (4.4, 3.0, 7.2), "large": (6.2, 2.7, 9.8)}
 SHAFT_SIDE, SHAFT_TOP = 6.5, 4.5
 DRONE_SIZE = (4.0, 2.0, 5.0)  # width, height, length
 HATCH = (5.0, 3.0)  # width along the face, height
-DRONE_KINDS = ("guard", "grab", "mine", "mend")
+# Hatch and shaft of the large build drone (drones/drone_mend_heavy.py).
+HATCH_CARRY, SHAFT_CARRY = (12.0, 6.0), 14.0
+DRONE_KINDS = ("guard", "grab", "mine", "mend", "carry")
 
 
 def _axis(vector):
@@ -181,9 +185,15 @@ def gear_well(s, at):
         s.box("GearSeam", (x, y - 0.06, z), (0.12, 0.04, 2.0), "accent")
 
 
-def hatch_size(out):
+def shaft_depth(spec):
+    if spec["kind"] == "carry":
+        return SHAFT_CARRY
+    return SHAFT_TOP if spec["out"][1] else SHAFT_SIDE
+
+
+def hatch_size(out, kind=None):
     """Extent of the hatch opening for a face with normal ``out``."""
-    width, height = HATCH
+    width, height = HATCH_CARRY if kind == "carry" else HATCH
     axis = _axis(out)
     if axis == "X":
         return (0.0, height, width)
@@ -453,8 +463,8 @@ def drone_shaft(s, spec):
     """Visible shaft behind a drone hatch, with rails and lamps."""
     at, out = spec["at"], spec["out"]
     normal = "XYZ".index(_axis(out))
-    depth = SHAFT_TOP if out[1] else SHAFT_SIDE
-    size = tuple(v if v else 1.0 for v in hatch_size(out))
+    depth = shaft_depth(spec)
+    size = tuple(v if v else 1.0 for v in hatch_size(out, spec["kind"]))
     recess(s, at, size, out, -depth, 0.0)
     across = 0 if normal != 0 else 2
     height = 1 if normal != 1 else 2
@@ -476,7 +486,7 @@ def drone_shaft(s, spec):
 def drone_hatch(s, spec):
     """Frame of a drone shaft; the sliding cover is drawn by the game."""
     at, out = spec["at"], spec["out"]
-    size = hatch_size(out)
+    size = hatch_size(out, spec["kind"])
     centre = tuple(a + o * 0.04 for a, o in zip(at, out))
     if s.lod == "LOD2":
         s.box("DroneMouth", centre, tuple(v if v else 0.08 for v in size), "dark")
@@ -626,9 +636,10 @@ def check(asset_id, cls, layout, points, triangles):
     for spec in layout.get("capsules", ()):
         pockets.append(("capsule", spec["centre"], CAPSULE_SIZES[spec["size"]]))
     for spec in layout.get("drones", ()):
-        depth = SHAFT_TOP if spec["out"][1] else SHAFT_SIDE
+        depth = shaft_depth(spec)
         centre = tuple(a - o * depth / 2 for a, o in zip(spec["at"], spec["out"]))
-        extent = tuple(depth if o else (v or 1.0) for o, v in zip(spec["out"], hatch_size(spec["out"])))
+        extent = tuple(depth if o else (v or 1.0)
+                       for o, v in zip(spec["out"], hatch_size(spec["out"], spec["kind"])))
         pockets.append(("drone shaft", centre, extent))
     for spec in layout.get("utility", ()):
         size = spec["size"]

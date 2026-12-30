@@ -6,6 +6,7 @@
 use bevy_ecs::prelude::*;
 use bevy_math::{EulerRot, Quat, Vec3};
 
+use crate::construction::{BuildProduct, Construction};
 use crate::definitions::{LocalAabb, ShipClassId};
 use crate::fleet::model_of;
 use crate::freight::{FreightLink, containers_of};
@@ -13,7 +14,7 @@ use crate::installation::{segment_hits_hull, spawn_installation};
 use crate::salvage::SalvagePod;
 use crate::state::ShipState;
 use crate::station_data as data;
-use crate::station_layout::StationSpec;
+use crate::station_layout::{BuildDock, BuildHatch, StationSpec};
 use crate::{
     DockedTo, EscapePodEjected, Heading, Position, SimulationEvent, SimulationEvents, Station,
     TestSector, ThrusterState, Velocity,
@@ -76,6 +77,48 @@ static AMBOSS_BERTHS: [Berth; 2] = [
     bay(0.0, BAY_Z[1], 0, "Bucht 2"),
 ];
 
+const fn hatch(at: Vec3, out: Vec3, heavy: bool) -> BuildHatch {
+    BuildHatch { at, out, heavy }
+}
+
+/// The deck bay of the Amboss and its five repair drone hatches
+/// (`ships/retrofit.py`); the game tests that they are the ones of the model.
+static AMBOSS_DOCKS: [BuildDock; 1] = [BuildDock {
+    name: "Deckbucht",
+    large: false,
+    centre: Vec3::new(0.0, 1.0, -5.0),
+    clear: LocalAabb::new(Vec3::new(-18.0, -7.0, -40.0), Vec3::new(18.0, 9.0, 30.0)),
+    out: Vec3::Y,
+    exit: Vec3::new(0.0, 40.0, -5.0),
+    hatches: &[
+        hatch(Vec3::new(-29.0, -6.0, -33.0), Vec3::NEG_X, false),
+        hatch(Vec3::new(29.0, -6.0, -33.0), Vec3::X, false),
+        hatch(Vec3::new(-29.0, -6.0, -22.0), Vec3::NEG_X, false),
+        hatch(Vec3::new(29.0, -6.0, -22.0), Vec3::X, false),
+        hatch(Vec3::new(-29.0, -6.0, 12.0), Vec3::NEG_X, false),
+    ],
+    projectors: &[],
+}];
+
+/// The open slip of the Polier: three small hatches in the boom faces and the
+/// two large ones in the bulkhead (`ships/polier.py`).
+static POLIER_DOCKS: [BuildDock; 1] = [BuildDock {
+    name: "Werftschlitz",
+    large: false,
+    centre: Vec3::new(0.0, -2.0, -81.0),
+    clear: LocalAabb::new(Vec3::new(-13.0, -10.0, -130.0), Vec3::new(13.0, 6.0, -32.0)),
+    out: Vec3::NEG_Z,
+    exit: Vec3::new(0.0, -2.0, -200.0),
+    hatches: &[
+        hatch(Vec3::new(-13.0, -2.0, -88.0), Vec3::X, false),
+        hatch(Vec3::new(13.0, -2.0, -88.0), Vec3::NEG_X, false),
+        hatch(Vec3::new(-13.0, -2.0, -77.5), Vec3::X, false),
+        hatch(Vec3::new(-6.9, -2.0, -32.0), Vec3::NEG_Z, true),
+        hatch(Vec3::new(6.9, -2.0, -32.0), Vec3::NEG_Z, true),
+    ],
+    projectors: &[],
+}];
+
 /// The Amboss is a ship, not a station module: its data is written here.
 static AMBOSS: StationSpec = StationSpec {
     berths: &AMBOSS_BERTHS,
@@ -89,6 +132,22 @@ static AMBOSS: StationSpec = StationSpec {
         Vec3::new(-33.0, -20.0, -90.0),
         Vec3::new(33.0, 14.5, 84.0),
     )],
+    docks: &AMBOSS_DOCKS,
+    delivery: &[],
+};
+
+/// The Polier, a ship like the Amboss; nothing docks at it.
+static POLIER: StationSpec = StationSpec {
+    berths: &[],
+    gates: &[],
+    bays: 0,
+    quays: &[],
+    terminal: None,
+    turrets: &[],
+    emitters: &[],
+    hull: crate::ship_model_data::POLIER.hull,
+    docks: &POLIER_DOCKS,
+    delivery: &[],
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -118,11 +177,12 @@ pub enum DockKind {
     Arsenal,
     Manufactory,
     Shipyard,
+    Polier,
 }
 
 impl DockKind {
     /// The order is part of the save format: append only.
-    pub const ALL: [Self; 25] = [
+    pub const ALL: [Self; 26] = [
         Self::Amboss,
         Self::Salvage,
         Self::Trade,
@@ -148,7 +208,14 @@ impl DockKind {
         Self::Arsenal,
         Self::Manufactory,
         Self::Shipyard,
+        Self::Polier,
     ];
+
+    /// The Amboss and the Polier are ships: no station module, no turrets and
+    /// no hull points.
+    pub const fn is_ship(self) -> bool {
+        matches!(self, Self::Amboss | Self::Polier)
+    }
 
     /// Berths with doors; they come first in [`DockKind::berths`].
     pub fn bays(self) -> usize {
@@ -186,14 +253,15 @@ impl DockKind {
             Self::Arsenal => &data::ARSENAL,
             Self::Manufactory => &data::MANUFACTORY,
             Self::Shipyard => &data::SHIPYARD,
+            Self::Polier => &POLIER,
         }
     }
 
     /// Key of the station module and of the model `station.<key>`.  The Amboss
-    /// is a ship and has none.
+    /// and the Polier are ships and have none.
     pub fn asset_key(self) -> Option<&'static str> {
         Some(match self {
-            Self::Amboss => return None,
+            Self::Amboss | Self::Polier => return None,
             Self::Salvage => "salvage",
             Self::Trade => "trade",
             Self::Refinery => "refinery",
@@ -312,6 +380,7 @@ impl DockKind {
             Self::Arsenal => "Arsenal",
             Self::Manufactory => "Manufaktur",
             Self::Shipyard => "Werft",
+            Self::Polier => "Polier",
         }
     }
 }
@@ -386,6 +455,10 @@ impl DockSite {
     }
 
     /// The assigned berth for a ship of `class`.
+    fn is_amboss_at(&self, position: Vec3) -> bool {
+        self.kind == DockKind::Amboss && self.position == position
+    }
+
     pub fn assigned_berth(&self, class: ShipClassId) -> Option<Berth> {
         self.kind.berth(self.berth, class)
     }
@@ -501,6 +574,7 @@ pub(crate) fn request_dock(world: &mut World, ship: Entity) -> bool {
             .iter(world)
             .any(|(station, place)| place.0.distance(position) <= station.docking_radius)
     };
+    let filled = filled_bays(world, sector);
     let Some(mut docks) = world.get_mut::<Docks>(ship) else {
         return false;
     };
@@ -515,6 +589,14 @@ pub(crate) fn request_dock(world: &mut World, ship: Entity) -> bool {
         // Right at a sector station `E` stays with that station.
         if !allowed || at_station || distance > GUIDE_REQUEST_RANGE {
             return false;
+        }
+        if filled.iter().any(|&at| docks.sites[site].is_amboss_at(at)) {
+            world.init_resource::<SimulationEvents>();
+            world
+                .resource_mut::<SimulationEvents>()
+                .items
+                .push(SimulationEvent::DockingRefusedConstruction { ship });
+            return true;
         }
         let bay = docks.sites[site]
             .kind
@@ -588,8 +670,27 @@ fn towards(value: &mut f32, target: f32, step: f32) {
     *value += (target - *value).clamp(-step, step);
 }
 
+/// Where the Amboss ships of `sector` stand in whose bay a ship is built.
+fn filled_bays(world: &World, sector: u32) -> Vec<Vec3> {
+    world
+        .get_resource::<Construction>()
+        .map_or_else(Vec::new, |construction| {
+            construction
+                .sites
+                .iter()
+                .filter(|site| {
+                    site.builder == DockKind::Amboss
+                        && site.sector == sector
+                        && matches!(site.product, BuildProduct::Ship(_))
+                })
+                .map(|site| site.builder_position)
+                .collect()
+        })
+}
+
 /// While the pilot still flies, the assignment follows the nearest free berth.
-fn retarget(docks: &mut Docks, class: ShipClassId, sector: u32, position: Vec3) {
+/// Bays at the places `filled` are not free.
+fn retarget(docks: &mut Docks, class: ShipClassId, sector: u32, position: Vec3, filled: &[Vec3]) {
     let Some(current) = docks
         .sites
         .iter()
@@ -606,7 +707,9 @@ fn retarget(docks: &mut Docks, class: ShipClassId, sector: u32, position: Vec3) 
     let Some((site, berth, distance)) = docks.nearest(class, sector, position) else {
         return;
     };
-    if distance + RETARGET_MARGIN < so_far {
+    if distance + RETARGET_MARGIN < so_far
+        && !filled.iter().any(|&at| docks.sites[site].is_amboss_at(at))
+    {
         docks.sites[current].phase = DockPhase::Free;
         docks.sites[site].berth = berth;
         docks.sites[site].phase = DockPhase::Assigned;
@@ -623,6 +726,7 @@ pub(crate) fn fly_dock(world: &mut World, ship: Entity, delta: f32) -> bool {
         return false;
     };
     abort_bays_with_containers(world, ship, sector, class);
+    let filled = filled_bays(world, sector);
     let (Some(mut docks), Some(position), Some(heading)) = (
         world.get::<Docks>(ship).cloned(),
         world.get::<Position>(ship).map(|position| position.0),
@@ -630,7 +734,7 @@ pub(crate) fn fly_dock(world: &mut World, ship: Entity, delta: f32) -> bool {
     ) else {
         return false;
     };
-    retarget(&mut docks, class, sector, position);
+    retarget(&mut docks, class, sector, position, &filled);
     let mut moves = None;
     for (index, site) in docks.sites.iter_mut().enumerate() {
         if site.sector != sector {

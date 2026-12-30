@@ -26,7 +26,8 @@ fn content_database_holds_the_curve_and_every_reactor() {
     };
     assert_eq!(count("reactor_modules"), 30);
     assert_eq!(count("ship_reactors"), SHIP_STATS.len() as i64);
-    assert_eq!(count("station_reactors"), DockKind::ALL.len() as i64 - 1);
+    // Every kind but the two ships.
+    assert_eq!(count("station_reactors"), DockKind::ALL.len() as i64 - 2);
 
     let (mass, energy): (f32, f32) = content
         .query_row(

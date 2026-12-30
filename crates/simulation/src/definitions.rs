@@ -2222,7 +2222,50 @@ pub static ALLOY_CARGO: CargoClassDefinition = CargoClassDefinition {
     mass_factor: 1.0,
 };
 
-pub static CARGO_CLASSES: &[&CargoClassDefinition] = &[&ORE_CARGO, &FOOD_CARGO, &ALLOY_CARGO];
+/// The four goods everything is built from (`docs/trade-concept.md` §3.2),
+/// with the volumes and masses of [`crate::GOODS`].
+pub static HULL_SECTION_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "hull_section",
+    name: "Hull section",
+    unit_volume: 12.0,
+    unit_mass: 24.0,
+    mass_factor: 1.0,
+};
+
+pub static STRUCTURE_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "structure",
+    name: "Structure",
+    unit_volume: 3.0,
+    unit_mass: 6.0,
+    mass_factor: 1.0,
+};
+
+pub static ELECTRONICS_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "electronics",
+    name: "Electronics",
+    unit_volume: 1.0,
+    unit_mass: 1.0,
+    mass_factor: 1.0,
+};
+
+pub static POWER_CELL_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "power_cell",
+    name: "Power cell",
+    unit_volume: 1.0,
+    unit_mass: 2.0,
+    mass_factor: 1.0,
+};
+
+/// New classes are appended: the content seed lists them in this order.
+pub static CARGO_CLASSES: &[&CargoClassDefinition] = &[
+    &ORE_CARGO,
+    &FOOD_CARGO,
+    &ALLOY_CARGO,
+    &HULL_SECTION_CARGO,
+    &STRUCTURE_CARGO,
+    &ELECTRONICS_CARGO,
+    &POWER_CELL_CARGO,
+];
 pub static STANDARD_CARGO_CLASS: &CargoClassDefinition = &FOOD_CARGO;
 pub const STANDARD_EMPTY_CARGO_MASS_FACTOR: f32 = 1.0;
 

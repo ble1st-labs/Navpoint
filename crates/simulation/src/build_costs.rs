@@ -1,6 +1,8 @@
-//! What building a ship takes (`docs/ship-stats.md`): material and time per
-//! hull, without modules and weapons.  Nothing builds ships yet; the numbers
-//! are mirrored into the content database.
+//! What building a ship or a station takes (`docs/ship-stats.md`): material
+//! and time, per ship for the hull without modules and weapons.  Used by
+//! [`crate::construction`] and mirrored into the content database.
+
+use crate::docking::DockKind;
 
 /// Goods of the trade concept (`docs/trade-concept.md`) a hull is built from,
 /// in the order of [`BuildCost::goods`].
@@ -76,6 +78,65 @@ pub const SHIP_BUILD_COSTS: &[BuildCost] = &[
     cost("ship.concept.38.kleingassammler",         11,  14,  6,  4,  30), // Libelle
     cost("ship.concept.39.polier",                  60,  75, 48, 32, 240), // Polier
 ];
+
+/// What a station, platform or satellite takes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StationBuildCost {
+    pub hull_sections: u32,
+    pub structures: u32,
+    pub electronics: u32,
+    pub power_cells: u32,
+    pub seconds: u32,
+}
+
+impl StationBuildCost {
+    /// Every good with its quantity.
+    pub fn goods(&self) -> impl Iterator<Item = (&'static str, u32)> {
+        BUILD_GOODS.into_iter().zip([
+            self.hull_sections,
+            self.structures,
+            self.electronics,
+            self.power_cells,
+        ])
+    }
+}
+
+/// The building costs of a station of `kind`; `None` for the two ships among
+/// the [`DockKind`]s.
+pub const fn station_build_cost(kind: DockKind) -> Option<StationBuildCost> {
+    use DockKind as K;
+    let (hull_sections, structures, electronics, power_cells, seconds) = match kind {
+        K::Amboss | K::Polier => return None,
+        K::SatelliteRelay | K::SatelliteSurvey | K::SatelliteBeacon => (3, 4, 4, 2, 30),
+        K::PlatformLight => (8, 10, 4, 4, 45),
+        K::PlatformMedium => (16, 20, 8, 6, 90),
+        K::PlatformHeavy => (32, 40, 16, 12, 180),
+        K::Guard | K::Headquarters => (100, 125, 56, 40, 420),
+        K::Salvage
+        | K::Trade
+        | K::Refinery
+        | K::Industry
+        | K::Depot
+        | K::Habitat
+        | K::Farm
+        | K::Outfitter
+        | K::Exchange
+        | K::SectorHq
+        | K::Research
+        | K::Chemistry
+        | K::Electronics
+        | K::Arsenal
+        | K::Manufactory
+        | K::Shipyard => (60, 75, 32, 24, 300),
+    };
+    Some(StationBuildCost {
+        hull_sections,
+        structures,
+        electronics,
+        power_cells,
+        seconds,
+    })
+}
 
 /// The building costs of the ship with this `asset_id`.
 pub fn build_cost(asset_id: &str) -> Option<&'static BuildCost> {

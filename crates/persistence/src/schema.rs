@@ -328,6 +328,7 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
         connection.execute_batch(crate::motion::CREATE_FREIGHT_TABLE)?;
         connection.execute_batch(crate::motion::CREATE_TERMINAL_TABLE)?;
         connection.execute_batch(crate::motion::CREATE_STOCK_TABLE)?;
+        connection.execute_batch(crate::construction::CREATE_TABLE)?;
         connection.execute_batch(crate::installations::CREATE_TABLE)?;
         connection.execute_batch(crate::installations::CREATE_GRIEVANCE_TABLE)?;
         connection.execute_batch(crate::combat::CREATE_TABLES)?;
@@ -421,6 +422,10 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
         ("freight_container_cargo", "container_id, ordinal"),
         ("freight_terminal_state", "container_id"),
         ("terminal_stock", "sector, station, ordinal"),
+        (
+            "build_sites",
+            "sector, builder, builder_x, builder_y, builder_z, slot",
+        ),
         ("installation_state", "sector, station, x, y, z"),
         (
             "installation_grievance",

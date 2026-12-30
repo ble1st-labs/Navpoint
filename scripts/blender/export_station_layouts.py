@@ -218,6 +218,28 @@ def rust_terminal(terminal):
             f"cells: {array(cells)}, emitters: {terminal['emitters']} }})")
 
 
+def emitter_list(entries):
+    return array([f"StationEmitter {{ position: {vec((x, y, z), 6)}, facing: {vec(facing, 6)} }}"
+                  for x, y, z, facing in entries])
+
+
+def rust_dock(dock):
+    low, high = dock["clear"]
+    hatches = [f"BuildHatch {{ at: {vec(h['at'])}, out: {vec(h['out'])}, "
+               f"heavy: {'true' if h['kind'] == 'large' else 'false'} }}" for h in dock["hatches"]]
+    return (f"BuildDock {{ name: \"{dock['name']}\", large: {'true' if dock['size'] == 'large' else 'false'}, "
+            f"centre: {vec(dock['centre'])}, clear: LocalAabb::new({vec(low)}, {vec(high)}), "
+            f"out: {vec(dock['out'])}, exit: {vec(dock['exit'])}, hatches: {array(hatches)}, "
+            f"projectors: {emitter_list(dock['projectors'])} }}")
+
+
+def rust_delivery(berth):
+    return (f"DeliveryBerth {{ name: \"{berth['name']}\", "
+            f"large: {'true' if berth['class'] == 'large' else 'false'}, centre: {vec(berth['centre'])}, "
+            f"size: {vec(berth['size'])}, heading: {vec(berth['heading'])}, "
+            f"projectors: {emitter_list(berth['projectors'])} }}")
+
+
 def station(key, layout):
     gate_size = (common.GATE_W, common.GATE_H, common.GATE_DEPTH)
     fields = {
@@ -233,6 +255,8 @@ def station(key, layout):
         "emitters": array([f"StationEmitter {{ position: {vec(at, 6)}, facing: {vec(facing, 6)} }}"
                            for at, facing in common.emitters(layout)]),
         "hull": array([f"LocalAabb::new({vec(a)}, {vec(b)})" for a, b in common.hull_boxes(layout)]),
+        "docks": array([rust_dock(d) for d in layout.get("docks", [])]),
+        "delivery": array([rust_delivery(b) for b in layout.get("delivery", [])]),
     }
     body = "".join(f"{name}: {value},\n" for name, value in fields.items())
     return f"\npub(crate) static {key.upper()}: StationSpec = StationSpec {{\n{body}}};\n"
@@ -246,7 +270,8 @@ use bevy_math::Vec3;
 use crate::definitions::{LocalAabb, ModuleSize, ShipClassId};
 use crate::docking::Berth;
 use crate::station_layout::{
-    CellStyle, DockGate, Quay, StationEmitter, StationSpec, Terminal, TerminalCell, TurretMount,
+    BuildDock, BuildHatch, CellStyle, DeliveryBerth, DockGate, Quay, StationEmitter, StationSpec,
+    Terminal, TerminalCell, TurretMount,
 };
 """
 

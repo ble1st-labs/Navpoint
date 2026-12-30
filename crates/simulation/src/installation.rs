@@ -318,7 +318,7 @@ pub fn spawn_installation(
                 Heading::new(yaw, 0.0),
             ))
             .id();
-        // Der Amboss ist ein Schiff ohne Trefferpunkte und Türme.
+        // Amboss und Polier sind Schiffe ohne Trefferpunkte und Türme.
         if kind.asset_key().is_some() {
             world.entity_mut(entity).insert((
                 StationHull::new(installation_hull_max(kind)),

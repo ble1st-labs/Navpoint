@@ -1,10 +1,12 @@
 use bevy_ecs::prelude::World;
 use navpoint_simulation::{
-    CargoTransferCommand, CargoTransferDirection, ModuleSlot, ProductionStartCommand,
-    RepairRequestCommand, ShipState, SimulationCommand, StationDefense, TurretMode,
+    CargoTransferCommand, CargoTransferDirection, MaterialSource, ModuleSlot,
+    ProductionStartCommand, RepairRequestCommand, ShipState, SimulationCommand, StationDefense,
+    TurretMode,
 };
 
 use crate::codec::{cargo_class, module_definition, module_slot_from_ref, recipe};
+use crate::construction::{decode_product, dock_index, dock_kind, encode_product};
 use crate::content::CommandMetadata;
 use crate::ids::StableIdRegistry;
 use crate::snapshot::{F32Bits, ModuleRef, SlotKind, SlotSnapshot};
@@ -126,6 +128,24 @@ pub(crate) enum CommandState {
     Uncouple {
         ship_id: String,
     },
+    /// `builder` is the index in `DockKind::ALL`, `product` as in the table of
+    /// the building sites.
+    OrderBuild {
+        ship_id: String,
+        builder: u32,
+        product: String,
+    },
+    DeliverBuildMaterial {
+        ship_id: String,
+        builder: u32,
+        slot: u32,
+        from_stock: bool,
+    },
+    CancelBuild {
+        ship_id: String,
+        builder: u32,
+        slot: u32,
+    },
 }
 
 impl CommandState {
@@ -160,6 +180,9 @@ impl CommandState {
             Self::ContainerTransfer { .. } => "container_transfer",
             Self::Couple { .. } => "couple",
             Self::Uncouple { .. } => "uncouple",
+            Self::OrderBuild { .. } => "order_build",
+            Self::DeliverBuildMaterial { .. } => "deliver_build_material",
+            Self::CancelBuild { .. } => "cancel_build",
         }
     }
 
@@ -367,6 +390,35 @@ pub(crate) fn capture_command(
             ship_id: ids.require_entity(ship)?,
             partner_id: ids.require_entity(partner)?,
         }),
+        SimulationCommand::OrderBuild {
+            ship,
+            builder,
+            product,
+        } => Ok(CommandState::OrderBuild {
+            ship_id: ids.require_entity(ship)?,
+            builder: dock_index(builder),
+            product: encode_product(product),
+        }),
+        SimulationCommand::DeliverBuildMaterial {
+            ship,
+            builder,
+            slot,
+            source,
+        } => Ok(CommandState::DeliverBuildMaterial {
+            ship_id: ids.require_entity(ship)?,
+            builder: dock_index(builder),
+            slot: u32::from(slot),
+            from_stock: source == MaterialSource::Stock,
+        }),
+        SimulationCommand::CancelBuild {
+            ship,
+            builder,
+            slot,
+        } => Ok(CommandState::CancelBuild {
+            ship_id: ids.require_entity(ship)?,
+            builder: dock_index(builder),
+            slot: u32::from(slot),
+        }),
         SimulationCommand::Uncouple { ship } => Ok(CommandState::Uncouple {
             ship_id: ids.require_entity(ship)?,
         }),
@@ -512,6 +564,39 @@ pub(crate) fn restore_command(
         } => Ok(SimulationCommand::Couple {
             ship: entity(ids, ship_id)?,
             partner: entity(ids, partner_id)?,
+        }),
+        CommandState::OrderBuild {
+            ship_id,
+            builder,
+            product,
+        } => Ok(SimulationCommand::OrderBuild {
+            ship: entity(ids, ship_id)?,
+            builder: dock_kind(*builder)?,
+            product: decode_product(product)?,
+        }),
+        CommandState::DeliverBuildMaterial {
+            ship_id,
+            builder,
+            slot,
+            from_stock,
+        } => Ok(SimulationCommand::DeliverBuildMaterial {
+            ship: entity(ids, ship_id)?,
+            builder: dock_kind(*builder)?,
+            slot: dock_slot(*slot)?,
+            source: if *from_stock {
+                MaterialSource::Stock
+            } else {
+                MaterialSource::Ship
+            },
+        }),
+        CommandState::CancelBuild {
+            ship_id,
+            builder,
+            slot,
+        } => Ok(SimulationCommand::CancelBuild {
+            ship: entity(ids, ship_id)?,
+            builder: dock_kind(*builder)?,
+            slot: dock_slot(*slot)?,
         }),
         CommandState::Uncouple { ship_id } => Ok(SimulationCommand::Uncouple {
             ship: entity(ids, ship_id)?,
@@ -739,6 +824,10 @@ pub(crate) fn restore_command(
             })
         }
     }
+}
+
+fn dock_slot(slot: u32) -> Result<u8> {
+    u8::try_from(slot).map_err(|_| PersistenceError::InvalidState("command dock".to_string()))
 }
 
 fn entity(ids: &StableIdRegistry, stable_id: &str) -> Result<bevy_ecs::prelude::Entity> {
@@ -995,6 +1084,38 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
             put_str(&mut output, "couple");
             put_str(&mut output, ship_id);
             put_str(&mut output, partner_id);
+        }
+        CommandState::OrderBuild {
+            ship_id,
+            builder,
+            product,
+        } => {
+            put_str(&mut output, "order_build");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *builder);
+            put_str(&mut output, product);
+        }
+        CommandState::DeliverBuildMaterial {
+            ship_id,
+            builder,
+            slot,
+            from_stock,
+        } => {
+            put_str(&mut output, "deliver_build_material");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *builder);
+            put_u32(&mut output, *slot);
+            put_bool(&mut output, *from_stock);
+        }
+        CommandState::CancelBuild {
+            ship_id,
+            builder,
+            slot,
+        } => {
+            put_str(&mut output, "cancel_build");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *builder);
+            put_u32(&mut output, *slot);
         }
         CommandState::Uncouple { ship_id } => {
             put_str(&mut output, "uncouple");

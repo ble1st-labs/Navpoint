@@ -25,6 +25,57 @@ pub struct StationSpec {
     /// Kollisions- und Trefferboxen, bei umgebauten Stationen samt Schlund,
     /// Kais, Gabel und Zellenwand.
     pub hull: &'static [LocalAabb],
+    /// Baustellen (docs/station-design.md §11.6); der Index ist der Bauplatz in
+    /// [`BuildSite::slot`](crate::BuildSite::slot) und steht im Spielstand.
+    /// Leer, wo nichts gebaut wird.
+    pub docks: &'static [BuildDock],
+    /// Liegeplätze fertiger Schiffe, ebenfalls gespeichert über den Index.
+    pub delivery: &'static [DeliveryBerth],
+}
+
+/// Eine Klappe, aus der Baudrohnen kommen.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct BuildHatch {
+    /// Mitte der Öffnung auf der Fläche.
+    pub at: Vec3,
+    /// Achsen-Einheitsvektor aus der Fläche.
+    pub out: Vec3,
+    /// Große Klappe für die große Baudrohne (`drone.v3.mend_heavy`).
+    pub heavy: bool,
+}
+
+/// Eine Baustelle: ein Baudock der Werft, die Bucht und Baudrohnen des Amboss
+/// oder der Schlitz des Polier.
+#[derive(Debug, PartialEq)]
+pub struct BuildDock {
+    pub name: &'static str,
+    /// Das große Baudock der Werft: nur für Schiffe ab Klasse L.
+    pub large: bool,
+    /// Mitte eines Schiffs im Bau (Mitte seines Modellquaders).
+    pub centre: Vec3,
+    /// Freier Arbeitsraum.
+    pub clear: LocalAabb,
+    /// Richtung, in die ein fertiges Schiff hinausgeht.
+    pub out: Vec3,
+    /// Mitte eines Schiffs, das frei vom Dock ist.
+    pub exit: Vec3,
+    pub hatches: &'static [BuildHatch],
+    pub projectors: &'static [StationEmitter],
+}
+
+/// Ein Platz, an dem die Station ein fertiges Schiff hält, bis es abgeholt wird.
+#[derive(Debug, PartialEq)]
+pub struct DeliveryBerth {
+    pub name: &'static str,
+    /// Nimmt jedes Schiff bis zum Horst, sonst nur bis Klasse M.
+    pub large: bool,
+    /// Mitte des Modellquaders des Schiffs.
+    pub centre: Vec3,
+    /// Freier Raum um `centre`.
+    pub size: Vec3,
+    /// Richtung vom Kopfbau weg; der Bug zeigt entgegengesetzt.
+    pub heading: Vec3,
+    pub projectors: &'static [StationEmitter],
 }
 
 /// Schlund: eine Öffnung in der Frontfläche mit zwei Bahnen, durch einen

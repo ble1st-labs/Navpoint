@@ -625,6 +625,14 @@ fn log_events(world: &mut World) {
                         Some("DOCK: erst Frachtcontainer abwerfen (C)".to_string());
                 }
             }
+            navpoint_simulation::SimulationEvent::DockingRefusedConstruction { ship } => {
+                if world.get::<PlayerShip>(ship).is_some() {
+                    world.init_resource::<actions::CommandFeedback>();
+                    let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                    feedback.last_result = None;
+                    feedback.last_error = Some("DOCK: Bucht belegt, hier wird gebaut".to_string());
+                }
+            }
             navpoint_simulation::SimulationEvent::SectorTransition { from, to } => {
                 info!(
                     target: "navpoint::simulation",
@@ -657,6 +665,25 @@ fn log_events(world: &mut World) {
                     action,
                     "NPC trader completed cargo trade"
                 );
+            }
+            navpoint_simulation::SimulationEvent::ConstructionFinished {
+                builder,
+                sector,
+                slot,
+                product,
+            } => {
+                info!(
+                    target: "navpoint::simulation",
+                    ?builder,
+                    sector,
+                    slot,
+                    ?product,
+                    "Construction finished"
+                );
+                world.init_resource::<actions::CommandFeedback>();
+                let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                feedback.last_error = None;
+                feedback.last_result = Some(format!("BAU: {} fertig", product.name()));
             }
             navpoint_simulation::SimulationEvent::NpcSectorTransition { from, to } => {
                 info!(

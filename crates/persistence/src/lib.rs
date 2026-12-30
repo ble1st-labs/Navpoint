@@ -8,6 +8,7 @@ mod catalog;
 mod codec;
 mod combat;
 mod command;
+mod construction;
 mod content;
 mod equipment;
 mod ids;

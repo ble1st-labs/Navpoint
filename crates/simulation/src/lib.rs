@@ -4,6 +4,7 @@ pub mod build_costs;
 pub mod cargo;
 pub mod collision;
 pub mod commands;
+pub mod construction;
 mod container_rig_data;
 pub mod containers;
 pub mod coupling;
@@ -52,6 +53,7 @@ pub use build_costs::*;
 pub use cargo::*;
 pub use collision::hull_spheres;
 pub use commands::*;
+pub use construction::*;
 pub use containers::*;
 pub use coupling::{
     BowPort, Bridge, COUPLING_BRIDGE_SECONDS, COUPLING_GAP, COUPLING_HATCH, COUPLING_MAX_SPEED,
@@ -343,6 +345,18 @@ pub enum SimulationEvent {
         from: u32,
         to: u32,
     },
+    /// A ship is built in the deck bay the pilot asked for.
+    DockingRefusedConstruction {
+        ship: Entity,
+    },
+    /// A builder finished `product` in its dock `slot`.  A station then stands
+    /// on its own, a ship stays in the dock.
+    ConstructionFinished {
+        builder: DockKind,
+        sector: u32,
+        slot: u8,
+        product: BuildProduct,
+    },
     /// An NPC miner extracted whole Ore units from an asteroid.
     OreMined {
         miner: Entity,
@@ -437,6 +451,7 @@ pub fn spawn_test_sector(world: &mut World) {
     world.init_resource::<CommandResults>();
     world.insert_resource(GameStockMode(false));
     world.insert_resource(SectorStore::default());
+    world.insert_resource(Construction::default());
     reset_ordnance(world);
     world.init_resource::<sectors::OffscreenWorld>();
 
@@ -815,11 +830,12 @@ pub fn step(world: &mut World) {
     projectiles::advance_projectiles(world, config.fixed_delta_seconds);
     beams::advance_beams(world);
 
-    // 6. Station modules, then 7. atomic cargo/mass refresh.  Production
+    // 6. Building, in every sector, and station modules, then 7. atomic cargo/mass refresh.  Production
     // output is committed by the station transaction before this refresh.
     for station in &stations {
         advance_station_modules(world, *station, config.fixed_delta_seconds);
     }
+    construction::advance_construction(world);
     // Station production/delivery is committed before the post-station cargo
     // phase.  Only post-station (`CargoTransfer`) commands run here, in their
     // original FIFO order; explicit before-station cargo already ran with the

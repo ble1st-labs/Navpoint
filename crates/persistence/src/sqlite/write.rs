@@ -23,6 +23,7 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "ship_modules",
         "freight_terminal_state",
         "terminal_stock",
+        "build_sites",
         "save_rules",
         "installation_grievance",
         "installation_state",
@@ -162,6 +163,9 @@ pub(super) fn write_snapshot(
     }
     for container in &snapshot.freight {
         container.write(connection)?;
+    }
+    for site in &snapshot.construction {
+        site.write(connection)?;
     }
     for stack in &snapshot.terminal_stock {
         stack.write(connection)?;
@@ -846,6 +850,35 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
             }
             CommandState::Uncouple { ship_id } => {
                 columns.ship = Some(ship_id.clone());
+            }
+            CommandState::OrderBuild {
+                ship_id,
+                builder,
+                product,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = Some(builder.to_string());
+                columns.resource = Some(product.clone());
+            }
+            CommandState::DeliverBuildMaterial {
+                ship_id,
+                builder,
+                slot,
+                from_stock,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = Some(builder.to_string());
+                columns.slot_ordinal = Some(*slot as usize);
+                columns.flag = Some(*from_stock);
+            }
+            CommandState::CancelBuild {
+                ship_id,
+                builder,
+                slot,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = Some(builder.to_string());
+                columns.slot_ordinal = Some(*slot as usize);
             }
             CommandState::HandOutContainer { ship_id, container } => {
                 columns.ship = Some(ship_id.clone());

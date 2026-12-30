@@ -15,6 +15,7 @@ use crate::{
 };
 
 const AMBOSS_HULL: &str = "construction_ships/ship.concept.01.werft";
+const POLIER_HULL: &str = "fleet_v3/ship.concept.39.polier";
 const CONTAINERS: [&str; 4] = [
     "m2_ships/cargo.container.m2.rust.lod0.glb",
     "m2_ships/cargo.container.m2.light.lod0.glb",
@@ -24,6 +25,9 @@ const CONTAINERS: [&str; 4] = [
 #[derive(Component)]
 pub(crate) struct DockModel {
     site: usize,
+    /// A model left over from another list of docks, after loading, is
+    /// replaced.
+    kind: DockKind,
 }
 
 /// One sliding deck leaf.
@@ -78,6 +82,7 @@ type Models<'w, 's> = Query<
     'w,
     's,
     (
+        Entity,
         &'static DockModel,
         &'static mut Transform,
         &'static mut Visibility,
@@ -141,6 +146,7 @@ const LEAF_DEPTH: f32 = 70.4;
 fn hull_models(kind: DockKind) -> [String; 3] {
     let stem = match kind.asset_key() {
         Some(key) => format!("stations/station.{key}"),
+        None if kind == DockKind::Polier => POLIER_HULL.to_string(),
         None => AMBOSS_HULL.to_string(),
     };
     [0, 1, 2].map(|level| format!("{stem}.lod{level}.glb"))
@@ -247,15 +253,23 @@ fn spawn_site(
         |path: &'static str| WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path)));
     commands
         .spawn((
-            DockModel { site: index },
+            DockModel {
+                site: index,
+                kind: site.kind,
+            },
             Transform::from_translation(site.position).with_rotation(site.rotation()),
             Visibility::Inherited,
             LodModel::new(hull_models(site.kind), hull_radius(site.kind)),
         ))
         .with_children(|dock| {
-            // The Amboss hull has open drone mouths (ships/retrofit.py).
-            if site.kind == DockKind::Amboss {
-                crate::drones::spawn_closed_covers(dock, server, "ship.concept.01.werft");
+            // The two ship hulls have open drone mouths.
+            let drone_ship = match site.kind {
+                DockKind::Amboss => Some("ship.concept.01.werft"),
+                DockKind::Polier => Some("ship.concept.39.polier"),
+                _ => None,
+            };
+            if let Some(asset_id) = drone_ship {
+                crate::drones::spawn_closed_covers(dock, server, asset_id);
             }
             // Every bay has a door of its own, two to a gate.
             for gate in site.kind.spec().gates {
@@ -421,29 +435,18 @@ pub(crate) fn sync_docks(
             Visibility::Inherited
         });
     }
-    if parts.models.is_empty() {
-        let (Some(server), Some(mut meshes), Some(mut materials)) =
-            (assets.server, assets.meshes, assets.materials)
-        else {
-            return;
-        };
-        for (index, site) in docks.sites.iter().enumerate() {
-            spawn_site(
-                &mut commands,
-                &server,
-                &mut meshes,
-                &mut materials,
-                index,
-                site,
-            );
-        }
-        return;
-    }
     let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
-    for (model, mut transform, mut visibility) in &mut parts.models {
-        let Some(site) = docks.sites.get(model.site) else {
+    let mut shown = vec![false; docks.sites.len()];
+    for (entity, model, mut transform, mut visibility) in &mut parts.models {
+        let Some(site) = docks
+            .sites
+            .get(model.site)
+            .filter(|site| site.kind == model.kind)
+        else {
+            commands.entity(entity).despawn();
             continue;
         };
+        shown[model.site] = true;
         transform
             .set_if_neq(Transform::from_translation(site.position).with_rotation(site.rotation()));
         visibility.set_if_neq(
@@ -453,6 +456,24 @@ pub(crate) fn sync_docks(
                 Visibility::Hidden
             },
         );
+    }
+    // A station built during the game has no model yet.
+    if shown.contains(&false)
+        && let (Some(server), Some(mut meshes), Some(mut materials)) =
+            (assets.server, assets.meshes, assets.materials)
+    {
+        for (index, site) in docks.sites.iter().enumerate() {
+            if !shown[index] {
+                spawn_site(
+                    &mut commands,
+                    &server,
+                    &mut meshes,
+                    &mut materials,
+                    index,
+                    site,
+                );
+            }
+        }
     }
     for (door, mut transform) in &mut parts.doors {
         let open = docks
@@ -667,6 +688,27 @@ mod tests {
                         assert!(open + leaf.width / 2.0 <= 51.0, "{kind:?}");
                     }
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn the_drone_hatches_of_the_building_ships_are_those_of_their_models() {
+        for (kind, asset_id) in [
+            (DockKind::Amboss, "ship.concept.01.werft"),
+            (DockKind::Polier, "ship.concept.39.polier"),
+        ] {
+            let drones = crate::ship_layouts::layout(asset_id).unwrap().drones;
+            for hatch in kind.spec().docks[0].hatches {
+                assert!(
+                    drones.iter().any(|drone| {
+                        drone.at.distance(hatch.at) < 0.01
+                            && drone.out == hatch.out
+                            && (drone.kind == crate::ship_layouts::DroneKind::Carry) == hatch.heavy
+                    }),
+                    "{kind:?} {}",
+                    hatch.at
+                );
             }
         }
     }

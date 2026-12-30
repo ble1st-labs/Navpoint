@@ -482,10 +482,11 @@ mod tests {
         let docks = world.get::<Docks>(player).unwrap().sites.len();
         let stations = stations_in(&mut world, HOME_SECTOR);
         assert_eq!(stations.len(), docks);
-        // Every kind once; three beacons.
+        // Every kind once; three beacons.  The Polier is not in this sector.
         for kind in DockKind::ALL {
             let count = stations.iter().filter(|s| s.kind == kind).count();
             let wanted = match kind {
+                DockKind::Polier => 0,
                 DockKind::SatelliteBeacon => 3,
                 _ => 1,
             };

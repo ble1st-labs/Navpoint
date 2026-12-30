@@ -175,6 +175,7 @@ pub(super) fn read_snapshot(
         asteroids,
         freight: crate::motion::FreightSnapshot::read_all(save)?,
         terminal_stock: crate::motion::StockSnapshot::read_all(save)?,
+        construction: crate::construction::BuildSiteSnapshot::read_all(save)?,
         installations: crate::installations::InstallationSnapshot::read_all(save)?,
         combat: crate::combat::CombatSnapshot::read(save)?,
         ordnance: crate::ordnance::OrdnanceSnapshot::read(save)?,
@@ -1064,6 +1065,16 @@ fn decode_command(
         u32::try_from(required(columns.slot_ordinal, "command container")?)
             .map_err(|_| PersistenceError::InvalidState("command container".to_string()))
     };
+    // The dock of a building site shares the ordinal column too.
+    let dock = || -> Result<u32> {
+        u32::try_from(required(columns.slot_ordinal, "command dock")?)
+            .map_err(|_| PersistenceError::InvalidState("command dock".to_string()))
+    };
+    let builder = || -> Result<u32> {
+        required(columns.definition.clone(), "command builder")?
+            .parse()
+            .map_err(|_| PersistenceError::InvalidState("command builder".to_string()))
+    };
     let module = |owner: &str, stable: Option<String>, kind: ModuleOwner| -> Result<ModuleRef> {
         let stable = required(stable, "command module")?;
         let local_id = match kind {
@@ -1218,6 +1229,22 @@ fn decode_command(
             partner_id: required(columns.target.clone(), "command partner")?,
         }),
         "uncouple" => Ok(CommandState::Uncouple { ship_id: ship()? }),
+        "order_build" => Ok(CommandState::OrderBuild {
+            ship_id: ship()?,
+            builder: builder()?,
+            product: required(columns.resource.clone(), "command product")?,
+        }),
+        "deliver_build_material" => Ok(CommandState::DeliverBuildMaterial {
+            ship_id: ship()?,
+            builder: builder()?,
+            slot: dock()?,
+            from_stock: required(columns.flag, "command flag")?,
+        }),
+        "cancel_build" => Ok(CommandState::CancelBuild {
+            ship_id: ship()?,
+            builder: builder()?,
+            slot: dock()?,
+        }),
         "hand_out_container" => Ok(CommandState::HandOutContainer {
             ship_id: ship()?,
             container: container()?,

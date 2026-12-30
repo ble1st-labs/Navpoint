@@ -1404,9 +1404,9 @@ pub(crate) const POLIER: ShipModel = ShipModel {
     projectors: &[
         Projector { position: Vec3::new(-13.0, -2.0, -100.0), facing: Vec3::new(1.0, 0.0, 0.0), radius: 1.6 },
         Projector { position: Vec3::new(13.0, -2.0, -100.0), facing: Vec3::new(-1.0, 0.0, 0.0), radius: 1.6 },
-        Projector { position: Vec3::new(-13.0, -2.0, -42.0), facing: Vec3::new(1.0, 0.0, 0.0), radius: 1.6 },
-        Projector { position: Vec3::new(13.0, -2.0, -42.0), facing: Vec3::new(-1.0, 0.0, 0.0), radius: 1.6 },
-        Projector { position: Vec3::new(0.0, -2.0, -32.0), facing: Vec3::new(0.0, 0.0, -1.0), radius: 1.6 },
+        Projector { position: Vec3::new(-13.0, 2.8, -42.0), facing: Vec3::new(1.0, 0.0, 0.0), radius: 1.4 },
+        Projector { position: Vec3::new(13.0, 2.8, -42.0), facing: Vec3::new(-1.0, 0.0, 0.0), radius: 1.4 },
+        Projector { position: Vec3::new(0.0, 4.6, -32.0), facing: Vec3::new(0.0, 0.0, -1.0), radius: 0.8 },
         Projector { position: Vec3::new(-18.0, 6.0, -68.0), facing: Vec3::new(0.0, 1.0, 0.0), radius: 1.4 },
         Projector { position: Vec3::new(18.0, 6.0, -68.0), facing: Vec3::new(0.0, 1.0, 0.0), radius: 1.4 },
         Projector { position: Vec3::new(-21.0, -10.0, -70.0), facing: Vec3::new(0.0, -1.0, 0.0), radius: 1.6 },

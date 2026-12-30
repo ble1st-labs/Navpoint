@@ -4,8 +4,12 @@ use bevy_ecs::prelude::*;
 use std::collections::VecDeque;
 
 use crate::cargo::{CargoError, CargoTransferDirection, CargoTransferReceipt, transfer_cargo};
+use crate::construction::{
+    BuildProduct, ConstructionError, MaterialSource, cancel_build, deliver_material, order_build,
+};
 use crate::coupling::{CouplingError, release_coupling, request_coupling};
 use crate::definitions::{CargoClassDefinition, ModuleDefinition, ModuleSlot};
+use crate::docking::DockKind;
 use crate::escape_pods::{EscapePodError, command_involves_ejected};
 use crate::fire_control::{TurretMode, set_turret_mode};
 use crate::modules::{ModuleError, ModuleInventory};
@@ -147,6 +151,25 @@ pub enum SimulationCommand {
         quantity: f32,
         direction: CargoTransferDirection,
     },
+    /// Order `product` from the builder of kind `builder` next to `ship`.
+    OrderBuild {
+        ship: Entity,
+        builder: DockKind,
+        product: BuildProduct,
+    },
+    /// Bring the goods the order in dock `slot` still misses.
+    DeliverBuildMaterial {
+        ship: Entity,
+        builder: DockKind,
+        slot: u8,
+        source: MaterialSource,
+    },
+    /// Give the order in dock `slot` up before building begins.
+    CancelBuild {
+        ship: Entity,
+        builder: DockKind,
+        slot: u8,
+    },
 }
 
 impl SimulationCommand {
@@ -223,6 +246,7 @@ pub enum CommandError {
     EscapePod(EscapePodError),
     Terminal(TerminalError),
     Coupling(CouplingError),
+    Construction(ConstructionError),
 }
 
 impl From<CargoError> for CommandError {
@@ -261,6 +285,12 @@ impl From<CouplingError> for CommandError {
     }
 }
 
+impl From<ConstructionError> for CommandError {
+    fn from(error: ConstructionError) -> Self {
+        Self::Construction(error)
+    }
+}
+
 impl From<EscapePodError> for CommandError {
     fn from(error: EscapePodError) -> Self {
         Self::EscapePod(error)
@@ -293,6 +323,13 @@ pub enum CommandSuccess {
     CouplingStarted,
     Uncoupled,
     ContainerTransferred(CargoTransferReceipt),
+    /// The dock that took the order.
+    BuildOrdered(u8),
+    /// `complete`: nothing is missing any more, building has begun.
+    BuildMaterialDelivered {
+        complete: bool,
+    },
+    BuildCancelled,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -719,6 +756,28 @@ pub fn execute_command(
             direction,
         } => transfer_container_cargo(world, ship, container, class, quantity, direction)
             .map(CommandSuccess::ContainerTransferred)
+            .map_err(CommandError::from),
+        SimulationCommand::OrderBuild {
+            ship,
+            builder,
+            product,
+        } => order_build(world, ship, builder, product)
+            .map(CommandSuccess::BuildOrdered)
+            .map_err(CommandError::from),
+        SimulationCommand::DeliverBuildMaterial {
+            ship,
+            builder,
+            slot,
+            source,
+        } => deliver_material(world, ship, builder, slot, source)
+            .map(|complete| CommandSuccess::BuildMaterialDelivered { complete })
+            .map_err(CommandError::from),
+        SimulationCommand::CancelBuild {
+            ship,
+            builder,
+            slot,
+        } => cancel_build(world, ship, builder, slot)
+            .map(|()| CommandSuccess::BuildCancelled)
             .map_err(CommandError::from),
     }
 }

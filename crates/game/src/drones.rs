@@ -22,14 +22,8 @@ const LEAD_SECONDS: f32 = 0.3;
 const COVER_SECONDS: f32 = 1.0;
 const FLIGHT_SECONDS: f32 = 3.0;
 const TOTAL_SECONDS: f32 = LEAD_SECONDS + COVER_SECONDS + FLIGHT_SECONDS;
-/// Half width, height and length of every drone model.
-const DRONE_HALF: Vec3 = Vec3::new(2.0, 1.0, 2.5);
 /// Width and height of the model of one leaf.
 const LEAF: Vec2 = Vec2::new(2.5, 3.0);
-/// Depth of the shaft behind a side hatch / a deck hatch
-/// (`scripts/blender/v3/ships/common.py`).
-const SHAFT_SIDE: f32 = 6.5;
-const SHAFT_TOP: f32 = 4.5;
 /// Free space between the hull and a hovering drone.
 const HOVER_GAP: f32 = 4.0;
 
@@ -81,14 +75,15 @@ fn face_rotation(out: Vec3) -> Quat {
     }
 }
 
-/// Extent of the opening in a face with normal `out` (`common.py::hatch_size`).
-fn opening(out: Vec3) -> Vec3 {
-    if out.x != 0.0 {
-        Vec3::new(0.0, 3.0, 5.0)
-    } else if out.y != 0.0 {
-        Vec3::new(5.0, 0.0, 5.0)
+/// Extent of the opening of `hatch` (`common.py::hatch_size`).
+fn opening(hatch: &DroneHatch) -> Vec3 {
+    let size = hatch.kind.hatch();
+    if hatch.out.x != 0.0 {
+        Vec3::new(0.0, size.y, size.x)
+    } else if hatch.out.y != 0.0 {
+        Vec3::new(size.x, 0.0, size.x)
     } else {
-        Vec3::new(5.0, 3.0, 0.0)
+        Vec3::new(size.x, size.y, 0.0)
     }
 }
 
@@ -96,7 +91,7 @@ fn opening(out: Vec3) -> Vec3 {
 /// slides away from the middle; where the hull has no room for that, it
 /// squeezes into the frame instead.
 fn leaf_transform(hatch: &DroneHatch, side: f32, open: f32) -> Transform {
-    let size = opening(hatch.out);
+    let size = opening(hatch);
     let half = 0.5 * size.dot(hatch.split.abs());
     let across = size.dot(hatch.out.cross(hatch.split).abs());
     let outward = hatch.split * side;
@@ -124,12 +119,8 @@ fn leaf_transform(hatch: &DroneHatch, side: f32, open: f32) -> Transform {
 /// Where the drone is at `flight` (`0` at the bottom of its shaft, `1`
 /// hovering).
 fn drone_position(hatch: &DroneHatch, flight: f32) -> Vec3 {
-    let half = DRONE_HALF.dot(hatch.out.abs());
-    let shaft = if hatch.out.y != 0.0 {
-        SHAFT_TOP
-    } else {
-        SHAFT_SIDE
-    };
+    let half = hatch.kind.half().dot(hatch.out.abs());
+    let shaft = hatch.kind.shaft(hatch.out.y != 0.0);
     let inside = hatch.at - hatch.out * (shaft - half - 0.3);
     let outside = hatch.at + hatch.out * (half + HOVER_GAP);
     inside.lerp(outside, flight)
@@ -303,7 +294,7 @@ mod tests {
     #[test]
     fn hidden_drones_start_inside_and_hover_clear_of_the_hull() {
         for hatch in SHIP_LAYOUTS.iter().flat_map(|ship| ship.drones) {
-            let half = DRONE_HALF.dot(hatch.out.abs());
+            let half = hatch.kind.half().dot(hatch.out.abs());
             let depth =
                 |flight: f32| (drone_position(hatch, flight) - hatch.at).dot(hatch.out) + half;
             assert!(depth(0.0) < 0.0, "nose still outside at {}", hatch.at);
@@ -314,7 +305,7 @@ mod tests {
     #[test]
     fn the_two_leaves_part_from_the_middle_and_free_the_mouth() {
         for hatch in SHIP_LAYOUTS.iter().flat_map(|ship| ship.drones) {
-            let half = 0.5 * opening(hatch.out).dot(hatch.split.abs());
+            let half = 0.5 * opening(hatch).dot(hatch.split.abs());
             for side in [-1.0, 1.0] {
                 let closed = leaf_transform(hatch, side, 0.0);
                 let open = leaf_transform(hatch, side, 1.0);

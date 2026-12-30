@@ -69,10 +69,15 @@ def corridor(spec, lod):
         # LOD2 has no shafts, only a dark tile on the face.
         near, far = at - out * (spec["depth"] - 0.5) if lod != "LOD2" else at + out * 0.8, at + out * 30.0
         return ([min(near[i], far[i]) - half[i] for i in range(3)], [max(near[i], far[i]) + half[i] for i in range(3)])
-    half = Vector((1.9, 0.9, 1.9)) if not out.x else Vector((0.9, 0.9, 1.9))
-    if out.y:
-        half = Vector((1.9, 0.0, 2.3))
-    near, far = at + out * 0.8, at + out * 9.0
+    if spec["kind"] == "carry":  # the large drone, 10 x 4.8 x 12
+        half = Vector((6.0 if out.x else 5.2, 2.6, 6.0 if out.z else 5.2))
+        reach = 16.0
+    else:
+        half = Vector((1.9, 0.9, 1.9)) if not out.x else Vector((0.9, 0.9, 1.9))
+        if out.y:
+            half = Vector((1.9, 0.0, 2.3))
+        reach = 9.0
+    near, far = at + out * 0.8, at + out * reach
     return ([min(near[i], far[i]) - (0 if out[i] else half[i]) for i in range(3)],
             [max(near[i], far[i]) + (0 if out[i] else half[i]) for i in range(3)])
 

@@ -15,6 +15,8 @@ pub(crate) enum DroneKind {
     Grab,
     Mine,
     Mend,
+    /// The large build drone with the carrier jaws.
+    Carry,
 }
 
 impl DroneKind {
@@ -24,6 +26,32 @@ impl DroneKind {
             Self::Grab => "drones/drone.v3.grab.lod0.glb",
             Self::Mine => "drones/drone.v3.mine.lod0.glb",
             Self::Mend => "drones/drone.v3.mend.lod0.glb",
+            Self::Carry => "drones/drone.v3.mend_heavy.lod0.glb",
+        }
+    }
+
+    /// Half width, height and length of the drone model.
+    pub(crate) const fn half(self) -> Vec3 {
+        match self {
+            Self::Carry => Vec3::new(5.0, 2.4, 6.0),
+            _ => Vec3::new(2.0, 1.0, 2.5),
+        }
+    }
+
+    /// Width and height of its hatch (`ships/common.py`).
+    pub(crate) const fn hatch(self) -> Vec2 {
+        match self {
+            Self::Carry => Vec2::new(12.0, 6.0),
+            _ => Vec2::new(5.0, 3.0),
+        }
+    }
+
+    /// Depth of its shaft behind a side hatch / a deck hatch.
+    pub(crate) const fn shaft(self, deck: bool) -> f32 {
+        match self {
+            Self::Carry => 14.0,
+            _ if deck => 4.5,
+            _ => 6.5,
         }
     }
 }

@@ -6,7 +6,8 @@ use bevy_math::Vec3;
 use crate::definitions::{LocalAabb, ModuleSize, ShipClassId};
 use crate::docking::Berth;
 use crate::station_layout::{
-    CellStyle, DockGate, Quay, StationEmitter, StationSpec, Terminal, TerminalCell, TurretMount,
+    BuildDock, BuildHatch, CellStyle, DeliveryBerth, DockGate, Quay, StationEmitter, StationSpec,
+    Terminal, TerminalCell, TurretMount,
 };
 
 pub(crate) static SALVAGE: StationSpec = StationSpec {
@@ -628,6 +629,8 @@ pub(crate) static SALVAGE: StationSpec = StationSpec {
             Vec3::new(44.0, -24.375, 46.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static TRADE: StationSpec = StationSpec {
@@ -1387,6 +1390,8 @@ pub(crate) static TRADE: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(-52.0, -34.0, 54.0), Vec3::new(-51.45, -5.0, 80.0)),
         LocalAabb::new(Vec3::new(51.45, -34.0, 54.0), Vec3::new(52.0, -5.0, 80.0)),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static REFINERY: StationSpec = StationSpec {
@@ -1988,6 +1993,8 @@ pub(crate) static REFINERY: StationSpec = StationSpec {
             Vec3::new(46.0, -51.875, 100.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static INDUSTRY: StationSpec = StationSpec {
@@ -2512,6 +2519,8 @@ pub(crate) static INDUSTRY: StationSpec = StationSpec {
             Vec3::new(59.5, -36.875, 66.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static DEPOT: StationSpec = StationSpec {
@@ -3012,6 +3021,8 @@ pub(crate) static DEPOT: StationSpec = StationSpec {
             Vec3::new(59.5, 14.625, 220.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static HABITAT: StationSpec = StationSpec {
@@ -3715,6 +3726,8 @@ pub(crate) static HABITAT: StationSpec = StationSpec {
             Vec3::new(62.0, -76.25, 40.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static GUARD: StationSpec = StationSpec {
@@ -4370,6 +4383,8 @@ pub(crate) static GUARD: StationSpec = StationSpec {
             Vec3::new(29.5, 14.625, 56.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static HEADQUARTERS: StationSpec = StationSpec {
@@ -5137,6 +5152,8 @@ pub(crate) static HEADQUARTERS: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(-29.5, -22.0, 34.0), Vec3::new(-28.95, 22.0, 60.0)),
         LocalAabb::new(Vec3::new(28.95, -22.0, 34.0), Vec3::new(29.5, 22.0, 60.0)),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static FARM: StationSpec = StationSpec {
@@ -5548,6 +5565,8 @@ pub(crate) static FARM: StationSpec = StationSpec {
             Vec3::new(59.5, -41.25, 58.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static OUTFITTER: StationSpec = StationSpec {
@@ -6283,6 +6302,8 @@ pub(crate) static OUTFITTER: StationSpec = StationSpec {
             Vec3::new(22.0, -9.375, 62.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static EXCHANGE: StationSpec = StationSpec {
@@ -6820,6 +6841,8 @@ pub(crate) static EXCHANGE: StationSpec = StationSpec {
             Vec3::new(74.5, 14.625, 66.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
@@ -7839,6 +7862,8 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
             Vec3::new(57.0, -21.875, 72.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static RESEARCH: StationSpec = StationSpec {
@@ -8178,6 +8203,8 @@ pub(crate) static RESEARCH: StationSpec = StationSpec {
             Vec3::new(29.5, -18.75, 46.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static PLATFORM_LIGHT: StationSpec = StationSpec {
@@ -8254,6 +8281,8 @@ pub(crate) static PLATFORM_LIGHT: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(-7.7, -8.6, 33.0), Vec3::new(7.7, -7.0, 34.0)),
         LocalAabb::new(Vec3::new(-7.0, -7.0, 8.0), Vec3::new(7.0, -6.45, 34.0)),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static PLATFORM_MEDIUM: StationSpec = StationSpec {
@@ -8381,6 +8410,8 @@ pub(crate) static PLATFORM_MEDIUM: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(-14.5, -25.0, -4.0), Vec3::new(-0.5, -24.45, 22.0)),
         LocalAabb::new(Vec3::new(0.5, -25.0, -4.0), Vec3::new(14.5, -24.45, 22.0)),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static PLATFORM_HEAVY: StationSpec = StationSpec {
@@ -8767,6 +8798,8 @@ pub(crate) static PLATFORM_HEAVY: StationSpec = StationSpec {
             Vec3::new(14.5, -6.875, 50.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static SATELLITE_RELAY: StationSpec = StationSpec {
@@ -8807,6 +8840,8 @@ pub(crate) static SATELLITE_RELAY: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(-1.5, -5.45, -1.5), Vec3::new(1.5, -4.7, 1.5)),
         LocalAabb::new(Vec3::new(-0.3, -7.0, -0.3), Vec3::new(0.3, -5.45, 0.3)),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static SATELLITE_SURVEY: StationSpec = StationSpec {
@@ -8860,6 +8895,8 @@ pub(crate) static SATELLITE_SURVEY: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(7.4, -6.2, -2.55), Vec3::new(8.4, -5.2, 1.5)),
         LocalAabb::new(Vec3::new(7.15, -6.45, -4.4), Vec3::new(8.65, -4.95, -2.3)),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static SATELLITE_BEACON: StationSpec = StationSpec {
@@ -8890,6 +8927,8 @@ pub(crate) static SATELLITE_BEACON: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(-4.0, -1.75, -0.2), Vec3::new(4.0, 1.75, 0.2)),
         LocalAabb::new(Vec3::new(-0.2, -1.75, -4.0), Vec3::new(0.2, 1.75, 4.0)),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static CHEMISTRY: StationSpec = StationSpec {
@@ -9566,6 +9605,8 @@ pub(crate) static CHEMISTRY: StationSpec = StationSpec {
             Vec3::new(48.5, -26.875, 56.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static ELECTRONICS: StationSpec = StationSpec {
@@ -10063,6 +10104,8 @@ pub(crate) static ELECTRONICS: StationSpec = StationSpec {
             Vec3::new(29.5, 14.625, 66.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static ARSENAL: StationSpec = StationSpec {
@@ -10830,6 +10873,8 @@ pub(crate) static ARSENAL: StationSpec = StationSpec {
             Vec3::new(29.5, -6.875, 128.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static MANUFACTORY: StationSpec = StationSpec {
@@ -11464,6 +11509,8 @@ pub(crate) static MANUFACTORY: StationSpec = StationSpec {
             Vec3::new(22.0, -31.875, 70.0),
         ),
     ],
+    docks: &[],
+    delivery: &[],
 };
 
 pub(crate) static SHIPYARD: StationSpec = StationSpec {
@@ -12091,5 +12138,287 @@ pub(crate) static SHIPYARD: StationSpec = StationSpec {
             Vec3::new(58.95, -133.0, -16.0),
             Vec3::new(59.5, -119.0, 10.0),
         ),
+    ],
+    docks: &[
+        BuildDock {
+            name: "Grossdock",
+            large: true,
+            centre: Vec3::new(0.0, 15.0, 171.0),
+            clear: LocalAabb::new(Vec3::new(-55.0, -30.0, -49.0), Vec3::new(55.0, 60.0, 391.0)),
+            out: Vec3::new(0.0, 0.0, 1.0),
+            exit: Vec3::new(0.0, 15.0, 600.0),
+            hatches: &[
+                BuildHatch {
+                    at: Vec3::new(-36.0, 44.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+                BuildHatch {
+                    at: Vec3::new(-18.0, 44.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: true,
+                },
+                BuildHatch {
+                    at: Vec3::new(0.0, 44.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+                BuildHatch {
+                    at: Vec3::new(18.0, 44.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: true,
+                },
+                BuildHatch {
+                    at: Vec3::new(36.0, 44.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+            ],
+            projectors: &[
+                StationEmitter {
+                    position: Vec3::new(55.8, 15.0, 12.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(-55.8, 15.0, 12.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(0.0, 60.8, 12.0),
+                    facing: Vec3::new(0.0, -1.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(0.0, -30.8, 12.0),
+                    facing: Vec3::new(0.0, 1.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(55.8, 15.0, 196.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(-55.8, 15.0, 196.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(0.0, 60.8, 196.0),
+                    facing: Vec3::new(0.0, -1.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(0.0, -30.8, 196.0),
+                    facing: Vec3::new(0.0, 1.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(55.8, 15.0, 384.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(-55.8, 15.0, 384.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(0.0, 60.8, 384.0),
+                    facing: Vec3::new(0.0, -1.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(0.0, -30.8, 384.0),
+                    facing: Vec3::new(0.0, 1.0, 0.0),
+                },
+            ],
+        },
+        BuildDock {
+            name: "Kleindock Steuerbord",
+            large: false,
+            centre: Vec3::new(46.0, -69.5, 51.0),
+            clear: LocalAabb::new(Vec3::new(6.0, -97.0, -49.0), Vec3::new(86.0, -42.0, 151.0)),
+            out: Vec3::new(0.0, 0.0, 1.0),
+            exit: Vec3::new(46.0, -69.5, 245.0),
+            hatches: &[
+                BuildHatch {
+                    at: Vec3::new(22.0, -56.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+                BuildHatch {
+                    at: Vec3::new(34.0, -56.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+                BuildHatch {
+                    at: Vec3::new(46.0, -56.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+                BuildHatch {
+                    at: Vec3::new(58.0, -56.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+                BuildHatch {
+                    at: Vec3::new(70.0, -56.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+            ],
+            projectors: &[
+                StationEmitter {
+                    position: Vec3::new(86.8, -69.5, 12.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(4.8, -69.5, 12.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(46.0, -97.8, 12.0),
+                    facing: Vec3::new(0.0, 1.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(86.8, -69.5, 144.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(4.8, -69.5, 144.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(46.0, -97.8, 144.0),
+                    facing: Vec3::new(0.0, 1.0, 0.0),
+                },
+            ],
+        },
+        BuildDock {
+            name: "Kleindock Backbord",
+            large: false,
+            centre: Vec3::new(-46.0, -69.5, 51.0),
+            clear: LocalAabb::new(
+                Vec3::new(-86.0, -97.0, -49.0),
+                Vec3::new(-6.0, -42.0, 151.0),
+            ),
+            out: Vec3::new(0.0, 0.0, 1.0),
+            exit: Vec3::new(-46.0, -69.5, 245.0),
+            hatches: &[
+                BuildHatch {
+                    at: Vec3::new(-22.0, -56.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+                BuildHatch {
+                    at: Vec3::new(-34.0, -56.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+                BuildHatch {
+                    at: Vec3::new(-46.0, -56.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+                BuildHatch {
+                    at: Vec3::new(-58.0, -56.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+                BuildHatch {
+                    at: Vec3::new(-70.0, -56.0, -50.0),
+                    out: Vec3::new(0.0, 0.0, 1.0),
+                    heavy: false,
+                },
+            ],
+            projectors: &[
+                StationEmitter {
+                    position: Vec3::new(-86.8, -69.5, 12.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(-4.8, -69.5, 12.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(-46.0, -97.8, 12.0),
+                    facing: Vec3::new(0.0, 1.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(-86.8, -69.5, 144.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(-4.8, -69.5, 144.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(-46.0, -97.8, 144.0),
+                    facing: Vec3::new(0.0, 1.0, 0.0),
+                },
+            ],
+        },
+    ],
+    delivery: &[
+        DeliveryBerth {
+            name: "Ausliefer A",
+            large: true,
+            centre: Vec3::new(115.0, 62.0, 178.0),
+            size: Vec3::new(86.0, 64.0, 400.0),
+            heading: Vec3::new(0.0, 0.0, 1.0),
+            projectors: &[
+                StationEmitter {
+                    position: Vec3::new(71.0, 62.0, 102.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(71.0, 62.0, 290.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+            ],
+        },
+        DeliveryBerth {
+            name: "Ausliefer B",
+            large: true,
+            centre: Vec3::new(-115.0, 62.0, 178.0),
+            size: Vec3::new(86.0, 64.0, 400.0),
+            heading: Vec3::new(0.0, 0.0, 1.0),
+            projectors: &[
+                StationEmitter {
+                    position: Vec3::new(-71.0, 62.0, 102.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(-71.0, 62.0, 290.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+            ],
+        },
+        DeliveryBerth {
+            name: "Ausliefer C",
+            large: false,
+            centre: Vec3::new(138.0, -70.0, 66.0),
+            size: Vec3::new(62.0, 36.0, 172.0),
+            heading: Vec3::new(0.0, 0.0, 1.0),
+            projectors: &[
+                StationEmitter {
+                    position: Vec3::new(104.4, -70.0, 12.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(104.4, -70.0, 144.0),
+                    facing: Vec3::new(1.0, 0.0, 0.0),
+                },
+            ],
+        },
+        DeliveryBerth {
+            name: "Ausliefer D",
+            large: false,
+            centre: Vec3::new(-138.0, -70.0, 66.0),
+            size: Vec3::new(62.0, 36.0, 172.0),
+            heading: Vec3::new(0.0, 0.0, 1.0),
+            projectors: &[
+                StationEmitter {
+                    position: Vec3::new(-104.4, -70.0, 12.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+                StationEmitter {
+                    position: Vec3::new(-104.4, -70.0, 144.0),
+                    facing: Vec3::new(-1.0, 0.0, 0.0),
+                },
+            ],
+        },
     ],
 };

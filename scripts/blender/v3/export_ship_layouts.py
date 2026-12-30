@@ -145,9 +145,9 @@ def overlaps(triangle, low, high):
     return True
 
 
-def hatch_size(out):
+def hatch_size(out, kind):
     """Extent of the closed leaves over a face with normal ``out``."""
-    width, height = common.HATCH
+    width, height = common.HATCH_CARRY if kind == "carry" else common.HATCH
     if out[0]:
         return [0.25, height, width]
     if out[2]:
@@ -155,11 +155,11 @@ def hatch_size(out):
     return [width, 0.25, width]
 
 
-def leaf_has_room(mesh, at, out, axis, sign):
+def leaf_has_room(mesh, at, out, kind, axis, sign):
     """Whether the leaf on side ``sign`` of ``axis`` can slide off the opening:
     nothing in the way and hull underneath."""
     normal = next(i for i in range(3) if out[i])
-    size = hatch_size(out)
+    size = hatch_size(out, kind)
     half = size[axis] / 2
     size[axis] = half
     centre = [at[i] + out[i] * 0.45 for i in range(3)]
@@ -182,13 +182,13 @@ def leaf_has_room(mesh, at, out, axis, sign):
     return support >= 10  # of 25 samples
 
 
-def leaf_parting(mesh, at, out):
+def leaf_parting(mesh, at, out, kind):
     """Axis the two leaves part along and whether they have to squeeze into the
     frame.  Sideways first (deck hatches: across the ship), else the other
     axis of the face."""
     axes = {0: (2, 1), 1: (0, 2), 2: (0, 1)}[next(i for i in range(3) if out[i])]
     for axis in axes:
-        if all(leaf_has_room(mesh, at, out, axis, sign) for sign in (-1, 1)):
+        if all(leaf_has_room(mesh, at, out, kind, axis, sign) for sign in (-1, 1)):
             return tuple(int(i == axis) for i in range(3)), False
     return tuple(int(i == axes[0]) for i in range(3)), True
 
@@ -467,7 +467,7 @@ def layout_entry(ship):
     for spec in layout.get("drones", ()):
         if mesh is None:
             mesh = triangles(RUNTIME / ship["folder"] / f"{ship['id']}.lod0.glb")
-        split, squeeze = leaf_parting(mesh, spec["at"], spec["out"])
+        split, squeeze = leaf_parting(mesh, spec["at"], spec["out"], spec["kind"])
         hatches.append(f"DroneHatch {{ kind: DroneKind::{spec['kind'].title()}, at: {vec3(spec['at'])}, "
                        f"out: {vec3(spec['out'])}, split: {vec3(split)}, squeeze: {str(squeeze).lower()} }}")
     projectors = [f"Projector {{ position: {vec3(p['at'])}, facing: {vec3(p['facing'])}, "

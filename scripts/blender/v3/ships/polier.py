@@ -1,8 +1,9 @@
 """Polier (260 u, class XL): construction ship for stations, platforms and
 satellites.  A forked bow of two pointed booms frames the open work slip, two
 raked portal cranes span it, and the long flat hull behind carries girders on
-deck, eight large containers in its flanks and the build drones (the repair
-drone of the build animation, ``drone.v3.mend``)."""
+deck, eight large containers in its flanks and the build drones: sixteen small
+ones (``drone.v3.mend``) and two large ones (``drone.v3.mend_heavy``) whose
+hatches open in the bulkhead at the end of the slip."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.39.polier"
@@ -20,6 +21,8 @@ BERTH_X, BERTH_Y = HALF - 3.8, -5.2  # 2 u proud of the flank
 # Four drone bays of four hatches: in the two inner boom faces, open to the
 # slip, and above the containers in the two hull flanks.
 SLIP_BAY_Z, SLIP_BAY_Y = (-88.0, -77.5, -67.0, -56.5), -2.0
+# The two large hatches in the bulkhead, facing into the slip.
+BULKHEAD, HEAVY_X, HEAVY_Y = -32.0, 6.9, -2.0
 FLANK_BAY_Z, FLANK_BAY_Y = (30.0, 40.5, 51.0, 61.5), 4.6
 GANTRY_Z = (-84.0, -50.0)
 
@@ -35,9 +38,10 @@ LAYOUT = {
     "turrets": [(0.0, TOP, -11.0), (0.0, TOP, 106.0)],
     "projectors": (
         # Into the work slip: inner boom faces and the bulkhead behind it.
-        [{"at": (side * SLIP, -2.0, z), "facing": (-side, 0, 0), "radius": 1.6}
-         for z in (-100.0, -42.0) for side in (-1, 1)]
-        + [{"at": (0.0, -2.0, -32.0), "facing": (0, 0, -1), "radius": 1.6}]
+        [{"at": (side * SLIP, -2.0, -100.0), "facing": (-side, 0, 0), "radius": 1.6} for side in (-1, 1)]
+        # Above the way of the large drones.
+        + [{"at": (side * SLIP, 2.8, -42.0), "facing": (-side, 0, 0), "radius": 1.4} for side in (-1, 1)]
+        + [{"at": (0.0, 4.6, BULKHEAD), "facing": (0, 0, -1), "radius": 0.8}]
         + [{"at": (side * 18.0, BOOM_TOP, -68.0), "facing": (0, 1, 0), "radius": 1.4} for side in (-1, 1)]
         + [{"at": (side * 21.0, BOOM_LOW, -70.0), "facing": (0, -1, 0), "radius": 1.6} for side in (-1, 1)]
         + [{"at": (side * HALF, -3.0, -86.0), "facing": (side, 0, 0), "radius": 1.4} for side in (-1, 1)]
@@ -51,6 +55,7 @@ LAYOUT = {
          for side in (-1, 1) for z in SLIP_BAY_Z]
         + [{"kind": "mend", "at": (side * HALF, FLANK_BAY_Y, z), "out": (side, 0, 0)}
            for side in (-1, 1) for z in FLANK_BAY_Z]
+        + [{"kind": "carry", "at": (side * HEAVY_X, HEAVY_Y, BULKHEAD), "out": (0, 0, -1)} for side in (-1, 1)]
     ),
     "containers": [{"centre": (side * BERTH_X, BERTH_Y, z), "size": LARGE_BOX, "out": (side, 0, 0),
                     "face": side * HALF} for side in (-1, 1) for z in BERTH_Z],
@@ -155,10 +160,6 @@ def build(s):
 
     for side in (-1, 1):
         girders(s, side)
-        # Workshop gate in the bulkhead at the end of the slip.
-        s.box("SlipGate", (side * 6.8, -2.0, -32.05), (7.6, 9.6, 0.2), "dark")
-        if not far:
-            s.box("SlipGatePost", (side * 10.9, -2.0, -32.1), (0.6, 10.2, 0.3), "accent")
         # Hazard edge of the slip and the crane rails beside it.
         s.box("SlipEdge", (side * 15.6, BOOM_TOP + 0.06, -68.0), (0.8, 0.12, 70.0), "accent")
         if not far:

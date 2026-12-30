@@ -501,7 +501,7 @@ Die neuen Rümpfe verdecken anders; nach dem Umbau wird neu gemessen. Die Satell
 
 ### 11.6 Werft: Baudocks
 
-Stand: nur Modell (`scripts/blender/v3/stations/shipyard.py`). Die Station ist in Endmaßen geschrieben (`"final": True`, kein Aufblähen, keine Stromlinienform). Im Modell liegt kein Schiff; den Rohbau, die Drohnen und die Klappenflügel zeichnet später das Spiel.
+Modell: `scripts/blender/v3/stations/shipyard.py`, Spielregeln in §11.7. Die Station ist in Endmaßen geschrieben (`"final": True`, kein Aufblähen, keine Stromlinienform). Im Modell liegt kein Schiff; den Rohbau, die Drohnen und die Klappenflügel zeichnet später das Spiel.
 
 ```text
  von vorn (-Z)                               von der Seite (+X)
@@ -559,9 +559,29 @@ Kleine Baudrohne ist `drone.v3.mend` (`4 × 2 × 5`), große `drone.v3.mend_heav
 | A, B | jedes Schiff bis Horst | `(±115, 62, 178)` | `86 × 64 × 400` | `(±71, 62, 102)`, `(±71, 62, 290)` |
 | C, D | bis Amboss | `(±138, −70, 66)` | `62 × 36 × 172` | `(±104,4, −70, 12)`, `(±104,4, −70, 144)` |
 
-Weg dorthin: aus dem Dock zum Ausfahrpunkt, quer zum Platz, dann in `z` hinein (C/D: bei `z = 245` quer auf `y = −70`; A/B: bei `z = 600` quer auf `(±115, 62)`). Docks, Plätze und diese Wege stehen in `LAYOUT["reserve"]`; der Bau bricht ab, wenn Modell oder Trefferboxen hineinragen. Ist kein passender Platz frei, soll das Schiff im Baudock bleiben (noch keine Spielregel).
+Weg dorthin: aus dem Dock zum Ausfahrpunkt, quer zum Platz, dann in `z` hinein (C/D: bei `z = 245` quer auf `y = −70`; A/B: bei `z = 600` quer auf `(±115, 62)`). Docks, Plätze und diese Wege stehen in `LAYOUT["reserve"]`; der Bau bricht ab, wenn Modell oder Trefferboxen hineinragen. Das Überführen auf einen Platz ist noch keine Spielregel; ein fertiges Schiff bleibt im Baudock.
 
-Für das Einbinden in die Simulation fehlt: `station_data.rs` neu erzeugen, Docks, Klappen und Auslieferungsplätze exportieren (der Exporter übergeht `docks`, `delivery` und `drones`) und die Modellmaße im Modellviewer nachziehen.
+`export_station_layouts.py` schreibt Docks, Klappen (`heavy` = große Drohne), Projektoren und Auslieferungsplätze nach `station_data.rs` (`StationSpec::docks`, `::delivery`). Die Modellmaße im Modellviewer sind noch nicht nachgezogen.
+
+### 11.7 Bauen im Spiel
+
+Regeln in `crates/simulation/src/construction.rs`; Materialbedarf und Bauzeit in [Schiffswerte](ship-stats.md), „Baukosten“. Bedienung, Halte- und Überführungsstrahlen, Drohnen und Bauanimation im Sektor und das Übernehmen fertiger Schiffe fehlen noch.
+
+| Erbauer | baut | Docks |
+|---|---|---|
+| Werft (Station) | Schiffe | Großdock ab Klasse L, die zwei Kleindocks S und M |
+| Amboss | Schiffe der Klasse S, Plattformen, Satelliten | 1: Deckbucht, 5 Reparaturklappen (`(±29, −6, −33)`, `(±29, −6, −22)`, `(−29, −6, 12)`) |
+| Polier | Stationen, Plattformen, Satelliten | 1: Werftschlitz, 3 kleine Klappen (`(±13, −2, −88)`, `(−13, −2, −77,5)`) und 2 große im Schott (`(±6,9, −2, −32)`) |
+
+Amboss und Polier sind `DockKind`s ohne Stationsmodul; ihre Docks stehen von Hand in `docking.rs`, ein Test hält die Klappen am Modell. Den Polier stellt noch kein Sektor auf.
+
+**Befehle** (`SimulationCommand`; Reichweite jeweils `300 u` zur Hülle des nächsten Erbauers dieser Art):
+
+- `OrderBuild`: belegt ein freies passendes Dock. Eine Station bekommt sofort ihren festen Bauplatz: mit `60 u` Abstand vor dem Bug des Erbauers, sonst an Steuerbord, Backbord oder achtern, frei von Stationen, anderen Bauplätzen, Asteroiden, Toren und den drei Prototyp-Stationen. Eine zweite Station mit Terminal derselben Art im Sektor wird abgelehnt (Bestand und Zellen werden je Sektor und Art geführt); Satelliten gehen mehrfach.
+- `DeliverBuildMaterial`: bringt aus der Schiffsfracht oder aus dem Terminalbestand des Erbauers, was fehlt und da ist, in beliebig vielen Teilen. Ist alles da, beginnt der Bau.
+- `CancelBuild`: nur vor Baubeginn; Geliefertes kommt vollständig in die Schiffsfracht zurück, ohne Platz bleibt der Auftrag stehen.
+
+Eine Ablehnung ändert nichts. Der Bau läuft in allen Sektoren weiter (Schritt 6). Eine fertige Station steht als Installation an ihrem Platz und hat ein Dock in allen Schiffen; ein fertiges Schiff bleibt im Dock und belegt es. Während der Amboss ein Schiff baut, nimmt seine Bucht niemanden auf, und solange ein Schiff sie benutzt, nimmt er keinen Schiffsauftrag an. Bauplätze und wartende Befehle stehen im Spielstand.
 
 ## 12. Frachtterminals
 
