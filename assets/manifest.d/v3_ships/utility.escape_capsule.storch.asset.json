@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/escape_capsules/utility.escape_capsule.storch.blend",
-    "sha256": "2fb3e620c5db9dc4a16aff66d4239917d5b5f6ad862b5645133ee4abfb993155"
+    "sha256": "2ba3bf93bdd6d437129198318eb52e108639f42626d61294aac9ce1d69d48023"
   },
   "simulation_refs": [],
   "license": {
@@ -15,56 +15,56 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 367,
+      "triangles": 276,
       "materials": [
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -5.599999904632568,
-          -1.8999998569488525,
-          -3.5999999046325684
+          -2.0999999046325684,
+          -2.0809526443481445,
+          -2.4000000953674316
         ],
         "max": [
-          5.78000020980835,
-          1.700000286102295,
-          3.7800002098083496
+          2.0999999046325684,
+          1.7899999618530273,
+          2.1999998092651367
         ]
       }
     },
     "LOD1": {
-      "triangles": 279,
+      "triangles": 212,
       "materials": [
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -5.599999904632568,
-          -1.8999998569488525,
-          -3.5999999046325684
+          -2.0999999046325684,
+          -2.0809526443481445,
+          -2.4000000953674316
         ],
         "max": [
-          5.78000020980835,
-          1.700000286102295,
-          3.7800002098083496
+          2.0999999046325684,
+          1.7899999618530273,
+          2.1999998092651367
         ]
       }
     },
     "LOD2": {
-      "triangles": 74,
+      "triangles": 86,
       "materials": [
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -5.599999904632568,
-          -1.8999998569488525,
-          -3.5999999046325684
+          -2.0999999046325684,
+          -2.0809526443481445,
+          -2.4000000953674316
         ],
         "max": [
-          5.599999904632568,
-          1.5,
-          3.75
+          2.0999999046325684,
+          1.6999998092651367,
+          2.1999998092651367
         ]
       }
     }
@@ -72,41 +72,41 @@
   "outputs": [
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.storch.lod0.glb",
-      "bytes": 55012,
-      "sha256": "3b07986122932698497a5e91f5161a8066634f6c7a881dd6ff08b8de46ccba68"
+      "bytes": 42448,
+      "sha256": "850b850e9d9d5b7b7da4e32bde5ba0710f31544dd98528f152539d22158bcb92"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.storch.lod1.glb",
-      "bytes": 42864,
-      "sha256": "3de05bdcf17b53b068c841b2880c5ac5ee34d2b0dab1e97b981a9c25be9ca451"
+      "bytes": 33616,
+      "sha256": "84e0e2f44bb45322427b80c65d3b6211c282d279dd467bb88d6521bf3027ef92"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.storch.lod2.glb",
-      "bytes": 14536,
-      "sha256": "0dfa49b071564ae3926bc71390cc80a72a571de4109c5f4b16730836bb1f3736"
+      "bytes": 16224,
+      "sha256": "c486ab94080e88058676e320617c7a82bed122825707c3e6a019d9da2b881bf5"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.storch_collision.glb",
-      "bytes": 1588,
-      "sha256": "8e52daead900d34d18d5894841534fb536c319eb556bbde3751b84e988717973"
+      "bytes": 1592,
+      "sha256": "f8747cb888df9ec22e861b21ec887146ce7740e869dd1d65a5999516a981e8a9"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.storch.three_quarter.png",
-      "sha256": "38400d72a31b9c71252edab990b7d4d9963a2eda240702a9789117dc26e3cc2a"
+      "sha256": "e8e93de62b02f7e9c894bac510b997d872c18897e06684f472944b20cc2ffd0a"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.storch.chase.png",
-      "sha256": "30e8b3181ff5828220ce90a768a8ac23cfc2c6fddef2ce2a24c905d30751ae93"
+      "sha256": "0beb5184a45374b8d96ac22a0d8858119d6f1d59474bdab56023703b15b192d1"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.storch.top.png",
-      "sha256": "19a5b72e9b312176c430f322e3fde935183ca9741668cf8287e56b0173dabecc"
+      "sha256": "916255344d6fc435122e41a72da6b36f55c7889e344acd78a66a33f21847e4a6"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.storch.side.png",
-      "sha256": "0e91c68d1d0f9a617af85867ac2d57d0aa2b24b7569ce4d747c0c3511b7a9fd8"
+      "sha256": "af0572aea933c61081d9aac6dd3f8a3b6dbdec43213ee2db6a64419d28f109cc"
     }
   ],
   "verification": {

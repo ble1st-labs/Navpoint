@@ -1,6 +1,6 @@
 """Habicht (31 u): patrol boat.  Two gun booms reach forward beside a deep
 central hull, broad cranked wings and a long tail with twin fins.  The forward
-cabin with the cockpit is the escape capsule for four, the container sits
+cockpit canopy is the escape capsule for four, the container sits
 behind it in the belly."""
 from __future__ import annotations
 
@@ -28,10 +28,9 @@ LAYOUT = {
     "ground": -3.1,
     "containers": [{"centre": BERTH, "size": (4.0, 3.6, 8.0), "out": (0, -1, 0), "face": BELLY}],
     "cockpit": {
-        "profile": [(-15.5, 0.15), (-1.1, 0.15), (-1.1, 7.0), (-15.5, 7.0)],
-        "half": 4.0, "at": (0.0, 2.0, -6.6), "size": 0.55,
-        "nozzles": [(-2.0, 0.0, -3.0), (2.0, 0.0, -3.0)],
-        "brakes": [(-2.4, 0.0, -8.0), (2.4, 0.0, -8.0)],
+        "at": (0.0, 2.6, -6.4), "size": 0.5,
+        "nozzles": [(-0.65, 1.0, -6.0), (0.65, 1.0, -6.0)],
+        "brakes": [(-1.25, 1.9, -6.4), (1.25, 1.9, -6.4)],
     },
 }
 

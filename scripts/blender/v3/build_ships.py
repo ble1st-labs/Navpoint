@@ -757,14 +757,14 @@ def cockpit_of(stem: str):
 COCKPITS = {f"capsule_{stem}": stem for stem in SHIP_MODULES if cockpit_of(stem)}
 
 
-def split_cockpit(ship: Ship, spec, keep: str):
+def split_cockpit(ship: Ship, spec, keep: str, containers):
     """Keep the hull or the cockpit of a finished module; the latter moves to
     its own origin and gets its jets and a box collision."""
     from ships import common
 
     for lod in LODS:
         ship.lod = lod
-        common.split(ship, spec, keep)
+        common.split(ship, spec, keep, containers)
         if keep == "cockpit":
             common.cockpit_jets(ship, spec)
     if keep != "cockpit":
@@ -980,7 +980,8 @@ def build(key: str, previews=True):
         check_module(ship, stem)
         spec = cockpit_of(stem)
         if spec:
-            split_cockpit(ship, spec, "cockpit" if key in COCKPITS else "hull")
+            split_cockpit(ship, spec, "cockpit" if key in COCKPITS else "hull",
+                          importlib.import_module(f"ships.{stem}").LAYOUT.get("containers", ()))
 
     folder = ROOT / "assets"
     source = folder / "blender" / group / f"{asset_id}.blend"

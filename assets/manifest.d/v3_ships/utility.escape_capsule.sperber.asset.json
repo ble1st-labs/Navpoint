@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/escape_capsules/utility.escape_capsule.sperber.blend",
-    "sha256": "92adb8803d7c372d7a850e11f27e55868314ee96fb7111c0d94d17e5b3d04397"
+    "sha256": "8da9885f1d445c3a4dd972963b2a34ab035d336aab9f25a702c845604f691576"
   },
   "simulation_refs": [],
   "license": {
@@ -15,56 +15,56 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 318,
+      "triangles": 308,
       "materials": [
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -2.2300000190734863,
-          -1.5299999713897705,
-          -5.429999351501465
+          -1.0499999523162842,
+          -1.6476190090179443,
+          -4.199999809265137
         ],
         "max": [
-          2.2300000190734863,
+          1.0499999523162842,
           1.8999998569488525,
-          5.029999732971191
+          4.400000095367432
         ]
       }
     },
     "LOD1": {
-      "triangles": 254,
+      "triangles": 244,
       "materials": [
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -2.2300000190734863,
-          -1.5299999713897705,
-          -5.429999351501465
+          -1.0499999523162842,
+          -1.6476190090179443,
+          -4.199999809265137
         ],
         "max": [
-          2.2300000190734863,
+          1.0499999523162842,
           1.8999998569488525,
-          5.029999732971191
+          4.400000095367432
         ]
       }
     },
     "LOD2": {
-      "triangles": 128,
+      "triangles": 144,
       "materials": [
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -2.200000047683716,
-          -1.5,
-          -5.399999618530273
+          -1.0499999523162842,
+          -1.6476190090179443,
+          -4.199999809265137
         ],
         "max": [
-          2.200000047683716,
+          1.0499999523162842,
           1.8999998569488525,
-          5.0
+          4.400000095367432
         ]
       }
     }
@@ -72,41 +72,41 @@
   "outputs": [
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.sperber.lod0.glb",
-      "bytes": 48244,
-      "sha256": "32a0f8c31624fda9c41ed70d303e939fb3151279c2fad327d6fe7ca301fa7567"
+      "bytes": 46864,
+      "sha256": "6e8c06abc40831d139eeba6dae6f31a0518c9c8eee1643ac5bea9cae1e61cf1d"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.sperber.lod1.glb",
-      "bytes": 39408,
-      "sha256": "a315a282f9a2fc110e1bbdc2c34b664ac64dd52602aa590b588ea2ba03165c34"
+      "bytes": 38028,
+      "sha256": "917399032a0d13af13d879559cf5bdca069b42f924a1966c8e0cda6b642a21b7"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.sperber.lod2.glb",
-      "bytes": 21988,
-      "sha256": "b9e4f2488235a73cb64242a79780e6e4d724284f4b4c034d0dc1eb106e63c47c"
+      "bytes": 24228,
+      "sha256": "5c55038f795d551c9407453b89cc0fa5c00af726c3335bdf9d0af6a851753d9b"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.sperber_collision.glb",
-      "bytes": 1592,
-      "sha256": "c33fe7a4cd0e9753e0506990bfeae8d9b63947e8c553ac7c0732e6480cc0bdc5"
+      "bytes": 1588,
+      "sha256": "be6b4194e9799dcfa12ffb38ea4100b7da458ede305260d5fbddd520715aeda6"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.sperber.three_quarter.png",
-      "sha256": "ed6af468901cf9f5276e088be630734acae0a2c4cfea40084cdafff04a160566"
+      "sha256": "4f15421d86a15c2e7304b61cfd2d33b60ee3eaedcd43020d9eb35350a0246abd"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.sperber.chase.png",
-      "sha256": "f2c8d00d4d9f0ecdc4d658b970a35388ddbe963673fe2862e2b7b1db5e2d0c88"
+      "sha256": "7b0a9a171698b236b3dcf90d020db2fc9e6eb4b98edac64ae5f7939e7c944e58"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.sperber.top.png",
-      "sha256": "cfe784de8072bdd1c1226990429fef22d55b47dfd24af4424472652e347e9bcd"
+      "sha256": "cef0dfe8a6fd477aa6ad9d717a2ef388c18b76ef86ead5c2b535ea3bfa1d3764"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.sperber.side.png",
-      "sha256": "4d4bcdc34135b7e70cf9c242346ffd632061ef8a2526061eb02538f16f4cd9f2"
+      "sha256": "9b3c9f4ca5b76377b59f2efe23263bd2262a09ad34aa56a7292e2d13d1e8862e"
     }
   ],
   "verification": {

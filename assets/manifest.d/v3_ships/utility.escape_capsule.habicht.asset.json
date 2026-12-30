@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/escape_capsules/utility.escape_capsule.habicht.blend",
-    "sha256": "97d6bd44f429571c8ddaf7953e55aa0713304852949b3b427f82986529edcc98"
+    "sha256": "604af61d57d55845684ba1874d1bc651bbd851eb596dd9d7562c6023ce11b986"
   },
   "simulation_refs": [],
   "license": {
@@ -15,58 +15,56 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 334,
-      "materials": [
-        "NP3_Hull",
-        "NP3_Window"
-      ],
-      "bounds": {
-        "min": [
-          -3.9600000381469727,
-          -2.1500000953674316,
-          -8.233333587646484
-        ],
-        "max": [
-          3.9600000381469727,
-          2.3499999046325684,
-          5.529999732971191
-        ]
-      }
-    },
-    "LOD1": {
-      "triangles": 270,
-      "materials": [
-        "NP3_Hull",
-        "NP3_Window"
-      ],
-      "bounds": {
-        "min": [
-          -3.9600000381469727,
-          -2.1500000953674316,
-          -8.233333587646484
-        ],
-        "max": [
-          3.9600000381469727,
-          2.3499999046325684,
-          5.529999732971191
-        ]
-      }
-    },
-    "LOD2": {
-      "triangles": 108,
+      "triangles": 276,
       "materials": [
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -3.9000000953674316,
-          -2.1500000953674316,
-          -8.259090423583984
+          -1.5,
+          -1.899999976158142,
+          -2.999999523162842
         ],
         "max": [
-          3.9000000953674316,
-          2.1999998092651367,
-          5.5
+          1.5,
+          1.690000057220459,
+          2.6000001430511475
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 212,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.5,
+          -1.899999976158142,
+          -2.999999523162842
+        ],
+        "max": [
+          1.5,
+          1.690000057220459,
+          2.6000001430511475
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 112,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.5,
+          -1.899999976158142,
+          -2.999999523162842
+        ],
+        "max": [
+          1.5,
+          1.5999999046325684,
+          2.6000001430511475
         ]
       }
     }
@@ -74,41 +72,41 @@
   "outputs": [
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.habicht.lod0.glb",
-      "bytes": 51324,
-      "sha256": "c8c815a9b6e419e0f0abbeea66c8a0af9e45bbd8620591e174876b68966c80a1"
+      "bytes": 42416,
+      "sha256": "117b230350f5e4a5c468fc788f4563ecefa85a1f8c0b2d2f9d37e20b1bc91471"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.habicht.lod1.glb",
-      "bytes": 42488,
-      "sha256": "30952d0ac44e0efb03b33412daae770d0a82bf725c13df4a6b8618e80432d360"
+      "bytes": 33584,
+      "sha256": "5868dedc274d905f4f7186774d4b9e4e61ef24aba8e38d71b34f5ee65b93dfe1"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.habicht.lod2.glb",
-      "bytes": 19244,
-      "sha256": "d4bbd72df61de5573d6d660b77cf556f2e02322bae1ef6942ee55224975290e4"
+      "bytes": 19780,
+      "sha256": "d55d7243c37c334c4244cbaefe539c3241d323e8699319e02e6f588b7ea99235"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.habicht_collision.glb",
-      "bytes": 1592,
-      "sha256": "bac1c7e6515a9680bf933e5108ab3568a0debf05f2b37f50a9d760c48a1fe219"
+      "bytes": 1560,
+      "sha256": "8020d013246002d8bc41e0f4887c6936aa6e02f155605c8df73bed63ccd87920"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.habicht.three_quarter.png",
-      "sha256": "8e60b847d04842777776d71d58f0477a884a37b08a1a2d7e8fc18fe0153e214f"
+      "sha256": "a6b229622692e700e05f404b52a3b811ee43a6c66555bfbddd2bae9f21ebb68f"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.habicht.chase.png",
-      "sha256": "3b8f46a53c18c7144f75434f90d489c93fd70a5a20ae53787a79fb72b8befe72"
+      "sha256": "4eba607938daceca806a35e88efe3dd54dcc27b71706c74a31adba68694518a9"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.habicht.top.png",
-      "sha256": "ffbe8d406e17fc2583df5d20dab5e17349b7ba72fcdf06e15a2208f621a18b93"
+      "sha256": "bc00f74fdbe42c3e167da9af2d6e69258b3f0baced71b69c20ca65bd584f6d72"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.habicht.side.png",
-      "sha256": "05b6b721057e4035d49a92e027156bd91430bc894239a551e16ff2a7f957a342"
+      "sha256": "6aaba061031875e5451e739ebadbb15ec5f29bd746bd20ffc259dfe31cbb7fad"
     }
   ],
   "verification": {

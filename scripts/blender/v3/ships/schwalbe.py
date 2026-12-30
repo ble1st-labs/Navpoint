@@ -1,5 +1,5 @@
 """Schwalbe (31 u): shuttle with a roomy cabin, sickle wings, two slim engines
-and a forked tail.  The forward cabin with the cockpit is the escape capsule for
+and a forked tail.  The cockpit canopy is the escape capsule for
 seven; container and turret sit behind it."""
 from __future__ import annotations
 
@@ -26,10 +26,9 @@ LAYOUT = {
     "ground": -3.1,
     "containers": [{"centre": BERTH, "size": (4.0, 3.6, 8.0), "out": (0, -1, 0), "face": BELLY}],
     "cockpit": {
-        "profile": [(-15.0, 0.25), (1.2, 0.25), (1.2, 6.0), (-15.0, 6.0)],
-        "half": 4.5, "at": (0.0, 1.8, -6.0), "size": 0.55,
-        "nozzles": [(-2.2, 0.1, -1.0), (2.2, 0.1, -1.0)],
-        "brakes": [(-2.6, 0.1, -7.0), (2.6, 0.1, -7.0)],
+        "at": (0.0, 2.0, -9.6), "size": 0.55,
+        "nozzles": [(-0.7, 1.0, -9.0), (0.7, 1.0, -9.0)],
+        "brakes": [(-1.4, 1.9, -9.2), (1.4, 1.9, -9.2)],
     },
 }
 

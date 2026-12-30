@@ -12,7 +12,7 @@
 - **Platz für Innereien:** Neben Buchten und Mulden bleibt Rumpfvolumen für Reaktor, Tanks und Decks.
 - **Ab Klasse M** wird außen am Dockarm angedockt.
 - **Projektoren:** Jedes Schiff hat mindestens einen Traktorstrahl. Die Modelle der 19 neuen Schiffe tragen bündige Fassungen in alle sechs Richtungen (oben, unten, beide Seiten, Bug, Heck), sichtbar in LOD0 und LOD1; sie öffnen sich noch nicht. Die Positionen des Kompass stammen aus `assets/container_rigs.json`.
-- **Cockpit als Rettungskapsel:** Bei Kompass, Depesche, Sperber, Hornisse, Maulwurf, Schwalbe, Storch und Habicht ist die Cockpitsektion die Kapsel. `LAYOUT["cockpit"]` beschreibt sie als Seitenprofil `(z, y)` mit halber Breite, Ursprung und Düsen; der Bau schneidet sie aus dem fertigen Rumpf und erzeugt `utility.escape_capsule.<modul>` (`--ship <modul>` baut beide, `--ship capsule_<modul>` nur die Kapsel). Angedockt ergeben beide Teile das unveränderte Schiff. Die Schnittflächen sind dunkle Schotts, die angedockt im jeweils anderen Teil liegen.
+- **Cockpit als Rettungskapsel:** Bei Kompass, Depesche, Sperber, Hornisse, Maulwurf, Schwalbe, Storch und Habicht ist die Kanzel die Kapsel, wie beim Lotsen: Kanzel samt Rahmen auf einer Druckwanne, die angedockt im Rumpf steckt. Der Rumpf bleibt ganz, der Bug fliegt nicht mit; wo die Kanzel saß, liegt eine dunkle Sitzfläche. `LAYOUT["cockpit"]` nennt Ursprung und Düsen; der Bau erzeugt `utility.escape_capsule.<modul>` (`--ship <modul>` baut das Schiff, `--ship capsule_<modul>` die Kapsel).
 
 ## Buchten, Drohnen und Fahrwerk
 

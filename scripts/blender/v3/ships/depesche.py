@@ -1,5 +1,5 @@
 """Depesche (29 u, class S): courier with a pointed nose, a deep fuselage
-holding one small container, the cockpit section as escape capsule, and twin
+holding one small container, the canopy as escape capsule, and twin
 engine booms closed by a tailplane.  The slots beside the fuselage are the negative space."""
 
 ASSET_ID = "ship.concept.09.kurier"
@@ -27,10 +27,9 @@ LAYOUT = {
     "ground": -3.4,
     "containers": [{"centre": BERTH, "size": SMALL_BOX, "out": (0, -1, 0), "face": BELLY}],
     "cockpit": {
-        "profile": [(-10.8, 0.85), (-7.8, 0.85), (-7.8, 1.3), (-4.4, 1.3), (-4.4, 6.0), (-10.8, 6.0)],
-        "half": 2.4, "at": (0.0, 2.4, -7.2), "size": 0.4,
-        "nozzles": [(-1.2, 1.15, -5.4), (1.2, 1.15, -5.4)],
-        "brakes": [(-1.5, 1.15, -7.2), (1.5, 1.15, -7.2)],
+        "at": (0.0, 2.4, -7.2), "size": 0.4,
+        "nozzles": [(-0.55, 1.1, -7.2), (0.55, 1.1, -7.2)],
+        "brakes": [(-0.95, 1.9, -8.0), (0.95, 1.9, -8.0)],
     },
 }
 

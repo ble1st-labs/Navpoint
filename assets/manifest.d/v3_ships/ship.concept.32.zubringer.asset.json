@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.32.zubringer.blend",
-    "sha256": "d02d0095716e7698fe4a0bdb9fe840e7e727badefeda23fa8b115cf6ec1521e1"
+    "sha256": "28e09687fd7c45d055fcdc2033e0d46cbe051c6f281dc05039959800bf66f958"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 2252,
+      "triangles": 2396,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 1576,
+      "triangles": 1696,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 604,
+      "triangles": 588,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -77,18 +77,18 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer.lod0.glb",
-      "bytes": 313592,
-      "sha256": "d211f59bf1301b64a2706b1bbdb6503a42596de7174ffc9290a4c7cb85015ddf"
+      "bytes": 333052,
+      "sha256": "6154e48a38121daae925fd600b747bce9182ea217ecfe8459a9f8e2e116f1e1c"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer.lod1.glb",
-      "bytes": 221456,
-      "sha256": "89b85dd2dc057ed7bc900c818e759036edc2f1c1ea15c3d934c9a3a8b84117d7"
+      "bytes": 237600,
+      "sha256": "9e28d541d73402cbb98afa5fdd7257586c08443ab168acf791332c1ae8c94dc6"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer.lod2.glb",
-      "bytes": 88668,
-      "sha256": "1b67426ebad83dd6b1cdd7f4c0315578136b8bacf2227e76e97c27d6061e4ca9"
+      "bytes": 86460,
+      "sha256": "f4d54ec7fdd36480669d730684d9e362edf2ca5fc91bbc7b6a4d92e45d39d5b8"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer_collision.glb",
@@ -99,19 +99,19 @@
   "previews": [
     {
       "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.three_quarter.png",
-      "sha256": "36236377efe84dc42c20402628131e1865aaf72a1320ee48e9d1c61bc695d1ca"
+      "sha256": "4a6c4ab536ac244e98ffd3ec0b592437c79262a18acd6eb80964755d1423a16f"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.chase.png",
-      "sha256": "30b771fb748c8ebb00b7bdb6c64cb6bda521ee0c960e91a8431fb9c23e2c36e8"
+      "sha256": "70ef83d977ce826bade65182e392ed4d1821209e602a12b07698de873c70f01a"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.top.png",
-      "sha256": "b3a9536e2dfb28522f3f880383544516267e8864df973732cc22726b6cd677cf"
+      "sha256": "eaca73176ea55e92f63e6f3b5713ac1e1e1cd6bff6d665e232204eb6b49033e2"
     },
     {
       "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.side.png",
-      "sha256": "c66f08af3c692f251ec85353c725010b8b2d78c040899b462a62b4f4f7a8bee9"
+      "sha256": "9083e6452520011c83a2b619c8cd99d58d0579b4ada6446936caa92ec62a4e89"
     }
   ],
   "verification": {

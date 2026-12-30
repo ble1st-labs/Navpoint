@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/escape_capsules/utility.escape_capsule.depesche.blend",
-    "sha256": "16305a0c28d65db9ea59bc66f88c8838af658e34724437d6ca8d122f80f70e91"
+    "sha256": "105600f794809a417d71cfe1ab8d425955dabdaa0f976036a474be538140d944"
   },
   "simulation_refs": [],
   "license": {
@@ -15,56 +15,56 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 354,
+      "triangles": 308,
       "materials": [
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -2.430000066757202,
-          -1.5800000429153442,
-          -3.630000114440918
+          -1.2999999523162842,
+          -1.653846263885498,
+          -2.8000001907348633
         ],
         "max": [
-          2.430000066757202,
+          1.2999999523162842,
           1.5999999046325684,
-          2.8299999237060547
+          2.5999999046325684
         ]
       }
     },
     "LOD1": {
-      "triangles": 254,
+      "triangles": 232,
       "materials": [
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -2.430000066757202,
-          -1.5800000429153442,
-          -3.630000114440918
+          -1.2999999523162842,
+          -1.653846263885498,
+          -2.8000001907348633
         ],
         "max": [
-          2.430000066757202,
+          1.2999999523162842,
           1.5999999046325684,
-          2.8299999237060547
+          2.5999999046325684
         ]
       }
     },
     "LOD2": {
-      "triangles": 112,
+      "triangles": 128,
       "materials": [
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -2.4000000953674316,
-          -1.5500000715255737,
-          -3.6000003814697266
+          -1.2999999523162842,
+          -1.653846263885498,
+          -2.8000001907348633
         ],
         "max": [
-          2.4000000953674316,
+          1.2999999523162842,
           1.5999999046325684,
-          2.799999713897705
+          2.5199999809265137
         ]
       }
     }
@@ -72,41 +72,41 @@
   "outputs": [
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.depesche.lod0.glb",
-      "bytes": 53220,
-      "sha256": "287f17b62d3cf8f5676900faf29b646f3910e441c583ecaf8e823145da161126"
+      "bytes": 46868,
+      "sha256": "747f9df734cea0c5ada6fc459df525c7615889150df99fefb984bea62ef41be1"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.depesche.lod1.glb",
-      "bytes": 39408,
-      "sha256": "6ffe937faaeb094e79d07cbe765ead4041bf0aec9f5415c02ad06ee6c99aa798"
+      "bytes": 36376,
+      "sha256": "a9b14cea07f8415a04089b2c9be095d3ef6236ac7f75aadf0ef300e522e5e54e"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.depesche.lod2.glb",
-      "bytes": 19812,
-      "sha256": "44368ff4803e5302a9b43d5a848b8223a3008d7f91b6327bcdb890e1776b5f57"
+      "bytes": 22020,
+      "sha256": "b209496408f3adabb39dfa1a5517a8ddfc18b43572eded2ace2e0956fbc08d39"
     },
     {
       "path": "assets/runtime/escape_capsules/utility.escape_capsule.depesche_collision.glb",
       "bytes": 1592,
-      "sha256": "adea726777d05ee850f03e198480ec4595071fb8a24b86036a3e48acff6d8a78"
+      "sha256": "8948b3cb69201184f494e1a7ba39b799b4ff2d8e178828d6804b1c2df15940f3"
     }
   ],
   "previews": [
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.depesche.three_quarter.png",
-      "sha256": "694cf9d5f8535794a821175731304ce90b688d3361f49c335b0b1795ad3a75d2"
+      "sha256": "f3b0a70d0831735ae1d674e4db18fccef4d7e0a0176a996eb4685f3a1897bcd6"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.depesche.chase.png",
-      "sha256": "879c3271f35a65c2936b04154ee223934072eba2a9d43e84ab819a62a14c65d2"
+      "sha256": "4413c10fed3b7ce04409f69b22cfb03317ef4f4a48d6499f509ecba1b38625b1"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.depesche.top.png",
-      "sha256": "0d1d197a6287ff4379c44158ef5d22fc6806d26d7617af078efabec5cebafc2d"
+      "sha256": "baa25e6b31c26f59d7ae427a97e864a5a4e7b1c8a70a1db02cc43cc33697ef3d"
     },
     {
       "path": "assets/previews/escape_capsules/utility.escape_capsule.depesche.side.png",
-      "sha256": "c70115aa06f5765ef3f8eb644b26fe2f7a86f881c0d8aa6640f2f6a65f6f58e3"
+      "sha256": "4705d02a02b74ab0a87d4772355a2dd9d7a56765ad582781a665a91ae72bb85d"
     }
   ],
   "verification": {

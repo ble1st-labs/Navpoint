@@ -1,6 +1,6 @@
 """Sperber (26 u): interceptor with a deep fuselage.  Two gun pods sit well aft
 beside it, swept wings behind them, canted twin fins at the tail.  One small
-container in the belly; the cockpit with its canopy is the escape capsule."""
+container in the belly; the canopy is the escape capsule."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.05.pfeil"
@@ -27,10 +27,9 @@ LAYOUT = {
     "ground": -3.2,
     "containers": [{"centre": BERTH, "size": (4.0, 3.6, 8.0), "out": (0, -1, 0), "face": BELLY}],
     "cockpit": {
-        "profile": [(-9.2, 0.8), (-5.6, 0.8), (-5.6, 1.5), (1.2, 1.5), (1.2, 6.0), (-9.2, 6.0)],
-        "half": 2.2, "at": (0.0, 2.3, -3.8), "size": 0.4,
-        "nozzles": [(-1.2, 1.35, -0.6), (1.2, 1.35, -0.6)],
-        "brakes": [(-1.5, 1.35, -4.8), (1.5, 1.35, -4.8)],
+        "at": (0.0, 2.3, -3.8), "size": 0.4,
+        "nozzles": [(-0.45, 1.3, -4.0), (0.45, 1.3, -4.0)],
+        "brakes": [(-0.8, 1.8, -5.6), (0.8, 1.8, -5.6)],
     },
 }
 

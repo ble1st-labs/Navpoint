@@ -34,12 +34,11 @@ plain Python (no bpy): the game tables are generated from ``LAYOUT``.
                 on that axis (draws an accent rim).  Sink them into the hull:
                 at most 0.5 above the surface (containers: at most a third).
 
-``cockpit``     {"profile": [(z, y)], "half", "at", "nozzles", "brakes", "size"}:
-                the cockpit that is the escape capsule.  Everything inside the
-                side profile (extruded across x +-half) is cut out of the
-                finished hull and built as ``utility.escape_capsule.<stem>``
+``cockpit``     {"at", "nozzles", "brakes", "size", optional "depth"}: the
+                canopy is the escape capsule, on a tub hidden below it.  The
+                hull stays whole.  Built as ``utility.escape_capsule.<stem>``
                 with its origin at ``at``; nozzles and brakes are in ship
-                coordinates.  Docked, both parts give the whole ship again.
+                coordinates.
 A medium capsule with ``"flush": (half_x, z0, z1, depth)`` (relative to its
 centre) lies under a shaped hatch opening of that size instead of an open berth.
 
@@ -49,6 +48,8 @@ frames, so ``build`` only shapes the hull and the bays.  Containers, capsules,
 gear legs, hatch covers and bay doors are drawn by the game.
 """
 from __future__ import annotations
+
+import re
 
 # Triangle budgets (LOD0, LOD1, LOD2), design.md §7.1.
 BUDGETS = {
@@ -258,75 +259,91 @@ def _touches(obj, low, high, Vector):
     return all(min(p[i] for p in points) < high[i] and max(p[i] for p in points) > low[i] for i in range(3))
 
 
-def _in_profile(z, y, profile):
-    inside = False
-    for (z0, y0), (z1, y1) in zip(profile, profile[1:] + profile[:1]):
-        if (y0 > y) != (y1 > y) and z < z0 + (y - y0) / (y1 - y0) * (z1 - z0):
-            inside = not inside
-    return inside
+COCKPIT_PARTS = re.compile(r"__(Canopy|CanopyRib|CanopyBow|CanopyFrame)_\d+")
 
 
-def _on_cut(points, normal, spec):
-    """Whether a face lies on the surface of the cockpit region."""
-    half, profile = spec["half"], spec["profile"]
-    for side in (-half, half):
-        if abs(normal.x) > 0.99 and all(abs(p.x - side) < 2e-3 for p in points):
-            return True
-    for (z0, y0), (z1, y1) in zip(profile, profile[1:] + profile[:1]):
-        dz, dy = z1 - z0, y1 - y0
-        length = (dz * dz + dy * dy) ** 0.5
-        if abs(normal.y * dz - normal.z * dy) / length < 0.99:
-            continue
-        if all(abs((p.y - y0) * dz - (p.z - z0) * dy) / length < 2e-3
-               and -1e-2 <= ((p.z - z0) * dz + (p.y - y0) * dy) / length <= length + 1e-2 for p in points):
-            return True
-    return False
+def _canopy_rings(objects):
+    """(z, half width, bottom, top) of every cross-section of the canopy loft."""
+    rings = {}
+    for obj in objects:
+        if re.search(r"__Canopy_\d+", obj.name):
+            for vertex in obj.data.vertices:
+                rings.setdefault(round(vertex.co.z, 2), []).append(vertex.co)
+    return [(z, max(abs(p.x) for p in points), min(p.y for p in points), max(p.y for p in points))
+            for z, points in sorted(rings.items())]
 
 
-def split(s, spec, keep):
-    """Cut the cockpit out of the current LOD (``keep="hull"``) or keep nothing
-    else (``keep="cockpit"``).  The cut faces get a dark bulkhead skin, which
-    lies inside the other part while both are docked."""
-    import bpy
+def _tub(s, spec, containers):
+    """Pressure tub under the canopy, hidden in the hull while docked."""
+    widest = max(half for _, half, _, _ in s.cockpit_rings)
+    sections = []
+    for index, (z, half, low, _) in enumerate(s.cockpit_rings):
+        bottom = low - spec.get("depth", 1.1) * half / widest
+        for berth in containers:  # stay out of the container pockets
+            centre, size = berth["centre"], berth["size"]
+            if abs(z - centre[2]) < size[2] / 2 + 0.5:
+                bottom = max(bottom, centre[1] + size[1] / 2 + 0.3)
+        bottom = min(bottom, low - 0.15)
+        top = low + 0.08
+        z += 0.08 if index == 0 else -0.08 if index == len(s.cockpit_rings) - 1 else 0.0
+        sections.append((z, half * 0.85, bottom, top, min(0.25, (top - bottom) * 0.35, half * 0.4)))
+    s.loft("Tub", sections)
+
+
+def _seat(s, hull):
+    """Dark floor on the deck where the canopy sat."""
     from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+
+    vertices, polygons = [], []
+    for obj in hull:
+        if len(obj.data.polygons) > 1:
+            start = len(vertices)
+            vertices += [v.co.copy() for v in obj.data.vertices]
+            polygons += [[start + i for i in polygon.vertices] for polygon in obj.data.polygons]
+    tree = BVHTree.FromPolygons(vertices, polygons)
+    across, along = (-0.75, -0.375, 0.0, 0.375, 0.75), 4
+    rows = []
+    for a, b in zip(s.cockpit_rings, s.cockpit_rings[1:]):
+        for step in range(along + (b is s.cockpit_rings[-1])):
+            z, half, low, high = (u + (v - u) * step / along for u, v in zip(a, b))
+            row = []
+            for fraction in across:
+                hit = tree.ray_cast(Vector((half * fraction, high + 0.5, z)), Vector((0.0, -1.0, 0.0)))[0]
+                usable = hit is not None and low - 0.05 <= hit.y <= high
+                row.append((half * fraction, hit.y + 0.05, z) if usable else None)
+            rows.append(row)
+    points, faces = [], []
+    for near, far in zip(rows, rows[1:]):
+        for i in range(len(across) - 1):
+            corners = (near[i], far[i], far[i + 1], near[i + 1])
+            if all(corners):
+                faces.append(tuple(range(len(points), len(points) + 4)))
+                points += corners
+    if faces:
+        s.mesh("Seat", points, faces, "dark")
+
+
+def split(s, spec, keep, containers):
+    """The cockpit capsule is the canopy with a tub under it, like the Lotse's;
+    the hull stays whole.  ``keep`` is "hull" or "cockpit".  LOD0 comes first."""
+    import bpy
 
     bpy.context.view_layer.update()
-    half, profile = spec["half"], spec["profile"]
-    cockpit = keep == "cockpit"
-    low = (-half, min(y for _, y in profile), min(z for z, _ in profile))
-    high = (half, max(y for _, y in profile), max(z for z, _ in profile))
-    collection = s.collections[s.lod]
-    objects = list(collection.objects)
-    cutter = prism_object(s, [(-half, y, z) for z, y in profile], (2 * half, 0.0, 0.0))
-    skin_vertices, skin_faces = [], []
-    for obj in objects:
-        if len(obj.data.polygons) == 1:  # windows and glows: all or nothing
-            centre = sum((v.co for v in obj.data.vertices), Vector()) / len(obj.data.vertices)
-            inside = abs(centre.x) < half and _in_profile(centre.z, centre.y, profile)
-            if inside != cockpit:
-                bpy.data.objects.remove(obj)
-            continue
-        if not _touches(obj, low, high, Vector):
-            if cockpit:
-                bpy.data.objects.remove(obj)
-            continue
-        boolean(obj, cutter, "INTERSECT" if cockpit else "DIFFERENCE")
-        if not obj.data.polygons:
+    objects = list(s.collections[s.lod].objects)
+    if s.lod == "LOD0":
+        s.cockpit_rings = _canopy_rings(objects)
+    cockpit = [obj for obj in objects if COCKPIT_PARTS.search(obj.name)]
+    hull = [obj for obj in objects if obj not in cockpit]
+    if keep == "cockpit":
+        for obj in hull:
             bpy.data.objects.remove(obj)
-            continue
-        matrix = obj.matrix_world
-        for polygon in obj.data.polygons:
-            points = [matrix @ obj.data.vertices[i].co for i in polygon.vertices]
-            normal = (matrix.to_3x3() @ polygon.normal).normalized()
-            if polygon.area < 0.05 or not _on_cut(points, normal, spec):
-                continue
-            centre = sum(points, Vector()) / len(points)
-            start = len(skin_vertices)
-            skin_vertices += [tuple(centre + (p - centre) * 0.99 + normal * 0.03) for p in points]
-            skin_faces.append(tuple(range(start, len(skin_vertices))))
-    bpy.data.objects.remove(cutter)
-    if skin_faces and s.lod != "LOD2":  # too far to tell the faces apart
-        s.mesh("Bulkhead", skin_vertices, skin_faces, "dark")
+        _tub(s, spec, containers)
+        return
+    if s.lod != "LOD2":  # too far to tell the seat from the deck
+        _seat(s, hull)
+    for obj in cockpit:
+        bpy.data.objects.remove(obj)
 
 
 def cockpit_jets(s, spec):

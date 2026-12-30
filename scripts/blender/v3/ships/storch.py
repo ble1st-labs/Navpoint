@@ -1,6 +1,6 @@
 """Storch (32 u): rescue boat.  A forked bow takes escape capsules in between
 its two prongs, engines sit on white wings carrying the red cross.  The bridge
-above the fork is the escape capsule for all six, one small container sits aft."""
+canopy above the fork is the escape capsule for all six, one small container sits aft."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.35.rettung"
@@ -29,10 +29,9 @@ LAYOUT = {
     "drones": [{"kind": "grab", "at": (HALF, 0.4, 0.4), "out": (1, 0, 0)}],
     "containers": [{"centre": BERTH, "size": (4.0, 3.6, 8.0), "out": (0, -1, 0), "face": BELLY}],
     "cockpit": {
-        "profile": [(-8.6, 2.0), (-0.65, 2.0), (-0.65, 7.0), (-8.6, 7.0)],
-        "half": 5.75, "at": (0.0, 3.6, -4.4), "size": 0.6,
-        "nozzles": [(-3.0, 1.85, -2.2), (3.0, 1.85, -2.2)],
-        "brakes": [(-3.8, 1.85, -6.4), (3.8, 1.85, -6.4)],
+        "at": (0.0, 3.4, -5.2), "size": 0.55,
+        "nozzles": [(-0.9, 2.1, -5.0), (0.9, 2.1, -5.0)],
+        "brakes": [(-1.8, 3.1, -5.4), (1.8, 3.1, -5.4)],
     },
     "gear": [(-3.9, BELLY, -2.5), (3.9, BELLY, -2.5), (-3.9, BELLY, 10.0), (3.9, BELLY, 10.0)],
     "ground": -3.4,

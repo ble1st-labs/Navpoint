@@ -1,5 +1,5 @@
 """Kompass (32 u, class S): chisel nose, a deep hull with two side-by-side
-container berths in its belly, the cockpit section on its foredeck as escape
+container berths in its belly, the canopy on its foredeck as escape
 capsule and two close engine pods, each framing an open slot."""
 from __future__ import annotations
 
@@ -28,10 +28,9 @@ LAYOUT = {
     "ground": -3.4,
     "containers": [{"centre": centre, "size": SMALL_BOX, "out": (0, -1, 0), "face": BELLY} for centre in BERTHS],
     "cockpit": {
-        "profile": [(-11.6, 0.6), (-1.2, 0.6), (-1.2, 6.0), (-11.6, 6.0)],
-        "half": 3.0, "at": (0.0, 2.2, -6.4), "size": 0.5,
-        "nozzles": [(-1.7, 0.45, -3.0), (1.7, 0.45, -3.0)],
-        "brakes": [(-2.4, 0.45, -8.6), (2.4, 0.45, -8.6)],
+        "at": (0.0, 2.4, -8.0), "size": 0.5,
+        "nozzles": [(-0.9, 1.0, -6.5), (0.9, 1.0, -6.5)],
+        "brakes": [(-1.75, 1.9, -8.2), (1.75, 1.9, -8.2)],
     },
 }
 
