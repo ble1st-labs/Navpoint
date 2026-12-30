@@ -116,6 +116,60 @@ Die **Extraktionsnennrate** von Mining Beam beträgt S/M/L `2/4/8 Einheiten/s`. 
 
 Missile-Nutzlast-tags wie `Standard`, `Tiefe`, `Flächenabwehr` und `Salve` sind keine Größen. Flug-, Führungs- und Trefferregeln müssen separat spezifiziert werden. Point Defense erfasst nur ausdrücklich freigegebene anfliegende Bedrohungen und umgeht keine M2-Gates. Heavy Fixed Cannon und Mining Beam bleiben Katalogoptionen; die folgenden Loadouts widmen keine vorhandenen Selbstverteidigungstürme um.
 
+### 4.1 Waffenfamilien (Vorschlag)
+
+| Familie | Verbraucht | Stark gegen | Schwach gegen | Gegenmittel |
+|---|---|---|---|---|
+| Energie | nur Energie | Schilde | Hülle | Schildverstärker |
+| Kinetik | Munition | Hülle | Schilde | Abstand und Ausweichen |
+| Raketen | wenige Schuss | hoher Einzelschaden | lange Nachladezeit | Punktverteidigung, Täuschkörper |
+
+**Empfohlene Reihenfolge:** zuerst Pulslaser, Autokanone und die Schadensarten gegen Schild und Hülle, danach Raketen mit Punktverteidigung und Täuschkörpern.
+
+### 4.2 Verhalten, Hardpoints und Werte
+
+Werte stehen als **S · M · L**. **Ladung/Cooldown** in Sekunden; beides läuft gleichzeitig, die Schussfolge ist also der größere Wert. **Energie** ist die Ladeenergie je Schuss. **Stand:** *Code* = S-Werte von Pulswaffen im Spiel (M/L des Turret Pulse nur an Stationstürmen), *Katalog* = Konzeptwerte der Tabelle oben, *neu* = erster Vorschlag ohne Erprobung.
+
+| Waffe | Verhalten | Hardpoint | Ladung/Cooldown | Munition | Schaden | Energie | Stand |
+|---|---|---|---|---|---|---|---|
+| Pulslaser fest (Fixed Pulse 1) | Salve aus 3 kurzen Laserstößen; Schaden je Salve | F | 0,75/0,35 · 0,90/0,40 · 1,10/0,50 | keine (Code: 120 · 100 · 80) | 12 · 24 · 40 | 8 · 16 · 28 | Code/Katalog |
+| Pulslaser Turm (Turret Pulse 1) | wie oben, zielt selbst | T | 1,10/0,55 · 1,25/0,60 · 1,45/0,70 | keine (Code: 80 · 70 · 60) | 18 · 32 · 52 | 12 · 22 · 36 | Code/Katalog |
+| Schwerer Laser (Heavy Fixed Energy 1) | lädt auf, ein starker Strahl; empfohlen ab M | F | 1,50/0,90 · 2,00/1,20 · 2,80/1,60 | keine (Katalog: 60 · 40 · 30) | 35 · 70 · 120 | 28 · 55 · 90 | Katalog |
+| Autokanone (Autoloader) | Dauerfeuer aus dem Magazin; am Turm Schaden −30 % | F, T | 0/0,15 · 0/0,20 · 0/0,30 | 400 · 300 · 200 | 3 · 6 · 11 | 0 | neu |
+| Railkanone (Heavy Fixed Cannon 1) | einzelnes schnelles Geschoss, große Reichweite; empfohlen ab M | F | 1,80/1,40 · 2,40/1,90 · 3,20/2,60 | 40 · 24 · 12 | 55 · 100 · 180 | 20 · 36 · 60 | Katalog |
+| Schwarmraketen | ein Schuss startet viele kleine (S 6, M 8), gegen Jäger | M (S, M) | 1,20/1,60 · 1,60/2,00 · – | 10 · 8 · – | 36 · 64 · – | 14 · 26 · – | neu |
+| Lenkraketen (Missile 1) | folgen dem Ziel | M | 1,40/1,80 · 1,80/2,20 · 2,40/2,80 | 12 · 8 · 6 | 30 · 55 · 90 | 18 · 32 · 52 | Katalog |
+| Torpedo | langsam, sehr stark, gegen Stationen und Großschiffe | M (L) | – · – · 4,00/6,00 | – · – · 3 | – · – · 260 | – · – · 80 | neu |
+| Minenwerfer | legt Minen hinter dem Schiff | M | 1,00/2,00 · 1,20/2,50 · 1,60/3,00 | 10 · 8 · 6 | 40 · 70 · 120 | 10 · 18 · 30 | neu |
+| Punktverteidigung (Point Defense 1) | beschießt nur Raketen, Minen und Drohnen; dazu 2 · 4 · 8 E/s | T | 0,35/0,20 · 0,50/0,28 · 0,70/0,38 | 160 · 120 · 90 | 4 · 7 · 12 | 3 · 5 · 8 | Katalog |
+| Defense Pulse 1 | Selbstverteidigung von Stationen; dazu 8 · 16 · 24 E/s | T | 1,10/0,55 · 1,10/0,55 · 1,40/0,70 | 80 · 80 · 60 | 18 · 18 · 32 | 12 · 12 · 20 | Katalog |
+| Mining Beam 1-F | fester Bergbaustrahl, 2 · 4 · 8 Einheiten/s; dazu 4 · 8 · 16 E/s | F | 0,80/0,40 · 1,00/0,50 · 1,30/0,70 | 100 · 80 · 60 | 6 · 12 · 24 | 6 · 12 · 24 | Katalog |
+| Mining Beam 1-T | Bergbaustrahl am Turm, sonst wie 1-F | T | 1,10/0,55 · 1,30/0,65 · 1,60/0,85 | 80 · 60 · 40 | 8 · 16 · 32 | 9 · 16 · 30 | Katalog |
+
+**Türme:** S mit Pulslaser oder Punktverteidigung (drehen schnell, treffen Jäger), M mit Pulslaser oder Autokanone, L mit schweren Waffen (drehen langsam, treffen Kleines schlecht). Alle zielen selbst.
+
+**Offen:**
+
+- Türme sollten etwa 30 % weniger Schaden je Sekunde machen als feste Waffen. Die Pulswerte im Code und Katalog tun das nicht: Fest und Turm liegen fast gleichauf (S: `16,0` gegen `16,4` Schaden je Sekunde).
+- Waffen ohne Munition gibt es im Code noch nicht; dort zählt auch die Pulswaffe Schüsse.
+- Reichweite, Flugtempo und die Faktoren gegen Schild und Hülle sind noch nicht festgelegt.
+
+### 4.3 Varianten (neu)
+
+Jede Variante kann etwas besser und etwas schlechter als die Grundform. Faktoren beziehen sich auf die Zeile der Grundform.
+
+| Waffe | Variante A | Variante B | Variante C |
+|---|---|---|---|
+| Pulslaser | **Salve:** Grundform | **Schnellfeuer:** 5 Stöße, Ladung ×0,6, Schaden ×0,55, Energie ×0,6; gegen Jäger | **Brecher:** 2 Stöße, Ladung ×1,4, Schaden ×1,25, Energie ×1,5; gegen Schild ×1,25 |
+| Schwerer Laser | **Lanze:** Reichweite ×1,5, Schaden ×0,85 | **Schneider:** 1,5 s Dauerstrahl, Schaden ×1,2, Reichweite ×0,6 | **Überlader:** Schaden ×1,6, Ladung ×1,3, eigener Schild 3 s aus |
+| Autokanone | **Sturm:** Cooldown ×0,6, Schaden ×0,7, streut | **Präzision:** Cooldown ×1,8, Schaden ×1,6, genau | **Panzerbrecher:** gegen Hülle ×1,4, Munition ×0,5 |
+| Railkanone | **Einzelschuss:** Schaden ×1,25, Ladung ×1,2 | **Durchschlag:** Schaden ×0,85, trifft dahinter mit 50 % | – |
+| Schwarmraketen | **Jäger:** wendig, Schaden ×0,8 | **Fläche:** explodiert in der Nähe, Schaden je Ziel ×0,7 | – |
+| Lenkraketen | **Verfolger:** schwer abzuschütteln, Schaden ×0,85 | **Schildknacker:** gegen Schild ×1,5, gegen Hülle ×0,5 | **Störfest:** ignoriert jeden zweiten Täuschkörper, Munition ×0,75 |
+| Torpedo | **Belagerung:** gegen Stationen ×1,5 | **EMP:** Schaden ×0,2, Türme und Antrieb 5 s aus | – |
+| Minenwerfer | **Kontakt:** Grundform | **Näherung:** zündet in der Nähe, Schaden ×0,7 | **Lockmine:** tarnt sich als Fracht, Munition ×0,5 |
+| Punktverteidigung | **Gatling:** Grundform mit Munition | **Laser:** keine Munition, Ladung ×1,4 | – |
+
 ## 4a. Täuschkörper (Munition)
 
 **Festgelegt:** Jedes Schiff hat fest eingebaute Täuschkörperwerfer; sie belegen weder U- noch Waffenplätze. Ein Täuschkörper ist eine heiße, glühende Kugel, die Raketen ablenken soll. Täuschkörper sind **Munition** und müssen **fabriziert** werden.
