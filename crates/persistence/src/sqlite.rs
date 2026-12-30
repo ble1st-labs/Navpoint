@@ -10,6 +10,7 @@ use rusqlite::Connection;
 use crate::content::{
     ContentManifest, SaveMetadata, initialize_content, validate_content_reference,
 };
+use crate::equipment::sync_equipment;
 use crate::ids::StableIdRegistry;
 use crate::schema::{SCHEMA_VERSION, migrate, runtime_checksum, validate_future_tables_empty};
 use crate::ship_stats::sync_ship_stats;
@@ -80,6 +81,7 @@ impl SqlitePersistence {
         migrate(&mut infrastructure, DatabaseRole::Infrastructure)?;
         let manifest = initialize_content(&mut content, &mut infrastructure)?;
         sync_ship_stats(&mut content)?;
+        sync_equipment(&mut content)?;
         Ok(Self {
             paths,
             content,
@@ -140,7 +142,7 @@ impl SqlitePersistence {
             ));
         }
         validate_future_tables_empty(&self.save, DatabaseRole::Save)?;
-        let (snapshot, stored_checksum) = read::read_snapshot(&self.content, &self.save)?;
+        let (mut snapshot, stored_checksum) = read::read_snapshot(&self.content, &self.save)?;
         let actual_checksum = runtime_checksum(&self.save)?;
         if stored_checksum != actual_checksum {
             return Err(PersistenceError::ChecksumMismatch {
@@ -149,6 +151,7 @@ impl SqlitePersistence {
             });
         }
 
+        snapshot.fill_missing_equipment()?;
         let mut candidate = World::new();
         let mut candidate_ids = StableIdRegistry::new();
         crate::restore::restore_m2_snapshot(&mut candidate, &mut candidate_ids, &snapshot)?;

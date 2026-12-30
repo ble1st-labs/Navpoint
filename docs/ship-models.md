@@ -98,7 +98,8 @@ Die ASCII-Draufsichten weiter unten zeigen den ersten Entwurf. Längen, Containe
 ## U-Plätze und Täuschkörperwerfer
 
 - **Jedes Schiff hat mindestens einen U-Platz.** Die Fassung ist ein **quadratischer warngelber Rahmen** mit dunklem Bett und zwei Kontaktschienen, deutlich anders als die runden Turmringe und die achteckigen Projektorfassungen. Beim Dachs sind es die drei quadratischen Werkzeugsockel. Die Zahl der Fassungen am Modell entspricht der Zahl der U-Plätze.
-- **Jedes Schiff hat fest eingebaute Täuschkörperwerfer**, zusätzlich zu den U-Plätzen: grauer Kasten mit drei Rohrmündungen und orangerotem Hitzestreifen; 2 an Klasse S und M, 4 ab Klasse L. Täuschkörper sind heiße, glühende Kugeln und **Munition, die fabriziert werden muss** (Vorschlag: [universelle Loadouts, Abschnitt 4a](universal-loadouts.md#4a-täuschkörper-munition)).
+- **Jedes Schiff hat fest eingebaute Täuschkörperwerfer**, zusätzlich zu den U-Plätzen: grauer Kasten mit drei Rohrmündungen und orangerotem Hitzestreifen; 2 an Klasse S und M, 4 ab Klasse L. Täuschkörper sind heiße, glühende Kugeln und **Munition, die fabriziert werden muss** ([universelle Loadouts, Abschnitt 4a](universal-loadouts.md#4a-täuschkörper-munition)).
+- **Jedes Schiff hat einen eingebauten Scanner**; dafür gibt es am Modell nichts Eigenes. U-Belegung und Werte: [Abschnitt 4b](universal-loadouts.md#4b-u-plätze-und-scanner-in-der-simulation).
 - Die Werfer sind nur in LOD0 modelliert, die U-Fassung wird ab LOD1 zu einer flachen gelben Fläche.
 
 | Früher gebautes Schiff | Klasse | U | Werfer |
@@ -108,7 +109,7 @@ Die ASCII-Draufsichten weiter unten zeigen den ersten Entwurf. Längen, Containe
 | Holk | L | 2 | 4 |
 | Amboss | L | 4 | 4 |
 
-**Abweichung zu Katalog und Simulation:** Lotse, Kompass und Holk haben am Modell U-Plätze, ihre Hardpoint-Definitionen in `crates/simulation` führen aber noch keinen. Das ändert sich erst mit einer Regeländerung samt Spielstand-Migration.
+Die Simulation führt die U-Plätze aller Schiffe (`SHIP_FITS`). Der Modellkatalog zeigt für Lotse, Kompass und Holk weiterhin keine U-Hardpoints, weil ihre Hardpoint-Definitionen unverändert sind.
 
 ## Generalisten
 

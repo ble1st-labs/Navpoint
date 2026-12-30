@@ -347,7 +347,8 @@ Ablauf wie in §4.14, mit zwei Unterschieden: Die Leitführung übernimmt an der
 
 - **Jedes Schiff hat mindestens einen U-Platz**, sichtbar als quadratische warngelbe Fassung (rund bleibt Türmen, achteckig Projektoren vorbehalten).
 - **Jedes Schiff hat fest eingebaute Täuschkörperwerfer** (2 an S und M, 4 ab L), zusätzlich zum U-Platz und außerhalb von Buchten, Containerwegen, Drohnenschächten, Düsen und Kanzeln.
-- **Täuschkörper sind heiße, glühende Kugeln. Sie sind Munition und müssen fabriziert werden.** Rezept, Magazine und Nachladen sind ein Vorschlag in [universelle Loadouts, Abschnitt 4a](docs/universal-loadouts.md#4a-täuschkörper-munition).
+- **Täuschkörper sind heiße, glühende Kugeln. Sie sind Munition und müssen fabriziert werden.** Magazine, Salven und Fertigung führt die Simulation ([universelle Loadouts, Abschnitt 4a](docs/universal-loadouts.md#4a-täuschkörper-munition)).
+- **Jedes Schiff hat einen eingebauten Scanner** ohne eigenes Bauteil am Modell; U-Belegung und Werte stehen in Abschnitt 4b.
 - `LAYOUT` der Schiffsmodule führt `utility` und `decoys`; der Modellviewer wirft Täuschkörper mit dem Knopf oder `T` (`crates/game/src/decoys.rs`).
 
 ## 5. Technischer Asset-Vertrag

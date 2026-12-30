@@ -32,6 +32,7 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "ship_salvage_state",
         "ship_roll_state",
         "ship_dock_state",
+        "ship_equipment_state",
         "control_state",
         "npc_motion_state",
         "ship_state",
@@ -240,6 +241,9 @@ fn write_ship(
     ship.motion.write(connection, &saved.entity_id)?;
     if let Some(salvage) = &ship.salvage {
         salvage.write(connection, &saved.entity_id)?;
+    }
+    if let Some(equipment) = &ship.equipment {
+        equipment.write(connection, &saved.entity_id)?;
     }
     if let Some(docks) = &ship.docks {
         docks.write(connection, &saved.entity_id)?;

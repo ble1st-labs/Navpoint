@@ -565,6 +565,14 @@ fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
         container.link = FreightLink::Mounted(entity);
         world.spawn(container);
     }
+    let class = world.get::<ShipState>(entity).map(|state| state.class.id);
+    if let Some(class) = class {
+        crate::equipment::equip(
+            world,
+            entity,
+            crate::equipment::ShipEquipment::standard(class),
+        );
+    }
     recompute_ship_derived(world, entity);
     register_npc_entity(world, entity);
     entity

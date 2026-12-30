@@ -81,7 +81,7 @@ Weitere Regeln:
 - **Mining 1:** Die Nennrate gilt bei voller Energiezuweisung und wird deterministisch mit dem zugewiesenen Energieanteil skaliert. Gas benötigt eine neue Gasfracht, Umrechnungsregeln und Verdichtung.
 - **Survey 1:** Vermessungsdaten sind eine neue Fracht-/Datenart und ersetzen keine Ziel- oder Minenerkennung.
 - **Transfer 1:** Volumen, Masse, Bestand, Reichweite und beide Beteiligten werden atomar geprüft.
-- **Utility 1:** Signatur, Greif-/Sicherungsarme, Gasverdichtung, Feuerleitung, Minenräumung und Minenneutralisation besitzen jeweils eigene deterministische Regeln. Minen-Effektoren sind nicht auf Schiffe zielbar.
+- **Utility 1:** Signatur, Gasverdichtung, Feuerleitung, Minenräumung und Minenneutralisation besitzen jeweils eigene deterministische Regeln. Minen-Effektoren sind nicht auf Schiffe zielbar. Ein Greifarm entfällt: Greifen und Sichern übernehmen die Traktorstrahlen, die jedes Schiff hat.
 
 ## 4. Universeller Waffenkatalog
 
@@ -118,13 +118,13 @@ Missile-Nutzlast-tags wie `Standard`, `Tiefe`, `Flächenabwehr` und `Salve` sind
 
 ## 4a. Täuschkörper (Munition)
 
-**Festgelegt:** Jedes Schiff hat fest eingebaute Täuschkörperwerfer; sie belegen weder U- noch Waffenplätze. Ein Täuschkörper ist eine heiße, glühende Kugel, die Raketen ablenken soll. Täuschkörper sind **Munition** und müssen **fabriziert** werden. Im Modellviewer lässt sich eine Salve werfen (4 je Werfer); Bestand, Verbrauch, Fertigung und eine Wirkung auf Raketen gibt es in der Simulation noch nicht.
+**Festgelegt:** Jedes Schiff hat fest eingebaute Täuschkörperwerfer; sie belegen weder U- noch Waffenplätze. Ein Täuschkörper ist eine heiße, glühende Kugel, die Raketen ablenken soll. Täuschkörper sind **Munition** und müssen **fabriziert** werden.
 
-**Alles Folgende ist ein Vorschlag:**
+**In der Simulation** (`crates/simulation/src/equipment.rs`, Startwerte ohne Erprobung):
 
-- **Rezept:** `1 Alloy + 1 Ore + 4 s + 16 E/s → 10 Täuschkörper`, herstellbar in Stationsfertigung und mit PRD-Modul.
-- **Frachtvolumen:** `0,1` je Täuschkörper.
-- **Salve:** je Werfer 4 Stück, danach 3 s Nachladezeit.
+- **Salve:** je Werfer 4 Stück, danach `3 s` Nachladezeit. Im Sektor Taste `J`.
+- **Fertigung:** angedockt entstehen `2,5` Täuschkörper je Sekunde; je 10 Stück kosten `1 Alloy + 1 Ore`. Das Material kommt aus dem Lager der Station, sonst aus dem eigenen Frachtraum. Unterwegs wird nichts gefertigt, und die Fertigung braucht noch keine Energie.
+- **Wirkung:** noch keine, es gibt keine Raketen.
 
 | Schiffsklasse | Werfer | Magazin je Werfer | Magazin gesamt | Salven |
 |---|---:|---:|---:|---:|
@@ -134,7 +134,49 @@ Missile-Nutzlast-tags wie `Standard`, `Tiefe`, `Flächenabwehr` und `Salve` sind
 | XL | 4 | 24 | 96 | 6 |
 | XXL | 4 | 32 | 128 | 8 |
 
-- **Nachladen:** angedockt an Station oder Werft aus deren Lager (gekauft oder fertigen gelassen), 8 Stück je Sekunde; unterwegs aus eigener Fracht nur ohne Schub, 1 Stück je Sekunde.
+## 4b. U-Plätze und Scanner in der Simulation
+
+- **Scanner:** bei jedem Schiff fest eingebaut, ohne U-Platz. Reichweite S/M/L/XL/XXL: `1200 / 1600 / 2200 / 2800 / 3500`. Noch ohne Wirkung, weil es keine Erfassung gibt.
+- **U-Plätze:** Belegen und Leeren nur angedockt und nur am eigenen Schiff (`fit_utility`); eine Bedienung im Spiel fehlt noch. Die Belegung wird mit dem Schiff gespeichert. Beim Dachs sind die drei Plätze Hardpoints mit Bergbaulasern.
+- **Wirkung:** bisher nur der Schildverstärker (`+25 %` Schildkapazität je Stück).
+
+**Zellformat:** `Energie/s; Reichweite; Dauer/Abklingen in s; Wirkung`
+
+| Modul | S | M | L | Wirkung bedeutet |
+|---|---|---|---|---|
+| Tarnung | 20; –; 20/40 | 32; –; 15/45 | – | – |
+| Störsender | 6; 500; –; 1,4 | 10; 650; –; 1,5 | 16; 800; –; 1,6 | Faktor auf die Erfassungsdauer |
+| EMP | 0; 200; 2/30; 2 | 0; 300; 3/35; 3 | 0; 400; 4/40; 4 | Ausfall in Sekunden |
+| Schildverstärker | 0,25 | 0,25 | 0,25 | Anteil Schildkapazität |
+| Bergbau | 8; 160; –; 2 | 16; 160; –; 4 | 32; 160; –; 8 | Einheiten je Sekunde |
+| Reparatur | 12; 120; –; 30 | 24; 150; –; 60 | 48; 180; –; 120 | Hülle je Sekunde |
+| Transfer | 8; 150; –; 20 | 16; 350; –; 50 | 32; 600; –; 120 | Volumen je Sekunde |
+| Hangar | – | – | 64; –; –; 4 | Hangarplätze |
+
+XL und XXL verwenden die Werte für L.
+
+### Standardbelegung
+
+| Schiff | U-Plätze |
+|---|---|
+| Lotse, Kompass | leer |
+| Holk | Transfer, leer |
+| Depesche, Hornisse | Tarnung |
+| Sperber, Passat, Habicht | Störsender |
+| Maulwurf | Bergbau |
+| Schwalbe, Kranich | Schildverstärker |
+| Storch | Reparatur |
+| Biber | Reparatur, Transfer |
+| Kogge | Transfer, Schildverstärker |
+| Meridian | 2 × Bergbau, Reparatur |
+| Dachs | 3 × Bergbau |
+| Amboss | 2 × Reparatur, 2 × Transfer |
+| Albatros | Schildverstärker, Störsender |
+| Horizont | 2 × Störsender, EMP |
+| Zisterne | 3 × Transfer, Reparatur |
+| Galeone | 4 × Transfer, 2 × Störsender |
+| Seeadler | Störsender, EMP |
+| Horst | 4 × Hangar, 2 × Schildverstärker, 2 × Störsender |
 
 ## 5. Rückwärtskompatibilität und Gehäusemarken
 
@@ -181,7 +223,7 @@ Alle Zeilen sind Zielkonzepte. U-seitige Core-Pakete und neue Waffen-IDs benöti
 |---|---|---|---|---|---|---|
 | 01 – Werft | 0F·2T·0M·4U | ENG-L; 2×GEN-L; 2×CAP-L; CRG-L; PRD-L; REP-M | — | 2×TP-S (SD) | — | 2×CON-M + 2×TRF-M |
 | 02 – Reparaturwerft | 0F·3T·0M·3U | ENG-L; 2×GEN-L; CAP-L; CRG-M; REP-M | — | 3×TP-S (SD) | — | 3×REP-M |
-| 03 – Bergungswerft | 0F·2T·0M·4U | ENG-L; 2×GEN-L; CAP-L; CRG-L; MIN-M | — | 2×TP-S (SD) | — | 2×UTL-L (Greif/Sicherung) + 2×MIN-M (Zerlegung) |
+| 03 – Bergungswerft | 0F·2T·0M·4U | ENG-L; 2×GEN-L; CAP-L; CRG-L; MIN-M | — | 2×TP-S (SD) | — | 2×UTL-L (Sicherung) + 2×MIN-M (Zerlegung) |
 
 ### 2. Jäger
 

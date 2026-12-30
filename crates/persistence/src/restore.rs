@@ -202,6 +202,20 @@ fn restore_ship(
         .entity_mut(entity)
         .insert((state, shield, modules, cargo, energy));
 
+    let equipment = snapshot
+        .equipment
+        .as_ref()
+        .ok_or_else(|| PersistenceError::InvalidState("equipment is missing".to_string()))?
+        .component()?;
+    if !equipment.is_valid_for(class.id) {
+        return Err(PersistenceError::InvalidState(
+            "equipment does not fit the ship class".to_string(),
+        ));
+    }
+    navpoint_simulation::equip(world, entity, equipment);
+    if let Some(mut shield) = world.get_mut::<navpoint_simulation::ShieldState>(entity) {
+        shield.current = shield.max;
+    }
     snapshot.motion.restore(world, entity);
     if let Some(salvage) = &snapshot.salvage {
         world.entity_mut(entity).insert(salvage.component()?);

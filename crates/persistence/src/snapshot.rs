@@ -145,6 +145,22 @@ impl ConfigSnapshot {
     }
 }
 
+impl M2Snapshot {
+    /// Saves from before the equipment table: every ship gets the standard fit,
+    /// as the loaded world will hold it.
+    pub(crate) fn fill_missing_equipment(&mut self) -> Result<()> {
+        for entity in &mut self.entities {
+            if let EntityKindSnapshot::Ship(ship) = &mut entity.kind
+                && ship.equipment.is_none()
+            {
+                let class = crate::codec::ship_class(&ship.class_id)?;
+                ship.equipment = Some(crate::equipment::EquipmentSnapshot::standard(class.id));
+            }
+        }
+        Ok(())
+    }
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct EntitySnapshot {
     pub entity_id: String,
@@ -253,6 +269,7 @@ pub(crate) struct ShipSnapshot {
     pub motion: crate::motion::MotionSnapshot,
     pub salvage: Option<crate::motion::SalvageSnapshot>,
     pub docks: Option<crate::motion::DockSnapshot>,
+    pub(crate) equipment: Option<crate::equipment::EquipmentSnapshot>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -1150,6 +1167,7 @@ fn capture_ship(
         motion: crate::motion::MotionSnapshot::capture(world, entity),
         salvage: crate::motion::SalvageSnapshot::capture(world, entity),
         docks: crate::motion::DockSnapshot::capture(world, entity),
+        equipment: crate::equipment::EquipmentSnapshot::capture(world, entity),
     })
 }
 

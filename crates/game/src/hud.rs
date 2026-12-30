@@ -17,8 +17,9 @@ use bevy::{
 };
 use navpoint_simulation::{
     CargoHold, DockedTo, EnergyState, FreightContainer, FreightLink, Installation, ModuleInventory,
-    ModuleType, ORE_CARGO, PlayerShip, ShieldState, ShipState, Station, StationHull,
-    StationInventory, StationModuleInventory, TestSector, cargo_with_containers, mass_per_volume,
+    ModuleType, ORE_CARGO, PlayerShip, ShieldState, ShipClassId, ShipEquipment, ShipState, Station,
+    StationHull, StationInventory, StationModuleInventory, TestSector, cargo_with_containers,
+    class_fit, decoy_capacity, mass_per_volume, scanner_range,
 };
 
 const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
@@ -275,6 +276,7 @@ type PlayerHudData = (
     &'static CargoHold,
     &'static ModuleInventory,
     Option<&'static DockedTo>,
+    Option<&'static ShipEquipment>,
 );
 type StationHudData = (
     &'static Station,
@@ -282,6 +284,29 @@ type StationHudData = (
     &'static StationInventory,
     &'static StationHull,
 );
+
+/// Scanner, decoy magazine and utility slots of the player ship.
+fn equipment_line(class: ShipClassId, equipment: &ShipEquipment) -> String {
+    let (size, fit) = class_fit(class);
+    let slots = fit
+        .hardpoint_slots
+        .iter()
+        .map(|utility| utility.name())
+        .chain(
+            equipment
+                .utility
+                .iter()
+                .map(|slot| slot.map_or("-", |utility| utility.name())),
+        )
+        .collect::<Vec<_>>()
+        .join(", ");
+    format!(
+        "\nSCAN {:.0} | DECOY {}/{} (J) | U {slots}",
+        scanner_range(size),
+        equipment.decoys,
+        decoy_capacity(size),
+    )
+}
 
 fn target_label(target: Option<Entity>, sector: &TestSector) -> String {
     let Some(target) = target else {
@@ -377,7 +402,7 @@ pub(crate) fn update_hud(
     let Some(sector) = sector.as_deref() else {
         return;
     };
-    let Ok((player, state, shield, energy, hull_cargo, inventory, docked)) =
+    let Ok((player, state, shield, energy, hull_cargo, inventory, docked, equipment)) =
         players.get(sector.player)
     else {
         return;
@@ -513,6 +538,11 @@ pub(crate) fn update_hud(
         target,
     );
 
+    let equipment_text = equipment.map_or_else(String::new, |equipment| {
+        equipment_line(state.class.id, equipment)
+    });
+    let summary = format!("{summary}{equipment_text}");
+
     let mut hardpoint_text = String::new();
     for (index, hardpoint) in inventory.hardpoints.iter().enumerate() {
         let module = hardpoint
@@ -572,7 +602,7 @@ pub(crate) fn update_hud(
                         .repair
                         .target
                         .and_then(|target| {
-                            let (_, state, _, _, _, inventory, _) =
+                            let (_, state, _, _, _, inventory, _, _) =
                                 players.get(target.ship).ok()?;
                             if let Some(instance_id) = target.target_module {
                                 inventory.module(instance_id).map(|module| {

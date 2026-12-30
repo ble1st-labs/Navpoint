@@ -451,6 +451,11 @@ pub fn initialize_ship_runtime(
         .entity_mut(ship)
         .insert((state, inventory, cargo, energy, shield));
     crate::freight::fit_containers(world, ship, class);
+    crate::equipment::equip(
+        world,
+        ship,
+        crate::equipment::ShipEquipment::standard(class.id),
+    );
 }
 
 /// Spawn a dynamic ship with a complete runtime.  Unlike `sector.player`,

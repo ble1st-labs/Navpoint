@@ -104,6 +104,13 @@ Die Content-Datei enthält zusätzlich die Tabelle `ship_stats`: eine Zeile je S
 
 Belegt durch `crates/persistence/tests/ship_stats.rs`: unveränderter Content-Hash, Befüllen einer Content-Datei ohne die Tabelle und Laden des zuvor gespeicherten Standes.
 
+### 3.7 Ausrüstung (`equipment.rs`)
+
+- **Spielstand:** `ship_equipment_state` hält je Schiff die freien U-Plätze, das Täuschkörpermagazin, die Abklingzeit und den angefangenen Täuschkörper. Die Tabelle liegt wie die anderen Zusatztabellen neben der Migration; ein Stand ohne Zeile bekommt beim Laden die Standardbelegung. Hardpoint-Module (etwa die Bergbaulaser des Dachs) stehen weiter in `ship_modules`. Schiffe in inaktiven Sektoren sind NPCs, ihre Belegung ändert sich nie und wird beim Einlagern nicht mitgeführt.
+- **Content-Datei:** `ship_equipment` (U-Plätze, Standardbelegung, Scanner, Werfer und Magazin aller Schiffe), `utility_equipment` (Werte je Modul und Größe, Spalte `effective` für schon wirksame Module) und `decoy_ammunition`. Wie `ship_stats` außerhalb von Migration und Content-Hash, bei jedem `open` neu geschrieben, nur in SQLite.
+
+Belegt durch `crates/persistence/tests/equipment.rs`.
+
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 
 Die Headless-Tests verwenden echte temporäre SQLite-Dateien und ein Standard-Schiff im aktuellen Sektor. Der komplexe Test verändert und vergleicht unter anderem:

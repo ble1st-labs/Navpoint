@@ -405,6 +405,7 @@ fn read_ship(
         motion: crate::motion::MotionSnapshot::read(save, entity_id)?,
         salvage: crate::motion::SalvageSnapshot::read(save, entity_id)?,
         docks: crate::motion::DockSnapshot::read(save, entity_id)?,
+        equipment: crate::equipment::EquipmentSnapshot::read(save, entity_id)?,
     })
 }
 

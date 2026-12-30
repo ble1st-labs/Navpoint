@@ -1,9 +1,12 @@
 //! Täuschkörper (docs/universal-loadouts.md): heiße, glühende Kugeln, die aus
 //! den fest eingebauten Werfern auffächern, bremsen und nach wenigen Sekunden
-//! verglühen.  Nur Darstellung im Modellviewer; Bestand, Verbrauch und
-//! Fertigung gibt es in der Simulation noch nicht.
+//! verglühen.  Vorrat und Fertigung führt die Simulation
+//! (`navpoint_simulation::ShipEquipment`); im Sektor wirft `J` eine Salve.
 
 use bevy::prelude::*;
+use navpoint_simulation::{PlayerShip, ShipState, Velocity, launch_decoys};
+
+use crate::AppScreen;
 
 use crate::ship_layouts::{ShipLayout, layout};
 
@@ -105,6 +108,63 @@ pub(crate) fn launch(world: &mut World, ship: Entity, asset_id: &str) {
                     MeshMaterial3d(assets.glow[0].clone()),
                 ));
             }
+        }
+    }
+}
+
+/// The point a salvo of the sector was thrown from; it keeps drifting while
+/// the ship flies on.
+#[derive(Component)]
+pub(crate) struct DecoyCloud(Vec3);
+
+/// Throw one salvo from the player ship, if its magazine allows it.
+pub(crate) fn launch_from_player(world: &mut World) {
+    let ships: Vec<_> = world
+        .query_filtered::<(Entity, &ShipState, &Transform, Option<&Velocity>), With<PlayerShip>>()
+        .iter(world)
+        .map(|(ship, state, transform, velocity)| {
+            let drift = velocity.map_or(Vec3::ZERO, |velocity| velocity.0);
+            (ship, state.class.id, *transform, drift)
+        })
+        .collect();
+    for (ship, class, transform, drift) in ships {
+        if launch_decoys(world, ship).is_ok() {
+            let cloud = world
+                .spawn((transform, DecoyCloud(drift), Visibility::default()))
+                .id();
+            launch(
+                world,
+                cloud,
+                crate::fleet_assets::ship_asset_id_for_class(class),
+            );
+        }
+    }
+}
+
+pub(crate) fn read_decoy_key(world: &mut World) {
+    let pressed = world
+        .get_resource::<ButtonInput<KeyCode>>()
+        .is_some_and(|keys| keys.just_pressed(KeyCode::KeyJ));
+    let in_sector = world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen == AppScreen::Sector);
+    if pressed && in_sector {
+        launch_from_player(world);
+    }
+}
+
+/// Slow the clouds down and drop the burnt out ones.
+pub(crate) fn drift_decoy_clouds(
+    mut commands: Commands,
+    time: Res<Time>,
+    mut clouds: Query<(Entity, &mut DecoyCloud, &mut Transform, Option<&Children>)>,
+) {
+    let step = time.delta_secs();
+    for (entity, mut cloud, mut transform, children) in &mut clouds {
+        transform.translation += cloud.0 * step;
+        cloud.0 *= (-DRAG * step).exp();
+        if children.is_none_or(|children| children.is_empty()) {
+            commands.entity(entity).despawn();
         }
     }
 }

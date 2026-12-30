@@ -6,6 +6,7 @@
 mod codec;
 mod command;
 mod content;
+mod equipment;
 mod ids;
 mod inactive;
 mod installations;

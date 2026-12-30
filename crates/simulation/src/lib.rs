@@ -6,6 +6,7 @@ pub mod containers;
 pub mod definitions;
 pub mod docking;
 pub mod energy;
+pub mod equipment;
 pub mod escape_pods;
 pub mod flight;
 pub mod freight;
@@ -40,6 +41,7 @@ pub use docking::{
     MAX_DOORS, spawn_dock,
 };
 pub use energy::*;
+pub use equipment::*;
 pub use escape_pods::*;
 pub use flight::*;
 pub use freight::*;
@@ -713,6 +715,7 @@ pub fn step(world: &mut World) {
     for ship in &modular_ships {
         advance_ship_weapon_timers(world, *ship, config.fixed_delta_seconds);
         advance_ship_shield_timers(world, *ship, config.fixed_delta_seconds);
+        equipment::advance_equipment(world, *ship, config.fixed_delta_seconds);
     }
     for station in &stations {
         advance_station_weapon_timers(world, *station, config.fixed_delta_seconds);

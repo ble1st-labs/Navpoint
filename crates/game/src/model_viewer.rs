@@ -391,7 +391,13 @@ impl Plugin for ModelViewerPlugin {
             .init_resource::<ViewerRequests>()
             .init_resource::<crate::build_anim::BuildState>()
             .add_systems(Update, crate::build_anim::animate_build)
-            .add_systems(Update, crate::decoys::animate_decoys)
+            .add_systems(
+                Update,
+                (
+                    crate::decoys::animate_decoys,
+                    crate::decoys::drift_decoy_clouds,
+                ),
+            )
             .add_observer(activate_viewer_button)
             .add_observer(viewer_pointer_press)
             .add_observer(viewer_pointer_drag)

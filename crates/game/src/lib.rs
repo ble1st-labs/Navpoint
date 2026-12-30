@@ -87,7 +87,12 @@ impl Plugin for InputPipelinePlugin {
                 controls::read_thruster_keys,
                 cargo_containers::read_cargo_key,
                 freight_terminal::read_terminal_keys,
-                (salvage_pod::read_salvage_key, ship_switch::read_switch_key).chain(),
+                (
+                    salvage_pod::read_salvage_key,
+                    decoys::read_decoy_key,
+                    ship_switch::read_switch_key,
+                )
+                    .chain(),
                 model_viewer::read_keyboard_input,
                 model_viewer::sync_viewer_camera,
             )
