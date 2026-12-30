@@ -108,6 +108,12 @@ LAYOUTS: dict[str, dict] = {
             {"kind": "mend", "at": (29.0, -6.0, 12.0), "out": (1, 0, 0)},
             {"kind": "grab", "at": (-29.0, -6.0, 24.0), "out": (-1, 0, 0)},
             {"kind": "grab", "at": (29.0, -6.0, 24.0), "out": (1, 0, 0)},
+            # The build drone bay forward (build_ships.werft frames it): the
+            # repair drone of the build animation, for platforms and satellites.
+            {"kind": "mend", "at": (-29.0, -6.0, -33.0), "out": (-1, 0, 0)},
+            {"kind": "mend", "at": (29.0, -6.0, -33.0), "out": (1, 0, 0)},
+            {"kind": "mend", "at": (-29.0, -6.0, -22.0), "out": (-1, 0, 0)},
+            {"kind": "mend", "at": (29.0, -6.0, -22.0), "out": (1, 0, 0)},
         ],
         "airlocks": [
             {"at": (29.0, -4.0, -12.0), "out": (1, 0, 0)},

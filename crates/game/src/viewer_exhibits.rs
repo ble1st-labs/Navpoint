@@ -143,6 +143,8 @@ fn ordnance_exhibits() -> impl Iterator<Item = Exhibit> {
 
 #[rustfmt::skip]
 const MODELS: &[Exhibit] = &[
+    // Model only so far; it becomes a catalog ship together with the other new classes.
+    Exhibit::new("ship.concept.39.polier", "Polier", "Schiff", "fleet_v3/ship.concept.39.polier.lod0.glb", [0.0, 4.0, 0.0], 260.0),
     Exhibit::ship("ship.concept.31.kleinschuerfer", "Maulwurf", "fleet_v3/ship.concept.31.kleinschuerfer.lod0.glb"),
     Exhibit::ship("ship.concept.32.zubringer", "Schwalbe", "fleet_v3/ship.concept.32.zubringer.lod0.glb"),
     Exhibit::ship("ship.concept.33.faehre", "Kranich", "fleet_v3/ship.concept.33.faehre.lod0.glb"),

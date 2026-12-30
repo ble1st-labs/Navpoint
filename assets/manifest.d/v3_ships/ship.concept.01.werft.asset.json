@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/construction_ships/ship.concept.01.werft.blend",
-    "sha256": "901dbb0708141ac2818c46c21298bc0a0022ed540bad54ea3fdd3ebab2b24849"
+    "sha256": "385022cce4bda2f3c0abdc8b7c6d22c0e4bfaa041246739361b01c12cc65e1b3"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 6162,
+      "triangles": 7074,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 4738,
+      "triangles": 5650,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 2376,
+      "triangles": 2424,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -77,41 +77,41 @@
   "outputs": [
     {
       "path": "assets/runtime/construction_ships/ship.concept.01.werft.lod0.glb",
-      "bytes": 822748,
-      "sha256": "6a70a6e26096b742f473335be56e9c270bdf6ea9c9bc89ae91df6d43552009bc"
+      "bytes": 945148,
+      "sha256": "09da9bff73538f877130333f2100197cd85e827a626123dadfb3a1f46708acad"
     },
     {
       "path": "assets/runtime/construction_ships/ship.concept.01.werft.lod1.glb",
-      "bytes": 630268,
-      "sha256": "7dedaa057c750498f8032f0c73f4b17be47617f08c9b8884f7aecdfd3cd0510b"
+      "bytes": 752668,
+      "sha256": "c028ca51fae3bf92dcd6ff9740f6c8ddccd9b4c28cd499421b2763ec4b9736f0"
     },
     {
       "path": "assets/runtime/construction_ships/ship.concept.01.werft.lod2.glb",
-      "bytes": 330516,
-      "sha256": "48bbb76de9f747cdec96d401ce6f8bee9d0611817997c3c5f51737dd282c6fda"
+      "bytes": 337140,
+      "sha256": "5685060f0f89bba14c5d9da98202c9177cef64bd4710f890d047bdecf178a7b8"
     },
     {
       "path": "assets/runtime/construction_ships/ship.concept.01.werft_collision.glb",
       "bytes": 5532,
-      "sha256": "bfed487f8b911efb02a9e16aac5255fa49db888b7e048c5b9171f0ee37a96ac0"
+      "sha256": "b780a04e3d1557d394bde1bab34c9fe9ec70642c49d079e8c662abb838c038a4"
     }
   ],
   "previews": [
     {
-      "path": "assets/previews/construction_ships/ship.concept.01.werft.chase.png",
-      "sha256": "fb010480c065695c18a8fcf6d0ef05074b33b072bea4be7f5ae0cc7418667479"
-    },
-    {
-      "path": "assets/previews/construction_ships/ship.concept.01.werft.side.png",
-      "sha256": "a846121b3facc4f340dd627d33e1dffb4d64f7156e2173769a87e4fb0f8667c4"
-    },
-    {
       "path": "assets/previews/construction_ships/ship.concept.01.werft.three_quarter.png",
-      "sha256": "e891b9f88450934c063f61335c04592da48f5ecccdf087400d760658e0ad7e43"
+      "sha256": "933ed1330bf8c21a03dbcd84bd23753f636e370600977005a5f826d58b1d57f8"
+    },
+    {
+      "path": "assets/previews/construction_ships/ship.concept.01.werft.chase.png",
+      "sha256": "026775d02f05372e796fba3bc3ed562eb72034c0793e4c8dc6c35c060780bc2e"
     },
     {
       "path": "assets/previews/construction_ships/ship.concept.01.werft.top.png",
-      "sha256": "7d6a4810dd01e37509030af83dc2bc3f51c88d7b26437b6b1290df7aa9103adf"
+      "sha256": "0e4cd5c03366b0dddf8ea553ba515d74d53a7e66275fd49a7dfe4fb802aa26ef"
+    },
+    {
+      "path": "assets/previews/construction_ships/ship.concept.01.werft.side.png",
+      "sha256": "bd690f40b237cd89ee0b86c61cd7d2ca6d35c76da47046331bd60a0cda22eb5a"
     }
   ],
   "verification": {

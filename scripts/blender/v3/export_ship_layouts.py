@@ -404,7 +404,8 @@ def read_ships():
         if path.stem in ("__init__", "common", "retrofit"):
             continue
         module = importlib.import_module(f"ships.{path.stem}")
-        if not module.ASSET_ID.startswith("ship."):
+        # ``IN_GAME = False``: a model the app has no ship for yet.
+        if not module.ASSET_ID.startswith("ship.") or not getattr(module, "IN_GAME", True):
             continue
         recorder = Recorder()
         module.build(recorder)

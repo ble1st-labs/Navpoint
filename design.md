@@ -120,7 +120,7 @@ Wenige Spezialisten, mehr Generalisten: Spezialrollen sind Ausstattung oder Vari
 | Passagier | Geschlossener, langer Rumpf mit dichten Fensterreihen, viele Kapselluken | Gold `#D4A93A` |
 | Dienst | Werkzeug der Aufgabe sichtbar: Kreuz und Strahlen (Rettung), offenes Schleppgerüst (Schlepper), schlanker Pfeil (Patrouille) | Rettung Weiß mit Rot, Schlepper Grün `#3F9E6B`, Patrouille Dunkelblau `#3A5A8C` |
 
-### 3.1 Die 25 Schiffe
+### 3.1 Die 25 Schiffe und das Bauschiff
 
 Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben stabil; nur der Anzeigename würde sich ändern.
 
@@ -151,6 +151,8 @@ Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben
 | Dienst | **Habicht** (neu: Patrouillenboot) | `ship.concept.37.patrouille` | S | | v3-Graybox |
 | Gas | **Pelikan** (Gassammler) | `ship.concept.12.gassammler` | M | Variante des Dachs | v3-Graybox |
 | Gas | **Libelle** (neu: Kleingassammler) | `ship.concept.38.kleingassammler` | S | Variante des Maulwurfs | v3-Graybox |
+
+Dazu kommt als 26. Modell das Bauschiff **Polier** (`ship.concept.39.polier`, Industrie, XL, `260 u`, v3-Graybox, **nur Modell**). Es ist länger, als die Maßstabskurve für XL vorsieht (Vorgabe zum Bauschiff), und baut Stationen, Plattformen und Satelliten; Einzelheiten in [Schiffsmodelle](docs/ship-models.md#bauschiff-polier-nur-modell).
 
 Alle 25 Schiffe sind als v3-Graybox gebaut. Offen ist die Abnahme aus der Verfolgerkamera auf dem Zielgerät. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge; die neuen Schiffe (31–38) zeigt der Modellviewer ohne Katalogeintrag. Gas, Gaswolken und das Sammeln gibt es im Spiel noch nicht; die beiden Gassammler sind reine Modelle.
 
@@ -259,6 +261,7 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - Der Ablauf ist rückwärts abspielbar (Andocken) und so angelegt, dass Stationen ihn später übernehmen können.
 - **Schub beim An- und Abdocken (allgemeine Regel, auch für spätere Stationen):** Jedes Schiff, das ein Dock verlässt oder anfliegt, zeigt seine Düsen: beim Start schieben die unteren, beim Andocken die oberen hinein, gebremst wird mit den jeweils anderen.
 - **Aufgaben des Werksschiffs (Zielbild, noch keine Spielregeln):** kleine Schiffe bauen; sie im geschlossenen Dock reparieren; Module und Waffen umrüsten; Energie und Munition nachladen; Rettungskapseln und kleine Wracks bergen; beim Stationsbau Bauteile mit den Montagearmen setzen.
+- **Baudrohnen-Bucht:** je zwei Klappen an den vorderen Flanken, eigens für den Bau von Plattformen und Satelliten; Baudrohne ist die Reparaturdrohne (`drone.v3.mend`). Schiffe entstehen in der Deckbucht (ohne Animation). Große Stationen baut auch der Polier ([Schiffsmodelle](docs/ship-models.md#bauschiff-polier-nur-modell)).
 - **Stand:** Darstellung im Modellviewer. Die Simulation kennt weder Docken an Schiffen noch Bauen.
 
 ### 4.10 Manöverdüsen

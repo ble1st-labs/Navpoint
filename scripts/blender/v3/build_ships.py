@@ -697,6 +697,12 @@ def werft(s: Ship):
         s.cyl("MainGlow", (side * 5.0, 0.0, 78.6), 1.8, 0.3, "engine")
         s.cyl("ArmSocket", (side * 12.0, 8.75, -53.0), 1.6, 0.6, "dark", axis="Y", segments=8)
         s.cyl("ArmSocket", (side * 12.0, 9.1, 39.0), 1.6, 0.6, "dark", axis="Y", segments=8)
+    # Frame of the build drone bay, two hatches per flank (ships/retrofit.py).
+    if s.lod != "LOD2":
+        for side in (-1, 1):
+            s.box("BuildBayLine", (side * 29.05, -4.05, -27.5), (0.14, 0.24, 22.6), "accent")
+            for end in (-38.8, -16.2):
+                s.box("BuildBayPost", (side * 29.05, -6.0, end), (0.14, 3.8, 0.5), "accent")
     s.rcs((26.9, -4.0, -51.0), (27.4, -4.0, 40.0), 1.4)
     s.projectors("amboss")
     # Low, streamlined control deck on the stern.

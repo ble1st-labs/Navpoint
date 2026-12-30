@@ -42,7 +42,8 @@ Jede Drohnenklappe ist ein Hartpunkt über einem sichtbaren Schacht (seitlich `6
 |---|---:|---:|---:|---:|
 | Dachs | 1 | – | 2 | – |
 | Holk | 2 | 2 | – | – |
-| Amboss | – | 2 | – | 2 |
+| Amboss | – | 2 | – | 6 |
+| Polier (nur Modell) | – | – | – | 16 |
 | Maulwurf | – | – | 1 | – |
 | Storch | – | 1 | – | – |
 | Passat | 2 | – | – | – |
@@ -58,6 +59,8 @@ Jede Drohnenklappe ist ein Hartpunkt über einem sichtbaren Schacht (seitlich `6
 | Horst | 8 | – | – | 4 |
 
 Kompass, Depesche, Sperber, Hornisse, Schwalbe, Habicht und Lotse haben keine Drohnen.
+
+**Baudrohnen** sind die Reparaturdrohnen (`drone.v3.mend`), dieselben wie in der Bauanimation; ein eigenes Drohnenmodell gibt es dafür nicht. Der Amboss hat dafür eine eigene Bucht an den vorderen Flanken (je zwei Klappen, `(±29, −6, −33)` und `(±29, −6, −22)`, mit Rahmen in Akzentfarbe), zusätzlich zu seinen Greifer- und Reparaturklappen. Er baut damit Plattformen und Satelliten; Schiffe kann er in seiner Deckbucht bauen (dort ohne Animation). Regeln dafür gibt es noch nicht. Die vier neuen Klappen stehen in `ships/retrofit.py`; in `ship_layout_data.rs` kommen sie erst mit dem nächsten Lauf von `export_ship_layouts.py` an, bis dahin bleiben die Schächte im Spiel offen.
 
 ### Landefahrwerk
 
@@ -116,6 +119,30 @@ Gemessene Außenmaße der schlanker gebauten Schiffe (Breite × Höhe mit Masten
 | Amboss | L | 4 | 4 |
 
 Die Simulation führt die U-Plätze aller Schiffe (`SHIP_FITS`). Der Modellkatalog zeigt für Lotse, Kompass und Holk weiterhin keine U-Hardpoints, weil ihre Hardpoint-Definitionen unverändert sind.
+
+## Bauschiff Polier (nur Modell)
+
+`ship.concept.39.polier`, Modul `ships/polier.py`, Klasse XL, `260 u`, Akzent Baugelb `#D9A521`. Er baut Stationen, Plattformen und Satelliten. Es gibt **nur das Modell**: keinen Katalogeintrag, keine Simulationsklasse und keine Zeile in den Layouttabellen (`IN_GAME = False` im Modul). Die Werte sind festgelegt, aber nirgends im Code.
+
+```text
+          ╔═╗              ╔═╗
+   <──────╫─╫──────────────╫─╫──┐▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦──┐
+          ║ ║   Bauschlitz ║ ║  │ ═══ Träger  ▫ Brücke ╞═══
+   <──────╫─╫──────────────╫─╫──┘▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦──┘
+          ╚═╝ Portalkräne  ╚═╝
+```
+
+- **Form:** Gegabelter spitzer Bug aus zwei Auslegern um den offenen Bauschlitz (`26 u` breit, rund `98 u` tief), darüber zwei nach achtern geneigte Portalkräne mit Laufkatze und zwei Greifarmen. Dahinter ein langer flacher Rumpf mit Trägerstapeln an Deck, Ladeluken, kleiner Brücke achtern, zwei Heckflossen und sechs Triebwerken in einer Reihe.
+- **Werte (Vorgabe):** Hülle `3000`, Schild `3000`, Tempo `130`, Drehen `0,5`, Rumpfladeraum `1600`.
+- **Container:** 8 × 100 in den Flanken, `(±25,2, −5,2, z)` mit `z = −4, 22,5, 49, 75,5`.
+- **Baudrohnen:** 16 in vier Buchten zu je vier Klappen: innen an den Auslegern zum Schlitz `(±13, −2, z)` mit `z = −88, −77,5, −67, −56,5`; außen über den Containern `(±29, 4,6, z)` mit `z = 30, 40,5, 51, 61,5`.
+- **Punktverteidigung (2 Sockel):** `(0, 9, −11)` und `(0, 9, 106)`.
+- **Luftschleusen (3 je Flanke):** `(±29, −2, z)` mit `z = −26, 94, 107`.
+- **Traktorprojektoren:** 20, davon 5 in den Bauschlitz.
+- **Rettung:** 6 große Kapseln an Deck, `(±22, 7,65, z)` mit `z = 72, 85, 98`.
+- **U-Plätze:** 6, `(±22, 9, z)` mit `z = −6, 8, 22`. **Täuschkörperwerfer:** 4, `(±29, −1, −66)` und `(±29, −1, 100,5)`.
+- **Kein Fahrwerk, keine Schiffsbucht.**
+- **Maße des Modells:** Breite `61,6`, Höhe `36,5` (mit Kränen), Länge `260`; LOD0/1/2 `10806 / 5638 / 2024` Dreiecke (Budget XL).
 
 ## Generalisten
 

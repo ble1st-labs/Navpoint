@@ -23,6 +23,8 @@ python3 scripts/blender/export_station_layouts.py     # Stationen
 python3 scripts/blender/export_container_rigs.py      # assets/container_rigs.json
 ```
 
+Ein Schiffsmodul mit `IN_GAME = False` ist nur Modell: `export_ship_layouts.py` lässt es aus, bis die App das Schiff kennt (Stand: `ships/polier.py`).
+
 Stationen werden beim Bau von deckungsgleichen Flächen befreit (`scripts/blender/v3/flicker.py`): Die Fläche des kleineren Teils rückt um `0,03` Einheiten nach außen.
 
 ## Waffen und Geschosse
