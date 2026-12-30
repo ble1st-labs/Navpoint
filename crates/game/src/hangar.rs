@@ -130,9 +130,17 @@ fn flank_bay(side: f32, centre: Vec3) -> HangarSpec {
     }
 }
 
+impl HangarSpec {
+    /// Door leaves of the bay.
+    #[cfg(test)]
+    pub(crate) fn leaf_count(&self) -> usize {
+        self.leaves.len()
+    }
+}
+
 /// Amboss mirrors the bays in `scripts/blender/v3/build_ships.py::werft`, the
 /// carriers take theirs from their layouts.
-fn hangar_bays(asset_id: &str) -> Vec<HangarSpec> {
+pub(crate) fn hangar_bays(asset_id: &str) -> Vec<HangarSpec> {
     if asset_id == "ship.concept.01.werft" {
         let deck = Vec3::new(0.0, AMBOSS_DECK, AMBOSS_BAY_Z);
         return vec![deck_bay(deck, deck.y - DECK_DEPTH + REST_HEIGHT)];

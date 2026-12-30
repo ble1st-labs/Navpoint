@@ -115,6 +115,20 @@ pub(crate) fn request_scout_model(world: &mut World, owner: Entity) {
     }
 }
 
+/// Drop a waiting request: the ship is no longer of this class.
+pub(crate) fn forget_owner(world: &mut World, owner: Entity) {
+    if let Some(mut requests) = world.get_resource_mut::<ScoutModelRequests>() {
+        requests.owners.retain(|&waiting| waiting != owner);
+    }
+}
+
+/// Headless tests: treat the model as already loaded.
+#[cfg(test)]
+pub(crate) fn preload_scene(world: &mut World) {
+    let mut requests = world.get_resource_or_init::<ScoutModelRequests>();
+    requests.scene = Some(Handle::default());
+}
+
 /// Resolve the load once and attach the scene to every waiting owner.  Cheap
 /// early return in every frame without a pending request; owned-world system
 /// for the direct child access.
@@ -170,7 +184,10 @@ pub(crate) fn sync_scout_model(world: &mut World) {
     let owners = world.resource::<ScoutModelRequests>().owners.clone();
     let owner_count = owners.len();
     for owner in owners {
-        attach_runtime_model(world, owner, &scene);
+        // The ship may have left the world while the model was loading.
+        if world.get_entity(owner).is_ok() {
+            attach_runtime_model(world, owner, &scene);
+        }
     }
     let mut requests = world.resource_mut::<ScoutModelRequests>();
     requests.scene = Some(scene.clone());

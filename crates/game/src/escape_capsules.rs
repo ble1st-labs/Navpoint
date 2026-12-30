@@ -10,7 +10,7 @@ use crate::cargo_containers::CargoContainer;
 use crate::drones::DroneStation;
 use crate::fleet_assets::FleetShipLodState;
 use crate::hangar::HangarDoor;
-use crate::lod::{SMALL_PART_RADIUS, attach_lods};
+use crate::lod::{LodModel, SMALL_PART_RADIUS, attach_lods};
 use crate::miner_asset::MinerRuntimeAttached;
 use crate::model_catalog::CatalogModelRoot;
 use crate::projectors::ProjectorFixture;
@@ -289,7 +289,14 @@ pub(crate) fn launch_ejected_capsules(world: &mut World) {
             {
                 return None;
             }
-            world.get::<WorldAssetRoot>(child).cloned()
+            // A model with levels of detail hangs its scene one level deeper.
+            world.get::<WorldAssetRoot>(child).cloned().or_else(|| {
+                world.get::<LodModel>(child)?;
+                world
+                    .get::<Children>(child)?
+                    .iter()
+                    .find_map(|scene| world.get::<WorldAssetRoot>(scene).cloned())
+            })
         });
         let wreck = world
             .spawn((Wreck { owner: ship }, transform, Visibility::Visible))

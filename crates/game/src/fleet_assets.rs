@@ -307,6 +307,20 @@ pub(crate) fn present_showroom_ships(world: &mut World) {
     }
 }
 
+/// Headless tests: treat every released ship model as already loaded.
+#[cfg(test)]
+pub(crate) fn preload_ship_scenes(world: &mut World) {
+    let mut cache = FleetAssetCache::default();
+    for spec in V3_SHIP_ASSETS.iter().chain(FLEET_SHIP_ASSETS) {
+        for path in [spec.lod0_glb, spec.lod1_glb, spec.lod2_glb] {
+            cache
+                .entries
+                .insert(path, GltfAssetState::Ready(Handle::default()));
+        }
+    }
+    world.insert_resource(cache);
+}
+
 fn ensure_glb_requested(world: &mut World, path: &'static str) {
     let already_known = world
         .resource::<FleetAssetCache>()

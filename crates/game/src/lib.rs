@@ -39,6 +39,8 @@ mod settings_store;
 mod shield_view;
 mod ship_layout_data;
 mod ship_layouts;
+#[cfg(test)]
+mod ship_presentation_tests;
 mod ship_switch;
 mod skybox;
 mod station_turrets;
@@ -390,12 +392,15 @@ fn present_sector(world: &mut World) {
     let presented = world
         .get_resource::<PresentedSectorGeneration>()
         .map_or(0, |presented| presented.0);
-    let has_unpresented_npc = {
-        let mut query =
-            world.query_filtered::<Entity, (With<NpcShip>, Without<models::Presented>)>();
+    let changed = models::strip_changed_ships(world);
+    let has_unpresented_ship = {
+        let mut query = world.query_filtered::<Entity, (
+            With<navpoint_simulation::ShipState>,
+            Without<models::Presented>,
+        )>();
         query.iter(world).next().is_some()
     };
-    if generation == presented && !has_unpresented_npc {
+    if generation == presented && !changed && !has_unpresented_ship {
         return;
     }
     models::spawn_models(world);
@@ -409,6 +414,7 @@ fn present_sector(world: &mut World) {
 pub(crate) struct PresentedSectorGeneration(pub(crate) u64);
 
 fn follow_player(
+    sector: Option<Res<navpoint_simulation::TestSector>>,
     players: Query<
         (&Position, &Heading, Option<&navpoint_simulation::ShipState>),
         With<PlayerShip>,
@@ -417,7 +423,9 @@ fn follow_player(
     orbit: Res<zoom::CameraOrbit>,
     mut cameras: Query<&mut Transform, With<screens::AppCamera>>,
 ) {
-    let Some((position, heading, state)) = players.iter().next() else {
+    // Ships set by code carry the marker too: the sector names the flown one.
+    let flown = sector.and_then(|sector| players.get(sector.player).ok());
+    let Some((position, heading, state)) = flown.or_else(|| players.iter().next()) else {
         return;
     };
     let Some(mut transform) = cameras.iter_mut().next() else {

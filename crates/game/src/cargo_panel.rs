@@ -154,22 +154,29 @@ fn update_cargo_panel(
     mut shown: Local<Option<Shown>>,
 ) {
     let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
-    let state = players.iter().next().filter(|_| in_sector).map(|player| {
-        let (entity, ship, cargo, transform) = player;
-        let mut held = containers
-            .iter()
-            .filter(|c| c.link.ship() == Some(entity))
-            .collect::<Vec<_>>();
-        held.sort_by_key(|c| (c.unit.berth, c.id));
-        let nearest_free = containers
-            .iter()
-            .filter(|c| c.link.is_free() && sector.as_ref().is_some_and(|s| s.id == c.sector))
-            .map(|c| transform.translation.distance(c.unit.position))
-            .min_by(f32::total_cmp);
-        let label = caption(ship, cargo, &held, nearest_free);
-        let held = fields(cargo, ship, &held);
-        (label, held, user.ui_scale, terminal.0.clone())
-    });
+    // Ships set by code carry the marker too: the sector names the flown one.
+    let flown = sector
+        .as_ref()
+        .and_then(|sector| players.get(sector.player).ok());
+    let state = flown
+        .or_else(|| players.iter().next())
+        .filter(|_| in_sector)
+        .map(|player| {
+            let (entity, ship, cargo, transform) = player;
+            let mut held = containers
+                .iter()
+                .filter(|c| c.link.ship() == Some(entity))
+                .collect::<Vec<_>>();
+            held.sort_by_key(|c| (c.unit.berth, c.id));
+            let nearest_free = containers
+                .iter()
+                .filter(|c| c.link.is_free() && sector.as_ref().is_some_and(|s| s.id == c.sector))
+                .map(|c| transform.translation.distance(c.unit.position))
+                .min_by(f32::total_cmp);
+            let label = caption(ship, cargo, &held, nearest_free);
+            let held = fields(cargo, ship, &held);
+            (label, held, user.ui_scale, terminal.0.clone())
+        });
     if *shown == state && state.is_some() == !panels.is_empty() {
         return;
     }

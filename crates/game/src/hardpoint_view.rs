@@ -201,7 +201,15 @@ pub(crate) fn spawn_hardpoint_views(world: &mut World) {
             .collect::<HashSet<_>>()
     };
 
-    for owner in std::iter::once(sector.player).chain(sector.npcs) {
+    let others = world
+        .query_filtered::<Entity, With<ShipState>>()
+        .iter(world)
+        .collect::<Vec<_>>();
+    // Views already built are skipped, so ships named twice do not matter.
+    for owner in std::iter::once(sector.player)
+        .chain(sector.npcs)
+        .chain(others)
+    {
         spawn_ship_views(world, owner, &assets, &mut existing);
     }
     for station in sector.stations {

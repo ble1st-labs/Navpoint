@@ -12,6 +12,10 @@ use navpoint_simulation::{
 #[derive(Component)]
 pub(crate) struct Presented;
 
+/// The class a ship was presented as; see [`strip_changed_ships`].
+#[derive(Component)]
+struct PresentedAs(ShipClassId);
+
 /// Visual children of a jumpgate; the purple diamond placeholder.
 #[derive(Component)]
 pub(crate) struct GateVisual;
@@ -211,7 +215,15 @@ pub(crate) fn spawn_models(world: &mut World) {
         present_station(world, entity, position, station.id, &shared);
     }
 
-    for entity in std::iter::once(sector.player).chain(sector.npcs.iter().copied()) {
+    // Also ships set by code which are neither the player nor an NPC.
+    let others = world
+        .query_filtered::<Entity, (With<ShipState>, With<Position>, With<Heading>)>()
+        .iter(world)
+        .collect::<Vec<_>>();
+    for entity in std::iter::once(sector.player)
+        .chain(sector.npcs.iter().copied())
+        .chain(others)
+    {
         present_ship(world, entity);
     }
 
@@ -323,6 +335,7 @@ fn present_ship(world: &mut World, entity: Entity) {
     world.entity_mut(entity).insert((
         model_transform(position, heading.forward()),
         Presented,
+        PresentedAs(class_id),
         Visibility::default(),
     ));
     match class_id {
@@ -337,6 +350,56 @@ fn present_ship(world: &mut World, entity: Entity) {
             );
         }
     }
+}
+
+/// Take down everything shown of a ship whose class was changed in place, so
+/// that the next presentation builds it anew.  Whether there was any.
+pub(crate) fn strip_changed_ships(world: &mut World) -> bool {
+    let changed = world
+        .query::<(Entity, &ShipState, &PresentedAs)>()
+        .iter(world)
+        .filter(|(_, state, shown)| state.class.id != shown.0)
+        .map(|(entity, ..)| entity)
+        .collect::<Vec<_>>();
+    for &ship in &changed {
+        crate::hardpoint_view::despawn_hardpoint_views_for_owner(world, ship);
+        // Its model may still be loading.
+        crate::scout_asset::forget_owner(world, ship);
+        crate::miner_asset::forget_owner(world, ship);
+        let children = world
+            .get::<Children>(ship)
+            .map(|children| children.iter().collect::<Vec<_>>())
+            .unwrap_or_default();
+        for child in children {
+            if let Ok(child) = world.get_entity_mut(child) {
+                child.despawn();
+            }
+        }
+        world
+            .entity_mut(ship)
+            .remove::<(
+                Presented,
+                PresentedAs,
+                EjectionVisualApplied,
+                crate::fleet_assets::FleetShipModelRequest,
+                crate::fleet_assets::FleetShipLodState,
+                crate::scout_asset::ScoutRuntimeAttached,
+                crate::scout_asset::ScoutLodState,
+                crate::miner_asset::MinerRuntimeAttached,
+            )>()
+            .remove::<(
+                crate::cargo_containers::CargoContainersAttached,
+                crate::cargo_containers::BerthedContainers,
+                crate::projectors::ProjectorsAttached,
+                crate::escape_capsules::ShipCapsules,
+                crate::hangar::Hangar,
+                crate::drones::DroneBays,
+                crate::landing_gear::LandingGear,
+                crate::rcs::ShipNozzles,
+                crate::rcs::RcsBurst,
+            )>();
+    }
+    !changed.is_empty()
 }
 
 /// Present one solid rocky asteroid scaled to its exact simulation collision radius.

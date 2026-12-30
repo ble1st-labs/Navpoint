@@ -85,6 +85,20 @@ pub(crate) fn request_miner_model(world: &mut World, owner: Entity) {
     }
 }
 
+/// Drop a waiting request: the ship is no longer of this class.
+pub(crate) fn forget_owner(world: &mut World, owner: Entity) {
+    if let Some(mut requests) = world.get_resource_mut::<MinerModelRequests>() {
+        requests.owners.retain(|&waiting| waiting != owner);
+    }
+}
+
+/// Headless tests: treat the model as already loaded.
+#[cfg(test)]
+pub(crate) fn preload_scene(world: &mut World) {
+    let mut requests = world.get_resource_or_init::<MinerModelRequests>();
+    requests.scene = Some(Handle::default());
+}
+
 pub(crate) fn sync_miner_model(world: &mut World) {
     let Some(gltf_handle) = world
         .get_resource::<MinerModelRequests>()

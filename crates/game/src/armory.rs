@@ -8,8 +8,8 @@ use navpoint_simulation::{
     CombatEffects, DockedTo, HardpointDefinition, HardpointType, MODULE_DEFINITIONS,
     ModuleDefinition, ModuleInventory, ModuleSize, ModuleType, PlayerShip, REACTOR_LEVELS,
     REACTOR_MODULES, Reactor, ReactorVariant, ShipClassDefinition, ShipState, SimulationCommand,
-    TurretMode, WeaponDefinition, combat_effects, queue_command, reactor_module, reactor_of,
-    turret_mode,
+    TestSector, TurretMode, WeaponDefinition, combat_effects, queue_command, reactor_module,
+    reactor_of, turret_mode,
 };
 
 use crate::{
@@ -344,10 +344,17 @@ pub(crate) fn describe(
 
 /// Handle one of the docked buttons.
 pub(crate) fn perform(world: &mut World, action: M2Action) {
+    let flown = world
+        .get_resource::<TestSector>()
+        .map(|sector| sector.player);
     let mut players = world
         .query_filtered::<(Entity, &ShipState, &ModuleInventory, Has<DockedTo>), With<PlayerShip>>(
         );
-    let Some((player, state, inventory, docked)) = players.iter(world).next() else {
+    // Ships set by code carry the marker too: the sector names the flown one.
+    let found = flown
+        .and_then(|flown| players.get(world, flown).ok())
+        .or_else(|| players.iter(world).next());
+    let Some((player, state, inventory, docked)) = found else {
         return;
     };
     let class = state.class;
@@ -536,10 +543,14 @@ pub(crate) fn update_armory_panel(world: &mut World) {
     let in_sector = world
         .get_resource::<AppScreen>()
         .is_none_or(|screen| *screen == AppScreen::Sector);
+    let flown = world
+        .get_resource::<TestSector>()
+        .map(|sector| sector.player);
     let mut players = world.query::<(Entity, Has<PlayerShip>, Has<DockedTo>)>();
-    let player = players
-        .iter(world)
-        .find(|(_, player, _)| *player)
+    let player = flown
+        .and_then(|flown| players.get(world, flown).ok())
+        .filter(|(_, player, _)| *player)
+        .or_else(|| players.iter(world).find(|(_, player, _)| *player))
         .map(|(entity, _, docked)| (entity, docked));
     let shown = player.filter(|_| in_sector).and_then(|(player, docked)| {
         let state = world.get::<ShipState>(player)?;
@@ -587,7 +598,7 @@ mod tests {
     use bevy::ecs::system::RunSystemOnce;
     use navpoint_simulation::{
         CommandQueue, CommandResults, HAULER_SHIP_CLASS, MINER_SHIP_CLASS, SCOUT_SHIP_CLASS,
-        STANDARD_SHIP_CLASS, TestSector, WEAPON_DEFINITIONS, execute_queued, spawn_test_sector,
+        STANDARD_SHIP_CLASS, WEAPON_DEFINITIONS, execute_queued, spawn_test_sector,
     };
     use std::collections::BTreeSet;
 
@@ -686,6 +697,53 @@ mod tests {
         press(&mut world, M2Action::ArmoryWeapon);
         press(&mut world, M2Action::ArmoryApply);
         assert!(fitted(&world, player, 1).is_some());
+    }
+
+    /// The panel reaches every mount and reactor of every hull, also the many
+    /// of the Horst and the Seeadler: mount a weapon in each and take it out.
+    #[test]
+    fn the_docked_buttons_work_on_every_place_of_every_ship() {
+        for class in navpoint_simulation::SHIP_CLASSES {
+            let (mut world, player) = docked_world();
+            navpoint_simulation::initialize_ship_runtime(&mut world, player, class);
+            let places = places(class);
+            for (at, &place) in places.iter().enumerate() {
+                let what = format!("{} {place:?}", class.name);
+                let state = world.get::<ShipState>(player).unwrap();
+                let text = describe(
+                    state,
+                    world.get::<ModuleInventory>(player).unwrap(),
+                    TurretMode::Off,
+                    CombatEffects::default(),
+                    world.resource::<ArmorySelection>(),
+                    true,
+                );
+                let lines = text.lines().count();
+                assert!(lines > places.len(), "{what}: {lines} lines");
+                assert_eq!(
+                    text.lines().filter(|line| line.starts_with('>')).count(),
+                    1,
+                    "{what}: {text}"
+                );
+                if let Place::Mount(index) = place {
+                    press(&mut world, M2Action::ArmoryWeapon);
+                    let chosen = world.resource::<ArmorySelection>().preview.expect(&what);
+                    press(&mut world, M2Action::ArmoryApply);
+                    assert_eq!(fitted(&world, player, index), chosen.weapon, "{what}");
+                    press(&mut world, M2Action::ArmoryRemove);
+                    assert!(fitted(&world, player, index).is_none(), "{what}");
+                } else {
+                    press(&mut world, M2Action::ArmoryVariant);
+                    press(&mut world, M2Action::ArmoryApply);
+                }
+                press(&mut world, M2Action::ArmoryMount);
+                assert_eq!(
+                    world.resource::<ArmorySelection>().place % places.len(),
+                    (at + 1) % places.len(),
+                    "{what}"
+                );
+            }
+        }
     }
 
     fn reactor(world: &World, ship: Entity) -> Reactor {
