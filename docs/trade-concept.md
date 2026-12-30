@@ -1,10 +1,11 @@
 # Handels- und Produktionskonzept für Navpoint
 
-- **Status:** Designvorlage, nicht implementiert, nicht gebaut und nicht gerätetestet.
-- **Umfang:** Güterkatalog, Rezepte, Stationen, Preise, Handel, Containerlieferung und Umsetzungsschritte.
+- **Status:** Designvorlage. Handel ist nicht implementiert. Als Erstes werden **nur Güter und Stationsrezepte als Daten** umgesetzt (Abschnitt 8, Schritt 1); alles Weitere ist **später**.
+- **Umfang:** Güterkatalog, Rezepte, Stationen, Versorgung, Preise, Handel, Containerlieferung und Umsetzungsschritte.
+- **Rechnung:** [`scripts/trade_balance.py`](../scripts/trade_balance.py) enthält alle Werte als Daten, führt die Prüfungen aus und erzeugt die Tabellen zwischen den `gen`-Markierungen. Werte dort ändern, dann `python3 scripts/trade_balance.py --write-doc`; `--check-doc` meldet Abweichungen.
 - **Verbindliche Werkzeugentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System (Abschnitt 3.3).
-- **Ergänzende Dokumente:** [Stationskatalog mit 22 Rollen](station-catalog.md), [Stationsdesign](station-design.md), [Jumpgates](jumpgates.md), [Schiffskonzepte](ship-concepts.md), [universelle Loadouts](universal-loadouts.md), [Schiffsmodelle](ship-models.md).
-- **Zahlen:** Mengen, Preise, Zeiten und Nachfrage sind Balance-Hypothesen. Rechnerisch geprüft sind Quelle und Senke je Gut, Herstellbarkeit aus Rohstoffen, Margen und Arbitragefreiheit; im Spiel erprobt ist nichts.
+- **Ergänzende Dokumente:** [Stationskatalog mit 22 Rollen](station-catalog.md), [Stationsdesign](station-design.md), [Jumpgates](jumpgates.md), [Schiffskonzepte](ship-concepts.md), [universelle Loadouts](universal-loadouts.md), [Fixwerte der Schiffe](ship-stats.md), [Reaktoren](reactors.md).
+- **Zahlen:** Mengen, Preise, Zeiten und Nachfrage sind Balance-Hypothesen. Rechnerisch geprüft sind Quelle und Senke je Gut, Herstellbarkeit aus Rohstoffen, Margen, Arbitragefreiheit, Linienauslastung, Versorgungsverhältnisse und die Übereinstimmung mit Munitionswerten und Schiffsbaukosten im Code; im Spiel erprobt ist nichts.
 
 Der Entwurf beschreibt einen möglichen Wirtschaftsraum. Er ist keine Beschreibung des aktuellen Spiels und übernimmt keine Interstellar-Pilot-Mechaniken.
 
@@ -17,25 +18,34 @@ Der Spieler kann schürfen, Gas sammeln, handeln und tanken, produzierende Stati
 3. **Keine Abkürzung:** Vom Rohstoff zum Endprodukt führt mindestens ein Zwischenschritt.
 4. **Stapelbare Güter und Instanzen bleiben getrennt.** Module und Schiffe sind einzelne Instanzen mit Zustand.
 5. **Eine Station kauft, was sie verbraucht, und verkauft, was sie herstellt.** Beides mit demselben Gut tun nur Marktstationen (6.2).
-6. **Die Produktion ist verteilt.** Keine Station stellt mehr als ein Fünftel der Güter her.
-7. **Physische Bündel ändern keine Buchhaltung.** Rollen an einem Standort führen getrennte Rezepte und Bestände.
-8. **Simulation vor Darstellung.** Regeln zuerst mit Headless-Tests in `crates/simulation`.
+6. **Die Produktion ist verteilt.** Keine Station stellt mehr als ein Fünftel der Güterarten her. Gezählt wird: alle Munitionssorten zusammen als **eine** Art, eine Waffen- oder Modulfamilie (alle Größen, Montagearten und Varianten) als eine Art.
+7. **Ein Erzeuger versorgt mehrere Abnehmer** (5.4). Eine Raffinerie liefert bei Volllast Wasser für gut drei Farmen.
+8. **Physische Bündel ändern keine Buchhaltung.** Rollen an einem Standort führen getrennte Rezepte und Bestände.
+9. **Geld wächst nicht unbegrenzt** (6.3).
+10. **Simulation vor Darstellung.** Regeln zuerst mit Headless-Tests in `crates/simulation`.
 
 ### 1.1 Änderungen gegenüber früheren Entscheidungen
 
-| Nr. | Bisher | Neu (Vorschlag, Zustimmung offen) |
+Alle Zeilen sind **angenommen, änderbar**.
+
+| Nr. | Bisher | Neu |
 |---|---|---|
-| **Ä1** | Waffen, Munition, Reparatursätze im Industriewerk (5 + 11) | eigene Station **Arsenal** (Rolle 11) |
+| **Ä1** | Waffen, Munition, Reparatursätze im Industriewerk (5 + 11) | eigene Station **Arsenal** (Rolle 11) für Waffen und Munition |
 | **Ä2** | `electronics` im Modulwerk aus `1 silicon + 1 alloy` | **Elektronikwerk**, über `wafer`: `2 wafer + 1 alloy + 1 polymer` |
 | **Ä3** | alle Module im Industriewerk | verteilt auf Industriewerk, Elektronikwerk und Werft. Der Ausstatter verkauft und montiert S/M, die Werft montiert L (unverändert) |
 | **Ä4** | Farm: `1 water -> 2 food` | `water + nutrients -> crops -> food`; die Farm liefert auch `fiber` und `herbs` |
 | **Ä5** | Raffinerie und Gasraffinerie als ein Standort (3 + 4) | bleibt; dazu das **Chemiewerk** als zweite Station der Rolle 4 (`polymer` schon jetzt statt später) |
 | **Ä6** | 22 Rollen, Nummer 9 frei | neue Rolle **23 Manufaktur** (Luxusgüter); 9 bleibt frei, es sind weiter 22 Rollen |
 | **Ä7** | `ask = base*(0,85+0,50 s)`, `bid = base*(0,65+0,45 s)` | ein Mittelpreis mit symmetrischer Spanne, Abrechnung Einheit für Einheit (6.1) |
+| **Ä8** | Reparatursätze aus dem Arsenal | aus dem **Industriewerk**, damit das Arsenal bei höchstens einem Fünftel der Güterarten bleibt |
+| **Ä9** | Schiffe fertigen Munition angedockt selbst aus `alloy` und `ore` | Nachladen verbraucht **fertige Pakete** aus dem Arsenal (3.4) |
+| **Ä10** | Rezeptzeiten im Sekundenbereich, `0,1` Credit je Energieeinheit | alle Zeiten `× 10`, `0,01` Credit je Energieeinheit; die Preise bleiben gleich |
+| **Ä11** | `2 ice -> 1 water` | `4 ice -> 2 water` je Lauf, `24` statt `12` E/s: doppelter Durchsatz je Linie zum gleichen Stückpreis |
+| **Ä12** | Kassendeckel und Budgets ohne Obergrenze der Geldmenge | feste Obergrenze der Geldmenge (6.3) |
 
 ## 2. Vorhandene Grundlage
 
-Im Code gibt es die Güter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `alloy` (1,5 / 3), das Rezept `2 ore + 2 s + 16 E/s -> 1 alloy` mit Reservierung und Pending-Output, atomare Frachttransfers beim Andocken und NPC-Schürfer, die `ore` mit Mining-Strahlen abbauen und abliefern. Es gibt **keine** Credits, Preise, Käufe oder weiteren Güter. Container lassen sich an den Frachtterminals abgeben, lagern, abholen, füllen und leeren; die Projektoren der Stationen ziehen sie ein ([Stationsdesign](station-design.md) §12.4).
+Im Code gibt es die Frachtgüter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `alloy` (1,5 / 3), das Rezept `2 ore + 2 s + 16 E/s -> 1 alloy` mit Reservierung und Pending-Output, atomare Frachttransfers beim Andocken und NPC-Schürfer, die `ore` mit Mining-Strahlen abbauen und abliefern. Die 24 Munitionssorten stehen mit Paketgröße, Volumen, Masse und Preis als `AmmoDefinition` in `crates/simulation/src/weapons.rs` und in der Content-Datenbank; Schiffe füllen angedockt ihre Magazine aus `alloy` und `ore`. Die Baukosten der Schiffe stehen in `crates/simulation/src/build_costs.rs`, gebaut wird noch nichts. Es gibt **keine** Credits, Preise für Käufe, Stationsrezepte oder weiteren Frachtgüter. Container lassen sich an den Frachtterminals abgeben, lagern, abholen, füllen und leeren; die Projektoren der Stationen ziehen sie ein ([Stationsdesign](station-design.md) §12.4). Alle Stationen dieses Konzepts sind als Modelle gebaut und im Spiel aufgestellt.
 
 ## 3. Güterkatalog
 
@@ -46,11 +56,11 @@ Im Code gibt es die Güter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `allo
 | Rohstoffe | 6 | gefördert oder aus Wracks |
 | Raffinate | 7 | erste Verarbeitung |
 | Zwischenprodukte | 11 | Agrar, Halbzeuge, Vorprodukte |
-| Bauteile | 5 | Zutaten für Module und Schiffe |
+| Bauteile | 5 | Zutaten für Module, Schiffe und Stationen |
 | Endprodukte | 3 | Grundbedarf und Verbrauchsmaterial |
 | Munition | 24 | Geschosse, Raketen, Minen, Täuschkörper |
 | Luxusgüter | 6 | eigene Ketten, hohe Marge, kleine Märkte |
-| Module und Waffen | 21 Familien | Instanzen in S und M (4.4) |
+| Module und Waffen | 26 Familien | Instanzen in S, M und L (4.4) |
 
 | Lager | Bedeutung | Darstellung außen |
 |---|---|---|
@@ -64,106 +74,120 @@ Ein Außencontainer (30 oder 100 Volumen, `design.md` §4.11) trägt genau ein G
 
 ### 3.2 Güter
 
-Preis = Basispreis in Credits je Einheit. „Module“ meint die Modulrezepte aus 4.4.
+Preis = Basispreis in Credits je Einheit. „Module“ meint die Modulrezepte aus 4.4, „Munition“ die Rezepte unten.
 
 **Rohstoffe**
 
+<!-- gen:goods-raw -->
 | ID | Gut | Volumen / Masse | Preis | Lager | Quelle → Verbrauch |
 |---|---|---|---|---|---|
-| `ore` | Erz | 2 / 4 | 10 | bulk | Förderschiffe → Legierung |
+| `ore` | Erz | 2 / 4 | 10 | bulk | Förderschiffe → Legierung, Munition |
 | `ice` | Eis | 2 / 3 | 8 | bulk | Förderschiffe → Wasser |
 | `silicate` | Silikat | 2 / 4 | 9 | bulk | Förderschiffe → Silizium |
-| `gas` | Rohgas | 2 / 1 | 8 | tank | Gassammler → Treibstoff, Kühlmittel, Polymer, Nährlösung |
+| `gas` | Rohgas | 2 / 1 | 8 | tank | Förderschiffe → Treibstoff, Kühlmittel, Polymer, Nährlösung |
 | `crystal_raw` | Rohkristall | 1 / 2 | 30 | bulk | Förderschiffe → Optik, Schliffstein |
-| `salvage` | Schrott | 2 / 4 | 7 | bulk | Wracks, Bergungsstation → Legierung |
+| `salvage` | Schrott | 2 / 4 | 7 | bulk | Wracks, Bergung → Legierung |
+<!-- /gen -->
 
 **Raffinate**
 
+<!-- gen:goods-refined -->
 | ID | Gut | Volumen / Masse | Preis | Lager | Quelle → Verbrauch |
 |---|---|---|---|---|---|
-| `alloy` | Legierung | 1,5 / 3 | 38 | general | Raffinerie → Struktur, Zelle, Elektronik, Panzerplatte, Munition, Schmuck |
-| `water` | Wasser | 1 / 2 | 30 | tank | Raffinerie → Farm, Chemie, Wafer, Kühlmittel, Manufaktur, Medikamente, Unterhalt, Habitat |
+| `alloy` | Legierung | 1,5 / 3 | 38 | general | Raffinerie → Panzerplatte, Elektronik, Strukturteil, Energiezelle, Schmuck, Munition |
+| `water` | Wasser | 1 / 2 | 30 | tank | Raffinerie → Kühlmittel, Polymer, Nährlösung, Bio-Extrakt, Feldfrucht, Faser, Kräuter, Nahrung, Wafer, Maische, Delikatessen, Parfüm, Medikamente, Unterhalt, Habitat |
 | `silicon` | Silizium | 1 / 2 | 38 | general | Raffinerie → Wafer, Optik |
-| `fuel` | Treibstoff | 1 / 1,5 | 35 | tank | Raffinerie → Energiezelle, Treibladung |
-| `coolant` | Kühlmittel | 1 / 1,5 | 66 | tank | Raffinerie → Module (Generator, Capacitor), Unterhalt |
-| `polymer` | Polymer | 1 / 1 | 82 | general | Chemiewerk → Elektronik, Panzerplatte, Treibladung, Reparatursatz, Manufaktur, Medikamente |
-| `nutrients` | Nährlösung | 1 / 1 | 33 | tank | Chemiewerk → Farm |
+| `fuel` | Treibstoff | 1 / 1,5 | 35 | tank | Raffinerie → Treibladung, Energiezelle |
+| `coolant` | Kühlmittel | 1 / 1,5 | 66 | tank | Raffinerie → Module, Unterhalt |
+| `polymer` | Polymer | 1 / 1 | 82 | general | Chemiewerk → Panzerplatte, Treibladung, Elektronik, Reparatursatz, Edelbrand, Gewebe, Parfüm, Medikamente, Munition |
+| `nutrients` | Nährlösung | 1 / 1 | 33 | tank | Chemiewerk → Feldfrucht, Faser, Kräuter |
+<!-- /gen -->
 
 **Zwischenprodukte**
 
+<!-- gen:goods-intermediate -->
 | ID | Gut | Volumen / Masse | Preis | Lager | Quelle → Verbrauch |
 |---|---|---|---|---|---|
 | `crops` | Feldfrucht | 1 / 1 | 37 | cool | Farm → Nahrung, Maische, Delikatessen |
 | `fiber` | Faser | 1 / 0,5 | 56 | general | Farm → Gewebe |
-| `herbs` | Kräuter | 0,5 / 0,5 | 59 | cool | Farm → Bio-Extrakt, Delikatessen, Mode |
+| `herbs` | Kräuter | 0,5 / 0,5 | 59 | cool | Farm → Bio-Extrakt, Mode, Delikatessen |
 | `hull_plate` | Panzerplatte | 2 / 5 | 270 | general | Raffinerie → Rumpfsektion |
 | `wafer` | Wafer | 0,5 / 0,5 | 63 | secure | Elektronikwerk → Elektronik |
-| `optics` | Optik | 0,5 / 0,5 | 130 | secure | Elektronikwerk → Sensoreinheit, Holo-Kunst, Mining 1, Forschung |
-| `propellant` | Treibladung | 1 / 1 | 99 | tank | Chemiewerk → Munition, Rakete |
-| `bio_extract` | Bio-Extrakt | 0,5 / 0,5 | 345 | cool | Chemiewerk → Medikamente, Parfüm |
+| `optics` | Optik | 0,5 / 0,5 | 130 | secure | Elektronikwerk → Sensoreinheit, Holo-Kunst, Module, Forschung |
+| `propellant` | Treibladung | 1 / 1 | 99 | tank | Chemiewerk → Munition |
+| `bio_extract` | Bio-Extrakt | 0,5 / 0,5 | 345 | cool | Chemiewerk → Parfüm, Medikamente |
 | `textile` | Gewebe | 1 / 1 | 210 | general | Manufaktur → Mode |
 | `mash` | Maische | 1 / 1 | 120 | tank | Manufaktur → Edelbrand |
 | `gemstone` | Schliffstein | 0,2 / 0,2 | 120 | secure | Manufaktur → Schmuck, Forschung |
+<!-- /gen -->
 
 **Bauteile**
 
+<!-- gen:goods-component -->
 | ID | Gut | Volumen / Masse | Preis | Lager | Quelle → Verbrauch |
 |---|---|---|---|---|---|
-| `structure` | Strukturteil | 3 / 6 | 125 | general | Industriewerk → Module, Rumpfsektion, Rakete, Reparatursatz |
-| `electronics` | Elektronik | 1 / 1 | 385 | secure | Elektronikwerk → Module, Sensoreinheit, Reparatursatz, Holo-Kunst, Forschung |
-| `sensor_unit` | Sensoreinheit | 1 / 1 | 795 | secure | Elektronikwerk → Rakete, Module (Survey, Repair), Forschung |
-| `power_cell` | Energiezelle | 1 / 2 | 120 | general | Industriewerk → Module, Unterhalt, Plattformen |
-| `hull_section` | Rumpfsektion | 12 / 24 | 1250 | general | Werft → Schiffbau, Hangar-Modul |
+| `structure` | Strukturteil | 3 / 6 | 125 | general | Industriewerk → Reparatursatz, Rumpfsektion, Munition, Module, Schiffbau |
+| `electronics` | Elektronik | 1 / 1 | 385 | secure | Elektronikwerk → Sensoreinheit, Reparatursatz, Holo-Kunst, Munition, Module, Forschung, Schiffbau |
+| `sensor_unit` | Sensoreinheit | 1 / 1 | 795 | secure | Elektronikwerk → Munition, Module, Forschung |
+| `power_cell` | Energiezelle | 1 / 2 | 120 | general | Industriewerk → Munition, Module, Unterhalt, Wache, Schiffbau |
+| `hull_section` | Rumpfsektion | 12 / 24 | 1250 | general | Werft → Module, Schiffbau |
+<!-- /gen -->
 
 **Endprodukte**
 
+<!-- gen:goods-end -->
 | ID | Gut | Volumen / Masse | Preis | Lager | Quelle → Verbrauch |
 |---|---|---|---|---|---|
-| `food` | Nahrung | 1 / 1 | 54 | cool | Farm → Habitat, Unterhalt, Passagiere |
-| `medicine` | Medikamente | 0,2 / 0,2 | 180 | cool | Habitat (Medizin) → Habitat, Wache |
-| `repair_kit` | Reparatursatz | 1 / 2 | 455 | general | Arsenal → Stationsunterhalt, Schiffsreparatur |
+| `food` | Nahrung | 1 / 1 | 54 | cool | Farm → Unterhalt, Habitat, Passagiere |
+| `medicine` | Medikamente | 0,2 / 0,2 | 180 | cool | Habitat → Habitat, Wache |
+| `repair_kit` | Reparatursatz | 1 / 2 | 455 | general | Industriewerk → Unterhalt, Wache |
+<!-- /gen -->
 
 **Munition**
 
-Eine Einheit ist ein Paket mit der genannten Menge. Energiewaffen (Pulslaser, Schwerer Laser, Defense Pulse, Punktverteidigung Laser, Bergbaustrahl) brauchen keine Munition. Waffen und Varianten: [universelle Loadouts](universal-loadouts.md) §4.
+Eine Einheit ist ein Paket mit der genannten Menge. Alle Sorten liegen in `secure`, sind `restricted`, kommen aus dem Arsenal und gehen an Schiffe, Stationen und Plattformen. Energiewaffen (Pulslaser, Schwerer Laser, Defense Pulse, Punktverteidigung Laser, Bergbaustrahl) brauchen keine Munition. Waffen und Varianten: [universelle Loadouts](universal-loadouts.md) §4. „Bedarf/h“ sind Pakete im Referenzsektor (5.6).
 
-| ID | Gut | Volumen / Masse | Preis | Lager | Quelle → Verbrauch |
-|---|---|---|---|---|---|
-| `cannon_ammo` | Kanonenmunition (20 Schuss · Autokanone (Grundform, Sturm, Präzision)) | 0,1 / 0,2 | 22 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `ap_ammo` | Panzerbrecher (10 Schuss · Autokanone Panzerbrecher) | 0,1 / 0,3 | 47 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `rail_slug` | Railgeschoss (4 Schuss · Railkanone (Grundform, Schnelllader)) | 0,5 / 1 | 79 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `rail_heavy` | Wuchtgeschoss (4 Schuss · Railkanone Wuchtgeschoss) | 0,5 / 1,5 | 125 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `rail_penetrator` | Durchschlagsgeschoss (4 Schuss · Railkanone Durchschlag) | 0,5 / 1 | 175 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `swarm_pack` | Schwarmpaket (1 Salve · Schwarmraketen) | 1 / 2 | 275 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `swarm_hunter` | Jägerschwarm (1 Salve · Variante Jäger) | 1 / 2 | 430 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `swarm_area` | Flächenschwarm (1 Salve · Variante Fläche) | 1 / 2 | 315 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `swarm_dense` | Dichtschwarm (1 Salve · Variante Dichtschwarm) | 1,5 / 3 | 420 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `missile` | Lenkrakete (1 Stück · Lenkraketen) | 1 / 2 | 430 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `missile_chaser` | Verfolgerrakete (1 Stück · Variante Verfolger) | 1 / 2 | 470 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `missile_breaker` | Schildknacker (1 Stück · Variante Schildknacker) | 1 / 2 | 480 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `missile_hardened` | Störfeste Rakete (1 Stück · Variante Störfest) | 1 / 2 | 770 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `torpedo` | Torpedo (1 Stück · Torpedo) | 4 / 8 | 1120 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `torpedo_siege` | Belagerungstorpedo (1 Stück · Variante Belagerung) | 4 / 10 | 1300 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `torpedo_emp` | EMP-Torpedo (1 Stück · Variante EMP) | 4 / 8 | 1320 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `torpedo_light` | Leichttorpedo (1 Stück · Variante Leichttorpedo) | 2,5 / 5 | 745 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `mine_contact` | Kontaktmine (1 Stück · Minenwerfer) | 1 / 2 | 84 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `mine_proximity` | Näherungsmine (1 Stück · Variante Näherung) | 1 / 2 | 185 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `mine_lure` | Lockmine (1 Stück · Variante Lockmine) | 1 / 2 | 305 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `mine_sticky` | Haftmine (1 Stück · Variante Haftmine) | 1 / 2 | 155 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `pd_ammo` | Abwehrmunition (40 Schuss · Punktverteidigung (Gatling, Nahwächter)) | 0,1 / 0,2 | 22 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `flak_ammo` | Flakmunition (20 Schuss · Punktverteidigung Flak) | 0,2 / 0,4 | 47 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
-| `decoy` | Täuschkörper (10 Stück · Täuschkörperwerfer) | 0,2 / 0,4 | 82 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+<!-- gen:ammo -->
+| ID | Paket (Inhalt · Waffe) | Volumen / Masse | Rezept: Pakete ← Eingänge | s | E/s | Preis | Bedarf/h |
+|---|---|---|---|---:|---:|---:|---:|
+| `cannon_ammo` | Kanonenmunition (20 · Autokanone (Grundform, Sturm, Präzision)) | 0,1 / 0,2 | 10 ← 1 `alloy`, 1 `propellant` | 40 | 20 | 22 | 120 |
+| `ap_ammo` | Panzerbrecher (10 · Autokanone Panzerbrecher) | 0,1 / 0,3 | 6 ← 2 `alloy`, 1 `propellant` | 50 | 20 | 47 | 45 |
+| `rail_slug` | Railgeschoss (4 · Railkanone (Grundform, Schnelllader)) | 0,5 / 1 | 4 ← 2 `alloy`, 1 `power_cell` | 60 | 24 | 79 | 12 |
+| `rail_heavy` | Wuchtgeschoss (4 · Railkanone Wuchtgeschoss) | 0,5 / 1,5 | 3 ← 3 `alloy`, 1 `power_cell` | 60 | 24 | 125 | 6 |
+| `rail_penetrator` | Durchschlagsgeschoss (4 · Railkanone Durchschlag) | 0,5 / 1 | 3 ← 2 `alloy`, 1 `structure`, 1 `power_cell` | 80 | 24 | 175 | 6 |
+| `swarm_pack` | Schwarmpaket (1 · Schwarmraketen) | 1 / 2 | 4 ← 1 `structure`, 1 `electronics`, 2 `propellant` | 80 | 24 | 275 | 8 |
+| `swarm_hunter` | Jägerschwarm (1 · Variante Jäger) | 1 / 2 | 4 ← 1 `structure`, 1 `sensor_unit`, 2 `propellant` | 100 | 24 | 430 | 4 |
+| `swarm_area` | Flächenschwarm (1 · Variante Fläche) | 1 / 2 | 4 ← 1 `structure`, 1 `electronics`, 3 `propellant` | 100 | 24 | 315 | 4 |
+| `swarm_dense` | Dichtschwarm (1 · Variante Dichtschwarm) | 1,5 / 3 | 3 ← 1 `structure`, 1 `electronics`, 3 `propellant` | 100 | 24 | 420 | 3 |
+| `missile` | Lenkrakete (1 · Lenkraketen) | 1 / 2 | 4 ← 1 `structure`, 1 `sensor_unit`, 2 `propellant` | 100 | 24 | 430 | 8 |
+| `missile_chaser` | Verfolgerrakete (1 · Variante Verfolger) | 1 / 2 | 4 ← 1 `structure`, 1 `sensor_unit`, 3 `propellant` | 120 | 24 | 470 | 4 |
+| `missile_breaker` | Schildknacker (1 · Variante Schildknacker) | 1 / 2 | 4 ← 1 `structure`, 1 `sensor_unit`, 2 `propellant`, 1 `power_cell` | 120 | 24 | 480 | 4 |
+| `missile_hardened` | Störfeste Rakete (1 · Variante Störfest) | 1 / 2 | 3 ← 1 `structure`, 1 `sensor_unit`, 1 `electronics`, 2 `propellant` | 120 | 24 | 770 | 3 |
+| `torpedo` | Torpedo (1 · Torpedo) | 4 / 8 | 2 ← 2 `structure`, 1 `sensor_unit`, 4 `propellant` | 160 | 32 | 1120 | 3 |
+| `torpedo_siege` | Belagerungstorpedo (1 · Variante Belagerung) | 4 / 10 | 2 ← 3 `structure`, 1 `sensor_unit`, 5 `propellant` | 180 | 32 | 1300 | 1,5 |
+| `torpedo_emp` | EMP-Torpedo (1 · Variante EMP) | 4 / 8 | 2 ← 2 `structure`, 1 `sensor_unit`, 3 `power_cell`, 3 `propellant` | 180 | 32 | 1320 | 1,5 |
+| `torpedo_light` | Leichttorpedo (1 · Variante Leichttorpedo) | 2,5 / 5 | 3 ← 2 `structure`, 1 `sensor_unit`, 4 `propellant` | 140 | 32 | 745 | 2,5 |
+| `mine_contact` | Kontaktmine (1 · Minenwerfer) | 1 / 2 | 6 ← 1 `structure`, 2 `propellant` | 60 | 20 | 84 | 4 |
+| `mine_proximity` | Näherungsmine (1 · Variante Näherung) | 1 / 2 | 6 ← 1 `structure`, 1 `electronics`, 2 `propellant` | 80 | 20 | 185 | 4 |
+| `mine_lure` | Lockmine (1 · Variante Lockmine) | 1 / 2 | 4 ← 1 `structure`, 1 `electronics`, 1 `polymer`, 2 `propellant` | 80 | 20 | 305 | 2 |
+| `mine_sticky` | Haftmine (1 · Variante Haftmine) | 1 / 2 | 5 ← 1 `structure`, 2 `polymer`, 2 `propellant` | 80 | 20 | 155 | 4 |
+| `pd_ammo` | Abwehrmunition (40 · Punktverteidigung (Gatling, Nahwächter)) | 0,1 / 0,2 | 10 ← 1 `alloy`, 1 `propellant` | 40 | 20 | 22 | 12 |
+| `flak_ammo` | Flakmunition (20 · Punktverteidigung Flak) | 0,2 / 0,4 | 8 ← 1 `alloy`, 2 `propellant` | 50 | 20 | 47 | 12 |
+| `decoy` | Täuschkörper (10 · Täuschkörperwerfer) | 0,2 / 0,4 | 1 ← 1 `alloy`, 1 `ore` | 40 | 16 | 82 | 12,8 |
+<!-- /gen -->
 
 **Luxusgüter**
 
+<!-- gen:goods-luxury -->
 | ID | Gut | Volumen / Masse | Preis | Lager | Quelle → Verbrauch |
 |---|---|---|---|---|---|
-| `spirits` | Edelbrand | 1 / 1 | 680 | general | Manufaktur → Habitat, Hauptquartiere, Passagiere |
-| `delicacies` | Delikatessen | 0,5 / 0,5 | 235 | cool | Manufaktur → Habitat, Hauptquartiere, Passagiere |
-| `perfume` | Parfüm | 0,2 / 0,2 | 470 | general | Manufaktur → Habitat, Hauptquartiere |
-| `fashion` | Mode | 1 / 0,5 | 990 | general | Manufaktur → Habitat, Hauptquartiere |
-| `jewelry` | Schmuck | 0,2 / 0,3 | 390 | secure | Manufaktur → Habitat, Hauptquartiere |
-| `holo_art` | Holo-Kunst | 1 / 1 | 1090 | secure | Manufaktur → Habitat, Hauptquartiere |
+| `spirits` | Edelbrand | 1 / 1 | 680 | general | Manufaktur → Habitat, HQ, Passagiere |
+| `delicacies` | Delikatessen | 0,5 / 0,5 | 235 | cool | Manufaktur → Habitat, HQ, Passagiere |
+| `perfume` | Parfüm | 0,2 / 0,2 | 470 | general | Manufaktur → Habitat, HQ |
+| `fashion` | Mode | 1 / 0,5 | 990 | general | Manufaktur → Habitat, HQ |
+| `jewelry` | Schmuck | 0,2 / 0,3 | 390 | secure | Manufaktur → Habitat, HQ |
+| `holo_art` | Holo-Kunst | 1 / 1 | 1090 | secure | Manufaktur → Habitat, HQ |
+<!-- /gen -->
 
 `survey_data` und Passagier- oder Frachtverträge sind Daten, keine Güter.
 
@@ -179,19 +203,23 @@ Eine Einheit ist ein Paket mit der genannten Menge. Energiewaffen (Pulslaser, Sc
 
 - Keine Zufallserträge ohne kontrollierbares RNG-Konzept; keine Gratis-Fracht.
 - Asteroiden und Wolken sind endlich; Neubelegung ist ein eigenes deterministisches Ereignis.
-- `Mining 1` (Utility) und `Mining Beam 1-F/T` (Waffe) bleiben getrennte Varianten; die primäre ist noch zu wählen.
+- `Mining 1` (Utility) und `Mining Beam 1-F/T` (Waffe) bleiben getrennte Varianten. Primär ist der Mining Beam bzw. die Werkzeugfassung des Dachs, wie heute im Code (**angenommen, änderbar**).
 - `crystal_raw` liegt in wenigen Kristalladern und ist der knappe Rohstoff hinter Optik und Schmuck.
 - Vor der Umsetzung festzulegen: Beam-Dauer, Energiebedarf und Cargo-Aufnahme (Sammler-/Traktor-Modul oder direkte Strecke). Eine Wärme-/Coolant-Mechanik ist damit nicht freigegeben.
+
+### 3.4 Nachladen (später)
+
+Ein neues Magazin ist nie gratis. Sobald es Bestände gibt, zieht das Nachladen **ganze Pakete** der Sorte der Waffe, zuerst aus dem Stationslager gegen Bezahlung, dann aus dem eigenen Frachtraum. Angebrochene Pakete bleiben im Magazin. Die heutige Eigenfertigung aus `alloy` und `ore` entfällt dann (**angenommen, änderbar**): Sie kostet nur rund `0,59` des Basispreises, also weniger als der billigste Paketkauf (`0,80`), und nähme dem Arsenal jeden Kunden. Die Ladeströme (Schuss je Sekunde) aus [universelle Loadouts](universal-loadouts.md) §4.5 bleiben. Der Ausstatter berechnet die Erstfüllung einer neu gekauften Waffe. Stationstürme und Stationsverteidigung bleiben unbegrenzt versorgt und verbrauchen keine Güter.
 
 ## 4. Rezepte
 
 ### 4.1 Regeln
 
-- Ein Lauf reserviert alle Inputs atomar, dauert `s` Sekunden und braucht `E/s`. Linien: **S 16 / M 24 / L 32 E/s**.
-- Eine Linie läuft nur, solange der Ausgangsbestand unter dem Zielbestand liegt.
-- Verarbeitungskosten: `0,1` Credit je Energieeinheit.
-- Basispreis: `(Inputwert + Energiekosten) / Ausbeute × Faktor`, aufgerundet (ab 100 auf 5er, ab 1000 auf 10er). Faktor Raffinat/Zwischenprodukt `1,6`, Bauteil/Endprodukt/Modul `1,5`, Luxus `2,0`.
-- Jedes Rezept bleibt im schlechtesten Fall im Plus: Inputs zum höchsten Ankaufspreis, Ausgang zum niedrigsten Verkaufspreis.
+- Ein Lauf reserviert alle Inputs atomar, dauert `s` Sekunden und braucht `E/s`. Linien: **S 16 / M 24 / L 32 E/s**. Eine Linie nimmt jedes Rezept ihrer Station und Liniengruppe (5.4), dessen `E/s` in ihre Klasse passt.
+- Eine Linie läuft nur, solange der Ausgangsbestand unter dem Zielbestand liegt. So entsteht trotz freier Kapazität keine Schwemme.
+- Verarbeitungskosten: `0,01` Credit je Energieeinheit.
+- Basispreis: `(Inputwert + Energiekosten) / Ausbeute × Faktor`, aufgerundet (ab 100 auf 5er, ab 1000 auf 10er). Faktor Raffinat/Zwischenprodukt `1,6`, Bauteil/Endprodukt/Munition/Modul `1,5`, Luxus `2,0`.
+- Jedes Rezept bleibt im schlechtesten Fall im Plus: Inputs zum höchsten Ankaufspreis (`1,175 × base`), Ausgang zum niedrigsten Verkaufspreis (`0,795 × base`).
 - Mengen sind abstrakte Spieleinheiten ohne Massenerhaltung.
 
 ### 4.2 Wichtigste Ketten
@@ -200,7 +228,8 @@ Eine Einheit ist ein Paket mit der genannten Menge. Energiewaffen (Pulslaser, Sc
 ore ─► alloy ─► structure ─┐
 silicate ─► silicon ─► wafer ─► electronics ─┼─► Module, Waffen
 gas ─► fuel ─► power_cell ─┘
-alloy + polymer ─► hull_plate ─► hull_section ─► Schiff
+alloy + polymer ─► hull_plate ┐
+structure ────────────────────┴─► hull_section ─► Schiff, Station
 ice ─► water ┐
 gas ─────────┴─► nutrients ─► crops ─► food
 fuel + polymer ─► propellant ─► Munition (24 Sorten)
@@ -217,197 +246,410 @@ Die längsten Wege haben fünf Verarbeitungsschritte, etwa `spirits` (Eis → Wa
 
 ### 4.3 Rezepte je Station
 
+Die 24 Munitionsrezepte des Arsenals stehen mit Zeit, Energie und Preis in der Munitionstabelle in 3.2.
+
+<!-- gen:recipes-refinery -->
 | Raffinerie | Eingänge | s | E/s |
 |---|---|---:|---:|
-| 1 `alloy` | 2 `ore` | 2 | 16 |
-| 1 `alloy` | 3 `salvage` | 3 | 16 |
-| 1 `water` | 2 `ice` | 2 | 12 |
-| 1 `silicon` | 2 `silicate` | 3 | 18 |
-| 1 `fuel` | 2 `gas` | 3 | 18 |
-| 1 `coolant` | 1 `water`, 1 `gas` | 2 | 14 |
-| 1 `hull_plate` | 2 `alloy`, 1 `polymer` | 4 | 20 |
+| 1 `alloy` | 2 `ore` | 20 | 16 |
+| 1 `alloy` | 3 `salvage` | 30 | 16 |
+| 2 `water` | 4 `ice` | 20 | 24 |
+| 1 `silicon` | 2 `silicate` | 30 | 18 |
+| 1 `fuel` | 2 `gas` | 30 | 18 |
+| 1 `coolant` | 1 `water`, 1 `gas` | 20 | 14 |
+| 1 `hull_plate` | 2 `alloy`, 1 `polymer` | 40 | 20 |
+<!-- /gen -->
 
+<!-- gen:recipes-chemistry -->
 | Chemiewerk | Eingänge | s | E/s |
 |---|---|---:|---:|
-| 1 `polymer` | 2 `gas`, 1 `water` | 3 | 16 |
-| 2 `nutrients` | 1 `gas`, 1 `water` | 2 | 12 |
-| 2 `propellant` | 1 `fuel`, 1 `polymer` | 3 | 20 |
-| 1 `bio_extract` | 3 `herbs`, 1 `water` | 4 | 16 |
+| 1 `polymer` | 2 `gas`, 1 `water` | 30 | 16 |
+| 2 `nutrients` | 1 `gas`, 1 `water` | 20 | 12 |
+| 2 `propellant` | 1 `fuel`, 1 `polymer` | 30 | 20 |
+| 1 `bio_extract` | 3 `herbs`, 1 `water` | 40 | 16 |
+<!-- /gen -->
 
+<!-- gen:recipes-farm -->
 | Farm | Eingänge | s | E/s |
 |---|---|---:|---:|
-| 3 `crops` | 1 `water`, 1 `nutrients` | 6 | 10 |
-| 2 `fiber` | 1 `water`, 1 `nutrients` | 6 | 10 |
-| 2 `herbs` | 1 `water`, 1 `nutrients` | 8 | 12 |
-| 3 `food` | 2 `crops`, 1 `water` | 4 | 10 |
+| 3 `crops` | 1 `water`, 1 `nutrients` | 60 | 10 |
+| 2 `fiber` | 1 `water`, 1 `nutrients` | 60 | 10 |
+| 2 `herbs` | 1 `water`, 1 `nutrients` | 80 | 12 |
+| 3 `food` | 2 `crops`, 1 `water` | 40 | 10 |
+<!-- /gen -->
 
+<!-- gen:recipes-electronics -->
 | Elektronikwerk | Eingänge | s | E/s |
 |---|---|---:|---:|
-| 2 `wafer` | 1 `silicon`, 1 `water` | 4 | 24 |
-| 1 `optics` | 1 `crystal_raw`, 1 `silicon` | 5 | 24 |
-| 1 `electronics` | 2 `wafer`, 1 `alloy`, 1 `polymer` | 4 | 24 |
-| 1 `sensor_unit` | 1 `electronics`, 1 `optics` | 5 | 24 |
+| 2 `wafer` | 1 `silicon`, 1 `water` | 40 | 24 |
+| 1 `optics` | 1 `crystal_raw`, 1 `silicon` | 50 | 24 |
+| 1 `electronics` | 2 `wafer`, 1 `alloy`, 1 `polymer` | 40 | 24 |
+| 1 `sensor_unit` | 1 `electronics`, 1 `optics` | 50 | 24 |
+<!-- /gen -->
 
-| Industriewerk und Werft | Eingänge | s | E/s |
+<!-- gen:recipes-industry -->
+| Industriewerk | Eingänge | s | E/s |
 |---|---|---:|---:|
-| 1 `structure` | 2 `alloy` | 3 | 16 |
-| 1 `power_cell` | 1 `fuel`, 1 `alloy` | 3 | 20 |
-| 1 `hull_section` | 2 `structure`, 2 `hull_plate` | 12 | 32 |
+| 1 `structure` | 2 `alloy` | 30 | 16 |
+| 1 `power_cell` | 1 `fuel`, 1 `alloy` | 30 | 20 |
+| 2 `repair_kit` | 1 `structure`, 1 `electronics`, 1 `polymer` | 60 | 24 |
+<!-- /gen -->
 
-| Arsenal | Eingänge | s | E/s |
+<!-- gen:recipes-shipyard -->
+| Werft | Eingänge | s | E/s |
 |---|---|---:|---:|
-| 10 `cannon_ammo` | 1 `alloy`, 1 `propellant` | 4 | 20 |
-| 6 `ap_ammo` | 2 `alloy`, 1 `propellant` | 5 | 20 |
-| 4 `rail_slug` | 2 `alloy`, 1 `power_cell` | 6 | 24 |
-| 3 `rail_heavy` | 3 `alloy`, 1 `power_cell` | 6 | 24 |
-| 3 `rail_penetrator` | 2 `alloy`, 1 `structure`, 1 `power_cell` | 8 | 24 |
-| 4 `swarm_pack` | 1 `structure`, 1 `electronics`, 2 `propellant` | 8 | 24 |
-| 4 `swarm_hunter` | 1 `structure`, 1 `sensor_unit`, 2 `propellant` | 10 | 24 |
-| 4 `swarm_area` | 1 `structure`, 1 `electronics`, 3 `propellant` | 10 | 24 |
-| 3 `swarm_dense` | 1 `structure`, 1 `electronics`, 3 `propellant` | 10 | 24 |
-| 4 `missile` | 1 `structure`, 1 `sensor_unit`, 2 `propellant` | 10 | 24 |
-| 4 `missile_chaser` | 1 `structure`, 1 `sensor_unit`, 3 `propellant` | 12 | 24 |
-| 4 `missile_breaker` | 1 `structure`, 1 `sensor_unit`, 2 `propellant`, 1 `power_cell` | 12 | 24 |
-| 3 `missile_hardened` | 1 `structure`, 1 `sensor_unit`, 1 `electronics`, 2 `propellant` | 12 | 24 |
-| 2 `torpedo` | 2 `structure`, 1 `sensor_unit`, 4 `propellant` | 16 | 32 |
-| 2 `torpedo_siege` | 3 `structure`, 1 `sensor_unit`, 5 `propellant` | 18 | 32 |
-| 2 `torpedo_emp` | 2 `structure`, 1 `sensor_unit`, 3 `power_cell`, 3 `propellant` | 18 | 32 |
-| 3 `torpedo_light` | 2 `structure`, 1 `sensor_unit`, 4 `propellant` | 14 | 32 |
-| 6 `mine_contact` | 1 `structure`, 2 `propellant` | 6 | 20 |
-| 6 `mine_proximity` | 1 `structure`, 1 `electronics`, 2 `propellant` | 8 | 20 |
-| 4 `mine_lure` | 1 `structure`, 1 `electronics`, 1 `polymer`, 2 `propellant` | 8 | 20 |
-| 5 `mine_sticky` | 1 `structure`, 2 `polymer`, 2 `propellant` | 8 | 20 |
-| 10 `pd_ammo` | 1 `alloy`, 1 `propellant` | 4 | 20 |
-| 8 `flak_ammo` | 1 `alloy`, 2 `propellant` | 5 | 20 |
-| 1 `decoy` | 1 `alloy`, 1 `ore` | 4 | 16 |
-| 2 `repair_kit` | 1 `structure`, 1 `electronics`, 1 `polymer` | 6 | 24 |
+| 1 `hull_section` | 2 `structure`, 2 `hull_plate` | 120 | 32 |
+<!-- /gen -->
 
+<!-- gen:recipes-manufactory -->
 | Manufaktur | Eingänge | s | E/s |
 |---|---|---:|---:|
-| 2 `mash` | 3 `crops`, 1 `water` | 10 | 8 |
-| 1 `spirits` | 2 `mash`, 1 `polymer` | 20 | 8 |
-| 2 `delicacies` | 2 `crops`, 2 `herbs`, 1 `water` | 8 | 12 |
-| 2 `textile` | 3 `fiber`, 1 `polymer` | 6 | 16 |
-| 1 `fashion` | 2 `textile`, 1 `herbs` | 10 | 16 |
-| 2 `perfume` | 1 `bio_extract`, 1 `polymer`, 1 `water` | 8 | 12 |
-| 1 `gemstone` | 2 `crystal_raw` | 8 | 16 |
-| 1 `jewelry` | 1 `gemstone`, 1 `alloy` | 15 | 24 |
-| 1 `holo_art` | 1 `optics`, 1 `electronics` | 12 | 24 |
+| 2 `mash` | 3 `crops`, 1 `water` | 100 | 8 |
+| 1 `spirits` | 2 `mash`, 1 `polymer` | 200 | 8 |
+| 2 `textile` | 3 `fiber`, 1 `polymer` | 60 | 16 |
+| 1 `fashion` | 2 `textile`, 1 `herbs` | 100 | 16 |
+| 2 `delicacies` | 2 `crops`, 2 `herbs`, 1 `water` | 80 | 12 |
+| 2 `perfume` | 1 `bio_extract`, 1 `polymer`, 1 `water` | 80 | 12 |
+| 1 `gemstone` | 2 `crystal_raw` | 80 | 16 |
+| 1 `jewelry` | 1 `gemstone`, 1 `alloy` | 150 | 24 |
+| 1 `holo_art` | 1 `optics`, 1 `electronics` | 120 | 24 |
+<!-- /gen -->
 
-| Habitat (Medizin) | Eingänge | s | E/s |
+<!-- gen:recipes-habitat -->
+| Habitat | Eingänge | s | E/s |
 |---|---|---:|---:|
-| 4 `medicine` | 1 `bio_extract`, 1 `polymer`, 1 `water` | 8 | 16 |
+| 4 `medicine` | 1 `bio_extract`, 1 `polymer`, 1 `water` | 80 | 16 |
+<!-- /gen -->
 
 ### 4.4 Module und Waffen
 
-Zutaten gelten für **S**; Zeit und Energie ebenfalls. Familien und Massen stammen aus den [universellen Loadouts](universal-loadouts.md).
+**Zutaten:** `St` = `structure`, `El` = `electronics`, `Ez` = `power_cell`, `Se` = `sensor_unit`, `Op` = `optics`, `Km` = `coolant`, `Rs` = `hull_section`. Der Familienname ist der Gruppenname der Modul-ID im Code (`module.<familie>.<variante>.<s|m|l>`); `pulse_turret` ist „Turret Pulse 1“, `mining_beam_turret` ist „Mining Beam 1-T“.
 
-| Familie | Zutaten S | Preis S / M | Masse S / M | s | E/s |
-|---|---|---|---|---:|---:|
-| **Arsenal** (Waffen) | | | | | |
-| `fixed_pulse` | 1 `structure`, 1 `electronics` | 795 / 1580 | 40 / 90 | 8 | 24 |
-| `turret_pulse` | 2 `structure`, 1 `electronics` | 985 / 1770 | 70 / 120 | 8 | 24 |
-| `defense_pulse` | 1 `structure`, 2 `electronics`, 1 `power_cell` | 1560 / 2520 | 70 / 110 | 8 | 24 |
-| `point_defense` | 1 `structure`, 2 `electronics` | 1380 / 2160 | 40 / 80 | 8 | 24 |
-| `missile_launcher` | 2 `structure`, 2 `electronics` | 1560 / 2340 | 45 / 90 | 8 | 24 |
-| `heavy_energy` | 2 `structure`, 2 `electronics`, 2 `power_cell` | 1920 / 3070 | 70 / 140 | 8 | 24 |
-| `heavy_cannon` | 3 `structure`, 1 `electronics` | 1170 / 2140 | 100 / 180 | 8 | 24 |
-| **Industriewerk** | | | | | |
-| `engine` | 3 `structure`, 2 `electronics`, 2 `power_cell` | 2150 / 4270 | 90 / 120 | 15 | 32 |
-| `generator` | 2 `structure`, 2 `electronics`, 2 `power_cell`, 2 `coolant` | 2160 / 4290 | 60 / 80 | 15 | 32 |
-| `cargo` | 2 `structure` | 400 / 785 | 20 / 40 | 6 | 24 |
-| `mining` | 1 `structure`, 1 `electronics`, 1 `optics` | 1000 / 1980 | 30 / 60 | 10 | 24 |
-| `mining_beam_f` | 1 `structure`, 1 `electronics`, 1 `power_cell` | 975 / 1940 | 35 / 70 | 8 | 24 |
-| `mining_beam_t` | 2 `structure`, 1 `electronics`, 1 `power_cell` | 1170 / 2130 | 55 / 90 | 8 | 24 |
-| **Elektronikwerk** | | | | | |
-| `capacitor` | 1 `structure`, 2 `electronics`, 2 `coolant` | 1580 / 3140 | 40 / 60 | 10 | 24 |
-| `survey` | 1 `structure`, 1 `electronics`, 1 `sensor_unit` | 2000 / 3970 | 25 / 50 | 10 | 24 |
-| `transfer` | 2 `structure`, 1 `electronics`, 1 `power_cell` | 1170 / 2320 | 30 / 60 | 10 | 24 |
-| `utility` | 1 `structure`, 2 `electronics` | 1380 / 2730 | 20 / 40 | 8 | 24 |
-| **Werft** | | | | | |
-| `repair` | 2 `structure`, 1 `electronics`, 1 `sensor_unit` | 2200 / 4370 | 45 / 90 | 10 | 32 |
-| `construction` | 4 `structure`, 2 `electronics`, 2 `power_cell` | 2370 / 4680 | 70 / 140 | 20 | 32 |
-| `hangar` | 2 `hull_section`, 1 `electronics`, 1 `power_cell` | 4660 / 9240 | 80 / 160 | 30 | 32 |
-| `production` | 4 `structure`, 2 `electronics`, 1 `power_cell` | 2160 / 4280 | 80 / 120 | 15 | 32 |
+- **Waffen S und M** entsprechen [Stationsdesign](station-design.md), Abschnitt 4. Autokanone, Schwarmwerfer, Torpedorohr und Minenwerfer sind neu.
+- **L:** Waffen doppelte M-Zutaten, Module vierfache S-Zutaten; jeweils dreifache S-Zeit. M dauert 1,5-mal so lang wie S. Schwarmwerfer gibt es nur in S und M, das Torpedorohr nur in L.
+- **Varianten** einer Waffe kosten wie die Grundform (**angenommen, änderbar**). Sie unterscheiden sich über ihre Munition.
+- **Bau L** an der Werft bedeutet Montage; hergestellt werden L-Teile an derselben Station wie S und M.
+- **Als Fracht:** Masse = Modulmasse, Volumen = Masse / 4, Lager `secure`. Kampfwaffen sind `restricted`. Ein verkauftes Modul ist leer: Magazininhalt wird nicht erstattet.
+- **Ohne Definition im Code:** `mining`, `survey`, `transfer`, `construction`, `hangar`, `utility` sind heute U-Ausrüstung (`Utility`) oder Konzept; ihre Rezepte hängen vorerst nur an der Familie.
 
-- **Waffen S und M** entsprechen [Stationsdesign](station-design.md), Abschnitt 4 (keine Abweichung in den Zutaten). `mining_beam` wandert als Werkzeug ins Industriewerk.
-- **M** bei Modulen: doppelte S-Zutaten, 1,5-fache Zeit. Bei Waffen gilt für M die Tabelle in §4.
-- **L** montiert die Werft; die Rezepte sind offen.
-- **Als Fracht:** Masse = Modulmasse, Volumen = Masse / 4, Lager `secure`. Kampfwaffen sind `restricted`.
-- **Munition:** Ein neues Magazin ist nie gratis. Der Ausstatter berechnet die Erstfüllung in der Sorte der Waffe (3.2). Angedockt fabriziert das Schiff Munition auch selbst aus Fracht.
+**Arsenal**
+
+<!-- gen:modules-arsenal -->
+| Familie | Name | Zutaten kleinste Größe | Preis S / M / L | Masse S / M / L | s | E/s |
+|---|---|---|---:|---:|---:|---:|
+| `pulse_laser` | Pulslaser fest | S: 1 St·1 El | 795 / 1580 / 3150 | 40 / 90 / 160 | 80 | 24 |
+| `pulse_turret` | Pulslaser Turm | S: 2 St·1 El | 985 / 1770 / 3530 | 70 / 120 / 200 | 80 | 24 |
+| `defense_pulse` | Defense Pulse | S: 1 St·2 El·1 Ez | 1560 / 2520 / 5030 | 70 / 110 / 180 | 80 | 24 |
+| `point_defense` | Punktverteidigung | S: 1 St·2 El | 1380 / 2160 / 4310 | 40 / 80 / 150 | 80 | 24 |
+| `missile` | Lenkraketenwerfer | S: 2 St·2 El | 1560 / 2340 / 4680 | 45 / 90 / 160 | 80 | 24 |
+| `heavy_laser` | Schwerer Laser | S: 2 St·2 El·2 Ez | 1920 / 3070 / 6140 | 70 / 140 / 240 | 80 | 24 |
+| `railgun` | Railkanone | S: 3 St·1 El | 1170 / 2140 / 4280 | 100 / 180 / 320 | 80 | 24 |
+| `autocannon` | Autokanone fest | S: 2 St·1 El | 985 / 1950 / 3900 | 50 / 100 / 170 | 80 | 24 |
+| `autocannon_turret` | Autokanone Turm | S: 3 St·1 El | 1170 / 2140 / 4280 | 80 / 130 / 220 | 80 | 24 |
+| `swarm` | Schwarmwerfer | S: 2 St·2 El | 1560 / 2340 / – | 45 / 90 / – | 80 | 24 |
+| `torpedo` | Torpedorohr | L: 10 St·4 El·2 Ez | – / – / 4640 | – / – / 200 | 240 | 24 |
+| `mine` | Minenwerfer | S: 3 St·1 El | 1170 / 2140 / 4280 | 60 / 110 / 180 | 80 | 24 |
+<!-- /gen -->
+
+**Industriewerk**
+
+<!-- gen:modules-industry -->
+| Familie | Name | Zutaten kleinste Größe | Preis S / M / L | Masse S / M / L | s | E/s |
+|---|---|---|---:|---:|---:|---:|
+| `mining_beam` | Bergbaustrahl fest | S: 1 St·1 El·1 Ez | 975 / 1940 / 3870 | 35 / 70 / 140 | 80 | 24 |
+| `mining_beam_turret` | Bergbaustrahl Turm | S: 2 St·1 El·1 Ez | 1170 / 2130 / 4250 | 55 / 90 / 160 | 80 | 24 |
+| `engine` | Triebwerk | S: 3 St·2 El·2 Ez | 2150 / 4270 / 8530 | 90 / 120 / 180 | 150 | 32 |
+| `cargo` | Frachtraum | S: 2 St | 400 / 785 / 1570 | 20 / 40 / 120 | 60 | 24 |
+| `mining` | Bergbaumodul (U) | S: 1 St·1 El·1 Op | 1000 / 1980 / 3950 | 30 / 60 / 120 | 100 | 24 |
+<!-- /gen -->
+
+**Elektronikwerk**
+
+<!-- gen:modules-electronics -->
+| Familie | Name | Zutaten kleinste Größe | Preis S / M / L | Masse S / M / L | s | E/s |
+|---|---|---|---:|---:|---:|---:|
+| `capacitor` | Kondensator | S: 1 St·2 El·2 Km | 1580 / 3140 / 6270 | 40 / 60 / 100 | 100 | 24 |
+| `survey` | Vermessung | S: 1 St·1 El·1 Se | 2000 / 3970 / 7940 | 25 / 50 / 100 | 100 | 24 |
+| `transfer` | Transfer | S: 2 St·1 El·1 Ez | 1170 / 2320 / 4640 | 30 / 60 / 120 | 100 | 24 |
+| `utility` | Spezialmodul | S: 1 St·2 El | 1380 / 2730 / 5460 | 20 / 40 / 80 | 80 | 24 |
+<!-- /gen -->
+
+**Werft**
+
+<!-- gen:modules-shipyard -->
+| Familie | Name | Zutaten kleinste Größe | Preis S / M / L | Masse S / M / L | s | E/s |
+|---|---|---|---:|---:|---:|---:|
+| `production` | Produktion | S: 4 St·2 El·1 Ez | 2160 / 4280 / 8560 | 80 / 120 / 160 | 150 | 32 |
+| `repair` | Reparatur | S: 2 St·1 El·1 Se | 2200 / 4370 / 8730 | 45 / 90 / 180 | 100 | 32 |
+| `construction` | Konstruktion | S: 4 St·2 El·2 Ez | 2370 / 4680 / 9350 | 70 / 140 / 280 | 200 | 32 |
+| `hangar` | Hangar | S: 1 El·1 Ez·2 Rs | 4660 / 9240 / 18470 | 80 / 160 / 320 | 300 | 32 |
+<!-- /gen -->
+
+**Reaktoren** (Industriewerk) ersetzen den früheren Generator. Ein Reaktor braucht von `structure`, `electronics`, `power_cell` und `coolant` je dieselbe Anzahl: `max(1, round(Masse / 35))`, mit der Masse aus [Reaktoren](reactors.md) samt Variantenfaktor. `E/s` ist `32`. Die Modul-ID ist `module.reactor.<variante>.<stufe>`. Zelle: Anzahl · Preis.
+
+<!-- gen:reactors -->
+| Stufe | Größe | s | Standard: Anzahl · Preis | Hochleistung | Leicht |
+|---:|---|---:|---:|---:|---:|
+| 1 | S | 150 | 1 · 1120 | 2 · 2160 | 1 · 1120 |
+| 2 | S | 150 | 2 · 2160 | 2 · 2160 | 1 · 1120 |
+| 3 | S | 150 | 2 · 2160 | 3 · 3210 | 1 · 1120 |
+| 4 | M | 225 | 2 · 2200 | 4 · 4290 | 1 · 1160 |
+| 5 | M | 225 | 3 · 3240 | 4 · 4290 | 2 · 2200 |
+| 6 | M | 225 | 3 · 3240 | 5 · 5330 | 2 · 2200 |
+| 7 | M | 225 | 4 · 4290 | 5 · 5330 | 2 · 2200 |
+| 8 | L | 450 | 4 · 4400 | 6 · 6480 | 3 · 3350 |
+| 9 | L | 450 | 5 · 5440 | 8 · 8570 | 3 · 3350 |
+| 10 | L | 450 | 6 · 6480 | 9 · 9620 | 3 · 3350 |
+<!-- /gen -->
 
 ## 5. Stationen
 
 ### 5.1 Wer stellt was her
 
-Gezählt sind Güterarten (S und M zusammen eine). Der Produktionswert gilt für den Referenzsektor aus 5.3.
+Güterarten wie in Prinzip 6 gezählt. Der Wert gilt für den Referenzsektor aus 5.3.
 
-| Station | Rolle | Güter | Anteil Güter | Wert je Stunde | Anteil Wert |
-|---|---|---:|---:|---:|---:|
-| **Arsenal** (neu) | 11 | 10 | 18 % | 12 940 | 10 % |
-| **Manufaktur** (neu) | 23 | 9 | 16 % | 23 900 | 18 % |
-| **Elektronikwerk** (neu) | 5 | 8 | 15 % | 21 677 | 16 % |
-| Industriewerk | 5 | 8 | **15 %** | 9 742 | **7 %** |
-| Raffinerie | 3, 4 | 6 | 11 % | 22 935 | 17 % |
-| Werft (geplant) | 2 | 5 | 9 % | 8 035 | 6 % |
-| **Chemiewerk** (neu) | 4 | 4 | 7 % | 12 069 | 9 % |
-| Farm | 21 | 4 | 7 % | 21 011 | 15 % |
-| Habitat | 13, 14 | 1 | 2 % | 3 600 | 3 % |
-| **Summe** | | **55** | | **135 909** | |
+<!-- gen:stations -->
+| Station | Güterarten | Anteil Güter | Wert je Stunde | Anteil Wert |
+|---|---:|---:|---:|---:|
+| Arsenal | 11 | 20 % | 40 426 | 17 % |
+| Manufaktur | 9 | 16 % | 23 900 | 10 % |
+| Elektronikwerk | 8 | 14 % | 39 057 | 16 % |
+| Industriewerk | 8 | 14 % | 22 593 | 9 % |
+| Raffinerie | 6 | 11 % | 46 008 | 19 % |
+| Werft | 5 | 9 % | 23 516 | 10 % |
+| Chemiewerk | 4 | 7 % | 23 695 | 10 % |
+| Farm | 4 | 7 % | 21 011 | 9 % |
+| Habitat | 1 | 2 % | 3 600 | 1 % |
+| **Summe** | **56** |  | **243 807** |  |
+<!-- /gen -->
 
-Dazu 6 Rohstoffe aus Förderschiffen und Wracks: zusammen 61 Güterarten. Börse, Handelszentrum, Depot, Ausstatter, Forschung, Wache und Hauptquartiere stellen nichts her.
+Dazu 6 Rohstoffe aus Förderschiffen und Wracks. Börse, Handelszentrum, Depot, Ausstatter, Forschung, Wache und Hauptquartiere stellen nichts her.
+
+<!-- gen:inputs -->
+| Station | Eingänge | Ausgänge |
+|---|---|---|
+| Raffinerie | `ore`, `salvage`, `ice`, `silicate`, `gas`, `water`, `alloy`, `polymer` | `alloy`, `water`, `silicon`, `fuel`, `coolant`, `hull_plate` |
+| Chemiewerk | `gas`, `water`, `fuel`, `polymer`, `herbs` | `polymer`, `nutrients`, `propellant`, `bio_extract` |
+| Farm | `water`, `nutrients`, `crops` | `crops`, `fiber`, `herbs`, `food` |
+| Elektronikwerk | `silicon`, `water`, `crystal_raw`, `wafer`, `alloy`, `polymer`, `electronics`, `optics`, `structure`, `coolant`, `sensor_unit`, `power_cell` | `wafer`, `optics`, `electronics`, `sensor_unit`, Module `capacitor`, Module `survey`, Module `transfer`, Module `utility` |
+| Industriewerk | `alloy`, `fuel`, `structure`, `electronics`, `polymer`, `power_cell`, `optics`, `coolant` | `structure`, `power_cell`, `repair_kit`, Module `mining_beam`, Module `mining_beam_turret`, Module `engine`, Module `cargo`, Module `mining`, Module `reactor` |
+| Werft | `structure`, `hull_plate`, `electronics`, `power_cell`, `sensor_unit`, `hull_section` | `hull_section`, Module `production`, Module `repair`, Module `construction`, Module `hangar` |
+| Arsenal | `alloy`, `propellant`, `power_cell`, `structure`, `electronics`, `sensor_unit`, `polymer`, `ore` | 24 Munitionssorten, Module `pulse_laser`, Module `pulse_turret`, Module `defense_pulse`, Module `point_defense`, Module `missile`, Module `heavy_laser`, Module `railgun`, Module `autocannon`, Module `autocannon_turret`, Module `swarm`, Module `torpedo`, Module `mine` |
+| Manufaktur | `crops`, `water`, `mash`, `polymer`, `fiber`, `textile`, `herbs`, `bio_extract`, `crystal_raw`, `gemstone`, `alloy`, `optics`, `electronics` | `mash`, `spirits`, `textile`, `fashion`, `delicacies`, `perfume`, `gemstone`, `jewelry`, `holo_art` |
+| Habitat | `bio_extract`, `polymer`, `water` | `medicine` |
+<!-- /gen -->
 
 ### 5.2 Neue Stationen
+
+Die vier Stationen sind als Modelle gebaut und aufgestellt ([Stationsdesign](station-design.md) §11); Maße, Buchten und Kais gelten dort.
 
 | | **Chemiewerk** | **Elektronikwerk** | **Arsenal** | **Manufaktur** |
 |---|---|---|---|---|
 | ID | `station.chemistry` | `station.electronics` | `station.arsenal` | `station.manufactory` |
-| Kurzrolle | Polymer- und Biochemie | Chips, Optik, Sensorik | Waffen, Munition, Reparatursätze | Luxusgüter |
+| Kurzrolle | Polymer- und Biochemie | Chips, Optik, Sensorik | Waffen und Munition | Luxusgüter |
 | Rolle | 4 (vorhanden) | 5 (vorhanden) | 11 (vorhanden) | **23 (neu)** |
-| Eingänge | `gas`, `water`, `fuel`, `herbs` | `silicon`, `water`, `crystal_raw`, `alloy`, `polymer`, `coolant`, `structure`, `power_cell` | `alloy`, `propellant`, `structure`, `electronics`, `sensor_unit`, `polymer`, `power_cell` | `crops`, `fiber`, `herbs`, `water`, `polymer`, `crystal_raw`, `bio_extract`, `alloy`, `optics`, `electronics` |
-| Ausgänge | `polymer`, `nutrients`, `propellant`, `bio_extract` | `wafer`, `optics`, `electronics`, `sensor_unit`, 4 Module | 7 Waffen, 24 Munitionssorten, `repair_kit` | 9 Güter |
-| Größe (Richtwert) | mittel, ≈ 220 | mittel, ≈ 180 | mittel, ≈ 200, abseits | klein, ≈ 160 |
-| Buchten (S) | 2 | 4 | 2 | 6 |
-| Außenliegeplätze | 3 (2 Tanker M/L, 1 Fracht) | 2 (M) | 3 (M/L) | 2 (1 Liner ≥ 200, 1 M) |
+| Buchten / Kais | 2 / 3 | 4 / 2 | 2 / 3 | 6 / 2 |
 | Containerplätze / Projektoren | 8 / 4 | 8 / 2 | 8 / 2 | 6 / 2 |
 
-- Die **Werft** (bereits geplant) braucht zusätzlich etwa 8 Containerplätze und 2 Projektoren.
-- **Gebaute Modelle:** Die Raffinerie behält Gastanks und Gasarm. Der Munitionsbunker des Industriewerks wird durch Ä1 zum Lager für Energiezellen oder entfällt.
+- Die **Werft** hat 8 Containerplätze und 2 Projektoren.
+- **Gebaute Modelle:** Die Raffinerie behält Gastanks und Gasarm. Der Munitionsbunker des Industriewerks wird durch Ä1 zum Lager.
 
-### 5.3 Wer verbraucht was
+### 5.3 Referenzsektor: Wer verbraucht was
 
-**Produktion:** Eingänge wie in 4.3 und 4.4.
+18 bemannte Standorte, je eine Station jeder Art; Mengen je Stunde Spielzeit (**angenommen, änderbar**: echte Stunden).
 
-| Station | verbraucht |
-|---|---|
-| Raffinerie | `ore`, `ice`, `silicate`, `gas`, `salvage`, `water`, `alloy`, `polymer` |
-| Chemiewerk | `gas`, `water`, `fuel`, `polymer`, `herbs` |
-| Farm | `water`, `nutrients`, `crops` |
-| Elektronikwerk | `silicon`, `water`, `crystal_raw`, `alloy`, `polymer`, `wafer`, `electronics`, `optics`, `coolant`, `structure`, `power_cell`, `sensor_unit` |
-| Industriewerk | `alloy`, `fuel`, `structure`, `electronics`, `power_cell`, `coolant`, `optics` |
-| Arsenal | `alloy`, `propellant`, `structure`, `electronics`, `sensor_unit`, `polymer`, `power_cell` |
-| Werft | `structure`, `hull_plate`, `electronics`, `sensor_unit`, `power_cell`, `hull_section` |
-| Manufaktur | `crops`, `water`, `mash`, `polymer`, `herbs`, `fiber`, `textile`, `bio_extract`, `crystal_raw`, `gemstone`, `alloy`, `optics`, `electronics` |
-| Habitat | `bio_extract`, `polymer`, `water` |
-
-**Endverbrauch im Referenzsektor** (18 bemannte Standorte; Menge je Stunde):
-
+<!-- gen:demand -->
 | Verbraucher | Menge je Stunde | Wert je Stunde |
 |---|---|---:|
-| Unterhalt, **je** Standort | 1 `power_cell`, 1 `coolant`, 2 `water`, 2 `food`, 0,25 `repair_kit` | 468 (× 18 = 8 420) |
+| Unterhalt | je Standort 1 `power_cell`, 1 `coolant`, 2 `water`, 2 `food`, 0,25 `repair_kit`; × 18 | 8 420 |
 | Habitat, Bevölkerung | 150 `food`, 40 `water`, 16 `medicine`, 8 `spirits`, 10 `delicacies`, 3 `fashion`, 3 `perfume`, 1 `jewelry`, 1 `holo_art` | 25 830 |
 | Beide Hauptquartiere | 2 `delicacies`, 2 `spirits`, 0,5 `jewelry`, 0,5 `holo_art`, 1 `perfume`, 0,5 `fashion` | 3 535 |
 | Passagiere (Proviant) | 20 `food`, 3 `delicacies`, 2 `spirits` | 3 145 |
-| Wache, Plattformen, Satelliten | 50 `cannon_ammo`, 20 `pd_ammo`, 8 `missile`, 2 `torpedo`, 4 `mine_proximity`, 10 `decoy`, 4 `medicine`, 4 `repair_kit`, 4 `power_cell` | 8 660 |
-| Forschung | 3 `sensor_unit`, 3 `electronics`, 2 `optics`, 1 `gemstone` | 3 920 |
-| Schiffbau und Ersatz | 2 `hull_section`, je Modulfamilie 0,2 S und 0,1 M | 16 020 |
+| Wache, Plattformen, Satelliten | 4 `medicine`, 4 `repair_kit`, 4 `power_cell` | 3 020 |
+| Gefechte (Munition) | 2 Referenzgefechte, 286 Pakete aller 24 Sorten (Tabelle in 3.2) | 36 829 |
+| Forschung | 3 `sensor_unit`, 2 `optics`, 3 `electronics`, 1 `gemstone` | 3 920 |
+| Schiffbau und Ersatz | Schiffe 0,5 S, 0,25 M, 0,1 L, 0,02 XL; 0,1 Satelliten, 0,02 Stationen (zusammen 16 `hull_section`, 20 `structure`, 10 `electronics`, 7 `power_cell`); je Modulfamilie und Größe 0,1 S, 0,05 M, 0,02 L | 37 456 |
+| **Summe** |  | **122 154** |
+<!-- /gen -->
 
+- **Schiffbau und Ersatz** braucht das Material aus [Fixwerte der Schiffe](ship-stats.md) (`build_costs.rs`), dazu Stationen nach 5.7 und Ersatzmodule.
+- **Gefechte:** Ein Referenzgefecht verschießt rund 4 Autokanonenmagazine der Größe M, 1,5 Magazine Panzerbrecher, 2 Railkanonen-, gut 1 Lenkraketen- und gut 1 Schwarmmagazin, dazu Torpedos, Minen, Punktverteidigung und Täuschkörper, verteilt auf alle 24 Sorten.
 - **Forschung** setzt Güter und Vermessungsdaten in Freischaltungen um.
 - **Module** verlassen den Markt durch Einbau und gehen mit zerstörten Schiffen verloren.
-- **Wracks:** Ein zerstörtes Objekt liefert höchstens 30 % seines Basiswerts als `salvage` oder eine geborgene Modulinstanz, nie beides. Die Rückgewinnung bleibt so unter 55 % des verlorenen Werts.
-- **Nachschub:** Bedarf je Stunde 259 `ore`, 842 `ice`, 72 `silicate`, 263 `gas`, 15 `crystal_raw`, etwa 2 900 Volumen. Das sind rund 48 Fahrten eines Schürfers (60 Volumen), also 4–5 Förderschiffe bei 5 Minuten je Fahrt. Keine Station braucht dafür mehr als 0,4 Produktionslinien; der Engpass ist der Transport.
+- **Wracks:** Ein zerstörtes Objekt liefert höchstens 30 % seines Basiswerts als `salvage` oder eine geborgene Modulinstanz, nie beides. Die daraus gewonnene Legierung ist weniger als 55 % des verlorenen Werts wert.
 
-## 6. Handel
+### 5.4 Linien und Versorgungsverhältnisse
+
+Jede Station hat feste **Liniengruppen**. Die Anzahl ist so gewählt, dass im Referenzsektor keine Gruppe über `80 %` läuft und jeder Erzeuger seine Abnehmer mit Reserve deckt. Volllast = alle Linien beschäftigt, im Rezeptmix des Referenzsektors.
+
+<!-- gen:lines -->
+| Station | Liniengruppe | Linien | Volllast je Stunde | Auslastung Referenz |
+|---|---|---|---|---:|
+| Raffinerie | Erz/Schrott → Legierung | 6 × S | 1 080 `alloy` | 37 % |
+| Raffinerie | Eis → Wasser | 4 × M | 1 440 `water` | 36 % |
+| Raffinerie | Silizium, Treibstoff | 3 × M | 165 `silicon` + 195 `fuel` | 39 % |
+| Raffinerie | Kühlmittel | 1 × S | 180 `coolant` | 11 % |
+| Raffinerie | Panzerplatte | 3 × M | 270 `hull_plate` | 12 % |
+| Chemiewerk | Polymer | 3 × S | 360 `polymer` | 40 % |
+| Chemiewerk | Nährlösung | 2 × S | 720 `nutrients` | 12 % |
+| Chemiewerk | Treibladung | 2 × M | 480 `propellant` | 14 % |
+| Chemiewerk | Bio-Extrakt | 1 × S | 90 `bio_extract` | 8 % |
+| Farm | Feldfrucht | 4 × S | 720 `crops` | 26 % |
+| Farm | Faser, Kräuter | 2 × S | 40 `fiber` + 150 `herbs` | 26 % |
+| Farm | Küche | 1 × S | 270 `food` | 76 % |
+| Elektronikwerk | Wafer | 2 × M | 360 `wafer` | 27 % |
+| Elektronikwerk | Optik, Sensoreinheit | 1 × M | 40 `optics` + 32 `sensor_unit` | 42 % |
+| Elektronikwerk | Elektronik | 2 × M | 180 `electronics` | 27 % |
+| Elektronikwerk | Module | 1 × M | 27 Module | 2 % |
+| Industriewerk | Strukturteil | 3 × S | 360 `structure` | 26 % |
+| Industriewerk | Energiezelle | 1 × M | 120 `power_cell` | 36 % |
+| Industriewerk | Reparatursatz | 1 × M | 120 `repair_kit` | 7 % |
+| Industriewerk | Module | 1 × L | 25 Module | 4 % |
+| Werft | Rumpfsektion | 3 × L | 90 `hull_section` | 18 % |
+| Werft | Module | 1 × L | 14 Module | 5 % |
+| Arsenal | Munition | 4 × L | 1 087 Pakete | 26 % |
+| Arsenal | Waffen | 1 × M | 33 Module | 6 % |
+| Manufaktur | Maische, Edelbrand | 2 × S | 48 `mash` + 24 `spirits` | 50 % |
+| Manufaktur | Gewebe, Mode | 1 × S | 45 `textile` + 22 `fashion` | 16 % |
+| Manufaktur | Küche | 1 × S | 71 `delicacies` + 19 `perfume` | 21 % |
+| Manufaktur | Schliffstein, Schmuck, Holo-Kunst | 1 × M | 15 `gemstone` + 9 `jewelry` + 9 `holo_art` | 17 % |
+| Habitat | Medikamente | 1 × S | 180 `medicine` | 11 % |
+<!-- /gen -->
+
+**Eine Station X versorgt N Stationen Y.** „Bei Volllast beider“ ist der strenge Fall: Jede Linie von X und jede Linie von Y läuft. „Im Referenzbetrieb“ rechnet mit dem, was Y im Referenzsektor tatsächlich verbraucht. Die Spalten gelten je Gut einzeln; eine Raffinerie versorgt Farm, Chemiewerk, Elektronikwerk, Habitat und Unterhalt zugleich aus demselben Wasser.
+
+<!-- gen:supply -->
+| Eine Station | liefert | an | Volllast/h | Bedarf Abnehmer im Referenzbetrieb/h | N bei Volllast beider | N im Referenzbetrieb |
+|---|---|---|---:|---:|---:|---:|
+| 1 Raffinerie | Wasser | Farm | 1 440 | 156 | 3,4 | 9,2 |
+| 1 Raffinerie | Wasser | Chemiewerk | 1 440 | 194 | 1,8 | 7,4 |
+| 1 Raffinerie | Wasser | Elektronikwerk | 1 440 | 48 | 8,0 | 30,1 |
+| 1 Raffinerie | Legierung | Industriewerk | 1 080 | 228 | 1,3 | 4,7 |
+| 1 Raffinerie | Legierung | Elektronikwerk | 1 080 | 48 | 6,0 | 22,6 |
+| 1 Raffinerie | Legierung | Arsenal | 1 080 | 58 | 4,9 | 18,5 |
+| 1 Raffinerie | Panzerplatte | Werft | 270 | 33 | 1,5 | 8,3 |
+| 1 Chemiewerk | Nährlösung | Farm | 720 | 88 | 2,1 | 8,2 |
+| 1 Chemiewerk | Polymer | Raffinerie | 360 | 33 | 1,3 | 11,1 |
+| 1 Chemiewerk | Polymer | Elektronikwerk | 360 | 48 | 2,0 | 7,5 |
+| 1 Chemiewerk | Treibladung | Arsenal | 480 | 67 | 1,9 | 7,1 |
+| 1 Farm | Feldfrucht | Manufaktur | 720 | 51 | 5,0 | 14,1 |
+| 1 Farm | Nahrung | Habitat, Bevölkerung | 270 | 150 | – | 1,8 |
+| 1 Elektronikwerk | Elektronik | Arsenal | 180 | 10 | 1,9 | 17,7 |
+| 1 Elektronikwerk | Elektronik | Industriewerk | 180 | 6 | 1,7 | 29,6 |
+| 1 Industriewerk | Strukturteil | Werft | 360 | 35 | 1,5 | 10,2 |
+| 1 Industriewerk | Energiezelle | Unterhalt | 120 | 18 | – | 6,7 |
+| 1 Werft | Rumpfsektion | Schiffbau und Ersatz | 90 | 16 | – | 5,7 |
+| 1 Habitat | Medikamente | Habitat, Bevölkerung | 180 | 16 | – | 11,2 |
+<!-- /gen -->
+
+**Fabrikenergie:** Die Stationsreaktoren sind nur für die Türme ausgelegt ([Reaktoren](reactors.md) §5). Produktionslinien bekommen einen eigenen Fabrikreaktor; `E/s` des Rezepts enthält den Bedarf der Linie, es kommt nichts hinzu (**angenommen, änderbar**).
+
+<!-- gen:energy -->
+| Station | Linien | Fabrikenergie bei Volllast (E/s) |
+|---|---:|---:|
+| Raffinerie | 17 | 320 |
+| Chemiewerk | 8 | 128 |
+| Farm | 7 | 74 |
+| Elektronikwerk | 6 | 144 |
+| Industriewerk | 6 | 124 |
+| Werft | 4 | 128 |
+| Arsenal | 5 | 152 |
+| Manufaktur | 5 | 68 |
+| Habitat | 1 | 16 |
+<!-- /gen -->
+
+### 5.5 Rohstoffnachschub
+
+Ein Dachs oder Pelikan trägt `60` Volumen (zwei kleine Container), eine Fahrt zur Börse am Feld dauert `5` Minuten. Ein Dachs deckt damit genau eine Erzlinie der Raffinerie (`360` Erz je Stunde).
+
+<!-- gen:raw -->
+| Rohstoff | Bedarf/h | Volumen/h | Fahrten/h | Schiff |
+|---|---:|---:|---:|---|
+| Erz | 814 | 1 628 | 27,1 | Dachs |
+| Eis | 1 039 | 2 079 | 34,6 | Dachs |
+| Silikat | 130 | 260 | 4,3 | Dachs |
+| Rohkristall | 22 | 22 | 0,4 | Dachs |
+| Rohgas | 502 | 1 004 | 16,7 | Pelikan |
+| **Flotte Dachs** |  |  | **66,5** | **6 Schiffe** |
+| **Flotte Pelikan** |  |  | **16,7** | **2 Schiffe** |
+<!-- /gen -->
+
+Den Transport von der Börse zur Raffinerie übernehmen große Frachter (Holk, `800` Volumen mit Containern und Rumpf).
+
+### 5.6 Munition im Gefecht
+
+Das Arsenal hält zwei Stunden Referenzbedarf vor. Nach einem Gefecht fertigen die vier Munitionslinien den Verbrauch nach.
+
+<!-- gen:ammo-supply -->
+| Frage | Ergebnis |
+|---|---:|
+| Ein Referenzgefecht nachfertigen | 7,9 min auf 4 Linien |
+| Zielbestand des Arsenals (2 h Referenz) | 4 Gefechte sofort lieferbar |
+| Gefechte je Stunde bei Volllast | 8 |
+| Munitionswert je Gefecht | 18 415 |
+| Eine Linie füllt: Autokanone M (300 Schuss) | 60 Magazine je Stunde |
+| Eine Linie füllt: Lenkraketen M (8) | 18 Magazine je Stunde |
+| Eine Linie füllt: Schwarm M (8) | 22 Magazine je Stunde |
+| Eine Linie füllt: Railkanone M (24) | 40 Magazine je Stunde |
+| Eine Linie füllt: Torpedorohr L (3) | 15 Magazine je Stunde |
+| Eine Linie füllt: Punktverteidigung M (120) | 300 Magazine je Stunde |
+<!-- /gen -->
+
+Dauerfeuer über das Referenzgefecht hinaus leert das Lager; dann wird Munition knapp und teuer. Das ist gewollt.
+
+### 5.7 Baumaterial: Menge und Zeit
+
+„Material ab leerem Lager“ ist die Zeit der langsamsten Liniengruppe der ganzen Kette vom Rohstoff an, wenn alle Gruppen gleichzeitig arbeiten. Transport und Vorlauf kommen dazu. „Schürffahrten“ zu je `60` Volumen: Die acht Förderschiffe schaffen `96` Fahrten je Stunde, für eine Station also rund 45 Minuten. Mit den Zielbeständen (2 Stunden Referenzbedarf) liegt das Material für S- und M-Schiffe normalerweise am Lager.
+
+**Schiffe**
+
+<!-- gen:build-ships -->
+| Objekt | Rs / St / El / Ez | Warenwert | Rohstoffvolumen | Schürffahrten | Material ab leerem Lager (min) | Engpass | Bauzeit s |
+|---|---|---:|---:|---:|---:|---|---:|
+| Sperber | 7 / 9 / 6 / 4 | 12 665 | 560 | 10 | 5 | Werft: Rumpfsektion | 30 |
+| Depesche | 8 / 10 / 6 / 4 | 14 040 | 616 | 11 | 5 | Werft: Rumpfsektion | 30 |
+| Lotse | 9 / 11 / 6 / 4 | 15 415 | 672 | 12 | 6 | Werft: Rumpfsektion | 30 |
+| Schwalbe | 10 / 12 / 6 / 4 | 16 790 | 728 | 13 | 7 | Werft: Rumpfsektion | 30 |
+| Libelle | 11 / 14 / 6 / 4 | 18 290 | 792 | 14 | 7 | Werft: Rumpfsektion | 30 |
+| Maulwurf | 12 / 15 / 6 / 4 | 19 665 | 848 | 15 | 8 | Werft: Rumpfsektion | 30 |
+| Storch | 13 / 16 / 6 / 4 | 21 040 | 904 | 16 | 9 | Werft: Rumpfsektion | 30 |
+| Habicht | 13 / 17 / 6 / 4 | 21 165 | 912 | 16 | 9 | Werft: Rumpfsektion | 30 |
+| Kompass | 14 / 18 / 6 / 4 | 22 540 | 968 | 17 | 9 | Werft: Rumpfsektion | 30 |
+| Hornisse | 10 / 12 / 12 / 8 | 19 580 | 880 | 15 | 7 | Raffinerie: Erz/Schrott → Legierung | 60 |
+| Passat | 17 / 21 / 12 / 8 | 29 455 | 1 288 | 22 | 11 | Werft: Rumpfsektion | 60 |
+| Dachs | 17 / 22 / 12 / 8 | 29 580 | 1 296 | 22 | 11 | Werft: Rumpfsektion | 60 |
+| Pelikan | 17 / 22 / 12 / 8 | 29 580 | 1 296 | 22 | 11 | Werft: Rumpfsektion | 60 |
+| Kranich | 18 / 23 / 12 / 8 | 30 955 | 1 352 | 23 | 12 | Werft: Rumpfsektion | 60 |
+| Kogge | 19 / 24 / 12 / 8 | 32 330 | 1 408 | 24 | 13 | Werft: Rumpfsektion | 60 |
+| Meridian | 20 / 25 / 12 / 8 | 33 705 | 1 464 | 25 | 13 | Werft: Rumpfsektion | 60 |
+| Biber | 21 / 26 / 12 / 8 | 35 080 | 1 520 | 26 | 14 | Werft: Rumpfsektion | 60 |
+| Amboss | 24 / 30 / 12 / 8 | 39 330 | 1 696 | 29 | 16 | Werft: Rumpfsektion | 60 |
+| Holk | 25 / 32 / 24 / 16 | 46 410 | 2 064 | 35 | 17 | Raffinerie: Erz/Schrott → Legierung | 120 |
+| Zisterne | 28 / 35 / 24 / 16 | 50 535 | 2 232 | 38 | 19 | Werft: Rumpfsektion | 120 |
+| Galeone | 31 / 39 / 24 / 16 | 54 785 | 2 408 | 41 | 21 | Werft: Rumpfsektion | 120 |
+| Albatros | 31 / 39 / 24 / 16 | 54 785 | 2 408 | 41 | 21 | Werft: Rumpfsektion | 120 |
+| Horizont | 39 / 49 / 24 / 16 | 66 035 | 2 872 | 48 | 26 | Werft: Rumpfsektion | 120 |
+| Polier | 60 / 75 / 48 / 32 | 106 695 | 4 696 | 79 | 40 | Werft: Rumpfsektion | 240 |
+| Seeadler | 62 / 77 / 48 / 32 | 109 445 | 4 808 | 81 | 41 | Werft: Rumpfsektion | 240 |
+| Horst | 90 / 113 / 72 / 48 | 160 105 | 7 048 | 118 | 60 | Werft: Rumpfsektion | 240 |
+<!-- /gen -->
+
+**Stationen, Plattformen, Satelliten**
+
+<!-- gen:build-structures -->
+| Objekt | Rs / St / El / Ez | Warenwert | Rohstoffvolumen | Schürffahrten | Material ab leerem Lager (min) | Engpass | Bauzeit s |
+|---|---|---:|---:|---:|---:|---|---:|
+| Satellit | 3 / 4 / 4 / 2 | 6 030 | 272 | 5 | 2 | Raffinerie: Erz/Schrott → Legierung | 30 |
+| Wachboje | 8 / 10 / 4 / 4 | 13 270 | 576 | 10 | 5 | Werft: Rumpfsektion | 45 |
+| Bastion | 16 / 20 / 8 / 6 | 26 300 | 1 136 | 19 | 11 | Werft: Rumpfsektion | 90 |
+| Zitadelle | 32 / 40 / 16 / 12 | 52 600 | 2 272 | 38 | 21 | Werft: Rumpfsektion | 180 |
+| Station | 60 / 75 / 32 / 24 | 99 575 | 4 312 | 72 | 40 | Werft: Rumpfsektion | 300 |
+| Wache/HQ | 100 / 125 / 56 / 40 | 166 985 | 7 240 | 121 | 67 | Werft: Rumpfsektion | 420 |
+<!-- /gen -->
+
+Eine Station braucht rund `1 000` Volumen Material, ein Horst rund `1 540`: zwei Holk-Fuhren.
+
+## 6. Handel (später)
 
 ### 6.1 Preisbildung
 
@@ -427,15 +669,17 @@ spread = 0.06                    # Handelszentrum: 0.10
 
 Beispielrouten vom vollen Erzeuger zum leeren Abnehmer, gehandelt bis zur letzten lohnenden Einheit (hinter dem Gut: Route, Zielbestand Quelle → Ziel):
 
+<!-- gen:routes -->
 | Gut | Einheiten | Volumen | Einkauf | Erlös | Gewinn |
 |---|---:|---:|---:|---:|---:|
-| `ore` Börse → Raffinerie, 2074 → 519 | 327 | 654 | 2 737 | 3 358 | 621 |
-| `alloy` Raffinerie → Industriewerk, 259 → 162 | 77 | 116 | 2 557 | 3 111 | 554 |
+| `ore` Börse → Raffinerie, 6513 → 1628 | 1027 | 2 054 | 8 594 | 10 544 | 1 950 |
+| `alloy` Raffinerie → Industriewerk, 801 → 911 | 323 | 484 | 11 070 | 13 399 | 2 329 |
 | `food` Farm → Habitat, 412 → 600 | 184 | 184 | 9 076 | 10 958 | 1 882 |
-| `electronics` Elektronikwerk → Arsenal, 52 → 16 | 10 | 10 | 3 257 | 3 958 | 701 |
+| `electronics` Elektronikwerk → Arsenal, 96 → 41 | 22 | 22 | 7 249 | 8 884 | 1 635 |
 | `spirits` Manufaktur → Habitat, 24 → 32 | 10 | 10 | 6 157 | 7 490 | 1 333 |
+<!-- /gen -->
 
-Massengut lastet große Frachter aus, hohe Stufen bringen je Frachtraum ein Vielfaches. Kleine Zielbestände und die langsame Produktion begrenzen, wie oft sich eine Route wiederholen lässt. Jede Verarbeitungsstufe ist eine neue Route; wer die Kette entlang liefert, verdient mehrfach.
+Massengut lastet große Frachter aus, hohe Stufen bringen je Frachtraum ein Vielfaches. Kleine Zielbestände und die begrenzte Nachfrage beschränken, wie oft sich eine Route wiederholen lässt. Jede Verarbeitungsstufe ist eine neue Route; wer die Kette entlang liefert, verdient mehrfach.
 
 ### 6.2 Marktrollen
 
@@ -453,14 +697,12 @@ Das Frachtterminal (Rolle 6) lagert und schlägt um, bildet aber keine Preise.
 
 #### Warum die Rohstoffbörse am Feld liegt
 
-Die Börse ist die befestigte Sammelstelle zwischen Förderern und Raffinerie:
-
 ```text
 Feld ──kurz, sicher──▶ Rohstoffbörse ══lang, gefährlich, mit Geleit══▶ Raffinerie
 ```
 
 - **Förderer:** Schürfer haben kleine Laderäume (Dachs `60` Volumen), dünne Hüllen und kein Geld für Geleitschutz. An der Börse verkaufen sie sofort, bekommen etwas weniger und bleiben dafür heil und nah an der Ader.
-- **Transport:** Die Börse sammelt, bis sich eine große Fuhre lohnt. Dann fährt ein Frachter (Holk, `600` in Containern) im Geleit zur Raffinerie.
+- **Transport:** Die Börse sammelt, bis sich eine große Fuhre lohnt. Dann fährt ein Frachter (Holk) im Geleit zur Raffinerie.
 - **Standort der Raffinerie:** Öfen und Gastanks gehören nicht zwischen Trümmer. Sie steht näher an den Abnehmern und bedient mehrere Felder.
 - **Lohnrechnung:** Der Schürfer verdient an der Börse weniger je Fahrt als an einer leeren Raffinerie (Richtwert für `30` Erz: `282` statt `348` Credits), spart aber den langen und gefährlichen Weg.
 
@@ -473,18 +715,35 @@ Dafür fehlt im Spiel noch:
 ### 6.3 Geld
 
 - Jede Station hat endliche Credits. Reichen sie nicht, wird die ganze Bestellung abgelehnt.
-- Verbraucher erhalten je Stunde ein gedeckeltes Budget in Höhe ihres Referenzbedarfs zum Basispreis. Schiffbau wird aus Schiffsverkäufen bezahlt, Passagierproviant aus Passagierverträgen.
-- Überschüsse über einem Kassendeckel fließen an die Fraktionskasse (Rolle 19); Sektormaut fließt an das Sektor-HQ. Aus beiden kommen die Budgets. So wächst die Geldmenge nicht unbegrenzt.
+- **Kreislauf:** Verbraucher erhalten je Stunde ein gedeckeltes Budget in Höhe ihres Referenzbedarfs zum Basispreis aus der Fraktionskasse (Rolle 19); Sektormaut fließt an das Sektor-HQ. Passagierproviant wird aus Passagierverträgen bezahlt, Schiffe und Stationen aus ihren Käufern.
+- **Rückfluss:** Überschüsse von Stationen und NPC-Schiffen über ihrem Kassendeckel fließen in die Fraktionskasse.
+- **Obergrenze:** Die Startmenge `M0` ist fest. Credits entstehen sonst nirgends. Fällt die umlaufende Menge ohne das Guthaben des Spielers unter `0,8 M0`, gibt die Fraktionskasse neue Credits aus, **bis insgesamt höchstens `2 M0` im Spiel sind**. Danach werden die Budgets anteilig gekürzt. Hortet der Spieler, bremst das die Wirtschaft, bis er wieder kauft (Schiffe, Module, Munition, Reparatur).
 - NPC-Händler nutzen dieselben Angebote und Kredite; unendliche Kaufaufträge gibt es nicht.
+
+Überschuss je Erzeuger im Referenzsektor zum Basispreis; jeder deckt seinen Unterhalt:
+
+<!-- gen:money -->
+| Station | Erlös/h | Einkauf/h | Unterhalt/h | Überschuss/h |
+|---|---:|---:|---:|---:|
+| Raffinerie | 46 008 | 24 588 | 468 | 20 952 |
+| Chemiewerk | 23 695 | 13 629 | 468 | 9 599 |
+| Farm | 21 011 | 12 671 | 468 | 7 872 |
+| Elektronikwerk | 39 057 | 24 216 | 468 | 14 373 |
+| Industriewerk | 22 593 | 13 979 | 468 | 8 147 |
+| Werft | 23 516 | 14 912 | 468 | 8 135 |
+| Arsenal | 40 426 | 25 832 | 468 | 14 126 |
+| Manufaktur | 23 900 | 11 846 | 468 | 11 586 |
+| Habitat | 3 600 | 2 285 | 468 | 847 |
+<!-- /gen -->
 
 ### 6.4 Lieferung per Container und Traktorstrahl
 
-**Container sind Dinge, keine Güter.** Jeder hat einen eigenen Eintrag mit seiner Ladung und gehört keinem Schiff (`design.md` §4.11). Gebaut werden sie am **Handelszentrum** und an der **Werft**; Rohstoffbörse und Depot halten sie auf Lager. Vorschlag: Der Bau kostet Legierung (klein `2`, groß `6`), ein neuer Container wird leer verkauft. Bau und Verkauf sind noch nicht umgesetzt: Am Start treiben zwei Container im Spiel.
+**Container sind Dinge, keine Güter.** Jeder hat einen eigenen Eintrag mit seiner Ladung und gehört keinem Schiff (`design.md` §4.11). Gebaut werden sie am **Handelszentrum** und an der **Werft**; Rohstoffbörse und Depot halten sie auf Lager. Vorschlag: Der Bau kostet Legierung (klein `2`, groß `6`), ein neuer Container wird leer verkauft. Bau und Verkauf sind noch nicht umgesetzt.
 
 1. Der Frachter wirft Außencontainer in der Lieferzone ab (höchstens `120` Einheiten vom Projektor).
 2. Die Station nimmt nur Güter an, die sie kauft, für die Lager und Credits reichen. Sie nennt den Preis und reserviert Platz und Geld.
 3. Die Projektoren ziehen ein, gleichzeitig so viele Container wie Projektoren.
-4. **Mit dem Einlagern** wechseln Ware und Credits in einem Schritt den Besitzer. Der leere Container fliegt zum Schiff zurück oder bleibt als leerer Container bei der Station.
+4. **Mit dem Einlagern** wechseln Ware und Credits in einem Schritt den Besitzer. Der leere Container fliegt zum Schiff zurück (**angenommen, änderbar**; kein Pfand) oder bleibt als leerer Container bei der Station.
 5. Abbruch (Schiff oder Container zerstört, Zeit abgelaufen) löst die Reservierungen; die Ware bleibt beim Besitzer.
 
 - **Stand im Spiel:** Abwerfen, Einziehen, Einlagern und Ausgeben laufen ([Stationsdesign](station-design.md) §12.4). Preise, Reservierung und Zahlung (Schritte 2, 4 und 5) fehlen.
@@ -505,37 +764,113 @@ Dafür fehlt im Spiel noch:
 - Module behalten als Instanz Rumpf, Munition, Ladung und Abklingzeit und sind nie masselos.
 - Unterhalt, der nicht gedeckt ist, drosselt die Produktion; er zerstört keine Station.
 - `fuel`, `power_cell`, `coolant` erzeugen nicht von selbst einen Verbrauch des Schiffsantriebs.
+- Die Geldmenge bleibt unter `2 M0`; jede Buchung ist eine Umbuchung, außer der Ausgabe nach 6.3.
 - Inaktive Sektoren rechnen mit denselben Erhaltungsregeln wie der aktive.
 
 ## 8. Umsetzungsschritte
 
-Jeder Schritt beginnt in `crates/simulation` mit Headless-Tests; Persistenz und Offscreen-Variante gehören jeweils dazu.
+### 8.1 Schritt 1: Güter und Stationsrezepte als Daten
 
-| Nr. | Inhalt | Nachweis durch Tests |
+**Jetzt umzusetzen ist nur dieser Schritt** („Handel erstmal nur in Stationen die Rezepte und Datenbank“). Er enthält **kein** Kaufen oder Verkaufen, keine Credits, keine Preisfunktion, keine Händler, keine Lagerbestände, keine laufende Produktion, keine Oberfläche und ändert weder `step` noch den Spielstand.
+
+**Vorlage:** die Daten in [`scripts/trade_balance.py`](../scripts/trade_balance.py) (`GOODS`, `RAW_PRICE`, `RECIPES`, `AMMO`, `MODULES`, Reaktorformel). Werte übernehmen, nicht neu erfinden. Der Basispreis wird als Zahl eingetragen (Ergebnis des Skripts, Tabellen in 3.2 und 4.4).
+
+**Simulation** (`crates/simulation/src/`, zwei neue Module, in `lib.rs` eingebunden):
+
+```rust
+// goods.rs – alle stapelbaren Güter
+pub struct GoodDefinition {
+    pub id: &'static str,          // "ore", "hull_section", "cannon_ammo"
+    pub name: &'static str,        // deutsch, ASCII wie bei AmmoDefinition
+    pub tier: GoodTier,            // Raw, Refined, Intermediate, Component, End, Ammo, Luxury
+    pub unit_volume: f32,
+    pub unit_mass: f32,
+    pub storage: StorageClass,     // Bulk, Tank, Cool, General, Secure
+    pub restricted: bool,
+    pub base_price: u32,
+}
+pub const GOODS: &[GoodDefinition];
+
+// station_recipes.rs – Rezepte je Stationsart
+pub enum RecipeOutput {
+    Good(&'static str),
+    Module { family: &'static str, size: ModuleSize },
+    Reactor(&'static str),         // module.reactor.<variante>.<stufe>
+}
+pub struct StationRecipe {
+    pub id: &'static str,          // "refinery.alloy", "refinery.alloy.salvage", "arsenal.autocannon.m"
+    pub station: DockKind,
+    pub line_group: &'static str,  // "ore", "ice", "ammo", "modules" …
+    pub output: RecipeOutput,
+    pub quantity: u32,
+    pub inputs: &'static [(&'static str, u32)],   // (good_id, Menge)
+    pub seconds: u32,
+    pub energy_per_second: u32,
+}
+pub const STATION_RECIPES: &[StationRecipe];
+pub fn recipes_for(station: DockKind) -> impl Iterator<Item = &'static StationRecipe>;
+```
+
+- **Güter:** die 38 Nicht-Munitionsgüter und die 24 Munitionssorten (62). Module und Waffen sind **keine** `GoodDefinition`; sie bleiben Modulinstanzen.
+- **Stationsarten:** `DockKind::{Refinery, Chemistry, Farm, Electronics, Industry, Shipyard, Arsenal, Manufactory, Habitat}`. Die übrigen Arten haben keine Rezepte. `DockKind` selbst wird nicht geändert.
+- **Bestehendes bleibt:** `ORE_CARGO`, `FOOD_CARGO`, `ALLOY_CARGO`, `CARGO_CLASSES` und `ALLOY_PRODUCTION_RECIPE` werden nicht angefasst. Die neuen Güter kommen **nicht** in `CARGO_CLASSES` (das änderte den Content-Hash und gehört zur Lagerung, später).
+- **Modulfamilien:** Ein Rezept je Familie und Größe, nicht je Variante. Familiennamen wie in 4.4.
+
+**Datenbank** (`crates/persistence/src/trade.rs`, Muster: `build_costs.rs`): Tabellen der Content-Datenbank außerhalb der versionierten Migration und des Content-Hash, bei jedem Öffnen in einer Transaktion neu geschrieben (`sync_trade`, Aufruf in `SqlitePersistence::open`). Die gehashten Tabellen `resources`, `recipes`, `recipe_stacks` bleiben unverändert.
+
+| Tabelle | Spalten | Zeilen |
 |---|---|---|
-| 1 | Credits, Bestände, Preisfunktion; zwei Stationen mit `ore`/`food`/`alloy` | Hin-und-Rück, geteilte Bestellung, leere Kasse, Atomarität |
-| 2 | Güter und Rezepte als Datentabelle | Quelle/Senke, keine Zyklen, Margen |
-| 3 | Mehrfach-Inputs, Zielbestand: `ore → alloy → structure` | Reservierung, Abbruch, Pending Output |
-| 4 | Rohstoffbörse, `ice`/`silicate`/`crystal_raw`, danach Gas-Scoop | Depletion, Cargo-Grenzen, Determinismus |
-| 5 | Raffinate, Chemie, Farm, Habitat-Verbrauch, Unterhalt (zunächst `water`, `food`, `coolant`), Budgets | Stundenlauf ohne Verhungern und ohne Geldwachstum |
-| 6 | Elektronikwerk, Industriewerk, Arsenal, Modulinstanzen, Ausstatter, voller Unterhalt | Instanzerhalt, Erstmunition |
-| 7 | Containerlieferung per Traktorstrahl | Reservierung, Abbruch, Zahlung genau einmal |
-| 8 | Manufaktur, Luxus, Passagierproviant | Nachfrage und Sättigung |
-| 9 | Werft, Rumpfsektionen, Bergung | Wrack-Obergrenze |
-| 10 | Lizenzen und Zoll, sektorübergreifende NPC-Händler | Beschlagnahme, Offscreen-Erhaltung |
+| `trade_goods` | `good_id` (PK), `name`, `tier`, `unit_volume`, `unit_mass`, `storage`, `restricted`, `base_price` | 62 |
+| `station_recipes` | `recipe_id` (PK), `station` (`DockKind::asset_key`), `line_group`, `output_kind` (`good`, `module`, `reactor`), `output_id`, `output_size` (nur `module`), `quantity`, `seconds`, `energy_per_second` | 159 |
+| `station_recipe_inputs` | `recipe_id`, `good_id`, `quantity`; PK (`recipe_id`, `good_id`) | je Eingang |
 
-Bis Schritt 9 haben `hull_section` und die vier Werft-Module keine Quelle und bleiben gesperrt.
+`docs/persistence.md` beschreibt die drei Tabellen.
+
+**Nachweise (Headless-Tests):**
+
+- `crates/simulation/tests/trade_data.rs`: eindeutige IDs; 62 Güter und 159 Rezepte; jeder Eingang und jeder Güterausgang ist ein Gut; jedes Gut außer den sechs Rohstoffen hat ein Rezept; alles ist aus Rohstoffen herstellbar (keine Zyklen); `energy_per_second <= 32`; jedes Güterrezept bleibt mit den Basispreisen im schlechtesten Fall im Plus (4.1); Munitionsgüter stimmen in ID, Volumen, Masse und Preis mit `AMMO_DEFINITIONS` überein; `ore`, `food`, `alloy` stimmen mit `CARGO_CLASSES` überein; die Bauteile decken `BUILD_GOODS` ab.
+- `crates/persistence/tests/trade.rs`: Tabellen nach `open` gefüllt und gleich den Konstanten; zweites Öffnen verdoppelt nichts; Content-Hash unverändert.
+- Der bestehende Test `only_energy_weapons_go_without_ammunition` liest dieses Dokument: Jede Munitions-ID muss als Tabellenzeile in 3.2 stehen.
+
+### 8.2 Alle weiteren Schritte – später
+
+Nicht beauftragt. Jeder Schritt beginnt in `crates/simulation` mit Headless-Tests; Persistenz und Offscreen-Variante gehören jeweils dazu.
+
+| Nr. | Inhalt (später) | Umsetzung | Nachweis durch Tests |
+|---|---|---|---|
+| 2 | Stationslager und Produktion | Bestände und Liniengruppen aus 5.4 je installierter Station, Fabrikreaktor, Zielbestand, Reservierung, Pending Output; neue Güter als Frachtklassen (neuer Content-Hash, alte Spielstände prüfen) | Reservierung, Abbruch, voller Ausgang, Determinismus, aktiver gleich inaktiver Sektor |
+| 3 | Rohstoffförderung | `ice`, `silicate`, `crystal_raw` an Asteroiden, Gas-Scoop, Börse als Ziel der NPC-Schürfer, 6 Dachs und 2 Pelikan | Depletion, Cargo-Grenzen, Nachschub deckt eine Referenzstunde |
+| 4 | Nachladen aus Paketen (3.4) | Eigenfertigung aus `alloy`/`ore` ersetzen, Täuschkörper ebenso | Paketverbrauch, leeres Lager, angebrochene Pakete |
+| 5 | Credits und Preisfunktion | 6.1 und 6.3, zunächst Raffinerie und Industriewerk | Hin-und-Rück, geteilte Bestellung, leere Kasse, Atomarität, Obergrenze `2 M0` |
+| 6 | Handel an allen Stationen, Oberfläche | Marktrollen 6.2, Verbrauch und Budgets aus 5.3 | Stundenlauf ohne Verhungern und ohne Geldwachstum |
+| 7 | Containerlieferung mit Zahlung | 6.4 Schritte 2, 4, 5 | Reservierung, Abbruch, Zahlung genau einmal |
+| 8 | Modulhandel, Ausstatter, voller Unterhalt | Modulinstanzen aus den Rezepten | Instanzerhalt, Erstmunition, leer verkauft |
+| 9 | Schiff- und Stationsbau aus Lagerbestand | Material aus `build_costs.rs` und 5.7 liefern; Werft, Amboss, Polier | Material genau einmal verbraucht, Abbruch |
+| 10 | Bergung, Lizenzen und Zoll, sektorübergreifende NPC-Händler | Wrack-Obergrenze, 6.5 | Beschlagnahme, Offscreen-Erhaltung |
+
+Der Bau von Schiffen und Stationen ist ein eigener laufender Auftrag und kann vor Schritt 9 mit eigenem Material arbeiten; er verwendet dieselben Güter-IDs.
 
 ## 9. Offene Entscheidungen und Beweisgrenze
 
-1. Änderungen Ä1–Ä7 annehmen? Alternativ zu Ä6: Manufaktur auf die freie Nummer 9.
-2. Zeitmaßstab: Sind die Verbrauchswerte je echter Spielstunde richtig?
-3. Leerer Container: zurück zum Schiff (Vorschlag) oder Pfand?
-4. Schmuggel und Schwarzmarkt später, oder bleibt es bei der Beschlagnahme?
-5. Sollen Schiffe später `fuel` oder `power_cell` verbrauchen (Betankung am Depot)?
-6. Primärer Mining-Laser (`Mining 1` oder `Mining Beam`), Energiepriorität und Cargo-Aufnahme.
-7. L-Rezepte, Schiffs-Stücklisten, Wirkung eines `repair_kit` (Vorschlag: 100 Hull).
-8. Ob Grundbedarf eines Stationsmoduls und Rezeptenergie additiv sind.
-9. Mit 24 Munitionssorten stellt das Arsenal mehr als ein Fünftel aller Güterarten her (Prinzip 6). Vorschlag: Munition zählt dort als eine Gruppe; sonst braucht es ein eigenes Munitionswerk. Die Tabellen in 5.1 und 5.3 sind noch ohne die neuen Sorten durchgerechnet, und Autokanone, Schwarmwerfer, Torpedorohr und Minenwerfer haben noch kein Waffenrezept.
+**Angenommen, änderbar:**
+
+1. Änderungen Ä1–Ä12 (1.1), darunter Rolle 23 für die Manufaktur.
+2. Verbrauchswerte gelten je echter Spielstunde; Gefechtshäufigkeit 2 je Stunde.
+3. Leere Container gehen zum Schiff zurück, kein Pfand.
+4. Kein Schmuggel und kein Schwarzmarkt; es bleibt bei der Beschlagnahme.
+5. Schiffe verbrauchen vorerst weder `fuel` noch `power_cell`; das Depot ist Puffer.
+6. Primärer Mining-Laser ist die Werkzeugfassung wie im Code.
+7. Ein `repair_kit` stellt `100` Hull wieder her.
+8. Fabrikenergie kommt aus eigenen Reaktoren und ist mit dem Rezeptwert abgegolten.
+9. Munition zählt bei Prinzip 6 als eine Güterart.
+10. Varianten einer Waffe kosten wie die Grundform.
+
+**Offen:**
+
+- Energiepriorität und Cargo-Aufnahme beim Schürfen, Beam-Dauer und Gas-Scoop.
+- `salvage` ist im Referenzsektor nicht eingerechnet: Wie viel die Gefechte als Wracks zurückbringen, ist nicht festgelegt.
+- Die Linien der Station sind zum großen Teil schwach ausgelastet (Module, Kühlmittel, Bio-Extrakt); das ist die Untergrenze von einer Linie je Gruppe.
+- Verkaufspreise für fertige Schiffe und Stationen.
+- Nachfrage und Gefechtsmengen sind gesetzt, nicht gemessen; nach Schritt 6 im Spiel prüfen.
 
 Die lokale Interstellar-Pilot-Dokumentation beschreibt statisch generische Cargo Factories und Stationstypen. Sie belegt keine der hier vorgeschlagenen Güter, Rezepte oder Preise. Dieses Papier ändert weder die Analyse-Coverage noch einen Runlog oder einen `runtime_verified`-Status.
