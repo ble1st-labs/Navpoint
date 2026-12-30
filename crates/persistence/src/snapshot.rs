@@ -269,6 +269,7 @@ pub(crate) struct ShipSnapshot {
     pub motion: crate::motion::MotionSnapshot,
     pub salvage: Option<crate::motion::SalvageSnapshot>,
     pub docks: Option<crate::motion::DockSnapshot>,
+    pub coupling: Option<crate::motion::CouplingSnapshot>,
     pub(crate) equipment: Option<crate::equipment::EquipmentSnapshot>,
 }
 
@@ -1167,6 +1168,7 @@ fn capture_ship(
         motion: crate::motion::MotionSnapshot::capture(world, entity),
         salvage: crate::motion::SalvageSnapshot::capture(world, entity),
         docks: crate::motion::DockSnapshot::capture(world, entity),
+        coupling: crate::motion::CouplingSnapshot::capture(world, ids, entity),
         equipment: crate::equipment::EquipmentSnapshot::capture(world, entity),
     })
 }

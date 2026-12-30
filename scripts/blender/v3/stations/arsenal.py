@@ -21,11 +21,16 @@ HULL = [(-67.5, 52.0, -15.0, 16.5, 5.0), (-58.0, 53.0, -26.0, 28.0, 12.0), (-36.
 FLANK = HULL[2][1]
 # Blast wall: front and rear face, half width, bottom, top, chamfer.
 WALL, WALL_END, WALL_HALF, WALL_LOW, WALL_HIGH, WALL_CHAMFER = 30.0, 37.0, 54.0, -37.0, 56.0, 20.8
+# Design y below and above which the body leans back (the block of gates): faces
+# across the lean need an edge there, else what lies on them sinks into them.
+KINKS = (-10.0, 12.8)
 # Powder magazines under the keel, one behind the other: half width, and the
 # design z of each (the first starts in the stretched gate section, so that all
 # three are 20 long as built).
 MAGAZINE_HALF = 14.0
 MAGAZINES = [(-34.3, -20.0), (-16.0, 4.0), (8.0, 28.0)]
+# Aft end of the beam of the third quay: it leans back to the quay face.
+BEAM_END = -1.0
 QUAYS = [{"x0": FLANK, "x1": FLANK + 204.0, "y": 0.0, "z": 14.0},
          {"x0": -FLANK, "x1": -FLANK - 204.0, "y": 0.0, "z": 14.0},
          # The third quay hangs on the magazines under the keel.
@@ -55,6 +60,12 @@ def _mirrored(low, high):
     return [(low, high), ((-high[0], low[1], low[2]), (-low[0], high[1], high[2]))]
 
 
+def _slices(low, high, cuts):
+    """The stretches of low..high between the `cuts` inside it."""
+    edges = [low] + [c for c in cuts if low < c < high] + [high]
+    return list(zip(edges, edges[1:]))
+
+
 def _casemate_boxes():
     """Two boxes per length of the casemate follow its eight sides; in front of
     the gate's back wall they leave the tunnel free."""
@@ -69,7 +80,10 @@ def _casemate_boxes():
             if z0 >= -24.0:
                 boxes.append(((-x, low, z0), (x, high, z1)))
                 continue
-            boxes += [((-x, 10.0, z0), (x, high, z1)), ((-x, low, z0), (x, -10.0, z1))]
+            # The leaning front is cut just below and above the emitters on it.
+            cuts = (-12.4, 14.2) if z0 == HULL[0][0] else ()
+            boxes += [((-x, a, z0), (x, b, z1))
+                      for span in ((10.0, high), (low, -10.0)) for a, b in _slices(*span, cuts)]
         if z0 < -24.0:
             boxes += _mirrored((51.0, -10.0, z0), (round(half, 1), 10.0, z1))
     return boxes
@@ -100,9 +114,12 @@ def _round_boxes():
 def _wall_boxes():
     cut = WALL_CHAMFER
     flat = WALL_HALF - cut
-    return [((-WALL_HALF, WALL_LOW + cut * 0.9, WALL), (WALL_HALF, WALL_HIGH - cut * 0.9, WALL_END)),
-            ((-(flat + cut * 0.55), WALL_LOW + cut * 0.45, WALL), (flat + cut * 0.55, WALL_HIGH - cut * 0.45, WALL_END)),
-            ((-(flat + cut * 0.15), WALL_LOW, WALL), (flat + cut * 0.15, WALL_HIGH, WALL_END))]
+    # (half width, bottom, top), each cut in height so that it follows the lean.
+    steps = [(WALL_HALF, WALL_LOW + cut * 0.9, WALL_HIGH - cut * 0.9),
+             (flat + cut * 0.55, WALL_LOW + cut * 0.45, WALL_HIGH - cut * 0.45),
+             (flat + cut * 0.15, WALL_LOW, WALL_HIGH)]
+    return [((-x, a, WALL), (x, b, WALL_END)) for x, low, high in steps
+            for a, b in _slices(low, high, (-17.0, *KINKS, 32.5))]
 
 
 def _turrets():
@@ -150,7 +167,7 @@ LAYOUT = {
         # Magazines under the keel, their spine and the root of the third quay.
         + [((-MAGAZINE_HALF, -70.0, z0), (MAGAZINE_HALF, -32.0, z1)) for z0, z1 in MAGAZINES]
         + [((-7.0, -56.0, -28.0), (7.0, -32.0, 26.0)),
-           ((-MAGAZINE_HALF - 1.4, -69.8, -31.0), (-MAGAZINE_HALF, -62.2, 13.8))]
+           ((-MAGAZINE_HALF - 1.4, -69.8, -31.0), (-MAGAZINE_HALF, -62.2, BEAM_END))]
         # Boom, the rounds on its rail, its blast collars and braces.
         + [((-8.0, -28.0, WALL_END), (8.0, -12.0, 86.0)), ((-1.8, -12.0, 40.0), (1.8, -8.1, 73.6))]
         + [((-12.0, -32.0, z - 1.6), (12.0, -8.0, z + 1.6)) for z in (50.0, 63.0, 76.0)]
@@ -158,7 +175,8 @@ LAYOUT = {
         + [box for a, b in TIES for box in _diagonal_boxes(a, b, 6, 1.2)]
         # Magazine lock: head, armour doors, hood and sill.
         + [((-25.0, -32.0, 86.0), (25.0, -8.0, 92.0)), ((-34.0, -34.0, 92.0), (34.0, -6.0, LOCK_BACK)),
-           ((-28.0, -38.0, 92.0), (28.0, -2.0, LOCK_BACK))]
+           ((-28.0, -38.0, 92.0), (28.0, -2.0, 96.6)),
+           ((-28.0, -38.0, 96.6), (28.0, -2.0, LOCK_BACK))]
         + _mirrored((34.0, -37.0, 90.0), (37.6, -3.0, 104.0))
         + [((-30.0, -5.2, LOCK_BACK), (30.0, -2.0, 113.0)), ((-30.0, -38.0, LOCK_BACK), (30.0, -34.8, 113.0))]
     ),
@@ -222,6 +240,25 @@ def wall_outline(inset):
     cut = WALL_CHAMFER - inset * 0.586
     return [(-half + cut, low), (half - cut, low), (half, low + cut), (half, high - cut),
             (half - cut, high), (-half + cut, high), (-half, high - cut), (-half, low + cut)]
+
+
+def wall_hull(s):
+    """The blast wall: a loft of octagons with an edge at both kinks."""
+    low, high = KINKS
+    vertices = []
+    for z, inset in ((WALL, 3.0), (WALL + 3.0, 0.0), (WALL_END, 0.0)):
+        half, bottom, top = WALL_HALF - inset, WALL_LOW + inset, WALL_HIGH - inset
+        cut = WALL_CHAMFER - inset * 0.6
+        ring = [(-half + cut, bottom), (half - cut, bottom), (half, bottom + cut), (half, low), (half, high),
+                (half, top - cut), (half - cut, top), (-half + cut, top), (-half, top - cut), (-half, high),
+                (-half, low), (-half, bottom + cut)]
+        vertices += [(x, y, z) for x, y in ring]
+    # The ends in three strips: below, between and above the kinks.
+    strips = [(0, 1, 2, 3, 10, 11), (10, 3, 4, 9), (9, 4, 5, 6, 7, 8)]
+    faces = [strip[::-1] for strip in strips] + [tuple(24 + i for i in strip) for strip in strips]
+    for a in (0, 12):
+        faces += [(a + k, a + (k + 1) % 12, a + 12 + (k + 1) % 12, a + 12 + k) for k in range(12)]
+    s.mesh("Wall", vertices, faces, "plate")
 
 
 def crest(s, centre, across, up, normal, radius):
@@ -370,24 +407,34 @@ def rounds(s, fine, detail):
 def blast_wall(s, fine, detail):
     """The octagonal splinter wall between casemate and boom."""
     centre, high = (WALL_LOW + WALL_HIGH) / 2.0, (WALL_HIGH - WALL_LOW) / 2.0
-    s.loft("Wall", [(WALL, WALL_HALF - 3.0, centre - high + 3.0, centre + high - 3.0, WALL_CHAMFER - 1.8),
-                    (WALL + 3.0, WALL_HALF, WALL_LOW, WALL_HIGH, WALL_CHAMFER),
-                    (WALL_END, WALL_HALF, WALL_LOW, WALL_HIGH, WALL_CHAMFER)], "plate")
+    if fine:
+        wall_hull(s)
+    else:  # plain octagons (triangle budget)
+        s.loft("Wall", [(WALL, WALL_HALF - 3.0, centre - high + 3.0, centre + high - 3.0, WALL_CHAMFER - 1.8),
+                        (WALL + 3.0, WALL_HALF, WALL_LOW, WALL_HIGH, WALL_CHAMFER),
+                        (WALL_END, WALL_HALF, WALL_LOW, WALL_HIGH, WALL_CHAMFER)], "plate")
     # Raised rim on the aft face.
     outer, inner = wall_outline(1.0), wall_outline(7.0)
     for i in range(8):
         j = (i + 1) % 8
-        face(s, "WallRim", [(*outer[i], WALL_END + 0.04), (*outer[j], WALL_END + 0.04),
-                            (*inner[j], WALL_END + 0.04), (*inner[i], WALL_END + 0.04)], (0, 0, 1),
-             "accent" if i % 2 else "armor")
+        # The two upright sides are cut at the kinks.
+        bends = sorted(KINKS, reverse=outer[j][1] < outer[i][1]) if fine and i in (2, 6) else []
+        rows = [outer[i], *((outer[i][0], y) for y in bends), outer[j]]
+        under = [inner[i], *((inner[i][0], y) for y in bends), inner[j]]
+        for k in range(len(rows) - 1):
+            face(s, "WallRim", [(*rows[k], WALL_END + 0.04), (*rows[k + 1], WALL_END + 0.04),
+                                (*under[k + 1], WALL_END + 0.04), (*under[k], WALL_END + 0.04)], (0, 0, 1),
+                 "accent" if i % 2 else "armor")
     flat = WALL_HALF - WALL_CHAMFER
     for y in (WALL_HIGH - 6.2, WALL_LOW + 2.2):
         hazard(s, (-flat, y, WALL_END + 0.06), (2 * flat, 0.0, 0.0), (0.0, 4.0, 0.0), (0, 0, 1), 12)
     low, top = WALL_LOW + WALL_CHAMFER, WALL_HIGH - WALL_CHAMFER
     for side in (-1, 1):
         x = side * WALL_HALF
-        hazard(s, (x - side * 6.2, low, WALL_END + 0.06), (0.0, top - low, 0.0), (side * 4.0, 0.0, 0.0),
-               (0, 0, 1), 9)
+        stretches = ((low, KINKS[0], 2), (*KINKS, 4), (KINKS[1], top, 4)) if fine else ((low, top, 9),)
+        for y0, y1, bars in stretches:
+            hazard(s, (x - side * 6.2, y0, WALL_END + 0.06), (0.0, y1 - y0, 0.0), (side * 4.0, 0.0, 0.0),
+                   (0, 0, 1), bars)
         common.decal(s, "WallSlit", (side * (WALL_HALF + 0.03), 10.0, WALL + 5.0), (0.0, 30.0, 0.8),
                      (side, 0, 0), "window")
     # Front face: ribs that show above the casemate.
@@ -413,7 +460,8 @@ def blast_wall(s, fine, detail):
     if not detail:
         return
     for x in (-36.0, -18.0, 18.0, 36.0):
-        s.box("WallStiffener", (x, 16.0, WALL_END + 0.5), (2.4, 46.0, 1.0), "second")
+        for y0, y1 in ((-7.0, KINKS[1]), (KINKS[1], 39.0)):
+            s.box("WallStiffener", (x, (y0 + y1) / 2.0, WALL_END + 0.5), (2.4, y1 - y0, 1.0), "second")
     for y in (0.0, 44.0):
         common.decal(s, "WallSeam", (0.0, y, WALL_END + 0.05), (72.0, 0.6, 0.0), (0, 0, 1), "dark")
     for side in (-1, 1):
@@ -425,7 +473,7 @@ def vault(s, fine, detail):
     """Powder magazines in a row under the keel: third quay and lower heavy gun."""
     half = MAGAZINE_HALF
     s.loft("MagazineSpine", [(-31.0, 7.0, -56.0, -29.0, 2.5), (27.0, 7.0, -56.0, -29.0, 2.5)], "second")
-    s.loft("QuayBeam", [(-31.0, 1.4, -69.8, -62.2, 0.6, -half), (13.8, 1.4, -69.8, -62.2, 0.6, -half)], "plate")
+    s.loft("QuayBeam", [(-31.0, 1.4, -69.8, -62.2, 0.6, -half), (BEAM_END, 1.4, -69.8, -62.2, 0.6, -half)], "plate")
     for z0, z1 in MAGAZINES:
         sections = [(z0, half - 3.0, -67.0, -28.0, 6.0), (z0 + 1.8, half, -70.0, -28.0, 7.0),
                     (z1 - 2.0, half, -70.0, -28.0, 7.0), (z1, half - 3.0, -67.0, -28.0, 6.0)]

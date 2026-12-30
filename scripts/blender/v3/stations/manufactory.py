@@ -38,6 +38,11 @@ APSE_Z = 43.8
 CROSS_Z = -20.0                       # transept, cupola and jewel
 TRANSEPT_END = 31.0
 
+# Heights at which the streamlined body starts to lean back: the edges of the
+# gate block and the top of its header.  The bow needs vertices there, else its
+# face cuts the corner and the bow emitters hang in front of it.
+CREASES = (-common.DESIGN_RISE, common.DESIGN_RISE, common.DESIGN_RISE + common.GATE_HEAD / common.FAT_Y)
+
 # Pointed arches (x, height above the deck), from +X over the ridge to -X.
 ARCH = ((NAVE_HALF, 0.0), (20.1, 9.0), (16.2, 16.5), (9.2, 21.5), (0.0, 23.5),
         (-9.2, 21.5), (-16.2, 16.5), (-20.1, 9.0), (-NAVE_HALF, 0.0))
@@ -87,13 +92,26 @@ def octagon_boxes(z0, z1, open_gate=False):
     return boxes
 
 
+def split_at(boxes, y):
+    """The boxes cut at the height `y`.  The streamlined body leans back, so a
+    tall box would reach ahead of its lower part and swallow the bow emitters."""
+    out = []
+    for low, high in boxes:
+        if low[1] < y < high[1]:
+            out += [(low, (high[0], y, high[2])), ((low[0], y, low[2]), high)]
+        else:
+            out.append((low, high))
+    return out
+
+
 def around(x, y0, y1, z0, z1):
     """A hit box mirrored about x = 0."""
     return ((-x, y0, z0), (x, y1, z1))
 
 
 HIT_BOXES = (
-    [box for z0, z1 in ((BOW_Z, -80.0), (-80.0, -68.0), (-68.0, -56.0)) for box in octagon_boxes(z0, z1, True)]
+    split_at(octagon_boxes(BOW_Z, -80.0, True), -13.2)
+    + [box for z0, z1 in ((-80.0, -68.0), (-68.0, -56.0)) for box in octagon_boxes(z0, z1, True)]
     + [box for z0, z1 in ((-56.0, -48.0), (-48.0, QUAY_Z), (QUAY_Z, 16.0), (16.0, 26.0), (26.0, 35.0), (35.0, STERN_Z))
        for box in octagon_boxes(z0, z1)]
     + [
@@ -240,6 +258,25 @@ def emblem(s, centre, size, facing):
 def hull(s):
     shell = s.loft("Hull", [(z, hx, low, high, c) for z, hx, low, high, c in HULL], "hull")
     common.carve_gate(s, LAYOUT, shell)
+    crease(shell)
+
+
+def crease(*parts):
+    """Cut the faces of `parts` at the CREASES."""
+    import bmesh
+    import bpy
+    from mathutils import Vector
+    bpy.context.view_layer.update()
+    for part in parts:
+        inverse = part.matrix_world.inverted()
+        normal = part.matrix_world.to_3x3().transposed() @ Vector((0.0, 1.0, 0.0))
+        mesh = bmesh.new()
+        mesh.from_mesh(part.data)
+        for y in CREASES:
+            bmesh.ops.bisect_plane(mesh, geom=mesh.verts[:] + mesh.edges[:] + mesh.faces[:],
+                                   plane_co=inverse @ Vector((0.0, y, 0.0)), plane_no=normal)
+        mesh.to_mesh(part.data)
+        mesh.free()
 
 
 def wine_bands(s):
@@ -325,7 +362,8 @@ def quay_roots(s):
         s.box("RootCollar", ((x0 + x1) / 2.0, 0.0, (-40.8 + back - 0.4) / 2.0), (x1 - x0, 9.2, back - 0.4 + 40.8),
               "accent")
         common.decal(s, "RootLamp", (sx * (FLANK + 3.8), 0.0, back + 0.02), (5.0, 1.2, 0.0), (0, 0, 1), "window")
-    # The liner quay has a runner of wine red plates.
+    # The liner quay has a runner of wine red plates.  It stays behind the
+    # root chord: further forward the template lifts it off the wing as body.
     quay = QUAYS[0]
     if s.lod == "LOD2":
         return
@@ -334,12 +372,14 @@ def quay_roots(s):
             half, front = common.quay_section(quay, x)
             return (x, half + 0.05, front + (QUAY_Z - front) * share)
 
-        face(s, "Runner", [at(x0, 0.3), at(x1, 0.3), at(x1, 0.5), at(x0, 0.5)], (0.0, 1.0, 0.0), "accent")
+        face(s, "Runner", [at(x0, 0.4), at(x1, 0.4), at(x1, 0.58), at(x0, 0.58)], (0.0, 1.0, 0.0), "accent")
 
 
 def bow(s):
     front = BOW_Z - 0.02
+    before = common._objects(s)
     emblem(s, (0.0, 13.4, BOW_Z), (6.5, 3.2), (0.0, 0.0, -1.0))
+    crease(*(common._objects(s) - before))
     for side in (-1, 1):
         common.decal(s, "BowSlit", (side * 19.0, 13.4, front), (16.0, 0.8, 0.0), (0, 0, -1), "window")
         common.decal(s, "BowSlit", (side * 19.0, -13.4, front), (16.0, 0.8, 0.0), (0, 0, -1), "window")

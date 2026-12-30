@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.refinery.blend",
-    "sha256": "6f5270ff9ad3d39e48c80ab907e36d2618a0c1887695457c024d270cc45baf7d"
+    "sha256": "0b3126bcf89368d0d49413ba8bf453ea8c744b0bdeb416e9a8a91b3006151cb8"
   },
   "simulation_refs": [],
   "license": {
@@ -24,7 +24,7 @@
       "bounds": {
         "min": [
           -324.20001220703125,
-          -93.875,
+          -90.11869812011719,
           -117.5199966430664
         ],
         "max": [
@@ -44,7 +44,7 @@
       "bounds": {
         "min": [
           -324.20001220703125,
-          -93.875,
+          -90.11869812011719,
           -117.5199966430664
         ],
         "max": [
@@ -64,7 +64,7 @@
       "bounds": {
         "min": [
           -324.20001220703125,
-          -93.44999694824219,
+          -90.14869689941406,
           -117.5199966430664
         ],
         "max": [
@@ -78,23 +78,23 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.refinery.lod0.glb",
-      "bytes": 1324748,
-      "sha256": "36f4e3061d2bfa6d2471b1511075ffaea6ff760950367890e29570e27f5d5c99"
+      "bytes": 1324760,
+      "sha256": "ed7401545a6ba65b6d6c9c7e5689fc493048e77320e1dbdb1a2f86858daa03c7"
     },
     {
       "path": "assets/runtime/stations/station.refinery.lod1.glb",
-      "bytes": 803740,
-      "sha256": "eeb7a3b4d02af763e2888bf8fffd8472947dd0470190227ce69e32bacbe8b346"
+      "bytes": 803752,
+      "sha256": "38ea852bddc938555cf910ad36b3f5af5403a17e3862c0047a0d9310ead7be16"
     },
     {
       "path": "assets/runtime/stations/station.refinery.lod2.glb",
       "bytes": 310772,
-      "sha256": "4fd836d85724d94e5b2b8c2825de0f80cee06b208f0cb1c7f4a3dcd0d0fca413"
+      "sha256": "d0c42425239b90195fc53c42a8de25f07ffd88d39d6bd74901a3232ef43dc7ba"
     },
     {
       "path": "assets/runtime/stations/station.refinery_collision.glb",
-      "bytes": 87084,
-      "sha256": "6fe28ded65b5a5f5c450952da6e9c38ce7b881c04f25b8fc662d8c775bad3d85"
+      "bytes": 100708,
+      "sha256": "f9e63fac9d70eeed84176b5e709466c72ade48478099bb4505446823e3f57952"
     }
   ],
   "previews": [

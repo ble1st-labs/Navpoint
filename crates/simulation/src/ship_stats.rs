@@ -105,6 +105,8 @@ pub const SHIP_STATS: &[ShipStats] = &[
     ship("ship.concept.35.rettung",               "Storch",    S,          450.0,   40.0,    240.0),
     ship("ship.concept.36.schlepper",             "Biber",     M,          750.0,   40.0,    550.0),
     ship("ship.concept.37.patrouille",            "Habicht",   S,          480.0,   20.0,    280.0),
+    ship("ship.concept.12.gassammler",            "Pelikan",   M,          620.0,    0.0,    600.0),
+    ship("ship.concept.38.kleingassammler",       "Libelle",   S,          400.0,   30.0,    180.0),
 ];
 
 /// The values of the ship with this `asset_id`.
@@ -122,7 +124,7 @@ mod tests {
 
     #[test]
     fn lists_all_ships_once() {
-        assert_eq!(SHIP_STATS.len(), 23);
+        assert_eq!(SHIP_STATS.len(), 25);
         let ids: BTreeSet<_> = SHIP_STATS.iter().map(|stats| stats.asset_id).collect();
         let names: BTreeSet<_> = SHIP_STATS.iter().map(|stats| stats.name).collect();
         assert_eq!(ids.len(), SHIP_STATS.len());

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/mining_capsule/ship.concept.11.schuerfer.blend",
-    "sha256": "467653fd64b57de305c242a173973c93326f0c3d4824c13c2f1a3c99a461440d"
+    "sha256": "71515cad698a1c97276ba8fb4c32b2fecc7c805adb650f563b171d7cad0ba1e9"
   },
   "simulation_refs": [
     "crates/simulation/src/definitions.rs:MINER_HARDPOINTS"
@@ -17,7 +17,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 5400,
+      "triangles": 5520,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -37,7 +37,7 @@
       }
     },
     "LOD1": {
-      "triangles": 3880,
+      "triangles": 3904,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -79,18 +79,18 @@
   "outputs": [
     {
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod0.glb",
-      "bytes": 741636,
-      "sha256": "3260ad76576e0546045a59d967b7b2c455a40ce080f636ee92a44c96eeb42555"
+      "bytes": 756468,
+      "sha256": "d096ea27789f269bb794c6ef316f051782bd38a7041d2c12949750b97d19234f"
     },
     {
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod1.glb",
-      "bytes": 533888,
-      "sha256": "e7d52459ca572abb87f2591608a2d1878cd8f32473dd71b9b3814d354e58a9c6"
+      "bytes": 537200,
+      "sha256": "29332bc01fcd9f985797dabac67b83e9cf660bab0f580e10df8be7e3f9a3de53"
     },
     {
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer.lod2.glb",
       "bytes": 340236,
-      "sha256": "5760d3f18435fdc023c73d878474ca46b209acf57927ea6cc5657eab08a14866"
+      "sha256": "b2203735569a4867b1c5e4c4f6a92a071e178faab02baf59bc6af4a3f0fc6379"
     },
     {
       "path": "assets/runtime/mining_capsule/ship.concept.11.schuerfer_collision.glb",

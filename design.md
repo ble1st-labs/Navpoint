@@ -62,6 +62,7 @@
 | **Futuristische Technik** | Kompakte Impuls- oder Fusionstriebwerke, Magnetverschlüsse, aktive Kühlung und zurückhaltende Energieanzeigen |
 | **Klassenlesenbarkeit** | Jede Klasse besitzt eine eigene Hauptsilhouette; Details dürfen diese nicht verwaschen |
 | **Zurückhaltende Wirkung** | Emissive und Warnfarben markieren Funktionen und Gefahren, nicht dauerhafte Neonverkleidung |
+| **Lang, flach, aus einem Guss** | Ab Klasse L und bei Stationen: durchgehender Rumpf mit spitzem Bug, Anbauten bündig, Triebwerke in einer Reihe am Heck. Maßstab ist der Kronenträger. Bis Klasse M bleiben die Schiffe, wie sie sind |
 
 ### 2.2 Farbpalette
 
@@ -119,7 +120,7 @@ Wenige Spezialisten, mehr Generalisten: Spezialrollen sind Ausstattung oder Vari
 | Passagier | Geschlossener, langer Rumpf mit dichten Fensterreihen, viele Kapselluken | Gold `#D4A93A` |
 | Dienst | Werkzeug der Aufgabe sichtbar: Kreuz und Strahlen (Rettung), offenes Schleppgerüst (Schlepper), schlanker Pfeil (Patrouille) | Rettung Weiß mit Rot, Schlepper Grün `#3F9E6B`, Patrouille Dunkelblau `#3A5A8C` |
 
-### 3.1 Die 23 Schiffe
+### 3.1 Die 25 Schiffe
 
 Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben stabil; nur der Anzeigename würde sich ändern.
 
@@ -135,7 +136,7 @@ Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben
 | Händler | **Holk** (Hauler) | `ship.m2.hauler` | L | | v3-Graybox |
 | Händler | **Galeone** (Karawane) | `ship.concept.07.karawane` | L | | v3-Graybox |
 | Bergbau | **Maulwurf** (neu: Kleinschürfer) | `ship.concept.31.kleinschuerfer` | S | | v3-Graybox |
-| Bergbau | **Dachs** (Schürfer) | `ship.concept.11.schuerfer` | M | 12 Gassammler als Variante | v3-Graybox |
+| Bergbau | **Dachs** (Schürfer) | `ship.concept.11.schuerfer` | M | | v3-Graybox |
 | Kampf | **Sperber** (Pfeil) | `ship.concept.05.pfeil` | S | 04 | v3-Graybox |
 | Kampf | **Hornisse** (Glaskanne) | `ship.concept.21.glaskanne` | M | 22 als Variante | v3-Graybox |
 | Kampf | **Seeadler** (Sturmgeleit) | `ship.concept.28.sturmgeleit` | XL | 27 | v3-Graybox |
@@ -148,8 +149,10 @@ Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben
 | Dienst | **Storch** (neu: Rettungsschiff) | `ship.concept.35.rettung` | S | | v3-Graybox |
 | Dienst | **Biber** (neu: Schlepper) | `ship.concept.36.schlepper` | M | | v3-Graybox |
 | Dienst | **Habicht** (neu: Patrouillenboot) | `ship.concept.37.patrouille` | S | | v3-Graybox |
+| Gas | **Pelikan** (Gassammler) | `ship.concept.12.gassammler` | M | Variante des Dachs | v3-Graybox |
+| Gas | **Libelle** (neu: Kleingassammler) | `ship.concept.38.kleingassammler` | S | Variante des Maulwurfs | v3-Graybox |
 
-Alle 23 Schiffe sind als v3-Graybox gebaut. Offen ist die Abnahme aus der Verfolgerkamera auf dem Zielgerät. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge; die sieben neuen Schiffe (31–37) zeigt der Modellviewer ohne Katalogeintrag.
+Alle 25 Schiffe sind als v3-Graybox gebaut. Offen ist die Abnahme aus der Verfolgerkamera auf dem Zielgerät. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge; die neuen Schiffe (31–38) zeigt der Modellviewer ohne Katalogeintrag. Gas, Gaswolken und das Sammeln gibt es im Spiel noch nicht; die beiden Gassammler sind reine Modelle.
 
 Modelle, Turmpositionen, Container, Docks, Buchten, Drohnen und Fahrwerk: [Schiffsmodelle](docs/ship-models.md).
 
@@ -350,6 +353,12 @@ Ablauf wie in §4.14, mit zwei Unterschieden: Die Leitführung übernimmt an der
 - **Täuschkörper sind heiße, glühende Kugeln. Sie sind Munition und müssen fabriziert werden.** Magazine, Salven und Fertigung führt die Simulation ([universelle Loadouts, Abschnitt 4a](docs/universal-loadouts.md#4a-täuschkörper-munition)).
 - **Jedes Schiff hat einen eingebauten Scanner** ohne eigenes Bauteil am Modell; U-Belegung und Werte stehen in Abschnitt 4b.
 - `LAYOUT` der Schiffsmodule führt `utility` und `decoys`; der Modellviewer wirft Täuschkörper mit dem Knopf oder `T` (`crates/game/src/decoys.rs`).
+
+### 4.17 Luftschleusen und Kopplung
+
+- **Schleusen** sitzen an beiden Flanken (`LAYOUT["airlocks"]`): ab Klasse S je eine, L zwei, XL und XXL drei. Die vorderste ist die, an der der Schlauch eines Kais ankommt.
+- **Zwei Schiffe koppeln** Bord an Bord (`crates/simulation/src/coupling.rs`): `E` fragt das nächste Schiff in `90 u` an, das eigene fliegt selbst an die Schleuse, der Partner hält still; `E` trennt wieder. Bei Dock oder Station gehört `E` zuerst diesen. Auch `SimulationCommand::Couple` und `Uncouple`; Kopplungen und wartende Befehle werden gespeichert.
+- **Beide Schiffe liegen still**, solange sie gekoppelt sind; Schleppen und Umladen gibt es nicht. NPC-Schiffe können Partner sein, aber nicht selbst anfliegen.
 
 ## 5. Technischer Asset-Vertrag
 

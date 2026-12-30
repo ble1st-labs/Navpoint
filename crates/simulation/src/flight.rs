@@ -158,6 +158,11 @@ pub fn update_player_flight(
 ) {
     recompute_ship_derived(world, player);
 
+    // A coupling holds or flies the ship itself.
+    if crate::coupling::fly_coupling(world, player, config.fixed_delta_seconds) {
+        return;
+    }
+
     // A dock's guidance flies the ship itself.
     if crate::docking::fly_dock(world, player, config.fixed_delta_seconds) {
         return;

@@ -20,6 +20,9 @@ ACCENT = "#3F9E6B"
 
 GATE = (0.0, 22.0, -70.0)
 FRONT_Z = GATE[2] + 0.5               # own front faces stay behind the gate face
+# The bow plate around the pod bay lies in the plane of the gate face, which
+# common.streamline leaves alone: the pod doors of the game stay flush.
+BOW_Z = GATE[2]
 # Design size of the pod bay; fattened it is exactly pod_beam.rs's mouth.
 POD_HALF, POD_LOW, POD_HIGH, POD_BACK = 10.4, -2.8, 10.0, -45.0
 STRETCH = 2.5                         # height factor inside the band of the gates
@@ -102,13 +105,15 @@ def ring_at(rows, z):
 
 HIT_BOXES = (
     # Head: below, beside, above and behind the pod bay; the brow above the gates.
-    [((-45.0, -14.0, FRONT_Z), (45.0, POD_LOW - 0.2, POD_BACK)),
+    [((-45.0, -14.0, BOW_Z), (45.0, POD_LOW - 0.2, POD_BACK)),
      ((-42.0, -21.0, -56.0), (42.0, -14.0, POD_BACK)),
      ((-40.0, -23.3, -45.0), (40.0, -21.0, -22.0))]
-    + both((44.8, -12.0, FRONT_Z), (51.5, POD_LOW - 0.2, POD_BACK))
-    + both((POD_HALF + 0.2, POD_LOW - 0.2, FRONT_Z), (51.5, 12.0, POD_BACK))
-    + [((-POD_HALF - 0.2, POD_HIGH + 0.2, FRONT_Z), (POD_HALF + 0.2, 12.0, POD_BACK)),
-       ((-52.5, -21.0, POD_BACK), (52.5, 12.0, -36.0)),
+    + both((44.8, -12.0, BOW_Z), (51.5, POD_LOW - 0.2, POD_BACK))
+    + both((POD_HALF + 0.2, POD_LOW - 0.2, BOW_Z), (51.5, 12.0, POD_BACK))
+    # Behind the bay the middle starts later: its back wall leans.
+    + both((POD_HALF + 0.2, -21.0, POD_BACK), (52.5, 12.0, -36.0))
+    + [((-POD_HALF - 0.2, POD_HIGH + 0.2, BOW_Z), (POD_HALF + 0.2, 12.0, POD_BACK)),
+       ((-POD_HALF - 0.2, -21.0, POD_BACK + 1.2), (POD_HALF + 0.2, 12.0, -36.0)),
        ((-45.0, -21.0, -36.0), (45.0, 12.0, -22.0)),
        ((-44.0, 32.0, -68.0), (44.0, ROOF, -36.0)),
        ((-36.0, 29.0, -36.0), (36.0, 33.0, -24.0))]
@@ -168,9 +173,10 @@ LAYOUT = {
         # outwards on each jaw.
         [(sx * (TIP_IN - 0.2), TIP_Y, TIP_Z, (-sx, 0, 0)) for sx in (1, -1)]
         + [(sx * TIP_X, TIP_Y, -118.2, (0, 0, -1)) for sx in (1, -1)]
-        + [(sx * 66.7, TIP_Y, -60.0, (sx, 0, 0)) for sx in (1, -1)]
+        # On the quay side above the swept wing, which would hide the loose pods from it.
+        + [(sx * 66.7, 27.0 if sx > 0 else TIP_Y, -60.0, (sx, 0, 0)) for sx in (1, -1)]
         # Pod bay: below the mouth and at the back wall.
-        + [(0.0, -6.2, FRONT_Z - 0.2, (0, 0, -1)), (0.0, 6.6, POD_BACK - 0.2, (0, 0, -1))]
+        + [(0.0, -6.2, BOW_Z - 0.2, (0, 0, -1)), (0.0, 6.6, POD_BACK, (0, 0, -1))]
         # Brow, mast, chin and keel.
         + [(sx * 25.0, ROOF + 0.2, -55.0, (0, 1, 0)) for sx in (1, -1)]
         + [(0.0, 70.2, -6.0, (0, 1, 0)), (0.0, -46.2, -6.0, (0, -1, 0))]
@@ -182,7 +188,7 @@ LAYOUT = {
     ),
     "hull": HIT_BOXES,
     # The pods' volume in the bay and the lane towards it.
-    "reserve": [((-10.1, -0.8, -100.0), (10.1, 9.8, POD_BACK - 1.0))],
+    "reserve": [((-10.1, -0.8, -100.0), (10.1, 9.8, POD_BACK - 2.2))],     # before the leaning back wall
 }
 
 
@@ -242,7 +248,7 @@ def box(s, name, low, high, paint):
     return s.box(name, tuple((a + b) / 2 for a, b in zip(low, high)), tuple(b - a for a, b in zip(low, high)), paint)
 
 
-def front(s, name, x, y, width, height, paint, z=FRONT_Z - 0.03):
+def front(s, name, x, y, width, height, paint, z=BOW_Z - 0.03):
     common.decal(s, name, (x, y, z), (width, height, 0.0), (0, 0, -1), paint)
 
 
@@ -261,8 +267,9 @@ def stripes(s, x0, x1, y, height, z, facing, count):
 def head(s):
     hull = loft(s, "Head", HEAD)
     common.carve_gate(s, LAYOUT, hull)
+    plate = bow_plate(s)
     cutter = box(s, "Cutter", (-POD_HALF, POD_LOW, GATE[2] - 2.0), (POD_HALF, POD_HIGH, POD_BACK), "dark")
-    common.carve(s, [hull], cutter)
+    common.carve(s, [hull, plate], cutter)
 
     # Brow: accent chevrons, the bridge slit and the roof plates.
     for t0, t1 in ((0.04, 0.13), (0.87, 0.96)):
@@ -294,11 +301,26 @@ def head(s):
             patch(s, "Patch", HEAD, side, z0, z1, t0, t1, paint, 0.2)
 
 
+def bow_plate(s):
+    """The upright bow below the block of gates, from the gate face back into
+    the leaning head; its outline is that of the head's first section."""
+    low, top = HEAD[0][2], 12.0
+    half, chamfer = HEAD[0][1], HEAD[0][4]
+    outline = ((-half + chamfer, low), (half - chamfer, low), (half, low + chamfer), (half, top),
+               (-half, top), (-half, low + chamfer))
+    near = [(x, y, BOW_Z) for x, y in outline]
+    far = [(x, y, BOW_Z + 6.0) for x, y in outline]   # reaches into the leaning head
+    count = len(outline)
+    faces = [tuple(range(count))[::-1], tuple(range(count, 2 * count))]
+    faces += [(i, (i + 1) % count, (i + 1) % count + count, i + count) for i in range(count)]
+    return s.mesh("BowPlate", near + far, faces, "hull")
+
+
 def mouth(s):
     """The pod bay's frame, its lining and the front face around it."""
     half, low, high = POD_HALF, POD_LOW, POD_HIGH
-    stripes(s, -half - 0.6, half + 0.6, high + 0.45, 0.8, FRONT_Z - 0.03, -1, 12)
-    stripes(s, -half - 0.6, half + 0.6, low - 0.6, 1.0, FRONT_Z - 0.03, -1, 12)
+    stripes(s, -half - 0.6, half + 0.6, high + 0.45, 0.8, BOW_Z - 0.03, -1, 12)
+    stripes(s, -half - 0.6, half + 0.6, low - 0.6, 1.0, BOW_Z - 0.03, -1, 12)
     # Recessed plate on each cheek with the salvage emblem: a gear and a cross.
     for sx in (-1.0, 1.0):
         front(s, "CheekPlate", sx * 31.0, -1.0, 26.0, 18.0, "dark")
@@ -306,10 +328,10 @@ def mouth(s):
         for i in range(8):
             angle = i * math.pi / 4.0
             front(s, "Gear", x + math.cos(angle) * 5.6, -1.0 + math.sin(angle) * 5.6, 2.6, 2.6, "accent",
-                  FRONT_Z - 0.06)
-        front(s, "Cross", x, -1.0, 6.6, 1.6, "accent", FRONT_Z - 0.07)
-        front(s, "Cross", x, -1.0, 1.6, 6.6, "accent", FRONT_Z - 0.08)
-        front(s, "CheekSlit", sx * 31.0, -11.6, 20.0, 0.7, "window", FRONT_Z - 0.06)
+                  BOW_Z - 0.06)
+        front(s, "Cross", x, -1.0, 6.6, 1.6, "accent", BOW_Z - 0.07)
+        front(s, "Cross", x, -1.0, 1.6, 6.6, "accent", BOW_Z - 0.08)
+        front(s, "CheekSlit", sx * 31.0, -11.6, 20.0, 0.7, "window", BOW_Z - 0.06)
         if s.lod != "LOD2":
             front(s, "CheekSlit", sx * 47.5, 4.0, 6.0, 0.7, "window")
             front(s, "CheekSlit", sx * 47.5, 1.0, 6.0, 0.7, "window")
@@ -318,8 +340,8 @@ def mouth(s):
         for y in ((3.6,) if s.lod == "LOD2" else (0.1, 3.6, 7.1)):
             front(s, "MouthLamp", sx * 14.2, y, 0.9, 0.9, "engine")
 
-    depth = POD_BACK - FRONT_Z
-    middle = (POD_BACK + FRONT_Z) / 2.0
+    depth = POD_BACK - BOW_Z
+    middle = (POD_BACK + BOW_Z) / 2.0
     common.decal(s, "BayFloor", (0.0, low + 0.02, middle), (2 * half, 0.0, depth), (0, 1, 0), "dark")
     common.decal(s, "BayRoof", (0.0, high - 0.02, middle), (2 * half, 0.0, depth), (0, -1, 0), "dark")
     common.decal(s, "BayBack", (0.0, (low + high) / 2, POD_BACK - 0.02), (2 * half, high - low, 0.0), (0, 0, -1), "second")
@@ -332,7 +354,7 @@ def mouth(s):
         common.decal(s, "BayGuide", (sx * 1.0, low + 0.05, middle), (0.35, 0.0, depth - 2.0), (0, 1, 0), "accent")
         for z in (-64.0, -54.0):
             common.decal(s, "PodLamp", (sx * (half - 0.05), 5.0, z), (0.0, 0.6, 3.0), (-sx, 0, 0), "window")
-        for z in (-50.0, -61.0):
+        for z in (-52.9, -64.6):
             box(s, "Cradle", (sx * 5.2 - 3.5, low, z - 3.5), (sx * 5.2 + 3.5, low + 1.0, z + 3.5), "second")
             common.decal(s, "CradleLamp", (sx * 5.2, low + 1.02, z), (1.0, 0.0, 1.0), (0, 1, 0), "engine")
     # A crew door at the back as a scale reference.

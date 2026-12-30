@@ -28,9 +28,10 @@ LINE_OFF = 11.4
 # Recess in both flanks between the wing roots: floor x, half height, z span.
 RECESS_X, RECESS_HALF, RECESS_Z = 37.0, 12.0, (-64.0, -40.0)
 
-# Octagonal spindle: (z, half width, half height, chamfer).
+# Octagonal spindle: (z, half width, half height, chamfer).  The shoulder ends
+# 3 before the quays, so that it stays off them when it leans back.
 SPINDLE = ((GATE_Z + 0.5, 51.6, 14.0, 4.0), (-94.0, 51.6, 21.0, 8.0), (-70.0, 42.0, 34.0, 7.0),
-           (-38.0, 42.0, 34.0, 7.0), (QUAY_Z, 38.0, 29.0, 10.0), (-18.0, 9.0, 7.2, 3.5),
+           (-38.0, 42.0, 34.0, 7.0), (QUAY_Z - 3.0, 38.0, 29.0, 10.0), (-18.0, 9.0, 7.2, 3.5),
            (165.0, 9.0, 7.2, 3.5), (178.0, 28.0, 12.0, 5.0), (RAKE_Z, 39.5, 16.0, 5.0))
 # The cross beam of the tank rake behind the cells.
 RAKE = ((RAKE_Z, 61.0, 16.2, 5.0), (STERN, 61.0, 16.2, 5.0))
@@ -58,8 +59,10 @@ HULL = (
     + mirrored(-41.0, 41.0, 10.0, 33.0, -78.0, -64.0)
     + [box(-41.0, 41.0, -12.0, 12.0, -68.0, RECESS_Z[0])]
     + mirrored(RECESS_X, 41.5, RECESS_HALF, 33.0, *RECESS_Z)
-    + [box(-RECESS_X, RECESS_X, -33.0, 33.0, *RECESS_Z), box(-41.5, 41.5, -33.0, 33.0, RECESS_Z[1], -36.0),
-       box(-37.0, 37.0, -30.0, 30.0, -36.0, -30.0), box(-28.0, 28.0, -21.0, 21.0, -30.0, -24.0),
+    + [box(-RECESS_X, RECESS_X, -33.0, 33.0, *RECESS_Z), box(-QUAY_X0, QUAY_X0, -33.0, 33.0, RECESS_Z[1], -36.0)]
+    # Flanks beside the wing roots end earlier, so that they stay off the quays when leaning back.
+    + mirrored(QUAY_X0, 41.5, -27.0, 27.0, RECESS_Z[1], -38.0)
+    + [box(-37.0, 37.0, -30.0, 30.0, -36.0, -30.0), box(-28.0, 28.0, -21.0, 21.0, -30.0, -24.0),
        box(-16.0, 16.0, -12.0, 12.0, -24.0, -18.0)]
     # Spine, tank spheres, collars.
     + [box(-9.0, 9.0, -7.2, 7.2, -18.0, 165.0)]
@@ -70,7 +73,8 @@ HULL = (
        box(-60.0, 60.0, -16.0, 16.0, RAKE_Z, STERN)]
     # Dorsal and ventral blister, emitter pods on the bow, wing root fairings.
     + mirrored(-12.0, 12.0, 33.0, 37.5, -62.0, -40.0)
-    + mirrored(36.0, 44.0, 14.5, 20.5, GATE_Z + 3.0, -96.0)
+    + mirrored(36.0, 44.0, 14.5, 17.4, GATE_Z + 3.0, -96.0)
+    + mirrored(36.0, 44.0, 17.4, 20.5, GATE_Z + 3.0, -96.0)
     + mirrored(QUAY_X0, 66.0, QUAY_Y - 2.0, QUAY_Y + 2.0, -75.0, -66.0)
     # Tail fins.
     + mirrored(9.0, 30.0, -5.0, 5.0, 164.0, RAKE_Z)
@@ -274,7 +278,7 @@ def body(s):
                 s.cyl("Hatch", (x, up * 34.2, z), 3.6, 0.7, "dark", axis="Y", segments=8)
                 s.cyl("HatchCap", (x, up * 34.7, z), 2.0, 0.6, "accent", axis="Y", segments=8)
         for x in (-6.0, 0.0, 6.0):
-            top_patch(s, "Vent", x, 3.2, -34.0, -31.0, "dark", up)
+            top_patch(s, "Vent", x, 3.2, -32.6, -29.6, "dark", up)
         for x in (-7.0, 7.0):
             for z in (-59.0, -55.0, -47.0, -43.0):
                 s.box("BlisterRib", (x, up * 37.6, z), (6.0, 0.4, 1.4), "second")

@@ -4,6 +4,8 @@ honour quays on its flanks.  A dark blue and gold tower grows out of its back
 into the spire, with the council gallery half way up and the crown under the
 needle; a shorter keel tower hangs below as its counterweight.  At the stern the
 gold framed freight fork with twelve cells."""
+import math
+
 from stations import common
 
 ACCENT = "#24407A"
@@ -54,6 +56,9 @@ CROWN_TOP, KEEL_BOTTOM = TOWER[-1][0], KEEL[0][0]
 GALLERY = TOWER[4][0]                 # lower edge of the council gallery
 NEEDLE_Z = TOWER_Z + 11.5
 GLOVE = 22.0                          # length of the wing root fairings
+# Cuts of the hit boxes where the streamlined keep would swallow something: just
+# above the lower bow emitters and just ahead of the light aft turrets.
+BOW_LEDGE, AFT_BREAK = 13.0, 6.0
 
 QUAYS = [
     {"x0": KEEP_HALF, "x1": 272.0, "y": 0.0, "z": QUAY_Z, "tip": 18.0},
@@ -64,7 +69,7 @@ QUAYS = [
 TURRETS = (
     [("L", 0.0, CROWN_TOP + 0.3, TOWER_Z - 5.0), ("L", 0.0, KEEL_BOTTOM - 0.3, TOWER_Z)]
     + [("M", x, y, -60.0) for x in (-32.0, 32.0) for y in (30.3, -30.3)]
-    + [("S", x, y, 9.0) for x in (-32.0, 32.0) for y in (30.3, -30.3)]
+    + [("S", x, y, 9.0) for x in (-32.0, 32.0) for y in (30.0, -30.0)]
     + [common.quay_turret(quay, "S", below) for quay in QUAYS for below in (False, True)]
 )
 
@@ -109,9 +114,10 @@ def storey(y, hx, hz, c):
             (hx - c, y, z - hz), (-hx + c, y, z - hz), (-hx, y, z - hz + c), (-hx, y, z + hz - c)]
 
 
-def keep_boxes(z0, z1, floor=None):
+def keep_boxes(z0, z1, floor=None, ledge=None):
     """Hit boxes following the octagon; with `floor` they leave the gate block
-    free and only cover what lies above, below and beside it."""
+    free and only cover what lies above, below and beside it.  The part below is
+    split at `ledge`, so that the leaning bow stays tight there."""
     _, hx, hy, c = section(HULL, (z0 + z1) / 2.0)
     boxes = []
     for half, height in ((hx, hy - 0.8 * c), (hx - 0.5 * c, hy - 0.4 * c), (hx - 0.9 * c, hy)):
@@ -120,7 +126,10 @@ def keep_boxes(z0, z1, floor=None):
             boxes.append(((-half, -height, z0), (half, height, z1)))
         elif height > floor:
             boxes.append(((-half, floor, z0), (half, height, z1)))
-            boxes.append(((-half, -height, z0), (half, -floor, z1)))
+            stops = [-height, -floor]
+            if ledge is not None and height > ledge:
+                stops.insert(1, -ledge)
+            boxes += [((-half, y0, z0), (half, y1, z1)) for y0, y1 in zip(stops, stops[1:])]
     if floor is not None:
         side = round(hx, 1)
         boxes += [((-side, -floor, z0), (-common.DESIGN_HALF, floor, z1)),
@@ -174,11 +183,12 @@ def fin_boxes():
 
 HIT_BOXES = (
     # The keep around the gate block, then solid, then the stern.
-    keep_boxes(GATE_FACE + 0.6, -86.0, common.DESIGN_RISE)
+    keep_boxes(GATE_FACE + 0.6, -86.0, common.DESIGN_RISE, BOW_LEDGE)
     + keep_boxes(-86.0, -70.0, common.DESIGN_RISE)
     + keep_boxes(-70.0, GATE_FACE + common.DESIGN_DEPTH + common.GATE_BACK, common.DESIGN_RISE)
     + keep_boxes(GATE_FACE + common.DESIGN_DEPTH + common.GATE_BACK, QUAY_Z)
-    + keep_boxes(QUAY_Z, 16.0)
+    + keep_boxes(QUAY_Z, AFT_BREAK)
+    + keep_boxes(AFT_BREAK, 16.0)
     + keep_boxes(16.0, STERN_Z)
     # Housing of the cell wall.
     + [((-36.0, CELL_HALF_Y, STERN_Z), (36.0, 28.0, FACE_Z)),
@@ -552,13 +562,35 @@ def honour(s):
                 s.box("TipLamp", (x, y_lamp, mast), (1.8, 1.6, 1.8), "window")
 
 
+def upright(s, *parts):
+    """Build `parts` so that the taper leaves their heights alone: it would tip
+    the decks of the towers aft and leave crown gun, keel gun and their emitters
+    in the air.  The towers still lean back; the fins stay on the tapering keep."""
+    import bpy
+
+    before = common._objects(s)
+    for part in parts:
+        part(s)
+    tapered = common.point_map(LAYOUT)
+    level = common.point_map(dict(LAYOUT, taper=0.0))
+
+    def raised(point):
+        x, y, z = point
+        step = math.copysign(10.0, y)  # the taper is linear out here
+        low, high = tapered(point)[1], tapered((x, y + step, z))[1]
+        return (x, y + step * (level(point)[1] - low) / (high - low), z)
+
+    bpy.context.view_layer.update()
+    common._warp({obj for obj in common._objects(s) - before if not obj.name.split("__")[-1].startswith("Fin")},
+                 raised)
+
+
 def body(s):
     gild(s)
     keep(s)
     bow(s)
     housing(s)
-    tower(s)
-    keel(s)
+    upright(s, tower, keel)
     gloves(s)
     gate_control(s)
     honour(s)

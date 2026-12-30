@@ -157,12 +157,12 @@ pub static MINER_RIG: ContainerRig = ContainerRig {
             radius: 0.6,
         },
         Projector {
-            position: Vec3::new(-11.8, 5.6, 40.5),
+            position: Vec3::new(-11.8, 4.4, 40.5),
             facing: Vec3::new(0.0, 0.0, 1.0),
             radius: 0.7,
         },
         Projector {
-            position: Vec3::new(11.8, 5.6, 40.5),
+            position: Vec3::new(11.8, 4.4, 40.5),
             facing: Vec3::new(0.0, 0.0, 1.0),
             radius: 0.7,
         },
@@ -242,22 +242,22 @@ pub static HAULER_RIG: ContainerRig = ContainerRig {
             radius: 0.55,
         },
         Projector {
-            position: Vec3::new(-25.0, 14.6, 66.0),
+            position: Vec3::new(-21.0, 14.6, 66.0),
             facing: Vec3::new(0.0, 1.0, 0.0),
             radius: 1.4,
         },
         Projector {
-            position: Vec3::new(25.0, 14.6, 66.0),
+            position: Vec3::new(21.0, 14.6, 66.0),
             facing: Vec3::new(0.0, 1.0, 0.0),
             radius: 1.4,
         },
         Projector {
-            position: Vec3::new(-29.9, 10.0, 66.0),
+            position: Vec3::new(-25.9, 10.0, 66.0),
             facing: Vec3::new(-1.0, 0.0, 0.0),
             radius: 1.4,
         },
         Projector {
-            position: Vec3::new(29.9, 10.0, 66.0),
+            position: Vec3::new(25.9, 10.0, 66.0),
             facing: Vec3::new(1.0, 0.0, 0.0),
             radius: 1.4,
         },

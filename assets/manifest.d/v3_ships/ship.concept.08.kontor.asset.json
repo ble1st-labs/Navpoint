@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.08.kontor.blend",
-    "sha256": "dc5219d100ef8fe756ffcfc3331488a349efbf2605e9b36d2894d19740ae4390"
+    "sha256": "3cc298fbd449bf932db61fd5a188d7ce7d74ab35c05e026ef7bd33d5d71df975"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 3644,
+      "triangles": 3764,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 2788,
+      "triangles": 2812,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -77,13 +77,13 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.08.kontor.lod0.glb",
-      "bytes": 500588,
-      "sha256": "f717fe1b16d133a7d258c5e43e491628e8c9401e530cbc6a9ed7de3c157add4a"
+      "bytes": 515428,
+      "sha256": "31e7d6070ffdd3b7b4532fb837857ba5418e7145a14955eb40dfb5b6b1cf98fc"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.08.kontor.lod1.glb",
-      "bytes": 383604,
-      "sha256": "ff98760cc413f858fb661d8d15c38dccf127729975383d312f5e9b3ba659c6b0"
+      "bytes": 386916,
+      "sha256": "008bdd18613f817a601079009575696f970bb4bc82d7690295dfcb95ffe254a1"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.08.kontor.lod2.glb",

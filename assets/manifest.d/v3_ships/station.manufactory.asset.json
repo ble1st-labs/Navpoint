@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.manufactory.blend",
-    "sha256": "7f57dee554d3ec14a253380d331bdffd9340a9533aba1dcf5918426ee3521765"
+    "sha256": "f35d0c23b341ef72398575c301149b56d6a206b2d04839360ccc7d1c23a0d4b8"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 4576,
+      "triangles": 4664,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 3158,
+      "triangles": 3246,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 1476,
+      "triangles": 1560,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -78,23 +78,23 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.manufactory.lod0.glb",
-      "bytes": 607396,
-      "sha256": "7b4b224785cd4d9bb4571fdab988073353363fba3addb0a2a75124ca62418ef6"
+      "bytes": 619468,
+      "sha256": "65bb412278eff3f80938d1064146de7c0b3504c3a01e3b7ac44f3f27a7252fa3"
     },
     {
       "path": "assets/runtime/stations/station.manufactory.lod1.glb",
-      "bytes": 423752,
-      "sha256": "0010b162fff991f9082660e28b0ad603a0ee4e63840a61c958562e3be1a7efc8"
+      "bytes": 435824,
+      "sha256": "3b18cf84ee675ad9af742ff2f164c10d62f79b56ba74f39b86f7d073a5826c56"
     },
     {
       "path": "assets/runtime/stations/station.manufactory.lod2.glb",
-      "bytes": 195044,
-      "sha256": "925d17c91e10011b67c647ac77c9880163f15ebcd2023219cc14b4b0e7f8255b"
+      "bytes": 206636,
+      "sha256": "f65d5d24c029e535bd1f75b20b84e1e05b2cd4eab5af9612c21be508e299b501"
     },
     {
       "path": "assets/runtime/stations/station.manufactory_collision.glb",
-      "bytes": 104492,
-      "sha256": "6a1ff9bf2dc64e1279d5cff6182403c5463cc31fc96a1a40267aac0a1abf6450"
+      "bytes": 109188,
+      "sha256": "9ecbc0e2c42d7cc4c41886ef14231bada364aba8c5584b4974b7d3250f949a2a"
     }
   ],
   "previews": [

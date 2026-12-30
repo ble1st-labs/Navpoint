@@ -581,13 +581,13 @@ def hauler(s: Ship):
     # No row above y=0: the drone hatches sit there (ships/retrofit.py).
     for y in (-3.0, 0.0):
         s.windows_on_loft(stern, y, 58.0, 74.0, skip=3)
-    for x in (-6.0, 6.0):
-        s.cyl("MainNozzle", (x, 0.0, 84.8), 4.2, 3.4, "dark", radius_top=3.2)
-        s.cyl("MainGlow", (x, 0.0, 86.6), 2.7, 0.3, "engine")
+    for x in (-7.8, -2.6, 2.6, 7.8):
+        s.cyl("MainNozzle", (x, 0.0, 84.8), 2.5, 3.4, "dark", radius_top=2.0)
+        s.cyl("MainGlow", (x, 0.0, 86.6), 1.6, 0.3, "engine")
     for side in (-1, 1):
-        s.plate("NacellePylon", [(side * 12.0, 58.0), (side * 22.0, 62.0), (side * 22.0, 72.0), (side * 12.0, 74.0)],
+        s.plate("NacellePylon", [(side * 12.0, 58.0), (side * 18.0, 62.0), (side * 18.0, 72.0), (side * 12.0, 74.0)],
                 9.0, 1.6, "second")
-        s.nacelle(side * 25.0, 10.0, 48.0, 84.0, 4.6)
+        s.nacelle(side * 21.0, 10.0, 48.0, 84.0, 4.6)
         s.box("SternStripe", (side * 14.06, 7.0, 66.0), (0.2, 1.4, 18.0), "accent")
     if detail:
         for z in (-30.0, -16.0, -2.0, 12.0, 38.0):
@@ -595,12 +595,10 @@ def hauler(s: Ship):
             s.box("DeckHatch", (0.0, 12.98, z - 2.0), (2.4, 0.18, 2.4), "dark")
         for side in (-1, 1):
             s.between("Mast", (side * 6.0, 13.6, -45.0), (side * 6.0, 21.0, -41.0), 0.25)
-            s.box("DockPort", (side * 15.1, -2.0, -43.8), (0.3, 4.2, 4.2), "dark")
-            s.box("DockLight", (side * 15.28, 0.6, -43.8), (0.12, 0.3, 3.0), "engine")
             for z in (58.0, 63.0, 68.0, 73.0):
                 s.box("Radiator", (side * 8.0, 11.3, z), (7.0, 0.7, 2.6), "dark")
     lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
-    s.collision([((0, 2, -62), (30, 22, 48)), ((0, 1.2, 3), (36.8, 19, 84)), ((0, 3, 66), (60, 24, 40))])
+    s.collision([((0, 2, -62), (30, 22, 48)), ((0, 1.2, 3), (36.8, 19, 84)), ((0, 3, 66), (52, 24, 40))])
     s.lod = lod
 
 
@@ -683,12 +681,10 @@ def werft(s: Ship):
         s.windows_on_loft(bow[4:], y, 36.0, 60.0, skip=4)
     # Engines on short pylons, fins behind them.
     for side in (-1, 1):
-        s.nacelle(side * 25.0, -4.0, 47.0, 82.0, 4.0)
-        s.plate("Pylon", [(side * 14.0, 50.0), (side * 23.0, 58.0), (side * 23.0, 72.0), (side * 14.0, 66.0)],
-                -4.0, 1.6, "second")
-        s.plate("Fin", [(side * 28.0, 60.0), (side * 33.0, 76.0), (side * 33.0, 80.0), (side * 28.0, 78.0)],
-                -4.0, 0.6, "accent")
-        s.plate("Canard", [(side * 14.0, -70.0), (side * 30.0, -53.0), (side * 30.0, -50.0), (side * 22.0, -54.0)],
+        s.nacelle(side * 20.0, 0.0, 47.0, 82.0, 4.0)
+        s.plate("Pylon", [(side * 12.0, 50.0), (side * 18.0, 58.0), (side * 18.0, 72.0), (side * 10.0, 66.0)],
+                0.0, 1.6, "second")
+        s.plate("Canard", [(side * 14.0, -70.0), (side * 27.0, -55.0), (side * 27.0, -52.0), (side * 21.0, -55.0)],
                 -3.0, 0.6, "accent")
         s.cyl("MainNozzle", (side * 5.0, 0.0, 77.6), 2.8, 1.6, "dark", radius_top=2.1)
         s.cyl("MainGlow", (side * 5.0, 0.0, 78.6), 1.8, 0.3, "engine")
@@ -706,7 +702,7 @@ def werft(s: Ship):
     s.cyl("TurretDeck", (0.0, 8.2, 66.0), 3.0, 0.5, "dark", axis="Y")
     if detail:
         for side in (-1, 1):
-            s.between("Mast", (side * 2.0, 13.8, 47.0), (side * 2.6, 18.5, 52.0), 0.16)
+            s.between("Mast", (side * 2.0, 13.8, 47.0), (side * 2.4, 16.0, 49.5), 0.16)
     lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
     s.collision([((0, -5, -66), (34, 22, 40)), ((-23.5, -4.5, -5), (11, 27, 82)),
                  ((23.5, -4.5, -5), (11, 27, 82)), ((0, -12.5, -5), (36, 11, 82)),

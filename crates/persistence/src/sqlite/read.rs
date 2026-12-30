@@ -405,6 +405,7 @@ fn read_ship(
         motion: crate::motion::MotionSnapshot::read(save, entity_id)?,
         salvage: crate::motion::SalvageSnapshot::read(save, entity_id)?,
         docks: crate::motion::DockSnapshot::read(save, entity_id)?,
+        coupling: crate::motion::CouplingSnapshot::read(save, entity_id)?,
         equipment: crate::equipment::EquipmentSnapshot::read(save, entity_id)?,
     })
 }
@@ -1192,6 +1193,11 @@ fn decode_command(
                 enabled: required(columns.flag, "command flag")?,
             })
         }
+        "couple" => Ok(CommandState::Couple {
+            ship_id: ship()?,
+            partner_id: required(columns.target.clone(), "command partner")?,
+        }),
+        "uncouple" => Ok(CommandState::Uncouple { ship_id: ship()? }),
         "hand_out_container" => Ok(CommandState::HandOutContainer {
             ship_id: ship()?,
             container: container()?,

@@ -1,4 +1,4 @@
-# Schiffsmodelle: die 19 neuen v3-Schiffe
+# Schiffsmodelle: die v3-Schiffe
 
 - **Status:** Als v3-Graybox gebaut (`scripts/blender/v3/ships/`, Modelle unter `assets/runtime/fleet_v3/`) und im Modellviewer zu sehen. Waffen, Rollen und Funktionen bleiben Designvorschlag ohne Regeln in der Simulation. Lotse, Dachs, Holk und Amboss wurden früher gebaut; hier stehen nur ihre Drohnen, U-Plätze, Werfer und das Fahrwerk des Lotsen.
 - **Grundlage:** Schiffsliste `design.md` §3.1, Längen aus [Schiffskonzepte](ship-concepts.md), Bewaffnung aus [universelle Loadouts](universal-loadouts.md), Docks und Türme wie im [Stationsdesign](station-design.md).
@@ -11,6 +11,8 @@
 - **Mulden:** Container, Rettungskapseln und Drohnen sitzen in echten Aussparungen des Rumpfs. Die Modelle enthalten nur die Mulden; Container, Kapseln, Klappen, Fahrwerk und Tore zeichnet das Spiel.
 - **Platz für Innereien:** Neben Buchten und Mulden bleibt Rumpfvolumen für Reaktor, Tanks und Decks.
 - **Ab Klasse M** wird außen am Dockarm angedockt.
+- **Luftschleusen** (`LAYOUT["airlocks"]`, Teil `common.airlock`): je Flanke eine bis Klasse M, zwei bei L, drei bei XL und XXL (`design.md` §4.17). Der Storch hat seine Schleuse im Bug.
+- **Triebwerke** der großen Schiffe stehen in einer Reihe am Heck: sechs bei L, acht beim Seeadler.
 - **Projektoren:** Jedes Schiff hat mindestens einen Traktorstrahl. Die Modelle der 19 neuen Schiffe tragen bündige Fassungen in alle sechs Richtungen (oben, unten, beide Seiten, Bug, Heck), sichtbar in LOD0 und LOD1; sie öffnen sich noch nicht. Die Positionen des Kompass stammen aus `assets/container_rigs.json`. Die Container stoßen sich beim Abwerfen mit ihren eigenen Düsen ab; Strahlen greifen nur beim Zurückholen.
 - **Cockpit als Rettungskapsel:** Bei Kompass, Depesche, Sperber, Hornisse, Maulwurf, Schwalbe, Storch und Habicht ist die Kanzel die Kapsel, wie beim Lotsen: Kanzel samt Rahmen auf einer Druckwanne, die angedockt im Rumpf steckt. Der Rumpf bleibt ganz, der Bug fliegt nicht mit; wo die Kanzel saß, liegt eine dunkle Sitzfläche. `LAYOUT["cockpit"]` nennt Ursprung und Düsen; der Bau erzeugt `utility.escape_capsule.<modul>` (`--ship <modul>` baut das Schiff, `--ship capsule_<modul>` die Kapsel).
 
@@ -89,11 +91,15 @@ Die ASCII-Draufsichten weiter unten zeigen den ersten Entwurf. Längen, Containe
 | Hornisse | M | 54 | 4 | 1 | 2 | 1 | 2 | 1 × 30 | 1 | Cockpit (8) | Arm |
 | Meridian | M | 98 | 1 | 2 | 0 | 3 | 2 | 2 × 100 | 2 | 2 × mittel | Arm |
 | Kogge | M | 97 | 0 | 2 | 0 | 2 | 2 | 4 × 100 | 2 | 2 × mittel | Arm |
-| Horizont | L | 214 | 2 | 5 | 0 | 3 | 4 | 2 × 100 | 3 | 4 × groß | Arm |
-| Galeone | L | 182 | 0 | 4 | 0 | 6 | 4 | 10 × 100 | 4 | 4 × groß | Arm |
+| Horizont | L | 213 | 2 | 5 | 0 | 3 | 4 | 2 × 100 | 3 | 4 × groß | Arm |
+| Galeone | L | 171 | 0 | 4 | 0 | 6 | 4 | 10 × 100 | 4 | 4 × groß | Arm |
 | Zisterne | L | 204 | 0 | 4 | 0 | 4 | 4 | 4 × 30 | 2 | 4 × groß | Arm |
-| Seeadler | XL | 244 | 4 | 6 | 2 | 2 | 4 | 2 × 100 | 3 | 6 × groß | Arm |
+| Seeadler | XL | 241 | 4 | 6 | 2 | 2 | 4 | 2 × 100 | 3 | 6 × groß | Arm |
 | Horst | XXL | 385 | 0 | 8 | 0 | 8 | 4 | 4 × 100 | 4 | 8 × groß | Arm |
+| Pelikan | M | 111 | 0 | 2 | 0 | 1 | 2 | 2 × 30 | 1 | 2 × mittel | Arm |
+| Libelle | S | 31 | 0 | 1 | 0 | 1 | 2 | 1 × 30 | 1 | Cockpit | Bucht |
+
+Gemessene Außenmaße der schlanker gebauten Schiffe (Breite × Höhe mit Masten und Anbauten): Galeone `60 × 38`, Horizont `67 × 42`, Seeadler `81 × 43`, Albatros `77 × 40`, Holk `52 × 31`, Amboss `60 × 34`. Die Höhe geben die eingelassene Bucht und die Container darunter vor; beim Amboss verlangt die Bucht mindestens `54` Breite.
 
 ## U-Plätze und Täuschkörperwerfer
 
@@ -163,7 +169,7 @@ Die Simulation führt die U-Plätze aller Schiffe (`SHIP_FITS`). Der Modellkatal
 
 - **Rolle:** Fregatte für lange Einsätze.
 - **Funktionen:** Eskorte, Konvoischutz, Dauerpatrouille.
-- **Türme (5 × S):** `(±14, −50)`, `(0, −68)`, `(±25,5, 40)` (hinten auf Auslegern neben den Buchttoren)
+- **Türme (5 × S):** `(±19, −72)`, `(0, −72)`, `(±29,8, 57)` (hinten auf Wülsten neben den Buchttoren)
 
 ## Händler
 
@@ -204,6 +210,18 @@ Die Simulation führt die U-Plätze aller Schiffe (`SHIP_FITS`). Der Modellkatal
 - **Rolle:** Großfrachter.
 - **Funktionen:** Massengut über lange Strecken.
 - **Türme (4 × S):** `(±9, −68)`, `(±9, 69)`
+
+## Gas
+
+Gas, Gaswolken und das Sammeln gibt es im Spiel noch nicht; beide Schiffe sind Modelle mit Werten und freiem U-Platz.
+
+### Pelikan (`ship.concept.12.gassammler`)
+
+Variante des Dachs: Die Arme öffnen sich nach vorn zu einem breiten Fangmaul mit flachem Trichter, hinten liegen vier Drucktanks statt der Erzsilos, Akzent Türkis.
+
+### Libelle (`ship.concept.38.kleingassammler`)
+
+Variante des Maulwurfs: ovaler Ansaugtrichter statt Laserkopf, zwei glatte, bündige Drucktanks an den Flanken, Akzent Türkis. Die Kanzel ist die Rettungskapsel.
 
 ## Bergbau
 

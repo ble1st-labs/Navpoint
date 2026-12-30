@@ -1,5 +1,5 @@
 """Albatros (233 u): liner.  A very broad hull with two deck bays sunk into it,
-long swept wings and engines carried far outboard."""
+short swept wings and six drives in one row across the stern."""
 from __future__ import annotations
 
 ASSET_ID = "ship.concept.34.liner"
@@ -24,6 +24,12 @@ LAYOUT = {
         {"at": (-30.0, 0.0, 48.5), "out": (-1, 0, 0), "size": 2.0},
         {"at": (30.06, -1.5, -37.0), "out": (1, 0, 0), "size": 2.0},
         {"at": (-30.06, -1.5, -37.0), "out": (-1, 0, 0), "size": 2.0},
+    ],
+    "airlocks": [
+        {"at": (30.0, -1.0, -56.0), "out": (1, 0, 0)},
+        {"at": (-30.0, -1.0, -56.0), "out": (-1, 0, 0)},
+        {"at": (30.0, -1.0, 60.0), "out": (1, 0, 0)},
+        {"at": (-30.0, -1.0, 60.0), "out": (-1, 0, 0)},
     ],
     "turrets": [(side * 16.0, DECK, z) for z in (-80.0, 78.0) for side in (-1.0, 1.0)],
     "projectors": [
@@ -53,8 +59,8 @@ def build(s):
     coarsen(s, lod1=("BayLamp", "ShaftLamp"))
     fore = [(-118.0, 1.5, -2.0, 3.0, 0.5), (-107.0, 10.0, -8.0, 8.0, 2.5), (-94.0, 21.0, -15.0, DECK, 3.5),
             (-82.0, 28.0, -19.0, DECK, 3.0), (-72.0, HALF, LOW, DECK, CHAMFER)]
-    aft = [(72.0, HALF, LOW, DECK, CHAMFER), (80.0, 27.0, -19.0, DECK, 3.0), (92.0, 17.0, -14.0, 11.0, 3.0),
-           (102.0, 10.0, -9.0, 9.0, 2.5)]
+    aft = [(72.0, HALF, LOW, DECK, CHAMFER), (80.0, 27.0, -19.0, DECK, 3.0), (92.0, 23.0, -15.0, 11.0, 3.0),
+           (102.0, 20.0, -11.0, 9.0, 2.5)]
     s.loft("Bow", fore)
     s.loft("Stern", aft)
     for z in BAY_Z:
@@ -77,23 +83,26 @@ def build(s):
         s.box("KeelLine", (side * HALF, -16.4, 0.0), (0.3, 0.5, 144.0), "accent")
 
         # Long narrow wings; engines ride far outboard.
-        s.plate("Wing", [(side * 28.0, 40.0), (side * 45.0, 56.0), (side * 63.0, 86.0), (side * 63.0, 93.0),
-                         (side * 45.0, 77.0), (side * 26.0, 66.0)], -7.0, 1.8, "hull")
-        s.plate("WingTip", [(side * 55.0, 72.67), (side * 63.0, 86.0), (side * 63.0, 93.0),
-                            (side * 55.0, 85.89)], -6.03, 0.14, "accent")
-        if not far:
-            s.plate("WingEdge", [(side * 32.0, 43.76), (side * 45.0, 56.0), (side * 55.0, 72.67), (side * 55.0, 75.2),
-                                 (side * 45.0, 59.6), (side * 32.0, 47.4)], -6.05, 0.1, "accent")
-        x = side * 42.0
+        s.plate("Wing", [(side * 28.0, 40.0), (side * 33.1, 56.0), (side * 38.5, 86.0), (side * 38.5, 93.0),
+                         (side * 33.1, 77.0), (side * 26.0, 66.0)], -7.0, 1.8, "hull")
+        s.plate("WingTip", [(side * 36.0, 72.0), (side * 38.5, 86.0), (side * 38.5, 93.0),
+                            (side * 36.0, 84.0)], -6.03, 0.14, "accent")
+        x = side * 28.0
         if far:
             s.cyl("Engine", (x, -7.0, 85.0), 5.6, 38.0, "hull")
             s.cyl("EngineGlow", (x, -7.0, 104.0), 3.4, 0.4, "engine")
         else:
             s.nacelle(x, -7.0, 66.0, 104.0, 5.6)
-        s.plate("TailPylon", [(side * 9.0, 86.0), (side * 38.0, 88.0), (side * 38.0, 95.0), (side * 9.0, 93.0)],
+        s.plate("TailPylon", [(side * 9.0, 86.0), (side * 26.0, 88.0), (side * 26.0, 95.0), (side * 9.0, 93.0)],
                 -5.0, 1.6, "second")
-        s.cyl("MainNozzle", (side * 5.0, 1.0, 103.2), 3.6, 3.6, "dark", radius_top=2.8)
-        s.cyl("MainGlow", (side * 5.0, 1.0, 105.1), 2.3, 0.3, "engine")
+        # With the two pods six drives in one row.
+        for x in (4.5, 13.5):
+            if far:
+                s.box("MainGlow", (side * x, -7.0, 105.1), (4.14, 4.14, 0.3), "engine")
+                continue
+            sides = 12 if detail else 8
+            s.cyl("MainNozzle", (side * x, -7.0, 103.2), 3.6, 3.6, "dark", radius_top=2.8, segments=sides)
+            s.cyl("MainGlow", (side * x, -7.0, 105.1), 2.3, 0.3, "engine", segments=sides)
 
         # Passenger decks; the rows keep clear of hatches, lamps and capsules.
         for y in (-7.0, -1.5, 8.0) if detail else (-1.5, 8.0):
@@ -108,14 +117,14 @@ def build(s):
     # Stern lounge and the tall tail fin.
     s.loft("Lounge", [(84.0, 6.0, 9.0, 14.0, 1.0), (89.0, 7.0, 8.5, 14.6, 1.2), (97.0, 5.0, 7.5, 13.0, 1.0)],
            "second")
-    s.loft("Fin", [(84.3, 0.7, 13.0, 15.0, 0.15), (99.0, 0.9, 10.0, 28.0, 0.25), (107.0, 0.5, 19.0, 28.5, 0.15)],
+    s.loft("Fin", [(84.3, 0.7, 13.0, 15.0, 0.15), (99.0, 0.9, 10.0, 19.0, 0.25), (107.0, 0.5, 14.0, 19.3, 0.15)],
            "accent")
-    s.rcs((29.4, -2.0, -76.0), (HALF, -12.0, 66.0), 2.0)
+    s.rcs((29.4, -2.0, -76.0), (HALF, -12.0, 58.0), 2.0)
     for side in (-1, 1):
         s.window_row(side * 7.06, 11.6, 86.0, 93.0, side, skip=9)
     if detail:
         for side in (-1, 1):
-            s.between("Mast", (side * 3.0, 15.6, -86.0), (side * 3.0, 22.0, -82.5), 0.25)
+            s.between("Mast", (side * 3.0, 15.6, -86.0), (side * 3.0, 18.5, -84.0), 0.25)
             for x, z in ((8.0, -84.0), (22.0, -76.0), (10.0, 76.0), (22.0, 76.0)):
                 s.box("Hatch", (side * x, DECK + 0.09, z), (2.4, 0.18, 2.4), "dark")
             s.box("DeckPlate", (side * 14.0, DECK + 0.07, 0.0), (6.0, 0.14, 2.6), "dark")
@@ -125,5 +134,5 @@ def build(s):
              ((0.0, -3.0, 83.0), (50, 28, 20)), ((0.0, 0.0, 98.0), (24, 18, 10))]
     for side in (-1, 1):
         boxes.append(((side * 24.0, 4.0, 0.0), (12, 16, 144)))
-        boxes.append(((side * 42.0, -7.0, 85.0), (11.4, 11.4, 38)))
+        boxes.append(((side * 28.0, -7.0, 85.0), (11.4, 11.4, 38)))
     s.collision(boxes)

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.19.kuestenspeer.blend",
-    "sha256": "0c737377d8da43a38445b1a582f6f6eeec590c9c40ffccd0ae9d53a5b07f16c4"
+    "sha256": "45d5742ca1d96092c25f66e8793c20817acd14e9a3acc55862ee55e8c042471c"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 4084,
+      "triangles": 4204,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 3034,
+      "triangles": 3058,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -77,13 +77,13 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.19.kuestenspeer.lod0.glb",
-      "bytes": 560580,
-      "sha256": "160e309894d9ddc5e20fa25851dc3a310e68435ddda0543347d89ee852ff5c7a"
+      "bytes": 575412,
+      "sha256": "88bd4cc0ad7879bca938be8afe986c0048d101287a53c2b9432f6143a6a643dc"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.19.kuestenspeer.lod1.glb",
-      "bytes": 417980,
-      "sha256": "9724521a6568bb1e1467e6b26e0eb3b17c22bd89e98865b2bbdd0c9ed23d9cb7"
+      "bytes": 421292,
+      "sha256": "7d366f41fd21f617eeb25806977760c6961cc9e6d4674e177207f5e1b60a7045"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.19.kuestenspeer.lod2.glb",

@@ -223,6 +223,9 @@ fn restore_ship(
     if let Some(docks) = &snapshot.docks {
         world.entity_mut(entity).insert(docks.component()?);
     }
+    if let Some(coupling) = &snapshot.coupling {
+        world.entity_mut(entity).insert(coupling.component(ids)?);
+    }
 
     if let Some(input) = snapshot.control.component {
         world

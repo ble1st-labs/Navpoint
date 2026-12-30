@@ -508,6 +508,7 @@ def layout_entry(ship):
             f"        cockpit: {cockpit_entry(ship)},\n"
             f"        rcs: {rcs},\n"
             f"        mains: {slice_of([vec3(p) for p in ship['mains']])},\n"
+            f"        airlocks: {slice_of([vec3(p['at']) for p in layout.get('airlocks', ())])},\n"
             f"    }},\n")
 
 

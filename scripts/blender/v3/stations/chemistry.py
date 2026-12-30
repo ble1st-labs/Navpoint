@@ -26,6 +26,8 @@ HULL = (
     (-104.0, 53.0, -30.0, 30.0, 16.0),
     (-14.0, 53.0, -30.0, 30.0, 16.0),
     (8.0, 53.0, -55.0, 30.0, 16.0),
+    # Halfway, on the straight line: keeps the flank strips on the curved, narrowing stern.
+    (19.0, 51.5, -55.0, 26.0, 15.0),
     (STERN, 50.0, -55.0, 22.0, 14.0),
 )
 
@@ -86,9 +88,10 @@ def section(z):
     return HULL[-1][1:]
 
 
-def octagon_boxes(z0, z1, floor=None):
+def octagon_boxes(z0, z1, floor=None, split=None):
     """Hit boxes that follow the octagon; with `floor` they leave the gate block
-    free and only cover what lies above, below and beside it."""
+    free and only cover what lies above, below and beside it, cut once more at
+    the heights `split` so that they follow the raked bow."""
     hx, low, high, c = section((z0 + z1) / 2.0)
     boxes = []
     for inset, lift in ((0.0, 0.75), (0.45, 0.35), (0.85, 0.0)):
@@ -96,10 +99,10 @@ def octagon_boxes(z0, z1, floor=None):
         if floor is None:
             boxes.append(((-half, y0, z0), (half, y1, z1)))
         else:
-            if y1 > floor:
-                boxes.append(((-half, floor, z0), (half, y1, z1)))
-            if y0 < -floor:
-                boxes.append(((-half, y0, z0), (half, -floor, z1)))
+            for a, b in ((floor, y1), (y0, -floor)):
+                cuts = [a] + [y for y in ((-split, split) if split else ()) if a < y < b] + [b]
+                boxes += [((-half, low_y, z0), (half, high_y, z1))
+                          for low_y, high_y in zip(cuts, cuts[1:]) if high_y > low_y]
     if floor is not None:
         boxes += [((-round(hx, 1), -floor, z0), (-common.DESIGN_HALF, floor, z1)),
                   ((common.DESIGN_HALF, -floor, z0), (round(hx, 1), floor, z1))]
@@ -129,7 +132,8 @@ def root_end(quay, x):
     t = (x - 38.0) / (abs(quay["x0"]) + 0.6 - 38.0)
     y = quay["y"]
     inner, half = y * 0.55, 10.0 if y == 0.0 else 8.0
-    return inner + (y - inner) * t, half + (4.3 - half) * t, QUAY_Z - 56.0 + 9.0 * t
+    # The front runs out to meet the swept leading edge of the wing.
+    return inner + (y - inner) * t, half + (4.3 - half) * t, QUAY_Z - 56.0 - 16.0 * t
 
 
 def root_boxes(quay):
@@ -143,13 +147,16 @@ def root_boxes(quay):
 
 
 HIT_BOXES = (
-    octagon_boxes(FACE + 0.6, -118.0, common.DESIGN_RISE)
+    # Cut just inside the height of the bow emitters.
+    octagon_boxes(FACE + 0.6, -118.0, common.DESIGN_RISE, split=13.45)
     + octagon_boxes(-118.0, -106.0, common.DESIGN_RISE)
     + octagon_boxes(-106.0, -86.0, common.DESIGN_RISE)
     + octagon_boxes(-86.0, -14.0)
     + octagon_boxes(-14.0, -3.0)
     + octagon_boxes(-3.0, 8.0)
-    + octagon_boxes(8.0, STERN)
+    # Short pieces at the narrowing stern, clear of the flank emitters.
+    + octagon_boxes(8.0, 17.0)
+    + octagon_boxes(17.0, STERN)
     + [box for centre in SPHERES for box in dome_boxes(centre)]
     # The collars the vessels sit in.
     + [((-11.0, 22.0, round(design_z(z - 11.0), 1)), (11.0, DECK_Y, round(design_z(z + 11.0), 1)))
@@ -497,14 +504,15 @@ def quay_roots(s):
     for quay in QUAYS:
         sx, end = common.quay_sign(quay), abs(quay["x0"])
         rings = []
-        for x in (38.0, end + 0.6):
+        # Flush with the wing root: raked, anything further out fouls the berths.
+        for x in (38.0, end):
             y, half, front = root_end(quay, x)
             back = QUAY_Z - 0.4
             rings.append([(sx * x, y - half, front), (sx * x, y + half, front),
                           (sx * x, y + half, back), (sx * x, y - half, back)])
         solid(s, "QuayRoot", rings[0], rings[1], "second")
         y, half, front = root_end(quay, end - 3.0)
-        s.box("RootCollar", (sx * (end - 1.4), quay["y"], (front - 0.8 + QUAY_Z - 0.8) / 2.0),
+        s.box("RootCollar", (sx * (end - 2.0), quay["y"], (front - 0.8 + QUAY_Z - 0.8) / 2.0),
               (4.0, 2.0 * half + 1.4, QUAY_Z - front), "accent")
         if s.lod == "LOD2":
             continue

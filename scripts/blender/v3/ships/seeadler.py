@@ -25,6 +25,14 @@ LAYOUT = {
         {"at": (37.6, 19.8, -44.0), "out": (0, 1, 0), "size": 2.4},
         {"at": (-37.6, 19.8, -44.0), "out": (0, 1, 0), "size": 2.4},
     ],
+    "airlocks": [
+        {"at": (40.0, -13.0, -60.0), "out": (1, 0, 0)},
+        {"at": (-40.0, -13.0, -60.0), "out": (-1, 0, 0)},
+        {"at": (40.0, -13.0, 0.0), "out": (1, 0, 0)},
+        {"at": (-40.0, -13.0, 0.0), "out": (-1, 0, 0)},
+        {"at": (40.0, -13.0, 60.0), "out": (1, 0, 0)},
+        {"at": (-40.0, -13.0, 60.0), "out": (-1, 0, 0)},
+    ],
     "turrets": [(x, TOP, z) for z in (-60.0, 0.0, 60.0) for x in (-29.0, 29.0)],
     "fixed": [(x, 0.5, -122.0) for x in (-21.5, -18.5, 18.5, 21.5)],
     "missiles": [(0.0, TOP, -46.0), (0.0, TOP, 54.0)],
@@ -151,21 +159,18 @@ def build(s):
                     (-MID, 9.0, LOW + 0.2, TOP - 0.2, 1.0)], "second")
 
     # Stern: container and engine section.
-    stern = [(MID, HALF, LOW, TOP, CHAMFER), (98.0, 36.0, LOW, TOP, 3.0), (110.0, 30.0, LOW, 14.0, 3.0),
-             (116.0, 24.0, -13.0, 12.0, 3.0)]
+    stern = [(MID, HALF, LOW, TOP, CHAMFER), (98.0, 38.0, LOW, TOP, 3.0), (110.0, 35.0, LOW, 14.0, 3.0),
+             (116.0, 33.0, -13.0, 12.0, 3.0)]
     s.loft("Stern", stern)
     for side in (-1, 1):
-        s.cyl("MainNozzle", (side * 7.0, -4.0, 118.6), 5.5, 5.6, "dark", radius_top=4.2)
-        s.cyl("MainGlow", (side * 7.0, -4.0, 121.6), 3.6, 0.6, "engine")
-        if far:
-            s.cyl("NacelleBody", (side * 48.0, -6.0, 102.0), 6.0, 40.0, "hull")
-            s.cyl("EngineGlow", (side * 48.0, -6.0, 122.2), 3.6, 0.6, "engine")
-        else:
-            s.nacelle(side * 48.0, -6.0, 82.0, 122.0, 6.0)
-        s.plate("Pylon", [(side * 34.0, 88.0), (side * 43.5, 94.0), (side * 43.5, 106.0), (side * 31.0, 106.0)],
-                -6.0, 2.5, "second")
-        s.plate("Fin", [(side * 53.0, 98.0), (side * 62.0, 114.0), (side * 62.0, 119.0), (side * 53.0, 112.0)],
-                -6.0, 1.0, "accent")
+        # Eight drives in one row across the stern.
+        for x in (4.0, 12.0, 20.0, 28.0):
+            if far:
+                s.box("MainGlow", (side * x, -4.0, 118.8), (4.14, 4.14, 0.6), "engine")
+                continue
+            sides = 12 if detail else 8
+            s.cyl("MainNozzle", (side * x, -4.0, 117.2), 3.6, 2.8, "dark", radius_top=2.8, segments=sides)
+            s.cyl("MainGlow", (side * x, -4.0, 118.8), 2.3, 0.6, "engine", segments=sides)
         # Armoured shoulders along the deck edges.
         for z0, z1 in ((-78.0, -38.0), (-30.0, 30.0), (38.0, 78.0)):
             s.loft("Shoulder", [(z0, 1.0, TOP - 0.3, TOP + 1.0, 0.3, side * 37.6),
@@ -177,8 +182,8 @@ def build(s):
                       "accent")
 
     # Keel under the belly, low citadel on deck, small bridge at its aft end.
-    s.loft("Keel", [(-66.0, 6.0, LOW - 1.0, LOW + 0.1, 0.3), (-54.0, 10.0, LOW - 2.4, LOW + 0.1, 0.8),
-                    (54.0, 10.0, LOW - 2.4, LOW + 0.1, 0.8), (68.0, 6.0, LOW - 1.0, LOW + 0.1, 0.3)], "second")
+    s.loft("Keel", [(-66.0, 6.0, LOW - 0.6, LOW + 0.1, 0.2), (-54.0, 10.0, LOW - 1.2, LOW + 0.1, 0.4),
+                    (54.0, 10.0, LOW - 1.2, LOW + 0.1, 0.4), (68.0, 6.0, LOW - 0.6, LOW + 0.1, 0.2)], "second")
     s.loft("Citadel", [(-34.0, 5.0, TOP, 18.0, 0.4), (-26.0, 9.0, TOP, 20.0, 1.2), (34.0, 9.0, TOP, 20.0, 1.2),
                        (44.0, 6.0, TOP, 19.0, 0.8)], "second")
     s.loft("BridgeGlass", [(22.0, 2.0, 19.9, 20.4, 0.1), (24.5, 3.6, 19.9, 22.4, 0.7), (28.0, 3.6, 19.9, 22.4, 0.7)],
@@ -201,7 +206,7 @@ def build(s):
     for y in (-8.0, 1.0, 10.0):
         s.windows_on_loft(stern, y, 84.0, 108.0, skip=4)
     if not far:
-        s.rcs((35.5, -2.0, -96.0), (36.0, 8.0, 98.0), 2.2)
+        s.rcs((35.5, -2.0, -96.0), (38.0, 8.0, 98.0), 2.2)
         for side in (-1, 1):
             # Window rows on the prongs follow their flare.
             for y in (-6.0, -2.0, 3.0, 8.0):
@@ -213,7 +218,7 @@ def build(s):
             s.box("DeckLine", (side * 12.0, TOP + 0.05, 0.0), (0.7, 0.1, 150.0), "accent")
     if detail:
         for side in (-1, 1):
-            s.between("Mast", (side * 3.0, 22.4, 29.0), (side * 4.0, 30.0, 34.0), 0.3)
+            s.between("Mast", (side * 3.0, 22.4, 29.0), (side * 3.6, 25.0, 32.0), 0.3)
             s.between("Conduit", (side * 8.0, TOP + 0.6, 62.0), (side * 8.0, TOP + 0.6, 108.0), 0.6)
             for z in (76.0, 82.0, 88.0, 94.0):
                 s.box("Radiator", (side * 18.0, TOP + 0.3, z), (7.0, 0.6, 3.0), "dark")
@@ -221,10 +226,9 @@ def build(s):
                 s.box("DeckPlate", (side * 19.0, TOP + 0.1, z), (6.0, 0.2, 9.0), "second")
 
     boxes = [((0.0, -12.5, 0.0), (80, 9, 164)), ((0.0, 12.5, 0.0), (80, 9, 164)), ((0.0, 0.0, 0.0), (5.6, 16, 164)),
-             ((0.0, -1.0, -88.0), (18, 22, 12)), ((0.0, -1.0, 99.0), (68, 32, 34))]
+             ((0.0, -1.0, -88.0), (18, 22, 12)), ((0.0, -1.0, 99.0), (76, 32, 34))]
     for side in (-1, 1):
         boxes.append(((side * 22.0, -1.0, -102.0), (24, 26, 40)))
-        boxes.append(((side * 48.0, -6.0, 102.0), (12, 12, 40)))
         # The closed flank beside this side's two bay openings.
         for z0, z1 in ((-82.0, -80.0), (-10.0, -6.0), (64.0, 82.0)):
             boxes.append(((side * 21.4, 0.0, side * (z0 + z1) / 2), (37.2, 16, z1 - z0)))

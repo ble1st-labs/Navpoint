@@ -79,7 +79,12 @@ pub(crate) fn resolve_ship_collisions(world: &mut World, npcs: &[Entity]) {
         return;
     };
     for &other in npcs {
-        if other == player {
+        // A coupled partner lies alongside on purpose.
+        if other == player
+            || world
+                .get::<crate::Coupling>(player)
+                .is_some_and(|coupling| coupling.partner == other)
+        {
             continue;
         }
         let (Some(own), Some(theirs)) = (spheres(world, player), spheres(world, other)) else {

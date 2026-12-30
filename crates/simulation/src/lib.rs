@@ -3,6 +3,7 @@ pub mod collision;
 pub mod commands;
 mod container_rig_data;
 pub mod containers;
+pub mod coupling;
 pub mod definitions;
 pub mod docking;
 pub mod energy;
@@ -35,6 +36,11 @@ pub use cargo::*;
 pub use collision::hull_spheres;
 pub use commands::*;
 pub use containers::*;
+pub use coupling::{
+    COUPLING_GAP, COUPLING_MAX_SPEED, COUPLING_RANGE, COUPLING_STANDOFF, COUPLING_TIMEOUT,
+    Coupling, CouplingError, CouplingPhase, airlocks, coupled_pose, coupling_candidate,
+    coupling_half_beam, release_coupling, request_coupling,
+};
 pub use definitions::*;
 pub use docking::{
     BAY_Z, Berth, DockKind, DockPhase, DockSite, Docks, GUIDE_CAPTURE_RANGE, GUIDE_REQUEST_RANGE,
@@ -269,6 +275,16 @@ pub enum SimulationEvent {
     },
     EscapePodEjected {
         ship: Entity,
+    },
+    /// The airlocks of `ship` and `partner` are mated.
+    Coupled {
+        ship: Entity,
+        partner: Entity,
+    },
+    /// The coupling of the two ended, mated or not.
+    Uncoupled {
+        ship: Entity,
+        partner: Entity,
     },
     EscapePodEjectionFailed {
         ship: Entity,
@@ -689,13 +705,23 @@ pub fn step(world: &mut World) {
     // queued with a dock request therefore sees the newly docked state.  Every
     // ship uses its own input: the legacy resource only for `sector.player`,
     // the per-ship `ControlInput` component for dynamic ships.
+    coupling::check_couplings(world);
     for ship in &flight_ships {
         let input = control_input_for(world, sector.player, *ship, legacy_input);
-        // Near a dock `E` belongs to it.
+        // `E` ends a coupling first.  Otherwise it belongs to a dock or
+        // station near by, and only away from those does it ask the nearest
+        // ship.
+        if input.dock_requested && coupling::release_coupling(world, *ship) {
+            continue;
+        }
         if input.dock_requested && docking::request_dock(world, *ship) {
             continue;
         }
-        toggle_docking(world, *ship, &stations, config, input.dock_requested);
+        if !toggle_docking(world, *ship, &stations, config, input.dock_requested)
+            && input.dock_requested
+        {
+            coupling::couple_nearest(world, *ship);
+        }
     }
     for ship in &modular_ships {
         recompute_ship_derived(world, *ship);
@@ -881,9 +907,9 @@ fn toggle_docking(
     stations: &[Entity],
     config: SimulationConfig,
     requested: bool,
-) {
+) -> bool {
     if !requested {
-        return;
+        return false;
     }
 
     if let Some(docked) = world.get::<DockedTo>(ship).copied() {
@@ -903,7 +929,7 @@ fn toggle_docking(
             .push(SimulationEvent::Undocked {
                 station: docked.station,
             });
-        return;
+        return true;
     }
 
     let player_position = position(world, ship);
@@ -934,6 +960,7 @@ fn toggle_docking(
                 station: station_entity,
             });
     }
+    nearest.is_some()
 }
 
 fn update_player(
@@ -985,6 +1012,8 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
     };
     for entity in npcs.iter().copied() {
         if world.get::<EscapePodEjected>(entity).is_some()
+            // A coupling partner holds still.
+            || world.get::<Coupling>(entity).is_some()
             || world.get::<NpcTrader>(entity).is_some()
             || world.get::<NpcMiner>(entity).is_some()
             || world

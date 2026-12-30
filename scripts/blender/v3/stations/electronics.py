@@ -80,8 +80,10 @@ def section(z):
 
 def hull_slices():
     """Hit boxes following the octagonal plan; in the bow they leave the gate
-    block free and only cover what lies above, below and beside it."""
-    cuts = (GATE_FACE + 0.6, -60.0, -46.0, GATE_FACE + common.DESIGN_DEPTH + common.GATE_BACK, 12.0, 26.0, STERN_Z)
+    block free and only cover what lies above, below and beside it.  The extra
+    cut at 22 keeps them tight where the body narrows towards the stern."""
+    cuts = (GATE_FACE + 0.6, -60.0, -46.0, GATE_FACE + common.DESIGN_DEPTH + common.GATE_BACK, 12.0, 22.0, 26.0,
+            STERN_Z)
     boxes = []
     for z0, z1 in zip(cuts, cuts[1:]):
         hx, hy, chamfer = (round(value, 1) for value in section((z0 + z1) / 2.0))
@@ -132,8 +134,8 @@ LAYOUT = {
     "projectors": (
         # Bow, beside the gate.
         [(sx * 53.2, 0.0, GATE_FACE + 0.4, (0, 0, -1)) for sx in (1.0, -1.0)]
-        # Flanks in front of the quays and the quay tips.
-        + [(sx * (FLANK + 0.2), 0.0, -45.0, (int(sx), 0, 0)) for sx in (1.0, -1.0)]
+        # Flanks in front of the quay roots, above the swept wings, and the quay tips.
+        + [(sx * (FLANK + 0.2), 3.0, -45.0, (int(sx), 0, 0)) for sx in (1.0, -1.0)]
         + [(q["x1"] + common.quay_sign(q) * 0.2, 0.0, q["z"] - 7.0, (int(common.quay_sign(q)), 0, 0))
            for q in QUAYS]
         # On the clean room plates and on the keel spine.
@@ -142,8 +144,8 @@ LAYOUT = {
         # Under the board beside the fins and on the test head between them.
         + [(sx * 48.5, -TOP - 0.2, -20.0, (0, -1, 0)) for sx in (1.0, -1.0)]
         + [(0.0, HEAD_LOW - 0.2, HEAD_Z, (0, -1, 0))]
-        # Stern, beside the fork.
-        + [(sx * 41.0, 0.0, STERN_Z + 0.2, (0, 0, 1)) for sx in (1.0, -1.0)]
+        # Stern, beside the fork, above the boom roots.
+        + [(sx * 40.0, 4.0, STERN_Z + 0.2, (0, 0, 1)) for sx in (1.0, -1.0)]
     ),
     "hull": HIT_BOXES,
 }

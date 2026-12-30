@@ -120,15 +120,15 @@ pub(crate) static SALVAGE: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, 57.625, -79.4),
+            position: Vec3::new(0.0, 57.625, -78.8872),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(317.0, 29.391, -2.682),
+            position: Vec3::new(317.0, 29.391, -3.455),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, -39.25, -71.8),
+            position: Vec3::new(0.0, -39.25, -59.6329),
         },
         TurretMount {
             size: ModuleSize::Small,
@@ -153,7 +153,7 @@ pub(crate) static SALVAGE: StationSpec = StationSpec {
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(66.7, 27.5, -87.0),
+            position: Vec3::new(66.7, 40.0, -87.0),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -161,35 +161,35 @@ pub(crate) static SALVAGE: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, -20.25, -105.43),
+            position: Vec3::new(0.0, -20.25, -106.2),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, -4.25, -58.88),
+            position: Vec3::new(0.0, -4.25, -56.8179),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(25.0, 57.75, -77.5),
+            position: Vec3::new(25.0, 57.75, -76.9583),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-25.0, 57.75, -77.5),
+            position: Vec3::new(-25.0, 57.75, -76.9583),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, 100.25, -6.0),
+            position: Vec3::new(0.0, 100.25, -2.3476),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, -70.25, -6.0),
+            position: Vec3::new(0.0, -70.25, 0.0048),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(20.0, -42.0, -49.0),
+            position: Vec3::new(20.0, -42.0, -39.2524),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-20.0, -42.0, -49.0),
+            position: Vec3::new(-20.0, -42.0, -39.2524),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -209,7 +209,7 @@ pub(crate) static SALVAGE: StationSpec = StationSpec {
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-79.2, -2.5, -6.0),
+            position: Vec3::new(-79.2, -2.5, -5.5873),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -239,63 +239,119 @@ pub(crate) static SALVAGE: StationSpec = StationSpec {
     ],
     hull: &[
         LocalAabb::new(
-            Vec3::new(-45.0, -30.0, -105.05),
-            Vec3::new(45.0, -16.25, -58.5),
+            Vec3::new(-45.0, -30.0, -106.0),
+            Vec3::new(45.0, -16.25, -50.4008),
         ),
         LocalAabb::new(
-            Vec3::new(-42.0, -38.75, -79.4),
-            Vec3::new(42.0, -30.0, -58.5),
+            Vec3::new(-42.0, -38.75, -69.1444),
+            Vec3::new(42.0, -30.0, -48.2202),
         ),
         LocalAabb::new(
-            Vec3::new(-40.0, -41.625, -58.5),
-            Vec3::new(40.0, -38.75, -22.0),
+            Vec3::new(-40.0, -41.625, -48.2202),
+            Vec3::new(40.0, -38.75, -16.1167),
         ),
         LocalAabb::new(
-            Vec3::new(44.8, -27.5, -105.05),
-            Vec3::new(51.5, -16.25, -58.5),
+            Vec3::new(44.8, -27.5, -106.0),
+            Vec3::new(51.5, -16.25, -51.0238),
         ),
         LocalAabb::new(
-            Vec3::new(-51.5, -27.5, -105.05),
-            Vec3::new(-44.8, -16.25, -58.5),
+            Vec3::new(-51.5, -27.5, -106.0),
+            Vec3::new(-44.8, -16.25, -51.0238),
         ),
         LocalAabb::new(
-            Vec3::new(10.6, -16.25, -105.05),
-            Vec3::new(51.5, 2.5, -58.5),
+            Vec3::new(10.6, -16.25, -106.0),
+            Vec3::new(51.5, 2.5, -53.8274),
         ),
         LocalAabb::new(
-            Vec3::new(-51.5, -16.25, -105.05),
-            Vec3::new(-10.6, 2.5, -58.5),
+            Vec3::new(-51.5, -16.25, -106.0),
+            Vec3::new(-10.6, 2.5, -53.8274),
         ),
-        LocalAabb::new(Vec3::new(-10.6, 0.25, -105.05), Vec3::new(10.6, 2.5, -58.5)),
-        LocalAabb::new(Vec3::new(-52.5, -38.75, -58.5), Vec3::new(52.5, 2.5, -41.4)),
-        LocalAabb::new(Vec3::new(-45.0, -38.75, -41.4), Vec3::new(45.0, 2.5, -22.0)),
-        LocalAabb::new(Vec3::new(-44.0, 56.0, -102.2), Vec3::new(44.0, 57.5, -41.4)),
+        LocalAabb::new(
+            Vec3::new(10.6, -38.75, -58.5),
+            Vec3::new(52.5, 2.5, -33.3595),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.5, -38.75, -58.5),
+            Vec3::new(-10.6, 2.5, -33.3595),
+        ),
+        LocalAabb::new(
+            Vec3::new(-10.6, 0.25, -106.0),
+            Vec3::new(10.6, 2.5, -57.9393),
+        ),
+        LocalAabb::new(
+            Vec3::new(-10.6, -38.75, -56.22),
+            Vec3::new(10.6, 2.5, -33.3595),
+        ),
+        LocalAabb::new(Vec3::new(-45.0, -38.75, -41.4), Vec3::new(45.0, 2.5, -16.5)),
+        LocalAabb::new(
+            Vec3::new(-44.0, 56.0, -102.2),
+            Vec3::new(44.0, 57.5, -41.1076),
+        ),
         LocalAabb::new(Vec3::new(-36.0, 45.0, -26.0), Vec3::new(36.0, 53.75, -24.0)),
-        LocalAabb::new(Vec3::new(51.0, -27.5, -90.8), Vec3::new(53.0, 47.5, -52.8)),
+        LocalAabb::new(
+            Vec3::new(51.0, -27.5, -90.8),
+            Vec3::new(53.0, 47.5, -45.8667),
+        ),
         LocalAabb::new(
             Vec3::new(-53.0, -27.5, -90.8),
-            Vec3::new(-51.0, 47.5, -52.8),
+            Vec3::new(-51.0, 47.5, -45.8667),
         ),
-        LocalAabb::new(Vec3::new(-26.5, 57.5, -61.35), Vec3::new(-9.0, 65.0, -39.5)),
         LocalAabb::new(
-            Vec3::new(16.0, 57.5, -53.75),
-            Vec3::new(26.0, 61.25, -40.45),
+            Vec3::new(-26.5, 57.5, -60.9626),
+            Vec3::new(-9.0, 65.0, -37.8),
         ),
-        LocalAabb::new(Vec3::new(-16.0, 57.5, -73.7), Vec3::new(-8.0, 60.0, -62.3)),
-        LocalAabb::new(Vec3::new(9.5, 57.5, -73.7), Vec3::new(16.5, 60.625, -58.5)),
-        LocalAabb::new(Vec3::new(-39.0, -35.0, -29.0), Vec3::new(39.0, 2.5, -18.0)),
-        LocalAabb::new(Vec3::new(-39.0, 2.5, -26.0), Vec3::new(39.0, 21.25, -18.0)),
-        LocalAabb::new(Vec3::new(-30.0, -46.25, -29.0), Vec3::new(30.0, 2.5, -18.0)),
-        LocalAabb::new(Vec3::new(-30.0, 2.5, -26.0), Vec3::new(30.0, 43.75, -18.0)),
-        LocalAabb::new(Vec3::new(-37.0, -37.5, -18.0), Vec3::new(37.0, 18.75, -6.0)),
+        LocalAabb::new(
+            Vec3::new(16.0, 57.5, -53.3988),
+            Vec3::new(26.0, 61.25, -39.4425),
+        ),
+        LocalAabb::new(
+            Vec3::new(-16.0, 57.5, -73.2538),
+            Vec3::new(-8.0, 60.0, -61.2549),
+        ),
+        LocalAabb::new(
+            Vec3::new(9.5, 57.5, -73.2538),
+            Vec3::new(16.5, 60.625, -57.3474),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.0, -35.0, -29.0),
+            Vec3::new(39.0, 2.5, -13.4762),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.0, 2.5, -26.0),
+            Vec3::new(39.0, 21.25, -13.4762),
+        ),
+        LocalAabb::new(
+            Vec3::new(-30.0, -46.25, -29.0),
+            Vec3::new(30.0, 2.5, -12.119),
+        ),
+        LocalAabb::new(
+            Vec3::new(-30.0, 2.5, -26.0),
+            Vec3::new(30.0, 43.75, -12.119),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.0, -37.5, -18.0),
+            Vec3::new(37.0, 18.75, -2.6984),
+        ),
         LocalAabb::new(
             Vec3::new(-28.0, -48.75, -18.0),
-            Vec3::new(28.0, 41.25, -6.0),
+            Vec3::new(28.0, 41.25, -1.7698),
         ),
-        LocalAabb::new(Vec3::new(-36.0, -40.625, -6.0), Vec3::new(36.0, 11.25, 8.0)),
-        LocalAabb::new(Vec3::new(-27.0, -51.875, -6.0), Vec3::new(27.0, 33.75, 8.0)),
-        LocalAabb::new(Vec3::new(-37.5, -48.875, 8.0), Vec3::new(37.5, 2.75, 19.8)),
-        LocalAabb::new(Vec3::new(-29.6, -58.75, 8.0), Vec3::new(29.6, 22.5, 19.8)),
+        LocalAabb::new(
+            Vec3::new(-36.0, -40.625, -6.0),
+            Vec3::new(36.0, 11.25, 9.6429),
+        ),
+        LocalAabb::new(
+            Vec3::new(-27.0, -51.875, -6.0),
+            Vec3::new(27.0, 33.75, 10.0714),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.5, -48.875, 8.0),
+            Vec3::new(37.5, 2.75, 19.8326),
+        ),
+        LocalAabb::new(
+            Vec3::new(-29.6, -58.75, 8.0),
+            Vec3::new(29.6, 22.5, 19.8389),
+        ),
         LocalAabb::new(Vec3::new(-37.0, -16.75, 19.8), Vec3::new(37.0, 4.0, 32.0)),
         LocalAabb::new(
             Vec3::new(-32.9, -21.875, 19.8),
@@ -306,9 +362,18 @@ pub(crate) static SALVAGE: StationSpec = StationSpec {
             Vec3::new(34.0, -1.625, 44.0),
         ),
         LocalAabb::new(Vec3::new(-30.7, -21.875, 32.0), Vec3::new(30.7, 2.5, 44.0)),
-        LocalAabb::new(Vec3::new(-39.0, -52.5, 14.0), Vec3::new(39.0, -1.25, 19.8)),
-        LocalAabb::new(Vec3::new(-47.0, -65.0, 19.8), Vec3::new(47.0, -62.0, 44.0)),
-        LocalAabb::new(Vec3::new(-13.0, -62.0, 19.8), Vec3::new(13.0, -22.5, 44.0)),
+        LocalAabb::new(
+            Vec3::new(-39.0, -52.5, 14.0714),
+            Vec3::new(39.0, -1.25, 19.8349),
+        ),
+        LocalAabb::new(
+            Vec3::new(-47.0, -65.0, 19.841),
+            Vec3::new(47.0, -62.0, 44.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-13.0, -62.0, 19.8159),
+            Vec3::new(13.0, -22.5, 44.0),
+        ),
         LocalAabb::new(Vec3::new(45.0, -62.0, 40.0), Vec3::new(47.0, -21.25, 44.0)),
         LocalAabb::new(
             Vec3::new(-47.0, -62.0, 40.0),
@@ -329,73 +394,106 @@ pub(crate) static SALVAGE: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(54.6, -3.75, -122.0),
-            Vec3::new(66.5, 48.75, -87.0),
+            Vec3::new(66.5, 48.75, -84.877),
         ),
         LocalAabb::new(
             Vec3::new(-66.5, -3.75, -122.0),
-            Vec3::new(-54.6, 48.75, -87.0),
+            Vec3::new(-54.6, 48.75, -84.877),
         ),
-        LocalAabb::new(Vec3::new(52.0, -8.75, -87.0), Vec3::new(66.3, 50.0, -56.6)),
+        LocalAabb::new(
+            Vec3::new(52.0, -8.75, -87.0),
+            Vec3::new(66.3, 50.0, -53.8643),
+        ),
         LocalAabb::new(
             Vec3::new(-66.3, -8.75, -87.0),
-            Vec3::new(-52.0, 50.0, -56.6),
+            Vec3::new(-52.0, 50.0, -53.8643),
         ),
         LocalAabb::new(Vec3::new(51.0, 20.0, -134.0), Vec3::new(55.0, 37.5, -90.8)),
         LocalAabb::new(
             Vec3::new(-55.0, 20.0, -134.0),
             Vec3::new(-51.0, 37.5, -90.8),
         ),
-        LocalAabb::new(Vec3::new(51.0, -15.0, -69.9), Vec3::new(63.0, 53.75, -43.3)),
-        LocalAabb::new(Vec3::new(49.0, -15.0, -69.9), Vec3::new(51.0, 2.5, -43.3)),
+        LocalAabb::new(
+            Vec3::new(51.0, -15.0, -69.9),
+            Vec3::new(63.0, 53.75, -39.7833),
+        ),
+        LocalAabb::new(
+            Vec3::new(49.0, -15.0, -69.9),
+            Vec3::new(51.0, 2.5, -39.7833),
+        ),
         LocalAabb::new(
             Vec3::new(-63.0, -15.0, -69.9),
-            Vec3::new(-51.0, 53.75, -43.3),
+            Vec3::new(-51.0, 53.75, -39.7833),
         ),
-        LocalAabb::new(Vec3::new(-51.0, -15.0, -69.9), Vec3::new(-49.0, 2.5, -43.3)),
+        LocalAabb::new(
+            Vec3::new(-51.0, -15.0, -69.9),
+            Vec3::new(-49.0, 2.5, -39.7833),
+        ),
         LocalAabb::new(Vec3::new(51.0, 53.75, -66.1), Vec3::new(61.0, 55.75, -47.1)),
         LocalAabb::new(
             Vec3::new(-61.0, 53.75, -66.1),
             Vec3::new(-51.0, 55.75, -47.1),
         ),
-        LocalAabb::new(Vec3::new(51.0, -17.5, -66.1), Vec3::new(61.0, -15.0, -47.1)),
         LocalAabb::new(
-            Vec3::new(-61.0, -17.5, -66.1),
-            Vec3::new(-51.0, -15.0, -47.1),
+            Vec3::new(51.0, -17.5, -61.3167),
+            Vec3::new(61.0, -15.0, -42.8397),
         ),
-        LocalAabb::new(Vec3::new(51.0, 54.375, -94.6), Vec3::new(53.0, 60.0, -68.0)),
-        LocalAabb::new(Vec3::new(39.0, 56.0, -94.6), Vec3::new(51.0, 60.0, -68.0)),
+        LocalAabb::new(
+            Vec3::new(-61.0, -17.5, -61.3167),
+            Vec3::new(-51.0, -15.0, -42.8397),
+        ),
+        LocalAabb::new(
+            Vec3::new(51.0, 54.375, -94.6),
+            Vec3::new(53.0, 60.0, -66.8825),
+        ),
+        LocalAabb::new(
+            Vec3::new(39.0, 56.0, -94.6),
+            Vec3::new(51.0, 60.0, -66.8825),
+        ),
         LocalAabb::new(
             Vec3::new(-53.0, 54.375, -94.6),
-            Vec3::new(-51.0, 60.0, -68.0),
+            Vec3::new(-51.0, 60.0, -66.8825),
         ),
-        LocalAabb::new(Vec3::new(-51.0, 56.0, -94.6), Vec3::new(-39.0, 60.0, -68.0)),
+        LocalAabb::new(
+            Vec3::new(-51.0, 56.0, -94.6),
+            Vec3::new(-39.0, 60.0, -66.8825),
+        ),
         LocalAabb::new(
             Vec3::new(51.0, 45.0, -112.0),
-            Vec3::new(62.0, 58.125, -94.6),
+            Vec3::new(62.0, 58.125, -93.8269),
         ),
         LocalAabb::new(
             Vec3::new(50.0, 56.0, -112.0),
-            Vec3::new(51.0, 58.125, -94.6),
+            Vec3::new(51.0, 58.125, -93.8269),
         ),
         LocalAabb::new(Vec3::new(50.0, 45.0, -112.0), Vec3::new(51.0, 56.0, -107.5)),
         LocalAabb::new(
             Vec3::new(-62.0, 45.0, -112.0),
-            Vec3::new(-51.0, 58.125, -94.6),
+            Vec3::new(-51.0, 58.125, -93.8269),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 56.0, -112.0),
-            Vec3::new(-50.0, 58.125, -94.6),
+            Vec3::new(-50.0, 58.125, -93.8269),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 45.0, -112.0),
             Vec3::new(-50.0, 56.0, -107.5),
         ),
-        LocalAabb::new(Vec3::new(27.0, 72.5, -92.7), Vec3::new(34.0, 75.0, -49.0)),
-        LocalAabb::new(Vec3::new(-34.0, 72.5, -92.7), Vec3::new(-27.0, 75.0, -49.0)),
-        LocalAabb::new(Vec3::new(22.0, 72.5, -123.0), Vec3::new(29.0, 75.0, -92.7)),
+        LocalAabb::new(
+            Vec3::new(27.0, 72.5, -86.7967),
+            Vec3::new(34.0, 75.0, -44.8381),
+        ),
+        LocalAabb::new(
+            Vec3::new(-34.0, 72.5, -86.7967),
+            Vec3::new(-27.0, 75.0, -44.8381),
+        ),
+        LocalAabb::new(
+            Vec3::new(22.0, 72.5, -123.0),
+            Vec3::new(29.0, 75.0, -85.9022),
+        ),
         LocalAabb::new(
             Vec3::new(-29.0, 72.5, -123.0),
-            Vec3::new(-22.0, 75.0, -92.7),
+            Vec3::new(-22.0, 75.0, -85.9022),
         ),
         LocalAabb::new(
             Vec3::new(18.0, 58.125, -126.5),
@@ -405,32 +503,50 @@ pub(crate) static SALVAGE: StationSpec = StationSpec {
             Vec3::new(-24.0, 64.0, -123.0),
             Vec3::new(-22.0, 66.0, -121.0),
         ),
-        LocalAabb::new(Vec3::new(-16.8, 40.0, -22.5), Vec3::new(16.8, 84.375, 10.5)),
         LocalAabb::new(
-            Vec3::new(-12.5, 84.375, -11.5),
-            Vec3::new(12.5, 91.875, -3.0),
+            Vec3::new(-16.8, 40.0, -22.5),
+            Vec3::new(16.8, 84.375, 11.3558),
         ),
-        LocalAabb::new(Vec3::new(-1.5, 91.875, -7.5), Vec3::new(1.5, 100.0, -4.5)),
-        LocalAabb::new(Vec3::new(-11.5, -65.0, -17.5), Vec3::new(11.5, -47.5, 5.5)),
-        LocalAabb::new(Vec3::new(-5.0, -70.0, -11.0), Vec3::new(5.0, -65.0, -1.0)),
+        LocalAabb::new(
+            Vec3::new(-12.5, 84.375, -8.6625),
+            Vec3::new(12.5, 91.875, -0.3806),
+        ),
+        LocalAabb::new(
+            Vec3::new(-1.5, 91.875, -4.3681),
+            Vec3::new(1.5, 100.0, -1.0778),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.5, -65.0, -11.5476),
+            Vec3::new(11.5, -47.5, 8.6071),
+        ),
+        LocalAabb::new(
+            Vec3::new(-5.0, -70.0, -4.3571),
+            Vec3::new(5.0, -65.0, 3.8333),
+        ),
         LocalAabb::new(Vec3::new(37.2, 15.0, -26.0), Vec3::new(49.6, 40.0, 5.8)),
-        LocalAabb::new(Vec3::new(31.5, 57.5, -51.85), Vec3::new(34.5, 75.0, -46.15)),
         LocalAabb::new(
-            Vec3::new(-34.5, 57.5, -51.85),
-            Vec3::new(-31.5, 75.0, -46.15),
-        ),
-        LocalAabb::new(Vec3::new(-79.0, -5.25, -8.2), Vec3::new(-36.0, 0.25, -3.8)),
-        LocalAabb::new(
-            Vec3::new(-54.0, -3.125, -23.0),
-            Vec3::new(-46.0, -1.25, 11.0),
+            Vec3::new(31.5, 57.5, -51.5079),
+            Vec3::new(34.5, 75.0, -42.16),
         ),
         LocalAabb::new(
-            Vec3::new(-65.0, -3.125, -23.0),
-            Vec3::new(-57.0, -1.25, 11.0),
+            Vec3::new(-34.5, 57.5, -51.5079),
+            Vec3::new(-31.5, 75.0, -42.16),
         ),
         LocalAabb::new(
-            Vec3::new(-76.0, -3.125, -23.0),
-            Vec3::new(-68.0, -1.25, 11.0),
+            Vec3::new(-79.0, -5.25, -7.9986),
+            Vec3::new(-36.0, 0.25, -3.2144),
+        ),
+        LocalAabb::new(
+            Vec3::new(-54.0, -3.125, -22.4881),
+            Vec3::new(-46.0, -1.25, 11.1607),
+        ),
+        LocalAabb::new(
+            Vec3::new(-65.0, -3.125, -22.4881),
+            Vec3::new(-57.0, -1.25, 11.1607),
+        ),
+        LocalAabb::new(
+            Vec3::new(-76.0, -3.125, -22.4881),
+            Vec3::new(-68.0, -1.25, 11.1607),
         ),
         LocalAabb::new(Vec3::new(-37.0, 2.5, -106.0), Vec3::new(37.0, 6.0, -30.0)),
         LocalAabb::new(Vec3::new(-37.0, 24.0, -106.0), Vec3::new(37.0, 31.0, -30.0)),
@@ -438,13 +554,13 @@ pub(crate) static SALVAGE: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(-37.0, 2.5, -30.0), Vec3::new(37.0, 56.0, -26.0)),
         LocalAabb::new(Vec3::new(-51.0, 2.5, -106.0), Vec3::new(-37.0, 56.0, -30.0)),
         LocalAabb::new(Vec3::new(37.0, 2.5, -106.0), Vec3::new(51.0, 56.0, -30.0)),
-        LocalAabb::new(Vec3::new(44.0, 24.0, -40.0), Vec3::new(139.3333, 31.0, 6.0)),
+        LocalAabb::new(Vec3::new(44.0, 24.0, -74.0), Vec3::new(139.3333, 31.0, 6.0)),
         LocalAabb::new(
-            Vec3::new(139.3333, 24.6667, -30.0),
+            Vec3::new(139.3333, 24.6667, -52.6667),
             Vec3::new(234.6667, 30.3333, 6.0),
         ),
         LocalAabb::new(
-            Vec3::new(234.6667, 25.3333, -20.0),
+            Vec3::new(234.6667, 25.3333, -31.3333),
             Vec3::new(330.0, 29.6667, 6.0),
         ),
         LocalAabb::new(
@@ -796,35 +912,35 @@ pub(crate) static TRADE: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, 57.875, -46.0),
+            position: Vec3::new(0.0, 54.8474, -45.7844),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, -57.875, -46.0),
+            position: Vec3::new(0.0, -54.8474, -45.2244),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, 57.875, 6.0),
+            position: Vec3::new(0.0, 50.4743, 6.0),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, -57.875, 6.0),
+            position: Vec3::new(0.0, -50.4743, 6.0364),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(353.6, 39.383, -94.62),
+            position: Vec3::new(353.6, 39.383, -95.322),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-325.0, 39.391, -94.682),
+            position: Vec3::new(-325.0, 39.391, -95.455),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(299.0, -39.4, -94.75),
+            position: Vec3::new(299.0, -39.4, -95.6),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-299.0, -39.4, -94.75),
+            position: Vec3::new(-299.0, -39.4, -95.6),
         },
     ],
     emitters: &[
@@ -845,19 +961,19 @@ pub(crate) static TRADE: StationSpec = StationSpec {
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(22.0, 57.75, -5.0),
+            position: Vec3::new(22.0, 51.3097, -5.0),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(22.0, -57.75, -5.0),
+            position: Vec3::new(22.0, -51.3097, -4.8764),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-22.0, 57.75, -5.0),
+            position: Vec3::new(-22.0, 51.3097, -5.0),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-22.0, -57.75, -5.0),
+            position: Vec3::new(-22.0, -51.3097, -4.8764),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -936,11 +1052,11 @@ pub(crate) static TRADE: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-40.8, 53.5, -194.86),
-            Vec3::new(40.8, 54.625, -173.2),
+            Vec3::new(40.8, 54.625, -172.791),
         ),
         LocalAabb::new(
             Vec3::new(-40.8, -54.625, -194.86),
-            Vec3::new(40.8, -50.0, -173.2),
+            Vec3::new(40.8, -50.0, -171.5187),
         ),
         LocalAabb::new(
             Vec3::new(-52.5, -12.5, -194.86),
@@ -968,11 +1084,11 @@ pub(crate) static TRADE: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-39.3, 53.5, -173.2),
-            Vec3::new(39.3, 55.125, -142.8),
+            Vec3::new(39.3, 55.125, -142.2883),
         ),
         LocalAabb::new(
             Vec3::new(-39.3, -55.125, -173.2),
-            Vec3::new(39.3, -50.0, -142.8),
+            Vec3::new(39.3, -50.0, -141.1862),
         ),
         LocalAabb::new(
             Vec3::new(-53.0, -12.5, -173.2),
@@ -1000,11 +1116,19 @@ pub(crate) static TRADE: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-37.9, 53.5, -142.8),
-            Vec3::new(37.9, 55.625, -116.0),
+            Vec3::new(37.9, 55.625, -115.422),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.9, 12.5, -116.0),
+            Vec3::new(37.9, 53.5, -115.422),
         ),
         LocalAabb::new(
             Vec3::new(-37.9, -55.625, -142.8),
-            Vec3::new(37.9, -50.0, -116.0),
+            Vec3::new(37.9, -50.0, -114.47),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.9, -50.0, -116.0),
+            Vec3::new(37.9, -12.5, -114.47),
         ),
         LocalAabb::new(
             Vec3::new(-53.0, -12.5, -142.8),
@@ -1023,8 +1147,8 @@ pub(crate) static TRADE: StationSpec = StationSpec {
             Vec3::new(43.0, 47.0, -92.0),
         ),
         LocalAabb::new(
-            Vec3::new(-35.7, -56.0, -116.0),
-            Vec3::new(35.7, 56.0, -92.0),
+            Vec3::new(-35.7, -56.0, -115.32),
+            Vec3::new(35.7, 56.0, -90.5984),
         ),
         LocalAabb::new(
             Vec3::new(-48.8, -37.375, -92.0),
@@ -1035,54 +1159,108 @@ pub(crate) static TRADE: StationSpec = StationSpec {
             Vec3::new(39.0, 47.125, -78.0),
         ),
         LocalAabb::new(
-            Vec3::new(-31.2, -56.875, -92.0),
-            Vec3::new(31.2, 56.875, -78.0),
-        ),
-        LocalAabb::new(Vec3::new(-46.0, -37.5, -78.0), Vec3::new(46.0, 37.5, 16.0)),
-        LocalAabb::new(Vec3::new(-36.0, -47.5, -78.0), Vec3::new(36.0, 47.5, 16.0)),
-        LocalAabb::new(Vec3::new(-28.0, -57.5, -78.0), Vec3::new(28.0, 57.5, 16.0)),
-        LocalAabb::new(Vec3::new(-47.5, -39.0, 16.0), Vec3::new(47.5, 39.0, 40.0)),
-        LocalAabb::new(Vec3::new(-39.5, -47.0, 16.0), Vec3::new(39.5, 47.0, 40.0)),
-        LocalAabb::new(Vec3::new(-33.1, -55.0, 16.0), Vec3::new(33.1, 55.0, 40.0)),
-        LocalAabb::new(
-            Vec3::new(-50.2, -41.625, 40.0),
-            Vec3::new(50.2, 41.625, 54.0),
+            Vec3::new(-31.2, -56.875, -91.2116),
+            Vec3::new(31.2, 56.875, -76.6159),
         ),
         LocalAabb::new(
-            Vec3::new(-45.7, -46.125, 40.0),
-            Vec3::new(45.7, 46.125, 54.0),
+            Vec3::new(-46.0, -37.4632, -78.0),
+            Vec3::new(46.0, 37.4632, -54.0),
         ),
         LocalAabb::new(
-            Vec3::new(-42.1, -50.625, 40.0),
-            Vec3::new(42.1, 50.625, 54.0),
+            Vec3::new(-36.0, -47.3162, -78.0),
+            Vec3::new(36.0, 47.3162, -54.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.0, -57.1691, -77.2251),
+            Vec3::new(28.0, 57.1691, -53.1042),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.0, -37.2426, -54.0),
+            Vec3::new(46.0, 37.2426, -30.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-36.0, -46.2132, -54.0),
+            Vec3::new(36.0, 46.2132, -30.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.0, -55.1838, -53.709),
+            Vec3::new(28.0, 55.1838, -29.5701),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.0, -37.0221, -30.0),
+            Vec3::new(46.0, 37.0221, -6.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-36.0, -45.1103, -30.0),
+            Vec3::new(36.0, 45.1103, -6.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.0, -53.1985, -30.0),
+            Vec3::new(28.0, 53.1985, -5.8835),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.0, -36.8015, -6.0),
+            Vec3::new(46.0, 36.8015, 16.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-36.0, -44.0074, -6.0),
+            Vec3::new(36.0, 44.0074, 16.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.0, -51.2132, -6.0),
+            Vec3::new(28.0, 51.2132, 16.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-47.5, -37.5588, 16.0),
+            Vec3::new(47.5, 37.5588, 40.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.5, -42.6765, 16.0),
+            Vec3::new(39.5, 42.6765, 40.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-33.1, -47.7941, 16.0),
+            Vec3::new(33.1, 47.7941, 40.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-50.2, -38.6535, 40.0),
+            Vec3::new(50.2, 38.6535, 54.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-45.7, -41.1351, 40.0),
+            Vec3::new(45.7, 41.1351, 54.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-42.1, -43.6167, 40.0),
+            Vec3::new(42.1, 43.6167, 54.0),
         ),
         LocalAabb::new(Vec3::new(-49.5, -35.0, -27.0), Vec3::new(49.5, 35.0, -13.0)),
         LocalAabb::new(
-            Vec3::new(-28.0, -61.875, -27.0),
-            Vec3::new(28.0, 61.875, -13.0),
+            Vec3::new(-28.0, -56.4407, -26.6189),
+            Vec3::new(28.0, 56.4407, -12.4578),
         ),
         LocalAabb::new(
-            Vec3::new(-11.0, 56.25, -111.0),
-            Vec3::new(11.0, 76.25, -89.0),
+            Vec3::new(-11.0, 56.25, -110.274),
+            Vec3::new(11.0, 76.25, -83.7948),
         ),
         LocalAabb::new(
-            Vec3::new(-11.0, -67.5, -111.0),
-            Vec3::new(11.0, -56.25, -89.0),
+            Vec3::new(-11.0, -67.5, -109.35),
+            Vec3::new(11.0, -56.25, -84.996),
         ),
         LocalAabb::new(Vec3::new(-52.0, -4.75, 54.0), Vec3::new(52.0, 4.75, 79.8)),
         LocalAabb::new(
-            Vec3::new(-64.0, -15.625, 54.0),
+            Vec3::new(-58.5, -15.625, 54.0),
             Vec3::new(-52.0, 15.625, 61.0),
         ),
         LocalAabb::new(
-            Vec3::new(-76.4, -11.25, 54.0),
-            Vec3::new(-64.0, 11.25, 61.0),
+            Vec3::new(-64.7, -11.25, 54.0),
+            Vec3::new(-58.5, 11.25, 61.0),
         ),
         LocalAabb::new(
             Vec3::new(52.0, -15.625, 54.0),
-            Vec3::new(64.0, 15.625, 61.0),
+            Vec3::new(58.5, 15.625, 61.0),
         ),
-        LocalAabb::new(Vec3::new(64.0, -11.25, 54.0), Vec3::new(76.4, 11.25, 61.0)),
+        LocalAabb::new(Vec3::new(58.5, -11.25, 54.0), Vec3::new(64.7, 11.25, 61.0)),
         LocalAabb::new(
             Vec3::new(-59.5, -44.375, -139.0),
             Vec3::new(-51.0, -30.625, -86.4),
@@ -1145,51 +1323,51 @@ pub(crate) static TRADE: StationSpec = StationSpec {
             Vec3::new(51.0, 53.5, -120.0),
         ),
         LocalAabb::new(
-            Vec3::new(52.0, 34.0, -132.0),
+            Vec3::new(52.0, 34.0, -166.0),
             Vec3::new(156.8667, 41.0, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(156.8667, 34.6667, -122.0),
+            Vec3::new(156.8667, 34.6667, -144.6667),
             Vec3::new(261.7333, 40.3333, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(261.7333, 35.3333, -112.0),
+            Vec3::new(261.7333, 35.3333, -123.3333),
             Vec3::new(366.6, 39.6667, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(-147.3333, 34.0, -132.0),
+            Vec3::new(-147.3333, 34.0, -166.0),
             Vec3::new(-52.0, 41.0, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(-242.6667, 34.6667, -122.0),
+            Vec3::new(-242.6667, 34.6667, -144.6667),
             Vec3::new(-147.3333, 40.3333, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(-338.0, 35.3333, -112.0),
+            Vec3::new(-338.0, 35.3333, -123.3333),
             Vec3::new(-242.6667, 39.6667, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(52.0, -41.0, -132.0),
+            Vec3::new(52.0, -41.0, -166.0),
             Vec3::new(138.6667, -34.0, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(138.6667, -40.3333, -122.0),
+            Vec3::new(138.6667, -40.3333, -144.6667),
             Vec3::new(225.3333, -34.6667, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(225.3333, -39.6667, -112.0),
+            Vec3::new(225.3333, -39.6667, -123.3333),
             Vec3::new(312.0, -35.3333, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(-138.6667, -41.0, -132.0),
+            Vec3::new(-138.6667, -41.0, -166.0),
             Vec3::new(-52.0, -34.0, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(-225.3333, -40.3333, -122.0),
+            Vec3::new(-225.3333, -40.3333, -144.6667),
             Vec3::new(-138.6667, -34.6667, -86.0),
         ),
         LocalAabb::new(
-            Vec3::new(-312.0, -39.6667, -112.0),
+            Vec3::new(-312.0, -39.6667, -123.3333),
             Vec3::new(-225.3333, -35.3333, -86.0),
         ),
         LocalAabb::new(Vec3::new(-80.5, -3.5, 54.0), Vec3::new(-76.5, 3.5, 174.0)),
@@ -1358,60 +1536,60 @@ pub(crate) static REFINERY: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-269.0, 91.95, 4.15),
+            position: Vec3::new(-269.0, 91.95, 3.3),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-311.2, -1.94, 4.206),
+            position: Vec3::new(-311.2, -1.94, 3.411),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(319.0, 1.936, 4.227),
+            position: Vec3::new(319.0, 1.936, 3.455),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(319.0, -1.936, 4.227),
+            position: Vec3::new(319.0, -1.936, 3.455),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(-20.0, 99.125, -23.0),
+            position: Vec3::new(-20.0, 99.125, -8.5776),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, -92.875, 59.0),
+            position: Vec3::new(0.0, -88.8482, 61.0163),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(34.0, 31.25, -114.48),
+            position: Vec3::new(34.0, 31.25, -113.3888),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-34.0, 31.25, -114.48),
+            position: Vec3::new(-34.0, 31.25, -113.3888),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(35.0, 51.0, -70.4),
+            position: Vec3::new(35.0, 51.0, -63.56),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-35.0, 51.0, -70.4),
+            position: Vec3::new(-35.0, 51.0, -63.56),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-20.0, 99.0, 3.0),
+            position: Vec3::new(-20.0, 99.0, 7.5768),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, 40.25, 62.0),
+            position: Vec3::new(0.0, 40.25, 62.2968),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(57.2, 28.75, -66.6),
+            position: Vec3::new(57.2, 28.75, -66.526),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-57.2, 28.75, -66.6),
+            position: Vec3::new(-57.2, 28.75, -66.526),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -1423,15 +1601,15 @@ pub(crate) static REFINERY: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, -49.25, -74.2),
+            position: Vec3::new(0.0, -49.25, -66.634),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(32.0, -92.75, 52.0),
+            position: Vec3::new(32.0, -89.4487, 54.985),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-32.0, -92.75, 52.0),
+            position: Vec3::new(-32.0, -89.4487, 54.985),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -1468,99 +1646,237 @@ pub(crate) static REFINERY: StationSpec = StationSpec {
         },
     ],
     hull: &[
-        LocalAabb::new(Vec3::new(-44.0, 28.5, -114.1), Vec3::new(44.0, 40.0, -85.6)),
+        LocalAabb::new(
+            Vec3::new(-44.0, 28.5, -114.1),
+            Vec3::new(44.0, 30.625, -84.886),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.0, 30.625, -113.2585),
+            Vec3::new(44.0, 40.0, -81.736),
+        ),
         LocalAabb::new(
             Vec3::new(-44.0, -38.75, -114.1),
-            Vec3::new(44.0, -25.0, -85.6),
+            Vec3::new(44.0, -25.0, -80.98),
         ),
-        LocalAabb::new(Vec3::new(51.0, -27.5, -114.1), Vec3::new(53.0, 30.0, -85.6)),
         LocalAabb::new(
-            Vec3::new(-53.0, -27.5, -114.1),
-            Vec3::new(-51.0, 30.0, -85.6),
+            Vec3::new(51.0, -27.5, -113.506),
+            Vec3::new(53.0, 30.0, -84.76),
+        ),
+        LocalAabb::new(
+            Vec3::new(-53.0, -27.5, -113.506),
+            Vec3::new(-51.0, 30.0, -84.76),
         ),
         LocalAabb::new(
             Vec3::new(-43.0, 28.5, -85.6),
-            Vec3::new(43.0, 49.375, -36.0),
+            Vec3::new(43.0, 49.375, -31.1658),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.0, 25.0, -36.0),
+            Vec3::new(43.0, 28.5, -31.1658),
         ),
         LocalAabb::new(
             Vec3::new(-43.0, -46.25, -85.6),
-            Vec3::new(43.0, -25.0, -36.0),
+            Vec3::new(43.0, -25.0, -31.0789),
         ),
-        LocalAabb::new(Vec3::new(43.0, 28.5, -85.6), Vec3::new(49.0, 40.0, -36.0)),
-        LocalAabb::new(Vec3::new(-49.0, 28.5, -85.6), Vec3::new(-43.0, 40.0, -36.0)),
-        LocalAabb::new(Vec3::new(43.0, -37.5, -85.6), Vec3::new(49.0, -25.0, -36.0)),
+        LocalAabb::new(
+            Vec3::new(43.0, 28.5, -85.6),
+            Vec3::new(49.0, 40.0, -33.3368),
+        ),
+        LocalAabb::new(
+            Vec3::new(43.0, 25.0, -36.0),
+            Vec3::new(49.0, 28.5, -33.3368),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.0, 28.5, -85.6),
+            Vec3::new(-43.0, 40.0, -33.3368),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.0, 25.0, -36.0),
+            Vec3::new(-43.0, 28.5, -33.3368),
+        ),
+        LocalAabb::new(
+            Vec3::new(43.0, -37.5, -85.6),
+            Vec3::new(49.0, -25.0, -33.1053),
+        ),
         LocalAabb::new(
             Vec3::new(-49.0, -37.5, -85.6),
-            Vec3::new(-43.0, -25.0, -36.0),
-        ),
-        LocalAabb::new(Vec3::new(51.0, -30.0, -85.6), Vec3::new(53.5, 33.75, -36.0)),
-        LocalAabb::new(
-            Vec3::new(-53.5, -30.0, -85.6),
-            Vec3::new(-51.0, 33.75, -36.0),
+            Vec3::new(-43.0, -25.0, -33.1053),
         ),
         LocalAabb::new(
-            Vec3::new(-28.0, 40.0, -102.7),
-            Vec3::new(28.0, 51.25, -70.4),
+            Vec3::new(51.0, -30.0, -83.92),
+            Vec3::new(53.5, 33.75, -34.7842),
         ),
-        LocalAabb::new(Vec3::new(-50.0, -32.5, -36.0), Vec3::new(50.0, 36.25, -2.0)),
-        LocalAabb::new(Vec3::new(-39.0, -47.5, -36.0), Vec3::new(39.0, 51.25, -2.0)),
-        LocalAabb::new(Vec3::new(-45.0, -32.5, -2.0), Vec3::new(45.0, 36.25, 32.0)),
-        LocalAabb::new(Vec3::new(-34.0, -47.5, -2.0), Vec3::new(34.0, 50.0, 32.0)),
-        LocalAabb::new(Vec3::new(-40.0, -33.75, 32.0), Vec3::new(40.0, 31.25, 56.0)),
-        LocalAabb::new(Vec3::new(-30.0, -47.5, 32.0), Vec3::new(30.0, 43.75, 56.0)),
+        LocalAabb::new(
+            Vec3::new(-53.5, -30.0, -83.92),
+            Vec3::new(-51.0, 33.75, -34.7842),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.0, 40.0, -98.422),
+            Vec3::new(28.0, 51.25, -63.484),
+        ),
+        LocalAabb::new(
+            Vec3::new(-50.0, -32.5, -34.2632),
+            Vec3::new(50.0, 36.25, -0.76),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.0, -47.5, -30.7895),
+            Vec3::new(39.0, 51.25, 1.64),
+        ),
+        LocalAabb::new(
+            Vec3::new(-45.0, -32.5, -0.8),
+            Vec3::new(45.0, 36.25, 32.6853),
+        ),
+        LocalAabb::new(
+            Vec3::new(-34.0, -47.5, 1.44),
+            Vec3::new(34.0, 50.0, 33.9895),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.0, -33.75, 32.2432),
+            Vec3::new(40.0, 31.25, 56.3316),
+        ),
+        LocalAabb::new(
+            Vec3::new(-30.0, -47.5, 33.3484),
+            Vec3::new(30.0, 43.75, 56.8526),
+        ),
         LocalAabb::new(Vec3::new(-35.0, -36.25, 56.0), Vec3::new(35.0, 20.0, 74.0)),
-        LocalAabb::new(Vec3::new(-26.0, -47.5, 56.0), Vec3::new(26.0, 35.0, 74.0)),
-        LocalAabb::new(Vec3::new(-37.0, -72.5, 30.0), Vec3::new(37.0, -47.5, 44.0)),
-        LocalAabb::new(Vec3::new(-50.0, -78.75, 44.0), Vec3::new(50.0, -60.0, 74.0)),
-        LocalAabb::new(Vec3::new(-40.0, -92.5, 44.0), Vec3::new(40.0, -46.25, 74.0)),
+        LocalAabb::new(
+            Vec3::new(-26.0, -47.5, 56.2463),
+            Vec3::new(26.0, 35.0, 74.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.0, -72.5, 32.0842),
+            Vec3::new(37.0, -47.5, 47.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.3036, -78.75, 46.2105),
+            Vec3::new(49.3036, -60.0, 74.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.0, -90.0335, 45.3421),
+            Vec3::new(40.0, -46.25, 54.5468),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.0, -89.322, 52.5066),
+            Vec3::new(40.0, -46.25, 74.0),
+        ),
         LocalAabb::new(Vec3::new(51.0, -20.0, -40.0), Vec3::new(52.0, 20.0, 14.0)),
         LocalAabb::new(Vec3::new(46.0, -20.0, -36.0), Vec3::new(51.0, 20.0, 14.0)),
         LocalAabb::new(Vec3::new(-52.0, -20.0, -40.0), Vec3::new(-51.0, 20.0, 14.0)),
         LocalAabb::new(Vec3::new(-51.0, -20.0, -36.0), Vec3::new(-46.0, 20.0, 14.0)),
-        LocalAabb::new(Vec3::new(-30.0, 50.0, -36.0), Vec3::new(-10.0, 98.75, 14.0)),
         LocalAabb::new(
-            Vec3::new(-27.0, 48.75, -55.2),
-            Vec3::new(-13.0, 70.0, -36.0),
-        ),
-        LocalAabb::new(Vec3::new(-9.0, 50.0, -72.3), Vec3::new(17.0, 75.0, -31.0)),
-        LocalAabb::new(Vec3::new(-9.0, 50.0, -23.0), Vec3::new(17.0, 75.0, 3.0)),
-        LocalAabb::new(Vec3::new(-9.0, 50.0, 11.0), Vec3::new(17.0, 75.0, 37.0)),
-        LocalAabb::new(Vec3::new(21.6, 47.5, -32.4), Vec3::new(32.4, 142.5, -21.6)),
-        LocalAabb::new(Vec3::new(21.6, 47.5, 1.6), Vec3::new(32.4, 127.5, 12.4)),
-        LocalAabb::new(Vec3::new(21.6, 47.5, 35.6), Vec3::new(32.4, 112.5, 46.4)),
-        LocalAabb::new(Vec3::new(3.8, -70.0, -61.85), Vec3::new(28.8, -47.5, -26.5)),
-        LocalAabb::new(
-            Vec3::new(-28.8, -70.0, -61.85),
-            Vec3::new(-3.8, -47.5, -26.5),
-        ),
-        LocalAabb::new(Vec3::new(3.8, -70.0, -19.5), Vec3::new(28.8, -47.5, 5.5)),
-        LocalAabb::new(Vec3::new(-28.8, -70.0, -19.5), Vec3::new(-3.8, -47.5, 5.5)),
-        LocalAabb::new(Vec3::new(3.8, -70.0, 12.5), Vec3::new(28.8, -47.5, 37.5)),
-        LocalAabb::new(Vec3::new(-28.8, -70.0, 12.5), Vec3::new(-3.8, -47.5, 37.5)),
-        LocalAabb::new(Vec3::new(-31.0, 36.25, 43.0), Vec3::new(-7.0, 47.5, 67.0)),
-        LocalAabb::new(Vec3::new(10.0, 36.25, 44.0), Vec3::new(35.0, 45.0, 70.0)),
-        LocalAabb::new(
-            Vec3::new(31.8, 45.75, -76.48),
-            Vec3::new(38.2, 50.75, -64.32),
+            Vec3::new(-30.0, 50.0, -31.0211),
+            Vec3::new(-10.0, 75.0, 9.9505),
         ),
         LocalAabb::new(
-            Vec3::new(-38.2, 45.75, -76.48),
-            Vec3::new(-31.8, 50.75, -64.32),
+            Vec3::new(-30.0, 75.0, -25.2316),
+            Vec3::new(-10.0, 98.75, 13.5005),
         ),
-        LocalAabb::new(Vec3::new(-3.2, 32.5, 58.8), Vec3::new(3.2, 40.0, 65.2)),
+        LocalAabb::new(
+            Vec3::new(-27.0, 48.75, -49.692),
+            Vec3::new(-13.0, 70.0, -26.3895),
+        ),
+        LocalAabb::new(
+            Vec3::new(-9.0, 50.0, -65.678),
+            Vec3::new(17.0, 75.0, -20.7211),
+        ),
+        LocalAabb::new(
+            Vec3::new(-9.0, 50.0, -18.6095),
+            Vec3::new(17.0, 75.0, 9.9505),
+        ),
+        LocalAabb::new(
+            Vec3::new(-9.0, 50.0, 13.8516),
+            Vec3::new(17.0, 75.0, 40.6221),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.6, 47.5, -28.144),
+            Vec3::new(32.4, 76.25, -11.9897),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.6, 76.25, -21.704),
+            Vec3::new(32.4, 103.75, -6.4549),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.6, 103.75, -15.544),
+            Vec3::new(32.4, 142.5, 1.344),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.6, 47.5, 4.496),
+            Vec3::new(32.4, 76.25, 18.5924),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.6, 76.25, 8.8781),
+            Vec3::new(32.4, 103.75, 22.1587),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.6, 103.75, 13.0697),
+            Vec3::new(32.4, 127.5, 25.2387),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.6, 47.5, 37.136),
+            Vec3::new(32.4, 76.25, 49.1745),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.6, 76.25, 39.4602),
+            Vec3::new(32.4, 100.3125, 50.4501),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.6, 98.2031, 41.4055),
+            Vec3::new(32.4, 107.6875, 50.8296),
+        ),
+        LocalAabb::new(
+            Vec3::new(3.8, -70.0, -55.415),
+            Vec3::new(28.8, -47.5, -16.9789),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.8, -70.0, -55.415),
+            Vec3::new(-3.8, -47.5, -16.9789),
+        ),
+        LocalAabb::new(
+            Vec3::new(3.8, -70.0, -15.0711),
+            Vec3::new(28.8, -47.5, 11.9895),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.8, -70.0, -15.0711),
+            Vec3::new(-3.8, -47.5, 11.9895),
+        ),
+        LocalAabb::new(
+            Vec3::new(3.8, -70.0, 15.4132),
+            Vec3::new(28.8, -47.5, 40.9579),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.8, -70.0, 15.4132),
+            Vec3::new(-3.8, -47.5, 40.9579),
+        ),
+        LocalAabb::new(
+            Vec3::new(-31.0, 36.25, 43.5058),
+            Vec3::new(-7.0, 47.5, 67.28),
+        ),
+        LocalAabb::new(
+            Vec3::new(10.0, 36.25, 44.4895),
+            Vec3::new(35.0, 45.0, 70.1389),
+        ),
+        LocalAabb::new(
+            Vec3::new(31.8, 45.75, -71.0152),
+            Vec3::new(38.2, 50.75, -57.8408),
+        ),
+        LocalAabb::new(
+            Vec3::new(-38.2, 45.75, -71.0152),
+            Vec3::new(-31.8, 50.75, -57.8408),
+        ),
+        LocalAabb::new(Vec3::new(-3.2, 32.5, 58.928), Vec3::new(3.2, 40.0, 65.4131)),
         LocalAabb::new(
             Vec3::new(53.0, 24.5, -72.68),
-            Vec3::new(57.0, 32.75, -60.52),
+            Vec3::new(57.0, 32.75, -59.3164),
         ),
         LocalAabb::new(
             Vec3::new(-57.0, 24.5, -72.68),
-            Vec3::new(-53.0, 32.75, -60.52),
+            Vec3::new(-53.0, 32.75, -59.3164),
         ),
         LocalAabb::new(Vec3::new(38.5, 7.0, 42.8), Vec3::new(43.0, 23.0, 49.2)),
         LocalAabb::new(Vec3::new(-43.0, 7.0, 42.8), Vec3::new(-38.5, 23.0, 49.2)),
         LocalAabb::new(
-            Vec3::new(-3.2, -49.0, -80.28),
-            Vec3::new(3.2, -44.0, -68.12),
+            Vec3::new(-3.2, -49.0, -74.1088),
+            Vec3::new(3.2, -44.0, -60.9392),
         ),
         LocalAabb::new(
             Vec3::new(-37.0, -25.0, -116.0),
@@ -1575,36 +1891,36 @@ pub(crate) static REFINERY: StationSpec = StationSpec {
         ),
         LocalAabb::new(Vec3::new(37.0, -25.0, -116.0), Vec3::new(51.0, 28.5, -40.0)),
         LocalAabb::new(
-            Vec3::new(-138.7333, -4.5, -38.0),
+            Vec3::new(-138.7333, -4.5, -72.0),
             Vec3::new(-46.0, 4.5, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-231.4667, -3.5, -26.6667),
+            Vec3::new(-231.4667, -3.5, -49.3333),
             Vec3::new(-138.7333, 3.5, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-324.2, -2.5, -15.3333),
+            Vec3::new(-324.2, -2.5, -26.6667),
             Vec3::new(-231.4667, 2.5, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-108.6667, 85.5, -38.0),
+            Vec3::new(-108.6667, 85.5, -72.0),
             Vec3::new(-22.0, 94.5, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-195.3333, 86.5, -26.6667),
+            Vec3::new(-195.3333, 86.5, -49.3333),
             Vec3::new(-108.6667, 93.5, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-282.0, 87.5, -15.3333),
+            Vec3::new(-282.0, 87.5, -26.6667),
             Vec3::new(-195.3333, 92.5, 14.0),
         ),
-        LocalAabb::new(Vec3::new(46.0, -4.5, -38.0), Vec3::new(141.3333, 4.5, 14.0)),
+        LocalAabb::new(Vec3::new(46.0, -4.5, -72.0), Vec3::new(141.3333, 4.5, 14.0)),
         LocalAabb::new(
-            Vec3::new(141.3333, -3.5, -26.6667),
+            Vec3::new(141.3333, -3.5, -49.3333),
             Vec3::new(236.6667, 3.5, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(236.6667, -2.5, -15.3333),
+            Vec3::new(236.6667, -2.5, -26.6667),
             Vec3::new(332.0, 2.5, 14.0),
         ),
         LocalAabb::new(
@@ -1834,52 +2150,52 @@ pub(crate) static INDUSTRY: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, 44.125, -73.7),
+            position: Vec3::new(0.0, 44.125, -68.8327),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, -86.625, 8.0),
+            position: Vec3::new(0.0, -85.5278, 13.3065),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(313.9, 1.896, -8.721),
+            position: Vec3::new(313.9, 1.896, -9.538),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-313.9, 1.896, -8.721),
+            position: Vec3::new(-313.9, 1.896, -9.538),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(313.9, -1.896, -8.721),
+            position: Vec3::new(313.9, -1.896, -9.538),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-313.9, -1.896, -8.721),
+            position: Vec3::new(-313.9, -1.896, -9.538),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(36.0, 40.375, 30.0),
+            position: Vec3::new(36.0, 40.375, 30.3253),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-32.0, -77.875, 30.0),
+            position: Vec3::new(-32.0, -73.9028, 31.3398),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(36.0, 30.5, -105.43),
+            position: Vec3::new(36.0, 30.5, -104.6331),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-36.0, 30.5, -105.43),
+            position: Vec3::new(-36.0, 30.5, -104.6331),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(36.0, -29.5, -105.43),
+            position: Vec3::new(36.0, -29.5, -103.637),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-36.0, -29.5, -105.43),
+            position: Vec3::new(-36.0, -29.5, -103.637),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
@@ -1891,27 +2207,27 @@ pub(crate) static INDUSTRY: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(55.2, -50.0, 4.0),
+            position: Vec3::new(55.2, -50.0, 6.4658),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-55.2, -50.0, 4.0),
+            position: Vec3::new(-55.2, -50.0, 6.4658),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(36.0, 40.25, 14.0),
+            position: Vec3::new(36.0, 40.25, 14.837),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-36.0, 40.25, 14.0),
+            position: Vec3::new(-36.0, 40.25, 14.837),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(38.0, -77.75, -4.0),
+            position: Vec3::new(38.0, -77.75, 2.3589),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-38.0, -77.75, -4.0),
+            position: Vec3::new(-38.0, -77.75, 2.3589),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -1974,16 +2290,27 @@ pub(crate) static INDUSTRY: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-53.5, 25.0, -105.05),
-            Vec3::new(-51.0, 37.5, -83.2),
+            Vec3::new(-51.0, 30.0, -82.6937),
         ),
-        LocalAabb::new(Vec3::new(51.0, 25.0, -105.05), Vec3::new(53.5, 37.5, -83.2)),
+        LocalAabb::new(
+            Vec3::new(51.0, 25.0, -105.05),
+            Vec3::new(53.5, 30.0, -82.6937),
+        ),
         LocalAabb::new(
             Vec3::new(-51.0, 28.5, -105.05),
-            Vec3::new(51.0, 37.5, -83.2),
+            Vec3::new(51.0, 30.0, -82.6937),
         ),
         LocalAabb::new(
-            Vec3::new(-53.5, -38.75, -105.05),
-            Vec3::new(53.5, -25.0, -83.2),
+            Vec3::new(-53.5, 30.0, -104.4539),
+            Vec3::new(53.5, 37.5, -80.1622),
+        ),
+        LocalAabb::new(
+            Vec3::new(-53.5, -29.0, -105.05),
+            Vec3::new(53.5, -25.0, -81.8499),
+        ),
+        LocalAabb::new(
+            Vec3::new(-53.5, -38.75, -103.4604),
+            Vec3::new(53.5, -29.0, -78.5589),
         ),
         LocalAabb::new(
             Vec3::new(51.0, -25.0, -105.05),
@@ -1995,49 +2322,102 @@ pub(crate) static INDUSTRY: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-54.5, 25.0, -83.2),
-            Vec3::new(-51.0, 39.375, -60.4),
+            Vec3::new(-51.0, 39.375, -57.4086),
         ),
-        LocalAabb::new(Vec3::new(51.0, 25.0, -83.2), Vec3::new(54.5, 39.375, -60.4)),
+        LocalAabb::new(
+            Vec3::new(51.0, 25.0, -83.2),
+            Vec3::new(54.5, 39.375, -57.4086),
+        ),
         LocalAabb::new(
             Vec3::new(-51.0, 28.5, -83.2),
-            Vec3::new(51.0, 39.375, -60.4),
+            Vec3::new(51.0, 39.375, -57.4086),
         ),
         LocalAabb::new(
             Vec3::new(-54.5, -47.5, -83.2),
-            Vec3::new(54.5, -25.0, -60.4),
+            Vec3::new(54.5, -25.0, -54.211),
         ),
         LocalAabb::new(Vec3::new(51.0, -25.0, -83.2), Vec3::new(54.5, 25.0, -60.4)),
         LocalAabb::new(
             Vec3::new(-54.5, -25.0, -83.2),
             Vec3::new(-51.0, 25.0, -60.4),
         ),
-        LocalAabb::new(Vec3::new(-55.0, 25.0, -60.4), Vec3::new(-51.0, 40.0, -26.0)),
-        LocalAabb::new(Vec3::new(51.0, 25.0, -60.4), Vec3::new(55.0, 40.0, -26.0)),
-        LocalAabb::new(Vec3::new(-51.0, 28.5, -60.4), Vec3::new(51.0, 40.0, -26.0)),
+        LocalAabb::new(
+            Vec3::new(-55.0, 25.0, -60.4),
+            Vec3::new(-51.0, 40.0, -23.9205),
+        ),
+        LocalAabb::new(
+            Vec3::new(51.0, 25.0, -60.4),
+            Vec3::new(55.0, 40.0, -23.9205),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 28.5, -60.4),
+            Vec3::new(51.0, 40.0, -23.9205),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 25.0, -26.0),
+            Vec3::new(51.0, 28.5, -23.9205),
+        ),
         LocalAabb::new(
             Vec3::new(-53.0, -61.25, -60.4),
-            Vec3::new(53.0, -25.0, -26.0),
+            Vec3::new(53.0, -25.0, -19.4452),
         ),
         LocalAabb::new(Vec3::new(51.0, -25.0, -60.4), Vec3::new(55.0, 25.0, -26.0)),
         LocalAabb::new(
             Vec3::new(-55.0, -25.0, -60.4),
             Vec3::new(-51.0, 25.0, -26.0),
         ),
-        LocalAabb::new(Vec3::new(-55.0, -62.5, -26.0), Vec3::new(55.0, 28.75, -6.0)),
-        LocalAabb::new(Vec3::new(-46.0, -71.25, -26.0), Vec3::new(46.0, 40.0, -6.0)),
+        LocalAabb::new(
+            Vec3::new(-55.0, -62.5, -25.9548),
+            Vec3::new(55.0, 28.75, -1.274),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.0, -71.25, -23.9205),
+            Vec3::new(46.0, 40.0, -0.1712),
+        ),
         LocalAabb::new(Vec3::new(-55.0, -65.0, -6.0), Vec3::new(55.0, 27.5, 40.0)),
-        LocalAabb::new(Vec3::new(-47.0, -77.5, -6.0), Vec3::new(47.0, 40.0, 40.0)),
-        LocalAabb::new(Vec3::new(-8.0, 36.25, -88.9), Vec3::new(8.0, 43.75, -58.5)),
-        LocalAabb::new(Vec3::new(-37.0, 40.0, -52.8), Vec3::new(-3.0, 51.875, -3.0)),
-        LocalAabb::new(Vec3::new(3.0, 40.0, -52.8), Vec3::new(37.0, 51.875, -3.0)),
-        LocalAabb::new(Vec3::new(-30.0, 40.0, -3.0), Vec3::new(-9.6, 54.75, 39.0)),
-        LocalAabb::new(Vec3::new(14.0, 40.0, 3.0), Vec3::new(26.0, 53.75, 39.6)),
-        LocalAabb::new(Vec3::new(-5.0, 40.0, -3.0), Vec3::new(5.0, 47.0, 40.0)),
+        LocalAabb::new(
+            Vec3::new(-47.0, -77.5, -4.5507),
+            Vec3::new(47.0, 40.0, 21.0399),
+        ),
+        LocalAabb::new(
+            Vec3::new(-47.0, -75.434, 18.6932),
+            Vec3::new(47.0, 40.0, 40.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-8.0, 36.25, -86.1631),
+            Vec3::new(8.0, 43.75, -54.3846),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.0, 40.0, -49.8762),
+            Vec3::new(-3.0, 51.875, -0.2462),
+        ),
+        LocalAabb::new(
+            Vec3::new(3.0, 40.0, -49.8762),
+            Vec3::new(37.0, 51.875, -0.2462),
+        ),
+        LocalAabb::new(
+            Vec3::new(-30.0, 40.0, -1.6452),
+            Vec3::new(-9.6, 54.75, 39.0719),
+        ),
+        LocalAabb::new(
+            Vec3::new(14.0, 40.0, 4.1658),
+            Vec3::new(26.0, 53.75, 39.6277),
+        ),
+        LocalAabb::new(Vec3::new(-5.0, 40.0, -1.6452), Vec3::new(5.0, 47.0, 40.0)),
         LocalAabb::new(Vec3::new(-5.0, 22.5, 40.0), Vec3::new(5.0, 46.25, 48.0)),
         LocalAabb::new(Vec3::new(-5.0, -22.5, 46.0), Vec3::new(5.0, 22.5, 57.0)),
-        LocalAabb::new(Vec3::new(-15.0, -80.0, -22.0), Vec3::new(15.0, -70.0, -8.0)),
-        LocalAabb::new(Vec3::new(-22.0, -86.25, -8.0), Vec3::new(22.0, -77.5, 26.0)),
-        LocalAabb::new(Vec3::new(-15.0, -83.75, 26.0), Vec3::new(15.0, -77.5, 39.0)),
+        LocalAabb::new(
+            Vec3::new(-15.0, -80.0, -14.3562),
+            Vec3::new(15.0, -70.0, -0.7671),
+        ),
+        LocalAabb::new(
+            Vec3::new(-22.0, -86.25, -1.0959),
+            Vec3::new(22.0, -74.2535, 28.1222),
+        ),
+        LocalAabb::new(
+            Vec3::new(-15.0, -78.5938, 27.8892),
+            Vec3::new(15.0, -72.3351, 39.1385),
+        ),
         LocalAabb::new(
             Vec3::new(50.5, -28.125, 40.0),
             Vec3::new(53.5, -23.75, 132.0),
@@ -2062,25 +2442,25 @@ pub(crate) static INDUSTRY: StationSpec = StationSpec {
             Vec3::new(-37.0, 28.5, -30.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -25.0, -106.0), Vec3::new(51.0, 28.5, -30.0)),
-        LocalAabb::new(Vec3::new(56.5, -3.5, -46.0), Vec3::new(146.6333, 3.5, 0.0)),
+        LocalAabb::new(Vec3::new(56.5, -3.5, -80.0), Vec3::new(146.6333, 3.5, 0.0)),
         LocalAabb::new(
-            Vec3::new(146.6333, -2.8333, -36.0),
+            Vec3::new(146.6333, -2.8333, -58.6667),
             Vec3::new(236.7667, 2.8333, 0.0),
         ),
         LocalAabb::new(
-            Vec3::new(236.7667, -2.1667, -26.0),
+            Vec3::new(236.7667, -2.1667, -37.3333),
             Vec3::new(326.9, 2.1667, 0.0),
         ),
         LocalAabb::new(
-            Vec3::new(-146.6333, -3.5, -46.0),
+            Vec3::new(-146.6333, -3.5, -80.0),
             Vec3::new(-56.5, 3.5, 0.0),
         ),
         LocalAabb::new(
-            Vec3::new(-236.7667, -2.8333, -36.0),
+            Vec3::new(-236.7667, -2.8333, -58.6667),
             Vec3::new(-146.6333, 2.8333, 0.0),
         ),
         LocalAabb::new(
-            Vec3::new(-326.9, -2.1667, -26.0),
+            Vec3::new(-326.9, -2.1667, -37.3333),
             Vec3::new(-236.7667, 2.1667, 0.0),
         ),
         LocalAabb::new(
@@ -2282,36 +2662,36 @@ pub(crate) static DEPOT: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(296.4, 36.896, -38.721),
+            position: Vec3::new(296.4, 36.896, -39.538),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-296.4, 36.896, -38.721),
+            position: Vec3::new(-296.4, 36.896, -39.538),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(296.4, -36.896, -38.721),
+            position: Vec3::new(296.4, -36.896, -39.538),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-296.4, -36.896, -38.721),
+            position: Vec3::new(-296.4, -36.896, -39.538),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(40.0, 21.875, -138.68),
+            position: Vec3::new(40.0, 21.875, -136.367),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-40.0, 21.875, -138.68),
+            position: Vec3::new(-40.0, 21.875, -136.367),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, 47.125, -51.0),
+            position: Vec3::new(0.0, 47.125, -41.9756),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, -47.125, -51.0),
+            position: Vec3::new(0.0, -47.125, -40.9608),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -2339,11 +2719,11 @@ pub(crate) static DEPOT: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(61.2, 0.0, 191.0),
+            position: Vec3::new(60.8548, 0.0, 191.0),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-61.2, 0.0, 191.0),
+            position: Vec3::new(-60.8548, 0.0, 191.0),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -2374,58 +2754,84 @@ pub(crate) static DEPOT: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-49.0, 12.5, -143.05),
-            Vec3::new(49.0, 20.0, -130.7),
+            Vec3::new(49.0, 20.0, -129.163),
         ),
         LocalAabb::new(
             Vec3::new(-49.0, -20.0, -143.05),
-            Vec3::new(49.0, -12.5, -130.7),
+            Vec3::new(49.0, -12.5, -127.818),
         ),
         LocalAabb::new(
             Vec3::new(-48.0, 12.5, -130.7),
-            Vec3::new(48.0, 26.25, -109.8),
+            Vec3::new(48.0, 26.25, -106.1149),
         ),
         LocalAabb::new(
             Vec3::new(-48.0, -26.25, -130.7),
-            Vec3::new(48.0, -12.5, -109.8),
+            Vec3::new(48.0, -12.5, -104.8565),
         ),
-        LocalAabb::new(Vec3::new(-44.0, 12.5, -109.8), Vec3::new(44.0, 35.0, -87.0)),
+        LocalAabb::new(
+            Vec3::new(-44.0, 12.5, -109.8),
+            Vec3::new(44.0, 35.0, -80.6817),
+        ),
         LocalAabb::new(
             Vec3::new(-44.0, -35.0, -109.8),
-            Vec3::new(44.0, -12.5, -87.0),
+            Vec3::new(44.0, -12.5, -79.5178),
         ),
-        LocalAabb::new(Vec3::new(-41.0, 12.5, -87.0), Vec3::new(41.0, 41.25, -64.0)),
+        LocalAabb::new(
+            Vec3::new(-41.0, 12.5, -87.0),
+            Vec3::new(41.0, 41.25, -56.2905),
+        ),
         LocalAabb::new(
             Vec3::new(-41.0, -41.25, -87.0),
-            Vec3::new(41.0, -12.5, -64.0),
+            Vec3::new(41.0, -12.5, -55.2219),
         ),
-        LocalAabb::new(Vec3::new(-41.0, -15.0, -68.0), Vec3::new(41.0, 15.0, -64.0)),
-        LocalAabb::new(Vec3::new(37.0, 15.0, -64.0), Vec3::new(41.5, 41.25, -40.0)),
         LocalAabb::new(
-            Vec3::new(37.0, -41.25, -64.0),
-            Vec3::new(41.5, -15.0, -40.0),
+            Vec3::new(-41.0, -15.0, -68.0),
+            Vec3::new(41.0, 15.0, -63.2367),
+        ),
+        LocalAabb::new(
+            Vec3::new(37.0, 15.0, -64.0),
+            Vec3::new(41.5, 41.25, -33.0077),
+        ),
+        LocalAabb::new(
+            Vec3::new(37.0, -41.25, -63.2367),
+            Vec3::new(41.5, -15.0, -32.0385),
         ),
         LocalAabb::new(
             Vec3::new(-41.5, 15.0, -64.0),
-            Vec3::new(-37.0, 41.25, -40.0),
+            Vec3::new(-37.0, 41.25, -33.0077),
         ),
         LocalAabb::new(
-            Vec3::new(-41.5, -41.25, -64.0),
-            Vec3::new(-37.0, -15.0, -40.0),
+            Vec3::new(-41.5, -41.25, -63.2367),
+            Vec3::new(-37.0, -15.0, -32.0385),
         ),
         LocalAabb::new(
-            Vec3::new(-37.0, -41.25, -64.0),
-            Vec3::new(37.0, 41.25, -40.0),
+            Vec3::new(-37.0, -41.25, -56.2905),
+            Vec3::new(37.0, 41.25, -32.0385),
         ),
         LocalAabb::new(
-            Vec3::new(-41.5, -41.25, -40.0),
-            Vec3::new(41.5, 41.25, -36.0),
+            Vec3::new(-39.0, -41.25, -33.0077),
+            Vec3::new(39.0, 41.25, -28.1746),
         ),
-        LocalAabb::new(Vec3::new(-37.0, -37.5, -36.0), Vec3::new(37.0, 37.5, -30.0)),
         LocalAabb::new(
-            Vec3::new(-28.0, -26.25, -30.0),
-            Vec3::new(28.0, 26.25, -24.0),
+            Vec3::new(39.0, -33.75, -35.0846),
+            Vec3::new(41.5, 33.75, -32.1657),
         ),
-        LocalAabb::new(Vec3::new(-16.0, -15.0, -24.0), Vec3::new(16.0, 15.0, -18.0)),
+        LocalAabb::new(
+            Vec3::new(-41.5, -33.75, -35.0846),
+            Vec3::new(-39.0, 33.75, -32.1657),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.0, -37.5, -30.1479),
+            Vec3::new(37.0, 37.5, -23.3728),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.0, -26.25, -27.2828),
+            Vec3::new(28.0, 26.25, -20.4651),
+        ),
+        LocalAabb::new(
+            Vec3::new(-16.0, -15.0, -24.0),
+            Vec3::new(16.0, 15.0, -17.3728),
+        ),
         LocalAabb::new(Vec3::new(-9.0, -9.0, -18.0), Vec3::new(9.0, 9.0, 165.0)),
         LocalAabb::new(Vec3::new(-12.5, -12.5, -15.5), Vec3::new(12.5, 12.5, 9.5)),
         LocalAabb::new(Vec3::new(-12.5, -12.5, 14.5), Vec3::new(12.5, 12.5, 39.5)),
@@ -2433,44 +2839,87 @@ pub(crate) static DEPOT: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(-12.5, -12.5, 74.5), Vec3::new(12.5, 12.5, 99.5)),
         LocalAabb::new(Vec3::new(-12.5, -12.5, 104.5), Vec3::new(12.5, 12.5, 129.5)),
         LocalAabb::new(Vec3::new(-12.5, -12.5, 134.5), Vec3::new(12.5, 12.5, 159.5)),
-        LocalAabb::new(Vec3::new(-13.0, -13.0, 10.8), Vec3::new(13.0, 13.0, 13.2)),
-        LocalAabb::new(Vec3::new(-13.0, -13.0, 40.8), Vec3::new(13.0, 13.0, 43.2)),
-        LocalAabb::new(Vec3::new(-13.0, -13.0, 70.8), Vec3::new(13.0, 13.0, 73.2)),
-        LocalAabb::new(Vec3::new(-13.0, -13.0, 100.8), Vec3::new(13.0, 13.0, 103.2)),
-        LocalAabb::new(Vec3::new(-13.0, -13.0, 130.8), Vec3::new(13.0, 13.0, 133.2)),
+        LocalAabb::new(Vec3::new(-13.0, -13.0, 10.8), Vec3::new(13.0, 13.0, 13.307)),
+        LocalAabb::new(
+            Vec3::new(-13.0, -13.0, 40.8),
+            Vec3::new(13.0, 13.0, 43.2892),
+        ),
+        LocalAabb::new(
+            Vec3::new(-13.0, -13.0, 70.8),
+            Vec3::new(13.0, 13.0, 73.2715),
+        ),
+        LocalAabb::new(
+            Vec3::new(-13.0, -13.0, 100.8),
+            Vec3::new(13.0, 13.0, 103.2537),
+        ),
+        LocalAabb::new(
+            Vec3::new(-13.0, -13.0, 130.8),
+            Vec3::new(13.0, 13.0, 133.236),
+        ),
         LocalAabb::new(Vec3::new(-20.0, -12.5, 165.0), Vec3::new(20.0, 12.5, 178.0)),
-        LocalAabb::new(Vec3::new(-34.0, -17.5, 178.0), Vec3::new(34.0, 17.5, 188.0)),
-        LocalAabb::new(Vec3::new(-60.0, -20.0, 188.0), Vec3::new(60.0, 20.0, 194.0)),
         LocalAabb::new(
-            Vec3::new(-12.0, 41.25, -62.0),
-            Vec3::new(12.0, 46.875, -40.0),
+            Vec3::new(-34.0, -16.6307, 178.0119),
+            Vec3::new(34.0, 16.6307, 188.029),
         ),
         LocalAabb::new(
-            Vec3::new(-12.0, -46.875, -62.0),
-            Vec3::new(12.0, -41.25, -40.0),
+            Vec3::new(-60.0, -17.8722, 188.0133),
+            Vec3::new(60.0, 17.8722, 194.0),
         ),
         LocalAabb::new(
-            Vec3::new(36.0, 18.125, -138.3),
-            Vec3::new(44.0, 25.625, -121.2),
+            Vec3::new(-12.0, 41.25, -54.3503),
+            Vec3::new(12.0, 46.875, -31.45),
         ),
         LocalAabb::new(
-            Vec3::new(36.0, -25.625, -138.3),
-            Vec3::new(44.0, -18.125, -121.2),
+            Vec3::new(-12.0, -46.875, -53.2899),
+            Vec3::new(12.0, -41.25, -30.4808),
         ),
         LocalAabb::new(
-            Vec3::new(-44.0, 18.125, -138.3),
-            Vec3::new(-36.0, 25.625, -121.2),
+            Vec3::new(36.0, 18.125, -137.4643),
+            Vec3::new(44.0, 21.75, -119.0551),
         ),
         LocalAabb::new(
-            Vec3::new(-44.0, -25.625, -138.3),
-            Vec3::new(-36.0, -18.125, -121.2),
+            Vec3::new(36.0, -21.75, -136.0879),
+            Vec3::new(44.0, -18.125, -117.7496),
         ),
-        LocalAabb::new(Vec3::new(39.0, 32.5, -81.3), Vec3::new(66.0, 37.5, -66.0)),
-        LocalAabb::new(Vec3::new(39.0, -37.5, -81.3), Vec3::new(66.0, -32.5, -66.0)),
-        LocalAabb::new(Vec3::new(-66.0, 32.5, -81.3), Vec3::new(-39.0, 37.5, -66.0)),
+        LocalAabb::new(
+            Vec3::new(-44.0, 18.125, -137.4643),
+            Vec3::new(-36.0, 21.75, -119.0551),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.0, -21.75, -136.0879),
+            Vec3::new(-36.0, -18.125, -117.7496),
+        ),
+        LocalAabb::new(
+            Vec3::new(36.0, 21.75, -136.0388),
+            Vec3::new(44.0, 25.625, -117.6097),
+        ),
+        LocalAabb::new(
+            Vec3::new(36.0, -25.625, -134.6624),
+            Vec3::new(44.0, -21.75, -116.3041),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.0, 21.75, -136.0388),
+            Vec3::new(-36.0, 25.625, -117.6097),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.0, -25.625, -134.6624),
+            Vec3::new(-36.0, -21.75, -116.3041),
+        ),
+        LocalAabb::new(
+            Vec3::new(39.0, 32.5, -81.3),
+            Vec3::new(66.0, 37.5, -59.3846),
+        ),
+        LocalAabb::new(
+            Vec3::new(39.0, -37.5, -81.3),
+            Vec3::new(66.0, -32.5, -58.3077),
+        ),
+        LocalAabb::new(
+            Vec3::new(-66.0, 32.5, -81.3),
+            Vec3::new(-39.0, 37.5, -59.3846),
+        ),
         LocalAabb::new(
             Vec3::new(-66.0, -37.5, -81.3),
-            Vec3::new(-39.0, -32.5, -66.0),
+            Vec3::new(-39.0, -32.5, -58.3077),
         ),
         LocalAabb::new(Vec3::new(9.0, -6.25, 164.0), Vec3::new(30.0, 6.25, 188.0)),
         LocalAabb::new(Vec3::new(-30.0, -6.25, 164.0), Vec3::new(-9.0, 6.25, 188.0)),
@@ -2491,51 +2940,51 @@ pub(crate) static DEPOT: StationSpec = StationSpec {
         ),
         LocalAabb::new(Vec3::new(37.0, -12.5, -144.0), Vec3::new(51.0, 16.0, -68.0)),
         LocalAabb::new(
-            Vec3::new(39.0, 31.5, -76.0),
+            Vec3::new(39.0, 31.5, -110.0),
             Vec3::new(129.1333, 38.5, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(129.1333, 32.1667, -66.0),
+            Vec3::new(129.1333, 32.1667, -88.6667),
             Vec3::new(219.2667, 37.8333, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(219.2667, 32.8333, -56.0),
+            Vec3::new(219.2667, 32.8333, -67.3333),
             Vec3::new(309.4, 37.1667, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(-129.1333, 31.5, -76.0),
+            Vec3::new(-129.1333, 31.5, -110.0),
             Vec3::new(-39.0, 38.5, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(-219.2667, 32.1667, -66.0),
+            Vec3::new(-219.2667, 32.1667, -88.6667),
             Vec3::new(-129.1333, 37.8333, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(-309.4, 32.8333, -56.0),
+            Vec3::new(-309.4, 32.8333, -67.3333),
             Vec3::new(-219.2667, 37.1667, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(39.0, -38.5, -76.0),
+            Vec3::new(39.0, -38.5, -110.0),
             Vec3::new(129.1333, -31.5, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(129.1333, -37.8333, -66.0),
+            Vec3::new(129.1333, -37.8333, -88.6667),
             Vec3::new(219.2667, -32.1667, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(219.2667, -37.1667, -56.0),
+            Vec3::new(219.2667, -37.1667, -67.3333),
             Vec3::new(309.4, -32.8333, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(-129.1333, -38.5, -76.0),
+            Vec3::new(-129.1333, -38.5, -110.0),
             Vec3::new(-39.0, -31.5, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(-219.2667, -37.8333, -66.0),
+            Vec3::new(-219.2667, -37.8333, -88.6667),
             Vec3::new(-129.1333, -32.1667, -30.0),
         ),
         LocalAabb::new(
-            Vec3::new(-309.4, -37.1667, -56.0),
+            Vec3::new(-309.4, -37.1667, -67.3333),
             Vec3::new(-219.2667, -32.8333, -30.0),
         ),
         LocalAabb::new(Vec3::new(-80.5, -3.5, 194.0), Vec3::new(-76.5, 3.5, 314.0)),
@@ -2741,11 +3190,11 @@ pub(crate) static HABITAT: StationSpec = StationSpec {
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(299.0, 1.9, -14.75),
+            position: Vec3::new(299.0, 1.9, -15.6),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-345.8, -1.885, -14.636),
+            position: Vec3::new(-345.8, -1.885, -15.356),
         },
     ],
     emitters: &[
@@ -2903,6 +3352,10 @@ pub(crate) static HABITAT: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-30.0, -78.75, -95.05),
+            Vec3::new(30.0, -67.375, -69.4),
+        ),
+        LocalAabb::new(
+            Vec3::new(-30.0, -67.375, -95.05),
             Vec3::new(30.0, -58.75, -69.4),
         ),
         LocalAabb::new(
@@ -3197,25 +3650,25 @@ pub(crate) static HABITAT: StationSpec = StationSpec {
             Vec3::new(-37.0, 53.5, -20.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -50.0, -96.0), Vec3::new(51.0, 53.5, -20.0)),
-        LocalAabb::new(Vec3::new(52.0, -3.5, -52.0), Vec3::new(138.6667, 3.5, -6.0)),
+        LocalAabb::new(Vec3::new(52.0, -3.5, -86.0), Vec3::new(138.6667, 3.5, -6.0)),
         LocalAabb::new(
-            Vec3::new(138.6667, -2.8333, -42.0),
+            Vec3::new(138.6667, -2.8333, -64.6667),
             Vec3::new(225.3333, 2.8333, -6.0),
         ),
         LocalAabb::new(
-            Vec3::new(225.3333, -2.1667, -32.0),
+            Vec3::new(225.3333, -2.1667, -43.3333),
             Vec3::new(312.0, 2.1667, -6.0),
         ),
         LocalAabb::new(
-            Vec3::new(-154.2667, -3.5, -52.0),
+            Vec3::new(-154.2667, -3.5, -86.0),
             Vec3::new(-52.0, 3.5, -6.0),
         ),
         LocalAabb::new(
-            Vec3::new(-256.5333, -2.8333, -42.0),
+            Vec3::new(-256.5333, -2.8333, -64.6667),
             Vec3::new(-154.2667, 2.8333, -6.0),
         ),
         LocalAabb::new(
-            Vec3::new(-358.8, -2.1667, -32.0),
+            Vec3::new(-358.8, -2.1667, -43.3333),
             Vec3::new(-256.5333, 2.1667, -6.0),
         ),
         LocalAabb::new(
@@ -3439,11 +3892,11 @@ pub(crate) static GUARD: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Large,
-            position: Vec3::new(-78.0, 97.875, -43.6),
+            position: Vec3::new(-78.0, 97.875, -34.4),
         },
         TurretMount {
             size: ModuleSize::Large,
-            position: Vec3::new(78.0, 97.875, -43.6),
+            position: Vec3::new(78.0, 97.875, -34.4),
         },
         TurretMount {
             size: ModuleSize::Medium,
@@ -3455,11 +3908,11 @@ pub(crate) static GUARD: StationSpec = StationSpec {
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(316.0, 1.895, 11.286),
+            position: Vec3::new(316.0, 1.895, 10.476),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-316.0, 1.895, 11.286),
+            position: Vec3::new(-316.0, 1.895, 10.476),
         },
         TurretMount {
             size: ModuleSize::Small,
@@ -3471,19 +3924,19 @@ pub(crate) static GUARD: StationSpec = StationSpec {
         },
         TurretMount {
             size: ModuleSize::Large,
-            position: Vec3::new(0.0, -125.375, -4.0),
+            position: Vec3::new(0.0, -125.375, 3.219),
         },
         TurretMount {
             size: ModuleSize::Large,
-            position: Vec3::new(0.0, -80.75, -66.4),
+            position: Vec3::new(0.0, -80.75, -58.0499),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(-42.0, -85.375, -22.0),
+            position: Vec3::new(-42.0, -85.375, -16.8183),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(42.0, -85.375, -22.0),
+            position: Vec3::new(42.0, -85.375, -16.8183),
         },
         TurretMount {
             size: ModuleSize::Medium,
@@ -3495,15 +3948,15 @@ pub(crate) static GUARD: StationSpec = StationSpec {
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(316.0, -1.895, 11.286),
+            position: Vec3::new(316.0, -1.895, 10.476),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-316.0, -1.895, 11.286),
+            position: Vec3::new(-316.0, -1.895, 10.476),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-285.0, -119.391, 11.318),
+            position: Vec3::new(-285.0, -119.391, 10.545),
         },
         TurretMount {
             size: ModuleSize::Small,
@@ -3528,39 +3981,39 @@ pub(crate) static GUARD: StationSpec = StationSpec {
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-58.7, 61.25, -16.0),
+            position: Vec3::new(-58.7, 61.25, -14.9958),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(58.7, 61.25, -16.0),
+            position: Vec3::new(58.7, 61.25, -14.9958),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-56.2, -57.5, 8.0),
+            position: Vec3::new(-56.2, -57.5, 8.4648),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(56.2, -57.5, 8.0),
+            position: Vec3::new(56.2, -57.5, 8.4648),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-22.0, 94.0, -11.0),
+            position: Vec3::new(-22.0, 94.0, -6.3225),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(22.0, 94.0, -11.0),
+            position: Vec3::new(22.0, 94.0, -6.3225),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, 115.25, 10.0),
+            position: Vec3::new(0.0, 115.25, 13.4789),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-26.0, -82.75, 8.0),
+            position: Vec3::new(-26.0, -82.75, 10.0296),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(26.0, -82.75, 8.0),
+            position: Vec3::new(26.0, -82.75, 10.0296),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -3619,50 +4072,68 @@ pub(crate) static GUARD: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-52.0, 50.0, -111.05),
-            Vec3::new(-51.0, 64.375, -98.7),
+            Vec3::new(-51.0, 64.375, -94.7574),
         ),
         LocalAabb::new(
             Vec3::new(51.0, 50.0, -111.05),
-            Vec3::new(52.0, 64.375, -98.7),
+            Vec3::new(52.0, 64.375, -94.7574),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 53.5, -111.05),
-            Vec3::new(51.0, 64.375, -98.7),
+            Vec3::new(51.0, 64.375, -94.7574),
         ),
         LocalAabb::new(
             Vec3::new(-54.0, 50.0, -98.7),
-            Vec3::new(-51.0, 68.75, -85.4),
+            Vec3::new(-51.0, 68.75, -80.4427),
         ),
-        LocalAabb::new(Vec3::new(51.0, 50.0, -98.7), Vec3::new(54.0, 68.75, -85.4)),
-        LocalAabb::new(Vec3::new(-51.0, 53.5, -98.7), Vec3::new(51.0, 68.75, -85.4)),
-        LocalAabb::new(Vec3::new(-55.5, 50.0, -85.4), Vec3::new(-51.0, 77.5, -34.0)),
-        LocalAabb::new(Vec3::new(51.0, 50.0, -85.4), Vec3::new(55.5, 77.5, -34.0)),
-        LocalAabb::new(Vec3::new(-51.0, 53.5, -85.4), Vec3::new(51.0, 77.5, -34.0)),
+        LocalAabb::new(
+            Vec3::new(51.0, 50.0, -98.7),
+            Vec3::new(54.0, 68.75, -80.4427),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 53.5, -98.7),
+            Vec3::new(51.0, 68.75, -80.4427),
+        ),
+        LocalAabb::new(
+            Vec3::new(-55.5, 50.0, -85.4),
+            Vec3::new(-51.0, 77.5, -29.6732),
+        ),
+        LocalAabb::new(
+            Vec3::new(51.0, 50.0, -85.4),
+            Vec3::new(55.5, 77.5, -29.6732),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 53.5, -85.4),
+            Vec3::new(51.0, 77.5, -29.6732),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 50.0, -32.0),
+            Vec3::new(51.0, 53.5, -29.6732),
+        ),
         LocalAabb::new(
             Vec3::new(-52.0, -63.125, -111.05),
-            Vec3::new(52.0, -50.0, -98.7),
+            Vec3::new(52.0, -50.0, -93.9417),
         ),
         LocalAabb::new(
             Vec3::new(-54.0, -67.5, -98.7),
-            Vec3::new(54.0, -50.0, -85.4),
+            Vec3::new(54.0, -50.0, -79.7113),
         ),
         LocalAabb::new(
             Vec3::new(-55.5, -75.0, -85.4),
-            Vec3::new(55.5, -50.0, -34.0),
+            Vec3::new(55.5, -50.0, -29.493),
         ),
         LocalAabb::new(
-            Vec3::new(-56.0, -80.0, -34.0),
-            Vec3::new(-51.0, 83.75, -18.0),
+            Vec3::new(-56.0, -80.0, -28.5915),
+            Vec3::new(56.0, 83.75, -13.9099),
         ),
-        LocalAabb::new(Vec3::new(51.0, -80.0, -34.0), Vec3::new(56.0, 83.75, -18.0)),
         LocalAabb::new(
-            Vec3::new(-51.0, -80.0, -34.0),
-            Vec3::new(51.0, -50.0, -18.0),
+            Vec3::new(-56.0, -82.5, -13.6056),
+            Vec3::new(56.0, 87.5, 20.9577),
         ),
-        LocalAabb::new(Vec3::new(-51.0, 53.5, -34.0), Vec3::new(51.0, 83.75, -18.0)),
-        LocalAabb::new(Vec3::new(-51.0, -50.0, -32.0), Vec3::new(51.0, 53.5, -18.0)),
-        LocalAabb::new(Vec3::new(-56.0, -82.5, -18.0), Vec3::new(56.0, 87.5, 20.0)),
-        LocalAabb::new(Vec3::new(-54.5, -80.0, 20.0), Vec3::new(54.5, 85.0, 30.0)),
+        LocalAabb::new(
+            Vec3::new(-54.5, -80.0, 20.8451),
+            Vec3::new(54.5, 85.0, 30.0),
+        ),
         LocalAabb::new(
             Vec3::new(51.0, -50.0, -111.05),
             Vec3::new(55.5, 50.0, -34.0),
@@ -3673,121 +4144,148 @@ pub(crate) static GUARD: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-50.0, 53.75, -113.4),
-            Vec3::new(50.0, 59.0, -111.05),
+            Vec3::new(50.0, 59.0, -108.8647),
         ),
         LocalAabb::new(
             Vec3::new(-50.0, -55.75, -113.4),
-            Vec3::new(50.0, -50.5, -111.05),
+            Vec3::new(50.0, -50.5, -108.7654),
         ),
         LocalAabb::new(
             Vec3::new(51.6, -63.75, -113.5),
-            Vec3::new(57.6, 65.0, -96.8),
+            Vec3::new(57.6, 65.0, -91.8887),
         ),
         LocalAabb::new(
             Vec3::new(-57.6, -63.75, -113.5),
-            Vec3::new(-51.6, 65.0, -96.8),
+            Vec3::new(-51.6, 65.0, -91.8887),
         ),
-        LocalAabb::new(Vec3::new(51.6, -68.75, -96.8), Vec3::new(57.6, 70.0, -66.4)),
         LocalAabb::new(
-            Vec3::new(-57.6, -68.75, -96.8),
-            Vec3::new(-51.6, 70.0, -66.4),
+            Vec3::new(51.6, -68.75, -90.9065),
+            Vec3::new(57.6, 70.0, -61.3085),
         ),
-        LocalAabb::new(Vec3::new(54.0, 51.25, -39.8), Vec3::new(57.5, 71.25, -30.0)),
+        LocalAabb::new(
+            Vec3::new(-57.6, -68.75, -90.9065),
+            Vec3::new(-51.6, 70.0, -61.3085),
+        ),
+        LocalAabb::new(Vec3::new(54.0, 51.25, -39.8), Vec3::new(57.5, 71.25, -27.0)),
         LocalAabb::new(
             Vec3::new(-57.5, 51.25, -39.8),
-            Vec3::new(-54.0, 71.25, -30.0),
+            Vec3::new(-54.0, 71.25, -27.0),
         ),
-        LocalAabb::new(Vec3::new(55.0, 45.0, -30.0), Vec3::new(58.5, 73.75, 6.0)),
-        LocalAabb::new(Vec3::new(-58.5, 45.0, -30.0), Vec3::new(-55.0, 73.75, 6.0)),
+        LocalAabb::new(Vec3::new(55.0, 45.0, -30.0), Vec3::new(58.5, 73.75, 7.369)),
+        LocalAabb::new(
+            Vec3::new(-58.5, 45.0, -30.0),
+            Vec3::new(-55.0, 73.75, 7.369),
+        ),
         LocalAabb::new(Vec3::new(56.0, -30.0, -32.0), Vec3::new(58.4, 30.0, 20.0)),
         LocalAabb::new(Vec3::new(-58.4, -30.0, -32.0), Vec3::new(-56.0, 30.0, 20.0)),
-        LocalAabb::new(Vec3::new(-31.0, 87.5, -18.0), Vec3::new(31.0, 93.75, 18.0)),
-        LocalAabb::new(Vec3::new(-8.0, 93.75, -11.0), Vec3::new(8.0, 103.75, -5.0)),
-        LocalAabb::new(Vec3::new(-10.0, 93.75, -5.0), Vec3::new(10.0, 115.0, 16.0)),
         LocalAabb::new(
-            Vec3::new(-43.6, 84.1125, -22.3),
-            Vec3::new(-29.2, 93.5875, -8.1),
+            Vec3::new(-31.0, 87.5, -13.4028),
+            Vec3::new(31.0, 93.75, 19.3606),
         ),
         LocalAabb::new(
-            Vec3::new(-54.0, 84.8375, -28.5),
-            Vec3::new(-39.6, 94.3125, -14.3),
+            Vec3::new(-8.0, 93.75, -6.3514),
+            Vec3::new(8.0, 103.75, -0.0458),
         ),
         LocalAabb::new(
-            Vec3::new(-64.4, 85.5625, -34.7),
-            Vec3::new(-50.0, 95.0375, -20.5),
+            Vec3::new(-10.0, 93.75, -1.0317),
+            Vec3::new(10.0, 115.0, 18.4254),
         ),
         LocalAabb::new(
-            Vec3::new(-74.8, 86.2875, -45.31),
-            Vec3::new(-60.4, 95.7625, -26.7),
+            Vec3::new(-43.6, 84.1125, -17.79),
+            Vec3::new(-29.2, 93.5875, -3.7977),
         ),
         LocalAabb::new(
-            Vec3::new(-43.6, 84.1125, 8.1),
-            Vec3::new(-29.2, 93.5875, 22.3),
+            Vec3::new(-54.0, 84.8375, -23.3359),
+            Vec3::new(-39.6, 94.3125, -9.2071),
         ),
         LocalAabb::new(
-            Vec3::new(-54.0, 84.8375, 14.3),
-            Vec3::new(-39.6, 94.3125, 28.5),
+            Vec3::new(-64.4, 85.5625, -28.8565),
+            Vec3::new(-50.0, 95.0375, -14.5911),
         ),
         LocalAabb::new(
-            Vec3::new(-64.4, 85.5625, 20.5),
+            Vec3::new(-74.8, 86.2875, -38.3544),
+            Vec3::new(-60.4, 95.7625, -19.9499),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.6, 84.1125, 9.9885),
+            Vec3::new(-29.2, 93.5875, 23.1695),
+        ),
+        LocalAabb::new(
+            Vec3::new(-54.0, 84.8375, 15.6859),
+            Vec3::new(-39.6, 94.3125, 28.6724),
+        ),
+        LocalAabb::new(
+            Vec3::new(-64.4, 85.5625, 21.358),
             Vec3::new(-50.0, 95.0375, 34.7),
         ),
         LocalAabb::new(
-            Vec3::new(-74.8, 86.2875, 26.7),
+            Vec3::new(-74.8, 86.2875, 27.0048),
             Vec3::new(-60.4, 95.7625, 40.9),
         ),
         LocalAabb::new(
-            Vec3::new(29.2, 84.1125, -22.3),
-            Vec3::new(43.6, 93.5875, -8.1),
+            Vec3::new(29.2, 84.1125, -17.79),
+            Vec3::new(43.6, 93.5875, -3.7977),
         ),
         LocalAabb::new(
-            Vec3::new(39.6, 84.8375, -28.5),
-            Vec3::new(54.0, 94.3125, -14.3),
+            Vec3::new(39.6, 84.8375, -23.3359),
+            Vec3::new(54.0, 94.3125, -9.2071),
         ),
         LocalAabb::new(
-            Vec3::new(50.0, 85.5625, -34.7),
-            Vec3::new(64.4, 95.0375, -20.5),
+            Vec3::new(50.0, 85.5625, -28.8565),
+            Vec3::new(64.4, 95.0375, -14.5911),
         ),
         LocalAabb::new(
-            Vec3::new(60.4, 86.2875, -45.31),
-            Vec3::new(74.8, 95.7625, -26.7),
+            Vec3::new(60.4, 86.2875, -38.3544),
+            Vec3::new(74.8, 95.7625, -19.9499),
         ),
         LocalAabb::new(
-            Vec3::new(29.2, 84.1125, 8.1),
-            Vec3::new(43.6, 93.5875, 22.3),
+            Vec3::new(29.2, 84.1125, 9.9885),
+            Vec3::new(43.6, 93.5875, 23.1695),
         ),
         LocalAabb::new(
-            Vec3::new(39.6, 84.8375, 14.3),
-            Vec3::new(54.0, 94.3125, 28.5),
+            Vec3::new(39.6, 84.8375, 15.6859),
+            Vec3::new(54.0, 94.3125, 28.6724),
         ),
         LocalAabb::new(
-            Vec3::new(50.0, 85.5625, 20.5),
+            Vec3::new(50.0, 85.5625, 21.358),
             Vec3::new(64.4, 95.0375, 34.7),
         ),
         LocalAabb::new(
-            Vec3::new(60.4, 86.2875, 26.7),
+            Vec3::new(60.4, 86.2875, 27.0048),
             Vec3::new(74.8, 95.7625, 40.9),
         ),
         LocalAabb::new(
-            Vec3::new(-88.5, 85.0, -63.55),
-            Vec3::new(-67.5, 97.5, -29.5),
+            Vec3::new(-88.5, 85.0, -55.2491),
+            Vec3::new(-67.5, 97.5, -22.1254),
         ),
-        LocalAabb::new(Vec3::new(-88.5, 85.0, 29.5), Vec3::new(-67.5, 97.5, 50.5)),
-        LocalAabb::new(Vec3::new(67.5, 85.0, -63.55), Vec3::new(88.5, 97.5, -29.5)),
-        LocalAabb::new(Vec3::new(67.5, 85.0, 29.5), Vec3::new(88.5, 97.5, 50.5)),
         LocalAabb::new(
-            Vec3::new(-12.0, -125.0, -22.0),
-            Vec3::new(12.0, -82.5, 16.0),
+            Vec3::new(-88.5, 85.0, 29.5444),
+            Vec3::new(-67.5, 97.5, 50.5),
         ),
-        LocalAabb::new(Vec3::new(-9.0, -107.5, -30.0), Vec3::new(9.0, -82.5, -22.0)),
         LocalAabb::new(
-            Vec3::new(-10.0, -80.0, -83.5),
-            Vec3::new(10.0, -71.25, -49.3),
+            Vec3::new(67.5, 85.0, -55.2491),
+            Vec3::new(88.5, 97.5, -22.1254),
         ),
-        LocalAabb::new(Vec3::new(35.5, -85.0, -28.5), Vec3::new(48.5, -80.0, -15.5)),
+        LocalAabb::new(Vec3::new(67.5, 85.0, 29.5444), Vec3::new(88.5, 97.5, 50.5)),
         LocalAabb::new(
-            Vec3::new(-48.5, -85.0, -28.5),
-            Vec3::new(-35.5, -80.0, -15.5),
+            Vec3::new(-12.0, -125.0, -17.2394),
+            Vec3::new(12.0, -82.5, 18.9577),
+        ),
+        LocalAabb::new(
+            Vec3::new(-9.0, -107.5, -24.507),
+            Vec3::new(9.0, -82.5, -13.5775),
+        ),
+        LocalAabb::new(
+            Vec3::new(-10.0, -80.0, -76.706),
+            Vec3::new(10.0, -71.25, -42.5986),
+        ),
+        LocalAabb::new(
+            Vec3::new(35.5, -85.0, -23.5563),
+            Vec3::new(48.5, -80.0, -11.0141),
+        ),
+        LocalAabb::new(
+            Vec3::new(-48.5, -85.0, -23.5563),
+            Vec3::new(-35.5, -80.0, -11.0141),
         ),
         LocalAabb::new(Vec3::new(39.0, -70.0, 30.0), Vec3::new(55.0, 72.5, 78.0)),
         LocalAabb::new(Vec3::new(-55.0, -70.0, 30.0), Vec3::new(-39.0, 72.5, 78.0)),
@@ -3817,34 +4315,34 @@ pub(crate) static GUARD: StationSpec = StationSpec {
             Vec3::new(-37.0, 53.5, -36.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -50.0, -112.0), Vec3::new(51.0, 53.5, -36.0)),
-        LocalAabb::new(Vec3::new(56.0, -3.5, -26.0), Vec3::new(147.0, 3.5, 20.0)),
+        LocalAabb::new(Vec3::new(56.0, -3.5, -60.0), Vec3::new(147.0, 3.5, 20.0)),
         LocalAabb::new(
-            Vec3::new(147.0, -2.8333, -16.0),
+            Vec3::new(147.0, -2.8333, -38.6667),
             Vec3::new(238.0, 2.8333, 20.0),
         ),
         LocalAabb::new(
-            Vec3::new(238.0, -2.1667, -6.0),
+            Vec3::new(238.0, -2.1667, -17.3333),
             Vec3::new(329.0, 2.1667, 20.0),
         ),
-        LocalAabb::new(Vec3::new(-147.0, -3.5, -26.0), Vec3::new(-56.0, 3.5, 20.0)),
+        LocalAabb::new(Vec3::new(-147.0, -3.5, -60.0), Vec3::new(-56.0, 3.5, 20.0)),
         LocalAabb::new(
-            Vec3::new(-238.0, -2.8333, -16.0),
+            Vec3::new(-238.0, -2.8333, -38.6667),
             Vec3::new(-147.0, 2.8333, 20.0),
         ),
         LocalAabb::new(
-            Vec3::new(-329.0, -2.1667, -6.0),
+            Vec3::new(-329.0, -2.1667, -17.3333),
             Vec3::new(-238.0, 2.1667, 20.0),
         ),
         LocalAabb::new(
-            Vec3::new(-107.3333, -121.0, -26.0),
+            Vec3::new(-107.3333, -121.0, -60.0),
             Vec3::new(-12.0, -114.0, 20.0),
         ),
         LocalAabb::new(
-            Vec3::new(-202.6667, -120.3333, -16.0),
+            Vec3::new(-202.6667, -120.3333, -38.6667),
             Vec3::new(-107.3333, -114.6667, 20.0),
         ),
         LocalAabb::new(
-            Vec3::new(-298.0, -119.6667, -6.0),
+            Vec3::new(-298.0, -119.6667, -17.3333),
             Vec3::new(-202.6667, -115.3333, 20.0),
         ),
         LocalAabb::new(Vec3::new(-35.5, -3.5, 30.0), Vec3::new(-31.5, 3.5, 90.0)),
@@ -4038,96 +4536,96 @@ pub(crate) static HEADQUARTERS: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Large,
-            position: Vec3::new(0.0, 160.375, -21.0),
+            position: Vec3::new(0.0, 160.375, -5.1792),
         },
         TurretMount {
             size: ModuleSize::Large,
-            position: Vec3::new(0.0, -102.875, -16.0),
+            position: Vec3::new(0.0, -102.875, -8.1235),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(-32.0, 62.875, -63.6),
+            position: Vec3::new(-32.0, 62.875, -58.4554),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(-32.0, -62.875, -63.6),
+            position: Vec3::new(-32.0, -62.875, -57.6323),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(32.0, 62.875, -63.6),
+            position: Vec3::new(32.0, 62.875, -58.4554),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(32.0, -62.875, -63.6),
+            position: Vec3::new(32.0, -62.875, -57.6323),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-32.0, 62.875, 9.0),
+            position: Vec3::new(-31.6964, 54.506, 9.8136),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-32.0, -62.875, 9.0),
+            position: Vec3::new(-31.6964, -54.506, 10.0245),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(32.0, 62.875, 9.0),
+            position: Vec3::new(31.6964, 54.506, 9.8136),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(32.0, -62.875, 9.0),
+            position: Vec3::new(31.6964, -54.506, 10.0245),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(324.85, 1.891, -21.638),
+            position: Vec3::new(324.85, 1.891, -22.412),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(324.85, -1.891, -21.638),
+            position: Vec3::new(324.85, -1.891, -22.412),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-324.85, 1.891, -21.638),
+            position: Vec3::new(-324.85, 1.891, -22.412),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-324.85, -1.891, -21.638),
+            position: Vec3::new(-324.85, -1.891, -22.412),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(-36.0, -41.625, -131.24),
+            position: Vec3::new(-36.0, -41.625, -129.5976),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-36.0, 41.625, -131.24),
+            position: Vec3::new(-36.0, 41.625, -130.9911),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(36.0, -41.625, -131.24),
+            position: Vec3::new(36.0, -41.625, -129.5976),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(36.0, 41.625, -131.24),
+            position: Vec3::new(36.0, 41.625, -130.9911),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-20.0, -56.5, 60.2),
+            position: Vec3::new(-20.0, -39.75, 60.2),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(-20.0, 56.5, 60.2),
+            position: Vec3::new(-20.0, 39.75, 60.2),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(20.0, -56.5, 60.2),
+            position: Vec3::new(20.0, -39.75, 60.2),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(20.0, 56.5, 60.2),
+            position: Vec3::new(20.0, 39.75, 60.2),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(-52.7, -40.0, -75.0),
+            position: Vec3::new(-52.7, -40.0, -74.3434),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -4135,7 +4633,7 @@ pub(crate) static HEADQUARTERS: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(52.7, -40.0, -75.0),
+            position: Vec3::new(52.7, -40.0, -74.3434),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -4151,35 +4649,35 @@ pub(crate) static HEADQUARTERS: StationSpec = StationSpec {
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-36.0, -62.75, -30.0),
+            position: Vec3::new(-36.0, -62.75, -26.106),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-36.0, 62.75, -30.0),
+            position: Vec3::new(-36.0, 62.75, -26.6458),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(36.0, -62.75, -30.0),
+            position: Vec3::new(36.0, -62.75, -26.106),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(36.0, 62.75, -30.0),
+            position: Vec3::new(36.0, 62.75, -26.6458),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-13.0, 160.25, -13.0),
+            position: Vec3::new(-13.0, 160.25, 0.5054),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(13.0, 160.25, -13.0),
+            position: Vec3::new(13.0, 160.25, 0.5054),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-13.0, -102.75, -10.0),
+            position: Vec3::new(-13.0, -102.75, -3.0819),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(13.0, -102.75, -10.0),
+            position: Vec3::new(13.0, -102.75, -3.0819),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -4210,35 +4708,47 @@ pub(crate) static HEADQUARTERS: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-52.2, 37.5, -130.86),
-            Vec3::new(-51.0, 42.25, -113.0),
+            Vec3::new(-51.0, 42.25, -112.5572),
         ),
         LocalAabb::new(
             Vec3::new(51.0, 37.5, -130.86),
-            Vec3::new(52.2, 42.25, -113.0),
+            Vec3::new(52.2, 42.25, -112.5572),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 41.0, -130.86),
-            Vec3::new(51.0, 42.25, -113.0),
+            Vec3::new(51.0, 42.25, -112.5572),
         ),
         LocalAabb::new(
-            Vec3::new(-52.2, -42.25, -130.86),
-            Vec3::new(52.2, -37.5, -113.0),
+            Vec3::new(-52.2, -42.25, -129.3703),
+            Vec3::new(52.2, -41.25, -111.3175),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.2, -41.25, -130.86),
+            Vec3::new(52.2, -37.5, -111.6717),
         ),
         LocalAabb::new(
             Vec3::new(-47.8, 41.0, -130.86),
-            Vec3::new(47.8, 46.75, -113.0),
+            Vec3::new(47.8, 46.75, -110.9633),
         ),
         LocalAabb::new(
-            Vec3::new(-47.8, -46.75, -130.86),
-            Vec3::new(47.8, -37.5, -113.0),
+            Vec3::new(-47.8, -46.75, -129.3703),
+            Vec3::new(47.8, -41.25, -109.7235),
+        ),
+        LocalAabb::new(
+            Vec3::new(-47.8, -41.25, -130.86),
+            Vec3::new(47.8, -37.5, -111.6717),
         ),
         LocalAabb::new(
             Vec3::new(-44.1, 41.0, -130.86),
-            Vec3::new(44.1, 51.25, -113.0),
+            Vec3::new(44.1, 51.25, -109.3693),
         ),
         LocalAabb::new(
-            Vec3::new(-44.1, -51.25, -130.86),
-            Vec3::new(44.1, -37.5, -113.0),
+            Vec3::new(-44.1, -51.25, -129.3703),
+            Vec3::new(44.1, -41.25, -108.1295),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.1, -41.25, -130.86),
+            Vec3::new(44.1, -37.5, -111.6717),
         ),
         LocalAabb::new(
             Vec3::new(-52.2, -37.5, -130.86),
@@ -4250,179 +4760,329 @@ pub(crate) static HEADQUARTERS: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-52.5, 37.5, -113.0),
-            Vec3::new(-51.0, 47.0, -82.6),
+            Vec3::new(-51.0, 47.0, -80.9142),
         ),
-        LocalAabb::new(Vec3::new(51.0, 37.5, -113.0), Vec3::new(52.5, 47.0, -82.6)),
-        LocalAabb::new(Vec3::new(-51.0, 41.0, -113.0), Vec3::new(51.0, 47.0, -82.6)),
+        LocalAabb::new(
+            Vec3::new(51.0, 37.5, -113.0),
+            Vec3::new(52.5, 47.0, -80.9142),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 41.0, -113.0),
+            Vec3::new(51.0, 47.0, -80.9142),
+        ),
         LocalAabb::new(
             Vec3::new(-52.5, -47.0, -113.0),
-            Vec3::new(52.5, -37.5, -82.6),
+            Vec3::new(52.5, -37.5, -79.9308),
         ),
         LocalAabb::new(
             Vec3::new(-46.6, 41.0, -113.0),
-            Vec3::new(46.6, 52.875, -82.6),
+            Vec3::new(46.6, 52.875, -79.2636),
         ),
         LocalAabb::new(
             Vec3::new(-46.6, -52.875, -113.0),
-            Vec3::new(46.6, -37.5, -82.6),
+            Vec3::new(46.6, -37.5, -78.2802),
         ),
         LocalAabb::new(
             Vec3::new(-41.9, 41.0, -113.0),
-            Vec3::new(41.9, 58.75, -82.6),
+            Vec3::new(41.9, 58.75, -77.6129),
         ),
         LocalAabb::new(
             Vec3::new(-41.9, -58.75, -113.0),
-            Vec3::new(41.9, -37.5, -82.6),
+            Vec3::new(41.9, -37.5, -76.6295),
         ),
         LocalAabb::new(
             Vec3::new(-52.5, -37.5, -113.0),
             Vec3::new(-51.0, 37.5, -82.6),
         ),
         LocalAabb::new(Vec3::new(51.0, -37.5, -113.0), Vec3::new(52.5, 37.5, -82.6)),
-        LocalAabb::new(Vec3::new(-52.5, 37.5, -82.6), Vec3::new(-51.0, 49.5, -52.0)),
-        LocalAabb::new(Vec3::new(51.0, 37.5, -82.6), Vec3::new(52.5, 49.5, -52.0)),
-        LocalAabb::new(Vec3::new(-51.0, 41.0, -82.6), Vec3::new(51.0, 49.5, -52.0)),
+        LocalAabb::new(
+            Vec3::new(-52.5, 37.5, -82.6),
+            Vec3::new(-51.0, 49.5, -50.2386),
+        ),
+        LocalAabb::new(
+            Vec3::new(51.0, 37.5, -82.6),
+            Vec3::new(52.5, 49.5, -50.2386),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 41.0, -82.6),
+            Vec3::new(51.0, 49.5, -50.2386),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 37.5, -52.0),
+            Vec3::new(51.0, 41.0, -50.2386),
+        ),
         LocalAabb::new(
             Vec3::new(-52.5, -49.5, -82.6),
-            Vec3::new(52.5, -37.5, -52.0),
+            Vec3::new(52.5, -37.5, -49.5133),
         ),
-        LocalAabb::new(Vec3::new(-46.0, 41.0, -82.6), Vec3::new(46.0, 56.0, -52.0)),
+        LocalAabb::new(
+            Vec3::new(-46.0, 41.0, -82.6),
+            Vec3::new(46.0, 56.0, -48.8916),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.0, 37.5, -52.0),
+            Vec3::new(46.0, 41.0, -48.8916),
+        ),
         LocalAabb::new(
             Vec3::new(-46.0, -56.0, -82.6),
-            Vec3::new(46.0, -37.5, -52.0),
+            Vec3::new(46.0, -37.5, -48.1663),
         ),
-        LocalAabb::new(Vec3::new(-40.8, 41.0, -82.6), Vec3::new(40.8, 62.5, -52.0)),
+        LocalAabb::new(
+            Vec3::new(-40.8, 41.0, -82.6),
+            Vec3::new(40.8, 62.5, -47.5446),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.8, 37.5, -52.0),
+            Vec3::new(40.8, 41.0, -47.5446),
+        ),
         LocalAabb::new(
             Vec3::new(-40.8, -62.5, -82.6),
-            Vec3::new(40.8, -37.5, -52.0),
+            Vec3::new(40.8, -37.5, -46.8193),
         ),
         LocalAabb::new(
             Vec3::new(-52.5, -37.5, -82.6),
             Vec3::new(-51.0, 37.5, -52.0),
         ),
         LocalAabb::new(Vec3::new(51.0, -37.5, -82.6), Vec3::new(52.5, 37.5, -52.0)),
-        LocalAabb::new(Vec3::new(-52.5, -49.5, -52.0), Vec3::new(52.5, 49.5, -12.0)),
-        LocalAabb::new(Vec3::new(-46.0, -56.0, -52.0), Vec3::new(46.0, 56.0, -12.0)),
-        LocalAabb::new(Vec3::new(-40.8, -62.5, -52.0), Vec3::new(40.8, 62.5, -12.0)),
-        LocalAabb::new(Vec3::new(-49.8, -49.5, -12.0), Vec3::new(49.8, 49.5, 16.0)),
-        LocalAabb::new(Vec3::new(-43.2, -56.0, -12.0), Vec3::new(43.2, 56.0, 16.0)),
-        LocalAabb::new(Vec3::new(-38.0, -62.5, -12.0), Vec3::new(38.0, 62.5, 16.0)),
-        LocalAabb::new(Vec3::new(-42.5, -50.0, 16.0), Vec3::new(42.5, 50.0, 34.0)),
-        LocalAabb::new(Vec3::new(-37.5, -55.0, 16.0), Vec3::new(37.5, 55.0, 34.0)),
-        LocalAabb::new(Vec3::new(-33.5, -60.0, 16.0), Vec3::new(33.5, 60.0, 34.0)),
-        LocalAabb::new(Vec3::new(-36.0, 52.8125, 34.0), Vec3::new(36.0, 60.0, 60.0)),
         LocalAabb::new(
-            Vec3::new(-36.0, -60.0, 34.0),
-            Vec3::new(36.0, -52.8125, 60.0),
+            Vec3::new(-52.5, -49.5, -50.2386),
+            Vec3::new(52.5, 49.5, -10.6699),
         ),
         LocalAabb::new(
-            Vec3::new(30.0, -52.8125, 34.0),
-            Vec3::new(39.5, 52.8125, 60.0),
+            Vec3::new(-46.0, -56.0, -48.8916),
+            Vec3::new(46.0, 56.0, -9.9494),
         ),
         LocalAabb::new(
-            Vec3::new(-39.5, -52.8125, 34.0),
-            Vec3::new(-30.0, 52.8125, 60.0),
-        ),
-        LocalAabb::new(Vec3::new(-21.8, 62.5, -33.2), Vec3::new(21.8, 82.5, 1.2)),
-        LocalAabb::new(Vec3::new(-15.4, 62.5, -39.5), Vec3::new(15.4, 82.5, 7.5)),
-        LocalAabb::new(Vec3::new(-16.8, 82.5, -28.4), Vec3::new(16.8, 102.5, -3.6)),
-        LocalAabb::new(Vec3::new(-11.7, 82.5, -33.5), Vec3::new(11.7, 102.5, 1.5)),
-        LocalAabb::new(
-            Vec3::new(-19.0, 102.5, -29.4),
-            Vec3::new(19.0, 111.25, -2.6),
-        ),
-        LocalAabb::new(Vec3::new(-13.4, 102.5, -35.0), Vec3::new(13.4, 111.25, 3.0)),
-        LocalAabb::new(Vec3::new(-23.0, 111.25, -32.4), Vec3::new(23.0, 125.0, 0.4)),
-        LocalAabb::new(Vec3::new(-16.4, 111.25, -39.0), Vec3::new(16.4, 125.0, 7.0)),
-        LocalAabb::new(
-            Vec3::new(-18.2, 125.0, -29.0),
-            Vec3::new(18.2, 131.25, -3.0),
-        ),
-        LocalAabb::new(Vec3::new(-13.0, 125.0, -34.2), Vec3::new(13.0, 131.25, 2.2)),
-        LocalAabb::new(
-            Vec3::new(-12.0, 131.25, -24.5),
-            Vec3::new(12.0, 146.25, -7.5),
-        ),
-        LocalAabb::new(Vec3::new(-8.5, 131.25, -28.0), Vec3::new(8.5, 146.25, -4.0)),
-        LocalAabb::new(
-            Vec3::new(-13.8, 146.25, -25.7),
-            Vec3::new(13.8, 153.75, -6.3),
-        ),
-        LocalAabb::new(Vec3::new(-9.7, 146.25, -29.8), Vec3::new(9.7, 153.75, -2.2)),
-        LocalAabb::new(
-            Vec3::new(-17.0, 153.75, -28.1),
-            Vec3::new(17.0, 160.0, -3.9),
-        ),
-        LocalAabb::new(Vec3::new(-12.1, 153.75, -33.0), Vec3::new(12.1, 160.0, 1.0)),
-        LocalAabb::new(
-            Vec3::new(-16.0, -102.5, -27.4),
-            Vec3::new(16.0, -95.0, -4.6),
-        ),
-        LocalAabb::new(Vec3::new(-11.4, -102.5, -32.0), Vec3::new(11.4, -95.0, 0.0)),
-        LocalAabb::new(
-            Vec3::new(-13.5, -95.0, -25.7),
-            Vec3::new(13.5, -88.75, -6.3),
-        ),
-        LocalAabb::new(Vec3::new(-9.7, -95.0, -29.5), Vec3::new(9.7, -88.75, -2.5)),
-        LocalAabb::new(
-            Vec3::new(-12.5, -88.75, -25.8),
-            Vec3::new(12.5, -77.5, -6.2),
-        ),
-        LocalAabb::new(Vec3::new(-8.8, -88.75, -29.5), Vec3::new(8.8, -77.5, -2.5)),
-        LocalAabb::new(Vec3::new(-19.5, -77.5, -32.9), Vec3::new(19.5, -62.5, 0.9)),
-        LocalAabb::new(Vec3::new(-13.9, -77.5, -38.5), Vec3::new(13.9, -62.5, 6.5)),
-        LocalAabb::new(Vec3::new(-37.0, 62.5, -17.6), Vec3::new(-22.0, 75.0, -14.4)),
-        LocalAabb::new(Vec3::new(-29.0, 75.0, -17.6), Vec3::new(-17.0, 87.5, -14.4)),
-        LocalAabb::new(
-            Vec3::new(-32.0, -71.25, -17.4),
-            Vec3::new(-21.0, -62.5, -14.6),
+            Vec3::new(-40.8, -62.5, -47.5446),
+            Vec3::new(40.8, 62.5, -9.2289),
         ),
         LocalAabb::new(
-            Vec3::new(-24.0, -80.0, -17.4),
-            Vec3::new(-15.0, -71.25, -14.6),
-        ),
-        LocalAabb::new(Vec3::new(22.0, 62.5, -17.6), Vec3::new(37.0, 75.0, -14.4)),
-        LocalAabb::new(Vec3::new(17.0, 75.0, -17.6), Vec3::new(29.0, 87.5, -14.4)),
-        LocalAabb::new(
-            Vec3::new(21.0, -71.25, -17.4),
-            Vec3::new(32.0, -62.5, -14.6),
+            Vec3::new(-50.7, -49.5, -11.0578),
+            Vec3::new(50.7, 49.5, 6.5116),
         ),
         LocalAabb::new(
-            Vec3::new(15.0, -80.0, -17.4),
-            Vec3::new(24.0, -71.25, -14.6),
+            Vec3::new(-44.2, -56.0, -10.3373),
+            Vec3::new(44.2, 56.0, 6.8771),
         ),
-        LocalAabb::new(Vec3::new(-1.6, 62.5, 7.0), Vec3::new(1.6, 75.0, 21.0)),
-        LocalAabb::new(Vec3::new(-1.6, 75.0, 2.0), Vec3::new(1.6, 87.5, 13.0)),
         LocalAabb::new(
-            Vec3::new(52.5, -33.75, -57.9),
+            Vec3::new(-39.0, -62.5, -9.6169),
+            Vec3::new(39.0, 62.5, 7.2426),
+        ),
+        LocalAabb::new(
+            Vec3::new(-45.0833, -45.0833, 6.2755),
+            Vec3::new(45.0833, 45.0833, 16.1921),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.6667, -50.5, 6.641),
+            Vec3::new(39.6667, 50.5, 16.3935),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.3333, -55.9167, 7.0064),
+            Vec3::new(35.3333, 55.9167, 16.5948),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.0714, -42.2857, 16.0558),
+            Vec3::new(39.0714, 42.2857, 34.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.5, -45.8571, 16.2107),
+            Vec3::new(35.5, 45.8571, 34.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-32.6429, -49.4286, 16.3656),
+            Vec3::new(32.6429, 49.4286, 34.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-33.25, 37.9062, 34.0),
+            Vec3::new(33.25, 41.5, 60.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-33.25, -41.5, 34.0),
+            Vec3::new(33.25, -37.9062, 60.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(30.0, -37.9062, 34.0),
+            Vec3::new(35.0, 37.9062, 60.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.0, -37.9062, 34.0),
+            Vec3::new(-30.0, 37.9062, 60.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-21.8, 58.1738, -29.7186),
+            Vec3::new(21.8, 82.5, 3.9649),
+        ),
+        LocalAabb::new(
+            Vec3::new(-15.4, 55.2113, -35.6922),
+            Vec3::new(15.4, 82.5, 9.4489),
+        ),
+        LocalAabb::new(
+            Vec3::new(-16.8, 79.3833, -22.16),
+            Vec3::new(16.8, 102.5, 1.5948),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.7, 75.7708, -26.75),
+            Vec3::new(11.7, 102.5, 5.6121),
+        ),
+        LocalAabb::new(
+            Vec3::new(-19.0, 97.3893, -20.0046),
+            Vec3::new(19.0, 111.25, 3.0952),
+        ),
+        LocalAabb::new(
+            Vec3::new(-13.4, 92.0893, -24.7747),
+            Vec3::new(13.4, 111.25, 7.3843),
+        ),
+        LocalAabb::new(
+            Vec3::new(-23.0, 102.425, -21.16),
+            Vec3::new(23.0, 125.0, 6.3751),
+        ),
+        LocalAabb::new(
+            Vec3::new(-16.4, 95.4911, -26.6428),
+            Vec3::new(16.4, 125.0, 11.28),
+        ),
+        LocalAabb::new(
+            Vec3::new(-18.2, 118.9286, -16.2482),
+            Vec3::new(18.2, 131.25, 4.4719),
+        ),
+        LocalAabb::new(
+            Vec3::new(-13.0, 112.6143, -20.3957),
+            Vec3::new(13.0, 131.25, 8.1083),
+        ),
+        LocalAabb::new(
+            Vec3::new(-12.0, 130.6057, -11.778),
+            Vec3::new(12.0, 146.25, 2.9516),
+        ),
+        LocalAabb::new(
+            Vec3::new(-8.5, 126.0952, -14.5169),
+            Vec3::new(8.5, 146.25, 5.0999),
+        ),
+        LocalAabb::new(
+            Vec3::new(-13.8, 143.7557, -10.5592),
+            Vec3::new(13.8, 153.75, 4.392),
+        ),
+        LocalAabb::new(
+            Vec3::new(-9.7, 137.7399, -13.6194),
+            Vec3::new(9.7, 153.75, 6.8476),
+        ),
+        LocalAabb::new(
+            Vec3::new(-17.0, 147.3682, -11.2283),
+            Vec3::new(17.0, 160.0, 6.357),
+        ),
+        LocalAabb::new(
+            Vec3::new(-12.1, 139.7411, -14.797),
+            Vec3::new(12.1, 160.0, 9.2954),
+        ),
+        LocalAabb::new(
+            Vec3::new(-16.0, -102.5, -18.8928),
+            Vec3::new(16.0, -92.0857, 1.1465),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.4, -102.5, -22.8554),
+            Vec3::new(11.4, -88.1429, 4.705),
+        ),
+        LocalAabb::new(
+            Vec3::new(-13.5, -95.0, -18.3274),
+            Vec3::new(13.5, -87.4193, -0.8578),
+        ),
+        LocalAabb::new(
+            Vec3::new(-9.7, -95.0, -21.6581),
+            Vec3::new(9.7, -84.4449, 2.1426),
+        ),
+        LocalAabb::new(
+            Vec3::new(-12.5, -88.75, -20.0361),
+            Vec3::new(12.5, -76.3321, -1.372),
+        ),
+        LocalAabb::new(
+            Vec3::new(-8.8, -88.75, -23.3795),
+            Vec3::new(8.8, -73.9315, 1.6289),
+        ),
+        LocalAabb::new(
+            Vec3::new(-19.5, -77.5, -28.8699),
+            Vec3::new(19.5, -58.3149, 3.6298),
+        ),
+        LocalAabb::new(
+            Vec3::new(-13.9, -77.5, -34.1325),
+            Vec3::new(13.9, -55.6815, 8.5272),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.0, 62.5, -14.9267),
+            Vec3::new(-22.0, 75.0, -10.4347),
+        ),
+        LocalAabb::new(
+            Vec3::new(-29.0, 75.0, -13.3725),
+            Vec3::new(-17.0, 87.5, -8.9769),
+        ),
+        LocalAabb::new(
+            Vec3::new(-32.0, -71.25, -14.3036),
+            Vec3::new(-21.0, -62.5, -10.6476),
+        ),
+        LocalAabb::new(
+            Vec3::new(-24.0, -80.0, -13.2199),
+            Vec3::new(-15.0, -71.25, -9.6229),
+        ),
+        LocalAabb::new(
+            Vec3::new(22.0, 62.5, -14.9267),
+            Vec3::new(37.0, 75.0, -10.4347),
+        ),
+        LocalAabb::new(
+            Vec3::new(17.0, 75.0, -13.3725),
+            Vec3::new(29.0, 87.5, -8.9769),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.0, -71.25, -14.3036),
+            Vec3::new(32.0, -62.5, -10.6476),
+        ),
+        LocalAabb::new(
+            Vec3::new(15.0, -80.0, -13.2199),
+            Vec3::new(24.0, -71.25, -9.6229),
+        ),
+        LocalAabb::new(
+            Vec3::new(-1.6, 48.8631, 7.9399),
+            Vec3::new(1.6, 65.7143, 21.5027),
+        ),
+        LocalAabb::new(
+            Vec3::new(-1.6, 62.0, 4.1443),
+            Vec3::new(1.6, 79.8214, 14.537),
+        ),
+        LocalAabb::new(
+            Vec3::new(52.5, -33.75, -122.5),
             Vec3::new(61.3, 33.75, -14.0),
         ),
         LocalAabb::new(
-            Vec3::new(61.3, -22.9875, -55.88),
+            Vec3::new(61.3, -22.9875, -117.769),
             Vec3::new(69.0, 22.9875, -14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-61.3, -33.75, -57.9),
+            Vec3::new(-61.3, -33.75, -122.5),
             Vec3::new(-52.5, 33.75, -14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-69.0, -22.9875, -55.88),
+            Vec3::new(-69.0, -22.9875, -117.769),
             Vec3::new(-61.3, 22.9875, -14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-10.0, 62.5, -82.6),
-            Vec3::new(10.0, 76.875, -50.0),
-        ),
-        LocalAabb::new(Vec3::new(-8.2, 77.25, -39.0), Vec3::new(8.2, 99.75, -34.0)),
-        LocalAabb::new(Vec3::new(-4.0, 160.0, -8.5), Vec3::new(4.0, 177.5, -0.5)),
-        LocalAabb::new(Vec3::new(-1.8, 177.5, -6.3), Vec3::new(1.8, 210.0, -2.7)),
-        LocalAabb::new(
-            Vec3::new(-270.9, -45.0, -17.9),
-            Vec3::new(-269.1, 47.5, -16.1),
+            Vec3::new(-10.0, 62.5, -76.5593),
+            Vec3::new(10.0, 76.875, -42.7386),
         ),
         LocalAabb::new(
-            Vec3::new(269.1, -45.0, -17.9),
-            Vec3::new(270.9, 47.5, -16.1),
+            Vec3::new(-8.2, 77.25, -32.6235),
+            Vec3::new(8.2, 99.75, -24.3735),
+        ),
+        LocalAabb::new(
+            Vec3::new(-4.0, 147.7679, 3.6867),
+            Vec3::new(4.0, 177.5, 9.7008),
+        ),
+        LocalAabb::new(
+            Vec3::new(-1.8, 167.7518, 6.6517),
+            Vec3::new(1.8, 206.2155, 11.2019),
+        ),
+        LocalAabb::new(
+            Vec3::new(-270.9, -45.0, -17.0871),
+            Vec3::new(-269.1, 47.5, -15.1946),
+        ),
+        LocalAabb::new(
+            Vec3::new(269.1, -45.0, -17.0871),
+            Vec3::new(270.9, 47.5, -15.1946),
         ),
         LocalAabb::new(
             Vec3::new(-37.0, -37.5, -132.0),
@@ -4441,27 +5101,27 @@ pub(crate) static HEADQUARTERS: StationSpec = StationSpec {
         ),
         LocalAabb::new(Vec3::new(37.0, -37.5, -132.0), Vec3::new(51.0, 41.0, -56.0)),
         LocalAabb::new(
-            Vec3::new(52.5, -3.5, -58.0),
+            Vec3::new(52.5, -3.5, -92.0),
             Vec3::new(147.6167, 3.5, -12.0),
         ),
         LocalAabb::new(
-            Vec3::new(147.6167, -2.8333, -48.6667),
+            Vec3::new(147.6167, -2.8333, -71.3333),
             Vec3::new(242.7333, 2.8333, -12.0),
         ),
         LocalAabb::new(
-            Vec3::new(242.7333, -2.1667, -39.3333),
+            Vec3::new(242.7333, -2.1667, -50.6667),
             Vec3::new(337.85, 2.1667, -12.0),
         ),
         LocalAabb::new(
-            Vec3::new(-147.6167, -3.5, -58.0),
+            Vec3::new(-147.6167, -3.5, -92.0),
             Vec3::new(-52.5, 3.5, -12.0),
         ),
         LocalAabb::new(
-            Vec3::new(-242.7333, -2.8333, -48.6667),
+            Vec3::new(-242.7333, -2.8333, -71.3333),
             Vec3::new(-147.6167, 2.8333, -12.0),
         ),
         LocalAabb::new(
-            Vec3::new(-337.85, -2.1667, -39.3333),
+            Vec3::new(-337.85, -2.1667, -50.6667),
             Vec3::new(-242.7333, 2.1667, -12.0),
         ),
         LocalAabb::new(Vec3::new(-35.5, -3.5, 34.0), Vec3::new(-31.5, 3.5, 94.0)),
@@ -4599,60 +5259,60 @@ pub(crate) static FARM: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(298.8, 34.397, -0.728),
+            position: Vec3::new(298.8, 34.397, -1.553),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-298.8, 34.397, -0.728),
+            position: Vec3::new(-298.8, 34.397, -1.553),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, -34.0, -88.0),
+            position: Vec3::new(0.0, -34.0, -85.2658),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, -61.625, 22.0),
+            position: Vec3::new(0.0, -60.2812, 22.8932),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(36.0, 31.0, -125.24),
+            position: Vec3::new(44.0, 26.0, -127.7),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-36.0, 31.0, -125.24),
+            position: Vec3::new(-44.0, 26.0, -127.7),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(38.0, 35.25, -101.3),
+            position: Vec3::new(38.0, 35.25, -99.0221),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-38.0, 35.25, -101.3),
+            position: Vec3::new(-38.0, 35.25, -99.0221),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(21.0, 35.25, -4.0),
+            position: Vec3::new(21.0, 35.25, -3.3848),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-21.0, 35.25, -4.0),
+            position: Vec3::new(-21.0, 35.25, -3.3848),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(36.0, -33.625, -99.4),
+            position: Vec3::new(36.0, -33.625, -96.5308),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-36.0, -33.625, -99.4),
+            position: Vec3::new(-36.0, -33.625, -96.5308),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(40.0, -61.5, 22.0),
+            position: Vec3::new(40.0, -60.1875, 22.8908),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-40.0, -61.5, 22.0),
+            position: Vec3::new(-40.0, -60.1875, 22.8908),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -4715,15 +5375,19 @@ pub(crate) static FARM: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-48.0, 28.5, -125.05),
-            Vec3::new(48.0, 35.0, -46.0),
+            Vec3::new(48.0, 35.0, -44.7165),
+        ),
+        LocalAabb::new(
+            Vec3::new(-48.0, 25.0, -46.0),
+            Vec3::new(48.0, 28.5, -44.7165),
         ),
         LocalAabb::new(
             Vec3::new(-48.0, -33.25, -125.05),
-            Vec3::new(48.0, -25.0, -76.6),
+            Vec3::new(48.0, -25.0, -74.3318),
         ),
         LocalAabb::new(
             Vec3::new(-48.0, -35.0, -76.6),
-            Vec3::new(48.0, -25.0, -46.0),
+            Vec3::new(48.0, -25.0, -44.0253),
         ),
         LocalAabb::new(
             Vec3::new(51.0, -25.0, -125.05),
@@ -4733,49 +5397,87 @@ pub(crate) static FARM: StationSpec = StationSpec {
             Vec3::new(-52.5, -25.0, -125.05),
             Vec3::new(-51.0, 25.0, -46.0),
         ),
-        LocalAabb::new(Vec3::new(-44.0, -28.75, -46.0), Vec3::new(44.0, 27.5, 8.0)),
-        LocalAabb::new(Vec3::new(-36.0, 27.5, -46.0), Vec3::new(36.0, 35.0, 8.0)),
-        LocalAabb::new(Vec3::new(-36.0, -37.5, -46.0), Vec3::new(36.0, -28.75, 8.0)),
-        LocalAabb::new(Vec3::new(-39.0, -35.0, 8.0), Vec3::new(39.0, 30.0, 28.0)),
-        LocalAabb::new(Vec3::new(-30.0, 30.0, 8.0), Vec3::new(30.0, 35.0, 28.0)),
-        LocalAabb::new(Vec3::new(-33.0, -40.0, 8.0), Vec3::new(33.0, -35.0, 32.0)),
-        LocalAabb::new(Vec3::new(-33.0, -35.0, 28.0), Vec3::new(33.0, 28.75, 32.0)),
-        LocalAabb::new(Vec3::new(36.0, 25.0, -40.0), Vec3::new(45.0, 37.5, 8.0)),
-        LocalAabb::new(Vec3::new(-45.0, 25.0, -40.0), Vec3::new(-36.0, 37.5, 8.0)),
-        LocalAabb::new(Vec3::new(-40.0, -56.25, 4.0), Vec3::new(40.0, -40.0, 13.0)),
-        LocalAabb::new(Vec3::new(-60.2, -61.25, 13.0), Vec3::new(60.2, -40.0, 32.0)),
         LocalAabb::new(
-            Vec3::new(11.0, -53.125, -43.0),
-            Vec3::new(31.0, -37.5, -3.0),
+            Vec3::new(-44.0, -28.75, -46.0),
+            Vec3::new(44.0, 27.5, 8.2278),
+        ),
+        LocalAabb::new(Vec3::new(-36.0, 27.5, -46.0), Vec3::new(36.0, 35.0, 8.3949)),
+        LocalAabb::new(
+            Vec3::new(-36.0, -37.5, -45.2595),
+            Vec3::new(36.0, -28.75, 8.7595),
         ),
         LocalAabb::new(
-            Vec3::new(-31.0, -53.125, -43.0),
-            Vec3::new(-11.0, -37.5, -3.0),
+            Vec3::new(-39.0, -35.0, 8.0911),
+            Vec3::new(39.0, 30.0, 28.1013),
+        ),
+        LocalAabb::new(
+            Vec3::new(-30.0, 30.0, 8.0911),
+            Vec3::new(30.0, 35.0, 28.0658),
+        ),
+        LocalAabb::new(
+            Vec3::new(-33.0, -40.0, 8.6076),
+            Vec3::new(33.0, -35.0, 32.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-33.0, -35.0, 28.0025),
+            Vec3::new(33.0, 28.75, 32.0),
+        ),
+        LocalAabb::new(Vec3::new(36.0, 25.0, -40.0), Vec3::new(45.0, 37.5, 7.9605)),
+        LocalAabb::new(
+            Vec3::new(-45.0, 25.0, -40.0),
+            Vec3::new(-36.0, 37.5, 7.9605),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.0, -56.25, 5.0633),
+            Vec3::new(40.0, -40.0, 14.5032),
+        ),
+        LocalAabb::new(
+            Vec3::new(-60.2, -61.125, 13.7215),
+            Vec3::new(60.2, -40.0, 18.3528),
+        ),
+        LocalAabb::new(
+            Vec3::new(-60.2, -60.625, 17.5696),
+            Vec3::new(60.2, -40.0, 21.9782),
+        ),
+        LocalAabb::new(
+            Vec3::new(-60.2, -60.125, 21.4177),
+            Vec3::new(60.2, -40.0, 32.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(11.0, -53.125, -40.6266),
+            Vec3::new(31.0, -37.5, -0.5079),
+        ),
+        LocalAabb::new(
+            Vec3::new(-31.0, -53.125, -40.6266),
+            Vec3::new(-11.0, -37.5, -0.5079),
         ),
         LocalAabb::new(Vec3::new(-6.0, -2.5, 31.0), Vec3::new(6.0, 36.875, 43.0)),
         LocalAabb::new(Vec3::new(-6.0, -38.75, 41.0), Vec3::new(6.0, -2.5, 53.0)),
         LocalAabb::new(Vec3::new(-58.0, -40.5, 49.5), Vec3::new(58.0, -36.25, 55.5)),
         LocalAabb::new(
-            Vec3::new(-16.72, 35.0, -115.968),
-            Vec3::new(16.72, 51.0, -52.432),
+            Vec3::new(-16.72, 35.0, -113.5331),
+            Vec3::new(16.72, 51.0, -47.6226),
         ),
         LocalAabb::new(
-            Vec3::new(-11.78, 51.0, -106.582),
-            Vec3::new(11.78, 67.8125, -61.818),
+            Vec3::new(-11.78, 51.0, -98.6881),
+            Vec3::new(11.78, 67.8125, -52.4807),
         ),
         LocalAabb::new(
-            Vec3::new(-20.24, 35.0, -46.24),
-            Vec3::new(20.24, 54.0, -5.76),
+            Vec3::new(-20.24, 35.0, -44.9525),
+            Vec3::new(20.24, 54.0, -3.3223),
         ),
         LocalAabb::new(
-            Vec3::new(-14.26, 54.0, -40.26),
-            Vec3::new(14.26, 73.5625, -11.74),
+            Vec3::new(-14.26, 54.0, -35.5951),
+            Vec3::new(14.26, 73.5625, -6.75),
         ),
         LocalAabb::new(
-            Vec3::new(-14.08, 35.0, -1.08),
-            Vec3::new(14.08, 48.75, 27.08),
+            Vec3::new(-14.08, 35.0, -0.5356),
+            Vec3::new(14.08, 48.75, 27.3322),
         ),
-        LocalAabb::new(Vec3::new(-9.92, 48.75, 3.08), Vec3::new(9.92, 63.5, 22.92)),
+        LocalAabb::new(
+            Vec3::new(-9.92, 48.75, 4.5626),
+            Vec3::new(9.92, 63.5, 23.6791),
+        ),
         LocalAabb::new(
             Vec3::new(-37.0, -25.0, -126.0),
             Vec3::new(37.0, -21.5, -50.0),
@@ -4788,25 +5490,25 @@ pub(crate) static FARM: StationSpec = StationSpec {
             Vec3::new(-37.0, 28.5, -50.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -25.0, -126.0), Vec3::new(51.0, 28.5, -50.0)),
-        LocalAabb::new(Vec3::new(44.0, 29.0, -38.0), Vec3::new(133.2667, 36.0, 8.0)),
+        LocalAabb::new(Vec3::new(44.0, 29.0, -72.0), Vec3::new(133.2667, 36.0, 8.0)),
         LocalAabb::new(
-            Vec3::new(133.2667, 29.6667, -28.0),
+            Vec3::new(133.2667, 29.6667, -50.6667),
             Vec3::new(222.5333, 35.3333, 8.0),
         ),
         LocalAabb::new(
-            Vec3::new(222.5333, 30.3333, -18.0),
+            Vec3::new(222.5333, 30.3333, -29.3333),
             Vec3::new(311.8, 34.6667, 8.0),
         ),
         LocalAabb::new(
-            Vec3::new(-133.2667, 29.0, -38.0),
+            Vec3::new(-133.2667, 29.0, -72.0),
             Vec3::new(-44.0, 36.0, 8.0),
         ),
         LocalAabb::new(
-            Vec3::new(-222.5333, 29.6667, -28.0),
+            Vec3::new(-222.5333, 29.6667, -50.6667),
             Vec3::new(-133.2667, 35.3333, 8.0),
         ),
         LocalAabb::new(
-            Vec3::new(-311.8, 30.3333, -18.0),
+            Vec3::new(-311.8, 30.3333, -29.3333),
             Vec3::new(-222.5333, 34.6667, 8.0),
         ),
         LocalAabb::new(
@@ -4958,60 +5660,60 @@ pub(crate) static OUTFITTER: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, 62.875, 12.0),
+            position: Vec3::new(0.0, 57.8393, 13.9835),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, -67.875, -4.0),
+            position: Vec3::new(0.0, -67.875, -6.2028),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(312.5, 1.895, -18.714),
+            position: Vec3::new(312.5, 1.895, -19.524),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-312.5, 1.895, -18.714),
+            position: Vec3::new(-312.5, 1.895, -19.524),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(28.8, -52.875, 14.0),
+            position: Vec3::new(27.419, -49.6607, 15.5283),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-28.8, -52.875, 14.0),
+            position: Vec3::new(-27.419, -49.6607, 15.5283),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(40.0, 30.25, -105.24),
+            position: Vec3::new(40.0, 30.25, -104.5437),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(40.0, -28.0, -105.24),
+            position: Vec3::new(40.0, -28.0, -104.0464),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-40.0, 30.25, -105.24),
+            position: Vec3::new(-40.0, 30.25, -104.5437),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-40.0, -28.0, -105.24),
+            position: Vec3::new(-40.0, -28.0, -104.0464),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(30.4, 50.25, 2.0),
+            position: Vec3::new(29.6952, 49.2143, 3.9839),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-30.4, 50.25, 2.0),
+            position: Vec3::new(-29.6952, 49.2143, 3.9839),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(33.0, -52.75, -22.0),
+            position: Vec3::new(33.0, -52.75, -17.4662),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-33.0, -52.75, -22.0),
+            position: Vec3::new(-33.0, -52.75, -17.4662),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -5019,7 +5721,7 @@ pub(crate) static OUTFITTER: StationSpec = StationSpec {
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(52.7, -30.0, -24.0),
+            position: Vec3::new(52.7, -30.0, -23.1549),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -5027,23 +5729,23 @@ pub(crate) static OUTFITTER: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-52.7, -30.0, -24.0),
+            position: Vec3::new(-52.7, -30.0, -23.1549),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(51.85, 38.75, 3.0),
+            position: Vec3::new(48.7589, 38.75, 3.9528),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(51.85, 38.75, 20.0),
+            position: Vec3::new(42.9202, 38.75, 20.462),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-51.85, 38.75, 3.0),
+            position: Vec3::new(-48.7589, 38.75, 3.9528),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-51.85, 38.75, 20.0),
+            position: Vec3::new(-42.9202, 38.75, 20.462),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -5055,11 +5757,11 @@ pub(crate) static OUTFITTER: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(30.0, 28.75, 36.2),
+            position: Vec3::new(26.5, 28.75, 36.2),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(-30.0, 28.75, 36.2),
+            position: Vec3::new(-26.5, 28.75, 36.2),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
@@ -5098,35 +5800,55 @@ pub(crate) static OUTFITTER: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-52.5, 25.0, -104.86),
-            Vec3::new(-51.0, 29.875, -92.7),
+            Vec3::new(-51.0, 29.75, -92.2468),
         ),
         LocalAabb::new(
             Vec3::new(51.0, 25.0, -104.86),
-            Vec3::new(52.5, 29.875, -92.7),
+            Vec3::new(52.5, 29.75, -92.2468),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 28.5, -104.86),
-            Vec3::new(51.0, 29.875, -92.7),
+            Vec3::new(51.0, 29.75, -92.2468),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.5, 29.75, -104.364),
+            Vec3::new(52.5, 29.875, -92.2015),
         ),
         LocalAabb::new(
             Vec3::new(-52.5, -27.375, -104.86),
-            Vec3::new(52.5, -25.0, -92.7),
+            Vec3::new(52.5, -25.0, -91.839),
         ),
         LocalAabb::new(
             Vec3::new(-49.2, 28.5, -104.86),
-            Vec3::new(49.2, 33.125, -92.7),
+            Vec3::new(49.2, 29.75, -92.2468),
         ),
         LocalAabb::new(
-            Vec3::new(-49.2, -30.625, -104.86),
-            Vec3::new(49.2, -25.0, -92.7),
+            Vec3::new(-49.2, 29.75, -104.364),
+            Vec3::new(49.2, 33.125, -91.0233),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.2, -30.625, -103.868),
+            Vec3::new(49.2, -27.5, -90.6607),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.2, -27.5, -104.86),
+            Vec3::new(49.2, -25.0, -91.7937),
         ),
         LocalAabb::new(
             Vec3::new(-46.6, 28.5, -104.86),
-            Vec3::new(46.6, 36.375, -92.7),
+            Vec3::new(46.6, 29.75, -92.2468),
         ),
         LocalAabb::new(
-            Vec3::new(-46.6, -33.875, -104.86),
-            Vec3::new(46.6, -25.0, -92.7),
+            Vec3::new(-46.6, 29.75, -104.364),
+            Vec3::new(46.6, 36.375, -89.845),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.6, -33.875, -103.868),
+            Vec3::new(46.6, -27.5, -89.4825),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.6, -27.5, -104.86),
+            Vec3::new(46.6, -25.0, -91.7937),
         ),
         LocalAabb::new(
             Vec3::new(-52.5, -25.0, -104.86),
@@ -5138,70 +5860,121 @@ pub(crate) static OUTFITTER: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-52.5, 25.0, -92.7),
-            Vec3::new(-51.0, 33.25, -79.4),
+            Vec3::new(-51.0, 33.25, -77.8559),
         ),
-        LocalAabb::new(Vec3::new(51.0, 25.0, -92.7), Vec3::new(52.5, 33.25, -79.4)),
-        LocalAabb::new(Vec3::new(-51.0, 28.5, -92.7), Vec3::new(51.0, 33.25, -79.4)),
+        LocalAabb::new(
+            Vec3::new(51.0, 25.0, -92.7),
+            Vec3::new(52.5, 33.25, -77.8559),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 28.5, -92.7),
+            Vec3::new(51.0, 33.25, -77.8559),
+        ),
         LocalAabb::new(
             Vec3::new(-52.5, -30.75, -92.7),
-            Vec3::new(52.5, -25.0, -79.4),
+            Vec3::new(52.5, -25.0, -77.5308),
         ),
         LocalAabb::new(
             Vec3::new(-48.1, 28.5, -92.7),
-            Vec3::new(48.1, 37.625, -79.4),
+            Vec3::new(48.1, 37.625, -76.4337),
         ),
         LocalAabb::new(
             Vec3::new(-48.1, -35.125, -92.7),
-            Vec3::new(48.1, -25.0, -79.4),
+            Vec3::new(48.1, -25.0, -76.1087),
         ),
-        LocalAabb::new(Vec3::new(-44.6, 28.5, -92.7), Vec3::new(44.6, 42.0, -79.4)),
+        LocalAabb::new(
+            Vec3::new(-44.6, 28.5, -92.7),
+            Vec3::new(44.6, 42.0, -75.0115),
+        ),
         LocalAabb::new(
             Vec3::new(-44.6, -39.5, -92.7),
-            Vec3::new(44.6, -25.0, -79.4),
+            Vec3::new(44.6, -25.0, -74.6865),
         ),
         LocalAabb::new(
             Vec3::new(-52.5, -25.0, -92.7),
             Vec3::new(-51.0, 25.0, -79.4),
         ),
         LocalAabb::new(Vec3::new(51.0, -25.0, -92.7), Vec3::new(52.5, 25.0, -79.4)),
-        LocalAabb::new(Vec3::new(-52.5, 25.0, -79.4), Vec3::new(-51.0, 36.5, -49.0)),
-        LocalAabb::new(Vec3::new(51.0, 25.0, -79.4), Vec3::new(52.5, 36.5, -49.0)),
-        LocalAabb::new(Vec3::new(-51.0, 28.5, -79.4), Vec3::new(51.0, 36.5, -49.0)),
+        LocalAabb::new(
+            Vec3::new(-52.5, 25.0, -79.4),
+            Vec3::new(-51.0, 36.5, -47.0845),
+        ),
+        LocalAabb::new(
+            Vec3::new(51.0, 25.0, -79.4),
+            Vec3::new(52.5, 36.5, -47.0845),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 28.5, -79.4),
+            Vec3::new(51.0, 36.5, -47.0845),
+        ),
         LocalAabb::new(
             Vec3::new(-52.5, -35.25, -79.4),
-            Vec3::new(52.5, -25.0, -49.0),
+            Vec3::new(52.5, -25.0, -46.5458),
         ),
-        LocalAabb::new(Vec3::new(-47.0, 28.5, -79.4), Vec3::new(47.0, 42.0, -49.0)),
+        LocalAabb::new(
+            Vec3::new(-47.0, 28.5, -79.4),
+            Vec3::new(47.0, 42.0, -45.7676),
+        ),
         LocalAabb::new(
             Vec3::new(-47.0, -40.75, -79.4),
-            Vec3::new(47.0, -25.0, -49.0),
+            Vec3::new(47.0, -25.0, -45.2289),
         ),
-        LocalAabb::new(Vec3::new(-42.6, 28.5, -79.4), Vec3::new(42.6, 47.5, -49.0)),
+        LocalAabb::new(
+            Vec3::new(-42.6, 28.5, -79.4),
+            Vec3::new(42.6, 47.5, -44.4507),
+        ),
         LocalAabb::new(
             Vec3::new(-42.6, -46.25, -79.4),
-            Vec3::new(42.6, -25.0, -49.0),
+            Vec3::new(42.6, -25.0, -43.912),
         ),
         LocalAabb::new(
             Vec3::new(-52.5, -25.0, -79.4),
             Vec3::new(-51.0, 25.0, -49.0),
         ),
         LocalAabb::new(Vec3::new(51.0, -25.0, -79.4), Vec3::new(52.5, 25.0, -49.0)),
-        LocalAabb::new(Vec3::new(-52.5, 25.0, -49.0), Vec3::new(-51.0, 38.0, -26.0)),
-        LocalAabb::new(Vec3::new(51.0, 25.0, -49.0), Vec3::new(52.5, 38.0, -26.0)),
-        LocalAabb::new(Vec3::new(-51.0, 28.5, -49.0), Vec3::new(51.0, 38.0, -26.0)),
+        LocalAabb::new(
+            Vec3::new(-52.5, 25.0, -49.0),
+            Vec3::new(-51.0, 38.0, -24.3408),
+        ),
+        LocalAabb::new(
+            Vec3::new(51.0, 25.0, -49.0),
+            Vec3::new(52.5, 38.0, -24.3408),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 28.5, -49.0),
+            Vec3::new(51.0, 38.0, -24.3408),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 25.0, -26.0),
+            Vec3::new(51.0, 28.5, -24.3408),
+        ),
         LocalAabb::new(
             Vec3::new(-52.5, -38.625, -49.0),
-            Vec3::new(52.5, -25.0, -26.0),
+            Vec3::new(52.5, -25.0, -23.6204),
         ),
-        LocalAabb::new(Vec3::new(-46.5, 28.5, -49.0), Vec3::new(46.5, 44.0, -26.0)),
+        LocalAabb::new(
+            Vec3::new(-46.5, 28.5, -49.0),
+            Vec3::new(46.5, 44.0, -23.293),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.5, 25.0, -26.0),
+            Vec3::new(46.5, 28.5, -23.293),
+        ),
         LocalAabb::new(
             Vec3::new(-46.5, -44.625, -49.0),
-            Vec3::new(46.5, -25.0, -26.0),
+            Vec3::new(46.5, -25.0, -22.5725),
         ),
-        LocalAabb::new(Vec3::new(-41.7, 28.5, -49.0), Vec3::new(41.7, 50.0, -26.0)),
+        LocalAabb::new(
+            Vec3::new(-41.7, 28.5, -49.0),
+            Vec3::new(41.7, 50.0, -22.2451),
+        ),
+        LocalAabb::new(
+            Vec3::new(-41.7, 25.0, -26.0),
+            Vec3::new(41.7, 28.5, -22.2451),
+        ),
         LocalAabb::new(
             Vec3::new(-41.7, -50.625, -49.0),
-            Vec3::new(41.7, -25.0, -26.0),
+            Vec3::new(41.7, -25.0, -21.5246),
         ),
         LocalAabb::new(
             Vec3::new(-52.5, -25.0, -49.0),
@@ -5209,68 +5982,228 @@ pub(crate) static OUTFITTER: StationSpec = StationSpec {
         ),
         LocalAabb::new(Vec3::new(51.0, -25.0, -49.0), Vec3::new(52.5, 25.0, -26.0)),
         LocalAabb::new(
-            Vec3::new(-52.5, -39.875, -26.0),
-            Vec3::new(52.5, 38.0, -10.0),
+            Vec3::new(-52.5, -39.875, -24.3408),
+            Vec3::new(52.5, 38.0, -8.0725),
         ),
         LocalAabb::new(
-            Vec3::new(-46.5, -45.875, -26.0),
-            Vec3::new(46.5, 44.0, -10.0),
+            Vec3::new(-46.5, -45.875, -23.293),
+            Vec3::new(46.5, 44.0, -7.2951),
         ),
         LocalAabb::new(
-            Vec3::new(-41.7, -51.875, -26.0),
-            Vec3::new(41.7, 50.0, -10.0),
+            Vec3::new(-41.7, -51.875, -22.2451),
+            Vec3::new(41.7, 50.0, -6.5176),
         ),
-        LocalAabb::new(Vec3::new(-48.8, -40.5, -10.0), Vec3::new(48.8, 38.0, -4.0)),
-        LocalAabb::new(Vec3::new(-42.8, -46.5, -10.0), Vec3::new(42.8, 44.0, -4.0)),
-        LocalAabb::new(Vec3::new(-38.0, -52.5, -10.0), Vec3::new(38.0, 50.0, -4.0)),
-        LocalAabb::new(Vec3::new(-45.0, -40.5, -4.0), Vec3::new(45.0, 38.0, 24.0)),
-        LocalAabb::new(Vec3::new(-39.0, -46.5, -4.0), Vec3::new(39.0, 44.0, 24.0)),
-        LocalAabb::new(Vec3::new(-34.2, -52.5, -4.0), Vec3::new(34.2, 50.0, 24.0)),
-        LocalAabb::new(Vec3::new(-43.5, -42.0, 24.0), Vec3::new(43.5, 35.75, 36.0)),
-        LocalAabb::new(Vec3::new(-38.2, -47.25, 24.0), Vec3::new(38.2, 41.0, 36.0)),
-        LocalAabb::new(Vec3::new(-34.0, -52.5, 24.0), Vec3::new(34.0, 46.25, 36.0)),
-        LocalAabb::new(Vec3::new(-19.0, 50.0, -49.0), Vec3::new(19.0, 62.5, 20.0)),
-        LocalAabb::new(Vec3::new(-14.0, 50.0, -68.0), Vec3::new(14.0, 57.5, -49.0)),
-        LocalAabb::new(Vec3::new(-15.0, 50.0, 20.0), Vec3::new(15.0, 57.5, 28.0)),
-        LocalAabb::new(Vec3::new(-11.5, 62.5, -64.2), Vec3::new(11.5, 73.75, -9.0)),
-        LocalAabb::new(Vec3::new(-8.3, 62.25, -134.5), Vec3::new(8.3, 70.25, -64.2)),
-        LocalAabb::new(Vec3::new(-12.0, -67.5, -24.0), Vec3::new(12.0, -52.5, 18.0)),
+        LocalAabb::new(
+            Vec3::new(-48.8, -40.5, -8.769),
+            Vec3::new(48.8, 38.0, -2.2565),
+        ),
+        LocalAabb::new(
+            Vec3::new(-42.8, -46.5, -7.9915),
+            Vec3::new(42.8, 44.0, -1.5966),
+        ),
+        LocalAabb::new(
+            Vec3::new(-38.0, -52.5, -7.2141),
+            Vec3::new(38.0, 50.0, -0.9366),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.4762, -40.4732, -4.0),
+            Vec3::new(44.4762, 0.0, 2.71),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.4762, 0.0, -4.0),
+            Vec3::new(44.4762, 38.0, 2.1313),
+        ),
+        LocalAabb::new(
+            Vec3::new(-38.619, -46.3304, -4.0),
+            Vec3::new(38.619, 0.0, 3.2477),
+        ),
+        LocalAabb::new(
+            Vec3::new(-38.619, 0.0, -4.0),
+            Vec3::new(38.619, 43.8899, 2.6806),
+        ),
+        LocalAabb::new(
+            Vec3::new(-33.9333, -52.1875, -4.0),
+            Vec3::new(33.9333, 0.0, 3.7855),
+        ),
+        LocalAabb::new(
+            Vec3::new(-33.9333, 0.0, -4.0),
+            Vec3::new(33.9333, 49.747, 3.2183),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.1143, -40.4036, 1.2),
+            Vec3::new(43.1143, 0.0, 13.0316),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.1143, 0.0, 1.2),
+            Vec3::new(43.1143, 38.0, 12.6423),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.6286, -45.8893, 1.2),
+            Vec3::new(37.6286, 0.0, 13.3503),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.6286, 0.0, 1.2),
+            Vec3::new(37.6286, 43.6036, 12.9809),
+        ),
+        LocalAabb::new(
+            Vec3::new(-33.24, -51.375, 1.2),
+            Vec3::new(33.24, 0.0, 13.669),
+        ),
+        LocalAabb::new(
+            Vec3::new(-33.24, 0.0, 1.2),
+            Vec3::new(33.24, 49.0893, 13.2996),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.2857, -40.2589, 12.0),
+            Vec3::new(40.2857, 0.0, 24.5104),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.2857, 0.0, 12.0),
+            Vec3::new(40.2857, 38.0, 24.3211),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.5714, -44.9732, 12.0),
+            Vec3::new(35.5714, 0.0, 24.6407),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.5714, 0.0, 12.0),
+            Vec3::new(35.5714, 43.0089, 24.4681),
+        ),
+        LocalAabb::new(
+            Vec3::new(-31.8, -49.6875, 12.0),
+            Vec3::new(31.8, 0.0, 24.7711),
+        ),
+        LocalAabb::new(
+            Vec3::new(-31.8, 0.0, 12.0),
+            Vec3::new(31.8, 47.7232, 24.5985),
+        ),
+        LocalAabb::new(
+            Vec3::new(-36.1786, -41.0625, 24.2451),
+            Vec3::new(36.1786, 35.75, 36.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-32.7714, -44.4375, 24.4029),
+            Vec3::new(32.7714, 40.4196, 36.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-30.0714, -47.8125, 24.517),
+            Vec3::new(30.0714, 43.7946, 36.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-19.0, 50.0, -43.8521),
+            Vec3::new(19.0, 62.5, -16.4451),
+        ),
+        LocalAabb::new(
+            Vec3::new(-19.0, 50.0, -18.4873),
+            Vec3::new(19.0, 62.5, -1.9775),
+        ),
+        LocalAabb::new(
+            Vec3::new(-19.0, 48.2292, -3.4563),
+            Vec3::new(19.0, 62.5, 10.3777),
+        ),
+        LocalAabb::new(
+            Vec3::new(-19.0, 46.7113, 9.5561),
+            Vec3::new(19.0, 58.6458, 21.2098),
+        ),
+        LocalAabb::new(
+            Vec3::new(-14.0, 50.0, -61.7014),
+            Vec3::new(14.0, 57.5, -42.0563),
+        ),
+        LocalAabb::new(
+            Vec3::new(-15.0, 45.6994, 20.8208),
+            Vec3::new(15.0, 51.8899, 28.4882),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.5, 62.5, -54.6034),
+            Vec3::new(11.5, 73.75, -3.2641),
+        ),
+        LocalAabb::new(
+            Vec3::new(-8.3, 62.25, -134.5),
+            Vec3::new(8.3, 70.25, -52.4159),
+        ),
+        LocalAabb::new(
+            Vec3::new(-12.0, -67.5, -19.3521),
+            Vec3::new(12.0, -48.75, 19.7475),
+        ),
         LocalAabb::new(Vec3::new(-2.6, 31.875, 36.0), Vec3::new(2.6, 38.75, 84.0)),
         LocalAabb::new(Vec3::new(-5.0, 22.5, 68.0), Vec3::new(5.0, 31.875, 80.0)),
-        LocalAabb::new(Vec3::new(23.5, 50.0, 5.0), Vec3::new(32.5, 57.5, 24.5)),
-        LocalAabb::new(Vec3::new(-32.5, 50.0, 5.0), Vec3::new(-23.5, 57.5, 24.5)),
         LocalAabb::new(
-            Vec3::new(27.5, 48.75, -63.25),
-            Vec3::new(38.5, 67.5, -42.35),
+            Vec3::new(23.3185, 46.1421, 6.756),
+            Vec3::new(31.256, 55.1265, 25.2262),
         ),
         LocalAabb::new(
-            Vec3::new(-38.5, 48.75, -63.25),
-            Vec3::new(-27.5, 67.5, -42.35),
-        ),
-        LocalAabb::new(Vec3::new(30.5, 67.5, -57.55), Vec3::new(35.5, 80.0, -48.05)),
-        LocalAabb::new(
-            Vec3::new(-35.5, 67.5, -57.55),
-            Vec3::new(-30.5, 80.0, -48.05),
+            Vec3::new(-31.256, 46.1421, 6.756),
+            Vec3::new(-23.3185, 55.1265, 25.2262),
         ),
         LocalAabb::new(
-            Vec3::new(11.5, -61.875, -28.0),
-            Vec3::new(26.5, -52.5, 12.0),
+            Vec3::new(27.5, 48.75, -57.5886),
+            Vec3::new(38.5, 67.5, -33.7425),
         ),
         LocalAabb::new(
-            Vec3::new(-26.5, -61.875, -28.0),
-            Vec3::new(-11.5, -52.5, 12.0),
+            Vec3::new(-38.5, 48.75, -57.5886),
+            Vec3::new(-27.5, 67.5, -33.7425),
         ),
-        LocalAabb::new(Vec3::new(45.0, -32.5, -3.6), Vec3::new(52.45, 35.0, 27.6)),
-        LocalAabb::new(Vec3::new(-52.45, -32.5, -3.6), Vec3::new(-45.0, 35.0, 27.6)),
+        LocalAabb::new(
+            Vec3::new(30.5, 67.5, -47.2727),
+            Vec3::new(35.5, 80.0, -35.8568),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.5, 67.5, -47.2727),
+            Vec3::new(-30.5, 80.0, -35.8568),
+        ),
+        LocalAabb::new(
+            Vec3::new(11.5, -61.875, -23.0423),
+            Vec3::new(26.5, -49.6875, 14.167),
+        ),
+        LocalAabb::new(
+            Vec3::new(-26.5, -61.875, -23.0423),
+            Vec3::new(-11.5, -49.6875, 14.167),
+        ),
+        LocalAabb::new(
+            Vec3::new(36.2, -32.5, -2.8749),
+            Vec3::new(51.6086, 35.0, 27.7775),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.6086, -32.5, -2.8749),
+            Vec3::new(-36.2, 35.0, 27.7775),
+        ),
         LocalAabb::new(Vec3::new(52.5, -12.5, -57.55), Vec3::new(58.1, 12.5, -10.6)),
         LocalAabb::new(
             Vec3::new(-58.1, -12.5, -57.55),
             Vec3::new(-52.5, 12.5, -10.6),
         ),
-        LocalAabb::new(Vec3::new(39.0, 35.0, -1.0), Vec3::new(51.65, 42.75, 7.0)),
-        LocalAabb::new(Vec3::new(-51.65, 35.0, -1.0), Vec3::new(-39.0, 42.75, 7.0)),
-        LocalAabb::new(Vec3::new(39.0, 35.0, 16.0), Vec3::new(51.65, 42.75, 24.0)),
-        LocalAabb::new(Vec3::new(-51.65, 35.0, 16.0), Vec3::new(-39.0, 42.75, 24.0)),
+        LocalAabb::new(
+            Vec3::new(37.381, 35.0, -0.3225),
+            Vec3::new(49.8506, 42.5491, 3.8125),
+        ),
+        LocalAabb::new(
+            Vec3::new(36.5238, 35.0, 3.1134),
+            Vec3::new(48.661, 42.4085, 8.1214),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.8506, 35.0, -0.3225),
+            Vec3::new(-37.381, 42.5491, 3.8125),
+        ),
+        LocalAabb::new(
+            Vec3::new(-48.661, 35.0, 3.1134),
+            Vec3::new(-36.5238, 42.4085, 8.1214),
+        ),
+        LocalAabb::new(
+            Vec3::new(34.1429, 35.0, 16.3662),
+            Vec3::new(44.0726, 41.8661, 20.1147),
+        ),
+        LocalAabb::new(
+            Vec3::new(33.2857, 35.0, 19.8021),
+            Vec3::new(42.883, 41.7254, 24.4409),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.0726, 35.0, 16.3662),
+            Vec3::new(-34.1429, 41.8661, 20.1147),
+        ),
+        LocalAabb::new(
+            Vec3::new(-42.883, 35.0, 19.8021),
+            Vec3::new(-33.2857, 41.7254, 24.4409),
+        ),
         LocalAabb::new(
             Vec3::new(-37.0, -25.0, -106.0),
             Vec3::new(37.0, -21.5, -30.0),
@@ -5283,22 +6216,22 @@ pub(crate) static OUTFITTER: StationSpec = StationSpec {
             Vec3::new(-37.0, 28.5, -30.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -25.0, -106.0), Vec3::new(51.0, 28.5, -30.0)),
-        LocalAabb::new(Vec3::new(52.5, -3.5, -56.0), Vec3::new(143.5, 3.5, -10.0)),
+        LocalAabb::new(Vec3::new(52.5, -3.5, -90.0), Vec3::new(143.5, 3.5, -10.0)),
         LocalAabb::new(
-            Vec3::new(143.5, -2.8333, -46.0),
+            Vec3::new(143.5, -2.8333, -68.6667),
             Vec3::new(234.5, 2.8333, -10.0),
         ),
         LocalAabb::new(
-            Vec3::new(234.5, -2.1667, -36.0),
+            Vec3::new(234.5, -2.1667, -47.3333),
             Vec3::new(325.5, 2.1667, -10.0),
         ),
-        LocalAabb::new(Vec3::new(-143.5, -3.5, -56.0), Vec3::new(-52.5, 3.5, -10.0)),
+        LocalAabb::new(Vec3::new(-143.5, -3.5, -90.0), Vec3::new(-52.5, 3.5, -10.0)),
         LocalAabb::new(
-            Vec3::new(-234.5, -2.8333, -46.0),
+            Vec3::new(-234.5, -2.8333, -68.6667),
             Vec3::new(-143.5, 2.8333, -10.0),
         ),
         LocalAabb::new(
-            Vec3::new(-325.5, -2.1667, -36.0),
+            Vec3::new(-325.5, -2.1667, -47.3333),
             Vec3::new(-234.5, 2.1667, -10.0),
         ),
         LocalAabb::new(
@@ -5546,52 +6479,52 @@ pub(crate) static EXCHANGE: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, 60.375, 8.0),
+            position: Vec3::new(0.0, 60.375, 10.6494),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, -58.5, 8.0),
+            position: Vec3::new(0.0, -58.5, 10.7844),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-324.5, 56.895, 31.286),
+            position: Vec3::new(-324.5, 56.895, 30.476),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(324.5, 56.895, 31.286),
+            position: Vec3::new(324.5, 56.895, 30.476),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-324.5, -56.895, 31.286),
+            position: Vec3::new(-324.5, -56.895, 30.476),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(324.5, -56.895, 31.286),
+            position: Vec3::new(324.5, -56.895, 30.476),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(-26.0, 60.25, 28.0),
+            position: Vec3::new(-26.0, 60.25, 28.9896),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(26.0, 60.25, 28.0),
+            position: Vec3::new(26.0, 60.25, 28.9896),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-26.0, -58.375, 28.0),
+            position: Vec3::new(-26.0, -58.375, 29.0403),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(26.0, -58.375, 28.0),
+            position: Vec3::new(26.0, -58.375, 29.0403),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-7.0, 43.75, -53.58),
+            position: Vec3::new(-7.0, 43.75, -49.8733),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(7.0, 43.75, -53.58),
+            position: Vec3::new(7.0, 43.75, -49.8733),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
@@ -5661,95 +6594,133 @@ pub(crate) static EXCHANGE: StationSpec = StationSpec {
     ],
     hull: &[
         LocalAabb::new(
-            Vec3::new(-54.5, -28.75, -113.05),
-            Vec3::new(-51.0, 28.75, -83.6),
+            Vec3::new(-54.5, -28.75, -112.9506),
+            Vec3::new(-51.0, 28.75, -82.3961),
         ),
         LocalAabb::new(
-            Vec3::new(51.0, -28.75, -113.05),
-            Vec3::new(54.5, 28.75, -83.6),
+            Vec3::new(51.0, -28.75, -112.9506),
+            Vec3::new(54.5, 28.75, -82.3961),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 28.5, -113.05),
-            Vec3::new(51.0, 33.125, -83.6),
+            Vec3::new(51.0, 33.125, -82.1152),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, -33.125, -113.05),
-            Vec3::new(51.0, -25.0, -83.6),
+            Vec3::new(51.0, -25.0, -80.9916),
         ),
         LocalAabb::new(
-            Vec3::new(-55.5, -33.75, -83.6),
-            Vec3::new(-51.0, 33.75, -36.0),
+            Vec3::new(-55.5, -33.75, -81.9145),
+            Vec3::new(-51.0, 33.75, -34.2727),
         ),
         LocalAabb::new(
-            Vec3::new(51.0, -33.75, -83.6),
-            Vec3::new(55.5, 33.75, -36.0),
+            Vec3::new(51.0, -33.75, -81.9145),
+            Vec3::new(55.5, 33.75, -34.2727),
         ),
-        LocalAabb::new(Vec3::new(-45.0, 28.5, -83.6), Vec3::new(45.0, 41.25, -36.0)),
+        LocalAabb::new(
+            Vec3::new(-45.0, 28.5, -83.6),
+            Vec3::new(45.0, 41.25, -33.4831),
+        ),
+        LocalAabb::new(
+            Vec3::new(-45.0, 25.0, -34.0),
+            Vec3::new(45.0, 28.5, -33.4831),
+        ),
         LocalAabb::new(
             Vec3::new(-45.0, -41.875, -83.6),
-            Vec3::new(45.0, -25.0, -36.0),
+            Vec3::new(45.0, -25.0, -32.6688),
         ),
         LocalAabb::new(
-            Vec3::new(-56.5, -35.0, -36.0),
-            Vec3::new(-51.0, 35.0, -10.0),
-        ),
-        LocalAabb::new(Vec3::new(51.0, -35.0, -36.0), Vec3::new(56.5, 35.0, -10.0)),
-        LocalAabb::new(
-            Vec3::new(-51.0, -35.0, -36.0),
-            Vec3::new(51.0, -25.0, -10.0),
-        ),
-        LocalAabb::new(Vec3::new(-51.0, 28.5, -36.0), Vec3::new(51.0, 35.0, -10.0)),
-        LocalAabb::new(Vec3::new(-51.0, -25.0, -34.0), Vec3::new(51.0, 28.5, -10.0)),
-        LocalAabb::new(Vec3::new(-49.0, 35.0, -36.0), Vec3::new(49.0, 41.25, -10.0)),
-        LocalAabb::new(
-            Vec3::new(-49.0, -41.25, -36.0),
-            Vec3::new(49.0, -35.0, -10.0),
+            Vec3::new(-56.5, -35.0, -34.7169),
+            Vec3::new(-51.0, 35.0, -8.7013),
         ),
         LocalAabb::new(
-            Vec3::new(-38.0, 40.0, -36.0),
-            Vec3::new(38.0, 53.125, -10.0),
+            Vec3::new(51.0, -35.0, -34.7169),
+            Vec3::new(56.5, 35.0, -8.7013),
         ),
         LocalAabb::new(
-            Vec3::new(-38.0, -52.5, -36.0),
-            Vec3::new(38.0, -40.0, -10.0),
+            Vec3::new(-51.0, -35.0, -34.7169),
+            Vec3::new(51.0, -25.0, -8.7013),
         ),
         LocalAabb::new(
-            Vec3::new(-57.5, -36.25, -10.0),
+            Vec3::new(-51.0, 28.5, -34.7169),
+            Vec3::new(51.0, 35.0, -8.7013),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, -25.0, -34.0),
+            Vec3::new(51.0, 28.5, -8.7013),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.0, 35.0, -34.7169),
+            Vec3::new(49.0, 41.25, -8.3442),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.0, -41.25, -34.026),
+            Vec3::new(49.0, -35.0, -7.8896),
+        ),
+        LocalAabb::new(
+            Vec3::new(-38.0, 40.0, -33.7299),
+            Vec3::new(38.0, 53.125, -6.8019),
+        ),
+        LocalAabb::new(
+            Vec3::new(-38.0, -52.5, -33.039),
+            Vec3::new(38.0, -40.0, -6.4286),
+        ),
+        LocalAabb::new(
+            Vec3::new(-57.5, -36.25, -8.9935),
             Vec3::new(57.5, 36.25, 40.0),
         ),
-        LocalAabb::new(Vec3::new(-50.0, 36.25, -10.0), Vec3::new(50.0, 46.25, 40.0)),
-        LocalAabb::new(Vec3::new(-37.0, 46.25, -10.0), Vec3::new(37.0, 60.0, 40.0)),
         LocalAabb::new(
-            Vec3::new(-50.0, -46.25, -10.0),
+            Vec3::new(-50.0, 36.25, -8.9935),
+            Vec3::new(50.0, 46.25, 40.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.0, 46.25, -7.6948),
+            Vec3::new(37.0, 60.0, 40.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-50.0, -46.25, -8.539),
             Vec3::new(50.0, -36.25, 40.0),
         ),
         LocalAabb::new(
-            Vec3::new(-39.0, -58.125, -10.0),
+            Vec3::new(-39.0, -58.125, -7.2403),
             Vec3::new(39.0, -46.25, 40.0),
         ),
         LocalAabb::new(
-            Vec3::new(-15.0, 41.25, -53.2),
-            Vec3::new(15.0, 56.25, -36.0),
+            Vec3::new(-15.0, 41.25, -50.1135),
+            Vec3::new(15.0, 43.25, -33.0883),
         ),
-        LocalAabb::new(Vec3::new(-18.2, 50.0, -36.0), Vec3::new(18.2, 65.0, -10.0)),
+        LocalAabb::new(
+            Vec3::new(-15.0, 43.25, -49.6294),
+            Vec3::new(15.0, 56.25, -30.5221),
+        ),
+        LocalAabb::new(
+            Vec3::new(-18.2, 50.0, -31.7558),
+            Vec3::new(18.2, 65.0, -5.2597),
+        ),
         LocalAabb::new(
             Vec3::new(-30.0, -48.75, 40.0),
             Vec3::new(30.0, -43.25, 88.0),
         ),
         LocalAabb::new(
-            Vec3::new(-65.5, -62.5, -11.0),
+            Vec3::new(-65.5, -62.5, -6.0325),
             Vec3::new(-48.5, 68.75, 40.0),
         ),
-        LocalAabb::new(Vec3::new(48.5, -66.25, -11.0), Vec3::new(65.5, 66.25, 40.0)),
         LocalAabb::new(
-            Vec3::new(-63.0, -73.75, -9.0),
-            Vec3::new(-51.0, -62.5, 38.0),
+            Vec3::new(48.5, -66.25, -5.9994),
+            Vec3::new(65.5, 66.25, 40.0),
         ),
         LocalAabb::new(
-            Vec3::new(-60.0, 74.375, -5.0),
-            Vec3::new(-54.0, 80.625, 34.0),
+            Vec3::new(-63.0, -73.75, -4.2273),
+            Vec3::new(-51.0, -62.5, 38.2532),
         ),
-        LocalAabb::new(Vec3::new(55.5, 66.25, -4.5), Vec3::new(58.5, 73.75, 33.5)),
+        LocalAabb::new(
+            Vec3::new(-60.0, 74.375, 0.362),
+            Vec3::new(-54.0, 80.625, 34.8123),
+        ),
+        LocalAabb::new(
+            Vec3::new(55.5, 66.25, -0.1367),
+            Vec3::new(58.5, 73.75, 34.264),
+        ),
         LocalAabb::new(
             Vec3::new(-58.0, -10.0, -39.9),
             Vec3::new(-51.0, 10.0, -31.0),
@@ -5760,10 +6731,19 @@ pub(crate) static EXCHANGE: StationSpec = StationSpec {
         ),
         LocalAabb::new(Vec3::new(51.0, -10.0, -39.9), Vec3::new(58.0, 10.0, -31.0)),
         LocalAabb::new(Vec3::new(50.0, -10.0, -34.0), Vec3::new(51.0, 10.0, -31.0)),
-        LocalAabb::new(Vec3::new(-64.5, -60.0, -8.0), Vec3::new(-57.0, -50.0, 40.0)),
-        LocalAabb::new(Vec3::new(-64.5, 50.0, -8.0), Vec3::new(-57.0, 60.0, 40.0)),
-        LocalAabb::new(Vec3::new(57.0, -60.0, -8.0), Vec3::new(64.5, -50.0, 40.0)),
-        LocalAabb::new(Vec3::new(57.0, 50.0, -8.0), Vec3::new(64.5, 60.0, 40.0)),
+        LocalAabb::new(
+            Vec3::new(-64.5, -60.0, -4.8831),
+            Vec3::new(-57.0, -50.0, 40.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-64.5, 50.0, -5.3195),
+            Vec3::new(-57.0, 60.0, 40.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(57.0, -60.0, -4.8831),
+            Vec3::new(64.5, -50.0, 40.0),
+        ),
+        LocalAabb::new(Vec3::new(57.0, 50.0, -5.3195), Vec3::new(64.5, 60.0, 40.0)),
         LocalAabb::new(
             Vec3::new(-37.0, -25.0, -114.0),
             Vec3::new(37.0, -21.5, -38.0),
@@ -5776,43 +6756,43 @@ pub(crate) static EXCHANGE: StationSpec = StationSpec {
             Vec3::new(-37.0, 28.5, -38.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -25.0, -114.0), Vec3::new(51.0, 28.5, -38.0)),
-        LocalAabb::new(Vec3::new(-155.5, 51.5, -6.0), Vec3::new(-64.5, 58.5, 40.0)),
+        LocalAabb::new(Vec3::new(-155.5, 51.5, -40.0), Vec3::new(-64.5, 58.5, 40.0)),
         LocalAabb::new(
-            Vec3::new(-246.5, 52.1667, 4.0),
+            Vec3::new(-246.5, 52.1667, -18.6667),
             Vec3::new(-155.5, 57.8333, 40.0),
         ),
         LocalAabb::new(
-            Vec3::new(-337.5, 52.8333, 14.0),
+            Vec3::new(-337.5, 52.8333, 2.6667),
             Vec3::new(-246.5, 57.1667, 40.0),
         ),
-        LocalAabb::new(Vec3::new(64.5, 51.5, -6.0), Vec3::new(155.5, 58.5, 40.0)),
+        LocalAabb::new(Vec3::new(64.5, 51.5, -40.0), Vec3::new(155.5, 58.5, 40.0)),
         LocalAabb::new(
-            Vec3::new(155.5, 52.1667, 4.0),
+            Vec3::new(155.5, 52.1667, -18.6667),
             Vec3::new(246.5, 57.8333, 40.0),
         ),
         LocalAabb::new(
-            Vec3::new(246.5, 52.8333, 14.0),
+            Vec3::new(246.5, 52.8333, 2.6667),
             Vec3::new(337.5, 57.1667, 40.0),
         ),
         LocalAabb::new(
-            Vec3::new(-155.5, -58.5, -6.0),
+            Vec3::new(-155.5, -58.5, -40.0),
             Vec3::new(-64.5, -51.5, 40.0),
         ),
         LocalAabb::new(
-            Vec3::new(-246.5, -57.8333, 4.0),
+            Vec3::new(-246.5, -57.8333, -18.6667),
             Vec3::new(-155.5, -52.1667, 40.0),
         ),
         LocalAabb::new(
-            Vec3::new(-337.5, -57.1667, 14.0),
+            Vec3::new(-337.5, -57.1667, 2.6667),
             Vec3::new(-246.5, -52.8333, 40.0),
         ),
-        LocalAabb::new(Vec3::new(64.5, -58.5, -6.0), Vec3::new(155.5, -51.5, 40.0)),
+        LocalAabb::new(Vec3::new(64.5, -58.5, -40.0), Vec3::new(155.5, -51.5, 40.0)),
         LocalAabb::new(
-            Vec3::new(155.5, -57.8333, 4.0),
+            Vec3::new(155.5, -57.8333, -18.6667),
             Vec3::new(246.5, -52.1667, 40.0),
         ),
         LocalAabb::new(
-            Vec3::new(246.5, -57.1667, 14.0),
+            Vec3::new(246.5, -57.1667, 2.6667),
             Vec3::new(337.5, -52.8333, 40.0),
         ),
         LocalAabb::new(Vec3::new(-80.5, -3.5, 40.0), Vec3::new(-76.5, 3.5, 160.0)),
@@ -5982,27 +6962,27 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, 100.375, -46.0),
+            position: Vec3::new(0.0, 100.375, -31.1404),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, -100.375, -46.0),
+            position: Vec3::new(0.0, -100.375, -30.4169),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, 57.875, 14.0),
+            position: Vec3::new(0.0, 57.875, 16.1124),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, -62.875, 14.0),
+            position: Vec3::new(0.0, -62.875, 16.7236),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(301.9, 49.401, 13.242),
+            position: Vec3::new(301.9, 49.401, 12.384),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-301.9, 49.401, 13.242),
+            position: Vec3::new(-301.9, 49.401, 12.384),
         },
         TurretMount {
             size: ModuleSize::Small,
@@ -6015,19 +6995,19 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(43.0, 31.25, -131.24),
+            position: Vec3::new(43.0, 31.25, -130.1447),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(43.0, -27.5, -131.24),
+            position: Vec3::new(43.0, -27.5, -130.2443),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-43.0, 31.25, -131.24),
+            position: Vec3::new(-43.0, 31.25, -130.1447),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-43.0, -27.5, -131.24),
+            position: Vec3::new(-43.0, -27.5, -130.2443),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
@@ -6047,19 +7027,19 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(46.6686, 70.8357, -41.8),
+            position: Vec3::new(46.6686, 70.8357, -33.447),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(46.6686, -70.8357, -41.8),
+            position: Vec3::new(46.6686, -70.8357, -32.7565),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(-46.6686, 70.8357, -41.8),
+            position: Vec3::new(-46.6686, 70.8357, -33.447),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(-46.6686, -70.8357, -41.8),
+            position: Vec3::new(-46.6686, -70.8357, -32.7565),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
@@ -6071,19 +7051,19 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(24.0, 57.75, 2.0),
+            position: Vec3::new(24.0, 57.75, 4.8921),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-24.0, 57.75, 2.0),
+            position: Vec3::new(-24.0, 57.75, 4.8921),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(24.0, -62.75, 2.0),
+            position: Vec3::new(24.0, -62.75, 5.7326),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-24.0, -62.75, 2.0),
+            position: Vec3::new(-24.0, -62.75, 5.7326),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -6099,7 +7079,7 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(35.0, -71.25, 117.0),
+            position: Vec3::new(35.0, -61.5625, 117.0),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
@@ -6107,7 +7087,7 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-35.0, -71.25, 117.0),
+            position: Vec3::new(-35.0, -61.5625, 117.0),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
@@ -6162,35 +7142,39 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-52.36, 25.0, -130.86),
-            Vec3::new(-51.0, 28.925, -109.2),
+            Vec3::new(-51.0, 28.925, -109.0518),
         ),
         LocalAabb::new(
             Vec3::new(51.0, 25.0, -130.86),
-            Vec3::new(52.36, 28.925, -109.2),
+            Vec3::new(52.36, 28.925, -109.0518),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 28.5, -130.86),
-            Vec3::new(51.0, 28.925, -109.2),
+            Vec3::new(51.0, 28.925, -109.0518),
         ),
         LocalAabb::new(
-            Vec3::new(-49.55, 28.925, -130.86),
-            Vec3::new(49.55, 33.4875, -109.2),
+            Vec3::new(-49.55, 28.925, -130.6911),
+            Vec3::new(49.55, 30.5, -108.5025),
         ),
         LocalAabb::new(
-            Vec3::new(-46.74, 33.4875, -130.86),
-            Vec3::new(46.74, 38.05, -109.2),
+            Vec3::new(-49.55, 30.5, -130.0651),
+            Vec3::new(49.55, 33.4875, -107.4605),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.74, 33.4875, -128.8778),
+            Vec3::new(46.74, 38.05, -105.8693),
         ),
         LocalAabb::new(
             Vec3::new(-52.36, -26.8375, -130.86),
-            Vec3::new(52.36, -25.0, -109.2),
+            Vec3::new(52.36, -25.0, -108.5591),
         ),
         LocalAabb::new(
-            Vec3::new(-49.55, -30.875, -130.86),
-            Vec3::new(49.55, -26.8375, -109.2),
+            Vec3::new(-49.55, -30.875, -130.1297),
+            Vec3::new(49.55, -26.8375, -107.151),
         ),
         LocalAabb::new(
-            Vec3::new(-46.74, -34.9, -130.86),
-            Vec3::new(46.74, -30.875, -109.2),
+            Vec3::new(-46.74, -34.9, -128.5251),
+            Vec3::new(46.74, -30.875, -105.7472),
         ),
         LocalAabb::new(
             Vec3::new(-54.49, -25.0, -109.2),
@@ -6210,35 +7194,39 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-52.7, 25.6125, -109.2),
-            Vec3::new(-51.0, 31.8375, -86.4),
+            Vec3::new(-51.0, 30.5, -85.8049),
         ),
         LocalAabb::new(
             Vec3::new(51.0, 25.6125, -109.2),
-            Vec3::new(52.7, 31.8375, -86.4),
+            Vec3::new(52.7, 30.5, -85.8049),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 28.5, -109.2),
-            Vec3::new(51.0, 31.8375, -86.4),
+            Vec3::new(51.0, 30.5, -85.8049),
         ),
         LocalAabb::new(
-            Vec3::new(-48.22, 31.8375, -109.2),
-            Vec3::new(48.22, 38.0625, -86.4),
+            Vec3::new(-52.7, 30.5, -108.5025),
+            Vec3::new(52.7, 31.8375, -85.407),
         ),
         LocalAabb::new(
-            Vec3::new(-43.74, 38.0625, -109.2),
-            Vec3::new(43.74, 44.3, -86.4),
+            Vec3::new(-48.22, 31.8375, -108.036),
+            Vec3::new(48.22, 38.0625, -83.5549),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.74, 38.0625, -105.8649),
+            Vec3::new(43.74, 44.3, -81.6991),
         ),
         LocalAabb::new(
             Vec3::new(-52.7, -29.75, -109.2),
-            Vec3::new(52.7, -25.0, -86.4),
+            Vec3::new(52.7, -25.0, -84.9867),
         ),
         LocalAabb::new(
-            Vec3::new(-48.22, -36.075, -109.2),
-            Vec3::new(48.22, -29.75, -86.4),
+            Vec3::new(-48.22, -36.075, -107.5434),
+            Vec3::new(48.22, -29.75, -83.1049),
         ),
         LocalAabb::new(
-            Vec3::new(-43.74, -42.4, -109.2),
-            Vec3::new(43.74, -36.075, -86.4),
+            Vec3::new(-43.74, -42.4, -105.3374),
+            Vec3::new(43.74, -36.075, -81.223),
         ),
         LocalAabb::new(
             Vec3::new(-55.25, -25.0, -86.4),
@@ -6255,35 +7243,39 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-53.02, 26.5625, -86.4),
-            Vec3::new(-51.0, 34.275, -61.7),
+            Vec3::new(-51.0, 30.5, -61.216),
         ),
         LocalAabb::new(
             Vec3::new(51.0, 26.5625, -86.4),
-            Vec3::new(53.02, 34.275, -61.7),
+            Vec3::new(53.02, 30.5, -61.216),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 28.5, -86.4),
-            Vec3::new(51.0, 34.275, -61.7),
+            Vec3::new(51.0, 30.5, -61.216),
         ),
         LocalAabb::new(
-            Vec3::new(-47.43, 34.275, -86.4),
-            Vec3::new(47.43, 41.975, -61.7),
+            Vec3::new(-53.02, 30.5, -85.8049),
+            Vec3::new(53.02, 34.275, -60.3023),
         ),
         LocalAabb::new(
-            Vec3::new(-41.85, 41.975, -86.4),
-            Vec3::new(41.85, 49.6875, -61.7),
+            Vec3::new(-47.43, 34.275, -84.6818),
+            Vec3::new(47.43, 41.975, -58.4387),
+        ),
+        LocalAabb::new(
+            Vec3::new(-41.85, 41.975, -82.3908),
+            Vec3::new(41.85, 49.6875, -56.5721),
         ),
         LocalAabb::new(
             Vec3::new(-52.98, -32.5, -86.4),
-            Vec3::new(52.98, -25.0, -61.7),
+            Vec3::new(52.98, -25.0, -59.8848),
         ),
         LocalAabb::new(
-            Vec3::new(-47.32, -40.9375, -86.4),
-            Vec3::new(47.32, -32.5, -61.7),
+            Vec3::new(-47.32, -40.9375, -84.1685),
+            Vec3::new(47.32, -32.5, -57.8428),
         ),
         LocalAabb::new(
-            Vec3::new(-41.65, -49.375, -86.4),
-            Vec3::new(41.65, -40.9375, -61.7),
+            Vec3::new(-41.65, -49.375, -81.6581),
+            Vec3::new(41.65, -40.9375, -55.8007),
         ),
         LocalAabb::new(
             Vec3::new(-55.75, -25.0, -61.7),
@@ -6304,119 +7296,166 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-53.32, 27.1875, -61.7),
-            Vec3::new(-51.0, 36.15, -46.0),
+            Vec3::new(-51.0, 30.5, -45.5865),
         ),
         LocalAabb::new(
             Vec3::new(51.0, 27.1875, -61.7),
-            Vec3::new(53.32, 36.15, -46.0),
+            Vec3::new(53.32, 30.5, -45.5865),
         ),
-        LocalAabb::new(Vec3::new(-51.0, 28.5, -61.7), Vec3::new(51.0, 36.15, -46.0)),
+        LocalAabb::new(
+            Vec3::new(-51.0, 28.5, -61.7),
+            Vec3::new(51.0, 30.5, -45.5865),
+        ),
         LocalAabb::new(
             Vec3::new(-51.0, 27.1875, -52.0),
-            Vec3::new(51.0, 28.5, -46.0),
+            Vec3::new(51.0, 28.5, -45.5865),
         ),
         LocalAabb::new(
-            Vec3::new(-47.23, 36.15, -61.7),
-            Vec3::new(47.23, 45.1, -46.0),
+            Vec3::new(-53.32, 30.5, -61.216),
+            Vec3::new(53.32, 36.15, -44.4184),
         ),
         LocalAabb::new(
-            Vec3::new(-41.15, 45.1, -61.7),
-            Vec3::new(41.15, 54.0625, -46.0),
+            Vec3::new(-47.23, 36.15, -59.8485),
+            Vec3::new(47.23, 45.1, -42.5681),
+        ),
+        LocalAabb::new(
+            Vec3::new(-41.15, 45.1, -57.6824),
+            Vec3::new(41.15, 54.0625, -40.7152),
         ),
         LocalAabb::new(
             Vec3::new(-53.22, -35.0, -61.7),
-            Vec3::new(53.22, -25.0, -46.0),
+            Vec3::new(53.22, -25.0, -43.9326),
         ),
         LocalAabb::new(
-            Vec3::new(-46.88, -45.3125, -61.7),
-            Vec3::new(46.88, -35.0, -46.0),
+            Vec3::new(-46.88, -45.3125, -59.2798),
+            Vec3::new(46.88, -35.0, -41.8006),
         ),
         LocalAabb::new(
-            Vec3::new(-40.55, -55.625, -61.7),
-            Vec3::new(40.55, -45.3125, -46.0),
+            Vec3::new(-40.55, -55.625, -56.7839),
+            Vec3::new(40.55, -45.3125, -39.6685),
         ),
         LocalAabb::new(Vec3::new(-56.0, 0.0, -46.0), Vec3::new(56.0, 27.5, -28.0)),
         LocalAabb::new(
             Vec3::new(-53.4, 27.5, -46.0),
-            Vec3::new(53.4, 37.2875, -28.0),
+            Vec3::new(53.4, 30.5, -27.6674),
         ),
         LocalAabb::new(
-            Vec3::new(-46.9, 37.2875, -46.0),
-            Vec3::new(46.9, 47.0875, -28.0),
+            Vec3::new(-53.4, 30.5, -45.5865),
+            Vec3::new(53.4, 37.2875, -26.5387),
         ),
         LocalAabb::new(
-            Vec3::new(-40.4, 47.0875, -46.0),
-            Vec3::new(40.4, 56.875, -28.0),
+            Vec3::new(-46.9, 37.2875, -44.1833),
+            Vec3::new(46.9, 47.0875, -24.909),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.4, 47.0875, -42.1572),
+            Vec3::new(40.4, 56.875, -23.2815),
         ),
         LocalAabb::new(Vec3::new(-56.0, -25.0, -46.0), Vec3::new(56.0, 0.0, -28.0)),
         LocalAabb::new(
             Vec3::new(-53.27, -36.875, -46.0),
-            Vec3::new(53.27, -25.0, -28.0),
+            Vec3::new(53.27, -25.0, -26.0253),
         ),
         LocalAabb::new(
-            Vec3::new(-46.43, -48.75, -46.0),
-            Vec3::new(46.43, -36.875, -28.0),
+            Vec3::new(-46.43, -48.75, -43.5449),
+            Vec3::new(46.43, -36.875, -24.0506),
         ),
         LocalAabb::new(
-            Vec3::new(-39.6, -60.625, -46.0),
-            Vec3::new(39.6, -48.75, -28.0),
+            Vec3::new(-39.6, -60.625, -41.0899),
+            Vec3::new(39.6, -48.75, -22.0758),
         ),
         LocalAabb::new(Vec3::new(-56.0, 0.0, -28.0), Vec3::new(56.0, 27.5, 8.0)),
-        LocalAabb::new(Vec3::new(-53.33, 27.5, -28.0), Vec3::new(53.33, 37.5, 8.0)),
-        LocalAabb::new(Vec3::new(-46.67, 37.5, -28.0), Vec3::new(46.67, 47.5, 8.0)),
-        LocalAabb::new(Vec3::new(-40.0, 47.5, -28.0), Vec3::new(40.0, 57.5, 8.0)),
+        LocalAabb::new(
+            Vec3::new(-53.33, 27.5, -28.0),
+            Vec3::new(53.33, 30.5, 8.1708),
+        ),
+        LocalAabb::new(
+            Vec3::new(-53.33, 30.5, -27.6674),
+            Vec3::new(53.33, 37.5, 8.7685),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.67, 37.5, -26.5034),
+            Vec3::new(46.67, 47.5, 9.6225),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.0, 47.5, -24.8404),
+            Vec3::new(40.0, 57.5, 10.4764),
+        ),
         LocalAabb::new(Vec3::new(-56.0, -25.0, -28.0), Vec3::new(56.0, 0.0, 8.0)),
-        LocalAabb::new(Vec3::new(-53.2, -37.5, -28.0), Vec3::new(53.2, -25.0, 8.0)),
-        LocalAabb::new(Vec3::new(-46.2, -50.0, -28.0), Vec3::new(46.2, -37.5, 8.0)),
-        LocalAabb::new(Vec3::new(-39.2, -62.5, -28.0), Vec3::new(39.2, -50.0, 8.0)),
+        LocalAabb::new(
+            Vec3::new(-53.2, -37.5, -28.0),
+            Vec3::new(53.2, -25.0, 9.0674),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.2, -50.0, -25.9213),
+            Vec3::new(46.2, -37.5, 10.1348),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.2, -62.5, -23.8427),
+            Vec3::new(39.2, -50.0, 11.2022),
+        ),
         LocalAabb::new(Vec3::new(-56.0, 0.0, 8.0), Vec3::new(56.0, 26.875, 22.0)),
         LocalAabb::new(
             Vec3::new(-53.4, 26.875, 8.0),
-            Vec3::new(53.4, 37.0875, 22.0),
+            Vec3::new(53.4, 30.5, 22.1079),
         ),
         LocalAabb::new(
-            Vec3::new(-46.9, 37.0875, 8.0),
-            Vec3::new(46.9, 47.2875, 22.0),
-        ),
-        LocalAabb::new(Vec3::new(-40.4, 47.2875, 8.0), Vec3::new(40.4, 57.5, 22.0)),
-        LocalAabb::new(Vec3::new(-56.0, -26.25, 8.0), Vec3::new(56.0, 0.0, 22.0)),
-        LocalAabb::new(
-            Vec3::new(-53.33, -38.3375, 8.0),
-            Vec3::new(53.33, -26.25, 22.0),
+            Vec3::new(-53.4, 30.5, 8.1708),
+            Vec3::new(53.4, 37.0875, 22.4631),
         ),
         LocalAabb::new(
-            Vec3::new(-46.67, -50.4125, 8.0),
-            Vec3::new(46.67, -38.3375, 22.0),
+            Vec3::new(-46.9, 37.0875, 8.7333),
+            Vec3::new(46.9, 47.2875, 23.0133),
         ),
         LocalAabb::new(
-            Vec3::new(-40.0, -62.5, 8.0),
-            Vec3::new(40.0, -50.4125, 22.0),
+            Vec3::new(-40.4, 47.2875, 9.6043),
+            Vec3::new(40.4, 57.5, 23.564),
+        ),
+        LocalAabb::new(Vec3::new(-56.0, -26.25, 8.0), Vec3::new(56.0, 0.0, 22.0674)),
+        LocalAabb::new(
+            Vec3::new(-53.33, -38.3375, 8.1067),
+            Vec3::new(53.33, -26.25, 22.7193),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.67, -50.4125, 9.1389),
+            Vec3::new(46.67, -38.3375, 23.3706),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.0, -62.5, 10.1701),
+            Vec3::new(40.0, -50.4125, 24.0225),
         ),
         LocalAabb::new(Vec3::new(-56.35, 0.0, 22.0), Vec3::new(56.35, 24.375, 34.0)),
         LocalAabb::new(
             Vec3::new(-54.0, 24.375, 22.0),
-            Vec3::new(54.0, 34.1625, 34.0),
+            Vec3::new(54.0, 30.5, 34.0539),
         ),
         LocalAabb::new(
-            Vec3::new(-48.14, 34.1625, 22.0),
-            Vec3::new(48.14, 43.65, 34.0),
+            Vec3::new(-54.0, 30.5, 22.1079),
+            Vec3::new(54.0, 34.1625, 34.1527),
         ),
         LocalAabb::new(
-            Vec3::new(-42.27, 43.65, 22.0),
-            Vec3::new(42.27, 53.125, 34.0),
-        ),
-        LocalAabb::new(Vec3::new(-56.35, -33.75, 22.0), Vec3::new(56.35, 0.0, 34.0)),
-        LocalAabb::new(
-            Vec3::new(-54.34, -43.225, 22.0),
-            Vec3::new(54.34, -33.75, 34.0),
+            Vec3::new(-48.14, 34.1625, 22.3054),
+            Vec3::new(48.14, 43.65, 34.4085),
         ),
         LocalAabb::new(
-            Vec3::new(-49.3, -52.7125, 22.0),
-            Vec3::new(49.3, -43.225, 34.0),
+            Vec3::new(-42.27, 43.65, 22.8171),
+            Vec3::new(42.27, 53.125, 34.6573),
         ),
         LocalAabb::new(
-            Vec3::new(-44.27, -62.1875, 22.0),
-            Vec3::new(44.27, -52.7125, 34.0),
+            Vec3::new(-56.35, -33.75, 22.0),
+            Vec3::new(56.35, 0.0, 34.236),
+        ),
+        LocalAabb::new(
+            Vec3::new(-54.34, -43.225, 22.4719),
+            Vec3::new(54.34, -33.75, 34.4915),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.3, -52.7125, 22.9829),
+            Vec3::new(49.3, -43.225, 34.7428),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.27, -62.1875, 23.4946),
+            Vec3::new(44.27, -52.545, 34.9472),
         ),
         LocalAabb::new(Vec3::new(-57.05, 0.0, 34.0), Vec3::new(57.05, 18.125, 46.0)),
         LocalAabb::new(
@@ -6424,224 +7463,286 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
             Vec3::new(55.08, 29.1625, 46.0),
         ),
         LocalAabb::new(
-            Vec3::new(-50.14, 29.1625, 34.0),
+            Vec3::new(-50.14, 29.1625, 34.0179),
+            Vec3::new(50.14, 30.5, 46.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-50.14, 30.5, 34.0539),
             Vec3::new(50.14, 36.775, 46.0),
         ),
         LocalAabb::new(
-            Vec3::new(-45.21, 36.775, 34.0),
+            Vec3::new(-45.21, 36.775, 34.2231),
             Vec3::new(45.21, 44.375, 46.0),
         ),
         LocalAabb::new(Vec3::new(-57.05, -46.25, 34.0), Vec3::new(57.05, 0.0, 46.0)),
         LocalAabb::new(
-            Vec3::new(-56.08, -51.35, 34.0),
+            Vec3::new(-56.08, -51.35, 34.573),
             Vec3::new(56.08, -46.25, 46.0),
         ),
         LocalAabb::new(
-            Vec3::new(-53.64, -56.4625, 34.0),
+            Vec3::new(-53.64, -55.545, 34.7106),
             Vec3::new(53.64, -51.35, 46.0),
         ),
         LocalAabb::new(
-            Vec3::new(-51.21, -61.5625, 34.0),
-            Vec3::new(51.21, -56.4625, 46.0),
-        ),
-        LocalAabb::new(Vec3::new(59.4, 0.0, -50.0), Vec3::new(68.5, 34.6625, -42.0)),
-        LocalAabb::new(
-            Vec3::new(53.26, 32.4, -50.0),
-            Vec3::new(66.17, 55.3125, -42.0),
+            Vec3::new(-51.21, -59.625, 34.8237),
+            Vec3::new(51.21, -54.1688, 46.0),
         ),
         LocalAabb::new(
-            Vec3::new(43.49, 50.9375, -50.0),
-            Vec3::new(59.32, 73.05, -42.0),
+            Vec3::new(59.4, 0.0, -50.0),
+            Vec3::new(68.5, 34.6625, -40.7813),
         ),
         LocalAabb::new(
-            Vec3::new(30.75, 66.8625, -50.0),
-            Vec3::new(48.44, 86.65, -42.0),
+            Vec3::new(53.26, 32.4, -49.1587),
+            Vec3::new(66.17, 55.3125, -36.6978),
         ),
         LocalAabb::new(
-            Vec3::new(15.92, 79.075, -50.0),
-            Vec3::new(34.25, 95.2125, -42.0),
+            Vec3::new(43.49, 50.9375, -45.1596),
+            Vec3::new(59.32, 71.3357, -33.5291),
         ),
         LocalAabb::new(
-            Vec3::new(0.0, 86.75, -50.0),
-            Vec3::new(17.73, 98.125, -42.0),
+            Vec3::new(43.49, 71.3357, -40.759),
+            Vec3::new(59.32, 73.05, -33.1901),
         ),
         LocalAabb::new(
-            Vec3::new(-17.73, 86.75, -50.0),
-            Vec3::new(0.0, 98.125, -42.0),
+            Vec3::new(30.75, 66.8625, -41.724),
+            Vec3::new(48.44, 71.3357, -33.5291),
         ),
         LocalAabb::new(
-            Vec3::new(-34.25, 79.075, -50.0),
-            Vec3::new(-15.92, 95.2125, -42.0),
+            Vec3::new(30.75, 71.3357, -40.759),
+            Vec3::new(48.44, 86.65, -30.5007),
         ),
         LocalAabb::new(
-            Vec3::new(-48.44, 66.8625, -50.0),
-            Vec3::new(-30.75, 86.65, -42.0),
+            Vec3::new(15.92, 79.075, -39.0894),
+            Vec3::new(34.25, 95.2125, -28.8074),
         ),
         LocalAabb::new(
-            Vec3::new(-59.32, 50.9375, -50.0),
-            Vec3::new(-43.49, 73.05, -42.0),
+            Vec3::new(0.0, 86.75, -37.4337),
+            Vec3::new(17.73, 98.125, -28.2315),
         ),
         LocalAabb::new(
-            Vec3::new(-66.17, 32.4, -50.0),
-            Vec3::new(-53.26, 55.3125, -42.0),
+            Vec3::new(-17.73, 86.75, -37.4337),
+            Vec3::new(0.0, 98.125, -28.2315),
+        ),
+        LocalAabb::new(
+            Vec3::new(-34.25, 79.075, -39.0894),
+            Vec3::new(-15.92, 95.2125, -28.8074),
+        ),
+        LocalAabb::new(
+            Vec3::new(-48.44, 66.8625, -41.724),
+            Vec3::new(-30.75, 71.3357, -33.5291),
+        ),
+        LocalAabb::new(
+            Vec3::new(-48.44, 71.3357, -40.759),
+            Vec3::new(-30.75, 86.65, -30.5007),
+        ),
+        LocalAabb::new(
+            Vec3::new(-59.32, 50.9375, -45.1596),
+            Vec3::new(-43.49, 71.3357, -33.5291),
+        ),
+        LocalAabb::new(
+            Vec3::new(-59.32, 71.3357, -40.759),
+            Vec3::new(-43.49, 73.05, -33.1901),
+        ),
+        LocalAabb::new(
+            Vec3::new(-66.17, 32.4, -49.1587),
+            Vec3::new(-53.26, 55.3125, -36.6978),
         ),
         LocalAabb::new(
             Vec3::new(-68.5, 0.0, -50.0),
-            Vec3::new(-59.4, 34.6625, -42.0),
+            Vec3::new(-59.4, 34.6625, -40.7813),
         ),
         LocalAabb::new(
             Vec3::new(-68.5, -34.6625, -50.0),
-            Vec3::new(-59.4, 0.0, -42.0),
+            Vec3::new(-59.4, 0.0, -40.0892),
         ),
         LocalAabb::new(
-            Vec3::new(-66.17, -55.3125, -50.0),
-            Vec3::new(-53.26, -32.4, -42.0),
+            Vec3::new(-66.17, -55.3125, -48.4036),
+            Vec3::new(-53.26, -32.4, -36.0056),
         ),
         LocalAabb::new(
-            Vec3::new(-59.32, -73.05, -50.0),
-            Vec3::new(-43.49, -50.9375, -42.0),
+            Vec3::new(-59.32, -73.05, -40.004),
+            Vec3::new(-43.49, -71.3357, -32.498),
         ),
         LocalAabb::new(
-            Vec3::new(-48.44, -86.65, -50.0),
-            Vec3::new(-30.75, -66.8625, -42.0),
+            Vec3::new(-59.32, -71.3357, -44.4045),
+            Vec3::new(-43.49, -50.9375, -32.837),
         ),
         LocalAabb::new(
-            Vec3::new(-34.25, -95.2125, -50.0),
-            Vec3::new(-15.92, -79.075, -42.0),
+            Vec3::new(-48.44, -86.65, -40.004),
+            Vec3::new(-30.75, -71.3357, -29.8085),
         ),
         LocalAabb::new(
-            Vec3::new(-17.73, -98.125, -50.0),
-            Vec3::new(0.0, -86.75, -42.0),
+            Vec3::new(-48.44, -71.3357, -40.969),
+            Vec3::new(-30.75, -66.8625, -32.837),
         ),
         LocalAabb::new(
-            Vec3::new(0.0, -98.125, -50.0),
-            Vec3::new(17.73, -86.75, -42.0),
+            Vec3::new(-34.25, -95.2125, -38.3344),
+            Vec3::new(-15.92, -79.075, -28.1153),
         ),
         LocalAabb::new(
-            Vec3::new(15.92, -95.2125, -50.0),
-            Vec3::new(34.25, -79.075, -42.0),
+            Vec3::new(-17.73, -98.125, -36.6787),
+            Vec3::new(0.0, -86.75, -27.5393),
         ),
         LocalAabb::new(
-            Vec3::new(30.75, -86.65, -50.0),
-            Vec3::new(48.44, -66.8625, -42.0),
+            Vec3::new(0.0, -98.125, -36.6787),
+            Vec3::new(17.73, -86.75, -27.5393),
         ),
         LocalAabb::new(
-            Vec3::new(43.49, -73.05, -50.0),
-            Vec3::new(59.32, -50.9375, -42.0),
+            Vec3::new(15.92, -95.2125, -38.3344),
+            Vec3::new(34.25, -79.075, -28.1153),
         ),
         LocalAabb::new(
-            Vec3::new(53.26, -55.3125, -50.0),
-            Vec3::new(66.17, -32.4, -42.0),
+            Vec3::new(30.75, -86.65, -40.004),
+            Vec3::new(48.44, -71.3357, -29.8085),
+        ),
+        LocalAabb::new(
+            Vec3::new(30.75, -71.3357, -40.969),
+            Vec3::new(48.44, -66.8625, -32.837),
+        ),
+        LocalAabb::new(
+            Vec3::new(43.49, -73.05, -40.004),
+            Vec3::new(59.32, -71.3357, -32.498),
+        ),
+        LocalAabb::new(
+            Vec3::new(43.49, -71.3357, -44.4045),
+            Vec3::new(59.32, -50.9375, -32.837),
+        ),
+        LocalAabb::new(
+            Vec3::new(53.26, -55.3125, -48.4036),
+            Vec3::new(66.17, -32.4, -36.0056),
         ),
         LocalAabb::new(
             Vec3::new(59.4, -34.6625, -50.0),
-            Vec3::new(68.5, 0.0, -42.0),
+            Vec3::new(68.5, 0.0, -40.0892),
         ),
         LocalAabb::new(
-            Vec3::new(-2.86, 55.0, -53.8),
-            Vec3::new(2.86, 66.4625, -38.2),
+            Vec3::new(-2.86, 55.0, -47.8569),
+            Vec3::new(2.86, 66.4625, -31.017),
         ),
         LocalAabb::new(
-            Vec3::new(-2.49, 66.4625, -53.8),
-            Vec3::new(2.49, 77.9125, -38.2),
+            Vec3::new(-2.49, 66.4625, -45.2862),
+            Vec3::new(2.49, 71.3357, -30.0949),
         ),
         LocalAabb::new(
-            Vec3::new(-2.13, 77.9125, -53.8),
-            Vec3::new(2.13, 89.375, -38.2),
+            Vec3::new(-2.49, 71.3357, -44.1933),
+            Vec3::new(2.49, 77.9125, -28.8505),
         ),
         LocalAabb::new(
-            Vec3::new(-2.86, -68.125, -53.8),
-            Vec3::new(2.86, -57.5, -38.2),
+            Vec3::new(-2.13, 77.9125, -42.7183),
+            Vec3::new(2.13, 89.375, -26.6816),
         ),
         LocalAabb::new(
-            Vec3::new(-2.49, -78.75, -53.8),
-            Vec3::new(2.49, -68.125, -38.2),
+            Vec3::new(-2.86, -68.125, -46.5112),
+            Vec3::new(2.86, -57.5, -30.0402),
         ),
         LocalAabb::new(
-            Vec3::new(-2.13, -89.375, -53.8),
-            Vec3::new(2.13, -78.75, -38.2),
+            Vec3::new(-2.49, -78.75, -43.4083),
+            Vec3::new(2.49, -71.3357, -28.0298),
         ),
         LocalAabb::new(
-            Vec3::new(43.24, 40.0, -50.8),
-            Vec3::new(48.95, 44.7875, -41.2),
+            Vec3::new(-2.49, -71.3357, -44.1284),
+            Vec3::new(2.49, -68.125, -29.4327),
         ),
         LocalAabb::new(
-            Vec3::new(45.65, 44.7875, -50.8),
-            Vec3::new(50.93, 49.575, -41.2),
+            Vec3::new(-2.13, -89.375, -41.7455),
+            Vec3::new(2.13, -78.75, -26.0194),
         ),
         LocalAabb::new(
-            Vec3::new(48.07, 49.575, -50.8),
-            Vec3::new(52.9, 54.375, -41.2),
+            Vec3::new(43.24, 40.0, -48.2984),
+            Vec3::new(48.95, 44.7875, -38.0084),
         ),
         LocalAabb::new(
-            Vec3::new(-48.95, 40.0, -50.8),
-            Vec3::new(-43.24, 44.7875, -41.2),
+            Vec3::new(45.65, 44.7875, -47.257),
+            Vec3::new(50.93, 49.575, -37.0702),
         ),
         LocalAabb::new(
-            Vec3::new(-50.93, 44.7875, -50.8),
-            Vec3::new(-45.65, 49.575, -41.2),
+            Vec3::new(48.07, 49.575, -46.2156),
+            Vec3::new(52.9, 54.375, -36.1297),
         ),
         LocalAabb::new(
-            Vec3::new(-52.9, 49.575, -50.8),
-            Vec3::new(-48.07, 54.375, -41.2),
+            Vec3::new(-48.95, 40.0, -48.2984),
+            Vec3::new(-43.24, 44.7875, -38.0084),
         ),
         LocalAabb::new(
-            Vec3::new(-48.95, -44.7875, -50.8),
-            Vec3::new(-43.24, -40.0, -41.2),
+            Vec3::new(-50.93, 44.7875, -47.257),
+            Vec3::new(-45.65, 49.575, -37.0702),
         ),
         LocalAabb::new(
-            Vec3::new(-50.93, -49.575, -50.8),
-            Vec3::new(-45.65, -44.7875, -41.2),
+            Vec3::new(-52.9, 49.575, -46.2156),
+            Vec3::new(-48.07, 54.375, -36.1297),
         ),
         LocalAabb::new(
-            Vec3::new(-52.9, -54.375, -50.8),
-            Vec3::new(-48.07, -49.575, -41.2),
+            Vec3::new(-48.95, -44.7875, -47.5371),
+            Vec3::new(-43.24, -40.0, -37.3225),
         ),
         LocalAabb::new(
-            Vec3::new(43.24, -44.7875, -50.8),
-            Vec3::new(48.95, -40.0, -41.2),
+            Vec3::new(-50.93, -49.575, -46.4957),
+            Vec3::new(-45.65, -44.7875, -36.3844),
         ),
         LocalAabb::new(
-            Vec3::new(45.65, -49.575, -50.8),
-            Vec3::new(50.93, -44.7875, -41.2),
+            Vec3::new(-52.9, -54.375, -45.4542),
+            Vec3::new(-48.07, -49.575, -35.4438),
         ),
         LocalAabb::new(
-            Vec3::new(48.07, -54.375, -50.8),
-            Vec3::new(52.9, -49.575, -41.2),
-        ),
-        LocalAabb::new(Vec3::new(-7.0, 93.75, -52.5), Vec3::new(7.0, 100.0, -39.5)),
-        LocalAabb::new(
-            Vec3::new(-7.0, -100.0, -52.5),
-            Vec3::new(7.0, -93.75, -39.5),
+            Vec3::new(43.24, -44.7875, -47.5371),
+            Vec3::new(48.95, -40.0, -37.3225),
         ),
         LocalAabb::new(
-            Vec3::new(40.0, 39.375, -33.0),
-            Vec3::new(57.4, 55.625, 21.8),
+            Vec3::new(45.65, -49.575, -46.4957),
+            Vec3::new(50.93, -44.7875, -36.3844),
         ),
         LocalAabb::new(
-            Vec3::new(-57.4, 39.375, -33.0),
-            Vec3::new(-40.0, 55.625, 21.8),
+            Vec3::new(48.07, -54.375, -45.4542),
+            Vec3::new(52.9, -49.575, -35.4438),
         ),
         LocalAabb::new(
-            Vec3::new(-10.0, 47.5, -94.0),
-            Vec3::new(10.0, 64.375, -56.0),
+            Vec3::new(-7.0, 93.75, -38.057),
+            Vec3::new(7.0, 100.0, -25.7624),
         ),
-        LocalAabb::new(Vec3::new(-14.0, 57.5, -31.0), Vec3::new(14.0, 61.5, -3.0)),
-        LocalAabb::new(Vec3::new(-9.0, -71.25, -23.0), Vec3::new(9.0, -62.5, -5.0)),
-        LocalAabb::new(Vec3::new(-11.5, -58.75, 46.0), Vec3::new(11.5, -17.5, 68.0)),
-        LocalAabb::new(Vec3::new(-59.0, -17.5, 46.0), Vec3::new(-13.5, -12.5, 71.5)),
+        LocalAabb::new(
+            Vec3::new(-7.0, -100.0, -37.2823),
+            Vec3::new(7.0, -93.75, -25.0899),
+        ),
+        LocalAabb::new(
+            Vec3::new(40.0, 39.375, -31.0694),
+            Vec3::new(57.4, 55.625, 23.2751),
+        ),
+        LocalAabb::new(
+            Vec3::new(-57.4, 39.375, -31.0694),
+            Vec3::new(-40.0, 55.625, 23.2751),
+        ),
+        LocalAabb::new(
+            Vec3::new(-10.0, 47.5, -88.0225),
+            Vec3::new(10.0, 64.375, -47.777),
+        ),
+        LocalAabb::new(
+            Vec3::new(-14.0, 57.5, -25.982),
+            Vec3::new(14.0, 61.5, 0.6337),
+        ),
+        LocalAabb::new(
+            Vec3::new(-9.0, -71.25, -17.1854),
+            Vec3::new(9.0, -62.5, 0.3006),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.5, -55.3125, 46.0),
+            Vec3::new(11.5, -17.5, 68.0),
+        ),
+        LocalAabb::new(Vec3::new(-58.5, -17.5, 46.0), Vec3::new(-13.5, -12.5, 71.5)),
         LocalAabb::new(Vec3::new(13.5, -17.5, 46.0), Vec3::new(58.0, -6.25, 64.0)),
         LocalAabb::new(Vec3::new(57.0, -50.0, 46.0), Vec3::new(76.0, -30.0, 53.0)),
         LocalAabb::new(Vec3::new(-76.0, -50.0, 46.0), Vec3::new(-57.0, -30.0, 53.0)),
-        LocalAabb::new(Vec3::new(76.0, -73.75, 117.2), Vec3::new(81.5, 4.0, 122.8)),
         LocalAabb::new(
-            Vec3::new(-81.5, -73.75, 117.2),
+            Vec3::new(76.0, -62.8125, 117.2),
+            Vec3::new(81.5, 4.0, 122.8),
+        ),
+        LocalAabb::new(
+            Vec3::new(-81.5, -62.8125, 117.2),
             Vec3::new(-76.0, 4.0, 122.8),
         ),
         LocalAabb::new(Vec3::new(-76.0, -4.0, 117.2), Vec3::new(76.0, 4.0, 122.8)),
         LocalAabb::new(
-            Vec3::new(-76.0, -73.75, 117.2),
-            Vec3::new(76.0, -68.75, 122.8),
+            Vec3::new(-76.0, -62.8125, 117.2),
+            Vec3::new(76.0, -60.3125, 122.8),
         ),
         LocalAabb::new(
             Vec3::new(-37.0, -25.0, -132.0),
@@ -6655,22 +7756,22 @@ pub(crate) static SECTOR_HQ: StationSpec = StationSpec {
             Vec3::new(-37.0, 28.5, -56.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -25.0, -132.0), Vec3::new(51.0, 28.5, -56.0)),
-        LocalAabb::new(Vec3::new(57.5, 44.0, -24.0), Vec3::new(143.3, 51.0, 22.0)),
+        LocalAabb::new(Vec3::new(57.5, 44.0, -58.0), Vec3::new(143.3, 51.0, 22.0)),
         LocalAabb::new(
-            Vec3::new(143.3, 44.6667, -14.0),
+            Vec3::new(143.3, 44.6667, -36.6667),
             Vec3::new(229.1, 50.3333, 22.0),
         ),
         LocalAabb::new(
-            Vec3::new(229.1, 45.3333, -4.0),
+            Vec3::new(229.1, 45.3333, -15.3333),
             Vec3::new(314.9, 49.6667, 22.0),
         ),
-        LocalAabb::new(Vec3::new(-143.3, 44.0, -24.0), Vec3::new(-57.5, 51.0, 22.0)),
+        LocalAabb::new(Vec3::new(-143.3, 44.0, -58.0), Vec3::new(-57.5, 51.0, 22.0)),
         LocalAabb::new(
-            Vec3::new(-229.1, 44.6667, -14.0),
+            Vec3::new(-229.1, 44.6667, -36.6667),
             Vec3::new(-143.3, 50.3333, 22.0),
         ),
         LocalAabb::new(
-            Vec3::new(-314.9, 45.3333, -4.0),
+            Vec3::new(-314.9, 45.3333, -15.3333),
             Vec3::new(-229.1, 49.6667, 22.0),
         ),
         LocalAabb::new(
@@ -6805,11 +7906,11 @@ pub(crate) static RESEARCH: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(311.9, 1.895, 1.286),
+            position: Vec3::new(311.9, 1.895, 0.476),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(293.7, -2.029, 0.286),
+            position: Vec3::new(293.7, -2.029, -1.657),
         },
         TurretMount {
             size: ModuleSize::Small,
@@ -6822,19 +7923,19 @@ pub(crate) static RESEARCH: StationSpec = StationSpec {
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(0.0, 62.125, 2.5),
+            position: Vec3::new(0.0, 62.125, 5.2362),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, -72.75, -12.0),
+            position: Vec3::new(0.0, -72.75, -5.4644),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(46.0, 16.875, -64.18),
+            position: Vec3::new(46.0, 16.875, -63.9303),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-46.0, 16.875, -64.18),
+            position: Vec3::new(-46.0, 16.875, -63.9303),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
@@ -6842,11 +7943,11 @@ pub(crate) static RESEARCH: StationSpec = StationSpec {
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(32.2, -26.875, 13.0),
+            position: Vec3::new(32.2, -26.875, 13.3411),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-32.2, -26.875, 13.0),
+            position: Vec3::new(-32.2, -26.875, 13.3411),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -6885,38 +7986,56 @@ pub(crate) static RESEARCH: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-44.0, 12.5, -97.05),
-            Vec3::new(44.0, 18.75, -18.0),
+            Vec3::new(44.0, 18.75, -17.6458),
         ),
         LocalAabb::new(
             Vec3::new(-40.0, -22.5, -97.05),
-            Vec3::new(40.0, -12.5, -18.0),
+            Vec3::new(40.0, -12.5, -16.7119),
         ),
         LocalAabb::new(
-            Vec3::new(-50.0, -23.125, -18.0),
-            Vec3::new(50.0, 18.75, 10.0),
+            Vec3::new(-50.0, -23.125, -17.6458),
+            Vec3::new(50.0, 18.75, 10.3602),
         ),
-        LocalAabb::new(Vec3::new(-47.0, -18.75, 10.0), Vec3::new(47.0, 17.5, 26.0)),
+        LocalAabb::new(
+            Vec3::new(-47.0, -18.75, 10.0508),
+            Vec3::new(47.0, 17.5, 26.0),
+        ),
         LocalAabb::new(Vec3::new(-37.0, -7.5, 26.0), Vec3::new(37.0, 16.25, 41.0)),
         LocalAabb::new(Vec3::new(-25.0, 0.0, 41.0), Vec3::new(25.0, 15.0, 55.0)),
         LocalAabb::new(
-            Vec3::new(-30.0, 18.75, -41.0),
-            Vec3::new(30.0, 28.75, -14.0),
+            Vec3::new(-30.0, 18.75, -40.4314),
+            Vec3::new(30.0, 28.75, -12.5305),
         ),
-        LocalAabb::new(Vec3::new(-41.0, 18.75, -14.0), Vec3::new(41.0, 38.75, 8.0)),
-        LocalAabb::new(Vec3::new(-41.0, 18.75, 8.0), Vec3::new(41.0, 47.5, 28.0)),
+        LocalAabb::new(
+            Vec3::new(-41.0, 18.75, -13.6831),
+            Vec3::new(41.0, 38.75, 8.9254),
+        ),
+        LocalAabb::new(Vec3::new(-41.0, 18.75, 8.1119), Vec3::new(41.0, 47.5, 28.0)),
         LocalAabb::new(Vec3::new(-31.0, 18.75, 28.0), Vec3::new(31.0, 53.75, 47.0)),
-        LocalAabb::new(Vec3::new(-3.6, 56.875, -1.1), Vec3::new(3.6, 61.875, 6.1)),
-        LocalAabb::new(Vec3::new(40.0, 12.5, -63.8), Vec3::new(52.0, 20.625, -20.0)),
+        LocalAabb::new(
+            Vec3::new(-3.6, 56.875, 1.8236),
+            Vec3::new(3.6, 61.875, 8.2616),
+        ),
+        LocalAabb::new(
+            Vec3::new(40.0, 12.5, -63.8),
+            Vec3::new(52.0, 20.625, -19.3729),
+        ),
         LocalAabb::new(
             Vec3::new(-52.0, 12.5, -63.8),
-            Vec3::new(-40.0, 20.625, -20.0),
+            Vec3::new(-40.0, 20.625, -19.3729),
         ),
-        LocalAabb::new(Vec3::new(-32.0, -38.75, 2.0), Vec3::new(32.0, -18.75, 20.0)),
         LocalAabb::new(
-            Vec3::new(-11.0, -72.5, -23.9),
-            Vec3::new(11.0, -23.75, -1.0),
+            Vec3::new(-32.0, -38.75, 2.3814),
+            Vec3::new(32.0, -18.75, 20.0),
         ),
-        LocalAabb::new(Vec3::new(-5.4, -73.125, -1.0), Vec3::new(5.4, -62.5, 30.0)),
+        LocalAabb::new(
+            Vec3::new(-11.0, -72.5, -22.2258),
+            Vec3::new(11.0, -23.75, 3.2712),
+        ),
+        LocalAabb::new(
+            Vec3::new(-5.4, -73.125, 2.5593),
+            Vec3::new(5.4, -62.5, 30.0),
+        ),
         LocalAabb::new(Vec3::new(-5.4, -67.5, 30.0), Vec3::new(5.4, -53.75, 63.0)),
         LocalAabb::new(
             Vec3::new(-129.0, -2.375, -19.0),
@@ -6932,22 +8051,25 @@ pub(crate) static RESEARCH: StationSpec = StationSpec {
             Vec3::new(-129.0, 7.5, -11.0),
         ),
         LocalAabb::new(
-            Vec3::new(42.5, -47.5, -39.936),
-            Vec3::new(50.8, -40.0, 7.44),
+            Vec3::new(42.5, -47.5, -34.3487),
+            Vec3::new(50.8, -40.0, 8.9302),
         ),
         LocalAabb::new(
             Vec3::new(-19.44, -47.5, 30.5),
             Vec3::new(19.44, -40.0, 38.8),
         ),
         LocalAabb::new(
-            Vec3::new(-50.8, -47.5, -39.936),
-            Vec3::new(-42.5, -40.0, 7.44),
+            Vec3::new(-50.8, -47.5, -34.3487),
+            Vec3::new(-42.5, -40.0, 8.9302),
         ),
         LocalAabb::new(
             Vec3::new(-19.44, -47.5, -98.8),
-            Vec3::new(19.44, -40.0, -83.75),
+            Vec3::new(19.44, -40.0, -71.4407),
         ),
-        LocalAabb::new(Vec3::new(32.53, -47.5, 5.6), Vec3::new(46.93, -40.0, 23.92)),
+        LocalAabb::new(
+            Vec3::new(32.53, -47.5, 6.9424),
+            Vec3::new(46.93, -40.0, 23.92),
+        ),
         LocalAabb::new(
             Vec3::new(17.6, -47.5, 20.53),
             Vec3::new(35.92, -40.0, 34.93),
@@ -6957,56 +8079,56 @@ pub(crate) static RESEARCH: StationSpec = StationSpec {
             Vec3::new(-17.6, -40.0, 34.93),
         ),
         LocalAabb::new(
-            Vec3::new(-46.93, -47.5, 5.6),
+            Vec3::new(-46.93, -47.5, 6.9424),
             Vec3::new(-32.53, -40.0, 23.92),
         ),
         LocalAabb::new(
-            Vec3::new(-46.93, -47.5, -71.248),
-            Vec3::new(-32.53, -40.0, -36.44),
+            Vec3::new(-46.93, -47.5, -62.7418),
+            Vec3::new(-32.53, -40.0, -29.7437),
         ),
         LocalAabb::new(
-            Vec3::new(-35.92, -47.5, -92.167),
-            Vec3::new(-17.6, -40.0, -64.807),
+            Vec3::new(-35.92, -47.5, -81.7108),
+            Vec3::new(-17.6, -40.0, -54.7452),
         ),
         LocalAabb::new(
-            Vec3::new(17.6, -47.5, -92.167),
-            Vec3::new(35.92, -40.0, -64.807),
+            Vec3::new(17.6, -47.5, -81.7108),
+            Vec3::new(35.92, -40.0, -54.7452),
         ),
         LocalAabb::new(
-            Vec3::new(32.53, -47.5, -71.248),
-            Vec3::new(46.93, -40.0, -36.44),
+            Vec3::new(32.53, -47.5, -62.7418),
+            Vec3::new(46.93, -40.0, -29.7437),
         ),
         LocalAabb::new(
-            Vec3::new(29.19, -64.25, -28.764),
-            Vec3::new(35.44, -58.25, 1.56),
+            Vec3::new(29.19, -64.25, -21.2014),
+            Vec3::new(35.44, -58.25, 4.7948),
         ),
         LocalAabb::new(
-            Vec3::new(-13.56, -64.25, 17.19),
+            Vec3::new(-13.56, -64.25, 17.6258),
             Vec3::new(13.56, -58.25, 23.44),
         ),
         LocalAabb::new(
-            Vec3::new(-35.44, -64.25, -28.764),
-            Vec3::new(-29.19, -58.25, 1.56),
+            Vec3::new(-35.44, -64.25, -21.2014),
+            Vec3::new(-29.19, -58.25, 4.7948),
         ),
         LocalAabb::new(
-            Vec3::new(-13.56, -64.25, -70.336),
-            Vec3::new(13.56, -58.25, -58.461),
+            Vec3::new(-13.56, -64.25, -56.3263),
+            Vec3::new(13.56, -58.25, -44.6971),
         ),
         LocalAabb::new(
-            Vec3::new(12.09, -64.25, 0.09),
+            Vec3::new(12.09, -64.25, 3.1777),
             Vec3::new(32.74, -58.25, 20.74),
         ),
         LocalAabb::new(
-            Vec3::new(-32.74, -64.25, 0.09),
+            Vec3::new(-32.74, -64.25, 3.1777),
             Vec3::new(-12.09, -58.25, 20.74),
         ),
         LocalAabb::new(
-            Vec3::new(-32.74, -64.25, -65.206),
-            Vec3::new(-12.09, -58.25, -25.971),
+            Vec3::new(-32.74, -64.25, -51.9918),
+            Vec3::new(-12.09, -58.25, -17.9066),
         ),
         LocalAabb::new(
-            Vec3::new(12.09, -64.25, -65.206),
-            Vec3::new(32.74, -58.25, -25.971),
+            Vec3::new(12.09, -64.25, -51.9918),
+            Vec3::new(32.74, -58.25, -17.9066),
         ),
         LocalAabb::new(Vec3::new(-37.0, -12.5, -98.0), Vec3::new(37.0, -9.0, -22.0)),
         LocalAabb::new(Vec3::new(-37.0, 9.0, -98.0), Vec3::new(37.0, 16.0, -22.0)),
@@ -7016,13 +8138,13 @@ pub(crate) static RESEARCH: StationSpec = StationSpec {
             Vec3::new(-37.0, 16.0, -22.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -12.5, -98.0), Vec3::new(51.0, 16.0, -22.0)),
-        LocalAabb::new(Vec3::new(51.9, -3.5, -36.0), Vec3::new(142.9, 3.5, 10.0)),
+        LocalAabb::new(Vec3::new(51.9, -3.5, -70.0), Vec3::new(142.9, 3.5, 10.0)),
         LocalAabb::new(
-            Vec3::new(142.9, -2.8333, -26.0),
+            Vec3::new(142.9, -2.8333, -48.6667),
             Vec3::new(233.9, 2.8333, 10.0),
         ),
         LocalAabb::new(
-            Vec3::new(233.9, -2.1667, -16.0),
+            Vec3::new(233.9, -2.1667, -27.3333),
             Vec3::new(324.9, 2.1667, 10.0),
         ),
         LocalAabb::new(
@@ -7871,68 +8993,68 @@ pub(crate) static CHEMISTRY: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, 65.375, -57.0),
+            position: Vec3::new(0.0, 65.375, -48.2334),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, -76.125, -48.0),
+            position: Vec3::new(0.0, -76.125, -37.8719),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, 54.875, -130.0),
+            position: Vec3::new(0.0, 54.875, -117.3061),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, 54.875, 16.0),
+            position: Vec3::new(0.0, 54.875, 17.1107),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-28.0, -69.125, 19.0),
+            position: Vec3::new(-28.0, -64.6042, 20.1697),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(28.0, -69.125, 19.0),
+            position: Vec3::new(28.0, -64.6042, 20.1697),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(34.0, 17.0, -165.24),
+            position: Vec3::new(34.0, 17.0, -164.8416),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(34.0, -17.0, -165.24),
+            position: Vec3::new(34.0, -17.0, -163.447),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-34.0, 17.0, -165.24),
+            position: Vec3::new(-34.0, 17.0, -164.8416),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-34.0, -17.0, -165.24),
+            position: Vec3::new(-34.0, -17.0, -163.447),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(24.0, -37.75, -103.3),
+            position: Vec3::new(24.0, -37.75, -96.431),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-24.0, -37.75, -103.3),
+            position: Vec3::new(-24.0, -37.75, -96.431),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, 54.75, -102.8),
+            position: Vec3::new(0.0, 54.75, -92.298),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, 54.75, -11.2),
+            position: Vec3::new(0.0, 54.75, -7.9418),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(29.6, -45.0, -48.0),
+            position: Vec3::new(29.6, -45.0, -42.8265),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-29.6, -45.0, -48.0),
+            position: Vec3::new(-29.6, -45.0, -42.8265),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -7944,11 +9066,11 @@ pub(crate) static CHEMISTRY: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(51.7, -7.5, 19.0),
+            position: Vec3::new(50.8881, -7.5, 19.0),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-51.7, -7.5, 19.0),
+            position: Vec3::new(-50.8881, -7.5, 19.0),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -8003,27 +9125,51 @@ pub(crate) static CHEMISTRY: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-52.5, 12.5, -164.86),
-            Vec3::new(52.5, 18.25, -143.2),
+            Vec3::new(52.5, 16.8125, -142.9128),
         ),
         LocalAabb::new(
-            Vec3::new(-52.5, -18.25, -164.86),
-            Vec3::new(52.5, -12.5, -143.2),
+            Vec3::new(-52.5, 16.8125, -164.5369),
+            Vec3::new(52.5, 18.25, -142.4047),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.5, -18.25, -163.145),
+            Vec3::new(52.5, -16.8125, -141.1676),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.5, -16.8125, -164.86),
+            Vec3::new(52.5, -12.5, -141.6757),
         ),
         LocalAabb::new(
             Vec3::new(-48.3, 12.5, -164.86),
-            Vec3::new(48.3, 22.875, -143.2),
+            Vec3::new(48.3, 16.8125, -142.9128),
         ),
         LocalAabb::new(
-            Vec3::new(-48.3, -22.875, -164.86),
-            Vec3::new(48.3, -12.5, -143.2),
+            Vec3::new(-48.3, 16.8125, -164.5369),
+            Vec3::new(48.3, 22.875, -140.7699),
+        ),
+        LocalAabb::new(
+            Vec3::new(-48.3, -22.875, -163.145),
+            Vec3::new(48.3, -16.8125, -139.5328),
+        ),
+        LocalAabb::new(
+            Vec3::new(-48.3, -16.8125, -164.86),
+            Vec3::new(48.3, -12.5, -141.6757),
         ),
         LocalAabb::new(
             Vec3::new(-44.6, 12.5, -164.86),
-            Vec3::new(44.6, 26.875, -143.2),
+            Vec3::new(44.6, 16.8125, -142.9128),
         ),
         LocalAabb::new(
-            Vec3::new(-44.6, -26.875, -164.86),
-            Vec3::new(44.6, -12.5, -143.2),
+            Vec3::new(-44.6, 16.8125, -164.5369),
+            Vec3::new(44.6, 26.875, -139.356),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.6, -26.875, -163.145),
+            Vec3::new(44.6, -16.8125, -138.1189),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.6, -16.8125, -164.86),
+            Vec3::new(44.6, -12.5, -141.6757),
         ),
         LocalAabb::new(
             Vec3::new(-52.5, -12.5, -164.86),
@@ -8035,27 +9181,27 @@ pub(crate) static CHEMISTRY: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-53.0, 12.5, -143.2),
-            Vec3::new(53.0, 22.0, -120.4),
+            Vec3::new(53.0, 22.0, -118.5584),
         ),
         LocalAabb::new(
             Vec3::new(-53.0, -22.0, -143.2),
-            Vec3::new(53.0, -12.5, -120.4),
+            Vec3::new(53.0, -12.5, -117.4841),
         ),
         LocalAabb::new(
             Vec3::new(-47.0, 12.5, -143.2),
-            Vec3::new(47.0, 28.75, -120.4),
+            Vec3::new(47.0, 28.75, -116.4865),
         ),
         LocalAabb::new(
             Vec3::new(-47.0, -28.75, -143.2),
-            Vec3::new(47.0, -12.5, -120.4),
+            Vec3::new(47.0, -12.5, -115.4122),
         ),
         LocalAabb::new(
             Vec3::new(-41.6, 12.5, -143.2),
-            Vec3::new(41.6, 34.625, -120.4),
+            Vec3::new(41.6, 34.625, -114.6833),
         ),
         LocalAabb::new(
             Vec3::new(-41.6, -34.625, -143.2),
-            Vec3::new(41.6, -12.5, -120.4),
+            Vec3::new(41.6, -12.5, -113.609),
         ),
         LocalAabb::new(
             Vec3::new(-53.0, -12.5, -143.2),
@@ -8065,84 +9211,177 @@ pub(crate) static CHEMISTRY: StationSpec = StationSpec {
             Vec3::new(51.0, -12.5, -143.2),
             Vec3::new(53.0, 12.5, -120.4),
         ),
-        LocalAabb::new(Vec3::new(-53.0, 12.5, -120.4), Vec3::new(53.0, 22.5, -86.0)),
+        LocalAabb::new(
+            Vec3::new(-53.0, 12.5, -120.4),
+            Vec3::new(53.0, 22.5, -84.4612),
+        ),
         LocalAabb::new(
             Vec3::new(-53.0, -22.5, -120.4),
-            Vec3::new(53.0, -12.5, -86.0),
+            Vec3::new(53.0, -12.5, -83.6327),
         ),
-        LocalAabb::new(Vec3::new(-45.8, 12.5, -120.4), Vec3::new(45.8, 30.5, -86.0)),
+        LocalAabb::new(
+            Vec3::new(-45.8, 12.5, -120.4),
+            Vec3::new(45.8, 30.5, -82.5673),
+        ),
         LocalAabb::new(
             Vec3::new(-45.8, -30.5, -120.4),
-            Vec3::new(45.8, -12.5, -86.0),
+            Vec3::new(45.8, -12.5, -81.7388),
         ),
-        LocalAabb::new(Vec3::new(-39.4, 12.5, -120.4), Vec3::new(39.4, 37.5, -86.0)),
+        LocalAabb::new(
+            Vec3::new(-39.4, 12.5, -120.4),
+            Vec3::new(39.4, 37.5, -80.9102),
+        ),
         LocalAabb::new(
             Vec3::new(-39.4, -37.5, -120.4),
-            Vec3::new(39.4, -12.5, -86.0),
+            Vec3::new(39.4, -12.5, -80.0816),
         ),
         LocalAabb::new(
             Vec3::new(-53.0, -12.5, -120.4),
             Vec3::new(-51.0, 12.5, -86.0),
         ),
         LocalAabb::new(Vec3::new(51.0, -12.5, -120.4), Vec3::new(53.0, 12.5, -86.0)),
-        LocalAabb::new(Vec3::new(-53.0, -22.5, -86.0), Vec3::new(53.0, 22.5, -14.0)),
-        LocalAabb::new(Vec3::new(-45.8, -30.5, -86.0), Vec3::new(45.8, 30.5, -14.0)),
-        LocalAabb::new(Vec3::new(-39.4, -37.5, -86.0), Vec3::new(39.4, 37.5, -14.0)),
-        LocalAabb::new(Vec3::new(-53.0, -30.25, -14.0), Vec3::new(53.0, 22.5, -3.0)),
-        LocalAabb::new(Vec3::new(-45.8, -38.25, -14.0), Vec3::new(45.8, 30.5, -3.0)),
-        LocalAabb::new(Vec3::new(-39.4, -45.25, -14.0), Vec3::new(39.4, 37.5, -3.0)),
-        LocalAabb::new(Vec3::new(-53.0, -46.0, -3.0), Vec3::new(53.0, 22.5, 8.0)),
-        LocalAabb::new(Vec3::new(-45.8, -53.875, -3.0), Vec3::new(45.8, 30.5, 8.0)),
-        LocalAabb::new(Vec3::new(-39.4, -61.0, -3.0), Vec3::new(39.4, 37.5, 8.0)),
-        LocalAabb::new(Vec3::new(-51.5, -54.75, 8.0), Vec3::new(51.5, 18.5, 30.0)),
-        LocalAabb::new(Vec3::new(-44.8, -62.25, 8.0), Vec3::new(44.8, 26.0, 30.0)),
-        LocalAabb::new(Vec3::new(-38.8, -68.75, 8.0), Vec3::new(38.8, 32.5, 30.0)),
         LocalAabb::new(
-            Vec3::new(-10.9, 37.5, -140.92),
-            Vec3::new(10.9, 46.25, -119.07),
+            Vec3::new(-53.0, -22.5, -84.4612),
+            Vec3::new(53.0, 22.5, -13.102),
         ),
         LocalAabb::new(
-            Vec3::new(-7.8, 46.25, -137.88),
-            Vec3::new(7.8, 53.0, -122.11),
+            Vec3::new(-45.8, -30.5, -82.5673),
+            Vec3::new(45.8, 30.5, -12.3837),
         ),
         LocalAabb::new(
-            Vec3::new(-10.9, 37.5, -113.75),
-            Vec3::new(10.9, 46.25, -91.9),
+            Vec3::new(-39.4, -37.5, -80.9102),
+            Vec3::new(39.4, 37.5, -11.7551),
         ),
         LocalAabb::new(
-            Vec3::new(-7.8, 46.25, -110.52),
-            Vec3::new(7.8, 53.0, -94.94),
-        ),
-        LocalAabb::new(Vec3::new(-10.9, 37.5, -86.5), Vec3::new(10.9, 46.25, -64.7)),
-        LocalAabb::new(Vec3::new(-7.8, 46.25, -83.4), Vec3::new(7.8, 53.0, -67.8)),
-        LocalAabb::new(Vec3::new(-10.9, 37.5, -49.3), Vec3::new(10.9, 46.25, -27.5)),
-        LocalAabb::new(Vec3::new(-7.8, 46.25, -46.2), Vec3::new(7.8, 53.0, -30.6)),
-        LocalAabb::new(Vec3::new(-10.9, 37.5, -22.1), Vec3::new(10.9, 46.25, -0.3)),
-        LocalAabb::new(Vec3::new(-7.8, 46.25, -19.0), Vec3::new(7.8, 53.0, -3.4)),
-        LocalAabb::new(Vec3::new(-10.9, 37.5, 5.1), Vec3::new(10.9, 46.25, 26.9)),
-        LocalAabb::new(Vec3::new(-7.8, 46.25, 8.2), Vec3::new(7.8, 53.0, 23.8)),
-        LocalAabb::new(
-            Vec3::new(-11.0, 27.5, -140.92),
-            Vec3::new(11.0, 37.5, -119.07),
+            Vec3::new(-53.0, -30.25, -13.4163),
+            Vec3::new(53.0, 22.5, -1.8046),
         ),
         LocalAabb::new(
-            Vec3::new(-11.0, 27.5, -113.75),
-            Vec3::new(11.0, 37.5, -91.71),
-        ),
-        LocalAabb::new(Vec3::new(-11.0, 27.5, -86.6), Vec3::new(11.0, 37.5, -64.6)),
-        LocalAabb::new(Vec3::new(-11.0, 27.5, -49.4), Vec3::new(11.0, 37.5, -27.4)),
-        LocalAabb::new(Vec3::new(-11.0, 27.5, -22.2), Vec3::new(11.0, 37.5, -0.2)),
-        LocalAabb::new(Vec3::new(-11.0, 27.5, 5.0), Vec3::new(11.0, 37.5, 27.0)),
-        LocalAabb::new(
-            Vec3::new(-25.2, -57.75, -73.2),
-            Vec3::new(25.2, -37.5, -22.8),
+            Vec3::new(-45.8, -38.25, -12.698),
+            Vec3::new(45.8, 30.5, -1.2658),
         ),
         LocalAabb::new(
-            Vec3::new(-18.0, -73.125, -66.0),
-            Vec3::new(18.0, -57.75, -30.0),
+            Vec3::new(-39.4, -45.25, -12.0694),
+            Vec3::new(39.4, 37.5, -0.7944),
         ),
         LocalAabb::new(
-            Vec3::new(-12.6, -60.75, 30.0),
+            Vec3::new(-52.625, -46.0, -2.5622),
+            Vec3::new(52.625, 22.5, 9.5041),
+        ),
+        LocalAabb::new(
+            Vec3::new(-45.8, -53.875, -2.0235),
+            Vec3::new(45.8, 30.5, 9.8577),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.4, -60.558, -1.552),
+            Vec3::new(39.4, 37.5, 10.1335),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.7095, -54.125, 8.2189),
+            Vec3::new(51.7095, 20.875, 18.1043),
+        ),
+        LocalAabb::new(
+            Vec3::new(-45.4, -60.6845, 8.5668),
+            Vec3::new(45.4, 28.625, 18.2642),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.1, -65.9226, 8.8755),
+            Vec3::new(39.1, 35.5, 18.3836),
+        ),
+        LocalAabb::new(
+            Vec3::new(-50.4167, -55.125, 17.0199),
+            Vec3::new(50.4167, 16.75, 30.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.3, -60.4762, 17.2156),
+            Vec3::new(44.3, 24.125, 30.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-38.5, -64.6503, 17.3847),
+            Vec3::new(38.5, 30.5, 30.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-10.9, 37.5, -133.4204),
+            Vec3::new(10.9, 46.25, -109.8672),
+        ),
+        LocalAabb::new(
+            Vec3::new(-7.8, 46.25, -127.516),
+            Vec3::new(7.8, 53.0, -110.6241),
+        ),
+        LocalAabb::new(
+            Vec3::new(-10.9, 37.5, -107.4426),
+            Vec3::new(10.9, 46.25, -84.3745),
+        ),
+        LocalAabb::new(
+            Vec3::new(-7.8, 46.25, -101.845),
+            Vec3::new(7.8, 53.0, -85.5058),
+        ),
+        LocalAabb::new(
+            Vec3::new(-10.9, 37.5, -81.3883),
+            Vec3::new(10.9, 46.25, -58.8537),
+        ),
+        LocalAabb::new(
+            Vec3::new(-7.8, 46.25, -76.3993),
+            Vec3::new(7.8, 53.0, -60.4151),
+        ),
+        LocalAabb::new(
+            Vec3::new(-10.9, 37.5, -45.8205),
+            Vec3::new(10.9, 46.25, -23.9503),
+        ),
+        LocalAabb::new(
+            Vec3::new(-7.8, 46.25, -41.4958),
+            Vec3::new(7.8, 53.0, -26.0241),
+        ),
+        LocalAabb::new(
+            Vec3::new(-10.9, 37.5, -19.814),
+            Vec3::new(10.9, 46.25, 1.5706),
+        ),
+        LocalAabb::new(
+            Vec3::new(-7.8, 46.25, -15.975),
+            Vec3::new(7.8, 53.0, -0.878),
+        ),
+        LocalAabb::new(
+            Vec3::new(-10.9, 37.5, 6.1926),
+            Vec3::new(10.9, 46.25, 27.0914),
+        ),
+        LocalAabb::new(
+            Vec3::new(-7.8, 46.25, 9.5458),
+            Vec3::new(7.8, 53.0, 24.2682),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.0, 27.5, -136.9086),
+            Vec3::new(11.0, 37.5, -112.5292),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.0, 27.5, -110.3763),
+            Vec3::new(11.0, 37.5, -86.3697),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.0, 27.5, -83.8635),
+            Vec3::new(11.0, 37.5, -60.4492),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.0, 27.5, -47.5365),
+            Vec3::new(11.0, 37.5, -24.8814),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.0, 27.5, -20.9749),
+            Vec3::new(11.0, 37.5, 1.1251),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.0, 27.5, 5.5867),
+            Vec3::new(11.0, 37.5, 27.1316),
+        ),
+        LocalAabb::new(
+            Vec3::new(-25.2, -57.75, -67.9347),
+            Vec3::new(25.2, -37.5, -17.9241),
+        ),
+        LocalAabb::new(
+            Vec3::new(-18.0, -73.125, -57.1347),
+            Vec3::new(18.0, -57.75, -22.5765),
+        ),
+        LocalAabb::new(
+            Vec3::new(-12.6, -58.8125, 30.0),
             Vec3::new(12.6, -29.25, 38.1),
         ),
         LocalAabb::new(Vec3::new(-9.0, -56.25, 38.1), Vec3::new(9.0, -33.75, 44.2)),
@@ -8151,54 +9390,72 @@ pub(crate) static CHEMISTRY: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(12.8, -11.5, 30.0), Vec3::new(31.2, 11.5, 35.9)),
         LocalAabb::new(Vec3::new(15.4, -8.25, 35.9), Vec3::new(28.6, 8.25, 40.5)),
         LocalAabb::new(
-            Vec3::new(-52.3, -37.25, -114.7),
-            Vec3::new(-38.7, -20.25, -72.0),
+            Vec3::new(-52.3, -37.25, -112.4114),
+            Vec3::new(-38.7, -20.25, -66.848),
         ),
         LocalAabb::new(
-            Vec3::new(-52.3, -37.25, -12.0),
-            Vec3::new(-38.7, -20.25, 27.0),
+            Vec3::new(-52.3, -37.25, -11.3357),
+            Vec3::new(-38.7, -20.25, 27.1515),
         ),
         LocalAabb::new(
-            Vec3::new(38.7, -37.25, -114.7),
-            Vec3::new(52.3, -20.25, -72.0),
+            Vec3::new(38.7, -37.25, -112.4114),
+            Vec3::new(52.3, -20.25, -66.848),
         ),
         LocalAabb::new(
-            Vec3::new(38.7, -37.25, -12.0),
-            Vec3::new(52.3, -20.25, 27.0),
+            Vec3::new(38.7, -37.25, -11.3357),
+            Vec3::new(52.3, -20.25, 27.1515),
         ),
-        LocalAabb::new(Vec3::new(-19.4, -75.0, 6.0), Vec3::new(-14.6, -68.75, 26.0)),
-        LocalAabb::new(Vec3::new(14.6, -75.0, 6.0), Vec3::new(19.4, -68.75, 26.0)),
-        LocalAabb::new(Vec3::new(-5.5, 37.5, -62.5), Vec3::new(5.5, 65.0, -51.5)),
-        LocalAabb::new(Vec3::new(-21.2, 37.5, -116.6), Vec3::new(-16.8, 42.25, 8.0)),
-        LocalAabb::new(Vec3::new(16.8, 37.5, -116.6), Vec3::new(21.2, 42.25, 8.0)),
         LocalAabb::new(
-            Vec3::new(-4.5, 51.75, -134.46),
-            Vec3::new(4.5, 54.5, -125.53),
+            Vec3::new(-19.4, -71.1161, 8.6305),
+            Vec3::new(-14.6, -63.378, 26.4433),
         ),
-        LocalAabb::new(Vec3::new(-4.5, 51.75, 11.5), Vec3::new(4.5, 54.5, 20.5)),
         LocalAabb::new(
-            Vec3::new(50.0, -9.125, -67.7),
+            Vec3::new(14.6, -71.1161, 8.6305),
+            Vec3::new(19.4, -63.378, 26.4433),
+        ),
+        LocalAabb::new(
+            Vec3::new(-5.5, 37.5, -58.4413),
+            Vec3::new(5.5, 65.0, -43.35),
+        ),
+        LocalAabb::new(
+            Vec3::new(-21.2, 37.5, -110.1676),
+            Vec3::new(-16.8, 42.25, 9.1786),
+        ),
+        LocalAabb::new(
+            Vec3::new(16.8, 37.5, -110.1676),
+            Vec3::new(21.2, 42.25, 9.1786),
+        ),
+        LocalAabb::new(
+            Vec3::new(-4.5, 51.75, -122.4611),
+            Vec3::new(4.5, 54.5, -113.3098),
+        ),
+        LocalAabb::new(
+            Vec3::new(-4.5, 51.75, 12.8497),
+            Vec3::new(4.5, 54.5, 21.2464),
+        ),
+        LocalAabb::new(
+            Vec3::new(50.0, -9.125, -79.7),
             Vec3::new(63.0, 9.125, -16.4),
         ),
         LocalAabb::new(
-            Vec3::new(63.0, -6.625, -64.7),
+            Vec3::new(63.0, -6.625, -85.1),
             Vec3::new(76.0, 6.625, -16.4),
         ),
         LocalAabb::new(
-            Vec3::new(-63.0, 21.375, -68.3),
-            Vec3::new(-50.0, 37.5, -16.4),
+            Vec3::new(-63.0, 21.375, -77.4087),
+            Vec3::new(-50.0, 37.5, -14.3641),
         ),
         LocalAabb::new(
-            Vec3::new(-82.0, 29.5, -65.0),
-            Vec3::new(-63.0, 42.375, -16.4),
+            Vec3::new(-82.0, 29.5, -81.2482),
+            Vec3::new(-63.0, 42.375, -13.9024),
         ),
         LocalAabb::new(
-            Vec3::new(-63.0, -35.75, -68.3),
-            Vec3::new(-50.0, -19.5, -16.4),
+            Vec3::new(-63.0, -35.75, -77.0486),
+            Vec3::new(-50.0, -19.5, -14.1984),
         ),
         LocalAabb::new(
-            Vec3::new(-82.0, -40.125, -65.0),
-            Vec3::new(-63.0, -27.25, -16.4),
+            Vec3::new(-82.0, -40.125, -80.9563),
+            Vec3::new(-63.0, -27.25, -13.7841),
         ),
         LocalAabb::new(
             Vec3::new(-37.0, -12.5, -166.0),
@@ -8211,37 +9468,37 @@ pub(crate) static CHEMISTRY: StationSpec = StationSpec {
             Vec3::new(-37.0, 16.0, -90.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -12.5, -166.0), Vec3::new(51.0, 16.0, -90.0)),
-        LocalAabb::new(Vec3::new(76.0, -3.5, -68.0), Vec3::new(169.6, 3.5, -16.0)),
+        LocalAabb::new(Vec3::new(76.0, -3.5, -102.0), Vec3::new(169.6, 3.5, -16.0)),
         LocalAabb::new(
-            Vec3::new(169.6, -2.8333, -56.0),
+            Vec3::new(169.6, -2.8333, -78.6667),
             Vec3::new(263.2, 2.8333, -16.0),
         ),
         LocalAabb::new(
-            Vec3::new(263.2, -2.1667, -44.0),
+            Vec3::new(263.2, -2.1667, -55.3333),
             Vec3::new(356.8, 2.1667, -16.0),
         ),
         LocalAabb::new(
-            Vec3::new(-160.0, 36.5, -62.0),
+            Vec3::new(-160.0, 36.5, -96.0),
             Vec3::new(-82.0, 43.5, -16.0),
         ),
         LocalAabb::new(
-            Vec3::new(-238.0, 37.1667, -52.0),
+            Vec3::new(-238.0, 37.1667, -74.6667),
             Vec3::new(-160.0, 42.8333, -16.0),
         ),
         LocalAabb::new(
-            Vec3::new(-316.0, 37.8333, -42.0),
+            Vec3::new(-316.0, 37.8333, -53.3333),
             Vec3::new(-238.0, 42.1667, -16.0),
         ),
         LocalAabb::new(
-            Vec3::new(-168.6667, -41.0, -62.0),
+            Vec3::new(-168.6667, -41.0, -96.0),
             Vec3::new(-82.0, -34.0, -16.0),
         ),
         LocalAabb::new(
-            Vec3::new(-255.3333, -40.3333, -52.0),
+            Vec3::new(-255.3333, -40.3333, -74.6667),
             Vec3::new(-168.6667, -34.6667, -16.0),
         ),
         LocalAabb::new(
-            Vec3::new(-342.0, -39.6667, -42.0),
+            Vec3::new(-342.0, -39.6667, -53.3333),
             Vec3::new(-255.3333, -35.3333, -16.0),
         ),
         LocalAabb::new(
@@ -8431,19 +9688,19 @@ pub(crate) static ELECTRONICS: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(45.0, 31.625, -70.0),
+            position: Vec3::new(45.0, 31.625, -69.0709),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-45.0, 31.625, -70.0),
+            position: Vec3::new(-45.0, 31.625, -69.0709),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(303.0, -1.9, 1.25),
+            position: Vec3::new(303.0, -1.9, 0.4),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-303.0, -1.9, 1.25),
+            position: Vec3::new(-303.0, -1.9, 0.4),
         },
     ],
     emitters: &[
@@ -8456,11 +9713,11 @@ pub(crate) static ELECTRONICS: StationSpec = StationSpec {
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(56.2, 0.0, -56.7),
+            position: Vec3::new(56.2, 7.5, -56.7),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-56.2, 0.0, -56.7),
+            position: Vec3::new(-56.2, 7.5, -56.7),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -8472,35 +9729,35 @@ pub(crate) static ELECTRONICS: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(43.5, 33.0, -28.0),
+            position: Vec3::new(43.5, 33.0, -27.173),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-43.5, 33.0, -28.0),
+            position: Vec3::new(-43.5, 33.0, -27.173),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, 33.0, 26.0),
+            position: Vec3::new(0.0, 28.9904, 26.0186),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(48.5, -31.5, -20.0),
+            position: Vec3::new(48.5, -31.5, -18.9459),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-48.5, -31.5, -20.0),
+            position: Vec3::new(-48.5, -31.5, -18.9459),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, -86.5, -16.0),
+            position: Vec3::new(0.0, -86.5, -6.6919),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(41.0, 0.0, 40.2),
+            position: Vec3::new(35.25, 10.0, 40.2),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(-41.0, 0.0, 40.2),
+            position: Vec3::new(-35.25, 10.0, 40.2),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
@@ -8531,115 +9788,223 @@ pub(crate) static ELECTRONICS: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-52.3, 25.0, -106.86),
-            Vec3::new(-51.0, 30.0, -85.2),
+            Vec3::new(-51.0, 30.0, -84.6924),
         ),
-        LocalAabb::new(Vec3::new(51.0, 25.0, -106.86), Vec3::new(52.3, 30.0, -85.2)),
+        LocalAabb::new(
+            Vec3::new(51.0, 25.0, -106.86),
+            Vec3::new(52.3, 30.0, -84.6924),
+        ),
         LocalAabb::new(
             Vec3::new(-51.0, 28.5, -106.86),
-            Vec3::new(51.0, 30.0, -85.2),
+            Vec3::new(51.0, 30.0, -84.6924),
         ),
         LocalAabb::new(
             Vec3::new(-52.3, -30.0, -106.86),
-            Vec3::new(52.3, -25.0, -85.2),
+            Vec3::new(52.3, -25.0, -83.5081),
         ),
         LocalAabb::new(
             Vec3::new(-55.8, -25.625, -106.86),
-            Vec3::new(-51.0, 25.625, -85.2),
+            Vec3::new(-51.0, 25.625, -84.9885),
         ),
         LocalAabb::new(
             Vec3::new(51.0, -25.625, -106.86),
-            Vec3::new(55.8, 25.625, -85.2),
+            Vec3::new(55.8, 25.625, -84.9885),
         ),
         LocalAabb::new(
             Vec3::new(-51.8, 25.0, -85.2),
-            Vec3::new(-51.0, 31.25, -58.6),
+            Vec3::new(-51.0, 31.25, -57.8672),
         ),
-        LocalAabb::new(Vec3::new(51.0, 25.0, -85.2), Vec3::new(51.8, 31.25, -58.6)),
-        LocalAabb::new(Vec3::new(-51.0, 28.5, -85.2), Vec3::new(51.0, 31.25, -58.6)),
+        LocalAabb::new(
+            Vec3::new(51.0, 25.0, -85.2),
+            Vec3::new(51.8, 31.25, -57.8672),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 28.5, -85.2),
+            Vec3::new(51.0, 31.25, -57.8672),
+        ),
         LocalAabb::new(
             Vec3::new(-51.8, -31.25, -85.2),
-            Vec3::new(51.8, -25.0, -58.6),
+            Vec3::new(51.8, -25.0, -56.9345),
         ),
         LocalAabb::new(
             Vec3::new(-56.0, -26.0, -85.2),
-            Vec3::new(-51.0, 26.0, -58.6),
+            Vec3::new(-51.0, 26.0, -58.3335),
         ),
-        LocalAabb::new(Vec3::new(51.0, -26.0, -85.2), Vec3::new(56.0, 26.0, -58.6)),
+        LocalAabb::new(
+            Vec3::new(51.0, -26.0, -85.2),
+            Vec3::new(56.0, 26.0, -58.3335),
+        ),
         LocalAabb::new(
             Vec3::new(-51.8, 25.0, -58.6),
-            Vec3::new(-51.0, 31.25, -28.0),
+            Vec3::new(-51.0, 31.25, -27.4946),
         ),
-        LocalAabb::new(Vec3::new(51.0, 25.0, -58.6), Vec3::new(51.8, 31.25, -28.0)),
-        LocalAabb::new(Vec3::new(-51.0, 28.5, -58.6), Vec3::new(51.0, 31.25, -28.0)),
+        LocalAabb::new(
+            Vec3::new(51.0, 25.0, -58.6),
+            Vec3::new(51.8, 31.25, -27.4946),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 28.5, -58.6),
+            Vec3::new(51.0, 31.25, -27.4946),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.0, 25.0, -28.0),
+            Vec3::new(51.0, 28.5, -27.4946),
+        ),
         LocalAabb::new(
             Vec3::new(-51.8, -31.25, -58.6),
-            Vec3::new(51.8, -25.0, -28.0),
+            Vec3::new(51.8, -25.0, -26.8514),
         ),
         LocalAabb::new(
             Vec3::new(-56.0, -26.0, -58.6),
-            Vec3::new(-51.0, 26.0, -28.0),
+            Vec3::new(-51.0, 26.0, -27.8162),
         ),
-        LocalAabb::new(Vec3::new(51.0, -26.0, -58.6), Vec3::new(56.0, 26.0, -28.0)),
-        LocalAabb::new(Vec3::new(-56.0, -26.0, -28.0), Vec3::new(56.0, 26.0, 12.0)),
         LocalAabb::new(
-            Vec3::new(-51.8, -31.25, -28.0),
-            Vec3::new(51.8, 31.25, 12.0),
+            Vec3::new(51.0, -26.0, -58.6),
+            Vec3::new(56.0, 26.0, -27.8162),
         ),
-        LocalAabb::new(Vec3::new(-54.0, -26.0, 12.0), Vec3::new(54.0, 26.0, 26.0)),
-        LocalAabb::new(Vec3::new(-49.8, -31.25, 12.0), Vec3::new(49.8, 31.25, 26.0)),
-        LocalAabb::new(Vec3::new(-48.0, -26.0, 26.0), Vec3::new(48.0, 26.0, 40.0)),
-        LocalAabb::new(Vec3::new(-43.8, -31.25, 26.0), Vec3::new(43.8, 31.25, 40.0)),
+        LocalAabb::new(
+            Vec3::new(-56.0, -26.0, -28.0),
+            Vec3::new(56.0, 26.0, 12.0757),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.8, -31.25, -27.4946),
+            Vec3::new(51.8, 31.25, 12.473),
+        ),
+        LocalAabb::new(Vec3::new(-54.6, -26.0, 12.0), Vec3::new(54.6, 26.0, 22.0)),
+        LocalAabb::new(
+            Vec3::new(-50.4, -31.25, 12.2081),
+            Vec3::new(50.4, 31.25, 22.1871),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.2, -24.4038, 22.0),
+            Vec3::new(49.2, 24.4038, 26.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-45.6462, -28.8462, 22.0168),
+            Vec3::new(45.6462, 28.8462, 26.1001),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.9615, -23.6058, 26.0),
+            Vec3::new(43.9615, 23.6058, 40.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-40.7308, -27.6442, 26.0),
+            Vec3::new(40.7308, 27.6442, 40.0),
+        ),
         LocalAabb::new(Vec3::new(-60.0, -12.5, -43.4), Vec3::new(-54.0, 12.5, 9.6)),
         LocalAabb::new(Vec3::new(54.0, -12.5, -43.4), Vec3::new(60.0, 12.5, 9.6)),
-        LocalAabb::new(Vec3::new(-30.0, 31.25, -47.2), Vec3::new(30.0, 35.625, 8.0)),
-        LocalAabb::new(Vec3::new(-26.0, 35.625, -41.5), Vec3::new(26.0, 40.0, 5.0)),
-        LocalAabb::new(Vec3::new(-14.0, 40.0, -30.0), Vec3::new(14.0, 41.75, -2.0)),
-        LocalAabb::new(Vec3::new(-21.0, 40.0, -12.5), Vec3::new(21.0, 46.75, -7.5)),
-        LocalAabb::new(Vec3::new(-32.0, 31.25, 26.0), Vec3::new(-24.0, 42.0, 34.0)),
-        LocalAabb::new(Vec3::new(-40.0, 31.25, 20.0), Vec3::new(-32.0, 42.0, 28.0)),
-        LocalAabb::new(Vec3::new(-47.5, 31.25, 13.0), Vec3::new(-39.5, 42.0, 21.0)),
-        LocalAabb::new(Vec3::new(24.0, 31.25, 26.0), Vec3::new(32.0, 42.0, 34.0)),
-        LocalAabb::new(Vec3::new(32.0, 31.25, 20.0), Vec3::new(40.0, 42.0, 28.0)),
-        LocalAabb::new(Vec3::new(39.5, 31.25, 13.0), Vec3::new(47.5, 42.0, 21.0)),
-        LocalAabb::new(Vec3::new(-9.1, -82.5, -75.7), Vec3::new(-6.9, -31.25, 33.0)),
         LocalAabb::new(
-            Vec3::new(-16.3, -77.5, -75.7),
-            Vec3::new(-14.1, -31.25, 33.0),
+            Vec3::new(-30.0, 31.25, -46.5519),
+            Vec3::new(30.0, 35.625, 8.6162),
         ),
         LocalAabb::new(
-            Vec3::new(-23.5, -72.5, -73.8),
-            Vec3::new(-21.3, -31.25, 30.0),
+            Vec3::new(-26.0, 35.625, -39.9306),
+            Vec3::new(26.0, 40.0, 6.0878),
         ),
         LocalAabb::new(
-            Vec3::new(-30.7, -67.5, -71.9),
-            Vec3::new(-28.5, -31.25, 28.0),
+            Vec3::new(-14.0, 40.0, -27.8243),
+            Vec3::new(14.0, 41.75, -0.4959),
         ),
         LocalAabb::new(
-            Vec3::new(-37.9, -62.5, -66.2),
-            Vec3::new(-35.7, -31.25, 22.0),
+            Vec3::new(-21.0, 40.0, -10.8682),
+            Vec3::new(21.0, 46.75, -5.1571),
         ),
         LocalAabb::new(
-            Vec3::new(-45.1, -57.5, -58.6),
-            Vec3::new(-42.9, -31.25, 16.0),
-        ),
-        LocalAabb::new(Vec3::new(6.9, -82.5, -75.7), Vec3::new(9.1, -31.25, 33.0)),
-        LocalAabb::new(Vec3::new(14.1, -77.5, -75.7), Vec3::new(16.3, -31.25, 33.0)),
-        LocalAabb::new(Vec3::new(21.3, -72.5, -73.8), Vec3::new(23.5, -31.25, 30.0)),
-        LocalAabb::new(Vec3::new(28.5, -67.5, -71.9), Vec3::new(30.7, -31.25, 28.0)),
-        LocalAabb::new(Vec3::new(35.7, -62.5, -66.2), Vec3::new(37.9, -31.25, 22.0)),
-        LocalAabb::new(Vec3::new(42.9, -57.5, -58.6), Vec3::new(45.1, -31.25, 16.0)),
-        LocalAabb::new(Vec3::new(-5.0, -86.25, -21.0), Vec3::new(5.0, -42.5, -11.0)),
-        LocalAabb::new(
-            Vec3::new(-49.5, -36.75, -60.12),
-            Vec3::new(49.5, -31.25, -49.48),
+            Vec3::new(-31.6538, 25.2404, 26.0),
+            Vec3::new(-24.0, 35.9135, 34.0544),
         ),
         LocalAabb::new(
-            Vec3::new(-48.0, -36.75, 13.2),
-            Vec3::new(48.0, -31.25, 18.8),
+            Vec3::new(-38.9038, 27.0433, 20.0512),
+            Vec3::new(-31.5962, 38.9567, 28.2075),
         ),
-        LocalAabb::new(Vec3::new(-5.0, -42.5, -66.2), Vec3::new(5.0, -31.25, 26.0)),
-        LocalAabb::new(Vec3::new(-17.0, 30.75, 40.0), Vec3::new(17.0, 37.0, 66.0)),
-        LocalAabb::new(Vec3::new(-17.0, -37.0, 40.0), Vec3::new(17.0, -30.75, 66.0)),
+        LocalAabb::new(
+            Vec3::new(-47.5, 29.1466, 13.2007),
+            Vec3::new(-38.2885, 42.0, 21.5109),
+        ),
+        LocalAabb::new(
+            Vec3::new(24.0, 25.2404, 26.0),
+            Vec3::new(31.6538, 35.9135, 34.0544),
+        ),
+        LocalAabb::new(
+            Vec3::new(31.5962, 27.0433, 20.0512),
+            Vec3::new(38.9038, 38.9567, 28.2075),
+        ),
+        LocalAabb::new(
+            Vec3::new(38.2885, 29.1466, 13.2007),
+            Vec3::new(47.5, 42.0, 21.5109),
+        ),
+        LocalAabb::new(
+            Vec3::new(-9.1, -82.5, -73.7456),
+            Vec3::new(-6.9, -25.5409, 33.6256),
+        ),
+        LocalAabb::new(
+            Vec3::new(-16.3, -77.5, -73.7456),
+            Vec3::new(-14.1, -25.5409, 33.5655),
+        ),
+        LocalAabb::new(
+            Vec3::new(-23.5, -72.5, -71.8777),
+            Vec3::new(-21.3, -26.4423, 30.8108),
+        ),
+        LocalAabb::new(
+            Vec3::new(-30.7, -67.5, -70.0098),
+            Vec3::new(-28.5, -27.0433, 28.9254),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.9, -62.5, -64.4061),
+            Vec3::new(-34.9, -28.8462, 23.4735),
+        ),
+        LocalAabb::new(
+            Vec3::new(-45.1, -57.5, -56.9345),
+            Vec3::new(-42.4231, -30.649, 18.0036),
+        ),
+        LocalAabb::new(
+            Vec3::new(6.9, -82.5, -73.7456),
+            Vec3::new(9.1, -25.5409, 33.6256),
+        ),
+        LocalAabb::new(
+            Vec3::new(14.1, -77.5, -73.7456),
+            Vec3::new(16.3, -25.5409, 33.5655),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.3, -72.5, -71.8777),
+            Vec3::new(23.5, -26.4423, 30.8108),
+        ),
+        LocalAabb::new(
+            Vec3::new(28.5, -67.5, -70.0098),
+            Vec3::new(30.7, -27.0433, 28.9254),
+        ),
+        LocalAabb::new(
+            Vec3::new(34.9, -62.5, -64.4061),
+            Vec3::new(37.9, -28.8462, 23.4735),
+        ),
+        LocalAabb::new(
+            Vec3::new(42.4231, -57.5, -56.9345),
+            Vec3::new(45.1, -30.649, 18.0036),
+        ),
+        LocalAabb::new(
+            Vec3::new(-5.0, -86.25, -18.1149),
+            Vec3::new(5.0, -42.5, -2.5574),
+        ),
+        LocalAabb::new(
+            Vec3::new(-49.5, -36.75, -58.4288),
+            Vec3::new(49.5, -31.25, -46.6384),
+        ),
+        LocalAabb::new(
+            Vec3::new(-48.0, -36.75, 13.6527),
+            Vec3::new(48.0, -29.8077, 19.3615),
+        ),
+        LocalAabb::new(
+            Vec3::new(-5.0, -42.5, -64.4061),
+            Vec3::new(5.0, -27.6442, 26.4275),
+        ),
+        LocalAabb::new(
+            Vec3::new(-17.0, 23.1875, 40.0),
+            Vec3::new(17.0, 26.3125, 66.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-17.0, -26.3125, 40.0),
+            Vec3::new(17.0, -23.1875, 66.0),
+        ),
         LocalAabb::new(
             Vec3::new(-37.0, -25.0, -108.0),
             Vec3::new(37.0, -21.5, -32.0),
@@ -8652,25 +10017,25 @@ pub(crate) static ELECTRONICS: StationSpec = StationSpec {
             Vec3::new(-37.0, 28.5, -32.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -25.0, -108.0), Vec3::new(51.0, 28.5, -32.0)),
-        LocalAabb::new(Vec3::new(56.0, -3.5, -36.0), Vec3::new(142.6667, 3.5, 10.0)),
+        LocalAabb::new(Vec3::new(56.0, -3.5, -70.0), Vec3::new(142.6667, 3.5, 10.0)),
         LocalAabb::new(
-            Vec3::new(142.6667, -2.8333, -26.0),
+            Vec3::new(142.6667, -2.8333, -48.6667),
             Vec3::new(229.3333, 2.8333, 10.0),
         ),
         LocalAabb::new(
-            Vec3::new(229.3333, -2.1667, -16.0),
+            Vec3::new(229.3333, -2.1667, -27.3333),
             Vec3::new(316.0, 2.1667, 10.0),
         ),
         LocalAabb::new(
-            Vec3::new(-142.6667, -3.5, -36.0),
+            Vec3::new(-142.6667, -3.5, -70.0),
             Vec3::new(-56.0, 3.5, 10.0),
         ),
         LocalAabb::new(
-            Vec3::new(-229.3333, -2.8333, -26.0),
+            Vec3::new(-229.3333, -2.8333, -48.6667),
             Vec3::new(-142.6667, 2.8333, 10.0),
         ),
         LocalAabb::new(
-            Vec3::new(-316.0, -2.1667, -16.0),
+            Vec3::new(-316.0, -2.1667, -27.3333),
             Vec3::new(-229.3333, 2.1667, 10.0),
         ),
         LocalAabb::new(Vec3::new(-35.5, -3.5, 40.0), Vec3::new(-31.5, 3.5, 100.0)),
@@ -8801,52 +10166,52 @@ pub(crate) static ARSENAL: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, 59.75, -6.0),
+            position: Vec3::new(0.0, 59.75, 3.1748),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, -87.875, -6.0),
+            position: Vec3::new(0.0, -87.875, 9.8068),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, 70.375, 33.5),
+            position: Vec3::new(0.0, 67.2842, 40.3213),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(0.0, -47.875, 95.0),
+            position: Vec3::new(0.0, -42.8333, 95.4123),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(306.2, 1.898, 5.265),
+            position: Vec3::new(306.2, 1.898, 4.431),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(306.2, -1.898, 5.265),
+            position: Vec3::new(306.2, -1.898, 4.431),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-306.2, 1.898, 5.265),
+            position: Vec3::new(-306.2, 1.898, 4.431),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-306.2, -1.898, 5.265),
+            position: Vec3::new(-306.2, -1.898, 4.431),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(-40.0, 18.0, -103.24),
+            position: Vec3::new(-40.0, 18.0, -102.443),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-40.0, -15.75, -103.24),
+            position: Vec3::new(-40.0, -15.75, -101.9448),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(40.0, 18.0, -103.24),
+            position: Vec3::new(40.0, 18.0, -102.443),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(40.0, -15.75, -103.24),
+            position: Vec3::new(40.0, -15.75, -101.9448),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
@@ -8854,7 +10219,7 @@ pub(crate) static ARSENAL: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-54.2, -13.75, 4.0),
+            position: Vec3::new(-54.2, -13.75, 4.2379),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -8862,39 +10227,39 @@ pub(crate) static ARSENAL: StationSpec = StationSpec {
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(54.2, -13.75, 4.0),
+            position: Vec3::new(54.2, -13.75, 4.2379),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-28.0, 56.0625, 6.0),
+            position: Vec3::new(-28.0, 56.0625, 13.468),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(28.0, 56.0625, 6.0),
+            position: Vec3::new(28.0, 56.0625, 13.468),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-32.0, -40.25, -6.0),
+            position: Vec3::new(-32.0, -40.25, -0.1806),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(32.0, -40.25, -6.0),
+            position: Vec3::new(32.0, -40.25, -0.1806),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-38.0, 40.0, 37.2),
+            position: Vec3::new(-37.1429, 39.6429, 40.1749),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(-38.0, -20.0, 37.2),
+            position: Vec3::new(-37.1429, -20.0, 38.1437),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(38.0, 40.0, 37.2),
+            position: Vec3::new(37.1429, 39.6429, 40.1749),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(38.0, -20.0, 37.2),
+            position: Vec3::new(37.1429, -20.0, 38.1437),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
@@ -8902,11 +10267,11 @@ pub(crate) static ARSENAL: StationSpec = StationSpec {
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-17.0, -47.75, 97.0),
+            position: Vec3::new(-17.0, -42.6362, 97.2926),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(17.0, -47.75, 97.0),
+            position: Vec3::new(17.0, -42.6362, 97.2926),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -8937,19 +10302,35 @@ pub(crate) static ARSENAL: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-52.2, 12.5, -103.05),
-            Vec3::new(52.2, 18.625, -94.5),
+            Vec3::new(52.2, 17.75, -93.8323),
         ),
         LocalAabb::new(
-            Vec3::new(-52.2, -16.625, -103.05),
-            Vec3::new(52.2, -12.5, -94.5),
+            Vec3::new(-52.2, 17.75, -102.3532),
+            Vec3::new(52.2, 18.625, -93.4984),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.2, -16.625, -101.8555),
+            Vec3::new(52.2, -15.5, -92.9261),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.2, -15.5, -103.05),
+            Vec3::new(52.2, -12.5, -93.3553),
         ),
         LocalAabb::new(
             Vec3::new(-47.9, 12.5, -103.05),
-            Vec3::new(47.9, 24.0, -94.5),
+            Vec3::new(47.9, 17.75, -93.8323),
         ),
         LocalAabb::new(
-            Vec3::new(-47.9, -22.0, -103.05),
-            Vec3::new(47.9, -12.5, -94.5),
+            Vec3::new(-47.9, 17.75, -102.3532),
+            Vec3::new(47.9, 24.0, -91.4476),
+        ),
+        LocalAabb::new(
+            Vec3::new(-47.9, -22.0, -101.8555),
+            Vec3::new(47.9, -15.5, -90.8752),
+        ),
+        LocalAabb::new(
+            Vec3::new(-47.9, -15.5, -103.05),
+            Vec3::new(47.9, -12.5, -93.3553),
         ),
         LocalAabb::new(
             Vec3::new(51.0, -12.5, -103.05),
@@ -8959,33 +10340,42 @@ pub(crate) static ARSENAL: StationSpec = StationSpec {
             Vec3::new(-52.2, -12.5, -103.05),
             Vec3::new(-51.0, 12.5, -94.5),
         ),
-        LocalAabb::new(Vec3::new(-52.7, 12.5, -94.5), Vec3::new(52.7, 23.0, -85.0)),
+        LocalAabb::new(
+            Vec3::new(-52.7, 12.5, -94.5),
+            Vec3::new(52.7, 23.0, -82.4583),
+        ),
         LocalAabb::new(
             Vec3::new(-52.7, -20.625, -94.5),
-            Vec3::new(52.7, -12.5, -85.0),
+            Vec3::new(52.7, -12.5, -82.0498),
         ),
-        LocalAabb::new(Vec3::new(-46.1, 12.5, -94.5), Vec3::new(46.1, 31.25, -85.0)),
+        LocalAabb::new(
+            Vec3::new(-46.1, 12.5, -94.5),
+            Vec3::new(46.1, 31.25, -79.4626),
+        ),
         LocalAabb::new(
             Vec3::new(-46.1, -28.875, -94.5),
-            Vec3::new(46.1, -12.5, -85.0),
+            Vec3::new(46.1, -12.5, -79.0541),
         ),
         LocalAabb::new(Vec3::new(51.0, -12.5, -94.5), Vec3::new(52.7, 12.5, -85.0)),
         LocalAabb::new(
             Vec3::new(-52.7, -12.5, -94.5),
             Vec3::new(-51.0, 12.5, -85.0),
         ),
-        LocalAabb::new(Vec3::new(-53.2, 12.5, -85.0), Vec3::new(53.2, 26.5, -64.1)),
+        LocalAabb::new(
+            Vec3::new(-53.2, 12.5, -85.0),
+            Vec3::new(53.2, 26.5, -60.7135),
+        ),
         LocalAabb::new(
             Vec3::new(-53.2, -24.0, -85.0),
-            Vec3::new(53.2, -12.5, -64.1),
+            Vec3::new(53.2, -12.5, -60.391),
         ),
         LocalAabb::new(
             Vec3::new(-45.0, 12.5, -85.0),
-            Vec3::new(45.0, 36.875, -64.1),
+            Vec3::new(45.0, 36.875, -57.3673),
         ),
         LocalAabb::new(
             Vec3::new(-45.0, -34.375, -85.0),
-            Vec3::new(45.0, -12.5, -64.1),
+            Vec3::new(45.0, -12.5, -57.0448),
         ),
         LocalAabb::new(Vec3::new(51.0, -12.5, -85.0), Vec3::new(53.2, 12.5, -64.1)),
         LocalAabb::new(
@@ -8994,210 +10384,361 @@ pub(crate) static ARSENAL: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-53.8, 12.5, -64.1),
-            Vec3::new(53.8, 29.125, -43.2),
+            Vec3::new(53.8, 29.125, -39.4995),
         ),
         LocalAabb::new(
             Vec3::new(-53.8, -26.625, -64.1),
-            Vec3::new(53.8, -12.5, -43.2),
+            Vec3::new(53.8, -12.5, -39.2176),
         ),
         LocalAabb::new(
             Vec3::new(-44.6, 12.5, -64.1),
-            Vec3::new(44.6, 40.625, -43.2),
+            Vec3::new(44.6, 40.625, -36.2572),
         ),
         LocalAabb::new(
             Vec3::new(-44.6, -38.125, -64.1),
-            Vec3::new(44.6, -12.5, -43.2),
+            Vec3::new(44.6, -12.5, -35.9752),
         ),
         LocalAabb::new(Vec3::new(51.0, -12.5, -64.1), Vec3::new(53.8, 12.5, -43.2)),
         LocalAabb::new(
             Vec3::new(-53.8, -12.5, -64.1),
             Vec3::new(-51.0, 12.5, -43.2),
         ),
-        LocalAabb::new(Vec3::new(-54.0, 12.5, -43.2), Vec3::new(54.0, 30.5, -24.0)),
+        LocalAabb::new(
+            Vec3::new(-54.0, 12.5, -43.2),
+            Vec3::new(54.0, 30.5, -20.4524),
+        ),
         LocalAabb::new(
             Vec3::new(-54.0, -28.0, -43.2),
-            Vec3::new(54.0, -12.5, -24.0),
+            Vec3::new(54.0, -12.5, -20.2078),
         ),
-        LocalAabb::new(Vec3::new(-44.4, 12.5, -43.2), Vec3::new(44.4, 42.5, -24.0)),
+        LocalAabb::new(
+            Vec3::new(-44.4, 12.5, -43.2),
+            Vec3::new(44.4, 42.5, -17.5165),
+        ),
         LocalAabb::new(
             Vec3::new(-44.4, -40.0, -43.2),
-            Vec3::new(44.4, -12.5, -24.0),
+            Vec3::new(44.4, -12.5, -17.2718),
         ),
         LocalAabb::new(Vec3::new(51.0, -12.5, -43.2), Vec3::new(54.0, 12.5, -24.0)),
         LocalAabb::new(
             Vec3::new(-54.0, -12.5, -43.2),
             Vec3::new(-51.0, 12.5, -24.0),
         ),
-        LocalAabb::new(Vec3::new(-54.0, -28.0, -24.0), Vec3::new(54.0, 30.5, 16.0)),
-        LocalAabb::new(Vec3::new(-44.4, -40.0, -24.0), Vec3::new(44.4, 42.5, 16.0)),
         LocalAabb::new(
-            Vec3::new(-50.0, -26.625, 16.0),
-            Vec3::new(50.0, 29.125, 30.0),
+            Vec3::new(-54.0, -28.0, -20.4524),
+            Vec3::new(54.0, 30.5, 18.5883),
         ),
-        LocalAabb::new(Vec3::new(-41.3, -37.5, 16.0), Vec3::new(41.3, 40.0, 30.0)),
+        LocalAabb::new(
+            Vec3::new(-44.4, -40.0, -17.5165),
+            Vec3::new(44.4, 42.5, 20.5922),
+        ),
+        LocalAabb::new(
+            Vec3::new(-50.0, -26.625, 18.1917),
+            Vec3::new(50.0, 29.125, 31.9748),
+        ),
+        LocalAabb::new(
+            Vec3::new(-41.3, -37.5, 20.0078),
+            Vec3::new(41.3, 40.0, 33.4889),
+        ),
         LocalAabb::new(Vec3::new(54.0, -8.125, -39.4), Vec3::new(56.6, 8.125, 14.0)),
         LocalAabb::new(
             Vec3::new(-56.6, -8.125, -39.4),
             Vec3::new(-54.0, 8.125, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(51.0, -25.0, -102.1),
-            Vec3::new(55.1, 26.25, -85.0),
+            Vec3::new(51.0, -25.0, -98.0378),
+            Vec3::new(55.1, 26.25, -80.4612),
         ),
         LocalAabb::new(
-            Vec3::new(-55.1, -25.0, -102.1),
-            Vec3::new(-51.0, 26.25, -85.0),
-        ),
-        LocalAabb::new(Vec3::new(51.2, -22.5, -85.0), Vec3::new(55.1, 23.75, -58.4)),
-        LocalAabb::new(
-            Vec3::new(-55.1, -22.5, -85.0),
-            Vec3::new(-51.2, 23.75, -58.4),
-        ),
-        LocalAabb::new(Vec3::new(-12.04, 42.5, -43.2), Vec3::new(12.04, 59.4, 28.0)),
-        LocalAabb::new(
-            Vec3::new(-4.76, 36.55, -88.8),
-            Vec3::new(4.76, 48.45, -80.592),
+            Vec3::new(-55.1, -25.0, -98.0378),
+            Vec3::new(-51.0, 26.25, -80.4612),
         ),
         LocalAabb::new(
-            Vec3::new(-10.36, 29.55, -80.592),
-            Vec3::new(10.36, 55.45, -66.912),
+            Vec3::new(51.2, -22.5, -82.1859),
+            Vec3::new(55.1, 23.75, -55.2854),
         ),
         LocalAabb::new(
-            Vec3::new(-13.02, 26.225, -66.912),
-            Vec3::new(13.02, 58.775, -43.2),
+            Vec3::new(-55.1, -22.5, -82.1859),
+            Vec3::new(-51.2, 23.75, -55.2854),
         ),
         LocalAabb::new(
-            Vec3::new(-37.46, 42.5, -35.6),
-            Vec3::new(-18.54, 55.7875, 25.0),
+            Vec3::new(-12.04, 42.1652, -35.7285),
+            Vec3::new(12.04, 59.4, 34.0435),
         ),
         LocalAabb::new(
-            Vec3::new(-31.74, 37.825, -73.6),
-            Vec3::new(-24.26, 47.175, -66.76),
+            Vec3::new(-4.76, 36.55, -81.1865),
+            Vec3::new(4.76, 48.45, -69.0869),
         ),
         LocalAabb::new(
-            Vec3::new(-36.14, 32.325, -66.76),
-            Vec3::new(-19.86, 52.675, -55.36),
+            Vec3::new(-10.36, 29.55, -75.7879),
+            Vec3::new(10.36, 55.45, -53.973),
         ),
         LocalAabb::new(
-            Vec3::new(-38.23, 29.7125, -55.36),
-            Vec3::new(-17.77, 55.2875, -35.6),
+            Vec3::new(-13.02, 26.225, -63.5584),
+            Vec3::new(13.02, 58.775, -31.1399),
         ),
         LocalAabb::new(
-            Vec3::new(18.54, 42.5, -35.6),
-            Vec3::new(37.46, 55.7875, 25.0),
+            Vec3::new(-37.46, 42.2656, -28.5196),
+            Vec3::new(-18.54, 55.7875, 30.831),
         ),
         LocalAabb::new(
-            Vec3::new(24.26, 37.825, -73.6),
-            Vec3::new(31.74, 47.175, -66.76),
+            Vec3::new(-31.74, 37.825, -66.1583),
+            Vec3::new(-24.26, 47.175, -56.5443),
         ),
         LocalAabb::new(
-            Vec3::new(19.86, 32.325, -66.76),
-            Vec3::new(36.14, 52.675, -55.36),
+            Vec3::new(-36.14, 32.325, -61.4105),
+            Vec3::new(-19.86, 52.675, -44.1538),
         ),
         LocalAabb::new(
-            Vec3::new(17.77, 29.7125, -55.36),
-            Vec3::new(38.23, 55.2875, -35.6),
-        ),
-        LocalAabb::new(Vec3::new(-54.0, -22.85, 30.0), Vec3::new(54.0, 46.6, 37.0)),
-        LocalAabb::new(
-            Vec3::new(-44.64, -34.55, 30.0),
-            Vec3::new(44.64, 58.3, 37.0),
+            Vec3::new(-38.23, 29.7125, -51.1701),
+            Vec3::new(-17.77, 55.2875, -25.103),
         ),
         LocalAabb::new(
-            Vec3::new(-36.32, -46.25, 30.0),
-            Vec3::new(36.32, 70.0, 37.0),
-        ),
-        LocalAabb::new(Vec3::new(35.4, 68.75, 32.0), Vec3::new(38.8, 83.75, 35.0)),
-        LocalAabb::new(Vec3::new(-38.8, 68.75, 32.0), Vec3::new(-35.4, 83.75, 35.0)),
-        LocalAabb::new(Vec3::new(-13.0, -41.25, 37.0), Vec3::new(13.0, -8.75, 40.0)),
-        LocalAabb::new(Vec3::new(-17.0, 35.0, 8.0), Vec3::new(-14.6, 53.75, 19.0)),
-        LocalAabb::new(Vec3::new(-17.0, 35.0, 19.0), Vec3::new(-14.6, 63.75, 30.0)),
-        LocalAabb::new(Vec3::new(14.6, 35.0, 8.0), Vec3::new(17.0, 53.75, 19.0)),
-        LocalAabb::new(Vec3::new(14.6, 35.0, 19.0), Vec3::new(17.0, 63.75, 30.0)),
-        LocalAabb::new(Vec3::new(-41.2, 30.0, 10.0), Vec3::new(-38.8, 51.25, 20.0)),
-        LocalAabb::new(Vec3::new(-41.2, 30.0, 20.0), Vec3::new(-38.8, 61.25, 30.0)),
-        LocalAabb::new(Vec3::new(38.8, 30.0, 10.0), Vec3::new(41.2, 51.25, 20.0)),
-        LocalAabb::new(Vec3::new(38.8, 30.0, 20.0), Vec3::new(41.2, 61.25, 30.0)),
-        LocalAabb::new(
-            Vec3::new(-14.0, -87.5, -39.97),
-            Vec3::new(14.0, -40.0, -20.0),
-        ),
-        LocalAabb::new(Vec3::new(-14.0, -87.5, -16.0), Vec3::new(14.0, -40.0, 4.0)),
-        LocalAabb::new(Vec3::new(-14.0, -87.5, 8.0), Vec3::new(14.0, -40.0, 28.0)),
-        LocalAabb::new(Vec3::new(-7.0, -70.0, -28.0), Vec3::new(7.0, -40.0, 26.0)),
-        LocalAabb::new(
-            Vec3::new(-15.4, -87.25, -33.7),
-            Vec3::new(-14.0, -77.75, 13.8),
-        ),
-        LocalAabb::new(Vec3::new(-8.0, -35.0, 37.0), Vec3::new(8.0, -15.0, 86.0)),
-        LocalAabb::new(Vec3::new(-1.8, -15.0, 40.0), Vec3::new(1.8, -10.125, 73.6)),
-        LocalAabb::new(Vec3::new(-12.0, -40.0, 48.4), Vec3::new(12.0, -10.0, 51.6)),
-        LocalAabb::new(Vec3::new(-12.0, -40.0, 61.4), Vec3::new(12.0, -10.0, 64.6)),
-        LocalAabb::new(Vec3::new(-12.0, -40.0, 74.4), Vec3::new(12.0, -10.0, 77.6)),
-        LocalAabb::new(
-            Vec3::new(-31.8, -39.75, 34.2),
-            Vec3::new(-25.2, -35.25, 64.8),
+            Vec3::new(18.54, 42.2656, -28.5196),
+            Vec3::new(37.46, 55.7875, 30.831),
         ),
         LocalAabb::new(
-            Vec3::new(-28.8, -39.75, 61.2),
-            Vec3::new(-22.2, -35.25, 91.8),
-        ),
-        LocalAabb::new(Vec3::new(25.2, -39.75, 34.2), Vec3::new(31.8, -35.25, 64.8)),
-        LocalAabb::new(Vec3::new(22.2, -39.75, 61.2), Vec3::new(28.8, -35.25, 91.8)),
-        LocalAabb::new(
-            Vec3::new(-25.2, 43.7125, 34.8),
-            Vec3::new(-22.47, 56.5, 46.7),
+            Vec3::new(24.26, 37.825, -66.1583),
+            Vec3::new(31.74, 47.175, -56.5443),
         ),
         LocalAabb::new(
-            Vec3::new(-24.87, 33.9125, 44.3),
-            Vec3::new(-22.13, 46.7125, 56.2),
+            Vec3::new(19.86, 32.325, -61.4105),
+            Vec3::new(36.14, 52.675, -44.1538),
         ),
         LocalAabb::new(
-            Vec3::new(-24.53, 24.125, 53.8),
-            Vec3::new(-21.8, 36.9125, 65.7),
+            Vec3::new(17.77, 29.7125, -51.1701),
+            Vec3::new(38.23, 55.2875, -25.103),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.3214, -22.85, 31.2233),
+            Vec3::new(52.3214, -21.25, 38.3063),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.3214, -21.25, 30.0),
+            Vec3::new(52.3214, -12.5, 38.1044),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.3214, -12.5, 30.0),
+            Vec3::new(52.3214, 16.0, 37.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.3214, 16.0, 30.0),
+            Vec3::new(52.3214, 40.3571, 40.0545),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.3214, 40.2009, 33.4053),
+            Vec3::new(52.3214, 45.9054, 40.7233),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.63, -34.55, 31.2233),
+            Vec3::new(43.63, -21.25, 39.783),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.63, -21.25, 30.0),
+            Vec3::new(43.63, -12.5, 38.1044),
+        ),
+        LocalAabb::new(Vec3::new(-43.63, -12.5, 30.0), Vec3::new(43.63, 16.0, 37.0)),
+        LocalAabb::new(
+            Vec3::new(-43.63, 16.0, 30.0),
+            Vec3::new(43.63, 40.3571, 40.0545),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.63, 40.2009, 33.4053),
+            Vec3::new(43.63, 56.7696, 42.033),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.9043, -45.5804, 31.2233),
+            Vec3::new(35.9043, -21.25, 41.1259),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.9043, -21.25, 30.0),
+            Vec3::new(35.9043, -12.5, 38.1044),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.9043, -12.5, 30.0),
+            Vec3::new(35.9043, 16.0, 37.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.9043, 16.0, 30.0),
+            Vec3::new(35.9043, 40.3571, 40.0545),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.9043, 40.2009, 33.4053),
+            Vec3::new(35.9043, 67.6339, 43.3427),
+        ),
+        LocalAabb::new(
+            Vec3::new(34.9042, 65.5246, 38.8089),
+            Vec3::new(38.1083, 79.8438, 43.197),
+        ),
+        LocalAabb::new(
+            Vec3::new(-38.1083, 65.5246, 38.8089),
+            Vec3::new(-34.9042, 79.8438, 43.197),
+        ),
+        LocalAabb::new(
+            Vec3::new(-13.0, -40.7552, 37.0),
+            Vec3::new(13.0, -8.75, 43.3922),
+        ),
+        LocalAabb::new(
+            Vec3::new(-17.0, 35.0, 11.468),
+            Vec3::new(-14.6, 53.75, 25.0678),
+        ),
+        LocalAabb::new(
+            Vec3::new(-17.0, 35.0, 22.0621),
+            Vec3::new(-14.6, 63.59, 36.4074),
+        ),
+        LocalAabb::new(
+            Vec3::new(14.6, 35.0, 11.468),
+            Vec3::new(17.0, 53.75, 25.0678),
+        ),
+        LocalAabb::new(
+            Vec3::new(14.6, 35.0, 22.0621),
+            Vec3::new(17.0, 63.59, 36.4074),
+        ),
+        LocalAabb::new(
+            Vec3::new(-41.2, 30.0, 12.501),
+            Vec3::new(-38.7012, 51.25, 25.5854),
+        ),
+        LocalAabb::new(
+            Vec3::new(-41.0726, 30.0, 22.2291),
+            Vec3::new(-38.2071, 60.9598, 36.0828),
+        ),
+        LocalAabb::new(
+            Vec3::new(38.7012, 30.0, 12.501),
+            Vec3::new(41.2, 51.25, 25.5854),
+        ),
+        LocalAabb::new(
+            Vec3::new(38.2071, 30.0, 22.2291),
+            Vec3::new(41.0726, 60.9598, 36.0828),
+        ),
+        LocalAabb::new(
+            Vec3::new(-14.0, -87.5, -32.3891),
+            Vec3::new(14.0, -40.0, -2.233),
+        ),
+        LocalAabb::new(
+            Vec3::new(-14.0, -87.5, -9.699),
+            Vec3::new(14.0, -40.0, 18.2718),
+        ),
+        LocalAabb::new(
+            Vec3::new(-14.0, -87.5, 13.0194),
+            Vec3::new(14.0, -39.814, 38.3437),
+        ),
+        LocalAabb::new(
+            Vec3::new(-7.0, -70.0, -21.0583),
+            Vec3::new(7.0, -39.8512, 34.2527),
+        ),
+        LocalAabb::new(
+            Vec3::new(-15.4, -87.25, -16.5069),
+            Vec3::new(-14.0, -77.75, 13.95),
+        ),
+        LocalAabb::new(
+            Vec3::new(-8.0, -35.0, 37.3155),
+            Vec3::new(8.0, -15.0, 86.699),
+        ),
+        LocalAabb::new(
+            Vec3::new(-1.8, -15.0, 40.0),
+            Vec3::new(1.8, -10.125, 73.7379),
+        ),
+        LocalAabb::new(
+            Vec3::new(-12.0, -39.4345, 48.4),
+            Vec3::new(12.0, -10.0, 54.2301),
+        ),
+        LocalAabb::new(
+            Vec3::new(-12.0, -39.1927, 61.4),
+            Vec3::new(12.0, -10.0, 66.5341),
+        ),
+        LocalAabb::new(
+            Vec3::new(-12.0, -38.9509, 74.4),
+            Vec3::new(12.0, -10.0, 78.8504),
+        ),
+        LocalAabb::new(
+            Vec3::new(-31.6746, -39.4728, 37.195),
+            Vec3::new(-25.2, -35.25, 66.7105),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.8, -39.0107, 63.0023),
+            Vec3::new(-22.2, -35.25, 92.3147),
+        ),
+        LocalAabb::new(
+            Vec3::new(25.2, -39.4728, 37.195),
+            Vec3::new(31.6746, -35.25, 66.7105),
+        ),
+        LocalAabb::new(
+            Vec3::new(22.2, -39.0107, 63.0023),
+            Vec3::new(28.8, -35.25, 92.3147),
+        ),
+        LocalAabb::new(
+            Vec3::new(-25.2, 42.5444, 38.3269),
+            Vec3::new(-22.47, 54.5375, 50.6888),
+        ),
+        LocalAabb::new(
+            Vec3::new(-24.87, 33.9125, 46.3069),
+            Vec3::new(-22.13, 45.1725, 58.7324),
+        ),
+        LocalAabb::new(
+            Vec3::new(-24.53, 24.125, 54.5604),
+            Vec3::new(-21.8, 36.9045, 67.1733),
         ),
         LocalAabb::new(
             Vec3::new(-24.2, 14.3375, 63.3),
-            Vec3::new(-21.47, 27.125, 75.2),
+            Vec3::new(-21.47, 27.125, 75.7789),
         ),
         LocalAabb::new(
             Vec3::new(-23.87, 4.5375, 72.8),
-            Vec3::new(-21.13, 17.3375, 84.7),
+            Vec3::new(-21.13, 17.3375, 84.7449),
         ),
         LocalAabb::new(
             Vec3::new(-23.53, -5.25, 82.3),
             Vec3::new(-20.8, 7.5375, 94.2),
         ),
-        LocalAabb::new(Vec3::new(22.47, 43.7125, 34.8), Vec3::new(25.2, 56.5, 46.7)),
         LocalAabb::new(
-            Vec3::new(22.13, 33.9125, 44.3),
-            Vec3::new(24.87, 46.7125, 56.2),
+            Vec3::new(22.47, 42.5444, 38.3269),
+            Vec3::new(25.2, 54.5375, 50.6888),
         ),
         LocalAabb::new(
-            Vec3::new(21.8, 24.125, 53.8),
-            Vec3::new(24.53, 36.9125, 65.7),
+            Vec3::new(22.13, 33.9125, 46.3069),
+            Vec3::new(24.87, 45.1725, 58.7324),
+        ),
+        LocalAabb::new(
+            Vec3::new(21.8, 24.125, 54.5604),
+            Vec3::new(24.53, 36.9045, 67.1733),
         ),
         LocalAabb::new(
             Vec3::new(21.47, 14.3375, 63.3),
-            Vec3::new(24.2, 27.125, 75.2),
+            Vec3::new(24.2, 27.125, 75.7789),
         ),
         LocalAabb::new(
             Vec3::new(21.13, 4.5375, 72.8),
-            Vec3::new(23.87, 17.3375, 84.7),
+            Vec3::new(23.87, 17.3375, 84.7449),
         ),
         LocalAabb::new(Vec3::new(20.8, -5.25, 82.3), Vec3::new(23.53, 7.5375, 94.2)),
-        LocalAabb::new(Vec3::new(-25.0, -40.0, 86.0), Vec3::new(25.0, -10.0, 92.0)),
-        LocalAabb::new(Vec3::new(-34.0, -42.5, 92.0), Vec3::new(34.0, -7.5, 102.0)),
-        LocalAabb::new(Vec3::new(-28.0, -47.5, 92.0), Vec3::new(28.0, -2.5, 102.0)),
-        LocalAabb::new(Vec3::new(34.0, -46.25, 90.0), Vec3::new(37.6, -3.75, 104.0)),
         LocalAabb::new(
-            Vec3::new(-37.6, -46.25, 90.0),
-            Vec3::new(-34.0, -3.75, 104.0),
+            Vec3::new(-25.0, -38.7351, 86.0),
+            Vec3::new(25.0, -10.0, 92.5073),
+        ),
+        LocalAabb::new(
+            Vec3::new(-32.4583, -40.0223, 92.0),
+            Vec3::new(32.4583, -7.5, 102.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.0, -42.8199, 92.0),
+            Vec3::new(28.0, -2.5, 96.9149),
+        ),
+        LocalAabb::new(
+            Vec3::new(-28.0, -42.529, 96.6),
+            Vec3::new(28.0, -2.5, 102.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(32.25, -42.2321, 90.0),
+            Vec3::new(34.5571, -3.75, 104.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-34.5571, -42.2321, 90.0),
+            Vec3::new(-32.25, -3.75, 104.0),
         ),
         LocalAabb::new(Vec3::new(-30.0, -6.5, 102.0), Vec3::new(30.0, -2.5, 113.0)),
         LocalAabb::new(
-            Vec3::new(-30.0, -47.5, 102.0),
-            Vec3::new(30.0, -43.5, 113.0),
+            Vec3::new(-30.0, -42.1875, 102.0),
+            Vec3::new(30.0, -40.1875, 113.0),
         ),
         LocalAabb::new(
             Vec3::new(-37.0, -12.5, -104.0),
@@ -9210,34 +10751,34 @@ pub(crate) static ARSENAL: StationSpec = StationSpec {
             Vec3::new(-37.0, 16.0, -28.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -12.5, -104.0), Vec3::new(51.0, 16.0, -28.0)),
-        LocalAabb::new(Vec3::new(54.0, -3.5, -32.0), Vec3::new(142.4, 3.5, 14.0)),
+        LocalAabb::new(Vec3::new(54.0, -3.5, -66.0), Vec3::new(142.4, 3.5, 14.0)),
         LocalAabb::new(
-            Vec3::new(142.4, -2.8333, -22.0),
+            Vec3::new(142.4, -2.8333, -44.6667),
             Vec3::new(230.8, 2.8333, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(230.8, -2.1667, -12.0),
+            Vec3::new(230.8, -2.1667, -23.3333),
             Vec3::new(319.2, 2.1667, 14.0),
         ),
-        LocalAabb::new(Vec3::new(-142.4, -3.5, -32.0), Vec3::new(-54.0, 3.5, 14.0)),
+        LocalAabb::new(Vec3::new(-142.4, -3.5, -66.0), Vec3::new(-54.0, 3.5, 14.0)),
         LocalAabb::new(
-            Vec3::new(-230.8, -2.8333, -22.0),
+            Vec3::new(-230.8, -2.8333, -44.6667),
             Vec3::new(-142.4, 2.8333, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-319.2, -2.1667, -12.0),
+            Vec3::new(-319.2, -2.1667, -23.3333),
             Vec3::new(-230.8, 2.1667, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-106.3667, -86.0, -32.0),
+            Vec3::new(-106.3667, -86.0, -66.0),
             Vec3::new(-14.5, -79.0, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-198.2333, -85.3333, -22.0),
+            Vec3::new(-198.2333, -85.3333, -44.6667),
             Vec3::new(-106.3667, -79.6667, 14.0),
         ),
         LocalAabb::new(
-            Vec3::new(-290.1, -84.6667, -12.0),
+            Vec3::new(-290.1, -84.6667, -23.3333),
             Vec3::new(-198.2333, -80.3333, 14.0),
         ),
         LocalAabb::new(
@@ -9425,76 +10966,76 @@ pub(crate) static MANUFACTORY: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(33.0, 52.875, -53.0),
+            position: Vec3::new(33.0, 52.875, -50.3821),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-33.0, 52.875, 12.0),
+            position: Vec3::new(-32.7059, 52.875, 12.8636),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-34.0, -72.875, -43.0),
+            position: Vec3::new(-34.0, -72.875, -36.0054),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(34.0, -72.875, 1.0),
+            position: Vec3::new(34.0, -72.875, 4.4571),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(38.0, 41.875, -131.24),
+            position: Vec3::new(38.0, 41.875, -130.8915),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(38.0, -41.875, -131.24),
+            position: Vec3::new(38.0, -41.875, -129.4976),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-38.0, 41.875, -131.24),
+            position: Vec3::new(-38.0, 41.875, -130.8915),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-38.0, -41.875, -131.24),
+            position: Vec3::new(-38.0, -41.875, -129.4976),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(33.0, 52.75, -82.6),
+            position: Vec3::new(33.0, 52.75, -79.2192),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(33.0, 52.75, 22.0),
+            position: Vec3::new(31.2353, 52.75, 22.5875),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-33.0, 52.75, -82.6),
+            position: Vec3::new(-33.0, 52.75, -79.2192),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-33.0, 52.75, 22.0),
+            position: Vec3::new(-31.2353, 52.75, 22.5875),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(37.0, -72.75, -28.0),
+            position: Vec3::new(37.0, -72.75, -22.2318),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-37.0, -72.75, -28.0),
+            position: Vec3::new(-37.0, -72.75, -22.2318),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(22.0, -73.875, 27.0),
+            position: Vec3::new(22.0, -70.875, 28.2895),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-22.0, -73.875, 27.0),
+            position: Vec3::new(-22.0, -70.875, 28.2895),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(53.2, -51.875, -48.0),
+            position: Vec3::new(53.2, -51.875, -44.9943),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-53.2, -51.875, -48.0),
+            position: Vec3::new(-53.2, -51.875, -44.9943),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
@@ -9506,11 +11047,11 @@ pub(crate) static MANUFACTORY: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(30.0, 33.75, 44.2),
+            position: Vec3::new(26.5, 33.75, 44.2),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
-            position: Vec3::new(-30.0, 33.75, 44.2),
+            position: Vec3::new(-26.5, 33.75, 44.2),
             facing: Vec3::new(0.0, 0.0, 1.0),
         },
         StationEmitter {
@@ -9556,24 +11097,36 @@ pub(crate) static MANUFACTORY: StationSpec = StationSpec {
             Vec3::new(52.5, 40.875, -101.6),
         ),
         LocalAabb::new(
-            Vec3::new(-52.5, -45.875, -130.86),
-            Vec3::new(52.5, -37.5, -101.6),
+            Vec3::new(-52.5, -45.875, -129.2704),
+            Vec3::new(52.5, -41.5, -98.8286),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.5, -41.5, -130.86),
+            Vec3::new(52.5, -37.5, -100.2764),
         ),
         LocalAabb::new(
             Vec3::new(-48.2, 41.0, -130.86),
-            Vec3::new(48.2, 45.125, -101.6),
+            Vec3::new(48.2, 45.125, -100.235),
         ),
         LocalAabb::new(
-            Vec3::new(-48.2, -50.125, -130.86),
-            Vec3::new(48.2, -37.5, -101.6),
+            Vec3::new(-48.2, -50.125, -129.2704),
+            Vec3::new(48.2, -41.5, -97.4223),
+        ),
+        LocalAabb::new(
+            Vec3::new(-48.2, -41.5, -130.86),
+            Vec3::new(48.2, -37.5, -100.2764),
         ),
         LocalAabb::new(
             Vec3::new(-44.9, 41.0, -130.86),
-            Vec3::new(44.9, 49.375, -101.6),
+            Vec3::new(44.9, 49.375, -98.8286),
         ),
         LocalAabb::new(
-            Vec3::new(-44.9, -54.375, -130.86),
-            Vec3::new(44.9, -37.5, -101.6),
+            Vec3::new(-44.9, -54.375, -129.2704),
+            Vec3::new(44.9, -41.5, -96.0159),
+        ),
+        LocalAabb::new(
+            Vec3::new(-44.9, -41.5, -130.86),
+            Vec3::new(44.9, -37.5, -100.2764),
         ),
         LocalAabb::new(
             Vec3::new(-52.5, -37.5, -130.86),
@@ -9585,32 +11138,35 @@ pub(crate) static MANUFACTORY: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-53.0, 37.5, -101.6),
-            Vec3::new(-51.0, 42.375, -78.8),
+            Vec3::new(-51.0, 42.375, -78.4162),
         ),
         LocalAabb::new(
             Vec3::new(51.0, 37.5, -101.6),
-            Vec3::new(53.0, 42.375, -78.8),
+            Vec3::new(53.0, 42.375, -78.4162),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 41.0, -101.6),
-            Vec3::new(51.0, 42.375, -78.8),
+            Vec3::new(51.0, 42.375, -78.4162),
         ),
         LocalAabb::new(
             Vec3::new(-53.0, -54.25, -101.6),
-            Vec3::new(53.0, -37.5, -78.8),
+            Vec3::new(53.0, -37.5, -74.1252),
         ),
         LocalAabb::new(
             Vec3::new(-47.9, 41.0, -101.6),
-            Vec3::new(47.9, 47.375, -78.8),
+            Vec3::new(47.9, 47.375, -77.0208),
         ),
         LocalAabb::new(
             Vec3::new(-47.9, -59.25, -101.6),
-            Vec3::new(47.9, -37.5, -78.8),
+            Vec3::new(47.9, -37.5, -72.7298),
         ),
-        LocalAabb::new(Vec3::new(-43.8, 41.0, -101.6), Vec3::new(43.8, 52.5, -78.8)),
+        LocalAabb::new(
+            Vec3::new(-43.8, 41.0, -101.6),
+            Vec3::new(43.8, 52.5, -75.5905),
+        ),
         LocalAabb::new(
             Vec3::new(-43.8, -64.375, -101.6),
-            Vec3::new(43.8, -37.5, -78.8),
+            Vec3::new(43.8, -37.5, -71.2994),
         ),
         LocalAabb::new(
             Vec3::new(-53.0, -37.5, -101.6),
@@ -9619,26 +11175,35 @@ pub(crate) static MANUFACTORY: StationSpec = StationSpec {
         LocalAabb::new(Vec3::new(51.0, -37.5, -101.6), Vec3::new(53.0, 37.5, -78.8)),
         LocalAabb::new(
             Vec3::new(-53.0, 37.5, -78.8),
-            Vec3::new(-51.0, 41.875, -56.0),
+            Vec3::new(-51.0, 41.875, -55.8011),
         ),
-        LocalAabb::new(Vec3::new(51.0, 37.5, -78.8), Vec3::new(53.0, 41.875, -56.0)),
+        LocalAabb::new(
+            Vec3::new(51.0, 37.5, -78.8),
+            Vec3::new(53.0, 41.875, -55.8011),
+        ),
         LocalAabb::new(
             Vec3::new(-51.0, 41.0, -78.8),
-            Vec3::new(51.0, 41.875, -56.0),
+            Vec3::new(51.0, 41.875, -55.8011),
         ),
         LocalAabb::new(
             Vec3::new(-53.0, -57.5, -78.8),
-            Vec3::new(53.0, -37.5, -56.0),
+            Vec3::new(53.0, -37.5, -51.4545),
         ),
-        LocalAabb::new(Vec3::new(-47.7, 41.0, -78.8), Vec3::new(47.7, 47.25, -56.0)),
+        LocalAabb::new(
+            Vec3::new(-47.7, 41.0, -78.8),
+            Vec3::new(47.7, 47.25, -54.5795),
+        ),
         LocalAabb::new(
             Vec3::new(-47.7, -62.875, -78.8),
-            Vec3::new(47.7, -37.5, -56.0),
+            Vec3::new(47.7, -37.5, -50.233),
         ),
-        LocalAabb::new(Vec3::new(-43.5, 41.0, -78.8), Vec3::new(43.5, 52.5, -56.0)),
+        LocalAabb::new(
+            Vec3::new(-43.5, 41.0, -78.8),
+            Vec3::new(43.5, 52.5, -53.3864),
+        ),
         LocalAabb::new(
             Vec3::new(-43.5, -68.125, -78.8),
-            Vec3::new(43.5, -37.5, -56.0),
+            Vec3::new(43.5, -37.5, -49.0398),
         ),
         LocalAabb::new(
             Vec3::new(-53.0, -37.5, -78.8),
@@ -9646,93 +11211,168 @@ pub(crate) static MANUFACTORY: StationSpec = StationSpec {
         ),
         LocalAabb::new(Vec3::new(51.0, -37.5, -78.8), Vec3::new(53.0, 37.5, -56.0)),
         LocalAabb::new(
-            Vec3::new(-53.0, -60.375, -56.0),
-            Vec3::new(-51.0, 41.625, -48.0),
+            Vec3::new(-53.0, -60.375, -55.858),
+            Vec3::new(-51.0, 41.625, -43.217),
         ),
         LocalAabb::new(
-            Vec3::new(51.0, -60.375, -56.0),
-            Vec3::new(53.0, 41.625, -48.0),
+            Vec3::new(51.0, -60.375, -55.858),
+            Vec3::new(53.0, 41.625, -43.217),
         ),
         LocalAabb::new(
-            Vec3::new(-51.0, -60.375, -56.0),
-            Vec3::new(51.0, -37.5, -48.0),
+            Vec3::new(-51.0, -60.375, -55.858),
+            Vec3::new(51.0, -37.5, -43.217),
         ),
         LocalAabb::new(
-            Vec3::new(-51.0, 41.0, -56.0),
-            Vec3::new(51.0, 41.625, -48.0),
-        ),
-        LocalAabb::new(Vec3::new(-51.0, -37.5, -52.0), Vec3::new(51.0, 41.0, -48.0)),
-        LocalAabb::new(
-            Vec3::new(-47.6, -65.75, -56.0),
-            Vec3::new(47.6, -37.5, -48.0),
-        ),
-        LocalAabb::new(Vec3::new(-47.6, 41.0, -56.0), Vec3::new(47.6, 47.0, -48.0)),
-        LocalAabb::new(Vec3::new(-47.6, -37.5, -52.0), Vec3::new(47.6, 41.0, -48.0)),
-        LocalAabb::new(
-            Vec3::new(-43.2, -71.25, -56.0),
-            Vec3::new(43.2, -37.5, -48.0),
-        ),
-        LocalAabb::new(Vec3::new(-43.2, 41.0, -56.0), Vec3::new(43.2, 52.5, -48.0)),
-        LocalAabb::new(Vec3::new(-43.2, -37.5, -52.0), Vec3::new(43.2, 41.0, -48.0)),
-        LocalAabb::new(Vec3::new(-53.0, -61.5, -48.0), Vec3::new(53.0, 41.5, 6.0)),
-        LocalAabb::new(Vec3::new(-47.5, -67.0, -48.0), Vec3::new(47.5, 47.0, 6.0)),
-        LocalAabb::new(Vec3::new(-43.1, -72.5, -48.0), Vec3::new(43.1, 52.5, 6.0)),
-        LocalAabb::new(Vec3::new(-51.5, -61.75, 6.0), Vec3::new(51.5, 41.5, 16.0)),
-        LocalAabb::new(Vec3::new(-46.0, -67.375, 6.0), Vec3::new(46.0, 47.0, 16.0)),
-        LocalAabb::new(Vec3::new(-41.6, -72.75, 6.0), Vec3::new(41.6, 52.5, 16.0)),
-        LocalAabb::new(Vec3::new(-48.5, -62.375, 16.0), Vec3::new(48.5, 41.5, 26.0)),
-        LocalAabb::new(Vec3::new(-43.0, -68.0, 16.0), Vec3::new(43.0, 47.0, 26.0)),
-        LocalAabb::new(Vec3::new(-38.6, -73.5, 16.0), Vec3::new(38.6, 52.5, 26.0)),
-        LocalAabb::new(
-            Vec3::new(-45.2, -62.375, 26.0),
-            Vec3::new(45.2, 41.75, 35.0),
+            Vec3::new(-51.0, 41.0, -55.858),
+            Vec3::new(51.0, 41.625, -43.217),
         ),
         LocalAabb::new(
-            Vec3::new(-39.9, -67.75, 26.0),
-            Vec3::new(39.9, 47.125, 35.0),
-        ),
-        LocalAabb::new(Vec3::new(-35.6, -73.125, 26.0), Vec3::new(35.6, 52.5, 35.0)),
-        LocalAabb::new(
-            Vec3::new(-41.8, -61.625, 35.0),
-            Vec3::new(41.8, 42.25, 44.0),
+            Vec3::new(-51.0, -37.5, -52.0),
+            Vec3::new(51.0, 41.0, -43.217),
         ),
         LocalAabb::new(
-            Vec3::new(-36.6, -66.75, 35.0),
-            Vec3::new(36.6, 47.375, 44.0),
-        ),
-        LocalAabb::new(Vec3::new(-32.5, -71.875, 35.0), Vec3::new(32.5, 52.5, 44.0)),
-        LocalAabb::new(
-            Vec3::new(-23.0, 52.5, -102.74),
-            Vec3::new(23.0, 64.375, 36.0),
+            Vec3::new(-47.6, -65.75, -54.6364),
+            Vec3::new(47.6, -37.5, -42.0932),
         ),
         LocalAabb::new(
-            Vec3::new(-19.0, 64.375, -102.74),
-            Vec3::new(19.0, 73.75, 36.0),
+            Vec3::new(-47.6, 41.0, -54.6364),
+            Vec3::new(47.6, 47.0, -42.0932),
         ),
         LocalAabb::new(
-            Vec3::new(-11.0, 73.75, -102.74),
-            Vec3::new(11.0, 84.0, 36.0),
+            Vec3::new(-47.6, -37.5, -52.0),
+            Vec3::new(47.6, 41.0, -42.0932),
         ),
-        LocalAabb::new(Vec3::new(-16.0, 52.5, 36.0), Vec3::new(16.0, 73.75, 40.0)),
-        LocalAabb::new(Vec3::new(-12.5, 52.5, 40.0), Vec3::new(12.5, 70.0, 44.0)),
-        LocalAabb::new(Vec3::new(-31.6, 52.5, -34.6), Vec3::new(31.6, 63.75, -5.4)),
-        LocalAabb::new(Vec3::new(-31.6, 63.75, -29.0), Vec3::new(31.6, 72.5, -11.0)),
-        LocalAabb::new(Vec3::new(-18.0, 70.0, -38.0), Vec3::new(18.0, 85.0, -2.0)),
-        LocalAabb::new(Vec3::new(-15.0, 85.0, -35.0), Vec3::new(15.0, 95.0, -5.0)),
-        LocalAabb::new(Vec3::new(-9.0, 95.0, -29.0), Vec3::new(9.0, 103.75, -11.0)),
         LocalAabb::new(
-            Vec3::new(-5.0, 103.75, -25.0),
-            Vec3::new(5.0, 113.75, -15.0),
+            Vec3::new(-43.2, -71.25, -53.3864),
+            Vec3::new(43.2, -37.5, -40.9432),
         ),
-        LocalAabb::new(Vec3::new(-1.4, 113.75, -21.4), Vec3::new(1.4, 125.0, -18.6)),
-        LocalAabb::new(Vec3::new(-20.5, -85.0, -40.5), Vec3::new(20.5, -72.5, 0.5)),
-        LocalAabb::new(Vec3::new(-15.0, -95.0, -35.0), Vec3::new(15.0, -85.0, -5.0)),
-        LocalAabb::new(Vec3::new(-9.0, -102.5, -29.0), Vec3::new(9.0, -95.0, -11.0)),
         LocalAabb::new(
-            Vec3::new(-3.5, -111.25, -23.5),
-            Vec3::new(3.5, -102.5, -16.5),
+            Vec3::new(-43.2, 41.0, -53.3864),
+            Vec3::new(43.2, 52.5, -40.9432),
         ),
-        LocalAabb::new(Vec3::new(-24.0, -20.25, 44.0), Vec3::new(24.0, -9.0, 69.8)),
+        LocalAabb::new(
+            Vec3::new(-43.2, -37.5, -52.0),
+            Vec3::new(43.2, 41.0, -40.9432),
+        ),
+        LocalAabb::new(
+            Vec3::new(-53.0, -61.5, -47.8955),
+            Vec3::new(53.0, 41.5, 8.0727),
+        ),
+        LocalAabb::new(
+            Vec3::new(-47.5, -67.0, -46.7455),
+            Vec3::new(47.5, 47.0, 8.5477),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.1, -72.5, -45.5955),
+            Vec3::new(43.1, 52.5, 9.0227),
+        ),
+        LocalAabb::new(
+            Vec3::new(-51.5, -61.75, 6.0432),
+            Vec3::new(51.5, 41.5, 17.5432),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.0, -67.375, 6.5182),
+            Vec3::new(46.0, 47.0, 17.8703),
+        ),
+        LocalAabb::new(
+            Vec3::new(-41.6, -72.75, 6.9932),
+            Vec3::new(41.6, 52.5, 18.1821),
+        ),
+        LocalAabb::new(
+            Vec3::new(-46.25, -62.3309, 16.0318),
+            Vec3::new(46.25, 41.5, 27.0128),
+        ),
+        LocalAabb::new(
+            Vec3::new(-41.2353, -67.4596, 16.3818),
+            Vec3::new(41.2353, 47.0, 27.1888),
+        ),
+        LocalAabb::new(
+            Vec3::new(-37.2235, -72.4743, 16.7318),
+            Vec3::new(37.2235, 52.5, 27.3608),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.9765, -62.2574, 26.0307),
+            Vec3::new(39.9765, 41.75, 35.505),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.9235, -66.3676, 26.2506),
+            Vec3::new(35.9235, 47.125, 35.5746),
+        ),
+        LocalAabb::new(
+            Vec3::new(-32.6353, -70.4779, 26.4705),
+            Vec3::new(32.6353, 52.5, 35.6441),
+        ),
+        LocalAabb::new(
+            Vec3::new(-34.8882, -61.625, 35.0256),
+            Vec3::new(34.8882, 42.25, 44.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-31.6, -64.9577, 35.1304),
+            Vec3::new(31.6, 47.375, 44.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-29.0074, -68.1985, 35.2352),
+            Vec3::new(29.0074, 52.5, 44.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-23.0, 52.5, -98.9047),
+            Vec3::new(23.0, 64.375, 36.4076),
+        ),
+        LocalAabb::new(
+            Vec3::new(-19.0, 63.4191, -94.9444),
+            Vec3::new(19.0, 73.75, 36.5129),
+        ),
+        LocalAabb::new(
+            Vec3::new(-11.0, 69.2096, -91.8179),
+            Vec3::new(11.0, 84.0, 36.628),
+        ),
+        LocalAabb::new(
+            Vec3::new(-16.0, 52.5, 36.2091),
+            Vec3::new(16.0, 69.2096, 40.2501),
+        ),
+        LocalAabb::new(
+            Vec3::new(-12.5, 52.5, 40.1045),
+            Vec3::new(12.5, 66.4154, 44.0),
+        ),
+        LocalAabb::new(
+            Vec3::new(-31.6, 52.5, -32.5457),
+            Vec3::new(31.6, 63.75, -2.8458),
+        ),
+        LocalAabb::new(
+            Vec3::new(-31.6, 63.75, -25.2256),
+            Vec3::new(31.6, 72.5, -7.0625),
+        ),
+        LocalAabb::new(Vec3::new(-18.0, 70.0, -32.5955), Vec3::new(18.0, 85.0, 2.6)),
+        LocalAabb::new(Vec3::new(-15.0, 85.0, -27.1), Vec3::new(15.0, 95.0, 1.0136)),
+        LocalAabb::new(
+            Vec3::new(-9.0, 95.0, -20.0409),
+            Vec3::new(9.0, 103.75, -3.1562),
+        ),
+        LocalAabb::new(
+            Vec3::new(-5.0, 103.75, -15.1597),
+            Vec3::new(5.0, 113.75, -5.2449),
+        ),
+        LocalAabb::new(
+            Vec3::new(-1.4, 113.75, -10.5867),
+            Vec3::new(1.4, 125.0, -6.6491),
+        ),
+        LocalAabb::new(
+            Vec3::new(-20.5, -85.0, -33.7784),
+            Vec3::new(20.5, -72.5, 5.196),
+        ),
+        LocalAabb::new(
+            Vec3::new(-15.0, -95.0, -26.4716),
+            Vec3::new(15.0, -85.0, 1.4034),
+        ),
+        LocalAabb::new(
+            Vec3::new(-9.0, -102.5, -19.4602),
+            Vec3::new(9.0, -95.0, -2.875),
+        ),
+        LocalAabb::new(
+            Vec3::new(-3.5, -111.25, -13.5284),
+            Vec3::new(3.5, -102.5, -6.3594),
+        ),
+        LocalAabb::new(Vec3::new(-23.5, -20.25, 44.0), Vec3::new(23.5, -9.0, 69.8)),
         LocalAabb::new(
             Vec3::new(-63.6, -24.375, -41.0),
             Vec3::new(-50.0, 24.375, 5.6),
@@ -9757,22 +11397,22 @@ pub(crate) static MANUFACTORY: StationSpec = StationSpec {
             Vec3::new(-37.0, 41.0, -56.0),
         ),
         LocalAabb::new(Vec3::new(37.0, -37.5, -132.0), Vec3::new(51.0, 41.0, -56.0)),
-        LocalAabb::new(Vec3::new(53.0, -3.5, -40.0), Vec3::new(161.3333, 3.5, 6.0)),
+        LocalAabb::new(Vec3::new(53.0, -3.5, -74.0), Vec3::new(161.3333, 3.5, 6.0)),
         LocalAabb::new(
-            Vec3::new(161.3333, -2.8333, -30.0),
+            Vec3::new(161.3333, -2.8333, -52.6667),
             Vec3::new(269.6667, 2.8333, 6.0),
         ),
         LocalAabb::new(
-            Vec3::new(269.6667, -2.1667, -20.0),
+            Vec3::new(269.6667, -2.1667, -31.3333),
             Vec3::new(378.0, 2.1667, 6.0),
         ),
-        LocalAabb::new(Vec3::new(-141.4, -3.5, -40.0), Vec3::new(-53.0, 3.5, 6.0)),
+        LocalAabb::new(Vec3::new(-141.4, -3.5, -74.0), Vec3::new(-53.0, 3.5, 6.0)),
         LocalAabb::new(
-            Vec3::new(-229.8, -2.8333, -30.0),
+            Vec3::new(-229.8, -2.8333, -52.6667),
             Vec3::new(-141.4, 2.8333, 6.0),
         ),
         LocalAabb::new(
-            Vec3::new(-318.2, -2.1667, -20.0),
+            Vec3::new(-318.2, -2.1667, -31.3333),
             Vec3::new(-229.8, 2.1667, 6.0),
         ),
         LocalAabb::new(
@@ -9946,44 +11586,44 @@ pub(crate) static SHIPYARD: StationSpec = StationSpec {
     turrets: &[
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, 81.625, 22.0),
+            position: Vec3::new(0.0, 80.9422, 26.4051),
         },
         TurretMount {
             size: ModuleSize::Medium,
-            position: Vec3::new(0.0, -85.375, 30.0),
+            position: Vec3::new(0.0, -83.4703, 33.976),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(302.0, 1.9, -28.75),
+            position: Vec3::new(302.0, 1.9, -29.6),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-302.0, 1.9, -28.75),
+            position: Vec3::new(-302.0, 1.9, -29.6),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(302.0, -1.9, -28.75),
+            position: Vec3::new(302.0, -1.9, -29.6),
         },
         TurretMount {
             size: ModuleSize::Small,
-            position: Vec3::new(-302.0, -1.9, -28.75),
+            position: Vec3::new(-302.0, -1.9, -29.6),
         },
     ],
     emitters: &[
         StationEmitter {
-            position: Vec3::new(36.0, 30.0, -135.43),
+            position: Vec3::new(36.0, 30.0, -134.8317),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-36.0, 30.0, -135.43),
+            position: Vec3::new(-36.0, 30.0, -134.8317),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(36.0, -30.0, -135.43),
+            position: Vec3::new(36.0, -30.0, -133.4357),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
-            position: Vec3::new(-36.0, -30.0, -135.43),
+            position: Vec3::new(-36.0, -30.0, -133.4357),
             facing: Vec3::new(0.0, 0.0, -1.0),
         },
         StationEmitter {
@@ -10003,35 +11643,35 @@ pub(crate) static SHIPYARD: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(44.4, 50.0, 22.0),
+            position: Vec3::new(44.4, 50.0, 23.806),
             facing: Vec3::new(1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-44.4, 50.0, 22.0),
+            position: Vec3::new(-44.4, 50.0, 23.806),
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(30.0, -29.75, 50.0),
+            position: Vec3::new(30.0, -29.75, 50.133),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-30.0, -29.75, 50.0),
+            position: Vec3::new(-30.0, -29.75, 50.133),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(32.0, -47.75, -75.2),
+            position: Vec3::new(32.0, -47.75, -68.8664),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-32.0, -47.75, -75.2),
+            position: Vec3::new(-32.0, -47.75, -68.8664),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(40.0, -85.25, 46.0),
+            position: Vec3::new(40.0, -82.7313, 48.0783),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(-40.0, -85.25, 46.0),
+            position: Vec3::new(-40.0, -82.7313, 48.0783),
             facing: Vec3::new(0.0, -1.0, 0.0),
         },
         StationEmitter {
@@ -10051,11 +11691,11 @@ pub(crate) static SHIPYARD: StationSpec = StationSpec {
             facing: Vec3::new(-1.0, 0.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, 81.5, -30.0),
+            position: Vec3::new(0.0, 81.5, -20.036),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
-            position: Vec3::new(0.0, 81.5, 74.0),
+            position: Vec3::new(0.0, 80.125, 74.0),
             facing: Vec3::new(0.0, 1.0, 0.0),
         },
         StationEmitter {
@@ -10090,19 +11730,27 @@ pub(crate) static SHIPYARD: StationSpec = StationSpec {
     hull: &[
         LocalAabb::new(
             Vec3::new(-52.0, 25.0, -135.05),
-            Vec3::new(-51.0, 36.25, -109.4),
+            Vec3::new(-51.0, 29.375, -109.0966),
         ),
         LocalAabb::new(
             Vec3::new(51.0, 25.0, -135.05),
-            Vec3::new(52.0, 36.25, -109.4),
+            Vec3::new(52.0, 29.375, -109.0966),
         ),
         LocalAabb::new(
             Vec3::new(-51.0, 28.5, -135.05),
-            Vec3::new(51.0, 36.25, -109.4),
+            Vec3::new(51.0, 29.375, -109.0966),
         ),
         LocalAabb::new(
-            Vec3::new(-52.0, -37.5, -135.05),
-            Vec3::new(52.0, -25.0, -109.4),
+            Vec3::new(-52.0, 29.375, -134.7017),
+            Vec3::new(52.0, 36.25, -106.7123),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.0, -29.375, -135.05),
+            Vec3::new(52.0, -25.0, -107.8828),
+        ),
+        LocalAabb::new(
+            Vec3::new(-52.0, -37.5, -133.3083),
+            Vec3::new(52.0, -29.375, -105.065),
         ),
         LocalAabb::new(
             Vec3::new(51.0, -25.0, -135.05),
@@ -10114,24 +11762,40 @@ pub(crate) static SHIPYARD: StationSpec = StationSpec {
         ),
         LocalAabb::new(
             Vec3::new(-55.0, 25.0, -109.4),
-            Vec3::new(-51.0, 40.0, -56.0),
+            Vec3::new(-51.0, 40.0, -53.24),
         ),
-        LocalAabb::new(Vec3::new(51.0, 25.0, -109.4), Vec3::new(55.0, 40.0, -56.0)),
-        LocalAabb::new(Vec3::new(-51.0, 28.5, -109.4), Vec3::new(51.0, 40.0, -56.0)),
+        LocalAabb::new(Vec3::new(51.0, 25.0, -109.4), Vec3::new(55.0, 40.0, -53.24)),
+        LocalAabb::new(
+            Vec3::new(-51.0, 28.5, -109.4),
+            Vec3::new(51.0, 40.0, -53.24),
+        ),
+        LocalAabb::new(Vec3::new(-51.0, 25.0, -56.0), Vec3::new(51.0, 28.5, -53.24)),
         LocalAabb::new(
             Vec3::new(-55.0, -47.5, -109.4),
-            Vec3::new(55.0, -25.0, -56.0),
+            Vec3::new(55.0, -25.0, -50.6),
         ),
         LocalAabb::new(Vec3::new(51.0, -25.0, -109.4), Vec3::new(55.0, 25.0, -56.0)),
         LocalAabb::new(
             Vec3::new(-55.0, -25.0, -109.4),
             Vec3::new(-51.0, 25.0, -56.0),
         ),
-        LocalAabb::new(Vec3::new(-55.0, -47.5, -56.0), Vec3::new(55.0, 40.0, -50.0)),
-        LocalAabb::new(Vec3::new(-18.0, 40.0, -98.0), Vec3::new(18.0, 52.5, -53.0)),
-        LocalAabb::new(Vec3::new(-5.5, 52.5, -66.65), Vec3::new(5.5, 56.875, -53.0)),
-        LocalAabb::new(Vec3::new(39.0, -47.5, -50.0), Vec3::new(54.0, 25.0, 60.0)),
-        LocalAabb::new(Vec3::new(-54.0, -47.5, -50.0), Vec3::new(-39.0, 25.0, 60.0)),
+        LocalAabb::new(
+            Vec3::new(-55.0, -47.5, -53.24),
+            Vec3::new(55.0, 40.0, -44.87),
+        ),
+        LocalAabb::new(
+            Vec3::new(-18.0, 40.0, -94.274),
+            Vec3::new(18.0, 52.5, -47.384),
+        ),
+        LocalAabb::new(
+            Vec3::new(-5.5, 52.5, -60.3788),
+            Vec3::new(5.5, 56.875, -46.3603),
+        ),
+        LocalAabb::new(Vec3::new(39.0, -47.5, -50.0), Vec3::new(54.0, 25.0, 60.18)),
+        LocalAabb::new(
+            Vec3::new(-54.0, -47.5, -50.0),
+            Vec3::new(-39.0, 25.0, 60.18),
+        ),
         LocalAabb::new(Vec3::new(39.0, -45.0, 60.0), Vec3::new(54.0, 25.0, 96.0)),
         LocalAabb::new(Vec3::new(-54.0, -45.0, 60.0), Vec3::new(-39.0, 25.0, 96.0)),
         LocalAabb::new(Vec3::new(41.0, -41.25, 96.0), Vec3::new(52.0, 15.0, 112.0)),
@@ -10145,68 +11809,129 @@ pub(crate) static SHIPYARD: StationSpec = StationSpec {
             Vec3::new(-53.0, 10.0, -20.0),
         ),
         LocalAabb::new(
-            Vec3::new(-39.0, -45.0, -50.0),
+            Vec3::new(-39.0, -45.0, -48.86),
             Vec3::new(39.0, -30.0, 108.0),
         ),
         LocalAabb::new(
-            Vec3::new(-30.0, -57.5, -30.0),
-            Vec3::new(30.0, -45.0, -12.0),
+            Vec3::new(-30.0, -57.5, -26.24),
+            Vec3::new(30.0, -45.0, -7.06),
         ),
-        LocalAabb::new(Vec3::new(-42.0, -72.5, -12.0), Vec3::new(42.0, -45.0, 0.0)),
-        LocalAabb::new(Vec3::new(-49.0, -80.0, 0.0), Vec3::new(49.0, -45.0, 9.0)),
-        LocalAabb::new(Vec3::new(-53.0, -83.75, 9.0), Vec3::new(53.0, -45.0, 18.0)),
-        LocalAabb::new(Vec3::new(-55.0, -85.0, 18.0), Vec3::new(55.0, -45.0, 64.0)),
+        LocalAabb::new(Vec3::new(-42.0, -72.5, -8.96), Vec3::new(42.0, -45.0, 6.08)),
+        LocalAabb::new(
+            Vec3::new(-49.0, -79.875, 2.56),
+            Vec3::new(49.0, -45.0, 15.0285),
+        ),
+        LocalAabb::new(
+            Vec3::new(-53.0, -82.9688, 11.2),
+            Vec3::new(53.0, -45.0, 23.3072),
+        ),
+        LocalAabb::new(
+            Vec3::new(-55.0, -83.6719, 19.84),
+            Vec3::new(55.0, -45.0, 47.7195),
+        ),
+        LocalAabb::new(
+            Vec3::new(-55.0, -82.5938, 46.336),
+            Vec3::new(55.0, -45.0, 64.0),
+        ),
         LocalAabb::new(Vec3::new(-12.0, -17.5, -46.0), Vec3::new(12.0, 17.5, -38.0)),
-        LocalAabb::new(Vec3::new(-20.0, -25.0, -38.0), Vec3::new(20.0, 28.75, 26.0)),
-        LocalAabb::new(Vec3::new(-8.0, 28.75, -20.0), Vec3::new(8.0, 36.25, 2.0)),
+        LocalAabb::new(
+            Vec3::new(-20.0, -25.0, -38.0),
+            Vec3::new(20.0, 28.75, 26.019),
+        ),
+        LocalAabb::new(
+            Vec3::new(-8.0, 28.75, -19.958),
+            Vec3::new(8.0, 36.25, 2.961),
+        ),
         LocalAabb::new(Vec3::new(20.0, -15.0, -34.0), Vec3::new(26.5, 12.5, 6.0)),
         LocalAabb::new(Vec3::new(-26.5, -15.0, -34.0), Vec3::new(-20.0, 12.5, 6.0)),
-        LocalAabb::new(Vec3::new(-19.0, -26.25, 26.0), Vec3::new(19.0, 25.0, 56.0)),
+        LocalAabb::new(Vec3::new(-19.0, -26.25, 26.0), Vec3::new(19.0, 25.0, 56.02)),
         LocalAabb::new(Vec3::new(-16.0, -26.25, 56.0), Vec3::new(16.0, 22.5, 66.0)),
         LocalAabb::new(Vec3::new(-13.0, -26.25, 66.0), Vec3::new(13.0, 22.5, 78.0)),
         LocalAabb::new(Vec3::new(-8.0, -25.0, 78.0), Vec3::new(8.0, 22.5, 100.0)),
         LocalAabb::new(Vec3::new(-15.0, -30.0, -34.0), Vec3::new(15.0, -25.0, 84.0)),
-        LocalAabb::new(Vec3::new(39.4, 25.0, -33.0), Vec3::new(44.2, 66.25, -27.0)),
+        LocalAabb::new(
+            Vec3::new(39.4, 25.0, -33.0),
+            Vec3::new(44.2, 66.25, -20.1295),
+        ),
         LocalAabb::new(
             Vec3::new(-44.2, 25.0, -33.0),
-            Vec3::new(-39.4, 66.25, -27.0),
+            Vec3::new(-39.4, 66.25, -20.1295),
         ),
-        LocalAabb::new(Vec3::new(34.0, 61.25, -33.0), Vec3::new(43.5, 71.25, -27.0)),
         LocalAabb::new(
-            Vec3::new(-43.5, 61.25, -33.0),
-            Vec3::new(-34.0, 71.25, -27.0),
+            Vec3::new(34.0, 61.25, -26.6465),
+            Vec3::new(43.5, 71.25, -19.2195),
         ),
-        LocalAabb::new(Vec3::new(30.0, 70.0, -33.0), Vec3::new(39.0, 77.5, -27.0)),
-        LocalAabb::new(Vec3::new(-39.0, 70.0, -33.0), Vec3::new(-30.0, 77.5, -27.0)),
-        LocalAabb::new(Vec3::new(-34.0, 72.5, -33.0), Vec3::new(34.0, 81.25, -27.0)),
-        LocalAabb::new(Vec3::new(39.4, 25.0, 19.0), Vec3::new(44.2, 66.25, 25.0)),
-        LocalAabb::new(Vec3::new(-44.2, 25.0, 19.0), Vec3::new(-39.4, 66.25, 25.0)),
-        LocalAabb::new(Vec3::new(34.0, 61.25, 19.0), Vec3::new(43.5, 71.25, 25.0)),
-        LocalAabb::new(Vec3::new(-43.5, 61.25, 19.0), Vec3::new(-34.0, 71.25, 25.0)),
-        LocalAabb::new(Vec3::new(30.0, 70.0, 19.0), Vec3::new(39.0, 77.5, 25.0)),
-        LocalAabb::new(Vec3::new(-39.0, 70.0, 19.0), Vec3::new(-30.0, 77.5, 25.0)),
-        LocalAabb::new(Vec3::new(-34.0, 72.5, 19.0), Vec3::new(34.0, 81.25, 25.0)),
+        LocalAabb::new(
+            Vec3::new(-43.5, 61.25, -26.6465),
+            Vec3::new(-34.0, 71.25, -19.2195),
+        ),
+        LocalAabb::new(
+            Vec3::new(30.0, 70.0, -24.949),
+            Vec3::new(39.0, 77.5, -18.082),
+        ),
+        LocalAabb::new(
+            Vec3::new(-39.0, 70.0, -24.949),
+            Vec3::new(-30.0, 77.5, -18.082),
+        ),
+        LocalAabb::new(
+            Vec3::new(-34.0, 72.5, -24.464),
+            Vec3::new(34.0, 81.25, -17.3995),
+        ),
+        LocalAabb::new(Vec3::new(39.4, 25.0, 19.0), Vec3::new(44.2, 66.25, 27.9445)),
+        LocalAabb::new(
+            Vec3::new(-44.2, 25.0, 19.0),
+            Vec3::new(-39.4, 66.25, 27.9445),
+        ),
+        LocalAabb::new(
+            Vec3::new(34.0, 61.25, 21.9475),
+            Vec3::new(43.5, 71.25, 28.3345),
+        ),
+        LocalAabb::new(
+            Vec3::new(-43.5, 61.25, 21.9475),
+            Vec3::new(-34.0, 71.25, 28.3345),
+        ),
+        LocalAabb::new(Vec3::new(30.0, 70.0, 22.735), Vec3::new(39.0, 77.5, 28.822)),
+        LocalAabb::new(
+            Vec3::new(-39.0, 70.0, 22.735),
+            Vec3::new(-30.0, 77.5, 28.822),
+        ),
+        LocalAabb::new(
+            Vec3::new(-34.0, 72.5, 22.96),
+            Vec3::new(34.0, 80.7031, 29.0645),
+        ),
         LocalAabb::new(Vec3::new(39.4, 25.0, 71.0), Vec3::new(44.2, 66.25, 77.0)),
         LocalAabb::new(Vec3::new(-44.2, 25.0, 71.0), Vec3::new(-39.4, 66.25, 77.0)),
         LocalAabb::new(Vec3::new(34.0, 61.25, 71.0), Vec3::new(43.5, 71.25, 77.0)),
         LocalAabb::new(Vec3::new(-43.5, 61.25, 71.0), Vec3::new(-34.0, 71.25, 77.0)),
         LocalAabb::new(Vec3::new(30.0, 70.0, 71.0), Vec3::new(39.0, 77.5, 77.0)),
         LocalAabb::new(Vec3::new(-39.0, 70.0, 71.0), Vec3::new(-30.0, 77.5, 77.0)),
-        LocalAabb::new(Vec3::new(-34.0, 72.5, 71.0), Vec3::new(34.0, 81.25, 77.0)),
-        LocalAabb::new(Vec3::new(31.0, 78.75, -34.5), Vec3::new(35.0, 83.75, 78.5)),
+        LocalAabb::new(Vec3::new(-34.0, 72.5, 71.0), Vec3::new(34.0, 80.0, 77.0)),
         LocalAabb::new(
-            Vec3::new(-35.0, 78.75, -34.5),
+            Vec3::new(31.0, 78.75, -24.6007),
+            Vec3::new(35.0, 83.75, 78.5),
+        ),
+        LocalAabb::new(
+            Vec3::new(-35.0, 78.75, -24.6007),
             Vec3::new(-31.0, 83.75, 78.5),
         ),
-        LocalAabb::new(Vec3::new(6.0, 40.0, -36.0), Vec3::new(22.0, 72.5, -24.0)),
+        LocalAabb::new(Vec3::new(6.0, 40.0, -33.7), Vec3::new(22.0, 72.5, -16.256)),
         LocalAabb::new(Vec3::new(-20.0, 50.0, 70.0), Vec3::new(-4.0, 72.5, 78.0)),
         LocalAabb::new(Vec3::new(43.8, 25.0, -38.0), Vec3::new(54.6, 26.5, 101.0)),
-        LocalAabb::new(Vec3::new(44.2, 25.0, -37.0), Vec3::new(54.4, 43.75, -12.0)),
-        LocalAabb::new(Vec3::new(44.1, 25.0, -8.0), Vec3::new(54.3, 39.375, 14.0)),
-        LocalAabb::new(Vec3::new(44.1, 25.0, 19.0), Vec3::new(54.3, 39.375, 41.0)),
-        LocalAabb::new(Vec3::new(43.3, 25.0, 44.0), Vec3::new(55.0, 45.625, 52.0)),
+        LocalAabb::new(Vec3::new(44.2, 25.0, -37.0), Vec3::new(54.4, 43.75, -9.682)),
+        LocalAabb::new(
+            Vec3::new(44.1, 25.0, -8.0),
+            Vec3::new(54.3, 39.375, 15.0875),
+        ),
+        LocalAabb::new(
+            Vec3::new(44.1, 25.0, 19.0),
+            Vec3::new(54.3, 39.375, 41.5003),
+        ),
+        LocalAabb::new(Vec3::new(43.3, 25.0, 44.0), Vec3::new(55.0, 45.625, 52.411)),
         LocalAabb::new(Vec3::new(44.4, 25.0, 55.0), Vec3::new(54.0, 38.75, 100.0)),
-        LocalAabb::new(Vec3::new(-54.9, 25.0, -6.0), Vec3::new(-43.9, 53.75, 14.0)),
+        LocalAabb::new(
+            Vec3::new(-54.9, 25.0, -6.0),
+            Vec3::new(-43.9, 53.75, 16.525),
+        ),
         LocalAabb::new(Vec3::new(-54.5, 25.0, 34.0), Vec3::new(-44.4, 33.75, 66.0)),
         LocalAabb::new(Vec3::new(-54.5, 25.0, 82.0), Vec3::new(-44.4, 31.25, 98.0)),
         LocalAabb::new(
@@ -10222,27 +11947,27 @@ pub(crate) static SHIPYARD: StationSpec = StationSpec {
         ),
         LocalAabb::new(Vec3::new(37.0, -25.0, -136.0), Vec3::new(51.0, 28.5, -60.0)),
         LocalAabb::new(
-            Vec3::new(55.0, -3.5, -66.0),
+            Vec3::new(55.0, -3.5, -100.0),
             Vec3::new(141.6667, 3.5, -20.0),
         ),
         LocalAabb::new(
-            Vec3::new(141.6667, -2.8333, -56.0),
+            Vec3::new(141.6667, -2.8333, -78.6667),
             Vec3::new(228.3333, 2.8333, -20.0),
         ),
         LocalAabb::new(
-            Vec3::new(228.3333, -2.1667, -46.0),
+            Vec3::new(228.3333, -2.1667, -57.3333),
             Vec3::new(315.0, 2.1667, -20.0),
         ),
         LocalAabb::new(
-            Vec3::new(-141.6667, -3.5, -66.0),
+            Vec3::new(-141.6667, -3.5, -100.0),
             Vec3::new(-55.0, 3.5, -20.0),
         ),
         LocalAabb::new(
-            Vec3::new(-228.3333, -2.8333, -56.0),
+            Vec3::new(-228.3333, -2.8333, -78.6667),
             Vec3::new(-141.6667, 2.8333, -20.0),
         ),
         LocalAabb::new(
-            Vec3::new(-315.0, -2.1667, -46.0),
+            Vec3::new(-315.0, -2.1667, -57.3333),
             Vec3::new(-228.3333, 2.1667, -20.0),
         ),
         LocalAabb::new(

@@ -1029,7 +1029,9 @@ fn step_miner_for_jump(
         .iter()
         .copied()
         .filter(|npc| {
-            world.get::<NpcMiner>(*npc).is_some() && world.get::<EscapePodEjected>(*npc).is_none()
+            world.get::<NpcMiner>(*npc).is_some()
+                && world.get::<EscapePodEjected>(*npc).is_none()
+                && world.get::<crate::Coupling>(*npc).is_none()
         })
         .collect::<Vec<_>>();
 
@@ -1283,7 +1285,9 @@ pub fn advance_npc_traders_and_inactive_sectors(
         .iter()
         .copied()
         .filter(|npc| {
-            world.get::<NpcTrader>(*npc).is_some() && world.get::<EscapePodEjected>(*npc).is_none()
+            world.get::<NpcTrader>(*npc).is_some()
+                && world.get::<EscapePodEjected>(*npc).is_none()
+                && world.get::<crate::Coupling>(*npc).is_none()
         })
         .collect::<Vec<_>>();
 

@@ -590,7 +590,7 @@ mod tests {
                 }
             }
         }
-        assert_eq!((ships, weapons), (16, 2));
+        assert_eq!((ships, weapons), (17, 2));
     }
 
     /// The hand-written lists name exactly the files of the tables that exist.

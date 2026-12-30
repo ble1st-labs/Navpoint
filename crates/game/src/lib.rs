@@ -4,6 +4,7 @@ mod cargo_containers;
 mod cargo_panel;
 mod combat_beams;
 mod controls;
+mod coupling;
 mod decoys;
 mod docks;
 mod drones;
@@ -185,6 +186,15 @@ pub fn main() {
             ),
         )
         .add_plugins(hardpoint_view::HardpointViewPlugin)
+        .add_systems(
+            Update,
+            (
+                coupling::update_coupling_hint,
+                coupling::update_coupling_tubes,
+            )
+                .run_if(screens::in_sector)
+                .before(docks::update_guidance_panel),
+        )
         .init_resource::<combat_beams::PendingWeaponBeams>()
         .init_resource::<combat_beams::ActiveCombatBeams>()
         .init_resource::<shield_view::PendingShieldHits>()
@@ -532,6 +542,12 @@ fn log_events(world: &mut World) {
     let events = std::mem::take(&mut world.resource_mut::<SimulationEvents>().items);
     for event in events {
         match event {
+            navpoint_simulation::SimulationEvent::Coupled { ship, partner } => {
+                info!("Coupled {ship:?} to {partner:?}");
+            }
+            navpoint_simulation::SimulationEvent::Uncoupled { ship, partner } => {
+                info!("Uncoupled {ship:?} from {partner:?}");
+            }
             navpoint_simulation::SimulationEvent::Docked { station } => {
                 info!("Docked at {station:?}");
             }

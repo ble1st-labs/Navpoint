@@ -29,6 +29,8 @@ plain Python (no bpy): the game tables are generated from ``LAYOUT``.
 ``decoys``      [{"at", "out", "size"}]  fixed decoy launcher, ``at`` centre on
                 the hull face, ``out`` axis unit vector it ejects along,
                 ``size`` its short edge (long 1.6 x, proud 0.5 x)
+``airlocks``    [{"at", "out", optional "size"}]  boarding hatch on a flank,
+                ``at`` its outer face, ``out`` (+-1, 0, 0)
 ``gear``        [(x, y, z)]            top of each landing leg on the belly
 ``ground``      y                      sole height of the extended legs
 ``bays``        [{"type": "deck", "centre": (x, deck_top, z)}]  or
@@ -75,7 +77,8 @@ GEAR_LIMIT = (32.0, 14.0, 66.0)
 GEAR_SHIPS = ("ship.m2.scout", "ship.m2.standard", "ship.concept.05.pfeil", "ship.concept.09.kurier",
               "ship.concept.19.kuestenspeer", "ship.concept.21.glaskanne", "ship.concept.31.kleinschuerfer",
               "ship.concept.32.zubringer", "ship.concept.35.rettung", "ship.concept.36.schlepper",
-              "ship.concept.37.patrouille")
+              "ship.concept.37.patrouille",
+              "ship.concept.38.kleingassammler")
 # Clear size of every ship bay, on ships and stations: the craft lies along z.
 # Deck bay: width x, depth y, length z.  Flank bay: depth x, height y, length z.
 DECK_BAY = (36.0, 16.0, 70.0)
@@ -150,6 +153,24 @@ def decoy_launcher(s, spec):
     for shift in (-0.45, 0.0, 0.45):
         part("DecoyMouth", 0.52, 0.08, shift, 0.34, 0.56, "dark")
     part("DecoyBand", 0.51, 0.04, 0.0, 1.5, 0.12, "flare")
+
+
+def airlock(s, spec):
+    """Boarding hatch on a flank: an accent collar, a dark door with its seam
+    and two lamps.  ``at`` is the outer face of the hull, ``out`` the flank's
+    way out; ships couple here (crates/simulation/src/coupling.rs)."""
+    (x, y, z), side, size = spec["at"], spec["out"][0], spec.get("size", 4.2)
+    if s.lod == "LOD2":
+        return
+    if s.lod == "LOD1":
+        s.box("AirlockDoor", (x + side * 0.05, y, z), (0.3, size * 0.8, size * 0.8), "dark")
+        return
+    s.box("AirlockCollar", (x, y, z), (0.44, size, size), "accent")
+    s.box("AirlockDoor", (x + side * 0.12, y, z), (0.36, size * 0.76, size * 0.76), "dark")
+    s.box("AirlockSeam", (x + side * 0.32, y, z), (0.08, size * 0.7, size * 0.05), "second")
+    for lift in (-1, 1):
+        s.box("AirlockLamp", (x + side * 0.26, y + lift * size * 0.44, z), (0.08, size * 0.07, size * 0.4),
+              "engine")
 
 
 def gear_well(s, at):
@@ -491,6 +512,8 @@ def finish(s, layout):
         utility_socket(s, spec)
     for spec in layout.get("decoys", ()):
         decoy_launcher(s, spec)
+    for spec in layout.get("airlocks", ()):
+        airlock(s, spec)
     for at in layout.get("gear", ()):
         gear_well(s, at)
     for spec in layout.get("drones", ()):
@@ -618,6 +641,11 @@ def check(asset_id, cls, layout, points, triangles):
         extent = [spec["size"]] * 3
         extent[normal], extent[along] = 0.3 * spec["size"], 1.6 * spec["size"]
         pockets.append(("decoy launcher", centre, tuple(extent)))
+
+    for spec in layout.get("airlocks", ()):
+        size = spec.get("size", 4.2)
+        x, y, z = spec["at"]
+        pockets.append(("airlock", (x + spec["out"][0] * 0.2, y, z), (0.4, size, size)))
 
     def overlap(a_low, a_high, b_low, b_high):
         return all(a_low[i] < b_high[i] - 0.05 and a_high[i] > b_low[i] + 0.05 for i in range(3))

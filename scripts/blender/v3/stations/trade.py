@@ -39,7 +39,33 @@ QUAYS = [
 ]
 
 DOME_Z = -100.0
+# Above this height the body leans back (common.streamline); upright parts which
+# cross it need a ring of vertices here, else their decals sink into them.
+RAKE_FOOT = (4 * common.GATE_RISE + common.GATE_HEAD) / common.FAT_Y
 COLLAR_Z = (-27.0, -13.0)
+
+
+# Behind the quays the body narrows above and below the cells (the values of
+# common.streamline, in design coordinates).  The sloping sides get twisted by
+# that, so hull and decals are cut into short pieces there, and along the height
+# where the narrowing sets in.
+TAPER_FROM = QUAY_Z + 4.0
+
+
+def narrow_above():
+    cells = common.fatten(LAYOUT)["terminal"]["cells"]
+    return (max(abs(y) for _, y, _ in cells) + common.CELL_SIZE / 2.0 + 1.0) / common.FAT_Y
+
+
+def cuts(lod):
+    """z of the cross-sections of the spindle."""
+    step = 24.0 if lod == "LOD2" else 6.0
+    fixed = sorted({row[0] for row in HULL} | {TAPER_FROM, 28.0})
+    rows = [fixed[0]]
+    for a, b in zip(fixed, fixed[1:]):
+        count = math.ceil((b - a) / step) if a >= TAPER_FROM else 1
+        rows += [a + (b - a) * (k + 1) / count for k in range(count)]
+    return rows
 
 
 def section(z):
@@ -79,7 +105,11 @@ HIT_BOXES = (
     + octagon_boxes(-132.0, -116.0, common.DESIGN_RISE)
     + octagon_boxes(-116.0, -92.0)
     + octagon_boxes(-92.0, -78.0)
-    + octagon_boxes(-78.0, 16.0)
+    # The waist in short pieces: it narrows towards the stern.
+    + octagon_boxes(-78.0, -54.0)
+    + octagon_boxes(-54.0, -30.0)
+    + octagon_boxes(-30.0, -6.0)
+    + octagon_boxes(-6.0, 16.0)
     + octagon_boxes(16.0, 40.0)
     + octagon_boxes(40.0, STERN_Z)
     + [
@@ -140,10 +170,12 @@ def build(s):
 
 # ---------------------------------------------------------------------- helpers
 def face(s, name, corners, out, paint):
-    """A quad that is visible from the side the vector `out` points to."""
-    a, b, c = corners[0], corners[1], corners[2]
-    u, v = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)]
-    normal = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+    """A polygon that is visible from the side the vector `out` points to."""
+    normal = [0.0, 0.0, 0.0]
+    for p, q in zip(corners, corners[1:] + corners[:1]):
+        for i in range(3):
+            j, k = (i + 1) % 3, (i + 2) % 3
+            normal[i] += (p[j] - q[j]) * (p[k] + q[k])
     s.quad(name, corners if sum(normal[i] * out[i] for i in range(3)) > 0 else corners[::-1], paint)
 
 
@@ -152,6 +184,42 @@ def octagon(half_x, half_y, chamfer, z):
     return [(-half_x + chamfer, -half_y, z), (half_x - chamfer, -half_y, z), (half_x, -half_y + chamfer, z),
             (half_x, half_y - chamfer, z), (half_x - chamfer, half_y, z), (-half_x + chamfer, half_y, z),
             (-half_x, half_y - chamfer, z), (-half_x, -half_y + chamfer, z)]
+
+
+def spindle_mesh(s):
+    """The spindle: an octagon per cut, with one more point in every quarter
+    where the narrowing sets in (not on LOD2)."""
+    kink = None if s.lod == "LOD2" else narrow_above()
+    rings = []
+    for z in cuts(s.lod):
+        hx, hy, c = section(z)
+        # Upper right quarter, from the flank to the top.
+        quarter = [(hx, hy - c), (hx - c, hy)]
+        if kink is not None:
+            y = kink
+            x = hx - max(y - (hy - c), 0.0)
+            quarter = sorted(quarter + [(x, y)], key=lambda p: (p[1], -p[0]))
+        ring = ([(x, -y) for x, y in reversed(quarter)] + quarter
+                + [(-x, y) for x, y in reversed(quarter)] + [(-x, -y) for x, y in quarter])
+        rings.append([(round(x, 4), round(y, 4), z) for x, y in ring])
+    vertices, index = [], {}
+
+    def at(point):
+        if point not in index:
+            index[point] = len(vertices)
+            vertices.append(point)
+        return index[point]
+
+    def polygon(points):
+        corners = list(dict.fromkeys(at(p) for p in points))
+        return [tuple(corners)] if len(corners) > 2 else []
+
+    faces = polygon(rings[0][::-1]) + polygon(rings[-1])
+    for a, b in zip(rings, rings[1:]):
+        for i in range(len(a)):
+            j = (i + 1) % len(a)
+            faces += polygon([a[i], a[j], b[j], b[i]])
+    return s.mesh("Spindle", vertices, faces, "hull")
 
 
 def band(s, name, rows, paint):
@@ -181,15 +249,33 @@ def chamfer_side(sx, sy):
     def at(z, t, lift):
         hx, hy, c = section(z)
         return (sx * (hx - c * t + lift * 0.7071), sy * (hy - c + c * t + lift * 0.7071), z)
+
+    def kink(z):
+        """The share t at which the narrowing sets in."""
+        _, hy, c = section(z)
+        return (narrow_above() - (hy - c)) / c
+    at.kink = kink
     return at, (sx, sy, 0.0)
 
 
 def patch(s, name, side, z0, z1, t0, t1, lift, paint):
-    """A strip lying on a side; split where the hull bends, else it sinks in."""
+    """A strip lying on a side; cut like the hull, else it sinks into it."""
     at, out = side
-    cuts = [z0] + [row[0] for row in HULL if z0 < row[0] < z1] + [z1]
-    for a, b in zip(cuts, cuts[1:]):
-        face(s, name, [at(a, t0, lift), at(b, t0, lift), at(b, t1, lift), at(a, t1, lift)], out, paint)
+    rows = [z0] + [z for z in cuts(s.lod) if z0 < z < z1] + [z1]
+    kink = getattr(at, "kink", None)
+    for a, b in zip(rows, rows[1:]):
+        raised = lift
+        lines = [(t0, t0), (t1, t1)]
+        if kink and b > TAPER_FROM:
+            # Room for the triangles of the twisted side.
+            raised += 0.6 if s.lod == "LOD2" else 0.15
+            if s.lod != "LOD2":
+                lines.insert(1, tuple(min(max(kink(z), t0), t1) for z in (a, b)))
+        for (near_a, near_b), (far_a, far_b) in zip(lines, lines[1:]):
+            corners = [at(a, near_a, raised), at(b, near_b, raised), at(b, far_b, raised), at(a, far_a, raised)]
+            corners = list(dict.fromkeys(tuple(round(v, 4) for v in p) for p in corners))
+            if len(corners) > 2:
+                face(s, name, corners, out, paint)
 
 
 def container(s, side, z0, z1, t0, t1, paint):
@@ -215,7 +301,7 @@ def slits(s, side, z0, z1, t0, t1, length=5.0, gap=3.0, paint="window", lift=0.0
 
 # ----------------------------------------------------------------------- body
 def spindle(s):
-    hull = band(s, "Spindle", HULL, "hull")
+    hull = spindle_mesh(s)
     common.carve_gate(s, LAYOUT, hull)
     # Accent rim round the bow, a little proud of the bow face.
     z0, z1 = GATE_FACE + 0.25, GATE_FACE + 4.0
@@ -400,11 +486,12 @@ def kontor(s):
 def promenade(s):
     """The old promenade ring, now a collar round the waist of the spindle."""
     z0, z1 = COLLAR_Z
-    band(s, "Promenade", ((z0, 49.5, 49.5, 21.5), (z1, 49.5, 49.5, 21.5)), "second")
+    mid = (z0 + z1) / 2.0
+    # Cut where the slits end, so that the twisted sides do not swallow them.
+    band(s, "Promenade", [(z, 49.5, 49.5, 21.5) for z in (z0, mid - 1.0, mid, mid + 1.0, z1)], "second")
     for z in (z0, z1):
         band(s, "PromenadeLip", ((z - 0.8, 50.0, 50.0, 21.7), (z + 0.8, 50.0, 50.0, 21.7)), "accent")
-    mid = (z0 + z1) / 2.0
-    low, high = octagon(49.55, 49.55, 21.5, mid - 1.0), octagon(49.55, 49.55, 21.5, mid + 1.0)
+    low, high = octagon(49.65, 49.65, 21.55, mid - 1.0), octagon(49.65, 49.65, 21.55, mid + 1.0)
     for i in range(8):
         j = (i + 1) % 8
         out = (low[i][0] + low[j][0], low[i][1] + low[j][1], 0.0)
@@ -423,7 +510,8 @@ def dome(s):
         s.cyl(name, (0.0, (y0 + y1) / 2.0, DOME_Z), radius, y1 - y0, paint, axis="Y", segments=12,
               radius_top=top)
 
-    drum("DomeDrum", 40.0, 50.0, 14.0, "second")
+    drum("DomeDrum", 40.0, RAKE_FOOT, 14.0, "second")
+    drum("DomeDrum", RAKE_FOOT, 50.0, 14.0, "second")
     drum("DomeCollar", 49.6, 51.0, 14.8, "accent")
     if s.lod == "LOD2":
         drum("Dome", 51.0, 61.0, 13.0, "canopy", top=5.0)

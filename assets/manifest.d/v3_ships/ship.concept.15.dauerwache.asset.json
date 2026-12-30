@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.15.dauerwache.blend",
-    "sha256": "e59cd591a024a1f9d3ce02795bfdf19ae634c6c02311276ea88b7130d1670448"
+    "sha256": "fb35300c7885ae2c57005fcd02d7844f8f9e2357ac70832960cd6e04dbad90e0"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 6518,
+      "triangles": 6440,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -44.83000183105469,
-          -26.5,
+          -33.320003509521484,
+          -24.200000762939453,
           -104.23999786376953
         ],
         "max": [
-          44.83000183105469,
-          21.12060546875,
+          33.320003509521484,
+          17.641067504882812,
           108.5999984741211
         ]
       }
     },
     "LOD1": {
-      "triangles": 5132,
+      "triangles": 4910,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,31 +43,31 @@
       ],
       "bounds": {
         "min": [
-          -44.83000183105469,
-          -26.5,
+          -32.20000076293945,
+          -24.200000762939453,
           -104.23999786376953
         ],
         "max": [
-          44.83000183105469,
+          32.20000076293945,
           14.399999618530273,
           108.5999984741211
         ]
       }
     },
     "LOD2": {
-      "triangles": 1824,
+      "triangles": 1734,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
       ],
       "bounds": {
         "min": [
-          -43.76313781738281,
-          -26.5,
+          -32.20000076293945,
+          -24.200000762939453,
           -104.23999786376953
         ],
         "max": [
-          43.76313781738281,
+          32.20000076293945,
           14.399999618530273,
           108.5999984741211
         ]
@@ -77,23 +77,23 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.15.dauerwache.lod0.glb",
-      "bytes": 859928,
-      "sha256": "b7c734ca9f2f6daae0840e964212282a6716b78db7f323cc5be0b8039c93feb0"
+      "bytes": 845736,
+      "sha256": "3788802db8c26a50acb2826b3b6b70b38f931b60e88514d7338c85221ae3b454"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.15.dauerwache.lod1.glb",
-      "bytes": 672120,
-      "sha256": "6d0c973fca343eea68644c4405be9abadb0fb83326219102d0a20d68bc950247"
+      "bytes": 643224,
+      "sha256": "e7e79276b0caaed6f74ee5df703f185f580f5ef473cde75f1d5397aba0ba04c0"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.15.dauerwache.lod2.glb",
-      "bytes": 252892,
-      "sha256": "4d469ec7f3488336c2814b8bc9d1e5d868728bcdacc4846712b15c08a2cc21da"
+      "bytes": 242228,
+      "sha256": "769c9ee7a8447d24859c06769e57ab9b80107e1192d1a33d5f4f47530c737dc2"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.15.dauerwache_collision.glb",
-      "bytes": 14800,
-      "sha256": "c2d0136d3c6fa5225ea5f4af548dcf5132b6d1bb694a27dcd6de23f54a602782"
+      "bytes": 12776,
+      "sha256": "01849b2bed51d4143654509f9fdd7c92d1e36ec2647abaa67b4817a7d79a5167"
     }
   ],
   "previews": [

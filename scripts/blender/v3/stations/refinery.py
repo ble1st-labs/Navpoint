@@ -26,9 +26,11 @@ CORE = ((FACE + 1.0, 52.5, -18.0, 20.0, 8.0), (-64.0, 54.0, -26.0, 29.0, 12.0), 
         (STERN, 33.0, -28.0, 15.0, 9.0))
 TRANSOM = ((16.0, 28.0, -34.0, -25.0, 3.0), (44.0, 50.0, -64.0, -27.0, 11.0), (STERN, 50.0, -64.0, -27.0, 11.0))
 # (z, half width, bottom, top, chamfer, centre x) of the ore tower that carries
-# the upper quay.
+# the upper quay. Its back stops short of the quay edge: it leans aft with its
+# height and must not reach into the berth behind the upper quay.
+TOWER_BACK = 3.0
 TOWER = ((-52.0, 5.0, 24.0, 36.0, 2.0, -20.0), (-34.0, 10.0, 24.0, 69.0, 4.5, -20.0),
-         (10.0, 10.0, 24.0, 69.0, 4.5, -20.0), (QUAY_Z, 8.0, 26.0, 66.0, 3.5, -20.0))
+         (-1.0, 10.0, 24.0, 69.0, 4.5, -20.0), (TOWER_BACK, 8.0, 26.0, 66.0, 3.5, -20.0))
 
 FURNACE_X, FURNACES = 4.0, (-44.0, -10.0, 24.0)
 CHIMNEY_X, CHIMNEYS = 27.0, ((-27.0, 104.0), (7.0, 92.0), (41.0, 80.0))
@@ -39,7 +41,7 @@ TANK_X, TANK_Y, TANK_R, TANKS = 16.3, -33.0, 15.5, (-39.0, -7.0, 25.0)
 MOUNTS = (
     ((34.0, 15.0, FACE + 0.8), (0, 0, -1), 0.0), ((-34.0, 15.0, FACE + 0.8), (0, 0, -1), 0.0),
     ((35.0, 30.8, -56.0), (0, 1, 0), 4.0), ((-35.0, 30.8, -56.0), (0, 1, 0), 4.0),
-    ((-20.0, 69.2, 3.0), (0, 1, 0), 0.0), ((0.0, 22.2, 62.0), (0, 1, 0), 6.0),
+    ((-20.0, 69.2, -4.0), (0, 1, 0), 0.0), ((0.0, 22.2, 62.0), (0, 1, 0), 6.0),
     ((57.2, 13.0, -54.0), (1, 0, 0), 4.0), ((-57.2, 13.0, -54.0), (-1, 0, 0), 4.0),
     ((43.2, 6.0, 46.0), (1, 0, 0), 4.5), ((-43.2, 6.0, 46.0), (-1, 0, 0), 4.5),
     ((0.0, -29.4, -58.0), (0, -1, 0), 4.0),
@@ -57,6 +59,15 @@ def pad_box(position, facing, depth):
     return tuple(round(v, 3) for v in low), tuple(round(v, 3) for v in high)
 
 
+def stacked(low, high, axis, cuts):
+    """A hit box cut into pieces at `cuts` along an axis: the streamlining moves
+    each piece on its own, so short pieces stay close to the hull."""
+    edges = [low[axis], *cuts, high[axis]]
+    return [(tuple(a if i == axis else v for i, v in enumerate(low)),
+             tuple(b if i == axis else v for i, v in enumerate(high)))
+            for a, b in zip(edges, edges[1:])]
+
+
 def mirrored(low, high):
     """A hit box and its twin on the other side."""
     return [(low, high), ((-high[0], low[1], low[2]), (-low[0], high[1], high[2]))]
@@ -64,7 +75,8 @@ def mirrored(low, high):
 
 HULL = [
     # Bow above, below and beside the gate block.
-    ((-44.0, 10.0, -79.0), (44.0, 22.0, -64.0)), ((-44.0, -21.0, -79.0), (44.0, -10.0, -64.0)),
+    *stacked((-44.0, 10.0, -79.0), (44.0, 22.0, -64.0), 1, (14.5,)),
+    ((-44.0, -21.0, -79.0), (44.0, -10.0, -64.0)),
     *mirrored((51.0, -12.0, -79.0), (53.0, 14.0, -64.0)),
     ((-43.0, 10.0, -64.0), (43.0, 29.5, -36.0)), ((-43.0, -27.0, -64.0), (43.0, -10.0, -36.0)),
     *mirrored((43.0, 10.0, -64.0), (49.0, 22.0, -36.0)),
@@ -78,13 +90,15 @@ HULL = [
     ((-35.0, -19.0, 56.0), (35.0, 8.0, STERN)), ((-26.0, -28.0, 56.0), (26.0, 18.0, STERN)),
     # Block under the stern.
     ((-37.0, -48.0, 30.0), (37.0, -28.0, 44.0)),
-    ((-50.0, -53.0, 44.0), (50.0, -38.0, STERN)), ((-40.0, -64.0, 44.0), (40.0, -27.0, STERN)),
+    ((-50.0, -53.0, 44.0), (50.0, -38.0, STERN)), *stacked((-40.0, -64.0, 44.0), (40.0, -27.0, STERN), 2, (51.5,)),
     # Roots of the lower quays.
     *mirrored((46.0, -8.0, -40.0), (52.0, 8.0, QUAY_Z)),
     # Ore tower, furnaces, chimneys.
-    ((-30.0, 30.0, -36.0), (-10.0, 69.0, QUAY_Z)), ((-27.0, 29.0, -48.0), (-13.0, 46.0, -36.0)),
+    *stacked((-30.0, 30.0, -36.0), (-10.0, 69.0, TOWER_BACK), 1, (50.0,)),
+    ((-27.0, 29.0, -48.0), (-13.0, 46.0, -36.0)),
     *[((FURNACE_X - 13.0, 30.0, z - 13.0), (FURNACE_X + 13.0, 50.0, z + 13.0)) for z in FURNACES],
-    *[((CHIMNEY_X - 5.4, 28.0, z - 5.4), (CHIMNEY_X + 5.4, top, z + 5.4)) for z, top in CHIMNEYS],
+    *[box for z, top in CHIMNEYS
+      for box in stacked((CHIMNEY_X - 5.4, 28.0, z - 5.4), (CHIMNEY_X + 5.4, top, z + 5.4), 1, (51.0, 73.0))],
     # Gas tanks, ore hopper, compressors.
     *[box for z in TANKS for box in mirrored((TANK_X - 12.5, TANK_Y - 13.0, z - 12.5),
                                              (TANK_X + 12.5, -28.0, z + 12.5))],
@@ -198,7 +212,7 @@ def hulls(s, fine):
                             (8.0, 6.0, -8.0, 8.0, 3.0, x), (QUAY_Z, 4.5, -6.0, 6.0, 2.0, x)), "soot")
     # Collar of the upper quay on the tower.
     s.loft("UpperRoot", ((-42.0, 3.0, 58.0, 66.0, 1.5, -28.0), (-28.0, 5.0, 55.0, 69.0, 2.5, -28.0),
-                         (10.0, 5.0, 55.0, 69.0, 2.5, -28.0), (QUAY_Z, 4.0, 57.0, 67.0, 2.0, -28.0)), "soot")
+                         (-1.0, 5.0, 55.0, 69.0, 2.5, -28.0), (TOWER_BACK, 4.0, 57.0, 67.0, 2.0, -28.0)), "soot")
 
 
 def skin(s, detail, fine):
@@ -334,7 +348,7 @@ def ore_side(s, detail, fine):
     if not fine:
         s.box("Hopper", (x, 22.0, z), (24.0, 9.0, 24.0), "soot")
         s.cyl("OreHeap", (x, 28.0, z), 9.0, 3.0, "ore", axis="Y", segments=6, radius_top=3.0)
-        s.between("Conveyor", (-16.0, 25.0, 50.0), (-16.0, 56.0, 12.0), 3.0, "dark")
+        s.between("Conveyor", (-16.0, 25.0, 50.0), (-16.0, 60.0, 1.0), 3.0, "dark")
     else:
         for side in (-1.0, 1.0):
             s.box("HopperWall", (x + side * 11.2, 21.5, z), (1.6, 11.0, 24.0), "soot")
@@ -345,17 +359,17 @@ def ore_side(s, detail, fine):
         for dx, dz, radius, rise in ((-4.5, -4.0, 6.0, 5.0), (4.0, -2.0, 5.0, 3.6), (-1.0, 5.0, 6.4, 4.2)):
             s.cyl("OreHeap", (x + dx, 23.4 + rise / 2, z + dz), radius, rise, "ore", axis="Y", segments=7,
                   radius_top=1.2)
-        s.between("Conveyor", (-16.0, 26.0, 50.0), (-16.0, 55.0, 12.0), 3.0, "dark")
-        s.between("ConveyorBelt", (-16.0, 29.0, 50.0), (-16.0, 58.0, 12.0), 1.1, "ore")
+        s.between("Conveyor", (-16.0, 26.0, 50.0), (-16.0, 61.0, 1.0), 3.0, "dark")
+        s.between("ConveyorBelt", (-16.0, 29.0, 50.0), (-16.0, 64.0, 1.0), 1.1, "ore")
         s.between("ConveyorLeg", (-16.0, 24.0, 30.0), (-16.0, 41.0, 30.0), 1.2, "steel")
     # Tower: accent band and narrow light slits towards the ore quays.
     for y, paint, height in ((36.0, "accent", 2.0), (44.0, "window", 0.8), (50.0, "window", 0.8)):
-        common.decal(s, "TowerBand", (-30.06, y, -12.0), (0.0, height, 40.0), (-1, 0, 0), paint)
+        common.decal(s, "TowerBand", (-30.06, y, -16.0), (0.0, height, 30.0), (-1, 0, 0), paint)
     if detail:
         for z in (-28.0, -14.0, 0.0):
             s.box("TowerFin", (-30.4, 42.0, z), (1.4, 20.0, 1.6), "soot")
-        for z in (-28.0, -14.0):
-            s.box("TowerVent", (-17.0, 69.4, z + 14.0), (4.0, 0.8, 5.0), "dark")
+        for z in (-14.5, -9.0):
+            s.box("TowerVent", (-15.0, 69.4, z), (4.0, 0.8, 4.0), "dark")
 
 
 def gas_side(s, detail, fine):
@@ -371,7 +385,7 @@ def gas_side(s, detail, fine):
     # Risers from the tanks up the flank into the works.
     for z, paint in ((21.0, "accent"), (28.0, "hull")):
         outer = min(at_z(CORE, z)[0] + 0.5, 46.0)  # clear of the gas quay
-        pipe(s, [(24.0, -32.0, z), (outer, -22.0, z), (outer, 13.0, z), (36.0, 22.0, z)], 1.7, paint)
+        pipe(s, [(24.0, -32.0, z), (outer, -22.0, z), (outer, 13.0, z), (36.0, 13.0, z)], 1.7, paint)
     pipe(s, [(22.0, 26.0, 46.0), (22.0, 34.0, 33.0), (14.0, 40.0, 28.0)], 1.8, "steel")
     if detail:
         for z in (-32.0, -20.0, -8.0):

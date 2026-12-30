@@ -19,7 +19,7 @@ CELL_Y, TERMINAL_Z = -38.0, 40.0
 
 # Octagonal lofts along Z: (z, half width, bottom, top, chamfer).
 HUB = ((-59.5, 52.5, -17.0, 18.0, 7.0), (-46.0, 55.0, -23.0, 25.0, 10.0), (-28.0, 55.0, -27.0, 30.0, 13.0),
-       (-20.0, 54.0, -27.7, 31.5, 14.0), (-6.0, 52.0, -29.0, 34.0, 15.0), (14.0, 44.0, -29.0, 34.0, 14.0),
+       (-20.0, 54.0, -27.7, 31.5, 14.0), (-6.0, 51.6, -29.0, 34.0, 15.0), (14.0, 44.0, -29.0, 34.0, 14.0),
        (30.0, 28.0, -24.0, 30.0, 11.0), (44.0, 16.0, -14.0, 22.0, 6.0))
 # Cargo keel: carries the cell wall, which starts at z = TERMINAL_Z - 26.
 KEEL = ((-44.0, 24.0, -34.0, -22.0, 5.0), (-24.0, 40.0, -41.0, -22.0, 7.0), (-6.0, 56.0, -44.0, -27.0, 6.0),
@@ -88,7 +88,9 @@ def body_boxes():
     # Water tanks half sunk into the belly.
     boxes += mirrored(TANK_X - 6.0, TANK_X + 6.0, TANK_Y - 7.0, TANK_Y, -13.0, 13.0)
     # Chin, keel and the supply trunk between the two cell blocks.
-    boxes += [((-30.0, -33.0, -59.5), (30.0, -17.0, -46.0)), ((-31.0, -35.0, -46.0), (31.0, -21.0, -28.0)),
+    # (Split just above the emitters of the chin, which leans back under them.)
+    boxes += [((-30.0, -33.0, -59.5), (30.0, -23.9, -46.0)), ((-30.0, -23.9, -59.5), (30.0, -17.0, -46.0)),
+              ((-31.0, -35.0, -46.0), (31.0, -21.0, -28.0)),
               ((-32.0, -37.0, -36.0), (32.0, -23.0, -26.0)), ((-41.0, -42.0, -26.0), (41.0, -27.0, -18.0)),
               ((-50.0, -43.0, -18.0), (50.0, -27.0, -6.0)), ((-55.0, -44.0, -6.0), (55.0, -27.0, 14.0)),
               ((-3.0, -45.0, 14.0), (3.0, -27.0, 37.0))]
@@ -120,6 +122,7 @@ LAYOUT = {
     "gate": (0.0, 0.0, FACE),
     "bays": 8,
     "quays": QUAYS,
+    "rake": 0.0, "taper": 0.0,  # leaning would pinch the living ring and squash its domes
     "terminal": {"at": (0.0, CELL_Y, TERMINAL_Z), "field": "large", "emitters": 2,
                  "cells": common.cell_grid(-32.5, CELL_Y, 4, 1, "cold")
                  + common.cell_grid(32.5, CELL_Y, 4, 1, "comb")},

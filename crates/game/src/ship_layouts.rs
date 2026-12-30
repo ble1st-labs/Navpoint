@@ -137,6 +137,9 @@ pub(crate) struct ShipLayout {
     /// `None` for the four ships whose thrusters `rcs.rs` lists itself.
     pub(crate) rcs: Option<Rcs>,
     pub(crate) mains: &'static [Vec3],
+    /// Outer face of every airlock, on the flanks.
+    #[cfg_attr(not(test), allow(dead_code))]
+    pub(crate) airlocks: &'static [Vec3],
 }
 
 pub(crate) fn layout(asset_id: &str) -> Option<&'static ShipLayout> {
@@ -166,9 +169,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_table_holds_all_23_ships_with_released_models() {
-        assert_eq!(SHIP_LAYOUTS.len(), 23);
-        assert_eq!(V3_SHIP_ASSETS.len(), 19);
+    fn the_table_holds_all_25_ships_with_released_models() {
+        assert_eq!(SHIP_LAYOUTS.len(), 25);
+        assert_eq!(V3_SHIP_ASSETS.len(), 21);
         let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
         for spec in V3_SHIP_ASSETS {
             for path in [spec.lod0_glb, spec.lod1_glb, spec.lod2_glb] {

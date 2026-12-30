@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.farm.blend",
-    "sha256": "56a394995577bcdd8b1dde6c7b48f955184302feb36f931b86ca874985ac8bce"
+    "sha256": "2687f9948d173741c0fa9a031608205a5f8f0a3e4a701a8a1b1935f53a3e4b3d"
   },
   "simulation_refs": [],
   "license": {
@@ -24,8 +24,8 @@
       "bounds": {
         "min": [
           -312.7300109863281,
-          -62.625,
-          -127.5199966430664
+          -61.28120040893555,
+          -128.3699951171875
         ],
         "max": [
           312.7300109863281,
@@ -44,8 +44,8 @@
       "bounds": {
         "min": [
           -312.7300109863281,
-          -62.625,
-          -127.5199966430664
+          -61.28120040893555,
+          -128.3699951171875
         ],
         "max": [
           312.7300109863281,
@@ -64,8 +64,8 @@
       "bounds": {
         "min": [
           -312.760009765625,
-          -62.19999694824219,
-          -127.5199966430664
+          -61.125,
+          -128.40000915527344
         ],
         "max": [
           312.760009765625,
@@ -78,23 +78,23 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.farm.lod0.glb",
-      "bytes": 1530556,
-      "sha256": "a1f35d5a9b6eb3b3e8935511977d7bec5ee653538d9331f07e595a65fcd3ceef"
+      "bytes": 1530568,
+      "sha256": "b69726392ff05613113d427811c4a2e369719ae7d2a819d19a57827f99e21d99"
     },
     {
       "path": "assets/runtime/stations/station.farm.lod1.glb",
-      "bytes": 757596,
-      "sha256": "1b55e7e6e5e0ba2ed5db18d136adbe0f217f932caf8d9b61603696be603ae211"
+      "bytes": 757608,
+      "sha256": "4417f5694d0f171d920970316824ce5aebae785486749ce0eb801496df3c1d70"
     },
     {
       "path": "assets/runtime/stations/station.farm.lod2.glb",
-      "bytes": 219076,
-      "sha256": "d7167b138dbcbd6f82baee4594495ed4d10cee2b412a7a11ecf564b5d1368da8"
+      "bytes": 219064,
+      "sha256": "80e2c33ff1933dcfe72125546771139e53fa7be0ae856597d19fe98a5ba0ba9a"
     },
     {
       "path": "assets/runtime/stations/station.farm_collision.glb",
-      "bytes": 53488,
-      "sha256": "156365abf28ffe4ab6de18103320ece0e26a861b384c1fc8d6dcf9fa73bc7449"
+      "bytes": 57128,
+      "sha256": "fe26c56bade7fae9cf2fe2f7706a31af1c2731843efd468bfc85e66867a21975"
     }
   ],
   "previews": [

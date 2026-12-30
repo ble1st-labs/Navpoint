@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.chemistry.blend",
-    "sha256": "980496d6a70eb63f8543e7483fab18243b454a9102dbf2d13d84e7647144de25"
+    "sha256": "25a03427da479925b2c303726bcbfa7a14b6a56adad8037bbbdf6c943003ea6e"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 10088,
+      "triangles": 10122,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 6922,
+      "triangles": 6956,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 1984,
+      "triangles": 2018,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -78,23 +78,23 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.chemistry.lod0.glb",
-      "bytes": 1375448,
-      "sha256": "a191c732090addacf623236265dbf62d358f0eee08ed0f5ee36d4cb5c554c1b7"
+      "bytes": 1380140,
+      "sha256": "d31c99c7d75b692591cfa3270204d88f76527d7b05e98c10db596fdecdc81a6c"
     },
     {
       "path": "assets/runtime/stations/station.chemistry.lod1.glb",
-      "bytes": 950288,
-      "sha256": "86e05c0aff77623c2629b27285d9bfac87efb271db20e3b721edfa19f59fb67f"
+      "bytes": 954980,
+      "sha256": "876a0ba2526333116397e465204133954f8ba47e2234bea3fe21f04379c67bbd"
     },
     {
       "path": "assets/runtime/stations/station.chemistry.lod2.glb",
-      "bytes": 269248,
-      "sha256": "83906da31b38e5ca59bd77c461d261384f2cd8edb007287cb52030411cf71c89"
+      "bytes": 273940,
+      "sha256": "e781418627ea30e0c544c1dbe1058fcbb7f4694cf76951790e0254623c79bb52"
     },
     {
       "path": "assets/runtime/stations/station.chemistry_collision.glb",
-      "bytes": 115736,
-      "sha256": "3e2c08a46a8462e17b7bc4a3b2eec5fd8579e15a1db31396e3a549050a04e864"
+      "bytes": 126700,
+      "sha256": "d09cc1b3771e313e0825005d4bed41299bc94bbca0e2e6f4c667c741b8f32971"
     }
   ],
   "previews": [

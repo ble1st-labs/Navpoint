@@ -377,6 +377,7 @@ mod tests {
             "ship.concept.32.zubringer",
             "ship.concept.35.rettung",
             "ship.concept.37.patrouille",
+            "ship.concept.38.kleingassammler",
         ] {
             assert_eq!(capsule_noun(small), Some("Cockpit"), "{small}");
         }

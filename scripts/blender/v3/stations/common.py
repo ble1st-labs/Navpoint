@@ -101,6 +101,12 @@ LAYOUT keys (all optional except `hull`)
         gate tunnel, quay berths, terminal field or cells.
     "reserve": [((minx, miny, minz), (maxx, maxy, maxz))]
         Extra volumes the body must keep free.
+    "rake": 0.4, "taper": 0.5
+        Streamlining of a station with a gate (see `streamline`): how far the
+        body above and below the block of gates leans back per unit of height,
+        and by how much the stern narrows outside the cell wall.  Hit boxes are
+        the bounds of the moved corners, so split long or tall boxes where an
+        emitter or gun ends up inside one.
 
 Keep-outs (geometry and hit boxes are refused inside them, final coordinates)
 -----------------------------------------------------------------------------
@@ -179,6 +185,13 @@ GATE_POST, GATE_HEAD = 1.5, 3.5
 # Fluegelkai.
 QUAY_MIN_LENGTH, QUAY_SPACING = 150.0, 60.0
 QUAY_CHORD, QUAY_TIP, QUAY_THICK, QUAY_TIP_THICK = 46.0, 16.0, 3.5, 1.5
+# By how much the root of a wing reaches further forward than its "chord": the
+# leading edge is swept, the straight rear edge and the berths stay.
+QUAY_SWEEP = 34.0
+
+# Streamlining (see `streamline`): how far the body outside the block of gates
+# leans back per unit of height, and by how much the stern narrows.
+RAKE, STERN_TAPER = 0.4, 0.5
 # (stern, bow, half width, flank) of the ships that dock at a quay.
 SHIP_SIZES = {"Miner": (58.0, 52.0, 17.0, 16.0), "Hauler": (87.0, 86.0, 30.0, 15.0),
               "Standard": (16.0, 14.0, 14.0, 5.0), "Scout": (14.0, 15.0, 13.0, 3.0)}
@@ -216,7 +229,7 @@ def quay_sign(quay):
 def quay_section(quay, x):
     """(half thickness, front z) of the wing at station x."""
     along = min(max((x - quay["x0"]) / (quay["x1"] - quay["x0"]), 0.0), 1.0)
-    chord, thick = quay.get("chord", QUAY_CHORD), quay.get("thick", QUAY_THICK)
+    chord, thick = quay.get("chord", QUAY_CHORD) + QUAY_SWEEP, quay.get("thick", QUAY_THICK)
     chord += (quay.get("tip", QUAY_TIP) - chord) * along
     thick += (QUAY_TIP_THICK - thick) * along
     return thick, quay["z"] - chord
@@ -380,7 +393,53 @@ def spread_layout(layout):
 def point_map(layout):
     """Design point -> final point of a LAYOUT with a gate."""
     apart, fat = spread(layout), _fat_map(spread_layout(layout))
-    return lambda point: fat(apart(point))
+    lean = streamline(_fattened(layout))
+    return lambda point: lean(fat(apart(point)))
+
+
+def streamline(layout):
+    """Final point -> streamlined point, for the body and everything on it.
+    Above and below the block of gates the body leans back, and behind the last
+    quay it narrows towards the cell wall of the freight fork.  Gates, quays and
+    the fork keep their places."""
+    cx, cy, face = layout["gate"]
+    rake, taper = layout.get("rake", RAKE), layout.get("taper", STERN_TAPER)
+    rise = gate_grid(layout)[1] * GATE_RISE
+    top, bottom = cy + rise + GATE_HEAD, cy - rise
+    fork, quays = layout.get("terminal"), layout.get("quays", [])
+    end = fork["at"][2] - CELL_DEPTH if fork else max(high[2] for _, high in layout["hull"])
+    start = max([q["z"] for q in quays] + [face + GATE_DEPTH + GATE_BACK]) + 4.0
+    if fork:
+        keep = [max(abs(cell[axis] - (cx, cy)[axis]) for cell in fork["cells"]) + CELL_SIZE / 2 + 1.0
+                for axis in (0, 1)]
+    else:
+        keep = [GATE_HALF * 0.35, rise * 0.5]
+
+    def narrow(value, centre, inner, amount):
+        away = value - centre
+        outside = abs(away) - inner
+        if outside <= 0.0:
+            return value
+        return centre + math.copysign(inner + outside * (1.0 - taper * amount), away)
+
+    def on_wing(x, y, z):
+        return any(_on_quay((x, y, z), dict(q, chord=q.get("chord", QUAY_CHORD) + QUAY_SWEEP)) for q in quays)
+
+    def place(point):
+        x, y, z = point
+        # The booms of the fork stay, so whatever sits on them stays too.
+        if on_wing(x, y, z) or (fork and fork["field"] != "holder" and _on_boom(point, fork)):
+            return point
+        if end - start >= 20.0 and z > start:
+            amount = min((z - start) / (end - start), 1.0)
+            x, y = narrow(x, cx, keep[0], amount), narrow(y, cy, keep[1], amount)
+        if face < z < end:
+            height = max(y - top, 0.0) + max(bottom - y, 0.0)
+            # Never past `end`, so the cells stay free.
+            z += min(rake * height, end - face) * (end - z) / (end - face)
+        return (x, y, z)
+
+    return place
 
 
 def _fat_map(layout):
@@ -413,6 +472,23 @@ def fatten(layout):
     """The final LAYOUT of a module's design LAYOUT (unchanged without gate)."""
     if "gate" not in layout:
         return layout
+    final = _fattened(layout)
+    lean = streamline(final)
+
+    def box(pair):
+        corners = [lean((x, y, z)) for x in (pair[0][0], pair[1][0]) for y in (pair[0][1], pair[1][1])
+                   for z in (pair[0][2], pair[1][2])]
+        return tuple(_round(pick(c[axis] for c in corners) for axis in range(3)) for pick in (min, max))
+
+    final["turrets"] = [(size, *_round(lean((x, y, z)))) for size, x, y, z in final["turrets"]]
+    final["projectors"] = [(*_round(lean((x, y, z))), f) for x, y, z, f in final["projectors"]]
+    for key in ("hull", "reserve"):
+        final[key] = [box(pair) for pair in final[key]]
+    return final
+
+
+def _fattened(layout):
+    """The final LAYOUT before it is streamlined."""
     layout = spread_layout(layout)
     place = _fat_map(layout)
 
@@ -825,7 +901,10 @@ def quay(s, data):
     # The wing stops just short of the quay face and the tip, so that rail and
     # tip cap stand proud of it (shared faces flicker) without entering the berth.
     face, end = z - 0.05, x1 - sign * 0.05
-    vertices = [(x0, y - h0, f0), (x0, y + h0, f0), (x0, y + h0, face), (x0, y - h0, face),
+    # The swept root reaches forward past the parts of the hull which carry the
+    # wing, so it runs on inward to meet the flank, clear of the gate corridor.
+    root = x0 - sign * min(10.0, max(abs(x0) - 40.0, 0.0))
+    vertices = [(root, y - h0, f0), (root, y + h0, f0), (root, y + h0, face), (root, y - h0, face),
                 (end, y - h1, f1), (end, y + h1, f1), (end, y + h1, face), (end, y - h1, face)]
     faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 4, 7, 3), (1, 2, 6, 5), (0, 1, 5, 4), (3, 7, 6, 2)]
     if sign < 0:  # mirrored along x: turn every face around

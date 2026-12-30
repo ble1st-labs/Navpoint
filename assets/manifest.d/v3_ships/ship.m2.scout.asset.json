@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/scout_capsule/ship.m2.scout.blend",
-    "sha256": "5b791ce6124ada6046f9c448ed1cb5f5c05b250161956a0f244dca0a45908c18"
+    "sha256": "c74153d6b433bb772f2447ee470678c9d6b79e54972676085e5af4a8aa6a3916"
   },
   "simulation_refs": [
     "crates/simulation/src/definitions.rs:SCOUT_HARDPOINTS"
@@ -17,7 +17,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 3056,
+      "triangles": 3176,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -37,7 +37,7 @@
       }
     },
     "LOD1": {
-      "triangles": 1982,
+      "triangles": 2006,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -79,13 +79,13 @@
   "outputs": [
     {
       "path": "assets/runtime/scout_capsule/ship.m2.scout.lod0.glb",
-      "bytes": 421584,
-      "sha256": "5b8aea50c376060e0fb6a7b38d49693b52b227acd3ac588323348fbd44d21c23"
+      "bytes": 436416,
+      "sha256": "6a704db684a0e0421d978fe47f4b20300927ffc1d0b662ca60a90944c574c719"
     },
     {
       "path": "assets/runtime/scout_capsule/ship.m2.scout.lod1.glb",
-      "bytes": 275672,
-      "sha256": "4105b2f61110d68969f2cf7bdd7e89c48a900196c7e47c2e488fe3259afe8df7"
+      "bytes": 278984,
+      "sha256": "5f806194e5d5490e5a361be0038efa5e59df35eac481f7fdb81d2b59bcbd6f42"
     },
     {
       "path": "assets/runtime/scout_capsule/ship.m2.scout.lod2.glb",

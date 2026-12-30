@@ -4,9 +4,10 @@
 
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
-    CARGO_CLASSES, CargoStack, CellSlot, ContainerPhase, ContainerUnit, DockKind, DockPhase,
-    DockSite, Docks, EscapePodDrift, EscapePodEjected, FreightContainer, FreightLink, FreightSize,
-    Heading, MAX_DOORS, MainDriveOff, SalvagePod, SectorStore, TerminalStocks, ThrusterState,
+    CARGO_CLASSES, CargoStack, CellSlot, ContainerPhase, ContainerUnit, Coupling, CouplingPhase,
+    DockKind, DockPhase, DockSite, Docks, EscapePodDrift, EscapePodEjected, FreightContainer,
+    FreightLink, FreightSize, Heading, MAX_DOORS, MainDriveOff, SalvagePod, SectorStore,
+    TerminalStocks, ThrusterState,
 };
 use rusqlite::{Connection, OptionalExtension};
 
@@ -838,4 +839,96 @@ impl DockSnapshot {
 
 fn invalid() -> PersistenceError {
     PersistenceError::InvalidState("invalid container state".to_string())
+}
+
+// ---------------------------------------------------------------------------
+// Coupling of two ships
+// ---------------------------------------------------------------------------
+
+pub(crate) const CREATE_COUPLING_TABLE: &str = "CREATE TABLE IF NOT EXISTS ship_coupling_state (
+    ship_id TEXT PRIMARY KEY,
+    partner_id TEXT NOT NULL,
+    phase INTEGER NOT NULL,
+    airlock INTEGER NOT NULL,
+    seconds INTEGER NOT NULL,
+    speed INTEGER NOT NULL
+);";
+
+const COUPLING_PHASES: [CouplingPhase; 4] = [
+    CouplingPhase::Holding,
+    CouplingPhase::Approach,
+    CouplingPhase::Entering,
+    CouplingPhase::Coupled,
+];
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct CouplingSnapshot {
+    pub partner_id: String,
+    pub phase: u32,
+    pub airlock: u32,
+    pub seconds: F32Bits,
+    pub speed: F32Bits,
+}
+
+impl CouplingSnapshot {
+    /// `None` without a coupling, or with a partner which is not saved.
+    pub fn capture(world: &World, ids: &StableIdRegistry, ship: Entity) -> Option<Self> {
+        let coupling = world.get::<Coupling>(ship)?;
+        Some(Self {
+            partner_id: ids.entity_id(coupling.partner)?.to_string(),
+            phase: COUPLING_PHASES
+                .iter()
+                .position(|&phase| phase == coupling.phase)
+                .unwrap_or_default() as u32,
+            airlock: coupling.airlock as u32,
+            seconds: F32Bits::new(coupling.seconds),
+            speed: F32Bits::new(coupling.speed),
+        })
+    }
+
+    pub fn component(&self, ids: &StableIdRegistry) -> Result<Coupling> {
+        let invalid = || PersistenceError::InvalidState("invalid coupling state".to_string());
+        Ok(Coupling {
+            partner: ids.entity(&self.partner_id).ok_or_else(invalid)?,
+            phase: *COUPLING_PHASES
+                .get(self.phase as usize)
+                .ok_or_else(invalid)?,
+            airlock: self.airlock as usize,
+            seconds: self.seconds.get(),
+            speed: self.speed.get(),
+        })
+    }
+
+    pub fn write(&self, connection: &Connection, ship_id: &str) -> Result<()> {
+        connection.execute(
+            "INSERT INTO ship_coupling_state(ship_id, partner_id, phase, airlock, seconds, speed) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            rusqlite::params![
+                ship_id,
+                self.partner_id,
+                self.phase,
+                self.airlock,
+                self.seconds.0,
+                self.speed.0
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn read(connection: &Connection, ship_id: &str) -> Result<Option<Self>> {
+        Ok(connection
+            .query_row(
+                "SELECT partner_id, phase, airlock, seconds, speed FROM ship_coupling_state WHERE ship_id = ?1",
+                [ship_id],
+                |row| {
+                    Ok(Self {
+                        partner_id: row.get(0)?,
+                        phase: row.get(1)?,
+                        airlock: row.get(2)?,
+                        seconds: F32Bits(row.get(3)?),
+                        speed: F32Bits(row.get(4)?),
+                    })
+                },
+            )
+            .optional()?)
+    }
 }

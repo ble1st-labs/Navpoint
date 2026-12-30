@@ -4,6 +4,7 @@ use bevy_ecs::prelude::*;
 use std::collections::VecDeque;
 
 use crate::cargo::{CargoError, CargoTransferDirection, CargoTransferReceipt, transfer_cargo};
+use crate::coupling::{CouplingError, release_coupling, request_coupling};
 use crate::definitions::{CargoClassDefinition, ModuleDefinition, ModuleSlot};
 use crate::escape_pods::{EscapePodError, command_involves_ejected};
 use crate::modules::{ModuleError, ModuleInventory};
@@ -110,6 +111,15 @@ pub enum SimulationCommand {
         ship: Entity,
         container: u32,
     },
+    /// `ship` flies to `partner` and mates their airlocks.
+    Couple {
+        ship: Entity,
+        partner: Entity,
+    },
+    /// End the coupling of `ship`.
+    Uncouple {
+        ship: Entity,
+    },
     /// Move cargo between a ship docked at the station and a container stored
     /// there: `Load` into the ship, `Unload` into the container.
     ContainerTransfer {
@@ -194,6 +204,7 @@ pub enum CommandError {
     StationModule(StationModuleError),
     EscapePod(EscapePodError),
     Terminal(TerminalError),
+    Coupling(CouplingError),
 }
 
 impl From<CargoError> for CommandError {
@@ -226,6 +237,12 @@ impl From<TerminalError> for CommandError {
     }
 }
 
+impl From<CouplingError> for CommandError {
+    fn from(error: CouplingError) -> Self {
+        Self::Coupling(error)
+    }
+}
+
 impl From<EscapePodError> for CommandError {
     fn from(error: EscapePodError) -> Self {
         Self::EscapePod(error)
@@ -250,6 +267,8 @@ pub enum CommandSuccess {
     ProductionStarted(u64),
     ProductionEnableChanged,
     ContainerHandOutStarted,
+    CouplingStarted,
+    Uncoupled,
     ContainerTransferred(CargoTransferReceipt),
 }
 
@@ -636,6 +655,17 @@ pub fn execute_command(
             hand_out_container(world, ship, container)
                 .map(|()| CommandSuccess::ContainerHandOutStarted)
                 .map_err(CommandError::from)
+        }
+        SimulationCommand::Couple { ship, partner } => request_coupling(world, ship, partner)
+            .map(|()| CommandSuccess::CouplingStarted)
+            .map_err(CommandError::from),
+        // Without a coupling there is nothing to end.
+        SimulationCommand::Uncouple { ship } => {
+            if release_coupling(world, ship) {
+                Ok(CommandSuccess::Uncoupled)
+            } else {
+                Err(CouplingError::Unavailable.into())
+            }
         }
         SimulationCommand::ContainerTransfer {
             ship,

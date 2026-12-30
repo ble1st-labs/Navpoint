@@ -39,6 +39,9 @@ TRACTOR_Y = 21.0
 TRACTOR_X = 51.85                      # face of the emitter head
 ROOT_FRONT = -44.5                     # front of the quay root: where the wing begins
 SILO_X = 33.0
+# Here the streamlining starts to narrow the stern (common.streamline): long
+# parts need a cross section, else they cut away under what sits on them.
+NARROW_Z = -6.0
 
 
 def section(z):
@@ -73,23 +76,40 @@ def hull_slab(z0, z1, floor=None):
     return boxes
 
 
+def split(boxes, axis, cuts):
+    """The boxes cut at the values `cuts` of `axis`: streamlined, a box is the
+    bounds of its moved corners, so shorter and lower boxes stay closer to the hull."""
+    for cut in cuts:
+        pieces = []
+        for low, high in boxes:
+            if low[axis] < cut < high[axis]:
+                pieces.append((low, tuple(cut if i == axis else v for i, v in enumerate(high))))
+                pieces.append((tuple(cut if i == axis else v for i, v in enumerate(low)), high))
+            else:
+                pieces.append((low, high))
+        boxes = pieces
+    return boxes
+
+
 def mirrored(low, high):
     """The box and its mirror image across x = 0."""
     return [(low, high), ((-high[0], low[1], low[2]), (-low[0], high[1], high[2]))]
 
 
 HIT_BOXES = (
-    hull_slab(GATE_FACE + 0.6, -63.0, common.DESIGN_RISE)
+    # Bow: cut in height under and over the emitters beside the gate.
+    split(hull_slab(GATE_FACE + 0.6, -63.0, common.DESIGN_RISE), 1, (-12.0, 13.8))
     + hull_slab(-63.0, -56.0, common.DESIGN_RISE)
     + hull_slab(-56.0, -40.0, common.DESIGN_RISE)
     + hull_slab(-40.0, -26.0, common.DESIGN_RISE)
     + hull_slab(-26.0, QUAY_Z)
     + hull_slab(QUAY_Z, -4.0)
-    + hull_slab(-4.0, 24.0)
+    # Short, upper and lower half apart: emitters and guns sit on roof and belly.
+    + split(hull_slab(-4.0, 1.2) + hull_slab(1.2, 12.0) + hull_slab(12.0, 24.0), 1, (0.0,))
     + hull_slab(24.0, STERN_Z)
     + [
         # Ridge on the spine.
-        ((-19.0, 30.0, -40.0), (19.0, 40.0, 20.0)),
+        *split([((-19.0, 30.0, -40.0), (19.0, 40.0, 20.0))], 2, (-22.0, -6.0, 8.0)),
         ((-14.0, 30.0, -50.0), (14.0, 36.0, -40.0)),
         ((-15.0, 30.0, 20.0), (15.0, 36.0, 28.0)),
         # Great cannon: breech and barrels.
@@ -109,8 +129,9 @@ HIT_BOXES = (
     + mirrored((11.5, -39.5, -28.0), (26.5, -32.0, 12.0))
     + mirrored((45.0, -16.0, -3.6), (52.45, 18.0, 27.6))
     + mirrored((52.5, -5.0, ROOT_FRONT), (58.1, 5.0, QUAY_Z - 0.6))
-    # Tractor emitters.
-    + [box for z in TRACTOR_Z for box in mirrored((39.0, 18.0, z - 4.0), (TRACTOR_X - 0.2, 24.2, z + 4.0))]
+    # Tractor emitters, cut just ahead of the lens in the head.
+    + [box for z in TRACTOR_Z
+       for box in split(mirrored((39.0, 18.0, z - 4.0), (TRACTOR_X - 0.3, 24.2, z + 4.0)), 2, (z - 0.5,))]
 )
 
 LAYOUT = {
@@ -123,7 +144,7 @@ LAYOUT = {
     },
     # Half of the guns above, half below; the heavy ones at the poles.
     "turrets": [
-        ("M", 0.0, 40.3, 12.0), ("M", 0.0, -44.3, -4.0),
+        ("M", 0.0, 40.3, 12.0), ("M", 0.0, -44.3, -12.0),
         common.quay_turret(QUAYS[0]), common.quay_turret(QUAYS[1]),
         ("S", 28.8, -32.3, 14.0), ("S", -28.8, -32.3, 14.0),
     ],
@@ -158,6 +179,7 @@ def body(s):
     _bow(s)
     _flanks(s)
     _ridge(s)
+    _turret_seat(s)
     _cannon(s)
     _roof_models(s)
     _keel(s)
@@ -237,7 +259,10 @@ def _bow(s):
     # Armoured rim along the sloping brow and chin.
     for side in (-1.0, 1.0):
         for up in (-1.0, 1.0):
-            _patch(s, "BowChamfer", _slope(side, up), GATE_FACE + 0.6, -40.0, 0.08, 0.92, "second")
+            # Beside the accent edge, not under it: leaning, the quads twist and
+            # two layers would cut through each other.
+            for t0, t1 in ((0.08, 0.4), (0.6, 0.92)):
+                _patch(s, "BowChamfer", _slope(side, up), GATE_FACE + 0.6, -40.0, t0, t1, "second")
             _patch(s, "BowEdge", _slope(side, up), GATE_FACE + 0.6, -40.0, 0.4, 0.6, "accent", 0.1)
     _patch(s, "Brow", _deck(1.0), GATE_FACE + 0.6, -56.0, 0.28, 0.72, "dark")
     _patch(s, "BrowStripe", _deck(1.0), GATE_FACE + 2.0, -56.0, 0.16, 0.24, "accent")
@@ -295,14 +320,32 @@ def _flanks(s):
 def _ridge(s):
     """The workshop ridge on the spine, with a clerestory of light."""
     s.loft("Ridge", [(-52.0, 12.0, 24.0, 33.0, 3.0), (-40.0, 19.0, 24.0, 40.0, 3.5),
-                     (20.0, 19.0, 24.0, 40.0, 3.5), (31.0, 12.0, 21.0, 32.0, 3.0)], "second")
+                     (NARROW_Z, 19.0, 24.0, 40.0, 3.5), (20.0, 19.0, 24.0, 40.0, 3.5),
+                     (31.0, 12.0, 21.0, 32.0, 3.0)], "second")
     for side in (-1, 1):
         if s.lod == "LOD2":
             common.decal(s, "Clerestory", (side * 19.03, 33.5, -10.0), (0.0, 1.4, 54.0), (side, 0, 0), "window")
         else:
             for z in (-32.0, -20.0, -8.0, 4.0, 14.0):
                 common.decal(s, "Clerestory", (side * 19.03, 33.5, z), (0.0, 1.4, 7.0), (side, 0, 0), "window")
-        common.decal(s, "RidgeStripe", (side * 14.0, 40.02, -10.0), (2.4, 0.0, 58.0), (0, 1, 0), "accent")
+        for z0, z1 in ((-39.0, NARROW_Z), (NARROW_Z, 19.0)):
+            common.decal(s, "RidgeStripe", (side * 14.0, 40.02, (z0 + z1) / 2), (2.4, 0.0, z1 - z0), (0, 1, 0),
+                         "accent")
+
+
+def _turret_seat(s):
+    """A level plinth under the dorsal turret: the ridge drops away aft."""
+    _, x, y, z = LAYOUT["turrets"][0]
+    place = common.point_map(LAYOUT)
+    seat = place((x, y, z))[1] - 0.3   # underside of the socket pad, final
+    sections = []
+    for at in (z - 6.5, z, z + 6.5):
+        low, high = 37.0, 60.0         # design height which ends up at `seat`
+        for _ in range(30):
+            mid = (low + high) / 2.0
+            low, high = (mid, high) if place((x, mid, at))[1] < seat else (low, mid)
+        sections.append((at, 6.5, 36.0, low, 1.0))
+    s.loft("TurretSeat", sections, "dark")
 
 
 def _cannon(s):
@@ -364,10 +407,12 @@ def _silo(s, side):
 def _keel(s):
     """Magazine in the keel with two ammunition drums half sunk beside it."""
     s.loft("Magazine", [(-36.0, 8.0, -37.0, -28.0, 3.0), (-24.0, 12.0, -44.0, -28.0, 5.0),
-                        (18.0, 12.0, -44.0, -28.0, 5.0), (31.0, 8.0, -37.0, -28.0, 3.0)], "second")
+                        (NARROW_Z, 12.0, -44.0, -28.0, 5.0), (18.0, 12.0, -44.0, -28.0, 5.0),
+                        (31.0, 8.0, -37.0, -28.0, 3.0)], "second")
     for side in (-1, 1):
         x = side * 19.0
-        s.cyl("Drum", (x, -32.0, -8.0), 7.5, 40.0, "hull", axis="Z", segments=12)
+        for z0, z1 in ((-28.0, NARROW_Z), (NARROW_Z, 12.0)):
+            s.cyl("Drum", (x, -32.0, (z0 + z1) / 2), 7.5, z1 - z0, "hull", axis="Z", segments=12)
         if s.lod == "LOD2":
             continue
         for z in (-22.0, -8.0, 6.0):

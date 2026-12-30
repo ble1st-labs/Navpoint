@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.arsenal.blend",
-    "sha256": "2dbe9669bc78020bab32e9da30c3e1a623801d292140502728c9758365ffcfb6"
+    "sha256": "354eb02dab56b43ca9c1fe2f15c7fb975973c1d837e47973f8d91828cbfa57f8"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 7080,
+      "triangles": 7172,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -29,13 +29,13 @@
         ],
         "max": [
           319.20001220703125,
-          83.625,
+          79.33958435058594,
           168.02000427246094
         ]
       }
     },
     "LOD1": {
-      "triangles": 4598,
+      "triangles": 4646,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -49,7 +49,7 @@
         ],
         "max": [
           319.20001220703125,
-          83.625,
+          79.33958435058594,
           168.02000427246094
         ]
       }
@@ -69,7 +69,7 @@
         ],
         "max": [
           319.20001220703125,
-          72.25,
+          69.13363647460938,
           168.0
         ]
       }
@@ -78,23 +78,23 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.arsenal.lod0.glb",
-      "bytes": 964776,
-      "sha256": "621064793f02616fe2eae60bb933a1a4fdde4e74487702ae87f1c93def36501a"
+      "bytes": 977496,
+      "sha256": "f16c17988d4c8f0d34ec42eac58d7392178f13fa8d3782a855ecd3d7d5122600"
     },
     {
       "path": "assets/runtime/stations/station.arsenal.lod1.glb",
-      "bytes": 633148,
-      "sha256": "a478c802b02e870ffdcac5557d80f43ef59241da5dd0984c6df114010f04691a"
+      "bytes": 639796,
+      "sha256": "6b9d9bd79b72f7af6898d81b73aa7806d38957a0a5e5e244deaac3433526e7c6"
     },
     {
       "path": "assets/runtime/stations/station.arsenal.lod2.glb",
-      "bytes": 337816,
-      "sha256": "386049c7c2e75bdfd5b208533396385e11ff227486f4d031b943ec59fa8c52eb"
+      "bytes": 337856,
+      "sha256": "1c74ee072012ac51c3ab598a897fdfc2f42d2004ab623cc6b30897bdef8b2740"
     },
     {
       "path": "assets/runtime/stations/station.arsenal_collision.glb",
-      "bytes": 133580,
-      "sha256": "847f3324b40f07e1fb0ee3a4430dc51081a1bc8ea5790274c7476b940289c7f4"
+      "bytes": 153580,
+      "sha256": "2c9b259f5b96e539c161d73e1c83281d176a420e2b38f29b17f8eb64b65df1aa"
     }
   ],
   "previews": [

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.outfitter.blend",
-    "sha256": "96d61698ae3ab4aac3086e2f2c4ce82dc60d5172d7da1f8490620b8f666b042a"
+    "sha256": "0cffc983add67d3d954a66bae07df3d24dab77d239aff0d6eee484865083d860"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 6528,
+      "triangles": 6712,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 4528,
+      "triangles": 4680,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 1904,
+      "triangles": 2040,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -78,23 +78,23 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.outfitter.lod0.glb",
-      "bytes": 884888,
-      "sha256": "2b3b6a7c67b916c4e4e24263ac8aa207212ddcd0a5c586efcaf20fa0f3bc7c1f"
+      "bytes": 910280,
+      "sha256": "b0e4cf17e11ebad6f995ae8d56bb3adbe258c22c378ab5e277ca54eb503e0ae0"
     },
     {
       "path": "assets/runtime/stations/station.outfitter.lod1.glb",
-      "bytes": 619716,
-      "sha256": "e9d2e327f143e8f4323c37fb35782008ef42ddeebfaab0c8773d86a7fa576013"
+      "bytes": 640692,
+      "sha256": "bbc3e70bf396b022dff2b168d983396d93e8651af8189c42f87666e917a2d58f"
     },
     {
       "path": "assets/runtime/stations/station.outfitter.lod2.glb",
-      "bytes": 257260,
-      "sha256": "473493980380cdfdfafac2b7ae93e296958967e27a537918c9ea513d1934bd4c"
+      "bytes": 276056,
+      "sha256": "4ac201c66847752b473f62f2ed1397337909a11416d06b9535d9b0967e46f2de"
     },
     {
       "path": "assets/runtime/stations/station.outfitter_collision.glb",
-      "bytes": 105216,
-      "sha256": "30cd57df275a21be3e63d0429f0a518b77cbca56f0fb6d618eef828c523ab5dc"
+      "bytes": 139112,
+      "sha256": "fc7271d208e408d745f4c68c9ec479dd4f6f8ebcf2dc0c2d37b1be94914e8d2f"
     }
   ],
   "previews": [

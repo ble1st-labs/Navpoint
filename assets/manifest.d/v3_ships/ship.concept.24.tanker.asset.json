@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.24.tanker.blend",
-    "sha256": "365f724167b76d69f2cd2aebf9c65d0e35bf45bc820fefe39f87da6313e6473c"
+    "sha256": "7bea9a6421c49589527b06409ce5e0f25fff7d73cffcd93b2b6de04e5cee78a2"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 6064,
+      "triangles": 6480,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 4728,
+      "triangles": 4888,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -55,7 +55,7 @@
       }
     },
     "LOD2": {
-      "triangles": 1800,
+      "triangles": 1840,
       "materials": [
         "NP3_Engine",
         "NP3_Hull"
@@ -77,23 +77,23 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.24.tanker.lod0.glb",
-      "bytes": 821324,
-      "sha256": "6dd4504cd6ba5e1229c853d5bbae9c1adc6fa2295e4b1a4e151b23daddf30f64"
+      "bytes": 872116,
+      "sha256": "3652e3ef10970f8cb7f1f0b62104fa6680e486c813757b3cc326141ef827a189"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.24.tanker.lod1.glb",
-      "bytes": 639260,
-      "sha256": "5f60ddeb3a0e9dd2f53b238dd4b3eb34c89efa18d7b95b916180421efd9a1677"
+      "bytes": 659324,
+      "sha256": "2f472d317bcbe231670574889127b722fa7b086c82be22dfc2eba4d0e15c9f47"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.24.tanker.lod2.glb",
-      "bytes": 251040,
-      "sha256": "ce053e9f8cc74a08ee46413baa7ab5694738260cd1008bfc60db94539dc940a2"
+      "bytes": 255124,
+      "sha256": "f191cfee78148a1d24e307b4180340b66a21e8e79e1d0802e40b8063a2cbb7a5"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.24.tanker_collision.glb",
       "bytes": 12664,
-      "sha256": "1b7bde2c12a38c7c894c820476383d04b5fcada8b94a6893f5f5c4db95794c86"
+      "sha256": "15b0b44b2f5295629d714dd1fc14539f2305802604b7c901d0a4f971a009261f"
     }
   ],
   "previews": [

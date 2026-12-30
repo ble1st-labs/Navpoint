@@ -34,6 +34,10 @@ LAYOUTS: dict[str, dict] = {
         "gear": [(0.0, -1.6, -7.6), (-9.4, -1.33, 9.8), (9.4, -1.33, 9.8)],
         "ground": -3.3,
         # No capsule berth: the cockpit is the escape capsule.
+        "airlocks": [
+            {"at": (4.1, -0.2, -1.4), "out": (1, 0, 0), "size": 1.3},
+            {"at": (-4.1, -0.2, -1.4), "out": (-1, 0, 0), "size": 1.3},
+        ],
         "containers": [_berth((0.0, -1.15, 1.0), SMALL_BOX, DOWN, -1.75)],
     },
     "miner": {
@@ -51,6 +55,10 @@ LAYOUTS: dict[str, dict] = {
             {"kind": "mine", "at": (0.0, -0.9, -33.2), "out": (0, 0, -1)},
             {"kind": "mine", "at": (0.0, 2.7, -33.2), "out": (0, 0, -1)},
             {"kind": "guard", "at": (0.0, 0.75, 47.0), "out": (0, 0, 1)},
+        ],
+        "airlocks": [
+            {"at": (15.75, 0.4, -23.0), "out": (1, 0, 0), "size": 3.0},
+            {"at": (-15.75, 0.4, -23.0), "out": (-1, 0, 0), "size": 3.0},
         ],
         "containers": [_berth((0.0, -4.0, z), SMALL_BOX, DOWN, -4.6) for z in (-9.0, 3.0)],
         "capsules": [_capsule("medium", (x, 4.3, 4.0), 5.5) for x in (-3.2, 3.2)],
@@ -71,6 +79,12 @@ LAYOUTS: dict[str, dict] = {
             {"kind": "grab", "at": (14.0, 3.2, 59.5), "out": (1, 0, 0)},
             {"kind": "guard", "at": (-14.0, 3.2, 70.5), "out": (-1, 0, 0)},
             {"kind": "guard", "at": (14.0, 3.2, 70.5), "out": (1, 0, 0)},
+        ],
+        "airlocks": [
+            {"at": (15.0, -2.5, -47.8), "out": (1, 0, 0)},
+            {"at": (-15.0, -2.5, -47.8), "out": (-1, 0, 0)},
+            {"at": (14.0, -4.5, 64.0), "out": (1, 0, 0)},
+            {"at": (-14.0, -4.5, 64.0), "out": (-1, 0, 0)},
         ],
         "containers": [_berth((side * 16.3, 1.15, z), LARGE_BOX, (side, 0, 0), side * 18.4)
                        for side in (-1, 1) for z in (-24.0, 3.0, 30.0)],
@@ -94,6 +108,10 @@ LAYOUTS: dict[str, dict] = {
             {"kind": "mend", "at": (29.0, -6.0, 12.0), "out": (1, 0, 0)},
             {"kind": "grab", "at": (-29.0, -6.0, 24.0), "out": (-1, 0, 0)},
             {"kind": "grab", "at": (29.0, -6.0, 24.0), "out": (1, 0, 0)},
+        ],
+        "airlocks": [
+            {"at": (29.0, -4.0, -12.0), "out": (1, 0, 0)},
+            {"at": (-29.0, -4.0, -12.0), "out": (-1, 0, 0)},
         ],
         "containers": [_berth((x, -14.0, z), LARGE_BOX, DOWN, -18.0)
                        for z in (-17.75, 7.75) for x in (-7.5, 7.5)],

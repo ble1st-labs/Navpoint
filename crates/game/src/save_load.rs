@@ -382,6 +382,14 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
 
     // Remap Entity references stored inside components.
     for (&old, &new) in &remap {
+        if let Some(coupling) = loaded.get::<navpoint_simulation::Coupling>(old)
+            && let Some(&partner) = remap.get(&coupling.partner)
+        {
+            live.entity_mut(new).insert(navpoint_simulation::Coupling {
+                partner,
+                ..*coupling
+            });
+        }
         if let Some(docked) = loaded.get::<DockedTo>(old)
             && let Some(&new_station) = remap.get(&docked.station)
         {

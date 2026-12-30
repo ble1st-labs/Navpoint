@@ -79,6 +79,7 @@ def _hull():
 
 LAYOUT = {
     "gate": (0.0, 0.0, FACE),
+    "rake": 0.0, "taper": 0.0,  # platforms keep their shape
     "bays": 2,
     "terminal": {"at": (0.0, SHAFT_Y, SHAFT_Z), "field": "small",
                  "cells": common.cell_grid(0.0, SHAFT_Y, 2, 2, "comb"), "emitters": 2},

@@ -26,6 +26,12 @@ ARCH_Z = FACE_Z + 48.0
 RING_R, RING_HALF, RING_DEPTH, RING_Z = 65.0, 3.5, 4.0, -46.0
 POD_Y = RING_R + 5.0                  # deck of the gun pods at the poles
 TOWER_Z, BOWL_Z, KEEL_Z, GUN_Z = -66.0, -17.0, -14.0, 14.0
+# Seized goods on the -X side, free storage on the +X side.
+CELLS = common.cell_grid(-YARD_X, YARD_Y, 3, 2, "armored") + common.cell_grid(YARD_X, YARD_Y, 3, 2, "comb")
+# Astern of the quays the template narrows whatever lies outside the cell wall.
+SLIM_FROM = max(abs(cell[0]) for cell in CELLS) + common.CELL_SIZE / 2 + 1.0
+# Ring emitters fore and aft: centre radius on the diagonals.
+DIAGONAL = (RING_R + 1.0) * 0.7071
 
 # (z, half width, keel y, deck y, half deck, half keel, lower chine, upper chine)
 HULL = (
@@ -65,6 +71,25 @@ def ring_xy(degrees, radius=RING_R):
 def span_box(x, y, z):
     """A hit box from three (from, to) pairs in any order."""
     return (tuple(round(min(v), 2) for v in (x, y, z)), tuple(round(max(v), 2) for v in (x, y, z)))
+
+
+def unslim(x):
+    """The design x astern which the template's narrowing puts at `x`: yokes and
+    scanner arch have to stay on the booms of the fork, which do not move."""
+    beyond = abs(x) - SLIM_FROM
+    if beyond <= 0.0:
+        return x
+    return math.copysign(SLIM_FROM + beyond / (1.0 - common.STERN_TAPER), x)
+
+
+def cut_at(boxes, *levels):
+    """Split boxes at heights `levels`.  The body leans back with the height, so
+    a box bounds it loosely; an emitter needs a cut right beside it."""
+    for level in levels:
+        boxes = [piece for low, high in boxes
+                 for piece in ([(low, (high[0], level, high[2])), ((low[0], level, low[2]), high)]
+                               if low[1] + 0.05 < level < high[1] - 0.05 else [(low, high)])]
+    return boxes
 
 
 def hull_slices():
@@ -116,8 +141,9 @@ def radar_boxes():
 
 
 HIT_BOXES = (
-    hull_slices()
-    + radar_boxes()
+    # Cuts just below the upper bow emitters and just past the ring emitters.
+    cut_at(hull_slices(), BOW_UP - 0.6)
+    + cut_at(radar_boxes(), DIAGONAL + 0.4, -DIAGONAL - 0.4)
     # Shoulder fairings of the quays.
     + [span_box((sx * 40.0, sx * (QUAY_X - 0.1)), (QUAY_Y - 6.5, QUAY_Y + 6.5), (-33.0, QUAY_Z - 0.2))
        for sx in (1.0, -1.0)]
@@ -132,10 +158,12 @@ HIT_BOXES = (
         span_box((13.5, 58.0), (-7.0, -2.5), (STERN_Z, STERN_Z + 18.0)),
     ]
     # Yokes of the fork booms.
-    + [span_box((sx * 57.0, sx * 76.0), (-30.0, -14.0), (STERN_Z, STERN_Z + 7.0)) for sx in (1.0, -1.0)]
+    + [span_box((sx * 57.0, sx * unslim(76.0)), (-30.0, -14.0), (STERN_Z, STERN_Z + 7.0)) for sx in (1.0, -1.0)]
     # Scanner arch across the fork.
-    + [span_box((sx * 76.0, sx * 81.5), (-49.0, 1.6), (ARCH_Z - 2.8, ARCH_Z + 2.8)) for sx in (1.0, -1.0)]
-    + [span_box((-76.0, 76.0), y, (ARCH_Z - 2.8, ARCH_Z + 2.8)) for y in ((-1.6, 1.6), (-49.0, -45.0))]
+    + [span_box((sx * unslim(76.0), sx * unslim(81.5)), (-49.0, 1.6), (ARCH_Z - 2.8, ARCH_Z + 2.8))
+       for sx in (1.0, -1.0)]
+    + [span_box((-unslim(76.0), unslim(76.0)), y, (ARCH_Z - 2.8, ARCH_Z + 2.8))
+       for y in ((-1.6, 1.6), (-49.0, -45.0))]
 )
 
 LAYOUT = {
@@ -144,8 +172,7 @@ LAYOUT = {
     "quays": QUAYS,
     "terminal": {
         "at": (0.0, YARD_Y, FACE_Z), "field": "large", "emitters": 4,
-        # Seized goods on the -X side, free storage on the +X side.
-        "cells": common.cell_grid(-YARD_X, YARD_Y, 3, 2, "armored") + common.cell_grid(YARD_X, YARD_Y, 3, 2, "comb"),
+        "cells": CELLS,
     },
     # Heavy guns on the poles of the radar ring; light ones on the quay tips and
     # the roof, under the belly and under the boom heads.
@@ -159,7 +186,7 @@ LAYOUT = {
         # Radar ring: sideways, ahead and astern.
         + [(sx * (RING_R + RING_HALF + 0.2), 0.0, RING_Z, (sx, 0, 0)) for sx in (1, -1)]
         + [(sx * (RING_R + 1.0), 0.0, RING_Z - RING_DEPTH - 0.2, (0, 0, -1)) for sx in (1, -1)]
-        + [(sx * (RING_R + 1.0) * 0.7071, sy * (RING_R + 1.0) * 0.7071, RING_Z + RING_DEPTH + 0.2, (0, 0, 1))
+        + [(sx * DIAGONAL, sy * DIAGONAL, RING_Z + RING_DEPTH + 0.2, (0, 0, 1))
            for sx in (1, -1) for sy in (1, -1)]
         # Flanks, roof and belly.
         + [(sx * (section(-18.0)[0] + 0.2), 0.0, -18.0, (sx, 0, 0)) for sx in (1, -1)]
@@ -290,6 +317,26 @@ def hull(s):
         if fine:
             for k in range(-3, 4):
                 common.decal(s, "BowScanHead", (k * 11.0, y, z0 - 0.08), (1.6, 2.2, 0.0), (0, 0, -1), "dark")
+
+
+def bow_bosses(s):
+    """Seats of the four bow emitters: the raked bow has fallen back behind their
+    lenses, so each gets a block with an upright front.  Low, because the
+    template rakes nothing that lies ahead of the gate face."""
+    if s.lod == "LOD2":
+        return
+    place = common.point_map(LAYOUT)
+    stretch = 1.0 + common.GATE_EXTRA / common.DESIGN_DEPTH
+    lens = GATE_FACE + 0.4
+    seat = lens + 0.01  # just behind the socket
+    for sx in (-1.0, 1.0):
+        for y in (BOW_UP, BOW_DOWN):
+            x = sx * 43.0
+            corners = [(x + dx, y + dy) for dx, dy in ((-2.4, -1.25), (2.4, -1.25), (2.4, 1.25), (-2.4, 1.25))]
+            # Undo the rake, corner by corner.
+            front = [(cx, cy, seat - (place((cx, cy, lens))[2] - place((x, y, lens))[2]) / stretch)
+                     for cx, cy in corners]
+            solid(s, "BowBoss", front, [(cx, cy, GATE_FACE + 3.0) for cx, cy in corners], "second")
 
 
 def flanks(s):
@@ -612,8 +659,19 @@ def arch(s):
             s.box("ArchHead", (k * 20.0, -44.4, ARCH_Z), (4.0, 1.4, 6.4), "dark")
 
 
+def on_the_fork(s, *parts):
+    """Build `parts` with their final widths: see `unslim`."""
+    import bpy
+    before = common._objects(s)
+    for part in parts:
+        part(s)
+    bpy.context.view_layer.update()
+    common._warp(common._objects(s) - before, lambda p: (unslim(p[0]), p[1], p[2]))
+
+
 def body(s):
     hull(s)
+    bow_bosses(s)
     flanks(s)
     slopes(s)
     roof(s)
@@ -625,5 +683,4 @@ def body(s):
     scan_lines(s)
     office(s)
     yard(s)
-    yokes(s)
-    arch(s)
+    on_the_fork(s, yokes, arch)

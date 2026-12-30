@@ -105,6 +105,13 @@ pub(crate) enum CommandState {
         quantity: F32Bits,
         direction: CargoTransferDirection,
     },
+    Couple {
+        ship_id: String,
+        partner_id: String,
+    },
+    Uncouple {
+        ship_id: String,
+    },
 }
 
 impl CommandState {
@@ -134,6 +141,8 @@ impl CommandState {
             Self::SetProductionEnabled { .. } => "set_production_enabled",
             Self::HandOutContainer { .. } => "hand_out_container",
             Self::ContainerTransfer { .. } => "container_transfer",
+            Self::Couple { .. } => "couple",
+            Self::Uncouple { .. } => "uncouple",
         }
     }
 
@@ -295,6 +304,13 @@ pub(crate) fn capture_command(
             module: station_module(ids, station, instance_id)?,
             enabled,
         }),
+        SimulationCommand::Couple { ship, partner } => Ok(CommandState::Couple {
+            ship_id: ids.require_entity(ship)?,
+            partner_id: ids.require_entity(partner)?,
+        }),
+        SimulationCommand::Uncouple { ship } => Ok(CommandState::Uncouple {
+            ship_id: ids.require_entity(ship)?,
+        }),
         SimulationCommand::HandOutContainer { ship, container } => {
             Ok(CommandState::HandOutContainer {
                 ship_id: ids.require_entity(ship)?,
@@ -431,6 +447,16 @@ pub(crate) fn restore_command(
                 SimulationCommand::CargoTransfer(command)
             })
         }
+        CommandState::Couple {
+            ship_id,
+            partner_id,
+        } => Ok(SimulationCommand::Couple {
+            ship: entity(ids, ship_id)?,
+            partner: entity(ids, partner_id)?,
+        }),
+        CommandState::Uncouple { ship_id } => Ok(SimulationCommand::Uncouple {
+            ship: entity(ids, ship_id)?,
+        }),
         CommandState::HandOutContainer { ship_id, container } => {
             Ok(SimulationCommand::HandOutContainer {
                 ship: entity(ids, ship_id)?,
@@ -834,6 +860,18 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
             put_str(&mut output, station_id);
             put_module(&mut output, module);
             put_bool(&mut output, *enabled);
+        }
+        CommandState::Couple {
+            ship_id,
+            partner_id,
+        } => {
+            put_str(&mut output, "couple");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, partner_id);
+        }
+        CommandState::Uncouple { ship_id } => {
+            put_str(&mut output, "uncouple");
+            put_str(&mut output, ship_id);
         }
         CommandState::HandOutContainer { ship_id, container } => {
             put_str(&mut output, "hand_out_container");

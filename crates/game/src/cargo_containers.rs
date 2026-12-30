@@ -1062,7 +1062,7 @@ mod tests {
                 assert!(containers.holds().is_empty(), "beams off at rest");
             }
         }
-        assert_eq!(ships, 18);
+        assert_eq!(ships, 20);
     }
 
     #[test]

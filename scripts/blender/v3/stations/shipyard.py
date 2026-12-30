@@ -27,12 +27,18 @@ LINE_HALF = 4.6           # half width of its containers
 LEG_IN, LEG_OUT = 39.4, 44.2  # inner and outer face of the crane legs
 LEG_X = (LEG_IN + LEG_OUT) / 2.0
 YARD_X = -49.4            # centre of the tower and plate store
+# Heights below and above which the shared template leans the body back (design
+# coordinates).  Faces across z need an edge there, else they warp and swallow
+# or lift what lies on them.  The lower one is a hair inside, off the chamfer
+# corner of the bow.
+LEAN_LOW, LEAN_HIGH = -9.9, 10.0 + common.GATE_HEAD / common.FAT_Y
 
 # (z, half width, bottom, top, chamfer) of the gate head.
 HEAD = ((FACE + 0.5, 53.0, -18.0, 18.0, 8.0), (-84.0, FLANK, -28.0, 22.0, 10.0),
         (HEAD_END, FLANK, -28.0, 22.0, 10.0))
 # (z, half width, bottom, top, chamfer) of one dock wall around x = +-WALL_X.
-WALLS = ((-52.0, 7.5, -28.0, WALL, 3.5), (60.0, 7.5, -28.0, WALL, 3.5), (96.0, 7.5, -26.0, WALL, 3.5),
+# It starts well inside the head: its front face leans back with the body.
+WALLS = ((-54.0, 7.5, -28.0, WALL, 3.5), (60.0, 7.5, -28.0, WALL, 3.5), (96.0, 7.5, -26.0, WALL, 3.5),
          (MOUTH, 5.0, -22.0, 4.0, 3.0))
 WALL_X = (INNER + OUTER) / 2.0
 # The magazine under the deck.
@@ -40,8 +46,9 @@ STORE = ((-30.0, 26.0, -34.0, -18.0, 5.0), (0.0, 46.0, -52.0, -18.0, 8.0), (18.0
          (STORE_END, FLANK, STORE_LOW, -18.0, 9.0))
 
 # Portal crane, seen from behind: an open octagonal arch on both wall tops.
-ARCH = ((-LEG_OUT, WALL - 0.5), (-LEG_IN, WALL - 0.5), (-LEG_IN, 39.0), (-31.0, 48.0), (31.0, 48.0), (LEG_IN, 39.0),
-        (LEG_IN, WALL - 0.5), (LEG_OUT, WALL - 0.5), (LEG_OUT, 43.0), (34.0, 55.0), (-34.0, 55.0), (-LEG_OUT, 43.0))
+# The feet below LEAN_HIGH are boxes of their own.
+ARCH = ((-LEG_OUT, LEAN_HIGH), (-LEG_IN, LEAN_HIGH), (-LEG_IN, 39.0), (-31.0, 48.0), (31.0, 48.0), (LEG_IN, 39.0),
+        (LEG_IN, LEAN_HIGH), (LEG_OUT, LEAN_HIGH), (LEG_OUT, 43.0), (34.0, 55.0), (-34.0, 55.0), (-LEG_OUT, 43.0))
 
 # Bare frames of the ship: (z, half width, bottom, gunwale).
 FRAMES = ((31.0, 19.0, -10.0, 9.0), (41.0, 18.4, -10.0, 9.0), (51.0, 17.0, -10.0, 8.6),
@@ -92,9 +99,12 @@ LAYOUT = {
     ]) + [(0.0, 55.2, ARCHES[0], (0, 1, 0)), (0.0, 55.2, ARCHES[2], (0, 1, 0)),
           (0.0, -20.0, DECK_END + 0.2, (0, 0, 1))],
     "hull": [
-        # Gate head around the gate block, in two steps of the wedge.
-        ((-52.0, 10.0, FACE + 0.5), (52.0, 19.0, -86.0)),
-        ((-52.0, -20.0, FACE + 0.5), (52.0, -10.0, -86.0)),
+        # Gate head around the gate block, in two steps of the wedge.  Cut at
+        # +-13.5, just inside the bow emitters: the bow leans back beyond them.
+        ((-52.0, 10.0, FACE + 0.5), (52.0, 13.5, -86.0)),
+        ((-52.0, 13.5, FACE + 0.5), (52.0, 19.0, -86.0)),
+        ((-52.0, -13.5, FACE + 0.5), (52.0, -10.0, -86.0)),
+        ((-52.0, -20.0, FACE + 0.5), (52.0, -13.5, -86.0)),
         *_both((51.0, -10.0, FACE + 0.5), (54.0, 10.0, -86.0)),
         ((-FLANK, 10.0, -86.0), (FLANK, 22.0, -56.0)),
         ((-FLANK, -28.0, -86.0), (FLANK, -10.0, -56.0)),
@@ -113,7 +123,8 @@ LAYOUT = {
         ((-42.0, -48.0, -12.0), (42.0, KEEL, 0.0)),
         ((-49.0, -54.0, 0.0), (49.0, KEEL, 9.0)),
         ((-53.0, -57.0, 9.0), (53.0, KEEL, 18.0)),
-        ((-FLANK, STORE_LOW, 18.0), (FLANK, KEEL, STORE_END)),
+        ((-FLANK, STORE_LOW, 18.0), (FLANK, KEEL, 45.6)),   # cut at the belly emitters
+        ((-FLANK, STORE_LOW, 45.6), (FLANK, KEEL, STORE_END)),
         # The ship on the stocks.
         ((-12.0, -7.0, -46.0), (12.0, 7.0, -38.0)),
         ((-20.0, -10.0, -38.0), (20.0, 13.0, 26.0)),
@@ -166,6 +177,23 @@ def extrude(s, name, profile, z0, z1, paint):
     s.mesh(name, vertices, faces, paint)
 
 
+def bow_loft(s, name, sections, paint):
+    """`s.loft` with an edge at LEAN_LOW and LEAN_HIGH across both end faces."""
+    vertices = []
+    for z, hx, low, high, c in sections:
+        cut = hx - (LEAN_HIGH - (high - c))  # on the upper chamfer
+        ring = [(-hx + c, low), (hx - c, low), (hx, low + c), (hx, LEAN_LOW), (hx, high - c), (cut, LEAN_HIGH),
+                (hx - c, high), (-hx + c, high), (-cut, LEAN_HIGH), (-hx, high - c), (-hx, LEAN_LOW),
+                (-hx, low + c)]
+        vertices += [(x, y, z) for x, y in ring]
+    n, last = 12, 12 * (len(sections) - 1)
+    strips = ((10, 11, 0, 1, 2, 3), (3, 4, 5, 8, 9, 10), (5, 6, 7, 8))
+    faces = [tuple(reversed(strip)) for strip in strips] + [tuple(last + i for i in strip) for strip in strips]
+    faces += [(a + i, a + (i + 1) % n, a + n + (i + 1) % n, a + n + i) for a in range(0, last, n) for i in range(n)]
+    s.mesh(name, vertices, faces, paint)
+    return s.collections[s.lod].objects[f"{s.lod}__{name}_{s.count:03d}"]
+
+
 def side_strip(s, name, x, side, y, z0, z1, height, paint):
     """A strip on a flat face with normal +x (side=1) or -x (side=-1)."""
     common.decal(s, name, (x + side * 0.03, y, (z0 + z1) / 2.0), (0.0, height, z1 - z0), (side, 0, 0), paint)
@@ -199,7 +227,7 @@ def stripes(s, name, x0, x1, y, z, height, facing, count):
 
 def head(s):
     """The gate head: wedge bow, sign, flanks and the aft wall of the slipway."""
-    shell = s.loft("Head", list(HEAD), "shell")
+    shell = bow_loft(s, "Head", HEAD, "shell")
     common.carve_gate(s, LAYOUT, shell)
     ahead, z = -1, FACE + 0.5
     for side in (-1, 1):
@@ -211,7 +239,8 @@ def head(s):
         for side in (-1, 1):
             side_strip(s, "HeadBand", side * FLANK, side, -12.0, -80.0, -54.0, 3.0, "dark")
         return
-    end_patch(s, "Sign", -26.0, 26.0, 11.2, 17.2, z, ahead, "dark")
+    for y0, y1 in ((11.2, LEAN_HIGH), (LEAN_HIGH, 17.2)):
+        end_patch(s, "Sign", -26.0, 26.0, y0, y1, z, ahead, "dark")
     end_patch(s, "SignBar", -23.0, 23.0, 15.4, 16.4, z - 0.02, ahead, "accent")
     end_patch(s, "SignSlit", -16.0, 16.0, 12.8, 13.5, z - 0.02, ahead, "window")
     stripes(s, "BowStripe", -28.0, 28.0, -14.0, z, 2.4, ahead, 16 if s.lod == "LOD0" else 8)
@@ -227,7 +256,8 @@ def head(s):
         side_strip(s, "HeadBand", side * FLANK, side, -15.5, -82.0, -52.0, 3.0, "dark")
         top_patch(s, "RoofPlate", *sorted((side * 24.0, side * 44.0)), 22.0, -80.0, -56.0, "second")
         # Aft wall of the head, either side of the slipway: blast doors.
-        end_patch(s, "AftDoor", *sorted((side * 23.0, side * 35.0)), -14.0, 4.0, HEAD_END, 1, "dark")
+        for y0, y1 in ((-14.0, LEAN_LOW), (LEAN_LOW, 4.0)):
+            end_patch(s, "AftDoor", *sorted((side * 23.0, side * 35.0)), y0, y1, HEAD_END, 1, "dark")
         end_patch(s, "AftDoorBar", *sorted((side * 23.0, side * 35.0)), -6.0, -3.6, HEAD_END + 0.02, 1, "warn")
     end_patch(s, "AftSlit", -34.0, 34.0, 17.0, 17.9, HEAD_END, 1, "window")
     if s.lod != "LOD0":
@@ -270,13 +300,15 @@ def dock_walls(s):
         outer, inner = side * OUTER, side * INNER
         # Pilasters carry the portal cranes down the flank.
         lip = OUTER + 0.9
-        rib = [(OUTER - 5.0, -28.6), (OUTER - 2.7, -28.6), (lip, -25.0), (lip, 7.0), (OUTER - 2.9, 10.8),
-               (OUTER - 5.0, 10.8)]
+        rib = [(OUTER - 5.0, -28.6), (OUTER - 2.7, -28.6), (lip, -25.0), (lip, LEAN_LOW), (lip, 7.0),
+               (OUTER - 2.9, 10.8), (OUTER - 5.0, 10.8), (OUTER - 5.0, LEAN_LOW)]
         rib = [(side * x, y) for x, y in rib]
         for z in ARCHES if s.lod != "LOD2" else ():
             extrude(s, "Pilaster", rib if side > 0 else rib[::-1], z - 2.5, z + 2.5, "second")
             if s.lod != "LOD2":
-                side_strip(s, "PilasterLine", side * lip, side, -9.0, z - 0.6, z + 0.6, 22.0, "accent")
+                for y0, y1 in ((-20.0, LEAN_LOW), (LEAN_LOW, 2.0)):
+                    side_strip(s, "PilasterLine", side * lip, side, (y0 + y1) / 2, z - 0.6, z + 0.6, y1 - y0,
+                               "accent")
         side_strip(s, "WallLine", outer, side, 2.6, -18.0, 95.0, 1.4, "accent")
         if s.lod == "LOD2":
             side_strip(s, "WallSlit", outer, side, -5.0, -16.0, 92.0, 1.0, "window")
@@ -391,6 +423,8 @@ def cranes(s):
     for z in ARCHES:
         extrude(s, "Portal", list(ARCH), z - ARCH_HALF, z + ARCH_HALF, "accent")
         for side in (-1, 1):
+            s.box("PortalLeg", (side * LEG_X, (WALL - 0.5 + LEAN_HIGH) / 2, z),
+                  (LEG_OUT - LEG_IN, LEAN_HIGH - WALL + 0.5, 2 * ARCH_HALF), "accent")
             if s.lod == "LOD2":
                 continue
             s.box("PortalFoot", (side * LEG_X, WALL + 2.0, z), (5.4, 5.0, 2 * ARCH_HALF + 3.0), "dark")

@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/fleet_v3/ship.concept.14.allrounder.blend",
-    "sha256": "a000341fee3500e13f6fc6d66ae89976feb14529b14077ea25b0b8b22af37931"
+    "sha256": "738d4ca5ff3c87758c3a3847557fbb8ffb2b1af741f252eb611f093f454393db"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 3968,
+      "triangles": 4088,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -35,7 +35,7 @@
       }
     },
     "LOD1": {
-      "triangles": 2814,
+      "triangles": 2838,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -77,13 +77,13 @@
   "outputs": [
     {
       "path": "assets/runtime/fleet_v3/ship.concept.14.allrounder.lod0.glb",
-      "bytes": 542152,
-      "sha256": "ff79fd85c37854e6dcc8c74f411066e3c65e579616b98615ee393b682dc29936"
+      "bytes": 556988,
+      "sha256": "780755d30ae40291c875de411d947e6ca28229b133ec9e80293092cb81566366"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.14.allrounder.lod1.glb",
-      "bytes": 384040,
-      "sha256": "7b46ff4242edd387a107fc3fd6cdaf36b5b93cf2ecbc0b07fe2948f145b92f87"
+      "bytes": 387352,
+      "sha256": "28cf985cab19942ea9649570b62e84a752985935079ecf47081b7b8bd2a8c74b"
     },
     {
       "path": "assets/runtime/fleet_v3/ship.concept.14.allrounder.lod2.glb",

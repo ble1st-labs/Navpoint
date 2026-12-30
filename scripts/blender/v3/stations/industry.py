@@ -16,9 +16,10 @@ FIELD = (0.0, -34.0, STERN + common.CELL_DEPTH)
 RAIL_X, RAIL_Y, RAIL_END = 52.0, -11.0, 132.0
 BRIDGE = FIELD[2] + 60.0  # gantry bridge
 KEEL_LOW = KEEL - 7.0     # underside of the ventral keel
+TAPER_FROM = 4.0          # the streamlined stern starts to narrow here (design z)
 # (z, half width, bottom, top, chamfer) of the hull.
 SECTIONS = ((FACE + 0.5, 52.5, -17.0, 19.0, 5.0), (-46.0, FLANK, -31.0, TOP, 10.0),
-            (-6.0, FLANK, KEEL, TOP, 10.0), (STERN, FLANK, KEEL, TOP, 10.0))
+            (-6.0, FLANK, KEEL, TOP, 10.0), (TAPER_FROM, FLANK, KEEL, TOP, 10.0), (STERN, FLANK, KEEL, TOP, 10.0))
 HALLS = (-20.0, 20.0)
 HALL_HALF = 17.0          # half width of one hall
 TOOTH = 10.5              # height of a saw tooth above the back
@@ -66,8 +67,10 @@ LAYOUT = {
     ]),
     "hull": [
         # Bow, around the gate block, in two steps of the wedge.
-        ((-53.5, 10.0, FACE + 0.5), (53.5, 20.0, -58.0)),
-        ((-53.5, -21.0, FACE + 0.5), (53.5, -10.0, -58.0)),
+        ((-53.5, 10.0, FACE + 0.5), (53.5, 14.0, -58.0)),
+        ((-53.5, 14.0, FACE + 0.5), (53.5, 20.0, -58.0)),
+        ((-53.5, -13.2, FACE + 0.5), (53.5, -10.0, -58.0)),
+        ((-53.5, -21.0, FACE + 0.5), (53.5, -13.2, -58.0)),
         *_both((51.0, -10.0, FACE + 0.5), (53.5, 10.0, -58.0)),
         ((-54.5, 10.0, -58.0), (54.5, 21.5, -46.0)),
         ((-54.5, -28.0, -58.0), (54.5, -10.0, -46.0)),
@@ -79,7 +82,8 @@ LAYOUT = {
         ((-FLANK, -40.0, -26.0), (FLANK, 13.0, -6.0)),
         ((-46.0, -47.0, -26.0), (46.0, 22.0, -6.0)),
         ((-FLANK, -42.0, -6.0), (FLANK, 12.0, STERN)),
-        ((-47.0, KEEL, -6.0), (47.0, TOP, STERN)),
+        ((-47.0, KEEL, -6.0), (47.0, TOP, 18.0)),
+        ((-47.0, KEEL, 18.0), (47.0, TOP, STERN)),
         # Roof: turret plinth, saw teeth, silos, test stand, belt.
         ((-8.0, 19.0, -61.0), (8.0, 25.0, -45.0)),
         *[((x - HALL_HALF, TOP, -42.0), (x + HALL_HALF, TOP + TOOTH - 1.0, -3.0)) for x in HALLS],
@@ -337,9 +341,11 @@ def flanks(s):
 def keel(s):
     """Ventral spine that carries the lower turret."""
     s.loft("Keel", [(-30.0, 9.0, -44.0, -35.0, 3.0), (-8.0, 22.0, KEEL_LOW, KEEL + 2.0, 4.0),
-                    (26.0, 22.0, KEEL_LOW, KEEL + 2.0, 4.0), (39.0, 15.0, KEEL - 5.0, KEEL + 2.0, 3.0)], "second")
+                    (TAPER_FROM, 22.0, KEEL_LOW, KEEL + 2.0, 4.0), (26.0, 22.0, KEEL_LOW, KEEL + 2.0, 4.0), (39.0, 15.0, KEEL - 5.0, KEEL + 2.0, 3.0)], "second")
     for side in (-1, 1):
-        common.decal(s, "KeelGlow", (side * 14.0, KEEL_LOW - 0.02, 9.0), (2.0, 0.0, 30.0), (0, -1, 0), "engine")
+        for z0, z1 in ((-6.0, TAPER_FROM), (TAPER_FROM, 24.0)):  # bent like the keel
+            common.decal(s, "KeelGlow", (side * 14.0, KEEL_LOW - 0.02, (z0 + z1) / 2), (2.0, 0.0, z1 - z0),
+                         (0, -1, 0), "engine")
         if s.lod != "LOD2":
             common.decal(s, "KeelSlit", (side * 22.02, KEEL - 1.5, 9.0), (0.0, 0.8, 28.0), (side, 0, 0), "window")
     if s.lod != "LOD0":

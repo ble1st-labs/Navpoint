@@ -21,6 +21,10 @@ LAYOUT = {
         {"at": (6.25, 0.0, 13.0), "out": (1, 0, 0), "size": 1.2},
         {"at": (-6.25, 0.0, 13.0), "out": (-1, 0, 0), "size": 1.2},
     ],
+    "airlocks": [
+        {"at": (4.4, -0.1, 4.0), "out": (1, 0, 0), "size": 2.6},
+        {"at": (-4.4, -0.1, 4.0), "out": (-1, 0, 0), "size": 2.6},
+    ],
     "turrets": [(0.0, 3.4, -1.5)],
     "fixed": [(side * x, y, z) for x, y, z in (OUTER, INNER) for side in (-1, 1)],
     "missiles": [(-POD_X, 0.1, 9.0), (POD_X, 0.1, 9.0)],

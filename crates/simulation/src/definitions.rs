@@ -1419,8 +1419,8 @@ pub static HAULER_SELF_OCCLUSION: &[LocalAabb] = &[
     LocalAabb::new(Vec3::new(-8.1, -6.0, -40.0), Vec3::new(8.1, 12.6, 50.0)),
     // Engine block and the two outboard nacelles
     LocalAabb::new(Vec3::new(-14.1, -8.8, 48.0), Vec3::new(14.1, 11.0, 86.0)),
-    LocalAabb::new(Vec3::new(-29.8, 5.2, 48.0), Vec3::new(-20.2, 14.8, 84.0)),
-    LocalAabb::new(Vec3::new(20.2, 5.2, 48.0), Vec3::new(29.8, 14.8, 84.0)),
+    LocalAabb::new(Vec3::new(-25.8, 5.2, 48.0), Vec3::new(-16.2, 14.8, 84.0)),
+    LocalAabb::new(Vec3::new(16.2, 5.2, 48.0), Vec3::new(25.8, 14.8, 84.0)),
     // Broad cargo hull around the container niches
     LocalAabb::new(Vec3::new(-18.4, -8.5, -37.5), Vec3::new(18.4, 10.6, 44.0)),
     // Port & starboard cargo containers
@@ -1434,8 +1434,9 @@ pub static MINER_SELF_OCCLUSION: &[LocalAabb] = &[
     // Compact fixed industrial bridge crest separating bow turret (T1) and stern turret (T0)
     LocalAabb::new(Vec3::new(-5.0, 5.2, -16.5), Vec3::new(5.0, 10.6, -5.0)),
     // Twin catamaran mining prongs (behind bow mining emitters U0/U1)
-    LocalAabb::new(Vec3::new(-16.0, -2.5, -46.0), Vec3::new(-7.5, 4.2, 42.0)),
-    LocalAabb::new(Vec3::new(7.5, -2.5, -46.0), Vec3::new(16.0, 4.2, 42.0)),
+    // They end below the rear projectors on the silo caps.
+    LocalAabb::new(Vec3::new(-16.0, -2.5, -46.0), Vec3::new(-7.5, 4.2, 40.0)),
+    LocalAabb::new(Vec3::new(7.5, -2.5, -46.0), Vec3::new(16.0, 4.2, 40.0)),
     // Twin aft ore silos flanking stern dorsal deck
     LocalAabb::new(Vec3::new(-15.6, 0.5, 13.0), Vec3::new(-7.5, 8.4, 39.0)),
     LocalAabb::new(Vec3::new(7.5, 0.5, 13.0), Vec3::new(15.6, 8.4, 39.0)),

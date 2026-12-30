@@ -27,6 +27,10 @@ LAYOUT = {
         {"at": (5.6, 3.0, 7.5), "out": (0, 1, 0), "size": 0.7},
         {"at": (-5.6, 3.0, 7.5), "out": (0, 1, 0), "size": 0.7},
     ],
+    "airlocks": [
+        {"at": (7.0, 0.3, -2.2), "out": (1, 0, 0), "size": 2.0},
+        {"at": (-7.0, 0.3, -2.2), "out": (-1, 0, 0), "size": 2.0},
+    ],
     "turrets": [(0.0, DECK, 1.4)],
     # Every second socket is left out of the far model (triangle budget).
     "projectors": [{**p, "at": tuple(p["at"]), "facing": tuple(p["facing"]), "near": i % 2 == 1}

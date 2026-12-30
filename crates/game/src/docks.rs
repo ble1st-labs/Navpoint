@@ -5,7 +5,7 @@ use bevy::{asset::AssetServer, ecs::system::SystemParam, prelude::*};
 use navpoint_simulation::{
     AMBOSS_RIG, Berth, DockGate, DockKind, DockPhase, DockSite, Docks, FreightContainer,
     GUIDE_REQUEST_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, PlayerShip, Position, Quay, QuayShip,
-    ShipClassId, ShipState, TestSector,
+    ShipClassId, ShipState, TestSector, airlocks,
 };
 
 use crate::{
@@ -181,11 +181,20 @@ fn quay_parts(quay: &Quay, berth: &Berth) -> Option<[Reaching3d; 3]> {
         section: section * girth,
         tip: berth.rest.z - ship.flank,
     };
+    // The airlock meets the ship's forward hatch.
+    let hatch = airlocks(berth.class)[0];
     Some([
         part(-0.75 * ship.stern, 0.0, Vec2::new(2.0, 3.0)),
         part(0.6 * ship.bow, 0.0, Vec2::new(2.0, 3.0)),
-        // The airlock.
-        part(0.45 * ship.bow, 2.0, Vec2::new(4.0, 4.0)),
+        Reaching3d {
+            base: Vec3::new(
+                berth.rest.x - quay.side() * hatch.z,
+                berth.rest.y + hatch.y,
+                quay.z,
+            ),
+            section: Vec2::splat(4.0 * girth),
+            tip: berth.rest.z - hatch.x.abs(),
+        },
     ])
 }
 
@@ -566,12 +575,14 @@ pub(crate) fn spawn_guidance_panel(mut commands: Commands) {
     ));
 }
 
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn update_guidance_panel(
     user: Option<Res<UserSettings>>,
     screen: Option<Res<AppScreen>>,
     sector: Option<Res<TestSector>>,
     players: Players,
     containers: Query<&FreightContainer>,
+    coupling: Option<Res<crate::coupling::CouplingHint>>,
     mut panels: Query<&mut Visibility, With<GuidancePanel>>,
     mut texts: Query<(&mut Text, &mut TextFont), With<GuidanceText>>,
 ) {
@@ -587,6 +598,14 @@ pub(crate) fn update_guidance_panel(
                 containers.iter().any(|c| c.link.ship() == Some(ship)),
             ))
         })
+        // A dock speaks for itself unless a coupling is under way.
+        .filter(|line| {
+            !line.is_empty()
+                && coupling
+                    .as_ref()
+                    .is_none_or(|hint| hint.0.is_empty() || hint.0 == crate::coupling::OFFER)
+        })
+        .or_else(|| coupling.as_ref().map(|hint| hint.0.clone()))
         .filter(|_| in_sector)
         .unwrap_or_default();
     for mut visibility in &mut panels {
@@ -667,12 +686,15 @@ mod tests {
         ] {
             let berth = kind.berth(index, class).unwrap();
             let flank = QuayShip::of(class).unwrap().flank;
-            for part in reaching_parts(kind, index, class).unwrap() {
+            // Two clamps meet the flank, the tube meets the hatch.
+            let hatch = airlocks(class)[0].x.abs();
+            let parts = reaching_parts(kind, index, class).unwrap();
+            for (part, face) in parts.into_iter().zip([flank, flank, hatch]) {
                 let out = reach_transform(&part, 1.0);
                 let near = out.translation.z - out.scale.z / 2.0;
                 let far = out.translation.z + out.scale.z / 2.0;
                 assert!((near - quay.z).abs() < 1e-3, "{class:?} {near}");
-                assert!((far - (berth.rest.z - flank + 0.2)).abs() < 1e-3);
+                assert!((far - (berth.rest.z - face + 0.2)).abs() < 1e-3);
             }
         }
     }

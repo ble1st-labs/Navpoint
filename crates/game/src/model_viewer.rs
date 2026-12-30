@@ -1805,9 +1805,9 @@ mod tests {
                 .filter(|entry| entry.category == category)
                 .count()
         };
-        assert_eq!(count(ModelCategory::Ship), 16);
+        assert_eq!(count(ModelCategory::Ship), 17);
         assert_eq!(count(ModelCategory::Weapon), 2);
-        assert_eq!(model_count(), 18 + EXHIBITS.len());
+        assert_eq!(model_count(), 19 + EXHIBITS.len());
     }
 
     #[test]

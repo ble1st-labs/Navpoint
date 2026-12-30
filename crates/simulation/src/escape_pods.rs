@@ -251,6 +251,11 @@ pub(crate) fn command_involves_ejected(world: &World, command: crate::Simulation
             check(command.ship);
         }
         crate::SimulationCommand::SetProductionEnabled { station, .. } => check(station),
+        crate::SimulationCommand::Couple { ship, partner } => {
+            check(ship);
+            check(partner);
+        }
+        crate::SimulationCommand::Uncouple { ship } => check(ship),
     }
     ejected
 }

@@ -27,6 +27,12 @@ LAYOUT = {
         {"at": (30.0, 0.0, -11.0), "out": (1, 0, 0), "size": 2.0},
         {"at": (-30.0, 0.0, -11.0), "out": (-1, 0, 0), "size": 2.0},
     ],
+    "airlocks": [
+        {"at": (30.0, -2.0, 50.0), "out": (1, 0, 0)},
+        {"at": (-30.0, -2.0, 50.0), "out": (-1, 0, 0)},
+        {"at": (30.0, -2.0, 86.0), "out": (1, 0, 0)},
+        {"at": (-30.0, -2.0, 86.0), "out": (-1, 0, 0)},
+    ],
     "turrets": [(-20.0, 12.0, -75.0), (20.0, 12.0, -75.0), (-20.0, DECK, 108.0), (20.0, DECK, 108.0)],
     "projectors": [
         {"at": (0.0, -2.0, -86.0), "facing": (0, 0, -1), "radius": 1.4},
@@ -97,9 +103,9 @@ def build(s):
                           (BAY_Z - 35.0, HALF, LOW, DECK, CHAMFER)])
     deck_hull(s, BAY_Z, HALF, LOW, BAY_TOP, CHAMFER)
     stern = [(BAY_Z + 35.0, HALF, LOW, DECK, CHAMFER), (107.0, HALF, LOW, DECK, CHAMFER),
-             (115.0, 22.0, -14.0, 8.0, 3.0)]
+             (115.0, 27.5, -14.0, 8.0, 3.0)]
     s.loft("EngineBlock", stern)
-    for x in (-13.5, -4.5, 4.5, 13.5):
+    for x in (-22.5, -13.5, -4.5, 4.5, 13.5, 22.5):
         if near:
             s.cyl("MainNozzle", (x, -4.0, 116.4), 3.8, 3.0, "dark", radius_top=2.9)
         s.cyl("MainGlow", (x, -4.0, 118.0), 2.3, 0.3, "engine")
