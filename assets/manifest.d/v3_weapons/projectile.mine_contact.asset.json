@@ -1,0 +1,108 @@
+{
+  "asset_id": "projectile.mine_contact",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.mine_contact.blend",
+    "sha256": "02c6f4a30ce9c6ec6bbf5a4a0d0b6ea4a461a2fd62ee078480ed3bd3d7c21a00"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:mine_contact"
+  ],
+  "ammunition": "mine_contact",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 208,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.05,
+          -1.05,
+          -1.05
+        ],
+        "max": [
+          1.05,
+          1.05,
+          1.05
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 108,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.95,
+          -0.95,
+          -0.95
+        ],
+        "max": [
+          0.95,
+          0.95,
+          0.95
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 84,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.95,
+          -0.95,
+          -0.95
+        ],
+        "max": [
+          0.95,
+          0.95,
+          0.95
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_contact.lod0.glb",
+      "bytes": 33104,
+      "sha256": "cf37a1d949c20b6e840982411471bf653bfba0d14f18afc222051b31b5db81e3"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_contact.lod1.glb",
+      "bytes": 19296,
+      "sha256": "f7dec15f6bae6f9b95e346179e0838d0fb26d76036fbd7eb9608b4a99ffa8af6"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_contact.lod2.glb",
+      "bytes": 15980,
+      "sha256": "903bb632ec6825675e56223ee4cc776ccfd0a283ced0224f22c93f0c4eb60de3"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_contact_collision.glb",
+      "bytes": 1584,
+      "sha256": "32e2936a82c504a47098cf7dca52bb587cb0a5b384328f73607b555974b42ee5"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.mine.png",
+      "sha256": "3a3a99c6c0fdd2bd473ed77fc9f156be3a4ecc8e75051a0a5d010a47c3363fb1",
+      "column": 0
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

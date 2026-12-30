@@ -194,8 +194,23 @@ Waffen werden als eigene Hierarchien mit Mount-, Pivot- und Muzzle-Frames gelief
 | **Heavy Fixed Cannon 1** (`F`) | **Maschinenkanone mit Seiten-Magazin:** dickwandiges Laufprofil auf Rücklauf-Schlitten + olivgrüner Munitionskasten (kein Cyan-Glow) | **Rückstoß-Geschütz:** massiver Verschluss, doppelte Hydraulik-Bremszylinder, Munitionstrommel & eckige Mündungsbremse | **Belagerungs-/Rail-Kanone:** langes geschlossenes Stützbett, gepanzerter Ladeverschluss, Groß-Munitionskassette & Zweikammer-Mündungsbremse |
 | **Mining Beam 1-F** (`F`) | **Kompakter Arbeits-Emitter:** kurzes Industriegehäuse mit Hazard-Orange-Schutzbügel & breiter Sammellinse | **Schneidkopf mit Trümmerschild:** dreiseitiger Staub-/Splitterschutz-Kragen um gestufte Fokus-Optik + Wärmetauscher-Rohre | **Schwerer Dreifach-Kollimator:** massiver Überroll-Schutzrahmen mit drei konvergierenden Fokus-Optiken im Dreieck |
 | **Mining Beam 1-T** (`T`) | **Gelenk-Schwenkkopf:** kompakter Industrie-Drehkranz mit seitlichem Schwenkarm, Schutzbügel & Arbeitsscheinwerfer | **Hydraulik-Joch-Turm:** stabile Bagger-Gabel mit dicken Hub-Zylindern & geschütztem Energie-Schleppkanal | **Schwerer Industrie-Drehkranz-Projektor:** massiver Zahnkranz mit Gegengewicht-Kühlblock, doppelter Gelenkgabel & Schutzbügel |
+| **Autocannon fest** (`F`) | **Kompaktverschluss:** kurzes Gehäuse mit seitlicher Magazintrommel | **Zwillingslauf-Sattel:** zwei Läufe unter quer aufgesetztem Kastenmagazin mit Gurtschächten | **Gepanzerte Revolverkanone:** Laufbündel zwischen zwei großen Trommeln, Motorblock obenauf |
+| **Autocannon Turm** (`T`) | **Offene Pivotlafette:** Säule mit geteiltem Schutzschild und Kastenmagazin | **Facettiertes Geschützhaus:** geschlossener Turm mit Seitentrommeln und Doppellauf | **Barbette:** achteckiger Sockel, Munitions-Heckausleger und Revolverlauf in Panzerblende |
+| **Schwarmraketen** (`M`, drehbar; nur S, M) | **Waben-Kassette:** Kasten mit sechs Mündungen in einer Gabel | **Breite Trommel:** acht Mündungen im Kranz zwischen zwei Wangen | – |
+| **Torpedo** (`M`, drehbar; nur L) | – | – | **Schwere Rohrwiege:** zwei lange Rohre mit Rückgrat in hohen Wangen |
+| **Minenwerfer** (`M`, drehbar) | **Kurze Schienenrutsche:** Zuführung vorn, zwei sichtbare Minen | **Revolvertrommel:** liegende Trommel über einer Heckrutsche | **Doppelrutsche:** Vorratsbunker über zwei Rutschen |
 
 Feste und drehbare Varianten besitzen unterschiedliche Basen, teilen sich aber das gemeinsame Trimsheet-Material.
+
+**Varianten:** Jede Familie hat eine Grundform und drei Varianten (universelle Loadouts §4.3). Der Körper einer Größe bleibt, die Variante tauscht den Aufsatz an Mündung, Rohr oder Dach und färbt ihn: Grundform hellgrau, danach Orange, Blau und Warngelb in der Reihenfolge des Waffenkatalogs. Der Aufsatz unterscheidet sich auch als Silhouette, nicht nur in der Farbe.
+
+**Aufbau der Dateien** (`scripts/blender/v3/build_weapons.py`):
+
+- `asset_id` ist die Waffen-ID der Simulation, `weapon.<gruppe>.<variante>.<s|m|l>`.
+- Türme und Werfer stehen mit dem Ursprung auf dem Deck: `Mount` → `PIVOT_YAW` (Achse `+Y`, voll drehbar) → `PIVOT_PITCH` (Achse `+X`, `0` bis `1 rad`). Kein bewegliches Teil taucht bei voller Erhöhung unter das Deck.
+- Feste Waffen sind auf ihren Hardpoint zentriert und haben nur `Mount` mit einer flachen Grundplatte.
+- `MUZZLE_<asset_id>_<n>` markiert jedes Rohr, Richtung `−Z`; beim Minenwerfer zeigt die Mündung am Heck nach `+Z`.
+- Geschosse, Minen und Täuschkörper heißen `projectile.<Munitions-ID>` (Handelskonzept §3.2), Ursprung in der Mitte, Spitze nach `−Z`. Die Lockmine gleicht dem kleinen Frachtcontainer; nur ein rotes Auge am Heck verrät sie.
 
 ### 4.4 Stationen
 

@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.missile",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.missile.blend",
+    "sha256": "2876e62487480540fb2f8f506dcd87866e7b562a9cd6b7a7ea386dd6fd677d5e"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:missile"
+  ],
+  "ammunition": "missile",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 160,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.4862,
+          -0.4862,
+          -1.5
+        ],
+        "max": [
+          0.4862,
+          0.4862,
+          1.56
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 88,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.4862,
+          -0.4862,
+          -1.5
+        ],
+        "max": [
+          0.4862,
+          0.4862,
+          1.56
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 50,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.4862,
+          -0.4862,
+          -1.5
+        ],
+        "max": [
+          0.4862,
+          0.4862,
+          1.56
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.missile.lod0.glb",
+      "bytes": 26604,
+      "sha256": "3cc5db606fcef27cb43a3fcae8561a9c6a672e187acc4de62c38fed1bd3062c7"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile.lod1.glb",
+      "bytes": 17096,
+      "sha256": "088c45e0a248173ad2d48fc7bbf722246d82b4c95b51fb2ada4e06a25acf9a80"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile.lod2.glb",
+      "bytes": 12340,
+      "sha256": "3f7ac473c412de49e1873b1b1120304a74a55af96a6deb05e4e2f6a06e9ff6f7"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_collision.glb",
+      "bytes": 1564,
+      "sha256": "49afb107659f05d9981986223e4cbfef8987fa84a64b04666552fd0e721ff9e6"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.missile.png",
+      "sha256": "780b10b3ab09d0a47936de62f4e93f1840f34432323b124e6039b6b2206228b1",
+      "column": 0
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

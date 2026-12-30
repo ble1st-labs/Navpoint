@@ -1,0 +1,160 @@
+{
+  "asset_id": "weapon.torpedo.siege.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.torpedo.siege.l.blend",
+    "sha256": "a0d3a07eea53ebee0d0a6465f818ef520e8d330a58bc5d06bd92330d7f84bfce"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.torpedo.siege.l"
+  ],
+  "family": "torpedo",
+  "variant": "siege",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 612,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.96,
+          -0.0,
+          -3.39
+        ],
+        "max": [
+          1.96,
+          3.57,
+          1.75
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 314,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.96,
+          -0.0,
+          -3.39
+        ],
+        "max": [
+          1.96,
+          3.57,
+          1.75
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 122,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.9,
+          0.0,
+          -3.36
+        ],
+        "max": [
+          1.9,
+          3.5,
+          1.75
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.torpedo.siege.l.lod0.glb",
+      "bytes": 90996,
+      "sha256": "df16204748aca1e99db627c882b5b9ad42f1aa8bfa8d4bf41cbfdb0fd6091415"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.torpedo.siege.l.lod1.glb",
+      "bytes": 49860,
+      "sha256": "e4c1858b78ee6428cc46763635bbea324e67e16dd9be454304ac0b5adf26dc40"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.torpedo.siege.l.lod2.glb",
+      "bytes": 23328,
+      "sha256": "cca58205433c53542780ecca6d5c99e55d116e85421a972eebbe80d9e1ef5282"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.torpedo.siege.l_collision.glb",
+      "bytes": 1552,
+      "sha256": "c0da8483b6869767e8a58278a6572ab0f3c93bee997c1be98c1671e2b3f4c4fc"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.torpedo.l.png",
+      "sha256": "e5510a8056f672cbb43c7ebf236ef567d65fc129fb1426cbde2e68108cf63368",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "launcher",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        2.35,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.torpedo.siege.l_0",
+      "position": [
+        0.0,
+        2.35,
+        -3.35
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

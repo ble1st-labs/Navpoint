@@ -1,0 +1,137 @@
+{
+  "asset_id": "weapon.mining_beam.base.s",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.mining_beam.base.s.blend",
+    "sha256": "2cea5b3ab341a965399f130c9421d11e34b2092e6d700df1a161fd9a4f7ca9f5"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.mining_beam.base.s"
+  ],
+  "family": "mining_beam",
+  "variant": "base",
+  "size": "s",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 264,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -0.84,
+          -0.66,
+          -1.22
+        ],
+        "max": [
+          0.84,
+          0.66,
+          1.25
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 160,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -0.74,
+          -0.66,
+          -1.22
+        ],
+        "max": [
+          0.74,
+          0.66,
+          1.25
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 98,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.74,
+          -0.66,
+          -1.22
+        ],
+        "max": [
+          0.74,
+          0.42,
+          1.25
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.mining_beam.base.s.lod0.glb",
+      "bytes": 41496,
+      "sha256": "7153e73e6bdd8b0af7ecf3ffc1154b7e73ebaf8958795db1828c55735c0c9bdb"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.mining_beam.base.s.lod1.glb",
+      "bytes": 28568,
+      "sha256": "57fa7d76ab6419d89d91a82b80f289a1db53c476b3c6e2992dcc997d42968ffe"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.mining_beam.base.s.lod2.glb",
+      "bytes": 19084,
+      "sha256": "d843cbe554007cce8ac9ab6a3fbbefdc4a554cbe3e288db93f702c8de8ee7a5d"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.mining_beam.base.s_collision.glb",
+      "bytes": 1572,
+      "sha256": "ed5014c709bfd30a187b65f0fbc8584596f4477ad967e03466267fe9bd487a22"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.mining_beam.s.png",
+      "sha256": "bf77c1e450e82340ccb99d7bea29212514916604631b64cde131a9c5a7ab325f",
+      "column": 0
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "fixed",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.mining_beam.base.s_0",
+      "position": [
+        0.0,
+        0.0,
+        -1.045
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

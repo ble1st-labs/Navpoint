@@ -1,29 +1,71 @@
-//! Attaches released turret GLB models (`assets/runtime/reference/`) onto
-//! matching `HardpointView` mounts, replacing the code-built cuboids once
-//! loaded.  Modules without a released model keep their cuboid.
+//! Attaches the released weapon GLB models (`assets/runtime/weapons/`) onto
+//! the `HardpointView` mounts, replacing the code-built cuboids once loaded.
+//! Utility modules such as the mining laser keep their cuboid.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
+use std::sync::LazyLock;
 
 use bevy::{asset::AssetServer, prelude::*};
+use navpoint_simulation::{
+    MODULE_DEFINITIONS, ModuleSize, WEAPON_DEFINITIONS, WeaponDefinition, WeaponFamily,
+};
 
 use crate::hardpoint_view::HardpointView;
 
-/// Map a simulation hardpoint + `ModuleDefinition::id` to its released
-/// runtime GLB path relative to `assets/runtime`.
-pub(crate) fn weapon_glb_for_hardpoint(
-    hardpoint_id: &str,
-    module_id: &str,
-) -> Option<&'static str> {
-    if (hardpoint_id.starts_with("miner_turret_") || hardpoint_id.starts_with("hauler_"))
-        && module_id == "turret_pulse_module"
-    {
-        return Some("reference/weapon.turret_pulse_1.m.lod0.glb");
+/// The asset ID of a weapon's model.  The four hand-written pulse weapons are
+/// the base forms of the two pulse groups.
+pub(crate) fn weapon_asset_id(weapon: &WeaponDefinition) -> String {
+    let size = match weapon.size {
+        ModuleSize::Small => "s",
+        ModuleSize::Medium => "m",
+        ModuleSize::Large => "l",
+    };
+    if weapon.id.starts_with("weapon.") {
+        return weapon.id.to_string();
     }
-    match module_id {
-        "turret_pulse_module" | "station_defense" => Some("reference/turret_pulse.lod0.glb"),
-        _ => None,
-    }
+    let group = if weapon.rotating {
+        "pulse_turret"
+    } else {
+        "pulse_laser"
+    };
+    format!("weapon.{group}.base.{size}")
 }
+
+/// LOD0 path of every weapon model by weapon ID, relative to `assets/runtime`.
+static WEAPON_GLBS: LazyLock<BTreeMap<&'static str, &'static str>> = LazyLock::new(|| {
+    WEAPON_DEFINITIONS
+        .iter()
+        .map(|weapon| {
+            let path = format!("weapons/{}.lod0.glb", weapon_asset_id(weapon));
+            (weapon.id, &*path.leak())
+        })
+        .collect()
+});
+
+pub(crate) fn weapon_glb(weapon_id: &str) -> Option<&'static str> {
+    WEAPON_GLBS.get(weapon_id).copied()
+}
+
+/// The model of the weapon which the module `module_id` carries.
+pub(crate) fn weapon_glb_for_module(module_id: &str) -> Option<&'static str> {
+    let module = MODULE_DEFINITIONS
+        .iter()
+        .find(|module| module.id == module_id)?;
+    weapon_glb(module.weapon?.id)
+}
+
+fn is_mine_layer(module_id: &str) -> bool {
+    MODULE_DEFINITIONS.iter().any(|module| {
+        module.id == module_id
+            && module
+                .weapon
+                .is_some_and(|weapon| weapon.family == WeaponFamily::MineLayer)
+    })
+}
+
+/// The `MUZZLE_*` nodes of the model on a `HardpointView::module_mesh`.
+#[derive(Component, Debug, Clone)]
+pub(crate) struct MuzzleNodes(pub(crate) Vec<Entity>);
 
 /// Marks a spawned weapon GLB child entity attached to a `HardpointView`'s
 /// module/pivot entity.
@@ -68,7 +110,47 @@ pub(crate) fn turret_yaw_pitch(aim: Vec3) -> (f32, f32) {
     (yaw, pitch)
 }
 
-fn find_named_descendant(
+pub(crate) fn find_muzzles(
+    children_query: &Query<&Children>,
+    names: &Query<&Name>,
+    root: Entity,
+    found: &mut Vec<Entity>,
+) {
+    let Ok(children) = children_query.get(root) else {
+        return;
+    };
+    for child in children.iter() {
+        if names
+            .get(child)
+            .is_ok_and(|name| name.as_str().starts_with("MUZZLE_"))
+        {
+            found.push(child);
+        }
+        find_muzzles(children_query, names, child, found);
+    }
+}
+
+/// Remember where the barrels of an attached model end, once its scene exists.
+pub(crate) fn sync_muzzle_nodes(
+    mut commands: Commands,
+    views: Query<&HardpointView>,
+    attached: Query<(), (With<WeaponGltfAttached>, Without<MuzzleNodes>)>,
+    children_query: Query<&Children>,
+    names: Query<&Name>,
+) {
+    for view in &views {
+        if !attached.contains(view.module_mesh) {
+            continue;
+        }
+        let mut found = Vec::new();
+        find_muzzles(&children_query, &names, view.module_mesh, &mut found);
+        if !found.is_empty() {
+            commands.entity(view.module_mesh).insert(MuzzleNodes(found));
+        }
+    }
+}
+
+pub(crate) fn find_named_descendant(
     children_query: &Query<&Children>,
     names: &Query<&Name>,
     root: Entity,
@@ -142,7 +224,12 @@ pub(crate) fn sync_articulated_turrets(
         };
         let mount_local_aim =
             navpoint_simulation::ship_to_hardpoint_direction(aim, view.definition);
-        let (yaw, raw_pitch) = turret_yaw_pitch(mount_local_aim);
+        // A mine layer drops astern from its rest position.
+        let (yaw, raw_pitch) = if view.module_definition_id.is_some_and(is_mine_layer) {
+            (0.0, 0.0)
+        } else {
+            turret_yaw_pitch(mount_local_aim)
+        };
         // Never allow a turret barrel to depress below its own deck or hull wall.
         let pitch = clamp_dorsal_turret_pitch(raw_pitch);
         let yaw_rot = Quat::from_rotation_y(yaw);
@@ -187,7 +274,7 @@ pub(crate) fn sync_weapon_models(world: &mut World) {
             .iter(world)
             .filter_map(|view| {
                 let module_id = view.module_definition_id?;
-                let asset_path = weapon_glb_for_hardpoint(view.definition.id, module_id)?;
+                let asset_path = weapon_glb_for_module(module_id)?;
                 Some((view.module_mesh, module_id, asset_path))
             })
             .collect::<Vec<_>>()
@@ -320,6 +407,7 @@ pub(crate) fn sync_weapon_models(world: &mut World) {
                 Mesh3d,
                 MeshMaterial3d<StandardMaterial>,
                 ArticulatedTurretPivots,
+                MuzzleNodes,
             )>();
             mesh_entity.insert(WeaponGltfAttached(module_id));
         }
@@ -390,33 +478,31 @@ mod tests {
     }
 
     #[test]
-    fn weapon_asset_paths_point_to_released_runtime_glbs() {
-        for (hardpoint_id, module_id) in [
-            ("standard_rotating_turret", "turret_pulse_module"),
-            ("miner_turret_0", "turret_pulse_module"),
-            ("station_defense", "station_defense"),
-        ] {
-            let rel = weapon_glb_for_hardpoint(hardpoint_id, module_id).expect("mapped GLB path");
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join("../../assets/runtime")
-                .join(rel);
+    fn every_weapon_has_a_released_model() {
+        let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        for module in MODULE_DEFINITIONS {
+            let Some(weapon) = module.weapon else {
+                assert_eq!(weapon_glb_for_module(module.id), None, "{}", module.id);
+                continue;
+            };
+            let rel = weapon_glb_for_module(module.id).expect("mapped GLB path");
+            let path = runtime.join(rel);
             let bytes = std::fs::read(&path).unwrap_or_else(|error| {
-                panic!("missing released weapon asset {}: {error}", path.display())
+                panic!(
+                    "{}: missing released weapon asset {}: {error}",
+                    weapon.id,
+                    path.display()
+                )
             });
-            assert_eq!(
-                &bytes[0..4],
-                b"glTF",
-                "not a binary glTF: {}",
-                path.display()
-            );
+            assert_eq!(&bytes[0..4], b"glTF", "{}", path.display());
         }
-        // No released model: the code-built weapon stays.
-        for (hardpoint_id, module_id) in [
-            ("miner_utility_0", "mining_laser"),
-            ("scout_fixed_forward", "scout_fixed_pulse_module"),
-            ("standard_fixed_forward", "fixed_pulse_module"),
-        ] {
-            assert_eq!(weapon_glb_for_hardpoint(hardpoint_id, module_id), None);
-        }
+        assert_eq!(
+            weapon_glb("fixed_pulse"),
+            Some("weapons/weapon.pulse_laser.base.s.lod0.glb")
+        );
+        assert_eq!(
+            weapon_glb("turret_pulse_l"),
+            Some("weapons/weapon.pulse_turret.base.l.lod0.glb")
+        );
     }
 }

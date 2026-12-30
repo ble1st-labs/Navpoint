@@ -281,49 +281,59 @@ fn miner_dual_turrets_never_shoot_through_own_bridge_while_clear_turret_fires() 
 }
 
 #[test]
-fn standard_dorsal_turret_is_blocked_by_own_stern_fins_and_bridge_but_clear_above() {
-    let turret_def = &STANDARD_HARDPOINTS[2]; // (0, 1.55, 6.0)
+fn scout_and_standard_turrets_fire_flat_ahead_and_abeam() {
     let owner = Entity::from_bits(10);
     let target = Entity::from_bits(11);
-
-    let make_ctx = |target_pos: Vec3| WeaponContext {
-        source: WeaponSource::Ship,
-        owner,
-        hardpoint_index: 2,
-        owner_position: Vec3::ZERO,
-        heading: Heading::new(0.0, 0.0),
-        definition: turret_def,
-        weapon: &TURRET_PULSE_WEAPON,
-        module_active: true,
-        owner_docked: false,
-        target_position: Some(target_pos),
-        target_damageable: true,
-        self_occlusion_boxes: STANDARD_SHIP_CLASS.self_occlusion_boxes,
-        fixed_delta_seconds: FIXED_DELTA_SECONDS,
-    };
-
-    // Aiming right through the starboard stern fin (X=4.3, Y=2.4, Z=12.4) -> blocked!
-    let through_fin = Vec3::new(43.0, 10.0, 70.0);
-    let mut state = HardpointInstance::new(2, turret_def);
-    state.enabled = true;
-    state.triggered = true;
-    state.target = Some(target);
-    state.ammo = TURRET_PULSE_WEAPON.ammo_capacity;
-    state.charge = TURRET_PULSE_WEAPON.required_charge_energy();
-    state.aim_direction = (through_fin - turret_def.local_position).normalize();
-    assert_eq!(
-        solve_weapon(&mut state, &make_ctx(through_fin)).blocked,
-        Some(FireBlockReason::SelfOccluded)
-    );
-
-    // Aiming forward-elevated over the bridge crest -> clear shot!
-    let over_bridge = Vec3::new(0.0, 30.0, -94.0);
-    state.aim_direction = (over_bridge - turret_def.local_position).normalize();
-    assert!(
-        solve_weapon(&mut state, &make_ctx(over_bridge))
-            .shot
-            .is_some()
-    );
+    for (class, hardpoints, index) in [
+        (&SCOUT_SHIP_CLASS, SCOUT_HARDPOINTS, 1),
+        (&STANDARD_SHIP_CLASS, STANDARD_HARDPOINTS, 2),
+    ] {
+        let definition = &hardpoints[index];
+        let mount = definition.local_position;
+        for weapon in [&TURRET_PULSE_WEAPON, &TURRET_PULSE_M_WEAPON] {
+            // Level with the mount: ahead, to port, to starboard and astern
+            // past the side.
+            for offset in [
+                Vec3::new(0.0, 0.0, -150.0),
+                Vec3::new(-150.0, 0.0, 0.0),
+                Vec3::new(150.0, 0.0, 0.0),
+                Vec3::new(-110.0, 0.0, -110.0),
+                Vec3::new(110.0, 0.0, 110.0),
+            ] {
+                let point = mount + offset;
+                let mut state = HardpointInstance::new(index, definition);
+                state.enabled = true;
+                state.triggered = true;
+                state.target = Some(target);
+                state.ammo = weapon.ammo_capacity;
+                state.charge = weapon.required_charge_energy();
+                state.aim_direction = offset.normalize();
+                let context = WeaponContext {
+                    source: WeaponSource::Ship,
+                    owner,
+                    hardpoint_index: index,
+                    owner_position: Vec3::ZERO,
+                    heading: Heading::new(0.0, 0.0),
+                    definition,
+                    weapon,
+                    module_active: true,
+                    owner_docked: false,
+                    target_position: Some(point),
+                    target_damageable: true,
+                    self_occlusion_boxes: class.self_occlusion_boxes,
+                    fixed_delta_seconds: FIXED_DELTA_SECONDS,
+                };
+                let result = solve_weapon(&mut state, &context);
+                assert!(
+                    result.shot.is_some(),
+                    "{:?} {} towards {offset}: {:?}",
+                    class.id,
+                    weapon.id,
+                    result.blocked
+                );
+            }
+        }
+    }
 }
 
 #[test]

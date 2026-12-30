@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.torpedo_light",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.torpedo_light.blend",
+    "sha256": "39cb0d6d5c5d780ce44f4c30c2cca84887a5a2109ad0b24b7b2a8bd8da2902bd"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:torpedo_light"
+  ],
+  "ammunition": "torpedo_light",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 160,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.6732,
+          -0.6732,
+          -2.2
+        ],
+        "max": [
+          0.6732,
+          0.6732,
+          2.26
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 112,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.6732,
+          -0.6732,
+          -2.2
+        ],
+        "max": [
+          0.6732,
+          0.6732,
+          2.26
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 62,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.6732,
+          -0.6732,
+          -2.2
+        ],
+        "max": [
+          0.6732,
+          0.6732,
+          2.26
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo_light.lod0.glb",
+      "bytes": 26636,
+      "sha256": "8b635d076dc6317d5601b66fcddd07931d07fd61d7b7fb0edeb262f384eb49e7"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo_light.lod1.glb",
+      "bytes": 20440,
+      "sha256": "5f07e552ca029221f2e81febc3f3b39c09b07590c870f5c4355f1b162ebb9cbd"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo_light.lod2.glb",
+      "bytes": 14032,
+      "sha256": "0635e4a142d4653de53d25af04328704a35b851fb79568114dc053cfbffc960f"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo_light_collision.glb",
+      "bytes": 1584,
+      "sha256": "010908a45dec4af6c2ee4b041e359b1c8761225ae26e86002339bd4868941e75"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.torpedo.png",
+      "sha256": "6157a8f811c67e2d0952b09ec8fc15a6b37846f547a35a6385afe44ce2ee286d",
+      "column": 3
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

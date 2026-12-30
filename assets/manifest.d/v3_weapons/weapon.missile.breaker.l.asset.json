@@ -1,0 +1,206 @@
+{
+  "asset_id": "weapon.missile.breaker.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.missile.breaker.l.blend",
+    "sha256": "6919f7bf9deb9d3b9352b9953e079bfc9e41bfba51d1b84a0b04e4f093836795"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.missile.breaker.l"
+  ],
+  "family": "missile",
+  "variant": "breaker",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 852,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.09,
+          -0.0,
+          -1.79
+        ],
+        "max": [
+          2.09,
+          4.55,
+          1.87
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 350,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.04,
+          -0.0,
+          -1.78
+        ],
+        "max": [
+          2.04,
+          4.55,
+          1.85
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 146,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.04,
+          0.0,
+          -1.78
+        ],
+        "max": [
+          2.04,
+          4.355,
+          1.85
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.missile.breaker.l.lod0.glb",
+      "bytes": 122456,
+      "sha256": "e583bbf2dd75fda6092d8260b8e86fe8df41899780bd6e2fc63186c71a735b24"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.missile.breaker.l.lod1.glb",
+      "bytes": 55412,
+      "sha256": "d1bc22044bbcb2058f9bfade0da389a5b1a30632c8aca6945907d87ea1ef7b2c"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.missile.breaker.l.lod2.glb",
+      "bytes": 27304,
+      "sha256": "50f12e0eed89ba473a16ea5a252d97db8e74a549f61c09832e9a864609411349"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.missile.breaker.l_collision.glb",
+      "bytes": 1568,
+      "sha256": "90d62b900cc1fcf2b4c1ea655023ab65d858fd30b3ad9a7e45a3b9ede5c28e2f"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.missile.l.png",
+      "sha256": "7a72b80c94b60cac2d98442a63e415ace092c59f1dbb7183f8c69aa4d7565161",
+      "column": 2
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "launcher",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        2.4,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.missile.breaker.l_0",
+      "position": [
+        -1.6,
+        2.7,
+        -1.78
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.breaker.l_1",
+      "position": [
+        -1.0,
+        2.7,
+        -1.78
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.breaker.l_2",
+      "position": [
+        -1.3,
+        2.07,
+        -1.78
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.breaker.l_3",
+      "position": [
+        1.0,
+        2.7,
+        -1.78
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.breaker.l_4",
+      "position": [
+        1.6,
+        2.7,
+        -1.78
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.breaker.l_5",
+      "position": [
+        1.3,
+        2.07,
+        -1.78
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

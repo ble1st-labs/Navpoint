@@ -1,0 +1,223 @@
+{
+  "asset_id": "weapon.swarm.area.m",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.swarm.area.m.blend",
+    "sha256": "1c4042e01b07c14734b2499982facaf2d1a26ba7c55298883be9f3748810b96e"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.swarm.area.m"
+  ],
+  "family": "swarm",
+  "variant": "area",
+  "size": "m",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 812,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.36,
+          -0.0,
+          -1.404
+        ],
+        "max": [
+          1.36,
+          3.19,
+          1.3
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 320,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.3,
+          -0.0,
+          -1.404
+        ],
+        "max": [
+          1.3,
+          3.19,
+          1.3
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 144,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.29,
+          0.0,
+          -1.404
+        ],
+        "max": [
+          1.29,
+          2.85,
+          1.17
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.swarm.area.m.lod0.glb",
+      "bytes": 119468,
+      "sha256": "6a8ef4bded5edc30d6612f658889c1900b2e66b8138152bc59fe327791029659"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.swarm.area.m.lod1.glb",
+      "bytes": 51552,
+      "sha256": "f2d05933a8b7baaf595aa4d72254ce728115b02a5d4f70e14b19d18717ebc421"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.swarm.area.m.lod2.glb",
+      "bytes": 27232,
+      "sha256": "f1a410a7ed5ce752c82a175f58dd366050a8986246115f0234ee5b971fce97b1"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.swarm.area.m_collision.glb",
+      "bytes": 1564,
+      "sha256": "d52fd247ff25da5c46832b11ab6d828b829851857b52a1833ea47f0022ce07cd"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.swarm.m.png",
+      "sha256": "5df496b0b1540df4c5a86a848d2acb8f959069c5293cac7f326df482dca02241",
+      "column": 2
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "launcher",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        1.95,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.swarm.area.m_0",
+      "position": [
+        0.0,
+        1.95,
+        -1.404
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.m_1",
+      "position": [
+        0.0,
+        2.57,
+        -1.404
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.m_2",
+      "position": [
+        -0.4847,
+        2.3366,
+        -1.404
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.m_3",
+      "position": [
+        -0.6045,
+        1.812,
+        -1.404
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.m_4",
+      "position": [
+        -0.269,
+        1.3914,
+        -1.404
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.m_5",
+      "position": [
+        0.269,
+        1.3914,
+        -1.404
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.m_6",
+      "position": [
+        0.6045,
+        1.812,
+        -1.404
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.m_7",
+      "position": [
+        0.4847,
+        2.3366,
+        -1.404
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

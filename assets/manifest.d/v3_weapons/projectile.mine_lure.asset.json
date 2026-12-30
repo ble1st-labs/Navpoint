@@ -1,0 +1,108 @@
+{
+  "asset_id": "projectile.mine_lure",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.mine_lure.blend",
+    "sha256": "97dd5cd611d33c9a73769981b7b4ee5847fdd573ece418d6b56bdac6a924b382"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:mine_lure"
+  ],
+  "ammunition": "mine_lure",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 108,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.04,
+          -1.84,
+          -4.0
+        ],
+        "max": [
+          2.04,
+          1.87,
+          4.06
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 108,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.04,
+          -1.84,
+          -4.0
+        ],
+        "max": [
+          2.04,
+          1.87,
+          4.06
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 12,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.75,
+          -1.4,
+          -4.0
+        ],
+        "max": [
+          1.75,
+          1.4,
+          4.0
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_lure.lod0.glb",
+      "bytes": 19280,
+      "sha256": "cc0c483a165cf887c53b5866ce63586b6fab5dd7cfd0692ffebb29c7aee87aea"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_lure.lod1.glb",
+      "bytes": 19280,
+      "sha256": "a7bcfaebd5f9a4c0dfc183887510c37a713771e58cc3da95fb1030cbb24cc8bd"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_lure.lod2.glb",
+      "bytes": 5968,
+      "sha256": "5552dfcd20ccf26cf68f4beaf2ac20c78a1461ab1c344620c3e9128c06c0225b"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_lure_collision.glb",
+      "bytes": 1580,
+      "sha256": "a83417c3790f987894a08109475bf1d43302e1c18ebf3351d63811f162b8d153"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.mine.png",
+      "sha256": "3a3a99c6c0fdd2bd473ed77fc9f156be3a4ecc8e75051a0a5d010a47c3363fb1",
+      "column": 2
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

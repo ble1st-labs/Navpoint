@@ -1501,16 +1501,16 @@ pub static MINER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
 pub static LARGE_ONLY: &[ModuleSize] = &[ModuleSize::Large];
 
 pub static STANDARD_SELF_OCCLUSION: &[LocalAabb] = &[
-    // Core fuselage below dorsal turret deck (Y <= 1.35)
+    // Core fuselage below the dorsal turret deck
     LocalAabb::new(Vec3::new(-5.2, -1.2, -13.5), Vec3::new(5.2, 1.35, 15.5)),
-    // Integrated forward command bridge crest ahead of dorsal turret
-    LocalAabb::new(Vec3::new(-3.2, 1.0, -7.8), Vec3::new(3.2, 2.55, -0.4)),
+    // Canopy and hood on the foredeck, ahead of the dorsal turret
+    LocalAabb::new(Vec3::new(-2.3, 1.8, -11.2), Vec3::new(2.3, 4.15, -1.6)),
     // Swept wings (leaving wingtip F1 at X=13.5 clear forward)
     LocalAabb::new(Vec3::new(-12.6, -0.55, -2.5), Vec3::new(-4.5, 0.55, 10.5)),
     LocalAabb::new(Vec3::new(4.5, -0.55, -2.5), Vec3::new(12.6, 0.55, 10.5)),
-    // Twin stern stabilizer fins
-    LocalAabb::new(Vec3::new(-4.9, 1.0, 9.5), Vec3::new(-3.8, 3.65, 15.3)),
-    LocalAabb::new(Vec3::new(3.8, 1.0, 9.5), Vec3::new(4.9, 3.65, 15.3)),
+    // Stern fins on the two engine pods
+    LocalAabb::new(Vec3::new(-11.0, 1.2, 9.0), Vec3::new(-10.6, 3.6, 14.4)),
+    LocalAabb::new(Vec3::new(10.6, 1.2, 9.0), Vec3::new(11.0, 3.6, 14.4)),
 ];
 
 pub static SCOUT_SELF_OCCLUSION: &[LocalAabb] = &[
@@ -1601,7 +1601,8 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "standard_rotating_turret",
         hardpoint_type: HardpointType::RotatingTurret,
-        local_position: Vec3::new(0.0, 1.55, 6.0),
+        // On the deck of the model (ship_layout_data, turret socket 0).
+        local_position: Vec3::new(0.0, 3.0, 1.4),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
         accepted_module_types: WEAPON_OR_DEFENSE_TYPES,

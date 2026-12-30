@@ -1,0 +1,160 @@
+{
+  "asset_id": "weapon.autocannon_turret.storm.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.autocannon_turret.storm.l.blend",
+    "sha256": "b3dbb4ad891608fae68b9202f76f02dba6ac8800d484665139b9b79dd2523e20"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.autocannon_turret.storm.l"
+  ],
+  "family": "autocannon_turret",
+  "variant": "storm",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 580,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.75,
+          -0.0,
+          -3.122
+        ],
+        "max": [
+          1.75,
+          3.0663,
+          2.2
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 344,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.75,
+          -0.0,
+          -3.122
+        ],
+        "max": [
+          1.75,
+          2.68,
+          2.2
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 96,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.575,
+          0.0,
+          -3.122
+        ],
+        "max": [
+          1.575,
+          2.6,
+          2.2
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon_turret.storm.l.lod0.glb",
+      "bytes": 86620,
+      "sha256": "782ae98084c79be48b1cfbdf2fcb0c3830397b1934383b954d40212ca33629a1"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon_turret.storm.l.lod1.glb",
+      "bytes": 54040,
+      "sha256": "65add81404ceab1bf8d29b9c6d05281130b0f38850911b9eea2a70206e1f0123"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon_turret.storm.l.lod2.glb",
+      "bytes": 19820,
+      "sha256": "4e4afb30ab32c8dae8f9829ce6a7ad072137a5818feeeb3fd5d8968a2d1c62a2"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon_turret.storm.l_collision.glb",
+      "bytes": 1544,
+      "sha256": "ddc96a174fa832babe3be7beec22d388233a3b74275b781f91560434bba93c8d"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.autocannon_turret.l.png",
+      "sha256": "c96a53b535da72f6f4263f6a5bab14ae71011fc746157c9c814a97b30a21ac7a",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "turret",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        1.95,
+        -0.4
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.autocannon_turret.storm.l_0",
+      "position": [
+        0.0,
+        1.95,
+        -3.122
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

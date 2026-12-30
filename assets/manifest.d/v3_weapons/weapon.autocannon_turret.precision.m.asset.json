@@ -1,0 +1,169 @@
+{
+  "asset_id": "weapon.autocannon_turret.precision.m",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.autocannon_turret.precision.m.blend",
+    "sha256": "959c64c5074ed5bf6a311bd46a8b4522a5fac4106c703beb5acabbc4d1221a09"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.autocannon_turret.precision.m"
+  ],
+  "family": "autocannon_turret",
+  "variant": "precision",
+  "size": "m",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 584,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.646,
+          -0.0,
+          -3.975
+        ],
+        "max": [
+          1.646,
+          2.16,
+          1.35
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 344,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.6044,
+          -0.0,
+          -3.975
+        ],
+        "max": [
+          1.6044,
+          2.16,
+          1.35
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 144,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.594,
+          0.0,
+          -3.975
+        ],
+        "max": [
+          1.594,
+          1.7648,
+          1.35
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon_turret.precision.m.lod0.glb",
+      "bytes": 87352,
+      "sha256": "77d8c9be2af6f680184fe97ffe1c198d6e1403ffdef5bb2a6d6cef561ed8e4b1"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon_turret.precision.m.lod1.glb",
+      "bytes": 54220,
+      "sha256": "854a03179cc0d7205eb5eade7fcd0c4b8267555c51f2a090b029333fd0d9f74b"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon_turret.precision.m.lod2.glb",
+      "bytes": 26584,
+      "sha256": "81718cfe4d18e965667ba47720e8971da52afc1b1d0d86a265c31a7c95e2f836"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon_turret.precision.m_collision.glb",
+      "bytes": 1580,
+      "sha256": "c9b8a6c6163cb00741c9f2d6dd1f46704ebd12aca0e693e23bee0926a9806906"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.autocannon_turret.m.png",
+      "sha256": "1e675a1c673168b7a83ea46a2e6bd8f45986ef6aa7864ee3a729927d55a0d4b5",
+      "column": 2
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "turret",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        1.3,
+        -0.7
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.autocannon_turret.precision.m_0",
+      "position": [
+        -0.34,
+        1.3,
+        -3.975
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.autocannon_turret.precision.m_1",
+      "position": [
+        0.34,
+        1.3,
+        -3.975
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ use common::{paths, registered_world};
 /// weapon catalog a fresh one had
 /// `ad33f28552daad93610bbbfe731edb89589fce7f411f8e54d4ac0cddcf2f0dad`.
 const CONTENT_HASH_WITHOUT_SHIP_STATS: &str =
-    "61385d7301a007a1961e2778f56274e3bbe3d09ca5be3d8999b75dc243785def";
+    "8c22f1d10a876734f4b2074471193e0576406f4d88f195f12f46569b9e76722c";
 
 type Row = (String, String, String, Option<String>, f32, f32, f32);
 

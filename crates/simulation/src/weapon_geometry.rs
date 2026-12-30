@@ -7,7 +7,9 @@
 
 use bevy_math::Vec3;
 
-use crate::definitions::{FiringArc, LocalAabb, direction_from_local_yaw_pitch, local_yaw_pitch};
+use crate::definitions::{
+    FiringArc, HardpointDefinition, LocalAabb, direction_from_local_yaw_pitch, local_yaw_pitch,
+};
 
 /// Small clearance margin along a firing ray before checking own-ship
 /// occlusion so a flush-mounted turret base never falsely occludes itself.
@@ -62,6 +64,19 @@ pub fn ray_intersects_local_aabb(
         }
     }
     t_max > SELF_OCCLUSION_MIN_T && t_min <= t_max
+}
+
+/// Height of a ship turret's barrel above the deck it is mounted on.
+pub const SHIP_TURRET_BARREL_HEIGHT: f32 = 1.5;
+
+/// Where the own-ship occlusion ray of a mount starts.  A turret looks over its
+/// deck from the height of its barrel; a fixed weapon from its mount.
+pub fn occlusion_origin_local(definition: &HardpointDefinition) -> Vec3 {
+    if definition.is_rotating() {
+        definition.local_position + definition.local_up * SHIP_TURRET_BARREL_HEIGHT
+    } else {
+        definition.local_position
+    }
 }
 
 /// Returns `true` when a ship-local firing ray from `muzzle_local` along

@@ -20,7 +20,9 @@ Steuerung über Touch-UI oder Hardware-Tastatur:
 - **Joystick horizontal / A/D:** Gier und Kurskorrektur
 - **Joystick vertikal / R/F:** Nick und Höhenkurs
 - **DOCKEN / UNDOCKEN oder E:** nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen
-- **FIRE / Space:** besetzte Spielerwaffen scharf schalten oder sicher disarmen
+- **FIRE / Space:** Abzug für feste Waffen, Werfer, Minenleger und Bergbaustrahlen; Türme und Punktverteidigung arbeiten selbst
+- **TUR / Q:** Turmmodus durchschalten (Verteidigen, Mein Ziel, Feuer frei, Aus)
+- **1 bis 6 (angedockt):** Fassung, Waffe, Variante und Größe wählen, montieren, abbauen ([docs/m2.md](docs/m2.md))
 - **TARGET / T:** manuell zwischen NPCs und Stationen als explizites Ziel wechseln; ausgejectete Kapseln werden übersprungen
 - **EJECT / X oder EJECT X:** beim ausgewählten NPC die Prototyp-Kapsel-Ejection auslösen
 - **ARCS / G:** individuelle Hardpoint-Arcs ein- oder ausblenden
@@ -40,9 +42,10 @@ Die App blendet Rumpf und Hardpoints sofort aus; die Kapsel-GLBs bleiben sichtba
 
 Beim Anwendungsstart öffnet jetzt zunächst das **Hauptmenü**, nicht sofort der Sektor. **Start** initialisiert den vorhandenen M2-Sektor beim ersten Aufruf und pausiert ihn beim Verlassen, ohne ihn zurückzusetzen. **Einstellungen** öffnet dasselbe Einstellungsfenster wie im Sektor; der deaktivierte Platzhalter kennzeichnet einen späteren Bereich.
 
-**Modellviewer** zeigt nur freigegebene GLB-Modelle: die Katalogschiffe und -türme mit Modell sowie Stationen, Kapseln, Container, Drohnen und Bauteile. `Concept` kennzeichnet Modelle ohne installierbare Module oder neue Spielmechanik.
+**Modellviewer** zeigt nur freigegebene GLB-Modelle: die Katalogschiffe und -türme mit Modell sowie Stationen, Kapseln, Container, Drohnen, Bauteile, alle Waffen und ihre Geschosse. `Concept` kennzeichnet Modelle ohne installierbare Module oder neue Spielmechanik.
 
 - **< / > an den Bildschirmrändern:** vorheriges/nächstes Modell, jeweils mit Wrap am Katalogende
+- **<< / >> oder Bild auf/ab:** zur vorigen oder nächsten Gruppe (zum Beispiel je Waffenfamilie)
 - **Maus oder Touch ziehen:** Orbit um den fixierten Weltursprung
 - **Pinch, +/- Buttons oder Tastatur +/-:** Zoom
 - **WASD oder Pfeiltasten:** Orbit über die Tastatur

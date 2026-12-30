@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.mine_proximity",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.mine_proximity.blend",
+    "sha256": "48a7da1f6bca6906f827fa621921800a939468c3efd7bcb5de835d966287cb7b"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:mine_proximity"
+  ],
+  "ammunition": "mine_proximity",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 196,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.3,
+          -0.42,
+          -1.3
+        ],
+        "max": [
+          1.3,
+          0.56,
+          1.3
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 136,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.3,
+          -0.42,
+          -1.3
+        ],
+        "max": [
+          1.3,
+          0.56,
+          1.3
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 48,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.9,
+          -0.2,
+          -0.9
+        ],
+        "max": [
+          0.9,
+          0.56,
+          0.9
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_proximity.lod0.glb",
+      "bytes": 31904,
+      "sha256": "a1cf3e6266bfde1009248c34299eaba0000cb661a87486869899b13148d46bda"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_proximity.lod1.glb",
+      "bytes": 23764,
+      "sha256": "cd4fcd02cc364090c500b5e0b597ffbeb37d71d5586135ecfa4b12c643889b99"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_proximity.lod2.glb",
+      "bytes": 11760,
+      "sha256": "510692038ef9f578860d2000262caef67642f886a68b169f11f180c35fb6eee0"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_proximity_collision.glb",
+      "bytes": 1588,
+      "sha256": "580970c4335d7973450a122011c3cbf830e6caff0b161d09027fe60e3178472b"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.mine.png",
+      "sha256": "3a3a99c6c0fdd2bd473ed77fc9f156be3a4ecc8e75051a0a5d010a47c3363fb1",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

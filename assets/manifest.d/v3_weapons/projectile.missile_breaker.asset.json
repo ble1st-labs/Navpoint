@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.missile_breaker",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.missile_breaker.blend",
+    "sha256": "16513cfb04d79eb3287170e811246aae0d025425b4a1ff38c48f3cd88394b889"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:missile_breaker"
+  ],
+  "ammunition": "missile_breaker",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 256,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.4862,
+          -0.4862,
+          -1.78
+        ],
+        "max": [
+          0.4862,
+          0.4862,
+          1.56
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 120,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.4862,
+          -0.4862,
+          -1.78
+        ],
+        "max": [
+          0.4862,
+          0.4862,
+          1.56
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 50,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.4862,
+          -0.4862,
+          -1.5
+        ],
+        "max": [
+          0.4862,
+          0.4862,
+          1.56
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_breaker.lod0.glb",
+      "bytes": 39148,
+      "sha256": "d6bfc1dec8359492476e312a05ab698158e2ea0f0099c137440edea05e559e25"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_breaker.lod1.glb",
+      "bytes": 20948,
+      "sha256": "f8e10f4b01ae4be261fbee49a6def225f2e0788cb0d7a7a61be6488d2e9e1863"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_breaker.lod2.glb",
+      "bytes": 12348,
+      "sha256": "b1d4bedb79f4099437c00a8a594e1c8ba6d1bbabd5281b8d22806bfa0b4ee613"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_breaker_collision.glb",
+      "bytes": 1588,
+      "sha256": "3c996f79510b641542722410d77d3542819d42b6341561c0216dd47f301c91a1"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.missile.png",
+      "sha256": "780b10b3ab09d0a47936de62f4e93f1840f34432323b124e6039b6b2206228b1",
+      "column": 2
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

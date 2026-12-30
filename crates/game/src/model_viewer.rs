@@ -265,6 +265,9 @@ impl ModelViewerState {
 pub(crate) enum ViewerRequest {
     Previous,
     Next,
+    /// To the first model of the category before the current one.
+    PreviousGroup,
+    NextGroup,
     ZoomIn,
     ZoomOut,
     ToggleContainers,
@@ -526,6 +529,35 @@ fn edge_button(request: ViewerRequest, label: &str, left: bool, scale: f32) -> i
         BorderColor::all(BORDER),
         BackgroundColor(BUTTON),
         children![text(label, 30.0, scale, TEXT, Justify::Center)],
+    )
+}
+
+/// Jumps by category, below the buttons for single models.
+fn group_button(request: ViewerRequest, label: &str, left: bool, scale: f32) -> impl Bundle {
+    (
+        ViewerButton,
+        ViewerAction(request),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(72.0, Some(56.0), false),
+        Node {
+            position_type: PositionType::Absolute,
+            top: percent(50),
+            left: if left { px(16.0 * scale) } else { Val::Auto },
+            right: if left { Val::Auto } else { px(16.0 * scale) },
+            width: px(72.0 * scale),
+            height: px(56.0 * scale),
+            margin: UiRect::top(px(56.0 * scale)),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text(label, 22.0, scale, TEXT, Justify::Center)],
     )
 }
 
@@ -1100,6 +1132,8 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
             ),
             edge_button(ViewerRequest::Previous, "<", true, scale),
             edge_button(ViewerRequest::Next, ">", false, scale),
+            group_button(ViewerRequest::PreviousGroup, "<<", true, scale),
+            group_button(ViewerRequest::NextGroup, ">>", false, scale),
             (
                 ViewerPanel,
                 scaled_node(440.0, Some(72.0), true),
@@ -1122,7 +1156,7 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
                 BorderColor::all(BORDER),
                 Pickable::default(),
                 children![text(
-                    "Drag/Touch: Orbit - Pinch oder +/-: Zoom - WASD/Pfeile: Orbit - X: Drohnen - G: Fahrwerk - B: Bauen - T: Taeuschkoerper",
+                    "Drag/Touch: Orbit - Pinch oder +/-: Zoom - WASD/Pfeile: Orbit - X: Drohnen - G: Fahrwerk - B: Bauen - T: Taeuschkoerper - Bild auf/ab oder << >>: Kategorie",
                     13.0,
                     scale,
                     TEXT,
@@ -1192,6 +1226,8 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
         let result = match request {
             ViewerRequest::Previous => previous_model(world).map(|_| ()),
             ViewerRequest::Next => next_model(world).map(|_| ()),
+            ViewerRequest::PreviousGroup => select_group(world, false),
+            ViewerRequest::NextGroup => select_group(world, true),
             ViewerRequest::ZoomIn => {
                 if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
                     state.camera.zoom(ZOOM_IN_FACTOR);
@@ -1298,6 +1334,49 @@ pub fn next_model(world: &mut World) -> Result<Entity, ModelCatalogError> {
 /// Select the previous canonical entry with deterministic wrapping.
 pub fn previous_model(world: &mut World) -> Result<Entity, ModelCatalogError> {
     select_relative(world, -1)
+}
+
+/// The category of the model at `index`, as the panel names it.
+fn category_of(index: usize) -> &'static str {
+    match viewer_entries().get(index) {
+        Some(entry) => match entry.category {
+            ModelCategory::Ship => "Schiff",
+            ModelCategory::Weapon => "Waffe",
+        },
+        None => EXHIBITS
+            .get(index - viewer_entries().len())
+            .map_or("", |exhibit| exhibit.category),
+    }
+}
+
+/// First models of the runs of one category.
+fn group_starts() -> Vec<usize> {
+    (0..model_count())
+        .filter(|&index| index == 0 || category_of(index) != category_of(index - 1))
+        .collect()
+}
+
+/// Jump by category, wrapping at both ends.  Backwards goes to the start of
+/// the current category first.
+fn select_group(world: &mut World, forward: bool) -> Result<(), ModelCatalogError> {
+    let current = world
+        .get_resource::<ModelViewerState>()
+        .map_or(0, |state| state.selected_index);
+    let starts = group_starts();
+    let next = if forward {
+        starts.iter().copied().find(|&start| start > current)
+    } else {
+        starts.iter().copied().rfind(|&start| start < current)
+    };
+    let wrapped = if forward {
+        starts.first()
+    } else {
+        starts.last()
+    };
+    let Some(index) = next.or_else(|| wrapped.copied()) else {
+        return Ok(());
+    };
+    replace_model(world, index, false).map(|_| ())
 }
 
 fn select_relative(world: &mut World, direction: isize) -> Result<Entity, ModelCatalogError> {
@@ -1415,6 +1494,8 @@ pub(crate) fn read_keyboard_input(
             (KeyCode::KeyG, ViewerRequest::ToggleGear),
             (KeyCode::KeyB, ViewerRequest::ToggleBuild),
             (KeyCode::KeyT, ViewerRequest::LaunchDecoys),
+            (KeyCode::PageUp, ViewerRequest::PreviousGroup),
+            (KeyCode::PageDown, ViewerRequest::NextGroup),
         ] {
             if keys.just_pressed(key) {
                 requests.items.push_back(request);
@@ -1796,6 +1877,46 @@ mod tests {
         assert_eq!(seen.len(), SHIP_LAYOUTS.len(), "every ship is shown");
     }
 
+    #[test]
+    fn category_jumps_reach_every_weapon_family_and_wrap() {
+        let starts = group_starts();
+        let names = starts
+            .iter()
+            .map(|&index| category_of(index))
+            .collect::<Vec<_>>();
+        for name in [
+            "Turmwaffe Pulslaser",
+            "Festwaffe Railkanone",
+            "Werfer Torpedo",
+            "Geschoss",
+        ] {
+            assert_eq!(
+                names.iter().filter(|known| **known == name).count(),
+                1,
+                "{names:?}"
+            );
+        }
+        let mut world = World::new();
+        world.insert_resource(AppScreen::ModelViewer);
+        world.init_resource::<Assets<Mesh>>();
+        world.init_resource::<Assets<StandardMaterial>>();
+        world.init_resource::<ModelViewerState>();
+        enter_viewer(&mut world);
+        let selected = |world: &World| world.resource::<ModelViewerState>().selected_index();
+        for &start in starts.iter().skip(1) {
+            select_group(&mut world, true).unwrap();
+            assert_eq!(selected(&world), start);
+        }
+        select_group(&mut world, true).unwrap();
+        assert_eq!(selected(&world), starts[0]);
+        select_group(&mut world, false).unwrap();
+        assert_eq!(selected(&world), starts[starts.len() - 1]);
+        // From inside a category first back to its start.
+        next_model(&mut world).unwrap();
+        select_group(&mut world, false).unwrap();
+        assert_eq!(selected(&world), starts[starts.len() - 1]);
+    }
+
     /// No entry without a released GLB is listed.
     #[test]
     fn the_viewer_lists_the_released_models_only() {
@@ -1806,8 +1927,8 @@ mod tests {
                 .count()
         };
         assert_eq!(count(ModelCategory::Ship), 17);
-        assert_eq!(count(ModelCategory::Weapon), 2);
-        assert_eq!(model_count(), 19 + EXHIBITS.len());
+        assert_eq!(count(ModelCategory::Weapon), 3);
+        assert_eq!(model_count(), 20 + EXHIBITS.len());
     }
 
     #[test]

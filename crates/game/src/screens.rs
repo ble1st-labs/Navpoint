@@ -135,6 +135,10 @@ pub(crate) fn apply_screen_request(world: &mut World) {
     }
 
     neutralize_inputs(world);
+    // Beams and flashes only advance in the sector; none may stay behind.
+    if previous == AppScreen::Sector {
+        crate::ordnance::clear_effects(world);
+    }
 
     if next == AppScreen::Sector && !had_sector {
         initialize_sector(world);
@@ -382,6 +386,8 @@ type SectorVisibilityFilter = Or<(
     With<JumpGate>,
     With<Asteroid>,
     With<crate::escape_capsules::Wreck>,
+    With<navpoint_simulation::Projectile>,
+    With<navpoint_simulation::Decoy>,
 )>;
 
 /// Hide the complete sector hierarchy outside the sector screen.  Hardpoint

@@ -29,6 +29,8 @@ const RELEASED_CONTENT_HASHES: &[&str] = &[
     // Before the weapon catalog.
     "ad33f28552daad93610bbbfe731edb89589fce7f411f8e54d4ac0cddcf2f0dad",
     "61385d7301a007a1961e2778f56274e3bbe3d09ca5be3d8999b75dc243785def",
+    // The standard class turret on the deck of its model.
+    "8c22f1d10a876734f4b2074471193e0576406f4d88f195f12f46569b9e76722c",
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]

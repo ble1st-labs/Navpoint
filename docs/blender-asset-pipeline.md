@@ -25,6 +25,22 @@ python3 scripts/blender/export_container_rigs.py      # assets/container_rigs.js
 
 Stationen werden beim Bau von deckungsgleichen Flächen befreit (`scripts/blender/v3/flicker.py`): Die Fläche des kleineren Teils rückt um `0,03` Einheiten nach außen.
 
+## Waffen und Geschosse
+
+`scripts/blender/v3/build_weapons.py` baut alle Waffen, Werfer, Geschosse, Minen und den Täuschkörper auf denselben Grundkörpern wie die Schiffe; die Formen liegen in `scripts/blender/v3/weapons/`. Aufbau und Knotennamen: `design.md` §4.3.
+
+```bash
+# Alles (Waffen, Geschosse, Manifest); --no-previews spart die Bilder
+blender --background --factory-startup --python scripts/blender/v3/build_weapons.py -- --all
+# Einzelne Familien, die Geschosse, das Gesamtmanifest
+blender --background --factory-startup --python scripts/blender/v3/build_weapons.py -- --family railgun mine
+blender --background --factory-startup --python scripts/blender/v3/build_weapons.py -- --projectiles --merge
+```
+
+Quellen liegen komprimiert unter `assets/blender/{weapons,projectiles}/`, Laufzeit-GLBs unter `assets/runtime/{weapons,projectiles}/`, die Einträge unter `assets/manifest.d/v3_weapons/`. Die Vorschaubilder sind je Familie und Größe ein Blatt mit allen Varianten nebeneinander (Spalte steht im Manifest), gerendert aus den exportierten GLBs.
+
+Jeder Bau prüft und meldet mit `CHECK`: Mündungen vorhanden und am Modell, kein Teil unter dem Deck bei voller Turmerhöhung, keine flackernden Flächen (LOD0, LOD1) und die Dreiecksbudgets aus `design.md` §7.1.
+
 ## Bestand ohne Generator
 
 Die Turm-GLBs unter `assets/runtime/reference/` stammen aus der entfernten Pipeline. Sie werden weiter geladen, lassen sich aber nur aus der Git-Historie neu erzeugen.

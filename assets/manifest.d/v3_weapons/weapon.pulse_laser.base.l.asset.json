@@ -1,0 +1,134 @@
+{
+  "asset_id": "weapon.pulse_laser.base.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.pulse_laser.base.l.blend",
+    "sha256": "8dd59bbf2eb901db15e5cf176dc77386dfcc6122bb4bedb7f972b4cef982be57"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.pulse_laser.base.l"
+  ],
+  "family": "pulse_laser",
+  "variant": "base",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 504,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.14,
+          -0.94,
+          -3.91
+        ],
+        "max": [
+          1.14,
+          0.68,
+          2.6
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 306,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.0,
+          -0.94,
+          -3.91
+        ],
+        "max": [
+          1.0,
+          0.68,
+          2.6
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 144,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.0,
+          -0.94,
+          -3.9
+        ],
+        "max": [
+          1.0,
+          0.624,
+          2.6
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.pulse_laser.base.l.lod0.glb",
+      "bytes": 72204,
+      "sha256": "b4d35d2af73617fcc156fb6b7731dfe323c451057bcbfb3ee0f6d3a94be62fa6"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.pulse_laser.base.l.lod1.glb",
+      "bytes": 47772,
+      "sha256": "5608397853edafe2c780a8b87ff6334d18cc5dcfdf9dd8d0248e4b27ed0c9a1e"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.pulse_laser.base.l.lod2.glb",
+      "bytes": 24324,
+      "sha256": "bf7441780c51147688e2737a5b77abbcfe5bedc45520aaa8d6c86027614595bc"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.pulse_laser.base.l_collision.glb",
+      "bytes": 1588,
+      "sha256": "94fe2d91025fcfea92e7fe042fcc730c8984e02b597f18f79007d2380f16e6f0"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.pulse_laser.l.png",
+      "sha256": "1495d281d51e17172c90ac832de8ca58bcbd8721704a8548ad660ffb30a5a737",
+      "column": 0
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "fixed",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.pulse_laser.base.l_0",
+      "position": [
+        0.0,
+        0.0,
+        -3.9
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

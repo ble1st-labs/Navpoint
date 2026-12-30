@@ -2,8 +2,8 @@
 //! weapon mounts and the four turret modes (`docs/universal-loadouts.md`
 //! §4.5).
 //!
-//! The dorsal turret of the standard hull cannot fire low over its own bridge,
-//! so targets of turrets sit well above the ship.
+//! The dorsal turret does not fire below its deck, so targets of turrets sit
+//! above the ship.
 
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -37,6 +37,14 @@ static UNPOWERED_CLASS: ShipClassDefinition = ShipClassDefinition {
 
 /// The player alone at the origin, nose along -Z, in an emptied test sector.
 fn fixture(mounts: &[(usize, &str)]) -> (World, Entity) {
+    fixture_of(None, mounts)
+}
+
+/// The same with the player in the hull of `class`, its mounts emptied.
+fn fixture_of(
+    class: Option<&'static ShipClassDefinition>,
+    mounts: &[(usize, &str)],
+) -> (World, Entity) {
     let mut world = World::new();
     spawn_test_sector(&mut world);
     let sector = world.resource::<TestSector>().clone();
@@ -48,6 +56,9 @@ fn fixture(mounts: &[(usize, &str)]) -> (World, Entity) {
     step(&mut world);
     assert!(world.get::<DockedTo>(player).is_some());
     *world.resource_mut::<ControlInput>() = ControlInput::default();
+    if let Some(class) = class {
+        initialize_ship_runtime(&mut world, player, class);
+    }
     for &(index, id) in mounts {
         swap_weapon(&mut world, player, index, Some(module(id))).unwrap();
     }
@@ -393,6 +404,45 @@ fn point_defense_shoots_missiles_and_leaves_ships_alone() {
             CombatEvent::PointDefenseFired { .. }
         )) >= 2
     );
+}
+
+#[test]
+fn point_defense_of_scout_and_standard_fires_low_ahead_and_abeam() {
+    for (class, mount) in [(&SCOUT_SHIP_CLASS, 1), (&STANDARD_SHIP_CLASS, 2)] {
+        for from in [Vec3::NEG_Z, Vec3::NEG_X, Vec3::X] {
+            let (mut world, player) =
+                fixture_of(Some(class), &[(mount, "weapon.point_defense.base.s")]);
+            // The geometry is under test, not the time to swing around.
+            world.get_mut::<ModuleInventory>(player).unwrap().hardpoints[mount].aim_direction =
+                from;
+            // About four degrees above the mount while the missile closes.
+            let npc = dummy(&mut world, from * 400.0 + Vec3::Y * 30.0);
+            let yaw = if from == Vec3::NEG_Z {
+                core::f32::consts::PI
+            } else {
+                core::f32::consts::FRAC_PI_2 * from.x
+            };
+            *world.get_mut::<Heading>(npc).unwrap() = Heading::new(yaw, 0.0);
+            let mut salvo = shot(&world, npc, player, "weapon.missile.base.m");
+            salvo.direction = -from;
+            resolve_volley(&mut world, &[salvo]);
+            let mut lowest = f32::MAX;
+            for _ in 0..240 {
+                step(&mut world);
+                for event in &world.resource::<CombatEvents>().items {
+                    if let CombatEvent::PointDefenseFired { from, to, .. } = event {
+                        let ray = *to - *from;
+                        lowest = lowest.min((ray.y / ray.length()).asin().to_degrees());
+                    }
+                }
+            }
+            assert!(
+                lowest < 5.0,
+                "{:?} towards {from}: lowest shot {lowest} degrees",
+                class.id
+            );
+        }
+    }
 }
 
 #[test]

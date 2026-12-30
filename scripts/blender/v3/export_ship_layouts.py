@@ -38,8 +38,8 @@ BUILT = (("scout", "ship.m2.scout", "scout_capsule", "scout"),
 # Ships whose containers the simulation moves (crates/game/src/cargo_containers.rs);
 # all others get their grips computed here.
 RIGGED = {"ship.m2.standard"} | {asset_id for _, asset_id, _, _ in BUILT}
-SMALL_TURRET = "reference/turret_pulse.lod0.glb"
-LARGE_TURRET = "reference/weapon.turret_pulse_1.m.lod0.glb"
+SMALL_TURRET = "weapons/weapon.pulse_turret.base.s.lod0.glb"
+LARGE_TURRET = "weapons/weapon.pulse_turret.base.m.lod0.glb"
 
 
 # --------------------------------------------------------------------------- recording

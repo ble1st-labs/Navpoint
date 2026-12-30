@@ -1,11 +1,17 @@
 //! Released models without a catalog entry (the new v3 ships, stations,
-//! capsules, containers, drones, parts). The model viewer lists them after the
-//! ships and weapons.
+//! capsules, containers, drones, parts, weapons and ordnance). The model
+//! viewer lists them after the ships and weapons of the catalog, category by
+//! category.
+
+use std::sync::LazyLock;
 
 use bevy::{gltf::GltfAssetLabel, prelude::*, world_serialization::WorldAssetRoot};
+use navpoint_simulation::{AMMO_DEFINITIONS, ModuleSize, WEAPON_DEFINITIONS, WeaponDefinition};
 
 use crate::model_viewer::VIEWER_TARGET;
+use crate::ordnance::{ORDNANCE_MODELS, projectile_model};
 use crate::ship_layouts::{ViewerShip, layout};
+use crate::weapon_assets::{weapon_asset_id, weapon_glb};
 
 /// One released GLB shown as it is.
 #[derive(Debug, Clone, Copy)]
@@ -55,8 +61,88 @@ impl Exhibit {
     }
 }
 
+/// Every exhibit: the fixed list, then the weapons grouped by mount and
+/// family, then what they fire.
+pub static EXHIBITS: LazyLock<Vec<Exhibit>> = LazyLock::new(|| {
+    let mut list = MODELS.to_vec();
+    list.extend(weapon_exhibits());
+    list.extend(ordnance_exhibits());
+    list
+});
+
+/// How a weapon sits on its mount; with the family it makes the category.
+fn weapon_kind(weapon: &WeaponDefinition) -> &'static str {
+    if weapon.family.is_launcher() {
+        "Werfer"
+    } else if weapon.rotating {
+        "Turmwaffe"
+    } else {
+        "Festwaffe"
+    }
+}
+
+fn weapon_exhibits() -> Vec<Exhibit> {
+    let mut weapons = WEAPON_DEFINITIONS.to_vec();
+    weapons.sort_by_key(|weapon| {
+        (
+            weapon_kind(weapon),
+            weapon.family as u8,
+            weapon.variant as u8,
+            weapon.size as u8,
+        )
+    });
+    let mut list: Vec<Exhibit> = Vec::with_capacity(weapons.len());
+    for weapon in weapons {
+        let Some(path) = weapon_glb(weapon.id) else {
+            continue;
+        };
+        if list.iter().any(|exhibit| exhibit.path == path) {
+            continue;
+        }
+        let (letter, extent) = match weapon.size {
+            ModuleSize::Small => ("S", 3.6),
+            ModuleSize::Medium => ("M", 5.2),
+            ModuleSize::Large => ("L", 7.0),
+        };
+        // Turrets and launchers stand on their base, fixed guns are centred.
+        let height = if weapon.rotating { extent * 0.25 } else { 0.0 };
+        let name = format!(
+            "{} {} {letter}",
+            weapon.family.name(),
+            weapon.variant.name()
+        );
+        list.push(Exhibit::new(
+            weapon_asset_id(weapon).leak(),
+            name.leak(),
+            format!("{} {}", weapon_kind(weapon), weapon.family.name()).leak(),
+            path,
+            [0.0, height, 0.0],
+            extent,
+        ));
+    }
+    list
+}
+
+fn ordnance_exhibits() -> impl Iterator<Item = Exhibit> {
+    ORDNANCE_MODELS.iter().map(|&id| {
+        let name = AMMO_DEFINITIONS
+            .iter()
+            .find(|ammo| ammo.id == id)
+            .map_or("Taeuschkoerper", |ammo| ammo.name);
+        let extent = if id == "mine_lure" { 8.0 } else { 3.0 };
+        Exhibit::new(
+            format!("projectile.{id}").leak(),
+            name,
+            "Geschoss",
+            projectile_model(id).unwrap_or_default().leak(),
+            [0.0; 3],
+            extent,
+        )
+    })
+}
+
 #[rustfmt::skip]
-pub const EXHIBITS: &[Exhibit] = &[
+const MODELS: &[Exhibit] = &[
     Exhibit::ship("ship.concept.31.kleinschuerfer", "Maulwurf", "fleet_v3/ship.concept.31.kleinschuerfer.lod0.glb"),
     Exhibit::ship("ship.concept.32.zubringer", "Schwalbe", "fleet_v3/ship.concept.32.zubringer.lod0.glb"),
     Exhibit::ship("ship.concept.33.faehre", "Kranich", "fleet_v3/ship.concept.33.faehre.lod0.glb"),
@@ -113,6 +199,9 @@ pub const EXHIBITS: &[Exhibit] = &[
     Exhibit::new("part.v3.gear_foot", "Fussteller", "Bauteil", "parts/part.v3.gear_foot.lod0.glb", [0.0, -0.15, 0.0], 1.8),
     Exhibit::new("part.v3.drone_hatch", "Drohnenklappe", "Bauteil", "parts/part.v3.drone_hatch.lod0.glb", [0.0, 0.0, 0.0], 3.0),
     Exhibit::new("part.v3.bay_leaf_flank", "Flankentor", "Bauteil", "parts/part.v3.bay_leaf_flank.lod0.glb", [0.0, 0.0, 0.0], 70.4),
+    // The turrets of the first pipeline; no mount uses them any more.
+    Exhibit::new("turret_pulse", "Turm (alt) S", "Alt", "reference/turret_pulse.lod0.glb", [0.0, 0.6, 0.0], 4.0),
+    Exhibit::new("weapon.turret_pulse_1.m", "Turm (alt) M", "Alt", "reference/weapon.turret_pulse_1.m.lod0.glb", [0.0, 0.8, 0.0], 5.0),
 ];
 
 /// Root entity of the exhibit shown in the viewer.
@@ -157,7 +246,7 @@ mod tests {
     #[test]
     fn exhibits_list_every_released_model_without_a_catalog_entry() {
         let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
-        for exhibit in EXHIBITS {
+        for exhibit in EXHIBITS.iter() {
             assert!(runtime.join(exhibit.path).is_file(), "{}", exhibit.id);
         }
         for folder in std::fs::read_dir(&runtime).unwrap() {

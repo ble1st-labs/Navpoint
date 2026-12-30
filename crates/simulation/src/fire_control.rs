@@ -16,7 +16,7 @@ use crate::projectiles::Projectile;
 use crate::state::ShipState;
 use crate::station_modules::StationHull;
 use crate::station_turrets::{GRIEVANCE_SECONDS, Grievances, Hostile, StationTurrets};
-use crate::weapon_geometry::direction_occluded_by_self;
+use crate::weapon_geometry::{direction_occluded_by_self, occlusion_origin_local};
 use crate::weapons::{Delivery, WeaponFamily};
 use crate::{DockedTo, EscapePodEjected, Heading, PlayerShip, Position, TestSector};
 
@@ -235,7 +235,7 @@ impl Mount<'_> {
         let local = ship_to_hardpoint_direction(ship_local, self.definition);
         let arc = self.definition.arc_for(self.weapon);
         let blocked = direction_occluded_by_self(
-            self.definition.local_position,
+            occlusion_origin_local(self.definition),
             ship_local.normalize_or_zero(),
             distance,
             self.state.class.self_occlusion_boxes,

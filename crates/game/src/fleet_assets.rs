@@ -29,8 +29,9 @@ const RELEASED_SHIP_IDS: &[&str] = &[
 
 /// Released weapon and turret models.
 const RELEASED_WEAPON_GLBS: &[&str] = &[
-    "reference/turret_pulse.lod0.glb",
-    "reference/weapon.turret_pulse_1.m.lod0.glb",
+    "weapons/weapon.pulse_turret.base.s.lod0.glb",
+    "weapons/weapon.pulse_turret.base.m.lod0.glb",
+    "weapons/weapon.pulse_turret.base.l.lod0.glb",
 ];
 
 /// Look up released GLB paths, real LOD0 dimensions, and hardpoint weapon
@@ -590,7 +591,7 @@ mod tests {
                 }
             }
         }
-        assert_eq!((ships, weapons), (17, 2));
+        assert_eq!((ships, weapons), (17, 3));
     }
 
     /// The hand-written lists name exactly the files of the tables that exist.

@@ -820,13 +820,20 @@ pub(crate) fn drain_m2_events(
     mut feedback: ResMut<CommandFeedback>,
     mut beams: Option<ResMut<crate::combat_beams::PendingWeaponBeams>>,
     mut shield_hits: Option<ResMut<crate::shield_view::PendingShieldHits>>,
+    mut ordnance: Option<ResMut<crate::ordnance::PendingOrdnanceEvents>>,
 ) {
     drain_command_results(&mut results, &mut feedback);
     for event in events.items.drain(..) {
         if let CombatEvent::WeaponFired { shot } = &event
+            && crate::combat_beams::draws_pulse(shot.weapon)
             && let Some(queue) = beams.as_deref_mut()
         {
             queue.shots.push(*shot);
+        }
+        if let Some(queue) = ordnance.as_deref_mut()
+            && crate::ordnance::has_visual(&event)
+        {
+            queue.0.push(event.clone());
         }
         if let CombatEvent::ShieldDamaged {
             target, collapsed, ..

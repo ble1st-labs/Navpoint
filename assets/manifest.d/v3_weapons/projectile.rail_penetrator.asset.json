@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.rail_penetrator",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.rail_penetrator.blend",
+    "sha256": "edf53338bb2ebd39af31c479c6d62d43c02242b3e79ada3d055abd1e6913bb95"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:rail_penetrator"
+  ],
+  "ammunition": "rail_penetrator",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 116,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -0.25,
+          -1.6
+        ],
+        "max": [
+          0.25,
+          0.25,
+          1.27
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 96,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -0.25,
+          -1.6
+        ],
+        "max": [
+          0.25,
+          0.25,
+          1.27
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 50,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -0.25,
+          -1.6
+        ],
+        "max": [
+          0.25,
+          0.25,
+          1.27
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.rail_penetrator.lod0.glb",
+      "bytes": 20516,
+      "sha256": "2406fc0cbf77020bf239c40731aa248e32e65d5c7737229ab3696295e85847d4"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.rail_penetrator.lod1.glb",
+      "bytes": 18184,
+      "sha256": "e1db9eeb0b9cba029d7aa9bd0fcbc79fbda4bc65571d54141ede147676bebee9"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.rail_penetrator.lod2.glb",
+      "bytes": 12324,
+      "sha256": "d15820d14c15ca1b6c3256b03a3d3f76a18278a68a309c4f2ed0cbb82927a505"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.rail_penetrator_collision.glb",
+      "bytes": 1532,
+      "sha256": "dc7fb66656c0cc819b4f136c55f79ed7b82c6a21c5a3cb46d2e75781e08df6f7"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.rail.png",
+      "sha256": "cf0c7a64a2a8c7abc96649e658c96f66a1521ef12f0e83854f0268db24164049",
+      "column": 2
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

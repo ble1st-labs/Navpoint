@@ -1130,10 +1130,10 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 60.0,
         height: 37.713,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.07.karawane.T.0", local_position: Vec3::new(-22.0, 11.94, -48.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.07.karawane.T.1", local_position: Vec3::new(22.0, 11.94, -48.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.07.karawane.T.2", local_position: Vec3::new(-22.0, 11.94, 58.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.07.karawane.T.3", local_position: Vec3::new(22.0, 11.94, 58.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.07.karawane.T.0", local_position: Vec3::new(-22.0, 11.94, -48.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.07.karawane.T.1", local_position: Vec3::new(22.0, 11.94, -48.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.07.karawane.T.2", local_position: Vec3::new(-22.0, 11.94, 58.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.07.karawane.T.3", local_position: Vec3::new(22.0, 11.94, 58.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1145,8 +1145,8 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 32.8,
         height: 27.24,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.08.kontor.T.0", local_position: Vec3::new(0.0, 9.5, -30.5), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.08.kontor.T.1", local_position: Vec3::new(0.0, 12.0, 39.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.08.kontor.T.0", local_position: Vec3::new(0.0, 9.5, -30.5), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.08.kontor.T.1", local_position: Vec3::new(0.0, 12.0, 39.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1158,7 +1158,7 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 20.8,
         height: 7.092,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.09.kurier.T.0", local_position: Vec3::new(0.0, 3.0, -1.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/turret_pulse.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.09.kurier.T.0", local_position: Vec3::new(0.0, 3.0, -1.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.s.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1170,8 +1170,8 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 34.0,
         height: 18.399,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.12.gassammler.T.0", local_position: Vec3::new(0.0, 6.27, -23.1), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.12.gassammler.T.1", local_position: Vec3::new(0.0, 8.25, 20.9), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.12.gassammler.T.0", local_position: Vec3::new(0.0, 6.27, -23.1), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.12.gassammler.T.1", local_position: Vec3::new(0.0, 8.25, 20.9), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1183,8 +1183,8 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 33.6,
         height: 17.82,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.14.allrounder.T.0", local_position: Vec3::new(-12.0, 4.5, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.14.allrounder.T.1", local_position: Vec3::new(12.0, 4.5, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.14.allrounder.T.0", local_position: Vec3::new(-12.0, 4.5, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.14.allrounder.T.1", local_position: Vec3::new(12.0, 4.5, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1196,11 +1196,11 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 66.64,
         height: 41.841,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.15.dauerwache.T.0", local_position: Vec3::new(-19.0, 7.94, -72.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.15.dauerwache.T.1", local_position: Vec3::new(19.0, 7.94, -72.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.15.dauerwache.T.2", local_position: Vec3::new(0.0, 7.94, -72.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.15.dauerwache.T.3", local_position: Vec3::new(-29.8, 7.8, 57.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.15.dauerwache.T.4", local_position: Vec3::new(29.8, 7.8, 57.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.15.dauerwache.T.0", local_position: Vec3::new(-19.0, 7.94, -72.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.15.dauerwache.T.1", local_position: Vec3::new(19.0, 7.94, -72.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.15.dauerwache.T.2", local_position: Vec3::new(0.0, 7.94, -72.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.15.dauerwache.T.3", local_position: Vec3::new(-29.8, 7.8, 57.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.15.dauerwache.T.4", local_position: Vec3::new(29.8, 7.8, 57.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1212,8 +1212,8 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 30.6,
         height: 12.74,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.19.kuestenspeer.T.0", local_position: Vec3::new(-7.4, 3.4, -9.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.19.kuestenspeer.T.1", local_position: Vec3::new(7.4, 3.4, -9.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.19.kuestenspeer.T.0", local_position: Vec3::new(-7.4, 3.4, -9.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.19.kuestenspeer.T.1", local_position: Vec3::new(7.4, 3.4, -9.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1225,7 +1225,7 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 13.844,
         height: 8.64,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.21.glaskanne.T.0", local_position: Vec3::new(0.0, 3.4, -1.5), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.21.glaskanne.T.0", local_position: Vec3::new(0.0, 3.4, -1.5), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1237,10 +1237,10 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 63.2,
         height: 39.319,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.24.tanker.T.0", local_position: Vec3::new(-20.0, 12.0, -75.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.24.tanker.T.1", local_position: Vec3::new(20.0, 12.0, -75.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.24.tanker.T.2", local_position: Vec3::new(-20.0, 9.94, 108.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.24.tanker.T.3", local_position: Vec3::new(20.0, 9.94, 108.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.24.tanker.T.0", local_position: Vec3::new(-20.0, 12.0, -75.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.24.tanker.T.1", local_position: Vec3::new(20.0, 12.0, -75.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.24.tanker.T.2", local_position: Vec3::new(-20.0, 9.94, 108.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.24.tanker.T.3", local_position: Vec3::new(20.0, 9.94, 108.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1252,14 +1252,14 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 83.0,
         height: 59.69,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.0", local_position: Vec3::new(-32.0, 16.0, -108.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.1", local_position: Vec3::new(32.0, 16.0, -108.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.2", local_position: Vec3::new(-32.0, 16.0, -36.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.3", local_position: Vec3::new(32.0, 16.0, -36.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.4", local_position: Vec3::new(-32.0, 16.0, 36.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.5", local_position: Vec3::new(32.0, 16.0, 36.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.6", local_position: Vec3::new(-32.0, 16.0, 108.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.7", local_position: Vec3::new(32.0, 16.0, 108.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.0", local_position: Vec3::new(-32.0, 16.0, -108.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.1", local_position: Vec3::new(32.0, 16.0, -108.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.2", local_position: Vec3::new(-32.0, 16.0, -36.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.3", local_position: Vec3::new(32.0, 16.0, -36.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.4", local_position: Vec3::new(-32.0, 16.0, 36.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.5", local_position: Vec3::new(32.0, 16.0, 36.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.6", local_position: Vec3::new(-32.0, 16.0, 108.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.25.kronentraeger.T.7", local_position: Vec3::new(32.0, 16.0, 108.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1271,12 +1271,12 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 80.72,
         height: 43.428,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.0", local_position: Vec3::new(-29.0, 17.0, -60.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.1", local_position: Vec3::new(29.0, 17.0, -60.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.2", local_position: Vec3::new(-29.0, 17.0, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.3", local_position: Vec3::new(29.0, 17.0, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.4", local_position: Vec3::new(-29.0, 17.0, 60.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.5", local_position: Vec3::new(29.0, 17.0, 60.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.0", local_position: Vec3::new(-29.0, 17.0, -60.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.1", local_position: Vec3::new(29.0, 17.0, -60.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.2", local_position: Vec3::new(-29.0, 17.0, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.3", local_position: Vec3::new(29.0, 17.0, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.4", local_position: Vec3::new(-29.0, 17.0, 60.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.28.sturmgeleit.T.5", local_position: Vec3::new(29.0, 17.0, 60.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1288,7 +1288,7 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 18.88,
         height: 9.24,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.31.kleinschuerfer.T.0", local_position: Vec3::new(0.0, 4.2, -0.6), local_rotation: Quat::IDENTITY, weapon_glb: "reference/turret_pulse.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.31.kleinschuerfer.T.0", local_position: Vec3::new(0.0, 4.2, -0.6), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.s.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1300,7 +1300,7 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 28.0,
         height: 7.44,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.32.zubringer.T.0", local_position: Vec3::new(0.0, 3.0, 3.6), local_rotation: Quat::IDENTITY, weapon_glb: "reference/turret_pulse.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.32.zubringer.T.0", local_position: Vec3::new(0.0, 3.0, 3.6), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.s.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1312,8 +1312,8 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 32.4,
         height: 15.74,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.33.faehre.T.0", local_position: Vec3::new(-9.6, 5.5, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.33.faehre.T.1", local_position: Vec3::new(9.6, 5.5, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.33.faehre.T.0", local_position: Vec3::new(-9.6, 5.5, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.33.faehre.T.1", local_position: Vec3::new(9.6, 5.5, 0.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1325,10 +1325,10 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 77.0,
         height: 39.54,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.34.liner.T.0", local_position: Vec3::new(-16.0, 11.94, -80.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.34.liner.T.1", local_position: Vec3::new(16.0, 11.94, -80.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.34.liner.T.2", local_position: Vec3::new(-16.0, 11.94, 78.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.34.liner.T.3", local_position: Vec3::new(16.0, 11.94, 78.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.34.liner.T.0", local_position: Vec3::new(-16.0, 11.94, -80.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.34.liner.T.1", local_position: Vec3::new(16.0, 11.94, -80.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.34.liner.T.2", local_position: Vec3::new(-16.0, 11.94, 78.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.34.liner.T.3", local_position: Vec3::new(16.0, 11.94, 78.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1340,7 +1340,7 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 26.5,
         height: 9.04,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.35.rettung.T.0", local_position: Vec3::new(0.0, 3.8, 1.6), local_rotation: Quat::IDENTITY, weapon_glb: "reference/turret_pulse.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.35.rettung.T.0", local_position: Vec3::new(0.0, 3.8, 1.6), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.s.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1352,8 +1352,8 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 27.0,
         height: 13.461,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.36.schlepper.T.0", local_position: Vec3::new(-8.0, 4.0, -10.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
-            FleetHardpointMount { id: "ship.concept.36.schlepper.T.1", local_position: Vec3::new(8.0, 4.0, -10.0), local_rotation: Quat::IDENTITY, weapon_glb: "reference/weapon.turret_pulse_1.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.36.schlepper.T.0", local_position: Vec3::new(-8.0, 4.0, -10.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.36.schlepper.T.1", local_position: Vec3::new(8.0, 4.0, -10.0), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1365,7 +1365,7 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 24.9,
         height: 8.24,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.37.patrouille.T.0", local_position: Vec3::new(0.0, 3.0, 0.6), local_rotation: Quat::IDENTITY, weapon_glb: "reference/turret_pulse.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.37.patrouille.T.0", local_position: Vec3::new(0.0, 3.0, 0.6), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.s.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1377,7 +1377,7 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 19.08,
         height: 9.24,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.concept.38.kleingassammler.T.0", local_position: Vec3::new(0.0, 4.2, -0.6), local_rotation: Quat::IDENTITY, weapon_glb: "reference/turret_pulse.lod0.glb" },
+            FleetHardpointMount { id: "ship.concept.38.kleingassammler.T.0", local_position: Vec3::new(0.0, 4.2, -0.6), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.s.lod0.glb" },
         ],
     },
     FleetShipAssetSpec {
@@ -1389,7 +1389,7 @@ pub(crate) const V3_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
         width: 25.4,
         height: 7.238,
         hardpoints: &[
-            FleetHardpointMount { id: "ship.m2.standard.T.0", local_position: Vec3::new(0.0, 3.0, 1.4), local_rotation: Quat::IDENTITY, weapon_glb: "reference/turret_pulse.lod0.glb" },
+            FleetHardpointMount { id: "ship.m2.standard.T.0", local_position: Vec3::new(0.0, 3.0, 1.4), local_rotation: Quat::IDENTITY, weapon_glb: "weapons/weapon.pulse_turret.base.s.lod0.glb" },
         ],
     },
 ];

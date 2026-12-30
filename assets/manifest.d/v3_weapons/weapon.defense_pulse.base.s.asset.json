@@ -1,0 +1,163 @@
+{
+  "asset_id": "weapon.defense_pulse.base.s",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.defense_pulse.base.s.blend",
+    "sha256": "5a8e63a14f849d241e7d08fd55924e80f34ac5fdcab7583d8050b82b5e2a6b8f"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.defense_pulse.base.s"
+  ],
+  "family": "defense_pulse",
+  "variant": "base",
+  "size": "s",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 444,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.14,
+          -0.0,
+          -2.11
+        ],
+        "max": [
+          1.14,
+          1.7,
+          1.25
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 210,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.14,
+          -0.0,
+          -2.11
+        ],
+        "max": [
+          1.14,
+          1.7,
+          1.25
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 98,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.026,
+          0.0,
+          -2.11
+        ],
+        "max": [
+          1.026,
+          1.58,
+          1.0515
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.defense_pulse.base.s.lod0.glb",
+      "bytes": 68012,
+      "sha256": "143e32a487dde59e97c1b1a98177dcb570453d89fc51439b65aff87bdbb4a7d2"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.defense_pulse.base.s.lod1.glb",
+      "bytes": 36632,
+      "sha256": "dd8c63b2e8261ab2bf4ba72c894a9cf771b179b05dbccb8257b41c4986ddc66c"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.defense_pulse.base.s.lod2.glb",
+      "bytes": 21228,
+      "sha256": "f1c243cbcd2f2025e97f14aea3baf323a9c44459004c7c5234d438d8b5856748"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.defense_pulse.base.s_collision.glb",
+      "bytes": 1556,
+      "sha256": "aae9a532599e7c293d886b61b5dbcfa0fa8a40491defeb80275dc4dfc123c194"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse.s.png",
+      "sha256": "c9e5ebce62b334295bd5a06cd5bd6dcbbea6c856e89022c7bda1fd56ffd5565b",
+      "column": 0
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "turret",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        0.84,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.defense_pulse.base.s_0",
+      "position": [
+        0.0,
+        0.8,
+        -2.1
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

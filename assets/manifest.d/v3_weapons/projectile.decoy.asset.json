@@ -1,0 +1,110 @@
+{
+  "asset_id": "projectile.decoy",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.decoy.blend",
+    "sha256": "2d811a6e28c4f6640c76dd754c5a494bc3ffdaada555d75a981e46841aabaa09"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:decoy"
+  ],
+  "ammunition": "decoy",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 252,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.65,
+          -0.65,
+          -0.65
+        ],
+        "max": [
+          0.65,
+          0.65,
+          0.65
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 128,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.65,
+          -0.65,
+          -0.65
+        ],
+        "max": [
+          0.65,
+          0.65,
+          0.65
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 12,
+      "materials": [
+        "NP3_Flare"
+      ],
+      "bounds": {
+        "min": [
+          -0.336,
+          -0.336,
+          -0.336
+        ],
+        "max": [
+          0.336,
+          0.336,
+          0.336
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.decoy.lod0.glb",
+      "bytes": 34128,
+      "sha256": "fe36423c3049f29283e80bef55ef014e8f8d3d257e3b6e9a4cb6fbab491ed455"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.decoy.lod1.glb",
+      "bytes": 19308,
+      "sha256": "9812cb72d3b944d59bc2d431a9790a8d201dae6c0f08702d292396848c066344"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.decoy.lod2.glb",
+      "bytes": 2704,
+      "sha256": "37fefb3ecd184b24c5595566201c7a29e4ac12aa62123b174a2ae477107914f7"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.decoy_collision.glb",
+      "bytes": 1580,
+      "sha256": "9a0d23ba4bcd3ca775f5b493abc984a15fd8e2eac8da6f1659ba7db56597d3a9"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.decoy.png",
+      "sha256": "1fe016a196238b8a78143f90a6062b69f83480cd8ee7a8874c86c12eb7026436",
+      "column": 0
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

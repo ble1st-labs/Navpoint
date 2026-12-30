@@ -1,4 +1,5 @@
 mod actions;
+mod armory;
 mod build_anim;
 mod cargo_containers;
 mod cargo_panel;
@@ -24,6 +25,7 @@ mod mining_view;
 pub mod model_catalog;
 pub mod model_viewer;
 mod models;
+mod ordnance;
 mod projectors;
 mod rcs;
 mod salvage_pod;
@@ -84,6 +86,7 @@ impl Plugin for InputPipelinePlugin {
                 screens::apply_screen_request,
                 actions::read_action_keyboard,
                 actions::process_action_requests,
+                actions::arm_automatic_mounts,
                 controls::read_input,
                 controls::read_thruster_keys,
                 cargo_containers::read_cargo_key,
@@ -196,6 +199,7 @@ pub fn main() {
                 .before(docks::update_guidance_panel),
         )
         .init_resource::<combat_beams::PendingWeaponBeams>()
+        .init_resource::<ordnance::PendingOrdnanceEvents>()
         .init_resource::<combat_beams::ActiveCombatBeams>()
         .init_resource::<shield_view::PendingShieldHits>()
         .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
@@ -232,6 +236,7 @@ pub fn main() {
                         docks::draw_approach_point.run_if(screens::in_sector),
                         docks::update_guidance_panel,
                         station_turrets::sync_station_turrets,
+                        station_turrets::rig_station_turrets,
                         station_turrets::update_warning_panel,
                         salvage_pod::sync_salvage_pod.run_if(screens::in_sector),
                         salvage_pod::emit_salvage_puffs.run_if(screens::in_sector),
@@ -244,7 +249,11 @@ pub fn main() {
                     hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
                     weapon_assets::sync_weapon_models.run_if(screens::in_sector),
                     hardpoint_view::sync_aim_pivots.run_if(screens::in_sector),
-                    weapon_assets::sync_articulated_turrets.run_if(screens::in_sector),
+                    (
+                        weapon_assets::sync_articulated_turrets,
+                        weapon_assets::sync_muzzle_nodes,
+                    )
+                        .run_if(screens::in_sector),
                     models::sync_escape_pod_visuals.run_if(screens::in_sector),
                     (
                         escape_capsules::attach_escape_capsules
@@ -276,7 +285,12 @@ pub fn main() {
                     hardpoint_view::draw_hardpoint_arcs.run_if(screens::in_sector),
                     actions::reapply_target_after_mount.run_if(screens::in_sector),
                     logging::drain_m2_events.run_if(screens::in_sector),
-                    combat_beams::sync_combat_beams.run_if(screens::in_sector),
+                    (
+                        combat_beams::sync_combat_beams,
+                        ordnance::sync_ordnance,
+                        ordnance::draw_ordnance,
+                    )
+                        .run_if(screens::in_sector),
                     shield_view::sync_shield_bubbles.run_if(screens::in_sector),
                     // Ejection feedback is applied after older command results so
                     // they cannot overwrite the newest EJECT outcome in the HUD.
@@ -1072,13 +1086,14 @@ mod tests {
             assert!(module.active);
             assert!(fixed.enabled);
             assert!(fixed.triggered);
+            // The turret has no trigger: the chain switches it on by itself.
             let turret = &inventory.hardpoints[1];
             let turret_module = inventory
                 .module(turret.module_instance_id.unwrap())
                 .unwrap();
             assert!(turret_module.active);
             assert!(turret.enabled);
-            assert!(turret.triggered);
+            assert!(!turret.triggered);
         }
 
         press_pointer(&mut app, target_button, camera);

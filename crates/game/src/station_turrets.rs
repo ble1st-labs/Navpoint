@@ -1,15 +1,20 @@
 //! Station turrets on their mounts, drawn from the simulation's turret state,
-//! and the warning while a station is after the player.  The meshes are
-//! procedural; the station models only carry the sockets.
+//! and the warning while a station is after the player.  A turret is the pulse
+//! turret model of its size scaled to the socket of the station model; without
+//! an `AssetServer` it is built from code.
 
-use bevy::prelude::*;
+use bevy::{asset::AssetServer, gltf::GltfAssetLabel, prelude::*};
 use navpoint_simulation::{
     Installation, ModuleSize, PlayerShip, Position, StationHull, StationTurrets, TestSector,
     TurretMount, hardpoint_frame_basis, hostile_stations, turret_angles, turret_hardpoint,
     turret_muzzle,
 };
 
-use crate::{AppScreen, settings_store::UserSettings};
+use crate::{
+    AppScreen,
+    settings_store::UserSettings,
+    weapon_assets::{MuzzleNodes, find_muzzles, find_named_descendant},
+};
 
 /// How far barrels droop on a wreck (radians).
 const DROOP: f32 = -0.25;
@@ -30,6 +35,23 @@ fn socket_radius(size: ModuleSize) -> f32 {
         ModuleSize::Medium => 4.5,
         ModuleSize::Large => 7.0,
     }
+}
+
+/// The model file of a turret and the radius of its base in that file.
+fn turret_model(size: ModuleSize) -> (&'static str, f32) {
+    match size {
+        ModuleSize::Small => ("weapons/weapon.pulse_turret.base.s.lod0.glb", 1.0),
+        ModuleSize::Medium => ("weapons/weapon.pulse_turret.base.m.lod0.glb", 1.3),
+        ModuleSize::Large => ("weapons/weapon.pulse_turret.base.l.lod0.glb", 1.95),
+    }
+}
+
+/// The holder of one turret model; `rigged` once its pivots are joints.
+#[derive(Component)]
+pub(crate) struct TurretScene {
+    station: Entity,
+    index: usize,
+    rigged: bool,
 }
 
 /// All turrets of one station.
@@ -98,8 +120,7 @@ fn spawn_turret(
 ) {
     let radius = socket_radius(mount.size);
     let pivot = turret_muzzle(mount);
-    let (right, up, forward) = hardpoint_frame_basis(turret_hardpoint(mount));
-    let frame = Quat::from_mat3(&Mat3::from_cols(right, up, -forward));
+    let frame = turret_frame(mount);
     let height = pivot.distance(mount.position);
     root.spawn(part(
         &assets.cylinder,
@@ -153,6 +174,60 @@ fn spawn_turret(
     });
 }
 
+/// Where a turret stands and which way it rests, in station coordinates.
+fn turret_frame(mount: &TurretMount) -> Quat {
+    let (right, up, forward) = hardpoint_frame_basis(turret_hardpoint(mount));
+    Quat::from_mat3(&Mat3::from_cols(right, up, -forward))
+}
+
+/// Make the pivots of freshly spawned turret models follow the simulation.
+pub(crate) fn rig_station_turrets(
+    mut commands: Commands,
+    mut scenes: Query<(Entity, &mut TurretScene)>,
+    children: Query<&Children>,
+    names: Query<&Name>,
+) {
+    for (entity, mut scene) in &mut scenes {
+        if scene.rigged {
+            continue;
+        }
+        let (Some(yaw), Some(pitch)) = (
+            find_named_descendant(&children, &names, entity, "PIVOT_YAW"),
+            find_named_descendant(&children, &names, entity, "PIVOT_PITCH"),
+        ) else {
+            continue;
+        };
+        for (node, is_pitch) in [(yaw, false), (pitch, true)] {
+            commands.entity(node).insert(TurretJoint {
+                station: scene.station,
+                index: scene.index,
+                pitch: is_pitch,
+                rest: Quat::IDENTITY,
+            });
+        }
+        let mut muzzles = Vec::new();
+        find_muzzles(&children, &names, entity, &mut muzzles);
+        commands.entity(entity).insert(MuzzleNodes(muzzles));
+        scene.rigged = true;
+    }
+}
+
+/// Middle of the muzzles of a turret model, once it is there.
+pub(crate) fn muzzle_position(world: &mut World, station: Entity, index: usize) -> Option<Vec3> {
+    let points = world
+        .query::<(&TurretScene, &MuzzleNodes)>()
+        .iter(world)
+        .find(|(scene, _)| scene.station == station && scene.index == index)?
+        .1
+        .0
+        .clone()
+        .into_iter()
+        .filter_map(|node| world.get::<GlobalTransform>(node))
+        .map(GlobalTransform::translation)
+        .collect::<Vec<_>>();
+    (!points.is_empty()).then(|| points.iter().sum::<Vec3>() / points.len() as f32)
+}
+
 /// Give every armed station its turrets, turn them and hide those of other
 /// sectors.
 #[allow(clippy::too_many_arguments)]
@@ -160,6 +235,7 @@ pub(crate) fn sync_station_turrets(
     mut commands: Commands,
     meshes: Option<ResMut<Assets<Mesh>>>,
     materials: Option<ResMut<Assets<StandardMaterial>>>,
+    server: Option<Res<AssetServer>>,
     mut assets: Local<Option<TurretAssets>>,
     sector: Option<Res<TestSector>>,
     screen: Option<Res<AppScreen>>,
@@ -229,7 +305,24 @@ pub(crate) fn sync_station_turrets(
             ))
             .with_children(|root| {
                 for (index, mount) in station.kind.spec().turrets.iter().enumerate() {
-                    spawn_turret(root, assets, entity, index, mount);
+                    let Some(server) = server.as_deref() else {
+                        spawn_turret(root, assets, entity, index, mount);
+                        continue;
+                    };
+                    let (path, base_radius) = turret_model(mount.size);
+                    let scene = server.load(GltfAssetLabel::Scene(0).from_asset(path));
+                    root.spawn((
+                        TurretScene {
+                            station: entity,
+                            index,
+                            rigged: false,
+                        },
+                        WorldAssetRoot(scene),
+                        Transform::from_translation(mount.position)
+                            .with_rotation(turret_frame(mount))
+                            .with_scale(Vec3::splat(socket_radius(mount.size) / base_radius)),
+                        Visibility::Inherited,
+                    ));
                 }
             });
     }
@@ -329,6 +422,16 @@ mod tests {
         CombatEvents, DockKind, HOME_SECTOR, PendingShot, WeaponSource, apply_volley,
         spawn_installation, spawn_test_sector,
     };
+
+    #[test]
+    fn every_turret_size_has_a_released_model() {
+        let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        for size in [ModuleSize::Small, ModuleSize::Medium, ModuleSize::Large] {
+            let (path, base_radius) = turret_model(size);
+            assert!(runtime.join(path).is_file(), "{path}");
+            assert!(base_radius > 0.0);
+        }
+    }
 
     #[test]
     fn turrets_get_models_that_follow_their_aim() {

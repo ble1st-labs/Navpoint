@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.mine_sticky",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.mine_sticky.blend",
+    "sha256": "333c2b6e16e159ab483990e6db33829a35ce97d83b3410783dccc890d4e33387"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:mine_sticky"
+  ],
+  "ammunition": "mine_sticky",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 296,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.9315,
+          -0.9348,
+          -0.8848
+        ],
+        "max": [
+          0.9315,
+          0.9348,
+          0.71
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 236,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.9315,
+          -0.9348,
+          -0.8848
+        ],
+        "max": [
+          0.9315,
+          0.9348,
+          0.71
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 84,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.95,
+          -0.95,
+          -0.55
+        ],
+        "max": [
+          0.95,
+          0.95,
+          0.658
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_sticky.lod0.glb",
+      "bytes": 44120,
+      "sha256": "74504f5210ad4a6b11661aacd1d74c23db888ee1ac409bdfe265701129922a6a"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_sticky.lod1.glb",
+      "bytes": 36848,
+      "sha256": "301cacfad60473faebe5d65a58c1a05fe295a42d2601c77a5769020fdbf4f259"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_sticky.lod2.glb",
+      "bytes": 16724,
+      "sha256": "da6dfbfa1d4ff38cc6360e33fb455cd7a8f5c41ea9a6cf328385ec5599ff2e1f"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.mine_sticky_collision.glb",
+      "bytes": 1584,
+      "sha256": "75c26ce94c7dd2694711f1f6a35d5f166653b966d484c004b234bf228ae679e3"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.mine.png",
+      "sha256": "3a3a99c6c0fdd2bd473ed77fc9f156be3a4ecc8e75051a0a5d010a47c3363fb1",
+      "column": 3
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

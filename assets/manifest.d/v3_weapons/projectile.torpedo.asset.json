@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.torpedo",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.torpedo.blend",
+    "sha256": "72d40de040f929a75ca56ef519095110418623026e05ab4bbce2770bf7f51f90"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:torpedo"
+  ],
+  "ammunition": "torpedo",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 240,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.95,
+          -0.9035,
+          -2.7
+        ],
+        "max": [
+          0.95,
+          0.9035,
+          2.76
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 120,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.8398,
+          -0.95,
+          -2.7
+        ],
+        "max": [
+          0.8398,
+          0.95,
+          2.76
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 62,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.8398,
+          -0.8398,
+          -2.7
+        ],
+        "max": [
+          0.8398,
+          0.8398,
+          2.76
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo.lod0.glb",
+      "bytes": 37676,
+      "sha256": "4e7ed2129169381f4f4deb21409c967c6255144f4c0aea7dc2c6b7ed57aebba2"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo.lod1.glb",
+      "bytes": 21536,
+      "sha256": "1583e180556b13462a30174aec24db109e231dd7f5d0d7a6e05e9de0f06380dd"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo.lod2.glb",
+      "bytes": 14028,
+      "sha256": "c7974deab39e098d07d0e960be38d9975da0aa7f646ab0f02928dbc1b0df1686"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo_collision.glb",
+      "bytes": 1576,
+      "sha256": "afe38be89e830a9b67962ea4f25094f39407f8670c1b0e8d7edfa05e01303451"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.torpedo.png",
+      "sha256": "6157a8f811c67e2d0952b09ec8fc15a6b37846f547a35a6385afe44ce2ee286d",
+      "column": 0
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

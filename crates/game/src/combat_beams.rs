@@ -3,7 +3,10 @@
 //! events (never creating firing logic in presentation).
 
 use bevy::prelude::*;
-use navpoint_simulation::{Installation, PendingShot, Position, WeaponSource, installation_frame};
+use navpoint_simulation::{
+    Delivery, Installation, PendingShot, Position, WeaponDefinition, WeaponEffect, WeaponSource,
+    installation_frame,
+};
 
 /// Visible duration in seconds for one discrete pulse shot (followed by the
 /// weapon's simulation recharge/cooldown gap).
@@ -106,9 +109,28 @@ fn beam_transform(start: Vec3, end: Vec3, remaining_seconds: f32) -> Transform {
         .with_scale(Vec3::new(thickness, length, thickness))
 }
 
+/// Only weapons which hit at once draw a pulse; projectiles fly and sustained
+/// beams are drawn while they run.
+pub(crate) fn draws_pulse(weapon: &WeaponDefinition) -> bool {
+    weapon.delivery == Delivery::Instant
+        && !matches!(weapon.effect, Some(WeaponEffect::SustainedBeam { .. }))
+}
+
 /// A station shot is solved from the turret's pivot and drawn from the ends
-/// of its barrels.
-fn muzzle_tip(world: &World, shot: &PendingShot) -> Vec3 {
+/// of its barrels, a ship shot from the muzzles of its weapon model.
+fn muzzle_tip(world: &mut World, shot: &PendingShot) -> Vec3 {
+    if shot.source == WeaponSource::Ship
+        && let Some(muzzle) =
+            crate::ordnance::muzzle_position(world, shot.owner, shot.hardpoint_index)
+    {
+        return muzzle;
+    }
+    if shot.source == WeaponSource::Station
+        && let Some(muzzle) =
+            crate::station_turrets::muzzle_position(world, shot.owner, shot.hardpoint_index)
+    {
+        return muzzle;
+    }
     let mount = (shot.source == WeaponSource::Station)
         .then(|| world.get::<Installation>(shot.owner))
         .flatten()
@@ -139,7 +161,7 @@ pub(crate) fn sync_combat_beams(world: &mut World) {
         new_beams.push(ActiveCombatBeam {
             start: muzzle_tip(world, &shot),
             end,
-            turret: shot.weapon_id.contains("turret"),
+            turret: shot.weapon.rotating,
             remaining_seconds: COMBAT_BEAM_PULSE_SECONDS,
         });
     }

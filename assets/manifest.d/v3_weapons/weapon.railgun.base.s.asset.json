@@ -1,0 +1,132 @@
+{
+  "asset_id": "weapon.railgun.base.s",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.railgun.base.s.blend",
+    "sha256": "3dde8d7ccd7929ef04ca4940aa8a2b026f4d2235202be1d78a0146cf26868070"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.railgun.base.s"
+  ],
+  "family": "railgun",
+  "variant": "base",
+  "size": "s",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 264,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.79,
+          -0.58,
+          -2.3
+        ],
+        "max": [
+          1.03,
+          0.58,
+          1.6
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 140,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.65,
+          -0.58,
+          -2.3
+        ],
+        "max": [
+          1.03,
+          0.36,
+          1.6
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 108,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.65,
+          -0.58,
+          -2.3
+        ],
+        "max": [
+          1.02,
+          0.36,
+          1.6
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.railgun.base.s.lod0.glb",
+      "bytes": 40928,
+      "sha256": "db50cd114cb89fada9dcadbf476dc9fd0c06b03f7c7aba99ca572435580ed148"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.railgun.base.s.lod1.glb",
+      "bytes": 23816,
+      "sha256": "974d5c13d044dda81aa3308afb087c5112db6f4b45b6e8474c4bfc5c7e70239b"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.railgun.base.s.lod2.glb",
+      "bytes": 19400,
+      "sha256": "7d7026b4c4f16a19bb2ab84f81377590d4fcd0961a12f14cbc6f0816a621998b"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.railgun.base.s_collision.glb",
+      "bytes": 1584,
+      "sha256": "32621de90fa322f9a4e26f38c873ce56c28c6187800fb44c23875f7da5a87836"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.railgun.s.png",
+      "sha256": "23ebab72ff1ebdb5231b2410bb68f8a65d57d62b42834e447496d77a28ec1230",
+      "column": 0
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "fixed",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.railgun.base.s_0",
+      "position": [
+        0.0,
+        0.02,
+        -2.3
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

@@ -32,7 +32,8 @@ use crate::state::ShipState;
 use crate::station_modules::StationHull;
 use crate::weapon_geometry::{
     aim_within_tolerance, angle_between, clamp_direction_to_arc, direction_occluded_by_self,
-    energy_boundary_tolerance, range_within_arc, rotate_towards_in_arc, time_boundary_tolerance,
+    energy_boundary_tolerance, occlusion_origin_local, range_within_arc, rotate_towards_in_arc,
+    time_boundary_tolerance,
 };
 use crate::weapons::{Delivery, WeaponEffect, WeaponFamily};
 use crate::{DockedTo, Heading, Position};
@@ -1015,7 +1016,7 @@ fn solve_mount<S: WeaponState>(
         return result;
     }
     if direction_occluded_by_self(
-        context.definition.local_position,
+        occlusion_origin_local(context.definition),
         firing_local,
         distance,
         context.self_occlusion_boxes,

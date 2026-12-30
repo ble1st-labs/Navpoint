@@ -1,0 +1,160 @@
+{
+  "asset_id": "weapon.point_defense.flak.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.point_defense.flak.l.blend",
+    "sha256": "551e8a69ef7739fee462ef572039d2b800fed840eeccda0653fcc88e68c0f154"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.point_defense.flak.l"
+  ],
+  "family": "point_defense",
+  "variant": "flak",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 500,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.935,
+          -0.0,
+          -2.52
+        ],
+        "max": [
+          1.935,
+          3.17,
+          1.75
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 278,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.935,
+          -0.0,
+          -2.52
+        ],
+        "max": [
+          1.935,
+          3.17,
+          1.75
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 144,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.9177,
+          0.0,
+          -2.48
+        ],
+        "max": [
+          1.9177,
+          3.0,
+          1.7
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.point_defense.flak.l.lod0.glb",
+      "bytes": 75536,
+      "sha256": "ef84e3253a1374adff17997ba5f56894e0a4b7ebde733ee7264aaf9b6e08f892"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.point_defense.flak.l.lod1.glb",
+      "bytes": 44892,
+      "sha256": "082a8d9fa25d945f7c7a4559fc08d37e92936cd4a1f9ab8742e8e35459bfa381"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.point_defense.flak.l.lod2.glb",
+      "bytes": 26396,
+      "sha256": "ec7290764ca340007995a66c0e58daf524823d6a902efb904c111e05d63c859a"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.point_defense.flak.l_collision.glb",
+      "bytes": 1556,
+      "sha256": "eee9fb7727776ab5aab11c8318f76e4741785a9422c0274f5447e38f8fcaa00d"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.point_defense.l.png",
+      "sha256": "6b1e7b938f8786371d32fa636a5f039bc725beedfbb92d1eaecd823614ff2705",
+      "column": 2
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "turret",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        1.7,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.point_defense.flak.l_0",
+      "position": [
+        0.0,
+        1.7,
+        -2.48
+      ],
+      "direction": "-Z"
+    }
+  ]
+}
