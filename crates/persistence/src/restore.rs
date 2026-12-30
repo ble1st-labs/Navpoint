@@ -410,6 +410,9 @@ fn restore_ship_hardpoint(
         ammo: snapshot.ammo,
         // Not saved yet: a half made ammunition batch starts over.
         reload_progress: 0.0,
+        // Chosen again in the next step; a mining fraction starts over.
+        auto_target: None,
+        mining_buffer: 0.0,
     })
 }
 

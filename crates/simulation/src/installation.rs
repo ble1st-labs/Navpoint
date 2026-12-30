@@ -95,7 +95,7 @@ impl StationFrame {
 }
 
 /// Entfernung, bei der der Strahl ab `from` in die Box eintritt.
-fn ray_entry(from: Vec3, dir: Vec3, b: LocalAabb) -> Option<f32> {
+pub(crate) fn ray_entry(from: Vec3, dir: Vec3, b: LocalAabb) -> Option<f32> {
     let (mut near, mut far) = (0.0_f32, f32::MAX);
     for axis in 0..3 {
         if dir[axis].abs() < 1e-6 {

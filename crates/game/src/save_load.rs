@@ -264,6 +264,8 @@ fn despawn_live_sector_entities(world: &mut World) {
 fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
     let old_generation = live.get_resource::<SectorGeneration>().map_or(0, |g| g.0);
     despawn_live_sector_entities(live);
+    // What is in flight is not saved and belongs to the game being replaced.
+    navpoint_simulation::clear_projectiles(live);
 
     let loaded_sector = loaded.resource::<TestSector>().clone();
     let mut remap: HashMap<Entity, Entity> = HashMap::new();

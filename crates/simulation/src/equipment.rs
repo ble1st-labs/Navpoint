@@ -439,6 +439,7 @@ pub fn launch_decoys(world: &mut World, ship: Entity) -> Result<u32, DecoyError>
         .min(decoy_launchers(size) * DECOYS_PER_LAUNCHER);
     equipment.decoys -= salvo;
     equipment.decoy_cooldown = DECOY_SALVO_COOLDOWN_SECONDS;
+    crate::projectiles::spawn_decoys(world, ship, salvo);
     Ok(salvo)
 }
 

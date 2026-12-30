@@ -450,14 +450,14 @@ fn every_weapon_reaches_exactly_its_own_range() {
         let (at_range, _) = solve_at(weapon, WeaponSource::Ship, full, weapon.range);
         let (beyond, _) = solve_at(weapon, WeaponSource::Ship, full, weapon.range + 0.5);
         match weapon.family {
-            // Mines are laid, not fired; point defense leaves ships alone.
-            WeaponFamily::MineLayer => assert_eq!(
-                at_range.blocked,
-                Some(FireBlockReason::UnsupportedDelivery),
-                "{}",
+            // Mines are laid without a target; point defense and mining beams
+            // leave ships alone.
+            WeaponFamily::MineLayer => assert!(
+                at_range.shot.is_some() && beyond.shot.is_some(),
+                "{}: {at_range:?}",
                 weapon.id
             ),
-            WeaponFamily::PointDefense => assert_eq!(
+            WeaponFamily::PointDefense | WeaponFamily::MiningBeam => assert_eq!(
                 at_range.blocked,
                 Some(FireBlockReason::InvalidTarget),
                 "{}",

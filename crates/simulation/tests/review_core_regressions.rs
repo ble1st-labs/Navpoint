@@ -197,6 +197,8 @@ fn setup_timing_turret() -> (World, TestSector, Entity) {
     let (mut world, sector) = test_sector();
     let player = sector.player;
     initialize_ship_runtime(&mut world, player, &TIMING_CLASS);
+    // The turret takes the selected neutral target only in this mode.
+    assert!(set_turret_mode(&mut world, player, TurretMode::MyTarget));
     let mut inventory = ModuleInventory::empty(&TIMING_CLASS);
     inventory
         .mount(
@@ -535,6 +537,7 @@ fn active_ship_defense_has_one_charge_only_request_policy() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
     initialize_ship_runtime(&mut world, player, &HAULER_SHIP_CLASS);
+    assert!(set_turret_mode(&mut world, player, TurretMode::MyTarget));
     let mut inventory = ModuleInventory::empty(&HAULER_SHIP_CLASS);
     inventory
         .mount(

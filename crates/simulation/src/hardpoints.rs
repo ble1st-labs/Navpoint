@@ -22,6 +22,9 @@ pub struct HardpointInstance {
     pub module_instance_id: Option<u64>,
     pub aim_direction: Vec3,
     pub target: Option<Entity>,
+    /// What a turret, point defense or mining beam chose for itself this step,
+    /// see [`crate::fire_control`].  Not saved.
+    pub auto_target: Option<Entity>,
     pub auto_acquire: bool,
     /// Hardpoint-level enable gate, independent of `ModuleInstance::active`.
     pub enabled: bool,
@@ -34,6 +37,9 @@ pub struct HardpointInstance {
     pub ammo: u32,
     /// Rounds of the next ammunition batch made so far while docked.
     pub reload_progress: f32,
+    /// Ore a mining beam has worked loose but not yet moved, below one unit
+    /// after each pulse.
+    pub mining_buffer: f32,
 }
 
 impl HardpointInstance {
@@ -43,6 +49,7 @@ impl HardpointInstance {
             module_instance_id: None,
             aim_direction: normalized_local_direction(definition.local_direction),
             target: None,
+            auto_target: None,
             auto_acquire: false,
             enabled: false,
             triggered: false,
@@ -50,6 +57,7 @@ impl HardpointInstance {
             cooldown_remaining: 0.0,
             ammo: 0,
             reload_progress: 0.0,
+            mining_buffer: 0.0,
         }
     }
 
@@ -77,6 +85,7 @@ impl HardpointInstance {
         self.module_instance_id = None;
         self.aim_direction = normalized_local_direction(definition.local_direction);
         self.target = None;
+        self.auto_target = None;
         self.auto_acquire = false;
         self.enabled = false;
         self.triggered = false;
@@ -84,6 +93,7 @@ impl HardpointInstance {
         self.cooldown_remaining = 0.0;
         self.ammo = 0;
         self.reload_progress = 0.0;
+        self.mining_buffer = 0.0;
     }
 
     pub fn install_weapon_state(
@@ -96,6 +106,7 @@ impl HardpointInstance {
         self.module_instance_id = Some(module_instance_id);
         self.aim_direction = normalized_local_direction(definition.local_direction);
         self.target = None;
+        self.auto_target = None;
         self.auto_acquire = false;
         self.enabled = active;
         self.triggered = false;
@@ -103,6 +114,7 @@ impl HardpointInstance {
         self.cooldown_remaining = 0.0;
         self.ammo = weapon.map_or(0, |weapon| weapon.ammo_capacity);
         self.reload_progress = 0.0;
+        self.mining_buffer = 0.0;
     }
 
     /// Angle between two local directions in radians.  This is a geometry

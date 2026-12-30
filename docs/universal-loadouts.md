@@ -128,7 +128,7 @@ Missile-Nutzlast-tags wie `Standard`, `Tiefe`, `Flächenabwehr` und `Salve` sind
 
 ### 4.2 Verhalten, Hardpoints und Werte
 
-Werte stehen als **S · M · L**. **Ladung/Cooldown** in Sekunden; beides läuft gleichzeitig, die Schussfolge ist also der größere Wert. **Energie** ist die Ladeenergie je Schuss. **Herkunft:** *Bestand* = Pulswaffen, die es schon vorher im Spiel gab, *Katalog* = Konzeptwerte der Tabelle oben, *neu* = erster Vorschlag ohne Erprobung. Alle Zeilen und Varianten stehen als Definitionen in `crates/simulation` (Stand der Mechaniken: 4.5).
+Werte stehen als **S · M · L**. **Ladung/Cooldown** in Sekunden; beides läuft gleichzeitig, die Schussfolge ist also der größere Wert. **Energie** ist die Ladeenergie je Schuss. **Herkunft:** *Bestand* = Pulswaffen, die es schon vorher im Spiel gab, *Katalog* = Konzeptwerte der Tabelle oben, *neu* = erster Vorschlag ohne Erprobung. Alle Zeilen und Varianten stehen als Definitionen in `crates/simulation` (Stand der Mechaniken: 4.5 und 4.6).
 
 | Waffe | Verhalten | Hardpoint | Ladung/Cooldown | Munition | Schaden | Energie | Herkunft |
 |---|---|---|---|---|---|---|---|
@@ -263,7 +263,40 @@ Die Faktoren der Schadensart gelten getrennt: Der Anteil eines Schusses, der auf
 
 **Montage:** Feste Waffen passen auf feste, Turmwaffen auf drehbare Fassungen, Werfer auf beide. Die Waffenfassungen von Standard, Scout, Miner und Hauler haben keine Waffenliste mehr; drehbare nehmen auch Defense-Module. Große feste Waffen haben noch keine Fassung. Angedockt wird die Waffe einer Fassung in einem Schritt getauscht.
 
-**Noch nicht wirksam:** Railgeschosse, Raketen und Torpedos treffen noch sofort; Minenwerfer lassen sich montieren, legen aber noch nicht; Punktverteidigung hat noch kein Ziel; Sondereffekte, Explosionsradien und die Förderwerte der Bergbaustrahlen wirken noch nicht.
+### 4.6 Geschosse, Wirkungen und Turmmodi (neu)
+
+**Geschosse:** Railgeschosse, Raketen, Torpedos und Minen sind eigene Objekte mit Flugbahn, Lebensdauer und Treffer. Schiffe, Stationen und Asteroiden halten sie auf; das eigene Schiff trifft sich nicht selbst. Railgeschosse halten vor, soweit der Winkel der Fassung reicht; zielsuchende Geschosse starten innerhalb des Fassungswinkels und drehen dann mit ihrer Wendegeschwindigkeit. Zielsuchende Geschosse fliegen höchstens die 1,5-fache Reichweite, eine Mine liegt 120 s. Flächenschwarm und Näherungsmine wirken im Umkreis. Ein Sektorwechsel beendet alles, was fliegt oder liegt; im Spielstand steht es nicht.
+
+**Minen:** Abzug ohne Ziel, die Mine liegt hinter dem Heck. Jedes fremde Schiff, das ihr mit dem Rumpf auf den Zündradius nahe kommt, löst sie aus, auch ein neutrales. Die Lockmine sieht für andere wie ein Frachtbehälter aus und wird von deren Punktverteidigung nicht beschossen. Die Haftmine halbiert die Höchstgeschwindigkeit für 5 s.
+
+**Punktverteidigung:** arbeitet in jedem Turmmodus selbst. Sie schießt nur auf fremde Geschosse und Minen (Drohnen gibt es in der Simulation noch nicht) und dreht sich schon auf ein Geschoss ein, bevor es in Reichweite ist. Ihr Schaden zählt ohne Faktor gegen die Trefferpunkte des Geschosses; Flak trifft alles im Splitterradius.
+
+| Geschoss | Trefferpunkte |
+|---|---:|
+| Railgeschoss, Schwarmrakete | 4 |
+| Lenkrakete | 7 |
+| Dichtschwarm | 8 |
+| Mine | 12 |
+| Torpedo | 14 |
+
+**Täuschkörper:** fliegen mit 150 u/s nach allen Seiten und brennen 4 s. Ein zielsuchendes Geschoss, das bis auf 500 u an eine Salve seines Ziels herankommt, folgt einem davon; jeder Täuschkörper zieht nur ein Geschoss. Störfest überhört die erste, dritte … Salve, der es begegnet.
+
+**Wirkungen:** Überlader: eigener Schild 3 s aus. EMP-Torpedo: Türme und Antrieb 5 s aus. Lähmer: Antrieb 3 s aus. Ein Schiff ohne Antrieb treibt weiter. Schneider: 1,5 s Dauerstrahl, der Schaden verteilt sich darauf; er reißt ab, wenn das Ziel Reichweite oder Winkel verlässt. Durchschlag: das Geschoss fliegt durch ein Schiff weiter und trifft das nächste mit 50 %. Sturm: jenseits der halben Reichweite geht jeder zweite Schuss an einem Schiff vorbei. Wirkungen enden beim Sektorwechsel.
+
+**Bergbaustrahlen** auf Waffenfassungen fördern und beschädigen keine Schiffe. Sie nehmen den gewählten Asteroiden, sonst den nächsten, solange der Abzug gehalten wird. Die Vorliebe des Feinstrahls für wertvolles Erz hat noch keine Wirkung, weil es nur eine Erzsorte gibt.
+
+**Versorgung:** Bekommt eine Waffe ihren Dauerbedarf nicht voll, schießt sie nicht.
+
+**Turmmodi:** eine Einstellung je Spielerschiff für alle drehbaren Fassungen mit Kanonen und Lasern. Türme feuern ohne Abzug, sobald Modul und Fassung eingeschaltet sind.
+
+| Modus | Ziele |
+|---|---|
+| Verteidigen (Standard) | wer das Schiff in den letzten 60 s getroffen hat |
+| Mein Ziel | das gewählte Ziel, sonst wie Verteidigen |
+| Feuer frei | jeder Feind in Reichweite und Winkel: Angreifer, als feindlich markierte Schiffe und Stationen, die auf das Schiff schießen |
+| Aus | nichts; die Türme ziehen keine Energie |
+
+Jeder Turm nimmt für sich das nächste Ziel, das er erreicht. Raketenwerfer, Minenleger, Bergbaustrahlen und feste Waffen schießen weiter nur auf Befehl. Stationstürme sind unverändert.
 
 ## 4a. Täuschkörper (Munition)
 
@@ -273,7 +306,7 @@ Die Faktoren der Schadensart gelten getrennt: Der Anteil eines Schusses, der auf
 
 - **Salve:** je Werfer 4 Stück, danach `3 s` Nachladezeit. Im Sektor Taste `J`.
 - **Fertigung:** angedockt entstehen `2,5` Täuschkörper je Sekunde; je 10 Stück kosten `1 Alloy + 1 Ore`. Das Material kommt aus dem Lager der Station, sonst aus dem eigenen Frachtraum. Unterwegs wird nichts gefertigt, und die Fertigung braucht noch keine Energie.
-- **Wirkung:** noch keine, es gibt keine Raketen.
+- **Wirkung:** zielsuchende Geschosse folgen ihnen statt dem Schiff (§4.6).
 
 | Schiffsklasse | Werfer | Magazin je Werfer | Magazin gesamt | Salven |
 |---|---:|---:|---:|---:|

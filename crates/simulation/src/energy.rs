@@ -483,6 +483,8 @@ pub fn ship_consumer_requests_with_delta(
             // demand a weapon declares (point defense, defense pulse, mining
             // beams) is drawn on top.
             let demand = match module.definition.weapon {
+                // Turrets switched off draw nothing.
+                Some(weapon) if turret_is_off(world, ship, module.instance_id, weapon) => 0.0,
                 Some(weapon) => weapon.idle_demand,
                 None if module.definition.is_weapon() => 0.0,
                 None => module.definition.energy_demand,
@@ -502,12 +504,31 @@ pub fn ship_consumer_requests_with_delta(
         ship,
         fixed_delta_seconds,
     ));
-    if let Some(shield_request) =
-        crate::shields::ship_shield_energy_request(world, ship, fixed_delta_seconds)
+    if !crate::effects::shield_is_off(world, ship)
+        && let Some(shield_request) =
+            crate::shields::ship_shield_energy_request(world, ship, fixed_delta_seconds)
     {
         requests.push(shield_request);
     }
     requests
+}
+
+/// Whether the module sits in a turret whose ship has its turrets off.
+fn turret_is_off(world: &World, ship: Entity, instance_id: u64, weapon: &WeaponDefinition) -> bool {
+    use crate::fire_control::{FireControl, TurretMode, fire_control, turret_mode};
+    if turret_mode(world, ship) != TurretMode::Off {
+        return false;
+    }
+    let Some(class) = world.get::<crate::state::ShipState>(ship).map(|s| s.class) else {
+        return false;
+    };
+    world
+        .get::<crate::ModuleInventory>(ship)
+        .into_iter()
+        .flat_map(|inventory| &inventory.hardpoints)
+        .filter(|hardpoint| hardpoint.module_instance_id == Some(instance_id))
+        .filter_map(|hardpoint| class.hardpoint_definitions.get(hardpoint.definition_index))
+        .any(|definition| fire_control(world, ship, definition, weapon) == FireControl::Turret)
 }
 
 /// Compatibility wrapper for callers that do not need a custom delta.

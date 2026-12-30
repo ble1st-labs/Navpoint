@@ -7,6 +7,7 @@ use crate::cargo::{CargoError, CargoTransferDirection, CargoTransferReceipt, tra
 use crate::coupling::{CouplingError, release_coupling, request_coupling};
 use crate::definitions::{CargoClassDefinition, ModuleDefinition, ModuleSlot};
 use crate::escape_pods::{EscapePodError, command_involves_ejected};
+use crate::fire_control::{TurretMode, set_turret_mode};
 use crate::modules::{ModuleError, ModuleInventory};
 use crate::state::{mount_module, set_module_active, swap_weapon, unmount_module};
 use crate::station_modules::{
@@ -61,6 +62,11 @@ pub enum SimulationCommand {
     UnmountModule {
         ship: Entity,
         instance_id: u64,
+    },
+    /// The one setting of all rotating guns of a player ship.
+    SetTurretMode {
+        ship: Entity,
+        mode: TurretMode,
     },
     SetModuleActive {
         ship: Entity,
@@ -262,6 +268,7 @@ pub enum CommandSuccess {
     ModuleUnmounted(u64),
     /// The instance on the mount after the exchange.
     WeaponSwapped(Option<u64>),
+    TurretModeChanged,
     ModuleActivationChanged,
     TargetAssigned,
     WeaponEnableChanged,
@@ -597,6 +604,13 @@ pub fn execute_command(
         } => swap_weapon(world, ship, hardpoint_index, definition)
             .map(CommandSuccess::WeaponSwapped)
             .map_err(CommandError::from),
+        SimulationCommand::SetTurretMode { ship, mode } => {
+            if set_turret_mode(world, ship, mode) {
+                Ok(CommandSuccess::TurretModeChanged)
+            } else {
+                Err(WeaponError::UnsupportedOwner.into())
+            }
+        }
         SimulationCommand::SetModuleActive {
             ship,
             instance_id,

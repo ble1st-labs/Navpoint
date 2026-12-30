@@ -238,6 +238,16 @@ pub fn ray_sphere_hit(origin: Vec3, direction: Vec3, center: Vec3, radius: f32) 
 /// Forward barrel tip offset matching `weapon.mining_beam_fixed_1.m.lod0.glb`.
 pub const MINING_LASER_MUZZLE_FORWARD: f32 = 2.6;
 
+/// The point of the asteroid's surface that faces `from`.
+pub fn asteroid_surface_point(from: Vec3, center: Vec3, radius: f32) -> Vec3 {
+    let outward = (from - center).normalize_or_zero();
+    if from.distance(center) <= radius {
+        from
+    } else {
+        center + outward * radius
+    }
+}
+
 /// Compute a Point-A-to-Point-B mining laser beam starting at the front emitter
 /// tip of the ship's utility hardpoint (`start`) and ending at the exact surface
 /// contact point on the asteroid (`end`).

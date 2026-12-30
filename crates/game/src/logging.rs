@@ -751,6 +751,64 @@ fn log_combat_event(event: CombatEvent) {
                 "Production output delivered"
             );
         }
+        CombatEvent::MineLaid { owner, weapon, .. } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?owner,
+                weapon_id = weapon.id,
+                "Mine laid"
+            );
+        }
+        CombatEvent::ProjectileImpact {
+            weapon,
+            owner,
+            target,
+            ..
+        } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?owner,
+                ?target,
+                weapon_id = weapon.id,
+                "Projectile impact"
+            );
+        }
+        CombatEvent::ProjectileIntercepted { weapon, by, .. } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?by,
+                weapon_id = weapon.id,
+                "Projectile intercepted"
+            );
+        }
+        CombatEvent::ProjectileDecoyed { weapon, .. } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                weapon_id = weapon.id,
+                "Projectile drawn off by a decoy"
+            );
+        }
+        CombatEvent::PointDefenseFired { owner, weapon, .. } => {
+            bevy::log::debug!(
+                target: "navpoint::combat",
+                ?owner,
+                weapon_id = weapon.id,
+                "Point defense fired"
+            );
+        }
+        CombatEvent::EffectApplied {
+            target,
+            effect,
+            seconds,
+        } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?target,
+                ?effect,
+                seconds,
+                "Weapon effect started"
+            );
+        }
     }
 }
 

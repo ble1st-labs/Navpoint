@@ -602,6 +602,8 @@ fn charge_is_prioritized_and_brownout_slows_without_raw_draw() {
 fn turret_rotation_is_finite_shortest_path_and_aim_error_uses_unclamped_target() {
     let (mut world, sector) = weapon_sector();
     let player = sector.player;
+    // Turrets leave a neutral ship alone unless told to take the selection.
+    assert!(set_turret_mode(&mut world, player, TurretMode::MyTarget));
     let target = sector.npcs[0];
     let muzzle = target_at_muzzle(player, &world, 2, Vec3::NEG_Z, 0.0);
     // A target to the right requires a finite yaw rotation.
@@ -636,6 +638,8 @@ fn turret_rotation_is_finite_shortest_path_and_aim_error_uses_unclamped_target()
 fn turret_arc_clamp_blocks_outside_then_reentry_rotates_back() {
     let (mut world, sector) = weapon_sector();
     let player = sector.player;
+    // Turrets leave a neutral ship alone unless told to take the selection.
+    assert!(set_turret_mode(&mut world, player, TurretMode::MyTarget));
     let target = sector.npcs[0];
     let muzzle = target_at_muzzle(player, &world, 2, Vec3::NEG_Z, 0.0);
     // Standard turret pitch arc is one radian; pure +Y is outside it.

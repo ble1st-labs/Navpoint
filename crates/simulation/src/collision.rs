@@ -54,7 +54,7 @@ pub fn hull_spheres(class: ShipClassId) -> &'static [(f32, f32)] {
     }
 }
 
-fn spheres(world: &World, ship: Entity) -> Option<Vec<(Vec3, f32)>> {
+pub(crate) fn ship_spheres(world: &World, ship: Entity) -> Option<Vec<(Vec3, f32)>> {
     if world.get::<EscapePodEjected>(ship).is_some() || world.get::<DockedTo>(ship).is_some() {
         return None;
     }
@@ -87,7 +87,8 @@ pub(crate) fn resolve_ship_collisions(world: &mut World, npcs: &[Entity]) {
         {
             continue;
         }
-        let (Some(own), Some(theirs)) = (spheres(world, player), spheres(world, other)) else {
+        let (Some(own), Some(theirs)) = (ship_spheres(world, player), ship_spheres(world, other))
+        else {
             continue;
         };
         // The deepest overlap decides the push.
@@ -298,7 +299,7 @@ fn steer_around(
     let mut next = position + station.rotation() * along;
     set_motion(world, npc, next, velocity);
     // The way along the face may end at a ledge: only further out helps then.
-    if let Some(spheres) = spheres(world, npc) {
+    if let Some(spheres) = ship_spheres(world, npc) {
         let local = spheres
             .iter()
             .map(|&(centre, radius)| (station.local(centre), radius))
@@ -354,7 +355,7 @@ pub(crate) fn resolve_station_collisions(world: &mut World, config: SimulationCo
                 continue;
             }
             // Docked and ejected ships have no spheres.
-            let Some(spheres) = spheres(world, ship) else {
+            let Some(spheres) = ship_spheres(world, ship) else {
                 break;
             };
             // The way it wanted to go, before the wall takes it.

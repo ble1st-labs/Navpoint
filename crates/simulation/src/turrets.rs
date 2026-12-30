@@ -1,7 +1,8 @@
 //! Deterministic, explicit-target weapon solving for ships and stations.
 //!
-//! There are no projectiles and no automatic target acquisition in this
-//! module.  A mount charges only from its prioritized `EnergyState`
+//! The solver fires at the target it is given; who chooses it stands in
+//! [`crate::fire_control`].  [`resolve_volley`] then turns every shot into an
+//! instant hit, a projectile, a mine, a beam or a point defense hit.  A mount charges only from its prioritized `EnergyState`
 //! allocation; firing consumes the local stored charge, never a second raw
 //! capacitor draw.  All directions stored by mounts are owner-local.
 //!
@@ -11,16 +12,21 @@
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
+use crate::beams::{self, has_running_beam};
 use crate::definitions::{
     EnergyPriority, HardpointDefinition, LocalAabb, WeaponDefinition, validate_hardpoint_rest,
 };
-use crate::energy::{ConsumerId, ConsumerState, EnergyConsumerRequest};
+use crate::effects::{apply_effect, shield_is_off, turrets_are_off};
+use crate::energy::{ConsumerId, ConsumerState, EnergyConsumerRequest, EnergyState};
+use crate::fire_control::{FireControl, fire_control, mount_view, record_attack, turret_mode};
 use crate::hardpoints::{
-    StationDefense, hardpoint_frame_basis, hardpoint_to_ship_direction, local_to_world_direction,
-    ship_to_hardpoint_direction, world_to_local_direction,
+    HardpointInstance, StationDefense, hardpoint_frame_basis, hardpoint_to_ship_direction,
+    local_to_world_direction, ship_to_hardpoint_direction, world_to_local_direction,
 };
 use crate::installation::{Installation, installation_frame, stations_in};
+use crate::mining::{Asteroid, asteroid_surface_point};
 use crate::modules::ModuleInventory;
+use crate::projectiles::{self, Projectile};
 use crate::shields::ShieldState;
 use crate::state::ShipState;
 use crate::station_modules::StationHull;
@@ -28,7 +34,7 @@ use crate::weapon_geometry::{
     aim_within_tolerance, angle_between, clamp_direction_to_arc, direction_occluded_by_self,
     energy_boundary_tolerance, range_within_arc, rotate_towards_in_arc, time_boundary_tolerance,
 };
-use crate::weapons::Delivery;
+use crate::weapons::{Delivery, WeaponEffect, WeaponFamily};
 use crate::{DockedTo, Heading, Position};
 
 /// Common mutable view used by the ship and station solvers.
@@ -186,8 +192,6 @@ pub enum FireBlockReason {
     Cooldown,
     InsufficientCharge,
     InvalidWeapon,
-    /// The weapon's delivery is not simulated yet: mine layers.
-    UnsupportedDelivery,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -288,6 +292,44 @@ pub enum CombatEvent {
         module_instance_id: u64,
         recipe: &'static str,
     },
+    /// A mine now lies at `position`.
+    MineLaid {
+        owner: Entity,
+        weapon: &'static WeaponDefinition,
+        position: Vec3,
+    },
+    /// A projectile or mine struck or went off; `target` is `None` for rock.
+    ProjectileImpact {
+        weapon: &'static WeaponDefinition,
+        owner: Entity,
+        target: Option<Entity>,
+        position: Vec3,
+    },
+    /// Point defense shot a projectile or mine down.
+    ProjectileIntercepted {
+        weapon: &'static WeaponDefinition,
+        by: Entity,
+        position: Vec3,
+    },
+    /// A decoy drew a homing projectile off its target.
+    ProjectileDecoyed {
+        weapon: &'static WeaponDefinition,
+        position: Vec3,
+    },
+    /// A point defense shot, from its muzzle to the projectile it aimed at.
+    PointDefenseFired {
+        owner: Entity,
+        hardpoint_index: usize,
+        weapon: &'static WeaponDefinition,
+        from: Vec3,
+        to: Vec3,
+    },
+    /// A lasting effect started on `target`.
+    EffectApplied {
+        target: Entity,
+        effect: WeaponEffect,
+        seconds: f32,
+    },
 }
 
 pub type WeaponEvent = CombatEvent;
@@ -330,9 +372,21 @@ fn valid_weapon(weapon: &WeaponDefinition) -> bool {
         && weapon.damage > 0.0
 }
 
+/// What kind of thing a mount is asked to deal with.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum TargetKind {
+    /// A ship or station.
+    Vessel,
+    /// A projectile for point defense or an asteroid for a mining beam.
+    Object,
+    /// None yet: point defense charges ahead of time.
+    Ahead,
+}
+
 fn basic_charge_gate<S: WeaponState>(
     state: &S,
     context: &WeaponContext,
+    kind: TargetKind,
 ) -> Result<(), FireBlockReason> {
     if validate_hardpoint_rest(context.definition).is_err() {
         return Err(FireBlockReason::InvalidWeapon);
@@ -353,6 +407,13 @@ fn basic_charge_gate<S: WeaponState>(
     if context.uses_magazine() && state.weapon_ammo() == 0 {
         return Err(FireBlockReason::NoAmmo);
     }
+    if !valid_weapon(context.weapon) {
+        return Err(FireBlockReason::InvalidWeapon);
+    }
+    // A mine is laid without a target.
+    if kind == TargetKind::Ahead || context.weapon.delivery == Delivery::Mine {
+        return Ok(());
+    }
     let Some(target) = state.weapon_target() else {
         return Err(FireBlockReason::NoTarget);
     };
@@ -364,15 +425,7 @@ fn basic_charge_gate<S: WeaponState>(
     if !context.target_damageable {
         return Err(FireBlockReason::InvalidTarget);
     }
-    if !valid_weapon(context.weapon) {
-        return Err(FireBlockReason::InvalidWeapon);
-    }
-    if matches!(context.weapon.delivery, Delivery::Mine) {
-        return Err(FireBlockReason::UnsupportedDelivery);
-    }
-    // Ships and stations are the only targets there are; point defense waits
-    // for projectiles, mines and drones.
-    if !context.weapon.targets_ships() {
+    if kind == TargetKind::Vessel && !context.weapon.targets_ships() {
         return Err(FireBlockReason::InvalidTarget);
     }
     Ok(())
@@ -389,7 +442,25 @@ pub fn charge_request_for_state<S: WeaponState>(
     definition_order: usize,
     fixed_delta_seconds: f32,
 ) -> Option<EnergyConsumerRequest> {
-    if basic_charge_gate(state, context).is_err()
+    charge_request(
+        state,
+        context,
+        TargetKind::Vessel,
+        consumer_id,
+        definition_order,
+        fixed_delta_seconds,
+    )
+}
+
+fn charge_request<S: WeaponState>(
+    state: &S,
+    context: &WeaponContext,
+    kind: TargetKind,
+    consumer_id: ConsumerId,
+    definition_order: usize,
+    fixed_delta_seconds: f32,
+) -> Option<EnergyConsumerRequest> {
+    if basic_charge_gate(state, context, kind).is_err()
         || !fixed_delta_seconds.is_finite()
         || fixed_delta_seconds <= 0.0
     {
@@ -518,21 +589,32 @@ fn context_for_mount(
         .get::<Heading>(identity.owner)
         .copied()
         .unwrap_or_else(|| Heading::new(0.0, 0.0));
-    // A station is aimed at on its hull, not at its origin deep inside.
+    let projectile = target.and_then(|entity| world.get::<Projectile>(entity));
+    let asteroid = target.and_then(|entity| world.get::<Asteroid>(entity));
+    // A station is aimed at on its hull, not at its origin deep inside, an
+    // asteroid on the surface that faces the mount.
     let target_position = target.and_then(|entity| {
+        if let Some(projectile) = projectile {
+            return Some(projectile.position);
+        }
+        let muzzle = crate::hardpoints::muzzle_world_position(owner_position, heading, definition);
+        if let Some(asteroid) = asteroid {
+            let center = world.get::<Position>(entity)?.0;
+            return Some(asteroid_surface_point(muzzle, center, asteroid.radius));
+        }
         let station = installation_frame(world, entity);
         station.map_or_else(
             || world.get::<Position>(entity).map(|p| p.0),
             |station| {
-                let muzzle =
-                    crate::hardpoints::muzzle_world_position(owner_position, heading, definition);
                 let along = (!definition.is_rotating())
                     .then(|| local_to_world_direction(Vec3::NEG_Z, heading));
                 Some(station.hit_point(muzzle, along))
             },
         )
     });
-    let target_damageable = target.is_some_and(|entity| target_is_damageable(world, entity));
+    let target_damageable = projectile.is_some()
+        || asteroid.is_some_and(|asteroid| asteroid.ore_remaining > 0.0)
+        || target.is_some_and(|entity| target_is_damageable(world, entity));
     let self_occlusion_boxes: &'static [LocalAabb] = if identity.source == WeaponSource::Ship {
         world
             .get::<ShipState>(identity.owner)
@@ -558,31 +640,65 @@ fn context_for_mount(
     }
 }
 
-/// Build only explicit, basic-condition charge requests for one ship.
+/// One occupied weapon mount as the solver sees it this step.
+struct ShipMount {
+    view: HardpointInstance,
+    definition: &'static HardpointDefinition,
+    weapon: &'static WeaponDefinition,
+    control: FireControl,
+    module_id: u64,
+    module_active: bool,
+    definition_order: usize,
+}
+
+/// `None` for an empty mount and for a rotating one knocked out by an EMP.
+fn ship_mount(
+    world: &World,
+    ship: Entity,
+    inventory: &ModuleInventory,
+    index: usize,
+) -> Option<ShipMount> {
+    let class = world.get::<ShipState>(ship)?.class;
+    let hardpoint = inventory.hardpoints.get(index)?;
+    let module = inventory.module(hardpoint.module_instance_id?)?;
+    let weapon = module.definition.weapon?;
+    let definition = class
+        .hardpoint_definitions
+        .get(hardpoint.definition_index)?;
+    if definition.is_rotating() && turrets_are_off(world, ship) {
+        return None;
+    }
+    let control = fire_control(world, ship, definition, weapon);
+    Some(ShipMount {
+        view: mount_view(hardpoint, control, turret_mode(world, ship)),
+        definition,
+        weapon,
+        control,
+        module_id: module.instance_id,
+        module_active: module.active,
+        definition_order: module.definition.definition_order,
+    })
+}
+
+fn target_kind(control: FireControl) -> TargetKind {
+    match control {
+        FireControl::PointDefense | FireControl::Mining => TargetKind::Object,
+        FireControl::Manual | FireControl::Turret => TargetKind::Vessel,
+    }
+}
+
+/// Build the charge requests of one ship's mounts that may fire.
 pub fn ship_weapon_charge_requests(
     world: &World,
     ship: Entity,
     fixed_delta_seconds: f32,
 ) -> Vec<EnergyConsumerRequest> {
-    let Some(state) = world.get::<ShipState>(ship) else {
-        return Vec::new();
-    };
     let Some(inventory) = world.get::<ModuleInventory>(ship) else {
         return Vec::new();
     };
-    let class = state.class;
     let mut requests = Vec::new();
-    for (index, hardpoint) in inventory.hardpoints.iter().enumerate() {
-        let Some(module_id) = hardpoint.module_instance_id else {
-            continue;
-        };
-        let Some(module) = inventory.module(module_id) else {
-            continue;
-        };
-        let Some(weapon) = module.definition.weapon else {
-            continue;
-        };
-        let Some(definition) = class.hardpoint_definitions.get(hardpoint.definition_index) else {
+    for index in 0..inventory.hardpoints.len() {
+        let Some(mount) = ship_mount(world, ship, inventory, index) else {
             continue;
         };
         let context = context_for_mount(
@@ -592,17 +708,24 @@ pub fn ship_weapon_charge_requests(
                 owner: ship,
                 hardpoint_index: index,
             },
-            definition,
-            weapon,
-            module.active,
-            hardpoint.target,
+            mount.definition,
+            mount.weapon,
+            mount.module_active,
+            mount.view.target,
             fixed_delta_seconds,
         );
-        if let Some(request) = charge_request_for_state(
-            hardpoint,
+        // Point defense is charged before anything comes at it.
+        let kind = if mount.control == FireControl::PointDefense {
+            TargetKind::Ahead
+        } else {
+            target_kind(mount.control)
+        };
+        if let Some(request) = charge_request(
+            &mount.view,
             &context,
+            kind,
             ConsumerId::Hardpoint(ship, index),
-            module.definition.definition_order,
+            mount.definition_order,
             fixed_delta_seconds,
         ) {
             requests.push(request);
@@ -621,6 +744,9 @@ pub fn station_weapon_charge_requests(
     let Some(defense) = world.get::<StationDefense>(station) else {
         return Vec::new();
     };
+    if turrets_are_off(world, station) {
+        return Vec::new();
+    }
     let Some(definition) = defense.definition else {
         return Vec::new();
     };
@@ -770,10 +896,18 @@ pub fn advance_station_weapon_timers(world: &mut World, station: Entity, fixed_d
 /// state and return a pending shot.  Hull damage is deliberately deferred to
 /// [`apply_volley`].
 pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> WeaponStep {
+    solve_mount(state, context, TargetKind::Vessel)
+}
+
+fn solve_mount<S: WeaponState>(
+    state: &mut S,
+    context: &WeaponContext,
+    kind: TargetKind,
+) -> WeaponStep {
     // Rotating turrets track their explicitly assigned target smoothly even
     // before firing is enabled/triggered or charged, without firing or drawing
     // charge, ammo, or cooldown.
-    let gate = basic_charge_gate(state, context);
+    let gate = basic_charge_gate(state, context, kind);
     if let Err(reason) = gate {
         if context.definition.is_rotating()
             && !context.owner_docked
@@ -806,6 +940,9 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
             }
         }
         return WeaponStep::blocked(reason);
+    }
+    if context.weapon.delivery == Delivery::Mine {
+        return solve_mine_layer(state, context);
     }
     let Some(target) = state.weapon_target() else {
         return WeaponStep::blocked(FireBlockReason::NoTarget);
@@ -931,6 +1068,56 @@ pub fn solve_weapon<S: WeaponState>(state: &mut S, context: &WeaponContext) -> W
     result
 }
 
+/// A mine layer only needs its charge and cooldown; the shot names the own
+/// ship, there is no target.
+fn solve_mine_layer<S: WeaponState>(state: &mut S, context: &WeaponContext) -> WeaponStep {
+    let cooldown = state.weapon_cooldown();
+    if !cooldown.is_finite()
+        || cooldown > time_boundary_tolerance(cooldown, context.fixed_delta_seconds)
+    {
+        return WeaponStep::blocked(FireBlockReason::Cooldown);
+    }
+    let required = context.weapon.required_charge_energy();
+    let charge = state.weapon_charge();
+    if !charge.is_finite() || charge < required {
+        return WeaponStep::blocked(FireBlockReason::InsufficientCharge);
+    }
+    if context.uses_magazine() {
+        state.set_weapon_ammo(state.weapon_ammo().saturating_sub(1));
+    }
+    state.set_weapon_charge((charge - required).max(0.0));
+    state.set_weapon_cooldown(context.weapon.cooldown_seconds.max(0.0));
+    let muzzle_position = crate::hardpoints::muzzle_world_position(
+        context.owner_position,
+        context.heading,
+        context.definition,
+    );
+    WeaponStep {
+        shot: Some(PendingShot {
+            source: context.source,
+            owner: context.owner,
+            hardpoint_index: context.hardpoint_index,
+            target: context.owner,
+            weapon_id: context.weapon.id,
+            weapon: context.weapon,
+            damage: context.weapon.damage,
+            muzzle_position,
+            direction: local_to_world_direction(Vec3::Z, context.heading),
+        }),
+        blocked: None,
+        distance: None,
+        aim_error: None,
+    }
+}
+
+/// Whether the continuous demand of a weapon module was not met this step.
+fn underpowered(world: &World, ship: Entity, module_id: u64) -> bool {
+    world
+        .get::<EnergyState>(ship)
+        .and_then(|energy| energy.supply_ratio(ConsumerId::Module(module_id)))
+        .is_some_and(|ratio| ratio < 1.0 - 1e-4)
+}
+
 /// Solve all occupied mounts on one ship in vector order, then commit the
 /// inventory once.  No hull is changed until the stable volley is applied.
 pub fn solve_ship_weapons(
@@ -939,28 +1126,16 @@ pub fn solve_ship_weapons(
     fixed_delta_seconds: f32,
     shots: &mut Vec<PendingShot>,
 ) {
-    let Some(class) = world.get::<ShipState>(ship).map(|state| state.class) else {
-        return;
-    };
     let Some(mut inventory) = world.get::<ModuleInventory>(ship).cloned() else {
         return;
     };
     for index in 0..inventory.hardpoints.len() {
-        let hardpoint = &inventory.hardpoints[index];
-        let Some(module_id) = hardpoint.module_instance_id else {
+        let Some(mut mount) = ship_mount(world, ship, &inventory, index) else {
             continue;
         };
-        let Some(module) = inventory.module(module_id) else {
+        if underpowered(world, ship, mount.module_id) || has_running_beam(world, ship, index) {
             continue;
-        };
-        let Some(weapon) = module.definition.weapon else {
-            continue;
-        };
-        let Some(definition) = class.hardpoint_definitions.get(hardpoint.definition_index) else {
-            continue;
-        };
-        let target = hardpoint.target;
-        let module_active = module.active;
+        }
         let context = context_for_mount(
             world,
             MountIdentity {
@@ -968,28 +1143,28 @@ pub fn solve_ship_weapons(
                 owner: ship,
                 hardpoint_index: index,
             },
-            definition,
-            weapon,
-            module_active,
-            target,
+            mount.definition,
+            mount.weapon,
+            mount.module_active,
+            mount.view.target,
             fixed_delta_seconds,
         );
-        let before = inventory.hardpoints[index].clone();
-        let result = solve_weapon(&mut inventory.hardpoints[index], &context);
-        if let Some(shot) = result.shot {
-            // No fire through a station: the mount keeps aiming but the shot
-            // and what it would have cost are taken back.
-            if context
-                .target_position
-                .is_some_and(|aim| station_in_the_way(world, &shot, aim))
-            {
-                let mount = &mut inventory.hardpoints[index];
-                mount.charge = before.charge;
-                mount.ammo = before.ammo;
-                mount.cooldown_remaining = before.cooldown_remaining;
-            } else {
-                shots.push(shot);
-            }
+        let result = solve_mount(&mut mount.view, &context, target_kind(mount.control));
+        // No fire through a station: the mount keeps aiming but the shot and
+        // what it would have cost are taken back.  A mine drops where it is.
+        let blocked = result.shot.is_some_and(|shot| {
+            shot.weapon.delivery != Delivery::Mine
+                && context
+                    .target_position
+                    .is_some_and(|aim| station_in_the_way(world, &shot, aim))
+        });
+        let hardpoint = &mut inventory.hardpoints[index];
+        hardpoint.aim_direction = mount.view.aim_direction;
+        if !blocked {
+            hardpoint.charge = mount.view.charge;
+            hardpoint.ammo = mount.view.ammo;
+            hardpoint.cooldown_remaining = mount.view.cooldown_remaining;
+            shots.extend(result.shot);
         }
     }
     world.entity_mut(ship).insert(inventory);
@@ -1030,6 +1205,9 @@ pub fn solve_station_weapons(
     let Some(weapon) = module.definition.weapon else {
         return;
     };
+    if turrets_are_off(world, station) {
+        return;
+    }
     let context = context_for_mount(
         world,
         MountIdentity {
@@ -1057,11 +1235,13 @@ pub fn solve_station_weapons(
     world.entity_mut(station).insert(defense);
 }
 
-/// One shot on its way into a target.
+/// One hit on its way into a target.
 #[derive(Debug, Clone, Copy)]
-struct Hit {
-    damage: f32,
-    weapon: &'static WeaponDefinition,
+pub(crate) struct Hit {
+    pub damage: f32,
+    pub weapon: &'static WeaponDefinition,
+    pub owner: Entity,
+    pub source: WeaponSource,
 }
 
 /// What a volley does to one target.
@@ -1130,35 +1310,95 @@ fn split_damage(hits: &[Hit], shield: f32, is_ship: bool) -> DamageSplit {
     split
 }
 
-/// Apply a stable volley.  Shots are collected before any hull mutation;
-/// the hits on each target are gathered in first-seen order and applied once,
-/// so simultaneous shots cannot depend on hash iteration or clamping order.
-/// Every weapon hits at once here, whatever its [`Delivery`].
+/// The shot leaves the mount: event and what firing does to the shooter.
+pub(crate) fn announce_shot(world: &mut World, shot: &PendingShot) {
+    push_combat_event(world, CombatEvent::WeaponFired { shot: *shot });
+    if let Some(effect @ WeaponEffect::OwnShieldDown { .. }) = shot.weapon.effect {
+        apply_effect(world, shot.owner, effect);
+    }
+}
+
+/// Every other shot of a scattering gun misses a ship beyond half its range.
+fn scatters_past(world: &World, shot: &PendingShot) -> bool {
+    if shot.weapon.effect != Some(WeaponEffect::Scatter) || shot.source != WeaponSource::Ship {
+        return false;
+    }
+    let Some(target) = world
+        .get::<ShipState>(shot.target)
+        .and(world.get::<Position>(shot.target))
+    else {
+        return false;
+    };
+    target.0.distance(shot.muzzle_position) > shot.weapon.range * 0.5
+        && world
+            .get::<ModuleInventory>(shot.owner)
+            .and_then(|inventory| inventory.hardpoints.get(shot.hardpoint_index))
+            .is_some_and(|hardpoint| hardpoint.ammo % 2 == 0)
+}
+
+/// What the shots of one step turn into, by the kind of weapon.  Instant hits
+/// are gathered into one volley; projectiles, mines and beams strike later.
+pub fn resolve_volley(world: &mut World, shots: &[PendingShot]) {
+    let mut instant = Vec::new();
+    for shot in shots {
+        match (shot.weapon.family, shot.weapon.delivery) {
+            (WeaponFamily::PointDefense, _) => projectiles::intercept(world, shot),
+            (WeaponFamily::MiningBeam, _) => beams::mine(world, shot),
+            (_, Delivery::Mine) => projectiles::lay_mine(world, shot),
+            (_, Delivery::Projectile { .. } | Delivery::Homing { .. }) => {
+                projectiles::launch(world, shot);
+            }
+            (_, Delivery::Instant) => {
+                if let Some(WeaponEffect::SustainedBeam { seconds }) = shot.weapon.effect {
+                    beams::start_beam(world, shot, seconds);
+                } else if scatters_past(world, shot) {
+                    announce_shot(world, shot);
+                } else {
+                    instant.push(*shot);
+                }
+            }
+        }
+    }
+    apply_volley(world, &instant);
+}
+
+/// Apply a stable volley of shots that hit at once, whatever the delivery of
+/// their weapon; the step uses [`resolve_volley`].  Shots are collected before
+/// any hull mutation, so simultaneous shots cannot depend on hash iteration or
+/// clamping order.
 pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
-    if shots.is_empty() {
+    let mut hits = Vec::with_capacity(shots.len());
+    for shot in shots {
+        announce_shot(world, shot);
+        hits.push((
+            shot.target,
+            Hit {
+                damage: shot.damage,
+                weapon: shot.weapon,
+                owner: shot.owner,
+                source: shot.source,
+            },
+        ));
+    }
+    apply_hits(world, &hits);
+}
+
+/// Damage and effects of simultaneous hits.  The hits on each target are
+/// gathered in first-seen order and applied once.
+pub(crate) fn apply_hits(world: &mut World, hits: &[(Entity, Hit)]) {
+    if hits.is_empty() {
         return;
     }
     let mut volleys: Vec<(Entity, Vec<Hit>)> = Vec::new();
-    world.init_resource::<CombatEvents>();
-    for shot in shots {
-        world
-            .resource_mut::<CombatEvents>()
-            .items
-            .push(CombatEvent::WeaponFired { shot: *shot });
-        if shot.source == WeaponSource::Ship {
-            crate::station_turrets::provoke(world, shot.target, shot.owner);
+    for &(target, hit) in hits {
+        if hit.source == WeaponSource::Ship {
+            crate::station_turrets::provoke(world, target, hit.owner);
         }
-        let hit = Hit {
-            damage: shot.damage,
-            weapon: shot.weapon,
-        };
-        if let Some((_, hits)) = volleys
-            .iter_mut()
-            .find(|(target, _)| *target == shot.target)
-        {
-            hits.push(hit);
+        record_attack(world, target, hit.owner);
+        if let Some((_, known)) = volleys.iter_mut().find(|(entity, _)| *entity == target) {
+            known.push(hit);
         } else {
-            volleys.push((shot.target, vec![hit]));
+            volleys.push((target, vec![hit]));
         }
     }
 
@@ -1171,7 +1411,8 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
         }
         let is_ship = world.get::<ShipState>(target).is_some();
         let is_station = !is_ship && world.get::<StationHull>(target).is_some();
-        let shield = if is_ship {
+        let shielded = is_ship && !shield_is_off(world, target);
+        let shield = if shielded {
             world
                 .get::<ShieldState>(target)
                 .map_or(0.0, |shield| shield.current)
@@ -1183,7 +1424,7 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
             continue;
         }
         let hull_requested = split.hull;
-        if is_ship && let Some(mut shield) = world.get_mut::<ShieldState>(target) {
+        if shielded && let Some(mut shield) = world.get_mut::<ShieldState>(target) {
             let amount = if split.shield > 0.0 {
                 split.shield
             } else {
@@ -1226,6 +1467,16 @@ pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
                     hull_remaining: new_hull,
                 },
             );
+        }
+
+        // Lasting effects on the target; firing already did the shooter's.
+        for hit in &hits {
+            if let Some(effect) = hit.weapon.effect
+                && !matches!(effect, WeaponEffect::OwnShieldDown { .. })
+                && new_hull > 0.0
+            {
+                apply_effect(world, target, effect);
+            }
         }
 
         // In live game mode, reaching 0 hull triggers real destruction:

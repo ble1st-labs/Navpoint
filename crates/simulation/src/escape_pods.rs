@@ -108,13 +108,19 @@ pub(crate) fn abandon_ship(world: &mut World, ship: Entity) -> Result<(), Escape
             hardpoint.enabled = false;
             hardpoint.triggered = false;
             hardpoint.target = None;
+            hardpoint.auto_target = None;
             hardpoint.charge = 0.0;
         }
     }
     if let Some(mut input) = world.get_mut::<crate::ShipControlInput>(ship) {
         *input = crate::ShipControlInput::default();
     }
-    world.entity_mut(ship).remove::<DockedTo>();
+    world.entity_mut(ship).remove::<(
+        DockedTo,
+        crate::SustainedBeams,
+        crate::CombatEffects,
+        crate::Attackers,
+    )>();
     if let Some(mut activity) = world.get_mut::<Activity>(ship) {
         *activity = Activity::Inactive;
     }
@@ -137,6 +143,9 @@ pub(crate) fn clear_target_references(world: &mut World, target: Entity) {
         for hardpoint in &mut inventory.hardpoints {
             if hardpoint.target == Some(target) {
                 hardpoint.target = None;
+            }
+            if hardpoint.auto_target == Some(target) {
+                hardpoint.auto_target = None;
             }
         }
         for stowed in &mut inventory.stowed_modules {
@@ -225,6 +234,7 @@ pub(crate) fn command_involves_ejected(world: &World, command: crate::Simulation
         crate::SimulationCommand::MountModule { ship, .. }
         | crate::SimulationCommand::UnmountModule { ship, .. }
         | crate::SimulationCommand::SwapWeapon { ship, .. }
+        | crate::SimulationCommand::SetTurretMode { ship, .. }
         | crate::SimulationCommand::SetModuleActive { ship, .. }
         | crate::SimulationCommand::SetWeaponEnabled { ship, .. }
         | crate::SimulationCommand::SetWeaponTrigger { ship, .. }

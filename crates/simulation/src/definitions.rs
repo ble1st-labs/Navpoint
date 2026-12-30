@@ -530,9 +530,13 @@ impl WeaponDefinition {
         self.family.is_launcher() || self.rotating == rotating_mount
     }
 
-    /// Point defense only shoots projectiles, mines and drones.
+    /// Point defense only shoots projectiles, mines and drones; mining beams
+    /// only work on asteroids.
     pub const fn targets_ships(&self) -> bool {
-        !matches!(self.family, WeaponFamily::PointDefense)
+        !matches!(
+            self.family,
+            WeaponFamily::PointDefense | WeaponFamily::MiningBeam
+        )
     }
 
     /// Factor on damage that reaches a shield.

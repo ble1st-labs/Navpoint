@@ -767,6 +767,20 @@ fn despawn_sector_content(world: &mut World) {
             entity_mut.despawn();
         }
     }
+    // Nothing in flight and no fight follows the player through a gate.
+    crate::projectiles::clear_projectiles(world);
+    let fighting = world
+        .iter_entities()
+        .filter(|entity| {
+            entity.contains::<crate::Attackers>() || entity.contains::<crate::SustainedBeams>()
+        })
+        .map(|entity| entity.id())
+        .collect::<Vec<_>>();
+    for entity in fighting {
+        world
+            .entity_mut(entity)
+            .remove::<(crate::Attackers, crate::SustainedBeams)>();
+    }
     if let Some(mut registry) = world.get_resource_mut::<crate::SectorRegistry>() {
         registry.stations.retain(|entity| !content.contains(entity));
         registry.npcs.retain(|entity| !content.contains(entity));
@@ -944,6 +958,7 @@ pub fn transition_to_sector(world: &mut World, target: u32) -> bool {
     if let Some(mut inventory) = world.get_mut::<crate::ModuleInventory>(player) {
         for hardpoint in &mut inventory.hardpoints {
             hardpoint.target = None;
+            hardpoint.auto_target = None;
         }
     }
     world
@@ -1066,6 +1081,13 @@ fn step_miner_for_jump(
         let Some(mut miner) = world.get::<NpcMiner>(npc).copied() else {
             continue;
         };
+        if crate::effects::drift_without_drive(world, npc, dt, bounds) {
+            if let Some(mut beams) = world.get_mut::<MiningBeams>(npc) {
+                beams.beams.clear();
+            }
+            continue;
+        }
+        let speed = miner.speed * crate::effects::speed_factor(world, npc);
         let mut pos = crate::position(world, npc);
         let mut vel = crate::velocity(world, npc);
         let mut heading = *world.get::<Heading>(npc).expect("heading missing");
@@ -1098,7 +1120,7 @@ fn step_miner_for_jump(
                             &mut heading,
                             standoff,
                             miner.arrival_radius,
-                            miner.speed,
+                            speed,
                             dt,
                             bounds,
                         ) {
@@ -1171,7 +1193,7 @@ fn step_miner_for_jump(
                         &mut heading,
                         gate_spec.position,
                         GATE_TRIGGER_RADIUS,
-                        miner.speed,
+                        speed,
                         dt,
                         bounds,
                     )
@@ -1194,7 +1216,7 @@ fn step_miner_for_jump(
                         &mut heading,
                         station_pos,
                         miner.arrival_radius,
-                        miner.speed,
+                        speed,
                         dt,
                         bounds,
                     ) {
@@ -1238,7 +1260,7 @@ fn step_miner_for_jump(
                         &mut heading,
                         gate_spec.position,
                         GATE_TRIGGER_RADIUS,
-                        miner.speed,
+                        speed,
                         dt,
                         bounds,
                     )
@@ -1322,6 +1344,10 @@ pub fn advance_npc_traders_and_inactive_sectors(
         let Some(mut trader) = world.get::<NpcTrader>(npc).copied() else {
             continue;
         };
+        if crate::effects::drift_without_drive(world, npc, dt, bounds) {
+            continue;
+        }
+        let speed = trader.speed * crate::effects::speed_factor(world, npc);
         let mut pos = crate::position(world, npc);
         let mut vel = crate::velocity(world, npc);
         let mut heading = *world.get::<Heading>(npc).expect("heading missing");
@@ -1337,7 +1363,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         &mut heading,
                         station_pos,
                         trader.arrival_radius,
-                        trader.speed,
+                        speed,
                         dt,
                         bounds,
                     ) {
@@ -1382,7 +1408,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         &mut heading,
                         gate_spec.position,
                         GATE_TRIGGER_RADIUS,
-                        trader.speed,
+                        speed,
                         dt,
                         bounds,
                     ) {
@@ -1407,7 +1433,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         &mut heading,
                         station_pos,
                         trader.arrival_radius,
-                        trader.speed,
+                        speed,
                         dt,
                         bounds,
                     ) {
@@ -1453,7 +1479,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         &mut heading,
                         gate_spec.position,
                         GATE_TRIGGER_RADIUS,
-                        trader.speed,
+                        speed,
                         dt,
                         bounds,
                     ) {
@@ -2099,6 +2125,10 @@ fn step_roamers_for_jump(
         let mut pos = crate::position(world, npc);
         let mut vel = crate::velocity(world, npc);
         let mut heading = *world.get::<Heading>(npc).expect("heading missing");
+        if crate::effects::drift_without_drive(world, npc, dt, bounds) {
+            continue;
+        }
+        let speed = speed * crate::effects::speed_factor(world, npc);
         let reached = step_trader_kinematics(
             &stations,
             &mut pos,

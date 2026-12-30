@@ -384,10 +384,11 @@ pub(crate) fn step_station_turrets(
         });
         let station = station.flatten();
 
+        let disrupted = crate::effects::turrets_are_off(world, entity);
         for (index, turret) in turrets.0.iter_mut().enumerate() {
             advance_weapon_cooldown(turret, dt);
             turret.target = None;
-            let Some(station) = station else {
+            let Some(station) = station.filter(|_| !disrupted) else {
                 continue;
             };
             let Some(mount) = station.kind.spec().turrets.get(index) else {

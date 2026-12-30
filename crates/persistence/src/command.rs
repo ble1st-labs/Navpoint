@@ -169,6 +169,10 @@ pub(crate) fn capture_command(
     command: SimulationCommand,
 ) -> Result<CommandState> {
     match command {
+        // The turret mode is not part of a save yet.
+        SimulationCommand::SetTurretMode { .. } => Err(PersistenceError::InvalidState(
+            "a pending turret mode command cannot be saved".to_string(),
+        )),
         SimulationCommand::CargoTransfer(command) => {
             capture_cargo_command(world, ids, command, false)
         }

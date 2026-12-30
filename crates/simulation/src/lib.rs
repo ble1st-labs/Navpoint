@@ -1,3 +1,4 @@
+mod beams;
 pub mod cargo;
 pub mod collision;
 pub mod commands;
@@ -6,9 +7,11 @@ pub mod containers;
 pub mod coupling;
 pub mod definitions;
 pub mod docking;
+pub mod effects;
 pub mod energy;
 pub mod equipment;
 pub mod escape_pods;
+pub mod fire_control;
 pub mod flight;
 pub mod freight;
 pub mod hardpoints;
@@ -16,6 +19,7 @@ pub mod installation;
 pub mod mining;
 pub mod modules;
 mod pod_beam;
+pub mod projectiles;
 pub mod salvage;
 pub mod sectors;
 pub mod shields;
@@ -34,6 +38,7 @@ pub mod weapon_catalog;
 pub mod weapon_geometry;
 pub mod weapons;
 
+pub use beams::{BEAM_PULSE_TICKS, SustainedBeam, SustainedBeams};
 pub use cargo::*;
 pub use collision::hull_spheres;
 pub use commands::*;
@@ -48,9 +53,11 @@ pub use docking::{
     BAY_Z, Berth, DockKind, DockPhase, DockSite, Docks, GUIDE_CAPTURE_RANGE, GUIDE_REQUEST_RANGE,
     MAX_DOORS, spawn_dock,
 };
+pub use effects::*;
 pub use energy::*;
 pub use equipment::*;
 pub use escape_pods::*;
+pub use fire_control::*;
 pub use flight::*;
 pub use freight::*;
 pub use hardpoints::*;
@@ -58,6 +65,7 @@ pub use installation::*;
 pub use mining::*;
 pub use modules::*;
 pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS};
+pub use projectiles::*;
 pub use salvage::{SalvagePod, SalvageRequestQueue, queue_salvage_toggle, spawn_salvage_pod};
 pub use sectors::*;
 pub use shields::*;
@@ -749,12 +757,19 @@ pub fn step(world: &mut World) {
         equipment::advance_equipment(world, *ship, config.fixed_delta_seconds);
         equipment::advance_ammo_fabrication(world, *ship, config.fixed_delta_seconds);
     }
+    effects::advance_effects(world, config.fixed_delta_seconds);
+    fire_control::advance_attackers(world, config.fixed_delta_seconds);
+    beams::fade_mining_beams(world, config.fixed_delta_seconds);
     for station in &stations {
         advance_station_weapon_timers(world, *station, config.fixed_delta_seconds);
     }
 
     // 3. Targets/requests and prioritized energy.  Propulsion remains the
     // first request/tier; weapon charge is transferred exactly once here.
+    // Turrets, point defense and mining beams choose their targets first.
+    for ship in &modular_ships {
+        fire_control::select_targets(world, *ship);
+    }
     for ship in &modular_ships {
         let input = control_input_for(world, sector.player, *ship, legacy_input);
         advance_ship_energy(world, *ship, input, config.fixed_delta_seconds);
@@ -779,7 +794,9 @@ pub fn step(world: &mut World) {
         solve_station_weapons(world, *station, config.fixed_delta_seconds, &mut shots);
     }
     step_station_turrets(world, sector.id, config.fixed_delta_seconds, &mut shots);
-    apply_volley(world, &shots);
+    resolve_volley(world, &shots);
+    projectiles::advance_projectiles(world, config.fixed_delta_seconds);
+    beams::advance_beams(world);
 
     // 6. Station modules, then 7. atomic cargo/mass refresh.  Production
     // output is committed by the station transaction before this refresh.
@@ -1028,6 +1045,10 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
         {
             continue;
         }
+        if effects::drift_without_drive(world, entity, config.fixed_delta_seconds, bounds) {
+            continue;
+        }
+        let npc_speed = config.npc_speed * effects::speed_factor(world, entity);
         let current_position = position(world, entity);
         let current_velocity = velocity(world, entity);
         let activity = *world
@@ -1081,7 +1102,7 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
 
         let target = npc.waypoints[npc.target_index];
         let aim = way_around(&stations, current_position, target, NPC_HULL_RADIUS);
-        let desired_velocity = (aim - current_position).normalize_or_zero() * config.npc_speed;
+        let desired_velocity = (aim - current_position).normalize_or_zero() * npc_speed;
         let blend = (config.fixed_delta_seconds * 3.0).clamp(0.0, 1.0);
         let next_velocity = current_velocity.lerp(desired_velocity, blend);
         let next_position = current_position + next_velocity * config.fixed_delta_seconds;

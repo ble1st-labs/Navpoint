@@ -196,13 +196,19 @@ pub fn update_player_flight(
         // exact legacy adapter behavior.
         (config.flight_definition(), 1.0, 1.0)
     };
-    let effective = base.effective(mass_factor, supply_ratio);
+    let mut effective = base.effective(mass_factor, supply_ratio);
+    let slow = crate::effects::speed_factor(world, player);
+    effective.max_speed *= slow;
     let dt = config.fixed_delta_seconds;
 
     // Zero supply is a true drift branch: do not even normalize, steer, or
     // brake the old vector.  clamp_motion still applies sector boundaries and
     // can zero only the component that hit a boundary, as in M1.
-    if effective.supply_ratio == 0.0 || effective.mass_factor == 0.0 {
+    // A drive knocked out by a weapon drifts the same way.
+    if effective.supply_ratio == 0.0
+        || effective.mass_factor == 0.0
+        || crate::effects::drive_is_off(world, player)
+    {
         if let Some(mut state) = world.get_mut::<ThrusterState>(player) {
             state.thrust = Vec3::ZERO;
             state.turn = 0.0;
@@ -245,6 +251,12 @@ pub fn update_player_flight(
         (current_speed + throttle * effective.brake_input_deceleration * dt).max(0.0)
     } else {
         (current_speed - effective.brake_deceleration * dt).max(0.0)
+    };
+    // Slowed, the ship loses the speed above its new cap at once.
+    let speed = if slow < 1.0 {
+        speed.min(effective.max_speed)
+    } else {
+        speed
     };
     // Thrusters translate along the ship's own axes without turning it.  With
     // no command they counter their own drift until it is gone.
