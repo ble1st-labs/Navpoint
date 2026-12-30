@@ -15,21 +15,15 @@ cargo test -p navpoint --locked --lib save_load::tests::game_save_and_reload_rou
 
 # Optionales PostgreSQL-Feature (default aus, nicht in der CI)
 cargo clippy -p navpoint-persistence --all-targets --features postgresql --locked -- -D warnings
-
-# Blender-Pipeline: Schema-Tests ohne Blender, danach Gruppe bauen, finalisieren, validieren
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/blender/test_job_schema.py
-blender --background --factory-startup --threads 1 --python scripts/blender/build.py -- --group <gruppe>
-python3 scripts/blender/finalize.py --group <gruppe>   # --write-root nicht ungeprüft verwenden
-python3 scripts/blender/validate.py --group <gruppe>
 ```
 
 Umgebungsvariablen für isolierte Läufe: `NAVPOINT_SETTINGS_PATH`, `NAVPOINT_LOG_DIR`; Saves liegen unter `$XDG_DATA_HOME/navpoint/saves`.
 
 ## Aktueller Asset-Stand
 
-Commit `f71d377` hat die alten Assets nach `assets/oldv2/` verschoben. Unter `assets/runtime/` liegen bisher nur die v3-Schiffe Scout, Schürfer und Hauler sowie die Skyboxen; Waffen und die übrigen Schiffe fehlen. Tests in `navpoint --lib`, die alle GLBs auf der Platte prüfen (`fleet_assets`, `weapon_assets`), schlagen deshalb fehl.
+Die alten Assets (`assets/assets-old/`, `assets/oldv2/`), die Code-Platzhaltermodelle für Schiffe und Kapseln und die frühere Job-Pipeline sind entfernt. Schiffe, Stationen, Kapseln, Container und Drohnen sind v3-Modelle; ohne GLB sind noch die drei M1-Stationen, Jumpgates, Asteroiden, Waffen, Stationstürme, Emitter, Dockklammern und Luftschleuse aus Code gezeichnet. Die Turm-GLBs unter `assets/runtime/reference/` haben keinen Generator mehr.
 
-v3-Schiffe baut ein eigenes Skript, nicht die ältere Job-Pipeline (Design: `design.md` §3):
+v3-Modelle baut ein eigenes Skript (Design: `design.md` §3, Ablauf: `docs/blender-asset-pipeline.md`):
 
 ```bash
 blender --background --factory-startup --python scripts/blender/v3/build_ships.py -- --ship scout   # miner, hauler, container_light, container_rust, capsule_scout, capsule_medium, capsule_large, werft, station_salvage, blast_door
@@ -60,12 +54,12 @@ python3 scripts/generate_skyboxes.py --jobs 4   # --only <datei.png> für einzel
 - `InputPipelinePlugin` in `lib.rs` ordnet die gesamte Eingabeverarbeitung als eine Kette in `PreUpdate` nach dem Picking. Neue Eingabe-Reader dort einreihen. `step_simulation` läuft in `FixedUpdate` nur im Bildschirm `Sector`; Ergebnis- und Event-Drains laufen in `Update`.
 - `AppScreen` wechselt zwischen Hauptmenü, Sektor und Modellviewer; der Sektor pausiert dabei und bleibt erhalten.
 - Bevys globales `UiScale` bleibt 1,0; die Bedienelemente werden lokal skaliert, weil Hit-Tests sonst nicht zuverlässig passen.
-- Mit `AssetServer` ersetzen GLBs die prozeduralen Meshes; Headless-Tests ohne `AssetServer` nutzen die prozedurale Variante. Asset-Pfade sind relativ zu `assets/runtime`, das auch ins APK gepackt wird.
+- GLB-Modelle hängt die App nur mit `AssetServer` an; Headless-Tests ohne ihn haben keine Schiffsmodelle. Asset-Pfade sind relativ zu `assets/runtime`, das auch ins APK gepackt wird.
 - `crates/game/tests/model_catalog.rs` bindet `docs/ship-concepts.md` und `docs/universal-loadouts.md` per `include_str!` ein. Änderungen an diesen Dokumenten können Tests brechen.
 
 ### Generierter Code
 
-`crates/simulation/src/station_data.rs` (aus `scripts/blender/v3/stations/*.py` über `python3 scripts/blender/export_station_layouts.py`; gebaut mit `--ship station_<name>`), `crates/game/src/fleet_manifest_data.rs`, `crates/simulation/src/showroom_data.rs` und `crates/simulation/src/container_rig_data.rs` nicht von Hand ändern. Liegeplätze und Projektoren stehen in `assets/container_rigs.json`; danach `python3 scripts/blender/export_container_rigs.py` ausführen und die Schiffe neu bauen. `scripts/blender/export_rust_fleet_catalog.py` erzeugt sie aus `assets/manifest.d/*/manifest.json` und benötigt daher wiederhergestellte Assets.
+`crates/simulation/src/station_data.rs` (aus `scripts/blender/v3/stations/*.py` über `python3 scripts/blender/export_station_layouts.py`; gebaut mit `--ship station_<name>`), `crates/game/src/ship_layout_data.rs` (`python3 scripts/blender/v3/export_ship_layouts.py`) und `crates/simulation/src/container_rig_data.rs` nicht von Hand ändern. Liegeplätze und Projektoren stehen in `assets/container_rigs.json`; danach `python3 scripts/blender/export_container_rigs.py` ausführen und die Schiffe neu bauen. `crates/game/src/fleet_manifest_data.rs` und `crates/simulation/src/showroom_data.rs` stammen aus der entfernten Pipeline und werden jetzt von Hand gepflegt.
 
 ### wgpu-Patch
 
@@ -75,6 +69,6 @@ python3 scripts/generate_skyboxes.py --jobs 4   # --only <datei.png> für einzel
 
 - `docs/architecture.md`: Schrittfolge, Bildschirmfluss, Logging
 - `docs/persistence.md`: Schemaabdeckung und Integrationsregeln
-- `docs/blender-asset-pipeline.md`: Job-Schema und Koordinatenkonventionen (+Y oben, −Z vorn)
+- `docs/blender-asset-pipeline.md`: v3-Bauablauf und Koordinatenkonventionen (+Y oben, −Z vorn)
 - `design.md`: verbindliche Form-, Maßstabs- und Hardpoint-Regeln für Assets
 - `docs/m2.md`: Balancewerte und Steuerung
