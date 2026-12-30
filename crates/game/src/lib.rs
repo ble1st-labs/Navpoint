@@ -1,4 +1,5 @@
 mod actions;
+mod build_anim;
 mod cargo_containers;
 mod cargo_panel;
 mod combat_beams;

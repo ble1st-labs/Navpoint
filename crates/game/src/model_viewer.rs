@@ -273,6 +273,7 @@ pub(crate) enum ViewerRequest {
     FireThrusters,
     ToggleDrones,
     ToggleGear,
+    ToggleBuild,
 }
 
 #[derive(Resource, Default)]
@@ -360,6 +361,13 @@ struct ViewerGearButton;
 #[derive(Component)]
 struct ViewerGearLabel;
 
+/// Build animation button, shown for ships and stations.
+#[derive(Component)]
+struct ViewerBuildButton;
+
+#[derive(Component)]
+struct ViewerBuildLabel;
+
 #[derive(Component)]
 struct ViewerScaledText(f32);
 
@@ -376,6 +384,8 @@ impl Plugin for ModelViewerPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<ModelViewerState>()
             .init_resource::<ViewerRequests>()
+            .init_resource::<crate::build_anim::BuildState>()
+            .add_systems(Update, crate::build_anim::animate_build)
             .add_observer(activate_viewer_button)
             .add_observer(viewer_pointer_press)
             .add_observer(viewer_pointer_drag)
@@ -395,6 +405,7 @@ impl Plugin for ModelViewerPlugin {
                     update_thruster_button,
                     update_drone_button,
                     update_gear_button,
+                    update_build_button,
                 )
                     .chain(),
             );
@@ -730,6 +741,29 @@ fn update_gear_button(world: &mut World) {
     );
 }
 
+/// Ships and stations can be built.
+fn buildable(state: &ModelViewerState) -> bool {
+    state.selected_ship().is_some()
+        || state
+            .selected_exhibit()
+            .is_some_and(|exhibit| exhibit.id.starts_with("station."))
+}
+
+fn update_build_button(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let state = world.resource::<ModelViewerState>();
+    let Some(root) = state.root else {
+        return;
+    };
+    let building = buildable(state).then(|| crate::build_anim::is_building(world, root));
+    show_toggle::<ViewerBuildButton, ViewerBuildLabel>(world, building, ["Bauen", "Bau abbrechen"]);
+}
+
 fn update_thruster_button(
     state: Res<ModelViewerState>,
     mut buttons: Query<&mut Node, With<ViewerThrusterButton>>,
@@ -992,6 +1026,13 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
                 "Fahrwerk ausfahren",
                 scale
             ),
+            toggle_button(
+                (ViewerBuildButton, ViewerBuildLabel),
+                ViewerRequest::ToggleBuild,
+                528.0,
+                "Bauen",
+                scale
+            ),
             edge_button(ViewerRequest::Previous, "<", true, scale),
             edge_button(ViewerRequest::Next, ">", false, scale),
             (
@@ -1016,7 +1057,7 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
                 BorderColor::all(BORDER),
                 Pickable::default(),
                 children![text(
-                    "Drag/Touch: Orbit - Pinch oder +/-: Zoom - WASD/Pfeile: Orbit - X: Drohnen - G: Fahrwerk",
+                    "Drag/Touch: Orbit - Pinch oder +/-: Zoom - WASD/Pfeile: Orbit - X: Drohnen - G: Fahrwerk - B: Bauen",
                     13.0,
                     scale,
                     TEXT,
@@ -1072,6 +1113,13 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
         {
             continue;
         }
+        // Anything that changes the model shows it finished first.
+        if !matches!(
+            request,
+            ViewerRequest::ZoomIn | ViewerRequest::ZoomOut | ViewerRequest::ToggleBuild
+        ) {
+            crate::build_anim::finish_build(world);
+        }
         let result = match request {
             ViewerRequest::Previous => previous_model(world).map(|_| ()),
             ViewerRequest::Next => next_model(world).map(|_| ()),
@@ -1117,6 +1165,15 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
                 }
                 Ok(())
             }
+            ViewerRequest::ToggleBuild => {
+                let state = world.resource::<ModelViewerState>();
+                if let Some(root) = state.root
+                    && buildable(state)
+                {
+                    crate::build_anim::toggle_build(world, root);
+                }
+                Ok(())
+            }
             ViewerRequest::ToggleContainers => {
                 if let Some(root) = world.resource::<ModelViewerState>().root {
                     crate::cargo_containers::viewer_toggle(world, root);
@@ -1145,6 +1202,7 @@ pub(crate) fn enter_viewer(world: &mut World) {
 }
 
 pub(crate) fn leave_viewer(world: &mut World) {
+    crate::build_anim::finish_build(world);
     let root = world
         .get_resource_mut::<ModelViewerState>()
         .and_then(|mut state| state.root.take());
@@ -1279,6 +1337,7 @@ pub(crate) fn read_keyboard_input(
         for (key, request) in [
             (KeyCode::KeyX, ViewerRequest::ToggleDrones),
             (KeyCode::KeyG, ViewerRequest::ToggleGear),
+            (KeyCode::KeyB, ViewerRequest::ToggleBuild),
         ] {
             if keys.just_pressed(key) {
                 requests.items.push_back(request);
@@ -1664,7 +1723,7 @@ mod tests {
     }
 
     #[test]
-    fn x_and_g_request_drones_and_gear() {
+    fn x_g_and_b_request_drones_gear_and_build() {
         let mut world = World::new();
         world.init_resource::<ModelViewerState>();
         world.init_resource::<ViewerRequests>();
@@ -1674,12 +1733,17 @@ mod tests {
         let mut keys = ButtonInput::<KeyCode>::default();
         keys.press(KeyCode::KeyX);
         keys.press(KeyCode::KeyG);
+        keys.press(KeyCode::KeyB);
         world.insert_resource(keys);
         let read = world.register_system(read_keyboard_input);
         world.run_system(read).unwrap();
         assert_eq!(
             world.resource::<ViewerRequests>().items,
-            [ViewerRequest::ToggleDrones, ViewerRequest::ToggleGear]
+            [
+                ViewerRequest::ToggleDrones,
+                ViewerRequest::ToggleGear,
+                ViewerRequest::ToggleBuild
+            ]
         );
     }
 }
