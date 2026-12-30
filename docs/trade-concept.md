@@ -47,7 +47,8 @@ Im Code gibt es die Güter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `allo
 | Raffinate | 7 | erste Verarbeitung |
 | Zwischenprodukte | 11 | Agrar, Halbzeuge, Vorprodukte |
 | Bauteile | 5 | Zutaten für Module und Schiffe |
-| Endprodukte | 5 | Grundbedarf und Verbrauchsmaterial |
+| Endprodukte | 3 | Grundbedarf und Verbrauchsmaterial |
+| Munition | 24 | Geschosse, Raketen, Minen, Täuschkörper |
 | Luxusgüter | 6 | eigene Ketten, hohe Marge, kleine Märkte |
 | Module und Waffen | 21 Familien | Instanzen in S und M (4.4) |
 
@@ -120,9 +121,38 @@ Preis = Basispreis in Credits je Einheit. „Module“ meint die Modulrezepte au
 |---|---|---|---|---|---|
 | `food` | Nahrung | 1 / 1 | 54 | cool | Farm → Habitat, Unterhalt, Passagiere |
 | `medicine` | Medikamente | 0,2 / 0,2 | 180 | cool | Habitat (Medizin) → Habitat, Wache |
-| `pulse_ammo` | Munition (10 Schuss) | 0,1 / 0,2 | 22 | secure · `restricted` | Arsenal → Geschütze von Stationen, Plattformen, Schiffen |
-| `missile` | Rakete | 1 / 2 | 430 | secure · `restricted` | Arsenal → Werfer von Stationen und Schiffen |
 | `repair_kit` | Reparatursatz | 1 / 2 | 455 | general | Arsenal → Stationsunterhalt, Schiffsreparatur |
+
+**Munition**
+
+Eine Einheit ist ein Paket mit der genannten Menge. Energiewaffen (Pulslaser, Schwerer Laser, Defense Pulse, Punktverteidigung Laser, Bergbaustrahl) brauchen keine Munition. Waffen und Varianten: [universelle Loadouts](universal-loadouts.md) §4.
+
+| ID | Gut | Volumen / Masse | Preis | Lager | Quelle → Verbrauch |
+|---|---|---|---|---|---|
+| `cannon_ammo` | Kanonenmunition (20 Schuss · Autokanone (Grundform, Sturm, Präzision)) | 0,1 / 0,2 | 22 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `ap_ammo` | Panzerbrecher (10 Schuss · Autokanone Panzerbrecher) | 0,1 / 0,3 | 47 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `rail_slug` | Railgeschoss (4 Schuss · Railkanone (Grundform, Schnelllader)) | 0,5 / 1 | 79 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `rail_heavy` | Wuchtgeschoss (4 Schuss · Railkanone Wuchtgeschoss) | 0,5 / 1,5 | 125 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `rail_penetrator` | Durchschlagsgeschoss (4 Schuss · Railkanone Durchschlag) | 0,5 / 1 | 175 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `swarm_pack` | Schwarmpaket (1 Salve · Schwarmraketen) | 1 / 2 | 275 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `swarm_hunter` | Jägerschwarm (1 Salve · Variante Jäger) | 1 / 2 | 430 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `swarm_area` | Flächenschwarm (1 Salve · Variante Fläche) | 1 / 2 | 315 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `swarm_dense` | Dichtschwarm (1 Salve · Variante Dichtschwarm) | 1,5 / 3 | 420 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `missile` | Lenkrakete (1 Stück · Lenkraketen) | 1 / 2 | 430 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `missile_chaser` | Verfolgerrakete (1 Stück · Variante Verfolger) | 1 / 2 | 470 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `missile_breaker` | Schildknacker (1 Stück · Variante Schildknacker) | 1 / 2 | 480 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `missile_hardened` | Störfeste Rakete (1 Stück · Variante Störfest) | 1 / 2 | 770 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `torpedo` | Torpedo (1 Stück · Torpedo) | 4 / 8 | 1120 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `torpedo_siege` | Belagerungstorpedo (1 Stück · Variante Belagerung) | 4 / 10 | 1300 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `torpedo_emp` | EMP-Torpedo (1 Stück · Variante EMP) | 4 / 8 | 1320 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `torpedo_light` | Leichttorpedo (1 Stück · Variante Leichttorpedo) | 2,5 / 5 | 745 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `mine_contact` | Kontaktmine (1 Stück · Minenwerfer) | 1 / 2 | 84 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `mine_proximity` | Näherungsmine (1 Stück · Variante Näherung) | 1 / 2 | 185 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `mine_lure` | Lockmine (1 Stück · Variante Lockmine) | 1 / 2 | 305 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `mine_sticky` | Haftmine (1 Stück · Variante Haftmine) | 1 / 2 | 155 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `pd_ammo` | Abwehrmunition (40 Schuss · Punktverteidigung (Gatling, Nahwächter)) | 0,1 / 0,2 | 22 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `flak_ammo` | Flakmunition (20 Schuss · Punktverteidigung Flak) | 0,2 / 0,4 | 47 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
+| `decoy` | Täuschkörper (10 Stück · Täuschkörperwerfer) | 0,2 / 0,4 | 82 | secure · `restricted` | Arsenal → Schiffe, Stationen, Plattformen |
 
 **Luxusgüter**
 
@@ -173,7 +203,7 @@ gas ─► fuel ─► power_cell ─┘
 alloy + polymer ─► hull_plate ─► hull_section ─► Schiff
 ice ─► water ┐
 gas ─────────┴─► nutrients ─► crops ─► food
-fuel + polymer ─► propellant ─► pulse_ammo, missile
+fuel + polymer ─► propellant ─► Munition (24 Sorten)
 
 Luxus:
 crops ─► mash ─► spirits
@@ -226,8 +256,30 @@ Die längsten Wege haben fünf Verarbeitungsschritte, etwa `spirits` (Eis → Wa
 
 | Arsenal | Eingänge | s | E/s |
 |---|---|---:|---:|
-| 10 `pulse_ammo` | 1 `alloy`, 1 `propellant` | 4 | 20 |
+| 10 `cannon_ammo` | 1 `alloy`, 1 `propellant` | 4 | 20 |
+| 6 `ap_ammo` | 2 `alloy`, 1 `propellant` | 5 | 20 |
+| 4 `rail_slug` | 2 `alloy`, 1 `power_cell` | 6 | 24 |
+| 3 `rail_heavy` | 3 `alloy`, 1 `power_cell` | 6 | 24 |
+| 3 `rail_penetrator` | 2 `alloy`, 1 `structure`, 1 `power_cell` | 8 | 24 |
+| 4 `swarm_pack` | 1 `structure`, 1 `electronics`, 2 `propellant` | 8 | 24 |
+| 4 `swarm_hunter` | 1 `structure`, 1 `sensor_unit`, 2 `propellant` | 10 | 24 |
+| 4 `swarm_area` | 1 `structure`, 1 `electronics`, 3 `propellant` | 10 | 24 |
+| 3 `swarm_dense` | 1 `structure`, 1 `electronics`, 3 `propellant` | 10 | 24 |
 | 4 `missile` | 1 `structure`, 1 `sensor_unit`, 2 `propellant` | 10 | 24 |
+| 4 `missile_chaser` | 1 `structure`, 1 `sensor_unit`, 3 `propellant` | 12 | 24 |
+| 4 `missile_breaker` | 1 `structure`, 1 `sensor_unit`, 2 `propellant`, 1 `power_cell` | 12 | 24 |
+| 3 `missile_hardened` | 1 `structure`, 1 `sensor_unit`, 1 `electronics`, 2 `propellant` | 12 | 24 |
+| 2 `torpedo` | 2 `structure`, 1 `sensor_unit`, 4 `propellant` | 16 | 32 |
+| 2 `torpedo_siege` | 3 `structure`, 1 `sensor_unit`, 5 `propellant` | 18 | 32 |
+| 2 `torpedo_emp` | 2 `structure`, 1 `sensor_unit`, 3 `power_cell`, 3 `propellant` | 18 | 32 |
+| 3 `torpedo_light` | 2 `structure`, 1 `sensor_unit`, 4 `propellant` | 14 | 32 |
+| 6 `mine_contact` | 1 `structure`, 2 `propellant` | 6 | 20 |
+| 6 `mine_proximity` | 1 `structure`, 1 `electronics`, 2 `propellant` | 8 | 20 |
+| 4 `mine_lure` | 1 `structure`, 1 `electronics`, 1 `polymer`, 2 `propellant` | 8 | 20 |
+| 5 `mine_sticky` | 1 `structure`, 2 `polymer`, 2 `propellant` | 8 | 20 |
+| 10 `pd_ammo` | 1 `alloy`, 1 `propellant` | 4 | 20 |
+| 8 `flak_ammo` | 1 `alloy`, 2 `propellant` | 5 | 20 |
+| 1 `decoy` | 1 `alloy`, 1 `ore` | 4 | 16 |
 | 2 `repair_kit` | 1 `structure`, 1 `electronics`, 1 `polymer` | 6 | 24 |
 
 | Manufaktur | Eingänge | s | E/s |
@@ -282,7 +334,7 @@ Zutaten gelten für **S**; Zeit und Energie ebenfalls. Familien und Massen stamm
 - **M** bei Modulen: doppelte S-Zutaten, 1,5-fache Zeit. Bei Waffen gilt für M die Tabelle in §4.
 - **L** montiert die Werft; die Rezepte sind offen.
 - **Als Fracht:** Masse = Modulmasse, Volumen = Masse / 4, Lager `secure`. Kampfwaffen sind `restricted`.
-- **Munition:** Ein neues Magazin ist nie gratis. Der Ausstatter berechnet die Erstfüllung als `pulse_ammo` (120 Schuss = 12 Einheiten) oder `missile`.
+- **Munition:** Ein neues Magazin ist nie gratis. Der Ausstatter berechnet die Erstfüllung in der Sorte der Waffe (3.2). Angedockt fabriziert das Schiff Munition auch selbst aus Fracht.
 
 ## 5. Stationen
 
@@ -313,7 +365,7 @@ Dazu 6 Rohstoffe aus Förderschiffen und Wracks: zusammen 61 Güterarten. Börse
 | Kurzrolle | Polymer- und Biochemie | Chips, Optik, Sensorik | Waffen, Munition, Reparatursätze | Luxusgüter |
 | Rolle | 4 (vorhanden) | 5 (vorhanden) | 11 (vorhanden) | **23 (neu)** |
 | Eingänge | `gas`, `water`, `fuel`, `herbs` | `silicon`, `water`, `crystal_raw`, `alloy`, `polymer`, `coolant`, `structure`, `power_cell` | `alloy`, `propellant`, `structure`, `electronics`, `sensor_unit`, `polymer`, `power_cell` | `crops`, `fiber`, `herbs`, `water`, `polymer`, `crystal_raw`, `bio_extract`, `alloy`, `optics`, `electronics` |
-| Ausgänge | `polymer`, `nutrients`, `propellant`, `bio_extract` | `wafer`, `optics`, `electronics`, `sensor_unit`, 4 Module | 7 Waffen, `pulse_ammo`, `missile`, `repair_kit` | 9 Güter |
+| Ausgänge | `polymer`, `nutrients`, `propellant`, `bio_extract` | `wafer`, `optics`, `electronics`, `sensor_unit`, 4 Module | 7 Waffen, 24 Munitionssorten, `repair_kit` | 9 Güter |
 | Größe (Richtwert) | mittel, ≈ 220 | mittel, ≈ 180 | mittel, ≈ 200, abseits | klein, ≈ 160 |
 | Buchten (S) | 2 | 4 | 2 | 6 |
 | Außenliegeplätze | 3 (2 Tanker M/L, 1 Fracht) | 2 (M) | 3 (M/L) | 2 (1 Liner ≥ 200, 1 M) |
@@ -346,7 +398,7 @@ Dazu 6 Rohstoffe aus Förderschiffen und Wracks: zusammen 61 Güterarten. Börse
 | Habitat, Bevölkerung | 150 `food`, 40 `water`, 16 `medicine`, 8 `spirits`, 10 `delicacies`, 3 `fashion`, 3 `perfume`, 1 `jewelry`, 1 `holo_art` | 25 830 |
 | Beide Hauptquartiere | 2 `delicacies`, 2 `spirits`, 0,5 `jewelry`, 0,5 `holo_art`, 1 `perfume`, 0,5 `fashion` | 3 535 |
 | Passagiere (Proviant) | 20 `food`, 3 `delicacies`, 2 `spirits` | 3 145 |
-| Wache, Plattformen, Satelliten | 100 `pulse_ammo`, 8 `missile`, 4 `medicine`, 4 `repair_kit`, 4 `power_cell` | 8 660 |
+| Wache, Plattformen, Satelliten | 50 `cannon_ammo`, 20 `pd_ammo`, 8 `missile`, 2 `torpedo`, 4 `mine_proximity`, 10 `decoy`, 4 `medicine`, 4 `repair_kit`, 4 `power_cell` | 8 660 |
 | Forschung | 3 `sensor_unit`, 3 `electronics`, 2 `optics`, 1 `gemstone` | 3 920 |
 | Schiffbau und Ersatz | 2 `hull_section`, je Modulfamilie 0,2 S und 0,1 M | 16 020 |
 
@@ -484,5 +536,6 @@ Bis Schritt 9 haben `hull_section` und die vier Werft-Module keine Quelle und bl
 6. Primärer Mining-Laser (`Mining 1` oder `Mining Beam`), Energiepriorität und Cargo-Aufnahme.
 7. L-Rezepte, Schiffs-Stücklisten, Wirkung eines `repair_kit` (Vorschlag: 100 Hull).
 8. Ob Grundbedarf eines Stationsmoduls und Rezeptenergie additiv sind.
+9. Mit 24 Munitionssorten stellt das Arsenal mehr als ein Fünftel aller Güterarten her (Prinzip 6). Vorschlag: Munition zählt dort als eine Gruppe; sonst braucht es ein eigenes Munitionswerk. Die Tabellen in 5.1 und 5.3 sind noch ohne die neuen Sorten durchgerechnet, und Autokanone, Schwarmwerfer, Torpedorohr und Minenwerfer haben noch kein Waffenrezept.
 
 Die lokale Interstellar-Pilot-Dokumentation beschreibt statisch generische Cargo Factories und Stationstypen. Sie belegt keine der hier vorgeschlagenen Güter, Rezepte oder Preise. Dieses Papier ändert weder die Analyse-Coverage noch einen Runlog oder einen `runtime_verified`-Status.

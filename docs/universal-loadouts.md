@@ -152,7 +152,6 @@ Werte stehen als **S · M · L**. **Ladung/Cooldown** in Sekunden; beides läuft
 
 - Türme sollten etwa 30 % weniger Schaden je Sekunde machen als feste Waffen. Die Pulswerte im Code und Katalog tun das nicht: Fest und Turm liegen fast gleichauf (S: `16,0` gegen `16,4` Schaden je Sekunde).
 - Waffen ohne Munition gibt es im Code noch nicht; dort zählt auch die Pulswaffe Schüsse.
-- Reichweite, Flugtempo und die Faktoren gegen Schild und Hülle sind noch nicht festgelegt.
 
 ### 4.3 Varianten (neu)
 
@@ -193,6 +192,30 @@ Jede Waffe hat neben der Grundform (4.2) drei Varianten, die etwas besser und et
 | Bergbaustrahl (fest) | **Sprengbohrer** | Förderung ×1,5, ein Viertel geht verloren | 0,8/0,4 · 1/0,5 · 1,3/0,7 | 100 · 80 · 60 | 6 · 12 · 24 | 9 · 18 · 36 |
 | Bergbaustrahl (fest) | **Feinstrahl** | Förderung ×0,75, holt wertvolles Erz zuerst | 0,8/0,4 · 1/0,5 · 1,3/0,7 | 100 · 80 · 60 | 5 · 9 · 18 | 6 · 12 · 24 |
 | Bergbaustrahl (fest) | **Weitstrahl** | Reichweite ×1,6, Förderung ×0,7 | 0,8/0,4 · 1/0,5 · 1,3/0,7 | 100 · 80 · 60 | 4 · 8 · 17 | 6 · 12 · 24 |
+
+### 4.4 Reichweiten, Geschosse und Schadensarten (neu)
+
+| Waffe | Reichweite S · M · L | Schadensart | Geschoss |
+|---|---|---|---|
+| Pulslaser (fest und Turm) | 500 · 650 · 800 | Energie | sofort |
+| Schwerer Laser | 700 · 900 · 1100 | Energie | sofort |
+| Autokanone | 350 · 450 · 550 | Kinetik | sofort |
+| Railkanone | 1000 · 1300 · 1600 | Kinetik | Flug, 2500 u/s |
+| Schwarmraketen | 600 · 800 · – | Sprengkopf | zielsuchend, 550 u/s |
+| Lenkraketen | 900 · 1200 · 1500 | Sprengkopf | zielsuchend, 500 u/s, Verfolger wendiger |
+| Torpedo | – · – · 2000 | Sprengkopf | zielsuchend, 250 u/s, träge |
+| Minenwerfer (Zündradius) | 30 · 50 · 80 | Sprengkopf | liegt hinter dem Schiff |
+| Punktverteidigung | 150 · 200 · 300 | Kinetik (Laser: Energie) | sofort, nur gegen Geschosse und Drohnen |
+| Defense Pulse | 500 · 650 · 800 | Energie | sofort |
+| Bergbaustrahl (fest und Turm) | 160 · 220 · 300 | – | sofort |
+
+| Schadensart | gegen Schild | gegen Hülle | verbraucht |
+|---|---:|---:|---|
+| Energie | ×1,25 | ×0,8 | nur Energie |
+| Kinetik | ×0,7 | ×1,25 | Munition |
+| Sprengkopf | ×1,0 | ×1,0 | Munition |
+
+Varianten ändern die Reichweite wie in 4.3 beschrieben. Keine Waffe reicht weiter als der Scanner der eigenen Schiffsklasse (S 1200, M 1600, L 2200). Munition wird wie Täuschkörper angedockt aus Fracht fabriziert; die Sorten stehen im [Handelskonzept](trade-concept.md) §3.2.
 
 ## 4a. Täuschkörper (Munition)
 
