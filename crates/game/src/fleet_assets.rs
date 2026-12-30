@@ -32,7 +32,46 @@ const RELEASED_WEAPON_GLBS: &[&str] = &[
     "weapons/weapon.pulse_turret.base.s.lod0.glb",
     "weapons/weapon.pulse_turret.base.m.lod0.glb",
     "weapons/weapon.pulse_turret.base.l.lod0.glb",
+    "weapons/weapon.pulse_laser.base.l.lod0.glb",
 ];
+
+const SHOWN_HEAVY_LASER: &str = "weapons/weapon.heavy_laser_turret.base.l.lod0.glb";
+const SHOWN_RAILGUN: &str = "weapons/weapon.railgun_turret.base.l.lod0.glb";
+const SHOWN_TORPEDO: &str = "weapons/weapon.torpedo.base.l.lod0.glb";
+const SHOWN_MISSILE: &str = "weapons/weapon.missile.base.l.lod0.glb";
+
+/// Sockets of large ships which show a large weapon instead of their pulse
+/// turret.  These ships have no simulation class: this is looks only and
+/// nothing on them fires.
+const SHOWN_LARGE_WEAPONS: &[(&str, &str)] = &[
+    ("ship.concept.07.karawane.T.0", SHOWN_HEAVY_LASER),
+    ("ship.concept.07.karawane.T.1", SHOWN_HEAVY_LASER),
+    ("ship.concept.15.dauerwache.T.0", SHOWN_RAILGUN),
+    ("ship.concept.15.dauerwache.T.1", SHOWN_RAILGUN),
+    ("ship.concept.15.dauerwache.T.2", SHOWN_TORPEDO),
+    ("ship.concept.24.tanker.T.0", SHOWN_MISSILE),
+    ("ship.concept.24.tanker.T.1", SHOWN_MISSILE),
+    ("ship.concept.25.kronentraeger.T.0", SHOWN_RAILGUN),
+    ("ship.concept.25.kronentraeger.T.1", SHOWN_RAILGUN),
+    ("ship.concept.25.kronentraeger.T.2", SHOWN_HEAVY_LASER),
+    ("ship.concept.25.kronentraeger.T.3", SHOWN_HEAVY_LASER),
+    ("ship.concept.25.kronentraeger.T.4", SHOWN_TORPEDO),
+    ("ship.concept.25.kronentraeger.T.5", SHOWN_TORPEDO),
+    ("ship.concept.28.sturmgeleit.T.0", SHOWN_TORPEDO),
+    ("ship.concept.28.sturmgeleit.T.1", SHOWN_TORPEDO),
+    ("ship.concept.28.sturmgeleit.T.2", SHOWN_HEAVY_LASER),
+    ("ship.concept.28.sturmgeleit.T.3", SHOWN_HEAVY_LASER),
+    ("ship.concept.34.liner.T.0", SHOWN_MISSILE),
+    ("ship.concept.34.liner.T.1", SHOWN_MISSILE),
+];
+
+/// The model shown on the socket `mount`.
+fn shown_weapon(mount: &FleetHardpointMount) -> &'static str {
+    SHOWN_LARGE_WEAPONS
+        .iter()
+        .find(|(id, _)| *id == mount.id)
+        .map_or(mount.weapon_glb, |&(_, glb)| glb)
+}
 
 /// Look up released GLB paths, real LOD0 dimensions, and hardpoint weapon
 /// mounts for a canonical ship asset ID (`ship.m2.*` or `ship.concept.*`).  A
@@ -191,7 +230,7 @@ pub(crate) fn attach_viewer_ship(world: &mut World, root: Entity, spec: &FleetSh
             Transform::from_translation(hp.local_position).with_rotation(hp.local_rotation),
             Visibility::Inherited,
             FleetWeaponMountRequest {
-                weapon_glb: hp.weapon_glb,
+                weapon_glb: shown_weapon(hp),
             },
         ));
     }
@@ -255,7 +294,7 @@ pub(crate) fn present_showroom_ships(world: &mut World) {
                 Transform::from_translation(hp.local_position).with_rotation(hp.local_rotation),
                 Visibility::Inherited,
                 FleetWeaponMountRequest {
-                    weapon_glb: hp.weapon_glb,
+                    weapon_glb: shown_weapon(hp),
                 },
             ));
         }
@@ -592,6 +631,31 @@ mod tests {
             }
         }
         assert_eq!((ships, weapons), (17, 3));
+    }
+
+    #[test]
+    fn large_ships_without_a_class_show_large_weapons_on_some_sockets() {
+        use navpoint_simulation::{SHIP_STATS, ShipSize};
+        let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        let large = SHIP_STATS.iter().filter(|stats| {
+            stats.class.is_none()
+                && matches!(
+                    stats.size,
+                    ShipSize::Large | ShipSize::ExtraLarge | ShipSize::Huge
+                )
+        });
+        let mut entries = 0;
+        for stats in large {
+            let spec = fleet_ship_asset(stats.asset_id).expect(stats.asset_id);
+            let shown = released_mounts(spec)
+                .filter(|mount| shown_weapon(mount) != mount.weapon_glb)
+                .inspect(|mount| assert!(runtime.join(shown_weapon(mount)).is_file()))
+                .count();
+            assert!(shown > 0, "{} shows no large weapon", stats.asset_id);
+            entries += shown;
+        }
+        // No entry names a socket of another ship or one that does not exist.
+        assert_eq!(entries, SHOWN_LARGE_WEAPONS.len());
     }
 
     /// The hand-written lists name exactly the files of the tables that exist.

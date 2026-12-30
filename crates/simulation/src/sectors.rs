@@ -694,6 +694,19 @@ fn archive_current_sector(world: &mut World) {
     let Some(sector) = world.get_resource::<TestSector>().cloned() else {
         return;
     };
+    let (station_entities, stations): (Vec<_>, Vec<_>) = sector
+        .stations
+        .iter()
+        .filter_map(|&entity| Some((entity, pack_station(world, entity)?)))
+        .unzip();
+    let (npc_entities, npcs): (Vec<_>, Vec<_>) = sector
+        .npcs
+        .iter()
+        .filter_map(|&entity| Some((entity, pack_npc(world, entity)?)))
+        .unzip();
+    // What flies or lies in wait stays with the sector, whatever else it holds.
+    let leaving = [sector.stations.as_slice(), &sector.npcs].concat();
+    crate::ordnance::archive_ordnance(world, sector.id, &station_entities, &npc_entities, &leaving);
     if sector.id == SHOWROOM_SECTOR {
         return;
     }
@@ -701,16 +714,6 @@ fn archive_current_sector(world: &mut World) {
     if sector.stations.is_empty() && sector.npcs.is_empty() && asteroids.is_empty() {
         return;
     }
-    let stations = sector
-        .stations
-        .iter()
-        .filter_map(|entity| pack_station(world, *entity))
-        .collect::<Vec<_>>();
-    let npcs = sector
-        .npcs
-        .iter()
-        .filter_map(|entity| pack_npc(world, *entity))
-        .collect::<Vec<_>>();
     let previous_tick = world
         .get_resource::<SectorStore>()
         .and_then(|store| store.sectors.get(&sector.id))
@@ -767,8 +770,8 @@ fn despawn_sector_content(world: &mut World) {
             entity_mut.despawn();
         }
     }
-    // Nothing in flight and no fight follows the player through a gate.
-    crate::projectiles::clear_projectiles(world);
+    // No fight follows the player through a gate; what is in flight was
+    // stored with the sector before.
     let fighting = world
         .iter_entities()
         .filter(|entity| {
@@ -840,6 +843,7 @@ pub fn load_sector(world: &mut World, id: u32) {
             .collect::<Vec<_>>();
         (default_is_planet_sector(id), stations, npcs)
     };
+    crate::ordnance::restore_ordnance(world, id, &stations, &npcs);
     let gates = spawn_gates_for_sector(world, id);
     if id == SHOWROOM_SECTOR {
         crate::spawn_showroom_ships(world);
@@ -1557,6 +1561,8 @@ pub fn advance_npc_traders_and_inactive_sectors(
     }
 
     // 2. Inactive sectors stored in SectorStore keep simulating every tick.
+    // What flies or lies there only grows older.
+    crate::ordnance::advance_stored_ordnance(world, dt);
     let active_id = sector.id;
     let inactive_ids = world
         .get_resource::<SectorStore>()
@@ -1589,7 +1595,8 @@ pub fn advance_npc_traders_and_inactive_sectors(
 
         // Advance NPCs & NPC traders off-screen.
         let mut remaining_npcs = Vec::with_capacity(stored.npcs.len());
-        for mut npc in stored.npcs.drain(..) {
+        let mut departed = Vec::new();
+        for (place, mut npc) in stored.npcs.drain(..).enumerate() {
             if let Some(mut trader) = npc.trader {
                 let outcome = match trader.phase {
                     NpcTradePhase::GoToBuyStation if sector_id == trader.home_sector => {
@@ -1734,6 +1741,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         from: sector_id,
                         to: target_sector,
                     });
+                    departed.push(place);
                     if target_sector == active_id {
                         arriving_to_active.push(npc);
                     } else {
@@ -1919,6 +1927,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         from: sector_id,
                         to: target_sector,
                     });
+                    departed.push(place);
                     if target_sector == active_id {
                         arriving_to_active.push(npc);
                     } else {
@@ -1970,6 +1979,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             from: sector_id,
                             to: target_sector,
                         });
+                        departed.push(place);
                         if target_sector == active_id {
                             arriving_to_active.push(npc);
                         } else {
@@ -2014,6 +2024,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
             remaining_npcs.push(npc);
         }
         stored.npcs = remaining_npcs;
+        crate::ordnance::forget_stored_npcs(world, sector_id, &departed);
 
         world
             .resource_mut::<SectorStore>()

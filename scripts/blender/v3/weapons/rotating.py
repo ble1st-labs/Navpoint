@@ -295,3 +295,64 @@ def mining(s, size):
                 s.slab("HeadBand", (0.0, 2.69, -0.4), (0.8, 0.08, 0.8), "var")
                 s.slab("Radiator", (0.0, 1.66, -0.4), (0.7, 0.18, 0.9), "dark")
             muzzles.mining(s, 0.0, 2.2, -1.3, 0.36, 2.0)
+
+
+# ------------------------------------------------- large guns of station turrets
+def trunnion_cradle(s, inner, height):
+    """Turntable and two arms which hold a long gun at ``height``."""
+    s.post("Turntable", 0.0, 0.55, 0.88, 0.0, 1.65, "hull", seg=12)
+    for side in (-1, 1):
+        x = side * (inner + 0.22)
+        s.housing("Arm", [(-0.6, 0.18, 0.85, height - 0.25, 0.07, x),
+                          (-0.15, 0.22, 0.85, height + 0.45, 0.1, x),
+                          (0.85, 0.22, 0.85, height + 0.25, 0.1, x)], "second")
+        s.axle("Trunnion", side * (inner - 0.2), side * (inner + 0.52), height, 0.0, 0.32, "dark")
+        if s.detail:
+            s.slab("ArmBand", (side * (inner + 0.45), height - 0.8, 0.2), (0.06, 0.22, 0.9), "var")
+    if s.detail:
+        s.slab("Footing", (0.0, 1.0, 1.2), (1.4, 0.3, 0.6), "olive")
+
+
+def heavy_laser_turret(s, size):
+    """The coil cage of the large heavy laser, swung in a cradle."""
+    mount_ring(s, *RING[size])
+    y = 2.5
+    s.rig(0.55, y)
+    with s.on(YAW):
+        trunnion_cradle(s, 1.15, y)
+    with s.on(PITCH):
+        s.housing("Reactor", [(-0.35, 0.72, y - 0.62, y + 0.62, 0.26), (0.7, 0.92, y - 0.7, y + 0.74, 0.3),
+                              (1.55, 0.7, y - 0.55, y + 0.55, 0.26)], "hull")
+        for dx, dy in ((0.0, 0.6), (-0.56, -0.4), (0.56, -0.4)):
+            s.slab("CageRod", (dx, y + dy, -1.85), (0.18, 0.18, 3.0), "second")
+        for z in (-3.0, -2.0, -1.0):
+            s.ring("Coil", 0.0, y, z, 0.84, 0.52, 0.3, "var", seg=10)
+        for side in (-1, 1):
+            s.slab("Radiator", (side * 0.72, y + 0.9, 0.95), (0.1, 0.95, 1.2), "olive", roll=-side * 0.6)
+        if not s.far:
+            s.slab("Coupling", (0.0, y + 0.8, 0.5), (0.6, 0.3, 0.9), "dark")
+            s.tube("Core", 0.0, y, -0.35, -2.7, 0.13, "engine", seg=6)
+        muzzles.heavy_laser(s, 0.0, y, -3.1, 0.34, 1.5)
+
+
+def rail_turret(s, size):
+    """The siege gun of the large railgun with its loader and cassette."""
+    mount_ring(s, *RING[size])
+    y = 2.5
+    s.rig(0.55, y)
+    with s.on(YAW):
+        trunnion_cradle(s, 1.02, y)
+    with s.on(PITCH):
+        s.housing("Bed", [(-2.3, 0.46, y - 0.55, y - 0.12, 0.14), (-1.0, 0.72, y - 0.62, y + 0.02, 0.18),
+                          (1.4, 0.72, y - 0.62, y + 0.02, 0.18)], "hull")
+        s.housing("Loader", [(-0.6, 0.56, y - 0.04, y + 0.6, 0.2), (0.1, 0.76, y - 0.04, y + 0.76, 0.24),
+                             (1.55, 0.76, y - 0.04, y + 0.76, 0.24)], "second")
+        s.slab("Cassette", (0.0, y + 0.98, 0.75), (1.1, 0.46, 1.3), "olive")
+        if not s.far:
+            s.slab("CassetteBand", (0.0, y + 1.24, 0.75), (1.14, 0.08, 0.34), "var")
+            for z in (-1.85, -1.2):
+                s.slab("Saddle", (0.0, y - 0.02, z), (0.86, 0.34, 0.26), "dark")
+        if s.detail:
+            for side in (-1, 1):
+                s.tube("Ram", side * 0.54, y + 0.18, -0.4, -2.2, 0.12, "light", seg=6)
+        muzzles.rail(s, 0.0, y + 0.12, -0.7, 0.26, 3.5)

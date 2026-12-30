@@ -492,7 +492,7 @@ fn m2_ship_entries_reference_exact_simulation_hardpoints() {
             "ship.m2.hauler",
             "HAULER_HARDPOINTS",
             HAULER_HARDPOINTS,
-            HardpointCounts::ftmu(0, 3, 0, 0),
+            HardpointCounts::ftmu(2, 4, 0, 0),
             ShipRole::M2Hauler,
         ),
     ];

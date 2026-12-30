@@ -38,9 +38,18 @@ Code: `crates/simulation/src/station_turrets.rs`, Darstellung: `crates/game/src/
 |---|---|---:|---:|---|---:|---:|
 | S | Turret Pulse 1-S | 500 | 1,5 rad/s | 1,10 / 0,55 s | 18 | 80 |
 | M | Turret Pulse 1-M | 650 | 1,0 rad/s | 1,25 / 0,60 s | 32 | 70 |
-| L | Turret Pulse 1-L | 800 | 0,7 rad/s | 1,45 / 0,70 s | 52 | 60 |
 
-- **Bestückung:** jede Fassung aller Stationen und Plattformen. Satelliten und Amboss haben keine.
+Die L-Fassungen tragen große Waffen, je Station in Fassungsreihenfolge im Wechsel (Werte wie in [universal-loadouts.md](universal-loadouts.md) §4; die Drehung von `0,7` rad/s ist die der Fassung):
+
+| Reihe | Waffe (L) | Verhalten |
+|---:|---|---|
+| 1 | Schwerer Laser | trifft sofort |
+| 2 | Torpedo | zielsuchendes Geschoss |
+| 3 | Railkanone | gerades Geschoss |
+| 4 | Lenkraketen | zielsuchendes Geschoss |
+
+- **Bestückung:** jede Fassung aller Stationen und Plattformen. Satelliten und Amboss haben keine. L-Fassungen haben nur die Wachstation (4: je eine Waffe, Railkanone und Lenkraketen an den unteren) sowie Hauptquartier und schwere Plattform (je 2: Schwerer Laser und Torpedo).
+- **Geschosse** fliegen wie die von Schiffen: Sie treffen, lassen sich von Täuschkörpern ablenken und von der Punktverteidigung abschießen, enden an jeder Hülle, auch an der eigenen Station (ohne Schaden), und bleiben beim Sektorwechsel und im Spielstand erhalten.
 - **Bereich:** rundum um die Achse der Fassung (oben oder unten), Höhe von `0,35` rad unter ihrer Ebene bis senkrecht.
 - **Ziele:** nur Schiffe, die die Station getroffen haben (`60` s Gedächtnis, jeder Treffer erneuert), oder mit der Markierung `Hostile` (setzt im Spiel noch nichts, wird nicht gespeichert). Je Turm das nächste in Reichweite, Bereich und Sicht. Schiffe in einer Bucht und Rettungskapseln werden nicht beschossen. Jede Station führt ihr Gedächtnis für sich.
 - **Sicht:** Kein Schuss durch eine Hülle, auch nicht durch die eigene; das gilt auch für Schiffsgeschütze, die ihre eigene Zielstation auf der Hülle treffen.

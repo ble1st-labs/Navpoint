@@ -1541,6 +1541,9 @@ pub static HAULER_SELF_OCCLUSION: &[LocalAabb] = &[
     // Port & starboard cargo containers
     LocalAabb::new(Vec3::new(-22.4, -5.0, -36.0), Vec3::new(-10.4, 7.6, 42.0)),
     LocalAabb::new(Vec3::new(10.4, -5.0, -36.0), Vec3::new(22.4, 7.6, 42.0)),
+    // The two sponsons under the bow guns, on the shoulders of the command block
+    LocalAabb::new(Vec3::new(-19.0, 3.8, -67.0), Vec3::new(-12.0, 5.8, -55.5)),
+    LocalAabb::new(Vec3::new(12.0, 3.8, -67.0), Vec3::new(19.0, 5.8, -55.5)),
 ];
 
 pub static MINER_SELF_OCCLUSION: &[LocalAabb] = &[
@@ -1724,6 +1727,69 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         rotation_speed: 1.0,
         aim_tolerance: 0.05,
         weapon: Some(&TURRET_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "hauler_bow_port",
+        hardpoint_type: HardpointType::FixedForward,
+        // On the sponson of the model, outboard of the command block.
+        local_position: Vec3::new(-18.0, 7.0, -62.0),
+        local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+        accepted_weapon_ids: NO_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 5.0,
+            max_range: 500.0,
+            yaw_half_angle: 0.1,
+            pitch_half_angle: 0.1,
+            min_pitch: None,
+        },
+        rotation_speed: 0.0,
+        aim_tolerance: 0.0,
+        weapon: Some(&FIXED_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "hauler_bow_stbd",
+        hardpoint_type: HardpointType::FixedForward,
+        // On the sponson of the model, outboard of the command block.
+        local_position: Vec3::new(18.0, 7.0, -62.0),
+        local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+        accepted_weapon_ids: NO_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 5.0,
+            max_range: 500.0,
+            yaw_half_angle: 0.1,
+            pitch_half_angle: 0.1,
+            min_pitch: None,
+        },
+        rotation_speed: 0.0,
+        aim_tolerance: 0.0,
+        weapon: Some(&FIXED_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "hauler_deck_heavy",
+        hardpoint_type: HardpointType::RotatingTurret,
+        // On the deck plate of the spine, ahead of the dorsal turret.
+        local_position: Vec3::new(0.0, 13.13, 2.0),
+        local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
+        accepted_sizes: LARGE_ONLY,
+        accepted_weapon_ids: NO_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 5.0,
+            max_range: 500.0,
+            yaw_half_angle: core::f32::consts::PI,
+            pitch_half_angle: 0.9,
+            min_pitch: Some(0.0),
+        },
+        rotation_speed: 0.7,
+        aim_tolerance: 0.035,
+        weapon: Some(&TURRET_PULSE_L_WEAPON),
     },
 ];
 

@@ -3,8 +3,8 @@
 //! (`docs/universal-loadouts.md` §4.5).
 //!
 //! All of them are entities of their own, move on simulation time and are
-//! handled in the order of their id.  They are not saved and end with a change
-//! of sector.
+//! handled in the order of their id.  A change of sector stores them with their
+//! sector and saves keep them, see [`crate::ordnance`].
 
 use bevy_ecs::prelude::*;
 use bevy_math::{Quat, Vec3};
@@ -71,9 +71,9 @@ pub struct Projectile {
     pub hitpoints: f32,
     pub remaining_seconds: f32,
     /// The ship a penetrator already went through.
-    pierced: Option<Entity>,
-    last_salvo: u64,
-    salvos_met: u32,
+    pub(crate) pierced: Option<Entity>,
+    pub(crate) last_salvo: u64,
+    pub(crate) salvos_met: u32,
 }
 
 impl Projectile {
@@ -112,10 +112,11 @@ pub struct Decoy {
     pub claimed: bool,
 }
 
-#[derive(Resource, Debug, Default, Clone, Copy)]
+/// The last launch number and decoy salvo handed out.
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct ProjectileCounter {
-    next: u64,
-    salvo: u64,
+    pub next: u64,
+    pub salvo: u64,
 }
 
 fn next_id(world: &mut World) -> u64 {
@@ -125,7 +126,7 @@ fn next_id(world: &mut World) -> u64 {
     counter.next
 }
 
-fn kind_of(weapon: &WeaponDefinition) -> ProjectileKind {
+pub(crate) fn kind_of(weapon: &WeaponDefinition) -> ProjectileKind {
     match weapon.family {
         WeaponFamily::SwarmMissile => ProjectileKind::SwarmRocket,
         WeaponFamily::GuidedMissile => ProjectileKind::Missile,
@@ -703,10 +704,12 @@ fn step_flight(
     let direction = projectile.direction;
     let length = projectile.speed() * dt;
 
+    // A station's own projectiles do not pass through its hull either.
     let hit = obstacles
         .iter()
         .filter(|obstacle| {
-            obstacle.entity != projectile.owner && Some(obstacle.entity) != projectile.pierced
+            (obstacle.entity != projectile.owner || matches!(obstacle.body, Body::Station(_)))
+                && Some(obstacle.entity) != projectile.pierced
         })
         .filter_map(|obstacle| {
             obstacle
@@ -742,12 +745,14 @@ fn step_flight(
     };
     let point = from + direction * along;
     let rock = matches!(obstacle.body, Body::Asteroid(..));
-    impact(world, projectile, (!rock).then_some(obstacle.entity), point);
+    // Nobody is hit by running into a rock or back into the own station.
+    let wall = rock || obstacle.entity == projectile.owner;
+    impact(world, projectile, (!wall).then_some(obstacle.entity), point);
     if projectile.weapon.blast_radius > 0.0 {
         explode(world, projectile, point, obstacles);
         return true;
     }
-    if rock {
+    if wall {
         return true;
     }
     apply_hits(world, &[(obstacle.entity, hit_of(projectile))]);

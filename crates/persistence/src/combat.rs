@@ -2,8 +2,8 @@
 //! that older saves stay loadable: a save without rows loads with turrets in
 //! defense, no attackers, no effects and no running beams.
 //!
-//! Projectiles, mines, decoys and their counter are not saved, and neither is
-//! what turrets chose for themselves (`auto_target`): the next step chooses
+//! Projectiles, mines and decoys are kept by `ordnance.rs`.  What turrets
+//! chose for themselves (`auto_target`) is not saved: the next step chooses
 //! anew.
 
 use bevy_ecs::prelude::{Entity, World};

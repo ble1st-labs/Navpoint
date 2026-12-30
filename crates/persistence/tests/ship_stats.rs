@@ -10,10 +10,10 @@ use common::{paths, registered_world};
 /// Content hash of a freshly seeded database; `ship_stats` stays outside of it.
 /// Saves pin the hash of the database they were written with.  An existing
 /// database is not seeded again, so it keeps its hash and its saves; before the
-/// weapon catalog a fresh one had
-/// `ad33f28552daad93610bbbfe731edb89589fce7f411f8e54d4ac0cddcf2f0dad`.
+/// Holk's large mounts a fresh one had
+/// `8c22f1d10a876734f4b2074471193e0576406f4d88f195f12f46569b9e76722c`.
 const CONTENT_HASH_WITHOUT_SHIP_STATS: &str =
-    "8c22f1d10a876734f4b2074471193e0576406f4d88f195f12f46569b9e76722c";
+    "5e4591198cea7276c4d0842db0d63153ce1124391e8378062884feac0729ea79";
 
 type Row = (String, String, String, Option<String>, f32, f32, f32);
 

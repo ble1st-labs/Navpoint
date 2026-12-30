@@ -199,6 +199,9 @@ const MODELS: &[Exhibit] = &[
     Exhibit::new("part.v3.gear_foot", "Fussteller", "Bauteil", "parts/part.v3.gear_foot.lod0.glb", [0.0, -0.15, 0.0], 1.8),
     Exhibit::new("part.v3.drone_hatch", "Drohnenklappe", "Bauteil", "parts/part.v3.drone_hatch.lod0.glb", [0.0, 0.0, 0.0], 3.0),
     Exhibit::new("part.v3.bay_leaf_flank", "Flankentor", "Bauteil", "parts/part.v3.bay_leaf_flank.lod0.glb", [0.0, 0.0, 0.0], 70.4),
+    // Large station turrets whose weapon is a fixed one on ships.
+    Exhibit::new("weapon.heavy_laser_turret.base.l", "Stationsturm Schwerer Laser L", "Stationsturm", "weapons/weapon.heavy_laser_turret.base.l.lod0.glb", [0.0, 1.75, 0.0], 7.0),
+    Exhibit::new("weapon.railgun_turret.base.l", "Stationsturm Railkanone L", "Stationsturm", "weapons/weapon.railgun_turret.base.l.lod0.glb", [0.0, 1.75, 0.0], 7.0),
     // The turrets of the first pipeline; no mount uses them any more.
     Exhibit::new("turret_pulse", "Turm (alt) S", "Alt", "reference/turret_pulse.lod0.glb", [0.0, 0.6, 0.0], 4.0),
     Exhibit::new("weapon.turret_pulse_1.m", "Turm (alt) M", "Alt", "reference/weapon.turret_pulse_1.m.lod0.glb", [0.0, 0.8, 0.0], 5.0),

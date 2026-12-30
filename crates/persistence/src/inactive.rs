@@ -104,7 +104,7 @@ pub(crate) struct InactiveHardpointSnapshot {
 }
 
 impl InactiveHardpointSnapshot {
-    fn capture(hp: &HardpointInstance) -> Self {
+    pub(crate) fn capture(hp: &HardpointInstance) -> Self {
         Self {
             definition_index: hp.definition_index as u32,
             module_instance_id: hp.module_instance_id,
@@ -264,6 +264,24 @@ pub(crate) struct InactiveSectorSnapshot {
     pub stations: Vec<InactiveStationSnapshot>,
     pub npcs: Vec<InactiveNpcSnapshot>,
     pub asteroids: Vec<InactiveAsteroidSnapshot>,
+}
+
+impl InactiveSectorSnapshot {
+    /// See [`crate::snapshot::M2Snapshot::fill_missing_hardpoints`].
+    pub(crate) fn fill_missing_hardpoints(&mut self) -> Result<()> {
+        for npc in &mut self.npcs {
+            let class = crate::codec::ship_class(&npc.class_id)?;
+            let saved = npc.hardpoints.len();
+            for (ordinal, definition) in class.hardpoint_definitions.iter().enumerate().skip(saved)
+            {
+                npc.hardpoints
+                    .push(InactiveHardpointSnapshot::capture(&HardpointInstance::new(
+                        ordinal, definition,
+                    )));
+            }
+        }
+        Ok(())
+    }
 }
 
 pub(crate) fn capture_active_asteroids(world: &World) -> Vec<InactiveAsteroidSnapshot> {

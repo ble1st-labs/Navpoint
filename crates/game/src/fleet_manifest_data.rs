@@ -1292,6 +1292,24 @@ pub(crate) const FLEET_SHIP_ASSETS: &[FleetShipAssetSpec] = &[
                 local_rotation: Quat::from_xyzw(0.0, 0.0, -FRAC_1_SQRT_2, FRAC_1_SQRT_2),
                 weapon_glb: "weapons/weapon.pulse_turret.base.m.lod0.glb",
             },
+            FleetHardpointMount {
+                id: "hauler_bow_port",
+                local_position: Vec3::new(-18.0, 7.0, -62.0),
+                local_rotation: Quat::IDENTITY,
+                weapon_glb: "weapons/weapon.pulse_laser.base.l.lod0.glb",
+            },
+            FleetHardpointMount {
+                id: "hauler_bow_stbd",
+                local_position: Vec3::new(18.0, 7.0, -62.0),
+                local_rotation: Quat::IDENTITY,
+                weapon_glb: "weapons/weapon.pulse_laser.base.l.lod0.glb",
+            },
+            FleetHardpointMount {
+                id: "hauler_deck_heavy",
+                local_position: Vec3::new(0.0, 13.13, 2.0),
+                local_rotation: Quat::IDENTITY,
+                weapon_glb: "weapons/weapon.pulse_turret.base.l.lod0.glb",
+            },
         ],
     },
     FleetShipAssetSpec {

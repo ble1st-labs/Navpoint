@@ -1,13 +1,13 @@
 //! Station turrets on their mounts, drawn from the simulation's turret state,
-//! and the warning while a station is after the player.  A turret is the pulse
-//! turret model of its size scaled to the socket of the station model; without
-//! an `AssetServer` it is built from code.
+//! and the warning while a station is after the player.  A turret is the model
+//! of its weapon scaled to the socket of the station model; without an
+//! `AssetServer` it is built from code.
 
 use bevy::{asset::AssetServer, gltf::GltfAssetLabel, prelude::*};
 use navpoint_simulation::{
     Installation, ModuleSize, PlayerShip, Position, StationHull, StationTurrets, TestSector,
-    TurretMount, hardpoint_frame_basis, hostile_stations, turret_angles, turret_hardpoint,
-    turret_muzzle,
+    TurretMount, WeaponDefinition, WeaponFamily, hardpoint_frame_basis, hostile_stations,
+    turret_angles, turret_hardpoint, turret_muzzle, turret_weapon,
 };
 
 use crate::{
@@ -37,13 +37,19 @@ fn socket_radius(size: ModuleSize) -> f32 {
     }
 }
 
-/// The model file of a turret and the radius of its base in that file.
-fn turret_model(size: ModuleSize) -> (&'static str, f32) {
-    match size {
-        ModuleSize::Small => ("weapons/weapon.pulse_turret.base.s.lod0.glb", 1.0),
-        ModuleSize::Medium => ("weapons/weapon.pulse_turret.base.m.lod0.glb", 1.3),
-        ModuleSize::Large => ("weapons/weapon.pulse_turret.base.l.lod0.glb", 1.95),
-    }
+/// The model file of the turret carrying `weapon` and the radius of its base
+/// in that file.  The fixed guns have turret forms of their own here.
+fn turret_model(weapon: &WeaponDefinition) -> (&'static str, f32) {
+    let path = match (weapon.size, weapon.family) {
+        (ModuleSize::Small, _) => return ("weapons/weapon.pulse_turret.base.s.lod0.glb", 1.0),
+        (ModuleSize::Medium, _) => return ("weapons/weapon.pulse_turret.base.m.lod0.glb", 1.3),
+        (_, WeaponFamily::HeavyLaser) => "weapons/weapon.heavy_laser_turret.base.l.lod0.glb",
+        (_, WeaponFamily::Railgun) => "weapons/weapon.railgun_turret.base.l.lod0.glb",
+        (_, WeaponFamily::Torpedo) => "weapons/weapon.torpedo.base.l.lod0.glb",
+        (_, WeaponFamily::GuidedMissile) => "weapons/weapon.missile.base.l.lod0.glb",
+        _ => "weapons/weapon.pulse_turret.base.l.lod0.glb",
+    };
+    (path, 1.95)
 }
 
 /// The holder of one turret model; `rigged` once its pivots are joints.
@@ -309,7 +315,7 @@ pub(crate) fn sync_station_turrets(
                         spawn_turret(root, assets, entity, index, mount);
                         continue;
                     };
-                    let (path, base_radius) = turret_model(mount.size);
+                    let (path, base_radius) = turret_model(turret_weapon(station.kind, index));
                     let scene = server.load(GltfAssetLabel::Scene(0).from_asset(path));
                     root.spawn((
                         TurretScene {
@@ -419,18 +425,33 @@ pub(crate) fn update_warning_panel(world: &mut World) {
 mod tests {
     use super::*;
     use navpoint_simulation::{
-        CombatEvents, DockKind, HOME_SECTOR, PendingShot, WeaponSource, apply_volley,
-        spawn_installation, spawn_test_sector,
+        CombatEvents, DockKind, HOME_SECTOR, PendingShot, STATION_LARGE_WEAPONS, WeaponSource,
+        apply_volley, spawn_installation, spawn_test_sector,
     };
 
     #[test]
-    fn every_turret_size_has_a_released_model() {
+    fn every_station_turret_has_a_released_model_with_joints() {
         let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
-        for size in [ModuleSize::Small, ModuleSize::Medium, ModuleSize::Large] {
-            let (path, base_radius) = turret_model(size);
-            assert!(runtime.join(path).is_file(), "{path}");
-            assert!(base_radius > 0.0);
+        let mut large = std::collections::BTreeSet::new();
+        for kind in DockKind::ALL {
+            for index in 0..kind.spec().turrets.len() {
+                let weapon = turret_weapon(kind, index);
+                let (path, base_radius) = turret_model(weapon);
+                let bytes =
+                    std::fs::read(runtime.join(path)).unwrap_or_else(|e| panic!("{path}: {e}"));
+                // The node names stand as text in the JSON chunk of the GLB.
+                let text = String::from_utf8_lossy(&bytes);
+                for node in ["PIVOT_YAW", "PIVOT_PITCH", "MUZZLE_"] {
+                    assert!(text.contains(node), "{path} has no {node}");
+                }
+                assert!(base_radius > 0.0);
+                if weapon.size == ModuleSize::Large {
+                    large.insert(path);
+                }
+            }
         }
+        // Each of the large weapons of a station looks different.
+        assert_eq!(large.len(), STATION_LARGE_WEAPONS.len());
     }
 
     #[test]

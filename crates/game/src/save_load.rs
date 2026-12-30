@@ -10,15 +10,17 @@ use navpoint_persistence::{
     PersistenceError, SaveMetadata, SqlitePaths, SqlitePersistence, StableIdRegistry,
 };
 use navpoint_simulation::{
-    ActiveSector, Activity, Asteroid, Attackers, CargoHold, CombatEffects, CombatEvents,
+    ActiveSector, Activity, Aim, Asteroid, Attackers, CargoHold, CombatEffects, CombatEvents,
     CommandQueue, CommandResults, ControlInput, DockedTo, EnergyState, EscapePodDrift,
     EscapePodEjected, FreightContainer, FreightLink, GameStockMode, Heading, Installation,
-    MainDriveOff, MiningBeams, ModuleInventory, NpcMiner, NpcShip, NpcTrader, PlayerShip, Position,
-    SectorBounds, SectorGeneration, SectorRegistry, SectorStore, ShieldState, ShipControlInput,
-    ShipState, SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
-    StationHull, StationInventory, StationModuleInventory, StationTrade, SustainedBeams,
-    TerminalStocks, TestSector, ThrusterState, TurretMode, Velocity, apply_installation_state,
-    ensure_installations, installation_states, spawn_installation,
+    MainDriveOff, MiningBeams, ModuleInventory, NpcMiner, NpcShip, NpcTrader, OrdnanceRef,
+    OrdnanceStore, PlayerShip, Position, ProjectileCounter, SectorBounds, SectorGeneration,
+    SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState, SimulationConfig,
+    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
+    StationInventory, StationModuleInventory, StationTrade, SustainedBeams, TerminalStocks,
+    TestSector, ThrusterState, TurretMode, Velocity, apply_installation_state,
+    ensure_installations, installation_states, resident_ordnance, spawn_installation,
+    spawn_ordnance,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -237,6 +239,40 @@ fn remap_combat_state(live: &mut World, loaded: &World, mut remap: HashMap<Entit
             live.entity_mut(new).insert(beams);
         }
     }
+    remap_ordnance(live, loaded, &remap);
+}
+
+/// Projectiles, mines and decoys of the loaded game, in flight and stored.
+/// Whatever has no counterpart in the live world is gone.
+fn remap_ordnance(live: &mut World, loaded: &World, remap: &HashMap<Entity, Entity>) {
+    let counterpart = |entity: Entity| remap.get(&entity).copied();
+    let mut resident =
+        resident_ordnance(loaded).map(|&entity| counterpart(entity).unwrap_or(Entity::PLACEHOLDER));
+    for projectile in &mut resident.projectiles {
+        if projectile.target == Some(Aim::Body(Entity::PLACEHOLDER)) {
+            projectile.target = None;
+        }
+    }
+    spawn_ordnance(live, &resident);
+    let mut store = loaded
+        .get_resource::<OrdnanceStore>()
+        .cloned()
+        .unwrap_or_default();
+    for ordnance in store.sectors.values_mut() {
+        *ordnance = ordnance.map(|&reference| match reference {
+            OrdnanceRef::Kept(entity) => {
+                counterpart(entity).map_or(OrdnanceRef::Gone, OrdnanceRef::Kept)
+            }
+            other => other,
+        });
+    }
+    live.insert_resource(store);
+    live.insert_resource(
+        loaded
+            .get_resource::<ProjectileCounter>()
+            .copied()
+            .unwrap_or_default(),
+    );
 }
 
 /// Load the saved active sector and all inactive sectors from SQLite inside
@@ -313,8 +349,8 @@ fn despawn_live_sector_entities(world: &mut World) {
 fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
     let old_generation = live.get_resource::<SectorGeneration>().map_or(0, |g| g.0);
     despawn_live_sector_entities(live);
-    // What is in flight is not saved and belongs to the game being replaced.
-    navpoint_simulation::clear_projectiles(live);
+    // What is in flight belongs to the game being replaced.
+    navpoint_simulation::reset_ordnance(live);
 
     let loaded_sector = loaded.resource::<TestSector>().clone();
     let mut remap: HashMap<Entity, Entity> = HashMap::new();
@@ -649,8 +685,9 @@ mod tests {
     #[test]
     fn a_running_fight_follows_the_loaded_ships_and_stations() {
         use navpoint_simulation::{
-            Attacker, DockKind, GRIEVANCE_SECONDS, SustainedBeam, WeaponEffect, apply_effect,
-            combat_effects, record_attack, set_turret_mode, spawn_dock, turret_mode, weapon_by_id,
+            Attacker, DockKind, GRIEVANCE_SECONDS, PendingShot, SustainedBeam, WeaponEffect,
+            WeaponSource, apply_effect, combat_effects, record_attack, resolve_volley,
+            set_turret_mode, spawn_dock, turret_mode, weapon_by_id,
         };
         let dir = tempfile::tempdir().expect("tempdir");
         let mut live = World::new();
@@ -671,6 +708,22 @@ mod tests {
         apply_effect(&mut live, player, WeaponEffect::Emp { seconds: 5.0 });
         apply_effect(&mut live, platform, WeaponEffect::Emp { seconds: 4.0 });
         live.get_mut::<ModuleInventory>(player).unwrap().hardpoints[0].target = Some(platform);
+        // A torpedo on its way to the NPC and a mine behind the player.
+        let flying = ["weapon.torpedo.base.l", "weapon.mine.base.s"].map(|id| {
+            let weapon = weapon_by_id(id).unwrap();
+            PendingShot {
+                source: WeaponSource::Ship,
+                owner: player,
+                hardpoint_index: 0,
+                target: npc,
+                weapon_id: weapon.id,
+                weapon,
+                damage: weapon.damage,
+                muzzle_position: position(&live, player),
+                direction: Vec3::NEG_Z,
+            }
+        });
+        resolve_volley(&mut live, &flying);
         live.entity_mut(player).insert(SustainedBeams {
             beams: vec![SustainedBeam {
                 hardpoint_index: 0,
@@ -708,6 +761,10 @@ mod tests {
             live.get::<SustainedBeams>(player).unwrap().beams[0].target,
             npc
         );
+        let flying = resident_ordnance(&live).projectiles;
+        assert_eq!(flying.len(), 2);
+        assert!(flying.iter().all(|p| p.owner == player));
+        assert_eq!(flying[0].target, Some(Aim::Body(npc)));
     }
 
     fn installation_of(world: &mut World, kind: navpoint_simulation::DockKind) -> Entity {

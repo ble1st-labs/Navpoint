@@ -897,14 +897,104 @@ fn only_player_ships_have_a_turret_mode() {
     }
 }
 
+// --- ordnance left behind ------------------------------------------------
+
+/// Out of the test sector and back again.
+fn travel(world: &mut World, target: u32) {
+    assert!(transition_to_sector(world, target));
+    world.resource_mut::<SimulationEvents>().items.clear();
+}
+
+fn decoys(world: &mut World) -> usize {
+    world.query::<&Decoy>().iter(world).count()
+}
+
 #[test]
-fn a_change_of_sector_ends_everything_in_flight() {
+fn a_mine_waits_in_its_sector() {
+    let (mut world, player, position) = mined("weapon.mine.base.s");
+    let before = projectiles(&mut world)[0].remaining_seconds;
+    travel(&mut world, BLUE_SECTOR);
+    assert!(projectiles(&mut world).is_empty());
+    run(&mut world, 10.0);
+    travel(&mut world, HOME_SECTOR);
+
+    let mine = projectiles(&mut world)[0].clone();
+    assert_eq!((mine.position, mine.owner), (position, player));
+    assert!((before - mine.remaining_seconds - 10.0).abs() < 0.05);
+    assert!(world.resource::<OrdnanceStore>().sectors.is_empty());
+    let victim = dummy(&mut world, position + Vec3::X * 20.0);
+    step(&mut world);
+    assert!((lost(&world, victim) - 40.0).abs() < 1e-2);
+}
+
+#[test]
+fn what_is_left_behind_only_grows_older() {
+    let (mut world, player, _) = mined("weapon.mine.base.s");
+    let torpedo = incoming(&mut world, player, "weapon.torpedo.base.l", 1_800.0);
+    launch_decoys(&mut world, player).unwrap();
+    step(&mut world);
+    let flying = projectiles(&mut world)[1].clone();
+    assert_eq!(flying.owner, torpedo);
+    travel(&mut world, BLUE_SECTOR);
+    run(&mut world, DECOY_LIFETIME_SECONDS + 0.5);
+
+    let stored = &world.resource::<OrdnanceStore>().sectors[&HOME_SECTOR];
+    assert!(stored.decoys.is_empty());
+    let [_, waiting] = &stored.projectiles[..] else {
+        panic!("{:?}", stored.projectiles);
+    };
+    // Neither moved nor gone: only older.
+    assert_eq!(waiting.position, flying.position);
+    assert!(waiting.remaining_seconds < flying.remaining_seconds - DECOY_LIFETIME_SECONDS);
+    run(&mut world, MINE_LIFETIME_SECONDS);
+    assert!(world.resource::<OrdnanceStore>().sectors.is_empty());
+}
+
+#[test]
+fn decoys_left_behind_are_there_again() {
+    let (mut world, player) = fixture(&[]);
+    launch_decoys(&mut world, player).unwrap();
+    let thrown = decoys(&mut world);
+    travel(&mut world, BLUE_SECTOR);
+    assert_eq!(decoys(&mut world), 0);
+    travel(&mut world, HOME_SECTOR);
+    assert_eq!(decoys(&mut world), thrown);
+}
+
+#[test]
+fn what_flies_finds_the_ships_of_its_sector_again() {
+    let mut world = World::new();
+    spawn_test_sector(&mut world);
+    let sector = world.resource::<TestSector>().clone();
+    let (player, npc) = (sector.player, sector.npcs[0]);
+    let outgoing = shot(&world, player, npc, "weapon.torpedo.base.l");
+    let mut returning = shot(&world, npc, player, "weapon.torpedo.base.l");
+    returning.direction = Vec3::Z;
+    resolve_volley(&mut world, &[outgoing, returning]);
+    travel(&mut world, BLUE_SECTOR);
+    travel(&mut world, HOME_SECTOR);
+
+    let npc_now = world.resource::<TestSector>().npcs[0];
+    assert_ne!(npc_now, npc);
+    let found = projectiles(&mut world)
+        .into_iter()
+        .map(|p| (p.owner, p.target))
+        .collect::<Vec<_>>();
+    assert_eq!(found, [(player, Some(npc_now)), (npc_now, Some(player))]);
+}
+
+#[test]
+fn a_new_game_starts_with_nothing_in_flight() {
     let (mut world, player) = fixture(&[]);
     incoming(&mut world, player, "weapon.missile.base.s", 800.0);
-    launch_decoys(&mut world, player).unwrap();
-    assert!(transition_to_sector(&mut world, BLUE_SECTOR));
+    travel(&mut world, BLUE_SECTOR);
+    spawn_test_sector(&mut world);
     assert!(projectiles(&mut world).is_empty());
-    assert_eq!(world.query::<&Decoy>().iter(&world).count(), 0);
+    assert!(world.resource::<OrdnanceStore>().sectors.is_empty());
+    assert_eq!(
+        *world.resource::<ProjectileCounter>(),
+        ProjectileCounter::default()
+    );
 }
 
 #[test]
@@ -924,4 +1014,128 @@ fn the_same_orders_give_the_same_fight() {
         )
     };
     assert_eq!(play(), play());
+}
+
+// ---------------------------------------------------------- the Holk's large mounts
+
+/// The mounts which were added to the Holk, after its three defence mounts.
+const BOW_PORT: usize = 3;
+const BOW_STARBOARD: usize = 4;
+const DECK_HEAVY: usize = 5;
+
+fn holk(id: &str) -> &'static HardpointDefinition {
+    HAULER_HARDPOINTS
+        .iter()
+        .find(|mount| mount.id == id)
+        .expect(id)
+}
+
+/// Whether the Holk's own hull is in the way of a shot from `mount`.
+fn blocked(mount: &HardpointDefinition, direction: Vec3) -> bool {
+    direction_occluded_by_self(
+        occlusion_origin_local(mount),
+        direction.normalize(),
+        2_000.0,
+        HAULER_SELF_OCCLUSION,
+    )
+}
+
+#[test]
+fn the_holks_large_mounts_stand_clear_of_its_hull_and_see_out() {
+    assert_eq!(HAULER_HARDPOINTS[BOW_PORT].id, "hauler_bow_port");
+    assert_eq!(HAULER_HARDPOINTS[BOW_STARBOARD].id, "hauler_bow_stbd");
+    assert_eq!(HAULER_HARDPOINTS[DECK_HEAVY].id, "hauler_deck_heavy");
+    for mount in &HAULER_HARDPOINTS[BOW_PORT..] {
+        let origin = occlusion_origin_local(mount);
+        for hull in HAULER_SELF_OCCLUSION {
+            assert!(
+                !(origin.cmpgt(hull.min).all() && origin.cmplt(hull.max).all()),
+                "{} is buried in {hull:?}",
+                mount.id
+            );
+        }
+    }
+    // The bow guns: clear over their whole arc.
+    for id in ["hauler_bow_port", "hauler_bow_stbd"] {
+        let mount = holk(id);
+        let arc = mount.firing_arc;
+        for yaw in [-arc.yaw_half_angle, 0.0, arc.yaw_half_angle] {
+            for pitch in [-arc.pitch_half_angle, 0.0, arc.pitch_half_angle] {
+                let direction = direction_from_local_yaw_pitch(yaw, pitch);
+                assert!(!blocked(mount, direction), "{id} {yaw} {pitch}");
+            }
+        }
+    }
+    // The heavy turret: level abeam and astern, a little raised over the
+    // bridge ahead, and everywhere higher up.
+    let deck = holk("hauler_deck_heavy");
+    for direction in [Vec3::X, Vec3::NEG_X, Vec3::Z] {
+        assert!(!blocked(deck, direction), "{direction}");
+    }
+    assert!(!blocked(deck, Vec3::new(0.0, 0.05, -1.0)));
+    for turn in 0..16 {
+        let yaw = turn as f32 * core::f32::consts::TAU / 16.0;
+        assert!(!blocked(deck, direction_from_local_yaw_pitch(yaw, 0.3)));
+    }
+    // The side turrets cannot shoot through the sponsons of the bow guns.
+    let side = holk("hauler_defense_stbd");
+    let sponson = Vec3::new(17.0, 4.8, -60.0);
+    assert!(blocked(side, sponson - occlusion_origin_local(side)));
+}
+
+#[test]
+fn the_holks_large_mounts_take_the_large_weapons() {
+    let accepts = |mount: &HardpointDefinition, id: &str| mount.accepts(module(id));
+    let deck = holk("hauler_deck_heavy");
+    for id in [
+        "turret_pulse_l",
+        "weapon.autocannon_turret.base.l",
+        "weapon.missile.base.l",
+        "weapon.torpedo.base.l",
+    ] {
+        assert!(accepts(deck, id), "{id} on the deck");
+    }
+    assert!(!accepts(deck, "weapon.heavy_laser.base.l"));
+    assert!(!accepts(deck, "weapon.missile.base.m"));
+    for mount in [holk("hauler_bow_port"), holk("hauler_bow_stbd")] {
+        for id in [
+            "weapon.heavy_laser.base.l",
+            "weapon.railgun.base.l",
+            "weapon.torpedo.base.l",
+            "weapon.railgun.base.m",
+        ] {
+            assert!(accepts(mount, id), "{id} at the bow");
+        }
+        assert!(!accepts(mount, "weapon.railgun.base.s"));
+        assert!(!accepts(mount, "weapon.autocannon_turret.base.l"));
+    }
+}
+
+#[test]
+fn the_holk_fires_heavy_weapons_from_its_new_mounts() {
+    let (mut world, player) = fixture_of(
+        Some(&HAULER_SHIP_CLASS),
+        &[
+            (BOW_PORT, "weapon.heavy_laser.base.l"),
+            (BOW_STARBOARD, "weapon.railgun.base.l"),
+            (DECK_HEAVY, "weapon.torpedo.base.l"),
+        ],
+    );
+    let ahead = dummy(&mut world, Vec3::new(0.0, 7.0, -600.0));
+    let abeam = dummy(&mut world, Vec3::new(500.0, 60.0, 0.0));
+    order(&mut world, player, BOW_PORT, Some(ahead));
+    order(&mut world, player, BOW_STARBOARD, Some(ahead));
+    order(&mut world, player, DECK_HEAVY, Some(abeam));
+    run(&mut world, 8.0);
+    let fired = |world: &World, mount: usize| {
+        count(
+            world,
+            |event| matches!(event, CombatEvent::WeaponFired { shot } if shot.hardpoint_index == mount),
+        ) > 0
+    };
+    for mount in [BOW_PORT, BOW_STARBOARD, DECK_HEAVY] {
+        assert!(fired(&world, mount), "mount {mount} did not fire");
+    }
+    assert!(lost(&world, ahead) > 0.0);
+    assert!(lost(&world, abeam) > 0.0);
 }

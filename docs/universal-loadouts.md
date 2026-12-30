@@ -89,7 +89,7 @@ Weitere Regeln:
 
 **Mounts:** F = fest/nicht rotierend, T = drehbar, M = Werfer (Raketen, Torpedo, Minen), passt auf feste und drehbare Fassungen. `–` in der Ammo-Stelle: Energiewaffe ohne Munition.
 
-Die M- und L-Werte von Turret Pulse 1 sind im Code, bisher nur an Stationstürmen (`station-design.md` §2.1).
+Die M- und L-Werte von Turret Pulse 1 sind im Code, an Stationstürmen (M, `station-design.md` §2.1) und auf großen Fassungen.
 
 | Familie | S | M | L | Kompatibilität und Status |
 |---|---|---|---|---|
@@ -261,11 +261,11 @@ Die Faktoren der Schadensart gelten getrennt: Der Anteil eines Schusses, der auf
 
 **Munition:** Energiewaffen haben keine. Stationstürme und die Stationsverteidigung werden unbegrenzt versorgt. Schiffe füllen angedockt jede Fassung paketweise aus `alloy` und `ore` (zuerst Stationslager, dann eigener Frachtraum), je 82 Cr Paketpreis etwa 1 `alloy` und 1 `ore`, mit dieser Rate je Fassung in Schuss/s: Kanonen- 40, Panzerbrecher- 20, Abwehr- 20, Flakmunition 10, Railgeschosse 2, Raketen, Schwarm und Minen 0,5, Torpedos 0,1. Eine im Spiel neu montierte Waffe ist leer; eine wieder eingebaute behält ihren Bestand.
 
-**Montage:** Feste Waffen passen auf feste, Turmwaffen auf drehbare Fassungen, Werfer auf beide. Die Waffenfassungen von Standard, Scout, Miner und Hauler haben keine Waffenliste mehr; drehbare nehmen auch Defense-Module. Große feste Waffen haben noch keine Fassung. Angedockt wird die Waffe einer Fassung in einem Schritt getauscht.
+**Montage:** Feste Waffen passen auf feste, Turmwaffen auf drehbare Fassungen, Werfer auf beide. Die Waffenfassungen von Standard, Scout, Miner und Hauler haben keine Waffenliste mehr; drehbare nehmen auch Defense-Module. Große Waffen passen von den Spielerschiffen nur auf den Holk: Turmwaffen und Werfer auf seine drei Außenfassungen (M/L), große feste Waffen auf die zwei Bugfassungen (M/L) nach vorn, dazu eine schwere drehbare Fassung (L) auf dem Deck. Stationen bestücken ihre L-Fassungen mit großen Waffen (`station-design.md` §2.1). Die großen Schiffe ohne Simulationsklasse zeigen auf einigen Sockeln große Waffenmodelle, ohne Spielwirkung. Angedockt wird die Waffe einer Fassung in einem Schritt getauscht.
 
 ### 4.6 Geschosse, Wirkungen und Turmmodi (neu)
 
-**Geschosse:** Railgeschosse, Raketen, Torpedos und Minen sind eigene Objekte mit Flugbahn, Lebensdauer und Treffer. Schiffe, Stationen und Asteroiden halten sie auf; das eigene Schiff trifft sich nicht selbst. Railgeschosse halten vor, soweit der Winkel der Fassung reicht; zielsuchende Geschosse starten innerhalb des Fassungswinkels und drehen dann mit ihrer Wendegeschwindigkeit. Zielsuchende Geschosse fliegen höchstens die 1,5-fache Reichweite, eine Mine liegt 120 s. Flächenschwarm und Näherungsmine wirken im Umkreis. Ein Sektorwechsel beendet alles, was fliegt oder liegt; im Spielstand steht es nicht.
+**Geschosse:** Railgeschosse, Raketen, Torpedos und Minen sind eigene Objekte mit Flugbahn, Lebensdauer und Treffer. Schiffe, Stationen und Asteroiden halten sie auf; das eigene Schiff trifft sich nicht selbst. Railgeschosse halten vor, soweit der Winkel der Fassung reicht; zielsuchende Geschosse starten innerhalb des Fassungswinkels und drehen dann mit ihrer Wendegeschwindigkeit. Zielsuchende Geschosse fliegen höchstens die 1,5-fache Reichweite, eine Mine liegt 120 s. Flächenschwarm und Näherungsmine wirken im Umkreis. Geschosse, Minen und Täuschkörper bleiben beim Sektorwechsel in ihrem Sektor und stehen im Spielstand; solange der Sektor nicht geladen ist, läuft nur ihre Lebensdauer ab.
 
 **Minen:** Abzug ohne Ziel, die Mine liegt hinter dem Heck. Jedes fremde Schiff, das ihr mit dem Rumpf auf den Zündradius nahe kommt, löst sie aus, auch ein neutrales. Die Lockmine sieht für andere wie ein Frachtbehälter aus und wird von deren Punktverteidigung nicht beschossen. Die Haftmine halbiert die Höchstgeschwindigkeit für 5 s.
 
@@ -296,7 +296,7 @@ Die Faktoren der Schadensart gelten getrennt: Der Anteil eines Schusses, der auf
 | Feuer frei | jeder Feind in Reichweite und Winkel: Angreifer, als feindlich markierte Schiffe und Stationen, die auf das Schiff schießen |
 | Aus | nichts; die Türme ziehen keine Energie |
 
-Jeder Turm nimmt für sich das nächste Ziel, das er erreicht. Raketenwerfer, Minenleger, Bergbaustrahlen und feste Waffen schießen weiter nur auf Befehl. Stationstürme sind unverändert.
+Jeder Turm nimmt für sich das nächste Ziel, das er erreicht. Raketenwerfer, Minenleger, Bergbaustrahlen und feste Waffen schießen weiter nur auf Befehl. Stationstürme folgen ihrer eigenen Regel (`station-design.md` §2.1).
 
 ## 4a. Täuschkörper (Munition)
 

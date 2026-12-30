@@ -18,6 +18,7 @@ pub mod hardpoints;
 pub mod installation;
 pub mod mining;
 pub mod modules;
+pub mod ordnance;
 mod pod_beam;
 pub mod projectiles;
 pub mod salvage;
@@ -64,6 +65,7 @@ pub use hardpoints::*;
 pub use installation::*;
 pub use mining::*;
 pub use modules::*;
+pub use ordnance::*;
 pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS};
 pub use projectiles::*;
 pub use salvage::{SalvagePod, SalvageRequestQueue, queue_salvage_toggle, spawn_salvage_pod};
@@ -421,6 +423,7 @@ pub fn spawn_test_sector(world: &mut World) {
     world.init_resource::<CommandResults>();
     world.insert_resource(GameStockMode(false));
     world.insert_resource(SectorStore::default());
+    reset_ordnance(world);
     world.init_resource::<sectors::OffscreenWorld>();
 
     let player = world

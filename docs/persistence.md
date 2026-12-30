@@ -134,14 +134,21 @@ Die gehashten Tabellen `weapon_definitions` und `module_definitions` einer vorha
 | `sustained_beams` | laufende Dauerstrahlen |
 | `weapon_runtime_progress` | angefangene Munitionscharge, Bergbaurest und ein zugewiesenes Ziel auf einer modellierten Station |
 | `inactive_hardpoint_progress` | Charge und Bergbaurest der NPC-Fassungen inaktiver Sektoren |
+| `projectile_counter` | Zähler für Geschosse und Salven |
+| `projectiles` | fliegende Geschosse und liegende Minen mit Besitzer, Waffe, Ziel, Lage, Richtung, Schaden, Trefferpunkten und Restzeit, auch in inaktiven Sektoren (`sector` = `-1` im geladenen Sektor) |
+| `decoys` | brennende Täuschkörper mit Besitzer, Salve, Lage, Tempo und Restzeit, ebenso je Sektor |
 
 Waffe und Munitionsstand je Fassung stehen weiter in `ship_modules` und `weapon_runtime`, die Täuschkörper in `ship_equipment_state`. Ein wartendes `SetTurretMode` steht in `command_queue` (Modus in der Spalte `definition_id`). Modellierte Stationen haben keine stabile ID; Verweise auf sie nennen Sektor, Art und Lage (`@station:…`). Ein zugewiesenes Ziel, das es nicht mehr gibt, wird als kein Ziel gespeichert.
 
-**Nicht gespeichert:** Geschosse, Minen, Täuschkörper im Flug und ihr Zähler, die selbst gewählten Ziele (`auto_target`), die sichtbaren Impulse der Bergbaustrahlen und die Marke `Hostile`. Der Schildstand wird wie bisher nicht gespeichert; geladene Schiffe haben volle Schilde (ein laufender Überlader-Ausfall bleibt erhalten).
+In einem inaktiven Sektor läuft für Geschosse, Minen und Täuschkörper nur die Lebensdauer ab; nichts bewegt sich und nichts trifft. Bei der Rückkehr liegen die Minen noch da. Schiffe und Stationen dieses Sektors werden bis dahin über ihren Platz im gespeicherten Sektor benannt.
+
+**Nicht gespeichert:** die selbst gewählten Ziele (`auto_target`), die sichtbaren Impulse der Bergbaustrahlen und die Marke `Hostile`. Der Schildstand wird wie bisher nicht gespeichert; geladene Schiffe haben volle Schilde (ein laufender Überlader-Ausfall bleibt erhalten).
 
 **Content-Hash.** Eine Content-Datei wird nie neu befüllt und behält ihren Hash. Trifft ein Spielstand auf eine Datei mit anderem Hash (etwa nach Verlust und Neuanlage), wird er geladen, wenn sein Hash in `RELEASED_CONTENT_HASHES` (`content.rs`) steht, und gehört danach zur vorhandenen Datei. Ebenso wird ein älteres Manifest in der Infrastruktur-Datei ersetzt. Unbekannte Hashes werden weiter abgewiesen. **Jede Änderung am Seed (auch an Waffenwerten) braucht einen neuen Eintrag**; ein Test erinnert daran.
 
-Belegt durch `crates/persistence/tests/weapon_state.rs`, darunter Dateien aus dem Stand vor dem Waffenkatalog (`tests/fixtures/pre_weapons/`).
+**Zusätzliche Fassungen.** Bekommt eine Schiffsklasse neue Fassungen (stets am Ende ihrer Liste), lädt ein älterer Stand sie leer; Module und Munition der vorhandenen bleiben.
+
+Belegt durch `crates/persistence/tests/weapon_state.rs`, darunter Dateien aus dem Stand vor dem Waffenkatalog (`tests/fixtures/pre_weapons/`) und ein Holk-Stand mit drei Fassungen (`tests/fixtures/holk_three_mounts/`), sowie durch `ordnance_state.rs` für Geschosse, Minen und Täuschkörper.
 
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 

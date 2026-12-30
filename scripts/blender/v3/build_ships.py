@@ -562,6 +562,7 @@ def hauler(s: Ship):
                      (44.0, 18.4, -8.5, 10.6, 1.4), (48.0, 14.0, -8.5, 10.6, 1.4)], "second")
     s.loft("SpineDeck", [(-38.0, 4.5, 9.4, 12.6, 1.0), (48.1, 4.5, 9.4, 12.6, 1.0)])
     s.cyl("DorsalTurretDeck", (0.0, 12.86, 23.4), 3.8, 0.54, "dark", axis="Y")
+    s.cyl("HeavyTurretDeck", (0.0, 12.86, 2.0), 3.8, 0.54, "dark", axis="Y")
     for side in (-1, 1):
         s.box("SpineStripe", (side * 14.0, 10.62, 3.2), (1.0, 0.12, 76.0), "accent")
         s.between("SpinePipe", (side * 5.6, 10.8, -37.0), (side * 5.6, 10.8, 47.0), 0.7)
@@ -572,6 +573,11 @@ def hauler(s: Ship):
                     s.window(side * 18.46, y, z, side)
         # Side defence turrets sit on the command block, never on cargo.
         s.cyl("SideTurretRing", (side * 15.2, 2.6, -52.0), 3.0, 0.6, "dark", axis="X")
+        # Sponsons on the shoulders carry the two bow guns (HAULER_HARDPOINTS)
+        # at y=7: the hull narrows ahead of them, so their line of fire is free.
+        s.loft("GunSponson", [(-67.0, 2.0, 4.4, 5.8, 0.3, side * 16.0), (-65.0, 3.5, 3.8, 5.8, 0.4, side * 15.5),
+                              (-55.5, 3.5, 3.8, 5.8, 0.4, side * 15.5)])
+        s.cyl("GunPedestal", (side * 18.0, 6.35, -62.0), 0.9, 1.2, "dark", axis="Y")
     s.rcs((15.2, -2.0, -58.0), (14.2, -2.0, 70.0), 1.6)
     s.projectors("hauler")
     # Engine block and the separated nacelles.
@@ -598,7 +604,8 @@ def hauler(s: Ship):
             for z in (58.0, 63.0, 68.0, 73.0):
                 s.box("Radiator", (side * 8.0, 11.3, z), (7.0, 0.7, 2.6), "dark")
     lod = s.lod  # collision() switches to LOD0; ships/retrofit.py needs the real one
-    s.collision([((0, 2, -62), (30, 22, 48)), ((0, 1.2, 3), (36.8, 19, 84)), ((0, 3, 66), (52, 24, 40))])
+    s.collision([((0, 2, -62), (30, 22, 48)), ((0, 1.2, 3), (36.8, 19, 84)), ((0, 3, 66), (52, 24, 40)),
+                 ((-15.5, 4.8, -61.25), (7, 2, 11.5)), ((15.5, 4.8, -61.25), (7, 2, 11.5))])
     s.lod = lod
 
 

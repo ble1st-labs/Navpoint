@@ -2,7 +2,9 @@
 //! [`StationSpec::turrets`](crate::StationSpec) carries one turret, solved by
 //! the same [`solve_weapon`] as ship turrets.  A station only shoots ships that
 //! hit it (remembered for [`GRIEVANCE_SECONDS`]) or that are marked
-//! [`Hostile`]; the reactor of a station feeds its turrets in full.
+//! [`Hostile`]; the reactor of a station feeds its turrets in full.  Small and
+//! medium mounts carry pulse turrets, the large ones the heavy weapons of
+//! [`STATION_LARGE_WEAPONS`] in turn.  No turret ever runs out of rounds.
 
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -25,6 +27,7 @@ use crate::turrets::{
     CombatEvent, PendingShot, WeaponContext, WeaponSource, WeaponState, advance_weapon_cooldown,
     apply_allocated_charge, charge_request_for_state, push_combat_event, solve_weapon,
 };
+use crate::weapon_catalog::weapon_by_id;
 use crate::{DockedTo, EscapePodEjected, Heading, Position, TestSector};
 
 /// How long a station remembers a ship after its last hit.
@@ -51,12 +54,12 @@ pub struct Turret {
 }
 
 impl Turret {
-    fn new(size: ModuleSize) -> Self {
+    fn new(weapon: &WeaponDefinition) -> Self {
         Self {
             aim_direction: Vec3::NEG_Z,
             charge: 0.0,
             cooldown_remaining: 0.0,
-            ammo: turret_weapon(size).ammo_capacity,
+            ammo: weapon.ammo_capacity,
             target: None,
         }
     }
@@ -115,10 +118,8 @@ pub struct StationTurrets(pub Vec<Turret>);
 impl StationTurrets {
     pub fn new(kind: DockKind) -> Self {
         Self(
-            kind.spec()
-                .turrets
-                .iter()
-                .map(|mount| Turret::new(mount.size))
+            (0..kind.spec().turrets.len())
+                .map(|index| Turret::new(turret_weapon(kind, index)))
                 .collect(),
         )
     }
@@ -145,11 +146,29 @@ pub fn installation_hull_max(kind: DockKind) -> f32 {
     }
 }
 
-pub fn turret_weapon(size: ModuleSize) -> &'static WeaponDefinition {
-    match size {
-        ModuleSize::Small => &TURRET_PULSE_WEAPON,
-        ModuleSize::Medium => &TURRET_PULSE_M_WEAPON,
-        ModuleSize::Large => &TURRET_PULSE_L_WEAPON,
+/// The weapons of the large mounts of a station, dealt out in the order of
+/// its mounts.
+pub const STATION_LARGE_WEAPONS: [&str; 4] = [
+    "weapon.heavy_laser.base.l",
+    "weapon.torpedo.base.l",
+    "weapon.railgun.base.l",
+    "weapon.missile.base.l",
+];
+
+/// The weapon on mount `index` of a station of `kind`.
+pub fn turret_weapon(kind: DockKind, index: usize) -> &'static WeaponDefinition {
+    let mounts = kind.spec().turrets;
+    match mounts.get(index).map(|mount| mount.size) {
+        Some(ModuleSize::Small) | None => &TURRET_PULSE_WEAPON,
+        Some(ModuleSize::Medium) => &TURRET_PULSE_M_WEAPON,
+        Some(ModuleSize::Large) => {
+            let nth = mounts[..index]
+                .iter()
+                .filter(|mount| mount.size == ModuleSize::Large)
+                .count();
+            weapon_by_id(STATION_LARGE_WEAPONS[nth % STATION_LARGE_WEAPONS.len()])
+                .unwrap_or(&TURRET_PULSE_L_WEAPON)
+        }
     }
 }
 
@@ -307,11 +326,12 @@ fn ships(world: &mut World) -> Vec<Ship> {
 fn choose_target(
     station: &StationFrame,
     mount: &TurretMount,
+    weapon: &WeaponDefinition,
     enemies: &[&Ship],
     blockers: &[StationFrame],
 ) -> Option<(Entity, Vec3)> {
     let definition = turret_hardpoint(mount);
-    let arc = definition.arc_for(turret_weapon(mount.size));
+    let arc = definition.arc_for(weapon);
     let muzzle = station.world(turret_muzzle(mount));
     let heading = Heading::new(station.yaw, 0.0);
     enemies
@@ -395,13 +415,14 @@ pub(crate) fn step_station_turrets(
                 continue;
             };
             let blockers = frames.as_deref().unwrap_or_default();
-            let Some((target, position)) = choose_target(&station, mount, &enemies, blockers)
+            let weapon = turret_weapon(station.kind, index);
+            let Some((target, position)) =
+                choose_target(&station, mount, weapon, &enemies, blockers)
             else {
                 continue;
             };
             turret.target = Some(target);
             let definition = turret_hardpoint(mount);
-            let weapon = turret_weapon(mount.size);
             let context = WeaponContext {
                 source: WeaponSource::Station,
                 owner: entity,

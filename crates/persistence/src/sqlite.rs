@@ -157,6 +157,7 @@ impl SqlitePersistence {
         // belongs to the content file that is open.
         snapshot.metadata.content = self.manifest.content_ref();
         snapshot.fill_missing_equipment()?;
+        snapshot.fill_missing_hardpoints()?;
         let mut candidate = World::new();
         let mut candidate_ids = StableIdRegistry::new();
         crate::restore::restore_m2_snapshot(&mut candidate, &mut candidate_ids, &snapshot)?;

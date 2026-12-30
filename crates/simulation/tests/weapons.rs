@@ -621,16 +621,22 @@ fn launchers_fit_every_weapon_mount_and_others_only_their_own_kind() {
         assert_eq!(fixed.accepts(module(id)), on_fixed, "{id} on fixed");
         assert_eq!(turret.accepts(module(id)), on_turret, "{id} on turret");
     }
-    // Every weapon goes on a flyable ship, except large fixed guns: no class
-    // has a large fixed mount yet.
-    let mounts = SHIP_CLASSES
-        .iter()
-        .flat_map(|class| class.hardpoint_definitions)
-        .collect::<Vec<_>>();
+    // Every weapon goes on a flyable ship; the large ones only on the Holk.
     for weapon in WEAPON_DEFINITIONS {
-        let fits = mounts.iter().any(|mount| mount.accepts(module(weapon.id)));
-        let large_fixed = weapon.size == ModuleSize::Large && !weapon.rotating;
-        assert_eq!(fits, !large_fixed, "{}", weapon.id);
+        let classes = SHIP_CLASSES
+            .iter()
+            .filter(|class| {
+                class
+                    .hardpoint_definitions
+                    .iter()
+                    .any(|mount| mount.accepts(module(weapon.id)))
+            })
+            .map(|class| class.id)
+            .collect::<Vec<_>>();
+        assert!(!classes.is_empty(), "{}", weapon.id);
+        if weapon.size == ModuleSize::Large {
+            assert_eq!(classes, [ShipClassId::Hauler], "{}", weapon.id);
+        }
     }
 }
 

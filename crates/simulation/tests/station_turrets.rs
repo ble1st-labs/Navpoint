@@ -183,14 +183,9 @@ fn a_hit_station_turns_on_the_attacker_only() {
     assert_eq!(hostile.len(), 1);
     assert_eq!(hostile[0].1, DockKind::PlatformMedium);
     assert!(hostile_stations(&mut world, neutral).is_empty());
-    // Turrets fire energy weapons: there is no magazine to run out of.
-    assert!(
-        DockKind::PlatformMedium
-            .spec()
-            .turrets
-            .iter()
-            .all(|mount| !turret_weapon(mount.size).uses_ammo())
-    );
+    // Its turrets fire energy weapons: there is no magazine to run out of.
+    let mounts = DockKind::PlatformMedium.spec().turrets.len();
+    assert!((0..mounts).all(|index| !turret_weapon(DockKind::PlatformMedium, index).uses_ammo()));
 }
 
 #[test]
@@ -351,4 +346,220 @@ fn a_full_home_sector_stays_at_peace() {
     assert!(npcs.iter().all(|&npc| {
         world.get_entity(npc).is_err() || world.get::<EscapePodEjected>(npc).is_none()
     }));
+}
+
+/// What a station of `kind` carries on its large mounts.
+fn large_weapons(kind: DockKind) -> Vec<&'static str> {
+    kind.spec()
+        .turrets
+        .iter()
+        .enumerate()
+        .filter(|(_, mount)| mount.size == ModuleSize::Large)
+        .map(|(index, _)| turret_weapon(kind, index).id)
+        .collect()
+}
+
+#[test]
+fn large_mounts_carry_the_large_weapons_in_turn() {
+    assert_eq!(large_weapons(DockKind::Guard), STATION_LARGE_WEAPONS);
+    assert_eq!(
+        large_weapons(DockKind::Headquarters),
+        STATION_LARGE_WEAPONS[..2]
+    );
+    assert_eq!(
+        large_weapons(DockKind::PlatformHeavy),
+        STATION_LARGE_WEAPONS[..2]
+    );
+    for kind in DockKind::ALL {
+        for (index, mount) in kind.spec().turrets.iter().enumerate() {
+            let weapon = turret_weapon(kind, index);
+            assert_eq!(weapon.size, mount.size, "{kind:?} {index}");
+            assert_eq!(
+                STATION_LARGE_WEAPONS.contains(&weapon.id),
+                mount.size == ModuleSize::Large,
+                "{kind:?} {index}"
+            );
+            assert_eq!(
+                StationTurrets::new(kind).0[index].ammo,
+                weapon.ammo_capacity
+            );
+        }
+    }
+}
+
+/// A place off to the side of the station and above or below it, inside the
+/// bounds of the sector.
+const ABOVE: Vec3 = Vec3::new(500.0, 280.0, 0.0);
+const BELOW: Vec3 = Vec3::new(500.0, -280.0, 0.0);
+
+/// A station of `kind`, provoked by a player who hovers at `offset` from it.
+fn besieged(kind: DockKind, offset: Vec3) -> (World, Entity, Entity) {
+    let mut world = game();
+    let armed = station(&mut world, kind, AT);
+    let player = hold(&mut world, AT + offset);
+    hit(&mut world, armed, 18.0);
+    world.resource_mut::<CombatEvents>().clear();
+    (world, armed, player)
+}
+
+/// Keep the player where it is and in one piece for `seconds` and return what
+/// happened.
+fn hover(world: &mut World, player: Entity, seconds: f32) -> Vec<CombatEvent> {
+    let at = world.get::<Position>(player).unwrap().0;
+    let mut events = Vec::new();
+    for _ in 0..(seconds * 60.0) as usize {
+        let mut state = world.get_mut::<ShipState>(player).unwrap();
+        state.hull = state.hull_max;
+        step(world);
+        world.get_mut::<Position>(player).unwrap().0 = at;
+        world.get_mut::<Velocity>(player).unwrap().0 = Vec3::ZERO;
+        events.extend(world.resource_mut::<CombatEvents>().drain());
+    }
+    events
+}
+
+#[test]
+fn large_station_weapons_fire_fly_and_hit_and_never_run_dry() {
+    let (mut world, guard, player) = besieged(DockKind::Guard, ABOVE);
+    // Two of the large mounts of the guard station face up, two down.
+    let mut events = hover(&mut world, player, 20.0);
+    hold(&mut world, AT + BELOW);
+    hit(&mut world, guard, 18.0);
+    events.extend(hover(&mut world, player, 20.0));
+    for id in STATION_LARGE_WEAPONS {
+        let fired = events
+            .iter()
+            .filter(|event| {
+                matches!(event, CombatEvent::WeaponFired { shot }
+                    if shot.owner == guard && shot.weapon_id == id)
+            })
+            .count();
+        assert!(fired > 0, "{id} never fired");
+    }
+    for id in &STATION_LARGE_WEAPONS[1..] {
+        assert!(
+            events.iter().any(|event| {
+                matches!(event, CombatEvent::ProjectileImpact { weapon, owner, target, .. }
+                    if weapon.id == *id && *owner == guard && *target == Some(player))
+            }),
+            "{id} never arrived"
+        );
+    }
+    for (index, turret) in turrets(&world, guard).iter().enumerate() {
+        assert_eq!(
+            turret.ammo,
+            turret_weapon(DockKind::Guard, index).ammo_capacity
+        );
+    }
+}
+
+#[test]
+fn a_station_projectile_ends_on_its_own_hull() {
+    let mut world = game();
+    let platform = station(&mut world, DockKind::PlatformHeavy, AT);
+    let player = hold(&mut world, AT + Vec3::new(0.0, -290.0, 0.0));
+    let slug = weapon_by_id("weapon.railgun.base.l").unwrap();
+    // Fired from above the platform at a ship on the far side of it.
+    let from = AT + Vec3::new(0.0, 250.0, 0.0);
+    resolve_volley(
+        &mut world,
+        &[PendingShot {
+            source: WeaponSource::Station,
+            owner: platform,
+            hardpoint_index: 0,
+            target: player,
+            weapon_id: slug.id,
+            weapon: slug,
+            damage: slug.damage,
+            muzzle_position: from,
+            direction: Vec3::NEG_Y,
+        }],
+    );
+    let full = durability(&world, player);
+    let platform_hull = world.get::<StationHull>(platform).unwrap().hull;
+    let events = run_events(&mut world, 3.0);
+    assert!(
+        events
+            .iter()
+            .any(|event| matches!(event, CombatEvent::ProjectileImpact { target: None, .. }))
+    );
+    assert_eq!(durability(&world, player), full);
+    assert_eq!(
+        world.get::<StationHull>(platform).unwrap().hull,
+        platform_hull
+    );
+    assert_eq!(world.query::<&Projectile>().iter(&world).count(), 0);
+}
+
+fn run_events(world: &mut World, seconds: f32) -> Vec<CombatEvent> {
+    let mut events = Vec::new();
+    for _ in 0..(seconds * 60.0) as usize {
+        step(world);
+        events.extend(world.resource_mut::<CombatEvents>().drain());
+    }
+    events
+}
+
+#[test]
+fn decoys_draw_station_missiles_and_torpedoes_off() {
+    let (mut world, guard, player) = besieged(DockKind::Guard, ABOVE);
+    let flying = |world: &mut World| {
+        world.query::<&Projectile>().iter(world).any(|p| {
+            p.owner == guard
+                && matches!(p.kind, ProjectileKind::Missile | ProjectileKind::Torpedo)
+                && p.position.distance(AT + ABOVE) > 250.0
+        })
+    };
+    let mut waited = 0;
+    while !flying(&mut world) {
+        hover(&mut world, player, 0.1);
+        waited += 1;
+        assert!(waited < 300, "no homing projectile");
+    }
+    assert!(launch_decoys(&mut world, player).unwrap() > 0);
+    let events = hover(&mut world, player, 1.0);
+    assert!(
+        events
+            .iter()
+            .any(|event| matches!(event, CombatEvent::ProjectileDecoyed { .. }))
+    );
+}
+
+#[test]
+fn point_defense_stops_station_projectiles() {
+    let mut world = game();
+    let player = player(&world);
+    let home = world.resource::<TestSector>().stations[0];
+    let berth = world.get::<Position>(home).unwrap().0;
+    hold(&mut world, berth);
+    world.resource_mut::<ControlInput>().dock_requested = true;
+    step(&mut world);
+    assert!(world.get::<DockedTo>(player).is_some());
+    *world.resource_mut::<ControlInput>() = ControlInput::default();
+    let mount = world
+        .get::<ModuleInventory>(player)
+        .unwrap()
+        .hardpoints
+        .len()
+        - 1;
+    let module = weapon_module_for("weapon.point_defense.base.m").unwrap();
+    swap_weapon(&mut world, player, mount, Some(module)).unwrap();
+    world.entity_mut(player).remove::<DockedTo>();
+    let instance = world.get::<ModuleInventory>(player).unwrap().hardpoints[mount]
+        .module_instance_id
+        .unwrap();
+    set_module_active(&mut world, player, instance, true).unwrap();
+    world.get_mut::<ModuleInventory>(player).unwrap().hardpoints[mount].ammo =
+        module.weapon.unwrap().ammo_capacity;
+
+    let guard = station(&mut world, DockKind::Guard, AT);
+    // Below the station, so what it fires comes from above, where the mount
+    // of the player can look.
+    hold(&mut world, AT + BELOW);
+    hit(&mut world, guard, 18.0);
+    let events = hover(&mut world, player, 20.0);
+    assert!(events.iter().any(|event| matches!(
+        event,
+        CombatEvent::ProjectileIntercepted { by, .. } if *by == player
+    )));
 }

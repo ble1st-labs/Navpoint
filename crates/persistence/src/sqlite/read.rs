@@ -177,6 +177,7 @@ pub(super) fn read_snapshot(
         terminal_stock: crate::motion::StockSnapshot::read_all(save)?,
         installations: crate::installations::InstallationSnapshot::read_all(save)?,
         combat: crate::combat::CombatSnapshot::read(save)?,
+        ordnance: crate::ordnance::OrdnanceSnapshot::read(save)?,
         inactive_sectors,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;

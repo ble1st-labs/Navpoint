@@ -331,6 +331,7 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
         connection.execute_batch(crate::installations::CREATE_TABLE)?;
         connection.execute_batch(crate::installations::CREATE_GRIEVANCE_TABLE)?;
         connection.execute_batch(crate::combat::CREATE_TABLES)?;
+        connection.execute_batch(crate::ordnance::CREATE_TABLES)?;
         connection.execute_batch(crate::inactive::CREATE_PROGRESS_TABLE)?;
     }
     sync_table_status(connection, role)?;
@@ -431,6 +432,7 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
     ]
     .into_iter()
     .chain(crate::combat::TABLES.iter().copied())
+    .chain(crate::ordnance::TABLES.iter().copied())
     {
         let used = connection.query_row(
             &format!("SELECT EXISTS(SELECT 1 FROM {table})"),

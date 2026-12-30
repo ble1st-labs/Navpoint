@@ -86,6 +86,7 @@ pub(crate) fn restore_m2_snapshot(
     crate::installations::InstallationSnapshot::restore_all(world, ids, &snapshot.installations)?;
     restore_station_targets(world, ids, snapshot)?;
     snapshot.combat.restore(world, ids)?;
+    snapshot.ordnance.restore(world, ids)?;
     Ok(())
 }
 

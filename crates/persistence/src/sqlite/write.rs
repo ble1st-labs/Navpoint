@@ -37,6 +37,9 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "ship_turret_mode",
         "ship_attackers",
         "combat_effects",
+        "projectile_counter",
+        "projectiles",
+        "decoys",
         "sustained_beams",
         "weapon_runtime_progress",
         "control_state",
@@ -163,6 +166,7 @@ pub(super) fn write_snapshot(
         station.write(connection)?;
     }
     snapshot.combat.write(connection)?;
+    snapshot.ordnance.write(connection)?;
     write_commands(connection, snapshot)?;
     write_legacy_mappings(connection, snapshot)?;
     write_rng_streams(connection, snapshot)?;

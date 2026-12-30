@@ -270,7 +270,7 @@ fn a_running_fight_is_saved_and_loaded() {
     let mut store = SqlitePersistence::open(paths.clone()).expect("open store");
     let mut world = World::new();
     let before = fight(&mut world);
-    // Waiting for the next step, and a flight of decoys that is not saved.
+    // Waiting for the next step, and a flight of decoys.
     world
         .resource_mut::<CommandQueue>()
         .commands
@@ -347,8 +347,13 @@ fn a_running_fight_is_saved_and_loaded() {
         loaded.resource::<CommandQueue>().commands.front(),
         Some(SimulationCommand::SetTurretMode { ship, mode: TurretMode::MyTarget }) if *ship == player
     ));
-    assert_eq!(loaded.query::<&Decoy>().iter(&loaded).count(), 0);
-    assert_eq!(loaded.query::<&Projectile>().iter(&loaded).count(), 0);
+    let in_flight = resident_ordnance(&world);
+    assert!(!in_flight.decoys.is_empty());
+    let loaded_flight = resident_ordnance(&loaded);
+    assert_eq!(
+        (loaded_flight.projectiles.len(), loaded_flight.decoys.len()),
+        (in_flight.projectiles.len(), in_flight.decoys.len())
+    );
 
     let again = store
         .save_m2(&loaded, &loaded_ids, &loaded_metadata)
@@ -621,4 +626,94 @@ fn old_save_loads_beside_a_newly_written_content_file() {
         drop(store);
         load_and_save_old_game(paths);
     }
+}
+
+// --- files from before the Holk's large mounts -----------------------------
+
+/// Written by the build of commit bcfb2ca: the player flies the Holk with its
+/// three mounts, a medium pulse turret, a large missile launcher with 4 rounds
+/// and medium point defense with 77.
+mod holk_three_mounts {
+    pub const CONTENT: &str = include_str!("fixtures/holk_three_mounts/content.sql");
+    pub const SAVE: &str = include_str!("fixtures/holk_three_mounts/save.sql");
+    pub const INFRASTRUCTURE: &str = include_str!("fixtures/holk_three_mounts/infrastructure.sql");
+    pub const CONTENT_HASH: &str =
+        "8c22f1d10a876734f4b2074471193e0576406f4d88f195f12f46569b9e76722c";
+}
+
+fn assert_old_holk(world: &mut World) {
+    let player = world.resource::<TestSector>().player;
+    assert_eq!(
+        world.get::<ShipState>(player).unwrap().class.id,
+        ShipClassId::Hauler
+    );
+    let inventory = inventory(world, player);
+    assert_eq!(inventory.hardpoints.len(), HAULER_HARDPOINTS.len());
+    let mounts = inventory
+        .hardpoints
+        .iter()
+        .map(|mount| {
+            let module = mount.module_instance_id.and_then(|id| inventory.module(id));
+            (
+                module.map(|module| module.definition.id),
+                mount.ammo,
+                mount.enabled,
+            )
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        mounts,
+        [
+            (Some(module("turret_pulse_m").id), 0, true),
+            (Some(module("weapon.missile.base.l").id), 4, true),
+            (Some(module("weapon.point_defense.base.m").id), 77, true),
+            (None, 0, false),
+            (None, 0, false),
+            (None, 0, false),
+        ]
+    );
+}
+
+#[test]
+fn a_holk_saved_with_three_mounts_loads_with_the_new_ones_empty() {
+    let temporary = tempfile::tempdir().expect("temporary directory");
+    let paths = paths(temporary.path());
+    write_database(&paths.content, holk_three_mounts::CONTENT);
+    write_database(&paths.save, holk_three_mounts::SAVE);
+    write_database(&paths.infrastructure, holk_three_mounts::INFRASTRUCTURE);
+    let mut store = SqlitePersistence::open(paths.clone()).expect("open old databases");
+    assert_eq!(
+        store.content_manifest().content_hash,
+        holk_three_mounts::CONTENT_HASH
+    );
+    let (mut world, ids, metadata, _) = load(&mut store);
+    assert_old_holk(&mut world);
+    store.save_m2(&world, &ids, &metadata).expect("save again");
+    let (mut again, mut ids, metadata, _) = load(&mut store);
+    assert_old_holk(&mut again);
+    step(&mut again);
+    drain(&mut again);
+
+    // The new mounts take weapons and are kept from then on.
+    let player = again.resource::<TestSector>().player;
+    dock(&mut again, player);
+    let torpedo = module("weapon.torpedo.base.l");
+    let mount = HAULER_HARDPOINTS.len() - 1;
+    let instance = swap_weapon(&mut again, player, mount, Some(torpedo))
+        .expect("mount a torpedo")
+        .expect("a new module");
+    // The game names new modules the same way before it saves.
+    ids.register_ship_module(player, instance, "ship.player.module.torpedo")
+        .expect("name the module");
+    again.entity_mut(player).remove::<DockedTo>();
+    drain(&mut again);
+    store.save_m2(&again, &ids, &metadata).expect("save armed");
+    let (armed, ..) = load(&mut store);
+    let player = armed.resource::<TestSector>().player;
+    let inventory = inventory(&armed, player);
+    let module = inventory.hardpoints[mount]
+        .module_instance_id
+        .and_then(|id| inventory.module(id))
+        .expect("the torpedo stays");
+    assert!(std::ptr::eq(module.definition, torpedo));
 }

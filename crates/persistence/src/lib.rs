@@ -13,6 +13,7 @@ mod ids;
 mod inactive;
 mod installations;
 mod motion;
+mod ordnance;
 #[cfg(feature = "postgresql")]
 mod postgres;
 mod restore;

@@ -4,11 +4,12 @@ use bevy_ecs::prelude::World;
 use bevy_math::Vec3;
 use navpoint_simulation::{
     Activity, CargoHold, CargoStack, CombatEvents, CommandQueue, CommandResults, ConsumerId,
-    ControlInput, EnergyPriority, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, IsPlanetSector,
-    ModuleInstance, ModuleInventory, NpcShip, PlayerShip, Position, SectorBounds, SectorRegistry,
-    ShipControlInput, ShipState, SimulationConfig, SimulationEvents, Station,
-    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInventory,
-    StationTrade, TestSector, Velocity, default_is_planet_sector, derive_ship_state,
+    ControlInput, EnergyPriority, EnergyState, FIXED_DELTA_SECONDS, GameStockMode,
+    HardpointInstance, IsPlanetSector, ModuleInstance, ModuleInventory, NpcShip, PlayerShip,
+    Position, SectorBounds, SectorRegistry, ShipControlInput, ShipState, SimulationConfig,
+    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
+    StationInventory, StationModuleInventory, StationTrade, TestSector, Velocity,
+    default_is_planet_sector, derive_ship_state,
 };
 
 use crate::codec::{
@@ -68,6 +69,7 @@ pub struct M2Snapshot {
     pub(crate) installations: Vec<crate::installations::InstallationSnapshot>,
     /// Turret modes, attackers, lasting effects and sustained beams.
     pub(crate) combat: crate::combat::CombatSnapshot,
+    pub(crate) ordnance: crate::ordnance::OrdnanceSnapshot,
     pub(crate) inactive_sectors: Vec<crate::inactive::InactiveSectorSnapshot>,
 }
 
@@ -158,6 +160,47 @@ impl M2Snapshot {
                 let class = crate::codec::ship_class(&ship.class_id)?;
                 ship.equipment = Some(crate::equipment::EquipmentSnapshot::standard(class.id));
             }
+        }
+        Ok(())
+    }
+
+    /// Saves from before a ship class got further mounts: those are empty, as
+    /// the loaded world will hold them.  Mounts are only ever added at the end
+    /// of a class, so the saved ones keep their place.
+    pub(crate) fn fill_missing_hardpoints(&mut self) -> Result<()> {
+        for entity in &mut self.entities {
+            let EntityKindSnapshot::Ship(ship) = &mut entity.kind else {
+                continue;
+            };
+            let class = crate::codec::ship_class(&ship.class_id)?;
+            let hardpoints = &mut ship.modules.hardpoints;
+            let saved = hardpoints.len();
+            for (ordinal, definition) in class.hardpoint_definitions.iter().enumerate().skip(saved)
+            {
+                let mount = HardpointInstance::new(ordinal, definition);
+                hardpoints.push(WeaponRuntimeSnapshot {
+                    runtime_id: format!("{}:current:{}", entity.entity_id, definition.id),
+                    owner_id: entity.entity_id.clone(),
+                    scope: WeaponScope::Current,
+                    slot_id: Some(definition.id.to_string()),
+                    slot_ordinal: ordinal,
+                    definition_id: Some(definition.id.to_string()),
+                    module: None,
+                    target: None,
+                    auto_acquire: mount.auto_acquire,
+                    enabled: mount.enabled,
+                    triggered: mount.triggered,
+                    aim: Vec3Bits::new(mount.aim_direction),
+                    charge: F32Bits::new(mount.charge),
+                    cooldown_remaining: F32Bits::new(mount.cooldown_remaining),
+                    ammo: mount.ammo,
+                    energy_demand: None,
+                    progress: Default::default(),
+                });
+            }
+        }
+        for sector in &mut self.inactive_sectors {
+            sector.fill_missing_hardpoints()?;
         }
         Ok(())
     }
@@ -966,6 +1009,7 @@ pub fn capture_m2_snapshot(
     let freight = crate::motion::FreightSnapshot::capture_all(world, ids, &saved);
     let installations = crate::installations::InstallationSnapshot::capture_all(world, ids, &saved);
     let combat = crate::combat::CombatSnapshot::capture(world, ids, &saved);
+    let ordnance = crate::ordnance::OrdnanceSnapshot::capture(world, ids, &saved);
     Ok(M2Snapshot {
         metadata: normalized_metadata,
         sector: SectorSnapshot {
@@ -982,6 +1026,7 @@ pub fn capture_m2_snapshot(
         terminal_stock: crate::motion::StockSnapshot::capture_all(world),
         installations,
         combat,
+        ordnance,
         asteroids: crate::inactive::capture_active_asteroids(world),
         inactive_sectors: crate::inactive::capture_inactive_sectors(world),
     })

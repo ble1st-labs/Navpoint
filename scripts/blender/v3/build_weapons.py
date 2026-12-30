@@ -60,7 +60,11 @@ FAMILIES = {
     "defense_pulse": (rotating.defense_pulse, ("base", "sentry", "bulwark", "stunner"), "sml", "turret"),
     "mining_beam": (fixed.mining, MINING, "sml", "fixed"),
     "mining_beam_turret": (rotating.mining, MINING, "sml", "turret"),
+    # Only stations carry these: turret forms of two fixed weapons.
+    "heavy_laser_turret": (rotating.heavy_laser_turret, ("base",), "l", "turret"),
+    "railgun_turret": (rotating.rail_turret, ("base",), "l", "turret"),
 }
+STATION_TURRETS = ("heavy_laser_turret", "railgun_turret")
 
 
 # --------------------------------------------------------------------- geometry
@@ -354,8 +358,9 @@ def build_family(family, previews):
         manifests = []
         for index, variant in enumerate(variants):
             asset_id = f"weapon.{family}.{variant}.{size}"
-            extra = {"family": family, "variant": variant, "size": size,
-                     "refs": [f"crates/simulation/src/weapon_catalog.rs:{asset_id}"]}
+            ref = ("crates/game/src/station_turrets.rs" if family in STATION_TURRETS
+                   else f"crates/simulation/src/weapon_catalog.rs:{asset_id}")
+            extra = {"family": family, "variant": variant, "size": size, "refs": [ref]}
             manifests.append(build(asset_id, index, lambda s: shape(s, size), "weapons", mount, extra))
             print("NPW", asset_id, {lod: manifests[-1]["lods"][lod]["triangles"] for lod in LODS})
         finish(manifests, "weapons", f"weapon.{family}.{size}", previews)

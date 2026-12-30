@@ -31,6 +31,8 @@ const RELEASED_CONTENT_HASHES: &[&str] = &[
     "61385d7301a007a1961e2778f56274e3bbe3d09ca5be3d8999b75dc243785def",
     // The standard class turret on the deck of its model.
     "8c22f1d10a876734f4b2074471193e0576406f4d88f195f12f46569b9e76722c",
+    // The Holk's two bow mounts and its heavy deck turret.
+    "5e4591198cea7276c4d0842db0d63153ce1124391e8378062884feac0729ea79",
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]

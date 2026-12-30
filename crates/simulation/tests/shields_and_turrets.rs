@@ -15,7 +15,8 @@ fn all_ship_classes_have_scaled_360_shields_and_360_turrets() {
     assert!(MINER_SHIP_CLASS.shield.max_shield < HAULER_SHIP_CLASS.shield.max_shield);
 
     // Stepped turret curve for the M2 classes:
-    // Scout: 1T, Standard: 1T, Miner: 2T, Hauler: 3T; all 360° with non-negative deck min_pitch.
+    // Scout: 1T, Standard: 1T, Miner: 2T, Hauler: 4T (with the heavy deck turret); all 360° with
+    // non-negative deck min_pitch.
     let rotating_count = |class: &ShipClassDefinition| {
         class
             .hardpoint_definitions
@@ -26,7 +27,7 @@ fn all_ship_classes_have_scaled_360_shields_and_360_turrets() {
     assert_eq!(rotating_count(&SCOUT_SHIP_CLASS), 1);
     assert_eq!(rotating_count(&STANDARD_SHIP_CLASS), 1);
     assert_eq!(rotating_count(&MINER_SHIP_CLASS), 2);
-    assert_eq!(rotating_count(&HAULER_SHIP_CLASS), 3);
+    assert_eq!(rotating_count(&HAULER_SHIP_CLASS), 4);
 
     for class in SHIP_CLASSES {
         for hp in class.hardpoint_definitions {
