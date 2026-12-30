@@ -161,6 +161,20 @@ Belegt durch `crates/persistence/tests/weapon_state.rs`, darunter Dateien aus de
 
 Belegt durch `crates/persistence/tests/reactors.rs` und `weapon_state.rs`.
 
+### 3.10 Güter und Stationsrezepte (`trade.rs`)
+
+**Content-Datei.** Drei Tabellen nach [Handelskonzept](trade-concept.md) §8.1, wie `ship_stats` außerhalb von Migration und Content-Hash, bei jedem `open` in einer Transaktion neu geschrieben, nur in SQLite. Sie sind ein Abbild von `GOODS` und `STATION_RECIPES` der Simulation; vorhandene Dateien bekommen sie beim Öffnen, von Hand geänderte Zeilen werden zurückgesetzt.
+
+| Tabelle | Inhalt |
+|---|---|
+| `trade_goods` | `good_id` (Schlüssel), `name`, `tier`, `unit_volume`, `unit_mass`, `storage`, `restricted`, `base_price`; 62 Güter einschließlich der 24 Munitionssorten |
+| `station_recipes` | `recipe_id` (Schlüssel), `station`, `line_group`, `output_kind` (`good`, `module`, `reactor`), `output_id` (Gut, Modulfamilie oder Reaktor-Modul-ID), `output_size` (`s`, `m`, `l`, nur bei `module`), `quantity`, `seconds`, `energy_per_second`; 159 Rezepte |
+| `station_recipe_inputs` | `recipe_id`, `good_id`, `quantity`; Schlüssel aus den ersten beiden, mit Fremdschlüsseln auf die zwei Tabellen oben |
+
+Es gibt dazu keinen Spielstandzustand: Handel, Lagerbestände und Produktion sind nicht implementiert. Die gehashten Tabellen `resources`, `recipes` und `recipe_stacks` bleiben unverändert.
+
+Belegt durch `crates/persistence/tests/trade.rs`; die Werte selbst prüft `crates/simulation/tests/trade_data.rs` gegen die Tabellen des Dokuments.
+
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 
 Die Headless-Tests verwenden echte temporäre SQLite-Dateien und ein Standard-Schiff im aktuellen Sektor. Der komplexe Test verändert und vergleicht unter anderem:

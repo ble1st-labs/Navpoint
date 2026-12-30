@@ -24,6 +24,7 @@ mod schema;
 mod ship_stats;
 mod snapshot;
 mod sqlite;
+mod trade;
 
 pub use content::{
     CommandMetadata, ContentManifest, ContentRef, M2_CONTENT_ID, M2_CONTENT_PACKAGE_ID,

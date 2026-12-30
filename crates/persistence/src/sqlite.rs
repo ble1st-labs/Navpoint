@@ -18,6 +18,7 @@ use crate::reactors::sync_reactors;
 use crate::schema::{SCHEMA_VERSION, migrate, runtime_checksum, validate_future_tables_empty};
 use crate::ship_stats::sync_ship_stats;
 use crate::snapshot::capture_m2_snapshot;
+use crate::trade::sync_trade;
 use crate::{DatabaseRole, PersistenceError, Result};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -88,6 +89,7 @@ impl SqlitePersistence {
         sync_reactors(&mut content)?;
         sync_equipment(&mut content)?;
         sync_catalog(&mut content)?;
+        sync_trade(&mut content)?;
         Ok(Self {
             paths,
             content,

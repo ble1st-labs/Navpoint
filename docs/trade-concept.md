@@ -1,6 +1,6 @@
 # Handels- und Produktionskonzept für Navpoint
 
-- **Status:** Designvorlage. Handel ist nicht implementiert. Als Erstes werden **nur Güter und Stationsrezepte als Daten** umgesetzt (Abschnitt 8, Schritt 1); alles Weitere ist **später**.
+- **Status:** Designvorlage. Handel ist nicht implementiert. **Güter und Stationsrezepte sind als Daten umgesetzt** (Abschnitt 8, Schritt 1); alles Weitere ist **später**.
 - **Umfang:** Güterkatalog, Rezepte, Stationen, Versorgung, Preise, Handel, Containerlieferung und Umsetzungsschritte.
 - **Rechnung:** [`scripts/trade_balance.py`](../scripts/trade_balance.py) enthält alle Werte als Daten, führt die Prüfungen aus und erzeugt die Tabellen zwischen den `gen`-Markierungen. Werte dort ändern, dann `python3 scripts/trade_balance.py --write-doc`; `--check-doc` meldet Abweichungen.
 - **Verbindliche Werkzeugentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System (Abschnitt 3.3).
@@ -45,7 +45,7 @@ Alle Zeilen sind **angenommen, änderbar**.
 
 ## 2. Vorhandene Grundlage
 
-Im Code gibt es die Frachtgüter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `alloy` (1,5 / 3), das Rezept `2 ore + 2 s + 16 E/s -> 1 alloy` mit Reservierung und Pending-Output, atomare Frachttransfers beim Andocken und NPC-Schürfer, die `ore` mit Mining-Strahlen abbauen und abliefern. Die 24 Munitionssorten stehen mit Paketgröße, Volumen, Masse und Preis als `AmmoDefinition` in `crates/simulation/src/weapons.rs` und in der Content-Datenbank; Schiffe füllen angedockt ihre Magazine aus `alloy` und `ore`. Die Baukosten der Schiffe stehen in `crates/simulation/src/build_costs.rs`, gebaut wird noch nichts. Es gibt **keine** Credits, Preise für Käufe, Stationsrezepte oder weiteren Frachtgüter. Container lassen sich an den Frachtterminals abgeben, lagern, abholen, füllen und leeren; die Projektoren der Stationen ziehen sie ein ([Stationsdesign](station-design.md) §12.4). Alle Stationen dieses Konzepts sind als Modelle gebaut und im Spiel aufgestellt.
+Im Code gibt es die Frachtgüter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `alloy` (1,5 / 3), das Rezept `2 ore + 2 s + 16 E/s -> 1 alloy` mit Reservierung und Pending-Output, atomare Frachttransfers beim Andocken und NPC-Schürfer, die `ore` mit Mining-Strahlen abbauen und abliefern. Die 24 Munitionssorten stehen mit Paketgröße, Volumen, Masse und Preis als `AmmoDefinition` in `crates/simulation/src/weapons.rs` und in der Content-Datenbank; Schiffe füllen angedockt ihre Magazine aus `alloy` und `ore`. Die Baukosten der Schiffe stehen in `crates/simulation/src/build_costs.rs`, gebaut wird noch nichts. Güter und Stationsrezepte stehen als Daten in der Simulation und der Content-Datenbank (8.1), ohne dass etwas sie benutzt. Es gibt **keine** Credits, Preise für Käufe, laufende Stationsproduktion oder weiteren Frachtklassen. Container lassen sich an den Frachtterminals abgeben, lagern, abholen, füllen und leeren; die Projektoren der Stationen ziehen sie ein ([Stationsdesign](station-design.md) §12.4). Alle Stationen dieses Konzepts sind als Modelle gebaut und im Spiel aufgestellt.
 
 ## 3. Güterkatalog
 
@@ -771,7 +771,7 @@ Dafür fehlt im Spiel noch:
 
 ### 8.1 Schritt 1: Güter und Stationsrezepte als Daten
 
-**Jetzt umzusetzen ist nur dieser Schritt** („Handel erstmal nur in Stationen die Rezepte und Datenbank“). Er enthält **kein** Kaufen oder Verkaufen, keine Credits, keine Preisfunktion, keine Händler, keine Lagerbestände, keine laufende Produktion, keine Oberfläche und ändert weder `step` noch den Spielstand.
+**Umgesetzt** („Handel erstmal nur in Stationen die Rezepte und Datenbank“). Er enthält **kein** Kaufen oder Verkaufen, keine Credits, keine Preisfunktion, keine Händler, keine Lagerbestände, keine laufende Produktion, keine Oberfläche und ändert weder `step` noch den Spielstand.
 
 **Vorlage:** die Daten in [`scripts/trade_balance.py`](../scripts/trade_balance.py) (`GOODS`, `RAW_PRICE`, `RECIPES`, `AMMO`, `MODULES`, Reaktorformel). Werte übernehmen, nicht neu erfinden. Der Basispreis wird als Zahl eingetragen (Ergebnis des Skripts, Tabellen in 3.2 und 4.4).
 
