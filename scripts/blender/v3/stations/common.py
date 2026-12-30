@@ -14,12 +14,16 @@ containers and turrets; do not model them.
 Design coordinates and fattening
 --------------------------------
 Stations with a gate are modelled in *design coordinates*: LAYOUT and body()
-describe a Schlund of 62 x 13, 40 deep.  `fatten` turns this into the final
+describe a Schlund of 74 x 14.4, 40 deep.  `fatten` turns this into the final
 station: the body grows by FAT_X and FAT_Y, the gate section by GATE_EXTRA in
-length (the gate face moves that far forward).  Gate, quays, booms, cells,
+length (the gate face moves that far forward), the quays by QUAY_STRETCH in
+length.  Gate, booms, cells,
 turrets and projectors keep their own sizes and are built at the mapped
 places; the exporter and the build only ever check the final layout.  Every
 map is monotonic per axis, so what is clear in design coordinates stays clear.
+
+Every bay has a gate of its own: a Schlund is one mouth with two lanes, a
+post between them and one pair of doors per lane.
 
 A station with more than two bays has one Schlund per two bays, stacked (or
 side by side with "gate_grid": (columns, rows)).  Modules still describe the
@@ -46,7 +50,7 @@ LAYOUT keys (all optional except `hull`)
     "gate": (cx, cy, face_z)
         Schlund (final size): opening 74 x 18 centred (cx, cy) in the front
         face, 76 deep, two lanes at cx +- 18.5.  In design coordinates it is
-        62 x 13, 40 deep.  Built here: a solid gate block (design
+        74 x 14.4, 40 deep.  Built here: a solid gate block (design
         |x-cx| <= 51, |y-cy| <= 10, z face_z .. face_z+40, back wall to
         face_z+44) with an accent frame 1.5 proud of face_z, lane lines,
         numbers, stripes and lamps.  Keep your own front faces at z >= face_z
@@ -152,10 +156,12 @@ TURRET_LIFT = {"S": 2.4, "M": 3.6, "L": 5.6}
 
 # The Schlund as the station modules design it: opening, depth, half width and
 # half height of the solid gate block, depth of its back wall.
-DESIGN_W, DESIGN_H, DESIGN_DEPTH = 62.0, 13.0, 40.0
+DESIGN_W, DESIGN_H, DESIGN_DEPTH = 74.0, 14.4, 40.0
 DESIGN_HALF, DESIGN_RISE, GATE_BACK = 51.0, 10.0, 4.0
 # Fattening of the stations with a gate (see `fatten`).
-FAT_X, FAT_Y, GATE_EXTRA = 1.3, 1.6, 36.0
+FAT_X, FAT_Y, GATE_EXTRA = 1.0, 1.25, 36.0
+# The hull is slim, the wings keep their length.
+QUAY_STRETCH = 1.3
 
 # The built Schlund: opening, depth and lane offset; the berth positions in it.
 # Every ship with landing gear (32 x 14 x 66) fits one lane.
@@ -163,8 +169,12 @@ GATE_W, GATE_H, GATE_LANE = 74.0, 18.0, 18.5
 GATE_DEPTH = DESIGN_DEPTH + GATE_EXTRA
 GATE_APPROACH, GATE_REST, GATE_DROP = 60.0, 38.0, 2.0
 GATE_HALF, GATE_RISE = DESIGN_HALF * FAT_X, DESIGN_RISE * FAT_Y
-# Inner edges of the accent frame: clear of the leaves stacked beside the mouth.
-FRAME_X, FRAME_Y = 56.6, GATE_H / 2.0 + 0.1
+# Inner edges of the accent frame around the mouth.  The door leaves slide in
+# the plane behind the face, into the shoulders of the block.
+FRAME_X, FRAME_Y = GATE_W / 2.0 + 0.15, GATE_H / 2.0 + 0.1
+# Half width of the post which divides a mouth into one gate per bay, and the
+# height of the header above the block which carries the top bay numbers.
+GATE_POST, GATE_HEAD = 1.5, 3.5
 
 # Fluegelkai.
 QUAY_MIN_LENGTH, QUAY_SPACING = 150.0, 60.0
@@ -388,12 +398,13 @@ def _fat_map(layout):
         if on_quays and fork and _on_boom(point, fork):
             ax, ay, _ = fork["at"]
             return (x + moved["at"][0] - ax, y + moved["at"][1] - ay, _design_z(face, z))
-        height = FAT_Y * y
+        across, height = FAT_X * x, FAT_Y * y
         for quay in quays if on_quays else ():
             if _on_quay(point, quay):
+                across = FAT_X * quay["x0"] + QUAY_STRETCH * (x - quay["x0"])
                 height = FAT_Y * quay["y"] + (y - quay["y"])
                 break
-        return (FAT_X * x, height, _design_z(face, z))
+        return (across, height, _design_z(face, z))
 
     return place
 
@@ -410,7 +421,8 @@ def fatten(layout):
 
     final = dict(layout)
     final["gate"] = _round(place(layout["gate"], on_quays=False))
-    final["quays"] = [dict(q, x0=round(q["x0"] * FAT_X, 4), x1=round(q["x1"] * FAT_X, 4),
+    final["quays"] = [dict(q, x0=round(q["x0"] * FAT_X, 4),
+                           x1=round(q["x0"] * FAT_X + (q["x1"] - q["x0"]) * QUAY_STRETCH, 4),
                            y=round(q["y"] * FAT_Y, 4), z=round(_design_z(layout["gate"][2], q["z"]), 4))
                       for q in layout.get("quays", [])]
     if "terminal" in layout:
@@ -434,7 +446,7 @@ def gate_parts(layout):
     centres = gate_centres(layout)
     xs, ys = sorted({c[0] for c in centres}), sorted({c[1] for c in centres})
     x0, x1 = xs[0] - GATE_HALF, xs[-1] + GATE_HALF
-    y0, y1 = ys[0] - GATE_RISE, ys[-1] + GATE_RISE
+    y0, y1 = ys[0] - GATE_RISE, ys[-1] + GATE_RISE + GATE_HEAD
     width, height = GATE_W / 2.0, GATE_H / 2.0
     end, front = face + GATE_DEPTH, face - 1.5
     parts = []
@@ -447,6 +459,9 @@ def gate_parts(layout):
         # The frame stands proud of the face, clear of the sliding leaves.
         parts += [("GateSill" if i == 0 else "GateLintel", (x - FRAME_X, low, front), (x + FRAME_X, high, face),
                    "accent") for i, (low, high) in enumerate(_pairs(y0, [(y, FRAME_Y) for y in ys], y1))]
+        # The post which makes two gates of one mouth, between the two lanes.
+        parts += [("GateMullion", (x - GATE_POST, y - FRAME_Y, front), (x + GATE_POST, y + FRAME_Y, face + 2.0),
+                   "accent") for y in ys]
     parts += [("GateShoulder", (low, y0, face), (high, y1, end), "second")
               for low, high in _pairs(x0, [(x, width) for x in xs], x1)]
     parts += [("GatePost", (low, y0, front), (high, y1, face), "accent")
@@ -573,7 +588,8 @@ def hull_boxes(layout):
         cx, cy, face = layout["gate"]
         columns, rows = gate_grid(layout)
         half, rise = columns * GATE_HALF, rows * GATE_RISE
-        block = ((cx - half, cy - rise, face - 1.5), (cx + half, cy + rise, face + GATE_DEPTH + GATE_BACK))
+        block = ((cx - half, cy - rise, face - 1.5),
+                 (cx + half, cy + rise + GATE_HEAD, face + GATE_DEPTH + GATE_BACK))
         boxes = [piece for box in boxes for piece in _without(box, block)]
     return boxes + added_hull(layout)
 
@@ -608,7 +624,6 @@ def keep_outs(layout):
         width, height = GATE_W / 2.0 - 0.2, GATE_H / 2.0 - 0.2
         boxes.append(("gate corridor", (cx - width, cy - height, face - 70.0),
                       (cx + width, cy + height, face + GATE_DEPTH - 0.5)))
-        boxes.append(("gate leaves", (cx - 56.4, cy - 9.0, face - 3.0), (cx + 56.4, cy + 9.0, face)))
     for number, quay in enumerate(layout.get("quays", []), 1):
         low, high = _span(quay["x0"], quay["x0"] + quay_sign(quay) * 280.0)
         boxes.append((f"quay {number}", (low, quay["y"] - 26.0, quay["z"]),
@@ -761,11 +776,13 @@ def gates(s, layout):
                   (high[0] - low[0], high[1] - low[1], 0.0), (0, 0, -1), paint)
         else:
             _box(s, name, low, high, paint)
-    for number, centre in enumerate(gate_centres(layout)):
-        _gate_marks(s, centre, 2 * number + 1)
+    centres = gate_centres(layout)
+    lowest = min(c[1] for c in centres)
+    for number, centre in enumerate(centres):
+        _gate_marks(s, centre, 2 * number + 1, centre[1] == lowest)
 
 
-def _gate_marks(s, centre, first):
+def _gate_marks(s, centre, first, bottom):
     """Lamps, lane lines, numbers and stripes of one gate."""
     cx, cy, face = centre
     front, ahead = face - 1.52, (0, 0, -1)
@@ -782,13 +799,14 @@ def _gate_marks(s, centre, first):
         for dy in (-7.0, 0.0, 7.0):
             decal(s, "GateLamp", (cx + side * lamp, cy + dy, front), (2.4, 2.4, 0.0), ahead, "engine")
     decal(s, "LaneDivider", (cx, floor, depth), (0.6, 0.0, GATE_DEPTH), (0, 1, 0), "warn")
-    band = (FRAME_Y + GATE_RISE) / 2.0
-    for i in range(22):
-        decal(s, "Stripe", (cx - 52.5 + i * 5.0, cy - band, front), (5.0, 2.0, 0.0), ahead,
-              "warn" if i % 2 == 0 else "dark")
-    # Lane +x has the lower number.
+    if bottom:
+        band = (FRAME_Y + GATE_RISE) / 2.0
+        for i in range(20):
+            decal(s, "Stripe", (cx - 47.5 + i * 5.0, cy - band, front), (5.0, 2.0, 0.0), ahead,
+                  "warn" if i % 2 == 0 else "dark")
+    # Lane +x has the lower number; it sits above its own gate.
     for number, side in ((first, 1), (first + 1, -1)):
-        _front_digit(s, number, cx + side * GATE_LANE, cy + band, front)
+        _front_digit(s, number, cx + side * GATE_LANE, cy + GATE_RISE, front)
     if s.lod != "LOD0":
         return
     for side in (-1, 1):
@@ -1088,6 +1106,8 @@ def _check(s, layout, exempt):
     depsgraph = bpy.context.evaluated_depsgraph_get()
     boxes, problems = keep_outs(layout), []
     for obj in _objects(s) - exempt:
+        if "GateMullion" in obj.name:
+            continue  # between the two lanes, clear of every ship
         evaluated = obj.evaluated_get(depsgraph)
         mesh = evaluated.to_mesh()
         mesh.calc_loop_triangles()

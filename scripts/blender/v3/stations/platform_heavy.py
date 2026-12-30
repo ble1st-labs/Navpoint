@@ -11,11 +11,11 @@ ACCENT = "#3A5A8C"
 
 FACE = -62.0
 # The keep: (z, half width, half height, chamfer), symmetric about y = 0.
-KEEP = [(-61.5, 53.0, 14.0, 6.0), (-50.0, 58.0, 22.0, 9.0), (-30.0, 58.0, 28.0, 12.5),
-        (8.0, 49.0, 28.0, 12.5), (24.0, 40.0, 22.0, 9.0)]
+KEEP = [(-61.5, 53.0, 14.0, 6.0), (-50.0, 55.5, 22.0, 9.0), (-30.0, 55.5, 28.0, 12.5),
+        (8.0, 48.0, 28.0, 12.5), (24.0, 40.0, 22.0, 9.0)]
 
 # Turret drums: |x| and the z of the front and rear pair.
-DRUM_X, FRONT_Z, REAR_Z = 84.0, -76.0, 66.0
+DRUM_X, FRONT_Z, REAR_Z = 80.0, -76.0, 66.0
 DRUMS = [(sx, z) for z in (FRONT_Z, REAR_Z) for sx in (-1, 1)]
 # Roof and keel of the polar barbettes.
 POLE_Z, POLE_Y = -12.0, 38.0
@@ -39,18 +39,18 @@ def _boxes_both_halves(low, high):
 def _hull():
     boxes = []
     # Keep: brow and glacis over the gate, the deck behind them, the flanks.
-    boxes += _boxes_both_halves((-39.0, 11.8, -66.8), (39.0, 15.0, -60.0))
+    boxes += _boxes_both_halves((-39.0, 13.0, -66.8), (39.0, 16.2, -60.0))
     boxes += _boxes_both_halves((-46.0, 10.0, -60.0), (46.0, 20.0, -48.0))
-    boxes += _boxes_both_halves((-50.0, 10.0, -48.0), (50.0, 21.0, -18.0))
+    boxes += _boxes_both_halves((-49.0, 10.0, -48.0), (49.0, 21.0, -18.0))
     boxes += _boxes_both_halves((-44.0, 21.0, -36.0), (44.0, 27.8, -18.0))
-    boxes += _boxes_both_sides((51.0, -13.0, -56.0), (56.5, 13.0, -18.0))
-    boxes += [((-49.0, -16.0, -18.0), (49.0, 16.0, 8.0)),
+    boxes += _boxes_both_sides((50.0, -13.0, -56.0), (54.5, 13.0, -18.0))
+    boxes += [((-48.0, -16.0, -18.0), (48.0, 16.0, 8.0)),
               ((-40.0, -27.8, -18.0), (40.0, 27.8, 8.0)),
               ((-40.0, -13.0, 8.0), (40.0, 13.0, 24.0)),
               ((-32.0, -22.0, 8.0), (32.0, 22.0, 24.0))]
     # Front bastions and flank sponsons.
-    boxes += _boxes_both_sides((51.0, -16.0, -65.8), (63.0, 16.0, -38.0))
-    boxes += _boxes_both_sides((50.0, -9.0, -22.0), (60.8, 9.0, -2.0))
+    boxes += _boxes_both_sides((50.5, -16.0, -65.8), (60.7, 16.0, -38.0))
+    boxes += _boxes_both_sides((47.0, -9.0, -22.0), (58.3, 9.0, -2.0))
     # Armour ridges and polar barbettes.
     for low, high in _boxes_both_sides((26.0, 27.8, -32.0), (34.0, 30.8, 4.0)):
         boxes += _boxes_both_halves(low, high)
@@ -62,9 +62,9 @@ def _hull():
         boxes += [((x - 12.2, -8.0, z - 7.5), (x + 12.2, 8.0, z + 7.5)),
                   ((x - 7.5, -10.0, z - 12.2), (x + 7.5, 10.0, z + 12.2))]
     # Booms, stepped along the diagonals.
-    for x, z in ((53.0, -45.0), (61.0, -53.0), (69.0, -61.0)):
+    for x, z in ((52.0, -41.0), (60.0, -51.0), (68.0, -61.0)):
         boxes += _boxes_both_sides((x - 6.5, -7.5, z - 6.5), (x + 6.5, 7.5, z + 6.5))
-    for x, z in ((45.0, 27.0), (54.0, 36.0), (63.0, 45.0), (71.0, 53.0)):
+    for x, z in ((42.0, 25.0), (51.0, 35.0), (60.0, 45.0), (68.0, 53.0)):
         boxes += _boxes_both_sides((x - 6.5, -7.5, z - 6.5), (x + 6.5, 7.5, z + 6.5))
     # Casemate over the shaft and the frame of the shaft itself.
     boxes += [((-27.0, -3.0, 24.0), (27.0, 20.0, 34.0)),
@@ -96,8 +96,8 @@ LAYOUT = {
         # Armour ridges: up and down.
         + [(sx * 30.0, up * 31.0, -6.0, (0, up, 0)) for sx in (-1, 1) for up in (1, -1)]
         # Bastions, sponsons and casemate.
-        + [(sx * 57.0, -7.0, -66.0, (0, 0, -1)) for sx in (-1, 1)]
-        + [(sx * 61.0, 0.0, -12.0, (sx, 0, 0)) for sx in (-1, 1)]
+        + [(sx * 55.5, -7.0, -66.0, (0, 0, -1)) for sx in (-1, 1)]
+        + [(sx * 58.5, 0.0, -12.0, (sx, 0, 0)) for sx in (-1, 1)]
         + [(sx * 14.0, 10.0, 44.0, (0, 0, 1)) for sx in (-1, 1)]
     ),
     "hull": _hull(),
@@ -187,11 +187,12 @@ def keep(s):
             low, high = sorted((up * inner, up * outer))
             return (z, hw, low, high, ch)
 
-        s.loft("Visor", [visor(-67.0, 38.0, 11.8, 14.2, 0.9), visor(-57.0, 45.0, 11.8, 21.5, 3.5),
-                         visor(-48.0, 38.0, 13.0, 20.0, 3.0)], "second")
+        # It starts above the header of the gate block, clear of the bay numbers.
+        s.loft("Visor", [visor(-67.0, 38.0, 13.0, 15.4, 0.9), visor(-57.0, 45.0, 13.0, 21.5, 3.5),
+                         visor(-48.0, 38.0, 14.0, 20.0, 3.0)], "second")
         if fine:
             for i in range(12):
-                common.decal(s, "LipStripe", (-33.0 + i * 6.0, up * 13.0, -67.03), (6.0, 1.6, 0.0), (0, 0, -1),
+                common.decal(s, "LipStripe", (-33.0 + i * 6.0, up * 14.2, -67.03), (6.0, 1.6, 0.0), (0, 0, -1),
                              "warn" if i % 2 == 0 else "dark")
         for side in (-1, 1):
             # Accent chevrons running up the glacis.
@@ -233,12 +234,12 @@ def bastions(s):
     """Gate towers at the front corners and the emitter sponsons on the flanks."""
     fine, detail = s.lod != "LOD2", s.lod == "LOD0"
     for side in (-1, 1):
-        x = side * 57.0
-        s.loft("Bastion", [(-66.0, 4.0, -13.0, 13.0, 1.6, x), (-58.0, 6.0, -18.0, 18.0, 2.7, x),
-                           (-46.0, 6.0, -18.0, 18.0, 2.7, x), (-36.0, 3.0, -11.0, 11.0, 1.3, side * 54.0)], "armor")
-        sponson = side * 54.0
-        s.loft("Sponson", [(-26.0, 4.0, -6.0, 6.0, 1.6, side * 52.0), (-20.0, 7.0, -9.5, 9.5, 2.6, sponson),
-                           (-4.0, 7.0, -9.5, 9.5, 2.6, sponson), (3.0, 3.0, -5.0, 5.0, 1.2, side * 49.0)],
+        x = side * 55.5
+        s.loft("Bastion", [(-66.0, 3.8, -13.0, 13.0, 1.5, x), (-58.0, 5.25, -18.0, 18.0, 2.4, x),
+                           (-46.0, 5.25, -18.0, 18.0, 2.4, x), (-36.0, 3.0, -11.0, 11.0, 1.3, side * 52.0)], "armor")
+        sponson = side * 52.0
+        s.loft("Sponson", [(-26.0, 4.0, -6.0, 6.0, 1.6, side * 50.0), (-20.0, 6.5, -9.5, 9.5, 2.4, sponson),
+                           (-4.0, 6.5, -9.5, 9.5, 2.4, sponson), (3.0, 3.0, -5.0, 5.0, 1.2, side * 47.0)],
                "second")
         if not fine:
             common.decal(s, "BastionStripe", (x, 5.0, -66.03), (2.2, 10.0, 0.0), (0, 0, -1), "accent")
@@ -248,18 +249,18 @@ def bastions(s):
         s.cyl("EyeRim", (x, 6.0, -66.2), 3.4, 0.3, "accent", segments=8)
         s.cyl("EyeGlow", (x, 6.0, -66.7), 1.4, 0.3, "engine", segments=8)
         for up in (1, -1):
-            common.decal(s, "BastionBand", (side * 63.03, up * 9.0, -52.0), (0.0, 2.0, 12.0), (side, 0, 0), "accent")
-            common.decal(s, "SponsonSlit", (side * 61.03, up * 5.0, -12.0), (0.0, 0.7, 12.0), (side, 0, 0), "window")
+            common.decal(s, "BastionBand", (side * 60.78, up * 9.0, -52.0), (0.0, 2.0, 12.0), (side, 0, 0), "accent")
+            common.decal(s, "SponsonSlit", (side * 58.53, up * 5.0, -12.0), (0.0, 0.7, 12.0), (side, 0, 0), "window")
         if detail:
             for z in (-55.0, -50.0, -45.0):
-                common.decal(s, "BastionVent", (side * 63.04, 0.0, z), (0.0, 9.0, 2.4), (side, 0, 0), "dark")
+                common.decal(s, "BastionVent", (side * 60.79, 0.0, z), (0.0, 9.0, 2.4), (side, 0, 0), "dark")
 
 
 def booms(s):
     fine, detail = s.lod != "LOD2", s.lod == "LOD0"
     for sx, z in DRUMS:
         front = z == FRONT_Z
-        root = (sx * 40.0, -32.0) if front else (sx * 31.0, 13.0)
+        root = (sx * 45.0, -32.0) if front else (sx * 31.0, 13.0)
         end = (sx * (DRUM_X - 5.0), z + 5.0 if front else z - 5.0)
 
         def at(t, half, high, ch):

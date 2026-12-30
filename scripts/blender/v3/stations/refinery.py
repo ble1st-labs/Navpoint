@@ -1,7 +1,7 @@
 """Raffinerie (docs/station-design.md §3 D und §11): ein Werk für Erz und Gas.
 
 Ein einziger kantiger Rumpf mit dem Schlund im Bug, drei Schmelzöfen als
-Rückgrat mit den Schornsteinen daneben, Gaskugeln halb im Kiel, zwei
+Rückgrat mit den Schornsteinen daneben, Gaskugeln eng unter dem Kiel, zwei
 Erzkais übereinander auf -X, der Gaskai auf +X und die Frachtgabel unter dem
 Heck (Erz links in Kippzellen, Gas rechts in Zapfzellen)."""
 import math
@@ -15,16 +15,16 @@ QUAY_Z = 14.0
 STERN = 74.0  # back of the freight cells
 TERMINAL_Y = -46.0
 
-ORE_LOW = {"x0": -48.0, "x1": -262.0, "y": 0.0, "z": QUAY_Z, "chord": 52.0, "tip": 18.0, "thick": 4.5}
+ORE_LOW = {"x0": -46.0, "x1": -260.0, "y": 0.0, "z": QUAY_Z, "chord": 52.0, "tip": 18.0, "thick": 4.5}
 ORE_HIGH = {"x0": -22.0, "x1": -222.0, "y": 62.0, "z": QUAY_Z, "chord": 52.0, "tip": 18.0, "thick": 4.5}
-GAS = {"x0": 48.0, "x1": 268.0, "y": 0.0, "z": QUAY_Z, "chord": 52.0, "tip": 18.0, "thick": 4.5}
+GAS = {"x0": 46.0, "x1": 266.0, "y": 0.0, "z": QUAY_Z, "chord": 52.0, "tip": 18.0, "thick": 4.5}
 
 # (z, half width, bottom, top, chamfer) of the one-piece core and of the block
 # that carries the freight cells under its stern.
-CORE = ((FACE + 1.0, 54.0, -18.0, 20.0, 8.0), (-64.0, 58.0, -26.0, 29.0, 12.0), (-36.0, 55.0, -28.0, 31.0, 12.0),
-        (-2.0, 49.0, -28.0, 31.0, 12.0), (32.0, 44.0, -28.0, 27.0, 11.0), (56.0, 39.0, -28.0, 22.0, 10.0),
-        (STERN, 34.0, -28.0, 15.0, 9.0))
-TRANSOM = ((16.0, 28.0, -34.0, -25.0, 3.0), (44.0, 54.0, -64.0, -27.0, 11.0), (STERN, 54.0, -64.0, -27.0, 11.0))
+CORE = ((FACE + 1.0, 52.5, -18.0, 20.0, 8.0), (-64.0, 54.0, -26.0, 29.0, 12.0), (-36.0, 53.0, -28.0, 31.0, 12.0),
+        (-2.0, 47.0, -28.0, 31.0, 12.0), (32.0, 42.0, -28.0, 27.0, 11.0), (56.0, 37.0, -28.0, 22.0, 10.0),
+        (STERN, 33.0, -28.0, 15.0, 9.0))
+TRANSOM = ((16.0, 28.0, -34.0, -25.0, 3.0), (44.0, 50.0, -64.0, -27.0, 11.0), (STERN, 50.0, -64.0, -27.0, 11.0))
 # (z, half width, bottom, top, chamfer, centre x) of the ore tower that carries
 # the upper quay.
 TOWER = ((-52.0, 5.0, 24.0, 36.0, 2.0, -20.0), (-34.0, 10.0, 24.0, 69.0, 4.5, -20.0),
@@ -32,15 +32,16 @@ TOWER = ((-52.0, 5.0, 24.0, 36.0, 2.0, -20.0), (-34.0, 10.0, 24.0, 69.0, 4.5, -2
 
 FURNACE_X, FURNACES = 4.0, (-44.0, -10.0, 24.0)
 CHIMNEY_X, CHIMNEYS = 27.0, ((-27.0, 104.0), (7.0, 92.0), (41.0, 80.0))
-TANK_X, TANK_Y, TANK_R, TANKS = 31.5, -31.0, 15.5, (-39.0, -7.0, 25.0)
+# Two tight rows of spheres under the keel, one on each side of its fin.
+TANK_X, TANK_Y, TANK_R, TANKS = 16.3, -33.0, 15.5, (-39.0, -7.0, 25.0)
 
 # (position, facing, depth of the sponson under it; 0 = flat surface)
 MOUNTS = (
     ((34.0, 15.0, FACE + 0.8), (0, 0, -1), 0.0), ((-34.0, 15.0, FACE + 0.8), (0, 0, -1), 0.0),
     ((35.0, 30.8, -56.0), (0, 1, 0), 4.0), ((-35.0, 30.8, -56.0), (0, 1, 0), 4.0),
     ((-20.0, 69.2, 3.0), (0, 1, 0), 0.0), ((0.0, 22.2, 62.0), (0, 1, 0), 6.0),
-    ((59.6, 13.0, -54.0), (1, 0, 0), 6.0), ((-59.6, 13.0, -54.0), (-1, 0, 0), 6.0),
-    ((44.6, 6.0, 46.0), (1, 0, 0), 6.0), ((-44.6, 6.0, 46.0), (-1, 0, 0), 6.0),
+    ((57.2, 13.0, -54.0), (1, 0, 0), 4.0), ((-57.2, 13.0, -54.0), (-1, 0, 0), 4.0),
+    ((43.2, 6.0, 46.0), (1, 0, 0), 4.5), ((-43.2, 6.0, 46.0), (-1, 0, 0), 4.5),
     ((0.0, -29.4, -58.0), (0, -1, 0), 4.0),
     ((32.0, -64.2, 52.0), (0, -1, 0), 0.0), ((-32.0, -64.2, 52.0), (0, -1, 0), 0.0),
     ((20.0, 2.0, STERN + 0.2), (0, 0, 1), 0.0), ((-20.0, 2.0, STERN + 0.2), (0, 0, 1), 0.0),
@@ -63,29 +64,30 @@ def mirrored(low, high):
 
 HULL = [
     # Bow above, below and beside the gate block.
-    ((-46.0, 10.0, -79.0), (46.0, 22.0, -64.0)), ((-46.0, -21.0, -79.0), (46.0, -10.0, -64.0)),
-    *mirrored((51.0, -12.0, -79.0), (55.5, 14.0, -64.0)),
-    ((-45.0, 10.0, -64.0), (45.0, 29.5, -36.0)), ((-45.0, -27.0, -64.0), (45.0, -10.0, -36.0)),
-    *mirrored((45.0, 10.0, -64.0), (52.0, 23.0, -36.0)),
-    *mirrored((45.0, -21.0, -64.0), (52.0, -10.0, -36.0)),
-    *mirrored((51.0, -14.0, -64.0), (56.5, 17.0, -36.0)),
+    ((-44.0, 10.0, -79.0), (44.0, 22.0, -64.0)), ((-44.0, -21.0, -79.0), (44.0, -10.0, -64.0)),
+    *mirrored((51.0, -12.0, -79.0), (53.0, 14.0, -64.0)),
+    ((-43.0, 10.0, -64.0), (43.0, 29.5, -36.0)), ((-43.0, -27.0, -64.0), (43.0, -10.0, -36.0)),
+    *mirrored((43.0, 10.0, -64.0), (49.0, 22.0, -36.0)),
+    *mirrored((43.0, -20.0, -64.0), (49.0, -10.0, -36.0)),
+    *mirrored((51.0, -14.0, -64.0), (53.5, 17.0, -36.0)),
     ((-28.0, 22.0, -73.0), (28.0, 31.0, -56.0)),  # brow
     # Body, stepped with the taper and the chamfers.
-    ((-52.0, -16.0, -36.0), (52.0, 19.0, -2.0)), ((-41.0, -28.0, -36.0), (41.0, 31.0, -2.0)),
-    ((-47.0, -16.0, -2.0), (47.0, 19.0, 32.0)), ((-36.0, -28.0, -2.0), (36.0, 30.0, 32.0)),
-    ((-42.0, -17.0, 32.0), (42.0, 15.0, 56.0)), ((-31.0, -28.0, 32.0), (31.0, 25.0, 56.0)),
-    ((-37.0, -19.0, 56.0), (37.0, 8.0, STERN)), ((-27.0, -28.0, 56.0), (27.0, 18.0, STERN)),
+    ((-50.0, -16.0, -36.0), (50.0, 19.0, -2.0)), ((-39.0, -28.0, -36.0), (39.0, 31.0, -2.0)),
+    ((-45.0, -16.0, -2.0), (45.0, 19.0, 32.0)), ((-34.0, -28.0, -2.0), (34.0, 30.0, 32.0)),
+    ((-40.0, -17.0, 32.0), (40.0, 15.0, 56.0)), ((-30.0, -28.0, 32.0), (30.0, 25.0, 56.0)),
+    ((-35.0, -19.0, 56.0), (35.0, 8.0, STERN)), ((-26.0, -28.0, 56.0), (26.0, 18.0, STERN)),
     # Block under the stern.
-    ((-40.0, -48.0, 30.0), (40.0, -28.0, 44.0)),
-    ((-54.0, -53.0, 44.0), (54.0, -38.0, STERN)), ((-44.0, -64.0, 44.0), (44.0, -27.0, STERN)),
+    ((-37.0, -48.0, 30.0), (37.0, -28.0, 44.0)),
+    ((-50.0, -53.0, 44.0), (50.0, -38.0, STERN)), ((-40.0, -64.0, 44.0), (40.0, -27.0, STERN)),
     # Roots of the lower quays.
-    *mirrored((48.0, -8.0, -40.0), (56.0, 8.0, QUAY_Z)),
+    *mirrored((46.0, -8.0, -40.0), (52.0, 8.0, QUAY_Z)),
     # Ore tower, furnaces, chimneys.
     ((-30.0, 30.0, -36.0), (-10.0, 69.0, QUAY_Z)), ((-27.0, 29.0, -48.0), (-13.0, 46.0, -36.0)),
     *[((FURNACE_X - 13.0, 30.0, z - 13.0), (FURNACE_X + 13.0, 50.0, z + 13.0)) for z in FURNACES],
     *[((CHIMNEY_X - 5.4, 28.0, z - 5.4), (CHIMNEY_X + 5.4, top, z + 5.4)) for z, top in CHIMNEYS],
     # Gas tanks, ore hopper, compressors.
-    *[box for z in TANKS for box in mirrored((TANK_X - 12.5, -44.0, z - 12.5), (TANK_X + 12.5, -28.0, z + 12.5))],
+    *[box for z in TANKS for box in mirrored((TANK_X - 12.5, TANK_Y - 13.0, z - 12.5),
+                                             (TANK_X + 12.5, -28.0, z + 12.5))],
     ((-31.0, 19.0, 43.0), (-7.0, 28.0, 67.0)), ((10.0, 19.0, 44.0), (35.0, 26.0, 70.0)),
     *[pad_box(at, facing, depth) for at, facing, depth in MOUNTS if depth],
 ]
@@ -191,9 +193,9 @@ def hulls(s, fine):
     tower = TOWER if fine else (TOWER[0], TOWER[1], TOWER[3])
     s.loft("OreTower", tower, "steel")
     for side in (-1.0, 1.0):
-        x = side * 49.0
-        s.loft("QuayRoot", ((-48.0, 4.0, -5.0, 5.0, 2.0, x), (-30.0, 7.0, -9.0, 9.0, 3.0, x),
-                            (8.0, 7.0, -8.0, 8.0, 3.0, x), (QUAY_Z, 5.0, -6.0, 6.0, 2.0, x)), "soot")
+        x = side * 46.0
+        s.loft("QuayRoot", ((-48.0, 3.5, -5.0, 5.0, 1.5, x), (-30.0, 6.0, -9.0, 9.0, 3.0, x),
+                            (8.0, 6.0, -8.0, 8.0, 3.0, x), (QUAY_Z, 4.5, -6.0, 6.0, 2.0, x)), "soot")
     # Collar of the upper quay on the tower.
     s.loft("UpperRoot", ((-42.0, 3.0, 58.0, 66.0, 1.5, -28.0), (-28.0, 5.0, 55.0, 69.0, 2.5, -28.0),
                          (10.0, 5.0, 55.0, 69.0, 2.5, -28.0), (QUAY_Z, 4.0, 57.0, 67.0, 2.0, -28.0)), "soot")
@@ -214,12 +216,11 @@ def skin(s, detail, fine):
     flank(s, CORE, 38.0, 52.0, 9.0, 9.7, "window", "Slit")
     # Armour plates on the back and the belly, outboard of the works.
     for z0, z1 in ((-62.0, -39.0), (-33.0, -5.0), (1.0, 29.0)):
+        half, _, _, chamfer = at_z(CORE, z1)  # the narrow end of the plate
+        edge = min(half - chamfer, 40.0)
         for side in (-1.0, 1.0):
-            x0, x1 = sorted((side * 31.5, side * (36.0 if z0 > 0 else 39.0)))
-            if side > 0 and z0 < 0:
-                x0, x1 = 36.0, 42.0
+            x0, x1 = sorted((side * (edge - 5.0), side * edge))
             deck(s, CORE, x0, x1, z0, z1, "soot")
-            x0, x1 = sorted((side * 37.0, side * 30.0))
             deck(s, CORE, x0, x1, z0, z1, "dark", up=-1)
     if detail:
         for z in range(-56, 68, 12):
@@ -305,26 +306,26 @@ def tanks(s, detail, fine):
             if not fine:
                 continue
             # Collar where the ball sits in the keel, a belt below it, the valve.
-            s.cyl("TankSeat", (x, -28.6, z), TANK_R + 0.6, 2.4, "soot", axis="Y", segments=12)
-            s.cyl("TankBelt", (x, -36.0, z), 15.0, 2.4, "accent", axis="Y", segments=12)
-            s.cyl("TankValve", (x, -47.0, z), 3.0, 2.2, "dark", axis="Y", segments=8)
+            s.cyl("TankSeat", (x, -28.6, z), TANK_R + 0.4, 2.4, "soot", axis="Y", segments=12)
+            s.cyl("TankBelt", (x, TANK_Y - 5.0, z), 15.0, 2.4, "accent", axis="Y", segments=12)
+            s.cyl("TankValve", (x, TANK_Y - 16.0, z), 3.0, 2.2, "dark", axis="Y", segments=8)
             if detail:
-                s.box("TankLamp", (x, -48.4, z), (1.2, 0.8, 1.2), "engine")
+                s.box("TankLamp", (x, TANK_Y - 17.4, z), (1.2, 0.8, 1.2), "engine")
 
 
 def keel(s, detail, fine):
-    s.loft("Keel", ((-52.0, 3.0, -30.0, -25.0, 1.0), (-38.0, 5.0, -33.0, -25.0, 2.0),
-                    (20.0, 5.0, -33.0, -25.0, 2.0), (32.0, 4.0, -36.0, -27.0, 1.5)), "soot")
+    s.loft("Keel", ((-52.0, 1.5, -30.0, -25.0, 0.5), (-38.0, 2.5, -45.0, -25.0, 1.0),
+                    (25.0, 2.5, -45.0, -25.0, 1.0), (34.0, 2.0, -45.0, -27.0, 0.8)), "soot")
     if not fine:
         return
     for side in (-1.0, 1.0):
-        pipe(s, [(side * 8.0, -32.0, -46.0), (side * 8.0, -32.0, 22.0), (side * 14.0, -38.0, 34.0),
-                 (side * 14.0, -42.0, 46.0)], 1.7, "accent" if side > 0 else "ore")
+        pipe(s, [(side * 3.0, -45.0, -39.0), (side * 3.0, -45.0, 25.0), (side * 10.0, -45.0, 36.0),
+                 (side * 10.0, -45.0, 46.0)], 1.7, "accent" if side > 0 else "ore")
         for z in TANKS:
-            s.between("TankFeed", (side * 4.0, -34.0, z), (side * 18.0, -34.0, z), 1.6, "steel")
+            s.between("TankFeed", (side * 3.0, -45.0, z), (side * 9.0, -41.0, z), 1.6, "steel")
     if detail:
-        for z in (-30.0, -18.0, -2.0, 10.0):
-            s.box("KeelClamp", (0.0, -32.2, z), (19.0, 1.0, 2.0), "dark")
+        for z in (-23.0, -15.0, 1.0, 9.0):
+            s.box("KeelClamp", (0.0, -45.0, z), (10.2, 3.8, 2.0), "dark")
 
 
 def ore_side(s, detail, fine):
@@ -370,13 +371,13 @@ def gas_side(s, detail, fine):
     # Risers from the tanks up the flank into the works.
     for z, paint in ((21.0, "accent"), (28.0, "hull")):
         outer = min(at_z(CORE, z)[0] + 0.5, 46.0)  # clear of the gas quay
-        pipe(s, [(40.0, -34.0, z), (outer, -22.0, z), (outer, 13.0, z), (36.0, 22.0, z)], 1.7, paint)
+        pipe(s, [(24.0, -32.0, z), (outer, -22.0, z), (outer, 13.0, z), (36.0, 22.0, z)], 1.7, paint)
     pipe(s, [(22.0, 26.0, 46.0), (22.0, 34.0, 33.0), (14.0, 40.0, 28.0)], 1.8, "steel")
     if detail:
         for z in (-32.0, -20.0, -8.0):
-            s.cyl("Scrubber", (43.0, 27.0, z), 3.0, 8.0, "steel", axis="Y", segments=8)
-            s.cyl("ScrubberCap", (43.0, 31.6, z), 2.2, 1.2, "accent", axis="Y", segments=8)
-        s.between("ScrubberPipe", (43.0, 29.0, -32.0), (43.0, 29.0, -2.0), 0.9, "dark")
+            s.cyl("Scrubber", (40.0, 27.0, z), 3.0, 8.0, "steel", axis="Y", segments=8)
+            s.cyl("ScrubberCap", (40.0, 31.6, z), 2.2, 1.2, "accent", axis="Y", segments=8)
+        s.between("ScrubberPipe", (40.0, 29.0, -32.0), (40.0, 29.0, -2.0), 0.9, "dark")
 
 
 def stern(s, detail, fine):
@@ -388,7 +389,7 @@ def stern(s, detail, fine):
         common.decal(s, "SternSlit", (side * 14.0, 10.0, back), (14.0, 0.8, 0.0), (0, 0, 1), "window")
         common.decal(s, "SternSlit", (side * 26.0, -10.0, back), (8.0, 0.8, 0.0), (0, 0, 1), "window")
         if fine:
-            common.decal(s, "SternMark", (side * 49.0, -46.0, back), (3.0, 10.0, 0.0), (0, 0, 1), "warn")
+            common.decal(s, "SternMark", (side * 48.0, -46.0, back), (3.0, 10.0, 0.0), (0, 0, 1), "warn")
     # Heat exchanger above the cells: a framed grille with the glow of the works.
     common.decal(s, "Grille", (0.0, -10.0, back), (30.0, 26.0, 0.0), (0, 0, 1), "dark")
     for y in (-18.0, -12.0, -6.0, 0.0):

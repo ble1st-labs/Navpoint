@@ -19,8 +19,8 @@ use crate::{EscapePodEjected, Heading, NpcShip, Position, SectorRegistry, TestSe
 /// Pods this close to the station centre are fetched.
 pub const POD_BEAM_RANGE: f32 = 300.0;
 const POD_BEAM_SPEED: f32 = 14.0;
-/// Door index of the pod bay.
-pub const POD_DOOR: usize = 2;
+/// Door index of the pod bay, after the doors of the four bays.
+pub const POD_DOOR: usize = 4;
 const DOOR_SECONDS: f32 = 2.0;
 /// Opening of the pod bay in the front face, `(width, height)`, and its centre.
 pub const POD_MOUTH: Vec3 = Vec3::new(0.0, -8.0, -106.0);

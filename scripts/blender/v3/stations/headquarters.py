@@ -13,14 +13,15 @@ STERN_Z = 34.0                        # the keep ends here, the cells begin
 FACE_Z = STERN_Z + common.CELL_DEPTH  # open face of the cell wall
 QUAY_Z = -12.0
 TOWER_Z = -16.0                       # axis of the tower and of the keel
+KEEP_HALF = 52.5                      # flanks of the keep, just around the gate block
 
 # (z, half width, half height, chamfer) of the keep, bow to stern.
 HULL = (
-    (GATE_FACE + 0.6, 53.0, 17.0, 7.5),
-    (-86.0, 54.0, 24.0, 10.5),
-    (-70.0, 54.0, 30.0, 13.0),
-    (QUAY_Z, 54.0, 30.0, 13.0),
-    (16.0, 48.0, 30.0, 13.0),
+    (GATE_FACE + 0.6, 52.0, 18.0, 7.5),
+    (-86.0, KEEP_HALF, 24.0, 10.5),
+    (-70.0, KEEP_HALF, 30.0, 13.0),
+    (QUAY_Z, KEEP_HALF, 30.0, 13.0),
+    (16.0, 47.0, 30.0, 13.0),
     (STERN_Z, 38.0, 26.0, 7.0),
 )
 HULL_FAR = (HULL[0], HULL[2], HULL[4], HULL[5])
@@ -31,31 +32,32 @@ CELL_HALF_X, CELL_HALF_Y = 30.0, 22.25
 # (y, half width, half depth, chamfer) of the two towers, bottom to top.
 TOWER = (
     (18.0, 30.0, 32.0, 11.0),
-    (30.0, 26.0, 28.0, 10.0),
-    (48.0, 19.5, 20.5, 8.0),
-    (74.0, 15.5, 15.5, 6.5),     # neck
-    (82.0, 25.0, 25.0, 10.0),    # council gallery
-    (94.0, 25.0, 25.0, 10.0),
-    (100.0, 14.0, 14.0, 6.0),
-    (122.0, 10.5, 10.5, 4.5),
-    (129.0, 18.0, 18.0, 7.5),    # crown
-    (134.0, 18.0, 18.0, 7.5),
+    (30.0, 25.0, 27.0, 10.0),
+    (46.0, 18.5, 20.0, 8.0),
+    (62.0, 15.0, 15.0, 6.5),     # neck
+    (69.0, 23.0, 23.0, 9.5),     # council gallery
+    (80.0, 23.0, 23.0, 9.5),
+    (85.0, 13.5, 13.5, 5.5),
+    (97.0, 10.5, 10.5, 4.5),
+    (103.0, 17.0, 17.0, 7.0),    # crown
+    (108.0, 17.0, 17.0, 7.0),
 )
 KEEL = (
-    (-78.0, 18.0, 18.0, 7.5),
-    (-71.0, 18.0, 18.0, 7.5),
-    (-64.0, 12.0, 12.0, 5.0),
-    (-46.0, 16.0, 18.0, 7.0),
-    (-30.0, 26.0, 30.0, 10.0),
+    (-62.0, 16.0, 16.0, 6.5),
+    (-56.0, 16.0, 16.0, 6.5),
+    (-51.0, 11.0, 11.0, 4.5),
+    (-42.0, 14.0, 16.0, 6.0),
+    (-30.0, 25.0, 29.0, 10.0),
     (-18.0, 30.0, 34.0, 11.0),
 )
 CROWN_TOP, KEEL_BOTTOM = TOWER[-1][0], KEEL[0][0]
+GALLERY = TOWER[4][0]                 # lower edge of the council gallery
 NEEDLE_Z = TOWER_Z + 11.5
-GLOVE = 42.0                          # length of the wing root fairings
+GLOVE = 22.0                          # length of the wing root fairings
 
 QUAYS = [
-    {"x0": 54.0, "x1": 272.0, "y": 0.0, "z": QUAY_Z, "tip": 18.0},
-    {"x0": -54.0, "x1": -272.0, "y": 0.0, "z": QUAY_Z, "tip": 18.0},
+    {"x0": KEEP_HALF, "x1": 272.0, "y": 0.0, "z": QUAY_Z, "tip": 18.0},
+    {"x0": -KEEP_HALF, "x1": -272.0, "y": 0.0, "z": QUAY_Z, "tip": 18.0},
 ]
 
 # Half up, half down; the heavy guns on the two poles.
@@ -71,7 +73,7 @@ PROJECTORS = (
     [(x, y, GATE_FACE + 0.4, (0.0, 0.0, -1.0)) for x in (-36.0, 36.0) for y in (-13.3, 13.3)]
     + [(x, y, FACE_Z + 0.2, (0.0, 0.0, 1.0)) for x in (-20.0, 20.0) for y in (-25.2, 25.2)]
     # Flanks ahead of the quays and the quay tips.
-    + [(side * 54.2, y, -66.0, (side, 0.0, 0.0)) for side in (-1.0, 1.0) for y in (-12.0, 12.0)]
+    + [(side * (KEEP_HALF + 0.2), y, -66.0, (side, 0.0, 0.0)) for side in (-1.0, 1.0) for y in (-12.0, 12.0)]
     + [(side * 272.2, 0.0, QUAY_Z - 9.0, (side, 0.0, 0.0)) for side in (-1.0, 1.0)]
     # Back and belly of the keep, crown and keel end.
     + [(x, side * 30.2, -30.0, (0.0, side, 0.0)) for x in (-36.0, 36.0) for side in (-1.0, 1.0)]
@@ -159,14 +161,14 @@ def glove_boxes():
 def fin_boxes():
     boxes = []
     for side in (-1.0, 1.0):
-        for near, far, y0, y1 in ((24.0, 41.0, 30.0, 44.0), (18.0, 30.0, 44.0, 60.0)):
+        for near, far, y0, y1 in ((22.0, 37.0, 30.0, 40.0), (17.0, 29.0, 40.0, 50.0)):
             x0, x1 = sorted((side * near, side * far))
             boxes.append(((x0, y0, TOWER_Z - 1.6), (x1, y1, TOWER_Z + 1.6)))
-        for near, far, y0, y1 in ((24.0, 36.0, -40.0, -30.0), (16.0, 26.0, -52.0, -40.0)):
+        for near, far, y0, y1 in ((21.0, 32.0, -37.0, -30.0), (15.0, 24.0, -44.0, -37.0)):
             x0, x1 = sorted((side * near, side * far))
             boxes.append(((x0, y0, TOWER_Z - 1.4), (x1, y1, TOWER_Z + 1.4)))
-    boxes.append(((-1.6, 30.0, TOWER_Z + 24.0), (1.6, 44.0, TOWER_Z + 41.0)))
-    boxes.append(((-1.6, 44.0, TOWER_Z + 18.0), (1.6, 60.0, TOWER_Z + 30.0)))
+    boxes.append(((-1.6, 30.0, TOWER_Z + 23.0), (1.6, 40.0, TOWER_Z + 37.0)))
+    boxes.append(((-1.6, 40.0, TOWER_Z + 18.0), (1.6, 50.0, TOWER_Z + 29.0)))
     return boxes
 
 
@@ -189,9 +191,9 @@ HIT_BOXES = (
     + glove_boxes()
     # Jumpgate dome, crest, needle and the pennant masts.
     + [((-10.0, 30.0, -70.0), (10.0, 41.5, -50.0)),
-       ((-9.6, 46.4, TOWER_Z - 23.0), (9.6, 68.0, TOWER_Z - 18.0)),
-       ((-4.0, CROWN_TOP, NEEDLE_Z - 4.0), (4.0, 152.0, NEEDLE_Z + 4.0)),
-       ((-1.8, 152.0, NEEDLE_Z - 1.8), (1.8, 187.0, NEEDLE_Z + 1.8))]
+       ((-8.2, 41.8, TOWER_Z - 23.0), (8.2, 59.8, TOWER_Z - 18.0)),
+       ((-4.0, CROWN_TOP, NEEDLE_Z - 4.0), (4.0, CROWN_TOP + 14.0, NEEDLE_Z + 4.0)),
+       ((-1.8, CROWN_TOP + 14.0, NEEDLE_Z - 1.8), (1.8, CROWN_TOP + 40.0, NEEDLE_Z + 1.8))]
     + [((side * 270.0 - 0.9, -16.0, QUAY_Z - 5.9), (side * 270.0 + 0.9, 18.0, QUAY_Z - 4.1))
        for side in (-1.0, 1.0)]
 )
@@ -401,12 +403,12 @@ def tower(s):
 
     # Council gallery: two bands of light under a gold cornice.
     for face in range(8):
-        stretch(s, TOWER, storey, 85.0, 86.4, face, 0.06, 0.94, "window", 0.06)
-        stretch(s, TOWER, storey, 91.6, 93.6, face, 0.0, 1.0, "warn", 0.1)
+        stretch(s, TOWER, storey, GALLERY + 2.4, GALLERY + 3.8, face, 0.06, 0.94, "window", 0.06)
+        stretch(s, TOWER, storey, GALLERY + 8.6, GALLERY + 10.6, face, 0.0, 1.0, "warn", 0.1)
         if not far:
-            stretch(s, TOWER, storey, 88.4, 89.6, face, 0.06, 0.94, "window", 0.06)
-            stretch(s, TOWER, storey, 130.4, 132.2, face, 0.1, 0.9, "window", 0.06)
-        stretch(s, TOWER, storey, 132.8, 134.0, face, 0.0, 1.0, "warn", 0.1)
+            stretch(s, TOWER, storey, GALLERY + 5.6, GALLERY + 6.8, face, 0.06, 0.94, "window", 0.06)
+            stretch(s, TOWER, storey, CROWN_TOP - 3.6, CROWN_TOP - 1.8, face, 0.1, 0.9, "window", 0.06)
+        stretch(s, TOWER, storey, CROWN_TOP - 1.2, CROWN_TOP, face, 0.0, 1.0, "warn", 0.1)
 
     # Gold ribs on the diagonals carry the eye up into the needle.
     if not far:
@@ -416,51 +418,51 @@ def tower(s):
                 for face in (1, 3, 5, 7):
                     s.between("Rib", lerp(low[face], low[face + 1 - 8], 0.5),
                               lerp(high[face], high[face + 1 - 8], 0.5), 0.9, "warn")
-        for face, spans in ((0, ((36.0, 70.0), (102.0, 120.0))), (2, ((48.0, 70.0), (102.0, 120.0))),
-                            (6, ((48.0, 70.0), (102.0, 120.0))), (4, ((33.0, 45.0), (102.0, 120.0)))):
+        for face, spans in ((0, ((35.0, 58.0), (86.0, 96.0))), (2, ((43.0, 58.0), (86.0, 96.0))),
+                            (6, ((43.0, 58.0), (86.0, 96.0))), (4, ((31.0, 39.0), (86.0, 96.0)))):
             for y0, y1 in spans:
                 for u in (0.3, 0.64):
                     stretch(s, TOWER, storey, y0, y1, face, u, u + 0.06, "window", 0.06)
 
     # Flying fins: two to the sides, one aft.
     for side in (-1.0, 1.0):
-        outline = ((20.0, 29.5), (45.0, 29.5), (42.0, 34.0), (17.5, 72.0), (14.0, 72.0))
+        outline = ((20.0, 29.5), (41.0, 29.5), (38.0, 33.0), (16.0, 58.0), (13.0, 58.0))
         prism(s, "Fin", [(side * x, y, TOWER_Z - 1.6) for x, y in outline], (0.0, 0.0, 3.2), "hull")
         if not far:
-            s.between("FinEdge", (side * 42.0, 34.0, TOWER_Z), (side * 17.5, 72.0, TOWER_Z), 1.0, "warn")
-            s.box("FinLamp", (side * 43.4, 32.0, TOWER_Z), (1.6, 1.6, 3.6), "engine")
-    outline = ((20.0, 29.5), (45.0, 26.5), (42.0, 34.0), (17.5, 72.0), (14.0, 72.0))
+            s.between("FinEdge", (side * 38.0, 33.0, TOWER_Z), (side * 16.0, 58.0, TOWER_Z), 1.0, "warn")
+            s.box("FinLamp", (side * 39.4, 31.2, TOWER_Z), (1.6, 1.6, 3.6), "engine")
+    outline = ((20.0, 29.5), (41.0, 26.5), (38.0, 33.0), (16.0, 58.0), (13.0, 58.0))
     prism(s, "Fin", [(-1.6, y, TOWER_Z + z) for z, y in outline], (3.2, 0.0, 0.0), "hull")
     if not far:
-        s.between("FinEdge", (0.0, 34.0, TOWER_Z + 42.0), (0.0, 72.0, TOWER_Z + 17.5), 1.0, "warn")
+        s.between("FinEdge", (0.0, 33.0, TOWER_Z + 38.0), (0.0, 58.0, TOWER_Z + 16.0), 1.0, "warn")
 
     # Crest over the gate and the crown's pinnacles.
-    emblem(s, 56.0, TOWER_Z - 20.6, 9.4)
+    emblem(s, 50.0, TOWER_Z - 20.4, 8.0)
     if not far:
-        for x, y in ((-4.4, 66.4), (0.0, 68.2), (4.4, 66.4)):
-            s.cyl("CrestCrown", (x, y - 1.0, TOWER_Z - 20.0), 1.3, 3.6, "warn", axis="Y", segments=6,
+        for x, y in ((-3.7, 58.0), (0.0, 59.6), (3.7, 58.0)):
+            s.cyl("CrestCrown", (x, y - 1.0, TOWER_Z - 19.6), 1.15, 3.2, "warn", axis="Y", segments=6,
                   radius_top=0.1)
-    for x in (-13.6, 13.6):
-        for z in (-13.6, 13.6):
-            s.cyl("Pinnacle", (x, CROWN_TOP + 5.0, TOWER_Z + z), 1.5, 10.0, "warn", axis="Y", segments=6,
+    for x in (-12.8, 12.8):
+        for z in (-12.8, 12.8):
+            s.cyl("Pinnacle", (x, CROWN_TOP + 4.0, TOWER_Z + z), 1.4, 8.0, "warn", axis="Y", segments=6,
                   radius_top=0.1)
 
     # The needle stands aft of the top gun.
-    s.cyl("NeedleBase", (0.0, CROWN_TOP + 6.0, NEEDLE_Z), 4.0, 12.0, "warn", axis="Y", segments=8,
+    s.cyl("NeedleBase", (0.0, CROWN_TOP + 4.5, NEEDLE_Z), 4.0, 9.0, "warn", axis="Y", segments=8,
           radius_top=2.2)
-    s.cyl("Needle", (0.0, CROWN_TOP + 31.0, NEEDLE_Z), 2.4, 40.0, "hull", axis="Y", segments=8,
+    s.cyl("Needle", (0.0, CROWN_TOP + 23.0, NEEDLE_Z), 2.4, 30.0, "hull", axis="Y", segments=8,
           radius_top=0.6)
-    s.box("Beacon", (0.0, CROWN_TOP + 52.0, NEEDLE_Z), (3.0, 3.0, 3.0), "engine")
+    s.box("Beacon", (0.0, CROWN_TOP + 39.0, NEEDLE_Z), (3.0, 3.0, 3.0), "engine")
     if not far:
-        for y, width in ((156.0, 13.0), (166.0, 8.0)):
-            s.box("Yardarm", (0.0, y, NEEDLE_Z), (width, 0.6, 0.6), "warn")
-            s.box("Yardarm", (0.0, y + 0.15, NEEDLE_Z), (0.6, 0.6, width), "warn")
-        for y, radius in ((147.0, 3.4), (172.0, 2.0)):
-            s.cyl("NeedleCollar", (0.0, y, NEEDLE_Z), radius, 1.0, "warn", axis="Y", segments=8)
+        for up, width in ((17.0, 13.0), (25.0, 8.0)):
+            s.box("Yardarm", (0.0, CROWN_TOP + up, NEEDLE_Z), (width, 0.6, 0.6), "warn")
+            s.box("Yardarm", (0.0, CROWN_TOP + up + 0.15, NEEDLE_Z), (0.6, 0.6, width), "warn")
+        for up, radius in ((10.5, 3.4), (30.0, 2.0)):
+            s.cyl("NeedleCollar", (0.0, CROWN_TOP + up, NEEDLE_Z), radius, 1.0, "warn", axis="Y", segments=8)
     if fine:
         for side in (-1.0, 1.0):
-            for x, y in ((6.5, 160.0), (4.0, 170.0)):
-                s.box("YardLamp", (side * x, y - 4.0, NEEDLE_Z), (0.8, 0.8, 0.8), "window")
+            for x, up in ((6.5, 17.0), (4.0, 25.0)):
+                s.box("YardLamp", (side * x, CROWN_TOP + up, NEEDLE_Z), (0.8, 0.8, 0.8), "window")
 
 
 def keel(s):
@@ -473,14 +475,14 @@ def keel(s):
         column(s, "KeelFlare", KEEL[1:3], "second")
         column(s, "KeelFoot", KEEL[:2], "hull")
     for face in range(8):
-        stretch(s, KEEL, storey, -78.0, -76.6, face, 0.0, 1.0, "warn", 0.1)
+        stretch(s, KEEL, storey, KEEL_BOTTOM, KEEL_BOTTOM + 1.4, face, 0.0, 1.0, "warn", 0.1)
         if not far:
-            stretch(s, KEEL, storey, -74.8, -73.0, face, 0.1, 0.9, "window", 0.06)
+            stretch(s, KEEL, storey, KEEL_BOTTOM + 2.8, KEEL_BOTTOM + 4.6, face, 0.1, 0.9, "window", 0.06)
     for side in (-1.0, 1.0):
-        outline = ((20.0, -29.5), (40.0, -29.5), (37.0, -33.0), (15.0, -60.0), (11.5, -60.0))
+        outline = ((20.0, -29.5), (36.0, -29.5), (33.0, -32.5), (14.0, -48.0), (10.5, -48.0))
         prism(s, "KeelFin", [(side * x, y, TOWER_Z - 1.4) for x, y in outline], (0.0, 0.0, 2.8), "hull")
         if not far:
-            s.between("KeelEdge", (side * 37.0, -33.0, TOWER_Z), (side * 15.0, -60.0, TOWER_Z), 0.9, "warn")
+            s.between("KeelEdge", (side * 33.0, -32.5, TOWER_Z), (side * 14.0, -48.0, TOWER_Z), 0.9, "warn")
     if far:
         return
     for a, b in zip(KEEL[2:5], KEEL[3:5]):
@@ -490,7 +492,7 @@ def keel(s):
                       0.9, "warn")
     for face in (0, 4):
         for u in (0.3, 0.64):
-            stretch(s, KEEL, storey, -61.0, -48.0, face, u, u + 0.06, "window", 0.06)
+            stretch(s, KEEL, storey, -50.0, -43.0, face, u, u + 0.06, "window", 0.06)
 
 
 def gloves(s):
@@ -519,8 +521,8 @@ def gate_control(s):
     if far:
         return
     s.cyl("GateRim", (0.0, 36.9, z), 8.1, 0.5, "warn", axis="Y", segments=12)
-    s.between("GateMast", (0.0, 41.0, z), (0.0, 48.0, z), 0.4, "warn")
-    s.box("GateLamp", (0.0, 48.4, z), (1.4, 1.4, 1.4), "engine")
+    s.between("GateMast", (0.0, 41.0, z), (0.0, 42.6, z), 0.4, "warn")
+    s.box("GateLamp", (0.0, 43.0, z), (1.4, 1.4, 1.4), "engine")
 
 
 def honour(s):

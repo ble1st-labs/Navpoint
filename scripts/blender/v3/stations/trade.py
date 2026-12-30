@@ -14,23 +14,28 @@ QUAY_Z = -86.0
 STERN_Z = 54.0                        # the hull ends here, the cells begin
 FACE_Z = STERN_Z + common.CELL_DEPTH  # open face of the cell wall
 
-# (z, half width, half height, chamfer) of the spindle, bow to stern.
+# (z, half width, half height, chamfer) of the spindle, bow to stern: just
+# around the gate block in the bow, narrow in the waist.
 HULL = (
-    (GATE_FACE + 0.6, 53.0, 41.0, 12.0),
-    (-142.0, 55.0, 43.0, 15.0),
-    (-122.0, 55.0, 44.0, 18.0),
-    (-92.0, 54.0, 45.0, 19.0),
-    (-78.0, 50.0, 46.0, 20.0),
-    (16.0, 50.0, 46.0, 20.0),
-    (40.0, 52.0, 42.0, 12.0),
-    (STERN_Z, 53.5, 39.0, 6.0),
+    (GATE_FACE + 0.6, 52.2, 43.6, 12.0),
+    (-142.0, 53.0, 44.0, 15.0),
+    (-122.0, 53.0, 44.6, 17.0),
+    (-92.0, 51.5, 45.0, 19.0),
+    (-78.0, 46.0, 46.0, 20.0),
+    (16.0, 46.0, 46.0, 20.0),
+    (40.0, 49.0, 42.0, 12.0),
+    (STERN_Z, 51.4, 39.0, 6.0),
 )
 
+ROOT_X = 52.0                         # where the wings leave the flanks
+# Fairing and collar end less than 8 beyond ROOT_X: the wing stretch starts there.
+ROOT_END = ROOT_X + 7.5
+
 QUAYS = [
-    {"x0": 54.0, "x1": 296.0, "y": 30.0, "z": QUAY_Z},    # liner quay
-    {"x0": -54.0, "x1": -274.0, "y": 30.0, "z": QUAY_Z},
-    {"x0": 54.0, "x1": 254.0, "y": -30.0, "z": QUAY_Z},
-    {"x0": -54.0, "x1": -254.0, "y": -30.0, "z": QUAY_Z},
+    {"x0": ROOT_X, "x1": 294.0, "y": 30.0, "z": QUAY_Z},    # liner quay
+    {"x0": -ROOT_X, "x1": -272.0, "y": 30.0, "z": QUAY_Z},
+    {"x0": ROOT_X, "x1": 252.0, "y": -30.0, "z": QUAY_Z},
+    {"x0": -ROOT_X, "x1": -252.0, "y": -30.0, "z": QUAY_Z},
 ]
 
 DOME_Z = -100.0
@@ -79,8 +84,8 @@ HIT_BOXES = (
     + octagon_boxes(40.0, STERN_Z)
     + [
         # Promenade collar.
-        ((-53.5, -28.0, COLLAR_Z[0]), (53.5, 28.0, COLLAR_Z[1])),
-        ((-32.0, -49.5, COLLAR_Z[0]), (32.0, 49.5, COLLAR_Z[1])),
+        ((-49.5, -28.0, COLLAR_Z[0]), (49.5, 28.0, COLLAR_Z[1])),
+        ((-28.0, -49.5, COLLAR_Z[0]), (28.0, 49.5, COLLAR_Z[1])),
         # Exchange dome and keel reactor.
         ((-11.0, 45.0, DOME_Z - 11.0), (11.0, 61.0, DOME_Z + 11.0)),
         ((-11.0, -54.0, DOME_Z - 11.0), (11.0, -45.0, DOME_Z + 11.0)),
@@ -91,7 +96,7 @@ HIT_BOXES = (
     + [((min(sx * a, sx * b), -y, STERN_Z), (max(sx * a, sx * b), y, STERN_Z + 7.0))
        for sx in (-1.0, 1.0) for a, b, y in ((52.0, 64.0, 12.5), (64.0, 76.4, 9.0))]
     # Roots of the four quays.
-    + [((min(sx * 40.0, sx * 64.0), y - 5.5, -130.0), (max(sx * 40.0, sx * 64.0), y + 5.5, QUAY_Z - 0.4))
+    + [((min(sx * 40.0, sx * ROOT_END), y - 5.5, -130.0), (max(sx * 40.0, sx * ROOT_END), y + 5.5, QUAY_Z - 0.4))
        for sx in (-1.0, 1.0) for y in (-30.0, 30.0)]
 )
 
@@ -116,7 +121,7 @@ LAYOUT = {
         [(sx * 47.0, sy * 9.1, GATE_FACE - 1.7, (0, 0, -1)) for sx in (1, -1) for sy in (1, -1)]
         # Spine, keel and flanks.
         + [(sx * 22.0, sy * 46.2, -5.0, (0, sy, 0)) for sx in (1, -1) for sy in (1, -1)]
-        + [(sx * 50.2, 0.0, 2.0, (sx, 0, 0)) for sx in (1, -1)]
+        + [(sx * 46.2, 0.0, 2.0, (sx, 0, 0)) for sx in (1, -1)]
         # Quay tips.
         + [(q["x1"] + common.quay_sign(q) * 0.2, q["y"], QUAY_Z - 7.0, (int(common.quay_sign(q)), 0, 0))
            for q in QUAYS]
@@ -188,23 +193,15 @@ def patch(s, name, side, z0, z1, t0, t1, lift, paint):
 
 
 def container(s, side, z0, z1, t0, t1, paint):
-    """A container lying flush in a side of the hull: raised lid, ribs, seals."""
-    at, out = side
-    lift = 0.7
-    patch(s, "Box", side, z0, z1, t0, t1, lift, paint)
-    low = [at(z0, t0, -0.3), at(z1, t0, -0.3), at(z1, t1, -0.3), at(z0, t1, -0.3)]
-    high = [at(z0, t0, lift), at(z1, t0, lift), at(z1, t1, lift), at(z0, t1, lift)]
-    centre = [sum(p[i] for p in high) / 4.0 for i in range(3)]
-    for i in range(4):
-        j = (i + 1) % 4
-        away = [(high[i][k] + high[j][k]) / 2.0 - centre[k] for k in range(3)]
-        face(s, "BoxWall", [low[i], low[j], high[j], high[i]], away, "dark")
+    """A container lying flush in a side of the hull: dark seam, lid, ribs."""
+    patch(s, "BoxSeam", side, z0 - 0.5, z1 + 0.5, t0 - 0.012, t1 + 0.012, 0.05, "dark")
+    patch(s, "Box", side, z0, z1, t0, t1, 0.14, paint)
     if s.lod != "LOD0":
         return
     rib = "second" if paint == "dark" else "dark"
     for share in (0.18, 0.34, 0.5, 0.66, 0.82):
         z = z0 + (z1 - z0) * share
-        patch(s, "BoxRib", side, z - 0.3, z + 0.3, t0 + 0.02, t1 - 0.02, lift + 0.02, rib)
+        patch(s, "BoxRib", side, z - 0.3, z + 0.3, t0 + 0.02, t1 - 0.02, 0.18, rib)
 
 
 def slits(s, side, z0, z1, t0, t1, length=5.0, gap=3.0, paint="window", lift=0.05, skip=()):
@@ -222,8 +219,8 @@ def spindle(s):
     common.carve_gate(s, LAYOUT, hull)
     # Accent rim round the bow, a little proud of the bow face.
     z0, z1 = GATE_FACE + 0.25, GATE_FACE + 4.0
-    outer_a, outer_b = octagon(54.6, 42.4, 12.6, z0), octagon(55.6, 43.8, 13.6, z1)
-    inner, seat = octagon(51.6, 40.2, 11.6, z0), octagon(51.6, 40.2, 11.6, GATE_FACE + 0.6)
+    outer_a, outer_b = octagon(53.4, 45.0, 12.6, z0), octagon(54.2, 46.0, 13.2, z1)
+    inner, seat = octagon(51.5, 43.0, 11.6, z0), octagon(51.5, 43.0, 11.6, GATE_FACE + 0.6)
     for i in range(8):
         j = (i + 1) % 8
         mid = [(outer_a[i][k] + outer_a[j][k]) / 2.0 for k in (0, 1)]
@@ -231,7 +228,7 @@ def spindle(s):
         face(s, "BowRim", [outer_a[i], outer_a[j], outer_b[j], outer_b[i]], (mid[0], mid[1], 0.0), "accent")
         face(s, "BowRim", [seat[i], seat[j], inner[j], inner[i]], (-mid[0], -mid[1], 0.0), "dark")
     # Stern rim that frames the cell wall.
-    band(s, "SternRim", ((STERN_Z - 4.0, 54.0, 41.0, 8.0), (STERN_Z - 0.2, 54.0, 41.0, 8.0)), "accent")
+    band(s, "SternRim", ((STERN_Z - 4.0, ROOT_X, 41.0, 8.0), (STERN_Z - 0.2, ROOT_X, 41.0, 8.0)), "accent")
 
 
 def price_board(s, side):
@@ -269,10 +266,10 @@ def quay_roots(s):
     for sx in (-1.0, 1.0):
         for qy in (-30.0, 30.0):
             back = QUAY_Z - 0.4
-            inner = [(sx * 36.0, qy - 7.0, -130.0), (sx * 36.0, qy + 7.0, -130.0),
-                     (sx * 36.0, qy + 7.0, back), (sx * 36.0, qy - 7.0, back)]
-            outer = [(sx * 65.0, qy - 4.0, -131.0), (sx * 65.0, qy + 4.0, -131.0),
-                     (sx * 65.0, qy + 4.0, back), (sx * 65.0, qy - 4.0, back)]
+            inner = [(sx * 37.2, qy - 7.0, -130.0), (sx * 37.2, qy + 7.0, -130.0),
+                     (sx * 37.2, qy + 7.0, back), (sx * 37.2, qy - 7.0, back)]
+            outer = [(sx * ROOT_END, qy - 4.0, -131.0), (sx * ROOT_END, qy + 4.0, -131.0),
+                     (sx * ROOT_END, qy + 4.0, back), (sx * ROOT_END, qy - 4.0, back)]
             middle = [sum(p[i] for p in inner + outer) / 8.0 for i in range(3)]
             sides = [outer] + [[inner[i], inner[(i + 1) % 4], outer[(i + 1) % 4], outer[i]] for i in range(4)]
             for corners in sides:
@@ -281,10 +278,10 @@ def quay_roots(s):
             if s.lod == "LOD2":
                 continue
             # Collar where the wing leaves the fairing, and its lamp.
-            x0, x1 = sorted((sx * 62.0, sx * 65.6))
+            x0, x1 = sorted((sx * (ROOT_X + 4.5), sx * (ROOT_END + 0.4)))
             s.box("RootCollar", ((x0 + x1) / 2.0, qy, (-131.6 + back - 0.4) / 2.0),
                   (x1 - x0, 8.8, back - 0.4 + 131.6), "accent")
-            common.decal(s, "RootLamp", (sx * 58.0, qy, back + 0.02), (6.0, 1.0, 0.0), (0, 0, 1), "engine")
+            common.decal(s, "RootLamp", (sx * (ROOT_X - 2.5), qy, back + 0.02), (4.0, 1.0, 0.0), (0, 0, 1), "engine")
 
 
 def flanks(s):
@@ -345,7 +342,7 @@ def yokes(s):
     """Wedges that carry the fork booms off the sides of the cell wall."""
     z0, z1 = STERN_Z, STERN_Z + 7.0
     for sx in (-1.0, 1.0):
-        near, far = sx * 52.3, sx * 76.4
+        near, far = sx * 51.95, sx * 76.4
         ring = [(near, -14.0), (far, -6.0), (far, 6.0), (near, 14.0)]
         front = [(x, y, z1) for x, y in ring]
         back = [(x, y, z0) for x, y in ring]
@@ -403,11 +400,11 @@ def kontor(s):
 def promenade(s):
     """The old promenade ring, now a collar round the waist of the spindle."""
     z0, z1 = COLLAR_Z
-    band(s, "Promenade", ((z0, 53.5, 49.5, 21.5), (z1, 53.5, 49.5, 21.5)), "second")
+    band(s, "Promenade", ((z0, 49.5, 49.5, 21.5), (z1, 49.5, 49.5, 21.5)), "second")
     for z in (z0, z1):
-        band(s, "PromenadeLip", ((z - 0.8, 54.0, 50.0, 21.7), (z + 0.8, 54.0, 50.0, 21.7)), "accent")
+        band(s, "PromenadeLip", ((z - 0.8, 50.0, 50.0, 21.7), (z + 0.8, 50.0, 50.0, 21.7)), "accent")
     mid = (z0 + z1) / 2.0
-    low, high = octagon(53.55, 49.55, 21.5, mid - 1.0), octagon(53.55, 49.55, 21.5, mid + 1.0)
+    low, high = octagon(49.55, 49.55, 21.5, mid - 1.0), octagon(49.55, 49.55, 21.5, mid + 1.0)
     for i in range(8):
         j = (i + 1) % 8
         out = (low[i][0] + low[j][0], low[i][1] + low[j][1], 0.0)

@@ -10,18 +10,23 @@ from stations import common
 ACCENT = "#3A5A8C"
 
 FACE = -76.0
+# Half width of the hull flanks, just around the block of gates; the quays start here.
+FLANK = 56.0
 # Main hull: (z, half width, bottom, top, chamfer).  It ends behind the cells.
-HULL = [(-75.5, 53.0, -17.0, 18.0, 7.0), (-62.0, 58.0, -24.0, 25.0, 10.0), (-34.0, 62.0, -32.0, 34.0, 12.0),
-        (-4.0, 62.0, -36.0, 40.0, 13.0), (20.0, 62.0, -36.0, 40.0, 13.0), (30.0, 57.0, -32.0, 36.0, 12.0)]
-QUAYS = [{"x0": 62.0, "x1": 272.0, "y": 0.0, "z": 20.0},
-         {"x0": -62.0, "x1": -272.0, "y": 0.0, "z": 20.0},
+HULL = [(-75.5, 53.0, -17.0, 18.0, 7.0), (-62.0, 55.0, -24.0, 25.0, 10.0), (-34.0, FLANK, -32.0, 34.0, 12.0),
+        (-4.0, FLANK, -36.0, 40.0, 13.0), (20.0, FLANK, -36.0, 40.0, 13.0), (30.0, 53.0, -32.0, 36.0, 12.0)]
+QUAYS = [{"x0": FLANK, "x1": FLANK + 210.0, "y": 0.0, "z": 20.0},
+         {"x0": -FLANK, "x1": -FLANK - 210.0, "y": 0.0, "z": 20.0},
          # The third quay hangs on the keel bastion.
          {"x0": -12.0, "x1": -232.0, "y": -64.0, "z": 20.0}]
 # Armoured cells: two rows of four between the engine blocks.
 STERN = 56.0
-ENGINE_X, ENGINE_END = 49.5, 78.0
+# The blocks reach from x = 39 (clear of the booms) to 55.
+ENGINE_X, ENGINE_END = 47.0, 78.0
+# Buttresses beside the gate block.
+BUTTRESS_X = 54.6
 # Drums at the ends of the booms: heavy guns forward, medium guns aft.
-DRUM_X, DRUM_Y, DRUM_Z = 108.0, 44.0, 50.0
+DRUM_X, DRUM_Y, DRUM_Z = 78.0, 44.0, 40.0
 BOOMS = [(sx, sz) for sx in (-1, 1) for sz in (-1, 1)]
 
 
@@ -67,10 +72,10 @@ LAYOUT = {
     ),
     "projectors": (
         # Buttresses beside the gate.
-        [(sx * 55.6, y, -77.7, (0, 0, -1)) for sx in (-1, 1) for y in (12.0, -11.0)]
+        [(sx * BUTTRESS_X, y, -77.7, (0, 0, -1)) for sx in (-1, 1) for y in (12.0, -11.0)]
         # Shoulders and lower flanks.
-        + [(sx * 69.2, 19.0, -16.0, (sx, 0, 0)) for sx in (-1, 1)]
-        + [(sx * 62.2, -16.0, 8.0, (sx, 0, 0)) for sx in (-1, 1)]
+        + [(sx * 58.7, 19.0, -16.0, (sx, 0, 0)) for sx in (-1, 1)]
+        + [(sx * (FLANK + 0.2), -16.0, 8.0, (sx, 0, 0)) for sx in (-1, 1)]
         # Citadel, tower and belly.
         + [(sx * 22.0, 45.2, -11.0, (0, 1, 0)) for sx in (-1, 1)]
         + [(0.0, 62.2, 10.0, (0, 1, 0))]
@@ -84,21 +89,21 @@ LAYOUT = {
     ),
     "hull": (
         # Brow and chin over the gate, then the body behind the tunnel.
-        [((-52.0, 10.0, -75.5), (52.0, 21.5, -69.0)), ((-56.0, 10.0, -69.0), (56.0, 25.0, -62.0)),
-         ((-58.0, 10.0, -62.0), (58.0, 32.0, -34.0)),
-         ((-52.0, -20.5, -75.5), (52.0, -10.0, -69.0)), ((-56.0, -24.0, -69.0), (56.0, -10.0, -62.0)),
-         ((-58.0, -30.0, -62.0), (58.0, -10.0, -34.0)),
-         ((-62.0, -34.0, -34.0), (62.0, 37.0, -18.0)), ((-62.0, -36.0, -18.0), (62.0, 40.0, 20.0)),
-         ((-60.0, -34.0, 20.0), (60.0, 38.0, 30.0))]
-        + _mirrored((51.0, -10.0, -75.5), (59.0, 10.0, -34.0))
-        # Visor and sill in front of the face.
-        + [((-50.0, 10.4, -77.4), (50.0, 14.6, -75.5)), ((-50.0, -14.6, -77.4), (50.0, -10.4, -75.5))]
+        [((-52.0, 10.0, -75.5), (52.0, 21.5, -69.0)), ((-54.0, 10.0, -69.0), (54.0, 25.0, -62.0)),
+         ((-55.5, 10.0, -62.0), (55.5, 32.0, -34.0)),
+         ((-52.0, -20.5, -75.5), (52.0, -10.0, -69.0)), ((-54.0, -24.0, -69.0), (54.0, -10.0, -62.0)),
+         ((-55.5, -30.0, -62.0), (55.5, -10.0, -34.0)),
+         ((-FLANK, -34.0, -34.0), (FLANK, 37.0, -18.0)), ((-FLANK, -36.0, -18.0), (FLANK, 40.0, 20.0)),
+         ((-54.5, -34.0, 20.0), (54.5, 38.0, 30.0))]
+        + _mirrored((51.0, -10.0, -75.5), (55.5, 10.0, -34.0))
+        # Visor above the gates and sill below them, in front of the face.
+        + [((-50.0, 13.0, -77.4), (50.0, 17.2, -75.5)), ((-50.0, -14.6, -77.4), (50.0, -10.4, -75.5))]
         # Buttresses, shoulders and quay roots.
-        + _mirrored((51.6, -21.0, -77.5), (59.6, 22.0, -68.0))
-        + _mirrored((51.6, -25.0, -68.0), (59.6, 26.0, -52.0))
-        + _mirrored((60.0, 11.0, -38.0), (65.5, 27.0, -30.0))
-        + _mirrored((62.0, 9.0, -30.0), (69.0, 29.0, 6.0))
-        + _mirrored((62.0, -6.0, -32.0), (66.0, 6.0, 20.0))
+        + _mirrored((51.6, -21.0, -77.5), (57.6, 22.0, -68.0))
+        + _mirrored((51.6, -25.0, -68.0), (57.6, 26.0, -52.0))
+        + _mirrored((54.0, 11.0, -38.0), (57.5, 27.0, -30.0))
+        + _mirrored((55.0, 9.0, -30.0), (58.5, 29.0, 6.0))
+        + _mirrored((FLANK, -6.0, -32.0), (58.4, 6.0, 20.0))
         # Citadel and tower.
         + [((-31.0, 40.0, -18.0), (31.0, 45.0, 18.0)), ((-8.0, 45.0, -11.0), (8.0, 53.0, -5.0)),
            ((-10.0, 45.0, -5.0), (10.0, 62.0, 16.0))]
@@ -111,13 +116,12 @@ LAYOUT = {
            ((-10.0, -34.0, -61.0), (10.0, -27.0, -43.0))]
         + _mirrored((35.5, -38.0, -28.5), (48.5, -34.0, -15.5))
         # Engine blocks with their nozzles, hood and floor.
-        + _mirrored((39.0, -26.0, 30.0), (60.0, 28.0, 78.0))
-        + _mirrored((41.0, 3.5, 78.0), (58.0, 20.5, 85.0))
-        + _mirrored((41.0, -20.5, 78.0), (58.0, -3.5, 85.0))
+        + _mirrored((39.0, -26.0, 30.0), (55.0, 28.0, 78.0))
+        + _mirrored((39.4, 4.4, 78.0), (54.6, 19.6, 85.0))
+        + _mirrored((39.4, -19.6, 78.0), (54.6, -4.4, 85.0))
         + [((-39.0, 21.0, 30.0), (39.0, 28.0, 66.0)), ((-39.0, -28.0, 30.0), (39.0, -21.5, 62.0))]
     ),
 }
-
 
 def build(s):
     common.assemble(s, LAYOUT, body)
@@ -210,27 +214,28 @@ def body(s):
 def gate_frame(s, fine, detail):
     """The face of the fortress: two buttresses and a visor."""
     for side in (-1, 1):
-        x = side * 55.6
-        s.loft("Buttress", [(-77.5, 3.2, -16.0, 17.0, 1.5, x), (-72.0, 4.0, -21.0, 22.0, 2.2, x),
-                            (-58.0, 4.0, -25.0, 26.0, 2.2, x), (-44.0, 1.5, -12.0, 14.0, 0.6, side * 59.5)],
+        x = side * BUTTRESS_X
+        s.loft("Buttress", [(-77.5, 2.6, -16.0, 17.0, 1.2, x), (-72.0, 3.0, -21.0, 22.0, 1.8, x),
+                            (-58.0, 3.0, -25.0, 26.0, 1.8, x), (-44.0, 1.0, -12.0, 14.0, 0.4, x)],
                "plate")
-        s.box("ButtressBar", (x, 0.5, -77.62), (3.4, 29.0, 0.24), "accent")
+        s.box("ButtressBar", (x, 0.5, -77.62), (2.8, 29.0, 0.24), "accent")
         if fine:
             s.box("ButtressCap", (x, 25.4, -58.0), (5.0, 2.4, 9.0), "accent")
-    # Visor above the frame and sill below it, sloping into the face.
-    for up in (1, -1) if fine else ():
-        low, high = sorted((up * 10.4, up * 14.6))
+    # Visor above the gates and sill below them, sloping into the face.  The
+    # visor starts higher: it clears the header which carries the top numbers.
+    for up, edge in ((1, 13.0), (-1, 10.4)) if fine else ():
+        low, high = sorted((up * edge, up * (edge + 4.2)))
         vertices = [(-50.0, low, -75.4), (50.0, low, -75.4), (50.0, high, -75.4), (-50.0, high, -75.4),
-                    (-46.0, up * 10.6, -77.4), (46.0, up * 10.6, -77.4), (46.0, up * 12.4, -77.4),
-                    (-46.0, up * 12.4, -77.4)]
+                    (-46.0, up * (edge + 0.2), -77.4), (46.0, up * (edge + 0.2), -77.4),
+                    (46.0, up * (edge + 2.0), -77.4), (-46.0, up * (edge + 2.0), -77.4)]
         solid(s, "Visor", vertices, HEXA, "accent")
     if not detail:
         return
     for i in range(-4, 5):
-        s.box("VisorTooth", (i * 10.5, 12.6, -76.7), (2.0, 2.6, 1.6), "second")
+        s.box("VisorTooth", (i * 10.5, 15.2, -76.7), (2.0, 2.6, 1.6), "second")
     for side in (-1, 1):
         for y in (-14.0, -7.0, 7.0, 14.0):
-            s.box("ButtressBolt", (side * 59.7, y, -64.0), (0.5, 2.2, 9.0), "dark")
+            s.box("ButtressBolt", (side * (BUTTRESS_X + 3.1), y, -64.0), (0.5, 2.2, 9.0), "dark")
 
 
 def armour(s, fine, detail):
@@ -240,34 +245,34 @@ def armour(s, fine, detail):
     glacis(s, "GlacisPlate", -20.0, 20.0, -73.0, -63.0, "plate", lift=1.2)
     for side in (-1, 1):
         if fine:
-            glacis(s, "GlacisPlate", min(side * 24.0, side * 45.0), max(side * 24.0, side * 45.0), -73.0, -63.0,
+            glacis(s, "GlacisPlate", min(side * 24.0, side * 43.5), max(side * 24.0, side * 43.5), -73.0, -63.0,
                    "second", lift=1.0)
-        glacis(s, "GlacisPlate", min(side * 27.0, side * 46.0), max(side * 27.0, side * 46.0), -59.0, -37.0,
+        glacis(s, "GlacisPlate", min(side * 27.0, side * 43.5), max(side * 27.0, side * 43.5), -59.0, -37.0,
                "plate", lift=1.1)
     glacis(s, "Spine", -5.0, 5.0, -60.0, -35.0, "accent", lift=1.4)
-    # Shoulders above the wing roots widen the wedge.
+    # Shoulders above the wing roots, close to the flanks.
     for side in (-1, 1):
-        s.loft("Shoulder", [(-46.0, 1.0, 14.0, 22.0, 0.4, side * 60.0), (-28.0, 6.0, 9.0, 29.0, 3.0, side * 63.0),
-                            (6.0, 6.0, 9.0, 29.0, 3.0, side * 63.0), (19.0, 1.5, 12.0, 24.0, 0.6, side * 61.0)],
+        s.loft("Shoulder", [(-46.0, 1.0, 14.0, 22.0, 0.4, side * 55.0), (-28.0, 2.5, 9.0, 29.0, 1.5, side * FLANK),
+                            (6.0, 2.5, 9.0, 29.0, 1.5, side * FLANK), (19.0, 1.0, 12.0, 24.0, 0.4, side * 55.5)],
                "plate")
-        common.decal(s, "ShoulderStripe", (side * 69.02, 13.6, -11.0), (0.0, 1.6, 34.0), (side, 0, 0), "accent")
+        common.decal(s, "ShoulderStripe", (side * 58.52, 13.6, -11.0), (0.0, 1.6, 34.0), (side, 0, 0), "accent")
     # Quay roots.
     for side in (-1, 1):
-        x = side * 62.6
-        s.loft("QuayRoot", [(-34.0, 2.0, -3.0, 3.0, 1.0, x), (-24.0, 3.6, -6.0, 6.0, 2.2, x),
-                            (20.0, 3.6, -6.0, 6.0, 2.2, x)], "plate")
+        x = side * FLANK
+        s.loft("QuayRoot", [(-34.0, 1.0, -3.0, 3.0, 0.5, x), (-24.0, 2.4, -6.0, 6.0, 1.5, x),
+                            (20.0, 2.4, -6.0, 6.0, 1.5, x)], "plate")
     if not fine:
         for side in (-1, 1):
-            common.decal(s, "Slit", (side * 69.04, 24.0, -11.0), (0.0, 1.0, 30.0), (side, 0, 0), "window")
+            common.decal(s, "Slit", (side * 58.54, 24.0, -11.0), (0.0, 1.0, 30.0), (side, 0, 0), "window")
         return
     band(s, "Belt", 14.0, 17.0, "second", grow=0.6)
     for side in (-1, 1):
         normal = (side, 0, 0)
         # Recessed armour field and a narrow band of slits on each flank.
-        common.decal(s, "FlankField", (side * 62.03, -16.0, -8.0), (0.0, 11.0, 32.0), normal, "plate")
-        common.decal(s, "FlankStripe", (side * 62.04, -9.5, -8.0), (0.0, 1.2, 36.0), normal, "accent")
+        common.decal(s, "FlankField", (side * (FLANK + 0.03), -16.0, -8.0), (0.0, 11.0, 32.0), normal, "plate")
+        common.decal(s, "FlankStripe", (side * (FLANK + 0.04), -9.5, -8.0), (0.0, 1.2, 36.0), normal, "accent")
         for z in (-22.0, -11.0, 0.0):
-            common.decal(s, "Slit", (side * 69.04, 24.0, z), (0.0, 0.7, 8.0), normal, "window")
+            common.decal(s, "Slit", (side * 58.54, 24.0, z), (0.0, 0.7, 8.0), normal, "window")
         on_roof(s, "RoofSlit", min(side * 34.0, side * 35.0), max(side * 34.0, side * 35.0), -20.0, -6.0, "window")
         on_roof(s, "RoofMark", min(side * 8.0, side * 24.0), max(side * 8.0, side * 24.0), -26.5, -25.0, "warn", 0.5)
     if not detail:
@@ -275,17 +280,17 @@ def armour(s, fine, detail):
     for side in (-1, 1):
         # Seams and hatches of the armour.
         for z in (-12.0, 0.0, 12.0):
-            common.decal(s, "Seam", (side * 48.0, 40.03, z), (16.0, 0.0, 0.4), (0, 1, 0), "dark")
-            common.decal(s, "Seam", (side * 62.04, 6.0, z), (0.0, 16.0, 0.4), (side, 0, 0), "dark")
-        for z in (-8.0, 6.0):
-            s.box("RoofVent", (side * 44.0, 40.4, z), (7.0, 1.0, 7.0), "dark")
-            s.box("RoofVentLid", (side * 44.0, 41.0, z), (5.0, 0.4, 5.0), "second")
+            on_roof(s, "Seam", min(side * 31.5, side * 42.5), max(side * 31.5, side * 42.5), z - 0.2, z + 0.2, "dark")
+            common.decal(s, "Seam", (side * (FLANK + 0.04), 6.0, z), (0.0, 16.0, 0.4), (side, 0, 0), "dark")
+        for z in (0.0, 8.0):
+            s.box("RoofVent", (side * 39.0, 40.4, z), (7.0, 1.0, 7.0), "dark")
+            s.box("RoofVentLid", (side * 39.0, 41.0, z), (5.0, 0.4, 5.0), "second")
         s.hatch(side * 38.0, 40.08, 24.0 - 10.0)
         for z in (-28.0, -14.0, 0.0, 12.0):
-            s.box("FlankRib", (side * 62.5, -26.0, z), (1.4, 9.0, 3.0), "second")
-        s.between("FlankPipe", (side * 62.8, -22.0, -24.0), (side * 62.8, -22.0, 18.0), 0.8)
+            s.box("FlankRib", (side * (FLANK + 0.5), -18.5, z), (1.4, 9.0, 3.0), "second")
+        s.between("FlankPipe", (side * (FLANK + 0.8), -22.0, -24.0), (side * (FLANK + 0.8), -22.0, 18.0), 0.8)
         for x in (side * 12.0, side * 26.0):
-            common.decal(s, "BellyField", (x, -36.04, -2.0), (10.0, 0.0, 22.0), (0, -1, 0), "plate")
+            common.decal(s, "BellyField", (x, -36.04, 8.0), (10.0, 0.0, 22.0), (0, -1, 0), "plate")
     for i in range(-5, 6):
         on_roof(s, "BrowStripe", i * 8.0 - 2.0, i * 8.0 + 2.0, -61.5, -60.0, "warn" if i % 2 == 0 else "dark", 0.1)
 
@@ -338,7 +343,7 @@ def booms(s, fine, detail):
             continue
         s.cyl("DrumBase", (x, DRUM_Y - 6.0, z), 5.0, 4.0, "dark", axis="Y", segments=8, radius_top=9.0)
         mid = [a[i] + (b[i] - a[i]) * 0.55 for i in range(3)]
-        s.between("BoomStrut", (sx * 54.0, 22.0, sz * 16.0), (mid[0], mid[1] - 2.0, mid[2]), 2.4, "second")
+        s.between("BoomStrut", (sx * 48.0, 30.0, sz * 14.0), (mid[0], mid[1] - 2.0, mid[2]), 2.4, "second")
         s.box("DrumLamp", (x + sx * 11.0, DRUM_Y + 1.8, z), (0.8, 1.0, 1.8), "engine")
         if detail:
             p, q = ([a[i] + (b[i] - a[i]) * t for i in range(3)] for t in (0.3, 0.8))
@@ -374,16 +379,16 @@ def stern(s, fine, detail):
     """Engine blocks, the hood over the cells and the floor below them."""
     for side in (-1, 1):
         x = side * ENGINE_X
-        s.loft("Engine", [(4.0, 8.0, -20.0, 22.0, 4.0, side * 52.0), (22.0, 10.5, -26.0, 28.0, 6.0, x),
-                          (66.0, 10.5, -26.0, 28.0, 6.0, x), (ENGINE_END, 9.0, -23.0, 25.0, 5.0, x)], "armor")
+        s.loft("Engine", [(4.0, 6.0, -20.0, 22.0, 3.0, side * 49.0), (22.0, 8.0, -26.0, 28.0, 5.0, x),
+                          (66.0, 8.0, -26.0, 28.0, 5.0, x), (ENGINE_END, 7.0, -23.0, 25.0, 4.0, x)], "armor")
         if fine:
-            s.loft("EngineBand", [(32.0, 10.9, -26.4, 28.4, 6.0, x), (37.0, 10.9, -26.4, 28.4, 6.0, x)], "accent")
+            s.loft("EngineBand", [(32.0, 8.4, -26.4, 28.4, 5.0, x), (37.0, 8.4, -26.4, 28.4, 5.0, x)], "accent")
         for y in (12.0, -12.0):
-            s.cyl("Nozzle", (x, y, ENGINE_END + 3.0), 7.0, 6.0, "dark", segments=10, radius_top=8.5)
+            s.cyl("Nozzle", (x, y, ENGINE_END + 3.0), 6.2, 6.0, "dark", segments=10, radius_top=7.6)
             if fine:
-                s.cyl("EngineGlow", (x, y, ENGINE_END + 6.1), 6.2, 0.4, "engine", segments=10)
+                s.cyl("EngineGlow", (x, y, ENGINE_END + 6.1), 5.5, 0.4, "engine", segments=10)
             else:
-                common.decal(s, "EngineGlow", (x, y, ENGINE_END + 6.05), (9.0, 9.0, 0.0), (0, 0, 1), "engine")
+                common.decal(s, "EngineGlow", (x, y, ENGINE_END + 6.05), (8.0, 8.0, 0.0), (0, 0, 1), "engine")
     s.loft("Hood", [(28.0, 40.0, 21.2, 29.0, 3.0), (56.0, 40.0, 21.2, 28.0, 3.0), (66.0, 36.0, 22.0, 27.0, 2.0)],
            "plate")
     s.loft("Floor", [(28.0, 40.0, -29.0, -21.6, 3.0), (52.0, 40.0, -28.0, -21.6, 3.0),
@@ -395,13 +400,13 @@ def stern(s, fine, detail):
                      "warn" if i % 2 == 0 else "dark")
     common.decal(s, "HoodSlit", (0.0, 28.62, 44.0), (30.0, 0.0, 1.0), (0, 1, 0), "window")
     for side in (-1, 1):
-        common.decal(s, "EngineSlit", (side * 60.02, 6.0, 52.0), (0.0, 0.8, 20.0), (side, 0, 0), "window")
-        common.decal(s, "EngineField", (side * 60.02, -8.0, 55.0), (0.0, 12.0, 26.0), (side, 0, 0), "plate")
+        common.decal(s, "EngineSlit", (side * 55.02, 6.0, 52.0), (0.0, 0.8, 20.0), (side, 0, 0), "window")
+        common.decal(s, "EngineField", (side * 55.02, -8.0, 55.0), (0.0, 12.0, 26.0), (side, 0, 0), "plate")
     if not detail:
         return
     for side in (-1, 1):
         for z in (42.0, 47.0, 52.0, 57.0):
-            s.box("Radiator", (side * 60.6, -8.0, z), (1.6, 14.0, 1.6), "dark")
+            s.box("Radiator", (side * 55.2, -8.0, z), (1.6, 14.0, 1.6), "dark")
         s.box("HoodRail", (side * 24.0, 29.0, 46.0), (2.0, 1.0, 34.0), "second")
         s.between("FuelPipe", (side * 38.6, -20.0, 30.0), (side * 38.6, -20.0, 70.0), 1.1)
     for z in (36.0, 48.0, 58.0):

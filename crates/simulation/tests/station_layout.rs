@@ -22,12 +22,17 @@ fn the_station_data_of_every_dock_is_consistent() {
                 berth.name
             );
         }
-        // Both lanes of a gate share its doors, no two gates do, and every
+        // Every lane of a gate is a bay with a door of its own, and every
         // station offers as many lanes as it shows bays.
         for (number, gate) in spec.gates.iter().enumerate() {
-            assert_eq!(gate.door, number, "{kind:?}");
-            let behind = spec.berths.iter().filter(|b| b.door == Some(gate.door));
-            assert_eq!(behind.count(), 2, "{kind:?}");
+            assert_eq!(gate.door, 2 * number, "{kind:?}");
+            for (lane, side) in [(0, 1.0), (1, -1.0)] {
+                let door = Some(gate.door + lane);
+                let mut behind = spec.berths.iter().filter(|b| b.door == door);
+                let berth = behind.next().expect("a berth behind every door");
+                assert!(behind.next().is_none(), "{kind:?}");
+                assert_eq!(berth.rest.x, gate.centre.x + side * gate.lane, "{kind:?}");
+            }
         }
         if kind != DockKind::Amboss {
             assert_eq!(spec.gates.len() * 2, usize::from(spec.bays), "{kind:?}");
@@ -40,7 +45,7 @@ fn the_station_data_of_every_dock_is_consistent() {
         }
         // The pod bay of the salvage station has a door of its own.
         if kind == DockKind::Salvage {
-            assert!(spec.gates.iter().all(|gate| gate.door != POD_DOOR));
+            assert!(spec.berths.iter().all(|berth| berth.door != Some(POD_DOOR)));
         }
         for quay in spec.quays {
             assert!((quay.x1 - quay.x0).abs() >= 150.0, "{kind:?} {}", quay.name);

@@ -16,38 +16,40 @@ STERN_Z = 44.0                        # the hull ends here, the cells begin
 FACE_Z = STERN_Z + common.CELL_DEPTH  # open face of the cell wall
 TERMINAL_Y = -20.0
 QUAY_Z = 6.0
-FLANK = 56.0
+FLANK = 53.0                          # just around the gate block (51)
+ROOT_END = FLANK + 10.0               # outer face of the quay root fairings
 
 # (z, half width, y bottom, y top, chamfer) of the hull, bow to stern.  The
 # loft cuts a chamfer to 0.45 of the half height; larger values here would sink
 # the strips that lie on the sloping sides.
 HULL = (
-    (BOW_Z, 53.0, -17.0, 17.0, 7.0),
-    (-80.0, 55.0, -30.0, 22.0, 11.6),
-    (-48.0, 58.0, -38.0, 22.0, 13.5),
-    (QUAY_Z, FLANK, -38.0, 22.0, 13.5),
-    (26.0, 48.0, -39.0, 22.0, 13.0),
-    (STERN_Z, 40.0, -37.0, 20.0, 11.0),
+    (BOW_Z, 52.0, -17.0, 17.0, 7.0),
+    (-80.0, FLANK, -30.0, 22.0, 10.0),
+    (-48.0, FLANK, -38.0, 22.0, 11.0),
+    (QUAY_Z, FLANK, -38.0, 22.0, 11.0),
+    (26.0, 47.0, -39.0, 22.0, 11.0),
+    (STERN_Z, 40.0, -37.0, 22.0, 10.0),
 )
 
 DECK = 22.0                           # top of the hull, floor of the gallery
-NAVE = (-76.0, 32.0)                  # z range of the glass vault
-APSE_Z = 43.0
+NAVE = (-79.0, 36.0)                  # z range of the glass vault
+NAVE_HALF = 21.0
+APSE_Z = 43.8
 CROSS_Z = -20.0                       # transept, cupola and jewel
-TRANSEPT_END = 42.0
+TRANSEPT_END = 31.0
 
 # Pointed arches (x, height above the deck), from +X over the ridge to -X.
-ARCH = ((24.0, 0.0), (23.0, 9.0), (18.5, 16.5), (10.5, 21.5), (0.0, 23.5),
-        (-10.5, 21.5), (-18.5, 16.5), (-23.0, 9.0), (-24.0, 0.0))
-ARCH_FAR = ((24.0, 0.0), (19.5, 15.5), (0.0, 23.5), (-19.5, 15.5), (-24.0, 0.0))
+ARCH = ((NAVE_HALF, 0.0), (20.1, 9.0), (16.2, 16.5), (9.2, 21.5), (0.0, 23.5),
+        (-9.2, 21.5), (-16.2, 16.5), (-20.1, 9.0), (-NAVE_HALF, 0.0))
+ARCH_FAR = ((NAVE_HALF, 0.0), (17.0, 15.5), (0.0, 23.5), (-17.0, 15.5), (-NAVE_HALF, 0.0))
 # (z offset from CROSS_Z, height) of the transept.
 CROSS_ARCH = ((-14.0, 0.0), (-13.0, 6.5), (-8.5, 12.0), (0.0, 15.5), (8.5, 12.0), (13.0, 6.5), (14.0, 0.0))
 CROSS_FAR = ((-14.0, 0.0), (-10.0, 11.0), (0.0, 15.5), (10.0, 11.0), (14.0, 0.0))
 
 # The liner quay (+X) is the longer one.
 QUAYS = [
-    {"x0": FLANK, "x1": 306.0, "y": 0.0, "z": QUAY_Z},
-    {"x0": -FLANK, "x1": -260.0, "y": 0.0, "z": QUAY_Z},
+    {"x0": FLANK, "x1": FLANK + 250.0, "y": 0.0, "z": QUAY_Z},
+    {"x0": -FLANK, "x1": -FLANK - 204.0, "y": 0.0, "z": QUAY_Z},
 ]
 
 
@@ -96,11 +98,11 @@ HIT_BOXES = (
        for box in octagon_boxes(z0, z1)]
     + [
         # Glass gallery and its apse.
-        around(26.0, DECK, 31.5, NAVE[0] - 1.6, NAVE[1]),
-        around(21.5, 31.5, 39.0, NAVE[0] - 1.6, NAVE[1]),
-        around(12.0, 39.0, 47.2, NAVE[0] - 1.6, NAVE[1]),
-        around(18.0, DECK, 39.0, NAVE[1], 39.0),
-        around(14.0, DECK, 36.0, 39.0, APSE_Z + 0.2),
+        around(NAVE_HALF + 2.0, DECK, 31.5, NAVE[0] - 1.6, NAVE[1]),
+        around(19.0, 31.5, 39.0, NAVE[0] - 1.6, NAVE[1]),
+        around(11.0, 39.0, 47.2, NAVE[0] - 1.6, NAVE[1]),
+        around(16.0, DECK, 39.0, NAVE[1], 40.0),
+        around(12.5, DECK, 36.0, 40.0, APSE_Z + 0.2),
         # Transept.
         around(TRANSEPT_END + 0.6, DECK, 31.0, CROSS_Z - 14.6, CROSS_Z + 14.6),
         around(TRANSEPT_END + 0.6, 31.0, 38.0, CROSS_Z - 9.0, CROSS_Z + 9.0),
@@ -119,7 +121,8 @@ HIT_BOXES = (
         around(24.0, -5.4, -2.4, STERN_Z, FACE_Z - 0.2),
     ]
     # Fairings at the quay roots.
-    + [((min(sx * 50.0, sx * 68.6), -6.5, -45.0), (max(sx * 50.0, sx * 68.6), 6.5, QUAY_Z - 0.4))
+    + [((min(sx * 50.0, sx * (ROOT_END + 0.6)), -6.5, -41.0),
+        (max(sx * 50.0, sx * (ROOT_END + 0.6)), 6.5, QUAY_Z - 0.4))
        for sx in (-1.0, 1.0)]
 )
 
@@ -133,19 +136,19 @@ LAYOUT = {
                           + common.cell_grid(15.0, TERMINAL_Y, 1, 2, "comb"),
                  "emitters": 2},
     # Two on the deck and two on the keel, set crosswise.
-    "turrets": [("S", 35.0, DECK + 0.3, -53.0),
-                ("S", -35.0, DECK + 0.3, 12.0),
+    "turrets": [("S", 33.0, DECK + 0.3, -53.0),
+                ("S", -33.0, DECK + 0.3, 12.0),
                 ("S", -34.0, -38.3, -43.0),
                 ("S", 34.0, -38.3, 1.0)],
     "projectors": (
         # Bow, above and below the gate.
         [(sx * 38.0, sy * 13.5, BOW_Z - 0.2, (0, 0, -1)) for sx in (1, -1) for sy in (1, -1)]
         # Deck and keel.
-        + [(sx * 35.0, DECK + 0.2, z, (0, 1, 0)) for sx in (1, -1) for z in (-70.0, 22.0)]
-        + [(sx * 40.0, -38.2, -28.0, (0, -1, 0)) for sx in (1, -1)]
+        + [(sx * 33.0, DECK + 0.2, z, (0, 1, 0)) for sx in (1, -1) for z in (-70.0, 22.0)]
+        + [(sx * 37.0, -38.2, -28.0, (0, -1, 0)) for sx in (1, -1)]
         + [(sx * 22.0, -39.1, 27.0, (0, -1, 0)) for sx in (1, -1)]
         # Flanks.
-        + [(sx * 58.2, -21.5, -48.0, (sx, 0, 0)) for sx in (1, -1)]
+        + [(sx * (FLANK + 0.2), -21.5, -48.0, (sx, 0, 0)) for sx in (1, -1)]
         # Quay tips.
         + [(q["x1"] + common.quay_sign(q) * 0.2, q["y"], QUAY_Z - 7.0, (int(common.quay_sign(q)), 0, 0))
            for q in QUAYS]
@@ -308,8 +311,9 @@ def quay_roots(s):
     """Fairings that carry the two wings out of the flanks."""
     for sx in (-1.0, 1.0):
         back = QUAY_Z - 0.4
-        inner = [(sx * 50.0, -6.5, -45.0), (sx * 50.0, 6.5, -45.0), (sx * 50.0, 6.5, back), (sx * 50.0, -6.5, back)]
-        outer = [(sx * 68.0, -4.2, -42.0), (sx * 68.0, 4.2, -42.0), (sx * 68.0, 4.2, back), (sx * 68.0, -4.2, back)]
+        inner = [(sx * 50.0, -6.5, -41.0), (sx * 50.0, 6.5, -41.0), (sx * 50.0, 6.5, back), (sx * 50.0, -6.5, back)]
+        outer = [(sx * ROOT_END, -4.2, -40.4), (sx * ROOT_END, 4.2, -40.4), (sx * ROOT_END, 4.2, back),
+                 (sx * ROOT_END, -4.2, back)]
         middle = [sum(p[i] for p in inner + outer) / 8.0 for i in range(3)]
         sides = [outer] + [[inner[i], inner[(i + 1) % 4], outer[(i + 1) % 4], outer[i]] for i in range(4)]
         for corners in sides:
@@ -317,15 +321,15 @@ def quay_roots(s):
             face(s, "QuayRoot", corners, away, "second")
         if s.lod == "LOD2":
             continue
-        x0, x1 = sorted((sx * 65.0, sx * 68.6))
-        s.box("RootCollar", ((x0 + x1) / 2.0, 0.0, (-42.6 + back - 0.4) / 2.0), (x1 - x0, 9.2, back - 0.4 + 42.6),
+        x0, x1 = sorted((sx * (ROOT_END - 1.8), sx * (ROOT_END + 0.6)))
+        s.box("RootCollar", ((x0 + x1) / 2.0, 0.0, (-40.8 + back - 0.4) / 2.0), (x1 - x0, 9.2, back - 0.4 + 40.8),
               "accent")
-        common.decal(s, "RootLamp", (sx * 59.0, 0.0, back + 0.02), (7.0, 1.2, 0.0), (0, 0, 1), "window")
+        common.decal(s, "RootLamp", (sx * (FLANK + 3.8), 0.0, back + 0.02), (5.0, 1.2, 0.0), (0, 0, 1), "window")
     # The liner quay has a runner of wine red plates.
     quay = QUAYS[0]
     if s.lod == "LOD2":
         return
-    for x0, x1 in ((74.0, 104.0), (110.0, 140.0), (146.0, 176.0)):
+    for x0, x1 in ((71.0, 101.0), (107.0, 137.0), (143.0, 173.0)):
         def at(x, share):
             half, front = common.quay_section(quay, x)
             return (x, half + 0.05, front + (QUAY_Z - front) * share)
@@ -386,7 +390,7 @@ def stern(s):
 # ---------------------------------------------------------------------- gallery
 def arch_point(point, z, lift=0.0, scale=1.0):
     x, rise = point
-    return (x * scale * (24.0 + lift) / 24.0, DECK + rise * scale * (23.5 + lift) / 23.5, z)
+    return (x * scale * (NAVE_HALF + lift) / NAVE_HALF, DECK + rise * scale * (23.5 + lift) / 23.5, z)
 
 
 def outward(a, b):
@@ -448,7 +452,7 @@ def gallery(s):
         away = outward(arch_point(a, z1), arch_point(b, z1))
         face(s, "Apse", end, (away[0], away[1], 8.0), glass(i, len(arch) - 1))
     face(s, "ApseEnd", [arch_point(p, APSE_Z, scale=0.55) for p in arch], (0, 0, 1), "second")
-    common.decal(s, "ApseSlit", (0.0, DECK + 7.0, APSE_Z + 0.04), (16.0, 1.0, 0.0), (0, 0, 1), "window")
+    common.decal(s, "ApseSlit", (0.0, DECK + 7.0, APSE_Z + 0.04), (14.0, 1.0, 0.0), (0, 0, 1), "window")
 
     # The great window over the gate.
     rim = [arch_point(p, z0) for p in arch]
@@ -461,7 +465,7 @@ def gallery(s):
 
     for sx in (-1.0, 1.0):
         # Plinth and the warm strip at the foot of the glass.
-        s.box("Plinth", (sx * 24.6, DECK + 0.7, (z0 + z1) / 2.0), (2.6, 1.8, z1 - z0), "accent")
+        s.box("Plinth", (sx * (NAVE_HALF + 0.6), DECK + 0.7, (z0 + z1) / 2.0), (2.6, 1.8, z1 - z0), "accent")
         low, high = arch_point(ARCH[0], 0.0, 0.15), arch_point(ARCH[1], 0.0, 0.15)
 
         def at(share, z):
@@ -482,13 +486,13 @@ def transept(s):
         return (x, DECK + p[1] * (15.5 + lift) / 15.5, CROSS_Z + p[0] * (14.0 + lift) / 14.0)
 
     for sx in (-1.0, 1.0):
-        near, far = sx * 18.0, sx * TRANSEPT_END
+        near, far = sx * 15.0, sx * TRANSEPT_END
         for i, (a, b) in enumerate(zip(arch, arch[1:])):
             away = (0.0, (a[1] + b[1]) / 2.0 - 4.0, (a[0] + b[0]) / 2.0)
             face(s, "Transept", [point(near, a), point(near, b), point(far, b), point(far, a)], away,
                  glass(i, len(arch) - 1))
             # Frame of the gable and one rib halfway.
-            ribs = ((far, 2.6, 1.3),) if s.lod == "LOD2" else ((far, 2.6, 1.3), (sx * 30.0, 1.6, 0.8))
+            ribs = ((far, 2.6, 1.3),) if s.lod == "LOD2" else ((far, 2.6, 1.3), (sx * (TRANSEPT_END - 5.0), 1.6, 0.8))
             for x, width, lift in ribs:
                 x0, x1 = x - width / 2.0, x + width / 2.0
                 face(s, "CrossRib", [point(x0, a, lift), point(x0, b, lift), point(x1, b, lift), point(x1, a, lift)],

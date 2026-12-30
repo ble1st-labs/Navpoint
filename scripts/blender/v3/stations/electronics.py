@@ -2,7 +2,7 @@
 with its cooler.  On top the raised die with a wafer sunk into its lid, contact
 pins, conductor traces, white clean room plates and capacitor tanks; below a
 comb of twelve cooling fins, stepped from the keel outwards.  The Schlund sits
-in the broad bow, the two Fluegelkais leave the flanks and at the stern the
+in the bow, the two Fluegelkais leave the flanks and at the stern the
 small fork ends in the Reinschleuse: the four armoured airlock cells under a
 hood with a scan light, two comb cells on either side (docs/station-design.md
 §11.3, §12.3)."""
@@ -15,23 +15,22 @@ ACCENT = "#2FA9C4"
 GATE_FACE = -72.0
 STERN_Z = 40.0                        # the hull ends here, the cells begin
 FACE_Z = STERN_Z + common.CELL_DEPTH  # open face of the cell wall
-FLANK = 70.0
+FLANK = 56.0
 TOP = 15.0                            # half height of the flat hull
-CHAMFER = 6.5
+CHAMFER = 6.0
 
 # (z, half width, half height, chamfer) of the hull, bow to stern.
 HULL = (
-    (GATE_FACE + 0.6, 58.0, 13.0, 4.0),
-    (-60.0, 65.0, TOP, CHAMFER),
-    (-46.0, FLANK, TOP, CHAMFER),
+    (GATE_FACE + 0.6, 55.6, 13.0, 4.0),
+    (-60.0, FLANK, TOP, CHAMFER),
     (12.0, FLANK, TOP, CHAMFER),
-    (26.0, 62.0, TOP, CHAMFER),
-    (STERN_Z, 48.0, TOP, CHAMFER),
+    (26.0, 52.0, TOP, CHAMFER),
+    (STERN_Z, 44.0, TOP, CHAMFER),
 )
 
 QUAYS = [
-    {"x0": FLANK, "x1": 270.0, "y": 0.0, "z": 10.0},
-    {"x0": -FLANK, "x1": -270.0, "y": 0.0, "z": 10.0},
+    {"x0": FLANK, "x1": FLANK + 200.0, "y": 0.0, "z": 10.0},
+    {"x0": -FLANK, "x1": -FLANK - 200.0, "y": 0.0, "z": 10.0},
 ]
 
 # The die in the middle of the deck and the wafer on its lid.
@@ -39,21 +38,21 @@ DIE_Z, DIE_TOP, WAFER_R = -16.0, 22.0, 15.0
 # Raised clean room plates on the deck: (x0, x1, z0, z1).
 PLATE_TOP = 16.2
 PLATES = (
-    [(-44.0, -23.0, -59.0, -47.0), (-19.0, 19.0, -59.0, -47.0), (23.0, 44.0, -59.0, -47.0),
+    [(-39.0, -22.0, -59.0, -47.0), (-18.0, 18.0, -59.0, -47.0), (22.0, 39.0, -59.0, -47.0),
      (-18.0, 18.0, 19.0, 33.0)]
-    + [(min(sx * 46.0, sx * 61.0), max(sx * 46.0, sx * 61.0), z0, z1)
+    + [(min(sx * 38.5, sx * 48.5), max(sx * 38.5, sx * 48.5), z0, z1)
        for sx in (-1.0, 1.0) for z0, z1 in ((-41.0, -15.0), (-11.0, 9.0))]
 )
 # Capacitor tanks half sunk into the deck behind the die: (x, z).
-CAPACITORS = [(sx * x, z) for sx in (-1.0, 1.0) for x, z in ((28.0, 30.0), (40.0, 24.0), (52.0, 16.0))]
+CAPACITORS = [(sx * x, z) for sx in (-1.0, 1.0) for x, z in ((28.0, 30.0), (36.0, 24.0), (43.5, 17.0))]
 # Cooling fins below: (|x|, lower edge, front z, back z).
 FINS = (
-    (9.0, -56.0, -60.0, 36.0),
-    (18.5, -52.0, -60.0, 36.0),
-    (28.0, -48.0, -59.0, 33.0),
-    (37.5, -44.0, -58.0, 31.0),
-    (47.0, -40.0, -55.0, 25.0),
-    (56.5, -36.0, -51.0, 19.0),
+    (8.0, -56.0, -60.0, 36.0),
+    (15.2, -52.0, -60.0, 36.0),
+    (22.4, -48.0, -59.0, 33.0),
+    (29.6, -44.0, -58.0, 31.0),
+    (36.8, -40.0, -55.0, 25.0),
+    (44.0, -36.0, -51.0, 19.0),
 )
 # The fins are sawn into teeth at the same z, so the comb shows from the side
 # as well: (z0, z1) of the teeth, and the depth of the continuous root.
@@ -62,7 +61,7 @@ ROOT_LOW = -21.0
 # Test head under the keel: lower end of the drum below the spine.
 HEAD_Z, HEAD_LOW = -16.0, -59.0
 # Coolant headers across the fin roots: (z, half length).
-HEADERS = ((-44.0, 61.0), (16.0, 59.0))
+HEADERS = ((-44.0, 49.5), (16.0, 48.0))
 SPINE_LOW = -24.0
 # Hood of the Reinschleuse over and under the four armoured cells.
 HOOD_HALF, HOOD_IN, HOOD_OUT = 17.0, 14.6, 19.6
@@ -99,7 +98,7 @@ def hull_slices():
 HIT_BOXES = (
     hull_slices()
     # Fairings of the quay roots.
-    + [((min(sx * 68.0, sx * 76.0), -5.0, -38.0), (max(sx * 68.0, sx * 76.0), 5.0, 9.6)) for sx in (-1.0, 1.0)]
+    + [((min(sx * (FLANK - 2.0), sx * (FLANK + 4.0)), -5.0, -38.0), (max(sx * (FLANK - 2.0), sx * (FLANK + 4.0)), 5.0, 9.6)) for sx in (-1.0, 1.0)]
     # Die and wafer.
     + [((-30.0, TOP, -40.0), (30.0, 18.5, 8.0)), ((-26.0, 18.5, -37.0), (26.0, DIE_TOP, 5.0)),
        ((-14.0, DIE_TOP, DIE_Z - 14.0), (14.0, DIE_TOP + 1.4, DIE_Z + 14.0)),
@@ -128,20 +127,20 @@ LAYOUT = {
         "cells": common.cell_grid(0.0, 0.0, 2, 2, "armored")
                  + [(sx * 22.5, sy * 7.5, "comb") for sx in (-1.0, 1.0) for sy in (-1.0, 1.0)],
     },
-    "turrets": [("S", sx * 55.0, TOP + 0.3, -52.0) for sx in (1.0, -1.0)]
+    "turrets": [("S", sx * 45.0, TOP + 0.3, -52.0) for sx in (1.0, -1.0)]
                + [common.quay_turret(quay, below=True) for quay in QUAYS],
     "projectors": (
         # Bow, beside the gate.
-        [(sx * 54.5, 0.0, GATE_FACE + 0.4, (0, 0, -1)) for sx in (1.0, -1.0)]
+        [(sx * 53.2, 0.0, GATE_FACE + 0.4, (0, 0, -1)) for sx in (1.0, -1.0)]
         # Flanks in front of the quays and the quay tips.
         + [(sx * (FLANK + 0.2), 0.0, -45.0, (int(sx), 0, 0)) for sx in (1.0, -1.0)]
         + [(q["x1"] + common.quay_sign(q) * 0.2, 0.0, q["z"] - 7.0, (int(common.quay_sign(q)), 0, 0))
            for q in QUAYS]
         # On the clean room plates and on the keel spine.
-        + [(sx * 54.0, PLATE_TOP + 0.2, -28.0, (0, 1, 0)) for sx in (1.0, -1.0)]
+        + [(sx * 43.5, PLATE_TOP + 0.2, -28.0, (0, 1, 0)) for sx in (1.0, -1.0)]
         + [(0.0, PLATE_TOP + 0.2, 26.0, (0, 1, 0))]
         # Under the board beside the fins and on the test head between them.
-        + [(sx * 61.0, -TOP - 0.2, -20.0, (0, -1, 0)) for sx in (1.0, -1.0)]
+        + [(sx * 48.5, -TOP - 0.2, -20.0, (0, -1, 0)) for sx in (1.0, -1.0)]
         + [(0.0, HEAD_LOW - 0.2, HEAD_Z, (0, -1, 0))]
         # Stern, beside the fork.
         + [(sx * 41.0, 0.0, STERN_Z + 0.2, (0, 0, 1)) for sx in (1.0, -1.0)]
@@ -267,10 +266,11 @@ def board(s):
 
 
 def bow(s):
-    """Brow above and below the gate."""
+    """Brow above and chin below the gate."""
     front = GATE_FACE + 0.58
     for sy in (-1.0, 1.0):
-        if s.lod != "LOD2":
+        # Above, the header of the gate block covers the face.
+        if sy < 0 and s.lod != "LOD2":
             for x in (-31.0, -15.0, 15.0, 31.0):
                 common.decal(s, "GateSlit", (x, sy * 11.5, front), (10.0, 0.7, 0.0), (0, 0, -1), "window")
         # Two chevrons on the sloping brow.
@@ -284,14 +284,14 @@ def bow(s):
 def quay_roots(s):
     """Fairings that carry the two wings out of the flanks."""
     for sx in (-1.0, 1.0):
-        near = [(sx * 62.0, -9.0, -44.0), (sx * 62.0, 9.0, -44.0), (sx * 62.0, 9.0, 9.6), (sx * 62.0, -9.0, 9.6)]
-        far = [(sx * 76.0, -4.6, -37.0), (sx * 76.0, 4.6, -37.0), (sx * 76.0, 4.6, 9.6), (sx * 76.0, -4.6, 9.6)]
+        near = [(sx * (FLANK - 4.0), -9.0, -44.0), (sx * (FLANK - 4.0), 9.0, -44.0), (sx * (FLANK - 4.0), 9.0, 9.6), (sx * (FLANK - 4.0), -9.0, 9.6)]
+        far = [(sx * (FLANK + 4.0), -4.6, -37.0), (sx * (FLANK + 4.0), 4.6, -37.0), (sx * (FLANK + 4.0), 4.6, 9.6), (sx * (FLANK + 4.0), -4.6, 9.6)]
         prism(s, "QuayRoot", near, far, "second")
         if s.lod == "LOD2":
             continue
-        x0, x1 = sorted((sx * 73.0, sx * 76.8))
+        x0, x1 = sorted((sx * (FLANK + 1.0), sx * (FLANK + 4.8)))
         s.box("RootCollar", ((x0 + x1) / 2.0, 0.0, -13.9), (x1 - x0, 10.0, 46.8), "accent")
-        common.decal(s, "RootLamp", (sx * 68.0, 0.0, 9.62), (7.0, 1.0, 0.0), (0, 0, 1), "engine")
+        common.decal(s, "RootLamp", (sx * (FLANK + 2.0), 0.0, 9.62), (3.0, 1.0, 0.0), (0, 0, 1), "engine")
 
 
 def die(s):
@@ -367,21 +367,21 @@ def trace(s, points, width=0.8):
 def traces(s):
     if s.lod == "LOD2":
         for sx in (-1.0, 1.0):
-            trace(s, [(sx * 40.0, -40.0), (sx * 40.0, 8.0)], 2.0)
+            trace(s, [(sx * 37.0, -40.0), (sx * 37.0, 8.0)], 2.0)
         return
     via = s.lod == "LOD0"
     for sx in (-1.0, 1.0):
         for z, step in ((-31.0, -5.0), (-22.4, -4.0), (-13.8, 4.0), (-5.2, 5.0)):
-            points = [(sx * 35.2, z), (sx * 37.5, z), (sx * (37.5 + abs(step)), z + step), (sx * 46.0, z + step)]
+            points = [(sx * 35.2, z), (sx * 36.0, z), (sx * (36.0 + abs(step)), z + step), (sx * 42.0, z + step)]
             trace(s, points)
             if via:
-                flat(s, "Via", sx * 37.5, TOP + 0.06, z, 1.5, 1.5, "clean")
+                flat(s, "Via", sx * 36.0, TOP + 0.06, z, 1.5, 1.5, "clean")
         # From the rear pins out to the capacitors.
         trace(s, [(sx * 17.2, 14.0), (sx * 17.2, 16.0), (sx * 25.2, 24.0), (sx * 28.0, 26.5)])
         trace(s, [(sx * 12.9, 14.0), (sx * 12.9, 17.2), (sx * 4.0, 17.2), (sx * 4.0, 19.0)])
-        trace(s, [(sx * 28.0, 30.0), (sx * 40.0, 24.0), (sx * 52.0, 16.0), (sx * 57.0, 10.0)])
+        trace(s, [(sx * 28.0, 30.0), (sx * 36.0, 24.0), (sx * 43.5, 17.0), (sx * 48.5, 11.0)])
         # Along the front plates.
-        trace(s, [(sx * 46.0, -59.0), (sx * 46.0, -48.0), (sx * 40.0, -43.5), (sx * 34.0, -43.5)])
+        trace(s, [(sx * 45.0, -52.0), (sx * 45.0, -46.0), (sx * 40.0, -43.5), (sx * 34.0, -43.5)])
 
 
 def plates(s):
@@ -478,7 +478,7 @@ def cooler(s):
         s.cyl("Header", (0.0, -16.4, z), 2.9, 2.0 * half, "dark", axis="X", segments=10)
         if s.lod == "LOD2":
             continue
-        for x in (-half + 1.2, -23.2, 23.2, half - 1.2):
+        for x in (-half + 1.2, -26.0, 26.0, half - 1.2):
             s.cyl("Coupling", (x, -16.4, z), 3.4, 2.0, "accent", axis="X", segments=10)
     s.loft("Spine", [(-56.0, 2.5, -19.0, -TOP + 0.5, 1.0), (-49.0, 5.0, SPINE_LOW, -TOP + 0.5, 2.2),
                      (25.0, 5.0, SPINE_LOW, -TOP + 0.5, 2.2), (32.0, 2.5, -19.0, -TOP + 0.5, 1.0)], "hull")
@@ -488,7 +488,7 @@ def cooler(s):
         for z0 in (-40.0, -18.0, 16.0):
             common.decal(s, "PumpGlow", (sx * 5.02, -19.4, z0), (0.0, 1.2, 8.0), (sx, 0, 0), "engine")
         # Accent lines on the keel outside the fins.
-        patch(s, "KeelLine", deck(-1.0), -46.0, 12.0, 0.5 + sx * 0.485, 0.5 + sx * 0.495, 0.05, "accent")
+        patch(s, "KeelLine", deck(-1.0), -46.0, 12.0, 0.5 + sx * 0.475, 0.5 + sx * 0.485, 0.05, "accent")
 
 
 def airlock(s):
@@ -523,7 +523,7 @@ def stern(s):
     z = STERN_Z + 0.02
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
-            common.decal(s, "SternSlit", (sx * 38.0, sy * 9.0, z), (9.0, 0.8, 0.0), (0, 0, 1), "window")
+            common.decal(s, "SternSlit", (sx * 37.0, sy * 9.0, z), (9.0, 0.8, 0.0), (0, 0, 1), "window")
         common.decal(s, "SternPanel", (sx * 36.0, 0.0, z), (3.4, 9.0, 0.0), (0, 0, 1), "dark")
 
 

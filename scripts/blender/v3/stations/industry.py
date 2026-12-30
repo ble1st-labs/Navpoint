@@ -1,34 +1,35 @@
 """Industriewerk (F, docs/station-design.md §11 and §12): one ribbed hall hull
-with the Schlund in its bow.  Four saw-toothed works halls ride on its back, the
-rightmost one seen from behind being the weapon hall with its test gun behind
-it, the intake silos sunk into the other aft corner.  The old ammunition bunker
+with the Schlund in its bow.  Two saw-toothed works halls ride on its back, the
+right one seen from behind being the weapon hall with its test gun behind it,
+the intake silos sunk into the back behind the other.  The old ammunition bunker
 became the stern: the Portallager, a freight fork under a yellow gantry crane."""
 from stations import common
 
 ACCENT = "#7B5EA7"
 
 FACE = -70.0              # front face of the gate
-FLANK = 74.5              # half width of the hull aft
-RIB = 76.0                # ribs and quay roots end here; nothing reaches further behind a quay
+FLANK = 55.0              # half width of the hull aft
+RIB = 56.5                # the quay roots end here (the ribs just short of it); nothing reaches further behind a quay
 TOP, KEEL = 22.0, -52.0
 STERN = 40.0              # aft face: the back of the freight cells
 FIELD = (0.0, -34.0, STERN + common.CELL_DEPTH)
-RAIL_X, RAIL_Y, RAIL_END = 66.0, -11.0, 132.0
+RAIL_X, RAIL_Y, RAIL_END = 52.0, -11.0, 132.0
 BRIDGE = FIELD[2] + 60.0  # gantry bridge
 KEEL_LOW = KEEL - 7.0     # underside of the ventral keel
 # (z, half width, bottom, top, chamfer) of the hull.
-SECTIONS = ((FACE + 0.5, 56.0, -17.0, 19.0, 7.0), (-46.0, 70.0, -31.0, TOP, 10.0),
+SECTIONS = ((FACE + 0.5, 52.5, -17.0, 19.0, 5.0), (-46.0, FLANK, -31.0, TOP, 10.0),
             (-6.0, FLANK, KEEL, TOP, 10.0), (STERN, FLANK, KEEL, TOP, 10.0))
-HALLS = (-48.0, -16.0, 16.0, 48.0)
-HALL_HALF = 13.5          # half width of one hall
+HALLS = (-20.0, 20.0)
+HALL_HALF = 17.0          # half width of one hall
 TOOTH = 10.5              # height of a saw tooth above the back
-WEAPON_HALL = 48.0
+WEAPON_HALL = 20.0
 TEETH = ((-42.0, -29.0), (-29.0, -16.0), (-16.0, -3.0))
 RIBS = (-46.0, -26.0, -6.0, 15.0, 37.0)
 SILOS = (4.0, 18.0, 32.0)
+SILO_X, MANIFOLD_X = -23.0, -11.0
 
-QUAYS = [{"x0": RIB, "x1": 284.0, "y": 0.0, "z": 0.0},
-         {"x0": -RIB, "x1": -284.0, "y": 0.0, "z": 0.0}]
+QUAYS = [{"x0": RIB, "x1": RIB + 208.0, "y": 0.0, "z": 0.0},
+         {"x0": -RIB, "x1": -RIB - 208.0, "y": 0.0, "z": 0.0}]
 
 
 def _both(low, high):
@@ -50,14 +51,14 @@ LAYOUT = {
     "turrets": [("M", 0.0, 25.3, -53.0), ("M", 0.0, KEEL_LOW - 0.3, 8.0),
                 common.quay_turret(QUAYS[0], "S", below=False), common.quay_turret(QUAYS[1], "S", below=False),
                 common.quay_turret(QUAYS[0], "S", below=True), common.quay_turret(QUAYS[1], "S", below=True),
-                ("S", 32.0, TOP + 0.3, 30.0), ("S", -32.0, KEEL - 0.3, 30.0)],
+                ("S", 36.0, TOP + 0.3, 30.0), ("S", -32.0, KEEL - 0.3, 30.0)],
     "projectors": _mirrored([
         (36.0, 14.4, FACE + 0.3, (0, 0, -1)),            # bow, above the gate
         (36.0, -13.6, FACE + 0.3, (0, 0, -1)),           # and below it
         (FLANK + 0.2, 6.0, 26.0, (1, 0, 0)),             # flanks, towards the quays
         (FLANK + 0.2, -30.0, 4.0, (1, 0, 0)),
-        (20.0, TOP + 0.2, 26.0, (0, 1, 0)),              # back
-        (44.0, KEEL - 0.2, 6.0, (0, -1, 0)),             # belly
+        (36.0, TOP + 0.2, 14.0, (0, 1, 0)),              # back
+        (38.0, KEEL - 0.2, -4.0, (0, -1, 0)),            # belly
         (40.0, 6.0, STERN + 0.2, (0, 0, 1)),             # stern, above the cells
         (QUAYS[0]["x1"] + 0.2, 0.0, -8.0, (1, 0, 0)),    # quay tips
         (9.0, RAIL_Y, BRIDGE - 2.2, (0, 0, -1)),         # gantry bridge, into the cells
@@ -65,25 +66,25 @@ LAYOUT = {
     ]),
     "hull": [
         # Bow, around the gate block, in two steps of the wedge.
-        ((-59.0, 10.0, FACE + 0.5), (59.0, 20.0, -58.0)),
-        ((-59.0, -21.0, FACE + 0.5), (59.0, -10.0, -58.0)),
-        *_both((51.0, -10.0, FACE + 0.5), (59.0, 10.0, -58.0)),
-        ((-66.0, 10.0, -58.0), (66.0, 21.5, -46.0)),
-        ((-66.0, -28.0, -58.0), (66.0, -10.0, -46.0)),
-        *_both((51.0, -10.0, -58.0), (66.0, 10.0, -46.0)),
-        ((-70.5, 10.0, -46.0), (70.5, 22.0, -26.0)),
-        ((-68.0, -39.0, -46.0), (68.0, -10.0, -26.0)),
-        *_both((51.0, -10.0, -46.0), (72.5, 10.0, -26.0)),
+        ((-53.5, 10.0, FACE + 0.5), (53.5, 20.0, -58.0)),
+        ((-53.5, -21.0, FACE + 0.5), (53.5, -10.0, -58.0)),
+        *_both((51.0, -10.0, FACE + 0.5), (53.5, 10.0, -58.0)),
+        ((-54.5, 10.0, -58.0), (54.5, 21.5, -46.0)),
+        ((-54.5, -28.0, -58.0), (54.5, -10.0, -46.0)),
+        *_both((51.0, -10.0, -58.0), (54.5, 10.0, -46.0)),
+        ((-FLANK, 10.0, -46.0), (FLANK, 22.0, -26.0)),
+        ((-53.0, -39.0, -46.0), (53.0, -10.0, -26.0)),
+        *_both((51.0, -10.0, -46.0), (FLANK, 10.0, -26.0)),
         # Waist and stern.
-        ((-73.5, -40.0, -26.0), (73.5, 13.0, -6.0)),
-        ((-63.0, -47.0, -26.0), (63.0, 22.0, -6.0)),
+        ((-FLANK, -40.0, -26.0), (FLANK, 13.0, -6.0)),
+        ((-46.0, -47.0, -26.0), (46.0, 22.0, -6.0)),
         ((-FLANK, -42.0, -6.0), (FLANK, 12.0, STERN)),
-        ((-65.0, KEEL, -6.0), (65.0, TOP, STERN)),
+        ((-47.0, KEEL, -6.0), (47.0, TOP, STERN)),
         # Roof: turret plinth, saw teeth, silos, test stand, belt.
         ((-8.0, 19.0, -61.0), (8.0, 25.0, -45.0)),
         *[((x - HALL_HALF, TOP, -42.0), (x + HALL_HALF, TOP + TOOTH - 1.0, -3.0)) for x in HALLS],
-        ((-55.0, TOP, -3.0), (-41.0, 33.8, 39.0)),
-        ((42.0, TOP, 3.0), (54.0, 33.0, 39.6)),
+        ((SILO_X - 7.0, TOP, -3.0), (MANIFOLD_X + 1.4, 33.8, 39.0)),
+        ((WEAPON_HALL - 6.0, TOP, 3.0), (WEAPON_HALL + 6.0, 33.0, 39.6)),
         ((-5.0, TOP, -3.0), (5.0, 27.6, STERN)),
         ((-5.0, 9.0, STERN), (5.0, 27.0, 48.0)),
         ((-5.0, -9.0, 46.0), (5.0, 9.0, 57.0)),
@@ -154,14 +155,14 @@ def hull(s):
         sections = []
         for at in (z - 1.3, z + 1.3):
             hx, low, high, chamfer = section(at)
-            sections.append((at, hx + 1.5, low - 1.5, high + 1.5, chamfer + 0.7))
+            sections.append((at, hx + 1.4, low - 1.5, high + 1.5, chamfer + 0.7))
         rib = s.loft("Rib", sections, "accent")
         if z < FACE + common.DESIGN_DEPTH + common.GATE_BACK:
             parts.append(rib)
     common.carve_gate(s, LAYOUT, *parts)
     # Fairings the quay wings grow out of.
     for side in (-1.0, 1.0):
-        s.plate("QuayRoot", [(side * 62.0, -60.0), (side * RIB, -48.0), (side * RIB, 0.0), (side * 62.0, 0.0)],
+        s.plate("QuayRoot", [(side * 46.0, -60.0), (side * RIB, -50.0), (side * RIB, 0.0), (side * 46.0, 0.0)],
                 0.0, 9.0, "second")
 
 
@@ -189,11 +190,11 @@ def bow(s):
         common.decal(s, "BowSlit", (side * 46.0, 14.4, z), (7.0, 0.8, 0.0), ahead, "window")
         if s.lod == "LOD0":
             for i in range(3):
-                common.decal(s, "Louvre", (side * 45.0, -12.0 - i * 1.6, z), (9.0, 0.7, 0.0), ahead, "dark")
+                common.decal(s, "Louvre", (side * 44.0, -12.0 - i * 1.6, z), (9.0, 0.7, 0.0), ahead, "dark")
 
 
 def halls(s):
-    """Four works halls: saw teeth, glazed towards the bow."""
+    """Two works halls: saw teeth, glazed towards the bow."""
     ahead, peak = (0, 0, -1), TOP + TOOTH
     for x in HALLS:
         weapons = x == WEAPON_HALL
@@ -202,25 +203,25 @@ def halls(s):
             extrude(s, "Tooth", x - HALL_HALF, x + HALL_HALF,
                     [(z0, TOP - 0.5), (z1, TOP - 0.5), (z1, TOP + 1.2), (z0, peak)], paint)
             if s.lod == "LOD2":
-                common.decal(s, "Skylight", (x, TOP + 6.6, z0 - 0.02), (19.0, 1.8, 0.0), ahead, "window")
+                common.decal(s, "Skylight", (x, TOP + 6.6, z0 - 0.02), (24.0, 1.8, 0.0), ahead, "window")
                 continue
             common.decal(s, "Glazing", (x, TOP + 5.8, z0 - 0.02), (2 * HALL_HALF - 2.0, 7.6, 0.0), ahead, "dark")
-            common.decal(s, "Skylight", (x, TOP + 6.6, z0 - 0.04), (19.0, 1.0, 0.0), ahead, "window")
+            common.decal(s, "Skylight", (x, TOP + 6.6, z0 - 0.04), (24.0, 1.0, 0.0), ahead, "window")
             s.box("Ridge", (x, peak, z0 + 0.6), (2 * HALL_HALF + 0.4, 0.8, 1.6), "second" if weapons else "accent")
 
 
 def silos(s):
     """Intake of the refined goods, sunk halfway into the back."""
     for z in SILOS:
-        s.cyl("Silo", (-48.0, TOP, z), 6.8, 18.0, "hull", axis="Y", segments=12)
-        s.cyl("SiloCap", (-48.0, TOP + 10.4, z), 6.8, 2.8, "second", axis="Y", radius_top=2.6, segments=12)
+        s.cyl("Silo", (SILO_X, TOP, z), 6.8, 18.0, "hull", axis="Y", segments=12)
+        s.cyl("SiloCap", (SILO_X, TOP + 10.4, z), 6.8, 2.8, "second", axis="Y", radius_top=2.6, segments=12)
         if s.lod == "LOD2":
             continue
-        s.cyl("SiloBand", (-48.0, TOP + 5.4, z), 7.05, 2.2, "accent", axis="Y", segments=12)
-        s.between("SiloFeed", (-48.0, TOP + 11.6, z), (-36.0, TOP + 6.0, z), 0.7, "second")
+        s.cyl("SiloBand", (SILO_X, TOP + 5.4, z), 7.05, 2.2, "accent", axis="Y", segments=12)
+        s.between("SiloFeed", (SILO_X, TOP + 11.6, z), (MANIFOLD_X, TOP + 6.0, z), 0.7, "second")
     if s.lod != "LOD2":
-        s.between("Manifold", (-36.0, TOP + 6.0, -3.0), (-36.0, TOP + 6.0, 34.0), 1.3, "second")
-        s.between("ManifoldDrop", (-36.0, TOP + 6.0, 34.0), (-36.0, TOP - 1.0, 37.0), 1.3, "second")
+        s.between("Manifold", (MANIFOLD_X, TOP + 6.0, -3.0), (MANIFOLD_X, TOP + 6.0, 34.0), 1.3, "second")
+        s.between("ManifoldDrop", (MANIFOLD_X, TOP + 6.0, 34.0), (MANIFOLD_X, TOP - 1.0, 37.0), 1.3, "second")
 
 
 def test_stand(s):
@@ -274,13 +275,13 @@ def crane(s):
     for side in (-1.0, 1.0):
         x = side * RAIL_X
         s.box("CraneRail", (x, RAIL_Y, (STERN + RAIL_END) / 2.0), (3.0, 3.0, RAIL_END - STERN), "warn")
-        s.between("CraneStay", (x, TOP - 5.0, STERN), (x, RAIL_Y + 1.0, BRIDGE - 3.0), 0.9, "warn")
+        s.between("CraneStay", (x, TOP - 11.0, STERN), (x, RAIL_Y + 1.0, BRIDGE - 3.0), 0.9, "warn")
         s.box("CraneTruck", (x, RAIL_Y, BRIDGE), (6.0, 3.6, 8.0), "dark")
         if s.lod == "LOD2":
             continue
         s.box("CraneFoot", (x, RAIL_Y, STERN + 2.0), (5.0, 8.0, 4.0), "second")
-        s.box("CraneStayFoot", (x, TOP - 5.0, STERN + 0.8), (4.0, 4.0, 1.6), "dark")
-        s.between("CraneBrace", (x, -24.0, STERN), (x, RAIL_Y - 1.0, STERN + 20.0), 0.9, "second")
+        s.box("CraneStayFoot", (x, TOP - 11.0, STERN + 0.8), (4.0, 4.0, 1.6), "dark")
+        s.between("CraneBrace", (x, -18.0, STERN), (x, RAIL_Y - 1.0, STERN + 20.0), 0.9, "second")
         s.box("CraneStop", (x, RAIL_Y, RAIL_END - 1.0), (4.0, 4.0, 2.0), "dark")
     s.box("CraneBridge", (0.0, RAIL_Y, BRIDGE), (2 * RAIL_X - 6.0, 3.2, 4.0), "warn")
     s.box("Trolley", (-18.0, RAIL_Y + 3.0, BRIDGE), (9.0, 3.0, 6.4), "dark")
@@ -290,7 +291,7 @@ def crane(s):
     s.box("TrolleyLamp", (-18.0, RAIL_Y + 4.8, BRIDGE), (2.0, 0.6, 2.0), "warn")
     if detail:
         for side in (-1, 1):
-            for i in range(5):
+            for i in range(4):
                 common.decal(s, "BridgeMark", (side * (16.0 + i * 9.0), RAIL_Y + 1.62, BRIDGE), (3.0, 0.0, 4.0),
                              (0, 1, 0), "dark")
             for i in range(7):
@@ -302,18 +303,18 @@ def stern(s):
     """Armoured wall behind the cells, the last of the old bunker."""
     aft, z = (0, 0, 1), STERN + 0.02
     if s.lod == "LOD2":
-        common.decal(s, "Armour", (0.0, -34.0, z), (126.0, 33.0, 0.0), aft, "dark")
-        common.decal(s, "ArmourBand", (0.0, -15.6, z), (126.0, 2.4, 0.0), aft, "warn")
+        common.decal(s, "Armour", (0.0, -34.0, z), (92.0, 33.0, 0.0), aft, "dark")
+        common.decal(s, "ArmourBand", (0.0, -15.6, z), (104.0, 2.4, 0.0), aft, "warn")
         return
-    common.decal(s, "Armour", (0.0, -33.5, z), (126.0, 34.0, 0.0), aft, "dark")
-    stripes(s, -63.0, 63.0, -15.0, z + 0.02, 2.6, aft, 28 if s.lod == "LOD0" else 14)
+    common.decal(s, "Armour", (0.0, -33.5, z), (92.0, 34.0, 0.0), aft, "dark")
+    stripes(s, -52.0, 52.0, -15.0, z + 0.02, 2.6, aft, 24 if s.lod == "LOD0" else 12)
     common.decal(s, "SternSlit", (0.0, 15.0, z), (84.0, 0.8, 0.0), aft, "window")
     for side in (-1, 1):
-        common.decal(s, "SternSlit", (side * 52.0, -3.0, z), (14.0, 0.8, 0.0), aft, "window")
+        common.decal(s, "SternSlit", (side * 43.0, -3.0, z), (14.0, 0.8, 0.0), aft, "window")
         common.decal(s, "DoorFrame", (side * 20.0, -5.0, z), (13.0, 15.0, 0.0), aft, "accent")
         common.decal(s, "BlastDoor", (side * 20.0, -5.6, z + 0.02), (10.0, 13.0, 0.0), aft, "dark")
         common.decal(s, "DoorBar", (side * 20.0, -5.6, z + 0.04), (10.0, 1.6, 0.0), aft, "warn")
-        common.decal(s, "SternRib", (side * 66.0, -30.0, z), (2.4, 20.0, 0.0), aft, "accent")
+        common.decal(s, "SternRib", (side * 49.0, -30.0, z), (2.4, 20.0, 0.0), aft, "accent")
 
 
 def flanks(s):
@@ -346,8 +347,8 @@ def keel(s):
     # Cooling ribs and hatches on the belly.
     for side in (-1, 1):
         for i in range(5):
-            s.box("BellyFin", (side * 56.0, KEEL - 0.4, 0.0 + i * 8.0), (12.0, 0.8, 2.0), "dark")
-        common.decal(s, "BellyHatch", (side * 32.0, KEEL - 0.02, 24.0), (10.0, 0.0, 14.0), (0, -1, 0), "dark")
+            s.box("BellyFin", (side * 41.0, KEEL - 0.4, 0.0 + i * 8.0), (8.0, 0.8, 2.0), "dark")
+        common.decal(s, "BellyHatch", (side * 28.0, KEEL - 0.02, 14.0), (10.0, 0.0, 14.0), (0, -1, 0), "dark")
 
 
 def body(s):

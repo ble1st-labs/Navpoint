@@ -110,7 +110,8 @@ fn the_hit_boxes_block_the_line_of_sight() {
     let (low, high) = extent();
     let middle = (body().min + body().max) / 2.0;
     let centre = AT + middle;
-    let (bottom, top) = surfaces_at(middle, 0.0);
+    // Within the margin of `covers` below, so a dome next to the middle counts.
+    let (bottom, top) = surfaces_at(middle, 10.0);
     let above = centre.with_y(AT.y + top + 20.0);
     let below = centre.with_y(AT.y + bottom - 20.0);
     assert!(!line_of_sight(&mut world, HOME_SECTOR, above, below));

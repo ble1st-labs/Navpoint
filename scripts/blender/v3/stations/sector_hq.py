@@ -15,33 +15,35 @@ WHITE, GREY = "#D9DCD6", "#7E8994"
 GATE_FACE = -96.0
 STERN_Z = 46.0                        # the hull ends here, the cells begin
 FACE_Z = STERN_Z + common.CELL_DEPTH  # open face of the cell wall
-QUAY_X, QUAY_TIP_X, QUAY_Y, QUAY_Z = 64.0, 262.0, 28.0, 22.0
+QUAY_X, QUAY_TIP_X, QUAY_Y, QUAY_Z = 57.5, 255.5, 28.0, 22.0
+SHOULDER_X = 34.0                     # inner end of the quay fairings, inside the hull
+BOW_UP, BOW_DOWN = 15.0, -12.0        # scan lines above and below the block of gates
 YARD_Y, YARD_X = -22.0, 35.0          # centre of the field and of a cell block
 BOOM_X = 78.75                        # middle of a boom head
 ARCH_Z = FACE_Z + 48.0
 
 # Gate radar: centre radius of the upright ring, half depth and position.
-RING_R, RING_HALF, RING_DEPTH, RING_Z = 80.0, 3.5, 4.0, -46.0
-POD_Y = 85.0                          # deck of the gun pods at the poles
+RING_R, RING_HALF, RING_DEPTH, RING_Z = 65.0, 3.5, 4.0, -46.0
+POD_Y = RING_R + 5.0                  # deck of the gun pods at the poles
 TOWER_Z, BOWL_Z, KEEL_Z, GUN_Z = -66.0, -17.0, -14.0, 14.0
 
 # (z, half width, keel y, deck y, half deck, half keel, lower chine, upper chine)
 HULL = (
-    (GATE_FACE + 0.6, 54.0, -14.0, 15.0, 47.0, 47.0, -8.0, 9.0),
-    (-72.0, 62.0, -27.0, 27.0, 44.0, 43.0, -9.0, 11.0),
-    (-46.0, 66.0, -37.0, 35.0, 41.0, 39.0, -10.0, 12.0),
-    (-28.0, 66.0, -40.0, 36.0, 40.0, 38.0, -10.0, 12.0),
-    (8.0, 66.0, -40.0, 36.0, 40.0, 38.0, -10.0, 12.0),
-    (QUAY_Z, 63.6, -40.0, 36.0, 40.0, 40.0, -12.0, 11.0),
-    (STERN_Z, 62.0, -39.0, 22.0, 46.0, 56.0, -32.0, 6.0),
+    (GATE_FACE + 0.6, 53.0, -15.0, 18.0, 47.0, 47.0, -8.0, 9.0),
+    (-72.0, 55.0, -27.0, 28.0, 39.0, 39.0, -9.0, 11.0),
+    (-46.0, 56.0, -37.0, 35.0, 37.0, 36.0, -10.0, 12.0),
+    (-28.0, 56.0, -40.0, 36.0, 36.0, 35.0, -10.0, 12.0),
+    (8.0, 56.0, -40.0, 36.0, 36.0, 35.0, -10.0, 12.0),
+    (QUAY_Z, 56.0, -40.0, 36.0, 37.0, 37.0, -12.0, 11.0),
+    (STERN_Z, 57.4, -39.0, 22.0, 44.0, 54.0, -32.0, 6.0),
 )
 
 QUAYS = [{"x0": sx * QUAY_X, "x1": sx * QUAY_TIP_X, "y": QUAY_Y, "z": QUAY_Z} for sx in (1.0, -1.0)]
 # Spokes of the ring: (end on the hull, angle on the ring, root and tip width).
 SPOKES = (
     ((0.0, 34.0), 90.0, 13.0, 8.0), ((0.0, -36.0), 270.0, 13.0, 8.0),
-    ((54.0, 23.0), 33.0, 8.0, 5.0), ((-54.0, 23.0), 147.0, 8.0, 5.0),
-    ((-53.0, -23.0), 213.0, 8.0, 5.0), ((53.0, -23.0), 327.0, 8.0, 5.0),
+    ((45.0, 22.0), 33.0, 8.0, 5.0), ((-45.0, 22.0), 147.0, 8.0, 5.0),
+    ((-45.0, -22.0), 213.0, 8.0, 5.0), ((45.0, -22.0), 327.0, 8.0, 5.0),
 )
 
 
@@ -108,7 +110,7 @@ def radar_boxes():
             boxes.append(span_box((min(xs) - wide, max(xs) + wide), (min(ys) - tall, max(ys) + tall),
                                   (RING_Z - root * 0.6, RING_Z + root * 0.6)))
     # Gun pods at the poles of the ring.
-    boxes += [span_box((-7.0, 7.0), (sign * 80.0, sign * POD_Y), (RING_Z - 6.5, RING_Z + 6.5))
+    boxes += [span_box((-7.0, 7.0), (sign * RING_R, sign * POD_Y), (RING_Z - 6.5, RING_Z + 6.5))
               for sign in (1.0, -1.0)]
     return boxes
 
@@ -117,7 +119,7 @@ HIT_BOXES = (
     hull_slices()
     + radar_boxes()
     # Shoulder fairings of the quays.
-    + [span_box((sx * 48.0, sx * (QUAY_X - 0.1)), (QUAY_Y - 6.5, QUAY_Y + 6.5), (-33.0, QUAY_Z - 0.2))
+    + [span_box((sx * 40.0, sx * (QUAY_X - 0.1)), (QUAY_Y - 6.5, QUAY_Y + 6.5), (-33.0, QUAY_Z - 0.2))
        for sx in (1.0, -1.0)]
     + [
         # Control tower, sensor bowl, keel dome.
@@ -130,7 +132,7 @@ HIT_BOXES = (
         span_box((13.5, 58.0), (-7.0, -2.5), (STERN_Z, STERN_Z + 18.0)),
     ]
     # Yokes of the fork booms.
-    + [span_box((sx * 61.0, sx * 76.0), (-30.0, -14.0), (STERN_Z, STERN_Z + 7.0)) for sx in (1.0, -1.0)]
+    + [span_box((sx * 57.0, sx * 76.0), (-30.0, -14.0), (STERN_Z, STERN_Z + 7.0)) for sx in (1.0, -1.0)]
     # Scanner arch across the fork.
     + [span_box((sx * 76.0, sx * 81.5), (-49.0, 1.6), (ARCH_Z - 2.8, ARCH_Z + 2.8)) for sx in (1.0, -1.0)]
     + [span_box((-76.0, 76.0), y, (ARCH_Z - 2.8, ARCH_Z + 2.8)) for y in ((-1.6, 1.6), (-49.0, -45.0))]
@@ -153,13 +155,14 @@ LAYOUT = {
                + [("S", sx * (BOOM_X + 0.5), YARD_Y - 6.3, FACE_Z + 97.0) for sx in (1.0, -1.0)],
     "projectors": (
         # Bow, above and below the gate.
-        [(sx * 43.0, y, GATE_FACE + 0.4, (0, 0, -1)) for sx in (1, -1) for y in (12.4, -11.6)]
+        [(sx * 43.0, y, GATE_FACE + 0.4, (0, 0, -1)) for sx in (1, -1) for y in (BOW_UP, BOW_DOWN)]
         # Radar ring: sideways, ahead and astern.
         + [(sx * (RING_R + RING_HALF + 0.2), 0.0, RING_Z, (sx, 0, 0)) for sx in (1, -1)]
         + [(sx * (RING_R + 1.0), 0.0, RING_Z - RING_DEPTH - 0.2, (0, 0, -1)) for sx in (1, -1)]
-        + [(sx * 57.3, sy * 57.3, RING_Z + RING_DEPTH + 0.2, (0, 0, 1)) for sx in (1, -1) for sy in (1, -1)]
+        + [(sx * (RING_R + 1.0) * 0.7071, sy * (RING_R + 1.0) * 0.7071, RING_Z + RING_DEPTH + 0.2, (0, 0, 1))
+           for sx in (1, -1) for sy in (1, -1)]
         # Flanks, roof and belly.
-        + [(sx * 66.2, 0.0, -18.0, (sx, 0, 0)) for sx in (1, -1)]
+        + [(sx * (section(-18.0)[0] + 0.2), 0.0, -18.0, (sx, 0, 0)) for sx in (1, -1)]
         + [(sx * 24.0, 36.2, 2.0, (0, 1, 0)) for sx in (1, -1)]
         + [(sx * 24.0, -40.2, 2.0, (0, -1, 0)) for sx in (1, -1)]
         # Stern face above the cells.
@@ -282,7 +285,7 @@ def hull(s):
         face(s, "SternRim", [a[i], a[j], b[j], b[i]], out, "accent")
 
     # Scan lines on the bow face, above and below the gate.
-    for y in (12.4, -11.6):
+    for y in (BOW_UP, BOW_DOWN):
         common.decal(s, "BowScan", (0.0, y, z0 - 0.04), (68.0, 0.8, 0.0), (0, 0, -1), "engine")
         if fine:
             for k in range(-3, 4):
@@ -461,12 +464,13 @@ def radar(s):
             s.box("SpokeNode", (mid[0], mid[1], RING_Z), (3.4, 3.4, root * 0.75), "accent")
 
     for sign in (1.0, -1.0):
-        drum(s, "Pod", 0.0, min(sign * 80.0, sign * POD_Y), max(sign * 80.0, sign * POD_Y), RING_Z, 7.2, "second")
-        drum(s, "PodBand", 0.0, sign * 81.6 - 0.6, sign * 81.6 + 0.6, RING_Z, 7.6, "accent")
+        drum(s, "Pod", 0.0, min(sign * RING_R, sign * POD_Y), max(sign * RING_R, sign * POD_Y), RING_Z, 7.2,
+             "second")
+        drum(s, "PodBand", 0.0, sign * (RING_R + 1.6) - 0.6, sign * (RING_R + 1.6) + 0.6, RING_Z, 7.6, "accent")
         if detail:
             for sx in (-1.0, 1.0):
-                s.between("PodWhip", (sx * 9.0, sign * 83.0, RING_Z), (sx * 9.0, sign * 94.0, RING_Z), 0.35, "dark")
-                s.box("PodLamp", (sx * 9.0, sign * 94.4, RING_Z), (1.0, 1.0, 1.0), "engine")
+                s.between("PodWhip", (sx * 9.0, sign * (POD_Y - 2.0), RING_Z), (sx * 9.0, sign * (POD_Y + 9.0), RING_Z), 0.35, "dark")
+                s.box("PodLamp", (sx * 9.0, sign * (POD_Y + 9.4), RING_Z), (1.0, 1.0, 1.0), "engine")
     if fine:
         # Antenna heads on the outer edge.
         for angle in (22.5, 45.0, 67.5, 112.5, 135.0, 157.5, 202.5, 225.0, 247.5, 292.5, 315.0, 337.5):
@@ -485,11 +489,11 @@ def shoulders(s):
             return [(sx * x, QUAY_Y - half, front), (sx * x, QUAY_Y + half, front),
                     (sx * x, QUAY_Y + half, QUAY_Z - 0.2), (sx * x, QUAY_Y - half, QUAY_Z - 0.2)]
 
-        solid(s, "Shoulder", ring(40.0, 9.5, -44.0), ring(QUAY_X - 0.1, 4.6, -28.0), "second")
+        solid(s, "Shoulder", ring(SHOULDER_X, 7.8, -44.0), ring(QUAY_X - 0.1, 4.6, -28.0), "second")
         s.box("ShoulderBand", (sx * (QUAY_X - 1.6), QUAY_Y, (-29.0 + QUAY_Z - 0.4) / 2.0),
               (2.4, 10.4, QUAY_Z - 0.4 + 29.0), "accent")
         if s.lod != "LOD2":
-            common.decal(s, "ShoulderLamp", (sx * 56.0, QUAY_Y, QUAY_Z - 0.18), (8.0, 1.0, 0.0), (0, 0, 1),
+            common.decal(s, "ShoulderLamp", (sx * (QUAY_X - 7.0), QUAY_Y, QUAY_Z - 0.18), (6.0, 1.0, 0.0), (0, 0, 1),
                          "engine")
 
 
@@ -578,7 +582,7 @@ def yokes(s):
             return [(sx * x, low, STERN_Z), (sx * x, high, STERN_Z), (sx * x, high, STERN_Z + depth),
                     (sx * x, low, STERN_Z + depth)]
 
-        solid(s, "Yoke", ring(58.6, -34.0, -9.0, 7.0), ring(76.3, -28.0, -16.0, 7.0), "second")
+        solid(s, "Yoke", ring(56.7, -34.0, -9.0, 7.0), ring(76.3, -28.0, -16.0, 7.0), "second")
         if s.lod != "LOD2":
             common.decal(s, "YokeStripe", (sx * 68.0, -22.0, STERN_Z + 7.02), (14.0, 2.6, 0.0), (0, 0, 1), "accent")
 

@@ -629,8 +629,7 @@ pub(crate) fn fly_dock(world: &mut World, ship: Entity, delta: f32) -> bool {
             site.phase,
             DockPhase::Assigned | DockPhase::Aligning | DockPhase::Entering | DockPhase::Leaving
         );
-        // Doors no berth uses belong to the pod beam.  The two lanes of a
-        // gate share one door.
+        // Doors no berth uses belong to the pod beam.
         let bays = site.kind.berths();
         for (door, opening) in site.doors.iter_mut().enumerate() {
             if !bays.iter().any(|bay| bay.door == Some(door)) {

@@ -1,7 +1,7 @@
-"""Versorgungsdepot (docs/station-design.md G, §11, §12): eine schlanke Spindel
-mit einem Pfeilbug (Schlund), vier Fluegelkais, einem eingebetteten Ring aus
-sechs Tankkugeln, Zapfleitungen am Hals und dem Tankrechen (16 Zapfzellen) am
-Fächerheck."""
+"""Versorgungsdepot (docs/station-design.md G, §11, §12): eine lange schlanke
+Spindel mit einem Pfeilbug (Schlund), vier Fluegelkais, sechs Tankkugeln
+hintereinander auf der Achse, vier Zapfleitungen ueber die Tanks und dem
+Tankrechen (16 Zapfzellen) am Fächerheck."""
 import math
 
 from stations import common
@@ -9,36 +9,34 @@ from stations import common
 ACCENT = "#2AA6A1"
 
 GATE_Z = -108.0
-QUAY_X0, QUAY_SPAN, QUAY_Y, QUAY_Z = 42.0, 208.0, 32.0, -30.0
-TERMINAL_Z = 142.0
+QUAY_X0, QUAY_SPAN, QUAY_Y, QUAY_Z = 39.0, 208.0, 28.0, -30.0
+TERMINAL_Z = 220.0
 # The hull ends where the cells begin.
 STERN = TERMINAL_Z - common.CELL_DEPTH
-# Tank spheres: centre distance from the axis, radius and station z.
-RING_R, TANK_R, RING_Z = 30.0, 14.8, 22.0
-TANK_ANGLES = (90.0, 30.0, -30.0, -90.0, -150.0, 150.0)
+RAKE_Z = STERN - 6.0
+# Tank spheres on the axis: radius (final size) and station z of each.
+TANK_R = 14.5
+TANK_ZS = tuple(-3.0 + 30.0 * i for i in range(6))
+# Collars between the tanks, which carry the tapping lines.
+COLLAR_ZS = tuple((a + b) / 2 for a, b in zip(TANK_ZS, TANK_ZS[1:]))
 # Ring colour per ware: fuel, water, coolant, energy cells.
 FUEL, WATER, COOLANT, CELLS = "warn", "canopy", "accent", "ore"
 WARES = (FUEL, WATER, COOLANT, CELLS, FUEL, WATER)
+# Tapping lines: distance from the middle planes (final size).
+LINE_OFF = 11.4
 
 # Recess in both flanks between the wing roots: floor x, half height, z span.
-RECESS_X, RECESS_HALF, RECESS_Z = 36.5, 12.0, (-64.0, -40.0)
+RECESS_X, RECESS_HALF, RECESS_Z = 37.0, 12.0, (-64.0, -40.0)
 
 # Octagonal spindle: (z, half width, half height, chamfer).
-SPINDLE = ((GATE_Z + 0.5, 51.6, 14.0, 4.0), (-94.0, 51.6, 22.0, 8.0), (-70.0, 46.0, 38.0, 10.0),
-           (-38.0, 46.0, 38.0, 10.0), (QUAY_Z, 41.5, 34.0, 10.0), (-12.0, 20.0, 20.0, 8.0),
-           (-2.0, 20.0, 20.0, 8.0), (6.0, 26.0, 26.0, 11.0), (39.0, 26.0, 26.0, 11.0),
-           (52.0, 14.0, 14.0, 6.0), (84.0, 13.0, 13.0, 5.5),
-           (103.0, 28.0, 12.0, 5.0), (110.0, 39.5, 16.0, 5.0))
+SPINDLE = ((GATE_Z + 0.5, 51.6, 14.0, 4.0), (-94.0, 51.6, 21.0, 8.0), (-70.0, 42.0, 34.0, 7.0),
+           (-38.0, 42.0, 34.0, 7.0), (QUAY_Z, 38.0, 29.0, 10.0), (-18.0, 9.0, 7.2, 3.5),
+           (165.0, 9.0, 7.2, 3.5), (178.0, 28.0, 12.0, 5.0), (RAKE_Z, 39.5, 16.0, 5.0))
 # The cross beam of the tank rake behind the cells.
-RAKE = ((110.0, 61.0, 16.2, 5.0), (STERN, 61.0, 16.2, 5.0))
+RAKE = ((RAKE_Z, 61.0, 16.2, 5.0), (STERN, 61.0, 16.2, 5.0))
 
 QUAYS = [{"x0": sx * QUAY_X0, "x1": sx * (QUAY_X0 + QUAY_SPAN), "y": sy * QUAY_Y, "z": QUAY_Z}
          for sy in (1.0, -1.0) for sx in (1.0, -1.0)]
-
-
-def tank_centre(angle):
-    a = math.radians(angle)
-    return (round(RING_R * math.cos(a), 2), round(RING_R * math.sin(a), 2), RING_Z)
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -53,29 +51,30 @@ def mirrored(x0, x1, y0, y1, z0, z1):
 
 
 HULL = (
-    # Bow head above and below the gate block, quay block, shoulder, waist.
+    # Bow head above and below the gate block, quay block, shoulder.
     mirrored(-49.0, 49.0, 10.0, 16.0, GATE_Z + 0.5, -101.0)
-    + mirrored(-49.0, 49.0, 10.0, 22.0, -101.0, -90.0)
-    + mirrored(-47.0, 47.0, 10.0, 30.0, -90.0, -78.0)
-    + mirrored(-44.0, 44.0, 10.0, 37.0, -78.0, -64.0)
-    + [box(-45.0, 45.0, -12.0, 12.0, -68.0, RECESS_Z[0])]
-    + mirrored(RECESS_X, 45.0, RECESS_HALF, 37.0, *RECESS_Z)
-    + [box(-RECESS_X, RECESS_X, -37.0, 37.0, *RECESS_Z), box(-45.0, 45.0, -37.0, 37.0, RECESS_Z[1], -37.0),
-       box(-40.0, 40.0, -33.0, 33.0, -37.0, -23.0), box(-29.0, 29.0, -26.0, 26.0, -23.0, -14.0),
-       box(-19.0, 19.0, -19.0, 19.0, -14.0, 3.0), box(-24.0, 24.0, -24.0, 24.0, 3.0, 41.0),
-       box(-18.0, 18.0, -18.0, 18.0, 41.0, 50.0), box(-14.0, 14.0, -16.5, 16.5, 50.0, 88.0),
-       box(-24.0, 24.0, -12.0, 12.0, 88.0, 101.0), box(-36.0, 36.0, -14.0, 14.0, 101.0, 110.0),
-       box(-60.0, 60.0, -16.0, 16.0, 110.0, STERN)]
-    # Tank spheres.
-    + [tuple(tuple(c + d * 12.5 for c in tank_centre(a)) for d in (-1.0, 1.0)) for a in TANK_ANGLES]
+    + mirrored(-48.0, 48.0, 10.0, 21.0, -101.0, -90.0)
+    + mirrored(-44.0, 44.0, 10.0, 28.0, -90.0, -78.0)
+    + mirrored(-41.0, 41.0, 10.0, 33.0, -78.0, -64.0)
+    + [box(-41.0, 41.0, -12.0, 12.0, -68.0, RECESS_Z[0])]
+    + mirrored(RECESS_X, 41.5, RECESS_HALF, 33.0, *RECESS_Z)
+    + [box(-RECESS_X, RECESS_X, -33.0, 33.0, *RECESS_Z), box(-41.5, 41.5, -33.0, 33.0, RECESS_Z[1], -36.0),
+       box(-37.0, 37.0, -30.0, 30.0, -36.0, -30.0), box(-28.0, 28.0, -21.0, 21.0, -30.0, -24.0),
+       box(-16.0, 16.0, -12.0, 12.0, -24.0, -18.0)]
+    # Spine, tank spheres, collars.
+    + [box(-9.0, 9.0, -7.2, 7.2, -18.0, 165.0)]
+    + [box(-12.5, 12.5, -10.0, 10.0, z - 12.5, z + 12.5) for z in TANK_ZS]
+    + [box(-13.0, 13.0, -10.4, 10.4, z - 1.2, z + 1.2) for z in COLLAR_ZS]
+    # Stern flare and rake.
+    + [box(-20.0, 20.0, -10.0, 10.0, 165.0, 178.0), box(-34.0, 34.0, -14.0, 14.0, 178.0, RAKE_Z),
+       box(-60.0, 60.0, -16.0, 16.0, RAKE_Z, STERN)]
     # Dorsal and ventral blister, emitter pods on the bow, wing root fairings.
-    + mirrored(-12.0, 12.0, 37.0, 42.0, -62.0, -40.0)
+    + mirrored(-12.0, 12.0, 33.0, 37.5, -62.0, -40.0)
     + mirrored(36.0, 44.0, 14.5, 20.5, GATE_Z + 3.0, -96.0)
-    + mirrored(QUAY_X0, 68.0, 30.0, 34.0, -75.0, -66.0)
-    # Clamp rings of the neck and tail fins.
-    + [box(-16.0, 16.0, -16.5, 16.5, z, z + 4.0) for z in (60.0, 76.0)]
-    + mirrored(13.0, 30.0, -5.0, 5.0, 80.0, 110.0)
-    + mirrored(30.0, 46.0, -5.0, 5.0, 96.0, 110.0)
+    + mirrored(QUAY_X0, 66.0, QUAY_Y - 2.0, QUAY_Y + 2.0, -75.0, -66.0)
+    # Tail fins.
+    + mirrored(9.0, 30.0, -5.0, 5.0, 164.0, RAKE_Z)
+    + mirrored(30.0, 46.0, -5.0, 5.0, 175.0, RAKE_Z)
 )
 
 LAYOUT = {
@@ -86,11 +85,11 @@ LAYOUT = {
                  "cells": common.cell_grid(0.0, 0.0, 8, 2, "tap"), "emitters": 4},
     "turrets": [common.quay_turret(quay) for quay in QUAYS],
     "projectors": [(sx * 40.0, 17.5, GATE_Z + 2.8, (0, 0, -1)) for sx in (1.0, -1.0)]
-                  + [(0.0, sy * 42.2, -51.0, (0, sy, 0)) for sy in (1, -1)]
+                  + [(0.0, sy * 37.7, -51.0, (0, sy, 0)) for sy in (1, -1)]
                   + [(sx * (RECESS_X + 0.2), 0.0, -52.0, (sx, 0, 0)) for sx in (1, -1)]
                   + [(sx * (QUAY_X0 + QUAY_SPAN + 0.2), sy * QUAY_Y, QUAY_Z - 8.0, (sx, 0, 0))
                      for sy in (1.0, -1.0) for sx in (1, -1)]
-                  + [(sx * 61.2, 0.0, 113.0, (sx, 0, 0)) for sx in (1, -1)],
+                  + [(sx * 61.2, 0.0, STERN - 3.0, (sx, 0, 0)) for sx in (1, -1)],
     "hull": HULL,
 }
 
@@ -137,49 +136,43 @@ def side_slit(s, side, y, z0, z1, height=0.7, paint="window"):
     s.quad("Slit", corners if side > 0 else corners[::-1], paint)
 
 
-def tank(s, angle, ware):
-    """A tank sphere sunk halfway into the spindle, its pole pointing outwards;
-    the dark ring is the socket, the coloured one names the ware."""
-    a = math.radians(angle)
-    centre = tank_centre(angle)
-    out = (math.cos(a), math.sin(a), 0.0)
-    along, across = (0.0, 0.0, 1.0), (math.sin(a), -math.cos(a), 0.0)
+def tank(s, z, ware):
+    """A tank sphere threaded on the spine, with a belt that names the ware.
+    Modelled flatter by FAT_Y, so that it is round in the station; the poles
+    are inside the spine and left out."""
     count = {"LOD0": 16, "LOD1": 10, "LOD2": 6}[s.lod]
-    zones = {"LOD0": (("dark", (-34, -14, 4)), ("hull", (4, 17, 30)), (ware, (30, 46)), ("hull", (46, 61, 75, 90))),
-             "LOD1": (("dark", (-34, 4)), ("hull", (4, 30)), (ware, (30, 50)), ("hull", (50, 70, 90))),
-             "LOD2": (("hull", (-34, 22)), (ware, (22, 50)), ("hull", (50, 90)))}[s.lod]
+    zones = {"LOD0": (("dark", (-54, -40)), ("hull", (-40, -27, -13)), (ware, (-13, 0, 13)),
+                      ("hull", (13, 27, 40)), ("dark", (40, 54))),
+             "LOD1": (("dark", (-54, -36)), ("hull", (-36, -14)), (ware, (-14, 14)), ("hull", (14, 36)),
+                      ("dark", (36, 54))),
+             "LOD2": (("hull", (-52, -17)), (ware, (-17, 17)), ("hull", (17, 52)))}[s.lod]
 
-    def point(lat, step):
+    def point(lat, step, grow=1.0):
         lon = 2.0 * math.pi * step / count
-        flat, high = TANK_R * math.cos(math.radians(lat)), TANK_R * math.sin(math.radians(lat))
-        return tuple(centre[i] + flat * (math.cos(lon) * along[i] + math.sin(lon) * across[i]) + high * out[i]
-                     for i in range(3))
+        flat, along = TANK_R * math.cos(math.radians(lat)), TANK_R * math.sin(math.radians(lat))
+        return (flat * grow * math.cos(lon), flat * grow * math.sin(lon) / common.FAT_Y, z + along * grow)
 
     for paint, lats in zones:
-        rings = [lat for lat in lats if lat < 90]
-        vertices = [point(lat, step) for lat in rings for step in range(count)]
+        vertices = [point(lat, step) for lat in lats for step in range(count)]
         faces = []
-        for row in range(len(rings) - 1):
+        for row in range(len(lats) - 1):
             for step in range(count):
                 low, nxt = row * count, (step + 1) % count
                 faces.append((low + step, low + nxt, low + count + nxt, low + count + step))
-        if lats[-1] >= 90:
-            pole = len(vertices)
-            vertices.append(tuple(c + TANK_R * o for c, o in zip(centre, out)))
-            low = (len(rings) - 1) * count
-            faces += [(low + step, low + (step + 1) % count, pole) for step in range(count)]
         s.mesh("Tank", vertices, faces, paint)
     if s.lod == "LOD2":
         return
-    cap = tuple(c + o * (TANK_R + 0.2) for c, o in zip(centre, out))
-    s.cyl("TankValve", cap, 3.4, 1.0, "second", axis=out, segments=8)
+    # Valves on top and below.
+    for up in (1, -1):
+        high = up * (TANK_R + 0.2) / common.FAT_Y
+        s.cyl("TankValve", (0.0, high, z), 3.4, 0.8, "second", axis="Y", segments=8)
+        if s.lod == "LOD0":
+            s.cyl("TankCap", (0.0, high + up * 0.7, z), 1.5, 0.8, ware, axis="Y", segments=8)
     if s.lod == "LOD0":
-        s.cyl("TankCap", tuple(c + o * 1.0 for c, o in zip(cap, out)), 1.5, 1.1, ware, axis=out, segments=8)
-        # Two inspection ribs over the pole.
-        for turn in (0, count // 4, count // 2, 3 * count // 4):
-            for low, high in ((46, 61), (61, 75)):
-                lift = lambda p: tuple(c + (v - c) * 1.012 for c, v in zip(centre, p))
-                s.between("TankRib", lift(point(low, turn)), lift(point(high, turn)), 0.35, "second")
+        # Inspection ribs along the flanks.
+        for turn in (0, count // 2):
+            for low, high in ((-40, -27), (-27, -13), (13, 27), (27, 40)):
+                s.between("TankRib", point(low, turn, 1.012), point(high, turn, 1.012), 0.35, "second")
 
 
 def body(s):
@@ -192,42 +185,38 @@ def body(s):
         common.carve(s, [hull], cutter)
     loft(s, "Rake", RAKE, "second")
 
-    for angle, ware in zip(TANK_ANGLES, WARES):
-        tank(s, angle, ware)
-    # Clamp rings framing the tank ring.
-    band(s, RING_Z - 17.0, RING_Z - 14.0, 0.9, "accent")
-    band(s, RING_Z + 14.0, RING_Z + 17.0, 0.9, "accent")
+    for z, ware in zip(TANK_ZS, WARES):
+        tank(s, z, ware)
 
     # Dorsal and ventral blister carrying the emitters.
     for up in (1, -1):
-        s.loft("Blister", [(z, hx, min(up * 37.0, up * top), max(up * 37.0, up * top), 1.6)
-                           for z, hx, top in ((-64.0, 9.0, 38.6), (-58.0, 13.0, 42.0), (-44.0, 13.0, 42.0),
-                                              (-36.0, 9.0, 38.6))], "dark")
+        s.loft("Blister", [(z, hx, min(up * 32.0, up * top), max(up * 32.0, up * top), 1.6)
+                           for z, hx, top in ((-64.0, 9.0, 34.6), (-58.0, 13.0, 37.5), (-44.0, 13.0, 37.5),
+                                              (-36.0, 9.0, 34.6))], "dark")
 
     # Emitter pods on the bow and the fairings in front of the wing roots.
     for sx in (1.0, -1.0):
         for sy in (1.0, -1.0):
             s.loft("BowPod", [(z, 4.0, min(sy * low, sy * high), max(sy * low, sy * high), 1.5, sx * 40.0)
                               for z, low, high in ((GATE_Z + 3.0, 14.5, 20.5), (-93.0, 15.0, 21.0))], "dark")
-            s.plate("RootFairing", [(sx * 40.0, -80.0), (sx * 92.0, -68.2), (sx * 92.0, -66.0),
-                                    (sx * 40.0, -66.0)], sy * QUAY_Y, 4.0, "accent")
+            s.plate("RootFairing", [(sx * 38.0, -80.0), (sx * 90.0, -68.2), (sx * 90.0, -66.0),
+                                    (sx * 38.0, -66.0)], sy * QUAY_Y, 4.0, "accent")
         # Delta tail fins carrying the rake.
-        s.plate("TailFin", [(sx * 11.0, 62.0), (sx * 60.5, 110.0), (sx * 11.0, 110.0)], 0.0, 10.0, "dark")
+        s.plate("TailFin", [(sx * 8.0, 158.0), (sx * 60.5, RAKE_Z), (sx * 8.0, RAKE_Z)], 0.0, 10.0, "dark")
 
-    # Tapping lines from the tank ring down the neck to the rake, one per ware.
-    lines = ((7.0, 1, FUEL), (-7.0, 1, WATER), (7.0, -1, COOLANT), (-7.0, -1, CELLS))
+    # Tapping lines from the quay block over all tanks to the rake, one per ware.
+    lines = ((1, 1, FUEL), (-1, 1, WATER), (1, -1, COOLANT), (-1, -1, CELLS))
+    for side, up, ware in lines:
+        x, y = side * LINE_OFF, up * LINE_OFF / common.FAT_Y
+        if fine:
+            s.between("TapLine", (x, y, -34.0), (x, y, 182.0), 1.4, ware)
+        else:
+            s.box("TapLines", (x, y, 74.0), (2.4, 2.0, 216.0), ware)
+    # Collars between the tanks, which carry the lines.
     if fine:
-        for x, up, ware in lines:
-            route = [(x, up * 26.6, 38.0), (x, up * 27.2, 41.0), (x, up * 15.6, 54.0), (x, up * 15.0, 84.0),
-                     (x, up * 14.4, 108.0)]
-            for a, b in zip(route, route[1:]):
-                s.between("TapLine", a, b, 1.5, ware)
-        for z in (60.0, 76.0):
-            band(s, z, z + 4.0, 3.4, "dark")
-            band(s, z + 1.4, z + 2.6, 3.7, "accent")
-    else:
-        for up, ware in ((1, FUEL), (-1, CELLS)):
-            s.box("TapLines", (0.0, up * 14.4, 77.0), (15.0, 2.0, 54.0), ware)
+        for z in COLLAR_ZS:
+            loft(s, "Collar", ((z - 1.2, 13.0, 10.4, 4.0), (z + 1.2, 13.0, 10.4, 4.0)), "dark")
+            loft(s, "CollarRim", ((z - 0.5, 13.4, 10.72, 4.1), (z + 0.5, 13.4, 10.72, 4.1)), "accent")
 
     # Accent spine along bow and quay block, a few light slits in bands.
     for up in (1, -1):
@@ -236,7 +225,7 @@ def body(s):
             if fine:
                 top_patch(s, "Spine", x, 2.2, -92.0, -71.0, "accent", up)
         for x in (-46.0, -30.0, 30.0, 46.0) if fine else (-38.0, 38.0):
-            common.decal(s, "RakeSlit", (x, up * (RAKE[0][2] + 0.06), 111.4), (9.0, 0.0, 1.0), (0, up, 0), "window")
+            common.decal(s, "RakeSlit", (x, up * (RAKE[0][2] + 0.06), STERN - 4.6), (9.0, 0.0, 1.0), (0, up, 0), "window")
     for side in (-1, 1):
         for y in (-18.0, 18.0):
             if fine:
@@ -282,26 +271,23 @@ def body(s):
         # Pump hatches beside the blisters and vents on the shoulder.
         for x in (-29.0, 29.0):
             for z in (-60.0, -47.0):
-                s.cyl("Hatch", (x, up * 38.2, z), 3.6, 0.7, "dark", axis="Y", segments=8)
-                s.cyl("HatchCap", (x, up * 38.7, z), 2.0, 0.6, "accent", axis="Y", segments=8)
+                s.cyl("Hatch", (x, up * 34.2, z), 3.6, 0.7, "dark", axis="Y", segments=8)
+                s.cyl("HatchCap", (x, up * 34.7, z), 2.0, 0.6, "accent", axis="Y", segments=8)
         for x in (-6.0, 0.0, 6.0):
             top_patch(s, "Vent", x, 3.2, -34.0, -31.0, "dark", up)
         for x in (-7.0, 7.0):
             for z in (-59.0, -55.0, -47.0, -43.0):
-                s.box("BlisterRib", (x, up * 42.1, z), (6.0, 0.4, 1.4), "second")
-        for x, _, _ in lines:
-            for z in (57.0, 68.0, 72.0, 90.0, 98.0):
-                s.box("LineClamp", (x, up * 14.6, z), (4.2, 3.6, 1.2), "dark")
+                s.box("BlisterRib", (x, up * 37.6, z), (6.0, 0.4, 1.4), "second")
         for x in (-52.0, -40.0, -18.0, 0.0, 18.0, 40.0, 52.0):
-            s.box("RakeRib", (x, up * 16.4, 113.0), (1.0, 0.6, 5.6), "dark")
+            s.box("RakeRib", (x, up * 16.4, STERN - 3.0), (1.0, 0.6, 5.6), "dark")
         for x in (-22.0, -10.0, 10.0, 22.0):
             top_patch(s, "BrowSlit", x, 8.0, -100.4, -99.2, "window", up)
     for side in (-1, 1):
         for z in (-92.0, -84.0, -76.0):
             side_slit(s, side, 0.0, z, z + 4.0, 3.0, "dark")
-        common.decal(s, "RakeEnd", (side * 61.02, 0.0, 113.0), (0.0, 18.0, 2.0), (side, 0, 0), "warn")
+        common.decal(s, "RakeEnd", (side * 61.02, 0.0, STERN - 3.0), (0.0, 18.0, 2.0), (side, 0, 0), "warn")
         for y in (-8.0, 8.0):
-            s.between("FinRail", (side * 20.0, y * 0.66, 72.0), (side * 56.0, y * 0.66, 107.0), 0.6, "second")
+            s.between("FinRail", (side * 22.0, y * 0.66, 170.0), (side * 52.0, y * 0.66, 186.0), 0.6, "second")
         # Antenna masts at the rake ends.
-        s.between("Mast", (side * 55.0, 16.0, 112.0), (side * 55.0, 29.0, 115.0), 0.45)
-        s.box("MastLamp", (side * 55.0, 29.4, 115.1), (1.0, 1.0, 1.0), "engine")
+        s.between("Mast", (side * 55.0, 16.0, STERN - 4.0), (side * 55.0, 29.0, STERN - 1.0), 0.45)
+        s.box("MastLamp", (side * 55.0, 29.4, STERN - 0.9), (1.0, 1.0, 1.0), "engine")

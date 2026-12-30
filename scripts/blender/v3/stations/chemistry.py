@@ -1,7 +1,7 @@
 """Chemiewerk (chemistry): an octagonal process hull with the Schlund in its
-bow.  Six reactor spheres sit half sunk in two columns on its back, one great
-reactor under the keel; between the spheres the distillation column carries the
-upper heavy turret.  One Fluegelkai to starboard, two to port, and at the stern
+bow.  Six reactor domes sit half sunk in one row along its back, one great
+reactor under the keel; in the middle of the row the distillation column carries
+the upper heavy turret.  One Fluegelkai to starboard, two to port, and at the stern
 the Zapfgalerie: tap cells and cold cells with a spherical tank between them
 (docs/station-design.md §11, §12)."""
 import math
@@ -15,27 +15,52 @@ STERN = 30.0                          # the hull ends here, the cells begin
 FACE_Z = STERN + common.CELL_DEPTH    # open face of the cell wall
 TERMINAL_Y = -36.0
 QUAY_Z = -16.0
-ROOT_X = 84.0                         # the wings start outboard of the fork booms
+# The wings start just outboard of the terminal field; to port they stand clear
+# of the fork boom, which lies in the berth of the lower wing.
+ROOT_X, PORT_ROOT_X = 76.0, 82.0
 
 # (z, half width, bottom, top, chamfer) of the hull, bow to stern.
 HULL = (
-    (FACE + 0.6, 53.0, -17.0, 17.0, 7.0),
-    (-118.0, 55.0, -26.0, 26.0, 11.5),
-    (-104.0, 56.0, -30.0, 30.0, 16.0),
-    (-14.0, 56.0, -30.0, 30.0, 16.0),
-    (8.0, 56.0, -55.0, 30.0, 16.0),
-    (STERN, 52.0, -55.0, 22.0, 14.0),
+    (FACE + 0.6, 52.0, -17.0, 17.0, 7.0),
+    (-118.0, 53.0, -26.0, 26.0, 11.5),
+    (-104.0, 53.0, -30.0, 30.0, 16.0),
+    (-14.0, 53.0, -30.0, 30.0, 16.0),
+    (8.0, 53.0, -55.0, 30.0, 16.0),
+    (STERN, 50.0, -55.0, 22.0, 14.0),
 )
 
 QUAYS = [
-    {"x0": ROOT_X, "x1": 300.0, "y": 0.0, "z": QUAY_Z, "chord": 52.0},    # main quay, starboard
-    {"x0": -ROOT_X, "x1": -264.0, "y": 32.0, "z": QUAY_Z},
-    {"x0": -ROOT_X, "x1": -284.0, "y": -30.0, "z": QUAY_Z},
+    {"x0": ROOT_X, "x1": 292.0, "y": 0.0, "z": QUAY_Z, "chord": 52.0},    # main quay, starboard
+    {"x0": -PORT_ROOT_X, "x1": -262.0, "y": 32.0, "z": QUAY_Z},
+    {"x0": -PORT_ROOT_X, "x1": -282.0, "y": -30.0, "z": QUAY_Z},
 ]
 
-SPHERE_R, SPHERE_X, DECK_Y = 21.0, 24.0, 30.0
-SPHERE_Z = (-86.0, -43.0, 0.0)
-SPHERES = [(sx * SPHERE_X, DECK_Y, z) for z in SPHERE_Z for sx in (-1.0, 1.0)]
+
+
+def design_z(z):
+    """The design z which `common.fatten` moves to the final `z`: the gate
+    section is stretched, what is spaced evenly there is squeezed here."""
+    if z >= FACE + common.DESIGN_DEPTH:
+        return z
+    stretch = 1.0 + common.GATE_EXTRA / common.DESIGN_DEPTH
+    return FACE + (z - (FACE - common.GATE_EXTRA)) / stretch
+
+
+def on_deck(point):
+    """(x, y, final z) -> design point."""
+    return (point[0], point[1], design_z(point[2]))
+
+
+SPHERE_R, DECK_Y = 13.0, 30.0
+# Final z of the domes, bow to stern; the column stands between the third and the
+# fourth.  In the gate section the body is stretched, hence `design_z`.
+SPHERE_Z = (-130.0, -102.8, -75.6, -38.4, -11.2, 16.0)
+SPHERES = [(0.0, DECK_Y, z) for z in SPHERE_Z]
+# Domes with a flat cap: guns on the outer two, emitters on the next two.
+CROWNED = (0, 1, 4, 5)
+# Product lines on the back, to port and starboard of the row.
+LINE_X = 19.0
+LINE = ((29.6, -130.0), (31.6, -116.6), (31.6, 8.0), (28.6, 16.0))     # (y, final z)
 BELLY, BELLY_R = (0.0, -30.0, -48.0), 30.0
 TANK, TANK_R = (0.0, TERMINAL_Y, STERN), 15.0
 # Two smaller vessels in the stern face above the fork.
@@ -43,9 +68,9 @@ AFT = [(sx * 22.0, 0.0, STERN) for sx in (-1.0, 1.0)]
 AFT_R = 11.0
 # (x, y, z from, z to) of the lying tanks, half sunk into the flanks.
 TANK_RUNS = [(sx * x, y, z0, z1) for sx in (-1.0, 1.0)
-             for x, y, z0, z1 in ((47.0, -23.0, -103.0, -72.0), (54.5, -27.0, -12.0, 27.0))]
+             for x, y, z0, z1 in ((45.5, -23.0, -103.0, -72.0), (45.5, -23.0, -12.0, 27.0))]
 RUN_R = 8.0
-COLUMN_Z, COLUMN_TOP = -21.5, 57.0
+COLUMN_Z, COLUMN_TOP = -57.0, 52.0
 CROWN = DECK_Y + SPHERE_R
 EMBLEM_Z = -92.0
 
@@ -93,9 +118,15 @@ def ball_boxes(centre, radius, axis=1, sign=1.0):
     return boxes
 
 
+def dome_boxes(centre):
+    """`ball_boxes` of a dome of the back, whose z is final."""
+    return [((low[0], low[1], round(design_z(low[2]), 1)), (high[0], high[1], round(design_z(high[2]), 1)))
+            for low, high in ball_boxes(centre, SPHERE_R)]
+
+
 def root_end(quay, x):
     """(centre y, half height, front z) of a quay root at station |x|."""
-    t = (x - 38.0) / (ROOT_X + 0.6 - 38.0)
+    t = (x - 38.0) / (abs(quay["x0"]) + 0.6 - 38.0)
     y = quay["y"]
     inner, half = y * 0.55, 10.0 if y == 0.0 else 8.0
     return inner + (y - inner) * t, half + (4.3 - half) * t, QUAY_Z - 56.0 + 9.0 * t
@@ -104,7 +135,7 @@ def root_end(quay, x):
 def root_boxes(quay):
     sx = common.quay_sign(quay)
     boxes = []
-    for a, b in ((52.0, 68.0), (68.0, ROOT_X)):
+    for a, b in ((50.0, 63.0), (63.0, abs(quay["x0"]))):
         y, half, front = root_end(quay, (a + b) / 2.0)
         x0, x1 = sorted((sx * a, sx * b))
         boxes.append(((x0, round(y - half, 1), round(front, 1)), (x1, round(y + half, 1), QUAY_Z - 0.4)))
@@ -119,9 +150,10 @@ HIT_BOXES = (
     + octagon_boxes(-14.0, -3.0)
     + octagon_boxes(-3.0, 8.0)
     + octagon_boxes(8.0, STERN)
-    + [box for centre in SPHERES for box in ball_boxes(centre, SPHERE_R)]
+    + [box for centre in SPHERES for box in dome_boxes(centre)]
     # The collars the vessels sit in.
-    + [((x - 17.5, 22.0, z - 17.5), (x + 17.5, DECK_Y, z + 17.5)) for x, _, z in SPHERES]
+    + [((-11.0, 22.0, round(design_z(z - 11.0), 1)), (11.0, DECK_Y, round(design_z(z + 11.0), 1)))
+       for z in SPHERE_Z]
     + ball_boxes(BELLY, BELLY_R, sign=-1.0)
     + ball_boxes(TANK, TANK_R, axis=2)
     + [box for centre in AFT for box in ball_boxes(centre, AFT_R, axis=2)]
@@ -129,12 +161,15 @@ HIT_BOXES = (
     # Product lines under the stern.
     + [((sx * 17.0 - 2.4, -60.0, 6.0), (sx * 17.0 + 2.4, -55.0, 26.0)) for sx in (-1.0, 1.0)]
     + [
-        # Distillation column, spine manifold, caps under the bow sphere guns.
+        # Distillation column.
         ((-5.5, DECK_Y, COLUMN_Z - 5.5), (5.5, COLUMN_TOP, COLUMN_Z + 5.5)),
-        ((-2.2, DECK_Y, -100.0), (2.2, 35.0, 8.0)),
     ]
-    + [((sx * SPHERE_X - 4.5, CROWN - 1.6, SPHERE_Z[0] - 4.5), (sx * SPHERE_X + 4.5, CROWN + 0.6, SPHERE_Z[0] + 4.5))
+    # Product lines on the back.
+    + [((sx * LINE_X - 2.2, DECK_Y, design_z(LINE[1][1])), (sx * LINE_X + 2.2, 33.8, LINE[2][1]))
        for sx in (-1.0, 1.0)]
+    # Caps under the guns of the outer domes.
+    + [((-4.5, CROWN - 1.6, round(design_z(z - 4.5), 1)), (4.5, CROWN + 0.6, round(design_z(z + 4.5), 1)))
+       for z in (SPHERE_Z[0], SPHERE_Z[5])]
     + [box for quay in QUAYS for box in root_boxes(quay)]
 )
 
@@ -151,20 +186,20 @@ LAYOUT = {
     "turrets": [
         ("M", 0.0, COLUMN_TOP + 0.3, COLUMN_Z),
         ("M", 0.0, BELLY[1] - BELLY_R - 0.9, BELLY[2]),
-        ("S", -SPHERE_X, CROWN + 0.9, SPHERE_Z[0]), ("S", SPHERE_X, CROWN + 0.9, SPHERE_Z[0]),
+        ("S", 0.0, CROWN + 0.9, design_z(SPHERE_Z[0])), ("S", 0.0, CROWN + 0.9, SPHERE_Z[5]),
         ("S", -28.0, -55.3, 19.0), ("S", 28.0, -55.3, 19.0),
     ],
     "projectors": (
         # Bow, above and below the gate, and under the chin.
         [(sx * 34.0, sy * 13.6, FACE + 0.4, (0, 0, -1)) for sx in (1, -1) for sy in (1, -1)]
         + [(sx * 24.0, -30.2, -97.0, (0, -1, 0)) for sx in (1, -1)]
-        # Crowns of the middle spheres.
-        + [(sx * SPHERE_X, CROWN + 0.8, SPHERE_Z[1], (0, 1, 0)) for sx in (1, -1)]
+        # Crowns of the second dome from either end.
+        + [(0.0, CROWN + 0.8, design_z(SPHERE_Z[i]), (0, 1, 0)) for i in (1, 4)]
         # Belly reactor, to the sides.
         + [(sx * 29.6, -36.0, BELLY[2], (sx, 0, 0)) for sx in (1, -1)]
         # Flanks: in the emblem at the bow and at the stern.
-        + [(sx * 56.2, 0.0, EMBLEM_Z, (sx, 0, 0)) for sx in (1, -1)]
-        + [(sx * 54.2, -6.0, 19.0, (sx, 0, 0)) for sx in (1, -1)]
+        + [(sx * (section(EMBLEM_Z)[0] + 0.2), 0.0, EMBLEM_Z, (sx, 0, 0)) for sx in (1, -1)]
+        + [(sx * (section(19.0)[0] + 0.2), -6.0, 19.0, (sx, 0, 0)) for sx in (1, -1)]
         # Quay tips.
         + [(q["x1"] + common.quay_sign(q) * 0.2, q["y"], QUAY_Z - 7.0, (int(common.quay_sign(q)), 0, 0))
            for q in QUAYS]
@@ -242,9 +277,10 @@ def solid(s, name, near, far, paint):
         face(s, name, corners, away, paint)
 
 
-def ball(s, name, centre, radius, segments, bands, axis=1, sign=1.0):
+def ball(s, name, centre, radius, segments, bands, axis=1, sign=1.0, warp=None):
     """The half of a faceted sphere that bulges along `axis`.  `bands` are
-    (latitude from, latitude to, paint) from the hull junction to the pole."""
+    (latitude from, latitude to, paint) from the hull junction to the pole; `warp`
+    moves every corner."""
     u, v = [i for i in range(3) if i != axis]
     # The mapping (u, pole, v) is mirrored for some axes: turn the faces then.
     flip = (sign < 0.0) != (axis != 1)
@@ -255,7 +291,7 @@ def ball(s, name, centre, radius, segments, bands, axis=1, sign=1.0):
         p[u] += radius * math.cos(lift) * math.cos(angle)
         p[v] += radius * math.cos(lift) * math.sin(angle)
         p[axis] += sign * radius * math.sin(lift)
-        return tuple(p)
+        return warp(p) if warp else tuple(p)
 
     for low, high, paint in bands:
         vertices = [point(low, k) for k in range(segments)]
@@ -269,6 +305,18 @@ def ball(s, name, centre, radius, segments, bands, axis=1, sign=1.0):
         if flip:
             faces = [f[::-1] for f in faces]
         s.mesh(name, vertices, faces, paint)
+
+
+def drum(s, name, z, y0, y1, r0, r1, segments, paint):
+    """An upright, capped cone frustum on the back, round in final coordinates."""
+    def ring(y, radius):
+        return [on_deck((radius * math.cos(math.tau * k / segments), y, z + radius * math.sin(math.tau * k / segments)))
+                for k in range(segments)]
+
+    n = segments
+    faces = [(k, n + k, n + (k + 1) % n, (k + 1) % n) for k in range(n)]
+    faces += [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
+    s.mesh(name, ring(y0, r0) + ring(y1, r1), faces, paint)
 
 
 def pipe(s, name, points, radius, paint="second"):
@@ -303,13 +351,13 @@ def brow(s):
     """Sloping brow and chin: hazard chevrons and the bridge slits."""
     for sy in (1.0, -1.0):
         side = deck_side(sy)
-        patch(s, "BrowPlate", side, -123.0, -108.0, 0.22, 0.78, "dark", 0.04)
+        patch(s, "BrowPlate", side, -126.0, -119.5, 0.22, 0.78, "dark", 0.04)
         if s.lod == "LOD2":
-            patch(s, "Bridge", side, -119.0, -113.0, 0.3, 0.7, "window", 0.09)
+            patch(s, "Bridge", side, -124.5, -121.0, 0.3, 0.7, "window", 0.09)
         else:
             for k in range(5):
                 t = 0.25 + k * 0.104
-                patch(s, "BridgeSlit", side, -117.0, -114.0, t, t + 0.08, "window", 0.09)
+                patch(s, "BridgeSlit", side, -124.0, -121.5, t, t + 0.08, "window", 0.09)
         for k in range(4 if s.lod != "LOD2" else 2):
             z = -124.0 + k * 4.0
             for t0 in (0.04, 0.82):
@@ -323,7 +371,7 @@ def emblems(s):
     for sx in (-1.0, 1.0):
         def point(radius, k, lift):
             angle = math.tau * k / 6.0
-            return (sx * (56.0 + lift), radius * math.sin(angle), EMBLEM_Z + radius * math.cos(angle))
+            return (sx * (section(EMBLEM_Z)[0] + lift), radius * math.sin(angle), EMBLEM_Z + radius * math.cos(angle))
 
         face(s, "EmblemBed", [point(13.5, k, 0.03) for k in range(6)], (sx, 0, 0), "dark")
         for k in range(6):
@@ -348,7 +396,7 @@ def reactors(s):
                  ((0, 34, "vessel"), (34, 56, "accent"), (56, 90, "vessel"))),
     }[s.lod]
     for centre in SPHERES:
-        ball(s, "Vessel", centre, SPHERE_R, segments, bands)
+        ball(s, "Vessel", centre, SPHERE_R, segments, bands, warp=on_deck)
     ball(s, "Reactor", BELLY, BELLY_R, segments, belly_bands, sign=-1.0)
     ball(s, "Tank", TANK, TANK_R, max(8, segments - 4), bands, axis=2)
     for centre in AFT:
@@ -356,15 +404,15 @@ def reactors(s):
 
     s.cyl("ReactorFoot", (0.0, BELLY[1] - BELLY_R + 0.3, BELLY[2]), 7.5, 1.8, "accent", axis="Y", segments=8)
     if s.lod == "LOD2":
+        # The stern slopes away under the last dome.
+        drum(s, "Collar", SPHERE_Z[-1], DECK_Y - 8.0, DECK_Y - 2.0, SPHERE_R * 0.9, SPHERE_R * 0.9, 8, "dark")
         return
     # Crowns: flat caps that carry the guns and the emitters.
-    for x, _, z in SPHERES:
-        if z < SPHERE_Z[2]:
-            s.cyl("Crown", (x, CROWN - 0.3, z), 4.6, 1.8, "accent", axis="Y", segments=8)
-    # Collars the vessels sit in; they also close the gap over the chamfers.
-    for x, y, z in SPHERES:
-        s.cyl("Collar", (x, y - 3.5, z), SPHERE_R * 0.93, 9.0, "dark", axis="Y", segments=16,
-              radius_top=SPHERE_R * 1.07)
+    for i in CROWNED:
+        drum(s, "Crown", SPHERE_Z[i], CROWN - 1.2, CROWN + 0.6, 4.6, 4.6, 8, "accent")
+    # Collars the vessels sit in; they also close the gap over the sloping brow.
+    for z in SPHERE_Z:
+        drum(s, "Collar", z, DECK_Y - 8.0, DECK_Y + 1.0, SPHERE_R * 0.93, SPHERE_R * 1.04, 16, "dark")
     s.cyl("Collar", (BELLY[0], BELLY[1] - 0.7, BELLY[2]), BELLY_R + 1.2, 1.8, "dark", axis="Y", segments=16)
     # Weld ribs and inspection ports.
     for x, y, z in SPHERES:
@@ -373,10 +421,10 @@ def reactors(s):
             points = []
             for latitude in (4.0, 28.0, 50.0, 70.0):
                 lift = math.radians(latitude)
-                reach = (SPHERE_R + 0.25) * math.cos(lift)
-                points.append((x + reach * math.cos(angle), y + (SPHERE_R + 0.25) * math.sin(lift),
-                               z + reach * math.sin(angle)))
-            pipe(s, "Rib", points, 0.35, "second")
+                reach = (SPHERE_R + 0.2) * math.cos(lift)
+                points.append(on_deck((x + reach * math.cos(angle), y + (SPHERE_R + 0.2) * math.sin(lift),
+                                       z + reach * math.sin(angle))))
+            pipe(s, "Rib", points, 0.3, "second")
     for k in range(6):
         angle = math.tau * (k + 0.5) / 6.0
         points = []
@@ -411,25 +459,31 @@ def column(s):
     s.cyl("Column", (0.0, (DECK_Y + COLUMN_TOP) / 2.0 - 1.0, z), 4.6, COLUMN_TOP - DECK_Y - 2.0, "vessel",
           axis="Y", segments=10)
     s.cyl("ColumnHead", (0.0, COLUMN_TOP - 1.1, z), 6.4, 2.2, "second", axis="Y", segments=8)
-    for y in ((38.0, 48.0) if s.lod == "LOD2" else (35.0, 41.0, 47.0, 52.0)):
+    for y in ((37.0, 45.0) if s.lod == "LOD2" else (35.0, 39.5, 44.0, 47.5)):
         s.cyl("Tray", (0.0, y, z), 5.4, 1.1, "accent", axis="Y", segments=10)
     if s.lod == "LOD2":
         return
     for side in (-1, 1):
-        pipe(s, "Riser", [(side * 2.4, 32.0, z + 9.0), (side * 2.4, 49.0, z + 9.0), (side * 2.4, 53.0, z + 4.0)], 1.1)
+        pipe(s, "Riser", [(side * 8.5, 30.0, z), (side * 8.5, 45.0, z), (side * 4.0, 48.5, z)], 1.1)
 
 
 def manifold(s):
-    """Pipe runs: along the spine into every vessel, under the keel aft."""
+    """Pipe runs: along the back into every vessel, under the keel aft."""
+    for side in (-1, 1):
+        x = side * LINE_X
+        if s.lod == "LOD2":
+            a, b = design_z(LINE[1][1]), LINE[2][1]
+            s.box("Manifold", (x, 31.6, (a + b) / 2.0), (3.6, 3.6, b - a), "second")
+            continue
+        pipe(s, "Line", [(x, y, design_z(z)) for y, z in LINE], 1.8)
+        for z in SPHERE_Z:
+            # The line dips at both ends, where the back slopes away.
+            y = LINE[0][0] if z <= LINE[0][1] else LINE[3][0] if z >= LINE[3][1] else LINE[1][0]
+            pipe(s, "Branch", [(x, y, design_z(z)), (side * (SPHERE_R - 1.0), 33.0, design_z(z))], 1.3, "dark")
+            if s.lod == "LOD0":
+                s.cyl("Flange", (x, y, design_z(z)), 2.6, 2.0, "accent", axis="Z", segments=8)
     if s.lod == "LOD2":
-        s.box("Manifold", (0.0, 32.4, -46.0), (3.6, 4.6, 108.0), "second")
         return
-    s.cyl("Spine", (0.0, 32.6, -46.0), 2.0, 108.0, "second", axis="Z", segments=8)
-    for z in SPHERE_Z:
-        if s.lod == "LOD0":
-            s.cyl("Flange", (0.0, 32.6, z), 2.7, 2.0, "accent", axis="Z", segments=8)
-        for side in (-1, 1):
-            pipe(s, "Branch", [(0.0, 32.6, z), (side * 7.0, 35.0, z)], 1.4, "dark")
     for side in (-1, 1):
         # Product lines from the great reactor to the tap gallery.
         pipe(s, "Transfer", [(side * 17.0, -48.0, -32.0), (side * 17.0, -50.0, -14.0), (side * 17.0, -57.6, 8.0),
@@ -441,21 +495,21 @@ def manifold(s):
 def quay_roots(s):
     """Fairings that reach out of the flanks to the wing roots."""
     for quay in QUAYS:
-        sx = common.quay_sign(quay)
+        sx, end = common.quay_sign(quay), abs(quay["x0"])
         rings = []
-        for x in (38.0, ROOT_X + 0.6):
+        for x in (38.0, end + 0.6):
             y, half, front = root_end(quay, x)
             back = QUAY_Z - 0.4
             rings.append([(sx * x, y - half, front), (sx * x, y + half, front),
                           (sx * x, y + half, back), (sx * x, y - half, back)])
         solid(s, "QuayRoot", rings[0], rings[1], "second")
-        y, half, front = root_end(quay, ROOT_X - 3.0)
-        s.box("RootCollar", (sx * (ROOT_X - 1.4), quay["y"], (front - 0.8 + QUAY_Z - 0.8) / 2.0),
+        y, half, front = root_end(quay, end - 3.0)
+        s.box("RootCollar", (sx * (end - 1.4), quay["y"], (front - 0.8 + QUAY_Z - 0.8) / 2.0),
               (4.0, 2.0 * half + 1.4, QUAY_Z - front), "accent")
         if s.lod == "LOD2":
             continue
-        y, half, front = root_end(quay, 66.0)
-        common.decal(s, "RootLamp", (sx * 66.0, y, QUAY_Z - 0.38), (9.0, 1.0, 0.0), (0, 0, 1), "engine")
+        y, half, front = root_end(quay, end - 13.0)
+        common.decal(s, "RootLamp", (sx * (end - 13.0), y, QUAY_Z - 0.38), (9.0, 1.0, 0.0), (0, 0, 1), "engine")
 
 
 def band_y(s, name, sx, z0, z1, y0, y1, paint, lift=0.05):

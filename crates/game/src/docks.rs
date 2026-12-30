@@ -3,9 +3,9 @@
 
 use bevy::{asset::AssetServer, ecs::system::SystemParam, prelude::*};
 use navpoint_simulation::{
-    AMBOSS_RIG, Berth, DockKind, DockPhase, DockSite, Docks, FreightContainer, GUIDE_REQUEST_RANGE,
-    POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, PlayerShip, Position, Quay, QuayShip, ShipClassId,
-    ShipState, TestSector,
+    AMBOSS_RIG, Berth, DockGate, DockKind, DockPhase, DockSite, Docks, FreightContainer,
+    GUIDE_REQUEST_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, PlayerShip, Position, Quay, QuayShip,
+    ShipClassId, ShipState, TestSector,
 };
 
 use crate::{
@@ -85,29 +85,57 @@ type Models<'w, 's> = Query<
     (Without<DockDoor>, Without<DockReach>),
 >;
 
+/// Leaves of one bay door.
+const BAY_LEAVES: usize = 3;
+/// Half width of the post between the two bays of a gate (stations/common.py).
+const GATE_POST: f32 = 1.5;
+/// The leaves slide this far behind the face of a gate, one behind the other.
+const LEAF_RECESS: f32 = 0.4;
+const LEAF_STEP: f32 = 0.75;
+/// Width of the leaf model (`part.v3.blast_door`).
+const LEAF_WIDTH: f32 = 9.0;
+
+/// One leaf of a gate: its bay door, where it rests closed and by how much it
+/// slides.
+struct GateLeaf {
+    door: usize,
+    closed: Vec3,
+    slide: f32,
+    width: f32,
+}
+
+/// The leaves of both bay doors of a gate.  They telescope outwards into the
+/// shoulder of the gate block, so that one bay opens without covering the
+/// other.
+fn gate_leaves(gate: &DockGate) -> impl Iterator<Item = GateLeaf> + '_ {
+    let edge = gate.size.x / 2.0;
+    let width = (edge - GATE_POST) / BAY_LEAVES as f32;
+    // Lane `+x` is the first of the two.
+    [1.0_f32, -1.0]
+        .into_iter()
+        .enumerate()
+        .flat_map(move |(lane, side)| {
+            (0..BAY_LEAVES).map(move |leaf| {
+                let inner = GATE_POST + width * leaf as f32;
+                GateLeaf {
+                    door: gate.door + lane,
+                    closed: gate.centre
+                        + Vec3::new(
+                            side * (inner + width / 2.0),
+                            0.0,
+                            LEAF_RECESS + LEAF_STEP * leaf as f32,
+                        ),
+                    slide: side * (edge - inner),
+                    width,
+                }
+            })
+        })
+}
+
 /// Width covered by four closed leaves.
 const LEAF_SPAN: f32 = 36.0;
 /// Depth of a deck leaf (`part.v3.blast_door`).
 const LEAF_DEPTH: f32 = 70.4;
-
-/// A mouth in a front face: centre, height and width over the leaves' span.
-struct Mouth {
-    centre: Vec3,
-    height: f32,
-    stretch: f32,
-}
-
-/// Stand a deck leaf up in the front face of a gate.
-fn upright(mouth: &Mouth, closed: Vec3) -> (Vec3, Transform) {
-    let place = Vec3::new(
-        mouth.centre.x + closed.x * mouth.stretch,
-        mouth.centre.y,
-        mouth.centre.z - (closed.y - hangar::AMBOSS_DECK),
-    );
-    let turn = Transform::from_rotation(Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2))
-        .with_scale(Vec3::new(mouth.stretch, 1.0, mouth.height / LEAF_DEPTH));
-    (place, turn)
-}
 
 /// Paths of the three levels of a dock's model, relative to `assets/runtime`.
 fn hull_models(kind: DockKind) -> [String; 3] {
@@ -195,26 +223,6 @@ fn deck_bays(kind: DockKind) -> Vec<(usize, f32, f32)> {
         .collect()
 }
 
-/// A deck leaf in front of a mouth.
-fn upright_door(
-    site: usize,
-    bay: usize,
-    opening: &Mouth,
-    closed: Vec3,
-    slide: Vec3,
-) -> (DockDoor, Transform) {
-    let (place, turn) = upright(opening, closed);
-    let door = DockDoor {
-        site,
-        bay,
-        closed: place,
-        slide,
-        out: turn.rotation * Vec3::Y,
-        stretch: opening.stretch,
-    };
-    (door, turn.with_translation(place))
-}
-
 fn spawn_site(
     commands: &mut Commands,
     server: &AssetServer,
@@ -237,16 +245,31 @@ fn spawn_site(
             if site.kind == DockKind::Amboss {
                 crate::drones::spawn_closed_covers(dock, server, "ship.concept.01.werft");
             }
-            // Every gate has one pair of doors for both of its lanes.
+            // Every bay has a door of its own, two to a gate.
             for gate in site.kind.spec().gates {
-                let opening = Mouth {
-                    centre: gate.centre,
-                    height: gate.size.y,
-                    stretch: gate.size.x / LEAF_SPAN,
-                };
-                for (closed, slide) in hangar::bay_doors(0.0, 0.0) {
-                    let leaf = upright_door(index, gate.door, &opening, closed, slide);
-                    dock.spawn((leaf, Visibility::Inherited, scene(hangar::DOOR)));
+                for leaf in gate_leaves(gate) {
+                    let turn = Transform::from_rotation(Quat::from_rotation_x(
+                        -core::f32::consts::FRAC_PI_2,
+                    ))
+                    .with_scale(Vec3::new(
+                        leaf.width / LEAF_WIDTH,
+                        1.0,
+                        gate.size.y / LEAF_DEPTH,
+                    ));
+                    dock.spawn((
+                        DockDoor {
+                            site: index,
+                            bay: leaf.door,
+                            closed: leaf.closed,
+                            slide: Vec3::X * leaf.slide,
+                            // In a flat plane: the leaves never step out.
+                            out: Vec3::ZERO,
+                            stretch: 1.0,
+                        },
+                        turn.with_translation(leaf.closed),
+                        Visibility::Inherited,
+                        scene(hangar::DOOR),
+                    ));
                 }
             }
             // Without a gate the bays lie in a deck; berths sharing a door
@@ -597,6 +620,32 @@ mod tests {
                 assert!(runtime.join(&path).is_file(), "{path}");
             }
             assert!(hull_radius(kind) > 0.0, "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn each_bay_has_its_own_door_which_stays_on_its_side() {
+        for kind in DockKind::ALL {
+            for gate in kind.spec().gates {
+                let edge = gate.size.x / 2.0;
+                for (lane, side) in [(0, 1.0), (1, -1.0)] {
+                    let leaves: Vec<_> = gate_leaves(gate)
+                        .filter(|leaf| leaf.door == gate.door + lane)
+                        .collect();
+                    // Closed they cover the mouth from the post to its edge.
+                    let covered: f32 = leaves.iter().map(|leaf| leaf.width).sum();
+                    assert!((covered - (edge - GATE_POST)).abs() < 0.01, "{kind:?}");
+                    for leaf in &leaves {
+                        let shut = side * (leaf.closed.x - gate.centre.x);
+                        let open = shut + side * leaf.slide;
+                        assert!(shut - leaf.width / 2.0 >= GATE_POST - 0.01, "{kind:?}");
+                        assert!(shut + leaf.width / 2.0 <= edge + 0.01, "{kind:?}");
+                        assert!(open - leaf.width / 2.0 >= edge - 0.01, "{kind:?}");
+                        // Inside the gate block, which is 51 to each side.
+                        assert!(open + leaf.width / 2.0 <= 51.0, "{kind:?}");
+                    }
+                }
+            }
         }
     }
 

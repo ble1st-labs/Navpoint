@@ -1,7 +1,8 @@
 """Arsenal (arsenal), docs/station-design.md §11 and §12: a vault for ordnance.
 
 The armoured casemate behind the Schlund carries three giant rounds, half sunk
-into its back, and a powder vault under the keel with the third Fluegelkai.  An
+into its back, and three powder magazines in a row under the keel with the
+third Fluegelkai.  An
 octagonal blast wall closes the casemate aft.  Far behind it, at the end of a
 braced boom, sits the magazine lock with its two armour doors and the freight
 fork (armoured cells), so that a burning magazine cannot take the station with
@@ -14,14 +15,22 @@ ACCENT = "#6B7340"
 
 FACE = -68.0
 # Casemate: (z, half width, bottom, top, chamfer).
-HULL = [(-67.5, 53.0, -15.0, 15.0, 5.0), (-58.0, 56.0, -26.0, 28.0, 12.0), (-36.0, 58.0, -32.0, 34.0, 14.8),
-        (16.0, 58.0, -32.0, 34.0, 14.8), (30.0, 50.0, -28.0, 30.0, 12.0)]
+HULL = [(-67.5, 52.0, -15.0, 16.5, 5.0), (-58.0, 53.0, -26.0, 28.0, 12.0), (-36.0, 54.0, -32.0, 34.0, 14.8),
+        (16.0, 54.0, -32.0, 34.0, 14.8), (30.0, 46.0, -28.0, 30.0, 12.0)]
+# Half width of the casemate flanks, where quays 1 and 2 start.
+FLANK = HULL[2][1]
 # Blast wall: front and rear face, half width, bottom, top, chamfer.
-WALL, WALL_END, WALL_HALF, WALL_LOW, WALL_HIGH, WALL_CHAMFER = 30.0, 37.0, 57.5, -37.0, 56.0, 20.8
-QUAYS = [{"x0": 58.0, "x1": 262.0, "y": 0.0, "z": 14.0},
-         {"x0": -58.0, "x1": -262.0, "y": 0.0, "z": 14.0},
-         # The third quay hangs on the powder vault under the keel.
-         {"x0": -20.0, "x1": -232.0, "y": -66.0, "z": 14.0}]
+WALL, WALL_END, WALL_HALF, WALL_LOW, WALL_HIGH, WALL_CHAMFER = 30.0, 37.0, 54.0, -37.0, 56.0, 20.8
+# Powder magazines under the keel, one behind the other: half width, and the
+# design z of each (the first starts in the stretched gate section, so that all
+# three are 20 long as built).
+MAGAZINE_HALF = 14.0
+MAGAZINES = [(-34.3, -20.0), (-16.0, 4.0), (8.0, 28.0)]
+QUAYS = [{"x0": FLANK, "x1": FLANK + 204.0, "y": 0.0, "z": 14.0},
+         {"x0": -FLANK, "x1": -FLANK - 204.0, "y": 0.0, "z": 14.0},
+         # The third quay hangs on the magazines under the keel.
+         # (its root just outside the bands of the magazines)
+         {"x0": -MAGAZINE_HALF - 0.5, "x1": -MAGAZINE_HALF - 212.5, "y": -66.0, "z": 14.0}]
 # Magazine lock: the cells open aft at LOCK_AT, the head ends behind them.
 LOCK_Y, LOCK_AT = -20.0, 128.0
 LOCK_BACK = LOCK_AT - common.CELL_DEPTH
@@ -29,9 +38,6 @@ LOCK_BACK = LOCK_AT - common.CELL_DEPTH
 ROUND_Y = 34.0
 ROUNDS = [(0.0, 14.0, -60.0, -36.0, 26.0), (-28.0, 11.0, -52.0, -32.0, 23.0),
           (28.0, 11.0, -52.0, -32.0, 23.0)]
-# Powder cask: (z, half width, bottom, top, chamfer).
-VAULT = [(-44.0, 8.0, -44.0, -28.0, 3.6), (-28.0, 20.0, -70.0, -28.0, 9.0), (8.0, 20.0, -70.0, -28.0, 9.0),
-         (30.0, 9.0, -48.0, -30.0, 4.0)]
 STRUTS = [((side * 30.0, -30.0, 36.0), (side * 24.0, -30.0, 90.0)) for side in (-1, 1)]
 TIES = [((side * 24.0, 44.0, 36.0), (side * 22.0, -3.0, 93.0)) for side in (-1, 1)]
 
@@ -114,9 +120,9 @@ LAYOUT = {
     "turrets": _turrets(),
     "projectors": (
         # Front face, above and below the gate.
-        [(sx * 40.0, y, -67.7, (0, 0, -1)) for sx in (-1, 1) for y in (12.6, -12.6)]
+        [(sx * 40.0, y, -67.6, (0, 0, -1)) for sx in (-1, 1) for y in (14.4, -12.6)]
         # Flanks of the casemate.
-        + [(sx * 58.2, y, z, (sx, 0, 0)) for sx in (-1, 1) for y, z in ((11.0, -18.0), (-11.0, 4.0))]
+        + [(sx * (FLANK + 0.2), y, z, (sx, 0, 0)) for sx in (-1, 1) for y, z in ((11.0, -18.0), (-11.0, 4.0))]
         # On the outer rounds and under the casemate.
         + [(sx * 28.0, 44.85, 6.0, (0, 1, 0)) for sx in (-1, 1)]
         + [(sx * 32.0, -32.2, -6.0, (0, -1, 0)) for sx in (-1, 1)]
@@ -129,9 +135,9 @@ LAYOUT = {
     "hull": (
         _casemate_boxes()
         # Quay roots and the cheek plates beside the gate.
-        + _mirrored((58.0, -6.5, -34.0), (61.5, 6.5, 14.0))
-        + _mirrored((51.2, -20.0, -67.0), (58.8, 21.0, -58.0))
-        + _mirrored((54.0, -18.0, -58.0), (59.4, 19.0, -44.0))
+        + _mirrored((FLANK, -6.5, -34.0), (FLANK + 2.6, 6.5, 14.0))
+        + _mirrored((51.0, -20.0, -67.0), (55.1, 21.0, -58.0))
+        + _mirrored((51.2, -18.0, -58.0), (55.1, 19.0, -44.0))
         + _round_boxes()
         # Blast wall, its masts, the collar of the boom and the bracing fins.
         + _wall_boxes()
@@ -139,13 +145,12 @@ LAYOUT = {
         + [((-13.0, -33.0, WALL_END), (13.0, -7.0, 40.0))]
         + [((x - 1.2, 28.0, z0), (x + 1.2, top, z1)) for x in (-15.8, 15.8)
            for z0, z1, top in ((8.0, 19.0, 43.0), (19.0, 30.0, 51.0))]
-        + [((x - 1.2, 24.0, z0), (x + 1.2, top, z1)) for x in (-43.0, 43.0)
+        + [((x - 1.2, 24.0, z0), (x + 1.2, top, z1)) for x in (-40.0, 40.0)
            for z0, z1, top in ((10.0, 20.0, 41.0), (20.0, 30.0, 49.0))]
-        # Powder cask under the keel and the root of its quay.
-        + [((-20.0, -70.0, -28.0), (20.0, -32.0, 8.0)),
-           ((-14.0, -59.0, -37.0), (14.0, -32.0, -28.0)), ((-10.0, -48.0, -44.0), (10.0, -30.0, -37.0)),
-           ((-16.0, -62.0, 8.0), (16.0, -32.0, 18.0)), ((-11.0, -52.0, 18.0), (11.0, -31.0, 30.0)),
-           ((-21.4, -69.8, -31.0), (-16.6, -62.2, 13.8))]
+        # Magazines under the keel, their spine and the root of the third quay.
+        + [((-MAGAZINE_HALF, -70.0, z0), (MAGAZINE_HALF, -32.0, z1)) for z0, z1 in MAGAZINES]
+        + [((-7.0, -56.0, -28.0), (7.0, -32.0, 26.0)),
+           ((-MAGAZINE_HALF - 1.4, -69.8, -31.0), (-MAGAZINE_HALF, -62.2, 13.8))]
         # Boom, the rounds on its rail, its blast collars and braces.
         + [((-8.0, -28.0, WALL_END), (8.0, -12.0, 86.0)), ((-1.8, -12.0, 40.0), (1.8, -8.1, 73.6))]
         + [((-12.0, -32.0, z - 1.6), (12.0, -8.0, z + 1.6)) for z in (50.0, 63.0, 76.0)]
@@ -262,15 +267,16 @@ def body(s):
 def front(s, fine, detail):
     """The face: warning bands above and below the gate, an armoured brow."""
     z = -67.5
-    for y in (10.4, -13.4):
-        hazard(s, (-34.0, y, z), (68.0, 0.0, 0.0), (0.0, 3.0, 0.0), (0, 0, -1), 17)
-    # The slope above the gate runs from (y 15, z -67.5) to (y 28, z -58).
-    run, rise = 9.5, 13.0
+    # The upper band runs above the header with the bay numbers.
+    for y, high in ((13.2, 2.4), (-13.4, 3.0)):
+        hazard(s, (-34.0, y, z), (68.0, 0.0, 0.0), (0.0, high, 0.0), (0, 0, -1), 17)
+    # The slope above the gate runs from (y 16.5, z -67.5) to (y 28, z -58).
+    run, rise = 9.5, 11.5
     length = math.hypot(run, rise)
     up, out = (0.0, rise / length, run / length), (0.0, run / length, -rise / length)
 
     def slope(x, t):
-        return (x, 15.0 + rise * t + out[1] * 0.08, -67.5 + run * t + out[2] * 0.08)
+        return (x, 16.5 + rise * t + out[1] * 0.08, -67.5 + run * t + out[2] * 0.08)
 
     crest(s, slope(0.0, 0.5), (-1.0, 0.0, 0.0), up, out, 7.0)
     for side in (-1, 1):
@@ -278,19 +284,19 @@ def front(s, fine, detail):
                               slope(side * 13.0, 0.84)], out, "plate")
         hazard(s, slope(min(side * 16.0, side * 34.0), 0.28), (18.0, 0.0, 0.0),
                tuple(c * length * 0.14 for c in up), out, 6)
-        common.decal(s, "BrowSlit", (side * 24.0, 24.0, -61.6), (14.0, 0.8, 0.0), (0, 0, -1), "window")
+        common.decal(s, "BrowSlit", (side * 24.0, 24.6, -61.2), (14.0, 0.8, 0.0), (0, 0, -1), "window")
     if not fine:
         return
     for side in (-1, 1):
-        x = side * 55.0
+        x = side * 52.8
         # Cheek plates beside the gate posts.
-        s.loft("Cheek", [(-67.0, 2.6, -13.0, 13.0, 1.0, x), (-58.0, 3.6, -20.0, 21.0, 1.6, x),
-                         (-44.0, 2.4, -16.0, 17.0, 1.0, side * 57.0)], "plate")
-        common.decal(s, "CheekMark", (side * 55.0, 0.0, -67.02), (1.6, 18.0, 0.0), (0, 0, -1), "accent")
+        s.loft("Cheek", [(-67.0, 1.6, -13.0, 13.0, 0.8, x), (-58.0, 2.3, -20.0, 21.0, 1.2, x),
+                         (-44.0, 1.6, -16.0, 17.0, 0.8, side * 53.5)], "plate")
+        common.decal(s, "CheekMark", (x, 0.0, -67.02), (1.4, 18.0, 0.0), (0, 0, -1), "accent")
     if not detail:
         return
     for i in range(-3, 4):
-        s.box("BrowTooth", (i * 9.0, 15.6, -66.6), (3.4, 2.0, 2.0), "plate")
+        s.box("BrowTooth", (i * 9.0, 17.1, -66.6), (3.4, 2.0, 2.0), "plate")
 
 
 def armour(s, fine, detail):
@@ -302,15 +308,15 @@ def armour(s, fine, detail):
         s.loft("Belt", [(z0, half + 0.5, bottom - 0.5, top + 0.5, chamfer),
                         (z1, half + 0.5, bottom - 0.5, top + 0.5, chamfer)], paint)
     for side in (-1, 1):
-        x = side * 59.5
-        s.loft("QuayRoot", [(-34.0, 1.2, -3.5, 3.5, 0.8, x), (-26.0, 2.0, -6.5, 6.5, 2.0, x),
-                            (14.0, 2.0, -6.5, 6.5, 2.0, x)], "plate")
+        x = side * (FLANK + 1.0)
+        s.loft("QuayRoot", [(-34.0, 1.2, -3.5, 3.5, 0.8, x), (-26.0, 1.6, -6.5, 6.5, 1.4, x),
+                            (14.0, 1.6, -6.5, 6.5, 1.4, x)], "plate")
         normal = (side, 0, 0)
-        common.decal(s, "FlankSlit", (side * 58.04, 16.0, -11.0), (0.0, 0.7, 30.0), normal, "window")
-        hazard(s, (side * 61.52, -4.0, -20.0), (0.0, 0.0, 30.0), (0.0, 2.2, 0.0), (side, 0, 0), 10)
+        common.decal(s, "FlankSlit", (side * (FLANK + 0.04), 16.0, -11.0), (0.0, 0.7, 30.0), normal, "window")
+        hazard(s, (side * (FLANK + 2.62), -4.0, -20.0), (0.0, 0.0, 30.0), (0.0, 2.2, 0.0), (side, 0, 0), 10)
         if not fine:
             continue
-        common.decal(s, "FlankSlit", (side * 58.04, -15.5, -15.0), (0.0, 0.7, 20.0), normal, "window")
+        common.decal(s, "FlankSlit", (side * (FLANK + 0.04), -15.5, -15.0), (0.0, 0.7, 20.0), normal, "window")
         # Applique armour on the upper and lower slopes (eight-sided casemate).
         half, bottom, top, chamfer = section(0.0)
         for up, edge in ((1, top), (-1, bottom)):
@@ -325,12 +331,12 @@ def armour(s, fine, detail):
         return
     for side in (-1, 1):
         for z in (-28.0, -18.0, -8.0, 2.0):
-            s.box("FlankBolt", (side * 58.3, -15.5 if z < -26.0 else 11.0 + 6.5, z), (0.8, 1.6, 2.6), "dark")
+            s.box("FlankBolt", (side * (FLANK + 0.3), -15.5 if z < -26.0 else 11.0 + 6.5, z), (0.8, 1.6, 2.6), "dark")
         # Belly: magazine hatches.
         for z in (-24.0, -8.0, 8.0):
-            common.decal(s, "BellyHatch", (side * 33.0 + side * 8.0, -32.04, z), (8.0, 0.0, 9.0), (0, -1, 0),
+            common.decal(s, "BellyHatch", (side * 33.0, -32.04, z), (8.0, 0.0, 9.0), (0, -1, 0),
                          "plate")
-        s.between("Conduit", (side * 56.5, -20.0, -34.0), (side * 56.5, -20.0, 14.0), 0.9)
+        s.between("Conduit", (side * 51.9, -20.0, -34.0), (side * 51.9, -20.0, 14.0), 0.9)
 
 
 def rounds(s, fine, detail):
@@ -390,7 +396,7 @@ def blast_wall(s, fine, detail):
     common.decal(s, "WallFrontSlit", (0.0, 51.0, WALL - 0.02), (26.0, 0.8, 0.0), (0, 0, -1), "window")
     for side in (-1, 1):
         fin(s, "Brace", side * 15.8, 28.0, 8.0, WALL + 0.5, 51.0, 2.4, "second")
-        fin(s, "Brace", side * 43.0, 24.0, 10.0, WALL + 0.5, 49.0, 2.4, "second")
+        fin(s, "Brace", side * 40.0, 24.0, 10.0, WALL + 0.5, 49.0, 2.4, "second")
         # Beacons: ordnance on board.
         s.box("Beacon", (side * 31.0, WALL_HIGH + 0.9, WALL + 4.0), (2.4, 1.8, 2.4), "warn")
         if not fine:
@@ -411,29 +417,41 @@ def blast_wall(s, fine, detail):
     for y in (0.0, 44.0):
         common.decal(s, "WallSeam", (0.0, y, WALL_END + 0.05), (72.0, 0.6, 0.0), (0, 0, 1), "dark")
     for side in (-1, 1):
-        for z, x in ((14.0, 15.8), (15.0, 43.0)):
+        for z, x in ((14.0, 15.8), (15.0, 40.0)):
             s.between("BraceRod", (side * x, 30.0, z), (side * x, 44.0, WALL), 0.6, "dark")
 
 
 def vault(s, fine, detail):
-    """The powder cask half sunk into the keel: third quay and lower heavy gun."""
-    s.loft("Vault", VAULT if fine else [VAULT[0], VAULT[1], VAULT[2], VAULT[3]], "armor")
-    s.loft("VaultRoot", [(-31.0, 2.4, -69.8, -62.2, 1.0, -19.0), (13.8, 2.4, -69.8, -62.2, 1.0, -19.0)], "plate")
-    for z0, z1, paint in ((-24.0, -19.0, "accent"), (-9.0, -7.0, "warn"), (1.0, 6.0, "accent")):
-        if not fine and paint == "warn":
-            continue
-        s.loft("VaultBand", [(z0, 20.45, -70.45, -28.0, 9.3), (z1, 20.45, -70.45, -28.0, 9.3)], paint)
-    for side in (-1, 1):
-        normal = (side, 0, 0)
-        common.decal(s, "VaultSlit", (side * 20.5, -55.0, -13.5), (0.0, 0.7, 7.0), normal, "window")
-        if fine:
-            common.decal(s, "VaultLamp", (side * 20.5, -55.0, -2.5), (0.0, 1.6, 2.4), normal, "engine")
+    """Powder magazines in a row under the keel: third quay and lower heavy gun."""
+    half = MAGAZINE_HALF
+    s.loft("MagazineSpine", [(-31.0, 7.0, -56.0, -29.0, 2.5), (27.0, 7.0, -56.0, -29.0, 2.5)], "second")
+    s.loft("QuayBeam", [(-31.0, 1.4, -69.8, -62.2, 0.6, -half), (13.8, 1.4, -69.8, -62.2, 0.6, -half)], "plate")
+    for z0, z1 in MAGAZINES:
+        sections = [(z0, half - 3.0, -67.0, -28.0, 6.0), (z0 + 1.8, half, -70.0, -28.0, 7.0),
+                    (z1 - 2.0, half, -70.0, -28.0, 7.0), (z1, half - 3.0, -67.0, -28.0, 6.0)]
+        if not fine:  # plain ends (triangle budget)
+            sections = [(z0, *sections[1][1:]), (z1, *sections[2][1:])]
+        s.loft("Magazine", sections, "armor")
+        # Accent band and warning ring around every magazine.
+        for a, b, paint in ((z0 + 3.0, z0 + 6.5, "accent"), (z1 - 5.0, z1 - 3.0, "warn")):
+            if not fine and paint == "warn":
+                continue
+            s.loft("MagazineBand", [(a, half + 0.45, -70.45, -29.0, 7.3), (b, half + 0.45, -70.45, -29.0, 7.3)],
+                   paint)
+        middle = (z0 + z1) / 2.0 + 0.7
+        for side in (-1, 1):
+            normal = (side, 0, 0)
+            if fine:
+                common.decal(s, "MagazineSlit", (side * (half + 0.03), -52.0, middle), (0.0, 0.7, 4.0), normal,
+                             "window")
+                common.decal(s, "MagazineLamp", (side * (half + 0.03), -43.0, middle), (0.0, 1.6, 2.0), normal,
+                             "engine")
+            if detail:
+                s.box("MagazineClamp", (side * (half + 0.2), -37.0, middle), (1.6, 5.0, 3.0), "dark")
     if not detail:
         return
     for side in (-1, 1):
-        for z in (-21.5, 3.5):
-            s.box("VaultClamp", (side * 20.6, -36.5, z), (2.0, 5.0, 4.0), "dark")
-        s.between("VaultPipe", (side * 17.4, -33.5, -27.0), (side * 17.4, -33.5, 8.0), 1.0)
+        s.between("MagazinePipe", (side * 12.4, -33.5, -30.0), (side * 12.4, -33.5, 27.0), 1.0)
 
 
 def boom(s, fine, detail):

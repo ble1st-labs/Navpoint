@@ -263,12 +263,12 @@ Zeichen in den Modellen: `[▓1▓]` Bucht mit Tor, `S` `M` `L` Turm, `═▣` D
             │  [▓1▓]   [▓2▓]  │
             │  [▓3▓]   [▓4▓]  │
             └──┬───────────┬──┘
-       ▣═══╤═══╛           ╘═══╤═══▣    2 Montagearme (Klasse M)
-           ⌐                   ¬         Greifer setzen Waffen
+       ▣═══╤═══╛           ╘═══╤═══▣    2 Kais (Klasse M)
+           ◉ ◉               ◉ ◉         Traktorstrahler setzen Waffen
 ```
 
 - **Funktionen:** Waffen und Module **verkaufen, ankaufen und einbauen**, Munition nachladen. Für Schiffe der Klassen S und M.
-- **Aussehen:** Werkstatthalle mit Greifarmen über den Montageplätzen, Akzent Rot.
+- **Aussehen:** Werkstatthalle mit Waffenregalen und je zwei Traktorstrahlern über den Montageplätzen, Akzent Rot.
 - **Türme (4 S, 2 M):** S `(±40,0,±20)`, M `(±20,24,0)`
 
 ## 4. Waffen: Herstellung und Einbau
@@ -362,7 +362,7 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
 
 **Beschlossen:** Kleine Schiffe docken durch einen **Schlund** in den Stationskern, große an **Flügelkais**.
 
-**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Helling der Werft ist mit rund `158 × 86` kleiner als die geplanten `220 × 90`. Die Stationstürme (§2.1) sind gebaut. Die LOD-Umschaltung nach Kameraabstand ist eingebaut (LOD1 ab 4, LOD2 ab 8 Hüllradien, mindestens 25 u; zurück erst 10 % darunter). Container und Rettungskapseln schalten ebenso um: kleine Container und Kapseln bei `180` und `360` u, große Container bei `360` und `720` u, damit die eigene Fracht in der Standardansicht in LOD0 bleibt. Auf einem Gerät ist die Umschaltung noch nicht geprüft.
+**Stand 2026-12-29:** Gebaut und im Spiel sind Schlund, Flügelkai, Trefferboxen und Sichtlinie an allen andockbaren Stationen; Chemiewerk, Elektronikwerk, Arsenal, Manufaktur und Werft stehen auf dem zweiten Ring. Traktorstrahlen greifen an vier Punkten, mit mehreren Emittern an Stationen und Schiffen, und gehen nicht durch Hüllen (`design.md` §4.11). Die Maße und Turmplätze stehen in `scripts/blender/v3/stations/`; ältere Angaben weiter oben gelten dort nicht mehr. Die Helling der Werft ist mit rund `158 × 78` kleiner als die geplanten `220 × 90`. Die Stationstürme (§2.1) sind gebaut. Die LOD-Umschaltung nach Kameraabstand ist eingebaut (LOD1 ab 4, LOD2 ab 8 Hüllradien, mindestens 25 u; zurück erst 10 % darunter). Container und Rettungskapseln schalten ebenso um: kleine Container und Kapseln bei `180` und `360` u, große Container bei `360` und `720` u, damit die eigene Fracht in der Standardansicht in LOD0 bleibt. Auf einem Gerät ist die Umschaltung noch nicht geprüft.
 
 ### 11.1 Bauregeln
 
@@ -374,10 +374,11 @@ Klein, unbewaffnet, nicht andockbar. Ein Traktorstrahl soll sie später aussetze
           ╲___________________╱
 ```
 
-- **Schlund:** ein Tor `74 × 18`, `76` tief, mit zwei Bahnen nebeneinander bei `±18,5`; jede Bahn nimmt jedes Schiff mit Fahrwerk auf (`32 × 14 × 66`). Einflug waagerecht, Torflügel bündig im Rumpf. Je zwei Buchten haben einen eigenen Schlund. Keine Fensterreihen um die Tore.
-- **Mehrere Schlunde:** Eine Station zeigt so viele Bahnen, wie sie Buchten nennt: `Buchten / 2` Schlunde, übereinander im Abstand `32`, Bahn `1` oben links (von vorn gesehen). Handelszentrum, Habitat und Wache haben vier, Hauptquartier und Manufaktur drei, Raffinerie, Industriewerk, Farm, Ausstatter, Rohstoffbörse, Sektor-HQ, Elektronikwerk und Werft zwei. Jeder Schlund hat eigene Torflügel (Tür `0` bis `3`; Tür `2` der Bergungsstation bleibt die Kapselbucht). Die Module beschreiben den Körper um einen Schlund; `common.spread` schiebt ihn in der Höhe auseinander (`gate_room`, sonst `10` Entwurfseinheiten je weiterem Schlund), sodass er den Torblock umschließt.
+- **Schlund:** ein Tor `74 × 18`, `76` tief, mit zwei Bahnen nebeneinander bei `±18,5`; jede Bahn nimmt jedes Schiff mit Fahrwerk auf (`32 × 14 × 66`). Einflug waagerecht. Je zwei Buchten haben einen eigenen Schlund. Keine Fensterreihen um die Tore.
+- **Ein Tor je Bucht:** Ein Pfosten (`3` breit) teilt die Öffnung, jede Bahn hat eigene Torflügel und eine eigene Nummer darüber, sodass die Zahl der Buchten von vorn abzählbar ist. Die Flügel schieben sich je Bahn nach außen hinter die Frontfläche in die Schultern des Torblocks (`102` breit).
+- **Mehrere Schlunde:** Eine Station zeigt so viele Bahnen, wie sie Buchten nennt: `Buchten / 2` Schlunde, übereinander im Abstand `25`, Bahn `1` oben links (von vorn gesehen). Handelszentrum, Habitat und Wache haben vier, Hauptquartier und Manufaktur drei, Raffinerie, Industriewerk, Farm, Ausstatter, Rohstoffbörse, Sektor-HQ, Elektronikwerk, Werft und Bergung zwei. Die Tore sind nach Buchten gezählt (Tor `0` bis `7`; Tor `4` der Bergungsstation ist die Kapselbucht). Die Module beschreiben den Körper um einen Schlund; `common.spread` schiebt ihn in der Höhe auseinander (`gate_room`, sonst `10` Entwurfseinheiten je weiterem Schlund), sodass er den Torblock umschließt.
 - **Liegeplatznummern (Spielstand):** Die beiden ersten Bahnen behalten `0` und `1`, dann folgen die Kais, dann die weiteren Bahnen (`DockKind::fixed_index`, `quay_index`).
-- **Entwurfsmaß und Aufblähen:** Die Stationsmodule beschreiben Stationen mit Schlund im Entwurfsmaß (Schlund `62 × 13`, `40` tief). `common.fatten` streckt den Körper auf das `1,3`-Fache in der Breite und das `1,6`-Fache in der Höhe und verlängert den Torabschnitt um `36` nach vorn. Kais, Gabel, Zellen, Türme und Emitter behalten ihre Größe und sitzen an den gestreckten Stellen; Kaihöhen und -längen wachsen mit.
+- **Entwurfsmaß und Aufblähen:** Die Stationsmodule beschreiben Stationen mit Schlund im Entwurfsmaß (Schlund `74 × 14,4`, `40` tief). `common.fatten` lässt die Breite, wie sie ist, streckt den Körper auf das `1,25`-Fache in der Höhe (vor der Verschlankung `1,3` und `1,6`) und verlängert den Torabschnitt um `36` nach vorn. Die Kais behalten ihre Länge (`QUAY_STRETCH` `1,3`); Gabel, Zellen, Türme und Emitter behalten ihre Größe und sitzen an den gestreckten Stellen.
 - **Flügelkai:** flacher, spitz zulaufender Flügel aus dem Rumpf statt Rohrarm, Hinterkante gerade, Klammern und Schleuse fahren aus der Kante aus.
 - **Liegeposition nach Schiffsgröße:** längs = Rumpfflanke + `6` + halbe Länge, seitlich = Kaikante + `4` + halbe Breite. Kleine Schiffe liegen nah am Kern, große weiter außen; das Heck darf über die Spitze ragen.
 - **Großmaß je Kai:** `270 × 110 × 50` (Länge, Breite, Höhe).
@@ -395,25 +396,25 @@ Albatros und Seeadler sind breiter als die früher angenommenen `110 u`. Liegepl
 
 ### 11.2 Vorschlag je Station
 
-Buchten und Kais behalten die heutige Anzahl.
+Buchten und Kais behalten die Anzahl; die Bergung hat vier Buchten.
 
 | Station | Buchten | Kais | Rumpf und Besonderheit |
 |---|---:|---:|---|
 | Handelszentrum | 8 | 4 | lange achteckige Spindel, Containerzellen bündig in den Flanken |
 | Rohstoffbörse | 4 | 4 | Keilrumpf, Erz links und Gas rechts, Silos und Tanks halb in den Kaiwurzeln, zwei Schlunde übereinander |
 | Raffinerie | 4 | 3 | ein Kern statt zweier Blöcke, Öfen als Rückengrat, Gastanks am Kiel |
-| Industriewerk | 4 | 2 | gerippter Hallenrumpf, Tor zwischen den Hallen, Bunker wird Zellenlager |
-| Depot | 2 | 4 | schlanke Spindel, Tankkugeln als eingebetteter Ring |
+| Industriewerk | 4 | 2 | gerippter Rumpf mit zwei Dachhallen, Bunker wird Zellenlager |
+| Depot | 2 | 4 | lange schlanke Spindel, sechs Tankkugeln hintereinander |
 | Habitat | 8 | 2 | Drehring bleibt, Schlund in der Nabe, Fensterwand entfällt |
 | Wache | 8 | 3 | Keilfestung, schwerer Torrahmen |
 | Fraktionshauptquartier | 6 | 2 | Turm wächst als Spitze aus dem Kern, Goldrahmen am Tor |
 | Sektorhauptquartier | 4 | 2 | Radarring umfasst den Rumpf, Kais mit Scannerlinien |
 | Forschung | 2 | 1 | Schüssel als Schale in den Rumpf eingelassen |
 | Farm | 4 | 2 | Kuppeln halb im Rückenrumpf versenkt, Tor im Bug |
-| Ausstatter | 4 | 2 | Greifarme an den Kaiwurzeln greifen über das Schiff |
-| Bergung | 2 | 1 | Fangmaul: Schlund zwischen zwei Traktorprojektoren |
+| Ausstatter | 4 | 2 | Traktorstrahler auf den Waffenregalen, keine Greifarme |
+| Bergung | 4 | 1 | Fangmaul: Schlund zwischen zwei Traktorprojektoren |
 | Zitadelle | 2 | 0 | Schlund im Festungskern |
-| Werft (ungebaut) | 4 | 2 | Helling bleibt offen, Buchten hinter einem Schlund |
+| Werft | 4 | 2 | Helling bleibt offen, zwei Schlunde übereinander |
 | Bastion, Wachboje, Satelliten | 0 | 0 | keine Docks, unverändert |
 
 ### 11.3 Neue Stationen aus dem Handelskonzept
@@ -483,7 +484,7 @@ Die neuen Rümpfe verdecken anders; nach dem Umbau wird neu gemessen. Die Satell
 
 - **Modelle:** `common.py` erhält Schlund und Flügelkai; jeder Stationsrumpf wird neu gebaut. Dabei die LOD-Budgets aus `design.md` §7.1 einhalten.
 - **Daten:** ein Tor je zwei Buchten; der Kai als Kante statt als feste Liegeposition.
-- **Spiel:** ein Torpaar je Schlund in Torgröße, Liegeposition und Klammern aus den Schiffsmaßen (heute fest für den Holk), größere Sperrzonen.
+- **Spiel:** ein Tor je Bucht, Liegeposition und Klammern aus den Schiffsmaßen (heute fest für den Holk), größere Sperrzonen.
 - **Sektor:** Stationen werden bis etwa `660` breit. Auf dem heutigen Ring (elf Stationen, Abstand rund `790`) passt das; mit vier weiteren nicht mehr, dann braucht es einen zweiten Ring oder die Verteilung auf zwei Sektoren.
 
 ## 12. Frachtterminals

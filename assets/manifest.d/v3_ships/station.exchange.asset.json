@@ -6,7 +6,7 @@
   "generator": "scripts/blender/v3/build_ships.py",
   "source": {
     "path": "assets/blender/stations/station.exchange.blend",
-    "sha256": "81d6f0098de36e3e8a9a7c6638fe0929da4796098ad6caf3d4dc9a19d07c77c4"
+    "sha256": "f8341ceab7bcb328d165d0a4efb2fd553a1e3cb1cbb489e356b8d21408bfe868"
   },
   "simulation_refs": [],
   "license": {
@@ -15,7 +15,7 @@
   },
   "lods": {
     "LOD0": {
-      "triangles": 7096,
+      "triangles": 7112,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -23,19 +23,19 @@
       ],
       "bounds": {
         "min": [
-          -372.7300109863281,
-          -95.36000061035156,
+          -338.42999267578125,
+          -74.5,
           -115.5199966430664
         ],
         "max": [
-          372.7300109863281,
-          103.27999877929688,
+          338.42999267578125,
+          80.6875,
           166.02000427246094
         ]
       }
     },
     "LOD1": {
-      "triangles": 4554,
+      "triangles": 4530,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -43,19 +43,19 @@
       ],
       "bounds": {
         "min": [
-          -372.7300109863281,
-          -94.4000015258789,
+          -338.42999267578125,
+          -73.75,
           -115.5199966430664
         ],
         "max": [
-          372.7300109863281,
-          102.24000549316406,
+          338.42999267578125,
+          79.875,
           166.02000427246094
         ]
       }
     },
     "LOD2": {
-      "triangles": 1764,
+      "triangles": 1768,
       "materials": [
         "NP3_Engine",
         "NP3_Hull",
@@ -63,13 +63,13 @@
       ],
       "bounds": {
         "min": [
-          -372.760009765625,
-          -84.80000305175781,
+          -338.4599914550781,
+          -66.25,
           -115.5199966430664
         ],
         "max": [
-          372.760009765625,
-          101.12000274658203,
+          338.4599914550781,
+          79.0,
           166.0
         ]
       }
@@ -78,23 +78,23 @@
   "outputs": [
     {
       "path": "assets/runtime/stations/station.exchange.lod0.glb",
-      "bytes": 953384,
-      "sha256": "1fd022ebf004d8c6b455411cbc48f0819ea14d2b274e4990b95b1ffefcb76e8a"
+      "bytes": 955532,
+      "sha256": "b903b41195fa3248b6bb96b2ea7d809b4943648045fb522e6e65653466b1da2c"
     },
     {
       "path": "assets/runtime/stations/station.exchange.lod1.glb",
-      "bytes": 622728,
-      "sha256": "919e945a2bd084af5e720d2ee4bfb2d7140cf7ce1d37dee9ce428d230bbe5a05"
+      "bytes": 619384,
+      "sha256": "731b474cbc59c36aee10a0d9d4ad20e619bd2beaff1043284a6c7488b8310add"
     },
     {
       "path": "assets/runtime/stations/station.exchange.lod2.glb",
-      "bytes": 240384,
-      "sha256": "1e0db7431beb85107e91c27719e1450604d8bc8a20141bd2f0a34ffdc5686bcd"
+      "bytes": 240888,
+      "sha256": "735795638dc62488bbfe70311b33a2493c87faa87b2e4e200358b26e18095316"
     },
     {
       "path": "assets/runtime/stations/station.exchange_collision.glb",
-      "bytes": 70864,
-      "sha256": "08ae3e1801c99470a57d6ac54713916c324a1b549ead150554eb78721b0e379d"
+      "bytes": 70720,
+      "sha256": "f1a8573e9e192a4c3afc764fc7deb009cc05adceb978f7ca0a990c429edeff07"
     }
   ],
   "previews": [

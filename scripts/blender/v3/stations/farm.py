@@ -1,5 +1,5 @@
 """Farm (docs/station-design.md §11 und §12): ein gefasster Rückenrumpf mit
-drei halb versenkten Gewächskuppeln, Schlund im Bug, zwei Flügelkais, darunter
+drei halb versenkten Gewächskuppeln hintereinander, Schlund im Bug, zwei Flügelkais, darunter
 die Wassertanks und am Heck das Kühllager mit acht Zellen. Ein sichtbares
 Förderband trägt die Ernte von den Kuppeln hinunter zu den Zellen."""
 import math
@@ -10,12 +10,13 @@ ACCENT = "#8BC34A"
 # Violet grow light; not emissive, it tints the glazing next to the green.
 VIOLET = "#9C6ADE"
 
-# The hull: (z, half width, bottom, top, chamfer).
-HULL = [(-89.5, 54.0, -15.0, 16.5, 7.0), (-80.0, 55.5, -16.5, 18.0, 8.0), (-48.0, 55.5, -18.0, 18.0, 8.0),
-        (-32.0, 46.0, -20.0, 18.0, 9.0), (8.0, 44.0, -21.0, 18.0, 10.0), (28.0, 40.0, -22.0, 18.0, 9.0),
+# The hull: (z, half width, bottom, top, chamfer).  The bow is just wide
+# enough to hold the gate block, corners included.
+HULL = [(-89.5, 52.5, -15.0, 16.5, 4.5), (-80.0, 52.5, -16.5, 18.0, 6.0), (-48.0, 52.5, -18.0, 18.0, 7.0),
+        (-32.0, 44.5, -20.0, 18.0, 9.0), (8.0, 43.0, -21.0, 18.0, 10.0), (28.0, 39.0, -22.0, 18.0, 9.0),
         (32.0, 34.0, -24.0, 14.0, 8.0)]
-# Cold store under the stern; the cells stand on its transom.
-STORE = [(-4.0, 30.0, -27.0, -18.0, 3.0), (13.0, 62.0, -39.0, -20.0, 6.0), (32.0, 62.0, -39.0, -20.0, 6.0)]
+# Cold store under the stern, no wider than the eight cells on its transom.
+STORE = [(-4.0, 30.0, -27.0, -18.0, 3.0), (13.0, 60.2, -39.0, -20.0, 6.0), (32.0, 60.2, -39.0, -20.0, 6.0)]
 # (z, radius) of the domes; their equator lies just above the roof.
 DOMES = ((-68.0, 19.0), (-26.0, 23.0), (13.0, 16.0))
 ROOF, EQUATOR = 18.0, 19.4
@@ -48,17 +49,17 @@ LAYOUT = {
     "turrets": [common.quay_turret(QUAYS[0]), common.quay_turret(QUAYS[1]),
                 ("S", 0.0, -17.2, -70.0), ("S", 0.0, -39.3, 22.0)],
     "projectors": [
-        # bow, above the gate
-        (36.0, 13.0, -89.7, (0, 0, -1)), (-36.0, 13.0, -89.7, (0, 0, -1)),
+        # bow, above the header of the gates
+        (36.0, 14.8, -89.6, (0, 0, -1)), (-36.0, 14.8, -89.6, (0, 0, -1)),
         # roof
         (38.0, 18.2, -77.0, (0, 1, 0)), (-38.0, 18.2, -77.0, (0, 1, 0)),
-        (32.4, 18.2, -4.0, (0, 1, 0)), (-32.4, 18.2, -4.0, (0, 1, 0)),
+        (21.0, 18.2, -4.0, (0, 1, 0)), (-21.0, 18.2, -4.0, (0, 1, 0)),
         # keel and cold store floor
         (36.0, -16.9, -76.0, (0, -1, 0)), (-36.0, -16.9, -76.0, (0, -1, 0)),
         (40.0, -39.2, 22.0, (0, -1, 0)), (-40.0, -39.2, 22.0, (0, -1, 0)),
         # flanks
-        (55.7, -1.0, -64.0, (1, 0, 0)), (-55.7, -1.0, -64.0, (-1, 0, 0)),
-        (45.4, -4.0, -14.0, (1, 0, 0)), (-45.4, -4.0, -14.0, (-1, 0, 0)),
+        (52.7, -1.0, -64.0, (1, 0, 0)), (-52.7, -1.0, -64.0, (-1, 0, 0)),
+        (44.1, -4.0, -14.0, (1, 0, 0)), (-44.1, -4.0, -14.0, (-1, 0, 0)),
         # quay tips
         (250.2, 16.0, 0.0, (1, 0, 0)), (-250.2, 16.0, 0.0, (-1, 0, 0)),
         # stern
@@ -70,13 +71,13 @@ LAYOUT = {
         ((-48.0, 10.0, -89.5), (48.0, 18.0, -46.0)),
         ((-48.0, -16.6, -89.5), (48.0, -10.0, -64.0)),
         ((-48.0, -18.0, -64.0), (48.0, -10.0, -46.0)),
-        ((51.0, -10.0, -89.5), (55.5, 10.0, -46.0)),
-        ((-55.5, -10.0, -89.5), (-51.0, 10.0, -46.0)),
+        ((48.0, -10.0, -89.5), (52.5, 10.0, -46.0)),
+        ((-52.5, -10.0, -89.5), (-48.0, 10.0, -46.0)),
         # spine
-        ((-45.0, -13.0, -46.0), (45.0, 12.0, 8.0)),
+        ((-44.0, -13.0, -46.0), (44.0, 12.0, 8.0)),
         ((-36.0, 12.0, -46.0), (36.0, 18.0, 8.0)),
         ((-36.0, -20.0, -46.0), (36.0, -13.0, 8.0)),
-        ((-40.0, -18.0, 8.0), (40.0, 14.0, 28.0)),
+        ((-39.0, -18.0, 8.0), (39.0, 14.0, 28.0)),
         ((-30.0, 14.0, 8.0), (30.0, 18.0, 28.0)),
         ((-33.0, -22.0, 8.0), (33.0, -18.0, 32.0)),
         ((-33.0, -18.0, 28.0), (33.0, 13.0, 32.0)),
@@ -85,7 +86,7 @@ LAYOUT = {
         ((-45.0, 10.0, -40.0), (-36.0, 20.0, 8.0)),
         # cold store
         ((-40.0, -35.0, 4.0), (40.0, -22.0, 13.0)),
-        ((-62.0, -39.0, 13.0), (62.0, -22.0, 32.0)),
+        ((-60.2, -39.0, 13.0), (60.2, -22.0, 32.0)),
         # water tanks
         ((11.0, -32.5, -43.0), (31.0, -20.0, -3.0)),
         ((-31.0, -32.5, -43.0), (-11.0, -20.0, -3.0)),
@@ -246,8 +247,8 @@ def water_tanks(s):
         for z in (-23.0,):
             s.cyl("TankStrap", (x, -22.0, z), 11.5, 3.0, "accent", segments=12)
         # Riser up the flank to the roof belts.
-        path = [(side * 27.0, -19.0, -42.0), (side * 54.0, -12.5, -44.0), (side * 56.2, -9.0, -44.0),
-                (side * 56.2, 10.0, -44.0), (side * 47.0, 18.6, -44.0), (side * 26.0, 18.6, -46.0)]
+        path = [(side * 27.0, -19.0, -42.0), (side * 43.0, -19.0, -44.0), (side * 51.0, -10.6, -44.0),
+                (side * 51.0, 10.6, -44.0), (side * 43.0, 18.6, -44.0), (side * 26.0, 18.6, -46.0)]
         for a, b in zip(path, path[1:]):
             s.between("Riser", a, b, 1.1, "accent")
     if fine:
@@ -269,36 +270,36 @@ def body(s):
     water_tanks(s)
 
     # One accent line runs around the hull, over the cold store a second one.
-    flank_strip(s, "Band", HULL, -89.3, 31.8, -12.0, -10.4, "accent")
-    flank_strip(s, "StoreBand", STORE, 13.0, 31.8, -26.0, -24.4, "accent")
+    flank_strip(s, "Band", HULL, -89.3, 31.8, -10.2, -8.8, "accent")
+    flank_strip(s, "StoreBand", STORE, 13.0, 31.8, -28.0, -26.4, "accent")
     if not fine:
         for side in (-1, 1):
-            common.decal(s, "Slit", (side * 55.6, 4.6, -68.0), (0.0, 0.9, 30.0), (side, 0, 0), "window")
+            common.decal(s, "Slit", (side * 52.6, 4.6, -68.0), (0.0, 0.9, 30.0), (side, 0, 0), "window")
         return
     # A few narrow light slits in bands.
     for z0, z1, y in ((-85.0, -74.0, 4.4), (-70.0, -59.0, 4.4), (-55.0, -48.5, 4.4), (-28.0, -18.0, 2.4),
                       (-10.0, 4.0, 2.4), (12.0, 24.0, 2.4)):
         flank_strip(s, "Slit", HULL, z0, z1, y, y + 0.8, "window")
-    flank_strip(s, "FrostLine", STORE, 15.0, 30.0, -34.0, -33.4, "engine")
+    flank_strip(s, "FrostLine", STORE, 15.0, 30.0, -32.8, -32.2, "engine")
     for side in (-1, 1):
         # Armour plates on the roof corners of the bow, hatches on the stern.
         s.box("RoofPlate", (side * 38.0, ROOF + 0.2, -58.0), (12.0, 0.6, 16.0), "second")
-        s.box("RoofPlate", (side * 33.0, ROOF + 0.2, 14.0), (8.0, 0.6, 14.0), "second")
+        s.box("RoofPlate", (side * 22.5, ROOF + 0.2, 22.0), (5.0, 0.6, 9.0), "second")
         # Slits of the control room beside the ramp.
         common.decal(s, "SternSlit", (side * 14.0, 9.0, 32.05), (10.0, 0.9, 0.0), (0, 0, 1), "window")
         common.decal(s, "SternSlit", (side * 14.0, -6.0, 32.05), (10.0, 0.9, 0.0), (0, 0, 1), "window")
     # The farm's sign above the gate: a sprout.
-    common.decal(s, "SproutStem", (0.0, 12.6, -89.55), (0.9, 4.6, 0.0), (0, 0, -1), "accent")
+    common.decal(s, "SproutStem", (0.0, 14.4, -89.55), (0.9, 2.6, 0.0), (0, 0, -1), "accent")
     for side in (-1, 1):
-        s.quad("SproutLeaf", [(side * 0.3, 12.6, -89.56), (side * 3.2, 12.9, -89.56), (side * 4.8, 15.4, -89.56),
-                              (side * 1.6, 15.0, -89.56)][::side], "accent")
+        s.quad("SproutLeaf", [(side * 0.3, 14.2, -89.56), (side * 3.2, 14.4, -89.56), (side * 4.8, 16.2, -89.56),
+                              (side * 1.6, 15.9, -89.56)][::side], "accent")
     if not detail:
         return
     for side in (-1, 1):
         # Cold radiators on the store's flanks and vents on the roof.
         for z in (17.0, 22.0, 27.0):
-            s.box("Radiator", (side * 62.4, -29.5, z), (1.2, 9.0, 2.6), "hull")
-        for z in (-48.0, -10.0, 20.0):
-            s.box("Vent", (side * 16.0 if z == -48.0 else side * 19.0, ROOF + 0.3, z), (4.0, 0.9, 4.0), "dark")
-    s.between("Mast", (7.0, ROOF, 24.0), (7.0, ROOF + 12.0, 24.0), 0.4, "second")
-    s.between("Mast", (-7.0, ROOF, 24.0), (-7.0, ROOF + 9.0, 24.0), 0.4, "second")
+            s.box("Radiator", (side * 60.5, -29.5, z), (1.0, 7.0, 2.6), "hull")
+        for x, z in ((16.0, -48.0), (19.0, -10.0)):
+            s.box("Vent", (side * x, ROOF + 0.3, z), (4.0, 0.9, 4.0), "dark")
+    s.between("Mast", (17.0, ROOF, 25.0), (17.0, ROOF + 12.0, 25.0), 0.4, "second")
+    s.between("Mast", (-17.0, ROOF, 25.0), (-17.0, ROOF + 9.0, 25.0), 0.4, "second")

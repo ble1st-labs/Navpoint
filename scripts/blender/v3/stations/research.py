@@ -10,7 +10,8 @@ from stations import common
 ACCENT = "#6C7BD9"
 
 FACE = -62.0
-QUAY = {"x0": 46.0, "x1": 256.0, "y": 0.0, "z": 10.0}
+# The root sits on the flank (half width 52), a hair inside it.
+QUAY = {"x0": 51.9, "x1": 261.9, "y": 0.0, "z": 10.0}
 # Sensor boom opposite the quay: instrument head, pods along the truss.
 HEAD_X, BOOM_Z = -136.0, -18.0
 PODS = (-76.0, -104.0)
@@ -18,14 +19,16 @@ PODS = (-76.0, -104.0)
 SPINDLE_Z, KEEL_Y = -12.0, -56.0
 RINGS = ((-35.0, 49.0, 3.0), (-49.0, 34.0, 2.4))
 
-# Dish: opening axis tilted towards the bow, its rim centred over z = -10.
+# Dish: opening axis tilted towards the bow, its rim centred over z = DISH_Z,
+# well aft of the gates.
+DISH_Z = 8.0
 TILT = math.radians(18.0)
 RADIUS, DEPTH, LIP = 38.0, 12.0, 3.0
 AXIS = (0.0, math.cos(TILT), -math.sin(TILT))
 UP = (0.0, math.sin(TILT), math.cos(TILT))
-VERTEX = (0.0, 19.0, -10.0 + DEPTH * math.sin(TILT))
+VERTEX = (0.0, 19.0, DISH_Z + DEPTH * math.sin(TILT))
 # Feed pod at the focus of the bowl.
-FEED = (0.0, 47.5, -15.5)
+FEED = (0.0, 47.5, DISH_Z - 5.5)
 
 # Hull sections along Z:
 # (z, flank x, bottom y, flank low y, flank high y, top y, bottom x, top x)
@@ -33,9 +36,11 @@ HULL = (
     (FACE + 0.5, 46.0, -13.0, -5.0, 5.0, 13.0, 36.0, 37.0),
     (-46.0, 52.0, -18.0, -5.0, 5.0, 15.0, 34.0, 40.0),
     (-18.0, 52.0, -19.0, -5.0, 5.0, 15.0, 34.0, 40.0),
-    (10.0, 46.0, -18.0, -5.0, 5.0, 15.0, 30.0, 34.0),
-    (26.0, 36.0, -11.0, -3.0, 5.0, 14.0, 24.0, 27.0),
-    (44.0, 22.0, 0.0, 2.0, 8.0, 12.0, 17.0, 16.0),
+    (9.0, 52.0, -18.0, -5.0, 5.0, 15.0, 32.0, 40.0),
+    # A broad stern under the collar of the dish.
+    (26.0, 49.0, -11.0, -3.0, 5.0, 14.0, 26.0, 37.0),
+    (41.0, 39.0, -2.0, 0.0, 6.0, 13.0, 22.0, 29.0),
+    (55.0, 22.0, 0.0, 2.0, 8.0, 12.0, 17.0, 16.0),
 )
 # Keel bulge that carries the four sample cells; it ends at their backs.
 LOCK = (
@@ -77,8 +82,8 @@ LAYOUT = {
     "projectors": [
         (FEED[0], FEED[1] + 2.2, FEED[2], (0, 1, 0)),           # on the feed pod
         (0.0, KEEL_Y - 2.2, SPINDLE_Z, (0, -1, 0)),             # keel cap
-        (46.0, 10.5, -44.2, (0, 0, -1)), (-46.0, 10.5, -44.2, (0, 0, -1)),  # side labs
-        (0.0, 6.0, 44.2, (0, 0, 1)),                            # stern
+        (46.0, 13.5, -44.2, (0, 0, -1)), (-46.0, 13.5, -44.2, (0, 0, -1)),  # side labs
+        (0.0, 6.0, 55.2, (0, 0, 1)),                            # stern
         (32.2, -21.5, 13.0, (1, 0, 0)), (-32.2, -21.5, 13.0, (-1, 0, 0)),   # sample lock
         (QUAY["x1"] + 0.2, 0.0, 2.0, (1, 0, 0)),                # quay tip
         (HEAD_X - 7.2, 0.0, BOOM_Z, (-1, 0, 0)),                # sensor head
@@ -88,13 +93,14 @@ LAYOUT = {
         ((-44.0, 10.0, -61.5), (44.0, 15.0, -18.0)),
         ((-40.0, -18.0, -61.5), (40.0, -10.0, -18.0)),
         ((-50.0, -18.5, -18.0), (50.0, 15.0, 10.0)),
-        ((-41.0, -15.0, 10.0), (41.0, 15.0, 26.0)),
-        ((-28.0, -4.0, 26.0), (28.0, 13.0, 44.0)),
+        ((-47.0, -15.0, 10.0), (47.0, 14.0, 26.0)),
+        ((-37.0, -6.0, 26.0), (37.0, 13.0, 41.0)),
+        ((-25.0, 0.0, 41.0), (25.0, 12.0, 55.0)),
         # Collar of the dish, rising towards the stern.
-        ((-30.0, 15.0, -50.0), (30.0, 23.0, -32.0)),
-        ((-41.0, 15.0, -32.0), (41.0, 31.0, -10.0)),
-        ((-41.0, 15.0, -10.0), (41.0, 38.0, 10.0)),
-        ((-31.0, 15.0, 10.0), (31.0, 43.0, 29.0)),
+        ((-30.0, 15.0, -32.0), (30.0, 23.0, -14.0)),
+        ((-41.0, 15.0, -14.0), (41.0, 31.0, 8.0)),
+        ((-41.0, 15.0, 8.0), (41.0, 38.0, 28.0)),
+        ((-31.0, 15.0, 28.0), (31.0, 43.0, 47.0)),
         ((-3.6, FEED[1] - 2.0, FEED[2] - 3.6), (3.6, FEED[1] + 2.0, FEED[2] + 3.6)),
         # Side labs.
         ((40.0, 10.0, -44.0), (52.0, 16.5, -20.0)),
@@ -186,7 +192,7 @@ def hull(s, detail, fine):
     main = octagon_loft(s, "Hull", HULL, "hull")
     common.carve_gate(s, LAYOUT, main)
     for side in (-1, 1):
-        flank_strip(s, "FlankStripe", side, -61.0, 43.0, -4.4, -3.0, "accent")
+        flank_strip(s, "FlankStripe", side, -61.0, 52.0, -4.4, -3.0, "accent")
         chamfer_panel(s, "Panel", side, -16.0, 8.0, 0.12, 0.8, "second")
         chamfer_panel(s, "Panel", side, 14.0, 40.0, 0.12, 0.8, "second")
         if not fine:
@@ -207,8 +213,9 @@ def hull(s, detail, fine):
         common.decal(s, "BrowSlit", (x, 11.4, front), (12.0, 0.8, 0.0), ahead, "window")
     # Deck plate ahead of the dish.
     deck = lambda z: section_at(z)[5] + 0.08
-    s.quad("BrowPlate", [(16.0, deck(-46.5), -46.5), (16.0, deck(-55.0), -55.0), (-16.0, deck(-55.0), -55.0),
-                         (-16.0, deck(-46.5), -46.5)], "second")
+    for z0, z1 in ((-55.0, -46.0), (-46.0, -40.0)):
+        s.quad("BrowPlate", [(16.0, deck(z1), z1), (16.0, deck(z0), z0), (-16.0, deck(z0), z0),
+                             (-16.0, deck(z1), z1)], "second")
     if not detail:
         return
     for side in (-1, 1):
@@ -239,7 +246,7 @@ def dish(s, detail, fine):
     step = 2.0 * math.pi / sectors
     outer = RADIUS + LIP
     flare = outer + 5.0
-    base = lambda phi: (flare * math.cos(phi), 8.0, -10.0 + flare * math.sin(phi))
+    base = lambda phi: (flare * math.cos(phi), 8.0, DISH_Z + flare * math.sin(phi))
     for i in range(sectors):
         a, b = i * step, (i + 1) * step
         for ring, (r0, r1) in enumerate(zip(radii, radii[1:])):

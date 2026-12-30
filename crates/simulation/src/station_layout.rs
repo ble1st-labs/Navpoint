@@ -26,7 +26,8 @@ pub struct StationSpec {
     pub hull: &'static [LocalAabb],
 }
 
-/// Schlund: eine Öffnung in der Frontfläche mit zwei Bahnen und einem Torpaar.
+/// Schlund: eine Öffnung in der Frontfläche mit zwei Bahnen, durch einen
+/// Pfosten geteilt.  Jede Bahn ist eine Bucht mit eigenem Tor.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct DockGate {
     /// Mitte der Öffnung; `z` ist die Frontfläche.
@@ -35,7 +36,9 @@ pub struct DockGate {
     pub size: Vec3,
     /// Die Bahnen liegen bei `centre.x ± lane`.
     pub lane: f32,
-    /// Index in [`DockSite::doors`](crate::DockSite::doors).
+    /// Index des Tors der ersten Bahn (`+x`) in
+    /// [`DockSite::doors`](crate::DockSite::doors); die zweite Bahn hat den
+    /// nächsten.
     pub door: usize,
 }
 
