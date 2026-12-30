@@ -171,8 +171,8 @@ pub(crate) fn sync_equipment(content: &mut Connection) -> Result<()> {
                 fit.slot_count(),
                 default_utility,
                 scanner_range(stats.size),
-                decoy_launchers(stats.size),
-                decoy_capacity(stats.size)
+                decoy_launchers(stats.asset_id, stats.size),
+                decoy_capacity(stats.asset_id, stats.size)
             ],
         )?;
     }

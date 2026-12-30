@@ -462,7 +462,7 @@ fn a_dense_swarm_is_harder_to_shoot_down() {
         let (mut world, player) = fixture(&[]);
         incoming(&mut world, player, id, 600.0);
         let rocket = projectiles(&mut world)[0].clone();
-        rocket.hitpoints / weapon("weapon.point_defense.base.m").damage
+        rocket.hitpoints / weapon("weapon.point_defense.base.s").damage
     };
     assert!(hits("weapon.swarm.base.s") <= 1.0);
     assert!(hits("weapon.swarm.dense.s") > 1.0);

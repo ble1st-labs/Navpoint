@@ -7,7 +7,7 @@ use std::sync::LazyLock;
 
 use bevy::{asset::AssetServer, prelude::*};
 use navpoint_simulation::{
-    MODULE_DEFINITIONS, ModuleSize, WEAPON_DEFINITIONS, WeaponDefinition, WeaponFamily,
+    FiringArc, MODULE_DEFINITIONS, ModuleSize, WEAPON_DEFINITIONS, WeaponDefinition, WeaponFamily,
 };
 
 use crate::hardpoint_view::HardpointView;
@@ -86,13 +86,13 @@ pub(crate) struct ArticulatedTurretPivots {
     pub(crate) pitch: Entity,
 }
 
-/// Dorsal turret elevation limits so the barrel never depresses/clips into
-/// the ship's own hull deck, tail, or silos.
-pub(crate) const MIN_TURRET_PITCH: f32 = 0.0;
+/// Highest elevation a turret model is drawn at.
 pub(crate) const MAX_TURRET_PITCH: f32 = 1.0;
 
-pub(crate) fn clamp_dorsal_turret_pitch(pitch: f32) -> f32 {
-    pitch.clamp(MIN_TURRET_PITCH, MAX_TURRET_PITCH)
+/// The barrel goes as far below its mounting plane as the mount may aim; a
+/// mount without a lower limit of its own stays level.
+pub(crate) fn clamp_turret_pitch(pitch: f32, arc: &FiringArc) -> f32 {
+    pitch.clamp(arc.min_pitch.unwrap_or(0.0), MAX_TURRET_PITCH)
 }
 
 /// Decompose a ship-local canonical aim direction (`-Z` forward, `+Y` up,
@@ -230,8 +230,8 @@ pub(crate) fn sync_articulated_turrets(
         } else {
             turret_yaw_pitch(mount_local_aim)
         };
-        // Never allow a turret barrel to depress below its own deck or hull wall.
-        let pitch = clamp_dorsal_turret_pitch(raw_pitch);
+        // Never draw a barrel below what its mount may aim at.
+        let pitch = clamp_turret_pitch(raw_pitch, &view.definition.firing_arc);
         let yaw_rot = Quat::from_rotation_y(yaw);
         let pitch_rot = Quat::from_rotation_x(pitch);
         if let Ok(mut yaw_tf) = transforms.get_mut(pivots.yaw)
@@ -443,9 +443,14 @@ mod tests {
                 "aim={expected:?} yaw={yaw} pitch={pitch} actual={actual:?}"
             );
         }
-        assert_eq!(clamp_dorsal_turret_pitch(-0.7), MIN_TURRET_PITCH);
-        assert_eq!(clamp_dorsal_turret_pitch(1.8), MAX_TURRET_PITCH);
-        assert!((clamp_dorsal_turret_pitch(0.45) - 0.45).abs() < 1e-6);
+        // A ship turret is drawn down to its limit, a mount without one level.
+        let ship = navpoint_simulation::STANDARD_HARDPOINTS[2].firing_arc;
+        let depression = navpoint_simulation::SHIP_TURRET_DEPRESSION;
+        assert_eq!(clamp_turret_pitch(-0.7, &ship), -depression);
+        assert_eq!(clamp_turret_pitch(1.8, &ship), MAX_TURRET_PITCH);
+        assert!((clamp_turret_pitch(0.45, &ship) - 0.45).abs() < 1e-6);
+        let unlimited = FiringArc::default();
+        assert_eq!(clamp_turret_pitch(-0.7, &unlimited), 0.0);
 
         // Verify 90° port/starboard hull-wall mounts reconstruct exact ship-local
         // ventral (-Y) and outward (±X) aim directions via rest_rot * yaw * pitch.

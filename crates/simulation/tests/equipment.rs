@@ -27,7 +27,10 @@ fn every_ship_has_a_utility_slot_a_scanner_and_decoys() {
         assert_eq!(stats.asset_id, fit.asset_id);
         assert!(fit.slot_count() >= 1, "{}", stats.name);
         assert!(scanner_range(stats.size) > 0.0);
-        assert!(decoy_capacity(stats.size) >= decoy_launchers(stats.size) * DECOYS_PER_LAUNCHER);
+        assert!(
+            decoy_capacity(stats.asset_id, stats.size)
+                >= decoy_launchers(stats.asset_id, stats.size) * DECOYS_PER_LAUNCHER
+        );
         for utility in fit.free_slots.iter().flatten().chain(fit.hardpoint_slots) {
             assert!(utility.fits(stats.size), "{} {utility:?}", stats.name);
         }

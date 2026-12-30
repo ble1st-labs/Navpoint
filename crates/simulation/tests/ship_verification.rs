@@ -355,8 +355,13 @@ fn fires(
 
 /// A single small missile on its way to `target`.
 fn incoming_missile(world: &mut World, target: Entity, from: Vec3) {
+    incoming(world, target, from, "weapon.missile.base.s");
+}
+
+/// A single missile of the weapon `id` on its way to `target`.
+fn incoming(world: &mut World, target: Entity, from: Vec3, id: &str) {
     let shooter = enemy(world, from);
-    let weapon = weapon_by_id("weapon.missile.base.s").unwrap();
+    let weapon = weapon_by_id(id).unwrap();
     let aim = world.get::<Position>(target).unwrap().0 - from;
     *world.get_mut::<Heading>(shooter).unwrap() =
         Heading::new((-aim.x).atan2(-aim.z), (aim.y / aim.length()).asin());
@@ -424,40 +429,104 @@ fn every_mount_of_every_ship_takes_and_fires_its_weapons() {
     assert!(failed.is_empty(), "{failed:?}");
 }
 
-/// Point defense on every turret engages a missile which passes by it, and
-/// from size M on destroys it: the small gun needs two hits and has time for
-/// one (`docs/ship-verification.md`).
+/// Point defense of every size on every turret destroys a missile which
+/// passes by it.
 #[test]
 fn point_defence_on_any_turret_of_any_ship_intercepts() {
     let mut failed = Vec::new();
     for class in SHIP_CLASSES {
         for (index, mount) in class.hardpoint_definitions.iter().enumerate() {
-            let Some(module) = candidates(mount)
-                .into_iter()
-                .filter(|module| {
-                    module.weapon.is_some_and(|weapon| {
-                        weapon.family == WeaponFamily::PointDefense
-                            && weapon.variant == WeaponVariant::Base
-                    })
-                })
-                .max_by_key(|module| module.weapon.map(|weapon| weapon.size as u8))
-            else {
-                continue;
-            };
-            let strong = module.weapon.unwrap().size != ModuleSize::Small;
-            let done = any_flyby(class, index, module, |event, player| {
-                if strong {
-                    matches!(event, CombatEvent::ProjectileIntercepted { by, .. } if *by == player)
-                } else {
-                    matches!(event, CombatEvent::PointDefenseFired { owner, .. } if *owner == player)
+            for module in point_defences(mount).filter(|module| {
+                module
+                    .weapon
+                    .is_some_and(|w| w.variant == WeaponVariant::Base)
+            }) {
+                let done = any_flyby(
+                    class,
+                    index,
+                    module,
+                    |event, player| matches!(event, CombatEvent::ProjectileIntercepted { by, .. } if *by == player),
+                );
+                if !done {
+                    failed.push((mount.id, module.id));
                 }
-            });
-            if !done {
-                failed.push((mount.id, module.id));
             }
         }
     }
     assert!(failed.is_empty(), "{failed:?}");
+}
+
+/// Every point defense `mount` takes, in every variant and size.
+fn point_defences(mount: &HardpointDefinition) -> impl Iterator<Item = &'static ModuleDefinition> {
+    candidates(mount).into_iter().filter(|module| {
+        module
+            .weapon
+            .is_some_and(|weapon| weapon.family == WeaponFamily::PointDefense)
+    })
+}
+
+/// The small point defense, charged and facing forward, destroys a standard
+/// guided missile of any size before it hits, wherever the own hull leaves the
+/// turret a view: fired from ahead or abeam at the range of the smallest
+/// launcher, from astern at 1200, which leaves a slow turret the time to swing
+/// round.  Two places are too long for a gun: the close guard reaches half as
+/// far and on the sides of the Kogge and the Amboss a missile strikes the hull
+/// before it gets that near, as one from astern does before it is in reach of
+/// the bow turret of the Amboss.
+#[test]
+fn small_point_defence_stops_a_standard_missile_before_it_hits() {
+    let mut failed = Vec::new();
+    let mut tried = 0;
+    for class in SHIP_CLASSES {
+        for (index, mount) in class.hardpoint_definitions.iter().enumerate() {
+            let small = point_defences(mount)
+                .filter(|module| module.size == ModuleSize::Small)
+                .collect::<Vec<_>>();
+            for module in small {
+                let close = module
+                    .weapon
+                    .is_some_and(|w| w.variant == WeaponVariant::CloseGuard);
+                let muzzle = muzzle_world_position(Vec3::ZERO, Heading::new(0.0, 0.0), mount);
+                for (yaw, range) in [(0.0, 900.0), (90.0, 900.0), (-90.0, 900.0), (180.0, 1200.0)] {
+                    let direction = mount_direction(mount, yaw, 25.0);
+                    let long_side = matches!(class.id, ShipClassId::Kogge | ShipClassId::Amboss);
+                    if close && long_side && yaw != 180.0
+                        || mount.id == "amboss_turret_1" && yaw == 180.0
+                        || direction_occluded_by_self(
+                            occlusion_origin_local(mount),
+                            direction,
+                            range,
+                            class.self_occlusion_boxes,
+                        )
+                    {
+                        continue;
+                    }
+                    for missile in ["s", "m", "l"] {
+                        let (mut world, player) = open_space(class);
+                        moor(&mut world, player);
+                        swap_weapon(&mut world, player, index, Some(module)).unwrap();
+                        world.entity_mut(player).remove::<DockedTo>();
+                        ready(&mut world, player, index);
+                        let id = format!("weapon.missile.base.{missile}");
+                        incoming(&mut world, player, muzzle + direction * range, &id);
+                        let shield = world.get::<ShieldState>(player).unwrap().current;
+                        tried += 1;
+                        let stopped = run_until(&mut world, 4.0, |world| {
+                            world.resource::<CombatEvents>().items.iter().any(|event| {
+                                matches!(event, CombatEvent::ProjectileIntercepted { .. })
+                            })
+                        });
+                        if !stopped || world.get::<ShieldState>(player).unwrap().current < shield {
+                            failed.push((mount.id, module.id, yaw, missile));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    println!("{tried} approaches");
+    assert!(tried > 0);
+    assert!(failed.is_empty(), "{} of {tried}: {failed:?}", failed.len());
 }
 
 // ---------------------------------------------------------------------------
@@ -629,10 +698,14 @@ fn only_the_scout_recovers_a_capsule() {
 fn every_ship_throws_decoys_and_refills_them_while_docked() {
     for class in SHIP_CLASSES {
         let (mut world, player) = open_space(class);
-        let (size, _) = class_fit(class.id);
+        let (size, fit) = class_fit(class.id);
         let full = world.get::<ShipEquipment>(player).unwrap().decoys;
-        assert_eq!(full, decoy_capacity(size), "{}", class.name);
-        let salvo = decoy_launchers(size) * DECOYS_PER_LAUNCHER;
+        assert_eq!(full, decoy_capacity(fit.asset_id, size), "{}", class.name);
+        let launchers = decoy_launchers(fit.asset_id, size);
+        if class.id == ShipClassId::Amboss {
+            assert_eq!((launchers, full), (4, 64));
+        }
+        let salvo = launchers * DECOYS_PER_LAUNCHER;
         assert_eq!(
             launch_decoys(&mut world, player),
             Ok(salvo),
@@ -1130,4 +1203,71 @@ fn every_ship_couples_and_parts_as_guest_and_as_host() {
         }
     }
     assert!(failed.is_empty(), "{failed:#?}");
+}
+
+/// A deck turret reaches ten degrees below its mounting plane, no further, and
+/// only where the own hull leaves it a view.
+#[test]
+fn deck_turrets_look_ten_degrees_below_their_plane() {
+    let mut open = 0;
+    for class in SHIP_CLASSES {
+        for mount in class.hardpoint_definitions {
+            if !mount.is_rotating() {
+                continue;
+            }
+            let arc = mount.firing_arc;
+            assert!(
+                arc.contains_direction(direction_from_local_yaw_pitch(0.0, -9.9f32.to_radians()))
+            );
+            assert!(
+                !arc.contains_direction(direction_from_local_yaw_pitch(0.0, -10.1f32.to_radians()))
+            );
+            open += (0..36)
+                .filter(|&step| {
+                    !direction_occluded_by_self(
+                        occlusion_origin_local(mount),
+                        mount_direction(mount, step as f32 * 10.0, -9.0),
+                        400.0,
+                        class.self_occlusion_boxes,
+                    )
+                })
+                .count();
+        }
+    }
+    println!("{open} clear directions below the mounting planes");
+    assert!(open > 0);
+}
+
+/// A turret fires at a ship below its mounting plane.
+#[test]
+fn a_deck_turret_fires_below_its_mounting_plane() {
+    let class = ship_class_by_id(ShipClassId::Scout);
+    let (index, mount) = class
+        .hardpoint_definitions
+        .iter()
+        .enumerate()
+        .find(|(_, mount)| mount.is_rotating())
+        .unwrap();
+    let (yaw, direction) = (0..36)
+        .map(|step| step as f32 * 10.0)
+        .map(|yaw| (yaw, mount_direction(mount, yaw, -8.0)))
+        .find(|&(_, direction)| {
+            !direction_occluded_by_self(
+                occlusion_origin_local(mount),
+                direction,
+                400.0,
+                class.self_occlusion_boxes,
+            )
+        })
+        .expect("a clear direction below the deck");
+    let (mut world, player) = open_space(class);
+    ready(&mut world, player, index);
+    let muzzle = muzzle_world_position(Vec3::ZERO, Heading::new(0.0, 0.0), mount);
+    let target = enemy(&mut world, muzzle + direction * 200.0);
+    assign_target(&mut world, player, index, Some(target)).unwrap();
+    set_turret_mode(&mut world, player, TurretMode::FireAtWill);
+    assert!(
+        run_until(&mut world, 10.0, |world| fired_by(world, player, index)),
+        "no shot at {yaw} degrees, 8 degrees down"
+    );
 }

@@ -141,8 +141,9 @@ pub(crate) fn kind_of(weapon: &WeaponDefinition) -> ProjectileKind {
     }
 }
 
-/// Sized so that point defense of medium size stops a torpedo with two hits
-/// and everything smaller with one; a mine lies still and takes its time.
+/// Sized so that point defense of small size stops a guided missile with one
+/// hit, medium size a torpedo with two hits and everything smaller with one;
+/// a mine lies still and takes its time.
 fn hitpoints(weapon: &WeaponDefinition) -> f32 {
     if weapon.effect == Some(WeaponEffect::HardToIntercept) {
         return 8.0;

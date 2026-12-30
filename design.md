@@ -161,7 +161,7 @@ Modelle, Turmpositionen, Container, Docks, Buchten, Drohnen und Fahrwerk: [Schif
 ### 3.2 Rundumschutz: 360°-Schilde, gestaffelte Turm-Kurve und No-Fire-Selbstschutz
 
 - **Landefähigkeit bleibt verbindlich:** Alle Schiffe behalten eine flache, hardpointfreie `-Y`-Unterseite. Zusätzliche Türme größerer Klassen sitzen ausschließlich bündig versenkt auf `+Y`-Decks (Bug, Heck und seitliche Schulter-/Flankensponsons deutlich über der Landeebene, ohne Turmhügel).
-- **360°-Drehkränze ohne Clipping oder Selbstbeschuss:** Alle rotierenden Türme drehen horizontal voll um `360°` (`yaw_half_angle = PI`), nutzen aber eine deckfreie Mindestelevation (`min_pitch >= 0.05 rad` auf Oberdecks) sowie eine deterministische Strahl-vs.-Eigenschiff-Prüfung (`FireBlockReason::SelfOccluded`) gegen lokale Kollisionsboxen von Rumpf, Brücke, Insel, Kran, Kapseln und Flügeln. Ein Turm klippt niemals durch eigene Bauteile und feuert nicht durch eigene Flügel oder Aufbauten hindurch; auf mehrtürmigen Schiffen übernimmt der jeweils freie Nachbarturm.
+- **360°-Drehkränze ohne Clipping oder Selbstbeschuss:** Alle rotierenden Türme drehen horizontal voll um `360°` (`yaw_half_angle = PI`), zielen bis `10°` unter ihre Montageebene und nutzen eine deterministische Strahl-vs.-Eigenschiff-Prüfung (`FireBlockReason::SelfOccluded`) gegen lokale Kollisionsboxen von Rumpf, Brücke, Insel, Kran, Kapseln und Flügeln. Ein Turm klippt niemals durch eigene Bauteile und feuert nicht durch eigene Flügel oder Aufbauten hindurch; auf mehrtürmigen Schiffen übernimmt der jeweils freie Nachbarturm.
 - **360°-Kugelschilde nach Größe und Rolle:** Jedes Schiff erhält einen 360°-Energieschild, der auch die unbewaffnete Lande-Unterseite bei Anflug und Manövern schützt. Schildkapazität, Regenerationsrate und Regenerations-Delay skalieren nach Größe und Rolle (implementiert für die vier M2-Klassen `Scout 160`, `Standard 260`, `Miner 650`, `Hauler 1.400`; Konzept-Zielwerte für alle 30 Katalogschiffe in `docs/ship-concepts.md`). Schildregeneration ist an `EnergyState` (`EnergyPriority::WeaponsDefense`) gekoppelt und unterliegt einem Treffer-Delay sowie einem längeren Reboot-Delay nach Schildbruch.
 
 ## 4. Modulare Asset-Familien
@@ -369,7 +369,7 @@ Ablauf wie in §4.14, mit zwei Unterschieden: Die Leitführung übernimmt an der
 ### 4.16 U-Platz und Täuschkörperwerfer
 
 - **Jedes Schiff hat mindestens einen U-Platz**, sichtbar als quadratische warngelbe Fassung (rund bleibt Türmen, achteckig Projektoren vorbehalten).
-- **Jedes Schiff hat fest eingebaute Täuschkörperwerfer** (2 an S und M, 4 ab L), zusätzlich zum U-Platz und außerhalb von Buchten, Containerwegen, Drohnenschächten, Düsen und Kanzeln.
+- **Jedes Schiff hat fest eingebaute Täuschkörperwerfer** (2 an S und M, 4 ab L und am Amboss), zusätzlich zum U-Platz und außerhalb von Buchten, Containerwegen, Drohnenschächten, Düsen und Kanzeln.
 - **Täuschkörper sind heiße, glühende Kugeln. Sie sind Munition und müssen fabriziert werden.** Magazine, Salven und Fertigung führt die Simulation ([universelle Loadouts, Abschnitt 4a](docs/universal-loadouts.md#4a-täuschkörper-munition)).
 - **Jedes Schiff hat einen eingebauten Scanner** ohne eigenes Bauteil am Modell; U-Belegung und Werte stehen in Abschnitt 4b.
 - `LAYOUT` der Schiffsmodule führt `utility` und `decoys`; der Modellviewer wirft Täuschkörper mit dem Knopf oder `T` (`crates/game/src/decoys.rs`).

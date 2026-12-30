@@ -13,9 +13,11 @@ use common::{paths, registered_world};
 /// every ship had a class a fresh one had
 /// `9c62fe6c6190c765879f5fe8ee32ccea63dc6fc4ac4f9431455b5efa5ce7836e`, before
 /// the building goods
-/// `36d27e782390c5855afbca8ad79442409f1e6e4095b81c7ce395a9e21acdb943`.
+/// `36d27e782390c5855afbca8ad79442409f1e6e4095b81c7ce395a9e21acdb943`, before
+/// the stronger point defense
+/// `b32110df54eb3bdbcd097165abeaf13b44239d605d2ae2dfaeccc9a9a82525f7`.
 const CONTENT_HASH_WITHOUT_SHIP_STATS: &str =
-    "b32110df54eb3bdbcd097165abeaf13b44239d605d2ae2dfaeccc9a9a82525f7";
+    "3ef5a1ba7f0f4902835a7988ac823a06431897c74c4fe426a513f0345df4c1e2";
 
 type Row = (String, String, String, Option<String>, f32, f32, f32);
 

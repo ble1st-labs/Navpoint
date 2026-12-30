@@ -141,7 +141,7 @@ Werte stehen als **S · M · L**. **Ladung/Cooldown** in Sekunden; beides läuft
 | Lenkraketen (Missile 1) | folgen dem Ziel | M | 1,40/1,80 · 1,80/2,20 · 2,40/2,80 | 12 · 8 · 6 | 30 · 55 · 90 | 18 · 32 · 52 | Katalog |
 | Torpedo | langsam, sehr stark, gegen Stationen und Großschiffe | M (L) | – · – · 4,00/6,00 | – · – · 3 | – · – · 260 | – · – · 80 | neu |
 | Minenwerfer | legt Minen hinter dem Schiff | M | 1,00/2,00 · 1,20/2,50 · 1,60/3,00 | 10 · 8 · 6 | 40 · 70 · 120 | 10 · 18 · 30 | neu |
-| Punktverteidigung (Point Defense 1) | beschießt nur Raketen, Minen und Drohnen; dazu 2 · 4 · 8 E/s | T | 0,35/0,20 · 0,50/0,28 · 0,70/0,38 | 160 · 120 · 90 | 4 · 7 · 12 | 3 · 5 · 8 | Katalog |
+| Punktverteidigung (Point Defense 1) | beschießt nur Raketen, Minen und Drohnen; dazu 2 · 4 · 8 E/s | T | 0,35/0,20 · 0,50/0,28 · 0,70/0,38 | 160 · 120 · 90 | 7 · 10 · 14 | 3 · 5 · 8 | Katalog |
 | Defense Pulse 1 | Selbstverteidigung von Stationen; dazu 8 · 16 · 24 E/s | T | 1,10/0,55 · 1,10/0,55 · 1,40/0,70 | keine | 18 · 18 · 32 | 12 · 12 · 20 | Katalog |
 | Mining Beam 1-F | fester Bergbaustrahl, 2 · 4 · 8 Einheiten/s; dazu 4 · 8 · 16 E/s | F | 0,80/0,40 · 1,00/0,50 · 1,30/0,70 | keine | 6 · 12 · 24 | 6 · 12 · 24 | Katalog |
 | Mining Beam 1-T | Bergbaustrahl am Turm, sonst wie 1-F | T | 1,10/0,55 · 1,30/0,65 · 1,60/0,85 | keine | 8 · 16 · 32 | 9 · 16 · 30 | Katalog |
@@ -182,9 +182,9 @@ Jede Waffe hat neben der Grundform (4.2) drei Varianten, die etwas besser und et
 | Minenwerfer | **Näherung** | zündet in der Nähe | 1/2 · 1,2/2,5 · 1,6/3 | 10 · 8 · 6 | 28 · 49 · 84 | 10 · 18 · 30 |
 | Minenwerfer | **Lockmine** | tarnt sich als Fracht | 1/2 · 1,2/2,5 · 1,6/3 | 5 · 4 · 3 | 40 · 70 · 120 | 10 · 18 · 30 |
 | Minenwerfer | **Haftmine** | klebt am Ziel und bremst es 5 s | 1/2 · 1,2/2,5 · 1,6/3 | 10 · 8 · 6 | 24 · 42 · 72 | 10 · 18 · 30 |
-| Punktverteidigung | **Laser** | keine Munition | 0,49/0,2 · 0,7/0,28 · 0,98/0,38 | keine | 4 · 7 · 12 | 3 · 5 · 8 |
-| Punktverteidigung | **Flak** | Splitterwolke, trifft mehrere Raketen | 0,7/0,2 · 1/0,28 · 1,4/0,38 | 160 · 120 · 90 | 6 · 11 · 18 | 5 · 8 · 12 |
-| Punktverteidigung | **Nahwächter** | Reichweite ×0,5 | 0,21/0,2 · 0,3/0,28 · 0,42/0,38 | 160 · 120 · 90 | 3 · 6 · 10 | 2 · 4 · 6 |
+| Punktverteidigung | **Laser** | keine Munition | 0,49/0,2 · 0,7/0,28 · 0,98/0,38 | keine | 7 · 10 · 14 | 3 · 5 · 8 |
+| Punktverteidigung | **Flak** | Splitterwolke, trifft mehrere Raketen | 0,7/0,2 · 1/0,28 · 1,4/0,38 | 160 · 120 · 90 | 11 · 16 · 22 | 5 · 8 · 12 |
+| Punktverteidigung | **Nahwächter** | Reichweite ×0,5 | 0,21/0,2 · 0,3/0,28 · 0,42/0,38 | 160 · 120 · 90 | 7 · 10 · 14 | 2 · 4 · 6 |
 | Defense Pulse | **Wachfeuer** | gegen Jäger | 0,77/0,55 · 0,77/0,55 · 0,98/0,7 | keine | 13 · 13 · 22 | 8 · 8 · 14 |
 | Defense Pulse | **Bollwerk** | gegen Großschiffe | 1,54/0,55 · 1,54/0,55 · 1,96/0,7 | keine | 27 · 27 · 48 | 19 · 19 · 32 |
 | Defense Pulse | **Lähmer** | Antrieb des Ziels 3 s aus | 1,1/0,55 · 1,1/0,55 · 1,4/0,7 | keine | 7 · 7 · 13 | 12 · 12 · 20 |
@@ -269,7 +269,7 @@ Die Faktoren der Schadensart gelten getrennt: Der Anteil eines Schusses, der auf
 
 **Minen:** Abzug ohne Ziel, die Mine liegt hinter dem Heck. Jedes fremde Schiff, das ihr mit dem Rumpf auf den Zündradius nahe kommt, löst sie aus, auch ein neutrales. Die Lockmine sieht für andere wie ein Frachtbehälter aus und wird von deren Punktverteidigung nicht beschossen. Die Haftmine halbiert die Höchstgeschwindigkeit für 5 s.
 
-**Punktverteidigung:** arbeitet in jedem Turmmodus selbst. Sie schießt nur auf fremde Geschosse und Minen (Drohnen gibt es in der Simulation noch nicht) und dreht sich schon auf ein Geschoss ein, bevor es in Reichweite ist. Ihr Schaden zählt ohne Faktor gegen die Trefferpunkte des Geschosses; Flak trifft alles im Splitterradius.
+**Punktverteidigung:** arbeitet in jedem Turmmodus selbst. Sie schießt nur auf fremde Geschosse und Minen (Drohnen gibt es in der Simulation noch nicht) und dreht sich schon auf ein Geschoss ein, bevor es in Reichweite ist. Ihr Schaden zählt ohne Faktor gegen die Trefferpunkte des Geschosses; Flak trifft alles im Splitterradius. Schon die kleine zerstört eine Lenkrakete mit einem Treffer; M und L machen je Sekunde so viel Schaden wie S (Grundform `20`, Laser `14,3`, Flak rund `16`, Nahwächter `33`). Sie braucht Zeit zum Drehen (S-Schiffe `2 rad/s`, M `1,5 rad/s`): Eine Rakete von achtern aus 900 u kommt an einem nach vorn stehenden Turm eines M-Schiffs durch.
 
 | Geschoss | Trefferpunkte |
 |---|---:|
@@ -286,6 +286,8 @@ Die Faktoren der Schadensart gelten getrennt: Der Anteil eines Schusses, der auf
 **Bergbaustrahlen** auf Waffenfassungen fördern und beschädigen keine Schiffe. Sie nehmen den gewählten Asteroiden, sonst den nächsten, solange der Abzug gehalten wird. Die Vorliebe des Feinstrahls für wertvolles Erz hat noch keine Wirkung, weil es nur eine Erzsorte gibt.
 
 **Versorgung:** Bekommt eine Waffe ihren Dauerbedarf nicht voll, schießt sie nicht.
+
+**Höhenwinkel:** Drehbare Schiffsfassungen zielen bis `10°` unter ihre Montageebene (bei Seitenfassungen von der Bordwand aus). Was der eigene Rumpf verdeckt, bleibt verdeckt. Stationstürme haben ihre eigene Grenze.
 
 **Turmmodi:** eine Einstellung je Spielerschiff für alle drehbaren Fassungen mit Kanonen und Lasern. Türme feuern ohne Abzug, sobald Modul und Fassung eingeschaltet sind.
 
@@ -333,6 +335,8 @@ Große Waffen treffen kleine Schiffe nicht immer. Deshalb lohnen sich gegen Jäg
 | L | 4 | 20 | 80 | 5 |
 | XL | 4 | 24 | 96 | 6 |
 | XXL | 4 | 32 | 128 | 8 |
+
+Ausnahme: Der Amboss (M) hat wie sein Modell 4 Werfer, also Magazin 64 und Salven zu 16.
 
 ## 4b. U-Plätze und Scanner in der Simulation
 

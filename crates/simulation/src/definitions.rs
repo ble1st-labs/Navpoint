@@ -323,6 +323,10 @@ impl LocalAabb {
     }
 }
 
+/// How far a ship turret looks below the plane it is mounted on, 10 degrees.
+/// Its own hull still covers what lies behind it.
+pub const SHIP_TURRET_DEPRESSION: f32 = core::f32::consts::PI / 18.0;
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct FiringArc {
     pub min_range: f32,
@@ -330,8 +334,8 @@ pub struct FiringArc {
     pub yaw_half_angle: f32,
     pub pitch_half_angle: f32,
     /// Optional explicit lower pitch limit (radians). When `None`, the arc is
-    /// symmetric `[-pitch_half_angle, +pitch_half_angle]`. Dorsal turrets set
-    /// `Some(0.0)` (or positive) so barrels never depress into the own hull or wings.
+    /// symmetric `[-pitch_half_angle, +pitch_half_angle]`.  Ship turrets set
+    /// `Some(-SHIP_TURRET_DEPRESSION)`, measured from their mounting plane.
     pub min_pitch: Option<f32>,
 }
 
@@ -1625,7 +1629,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 400.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 1.0,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.5,
         aim_tolerance: 0.035,
@@ -1668,7 +1672,7 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 425.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 0.9,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 2.0,
         aim_tolerance: 0.03,
@@ -1691,7 +1695,7 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 350.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 0.9,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.0,
         aim_tolerance: 0.05,
@@ -1711,7 +1715,7 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 350.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 0.9,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.0,
         aim_tolerance: 0.05,
@@ -1731,7 +1735,7 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 350.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 0.9,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.0,
         aim_tolerance: 0.05,
@@ -1794,7 +1798,7 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 500.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 0.9,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 0.7,
         aim_tolerance: 0.035,
@@ -1819,7 +1823,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 400.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 1.1,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.5,
         aim_tolerance: 0.035,
@@ -1899,7 +1903,7 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
             max_range: 400.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 1.1,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.5,
         aim_tolerance: 0.035,

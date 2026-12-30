@@ -201,14 +201,17 @@ pub const fn scanner_range(size: ShipSize) -> f32 {
     }
 }
 
-pub const fn decoy_launchers(size: ShipSize) -> u32 {
+/// Werfer eines Schiffs: nach Größe, beim Amboss vier wie am Modell.
+pub fn decoy_launchers(asset_id: &str, size: ShipSize) -> u32 {
     match size {
+        _ if asset_id == "ship.concept.01.werft" => 4,
         ShipSize::Small | ShipSize::Medium => 2,
         _ => 4,
     }
 }
 
-pub const fn decoy_capacity(size: ShipSize) -> u32 {
+/// Magazin: je Werfer ein Vorrat nach Größe.
+pub fn decoy_capacity(asset_id: &str, size: ShipSize) -> u32 {
     let per_launcher = match size {
         ShipSize::Small => 12,
         ShipSize::Medium => 16,
@@ -216,7 +219,7 @@ pub const fn decoy_capacity(size: ShipSize) -> u32 {
         ShipSize::ExtraLarge => 24,
         ShipSize::Huge => 32,
     };
-    decoy_launchers(size) * per_launcher
+    decoy_launchers(asset_id, size) * per_launcher
 }
 
 /// Standardbelegung eines Schiffs.
@@ -314,7 +317,7 @@ impl ShipEquipment {
         let (size, fit) = class_fit(class);
         Self {
             utility: fit.free_slots.to_vec(),
-            decoys: decoy_capacity(size),
+            decoys: decoy_capacity(fit.asset_id, size),
             decoy_cooldown: 0.0,
             reload_progress: 0.0,
         }
@@ -336,7 +339,7 @@ impl ShipEquipment {
                 .iter()
                 .flatten()
                 .all(|utility| utility.fits(size))
-            && self.decoys <= decoy_capacity(size)
+            && self.decoys <= decoy_capacity(fit.asset_id, size)
             && self.decoy_cooldown.is_finite()
             && self.decoy_cooldown >= 0.0
             && self.reload_progress.is_finite()
@@ -426,7 +429,7 @@ pub fn launch_decoys(world: &mut World, ship: Entity) -> Result<u32, DecoyError>
     let Some(class) = world.get::<ShipState>(ship).map(|state| state.class.id) else {
         return Err(DecoyError::NoLauncher);
     };
-    let (size, _) = class_fit(class);
+    let (size, fit) = class_fit(class);
     let Some(mut equipment) = world.get_mut::<ShipEquipment>(ship) else {
         return Err(DecoyError::NoLauncher);
     };
@@ -438,7 +441,7 @@ pub fn launch_decoys(world: &mut World, ship: Entity) -> Result<u32, DecoyError>
     }
     let salvo = equipment
         .decoys
-        .min(decoy_launchers(size) * DECOYS_PER_LAUNCHER);
+        .min(decoy_launchers(fit.asset_id, size) * DECOYS_PER_LAUNCHER);
     equipment.decoys -= salvo;
     equipment.decoy_cooldown = DECOY_SALVO_COOLDOWN_SECONDS;
     crate::projectiles::spawn_decoys(world, ship, salvo);
@@ -456,8 +459,8 @@ pub(crate) fn advance_equipment(world: &mut World, ship: Entity, dt: f32) {
     let Some(equipment) = world.get::<ShipEquipment>(ship) else {
         return;
     };
-    let (size, _) = class_fit(class);
-    let capacity = decoy_capacity(size);
+    let (size, fit) = class_fit(class);
+    let capacity = decoy_capacity(fit.asset_id, size);
     let mut decoys = equipment.decoys;
     let cooldown = (equipment.decoy_cooldown - dt).max(0.0);
     let mut progress = equipment.reload_progress;

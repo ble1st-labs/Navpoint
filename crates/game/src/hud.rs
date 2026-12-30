@@ -313,7 +313,7 @@ fn equipment_line(class: ShipClassId, equipment: &ShipEquipment) -> String {
         "\nSCAN {:.0} | DECOY {}/{} (J) | U {slots}",
         scanner_range(size),
         equipment.decoys,
-        decoy_capacity(size),
+        decoy_capacity(fit.asset_id, size),
     )
 }
 

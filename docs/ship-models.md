@@ -108,7 +108,7 @@ Gemessene Außenmaße der schlanker gebauten Schiffe (Breite × Höhe mit Masten
 ## U-Plätze und Täuschkörperwerfer
 
 - **Jedes Schiff hat mindestens einen U-Platz.** Die Fassung ist ein **quadratischer warngelber Rahmen** mit dunklem Bett und zwei Kontaktschienen, deutlich anders als die runden Turmringe und die achteckigen Projektorfassungen. Beim Dachs sind es die drei quadratischen Werkzeugsockel. Die Zahl der Fassungen am Modell entspricht der Zahl der U-Plätze.
-- **Jedes Schiff hat fest eingebaute Täuschkörperwerfer**, zusätzlich zu den U-Plätzen: grauer Kasten mit drei Rohrmündungen und orangerotem Hitzestreifen; 2 an Klasse S und M, 4 ab Klasse L. Täuschkörper sind heiße, glühende Kugeln und **Munition, die fabriziert werden muss** ([universelle Loadouts, Abschnitt 4a](universal-loadouts.md#4a-täuschkörper-munition)).
+- **Jedes Schiff hat fest eingebaute Täuschkörperwerfer**, zusätzlich zu den U-Plätzen: grauer Kasten mit drei Rohrmündungen und orangerotem Hitzestreifen; 2 an Klasse S und M, 4 ab Klasse L und am Amboss. Täuschkörper sind heiße, glühende Kugeln und **Munition, die fabriziert werden muss** ([universelle Loadouts, Abschnitt 4a](universal-loadouts.md#4a-täuschkörper-munition)).
 - **Jedes Schiff hat einen eingebauten Scanner**; dafür gibt es am Modell nichts Eigenes. U-Belegung und Werte: [Abschnitt 4b](universal-loadouts.md#4b-u-plätze-und-scanner-in-der-simulation).
 - Die Werfer sind nur in LOD0 modelliert, die U-Fassung wird ab LOD1 zu einer flachen gelben Fläche.
 

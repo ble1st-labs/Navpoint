@@ -154,14 +154,8 @@ fn missing(app: &mut App, ship: Entity, class: &'static ShipClassDefinition) -> 
         doors,
     );
     // The launchers from which the salvo is drawn are as many as the rules say.
-    let (size, _) = class_fit(class.id);
-    // The Amboss is the exception: the model has four launchers although its
-    // size M counts two (docs/ship-verification.md, open points).
-    let expected = if class.id == ShipClassId::Amboss {
-        4
-    } else {
-        decoy_launchers(size) as usize
-    };
+    let (size, fit) = class_fit(class.id);
+    let expected = decoy_launchers(fit.asset_id, size) as usize;
     let launchers = shown.map_or(0, |layout| layout.decoys.len());
     if launchers != expected {
         wrong.push(format!(

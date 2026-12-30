@@ -16,7 +16,7 @@ fn all_ship_classes_have_scaled_360_shields_and_360_turrets() {
 
     // Stepped turret curve for the M2 classes:
     // Scout: 1T, Standard: 1T, Miner: 2T, Hauler: 4T (with the heavy deck turret); all 360° with
-    // non-negative deck min_pitch.
+    // ten degrees of depression below their mounting plane.
     let rotating_count = |class: &ShipClassDefinition| {
         class
             .hardpoint_definitions
@@ -39,8 +39,8 @@ fn all_ship_classes_have_scaled_360_shields_and_360_turrets() {
                     hp.id
                 );
                 assert!(
-                    hp.firing_arc.lower_pitch_bound() >= 0.0,
-                    "{} dorsal turret {} must not depress below deck",
+                    (hp.firing_arc.lower_pitch_bound() + 10f32.to_radians()).abs() < 1e-6,
+                    "{} turret {} must depress by ten degrees",
                     class.name,
                     hp.id
                 );
@@ -178,7 +178,7 @@ fn dorsal_turret_wraps_360_across_rear_seam_without_depressing_below_deck() {
         "360° turret must take the short wrap path across the rear seam"
     );
 
-    // Aiming below the deck (negative pitch) clamps cleanly to deck-safe min_pitch >= 0.
+    // Aiming further below the deck than the limit clamps cleanly to it.
     let below_deck = direction_from_local_yaw_pitch(1.0, -0.6);
     let clamped = clamp_direction_to_arc(below_deck, &arc);
     let (_, pitch) = local_yaw_pitch(clamped);

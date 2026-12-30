@@ -311,7 +311,7 @@ const fn mount(
                 max_range: if small(size) { 425.0 } else { 400.0 },
                 yaw_half_angle: core::f32::consts::PI,
                 pitch_half_angle: 1.1,
-                min_pitch: Some(0.0),
+                min_pitch: Some(-SHIP_TURRET_DEPRESSION),
             }
         } else {
             FiringArc {

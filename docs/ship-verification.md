@@ -56,7 +56,7 @@ Die Tests:
 - **Drehen:** Ziel vorn, hinten und auf beiden Seiten, soweit der eigene Rumpf die Richtung frei lässt (Erhöhung 25°, mindestens zwei Seiten je Turm).
 - **Freier Feuerbogen:** Anteil der Richtungen (36 Gierwinkel, Erhöhung 0/10/25/45/60°), die die Verdeckungsboxen des eigenen Rumpfs nicht versperren. Das ist eine Stichprobe von Richtungen auf groben Boxen, nicht auf dem Mesh. Keine feste Waffe ist nach vorn verdeckt.
 - ⁶ Die Türme des Polier sind reine Punktverteidigung; gedreht haben sie nur auf anfliegende Raketen, nicht gezielt nach allen vier Seiten.
-- ¹ Das Schiff nimmt nur kleine Punktverteidigung. Sie feuert, zerstört aber keine Standardrakete (siehe offene Punkte).
+- ¹ Das Schiff nimmt nur kleine Punktverteidigung. Sie zerstört eine Standard-Lenkrakete (7 Rumpf) mit einem Treffer, bevor sie einschlägt (Bedingungen unten).
 
 ## Fracht, Rettung, Täuschkörper, Drohnen
 
@@ -77,7 +77,7 @@ Die Tests:
 | Hornisse | T (1) | T | T | T (1, Cockpit) | T | T (verweigert) | T (2) | – |
 | Seeadler | T (2) | T | T | T (6, Kapsel) | T | T (verweigert) | T (4) | N³ (6) |
 | Horst | T (4) | T | T | T (8, Kapsel) | T | T (verweigert) | T (4) | N³ (12) |
-| Amboss | T (4) | T | T | T (2, Kapsel) | T | T (verweigert) | F² (2/4) | N³ (8) |
+| Amboss | T (4) | T | T | T (2, Kapsel) | T | T (verweigert) | T (4) | N³ (8) |
 | Zisterne | T (4) | T | T | T (4, Kapsel) | T | T (verweigert) | T (4) | N³ (2) |
 | Schwalbe | T (1) | T | T | T (1, Cockpit) | T | T (verweigert) | T (2) | – |
 | Kranich | T (2) | T | T | T (2, Kapsel) | T | T (verweigert) | T (2) | N³ (1) |
@@ -91,7 +91,6 @@ Die Tests:
 
 - **Kapseln:** Die Simulation kennt je Schiff einen Auswurf; Zahl und Art sind Darstellung und im App-Test geprüft. Es gibt keinen Knopf, mit dem der Spieler im Sektor von Hand auswirft.
 - **Bergung:** Nur der Lotse birgt Kapseln; alle anderen verweigern den Befehl (so im Test festgehalten).
-- ² Das Modell des Amboss hat vier Werfer, die Regel zählt bei Größe M zwei (Magazin 32).
 - ³ Es gibt keine Drohnenmechanik; die Klappen öffnen nur im Modellviewer. Geprüft ist nur, dass das Sektormodell sie bekommt.
 
 ## Ausrüstung, Docking, Sonstiges
@@ -141,13 +140,24 @@ Die Tests:
 3. Der Dachs bekam in der App keine Rettungskapseln: Sein Rumpf hängt eine Ebene tiefer unter dem LOD-Modell.
 4. Kamera, Bewaffnungsfeld und Frachtanzeige konnten einem anderen Schiff mit Spielermarke folgen als dem gesteuerten.
 
+## Balance-Änderungen
+
+Freigegeben und geprüft (Test):
+
+- **Deck-Türme** (auch Seitenfassungen und drehbare Werfer) zielen bis 10° unter ihre Montageebene, vorher 0°. Der eigene Rumpf verdeckt weiterhin; über alle Schiffe bleiben 740 freie Richtungen bei −9° (36 Gierwinkel je Fassung). Am Lotsen ist ein Schuss unter die Ebene geflogen. Bauchtürme hat kein Schiff, Stationstürme sind unverändert.
+- **Punktverteidigung**, Schaden S · M · L: Grundform und Laser 4 · 7 · 12 → 7 · 10 · 14, Flak 6 · 11 · 18 → 11 · 16 · 22, Nahwächter 3 · 6 · 10 → 7 · 10 · 14. Die Grundform jeder Größe fängt an jedem Turm, der sie nimmt, eine vorbeifliegende Rakete ab.
+- **Kleine Punktverteidigung** gegen Lenkraketen S, M, L (1104 Anflüge, alle vier Varianten): geladen, Turm nach vorn; Start von vorn und von der Seite aus 900 u, von achtern aus 1200 u, Erhöhung 25°, nur Richtungen, die der Rumpf am Turm frei lässt. Keine Rakete erreicht den Schild. Ausgenommen sind die langen Rümpfe unter den offenen Punkten.
+- **Amboss:** 4 Täuschkörperwerfer wie am Modell, Magazin 64 (vorher 2 und 32).
+
 ## Offene Punkte
 
 Nicht geändert, weil es Balance- oder Entwurfsentscheidungen sind.
 
-- Türme auf dem Deck treffen nichts unter der Montageebene und nichts über rund 63° (Erhöhung 0 bis 1,1 rad). Vorschlag: etwa 10° Absenkung.
-- Kleine Punktverteidigung (4 Schaden) zerstört keine Standardrakete (7 Rumpf) in ihrem kurzen Fenster. Der Erfolg hängt auch bei M und L von der Anflugrichtung ab.
-- Amboss: Werferzahl im Modell und in der Regel verschieden (²).
+- Türme treffen nichts über rund 63° (Erhöhung bis 1,1 rad).
+- Punktverteidigung dreht sich für eine nahe Rakete von achtern zu langsam: An Türmen mit 1,5 rad/s (Schiffe der Größe M) kommt eine aus 900 u durch.
+- Lange Rümpfe: Am Kogge und Amboss fängt der Nahwächter S Raketen von der Seite nicht ab, bevor sie einschlagen; ebenso wenig der Bugturm des Amboss eine Rakete von achtern.
+- Der Dichtschwarm (8 Rumpf) ist nur noch für die kleine Punktverteidigung schwerer abzufangen; M und L zerstören ihn mit einem Schuss, L auch den Torpedo (14).
+- Die Turmmodelle senken jetzt das Rohr bis 10°; ob es dabei in den Rumpf ragt, ist nicht im Bild geprüft.
 - Die äußere feste Fassung des Kompass liegt rund 0,9 neben dem Rumpf; eine kleine Waffe reicht 0,76 weit. Das ergibt einen schmalen Spalt (gerechnet, nicht im Bild geprüft).
 - Die Standardausrüstung des Holk hat keine Waffen.
 - Lange Schiffe (Horst, Seeadler) müssen am Frachtterminal genau stehen, sonst treiben abgegebene Container aus dem Fangfeld.

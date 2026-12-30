@@ -920,7 +920,7 @@ fn game_sector_seeds_stock_while_test_sector_stays_inert_and_empty() {
 #[test]
 fn out_of_arc_aim_recovers_under_budget_and_enters_eventually() {
     let arc = STANDARD_HARDPOINTS[2].firing_arc;
-    // Invalid current: depressed below the dorsal turret's deck floor (min_pitch = 0.0).
+    // Invalid current: depressed far below the dorsal turret's lower pitch limit.
     let mut aim = direction_from_local_yaw_pitch(core::f32::consts::PI, -0.8);
     assert!(!arc.contains_direction(aim));
     let desired = direction_from_local_yaw_pitch(0.0, 0.0);
