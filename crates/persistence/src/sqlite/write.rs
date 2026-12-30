@@ -34,6 +34,11 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "ship_dock_state",
         "ship_coupling_state",
         "ship_equipment_state",
+        "ship_turret_mode",
+        "ship_attackers",
+        "combat_effects",
+        "sustained_beams",
+        "weapon_runtime_progress",
         "control_state",
         "npc_motion_state",
         "ship_state",
@@ -157,6 +162,7 @@ pub(super) fn write_snapshot(
     for station in &snapshot.installations {
         station.write(connection)?;
     }
+    snapshot.combat.write(connection)?;
     write_commands(connection, snapshot)?;
     write_legacy_mappings(connection, snapshot)?;
     write_rng_streams(connection, snapshot)?;
@@ -521,7 +527,7 @@ fn write_weapon(
             weapon.energy_demand.map(blob)
         ],
     )?;
-    Ok(())
+    weapon.progress.write(connection, &weapon.runtime_id)
 }
 
 fn write_cargo(
@@ -703,6 +709,11 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
                 columns.ship = Some(ship_id.clone());
                 columns.definition = definition_id.clone();
                 set_slot(&mut columns, slot);
+            }
+            CommandState::SetTurretMode { ship_id, mode } => {
+                columns.ship = Some(ship_id.clone());
+                // The mode takes the column of the definition.
+                columns.definition = Some(mode.clone());
             }
             CommandState::UnmountModule { ship_id, module } => {
                 columns.ship = Some(ship_id.clone());

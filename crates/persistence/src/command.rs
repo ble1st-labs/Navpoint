@@ -1,7 +1,7 @@
 use bevy_ecs::prelude::World;
 use navpoint_simulation::{
     CargoTransferCommand, CargoTransferDirection, ProductionStartCommand, RepairRequestCommand,
-    ShipState, SimulationCommand, StationDefense,
+    ShipState, SimulationCommand, StationDefense, TurretMode,
 };
 
 use crate::codec::{cargo_class, module_definition, module_slot_from_ref, recipe};
@@ -41,6 +41,10 @@ pub(crate) enum CommandState {
         ship_id: String,
         definition_id: Option<String>,
         slot: SlotSnapshot,
+    },
+    SetTurretMode {
+        ship_id: String,
+        mode: String,
     },
     SetModuleActive {
         ship_id: String,
@@ -133,6 +137,7 @@ impl CommandState {
             Self::MountModule { .. } => "mount_module",
             Self::UnmountModule { .. } => "unmount_module",
             Self::SwapWeapon { .. } => "swap_weapon",
+            Self::SetTurretMode { .. } => "set_turret_mode",
             Self::SetModuleActive { .. } => "set_module_active",
             Self::AssignTarget { .. } => "assign_target",
             Self::SetWeaponEnabled { .. } => "set_weapon_enabled",
@@ -169,10 +174,10 @@ pub(crate) fn capture_command(
     command: SimulationCommand,
 ) -> Result<CommandState> {
     match command {
-        // The turret mode is not part of a save yet.
-        SimulationCommand::SetTurretMode { .. } => Err(PersistenceError::InvalidState(
-            "a pending turret mode command cannot be saved".to_string(),
-        )),
+        SimulationCommand::SetTurretMode { ship, mode } => Ok(CommandState::SetTurretMode {
+            ship_id: ids.require_entity(ship)?,
+            mode: mode.id().to_string(),
+        }),
         SimulationCommand::CargoTransfer(command) => {
             capture_cargo_command(world, ids, command, false)
         }
@@ -547,6 +552,11 @@ pub(crate) fn restore_command(
                     .transpose()?,
             })
         }
+        CommandState::SetTurretMode { ship_id, mode } => Ok(SimulationCommand::SetTurretMode {
+            ship: entity(ids, ship_id)?,
+            mode: TurretMode::from_id(mode)
+                .ok_or_else(|| PersistenceError::UnknownContentId(mode.clone()))?,
+        }),
         CommandState::SetModuleActive {
             ship_id,
             module,
@@ -800,6 +810,11 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
             put_str(&mut output, ship_id);
             put_str(&mut output, definition_id.as_deref().unwrap_or(""));
             put_slot(&mut output, slot);
+        }
+        CommandState::SetTurretMode { ship_id, mode } => {
+            put_str(&mut output, "set_turret_mode");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, mode);
         }
         CommandState::UnmountModule { ship_id, module } => {
             put_str(&mut output, "unmount_module");

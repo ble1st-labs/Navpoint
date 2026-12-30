@@ -19,7 +19,7 @@ use crate::content::{SaveMetadata, validate_identifier};
 use crate::ids::StableIdRegistry;
 use crate::{PersistenceError, Result};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub(crate) struct F32Bits(pub u32);
 
 impl F32Bits {
@@ -66,6 +66,8 @@ pub struct M2Snapshot {
     pub(crate) terminal_stock: Vec<crate::motion::StockSnapshot>,
     /// Stations with damage, spent turrets or a grudge.
     pub(crate) installations: Vec<crate::installations::InstallationSnapshot>,
+    /// Turret modes, attackers, lasting effects and sustained beams.
+    pub(crate) combat: crate::combat::CombatSnapshot,
     pub(crate) inactive_sectors: Vec<crate::inactive::InactiveSectorSnapshot>,
 }
 
@@ -499,6 +501,7 @@ pub(crate) struct WeaponRuntimeSnapshot {
     pub cooldown_remaining: F32Bits,
     pub ammo: u32,
     pub energy_demand: Option<F32Bits>,
+    pub progress: crate::combat::WeaponProgress,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -962,6 +965,7 @@ pub fn capture_m2_snapshot(
         .collect::<Vec<_>>();
     let freight = crate::motion::FreightSnapshot::capture_all(world, ids, &saved);
     let installations = crate::installations::InstallationSnapshot::capture_all(world, ids, &saved);
+    let combat = crate::combat::CombatSnapshot::capture(world, ids, &saved);
     Ok(M2Snapshot {
         metadata: normalized_metadata,
         sector: SectorSnapshot {
@@ -977,6 +981,7 @@ pub fn capture_m2_snapshot(
         freight,
         terminal_stock: crate::motion::StockSnapshot::capture_all(world),
         installations,
+        combat,
         asteroids: crate::inactive::capture_active_asteroids(world),
         inactive_sectors: crate::inactive::capture_inactive_sectors(world),
     })
@@ -1174,7 +1179,7 @@ fn capture_ship(
 }
 
 fn capture_ship_modules(
-    _world: &World,
+    world: &World,
     ids: &StableIdRegistry,
     entity: bevy_ecs::prelude::Entity,
     entity_id: &str,
@@ -1203,6 +1208,7 @@ fn capture_ship_modules(
                         ));
                     };
                     capture_hardpoint(
+                        world,
                         ids,
                         entity,
                         entity_id,
@@ -1227,6 +1233,7 @@ fn capture_ship_modules(
         .enumerate()
         .map(|(index, hardpoint)| {
             capture_hardpoint(
+                world,
                 ids,
                 entity,
                 entity_id,
@@ -1274,6 +1281,7 @@ fn capture_module_instance(
 
 #[allow(clippy::too_many_arguments)]
 fn capture_hardpoint(
+    world: &World,
     ids: &StableIdRegistry,
     owner: bevy_ecs::prelude::Entity,
     owner_id: &str,
@@ -1317,6 +1325,18 @@ fn capture_hardpoint(
                 .stable_id
         ),
     };
+    // A target that is gone is no target; a modelled station has no stable ID
+    // and is named by its place.
+    let mut target = None;
+    let mut station_target = None;
+    if let Some(entity) = hardpoint.target
+        && world.get_entity(entity).is_ok()
+    {
+        station_target = crate::combat::station_ref(world, entity);
+        if station_target.is_none() {
+            target = Some(ids.require_entity(entity)?);
+        }
+    }
     Ok(WeaponRuntimeSnapshot {
         runtime_id,
         owner_id: owner_id.to_string(),
@@ -1325,10 +1345,7 @@ fn capture_hardpoint(
         slot_ordinal: index,
         definition_id: Some(definition.id.to_string()),
         module,
-        target: hardpoint
-            .target
-            .map(|target| ids.require_entity(target))
-            .transpose()?,
+        target,
         auto_acquire: hardpoint.auto_acquire,
         enabled: hardpoint.enabled,
         triggered: hardpoint.triggered,
@@ -1337,6 +1354,11 @@ fn capture_hardpoint(
         cooldown_remaining: F32Bits::new(hardpoint.cooldown_remaining),
         ammo: hardpoint.ammo,
         energy_demand: None,
+        progress: crate::combat::WeaponProgress {
+            reload_progress: F32Bits::new(hardpoint.reload_progress),
+            mining_buffer: F32Bits::new(hardpoint.mining_buffer),
+            station_target,
+        },
     })
 }
 
@@ -1590,6 +1612,7 @@ fn capture_station(
         cooldown_remaining: F32Bits::new(defense.cooldown_remaining),
         ammo: defense.ammo,
         energy_demand: Some(F32Bits::new(defense.energy_demand)),
+        progress: Default::default(),
     };
     let allowed_classes = inventory
         .permissions

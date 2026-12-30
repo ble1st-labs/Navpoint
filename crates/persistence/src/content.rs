@@ -16,6 +16,21 @@ pub const M2_CONTENT_PACKAGE_ID: &str = "navpoint-m2-sqlite";
 pub const M2_CONTENT_VERSION: i64 = 1;
 const M2_SEED_URI: &str = "navpoint_simulation::definitions@0.1.0";
 
+/// Content hashes of the seeds that games were saved with, oldest first; the
+/// last one is the current seed.
+///
+/// A content file is never seeded again and keeps its hash.  A save may still
+/// meet a content file with another one, for example after the file was lost
+/// and written anew.  Content IDs are never renamed or removed, so such a save
+/// means the same things and is loaded.  A change to the seed adds its hash.
+const RELEASED_CONTENT_HASHES: &[&str] = &[
+    // First seed with sectors kept in SQL.
+    "17ac4665ca07422c4b45e43f1b9597c4a4576ad0496eeb8f50b3c685b2624cd1",
+    // Before the weapon catalog.
+    "ad33f28552daad93610bbbfe731edb89589fce7f411f8e54d4ac0cddcf2f0dad",
+    "61385d7301a007a1961e2778f56274e3bbe3d09ca5be3d8999b75dc243785def",
+];
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ContentRef {
     pub content_id: String,
@@ -233,6 +248,21 @@ pub(crate) fn initialize_content(
     Ok(manifest)
 }
 
+/// Like [`validate_content_reference`], for a save that is being read: it may
+/// pin an older released seed than the content file holds.
+pub(crate) fn validate_saved_content(
+    content: &Connection,
+    metadata: &SaveMetadata,
+) -> Result<ContentManifest> {
+    let mut checked = metadata.clone();
+    if RELEASED_CONTENT_HASHES.contains(&checked.content.content_hash.as_str())
+        && let Some(manifest) = read_manifest(content)?
+    {
+        checked.content.content_hash = manifest.content_hash;
+    }
+    validate_content_reference(content, &checked)
+}
+
 pub(crate) fn validate_content_reference(
     content: &Connection,
     metadata: &SaveMetadata,
@@ -363,15 +393,27 @@ fn synchronize_infrastructure_manifest(
     infrastructure: &mut Connection,
     manifest: &ContentManifest,
 ) -> Result<()> {
-    if let Some(existing) = read_manifest(infrastructure)? {
-        if &existing != manifest {
+    let existing = read_manifest(infrastructure)?;
+    if let Some(existing) = &existing {
+        if existing == manifest {
+            return Ok(());
+        }
+        // The content file was written anew with a later seed.
+        let older_seed = RELEASED_CONTENT_HASHES.contains(&existing.content_hash.as_str())
+            && ContentManifest {
+                content_hash: manifest.content_hash.clone(),
+                ..existing.clone()
+            } == *manifest;
+        if !older_seed {
             return Err(PersistenceError::InvalidContentPackage(
                 "infrastructure and content manifests differ".to_string(),
             ));
         }
-        return Ok(());
     }
     let transaction = infrastructure.transaction()?;
+    if existing.is_some() {
+        transaction.execute("DELETE FROM content_package_manifest", [])?;
+    }
     insert_manifest(&transaction, manifest)?;
     transaction.commit()?;
     Ok(())
@@ -694,7 +736,7 @@ fn insert_hardpoint(
     )
 }
 
-fn module_type_name(value: ModuleType) -> &'static str {
+pub(crate) fn module_type_name(value: ModuleType) -> &'static str {
     match value {
         ModuleType::Engine => "engine",
         ModuleType::Generator => "generator",
@@ -716,11 +758,32 @@ fn module_size_name(value: ModuleSize) -> &'static str {
     }
 }
 
-fn hardpoint_type_name(value: HardpointType) -> &'static str {
+pub(crate) fn hardpoint_type_name(value: HardpointType) -> &'static str {
     match value {
         HardpointType::External => "external",
         HardpointType::FixedForward => "fixed_forward",
         HardpointType::RotatingTurret => "rotating_turret",
         HardpointType::Utility => "utility",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::DatabaseRole;
+    use crate::schema::migrate;
+
+    #[test]
+    fn the_current_seed_is_listed_as_released() {
+        let mut content = Connection::open_in_memory().expect("content");
+        let mut infrastructure = Connection::open_in_memory().expect("infrastructure");
+        migrate(&mut content, DatabaseRole::Content).expect("content schema");
+        migrate(&mut infrastructure, DatabaseRole::Infrastructure).expect("infrastructure schema");
+        let manifest = initialize_content(&mut content, &mut infrastructure).expect("seed");
+        assert_eq!(
+            RELEASED_CONTENT_HASHES.last(),
+            Some(&manifest.content_hash.as_str()),
+            "add the hash of the changed seed to RELEASED_CONTENT_HASHES"
+        );
     }
 }

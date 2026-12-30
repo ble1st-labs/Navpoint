@@ -10,14 +10,15 @@ use navpoint_persistence::{
     PersistenceError, SaveMetadata, SqlitePaths, SqlitePersistence, StableIdRegistry,
 };
 use navpoint_simulation::{
-    ActiveSector, Activity, Asteroid, CargoHold, CombatEvents, CommandQueue, CommandResults,
-    ControlInput, DockedTo, EnergyState, EscapePodDrift, EscapePodEjected, FreightContainer,
-    FreightLink, GameStockMode, Heading, Installation, MainDriveOff, MiningBeams, ModuleInventory,
-    NpcMiner, NpcShip, NpcTrader, PlayerShip, Position, SectorBounds, SectorGeneration,
-    SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState, SimulationConfig,
-    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
-    StationInventory, StationModuleInventory, StationTrade, TerminalStocks, TestSector,
-    ThrusterState, Velocity, apply_installation_state, ensure_installations, installation_states,
+    ActiveSector, Activity, Asteroid, Attackers, CargoHold, CombatEffects, CombatEvents,
+    CommandQueue, CommandResults, ControlInput, DockedTo, EnergyState, EscapePodDrift,
+    EscapePodEjected, FreightContainer, FreightLink, GameStockMode, Heading, Installation,
+    MainDriveOff, MiningBeams, ModuleInventory, NpcMiner, NpcShip, NpcTrader, PlayerShip, Position,
+    SectorBounds, SectorGeneration, SectorRegistry, SectorStore, ShieldState, ShipControlInput,
+    ShipState, SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
+    StationHull, StationInventory, StationModuleInventory, StationTrade, SustainedBeams,
+    TerminalStocks, TestSector, ThrusterState, TurretMode, Velocity, apply_installation_state,
+    ensure_installations, installation_states, spawn_installation,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -188,6 +189,54 @@ pub(crate) fn save_game_to(world: &mut World, directory: &Path) -> Result<u32, S
         r.items = saved_cmd_results;
     }
     result
+}
+
+/// Targets, attackers, effects and beams, once every ship and station of the
+/// loaded world has its counterpart in the live one.  Modelled stations are
+/// matched by their place.
+fn remap_combat_state(live: &mut World, loaded: &World, mut remap: HashMap<Entity, Entity>) {
+    for entity in loaded.iter_entities() {
+        let (Some(station), Some(position), Some(heading)) = (
+            entity.get::<Installation>(),
+            entity.get::<Position>(),
+            entity.get::<Heading>(),
+        ) else {
+            continue;
+        };
+        let new = spawn_installation(live, station.kind, station.sector, position.0, heading.yaw);
+        remap.insert(entity.id(), new);
+    }
+    for (&old, &new) in &remap {
+        if let Some(mut inventory) = live.get_mut::<ModuleInventory>(new) {
+            let inventory = &mut *inventory;
+            let stowed = inventory
+                .stowed_modules
+                .iter_mut()
+                .filter_map(|stowed| stowed.hardpoint.as_mut());
+            for hardpoint in inventory.hardpoints.iter_mut().chain(stowed) {
+                hardpoint.target = hardpoint.target.and_then(|t| remap.get(&t).copied());
+            }
+        }
+        if let Some(effects) = loaded.get::<CombatEffects>(old) {
+            live.entity_mut(new).insert(*effects);
+        }
+        if let Some(attackers) = loaded.get::<Attackers>(old) {
+            let mut attackers = attackers.clone();
+            attackers.0.retain_mut(|attacker| {
+                let mapped = remap.get(&attacker.entity);
+                mapped.map(|&new| attacker.entity = new).is_some()
+            });
+            live.entity_mut(new).insert(attackers);
+        }
+        if let Some(beams) = loaded.get::<SustainedBeams>(old) {
+            let mut beams = beams.clone();
+            beams.beams.retain_mut(|beam| {
+                let mapped = remap.get(&beam.target);
+                mapped.map(|&new| beam.target = new).is_some()
+            });
+            live.entity_mut(new).insert(beams);
+        }
+    }
 }
 
 /// Load the saved active sector and all inactive sectors from SQLite inside
@@ -365,6 +414,9 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         if let Some(c) = loaded.get::<ShipControlInput>(old) {
             live.entity_mut(new).insert(*c);
         }
+        if let Some(c) = loaded.get::<TurretMode>(old) {
+            live.entity_mut(new).insert(*c);
+        }
         remap.insert(old, new);
         new
     };
@@ -398,11 +450,6 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
             live.entity_mut(new).insert(DockedTo {
                 station: new_station,
             });
-        }
-        if let Some(mut inv) = live.get_mut::<ModuleInventory>(new) {
-            for hp in &mut inv.hardpoints {
-                hp.target = hp.target.and_then(|t| remap.get(&t).copied());
-            }
         }
         if let Some(mut def) = live.get_mut::<StationDefense>(new) {
             def.target = def.target.and_then(|t| remap.get(&t).copied());
@@ -456,6 +503,7 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         });
         apply_installation_state(live, &state);
     }
+    remap_combat_state(live, loaded, remap);
     live.insert_resource(ActiveSector(sector_id));
     live.insert_resource(*loaded.resource::<SectorBounds>());
     live.insert_resource(*loaded.resource::<SimulationConfig>());
@@ -596,6 +644,79 @@ mod tests {
         assert_eq!(hostile.len(), 1);
         assert_eq!(hostile[0].1, DockKind::PlatformMedium);
         assert!(live.get::<StationHull>(hostile[0].0).unwrap().hull < 1_200.0);
+    }
+
+    #[test]
+    fn a_running_fight_follows_the_loaded_ships_and_stations() {
+        use navpoint_simulation::{
+            Attacker, DockKind, GRIEVANCE_SECONDS, SustainedBeam, WeaponEffect, apply_effect,
+            combat_effects, record_attack, set_turret_mode, spawn_dock, turret_mode, weapon_by_id,
+        };
+        let dir = tempfile::tempdir().expect("tempdir");
+        let mut live = World::new();
+        spawn_game_sector(&mut live);
+        let sector = live.resource::<TestSector>().clone();
+        let (player, npc) = (sector.player, sector.npcs[0]);
+        spawn_dock(
+            &mut live,
+            player,
+            DockKind::PlatformMedium,
+            Vec3::X * 2_000.0,
+        );
+        let platform = installation_of(&mut live, DockKind::PlatformMedium);
+
+        set_turret_mode(&mut live, player, TurretMode::MyTarget);
+        record_attack(&mut live, player, npc);
+        record_attack(&mut live, player, platform);
+        apply_effect(&mut live, player, WeaponEffect::Emp { seconds: 5.0 });
+        apply_effect(&mut live, platform, WeaponEffect::Emp { seconds: 4.0 });
+        live.get_mut::<ModuleInventory>(player).unwrap().hardpoints[0].target = Some(platform);
+        live.entity_mut(player).insert(SustainedBeams {
+            beams: vec![SustainedBeam {
+                hardpoint_index: 0,
+                weapon: weapon_by_id("weapon.heavy_laser.cutter.s").unwrap(),
+                target: npc,
+                elapsed_ticks: 3,
+                total_ticks: 90,
+                from: Vec3::X,
+                to: Vec3::Y,
+            }],
+        });
+        live.resource_mut::<SimulationEvents>().items.clear();
+        live.resource_mut::<CombatEvents>().items.clear();
+
+        save_game_to(&mut live, dir.path()).expect("save game");
+        set_turret_mode(&mut live, player, TurretMode::Off);
+        load_game_from(&mut live, dir.path()).expect("load game");
+
+        let sector = live.resource::<TestSector>().clone();
+        let (player, npc) = (sector.player, sector.npcs[0]);
+        let platform = installation_of(&mut live, DockKind::PlatformMedium);
+        assert_eq!(turret_mode(&live, player), TurretMode::MyTarget);
+        assert_eq!(
+            live.get::<Attackers>(player).unwrap().0,
+            [npc, platform].map(|entity| Attacker {
+                entity,
+                seconds: GRIEVANCE_SECONDS
+            })
+        );
+        assert_eq!(combat_effects(&live, player).drive_off, 5.0);
+        assert_eq!(combat_effects(&live, platform).turrets_off, 4.0);
+        let inventory = live.get::<ModuleInventory>(player).unwrap();
+        assert_eq!(inventory.hardpoints[0].target, Some(platform));
+        assert_eq!(
+            live.get::<SustainedBeams>(player).unwrap().beams[0].target,
+            npc
+        );
+    }
+
+    fn installation_of(world: &mut World, kind: navpoint_simulation::DockKind) -> Entity {
+        world
+            .query::<(Entity, &Installation)>()
+            .iter(world)
+            .find(|(_, station)| station.kind == kind)
+            .map(|(entity, _)| entity)
+            .expect("installation")
     }
 
     #[test]

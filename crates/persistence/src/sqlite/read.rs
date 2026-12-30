@@ -8,8 +8,8 @@ use crate::codec::{
 };
 use crate::command::{CommandState, encode_command, parse_direction};
 use crate::content::{
-    CommandMetadata, ContentRef, RngStreamState, SaveMetadata, validate_content_reference,
-    validate_row_content,
+    CommandMetadata, ContentRef, RngStreamState, SaveMetadata, validate_row_content,
+    validate_saved_content,
 };
 use crate::schema::SCHEMA_VERSION;
 use crate::snapshot::{
@@ -66,7 +66,7 @@ pub(super) fn read_snapshot(
             "save does not use the required 60 Hz fixed delta".to_string(),
         ));
     }
-    let manifest = validate_content_reference(content, &metadata)?;
+    let manifest = validate_saved_content(content, &metadata)?;
     let pinned_manifest = required_one(
         save,
         "SELECT * FROM content_package_manifest ORDER BY content_package_id, content_version",
@@ -87,7 +87,7 @@ pub(super) fn read_snapshot(
     if pinned_manifest.0 != manifest.content_package_id
         || pinned_manifest.1 != manifest.content_version
         || pinned_manifest.2 != manifest.content_id
-        || pinned_manifest.3 != manifest.content_hash
+        || pinned_manifest.3 != metadata.content.content_hash
         || pinned_manifest.4 != manifest.schema_scope
         || pinned_manifest.5 != manifest.implementation_status
         || pinned_manifest.6 != "pinned"
@@ -176,6 +176,7 @@ pub(super) fn read_snapshot(
         freight: crate::motion::FreightSnapshot::read_all(save)?,
         terminal_stock: crate::motion::StockSnapshot::read_all(save)?,
         installations: crate::installations::InstallationSnapshot::read_all(save)?,
+        combat: crate::combat::CombatSnapshot::read(save)?,
         inactive_sectors,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;
@@ -474,7 +475,7 @@ fn read_ship_modules(
         save,
         "SELECT * FROM weapon_runtime WHERE owner_entity_id = ?1 ORDER BY state_scope, slot_ordinal, weapon_runtime_id",
         rusqlite::params![entity_id],
-        |row| read_weapon(row, metadata, mappings, ModuleOwner::Ship),
+        |row| read_weapon(save, row, metadata, mappings, ModuleOwner::Ship),
     )?;
     let mut current = weapon_rows
         .iter()
@@ -525,6 +526,7 @@ enum ModuleOwner {
 }
 
 fn read_weapon(
+    save: &Connection,
     row: &Row<'_>,
     metadata: &SaveMetadata,
     mappings: &LegacyMappings,
@@ -545,8 +547,10 @@ fn read_weapon(
             })
         })
         .transpose()?;
+    let runtime_id = row.get::<_, String>("weapon_runtime_id")?;
     Ok(WeaponRuntimeSnapshot {
-        runtime_id: row.get("weapon_runtime_id")?,
+        progress: crate::combat::WeaponProgress::read(save, &runtime_id)?,
+        runtime_id,
         owner_id,
         scope: WeaponScope::parse(&row.get::<_, String>("state_scope")?)?,
         slot_id: row.get("slot_id")?,
@@ -607,7 +611,7 @@ fn read_station(
         save,
         "SELECT * FROM weapon_runtime WHERE owner_entity_id = ?1 ORDER BY weapon_runtime_id",
         rusqlite::params![entity_id],
-        |row| read_weapon(row, metadata, mappings, ModuleOwner::Station),
+        |row| read_weapon(save, row, metadata, mappings, ModuleOwner::Station),
     )?;
     if weapons.len() != 1 || weapons[0].scope != WeaponScope::Current {
         return Err(PersistenceError::InvalidState(
@@ -1101,6 +1105,10 @@ fn decode_command(
             ship_id: ship()?,
             definition_id: columns.definition.clone(),
             slot: slot()?,
+        }),
+        "set_turret_mode" => Ok(CommandState::SetTurretMode {
+            ship_id: ship()?,
+            mode: required(columns.definition.clone(), "command turret mode")?,
         }),
         "set_module_active" => {
             let ship_id = ship()?;

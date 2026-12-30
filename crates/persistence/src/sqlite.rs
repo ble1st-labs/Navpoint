@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use bevy_ecs::prelude::{Entity, World};
 use rusqlite::Connection;
 
+use crate::catalog::sync_catalog;
 use crate::content::{
     ContentManifest, SaveMetadata, initialize_content, validate_content_reference,
 };
@@ -82,6 +83,7 @@ impl SqlitePersistence {
         let manifest = initialize_content(&mut content, &mut infrastructure)?;
         sync_ship_stats(&mut content)?;
         sync_equipment(&mut content)?;
+        sync_catalog(&mut content)?;
         Ok(Self {
             paths,
             content,
@@ -151,6 +153,9 @@ impl SqlitePersistence {
             });
         }
 
+        // The rows were checked against what the save pins; from here on it
+        // belongs to the content file that is open.
+        snapshot.metadata.content = self.manifest.content_ref();
         snapshot.fill_missing_equipment()?;
         let mut candidate = World::new();
         let mut candidate_ids = StableIdRegistry::new();

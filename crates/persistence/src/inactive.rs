@@ -16,7 +16,7 @@ use navpoint_simulation::{
     StationModuleInventory, StationPermissions, StationTrade, StoredAsteroid, StoredNpc,
     StoredSectorState, StoredStation, StowedModule,
 };
-use rusqlite::{Connection, Row};
+use rusqlite::{Connection, OptionalExtension, Row};
 
 use crate::codec::{
     cargo_class, decode_strings, encode_strings, hardpoint_definition, i64_to_u64, i64_to_usize,
@@ -99,6 +99,8 @@ pub(crate) struct InactiveHardpointSnapshot {
     pub charge: F32Bits,
     pub cooldown_remaining: F32Bits,
     pub ammo: u32,
+    pub reload_progress: F32Bits,
+    pub mining_buffer: F32Bits,
 }
 
 impl InactiveHardpointSnapshot {
@@ -113,6 +115,8 @@ impl InactiveHardpointSnapshot {
             charge: F32Bits::new(hp.charge),
             cooldown_remaining: F32Bits::new(hp.cooldown_remaining),
             ammo: hp.ammo,
+            reload_progress: F32Bits::new(hp.reload_progress),
+            mining_buffer: F32Bits::new(hp.mining_buffer),
         }
     }
 
@@ -128,11 +132,10 @@ impl InactiveHardpointSnapshot {
             charge: self.charge.get(),
             cooldown_remaining: self.cooldown_remaining.get(),
             ammo: self.ammo,
-            // Not saved yet: a half made ammunition batch starts over.
-            reload_progress: 0.0,
-            // Chosen again in the next step; a mining fraction starts over.
+            reload_progress: self.reload_progress.get(),
+            // Chosen again in the next step.
             auto_target: None,
-            mining_buffer: 0.0,
+            mining_buffer: self.mining_buffer.get(),
         }
     }
 }
@@ -732,6 +735,66 @@ pub(crate) fn restore_inactive_sectors(
     Ok(store)
 }
 
+/// Reload and mining progress of the NPC mounts, beside the versioned
+/// migration so that older saves stay loadable.  Mounts without progress have
+/// no row.
+pub(crate) const CREATE_PROGRESS_TABLE: &str =
+    "CREATE TABLE IF NOT EXISTS inactive_hardpoint_progress (
+    save_id TEXT NOT NULL,
+    numeric_sector_id INTEGER NOT NULL,
+    npc_ordinal INTEGER NOT NULL,
+    stowed INTEGER NOT NULL,
+    ordinal INTEGER NOT NULL,
+    reload_progress INTEGER NOT NULL,
+    mining_buffer INTEGER NOT NULL,
+    PRIMARY KEY(save_id, numeric_sector_id, npc_ordinal, stowed, ordinal)
+);";
+
+/// Where a stored mount stands: sector, NPC, stowed or installed, ordinal.
+type ProgressKey<'a> = (&'a str, i64, i64, bool, i64);
+
+fn write_progress(
+    connection: &Connection,
+    (save_id, sector_id, npc_ord, stowed, ordinal): ProgressKey<'_>,
+    hardpoint: &InactiveHardpointSnapshot,
+) -> Result<()> {
+    if (hardpoint.reload_progress, hardpoint.mining_buffer) == Default::default() {
+        return Ok(());
+    }
+    connection.execute(
+        "INSERT INTO inactive_hardpoint_progress(save_id, numeric_sector_id, npc_ordinal, stowed, ordinal, reload_progress, mining_buffer) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+        rusqlite::params![
+            save_id,
+            sector_id,
+            npc_ord,
+            stowed,
+            ordinal,
+            hardpoint.reload_progress.0,
+            hardpoint.mining_buffer.0
+        ],
+    )?;
+    Ok(())
+}
+
+fn read_progress(
+    connection: &Connection,
+    (save_id, sector_id, npc_ord, stowed, ordinal): ProgressKey<'_>,
+    hardpoint: &mut InactiveHardpointSnapshot,
+) -> Result<()> {
+    let found = connection
+        .query_row(
+            "SELECT reload_progress, mining_buffer FROM inactive_hardpoint_progress WHERE save_id = ?1 AND numeric_sector_id = ?2 AND npc_ordinal = ?3 AND stowed = ?4 AND ordinal = ?5",
+            rusqlite::params![save_id, sector_id, npc_ord, stowed, ordinal],
+            |row| Ok((F32Bits(row.get(0)?), F32Bits(row.get(1)?))),
+        )
+        .optional()?;
+    if let Some((reload_progress, mining_buffer)) = found {
+        hardpoint.reload_progress = reload_progress;
+        hardpoint.mining_buffer = mining_buffer;
+    }
+    Ok(())
+}
+
 fn blob(bits: F32Bits) -> Vec<u8> {
     bits.0.to_le_bytes().to_vec()
 }
@@ -796,6 +859,7 @@ pub(crate) fn clear_inactive_sectors(connection: &Connection) -> Result<()> {
         "inactive_sector_station_module_cargo",
         "inactive_sector_station_modules",
         "inactive_sector_npc_hardpoints",
+        "inactive_hardpoint_progress",
         "inactive_sector_npc_modules",
         "inactive_sector_cargo_stacks",
         "inactive_sector_asteroids",
@@ -1030,6 +1094,13 @@ fn write_npc_module(
             hp.map(|h| i64::from(h.ammo)),
         ],
     )?;
+    if let Some(hp) = hp {
+        write_progress(
+            connection,
+            (save_id, sector_id, npc_ord, true, module_ord),
+            hp,
+        )?;
+    }
     Ok(())
 }
 
@@ -1047,7 +1118,7 @@ fn read_npc_modules(
     let mut out = Vec::new();
     while let Some(row) = rows.next()? {
         let hp_def_idx = read_opt_u32(row, "hp_definition_index")?;
-        let stowed_hardpoint = if let Some(def_idx) = hp_def_idx {
+        let mut stowed_hardpoint = if let Some(def_idx) = hp_def_idx {
             Some(InactiveHardpointSnapshot {
                 definition_index: def_idx,
                 module_instance_id: read_opt_u64(row, "hp_module_instance_id")?,
@@ -1073,10 +1144,21 @@ fn read_npc_modules(
                 )?,
                 ammo: read_opt_u32(row, "hp_ammo")?
                     .ok_or_else(|| PersistenceError::InvalidState("missing hp_ammo".to_string()))?,
+                reload_progress: F32Bits::default(),
+                mining_buffer: F32Bits::default(),
             })
         } else {
             None
         };
+        if let Some(hardpoint) = &mut stowed_hardpoint {
+            // Modules are written and read in the same order.
+            let ordinal = out.len() as i64;
+            read_progress(
+                connection,
+                (save_id, sector_id, npc_ord, true, ordinal),
+                hardpoint,
+            )?;
+        }
         out.push(InactiveNpcModuleSnapshot {
             installed_index: read_u32(row, "installed_index")?,
             instance_id: i64_to_u64(row.get("instance_id")?, "inactive npc module instance_id")?,
@@ -1117,7 +1199,16 @@ fn read_npc_hardpoints(
             charge: read_bits(row, "charge")?,
             cooldown_remaining: read_bits(row, "cooldown_remaining")?,
             ammo: read_u32(row, "ammo")?,
+            reload_progress: F32Bits::default(),
+            mining_buffer: F32Bits::default(),
         });
+    }
+    for (ordinal, hardpoint) in out.iter_mut().enumerate() {
+        read_progress(
+            connection,
+            (save_id, sector_id, npc_ord, false, ordinal as i64),
+            hardpoint,
+        )?;
     }
     Ok(out)
 }
@@ -1403,6 +1494,17 @@ pub(crate) fn write_inactive_sectors(
                         blob(hp.cooldown_remaining),
                         i64::from(hp.ammo),
                     ],
+                )?;
+                write_progress(
+                    connection,
+                    (
+                        save_id,
+                        sector_id_i64,
+                        ord_i64,
+                        false,
+                        usize_to_i64(h_ord, "inactive npc hardpoint_ordinal")?,
+                    ),
+                    hp,
                 )?;
             }
         }

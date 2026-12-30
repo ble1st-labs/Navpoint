@@ -111,6 +111,38 @@ Belegt durch `crates/persistence/tests/ship_stats.rs`: unveränderter Content-Ha
 
 Belegt durch `crates/persistence/tests/equipment.rs`.
 
+### 3.8 Waffen (`catalog.rs`, `combat.rs`)
+
+**Content-Datei.** Vier Tabellen, wie `ship_stats` außerhalb von Migration und Content-Hash, bei jedem `open` neu geschrieben, nur in SQLite:
+
+| Tabelle | Inhalt |
+|---|---|
+| `weapon_catalog` | jede Waffe in jeder Variante und Größe mit allen Werten aus `universal-loadouts.md` §4 (Munition, Schadensart und -faktoren, Reichweite, Geschossart und -tempo, Umkreis, Effekt, Förderung, Energie) |
+| `weapon_modules` | die Module, die diese Waffen tragen, mit Masse, Hülle, Grundlast und zulässigen Fassungsarten |
+| `ammunition_definitions` | die 24 Sorten aus `trade-concept.md` §3.2 mit Packung, Preis, Material und Nachfertigungsrate |
+| `damage_types` | Faktoren gegen Schild und Hülle |
+
+Die gehashten Tabellen `weapon_definitions` und `module_definitions` einer vorhandenen Content-Datei bleiben unverändert. Vollständig ist der Katalog dort also nur in den vier Tabellen oben.
+
+**Spielstand.** Zusatztabellen neben der Migration; fehlende Zeilen bedeuten den Grundzustand, alte Stände bleiben ladbar:
+
+| Tabelle | Inhalt |
+|---|---|
+| `ship_turret_mode` | Turmmodus je Schiff, nur wenn nicht `defend` |
+| `ship_attackers` | wer das Spielerschiff getroffen hat, mit Restzeit |
+| `combat_effects` | Restzeiten von Schild-, Turm- und Antriebsausfall und Verlangsamung, auch für Stationen |
+| `sustained_beams` | laufende Dauerstrahlen |
+| `weapon_runtime_progress` | angefangene Munitionscharge, Bergbaurest und ein zugewiesenes Ziel auf einer modellierten Station |
+| `inactive_hardpoint_progress` | Charge und Bergbaurest der NPC-Fassungen inaktiver Sektoren |
+
+Waffe und Munitionsstand je Fassung stehen weiter in `ship_modules` und `weapon_runtime`, die Täuschkörper in `ship_equipment_state`. Ein wartendes `SetTurretMode` steht in `command_queue` (Modus in der Spalte `definition_id`). Modellierte Stationen haben keine stabile ID; Verweise auf sie nennen Sektor, Art und Lage (`@station:…`). Ein zugewiesenes Ziel, das es nicht mehr gibt, wird als kein Ziel gespeichert.
+
+**Nicht gespeichert:** Geschosse, Minen, Täuschkörper im Flug und ihr Zähler, die selbst gewählten Ziele (`auto_target`), die sichtbaren Impulse der Bergbaustrahlen und die Marke `Hostile`. Der Schildstand wird wie bisher nicht gespeichert; geladene Schiffe haben volle Schilde (ein laufender Überlader-Ausfall bleibt erhalten).
+
+**Content-Hash.** Eine Content-Datei wird nie neu befüllt und behält ihren Hash. Trifft ein Spielstand auf eine Datei mit anderem Hash (etwa nach Verlust und Neuanlage), wird er geladen, wenn sein Hash in `RELEASED_CONTENT_HASHES` (`content.rs`) steht, und gehört danach zur vorhandenen Datei. Ebenso wird ein älteres Manifest in der Infrastruktur-Datei ersetzt. Unbekannte Hashes werden weiter abgewiesen. **Jede Änderung am Seed (auch an Waffenwerten) braucht einen neuen Eintrag**; ein Test erinnert daran.
+
+Belegt durch `crates/persistence/tests/weapon_state.rs`, darunter Dateien aus dem Stand vor dem Waffenkatalog (`tests/fixtures/pre_weapons/`).
+
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 
 Die Headless-Tests verwenden echte temporäre SQLite-Dateien und ein Standard-Schiff im aktuellen Sektor. Der komplexe Test verändert und vergleicht unter anderem:

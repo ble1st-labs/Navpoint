@@ -84,6 +84,50 @@ pub(crate) fn restore_m2_snapshot(
     // Stations are not saved themselves; every one has a dock on a ship.
     ensure_installations(world);
     crate::installations::InstallationSnapshot::restore_all(world, ids, &snapshot.installations)?;
+    restore_station_targets(world, ids, snapshot)?;
+    snapshot.combat.restore(world, ids)?;
+    Ok(())
+}
+
+/// Targets on modelled stations, once those are placed.
+fn restore_station_targets(
+    world: &mut World,
+    ids: &StableIdRegistry,
+    snapshot: &M2Snapshot,
+) -> Result<()> {
+    for saved in &snapshot.entities {
+        let EntityKindSnapshot::Ship(ship) = &saved.kind else {
+            continue;
+        };
+        let owner = resolve_entity(ids, &saved.entity_id)?;
+        let stowed = ship
+            .modules
+            .stowed_modules
+            .iter()
+            .enumerate()
+            .filter_map(|(index, stowed)| Some((Some(index), stowed.hardpoint.as_ref()?)));
+        let mounts = ship
+            .modules
+            .hardpoints
+            .iter()
+            .map(|hardpoint| (None, hardpoint));
+        for (stowed, hardpoint) in mounts.chain(stowed) {
+            let Some(reference) = &hardpoint.progress.station_target else {
+                continue;
+            };
+            let target = crate::combat::resolve_ref(world, ids, reference)?;
+            let mut inventory = world
+                .get_mut::<ModuleInventory>(owner)
+                .ok_or_else(|| PersistenceError::MissingComponent("ModuleInventory".to_string()))?;
+            let mount = match stowed {
+                Some(index) => inventory.stowed_modules[index].hardpoint.as_mut(),
+                None => inventory.hardpoints.get_mut(hardpoint.slot_ordinal),
+            };
+            if let Some(mount) = mount {
+                mount.target = Some(target);
+            }
+        }
+    }
     Ok(())
 }
 
@@ -408,11 +452,10 @@ fn restore_ship_hardpoint(
         charge: snapshot.charge.get(),
         cooldown_remaining: snapshot.cooldown_remaining.get(),
         ammo: snapshot.ammo,
-        // Not saved yet: a half made ammunition batch starts over.
-        reload_progress: 0.0,
-        // Chosen again in the next step; a mining fraction starts over.
+        reload_progress: snapshot.progress.reload_progress.get(),
+        // Chosen again in the next step.
         auto_target: None,
-        mining_buffer: 0.0,
+        mining_buffer: snapshot.progress.mining_buffer.get(),
     })
 }
 
