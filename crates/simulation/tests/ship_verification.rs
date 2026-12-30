@@ -467,12 +467,10 @@ fn point_defences(mount: &HardpointDefinition) -> impl Iterator<Item = &'static 
 
 /// The small point defense, charged and facing forward, destroys a standard
 /// guided missile of any size before it hits, wherever the own hull leaves the
-/// turret a view: fired from ahead or abeam at the range of the smallest
-/// launcher, from astern at 1200, which leaves a slow turret the time to swing
-/// round.  Two places are too long for a gun: the close guard reaches half as
-/// far and on the sides of the Kogge and the Amboss a missile strikes the hull
-/// before it gets that near, as one from astern does before it is in reach of
-/// the bow turret of the Amboss.
+/// turret a view: fired from ahead, abeam or astern at the range of the
+/// smallest launcher.  The close guard reaches half as far: on the Amboss the
+/// far end of the hull takes a missile from ahead before it is in reach of the
+/// stern turret, and one from astern before it is in reach of the bow turret.
 #[test]
 fn small_point_defence_stops_a_standard_missile_before_it_hits() {
     let mut failed = Vec::new();
@@ -483,19 +481,20 @@ fn small_point_defence_stops_a_standard_missile_before_it_hits() {
                 .filter(|module| module.size == ModuleSize::Small)
                 .collect::<Vec<_>>();
             for module in small {
+                let muzzle = muzzle_world_position(Vec3::ZERO, Heading::new(0.0, 0.0), mount);
                 let close = module
                     .weapon
                     .is_some_and(|w| w.variant == WeaponVariant::CloseGuard);
-                let muzzle = muzzle_world_position(Vec3::ZERO, Heading::new(0.0, 0.0), mount);
-                for (yaw, range) in [(0.0, 900.0), (90.0, 900.0), (-90.0, 900.0), (180.0, 1200.0)] {
+                for yaw in [0.0, 90.0, -90.0, 180.0] {
                     let direction = mount_direction(mount, yaw, 25.0);
-                    let long_side = matches!(class.id, ShipClassId::Kogge | ShipClassId::Amboss);
-                    if close && long_side && yaw != 180.0
-                        || mount.id == "amboss_turret_1" && yaw == 180.0
+                    let behind_hull = close
+                        && (mount.id == "amboss_turret_0" && yaw == 0.0
+                            || mount.id == "amboss_turret_1" && yaw == 180.0);
+                    if behind_hull
                         || direction_occluded_by_self(
                             occlusion_origin_local(mount),
                             direction,
-                            range,
+                            900.0,
                             class.self_occlusion_boxes,
                         )
                     {
@@ -508,7 +507,7 @@ fn small_point_defence_stops_a_standard_missile_before_it_hits() {
                         world.entity_mut(player).remove::<DockedTo>();
                         ready(&mut world, player, index);
                         let id = format!("weapon.missile.base.{missile}");
-                        incoming(&mut world, player, muzzle + direction * range, &id);
+                        incoming(&mut world, player, muzzle + direction * 900.0, &id);
                         let shield = world.get::<ShieldState>(player).unwrap().current;
                         tried += 1;
                         let stopped = run_until(&mut world, 4.0, |world| {
@@ -525,6 +524,62 @@ fn small_point_defence_stops_a_standard_missile_before_it_hits() {
         }
     }
     println!("{tried} approaches");
+    assert!(tried > 0);
+    assert!(failed.is_empty(), "{} of {tried}: {failed:?}", failed.len());
+}
+
+/// Point defense of every size and variant on the ships of size M turns round
+/// for a missile from astern at the range of the smallest launcher and stops it
+/// before it hits.
+#[test]
+fn point_defence_of_medium_ships_stops_a_missile_from_astern() {
+    let mut failed = Vec::new();
+    let mut tried = 0;
+    let medium = SHIP_STATS
+        .iter()
+        .filter(|stats| stats.size == ShipSize::Medium)
+        .filter_map(|stats| stats.class);
+    for id in medium {
+        let class = SHIP_CLASSES.iter().find(|class| class.id == id).unwrap();
+        for (index, mount) in class.hardpoint_definitions.iter().enumerate() {
+            for module in point_defences(mount) {
+                let muzzle = muzzle_world_position(Vec3::ZERO, Heading::new(0.0, 0.0), mount);
+                let direction = mount_direction(mount, 180.0, 25.0);
+                let close = module
+                    .weapon
+                    .is_some_and(|w| w.variant == WeaponVariant::CloseGuard);
+                if close && mount.id == "amboss_turret_1"
+                    || direction_occluded_by_self(
+                        occlusion_origin_local(mount),
+                        direction,
+                        900.0,
+                        class.self_occlusion_boxes,
+                    )
+                {
+                    continue;
+                }
+                let (mut world, player) = open_space(class);
+                moor(&mut world, player);
+                swap_weapon(&mut world, player, index, Some(module)).unwrap();
+                world.entity_mut(player).remove::<DockedTo>();
+                ready(&mut world, player, index);
+                incoming_missile(&mut world, player, muzzle + direction * 900.0);
+                let shield = world.get::<ShieldState>(player).unwrap().current;
+                tried += 1;
+                let stopped = run_until(&mut world, 4.0, |world| {
+                    world
+                        .resource::<CombatEvents>()
+                        .items
+                        .iter()
+                        .any(|event| matches!(event, CombatEvent::ProjectileIntercepted { .. }))
+                });
+                if !stopped || world.get::<ShieldState>(player).unwrap().current < shield {
+                    failed.push((mount.id, module.id));
+                }
+            }
+        }
+    }
+    println!("{tried} approaches from astern");
     assert!(tried > 0);
     assert!(failed.is_empty(), "{} of {tried}: {failed:?}", failed.len());
 }

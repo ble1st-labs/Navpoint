@@ -1019,6 +1019,38 @@ fn external_rotating_mount_uses_its_own_finite_rotation_speed() {
 }
 
 #[test]
+fn point_defense_turns_at_its_own_rate_on_a_slower_mount() {
+    let (world, sector) = weapon_sector();
+    let owner = sector.player;
+    let target = sector.npcs[0];
+    let definition = &SCOUT_HARDPOINTS[1];
+    assert!(definition.rotation_speed < POINT_DEFENSE_TURN_RATE);
+    let muzzle = muzzle_world_position(Vec3::ZERO, Heading::new(0.0, 0.0), definition);
+    for size in ["s", "m", "l"] {
+        for variant in ["base", "laser", "flak", "close"] {
+            let weapon = weapon_by_id(&format!("weapon.point_defense.{variant}.{size}")).unwrap();
+            let mut state = direct_state(definition, weapon, target);
+            let context = direct_context(
+                owner,
+                target,
+                definition,
+                weapon,
+                muzzle + Vec3::X * 50.0,
+                FIXED_DELTA_SECONDS,
+            );
+            solve_weapon(&mut state, &context);
+            let moved = angle_between(Vec3::NEG_Z, state.aim_direction);
+            assert!(
+                (moved - POINT_DEFENSE_TURN_RATE * FIXED_DELTA_SECONDS).abs() < 1e-5,
+                "{}: {moved}",
+                weapon.id
+            );
+        }
+    }
+    assert!(world.get::<ShipState>(target).is_some());
+}
+
+#[test]
 fn aim_tolerance_boundary_is_inclusive_and_just_outside_is_blocked() {
     let (world, sector) = weapon_sector();
     let owner = sector.player;

@@ -146,7 +146,9 @@ Freigegeben und geprüft (Test):
 
 - **Deck-Türme** (auch Seitenfassungen und drehbare Werfer) zielen bis 10° unter ihre Montageebene, vorher 0°. Der eigene Rumpf verdeckt weiterhin; über alle Schiffe bleiben 740 freie Richtungen bei −9° (36 Gierwinkel je Fassung). Am Lotsen ist ein Schuss unter die Ebene geflogen. Bauchtürme hat kein Schiff, Stationstürme sind unverändert.
 - **Punktverteidigung**, Schaden S · M · L: Grundform und Laser 4 · 7 · 12 → 7 · 10 · 14, Flak 6 · 11 · 18 → 11 · 16 · 22, Nahwächter 3 · 6 · 10 → 7 · 10 · 14. Die Grundform jeder Größe fängt an jedem Turm, der sie nimmt, eine vorbeifliegende Rakete ab.
-- **Kleine Punktverteidigung** gegen Lenkraketen S, M, L (1104 Anflüge, alle vier Varianten): geladen, Turm nach vorn; Start von vorn und von der Seite aus 900 u, von achtern aus 1200 u, Erhöhung 25°, nur Richtungen, die der Rumpf am Turm frei lässt. Keine Rakete erreicht den Schild. Ausgenommen sind die langen Rümpfe unter den offenen Punkten.
+- **Drehrate der Punktverteidigung:** mindestens 6 rad/s an jeder drehbaren Fassung, vorher die der Fassung (S 2,0, M 1,5, L 1,0, XL 0,8, XXL 0,7). Andere Waffen sind unverändert.
+- **Kleine Punktverteidigung** gegen Lenkraketen S, M, L (1146 Anflüge, alle vier Varianten): geladen, Turm nach vorn; Start von vorn, von der Seite und von achtern aus 900 u, Erhöhung 25°, nur Richtungen, die der Rumpf am Turm frei lässt. Keine Rakete erreicht den Schild. Ausgenommen ist der Nahwächter am Amboss (offene Punkte).
+- **M-Schiffe von achtern:** Punktverteidigung jeder Größe und Variante, die eine Fassung nimmt, stoppt eine S-Lenkrakete aus 900 u (126 Anflüge, gleiche Ausnahme am Bugturm des Amboss).
 - **Amboss:** 4 Täuschkörperwerfer wie am Modell, Magazin 64 (vorher 2 und 32).
 
 ## Offene Punkte
@@ -154,8 +156,7 @@ Freigegeben und geprüft (Test):
 Nicht geändert, weil es Balance- oder Entwurfsentscheidungen sind.
 
 - Türme treffen nichts über rund 63° (Erhöhung bis 1,1 rad).
-- Punktverteidigung dreht sich für eine nahe Rakete von achtern zu langsam: An Türmen mit 1,5 rad/s (Schiffe der Größe M) kommt eine aus 900 u durch.
-- Lange Rümpfe: Am Kogge und Amboss fängt der Nahwächter S Raketen von der Seite nicht ab, bevor sie einschlagen; ebenso wenig der Bugturm des Amboss eine Rakete von achtern.
+- Amboss: Der Nahwächter reicht halb so weit. Am Heckturm (S) trifft eine Rakete von vorn und am Bugturm (S und M) eine von achtern das andere Rumpfende, bevor sie in Reichweite ist.
 - Der Dichtschwarm (8 Rumpf) ist nur noch für die kleine Punktverteidigung schwerer abzufangen; M und L zerstören ihn mit einem Schuss, L auch den Torpedo (14).
 - Die Turmmodelle senken jetzt das Rohr bis 10°; ob es dabei in den Rumpf ragt, ist nicht im Bild geprüft.
 - Die äußere feste Fassung des Kompass liegt rund 0,9 neben dem Rumpf; eine kleine Waffe reicht 0,76 weit. Das ergibt einen schmalen Spalt (gerechnet, nicht im Bild geprüft).

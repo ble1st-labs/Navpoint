@@ -639,6 +639,9 @@ impl Deref for HardpointDefinition {
     }
 }
 
+/// Slowest speed in rad/s of a turning point defense.
+pub const POINT_DEFENSE_TURN_RATE: f32 = 6.0;
+
 impl HardpointDefinition {
     pub const fn arc(&self) -> &FiringArc {
         &self.firing_arc
@@ -650,6 +653,19 @@ impl HardpointDefinition {
         FiringArc {
             max_range: weapon.range,
             ..self.firing_arc
+        }
+    }
+
+    /// The speed in rad/s this mount turns at with `weapon`: point defense
+    /// turns at least at [`POINT_DEFENSE_TURN_RATE`] on any rotating mount.
+    pub const fn turn_rate(&self, weapon: &WeaponDefinition) -> f32 {
+        if matches!(weapon.family, WeaponFamily::PointDefense)
+            && self.rotation_speed > 0.0
+            && self.rotation_speed < POINT_DEFENSE_TURN_RATE
+        {
+            POINT_DEFENSE_TURN_RATE
+        } else {
+            self.rotation_speed
         }
     }
 
