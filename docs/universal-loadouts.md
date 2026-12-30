@@ -298,6 +298,24 @@ Die Faktoren der Schadensart gelten getrennt: Der Anteil eines Schusses, der auf
 
 Jeder Turm nimmt für sich das nächste Ziel, das er erreicht. Raketenwerfer, Minenleger, Bergbaustrahlen und feste Waffen schießen weiter nur auf Befehl. Stationstürme folgen ihrer eigenen Regel (`station-design.md` §2.1).
 
+### 4.7 Trefferzufall (neu)
+
+Große Waffen treffen kleine Schiffe nicht immer. Deshalb lohnen sich gegen Jäger Pulslaser und Raketen.
+
+| Waffengröße | gegen Schiffsklasse S | gegen M | gegen L, XL, XXL und Stationen |
+|---|---:|---:|---:|
+| S | 100 % | 100 % | 100 % |
+| M | 90 % | 100 % | 100 % |
+| L | 75 % | 90 % | 100 % |
+
+- **Würfeln:** schwerer Laser (auch Schneider), Autokanone, Railkanone und Torpedo, gleich ob ein Schiff oder ein Stationsturm schießt.
+- **Treffen immer:** Pulslaser (fest, Turm, Defense Pulse), Schwarm- und Lenkraketen, Minen, Punktverteidigung und Bergbaustrahlen.
+- **Zielklasse:** die Schiffsgröße aus den Schiffsdaten (`ship_stats`), gilt also für jede Klasse.
+- **Ein Wurf je Schuss:** Er entscheidet für jedes Schiff, dem der Schuss begegnet. Wer an einem S-Schiff vorbeischießt, trifft also auch kein zweites S-Schiff, das zufällig im Weg liegt; Stationen und größere Schiffe dahinter werden normal getroffen.
+- **Fehlschuss:** Ladung, Cooldown und Munition sind verbraucht, das Ziel nimmt keinen Schaden und keine Wirkung, gilt aber als angegriffen (seine Türme antworten). Ein Sofortstrahl und der Schneider gehen 4 u am Rumpf vorbei und enden 60 u dahinter, ohne Einschlagblitz. Railgeschoss und Torpedo fliegen neben das Ziel (mit Vorhalt), ein Torpedo sucht dann nicht mehr, und ihr Sprengradius verschont das verfehlte Schiff. Das Ereignis `ShotMissed` folgt auf `WeaponFired`.
+- **Sturm** (§4.6) behält seine feste Regel „jeder zweite Schuss jenseits der halben Reichweite“; diese Fehlschüsse sind jetzt ebenso sichtbar. Der Trefferwurf kommt dazu.
+- **Zufall:** `HitRandom` (SplitMix64) mit festem Startwert für ein neues Spiel. Nur Waffen, die verfehlen können, ziehen eine Zahl, in der Reihenfolge der Schüsse eines Simulationsschritts. Der Stand wird gespeichert, ein geladenes Spiel würfelt genau weiter.
+
 ## 4a. Täuschkörper (Munition)
 
 **Festgelegt:** Jedes Schiff hat fest eingebaute Täuschkörperwerfer; sie belegen weder U- noch Waffenplätze. Ein Täuschkörper ist eine heiße, glühende Kugel, die Raketen ablenken soll. Täuschkörper sind **Munition** und müssen **fabriziert** werden.

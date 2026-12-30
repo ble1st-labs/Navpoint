@@ -154,6 +154,17 @@ fn projectiles(world: &mut World) -> Vec<Projectile> {
     found
 }
 
+/// A state of the hit chance whose next draws all hit any ship.
+fn sure_hits() -> HitRandom {
+    (0..)
+        .map(|state| HitRandom { state })
+        .find(|random| {
+            let mut probe = *random;
+            (0..16).all(|_| probe.draw() < 0.75)
+        })
+        .unwrap()
+}
+
 fn count(world: &World, wanted: impl Fn(&CombatEvent) -> bool) -> usize {
     world
         .resource::<CombatEvents>()
@@ -1126,6 +1137,8 @@ fn the_holk_fires_heavy_weapons_from_its_new_mounts() {
     order(&mut world, player, BOW_PORT, Some(ahead));
     order(&mut world, player, BOW_STARBOARD, Some(ahead));
     order(&mut world, player, DECK_HEAVY, Some(abeam));
+    // Large weapons miss small ships now and then; this is about the mounts.
+    world.insert_resource(sure_hits());
     run(&mut world, 8.0);
     let fired = |world: &World, mount: usize| {
         count(

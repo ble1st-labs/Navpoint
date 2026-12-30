@@ -9,6 +9,7 @@
 use bevy_ecs::prelude::*;
 use bevy_math::{Quat, Vec3};
 
+use crate::accuracy;
 use crate::collision::ship_spheres;
 use crate::definitions::{HardpointDefinition, WeaponDefinition};
 use crate::hardpoints::{
@@ -17,10 +18,12 @@ use crate::hardpoints::{
 };
 use crate::installation::{StationFrame, installation_frame, ray_entry, stations_in};
 use crate::mining::{Asteroid, ray_sphere_hit};
+use crate::ship_stats::ShipSize;
 use crate::state::ShipState;
 use crate::station_modules::StationHull;
 use crate::turrets::{
-    CombatEvent, Hit, PendingShot, WeaponSource, announce_shot, apply_hits, push_combat_event,
+    CombatEvent, Hit, PendingShot, WeaponSource, announce_miss, announce_shot, apply_hits,
+    push_combat_event,
 };
 use crate::weapon_geometry::{angle_between, clamp_direction_to_arc};
 use crate::weapons::{Delivery, WeaponEffect, WeaponFamily};
@@ -70,6 +73,8 @@ pub struct Projectile {
     /// What point defense has to deal to destroy it.
     pub hitpoints: f32,
     pub remaining_seconds: f32,
+    /// Decides which ships it goes past, see [`crate::accuracy`].
+    pub luck: f32,
     /// The ship a penetrator already went through.
     pub(crate) pierced: Option<Entity>,
     pub(crate) last_salvo: u64,
@@ -213,15 +218,39 @@ fn launch_direction(world: &World, shot: &PendingShot) -> Vec3 {
     local_to_world_direction(hardpoint_to_ship_direction(clamped, definition), *heading)
 }
 
-/// Turn a solved shot into its projectiles; a swarm leaves as many.
-pub(crate) fn launch(world: &mut World, shot: &PendingShot) {
+/// The direction past the target of a shot that misses it, or `None` if its
+/// luck does not miss it.  An unguided shot passes where the target will be.
+fn miss_direction(world: &World, shot: &PendingShot, speed: f32, luck: f32) -> Option<Vec3> {
+    let size = accuracy::target_size(world, shot.target);
+    if !accuracy::misses(shot.weapon, luck, size) {
+        return None;
+    }
+    let class = world.get::<ShipState>(shot.target)?.class.id;
+    let mut aim = world.get::<Position>(shot.target)?.0;
+    if let Some(velocity) = world.get::<Velocity>(shot.target) {
+        aim = intercept_point(shot.muzzle_position, aim, velocity.0, speed);
+    }
+    let turn = accuracy::miss_turn(shot.weapon, luck, size);
+    (accuracy::passing_point(shot.muzzle_position, aim, class, turn) - shot.muzzle_position)
+        .try_normalize()
+}
+
+/// Turn a solved shot into its projectiles; a swarm leaves as many.  One that
+/// misses flies past its target and does not home.
+pub(crate) fn launch(world: &mut World, shot: &PendingShot, luck: f32) {
     let (speed, homing) = match shot.weapon.delivery {
         Delivery::Projectile { speed } => (speed, false),
         Delivery::Homing { speed, .. } => (speed, true),
         Delivery::Instant | Delivery::Mine => return,
     };
     announce_shot(world, shot);
-    let direction = launch_direction(world, shot);
+    let past = miss_direction(world, shot, speed, luck);
+    if past.is_some() {
+        let size = accuracy::target_size(world, shot.target);
+        announce_miss(world, shot, accuracy::miss_turn(shot.weapon, luck, size));
+    }
+    let direction = past.unwrap_or_else(|| launch_direction(world, shot));
+    let target = past.is_none().then_some(shot.target);
     let reach = if homing { HOMING_REACH_FACTOR } else { 1.0 };
     let count = if shot.weapon.family == WeaponFamily::SwarmMissile {
         shot.weapon.projectiles.max(1)
@@ -246,12 +275,13 @@ pub(crate) fn launch(world: &mut World, shot: &PendingShot) {
             owner: shot.owner,
             source: shot.source,
             hardpoint_index: shot.hardpoint_index,
-            target: Some(shot.target),
+            target,
             position: shot.muzzle_position,
             direction,
             damage: shot.damage / f32::from(count),
             hitpoints: hitpoints(shot.weapon),
             remaining_seconds: shot.weapon.range * reach / speed,
+            luck,
             pierced: None,
             last_salvo: 0,
             salvos_met: 0,
@@ -287,6 +317,7 @@ pub(crate) fn lay_mine(world: &mut World, shot: &PendingShot) {
         damage: shot.damage,
         hitpoints: hitpoints(shot.weapon),
         remaining_seconds: MINE_LIFETIME_SECONDS,
+        luck: 0.0,
         pierced: None,
         last_salvo: 0,
         salvos_met: 0,
@@ -350,6 +381,8 @@ pub fn clear_projectiles(world: &mut World) {
 /// Something a projectile can run into.
 struct Obstacle {
     entity: Entity,
+    /// Size of a ship, `None` for everything else.
+    size: Option<ShipSize>,
     body: Body,
 }
 
@@ -364,6 +397,13 @@ enum Body {
 }
 
 impl Obstacle {
+    /// Whether `projectile` goes past this ship: it neither touches it nor
+    /// sets off beside it, and its blast spares it.
+    fn dodges(&self, projectile: &Projectile) -> bool {
+        self.size
+            .is_some_and(|size| accuracy::misses(projectile.weapon, projectile.luck, Some(size)))
+    }
+
     /// Distance from `point` to the hull, zero inside.
     fn distance(&self, point: Vec3) -> f32 {
         match &self.body {
@@ -440,6 +480,7 @@ fn obstacles(world: &mut World) -> Vec<Obstacle> {
             let center = world.get::<Position>(entity)?.0;
             Some(Obstacle {
                 entity,
+                size: accuracy::target_size(world, entity),
                 body: Body::Ship { center, spheres },
             })
         })
@@ -455,6 +496,7 @@ fn obstacles(world: &mut World) -> Vec<Obstacle> {
                 .filter(|frame| world.get::<StationHull>(frame.entity).is_some())
                 .map(|frame| Obstacle {
                     entity: frame.entity,
+                    size: None,
                     body: Body::Station(frame),
                 }),
         );
@@ -465,6 +507,7 @@ fn obstacles(world: &mut World) -> Vec<Obstacle> {
             {
                 found.push(Obstacle {
                     entity,
+                    size: None,
                     body: Body::PlainStation(position.0),
                 });
             }
@@ -475,6 +518,7 @@ fn obstacles(world: &mut World) -> Vec<Obstacle> {
         .iter(world)
         .map(|(entity, position, asteroid)| Obstacle {
             entity,
+            size: None,
             body: Body::Asteroid(position.0, asteroid.radius),
         })
         .collect::<Vec<_>>();
@@ -502,6 +546,7 @@ fn explode(world: &mut World, projectile: &Projectile, point: Vec3, obstacles: &
         .iter()
         .filter(|obstacle| {
             obstacle.entity != projectile.owner
+                && !obstacle.dodges(projectile)
                 && !matches!(obstacle.body, Body::Asteroid(..))
                 && obstacle.distance(point) <= radius
         })
@@ -710,6 +755,7 @@ fn step_flight(
         .filter(|obstacle| {
             (obstacle.entity != projectile.owner || matches!(obstacle.body, Body::Station(_)))
                 && Some(obstacle.entity) != projectile.pierced
+                && !obstacle.dodges(projectile)
         })
         .filter_map(|obstacle| {
             obstacle

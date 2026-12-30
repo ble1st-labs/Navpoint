@@ -4,6 +4,7 @@
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
+use crate::accuracy;
 use crate::definitions::WeaponDefinition;
 use crate::hardpoints::{
     muzzle_world_position, ship_to_hardpoint_direction, world_to_local_direction,
@@ -16,7 +17,7 @@ use crate::mining::{
 use crate::modules::ModuleInventory;
 use crate::state::ShipState;
 use crate::station_modules::StationHull;
-use crate::turrets::{Hit, PendingShot, WeaponSource, announce_shot, apply_hits};
+use crate::turrets::{Hit, PendingShot, WeaponSource, announce_miss, announce_shot, apply_hits};
 use crate::weapons::WeaponEffect;
 use crate::{
     DockedTo, EscapePodEjected, Heading, ORE_CARGO, Position, TestSector, cargo_aboard, stow_cargo,
@@ -32,7 +33,10 @@ pub struct SustainedBeam {
     pub target: Entity,
     pub elapsed_ticks: u32,
     pub total_ticks: u32,
-    /// Muzzle and point of impact of the latest step, for drawing.
+    /// Decides whether it goes past its target, see [`crate::accuracy`].
+    pub luck: f32,
+    /// Muzzle and point of impact of the latest step, for drawing; a beam
+    /// that misses ends beyond its target.
     pub from: Vec3,
     pub to: Vec3,
 }
@@ -49,8 +53,12 @@ pub(crate) fn has_running_beam(world: &World, ship: Entity, hardpoint_index: usi
         .is_some_and(|b| b.beams.iter().any(|b| b.hardpoint_index == hardpoint_index))
 }
 
-pub(crate) fn start_beam(world: &mut World, shot: &PendingShot, seconds: f32) {
+pub(crate) fn start_beam(world: &mut World, shot: &PendingShot, seconds: f32, luck: f32) {
     announce_shot(world, shot);
+    let size = accuracy::target_size(world, shot.target);
+    if accuracy::misses(shot.weapon, luck, size) {
+        announce_miss(world, shot, accuracy::miss_turn(shot.weapon, luck, size));
+    }
     let dt = world
         .get_resource::<crate::SimulationConfig>()
         .map_or(crate::FIXED_DELTA_SECONDS, |c| c.fixed_delta_seconds);
@@ -60,6 +68,7 @@ pub(crate) fn start_beam(world: &mut World, shot: &PendingShot, seconds: f32) {
         target: shot.target,
         elapsed_ticks: 0,
         total_ticks: (seconds / dt).round().max(1.0) as u32,
+        luck,
         from: shot.muzzle_position,
         to: shot.muzzle_position,
     };
@@ -136,9 +145,17 @@ pub(crate) fn advance_beams(world: &mut World) {
             let Some((from, to)) = follow(world, ship, &beam) else {
                 continue;
             };
-            (beam.from, beam.to) = (from, to);
+            let size = accuracy::target_size(world, beam.target);
+            let missed = accuracy::misses(beam.weapon, beam.luck, size);
+            let past = missed
+                .then(|| {
+                    let turn = accuracy::miss_turn(beam.weapon, beam.luck, size);
+                    accuracy::miss_end(world, from, to, beam.target, turn)
+                })
+                .flatten();
+            (beam.from, beam.to) = (from, past.unwrap_or(to));
             beam.elapsed_ticks += 1;
-            if beam.elapsed_ticks % BEAM_PULSE_TICKS == 0 {
+            if !missed && beam.elapsed_ticks % BEAM_PULSE_TICKS == 0 {
                 let share = BEAM_PULSE_TICKS as f32 / beam.total_ticks as f32;
                 apply_hits(
                     world,

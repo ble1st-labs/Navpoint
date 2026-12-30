@@ -12,13 +12,13 @@ use navpoint_persistence::{
 use navpoint_simulation::{
     ActiveSector, Activity, Aim, Asteroid, Attackers, CargoHold, CombatEffects, CombatEvents,
     CommandQueue, CommandResults, ControlInput, DockedTo, EnergyState, EscapePodDrift,
-    EscapePodEjected, FreightContainer, FreightLink, GameStockMode, Heading, Installation,
-    MainDriveOff, MiningBeams, ModuleInventory, NpcMiner, NpcShip, NpcTrader, OrdnanceRef,
-    OrdnanceStore, PlayerShip, Position, ProjectileCounter, SectorBounds, SectorGeneration,
-    SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState, SimulationConfig,
-    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
-    StationInventory, StationModuleInventory, StationTrade, SustainedBeams, TerminalStocks,
-    TestSector, ThrusterState, TurretMode, Velocity, apply_installation_state,
+    EscapePodEjected, FreightContainer, FreightLink, GameStockMode, Heading, HitRandom,
+    Installation, MainDriveOff, MiningBeams, ModuleInventory, NpcMiner, NpcShip, NpcTrader,
+    OrdnanceRef, OrdnanceStore, PlayerShip, Position, ProjectileCounter, SectorBounds,
+    SectorGeneration, SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState,
+    SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
+    StationHull, StationInventory, StationModuleInventory, StationTrade, SustainedBeams,
+    TerminalStocks, TestSector, ThrusterState, TurretMode, Velocity, apply_installation_state,
     ensure_installations, installation_states, resident_ordnance, spawn_installation,
     spawn_ordnance,
 };
@@ -270,6 +270,12 @@ fn remap_ordnance(live: &mut World, loaded: &World, remap: &HashMap<Entity, Enti
     live.insert_resource(
         loaded
             .get_resource::<ProjectileCounter>()
+            .copied()
+            .unwrap_or_default(),
+    );
+    live.insert_resource(
+        loaded
+            .get_resource::<HitRandom>()
             .copied()
             .unwrap_or_default(),
     );
@@ -731,6 +737,7 @@ mod tests {
                 target: npc,
                 elapsed_ticks: 3,
                 total_ticks: 90,
+                luck: 0.0,
                 from: Vec3::X,
                 to: Vec3::Y,
             }],

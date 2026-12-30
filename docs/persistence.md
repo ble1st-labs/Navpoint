@@ -142,6 +142,8 @@ Waffe und Munitionsstand je Fassung stehen weiter in `ship_modules` und `weapon_
 
 In einem inaktiven Sektor läuft für Geschosse, Minen und Täuschkörper nur die Lebensdauer ab; nichts bewegt sich und nichts trifft. Bei der Rückkehr liegen die Minen noch da. Schiffe und Stationen dieses Sektors werden bis dahin über ihren Platz im gespeicherten Sektor benannt.
 
+**Trefferzufall** (`universal-loadouts.md` §4.7): `hit_random` hält den Zustand des Zufallsgenerators, `projectile_luck` und `sustained_beam_luck` den Wurf eines fliegenden Geschosses beziehungsweise laufenden Dauerstrahls. Alle drei sind Zusatztabellen ohne Migration; Zeilen entstehen nur nach dem ersten Wurf. Ein Stand ohne sie lädt mit dem Startwert, seine Geschosse und Strahlen treffen wie zuvor.
+
 **Nicht gespeichert:** die selbst gewählten Ziele (`auto_target`), die sichtbaren Impulse der Bergbaustrahlen und die Marke `Hostile`. Der Schildstand wird wie bisher nicht gespeichert; geladene Schiffe haben volle Schilde (ein laufender Überlader-Ausfall bleibt erhalten).
 
 **Content-Hash.** Eine Content-Datei wird nie neu befüllt und behält ihren Hash. Trifft ein Spielstand auf eine Datei mit anderem Hash (etwa nach Verlust und Neuanlage), wird er geladen, wenn sein Hash in `RELEASED_CONTENT_HASHES` (`content.rs`) steht, und gehört danach zur vorhandenen Datei. Ebenso wird ein älteres Manifest in der Infrastruktur-Datei ersetzt. Unbekannte Hashes werden weiter abgewiesen. **Jede Änderung am Seed (auch an Waffenwerten) braucht einen neuen Eintrag**; ein Test erinnert daran.

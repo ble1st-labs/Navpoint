@@ -241,6 +241,7 @@ fn fight(world: &mut World) -> Fight {
             target: npc,
             elapsed_ticks: 17,
             total_ticks: 90,
+            luck: 0.5,
             from: Vec3::new(1.0, 2.0, 3.0),
             to: Vec3::new(4.0, 5.0, 6.0),
         }],
@@ -553,6 +554,7 @@ fn assert_old_game(world: &mut World) {
         ]
     );
     assert_eq!(turret_mode(world, sector.player), TurretMode::Defend);
+    assert_eq!(*world.resource::<HitRandom>(), HitRandom::default());
     assert_eq!(world.resource::<CommandQueue>().commands.len(), 1);
     let amber = &world.resource::<SectorStore>().sectors[&AMBER_SECTOR];
     assert_eq!((amber.stations.len(), amber.npcs.len()), (2, 1));

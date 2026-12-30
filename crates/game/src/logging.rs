@@ -644,6 +644,20 @@ fn log_combat_event(event: CombatEvent) {
                 "Weapon fired"
             );
         }
+        CombatEvent::ShotMissed {
+            owner,
+            target,
+            weapon,
+            ..
+        } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?owner,
+                ?target,
+                weapon_id = weapon.id,
+                "Shot missed"
+            );
+        }
         CombatEvent::ShieldDamaged {
             target,
             requested_damage,
@@ -828,7 +842,17 @@ pub(crate) fn drain_m2_events(
             && crate::combat_beams::draws_pulse(shot.weapon)
             && let Some(queue) = beams.as_deref_mut()
         {
-            queue.shots.push(*shot);
+            queue.shots.push((*shot, None));
+        }
+        if let CombatEvent::ShotMissed {
+            owner,
+            hardpoint_index,
+            end,
+            ..
+        } = &event
+            && let Some(queue) = beams.as_deref_mut()
+        {
+            queue.miss(*owner, *hardpoint_index, *end);
         }
         if let Some(queue) = ordnance.as_deref_mut()
             && crate::ordnance::has_visual(&event)

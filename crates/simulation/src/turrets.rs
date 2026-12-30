@@ -12,6 +12,7 @@
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
+use crate::accuracy;
 use crate::beams::{self, has_running_beam};
 use crate::definitions::{
     EnergyPriority, HardpointDefinition, LocalAabb, WeaponDefinition, validate_hardpoint_rest,
@@ -248,6 +249,15 @@ impl WeaponContext {
 pub enum CombatEvent {
     WeaponFired {
         shot: PendingShot,
+    },
+    /// A fired shot that goes past its target, a ship.  Follows its
+    /// `WeaponFired`; `end` is where its line leaves off, clear of the hull.
+    ShotMissed {
+        owner: Entity,
+        hardpoint_index: usize,
+        target: Entity,
+        weapon: &'static WeaponDefinition,
+        end: Vec3,
     },
     ShieldDamaged {
         target: Entity,
@@ -1319,6 +1329,27 @@ pub(crate) fn announce_shot(world: &mut World, shot: &PendingShot) {
     }
 }
 
+/// Tell that `shot` goes past its target.  Shooting at a ship is an attack
+/// even without a hit, so its turrets answer.  `turn` picks the side.
+pub(crate) fn announce_miss(world: &mut World, shot: &PendingShot, turn: f32) {
+    record_attack(world, shot.target, shot.owner);
+    let Some(end) = world.get::<Position>(shot.target).and_then(|position| {
+        accuracy::miss_end(world, shot.muzzle_position, position.0, shot.target, turn)
+    }) else {
+        return;
+    };
+    push_combat_event(
+        world,
+        CombatEvent::ShotMissed {
+            owner: shot.owner,
+            hardpoint_index: shot.hardpoint_index,
+            target: shot.target,
+            weapon: shot.weapon,
+            end,
+        },
+    );
+}
+
 /// Every other shot of a scattering gun misses a ship beyond half its range.
 fn scatters_past(world: &World, shot: &PendingShot) -> bool {
     if shot.weapon.effect != Some(WeaponEffect::Scatter) || shot.source != WeaponSource::Ship {
@@ -1339,6 +1370,8 @@ fn scatters_past(world: &World, shot: &PendingShot) -> bool {
 
 /// What the shots of one step turn into, by the kind of weapon.  Instant hits
 /// are gathered into one volley; projectiles, mines and beams strike later.
+/// Here, in the order of the shots, the big weapons draw whether they hit
+/// (see [`crate::accuracy`]).
 pub fn resolve_volley(world: &mut World, shots: &[PendingShot]) {
     let mut instant = Vec::new();
     for shot in shots {
@@ -1347,13 +1380,20 @@ pub fn resolve_volley(world: &mut World, shots: &[PendingShot]) {
             (WeaponFamily::MiningBeam, _) => beams::mine(world, shot),
             (_, Delivery::Mine) => projectiles::lay_mine(world, shot),
             (_, Delivery::Projectile { .. } | Delivery::Homing { .. }) => {
-                projectiles::launch(world, shot);
+                let luck = accuracy::draw_luck(world, shot.weapon);
+                projectiles::launch(world, shot, luck);
             }
             (_, Delivery::Instant) => {
+                let luck = accuracy::draw_luck(world, shot.weapon);
+                let size = accuracy::target_size(world, shot.target);
                 if let Some(WeaponEffect::SustainedBeam { seconds }) = shot.weapon.effect {
-                    beams::start_beam(world, shot, seconds);
+                    beams::start_beam(world, shot, seconds, luck);
                 } else if scatters_past(world, shot) {
                     announce_shot(world, shot);
+                    announce_miss(world, shot, 0.0);
+                } else if accuracy::misses(shot.weapon, luck, size) {
+                    announce_shot(world, shot);
+                    announce_miss(world, shot, accuracy::miss_turn(shot.weapon, luck, size));
                 } else {
                     instant.push(*shot);
                 }
@@ -1363,10 +1403,10 @@ pub fn resolve_volley(world: &mut World, shots: &[PendingShot]) {
     apply_volley(world, &instant);
 }
 
-/// Apply a stable volley of shots that hit at once, whatever the delivery of
-/// their weapon; the step uses [`resolve_volley`].  Shots are collected before
-/// any hull mutation, so simultaneous shots cannot depend on hash iteration or
-/// clamping order.
+/// Apply a stable volley of shots that hit at once, whatever the delivery and
+/// hit chance of their weapon; the step uses [`resolve_volley`].  Shots are
+/// collected before any hull mutation, so simultaneous shots cannot depend on
+/// hash iteration or clamping order.
 pub fn apply_volley(world: &mut World, shots: &[PendingShot]) {
     let mut hits = Vec::with_capacity(shots.len());
     for shot in shots {

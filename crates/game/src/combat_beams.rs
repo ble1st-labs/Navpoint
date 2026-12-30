@@ -12,16 +12,33 @@ use navpoint_simulation::{
 /// weapon's simulation recharge/cooldown gap).
 pub(crate) const COMBAT_BEAM_PULSE_SECONDS: f32 = 0.28;
 
-/// Queue populated when `logging::drain_m2_events` observes `WeaponFired`.
+/// Queue populated when `logging::drain_m2_events` observes `WeaponFired`;
+/// the point is where a shot that misses leads instead of its target.
 #[derive(Resource, Default)]
 pub(crate) struct PendingWeaponBeams {
-    pub(crate) shots: Vec<PendingShot>,
+    pub(crate) shots: Vec<(PendingShot, Option<Vec3>)>,
+}
+
+impl PendingWeaponBeams {
+    /// The newest shot of this mount goes past, to `end`.
+    pub(crate) fn miss(&mut self, owner: Entity, hardpoint_index: usize, end: Vec3) {
+        if let Some((_, past)) = self
+            .shots
+            .iter_mut()
+            .rev()
+            .find(|(shot, _)| shot.owner == owner && shot.hardpoint_index == hardpoint_index)
+        {
+            *past = Some(end);
+        }
+    }
 }
 
 struct ActiveCombatBeam {
     start: Vec3,
     end: Vec3,
     turret: bool,
+    /// A miss flashes nowhere.
+    impact: bool,
     remaining_seconds: f32,
 }
 
@@ -152,16 +169,20 @@ pub(crate) fn sync_combat_beams(world: &mut World) {
 
     let new_shots = std::mem::take(&mut world.resource_mut::<PendingWeaponBeams>().shots);
     let mut new_beams = Vec::with_capacity(new_shots.len());
-    for shot in new_shots {
+    for (shot, past) in new_shots {
         // A station is hit on its hull, along the barrel if it points there.
-        let end = installation_frame(world, shot.target)
-            .map(|station| station.hit_point(shot.muzzle_position, Some(shot.direction)))
+        let end = past
+            .or_else(|| {
+                installation_frame(world, shot.target)
+                    .map(|station| station.hit_point(shot.muzzle_position, Some(shot.direction)))
+            })
             .or_else(|| world.get::<Position>(shot.target).map(|p| p.0))
             .unwrap_or_else(|| shot.muzzle_position + shot.direction.normalize_or_zero() * 250.0);
         new_beams.push(ActiveCombatBeam {
             start: muzzle_tip(world, &shot),
             end,
             turret: shot.weapon.rotating,
+            impact: past.is_none(),
             remaining_seconds: COMBAT_BEAM_PULSE_SECONDS,
         });
     }
@@ -176,7 +197,7 @@ pub(crate) fn sync_combat_beams(world: &mut World) {
         active
             .items
             .iter()
-            .map(|b| (b.start, b.end, b.turret, b.remaining_seconds))
+            .map(|b| (b.start, b.end, b.turret, b.impact, b.remaining_seconds))
             .collect::<Vec<_>>()
     };
 
@@ -205,7 +226,8 @@ pub(crate) fn sync_combat_beams(world: &mut World) {
         )
     };
 
-    for (index, &(start, end, is_turret, remaining)) in active_data.iter().enumerate() {
+    let mut flashes = 0;
+    for (index, &(start, end, is_turret, impact, remaining)) in active_data.iter().enumerate() {
         let tf = beam_transform(start, end, remaining);
         let mat = if is_turret {
             turret_mat.clone()
@@ -226,6 +248,9 @@ pub(crate) fn sync_combat_beams(world: &mut World) {
             ));
         }
 
+        if !impact {
+            continue;
+        }
         let imp_scale = 0.5 + 1.0 * (remaining / COMBAT_BEAM_PULSE_SECONDS).clamp(0.1, 1.0);
         let imp_tf = Transform::from_translation(end).with_scale(Vec3::splat(imp_scale));
         let imp_mat = if is_turret {
@@ -233,7 +258,9 @@ pub(crate) fn sync_combat_beams(world: &mut World) {
         } else {
             imp_fixed_mat.clone()
         };
-        if let Some(&entity) = impact_entities.get(index) {
+        let slot = flashes;
+        flashes += 1;
+        if let Some(&entity) = impact_entities.get(slot) {
             world
                 .entity_mut(entity)
                 .insert((imp_tf, MeshMaterial3d(imp_mat), Visibility::Visible));
@@ -251,7 +278,72 @@ pub(crate) fn sync_combat_beams(world: &mut World) {
     for &entity in beam_entities.iter().skip(active_data.len()) {
         world.entity_mut(entity).insert(Visibility::Hidden);
     }
-    for &entity in impact_entities.iter().skip(active_data.len()) {
+    for &entity in impact_entities.iter().skip(flashes) {
         world.entity_mut(entity).insert(Visibility::Hidden);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use bevy::ecs::system::RunSystemOnce;
+    use navpoint_simulation::{
+        CombatEvents, CommandResults, HitRandom, TestSector, WeaponSource, resolve_volley,
+        spawn_test_sector, weapon_by_id,
+    };
+
+    use super::*;
+
+    #[test]
+    fn a_missing_shot_is_drawn_past_its_target_without_a_flash() {
+        let mut world = World::new();
+        world.init_resource::<Assets<Mesh>>();
+        world.init_resource::<Assets<StandardMaterial>>();
+        world.init_resource::<crate::actions::CommandFeedback>();
+        world.init_resource::<PendingWeaponBeams>();
+        spawn_test_sector(&mut world);
+        world.init_resource::<CommandResults>();
+        let sector = world.resource::<TestSector>().clone();
+        let (player, npc) = (sector.player, sector.npcs[0]);
+        // A state whose next draw misses.
+        let random = (0..)
+            .map(|state| HitRandom { state })
+            .find(|random| {
+                let mut probe = *random;
+                probe.draw() >= 0.75
+            })
+            .unwrap();
+        world.insert_resource(random);
+        world.resource_mut::<CombatEvents>().clear();
+        let weapon = weapon_by_id("weapon.heavy_laser.base.l").unwrap();
+        let muzzle = world.get::<Position>(player).unwrap().0;
+        resolve_volley(
+            &mut world,
+            &[PendingShot {
+                source: WeaponSource::Ship,
+                owner: player,
+                hardpoint_index: 0,
+                target: npc,
+                weapon_id: weapon.id,
+                weapon,
+                damage: weapon.damage,
+                muzzle_position: muzzle,
+                direction: Vec3::NEG_Z,
+            }],
+        );
+        world
+            .run_system_once(crate::logging::drain_m2_events)
+            .unwrap();
+        sync_combat_beams(&mut world);
+
+        let target = world.get::<Position>(npc).unwrap().0;
+        let beams = &world.resource::<ActiveCombatBeams>().items;
+        let [beam] = &beams[..] else {
+            panic!("one beam");
+        };
+        let line = (beam.end - beam.start).normalize();
+        assert!((target - beam.start).cross(line).length() > 5.0);
+        assert!(beam.end.distance(beam.start) > target.distance(beam.start));
+        assert!(!beam.impact);
+        assert_eq!(world.query::<&CombatImpactVisual>().iter(&world).count(), 0);
     }
 }

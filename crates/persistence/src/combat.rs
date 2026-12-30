@@ -36,6 +36,12 @@ CREATE TABLE IF NOT EXISTS combat_effects (
     slow INTEGER NOT NULL,
     slow_factor INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS sustained_beam_luck (
+    ship_id TEXT NOT NULL,
+    ordinal INTEGER NOT NULL,
+    luck INTEGER NOT NULL,
+    PRIMARY KEY(ship_id, ordinal)
+);
 CREATE TABLE IF NOT EXISTS sustained_beams (
     ship_id TEXT NOT NULL,
     ordinal INTEGER NOT NULL,
@@ -66,6 +72,7 @@ pub(crate) const TABLES: &[(&str, &str)] = &[
     ("combat_effects", "owner"),
     ("sustained_beams", "ship_id, ordinal"),
     ("weapon_runtime_progress", "weapon_runtime_id"),
+    ("sustained_beam_luck", "ship_id, ordinal"),
 ];
 
 /// Marks a reference to a modelled station.  Those have no stable ID; they are
@@ -205,6 +212,7 @@ struct BeamRow {
     target: String,
     elapsed_ticks: u32,
     total_ticks: u32,
+    luck: F32Bits,
     from: Vec3Bits,
     to: Vec3Bits,
 }
@@ -260,6 +268,7 @@ impl CombatSnapshot {
                         target,
                         elapsed_ticks: beam.elapsed_ticks,
                         total_ticks: beam.total_ticks,
+                        luck: F32Bits::new(beam.luck),
                         from: Vec3Bits::new(beam.from),
                         to: Vec3Bits::new(beam.to),
                     });
@@ -344,6 +353,7 @@ impl CombatSnapshot {
                 target: resolve_ref(world, ids, &row.target)?,
                 elapsed_ticks: row.elapsed_ticks,
                 total_ticks: row.total_ticks,
+                luck: finite(row.luck.0)?,
                 from: point(row.from)?,
                 to: point(row.to)?,
             };
@@ -400,6 +410,12 @@ impl CombatSnapshot {
                     row.to.z.0
                 ],
             )?;
+            if row.luck != F32Bits::new(0.0) {
+                connection.execute(
+                    "INSERT INTO sustained_beam_luck(ship_id, ordinal, luck) VALUES (?1, ?2, ?3)",
+                    rusqlite::params![row.ship, row.ordinal, row.luck.0],
+                )?;
+            }
         }
         Ok(())
     }
@@ -440,7 +456,7 @@ impl CombatSnapshot {
         )?;
         let beams = rows(
             connection,
-            "SELECT ship_id, ordinal, hardpoint_index, weapon_id, target, elapsed_ticks, total_ticks, from_x, from_y, from_z, to_x, to_y, to_z FROM sustained_beams ORDER BY ship_id, ordinal",
+            "SELECT ship_id, ordinal, hardpoint_index, weapon_id, target, elapsed_ticks, total_ticks, from_x, from_y, from_z, to_x, to_y, to_z, luck FROM sustained_beams LEFT JOIN sustained_beam_luck USING (ship_id, ordinal) ORDER BY ship_id, ordinal",
             |row| {
                 let point = |first: usize| -> rusqlite::Result<Vec3Bits> {
                     Ok(Vec3Bits {
@@ -459,6 +475,9 @@ impl CombatSnapshot {
                     total_ticks: row.get(6)?,
                     from: point(7)?,
                     to: point(10)?,
+                    luck: row
+                        .get::<_, Option<u32>>(13)?
+                        .map_or_else(|| F32Bits::new(0.0), F32Bits),
                 })
             },
         )?;

@@ -10,6 +10,7 @@ use std::collections::BTreeMap;
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
+use crate::accuracy::HitRandom;
 use crate::definitions::WeaponDefinition;
 use crate::projectiles::{
     Decoy, Projectile, ProjectileCounter, ProjectileKind, clear_projectiles, kind_of,
@@ -66,6 +67,8 @@ pub struct ProjectileState<R> {
     pub damage: f32,
     pub hitpoints: f32,
     pub remaining_seconds: f32,
+    /// Decides which ships it goes past, see [`crate::accuracy`].
+    pub luck: f32,
     /// The ship a penetrator already went through.
     pub pierced: Option<R>,
     pub last_salvo: u64,
@@ -132,6 +135,7 @@ impl<R> Ordnance<R> {
                     damage: p.damage,
                     hitpoints: p.hitpoints,
                     remaining_seconds: p.remaining_seconds,
+                    luck: p.luck,
                     pierced: p.pierced.as_ref().map(&mut name),
                     last_salvo: p.last_salvo,
                     salvos_met: p.salvos_met,
@@ -193,6 +197,7 @@ pub fn resident_ordnance(world: &World) -> Ordnance<Entity> {
             damage: p.damage,
             hitpoints: p.hitpoints,
             remaining_seconds: p.remaining_seconds,
+            luck: p.luck,
             pierced: p.pierced,
             last_salvo: p.last_salvo,
             salvos_met: p.salvos_met,
@@ -254,6 +259,7 @@ pub fn spawn_ordnance(world: &mut World, ordnance: &Ordnance<Entity>) {
             damage: p.damage,
             hitpoints: p.hitpoints,
             remaining_seconds: p.remaining_seconds,
+            luck: p.luck,
             pierced: p.pierced,
             last_salvo: p.last_salvo,
             salvos_met: p.salvos_met,
@@ -262,11 +268,12 @@ pub fn spawn_ordnance(world: &mut World, ordnance: &Ordnance<Entity>) {
 }
 
 /// Forget everything in flight, stored sectors included, and start counting
-/// anew.  For a new game.
+/// and drawing hits anew.  For a new game.
 pub fn reset_ordnance(world: &mut World) {
     clear_projectiles(world);
     world.insert_resource(OrdnanceStore::default());
     world.insert_resource(ProjectileCounter::default());
+    world.insert_resource(HitRandom::default());
 }
 
 /// Move what flies in the loaded sector `id` into the store.  `stations` and

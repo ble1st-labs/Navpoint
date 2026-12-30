@@ -1,3 +1,4 @@
+pub mod accuracy;
 mod beams;
 pub mod cargo;
 pub mod collision;
@@ -40,6 +41,7 @@ pub mod weapon_catalog;
 pub mod weapon_geometry;
 pub mod weapons;
 
+pub use accuracy::*;
 pub use beams::{BEAM_PULSE_TICKS, SustainedBeam, SustainedBeams};
 pub use cargo::*;
 pub use collision::hull_spheres;

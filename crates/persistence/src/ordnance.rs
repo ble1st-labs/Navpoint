@@ -1,5 +1,5 @@
 //! Projectiles, mines and decoys, of the loaded sector and of the stored ones,
-//! and the counter that numbers them.  Side tables like `combat.rs`: a save
+//! the counter that numbers them and the random state of the hit chance.  Side tables like `combat.rs`: a save
 //! without rows loads with nothing in flight.
 
 use std::collections::BTreeMap;
@@ -7,8 +7,8 @@ use std::collections::BTreeMap;
 use bevy_ecs::prelude::{Entity, World};
 use bevy_math::Vec3;
 use navpoint_simulation::{
-    Aim, DecoyState, Ordnance, OrdnanceRef, OrdnanceStore, ProjectileCounter, ProjectileState,
-    WeaponSource, resident_ordnance, spawn_ordnance, weapon_by_id,
+    Aim, DecoyState, HitRandom, Ordnance, OrdnanceRef, OrdnanceStore, ProjectileCounter,
+    ProjectileState, WeaponSource, resident_ordnance, spawn_ordnance, weapon_by_id,
 };
 use rusqlite::{Connection, OptionalExtension, Row};
 
@@ -45,6 +45,16 @@ CREATE TABLE IF NOT EXISTS projectiles (
     salvos_met INTEGER NOT NULL,
     PRIMARY KEY(sector, id)
 );
+CREATE TABLE IF NOT EXISTS projectile_luck (
+    sector INTEGER NOT NULL,
+    id INTEGER NOT NULL,
+    luck INTEGER NOT NULL,
+    PRIMARY KEY(sector, id)
+);
+CREATE TABLE IF NOT EXISTS hit_random (
+    slot INTEGER PRIMARY KEY,
+    state INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS decoys (
     sector INTEGER NOT NULL,
     id INTEGER NOT NULL,
@@ -66,6 +76,8 @@ pub(crate) const TABLES: &[(&str, &str)] = &[
     ("projectile_counter", "slot"),
     ("projectiles", "sector, id"),
     ("decoys", "sector, id"),
+    ("projectile_luck", "sector, id"),
+    ("hit_random", "slot"),
 ];
 
 /// The `sector` of what flies in the loaded one.
@@ -83,6 +95,7 @@ fn invalid() -> PersistenceError {
 #[derive(Debug, Clone, Default, PartialEq)]
 pub(crate) struct OrdnanceSnapshot {
     counter: ProjectileCounter,
+    random: HitRandom,
     /// By `sector` column: [`RESIDENT`] or the number of a stored sector.
     sectors: BTreeMap<i64, Ordnance<String>>,
 }
@@ -121,6 +134,10 @@ impl OrdnanceSnapshot {
                 .get_resource::<ProjectileCounter>()
                 .copied()
                 .unwrap_or_default(),
+            random: world
+                .get_resource::<HitRandom>()
+                .copied()
+                .unwrap_or_default(),
             sectors,
         }
     }
@@ -128,6 +145,7 @@ impl OrdnanceSnapshot {
     /// Ships and stations have to be in `world` already.
     pub fn restore(&self, world: &mut World, ids: &StableIdRegistry) -> Result<()> {
         world.insert_resource(self.counter);
+        world.insert_resource(self.random);
         let mut store = OrdnanceStore::default();
         for (&sector, ordnance) in &self.sectors {
             let mut failed = None;
@@ -173,6 +191,14 @@ impl OrdnanceSnapshot {
                 ],
             )?;
         }
+        // A game that has not drawn yet and a shot that cannot miss need no
+        // rows, so such a save looks as it did before the hit chance.
+        if self.random != HitRandom::default() {
+            connection.execute(
+                "INSERT INTO hit_random(slot, state) VALUES (0, ?1)",
+                [self.random.state.cast_signed()],
+            )?;
+        }
         for (&sector, ordnance) in &self.sectors {
             for projectile in &ordnance.projectiles {
                 write_projectile(connection, sector, projectile)?;
@@ -199,9 +225,17 @@ impl OrdnanceSnapshot {
             },
             None => ProjectileCounter::default(),
         };
+        let random = connection
+            .query_row("SELECT state FROM hit_random WHERE slot = 0", [], |row| {
+                row.get::<_, i64>(0)
+            })
+            .optional()?
+            .map_or_else(HitRandom::default, |state| HitRandom {
+                state: state.cast_unsigned(),
+            });
         let mut sectors = BTreeMap::<i64, Ordnance<String>>::new();
         let mut statement = connection.prepare(
-            "SELECT sector, id, weapon_id, owner, source, hardpoint_index, target, target_decoy, position_x, position_y, position_z, direction_x, direction_y, direction_z, damage, hitpoints, remaining_seconds, pierced, last_salvo, salvos_met FROM projectiles ORDER BY sector, id",
+            "SELECT sector, id, weapon_id, owner, source, hardpoint_index, target, target_decoy, position_x, position_y, position_z, direction_x, direction_y, direction_z, damage, hitpoints, remaining_seconds, pierced, last_salvo, salvos_met, luck FROM projectiles LEFT JOIN projectile_luck USING (sector, id) ORDER BY sector, id",
         )?;
         let mut rows = statement.query([])?;
         while let Some(row) = rows.next()? {
@@ -228,7 +262,11 @@ impl OrdnanceSnapshot {
                 claimed: row.get(11)?,
             });
         }
-        Ok(Self { counter, sectors })
+        Ok(Self {
+            counter,
+            random,
+            sectors,
+        })
     }
 }
 
@@ -247,6 +285,10 @@ fn stored_ref(world: &mut World, ids: &StableIdRegistry, reference: &str) -> Res
 
 fn number(row: &Row<'_>, column: usize) -> Result<f32> {
     let value = F32Bits(row.get(column)?).get();
+    value.is_finite().then_some(value).ok_or_else(invalid)
+}
+
+pub(crate) fn finite_luck(value: f32) -> Result<f32> {
     value.is_finite().then_some(value).ok_or_else(invalid)
 }
 
@@ -298,6 +340,16 @@ fn write_projectile(
             projectile.salvos_met
         ],
     )?;
+    if projectile.luck != 0.0 {
+        connection.execute(
+            "INSERT INTO projectile_luck(sector, id, luck) VALUES (?1, ?2, ?3)",
+            rusqlite::params![
+                sector,
+                u64_to_i64(projectile.id, "projectile number")?,
+                F32Bits::new(projectile.luck).0
+            ],
+        )?;
+    }
     Ok(())
 }
 
@@ -328,6 +380,10 @@ fn read_projectile(row: &Row<'_>) -> Result<ProjectileState<String>> {
         damage: number(row, 14)?,
         hitpoints: number(row, 15)?,
         remaining_seconds: number(row, 16)?,
+        luck: match row.get(20)? {
+            Some(bits) => finite_luck(F32Bits(bits).get())?,
+            None => 0.0,
+        },
         pierced: row.get(17)?,
         last_salvo: i64_to_u64(row.get(18)?, "decoy salvo")?,
         salvos_met: row.get(19)?,

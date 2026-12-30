@@ -300,10 +300,58 @@ fn a_quiet_game_leaves_no_rows() {
     spawn_test_sector(&mut world);
     let ids = registered_world(&mut world);
     save(&mut store, &mut world, &ids);
-    for table in ["projectile_counter", "projectiles", "decoys"] {
+    for table in [
+        "projectile_counter",
+        "projectiles",
+        "decoys",
+        "projectile_luck",
+        "hit_random",
+        "sustained_beam_luck",
+    ] {
         assert_eq!(
             count(&paths.save, &format!("SELECT COUNT(*) FROM {table}")),
             0
         );
     }
+}
+
+#[test]
+fn the_hit_chance_goes_on_where_it_was_saved() {
+    let temporary = tempfile::tempdir().expect("temporary directory");
+    let paths = paths(temporary.path());
+    let mut store = SqlitePersistence::open(paths.clone()).expect("open store");
+    let mut world = World::new();
+    spawn_test_sector(&mut world);
+    let sector = world.resource::<TestSector>().clone();
+    let (player, npc) = (sector.player, sector.npcs[0]);
+    // Torpedoes until one of them misses the small ship.
+    for _ in 0..64 {
+        let torpedo = shot(&world, player, npc, "weapon.torpedo.base.l");
+        resolve_volley(&mut world, &[torpedo]);
+        if world
+            .query::<&Projectile>()
+            .iter(&world)
+            .any(|p| p.target.is_none())
+        {
+            break;
+        }
+    }
+    let random = *world.resource::<HitRandom>();
+    assert_ne!(random, HitRandom::default());
+    let ids = registered_world(&mut world);
+    save(&mut store, &mut world, &ids);
+    assert_eq!(count(&paths.save, "SELECT COUNT(*) FROM hit_random"), 1);
+
+    let (loaded, loaded_ids) = load(&mut store);
+    assert_eq!(*loaded.resource::<HitRandom>(), random);
+    assert_eq!(ordnance(&loaded, &loaded_ids), ordnance(&world, &ids));
+    let lucks = |world: &World| {
+        resident_ordnance(world)
+            .projectiles
+            .iter()
+            .map(|p| (p.id, p.luck))
+            .collect::<Vec<_>>()
+    };
+    assert!(lucks(&world).iter().any(|&(_, luck)| luck >= 0.75));
+    assert_eq!(lucks(&loaded), lucks(&world));
 }
