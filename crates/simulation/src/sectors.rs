@@ -16,17 +16,18 @@
 use std::collections::BTreeMap;
 
 use crate::{
-    Activity, Asteroid, CargoClassDefinition, CargoHold, EnergyState, EscapePodEjected,
-    FreightContainer, FreightLink, Heading, MiningBeams, MiningPhase, ModuleInventory,
-    NPC_HULL_RADIUS, NpcMiner, NpcShip, ORE_CARGO, Position, STANDARD_SHIP_CLASS, ShipControlInput,
-    ShipState, SimulationConfig, SimulationEvent, SimulationEvents, Station, StationBufferCapacity,
-    StationDefense, StationFrame, StationHull, StationInventory, StationModuleInventory,
-    StationTrade, StoredAsteroid, TestSector, Velocity, advance_station_energy,
-    advance_station_modules, cargo_aboard, cargo_with_containers, clamp_motion, emit_ore_mined,
-    initialize_ship_runtime, mass_per_volume, miner_cargo_almost_full, mining_standoff_position,
-    push_out_of_asteroid, recompute_ship_derived, register_npc_entity, register_station_entity,
-    ship_collision_radius, spawn_asteroid, spawn_station, stations_in, step_miner_kinematics,
-    step_mining_extraction, stow_cargo, stow_in, way_around,
+    Activity, Asteroid, CargoClassDefinition, CargoHold, CombatEvents, EnergyState,
+    EscapePodEjected, FreightContainer, FreightLink, Heading, MiningBeams, MiningPhase,
+    ModuleInventory, NPC_HULL_RADIUS, NpcMiner, NpcShip, ORE_CARGO, Position, STANDARD_SHIP_CLASS,
+    SectorRegistry, ShipControlInput, ShipState, SimulationConfig, SimulationEvent,
+    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationFrame, StationHull,
+    StationInventory, StationModuleInventory, StationTrade, StoredAsteroid, TestSector, Velocity,
+    advance_station_energy, advance_station_modules, cargo_aboard, cargo_with_containers,
+    clamp_motion, emit_ore_mined, initialize_ship_runtime, mass_per_volume,
+    miner_cargo_almost_full, mining_standoff_position, push_out_of_asteroid,
+    recompute_ship_derived, register_npc_entity, register_station_entity, ship_collision_radius,
+    spawn_asteroid, spawn_station, stations_in, step_miner_kinematics, step_mining_extraction,
+    stow_cargo, stow_in, way_around,
 };
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -576,6 +577,32 @@ fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
     recompute_ship_derived(world, entity);
     register_npc_entity(world, entity);
     entity
+}
+
+/// World in which the stations of inactive sectors are advanced.  Building one
+/// costs far more than the work done in it, so it is kept between ticks and
+/// emptied after every station.
+#[derive(Resource, Default)]
+pub(crate) struct OffscreenWorld(Option<World>);
+
+/// One tick of station energy and modules (production, repair) off screen.
+fn advance_stored_station(scratch: &mut World, station: &mut StoredStation, dt: f32) {
+    let entity = spawn_stored_station(scratch, station.clone());
+    advance_station_energy(scratch, entity, dt);
+    advance_station_modules(scratch, entity, dt);
+    if let Some(mut updated) = pack_station(scratch, entity) {
+        // They name entities of the scratch world.  The next energy tick
+        // rebuilds them, and saves never held them.
+        updated.energy.consumers.clear();
+        *station = updated;
+    }
+    scratch.despawn(entity);
+    if let Some(mut registry) = scratch.get_resource_mut::<SectorRegistry>() {
+        *registry = SectorRegistry::default();
+    }
+    if let Some(mut events) = scratch.get_resource_mut::<CombatEvents>() {
+        events.items.clear();
+    }
 }
 
 /// Create a fresh [`StoredSectorState`] for `id` (used when an NPC trader jumps
@@ -1513,6 +1540,11 @@ pub fn advance_npc_traders_and_inactive_sectors(
     let mut arriving_to_active: Vec<StoredNpc> = Vec::new();
     let mut cross_inactive_jumps: Vec<(u32, u32, StoredNpc)> = Vec::new();
     let mut trade_events: Vec<SimulationEvent> = Vec::new();
+    let mut scratch = world
+        .get_resource_or_init::<OffscreenWorld>()
+        .0
+        .take()
+        .unwrap_or_default();
 
     for sector_id in inactive_ids {
         let Some(mut stored) = world
@@ -1526,13 +1558,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
 
         // Advance station energy & modules (production/repair) off-screen.
         for station in &mut stored.stations {
-            let mut temp = World::new();
-            let station_entity = spawn_stored_station(&mut temp, station.clone());
-            advance_station_energy(&mut temp, station_entity, dt);
-            advance_station_modules(&mut temp, station_entity, dt);
-            if let Some(updated) = pack_station(&temp, station_entity) {
-                *station = updated;
-            }
+            advance_stored_station(&mut scratch, station, dt);
         }
 
         // Advance NPCs & NPC traders off-screen.
@@ -1968,6 +1994,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
             .sectors
             .insert(sector_id, stored);
     }
+    world.resource_mut::<OffscreenWorld>().0 = Some(scratch);
 
     for (_, target_sector, npc) in cross_inactive_jumps {
         deposit_npc(world, target_sector, game_stock, npc);
@@ -2140,4 +2167,30 @@ fn spawn_sector_npc(world: &mut World, spec: &NpcSpec) -> Entity {
     initialize_ship_runtime(world, entity, &STANDARD_SHIP_CLASS);
     register_npc_entity(world, entity);
     entity
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The reused scratch world must give what a new world per station gave.
+    #[test]
+    fn a_reused_world_advances_stations_like_a_new_one() {
+        let start: Vec<StoredStation> = [HOME_SECTOR, BLUE_SECTOR, AMBER_SECTOR]
+            .into_iter()
+            .flat_map(|id| create_fresh_stored_sector(id, true).stations)
+            .collect();
+        let (mut reused, mut fresh) = (start.clone(), start);
+        let mut scratch = World::new();
+        for _ in 0..600 {
+            for station in &mut reused {
+                advance_stored_station(&mut scratch, station, 1.0 / 60.0);
+            }
+            for station in &mut fresh {
+                advance_stored_station(&mut World::new(), station, 1.0 / 60.0);
+            }
+        }
+        assert_eq!(reused, fresh);
+        assert!(scratch.resource::<SectorRegistry>().stations.is_empty());
+    }
 }

@@ -409,6 +409,7 @@ pub fn spawn_test_sector(world: &mut World) {
     world.init_resource::<CommandResults>();
     world.insert_resource(GameStockMode(false));
     world.insert_resource(SectorStore::default());
+    world.init_resource::<sectors::OffscreenWorld>();
 
     let player = world
         .spawn((
