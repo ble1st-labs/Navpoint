@@ -161,7 +161,7 @@ pub(crate) fn apply_screen_request(world: &mut World) {
     update_camera_for_screen(world, next);
 }
 
-fn initialize_sector(world: &mut World) {
+pub(crate) fn initialize_sector(world: &mut World) {
     spawn_game_sector(world);
     // The playable ship is the Holk for now, to try the dock arm (§4.15).
     let player = world.resource::<TestSector>().player;
@@ -180,6 +180,15 @@ fn initialize_sector(world: &mut World) {
         navpoint_simulation::spawn_dock(world, player, amboss, at + Vec3::new(130.0, -20.0, 20.0));
         spawn_stations(world, player);
     }
+    // The building ship for stations waits in the blue sector.
+    navpoint_simulation::place_station(
+        world,
+        navpoint_simulation::DockKind::Polier,
+        navpoint_simulation::BLUE_SECTOR,
+        POLIER_PLACE,
+        0.0,
+    );
+    load_building_material(world);
     // 3 stationary test ships ahead of the Scout spawn (-180, 0, 140) so
     // 360° shield absorption, collapse, recharge, and turret fire can be tested.
     navpoint_simulation::spawn_stationary_target_npc(
@@ -275,6 +284,41 @@ fn station_places() -> Vec<(navpoint_simulation::DockKind, Vec3)> {
 
 const INNER_RING: f32 = 1_500.0;
 const OUTER_RING: f32 = 2_300.0;
+/// Where the Polier stands in the blue sector.
+const POLIER_PLACE: Vec3 = Vec3::new(250.0, 0.0, -150.0);
+/// Building goods in the terminal of the shipyard at the start, in the order of
+/// [`navpoint_simulation::BUILD_GOODS`]: enough for a Horst and a few small
+/// ships.
+const YARD_STOCK: [f32; 4] = [120.0, 150.0, 90.0, 60.0];
+/// And aboard the player ship: a Wachboje or two satellites at the Polier.
+const START_MATERIAL: [f32; 4] = [8.0, 10.0, 8.0, 4.0];
+
+/// Goods to build with, so that building can be tried right away.
+fn load_building_material(world: &mut World) {
+    use navpoint_simulation::{BUILD_GOODS, CARGO_CLASSES, CargoHold, DockKind, TerminalStocks};
+    let goods = |hold: &mut CargoHold, quantities: [f32; 4]| {
+        for (good, quantity) in BUILD_GOODS.into_iter().zip(quantities) {
+            let class = CARGO_CLASSES.iter().find(|class| class.id == good);
+            let loaded = class.is_some_and(|class| hold.add(class, quantity).is_ok());
+            debug_assert!(loaded, "no room for {quantity} {good}");
+        }
+    };
+    let mut stock = CargoHold::unlimited();
+    goods(&mut stock, YARD_STOCK);
+    world
+        .get_resource_or_init::<TerminalStocks>()
+        .stocks
+        .insert(
+            TerminalStocks::key(navpoint_simulation::HOME_SECTOR, DockKind::Shipyard),
+            stock.stacks,
+        );
+    let player = world.resource::<TestSector>().player;
+    if let Some(mut aboard) = cargo_aboard(world, player) {
+        goods(&mut aboard, START_MATERIAL);
+        stow_cargo(world, player, &aboard);
+    }
+    recompute_ship_derived(world, player);
+}
 
 /// Some cargo, so that the cargo rule can be tried right away.
 pub(crate) fn load_starting_cargo(world: &mut World) {
@@ -481,8 +525,12 @@ mod tests {
         let player = world.resource::<TestSector>().player;
         let docks = world.get::<Docks>(player).unwrap().sites.len();
         let stations = stations_in(&mut world, HOME_SECTOR);
-        assert_eq!(stations.len(), docks);
-        // Every kind once; three beacons.  The Polier is not in this sector.
+        // The Polier stands in the blue sector.
+        assert_eq!(stations.len() + 1, docks);
+        let polier = stations_in(&mut world, navpoint_simulation::BLUE_SECTOR);
+        assert_eq!(polier.len(), 1);
+        assert_eq!(polier[0].kind, DockKind::Polier);
+        // Every kind once; three beacons.
         for kind in DockKind::ALL {
             let count = stations.iter().filter(|s| s.kind == kind).count();
             let wanted = match kind {

@@ -565,7 +565,7 @@ Weg dorthin: aus dem Dock zum Ausfahrpunkt, quer zum Platz, dann in `z` hinein (
 
 ### 11.7 Bauen im Spiel
 
-Regeln in `crates/simulation/src/construction.rs` (Aufträge, Bau) und `yard.rs` (fertige Schiffe); Materialbedarf und Bauzeit in [Schiffswerte](ship-stats.md), „Baukosten“. Drohnen und Bauanimation im Sektor stehen in §11.8. Die Bedienung und das Übernehmen fertiger Schiffe fehlen noch.
+Regeln in `crates/simulation/src/construction.rs` (Aufträge, Bau) und `yard.rs` (fertige Schiffe); Materialbedarf und Bauzeit in [Schiffswerte](ship-stats.md), „Baukosten“. Drohnen und Bauanimation im Sektor stehen in §11.8, Bedienung und Abholen in §11.9.
 
 | Erbauer | baut | Docks |
 |---|---|---|
@@ -573,7 +573,7 @@ Regeln in `crates/simulation/src/construction.rs` (Aufträge, Bau) und `yard.rs`
 | Amboss | Schiffe der Klasse S, Plattformen, Satelliten | 1: Deckbucht, 5 Reparaturklappen (`(±29, −6, −33)`, `(±29, −6, −22)`, `(−29, −6, 12)`) |
 | Polier | Stationen, Plattformen, Satelliten | 1: Werftschlitz, 3 kleine Klappen (`(±13, −2, −88)`, `(−13, −2, −77,5)`) und 2 große im Schott (`(±6,9, −2, −32)`) |
 
-Amboss und Polier sind `DockKind`s ohne Stationsmodul; ihre Docks stehen von Hand in `docking.rs`, ein Test hält die Klappen am Modell. Den Polier stellt noch kein Sektor auf.
+Amboss und Polier sind `DockKind`s ohne Stationsmodul; ihre Docks stehen von Hand in `docking.rs`, ein Test hält die Klappen am Modell. Der Polier steht beim Spielstart fest im blauen Sektor.
 
 **Befehle** (`SimulationCommand`; Reichweite jeweils `300 u` zur Hülle des nächsten Erbauers dieser Art):
 
@@ -623,6 +623,22 @@ Schiffe wachsen vom Heck zum Bug, Stationen von der Mitte nach außen (entlang x
 **Prüfungen.** `build_tests.rs` baut mit den echten Modellen jedes Schiff in der Werft und jedes Produkt von Amboss und Polier und prüft Reihenfolge, Zusammenhang, Endzustand, Drohnenzahl, Heimkehr, Wege (nicht durch Gebautes oder den Erbauer, im Dock bleibend) und dass dort geschweißt wird, wo Neues entsteht; `construction_view.rs` Sektorwechsel und Phasen, `yard.rs` Strahlen und Hindernis.
 
 **Grenzen.** Einzelne Körper, die im Modell mit nichts verbunden sind (höchstens wenige Kleinteile), erscheinen als letzte ihrer Stufe. Tief im Gerüst einer großen Station schweißen Drohnen gelegentlich mit langem Strahl von außen. Ein Rohbau ist zum Treffen und Anfliegen schon so groß wie das fertige Produkt. Das Zerlegen kostet beim ersten Zeigen einer Baustelle einmalig einen Ruck (Desktop bis etwa 0,2 s, auf Android nicht gemessen).
+
+### 11.9 Bedienung, Abholen und Umsteigen
+
+**Bedienfeld** (`build_panel.rs`, Tasten in [m2.md](m2.md)): sichtbar in `300 u` um einen Bauenden. Es zeigt das gewählte Produkt mit Bauzeit, je Baugut Bedarf, Vorrat an Bord und im Terminallager, jedes Dock mit Auftrag, geliefertem Material, Fortschritt oder Restzeit und die belegten Auslieferungsplätze. Ergebnisse und Ablehnungen der Befehle stehen als Satz in der Zustandsanzeige.
+
+**Startbestand:** Werftlager 120 / 150 / 90 / 60 (Rumpf, Struktur, Elektronik, Zellen), Spielerschiff 8 / 10 / 8 / 4.
+
+**Übernehmen** (`TakeOverShip`, `moorings.rs`): vom Spielerschiff aus, das weder angedockt noch gekoppelt noch in einem Manöver ist, in Reichweite des Erbauers. Gesteuert wird danach das fertige Schiff, mit voller Werksausstattung und leerer Fracht; ein Lotse hat seine Bergungskapsel dabei. Es erscheint, wo es liegt: im Baudock (rückwärts ausfliegen), im Auslieferungsplatz oder beim Amboss über dem Deck. Während des Überführens wird nicht übernommen. Die bekannten Docks, der Turmmodus und der Ärger mit Stationen gehen mit dem Piloten.
+
+**Das alte Schiff** bleibt, wo es war, mit Modulen, Fracht und Containern und gehört weiter dem Spieler. Es liegt still: keine Eingaben, Türme aus; Energie und Schild laufen im geladenen Sektor wie bei jedem Schiff weiter. Verlässt der Spieler den Sektor, ist es bis zur Rückkehr aus der Welt genommen (`Disabled`), seine Container behalten den Sektor.
+
+**Umsteigen** (`BoardShip`): In Reichweite `E` koppelt an das eigene Schiff, auch nahe an Docks; gekoppelt macht die Eingabetaste es zum gesteuerten Schiff. Die Kopplung bleibt bestehen, `E` löst sie wie gewohnt. Zwei Schiffe ohne Schleuse (Depesche, Sperber, Habicht, Storch, Schwalbe, Maulwurf, Libelle) können nicht aneinander koppeln.
+
+**Grenzen:** Ein verlassenes Schiff kann im Weg eines gezogenen liegen; die Werft wartet dann. Niemand nimmt es gezielt aufs Korn: Stationen und Verteidigungstürme merken sich den Piloten, nicht den leeren Rumpf.
+
+Geprüft in `crates/simulation/tests/moorings.rs`, `crates/persistence/tests/construction.rs`, `crates/game/src/build_panel_tests.rs` und `save_load.rs`.
 
 ## 12. Frachtterminals
 

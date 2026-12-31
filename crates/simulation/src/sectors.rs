@@ -854,6 +854,7 @@ pub fn load_sector(world: &mut World, id: u32) {
     });
     // Stations stay in the world across transitions and may stand far out.
     crate::fit_sector_bounds(world, id);
+    crate::sync_moorings(world, id);
     world.insert_resource(TestSector {
         id,
         player,

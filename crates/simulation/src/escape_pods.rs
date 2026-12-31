@@ -243,7 +243,12 @@ pub(crate) fn command_involves_ejected(world: &World, command: crate::Simulation
         | crate::SimulationCommand::ContainerTransfer { ship, .. }
         | crate::SimulationCommand::OrderBuild { ship, .. }
         | crate::SimulationCommand::DeliverBuildMaterial { ship, .. }
-        | crate::SimulationCommand::CancelBuild { ship, .. } => check(ship),
+        | crate::SimulationCommand::CancelBuild { ship, .. }
+        | crate::SimulationCommand::TakeOverShip { ship, .. } => check(ship),
+        crate::SimulationCommand::BoardShip { ship, partner } => {
+            check(ship);
+            check(partner);
+        }
         crate::SimulationCommand::AssignTarget { owner, target, .. } => {
             check(owner);
             if let Some(target) = target {

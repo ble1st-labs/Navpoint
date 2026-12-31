@@ -571,7 +571,9 @@ pub fn release_containers(world: &mut World, ship: Entity) {
             container.unit.volume = 0.0;
             container.unit.cargo = cargo;
             container.link = FreightLink::Free;
-            container.sector = sector.unwrap_or(container.sector);
+            container.sector = sector.map_or(container.sector, |current| {
+                crate::moorings::sector_of(world, ship, current)
+            });
         } else {
             set_adrift(&mut container);
         }
@@ -778,9 +780,10 @@ pub(crate) fn update_containers(world: &mut World, config: SimulationConfig) {
             Some((pose_of(world, ship)?, rig))
         });
         match (container.link, towing) {
-            (FreightLink::Mounted(_), Some((pose, rig))) => {
-                // Carried along, also through a jump gate.
-                container.sector = sector;
+            (FreightLink::Mounted(ship), Some((pose, rig))) => {
+                // Carried along, also through a jump gate; a moored ship
+                // keeps its own in its sector.
+                container.sector = crate::moorings::sector_of(world, ship, sector);
                 if let Some(&home) = rig.berths.get(container.unit.berth) {
                     container.unit.position = pose.world(home);
                 }

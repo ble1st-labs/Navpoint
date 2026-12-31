@@ -14,6 +14,7 @@ mod equipment;
 mod ids;
 mod inactive;
 mod installations;
+mod moorings;
 mod motion;
 mod ordnance;
 #[cfg(feature = "postgresql")]

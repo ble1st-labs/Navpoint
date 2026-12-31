@@ -146,6 +146,15 @@ pub(crate) enum CommandState {
         builder: u32,
         slot: u32,
     },
+    TakeOverShip {
+        ship_id: String,
+        builder: u32,
+        slot: u32,
+    },
+    BoardShip {
+        ship_id: String,
+        partner_id: String,
+    },
 }
 
 impl CommandState {
@@ -183,6 +192,8 @@ impl CommandState {
             Self::OrderBuild { .. } => "order_build",
             Self::DeliverBuildMaterial { .. } => "deliver_build_material",
             Self::CancelBuild { .. } => "cancel_build",
+            Self::TakeOverShip { .. } => "take_over_ship",
+            Self::BoardShip { .. } => "board_ship",
         }
     }
 
@@ -419,6 +430,19 @@ pub(crate) fn capture_command(
             builder: dock_index(builder),
             slot: u32::from(slot),
         }),
+        SimulationCommand::TakeOverShip {
+            ship,
+            builder,
+            slot,
+        } => Ok(CommandState::TakeOverShip {
+            ship_id: ids.require_entity(ship)?,
+            builder: dock_index(builder),
+            slot: u32::from(slot),
+        }),
+        SimulationCommand::BoardShip { ship, partner } => Ok(CommandState::BoardShip {
+            ship_id: ids.require_entity(ship)?,
+            partner_id: ids.require_entity(partner)?,
+        }),
         SimulationCommand::Uncouple { ship } => Ok(CommandState::Uncouple {
             ship_id: ids.require_entity(ship)?,
         }),
@@ -597,6 +621,22 @@ pub(crate) fn restore_command(
             ship: entity(ids, ship_id)?,
             builder: dock_kind(*builder)?,
             slot: dock_slot(*slot)?,
+        }),
+        CommandState::TakeOverShip {
+            ship_id,
+            builder,
+            slot,
+        } => Ok(SimulationCommand::TakeOverShip {
+            ship: entity(ids, ship_id)?,
+            builder: dock_kind(*builder)?,
+            slot: dock_slot(*slot)?,
+        }),
+        CommandState::BoardShip {
+            ship_id,
+            partner_id,
+        } => Ok(SimulationCommand::BoardShip {
+            ship: entity(ids, ship_id)?,
+            partner: entity(ids, partner_id)?,
         }),
         CommandState::Uncouple { ship_id } => Ok(SimulationCommand::Uncouple {
             ship: entity(ids, ship_id)?,
@@ -1116,6 +1156,24 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
             put_str(&mut output, ship_id);
             put_u32(&mut output, *builder);
             put_u32(&mut output, *slot);
+        }
+        CommandState::TakeOverShip {
+            ship_id,
+            builder,
+            slot,
+        } => {
+            put_str(&mut output, "take_over_ship");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *builder);
+            put_u32(&mut output, *slot);
+        }
+        CommandState::BoardShip {
+            ship_id,
+            partner_id,
+        } => {
+            put_str(&mut output, "board_ship");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, partner_id);
         }
         CommandState::Uncouple { ship_id } => {
             put_str(&mut output, "uncouple");

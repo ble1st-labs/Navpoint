@@ -38,6 +38,16 @@ pub(crate) enum M2Action {
     ArmorySize,
     ArmoryApply,
     ArmoryRemove,
+    /// Next product of the builder in reach.
+    BuildProduct,
+    /// Order it.
+    BuildOrder,
+    /// Bring the missing goods from the terminal and the hold.
+    BuildDeliver,
+    /// Give a collecting order up.
+    BuildCancel,
+    /// Board a coupled ship of one's own, or take a finished one over.
+    ShipConfirm,
 }
 
 #[derive(Resource, Default)]
@@ -131,6 +141,12 @@ pub(crate) fn read_action_keyboard(
         (KeyCode::Digit4, M2Action::ArmorySize),
         (KeyCode::Digit5, M2Action::ArmoryApply),
         (KeyCode::Digit6, M2Action::ArmoryRemove),
+        (KeyCode::Digit7, M2Action::BuildProduct),
+        (KeyCode::Digit8, M2Action::BuildOrder),
+        (KeyCode::Digit9, M2Action::BuildDeliver),
+        (KeyCode::Digit0, M2Action::BuildCancel),
+        (KeyCode::Enter, M2Action::ShipConfirm),
+        (KeyCode::NumpadEnter, M2Action::ShipConfirm),
     ] {
         if keys.just_pressed(key) {
             requests.push(action);
@@ -458,6 +474,11 @@ fn perform_action(world: &mut World, action: M2Action) {
         | M2Action::ArmorySize
         | M2Action::ArmoryApply
         | M2Action::ArmoryRemove => crate::armory::perform(world, action),
+        M2Action::BuildProduct
+        | M2Action::BuildOrder
+        | M2Action::BuildDeliver
+        | M2Action::BuildCancel
+        | M2Action::ShipConfirm => crate::build_panel::perform(world, action),
     }
 }
 

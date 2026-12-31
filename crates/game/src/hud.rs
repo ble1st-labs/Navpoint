@@ -29,9 +29,9 @@ const BUTTON_PRESSED: Color = Color::srgb(0.2, 0.55, 0.65);
 const BORDER: Color = Color::srgb(0.25, 0.45, 0.6);
 const TEXT: Color = Color::srgb(0.85, 0.95, 1.0);
 const ERROR: Color = Color::srgb(1.0, 0.55, 0.4);
-const HUD_WIDTH: f32 = 480.0;
+pub(crate) const HUD_WIDTH: f32 = 480.0;
 const HUD_MAX_HEIGHT: f32 = 160.0;
-const ACTION_WIDTH: f32 = 320.0;
+pub(crate) const ACTION_WIDTH: f32 = 320.0;
 /// Four rows of buttons while docked.
 const ACTION_MAX_HEIGHT: f32 = 200.0;
 pub(crate) const ACTION_BUTTON_WIDTH: f32 = 96.0;
@@ -39,7 +39,7 @@ const ACTION_BUTTON_HEIGHT: f32 = 40.0;
 const PANEL_PADDING: f32 = 8.0;
 pub(crate) const PANEL_GAP: f32 = 5.0;
 const UI_TOP: f32 = 76.0;
-const UI_MARGIN: f32 = 16.0;
+pub(crate) const UI_MARGIN: f32 = 16.0;
 const HUD_REFRESH_SECONDS: f64 = 0.125;
 
 #[derive(Component)]
@@ -76,10 +76,21 @@ pub(crate) struct HudPlugin;
 impl Plugin for HudPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<UserSettings>()
-            .add_systems(Startup, (spawn_hud, crate::armory::spawn_armory_panel))
+            .add_systems(
+                Startup,
+                (
+                    spawn_hud,
+                    crate::armory::spawn_armory_panel,
+                    crate::build_panel::spawn_build_panel,
+                ),
+            )
             .add_systems(
                 Update,
-                (sync_hud_visibility, crate::armory::update_armory_panel),
+                (
+                    sync_hud_visibility,
+                    crate::armory::update_armory_panel,
+                    crate::build_panel::update_build_panel,
+                ),
             );
     }
 }
@@ -831,6 +842,12 @@ pub(crate) fn update_action_labels(
             M2Action::ArmorySize => "GR./STUFE 4".to_string(),
             M2Action::ArmoryApply => "MONTIEREN 5".to_string(),
             M2Action::ArmoryRemove => "ABBAUEN 6".to_string(),
+            M2Action::BuildProduct => "PRODUKT 7".to_string(),
+            M2Action::BuildOrder => "AUFTRAG 8".to_string(),
+            M2Action::BuildDeliver => "LIEFERN 9".to_string(),
+            M2Action::BuildCancel => "ABBRUCH 0".to_string(),
+            // The build panel writes what it does.
+            M2Action::ShipConfirm => continue,
         };
         for child in children.iter() {
             if let Ok(mut text) = texts.get_mut(child)

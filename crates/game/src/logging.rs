@@ -604,6 +604,31 @@ pub(crate) fn log_simulation_state(
 fn drain_command_results(results: &mut CommandResults, feedback: &mut CommandFeedback) {
     for result in results.items.drain(..) {
         let command = result.command;
+        // Building and changing ships speak for themselves.
+        if let Some(line) = crate::build_panel::message(&command, &result.result) {
+            match line {
+                Ok(line) => {
+                    feedback.last_error = None;
+                    feedback.last_result = Some(line);
+                    bevy::log::info!(
+                        target: "navpoint::commands",
+                        command = ?command,
+                        "Command succeeded"
+                    );
+                }
+                Err(line) => {
+                    feedback.last_error = Some(line.clone());
+                    feedback.last_result = Some(line);
+                    bevy::log::error!(
+                        target: "navpoint::commands",
+                        command = ?command,
+                        error = ?result.result,
+                        "Command failed"
+                    );
+                }
+            }
+            continue;
+        }
         match result.result {
             Ok(success) => {
                 feedback.last_error = None;

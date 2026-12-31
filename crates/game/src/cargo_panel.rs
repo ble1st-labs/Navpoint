@@ -94,6 +94,8 @@ fn caption(
         (hull.used_volume(), hull.volume_capacity),
         |(used, capacity), c| (used + c.load_volume(), capacity + c.size.volume()),
     );
+    // An empty hold adds up to minus zero.
+    let used = used + 0.0;
     let mut label = format!(
         "FRACHT {used:.0}/{capacity:.0} | Container {}",
         mounted.count()

@@ -85,6 +85,10 @@ Die feste Schrittfolge ist: Docking und Pre-Station-Kommandos einschließlich ex
 
 `game/src/hardpoint_view.rs` erzeugt Marker und Modul-Meshes aus denselben Definitionen und synchronisiert drehende Pivots ausschließlich aus `aim_direction`. `game/src/actions.rs` wandelt ausdrückliche Touch-/Tastaturaktionen in Simulationskommandos um; `game/src/hud.rs` zeigt den Simulationszustand mit 8 Hz. Arc-Gizmos haben ein festes Linienbudget. Die vorhandenen M1-Controls, persistenten Settings und der Log-Export bleiben bestehen; neues UI wird lokal skaliert, Bevys globales `UiScale` bleibt 1,0.
 
+## Mehrere eigene Schiffe
+
+Gesteuert wird immer genau ein Schiff: `TestSector.player`, als einziges mit `PlayerShip`. Weitere eigene Schiffe tragen `Moored { sector }` und stehen wie das gesteuerte in `SectorRegistry.ships` (`moorings.rs`). In fremden Sektoren sind sie samt Kindern `Disabled` und damit für alle Abfragen unsichtbar; `load_sector` und das Laden rufen dafür `sync_moorings`. Container an einem verlassenen Schiff behalten dessen Sektor. Schiffe wechselt die Simulation mit den Befehlen `TakeOverShip` und `BoardShip` und meldet `SimulationEvent::ShipChanged`; die App hebt darauf Zielwahl und Steuerstellungen auf. Die Taste `E` nimmt ein eigenes Schiff in Kopplungsreichweite vor jedem Dock ([station-design.md](station-design.md) §11.9).
+
 ## Determinismus und Grenzen
 
 Der aktuelle Simulations-Slice enthält keine Zufallsquelle und wird mit identischen Eingaben auf Gleichheit getestet. Das ist keine Zusage für bitidentische Float-Ergebnisse über verschiedene Ziele, Compiler oder Bevy-Versionen hinweg. Ein ausdrücklich abgegrenzter M2-Save-/Load-Slice existiert in `navpoint-persistence` und ist in [SQLite-Persistenzfoundation](persistence.md) nachgewiesen; dort sind RNG-Werte nur Metadaten. Netzwerk, prozedurale Universumgenerierung, ein vollständiges Aktiv-/Offscreen-Budget und die übrigen Save-/Content-Systeme sind weiterhin nicht implementiert.

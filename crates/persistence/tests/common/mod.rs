@@ -32,6 +32,13 @@ pub fn registered_world(world: &mut World) -> StableIdRegistry {
     }
 
     let registry = world.resource::<SectorRegistry>().clone();
+    // Further ships of the player, moored ones among them.
+    for (index, &ship) in registry.ships.iter().enumerate() {
+        if ids.entity_id(ship).is_none() {
+            ids.register_entity(ship, format!("ship.other.{index}"))
+                .unwrap();
+        }
+    }
     for ship in registry.ships.iter().chain(registry.npcs.iter()).copied() {
         let owner_id = ids.entity_id(ship).unwrap().to_string();
         let inventory = world.get::<ModuleInventory>(ship).unwrap().clone();

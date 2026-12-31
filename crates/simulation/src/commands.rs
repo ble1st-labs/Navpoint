@@ -13,6 +13,7 @@ use crate::docking::DockKind;
 use crate::escape_pods::{EscapePodError, command_involves_ejected};
 use crate::fire_control::{TurretMode, set_turret_mode};
 use crate::modules::{ModuleError, ModuleInventory};
+use crate::moorings::{ShipChangeError, board, take_over};
 use crate::state::{mount_module, set_module_active, swap_reactor, swap_weapon, unmount_module};
 use crate::station_modules::{
     ProductionStartCommand, RepairRequestCommand, StationModuleError, cancel_repair,
@@ -170,6 +171,18 @@ pub enum SimulationCommand {
         builder: DockKind,
         slot: u8,
     },
+    /// Leave `ship` where it is and fly the finished ship in place `slot` of
+    /// the builder next to it.
+    TakeOverShip {
+        ship: Entity,
+        builder: DockKind,
+        slot: u8,
+    },
+    /// Leave `ship` and fly `partner`, a ship of one's own coupled to it.
+    BoardShip {
+        ship: Entity,
+        partner: Entity,
+    },
 }
 
 impl SimulationCommand {
@@ -247,6 +260,7 @@ pub enum CommandError {
     Terminal(TerminalError),
     Coupling(CouplingError),
     Construction(ConstructionError),
+    ShipChange(ShipChangeError),
 }
 
 impl From<CargoError> for CommandError {
@@ -282,6 +296,12 @@ impl From<TerminalError> for CommandError {
 impl From<CouplingError> for CommandError {
     fn from(error: CouplingError) -> Self {
         Self::Coupling(error)
+    }
+}
+
+impl From<ShipChangeError> for CommandError {
+    fn from(error: ShipChangeError) -> Self {
+        Self::ShipChange(error)
     }
 }
 
@@ -330,6 +350,8 @@ pub enum CommandSuccess {
         complete: bool,
     },
     BuildCancelled,
+    /// The ship the player flies now.
+    ShipChanged(Entity),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -778,6 +800,16 @@ pub fn execute_command(
             slot,
         } => cancel_build(world, ship, builder, slot)
             .map(|()| CommandSuccess::BuildCancelled)
+            .map_err(CommandError::from),
+        SimulationCommand::TakeOverShip {
+            ship,
+            builder,
+            slot,
+        } => take_over(world, ship, builder, slot)
+            .map(CommandSuccess::ShipChanged)
+            .map_err(CommandError::from),
+        SimulationCommand::BoardShip { ship, partner } => board(world, ship, partner)
+            .map(|()| CommandSuccess::ShipChanged(partner))
             .map_err(CommandError::from),
     }
 }

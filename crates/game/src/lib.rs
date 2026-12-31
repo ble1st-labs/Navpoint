@@ -2,6 +2,7 @@ mod actions;
 mod armory;
 mod build_anim;
 mod build_crew;
+mod build_panel;
 mod build_plan;
 #[cfg(test)]
 mod build_tests;
@@ -586,6 +587,14 @@ fn log_events(world: &mut World) {
             }
             navpoint_simulation::SimulationEvent::Undocked { station } => {
                 info!("Undocked from {station:?}");
+            }
+            navpoint_simulation::SimulationEvent::ShipChanged { from, to } => {
+                info!("Left {from:?} for {to:?}");
+                if let Some(mut targets) = world.get_resource_mut::<actions::TargetControlState>() {
+                    targets.selected = None;
+                }
+                // Throttle and stick of the ship left behind do not carry over.
+                controls::neutralize_controls(world);
             }
             navpoint_simulation::SimulationEvent::EscapePodEjected { ship } => {
                 info!(

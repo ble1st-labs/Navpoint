@@ -278,3 +278,110 @@ fn a_save_from_before_building_loads_without_sites() {
     assert_eq!(checked.checksum, receipt.checksum);
     assert!(loaded.resource::<Construction>().sites.is_empty());
 }
+
+/// The ship left behind at a take-over, saved beside the new one and again
+/// while the player is in another sector.
+#[test]
+fn moored_ships_and_ship_changes_survive_saving_and_loading() {
+    let temporary = tempfile::tempdir().expect("temporary directory");
+    let mut store = SqlitePersistence::open(paths(temporary.path())).expect("open store");
+    let mut metadata = metadata(&store);
+    let mut world = World::new();
+    spawn_test_sector(&mut world);
+    let old = world.resource::<TestSector>().player;
+    let here = world.resource::<TestSector>().id;
+    let at = Vec3::new(0.0, 900.0, 0.0);
+    spawn_dock(&mut world, old, DockKind::Shipyard, at);
+    fit_sector_bounds(&mut world, here);
+    set_motion(&mut world, old, at + Vec3::Y * 160.0, Vec3::ZERO);
+    let product = BuildProduct::Ship(ShipClassId::Sperber);
+    order_build(&mut world, old, DockKind::Shipyard, product).expect("order");
+    let site = &mut world.resource_mut::<Construction>().sites[0];
+    site.delivered = site.required();
+    site.phase = BuildPhase::Holding;
+    let slot = site.slot;
+
+    // A pending take-over is saved and carried out after loading.
+    metadata.command_metadata = vec![CommandMetadata::new("command.take".to_string(), 0)];
+    world
+        .resource_mut::<CommandQueue>()
+        .push(SimulationCommand::TakeOverShip {
+            ship: old,
+            builder: DockKind::Shipyard,
+            slot,
+        });
+    let ids = registered_world(&mut world);
+    store.save_m2(&world, &ids, &metadata).expect("save");
+    let mut loaded = World::new();
+    store
+        .load_m2(&mut loaded, &mut StableIdRegistry::new())
+        .expect("load");
+    let ship = loaded.resource::<TestSector>().player;
+    assert_eq!(
+        loaded.resource::<CommandQueue>().commands.front(),
+        Some(&SimulationCommand::TakeOverShip {
+            ship,
+            builder: DockKind::Shipyard,
+            slot,
+        })
+    );
+
+    step(&mut world);
+    let new = world.resource::<TestSector>().player;
+    assert_ne!(new, old);
+    world.resource_mut::<CommandResults>().items.clear();
+    world.resource_mut::<SimulationEvents>().items.clear();
+    let left = world.get::<ModuleInventory>(old).expect("modules").clone();
+    let place = position(&world, old);
+    let containers = containers_of(&mut world, old).len();
+
+    for sector in [here, BLUE_SECTOR] {
+        if sector != here {
+            load_sector(&mut world, sector);
+            world.resource_mut::<SimulationEvents>().items.clear();
+        }
+        metadata.command_metadata = vec![CommandMetadata::new("command.board".to_string(), 0)];
+        world.resource_mut::<CommandQueue>().commands.clear();
+        world
+            .resource_mut::<CommandQueue>()
+            .push(SimulationCommand::BoardShip {
+                ship: new,
+                partner: old,
+            });
+        let ids = registered_world(&mut world);
+        store.save_m2(&world, &ids, &metadata).expect("save");
+        let mut loaded = World::new();
+        let mut loaded_ids = StableIdRegistry::new();
+        store.load_m2(&mut loaded, &mut loaded_ids).expect("load");
+
+        let player = loaded.resource::<TestSector>().player;
+        assert_eq!(
+            loaded.get::<ShipState>(player).unwrap().class.id,
+            ShipClassId::Sperber
+        );
+        let moored = loaded_ids
+            .entity(ids.entity_id(old).unwrap())
+            .expect("the old ship is saved");
+        assert_eq!(loaded.get::<Moored>(moored), Some(&Moored { sector: here }));
+        assert!(loaded.get::<PlayerShip>(moored).is_none());
+        assert_eq!(position(&loaded, moored), place);
+        assert_eq!(*loaded.get::<ModuleInventory>(moored).unwrap(), left);
+        assert_eq!(containers_of(&mut loaded, moored).len(), containers);
+        assert!(loaded.resource::<SectorRegistry>().ships.contains(&moored));
+        assert_eq!(
+            loaded
+                .get::<bevy_ecs::entity_disabling::Disabled>(moored)
+                .is_some(),
+            sector != here
+        );
+        assert_eq!(
+            loaded.resource::<CommandQueue>().commands.front(),
+            Some(&SimulationCommand::BoardShip {
+                ship: player,
+                partner: moored,
+            })
+        );
+        step(&mut loaded);
+        assert_eq!(position(&loaded, moored), place);
+    }
+}

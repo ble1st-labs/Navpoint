@@ -183,6 +183,12 @@ Die Content-Datei hat neben den Schiffstabellen auch `station_build_costs` und `
 
 Belegt durch `crates/persistence/tests/construction.rs`.
 
+### 3.12 Verlassene Schiffe (`moorings.rs`)
+
+**Save-Datei.** Verlassene eigene Schiffe werden wie das gesteuerte gespeichert; die Tabelle `moored_ships` (`ship_id`, `sector`) sagt, welche es sind. Sie wird beim Öffnen angelegt und nur mit Zeilen in die Prüfsumme gerechnet. Die Befehle `take_over_ship` und `board_ship` stehen in `command_queue`. Die App registriert beim Speichern für jedes weitere eigene Schiff eine ID und stellt beim Laden alle wieder her.
+
+Belegt durch `crates/persistence/tests/construction.rs` und `crates/game/src/save_load.rs`.
+
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 
 Die Headless-Tests verwenden echte temporäre SQLite-Dateien und ein Standard-Schiff im aktuellen Sektor. Der komplexe Test verändert und vergleicht unter anderem:

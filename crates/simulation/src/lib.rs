@@ -23,6 +23,7 @@ pub mod hardpoints;
 pub mod installation;
 pub mod mining;
 pub mod modules;
+pub mod moorings;
 pub mod ordnance;
 mod pod_beam;
 pub mod projectiles;
@@ -80,6 +81,7 @@ pub use hardpoints::*;
 pub use installation::*;
 pub use mining::*;
 pub use modules::*;
+pub use moorings::{Moored, ShipChangeError, boardable, sync_moorings};
 pub use ordnance::*;
 pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS};
 pub use projectiles::*;
@@ -102,6 +104,7 @@ pub use weapon_geometry::*;
 pub use weapons::*;
 pub use yard::{TOW_LEGS, TOW_SPEED, berth_takes, ship_bounds};
 
+use bevy_ecs::entity_disabling::Disabled;
 use bevy_ecs::prelude::*;
 use bevy_math::{EulerRot, Quat, Vec3};
 
@@ -307,6 +310,11 @@ pub enum SimulationEvent {
     },
     EscapePodEjected {
         ship: Entity,
+    },
+    /// The player left `from`, which stays moored, and flies `to`.
+    ShipChanged {
+        from: Entity,
+        to: Entity,
     },
     /// The airlocks of `ship` and `partner` are mated.
     Coupled {
@@ -734,7 +742,9 @@ pub fn step(world: &mut World) {
     for &npc in &sector.npcs {
         SectorRegistry::push_unique(&mut registry.npcs, npc);
     }
-    let ships = player_ship_entities(&sector, &registry);
+    let mut ships = player_ship_entities(&sector, &registry);
+    // Moored ships of other sectors are out of the world until it is loaded.
+    ships.retain(|&ship| world.get::<Disabled>(ship).is_none());
     // A dual-registered NPC must not re-enter player flight or docking after
     // ejection. Keep the full list only for the one-shot input reset below.
     let flight_ships = ships
@@ -744,6 +754,7 @@ pub fn step(world: &mut World) {
         .collect::<Vec<_>>();
     let modular_ships = all_modular_ship_entities(&sector, &registry)
         .into_iter()
+        .filter(|ship| world.get::<Disabled>(*ship).is_none())
         .filter(|ship| world.get::<EscapePodEjected>(*ship).is_none())
         .collect::<Vec<_>>();
     let stations = station_entities(&sector, &registry);
@@ -759,6 +770,14 @@ pub fn step(world: &mut World) {
         // station near by, and only away from those does it ask the nearest
         // ship.
         if input.dock_requested && coupling::release_coupling(world, *ship) {
+            continue;
+        }
+        // A ship of one's own right at hand goes before a dock further off.
+        if input.dock_requested
+            && coupling::coupling_candidate(world, *ship)
+                .is_some_and(|other| world.get::<Moored>(other).is_some())
+        {
+            coupling::couple_nearest(world, *ship);
             continue;
         }
         if input.dock_requested && docking::request_dock(world, *ship) {

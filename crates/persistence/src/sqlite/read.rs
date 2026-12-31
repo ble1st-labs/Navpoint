@@ -176,6 +176,7 @@ pub(super) fn read_snapshot(
         freight: crate::motion::FreightSnapshot::read_all(save)?,
         terminal_stock: crate::motion::StockSnapshot::read_all(save)?,
         construction: crate::construction::BuildSiteSnapshot::read_all(save)?,
+        moorings: crate::moorings::MooringSnapshot::read_all(save)?,
         installations: crate::installations::InstallationSnapshot::read_all(save)?,
         combat: crate::combat::CombatSnapshot::read(save)?,
         ordnance: crate::ordnance::OrdnanceSnapshot::read(save)?,
@@ -1244,6 +1245,15 @@ fn decode_command(
             ship_id: ship()?,
             builder: builder()?,
             slot: dock()?,
+        }),
+        "take_over_ship" => Ok(CommandState::TakeOverShip {
+            ship_id: ship()?,
+            builder: builder()?,
+            slot: dock()?,
+        }),
+        "board_ship" => Ok(CommandState::BoardShip {
+            ship_id: ship()?,
+            partner_id: required(columns.target.clone(), "command partner")?,
         }),
         "hand_out_container" => Ok(CommandState::HandOutContainer {
             ship_id: ship()?,

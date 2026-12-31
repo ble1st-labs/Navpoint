@@ -7,12 +7,15 @@ use bevy::{
     prelude::*,
 };
 use navpoint_simulation::{
-    Bridge, Coupling, CouplingPhase, TestSector, coupling_bridge, coupling_candidate,
+    Bridge, Coupling, CouplingPhase, Moored, TestSector, boardable, coupling_bridge,
+    coupling_candidate,
 };
 
 /// The line which only offers to couple.  A dock in reach speaks instead of
 /// it, because `E` belongs to the dock there.
 pub(crate) const OFFER: &str = "SCHIFF IN REICHWEITE - E: Koppeln";
+/// The offer for a ship of one's own, which `E` takes before any dock.
+const OWN_OFFER: &str = "EIGENES SCHIFF IN REICHWEITE - E: Koppeln";
 
 /// Folds of the bellows, always the same number: they open up as it reaches
 /// out.
@@ -33,9 +36,18 @@ pub(crate) struct CouplingTube {
 }
 
 /// ASCII like the other HUD text.
-fn hint(own: Option<&Coupling>, partner: Option<&Coupling>, in_range: bool) -> &'static str {
+fn hint(
+    own: Option<&Coupling>,
+    partner: Option<&Coupling>,
+    in_range: bool,
+    moored: bool,
+) -> &'static str {
     let Some(own) = own else {
-        return if in_range { OFFER } else { "" };
+        return match (in_range, moored) {
+            (false, _) => "",
+            (true, false) => OFFER,
+            (true, true) => OWN_OFFER,
+        };
     };
     let holding = own.phase == CouplingPhase::Holding;
     let phase = if holding {
@@ -50,6 +62,7 @@ fn hint(own: Option<&Coupling>, partner: Option<&Coupling>, in_range: bool) -> &
         CouplingPhase::Approach => "KOPPLUNG - Anflug an die Schleuse - E: Abbrechen",
         CouplingPhase::Entering => "KOPPLUNG - Heranfahren - E: Abbrechen",
         CouplingPhase::Bridging => "KOPPLUNG - Schleusenbruecke faehrt aus - E: Abbrechen",
+        CouplingPhase::Coupled if moored => "GEKOPPELT - Eingabe: Umsteigen, E: Trennen",
         CouplingPhase::Coupled => "GEKOPPELT - E: Trennen",
         CouplingPhase::Retracting => "KOPPLUNG - Schleusenbruecke faehrt ein",
         CouplingPhase::Departing => "KOPPLUNG - Ablegen",
@@ -66,8 +79,15 @@ pub(crate) fn update_coupling_hint(world: &mut World) {
     };
     let own = world.get::<Coupling>(player).copied();
     let partner = own.and_then(|coupling| world.get::<Coupling>(coupling.partner).copied());
-    let in_range = own.is_none() && coupling_candidate(world, player).is_some();
-    let line = hint(own.as_ref(), partner.as_ref(), in_range);
+    let candidate = own
+        .is_none()
+        .then(|| coupling_candidate(world, player))
+        .flatten();
+    let in_range = candidate.is_some();
+    // Coupled to a ship of one's own, or one within reach.
+    let moored = boardable(world, player).is_some()
+        || candidate.is_some_and(|other| world.get::<Moored>(other).is_some());
+    let line = hint(own.as_ref(), partner.as_ref(), in_range, moored);
     let mut shown = world.get_resource_or_init::<CouplingHint>();
     if shown.0 != line {
         shown.0 = line.to_string();

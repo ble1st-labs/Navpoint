@@ -9,7 +9,8 @@
 //!
 //! A finished station is placed and can be docked at.  A finished ship is held
 //! in its dock ([`BuildPhase::Holding`]) and, at the shipyard, towed into a
-//! delivery berth ([`crate::yard`]); taking it over does not exist yet.
+//! delivery berth ([`crate::yard`]); the player takes it over with
+//! [`crate::moorings`].
 
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -284,8 +285,36 @@ fn hull_distance(station: &StationFrame, point: Vec3) -> f32 {
         .fold(f32::INFINITY, f32::min)
 }
 
+/// The closest builder of any kind which takes orders of `ship` from where it
+/// is: its kind and where it stands.
+pub fn builder_near(world: &mut World, ship: Entity) -> Option<(DockKind, Vec3)> {
+    let sector = current_sector(world).ok()?;
+    let at = world.get::<Position>(ship)?.0;
+    stations_in(world, sector)
+        .into_iter()
+        .filter(|station| BUILDERS.contains(&station.kind))
+        .map(|station| (hull_distance(&station, at), station))
+        .filter(|(distance, _)| *distance <= BUILD_ORDER_RANGE)
+        .min_by(|a, b| a.0.total_cmp(&b.0))
+        .map(|(_, station)| (station.kind, station.position))
+}
+
+/// Everything which builds, see [`builds`].
+pub const BUILDERS: [DockKind; 3] = [DockKind::Shipyard, DockKind::Amboss, DockKind::Polier];
+
+/// Everything `builder` builds: ships in the order of [`SHIP_STATS`], then
+/// stations in the order of [`DockKind::ALL`].
+pub fn products(builder: DockKind) -> Vec<BuildProduct> {
+    SHIP_STATS
+        .iter()
+        .filter_map(|stats| stats.class.map(BuildProduct::Ship))
+        .chain(DockKind::ALL.iter().copied().map(BuildProduct::Station))
+        .filter(|&product| builds(builder, product) && product.cost().is_some())
+        .collect()
+}
+
 /// The builder of kind `builder` next to `ship`.
-fn builder_for(
+pub(crate) fn builder_for(
     world: &mut World,
     ship: Entity,
     builder: DockKind,
@@ -612,23 +641,23 @@ pub fn cancel_build(
     Ok(())
 }
 
-/// Place a finished station and give every player ship its dock.
-fn put_up(world: &mut World, kind: DockKind, site: &BuildSite) {
-    spawn_installation(world, kind, site.sector, site.position, site.yaw);
+/// Put up a station and give every player ship which knows docks its dock.
+pub fn place_station(world: &mut World, kind: DockKind, sector: u32, position: Vec3, yaw: f32) {
+    spawn_installation(world, kind, sector, position, yaw);
     let mut ships = world
         .query_filtered::<Entity, With<Docks>>()
         .iter(world)
         .collect::<Vec<_>>();
     ships.sort_by_key(|ship| ship.to_bits());
-    let sector = world.get_resource::<TestSector>().cloned();
-    if let Some(sector) = &sector
-        && !ships.contains(&sector.player)
+    let current = world.get_resource::<TestSector>().cloned();
+    if let Some(current) = &current
+        && !ships.contains(&current.player)
     {
-        ships.push(sector.player);
+        ships.push(current.player);
     }
     let dock = DockSite {
-        yaw: site.yaw,
-        ..DockSite::new(kind, site.sector, site.position)
+        yaw,
+        ..DockSite::new(kind, sector, position)
     };
     for ship in ships {
         match world.get_mut::<Docks>(ship) {
@@ -640,8 +669,8 @@ fn put_up(world: &mut World, kind: DockKind, site: &BuildSite) {
             }
         }
     }
-    if sector.is_some_and(|sector| sector.id == site.sector) {
-        fit_sector_bounds(world, site.sector);
+    if current.is_some_and(|current| current.id == sector) {
+        fit_sector_bounds(world, sector);
     }
 }
 
@@ -672,7 +701,7 @@ pub(crate) fn advance_construction(world: &mut World) {
     });
     for site in finished {
         if let BuildProduct::Station(kind) = site.product {
-            put_up(world, kind, &site);
+            place_station(world, kind, site.sector, site.position, site.yaw);
         }
         world.get_resource_or_init::<SimulationEvents>().items.push(
             SimulationEvent::ConstructionFinished {

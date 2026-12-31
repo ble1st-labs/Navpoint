@@ -13,14 +13,14 @@ use navpoint_simulation::{
     ActiveSector, Activity, Aim, Asteroid, Attackers, CargoHold, CombatEffects, CombatEvents,
     CommandQueue, CommandResults, Construction, ControlInput, DockedTo, EnergyState,
     EscapePodDrift, EscapePodEjected, FreightContainer, FreightLink, GameStockMode, Heading,
-    HitRandom, Installation, MainDriveOff, MiningBeams, ModuleInventory, NpcMiner, NpcShip,
+    HitRandom, Installation, MainDriveOff, MiningBeams, ModuleInventory, Moored, NpcMiner, NpcShip,
     NpcTrader, OrdnanceRef, OrdnanceStore, PlayerShip, Position, ProjectileCounter, SectorBounds,
     SectorGeneration, SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState,
     SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
     StationHull, StationInventory, StationModuleInventory, StationTrade, SustainedBeams,
     TerminalStocks, TestSector, ThrusterState, TurretMode, Velocity, apply_installation_state,
     ensure_installations, installation_states, resident_ordnance, spawn_installation,
-    spawn_ordnance,
+    spawn_ordnance, sync_moorings,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -79,6 +79,13 @@ fn register_sector_ids(world: &World) -> Result<StableIdRegistry, String> {
         }
     }
 
+    for (index, ship) in further_ships(world, sector).into_iter().enumerate() {
+        let id = format!("ship.moored.{prefix}.{index}");
+        ids.register_entity(ship, id.clone())
+            .map_err(|e| format!("{e:?}"))?;
+        register_ship_modules(world, &mut ids, ship, &id)?;
+    }
+
     for (index, &npc) in sector.npcs.iter().enumerate() {
         let nid = format!("npc.{prefix}.{index}");
         ids.register_entity(npc, nid.clone())
@@ -87,6 +94,22 @@ fn register_sector_ids(world: &World) -> Result<StableIdRegistry, String> {
     }
 
     Ok(ids)
+}
+
+/// The player's other ships: all of the registry besides the flown one and
+/// the NPCs.
+fn further_ships(world: &World, sector: &TestSector) -> Vec<Entity> {
+    world
+        .get_resource::<SectorRegistry>()
+        .map_or_else(Vec::new, |registry| {
+            registry
+                .ships
+                .iter()
+                .copied()
+                .filter(|&ship| ship != sector.player && !sector.npcs.contains(&ship))
+                .filter(|&ship| world.get::<ShipState>(ship).is_some())
+                .collect()
+        })
 }
 
 fn register_ship_modules(
@@ -459,6 +482,9 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         if let Some(c) = loaded.get::<TurretMode>(old) {
             live.entity_mut(new).insert(*c);
         }
+        if let Some(c) = loaded.get::<Moored>(old) {
+            live.entity_mut(new).insert(*c);
+        }
         remap.insert(old, new);
         new
     };
@@ -473,6 +499,11 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         .npcs
         .iter()
         .map(|&e| clone_entity(e))
+        .collect::<Vec<_>>();
+    // The ships left behind, and further ones of the player.
+    let further = further_ships(loaded, &loaded_sector)
+        .into_iter()
+        .map(&mut clone_entity)
         .collect::<Vec<_>>();
     let gates = navpoint_simulation::spawn_gates_for_sector(live, loaded_sector.id);
 
@@ -560,7 +591,7 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
     live.insert_resource(*loaded.resource::<GameStockMode>());
     live.insert_resource(loaded.resource::<SectorStore>().clone());
     live.insert_resource(SectorRegistry {
-        ships: vec![player],
+        ships: std::iter::once(player).chain(further).collect(),
         stations,
         npcs,
     });
@@ -570,6 +601,8 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
     live.insert_resource(CombatEvents::default());
     live.insert_resource(SectorGeneration(old_generation + 1));
     live.insert_resource(crate::PresentedSectorGeneration(0));
+    // Ships moored elsewhere are hidden again.
+    sync_moorings(live, sector_id);
     if let Some(mut targets) = live.get_resource_mut::<crate::actions::TargetControlState>() {
         targets.selected = None;
     }
@@ -817,5 +850,106 @@ mod tests {
         save_game_to(&mut live, dir.path()).expect("save replaces obsolete db");
         let loaded_sector = load_game_from(&mut live, dir.path()).expect("reload works");
         assert_eq!(loaded_sector, HOME_SECTOR);
+    }
+
+    /// Order, deliver, build, take over, save and load in the real game start,
+    /// with the Holk left behind in this and in another sector.
+    #[test]
+    fn a_ship_taken_over_and_the_one_left_behind_survive_save_and_load() {
+        use crate::actions::M2Action;
+        use bevy::ecs::entity_disabling::Disabled;
+        use bevy::ecs::query::Allow;
+        use navpoint_simulation::{
+            BuildPhase, Construction, DockKind, SimulationEvents, cargo_aboard, stations_in,
+        };
+
+        let dir = tempfile::tempdir().expect("tempdir");
+        let mut live = World::new();
+        crate::screens::initialize_sector(&mut live);
+        let holk = live.resource::<TestSector>().player;
+        let yard = stations_in(&mut live, HOME_SECTOR)
+            .into_iter()
+            .find(|station| station.kind == DockKind::Shipyard)
+            .expect("shipyard");
+        let at = yard.position + Vec3::Y * 200.0;
+        set_motion(&mut live, holk, at, Vec3::ZERO);
+        let drain = |live: &mut World| {
+            live.resource_mut::<SimulationEvents>().items.clear();
+            if let Some(mut combat) = live.get_resource_mut::<navpoint_simulation::CombatEvents>() {
+                combat.items.clear();
+            }
+        };
+        let press = |live: &mut World, action| {
+            crate::build_panel::perform(live, action);
+            step(live);
+            for result in &live.resource::<CommandResults>().items {
+                assert!(result.result.is_ok(), "{result:?}");
+            }
+            live.resource_mut::<CommandResults>().clear();
+        };
+        // The Lotse, first of the shipyard, from the stock of its terminal.
+        press(&mut live, M2Action::BuildOrder);
+        press(&mut live, M2Action::BuildDeliver);
+        for _ in 0..60 * 200 {
+            step(&mut live);
+            if matches!(
+                live.resource::<Construction>().sites[0].phase,
+                BuildPhase::Parked { .. }
+            ) {
+                break;
+            }
+        }
+        drain(&mut live);
+        let left_at = position(&live, holk);
+        let cargo = cargo_aboard(&mut live, holk).expect("cargo");
+        press(&mut live, M2Action::ShipConfirm);
+        drain(&mut live);
+        let lotse = live.resource::<TestSector>().player;
+        assert_ne!(lotse, holk);
+
+        let moored = |world: &mut World| {
+            let ships = world
+                .query_filtered::<Entity, (With<Moored>, Allow<Disabled>)>()
+                .iter(world)
+                .collect::<Vec<_>>();
+            assert_eq!(ships.len(), 1);
+            ships[0]
+        };
+        let check = |world: &mut World, away: bool| {
+            let player = world.resource::<TestSector>().player;
+            assert_eq!(
+                world.get::<ShipState>(player).expect("state").class.id,
+                navpoint_simulation::ShipClassId::Scout
+            );
+            let old = moored(world);
+            assert!(world.get::<PlayerShip>(old).is_none());
+            assert_eq!(world.get::<Disabled>(old).is_some(), away);
+            assert_eq!(position(world, old), left_at);
+            assert_eq!(cargo_aboard(world, old).expect("cargo"), cargo);
+            let ships = &world.resource::<SectorRegistry>().ships;
+            assert!(ships.len() == 2 && ships.contains(&player) && ships.contains(&old));
+            assert!(
+                stations_in(world, BLUE_SECTOR)
+                    .iter()
+                    .any(|station| station.kind == DockKind::Polier)
+            );
+        };
+        check(&mut live, false);
+        save_game_to(&mut live, dir.path()).expect("save at home");
+        load_game_from(&mut live, dir.path()).expect("load at home");
+        check(&mut live, false);
+
+        navpoint_simulation::load_sector(&mut live, BLUE_SECTOR);
+        step(&mut live);
+        drain(&mut live);
+        check(&mut live, true);
+        save_game_to(&mut live, dir.path()).expect("save away");
+        load_game_from(&mut live, dir.path()).expect("load away");
+        check(&mut live, true);
+
+        navpoint_simulation::load_sector(&mut live, HOME_SECTOR);
+        step(&mut live);
+        drain(&mut live);
+        check(&mut live, false);
     }
 }

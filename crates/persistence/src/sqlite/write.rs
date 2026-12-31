@@ -24,6 +24,7 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "freight_terminal_state",
         "terminal_stock",
         "build_sites",
+        "moored_ships",
         "save_rules",
         "installation_grievance",
         "installation_state",
@@ -166,6 +167,9 @@ pub(super) fn write_snapshot(
     }
     for site in &snapshot.construction {
         site.write(connection)?;
+    }
+    for mooring in &snapshot.moorings {
+        mooring.write(connection)?;
     }
     for stack in &snapshot.terminal_stock {
         stack.write(connection)?;
@@ -848,6 +852,13 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
                 columns.ship = Some(ship_id.clone());
                 columns.target = Some(partner_id.clone());
             }
+            CommandState::BoardShip {
+                ship_id,
+                partner_id,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.target = Some(partner_id.clone());
+            }
             CommandState::Uncouple { ship_id } => {
                 columns.ship = Some(ship_id.clone());
             }
@@ -872,6 +883,11 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
                 columns.flag = Some(*from_stock);
             }
             CommandState::CancelBuild {
+                ship_id,
+                builder,
+                slot,
+            }
+            | CommandState::TakeOverShip {
                 ship_id,
                 builder,
                 slot,

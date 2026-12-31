@@ -2,10 +2,11 @@
 //! (see [`crate::fleet_assets`]).  Stations, jumpgates and asteroids have no
 //! GLB and are built from code here.
 
+use bevy::ecs::entity_disabling::Disabled;
 use bevy::prelude::*;
 use navpoint_simulation::{
-    Activity, Asteroid, EscapePodEjected, Heading, NpcShip, PlayerShip, Position, ShipClassId,
-    ShipState, Station, TestSector,
+    Activity, Asteroid, EscapePodEjected, Heading, Moored, NpcShip, PlayerShip, Position,
+    ShipClassId, ShipState, Station, TestSector,
 };
 
 /// Marks an entity whose visuals have been set up.
@@ -353,14 +354,20 @@ fn present_ship(world: &mut World, entity: Entity) {
 }
 
 /// Take down everything shown of a ship whose class was changed in place, so
-/// that the next presentation builds it anew.  Whether there was any.
+/// that the next presentation builds it anew, and of a moored ship whose sector
+/// was left.  Whether there was any.
 pub(crate) fn strip_changed_ships(world: &mut World) -> bool {
-    let changed = world
+    let mut changed = world
         .query::<(Entity, &ShipState, &PresentedAs)>()
         .iter(world)
         .filter(|(_, state, shown)| state.class.id != shown.0)
         .map(|(entity, ..)| entity)
         .collect::<Vec<_>>();
+    changed.extend(
+        world
+            .query_filtered::<Entity, (With<PresentedAs>, With<Disabled>)>()
+            .iter(world),
+    );
     for &ship in &changed {
         crate::hardpoint_view::despawn_hardpoint_views_for_owner(world, ship);
         // Its model may still be loading.
@@ -561,7 +568,12 @@ fn model_transform(position: Vec3, forward: Vec3) -> Transform {
 
 type PlayerModelData = (&'static Position, &'static Heading, &'static mut Transform);
 type NpcModelData = (&'static Position, &'static Heading, &'static mut Transform);
-type PlayerModelFilter = (With<PlayerShip>, With<Presented>, Without<NpcShip>);
+/// The flown ship and the moored ones, which keep their roll.
+type PlayerModelFilter = (
+    Or<(With<PlayerShip>, With<Moored>)>,
+    With<Presented>,
+    Without<NpcShip>,
+);
 type NpcModelFilter = (With<NpcShip>, With<Presented>, Without<PlayerShip>);
 
 pub(crate) fn sync_models(
