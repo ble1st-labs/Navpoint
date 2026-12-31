@@ -26,6 +26,13 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "build_sites",
         "industry_clock",
         "industry_lines",
+        "flight_boards",
+        "flight_orders",
+        "flight_haulers",
+        "flight_hauler_orders",
+        "flight_hauler_moves",
+        "flight_ships",
+        "flight_traders",
         "moored_ships",
         "save_rules",
         "installation_grievance",
@@ -177,6 +184,7 @@ pub(super) fn write_snapshot(
         stack.write(connection)?;
     }
     snapshot.industry.write(connection)?;
+    snapshot.flights.write(connection)?;
     for station in &snapshot.installations {
         station.write(connection)?;
     }

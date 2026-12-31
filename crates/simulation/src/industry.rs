@@ -144,6 +144,7 @@ pub fn advance_industry_second(world: &mut World) -> IndustryReport {
             site.start_runs(&mut industry);
         }
     });
+    crate::orders::advance_orders(world);
     report
 }
 

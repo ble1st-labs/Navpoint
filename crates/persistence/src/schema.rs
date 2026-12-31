@@ -330,6 +330,7 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
         connection.execute_batch(crate::motion::CREATE_STOCK_TABLE)?;
         connection.execute_batch(crate::construction::CREATE_TABLE)?;
         connection.execute_batch(crate::industry::CREATE_TABLES)?;
+        connection.execute_batch(crate::flights::CREATE_TABLES)?;
         connection.execute_batch(crate::inactive::CREATE_DELIVERY_TABLES)?;
         connection.execute_batch(crate::moorings::CREATE_TABLE)?;
         connection.execute_batch(crate::installations::CREATE_TABLE)?;
@@ -446,6 +447,7 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
         ),
     ]
     .into_iter()
+    .chain(crate::flights::TABLES)
     .chain(crate::combat::TABLES.iter().copied())
     .chain(crate::ordnance::TABLES.iter().copied())
     {

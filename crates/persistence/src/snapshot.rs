@@ -67,6 +67,8 @@ pub struct M2Snapshot {
     pub(crate) terminal_stock: Vec<crate::motion::StockSnapshot>,
     pub(crate) construction: Vec<crate::construction::BuildSiteSnapshot>,
     pub(crate) industry: crate::industry::IndustrySnapshot,
+    /// Orders, freighters and trade flights.
+    pub(crate) flights: crate::flights::FlightSnapshot,
     /// Ships of the player without a pilot.
     pub(crate) moorings: Vec<crate::moorings::MooringSnapshot>,
     /// Stations with damage, spent turrets or a grudge.
@@ -1017,6 +1019,7 @@ pub fn capture_m2_snapshot(
     let combat = crate::combat::CombatSnapshot::capture(world, ids, &saved);
     let ordnance = crate::ordnance::OrdnanceSnapshot::capture(world, ids, &saved);
     let moorings = crate::moorings::MooringSnapshot::capture_all(world, ids, &saved);
+    let flights = crate::flights::FlightSnapshot::capture(world, ids, &saved)?;
     Ok(M2Snapshot {
         metadata: normalized_metadata,
         sector: SectorSnapshot {
@@ -1033,6 +1036,7 @@ pub fn capture_m2_snapshot(
         terminal_stock: crate::motion::StockSnapshot::capture_all(world),
         construction: crate::construction::BuildSiteSnapshot::capture_all(world),
         industry: crate::industry::IndustrySnapshot::capture(world),
+        flights,
         moorings,
         installations,
         combat,

@@ -59,6 +59,8 @@ Die Game-App ruft dieselbe Funktion aus `FixedUpdate` auf. `Time<Fixed>` und `FI
 
 `industry.rs` läuft nach dem Bauen in Phase 6, einmal je 60 Schritte, und nur mit der Ressource `Industry`. Die App legt sie beim Start an; die Testsektoren haben sie nicht. Teil nimmt jede stehende Station (`Installation`) mit Bestandsregel aus `economy.rs`, in allen Sektoren gleich: Es gibt keinen zweiten Pfad für Sektoren ohne den Spieler. Je Station und Sekunde: fertige Läufe einlagern, Rohstoffzufluss, Verbrauch, freie Linien starten. Güter sind ganze Einheiten in `TerminalStocks` (Sektor, Stationsart); die laufenden Aufträge je Linie stehen in `Industry`. `advance_industry_second` führt eine Sekunde direkt aus und meldet alle Buchungen.
 
+Nach der Produktion derselben Sekunde führt `orders.rs` das Auftragsbrett (`OrderBook`, `docs/trade-concept.md` §5.8). `haulers.rs` bewegt die Frachter (`Haulers`) einmal je Schritt, direkt nach dem Leeren der `TractorHolds`; ohne Brett ruht beides. Frachter liegen in `SectorRegistry::npcs` statt im Inhalt des geladenen Sektors und sind außerhalb ihres Sektors `Disabled`. Ihr Weg hängt nicht von den Strahlen ab (`HaulBeams` ist nur Darstellung). Halteplatz und Zellenwege je Stationsart und Schiffsklasse findet `haul_plan.rs` beim ersten Bedarf und merkt sie sich; die Suche dauert bis zu einer halben Sekunde, deshalb rechnet die App sie beim Start in einem eigenen Thread vor (`prepare_haul_plans`).
+
 Schürfer mit `NpcMiner::deliver` fliegen statt zum Verkauf zu einer Station ihres Heimatsektors und buchen dort in den Bestand, im geladenen wie im verpackten Sektor (`mining::step_delivery`). Ein Handelszentrum lässt sich nur in Sektoren mit Planet bestellen (`ConstructionError::NotPlanetSector`).
 
 ## Darstellung und Eingabe

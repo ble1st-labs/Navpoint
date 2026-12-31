@@ -452,7 +452,7 @@ fn follow_player(
     *transform = orbit.apply(chase, position.0, heading.rotation());
 }
 
-#[allow(clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
 fn draw_sector(
     mut gizmos: Gizmos,
     bounds: Res<SectorBounds>,
@@ -467,7 +467,11 @@ fn draw_sector(
             &NpcShip,
             Has<navpoint_simulation::NpcMiner>,
         ),
-        Without<EscapePodEjected>,
+        // Freighters have no patrol route to show.
+        (
+            Without<EscapePodEjected>,
+            Without<navpoint_simulation::Freighter>,
+        ),
     >,
     mining_beams: Query<&navpoint_simulation::MiningBeams>,
 ) {

@@ -21,11 +21,14 @@ pub mod flight;
 pub mod freight;
 pub mod goods;
 pub mod hardpoints;
+pub mod haul_plan;
+pub mod haulers;
 pub mod industry;
 pub mod installation;
 pub mod mining;
 pub mod modules;
 pub mod moorings;
+pub mod orders;
 pub mod ordnance;
 mod pod_beam;
 pub mod projectiles;
@@ -81,11 +84,14 @@ pub use flight::*;
 pub use freight::*;
 pub use goods::*;
 pub use hardpoints::*;
+pub use haul_plan::*;
+pub use haulers::*;
 pub use industry::*;
 pub use installation::*;
 pub use mining::*;
 pub use modules::*;
 pub use moorings::{Moored, ShipChangeError, boardable, sync_moorings};
+pub use orders::*;
 pub use ordnance::*;
 pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS};
 pub use projectiles::*;
@@ -746,6 +752,10 @@ pub fn step(world: &mut World) {
     for &npc in &sector.npcs {
         SectorRegistry::push_unique(&mut registry.npcs, npc);
     }
+    // Freighters of other sectors are out of the world, too.
+    registry
+        .npcs
+        .retain(|&npc| world.get::<Disabled>(npc).is_none());
     let mut ships = player_ship_entities(&sector, &registry);
     // Moored ships of other sectors are out of the world until it is loaded.
     ships.retain(|&ship| world.get::<Disabled>(ship).is_none());
@@ -874,8 +884,15 @@ pub fn step(world: &mut World) {
     }
 
     // 8. Legacy activity/NPC motion remains unchanged and follows combat.
-    update_activity(world, &sector, config, &registry.npcs);
-    update_npcs(world, config, bounds, &registry.npcs);
+    // Freighters fly their own ways, see [`haulers`].
+    let walkers = registry
+        .npcs
+        .iter()
+        .copied()
+        .filter(|&npc| world.get::<Freighter>(npc).is_none())
+        .collect::<Vec<_>>();
+    update_activity(world, &sector, config, &walkers);
+    update_npcs(world, config, bounds, &walkers);
     update_escape_pods(world, config, bounds, &registry.npcs);
     if !registry.npcs.contains(&sector.player) {
         update_escape_pods(world, config, bounds, &[sector.player]);
@@ -886,6 +903,7 @@ pub fn step(world: &mut World) {
     collision::resolve_station_collisions(world, config);
     // Tractor beams: every system below adds the grips of this tick.
     world.get_resource_or_init::<TractorHolds>().0.clear();
+    haulers::advance_haulers(world, config.fixed_delta_seconds);
     salvage::update_salvage(world, config);
     pod_beam::update_pod_beam(world, config.fixed_delta_seconds);
     freight::update_containers(world, config);

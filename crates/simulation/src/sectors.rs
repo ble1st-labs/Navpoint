@@ -719,7 +719,14 @@ fn archive_current_sector(world: &mut World) {
         .filter_map(|&entity| Some((entity, pack_npc(world, entity)?)))
         .unzip();
     // What flies or lies in wait stays with the sector, whatever else it holds.
-    let leaving = [sector.stations.as_slice(), &sector.npcs].concat();
+    let mut leaving = [sector.stations.as_slice(), &sector.npcs].concat();
+    let mut freighters = world.query::<(Entity, &crate::Freighter)>();
+    leaving.extend(
+        freighters
+            .iter(world)
+            .filter(|(_, freighter)| freighter.sector == sector.id)
+            .map(|(entity, _)| entity),
+    );
     crate::ordnance::archive_ordnance(world, sector.id, &station_entities, &npc_entities, &leaving);
     if sector.id == SHOWROOM_SECTOR {
         return;
@@ -809,6 +816,9 @@ fn despawn_sector_content(world: &mut World) {
 /// exists in [`SectorStore`], its exact state is restored instead of spawning
 /// fresh specs.  The player entity is carried over unchanged.
 pub fn load_sector(world: &mut World, id: u32) {
+    if let Some(old) = world.get_resource::<TestSector>().map(|sector| sector.id) {
+        crate::haulers::settle_haulers(world, old);
+    }
     archive_current_sector(world);
     despawn_sector_content(world);
     let player = world

@@ -98,6 +98,8 @@ pub(crate) fn restore_m2_snapshot(
     restore_station_targets(world, ids, snapshot)?;
     snapshot.combat.restore(world, ids)?;
     snapshot.ordnance.restore(world, ids)?;
+    snapshot.flights.restore(world, ids)?;
+    // Last: hides what belongs to other sectors, freighters among it.
     crate::moorings::MooringSnapshot::restore_all(world, ids, &snapshot.moorings)?;
     Ok(())
 }

@@ -180,8 +180,12 @@ pub(crate) fn initialize_sector(world: &mut World) {
         navpoint_simulation::spawn_dock(world, player, amboss, at + Vec3::new(130.0, -20.0, 20.0));
         spawn_stations(world, player);
     }
-    // The stations produce and consume from now on.
+    // The stations produce and consume from now on, order what they are short
+    // of, and freighters carry it.
     world.insert_resource(navpoint_simulation::Industry::default());
+    world.insert_resource(navpoint_simulation::OrderBook::default());
+    navpoint_simulation::spawn_home_fleet(world);
+    prepare_freighters();
     // The building ship for stations waits in the blue sector.
     navpoint_simulation::place_station(
         world,
@@ -213,6 +217,13 @@ pub(crate) fn initialize_sector(world: &mut World) {
     // Visuals and hardpoint views are presented by `present_sector` on the
     // first in-sector frame (the simulation bumped SectorGeneration).
     logging::log_sector_initialized(world);
+}
+
+/// Find the ways of the freighters before they first need one, beside the game.
+pub(crate) fn prepare_freighters() {
+    std::thread::spawn(|| {
+        navpoint_simulation::prepare_haul_plans(&navpoint_simulation::HOME_FREIGHTERS);
+    });
 }
 
 /// Where the miners of the refinery start, beside the asteroid.

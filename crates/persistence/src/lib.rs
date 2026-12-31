@@ -11,6 +11,7 @@ mod command;
 mod construction;
 mod content;
 mod equipment;
+mod flights;
 mod ids;
 mod inactive;
 mod industry;

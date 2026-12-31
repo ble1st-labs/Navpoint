@@ -12,15 +12,16 @@ use navpoint_persistence::{
 use navpoint_simulation::{
     ActiveSector, Activity, Aim, Asteroid, Attackers, CargoHold, CombatEffects, CombatEvents,
     CommandQueue, CommandResults, Construction, ControlInput, DockedTo, EnergyState,
-    EscapePodDrift, EscapePodEjected, FreightContainer, FreightLink, GameStockMode, Heading,
-    HitRandom, Industry, Installation, MainDriveOff, MiningBeams, ModuleInventory, Moored,
-    NpcMiner, NpcShip, NpcTrader, OrdnanceRef, OrdnanceStore, PlayerShip, Position,
-    ProjectileCounter, SectorBounds, SectorGeneration, SectorRegistry, SectorStore, ShieldState,
-    ShipControlInput, ShipState, SimulationConfig, SimulationEvents, Station,
-    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInventory,
-    StationTrade, SustainedBeams, TerminalStocks, TestSector, ThrusterState, TurretMode, Velocity,
-    apply_installation_state, ensure_installations, installation_states, resident_ordnance,
-    spawn_installation, spawn_ordnance, sync_moorings,
+    EscapePodDrift, EscapePodEjected, FreightContainer, FreightLink, Freighter, GameStockMode,
+    HOME_SECTOR, Haulers, Heading, HitRandom, Industry, Installation, MainDriveOff, MiningBeams,
+    ModuleInventory, Moored, NpcMiner, NpcShip, NpcTrader, OrderBook, OrdnanceRef, OrdnanceStore,
+    PlayerShip, Position, ProjectileCounter, SectorBounds, SectorGeneration, SectorRegistry,
+    SectorStore, ShieldState, ShipControlInput, ShipState, SimulationConfig, SimulationEvents,
+    Station, StationBufferCapacity, StationDefense, StationHull, StationInventory,
+    StationModuleInventory, StationTrade, SustainedBeams, TerminalStocks, TestSector,
+    ThrusterState, TurretMode, Velocity, apply_installation_state, ensure_installations,
+    installation_states, resident_ordnance, spawn_home_fleet, spawn_installation, spawn_ordnance,
+    stations_in, sync_moorings,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -93,7 +94,29 @@ fn register_sector_ids(world: &World) -> Result<StableIdRegistry, String> {
         register_ship_modules(world, &mut ids, npc, &nid)?;
     }
 
+    for (index, ship) in free_npcs(world, sector).into_iter().enumerate() {
+        let id = format!("ship.free.{prefix}.{index}");
+        ids.register_entity(ship, id.clone())
+            .map_err(|e| format!("{e:?}"))?;
+        register_ship_modules(world, &mut ids, ship, &id)?;
+    }
+
     Ok(ids)
+}
+
+/// NPC ships which belong to no sector's content: the freighters.
+fn free_npcs(world: &World, sector: &TestSector) -> Vec<Entity> {
+    world
+        .get_resource::<SectorRegistry>()
+        .map_or_else(Vec::new, |registry| {
+            registry
+                .npcs
+                .iter()
+                .copied()
+                .filter(|npc| !sector.npcs.contains(npc))
+                .filter(|&npc| world.get::<ShipState>(npc).is_some())
+                .collect()
+        })
 }
 
 /// The player's other ships: all of the registry besides the flown one and
@@ -485,6 +508,9 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         if let Some(c) = loaded.get::<Moored>(old) {
             live.entity_mut(new).insert(*c);
         }
+        if let Some(c) = loaded.get::<Freighter>(old) {
+            live.entity_mut(new).insert(*c);
+        }
         remap.insert(old, new);
         new
     };
@@ -502,6 +528,10 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         .collect::<Vec<_>>();
     // The ships left behind, and further ones of the player.
     let further = further_ships(loaded, &loaded_sector)
+        .into_iter()
+        .map(&mut clone_entity)
+        .collect::<Vec<_>>();
+    let free = free_npcs(loaded, &loaded_sector)
         .into_iter()
         .map(&mut clone_entity)
         .collect::<Vec<_>>();
@@ -590,7 +620,7 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         });
         apply_installation_state(live, &state);
     }
-    remap_combat_state(live, loaded, remap);
+    remap_combat_state(live, loaded, remap.clone());
     live.insert_resource(ActiveSector(sector_id));
     live.insert_resource(*loaded.resource::<SectorBounds>());
     live.insert_resource(*loaded.resource::<SimulationConfig>());
@@ -600,7 +630,7 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
     live.insert_resource(SectorRegistry {
         ships: std::iter::once(player).chain(further).collect(),
         stations,
-        npcs,
+        npcs: npcs.into_iter().chain(free).collect(),
     });
     live.insert_resource(CommandQueue::default());
     live.insert_resource(CommandResults::default());
@@ -608,12 +638,35 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
     live.insert_resource(CombatEvents::default());
     live.insert_resource(SectorGeneration(old_generation + 1));
     live.insert_resource(crate::PresentedSectorGeneration(0));
-    // Ships moored elsewhere are hidden again.
+    apply_flights(live, loaded, &remap);
+    crate::screens::prepare_freighters();
+    // Ships moored elsewhere and freighters there are hidden again.
     sync_moorings(live, sector_id);
     if let Some(mut targets) = live.get_resource_mut::<crate::actions::TargetControlState>() {
         targets.selected = None;
     }
     sector_id
+}
+
+/// The order board and the freighters of the loaded game.  A save from before
+/// them starts both anew in the home sector.
+fn apply_flights(live: &mut World, loaded: &World, remap: &HashMap<Entity, Entity>) {
+    live.remove_resource::<OrderBook>();
+    live.remove_resource::<Haulers>();
+    if let Some(book) = loaded.get_resource::<OrderBook>() {
+        live.insert_resource(book.clone());
+    } else {
+        live.insert_resource(OrderBook::default());
+    }
+    if let Some(haulers) = loaded.get_resource::<Haulers>() {
+        let mut haulers = haulers.clone();
+        for hauler in &mut haulers.list {
+            hauler.ship = hauler.ship.and_then(|ship| remap.get(&ship).copied());
+        }
+        live.insert_resource(haulers);
+    } else if !stations_in(live, HOME_SECTOR).is_empty() {
+        spawn_home_fleet(live);
+    }
 }
 
 #[cfg(test)]

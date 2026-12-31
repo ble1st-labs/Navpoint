@@ -233,15 +233,22 @@ fn change_ship(world: &mut World, old: Entity, new: Entity, sector: u32) {
     }
 }
 
-/// Show the moored ships of `sector` to the simulation and hide all others,
-/// with everything attached to them.
+/// Show the moored ships and freighters of `sector` to the simulation and hide
+/// all others, with everything attached to them.
 pub fn sync_moorings(world: &mut World, sector: u32) {
     let mut ships = world.query::<(Entity, &Moored, Has<Disabled>)>();
-    let changed = ships
+    let mut changed = ships
         .iter(world)
         .filter(|(_, moored, hidden)| (moored.sector != sector) != *hidden)
         .map(|(entity, moored, _)| (entity, moored.sector != sector))
         .collect::<Vec<_>>();
+    let mut freighters = world.query::<(Entity, &crate::Freighter, Has<Disabled>)>();
+    changed.extend(
+        freighters
+            .iter(world)
+            .filter(|(_, freighter, hidden)| (freighter.sector != sector) != *hidden)
+            .map(|(entity, freighter, _)| (entity, freighter.sector != sector)),
+    );
     for (ship, hide) in changed {
         let mut entity = world.entity_mut(ship);
         if hide {
@@ -256,6 +263,8 @@ pub fn sync_moorings(world: &mut World, sector: u32) {
 /// sector, otherwise in `current`.
 pub(crate) fn sector_of(world: &World, ship: Entity, current: u32) -> u32 {
     world
-        .get::<Moored>(ship)
-        .map_or(current, |moored| moored.sector)
+        .get::<crate::Freighter>(ship)
+        .map(|freighter| freighter.sector)
+        .or_else(|| world.get::<Moored>(ship).map(|moored| moored.sector))
+        .unwrap_or(current)
 }

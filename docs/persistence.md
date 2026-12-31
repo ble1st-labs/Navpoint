@@ -202,6 +202,10 @@ Belegt durch `crates/persistence/tests/construction.rs` und `crates/game/src/sav
 
 Ein älterer Stand hat keine Uhr und lädt ohne `Industry`; die App beginnt die Wirtschaft dann neu, der Werftbestand bleibt. Laden lehnt Linien ab, deren Rezept nicht zur Station und Liniengruppe passt. Belegt durch `crates/persistence/tests/industry.rs`.
 
+### 3.14 Aufträge und Flüge (`flights.rs`)
+
+`flight_boards`, `flight_orders`, `flight_haulers`, `flight_hauler_orders`, `flight_hauler_moves`, `flight_ships` und `flight_traders` halten das Auftragsbrett, die Frachter samt Phase, Fortschritt und laufendem Containertausch, ihre Schiffe (auch Wracks) und die `NpcTrader` des geladenen Sektors. Reservierte Ware steht in den Aufträgen. Die Tabellen gehen nur in die Prüfsumme ein, wenn sie Zeilen haben; ein älterer Stand lädt ohne sie, und die App setzt ein leeres Brett und die Frachterflotte neu an. Nicht gespeichert wird, was sich neu ergibt: die Halteplatzpläne, die Darstellung der Strahlen und die Ziele der Feuerleitung. Belegt durch `crates/persistence/tests/flights.rs`: Geladen und ungespeichert laufen in jeder Frachterphase gleich weiter.
+
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 
 Die Headless-Tests verwenden echte temporäre SQLite-Dateien und ein Standard-Schiff im aktuellen Sektor. Der komplexe Test verändert und vergleicht unter anderem:

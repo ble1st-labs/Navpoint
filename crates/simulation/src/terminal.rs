@@ -87,7 +87,7 @@ pub fn terminal_zone(terminal: &Terminal) -> LocalAabb {
     )
 }
 
-fn inside(b: &LocalAabb, p: Vec3) -> bool {
+pub(crate) fn inside(b: &LocalAabb, p: Vec3) -> bool {
     p.cmpge(b.min).all() && p.cmple(b.max).all()
 }
 
@@ -130,10 +130,10 @@ fn staging_z(terminal: &Terminal, slot: CellSlot, size: FreightSize) -> f32 {
 
 /// Die Hüllen rund um das Terminal, um die halben Maße des bewegten Quaders
 /// vergrößert: Seine Mitte darf sie nicht kreuzen.
-struct Walls {
-    boxes: Vec<LocalAabb>,
+pub(crate) struct Walls {
+    pub(crate) boxes: Vec<LocalAabb>,
     /// Ecken um fremde Hüllen, als Wegpunkte.
-    corners: Vec<Vec3>,
+    pub(crate) corners: Vec<Vec3>,
 }
 
 impl Walls {
@@ -186,13 +186,19 @@ impl Walls {
         Self { boxes, corners }
     }
 
-    fn clear(&self, from: Vec3, to: Vec3) -> bool {
+    pub(crate) fn clear(&self, from: Vec3, to: Vec3) -> bool {
         !self.boxes.iter().any(|&b| segment_hits_box(from, to, b))
     }
 
     /// Nächster Punkt des kürzesten freien Wegs von `from` nach `goal`: das
     /// Ziel selbst oder ein Umweg.  `None`, wenn alles verstellt ist.
-    fn waypoint(&self, terminal: &Terminal, half: Vec3, from: Vec3, goal: Vec3) -> Option<Vec3> {
+    pub(crate) fn waypoint(
+        &self,
+        terminal: &Terminal,
+        half: Vec3,
+        from: Vec3,
+        goal: Vec3,
+    ) -> Option<Vec3> {
         if self.clear(from, goal) {
             return Some(goal);
         }
@@ -261,7 +267,11 @@ fn local_centre(station: &StationFrame, container: &FreightContainer) -> Vec3 {
 
 /// Die nächste Station dieser Art; an ihr hängt ein Container mit einem Platz
 /// dieser Art.
-fn station_of(stations: &[StationFrame], kind: DockKind, at: Vec3) -> Option<&StationFrame> {
+pub(crate) fn station_of(
+    stations: &[StationFrame],
+    kind: DockKind,
+    at: Vec3,
+) -> Option<&StationFrame> {
     stations
         .iter()
         .filter(|station| station.kind == kind)
@@ -273,7 +283,7 @@ fn station_of(stations: &[StationFrame], kind: DockKind, at: Vec3) -> Option<&St
 }
 
 /// Alle Container des Sektors, nach Nummer.
-fn containers_in(world: &mut World, sector: u32) -> Vec<(Entity, FreightContainer)> {
+pub(crate) fn containers_in(world: &mut World, sector: u32) -> Vec<(Entity, FreightContainer)> {
     let mut found = world
         .query::<(Entity, &FreightContainer)>()
         .iter(world)
@@ -385,7 +395,7 @@ fn route(
 }
 
 /// Was die Strahlen einer Station für einen Container wissen müssen.
-struct Reach<'a> {
+pub(crate) struct Reach<'a> {
     station: &'a StationFrame,
     terminal: &'a Terminal,
     emitters: Vec<(Vec3, Vec3)>,
@@ -395,7 +405,7 @@ struct Reach<'a> {
 }
 
 impl<'a> Reach<'a> {
-    fn new(
+    pub(crate) fn new(
         world: &mut World,
         station: &'a StationFrame,
         terminal: &'a Terminal,
@@ -424,7 +434,12 @@ impl<'a> Reach<'a> {
 
     /// Der Weg mit durchgehendem Griff von `from` in den Platz `slot` oder,
     /// mit `leaving`, hinaus zum Ausgabepunkt.
-    fn rehearse(&self, slot: CellSlot, from: Vec3, leaving: bool) -> Option<VecDeque<Vec3>> {
+    pub(crate) fn rehearse(
+        &self,
+        slot: CellSlot,
+        from: Vec3,
+        leaving: bool,
+    ) -> Option<VecDeque<Vec3>> {
         let home = stored_centre(self.terminal, slot, self.size)?;
         let target = if leaving {
             delivery_point(self.terminal, home)
@@ -570,7 +585,7 @@ fn haul(
 
 /// Freie Plätze für einen Container bei `from`, die besten zuerst: angebrochene
 /// Zellen vor leeren, dann die nächste.
-fn free_slots(
+pub(crate) fn free_slots(
     kind: DockKind,
     terminal: &Terminal,
     held: &[(Entity, FreightContainer)],
@@ -634,6 +649,7 @@ pub(crate) fn update_terminals(world: &mut World, config: SimulationConfig) {
         *wait > 0
     });
     let all = containers_in(world, sector);
+    let claimed = crate::haulers::claimed(world);
     for station in &stations {
         let Some(terminal) = station.kind.spec().terminal else {
             continue;
@@ -669,8 +685,12 @@ pub(crate) fn update_terminals(world: &mut World, config: SimulationConfig) {
             }
         }
 
-        let mut active = 0;
+        // What a freighter exchanges takes beams, too; it moves it itself.
+        let mut active = held.iter().filter(|(_, c)| claimed.contains(&c.id)).count();
         for (entity, container) in &mut held {
+            if claimed.contains(&container.id) {
+                continue;
+            }
             if active >= terminal.emitters {
                 break;
             }

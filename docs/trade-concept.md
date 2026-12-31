@@ -714,11 +714,19 @@ Eine Station braucht rund `1 000` Volumen Material, ein Horst rund `1 540`: zwei
 | Empfänger zerstört | ungeladen: Reservierung zurück; geladen: der Träger bringt die Ware zurück |
 | Umschlag nach `3 min` nicht gelungen (Zellen voll, Strahlen belegt) | ungeladen: wieder **bereit**; geladen: später neuer Versuch |
 
-**Spieler.** Angedockt oder im Fangfeld zeigt jede Station ihr Brett. Der Spieler nimmt einen **bereiten** Auftrag an, bekommt am Absender den gefüllten Container, bringt ihn zum Empfänger und wirft ihn dort ab. Gebucht wird beim Einlagern. Es gibt noch keinen Lohn.
+**Umgesetzt (Schritt 4)** in `orders.rs`, nach der Produktion derselben Sekunde:
+
+- Bestellt wird nur, wenn der Erzeuger im selben Sektor steht. Ist ein Posten zu knapp für einen Auftrag, nehmen ihn die nachrangigen desselben Guts und Absenders nicht.
+- Ohne Frachter im Sektor geht ein bereiter Auftrag von selbst **unterwegs** und kommt nach Strecke (`180 u/s`) plus `180 s` an.
+- Der Stand **vergeben** an den Spieler samt Frist ist vorbereitet; annehmen kann ihn der Spieler erst mit Schritt 6.
+
+**Spieler** (Schritt 6). Angedockt oder im Fangfeld zeigt jede Station ihr Brett. Der Spieler nimmt einen **bereiten** Auftrag an, bekommt am Absender den gefüllten Container, bringt ihn zum Empfänger und wirft ihn dort ab. Gebucht wird beim Einlagern. Es gibt noch keinen Lohn.
 
 ### 5.9 Frachter
 
-**Schiff:** die **Kogge** (vier Großcontainer, `230 u/s`, `97` lang, `33` breit). Sie ist der größte Frachter, der auch in die kleinen Frachtgabeln passen sollte ([Stationsdesign](station-design.md) §12.1: `60` lichte Weite); der Holk tut das nicht. Ob jede der 18 Gabeln wirklich geht, prüft ein Test je Station. NPC-Frachter tragen keine Kampfwaffen, nur Punktverteidigung.
+**Schiffe:** **alle Frachterklassen** können an **jedem** Frachtterminal tauschen. Kein Frachter belegt einen Liegeplatz: Er hält vor dem Terminal, und die Strahlen der Station tauschen die Container. Damit es passt, manövriert er (drehen, seitlich oder rückwärts setzen), ohne dass sich Hüllen berühren; reicht auch das nicht, liegt der Halteplatz weiter außen und die Strahlwege werden länger. Ausgeschlossen wird keine Klasse. Halteplatz und Zellenwege je Klasse und Station berechnet `haul_plan.rs`; ein Test prüft jede Kombination. NPC-Frachter tragen keine Kampfwaffen, nur Punktverteidigung.
+
+Im Heimatsektor fahren zu Spielbeginn zwei **Koggen**, ein **Holk** und eine **Galeone** (`HOME_FREIGHTERS`). Die Rechnung darunter nimmt die Kogge als Maß.
 
 **Anzahl** im Heimatsektor, dem einzigen mit Stationen:
 
@@ -739,17 +747,20 @@ Eine Station braucht rund `1 000` Volumen Material, ein Horst rund `1 540`: zwei
 
 Die Mengen sind klein: Alle Ketten zusammen bewegen rund `2 000` Volumen je Stunde. Die Zahl der Frachter bestimmen die vielen kleinen Aufträge, nicht das Volumen. Mehr Frachter machen den Verkehr sichtbarer, stehen dann aber häufiger.
 
-**Umlauf** (eine Fahrt bedient ein Paar Absender–Empfänger, mit bis zu vier Aufträgen dieses Paars):
+**Umlauf** (eine Fahrt bedient ein Paar Absender–Empfänger, mit so vielen Aufträgen dieses Paars, wie der Frachter Plätze hat):
 
 1. Auftrag nach der Reihenfolge aus 5.8 wählen und weitere desselben Paars dazunehmen.
-2. Zum Absender fliegen und im Fangfeld seines Terminals halten. Je Terminal lädt ein Frachter zur Zeit; der nächste wartet davor. Ein Liegeplatz wird nicht belegt.
-3. **Containertausch** (Wechselbrücke): Leercontainer abwerfen, die Projektoren ziehen sie ein, die Station gibt die gefüllten aus, der Frachter holt sie.
-4. Zum Empfänger fliegen: volle Container abwerfen, Leercontainer mitnehmen. Gebucht wird beim Einlagern.
-5. Ohne Auftrag beim Handelszentrum warten.
+2. Zum Absender fliegen (`180 u/s`, um die Stationen herum). Je Terminal tauscht ein Frachter zur Zeit; der nächste wartet davor.
+3. Vor dem Frachttor drehen und langsam (`40 u/s`) an den Halteplatz setzen.
+4. **Containertausch** (Wechselbrücke): Leercontainer wandern in die Zellen, gefüllte aus den Zellen an die Plätze des Frachters. Am Empfänger umgekehrt: voll abgeben, leer mitnehmen. Gebucht wird beim Einlagern.
+5. Zurück vor das Tor und weiter. Ohne Auftrag beim Handelszentrum warten.
 
-- Ein Frachter behält immer vier Container; so entstehen und verschwinden keine. Jede Station hält bis zu zwei Leercontainer bereit, aber nur solange vier Zellen frei bleiben (die Forschungsstation mit `4` Zellen also keine). Fehlt ein Vorrat, gibt die Station die eben abgegebenen Container zurück, sobald sie geleert oder gefüllt sind.
-- In fremden Sektoren des Spielers laufen die Frachter **nach Zeit**: Flugzeit aus Strecke und Tempo, fester Aufenthalt `90 s`. Kein Schiff und keine Strahlen werden gerechnet.
-- Ein zerstörter Frachter wird nach `10 min` ersetzt.
+- Ein Frachter hat so viele Container wie Plätze. Jede Station hält bis zu zwei Leercontainer bereit, aber nur solange vier Zellen frei bleiben.
+- Steht ein anderes Schiff im Weg, hält der Frachter an. Geht `180 s` lang nichts voran, gibt er den Umschlag auf.
+- Der Flug läuft in allen Sektoren gleich. Nur der Containertausch ist im fremden Sektor eine Sache der Zeit (`90 s`), ohne Strahlen. Ein Sektorwechsel mitten im Tausch schließt ihn ab.
+- Ein zerstörter Frachter: Seine geladenen Container treiben als Beute, die nicht geladenen Aufträge gehen ans Brett zurück, das Wrack bleibt in seinem Sektor. Nach `10 min` kommt ein Ersatz.
+
+**NPC-Händler** (`NpcTrader`) sind noch keine Frachter: Sie steuern weiter die Prototyp-Stationen an, die kein Frachtterminal haben. Dafür braucht es eine Station mit Terminal und Bedarf in einem zweiten Sektor, Aufträge über Sektorgrenzen und die Fahrt durch die Jumpgates.
 
 ### 5.10 Handelszentrum als Endknoten am Planeten
 
@@ -980,8 +991,8 @@ pub fn recipes_for(station: DockKind) -> impl Iterator<Item = &'static StationRe
 |---|---|---|---|
 | 2 ✓ | Lager und Produktion | Güter als Frachtklassen (neuer Content-Hash), Bestand und Ziel je Station, Linien aus 5.4, ein Zustand für alle Sektoren | Reservierung der Eingänge, voller Ausgang, Determinismus, Speichern und Laden, gleicher Lauf mit und ohne den Spieler im Sektor |
 | 3 ✓ | Rohstoffe und Verbrauch | fester Zufluss, Erzlieferung der Schürfer an die Raffinerie, Verbrauch der Stationen und des Planeten, Handelszentrum nur am Planeten | Stundenlauf, Depletion, Bauverbot ohne Planet |
-| 4 | Auftragsbrett | Aufträge, Reservierung, Dringlichkeit, Abbruch (5.8); Lieferung zunächst nach Flugzeit | jeder Stand und Abbruch, Erhaltung der Mengen, Stundenlauf ohne stehende Linien |
-| 5 | Sichtbare Frachter | Kogge, Containertausch, Umlauf, Lauf nach Zeit im fremden Sektor (5.9) | jede Gabel erreichbar, Sektorwechsel mitten im Umlauf, Zerstörung, Rechenzeit |
+| 4 ✓ | Auftragsbrett | Aufträge, Reservierung, Dringlichkeit, Abbruch (5.8); Lieferung zunächst nach Flugzeit | jeder Stand und Abbruch, Erhaltung der Mengen, Stundenlauf ohne stehende Linien |
+| 5 ✓ | Sichtbare Frachter | alle Frachterklassen, Containertausch vor dem Terminal, Umlauf, Containertausch nach Zeit im fremden Sektor (5.9) | jede Klasse an jedem Terminal, Sektorwechsel mitten im Umlauf, Zerstörung, Rechenzeit |
 | 6 | Startbestand, Anzeige, Spieler | gestreuter Startbestand, Lager und Auftragsbrett beim Andocken, Spieler fährt Aufträge | Annehmen, Holen, Liefern, Rückgabe; Tastatur und Touch |
 
 ### 8.3 Alle weiteren Schritte – später

@@ -360,7 +360,10 @@ pub(crate) fn resolve_station_collisions(world: &mut World, config: SimulationCo
     ships.sort_by_key(|ship| ship.to_bits());
     let delta = config.fixed_delta_seconds;
     for ship in ships {
-        if guided(world, ship) {
+        // Freighters keep to ways which are clear; their wrecks do not.
+        let flying =
+            world.get::<crate::Freighter>(ship).is_some() && !crate::haulers::wrecked(world, ship);
+        if guided(world, ship) || flying {
             continue;
         }
         for station in &stations {
