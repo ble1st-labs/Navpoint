@@ -12,6 +12,7 @@ use crate::{
     AppScreen, hangar,
     lod::{LARGE_PART_RADIUS, LodModel, attach_lods},
     settings_store::UserSettings,
+    ship_layouts::DroneHatch,
 };
 
 const AMBOSS_HULL: &str = "construction_ships/ship.concept.01.werft";
@@ -135,6 +136,40 @@ fn gate_leaves(gate: &DockGate) -> impl Iterator<Item = GateLeaf> + '_ {
                 }
             })
         })
+}
+
+/// One cover leaf of a hatch of a builder; `construction_view` opens it for
+/// the build drones.
+#[derive(Component)]
+pub(crate) struct BuilderCover {
+    pub(crate) kind: DockKind,
+    pub(crate) sector: u32,
+    pub(crate) position: Vec3,
+    pub(crate) hatch: DroneHatch,
+    pub(crate) side: f32,
+}
+
+/// Where the closed door leaves of a station of `kind` sit, for the model of
+/// one which is still being built.
+pub(crate) fn closed_leaves(kind: DockKind) -> Vec<Transform> {
+    let turn = Quat::from_rotation_x(-core::f32::consts::FRAC_PI_2);
+    let mut leaves = Vec::new();
+    for gate in kind.spec().gates {
+        leaves.extend(gate_leaves(gate).map(|leaf| {
+            Transform::from_translation(leaf.closed)
+                .with_rotation(turn)
+                .with_scale(Vec3::new(
+                    leaf.width / LEAF_WIDTH,
+                    1.0,
+                    gate.size.y / LEAF_DEPTH,
+                ))
+        }));
+    }
+    for (_, x, z) in deck_bays(kind) {
+        leaves
+            .extend(hangar::bay_doors(x, z).map(|(closed, _)| Transform::from_translation(closed)));
+    }
+    leaves
 }
 
 /// Width covered by four closed leaves.
@@ -268,8 +303,33 @@ fn spawn_site(
                 DockKind::Polier => Some("ship.concept.39.polier"),
                 _ => None,
             };
+            let building: Vec<_> = site
+                .kind
+                .spec()
+                .docks
+                .iter()
+                .flat_map(|dock| dock.hatches)
+                .collect();
             if let Some(asset_id) = drone_ship {
-                crate::drones::spawn_closed_covers(dock, server, asset_id);
+                let skip: Vec<_> = building.iter().map(|&&hatch| hatch).collect();
+                crate::drones::spawn_closed_covers(dock, server, asset_id, &skip);
+            }
+            for hatch in building {
+                let hatch = crate::drones::builder_hatch(site.kind, hatch);
+                for side in [-1.0, 1.0] {
+                    dock.spawn((
+                        BuilderCover {
+                            kind: site.kind,
+                            sector: site.sector,
+                            position: site.position,
+                            hatch,
+                            side,
+                        },
+                        crate::drones::leaf_transform(&hatch, side, 0.0),
+                        Visibility::Inherited,
+                        scene(crate::drones::HATCH_MODEL),
+                    ));
+                }
             }
             // Every bay has a door of its own, two to a gate.
             for gate in site.kind.spec().gates {

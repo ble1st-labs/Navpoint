@@ -78,7 +78,7 @@ Ausfahrbar an allen Schiffen der Klasse S (Lotse, Kompass, Depesche, Maulwurf, S
 | Bauen / Bau abbrechen | `B` | alle Schiffe und Stationen |
 | Täuschkörper werfen | `T` | alle Schiffe |
 
-**Bauanimation:** `crates/game/src/build_anim.rs` zerlegt beim Start die sichtbaren Netze in ihre getrennten Körper; die Modelle brauchen dafür nichts Eigenes. Große Körper kommen zuerst (die halbe Zeit, sie wachsen in ihre Länge), dann mittlere Teile und Kleinteile von innen nach außen, zuletzt Fenster und Triebwerke. Jede Baugruppe glüht kurz nach, fünf Reparaturdrohnen mit Funken folgen der Baustelle. Schiffe brauchen `8 s`, große Stationen bis `14 s`. Es ist reine Darstellung im Modellviewer; im Sektor wird noch nichts gebaut.
+**Bauanimation:** Der Viewer baut das gezeigte Modell mit demselben Bauplan und denselben Drohnen wie der Sektor auf ([Stationsdesign](station-design.md) §11.8): Kiel, Spanten, innere Teile, Außenhaut vom Heck zum Bug (Stationen von der Mitte aus), Aufbauten, Triebwerke und Details. Die Modelle brauchen dafür nichts Eigenes. Fünf kleine Drohnen, bei großen Modellen drei kleine und zwei große, kommen von hinter dem Heck; das dauert `12` bis `20 s`.
 
 ## Übersicht
 

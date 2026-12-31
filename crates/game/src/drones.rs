@@ -6,13 +6,13 @@
 //! Simulation.
 
 use bevy::{asset::AssetServer, gltf::GltfAssetLabel, prelude::*};
-use navpoint_simulation::EscapePodEjected;
+use navpoint_simulation::{BuildHatch, DockKind, EscapePodEjected};
 
 use crate::fleet_assets::FleetShipLodState;
 use crate::miner_asset::MinerRuntimeAttached;
 use crate::model_catalog::CatalogModelRoot;
 use crate::scout_asset::ScoutRuntimeAttached;
-use crate::ship_layouts::{DroneHatch, ViewerShip, layout, shown_asset_id};
+use crate::ship_layouts::{DroneHatch, DroneKind, ViewerShip, layout, shown_asset_id};
 
 pub(crate) const HATCH_MODEL: &str = "parts/part.v3.drone_hatch.lod0.glb";
 
@@ -90,7 +90,7 @@ fn opening(hatch: &DroneHatch) -> Vec3 {
 /// The leaf on `side` (±1) at `open` (`0..=1`).  It lifts off the hull and
 /// slides away from the middle; where the hull has no room for that, it
 /// squeezes into the frame instead.
-fn leaf_transform(hatch: &DroneHatch, side: f32, open: f32) -> Transform {
+pub(crate) fn leaf_transform(hatch: &DroneHatch, side: f32, open: f32) -> Transform {
     let size = opening(hatch);
     let half = 0.5 * size.dot(hatch.split.abs());
     let across = size.dot(hatch.out.cross(hatch.split).abs());
@@ -134,13 +134,43 @@ fn scene(server: &AssetServer, path: &'static str) -> WorldAssetRoot {
     WorldAssetRoot(model(server, path))
 }
 
+/// The hatch of a building place as a drone hatch: the one of the builder's
+/// model where it has one, else one whose leaves part sideways.
+pub(crate) fn builder_hatch(kind: DockKind, hatch: &BuildHatch) -> DroneHatch {
+    let asset_id = match kind {
+        DockKind::Amboss => Some("ship.concept.01.werft"),
+        DockKind::Polier => Some("ship.concept.39.polier"),
+        _ => None,
+    };
+    let fitted = asset_id
+        .and_then(layout)
+        .and_then(|ship| ship.drones.iter().find(|h| h.at.distance(hatch.at) < 0.5));
+    fitted.copied().unwrap_or(DroneHatch {
+        kind: if hatch.heavy {
+            DroneKind::Carry
+        } else {
+            DroneKind::Mend
+        },
+        at: hatch.at,
+        out: hatch.out,
+        split: if hatch.out.x != 0.0 { Vec3::Z } else { Vec3::X },
+        squeeze: false,
+    })
+}
+
 /// Closed covers on a model that never opens them, such as the Amboss dock.
+/// The hatches in `building` open for build drones and are covered elsewhere.
 pub(crate) fn spawn_closed_covers(
     parent: &mut ChildSpawnerCommands,
     server: &AssetServer,
     asset_id: &str,
+    building: &[BuildHatch],
 ) {
-    for hatch in layout(asset_id).map_or(&[][..], |ship| ship.drones) {
+    let hatches = layout(asset_id).map_or(&[][..], |ship| ship.drones);
+    for hatch in hatches
+        .iter()
+        .filter(|hatch| building.iter().all(|b| b.at.distance(hatch.at) >= 0.5))
+    {
         for side in [-1.0, 1.0] {
             parent.spawn((
                 leaf_transform(hatch, side, 0.0),

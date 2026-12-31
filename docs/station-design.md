@@ -501,7 +501,7 @@ Die neuen Rümpfe verdecken anders; nach dem Umbau wird neu gemessen. Die Satell
 
 ### 11.6 Werft: Baudocks
 
-Modell: `scripts/blender/v3/stations/shipyard.py`, Spielregeln in §11.7. Die Station ist in Endmaßen geschrieben (`"final": True`, kein Aufblähen, keine Stromlinienform). Im Modell liegt kein Schiff; den Rohbau, die Drohnen und die Klappenflügel zeichnet später das Spiel.
+Modell: `scripts/blender/v3/stations/shipyard.py`, Spielregeln in §11.7. Die Station ist in Endmaßen geschrieben (`"final": True`, kein Aufblähen, keine Stromlinienform). Im Modell liegt kein Schiff; den Rohbau, die Drohnen und die Klappenflügel zeichnet das Spiel (§11.8).
 
 ```text
  von vorn (-Z)                               von der Seite (+X)
@@ -565,7 +565,7 @@ Weg dorthin: aus dem Dock zum Ausfahrpunkt, quer zum Platz, dann in `z` hinein (
 
 ### 11.7 Bauen im Spiel
 
-Regeln in `crates/simulation/src/construction.rs` (Aufträge, Bau) und `yard.rs` (fertige Schiffe); Materialbedarf und Bauzeit in [Schiffswerte](ship-stats.md), „Baukosten“. Bedienung, Drohnen und Bauanimation im Sektor und das Übernehmen fertiger Schiffe fehlen noch; die Strahlen halten erst das fertige Schiff, nicht den Rohbau.
+Regeln in `crates/simulation/src/construction.rs` (Aufträge, Bau) und `yard.rs` (fertige Schiffe); Materialbedarf und Bauzeit in [Schiffswerte](ship-stats.md), „Baukosten“. Drohnen und Bauanimation im Sektor stehen in §11.8. Die Bedienung und das Übernehmen fertiger Schiffe fehlen noch.
 
 | Erbauer | baut | Docks |
 |---|---|---|
@@ -585,14 +585,44 @@ Eine Ablehnung ändert nichts. Der Bau läuft in allen Sektoren weiter (Schritt 
 
 **Fertige Schiffe** (Schritt 8, nach den Terminals; in allen Sektoren):
 
-- **Halten:** Ein fertiges Schiff liegt im Dock, vier Strahlen der Dockprojektoren halten es (im Amboss liegt es ohne Strahlen in der Bucht).
+- **Halten:** Ein Schiff der Werft halten vier Strahlen der Dockprojektoren vom Baubeginn an, erst den Rohbau, dann das fertige Schiff (im Amboss liegt es ohne Strahlen in der Bucht).
 - **Überführen:** Zieht die Werft gerade kein anderes Schiff und ist ein Auslieferungsplatz frei, geht es in vier Abschnitten dorthin: aus dem Dock, nach achtern, quer, hinein (`16 u/s`, vor jeder Ecke gebremst). Es dreht dabei nie. Klasse S und M nehmen zuerst C und D, dann A und B; L und größer nur A und B. Ohne freien Platz bleibt es im Dock.
 - **Dock frei:** Sobald das Schiff das Dock verlassen hat (Ende des ersten Abschnitts), nimmt das Dock den nächsten Auftrag an.
 - **Warten:** Ohne Vierpunktgriff oder solange ein fliegendes Schiff unmittelbar im Weg ist, steht das gezogene Schiff. In nicht geladenen Sektoren wird ohne diese Prüfung gezogen.
 - **Kais und Plätze:** Ein Platz, unter dem ein Spielerschiff an einem Kai liegt oder ihm zugewiesen ist, wird nicht gewählt; umgekehrt bietet `E` keinen Kai an, über dem ein fertiges Schiff liegt oder zu dem eines unterwegs ist. Verglichen werden die Modellquader; betroffen sind derzeit nur ein Horst am Kai und die hohen Schiffe auf A und B.
-- **Hindernis, unverwundbar:** Der Rumpf hält Schiffe, treibende Dinge, Schüsse, Sichtlinien, Leitführung und fremde Strahlen auf und nimmt keinen Schaden. Er ist keine Entität; sein Ort ist `BuildSite::position` (Mitte des Modellquaders).
+- **Hindernis, unverwundbar:** Der Rumpf hält Schiffe, treibende Dinge, Schüsse, Sichtlinien, Leitführung und fremde Strahlen auf und nimmt keinen Schaden. Er ist keine Entität; sein Ort ist `BuildSite::position` (Mitte des Modellquaders). Dasselbe gilt vom Baubeginn an für den Rohbau, mit dem Rumpf, den das Produkt haben wird – für Schiffe der Werft ebenso wie für Stationen, Plattformen und Satelliten in Bau.
 
 Die App stellt jedes fertige Schiff des geladenen Sektors als Rumpfmodell mit Kapseln, Klappen und Fahrwerk (eingefahren) dar, ohne Container und Waffen (`yard_view.rs`).
+
+### 11.8 Bauanimation
+
+Jeder Auftrag im Bau (`BuildPhase::Building`) zeigt im geladenen Sektor einen Rohbau mit Drohnen; nur Schiffe im Amboss entstehen unsichtbar in der Bucht. Alles folgt aus dem Fortschritt der Simulation (`ticks`), stimmt also auch nach Laden und Sektorwechsel, und mehrere Baustellen laufen nebeneinander. Es ist reine Darstellung; der Modellviewer („Bauen“, `B`) benutzt denselben Kern mit frei schwebenden Klappen und 12 bis 20 Sekunden Bauzeit.
+
+| Datei (`crates/game/src/`) | Inhalt |
+|---|---|
+| `build_plan.rs` | reiner Bauplan aus den Netzen des fertigen Modells |
+| `build_crew.rs` | Drohnen als reine Zeitachse (Wege, Arbeitsstellen, Klappen) |
+| `build_view.rs` | Netze lesen, Stücke und Drohnen anlegen, Zustand zu einem Zeitpunkt zeigen |
+| `construction_view.rs` / `build_anim.rs` | Sektor / Modellviewer |
+
+**Bauplan.** Das verborgene fertige Modell (Rumpf mit Kapseln, Klappen und Fahrwerk, ohne Container und Waffen; bei Stationen mit geschlossenen Toren) wird einmal gelesen und in Stücke zerlegt:
+
+| Stufe | Anteil | Inhalt |
+|---|---:|---|
+| Kiel | 8 | Balken von Scheibe zu Scheibe |
+| Spanten | 13 | Umriss jeder Scheibe mit Speichen zum Kiel |
+| innere Teile | 7 | Körper tief innen, die am Gerüst anliegen |
+| Außenhaut | 42 | die großen Körper, in Scheiben quer zur Längsachse geschnitten |
+| Aufbauten | 20 | übrige Körper, jeder berührt schon Gebautes |
+| Triebwerke, Details | 10 | Triebwerke, Fenster, Kleinteile |
+
+Schiffe wachsen vom Heck zum Bug, Stationen von der Mitte nach außen (entlang x, wenn sie deutlich breiter als tief sind). Kiel und Spanten sind Gerüst und verschwinden erst, wenn Haut und Aufbauten stehen, damit auch nur über Aufbauten verbundene Teile (etwa Flügel einer Station) nicht schweben. Am Ende stehen genau die Dreiecke des fertigen Modells. Neue Haut glüht kurz.
+
+**Drohnen.** Zahl und Größe wie die Klappen des Erbauers (§11.6, §11.7): Werft Großdock 3 kleine und 2 große, Kleindocks 5 kleine, Amboss 5 kleine, Polier 3 kleine und 2 große. Die Klappen öffnen, die Drohnen kommen aus dem Schacht, fliegen um Erbauer und Rohbau herum auf eine Spur außerhalb und von dort senkrecht zur Arbeitsstelle; ein Weg durch Rumpf oder Gerüst entsteht so nicht. Jede kleine Drohne hat eine Seite des Produkts quer zur Längsachse und schweißt am jeweils neuen Stück, soweit es von ihrer Seite zu sehen ist. Große Drohnen bringen abwechselnd Sektionen für Haut und Aufbauten; das Stück erscheint, wenn sie ankommen. Ein Flug dauert höchstens 6 % der Bauzeit. Alle Drohnen sind vor Bauende zurück und die Klappen geschlossen; die letzten Sekunden hält das fertige Produkt nur noch.
+
+**Prüfungen.** `build_tests.rs` baut mit den echten Modellen jedes Schiff in der Werft und jedes Produkt von Amboss und Polier und prüft Reihenfolge, Zusammenhang, Endzustand, Drohnenzahl, Heimkehr, Wege (nicht durch Gebautes oder den Erbauer, im Dock bleibend) und dass dort geschweißt wird, wo Neues entsteht; `construction_view.rs` Sektorwechsel und Phasen, `yard.rs` Strahlen und Hindernis.
+
+**Grenzen.** Einzelne Körper, die im Modell mit nichts verbunden sind (höchstens wenige Kleinteile), erscheinen als letzte ihrer Stufe. Tief im Gerüst einer großen Station schweißen Drohnen gelegentlich mit langem Strahl von außen. Ein Rohbau ist zum Treffen und Anfliegen schon so groß wie das fertige Produkt. Das Zerlegen kostet beim ersten Zeigen einer Baustelle einmalig einen Ruck (Desktop bis etwa 0,2 s, auf Android nicht gemessen).
 
 ## 12. Frachtterminals
 

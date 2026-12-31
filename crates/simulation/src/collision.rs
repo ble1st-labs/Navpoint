@@ -196,8 +196,8 @@ fn way_out(spheres: &[(Vec3, f32)], hull: &[LocalAabb], travel: Vec3) -> Option<
         .map(|(_, axis, shift)| (axis, shift))
 }
 
-/// What nothing flies into: the stations of the sector and the finished ships
-/// a shipyard holds.
+/// What nothing flies into: the stations of the sector and what is being built
+/// or held by a builder.
 fn walls(world: &mut World, sector: u32) -> Vec<Obstacle> {
     let mut walls = stations_in(world, sector)
         .iter()

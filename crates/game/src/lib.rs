@@ -1,9 +1,15 @@
 mod actions;
 mod armory;
 mod build_anim;
+mod build_crew;
+mod build_plan;
+#[cfg(test)]
+mod build_tests;
+mod build_view;
 mod cargo_containers;
 mod cargo_panel;
 mod combat_beams;
+mod construction_view;
 mod controls;
 mod coupling;
 mod decoys;
@@ -237,6 +243,7 @@ pub fn main() {
                         projectors::draw_tractor_beams.run_if(screens::in_sector_or_viewer),
                         docks::sync_docks,
                         yard_view::sync_yard_ships,
+                        construction_view::sync_construction,
                         docks::draw_approach_point.run_if(screens::in_sector),
                         docks::update_guidance_panel,
                         station_turrets::sync_station_turrets,

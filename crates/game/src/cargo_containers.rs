@@ -219,6 +219,7 @@ type Unequipped<'w, 's> = Query<
         Without<BerthedContainers>,
         // A new ship in a yard has none yet.
         Without<crate::yard_view::YardShip>,
+        Without<crate::construction_view::SiteSource>,
     ),
 >;
 

@@ -6,6 +6,9 @@
 //!
 //! A held ship is no entity: its place is [`BuildSite::position`].  It has no
 //! hit points; ships, drifting things, shots and beams are stopped by its hull.
+//! The same holds for what is still being built: the beams keep a ship in its
+//! dock from the first step on, and the unfinished ship or station is in the
+//! way with the hull it is going to have.
 
 use bevy_ecs::prelude::*;
 use bevy_math::{Quat, Vec3};
@@ -101,14 +104,25 @@ impl BuildSite {
             && self.builder_position == other.builder_position
     }
 
-    /// The held hull, which is in the way of everything.  In the deck bay of a
-    /// building ship it lies inside that ship's own hull and is none.
-    fn hull(&self) -> Option<Obstacle> {
-        let class = self.finished_ship()?;
-        if self.builder.is_ship() {
-            return None;
+    /// The ship in the dock or berth: finished, or still being built.
+    fn docked_ship(&self) -> Option<ShipClassId> {
+        match self.phase {
+            BuildPhase::Building { .. } => self.ship(),
+            _ => self.finished_ship(),
         }
-        let hull = ship_class_by_id(class).self_occlusion_boxes;
+    }
+
+    /// The hull of the product, which is in the way of everything once
+    /// building has begun.  A ship in the deck bay of a building ship lies
+    /// inside that ship's own hull and is none.
+    fn hull(&self) -> Option<Obstacle> {
+        let hull = match (self.product, self.phase) {
+            (BuildProduct::Station(kind), BuildPhase::Building { .. }) => kind.spec().hull,
+            (BuildProduct::Ship(_), _) if !self.builder.is_ship() => {
+                ship_class_by_id(self.docked_ship()?).self_occlusion_boxes
+            }
+            _ => return None,
+        };
         Some(Obstacle {
             position: self.model_origin(),
             rotation: Quat::from_rotation_y(self.yaw),
@@ -121,7 +135,7 @@ impl BuildSite {
     }
 }
 
-/// The hulls of the finished ships held in `sector`.
+/// The hulls of the ships and stations being built or held in `sector`.
 pub(crate) fn held_hulls(world: &World, sector: u32) -> Vec<Obstacle> {
     world
         .get_resource::<Construction>()
@@ -345,7 +359,9 @@ fn yard_hold(
     );
     let emitters = station_emitters(station);
     let near: &[StationEmitter] = match site.phase {
-        BuildPhase::Holding => site.dock().map_or(&[], |dock| dock.projectors),
+        BuildPhase::Building { .. } | BuildPhase::Holding => {
+            site.dock().map_or(&[], |dock| dock.projectors)
+        }
         BuildPhase::Parked { .. } => site.berth().map_or(&[], |berth| berth.projectors),
         _ => &[],
     };
@@ -451,7 +467,7 @@ fn move_towed(world: &mut World, sites: &mut [BuildSite], delta: f32) {
     }
 }
 
-/// The beams on every finished ship of the loaded sector.
+/// The beams on every ship of the loaded sector which is being built or held.
 fn hold_ships(world: &mut World) {
     let Some(sector) = world.get_resource::<TestSector>().map(|sector| sector.id) else {
         return;
@@ -459,7 +475,7 @@ fn hold_ships(world: &mut World) {
     let stations = stations_in(world, sector);
     let sites = world.resource::<Construction>().sites.clone();
     for site in sites.iter().filter(|site| site.sector == sector) {
-        let Some(class) = site.finished_ship() else {
+        let Some(class) = site.docked_ship() else {
             continue;
         };
         let Some(station) = station_of(&stations, site) else {
@@ -475,7 +491,7 @@ fn hold_ships(world: &mut World) {
 pub(crate) fn advance_yard(world: &mut World, delta: f32) {
     let Some(mut sites) = world
         .get_resource::<Construction>()
-        .filter(|c| c.sites.iter().any(|site| site.finished_ship().is_some()))
+        .filter(|c| c.sites.iter().any(|site| site.docked_ship().is_some()))
         .map(|c| c.sites.clone())
     else {
         return;
@@ -756,6 +772,44 @@ mod tests {
             world.resource::<Construction>().sites[0].phase,
             BuildPhase::Towing { berth: 2, leg: 0 }
         );
+    }
+
+    #[test]
+    fn what_is_being_built_is_held_and_in_the_way() {
+        let building = BuildSite {
+            phase: BuildPhase::Building { ticks: 1 },
+            ..holding(0, ShipClassId::Horst)
+        };
+        let station = BuildSite {
+            product: BuildProduct::Station(DockKind::Refinery),
+            slot: 1,
+            position: AT + Vec3::Z * -900.0,
+            ..building
+        };
+        let mut world = yard_world(vec![building, station]);
+        tick(&mut world);
+        // Four beams on the ship in its dock, none on the station.
+        let holds = world.resource::<TractorHolds>().0.len();
+        assert_eq!(holds, 1);
+        let hulls = held_hulls(&world, 0);
+        assert_eq!(hulls.len(), 2);
+        for site in [building, station] {
+            let at = site.position;
+            assert!(
+                hulls_block(&hulls, at - Vec3::Y * 500.0, at + Vec3::Y * 500.0),
+                "{:?} is not in the way",
+                site.product
+            );
+        }
+        // Nothing stands where nothing has been built yet.
+        let collecting = BuildSite {
+            phase: BuildPhase::Collecting,
+            ..building
+        };
+        let mut world = yard_world(vec![collecting]);
+        tick(&mut world);
+        assert!(held_hulls(&world, 0).is_empty());
+        assert!(world.resource::<TractorHolds>().0.is_empty());
     }
 
     #[test]

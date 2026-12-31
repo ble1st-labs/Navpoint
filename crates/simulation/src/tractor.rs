@@ -300,8 +300,8 @@ impl Obstacle {
     }
 }
 
-/// Stationen und Schiffe des Sektors außer `except` und die gehaltenen
-/// fertigen Schiffe der Werft.
+/// Stationen und Schiffe des Sektors außer `except`, die Rohbauten und die
+/// gehaltenen fertigen Schiffe.
 pub fn obstacles(world: &mut World, except: &[Entity]) -> Vec<Obstacle> {
     let mut found = entity_obstacles(world, except);
     if let Some(sector) = world.get_resource::<TestSector>().map(|sector| sector.id) {

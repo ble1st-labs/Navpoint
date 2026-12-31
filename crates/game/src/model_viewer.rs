@@ -1282,7 +1282,8 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
                 if let Some(root) = state.root
                     && buildable(state)
                 {
-                    crate::build_anim::toggle_build(world, root);
+                    let ship = state.selected_ship().is_some();
+                    crate::build_anim::toggle_build(world, root, ship);
                 }
                 Ok(())
             }
