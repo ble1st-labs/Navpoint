@@ -334,6 +334,8 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
         connection.execute_batch(crate::gas::CREATE_TABLES)?;
         connection.execute_batch(crate::inactive::CREATE_DELIVERY_TABLES)?;
         connection.execute_batch(crate::moorings::CREATE_TABLE)?;
+        connection.execute_batch(crate::fleet_orders::CREATE_TABLES)?;
+        connection.execute_batch(crate::shields::CREATE_TABLES)?;
         connection.execute_batch(crate::installations::CREATE_TABLE)?;
         connection.execute_batch(crate::installations::CREATE_GRIEVANCE_TABLE)?;
         connection.execute_batch(crate::combat::CREATE_TABLES)?;
@@ -454,6 +456,8 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
     .chain(crate::flights::TABLES)
     .chain(crate::combat::TABLES.iter().copied())
     .chain(crate::ordnance::TABLES.iter().copied())
+    .chain(crate::fleet_orders::TABLES)
+    .chain(crate::shields::TABLES)
     {
         let used = connection.query_row(
             &format!("SELECT EXISTS(SELECT 1 FROM {table})"),

@@ -4,6 +4,7 @@ use bevy_ecs::prelude::*;
 use std::collections::VecDeque;
 
 use crate::cargo::{CargoError, CargoTransferDirection, CargoTransferReceipt, transfer_cargo};
+use crate::commands_fleet::{FleetAction, FleetError};
 use crate::construction::{
     BuildProduct, ConstructionError, MaterialSource, cancel_build, deliver_material, order_build,
 };
@@ -183,6 +184,11 @@ pub enum SimulationCommand {
         ship: Entity,
         partner: Entity,
     },
+    /// Orders for an NPC or a moored ship, see [`crate::commands_fleet`].
+    Fleet {
+        ship: Entity,
+        action: FleetAction,
+    },
 }
 
 impl SimulationCommand {
@@ -261,6 +267,7 @@ pub enum CommandError {
     Coupling(CouplingError),
     Construction(ConstructionError),
     ShipChange(ShipChangeError),
+    Fleet(FleetError),
 }
 
 impl From<CargoError> for CommandError {
@@ -311,6 +318,12 @@ impl From<ConstructionError> for CommandError {
     }
 }
 
+impl From<FleetError> for CommandError {
+    fn from(error: FleetError) -> Self {
+        Self::Fleet(error)
+    }
+}
+
 impl From<EscapePodError> for CommandError {
     fn from(error: EscapePodError) -> Self {
         Self::EscapePod(error)
@@ -352,6 +365,7 @@ pub enum CommandSuccess {
     BuildCancelled,
     /// The ship the player flies now.
     ShipChanged(Entity),
+    FleetOrdered,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -811,6 +825,11 @@ pub fn execute_command(
         SimulationCommand::BoardShip { ship, partner } => board(world, ship, partner)
             .map(|()| CommandSuccess::ShipChanged(partner))
             .map_err(CommandError::from),
+        SimulationCommand::Fleet { ship, action } => {
+            crate::commands_fleet::execute(world, ship, action)
+                .map(|()| CommandSuccess::FleetOrdered)
+                .map_err(CommandError::from)
+        }
     }
 }
 

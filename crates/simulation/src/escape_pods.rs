@@ -276,6 +276,14 @@ pub(crate) fn command_involves_ejected(world: &World, command: crate::Simulation
             check(partner);
         }
         crate::SimulationCommand::Uncouple { ship } => check(ship),
+        crate::SimulationCommand::Fleet { ship, action } => {
+            check(ship);
+            if let crate::FleetAction::Order { order, .. } = action
+                && let Some(crate::TargetRequest::Ship(target)) = order.target()
+            {
+                check(target);
+            }
+        }
     }
     ejected
 }

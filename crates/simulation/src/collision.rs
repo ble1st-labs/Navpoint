@@ -278,7 +278,9 @@ fn detour(
 /// Where an NPC wants to go, to choose its way around a station.
 fn goal_of(world: &World, npc: Entity, position: Vec3, velocity: Vec3) -> Vec3 {
     // Traders and miners steer by their velocity, the others by waypoints.
-    let by_velocity = world.get::<NpcTrader>(npc).is_some() || world.get::<NpcMiner>(npc).is_some();
+    let by_velocity = world.get::<NpcTrader>(npc).is_some()
+        || world.get::<NpcMiner>(npc).is_some()
+        || crate::commands_fleet::under_orders(world, npc);
     match world.get::<NpcShip>(npc) {
         Some(ship) if !by_velocity => ship.waypoints[ship.target_index],
         _ => position + velocity * 5.0,

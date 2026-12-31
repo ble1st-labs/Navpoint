@@ -498,8 +498,7 @@ pub(crate) fn step_delivery(
         return;
     };
     let place = delivery_place(&station);
-    // Outside the resident sector `bounds` are those of another one, which may
-    // not reach the station.
+    // A station may stand where the bounds have not grown to yet.
     let bounds = bounds.max(place.abs());
     if !step_miner_kinematics(
         avoid,

@@ -113,10 +113,11 @@ fn every_class_is_saved_and_loaded() {
             world.get::<ShipState>(player).unwrap().hull,
             "{name}"
         );
-        // The shield is not saved (docs/persistence.md): it comes back full.
-        let shield = loaded.get::<ShieldState>(restored).expect("shield");
-        assert_eq!(shield.current, shield.max, "{name}");
-        assert_eq!(shield.max, world.get::<ShieldState>(player).unwrap().max);
+        assert_eq!(
+            loaded.get::<ShieldState>(restored),
+            world.get::<ShieldState>(player),
+            "{name}"
+        );
         assert_eq!(
             loaded.get::<CargoHold>(restored),
             world.get::<CargoHold>(player),

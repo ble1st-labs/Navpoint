@@ -12,16 +12,16 @@ use navpoint_persistence::{
 use navpoint_simulation::{
     ActiveSector, Activity, Aim, Asteroid, Attackers, CargoHold, CombatEffects, CombatEvents,
     CommandQueue, CommandResults, Construction, ControlInput, DockedTo, EnergyState,
-    EscapePodDrift, EscapePodEjected, FreightContainer, FreightLink, Freighter, GameStockMode,
-    HOME_SECTOR, Haulers, Heading, HitRandom, Industry, Installation, MainDriveOff, MiningBeams,
-    ModuleInventory, Moored, NpcMiner, NpcShip, NpcTrader, OrderBook, OrdnanceRef, OrdnanceStore,
-    PlayerShip, Position, ProjectileCounter, SectorBounds, SectorGeneration, SectorRegistry,
-    SectorStore, ShieldState, ShipControlInput, ShipState, SimulationConfig, SimulationEvents,
-    Station, StationBufferCapacity, StationDefense, StationHull, StationInventory,
-    StationModuleInventory, StationTrade, SustainedBeams, TerminalStocks, TestSector,
-    ThrusterState, TurretMode, Velocity, apply_installation_state, ensure_installations,
-    installation_states, resident_ordnance, spawn_home_fleet, spawn_installation, spawn_ordnance,
-    stations_in, sync_moorings,
+    EscapePodDrift, EscapePodEjected, FleetCounter, FreightContainer, FreightLink, Freighter,
+    GameStockMode, HOME_SECTOR, Haulers, Heading, HitRandom, Industry, Installation, MainDriveOff,
+    MiningBeams, ModuleInventory, Moored, NpcMiner, NpcShip, NpcTrader, OrderBook, OrdnanceRef,
+    OrdnanceStore, PlayerShip, Position, ProjectileCounter, SectorBounds, SectorGeneration,
+    SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipOrders, ShipState,
+    SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
+    StationHull, StationInventory, StationModuleInventory, StationTrade, SustainedBeams,
+    TerminalStocks, TestSector, ThrusterState, TurretMode, Velocity, apply_installation_state,
+    ensure_installations, installation_states, resident_ordnance, spawn_home_fleet,
+    spawn_installation, spawn_ordnance, stations_in, sync_moorings,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -511,6 +511,9 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         if let Some(c) = loaded.get::<Freighter>(old) {
             live.entity_mut(new).insert(*c);
         }
+        if let Some(c) = loaded.get::<ShipOrders>(old) {
+            live.entity_mut(new).insert(c.clone());
+        }
         remap.insert(old, new);
         new
     };
@@ -602,6 +605,14 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
             .unwrap_or_default(),
     );
 
+    // Orders name their targets by these numbers, not by entities.
+    match loaded.get_resource::<FleetCounter>() {
+        Some(counter) => live.insert_resource(*counter),
+        None => {
+            live.remove_resource::<FleetCounter>();
+        }
+    }
+
     let sector_id = loaded_sector.id;
     live.insert_resource(TestSector {
         id: sector_id,
@@ -684,6 +695,40 @@ mod tests {
         spawn_game_sector(&mut live);
         let err = load_game_from(&mut live, dir.path()).expect_err("must fail without save");
         assert!(err.contains("kein Spielstand vorhanden"), "got: {err}");
+    }
+
+    #[test]
+    fn game_save_and_reload_keeps_orders_and_worn_shields() {
+        use navpoint_simulation::{
+            FleetOrder, OrderMode, issue_order, spawn_stationary_target_npc,
+        };
+
+        let dir = tempfile::tempdir().expect("tempdir");
+        let mut live = World::new();
+        spawn_game_sector(&mut live);
+        let at = Vec3::new(300.0, 100.0, -300.0);
+        let ship =
+            spawn_stationary_target_npc(&mut live, &navpoint_simulation::STANDARD_SHIP_CLASS, at);
+        issue_order(&mut live, ship, FleetOrder::Wait, OrderMode::Replace).expect("order");
+        let worn = {
+            let mut shield = live.get_mut::<ShieldState>(ship).expect("shield");
+            shield.current = shield.max * 0.5;
+            *shield
+        };
+        let orders = live.get::<ShipOrders>(ship).expect("orders").clone();
+        let counter = *live.resource::<FleetCounter>();
+
+        save_game_to(&mut live, dir.path()).expect("save game");
+        live.remove_resource::<FleetCounter>();
+        load_game_from(&mut live, dir.path()).expect("load game");
+
+        assert_eq!(live.resource::<FleetCounter>(), &counter);
+        let found = live
+            .query::<(&ShipOrders, &ShieldState)>()
+            .iter(&live)
+            .map(|(orders, shield)| (orders.clone(), *shield))
+            .collect::<Vec<_>>();
+        assert_eq!(found, [(orders, worn)]);
     }
 
     #[test]

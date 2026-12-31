@@ -731,6 +731,8 @@ pub(crate) fn restore_inactive_sectors(
                 None => None,
             };
             npcs.push(StoredNpc {
+                // Restored by `fleet_orders`.
+                fleet: None,
                 position: npc.position.get(),
                 velocity: npc.velocity.get(),
                 heading: Heading::new(npc.yaw.get(), npc.pitch.get()),

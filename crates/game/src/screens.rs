@@ -704,4 +704,53 @@ mod tests {
         }
         assert!(hulls(&world).iter().all(|&(_, hull, max)| hull == max));
     }
+
+    /// Ships waiting for a berth stand clear of the straight ways and the
+    /// idle places of the freighters between the stations of the home sector.
+    #[test]
+    fn holding_places_of_the_home_sector_are_off_the_freighter_ways() {
+        use navpoint_simulation::{HOME_FREIGHTERS, haul_plan, holding_points, spawn_installation};
+
+        let mut world = World::new();
+        let places = station_places();
+        for &(kind, at) in &places {
+            spawn_installation(&mut world, kind, HOME_SECTOR, at, 0.0);
+        }
+        let holding = places
+            .iter()
+            .flat_map(|&(kind, position)| {
+                let station = navpoint_simulation::StationRef {
+                    sector: HOME_SECTOR,
+                    position,
+                };
+                holding_points(&mut world, station)
+                    .expect("station")
+                    .map(|point| (kind, point))
+            })
+            .collect::<Vec<_>>();
+        let frames = stations_in(&mut world, HOME_SECTOR);
+        let mut closest = f32::INFINITY;
+        for class in HOME_FREIGHTERS {
+            let size = navpoint_simulation::native_size(class);
+            let waits = frames
+                .iter()
+                .filter(|frame| frame.kind.spec().terminal.is_some())
+                .filter_map(|frame| Some(frame.world(haul_plan(frame.kind, class, size)?.far)))
+                .collect::<Vec<_>>();
+            for (index, &start) in waits.iter().enumerate() {
+                for &end in &waits[index + 1..] {
+                    let along = end - start;
+                    for &(_, point) in &holding {
+                        let t =
+                            ((point - start).dot(along) / along.length_squared()).clamp(0.0, 1.0);
+                        closest = closest.min(point.distance(start + along * t));
+                    }
+                }
+            }
+        }
+        assert!(
+            closest > 60.0,
+            "a waiting ship is {closest} from a freighter way"
+        );
+    }
 }

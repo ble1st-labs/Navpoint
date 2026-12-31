@@ -67,6 +67,11 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "cargo_stacks",
         "cargo_holds",
         "energy_states",
+        "fleet_state",
+        "ship_fleet_orders",
+        "inactive_fleet_orders",
+        "ship_shields",
+        "inactive_ship_shields",
         "command_queue",
         "rng_streams",
         "legacy_id_mappings",
@@ -194,6 +199,8 @@ pub(super) fn write_snapshot(
     }
     snapshot.combat.write(connection)?;
     snapshot.ordnance.write(connection)?;
+    snapshot.fleet.write(connection)?;
+    snapshot.shields.write(connection)?;
     crate::revision::write(connection, snapshot.rules_revision)?;
     write_commands(connection, snapshot)?;
     write_legacy_mappings(connection, snapshot)?;
@@ -876,6 +883,15 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
             }
             CommandState::Uncouple { ship_id } => {
                 columns.ship = Some(ship_id.clone());
+            }
+            CommandState::Fleet {
+                ship_id,
+                action,
+                target_id,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = Some(action.clone());
+                columns.target = target_id.clone();
             }
             CommandState::OrderBuild {
                 ship_id,

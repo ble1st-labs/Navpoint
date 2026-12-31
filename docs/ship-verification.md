@@ -130,7 +130,7 @@ Die Tests:
 - **Überschneidung:** Statisch für alle Liegeplätze aller Stationen, Rumpfboxen samt Containern gegen die Kollisionsboxen der Station (nicht gegen das gerenderte Mesh). Die Buchten des Amboss liegen in einer groben Box.
 - ⁵ Für diese Schiffe gilt am Amboss nur: ein Anflug geflogen, Außenmaße passen in die Deckbucht. Eine Überschneidung mit dem Amboss-Modell ist nicht geprüft. Alle übrigen Stationen sind geprüft.
 - **Fahrwerk:** Der Test prüft Zahl der Beine am Modell. Das Aus- und Einfahren prüfen die vorhandenen Tests am Lotsen, nicht je Schiff.
-- **Speichern und Laden:** Klasse, Module, Ausrüstung, Rumpf, Fracht und Container. Schilde werden absichtlich nicht gespeichert.
+- **Speichern und Laden:** Klasse, Module, Ausrüstung, Rumpf, Fracht und Container. Der Schildstand wird mitgespeichert ([persistence.md](persistence.md) §3.16).
 - **Modell in der App:** Modell, Fassungen, Container, Kapseln, Klappen, Beine, Düsen, Schildblase, Projektoren und Hangartore, für das per Code gesetzte Spielerschiff, für einen Klassenwechsel und für `spawn_ship_with_class`. Die GLB-Szenen werden in diesem Test nicht dekodiert; dafür steht das gerenderte Bild.
 
 ## Gefundene und behobene Fehler

@@ -1,6 +1,6 @@
 # Befehle, Abläufe und geplante Schritte
 
-Stand: 31.12.2026. **Plan, noch nicht umgesetzt**, soweit nicht anders vermerkt. Reihenfolge und Fortschritt stehen in [STATUS.md](../STATUS.md), Aufträge und Frachter im [Handelskonzept](trade-concept.md) §5.8 bis §5.10 und §8.
+Stand: 31.12.2026. **Plan**; was davon umgesetzt ist, steht in §6. Reihenfolge und Fortschritt stehen in [STATUS.md](../STATUS.md), Aufträge und Frachter im [Handelskonzept](trade-concept.md) §5.8 bis §5.10 und §8.
 
 ## 1. Regeln für alle Befehle
 
@@ -17,7 +17,7 @@ Jeder Befehl ist eine Folge aus: fliegen, durchs Tor springen, anfliegen, halten
 
 ## 3. Leitstelle
 
-Jede Station bekommt eine Leitstelle mit **zentralem Anflugpunkt**. NPCs fliegen ihn an und bekommen dort einen Liegeplatz oder einen Halteplatz am Frachtterminal; ist alles belegt, warten sie. Kein NPC steuert mehr die Stationsmitte an. Frachter belegen nie einen Liegeplatz.
+Jede Station hat eine Leitstelle mit **zentralem Anflugpunkt** vor der Hülle. NPCs unter Befehl fliegen ihn an und bekommen dort einen Liegeplatz; ist alles belegt, warten sie auf einem der acht Halteplätze darüber. Die Halteplätze liegen bewusst nicht am Frachtterminal hinter der Station: Dort halten, warten und wenden die Frachter, die ihre eigenen Plätze haben und nie einen Liegeplatz belegen. Kein befehligtes Schiff steuert die Stationsmitte an; Händler ohne Befehl tun das noch.
 
 ## 4. Befehle
 
@@ -46,18 +46,36 @@ Jede Station bekommt eine Leitstelle mit **zentralem Anflugpunkt**. NPCs fliegen
 | Verteidigen | schießt zurück und führt den Auftrag weiter | Frachter |
 | Aggressiv | verfolgt innerhalb einer Leine | Patrouille, Bewacher |
 
-Rangfolge: **Überleben** (bei wenig Hülle zurückziehen) vor **Reaktion** vor **Auftrag**. Ein unterbrochener Auftrag wird danach fortgesetzt. Werte für Leine, Rückzugsschwelle und Reichweiten legt der Kampfschritt fest.
+Rangfolge: **Überleben** (bei wenig Hülle zurückziehen) vor **Reaktion** vor **Auftrag**. Ein unterbrochener Auftrag wird danach fortgesetzt. Ohne gewählte Haltung gilt die des Befehls: Patrouille, Bewachen und Eskortieren aggressiv, sonst Schürfer und Gassammler friedlich, alle anderen verteidigen.
+
+Feind ist, wer das Schiff oder seinen Schützling kürzlich getroffen hat, wer als `Hostile` markiert in Reichweite ist und, für Wachen und Patrouillen der NPCs, wen eine Station des Sektors als Angreifer führt. Gekämpft wird nur im geladenen Sektor.
+
+| Wert (`combat_orders.rs`) | |
+|---|---:|
+| Markierte Feinde bemerken | 400 |
+| Leine Patrouille (von der Route) | 400 |
+| Leine Bewachen / Eskorte (vom Schützling) | 300 / 250 |
+| Leine sonst (vom Ausgangspunkt) | 500 |
+| Rückzug unter Hüllenanteil | 30 % |
+| Kampfabstand | 60 % der größten Waffenreichweite, 80 bis 300 |
+
+## 5a. Stand der Umsetzung der Befehle
+
+- Umgesetzt in der Simulation: Fliege nach, Docke an, Warten, Patrouille, Bewachen, Eskortieren, Angreifen, Flucht; Warteschlange bis 16 Befehle (ersetzen, anhängen, dazwischenschieben), Haltung wählen, abrufen.
+- Befehlbar sind NPC-Schiffe und eigene geparkte Schiffe, nicht das gesteuerte Schiff und keine Frachter.
+- Alles wird samt Fortschritt gespeichert ([persistence.md](persistence.md) §3.15).
+- Keine Bedienung und Darstellung im Spiel.
 
 ## 6. Geplante Schritte
 
 | Nr. | Schritt | Fertig, wenn |
 |---|---|---|
 | 0 | Auftragsbrett und Frachter (umgesetzt) | jede Frachtergröße tauscht an jedem Terminal; die Wirtschaft läuft über mehrere Stunden ohne Stillstand |
-| 1 | Flüge in nicht geladenen Sektoren | Händler, Patrouillen, Schürfer, Frachter und Kapseln kommen in ihrem Sektor an |
+| 1 | Flüge in nicht geladenen Sektoren (umgesetzt) | Händler, Patrouillen, Schürfer, Gassammler, Frachter und befehligte Schiffe kommen in ihrem Sektor an; NPC-Kapseln gibt es dort nicht |
 | 2 | Handel beim Andocken | Lageranzeige und eigene Frachtaufträge (§7) |
-| 3 | Befehle 1: Grundlagen | Leitstelle, Fliege nach, Docke an, Warten, Befehle an eigene Schiffe |
+| 3 | Befehle 1: Grundlagen (Regeln umgesetzt, ohne Bedienung) | Leitstelle, Fliege nach, Docke an, Warten, Befehle an eigene Schiffe |
 | 4 | Befehle 2: Wirtschaft | Frachtfahrt, Handel, Schürfen laufen über das Befehlssystem |
-| 5 | Befehle 3: Kampf | Haltungen, Patrouille, Bewachen, Eskortieren, Angreifen, Flucht |
+| 5 | Befehle 3: Kampf (Regeln umgesetzt, ohne Bedienung) | Haltungen, Patrouille, Bewachen, Eskortieren, Angreifen, Flucht |
 | 6 | Befehle 4: Arbeit | Bauen mit Lieferaufträgen, Minen legen, Bergen |
 | 7 | Befehle 5: Gas (Regeln umgesetzt, ohne Darstellung) | Gaswolken im Sektor, Gassammler liefern statt des festen Zuflusses |
 

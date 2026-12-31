@@ -91,7 +91,11 @@ pub struct Attacker {
 
 /// `victim` was hit by `attacker`.  Only player ships take note.
 pub fn record_attack(world: &mut World, victim: Entity, attacker: Entity) {
-    if victim == attacker || world.get::<PlayerShip>(victim).is_none() {
+    // Remembered for the pilot, for ships under orders and for stations they guard.
+    let remembered = world.get::<PlayerShip>(victim).is_some()
+        || world.get::<crate::ShipOrders>(victim).is_some()
+        || world.get::<crate::Station>(victim).is_some();
+    if victim == attacker || !remembered {
         return;
     }
     let mut attackers = world.get::<Attackers>(victim).cloned().unwrap_or_default();

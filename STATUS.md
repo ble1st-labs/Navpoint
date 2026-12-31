@@ -4,9 +4,7 @@ Stand: 31.12.2026. Diese Datei wird nach jedem abgeschlossenen Schritt nachgefü
 
 ## In Arbeit
 
-| Schritt | Inhalt |
-|---|---|
-| Befehle: Grundlagen und Kampf (parallel, eigene Projektkopie) | Schritte 3 und 5 der Warteschlange: Leitstelle, Fliege nach, Docke an, Warten, Haltungen, Patrouille, Bewachen, Angreifen, Flucht. |
+Nichts.
 
 ## Warteschlange
 
@@ -14,19 +12,16 @@ Abläufe, Befehle und was je Schritt fertig sein muss: [docs/orders.md](docs/ord
 
 | Nr. | Schritt | Inhalt |
 |---|---|---|
-| 1 | Flüge in nicht geladenen Sektoren | NPC-Bewegung wird dort auf die Grenzen des geladenen Sektors beschnitten. Auf die eigenen Grenzen umstellen und testen. |
 | 2 | Handel beim Andocken | Lageranzeige, Auftragsbrett, eigene Frachtaufträge des Spielers. |
-| 3 | Befehle 1: Grundlagen | Leitstelle mit zentralem Anflugpunkt je Station; Fliege nach, Docke an, Warten. |
 | 4 | Befehle 2: Wirtschaft | Frachtfahrt, Handel, Schürfen. |
-| 5 | Befehle 3: Kampf | Haltungen Friedlich, Verteidigen, Aggressiv; Patrouille, Bewachen, Eskortieren, Angreifen, Flucht. |
 | 6 | Befehle 4: Arbeit | Bauen (Baustellen stellen Lieferaufträge), Minen legen, Bergen. |
-| 7 | Befehle 5: Gas | Gas sammeln; dafür braucht es zuerst Gaswolken. |
+| 7 | Befehle 5: Gas | Gas sammeln als Befehl; Gaswolken und NPC-Sammler gibt es schon. |
 
 Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und Befehle werden samt Fortschritt im Spielstand gespeichert und laufen nach dem Laden unverändert weiter.
 
 ## Später (beauftragt, zurückgestellt)
 
-- Bedienung und Darstellung der neuen Befehle und des Gassammelns im Spiel (Tasten, Touch, Anzeige der Gaswolken). Zuerst entstehen nur Regeln und Speicherung in der Simulation.
+- Bedienung und Darstellung der neuen Befehle und des Gassammelns im Spiel (Tasten, Touch, Anzeige der Gaswolken). Bisher gibt es nur Regeln und Speicherung in der Simulation; im Spiel kann niemand einen Befehl geben.
 
 ## Später (noch nicht beauftragt)
 
@@ -36,6 +31,9 @@ Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und B
 
 ## Erledigt seit den Waffen (30./31.12.)
 
+- Befehle 1 (Leitstelle, Fliege nach, Docke an, Warten) und Befehle 3 (Haltungen, Patrouille, Bewachen, Eskortieren, Angreifen, Flucht) in der Simulation, samt Speicherung ([docs/orders.md](docs/orders.md) §5a)
+- Flüge in nicht geladenen Sektoren rechnen mit den Grenzen ihres Sektors
+- Schilde werden gespeichert
 - Auftragsbrett und sichtbare Frachter aller Größen mit Containertausch am Frachtterminal (NPC-Händler noch nicht als Frachter)
 - Gas sammeln: Gaswolken und NPC-Sammler in der Simulation (Darstellung und Bedienung zurückgestellt)
 - Wechselbare Reaktoren, höhere Hüllen, Stationstürme mit eigener Energie
@@ -50,6 +48,8 @@ Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und B
 ## Offen und ungeprüft
 
 - **NPC-Händler** steuern noch die alten Prototyp-Stationen; als Frachter brauchen sie eine Station mit Frachtterminal in einem zweiten Sektor (Entscheidung zur Welt).
+- **NPC-Kapseln** verschwinden beim Sektorwechsel; sie werden nicht mit dem Sektor verpackt.
+- **Händler ohne Befehl** steuern weiter die Stationsmitte an, nicht den Anflugpunkt der Leitstelle.
 - **Frachter** geben einen Containertausch nach 3 Minuten auf, wenn ein Schiff im Weg steht.
 - **Im Spiel von Hand erprobt** ist von den neuen Schritten noch nichts; belegt sind sie durch Tests und einzelne Bildschirmfotos.
 - **Android:** seit diesen Änderungen kein APK gebaut und nichts auf dem Gerät geprüft.

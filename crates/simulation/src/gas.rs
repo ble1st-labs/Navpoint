@@ -16,14 +16,15 @@ use std::collections::{HashMap, VecDeque};
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
+use crate::installation::sector_bounds_of;
 use crate::{
     AMBER_SECTOR, Activity, CargoHold, DELIVERY_RADIUS, DockKind, DockedTo, EscapePodEjected,
     FIXED_DELTA_SECONDS, GameStockMode, HOME_SECTOR, Heading, INDUSTRY_TICKS_PER_SECOND,
     MiningBeams, MiningPhase, NpcMiner, NpcShip, PlayerShip, Position, ShipClassDefinition,
     ShipClassId, ShipState, StationFrame, StoredNpc, TerminalStocks, TestSector, Velocity,
     cargo_aboard, delivery_place, delivery_station, good_class, heading_along,
-    initialize_ship_runtime, register_npc_entity, sector_bounds_half_extents, ship_class_by_id,
-    step_miner_kinematics, stock_rule, stow_cargo,
+    initialize_ship_runtime, register_npc_entity, ship_class_by_id, step_miner_kinematics,
+    stock_rule, stow_cargo,
 };
 
 /// The good a cloud gives.
@@ -428,7 +429,7 @@ fn step_collector(
         .copied()
         .filter(|cloud| cloud.sector == sector);
     // The bounds of the sector it is in, not of the loaded one.
-    let bounds = sector_bounds_half_extents(sector);
+    let bounds = sector_bounds_of(world, sector);
     match miner.phase {
         MiningPhase::Mining if cloud.is_some_and(|cloud| cloud.holds(*pos)) => {
             *vel = Vec3::ZERO;
@@ -470,7 +471,7 @@ fn step_collector(
                 DELIVERY_RADIUS,
                 speed,
                 dt,
-                bounds.max(place.abs()),
+                bounds,
             ) {
                 hand_over(world, sector, kind, cargo);
                 match neediest(world, sector).0 {
@@ -496,7 +497,7 @@ fn step_collector(
                 cloud.radius * 0.5,
                 speed,
                 dt,
-                bounds.max(cloud.position.abs()),
+                bounds,
             ) {
                 *vel = Vec3::ZERO;
                 miner.phase = MiningPhase::Mining;

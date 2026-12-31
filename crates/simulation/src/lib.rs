@@ -3,7 +3,9 @@ mod beams;
 pub mod build_costs;
 pub mod cargo;
 pub mod collision;
+mod combat_orders;
 pub mod commands;
+pub mod commands_fleet;
 pub mod construction;
 mod container_rig_data;
 pub mod containers;
@@ -49,6 +51,7 @@ pub mod station_recipes;
 pub mod station_turrets;
 pub mod terminal;
 pub mod tractor;
+mod traffic_control;
 pub mod turrets;
 pub mod weapon_catalog;
 pub mod weapon_geometry;
@@ -60,7 +63,12 @@ pub use beams::{BEAM_PULSE_TICKS, SustainedBeam, SustainedBeams};
 pub use build_costs::*;
 pub use cargo::*;
 pub use collision::hull_spheres;
+pub use combat_orders::{
+    DETECTION_RANGE, ENGAGE_LEASH, ESCORT_LEASH, GUARD_LEASH, PATROL_LEASH, REFUGE_RADIUS,
+    RETREAT_HULL, STANDOFF_FACTOR, STANDOFF_LIMITS,
+};
 pub use commands::*;
+pub use commands_fleet::*;
 pub use construction::*;
 pub use containers::*;
 pub use coupling::{
@@ -110,6 +118,7 @@ pub use station_recipes::*;
 pub use station_turrets::*;
 pub use terminal::*;
 pub use tractor::*;
+pub use traffic_control::{HOLDING_SLOTS, StationRef, control_point, holding_points, station_ref};
 pub use turrets::*;
 pub use weapon_catalog::*;
 pub use weapon_geometry::*;
@@ -856,6 +865,10 @@ pub fn step(world: &mut World) {
     // too, so their pod drift is integrated exactly once in phase 8. Then 5.
     // target validation/rotation and a stable volley for every modular ship.
     for ship in &flight_ships {
+        // Moored ships under orders are flown by `commands_fleet` in phase 8.
+        if *ship != sector.player && commands_fleet::under_orders(world, *ship) {
+            continue;
+        }
         let input = control_input_for(world, sector.player, *ship, legacy_input);
         update_player(world, *ship, config, input, bounds);
     }
@@ -905,6 +918,7 @@ pub fn step(world: &mut World) {
         update_escape_pods(world, config, bounds, &[sector.player]);
     }
     advance_npc_traders_and_inactive_sectors(world, config, bounds);
+    commands_fleet::advance_fleet(world, config);
     resolve_asteroid_collisions(world, bounds);
     collision::resolve_ship_collisions(world, &registry.npcs);
     collision::resolve_station_collisions(world, config);
@@ -1125,6 +1139,7 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
             || world.get::<Coupling>(entity).is_some()
             || world.get::<NpcTrader>(entity).is_some()
             || world.get::<NpcMiner>(entity).is_some()
+            || commands_fleet::under_orders(world, entity)
             || world
                 .get::<NpcRandomNav>(entity)
                 .is_some_and(|nav| nav.pending_jump_target.is_some())

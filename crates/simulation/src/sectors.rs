@@ -282,6 +282,8 @@ pub struct StoredNpc {
     pub containers: Vec<FreightContainer>,
     pub energy: EnergyState,
     pub control_input: Option<ShipControlInput>,
+    /// Orders, see [`crate::commands_fleet`].
+    pub fleet: Option<Box<crate::ShipOrders>>,
 }
 
 impl StoredNpc {
@@ -482,7 +484,7 @@ fn pack_station(world: &World, entity: Entity) -> Option<StoredStation> {
 }
 
 /// Pack a single live NPC entity into a [`StoredNpc`].
-fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
+pub(crate) fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
     if world.get::<EscapePodEjected>(entity).is_some() {
         return None;
     }
@@ -518,6 +520,10 @@ fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
         containers,
         energy: world.get::<EnergyState>(entity)?.clone(),
         control_input: world.get::<ShipControlInput>(entity).copied(),
+        fleet: world
+            .get::<crate::ShipOrders>(entity)
+            .cloned()
+            .map(Box::new),
     })
 }
 
@@ -547,7 +553,7 @@ fn spawn_stored_station(world: &mut World, stored: StoredStation) -> Entity {
 }
 
 /// Spawn a [`StoredNpc`] into the active world and register it.
-fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
+pub(crate) fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
     let entity = world
         .spawn((
             Position(stored.position),
@@ -575,6 +581,9 @@ fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
     }
     if let Some(input) = stored.control_input {
         world.entity_mut(entity).insert(input);
+    }
+    if let Some(orders) = stored.fleet {
+        world.entity_mut(entity).insert(*orders);
     }
     for mut container in stored.containers {
         container.link = FreightLink::Mounted(entity);
@@ -663,7 +672,7 @@ fn new_stored_sector(world: &mut World, id: u32, game_stock: bool) -> StoredSect
 }
 
 /// Store `npc` in the inactive sector `target`, creating it if it is new.
-fn deposit_npc(world: &mut World, target: u32, game_stock: bool, mut npc: StoredNpc) {
+pub(crate) fn deposit_npc(world: &mut World, target: u32, game_stock: bool, mut npc: StoredNpc) {
     for container in &mut npc.containers {
         container.sector = target;
     }
@@ -819,6 +828,8 @@ pub fn load_sector(world: &mut World, id: u32) {
     if let Some(old) = world.get_resource::<TestSector>().map(|sector| sector.id) {
         crate::haulers::settle_haulers(world, old);
     }
+    // Orders name their targets by entities of the sector they leave.
+    crate::combat_orders::cease_all(world);
     archive_current_sector(world);
     despawn_sector_content(world);
     let player = world
@@ -919,7 +930,7 @@ pub fn spawn_gates_for_sector(world: &mut World, id: u32) -> Vec<Entity> {
         .collect()
 }
 
-fn arrival_position_for_sector(target: u32, from: u32) -> Vec3 {
+pub(crate) fn arrival_position_for_sector(target: u32, from: u32) -> Vec3 {
     gate_specs(target)
         .iter()
         .filter(|spec| spec.target_sector == from)
@@ -1101,6 +1112,7 @@ fn step_miner_for_jump(
         .copied()
         .filter(|npc| {
             world.get::<NpcMiner>(*npc).is_some()
+                && !crate::commands_fleet::under_orders(world, *npc)
                 && world.get::<EscapePodEjected>(*npc).is_none()
                 && world.get::<crate::Coupling>(*npc).is_none()
         })
@@ -1399,6 +1411,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
         .copied()
         .filter(|npc| {
             world.get::<NpcTrader>(*npc).is_some()
+                && !crate::commands_fleet::under_orders(world, *npc)
                 && world.get::<EscapePodEjected>(*npc).is_none()
                 && world.get::<crate::Coupling>(*npc).is_none()
         })
@@ -1646,6 +1659,10 @@ pub fn advance_npc_traders_and_inactive_sectors(
         else {
             continue;
         };
+        // Its own bounds, as it gets them when loaded, not those of the
+        // loaded sector.
+        let resident_bounds = bounds;
+        let bounds = crate::installation::sector_bounds_of(world, sector_id);
         stored.tick += 1;
 
         // Advance station energy & modules (production/repair) off-screen.
@@ -1657,6 +1674,15 @@ pub fn advance_npc_traders_and_inactive_sectors(
         let mut remaining_npcs = Vec::with_capacity(stored.npcs.len());
         let mut departed = Vec::new();
         for (place, mut npc) in stored.npcs.drain(..).enumerate() {
+            // Ships under orders are flown by `commands_fleet`.
+            if npc
+                .fleet
+                .as_deref()
+                .is_some_and(crate::ShipOrders::controls)
+            {
+                remaining_npcs.push(npc);
+                continue;
+            }
             if let Some(mut trader) = npc.trader {
                 let outcome = match trader.phase {
                     NpcTradePhase::GoToBuyStation if sector_id == trader.home_sector => {
@@ -2060,7 +2086,12 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         let arrival = arrival_position_for_sector(target_sector, sector_id);
                         nav.pending_jump_target = None;
                         nav.hops_until_jump = 1 + ((nav.next_u64() & 1) as u8);
-                        let next_wp = nav.next_point(bounds);
+                        let there = if target_sector == active_id {
+                            resident_bounds
+                        } else {
+                            crate::installation::sector_bounds_of(world, target_sector)
+                        };
+                        let next_wp = nav.next_point(there);
                         npc.npc.waypoints[npc.npc.target_index] = next_wp;
                         npc.position = arrival;
                         npc.velocity = Vec3::ZERO;
@@ -2217,7 +2248,9 @@ fn step_roamers_for_jump(
         .iter()
         .copied()
         .filter_map(|npc| {
-            if world.get::<EscapePodEjected>(npc).is_some() {
+            if world.get::<EscapePodEjected>(npc).is_some()
+                || crate::commands_fleet::under_orders(world, npc)
+            {
                 return None;
             }
             let nav = world.get::<crate::NpcRandomNav>(npc).copied()?;
@@ -2263,7 +2296,8 @@ fn step_roamers_for_jump(
             let arrival = arrival_position_for_sector(target_sector, sector.id);
             nav.pending_jump_target = None;
             nav.hops_until_jump = 1 + ((nav.next_u64() & 1) as u8);
-            packed.npc.waypoints[packed.npc.target_index] = nav.next_point(bounds);
+            let there = crate::installation::sector_bounds_of(world, target_sector);
+            packed.npc.waypoints[packed.npc.target_index] = nav.next_point(there);
             packed.random_nav = Some(nav);
             packed.position = arrival;
             packed.velocity = Vec3::ZERO;
@@ -2309,6 +2343,22 @@ fn spawn_sector_npc(world: &mut World, spec: &NpcSpec) -> Entity {
     initialize_ship_runtime(world, entity, &STANDARD_SHIP_CLASS);
     register_npc_entity(world, entity);
     entity
+}
+
+/// The gate in `sector` that leads to `target`.
+pub(crate) fn gate_position(sector: u32, target: u32) -> Option<Vec3> {
+    gate_specs(sector)
+        .iter()
+        .find(|gate| gate.target_sector == target)
+        .map(|gate| gate.position)
+}
+
+/// Where the prototype stations of a sector stand.
+pub(crate) fn station_positions(sector: u32) -> Vec<Vec3> {
+    station_specs(sector)
+        .iter()
+        .map(|spec| spec.position)
+        .collect()
 }
 
 #[cfg(test)]

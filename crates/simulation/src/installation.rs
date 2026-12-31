@@ -347,6 +347,14 @@ pub fn ensure_installations(world: &mut World) {
 /// größten Stationen samt Anflug.
 const BOUNDS_MARGIN: Vec3 = Vec3::new(600.0, 300.0, 600.0);
 
+/// Die Grenzen, die `sector` beim Laden bekommt.
+pub(crate) fn sector_bounds_of(world: &mut World, sector: u32) -> Vec3 {
+    stations_in(world, sector).iter().fold(
+        crate::sector_bounds_half_extents(sector),
+        |bounds, station| bounds.max(station.position.abs() + BOUNDS_MARGIN),
+    )
+}
+
 /// Die Sektorgrenzen vergrößern, bis alle Stationen des Sektors darin liegen.
 pub fn fit_sector_bounds(world: &mut World, sector: u32) {
     let Some(mut bounds) = world.get_resource::<SectorBounds>().copied() else {

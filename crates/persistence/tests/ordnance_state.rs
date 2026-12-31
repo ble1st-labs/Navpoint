@@ -258,10 +258,6 @@ fn what_a_station_has_in_the_air_is_saved() {
             .collect::<Vec<_>>()
     };
     assert!(owners(&mut world).contains(&guard));
-    // Shields are not saved and loaded ships have full ones, so both start so.
-    let mut shield = world.get_mut::<ShieldState>(player).unwrap();
-    shield.current = shield.max;
-    shield.delay_remaining = 0.0;
 
     save(&mut store, &mut world, &ids);
     let (mut loaded, loaded_ids) = load(&mut store);

@@ -72,6 +72,10 @@ pub struct M2Snapshot {
     pub(crate) gas: crate::gas::GasSnapshot,
     /// Ships of the player without a pilot.
     pub(crate) moorings: Vec<crate::moorings::MooringSnapshot>,
+    /// Orders of NPC and moored ships.
+    pub(crate) fleet: crate::fleet_orders::FleetSnapshot,
+    /// Shields which are not full.
+    pub(crate) shields: crate::shields::ShieldSnapshot,
     /// Stations with damage, spent turrets or a grudge.
     pub(crate) installations: Vec<crate::installations::InstallationSnapshot>,
     /// Turret modes, attackers, lasting effects and sustained beams.
@@ -1022,6 +1026,8 @@ pub fn capture_m2_snapshot(
     let moorings = crate::moorings::MooringSnapshot::capture_all(world, ids, &saved);
     let flights = crate::flights::FlightSnapshot::capture(world, ids, &saved)?;
     let gas = crate::gas::GasSnapshot::capture(world, ids, &saved);
+    let fleet = crate::fleet_orders::FleetSnapshot::capture(world, ids, &saved);
+    let shields = crate::shields::ShieldSnapshot::capture(world, ids, &saved);
     Ok(M2Snapshot {
         metadata: normalized_metadata,
         sector: SectorSnapshot {
@@ -1041,6 +1047,8 @@ pub fn capture_m2_snapshot(
         flights,
         gas,
         moorings,
+        fleet,
+        shields,
         installations,
         combat,
         ordnance,

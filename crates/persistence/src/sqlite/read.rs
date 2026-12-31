@@ -180,6 +180,8 @@ pub(super) fn read_snapshot(
         flights: crate::flights::FlightSnapshot::read(save)?,
         gas: crate::gas::GasSnapshot::read(save)?,
         moorings: crate::moorings::MooringSnapshot::read_all(save)?,
+        fleet: crate::fleet_orders::FleetSnapshot::read(save)?,
+        shields: crate::shields::ShieldSnapshot::read(save)?,
         installations: crate::installations::InstallationSnapshot::read_all(save)?,
         combat: crate::combat::CombatSnapshot::read(save)?,
         ordnance: crate::ordnance::OrdnanceSnapshot::read(save)?,
@@ -1248,6 +1250,11 @@ fn decode_command(
             ship_id: ship()?,
             builder: builder()?,
             slot: dock()?,
+        }),
+        "fleet" => Ok(CommandState::Fleet {
+            ship_id: ship()?,
+            action: required(columns.definition.clone(), "command action")?,
+            target_id: columns.target.clone(),
         }),
         "take_over_ship" => Ok(CommandState::TakeOverShip {
             ship_id: ship()?,

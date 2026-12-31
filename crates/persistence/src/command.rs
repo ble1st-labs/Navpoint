@@ -155,6 +155,11 @@ pub(crate) enum CommandState {
         ship_id: String,
         partner_id: String,
     },
+    Fleet {
+        ship_id: String,
+        action: String,
+        target_id: Option<String>,
+    },
 }
 
 impl CommandState {
@@ -194,6 +199,7 @@ impl CommandState {
             Self::CancelBuild { .. } => "cancel_build",
             Self::TakeOverShip { .. } => "take_over_ship",
             Self::BoardShip { .. } => "board_ship",
+            Self::Fleet { .. } => "fleet",
         }
     }
 
@@ -439,6 +445,16 @@ pub(crate) fn capture_command(
             builder: dock_index(builder),
             slot: u32::from(slot),
         }),
+        SimulationCommand::Fleet { ship, action } => {
+            let (action, target) = crate::fleet_orders::encode_action(action);
+            Ok(CommandState::Fleet {
+                ship_id: ids.require_entity(ship)?,
+                action,
+                target_id: target
+                    .map(|target| ids.require_entity(target))
+                    .transpose()?,
+            })
+        }
         SimulationCommand::BoardShip { ship, partner } => Ok(CommandState::BoardShip {
             ship_id: ids.require_entity(ship)?,
             partner_id: ids.require_entity(partner)?,
@@ -638,6 +654,20 @@ pub(crate) fn restore_command(
             ship: entity(ids, ship_id)?,
             partner: entity(ids, partner_id)?,
         }),
+        CommandState::Fleet {
+            ship_id,
+            action,
+            target_id,
+        } => {
+            let target = target_id
+                .as_deref()
+                .map(|target| entity(ids, target))
+                .transpose()?;
+            Ok(SimulationCommand::Fleet {
+                ship: entity(ids, ship_id)?,
+                action: crate::fleet_orders::decode_action(action, target)?,
+            })
+        }
         CommandState::Uncouple { ship_id } => Ok(SimulationCommand::Uncouple {
             ship: entity(ids, ship_id)?,
         }),
@@ -1174,6 +1204,16 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
             put_str(&mut output, "board_ship");
             put_str(&mut output, ship_id);
             put_str(&mut output, partner_id);
+        }
+        CommandState::Fleet {
+            ship_id,
+            action,
+            target_id,
+        } => {
+            put_str(&mut output, "fleet");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, action);
+            put_optional_str(&mut output, target_id.as_deref());
         }
         CommandState::Uncouple { ship_id } => {
             put_str(&mut output, "uncouple");

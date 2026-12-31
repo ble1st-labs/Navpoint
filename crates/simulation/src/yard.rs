@@ -211,7 +211,7 @@ fn parked_box(class: ShipClassId, berth: &DeliveryBerth) -> LocalAabb {
 
 /// The room a player ship of `class` sweeps on its way into berth `index` of a
 /// station of `kind`, in station coordinates.
-fn player_box(kind: DockKind, index: usize, class: ShipClassId) -> Option<LocalAabb> {
+pub(crate) fn player_box(kind: DockKind, index: usize, class: ShipClassId) -> Option<LocalAabb> {
     let berth = kind.berth(index, class)?;
     let bounds = ship_bounds(class);
     let rest = turned_box(bounds, berth.rest, berth.yaw);
@@ -222,9 +222,24 @@ fn player_box(kind: DockKind, index: usize, class: ShipClassId) -> Option<LocalA
     ))
 }
 
+/// Berths of `docks`, as `(dock, berth)`, which the pilot cannot use for a
+/// ship of `class`: a finished ship is there, or a ship under orders has it.
+pub(crate) fn closed_berths(
+    world: &World,
+    sector: u32,
+    class: ShipClassId,
+    docks: &Docks,
+) -> Vec<(usize, usize)> {
+    let mut closed = blocked_by_construction(world, sector, class, docks);
+    closed.extend(crate::traffic_control::reserved_berths(
+        world, sector, class, docks,
+    ));
+    closed
+}
+
 /// Berths of `docks`, as `(dock, berth)`, which a ship of `class` cannot use
 /// because a finished ship lies or is being towed there.
-pub(crate) fn closed_berths(
+pub(crate) fn blocked_by_construction(
     world: &World,
     sector: u32,
     class: ShipClassId,

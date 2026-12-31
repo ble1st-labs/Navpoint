@@ -63,6 +63,14 @@ Nach der Produktion derselben Sekunde führt `orders.rs` das Auftragsbrett (`Ord
 
 Schürfer mit `NpcMiner::deliver` fliegen statt zum Verkauf zu einer Station ihres Heimatsektors und buchen dort in den Bestand, im geladenen wie im verpackten Sektor (`mining::step_delivery`). Ein Handelszentrum lässt sich nur in Sektoren mit Planet bestellen (`ConstructionError::NotPlanetSector`).
 
+## Befehle
+
+`commands_fleet/` führt die Befehle der NPCs und der eigenen geparkten Schiffe ([orders.md](orders.md)) einmal je Schritt, direkt nach den Händlern, Schürfern und den nicht geladenen Sektoren. Der Zustand hängt als `ShipOrders` am Schiff (in einem verpackten Sektor als `StoredNpc::fleet`) und nennt Ziele über Schiffsnummern (`FleetCounter`) und `StationRef`, nie über Entitäten. Geladene und verpackte Sektoren rechnen mit demselben Flug; Waffen, Treffer und die Leitführung der Docks gibt es nur im geladenen. Was die Befehle fliegen, überspringen Pilot, Patrouille, Händler und Schürfer. Frachter nehmen keine Befehle an. `traffic_control.rs` vergibt Anflugpunkt, Liege- und Halteplätze, `combat_orders.rs` Haltungen, Reaktionen und Feuer. Befehle kommen über `SimulationCommand::Fleet`; die App hat dafür noch keine Bedienung.
+
+## Nicht geladene Sektoren
+
+Jeder verpackte Sektor rechnet mit seinen eigenen Grenzen, so wie er sie beim Laden bekommt (`installation::sector_bounds_of`: Grundmaß, vergrößert um seine Stationen), nie mit denen des geladenen. NPC-Kapseln werden beim Sektorwechsel nicht verpackt und fliegen deshalb nirgends weiter; die Kapsel des Spielers geht mit ihm.
+
 ## Darstellung und Eingabe
 
 Tastatureingaben, der Touch-Schieberegler, der virtuelle Joystick für Gier und Nick sowie die Docking-Taste werden in einer geordneten `PreUpdate`-Kette nach `PickingSystems::Last` und den Observer-Flushes, aber vor `RunFixedMainLoop`, in `ControlInput` geschrieben. Die Bevy-UI-Widgets und Pointer-Capture-Verarbeitung verarbeiten Maus und Touch über Picking. Die Aktionsbuttons für Docking und Settings verwenden Bevys Standard-Click beim Loslassen statt `ActivateOnPress`, damit Overlay- oder Labeländerungen nicht vor dem Pointer-Release erfolgen und den `Pressed`-Zustand hängen lassen. Eine perspektivische `Camera3d` folgt hinter und über dem Spielerschiff. `models.rs` erzeugt die Low-poly-Meshes und synchronisiert Position, Flugrichtung und Materialfarben mit dem Simulationszustand. Gizmos zeichnen Bodenraster, Sektorwürfel, Reichweitenkugeln, Höhenlinien und NPC-Wegpunkte.

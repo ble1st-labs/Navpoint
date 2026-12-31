@@ -146,7 +146,7 @@ In einem inaktiven Sektor läuft für Geschosse, Minen und Täuschkörper nur di
 
 **Trefferzufall** (`universal-loadouts.md` §4.7): `hit_random` hält den Zustand des Zufallsgenerators, `projectile_luck` und `sustained_beam_luck` den Wurf eines fliegenden Geschosses beziehungsweise laufenden Dauerstrahls. Alle drei sind Zusatztabellen ohne Migration; Zeilen entstehen nur nach dem ersten Wurf. Ein Stand ohne sie lädt mit dem Startwert, seine Geschosse und Strahlen treffen wie zuvor.
 
-**Nicht gespeichert:** die selbst gewählten Ziele (`auto_target`), die sichtbaren Impulse der Bergbaustrahlen und die Marke `Hostile`. Der Schildstand wird wie bisher nicht gespeichert; geladene Schiffe haben volle Schilde (ein laufender Überlader-Ausfall bleibt erhalten).
+**Nicht gespeichert:** die selbst gewählten Ziele (`auto_target`), die sichtbaren Impulse der Bergbaustrahlen und die Marke `Hostile`. Der Schildstand steht in eigenen Tabellen (3.16).
 
 **Content-Hash.** Eine Content-Datei wird nie neu befüllt und behält ihren Hash. Trifft ein Spielstand auf eine Datei mit anderem Hash (etwa nach Verlust und Neuanlage), wird er geladen, wenn sein Hash in `RELEASED_CONTENT_HASHES` (`content.rs`) steht, und gehört danach zur vorhandenen Datei. Ebenso wird ein älteres Manifest in der Infrastruktur-Datei ersetzt. Unbekannte Hashes werden weiter abgewiesen. **Jede Änderung am Seed (auch an Waffenwerten) braucht einen neuen Eintrag**; ein Test erinnert daran.
 
@@ -205,6 +205,14 @@ Ein älterer Stand hat keine Uhr und lädt ohne `Industry`; die App beginnt die 
 ### 3.14 Aufträge und Flüge (`flights.rs`)
 
 `flight_boards`, `flight_orders`, `flight_haulers`, `flight_hauler_orders`, `flight_hauler_moves`, `flight_ships` und `flight_traders` halten das Auftragsbrett, die Frachter samt Phase, Fortschritt und laufendem Containertausch, ihre Schiffe (auch Wracks) und die `NpcTrader` des geladenen Sektors. Reservierte Ware steht in den Aufträgen. Die Tabellen gehen nur in die Prüfsumme ein, wenn sie Zeilen haben; ein älterer Stand lädt ohne sie, und die App setzt ein leeres Brett und die Frachterflotte neu an. Nicht gespeichert wird, was sich neu ergibt: die Halteplatzpläne, die Darstellung der Strahlen und die Ziele der Feuerleitung. Belegt durch `crates/persistence/tests/flights.rs`: Geladen und ungespeichert laufen in jeder Frachterphase gleich weiter.
+
+### 3.15 Befehle (`fleet_orders.rs`)
+
+**Save-Datei.** `fleet_state` hält die nächste Schiffs- und Wartenummer, `ship_fleet_orders` je Schiff (`ship_id`) und `inactive_fleet_orders` je NPC eines verpackten Sektors (`numeric_sector_id`, `npc_ordinal`) Haltung, Warteschlange mit Fortschritt, Halteposition, Liege- oder Halteplatz und laufende Reaktion, als Zahlenfolge mit den Gleitkommawerten als Bitmustern. Ein wartendes `Fleet`-Kommando steht in `command_queue`. Die Tabellen gehen nur mit Zeilen in die Prüfsumme ein; ein älterer Stand lädt ohne Befehle. Die App übernimmt `ShipOrders` und `FleetCounter` beim Laden (`save_load.rs`). Belegt durch `crates/persistence/tests/fleet_roundtrip.rs`.
+
+### 3.16 Schilde (`shields.rs`)
+
+**Save-Datei.** `ship_shields` (`ship_id`) und `inactive_ship_shields` (`numeric_sector_id`, `npc_ordinal`) halten Ladung und Wartezeit bis zum Nachladen, nur für nicht volle Schilde. Alles andere ergibt sich aus dem Schiff. Ohne Zeile ist ein Schild voll, so laden ältere Stände. Belegt durch `crates/persistence/tests/fleet_roundtrip.rs`.
 
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 
