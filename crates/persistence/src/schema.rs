@@ -331,6 +331,7 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
         connection.execute_batch(crate::construction::CREATE_TABLE)?;
         connection.execute_batch(crate::industry::CREATE_TABLES)?;
         connection.execute_batch(crate::flights::CREATE_TABLES)?;
+        connection.execute_batch(crate::gas::CREATE_TABLES)?;
         connection.execute_batch(crate::inactive::CREATE_DELIVERY_TABLES)?;
         connection.execute_batch(crate::moorings::CREATE_TABLE)?;
         connection.execute_batch(crate::installations::CREATE_TABLE)?;
@@ -437,6 +438,9 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
         ),
         ("industry_clock", "id"),
         ("industry_lines", "sector, station, line"),
+        ("gas_clock", "id"),
+        ("gas_clouds", "ordinal"),
+        ("gas_scoops", "ship_id"),
         ("miner_delivery", "entity_id"),
         ("inactive_miner_delivery", "numeric_sector_id, npc_ordinal"),
         ("moored_ships", "ship_id"),

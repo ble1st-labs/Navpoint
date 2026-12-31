@@ -19,6 +19,7 @@ pub mod fire_control;
 pub mod fleet;
 pub mod flight;
 pub mod freight;
+pub mod gas;
 pub mod goods;
 pub mod hardpoints;
 pub mod haul_plan;
@@ -82,6 +83,7 @@ pub use fire_control::*;
 pub use fleet::{Capsule, ShipModel, Socket, SocketKind, model_of};
 pub use flight::*;
 pub use freight::*;
+pub use gas::*;
 pub use goods::*;
 pub use hardpoints::*;
 pub use haul_plan::*;
@@ -472,6 +474,8 @@ pub fn spawn_test_sector(world: &mut World) {
     world.insert_resource(GameStockMode(false));
     world.insert_resource(SectorStore::default());
     world.insert_resource(Construction::default());
+    world.remove_resource::<GasClouds>();
+    world.remove_resource::<GasRequestQueue>();
     reset_ordnance(world);
     world.init_resource::<sectors::OffscreenWorld>();
 
@@ -521,6 +525,7 @@ pub fn spawn_game_sector(world: &mut World) {
     );
     let miner = spawn_mining_ship(world, HOME_MINER_POSITION, 0);
     world.resource_mut::<TestSector>().npcs.push(miner);
+    world.insert_resource(GasClouds::game());
     // Two free containers within tractor range of the start.
     let start = world
         .get::<Position>(sector.player)
@@ -737,6 +742,7 @@ pub fn step(world: &mut World) {
     process_escape_pod_requests(world);
     freight::process_container_requests(world);
     salvage::process_salvage_requests(world);
+    gas::process_gas_requests(world);
     let sector = world.resource::<TestSector>().clone();
     let config = *world.resource::<SimulationConfig>();
     let legacy_input = *world.resource::<ControlInput>();
@@ -873,6 +879,7 @@ pub fn step(world: &mut World) {
     }
     construction::advance_construction(world);
     industry::advance_industry(world);
+    gas::advance_gas(world);
     // Station production/delivery is committed before the post-station cargo
     // phase.  Only post-station (`CargoTransfer`) commands run here, in their
     // original FIFO order; explicit before-station cargo already ran with the

@@ -1117,6 +1117,14 @@ fn step_miner_for_jump(
             continue;
         }
         let speed = miner.speed * crate::effects::speed_factor(world, npc);
+        // A gas collector works a cloud, not an asteroid.
+        let scoop = world
+            .get::<ShipState>(npc)
+            .and_then(|state| crate::gas_scoop_rate(state.class.id));
+        if let Some(rate) = scoop {
+            crate::gas::step_resident_collector(world, sector.id, &stations, npc, rate, speed, dt);
+            continue;
+        }
         let mut pos = crate::position(world, npc);
         let mut vel = crate::velocity(world, npc);
         let mut heading = *world.get::<Heading>(npc).expect("heading missing");
@@ -1801,6 +1809,10 @@ pub fn advance_npc_traders_and_inactive_sectors(
                     }
                     continue;
                 }
+            } else if npc.miner.is_some()
+                && let Some(rate) = crate::gas_scoop_rate(npc.state.class.id)
+            {
+                crate::gas::step_stored_collector(world, sector_id, &mut npc, rate, dt);
             } else if let Some(mut miner) = npc.miner {
                 let outcome = match miner.phase {
                     MiningPhase::GoToAsteroid if sector_id == miner.home_sector => {

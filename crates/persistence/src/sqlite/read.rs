@@ -178,6 +178,7 @@ pub(super) fn read_snapshot(
         construction: crate::construction::BuildSiteSnapshot::read_all(save)?,
         industry: crate::industry::IndustrySnapshot::read(save)?,
         flights: crate::flights::FlightSnapshot::read(save)?,
+        gas: crate::gas::GasSnapshot::read(save)?,
         moorings: crate::moorings::MooringSnapshot::read_all(save)?,
         installations: crate::installations::InstallationSnapshot::read_all(save)?,
         combat: crate::combat::CombatSnapshot::read(save)?,

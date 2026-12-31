@@ -33,6 +33,9 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "flight_hauler_moves",
         "flight_ships",
         "flight_traders",
+        "gas_clock",
+        "gas_clouds",
+        "gas_scoops",
         "moored_ships",
         "save_rules",
         "installation_grievance",
@@ -185,6 +188,7 @@ pub(super) fn write_snapshot(
     }
     snapshot.industry.write(connection)?;
     snapshot.flights.write(connection)?;
+    snapshot.gas.write(connection)?;
     for station in &snapshot.installations {
         station.write(connection)?;
     }

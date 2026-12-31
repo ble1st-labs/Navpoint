@@ -435,7 +435,11 @@ pub fn spawn_delivery_miner(
 pub const DELIVERY_RADIUS: f32 = 40.0;
 
 /// The standing station of `kind` in `sector`.
-fn delivery_station(world: &mut World, sector: u32, kind: DockKind) -> Option<StationFrame> {
+pub(crate) fn delivery_station(
+    world: &mut World,
+    sector: u32,
+    kind: DockKind,
+) -> Option<StationFrame> {
     stations_in(world, sector).into_iter().find(|station| {
         station.kind == kind
             && world

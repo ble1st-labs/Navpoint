@@ -280,7 +280,7 @@ pub const SHIP_FITS: &[ShipFit] = &[
     fit("ship.concept.35.rettung",       &[Some(Repair)]),
     fit("ship.concept.36.schlepper",     &[Some(Repair), Some(Trans)]),
     fit("ship.concept.37.patrouille",    &[Some(Jammer)]),
-    // Gas sammeln gibt es noch nicht, ihr U-Platz bleibt frei.
+    // Der Gas-Scoop ist fest eingebaut (`crate::gas`), ihr U-Platz bleibt frei.
     fit("ship.concept.12.gassammler",    &[None]),
     fit("ship.concept.38.kleingassammler", &[None]),
     // Bauschiff wie der Amboss, zwei Plätze noch frei.

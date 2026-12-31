@@ -12,6 +12,7 @@ mod construction;
 mod content;
 mod equipment;
 mod flights;
+mod gas;
 mod ids;
 mod inactive;
 mod industry;

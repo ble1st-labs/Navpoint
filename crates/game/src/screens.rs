@@ -214,6 +214,7 @@ pub(crate) fn initialize_sector(world: &mut World) {
     );
     // Last, so the ships above keep their places in the list.
     spawn_refinery_miners(world);
+    navpoint_simulation::spawn_gas_collectors(world);
     // Visuals and hardpoint views are presented by `present_sector` on the
     // first in-sector frame (the simulation bumped SectorGeneration).
     logging::log_sector_initialized(world);

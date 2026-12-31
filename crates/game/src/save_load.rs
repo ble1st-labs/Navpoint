@@ -620,6 +620,7 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
         });
         apply_installation_state(live, &state);
     }
+    navpoint_simulation::adopt_gas_state(live, loaded, remap.iter().map(|(&a, &b)| (a, b)));
     remap_combat_state(live, loaded, remap.clone());
     live.insert_resource(ActiveSector(sector_id));
     live.insert_resource(*loaded.resource::<SectorBounds>());

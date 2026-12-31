@@ -6,9 +6,7 @@ Stand: 31.12.2026. Diese Datei wird nach jedem abgeschlossenen Schritt nachgefü
 
 | Schritt | Inhalt |
 |---|---|
-| Auftragsbrett und Frachter | Jede Station meldet, was geliefert und was abgeholt werden muss. Frachter aller Größen tauschen Container am Frachtterminal (ohne Liegeplatz, mit Manövrieren). NPC-Händler fahren ebenso als Frachter. |
 | Befehle: Grundlagen und Kampf (parallel, eigene Projektkopie) | Schritte 3 und 5 der Warteschlange: Leitstelle, Fliege nach, Docke an, Warten, Haltungen, Patrouille, Bewachen, Angreifen, Flucht. |
-| Gas (parallel, eigene Projektkopie) | Schritt 7 der Warteschlange: Gaswolken und Gassammler. |
 
 ## Warteschlange
 
@@ -38,6 +36,8 @@ Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und B
 
 ## Erledigt seit den Waffen (30./31.12.)
 
+- Auftragsbrett und sichtbare Frachter aller Größen mit Containertausch am Frachtterminal (NPC-Händler noch nicht als Frachter)
+- Gas sammeln: Gaswolken und NPC-Sammler in der Simulation (Darstellung und Bedienung zurückgestellt)
 - Wechselbare Reaktoren, höhere Hüllen, Stationstürme mit eigener Energie
 - Trefferzufall für M- und L-Waffen gegen kleine Ziele
 - Alle 26 Schiffe als Simulationsklassen, Material und Bauzeit je Schiff, Prüfung je Schiff ([Ergebnis](docs/ship-verification.md))
@@ -49,6 +49,8 @@ Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und B
 
 ## Offen und ungeprüft
 
+- **NPC-Händler** steuern noch die alten Prototyp-Stationen; als Frachter brauchen sie eine Station mit Frachtterminal in einem zweiten Sektor (Entscheidung zur Welt).
+- **Frachter** geben einen Containertausch nach 3 Minuten auf, wenn ein Schiff im Weg steht.
 - **Im Spiel von Hand erprobt** ist von den neuen Schritten noch nichts; belegt sind sie durch Tests und einzelne Bildschirmfotos.
 - **Android:** seit diesen Änderungen kein APK gebaut und nichts auf dem Gerät geprüft.
 - **Alte Spielstände** laden, bekommen aber weder Polier noch Baumaterial noch die neuen Schürfer.

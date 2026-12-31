@@ -52,14 +52,14 @@ Rangfolge: **Überleben** (bei wenig Hülle zurückziehen) vor **Reaktion** vor 
 
 | Nr. | Schritt | Fertig, wenn |
 |---|---|---|
-| 0 | Auftragsbrett und Frachter (in Arbeit) | jede Frachtergröße tauscht an jedem Terminal; die Wirtschaft läuft über mehrere Stunden ohne Stillstand |
+| 0 | Auftragsbrett und Frachter (umgesetzt) | jede Frachtergröße tauscht an jedem Terminal; die Wirtschaft läuft über mehrere Stunden ohne Stillstand |
 | 1 | Flüge in nicht geladenen Sektoren | Händler, Patrouillen, Schürfer, Frachter und Kapseln kommen in ihrem Sektor an |
 | 2 | Handel beim Andocken | Lageranzeige und eigene Frachtaufträge (§7) |
 | 3 | Befehle 1: Grundlagen | Leitstelle, Fliege nach, Docke an, Warten, Befehle an eigene Schiffe |
 | 4 | Befehle 2: Wirtschaft | Frachtfahrt, Handel, Schürfen laufen über das Befehlssystem |
 | 5 | Befehle 3: Kampf | Haltungen, Patrouille, Bewachen, Eskortieren, Angreifen, Flucht |
 | 6 | Befehle 4: Arbeit | Bauen mit Lieferaufträgen, Minen legen, Bergen |
-| 7 | Befehle 5: Gas | Gaswolken im Sektor, Gassammler liefern statt des festen Zuflusses |
+| 7 | Befehle 5: Gas (Regeln umgesetzt, ohne Darstellung) | Gaswolken im Sektor, Gassammler liefern statt des festen Zuflusses |
 
 ## 7. Handel beim Andocken (Schritt 2)
 

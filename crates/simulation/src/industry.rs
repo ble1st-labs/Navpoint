@@ -224,8 +224,9 @@ impl Site<'_> {
                 continue;
             }
             let have = self.have(rule);
-            // Ore comes from the miners; the inflow only helps out.
-            if rule.good == "ore" && have >= rule.reorder {
+            // Ore comes from the miners and gas from the collectors; the
+            // inflow only helps out.
+            if matches!(rule.good, "ore" | "gas") && have >= rule.reorder {
                 continue;
             }
             let amount = amount.min(rule.target.saturating_sub(have));
