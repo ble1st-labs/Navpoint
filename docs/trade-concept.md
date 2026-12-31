@@ -1,7 +1,7 @@
 # Handels- und Produktionskonzept für Navpoint
 
-- **Status:** Designvorlage. Handel ist nicht implementiert. **Güter und Stationsrezepte sind als Daten umgesetzt** (Abschnitt 8, Schritt 1); alles Weitere ist **später**.
-- **Umfang:** Güterkatalog, Rezepte, Stationen, Versorgung, Preise, Handel, Containerlieferung und Umsetzungsschritte.
+- **Status:** Designvorlage. Handel ist nicht implementiert. **Güter und Stationsrezepte sind als Daten umgesetzt** (8.1). **Freigegeben, noch nicht umgesetzt:** Stationsproduktion mit Auftragsbrett und sichtbaren Frachtern (5.8 bis 5.10, 8.2). Credits, Preise und Kaufen sind **später**.
+- **Umfang:** Güterkatalog, Rezepte, Stationen, Versorgung, Aufträge und Frachter, Preise, Handel, Containerlieferung und Umsetzungsschritte.
 - **Rechnung:** [`scripts/trade_balance.py`](../scripts/trade_balance.py) enthält alle Werte als Daten, führt die Prüfungen aus und erzeugt die Tabellen zwischen den `gen`-Markierungen. Werte dort ändern, dann `python3 scripts/trade_balance.py --write-doc`; `--check-doc` meldet Abweichungen.
 - **Verbindliche Werkzeugentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System (Abschnitt 3.3).
 - **Ergänzende Dokumente:** [Stationskatalog mit 22 Rollen](station-catalog.md), [Stationsdesign](station-design.md), [Jumpgates](jumpgates.md), [Schiffskonzepte](ship-concepts.md), [universelle Loadouts](universal-loadouts.md), [Fixwerte der Schiffe](ship-stats.md), [Reaktoren](reactors.md).
@@ -649,6 +649,136 @@ Dauerfeuer über das Referenzgefecht hinaus leert das Lager; dann wird Munition 
 
 Eine Station braucht rund `1 000` Volumen Material, ein Horst rund `1 540`: zwei Holk-Fuhren.
 
+### 5.8 Lager, Verbrauch und Auftragsbrett
+
+**Freigegeben.** Keine Credits und keine Preise. Die Regeln und Zahlen dieses Abschnitts sind **angenommen, änderbar**.
+
+**Lager.** Jede Station mit Terminal hat je Gut einen Bestand (heute `TerminalStocks`). Produziert werden nur Güter samt Munition. **Module und Reaktoren werden noch nicht gebaut**: Sie sind Instanzen und kommen mit dem Modulhandel. Fabrikenergie gilt als vorhanden (5.4).
+
+| Bestand | Ziel | Bestellt wird |
+|---|---|---|
+| Eingang eines Rezepts, Bedarf eines Verbrauchers | `4 h` Verbrauch | unter `1 h` |
+| Unterhalt | `12 h` | unter `1 h` |
+| Fertiggüter im Handelszentrum | `4 h` (wie 6.1) | unter `1 h` |
+| Ausgang eines Erzeugers | höher von `2 h` Verbrauch und einer Auftragsmenge, mindestens `5` | nie; die Linie steht am Ziel |
+| Baulager der Werft | `32` `hull_section`, `40` `structure`, `20` `electronics`, `14` `power_cell` | wenn weniger da ist |
+
+„Verbrauch“ ist der Verbrauch im Spiel (5.10). Güter, die im Spiel niemand laufend braucht (Panzerplatten, Rumpfsektionen), werden bis zum Ziel gefertigt und bleiben liegen, bis jemand baut. Der **Startbestand** jedes Postens liegt fest gestreut zwischen `1 h` und dem Ziel; so steht am Anfang keine Station, und die Aufträge entstehen nach und nach.
+
+**Rohstoffe.** Schürfer liefern Erz an die Raffinerie. Alles Übrige kommt als **fester Zufluss** direkt in den Bestand des Abnehmers, bis zu dessen Ziel; Erz nur, wenn weniger als `1 h` da ist. Das ersetzt vorerst Förderschiffe, Gas-Scoop und Börse (5.5) und widerspricht bewusst Prinzip 2. Menge im Spiel:
+
+<!-- gen:inflow -->
+| ID | Rohstoff | an | je Stunde |
+|---|---|---|---:|
+| `ore` | Erz | Raffinerie | 417 |
+| `ore` | Erz | Arsenal | 13 |
+| `ice` | Eis | Raffinerie | 1 144 |
+| `silicate` | Silikat | Raffinerie | 116 |
+| `gas` | Rohgas | Raffinerie | 150 |
+| `gas` | Rohgas | Chemiewerk | 319 |
+| `crystal_raw` | Rohkristall | Elektronikwerk | 18 |
+| `crystal_raw` | Rohkristall | Manufaktur | 9 |
+<!-- /gen -->
+
+**Auftrag.** Ein Auftrag befördert **ein Gut, höchstens einen Großcontainer**, von einer Station zu einer anderen. Er steht an beiden: beim Absender als **Abholauftrag**, beim Empfänger als **Lieferauftrag**. Er hat Nummer, Gut, Menge, Von, Nach, Stand, Träger und Alter.
+
+| Stand | Bedeutung | weiter, wenn |
+|---|---|---|
+| **wartet** | Der Absender hat die Ware noch nicht. | genug Bestand da ist |
+| **bereit** | Die Menge ist reserviert. | ein Frachter oder der Spieler annimmt |
+| **vergeben** | Ein Träger ist unterwegs zum Absender. | er geladen hat |
+| **unterwegs** | Die Ware ist beim Träger. | der Empfänger sie einlagert |
+| **geliefert** | Ware gebucht, Auftrag gelöscht. | – |
+
+- **Auslöser:** Bestand plus alles, was in Aufträgen dorthin steht, unterschreitet die Bestellgrenze. Die Menge füllt bis zum Ziel auf, je Auftrag höchstens ein Container; was darüber liegt, wird ein weiterer Auftrag.
+- **Dringlichkeit:** **dringend**, wenn Bestand und Unterwegsmenge weniger als eine halbe Stunde reichen, sonst **normal**. Reihenfolge: Dringlichkeit, dann kürzeste Reichweite, dann Alter, dann Nummer.
+- **Reservierung:** Reservierte Ware zählt nicht mehr zum freien Bestand; weder eine Linie noch ein zweiter Auftrag nimmt sie. Reicht der Bestand nur teilweise, wird ein dringender Auftrag mit der vorhandenen Menge (mindestens ein Viertel) bereit, der Rest später neu bestellt.
+- **Ein Posten, ein Ort:** Die Ware steht entweder im Bestand, in der Reservierung oder in einem Container. Nie doppelt.
+
+| Abbruch | Folge |
+|---|---|
+| Träger fällt vor dem Laden aus, Spieler gibt zurück | Auftrag wird wieder **bereit** |
+| Spieler lädt nicht innerhalb von `10 min` | ebenso |
+| Träger zerstört oder Container weggenommen | Auftrag verfällt; die Ware bleibt im Container und ist Beute; der Empfänger bestellt neu |
+| Absender zerstört | Auftrag verfällt mit der Reservierung |
+| Empfänger zerstört | ungeladen: Reservierung zurück; geladen: der Träger bringt die Ware zurück |
+| Umschlag nach `3 min` nicht gelungen (Zellen voll, Strahlen belegt) | ungeladen: wieder **bereit**; geladen: später neuer Versuch |
+
+**Spieler.** Angedockt oder im Fangfeld zeigt jede Station ihr Brett. Der Spieler nimmt einen **bereiten** Auftrag an, bekommt am Absender den gefüllten Container, bringt ihn zum Empfänger und wirft ihn dort ab. Gebucht wird beim Einlagern. Es gibt noch keinen Lohn.
+
+### 5.9 Frachter
+
+**Schiff:** die **Kogge** (vier Großcontainer, `230 u/s`, `97` lang, `33` breit). Sie ist der größte Frachter, der auch in die kleinen Frachtgabeln passen sollte ([Stationsdesign](station-design.md) §12.1: `60` lichte Weite); der Holk tut das nicht. Ob jede der 18 Gabeln wirklich geht, prüft ein Test je Station. NPC-Frachter tragen keine Kampfwaffen, nur Punktverteidigung.
+
+**Anzahl** im Heimatsektor, dem einzigen mit Stationen:
+
+<!-- gen:freight -->
+| Frage | Ergebnis |
+|---|---:|
+| Lieferbeziehungen (Gut, von, nach) | 165 |
+| Stationspaare | 69 |
+| Frachtvolumen je Stunde | 1 970 |
+| Aufträge (Container) je Stunde | 45 |
+| Fahrten je Stunde | 25 |
+| Mittlere Strecke einer Fahrt | 2 336 u |
+| Dauer eines Umlaufs | 206 s |
+| Fahrten je Frachter und Stunde | 17,5 |
+| Frachter rechnerisch, ausgelastet zu 50 % | 3 |
+| **Frachter (Kogge) im Heimatsektor**, mit Reserve | **4** |
+<!-- /gen -->
+
+Die Mengen sind klein: Alle Ketten zusammen bewegen rund `2 000` Volumen je Stunde. Die Zahl der Frachter bestimmen die vielen kleinen Aufträge, nicht das Volumen. Mehr Frachter machen den Verkehr sichtbarer, stehen dann aber häufiger.
+
+**Umlauf** (eine Fahrt bedient ein Paar Absender–Empfänger, mit bis zu vier Aufträgen dieses Paars):
+
+1. Auftrag nach der Reihenfolge aus 5.8 wählen und weitere desselben Paars dazunehmen.
+2. Zum Absender fliegen und im Fangfeld seines Terminals halten. Je Terminal lädt ein Frachter zur Zeit; der nächste wartet davor. Ein Liegeplatz wird nicht belegt.
+3. **Containertausch** (Wechselbrücke): Leercontainer abwerfen, die Projektoren ziehen sie ein, die Station gibt die gefüllten aus, der Frachter holt sie.
+4. Zum Empfänger fliegen: volle Container abwerfen, Leercontainer mitnehmen. Gebucht wird beim Einlagern.
+5. Ohne Auftrag beim Handelszentrum warten.
+
+- Ein Frachter behält immer vier Container; so entstehen und verschwinden keine. Jede Station hält bis zu zwei Leercontainer bereit, aber nur solange vier Zellen frei bleiben (die Forschungsstation mit `4` Zellen also keine). Fehlt ein Vorrat, gibt die Station die eben abgegebenen Container zurück, sobald sie geleert oder gefüllt sind.
+- In fremden Sektoren des Spielers laufen die Frachter **nach Zeit**: Flugzeit aus Strecke und Tempo, fester Aufenthalt `90 s`. Kein Schiff und keine Strahlen werden gerechnet.
+- Ein zerstörter Frachter wird nach `10 min` ersetzt.
+
+### 5.10 Handelszentrum als Endknoten am Planeten
+
+**Freigegeben:** Ein Handelszentrum gibt es nur in Sektoren mit Planet (heute `HOME` und `AMBER`); anderswo lässt es sich nicht bauen. Es ist der **Endknoten** der Ketten: Es nimmt nur Lieferaufträge an, der Planet verbraucht seinen Bestand, und von dort geht nichts an andere Stationen.
+
+Der Verbrauch ersetzt die Passagiere und, solange weder Schiffe noch Stationen Munition aus dem Lager verschießen, die Gefechte aus 5.3; dazu kommen Luxusgüter, Medikamente und Reparatursätze:
+
+<!-- gen:planet -->
+| ID | Gut | kommt aus | Verbrauch/h | Auftragsmenge | Wert/h |
+|---|---|---|---:|---:|---:|
+| `food` | Nahrung | Farm | 20 | 60 | 1 080 |
+| `medicine` | Medikamente | Habitat | 30 | 90 | 5 400 |
+| `repair_kit` | Reparatursatz | Industriewerk | 20 | 60 | 9 100 |
+| `spirits` | Edelbrand | Manufaktur | 6 | 18 | 4 080 |
+| `delicacies` | Delikatessen | Manufaktur | 10 | 30 | 2 350 |
+| `perfume` | Parfüm | Manufaktur | 4 | 12 | 1 880 |
+| `fashion` | Mode | Manufaktur | 4 | 12 | 3 960 |
+| `jewelry` | Schmuck | Manufaktur | 2 | 6 | 780 |
+| `holo_art` | Holo-Kunst | Manufaktur | 2 | 6 | 2 180 |
+| 24 Sorten | Munition (Mengen wie „Bedarf/h“ in 3.2) | Arsenal | 286 | je Sorte | 36 829 |
+| **Summe** |  |  |  |  | **67 639** |
+<!-- /gen -->
+
+**Warum nichts überläuft:** Jede Linie steht, sobald ihr Ausgang am Ziel ist, und bestellt wird nur, was unter der Grenze liegt. Der Planet bestimmt also, wie viel läuft, nicht wie viel sich staut. Ist sein Bestand leer, passiert nichts weiter. Mit diesem Verbrauch und dem der übrigen Stationen bleibt jede Liniengruppe unter `80 %`:
+
+<!-- gen:game-lines -->
+| Station | Auslastung je Liniengruppe im Spiel |
+|---|---|
+| Raffinerie | Erz/Schrott → Legierung 19 % · Eis → Wasser 40 % · Silizium, Treibstoff 34 % · Kühlmittel 10 % · Panzerplatte 0 % |
+| Chemiewerk | Polymer 36 % · Nährlösung 17 % · Treibladung 14 % · Bio-Extrakt 18 % |
+| Farm | Feldfrucht 29 % · Faser, Kräuter 53 % · Küche 76 % |
+| Elektronikwerk | Wafer 22 % · Optik, Sensoreinheit 43 % · Elektronik 22 % |
+| Industriewerk | Strukturteil 10 % · Energiezelle 27 % · Reparatursatz 24 % |
+| Werft | Rumpfsektion 0 % |
+| Arsenal | Munition 26 % |
+| Manufaktur | Maische, Edelbrand 67 % · Gewebe, Mode 33 % · Küche 33 % · Schliffstein, Schmuck, Holo-Kunst 36 % |
+| Habitat | Medikamente 28 % |
+<!-- /gen -->
+
 ## 6. Handel (später)
 
 ### 6.1 Preisbildung
@@ -688,7 +818,7 @@ Massengut lastet große Frachter aus, hohe Stufen bringen je Frachtraum ein Viel
 | **Rohstoffbörse** | Rohstoffe von Förderschiffen | Rohstoffe | fördert und verarbeitet nichts; großer Zielbestand, stabile Preise, Puffer für alle Rohstoffabnehmer |
 | Produzenten | ihre Eingänge und Unterhalt | ihre Ausgänge | verkaufen nie Eingänge |
 | Verbraucher (Habitat, Wache, Forschung, HQ) | ihren Bedarf | nichts | zahlen mehr als das Handelszentrum |
-| **Handelszentrum** | alle verarbeiteten Güter | dieselben | allgemeiner Markt mit breiterer Spanne: Direktlieferung lohnt mehr |
+| **Handelszentrum** | Fertiggüter für den Planeten (5.10) | nichts an Stationen | nur in Planetsektoren, Endknoten; breitere Spanne, Direktlieferung lohnt mehr |
 | Depot | `fuel`, `water`, `coolant`, `power_cell` | dieselben | Puffer, später Betankung |
 | Ausstatter | Module, Munition, `repair_kit` | dieselben | Einbau S/M |
 | Bergungsstation | Wracks | `salvage`, geborgene Module | |
@@ -832,23 +962,32 @@ pub fn recipes_for(station: DockKind) -> impl Iterator<Item = &'static StationRe
 - `crates/persistence/tests/trade.rs`: Tabellen nach `open` gefüllt und gleich den Konstanten; zweites Öffnen verdoppelt nichts; Content-Hash unverändert.
 - Der bestehende Test `only_energy_weapons_go_without_ammunition` liest dieses Dokument: Jede Munitions-ID muss als Tabellenzeile in 3.2 stehen.
 
-### 8.2 Alle weiteren Schritte – später
+### 8.2 Stationsproduktion mit Aufträgen und Frachtern – freigegeben
 
-Nicht beauftragt. Jeder Schritt beginnt in `crates/simulation` mit Headless-Tests; Persistenz und Offscreen-Variante gehören jeweils dazu.
+„Jede Station hat dann Aufträge wo was hingeliefert werden muss oder abgeholt werden muss. Handelsstation kann nur in Sektor mit Planet auftauchen. Hier ein Endknoten.“ Ohne Credits und Preise. Jeder Schritt beginnt in `crates/simulation` mit Headless-Tests; Speichern und der Lauf in inaktiven Sektoren gehören jeweils dazu.
+
+| Nr. | Inhalt | Umsetzung | Nachweis durch Tests |
+|---|---|---|---|
+| 2 | Lager und Produktion | Güter als Frachtklassen (neuer Content-Hash), Bestand und Ziel je Station, Linien aus 5.4, ein Zustand für alle Sektoren | Reservierung der Eingänge, voller Ausgang, Determinismus, Speichern und Laden, gleicher Lauf mit und ohne den Spieler im Sektor |
+| 3 | Rohstoffe und Verbrauch | fester Zufluss, Erzlieferung der Schürfer an die Raffinerie, Verbrauch der Stationen und des Planeten, Handelszentrum nur am Planeten | Stundenlauf, Depletion, Bauverbot ohne Planet |
+| 4 | Auftragsbrett | Aufträge, Reservierung, Dringlichkeit, Abbruch (5.8); Lieferung zunächst nach Flugzeit | jeder Stand und Abbruch, Erhaltung der Mengen, Stundenlauf ohne stehende Linien |
+| 5 | Sichtbare Frachter | Kogge, Containertausch, Umlauf, Lauf nach Zeit im fremden Sektor (5.9) | jede Gabel erreichbar, Sektorwechsel mitten im Umlauf, Zerstörung, Rechenzeit |
+| 6 | Startbestand, Anzeige, Spieler | gestreuter Startbestand, Lager und Auftragsbrett beim Andocken, Spieler fährt Aufträge | Annehmen, Holen, Liefern, Rückgabe; Tastatur und Touch |
+
+### 8.3 Alle weiteren Schritte – später
+
+Nicht beauftragt.
 
 | Nr. | Inhalt (später) | Umsetzung | Nachweis durch Tests |
 |---|---|---|---|
-| 2 | Stationslager und Produktion | Bestände und Liniengruppen aus 5.4 je installierter Station, Fabrikreaktor, Zielbestand, Reservierung, Pending Output; neue Güter als Frachtklassen (neuer Content-Hash, alte Spielstände prüfen) | Reservierung, Abbruch, voller Ausgang, Determinismus, aktiver gleich inaktiver Sektor |
-| 3 | Rohstoffförderung | `ice`, `silicate`, `crystal_raw` an Asteroiden, Gas-Scoop, Börse als Ziel der NPC-Schürfer, 6 Dachs und 2 Pelikan | Depletion, Cargo-Grenzen, Nachschub deckt eine Referenzstunde |
-| 4 | Nachladen aus Paketen (3.4) | Eigenfertigung aus `alloy`/`ore` ersetzen, Täuschkörper ebenso | Paketverbrauch, leeres Lager, angebrochene Pakete |
-| 5 | Credits und Preisfunktion | 6.1 und 6.3, zunächst Raffinerie und Industriewerk | Hin-und-Rück, geteilte Bestellung, leere Kasse, Atomarität, Obergrenze `2 M0` |
-| 6 | Handel an allen Stationen, Oberfläche | Marktrollen 6.2, Verbrauch und Budgets aus 5.3 | Stundenlauf ohne Verhungern und ohne Geldwachstum |
-| 7 | Containerlieferung mit Zahlung | 6.4 Schritte 2, 4, 5 | Reservierung, Abbruch, Zahlung genau einmal |
-| 8 | Modulhandel, Ausstatter, voller Unterhalt | Modulinstanzen aus den Rezepten | Instanzerhalt, Erstmunition, leer verkauft |
-| 9 | Schiff- und Stationsbau aus Lagerbestand | Material aus `build_costs.rs` und 5.7 liefern; Werft, Amboss, Polier | Material genau einmal verbraucht, Abbruch |
-| 10 | Bergung, Lizenzen und Zoll, sektorübergreifende NPC-Händler | Wrack-Obergrenze, 6.5 | Beschlagnahme, Offscreen-Erhaltung |
+| 7 | Rohstoffförderung | `ice`, `silicate`, `crystal_raw` an Asteroiden, Gas-Scoop, Börse als Ziel der Schürfer; ersetzt den festen Zufluss | Depletion, Cargo-Grenzen, Nachschub deckt eine Referenzstunde |
+| 8 | Nachladen aus Paketen (3.4) | Eigenfertigung aus `alloy`/`ore` ersetzen, Täuschkörper ebenso | Paketverbrauch, leeres Lager, angebrochene Pakete |
+| 9 | Credits und Preisfunktion | 6.1 und 6.3 | Hin-und-Rück, geteilte Bestellung, leere Kasse, Atomarität, Obergrenze `2 M0` |
+| 10 | Kaufen und Verkaufen | Marktrollen 6.2, Zahlung je Lieferung 6.4 | Stundenlauf ohne Verhungern und ohne Geldwachstum |
+| 11 | Modulhandel, Ausstatter, voller Unterhalt | Modulinstanzen aus den Rezepten | Instanzerhalt, Erstmunition, leer verkauft |
+| 12 | Bergung, Lizenzen und Zoll, Frachter zwischen Sektoren | Wrack-Obergrenze, 6.5 | Beschlagnahme, Offscreen-Erhaltung |
 
-Der Bau von Schiffen und Stationen ist ein eigener laufender Auftrag und kann vor Schritt 9 mit eigenem Material arbeiten; er verwendet dieselben Güter-IDs.
+Der Bau von Schiffen und Stationen arbeitet schon mit den Güter-IDs dieses Dokuments und nimmt das Material aus Schiffsfracht oder Stationsbestand.
 
 ## 9. Offene Entscheidungen und Beweisgrenze
 
@@ -867,10 +1006,11 @@ Der Bau von Schiffen und Stationen ist ein eigener laufender Auftrag und kann vo
 
 **Offen:**
 
+- Aufträge und Frachter (5.8 bis 5.10): Planetverbrauch, Frachterzahl und Zielbestände; ob der feste Zufluss auch für Erz bleibt; ob der Unterhalt, wenn er fehlt, die Produktion drosselt (vorerst nicht); Frachter zwischen Sektoren und ein zweites Handelszentrum in `AMBER`, das heute niemand beliefert.
 - Energiepriorität und Cargo-Aufnahme beim Schürfen, Beam-Dauer und Gas-Scoop.
 - `salvage` ist im Referenzsektor nicht eingerechnet: Wie viel die Gefechte als Wracks zurückbringen, ist nicht festgelegt.
 - Die Linien der Station sind zum großen Teil schwach ausgelastet (Module, Kühlmittel, Bio-Extrakt); das ist die Untergrenze von einer Linie je Gruppe.
 - Verkaufspreise für fertige Schiffe und Stationen.
-- Nachfrage und Gefechtsmengen sind gesetzt, nicht gemessen; nach Schritt 6 im Spiel prüfen.
+- Nachfrage und Gefechtsmengen sind gesetzt, nicht gemessen; nach Schritt 6 aus 8.2 im Spiel prüfen. Umschlagdauer (`90 s`) und Fluggeschwindigkeit sind geschätzt; Schritt 5 misst sie.
 
 Die lokale Interstellar-Pilot-Dokumentation beschreibt statisch generische Cargo Factories und Stationstypen. Sie belegt keine der hier vorgeschlagenen Güter, Rezepte oder Preise. Dieses Papier ändert weder die Analyse-Coverage noch einen Runlog oder einen `runtime_verified`-Status.

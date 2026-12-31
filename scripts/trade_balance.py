@@ -594,6 +594,178 @@ def money_run(hours, player_share):
     return start, issued, treasury, player, level
 
 
+# ------------------------------------------------------- orders and freight ---
+# Station production with orders and visible freighters (section 5.8 to 5.10).
+# The tables above stay the reference design; the values here are what the game
+# consumes and carries while there are no modules, passengers or NPC fights.
+
+# What the planet takes from the trade station per hour.  It replaces the
+# passengers and, until ships and stations shoot ammunition away, the fights.
+PLANET = {"food": 20, "medicine": 30, "repair_kit": 20, "spirits": 6, "delicacies": 10,
+          "perfume": 4, "fashion": 4, "jewelry": 2, "holo_art": 2, **COMBAT_PACKS}
+
+# The 18 manned stations, one of each kind, as they stand in the home sector
+# (crates/game/src/screens.rs): key, German name, position (x, z).
+INNER = ["trade", "refinery", "exchange", "industry", "depot", "habitat", "guard",
+         "headquarters", "research", "farm", "outfitter"]
+OUTER = ["chemistry", "electronics", "arsenal", "manufactory", "shipyard"]
+
+
+def ring(keys, radius, turn):
+    out = {}
+    for index, key in enumerate(keys):
+        angle = math.tau * (index + turn) / len(keys)
+        out[key] = (math.sin(angle) * radius, -math.cos(angle) * radius)
+    return out
+
+
+PLACES = {**ring(INNER, 1500, 0.0), **ring(OUTER, 2300, 0.5),
+          "salvage": (-760, 140), "sector_hq": (0, 850)}
+SITE_NAME = {**STATION_NAME, "trade": "Handelszentrum", "exchange": "Rohstoffbörse",
+             "depot": "Depot", "guard": "Wache", "headquarters": "Hauptquartier",
+             "research": "Forschung", "outfitter": "Ausstatter", "salvage": "Bergungsstation",
+             "sector_hq": "Sektor-HQ"}
+# Terminal cells of the stations (station_data.rs).
+CELLS = {"salvage": 8, "trade": 28, "refinery": 12, "industry": 16, "depot": 16, "habitat": 8,
+         "guard": 8, "headquarters": 12, "farm": 8, "outfitter": 6, "exchange": 20,
+         "sector_hq": 12, "research": 4, "chemistry": 8, "electronics": 8, "arsenal": 8,
+         "manufactory": 6, "shipyard": 8}
+
+# A station orders when its stock and what is on the way cover less than this.
+REORDER_HOURS = 1
+# It fills up to so many hours: inputs, upkeep, finished goods for the planet.
+TARGET_HOURS = {"input": 4, "upkeep": 12, "planet": 4}
+OUTPUT_HOURS = 2            # a producer makes its goods up to this stock
+# Freighter: Kogge, four large containers, the largest that fits every terminal.
+FREIGHTER = "Kogge"
+PLACES_PER_FREIGHTER = 4
+CONTAINER_VOLUME = 100
+CRUISE = 180.0              # u/s on average, with turning and the approach
+STOP_SECONDS = 90           # release, stow, hand out, fetch
+FREIGHTER_LOAD = 0.5        # share of its time a freighter is to be busy
+FREIGHTER_SPARE = 1         # one more for bursts and for orders the player lets lie
+EMPTIES_PER_STATION = 2     # empty containers in the cells at the start
+
+
+def game_demand():
+    """Final demand of the game per hour, by station."""
+    out = {}
+
+    def add(site, gid, amount, kind):
+        if amount > 0:
+            have = out.get((site, gid), (0.0, kind))[0]
+            out[(site, gid)] = (have + amount, kind)
+
+    for site in PLACES:
+        for gid, amount in UPKEEP.items():
+            add(site, gid, amount, "upkeep")
+    for gid, amount in DEMAND["Habitat, Bevölkerung"].items():
+        add("habitat", gid, amount, "input")
+    for gid, amount in DEMAND["Beide Hauptquartiere"].items():
+        add("headquarters", gid, amount / 2, "input")
+        add("sector_hq", gid, amount / 2, "input")
+    for gid, amount in DEMAND["Wache, Plattformen, Satelliten"].items():
+        add("guard", gid, amount, "input")
+    for gid, amount in DEMAND["Forschung"].items():
+        add("research", gid, amount, "input")
+    for gid, amount in PLANET.items():
+        add("trade", gid, amount, "planet")
+    return out
+
+
+def game_need():
+    """Units per hour of every good to satisfy `game_demand` (no modules)."""
+    need = {g: 0.0 for g in GOODS}
+    for (_site, gid), (amount, _kind) in game_demand().items():
+        need[gid] += amount
+    for gid in reversed(topological(GOODS)):
+        if gid in PRIMARY and GOODS[gid][0] != "module":
+            _st, _grp, _out, qty, inputs, _s, _e = PRIMARY[gid]
+            for k, v in inputs.items():
+                need[k] += need[gid] / qty * v
+    return need
+
+
+GAME_NEED = game_need()
+
+
+def game_utilisation():
+    out = {}
+    for gid, (st, grp, _o, qty, _i, seconds, _e) in PRIMARY.items():
+        if GOODS[gid][0] != "module":
+            out[(st, grp)] = out.get((st, grp), 0) + GAME_NEED[gid] / qty * seconds / (LINES[st][grp] * 3600)
+    return out
+
+
+def flows():
+    """What is carried per hour: (good, from, to) -> (units, kind).  Raw goods
+    come to their users as a fixed inflow and are not carried."""
+    out = {}
+
+    def add(gid, dst, amount, kind):
+        if gid in RAW_PRICE or amount <= 0 or PRIMARY[gid][0] == dst:
+            return
+        key = (gid, PRIMARY[gid][0], dst)
+        have, first = out.get(key, (0.0, kind))
+        out[key] = (have + amount, first)
+
+    for gid, (st, _grp, _o, qty, inputs, _s, _e) in PRIMARY.items():
+        if GOODS[gid][0] != "module":
+            for k, v in inputs.items():
+                add(k, st, GAME_NEED[gid] / qty * v, "input")
+    for (site, gid), (amount, kind) in game_demand().items():
+        add(gid, site, amount, kind)
+    return out
+
+
+def lot(gid, rate, kind):
+    """Units of one order: from the reorder point up to the target, at most one
+    container."""
+    full = int(CONTAINER_VOLUME / GOODS[gid][1] + 1e-9)
+    return max(1, min(full, math.ceil(rate * (TARGET_HOURS[kind] - REORDER_HOURS) - 1e-9)))
+
+
+def freight():
+    """Figures per hour of the freight in the home sector."""
+    orders, volume, pairs = 0.0, 0.0, {}
+    for (gid, src, dst), (rate, kind) in flows().items():
+        per_hour = rate / lot(gid, rate, kind)
+        orders += per_hour
+        volume += rate * GOODS[gid][1]
+        pairs.setdefault((src, dst), []).append(per_hour)
+    # One trip serves one pair of stations; bundling is limited by what is due.
+    trips = sum(max(max(rates), sum(rates) / PLACES_PER_FREIGHTER) for rates in pairs.values())
+    leg = sum(math.dist(PLACES[a], PLACES[b]) for a, b in pairs) / len(pairs)
+    seconds = 2 * leg / CRUISE + 2 * STOP_SECONDS
+    per_freighter = 3600 / seconds
+    return {"relations": len(flows()), "pairs": len(pairs), "volume": volume, "orders": orders,
+            "trips": trips, "leg": leg, "seconds": seconds, "per_freighter": per_freighter,
+            "needed": math.ceil(trips / (per_freighter * FREIGHTER_LOAD)),
+            "freighters": math.ceil(trips / (per_freighter * FREIGHTER_LOAD)) + FREIGHTER_SPARE}
+
+
+def check_freight():
+    fail = []
+    for (st, grp), used in game_utilisation().items():
+        if used > MAX_UTILISATION:
+            fail.append(f"game demand: line group {st}/{grp}: {used:.0%}")
+    for gid in PLANET:
+        if GOODS[gid][0] not in ("end", "luxury", "ammo"):
+            fail.append(f"planet takes {gid}, which is no finished good")
+    for gid, data in GOODS.items():
+        if data[0] in ("end", "luxury", "ammo") and gid not in PLANET:
+            fail.append(f"planet does not take {gid}")
+    if set(PLACES) != set(CELLS) or len(PLACES) != MANNED_SITES:
+        fail.append("station list of the freight does not fit")
+    for site, cells in CELLS.items():
+        if cells < PLACES_PER_FREIGHTER:
+            fail.append(f"{site}: {cells} cells are too few for one freighter")
+    figures = freight()
+    if not 2 <= figures["freighters"] <= 8:
+        fail.append(f"{figures['freighters']} freighters")
+    return fail
+
+
 # ------------------------------------------------------------------- checks ---
 def kind(gid):
     """What principle 6 counts: all ammunition is one kind, a module family one."""
@@ -728,7 +900,7 @@ def checks():
     for st, share in kind_shares().items():
         if share[1] > 0.2:
             fail.append(f"{st} makes {share[1]:.0%} of all goods")
-    return fail + check_code()
+    return fail + check_freight() + check_code()
 
 
 # ------------------------------------------------------------------- tables ---
@@ -1021,6 +1193,63 @@ def route_table():
     return table(["Gut", "Einheiten", "Volumen", "Einkauf", "Erlös", "Gewinn"], rows, ["---", R, R, R, R, R])
 
 
+def planet_table():
+    rows = []
+    for gid, amount in PLANET.items():
+        if GOODS[gid][0] != "ammo":
+            rows.append([f"`{gid}`", GOODS[gid][5], STATION_NAME[PRIMARY[gid][0]], dec(amount),
+                         dec(lot(gid, amount, "planet")), num(PRICE[gid] * amount)])
+    packs = sum(COMBAT_PACKS.values())
+    rows.append(["24 Sorten", "Munition (Mengen wie „Bedarf/h“ in 3.2)", STATION_NAME["arsenal"],
+                 num(packs), "je Sorte", num(sum(PRICE[k] * v for k, v in COMBAT_PACKS.items()))])
+    total = sum(PRICE[k] * v for k, v in PLANET.items())
+    rows.append(["**Summe**", "", "", "", "", f"**{num(total)}**"])
+    return table(["ID", "Gut", "kommt aus", "Verbrauch/h", "Auftragsmenge", "Wert/h"], rows,
+                 ["---", "---", "---", R, R, R])
+
+
+def game_lines_table():
+    used = game_utilisation()
+    rows = []
+    for st, groups in LINES.items():
+        cells = [f"{GROUP_NAME[g]} {percent(used[(st, g)])}" for g in groups if (st, g) in used]
+        if cells:
+            rows.append([STATION_NAME[st], " · ".join(cells)])
+    return table(["Station", "Auslastung je Liniengruppe im Spiel"], rows)
+
+
+def inflow():
+    """Raw goods per hour and station: (good, station) -> units."""
+    out = {}
+    for gid, (st, _grp, _o, qty, inputs, _s, _e) in PRIMARY.items():
+        if GOODS[gid][0] != "module":
+            for k, v in inputs.items():
+                if k in RAW_PRICE and GAME_NEED[gid] > 0:
+                    out[(k, st)] = out.get((k, st), 0) + GAME_NEED[gid] / qty * v
+    return out
+
+
+def inflow_table():
+    rows = [[f"`{gid}`", GOODS[gid][5], STATION_NAME[st], num(amount)]
+            for (gid, st), amount in sorted(inflow().items(), key=lambda kv: list(RAW_PRICE).index(kv[0][0]))]
+    return table(["ID", "Rohstoff", "an", "je Stunde"], rows, ["---", "---", "---", R])
+
+
+def freight_table():
+    f = freight()
+    rows = [["Lieferbeziehungen (Gut, von, nach)", num(f["relations"])],
+            ["Stationspaare", num(f["pairs"])],
+            ["Frachtvolumen je Stunde", num(f["volume"])],
+            ["Aufträge (Container) je Stunde", num(f["orders"])],
+            ["Fahrten je Stunde", num(f["trips"])],
+            ["Mittlere Strecke einer Fahrt", f"{num(f['leg'])} u"],
+            ["Dauer eines Umlaufs", f"{num(f['seconds'])} s"],
+            ["Fahrten je Frachter und Stunde", num(f["per_freighter"], 1)],
+            [f"Frachter rechnerisch, ausgelastet zu {percent(FREIGHTER_LOAD)}", f["needed"]],
+            [f"**Frachter ({FREIGHTER}) im Heimatsektor**, mit Reserve", f"**{f['freighters']}**"]]
+    return table(["Frage", "Ergebnis"], rows, ["---", R])
+
+
 BLOCKS = {
     **{f"goods-{t}": (lambda t=t: goods_table(t)) for t in
        ["raw", "refined", "intermediate", "component", "end", "luxury"]},
@@ -1042,6 +1271,10 @@ BLOCKS = {
     "build-structures": lambda: build_table(STRUCTURES),
     "ammo-supply": ammo_supply_table,
     "routes": route_table,
+    "planet": planet_table,
+    "game-lines": game_lines_table,
+    "freight": freight_table,
+    "inflow": inflow_table,
 }
 MARK = re.compile(r"<!-- gen:([\w-]+) -->\n(.*?)<!-- /gen -->", re.S)
 
@@ -1072,6 +1305,7 @@ def main():
                 b = build_row(name, entry)
                 print(f"  build {name:9} {b['minutes']:5.1f} min, {b['trips']:3} trips, {b['bottleneck']}")
         print("fleet", {k: round(v, 1) for k, v in fleet().items()})
+        print("freight", {k: round(v, 1) for k, v in freight().items()})
         print("OK" if not fail else f"FAIL {len(fail)}")
     for f in fail:
         print("  ", f, file=sys.stderr)
