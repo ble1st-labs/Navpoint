@@ -20,7 +20,7 @@ Stand: 31.12.2026. Diese Datei wird nach jedem abgeschlossenen Schritt nachgefü
 | 6 | Befehle 4: Arbeit | Bauen (Baustellen stellen Lieferaufträge), Minen legen, Bergen. |
 | 7 | Befehle 5: Gas | Gas sammeln; dafür braucht es zuerst Gaswolken. |
 
-Die Befehle gelten auch für die eigenen Schiffe des Spielers.
+Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und Befehle werden samt Fortschritt im Spielstand gespeichert und laufen nach dem Laden unverändert weiter.
 
 ## Später (noch nicht beauftragt)
 
