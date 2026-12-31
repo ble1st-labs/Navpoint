@@ -10,6 +10,8 @@ Stand: 31.12.2026. Diese Datei wird nach jedem abgeschlossenen Schritt nachgefü
 
 ## Warteschlange
 
+Abläufe, Befehle und was je Schritt fertig sein muss: [docs/orders.md](docs/orders.md).
+
 | Nr. | Schritt | Inhalt |
 |---|---|---|
 | 1 | Flüge in nicht geladenen Sektoren | NPC-Bewegung wird dort auf die Grenzen des geladenen Sektors beschnitten. Auf die eigenen Grenzen umstellen und testen. |
