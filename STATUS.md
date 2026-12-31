@@ -7,6 +7,8 @@ Stand: 31.12.2026. Diese Datei wird nach jedem abgeschlossenen Schritt nachgefü
 | Schritt | Inhalt |
 |---|---|
 | Auftragsbrett und Frachter | Jede Station meldet, was geliefert und was abgeholt werden muss. Frachter aller Größen tauschen Container am Frachtterminal (ohne Liegeplatz, mit Manövrieren). NPC-Händler fahren ebenso als Frachter. |
+| Befehle: Grundlagen und Kampf (parallel, eigene Projektkopie) | Schritte 3 und 5 der Warteschlange: Leitstelle, Fliege nach, Docke an, Warten, Haltungen, Patrouille, Bewachen, Angreifen, Flucht. |
+| Gas (parallel, eigene Projektkopie) | Schritt 7 der Warteschlange: Gaswolken und Gassammler. |
 
 ## Warteschlange
 
