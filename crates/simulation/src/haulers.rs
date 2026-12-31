@@ -32,6 +32,7 @@ use crate::industry::economy_sites;
 use crate::installation::{StationFrame, stations_in, way_around};
 use crate::modules::ModuleInventory;
 use crate::orders::{Carrier, OrderBook, OrderState, order_rank};
+use crate::player_orders::kept_on_board;
 use crate::terminal::{
     CellSlot, TerminalStocks, containers_in, free_slots, station_of, stored_centre,
 };
@@ -311,42 +312,68 @@ pub fn spawn_home_fleet(world: &mut World) {
 /// Give every terminal of `sector` up to two empty large containers, as long as
 /// four cells stay free.
 pub fn seed_spare_containers(world: &mut World, sector: u32) {
-    let size = FreightSize::Large;
     for station in stations_in(world, sector) {
-        let Some(terminal) = station.kind.spec().terminal else {
-            continue;
-        };
-        loop {
-            let held = cell_holders(world, sector, &station);
-            let spares = held.iter().filter(|(_, c)| is_spare(c, size)).count();
-            let slots = free_slots(station.kind, &terminal, &held, &[], size, terminal.at);
-            let Some(&slot) = slots.first() else {
-                break;
-            };
-            if spares >= SPARES || slots.len() <= FREE_CELLS {
-                break;
-            }
-            let Some(centre) = stored_centre(&terminal, slot, size) else {
-                break;
-            };
-            let id = crate::freight::next_container_id(world);
-            let position = station.world(centre) - station.rotation() * size.shape().offset;
-            world.spawn(FreightContainer {
-                id,
-                sector,
-                size,
-                link: FreightLink::Stored(slot),
-                unit: ContainerUnit {
-                    berth: 0,
-                    position,
-                    phase: ContainerPhase::Floating,
-                    volume: 0.0,
-                    mass: 0.0,
-                    cargo: Vec::new(),
-                },
-            });
-        }
+        while spares(world, sector, &station, station.position).len() < SPARES
+            && add_spare(world, sector, &station).is_some()
+        {}
     }
+}
+
+/// The empty large containers in the cells of `station`, the nearest to `from`
+/// first.
+pub(crate) fn spares(
+    world: &mut World,
+    sector: u32,
+    station: &StationFrame,
+    from: Vec3,
+) -> Vec<(Entity, FreightContainer)> {
+    let mut found = cell_holders(world, sector, station);
+    found.retain(|(_, c)| is_spare(c, FreightSize::Large));
+    found.sort_by(|a, b| {
+        let near = |c: &FreightContainer| c.unit.position.distance(from);
+        near(&a.1).total_cmp(&near(&b.1)).then(a.1.id.cmp(&b.1.id))
+    });
+    found
+}
+
+/// The cell in which `station` can set out a further empty large container, as
+/// long as four cells stay free.
+pub(crate) fn spare_slot(
+    world: &mut World,
+    sector: u32,
+    station: &StationFrame,
+) -> Option<CellSlot> {
+    let terminal = station.kind.spec().terminal?;
+    let held = cell_holders(world, sector, station);
+    let size = FreightSize::Large;
+    let slots = free_slots(station.kind, &terminal, &held, &[], size, terminal.at);
+    slots.first().copied().filter(|_| slots.len() > FREE_CELLS)
+}
+
+/// Set out an empty large container in a cell of `station` and return its
+/// number.
+pub(crate) fn add_spare(world: &mut World, sector: u32, station: &StationFrame) -> Option<u32> {
+    let size = FreightSize::Large;
+    let terminal = station.kind.spec().terminal?;
+    let slot = spare_slot(world, sector, station)?;
+    let centre = stored_centre(&terminal, slot, size)?;
+    let id = crate::freight::next_container_id(world);
+    let position = station.world(centre) - station.rotation() * size.shape().offset;
+    world.spawn(FreightContainer {
+        id,
+        sector,
+        size,
+        link: FreightLink::Stored(slot),
+        unit: ContainerUnit {
+            berth: 0,
+            position,
+            phase: ContainerPhase::Floating,
+            volume: 0.0,
+            mass: 0.0,
+            cargo: Vec::new(),
+        },
+    });
+    Some(id)
 }
 
 // ---------------------------------------------------------------------------
@@ -1105,6 +1132,7 @@ fn assign(world: &mut World, hauler: &mut Hauler, sites: &BTreeSet<(u32, usize)>
         .filter(|order| {
             order.sector == sector
                 && order.state == OrderState::Ready
+                && !kept_on_board(world, order)
                 && good_class(order.good)
                     .is_some_and(|class| order.amount as f32 * class.unit_volume <= size.volume())
         })

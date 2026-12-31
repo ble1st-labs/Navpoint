@@ -61,6 +61,8 @@ Die Game-App ruft dieselbe Funktion aus `FixedUpdate` auf. `Time<Fixed>` und `FI
 
 Nach der Produktion derselben Sekunde führt `orders.rs` das Auftragsbrett (`OrderBook`, `docs/trade-concept.md` §5.8). `haulers.rs` bewegt die Frachter (`Haulers`) einmal je Schritt, direkt nach dem Leeren der `TractorHolds`; ohne Brett ruht beides. Frachter liegen in `SectorRegistry::npcs` statt im Inhalt des geladenen Sektors und sind außerhalb ihres Sektors `Disabled`. Ihr Weg hängt nicht von den Strahlen ab (`HaulBeams` ist nur Darstellung). Halteplatz und Zellenwege je Stationsart und Schiffsklasse findet `haul_plan.rs` beim ersten Bedarf und merkt sie sich; die Suche dauert bis zu einer halben Sekunde, deshalb rechnet die App sie beim Start in einem eigenen Thread vor (`prepare_haul_plans`).
 
+`player_orders.rs` führt einmal je Sekunde, direkt nach dem Brett, die Aufträge des gesteuerten Schiffs ([orders.md](orders.md) §7): Container füllen und ausgeben, beim Empfänger buchen. Gespeichert ist davon nur der Auftrag selbst (`Carrier::Player` mit Frist und Containernummer). Annehmen und Zurückgeben kommen als `AcceptOrder` und `ReturnOrder` über die `CommandQueue`, eine Lieferung meldet `SimulationEvent::OrderDelivered`. In der App ist `order_panel.rs` das Brett; offen ersetzt es das Baufeld an derselben Stelle.
+
 Schürfer mit `NpcMiner::deliver` fliegen statt zum Verkauf zu einer Station ihres Heimatsektors und buchen dort in den Bestand, im geladenen wie im verpackten Sektor (`mining::step_delivery`). Ein Handelszentrum lässt sich nur in Sektoren mit Planet bestellen (`ConstructionError::NotPlanetSector`).
 
 ## Befehle

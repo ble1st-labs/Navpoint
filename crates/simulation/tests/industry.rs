@@ -142,13 +142,56 @@ fn nothing_happens_without_the_economy_and_a_second_is_sixty_steps() {
     assert_eq!(world.resource::<Industry>().second, 0);
     step(&mut world);
     assert_eq!(world.resource::<Industry>().second, 1);
-    // The first second gives an hour of every input and output.
-    let alloy = stock_rule(DockKind::Industry, "alloy").unwrap();
-    let start = alloy.taken_per_hour().ceil() as u32;
-    let used = world.resource::<Industry>().jobs.len() as u32;
-    assert!(used > 0);
-    let left = have(&world, DockKind::Industry, "alloy");
-    assert!(left < start && left + 2 * used >= start, "{left} {start}");
+    assert!(!world.resource::<Industry>().jobs.is_empty());
+}
+
+#[test]
+fn the_start_stock_is_scattered_between_an_hour_of_need_and_the_target() {
+    let kinds = [DockKind::Trade, DockKind::Industry, DockKind::Habitat];
+    let start = || {
+        let mut world = economy(&kinds);
+        // The first second of a new economy.
+        world.insert_resource(Industry::default());
+        let report = advance_industry_second(&mut world);
+        (world, report)
+    };
+    let (world, report) = start();
+    let mut shares = Vec::new();
+    for kind in kinds {
+        for rule in stock_rules(kind) {
+            let hourly = if rule.made_here {
+                game_need(rule.good)
+            } else {
+                rule.taken_per_hour()
+            };
+            let hour = ((hourly - 1e-6).ceil().max(0.0) as u32).min(rule.target);
+            // What the first second used or consumed had been there.
+            let gone: u32 = report
+                .used
+                .iter()
+                .chain(&report.consumed)
+                .filter(|b| b.station == kind && b.good == rule.good)
+                .map(|b| b.units)
+                .sum();
+            let got = have(&world, kind, rule.good) + gone;
+            assert!(
+                (hour..=rule.target).contains(&got),
+                "{kind:?} {}: {got} outside {hour}..={}",
+                rule.good,
+                rule.target
+            );
+            if rule.target > hour + 10 {
+                shares.push(f64::from(got - hour) / f64::from(rule.target - hour));
+            }
+        }
+    }
+    // Spread over the whole span, not bunched at one end.
+    assert!(shares.iter().any(|&share| share < 0.2));
+    assert!(shares.iter().any(|&share| share > 0.8));
+    assert_eq!(
+        world.resource::<TerminalStocks>(),
+        start().0.resource::<TerminalStocks>()
+    );
 }
 
 #[test]

@@ -927,6 +927,11 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
                 columns.definition = Some(builder.to_string());
                 columns.slot_ordinal = Some(*slot as usize);
             }
+            CommandState::AcceptOrder { ship_id, order }
+            | CommandState::ReturnOrder { ship_id, order } => {
+                columns.ship = Some(ship_id.clone());
+                columns.slot_ordinal = Some(*order as usize);
+            }
             CommandState::HandOutContainer { ship_id, container } => {
                 columns.ship = Some(ship_id.clone());
                 columns.slot_ordinal = Some(*container as usize);

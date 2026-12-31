@@ -15,6 +15,7 @@ use crate::escape_pods::{EscapePodError, command_involves_ejected};
 use crate::fire_control::{TurretMode, set_turret_mode};
 use crate::modules::{ModuleError, ModuleInventory};
 use crate::moorings::{ShipChangeError, board, take_over};
+use crate::player_orders::{OrderError, accept_order, return_order};
 use crate::state::{mount_module, set_module_active, swap_reactor, swap_weapon, unmount_module};
 use crate::station_modules::{
     ProductionStartCommand, RepairRequestCommand, StationModuleError, cancel_repair,
@@ -189,6 +190,16 @@ pub enum SimulationCommand {
         ship: Entity,
         action: FleetAction,
     },
+    /// Take the freight order with this number, see [`crate::player_orders`].
+    AcceptOrder {
+        ship: Entity,
+        order: u32,
+    },
+    /// Give an accepted freight order back.
+    ReturnOrder {
+        ship: Entity,
+        order: u32,
+    },
 }
 
 impl SimulationCommand {
@@ -268,6 +279,13 @@ pub enum CommandError {
     Construction(ConstructionError),
     ShipChange(ShipChangeError),
     Fleet(FleetError),
+    Order(OrderError),
+}
+
+impl From<OrderError> for CommandError {
+    fn from(error: OrderError) -> Self {
+        Self::Order(error)
+    }
 }
 
 impl From<CargoError> for CommandError {
@@ -366,6 +384,8 @@ pub enum CommandSuccess {
     /// The ship the player flies now.
     ShipChanged(Entity),
     FleetOrdered,
+    OrderAccepted,
+    OrderReturned,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -830,6 +850,12 @@ pub fn execute_command(
                 .map(|()| CommandSuccess::FleetOrdered)
                 .map_err(CommandError::from)
         }
+        SimulationCommand::AcceptOrder { ship, order } => accept_order(world, ship, order)
+            .map(|()| CommandSuccess::OrderAccepted)
+            .map_err(CommandError::from),
+        SimulationCommand::ReturnOrder { ship, order } => return_order(world, ship, order)
+            .map(|()| CommandSuccess::OrderReturned)
+            .map_err(CommandError::from),
     }
 }
 

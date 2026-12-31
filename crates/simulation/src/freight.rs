@@ -656,6 +656,23 @@ impl Room {
     }
 }
 
+/// Whether `ship` has a place for one more container of `size`, counting what
+/// the terminals are already putting out for it.
+pub fn place_free(world: &mut World, ship: Entity, size: FreightSize) -> bool {
+    let Some(class) = class_of(world, ship) else {
+        return false;
+    };
+    let coming = world
+        .query::<&FreightContainer>()
+        .iter(world)
+        .filter(|c| matches!(c.link, FreightLink::HandingOut { to: Some(to), .. } if to == ship))
+        .map(|c| places_taken(class, c.size))
+        .sum::<usize>();
+    let mut room = Room::of(world, ship, class);
+    room.used += coming;
+    room.berth_for(size, None).is_some()
+}
+
 /// A terminal has put out `container` for `ship`: fetch it, if the ship still
 /// can and is in reach.
 pub(crate) fn hand_to_ship(world: &mut World, ship: Entity, container: Entity) -> bool {

@@ -85,6 +85,12 @@ fn second(world: &mut World, ticks: u32) -> IndustryReport {
     report
 }
 
+/// Let the time pass for which freighters leave new orders to the player, for
+/// tests which move the freighters without the clock of the economy.
+fn board_time_over(world: &mut World) {
+    world.resource_mut::<Industry>().second += BOARD_SECONDS;
+}
+
 /// Every unit of every good which exists: in a stock, held by an order or in a
 /// container.
 fn goods(world: &mut World) -> BTreeMap<&'static str, u32> {
@@ -325,6 +331,7 @@ fn carry(world: &mut World) {
 fn leaving_the_sector_in_any_phase_loses_nothing() {
     let mut world = home();
     second(&mut world, 60);
+    board_time_over(&mut world);
     let count = containers(&mut world);
     let expected = goods(&mut world);
     let wanted = [
@@ -381,7 +388,12 @@ fn leaving_the_sector_in_any_phase_loses_nothing() {
 #[test]
 fn a_destroyed_freighter_leaves_its_load_and_the_board_offers_the_rest_again() {
     let mut world = home();
+    // An empty store is filled with several loads of one way.
+    second(&mut world, 1);
+    let key = TerminalStocks::key(HOME_SECTOR, DockKind::Industry);
+    world.resource_mut::<TerminalStocks>().stocks.remove(&key);
     second(&mut world, 60);
+    board_time_over(&mut world);
     let expected = goods(&mut world);
     let count = containers(&mut world);
     let of = |world: &World, state: fn(&OrderState) -> bool, h: &Hauler| {
@@ -461,6 +473,7 @@ fn a_destroyed_freighter_leaves_its_load_and_the_board_offers_the_rest_again() {
 fn a_destroyed_receiver_gets_nothing_and_the_load_goes_back() {
     let mut world = home();
     second(&mut world, 60);
+    board_time_over(&mut world);
     let expected = goods(&mut world);
     let mut victim = None;
     for _ in 0..600 * 60 {

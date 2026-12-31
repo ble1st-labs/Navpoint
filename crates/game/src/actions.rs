@@ -48,6 +48,14 @@ pub(crate) enum M2Action {
     BuildCancel,
     /// Board a coupled ship of one's own, or take a finished one over.
     ShipConfirm,
+    /// Open or close the order board of the terminal at hand.
+    BoardToggle,
+    /// Choose the next order on the board.
+    BoardSelect,
+    /// Take the chosen order.
+    OrderAccept,
+    /// Give an own order back.
+    OrderReturn,
 }
 
 #[derive(Resource, Default)]
@@ -133,6 +141,10 @@ pub(crate) fn read_action_keyboard(
         (KeyCode::KeyH, M2Action::Repair),
         (KeyCode::KeyP, M2Action::Production),
         (KeyCode::KeyX, M2Action::Eject),
+        (KeyCode::F1, M2Action::BoardToggle),
+        (KeyCode::F2, M2Action::BoardSelect),
+        (KeyCode::F3, M2Action::OrderAccept),
+        (KeyCode::F4, M2Action::OrderReturn),
         (KeyCode::F5, M2Action::Save),
         (KeyCode::F9, M2Action::LoadGame),
         (KeyCode::Digit1, M2Action::ArmoryMount),
@@ -479,6 +491,10 @@ fn perform_action(world: &mut World, action: M2Action) {
         | M2Action::BuildDeliver
         | M2Action::BuildCancel
         | M2Action::ShipConfirm => crate::build_panel::perform(world, action),
+        M2Action::BoardToggle
+        | M2Action::BoardSelect
+        | M2Action::OrderAccept
+        | M2Action::OrderReturn => crate::order_panel::perform(world, action),
     }
 }
 

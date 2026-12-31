@@ -110,6 +110,14 @@ pub(crate) enum CommandState {
         module: ModuleRef,
         enabled: bool,
     },
+    AcceptOrder {
+        ship_id: String,
+        order: u32,
+    },
+    ReturnOrder {
+        ship_id: String,
+        order: u32,
+    },
     HandOutContainer {
         ship_id: String,
         container: u32,
@@ -191,6 +199,8 @@ impl CommandState {
             Self::StartProduction { .. } => "start_production",
             Self::SetProductionEnabled { .. } => "set_production_enabled",
             Self::HandOutContainer { .. } => "hand_out_container",
+            Self::AcceptOrder { .. } => "accept_order",
+            Self::ReturnOrder { .. } => "return_order",
             Self::ContainerTransfer { .. } => "container_transfer",
             Self::Couple { .. } => "couple",
             Self::Uncouple { .. } => "uncouple",
@@ -462,6 +472,14 @@ pub(crate) fn capture_command(
         SimulationCommand::Uncouple { ship } => Ok(CommandState::Uncouple {
             ship_id: ids.require_entity(ship)?,
         }),
+        SimulationCommand::AcceptOrder { ship, order } => Ok(CommandState::AcceptOrder {
+            ship_id: ids.require_entity(ship)?,
+            order,
+        }),
+        SimulationCommand::ReturnOrder { ship, order } => Ok(CommandState::ReturnOrder {
+            ship_id: ids.require_entity(ship)?,
+            order,
+        }),
         SimulationCommand::HandOutContainer { ship, container } => {
             Ok(CommandState::HandOutContainer {
                 ship_id: ids.require_entity(ship)?,
@@ -670,6 +688,14 @@ pub(crate) fn restore_command(
         }
         CommandState::Uncouple { ship_id } => Ok(SimulationCommand::Uncouple {
             ship: entity(ids, ship_id)?,
+        }),
+        CommandState::AcceptOrder { ship_id, order } => Ok(SimulationCommand::AcceptOrder {
+            ship: entity(ids, ship_id)?,
+            order: *order,
+        }),
+        CommandState::ReturnOrder { ship_id, order } => Ok(SimulationCommand::ReturnOrder {
+            ship: entity(ids, ship_id)?,
+            order: *order,
         }),
         CommandState::HandOutContainer { ship_id, container } => {
             Ok(SimulationCommand::HandOutContainer {
@@ -1218,6 +1244,16 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
         CommandState::Uncouple { ship_id } => {
             put_str(&mut output, "uncouple");
             put_str(&mut output, ship_id);
+        }
+        CommandState::AcceptOrder { ship_id, order } => {
+            put_str(&mut output, "accept_order");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *order);
+        }
+        CommandState::ReturnOrder { ship_id, order } => {
+            put_str(&mut output, "return_order");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *order);
         }
         CommandState::HandOutContainer { ship_id, container } => {
             put_str(&mut output, "hand_out_container");

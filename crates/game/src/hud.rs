@@ -82,6 +82,7 @@ impl Plugin for HudPlugin {
                     spawn_hud,
                     crate::armory::spawn_armory_panel,
                     crate::build_panel::spawn_build_panel,
+                    crate::order_panel::spawn_order_panel,
                 ),
             )
             .add_systems(
@@ -90,6 +91,7 @@ impl Plugin for HudPlugin {
                     sync_hud_visibility,
                     crate::armory::update_armory_panel,
                     crate::build_panel::update_build_panel,
+                    crate::order_panel::update_order_panel,
                 ),
             );
     }
@@ -846,8 +848,11 @@ pub(crate) fn update_action_labels(
             M2Action::BuildOrder => "AUFTRAG 8".to_string(),
             M2Action::BuildDeliver => "LIEFERN 9".to_string(),
             M2Action::BuildCancel => "ABBRUCH 0".to_string(),
-            // The build panel writes what it does.
-            M2Action::ShipConfirm => continue,
+            M2Action::BoardSelect => "WAHL F2".to_string(),
+            M2Action::OrderAccept => "ANNEHMEN F3".to_string(),
+            M2Action::OrderReturn => "ZURUECK F4".to_string(),
+            // The build and order panels write what these do.
+            M2Action::ShipConfirm | M2Action::BoardToggle => continue,
         };
         for child in children.iter() {
             if let Ok(mut text) = texts.get_mut(child)

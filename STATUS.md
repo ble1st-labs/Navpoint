@@ -12,7 +12,6 @@ Abläufe, Befehle und was je Schritt fertig sein muss: [docs/orders.md](docs/ord
 
 | Nr. | Schritt | Inhalt |
 |---|---|---|
-| 2 | Handel beim Andocken | Lageranzeige, Auftragsbrett, eigene Frachtaufträge des Spielers. |
 | 4 | Befehle 2: Wirtschaft | Frachtfahrt, Handel, Schürfen. |
 | 6 | Befehle 4: Arbeit | Bauen (Baustellen stellen Lieferaufträge), Minen legen, Bergen. |
 | 7 | Befehle 5: Gas | Gas sammeln als Befehl; Gaswolken und NPC-Sammler gibt es schon. |
@@ -31,6 +30,7 @@ Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und B
 
 ## Erledigt seit den Waffen (30./31.12.)
 
+- Handel beim Andocken: Brett mit Bestand und Aufträgen (`F1`–`F4`, Touch), eigene Frachtaufträge vom Annehmen bis zur Lieferung, gestreuter Startbestand ([docs/orders.md](docs/orders.md) §7)
 - Befehle 1 (Leitstelle, Fliege nach, Docke an, Warten) und Befehle 3 (Haltungen, Patrouille, Bewachen, Eskortieren, Angreifen, Flucht) in der Simulation, samt Speicherung ([docs/orders.md](docs/orders.md) §5a)
 - Flüge in nicht geladenen Sektoren rechnen mit den Grenzen ihres Sektors
 - Schilde werden gespeichert
@@ -50,6 +50,7 @@ Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und B
 - **NPC-Händler** steuern noch die alten Prototyp-Stationen; als Frachter brauchen sie eine Station mit Frachtterminal in einem zweiten Sektor (Entscheidung zur Welt).
 - **NPC-Kapseln** verschwinden beim Sektorwechsel; sie werden nicht mit dem Sektor verpackt.
 - **Händler ohne Befehl** steuern weiter die Stationsmitte an, nicht den Anflugpunkt der Leitstelle.
+- **Auftragsbrett:** Frachter lassen nicht dringende Aufträge `300 s` für den Spieler liegen; der Wert ist gesetzt, nicht im Spiel erprobt. Lohn gibt es noch keinen.
 - **Frachter** geben einen Containertausch nach 3 Minuten auf, wenn ein Schiff im Weg steht.
 - **Im Spiel von Hand erprobt** ist von den neuen Schritten noch nichts; belegt sind sie durch Tests und einzelne Bildschirmfotos.
 - **Android:** seit diesen Änderungen kein APK gebaut und nichts auf dem Gerät geprüft.

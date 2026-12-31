@@ -101,6 +101,10 @@ struct TerminalRow;
 #[derive(Component, Clone, Copy)]
 struct TerminalButton(TerminalAction);
 
+/// A button of the terminal row, scaled with it.
+#[derive(Component)]
+struct TerminalSized;
+
 #[derive(Component)]
 struct ControlsRoot;
 
@@ -135,7 +139,7 @@ type ControlNodeData = (
     Has<JoystickThumb>,
     Has<DockButton>,
     Has<PanelButton>,
-    Has<TerminalButton>,
+    Has<TerminalSized>,
 );
 
 pub(crate) struct ControlPlugin;
@@ -358,15 +362,28 @@ fn pickup_on_activate(_: On<Activate>, mut commands: Commands) {
 fn terminal_row(scale: f32) -> impl Bundle {
     (
         TerminalRow,
+        // The board button in a row of its own keeps the whole narrow enough
+        // to stay clear of the panels in the middle.
         Node {
             display: Display::None,
-            column_gap: px(4.0),
+            flex_direction: FlexDirection::Column,
+            align_items: AlignItems::Center,
+            row_gap: px(4.0),
             ..default()
         },
         children![
-            terminal_button(TerminalAction::HandOut, "AUSGEBEN", scale),
-            terminal_button(TerminalAction::Fill, "FUELLEN", scale),
-            terminal_button(TerminalAction::Empty, "LEEREN", scale),
+            board_button(scale),
+            (
+                Node {
+                    column_gap: px(4.0),
+                    ..default()
+                },
+                children![
+                    terminal_button(TerminalAction::HandOut, "AUSGEBEN", scale),
+                    terminal_button(TerminalAction::Fill, "FUELLEN", scale),
+                    terminal_button(TerminalAction::Empty, "LEEREN", scale),
+                ],
+            ),
         ],
     )
 }
@@ -374,6 +391,7 @@ fn terminal_row(scale: f32) -> impl Bundle {
 fn terminal_button(action: TerminalAction, label: &str, scale: f32) -> impl Bundle {
     (
         TerminalButton(action),
+        TerminalSized,
         ActionButton,
         Button,
         Hovered::default(),
@@ -390,6 +408,29 @@ fn terminal_button(action: TerminalAction, label: &str, scale: f32) -> impl Bund
         BorderColor::all(BORDER),
         BackgroundColor(BUTTON),
         children![text(label, 13.0, scale)],
+    )
+}
+
+/// Opens the order board; the button carries the action of its key.
+fn board_button(scale: f32) -> impl Bundle {
+    (
+        crate::actions::M2Action::BoardToggle,
+        TerminalSized,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        Node {
+            width: px(TERMINAL_BUTTON_WIDTH * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("BRETT F1", 13.0, scale)],
     )
 }
 

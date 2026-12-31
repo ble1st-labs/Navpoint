@@ -244,7 +244,9 @@ pub(crate) fn command_involves_ejected(world: &World, command: crate::Simulation
         | crate::SimulationCommand::OrderBuild { ship, .. }
         | crate::SimulationCommand::DeliverBuildMaterial { ship, .. }
         | crate::SimulationCommand::CancelBuild { ship, .. }
-        | crate::SimulationCommand::TakeOverShip { ship, .. } => check(ship),
+        | crate::SimulationCommand::TakeOverShip { ship, .. }
+        | crate::SimulationCommand::AcceptOrder { ship, .. }
+        | crate::SimulationCommand::ReturnOrder { ship, .. } => check(ship),
         crate::SimulationCommand::BoardShip { ship, partner } => {
             check(ship);
             check(partner);

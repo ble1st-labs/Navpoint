@@ -33,6 +33,7 @@ pub mod modules;
 pub mod moorings;
 pub mod orders;
 pub mod ordnance;
+pub mod player_orders;
 mod pod_beam;
 pub mod projectiles;
 pub mod reactor;
@@ -103,6 +104,7 @@ pub use modules::*;
 pub use moorings::{Moored, ShipChangeError, boardable, sync_moorings};
 pub use orders::*;
 pub use ordnance::*;
+pub use player_orders::*;
 pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS};
 pub use projectiles::*;
 pub use reactor::*;
@@ -360,6 +362,12 @@ pub enum SimulationEvent {
     /// containers, which do not fit through.
     DockingRefusedContainers {
         ship: Entity,
+    },
+    /// The goods of an order the player carried are booked at its receiver.
+    OrderDelivered {
+        order: u32,
+        good: &'static str,
+        units: u32,
     },
     /// An NPC trader bought (`bought == true`) or sold (`bought == false`)
     /// cargo at a station in `sector`.

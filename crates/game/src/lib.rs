@@ -32,6 +32,7 @@ mod mining_view;
 pub mod model_catalog;
 pub mod model_viewer;
 mod models;
+mod order_panel;
 mod ordnance;
 mod projectors;
 mod rcs;
@@ -667,6 +668,14 @@ fn log_events(world: &mut World) {
                 if let Some(mut targets) = world.get_resource_mut::<actions::TargetControlState>() {
                     targets.selected = None;
                 }
+            }
+            navpoint_simulation::SimulationEvent::OrderDelivered { order, good, units } => {
+                let name = navpoint_simulation::good_by_id(good).map_or(good, |good| good.name);
+                info!(target: "navpoint::simulation", order, good, units, "Order delivered");
+                world.init_resource::<actions::CommandFeedback>();
+                let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                feedback.last_error = None;
+                feedback.last_result = Some(format!("AUFTRAG #{order} geliefert: {units} {name}"));
             }
             navpoint_simulation::SimulationEvent::NpcTrade {
                 npc,

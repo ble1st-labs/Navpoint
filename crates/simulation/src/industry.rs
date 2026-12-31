@@ -23,6 +23,11 @@ use crate::terminal::TerminalStocks;
 /// Simulation steps per second of production.
 pub const INDUSTRY_TICKS_PER_SECOND: u32 = 60;
 
+/// The share of the golden ratio: its multiples spread evenly over 0..1.
+const GOLDEN_SHARE: f64 = 0.618;
+/// Numbers of the postings of one station in that sequence.
+const START_STRIDE: usize = 64;
+
 /// One production run on one line.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LineJob {
@@ -177,17 +182,23 @@ impl Site<'_> {
         self.stocks.take(self.sector, self.kind, rule.class, units)
     }
 
-    /// An hour of every input and output, where nothing lies yet.
+    /// Every input and output, where nothing lies yet: between an hour of the
+    /// need and the target.  A fixed sequence scatters the amounts, so that no
+    /// station starts short and the orders set in one after the other.
     fn start_stock(&mut self) {
-        for rule in stock_rules(self.kind) {
+        let station = TerminalStocks::key(self.sector, self.kind).1;
+        for (index, rule) in stock_rules(self.kind).iter().enumerate() {
             let hourly = if rule.made_here {
                 game_need(rule.good)
             } else {
                 rule.taken_per_hour()
             };
-            let amount = ((hourly - 1e-6).ceil().max(0.0) as u32).min(rule.target);
+            let hour = ((hourly - 1e-6).ceil().max(0.0) as u32).min(rule.target);
+            let number = station * START_STRIDE + index + 1;
+            let share = (number as f64 * GOLDEN_SHARE).fract();
+            let above = (f64::from(rule.target - hour) * share).floor() as u32;
             if self.have(rule) == 0 {
-                self.put(rule, amount);
+                self.put(rule, hour + above);
             }
         }
     }

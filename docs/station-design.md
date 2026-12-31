@@ -874,6 +874,7 @@ Beschlagnahmte Container wandern sichtbar in den Zollhof hinter Gitter.
 - **Ausgeben:** `N` schiebt einen Container vor seine Zelle. Wer im Feld mit `C` oder `K` holt und nichts Freies findet, bekommt ihn direkt an den Strahl; `C` bricht ab.
 - **Füllen und Leeren** (`I`, `O`): nur angedockt, zwischen Schiffsfracht und dem ersten passenden Container. Plattformen ohne Liegeplatz lagern nur.
 - **Stationsbestand:** je Station ein Warenlager, mit dem Container gefüllt und geleert werden können (`fill_from_stock`, `empty_into_stock`), noch ohne Bedienung.
+- **Aufträge des Spielers** (`F1`, [orders.md](orders.md) §7): Das Brett zeigt Bestand und Ziel je Gut und die Aufträge der Station. Für einen angenommenen Auftrag füllt der Absender einen Großcontainer und gibt ihn an das Schiff im Fangfeld; hat er keinen leeren, stellt er einen in eine freie Zelle, solange mehr als vier frei sind. Gebucht wird, wenn der Container beim Empfänger eingelagert ist.
 - **Speichern:** Zellen, laufende Züge, Bestand und wartende Befehle stehen im Spielstand.
 
 ### 12.5 Was noch fehlt

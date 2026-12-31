@@ -687,7 +687,7 @@ Eine Station braucht rund `1 000` Volumen Material, ein Horst rund `1 540`: zwei
 - Ein Rezepteingang, den niemand laufend braucht (Panzerplatten der Werft), hat als Ziel einen Container und als Grenze ein Viertel davon.
 - Eine freie Linie nimmt das Rezept ihrer Gruppe mit dem kleinsten Anteil am Ziel, dessen Eingänge da sind; laufende Aufträge zählen mit. Das Schrott-Rezept der Raffinerie ruht, solange niemand `salvage` bringt.
 - Die Werft fertigt Rumpfsektionen aus demselben Bestand, aus dem der Spieler baut.
-- Vorläufig bis Schritt 6: Der erste Takt legt von jedem Eingang und Ausgang `1 h` an, wo noch nichts liegt. Nachträglich gebaute Stationen bekommen nichts.
+- Der erste Takt legt von jedem Eingang und Ausgang, wo noch nichts liegt, den fest gestreuten Startbestand zwischen `1 h` und dem Ziel an (5.10). Nachträglich gebaute Stationen bekommen nichts.
 - Zwei Schürfer im `HOME`-Sektor liefern an die Raffinerie und bauen nur ab, solange ihr Erz fehlt.
 
 **Auftrag.** Ein Auftrag befördert **ein Gut, höchstens einen Großcontainer**, von einer Station zu einer anderen. Er steht an beiden: beim Absender als **Abholauftrag**, beim Empfänger als **Lieferauftrag**. Er hat Nummer, Gut, Menge, Von, Nach, Stand, Träger und Alter.
@@ -718,9 +718,9 @@ Eine Station braucht rund `1 000` Volumen Material, ein Horst rund `1 540`: zwei
 
 - Bestellt wird nur, wenn der Erzeuger im selben Sektor steht. Ist ein Posten zu knapp für einen Auftrag, nehmen ihn die nachrangigen desselben Guts und Absenders nicht.
 - Ohne Frachter im Sektor geht ein bereiter Auftrag von selbst **unterwegs** und kommt nach Strecke (`180 u/s`) plus `180 s` an.
-- Der Stand **vergeben** an den Spieler samt Frist ist vorbereitet; annehmen kann ihn der Spieler erst mit Schritt 6.
+- Einen nicht dringenden Auftrag lassen die Frachter `300 s` lang am Brett, damit der Spieler ihn annehmen kann ([orders.md](orders.md) §7).
 
-**Spieler** (Schritt 6). Angedockt oder im Fangfeld zeigt jede Station ihr Brett. Der Spieler nimmt einen **bereiten** Auftrag an, bekommt am Absender den gefüllten Container, bringt ihn zum Empfänger und wirft ihn dort ab. Gebucht wird beim Einlagern. Es gibt noch keinen Lohn.
+**Spieler** (umgesetzt, Schritt 6). Angedockt oder im Fangfeld zeigt jede Station ihr Brett. Der Spieler nimmt einen **bereiten** Auftrag an, bekommt am Absender den gefüllten Container, bringt ihn zum Empfänger und wirft ihn dort ab. Gebucht wird beim Einlagern. Es gibt noch keinen Lohn.
 
 ### 5.9 Frachter
 
@@ -993,7 +993,7 @@ pub fn recipes_for(station: DockKind) -> impl Iterator<Item = &'static StationRe
 | 3 ✓ | Rohstoffe und Verbrauch | fester Zufluss, Erzlieferung der Schürfer an die Raffinerie, Verbrauch der Stationen und des Planeten, Handelszentrum nur am Planeten | Stundenlauf, Depletion, Bauverbot ohne Planet |
 | 4 ✓ | Auftragsbrett | Aufträge, Reservierung, Dringlichkeit, Abbruch (5.8); Lieferung zunächst nach Flugzeit | jeder Stand und Abbruch, Erhaltung der Mengen, Stundenlauf ohne stehende Linien |
 | 5 ✓ | Sichtbare Frachter | alle Frachterklassen, Containertausch vor dem Terminal, Umlauf, Containertausch nach Zeit im fremden Sektor (5.9) | jede Klasse an jedem Terminal, Sektorwechsel mitten im Umlauf, Zerstörung, Rechenzeit |
-| 6 | Startbestand, Anzeige, Spieler | gestreuter Startbestand, Lager und Auftragsbrett beim Andocken, Spieler fährt Aufträge | Annehmen, Holen, Liefern, Rückgabe; Tastatur und Touch |
+| 6 ✓ | Startbestand, Anzeige, Spieler | gestreuter Startbestand, Lager und Auftragsbrett beim Andocken, Spieler fährt Aufträge | Annehmen, Holen, Liefern, Rückgabe; Tastatur und Touch |
 
 ### 8.3 Alle weiteren Schritte – später
 

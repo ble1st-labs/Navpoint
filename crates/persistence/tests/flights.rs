@@ -8,7 +8,7 @@ use std::collections::BTreeSet;
 
 use bevy_ecs::prelude::World;
 use bevy_math::Vec3;
-use navpoint_persistence::{SaveMetadata, SqlitePersistence, StableIdRegistry};
+use navpoint_persistence::{CommandMetadata, SaveMetadata, SqlitePersistence, StableIdRegistry};
 use navpoint_simulation::*;
 use rusqlite::Connection;
 
@@ -121,7 +121,13 @@ fn state(world: &mut World, ids: &StableIdRegistry) -> Vec<String> {
 fn check(world: &mut World, steps: u32, when: &str) {
     let temporary = tempfile::tempdir().expect("temporary directory");
     let mut store = SqlitePersistence::open(paths(temporary.path())).expect("open store");
-    let metadata = metadata(&store);
+    let mut metadata = metadata(&store);
+    let queued = world
+        .get_resource::<CommandQueue>()
+        .map_or(0, |queue| queue.commands.len());
+    metadata.command_metadata = (0..queued)
+        .map(|index| CommandMetadata::new(format!("command.{index}"), index as u64))
+        .collect();
     let ids = registered_world(world);
     let receipt = store.save_m2(world, &ids, &metadata).expect("save");
     let mut loaded = World::new();
@@ -179,6 +185,100 @@ fn flights_and_orders_go_on_identically_after_loading_in_every_phase() {
         run(&mut world, 60 * 45);
         check(&mut world, 1800, &format!("away {round}"));
     }
+}
+
+/// Put the flown ship, at rest, into the catch field of the station `kind`.
+fn fly_to(world: &mut World, kind: DockKind) {
+    let station = stations_in(world, HOME_SECTOR)
+        .into_iter()
+        .find(|station| station.kind == kind)
+        .expect("station");
+    let terminal = kind.spec().terminal.expect("terminal");
+    let front = terminal.at + Vec3::new(0.0, 25.0, terminal.field.z * 0.75);
+    let player = world.resource::<TestSector>().player;
+    world.get_mut::<Position>(player).expect("position").0 = station.world(front);
+    world.get_mut::<Velocity>(player).expect("velocity").0 = Vec3::ZERO;
+}
+
+#[test]
+fn an_order_of_the_player_is_saved_with_its_marked_container() {
+    let mut world = world();
+    let player = world.resource::<TestSector>().player;
+    despawn_containers_of(&mut world, player);
+    world.entity_mut(player).remove::<DockedTo>();
+    let order = |world: &World| {
+        world
+            .resource::<OrderBook>()
+            .orders
+            .iter()
+            .find(|order| order.state == OrderState::Ready)
+            .cloned()
+    };
+    for _ in 0..600 {
+        run(&mut world, 60);
+        if order(&world).is_some() {
+            break;
+        }
+    }
+    let order = order(&world).expect("a ready order");
+    let id = order.id;
+    let now = |world: &World| world.resource::<OrderBook>().get(id).cloned();
+
+    // The command waits in the queue.
+    fly_to(&mut world, order.to);
+    queue_command(
+        &mut world,
+        SimulationCommand::AcceptOrder {
+            ship: player,
+            order: id,
+        },
+    );
+    check(&mut world, 120, "accept queued");
+    assert!(matches!(
+        now(&world).expect("order").state,
+        OrderState::Assigned(Carrier::Player { .. })
+    ));
+
+    // The sender loads and hands the container out.
+    fly_to(&mut world, order.from);
+    for _ in 0..600 {
+        if now(&world).expect("order").container.is_some() {
+            break;
+        }
+        run(&mut world, 1);
+    }
+    let carried = now(&world).expect("order").container.expect("loaded");
+    check(&mut world, 1800, "handed out");
+    assert!(matches!(
+        now(&world).expect("order").state,
+        OrderState::Underway(Carrier::Player { .. })
+    ));
+    let link = |world: &mut World| {
+        world
+            .query::<&FreightContainer>()
+            .iter(world)
+            .find(|container| container.id == carried)
+            .expect("container")
+            .link
+    };
+    assert_eq!(link(&mut world), FreightLink::Mounted(player));
+
+    // A return waits in the queue, too.
+    queue_command(
+        &mut world,
+        SimulationCommand::ReturnOrder {
+            ship: player,
+            order: 0,
+        },
+    );
+    check(&mut world, 120, "return queued");
+
+    // Dropped at the receiver and booked there.
+    fly_to(&mut world, order.to);
+    queue_container_toggle(&mut world, player);
+    run(&mut world, 30);
+    check(&mut world, 5400, "dropped");
+    assert!(now(&world).is_none(), "{:?}", now(&world));
 }
 
 #[test]

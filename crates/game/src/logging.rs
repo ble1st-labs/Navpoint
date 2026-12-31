@@ -604,8 +604,10 @@ pub(crate) fn log_simulation_state(
 fn drain_command_results(results: &mut CommandResults, feedback: &mut CommandFeedback) {
     for result in results.items.drain(..) {
         let command = result.command;
-        // Building and changing ships speak for themselves.
-        if let Some(line) = crate::build_panel::message(&command, &result.result) {
+        // Building, changing ships and orders speak for themselves.
+        if let Some(line) = crate::build_panel::message(&command, &result.result)
+            .or_else(|| crate::order_panel::message(&command, &result.result))
+        {
             match line {
                 Ok(line) => {
                     feedback.last_error = None;

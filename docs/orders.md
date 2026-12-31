@@ -72,7 +72,7 @@ Feind ist, wer das Schiff oder seinen Schützling kürzlich getroffen hat, wer a
 |---|---|---|
 | 0 | Auftragsbrett und Frachter (umgesetzt) | jede Frachtergröße tauscht an jedem Terminal; die Wirtschaft läuft über mehrere Stunden ohne Stillstand |
 | 1 | Flüge in nicht geladenen Sektoren (umgesetzt) | Händler, Patrouillen, Schürfer, Gassammler, Frachter und befehligte Schiffe kommen in ihrem Sektor an; NPC-Kapseln gibt es dort nicht |
-| 2 | Handel beim Andocken | Lageranzeige und eigene Frachtaufträge (§7) |
+| 2 | Handel beim Andocken (umgesetzt) | Lageranzeige und eigene Frachtaufträge (§7) |
 | 3 | Befehle 1: Grundlagen (Regeln umgesetzt, ohne Bedienung) | Leitstelle, Fliege nach, Docke an, Warten, Befehle an eigene Schiffe |
 | 4 | Befehle 2: Wirtschaft | Frachtfahrt, Handel, Schürfen laufen über das Befehlssystem |
 | 5 | Befehle 3: Kampf (Regeln umgesetzt, ohne Bedienung) | Haltungen, Patrouille, Bewachen, Eskortieren, Angreifen, Flucht |
@@ -84,6 +84,15 @@ Feind ist, wer das Schiff oder seinen Schützling kürzlich getroffen hat, wer a
 - **Anzeige:** angedockt oder im Fangfeld des Terminals Bestand und Ziel je Gut sowie die Liefer- und Abholaufträge. Tastatur und Touch.
 - **Eigene Aufträge:** annehmen und zurückgeben. Ein angenommener Auftrag bleibt 10 Minuten reserviert. Der Absender füllt einen Container und gibt ihn an den Spieler; gebucht wird, wenn er beim Empfänger in der Zelle steht. Passt kein Großcontainer an das Schiff, sagt die Anzeige das.
 - **Startbestand:** je Gut zwischen einer Stunde Bedarf und dem Ziel gestreut, damit früh Aufträge entstehen.
+
+Umgesetzt in `player_orders.rs` und `order_panel.rs`:
+
+- **Brett:** `F1` oder `BRETT F1`, `F2` wählt, `F3` nimmt an, `F4` gibt zurück ([m2.md](m2.md)). Angenommen wird am Absender oder am Empfänger.
+- **Holen:** abgelegt, im Fangfeld des Absenders, mit freiem Platz für einen Großcontainer und in Reichweite der Strahlen. Die eigenen Aufträge stehen an jedem Brett unten, mit dem nächsten Schritt.
+- **Liefern:** beim Empfänger den Container abwerfen (`C`); gebucht wird, sobald er eingelagert ist. Ein Lohn folgt erst mit den Credits.
+- **Zurückgeben:** Vor dem Laden wird der Auftrag wieder bereit, ebenso solange der Container den Absender nicht verlassen hat (auch wieder dort eingelagert). Danach verfällt er; die Ware bleibt im Container und der Empfänger bestellt neu.
+- **Verlust:** Wer aussteigt, verliert geladene Aufträge; noch nicht geladene werden wieder bereit.
+- **Frachter:** Einen nicht dringenden Auftrag lassen sie bis `300 s` nach seiner Entstehung am Brett (`BOARD_SECONDS`), damit der Spieler etwas findet; dringende nehmen sie sofort. Ohne diese Frist war im Mittel weniger als ein Auftrag im ganzen Sektor frei.
 
 ## 8. Später, noch nicht beauftragt
 

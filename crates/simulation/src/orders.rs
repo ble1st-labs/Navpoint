@@ -396,4 +396,7 @@ pub fn advance_orders(world: &mut World) {
             order.state = OrderState::Underway(Carrier::Timed { arrives });
         }
     }
+
+    // The orders the player carries (`player_orders.rs`).
+    crate::player_orders::advance_player_orders(world);
 }

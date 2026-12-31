@@ -436,7 +436,7 @@ pub(crate) struct BuildButtons;
 #[derive(Component)]
 pub(crate) struct ConfirmButtons;
 
-fn root_node(scale: f32) -> Node {
+pub(crate) fn root_node(scale: f32) -> Node {
     Node {
         display: Display::None,
         position_type: PositionType::Absolute,
@@ -448,7 +448,7 @@ fn root_node(scale: f32) -> Node {
     }
 }
 
-fn button_row(scale: f32) -> Node {
+pub(crate) fn button_row(scale: f32) -> Node {
     Node {
         flex_direction: FlexDirection::Row,
         flex_wrap: FlexWrap::Wrap,
@@ -524,9 +524,11 @@ fn shown(node: &mut Mut<Node>, show: bool) {
 /// Show the panel next to a builder or a coupled ship of one's own.
 pub(crate) fn update_build_panel(world: &mut World) {
     world.init_resource::<BuildSelection>();
+    // The open order board stands in the same place.
     let in_sector = world
         .get_resource::<AppScreen>()
-        .is_none_or(|screen| *screen == AppScreen::Sector);
+        .is_none_or(|screen| *screen == AppScreen::Sector)
+        && !crate::order_panel::covers(world);
     let label = if in_sector { describe(world) } else { None };
     let (building, confirm, boarding) = match Situation::read(world).filter(|_| in_sector) {
         Some(situation) => {

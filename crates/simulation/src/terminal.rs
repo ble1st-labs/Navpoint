@@ -816,7 +816,7 @@ fn beams_free(world: &mut World, station: &StationFrame) -> bool {
 
 /// Den eingelagerten Container `id` an den Ausgabepunkt schieben lassen.  Mit
 /// `to` holt ihn dieses Schiff dort ab, sonst wartet er.
-fn start_hand_out(
+pub(crate) fn start_hand_out(
     world: &mut World,
     ship: Entity,
     id: u32,

@@ -1071,6 +1071,11 @@ fn decode_command(
         u32::try_from(required(columns.slot_ordinal, "command container")?)
             .map_err(|_| PersistenceError::InvalidState("command container".to_string()))
     };
+    // The number of a freight order shares it as well.
+    let order_number = || -> Result<u32> {
+        u32::try_from(required(columns.slot_ordinal, "command order")?)
+            .map_err(|_| PersistenceError::InvalidState("command order".to_string()))
+    };
     // The dock of a building site shares the ordinal column too.
     let dock = || -> Result<u32> {
         u32::try_from(required(columns.slot_ordinal, "command dock")?)
@@ -1268,6 +1273,14 @@ fn decode_command(
         "hand_out_container" => Ok(CommandState::HandOutContainer {
             ship_id: ship()?,
             container: container()?,
+        }),
+        "accept_order" => Ok(CommandState::AcceptOrder {
+            ship_id: ship()?,
+            order: order_number()?,
+        }),
+        "return_order" => Ok(CommandState::ReturnOrder {
+            ship_id: ship()?,
+            order: order_number()?,
         }),
         "container_transfer" => Ok(CommandState::ContainerTransfer {
             ship_id: ship()?,
