@@ -1,6 +1,6 @@
 //! Was ein Takt über die befehligten Schiffe und ihre Umgebung weiß.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -10,6 +10,7 @@ use super::{ShipOrders, Target};
 use crate::Heading;
 use crate::combat_orders::Foe;
 use crate::definitions::ShipClassDefinition;
+use crate::haulers::Other;
 use crate::installation::StationFrame;
 use crate::traffic_control::{Reservation, Site, StationRef};
 
@@ -63,6 +64,10 @@ pub(crate) struct Context {
     pub reservations: Vec<Reservation>,
     /// Belegte Halteplätze: Station, Platz, Schiff.
     pub holding: Vec<(StationRef, u8, u32)>,
+    /// Stationen der Wirtschaft, wie [`crate::TerminalStocks::key`].
+    pub economy: BTreeSet<(u32, usize)>,
+    /// Frachter und Frachtfahrten: wer welches Terminal anfliegt.
+    pub terminals: Vec<Other>,
 }
 
 impl Context {

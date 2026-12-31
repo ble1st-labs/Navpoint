@@ -192,7 +192,8 @@ fn within_leash(context: &Context, actor: &Actor, at: Vec3) -> bool {
 /// fortsetzen oder beenden.
 pub(crate) fn react(world: &mut World, context: &Context, actor: &mut Actor, foes: &[Foe]) {
     let stance = actor.orders.effective_stance(actor.miner);
-    let in_berth = actor.orders.dock.is_some_and(|dock| dock.stage.in_berth());
+    let in_berth =
+        actor.orders.at_terminal() || actor.orders.dock.is_some_and(|dock| dock.stage.in_berth());
     let Some(stance) = stance.filter(|_| !in_berth) else {
         actor.orders.reaction = None;
         return;

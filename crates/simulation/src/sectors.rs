@@ -15,6 +15,7 @@
 
 use std::collections::BTreeMap;
 
+use crate::traffic_control::prototype_control_point;
 use crate::{
     Activity, Asteroid, CargoClassDefinition, CargoHold, CombatEvents, EnergyState,
     EscapePodEjected, FreightContainer, FreightLink, Heading, MiningBeams, MiningPhase,
@@ -826,7 +827,7 @@ fn despawn_sector_content(world: &mut World) {
 /// fresh specs.  The player entity is carried over unchanged.
 pub fn load_sector(world: &mut World, id: u32) {
     if let Some(old) = world.get_resource::<TestSector>().map(|sector| sector.id) {
-        crate::haulers::settle_haulers(world, old);
+        crate::haulers::settle(world, old);
     }
     // Orders name their targets by entities of the sector they leave.
     crate::combat_orders::cease_all(world);
@@ -1284,13 +1285,13 @@ fn step_miner_for_jump(
             }
             MiningPhase::GoToSellStation if sector.id == miner.sell_sector => {
                 if let Some(&station) = sector.stations.first() {
-                    let station_pos = crate::position(world, station);
+                    let control = prototype_control_point(crate::position(world, station));
                     if step_miner_kinematics(
                         &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
-                        station_pos,
+                        control,
                         miner.arrival_radius,
                         speed,
                         dt,
@@ -1971,7 +1972,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
-                                station.position,
+                                prototype_control_point(station.position),
                                 miner.arrival_radius,
                                 miner.speed,
                                 dt,

@@ -4,17 +4,17 @@ Stand: 31.12.2026. Diese Datei wird nach jedem abgeschlossenen Schritt nachgefü
 
 ## In Arbeit
 
-Nichts.
+Nichts. Am 31.12. wurde auf Wunsch nach den damals laufenden Schritten angehalten; es ist kein weiterer Schritt begonnen.
 
-## Warteschlange
+## Hier geht es weiter
 
 Abläufe, Befehle und was je Schritt fertig sein muss: [docs/orders.md](docs/orders.md).
 
-| Nr. | Schritt | Inhalt |
-|---|---|---|
-| 4 | Befehle 2: Wirtschaft | Frachtfahrt, Handel, Schürfen. |
-| 6 | Befehle 4: Arbeit | Bauen (Baustellen stellen Lieferaufträge), Minen legen, Bergen. |
-| 7 | Befehle 5: Gas | Gas sammeln als Befehl; Gaswolken und NPC-Sammler gibt es schon. |
+| Nr. | Schritt | Inhalt | Stand |
+|---|---|---|---|
+| 6 | Befehle 4: Arbeit | Bauen (Baustellen stellen Lieferaufträge), Minen legen, Bergen. | freigegeben, nicht begonnen |
+| – | Bedienung der Befehle | siehe „Später (beauftragt, zurückgestellt)“ | freigegeben, zurückgestellt |
+| – | NPC-Händler als Frachter | braucht eine Station mit Frachtterminal in einem zweiten Sektor; Vorschlag: Handelsstation in AMBER | Entscheidung offen |
 
 Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und Befehle werden samt Fortschritt im Spielstand gespeichert und laufen nach dem Laden unverändert weiter.
 
@@ -25,11 +25,12 @@ Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und B
 ## Später (noch nicht beauftragt)
 
 - Credits, Preise, Kaufen und Verkaufen (`docs/trade-concept.md` §6 und §8.3)
-- Gassammler als Rohstoffquelle statt festem Zufluss
+- Förderschiffe für Eis, Silikat und Rohkristall samt Rohstoffbörse statt des festen Zuflusses
 - Modul- und Reaktorpreise als Daten
 
 ## Erledigt seit den Waffen (30./31.12.)
 
+- Befehle 2: Frachtfahrt, Handel, Schürfen und Gas sammeln als Befehle, auch für eigene Schiffe, samt Speicherung ([docs/orders.md](docs/orders.md) §5b)
 - Handel beim Andocken: Brett mit Bestand und Aufträgen (`F1`–`F4`, Touch), eigene Frachtaufträge vom Annehmen bis zur Lieferung, gestreuter Startbestand ([docs/orders.md](docs/orders.md) §7)
 - Befehle 1 (Leitstelle, Fliege nach, Docke an, Warten) und Befehle 3 (Haltungen, Patrouille, Bewachen, Eskortieren, Angreifen, Flucht) in der Simulation, samt Speicherung ([docs/orders.md](docs/orders.md) §5a)
 - Flüge in nicht geladenen Sektoren rechnen mit den Grenzen ihres Sektors
@@ -51,6 +52,8 @@ Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und B
 - **NPC-Kapseln** verschwinden beim Sektorwechsel; sie werden nicht mit dem Sektor verpackt.
 - **Händler ohne Befehl** steuern weiter die Stationsmitte an, nicht den Anflugpunkt der Leitstelle.
 - **Auftragsbrett:** Frachter lassen nicht dringende Aufträge `300 s` für den Spieler liegen; der Wert ist gesetzt, nicht im Spiel erprobt. Lohn gibt es noch keinen.
+- **Befehligte Schiffe** bekommen Frachtaufträge nur in Sektoren mit Frachtern. Die erste Frachtfahrt einer Klasse, die kein Frachter ist, kann etwa 0,5 s stocken; beim Verdrahten der Bedienung die Halteplätze dieser Klassen vorberechnen.
+- **Geladener Spielerauftrag** hat keine Frist: Bleibt der Container liegen, bestellt der Empfänger erst nach `F4` neu.
 - **Frachter** geben einen Containertausch nach 3 Minuten auf, wenn ein Schiff im Weg steht.
 - **Im Spiel von Hand erprobt** ist von den neuen Schritten noch nichts; belegt sind sie durch Tests und einzelne Bildschirmfotos.
 - **Android:** seit diesen Änderungen kein APK gebaut und nichts auf dem Gerät geprüft.

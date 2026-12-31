@@ -11,6 +11,7 @@
 //! [`Reaction`] läuft, ruht die Warteschlange und behält ihren Fortschritt.
 
 pub(crate) mod context;
+pub(crate) mod economy;
 mod flight;
 mod jumps;
 mod run;
@@ -21,8 +22,9 @@ use bevy_math::Vec3;
 use crate::sectors::{AMBER_SECTOR, BLUE_SECTOR, HOME_SECTOR, SectorStore};
 use crate::state::ShipState;
 use crate::traffic_control::{StationRef, resolve_station};
-use crate::{EscapePodEjected, Freighter, Moored, NpcMiner, NpcShip, TestSector};
+use crate::{EscapePodEjected, Freighter, GasScoop, Moored, NpcMiner, NpcShip, TestSector};
 
+pub use economy::{CONTRACT_CARRIER, HaulWork, contract_ship};
 pub(crate) use run::advance_fleet;
 
 /// Höchstens so viele Befehle stehen in der Warteschlange eines Schiffs.
@@ -115,6 +117,16 @@ pub enum FleetOrder<T = Target> {
     Attack { target: T },
     /// Zur nächsten Station fliehen.
     Flee,
+    /// Eine Frachtfahrt für das Auftragsbrett von `sector`: reservieren, volle
+    /// Container holen, liefern, leere mitnehmen.
+    Haul { sector: u32 },
+    /// Frachtfahrten wiederholen, die dringendste zuerst, bis abgerufen.
+    Trade { sector: u32 },
+    /// Erz am Asteroiden `asteroid` abbauen und abliefern, bis abgerufen oder
+    /// das Feld leer ist.
+    Mine { sector: u32, asteroid: u32 },
+    /// Gas aus der Wolke `cloud` ansaugen und liefern, bis abgerufen.
+    Gas { sector: u32, cloud: u32 },
 }
 
 impl<T: Copy> FleetOrder<T> {
@@ -143,6 +155,10 @@ impl<T: Copy> FleetOrder<T> {
                 target: map(target),
             },
             Self::Flee => FleetOrder::Flee,
+            Self::Haul { sector } => FleetOrder::Haul { sector },
+            Self::Trade { sector } => FleetOrder::Trade { sector },
+            Self::Mine { sector, asteroid } => FleetOrder::Mine { sector, asteroid },
+            Self::Gas { sector, cloud } => FleetOrder::Gas { sector, cloud },
         }
     }
 }
@@ -162,11 +178,14 @@ pub enum OrderMode {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Task {
     pub order: FleetOrder,
-    /// Nächster Wegpunkt einer Patrouille.
+    /// Nächster Wegpunkt einer Patrouille.  Schürfen und Gas: 0 beim
+    /// Sammeln, sonst 1 + Platz der belieferten Station in [`crate::DockKind::ALL`].
     pub step: u32,
     /// Angriff: Das Ziel war schon im selben Sektor.  Eskorte: Der Begleitete
     /// hatte schon einen Befehl.
     pub seen: bool,
+    /// Gas: die angefangene Einheit.
+    pub buffer: f32,
 }
 
 impl Task {
@@ -175,6 +194,7 @@ impl Task {
             order,
             step: 0,
             seen: false,
+            buffer: 0.0,
         }
     }
 }
@@ -267,6 +287,9 @@ pub struct ShipOrders {
     pub hold: Option<Vec3>,
     pub dock: Option<DockState>,
     pub reaction: Option<Reaction>,
+    /// Die laufende Frachtfahrt des ersten [`FleetOrder::Haul`] oder
+    /// [`FleetOrder::Trade`] in der Warteschlange.
+    pub haul: Option<Box<HaulWork>>,
 }
 
 impl ShipOrders {
@@ -279,12 +302,23 @@ impl ShipOrders {
             hold: None,
             dock: None,
             reaction: None,
+            haul: None,
         }
     }
 
     /// Ob die Befehle das Schiff fliegen, nicht Pilot, Händler oder Schürfer.
     pub fn controls(&self) -> bool {
-        self.holds || !self.tasks.is_empty() || self.reaction.is_some() || self.dock.is_some()
+        self.holds
+            || !self.tasks.is_empty()
+            || self.reaction.is_some()
+            || self.dock.is_some()
+            || self.at_terminal()
+    }
+
+    /// Am Frachtterminal oder auf dem geraden Stück davor: keine Reaktion, und
+    /// das Schiff fährt auch ohne Befehl noch aus.
+    pub fn at_terminal(&self) -> bool {
+        self.haul.as_deref().is_some_and(HaulWork::at_terminal)
     }
 
     /// Die geltende Haltung; `None` ohne Befehl und Wahl.
@@ -299,6 +333,8 @@ impl ShipOrders {
             Some(
                 FleetOrder::Patrol { .. } | FleetOrder::Guard { .. } | FleetOrder::Escort { .. },
             ) => Stance::Aggressive,
+            Some(FleetOrder::Mine { .. } | FleetOrder::Gas { .. }) => Stance::Peaceful,
+            Some(FleetOrder::Haul { .. } | FleetOrder::Trade { .. }) => Stance::Defensive,
             _ if miner => Stance::Peaceful,
             _ => Stance::Defensive,
         })
@@ -338,6 +374,8 @@ pub enum FleetError {
     /// Punkte oder Wegpunkte sind unbrauchbar.
     InvalidOrder,
     QueueFull,
+    /// Dem Schiff fehlt für den Befehl die Ausrüstung.
+    MissingEquipment,
 }
 
 /// Was ein Befehl über die [`crate::CommandQueue`] tut.
@@ -423,6 +461,15 @@ fn check_order(
             }
         }
         FleetOrder::Wait | FleetOrder::Flee => {}
+        FleetOrder::Haul { sector }
+        | FleetOrder::Trade { sector }
+        | FleetOrder::Mine { sector, .. }
+        | FleetOrder::Gas { sector, .. } => {
+            if !reachable(sector) {
+                return Err(FleetError::NoRoute);
+            }
+            economy::check_order(world, ship, order)?;
+        }
         FleetOrder::Guard { target }
         | FleetOrder::Attack { target }
         | FleetOrder::Escort { target } => match target {
@@ -469,6 +516,7 @@ pub fn issue_order(
         .get_mut::<ShipOrders>(ship)
         .ok_or(FleetError::NotCommandable)?;
     let task = Task::new(order);
+    let gas = matches!(order, FleetOrder::Gas { .. });
     match mode {
         OrderMode::Replace => {
             orders.tasks = vec![task];
@@ -482,6 +530,10 @@ pub fn issue_order(
         }
     }
     orders.holds = true;
+    // The order runs the scoop now.
+    if gas {
+        world.entity_mut(ship).remove::<GasScoop>();
+    }
     Ok(())
 }
 
@@ -520,7 +572,10 @@ pub fn release_ship(world: &mut World, ship: Entity) -> Result<(), FleetError> {
         return Ok(());
     };
     let dock = orders.dock;
+    // Wer am Terminal steht, fährt erst aus.
+    let haul = orders.haul.take().filter(|haul| haul.at_terminal());
     orders.stand_down();
+    orders.haul = haul;
     orders.dock = dock.and_then(|mut dock| {
         match dock.stage {
             DockStage::Waiting { .. } | DockStage::Approach { .. } => return None,

@@ -10,11 +10,13 @@ use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
 use super::context::{Actor, Contact, Context, Place};
+use super::economy;
 use super::flight::{ARRIVE_RADIUS, Body, gate_to, guide, hull_radius, next_hop, steer};
 use super::jumps::{move_stored_npcs, send_npc};
 use super::{DockStage, DockState, FleetCounter, FleetOrder, ReactionKind, ShipOrders, Target};
 use crate::combat_orders::{self, Foe, REFUGE_RADIUS};
 use crate::docking::{DockPhase, Docks};
+use crate::haulers::MANOEUVRE_SPEED;
 use crate::installation::sector_bounds_of;
 use crate::sectors::{
     AMBER_SECTOR, BLUE_SECTOR, GATE_TRIGGER_RADIUS, HOME_SECTOR, SectorStore,
@@ -39,9 +41,11 @@ const WAYPOINT_RADIUS: f32 = 20.0;
 /// Tempo und Drehrate der Leitführung ohne Dock.
 const GUIDE_SPEED: f32 = 12.0;
 const GUIDE_TURN: f32 = 0.9;
+/// Drehrate vor einem Frachtterminal.
+const RUN_TURN: f32 = 1.2;
 
 /// Was ein Schiff in diesem Takt tut.
-enum Plan {
+pub(super) enum Plan {
     /// Halten, wo es ist.
     Hold,
     Fly {
@@ -57,6 +61,17 @@ enum Plan {
     /// Die Leitführung des Docks fliegt.
     Dockside,
     Jump(u32),
+    /// Wie `Fly`, aber auch zu Zielen außerhalb der Sektorgrenzen: eine
+    /// Station kann weiter draußen stehen, als diese bisher reichen.
+    Reach {
+        goal: Vec3,
+        face: Option<Vec3>,
+    },
+    /// Das gerade Stück vor einem Frachtterminal, wie es die Frachter fahren.
+    Run {
+        goal: Vec3,
+        yaw: f32,
+    },
 }
 
 pub(crate) fn advance_fleet(world: &mut World, config: SimulationConfig) {
@@ -64,6 +79,12 @@ pub(crate) fn advance_fleet(world: &mut World, config: SimulationConfig) {
     if world.get_resource::<FleetCounter>().is_none() {
         return;
     }
+    fly_fleet(world, config);
+    // Aufträge, deren Schiff sie nicht mehr fährt, gehen zurück aufs Brett.
+    economy::sweep_contracts(world);
+}
+
+fn fly_fleet(world: &mut World, config: SimulationConfig) {
     let Some(sector) = world.get_resource::<TestSector>().cloned() else {
         return;
     };
@@ -269,6 +290,9 @@ fn build_context(
         context.bounds.insert(at, bounds);
     }
     context.reservations = pilot_reservations(world);
+    context.economy = economy::economy_keys(world);
+    context.terminals = crate::haulers::freighter_others(world);
+    context.terminals.extend(economy::contract_others(world));
     for actor in actors {
         record(&mut context, actor);
     }
@@ -280,6 +304,7 @@ fn record(context: &mut Context, actor: &Actor) {
     let id = actor.orders.id;
     context.reservations.retain(|other| other.ship != id);
     context.holding.retain(|&(_, _, ship)| ship != id);
+    economy::record(context, actor);
     let Some(dock) = actor.orders.dock else {
         return;
     };
@@ -366,7 +391,7 @@ fn move_moored(world: &mut World, ship: Entity, from: u32, to: u32, resident: u3
 }
 
 /// Der Auftrag an der Spitze ist erledigt.
-fn finish(actor: &mut Actor) -> Plan {
+pub(super) fn finish(actor: &mut Actor) -> Plan {
     actor.orders.tasks.remove(0);
     actor.orders.hold = None;
     Plan::Hold
@@ -421,7 +446,14 @@ fn advance(world: &mut World, context: &mut Context, actor: &mut Actor) -> Optio
     combat_orders::react(world, context, actor, &foes);
     let mut jump = None;
     if actor.orders.controls() {
-        if let Some(entity) = resident
+        // Die Strahlen eines Schürfenden führt sein Auftrag.
+        let mining = actor.orders.reaction.is_none()
+            && matches!(
+                actor.orders.tasks.first().map(|task| task.order),
+                Some(FleetOrder::Mine { .. })
+            );
+        if !mining
+            && let Some(entity) = resident
             && let Some(mut beams) = world.get_mut::<MiningBeams>(entity)
             && !beams.beams.is_empty()
         {
@@ -467,6 +499,11 @@ fn plan(world: &mut World, context: &mut Context, actor: &mut Actor, foes: &[Foe
     if actor.orders.tasks.len() > 1 && actor.orders.tasks[0].order == FleetOrder::Wait {
         finish(actor);
     }
+    economy::settle_work(actor);
+    // Am Terminal wird zu Ende getauscht und ausgefahren.
+    if actor.orders.at_terminal() {
+        return economy::terminal_plan(world, context, actor);
+    }
     maintain_dock(actor);
     if let Some(dock) = actor.orders.dock {
         return dock_plan(world, context, actor, dock);
@@ -511,7 +548,7 @@ fn attack_plan(world: &World, context: &Context, actor: &Actor, target: Target) 
 }
 
 /// Durch die Tore nach `sector`, falls das Schiff nicht schon dort ist.
-fn travel(actor: &Actor, sector: u32) -> Option<Plan> {
+pub(super) fn travel(actor: &Actor, sector: u32) -> Option<Plan> {
     if actor.sector == sector {
         return None;
     }
@@ -664,6 +701,15 @@ fn task_plan(world: &mut World, context: &mut Context, actor: &mut Actor, foes: 
                 Some(refuge) if position.distance(refuge) > REFUGE_RADIUS => fly(refuge),
                 _ => return finish(actor),
             }
+        }
+        FleetOrder::Haul { sector } | FleetOrder::Trade { sector } => {
+            return economy::haul_plan_step(world, context, actor, sector);
+        }
+        FleetOrder::Mine { sector, asteroid } => {
+            return economy::mine_step(world, context, actor, sector, asteroid);
+        }
+        FleetOrder::Gas { sector, cloud } => {
+            return economy::gas_step(world, context, actor, sector, cloud);
         }
     };
     actor.orders.tasks[0] = task;
@@ -853,6 +899,22 @@ fn execute(world: &mut World, context: &Context, actor: &mut Actor, plan: Plan) 
                     .zip(then)
                     .map(|(dock, stage)| DockState { stage, ..dock });
             }
+        }
+        Plan::Reach { goal, face } => {
+            let bounds = bounds.max(goal.abs());
+            steer(
+                &mut actor.body,
+                actor.class,
+                Some(goal),
+                face,
+                &frames,
+                bounds,
+                slow,
+                dt,
+            );
+        }
+        Plan::Run { goal, yaw } => {
+            guide(&mut actor.body, goal, yaw, MANOEUVRE_SPEED, RUN_TURN, dt);
         }
         Plan::Dockside => {
             if let Some(entity) = resident {

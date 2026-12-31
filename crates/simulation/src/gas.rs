@@ -121,7 +121,7 @@ impl GasClouds {
             .find(|cloud| cloud.sector == sector && cloud.id == id)
     }
 
-    fn cloud_mut(&mut self, sector: u32, id: u32) -> Option<&mut GasCloud> {
+    pub(crate) fn cloud_mut(&mut self, sector: u32, id: u32) -> Option<&mut GasCloud> {
         self.clouds
             .iter_mut()
             .find(|cloud| cloud.sector == sector && cloud.id == id)
@@ -206,7 +206,7 @@ pub fn free_gas_units(cargo: &CargoHold) -> u32 {
     by_volume.min(by_mass).floor().max(0.0) as u32
 }
 
-fn gas_aboard(cargo: &CargoHold) -> u32 {
+pub(crate) fn gas_aboard(cargo: &CargoHold) -> u32 {
     good_class(GAS_GOOD).map_or(0, |class| cargo.quantity(class).floor() as u32)
 }
 
@@ -262,7 +262,7 @@ pub fn gas_wanted(world: &mut World, sector: u32, kind: DockKind) -> u32 {
 }
 
 /// The station which lacks the largest part of its target, and all that lacks.
-fn neediest(world: &mut World, sector: u32) -> (Option<DockKind>, u32) {
+pub(crate) fn neediest(world: &mut World, sector: u32) -> (Option<DockKind>, u32) {
     let mut best: Option<(DockKind, f64)> = None;
     let mut total = 0;
     for kind in GAS_CONSUMERS {
@@ -281,7 +281,12 @@ fn neediest(world: &mut World, sector: u32) -> (Option<DockKind>, u32) {
 }
 
 /// Book up to what the station lacks from `cargo` into its stock.
-fn hand_over(world: &mut World, sector: u32, kind: DockKind, cargo: &mut CargoHold) -> u32 {
+pub(crate) fn hand_over(
+    world: &mut World,
+    sector: u32,
+    kind: DockKind,
+    cargo: &mut CargoHold,
+) -> u32 {
     let units = gas_aboard(cargo).min(gas_wanted(world, sector, kind));
     let Some(class) = good_class(GAS_GOOD) else {
         return 0;
@@ -337,7 +342,7 @@ pub fn unload_gas(world: &mut World, ship: Entity) -> Result<(DockKind, u32), Ga
 }
 
 /// Move whole units from the cloud into `cargo`; `buffer` keeps the rest.
-fn suck(cloud: &mut GasCloud, cargo: &mut CargoHold, buffer: &mut f32, amount: f32) {
+pub(crate) fn suck(cloud: &mut GasCloud, cargo: &mut CargoHold, buffer: &mut f32, amount: f32) {
     let Some(class) = good_class(GAS_GOOD) else {
         return;
     };

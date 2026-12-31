@@ -10,7 +10,8 @@ use bevy::prelude::*;
 use navpoint_simulation::{
     Carrier, CommandError, CommandSuccess, DockKind, EscapePodEjected, FreightLink, FreightSize,
     Industry, Order, OrderBook, OrderError, OrderState, PickUp, SimulationCommand, TerminalStocks,
-    TestSector, good_by_id, pick_up_state, place_free, queue_command, stock_rules, terminal_for,
+    TestSector, contract_ship, good_by_id, pick_up_state, place_free, queue_command, stock_rules,
+    terminal_for,
 };
 
 use crate::{
@@ -122,6 +123,11 @@ fn good_name(order: &Order) -> &'static str {
     good_by_id(order.good).map_or(order.good, |good| good.name)
 }
 
+/// A freighter, or a ship flying the order by command (`contract_ship`).
+fn carrier_name(id: u32) -> String {
+    contract_ship(id).map_or_else(|| format!("Frachter {id}"), |ship| format!("Schiff {ship}"))
+}
+
 fn state_of(world: &World, order: &Order) -> String {
     let now = second(world);
     match order.state {
@@ -132,8 +138,8 @@ fn state_of(world: &World, order: &Order) -> String {
             format!("DEINER, noch {}:{:02}", left / 60, left % 60)
         }
         OrderState::Underway(Carrier::Player { .. }) => "DEINER, geladen".to_string(),
-        OrderState::Assigned(Carrier::Hauler(id)) => format!("Frachter {id} holt"),
-        OrderState::Underway(Carrier::Hauler(id)) => format!("bei Frachter {id}"),
+        OrderState::Assigned(Carrier::Hauler(id)) => format!("{} holt", carrier_name(id)),
+        OrderState::Underway(Carrier::Hauler(id)) => format!("bei {}", carrier_name(id)),
         OrderState::Assigned(Carrier::Timed { .. }) => "vergeben".to_string(),
         OrderState::Underway(Carrier::Timed { arrives }) => {
             format!("unterwegs, {} s", arrives.saturating_sub(now))

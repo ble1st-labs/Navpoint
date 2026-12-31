@@ -91,7 +91,7 @@ pub(crate) const TABLES: [(&str, &str); 7] = [
     ("flight_traders", "ship_id"),
 ];
 
-const PHASES: [HaulerPhase; 7] = [
+pub(crate) const PHASES: [HaulerPhase; 7] = [
     HaulerPhase::Cruise,
     HaulerPhase::Wait,
     HaulerPhase::Turn,
@@ -100,7 +100,7 @@ const PHASES: [HaulerPhase; 7] = [
     HaulerPhase::Leave,
     HaulerPhase::Lost,
 ];
-const LEGS: [Leg; 3] = [Leg::Idle, Leg::Source, Leg::Dest];
+pub(crate) const LEGS: [Leg; 3] = [Leg::Idle, Leg::Source, Leg::Dest];
 const TRADE_PHASES: [NpcTradePhase; 4] = [
     NpcTradePhase::GoToBuyStation,
     NpcTradePhase::GoToOutboundGate,
@@ -112,13 +112,13 @@ fn invalid() -> PersistenceError {
     PersistenceError::InvalidState("invalid flight or order".to_string())
 }
 
-fn code<T: PartialEq>(all: &[T], value: T) -> u32 {
+pub(crate) fn code<T: PartialEq>(all: &[T], value: T) -> u32 {
     all.iter()
         .position(|other| *other == value)
         .unwrap_or_default() as u32
 }
 
-fn decode<T: Copy>(all: &[T], code: u32) -> Result<T> {
+pub(crate) fn decode<T: Copy>(all: &[T], code: u32) -> Result<T> {
     all.get(code as usize).copied().ok_or_else(invalid)
 }
 

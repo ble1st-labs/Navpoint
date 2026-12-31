@@ -208,7 +208,7 @@ Ein älterer Stand hat keine Uhr und lädt ohne `Industry`; die App beginnt die 
 
 ### 3.15 Befehle (`fleet_orders.rs`)
 
-**Save-Datei.** `fleet_state` hält die nächste Schiffs- und Wartenummer, `ship_fleet_orders` je Schiff (`ship_id`) und `inactive_fleet_orders` je NPC eines verpackten Sektors (`numeric_sector_id`, `npc_ordinal`) Haltung, Warteschlange mit Fortschritt, Halteposition, Liege- oder Halteplatz und laufende Reaktion, als Zahlenfolge mit den Gleitkommawerten als Bitmustern. Ein wartendes `Fleet`-Kommando steht in `command_queue`. Die Tabellen gehen nur mit Zeilen in die Prüfsumme ein; ein älterer Stand lädt ohne Befehle. Die App übernimmt `ShipOrders` und `FleetCounter` beim Laden (`save_load.rs`). Belegt durch `crates/persistence/tests/fleet_roundtrip.rs`.
+**Save-Datei.** `fleet_state` hält die nächste Schiffs- und Wartenummer, `ship_fleet_orders` je Schiff (`ship_id`) und `inactive_fleet_orders` je NPC eines verpackten Sektors (`numeric_sector_id`, `npc_ordinal`) Haltung, Warteschlange mit Fortschritt, Halteposition, Liege- oder Halteplatz und laufende Reaktion, als Zahlenfolge mit den Gleitkommawerten als Bitmustern. Ein wartendes `Fleet`-Kommando steht in `command_queue`. Die Tabellen gehen nur mit Zeilen in die Prüfsumme ein; ein älterer Stand lädt ohne Befehle. Eine laufende Frachtfahrt (`HaulWork`: Phase, Fahrtabschnitt, Aufträge, bewegte Container) hängt hinter den Befehlen des Schiffs, dann unter Satzversion 2; ältere Sätze laden unverändert. Die App übernimmt `ShipOrders` und `FleetCounter` beim Laden (`save_load.rs`). Belegt durch `crates/persistence/tests/fleet_roundtrip.rs` und `tests/economy_orders.rs`.
 
 ### 3.16 Schilde (`shields.rs`)
 

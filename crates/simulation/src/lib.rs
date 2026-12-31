@@ -933,6 +933,7 @@ pub fn step(world: &mut World) {
     // Tractor beams: every system below adds the grips of this tick.
     world.get_resource_or_init::<TractorHolds>().0.clear();
     haulers::advance_haulers(world, config.fixed_delta_seconds);
+    commands_fleet::economy::advance_exchanges(world, config.fixed_delta_seconds);
     salvage::update_salvage(world, config);
     pod_beam::update_pod_beam(world, config.fixed_delta_seconds);
     freight::update_containers(world, config);

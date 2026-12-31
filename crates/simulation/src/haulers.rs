@@ -170,18 +170,19 @@ pub struct Haulers {
     pub list: Vec<Hauler>,
 }
 
-/// The containers which freighters have under way; the terminals leave them.
+/// The containers which freighters and ships on contract have under way; the
+/// terminals leave them.
 pub(crate) fn claimed(world: &World) -> BTreeSet<u32> {
-    world
-        .get_resource::<Haulers>()
-        .map(|haulers| {
+    let mut claimed: BTreeSet<u32> = crate::commands_fleet::economy::contract_moves(world);
+    if let Some(haulers) = world.get_resource::<Haulers>() {
+        claimed.extend(
             haulers
                 .list
                 .iter()
-                .flat_map(|hauler| hauler.moves.iter().map(|m| m.container))
-                .collect()
-        })
-        .unwrap_or_default()
+                .flat_map(|hauler| hauler.moves.iter().map(|m| m.container)),
+        );
+    }
+    claimed
 }
 
 // ---------------------------------------------------------------------------
@@ -217,14 +218,14 @@ fn arm_point_defense(world: &mut World, ship: Entity, class: ShipClassId) {
 }
 
 /// The station of `kind` in `sector`, standing or not.
-fn frame_of(world: &mut World, sector: u32, kind: DockKind) -> Option<StationFrame> {
+pub(crate) fn frame_of(world: &mut World, sector: u32, kind: DockKind) -> Option<StationFrame> {
     stations_in(world, sector)
         .into_iter()
         .find(|station| station.kind == kind)
 }
 
 /// Where a freighter without work waits.
-fn idle_place(world: &mut World, sector: u32, id: u32, class: ShipClassId) -> Vec3 {
+pub(crate) fn idle_place(world: &mut World, sector: u32, id: u32, class: ShipClassId) -> Vec3 {
     let station = frame_of(world, sector, DockKind::Trade)
         .or_else(|| stations_in(world, sector).into_iter().next());
     let side = (id % 4) as f32 - 1.5;
@@ -412,7 +413,7 @@ fn container_by_id(world: &mut World, id: u32) -> Option<(Entity, FreightContain
         .map(|(entity, container)| (entity, container.clone()))
 }
 
-fn mounted(world: &mut World, ship: Entity) -> Vec<(Entity, FreightContainer)> {
+pub(crate) fn mounted(world: &mut World, ship: Entity) -> Vec<(Entity, FreightContainer)> {
     let mut found = crate::freight::containers_of(world, ship);
     found.retain(|(_, container)| container.link == FreightLink::Mounted(ship));
     found
@@ -688,7 +689,7 @@ fn load(world: &mut World, hauler: &Hauler, id: u32, container: &mut FreightCont
 // ---------------------------------------------------------------------------
 
 /// The orders of `hauler` still to be loaded.
-fn to_load(world: &World, hauler: &Hauler) -> Vec<u32> {
+pub(crate) fn to_load(world: &World, hauler: &Hauler) -> Vec<u32> {
     let book = world.resource::<OrderBook>();
     hauler
         .orders
@@ -830,6 +831,10 @@ fn start_move(world: &mut World, hauler: &mut Hauler, station: &StationFrame) ->
         };
     }
     world.entity_mut(entity).insert(container);
+    // It no longer weighs on the ship, also for a save made after this step.
+    if to_station {
+        recompute_ship_derived(world, ship);
+    }
     hauler.moves.push(SwapMove {
         container: id,
         berth: berth as u8,
@@ -866,7 +871,7 @@ fn exchanged(world: &mut World, hauler: &Hauler, station: &StationFrame) -> bool
 
 /// Finish every move at once, as before the player leaves the sector or an
 /// exchange is given up.
-fn finish_moves(world: &mut World, hauler: &mut Hauler, station: &StationFrame) {
+pub(crate) fn finish_moves(world: &mut World, hauler: &mut Hauler, station: &StationFrame) {
     for m in std::mem::take(&mut hauler.moves) {
         complete_move(world, hauler, station, m);
     }
@@ -885,7 +890,7 @@ fn give_back(world: &mut World, hauler: &mut Hauler) {
 }
 
 /// One tick of the exchange with the beams.
-fn exchange(world: &mut World, hauler: &mut Hauler, station: &StationFrame, delta: f32) {
+pub(crate) fn exchange(world: &mut World, hauler: &mut Hauler, station: &StationFrame, delta: f32) {
     let size = native_size(hauler.class);
     let Some(plan) = haul_plan(station.kind, hauler.class, size) else {
         hauler.phase = HaulerPhase::Leave;
@@ -933,7 +938,7 @@ fn exchange(world: &mut World, hauler: &mut Hauler, station: &StationFrame, delt
 }
 
 /// The exchange where the player is not: at once, after its time.
-fn exchange_away(world: &mut World, hauler: &mut Hauler, station: &StationFrame) {
+pub(crate) fn exchange_away(world: &mut World, hauler: &mut Hauler, station: &StationFrame) {
     let Some(ship) = hauler.ship else {
         return;
     };
@@ -1019,12 +1024,19 @@ pub(crate) fn settle_haulers(world: &mut World, sector: u32) {
     world.insert_resource(haulers);
 }
 
+/// Every contract moves its own containers, see
+/// [`crate::commands_fleet::economy`].
+pub(crate) fn settle(world: &mut World, sector: u32) {
+    settle_haulers(world, sector);
+    crate::commands_fleet::economy::settle_contracts(world, sector);
+}
+
 // ---------------------------------------------------------------------------
 // Flying
 // ---------------------------------------------------------------------------
 
 /// The farthest a ship of `class` reaches from its origin.
-fn reach(class: ShipClassId) -> f32 {
+pub(crate) fn reach(class: ShipClassId) -> f32 {
     let extent = ship_extent(class, native_size(class));
     extent.min.abs().max(extent.max.abs()).length()
 }
@@ -1118,7 +1130,12 @@ fn shift(world: &mut World, ship: Entity, goal: Vec3, delta: f32) -> bool {
 
 /// Take the most pressing ready order of the sector, and with it the next ones
 /// of the same way, as many as the freighter has places.
-fn assign(world: &mut World, hauler: &mut Hauler, sites: &BTreeSet<(u32, usize)>) -> bool {
+pub(crate) fn assign(
+    world: &mut World,
+    hauler: &mut Hauler,
+    sites: &BTreeSet<(u32, usize)>,
+    take: usize,
+) -> bool {
     let size = native_size(hauler.class);
     let sector = hauler.sector;
     let serves = |kind: DockKind| {
@@ -1149,7 +1166,7 @@ fn assign(world: &mut World, hauler: &mut Hauler, sites: &BTreeSet<(u32, usize)>
         .iter()
         .filter(|&&(.., f, t)| f == from && t == to)
         .map(|&(_, id, ..)| id)
-        .take(hauler.places())
+        .take(take.min(hauler.places()))
         .collect::<Vec<_>>();
     let mut book = world.resource_mut::<OrderBook>();
     for &id in &ids {
@@ -1167,7 +1184,14 @@ fn assign(world: &mut World, hauler: &mut Hauler, sites: &BTreeSet<(u32, usize)>
 }
 
 /// Forget orders which lapsed and turn back with goods nobody takes any more.
-fn check_orders(world: &mut World, hauler: &mut Hauler, sites: &BTreeSet<(u32, usize)>) {
+/// `stored` is a ship of a sector which is not loaded: its containers are data
+/// and cannot be lost.
+pub(crate) fn check_orders(
+    world: &mut World,
+    hauler: &mut Hauler,
+    sites: &BTreeSet<(u32, usize)>,
+    stored: bool,
+) {
     let stands = |kind| sites.contains(&TerminalStocks::key(hauler.sector, kind));
     // A loaded container which is gone takes its order with it.
     let moving = hauler
@@ -1179,6 +1203,7 @@ fn check_orders(world: &mut World, hauler: &mut Hauler, sites: &BTreeSet<(u32, u
         .orders
         .iter()
         .copied()
+        .filter(|_| !stored)
         .filter(|&id| {
             let container = world
                 .resource::<OrderBook>()
@@ -1224,7 +1249,7 @@ fn check_orders(world: &mut World, hauler: &mut Hauler, sites: &BTreeSet<(u32, u
 
 /// The next leg once the freighter is out of the terminal, or has no business
 /// there.
-fn depart(world: &mut World, hauler: &mut Hauler) {
+pub(crate) fn depart(world: &mut World, hauler: &mut Hauler) {
     if hauler.leg == Leg::Source {
         give_back(world, hauler);
     }
@@ -1238,13 +1263,61 @@ fn depart(world: &mut World, hauler: &mut Hauler) {
 }
 
 /// Where the freighter goes and what another one needs of the same terminal.
-#[derive(Clone, Copy)]
-struct Other {
-    id: u32,
-    sector: u32,
-    target: DockKind,
-    leg: Leg,
-    phase: HaulerPhase,
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Other {
+    pub id: u32,
+    pub sector: u32,
+    pub target: DockKind,
+    pub leg: Leg,
+    pub phase: HaulerPhase,
+}
+
+impl Other {
+    pub(crate) fn of(hauler: &Hauler) -> Self {
+        Self {
+            id: hauler.id,
+            sector: hauler.sector,
+            target: hauler.target(),
+            leg: hauler.leg,
+            phase: hauler.phase,
+        }
+    }
+}
+
+pub(crate) fn freighter_others(world: &World) -> Vec<Other> {
+    world
+        .get_resource::<Haulers>()
+        .map_or_else(Vec::new, |haulers| {
+            haulers.list.iter().map(Other::of).collect()
+        })
+}
+
+/// Where `hauler` heads at `station`: the far point of its run in, where it
+/// queues while the terminal is taken, and whether it is its turn.
+pub(crate) fn terminal_spot(
+    hauler: &Hauler,
+    others: &[Other],
+    station: &StationFrame,
+    plan: &HaulPlan,
+) -> (Vec3, Vec3, bool) {
+    let far = station.world(plan.far);
+    // Another one at the terminal, or before this one in the queue.
+    let kind = hauler.target();
+    let same = |other: &&Other| {
+        other.sector == hauler.sector
+            && other.id != hauler.id
+            && other.leg != Leg::Idle
+            && other.target == kind
+    };
+    let busy = others.iter().filter(same).any(|o| o.phase.at_terminal());
+    let ahead = others
+        .iter()
+        .filter(same)
+        .filter(|o| o.id < hauler.id && o.phase == HaulerPhase::Wait)
+        .count();
+    let aside = (ahead + 1) as f32 * (2.0 * reach(hauler.class) + 20.0);
+    let queue = far + station.rotation() * Vec3::new(aside, 0.0, 0.0);
+    (far, queue, !busy && ahead == 0)
 }
 
 /// One freighter for `delta` seconds.
@@ -1260,7 +1333,7 @@ fn advance(
     let Some(ship) = hauler.ship else {
         return;
     };
-    check_orders(world, hauler, sites);
+    check_orders(world, hauler, sites, false);
     // A coupled freighter holds still.
     if resident && world.get::<Coupling>(ship).is_some() {
         set_velocity_zero(world, ship);
@@ -1283,28 +1356,13 @@ fn advance(
         }
         return;
     };
-    let far = station.world(plan.far);
-    // Another one at the terminal, or before this one in the queue.
-    let same = |other: &&Other| {
-        other.sector == hauler.sector
-            && other.id != hauler.id
-            && other.leg != Leg::Idle
-            && other.target == kind
-    };
-    let busy = others.iter().filter(same).any(|o| o.phase.at_terminal());
-    let ahead = others
-        .iter()
-        .filter(same)
-        .filter(|o| o.id < hauler.id && o.phase == HaulerPhase::Wait)
-        .count();
-    let aside = (ahead + 1) as f32 * (2.0 * reach(hauler.class) + 20.0);
-    let queue = far + station.rotation() * Vec3::new(aside, 0.0, 0.0);
+    let (far, queue, free) = terminal_spot(hauler, others, &station, plan);
     match hauler.phase {
         HaulerPhase::Cruise | HaulerPhase::Wait if hauler.leg == Leg::Idle => {
             hauler.timer += delta;
             if hauler.timer >= 1.0 {
                 hauler.timer = 0.0;
-                if assign(world, hauler, sites) {
+                if assign(world, hauler, sites, usize::MAX) {
                     return;
                 }
             }
@@ -1317,14 +1375,14 @@ fn advance(
             };
         }
         HaulerPhase::Cruise => {
-            let goal = if busy || ahead > 0 { queue } else { far };
+            let goal = if free { far } else { queue };
             if cruise(world, ship, hauler.class, stations, goal, delta) {
                 hauler.phase = HaulerPhase::Wait;
             }
         }
         HaulerPhase::Wait => {
             let at = world.get::<Position>(ship).map_or(far, |p| p.0);
-            if !busy && ahead == 0 {
+            if free {
                 hauler.phase = if at.distance(far) < 1.0 {
                     HaulerPhase::Turn
                 } else {
@@ -1417,18 +1475,10 @@ pub fn advance_haulers(world: &mut World, delta: f32) {
         .map(|(sector, kind)| TerminalStocks::key(sector, kind))
         .collect::<BTreeSet<_>>();
     let mut stations = BTreeMap::new();
+    let contracts = crate::commands_fleet::economy::contract_others(world);
     for index in 0..haulers.list.len() {
-        let others = haulers
-            .list
-            .iter()
-            .map(|h| Other {
-                id: h.id,
-                sector: h.sector,
-                target: h.target(),
-                leg: h.leg,
-                phase: h.phase,
-            })
-            .collect::<Vec<_>>();
+        let mut others = haulers.list.iter().map(Other::of).collect::<Vec<_>>();
+        others.extend_from_slice(&contracts);
         let hauler = &mut haulers.list[index];
         if let Some(ship) = hauler.ship
             && wrecked(world, ship)

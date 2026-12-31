@@ -63,8 +63,22 @@ Feind ist, wer das Schiff oder seinen Schützling kürzlich getroffen hat, wer a
 
 - Umgesetzt in der Simulation: Fliege nach, Docke an, Warten, Patrouille, Bewachen, Eskortieren, Angreifen, Flucht; Warteschlange bis 16 Befehle (ersetzen, anhängen, dazwischenschieben), Haltung wählen, abrufen.
 - Befehlbar sind NPC-Schiffe und eigene geparkte Schiffe, nicht das gesteuerte Schiff und keine Frachter.
+- Frachtfahrt, Handel, Schürfen und Gas sammeln: §5b.
 - Alles wird samt Fortschritt gespeichert ([persistence.md](persistence.md) §3.15).
-- Keine Bedienung und Darstellung im Spiel.
+- Keine Bedienung und Darstellung im Spiel; sie ist zurückgestellt.
+
+## 5b. Wirtschaftsbefehle (`commands_fleet/economy.rs`)
+
+`Haul` (Frachtfahrt), `Trade` (Handel), `Mine` (Schürfen) und `Gas` (Gas sammeln) gelten für NPC-Schiffe und eigene geparkte Schiffe, im geladenen Sektor wie in den anderen. Fehlt die Ausrüstung, lehnt das Schiff mit `MissingEquipment` ab: für Frachtfahrt und Handel Containerplätze ohne fremde Containergröße, für Schürfen ein Bergbaulaser, für Gas ein Gasschöpfer.
+
+- **Frachtfahrt und Handel** fahren wie die Frachter: dieselbe Auftragswahl, derselbe Halteplatz und Containertausch, mit denselben Warteschlangen am Terminal. Auf dem Brett steht `Carrier::Hauler(CONTRACT_CARRIER | Schiffsnummer)`. Befehligte Schiffe wählen vor den Frachtern; auch für sie bleibt ein nicht dringender Auftrag 300 s für den Spieler am Brett. Die Frachtfahrt endet mit der Lieferung, der Handel erst beim Abruf.
+- **Abruf, Ersetzen, Zerstörung:** Nicht geladene Aufträge gehen zurück aufs Brett, geladene entfallen; die Ware bleibt in den Containern des Schiffs.
+- **Am Terminal** (Wenden, Einfahrt, Tausch, Ausfahrt) gibt es wie im Liegeplatz keine Reaktion; ein neuer Befehl beginnt erst nach der Ausfahrt. Sonst unterbricht ein Angriff oder ein dazwischengeschobener Befehl die Fahrt, danach geht sie weiter.
+- **Schürfen:** Abgebaut wird der genannte Asteroid, ist er leer, ein anderer des Sektors. Geliefert wird an die Station des Sektors, der der größte Anteil ihres Erzziels fehlt, sobald die Ladung zu 90 % voll ist und mindestens die Hälfte gebraucht wird. Der Befehl endet, wenn das Feld leer und die Ladung abgeliefert ist.
+- **Gas:** wie beim NPC-Sammler; bis zum Abruf.
+- Nimmt keine Station die Ladung, wartet das Schiff. In einem Sektor ohne Wirtschaftsstationen verkaufen befehligte Schiffe nicht.
+- Befehligte Schiffe bekommen Aufträge nur in Sektoren mit Frachtern: Anderswo setzt das Brett reservierte Ware sofort von selbst in Marsch.
+- NPC-Schürfer, die im blauen Sektor verkaufen, fliegen dafür den Anflugpunkt der Leitstelle an statt der Stationsmitte. Lieferschürfer und Gassammler übergeben wie bisher vor dem Frachtterminal.
 
 ## 6. Geplante Schritte
 
@@ -74,9 +88,9 @@ Feind ist, wer das Schiff oder seinen Schützling kürzlich getroffen hat, wer a
 | 1 | Flüge in nicht geladenen Sektoren (umgesetzt) | Händler, Patrouillen, Schürfer, Gassammler, Frachter und befehligte Schiffe kommen in ihrem Sektor an; NPC-Kapseln gibt es dort nicht |
 | 2 | Handel beim Andocken (umgesetzt) | Lageranzeige und eigene Frachtaufträge (§7) |
 | 3 | Befehle 1: Grundlagen (Regeln umgesetzt, ohne Bedienung) | Leitstelle, Fliege nach, Docke an, Warten, Befehle an eigene Schiffe |
-| 4 | Befehle 2: Wirtschaft | Frachtfahrt, Handel, Schürfen laufen über das Befehlssystem |
+| 4 | Befehle 2: Wirtschaft (Regeln umgesetzt, ohne Bedienung) | Frachtfahrt, Handel, Schürfen laufen über das Befehlssystem |
 | 5 | Befehle 3: Kampf (Regeln umgesetzt, ohne Bedienung) | Haltungen, Patrouille, Bewachen, Eskortieren, Angreifen, Flucht |
-| 6 | Befehle 4: Arbeit | Bauen mit Lieferaufträgen, Minen legen, Bergen |
+| 6 | Befehle 4: Arbeit (nicht begonnen) | Bauen mit Lieferaufträgen, Minen legen, Bergen |
 | 7 | Befehle 5: Gas (Regeln umgesetzt, ohne Darstellung) | Gaswolken im Sektor, Gassammler liefern statt des festen Zuflusses |
 
 ## 7. Handel beim Andocken (Schritt 2)

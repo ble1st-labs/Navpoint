@@ -5,17 +5,20 @@
 //! only hashed into the save checksum when they hold rows, so older saves load
 //! unchanged and without orders.
 //!
-//! A record is a list of numbers; floats are stored as their bits.
+//! A record is a list of numbers; floats are stored as their bits.  A ship
+//! with a haul under way ([`HaulWork`]) has it appended, under its own version.
 
 use bevy_ecs::prelude::{Entity, World};
 use bevy_math::Vec3;
 use navpoint_simulation::{
-    DockStage, DockState, FleetAction, FleetCounter, FleetOrder, OrderMode, PatrolRoute, Reaction,
-    ReactionKind, SectorStore, ShipOrders, Stance, StationRef, Target, TargetRequest, Task,
-    stored_orders,
+    DockStage, DockState, FleetAction, FleetCounter, FleetOrder, HaulWork, OrderMode, PatrolRoute,
+    Reaction, ReactionKind, SectorStore, ShipOrders, Stance, StationRef, SwapMove, Target,
+    TargetRequest, Task, stored_orders,
 };
 use rusqlite::{Connection, OptionalExtension};
 
+use crate::construction::{dock_index, dock_kind};
+use crate::flights::{LEGS, PHASES, code, decode};
 use crate::{PersistenceError, Result, StableIdRegistry};
 
 pub(crate) const CREATE_TABLES: &str = "CREATE TABLE IF NOT EXISTS fleet_state (
@@ -43,6 +46,8 @@ pub(crate) const TABLES: [(&str, &str); 3] = [
 
 /// First number of a ship's record.
 const VERSION: u32 = 1;
+/// The same with the haul of the ship behind its tasks.
+const VERSION_HAUL: u32 = 2;
 
 fn damaged() -> PersistenceError {
     PersistenceError::InvalidState("damaged ship orders".to_string())
@@ -111,6 +116,46 @@ impl Writer {
                 target(self, at);
             }
             FleetOrder::Flee => self.number(7),
+            FleetOrder::Haul { sector } => {
+                self.number(8);
+                self.number(sector);
+            }
+            FleetOrder::Trade { sector } => {
+                self.number(9);
+                self.number(sector);
+            }
+            FleetOrder::Mine { sector, asteroid } => {
+                self.number(10);
+                self.number(sector);
+                self.number(asteroid);
+            }
+            FleetOrder::Gas { sector, cloud } => {
+                self.number(11);
+                self.number(sector);
+                self.number(cloud);
+            }
+        }
+    }
+
+    fn haul(&mut self, haul: &HaulWork) {
+        self.number(haul.sector);
+        self.number(code(&LEGS, haul.leg));
+        self.number(code(&PHASES, haul.phase));
+        self.number(haul.timer.to_bits());
+        self.number(dock_index(haul.source));
+        self.number(dock_index(haul.dest));
+        self.number(haul.orders.len() as u32);
+        for &order in &haul.orders {
+            self.number(order);
+        }
+        self.number(haul.moves.len() as u32);
+        for m in &haul.moves {
+            self.number(m.container);
+            self.number(u32::from(m.berth));
+            self.number(u32::from(m.cell));
+            self.number(u32::from(m.quarter));
+            self.number(u32::from(m.to_station));
+            self.number(m.done.to_bits());
         }
     }
 
@@ -211,8 +256,58 @@ impl Reader {
                 target: target(self)?,
             },
             7 => FleetOrder::Flee,
+            8 => FleetOrder::Haul {
+                sector: self.number()?,
+            },
+            9 => FleetOrder::Trade {
+                sector: self.number()?,
+            },
+            10 => FleetOrder::Mine {
+                sector: self.number()?,
+                asteroid: self.number()?,
+            },
+            11 => FleetOrder::Gas {
+                sector: self.number()?,
+                cloud: self.number()?,
+            },
             _ => return Err(damaged()),
         })
+    }
+
+    fn finite(&mut self) -> Result<f32> {
+        let value = f32::from_bits(self.number()?);
+        if value.is_finite() {
+            Ok(value)
+        } else {
+            Err(damaged())
+        }
+    }
+
+    fn small(&mut self) -> Result<u8> {
+        u8::try_from(self.number()?).map_err(|_| damaged())
+    }
+
+    fn haul(&mut self) -> Result<HaulWork> {
+        let mut haul = HaulWork::new(self.number()?);
+        haul.leg = decode(&LEGS, self.number()?)?;
+        haul.phase = decode(&PHASES, self.number()?)?;
+        haul.timer = self.finite()?;
+        haul.source = dock_kind(self.number()?)?;
+        haul.dest = dock_kind(self.number()?)?;
+        for _ in 0..self.number()? {
+            haul.orders.push(self.number()?);
+        }
+        for _ in 0..self.number()? {
+            haul.moves.push(SwapMove {
+                container: self.number()?,
+                berth: self.small()?,
+                cell: self.small()?,
+                quarter: self.small()?,
+                to_station: self.flag()?,
+                done: self.finite()?,
+            });
+        }
+        Ok(haul)
     }
 
     fn finish(mut self) -> Result<()> {
@@ -244,7 +339,11 @@ fn parse_stance(number: u32) -> Result<Option<Stance>> {
 
 fn encode_orders(orders: &ShipOrders) -> String {
     let mut out = Writer::default();
-    out.number(VERSION);
+    out.number(if orders.haul.is_some() {
+        VERSION_HAUL
+    } else {
+        VERSION
+    });
     out.number(orders.id);
     out.number(stance_number(orders.stance));
     out.number(u32::from(orders.holds));
@@ -284,13 +383,21 @@ fn encode_orders(orders: &ShipOrders) -> String {
         out.order(task.order, &mut Writer::target);
         out.number(task.step);
         out.number(u32::from(task.seen));
+        // Only an order which older saves do not know has a buffer.
+        if matches!(task.order, FleetOrder::Gas { .. }) {
+            out.number(task.buffer.to_bits());
+        }
+    }
+    if let Some(haul) = &orders.haul {
+        out.haul(haul);
     }
     out.finish()
 }
 
 fn decode_orders(data: &str) -> Result<ShipOrders> {
     let mut input = Reader::new(data)?;
-    if input.number()? != VERSION {
+    let version = input.number()?;
+    if version != VERSION && version != VERSION_HAUL {
         return Err(damaged());
     }
     let mut orders = ShipOrders::new(input.number()?);
@@ -347,11 +454,22 @@ fn decode_orders(data: &str) -> Result<ShipOrders> {
     }
     for _ in 0..count {
         let order = input.order(&mut Reader::target)?;
+        let step = input.number()?;
+        let seen = input.flag()?;
+        let buffer = if matches!(order, FleetOrder::Gas { .. }) {
+            input.finite()?
+        } else {
+            0.0
+        };
         orders.tasks.push(Task {
             order,
-            step: input.number()?,
-            seen: input.flag()?,
+            step,
+            seen,
+            buffer,
         });
+    }
+    if version == VERSION_HAUL {
+        orders.haul = Some(Box::new(input.haul()?));
     }
     input.finish()?;
     Ok(orders)

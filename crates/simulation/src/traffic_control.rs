@@ -75,10 +75,15 @@ pub(crate) struct Reservation {
     pub ship: u32,
 }
 
+/// Der Anflugpunkt einer Station des Prototyps bei `station`.
+pub(crate) fn prototype_control_point(station: Vec3) -> Vec3 {
+    station + Vec3::Y * PROTOTYPE_CONTROL_HEIGHT
+}
+
 impl Site {
     pub fn control_point(&self) -> Vec3 {
         self.frame.map_or_else(
-            || self.station.position + Vec3::Y * PROTOTYPE_CONTROL_HEIGHT,
+            || prototype_control_point(self.station.position),
             |frame| {
                 let front = frame.hull().iter().map(|b| b.min.z).fold(0.0_f32, f32::min);
                 frame.world(Vec3::new(0.0, 0.0, front - CONTROL_CLEARANCE))
