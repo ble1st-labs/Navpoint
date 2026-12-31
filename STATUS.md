@@ -26,6 +26,10 @@ Abläufe, Befehle und was je Schritt fertig sein muss: [docs/orders.md](docs/ord
 
 Die Befehle gelten auch für die eigenen Schiffe des Spielers. Alle Flüge und Befehle werden samt Fortschritt im Spielstand gespeichert und laufen nach dem Laden unverändert weiter.
 
+## Später (beauftragt, zurückgestellt)
+
+- Bedienung und Darstellung der neuen Befehle und des Gassammelns im Spiel (Tasten, Touch, Anzeige der Gaswolken). Zuerst entstehen nur Regeln und Speicherung in der Simulation.
+
 ## Später (noch nicht beauftragt)
 
 - Credits, Preise, Kaufen und Verkaufen (`docs/trade-concept.md` §6 und §8.3)

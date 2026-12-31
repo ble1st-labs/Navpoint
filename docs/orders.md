@@ -9,6 +9,8 @@ Stand: 31.12.2026. **Plan, noch nicht umgesetzt**, soweit nicht anders vermerkt.
 - Regeln entstehen zuerst in `crates/simulation` mit Headless-Tests, danach Darstellung und Bedienung (Tastatur und Touch).
 - In nicht geladenen Sektoren wird nach Zeit und auf den Grenzen **des jeweiligen Sektors** gerechnet, nicht geflogen wie im geladenen.
 
+**Zurückgestellt:** Die Bedienung und Darstellung der neuen Befehle im Spiel (Tasten, Touch, Anzeige der Gaswolken) kommt später. Die Schritte 3 bis 7 liefern vorerst nur Regeln und Speicherung in der Simulation.
+
 ## 2. Bausteine
 
 Jeder Befehl ist eine Folge aus: fliegen, durchs Tor springen, anfliegen, halten, andocken, Container tauschen, Werkzeug benutzen, folgen, angreifen.
