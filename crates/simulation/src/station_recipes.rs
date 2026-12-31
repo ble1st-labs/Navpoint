@@ -1,8 +1,8 @@
 //! What the stations make (`docs/trade-concept.md` §4): one recipe per good,
 //! per module family and size, and per reactor.
 //!
-//! Data only: nothing produces yet, and the number of lines per group
-//! (`docs/trade-concept.md` §5.4) comes with the production.
+//! [`crate::industry`] runs the recipes of goods on the lines of
+//! [`crate::economy`]; modules and reactors are not built yet.
 
 use crate::definitions::ModuleSize::{self, Large, Medium, Small};
 use crate::docking::DockKind;

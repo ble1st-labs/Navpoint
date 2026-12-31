@@ -329,6 +329,8 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
         connection.execute_batch(crate::motion::CREATE_TERMINAL_TABLE)?;
         connection.execute_batch(crate::motion::CREATE_STOCK_TABLE)?;
         connection.execute_batch(crate::construction::CREATE_TABLE)?;
+        connection.execute_batch(crate::industry::CREATE_TABLES)?;
+        connection.execute_batch(crate::inactive::CREATE_DELIVERY_TABLES)?;
         connection.execute_batch(crate::moorings::CREATE_TABLE)?;
         connection.execute_batch(crate::installations::CREATE_TABLE)?;
         connection.execute_batch(crate::installations::CREATE_GRIEVANCE_TABLE)?;
@@ -432,6 +434,10 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
             "installation_grievance",
             "sector, station, x, y, z, ship_id",
         ),
+        ("industry_clock", "id"),
+        ("industry_lines", "sector, station, line"),
+        ("miner_delivery", "entity_id"),
+        ("inactive_miner_delivery", "numeric_sector_id, npc_ordinal"),
         ("moored_ships", "ship_id"),
         ("save_rules", "id"),
         (

@@ -1,6 +1,6 @@
 # Handels- und Produktionskonzept für Navpoint
 
-- **Status:** Designvorlage. Handel ist nicht implementiert. **Güter und Stationsrezepte sind als Daten umgesetzt** (8.1). **Freigegeben, noch nicht umgesetzt:** Stationsproduktion mit Auftragsbrett und sichtbaren Frachtern (5.8 bis 5.10, 8.2). Credits, Preise und Kaufen sind **später**.
+- **Status:** Designvorlage. Handel ist nicht implementiert. **Umgesetzt:** Güter und Stationsrezepte als Daten (8.1) sowie Lager, Produktion, Rohstoffzufluss, Verbrauch und das Handelszentrum als Endknoten (8.2, Schritte 2 und 3). **Freigegeben, noch nicht umgesetzt:** Auftragsbrett, sichtbare Frachter und Anzeige (8.2, Schritte 4 bis 6). Credits, Preise und Kaufen sind **später**.
 - **Umfang:** Güterkatalog, Rezepte, Stationen, Versorgung, Aufträge und Frachter, Preise, Handel, Containerlieferung und Umsetzungsschritte.
 - **Rechnung:** [`scripts/trade_balance.py`](../scripts/trade_balance.py) enthält alle Werte als Daten, führt die Prüfungen aus und erzeugt die Tabellen zwischen den `gen`-Markierungen. Werte dort ändern, dann `python3 scripts/trade_balance.py --write-doc`; `--check-doc` meldet Abweichungen.
 - **Verbindliche Werkzeugentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System (Abschnitt 3.3).
@@ -45,7 +45,7 @@ Alle Zeilen sind **angenommen, änderbar**.
 
 ## 2. Vorhandene Grundlage
 
-Im Code gibt es die Frachtgüter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `alloy` (1,5 / 3), das Rezept `2 ore + 2 s + 16 E/s -> 1 alloy` mit Reservierung und Pending-Output, atomare Frachttransfers beim Andocken und NPC-Schürfer, die `ore` mit Mining-Strahlen abbauen und abliefern. Die 24 Munitionssorten stehen mit Paketgröße, Volumen, Masse und Preis als `AmmoDefinition` in `crates/simulation/src/weapons.rs` und in der Content-Datenbank; Schiffe füllen angedockt ihre Magazine aus `alloy` und `ore`. Die Baukosten der Schiffe stehen in `crates/simulation/src/build_costs.rs`, gebaut wird noch nichts. Güter und Stationsrezepte stehen als Daten in der Simulation und der Content-Datenbank (8.1), ohne dass etwas sie benutzt. Es gibt **keine** Credits, Preise für Käufe, laufende Stationsproduktion oder weiteren Frachtklassen. Container lassen sich an den Frachtterminals abgeben, lagern, abholen, füllen und leeren; die Projektoren der Stationen ziehen sie ein ([Stationsdesign](station-design.md) §12.4). Alle Stationen dieses Konzepts sind als Modelle gebaut und im Spiel aufgestellt.
+Im Code gibt es die Frachtgüter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `alloy` (1,5 / 3), das Rezept `2 ore + 2 s + 16 E/s -> 1 alloy` mit Reservierung und Pending-Output, atomare Frachttransfers beim Andocken und NPC-Schürfer, die `ore` mit Mining-Strahlen abbauen und abliefern. Die 24 Munitionssorten stehen mit Paketgröße, Volumen, Masse und Preis als `AmmoDefinition` in `crates/simulation/src/weapons.rs` und in der Content-Datenbank; Schiffe füllen angedockt ihre Magazine aus `alloy` und `ore`. Die Baukosten der Schiffe stehen in `crates/simulation/src/build_costs.rs`, gebaut wird noch nichts. Güter und Stationsrezepte stehen als Daten in der Simulation und der Content-Datenbank (8.1); jedes Gut ist eine Frachtklasse, und die Stationen produzieren und verbrauchen nach 5.8 und 5.10 (8.2). Noch trägt nichts Waren zwischen den Stationen. Es gibt **keine** Credits und keine Preise für Käufe. Container lassen sich an den Frachtterminals abgeben, lagern, abholen, füllen und leeren; die Projektoren der Stationen ziehen sie ein ([Stationsdesign](station-design.md) §12.4). Alle Stationen dieses Konzepts sind als Modelle gebaut und im Spiel aufgestellt.
 
 ## 3. Güterkatalog
 
@@ -680,6 +680,16 @@ Eine Station braucht rund `1 000` Volumen Material, ein Horst rund `1 540`: zwei
 | `crystal_raw` | Rohkristall | Manufaktur | 9 |
 <!-- /gen -->
 
+**Umgesetzt (Schritte 2 und 3)** in `crates/simulation/src/economy.rs` (Linien, Bedarf, Ziele) und `industry.rs` (Sekundentakt):
+
+- Die Ziele eines Postens mit mehreren Zwecken addieren sich (Nahrung im Handelszentrum: Planet `4 h` und Unterhalt `12 h`).
+- Ein Ausgang ist mindestens so groß wie die größte Auftragsmenge, die ein Abnehmer bestellen kann.
+- Ein Rezepteingang, den niemand laufend braucht (Panzerplatten der Werft), hat als Ziel einen Container und als Grenze ein Viertel davon.
+- Eine freie Linie nimmt das Rezept ihrer Gruppe mit dem kleinsten Anteil am Ziel, dessen Eingänge da sind; laufende Aufträge zählen mit. Das Schrott-Rezept der Raffinerie ruht, solange niemand `salvage` bringt.
+- Die Werft fertigt Rumpfsektionen aus demselben Bestand, aus dem der Spieler baut.
+- Vorläufig bis Schritt 6: Der erste Takt legt von jedem Eingang und Ausgang `1 h` an, wo noch nichts liegt. Nachträglich gebaute Stationen bekommen nichts.
+- Zwei Schürfer im `HOME`-Sektor liefern an die Raffinerie und bauen nur ab, solange ihr Erz fehlt.
+
 **Auftrag.** Ein Auftrag befördert **ein Gut, höchstens einen Großcontainer**, von einer Station zu einer anderen. Er steht an beiden: beim Absender als **Abholauftrag**, beim Empfänger als **Lieferauftrag**. Er hat Nummer, Gut, Menge, Von, Nach, Stand, Träger und Alter.
 
 | Stand | Bedeutung | weiter, wenn |
@@ -968,8 +978,8 @@ pub fn recipes_for(station: DockKind) -> impl Iterator<Item = &'static StationRe
 
 | Nr. | Inhalt | Umsetzung | Nachweis durch Tests |
 |---|---|---|---|
-| 2 | Lager und Produktion | Güter als Frachtklassen (neuer Content-Hash), Bestand und Ziel je Station, Linien aus 5.4, ein Zustand für alle Sektoren | Reservierung der Eingänge, voller Ausgang, Determinismus, Speichern und Laden, gleicher Lauf mit und ohne den Spieler im Sektor |
-| 3 | Rohstoffe und Verbrauch | fester Zufluss, Erzlieferung der Schürfer an die Raffinerie, Verbrauch der Stationen und des Planeten, Handelszentrum nur am Planeten | Stundenlauf, Depletion, Bauverbot ohne Planet |
+| 2 ✓ | Lager und Produktion | Güter als Frachtklassen (neuer Content-Hash), Bestand und Ziel je Station, Linien aus 5.4, ein Zustand für alle Sektoren | Reservierung der Eingänge, voller Ausgang, Determinismus, Speichern und Laden, gleicher Lauf mit und ohne den Spieler im Sektor |
+| 3 ✓ | Rohstoffe und Verbrauch | fester Zufluss, Erzlieferung der Schürfer an die Raffinerie, Verbrauch der Stationen und des Planeten, Handelszentrum nur am Planeten | Stundenlauf, Depletion, Bauverbot ohne Planet |
 | 4 | Auftragsbrett | Aufträge, Reservierung, Dringlichkeit, Abbruch (5.8); Lieferung zunächst nach Flugzeit | jeder Stand und Abbruch, Erhaltung der Mengen, Stundenlauf ohne stehende Linien |
 | 5 | Sichtbare Frachter | Kogge, Containertausch, Umlauf, Lauf nach Zeit im fremden Sektor (5.9) | jede Gabel erreichbar, Sektorwechsel mitten im Umlauf, Zerstörung, Rechenzeit |
 | 6 | Startbestand, Anzeige, Spieler | gestreuter Startbestand, Lager und Auftragsbrett beim Andocken, Spieler fährt Aufträge | Annehmen, Holen, Liefern, Rückgabe; Tastatur und Touch |

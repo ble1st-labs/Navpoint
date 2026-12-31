@@ -22,6 +22,7 @@ use crate::codec::{
     cargo_class, decode_strings, encode_strings, hardpoint_definition, i64_to_u64, i64_to_usize,
     module_definition, recipe, u64_to_i64, usize_to_i64,
 };
+use crate::construction::{dock_index, dock_kind};
 use crate::snapshot::{F32Bits, Vec3Bits};
 use crate::{PersistenceError, Result};
 
@@ -178,6 +179,8 @@ pub(crate) struct InactiveMinerSnapshot {
     pub pulse_seconds: F32Bits,
     pub yield_per_pulse: F32Bits,
     pub ore_buffer: F32Bits,
+    /// Index in `DockKind::ALL` of the station it supplies.
+    pub deliver: Option<u32>,
 }
 
 impl InactiveMinerSnapshot {
@@ -196,6 +199,7 @@ impl InactiveMinerSnapshot {
             pulse_seconds: F32Bits::new(miner.pulse_seconds),
             yield_per_pulse: F32Bits::new(miner.yield_per_pulse),
             ore_buffer: F32Bits::new(miner.ore_buffer),
+            deliver: miner.deliver.map(dock_index),
         }
     }
 
@@ -214,6 +218,8 @@ impl InactiveMinerSnapshot {
             pulse_seconds: self.pulse_seconds.get(),
             yield_per_pulse: self.yield_per_pulse.get(),
             ore_buffer: self.ore_buffer.get(),
+            // Checked when it was read.
+            deliver: self.deliver.and_then(|index| dock_kind(index).ok()),
         }
     }
 }
@@ -893,9 +899,22 @@ fn read_opt_u64(row: &Row<'_>, col: &str) -> Result<Option<u64>> {
     }
 }
 
+pub(crate) const CREATE_DELIVERY_TABLES: &str = "CREATE TABLE IF NOT EXISTS miner_delivery (
+    entity_id TEXT PRIMARY KEY,
+    station INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS inactive_miner_delivery (
+    numeric_sector_id INTEGER NOT NULL,
+    npc_ordinal INTEGER NOT NULL,
+    station INTEGER NOT NULL,
+    PRIMARY KEY(numeric_sector_id, npc_ordinal)
+);";
+
 pub(crate) fn clear_inactive_sectors(connection: &Connection) -> Result<()> {
     for table in [
         "npc_miner_state",
+        "miner_delivery",
+        "inactive_miner_delivery",
         "sector_asteroids",
         "inactive_sector_station_module_cargo",
         "inactive_sector_station_modules",
@@ -1003,7 +1022,33 @@ pub(crate) fn write_active_miner(
             blob(miner.ore_buffer),
         ],
     )?;
+    // A table of its own, so the miner tables of older saves stay as they are.
+    if let Some(station) = miner.deliver {
+        connection.execute(
+            "INSERT INTO miner_delivery(entity_id, station) VALUES (?1, ?2)",
+            rusqlite::params![entity_id, station],
+        )?;
+    }
     Ok(())
+}
+
+/// The station a miner supplies, if the query has a row.
+fn read_delivery(
+    connection: &Connection,
+    query: &str,
+    params: impl rusqlite::Params,
+) -> Result<Option<u32>> {
+    let station = connection
+        .query_row(query, params, |row| row.get::<_, u32>(0))
+        .optional()?;
+    if let Some(index) = station
+        && dock_kind(index)?.spec().terminal.is_none()
+    {
+        return Err(PersistenceError::InvalidState(
+            "a miner supplies a station without stock".to_string(),
+        ));
+    }
+    Ok(station)
 }
 
 pub(crate) fn read_active_miner(
@@ -1031,6 +1076,11 @@ pub(crate) fn read_active_miner(
         pulse_seconds: read_bits(row, "pulse_seconds")?,
         yield_per_pulse: read_bits(row, "yield_per_pulse")?,
         ore_buffer: read_bits(row, "ore_buffer")?,
+        deliver: read_delivery(
+            connection,
+            "SELECT station FROM miner_delivery WHERE entity_id = ?1",
+            rusqlite::params![entity_id],
+        )?,
     }))
 }
 
@@ -1481,6 +1531,12 @@ pub(crate) fn write_inactive_sectors(
                     m.map(|mi| blob(mi.ore_buffer)),
                 ],
             )?;
+            if let Some(station) = m.and_then(|mi| mi.deliver) {
+                connection.execute(
+                    "INSERT INTO inactive_miner_delivery(numeric_sector_id, npc_ordinal, station) VALUES (?1, ?2, ?3)",
+                    rusqlite::params![sector_id_i64, ord_i64, station],
+                )?;
+            }
             write_cargo_stacks(
                 connection,
                 save_id,
@@ -1768,6 +1824,11 @@ fn read_npc_row(
             pulse_seconds,
             yield_per_pulse,
             ore_buffer,
+            deliver: read_delivery(
+                connection,
+                "SELECT station FROM inactive_miner_delivery WHERE numeric_sector_id = ?1 AND npc_ordinal = ?2",
+                rusqlite::params![sector_id_i64, ord],
+            )?,
         }),
         _ => None,
     };

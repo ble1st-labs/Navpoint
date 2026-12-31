@@ -180,6 +180,8 @@ pub(crate) fn initialize_sector(world: &mut World) {
         navpoint_simulation::spawn_dock(world, player, amboss, at + Vec3::new(130.0, -20.0, 20.0));
         spawn_stations(world, player);
     }
+    // The stations produce and consume from now on.
+    world.insert_resource(navpoint_simulation::Industry::default());
     // The building ship for stations waits in the blue sector.
     navpoint_simulation::place_station(
         world,
@@ -206,9 +208,28 @@ pub(crate) fn initialize_sector(world: &mut World) {
         &navpoint_simulation::HAULER_SHIP_CLASS,
         Vec3::new(-125.0, 18.0, 25.0),
     );
+    // Last, so the ships above keep their places in the list.
+    spawn_refinery_miners(world);
     // Visuals and hardpoint views are presented by `present_sector` on the
     // first in-sector frame (the simulation bumped SectorGeneration).
     logging::log_sector_initialized(world);
+}
+
+/// Where the miners of the refinery start, beside the asteroid.
+const REFINERY_MINER_PLACES: [Vec3; 2] =
+    [Vec3::new(131.0, 10.0, -62.0), Vec3::new(-51.0, 10.0, -62.0)];
+
+/// Two miners which bring the refinery the ore of the home asteroid.
+fn spawn_refinery_miners(world: &mut World) {
+    for place in REFINERY_MINER_PLACES {
+        let miner = navpoint_simulation::spawn_delivery_miner(
+            world,
+            place,
+            0,
+            navpoint_simulation::DockKind::Refinery,
+        );
+        world.resource_mut::<TestSector>().npcs.push(miner);
+    }
 }
 
 /// The stations stand on two wide rings around the start, their gates towards
@@ -516,6 +537,56 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// In the sector as the game sets it up, the miners find their way to the
+    /// refinery and back.
+    #[test]
+    fn the_refinery_miners_deliver_in_the_home_sector() {
+        use navpoint_simulation::{MiningPhase, NpcMiner};
+        let mut world = World::new();
+        initialize_sector(&mut world);
+        let miners = world
+            .query::<(Entity, &NpcMiner)>()
+            .iter(&world)
+            .filter(|(_, miner)| miner.deliver == Some(DockKind::Refinery))
+            .map(|(entity, _)| entity)
+            .collect::<Vec<_>>();
+        assert_eq!(miners.len(), 2);
+
+        let mut delivered = [None; 2];
+        let mut before = miners
+            .iter()
+            .map(|&miner| world.get::<NpcMiner>(miner).unwrap().phase)
+            .collect::<Vec<_>>();
+        for second in 0..600 {
+            for _ in 0..60 {
+                navpoint_simulation::step(&mut world);
+            }
+            world
+                .resource_mut::<navpoint_simulation::SimulationEvents>()
+                .items
+                .clear();
+            for (index, &miner) in miners.iter().enumerate() {
+                let phase = world.get::<NpcMiner>(miner).unwrap().phase;
+                if before[index] == MiningPhase::GoToSellStation
+                    && phase != MiningPhase::GoToSellStation
+                {
+                    delivered[index].get_or_insert(second);
+                }
+                before[index] = phase;
+            }
+            if delivered.iter().all(Option::is_some) {
+                break;
+            }
+        }
+        assert!(delivered.iter().all(Option::is_some), "{delivered:?}");
+        assert!(
+            !world
+                .resource::<navpoint_simulation::Industry>()
+                .jobs
+                .is_empty()
+        );
     }
 
     #[test]

@@ -55,6 +55,12 @@ SQL, SHA-256 und Datenbankclients liegen ausschließlich in `crates/persistence`
 
 Die Game-App ruft dieselbe Funktion aus `FixedUpdate` auf. `Time<Fixed>` und `FIXED_DELTA_SECONDS` sind auf 60 Hz ausgelegt. Die Integrationstests rufen `step` direkt auf und benötigen deshalb weder Fenster noch GPU.
 
+## Stationswirtschaft
+
+`industry.rs` läuft nach dem Bauen in Phase 6, einmal je 60 Schritte, und nur mit der Ressource `Industry`. Die App legt sie beim Start an; die Testsektoren haben sie nicht. Teil nimmt jede stehende Station (`Installation`) mit Bestandsregel aus `economy.rs`, in allen Sektoren gleich: Es gibt keinen zweiten Pfad für Sektoren ohne den Spieler. Je Station und Sekunde: fertige Läufe einlagern, Rohstoffzufluss, Verbrauch, freie Linien starten. Güter sind ganze Einheiten in `TerminalStocks` (Sektor, Stationsart); die laufenden Aufträge je Linie stehen in `Industry`. `advance_industry_second` führt eine Sekunde direkt aus und meldet alle Buchungen.
+
+Schürfer mit `NpcMiner::deliver` fliegen statt zum Verkauf zu einer Station ihres Heimatsektors und buchen dort in den Bestand, im geladenen wie im verpackten Sektor (`mining::step_delivery`). Ein Handelszentrum lässt sich nur in Sektoren mit Planet bestellen (`ConstructionError::NotPlanetSector`).
+
 ## Darstellung und Eingabe
 
 Tastatureingaben, der Touch-Schieberegler, der virtuelle Joystick für Gier und Nick sowie die Docking-Taste werden in einer geordneten `PreUpdate`-Kette nach `PickingSystems::Last` und den Observer-Flushes, aber vor `RunFixedMainLoop`, in `ControlInput` geschrieben. Die Bevy-UI-Widgets und Pointer-Capture-Verarbeitung verarbeiten Maus und Touch über Picking. Die Aktionsbuttons für Docking und Settings verwenden Bevys Standard-Click beim Loslassen statt `ActivateOnPress`, damit Overlay- oder Labeländerungen nicht vor dem Pointer-Release erfolgen und den `Pressed`-Zustand hängen lassen. Eine perspektivische `Camera3d` folgt hinter und über dem Spielerschiff. `models.rs` erzeugt die Low-poly-Meshes und synchronisiert Position, Flugrichtung und Materialfarben mit dem Simulationszustand. Gizmos zeichnen Bodenraster, Sektorwürfel, Reichweitenkugeln, Höhenlinien und NPC-Wegpunkte.

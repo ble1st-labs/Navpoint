@@ -22,6 +22,7 @@ use crate::docking::{DockKind, DockPhase, DockSite, Docks};
 use crate::freight::{cargo_aboard, stow_cargo};
 use crate::installation::{StationFrame, fit_sector_bounds, spawn_installation, stations_in};
 use crate::mining::Asteroid;
+use crate::sectors::sector_has_planet;
 use crate::ship_stats::{SHIP_STATS, ShipSize, ShipStats};
 use crate::state::ShipState;
 use crate::station_layout::BuildDock;
@@ -260,6 +261,8 @@ pub enum ConstructionError {
     BayOccupied,
     /// Every building place around the builder is taken.
     NoSite,
+    /// A trade station serves a planet; this sector has none.
+    NotPlanetSector,
     /// Nothing is ordered in this dock.
     NoOrder,
     /// Building has begun.
@@ -481,6 +484,10 @@ pub fn order_build(
     let (sector, station) = builder_for(world, ship, builder)?;
     if !builds(builder, product) || product.cost().is_none() {
         return Err(ConstructionError::CannotBuild);
+    }
+    // Only ordering is refused; a trade station of an older save stays.
+    if product == BuildProduct::Station(DockKind::Trade) && !sector_has_planet(world, sector) {
+        return Err(ConstructionError::NotPlanetSector);
     }
     let sites = world.get_resource_or_init::<Construction>().sites.clone();
     let slot = fitting_docks(builder, product)

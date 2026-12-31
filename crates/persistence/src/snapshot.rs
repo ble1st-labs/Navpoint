@@ -66,6 +66,7 @@ pub struct M2Snapshot {
     /// The stocks of the stations with a freight terminal.
     pub(crate) terminal_stock: Vec<crate::motion::StockSnapshot>,
     pub(crate) construction: Vec<crate::construction::BuildSiteSnapshot>,
+    pub(crate) industry: crate::industry::IndustrySnapshot,
     /// Ships of the player without a pilot.
     pub(crate) moorings: Vec<crate::moorings::MooringSnapshot>,
     /// Stations with damage, spent turrets or a grudge.
@@ -1031,6 +1032,7 @@ pub fn capture_m2_snapshot(
         freight,
         terminal_stock: crate::motion::StockSnapshot::capture_all(world),
         construction: crate::construction::BuildSiteSnapshot::capture_all(world),
+        industry: crate::industry::IndustrySnapshot::capture(world),
         moorings,
         installations,
         combat,

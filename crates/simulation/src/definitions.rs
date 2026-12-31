@@ -14,6 +14,7 @@
 use bevy_math::Vec3;
 use core::ops::Deref;
 
+use crate::goods::GOODS;
 use crate::reactor::{
     HAULER_GENERATOR_LEVEL, MINER_GENERATOR_LEVEL, ReactorVariant, SCOUT_GENERATOR_LEVEL,
     STANDARD_GENERATOR_LEVEL, reactor_definition,
@@ -2276,8 +2277,8 @@ pub static POWER_CELL_CARGO: CargoClassDefinition = CargoClassDefinition {
     mass_factor: 1.0,
 };
 
-/// New classes are appended: the content seed lists them in this order.
-pub static CARGO_CLASSES: &[&CargoClassDefinition] = &[
+/// The classes written out above.
+static NAMED_CARGO: [&CargoClassDefinition; 7] = [
     &ORE_CARGO,
     &FOOD_CARGO,
     &ALLOY_CARGO,
@@ -2286,6 +2287,85 @@ pub static CARGO_CLASSES: &[&CargoClassDefinition] = &[
     &ELECTRONICS_CARGO,
     &POWER_CELL_CARGO,
 ];
+
+/// Every other good of [`crate::GOODS`], with its German name.
+static GOOD_CARGO: [CargoClassDefinition; GOODS.len() - NAMED_CARGO.len()] = good_cargo();
+
+const fn same_text(a: &str, b: &str) -> bool {
+    let (a, b) = (a.as_bytes(), b.as_bytes());
+    if a.len() != b.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < a.len() {
+        if a[i] != b[i] {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+const fn is_named(id: &str) -> bool {
+    let mut i = 0;
+    while i < NAMED_CARGO.len() {
+        if same_text(NAMED_CARGO[i].id, id) {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+const fn good_cargo() -> [CargoClassDefinition; GOODS.len() - NAMED_CARGO.len()] {
+    let mut classes = [EMPTY_CARGO; GOODS.len() - NAMED_CARGO.len()];
+    let (mut good, mut class) = (0, 0);
+    while good < GOODS.len() {
+        let from = &GOODS[good];
+        if !is_named(from.id) {
+            classes[class] = CargoClassDefinition {
+                id: from.id,
+                name: from.name,
+                unit_volume: from.unit_volume,
+                unit_mass: from.unit_mass,
+                mass_factor: 1.0,
+            };
+            class += 1;
+        }
+        good += 1;
+    }
+    assert!(class == classes.len(), "every named class is a good");
+    classes
+}
+
+/// Filler of the array before it is filled.
+const EMPTY_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "",
+    name: "",
+    unit_volume: 1.0,
+    unit_mass: 1.0,
+    mass_factor: 1.0,
+};
+
+static ALL_CARGO: [&CargoClassDefinition; GOODS.len()] = all_cargo();
+
+const fn all_cargo() -> [&'static CargoClassDefinition; GOODS.len()] {
+    let mut all = [NAMED_CARGO[0]; GOODS.len()];
+    let mut i = 0;
+    while i < all.len() {
+        all[i] = if i < NAMED_CARGO.len() {
+            NAMED_CARGO[i]
+        } else {
+            &GOOD_CARGO[i - NAMED_CARGO.len()]
+        };
+        i += 1;
+    }
+    all
+}
+
+/// One class per good.  New classes are appended: the content seed lists them
+/// in this order.
+pub static CARGO_CLASSES: &[&CargoClassDefinition] = &ALL_CARGO;
 pub static STANDARD_CARGO_CLASS: &CargoClassDefinition = &FOOD_CARGO;
 pub const STANDARD_EMPTY_CARGO_MASS_FACTOR: f32 = 1.0;
 

@@ -15,9 +15,11 @@ use common::{paths, registered_world};
 /// the building goods
 /// `36d27e782390c5855afbca8ad79442409f1e6e4095b81c7ce395a9e21acdb943`, before
 /// the stronger point defense
-/// `b32110df54eb3bdbcd097165abeaf13b44239d605d2ae2dfaeccc9a9a82525f7`.
+/// `b32110df54eb3bdbcd097165abeaf13b44239d605d2ae2dfaeccc9a9a82525f7`, before a
+/// cargo class for every good
+/// `3ef5a1ba7f0f4902835a7988ac823a06431897c74c4fe426a513f0345df4c1e2`.
 const CONTENT_HASH_WITHOUT_SHIP_STATS: &str =
-    "3ef5a1ba7f0f4902835a7988ac823a06431897c74c4fe426a513f0345df4c1e2";
+    "699e909b79288d432fa9a2fbc10feaaaa2b979c97944142464ecbbae36102398";
 
 type Row = (String, String, String, Option<String>, f32, f32, f32);
 

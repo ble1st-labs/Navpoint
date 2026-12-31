@@ -1,8 +1,8 @@
 //! Every stackable good of the trade concept (`docs/trade-concept.md` §3.2).
 //!
-//! Data only: nothing trades, stores or produces these goods yet.  Modules and
-//! weapons are instances, not goods.  The cargo classes of
-//! [`crate::CARGO_CLASSES`] stay as they are.
+//! The stations store, make and consume these goods ([`crate::industry`]);
+//! nothing trades them yet.  Modules and weapons are instances, not goods.
+//! Every good is a cargo class of [`crate::CARGO_CLASSES`].
 
 /// Value tier of a good (`docs/trade-concept.md` §3.1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -41,6 +41,8 @@ const RELEASED_CONTENT_HASHES: &[&str] = &[
     "b32110df54eb3bdbcd097165abeaf13b44239d605d2ae2dfaeccc9a9a82525f7",
     // Stronger point defense.
     "3ef5a1ba7f0f4902835a7988ac823a06431897c74c4fe426a513f0345df4c1e2",
+    // A cargo class for every good of the station economy.
+    "699e909b79288d432fa9a2fbc10feaaaa2b979c97944142464ecbbae36102398",
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]

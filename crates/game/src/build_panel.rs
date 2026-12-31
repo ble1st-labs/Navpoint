@@ -402,6 +402,7 @@ fn construction(error: ConstructionError) -> &'static str {
         ConstructionError::AlreadyExists => "diese Station gibt es im Sektor schon",
         ConstructionError::BayOccupied => "die Deckbucht ist belegt",
         ConstructionError::NoSite => "kein freier Bauplatz",
+        ConstructionError::NotPlanetSector => "Handelszentrum nur in Sektoren mit Planet",
         ConstructionError::NoOrder => "kein Auftrag in diesem Dock",
         ConstructionError::NotCollecting => "der Bau hat schon begonnen",
         ConstructionError::NothingToDeliver => "nichts Passendes an Bord oder im Lager",

@@ -109,7 +109,8 @@ fn migrations_cover_all_documented_tables_and_keep_future_tables_empty() {
         .sum::<i64>();
     assert_eq!(classes, 26);
     for (table, expected) in [
-        ("resources", 7),
+        // One cargo class per good.
+        ("resources", 62),
         ("module_definitions", 207),
         ("weapon_definitions", 156),
         ("flight_profiles", classes),

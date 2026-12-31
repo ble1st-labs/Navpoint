@@ -1054,6 +1054,64 @@ impl TerminalStocks {
             .get(&Self::key(sector, kind))
             .map_or(&[], Vec::as_slice)
     }
+
+    /// Whole units of `class` in the stock of this station.
+    pub fn units(&self, sector: u32, kind: DockKind, class: &CargoClassDefinition) -> u32 {
+        self.of(sector, kind)
+            .iter()
+            .filter(|stack| stack.class.id == class.id)
+            .map(|stack| stack.quantity)
+            .sum::<f32>()
+            .floor() as u32
+    }
+
+    /// Put `units` into the stock of this station.
+    pub fn put(
+        &mut self,
+        sector: u32,
+        kind: DockKind,
+        class: &'static CargoClassDefinition,
+        units: u32,
+    ) {
+        if units == 0 {
+            return;
+        }
+        let stacks = self.stocks.entry(Self::key(sector, kind)).or_default();
+        match stacks.iter_mut().find(|stack| stack.class.id == class.id) {
+            Some(stack) => stack.quantity += units as f32,
+            None => stacks.push(CargoStack::new(class, units as f32)),
+        }
+    }
+
+    /// Take up to `units` whole units out of the stock of this station and
+    /// return how many it were.
+    pub fn take(
+        &mut self,
+        sector: u32,
+        kind: DockKind,
+        class: &CargoClassDefinition,
+        units: u32,
+    ) -> u32 {
+        let taken = self.units(sector, kind, class).min(units);
+        if taken == 0 {
+            return 0;
+        }
+        let key = Self::key(sector, kind);
+        let Some(stacks) = self.stocks.get_mut(&key) else {
+            return 0;
+        };
+        let mut left = taken as f32;
+        for stack in stacks.iter_mut().filter(|stack| stack.class.id == class.id) {
+            let part = stack.quantity.min(left);
+            stack.quantity -= part;
+            left -= part;
+        }
+        stacks.retain(|stack| stack.quantity > 0.0);
+        if stacks.is_empty() {
+            self.stocks.remove(&key);
+        }
+        taken
+    }
 }
 
 /// Ware zwischen dem Container `id` und dem Bestand seiner Station umbuchen:

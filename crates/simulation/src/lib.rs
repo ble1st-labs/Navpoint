@@ -10,6 +10,7 @@ pub mod containers;
 pub mod coupling;
 pub mod definitions;
 pub mod docking;
+pub mod economy;
 pub mod effects;
 pub mod energy;
 pub mod equipment;
@@ -20,6 +21,7 @@ pub mod flight;
 pub mod freight;
 pub mod goods;
 pub mod hardpoints;
+pub mod industry;
 pub mod installation;
 pub mod mining;
 pub mod modules;
@@ -68,6 +70,7 @@ pub use docking::{
     BAY_Z, Berth, DockKind, DockPhase, DockSite, Docks, GUIDE_CAPTURE_RANGE, GUIDE_REQUEST_RANGE,
     MAX_DOORS, spawn_dock,
 };
+pub use economy::*;
 pub use effects::*;
 pub use energy::*;
 pub use equipment::*;
@@ -78,6 +81,7 @@ pub use flight::*;
 pub use freight::*;
 pub use goods::*;
 pub use hardpoints::*;
+pub use industry::*;
 pub use installation::*;
 pub use mining::*;
 pub use modules::*;
@@ -851,12 +855,14 @@ pub fn step(world: &mut World) {
     projectiles::advance_projectiles(world, config.fixed_delta_seconds);
     beams::advance_beams(world);
 
-    // 6. Building, in every sector, and station modules, then 7. atomic cargo/mass refresh.  Production
-    // output is committed by the station transaction before this refresh.
+    // 6. Station modules, then building and the station economy of every
+    // sector, then 7. atomic cargo/mass refresh.  Production output is
+    // committed by the station transaction before this refresh.
     for station in &stations {
         advance_station_modules(world, *station, config.fixed_delta_seconds);
     }
     construction::advance_construction(world);
+    industry::advance_industry(world);
     // Station production/delivery is committed before the post-station cargo
     // phase.  Only post-station (`CargoTransfer`) commands run here, in their
     // original FIFO order; explicit before-station cargo already ran with the

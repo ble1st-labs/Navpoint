@@ -24,6 +24,8 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "freight_terminal_state",
         "terminal_stock",
         "build_sites",
+        "industry_clock",
+        "industry_lines",
         "moored_ships",
         "save_rules",
         "installation_grievance",
@@ -174,6 +176,7 @@ pub(super) fn write_snapshot(
     for stack in &snapshot.terminal_stock {
         stack.write(connection)?;
     }
+    snapshot.industry.write(connection)?;
     for station in &snapshot.installations {
         station.write(connection)?;
     }

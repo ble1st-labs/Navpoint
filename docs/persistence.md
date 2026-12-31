@@ -171,7 +171,7 @@ Belegt durch `crates/persistence/tests/reactors.rs` und `weapon_state.rs`.
 | `station_recipes` | `recipe_id` (Schlüssel), `station`, `line_group`, `output_kind` (`good`, `module`, `reactor`), `output_id` (Gut, Modulfamilie oder Reaktor-Modul-ID), `output_size` (`s`, `m`, `l`, nur bei `module`), `quantity`, `seconds`, `energy_per_second`; 159 Rezepte |
 | `station_recipe_inputs` | `recipe_id`, `good_id`, `quantity`; Schlüssel aus den ersten beiden, mit Fremdschlüsseln auf die zwei Tabellen oben |
 
-Es gibt dazu keinen Spielstandzustand: Handel, Lagerbestände und Produktion sind nicht implementiert. Die gehashten Tabellen `resources`, `recipes` und `recipe_stacks` gehören nicht dazu.
+Die Lagerbestände und die Produktion stehen im Spielstand (3.13); Handel ist nicht implementiert. Die gehashten Tabellen `resources`, `recipes` und `recipe_stacks` gehören nicht dazu.
 
 Belegt durch `crates/persistence/tests/trade.rs`; die Werte selbst prüft `crates/simulation/tests/trade_data.rs` gegen die Tabellen des Dokuments.
 
@@ -179,7 +179,7 @@ Belegt durch `crates/persistence/tests/trade.rs`; die Werte selbst prüft `crate
 
 **Save-Datei.** Tabelle `build_sites`, beim Öffnen angelegt und nur mit Zeilen in die Prüfsumme gerechnet; ältere Stände laden unverändert und ohne Bauplätze. Schlüssel: Sektor, Erbauer (Index in `DockKind::ALL`), Position des Erbauers und Docknummer; dazu Produkt (`ship:<Klasse>` oder `station:<Index>`), geliefertes Material, Phase mit Zählerstand sowie Lage des Produkts. Phasen: `0` sammelt, `1` baut (Zählerstand: Schritte), `2` gehalten, `3` wird gezogen (Zählerstand: Auslieferungsplatz + 256 × Abschnitt), `4` liegt (Zählerstand: Platz). Ein Schiff, das sein Dock verlassen hat, steht mit der Docknummer *Zahl der Docks + Platz* in der Zeile. Die Strahlen an fertigen Schiffen werden nicht gespeichert. Laden lehnt Zeilen ab, die keine Regel erzeugt, auch zwei Schiffe auf einem Platz. Die Befehle `order_build`, `deliver_build_material` und `cancel_build` stehen wie die übrigen in `command_queue`. Eine fertig gebaute Station braucht keine eigene Zeile: sie entsteht beim Laden aus den Docks der Schiffe.
 
-Die Content-Datei hat neben den Schiffstabellen auch `station_build_costs` und `station_build_times`. Die vier Baugüter sind als Frachtklassen Teil der gehashten Tabelle `resources`; der neue Content-Hash steht zusätzlich in `RELEASED_CONTENT_HASHES`.
+Die Content-Datei hat neben den Schiffstabellen auch `station_build_costs` und `station_build_times`. Die vier Baugüter sind als Frachtklassen Teil der gehashten Tabelle `resources`; der neue Content-Hash steht zusätzlich in `RELEASED_CONTENT_HASHES`. Seit der Stationswirtschaft ist jedes der 62 Güter eine Frachtklasse in `resources`, mit einem weiteren Hash in der Liste.
 
 Belegt durch `crates/persistence/tests/construction.rs`.
 
@@ -188,6 +188,19 @@ Belegt durch `crates/persistence/tests/construction.rs`.
 **Save-Datei.** Verlassene eigene Schiffe werden wie das gesteuerte gespeichert; die Tabelle `moored_ships` (`ship_id`, `sector`) sagt, welche es sind. Sie wird beim Öffnen angelegt und nur mit Zeilen in die Prüfsumme gerechnet. Die Befehle `take_over_ship` und `board_ship` stehen in `command_queue`. Die App registriert beim Speichern für jedes weitere eigene Schiff eine ID und stellt beim Laden alle wieder her.
 
 Belegt durch `crates/persistence/tests/construction.rs` und `crates/game/src/save_load.rs`.
+
+### 3.13 Stationswirtschaft (`industry.rs`)
+
+**Save-Datei.** Die Bestände aller Güter stehen in `terminal_stock`. Vier Tabellen kommen dazu, beim Öffnen angelegt und nur mit Zeilen in die Prüfsumme gerechnet:
+
+| Tabelle | Inhalt |
+|---|---|
+| `industry_clock` | eine Zeile: gelaufene Sekunden und Schritte in der laufenden Sekunde |
+| `industry_lines` | je belegter Linie Sektor, Stationsart, Liniennummer, `recipe_id` und Restzeit in Sekunden |
+| `miner_delivery` | die belieferte Station eines Schürfers im geladenen Sektor (`entity_id`) |
+| `inactive_miner_delivery` | dasselbe für verpackte Sektoren (`numeric_sector_id`, `npc_ordinal`) |
+
+Ein älterer Stand hat keine Uhr und lädt ohne `Industry`; die App beginnt die Wirtschaft dann neu, der Werftbestand bleibt. Laden lehnt Linien ab, deren Rezept nicht zur Station und Liniengruppe passt. Belegt durch `crates/persistence/tests/industry.rs`.
 
 ## 4. Tatsächlich geprüfter M2-Roundtrip
 

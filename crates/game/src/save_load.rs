@@ -13,14 +13,14 @@ use navpoint_simulation::{
     ActiveSector, Activity, Aim, Asteroid, Attackers, CargoHold, CombatEffects, CombatEvents,
     CommandQueue, CommandResults, Construction, ControlInput, DockedTo, EnergyState,
     EscapePodDrift, EscapePodEjected, FreightContainer, FreightLink, GameStockMode, Heading,
-    HitRandom, Installation, MainDriveOff, MiningBeams, ModuleInventory, Moored, NpcMiner, NpcShip,
-    NpcTrader, OrdnanceRef, OrdnanceStore, PlayerShip, Position, ProjectileCounter, SectorBounds,
-    SectorGeneration, SectorRegistry, SectorStore, ShieldState, ShipControlInput, ShipState,
-    SimulationConfig, SimulationEvents, Station, StationBufferCapacity, StationDefense,
-    StationHull, StationInventory, StationModuleInventory, StationTrade, SustainedBeams,
-    TerminalStocks, TestSector, ThrusterState, TurretMode, Velocity, apply_installation_state,
-    ensure_installations, installation_states, resident_ordnance, spawn_installation,
-    spawn_ordnance, sync_moorings,
+    HitRandom, Industry, Installation, MainDriveOff, MiningBeams, ModuleInventory, Moored,
+    NpcMiner, NpcShip, NpcTrader, OrdnanceRef, OrdnanceStore, PlayerShip, Position,
+    ProjectileCounter, SectorBounds, SectorGeneration, SectorRegistry, SectorStore, ShieldState,
+    ShipControlInput, ShipState, SimulationConfig, SimulationEvents, Station,
+    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInventory,
+    StationTrade, SustainedBeams, TerminalStocks, TestSector, ThrusterState, TurretMode, Velocity,
+    apply_installation_state, ensure_installations, installation_states, resident_ordnance,
+    spawn_installation, spawn_ordnance, sync_moorings,
 };
 
 const SAVE_SLOT: &str = "slot1";
@@ -561,6 +561,13 @@ fn apply_loaded_simulation(live: &mut World, loaded: &World) -> u32 {
     live.insert_resource(
         loaded
             .get_resource::<Construction>()
+            .cloned()
+            .unwrap_or_default(),
+    );
+    // A save from before the station economy starts it anew.
+    live.insert_resource(
+        loaded
+            .get_resource::<Industry>()
             .cloned()
             .unwrap_or_default(),
     );

@@ -24,10 +24,10 @@ use crate::{
     StationInventory, StationModuleInventory, StationTrade, StoredAsteroid, TestSector, Velocity,
     advance_station_energy, advance_station_modules, cargo_aboard, cargo_with_containers,
     clamp_motion, emit_ore_mined, initialize_ship_runtime, mass_per_volume,
-    miner_cargo_almost_full, mining_standoff_position, push_out_of_asteroid,
+    miner_cargo_almost_full, mining_standoff_position, ore_wanted, push_out_of_asteroid,
     recompute_ship_derived, register_npc_entity, register_station_entity, ship_collision_radius,
-    spawn_asteroid, spawn_station, stations_in, step_miner_kinematics, step_mining_extraction,
-    stow_cargo, stow_in, way_around,
+    spawn_asteroid, spawn_station, stations_in, step_delivery, step_miner_kinematics,
+    step_mining_extraction, stow_cargo, stow_in, way_around,
 };
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -104,6 +104,20 @@ pub const fn sector_name(id: u32) -> &'static str {
 /// Default classification whether a built-in sector contains a planet.
 pub const fn default_is_planet_sector(id: u32) -> bool {
     matches!(id, HOME_SECTOR | AMBER_SECTOR)
+}
+
+/// Whether sector `id` has a planet, resident or not.
+pub fn sector_has_planet(world: &World, id: u32) -> bool {
+    let resident = world.get_resource::<TestSector>().map(|sector| sector.id);
+    let flag = if resident == Some(id) {
+        world.get_resource::<IsPlanetSector>().map(|flag| flag.0)
+    } else {
+        world
+            .get_resource::<SectorStore>()
+            .and_then(|store| store.sectors.get(&id))
+            .map(|sector| sector.is_planet_sector)
+    };
+    flag.unwrap_or_else(|| default_is_planet_sector(id))
 }
 
 /// Advance cooldown and charge timers for every jumpgate in the active sector.
@@ -1113,7 +1127,7 @@ fn step_miner_for_jump(
                     if ore_remaining <= 0.0 {
                         let held = cargo_aboard(world, npc).map_or(0.0, |c| c.quantity(&ORE_CARGO));
                         if held > 0.0 {
-                            miner.phase = MiningPhase::GoToOutboundGate;
+                            miner.phase = miner.unload_phase();
                         }
                     } else {
                         let standoff =
@@ -1154,35 +1168,42 @@ fn step_miner_for_jump(
                         .get::<MiningBeams>(npc)
                         .map(|b| b.beams.clone())
                         .unwrap_or_default();
+                    // A delivering miner holds its fire once it has enough.
+                    let wanted = miner
+                        .deliver
+                        .map(|kind| ore_wanted(world, sector.id, kind) as f32);
+                    let enough = |held: f32| wanted.is_some_and(|wanted| held >= wanted);
 
-                    let (active_beams, added) = step_mining_extraction(
-                        &mut miner,
-                        class,
-                        &mut inventory,
-                        &mut cargo,
-                        &prev_beams,
-                        pos,
-                        heading,
-                        ast_pos,
-                        ast_radius,
-                        &mut ore_remaining,
-                        dt,
-                    );
-                    world.entity_mut(npc).insert(inventory);
-                    beams = active_beams;
-                    mined_now = added;
-                    if added > 0.0 {
-                        stow_cargo(world, npc, &cargo);
-                        if let Some(mut ast) = world.get_mut::<Asteroid>(ast_entity) {
-                            ast.ore_remaining = ore_remaining;
+                    if !enough(cargo.quantity(&ORE_CARGO)) {
+                        let (active_beams, added) = step_mining_extraction(
+                            &mut miner,
+                            class,
+                            &mut inventory,
+                            &mut cargo,
+                            &prev_beams,
+                            pos,
+                            heading,
+                            ast_pos,
+                            ast_radius,
+                            &mut ore_remaining,
+                            dt,
+                        );
+                        world.entity_mut(npc).insert(inventory);
+                        beams = active_beams;
+                        mined_now = added;
+                        if added > 0.0 {
+                            stow_cargo(world, npc, &cargo);
+                            if let Some(mut ast) = world.get_mut::<Asteroid>(ast_entity) {
+                                ast.ore_remaining = ore_remaining;
+                            }
                         }
                     }
                     let held = cargo.quantity(&ORE_CARGO);
                     if miner_cargo_almost_full(&cargo, miner.full_threshold)
-                        || (ore_remaining <= 0.0 && held > 0.0)
+                        || (held > 0.0 && (ore_remaining <= 0.0 || enough(held)))
                     {
                         beams.clear();
-                        miner.phase = MiningPhase::GoToOutboundGate;
+                        miner.phase = miner.unload_phase();
                     }
                 }
                 MinerStepOutcome::Stay
@@ -1210,6 +1231,26 @@ fn step_miner_for_jump(
                 } else {
                     MinerStepOutcome::Stay
                 }
+            }
+            MiningPhase::GoToSellStation
+                if miner.deliver.is_some() && sector.id == miner.home_sector =>
+            {
+                let mut cargo = cargo_aboard(world, npc).expect("miner cargo missing");
+                step_delivery(
+                    world,
+                    sector.id,
+                    &stations,
+                    &mut miner,
+                    &mut pos,
+                    &mut vel,
+                    &mut heading,
+                    &mut cargo,
+                    speed,
+                    dt,
+                    bounds,
+                );
+                stow_cargo(world, npc, &cargo);
+                MinerStepOutcome::Stay
             }
             MiningPhase::GoToSellStation if sector.id == miner.sell_sector => {
                 if let Some(&station) = sector.stations.first() {
@@ -1758,7 +1799,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         {
                             if ast.ore_remaining <= 0.0 {
                                 if npc.cargo_aboard().quantity(&ORE_CARGO) > 0.0 {
-                                    miner.phase = MiningPhase::GoToOutboundGate;
+                                    miner.phase = miner.unload_phase();
                                 }
                             } else {
                                 let standoff = mining_standoff_position(
@@ -1793,33 +1834,39 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         {
                             npc.heading = heading_along(ast.position - npc.position);
                             let mut aboard = npc.cargo_aboard();
-                            let (_, added) = step_mining_extraction(
-                                &mut miner,
-                                npc.state.class,
-                                &mut npc.modules,
-                                &mut aboard,
-                                &[],
-                                npc.position,
-                                npc.heading,
-                                ast.position,
-                                ast.radius,
-                                &mut ast.ore_remaining,
-                                dt,
-                            );
-                            npc.stow_cargo(&aboard);
-                            if added > 0.0 {
-                                trade_events.push(SimulationEvent::OreMined {
-                                    miner: Entity::PLACEHOLDER,
-                                    asteroid_id: miner.asteroid_id,
-                                    sector: sector_id,
-                                    quantity: added,
-                                });
+                            let wanted = miner
+                                .deliver
+                                .map(|kind| ore_wanted(world, sector_id, kind) as f32);
+                            let enough = |held: f32| wanted.is_some_and(|wanted| held >= wanted);
+                            if !enough(aboard.quantity(&ORE_CARGO)) {
+                                let (_, added) = step_mining_extraction(
+                                    &mut miner,
+                                    npc.state.class,
+                                    &mut npc.modules,
+                                    &mut aboard,
+                                    &[],
+                                    npc.position,
+                                    npc.heading,
+                                    ast.position,
+                                    ast.radius,
+                                    &mut ast.ore_remaining,
+                                    dt,
+                                );
+                                npc.stow_cargo(&aboard);
+                                if added > 0.0 {
+                                    trade_events.push(SimulationEvent::OreMined {
+                                        miner: Entity::PLACEHOLDER,
+                                        asteroid_id: miner.asteroid_id,
+                                        sector: sector_id,
+                                        quantity: added,
+                                    });
+                                }
                             }
                             let held = aboard.quantity(&ORE_CARGO);
                             if miner_cargo_almost_full(&aboard, miner.full_threshold)
-                                || (ast.ore_remaining <= 0.0 && held > 0.0)
+                                || (held > 0.0 && (ast.ore_remaining <= 0.0 || enough(held)))
                             {
-                                miner.phase = MiningPhase::GoToOutboundGate;
+                                miner.phase = miner.unload_phase();
                             }
                         }
                         MinerStepOutcome::Stay
@@ -1847,6 +1894,27 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         } else {
                             MinerStepOutcome::Stay
                         }
+                    }
+                    MiningPhase::GoToSellStation
+                        if miner.deliver.is_some() && sector_id == miner.home_sector =>
+                    {
+                        let mut aboard = npc.cargo_aboard();
+                        let speed = miner.speed;
+                        step_delivery(
+                            world,
+                            sector_id,
+                            &[],
+                            &mut miner,
+                            &mut npc.position,
+                            &mut npc.velocity,
+                            &mut npc.heading,
+                            &mut aboard,
+                            speed,
+                            dt,
+                            bounds,
+                        );
+                        npc.stow_cargo(&aboard);
+                        MinerStepOutcome::Stay
                     }
                     MiningPhase::GoToSellStation if sector_id == miner.sell_sector => {
                         if let Some(station) = stored.stations.first_mut()

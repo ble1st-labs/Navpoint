@@ -13,6 +13,7 @@ mod content;
 mod equipment;
 mod ids;
 mod inactive;
+mod industry;
 mod installations;
 mod moorings;
 mod motion;
