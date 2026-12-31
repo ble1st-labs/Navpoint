@@ -9,6 +9,7 @@ use crate::{
     model_viewer::{
         MAX_ORBIT_DISTANCE, MAX_ORBIT_PITCH, MIN_ORBIT_DISTANCE, ModelViewerPlugin,
         ModelViewerState, OrbitCamera, VIEWER_TARGET, ascii_ui_text, next_model, previous_model,
+        viewer_entries,
     },
     screens::{AppCamera, ScreenButton, ScreenRequests, ScreensPlugin},
     settings::SettingsState,
@@ -178,7 +179,7 @@ fn viewer_entry_and_back_replace_the_real_catalog_hierarchy() {
     let state = app.world().resource::<ModelViewerState>();
     let root = state.root().expect("viewer catalog root");
     assert_eq!(state.selected_index(), 0);
-    assert_eq!(state.selected_entry().id, catalog_entries()[0].id);
+    assert_eq!(state.selected_entry().id, viewer_entries()[0].id);
     assert_eq!(
         app.world().get::<Transform>(root).unwrap().translation,
         VIEWER_TARGET
@@ -211,7 +212,10 @@ fn previous_next_wrap_and_despawn_the_previous_root() {
     assert!(!app.world().entities().contains(first));
     {
         let state = app.world().resource::<ModelViewerState>();
-        assert_eq!(state.selected_index(), catalog_entries().len() - 1);
+        assert_eq!(
+            state.selected_index(),
+            viewer_entries().len() + crate::viewer_exhibits::EXHIBITS.len() - 1
+        );
         assert_eq!(state.camera().yaw(), yaw);
         assert_eq!(state.camera().pitch(), pitch);
         assert_eq!(state.camera().target(), VIEWER_TARGET);
@@ -229,7 +233,7 @@ fn previous_next_wrap_and_despawn_the_previous_root() {
             .unwrap()
             .entry
             .id,
-        catalog_entries()[0].id
+        viewer_entries()[0].id
     );
 
     let second = next_model(app.world_mut()).expect("next selects second");
@@ -361,6 +365,12 @@ fn preserved_commands_run_before_disarm_without_firing_on_sector_return() {
     activate(&mut app, start);
     let sector = app.world().resource::<TestSector>().clone();
     let player = sector.player;
+    // The fixed gun of the Scout, whatever ship the game starts with.
+    navpoint_simulation::initialize_ship_runtime(
+        app.world_mut(),
+        player,
+        &navpoint_simulation::SCOUT_SHIP_CLASS,
+    );
     let target = sector.npcs[0];
     let preserved = SimulationCommand::AssignTarget {
         owner: player,
@@ -368,7 +378,7 @@ fn preserved_commands_run_before_disarm_without_firing_on_sector_return() {
         target: Some(target),
     };
 
-    let ammo_before = {
+    {
         let world = app.world_mut();
         let muzzle = muzzle_world_position(
             position(world, player),
@@ -397,13 +407,11 @@ fn preserved_commands_run_before_disarm_without_firing_on_sector_return() {
         hardpoint.triggered = true;
         hardpoint.charge = FIXED_PULSE_WEAPON.required_charge_energy();
         hardpoint.cooldown_remaining = 0.0;
-        let ammo = hardpoint.ammo;
         world.entity_mut(player).insert(inventory);
         world
             .resource_mut::<navpoint_simulation::CommandQueue>()
             .push(preserved);
-        ammo
-    };
+    }
 
     request(&mut app, AppScreen::MainMenu);
     {
@@ -428,7 +436,7 @@ fn preserved_commands_run_before_disarm_without_firing_on_sector_return() {
     assert_eq!(hardpoint.target, Some(target));
     assert!(!hardpoint.enabled);
     assert!(!hardpoint.triggered);
-    assert_eq!(hardpoint.ammo, ammo_before);
+    assert_eq!(hardpoint.cooldown_remaining, 0.0);
     assert_eq!(app.world().get::<ShipState>(target).unwrap().hull, 100.0);
 }
 

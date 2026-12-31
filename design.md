@@ -1,15 +1,17 @@
 # Navpoint – Game Asset Design
 
 - **Dokumentstatus:** Designvorschlag und Arbeitsgrundlage für finale Game-Assets; noch keine Asset-Freigabe.
-- **Umsetzungsstatus:** Die vorhandenen prozeduralen Low-poly-Modelle und der Modellviewer sind implementiert. Die in diesem Dokument beschriebenen finalen PBR-, LOD-, Animations-, VFX- und Audio-Assets sind **nicht** bereits umgesetzt.
-- **Gestaltungsziel:** futuristisch, utilitarian und militaristisch – als industrielle Militärtechnik, nicht als Luxus-, Organic- oder Neon-Sci-Fi.
-- **Verbindliche Formvorgabe:** Schiffe besitzen immer eine geschlossene Außenhülle (keine offenen Gitter-/Skelettkonzepte) und dürfen deutlich länger und gestreckter sein; militärische Schiffe erhalten eine klare Pfeilform. Hauler und Händler werden keine unbearbeiteten Rechteckklötze. Details und Ausnahmen stehen in Abschnitt 3.
-- **Verbindliche Brücken-/Cockpit-Proportion:** Brücke oder Cockpit müssen zur Modellgröße passen. Jäger und leichte Kleinschiffe (`1.0×`, `22–34 u`) erhalten stromlinienförmige, tropfenförmige **Kampfjet-Cockpits (Bubble Canopy)** direkt auf dem Rücken. Alle größeren Schiffe ab Korvette (`1.6×–3.0×`, `51–264 u`) erhalten **vergrößerte, mehrstufige, fest im Rumpf integrierte Kommandobrücken** (Panoramavisiere, seitliche Brückennocks, Feuerleit-/Sensorleiste) — diese Brücken sind **keine** Rettungskapseln.
-- **Verbindliche Maßstabskurve:** Gestaffelte Schiffsgrößen relativ zum Scout (`28 u`): Klein `1.0×` (`22–34 u`), Korvetten/Kanonenboote `1.6×` (`51–68 u`), Mittel inkl. Schürfer/Werften `2.2×` (`97–130 u`), Groß (Fregatten, Karawane, Hauler, Tanker) `2.6×–2.7×` (`151–185 u`), Capital (Zerstörer, Träger) `3.0×` (`210–264 u`).
+- **Umsetzungsstatus:** Stand v3. Als Graybox mit gemeinsamem Trimsheet gebaut sind **Scout, Schürfer und Hauler** (`scripts/blender/v3/build_ships.py`). Die übrigen 14 Schiffe, PBR-Zusatzkarten, VFX und Audio sind **nicht** umgesetzt; Spiel- und Gerätetest stehen aus.
+- **Gestaltungsziel („Industrielle Expedition“):** eine klare Masse-Idee pro Rolle, sichtbare Fracht und Werkzeuge, kräftiges Color Blocking (Prinzipien aus *Galaxy on Fire*) und lange facettierte Rümpfe, Negativräume, abgesetzte Triebwerksgondeln, Fensterreihen (Prinzipien aus *Star Trek: Discovery*). Es werden keine Schiffe, Logos oder Formen übernommen.
+- **Verbindliche Formvorgabe:** Geschlossene Hüllen ohne Gitter und Drahtskelette. Jedes Schiff hat **mindestens einen Negativraum** (Bugspalt, Gondelabstand, Frachtlücke), der auf dem Handybildschirm lesbar bleibt. Silhouettentest: Die Rolle ist bei etwa `64 px` als schwarze Fläche erkennbar.
+- **Verbindliche Brücken-/Cockpit-Proportion:** Die Brücke ist klein. Kleinschiff-Canopy `12–15 %` der Länge; mittlere Schiffe höchstens `6 %`; große höchstens `4 %` und nur etwa ein Deck über dem Rumpf.
+- **Verbindliche Maßstabsteile:** Fenster (`0,8 × 0,4 u`), Fensterraster (`1,7 u`), Deckabstand (`3 u`) und Luken sind auf allen Schiffen gleich groß. Große Schiffe bekommen mehr davon, nie größere.
+- **Verbindliche Maßstabskurve:** S `22–34 u`, M `51–130 u`, L `151–185 u`, XL `210–230 u`, XXL `245–264 u`.
 - **Verbindliche Rettungskapsel- & Max-Crew-Regel:** Bei Kleinschiffen (`1.0×`, Max-Crew `1–2`) ist das Cockpit selbst die individuelle Rettungskapsel. Alle größeren Schiffe verwenden **standardisierte, separate konisch-oktogonale Rettungskapseln im Star-Wars-Escape-Pod-Stil** (`utility.escape_capsule.medium` mit `8` Plätzen und `utility.escape_capsule.large` mit `16` Plätze in Gruppe `escape_capsules`), bündig im Rumpf abseits der festen Brücke integriert. Jedes Schiff trägt immer mindestens so viele Kapseln, dass `Kapselanzahl × Plätze >= Max-Crew` erfüllt ist (`1×` bis `6×` pro Schiff). Angedockt und nach der Trennung bleibt jeweils eine geschlossene Hülle bestehen; Details stehen in Abschnitt 4.7 und [Rettungskapseln](docs/escape-capsules.md).
-- **Verbindliche Detail-Entscheidung:** Silhouette und Texturdetails haben Vorrang vor zusätzlicher Geometrie; Material-/Primitive-Reduktion hat Vorrang vor pauschaler Dreiecksreduktion. Details stehen in Abschnitten 4.1 und 7.
-- **Verbindliche Turret- & Unterseiten-Regel:** Türme sitzen ausschließlich auf der Oberseite (`+Y`, bei kleinen Schiffen mittig auf `X = 0`, ohne Turrethügel/Podeste). Da Schiffe später landen können, bleibt die Unterseite (`−Y`) frei von vorstehenden Hardpoints, Türmen oder tiefen Kiel-/Bauchaufbauten; Brücken und Aufbauten sind fließend in die Hülle integriert statt als aufgesetzte Kästen.
-- **Verbindliche Werftschiff-Regel:** Die drei Arbeitsschiffe besitzen klar getrennte Konzeptrollen auf einer geschlossenen industriellen Hülle (kein offenes Konzept): **Bauschiff** (`ship.concept.01.werft`) wird zum Bau von Stationen benötigt und kann mobil kleinere Schiffe bauen; **Reparaturwerft** (`ship.concept.02.reparaturwerft`) ist für das mobile Reparieren von Schiffen vorgesehen; **Bergungsschiff** (`ship.concept.03.bergungswerft`) ist ausschließlich ein Bergungsschiff (Wrackbergung/-zerlegung, keine Werft- oder Reparaturfunktion). Alle drei tragen externe Werkzeuge an Utility-Hardpoints.
+- **Verbindliche Detail-Entscheidung:** Drei Stufen: 3–5 Hauptmassen; Fasen, Gondeln, Container und Einzüge als Geometrie; Panelfugen und Luken im gemeinsamen Trimsheet. Ziel sind höchstens drei Materialien je Schiff (Hülle, Fensterlicht, Triebwerk); Farbe kommt aus Vertex-Colors.
+- **Verbindliche Container- & Tank-Regel:** Externe Cargo-Container sind **eigene Assets** und **abwerfbar**. An Containern und Tanks sitzen **nie** Türme oder andere Hardpoints. Details in Abschnitt 4.8.
+- **Verbindliche Turret- & Unterseiten-Regel:** Türme sitzen ausschließlich auf der Oberseite (`+Y`, bei kleinen Schiffen mittig auf `X = 0`, ohne Turrethügel/Podeste). Da Schiffe später landen können, bleibt die Unterseite (`−Y`) frei von vorstehenden Hardpoints, Türmen oder tiefen Kiel-/Bauchaufbauten (einzige Ausnahme: abwerfbare Container im Mittelstreifen, §4.11); Brücken und Aufbauten sind fließend in die Hülle integriert statt als aufgesetzte Kästen.
+- **Verbindliche Werftschiff-Regel:** Bau, Reparatur und Bergung sind Ausstattungen **eines** Werftschiffs (`ship.concept.01.werft`) mit externen Werkzeugen an Utility-Hardpoints.
 - **Verbindliche Hardpoint-Integration:** Physische Aufnahmen werden vertieft und möglichst bündig in die Hülle eingesetzt, nicht als aufgeschraubte Außenringe oder Klotz-Anbauten ergänzt; Details in Abschnitten 4.2 und 5.1.
 - **Verbindliche Spielentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System; Details in Abschnitt 4.6.
 - **Beweisgrenze:** Dieses Dokument ändert keine Analyseaussagen und verlieht keinem Konzeptmodell den Status `implemented` oder `runtime_verified`.
@@ -17,13 +19,14 @@
 ## Verwandte Dokumente
 
 - [Architektur und Simulationsgrenze](docs/architecture.md)
-- [Vorhandener prozeduraler Modellkatalog](docs/procedural-model-catalog.md)
+- [Vorhandener Modellkatalog](docs/procedural-model-catalog.md)
 - [Schiffs-Designvorschläge und Stilfamilien](docs/ship-design-proposals.md)
 - [Hardpoint-Empfehlung für Ober- und Unterseite](docs/ship-hardpoint-surface-recommendation.md)
 - [Rettungskapseln und Cockpit-Trennmodule](docs/escape-capsules.md)
 - [Schiffskonzepte](docs/ship-concepts.md)
 - [Universelle Module, Waffen und Loadouts](docs/universal-loadouts.md)
 - [Stationskatalog](docs/station-catalog.md)
+- [Stationsdesign](docs/station-design.md)
 - [Jumpgates und Sektorverbindungen](docs/jumpgates.md)
 - [Performance-Messungen und A15-Baseline](docs/performance.md)
 - [Repository- und Lieferregeln](AGENTS.md)
@@ -59,6 +62,7 @@
 | **Futuristische Technik** | Kompakte Impuls- oder Fusionstriebwerke, Magnetverschlüsse, aktive Kühlung und zurückhaltende Energieanzeigen |
 | **Klassenlesenbarkeit** | Jede Klasse besitzt eine eigene Hauptsilhouette; Details dürfen diese nicht verwaschen |
 | **Zurückhaltende Wirkung** | Emissive und Warnfarben markieren Funktionen und Gefahren, nicht dauerhafte Neonverkleidung |
+| **Lang, flach, aus einem Guss** | Ab Klasse L und bei Stationen: durchgehender Rumpf mit spitzem Bug, Anbauten bündig, Triebwerke in einer Reihe am Heck. Maßstab ist der Kronenträger. Bis Klasse M bleiben die Schiffe, wie sie sind |
 
 ### 2.2 Farbpalette
 
@@ -78,6 +82,8 @@ Die folgenden Werte sind die abgestimmte Materialpalette für Graybox- und Mater
 | Hostile Red | `#D94B4B` | Feindmarkierungen und kritische Warnsysteme (Konzeptrolle) |
 
 Fraktionsfarben sollen bevorzugt als Lackpanels, Streifen und Beschriftungen erscheinen. Das gesamte Schiff nicht für jede Fraktion neu modellieren.
+
+**v3-Farbregel 70/20/10:** Grundton mittelhell (`#C3C7C4`), Sekundärton (`#68737F`), dazu **ein** Akzent je Rolle: Generalist `#2E86AB`, Händler `#B4492F`, Bergbau `#E5831F` mit Erzbraun `#8A6247`, Passagier `#D4A93A` (Dienstschiffe nach §3). Fensterlicht warm (`#FFD9A0`), Triebwerke Cyan (`#63D8FF`). Die Tabelle oben bleibt für Stationen, Waffen und spätere Fraktionen gültig.
 
 ### 2.3 Materialien und Oberflächen
 
@@ -100,72 +106,62 @@ Abnutzung entsteht bevorzugt an Kanten, Wartungsöffnungen, Docking-Kontakten un
 - Neutrales Schlüssellicht, kühles Kantenlicht und eine schwache Umgebungsaufhellung als Ausgangsbasis für Preview-Render verwenden.
 - Emissive Materialien im Viewer bei gleicher Beleuchtung prüfen; ein Modell darf nicht nur durch seine Leuchtflächen lesbar sein.
 
-## 3. Silhouetten nach Schiffsklasse
+## 3. Rollen und Schiffsliste (v3)
 
-Die folgenden Regeln geben den Klassen ein gemeinsames visuelles Vokabular, ohne jedes Schiff als Unikat zu behandeln.
+Wenige Spezialisten, mehr Generalisten: Spezialrollen sind Ausstattung oder Variante eines Rumpfs, keine eigenen Schiffe.
 
-| Klasse | Hauptsilhouette | Funktionale Details | Hardpoint- und Funktionslesbarkeit |
-|---|---|---|---|
-| **Standard** | Gestreckter Rumpf mit pfeilförmig zulaufender Nase, tragender Mittelstruktur, geschlossener Hülle und sichtbarem Heck | Modulare Panzerpanels, zwei Triebwerksgruppen, wartbare Seitenteile | Feste Aufnahmen sind bündig in Bug/Flügel eingelassen; der Turm sitzt mittig (`X = 0`) auf dem Rücken |
-| **Scout** | Lange, leichte Pfeilform mit großem Heckantrieb und flachem, integriertem Cockpit | Minimale Panzerung, große Sensoren, kleine Radiatoren | Hohe Beschleunigung und geringe Masse; der Turm sitzt mittig (`X = 0`) |
-| **Hauler** | Gestreckter, strömungsgeglätteter Frachtkörper statt Rechteckklotz mit konzentriertem vorderem Arbeitsbereich | Containerracks, Ladeklappen, geschützte Triebwerke | Frachtfunktion dominiert; 3 versenkte `+Y`-Verteidigungstürme (Bug, Mitte, Heck) für 360°-Nahschutz |
-| **Bauschiff / Wartung / Bergung** | Geschlossener, schwerer industrieller Rumpf (kein offenes Rahmen-/Skelettkonzept) | Geschützte Außenpanzerung, externe Kräne, Reparatur-/Bergungsarme und Modulanschlüsse | Klar getrennte Rollen: `01` Bauschiff (Stationsbau + mobiler Bau kleinerer Schiffe), `02` Reparaturwerft (mobiles Reparieren von Schiffen), `03` Bergungsschiff (ausschließlich Bergung/Zerlegung von Wracks); externe Werkzeuge sichtbar an Utility-Hardpoints |
-| **Jäger** | Ausgeprägte gepanzerte Pfeilform mit zulaufender Nase, flachem Cockpit/Canopy und starkem Heck | Kleine Tragflächen, große Triebwerke, wenige wartbare Panels | Keine überdimensionierte Schiffsbrücke; Vorderwaffen und Triebwerksachse bilden eine klare Linie |
-| **Händler** | Gestreckter Transportkörper mit modularen Anordnungen statt unbearbeitetem Rechteckklotz | Container, Ladearme, Navigations- und Kommunikationsantennen | Fracht und Utility haben Vorrang vor Waffenoptik |
-| **Schürfschiff** | Gestreckter Arbeitsbug mit Laser-Emitter, Sammler oder späterem Bohrer und voluminösem Heck | Erzbehälter, Förderwege, Staub- und Strahlenschutz | Mining- und Utility-Aufnahmen sind unmittelbar erkennbar |
-| **Multiklass** | Gestreckter neutraler Grundrahmen mit standardisierten Wechselsektionen | Sichtbare Wechselverschlüsse und alternative Modulräume | Unterschiedliche Konfigurationen bleiben am selben Grundrumpf erkennbar |
-| **Fregatte** | Lange Pfeilform mit geschichtetem Rumpf, Sensor- und Kommandoaufbau | Panzergürtel, Radiatoren, mehrere versorgte Baugruppen | Feste und drehbare Waffen sind entlang des Rumpfs verteilbar |
-| **Korvette** | Wendiger Eskortenrumpf in klarer Pfeilform statt breitem Block | Kurze Panzerplatten, wendige Triebwerksanordnung | Point Defense und kurze Reichweiten sind optisch nachvollziehbar |
-| **Kanonenboot** | Pfeilförmig zulaufender, verbreiterter Waffenrahmen mit dominanter Hauptwaffe | Rückstoßstrukturen, Missile-Racks und Munitionszuführungen | Glaskannone und Missile-Launcher besitzen unterschiedliche Silhouetten |
-| **Tankschiff** | Gestreckte zylindrische oder kapselförmige Tanks mit schmalem Kontrollbereich | Tanks, Pumpen, Leitungen und thermische Abgrenzungen | Utility und Fracht dominieren; Panzerung schützt kritische Sektionen |
-| **Träger** | Lange, pfeilförmig zulaufende Start- und Landeplattform mit kompaktem Brückenaufbau | Aufzüge, Fangsysteme, Hangaröffnungen und Versorgungsarme | Startbereich bleibt frei von unnötigen Aufbauten |
-| **Zerstörer** | Massiver, langer Pfeilrumpf mit nach vorn konzentrierter Kampfstruktur | Schwere Panzerung, große Energieversorgung und schwere Waffenrahmen | Hauptbatterie und Begleitwaffen sind klar getrennt |
-| **Minenabwehr** | Gestreckte Sensor- und Arbeitsplattform mit pfeilförmigem Bug und geschützten Suchsystemen | Minensuchgeräte, Räumsysteme und Utility-Ausleger | Utility- und Defense-Funktionen sind vorrangig sichtbar |
+| Rolle | Masse-Idee | Akzent |
+|---|---|---|
+| Generalist | Keil-Vorschiff, offene Modulbucht, abgesetzte Gondeln | Blau |
+| Händler | Schmales Rückgrat mit sichtbaren Containern hinter offenen Spalten | Rotbraun |
+| Bergbau | Offene Arbeitsarme vorn, Erzsilos hinten | Orange |
+| Kampf | Gespaltener Bug, breite Panzerschultern | je Fraktion |
+| Industrie | Portal oder Ausleger um einen offenen Arbeitsraum | Orange |
+| Passagier | Geschlossener, langer Rumpf mit dichten Fensterreihen, viele Kapselluken | Gold `#D4A93A` |
+| Dienst | Werkzeug der Aufgabe sichtbar: Kreuz und Strahlen (Rettung), offenes Schleppgerüst (Schlepper), schlanker Pfeil (Patrouille) | Rettung Weiß mit Rot, Schlepper Grün `#3F9E6B`, Patrouille Dunkelblau `#3A5A8C` |
 
-### 3.1 Individuelle Schiffs-Designvorschläge (alle 33 Katalogeinträge)
+### 3.1 Die 25 Schiffe und das Bauschiff
 
-Jedes Schiff besitzt eine eigene, aus der Ferne unverwechselbare Silhouette und bleibt zugleich performant auf schwachen Android-Geräten (z. B. Crosscall Core-M6 / Adreno 613, Galaxy A15 / Mali-G57 MC2). Alle übrigen Concept-Einträge bleiben bis zur eigenen Umsetzung reine Designvorschläge (`CatalogProposal`), ohne Simulationswerte zu erfinden. Beim bereits integrierten Schürfer ist das Viewermodell weiterhin `Concept`; ausschließlich seine vier Hardpoint-Transforms referenzieren als benannte Ausnahme exakt `MINER_HARDPOINTS`. Das ist keine Hochstufung des Modells und keine zusätzliche Modul- oder Runtime-Freigabe.
+Die neuen Namen sind **Vorschläge** und noch nicht im Code. `asset_id`s bleiben stabil; nur der Anzeigename würde sich ändern.
 
-| ID / Name | HP | Einzigartiges Silhouetten-Merkmal & bündige Hardpoint-Lage | Mobile-Ziel (LOD0) |
-|---|---|---|---|
-| `ship.m2.standard` **Standard** | `2F·1T` | Kompakter Allzweck-Keil mit flacher Bunkerbrücke und niedriger Heckflosse; `F0` bündig im Bug, `F1` bündig an der Steuerbord-Flügelspitze (`X=13.5`), `T0` versenkt auf `X=0`. | ~3.500 |
-| `ship.m2.scout` **Scout** | `1F·1T` | Langer Nadel-Pfeil mit geschlossenen Sichelflügeln **ohne aufgesetzte Rechteckpaneele**, integrierter Cockpit-Rettungskapsel mit opaker Bubble-Canopy und Zwillingsdüsen; `F0` im Nasenkegel, `T0` flach im Rückgrat (`X=0`). | ~2.800 |
-| `ship.m2.hauler` **Hauler** | `3T` | Gestreckter 178u-Frachter (`2.6×`) mit spitzem Arbeitsbug, fester Kommandobrücke und 4 Container-Kapseln je Flanke; `T0–T2` bündig versenkt entlang des glatten Rückendecks (Bug, Mitte, Heck, alle `+Y` ohne Sockel). | ~6.500 |
-| `ship.concept.01.werft` **Bauschiff (Werft)** | `2T·4U` | Geschlossenes mobiles Bauschiff (Stationsbau + mobiler Bau kleinerer Schiffe) mit massivem Portal-Brückenkran (Kastenprofile, kein Drahtgitter) und geschütztem Fertigungsdeck; `T0–T1` bündig auf Bug-/Brückendeck und Heckdeck, `U0–U1` am Oberdeck, `U2–U3` an seitlichen Schultern. | ~7.500 |
-| `ship.concept.02.reparaturwerft` **Reparaturwerft** | `3T·3U` | Verbreiterter Werkstatt-Rumpf für mobiles Reparieren von Schiffen mit massiven Seiten-Bolstern und Front-Arbeitsplattform; `T0–T2` bündig auf zentralem Schutzdeck und Heckflanken, `U0` vorn, `U1–U2` in stabilen Seiten-Bolstern. | ~7.800 |
-| `ship.concept.03.bergungswerft` **Bergungsschiff (Bergungswerft)** | `2T·4U` | Reines Bergungsschiff (keine Bau-/Reparaturwerft): massiver, geschlossener Wrack-Zangen-Bug + schwere Heck-Sponsons als Schrottbunker; `T0–T1` bündig auf Bug-/Mitteldeck und Heckdeck, `U0–U1` innen an Bug-Zangen, `U2–U3` an Bug-Schultern. | ~7.500 |
-| `ship.concept.04.sturmpfeil` **Sturmpfeil** | `2F·2M` | Schwerer Jagdbomber-Keil mit breitem Schulteransatz und negativ gepfeilten Stummelflügeln; `F0–F1` in Bug-Wangen, `M0–M1` halbversenkt an Flügelwurzeln. | ~3.000 |
-| `ship.concept.05.pfeil` **Pfeil** | `2F` | Ultraleichter Abfang-Delta mit flachem V-Leitwerk und eng anliegenden Zwillingsdüsen; `F0–F1` eng links/rechts der Nadelspitze. | ~2.400 |
-| `ship.concept.06.spaehpfeil` **Spähpfeil** | `1F·2U` | Langstrecken-Aufklärer mit großem Einzel-Triebwerk, abgewinkelten Winglets und flachem Sensorgrat; `F0` unter/in der Nase, `U0–U1` bündig in Flügel-/Flanken-Pods. | ~2.800 |
-| `ship.concept.07.karawane` **Karawane** | `4T·6U` | Gegliederter Schwerlast-Zug mit 3 abgestuften Fracht-Sektionen unter Panzerspangen und 4er-Heckblock; `U0–U5` 3×2 seitlich, `T0–T3` bündig auf Bug-Deck, Mittel-Flankenschultern und Heck-Brücke. | ~8.000 |
-| `ship.concept.08.kontor` **Kontor** | `2T·2U` | Kompakter Küstenfrachter mit hochgesetzter Heck-Brücke und tiefem Arbeits-Mitteldeck; `U0–U1` als 2 Containerbuchten vor der Brücke, `T0–T1` auf Bugdeck und Brückendach (`X=0`). | ~4.500 |
-| `ship.concept.09.kurier` **Kurier** | `1T·1U` | Gestreckter Hochgeschwindigkeits-Kurierjet mit übergroßen Triebwerksgondeln; `U0` als bündiger Bauch-Tresor-Pod, `T0` mittig hinter Cockpit (`X=0`). | ~2.800 |
-| `ship.concept.10.vermessungsstern` **Vermessungsstern** | `2T·4U` | Asymmetrisches Forschungs-/Kartografieschiff mit stabilem Dorsal-Sensor-Querbalken (Utility-Blue); `U0–U1` an Bug-Flanken, `U2–U3` am Sensorbalken, `T0–T1` auf Bugdeck und vor Heckantrieb. | ~4.800 |
-| `ship.concept.11.schuerfer` **Schürfer** | `2T·3U` | Erz-Katamaran (`2.2×`, `110 u`) mit Staubschild, zentralem Erz-Einzugskanal, fester Kommandobrücke und gedrungenem Silo-Heck; `U0–U2` im Dreieck um den Bug-Einzug, `T0–T1` bündig auf Bug-/Mitteldeck und Heckdeck (`MINER_HARDPOINTS`). | ~5.200 |
-| `ship.concept.12.gassammler` **Gassammler** | `2T·3U` | Breiter Ram-Scoop-Einlass-Diffusor vorn, Verdichter-Kragen und 3 lange Drucktanks dahinter; `U0–U2` bündig am vorderen Scoop-Kragen, `T0–T1` auf Bug-Kragen und Heck-Kabine. | ~5.400 |
-| `ship.concept.13.wechselwerk` **Wechselwerk** | `4E` *(4F/4T)* | Symmetrischer Doppel-Holm-Kampfrahmen mit zwei parallelen Waffen-Sponsons; exakt 4 Wechselbuchsen (je 2 pro Sponson) mit freiem Vorwärts- und 360°-Schussfeld. | ~4.600 |
-| `ship.concept.14.allrounder` **Allrounder** | `1F·2T·3U` | Gestreckter Keilrumpf mit 3 deutlich abgesetzten Kassetten-Wechselbuchten (`U0–U2` links, rechts, dorsal); `F0` unter dem Bug, `T0–T1` vor/hinter kompakter Brücke und Heckdeck. | ~4.800 |
-| `ship.concept.15.dauerwache` **Dauerwache** | `2F·5T·3U` | Klassische Langstrecken-Pfeilfregatte mit Versorgungs-Mittelbau und 3er-Heckantrieb; `F0–F1` in Bug-Kasematten, `T0–T4` gestuft auf Bugdeck, Mittschiffs-Schultern (Backbord/Steuerbord) und Heckdeck, `U0–U2` im Mittelbau. | ~7.200 |
-| `ship.concept.16.tiefenjaeger` **Tiefenjäger** | `2F·4T·2M·2U` | Schmaler U-Boot-Jäger mit markanter gepanzerter Ventral-Kielflosse; `F0–F1` im scharfen Bug, `M0–M1` seitlich mittschiffs, `T0–T3` auf Bugdeck, Flanken-Schultern und Heckdeck, `U0–U1` in Bug-Kiel/Heck. | ~7.000 |
-| `ship.concept.17.konvoischild` **Konvoischild** | `6T·2M·2U` | Breitschultrige Aegis-Eskortfregatte mit achteckigem Radar-Aufbau; `M0–M1` auf breitem Vorderdeck, `T0–T5` auf Bugdeck, erhöhten Flanken-Sponsons (2× Backbord, 2× Steuerbord) und Heckdeck, `U0–U1` an Radar-Sockel/Heck. | ~7.400 |
-| `ship.concept.18.kuestenschwarm` **Küstenschwarm** | `2T·4M·1U` | Kurzer, breiter Schnellboot-Keil mit abgewinkelten Schulter-Wangen; `M0–M3` 2×2 bündig an den Flanken, `T0–T1` auf Bugdeck und Brücken-Heck, `U0` im Heck-Bauch. | ~4.400 |
-| `ship.concept.19.kuestenspeer` **Küstenspeer** | `2F·2T·1U` | Schmaler, gestreckter Speer-Keil mit langer Zweisitzer-Canopy und Kurz-Canards; `F0–F1` entlang der Speer-Nase, `T0–T1` hinter Cockpit und vor Heckantrieb (`X=0`), `U0` mittig. | ~3.800 |
-| `ship.concept.20.tarnessel` **Tarnessel** | `1F·2T·2U` | Facettiertes Stealth-Dreieck mit einheitlichen Knickschott-Winkeln ohne abstehende Flossen; `F0` bündig im Bug, `T0–T1` tief versenkt auf Vorder- und Heckrücken, `U0–U1` in Seiten-Facetten. | ~3.600 |
-| `ship.concept.21.glaskanne` **Glaskanne** | `4F·1T·2M` | Gepfeilter Doppel-Gabel-Waffenrahmen um minimalen Cockpit-Kern + große offene Radiatoren; `F0–F3` paarig in den vorderen Waffenholmen, `M0–M1` außen an Wurzeln, `T0` hinter Cockpit. | ~4.600 |
-| `ship.concept.22.salve` **Salve** | `1T·6M` | Fächerförmige Pfeilspitzen-Raketenbatterie mit minimalistischem Heckantrieb; `M0–M5` als 3×2 gestaffelte Fächer-Buchten auf beiden Schultern, `T0` mittig vor Heck. | ~4.400 |
-| `ship.concept.23.aussenpostentank` **Außenpostentank** | `3T·6U` | Breites Depot-Schiff (abgekapselter Tri-Barrel-Großtank-Cluster + gekapselte Leitungskanäle); `U0–U5` 3×2 massive Transfer-/Andockbuchten an Flanken, `T0–T2` auf Bug-Brückendeck, Mittelschild und Heckdeck (`X=0`). | ~7.600 |
-| `ship.concept.24.tanker` **Tanker** | `4T·4U` | Schneller Flotten-Versorger mit 2 langen Tank-Röhren an schlankem Pfeil-Rückgrat + Transfer-Schultern mittschiffs; `U0–U3` 2×2 seitlich mittschiffs, `T0–T3` vorn, mittschiffs auf beiden Flankenschultern und hinten. | ~6.800 |
-| `ship.concept.25.kronentraeger` **Kronenträger** | `8T·8U` | Klassischer Flotten-Flugdeck-Träger mit pfeilförmigem Oberdeck und Steuerbord-Insel; `T0–T7` als 8 Punktverteidigungs-Türme entlang beider Flugdeck-Ränder (4× Backbord, 4× Steuerbord/Insel), `U0–U1` große Hangartore, `U2–U7` seitliche Galeriebuchten. | ~10.500 |
-| `ship.concept.26.landungsfalke` **Landungsfalke** | `6T·6U` | Gepanzerter amphibischer Sturm-Dockträger mit zweiflügeliger Bug-Sturmschleuse (ohne offenes Ober-Flugdeck); `U0–U1` Bug-/Seiten-Abwurfbuchten, `U2–U5` Flanken, `T0–T5` auf Bugdeck, Flanken-Schultern und Heckdeck. | ~9.200 |
-| `ship.concept.27.luftschild` **Luftschild** | `2F·8T·4M·2U` | Flächen-Luftabwehr-Zerstörer mit dominanter Feuerleit-Pyramide und langem Vorderdeck-VLS-Feld; `M0–M3` 2×2 auf Vorderdeck, `T0–T7` gestaffelt auf Bug, Backbord-/Steuerbord-Flanken (2×2) und Doppel-Heckdeck, `F0–F1` Bug-Flanken, `U0–U1` Mittelschiff. | ~9.800 |
-| `ship.concept.28.sturmgeleit` **Sturmgeleit** | `4F·6T·2M·2U` | Schwerer Angriffs-Breitkeil mit 2×2 terrassierten Bug-Batterien (`F0–F3`); `M0–M1` in Schulter-Wangen, `T0–T5` auf Bug-Zitadelle, Mittel-Flankenschultern und Doppel-Heckflanken, `U0–U1` hinter geduckter Gefechtsbrücke. | ~10.200 |
-| `ship.concept.29.minengeleit` **Minengeleit** | `4T·4U` | Breiter Routen-Räumer mit nach vorn gepfeilten Räum-Schultern und Bug-Abweiser; `U0–U1` vorn außen, `U2–U3` am Heck-/Schulter-Rahmen, `T0–T3` auf Bugdeck, beiden Schultern und Heckdeck. | ~4.800 |
-| `ship.concept.30.minenjaeger` **Minenjäger** | `2T·4U` | Schmaler Präzisions-Katamaran-Kopf mit flacher Lande-Unterseite; `U0–U1` im Doppelbug, `U2–U3` flankierende Neutralisationsbuchten, `T0–T1` auf Bug-Mitteldeck und Heckbrücke. | ~4.600 |
+| Rolle | Neuer Name (bisher) | `asset_id` | Größe | Übernimmt | Stand |
+|---|---|---|---|---|---|
+| Generalist | **Lotse** (Scout) | `ship.m2.scout` | S | 06 Spähpfeil | v3-Graybox |
+| Generalist | **Kompass** (Standard) | `ship.m2.standard` | S | | v3-Graybox |
+| Generalist | **Meridian** (Allrounder) | `ship.concept.14.allrounder` | M | 10, 13 | v3-Graybox |
+| Generalist | **Passat** (Küstenspeer) | `ship.concept.19.kuestenspeer` | M | 18, 20 | v3-Graybox |
+| Generalist | **Horizont** (Dauerwache) | `ship.concept.15.dauerwache` | L | 16, 17, 29, 30 | v3-Graybox |
+| Händler | **Depesche** (Kurier) | `ship.concept.09.kurier` | S | | v3-Graybox |
+| Händler | **Kogge** (Kontor) | `ship.concept.08.kontor` | M | | v3-Graybox |
+| Händler | **Holk** (Hauler) | `ship.m2.hauler` | L | | v3-Graybox |
+| Händler | **Galeone** (Karawane) | `ship.concept.07.karawane` | L | | v3-Graybox |
+| Bergbau | **Maulwurf** (neu: Kleinschürfer) | `ship.concept.31.kleinschuerfer` | S | | v3-Graybox |
+| Bergbau | **Dachs** (Schürfer) | `ship.concept.11.schuerfer` | M | | v3-Graybox |
+| Kampf | **Sperber** (Pfeil) | `ship.concept.05.pfeil` | S | 04 | v3-Graybox |
+| Kampf | **Hornisse** (Glaskanne) | `ship.concept.21.glaskanne` | M | 22 als Variante | v3-Graybox |
+| Kampf | **Seeadler** (Sturmgeleit) | `ship.concept.28.sturmgeleit` | XL | 27 | v3-Graybox |
+| Kampf | **Horst** (Kronenträger) | `ship.concept.25.kronentraeger` | XXL | 26 | v3-Graybox |
+| Industrie | **Amboss** (Werft) | `ship.concept.01.werft` | M | 02, 03 | v3-Graybox |
+| Industrie | **Zisterne** (Tanker) | `ship.concept.24.tanker` | L | 23 | v3-Graybox |
+| Passagier | **Schwalbe** (neu: Zubringer) | `ship.concept.32.zubringer` | S | | v3-Graybox |
+| Passagier | **Kranich** (neu: Fähre) | `ship.concept.33.faehre` | M | | v3-Graybox |
+| Passagier | **Albatros** (neu: Liner) | `ship.concept.34.liner` | L | | v3-Graybox |
+| Dienst | **Storch** (neu: Rettungsschiff) | `ship.concept.35.rettung` | S | | v3-Graybox |
+| Dienst | **Biber** (neu: Schlepper) | `ship.concept.36.schlepper` | M | | v3-Graybox |
+| Dienst | **Habicht** (neu: Patrouillenboot) | `ship.concept.37.patrouille` | S | | v3-Graybox |
+| Gas | **Pelikan** (Gassammler) | `ship.concept.12.gassammler` | M | Variante des Dachs | v3-Graybox |
+| Gas | **Libelle** (neu: Kleingassammler) | `ship.concept.38.kleingassammler` | S | Variante des Maulwurfs | v3-Graybox |
+
+Dazu kommt als 26. Schiff das Bauschiff **Polier** (`ship.concept.39.polier`, Industrie, XL, `260 u`, v3-Graybox). Es ist länger, als die Maßstabskurve für XL vorsieht (Vorgabe zum Bauschiff), und baut Stationen, Plattformen und Satelliten; Einzelheiten in [Schiffsmodelle](docs/ship-models.md#bauschiff-polier).
+
+Alle 25 Schiffe sind als v3-Graybox gebaut. Offen ist die Abnahme aus der Verfolgerkamera auf dem Zielgerät. Katalog, Showroom und [Schiffskonzepte](docs/ship-concepts.md) führen noch die alten 33 Einträge; die neuen Schiffe (31–38) zeigt der Modellviewer ohne Katalogeintrag. Gas, Gaswolken und das Sammeln gibt es im Spiel noch nicht; die beiden Gassammler haben Klassen, aber kein Sammelwerkzeug.
+
+Modelle, Turmpositionen, Container, Docks, Buchten, Drohnen und Fahrwerk: [Schiffsmodelle](docs/ship-models.md).
 
 ### 3.2 Rundumschutz: 360°-Schilde, gestaffelte Turm-Kurve und No-Fire-Selbstschutz
 
 - **Landefähigkeit bleibt verbindlich:** Alle Schiffe behalten eine flache, hardpointfreie `-Y`-Unterseite. Zusätzliche Türme größerer Klassen sitzen ausschließlich bündig versenkt auf `+Y`-Decks (Bug, Heck und seitliche Schulter-/Flankensponsons deutlich über der Landeebene, ohne Turmhügel).
-- **360°-Drehkränze ohne Clipping oder Selbstbeschuss:** Alle rotierenden Türme drehen horizontal voll um `360°` (`yaw_half_angle = PI`), nutzen aber eine deckfreie Mindestelevation (`min_pitch >= 0.05 rad` auf Oberdecks) sowie eine deterministische Strahl-vs.-Eigenschiff-Prüfung (`FireBlockReason::SelfOccluded`) gegen lokale Kollisionsboxen von Rumpf, Brücke, Insel, Kran, Kapseln und Flügeln. Ein Turm klippt niemals durch eigene Bauteile und feuert nicht durch eigene Flügel oder Aufbauten hindurch; auf mehrtürmigen Schiffen übernimmt der jeweils freie Nachbarturm.
+- **360°-Drehkränze ohne Clipping oder Selbstbeschuss:** Alle rotierenden Türme drehen horizontal voll um `360°` (`yaw_half_angle = PI`), zielen bis `10°` unter ihre Montageebene und nutzen eine deterministische Strahl-vs.-Eigenschiff-Prüfung (`FireBlockReason::SelfOccluded`) gegen lokale Kollisionsboxen von Rumpf, Brücke, Insel, Kran, Kapseln und Flügeln. Ein Turm klippt niemals durch eigene Bauteile und feuert nicht durch eigene Flügel oder Aufbauten hindurch; auf mehrtürmigen Schiffen übernimmt der jeweils freie Nachbarturm.
 - **360°-Kugelschilde nach Größe und Rolle:** Jedes Schiff erhält einen 360°-Energieschild, der auch die unbewaffnete Lande-Unterseite bei Anflug und Manövern schützt. Schildkapazität, Regenerationsrate und Regenerations-Delay skalieren nach Größe und Rolle (implementiert für die vier M2-Klassen `Scout 160`, `Standard 260`, `Miner 650`, `Hauler 1.400`; Konzept-Zielwerte für alle 30 Katalogschiffe in `docs/ship-concepts.md`). Schildregeneration ist an `EnergyState` (`EnergyPriority::WeaponsDefense`) gekoppelt und unterliegt einem Treffer-Delay sowie einem längeren Reboot-Delay nach Schildbruch.
 
 ## 4. Modulare Asset-Familien
@@ -200,12 +196,29 @@ Waffen werden als eigene Hierarchien mit Mount-, Pivot- und Muzzle-Frames gelief
 | **Heavy Fixed Cannon 1** (`F`) | **Maschinenkanone mit Seiten-Magazin:** dickwandiges Laufprofil auf Rücklauf-Schlitten + olivgrüner Munitionskasten (kein Cyan-Glow) | **Rückstoß-Geschütz:** massiver Verschluss, doppelte Hydraulik-Bremszylinder, Munitionstrommel & eckige Mündungsbremse | **Belagerungs-/Rail-Kanone:** langes geschlossenes Stützbett, gepanzerter Ladeverschluss, Groß-Munitionskassette & Zweikammer-Mündungsbremse |
 | **Mining Beam 1-F** (`F`) | **Kompakter Arbeits-Emitter:** kurzes Industriegehäuse mit Hazard-Orange-Schutzbügel & breiter Sammellinse | **Schneidkopf mit Trümmerschild:** dreiseitiger Staub-/Splitterschutz-Kragen um gestufte Fokus-Optik + Wärmetauscher-Rohre | **Schwerer Dreifach-Kollimator:** massiver Überroll-Schutzrahmen mit drei konvergierenden Fokus-Optiken im Dreieck |
 | **Mining Beam 1-T** (`T`) | **Gelenk-Schwenkkopf:** kompakter Industrie-Drehkranz mit seitlichem Schwenkarm, Schutzbügel & Arbeitsscheinwerfer | **Hydraulik-Joch-Turm:** stabile Bagger-Gabel mit dicken Hub-Zylindern & geschütztem Energie-Schleppkanal | **Schwerer Industrie-Drehkranz-Projektor:** massiver Zahnkranz mit Gegengewicht-Kühlblock, doppelter Gelenkgabel & Schutzbügel |
+| **Autocannon fest** (`F`) | **Kompaktverschluss:** kurzes Gehäuse mit seitlicher Magazintrommel | **Zwillingslauf-Sattel:** zwei Läufe unter quer aufgesetztem Kastenmagazin mit Gurtschächten | **Gepanzerte Revolverkanone:** Laufbündel zwischen zwei großen Trommeln, Motorblock obenauf |
+| **Autocannon Turm** (`T`) | **Offene Pivotlafette:** Säule mit geteiltem Schutzschild und Kastenmagazin | **Facettiertes Geschützhaus:** geschlossener Turm mit Seitentrommeln und Doppellauf | **Barbette:** achteckiger Sockel, Munitions-Heckausleger und Revolverlauf in Panzerblende |
+| **Schwarmraketen** (`M`, drehbar; nur S, M) | **Waben-Kassette:** Kasten mit sechs Mündungen in einer Gabel | **Breite Trommel:** acht Mündungen im Kranz zwischen zwei Wangen | – |
+| **Torpedo** (`M`, drehbar; nur L) | – | – | **Schwere Rohrwiege:** zwei lange Rohre mit Rückgrat in hohen Wangen |
+| **Minenwerfer** (`M`, drehbar) | **Kurze Schienenrutsche:** Zuführung vorn, zwei sichtbare Minen | **Revolvertrommel:** liegende Trommel über einer Heckrutsche | **Doppelrutsche:** Vorratsbunker über zwei Rutschen |
 
 Feste und drehbare Varianten besitzen unterschiedliche Basen, teilen sich aber das gemeinsame Trimsheet-Material.
 
+**Varianten:** Jede Familie hat eine Grundform und drei Varianten (universelle Loadouts §4.3). Der Körper einer Größe bleibt, die Variante tauscht den Aufsatz an Mündung, Rohr oder Dach und färbt ihn: Grundform hellgrau, danach Orange, Blau und Warngelb in der Reihenfolge des Waffenkatalogs. Der Aufsatz unterscheidet sich auch als Silhouette, nicht nur in der Farbe.
+
+**Aufbau der Dateien** (`scripts/blender/v3/build_weapons.py`):
+
+- `asset_id` ist die Waffen-ID der Simulation, `weapon.<gruppe>.<variante>.<s|m|l>`.
+- Türme und Werfer stehen mit dem Ursprung auf dem Deck: `Mount` → `PIVOT_YAW` (Achse `+Y`, voll drehbar) → `PIVOT_PITCH` (Achse `+X`, `0` bis `1 rad`). Kein bewegliches Teil taucht bei voller Erhöhung unter das Deck.
+- Feste Waffen sind auf ihren Hardpoint zentriert und haben nur `Mount` mit einer flachen Grundplatte.
+- `MUZZLE_<asset_id>_<n>` markiert jedes Rohr, Richtung `−Z`; beim Minenwerfer zeigt die Mündung am Heck nach `+Z`.
+- Geschosse, Minen und Täuschkörper heißen `projectile.<Munitions-ID>` (Handelskonzept §3.2), Ursprung in der Mitte, Spitze nach `−Z`. Die Lockmine gleicht dem kleinen Frachtcontainer; nur ein rotes Auge am Heck verrät sie.
+
 ### 4.4 Stationen
 
-Stationen bestehen aus einem gemeinsamen Kern und rollenspezifischen Modulen. Werft-, Handels-, Raffinerie-, Modulhersteller-, HQ-, Polizei- und Jumpgate-Funktionen werden durch Anbauten und Ausstattung lesbar, nicht durch zwanzig vollständig unabhängige Grundformen.
+Stationen bestehen aus einem gemeinsamen Kern und rollenspezifischen Modulen. Werft-, Handels-, Raffinerie-, Modulhersteller-, HQ-, Polizei- und Jumpgate-Funktionen werden durch Anbauten und Ausstattung lesbar, nicht durch zwanzig vollständig unabhängige Grundformen. Die Standorte, ihre Modelle, Docks und Turmhardpoints beschreibt das [Stationsdesign](docs/station-design.md). Beschlossen für den Umbau (Stationsdesign §11): Buchten liegen hinter einem gemeinsamen Schlund im Stationskern, große Schiffe docken an Flügelkais, die aus dem Rumpf wachsen; Deckstapel und Rohrarme werden abgelöst.
+
+**Werft (Station):** Hinter dem Kopfbau mit den Toren liegen drei offene Baudocks aus gelben Portalen mit Traktorprojektoren: ein großes (`110 × 90 × 440`, für jedes Schiff bis zum Horst) und zwei kleine darunter (`80 × 55 × 200`, bis zum Amboss). Jedes Dock hat seine Drohnenklappen in der Rückwand des Kopfbaus; fertige Schiffe kommen an eigene Auslieferungsplätze neben den Docks. Maße und Koordinaten: [Stationsdesign §11.6](docs/station-design.md).
 
 Passagierfunktionen werden in die jeweilige Station integriert; daraus folgt nicht automatisch ein eigenes Passagierterminal.
 
@@ -232,7 +245,158 @@ Alle drei Werkzeugfamilien bleiben bis zu ihrer jeweiligen Integration und ihrem
 - Im angedockten Zustand bildet die Kapsel einen bündigen Teil der geschlossenen Außenhülle. Nach der Trennung schließt eine gepanzerte Schottwand den Rumpf; es bleibt kein offenes Cockpitloch. Aufgeschraubte Außenringe sind unzulässig.
 - Die Trennrichtung wird pro Schiff im vollen 3D-Raum gegen Bugwaffen, Turmrotation, Triebwerke und Kollision geprüft. Für den Scout ist `+Y` asset-seitig eine vorläufige Annahme und ein separates Property; der Anker selbst behält kanonisch `-Z`. Der App-Prototyp nutzt derzeit ebenfalls eine feste `+Y`-Drift, ohne daraus eine kontinuierliche Kollisions- oder Korridorfreigabe abzuleiten.
 - Nur Kapseln mit aktiver Trennfunktion bleiben zur Laufzeit separate Nodes. Nicht trennbare Kapseln werden mit der statischen Hülle zusammengeführt; die separate Kapsel besitzt eigene LODs und Kollision.
-- Die App implementiert bereits eine sofortige NPC-Ejection als Prototyp: Die bisherige Entität wird inert, alle ihr betreffenden Kommandos werden zentral abgelehnt und die prozedurale Kapsel driftet mit festem 60-Hz-Schritt nach `+Y`. Rumpf und Hardpoints werden ausgeblendet. Die vollständige Zustandsmaschine `attached → separating → free → recovered`, Bergung, Save/Load und der Geräte-Laufzeitnachweis bleiben offen; Details stehen in [Rettungskapseln](docs/escape-capsules.md) Abschnitt 5.
+- **Verbindlich für alle abgetrennten Teile:** Kapseln und Container haben sichtbare Schubdüsen mit kurzen Gasstößen, treiben `10 s` und stehen dann fest; ab `7 s` bremsen Gegendüsen mit sichtbarem Gegenschub. Beim Scout ist das Cockpit die Kapsel; bei größeren Schiffen liegen die Kapseln nahe der Brücke (Holk: je eine links und rechts). Ein zerstörtes Schiff, auch das des Spielers, lässt sein Wrack zurück.
+- Die App implementiert bereits eine sofortige NPC-Ejection als Prototyp: Die bisherige Entität wird inert, alle ihr betreffenden Kommandos werden zentral abgelehnt und die Kapsel driftet mit festem 60-Hz-Schritt nach `+Y`. Rumpf und Hardpoints werden ausgeblendet. Die vollständige Zustandsmaschine `attached → separating → free → recovered`, Bergung, Save/Load und der Geräte-Laufzeitnachweis bleiben offen; Details stehen in [Rettungskapseln](docs/escape-capsules.md) Abschnitt 5.
+
+### 4.8 Externe Container und Tanks
+
+- Jeder externe Container ist ein eigenes Asset (`cargo.container.*`) mit Ursprung in seiner Mittelachse. Die Halterungen (Klammern) bleiben am Rumpf.
+- Container und Tanks sitzen in Nischen des Rumpfs (§4.11).
+- Abgeworfene Container haben Schubdüsen mit sichtbaren Gasstößen, treiben `10 s` (Gegenschub ab `7 s`) und stehen dann fest.
+- Keine Türme und keine anderen Hardpoints an abwerfbaren Teilen. Der Rumpf muss auch ohne sie vollständig und geschlossen aussehen.
+- **Stand:** an den vier v3-Schiffen umgesetzt, Regeln in §4.11.
+
+### 4.9 Verschlossene Docks
+
+- **Amboss ist keine Großwerft**, sondern ein schlankes, strömförmiges Dockschiff (`168 u`, spitzer Bug) mit **einer** nach oben offenen Bucht (`36 × 16 × 70 u`) mit zwei Liegeplätzen hintereinander. Die Bucht fasst jedes Schiff mit Fahrwerk; dasselbe Maß gilt für alle Buchten auf Schiffen und an Stationen.
+- **Panzertore:** vier gleiche Deckplatten (`part.v3.blast_door`), je zwei pro Seite, die teleskopartig seitlich auf die Schultern fahren. Die Tore öffnen in `3 s`; erst dann steigt das Schiff waagerecht und senkrecht heraus. Flug wie beim Abstoßen: `10 s`, Gegenschub ab `7 s`.
+- Der Ablauf ist rückwärts abspielbar (Andocken) und so angelegt, dass Stationen ihn später übernehmen können.
+- **Schub beim An- und Abdocken (allgemeine Regel, auch für spätere Stationen):** Jedes Schiff, das ein Dock verlässt oder anfliegt, zeigt seine Düsen: beim Start schieben die unteren, beim Andocken die oberen hinein, gebremst wird mit den jeweils anderen.
+- **Aufgaben des Werksschiffs (Zielbild, noch keine Spielregeln):** kleine Schiffe bauen; sie im geschlossenen Dock reparieren; Module und Waffen umrüsten; Energie und Munition nachladen; Rettungskapseln und kleine Wracks bergen; beim Stationsbau Bauteile mit den Montagearmen setzen.
+- **Baudrohnen-Bucht:** je zwei Klappen an den vorderen Flanken, eigens für den Bau von Plattformen und Satelliten; die kleine Baudrohne ist die Reparaturdrohne (`drone.v3.mend`). Die große Baudrohne (`drone.v3.mend_heavy`, etwa `10 × 5 × 12 u`, zwei Trägergreifer und zwei seitliche Triebwerke) arbeitet an der Werft und am Polier. Schiffe entstehen in der Deckbucht (ohne Animation). Große Stationen baut auch der Polier ([Schiffsmodelle](docs/ship-models.md#bauschiff-polier)).
+- **Stand:** Darstellung im Modellviewer. Die Simulation kennt weder Docken an Schiffen noch Bauen.
+
+### 4.10 Manöverdüsen
+
+- **Jedes Schiff** hat sichtbare Düsen in alle sechs Richtungen: vier Blöcke an den Flanken (vorn und hinten, je Seite) plus die Hauptantriebe.
+- **Funktion:** Die Simulation verschiebt das Schiff damit vor/zurück, seitlich und auf/ab, ohne es zu drehen; ohne Kommando bremst Gegenschub ab. Grenzen: `35 %` der Höchstgeschwindigkeit, `60 %` der Hauptbeschleunigung; der Energiebedarf zählt zum Antrieb.
+- **Wenden:** Gieren und Nicken feuern Bug- und Heckdüsen gegenläufig, beim Loslassen folgt ein kurzer Gegenstoß. Die Drehrate selbst bleibt unverändert.
+- **Haupttriebwerk abschaltbar** (HUD-Knopf oder `V`): Gas/Bremse steuert dann nur die Düsen (vor/zurück), Restfahrt des Haupttriebwerks wird abgebremst.
+- **Rückwärts:** Die Bremse hält am Stillstand nicht an, sondern fährt langsam rückwärts (höchstens `10 %` der Höchstgeschwindigkeit, auch mit `Shift` + `S`).
+- **Speichern:** Düsenzustand, Triebwerksschalter und Kapselflug bleiben im Spielstand erhalten.
+- **Steuerung:** `Shift` + `W/S`, `A/D`, `R/F`. Seitlich und auf/ab fehlt auf Touch noch.
+- **Lage:** Das Spielerschiff dreht frei um alle drei eigenen Achsen: Gieren, Nicken ohne Grenze (Looping) und Rollen. Die Kamera sitzt fest am Schiff und dreht mit; es gibt kein selbsttätiges Aufrichten. NPCs rollen nicht.
+
+### 4.11 Frachtregel der Außencontainer
+
+- **Zwei Größen:** Großcontainer `100`, Kleincontainer `30` Volumeneinheiten. Die Massegrenze teilt sich im selben Verhältnis wie das Volumen.
+- **Jeder Container ist ein eigenes Ding:** Alles, was abwerfbar ist, hat einen eigenen Eintrag mit eigener Ladung, in der Welt wie im Spielstand. Kein Container gehört einem Schiff. Nur der Rumpfraum ist Frachtraum des Schiffs.
+- **Plätze:** Wie viele Container ein Schiff tragen kann, hängt von seiner Größe ab. Jedes Schiff kann jeden Container holen. Ein Großcontainer belegt beim Dachs beide Plätze; der Lotse kann einen mittig unter sich tragen.
+- **Ausstattung** (Kapazität mit Standard-Frachtmodul und den Containern der Klasse):
+
+| Klasse | gesamt | Rumpf | Container | Lage | gleichzeitig im Strahl |
+|---|---|---|---|---|---|
+| Scout | 140 | 110 | 1 × 30 | unten mittig | 1 |
+| Schürfer | 60 | 0 | 2 × 30 | unten hintereinander | 1 |
+| Holk (Hauler) | 800 | 200 | 6 × 100 | seitlich im Spantenrahmen | 3 |
+| Standard (Kompass) | 300 | 240 | 2 × 30 | unten nebeneinander | 1 |
+| Amboss (nur Modell) | – | – | 4 groß | unten in zwei Reihen | 2 |
+
+(Ein Griff besteht aus vier Strahlen; die Zahl der Emitter am Modell ist davon unabhängig.)
+
+- **Füllfolge:** Beladen füllt zuerst den Rumpf, dann ein Container nach dem anderen; Entladen leert zuerst die Container. Umgebucht wird nichts: Jeder Container behält, was in ihm liegt.
+- **Startladung** im Spiel: `110` Nahrung und `5` Erz, damit der Container belegt ist. Daneben treiben ein Kleincontainer mit Nahrung und ein Großcontainer mit Erz.
+- **Abdocken** (HUD-Knopf oder `C`, nicht an einer Station angedockt): Alle Container gehen gemeinsam ab, behalten ihre Ladung, treiben `30 u` vom Rumpf weg und stehen nach `10 s`. Kapazität und Masse des Schiffs sinken.
+- **Zurückholen** (derselbe Knopf, nochmals für Abbruch): Ohne Container holt das Schiff die nächsten freien, eigene oder fremde, soweit Platz ist. Nur über Traktorstrahlen, Reichweite `100 u`. Gleichzeitig werden so viele geholt, wie die Tabelle nennt. Was schon gehalten wird, darf auf seinem Weg um den Rumpf `20 u` weiter weg sein. Wer schon am Wartepunkt nahe beim Schiff steht (`6 u`), braucht keinen Strahl.
+- **Dazuholen** (Knopf „CONTAINER DAZUHOLEN“ oder `K`): Trägt das Schiff schon welche und hat noch freie Plätze, holt es weitere.
+- **NPCs:** Auch ihre Container sind eigene Einträge und reisen mit ihnen durch die Sektoren. Wird ein Schiff zerstört, treiben sie frei.
+- **Andocken:** Die letzten Meter fliegt der Container mit eigenen Schubdüsen, aber nur an ein stehendes Schiff (unter `0,5 u/s`). In Fahrt halten die Traktorstrahlen ihn nahe am Schiff und nehmen ihn mit. Er fliegt um den Rumpf herum, nie hindurch.
+- **Sektorwechsel:** Angedockte Container reisen mit. Freie und noch im Strahl hängende bleiben in ihrem Sektor.
+- **Frachtterminal:** Stationen mit Terminal ziehen freie Container in ihre Zellen und geben sie auf Wunsch wieder aus; die Ladung bleibt im Container (`docs/station-design.md` §12.4).
+- **Speichern:** Je Container eine Zeile mit Größe, Sektor, Ort, Phase und dem Schiff, das ihn gerade hält, dazu seine Ladung.
+- **Anzeige:** Container sind außen sichtbar; der Füllstand steht im HUD (je ein Feld für Rumpf, jeden Container mit seiner Ladung und jeden freien Platz, nach Warenart gefärbt). Der Modellviewer zeigt Abdocken, Traktorstrahl und Andocken mit demselben Ablauf.
+- **Modell und Container sind getrennt:** Das Schiffsmodell enthält nur die leere Mulde; der Container ist ein eigenes Modell. Im Modellviewer sind die Container reine Darstellung ohne Ladung; in der Simulation sind sie bei jedem Schiff eigene Einträge.
+- **Nischen statt Anbau:** Jeder Liegeplatz ist eine Mulde, in der der Container zu etwa zwei Dritteln verschwindet, mit Rahmen in Akzentfarbe und vier Klammern. Leer zeigt er einen dunklen Boden. Lotse und Dachs haben ausgeschnittene Bodennischen, der Holk einen aufgebauten Spantenrahmen, der Amboss zwei Containerreihen unter dem Rumpf.
+- **Vierpunktgriff:** Jeder Halt fasst das Objekt an vier Punkten einer Seitenfläche, möglichst von verschiedenen Emittern. Jeder Emitter zeigt zu seinem Punkt und sieht ihn frei; kein Strahl führt durch die eigene Hülle, angedockte Container, Stationen oder andere Schiffe. Ohne Griff wird nichts bewegt, und der Flugweg wird so gewählt, dass der Griff erhalten bleibt. Die Anzeige sind vier Strahlen und der Rahmen zwischen den Punkten. Dasselbe gilt für die Kapselbergung und den Kapselstrahl der Bergungsstation.
+- **Projektoren:** bündige achteckige Fassung im Rumpf, darin drei Klappen und eine Linse, die beim Halten öffnen bzw. ausfahren und pulsiert. Sie sitzen rundum (oben, unten, beide Seiten, Bug und Heck), nie auf Containern: Lotse `12`, Dachs `15`, Holk `21`, Amboss `17`; Radius `0,35 u` bis `2,2 u`.
+- **Eine Quelle:** Liegeplätze und Projektoren stehen in `assets/container_rigs.json`; Blender liest die Datei, `scripts/blender/export_container_rigs.py` erzeugt daraus die Rust-Tabelle.
+- **Platz fürs Landefahrwerk:** Unten sitzen Container nur im Mittelstreifen. Bug, Heck und die äußeren Flanken der Unterseite bleiben frei; die Beine müssen länger sein als der überstehende Teil. Beim Amboss können die Schürzen selbst als Kufen dienen.
+- **Offen:** Die übrigen 13 Schiffe bekommen Nischen und Projektoren beim Neubau.
+
+### 4.12 Schiffskollision
+
+- Das Spielerschiff kann nicht durch andere Schiffe fliegen. Jede Klasse ist eine Kette von Kugeln entlang der Längsachse; nur der Spieler weicht, die NPC-Routen bleiben unverändert.
+- Stationen, Container und NPCs untereinander haben noch keine Kollision.
+
+### 4.13 Kapselbergung
+
+- **Ziel:** Nur fremde Rettungskapseln. Eigene Kapseln kann ein Schiff nie andocken. Zum Spielstart treibt eine mittlere Kapsel (§4.9) neben dem Lotsen.
+- **Ablauf:** `B` oder „KAPSEL BERGEN“; der Traktorprojektor holt die Kapsel wie einen Container (Reichweite `100 u`, Andocken nur im Stand). Ein zweiter Druck bricht ab bzw. löst die Kapsel, die dann `10 s` lang `30 u` abtreibt.
+- **Platz:** Ist die Containernische leer, sitzt die Kapsel darin, sonst direkt unter dem Container.
+- **Sperre:** Solange die Kapsel geholt oder festgehalten wird, lassen sich keine Container abdocken oder holen; während Container geholt werden, beginnt keine Bergung.
+- **Anflug:** Wie ein Container: erst im Strahl heran, die letzten Meter mit eigenen Schubdüsen (sichtbare Gasstöße).
+- **Größe:** Die mittlere Kapsel misst `4,4 × 3,0 × 7,2 u`, ist also ein Deck hoch, mit Einstiegsluke (`1,1 × 1,8 u`) und Fenstern in Standardgröße auf beiden Flanken; `8` Plätze.
+- **Stand:** nur für den Lotsen. Die geborgene Kapsel hat noch keine Masse und keinen Inhalt.
+
+### 4.14 Andocken am Werftschiff
+
+- **Im Sektor:** Ein Amboss steht zum Spielstart an Steuerbord des Lotsen. Er bewegt sich nicht.
+- **Anfragen:** `E` innerhalb von `300 u` um einen Anflugpunkt weist den nächsten passenden Platz zu, dessen Tore öffnen. Solange der Pilot noch selbst fliegt, wandert die Zuweisung auf einen Platz mit, der mehr als `10 u` näher ist, auch zum anderen Dock. Direkt an einer Sektorstation gilt `E` weiter der Station. In dieser Reichweite gilt `E` dem Amboss, nicht einer Station.
+- **Leitführung:** Ab `120 u` vor dem Anflugpunkt übernimmt der Autopilot: um den Rumpf herum zum Punkt, waagerecht in Buchtrichtung ausrichten, senkrecht absenken. Die Düsen zeigen Schub und Gegenschub.
+- **Angedockt:** Die Tore schließen, die Steuerung ist ohne Wirkung. `E` legt ab: Tore auf, senkrecht hinaus, am Anflugpunkt übernimmt wieder der Pilot.
+- **Abbrechen:** `E` bricht ab, solange das Schiff noch über dem Deck ist.
+- **Sperren:** Nur der Lotse; nicht während Container oder Kapsel geholt werden. In der Bucht wird nichts ab- oder angekoppelt. Eine mitgebrachte Kapsel geht beim Andocken an den Amboss über.
+- **HUD:** Unten in der Mitte stehen Reichweite, Leitstrahl mit Entfernung, „LEITFUEHRUNG AKTIV“ mit Schritt und „ANGEDOCKT“.
+- **Noch offen:** Reparieren, Umrüsten und Nachladen im Dock; Kampfsperre; größere Schiffe und Stationen.
+
+### 4.15 Bergungsstation
+
+Koordinaten relativ zur Stationsmitte (`+X` rechts, `+Y` oben, `−Z` Buchtenseite). Asset `station.salvage`, Akzent Grün `#3F9E6B`, Warnfarbe `#E0B23A`. Im Sektor bei `(−480, 0, 140)`. An Stationen haben waagerechte Buchten Vorrang.
+
+| Bauteil | Lage und Maße |
+|---|---|
+| Kern | Achteckturm, Radius `16`, `y −40…+45`, Umlaufstege, Leitstand-Glasring, Schüsseln und Mast |
+| Hangarblock | `x −52…+52`, `z −70…−16`, `y −25…+5`; auf dem Dach Luken, Lüfter, Fracht und zwei Kräne |
+| Buchten 1 / 2 | Öffnung `31 × 11` in der Front, Mitte `x ±26` (Bucht 1 aus Anflugsicht links), Einflug waagerecht |
+| Kapselbucht | Öffnung `16 × 10` mittig darüber, vier Halterungen |
+| Dockarm | geschlossene Röhre `x +16…+180`, Durchmesser `11`, `z +10`, Fensterband, Kontrollkopf an der Spitze |
+| Klammern / Schleuse | `x 46` und `164` / `x 156`, fahren von `z 15` bis zum Rumpf aus |
+| Lagerhalle / Radiatoren | `x −44…−16` mit Rolltor / drei Platten bis `x −84` |
+| Traktorprojektoren | Ring mit acht Köpfen bei `y 24`, je einer oben, unten und über der Kapselbucht |
+
+| Liegeplatz | Schiffe | Anflugpunkt | Endlage | Bug |
+|---|---|---|---|---|
+| Bucht 1 / 2 | Lotse | `(±26, −18,7, −130)` | `(±26, −18,7, −49)` | `+Z` |
+| Dockarm | Holk | `(112, 0, 110)` | `(112, 0, 46)` | `+X`, Backbord zum Arm |
+
+Ablauf wie in §4.14, mit zwei Unterschieden: Die Leitführung übernimmt an der Station nur, wenn die gerade Linie zum Anflugpunkt frei ist. Am Dockarm fahren nach dem Ankommen Klammern und Schleuse in `2 s` aus und vor dem Ablegen ein.
+
+- **Mannschaftstüren:** In den Buchten sitzen Türen für das Personal. Sie sind nur Grafik und Maßstab.
+- **Torplatten:** Geschlossen liegen sie bündig im Rumpf, die inneren heben sich erst beim Öffnen.
+- **Kapselstrahl:** Eine treibende Kapsel näher als `300 u` wird mit `14 u/s` um den Rumpf herum in die Kapselbucht gezogen, die Tore öffnen und schließen dabei. Das gilt für ausgestoßene Schiffe (nach der Abstoßphase) und für eine losgelassene Bergungskapsel.
+- **Testhilfe:** `Tab` wechselt zwischen Lotse und Holk.
+
+### 4.16 U-Platz und Täuschkörperwerfer
+
+- **Jedes Schiff hat mindestens einen U-Platz**, sichtbar als quadratische warngelbe Fassung (rund bleibt Türmen, achteckig Projektoren vorbehalten).
+- **Jedes Schiff hat fest eingebaute Täuschkörperwerfer** (2 an S und M, 4 ab L und am Amboss), zusätzlich zum U-Platz und außerhalb von Buchten, Containerwegen, Drohnenschächten, Düsen und Kanzeln.
+- **Täuschkörper sind heiße, glühende Kugeln. Sie sind Munition und müssen fabriziert werden.** Magazine, Salven und Fertigung führt die Simulation ([universelle Loadouts, Abschnitt 4a](docs/universal-loadouts.md#4a-täuschkörper-munition)).
+- **Jedes Schiff hat einen eingebauten Scanner** ohne eigenes Bauteil am Modell; U-Belegung und Werte stehen in Abschnitt 4b.
+- `LAYOUT` der Schiffsmodule führt `utility` und `decoys`; der Modellviewer wirft Täuschkörper mit dem Knopf oder `T` (`crates/game/src/decoys.rs`).
+
+### 4.17 Luftschleusen und Kopplung
+
+- **Schleusen** sitzen an beiden Flanken (`LAYOUT["airlocks"]`): Lotse, Kompass und Klasse M je eine, L zwei, XL und XXL drei. Die übrigen sieben S-Schiffe (Depesche, Sperber, Habicht, Storch, Schwalbe, Maulwurf, Libelle) haben keine und brauchen keine. Die vorderste Schleuse ist die, an der der Schlauch eines Kais ankommt.
+- **Zwei Schiffe koppeln** (`crates/simulation/src/coupling.rs`): `E` fragt das nächste Schiff in `90 u` an, das eigene fliegt selbst heran, der Partner hält still; `E` trennt wieder. Bei Dock oder Station gehört `E` zuerst diesen. Auch `SimulationCommand::Couple` und `Uncouple`; Kopplungen in jeder Phase und wartende Befehle werden gespeichert.
+- **Ab Klasse M** liegen beide Schiffe Bord an Bord, Flankenschleuse an Flankenschleuse.
+- **Ein S-Schiff** legt mit dem Cockpit (Bug) voran im rechten Winkel an die Flankenschleuse seines Partners. Ist der Partner das S-Schiff und das anfragende Schiff größer, legt sich das große mit der Flanke vor den Bug. Lotse und Kompass gehen selbst mit dem Cockpit voran und nehmen als Partner ein anderes S-Schiff an ihrer Flanke auf. Zwei S-Schiffe ohne Flankenschleuse können nicht koppeln.
+- **Schleusenbrücke:** Ein Faltbalg wie eine Harmonika fährt in `1,5 s` aus der Flankenschleuse (Querschnitt `3 × 3`). Vor einem S-Schiff passt sich die Mündung der Cockpitgröße an und schließt sich um die Mitte des Cockpits. Erst wenn die Brücke angekommen ist, gilt das Paar als gekoppelt.
+
+| Schiff | Mündung (Breite × Höhe) |
+|---|---|
+| Lotse | `2,6 × 2,4` |
+| Kompass | `4,2 × 3,4` |
+| Depesche | `2,6 × 3,3` |
+| Sperber | `2,1 × 3,6` |
+| Habicht | `3,0 × 3,6` |
+| Storch | `4,2 × 3,9` |
+| Schwalbe | `3,4 × 3,3` |
+| Maulwurf, Libelle | `4,4 × 4,4` |
+
+- **Anflug ohne Hüllberührung:** Ein Paar mit S-Schiff führt den Weg um den Partner herum und dreht erst außerhalb der Reichweite, in der sich die Hüllen treffen könnten. Zuletzt geht es gerade an die Schleuse.
+- **Ablegen:** Erst fährt die Brücke ein. Ein Paar mit S-Schiff setzt danach gerade auseinander, bis Platz zum Drehen ist, dann steuert der Pilot wieder; dasselbe beim Abbrechen während des Heranfahrens. Flanke an Flanke ist das Schiff sofort frei.
+- **Beide Schiffe liegen still**, solange sie gekoppelt sind; Schleppen und Umladen gibt es nicht. NPC-Schiffe können Partner sein, aber nicht selbst anfliegen.
+- **Alte Spielstände** mit einem S-Schiff Bord an Bord bleiben so liegen, bis die Kopplung gelöst wird.
 
 ## 5. Technischer Asset-Vertrag
 
@@ -330,7 +494,7 @@ Textgeneratoren bleiben für prozedurale und wiederholt erzeugte Baugruppen empf
 
 ### 6.2 glTF und Bevy
 
-Falls glTF verwendet wird, sind vor der Integration die benötigten Bevy-Features, der Exportweg, Materialunterstützung und der Android-Build zu prüfen. Die vorhandene prozedurale Rust-Darstellung bleibt funktionsfähig, bis ein alternativer Pfad vollständig validiert ist.
+Falls glTF verwendet wird, sind vor der Integration die benötigten Bevy-Features, der Exportweg, Materialunterstützung und der Android-Build zu prüfen. Schiffe zeigen nur freigegebene GLBs; aus Code erzeugt werden noch Stationen der M1-Simulation, Jumpgates, Asteroiden, Waffen und Türme ohne Modell, Projektoren und Dockklammern.
 
 ### 6.3 Arbeitsablauf pro Asset
 
@@ -456,18 +620,18 @@ Ein Asset ist erst fertig, wenn Quelle, Manifest, Lizenz, Mesh, Materialien, LOD
 
 | Bereich | Vorhandener Ist-Zustand | Zielbild dieses Dokuments |
 |---|---|---|
-| Modelle | Prozeduraler Rust-/Bevy-Viewer; die Sektoransicht lädt das freigegebene Graybox-Runtime-GLB `ship.m2.scout.lod0.glb` (LOD0) für alle Schiffe (Spieler und NPCs) und fällt bei fehlendem Asset auf die prozeduralen Meshes zurück; zwei über je ein Jumpgate (lila Raute) verbundene Sektoren mit atomarem Ein-Sektor-Wechsel sind Prototyp; `utility.escape_capsule.scout` ist noch nicht runtime-integriert; 33 ältere Schiffs-Asset-Sets archiviert | Reproduzierbar erzeugte, modulare und materialbasierte Final-Assets |
+| Modelle | Viewer und Sektor zeigen die freigegebenen v3-GLBs; keine aus Code erzeugten Schiffs-Platzhalter mehr; zwei über je ein Jumpgate (lila Raute) verbundene Sektoren mit atomarem Ein-Sektor-Wechsel sind Prototyp | Reproduzierbar erzeugte, modulare und materialbasierte Final-Assets |
 | Katalog | 33 Schiffseinträge und 28 Waffenmodell-Einträge; die beiden Piloten ändern keine Spielmechanik | Derselbe stabile ID-Raum mit geprüften finalen Varianten |
-| Hardpoints | Sichtbare Viewer-Marker plus physische Scout-Sockets im Graybox; Runtime-Integration bisher nur für das Scout-Hüllengeometrie-GLB, nicht für Waffen-GLBs oder Hardpoint-Anker | Physische Aufnahmen plus separate Debug-Darstellung und exakte Simulations-Transforms |
+| Hardpoints | Transform-Frames im Katalog, Türme an den v3-Sockeln | Physische Aufnahmen plus separate Debug-Darstellung und exakte Simulations-Transforms |
 | Materialien | Einfache StandardMaterial-Farben und untexturierte konstante PBR-Graybox-Materialien | Gemeinsame PBR-Materialien, Atlanten und kontrollierte Emissive-Masken |
 | LOD/Animation/VFX/Audio | LOD0–LOD2 und Kollision für aktive Waffen und die beiden Graybox-Piloten; kein finales LOD-/Animationssystem im Spiel | Versionierte und budgetierte Asset-Familien |
 | Nachweis | Headless-/Desktop-Tests sowie Asset-Builds und Persistent-Reopen; keine A15-Messung der neuen Piloten | Zusätzlich Integrationstests und benannte A15-Laufzeitnachweise |
 
 Diese Gegenüberstellung ist eine Produktionsroadmap, **kein Implementierungsnachweis für das Zielbild**.
 
-## 13. Umgesetzte Designverbesserungen (Graybox-Stand)
+## 13. Historie: Designverbesserungen vor v3 (Graybox, Assets gelöscht)
 
-Der folgende Abschnitt beschreibt den **historischen Graybox-Stand vor der Archivierung der 33 Schiffs-Asset-Sets** unter `assets/assets-old/`; er ist kein Nachweis für eine aktive Runtime-Integration oder den neuen Scout-Piloten:
+Der folgende Abschnitt beschreibt den **historischen Graybox-Stand vor der Archivierung der 33 Schiffs-Asset-Sets**, deren Dateien inzwischen gelöscht sind; er ist kein Nachweis für eine aktive Runtime-Integration oder den neuen Scout-Piloten:
 
 - **Geschlossene Schiffshüllen:** Alle Schiffe nutzen geschlossene Außenhüllen; die bisherigen offenen Rahmen-/Skelettkonzepte der Bauschiffe wurden durch gepanzerte industrielle Hüllen ersetzt.
 - **Bauschiffe mit externen Werkzeugen & Utility-Hardpoints:** `ship.concept.01.werft`, `ship.concept.02.reparaturwerft` und `ship.concept.03.bergungswerft` behalten ihre Utility-Hardpoints (`U.*`) für externe Arbeitsarme, Reparatur- und Bergungswerkzeuge an einer geschlossenen Hülle.

@@ -1,0 +1,116 @@
+{
+  "asset_id": "utility.escape_capsule.schwalbe",
+  "category": "utility",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/escape_capsules/utility.escape_capsule.schwalbe.blend",
+    "sha256": "c43d94f9bb464005de195ae0ea704d43312bd0640f0abcada578278212e34150"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 264,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.7000000476837158,
+          -1.8529411554336548,
+          -2.8999996185302734
+        ],
+        "max": [
+          1.7000000476837158,
+          1.4500000476837158,
+          2.40000057220459
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 200,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.7000000476837158,
+          -1.8529411554336548,
+          -2.8999996185302734
+        ],
+        "max": [
+          1.7000000476837158,
+          1.4500000476837158,
+          2.40000057220459
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 112,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.5499999523162842,
+          -1.8529411554336548,
+          -2.8999996185302734
+        ],
+        "max": [
+          1.5499999523162842,
+          1.4500000476837158,
+          2.40000057220459
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.schwalbe.lod0.glb",
+      "bytes": 40792,
+      "sha256": "c543d6e589c4c6fc1d9b2130e79341f1aa98e21bac19cdfe55b349e89445b5da"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.schwalbe.lod1.glb",
+      "bytes": 31960,
+      "sha256": "4551be0cdcf78a0d860b5bd8d7699f5c969d2e14901e0f9a6e0f771f7e56e78a"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.schwalbe.lod2.glb",
+      "bytes": 19812,
+      "sha256": "a7ccc9147022da3c71e6414ea34e10b708264136a6d66e657428fa116020f559"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.schwalbe_collision.glb",
+      "bytes": 1592,
+      "sha256": "c1e05e4adfb4630663b29839fea7837801196fdfe180ec363ea3a2b0961222d1"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.schwalbe.chase.png",
+      "sha256": "e0221a264d00aaba7339c142245d785e5e3877b887c3005c924a413b385f938f"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.schwalbe.side.png",
+      "sha256": "9876b703ab8a30755145a8b7f8e6ee7e7d164ee5d8332785f8af0aad92683c7b"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.schwalbe.three_quarter.png",
+      "sha256": "a101f2c3f55e1a849dc5db833f74d8d43af83d5381d4bc027b9b1d3d54cf14c3"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.schwalbe.top.png",
+      "sha256": "263c602e1206bdbe27ed0c19f4be0e3f87746c57f659e65f9dd2e649e6d314db"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

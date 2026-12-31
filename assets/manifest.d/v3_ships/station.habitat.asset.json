@@ -1,0 +1,122 @@
+{
+  "asset_id": "station.habitat",
+  "category": "station",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/stations/station.habitat.blend",
+    "sha256": "5e1f54e60deee131a828a7ca6d06131c66818bbc132be86a94e44ee85226fa33"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 6340,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -358.79998779296875,
+          -99.875,
+          -135.5410614013672
+        ],
+        "max": [
+          312.0,
+          188.125,
+          140.02000427246094
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 4390,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -358.79998779296875,
+          -99.875,
+          -134.52294921875
+        ],
+        "max": [
+          312.0,
+          188.125,
+          140.02000427246094
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 2112,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -358.79998779296875,
+          -99.5,
+          -134.0
+        ],
+        "max": [
+          312.0,
+          188.125,
+          140.0
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/stations/station.habitat.lod0.glb",
+      "bytes": 836796,
+      "sha256": "39e2bbd50fd0ab8e13ac3d33fb868a6319217f2d896b92f73e5041584d92af9b"
+    },
+    {
+      "path": "assets/runtime/stations/station.habitat.lod1.glb",
+      "bytes": 587664,
+      "sha256": "64a70aae3e102e96a3f1eea21b3fdaa69f9b9e7c05963a3d6f99afe89cebf6d1"
+    },
+    {
+      "path": "assets/runtime/stations/station.habitat.lod2.glb",
+      "bytes": 286552,
+      "sha256": "b1c1c5fb274e762cc8c33c7ac03975a27ea9d1f9168ce3967fa92b483f447a14"
+    },
+    {
+      "path": "assets/runtime/stations/station.habitat_collision.glb",
+      "bytes": 161092,
+      "sha256": "a7fb68654af83c7f596dfed3e5cde111684c7d5f28e628916afe999aa785ff22"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/stations/station.habitat.chase.png",
+      "sha256": "ef07ff122d7ff96669d3189e094e941b758b9ec1f2111533b509f8cc9a4e5eab"
+    },
+    {
+      "path": "assets/previews/stations/station.habitat.side.png",
+      "sha256": "0ebf75559cc43119d9ff331e9d709e0293ea94825f832368a778b24a01a13d6b"
+    },
+    {
+      "path": "assets/previews/stations/station.habitat.three_quarter.png",
+      "sha256": "4557a0dbefe9b6c675bc1bfbd9d52cb5b4e4b587406c59dcb53d74bafb963f1d"
+    },
+    {
+      "path": "assets/previews/stations/station.habitat.top.png",
+      "sha256": "399c1b4516ca600eeed398982bc05c26d685edb2281b2919a8c3040cee5de505"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "asset_id": "ship.concept.38.kleingassammler",
+  "category": "ship",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/fleet_v3/ship.concept.38.kleingassammler.blend",
+    "sha256": "d7f4b0ca2379163cce145fef2621c786a8db1b730319b2d8fbe9dcb98b0a7558"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 2572,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -9.539999961853027,
+          -3.240000009536743,
+          -14.600000381469727
+        ],
+        "max": [
+          9.539999961853027,
+          6.0,
+          16.0
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 1246,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -9.539999961853027,
+          -3.240000009536743,
+          -14.600000381469727
+        ],
+        "max": [
+          9.539999961853027,
+          6.0,
+          16.0
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 598,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -9.539999961853027,
+          -3.240000009536743,
+          -14.600000381469727
+        ],
+        "max": [
+          9.539999961853027,
+          4.440000057220459,
+          16.0
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.38.kleingassammler.lod0.glb",
+      "bytes": 357244,
+      "sha256": "e08d6d53135e7d480c09f36c81bd36f8267ed4ce2091bd09c225c1dc2dabb1fb"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.38.kleingassammler.lod1.glb",
+      "bytes": 176268,
+      "sha256": "b47700f5f59ebab15dcfe535577e69eee1c584656e29f1eec2610ed115bde9a8"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.38.kleingassammler.lod2.glb",
+      "bytes": 87160,
+      "sha256": "8627bf716b4d62a1758c8eaee2d023e2a207b36083bf0f1dd5d6bd91a6a0e0fb"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.38.kleingassammler_collision.glb",
+      "bytes": 5884,
+      "sha256": "ca86011fae57032ad0d3352e37b60a3fbe2d8f79c1821cf7a1373b9c284b08e9"
+    }
+  ],
+  "previews": [],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

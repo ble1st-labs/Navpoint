@@ -1,0 +1,116 @@
+{
+  "asset_id": "utility.escape_capsule.kompass",
+  "category": "utility",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/escape_capsules/utility.escape_capsule.kompass.blend",
+    "sha256": "55b6f24463bfcd59a1997a08f0fbfb504fbef1c6fa3b17c6787d13aeea2f5912"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 276,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.0999999046325684,
+          -1.7000001668930054,
+          -3.1999998092651367
+        ],
+        "max": [
+          2.0999999046325684,
+          1.690000057220459,
+          3.0
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 212,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.0999999046325684,
+          -1.7000001668930054,
+          -3.1999998092651367
+        ],
+        "max": [
+          2.0999999046325684,
+          1.690000057220459,
+          3.0
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 112,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.0999999046325684,
+          -1.7000001668930054,
+          -3.1999998092651367
+        ],
+        "max": [
+          2.0999999046325684,
+          1.5999999046325684,
+          3.0
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.kompass.lod0.glb",
+      "bytes": 42428,
+      "sha256": "a6e10b6efd7e478ff014e40fa47e195a213d5e11b142bf04d3c4ae115e623149"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.kompass.lod1.glb",
+      "bytes": 33596,
+      "sha256": "3787a0e7231537aa49dd41607e9fd13c9dfe481ea8fada557d5dd33c0731c4d6"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.kompass.lod2.glb",
+      "bytes": 19796,
+      "sha256": "3f23718f285e10124efbd737c6f46f95e16a0556e0df4424d46b253a7e1967c3"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.kompass_collision.glb",
+      "bytes": 1572,
+      "sha256": "c86e69786d5ddf902cc3a296f872713dd86088afc16d224944089082ca958d4e"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.kompass.chase.png",
+      "sha256": "ec553fd953fbd5abd39a34bb110b7dbff32cf8cc89f903ad6eb858bf374fe3c8"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.kompass.side.png",
+      "sha256": "9d84a3ad794f388047024c3274443928c1231ac361a8deb3e8c50968b774a15e"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.kompass.three_quarter.png",
+      "sha256": "8b8783e73d1023aa5e4b4a262c520b3c1aa75eb3269446094a644a25cc4355c0"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.kompass.top.png",
+      "sha256": "f10b87b4ce261cef4ac1a4b9c4aaa3f1301d90ae78f7d6f538ceaf529d924614"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

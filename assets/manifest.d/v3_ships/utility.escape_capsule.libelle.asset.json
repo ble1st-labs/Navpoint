@@ -1,0 +1,99 @@
+{
+  "asset_id": "utility.escape_capsule.libelle",
+  "category": "utility",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/escape_capsules/utility.escape_capsule.libelle.blend",
+    "sha256": "39ddcec632deb8d5cd284cb8c2c3297443fecf3b7b152b6959c580ff22d8bb0e"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 288,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.200000047683716,
+          -2.3499999046325684,
+          -3.0
+        ],
+        "max": [
+          2.200000047683716,
+          2.0,
+          2.200000286102295
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 224,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.200000047683716,
+          -2.3499999046325684,
+          -3.0
+        ],
+        "max": [
+          2.200000047683716,
+          2.0,
+          2.200000286102295
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 112,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.200000047683716,
+          -2.3499999046325684,
+          -3.0
+        ],
+        "max": [
+          2.200000047683716,
+          1.9000000953674316,
+          2.200000286102295
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.libelle.lod0.glb",
+      "bytes": 44072,
+      "sha256": "2ae40d71081872e13fe383b99c8d025a92258cb7394804ccc728f85b489b4640"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.libelle.lod1.glb",
+      "bytes": 35236,
+      "sha256": "88329bd5f178bcee32f8ebafb30ffe540811c335cc8dcfea92f4f7d9cef013bf"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.libelle.lod2.glb",
+      "bytes": 19792,
+      "sha256": "3e2c425d210f30e43bb634d342680a4a0a8d7237ee55dd9555f2041281659707"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.libelle_collision.glb",
+      "bytes": 1556,
+      "sha256": "17c9fdb0e4f1a8536b937d025b2b1e59872f66360bf236461d8d1d221ba79c8a"
+    }
+  ],
+  "previews": [],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

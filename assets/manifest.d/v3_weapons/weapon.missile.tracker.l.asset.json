@@ -1,0 +1,205 @@
+{
+  "asset_id": "weapon.missile.tracker.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.missile.tracker.l.blend",
+    "sha256": "637b48852123e52f0076a7dcbe83cd95a54783c3706adc52739314d7b9698103"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.missile.tracker.l"
+  ],
+  "family": "missile",
+  "variant": "tracker",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 820,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.09,
+          -0.0,
+          -2.05
+        ],
+        "max": [
+          2.09,
+          4.55,
+          1.87
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 398,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.04,
+          -0.0,
+          -2.05
+        ],
+        "max": [
+          2.04,
+          4.55,
+          1.85
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 146,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.04,
+          0.0,
+          -2.05
+        ],
+        "max": [
+          2.04,
+          4.355,
+          1.85
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.missile.tracker.l.lod0.glb",
+      "bytes": 120288,
+      "sha256": "34bb23d581aa3de2de0fe23f27247b859b3e4466cc3e8bb4d8bda07ecb7bbd10"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.missile.tracker.l.lod1.glb",
+      "bytes": 62032,
+      "sha256": "b838dd84af3c00c50f5026be57934640f2537cb95e0cc62e23da7a7e797ee305"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.missile.tracker.l.lod2.glb",
+      "bytes": 27296,
+      "sha256": "911c52ee6d344ab2b3e12efebc18cc839257ca64d540e7010709f7948ff72e2e"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.missile.tracker.l_collision.glb",
+      "bytes": 1568,
+      "sha256": "5309a1c41f8746403bf028ef25226700166e36d922451c842356bf8f7ac24175"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.missile.l.png",
+      "sha256": "7a72b80c94b60cac2d98442a63e415ace092c59f1dbb7183f8c69aa4d7565161",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "launcher",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        2.4,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.missile.tracker.l_0",
+      "position": [
+        -1.6,
+        2.7,
+        -2.05
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.tracker.l_1",
+      "position": [
+        -1.0,
+        2.7,
+        -2.05
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.tracker.l_2",
+      "position": [
+        -1.3,
+        2.07,
+        -2.05
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.tracker.l_3",
+      "position": [
+        1.0,
+        2.7,
+        -2.05
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.tracker.l_4",
+      "position": [
+        1.6,
+        2.7,
+        -2.05
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.tracker.l_5",
+      "position": [
+        1.3,
+        2.07,
+        -2.05
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

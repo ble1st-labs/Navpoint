@@ -15,17 +15,20 @@
 
 use std::collections::BTreeMap;
 
+use crate::traffic_control::prototype_control_point;
 use crate::{
-    Activity, Asteroid, CargoClassDefinition, CargoHold, EnergyState, EscapePodEjected, Heading,
-    MiningBeams, MiningPhase, ModuleInventory, NpcMiner, NpcShip, ORE_CARGO, Position,
-    STANDARD_SHIP_CLASS, ShipControlInput, ShipState, SimulationConfig, SimulationEvent,
-    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
+    Activity, Asteroid, CargoClassDefinition, CargoHold, CombatEvents, EnergyState,
+    EscapePodEjected, FreightContainer, FreightLink, Heading, MiningBeams, MiningPhase,
+    ModuleInventory, NPC_HULL_RADIUS, NpcMiner, NpcShip, ORE_CARGO, Position, STANDARD_SHIP_CLASS,
+    SectorRegistry, ShipControlInput, ShipState, SimulationConfig, SimulationEvent,
+    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationFrame, StationHull,
     StationInventory, StationModuleInventory, StationTrade, StoredAsteroid, TestSector, Velocity,
-    advance_station_energy, advance_station_modules, clamp_motion, emit_ore_mined,
-    initialize_ship_runtime, miner_cargo_almost_full, mining_standoff_position,
-    push_out_of_asteroid, recompute_ship_derived, register_npc_entity, register_station_entity,
-    ship_collision_radius, spawn_asteroid, spawn_station, step_miner_kinematics,
-    step_mining_extraction,
+    advance_station_energy, advance_station_modules, cargo_aboard, cargo_with_containers,
+    clamp_motion, emit_ore_mined, initialize_ship_runtime, mass_per_volume,
+    miner_cargo_almost_full, mining_standoff_position, ore_wanted, push_out_of_asteroid,
+    recompute_ship_derived, register_npc_entity, register_station_entity, ship_collision_radius,
+    spawn_asteroid, spawn_station, stations_in, step_delivery, step_miner_kinematics,
+    step_mining_extraction, stow_cargo, stow_in, way_around,
 };
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
@@ -102,6 +105,20 @@ pub const fn sector_name(id: u32) -> &'static str {
 /// Default classification whether a built-in sector contains a planet.
 pub const fn default_is_planet_sector(id: u32) -> bool {
     matches!(id, HOME_SECTOR | AMBER_SECTOR)
+}
+
+/// Whether sector `id` has a planet, resident or not.
+pub fn sector_has_planet(world: &World, id: u32) -> bool {
+    let resident = world.get_resource::<TestSector>().map(|sector| sector.id);
+    let flag = if resident == Some(id) {
+        world.get_resource::<IsPlanetSector>().map(|flag| flag.0)
+    } else {
+        world
+            .get_resource::<SectorStore>()
+            .and_then(|store| store.sectors.get(&id))
+            .map(|sector| sector.is_planet_sector)
+    };
+    flag.unwrap_or_else(|| default_is_planet_sector(id))
 }
 
 /// Advance cooldown and charge timers for every jumpgate in the active sector.
@@ -261,9 +278,27 @@ pub struct StoredNpc {
     pub state: ShipState,
     pub shield: crate::ShieldState,
     pub modules: ModuleInventory,
+    /// The hull only; the containers clamped to the ship are listed below.
     pub cargo: CargoHold,
+    pub containers: Vec<FreightContainer>,
     pub energy: EnergyState,
     pub control_input: Option<ShipControlInput>,
+    /// Orders, see [`crate::commands_fleet`].
+    pub fleet: Option<Box<crate::ShipOrders>>,
+}
+
+impl StoredNpc {
+    /// Hull and containers as one hold.
+    pub fn cargo_aboard(&self) -> CargoHold {
+        let containers = self.containers.iter().collect::<Vec<_>>();
+        cargo_with_containers(&self.cargo, mass_per_volume(self.state.class), &containers)
+    }
+
+    /// Book the difference between `after` and what is aboard.
+    pub fn stow_cargo(&mut self, after: &CargoHold) {
+        let mut containers = self.containers.iter_mut().collect::<Vec<_>>();
+        stow_in(&mut self.cargo, &mut containers, after);
+    }
 }
 
 /// Preserved and continuously simulated state of one non-resident sector.
@@ -450,11 +485,22 @@ fn pack_station(world: &World, entity: Entity) -> Option<StoredStation> {
 }
 
 /// Pack a single live NPC entity into a [`StoredNpc`].
-fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
+pub(crate) fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
     if world.get::<EscapePodEjected>(entity).is_some() {
         return None;
     }
     let state = world.get::<ShipState>(entity)?.clone();
+    let mut containers = world
+        .iter_entities()
+        .filter_map(|other| other.get::<FreightContainer>())
+        .filter(|container| container.link == FreightLink::Mounted(entity))
+        .cloned()
+        .collect::<Vec<_>>();
+    containers.sort_by_key(|container| (container.unit.berth, container.id));
+    // The ship they are clamped to gets a new entity when it comes back.
+    for container in &mut containers {
+        container.link = FreightLink::Free;
+    }
     let shield = world
         .get::<crate::ShieldState>(entity)
         .copied()
@@ -472,8 +518,13 @@ fn pack_npc(world: &World, entity: Entity) -> Option<StoredNpc> {
         shield,
         modules: world.get::<ModuleInventory>(entity)?.clone(),
         cargo: world.get::<CargoHold>(entity)?.clone(),
+        containers,
         energy: world.get::<EnergyState>(entity)?.clone(),
         control_input: world.get::<ShipControlInput>(entity).copied(),
+        fleet: world
+            .get::<crate::ShipOrders>(entity)
+            .cloned()
+            .map(Box::new),
     })
 }
 
@@ -503,7 +554,7 @@ fn spawn_stored_station(world: &mut World, stored: StoredStation) -> Entity {
 }
 
 /// Spawn a [`StoredNpc`] into the active world and register it.
-fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
+pub(crate) fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
     let entity = world
         .spawn((
             Position(stored.position),
@@ -532,9 +583,50 @@ fn spawn_stored_npc(world: &mut World, stored: StoredNpc) -> Entity {
     if let Some(input) = stored.control_input {
         world.entity_mut(entity).insert(input);
     }
+    if let Some(orders) = stored.fleet {
+        world.entity_mut(entity).insert(*orders);
+    }
+    for mut container in stored.containers {
+        container.link = FreightLink::Mounted(entity);
+        world.spawn(container);
+    }
+    let class = world.get::<ShipState>(entity).map(|state| state.class.id);
+    if let Some(class) = class {
+        crate::equipment::equip(
+            world,
+            entity,
+            crate::equipment::ShipEquipment::standard(class),
+        );
+    }
     recompute_ship_derived(world, entity);
     register_npc_entity(world, entity);
     entity
+}
+
+/// World in which the stations of inactive sectors are advanced.  Building one
+/// costs far more than the work done in it, so it is kept between ticks and
+/// emptied after every station.
+#[derive(Resource, Default)]
+pub(crate) struct OffscreenWorld(Option<World>);
+
+/// One tick of station energy and modules (production, repair) off screen.
+fn advance_stored_station(scratch: &mut World, station: &mut StoredStation, dt: f32) {
+    let entity = spawn_stored_station(scratch, station.clone());
+    advance_station_energy(scratch, entity, dt);
+    advance_station_modules(scratch, entity, dt);
+    if let Some(mut updated) = pack_station(scratch, entity) {
+        // They name entities of the scratch world.  The next energy tick
+        // rebuilds them, and saves never held them.
+        updated.energy.consumers.clear();
+        *station = updated;
+    }
+    scratch.despawn(entity);
+    if let Some(mut registry) = scratch.get_resource_mut::<SectorRegistry>() {
+        *registry = SectorRegistry::default();
+    }
+    if let Some(mut events) = scratch.get_resource_mut::<CombatEvents>() {
+        events.items.clear();
+    }
 }
 
 /// Create a fresh [`StoredSectorState`] for `id` (used when an NPC trader jumps
@@ -568,6 +660,40 @@ fn create_fresh_stored_sector(id: u32, game_stock: bool) -> StoredSectorState {
     }
 }
 
+/// A fresh stored sector whose containers have numbers of their own.
+fn new_stored_sector(world: &mut World, id: u32, game_stock: bool) -> StoredSectorState {
+    let mut sector = create_fresh_stored_sector(id, game_stock);
+    let first = crate::freight::next_container_id(world);
+    let containers = sector.npcs.iter_mut().flat_map(|npc| &mut npc.containers);
+    for (number, container) in (first..).zip(containers) {
+        container.id = number;
+        container.sector = id;
+    }
+    sector
+}
+
+/// Store `npc` in the inactive sector `target`, creating it if it is new.
+pub(crate) fn deposit_npc(world: &mut World, target: u32, game_stock: bool, mut npc: StoredNpc) {
+    for container in &mut npc.containers {
+        container.sector = target;
+    }
+    world.init_resource::<SectorStore>();
+    if !world
+        .resource::<SectorStore>()
+        .sectors
+        .contains_key(&target)
+    {
+        let sector = new_stored_sector(world, target, game_stock);
+        world
+            .resource_mut::<SectorStore>()
+            .sectors
+            .insert(target, sector);
+    }
+    if let Some(sector) = world.resource_mut::<SectorStore>().sectors.get_mut(&target) {
+        sector.npcs.push(npc);
+    }
+}
+
 /// Pack all live asteroid entities in deterministic id order.
 fn pack_asteroids(world: &mut World) -> Vec<StoredAsteroid> {
     let mut query = world.query::<(&Position, &Asteroid)>();
@@ -592,6 +718,26 @@ fn archive_current_sector(world: &mut World) {
     let Some(sector) = world.get_resource::<TestSector>().cloned() else {
         return;
     };
+    let (station_entities, stations): (Vec<_>, Vec<_>) = sector
+        .stations
+        .iter()
+        .filter_map(|&entity| Some((entity, pack_station(world, entity)?)))
+        .unzip();
+    let (npc_entities, npcs): (Vec<_>, Vec<_>) = sector
+        .npcs
+        .iter()
+        .filter_map(|&entity| Some((entity, pack_npc(world, entity)?)))
+        .unzip();
+    // What flies or lies in wait stays with the sector, whatever else it holds.
+    let mut leaving = [sector.stations.as_slice(), &sector.npcs].concat();
+    let mut freighters = world.query::<(Entity, &crate::Freighter)>();
+    leaving.extend(
+        freighters
+            .iter(world)
+            .filter(|(_, freighter)| freighter.sector == sector.id)
+            .map(|(entity, _)| entity),
+    );
+    crate::ordnance::archive_ordnance(world, sector.id, &station_entities, &npc_entities, &leaving);
     if sector.id == SHOWROOM_SECTOR {
         return;
     }
@@ -599,16 +745,6 @@ fn archive_current_sector(world: &mut World) {
     if sector.stations.is_empty() && sector.npcs.is_empty() && asteroids.is_empty() {
         return;
     }
-    let stations = sector
-        .stations
-        .iter()
-        .filter_map(|entity| pack_station(world, *entity))
-        .collect::<Vec<_>>();
-    let npcs = sector
-        .npcs
-        .iter()
-        .filter_map(|entity| pack_npc(world, *entity))
-        .collect::<Vec<_>>();
     let previous_tick = world
         .get_resource::<SectorStore>()
         .and_then(|store| store.sectors.get(&sector.id))
@@ -651,6 +787,10 @@ fn despawn_sector_content(world: &mut World) {
         query.iter(world).collect::<Vec<_>>()
     };
     content.extend(asteroid_entities);
+    // Containers clamped to these ships were stored with them.
+    for &entity in &content {
+        crate::freight::despawn_containers_of(world, entity);
+    }
     let showroom_entities = {
         let mut query = world.query_filtered::<Entity, With<crate::ShowroomShip>>();
         query.iter(world).collect::<Vec<_>>()
@@ -660,6 +800,20 @@ fn despawn_sector_content(world: &mut World) {
         if let Ok(entity_mut) = world.get_entity_mut(entity) {
             entity_mut.despawn();
         }
+    }
+    // No fight follows the player through a gate; what is in flight was
+    // stored with the sector before.
+    let fighting = world
+        .iter_entities()
+        .filter(|entity| {
+            entity.contains::<crate::Attackers>() || entity.contains::<crate::SustainedBeams>()
+        })
+        .map(|entity| entity.id())
+        .collect::<Vec<_>>();
+    for entity in fighting {
+        world
+            .entity_mut(entity)
+            .remove::<(crate::Attackers, crate::SustainedBeams)>();
     }
     if let Some(mut registry) = world.get_resource_mut::<crate::SectorRegistry>() {
         registry.stations.retain(|entity| !content.contains(entity));
@@ -672,6 +826,11 @@ fn despawn_sector_content(world: &mut World) {
 /// exists in [`SectorStore`], its exact state is restored instead of spawning
 /// fresh specs.  The player entity is carried over unchanged.
 pub fn load_sector(world: &mut World, id: u32) {
+    if let Some(old) = world.get_resource::<TestSector>().map(|sector| sector.id) {
+        crate::haulers::settle(world, old);
+    }
+    // Orders name their targets by entities of the sector they leave.
+    crate::combat_orders::cease_all(world);
     archive_current_sector(world);
     despawn_sector_content(world);
     let player = world
@@ -720,6 +879,7 @@ pub fn load_sector(world: &mut World, id: u32) {
             .collect::<Vec<_>>();
         (default_is_planet_sector(id), stations, npcs)
     };
+    crate::ordnance::restore_ordnance(world, id, &stations, &npcs);
     let gates = spawn_gates_for_sector(world, id);
     if id == SHOWROOM_SECTOR {
         crate::spawn_showroom_ships(world);
@@ -728,6 +888,9 @@ pub fn load_sector(world: &mut World, id: u32) {
     world.insert_resource(crate::SectorBounds {
         half_extents: crate::sector_bounds_half_extents(id),
     });
+    // Stations stay in the world across transitions and may stand far out.
+    crate::fit_sector_bounds(world, id);
+    crate::sync_moorings(world, id);
     world.insert_resource(TestSector {
         id,
         player,
@@ -768,7 +931,7 @@ pub fn spawn_gates_for_sector(world: &mut World, id: u32) -> Vec<Entity> {
         .collect()
 }
 
-fn arrival_position_for_sector(target: u32, from: u32) -> Vec3 {
+pub(crate) fn arrival_position_for_sector(target: u32, from: u32) -> Vec3 {
     gate_specs(target)
         .iter()
         .filter(|spec| spec.target_sector == from)
@@ -836,6 +999,7 @@ pub fn transition_to_sector(world: &mut World, target: u32) -> bool {
     if let Some(mut inventory) = world.get_mut::<crate::ModuleInventory>(player) {
         for hardpoint in &mut inventory.hardpoints {
             hardpoint.target = None;
+            hardpoint.auto_target = None;
         }
     }
     world
@@ -891,6 +1055,7 @@ enum TraderStepOutcome {
 
 #[allow(clippy::too_many_arguments)]
 fn step_trader_kinematics(
+    stations: &[StationFrame],
     pos: &mut Vec3,
     vel: &mut Vec3,
     heading: &mut Heading,
@@ -905,7 +1070,8 @@ fn step_trader_kinematics(
         *vel = Vec3::ZERO;
         return true;
     }
-    let desired_velocity = to_target.normalize_or_zero() * speed;
+    let aim = way_around(stations, *pos, target_pos, NPC_HULL_RADIUS);
+    let desired_velocity = (aim - *pos).normalize_or_zero() * speed;
     let next_position = *pos + desired_velocity * dt;
     let (clamped_pos, clamped_vel) = clamp_motion(next_position, desired_velocity, bounds);
     *pos = clamped_pos;
@@ -931,6 +1097,7 @@ fn step_miner_for_jump(
     dt: f32,
     outbound_jumps: &mut Vec<(Entity, u32, StoredNpc)>,
 ) {
+    let stations = stations_in(world, sector.id);
     // Clear any lingering mining beams on ejected pods so shots never freeze in space.
     for &npc in &sector.npcs {
         if world.get::<EscapePodEjected>(npc).is_some()
@@ -945,7 +1112,10 @@ fn step_miner_for_jump(
         .iter()
         .copied()
         .filter(|npc| {
-            world.get::<NpcMiner>(*npc).is_some() && world.get::<EscapePodEjected>(*npc).is_none()
+            world.get::<NpcMiner>(*npc).is_some()
+                && !crate::commands_fleet::under_orders(world, *npc)
+                && world.get::<EscapePodEjected>(*npc).is_none()
+                && world.get::<crate::Coupling>(*npc).is_none()
         })
         .collect::<Vec<_>>();
 
@@ -953,6 +1123,21 @@ fn step_miner_for_jump(
         let Some(mut miner) = world.get::<NpcMiner>(npc).copied() else {
             continue;
         };
+        if crate::effects::drift_without_drive(world, npc, dt, bounds) {
+            if let Some(mut beams) = world.get_mut::<MiningBeams>(npc) {
+                beams.beams.clear();
+            }
+            continue;
+        }
+        let speed = miner.speed * crate::effects::speed_factor(world, npc);
+        // A gas collector works a cloud, not an asteroid.
+        let scoop = world
+            .get::<ShipState>(npc)
+            .and_then(|state| crate::gas_scoop_rate(state.class.id));
+        if let Some(rate) = scoop {
+            crate::gas::step_resident_collector(world, sector.id, &stations, npc, rate, speed, dt);
+            continue;
+        }
         let mut pos = crate::position(world, npc);
         let mut vel = crate::velocity(world, npc);
         let mut heading = *world.get::<Heading>(npc).expect("heading missing");
@@ -971,22 +1156,21 @@ fn step_miner_for_jump(
             MiningPhase::GoToAsteroid if sector.id == miner.home_sector => {
                 if let Some((_, ast_pos, _, ore_remaining)) = target_asteroid {
                     if ore_remaining <= 0.0 {
-                        let held = world
-                            .get::<CargoHold>(npc)
-                            .map_or(0.0, |c| c.quantity(&ORE_CARGO));
+                        let held = cargo_aboard(world, npc).map_or(0.0, |c| c.quantity(&ORE_CARGO));
                         if held > 0.0 {
-                            miner.phase = MiningPhase::GoToOutboundGate;
+                            miner.phase = miner.unload_phase();
                         }
                     } else {
                         let standoff =
                             mining_standoff_position(pos, ast_pos, miner.standoff_distance);
                         if step_miner_kinematics(
+                            &stations,
                             &mut pos,
                             &mut vel,
                             &mut heading,
                             standoff,
                             miner.arrival_radius,
-                            miner.speed,
+                            speed,
                             dt,
                             bounds,
                         ) {
@@ -1010,44 +1194,47 @@ fn step_miner_for_jump(
                         .get::<ModuleInventory>(npc)
                         .expect("miner inventory missing")
                         .clone();
-                    let mut cargo = world
-                        .get::<CargoHold>(npc)
-                        .expect("miner cargo missing")
-                        .clone();
+                    let mut cargo = cargo_aboard(world, npc).expect("miner cargo missing");
                     let prev_beams = world
                         .get::<MiningBeams>(npc)
                         .map(|b| b.beams.clone())
                         .unwrap_or_default();
+                    // A delivering miner holds its fire once it has enough.
+                    let wanted = miner
+                        .deliver
+                        .map(|kind| ore_wanted(world, sector.id, kind) as f32);
+                    let enough = |held: f32| wanted.is_some_and(|wanted| held >= wanted);
 
-                    let (active_beams, added) = step_mining_extraction(
-                        &mut miner,
-                        class,
-                        &mut inventory,
-                        &mut cargo,
-                        &prev_beams,
-                        pos,
-                        heading,
-                        ast_pos,
-                        ast_radius,
-                        &mut ore_remaining,
-                        dt,
-                    );
-                    world.entity_mut(npc).insert(inventory);
-                    beams = active_beams;
-                    mined_now = added;
-                    if added > 0.0 {
-                        world.entity_mut(npc).insert(cargo.clone());
-                        if let Some(mut ast) = world.get_mut::<Asteroid>(ast_entity) {
-                            ast.ore_remaining = ore_remaining;
+                    if !enough(cargo.quantity(&ORE_CARGO)) {
+                        let (active_beams, added) = step_mining_extraction(
+                            &mut miner,
+                            class,
+                            &mut inventory,
+                            &mut cargo,
+                            &prev_beams,
+                            pos,
+                            heading,
+                            ast_pos,
+                            ast_radius,
+                            &mut ore_remaining,
+                            dt,
+                        );
+                        world.entity_mut(npc).insert(inventory);
+                        beams = active_beams;
+                        mined_now = added;
+                        if added > 0.0 {
+                            stow_cargo(world, npc, &cargo);
+                            if let Some(mut ast) = world.get_mut::<Asteroid>(ast_entity) {
+                                ast.ore_remaining = ore_remaining;
+                            }
                         }
-                        recompute_ship_derived(world, npc);
                     }
                     let held = cargo.quantity(&ORE_CARGO);
                     if miner_cargo_almost_full(&cargo, miner.full_threshold)
-                        || (ore_remaining <= 0.0 && held > 0.0)
+                        || (held > 0.0 && (ore_remaining <= 0.0 || enough(held)))
                     {
                         beams.clear();
-                        miner.phase = MiningPhase::GoToOutboundGate;
+                        miner.phase = miner.unload_phase();
                     }
                 }
                 MinerStepOutcome::Stay
@@ -1057,12 +1244,13 @@ fn step_miner_for_jump(
                     .iter()
                     .find(|g| g.target_sector == miner.sell_sector)
                     && step_miner_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
                         gate_spec.position,
                         GATE_TRIGGER_RADIUS,
-                        miner.speed,
+                        speed,
                         dt,
                         bounds,
                     )
@@ -1075,20 +1263,41 @@ fn step_miner_for_jump(
                     MinerStepOutcome::Stay
                 }
             }
+            MiningPhase::GoToSellStation
+                if miner.deliver.is_some() && sector.id == miner.home_sector =>
+            {
+                let mut cargo = cargo_aboard(world, npc).expect("miner cargo missing");
+                step_delivery(
+                    world,
+                    sector.id,
+                    &stations,
+                    &mut miner,
+                    &mut pos,
+                    &mut vel,
+                    &mut heading,
+                    &mut cargo,
+                    speed,
+                    dt,
+                    bounds,
+                );
+                stow_cargo(world, npc, &cargo);
+                MinerStepOutcome::Stay
+            }
             MiningPhase::GoToSellStation if sector.id == miner.sell_sector => {
                 if let Some(&station) = sector.stations.first() {
-                    let station_pos = crate::position(world, station);
+                    let control = prototype_control_point(crate::position(world, station));
                     if step_miner_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
-                        station_pos,
+                        control,
                         miner.arrival_radius,
-                        miner.speed,
+                        speed,
                         dt,
                         bounds,
                     ) {
-                        let mut npc_cargo = world.get::<CargoHold>(npc).cloned().unwrap();
+                        let mut npc_cargo = cargo_aboard(world, npc).unwrap();
                         let mut station_inv =
                             world.get::<StationInventory>(station).cloned().unwrap();
                         let held = npc_cargo.quantity(&ORE_CARGO);
@@ -1099,9 +1308,8 @@ fn step_miner_for_jump(
                             held,
                         );
                         if moved > 0.0 {
-                            world.entity_mut(npc).insert(npc_cargo);
+                            stow_cargo(world, npc, &npc_cargo);
                             world.entity_mut(station).insert(station_inv);
-                            recompute_ship_derived(world, npc);
                             world.resource_mut::<SimulationEvents>().items.push(
                                 SimulationEvent::NpcTrade {
                                     npc,
@@ -1123,12 +1331,13 @@ fn step_miner_for_jump(
                     .iter()
                     .find(|g| g.target_sector == miner.home_sector)
                     && step_miner_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
                         gate_spec.position,
                         GATE_TRIGGER_RADIUS,
-                        miner.speed,
+                        speed,
                         dt,
                         bounds,
                     )
@@ -1193,6 +1402,8 @@ pub fn advance_npc_traders_and_inactive_sectors(
         .is_some_and(|mode| mode.0);
     let dt = config.fixed_delta_seconds;
 
+    let stations = stations_in(world, sector.id);
+
     // 1. Active-sector NPC traders.
     let mut outbound_jumps: Vec<(Entity, u32, StoredNpc)> = Vec::new();
     let trader_entities = sector
@@ -1200,7 +1411,10 @@ pub fn advance_npc_traders_and_inactive_sectors(
         .iter()
         .copied()
         .filter(|npc| {
-            world.get::<NpcTrader>(*npc).is_some() && world.get::<EscapePodEjected>(*npc).is_none()
+            world.get::<NpcTrader>(*npc).is_some()
+                && !crate::commands_fleet::under_orders(world, *npc)
+                && world.get::<EscapePodEjected>(*npc).is_none()
+                && world.get::<crate::Coupling>(*npc).is_none()
         })
         .collect::<Vec<_>>();
 
@@ -1208,6 +1422,10 @@ pub fn advance_npc_traders_and_inactive_sectors(
         let Some(mut trader) = world.get::<NpcTrader>(npc).copied() else {
             continue;
         };
+        if crate::effects::drift_without_drive(world, npc, dt, bounds) {
+            continue;
+        }
+        let speed = trader.speed * crate::effects::speed_factor(world, npc);
         let mut pos = crate::position(world, npc);
         let mut vel = crate::velocity(world, npc);
         let mut heading = *world.get::<Heading>(npc).expect("heading missing");
@@ -1217,17 +1435,18 @@ pub fn advance_npc_traders_and_inactive_sectors(
                 if let Some(&station) = sector.stations.first() {
                     let station_pos = crate::position(world, station);
                     if step_trader_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
                         station_pos,
                         trader.arrival_radius,
-                        trader.speed,
+                        speed,
                         dt,
                         bounds,
                     ) {
                         let class = trader.cargo_class();
-                        let mut npc_cargo = world.get::<CargoHold>(npc).cloned().unwrap();
+                        let mut npc_cargo = cargo_aboard(world, npc).unwrap();
                         let mut station_inv =
                             world.get::<StationInventory>(station).cloned().unwrap();
                         let moved = transfer_available_cargo(
@@ -1237,9 +1456,8 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             trader.quantity,
                         );
                         if moved > 0.0 {
-                            world.entity_mut(npc).insert(npc_cargo);
+                            stow_cargo(world, npc, &npc_cargo);
                             world.entity_mut(station).insert(station_inv);
-                            recompute_ship_derived(world, npc);
                             trader.phase = NpcTradePhase::GoToOutboundGate;
                             world.resource_mut::<SimulationEvents>().items.push(
                                 SimulationEvent::NpcTrade {
@@ -1262,12 +1480,13 @@ pub fn advance_npc_traders_and_inactive_sectors(
                     .find(|g| g.target_sector == trader.sell_sector)
                 {
                     if step_trader_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
                         gate_spec.position,
                         GATE_TRIGGER_RADIUS,
-                        trader.speed,
+                        speed,
                         dt,
                         bounds,
                     ) {
@@ -1286,17 +1505,18 @@ pub fn advance_npc_traders_and_inactive_sectors(
                 if let Some(&station) = sector.stations.first() {
                     let station_pos = crate::position(world, station);
                     if step_trader_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
                         station_pos,
                         trader.arrival_radius,
-                        trader.speed,
+                        speed,
                         dt,
                         bounds,
                     ) {
                         let class = trader.cargo_class();
-                        let mut npc_cargo = world.get::<CargoHold>(npc).cloned().unwrap();
+                        let mut npc_cargo = cargo_aboard(world, npc).unwrap();
                         let mut station_inv =
                             world.get::<StationInventory>(station).cloned().unwrap();
                         let held = npc_cargo.quantity(class);
@@ -1307,9 +1527,8 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             held,
                         );
                         if moved > 0.0 {
-                            world.entity_mut(npc).insert(npc_cargo);
+                            stow_cargo(world, npc, &npc_cargo);
                             world.entity_mut(station).insert(station_inv);
-                            recompute_ship_derived(world, npc);
                             world.resource_mut::<SimulationEvents>().items.push(
                                 SimulationEvent::NpcTrade {
                                     npc,
@@ -1332,12 +1551,13 @@ pub fn advance_npc_traders_and_inactive_sectors(
                     .find(|g| g.target_sector == trader.home_sector)
                 {
                     if step_trader_kinematics(
+                        &stations,
                         &mut pos,
                         &mut vel,
                         &mut heading,
                         gate_spec.position,
                         GATE_TRIGGER_RADIUS,
-                        trader.speed,
+                        speed,
                         dt,
                         bounds,
                     ) {
@@ -1392,7 +1612,8 @@ pub fn advance_npc_traders_and_inactive_sectors(
     );
 
     for (npc, target_sector, packed) in outbound_jumps {
-        // Despawn from active sector.
+        // Despawn from active sector, containers included.
+        crate::freight::despawn_containers_of(world, npc);
         if let Ok(entity_mut) = world.get_entity_mut(npc) {
             entity_mut.despawn();
         }
@@ -1403,14 +1624,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
         if let Some(mut registry) = world.get_resource_mut::<crate::SectorRegistry>() {
             registry.npcs.retain(|entity| *entity != npc);
         }
-        // Deposit into inactive SectorStore (initializing target sector if new).
-        world.init_resource::<SectorStore>();
-        let mut store = world.resource_mut::<SectorStore>();
-        let target_state = store
-            .sectors
-            .entry(target_sector)
-            .or_insert_with(|| create_fresh_stored_sector(target_sector, game_stock));
-        target_state.npcs.push(packed);
+        deposit_npc(world, target_sector, game_stock, packed);
         world
             .resource_mut::<SimulationEvents>()
             .items
@@ -1421,6 +1635,8 @@ pub fn advance_npc_traders_and_inactive_sectors(
     }
 
     // 2. Inactive sectors stored in SectorStore keep simulating every tick.
+    // What flies or lies there only grows older.
+    crate::ordnance::advance_stored_ordnance(world, dt);
     let active_id = sector.id;
     let inactive_ids = world
         .get_resource::<SectorStore>()
@@ -1430,6 +1646,11 @@ pub fn advance_npc_traders_and_inactive_sectors(
     let mut arriving_to_active: Vec<StoredNpc> = Vec::new();
     let mut cross_inactive_jumps: Vec<(u32, u32, StoredNpc)> = Vec::new();
     let mut trade_events: Vec<SimulationEvent> = Vec::new();
+    let mut scratch = world
+        .get_resource_or_init::<OffscreenWorld>()
+        .0
+        .take()
+        .unwrap_or_default();
 
     for sector_id in inactive_ids {
         let Some(mut stored) = world
@@ -1439,27 +1660,36 @@ pub fn advance_npc_traders_and_inactive_sectors(
         else {
             continue;
         };
+        // Its own bounds, as it gets them when loaded, not those of the
+        // loaded sector.
+        let resident_bounds = bounds;
+        let bounds = crate::installation::sector_bounds_of(world, sector_id);
         stored.tick += 1;
 
         // Advance station energy & modules (production/repair) off-screen.
         for station in &mut stored.stations {
-            let mut temp = World::new();
-            let station_entity = spawn_stored_station(&mut temp, station.clone());
-            advance_station_energy(&mut temp, station_entity, dt);
-            advance_station_modules(&mut temp, station_entity, dt);
-            if let Some(updated) = pack_station(&temp, station_entity) {
-                *station = updated;
-            }
+            advance_stored_station(&mut scratch, station, dt);
         }
 
         // Advance NPCs & NPC traders off-screen.
         let mut remaining_npcs = Vec::with_capacity(stored.npcs.len());
-        for mut npc in stored.npcs.drain(..) {
+        let mut departed = Vec::new();
+        for (place, mut npc) in stored.npcs.drain(..).enumerate() {
+            // Ships under orders are flown by `commands_fleet`.
+            if npc
+                .fleet
+                .as_deref()
+                .is_some_and(crate::ShipOrders::controls)
+            {
+                remaining_npcs.push(npc);
+                continue;
+            }
             if let Some(mut trader) = npc.trader {
                 let outcome = match trader.phase {
                     NpcTradePhase::GoToBuyStation if sector_id == trader.home_sector => {
                         if let Some(station) = stored.stations.first_mut()
                             && step_trader_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1471,12 +1701,14 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             )
                         {
                             let class = trader.cargo_class();
+                            let mut aboard = npc.cargo_aboard();
                             let moved = transfer_available_cargo(
                                 &mut station.inventory.cargo,
-                                &mut npc.cargo,
+                                &mut aboard,
                                 class,
                                 trader.quantity,
                             );
+                            npc.stow_cargo(&aboard);
                             if moved > 0.0 {
                                 trader.phase = NpcTradePhase::GoToOutboundGate;
                                 trade_events.push(SimulationEvent::NpcTrade {
@@ -1496,6 +1728,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             .iter()
                             .find(|g| g.target_sector == trader.sell_sector)
                             && step_trader_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1517,6 +1750,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                     NpcTradePhase::GoToSellStation if sector_id == trader.sell_sector => {
                         if let Some(station) = stored.stations.first_mut()
                             && step_trader_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1528,13 +1762,15 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             )
                         {
                             let class = trader.cargo_class();
-                            let held = npc.cargo.quantity(class);
+                            let mut aboard = npc.cargo_aboard();
+                            let held = aboard.quantity(class);
                             let moved = transfer_available_cargo(
-                                &mut npc.cargo,
+                                &mut aboard,
                                 &mut station.inventory.cargo,
                                 class,
                                 held,
                             );
+                            npc.stow_cargo(&aboard);
                             if moved > 0.0 {
                                 trade_events.push(SimulationEvent::NpcTrade {
                                     npc: Entity::PLACEHOLDER,
@@ -1554,6 +1790,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             .iter()
                             .find(|g| g.target_sector == trader.home_sector)
                             && step_trader_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1591,6 +1828,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         from: sector_id,
                         to: target_sector,
                     });
+                    departed.push(place);
                     if target_sector == active_id {
                         arriving_to_active.push(npc);
                     } else {
@@ -1598,6 +1836,10 @@ pub fn advance_npc_traders_and_inactive_sectors(
                     }
                     continue;
                 }
+            } else if npc.miner.is_some()
+                && let Some(rate) = crate::gas_scoop_rate(npc.state.class.id)
+            {
+                crate::gas::step_stored_collector(world, sector_id, &mut npc, rate, dt);
             } else if let Some(mut miner) = npc.miner {
                 let outcome = match miner.phase {
                     MiningPhase::GoToAsteroid if sector_id == miner.home_sector => {
@@ -1605,8 +1847,8 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             stored.asteroids.iter().find(|a| a.id == miner.asteroid_id)
                         {
                             if ast.ore_remaining <= 0.0 {
-                                if npc.cargo.quantity(&ORE_CARGO) > 0.0 {
-                                    miner.phase = MiningPhase::GoToOutboundGate;
+                                if npc.cargo_aboard().quantity(&ORE_CARGO) > 0.0 {
+                                    miner.phase = miner.unload_phase();
                                 }
                             } else {
                                 let standoff = mining_standoff_position(
@@ -1615,6 +1857,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                                     miner.standoff_distance,
                                 );
                                 if step_miner_kinematics(
+                                    &[],
                                     &mut npc.position,
                                     &mut npc.velocity,
                                     &mut npc.heading,
@@ -1639,32 +1882,40 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             .find(|a| a.id == miner.asteroid_id)
                         {
                             npc.heading = heading_along(ast.position - npc.position);
-                            let (_, added) = step_mining_extraction(
-                                &mut miner,
-                                npc.state.class,
-                                &mut npc.modules,
-                                &mut npc.cargo,
-                                &[],
-                                npc.position,
-                                npc.heading,
-                                ast.position,
-                                ast.radius,
-                                &mut ast.ore_remaining,
-                                dt,
-                            );
-                            if added > 0.0 {
-                                trade_events.push(SimulationEvent::OreMined {
-                                    miner: Entity::PLACEHOLDER,
-                                    asteroid_id: miner.asteroid_id,
-                                    sector: sector_id,
-                                    quantity: added,
-                                });
+                            let mut aboard = npc.cargo_aboard();
+                            let wanted = miner
+                                .deliver
+                                .map(|kind| ore_wanted(world, sector_id, kind) as f32);
+                            let enough = |held: f32| wanted.is_some_and(|wanted| held >= wanted);
+                            if !enough(aboard.quantity(&ORE_CARGO)) {
+                                let (_, added) = step_mining_extraction(
+                                    &mut miner,
+                                    npc.state.class,
+                                    &mut npc.modules,
+                                    &mut aboard,
+                                    &[],
+                                    npc.position,
+                                    npc.heading,
+                                    ast.position,
+                                    ast.radius,
+                                    &mut ast.ore_remaining,
+                                    dt,
+                                );
+                                npc.stow_cargo(&aboard);
+                                if added > 0.0 {
+                                    trade_events.push(SimulationEvent::OreMined {
+                                        miner: Entity::PLACEHOLDER,
+                                        asteroid_id: miner.asteroid_id,
+                                        sector: sector_id,
+                                        quantity: added,
+                                    });
+                                }
                             }
-                            let held = npc.cargo.quantity(&ORE_CARGO);
-                            if miner_cargo_almost_full(&npc.cargo, miner.full_threshold)
-                                || (ast.ore_remaining <= 0.0 && held > 0.0)
+                            let held = aboard.quantity(&ORE_CARGO);
+                            if miner_cargo_almost_full(&aboard, miner.full_threshold)
+                                || (held > 0.0 && (ast.ore_remaining <= 0.0 || enough(held)))
                             {
-                                miner.phase = MiningPhase::GoToOutboundGate;
+                                miner.phase = miner.unload_phase();
                             }
                         }
                         MinerStepOutcome::Stay
@@ -1674,6 +1925,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             .iter()
                             .find(|g| g.target_sector == miner.sell_sector)
                             && step_miner_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1692,26 +1944,50 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             MinerStepOutcome::Stay
                         }
                     }
+                    MiningPhase::GoToSellStation
+                        if miner.deliver.is_some() && sector_id == miner.home_sector =>
+                    {
+                        let mut aboard = npc.cargo_aboard();
+                        let speed = miner.speed;
+                        step_delivery(
+                            world,
+                            sector_id,
+                            &[],
+                            &mut miner,
+                            &mut npc.position,
+                            &mut npc.velocity,
+                            &mut npc.heading,
+                            &mut aboard,
+                            speed,
+                            dt,
+                            bounds,
+                        );
+                        npc.stow_cargo(&aboard);
+                        MinerStepOutcome::Stay
+                    }
                     MiningPhase::GoToSellStation if sector_id == miner.sell_sector => {
                         if let Some(station) = stored.stations.first_mut()
                             && step_miner_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
-                                station.position,
+                                prototype_control_point(station.position),
                                 miner.arrival_radius,
                                 miner.speed,
                                 dt,
                                 bounds,
                             )
                         {
-                            let held = npc.cargo.quantity(&ORE_CARGO);
+                            let mut aboard = npc.cargo_aboard();
+                            let held = aboard.quantity(&ORE_CARGO);
                             let moved = transfer_available_cargo(
-                                &mut npc.cargo,
+                                &mut aboard,
                                 &mut station.inventory.cargo,
                                 &ORE_CARGO,
                                 held,
                             );
+                            npc.stow_cargo(&aboard);
                             if moved > 0.0 {
                                 trade_events.push(SimulationEvent::NpcTrade {
                                     npc: Entity::PLACEHOLDER,
@@ -1731,6 +2007,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             .iter()
                             .find(|g| g.target_sector == miner.home_sector)
                             && step_miner_kinematics(
+                                &[],
                                 &mut npc.position,
                                 &mut npc.velocity,
                                 &mut npc.heading,
@@ -1768,6 +2045,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         from: sector_id,
                         to: target_sector,
                     });
+                    departed.push(place);
                     if target_sector == active_id {
                         arriving_to_active.push(npc);
                     } else {
@@ -1795,6 +2073,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         .iter()
                         .find(|g| g.target_sector == target_sector)
                         && step_trader_kinematics(
+                            &[],
                             &mut npc.position,
                             &mut npc.velocity,
                             &mut npc.heading,
@@ -1808,7 +2087,12 @@ pub fn advance_npc_traders_and_inactive_sectors(
                         let arrival = arrival_position_for_sector(target_sector, sector_id);
                         nav.pending_jump_target = None;
                         nav.hops_until_jump = 1 + ((nav.next_u64() & 1) as u8);
-                        let next_wp = nav.next_point(bounds);
+                        let there = if target_sector == active_id {
+                            resident_bounds
+                        } else {
+                            crate::installation::sector_bounds_of(world, target_sector)
+                        };
+                        let next_wp = nav.next_point(there);
                         npc.npc.waypoints[npc.npc.target_index] = next_wp;
                         npc.position = arrival;
                         npc.velocity = Vec3::ZERO;
@@ -1818,6 +2102,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                             from: sector_id,
                             to: target_sector,
                         });
+                        departed.push(place);
                         if target_sector == active_id {
                             arriving_to_active.push(npc);
                         } else {
@@ -1828,6 +2113,7 @@ pub fn advance_npc_traders_and_inactive_sectors(
                 } else {
                     let target = npc.npc.waypoints[npc.npc.target_index];
                     if step_trader_kinematics(
+                        &[],
                         &mut npc.position,
                         &mut npc.velocity,
                         &mut npc.heading,
@@ -1861,21 +2147,17 @@ pub fn advance_npc_traders_and_inactive_sectors(
             remaining_npcs.push(npc);
         }
         stored.npcs = remaining_npcs;
+        crate::ordnance::forget_stored_npcs(world, sector_id, &departed);
 
         world
             .resource_mut::<SectorStore>()
             .sectors
             .insert(sector_id, stored);
     }
+    world.resource_mut::<OffscreenWorld>().0 = Some(scratch);
 
     for (_, target_sector, npc) in cross_inactive_jumps {
-        world
-            .resource_mut::<SectorStore>()
-            .sectors
-            .entry(target_sector)
-            .or_insert_with(|| create_fresh_stored_sector(target_sector, game_stock))
-            .npcs
-            .push(npc);
+        deposit_npc(world, target_sector, game_stock, npc);
     }
 
     for npc in arriving_to_active {
@@ -1910,6 +2192,16 @@ pub fn apply_game_stock(world: &mut World, station: Entity) {
         .add(&crate::ALLOY_CARGO, 4.0)
         .expect("initial alloy fits finite station capacity");
     world.entity_mut(station).insert(inventory);
+}
+
+/// Where the prototype stations and the gates of a sector stand; no station is
+/// built there.
+pub(crate) fn fixed_places(id: u32) -> Vec<Vec3> {
+    station_specs(id)
+        .iter()
+        .map(|spec| spec.position)
+        .chain(gate_specs(id).iter().map(|spec| spec.position))
+        .collect()
 }
 
 fn station_specs(id: u32) -> &'static [StationSpec] {
@@ -1957,7 +2249,9 @@ fn step_roamers_for_jump(
         .iter()
         .copied()
         .filter_map(|npc| {
-            if world.get::<EscapePodEjected>(npc).is_some() {
+            if world.get::<EscapePodEjected>(npc).is_some()
+                || crate::commands_fleet::under_orders(world, npc)
+            {
                 return None;
             }
             let nav = world.get::<crate::NpcRandomNav>(npc).copied()?;
@@ -1966,6 +2260,7 @@ fn step_roamers_for_jump(
         })
         .collect::<Vec<_>>();
 
+    let stations = stations_in(world, sector.id);
     for (npc, mut nav, target_sector) in roamers {
         let Some(gate_spec) = gate_specs(sector.id)
             .iter()
@@ -1976,7 +2271,12 @@ fn step_roamers_for_jump(
         let mut pos = crate::position(world, npc);
         let mut vel = crate::velocity(world, npc);
         let mut heading = *world.get::<Heading>(npc).expect("heading missing");
+        if crate::effects::drift_without_drive(world, npc, dt, bounds) {
+            continue;
+        }
+        let speed = speed * crate::effects::speed_factor(world, npc);
         let reached = step_trader_kinematics(
+            &stations,
             &mut pos,
             &mut vel,
             &mut heading,
@@ -1997,7 +2297,8 @@ fn step_roamers_for_jump(
             let arrival = arrival_position_for_sector(target_sector, sector.id);
             nav.pending_jump_target = None;
             nav.hops_until_jump = 1 + ((nav.next_u64() & 1) as u8);
-            packed.npc.waypoints[packed.npc.target_index] = nav.next_point(bounds);
+            let there = crate::installation::sector_bounds_of(world, target_sector);
+            packed.npc.waypoints[packed.npc.target_index] = nav.next_point(there);
             packed.random_nav = Some(nav);
             packed.position = arrival;
             packed.velocity = Vec3::ZERO;
@@ -2043,4 +2344,46 @@ fn spawn_sector_npc(world: &mut World, spec: &NpcSpec) -> Entity {
     initialize_ship_runtime(world, entity, &STANDARD_SHIP_CLASS);
     register_npc_entity(world, entity);
     entity
+}
+
+/// The gate in `sector` that leads to `target`.
+pub(crate) fn gate_position(sector: u32, target: u32) -> Option<Vec3> {
+    gate_specs(sector)
+        .iter()
+        .find(|gate| gate.target_sector == target)
+        .map(|gate| gate.position)
+}
+
+/// Where the prototype stations of a sector stand.
+pub(crate) fn station_positions(sector: u32) -> Vec<Vec3> {
+    station_specs(sector)
+        .iter()
+        .map(|spec| spec.position)
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The reused scratch world must give what a new world per station gave.
+    #[test]
+    fn a_reused_world_advances_stations_like_a_new_one() {
+        let start: Vec<StoredStation> = [HOME_SECTOR, BLUE_SECTOR, AMBER_SECTOR]
+            .into_iter()
+            .flat_map(|id| create_fresh_stored_sector(id, true).stations)
+            .collect();
+        let (mut reused, mut fresh) = (start.clone(), start);
+        let mut scratch = World::new();
+        for _ in 0..600 {
+            for station in &mut reused {
+                advance_stored_station(&mut scratch, station, 1.0 / 60.0);
+            }
+            for station in &mut fresh {
+                advance_stored_station(&mut World::new(), station, 1.0 / 60.0);
+            }
+        }
+        assert_eq!(reused, fresh);
+        assert!(scratch.resource::<SectorRegistry>().stations.is_empty());
+    }
 }

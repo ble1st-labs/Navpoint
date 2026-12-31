@@ -1,6 +1,7 @@
 //! Translucent 360-degree shield bubble visualization surrounding each ship,
 //! driven strictly by simulation [`ShieldState`] and [`CombatEvent::ShieldDamaged`].
 
+use navpoint_simulation::model_of;
 use std::collections::HashMap;
 
 use bevy::prelude::*;
@@ -38,14 +39,16 @@ pub(crate) struct ShieldBubbleVisual {
 }
 
 /// Ellipsoid half-extents enclosing the rendered hull of `class_id`.
-/// Non-miner classes currently share the 28u Scout runtime model until
-/// Standard/Hauler runtime GLB loaders are wired in `models.rs`.
+/// The four older classes have fixed values, the others follow their model.
 pub(crate) fn shield_bubble_radii(class_id: ShipClassId) -> Vec3 {
-    match class_id {
-        ShipClassId::Miner => Vec3::new(26.0, 18.0, 62.0),
-        ShipClassId::Scout | ShipClassId::Standard | ShipClassId::Hauler => {
-            Vec3::new(16.0, 8.2, 18.5)
-        }
+    match (model_of(class_id), class_id) {
+        (Some(model), _) => Vec3::new(
+            model.half_beam() * 1.1 + 3.0,
+            model.max.y.max(-model.min.y) * 1.2 + 3.0,
+            model.max.z.max(-model.min.z) * 1.08 + 4.0,
+        ),
+        (None, ShipClassId::Miner) => Vec3::new(26.0, 18.0, 62.0),
+        (None, _) => Vec3::new(16.0, 8.2, 18.5),
     }
 }
 

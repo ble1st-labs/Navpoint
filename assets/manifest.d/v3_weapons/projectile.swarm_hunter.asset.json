@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.swarm_hunter",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.swarm_hunter.blend",
+    "sha256": "bc46fe0be0fb8c66a9a5d87f9dded567e4a81d91186684a2396748c90ace8caf"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:swarm_hunter"
+  ],
+  "ammunition": "swarm_hunter",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 116,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.31,
+          -0.31,
+          -0.675
+        ],
+        "max": [
+          0.31,
+          0.31,
+          0.735
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 96,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.31,
+          -0.31,
+          -0.675
+        ],
+        "max": [
+          0.31,
+          0.31,
+          0.735
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 74,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.31,
+          -0.31,
+          -0.675
+        ],
+        "max": [
+          0.31,
+          0.31,
+          0.735
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.swarm_hunter.lod0.glb",
+      "bytes": 20568,
+      "sha256": "0b7467c993282cc9fa1cdf1a60e9aeb574ebf5bb73d8ec3522135b0bb4db3e73"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.swarm_hunter.lod1.glb",
+      "bytes": 18232,
+      "sha256": "8ae8d827225f2e6ba036bae7e8900511eb280a41d1b5357477252578aa41cdf1"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.swarm_hunter.lod2.glb",
+      "bytes": 15688,
+      "sha256": "44430f9908572ed8327edfb041a83723e88f7483850fab216af86f136ccf8855"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.swarm_hunter_collision.glb",
+      "bytes": 1584,
+      "sha256": "79a5e8274914c8808d9f0d8e5c20bac0dfc6ab713c95efcd954f255e73dd4fcd"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.swarm.png",
+      "sha256": "8998fd6d88f80a99c042ec6ec97f60e30e4713fc264f52240dfd5c475ef3ce77",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

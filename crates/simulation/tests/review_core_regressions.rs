@@ -39,6 +39,8 @@ static COOLDOWN_WEAPON: WeaponDefinition = WeaponDefinition {
     rotating: false,
     charge_energy: 0.0,
     shot_energy: 0.0,
+    range: 100.0,
+    ..WeaponDefinition::PLAIN
 };
 
 static COOLDOWN_HARDPOINTS: &[HardpointDefinition] = &[HardpointDefinition {
@@ -195,6 +197,8 @@ fn setup_timing_turret() -> (World, TestSector, Entity) {
     let (mut world, sector) = test_sector();
     let player = sector.player;
     initialize_ship_runtime(&mut world, player, &TIMING_CLASS);
+    // The turret takes the selected neutral target only in this mode.
+    assert!(set_turret_mode(&mut world, player, TurretMode::MyTarget));
     let mut inventory = ModuleInventory::empty(&TIMING_CLASS);
     inventory
         .mount(
@@ -533,6 +537,7 @@ fn active_ship_defense_has_one_charge_only_request_policy() {
     let (mut world, sector) = test_sector();
     let player = sector.player;
     initialize_ship_runtime(&mut world, player, &HAULER_SHIP_CLASS);
+    assert!(set_turret_mode(&mut world, player, TurretMode::MyTarget));
     let mut inventory = ModuleInventory::empty(&HAULER_SHIP_CLASS);
     inventory
         .mount(
@@ -751,6 +756,7 @@ fn command_and_combat_drains_have_explicit_lossless_ownership() {
         hardpoint_index: 0,
         target,
         weapon_id: "long_run",
+        weapon: &navpoint_simulation::WeaponDefinition::PLAIN,
         damage: 1.0,
         muzzle_position: Vec3::ZERO,
         direction: Vec3::NEG_Z,
@@ -914,7 +920,7 @@ fn game_sector_seeds_stock_while_test_sector_stays_inert_and_empty() {
 #[test]
 fn out_of_arc_aim_recovers_under_budget_and_enters_eventually() {
     let arc = STANDARD_HARDPOINTS[2].firing_arc;
-    // Invalid current: depressed below the dorsal turret's deck floor (min_pitch = 0.0).
+    // Invalid current: depressed far below the dorsal turret's lower pitch limit.
     let mut aim = direction_from_local_yaw_pitch(core::f32::consts::PI, -0.8);
     assert!(!arc.contains_direction(aim));
     let desired = direction_from_local_yaw_pitch(0.0, 0.0);

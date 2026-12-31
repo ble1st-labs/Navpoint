@@ -7,11 +7,12 @@ use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
 
 use crate::{
-    Activity, BLUE_SECTOR, CargoHold, DockedTo, EscapePodEjected, HOME_SECTOR, HardpointDefinition,
-    HardpointType, Heading, MINER_SHIP_CLASS, ModuleInventory, ModuleType, NpcShip, ORE_CARGO,
-    Position, SectorBounds, ShipClassDefinition, ShipClassId, ShipState, SimulationConfig,
-    SimulationEvent, SimulationEvents, Velocity, clamp_motion, heading_along,
-    initialize_ship_runtime, muzzle_world_position, register_npc_entity,
+    Activity, BLUE_SECTOR, CargoHold, DockKind, DockedTo, EscapePodEjected, HOME_SECTOR,
+    HardpointDefinition, HardpointType, Heading, MINER_SHIP_CLASS, ModuleInventory, ModuleType,
+    NPC_HULL_RADIUS, NpcShip, ORE_CARGO, Position, SectorBounds, ShipClassDefinition, ShipClassId,
+    ShipState, SimulationConfig, SimulationEvent, SimulationEvents, StationFrame, StationHull,
+    TerminalStocks, Velocity, clamp_motion, heading_along, initialize_ship_runtime, model_of,
+    muzzle_world_position, register_npc_entity, stations_in, stock_rule, way_around,
 };
 
 /// Default asteroid radius in the start sector.
@@ -115,7 +116,9 @@ impl MiningPhase {
 
 /// Autonomous mining ship controller.  Extracts Ore using active utility
 /// mining hardpoints and jumps to `sell_sector` to sell at the blue station
-/// once cargo reaches `full_threshold` of usable Ore capacity.
+/// once cargo reaches `full_threshold` of usable Ore capacity.  With
+/// `deliver` set it stays in `home_sector` instead and supplies a station
+/// there, only as long as that one lacks Ore.
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct NpcMiner {
     pub home_sector: u32,
@@ -136,6 +139,10 @@ pub struct NpcMiner {
     pub yield_per_pulse: f32,
     /// Fractional ore accumulator retained for compatibility/partial yields.
     pub ore_buffer: f32,
+    /// The station of `home_sector` whose stock gets the Ore
+    /// ([`crate::TerminalStocks`]); `None` sells in `sell_sector`.
+    /// [`MiningPhase::GoToSellStation`] is then the way to this station.
+    pub deliver: Option<DockKind>,
 }
 
 impl NpcMiner {
@@ -154,6 +161,15 @@ impl NpcMiner {
             pulse_seconds: MINING_BEAM_PULSE_SECONDS,
             yield_per_pulse: MINING_ORE_PER_PULSE,
             ore_buffer: 0.0,
+            deliver: None,
+        }
+    }
+
+    /// The phase which takes a load away.
+    pub const fn unload_phase(&self) -> MiningPhase {
+        match self.deliver {
+            Some(_) => MiningPhase::GoToSellStation,
+            None => MiningPhase::GoToOutboundGate,
         }
     }
 }
@@ -165,6 +181,11 @@ pub const fn ship_collision_radius(class: &ShipClassDefinition) -> f32 {
         ShipClassId::Hauler => 52.0,
         ShipClassId::Standard => 14.0,
         ShipClassId::Scout => 12.0,
+        // Between half the width and half the length of the model.
+        _ => match model_of(class.id) {
+            Some(model) => (model.reach_max.x + (model.max.z - model.min.z) * 0.5) * 0.5,
+            None => 14.0,
+        },
     }
 }
 
@@ -237,6 +258,16 @@ pub fn ray_sphere_hit(origin: Vec3, direction: Vec3, center: Vec3, radius: f32) 
 
 /// Forward barrel tip offset matching `weapon.mining_beam_fixed_1.m.lod0.glb`.
 pub const MINING_LASER_MUZZLE_FORWARD: f32 = 2.6;
+
+/// The point of the asteroid's surface that faces `from`.
+pub fn asteroid_surface_point(from: Vec3, center: Vec3, radius: f32) -> Vec3 {
+    let outward = (from - center).normalize_or_zero();
+    if from.distance(center) <= radius {
+        from
+    } else {
+        center + outward * radius
+    }
+}
 
 /// Compute a Point-A-to-Point-B mining laser beam starting at the front emitter
 /// tip of the ship's utility hardpoint (`start`) and ending at the exact surface
@@ -382,6 +413,113 @@ pub fn spawn_mining_ship(world: &mut World, position: Vec3, asteroid_id: usize) 
     }
     register_npc_entity(world, entity);
     entity
+}
+
+/// Spawn a mining ship which supplies the station `station` of the home
+/// sector instead of selling.
+pub fn spawn_delivery_miner(
+    world: &mut World,
+    position: Vec3,
+    asteroid_id: usize,
+    station: DockKind,
+) -> Entity {
+    let entity = spawn_mining_ship(world, position, asteroid_id);
+    if let Some(mut miner) = world.get_mut::<NpcMiner>(entity) {
+        miner.deliver = Some(station);
+        miner.sell_sector = miner.home_sector;
+    }
+    entity
+}
+
+/// How close to its delivery place a miner hands its load over.
+pub const DELIVERY_RADIUS: f32 = 40.0;
+
+/// The standing station of `kind` in `sector`.
+pub(crate) fn delivery_station(
+    world: &mut World,
+    sector: u32,
+    kind: DockKind,
+) -> Option<StationFrame> {
+    stations_in(world, sector).into_iter().find(|station| {
+        station.kind == kind
+            && world
+                .get::<StationHull>(station.entity)
+                .is_none_or(|hull| hull.hull > 0.0)
+    })
+}
+
+/// Where a miner stops to hand its load over: in front of the freight
+/// terminal.
+pub fn delivery_place(station: &StationFrame) -> Vec3 {
+    station
+        .kind
+        .spec()
+        .terminal
+        .map_or(station.position, |terminal| {
+            station.world(terminal.at + Vec3::Z * (terminal.field.z * 0.75))
+        })
+}
+
+/// Units of Ore the station still lacks to its target; `0` without a standing
+/// station.
+pub fn ore_wanted(world: &mut World, sector: u32, kind: DockKind) -> u32 {
+    if delivery_station(world, sector, kind).is_none() {
+        return 0;
+    }
+    let target = stock_rule(kind, ORE_CARGO.id).map_or(0, |rule| rule.target);
+    let have = world
+        .get_resource::<TerminalStocks>()
+        .map_or(0, |stocks| stocks.units(sector, kind, &ORE_CARGO));
+    target.saturating_sub(have)
+}
+
+/// One step of a miner on its way to its station, in the resident sector or
+/// not.  There it books the Ore of `cargo` into the stock and turns back.
+/// `avoid` are the stations to fly around.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn step_delivery(
+    world: &mut World,
+    sector: u32,
+    avoid: &[StationFrame],
+    miner: &mut NpcMiner,
+    pos: &mut Vec3,
+    vel: &mut Vec3,
+    heading: &mut Heading,
+    cargo: &mut CargoHold,
+    speed: f32,
+    dt: f32,
+    bounds: Vec3,
+) {
+    let Some(kind) = miner.deliver else {
+        return;
+    };
+    let Some(station) = delivery_station(world, sector, kind) else {
+        *vel = Vec3::ZERO;
+        return;
+    };
+    let place = delivery_place(&station);
+    // A station may stand where the bounds have not grown to yet.
+    let bounds = bounds.max(place.abs());
+    if !step_miner_kinematics(
+        avoid,
+        pos,
+        vel,
+        heading,
+        place,
+        DELIVERY_RADIUS,
+        speed,
+        dt,
+        bounds,
+    ) {
+        return;
+    }
+    let units = cargo.quantity(&ORE_CARGO).floor();
+    if units > 0.0 && cargo.remove(&ORE_CARGO, units).is_ok() {
+        world
+            .get_resource_or_init::<TerminalStocks>()
+            .put(sector, kind, &ORE_CARGO, units as u32);
+    }
+    miner.phase = MiningPhase::GoToAsteroid;
 }
 
 /// Push a single moving sphere outside an asteroid hitbox and cancel inward
@@ -617,6 +755,7 @@ pub fn default_sector_bounds() -> Vec3 {
 /// Helper to step simple straight-line miner motion toward `target_pos`.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn step_miner_kinematics(
+    stations: &[StationFrame],
     pos: &mut Vec3,
     vel: &mut Vec3,
     heading: &mut Heading,
@@ -631,7 +770,8 @@ pub(crate) fn step_miner_kinematics(
         *vel = Vec3::ZERO;
         return true;
     }
-    let desired_velocity = to_target.normalize_or_zero() * speed;
+    let aim = way_around(stations, *pos, target_pos, NPC_HULL_RADIUS);
+    let desired_velocity = (aim - *pos).normalize_or_zero() * speed;
     let next_position = *pos + desired_velocity * dt;
     let (clamped_pos, clamped_vel) = clamp_motion(next_position, desired_velocity, bounds);
     *pos = clamped_pos;

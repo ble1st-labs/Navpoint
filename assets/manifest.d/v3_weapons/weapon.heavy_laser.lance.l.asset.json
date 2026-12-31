@@ -1,0 +1,135 @@
+{
+  "asset_id": "weapon.heavy_laser.lance.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.heavy_laser.lance.l.blend",
+    "sha256": "ec064bd512a4db5d7f4da9c7d6a3d8cc325027484513d071cec019987dca52fd"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.heavy_laser.lance.l"
+  ],
+  "family": "heavy_laser",
+  "variant": "lance",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 564,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.6046,
+          -1.18,
+          -5.9
+        ],
+        "max": [
+          1.6046,
+          1.5653,
+          3.4
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 262,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.6046,
+          -1.18,
+          -5.9
+        ],
+        "max": [
+          1.6046,
+          1.5653,
+          3.4
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 122,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.6046,
+          -1.18,
+          -5.9
+        ],
+        "max": [
+          1.6046,
+          1.5653,
+          3.4
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.lance.l.lod0.glb",
+      "bytes": 82068,
+      "sha256": "708cd0dfc63eb17153b7b6dc45b346099fe8f20d319ed8f5c7fb1ed061f85464"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.lance.l.lod1.glb",
+      "bytes": 41168,
+      "sha256": "23f8d364898bb15fecddf3a4c079e0b19b0bae51a46bc0f39ee50c73bfc2c097"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.lance.l.lod2.glb",
+      "bytes": 22404,
+      "sha256": "a5dcf38b69b50a651dcb1078c5af74dfd0d599753b56bb1ee9aed249b3efdb20"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.lance.l_collision.glb",
+      "bytes": 1588,
+      "sha256": "61de00aa3a471207c14c552ebbea16b4c977924483978722adbe0c9bd460c685"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.heavy_laser.l.png",
+      "sha256": "150a0cc586bc37842fccba1ec075072fe9d713f810215aa2208430973c065023",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "fixed",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.heavy_laser.lance.l_0",
+      "position": [
+        0.0,
+        0.0,
+        -5.89
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

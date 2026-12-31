@@ -1,0 +1,122 @@
+{
+  "asset_id": "station.electronics",
+  "category": "station",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/stations/station.electronics.blend",
+    "sha256": "1d04abadee31ff15dabf1ccc1d9984fdb309b0c0103a0cb031eb8e55bbe6c7c2"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 6672,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -316.92999267578125,
+          -87.16999816894531,
+          -109.5199966430664
+        ],
+        "max": [
+          316.92999267578125,
+          46.75,
+          106.0199966430664
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 4912,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -316.92999267578125,
+          -87.16999816894531,
+          -109.5199966430664
+        ],
+        "max": [
+          316.92999267578125,
+          46.75,
+          106.0199966430664
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 1692,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -316.9599914550781,
+          -87.19999694824219,
+          -109.5199966430664
+        ],
+        "max": [
+          316.9599914550781,
+          44.2586555480957,
+          106.0
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/stations/station.electronics.lod0.glb",
+      "bytes": 907984,
+      "sha256": "ed4fd0328aedde421118eafa7da339a96da43a26b40e29b7cc95a81d59dddd8d"
+    },
+    {
+      "path": "assets/runtime/stations/station.electronics.lod1.glb",
+      "bytes": 674056,
+      "sha256": "fcea00b731e7f24ed20f281ae8dd3d59032c93bbc56e4c19e4e6115427685999"
+    },
+    {
+      "path": "assets/runtime/stations/station.electronics.lod2.glb",
+      "bytes": 231352,
+      "sha256": "feb07972fbced34228ef3db7f7dd964920254d8277e9dcc4f826eb07eda63700"
+    },
+    {
+      "path": "assets/runtime/stations/station.electronics_collision.glb",
+      "bytes": 86688,
+      "sha256": "5f88641fbe03d8bfe0ceb89b7ea2c1667df8a1f79e8d73da7e76f9b282cb5cd3"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/stations/station.electronics.chase.png",
+      "sha256": "a4a17c672ab64de0df1e644f67634d7ed339fc3fa513dda977fb789d9103dd24"
+    },
+    {
+      "path": "assets/previews/stations/station.electronics.side.png",
+      "sha256": "e8befc829a4dfe10a9db1f9f3633773d974074284848392d27f177c8167091a0"
+    },
+    {
+      "path": "assets/previews/stations/station.electronics.three_quarter.png",
+      "sha256": "9b35a31789292c7895273a041a0568d450b78ee352f27690b6b8d7a15d31da59"
+    },
+    {
+      "path": "assets/previews/stations/station.electronics.top.png",
+      "sha256": "294c9f85b53c56ee94febe40a6d644a07c30f20b923de523cd003d870dd71e1a"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

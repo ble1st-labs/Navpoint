@@ -1,0 +1,121 @@
+{
+  "asset_id": "ship.concept.39.polier",
+  "category": "ship",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/fleet_v3/ship.concept.39.polier.blend",
+    "sha256": "2f967b2771ca1ffd366a7b9b222b0ea56fda1244ad3d9bf06454da273ec54d94"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 11118,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -30.80000114440918,
+          -14.24000072479248,
+          -130.0
+        ],
+        "max": [
+          30.80000114440918,
+          22.28999900817871,
+          130.0
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 5758,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -30.80000114440918,
+          -14.24000072479248,
+          -130.0
+        ],
+        "max": [
+          30.80000114440918,
+          22.28999900817871,
+          130.0
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 2024,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -30.350000381469727,
+          -14.24000072479248,
+          -130.0
+        ],
+        "max": [
+          30.350000381469727,
+          22.28999900817871,
+          130.0
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.39.polier.lod0.glb",
+      "bytes": 1499188,
+      "sha256": "1908f93e5a11ebb8c7601b0de632deeeba2baaa4993afe20d5fdfaf8e41005a2"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.39.polier.lod1.glb",
+      "bytes": 787132,
+      "sha256": "82514df3a3916ba96c6addf7405e32fb927338c5d18dc5bf287da988c99e2b3b"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.39.polier.lod2.glb",
+      "bytes": 282216,
+      "sha256": "217f77517b5091fb0f7592c7b7b524349e9b69c5cd01155ebba79d38dfc6fb9e"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.39.polier_collision.glb",
+      "bytes": 14768,
+      "sha256": "539215bc349251cc9ddc6b4f993354d838915c0b0d68013fb1796f85a416a604"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.39.polier.three_quarter.png",
+      "sha256": "e71432fd849d9641b609a13a5439947818395a97b3739c7641ac8c2a73ab5207"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.39.polier.chase.png",
+      "sha256": "18aac1bcf9681623511f00ee0248acbf37b74897e6428ac4278fc178991685d8"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.39.polier.top.png",
+      "sha256": "c7a7119a7def87612e8ccad6f62b27d631a7202314a1c4effdaa6103db10efbb"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.39.polier.side.png",
+      "sha256": "1359eb20c0396f40edf35d62635bda4de004b73a690db78c0ebc65a74bd1271b"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

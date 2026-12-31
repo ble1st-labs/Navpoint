@@ -1,0 +1,116 @@
+{
+  "asset_id": "utility.escape_capsule.depesche",
+  "category": "utility",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/escape_capsules/utility.escape_capsule.depesche.blend",
+    "sha256": "d2ad51636fe3bb18f82e0faf7049cc0be863b0dcc2c92e523d44c5f26aabc740"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 308,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.2999999523162842,
+          -1.653846263885498,
+          -2.8000001907348633
+        ],
+        "max": [
+          1.2999999523162842,
+          1.5999999046325684,
+          2.5999999046325684
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 232,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.2999999523162842,
+          -1.653846263885498,
+          -2.8000001907348633
+        ],
+        "max": [
+          1.2999999523162842,
+          1.5999999046325684,
+          2.5999999046325684
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 128,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.2999999523162842,
+          -1.653846263885498,
+          -2.8000001907348633
+        ],
+        "max": [
+          1.2999999523162842,
+          1.5999999046325684,
+          2.5199999809265137
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.depesche.lod0.glb",
+      "bytes": 46868,
+      "sha256": "747f9df734cea0c5ada6fc459df525c7615889150df99fefb984bea62ef41be1"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.depesche.lod1.glb",
+      "bytes": 36376,
+      "sha256": "a9b14cea07f8415a04089b2c9be095d3ef6236ac7f75aadf0ef300e522e5e54e"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.depesche.lod2.glb",
+      "bytes": 22020,
+      "sha256": "b209496408f3adabb39dfa1a5517a8ddfc18b43572eded2ace2e0956fbc08d39"
+    },
+    {
+      "path": "assets/runtime/escape_capsules/utility.escape_capsule.depesche_collision.glb",
+      "bytes": 1592,
+      "sha256": "52fd8e5266e0b2f12820ba00181c613fd4af77813c97dd71d16d02c039586530"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.depesche.chase.png",
+      "sha256": "4413c10fed3b7ce04409f69b22cfb03317ef4f4a48d6499f509ecba1b38625b1"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.depesche.side.png",
+      "sha256": "4705d02a02b74ab0a87d4772355a2dd9d7a56765ad582781a665a91ae72bb85d"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.depesche.three_quarter.png",
+      "sha256": "f3b0a70d0831735ae1d674e4db18fccef4d7e0a0176a996eb4685f3a1897bcd6"
+    },
+    {
+      "path": "assets/previews/escape_capsules/utility.escape_capsule.depesche.top.png",
+      "sha256": "baa25e6b31c26f59d7ae427a97e864a5a4e7b1c8a70a1db02cc43cc33697ef3d"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

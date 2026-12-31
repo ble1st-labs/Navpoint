@@ -1,0 +1,163 @@
+{
+  "asset_id": "weapon.defense_pulse.stunner.m",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.defense_pulse.stunner.m.blend",
+    "sha256": "c3e19e3d58f36f4a12a42ee990de738fcf974873e2722331cafbfa40849d9714"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.defense_pulse.stunner.m"
+  ],
+  "family": "defense_pulse",
+  "variant": "stunner",
+  "size": "m",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 616,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.47,
+          -0.0,
+          -2.705
+        ],
+        "max": [
+          1.47,
+          2.05,
+          1.3
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 272,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.37,
+          -0.0,
+          -2.705
+        ],
+        "max": [
+          1.37,
+          2.05,
+          1.3
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 132,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.37,
+          0.0,
+          -2.705
+        ],
+        "max": [
+          1.37,
+          2.05,
+          1.17
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.defense_pulse.stunner.m.lod0.glb",
+      "bytes": 92116,
+      "sha256": "9f3a2da0e2bd83c422247fe334d54c72017d39dab30040e90d7a8c1329466575"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.defense_pulse.stunner.m.lod1.glb",
+      "bytes": 44780,
+      "sha256": "4252a0c7f5cd82d73ba5728dc1458905a80b853e4793184cad0e4a67a247a41a"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.defense_pulse.stunner.m.lod2.glb",
+      "bytes": 25372,
+      "sha256": "24173e98dda5c7acf132c2b6171ea04d555830851a5a50ba5265e5a2da77b223"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.defense_pulse.stunner.m_collision.glb",
+      "bytes": 1568,
+      "sha256": "93354aab400cb8d029d183ff48e59d4586e707e576faf4b9256296b1693cc16a"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.defense_pulse.m.png",
+      "sha256": "ff33e5d609b2cdbf06144905e41bc71fa2000fe6250b67b4f52dcf09be5bc44f",
+      "column": 3
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "turret",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        1.35,
+        -0.3
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.defense_pulse.stunner.m_0",
+      "position": [
+        0.0,
+        1.35,
+        -2.705
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

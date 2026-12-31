@@ -1,0 +1,104 @@
+{
+  "asset_id": "ship.concept.12.gassammler",
+  "category": "ship",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/fleet_v3/ship.concept.12.gassammler.blend",
+    "sha256": "8829c83ca0f0e20296b1b4acb27ee138984e402bc4bb0ddb132d0dd7b7b0f84e"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 4340,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -17.0,
+          -4.839999675750732,
+          -52.599998474121094
+        ],
+        "max": [
+          17.0,
+          13.559042930603027,
+          58.0
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 3222,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -17.0,
+          -4.839999675750732,
+          -52.599998474121094
+        ],
+        "max": [
+          17.0,
+          8.449999809265137,
+          58.0
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 1258,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -16.700000762939453,
+          -4.839999675750732,
+          -52.0
+        ],
+        "max": [
+          16.700000762939453,
+          8.430000305175781,
+          58.19999694824219
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.12.gassammler.lod0.glb",
+      "bytes": 597776,
+      "sha256": "36a985a964fc4016e6075a52e9ff3bafdfff304a0b3f6cfb9ac3caf600392c3e"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.12.gassammler.lod1.glb",
+      "bytes": 446364,
+      "sha256": "64976287db275fada128dfed6ee7b5c5d9a76e2f12d55d86db7bf08115cac386"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.12.gassammler.lod2.glb",
+      "bytes": 178208,
+      "sha256": "38acc00a7dfac28035317b4b2a7c13de51ef3c8ad5f41fb25467cae1fca83cc3"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.12.gassammler_collision.glb",
+      "bytes": 4624,
+      "sha256": "96e00220fd6a6d6d86773cee29b7539e4c6174d53c48214028e11d4954278d58"
+    }
+  ],
+  "previews": [],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

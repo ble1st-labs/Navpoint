@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.torpedo_siege",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.torpedo_siege.blend",
+    "sha256": "2a6b727f5bb38b3cdfca429be1df644e64644908fdb9d9af35c93dd95cc945f1"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:torpedo_siege"
+  ],
+  "ammunition": "torpedo_siege",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 304,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.85,
+          -0.85,
+          -3.15
+        ],
+        "max": [
+          0.85,
+          0.85,
+          2.96
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 180,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.85,
+          -0.85,
+          -3.15
+        ],
+        "max": [
+          0.85,
+          0.85,
+          2.96
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 110,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.85,
+          -0.85,
+          -3.15
+        ],
+        "max": [
+          0.85,
+          0.85,
+          2.96
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo_siege.lod0.glb",
+      "bytes": 46460,
+      "sha256": "88461f04ea21a9973c502a67551ad6fe449cee2bc485bbac5f946b7fcb775dd4"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo_siege.lod1.glb",
+      "bytes": 29816,
+      "sha256": "1ba2025ae51f268aa9ad7e334ce7edbcb321dedec9f23e1b195ea2c6253086cf"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo_siege.lod2.glb",
+      "bytes": 20660,
+      "sha256": "cad59538e102be1e9c32ea5fb70ee9b4ef7ec2094ec4f07c3669910565356272"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.torpedo_siege_collision.glb",
+      "bytes": 1588,
+      "sha256": "9319660e5ede0e3ac3935429ed17333b6ef35cfeda5341a3d77b77d020ccdbc4"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.torpedo.png",
+      "sha256": "6157a8f811c67e2d0952b09ec8fc15a6b37846f547a35a6385afe44ce2ee286d",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

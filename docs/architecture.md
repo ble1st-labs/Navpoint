@@ -15,8 +15,8 @@ Navpoint
 └── crates/game
     ├── Bevy-App und Fenster
     ├── Tastatur-, Touch-UI- und Kamera-Systeme
-    ├── 3D-Mesh- und Gizmo-Darstellung ohne externe Assets
-    ├── Startmenü, Bildschirm-Barriere und prozeduraler Modellviewer
+    ├── 3D-Darstellung aus GLB-Modellen, wenigen Code-Meshes und Gizmos
+    ├── Startmenü, Bildschirm-Barriere und Modellviewer
     ├── Logging-Capture, FPS-Diagnose und Log-Export
     └── modales Einstellungsfenster, persistente Benutzerwerte und FPS-Anzeige
 ```
@@ -46,7 +46,7 @@ SQL, SHA-256 und Datenbankclients liegen ausschließlich in `crates/persistence`
 
 `navpoint_simulation::step(world)` führt pro festem Schritt aus:
 
-1. Docking- oder Undocking-Anfrage gegen die nächste Station im vollen 3D-Radius auswerten.
+1. Kopplungen prüfen, dann die Taste `E` auswerten: zuerst eine Kopplung lösen, sonst Dock oder Station (voller 3D-Radius), sonst das nächste Schiff anfragen (`coupling.rs`). Gekoppelte oder anfliegende Schiffe führt die Kopplung, nicht die Steuerung (Phasen Anflug, Heranfahren, Brücke aus, gekoppelt, Brücke ein, Ablegen; die letzte nur mit S-Schiff, `design.md` §4.17); ein NPC-Partner hält still.
 2. Gier und Nick aktualisieren, Geschwindigkeit als nichtnegativen Skalar berechnen und die Position entlang der Schiffsnase bewegen.
 3. Bei neutralem Schub automatisch bremsen; bei negativem Schubwert stärker bremsen, jedoch niemals rückwärts beschleunigen.
 4. NPC-Aktivität anhand der 3D-Distanz zum Spieler neu bestimmen.
@@ -54,6 +54,24 @@ SQL, SHA-256 und Datenbankclients liegen ausschließlich in `crates/persistence`
 6. Sektorgrenzen auf allen drei Achsen durchsetzen und die einmalige Docking-Anfrage zurücksetzen.
 
 Die Game-App ruft dieselbe Funktion aus `FixedUpdate` auf. `Time<Fixed>` und `FIXED_DELTA_SECONDS` sind auf 60 Hz ausgelegt. Die Integrationstests rufen `step` direkt auf und benötigen deshalb weder Fenster noch GPU.
+
+## Stationswirtschaft
+
+`industry.rs` läuft nach dem Bauen in Phase 6, einmal je 60 Schritte, und nur mit der Ressource `Industry`. Die App legt sie beim Start an; die Testsektoren haben sie nicht. Teil nimmt jede stehende Station (`Installation`) mit Bestandsregel aus `economy.rs`, in allen Sektoren gleich: Es gibt keinen zweiten Pfad für Sektoren ohne den Spieler. Je Station und Sekunde: fertige Läufe einlagern, Rohstoffzufluss, Verbrauch, freie Linien starten. Güter sind ganze Einheiten in `TerminalStocks` (Sektor, Stationsart); die laufenden Aufträge je Linie stehen in `Industry`. `advance_industry_second` führt eine Sekunde direkt aus und meldet alle Buchungen.
+
+Nach der Produktion derselben Sekunde führt `orders.rs` das Auftragsbrett (`OrderBook`, `docs/trade-concept.md` §5.8). `haulers.rs` bewegt die Frachter (`Haulers`) einmal je Schritt, direkt nach dem Leeren der `TractorHolds`; ohne Brett ruht beides. Frachter liegen in `SectorRegistry::npcs` statt im Inhalt des geladenen Sektors und sind außerhalb ihres Sektors `Disabled`. Ihr Weg hängt nicht von den Strahlen ab (`HaulBeams` ist nur Darstellung). Halteplatz und Zellenwege je Stationsart und Schiffsklasse findet `haul_plan.rs` beim ersten Bedarf und merkt sie sich; die Suche dauert bis zu einer halben Sekunde, deshalb rechnet die App sie beim Start in einem eigenen Thread vor (`prepare_haul_plans`).
+
+`player_orders.rs` führt einmal je Sekunde, direkt nach dem Brett, die Aufträge des gesteuerten Schiffs ([orders.md](orders.md) §7): Container füllen und ausgeben, beim Empfänger buchen. Gespeichert ist davon nur der Auftrag selbst (`Carrier::Player` mit Frist und Containernummer). Annehmen und Zurückgeben kommen als `AcceptOrder` und `ReturnOrder` über die `CommandQueue`, eine Lieferung meldet `SimulationEvent::OrderDelivered`. In der App ist `order_panel.rs` das Brett; offen ersetzt es das Baufeld an derselben Stelle.
+
+Schürfer mit `NpcMiner::deliver` fliegen statt zum Verkauf zu einer Station ihres Heimatsektors und buchen dort in den Bestand, im geladenen wie im verpackten Sektor (`mining::step_delivery`). Ein Handelszentrum lässt sich nur in Sektoren mit Planet bestellen (`ConstructionError::NotPlanetSector`).
+
+## Befehle
+
+`commands_fleet/` führt die Befehle der NPCs und der eigenen geparkten Schiffe ([orders.md](orders.md)) einmal je Schritt, direkt nach den Händlern, Schürfern und den nicht geladenen Sektoren. Der Zustand hängt als `ShipOrders` am Schiff (in einem verpackten Sektor als `StoredNpc::fleet`) und nennt Ziele über Schiffsnummern (`FleetCounter`) und `StationRef`, nie über Entitäten. Geladene und verpackte Sektoren rechnen mit demselben Flug; Waffen, Treffer und die Leitführung der Docks gibt es nur im geladenen. Was die Befehle fliegen, überspringen Pilot, Patrouille, Händler und Schürfer. Frachter nehmen keine Befehle an. `commands_fleet/economy.rs` führt Frachtfahrt, Handel, Schürfen und Gas; Frachtfahrten nutzen die Rechnung aus `haulers.rs`, ihre Strahlen setzt `advance_exchanges` direkt nach den Frachtern. `traffic_control.rs` vergibt Anflugpunkt, Liege- und Halteplätze, `combat_orders.rs` Haltungen, Reaktionen und Feuer. Befehle kommen über `SimulationCommand::Fleet`; die App hat dafür noch keine Bedienung.
+
+## Nicht geladene Sektoren
+
+Jeder verpackte Sektor rechnet mit seinen eigenen Grenzen, so wie er sie beim Laden bekommt (`installation::sector_bounds_of`: Grundmaß, vergrößert um seine Stationen), nie mit denen des geladenen. NPC-Kapseln werden beim Sektorwechsel nicht verpackt und fliegen deshalb nirgends weiter; die Kapsel des Spielers geht mit ihm.
 
 ## Darstellung und Eingabe
 
@@ -65,7 +83,7 @@ Tastatureingaben, der Touch-Schieberegler, der virtuelle Joystick für Gier und 
 
 Die feste Simulation läuft ausschließlich mit `screens::in_sector`; `step_simulation` besitzt zusätzlich eine defensive Screen- und Sektor-Prüfung. Bildschirmwechsel neutralisieren Flug-, Docking-, Pointer- und Waffen-Arming-Eingaben. Legitime FIFO-Kommandos, Ergebnisse und Ereignisse werden nicht pauschal gelöscht. Angehängte Disarm-Kommandos laufen vor der nächsten Waffenberechnung; ein Regressionstest bestätigt erhaltene Kommando-Reihenfolge ohne Schuss bei der Rückkehr in den Sektor.
 
-Der Viewer umkreist den fixierten Zielpunkt `Vec3::ZERO`. Bildschirmrand-Buttons wechseln deterministisch mit Wrap zwischen den 61 Katalogeinträgen. Maus-/Touch-Drag und WASD/Pfeiltasten steuern den Orbit; Pinch, +/- Buttons und Tastatur +/- skalieren den Abstand. Yaw und Pitch bleiben beim Modellwechsel erhalten, der Abstand wird aus der neuen Geometrie abgeleitet. Schiffsbasismodelle zeigen Hardpoint-Marker ohne Waffen, Waffenmodelle bleiben separate Hierarchien mit Mount- und Muzzle-Frames. `Concept` ist sichtbar von `Implemented` unterschieden und erzeugt keine Simulationsregeln oder Modulfreigaben. Für die Standardschrift werden ausschließlich die angezeigten Viewer-Texte zu ASCII transliteriert; Katalog-IDs und Dokumentnamen bleiben kanonisch.
+Der Viewer umkreist den fixierten Zielpunkt `Vec3::ZERO`. Bildschirmrand-Buttons wechseln deterministisch mit Wrap zwischen den Katalogeinträgen mit GLB und den Modellen ohne Katalogeintrag. Maus-/Touch-Drag und WASD/Pfeiltasten steuern den Orbit; Pinch, +/- Buttons und Tastatur +/- skalieren den Abstand. Yaw und Pitch bleiben beim Modellwechsel erhalten, der Abstand wird aus den Modellmaßen abgeleitet. Schiffe tragen ihre Türme an den Sockeln, Waffenmodelle bleiben separate Hierarchien mit Mount- und Muzzle-Frames. Waffen und Geschosse sind nach Art und Familie gruppiert; `<<`/`>>` und `Bild auf`/`Bild ab` springen zwischen den Gruppen. `Concept` ist sichtbar von `Implemented` unterschieden und erzeugt keine Simulationsregeln oder Modulfreigaben. Für die Standardschrift werden ausschließlich die angezeigten Viewer-Texte zu ASCII transliteriert; Katalog-IDs und Dokumentnamen bleiben kanonisch.
 
 ## Logging und Export
 
@@ -81,9 +99,13 @@ Die Simulations-Crate ist seit M2 in fachliche Module getrennt: `definitions.rs`
 
 `SectorRegistry` hält die dynamischen Schiffs-, Stations- und NPC-Zugehörigkeiten zusammen, während `TestSector` für die bestehenden M1-Tests und die manuelle Zielreihenfolge erhalten bleibt. Die Legacy-`ControlInput`-Ressource wirkt ausschließlich auf `sector.player`; dynamische Schiffe verwenden ihre eigene `ShipControlInput`-Komponente für Flug, Energie, Docking und Reset. `spawn_test_sector` erzeugt einen leeren, inerten Regressionsektor; `spawn_game_sector` ergänzt für den echten Spielstart endliche Stationsbestände von 20 Ore, 8 Food und 4 Alloy.
 
-Die feste Schrittfolge ist: Docking und Pre-Station-Kommandos einschließlich explizit markierter `CargoTransferBeforeStation` → abgeleitete Masse/Kapazitäten → Cooldowns → Ziel-/Energieanforderungen und priorisierte Allokation → Flug → Zielprüfung, arc-begrenzte Rotation und stabile Salve → Stationsmodule → Standard-`CargoTransfer` nach Stationsmodulen und erneute Massenberechnung → NPC-Aktivität/-Bewegung → Reset der Eingaben pro Schiff. Waffenladung wird genau einmal über die priorisierte Energiezuweisung bezahlt. CommandResults und CombatEvents besitzen explizite Drain-APIs; die Game-Crate leert beide Streams in `Update`, ohne Einträge still zu verwerfen.
+Die feste Schrittfolge ist: Docking und Pre-Station-Kommandos einschließlich explizit markierter `CargoTransferBeforeStation` → abgeleitete Masse/Kapazitäten → Cooldowns → Ziel-/Energieanforderungen und priorisierte Allokation → Flug → Zielprüfung, arc-begrenzte Rotation von Schiffs- und Stationstürmen (`station_turrets.rs`, mit eigener Zielwahl und Ladung) und stabile Salve → Stationsmodule → Standard-`CargoTransfer` nach Stationsmodulen und erneute Massenberechnung → NPC-Aktivität/-Bewegung → Reset der Eingaben pro Schiff. Waffenladung wird genau einmal über die priorisierte Energiezuweisung bezahlt. CommandResults und CombatEvents besitzen explizite Drain-APIs; die Game-Crate leert beide Streams in `Update`, ohne Einträge still zu verwerfen.
 
 `game/src/hardpoint_view.rs` erzeugt Marker und Modul-Meshes aus denselben Definitionen und synchronisiert drehende Pivots ausschließlich aus `aim_direction`. `game/src/actions.rs` wandelt ausdrückliche Touch-/Tastaturaktionen in Simulationskommandos um; `game/src/hud.rs` zeigt den Simulationszustand mit 8 Hz. Arc-Gizmos haben ein festes Linienbudget. Die vorhandenen M1-Controls, persistenten Settings und der Log-Export bleiben bestehen; neues UI wird lokal skaliert, Bevys globales `UiScale` bleibt 1,0.
+
+## Mehrere eigene Schiffe
+
+Gesteuert wird immer genau ein Schiff: `TestSector.player`, als einziges mit `PlayerShip`. Weitere eigene Schiffe tragen `Moored { sector }` und stehen wie das gesteuerte in `SectorRegistry.ships` (`moorings.rs`). In fremden Sektoren sind sie samt Kindern `Disabled` und damit für alle Abfragen unsichtbar; `load_sector` und das Laden rufen dafür `sync_moorings`. Container an einem verlassenen Schiff behalten dessen Sektor. Schiffe wechselt die Simulation mit den Befehlen `TakeOverShip` und `BoardShip` und meldet `SimulationEvent::ShipChanged`; die App hebt darauf Zielwahl und Steuerstellungen auf. Die Taste `E` nimmt ein eigenes Schiff in Kopplungsreichweite vor jedem Dock ([station-design.md](station-design.md) §11.9).
 
 ## Determinismus und Grenzen
 

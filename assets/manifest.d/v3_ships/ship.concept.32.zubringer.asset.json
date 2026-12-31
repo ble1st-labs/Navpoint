@@ -1,0 +1,121 @@
+{
+  "asset_id": "ship.concept.32.zubringer",
+  "category": "ship",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/fleet_v3/ship.concept.32.zubringer.blend",
+    "sha256": "ba8aefb5ca254300632ed5df7adddf47366caba44fc744306397d194c48248d4"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 2564,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -14.0,
+          -2.440000057220459,
+          -14.74000072479248
+        ],
+        "max": [
+          14.0,
+          5.0,
+          16.5
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 1698,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -14.0,
+          -2.440000057220459,
+          -14.74000072479248
+        ],
+        "max": [
+          14.0,
+          5.0,
+          16.5
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 590,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -14.0,
+          -2.440000057220459,
+          -14.74000072479248
+        ],
+        "max": [
+          14.0,
+          4.699999809265137,
+          16.5
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer.lod0.glb",
+      "bytes": 356236,
+      "sha256": "9457c155778a5d0dafd4eaf3177bdc7fe371145f60ed5d716754555e6d39ec18"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer.lod1.glb",
+      "bytes": 237876,
+      "sha256": "c6d386575e9908d1b0d589ea955883e8f9ab3c491d342b41641e989aa92c53e6"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer.lod2.glb",
+      "bytes": 86736,
+      "sha256": "8292586db3a4ea8940a54b0400df0b437547bf071011f2875ec84bf785cc859f"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.32.zubringer_collision.glb",
+      "bytes": 3636,
+      "sha256": "90d845b692a436eb04e1f0390277471abc57ac5db9075788c829cdd6a6df1a07"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.chase.png",
+      "sha256": "70ef83d977ce826bade65182e392ed4d1821209e602a12b07698de873c70f01a"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.side.png",
+      "sha256": "9083e6452520011c83a2b619c8cd99d58d0579b4ada6446936caa92ec62a4e89"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.three_quarter.png",
+      "sha256": "4a6c4ab536ac244e98ffd3ec0b592437c79262a18acd6eb80964755d1423a16f"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.32.zubringer.top.png",
+      "sha256": "eaca73176ea55e92f63e6f3b5713ac1e1e1cd6bff6d665e232204eb6b49033e2"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

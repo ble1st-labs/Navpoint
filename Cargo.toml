@@ -28,6 +28,17 @@ bevy = { version = "0.20.1", default-features = false, features = [
 bevy_ecs = { version = "0.20.1", default-features = false, features = ["std"] }
 bevy_math = "0.20.1"
 
+# Die Simulationstests rechnen viele tausend Schritte; unoptimiert dauert ein Lauf um ein Vielfaches länger.
+# Debug-Prüfungen und -Symbole bleiben erhalten.
+[profile.dev.package.navpoint-simulation]
+opt-level = 2
+
+[profile.dev.package.bevy_ecs]
+opt-level = 2
+
+[profile.dev.package.glam]
+opt-level = 2
+
 [profile.release]
 strip = true
 

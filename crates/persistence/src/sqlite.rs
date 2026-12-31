@@ -7,12 +7,18 @@ use std::path::{Path, PathBuf};
 use bevy_ecs::prelude::{Entity, World};
 use rusqlite::Connection;
 
+use crate::build_costs::sync_build_costs;
+use crate::catalog::sync_catalog;
 use crate::content::{
     ContentManifest, SaveMetadata, initialize_content, validate_content_reference,
 };
+use crate::equipment::sync_equipment;
 use crate::ids::StableIdRegistry;
+use crate::reactors::sync_reactors;
 use crate::schema::{SCHEMA_VERSION, migrate, runtime_checksum, validate_future_tables_empty};
+use crate::ship_stats::sync_ship_stats;
 use crate::snapshot::capture_m2_snapshot;
+use crate::trade::sync_trade;
 use crate::{DatabaseRole, PersistenceError, Result};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -78,6 +84,12 @@ impl SqlitePersistence {
         migrate(&mut save, DatabaseRole::Save)?;
         migrate(&mut infrastructure, DatabaseRole::Infrastructure)?;
         let manifest = initialize_content(&mut content, &mut infrastructure)?;
+        sync_ship_stats(&mut content)?;
+        sync_build_costs(&mut content)?;
+        sync_reactors(&mut content)?;
+        sync_equipment(&mut content)?;
+        sync_catalog(&mut content)?;
+        sync_trade(&mut content)?;
         Ok(Self {
             paths,
             content,
@@ -138,7 +150,7 @@ impl SqlitePersistence {
             ));
         }
         validate_future_tables_empty(&self.save, DatabaseRole::Save)?;
-        let (snapshot, stored_checksum) = read::read_snapshot(&self.content, &self.save)?;
+        let (mut snapshot, stored_checksum) = read::read_snapshot(&self.content, &self.save)?;
         let actual_checksum = runtime_checksum(&self.save)?;
         if stored_checksum != actual_checksum {
             return Err(PersistenceError::ChecksumMismatch {
@@ -147,10 +159,24 @@ impl SqlitePersistence {
             });
         }
 
+        // The rows were checked against what the save pins; from here on it
+        // belongs to the content file that is open.
+        snapshot.metadata.content = self.manifest.content_ref();
+        snapshot.fill_missing_equipment()?;
+        snapshot.fill_missing_hardpoints()?;
         let mut candidate = World::new();
         let mut candidate_ids = StableIdRegistry::new();
         crate::restore::restore_m2_snapshot(&mut candidate, &mut candidate_ids, &snapshot)?;
-        let recaptured = capture_m2_snapshot(&candidate, &candidate_ids, &snapshot.metadata)?;
+        let mut recaptured = capture_m2_snapshot(&candidate, &candidate_ids, &snapshot.metadata)?;
+        if crate::revision::is_old(snapshot.rules_revision) {
+            // Restoring brought the save to the current values.  That state
+            // has to survive a second round, which checks it in full.
+            snapshot = recaptured;
+            candidate = World::new();
+            candidate_ids = StableIdRegistry::new();
+            crate::restore::restore_m2_snapshot(&mut candidate, &mut candidate_ids, &snapshot)?;
+            recaptured = capture_m2_snapshot(&candidate, &candidate_ids, &snapshot.metadata)?;
+        }
         if recaptured != snapshot {
             return Err(PersistenceError::RoundtripMismatch(
                 "ECS restore/recapture snapshot differs after load".to_string(),

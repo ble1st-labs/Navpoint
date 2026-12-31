@@ -16,9 +16,10 @@ use bevy::{
     ui_widgets::Button,
 };
 use navpoint_simulation::{
-    CargoHold, DockedTo, EnergyState, ModuleInventory, ModuleType, ORE_CARGO, PlayerShip,
-    ShieldState, ShipState, Station, StationHull, StationInventory, StationModuleInventory,
-    TestSector,
+    CargoHold, DockedTo, EnergyState, FreightContainer, FreightLink, Installation, ModuleInventory,
+    ModuleType, ORE_CARGO, PlayerShip, ShieldState, ShipClassId, ShipEquipment, ShipState, Station,
+    StationHull, StationInventory, StationModuleInventory, TestSector, TurretMode,
+    cargo_with_containers, class_fit, decoy_capacity, mass_per_volume, scanner_range,
 };
 
 const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
@@ -28,16 +29,17 @@ const BUTTON_PRESSED: Color = Color::srgb(0.2, 0.55, 0.65);
 const BORDER: Color = Color::srgb(0.25, 0.45, 0.6);
 const TEXT: Color = Color::srgb(0.85, 0.95, 1.0);
 const ERROR: Color = Color::srgb(1.0, 0.55, 0.4);
-const HUD_WIDTH: f32 = 480.0;
+pub(crate) const HUD_WIDTH: f32 = 480.0;
 const HUD_MAX_HEIGHT: f32 = 160.0;
-const ACTION_WIDTH: f32 = 320.0;
-const ACTION_MAX_HEIGHT: f32 = 152.0;
-const ACTION_BUTTON_WIDTH: f32 = 96.0;
+pub(crate) const ACTION_WIDTH: f32 = 320.0;
+/// Four rows of buttons while docked.
+const ACTION_MAX_HEIGHT: f32 = 200.0;
+pub(crate) const ACTION_BUTTON_WIDTH: f32 = 96.0;
 const ACTION_BUTTON_HEIGHT: f32 = 40.0;
 const PANEL_PADDING: f32 = 8.0;
-const PANEL_GAP: f32 = 5.0;
+pub(crate) const PANEL_GAP: f32 = 5.0;
 const UI_TOP: f32 = 76.0;
-const UI_MARGIN: f32 = 16.0;
+pub(crate) const UI_MARGIN: f32 = 16.0;
 const HUD_REFRESH_SECONDS: f64 = 0.125;
 
 #[derive(Component)]
@@ -74,16 +76,32 @@ pub(crate) struct HudPlugin;
 impl Plugin for HudPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<UserSettings>()
-            .add_systems(Startup, spawn_hud)
-            .add_systems(Update, sync_hud_visibility);
+            .add_systems(
+                Startup,
+                (
+                    spawn_hud,
+                    crate::armory::spawn_armory_panel,
+                    crate::build_panel::spawn_build_panel,
+                    crate::order_panel::spawn_order_panel,
+                ),
+            )
+            .add_systems(
+                Update,
+                (
+                    sync_hud_visibility,
+                    crate::armory::update_armory_panel,
+                    crate::build_panel::update_build_panel,
+                    crate::order_panel::update_order_panel,
+                ),
+            );
     }
 }
 
-fn scaled(value: f32) -> f32 {
+pub(crate) fn scaled(value: f32) -> f32 {
     value.clamp(MIN_UI_SCALE, MAX_UI_SCALE)
 }
 
-fn text(value: &str, size: f32, scale: f32, justify: Justify) -> impl Bundle {
+pub(crate) fn text(value: &str, size: f32, scale: f32, justify: Justify) -> impl Bundle {
     (
         M2ScaledText(size),
         Text::new(value),
@@ -138,7 +156,12 @@ fn action_node(scale: f32) -> Node {
     }
 }
 
-fn action_button(action: M2Action, label: &str, scale: f32, docked_only: bool) -> impl Bundle {
+pub(crate) fn action_button(
+    action: M2Action,
+    label: &str,
+    scale: f32,
+    docked_only: bool,
+) -> impl Bundle {
     (
         M2ActionButton { docked_only },
         action,
@@ -188,7 +211,7 @@ fn spawn_hud(mut commands: Commands, user: Res<UserSettings>) {
         ZIndex(5),
         children![
             action_button(M2Action::Fire, "FIRE:OFF", scale, false),
-            action_button(M2Action::ToggleTurret, "TUR:ON", scale, false),
+            action_button(M2Action::CycleTurretMode, "TUR:DEF", scale, false),
             action_button(M2Action::Target, "TARGET", scale, false),
             action_button(M2Action::Arcs, "ARCS:OFF", scale, false),
             action_button(M2Action::Eject, "EJECT X", scale, false),
@@ -275,6 +298,7 @@ type PlayerHudData = (
     &'static CargoHold,
     &'static ModuleInventory,
     Option<&'static DockedTo>,
+    Option<&'static ShipEquipment>,
 );
 type StationHudData = (
     &'static Station,
@@ -282,6 +306,29 @@ type StationHudData = (
     &'static StationInventory,
     &'static StationHull,
 );
+
+/// Scanner, decoy magazine and utility slots of the player ship.
+fn equipment_line(class: ShipClassId, equipment: &ShipEquipment) -> String {
+    let (size, fit) = class_fit(class);
+    let slots = fit
+        .hardpoint_slots
+        .iter()
+        .map(|utility| utility.name())
+        .chain(
+            equipment
+                .utility
+                .iter()
+                .map(|slot| slot.map_or("-", |utility| utility.name())),
+        )
+        .collect::<Vec<_>>()
+        .join(", ");
+    format!(
+        "\nSCAN {:.0} | DECOY {}/{} (J) | U {slots}",
+        scanner_range(size),
+        equipment.decoys,
+        decoy_capacity(fit.asset_id, size),
+    )
+}
 
 fn target_label(target: Option<Entity>, sector: &TestSector) -> String {
     let Some(target) = target else {
@@ -364,7 +411,9 @@ pub(crate) fn update_hud(
     players: Query<PlayerHudData, With<PlayerShip>>,
     other_ships: Query<(&ShipState, Option<&ShieldState>), Without<PlayerShip>>,
     stations: Query<StationHudData>,
+    installations: Query<(&Installation, &StationHull)>,
     gates: Query<&navpoint_simulation::JumpGate>,
+    containers: Query<&FreightContainer>,
     mut texts: Query<HudTextData>,
 ) {
     let now = time.elapsed_secs_f64();
@@ -375,10 +424,17 @@ pub(crate) fn update_hud(
     let Some(sector) = sector.as_deref() else {
         return;
     };
-    let Ok((_entity, state, shield, energy, cargo, inventory, docked)) = players.get(sector.player)
+    let Ok((player, state, shield, energy, hull_cargo, inventory, docked, equipment)) =
+        players.get(sector.player)
     else {
         return;
     };
+    // The summary counts everything aboard, clamped containers included.
+    let clamped = containers
+        .iter()
+        .filter(|container| container.link == FreightLink::Mounted(player))
+        .collect::<Vec<_>>();
+    let cargo = cargo_with_containers(hull_cargo, mass_per_volume(state.class), &clamped);
 
     let first_target = inventory
         .hardpoints
@@ -389,7 +445,12 @@ pub(crate) fn update_hud(
         .iter()
         .all(|hardpoint| hardpoint.target == first_target)
     {
-        let label = target_label(first_target, sector);
+        let label = first_target
+            .and_then(|entity| installations.get(entity).ok())
+            .map_or_else(
+                || target_label(first_target, sector),
+                |(station, _)| station.kind.name().to_uppercase(),
+            );
         let hull_info = first_target.and_then(|entity| {
             if let Ok((ship, target_shield)) = other_ships.get(entity) {
                 let pct = if ship.hull_max > 0.0 {
@@ -411,7 +472,12 @@ pub(crate) fn update_hud(
                         ship.hull, ship.hull_max, pct
                     ))
                 }
-            } else if let Ok((_, _, _, st_hull)) = stations.get(entity) {
+            } else if let Some(st_hull) = stations
+                .get(entity)
+                .map(|(_, _, _, hull)| hull)
+                .ok()
+                .or_else(|| installations.get(entity).map(|(_, hull)| hull).ok())
+            {
                 let pct = if st_hull.hull_max > 0.0 {
                     (st_hull.hull / st_hull.hull_max * 100.0).clamp(0.0, 100.0)
                 } else {
@@ -494,6 +560,11 @@ pub(crate) fn update_hud(
         target,
     );
 
+    let equipment_text = equipment.map_or_else(String::new, |equipment| {
+        equipment_line(state.class.id, equipment)
+    });
+    let summary = format!("{summary}{equipment_text}");
+
     let mut hardpoint_text = String::new();
     for (index, hardpoint) in inventory.hardpoints.iter().enumerate() {
         let module = hardpoint
@@ -501,7 +572,9 @@ pub(crate) fn update_hud(
             .and_then(|id| inventory.module(id));
         let weapon = module.and_then(|module| module.definition.weapon);
         let module_name = module.map_or("EMPTY", |module| {
-            if weapon.is_some_and(|weapon| weapon.rotating) {
+            if weapon.is_some_and(|weapon| weapon.family.is_launcher()) {
+                "LAUNCH"
+            } else if weapon.is_some_and(|weapon| weapon.rotating) {
                 "TURRET"
             } else if module.definition.is_weapon() {
                 "FIXED"
@@ -511,9 +584,12 @@ pub(crate) fn update_hud(
         });
         let active = module.is_some_and(|module| module.active);
         let required_charge = weapon.map_or(0.0, |weapon| weapon.required_charge_energy());
-        let ammo_capacity = weapon.map_or(0, |weapon| weapon.ammo_capacity);
+        let ammo = weapon.filter(|weapon| weapon.uses_ammo()).map_or_else(
+            || "-".to_string(),
+            |weapon| format!("{}/{}", hardpoint.ammo, weapon.ammo_capacity),
+        );
         hardpoint_text.push_str(&format!(
-            "HP{} {} A{} E{} T{} aim({:.1},{:.1},{:.1}) ch{:.1}/{:.1} cd{:.2} ammo{}/{} tgt{}\n",
+            "HP{} {} A{} E{} T{} aim({:.1},{:.1},{:.1}) ch{:.1}/{:.1} cd{:.2} ammo{} tgt{}\n",
             index,
             module_name,
             u8::from(active),
@@ -525,9 +601,12 @@ pub(crate) fn update_hud(
             hardpoint.charge,
             required_charge,
             hardpoint.cooldown_remaining,
-            hardpoint.ammo,
-            ammo_capacity,
-            compact_target_label(hardpoint.target, sector),
+            ammo,
+            if hardpoint.target.is_some_and(|t| installations.contains(t)) {
+                "ST".to_string()
+            } else {
+                compact_target_label(hardpoint.target, sector)
+            },
         ));
     }
 
@@ -549,7 +628,7 @@ pub(crate) fn update_hud(
                         .repair
                         .target
                         .and_then(|target| {
-                            let (_, state, _, _, _, inventory, _) =
+                            let (_, state, _, _, _, inventory, _, _) =
                                 players.get(target.ship).ok()?;
                             if let Some(instance_id) = target.target_module {
                                 inventory.module(instance_id).map(|module| {
@@ -638,8 +717,10 @@ pub(crate) fn update_action_labels(
     arcs: Option<Res<ArcViewSettings>>,
     weapons: Option<Res<WeaponControlState>>,
     targets: Option<Res<TargetControlState>>,
+    modes: Query<&TurretMode>,
     players: Query<(Entity, &ModuleInventory, Option<&DockedTo>), With<PlayerShip>>,
     stations: Query<&StationModuleInventory>,
+    installations: Query<&Installation>,
     mut buttons: Query<(&M2Action, &M2ActionButton, &Children, &mut Node)>,
     mut texts: Query<&mut Text>,
     screen: Option<Res<AppScreen>>,
@@ -666,6 +747,10 @@ pub(crate) fn update_action_labels(
         .and_then(|(_, _, docked)| docked)
         .map(|docked| docked.station);
     let inventory = player_data.map(|(_, inventory, _)| inventory);
+    let player_mode = player
+        .and_then(|player| modes.get(player).ok())
+        .copied()
+        .unwrap_or_default();
     let station_modules = docked_station.and_then(|station| stations.get(station).ok());
 
     for (action, button, children, mut node) in &mut buttons {
@@ -684,13 +769,11 @@ pub(crate) fn update_action_labels(
                 "FIRE:OFF"
             }
             .to_string(),
-            M2Action::ToggleTurret => if weapons
-                .as_ref()
-                .is_none_or(|weapons| weapons.turret_enabled)
-            {
-                "TUR:ON"
-            } else {
-                "TUR:OFF"
+            M2Action::CycleTurretMode => match player_mode {
+                TurretMode::Defend => "TUR:DEF",
+                TurretMode::MyTarget => "TUR:ZIEL",
+                TurretMode::FireAtWill => "TUR:FREI",
+                TurretMode::Off => "TUR:AUS",
             }
             .to_string(),
             M2Action::Target => targets
@@ -699,7 +782,13 @@ pub(crate) fn update_action_labels(
                 .map(|target| {
                     sector.map_or_else(
                         || format!("TGT {}", target.to_bits()),
-                        |sector| format!("TGT {}", target_label(Some(target), sector)),
+                        |sector| {
+                            let label = installations.get(target).map_or_else(
+                                |_| target_label(Some(target), sector),
+                                |station| station.kind.name().to_uppercase(),
+                            );
+                            format!("TGT {label}")
+                        },
                     )
                 })
                 .unwrap_or_else(|| "TARGET".to_string()),
@@ -749,6 +838,21 @@ pub(crate) fn update_action_labels(
                 .to_string()
             }
             M2Action::Disarm => "DISARM".to_string(),
+            M2Action::ArmoryMount => "FASSUNG 1".to_string(),
+            M2Action::ArmoryWeapon => "WAFFE 2".to_string(),
+            M2Action::ArmoryVariant => "VARIANTE 3".to_string(),
+            M2Action::ArmorySize => "GR./STUFE 4".to_string(),
+            M2Action::ArmoryApply => "MONTIEREN 5".to_string(),
+            M2Action::ArmoryRemove => "ABBAUEN 6".to_string(),
+            M2Action::BuildProduct => "PRODUKT 7".to_string(),
+            M2Action::BuildOrder => "AUFTRAG 8".to_string(),
+            M2Action::BuildDeliver => "LIEFERN 9".to_string(),
+            M2Action::BuildCancel => "ABBRUCH 0".to_string(),
+            M2Action::BoardSelect => "WAHL F2".to_string(),
+            M2Action::OrderAccept => "ANNEHMEN F3".to_string(),
+            M2Action::OrderReturn => "ZURUECK F4".to_string(),
+            // The build and order panels write what these do.
+            M2Action::ShipConfirm | M2Action::BoardToggle => continue,
         };
         for child in children.iter() {
             if let Ok(mut text) = texts.get_mut(child)

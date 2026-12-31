@@ -1,5 +1,7 @@
 # Schiffs-Designvorschläge: „Used Universe" trifft „Schwere Bogenpanzer"
 
+> Die Ordner `assets/assets-old/` und `assets/oldv2/` sind gelöscht; Pfade dorthin in diesem Dokument sind Historie.
+
 - **Status:** reiner Designvorschlag (`concept`). Er ändert weder Katalogwerte noch Simulationsmechaniken und setzt keinen Asset-Status hoch.
 - **Anlass:** Die historische Review der Vorschauen (`assets/assets-old/previews/`) zeigte saubere, aber austauschbare Kantenblöcke. Zielbild ist stattdessen die Anmutung von *Star Wars* (benutzte, unsymmetrische, gewachsene Technik; klare Keil- und Röhrenformen) und *Halo* (massive Panzerplatten, stufenförmige Bug-Keile, glatte, gebogene Fremdtechnik).
 - **Rechtliche Grenze:** `design.md` Abschnitt 1.2 verbietet kopierte Schiffe, Logos und Franchise-Elemente. Die Vorschläge übernehmen nur die **Gestaltungshaltung**, keine konkreten Schiffe, Namen oder Markenmerkmale (keine Todesstern-Kugel, keine X-Flügel-Kopie, kein Pelican-Nachbau, kein Covenant-Sichelbug).

@@ -3,17 +3,35 @@
 //! The crate deliberately exposes repositories and checked snapshots, not SQL
 //! connections.  It has no per-tick writer and no multiplayer runtime.
 
+mod build_costs;
+mod catalog;
 mod codec;
+mod combat;
 mod command;
+mod construction;
 mod content;
+mod equipment;
+mod fleet_orders;
+mod flights;
+mod gas;
 mod ids;
 mod inactive;
+mod industry;
+mod installations;
+mod moorings;
+mod motion;
+mod ordnance;
 #[cfg(feature = "postgresql")]
 mod postgres;
+mod reactors;
 mod restore;
+mod revision;
 mod schema;
+mod shields;
+mod ship_stats;
 mod snapshot;
 mod sqlite;
+mod trade;
 
 pub use content::{
     CommandMetadata, ContentManifest, ContentRef, M2_CONTENT_ID, M2_CONTENT_PACKAGE_ID,

@@ -1,10 +1,12 @@
 use bevy_ecs::prelude::World;
 use navpoint_simulation::{
-    CargoTransferCommand, CargoTransferDirection, ProductionStartCommand, RepairRequestCommand,
-    ShipState, SimulationCommand, StationDefense,
+    CargoTransferCommand, CargoTransferDirection, MaterialSource, ModuleSlot,
+    ProductionStartCommand, RepairRequestCommand, ShipState, SimulationCommand, StationDefense,
+    TurretMode,
 };
 
 use crate::codec::{cargo_class, module_definition, module_slot_from_ref, recipe};
+use crate::construction::{decode_product, dock_index, dock_kind, encode_product};
 use crate::content::CommandMetadata;
 use crate::ids::StableIdRegistry;
 use crate::snapshot::{F32Bits, ModuleRef, SlotKind, SlotSnapshot};
@@ -36,6 +38,20 @@ pub(crate) enum CommandState {
     UnmountModule {
         ship_id: String,
         module: ModuleRef,
+    },
+    SwapWeapon {
+        ship_id: String,
+        definition_id: Option<String>,
+        slot: SlotSnapshot,
+    },
+    SwapReactor {
+        ship_id: String,
+        definition_id: String,
+        slot: SlotSnapshot,
+    },
+    SetTurretMode {
+        ship_id: String,
+        mode: String,
     },
     SetModuleActive {
         ship_id: String,
@@ -94,6 +110,64 @@ pub(crate) enum CommandState {
         module: ModuleRef,
         enabled: bool,
     },
+    AcceptOrder {
+        ship_id: String,
+        order: u32,
+    },
+    ReturnOrder {
+        ship_id: String,
+        order: u32,
+    },
+    HandOutContainer {
+        ship_id: String,
+        container: u32,
+    },
+    ContainerTransfer {
+        ship_id: String,
+        container: u32,
+        resource_id: String,
+        quantity: F32Bits,
+        direction: CargoTransferDirection,
+    },
+    Couple {
+        ship_id: String,
+        partner_id: String,
+    },
+    Uncouple {
+        ship_id: String,
+    },
+    /// `builder` is the index in `DockKind::ALL`, `product` as in the table of
+    /// the building sites.
+    OrderBuild {
+        ship_id: String,
+        builder: u32,
+        product: String,
+    },
+    DeliverBuildMaterial {
+        ship_id: String,
+        builder: u32,
+        slot: u32,
+        from_stock: bool,
+    },
+    CancelBuild {
+        ship_id: String,
+        builder: u32,
+        slot: u32,
+    },
+    TakeOverShip {
+        ship_id: String,
+        builder: u32,
+        slot: u32,
+    },
+    BoardShip {
+        ship_id: String,
+        partner_id: String,
+    },
+    Fleet {
+        ship_id: String,
+        action: String,
+        target_id: Option<String>,
+    },
 }
 
 impl CommandState {
@@ -109,6 +183,9 @@ impl CommandState {
             } => "cargo_transfer_before_station",
             Self::MountModule { .. } => "mount_module",
             Self::UnmountModule { .. } => "unmount_module",
+            Self::SwapWeapon { .. } => "swap_weapon",
+            Self::SwapReactor { .. } => "swap_reactor",
+            Self::SetTurretMode { .. } => "set_turret_mode",
             Self::SetModuleActive { .. } => "set_module_active",
             Self::AssignTarget { .. } => "assign_target",
             Self::SetWeaponEnabled { .. } => "set_weapon_enabled",
@@ -121,6 +198,18 @@ impl CommandState {
             Self::CancelRepair { .. } => "cancel_repair",
             Self::StartProduction { .. } => "start_production",
             Self::SetProductionEnabled { .. } => "set_production_enabled",
+            Self::HandOutContainer { .. } => "hand_out_container",
+            Self::AcceptOrder { .. } => "accept_order",
+            Self::ReturnOrder { .. } => "return_order",
+            Self::ContainerTransfer { .. } => "container_transfer",
+            Self::Couple { .. } => "couple",
+            Self::Uncouple { .. } => "uncouple",
+            Self::OrderBuild { .. } => "order_build",
+            Self::DeliverBuildMaterial { .. } => "deliver_build_material",
+            Self::CancelBuild { .. } => "cancel_build",
+            Self::TakeOverShip { .. } => "take_over_ship",
+            Self::BoardShip { .. } => "board_ship",
+            Self::Fleet { .. } => "fleet",
         }
     }
 
@@ -141,6 +230,10 @@ pub(crate) fn capture_command(
     command: SimulationCommand,
 ) -> Result<CommandState> {
     match command {
+        SimulationCommand::SetTurretMode { ship, mode } => Ok(CommandState::SetTurretMode {
+            ship_id: ids.require_entity(ship)?,
+            mode: mode.id().to_string(),
+        }),
         SimulationCommand::CargoTransfer(command) => {
             capture_cargo_command(world, ids, command, false)
         }
@@ -172,6 +265,44 @@ pub(crate) fn capture_command(
             ship_id: ids.require_entity(ship)?,
             module: ship_module(ids, ship, instance_id)?,
         }),
+        SimulationCommand::SwapWeapon {
+            ship,
+            hardpoint_index,
+            definition,
+        } => {
+            if let Some(definition) = definition
+                && !std::ptr::eq(module_definition(definition.id)?, definition)
+            {
+                return Err(PersistenceError::InvalidState(
+                    "command module content mismatch".to_string(),
+                ));
+            }
+            Ok(CommandState::SwapWeapon {
+                ship_id: ids.require_entity(ship)?,
+                definition_id: definition.map(|definition| definition.id.to_string()),
+                slot: capture_hardpoint_slot(world, ids, ship, hardpoint_index)?,
+            })
+        }
+        SimulationCommand::SwapReactor {
+            ship,
+            internal_index,
+            definition,
+        } => {
+            if !std::ptr::eq(module_definition(definition.id)?, definition) {
+                return Err(PersistenceError::InvalidState(
+                    "command module content mismatch".to_string(),
+                ));
+            }
+            let class = world
+                .get::<ShipState>(ship)
+                .ok_or_else(|| PersistenceError::MissingComponent("ShipState".to_string()))?
+                .class;
+            Ok(CommandState::SwapReactor {
+                ship_id: ids.require_entity(ship)?,
+                definition_id: definition.id.to_string(),
+                slot: SlotSnapshot::capture(class, ModuleSlot::Internal(internal_index))?,
+            })
+        }
         SimulationCommand::SetModuleActive {
             ship,
             instance_id,
@@ -282,6 +413,99 @@ pub(crate) fn capture_command(
             module: station_module(ids, station, instance_id)?,
             enabled,
         }),
+        SimulationCommand::Couple { ship, partner } => Ok(CommandState::Couple {
+            ship_id: ids.require_entity(ship)?,
+            partner_id: ids.require_entity(partner)?,
+        }),
+        SimulationCommand::OrderBuild {
+            ship,
+            builder,
+            product,
+        } => Ok(CommandState::OrderBuild {
+            ship_id: ids.require_entity(ship)?,
+            builder: dock_index(builder),
+            product: encode_product(product),
+        }),
+        SimulationCommand::DeliverBuildMaterial {
+            ship,
+            builder,
+            slot,
+            source,
+        } => Ok(CommandState::DeliverBuildMaterial {
+            ship_id: ids.require_entity(ship)?,
+            builder: dock_index(builder),
+            slot: u32::from(slot),
+            from_stock: source == MaterialSource::Stock,
+        }),
+        SimulationCommand::CancelBuild {
+            ship,
+            builder,
+            slot,
+        } => Ok(CommandState::CancelBuild {
+            ship_id: ids.require_entity(ship)?,
+            builder: dock_index(builder),
+            slot: u32::from(slot),
+        }),
+        SimulationCommand::TakeOverShip {
+            ship,
+            builder,
+            slot,
+        } => Ok(CommandState::TakeOverShip {
+            ship_id: ids.require_entity(ship)?,
+            builder: dock_index(builder),
+            slot: u32::from(slot),
+        }),
+        SimulationCommand::Fleet { ship, action } => {
+            let (action, target) = crate::fleet_orders::encode_action(action);
+            Ok(CommandState::Fleet {
+                ship_id: ids.require_entity(ship)?,
+                action,
+                target_id: target
+                    .map(|target| ids.require_entity(target))
+                    .transpose()?,
+            })
+        }
+        SimulationCommand::BoardShip { ship, partner } => Ok(CommandState::BoardShip {
+            ship_id: ids.require_entity(ship)?,
+            partner_id: ids.require_entity(partner)?,
+        }),
+        SimulationCommand::Uncouple { ship } => Ok(CommandState::Uncouple {
+            ship_id: ids.require_entity(ship)?,
+        }),
+        SimulationCommand::AcceptOrder { ship, order } => Ok(CommandState::AcceptOrder {
+            ship_id: ids.require_entity(ship)?,
+            order,
+        }),
+        SimulationCommand::ReturnOrder { ship, order } => Ok(CommandState::ReturnOrder {
+            ship_id: ids.require_entity(ship)?,
+            order,
+        }),
+        SimulationCommand::HandOutContainer { ship, container } => {
+            Ok(CommandState::HandOutContainer {
+                ship_id: ids.require_entity(ship)?,
+                container,
+            })
+        }
+        SimulationCommand::ContainerTransfer {
+            ship,
+            container,
+            class,
+            quantity,
+            direction,
+        } => {
+            if !std::ptr::eq(cargo_class(class.id)?, class) {
+                return Err(PersistenceError::InvalidState(
+                    "command cargo content mismatch".to_string(),
+                ));
+            }
+            Ok(CommandState::ContainerTransfer {
+                ship_id: ids.require_entity(ship)?,
+                container,
+                resource_id: class.id.to_string(),
+                quantity: F32Bits::new(quantity),
+                direction,
+            })
+        }
     }
 }
 
@@ -392,6 +616,106 @@ pub(crate) fn restore_command(
                 SimulationCommand::CargoTransfer(command)
             })
         }
+        CommandState::Couple {
+            ship_id,
+            partner_id,
+        } => Ok(SimulationCommand::Couple {
+            ship: entity(ids, ship_id)?,
+            partner: entity(ids, partner_id)?,
+        }),
+        CommandState::OrderBuild {
+            ship_id,
+            builder,
+            product,
+        } => Ok(SimulationCommand::OrderBuild {
+            ship: entity(ids, ship_id)?,
+            builder: dock_kind(*builder)?,
+            product: decode_product(product)?,
+        }),
+        CommandState::DeliverBuildMaterial {
+            ship_id,
+            builder,
+            slot,
+            from_stock,
+        } => Ok(SimulationCommand::DeliverBuildMaterial {
+            ship: entity(ids, ship_id)?,
+            builder: dock_kind(*builder)?,
+            slot: dock_slot(*slot)?,
+            source: if *from_stock {
+                MaterialSource::Stock
+            } else {
+                MaterialSource::Ship
+            },
+        }),
+        CommandState::CancelBuild {
+            ship_id,
+            builder,
+            slot,
+        } => Ok(SimulationCommand::CancelBuild {
+            ship: entity(ids, ship_id)?,
+            builder: dock_kind(*builder)?,
+            slot: dock_slot(*slot)?,
+        }),
+        CommandState::TakeOverShip {
+            ship_id,
+            builder,
+            slot,
+        } => Ok(SimulationCommand::TakeOverShip {
+            ship: entity(ids, ship_id)?,
+            builder: dock_kind(*builder)?,
+            slot: dock_slot(*slot)?,
+        }),
+        CommandState::BoardShip {
+            ship_id,
+            partner_id,
+        } => Ok(SimulationCommand::BoardShip {
+            ship: entity(ids, ship_id)?,
+            partner: entity(ids, partner_id)?,
+        }),
+        CommandState::Fleet {
+            ship_id,
+            action,
+            target_id,
+        } => {
+            let target = target_id
+                .as_deref()
+                .map(|target| entity(ids, target))
+                .transpose()?;
+            Ok(SimulationCommand::Fleet {
+                ship: entity(ids, ship_id)?,
+                action: crate::fleet_orders::decode_action(action, target)?,
+            })
+        }
+        CommandState::Uncouple { ship_id } => Ok(SimulationCommand::Uncouple {
+            ship: entity(ids, ship_id)?,
+        }),
+        CommandState::AcceptOrder { ship_id, order } => Ok(SimulationCommand::AcceptOrder {
+            ship: entity(ids, ship_id)?,
+            order: *order,
+        }),
+        CommandState::ReturnOrder { ship_id, order } => Ok(SimulationCommand::ReturnOrder {
+            ship: entity(ids, ship_id)?,
+            order: *order,
+        }),
+        CommandState::HandOutContainer { ship_id, container } => {
+            Ok(SimulationCommand::HandOutContainer {
+                ship: entity(ids, ship_id)?,
+                container: *container,
+            })
+        }
+        CommandState::ContainerTransfer {
+            ship_id,
+            container,
+            resource_id,
+            quantity,
+            direction,
+        } => Ok(SimulationCommand::ContainerTransfer {
+            ship: entity(ids, ship_id)?,
+            container: *container,
+            class: cargo_class(resource_id)?,
+            quantity: quantity.get(),
+            direction: *direction,
+        }),
         CommandState::MountModule {
             ship_id,
             definition_id,
@@ -420,6 +744,49 @@ pub(crate) fn restore_command(
                 instance_id: ship_module_local(ids, ship, module)?,
             })
         }
+        CommandState::SwapWeapon {
+            ship_id,
+            definition_id,
+            slot,
+        } => {
+            let ship = entity(ids, ship_id)?;
+            Ok(SimulationCommand::SwapWeapon {
+                ship,
+                hardpoint_index: restore_hardpoint_slot(world, ship, slot)?,
+                definition: definition_id
+                    .as_deref()
+                    .map(module_definition)
+                    .transpose()?,
+            })
+        }
+        CommandState::SwapReactor {
+            ship_id,
+            definition_id,
+            slot,
+        } => {
+            let ship = entity(ids, ship_id)?;
+            let class = world
+                .get::<ShipState>(ship)
+                .ok_or_else(|| PersistenceError::MissingComponent("ShipState".to_string()))?
+                .class;
+            let ModuleSlot::Internal(internal_index) =
+                module_slot_from_ref(class, &slot.slot_id, slot.slot_kind.as_str(), slot.ordinal)?
+            else {
+                return Err(PersistenceError::InvalidState(
+                    "reactor command requires an internal slot".to_string(),
+                ));
+            };
+            Ok(SimulationCommand::SwapReactor {
+                ship,
+                internal_index,
+                definition: module_definition(definition_id)?,
+            })
+        }
+        CommandState::SetTurretMode { ship_id, mode } => Ok(SimulationCommand::SetTurretMode {
+            ship: entity(ids, ship_id)?,
+            mode: TurretMode::from_id(mode)
+                .ok_or_else(|| PersistenceError::UnknownContentId(mode.clone()))?,
+        }),
         CommandState::SetModuleActive {
             ship_id,
             module,
@@ -555,6 +922,10 @@ pub(crate) fn restore_command(
     }
 }
 
+fn dock_slot(slot: u32) -> Result<u8> {
+    u8::try_from(slot).map_err(|_| PersistenceError::InvalidState("command dock".to_string()))
+}
+
 fn entity(ids: &StableIdRegistry, stable_id: &str) -> Result<bevy_ecs::prelude::Entity> {
     ids.entity(stable_id)
         .ok_or_else(|| PersistenceError::MissingStableId(stable_id.to_string()))
@@ -663,6 +1034,31 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
             put_str(&mut output, ship_id);
             put_str(&mut output, definition_id);
             put_slot(&mut output, slot);
+        }
+        CommandState::SwapWeapon {
+            ship_id,
+            definition_id,
+            slot,
+        } => {
+            put_str(&mut output, "swap_weapon");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, definition_id.as_deref().unwrap_or(""));
+            put_slot(&mut output, slot);
+        }
+        CommandState::SwapReactor {
+            ship_id,
+            definition_id,
+            slot,
+        } => {
+            put_str(&mut output, "swap_reactor");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, definition_id);
+            put_slot(&mut output, slot);
+        }
+        CommandState::SetTurretMode { ship_id, mode } => {
+            put_str(&mut output, "set_turret_mode");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, mode);
         }
         CommandState::UnmountModule { ship_id, module } => {
             put_str(&mut output, "unmount_module");
@@ -776,6 +1172,107 @@ pub(crate) fn encode_command(command: &CommandState) -> Vec<u8> {
             put_str(&mut output, station_id);
             put_module(&mut output, module);
             put_bool(&mut output, *enabled);
+        }
+        CommandState::Couple {
+            ship_id,
+            partner_id,
+        } => {
+            put_str(&mut output, "couple");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, partner_id);
+        }
+        CommandState::OrderBuild {
+            ship_id,
+            builder,
+            product,
+        } => {
+            put_str(&mut output, "order_build");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *builder);
+            put_str(&mut output, product);
+        }
+        CommandState::DeliverBuildMaterial {
+            ship_id,
+            builder,
+            slot,
+            from_stock,
+        } => {
+            put_str(&mut output, "deliver_build_material");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *builder);
+            put_u32(&mut output, *slot);
+            put_bool(&mut output, *from_stock);
+        }
+        CommandState::CancelBuild {
+            ship_id,
+            builder,
+            slot,
+        } => {
+            put_str(&mut output, "cancel_build");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *builder);
+            put_u32(&mut output, *slot);
+        }
+        CommandState::TakeOverShip {
+            ship_id,
+            builder,
+            slot,
+        } => {
+            put_str(&mut output, "take_over_ship");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *builder);
+            put_u32(&mut output, *slot);
+        }
+        CommandState::BoardShip {
+            ship_id,
+            partner_id,
+        } => {
+            put_str(&mut output, "board_ship");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, partner_id);
+        }
+        CommandState::Fleet {
+            ship_id,
+            action,
+            target_id,
+        } => {
+            put_str(&mut output, "fleet");
+            put_str(&mut output, ship_id);
+            put_str(&mut output, action);
+            put_optional_str(&mut output, target_id.as_deref());
+        }
+        CommandState::Uncouple { ship_id } => {
+            put_str(&mut output, "uncouple");
+            put_str(&mut output, ship_id);
+        }
+        CommandState::AcceptOrder { ship_id, order } => {
+            put_str(&mut output, "accept_order");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *order);
+        }
+        CommandState::ReturnOrder { ship_id, order } => {
+            put_str(&mut output, "return_order");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *order);
+        }
+        CommandState::HandOutContainer { ship_id, container } => {
+            put_str(&mut output, "hand_out_container");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *container);
+        }
+        CommandState::ContainerTransfer {
+            ship_id,
+            container,
+            resource_id,
+            quantity,
+            direction,
+        } => {
+            put_str(&mut output, "container_transfer");
+            put_str(&mut output, ship_id);
+            put_u32(&mut output, *container);
+            put_str(&mut output, resource_id);
+            put_u32(&mut output, quantity.0);
+            put_str(&mut output, direction_name(*direction));
         }
     }
     output

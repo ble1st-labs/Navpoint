@@ -20,7 +20,9 @@ Steuerung über Touch-UI oder Hardware-Tastatur:
 - **Joystick horizontal / A/D:** Gier und Kurskorrektur
 - **Joystick vertikal / R/F:** Nick und Höhenkurs
 - **DOCKEN / UNDOCKEN oder E:** nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen
-- **FIRE / Space:** besetzte Spielerwaffen scharf schalten oder sicher disarmen
+- **FIRE / Space:** Abzug für feste Waffen, Werfer, Minenleger und Bergbaustrahlen; Türme und Punktverteidigung arbeiten selbst
+- **TUR / Q:** Turmmodus durchschalten (Verteidigen, Mein Ziel, Feuer frei, Aus)
+- **1 bis 6 (angedockt):** Fassung oder Reaktor, Waffe, Variante und Größe oder Stufe wählen, montieren, abbauen ([docs/m2.md](docs/m2.md), [docs/reactors.md](docs/reactors.md))
 - **TARGET / T:** manuell zwischen NPCs und Stationen als explizites Ziel wechseln; ausgejectete Kapseln werden übersprungen
 - **EJECT / X oder EJECT X:** beim ausgewählten NPC die Prototyp-Kapsel-Ejection auslösen
 - **ARCS / G:** individuelle Hardpoint-Arcs ein- oder ausblenden
@@ -34,15 +36,16 @@ Android verwendet `sensorLandscape`: Porträt ist gesperrt, die Drehung zwischen
 
 Mit **T** ein NPC auswählen und anschließend **X** oder den Touch-Button **EJECT X** drücken. Der Request wird erst im festen 60-Hz-Simulationsschritt verarbeitet. Bei Erfolg bleibt die bisherige NPC-Entität als inerte Sektor-Referenz erhalten: Hull wird null, Module und Hardpoints werden deaktiviert und alle bisherigen Simulationskommandos für dieses NPC einschließlich neuer Zielzuweisungen werden zentral abgelehnt. Spieler und andere Schiffe bleiben steuerbar.
 
-Die App blendet Rumpf und Hardpoints sofort aus; die prozeduralen Kapsel-/Canopy-Meshes bleiben sichtbar und driften mit 6 World Units/s nach `+Y`, begrenzt durch die Sektorgrenzen. Alle vorhandenen Schiffs- und Stationswaffen-Ziele auf das NPC werden im selben Simulationsschritt entfernt; die App leert zusätzlich ihre eigene Zielauswahl. Der Eingriff ist derzeit ein Debug-/Prototyp ohne Reichweiten-, Berechtigungs- oder Cooldown-Prüfung. Bergung, die vollständige Zustandsmaschine `attached → separating → free → recovered`, Save/Load des Kapselzustands und die Integration der Blender-GLB-Assets sind nicht implementiert; ein Geräte-Laufzeitnachweis steht noch aus.
+Die App blendet Rumpf und Hardpoints sofort aus; die Kapsel-GLBs bleiben sichtbar und driften mit 6 World Units/s nach `+Y`, begrenzt durch die Sektorgrenzen. Alle vorhandenen Schiffs- und Stationswaffen-Ziele auf das NPC werden im selben Simulationsschritt entfernt; die App leert zusätzlich ihre eigene Zielauswahl. Der Eingriff ist derzeit ein Debug-/Prototyp ohne Reichweiten-, Berechtigungs- oder Cooldown-Prüfung. Bergung, die vollständige Zustandsmaschine `attached → separating → free → recovered`, Save/Load des Kapselzustands und die Integration der Blender-GLB-Assets sind nicht implementiert; ein Geräte-Laufzeitnachweis steht noch aus.
 
 ## Startmenü und Modellviewer
 
 Beim Anwendungsstart öffnet jetzt zunächst das **Hauptmenü**, nicht sofort der Sektor. **Start** initialisiert den vorhandenen M2-Sektor beim ersten Aufruf und pausiert ihn beim Verlassen, ohne ihn zurückzusetzen. **Einstellungen** öffnet dasselbe Einstellungsfenster wie im Sektor; der deaktivierte Platzhalter kennzeichnet einen späteren Bereich.
 
-**Modellviewer** zeigt den prozeduralen Katalog mit 33 Schiffs- und 28 Waffenmodellen. Schiffsbasismodelle enthalten sichtbare Hardpoint-Marker, aber keine Waffen; Waffen werden separat dargestellt. `Concept` kennzeichnet Viewer-Geometrie ohne installierbare Module oder neue Spielmechanik.
+**Modellviewer** zeigt nur freigegebene GLB-Modelle: die Katalogschiffe und -türme mit Modell sowie Stationen, Kapseln, Container, Drohnen, Bauteile, alle Waffen und ihre Geschosse. `Concept` kennzeichnet Modelle ohne installierbare Module oder neue Spielmechanik.
 
 - **< / > an den Bildschirmrändern:** vorheriges/nächstes Modell, jeweils mit Wrap am Katalogende
+- **<< / >> oder Bild auf/ab:** zur vorigen oder nächsten Gruppe (zum Beispiel je Waffenfamilie)
 - **Maus oder Touch ziehen:** Orbit um den fixierten Weltursprung
 - **Pinch, +/- Buttons oder Tastatur +/-:** Zoom
 - **WASD oder Pfeiltasten:** Orbit über die Tastatur
@@ -75,12 +78,13 @@ Die Game-UI ist noch nicht mit Save/Load-Aufrufen verdrahtet und erhält keine S
 - [Verbindlicher M2-Umsetzungsplan](m2plan.md)
 - [Schiffskonzepte: 30 Schiffe in 12 Klassen (Konzeptsammlung)](docs/ship-concepts.md)
 - [Universelle Module, Waffen und Loadouts (Konzept)](docs/universal-loadouts.md)
-- [Prozeduraler Schiffs-, Hardpoint- und Waffenkatalog](docs/procedural-model-catalog.md)
+- [Schiffs-, Hardpoint- und Waffenkatalog](docs/procedural-model-catalog.md)
 - [Schiffs-Designvorschläge und Stilfamilien](docs/ship-design-proposals.md)
 - [Hardpoint-Empfehlung für Ober- und Unterseite](docs/ship-hardpoint-surface-recommendation.md)
 - [Rettungskapseln: Design, Graybox-Pilot und Prototyp-Ejection](docs/escape-capsules.md)
 - [Handels- und Produktionskonzept (Konzept)](docs/trade-concept.md)
-- [Stationskatalog: 20 Rollen mit Passagier- und Militärnutzung (Konzept)](docs/station-catalog.md)
+- [Stationskatalog: 22 Rollen mit Passagier- und Militärnutzung (Konzept)](docs/station-catalog.md)
+- [Stationsdesign: Modelle, Docks, Türme und Waffenherstellung (Konzept)](docs/station-design.md)
 - [Jumpgates und Sektorverbindungen (Konzept)](docs/jumpgates.md)
 - [SQLite-Persistenzfoundation und geprüfter M2-Roundtrip](docs/persistence.md)
 - [ER-Modell und Persistenzarchitektur (Zielbild)](docs/er-model.md)

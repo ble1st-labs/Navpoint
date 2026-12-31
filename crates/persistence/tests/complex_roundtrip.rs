@@ -8,12 +8,13 @@ use navpoint_persistence::{
 };
 use navpoint_simulation::{
     ALLOY_CARGO, ALLOY_PRODUCTION_RECIPE, CargoHold, CargoStack, CargoTransferCommand,
-    CargoTransferDirection, CommandQueue, ConsumerId, ConsumerState, ControlInput, DockedTo,
-    EnergyPriority, EnergyState, FIXED_WEAPON_MODULE, FOOD_CARGO, Heading, ModuleInventory,
-    ModuleSlot, ModuleType, NpcShip, ORE_CARGO, Position, ProductionStartCommand,
-    RepairRequestCommand, RepairTarget, ShipControlInput, ShipState, SimulationCommand,
-    StationDefense, StationHull, StationInventory, StationModuleInventory, StationTrade, Velocity,
-    queue_command, recompute_ship_derived, spawn_test_sector,
+    CargoTransferDirection, CommandQueue, ConsumerId, ConsumerState, ContainerPhase, ContainerUnit,
+    ControlInput, DockKind, DockPhase, DockSite, DockedTo, Docks, EnergyPriority, EnergyState,
+    EscapePodDrift, EscapePodEjected, FIXED_WEAPON_MODULE, FOOD_CARGO, Heading, MainDriveOff,
+    ModuleInventory, ModuleSlot, ModuleType, NpcShip, ORE_CARGO, Position, ProductionStartCommand,
+    RepairRequestCommand, RepairTarget, SalvagePod, ShipControlInput, ShipState, SimulationCommand,
+    StationDefense, StationHull, StationInventory, StationModuleInventory, StationTrade,
+    TestSector, ThrusterState, Velocity, queue_command, recompute_ship_derived, spawn_test_sector,
 };
 
 use common::{paths, registered_world};
@@ -183,6 +184,7 @@ fn complex_world() -> (World, StableIdRegistry) {
         turn: -0.25,
         pitch: 0.125,
         dock_requested: true,
+        roll: 0.0,
     });
     world.entity_mut(player).insert(DockedTo {
         station: station_zero,
@@ -194,6 +196,7 @@ fn complex_world() -> (World, StableIdRegistry) {
             turn: 0.75,
             pitch: -0.125,
             dock_requested: true,
+            roll: 0.0,
         }));
     {
         let mut npc = world.get_mut::<NpcShip>(active_npc).unwrap();
@@ -375,12 +378,126 @@ fn complex_world() -> (World, StableIdRegistry) {
             quantity: 2.0,
             direction: CargoTransferDirection::Load,
         }),
+        SimulationCommand::SwapWeapon {
+            ship: player,
+            hardpoint_index: 2,
+            definition: navpoint_simulation::weapon_module_for("weapon.autocannon_turret.ap.s"),
+        },
+        SimulationCommand::SwapWeapon {
+            ship: player,
+            hardpoint_index: 0,
+            definition: None,
+        },
     ];
     for command in commands {
         queue_command(&mut world, command);
     }
     let ids = registered_world(&mut world);
     (world, ids)
+}
+
+#[test]
+fn motion_state_survives_and_saves_without_it_still_load() {
+    let (mut original, ids) = complex_world();
+    let player = original.resource::<TestSector>().player;
+    let temporary = tempfile::tempdir().expect("temporary directory");
+    let paths = paths(temporary.path());
+    let store = SqlitePersistence::open(paths.clone()).expect("open store");
+    let mut metadata = SaveMetadata::new(
+        "save.slot.motion",
+        "world.local",
+        "sector.main",
+        4_242,
+        "0.1.0",
+        store.content_manifest(),
+    );
+    drop(store);
+    metadata.command_metadata = (0..original.resource::<CommandQueue>().commands.len())
+        .map(|index| CommandMetadata::new(format!("command.{index}"), index as u64))
+        .collect();
+    let load = |world: &mut World| {
+        SqlitePersistence::open(paths.clone())
+            .expect("reopen")
+            .load_m2(world, &mut StableIdRegistry::new())
+            .expect("load");
+        world.resource::<TestSector>().player
+    };
+
+    // A save from before the motion table existed.
+    SqlitePersistence::open(paths.clone())
+        .expect("open")
+        .save_m2(&original, &ids, &metadata)
+        .expect("save");
+    rusqlite::Connection::open(&paths.save)
+        .unwrap()
+        .execute_batch("DROP TABLE ship_motion_state")
+        .unwrap();
+    let mut loaded = World::new();
+    let loaded_player = load(&mut loaded);
+    assert!(loaded.get::<MainDriveOff>(loaded_player).is_none());
+
+    let thrusters = ThrusterState {
+        velocity: Vec3::new(1.5, -2.0, 0.25),
+        thrust: Vec3::Y,
+        turn: -1.0,
+        pitch: 0.5,
+        roll: 0.0,
+    };
+    let drift = EscapePodDrift {
+        remaining_ticks: 123,
+    };
+    original
+        .entity_mut(player)
+        .insert((thrusters, MainDriveOff, EscapePodEjected, drift));
+    let unit = |berth, phase| ContainerUnit {
+        berth,
+        position: Vec3::new(10.0, -4.0, 2.5),
+        phase,
+        volume: 5.0,
+        mass: 5.0,
+        cargo: vec![CargoStack::new(&FOOD_CARGO, 2.0)],
+    };
+    let pod = SalvagePod {
+        sector: 3,
+        own: false,
+        recall: false,
+        mounted: Some(true),
+        unit: unit(0, ContainerPhase::Floating),
+    };
+    original.entity_mut(player).insert(pod.clone());
+    let dock = Docks {
+        sites: vec![
+            DockSite::new(DockKind::Amboss, 3, Vec3::new(1.0, 2.0, 3.0)),
+            DockSite {
+                phase: DockPhase::Entering,
+                berth: 2,
+                doors: [0.0, 0.75, 0.5, 0.0, 0.0, 0.0, 0.0, 1.0],
+                reach: 0.25,
+                speed: 4.0,
+                yaw: 0.5,
+                ..DockSite::new(DockKind::Salvage, 3, Vec3::new(-4.0, 0.0, 9.0))
+            },
+        ],
+    };
+    original.entity_mut(player).insert(dock.clone());
+    original.get_mut::<Heading>(player).expect("heading").roll = 2.25;
+    recompute_ship_derived(&mut original, player);
+    SqlitePersistence::open(paths.clone())
+        .expect("open")
+        .save_m2(&original, &ids, &metadata)
+        .expect("save motion");
+    let mut loaded = World::new();
+    let loaded_player = load(&mut loaded);
+    assert_eq!(loaded.get::<ThrusterState>(loaded_player), Some(&thrusters));
+    assert_eq!(loaded.get::<EscapePodDrift>(loaded_player), Some(&drift));
+    assert!(loaded.get::<MainDriveOff>(loaded_player).is_some());
+    assert!(loaded.get::<EscapePodEjected>(loaded_player).is_some());
+    assert_eq!(loaded.get::<SalvagePod>(loaded_player), Some(&pod));
+    assert_eq!(loaded.get::<Docks>(loaded_player), Some(&dock));
+    assert_eq!(
+        loaded.get::<Heading>(loaded_player).expect("heading").roll,
+        2.25
+    );
 }
 
 #[test]
@@ -393,7 +510,7 @@ fn complex_m2_roundtrip_preserves_all_required_runtime_state() {
         .resource::<navpoint_simulation::TestSector>()
         .clone();
     let queue_len = original.resource::<CommandQueue>().commands.len();
-    assert_eq!(queue_len, 17);
+    assert_eq!(queue_len, 19);
     let mut metadata = SaveMetadata::new(
         "save.slot.complex",
         "world.local",
@@ -444,7 +561,7 @@ fn complex_m2_roundtrip_preserves_all_required_runtime_state() {
         ),
         ("SELECT COUNT(*) FROM production_reservations", 1),
         ("SELECT COUNT(*) FROM pending_outputs", 1),
-        ("SELECT COUNT(*) FROM command_queue", 17),
+        ("SELECT COUNT(*) FROM command_queue", 19),
         ("SELECT COUNT(*) FROM energy_allocations", 6),
         ("SELECT COUNT(*) FROM rng_streams", 2),
         ("SELECT COUNT(*) FROM legacy_id_mappings", 30),
@@ -603,6 +720,22 @@ fn complex_m2_roundtrip_preserves_all_required_runtime_state() {
     assert!(matches!(
         loaded_queue.commands[16],
         SimulationCommand::CargoTransfer(_)
+    ));
+    assert!(matches!(
+        loaded_queue.commands[17],
+        SimulationCommand::SwapWeapon {
+            hardpoint_index: 2,
+            definition: Some(module),
+            ..
+        } if module.id == "module.autocannon_turret.ap.s"
+    ));
+    assert!(matches!(
+        loaded_queue.commands[18],
+        SimulationCommand::SwapWeapon {
+            hardpoint_index: 0,
+            definition: None,
+            ..
+        }
     ));
 
     let second_receipt = store

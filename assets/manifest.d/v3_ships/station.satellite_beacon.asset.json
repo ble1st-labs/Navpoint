@@ -1,0 +1,122 @@
+{
+  "asset_id": "station.satellite_beacon",
+  "category": "station",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/stations/station.satellite_beacon.blend",
+    "sha256": "20b9a161a17093ea5f3ff36d38807b4fa9bc007d0ffc39b9580f8aa5a86719af"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 1316,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -4.0,
+          -8.0,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          8.0,
+          4.0
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 748,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -4.0,
+          -8.0,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          8.0,
+          4.0
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 264,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -3.7699999809265137,
+          -7.700000286102295,
+          -3.7699999809265137
+        ],
+        "max": [
+          3.7699999809265137,
+          7.700000286102295,
+          3.7699999809265137
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/stations/station.satellite_beacon.lod0.glb",
+      "bytes": 181920,
+      "sha256": "0efa5b2d3bc19c527fa7356e1fecb8145d62733460a8b63d36e4eedc210639a6"
+    },
+    {
+      "path": "assets/runtime/stations/station.satellite_beacon.lod1.glb",
+      "bytes": 106408,
+      "sha256": "cb31364f56a90e78e25c6d22200db8560927338c0bbaf4268ea630827250dd7b"
+    },
+    {
+      "path": "assets/runtime/stations/station.satellite_beacon.lod2.glb",
+      "bytes": 41080,
+      "sha256": "08138dc076d0701b1ffc3115a7d5b6736ee9daeba9d796ee05690be3f4d267d7"
+    },
+    {
+      "path": "assets/runtime/stations/station.satellite_beacon_collision.glb",
+      "bytes": 10244,
+      "sha256": "c85f822b9160006c27b9ae6dd274698013ec3b2dee5f8a7dc27cbb4432e51fdf"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/stations/station.satellite_beacon.chase.png",
+      "sha256": "b6c078722c7dfb0896b4015045062c3e46a796cc459396d0d0685480fa0ff2dc"
+    },
+    {
+      "path": "assets/previews/stations/station.satellite_beacon.side.png",
+      "sha256": "60977665f8971470fe4d98fc5d1c64d4575642f366d56ccc2989d895805c3619"
+    },
+    {
+      "path": "assets/previews/stations/station.satellite_beacon.three_quarter.png",
+      "sha256": "57dac287d108c65da7d541b122528b6d2c3b6edb444c0b6f90593e84a8d55028"
+    },
+    {
+      "path": "assets/previews/stations/station.satellite_beacon.top.png",
+      "sha256": "fa0980f4e05732ea24a247f4e38e3cd2e70d77bfc58193c55d2264e949c7fdec"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

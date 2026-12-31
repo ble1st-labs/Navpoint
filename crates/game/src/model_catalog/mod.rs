@@ -1,17 +1,16 @@
-//! Data-driven procedural ship and weapon models for viewers and content tools.
+//! Ship and weapon catalog for the model viewer and content tools.
 //!
 //! This module is rendering-only. It does not create simulation entities,
-//! mount modules, acquire targets, or fire weapons. Ship entries contain hull
-//! geometry and visible hardpoint markers, never mounted weapon geometry.
-//! Weapon entries are independent hierarchies with explicit mount and muzzle
-//! frames in the canonical ship-local `-Z` forward basis.
+//! mount modules, acquire targets, or fire weapons. It builds no meshes: a
+//! spawned entry is a transform hierarchy (hardpoint frames of a ship, mount
+//! and muzzle frame of a weapon), and released GLBs are attached to it by
+//! [`crate::fleet_assets`].
 
 use bevy::prelude::*;
 use navpoint_simulation::HardpointDefinition;
 use std::{fmt, sync::OnceLock};
 
 mod data;
-mod geometry;
 
 /// Number of ship rows documented in `docs/ship-concepts.md`.
 pub const DOCUMENTED_CONCEPT_SHIP_COUNT: usize = 30;
@@ -376,21 +375,6 @@ pub struct CatalogModelRoot {
 #[derive(Component, Debug, Clone, Copy)]
 pub struct CatalogHardpoint {
     pub definition: &'static HardpointMetadata,
-    pub marker: Entity,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum CatalogGeometryRole {
-    ShipHull,
-    ShipDetail,
-    HardpointMarker,
-    WeaponBody,
-    WeaponDetail,
-}
-
-#[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
-pub struct CatalogGeometryPart {
-    pub role: CatalogGeometryRole,
 }
 
 /// Transform-only attachment frame below an independent weapon root.
@@ -437,9 +421,8 @@ pub fn catalog_entry(id: &str) -> Option<&'static ModelCatalogEntry> {
 
 /// Spawn a ship or independent weapon hierarchy and return its root entity.
 ///
-/// Asset collections are initialized when absent so the same function works in
-/// a rendering app and in a headless `World`. The supplied transform is local
-/// to the root's future parent; no parent is created automatically.
+/// The supplied transform is local to the root's future parent; no parent is
+/// created automatically.
 pub fn spawn_catalog_model(
     world: &mut World,
     id: &str,
@@ -447,9 +430,54 @@ pub fn spawn_catalog_model(
 ) -> Result<Entity, ModelCatalogError> {
     let entry =
         catalog_entry(id).ok_or_else(|| ModelCatalogError::UnknownModelId(id.to_owned()))?;
-    world.init_resource::<Assets<Mesh>>();
-    world.init_resource::<Assets<StandardMaterial>>();
-    Ok(geometry::spawn_entry(world, entry, transform))
+    Ok(spawn_entry(world, entry, transform))
+}
+
+fn spawn_entry(
+    world: &mut World,
+    entry: &'static ModelCatalogEntry,
+    transform: Transform,
+) -> Entity {
+    let root = world
+        .spawn((CatalogModelRoot { entry }, transform, Visibility::Visible))
+        .id();
+    for hardpoint in &entry.hardpoints {
+        world.spawn((
+            ChildOf(root),
+            CatalogHardpoint {
+                definition: hardpoint,
+            },
+            Transform::from_translation(hardpoint.local_position)
+                .with_rotation(direction_rotation(hardpoint.local_direction)),
+            Visibility::Visible,
+        ));
+    }
+    if let Some(weapon) = entry.weapon {
+        let mount = world
+            .spawn((
+                ChildOf(root),
+                CatalogWeaponMount,
+                weapon.mount.to_transform(),
+                Visibility::Visible,
+            ))
+            .id();
+        world.spawn((
+            ChildOf(mount),
+            CatalogMuzzle,
+            weapon.muzzle.to_transform(),
+            Visibility::Visible,
+        ));
+    }
+    root
+}
+
+fn direction_rotation(direction: Vec3) -> Quat {
+    let direction = direction.normalize_or_zero();
+    if direction == Vec3::ZERO {
+        Quat::IDENTITY
+    } else {
+        Quat::from_rotation_arc(Vec3::NEG_Z, direction)
+    }
 }
 
 /// Recursively despawn a catalog root and return the number of removed

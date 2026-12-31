@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.missile_chaser",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.missile_chaser.blend",
+    "sha256": "7cbca6df7573ebf4e97531bda70078834cbec789950e198bb2751dfce8032bf3"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:missile_chaser"
+  ],
+  "ammunition": "missile_chaser",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 196,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.5,
+          -1.59
+        ],
+        "max": [
+          0.5,
+          0.5,
+          1.61
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 132,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.5,
+          -1.59
+        ],
+        "max": [
+          0.5,
+          0.5,
+          1.61
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 86,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.5,
+          -1.556
+        ],
+        "max": [
+          0.5,
+          0.5,
+          1.61
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_chaser.lod0.glb",
+      "bytes": 31552,
+      "sha256": "c0393152f21f753e24ef7ac664bb7b396b51a02d3edd5f4d23cea1ffa066efde"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_chaser.lod1.glb",
+      "bytes": 23144,
+      "sha256": "eff02b5eec6710a63f35634f2f436e69a4ff7d923e456a3589e12aeb188a5390"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_chaser.lod2.glb",
+      "bytes": 17284,
+      "sha256": "d2aa70d498ad6281ca44798cbc8c1acb252218f0ae66e3fc39b072df9cc80416"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_chaser_collision.glb",
+      "bytes": 1528,
+      "sha256": "60782eb1dbfbc6d06427f86982b5e2272f5eca885b27c7b72ddf0770323289f9"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.missile.png",
+      "sha256": "780b10b3ab09d0a47936de62f4e93f1840f34432323b124e6039b6b2206228b1",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

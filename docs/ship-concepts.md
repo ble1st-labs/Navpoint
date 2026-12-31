@@ -52,7 +52,7 @@ Bei den Pulse-Waffen bezeichnet `fixed_pulse` die vorhandene feste Waffe und `tu
 | Zerstörer | 2 | `3.0×` (`224–228 u`) | `12 / 32–48 / 64` | `4× large` (`64` Plätze) | Universelle Eskorte und Flächenluftabwehr |
 | Minenabwehr | 2 | `2.2×` (`110–119 u`) | `3 / 8–12 / 16` | `2× medium` (`16` Plätze) | Routenräumung und Einzelminenbekämpfung |
 
-*(M2-Klassen im selben System: `Scout` `1.0×` `28 u` / Max-Crew `1` / `1×` Cockpit-Kapsel / `1T` / `160` Schild-HP; `Standard` `1.0×` `33 u` / Max-Crew `2` / `1×` Cockpit-Kapsel / `1T` / `260` Schild-HP; `11 Schürfer` (`Miner`) `2.2×` `110 u` / Max-Crew `16` / `2× medium` / `2T` / `650` Schild-HP; `Hauler` `2.6×` `178 u` / Max-Crew `24` / `2× large` = `32` Plätze / `3T` / `1.400` Schild-HP. Die 360°-Schilde und 360°-Türme mit Selbstverdeckung sind für diese vier Simulationsklassen umgesetzt; alle Besatzungswerte und die übrigen 29 Konzeptschiffe bleiben Zielwerte.)*
+*(M2-Klassen im selben System: `Scout` `1.0×` `28 u` / Max-Crew `1` / `1×` Cockpit-Kapsel / `1T` / `160` Schild-HP; `Standard` `1.0×` `33 u` / Max-Crew `2` / `1×` Cockpit-Kapsel / `1T` / `260` Schild-HP; `11 Schürfer` (`Miner`) `2.2×` `110 u` / Max-Crew `16` / `2× medium` / `2T` / `650` Schild-HP; `Hauler` `2.6×` `178 u` / Max-Crew `24` / `2× large` = `32` Plätze / `2F` + `4T` / `1.400` Schild-HP. Die 360°-Schilde und 360°-Türme mit Selbstverdeckung sind für diese vier Simulationsklassen umgesetzt; alle Besatzungswerte und die übrigen 29 Konzeptschiffe bleiben Zielwerte.)*
 
 ## Rundumschutz: 360°-Schilde & gestaffelte Turm-Kurve
 
@@ -70,7 +70,7 @@ Alle Schiffe behalten eine flache, landefähige `-Y`-Unterseite ohne vorstehende
 | **Korvetten / Wechselwerk** (`1.6×`) | `18–20`, `13` | `2T` (`13`: `4E`) | `420 – 580` | `26 – 34` | `4.5 s` | Konzept |
 | **Mittel Arbeit / Survey / Mining** (`2.2×`) | `01`, `03`, `08`, `10`, `11`, `12`, `14`, `30` | `2T` | `600 – 800` (`11`: `650`) | `28 – 36` (`11`: `30`) | `5.5 s` | `11`: Sim-Klasse `Miner`; übrige: Konzept |
 | **Mittel Werft / Eskorte** (`2.2×`) | `02`, `29` | `3T` (`02`) / `4T` (`29`) | `900 – 1.150` | `38 – 45` | `5.5 s` | Konzept |
-| **Groß Frachter / Tanker** (`2.6–2.7×`) | `Hauler`, `07`, `23`, `24` | `3T` (`Hauler`, `23`) / `4T` (`07`, `24`) | `1.300 – 1.800` (`Hauler`: `1.400`) | `40 – 55` (`Hauler`: `45`) | `6.5 s` | `Hauler`: Sim; übrige: Konzept |
+| **Groß Frachter / Tanker** (`2.6–2.7×`) | `Hauler`, `07`, `23`, `24` | `2F` + `4T` (`Hauler`) / `3T` (`23`) / `4T` (`07`, `24`) | `1.300 – 1.800` (`Hauler`: `1.400`) | `40 – 55` (`Hauler`: `45`) | `6.5 s` | `Hauler`: Sim; übrige: Konzept |
 | **Fregatten** (`2.7×`) | `16` / `15` / `17` | `4T` / `5T` / `6T` | `1.800 – 2.600` (`17`: `2.600`) | `60 – 85` | `6.0 s` | Konzept |
 | **Zerstörer** (`3.0×`) | `28` / `27` | `6T` / `8T` | `3.800 – 4.400` | `95 – 115` | `7.5 s` | Konzept |
 | **Träger** (`3.0×`) | `26` / `25` | `6T` / `8T` (Punktverteidigung) | `5.000 – 6.200` | `110 – 130` | `8.5 s` | Konzept |
@@ -111,7 +111,7 @@ Kleine, schnelle Schiffe für Abfangen, Aufklärung und kurze Angriffe. Wenig Ca
 
 - **Rolle:** Schneller Abfangjäger.
 - **Funktion:** Geringe Masse und auf Vortrieb konzentrierte Energie unterstützen schnelle Abfangmanöver. Die beiden vorhandenen `fixed_pulse` bilden die gesamte Bewaffnung.
-- **Hardpoints:** `2F · 0T · 0M · 0U`; beide F sind Primärwaffen.
+- **Hardpoints:** `2F · 0T · 0M · 1U`; beide F sind Primärwaffen, der eine U-Platz ist frei für Ausrüstung.
 
 ### 06 – Spähpfeil
 
@@ -231,7 +231,7 @@ Ausdrückliche **Glaskannen**: sehr hohe Schadensspitzen gegen sehr niedrige Hul
 
 - **Rolle:** Kombinierte Energie- und Raketen-Glaskanne.
 - **Funktion:** Vier schwere feste Energiewaffen und zwei Raketenstarter erzeugen extreme Schadensspitzen. Die hohe Ladeenergie konkurriert mit dem Antrieb um den sehr kleinen Capacitor; jeder Treffer ist kritisch.
-- **Hardpoints:** `4F · 1T · 2M · 0U`; F und M sind Primärwaffen, der einzige T bietet minimale Punktverteidigung.
+- **Hardpoints:** `4F · 1T · 2M · 1U`; F und M sind Primärwaffen, der einzige T bietet minimale Punktverteidigung, der eine U-Platz ist frei für Ausrüstung.
 
 ### 22 – Salve
 
@@ -302,6 +302,10 @@ Spezialisierte Unterstützungsschiffe mit unbewaffneten Missionssystemen. Minene
 - **Rolle:** Suche und Neutralisation einzelner Minen.
 - **Funktion:** Hochauflösende U-Sensoren würden Objekte erkennen und klassifizieren; weitere U-Effektoren würden die bestätigte Mine neutralisieren. Die präzisere Einzeluntersuchung unterscheidet ihn vom Minengeleit.
 - **Hardpoints:** `0F · 2T · 0M · 4U`; alle U sind Sensor-/Effektorsysteme, beide T (Bug und Heck) dienen der Selbstverteidigung.
+
+## Nachtrag: Bauschiff Polier
+
+Der **Polier** (`ship.concept.39.polier`, Industrie, XL) kam nach den 30 Konzepten dazu und hat keinen Katalogeintrag. Er ist ein großes, träges Bauschiff für Stationen, Plattformen und Satelliten, mit Rundumschutz wie eine Fregatte und nur zwei Türmen zur Punktverteidigung. Werte: [Fixwerte der Schiffe](ship-stats.md), Modell: [Schiffsmodelle](ship-models.md#bauschiff-polier).
 
 ## Abgleich mit der Interstellar-Pilot-Dokumentation
 

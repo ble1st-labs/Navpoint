@@ -5,7 +5,7 @@
 //! explicit state in these instances.
 
 use bevy_ecs::prelude::*;
-use bevy_math::Vec3;
+use bevy_math::{Quat, Vec3};
 
 use crate::Heading;
 use crate::definitions::{HardpointDefinition, WeaponDefinition, validate_hardpoint_rest};
@@ -22,6 +22,9 @@ pub struct HardpointInstance {
     pub module_instance_id: Option<u64>,
     pub aim_direction: Vec3,
     pub target: Option<Entity>,
+    /// What a turret, point defense or mining beam chose for itself this step,
+    /// see [`crate::fire_control`].  Not saved.
+    pub auto_target: Option<Entity>,
     pub auto_acquire: bool,
     /// Hardpoint-level enable gate, independent of `ModuleInstance::active`.
     pub enabled: bool,
@@ -32,6 +35,11 @@ pub struct HardpointInstance {
     pub charge: f32,
     pub cooldown_remaining: f32,
     pub ammo: u32,
+    /// Rounds of the next ammunition batch made so far while docked.
+    pub reload_progress: f32,
+    /// Ore a mining beam has worked loose but not yet moved, below one unit
+    /// after each pulse.
+    pub mining_buffer: f32,
 }
 
 impl HardpointInstance {
@@ -41,12 +49,15 @@ impl HardpointInstance {
             module_instance_id: None,
             aim_direction: normalized_local_direction(definition.local_direction),
             target: None,
+            auto_target: None,
             auto_acquire: false,
             enabled: false,
             triggered: false,
             charge: 0.0,
             cooldown_remaining: 0.0,
             ammo: 0,
+            reload_progress: 0.0,
+            mining_buffer: 0.0,
         }
     }
 
@@ -74,12 +85,15 @@ impl HardpointInstance {
         self.module_instance_id = None;
         self.aim_direction = normalized_local_direction(definition.local_direction);
         self.target = None;
+        self.auto_target = None;
         self.auto_acquire = false;
         self.enabled = false;
         self.triggered = false;
         self.charge = 0.0;
         self.cooldown_remaining = 0.0;
         self.ammo = 0;
+        self.reload_progress = 0.0;
+        self.mining_buffer = 0.0;
     }
 
     pub fn install_weapon_state(
@@ -92,12 +106,15 @@ impl HardpointInstance {
         self.module_instance_id = Some(module_instance_id);
         self.aim_direction = normalized_local_direction(definition.local_direction);
         self.target = None;
+        self.auto_target = None;
         self.auto_acquire = false;
         self.enabled = active;
         self.triggered = false;
         self.charge = 0.0;
         self.cooldown_remaining = 0.0;
         self.ammo = weapon.map_or(0, |weapon| weapon.ammo_capacity);
+        self.reload_progress = 0.0;
+        self.mining_buffer = 0.0;
     }
 
     /// Angle between two local directions in radians.  This is a geometry
@@ -200,8 +217,9 @@ pub fn local_to_world_direction(local: Vec3, heading: Heading) -> Vec3 {
     let (sin_pitch, cos_pitch) = heading.pitch.sin_cos();
     let (sin_yaw, cos_yaw) = heading.yaw.sin_cos();
 
-    // Pitch about local X, then yaw about world Y.  With zero angles this
+    // Roll about local Z first, then pitch about local X, then yaw.  With zero angles this
     // maps local -Z to world -Z and local +Y to world +Y exactly.
+    let local = Quat::from_rotation_z(heading.roll) * local;
     let pitched = Vec3::new(
         local.x,
         cos_pitch * local.y - sin_pitch * local.z,
@@ -224,11 +242,12 @@ pub fn world_to_local_direction(world: Vec3, heading: Heading) -> Vec3 {
         sin_yaw * world.x + cos_yaw * world.z,
     );
     let (sin_pitch, cos_pitch) = heading.pitch.sin_cos();
-    Vec3::new(
-        unyawed.x,
-        cos_pitch * unyawed.y + sin_pitch * unyawed.z,
-        -sin_pitch * unyawed.y + cos_pitch * unyawed.z,
-    )
+    Quat::from_rotation_z(-heading.roll)
+        * Vec3::new(
+            unyawed.x,
+            cos_pitch * unyawed.y + sin_pitch * unyawed.z,
+            -sin_pitch * unyawed.y + cos_pitch * unyawed.z,
+        )
 }
 
 /// Muzzle position in world space.  The local offset is rotated with the

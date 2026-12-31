@@ -1,5 +1,5 @@
-//! Procedural catalog viewer with a fixed-target orbit camera.
-//! Procedural catalog viewer with touch, mouse and keyboard orbit controls.
+//! Viewer for the released models with a fixed-target orbit camera and touch,
+//! mouse and keyboard orbit controls.
 //!
 //! Model switches replace exactly one catalog hierarchy.  The orbit target is
 //! always the world origin.  Yaw/pitch are preserved on a model switch, while
@@ -7,6 +7,7 @@
 //! much smaller independent weapons remain usable.  Leaving and re-entering
 //! the viewer resets selection and the complete orbit to their defaults.
 
+use crate::viewer_exhibits::{self, EXHIBITS, Exhibit, ExhibitRoot};
 use crate::{
     AppScreen,
     model_catalog::{
@@ -27,7 +28,10 @@ use bevy::{
     ui::Pressed,
     ui_widgets::{Activate, Button},
 };
-use std::collections::{HashMap, VecDeque};
+use std::{
+    collections::{HashMap, VecDeque},
+    sync::OnceLock,
+};
 
 pub const VIEWER_TARGET: Vec3 = Vec3::ZERO;
 pub const MIN_ORBIT_DISTANCE: f32 = 3.0;
@@ -189,6 +193,18 @@ impl OrbitCamera {
     }
 }
 
+/// Catalog entries with a released model, in catalog order.  The others are
+/// catalog data only and are not shown.
+pub(crate) fn viewer_entries() -> &'static [&'static ModelCatalogEntry] {
+    static ENTRIES: OnceLock<Vec<&ModelCatalogEntry>> = OnceLock::new();
+    ENTRIES.get_or_init(|| {
+        catalog_entries()
+            .iter()
+            .filter(|entry| crate::fleet_assets::has_released_model(entry))
+            .collect()
+    })
+}
+
 /// Runtime viewer state.  The root is an entity handle only; all model data
 /// continues to come from the static catalog entry.
 #[derive(Resource, Default)]
@@ -205,9 +221,27 @@ impl ModelViewerState {
     }
 
     pub fn selected_entry(&self) -> &'static ModelCatalogEntry {
-        catalog_entries()
+        viewer_entries()
             .get(self.selected_index)
-            .unwrap_or_else(|| &catalog_entries()[0])
+            .unwrap_or(&viewer_entries()[0])
+    }
+
+    /// The shown model if the selection is past the catalog entries.
+    pub fn selected_exhibit(&self) -> Option<&'static Exhibit> {
+        self.selected_index
+            .checked_sub(viewer_entries().len())
+            .and_then(|index| EXHIBITS.get(index))
+    }
+
+    /// Asset id of the shown ship, from the catalog or the exhibits.
+    pub(crate) fn selected_ship(&self) -> Option<&'static str> {
+        match self.selected_exhibit() {
+            Some(exhibit) => crate::ship_layouts::layout(exhibit.id).map(|ship| ship.asset_id),
+            None => {
+                let entry = self.selected_entry();
+                (entry.category == ModelCategory::Ship).then_some(entry.id)
+            }
+        }
     }
 
     pub fn root(&self) -> Option<Entity> {
@@ -231,8 +265,19 @@ impl ModelViewerState {
 pub(crate) enum ViewerRequest {
     Previous,
     Next,
+    /// To the first model of the category before the current one.
+    PreviousGroup,
+    NextGroup,
     ZoomIn,
     ZoomOut,
+    ToggleContainers,
+    ToggleCapsules,
+    ToggleHangar,
+    FireThrusters,
+    ToggleDrones,
+    ToggleGear,
+    ToggleBuild,
+    LaunchDecoys,
 }
 
 #[derive(Resource, Default)]
@@ -281,6 +326,56 @@ struct ViewerErrorText;
 #[derive(Component)]
 struct ViewerConceptWarning;
 
+/// Jettison button, shown only for ships with external containers.
+#[derive(Component)]
+struct ViewerContainerButton;
+
+#[derive(Component)]
+struct ViewerContainerLabel;
+
+/// Cockpit/capsule eject button, shown for every ship.
+#[derive(Component)]
+struct ViewerCapsuleButton;
+
+#[derive(Component)]
+struct ViewerCapsuleLabel;
+
+/// Dock button, shown for carriers with a closed bay.
+#[derive(Component)]
+struct ViewerHangarButton;
+
+#[derive(Component)]
+struct ViewerHangarLabel;
+
+/// Test button that fires every nozzle of the shown ship.
+#[derive(Component)]
+struct ViewerThrusterButton;
+
+/// Decoy button, shown for every ship.
+#[derive(Component)]
+struct ViewerDecoyButton;
+
+/// Drone button, shown for ships with drone hatches.
+#[derive(Component)]
+struct ViewerDroneButton;
+
+#[derive(Component)]
+struct ViewerDroneLabel;
+
+/// Gear button, shown for ships that land in bays.
+#[derive(Component)]
+struct ViewerGearButton;
+
+#[derive(Component)]
+struct ViewerGearLabel;
+
+/// Build animation button, shown for ships and stations.
+#[derive(Component)]
+struct ViewerBuildButton;
+
+#[derive(Component)]
+struct ViewerBuildLabel;
+
 #[derive(Component)]
 struct ViewerScaledText(f32);
 
@@ -297,6 +392,15 @@ impl Plugin for ModelViewerPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<ModelViewerState>()
             .init_resource::<ViewerRequests>()
+            .init_resource::<crate::build_anim::BuildState>()
+            .add_systems(Update, crate::build_anim::animate_build)
+            .add_systems(
+                Update,
+                (
+                    crate::decoys::animate_decoys,
+                    crate::decoys::drift_decoy_clouds,
+                ),
+            )
             .add_observer(activate_viewer_button)
             .add_observer(viewer_pointer_press)
             .add_observer(viewer_pointer_drag)
@@ -310,6 +414,14 @@ impl Plugin for ModelViewerPlugin {
                     sync_viewer_visibility,
                     update_viewer_metadata,
                     update_viewer_buttons,
+                    update_container_button,
+                    update_capsule_button,
+                    update_hangar_button,
+                    update_thruster_button,
+                    update_drone_button,
+                    update_gear_button,
+                    update_build_button,
+                    update_decoy_button,
                 )
                     .chain(),
             );
@@ -420,6 +532,430 @@ fn edge_button(request: ViewerRequest, label: &str, left: bool, scale: f32) -> i
     )
 }
 
+/// Jumps by category, below the buttons for single models.
+fn group_button(request: ViewerRequest, label: &str, left: bool, scale: f32) -> impl Bundle {
+    (
+        ViewerButton,
+        ViewerAction(request),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(72.0, Some(56.0), false),
+        Node {
+            position_type: PositionType::Absolute,
+            top: percent(50),
+            left: if left { px(16.0 * scale) } else { Val::Auto },
+            right: if left { Val::Auto } else { px(16.0 * scale) },
+            width: px(72.0 * scale),
+            height: px(56.0 * scale),
+            margin: UiRect::top(px(56.0 * scale)),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text(label, 22.0, scale, TEXT, Justify::Center)],
+    )
+}
+
+fn container_button(scale: f32) -> impl Bundle {
+    (
+        ViewerContainerButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::ToggleContainers),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(96.0 * scale),
+            right: px(104.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![(
+            ViewerContainerLabel,
+            text("Container abdocken", 18.0, scale, TEXT, Justify::Center)
+        )],
+    )
+}
+
+fn capsule_button(scale: f32) -> impl Bundle {
+    (
+        ViewerCapsuleButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::ToggleCapsules),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(168.0 * scale),
+            right: px(104.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![(
+            ViewerCapsuleLabel,
+            text("Cockpit auswerfen", 18.0, scale, TEXT, Justify::Center)
+        )],
+    )
+}
+
+fn hangar_button(scale: f32) -> impl Bundle {
+    (
+        ViewerHangarButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::ToggleHangar),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(240.0 * scale),
+            right: px(104.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![(
+            ViewerHangarLabel,
+            text("Scout starten", 18.0, scale, TEXT, Justify::Center)
+        )],
+    )
+}
+
+fn thruster_button(scale: f32) -> impl Bundle {
+    (
+        ViewerThrusterButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::FireThrusters),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(312.0 * scale),
+            right: px(104.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text(
+            "Alle Duesen zuenden",
+            18.0,
+            scale,
+            TEXT,
+            Justify::Center
+        )],
+    )
+}
+
+fn toggle_button<M: Component, L: Component>(
+    markers: (M, L),
+    request: ViewerRequest,
+    top: f32,
+    label: &str,
+    scale: f32,
+) -> impl Bundle {
+    let (marker, label_marker) = markers;
+    (
+        marker,
+        ViewerButton,
+        ViewerAction(request),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(top * scale),
+            right: px(104.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![(
+            label_marker,
+            text(label, 18.0, scale, TEXT, Justify::Center)
+        )],
+    )
+}
+
+/// Show a toggle button while `state` is known and label it.
+fn show_toggle<M: Component, L: Component>(
+    world: &mut World,
+    state: Option<bool>,
+    labels: [&str; 2],
+) {
+    let display = if state.is_some() {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    let label = labels[usize::from(state == Some(true))];
+    for mut node in world.query_filtered::<&mut Node, With<M>>().iter_mut(world) {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+    for mut text in world.query_filtered::<&mut Text, With<L>>().iter_mut(world) {
+        if text.0 != label {
+            text.0 = label.to_string();
+        }
+    }
+}
+
+fn update_drone_button(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let Some(root) = world.resource::<ModelViewerState>().root else {
+        return;
+    };
+    let state = crate::drones::is_deployed(world, root);
+    show_toggle::<ViewerDroneButton, ViewerDroneLabel>(
+        world,
+        state,
+        ["Drohnen abdocken", "Drohnen andocken"],
+    );
+}
+
+fn update_gear_button(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let Some(root) = world.resource::<ModelViewerState>().root else {
+        return;
+    };
+    let state = crate::landing_gear::is_extended(world, root);
+    show_toggle::<ViewerGearButton, ViewerGearLabel>(
+        world,
+        state,
+        ["Fahrwerk ausfahren", "Fahrwerk einfahren"],
+    );
+}
+
+/// Ships and stations can be built.
+fn buildable(state: &ModelViewerState) -> bool {
+    state.selected_ship().is_some()
+        || state
+            .selected_exhibit()
+            .is_some_and(|exhibit| exhibit.id.starts_with("station."))
+}
+
+fn update_build_button(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let state = world.resource::<ModelViewerState>();
+    let Some(root) = state.root else {
+        return;
+    };
+    let building = buildable(state).then(|| crate::build_anim::is_building(world, root));
+    show_toggle::<ViewerBuildButton, ViewerBuildLabel>(world, building, ["Bauen", "Bau abbrechen"]);
+}
+
+fn update_thruster_button(
+    state: Res<ModelViewerState>,
+    mut buttons: Query<&mut Node, With<ViewerThrusterButton>>,
+) {
+    let display = if state.selected_ship().is_some() {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    for mut node in &mut buttons {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+}
+
+fn update_decoy_button(
+    state: Res<ModelViewerState>,
+    mut buttons: Query<&mut Node, With<ViewerDecoyButton>>,
+) {
+    let display = if state.selected_ship().is_some() {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    for mut node in &mut buttons {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+}
+
+fn update_hangar_button(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let Some(root) = world.resource::<ModelViewerState>().root else {
+        return;
+    };
+    let open = crate::hangar::is_open(world, root);
+    let display = if open.is_some() {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    let label = if open == Some(true) {
+        "Scout andocken"
+    } else {
+        "Scout starten"
+    };
+    for mut node in world
+        .query_filtered::<&mut Node, With<ViewerHangarButton>>()
+        .iter_mut(world)
+    {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+    for mut text in world
+        .query_filtered::<&mut Text, With<ViewerHangarLabel>>()
+        .iter_mut(world)
+    {
+        if text.0 != label {
+            text.0 = label.to_string();
+        }
+    }
+}
+
+/// Show the eject button for ships and keep its label current.
+fn update_capsule_button(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let state = world.resource::<ModelViewerState>();
+    let noun = state
+        .selected_ship()
+        .and_then(crate::escape_capsules::capsule_noun);
+    let Some(root) = state.root else {
+        return;
+    };
+    let display = if noun.is_some() {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    let launched = crate::escape_capsules::is_launched(world, root);
+    let verb = if launched { "andocken" } else { "auswerfen" };
+    let label = format!("{} {verb}", noun.unwrap_or_default());
+    for mut node in world
+        .query_filtered::<&mut Node, With<ViewerCapsuleButton>>()
+        .iter_mut(world)
+    {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+    for mut text in world
+        .query_filtered::<&mut Text, With<ViewerCapsuleLabel>>()
+        .iter_mut(world)
+    {
+        if text.0 != label {
+            text.0 = label.clone();
+        }
+    }
+}
+
+/// Show the jettison button for ships with containers and keep it current.
+fn update_container_button(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let Some(root) = world.resource::<ModelViewerState>().root else {
+        return;
+    };
+    let display = if crate::cargo_containers::has_containers(world, root) {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    let label = crate::cargo_containers::viewer_label(world, root);
+    for mut node in world
+        .query_filtered::<&mut Node, With<ViewerContainerButton>>()
+        .iter_mut(world)
+    {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+    for mut text in world
+        .query_filtered::<&mut Text, With<ViewerContainerLabel>>()
+        .iter_mut(world)
+    {
+        if text.0 != label {
+            text.0 = label.to_string();
+        }
+    }
+}
+
 fn back_button(scale: f32) -> impl Bundle {
     (
         ViewerButton,
@@ -443,6 +979,41 @@ fn back_button(scale: f32) -> impl Bundle {
         BorderColor::all(BORDER),
         BackgroundColor(BUTTON),
         children![text("Hauptmenue", 18.0, scale, TEXT, Justify::Center)],
+    )
+}
+
+/// In the top row, so that it does not cover the model.
+fn decoy_button(scale: f32) -> impl Bundle {
+    (
+        ViewerDecoyButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::LaunchDecoys),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            top: px(16.0 * scale),
+            right: px(212.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text(
+            "Taeuschkoerper werfen",
+            18.0,
+            scale,
+            TEXT,
+            Justify::Center
+        )],
     )
 }
 
@@ -533,8 +1104,36 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
                 ],
             ),
             back_button(scale),
+            container_button(scale),
+            capsule_button(scale),
+            hangar_button(scale),
+            thruster_button(scale),
+            decoy_button(scale),
+            toggle_button(
+                (ViewerDroneButton, ViewerDroneLabel),
+                ViewerRequest::ToggleDrones,
+                384.0,
+                "Drohnen abdocken",
+                scale
+            ),
+            toggle_button(
+                (ViewerGearButton, ViewerGearLabel),
+                ViewerRequest::ToggleGear,
+                456.0,
+                "Fahrwerk ausfahren",
+                scale
+            ),
+            toggle_button(
+                (ViewerBuildButton, ViewerBuildLabel),
+                ViewerRequest::ToggleBuild,
+                528.0,
+                "Bauen",
+                scale
+            ),
             edge_button(ViewerRequest::Previous, "<", true, scale),
             edge_button(ViewerRequest::Next, ">", false, scale),
+            group_button(ViewerRequest::PreviousGroup, "<<", true, scale),
+            group_button(ViewerRequest::NextGroup, ">>", false, scale),
             (
                 ViewerPanel,
                 scaled_node(440.0, Some(72.0), true),
@@ -557,7 +1156,7 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
                 BorderColor::all(BORDER),
                 Pickable::default(),
                 children![text(
-                    "Drag/Touch: Orbit - Pinch oder +/-: Zoom - WASD/Pfeile: Orbit",
+                    "Drag/Touch: Orbit - Pinch oder +/-: Zoom - WASD/Pfeile: Orbit - X: Drohnen - G: Fahrwerk - B: Bauen - T: Taeuschkoerper - Bild auf/ab oder << >>: Kategorie",
                     13.0,
                     scale,
                     TEXT,
@@ -613,9 +1212,22 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
         {
             continue;
         }
+        // Anything that changes the model shows it finished first.
+        if !matches!(
+            request,
+            ViewerRequest::ZoomIn | ViewerRequest::ZoomOut | ViewerRequest::ToggleBuild
+        ) {
+            crate::build_anim::finish_build(world);
+        }
+        // The build animation must not take the burning decoys apart.
+        if request == ViewerRequest::ToggleBuild {
+            crate::decoys::clear(world);
+        }
         let result = match request {
             ViewerRequest::Previous => previous_model(world).map(|_| ()),
             ViewerRequest::Next => next_model(world).map(|_| ()),
+            ViewerRequest::PreviousGroup => select_group(world, false),
+            ViewerRequest::NextGroup => select_group(world, true),
             ViewerRequest::ZoomIn => {
                 if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
                     state.camera.zoom(ZOOM_IN_FACTOR);
@@ -625,6 +1237,59 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
             ViewerRequest::ZoomOut => {
                 if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
                     state.camera.zoom(ZOOM_OUT_FACTOR);
+                }
+                Ok(())
+            }
+            ViewerRequest::ToggleCapsules => {
+                if let Some(root) = world.resource::<ModelViewerState>().root {
+                    crate::escape_capsules::toggle_capsules(world, root);
+                }
+                Ok(())
+            }
+            ViewerRequest::ToggleHangar => {
+                if let Some(root) = world.resource::<ModelViewerState>().root {
+                    crate::hangar::toggle_hangar(world, root);
+                }
+                Ok(())
+            }
+            ViewerRequest::FireThrusters => {
+                if let Some(root) = world.resource::<ModelViewerState>().root {
+                    crate::rcs::fire_all(world, root);
+                }
+                Ok(())
+            }
+            ViewerRequest::ToggleDrones => {
+                if let Some(root) = world.resource::<ModelViewerState>().root {
+                    crate::drones::toggle_drones(world, root);
+                }
+                Ok(())
+            }
+            ViewerRequest::ToggleGear => {
+                if let Some(root) = world.resource::<ModelViewerState>().root {
+                    crate::landing_gear::toggle_gear(world, root);
+                }
+                Ok(())
+            }
+            ViewerRequest::LaunchDecoys => {
+                let state = world.resource::<ModelViewerState>();
+                if let (Some(root), Some(asset_id)) = (state.root, state.selected_ship()) {
+                    crate::decoys::launch(world, root, asset_id);
+                }
+                Ok(())
+            }
+            ViewerRequest::ToggleBuild => {
+                let state = world.resource::<ModelViewerState>();
+                if let Some(root) = state.root
+                    && buildable(state)
+                {
+                    let ship = state.selected_ship().is_some();
+                    crate::build_anim::toggle_build(world, root, ship);
+                }
+                Ok(())
+            }
+            ViewerRequest::ToggleContainers => {
+                if let Some(root) = world.resource::<ModelViewerState>().root {
+                    crate::cargo_containers::viewer_toggle(world, root);
                 }
                 Ok(())
             }
@@ -650,11 +1315,12 @@ pub(crate) fn enter_viewer(world: &mut World) {
 }
 
 pub(crate) fn leave_viewer(world: &mut World) {
+    crate::build_anim::finish_build(world);
     let root = world
         .get_resource_mut::<ModelViewerState>()
         .and_then(|mut state| state.root.take());
     if let Some(root) = root
-        && let Err(error) = despawn_catalog_model(world, root)
+        && let Err(error) = despawn_model(world, root)
     {
         bevy::log::error!(target: "navpoint::viewer", ?error, "Could not despawn viewer model");
     }
@@ -671,8 +1337,51 @@ pub fn previous_model(world: &mut World) -> Result<Entity, ModelCatalogError> {
     select_relative(world, -1)
 }
 
+/// The category of the model at `index`, as the panel names it.
+fn category_of(index: usize) -> &'static str {
+    match viewer_entries().get(index) {
+        Some(entry) => match entry.category {
+            ModelCategory::Ship => "Schiff",
+            ModelCategory::Weapon => "Waffe",
+        },
+        None => EXHIBITS
+            .get(index - viewer_entries().len())
+            .map_or("", |exhibit| exhibit.category),
+    }
+}
+
+/// First models of the runs of one category.
+fn group_starts() -> Vec<usize> {
+    (0..model_count())
+        .filter(|&index| index == 0 || category_of(index) != category_of(index - 1))
+        .collect()
+}
+
+/// Jump by category, wrapping at both ends.  Backwards goes to the start of
+/// the current category first.
+fn select_group(world: &mut World, forward: bool) -> Result<(), ModelCatalogError> {
+    let current = world
+        .get_resource::<ModelViewerState>()
+        .map_or(0, |state| state.selected_index);
+    let starts = group_starts();
+    let next = if forward {
+        starts.iter().copied().find(|&start| start > current)
+    } else {
+        starts.iter().copied().rfind(|&start| start < current)
+    };
+    let wrapped = if forward {
+        starts.first()
+    } else {
+        starts.last()
+    };
+    let Some(index) = next.or_else(|| wrapped.copied()) else {
+        return Ok(());
+    };
+    replace_model(world, index, false).map(|_| ())
+}
+
 fn select_relative(world: &mut World, direction: isize) -> Result<Entity, ModelCatalogError> {
-    let len = catalog_entries().len();
+    let len = model_count();
     if len == 0 {
         return Err(ModelCatalogError::UnknownModelId(
             "<empty catalog>".to_string(),
@@ -694,19 +1403,36 @@ fn replace_model(
     index: usize,
     reset_orbit: bool,
 ) -> Result<Entity, ModelCatalogError> {
-    let entry = catalog_entries()
-        .get(index)
-        .ok_or_else(|| ModelCatalogError::UnknownModelId(format!("index {index}")))?;
+    if index >= model_count() {
+        return Err(ModelCatalogError::UnknownModelId(format!("index {index}")));
+    }
     let previous = world
         .get_resource::<ModelViewerState>()
         .and_then(|state| state.root);
     if let Some(root) = previous {
-        despawn_catalog_model(world, root)?;
+        despawn_model(world, root)?;
         if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
             state.root = None;
         }
     }
 
+    let Some(&entry) = viewer_entries().get(index) else {
+        let exhibit = &EXHIBITS[index - viewer_entries().len()];
+        let root = viewer_exhibits::spawn(world, exhibit);
+        let mut state = world.resource_mut::<ModelViewerState>();
+        state.selected_index = index;
+        state.root = Some(root);
+        state.last_error = None;
+        if reset_orbit {
+            state.camera = OrbitCamera::default();
+        }
+        state.camera.set_distance(
+            exhibit
+                .camera_distance()
+                .clamp(MIN_ORBIT_DISTANCE, MAX_ORBIT_DISTANCE),
+        );
+        return Ok(root);
+    };
     let root = spawn_catalog_model(world, entry.id, Transform::from_translation(VIEWER_TARGET))?;
     crate::fleet_assets::attach_catalog_runtime_assets(world, root, entry);
     let mut state = world.resource_mut::<ModelViewerState>();
@@ -717,18 +1443,34 @@ fn replace_model(
         state.camera = OrbitCamera::default();
     }
     state.camera.set_distance(recommended_distance(entry));
+    if entry.id == "ship.concept.01.werft" {
+        // Look down onto the dock doors.
+        state.camera = OrbitCamera::default();
+        // The rebuilt ship is a third longer than its catalog entry.
+        state.camera.set_distance(recommended_distance(entry) * 1.3);
+        state.camera.orbit_radians(core::f32::consts::PI, 0.3);
+    }
     Ok(root)
+}
+
+fn model_count() -> usize {
+    viewer_entries().len() + EXHIBITS.len()
+}
+
+fn despawn_model(world: &mut World, root: Entity) -> Result<(), ModelCatalogError> {
+    if world.get::<ExhibitRoot>(root).is_some() {
+        world.despawn(root);
+        return Ok(());
+    }
+    despawn_catalog_model(world, root).map(|_| ())
 }
 
 fn recommended_distance(entry: &ModelCatalogEntry) -> f32 {
     let distance = match entry.geometry {
-        GeometryParameters::Ship(ship) => {
-            if let Some(spec) = crate::fleet_assets::fleet_ship_asset(entry.id) {
+        GeometryParameters::Ship(_) => crate::fleet_assets::fleet_ship_asset(entry.id)
+            .map_or(DEFAULT_ORBIT_DISTANCE, |spec| {
                 spec.length.max(spec.width) * 1.65 + spec.height
-            } else {
-                ship.length.max(ship.wing_span) * 2.0 + ship.tail_height
-            }
-        }
+            }),
         GeometryParameters::Weapon(weapon) => {
             (weapon.body_dimensions.max_element() + weapon.barrel_length * 2.0) * 4.0
         }
@@ -742,9 +1484,24 @@ pub(crate) fn read_keyboard_input(
     screen: Res<AppScreen>,
     settings: Res<SettingsState>,
     mut state: ResMut<ModelViewerState>,
+    requests: Option<ResMut<ViewerRequests>>,
 ) {
     if *screen != AppScreen::ModelViewer || settings.open {
         return;
+    }
+    if let Some(mut requests) = requests {
+        for (key, request) in [
+            (KeyCode::KeyX, ViewerRequest::ToggleDrones),
+            (KeyCode::KeyG, ViewerRequest::ToggleGear),
+            (KeyCode::KeyB, ViewerRequest::ToggleBuild),
+            (KeyCode::KeyT, ViewerRequest::LaunchDecoys),
+            (KeyCode::PageUp, ViewerRequest::PreviousGroup),
+            (KeyCode::PageDown, ViewerRequest::NextGroup),
+        ] {
+            if keys.just_pressed(key) {
+                requests.items.push_back(request);
+            }
+        }
     }
     let left = keys.pressed(KeyCode::KeyA) || keys.pressed(KeyCode::ArrowLeft);
     let right = keys.pressed(KeyCode::KeyD) || keys.pressed(KeyCode::ArrowRight);
@@ -988,23 +1745,25 @@ fn update_viewer_metadata(
     let position = format!(
         "Modell {}/{} - Ziel (0, 0, 0)",
         state.selected_index + 1,
-        catalog_entries().len()
+        model_count()
     );
+    let exhibit = state.selected_exhibit();
     for (mut text, mut color, name, id, category_flag, status_flag, position_flag, error) in
         &mut texts
     {
         if name {
-            **text = ascii_ui_text(entry.display_name);
+            **text = ascii_ui_text(exhibit.map_or(entry.display_name, |e| e.display_name));
         }
         if id {
-            **text = entry.id.to_string();
+            **text = exhibit.map_or(entry.id, |e| e.id).to_string();
         }
         if category_flag {
-            **text = format!("Kategorie: {category}");
+            **text = format!("Kategorie: {}", exhibit.map_or(category, |e| e.category));
         }
         if status_flag {
+            let status = exhibit.map_or(status, |_| "Asset");
             **text = format!("Status: {status}");
-            color.0 = if entry.status == ModelStatus::Concept {
+            color.0 = if exhibit.is_none() && entry.status == ModelStatus::Concept {
                 CONCEPT
             } else {
                 IMPLEMENTED
@@ -1018,7 +1777,7 @@ fn update_viewer_metadata(
         }
     }
     for mut node in &mut warnings {
-        node.display = if entry.status == ModelStatus::Concept {
+        node.display = if exhibit.is_none() && entry.status == ModelStatus::Concept {
             Display::Flex
         } else {
             Display::None
@@ -1041,5 +1800,162 @@ fn update_viewer_buttons(
         } else {
             BUTTON
         };
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::ship_layouts::SHIP_LAYOUTS;
+
+    /// Every model of the viewer in turn: the new controls appear exactly on
+    /// the ships that have hatches, gear or bays.
+    #[test]
+    fn drone_gear_and_bay_controls_follow_the_layouts() {
+        let mut world = World::new();
+        world.init_resource::<ModelViewerState>();
+        world.init_resource::<ViewerRequests>();
+        world.insert_resource(AppScreen::ModelViewer);
+        world.init_resource::<Assets<Mesh>>();
+        world.init_resource::<Assets<StandardMaterial>>();
+        let drones = world.register_system(crate::drones::attach_drone_bays);
+        let gear = world.register_system(crate::landing_gear::attach_landing_gear);
+        let hangars = world.register_system(crate::hangar::attach_hangars);
+        enter_viewer(&mut world);
+        let mut seen = std::collections::BTreeSet::new();
+        for _ in 0..model_count() {
+            for system in [drones, gear, hangars] {
+                world.run_system(system).unwrap();
+            }
+            let state = world.resource::<ModelViewerState>();
+            let root = state.root().unwrap();
+            let ship = state.selected_ship();
+            let layout = ship.and_then(crate::ship_layouts::layout);
+            seen.extend(layout.map(|layout| layout.asset_id));
+            let hatches = layout.is_some_and(|layout| !layout.drones.is_empty());
+            let legs = layout.is_some_and(|layout| !layout.gear.is_empty());
+            let bays = layout.is_some_and(|layout| !layout.bays.is_empty())
+                || ship == Some("ship.concept.01.werft");
+            assert_eq!(
+                crate::drones::is_deployed(&world, root),
+                hatches.then_some(false),
+                "{ship:?}"
+            );
+            assert_eq!(
+                crate::landing_gear::is_extended(&world, root),
+                legs.then_some(false),
+                "{ship:?}"
+            );
+            assert_eq!(
+                crate::hangar::is_open(&world, root),
+                bays.then_some(false),
+                "{ship:?}"
+            );
+            let requests = &mut world.resource_mut::<ViewerRequests>().items;
+            requests.extend([ViewerRequest::ToggleDrones, ViewerRequest::ToggleGear]);
+            process_viewer_requests(&mut world);
+            assert_eq!(
+                crate::drones::is_deployed(&world, root),
+                hatches.then_some(true)
+            );
+            assert_eq!(
+                crate::landing_gear::is_extended(&world, root),
+                legs.then_some(true)
+            );
+            // A salvo from every launcher of a ship, gone with the model.
+            let mut flying = world.query::<&crate::decoys::Decoy>();
+            assert_eq!(flying.iter(&world).count(), 0, "left over");
+            let requests = &mut world.resource_mut::<ViewerRequests>().items;
+            requests.push_back(ViewerRequest::LaunchDecoys);
+            process_viewer_requests(&mut world);
+            assert_eq!(
+                flying.iter(&world).count(),
+                layout.map_or(0, |layout| layout.decoys.len() * 4),
+                "{ship:?}"
+            );
+            next_model(&mut world).unwrap();
+        }
+        assert_eq!(seen.len(), SHIP_LAYOUTS.len(), "every ship is shown");
+    }
+
+    #[test]
+    fn category_jumps_reach_every_weapon_family_and_wrap() {
+        let starts = group_starts();
+        let names = starts
+            .iter()
+            .map(|&index| category_of(index))
+            .collect::<Vec<_>>();
+        for name in [
+            "Turmwaffe Pulslaser",
+            "Festwaffe Railkanone",
+            "Werfer Torpedo",
+            "Geschoss",
+        ] {
+            assert_eq!(
+                names.iter().filter(|known| **known == name).count(),
+                1,
+                "{names:?}"
+            );
+        }
+        let mut world = World::new();
+        world.insert_resource(AppScreen::ModelViewer);
+        world.init_resource::<Assets<Mesh>>();
+        world.init_resource::<Assets<StandardMaterial>>();
+        world.init_resource::<ModelViewerState>();
+        enter_viewer(&mut world);
+        let selected = |world: &World| world.resource::<ModelViewerState>().selected_index();
+        for &start in starts.iter().skip(1) {
+            select_group(&mut world, true).unwrap();
+            assert_eq!(selected(&world), start);
+        }
+        select_group(&mut world, true).unwrap();
+        assert_eq!(selected(&world), starts[0]);
+        select_group(&mut world, false).unwrap();
+        assert_eq!(selected(&world), starts[starts.len() - 1]);
+        // From inside a category first back to its start.
+        next_model(&mut world).unwrap();
+        select_group(&mut world, false).unwrap();
+        assert_eq!(selected(&world), starts[starts.len() - 1]);
+    }
+
+    /// No entry without a released GLB is listed.
+    #[test]
+    fn the_viewer_lists_the_released_models_only() {
+        let count = |category| {
+            viewer_entries()
+                .iter()
+                .filter(|entry| entry.category == category)
+                .count()
+        };
+        assert_eq!(count(ModelCategory::Ship), 17);
+        assert_eq!(count(ModelCategory::Weapon), 3);
+        assert_eq!(model_count(), 20 + EXHIBITS.len());
+    }
+
+    #[test]
+    fn x_g_b_and_t_request_drones_gear_build_and_decoys() {
+        let mut world = World::new();
+        world.init_resource::<ModelViewerState>();
+        world.init_resource::<ViewerRequests>();
+        world.init_resource::<SettingsState>();
+        world.init_resource::<Time>();
+        world.insert_resource(AppScreen::ModelViewer);
+        let mut keys = ButtonInput::<KeyCode>::default();
+        keys.press(KeyCode::KeyX);
+        keys.press(KeyCode::KeyG);
+        keys.press(KeyCode::KeyB);
+        keys.press(KeyCode::KeyT);
+        world.insert_resource(keys);
+        let read = world.register_system(read_keyboard_input);
+        world.run_system(read).unwrap();
+        assert_eq!(
+            world.resource::<ViewerRequests>().items,
+            [
+                ViewerRequest::ToggleDrones,
+                ViewerRequest::ToggleGear,
+                ViewerRequest::ToggleBuild,
+                ViewerRequest::LaunchDecoys
+            ]
+        );
     }
 }

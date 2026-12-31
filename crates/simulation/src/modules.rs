@@ -150,6 +150,74 @@ impl ModuleInventory {
         }
     }
 
+    /// For parts from before a mount was narrowed (the Holk's three outer
+    /// mounts took L weapons): a weapon that no longer fits its mount is taken
+    /// into storage, for the first mount that takes it.  Mounting it there
+    /// brings it back with its rounds.  Call before [`Self::from_runtime_parts`].
+    pub fn retire_oversized_weapons(
+        class: &ShipClassDefinition,
+        modules: &mut Vec<ModuleInstance>,
+        stowed_modules: &mut Vec<StowedModule>,
+        hardpoints: &mut [HardpointInstance],
+    ) {
+        let validator = Self::empty(class);
+        // The mount a module that no longer fits `slot` belongs to instead.
+        let new_home = |definition: &ModuleDefinition, slot: ModuleSlot| {
+            let ModuleSlot::Hardpoint(index) = slot else {
+                return None;
+            };
+            let mount = class.hardpoint_definitions.get(index)?;
+            if mount.accepted_sizes.contains(&definition.size) {
+                return None;
+            }
+            (0..class.hardpoint_definitions.len()).find(|&other| {
+                validator
+                    .check_slot(class, definition, ModuleSlot::Hardpoint(other))
+                    .is_ok()
+            })
+        };
+        let retarget = |hardpoint: &mut HardpointInstance, index: usize| {
+            let definition = &class.hardpoint_definitions[index];
+            hardpoint.definition_index = index;
+            hardpoint.aim_direction = HardpointInstance::new(index, definition).aim_direction;
+            hardpoint.target = None;
+            hardpoint.auto_target = None;
+            hardpoint.triggered = false;
+            hardpoint.charge = 0.0;
+        };
+        for stowed in stowed_modules.iter_mut() {
+            if let Some(index) = new_home(stowed.module.definition, stowed.module.slot) {
+                stowed.module.slot = ModuleSlot::Hardpoint(index);
+                if let Some(hardpoint) = &mut stowed.hardpoint {
+                    retarget(hardpoint, index);
+                }
+            }
+        }
+        let mut position = 0;
+        while position < modules.len() {
+            let Some(index) = new_home(modules[position].definition, modules[position].slot) else {
+                position += 1;
+                continue;
+            };
+            let mut module = modules.remove(position);
+            let ModuleSlot::Hardpoint(old) = module.slot else {
+                continue;
+            };
+            let Some(mount) = hardpoints.get_mut(old) else {
+                continue;
+            };
+            let mut kept = mount.clone();
+            mount.reset(&class.hardpoint_definitions[old]);
+            retarget(&mut kept, index);
+            module.slot = ModuleSlot::Hardpoint(index);
+            stowed_modules.push(StowedModule {
+                module,
+                hardpoint: Some(kept),
+                installed_index: position,
+            });
+        }
+    }
+
     /// Rebuild an inventory from complete runtime parts while preserving the
     /// local instance counter and every occupancy invariant.  This is a general
     /// ECS restoration boundary for adapters; it contains no persistence format
@@ -286,6 +354,19 @@ impl ModuleInventory {
 
     pub fn next_instance_id(&self) -> u64 {
         self.next_instance_id
+    }
+
+    /// Empty the magazine of a weapon: a weapon mounted during play starts
+    /// without rounds and fills them from material, see `equipment`.
+    pub(crate) fn empty_magazine(&mut self, instance_id: u64) {
+        if let Some(hardpoint) = self
+            .hardpoints
+            .iter_mut()
+            .find(|hardpoint| hardpoint.module_instance_id == Some(instance_id))
+        {
+            hardpoint.ammo = 0;
+            hardpoint.reload_progress = 0.0;
+        }
     }
 
     pub fn module_mass(&self) -> f32 {
@@ -665,7 +746,7 @@ impl ModuleInventory {
                 }
                 if definition
                     .weapon
-                    .is_some_and(|weapon| weapon.rotating != hardpoint_definition.is_rotating())
+                    .is_some_and(|weapon| !weapon.fits_mount(hardpoint_definition.is_rotating()))
                 {
                     return Err(ModuleError::IncompatibleHardpoint);
                 }

@@ -9,9 +9,10 @@ use crate::cargo::{
     CargoError, CargoHold, CargoStack, StationInventory, StationPermissions, validate_cargo_class,
 };
 use crate::definitions::{
-    ALLOY_CARGO, CARGO_CLASSES, CargoClassDefinition, DEFENSE_TYPES, EnergyPriority, FiringArc,
-    HardpointDefinition, HardpointType, MEDIUM_LARGE, ModuleType, ORE_CARGO, PRODUCTION_MODULE,
-    REPAIR_MODULE, TURRET_PULSE_WEAPON, TURRET_WEAPON_IDS,
+    ALLOY_CARGO, CargoClassDefinition, DEFENSE_TYPES, ELECTRONICS_CARGO, EnergyPriority,
+    FOOD_CARGO, FiringArc, HULL_SECTION_CARGO, HardpointDefinition, HardpointType, MEDIUM_LARGE,
+    ModuleType, ORE_CARGO, POWER_CELL_CARGO, PRODUCTION_MODULE, REPAIR_MODULE, STRUCTURE_CARGO,
+    TURRET_PULSE_WEAPON, TURRET_WEAPON_IDS,
 };
 use crate::energy::{ConsumerId, ConsumerState, EnergyConsumerRequest, EnergyError, EnergyState};
 use crate::modules::{ModuleError, StationModuleInstance, StationModuleInventory};
@@ -26,7 +27,7 @@ pub const STATION_CARGO_MASS_CAPACITY: f32 = 10_000.0;
 /// bounded module buffer rather than an unbounded side vector.
 pub const STATION_MODULE_BUFFER_VOLUME_CAPACITY: f32 = 128.0;
 pub const STATION_MODULE_BUFFER_MASS_CAPACITY: f32 = 128.0;
-pub const STATION_HULL_MAX: f32 = 1_000.0;
+pub const STATION_HULL_MAX: f32 = 1_400.0;
 
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct StationBufferCapacity {
@@ -239,7 +240,17 @@ impl StationTrade {
 impl Default for StationTrade {
     fn default() -> Self {
         Self {
-            offered_classes: CARGO_CLASSES.to_vec(),
+            // The classes of the prototype trade; the goods of the station
+            // economy are kept in the terminals.
+            offered_classes: vec![
+                &ORE_CARGO,
+                &FOOD_CARGO,
+                &ALLOY_CARGO,
+                &HULL_SECTION_CARGO,
+                &STRUCTURE_CARGO,
+                &ELECTRONICS_CARGO,
+                &POWER_CELL_CARGO,
+            ],
         }
     }
 }

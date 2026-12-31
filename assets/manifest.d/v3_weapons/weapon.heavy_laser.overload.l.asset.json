@@ -1,0 +1,137 @@
+{
+  "asset_id": "weapon.heavy_laser.overload.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.heavy_laser.overload.l.blend",
+    "sha256": "6172132a09cfcd308f309944c4d1655db193a8409e772ffd7ea4caab88c5b2e4"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.heavy_laser.overload.l"
+  ],
+  "family": "heavy_laser",
+  "variant": "overload",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 708,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.6046,
+          -1.18,
+          -4.06
+        ],
+        "max": [
+          1.6046,
+          1.5653,
+          3.4
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 334,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.6046,
+          -1.18,
+          -4.06
+        ],
+        "max": [
+          1.6046,
+          1.5653,
+          3.4
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 146,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.6046,
+          -1.18,
+          -4.03
+        ],
+        "max": [
+          1.6046,
+          1.5653,
+          3.4
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.overload.l.lod0.glb",
+      "bytes": 102776,
+      "sha256": "8a8aaf7e6a65edc721e93fcad1ab5b11f8afc4c98ee068e27abaae37eb4467b4"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.overload.l.lod1.glb",
+      "bytes": 52224,
+      "sha256": "ed9c26fb686138198e1340de56a74b4c1d9237cf68afd967c551b09cdb3234b6"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.overload.l.lod2.glb",
+      "bytes": 25720,
+      "sha256": "601e2c515542595ede34d1385af1a772c4a9e030c5d7d8f37c7700b92b386815"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.overload.l_collision.glb",
+      "bytes": 1592,
+      "sha256": "df5ed110b30473dcc427608139ca9baf0ce878048095d065d93915823045aba0"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.heavy_laser.l.png",
+      "sha256": "150a0cc586bc37842fccba1ec075072fe9d713f810215aa2208430973c065023",
+      "column": 3
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "fixed",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.heavy_laser.overload.l_0",
+      "position": [
+        0.0,
+        0.0,
+        -4.02
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "asset_id": "weapon.mining_beam_turret.blast.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.mining_beam_turret.blast.l.blend",
+    "sha256": "a9479e4c384259744e78fdf1538de20c33d426c85105baa8bf9d55be87b9b158"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.mining_beam_turret.blast.l"
+  ],
+  "family": "mining_beam_turret",
+  "variant": "blast",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 684,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.95,
+          -0.0,
+          -3.04
+        ],
+        "max": [
+          1.95,
+          3.44,
+          2.2
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 390,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.95,
+          -0.0,
+          -3.04
+        ],
+        "max": [
+          1.95,
+          3.44,
+          1.975
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 144,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.575,
+          0.0,
+          -2.6
+        ],
+        "max": [
+          1.575,
+          3.44,
+          1.975
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.mining_beam_turret.blast.l.lod0.glb",
+      "bytes": 99516,
+      "sha256": "d861740755e508d2f47b49cb5e8b8aca0560558477fa681694b64ceb93cf9c3d"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.mining_beam_turret.blast.l.lod1.glb",
+      "bytes": 61536,
+      "sha256": "b786b7e89ef0c919216b77a11101c169520324ff00682018b39db271dcefd2bd"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.mining_beam_turret.blast.l.lod2.glb",
+      "bytes": 26408,
+      "sha256": "d7ca764c5f8e48f47d012fedd28fc693626479b9efcc1ccbd605f7de8831c878"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.mining_beam_turret.blast.l_collision.glb",
+      "bytes": 1576,
+      "sha256": "a0e30d725327605e7405b0b256a7acabe15800ee2888de573523579d320f53a6"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.mining_beam_turret.l.png",
+      "sha256": "3e136bf7fca5449389c1cd3921aab4ed98a9fc6d48729c7b3695f781e95895e6",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "turret",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        2.2,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.mining_beam_turret.blast.l_0",
+      "position": [
+        0.0,
+        2.2,
+        -2.6
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.swarm_dense",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.swarm_dense.blend",
+    "sha256": "d2dd87add7b7389e674705a4cfac3343ee840f61eb89456c1b9c08f3bb09161b"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:swarm_dense"
+  ],
+  "ammunition": "swarm_dense",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 92,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.2167,
+          -0.2167,
+          -0.425
+        ],
+        "max": [
+          0.2167,
+          0.2167,
+          0.485
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 72,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.2167,
+          -0.2167,
+          -0.425
+        ],
+        "max": [
+          0.2167,
+          0.2167,
+          0.485
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 50,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.2167,
+          -0.2167,
+          -0.425
+        ],
+        "max": [
+          0.2167,
+          0.2167,
+          0.485
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.swarm_dense.lod0.glb",
+      "bytes": 17256,
+      "sha256": "13341e03bcf9423ef977bc623eb1f5ae84d8f5bf85b15e834e1f6ec6d211cc2e"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.swarm_dense.lod1.glb",
+      "bytes": 14928,
+      "sha256": "6fe35a8d7647fda1855c07562853dd56fd53d7ee0446b87afc502b2116213517"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.swarm_dense.lod2.glb",
+      "bytes": 12384,
+      "sha256": "08d2a26f7fa07a488baa9740eb6b3fea3446ac34cd32393244f5ed20fe72689b"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.swarm_dense_collision.glb",
+      "bytes": 1592,
+      "sha256": "b2a1d13c14bc902c10c392b003499a9a65c5d2359e5ccbe2423830627f7d40a6"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.swarm.png",
+      "sha256": "8998fd6d88f80a99c042ec6ec97f60e30e4713fc264f52240dfd5c475ef3ce77",
+      "column": 3
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

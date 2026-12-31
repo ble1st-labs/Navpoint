@@ -4,15 +4,25 @@ use bevy_ecs::prelude::*;
 use std::collections::VecDeque;
 
 use crate::cargo::{CargoError, CargoTransferDirection, CargoTransferReceipt, transfer_cargo};
+use crate::commands_fleet::{FleetAction, FleetError};
+use crate::construction::{
+    BuildProduct, ConstructionError, MaterialSource, cancel_build, deliver_material, order_build,
+};
+use crate::coupling::{CouplingError, release_coupling, request_coupling};
 use crate::definitions::{CargoClassDefinition, ModuleDefinition, ModuleSlot};
+use crate::docking::DockKind;
 use crate::escape_pods::{EscapePodError, command_involves_ejected};
+use crate::fire_control::{TurretMode, set_turret_mode};
 use crate::modules::{ModuleError, ModuleInventory};
-use crate::state::{mount_module, set_module_active, unmount_module};
+use crate::moorings::{ShipChangeError, board, take_over};
+use crate::player_orders::{OrderError, accept_order, return_order};
+use crate::state::{mount_module, set_module_active, swap_reactor, swap_weapon, unmount_module};
 use crate::station_modules::{
     ProductionStartCommand, RepairRequestCommand, StationModuleError, cancel_repair,
     request_repair, set_production_enabled, set_station_module_active, start_production,
     station_defense_module,
 };
+use crate::terminal::{TerminalError, hand_out_container, transfer_container_cargo};
 use crate::turrets::WeaponError;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -50,9 +60,26 @@ pub enum SimulationCommand {
         definition: &'static ModuleDefinition,
         slot: ModuleSlot,
     },
+    /// Exchange the weapon of a mount while docked; `None` removes it.
+    SwapWeapon {
+        ship: Entity,
+        hardpoint_index: usize,
+        definition: Option<&'static ModuleDefinition>,
+    },
+    /// Exchange the reactor of a generator slot while docked.
+    SwapReactor {
+        ship: Entity,
+        internal_index: usize,
+        definition: &'static ModuleDefinition,
+    },
     UnmountModule {
         ship: Entity,
         instance_id: u64,
+    },
+    /// The one setting of all rotating guns of a player ship.
+    SetTurretMode {
+        ship: Entity,
+        mode: TurretMode,
     },
     SetModuleActive {
         ship: Entity,
@@ -103,6 +130,75 @@ pub enum SimulationCommand {
         station: Entity,
         instance_id: u64,
         enabled: bool,
+    },
+    /// Have the terminal put the stored container with this number out.
+    HandOutContainer {
+        ship: Entity,
+        container: u32,
+    },
+    /// `ship` flies to `partner` and mates their airlocks.
+    Couple {
+        ship: Entity,
+        partner: Entity,
+    },
+    /// End the coupling of `ship`.
+    Uncouple {
+        ship: Entity,
+    },
+    /// Move cargo between a ship docked at the station and a container stored
+    /// there: `Load` into the ship, `Unload` into the container.
+    ContainerTransfer {
+        ship: Entity,
+        container: u32,
+        class: &'static CargoClassDefinition,
+        quantity: f32,
+        direction: CargoTransferDirection,
+    },
+    /// Order `product` from the builder of kind `builder` next to `ship`.
+    OrderBuild {
+        ship: Entity,
+        builder: DockKind,
+        product: BuildProduct,
+    },
+    /// Bring the goods the order in dock `slot` still misses.
+    DeliverBuildMaterial {
+        ship: Entity,
+        builder: DockKind,
+        slot: u8,
+        source: MaterialSource,
+    },
+    /// Give the order in dock `slot` up before building begins.
+    CancelBuild {
+        ship: Entity,
+        builder: DockKind,
+        slot: u8,
+    },
+    /// Leave `ship` where it is and fly the finished ship in place `slot` of
+    /// the builder next to it.
+    TakeOverShip {
+        ship: Entity,
+        builder: DockKind,
+        slot: u8,
+    },
+    /// Leave `ship` and fly `partner`, a ship of one's own coupled to it.
+    BoardShip {
+        ship: Entity,
+        partner: Entity,
+    },
+    /// Orders for an NPC or a moored ship, see [`crate::commands_fleet`].
+    Fleet {
+        ship: Entity,
+        action: FleetAction,
+    },
+    /// Take the freight order with this number, see [`crate::player_orders`].
+    AcceptOrder {
+        ship: Entity,
+        order: u32,
+    },
+    /// Give an accepted freight order back.
+    ReturnOrder {
+        ship: Entity,
+        order: u32,
     },
 }
 
@@ -178,6 +274,18 @@ pub enum CommandError {
     Weapon(WeaponError),
     StationModule(StationModuleError),
     EscapePod(EscapePodError),
+    Terminal(TerminalError),
+    Coupling(CouplingError),
+    Construction(ConstructionError),
+    ShipChange(ShipChangeError),
+    Fleet(FleetError),
+    Order(OrderError),
+}
+
+impl From<OrderError> for CommandError {
+    fn from(error: OrderError) -> Self {
+        Self::Order(error)
+    }
 }
 
 impl From<CargoError> for CommandError {
@@ -204,6 +312,36 @@ impl From<StationModuleError> for CommandError {
     }
 }
 
+impl From<TerminalError> for CommandError {
+    fn from(error: TerminalError) -> Self {
+        Self::Terminal(error)
+    }
+}
+
+impl From<CouplingError> for CommandError {
+    fn from(error: CouplingError) -> Self {
+        Self::Coupling(error)
+    }
+}
+
+impl From<ShipChangeError> for CommandError {
+    fn from(error: ShipChangeError) -> Self {
+        Self::ShipChange(error)
+    }
+}
+
+impl From<ConstructionError> for CommandError {
+    fn from(error: ConstructionError) -> Self {
+        Self::Construction(error)
+    }
+}
+
+impl From<FleetError> for CommandError {
+    fn from(error: FleetError) -> Self {
+        Self::Fleet(error)
+    }
+}
+
 impl From<EscapePodError> for CommandError {
     fn from(error: EscapePodError) -> Self {
         Self::EscapePod(error)
@@ -215,6 +353,11 @@ pub enum CommandSuccess {
     CargoTransferred(CargoTransferReceipt),
     ModuleMounted(u64),
     ModuleUnmounted(u64),
+    /// The instance on the mount after the exchange.
+    WeaponSwapped(Option<u64>),
+    /// The instance in the generator slot after the exchange.
+    ReactorSwapped(u64),
+    TurretModeChanged,
     ModuleActivationChanged,
     TargetAssigned,
     WeaponEnableChanged,
@@ -227,6 +370,22 @@ pub enum CommandSuccess {
     RepairCancelled,
     ProductionStarted(u64),
     ProductionEnableChanged,
+    ContainerHandOutStarted,
+    CouplingStarted,
+    Uncoupled,
+    ContainerTransferred(CargoTransferReceipt),
+    /// The dock that took the order.
+    BuildOrdered(u8),
+    /// `complete`: nothing is missing any more, building has begun.
+    BuildMaterialDelivered {
+        complete: bool,
+    },
+    BuildCancelled,
+    /// The ship the player flies now.
+    ShipChanged(Entity),
+    FleetOrdered,
+    OrderAccepted,
+    OrderReturned,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -539,6 +698,27 @@ pub fn execute_command(
                 .map(|module| CommandSuccess::ModuleUnmounted(module.instance_id))
                 .map_err(CommandError::from)
         }
+        SimulationCommand::SwapWeapon {
+            ship,
+            hardpoint_index,
+            definition,
+        } => swap_weapon(world, ship, hardpoint_index, definition)
+            .map(CommandSuccess::WeaponSwapped)
+            .map_err(CommandError::from),
+        SimulationCommand::SwapReactor {
+            ship,
+            internal_index,
+            definition,
+        } => swap_reactor(world, ship, internal_index, definition)
+            .map(CommandSuccess::ReactorSwapped)
+            .map_err(CommandError::from),
+        SimulationCommand::SetTurretMode { ship, mode } => {
+            if set_turret_mode(world, ship, mode) {
+                Ok(CommandSuccess::TurretModeChanged)
+            } else {
+                Err(WeaponError::UnsupportedOwner.into())
+            }
+        }
         SimulationCommand::SetModuleActive {
             ship,
             instance_id,
@@ -607,6 +787,74 @@ pub fn execute_command(
             enabled,
         } => set_production_enabled(world, station, instance_id, enabled)
             .map(|()| CommandSuccess::ProductionEnableChanged)
+            .map_err(CommandError::from),
+        SimulationCommand::HandOutContainer { ship, container } => {
+            hand_out_container(world, ship, container)
+                .map(|()| CommandSuccess::ContainerHandOutStarted)
+                .map_err(CommandError::from)
+        }
+        SimulationCommand::Couple { ship, partner } => request_coupling(world, ship, partner)
+            .map(|()| CommandSuccess::CouplingStarted)
+            .map_err(CommandError::from),
+        // Without a coupling there is nothing to end.
+        SimulationCommand::Uncouple { ship } => {
+            if release_coupling(world, ship) {
+                Ok(CommandSuccess::Uncoupled)
+            } else {
+                Err(CouplingError::Unavailable.into())
+            }
+        }
+        SimulationCommand::ContainerTransfer {
+            ship,
+            container,
+            class,
+            quantity,
+            direction,
+        } => transfer_container_cargo(world, ship, container, class, quantity, direction)
+            .map(CommandSuccess::ContainerTransferred)
+            .map_err(CommandError::from),
+        SimulationCommand::OrderBuild {
+            ship,
+            builder,
+            product,
+        } => order_build(world, ship, builder, product)
+            .map(CommandSuccess::BuildOrdered)
+            .map_err(CommandError::from),
+        SimulationCommand::DeliverBuildMaterial {
+            ship,
+            builder,
+            slot,
+            source,
+        } => deliver_material(world, ship, builder, slot, source)
+            .map(|complete| CommandSuccess::BuildMaterialDelivered { complete })
+            .map_err(CommandError::from),
+        SimulationCommand::CancelBuild {
+            ship,
+            builder,
+            slot,
+        } => cancel_build(world, ship, builder, slot)
+            .map(|()| CommandSuccess::BuildCancelled)
+            .map_err(CommandError::from),
+        SimulationCommand::TakeOverShip {
+            ship,
+            builder,
+            slot,
+        } => take_over(world, ship, builder, slot)
+            .map(CommandSuccess::ShipChanged)
+            .map_err(CommandError::from),
+        SimulationCommand::BoardShip { ship, partner } => board(world, ship, partner)
+            .map(|()| CommandSuccess::ShipChanged(partner))
+            .map_err(CommandError::from),
+        SimulationCommand::Fleet { ship, action } => {
+            crate::commands_fleet::execute(world, ship, action)
+                .map(|()| CommandSuccess::FleetOrdered)
+                .map_err(CommandError::from)
+        }
+        SimulationCommand::AcceptOrder { ship, order } => accept_order(world, ship, order)
+            .map(|()| CommandSuccess::OrderAccepted)
+            .map_err(CommandError::from),
+        SimulationCommand::ReturnOrder { ship, order } => return_order(world, ship, order)
+            .map(|()| CommandSuccess::OrderReturned)
             .map_err(CommandError::from),
     }
 }

@@ -16,12 +16,13 @@ use navpoint_simulation::{
     StationModuleInventory, StationPermissions, StationTrade, StoredAsteroid, StoredNpc,
     StoredSectorState, StoredStation, StowedModule,
 };
-use rusqlite::{Connection, Row};
+use rusqlite::{Connection, OptionalExtension, Row};
 
 use crate::codec::{
     cargo_class, decode_strings, encode_strings, hardpoint_definition, i64_to_u64, i64_to_usize,
     module_definition, recipe, u64_to_i64, usize_to_i64,
 };
+use crate::construction::{dock_index, dock_kind};
 use crate::snapshot::{F32Bits, Vec3Bits};
 use crate::{PersistenceError, Result};
 
@@ -99,10 +100,12 @@ pub(crate) struct InactiveHardpointSnapshot {
     pub charge: F32Bits,
     pub cooldown_remaining: F32Bits,
     pub ammo: u32,
+    pub reload_progress: F32Bits,
+    pub mining_buffer: F32Bits,
 }
 
 impl InactiveHardpointSnapshot {
-    fn capture(hp: &HardpointInstance) -> Self {
+    pub(crate) fn capture(hp: &HardpointInstance) -> Self {
         Self {
             definition_index: hp.definition_index as u32,
             module_instance_id: hp.module_instance_id,
@@ -113,6 +116,8 @@ impl InactiveHardpointSnapshot {
             charge: F32Bits::new(hp.charge),
             cooldown_remaining: F32Bits::new(hp.cooldown_remaining),
             ammo: hp.ammo,
+            reload_progress: F32Bits::new(hp.reload_progress),
+            mining_buffer: F32Bits::new(hp.mining_buffer),
         }
     }
 
@@ -128,6 +133,10 @@ impl InactiveHardpointSnapshot {
             charge: self.charge.get(),
             cooldown_remaining: self.cooldown_remaining.get(),
             ammo: self.ammo,
+            reload_progress: self.reload_progress.get(),
+            // Chosen again in the next step.
+            auto_target: None,
+            mining_buffer: self.mining_buffer.get(),
         }
     }
 }
@@ -170,6 +179,8 @@ pub(crate) struct InactiveMinerSnapshot {
     pub pulse_seconds: F32Bits,
     pub yield_per_pulse: F32Bits,
     pub ore_buffer: F32Bits,
+    /// Index in `DockKind::ALL` of the station it supplies.
+    pub deliver: Option<u32>,
 }
 
 impl InactiveMinerSnapshot {
@@ -188,6 +199,7 @@ impl InactiveMinerSnapshot {
             pulse_seconds: F32Bits::new(miner.pulse_seconds),
             yield_per_pulse: F32Bits::new(miner.yield_per_pulse),
             ore_buffer: F32Bits::new(miner.ore_buffer),
+            deliver: miner.deliver.map(dock_index),
         }
     }
 
@@ -206,6 +218,8 @@ impl InactiveMinerSnapshot {
             pulse_seconds: self.pulse_seconds.get(),
             yield_per_pulse: self.yield_per_pulse.get(),
             ore_buffer: self.ore_buffer.get(),
+            // Checked when it was read.
+            deliver: self.deliver.and_then(|index| dock_kind(index).ok()),
         }
     }
 }
@@ -256,6 +270,24 @@ pub(crate) struct InactiveSectorSnapshot {
     pub stations: Vec<InactiveStationSnapshot>,
     pub npcs: Vec<InactiveNpcSnapshot>,
     pub asteroids: Vec<InactiveAsteroidSnapshot>,
+}
+
+impl InactiveSectorSnapshot {
+    /// See [`crate::snapshot::M2Snapshot::fill_missing_hardpoints`].
+    pub(crate) fn fill_missing_hardpoints(&mut self) -> Result<()> {
+        for npc in &mut self.npcs {
+            let class = crate::codec::ship_class(&npc.class_id)?;
+            let saved = npc.hardpoints.len();
+            for (ordinal, definition) in class.hardpoint_definitions.iter().enumerate().skip(saved)
+            {
+                npc.hardpoints
+                    .push(InactiveHardpointSnapshot::capture(&HardpointInstance::new(
+                        ordinal, definition,
+                    )));
+            }
+        }
+        Ok(())
+    }
 }
 
 pub(crate) fn capture_active_asteroids(world: &World) -> Vec<InactiveAsteroidSnapshot> {
@@ -502,6 +534,7 @@ fn restore_module_slot(slot_kind: &str, slot_ordinal: u32) -> Result<ModuleSlot>
 
 pub(crate) fn restore_inactive_sectors(
     snapshots: &[InactiveSectorSnapshot],
+    old_rules: bool,
 ) -> Result<SectorStore> {
     let mut store = SectorStore::default();
     for sector in snapshots {
@@ -572,7 +605,13 @@ pub(crate) fn restore_inactive_sectors(
                 module_instance_id: st.defense.module_instance_id,
                 definition: defense_def,
             };
-            let mut energy = EnergyState::full(st.energy_capacity.get(), st.energy_rate.get());
+            let (mut hull, mut hull_max) = (st.hull.get(), st.hull_max.get());
+            let mut rate = st.energy_rate.get();
+            if old_rules {
+                (hull, hull_max) = crate::revision::station_hull(hull, hull_max);
+                rate = crate::revision::station_production(rate);
+            }
+            let mut energy = EnergyState::full(st.energy_capacity.get(), rate);
             energy.stored = st.energy_stored.get();
             stations.push(StoredStation {
                 color_id: st.color_id as usize,
@@ -593,10 +632,7 @@ pub(crate) fn restore_inactive_sectors(
                 modules,
                 defense,
                 trade: StationTrade { offered_classes },
-                hull: StationHull {
-                    hull: st.hull.get(),
-                    hull_max: st.hull_max.get(),
-                },
+                hull: StationHull { hull, hull_max },
                 energy,
             });
         }
@@ -635,11 +671,24 @@ pub(crate) fn restore_inactive_sectors(
                     installed_index: s.installed_index as usize,
                 });
             }
-            let hardpoints = npc
+            let mut hardpoints = npc
                 .hardpoints
                 .iter()
                 .map(InactiveHardpointSnapshot::restore)
                 .collect::<Vec<_>>();
+            let old = old_rules.then(|| crate::revision::OldShip::new(class, &installed));
+            if old_rules {
+                installed
+                    .iter_mut()
+                    .chain(stowed.iter_mut().map(|stowed| &mut stowed.module))
+                    .for_each(crate::revision::clamp_module_hull);
+                ModuleInventory::retire_oversized_weapons(
+                    class,
+                    &mut installed,
+                    &mut stowed,
+                    &mut hardpoints,
+                );
+            }
             let modules = ModuleInventory::from_runtime_parts(
                 class,
                 installed,
@@ -652,7 +701,13 @@ pub(crate) fn restore_inactive_sectors(
             state.hull = npc.hull.get();
             state.propulsion_supply_ratio = npc.propulsion_supply_ratio.get();
             state.last_propulsion_demand = npc.last_propulsion_demand.get();
-            let mut energy = EnergyState::full(npc.energy_capacity.get(), npc.energy_rate.get());
+            let mut rate = npc.energy_rate.get();
+            if let Some(old) = old {
+                state.hull = old.hull(state.hull, state.hull_max);
+                rate = navpoint_simulation::derive_ship_state(class, &modules, &cargo)
+                    .energy_production;
+            }
+            let mut energy = EnergyState::full(npc.energy_capacity.get(), rate);
             energy.stored = npc.energy_stored.get();
             let trader = match npc.trader.as_ref() {
                 Some(t) => {
@@ -676,6 +731,8 @@ pub(crate) fn restore_inactive_sectors(
                 None => None,
             };
             npcs.push(StoredNpc {
+                // Restored by `fleet_orders`.
+                fleet: None,
                 position: npc.position.get(),
                 velocity: npc.velocity.get(),
                 heading: Heading::new(npc.yaw.get(), npc.pitch.get()),
@@ -696,6 +753,7 @@ pub(crate) fn restore_inactive_sectors(
                 shield: navpoint_simulation::ShieldState::full(class.shield),
                 modules,
                 cargo,
+                containers: Vec::new(),
                 energy,
                 control_input: None,
             });
@@ -724,6 +782,66 @@ pub(crate) fn restore_inactive_sectors(
         );
     }
     Ok(store)
+}
+
+/// Reload and mining progress of the NPC mounts, beside the versioned
+/// migration so that older saves stay loadable.  Mounts without progress have
+/// no row.
+pub(crate) const CREATE_PROGRESS_TABLE: &str =
+    "CREATE TABLE IF NOT EXISTS inactive_hardpoint_progress (
+    save_id TEXT NOT NULL,
+    numeric_sector_id INTEGER NOT NULL,
+    npc_ordinal INTEGER NOT NULL,
+    stowed INTEGER NOT NULL,
+    ordinal INTEGER NOT NULL,
+    reload_progress INTEGER NOT NULL,
+    mining_buffer INTEGER NOT NULL,
+    PRIMARY KEY(save_id, numeric_sector_id, npc_ordinal, stowed, ordinal)
+);";
+
+/// Where a stored mount stands: sector, NPC, stowed or installed, ordinal.
+type ProgressKey<'a> = (&'a str, i64, i64, bool, i64);
+
+fn write_progress(
+    connection: &Connection,
+    (save_id, sector_id, npc_ord, stowed, ordinal): ProgressKey<'_>,
+    hardpoint: &InactiveHardpointSnapshot,
+) -> Result<()> {
+    if (hardpoint.reload_progress, hardpoint.mining_buffer) == Default::default() {
+        return Ok(());
+    }
+    connection.execute(
+        "INSERT INTO inactive_hardpoint_progress(save_id, numeric_sector_id, npc_ordinal, stowed, ordinal, reload_progress, mining_buffer) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+        rusqlite::params![
+            save_id,
+            sector_id,
+            npc_ord,
+            stowed,
+            ordinal,
+            hardpoint.reload_progress.0,
+            hardpoint.mining_buffer.0
+        ],
+    )?;
+    Ok(())
+}
+
+fn read_progress(
+    connection: &Connection,
+    (save_id, sector_id, npc_ord, stowed, ordinal): ProgressKey<'_>,
+    hardpoint: &mut InactiveHardpointSnapshot,
+) -> Result<()> {
+    let found = connection
+        .query_row(
+            "SELECT reload_progress, mining_buffer FROM inactive_hardpoint_progress WHERE save_id = ?1 AND numeric_sector_id = ?2 AND npc_ordinal = ?3 AND stowed = ?4 AND ordinal = ?5",
+            rusqlite::params![save_id, sector_id, npc_ord, stowed, ordinal],
+            |row| Ok((F32Bits(row.get(0)?), F32Bits(row.get(1)?))),
+        )
+        .optional()?;
+    if let Some((reload_progress, mining_buffer)) = found {
+        hardpoint.reload_progress = reload_progress;
+        hardpoint.mining_buffer = mining_buffer;
+    }
+    Ok(())
 }
 
 fn blob(bits: F32Bits) -> Vec<u8> {
@@ -783,13 +901,27 @@ fn read_opt_u64(row: &Row<'_>, col: &str) -> Result<Option<u64>> {
     }
 }
 
+pub(crate) const CREATE_DELIVERY_TABLES: &str = "CREATE TABLE IF NOT EXISTS miner_delivery (
+    entity_id TEXT PRIMARY KEY,
+    station INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS inactive_miner_delivery (
+    numeric_sector_id INTEGER NOT NULL,
+    npc_ordinal INTEGER NOT NULL,
+    station INTEGER NOT NULL,
+    PRIMARY KEY(numeric_sector_id, npc_ordinal)
+);";
+
 pub(crate) fn clear_inactive_sectors(connection: &Connection) -> Result<()> {
     for table in [
         "npc_miner_state",
+        "miner_delivery",
+        "inactive_miner_delivery",
         "sector_asteroids",
         "inactive_sector_station_module_cargo",
         "inactive_sector_station_modules",
         "inactive_sector_npc_hardpoints",
+        "inactive_hardpoint_progress",
         "inactive_sector_npc_modules",
         "inactive_sector_cargo_stacks",
         "inactive_sector_asteroids",
@@ -892,7 +1024,33 @@ pub(crate) fn write_active_miner(
             blob(miner.ore_buffer),
         ],
     )?;
+    // A table of its own, so the miner tables of older saves stay as they are.
+    if let Some(station) = miner.deliver {
+        connection.execute(
+            "INSERT INTO miner_delivery(entity_id, station) VALUES (?1, ?2)",
+            rusqlite::params![entity_id, station],
+        )?;
+    }
     Ok(())
+}
+
+/// The station a miner supplies, if the query has a row.
+fn read_delivery(
+    connection: &Connection,
+    query: &str,
+    params: impl rusqlite::Params,
+) -> Result<Option<u32>> {
+    let station = connection
+        .query_row(query, params, |row| row.get::<_, u32>(0))
+        .optional()?;
+    if let Some(index) = station
+        && dock_kind(index)?.spec().terminal.is_none()
+    {
+        return Err(PersistenceError::InvalidState(
+            "a miner supplies a station without stock".to_string(),
+        ));
+    }
+    Ok(station)
 }
 
 pub(crate) fn read_active_miner(
@@ -920,6 +1078,11 @@ pub(crate) fn read_active_miner(
         pulse_seconds: read_bits(row, "pulse_seconds")?,
         yield_per_pulse: read_bits(row, "yield_per_pulse")?,
         ore_buffer: read_bits(row, "ore_buffer")?,
+        deliver: read_delivery(
+            connection,
+            "SELECT station FROM miner_delivery WHERE entity_id = ?1",
+            rusqlite::params![entity_id],
+        )?,
     }))
 }
 
@@ -1024,6 +1187,13 @@ fn write_npc_module(
             hp.map(|h| i64::from(h.ammo)),
         ],
     )?;
+    if let Some(hp) = hp {
+        write_progress(
+            connection,
+            (save_id, sector_id, npc_ord, true, module_ord),
+            hp,
+        )?;
+    }
     Ok(())
 }
 
@@ -1041,7 +1211,7 @@ fn read_npc_modules(
     let mut out = Vec::new();
     while let Some(row) = rows.next()? {
         let hp_def_idx = read_opt_u32(row, "hp_definition_index")?;
-        let stowed_hardpoint = if let Some(def_idx) = hp_def_idx {
+        let mut stowed_hardpoint = if let Some(def_idx) = hp_def_idx {
             Some(InactiveHardpointSnapshot {
                 definition_index: def_idx,
                 module_instance_id: read_opt_u64(row, "hp_module_instance_id")?,
@@ -1067,10 +1237,21 @@ fn read_npc_modules(
                 )?,
                 ammo: read_opt_u32(row, "hp_ammo")?
                     .ok_or_else(|| PersistenceError::InvalidState("missing hp_ammo".to_string()))?,
+                reload_progress: F32Bits::default(),
+                mining_buffer: F32Bits::default(),
             })
         } else {
             None
         };
+        if let Some(hardpoint) = &mut stowed_hardpoint {
+            // Modules are written and read in the same order.
+            let ordinal = out.len() as i64;
+            read_progress(
+                connection,
+                (save_id, sector_id, npc_ord, true, ordinal),
+                hardpoint,
+            )?;
+        }
         out.push(InactiveNpcModuleSnapshot {
             installed_index: read_u32(row, "installed_index")?,
             instance_id: i64_to_u64(row.get("instance_id")?, "inactive npc module instance_id")?,
@@ -1111,7 +1292,16 @@ fn read_npc_hardpoints(
             charge: read_bits(row, "charge")?,
             cooldown_remaining: read_bits(row, "cooldown_remaining")?,
             ammo: read_u32(row, "ammo")?,
+            reload_progress: F32Bits::default(),
+            mining_buffer: F32Bits::default(),
         });
+    }
+    for (ordinal, hardpoint) in out.iter_mut().enumerate() {
+        read_progress(
+            connection,
+            (save_id, sector_id, npc_ord, false, ordinal as i64),
+            hardpoint,
+        )?;
     }
     Ok(out)
 }
@@ -1343,6 +1533,12 @@ pub(crate) fn write_inactive_sectors(
                     m.map(|mi| blob(mi.ore_buffer)),
                 ],
             )?;
+            if let Some(station) = m.and_then(|mi| mi.deliver) {
+                connection.execute(
+                    "INSERT INTO inactive_miner_delivery(numeric_sector_id, npc_ordinal, station) VALUES (?1, ?2, ?3)",
+                    rusqlite::params![sector_id_i64, ord_i64, station],
+                )?;
+            }
             write_cargo_stacks(
                 connection,
                 save_id,
@@ -1397,6 +1593,17 @@ pub(crate) fn write_inactive_sectors(
                         blob(hp.cooldown_remaining),
                         i64::from(hp.ammo),
                     ],
+                )?;
+                write_progress(
+                    connection,
+                    (
+                        save_id,
+                        sector_id_i64,
+                        ord_i64,
+                        false,
+                        usize_to_i64(h_ord, "inactive npc hardpoint_ordinal")?,
+                    ),
+                    hp,
                 )?;
             }
         }
@@ -1619,6 +1826,11 @@ fn read_npc_row(
             pulse_seconds,
             yield_per_pulse,
             ore_buffer,
+            deliver: read_delivery(
+                connection,
+                "SELECT station FROM inactive_miner_delivery WHERE numeric_sector_id = ?1 AND npc_ordinal = ?2",
+                rusqlite::params![sector_id_i64, ord],
+            )?,
         }),
         _ => None,
     };

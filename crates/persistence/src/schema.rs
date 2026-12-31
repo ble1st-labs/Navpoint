@@ -317,6 +317,32 @@ pub(crate) fn migrate(connection: &mut Connection, role: DatabaseRole) -> Result
             return Err(PersistenceError::UnsupportedSchemaVersion(other));
         }
     }
+    if matches!(role, DatabaseRole::Save) {
+        connection.execute_batch(crate::motion::CREATE_TABLE)?;
+        connection.execute_batch(crate::motion::CREATE_CARGO_TABLE)?;
+        connection.execute_batch(crate::motion::CREATE_SALVAGE_TABLE)?;
+        connection.execute_batch(crate::motion::CREATE_ROLL_TABLE)?;
+        connection.execute_batch(crate::motion::CREATE_DOCK_TABLE)?;
+        connection.execute_batch(crate::motion::CREATE_COUPLING_TABLE)?;
+        connection.execute_batch(crate::equipment::CREATE_TABLE)?;
+        connection.execute_batch(crate::motion::CREATE_FREIGHT_TABLE)?;
+        connection.execute_batch(crate::motion::CREATE_TERMINAL_TABLE)?;
+        connection.execute_batch(crate::motion::CREATE_STOCK_TABLE)?;
+        connection.execute_batch(crate::construction::CREATE_TABLE)?;
+        connection.execute_batch(crate::industry::CREATE_TABLES)?;
+        connection.execute_batch(crate::flights::CREATE_TABLES)?;
+        connection.execute_batch(crate::gas::CREATE_TABLES)?;
+        connection.execute_batch(crate::inactive::CREATE_DELIVERY_TABLES)?;
+        connection.execute_batch(crate::moorings::CREATE_TABLE)?;
+        connection.execute_batch(crate::fleet_orders::CREATE_TABLES)?;
+        connection.execute_batch(crate::shields::CREATE_TABLES)?;
+        connection.execute_batch(crate::installations::CREATE_TABLE)?;
+        connection.execute_batch(crate::installations::CREATE_GRIEVANCE_TABLE)?;
+        connection.execute_batch(crate::combat::CREATE_TABLES)?;
+        connection.execute_batch(crate::ordnance::CREATE_TABLES)?;
+        connection.execute_batch(crate::revision::CREATE_TABLE)?;
+        connection.execute_batch(crate::inactive::CREATE_PROGRESS_TABLE)?;
+    }
     sync_table_status(connection, role)?;
     Ok(())
 }
@@ -374,6 +400,77 @@ pub(crate) fn runtime_checksum(connection: &Connection) -> Result<String> {
             &format!("SELECT * FROM \"{table}\" ORDER BY {order}"),
             &mut hasher,
         )?;
+    }
+    // Only hashed when used: saves from before these tables keep their checksum.
+    for table in [
+        "ship_motion_state",
+        "ship_container_state",
+        "ship_salvage_state",
+        "ship_roll_state",
+        "ship_dock_state",
+        "ship_equipment_state",
+        "ship_coupling_state",
+    ] {
+        let used = connection.query_row(
+            &format!("SELECT EXISTS(SELECT 1 FROM {table})"),
+            [],
+            |row| row.get::<_, bool>(0),
+        )?;
+        if used {
+            hash_query(
+                connection,
+                &format!("SELECT * FROM {table} ORDER BY ship_id"),
+                &mut hasher,
+            )?;
+        }
+    }
+    for (table, order) in [
+        ("freight_containers", "container_id"),
+        ("freight_container_cargo", "container_id, ordinal"),
+        ("freight_terminal_state", "container_id"),
+        ("terminal_stock", "sector, station, ordinal"),
+        (
+            "build_sites",
+            "sector, builder, builder_x, builder_y, builder_z, slot",
+        ),
+        ("installation_state", "sector, station, x, y, z"),
+        (
+            "installation_grievance",
+            "sector, station, x, y, z, ship_id",
+        ),
+        ("industry_clock", "id"),
+        ("industry_lines", "sector, station, line"),
+        ("gas_clock", "id"),
+        ("gas_clouds", "ordinal"),
+        ("gas_scoops", "ship_id"),
+        ("miner_delivery", "entity_id"),
+        ("inactive_miner_delivery", "numeric_sector_id, npc_ordinal"),
+        ("moored_ships", "ship_id"),
+        ("save_rules", "id"),
+        (
+            "inactive_hardpoint_progress",
+            "numeric_sector_id, npc_ordinal, stowed, ordinal",
+        ),
+    ]
+    .into_iter()
+    .chain(crate::flights::TABLES)
+    .chain(crate::combat::TABLES.iter().copied())
+    .chain(crate::ordnance::TABLES.iter().copied())
+    .chain(crate::fleet_orders::TABLES)
+    .chain(crate::shields::TABLES)
+    {
+        let used = connection.query_row(
+            &format!("SELECT EXISTS(SELECT 1 FROM {table})"),
+            [],
+            |row| row.get::<_, bool>(0),
+        )?;
+        if used {
+            hash_query(
+                connection,
+                &format!("SELECT * FROM {table} ORDER BY {order}"),
+                &mut hasher,
+            )?;
+        }
     }
     Ok(hex_digest(hasher.finalize()))
 }

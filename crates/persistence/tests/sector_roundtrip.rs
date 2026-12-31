@@ -6,11 +6,11 @@ use navpoint_persistence::{
     SaveMetadata, SqlitePersistence, StableIdRegistry, capture_m2_snapshot,
 };
 use navpoint_simulation::{
-    ALLOY_CARGO, ALLOY_PRODUCTION_RECIPE, ActiveSector, Asteroid, BLUE_SECTOR, CargoHold,
-    CargoStack, GameStockMode, HOME_SECTOR, JumpGate, MiningPhase, ModuleInventory, NpcMiner,
-    ORE_CARGO, ShipClassId, ShipState, SimulationEvents, StationBufferCapacity, StationDefense,
-    StationInventory, StationModuleInventory, TestSector, position, set_motion, spawn_game_sector,
-    step,
+    ALLOY_CARGO, ALLOY_PRODUCTION_RECIPE, ActiveSector, Asteroid, BLUE_SECTOR, CargoStack,
+    GameStockMode, HOME_SECTOR, JumpGate, MiningPhase, ModuleInventory, NpcMiner, ORE_CARGO,
+    ShipClassId, ShipState, SimulationEvents, StationBufferCapacity, StationDefense,
+    StationInventory, StationModuleInventory, TestSector, cargo_aboard, position, set_motion,
+    spawn_game_sector, step, stow_cargo,
 };
 
 use common::{paths, registered_world};
@@ -69,15 +69,9 @@ fn save_in_blue_sector_load_and_jump_back() {
         miner.phase = MiningPhase::Mining;
         miner.ore_buffer = 1.5;
     }
-    original
-        .get_mut::<CargoHold>(miner_entity)
-        .unwrap()
-        .add(&ORE_CARGO, 9.0)
-        .expect("add mined ore");
-    assert!(navpoint_simulation::recompute_ship_derived(
-        &mut original,
-        miner_entity
-    ));
+    let mut aboard = cargo_aboard(&mut original, miner_entity).unwrap();
+    aboard.add(&ORE_CARGO, 9.0).expect("add mined ore");
+    stow_cargo(&mut original, miner_entity, &aboard);
     // Jump from HOME_SECTOR into BLUE_SECTOR (1 station, 0 NPCs).
     let gate_pos = position(&original, home.gates[0]);
     set_motion(&mut original, home.player, gate_pos, Vec3::ZERO);
@@ -232,8 +226,7 @@ fn save_in_blue_sector_load_and_jump_back() {
     assert_eq!(restored_miner.phase, MiningPhase::Mining);
     assert_eq!(restored_miner.ore_buffer, 1.5);
     assert_eq!(
-        loaded
-            .get::<CargoHold>(restored_miner_entity)
+        cargo_aboard(&mut loaded, restored_miner_entity)
             .unwrap()
             .quantity(&ORE_CARGO),
         9.0 + mined_while_inactive
@@ -284,15 +277,9 @@ fn save_in_home_sector_preserves_active_asteroid_and_miner() {
         miner.phase = MiningPhase::GoToOutboundGate;
         miner.ore_buffer = 0.75;
     }
-    original
-        .get_mut::<CargoHold>(miner_entity)
-        .unwrap()
-        .add(&ORE_CARGO, 27.0)
-        .expect("add ore");
-    assert!(navpoint_simulation::recompute_ship_derived(
-        &mut original,
-        miner_entity
-    ));
+    let mut aboard = cargo_aboard(&mut original, miner_entity).unwrap();
+    aboard.add(&ORE_CARGO, 27.0).expect("add ore");
+    stow_cargo(&mut original, miner_entity, &aboard);
 
     let ids = registered_world(&mut original);
     let before = capture_m2_snapshot(&original, &ids, &metadata).expect("capture home");
@@ -346,8 +333,7 @@ fn save_in_home_sector_preserves_active_asteroid_and_miner() {
     assert_eq!(restored_miner.phase, MiningPhase::GoToOutboundGate);
     assert_eq!(restored_miner.ore_buffer, 0.75);
     assert_eq!(
-        loaded
-            .get::<CargoHold>(restored_miner_entity)
+        cargo_aboard(&mut loaded, restored_miner_entity)
             .unwrap()
             .quantity(&ORE_CARGO),
         27.0

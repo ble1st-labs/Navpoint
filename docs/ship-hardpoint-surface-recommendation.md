@@ -1,8 +1,10 @@
 # Hardpoint-Empfehlung: Ober- und Unterseite aller 33 Schiffe
 
+> Die Ordner `assets/assets-old/` und `assets/oldv2/` sind gelöscht; Pfade dorthin in diesem Dokument sind Historie.
+
 - **Status:** Analyse und Designempfehlung (`concept`), keine implementierte Mechanik und keine Asset-Freigabe.
 - **Stand:** 2026-12-26; 33 Schiffe, 178 vorhandene Hardpoint-Frames und 28 separat aktive Waffenmodelle.
-- **Asset-Bezug:** Die 33 Schiffs-Assets und ihre Jobs sind als Graybox-/Review-Historie unter `assets/assets-old/` beziehungsweise `scripts/blender/jobs-old/` archiviert. Durch diesen Bericht werden keine Frames, Rust-Dateien, Jobs oder Binärdateien verändert.
+- **Asset-Bezug:** Die 33 Schiffs-Assets und ihre Jobs sind als Graybox-/Review-Historie nur noch in der Git-Historie vorhanden. Durch diesen Bericht werden keine Frames, Rust-Dateien, Jobs oder Binärdateien verändert.
 - **Quellen:** `design.md` Abschnitt 3.1, `docs/ship-design-proposals.md`, `docs/ship-concepts.md`, `docs/universal-loadouts.md`, `crates/game/src/model_catalog/data.rs`, `crates/simulation/src/definitions.rs` und die archivierten Schiffs-Jobs.
 
 ## 1. Ergebnis in Kürze

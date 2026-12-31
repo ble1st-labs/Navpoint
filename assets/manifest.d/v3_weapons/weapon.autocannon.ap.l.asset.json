@@ -1,0 +1,132 @@
+{
+  "asset_id": "weapon.autocannon.ap.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.autocannon.ap.l.blend",
+    "sha256": "510a5837a568e880bb94d5a80475d0b74e530c04ca1e75f8bf1659842d677e1b"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.autocannon.ap.l"
+  ],
+  "family": "autocannon",
+  "variant": "ap",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 428,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.6206,
+          -0.98,
+          -3.745
+        ],
+        "max": [
+          1.6206,
+          1.04,
+          2.4
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 276,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.5696,
+          -0.98,
+          -3.745
+        ],
+        "max": [
+          1.5696,
+          1.04,
+          2.4
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 108,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.554,
+          -0.98,
+          -3.745
+        ],
+        "max": [
+          1.554,
+          0.64,
+          2.4
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon.ap.l.lod0.glb",
+      "bytes": 63552,
+      "sha256": "78c14807080f31fcac4c071da1222fbbedaef4512ac87b9d73294b782213f92d"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon.ap.l.lod1.glb",
+      "bytes": 42568,
+      "sha256": "32318e31d21bd1c351e67986f01cc6f1a7b15ea91e6a4ebae064787ad151f228"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon.ap.l.lod2.glb",
+      "bytes": 19380,
+      "sha256": "faf780262b82a5834ab4935b6cfd233e40425c394ec3ae7c6991b5b05a427af4"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.autocannon.ap.l_collision.glb",
+      "bytes": 1584,
+      "sha256": "9b66b4283a1127f5cafa95ce429005815a72cbebbcd2507b00ea244089ef0607"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.autocannon.l.png",
+      "sha256": "8d4a3764bda474c35818de58b7e49657800cf96437cffedb4c6e7114ea68363c",
+      "column": 3
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "fixed",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.autocannon.ap.l_0",
+      "position": [
+        0.0,
+        0.0,
+        -3.745
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

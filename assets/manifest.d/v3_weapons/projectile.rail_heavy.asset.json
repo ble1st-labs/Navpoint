@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.rail_heavy",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.rail_heavy.blend",
+    "sha256": "5620b5a980c14da0680e1e99096456a4cfb8002428309e1eccb67a84c4e7f1dc"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:rail_heavy"
+  ],
+  "ammunition": "rail_heavy",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 168,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.33,
+          -0.33,
+          -0.9
+        ],
+        "max": [
+          0.33,
+          0.33,
+          0.97
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 80,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.2948,
+          -0.2508,
+          -0.9
+        ],
+        "max": [
+          0.2948,
+          0.31,
+          0.97
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 50,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.279,
+          -0.279,
+          -0.9
+        ],
+        "max": [
+          0.279,
+          0.279,
+          0.97
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.rail_heavy.lod0.glb",
+      "bytes": 27752,
+      "sha256": "c37c18471cb42bf36177a7cdbff373ba3683b83c7f798d195f7ed9d922cf38c7"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.rail_heavy.lod1.glb",
+      "bytes": 16028,
+      "sha256": "db93a4a0383012de84f999b9f886c7189532fef87cf80955f849a45df0629618"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.rail_heavy.lod2.glb",
+      "bytes": 12380,
+      "sha256": "b67b48e0d9f17ba8b0b7f5a16602e5d1647d4962324a3507a8ba15764c114713"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.rail_heavy_collision.glb",
+      "bytes": 1588,
+      "sha256": "bd783330d74d6cc0563ef8c121b9bdd0442eb2fb568981ed8e5fd0a1324c6af8"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.rail.png",
+      "sha256": "cf0c7a64a2a8c7abc96649e658c96f66a1521ef12f0e83854f0268db24164049",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

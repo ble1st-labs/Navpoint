@@ -3,7 +3,7 @@
 - **Status:** Verbindliche Designregel, gebauter Graybox-Pilot (`graybox`) und implementierte, headless getestete **Prototyp-Ejection** in Simulation und App. Bergung, vollständige Zustandsmaschine, Save/Load und Runtime-/Gerätenachweis bleiben offen.
 - **Erster Asset-Pilot:** Gruppe `scout_capsule` mit `ship.m2.scout` und integrierter Cockpit-Kapsel sowie `utility.escape_capsule.scout` als eigenständigem Review-/Schnittstellenasset, jedoch nicht als zweite Kapsel am Scout.
 - **Zugehörige Regeln:** `design.md` Abschnitte 4.1, 4.7 und 7 sowie `docs/ship-design-proposals.md`.
-- **Beweisgrenze:** Die Graybox-GLB-Assets und ihre Review-Zustände sind nicht in die App integriert. Die Ejection verwendet die vorhandene prozedurale Darstellung; ein modellierter Anker verändert keine vorhandene `HardpointDefinition`.
+- **Beweisgrenze:** Die Graybox-GLB-Assets und ihre Review-Zustände sind nicht in die App integriert. Die Ejection zeigt die v3-Kapsel-GLBs; ein modellierter Anker verändert keine vorhandene `HardpointDefinition`.
 
 ## 1. Verbindliche Zuordnung nach Schiffsgröße
 
@@ -62,6 +62,10 @@ Die äußere Form bleibt schiffs- und familienspezifisch: **gemeinsame Schnittst
 
 ## 5. Implementierter Prototyp und spielmechanische Grenze
 
+**Stand v3:** Die Simulation lässt bei Zerstörung auch das Spielerschiff in die Kapsel wechseln; die Kapsel driftet `600` Schritte (`10 s`) nach `+Y`, bremst in den letzten `180` Schritten per Gegenschub ab und hält dann ihre Position. Die App lädt für Scout (Cockpit), Schürfer (`2× medium`) und Holk (`2× large` neben der Brücke) die Kapsel-GLBs, lässt den Rumpf als reines Darstellungs-Wrack zurück und zeigt Schubdüsen-Partikel. Der Modellviewer hat für jedes Schiff einen Auswurfknopf; nicht neu gebaute Schiffe nutzen Platzhalter-Positionen. Der Kapselzustand wird nicht gespeichert. Die folgenden Absätze beschreiben den früheren NPC-Prototyp.
+
+**Cockpit-Kapseln der kleinen Schiffe:** Kompass, Depesche, Sperber, Hornisse, Maulwurf, Schwalbe, Storch und Habicht haben keine Kapselmulde mehr; ihre Kanzel samt Druckwanne ist selbst die Kapsel, der Bug bleibt am Rumpf (`utility.escape_capsule.<modul>` unter `assets/runtime/escape_capsules/`, Daten aus `LAYOUT["cockpit"]`, siehe [Schiffsmodelle](ship-models.md)). Sie fasst alle an Bord (Hornisse bis `8`, Schwalbe `1 + 6`, Storch `2 + 4`, Habicht `2 + 2`), startet nach `+Y` und hinterlässt eine dunkle Sitzfläche. Der Biber trägt eine mittlere Kapsel bündig unter einer Luke im Mitteldeck. Die Tabelle in Abschnitt 1 nennt für die übrigen Schiffe noch den Entwurfsstand; die gebauten Kapselzahlen stehen in den Schiffsmodulen.
+
 Der reale `spawn_game_sector` bestückt das Spielerschiff jetzt mit `SCOUT_SHIP_CLASS`; `spawn_test_sector` und die NPC-Regressionen bleiben unverändert. In der App löst **X** oder **EJECT X** die Ejection ausschließlich beim aktuell ausgewählten `NpcShip` aus. Spieler, Stationen und bereits ausgejectete NPCs werden lokal abgelehnt. Der separate `EscapePodRequestQueue`-Request wird zu Beginn von `navpoint_simulation::step` vor den übrigen Kommandos verarbeitet.
 
 Bei Erfolg wird **dieselbe Entität** mit `EscapePodEjected` markiert, statt ein NPC zu despawnen und eine neue Kapsel-Entität zu erzeugen:
@@ -72,7 +76,7 @@ Bei Erfolg wird **dieselbe Entität** mit `EscapePodEjected` markiert, statt ein
 - Die Kapsel driftet deterministisch mit `6.0` World Units/s nach `+Y` und wird an den Sektorgrenzen begrenzt. Eine kontinuierliche Kollisionsprüfung findet nicht statt.
 - Alle vorhandenen Hardpoint- und Stationsverteidigungs-Ziele auf das NPC werden in derselben Transaktion entfernt; das schließt unabhängige Ziel-Snapshots verstauter Waffen ein, damit ein Remounting sie nicht zurückbringen kann. Neue Referenzen werden zentral abgelehnt. Die Zielzyklus-Logik überspringt Kapseln und leitet den nächsten Treffer aus der aktuellen gefilterten Liste ab. Die App leert nur noch ihre eigene Auswahl.
 
-Die App blendet alle direkten Nicht-Kapsel-Kinder einschließlich Rumpf und Hardpoint-Root sofort aus. Kapsel und Canopy bleiben als vorhandene **prozedurale Meshes** sichtbar und werden einmalig auf den Kapsel-Mount zentriert. Die Graybox-GLB-Assets, ihr getrennter Schottwand-Zustand und das eigenständige Kapsel-Review-Asset werden dabei nicht geladen.
+Die App blendet Rumpf und Hardpoint-Root sofort aus und lässt die Kapsel-GLBs ausfliegen; der Rumpf bleibt als Darstellungs-Wrack stehen. Die früheren prozeduralen Kapsel-Meshes sind entfernt.
 
 Die Simulationstests `crates/simulation/tests/escape_pods.rs` und die App-Tests decken unter anderem Scout-Spawn, erfolgreiche und ungültige Ejection, Wiederholungsschutz, Command-Lockdown einschließlich deferred Cargo, ausbleibenden Beschuss des leeren Rumpfs, Determinismus, Target-Cleanup für Spieler/andere NPCs/Stationen, doppelt registrierte NPCs, den echten Keyboard-Pfad, Touch-Release, den gefilterten Zielzyklus und die Feedback-Reihenfolge ab. Mehrere Reconcile-Frames prüfen außerdem, dass Rumpf/Hardpoints verborgen und Kapsel-Transformationen stabil bleiben.
 

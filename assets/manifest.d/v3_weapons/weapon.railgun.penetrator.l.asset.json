@@ -1,0 +1,135 @@
+{
+  "asset_id": "weapon.railgun.penetrator.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.railgun.penetrator.l.blend",
+    "sha256": "e8aeeb0771df7002bd901291d3be263f8ddce4e4031d90b40f596a716c82e014"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.railgun.penetrator.l"
+  ],
+  "family": "railgun",
+  "variant": "penetrator",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 412,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.34,
+          -1.1,
+          -5.565
+        ],
+        "max": [
+          1.34,
+          1.39,
+          2.9
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 238,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.2,
+          -1.1,
+          -5.565
+        ],
+        "max": [
+          1.2,
+          1.39,
+          2.9
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 110,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.2,
+          -1.1,
+          -5.565
+        ],
+        "max": [
+          1.2,
+          1.31,
+          2.9
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.railgun.penetrator.l.lod0.glb",
+      "bytes": 61532,
+      "sha256": "f94c08058038a4a9fb8a3b54f19c88bfc310275a8e34090a3cd593fd6d44404e"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.railgun.penetrator.l.lod1.glb",
+      "bytes": 38436,
+      "sha256": "3f616749e0ce4026eed578527471786f4424b30d354677048ee270240068042b"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.railgun.penetrator.l.lod2.glb",
+      "bytes": 20768,
+      "sha256": "ae193d025ebd7971db126260ddf55ef037a173215df32c6bd90ef5e3038ffc9c"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.railgun.penetrator.l_collision.glb",
+      "bytes": 1584,
+      "sha256": "4c0fafd76c94931080a2f739d1edada8f6e25a9ac756a32984e029a27eb355a9"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.railgun.l.png",
+      "sha256": "eb25e066d6d4c23cf0383f6ccb9d34e5232a4382b46514eb7eb55bbc92663357",
+      "column": 2
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "fixed",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.railgun.penetrator.l_0",
+      "position": [
+        0.0,
+        0.1,
+        -5.565
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

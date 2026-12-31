@@ -4,11 +4,12 @@ use bevy_ecs::prelude::World;
 use bevy_math::Vec3;
 use navpoint_simulation::{
     Activity, CargoHold, CargoStack, CombatEvents, CommandQueue, CommandResults, ConsumerId,
-    ControlInput, EnergyPriority, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, IsPlanetSector,
-    ModuleInstance, ModuleInventory, NpcShip, PlayerShip, Position, SectorBounds, SectorRegistry,
-    ShipControlInput, ShipState, SimulationConfig, SimulationEvents, Station,
-    StationBufferCapacity, StationDefense, StationHull, StationInventory, StationModuleInventory,
-    StationTrade, TestSector, Velocity, default_is_planet_sector, derive_ship_state,
+    ControlInput, EnergyPriority, EnergyState, FIXED_DELTA_SECONDS, GameStockMode,
+    HardpointInstance, IsPlanetSector, ModuleInstance, ModuleInventory, NpcShip, PlayerShip,
+    Position, SectorBounds, SectorRegistry, ShipControlInput, ShipState, SimulationConfig,
+    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
+    StationInventory, StationModuleInventory, StationTrade, TestSector, Velocity,
+    default_is_planet_sector, derive_ship_state,
 };
 
 use crate::codec::{
@@ -19,7 +20,7 @@ use crate::content::{SaveMetadata, validate_identifier};
 use crate::ids::StableIdRegistry;
 use crate::{PersistenceError, Result};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub(crate) struct F32Bits(pub u32);
 
 impl F32Bits {
@@ -60,6 +61,28 @@ pub struct M2Snapshot {
     pub(crate) entities: Vec<EntitySnapshot>,
     pub(crate) commands: Vec<CommandSnapshot>,
     pub(crate) asteroids: Vec<crate::inactive::InactiveAsteroidSnapshot>,
+    /// All external containers, active and stored.
+    pub(crate) freight: Vec<crate::motion::FreightSnapshot>,
+    /// The stocks of the stations with a freight terminal.
+    pub(crate) terminal_stock: Vec<crate::motion::StockSnapshot>,
+    pub(crate) construction: Vec<crate::construction::BuildSiteSnapshot>,
+    pub(crate) industry: crate::industry::IndustrySnapshot,
+    /// Orders, freighters and trade flights.
+    pub(crate) flights: crate::flights::FlightSnapshot,
+    pub(crate) gas: crate::gas::GasSnapshot,
+    /// Ships of the player without a pilot.
+    pub(crate) moorings: Vec<crate::moorings::MooringSnapshot>,
+    /// Orders of NPC and moored ships.
+    pub(crate) fleet: crate::fleet_orders::FleetSnapshot,
+    /// Shields which are not full.
+    pub(crate) shields: crate::shields::ShieldSnapshot,
+    /// Stations with damage, spent turrets or a grudge.
+    pub(crate) installations: Vec<crate::installations::InstallationSnapshot>,
+    /// Turret modes, attackers, lasting effects and sustained beams.
+    pub(crate) combat: crate::combat::CombatSnapshot,
+    pub(crate) ordnance: crate::ordnance::OrdnanceSnapshot,
+    /// Balance revision the derived values were saved with, see `revision.rs`.
+    pub(crate) rules_revision: u32,
     pub(crate) inactive_sectors: Vec<crate::inactive::InactiveSectorSnapshot>,
 }
 
@@ -136,6 +159,63 @@ impl ConfigSnapshot {
             inactive_motion_scale: self.inactive_motion_scale.get(),
             undock_offset: self.undock_offset.get(),
         }
+    }
+}
+
+impl M2Snapshot {
+    /// Saves from before the equipment table: every ship gets the standard fit,
+    /// as the loaded world will hold it.
+    pub(crate) fn fill_missing_equipment(&mut self) -> Result<()> {
+        for entity in &mut self.entities {
+            if let EntityKindSnapshot::Ship(ship) = &mut entity.kind
+                && ship.equipment.is_none()
+            {
+                let class = crate::codec::ship_class(&ship.class_id)?;
+                ship.equipment = Some(crate::equipment::EquipmentSnapshot::standard(class.id));
+            }
+        }
+        Ok(())
+    }
+
+    /// Saves from before a ship class got further mounts: those are empty, as
+    /// the loaded world will hold them.  Mounts are only ever added at the end
+    /// of a class, so the saved ones keep their place.
+    pub(crate) fn fill_missing_hardpoints(&mut self) -> Result<()> {
+        for entity in &mut self.entities {
+            let EntityKindSnapshot::Ship(ship) = &mut entity.kind else {
+                continue;
+            };
+            let class = crate::codec::ship_class(&ship.class_id)?;
+            let hardpoints = &mut ship.modules.hardpoints;
+            let saved = hardpoints.len();
+            for (ordinal, definition) in class.hardpoint_definitions.iter().enumerate().skip(saved)
+            {
+                let mount = HardpointInstance::new(ordinal, definition);
+                hardpoints.push(WeaponRuntimeSnapshot {
+                    runtime_id: format!("{}:current:{}", entity.entity_id, definition.id),
+                    owner_id: entity.entity_id.clone(),
+                    scope: WeaponScope::Current,
+                    slot_id: Some(definition.id.to_string()),
+                    slot_ordinal: ordinal,
+                    definition_id: Some(definition.id.to_string()),
+                    module: None,
+                    target: None,
+                    auto_acquire: mount.auto_acquire,
+                    enabled: mount.enabled,
+                    triggered: mount.triggered,
+                    aim: Vec3Bits::new(mount.aim_direction),
+                    charge: F32Bits::new(mount.charge),
+                    cooldown_remaining: F32Bits::new(mount.cooldown_remaining),
+                    ammo: mount.ammo,
+                    energy_demand: None,
+                    progress: Default::default(),
+                });
+            }
+        }
+        for sector in &mut self.inactive_sectors {
+            sector.fill_missing_hardpoints()?;
+        }
+        Ok(())
     }
 }
 
@@ -244,6 +324,11 @@ pub(crate) struct ShipSnapshot {
     pub modules: ModuleInventorySnapshot,
     pub cargo: CargoHoldSnapshot,
     pub energy: EnergyStateSnapshot,
+    pub motion: crate::motion::MotionSnapshot,
+    pub salvage: Option<crate::motion::SalvageSnapshot>,
+    pub docks: Option<crate::motion::DockSnapshot>,
+    pub coupling: Option<crate::motion::CouplingSnapshot>,
+    pub(crate) equipment: Option<crate::equipment::EquipmentSnapshot>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -319,6 +404,8 @@ impl ControlInputSnapshot {
 
     pub fn restore(self) -> ControlInput {
         ControlInput {
+            // Input, not state: saves from before rolling have none.
+            roll: 0.0,
             throttle: self.throttle.get(),
             turn: self.turn.get(),
             pitch: self.pitch.get(),
@@ -470,6 +557,7 @@ pub(crate) struct WeaponRuntimeSnapshot {
     pub cooldown_remaining: F32Bits,
     pub ammo: u32,
     pub energy_demand: Option<F32Bits>,
+    pub progress: crate::combat::WeaponProgress,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -927,6 +1015,19 @@ pub fn capture_m2_snapshot(
     let is_planet_sector = world
         .get_resource::<IsPlanetSector>()
         .map_or_else(|| default_is_planet_sector(sector.id), |flag| flag.0);
+    let saved = entities
+        .iter()
+        .map(|entity| entity.entity_id.as_str())
+        .collect::<Vec<_>>();
+    let freight = crate::motion::FreightSnapshot::capture_all(world, ids, &saved);
+    let installations = crate::installations::InstallationSnapshot::capture_all(world, ids, &saved);
+    let combat = crate::combat::CombatSnapshot::capture(world, ids, &saved);
+    let ordnance = crate::ordnance::OrdnanceSnapshot::capture(world, ids, &saved);
+    let moorings = crate::moorings::MooringSnapshot::capture_all(world, ids, &saved);
+    let flights = crate::flights::FlightSnapshot::capture(world, ids, &saved)?;
+    let gas = crate::gas::GasSnapshot::capture(world, ids, &saved);
+    let fleet = crate::fleet_orders::FleetSnapshot::capture(world, ids, &saved);
+    let shields = crate::shields::ShieldSnapshot::capture(world, ids, &saved);
     Ok(M2Snapshot {
         metadata: normalized_metadata,
         sector: SectorSnapshot {
@@ -939,6 +1040,19 @@ pub fn capture_m2_snapshot(
         },
         entities,
         commands,
+        freight,
+        terminal_stock: crate::motion::StockSnapshot::capture_all(world),
+        construction: crate::construction::BuildSiteSnapshot::capture_all(world),
+        industry: crate::industry::IndustrySnapshot::capture(world),
+        flights,
+        gas,
+        moorings,
+        fleet,
+        shields,
+        installations,
+        combat,
+        ordnance,
+        rules_revision: crate::revision::CURRENT,
         asteroids: crate::inactive::capture_active_asteroids(world),
         inactive_sectors: crate::inactive::capture_inactive_sectors(world),
     })
@@ -1077,6 +1191,14 @@ fn capture_ship(
         inventory,
         world.get::<CargoHold>(entity).expect("checked"),
         &energy,
+        carried_cargo_mass(
+            world
+                .iter_entities()
+                .filter_map(|other| other.get::<navpoint_simulation::FreightContainer>())
+                .filter(|container| {
+                    container.link == navpoint_simulation::FreightLink::Mounted(entity)
+                }),
+        ),
     )?;
     let legacy = (entity == player)
         .then(|| {
@@ -1119,11 +1241,16 @@ fn capture_ship(
         modules,
         cargo,
         energy,
+        motion: crate::motion::MotionSnapshot::capture(world, entity),
+        salvage: crate::motion::SalvageSnapshot::capture(world, entity),
+        docks: crate::motion::DockSnapshot::capture(world, entity),
+        coupling: crate::motion::CouplingSnapshot::capture(world, ids, entity),
+        equipment: crate::equipment::EquipmentSnapshot::capture(world, entity),
     })
 }
 
 fn capture_ship_modules(
-    _world: &World,
+    world: &World,
     ids: &StableIdRegistry,
     entity: bevy_ecs::prelude::Entity,
     entity_id: &str,
@@ -1152,6 +1279,7 @@ fn capture_ship_modules(
                         ));
                     };
                     capture_hardpoint(
+                        world,
                         ids,
                         entity,
                         entity_id,
@@ -1176,6 +1304,7 @@ fn capture_ship_modules(
         .enumerate()
         .map(|(index, hardpoint)| {
             capture_hardpoint(
+                world,
                 ids,
                 entity,
                 entity_id,
@@ -1223,6 +1352,7 @@ fn capture_module_instance(
 
 #[allow(clippy::too_many_arguments)]
 fn capture_hardpoint(
+    world: &World,
     ids: &StableIdRegistry,
     owner: bevy_ecs::prelude::Entity,
     owner_id: &str,
@@ -1266,6 +1396,18 @@ fn capture_hardpoint(
                 .stable_id
         ),
     };
+    // A target that is gone is no target; a modelled station has no stable ID
+    // and is named by its place.
+    let mut target = None;
+    let mut station_target = None;
+    if let Some(entity) = hardpoint.target
+        && world.get_entity(entity).is_ok()
+    {
+        station_target = crate::combat::station_ref(world, entity);
+        if station_target.is_none() {
+            target = Some(ids.require_entity(entity)?);
+        }
+    }
     Ok(WeaponRuntimeSnapshot {
         runtime_id,
         owner_id: owner_id.to_string(),
@@ -1274,10 +1416,7 @@ fn capture_hardpoint(
         slot_ordinal: index,
         definition_id: Some(definition.id.to_string()),
         module,
-        target: hardpoint
-            .target
-            .map(|target| ids.require_entity(target))
-            .transpose()?,
+        target,
         auto_acquire: hardpoint.auto_acquire,
         enabled: hardpoint.enabled,
         triggered: hardpoint.triggered,
@@ -1286,6 +1425,11 @@ fn capture_hardpoint(
         cooldown_remaining: F32Bits::new(hardpoint.cooldown_remaining),
         ammo: hardpoint.ammo,
         energy_demand: None,
+        progress: crate::combat::WeaponProgress {
+            reload_progress: F32Bits::new(hardpoint.reload_progress),
+            mining_buffer: F32Bits::new(hardpoint.mining_buffer),
+            station_target,
+        },
     })
 }
 
@@ -1318,13 +1462,31 @@ fn capture_energy_with_world(
     EnergyStateSnapshot::capture(energy, world, owner, owner_id, ids)
 }
 
+/// Weight of the mounted containers, summed in place order as the simulation
+/// does it, so that the bits agree.
+pub(crate) fn carried_cargo_mass<'a>(
+    containers: impl Iterator<Item = &'a navpoint_simulation::FreightContainer>,
+) -> f32 {
+    let mut containers = containers.collect::<Vec<_>>();
+    containers.sort_by_key(|container| (container.unit.berth, container.id));
+    containers
+        .iter()
+        .map(|container| container.load_mass())
+        .sum()
+}
+
 pub(crate) fn validate_ship_derived(
     state: &ShipState,
     inventory: &ModuleInventory,
     cargo: &CargoHold,
     energy: &EnergyStateSnapshot,
+    carried: f32,
 ) -> Result<()> {
-    let derived = derive_ship_state(state.class, inventory, cargo);
+    let derived = navpoint_simulation::with_carried_mass(
+        state.class,
+        derive_ship_state(state.class, inventory, cargo),
+        carried,
+    );
     let expected = ShipStateSnapshot {
         hull: state.hull.into(),
         hull_max: F32Bits::new(derived.hull_max),
@@ -1521,6 +1683,7 @@ fn capture_station(
         cooldown_remaining: F32Bits::new(defense.cooldown_remaining),
         ammo: defense.ammo,
         energy_demand: Some(F32Bits::new(defense.energy_demand)),
+        progress: Default::default(),
     };
     let allowed_classes = inventory
         .permissions

@@ -1,0 +1,161 @@
+{
+  "asset_id": "weapon.mine.sticky.s",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.mine.sticky.s.blend",
+    "sha256": "19d6edd93f8a6b85b99a9639c83ad9e32da9fd65e610e289f750b9c49bdaadd8"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.mine.sticky.s"
+  ],
+  "family": "mine",
+  "variant": "sticky",
+  "size": "s",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 452,
+      "materials": [
+        "NP3_Flare",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.0,
+          -0.0,
+          -1.0
+        ],
+        "max": [
+          1.0,
+          1.91,
+          1.16
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 188,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.0,
+          -0.0,
+          -1.0
+        ],
+        "max": [
+          1.0,
+          1.91,
+          1.16
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 108,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.9,
+          0.0,
+          -1.0
+        ],
+        "max": [
+          0.9,
+          1.85,
+          1.15
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.mine.sticky.s.lod0.glb",
+      "bytes": 69248,
+      "sha256": "17efb415c8bba58d25271195aefb516e95048eec018004e6c66b9dc40133dadd"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.mine.sticky.s.lod1.glb",
+      "bytes": 32164,
+      "sha256": "35b35740d6504b91889799041c1dfe045f7b90d983c64e0cf0d267ae33cd6ef7"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.mine.sticky.s.lod2.glb",
+      "bytes": 21488,
+      "sha256": "d12ad39fd0b62bea561f4ae1a43912df1f32f3bfb6cd34e0c71df76e2f9561a0"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.mine.sticky.s_collision.glb",
+      "bytes": 1528,
+      "sha256": "cbd8e703a185a1d32b03c4b971dfa3d7e2a5ed4676e3cd14a91a36c2c4f0e379"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.mine.s.png",
+      "sha256": "bcc9725679a1a1fe8dfb4b5cd53becd862e5bb124c055006a69a314293bdd94c",
+      "column": 3
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "launcher",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.mine.sticky.s_0",
+      "position": [
+        0.0,
+        1.37,
+        1.3
+      ],
+      "direction": "+Z"
+    }
+  ]
+}

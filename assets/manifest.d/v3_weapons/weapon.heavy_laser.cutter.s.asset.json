@@ -1,0 +1,135 @@
+{
+  "asset_id": "weapon.heavy_laser.cutter.s",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.heavy_laser.cutter.s.blend",
+    "sha256": "776e2423053c6b2f8ddf85a1e3b861dfb8a6a7139bd3188db485cebbe328527a"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.heavy_laser.cutter.s"
+  ],
+  "family": "heavy_laser",
+  "variant": "cutter",
+  "size": "s",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 272,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.84,
+          -0.66,
+          -1.7425
+        ],
+        "max": [
+          0.84,
+          0.67,
+          1.6
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 140,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.76,
+          -0.66,
+          -1.7425
+        ],
+        "max": [
+          0.76,
+          0.4977,
+          1.6
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 72,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.72,
+          -0.66,
+          -1.7425
+        ],
+        "max": [
+          0.72,
+          0.46,
+          1.6
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.cutter.s.lod0.glb",
+      "bytes": 42336,
+      "sha256": "f934bf62327b4897931968c5696199acb82fbea07d5afb8faac1b4fa82689ddd"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.cutter.s.lod1.glb",
+      "bytes": 24120,
+      "sha256": "5cdb596d56ff153490de516a002ebeee806cec3e26b1be1f3129458f6b0832e0"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.cutter.s.lod2.glb",
+      "bytes": 15164,
+      "sha256": "9089cd48fd141a9dc7a811151264b7d4ede7ab69c207d9c57cb2425e175002a3"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser.cutter.s_collision.glb",
+      "bytes": 1588,
+      "sha256": "ef0fc9c7f793076c60d20a491dbd5b4aa4a392bc333d74e310299198cfa3ae54"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.heavy_laser.s.png",
+      "sha256": "62703e0ae99c61e844655b5ae6ae906838522b0239c7431e4a1225b81fedaf1d",
+      "column": 2
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "fixed",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.heavy_laser.cutter.s_0",
+      "position": [
+        0.0,
+        0.0,
+        -1.605
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

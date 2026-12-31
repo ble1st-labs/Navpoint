@@ -1,34 +1,113 @@
-//! Unified runtime GLB loader for all 33 ships (LOD0/LOD1/LOD2) and all 28
-//! weapons across Sector gameplay, the 4th Fleet Showroom sector, and the
-//! Model Viewer.
+//! Unified runtime GLB loader for ships (LOD0/LOD1/LOD2) and weapons across
+//! Sector gameplay, the 4th Fleet Showroom sector, and the Model Viewer.
 //!
-//! When an `AssetServer` is present (live desktop/Android app), procedural
-//! ship and weapon placeholder meshes are hidden immediately and replaced by
-//! their released GLB assets plus mounted weapon/turret GLBs at exact manifest
-//! hardpoint transforms (including 90° side-wall `±X` turrets).  Headless
-//! tests without an `AssetServer` keep their deterministic fallback untouched.
+//! Only released files are requested: the v3 ships, the few older tables rows
+//! whose files still exist, and the turrets on their hardpoints.  Headless
+//! tests without an `AssetServer` attach nothing.
 
+use navpoint_simulation::model_of;
 use std::collections::HashMap;
 
 use bevy::{asset::AssetServer, prelude::*};
 use navpoint_simulation::{EscapePodEjected, Heading, Position, ShipClassId, ShowroomShip};
 
-use crate::fleet_manifest_data::{FLEET_SHIP_ASSETS, FleetShipAssetSpec, WEAPON_ASSET_GLBS};
-use crate::model_catalog::{CatalogGeometryPart, ModelCatalogEntry, ModelCategory};
+use crate::fleet_manifest_data::{
+    FLEET_SHIP_ASSETS, FleetHardpointMount, FleetShipAssetSpec, WEAPON_ASSET_GLBS,
+};
+use crate::model_catalog::{ModelCatalogEntry, ModelCategory};
+use crate::ship_layouts::V3_SHIP_ASSETS;
+
+// The APK cannot be asked which files it holds, so the released files are
+// listed here; a test keeps the lists in step with `assets/runtime`.
+
+/// Ships of `FLEET_SHIP_ASSETS` with GLBs and no v3 row.
+const RELEASED_SHIP_IDS: &[&str] = &[
+    "ship.m2.scout",
+    "ship.m2.hauler",
+    "ship.concept.11.schuerfer",
+    "ship.concept.01.werft",
+];
+
+/// Released weapon and turret models.
+const RELEASED_WEAPON_GLBS: &[&str] = &[
+    "weapons/weapon.pulse_turret.base.s.lod0.glb",
+    "weapons/weapon.pulse_turret.base.m.lod0.glb",
+    "weapons/weapon.pulse_turret.base.l.lod0.glb",
+    "weapons/weapon.pulse_laser.base.l.lod0.glb",
+];
+
+const SHOWN_HEAVY_LASER: &str = "weapons/weapon.heavy_laser_turret.base.l.lod0.glb";
+const SHOWN_RAILGUN: &str = "weapons/weapon.railgun_turret.base.l.lod0.glb";
+const SHOWN_TORPEDO: &str = "weapons/weapon.torpedo.base.l.lod0.glb";
+const SHOWN_MISSILE: &str = "weapons/weapon.missile.base.l.lod0.glb";
+
+/// Sockets of large ships which show a large weapon instead of their pulse
+/// turret in the model viewer and the showroom.  These are the mounts of the
+/// simulation class which take large weapons; a flown ship shows what it has
+/// mounted.
+const SHOWN_LARGE_WEAPONS: &[(&str, &str)] = &[
+    ("ship.concept.07.karawane.T.0", SHOWN_HEAVY_LASER),
+    ("ship.concept.07.karawane.T.1", SHOWN_HEAVY_LASER),
+    ("ship.concept.15.dauerwache.T.0", SHOWN_RAILGUN),
+    ("ship.concept.15.dauerwache.T.1", SHOWN_RAILGUN),
+    ("ship.concept.15.dauerwache.T.2", SHOWN_TORPEDO),
+    ("ship.concept.24.tanker.T.0", SHOWN_MISSILE),
+    ("ship.concept.24.tanker.T.1", SHOWN_MISSILE),
+    ("ship.concept.25.kronentraeger.T.0", SHOWN_RAILGUN),
+    ("ship.concept.25.kronentraeger.T.1", SHOWN_RAILGUN),
+    ("ship.concept.25.kronentraeger.T.2", SHOWN_HEAVY_LASER),
+    ("ship.concept.25.kronentraeger.T.3", SHOWN_HEAVY_LASER),
+    ("ship.concept.25.kronentraeger.T.4", SHOWN_TORPEDO),
+    ("ship.concept.25.kronentraeger.T.5", SHOWN_TORPEDO),
+    ("ship.concept.28.sturmgeleit.T.0", SHOWN_TORPEDO),
+    ("ship.concept.28.sturmgeleit.T.1", SHOWN_TORPEDO),
+    ("ship.concept.28.sturmgeleit.T.2", SHOWN_HEAVY_LASER),
+    ("ship.concept.28.sturmgeleit.T.3", SHOWN_HEAVY_LASER),
+    ("ship.concept.34.liner.T.0", SHOWN_MISSILE),
+    ("ship.concept.34.liner.T.1", SHOWN_MISSILE),
+];
+
+/// The model shown on the socket `mount`.
+fn shown_weapon(mount: &FleetHardpointMount) -> &'static str {
+    SHOWN_LARGE_WEAPONS
+        .iter()
+        .find(|(id, _)| *id == mount.id)
+        .map_or(mount.weapon_glb, |&(_, glb)| glb)
+}
 
 /// Look up released GLB paths, real LOD0 dimensions, and hardpoint weapon
-/// mounts for a canonical ship asset ID (`ship.m2.*` or `ship.concept.*`).
+/// mounts for a canonical ship asset ID (`ship.m2.*` or `ship.concept.*`).  A
+/// rebuilt v3 model replaces the older manifest data.
 pub(crate) fn fleet_ship_asset(asset_id: &str) -> Option<&'static FleetShipAssetSpec> {
-    FLEET_SHIP_ASSETS
+    let older = FLEET_SHIP_ASSETS
         .iter()
+        .filter(|spec| RELEASED_SHIP_IDS.contains(&spec.asset_id));
+    V3_SHIP_ASSETS
+        .iter()
+        .chain(older)
         .find(|spec| spec.asset_id == asset_id)
 }
 
 /// Look up the released `LOD0` GLB path for a canonical catalog weapon ID.
 pub(crate) fn weapon_asset_glb(weapon_id: &str) -> Option<&'static str> {
-    WEAPON_ASSET_GLBS
+    WEAPON_ASSET_GLBS.iter().find_map(|&(id, path)| {
+        (id == weapon_id && RELEASED_WEAPON_GLBS.contains(&path)).then_some(path)
+    })
+}
+
+/// The hardpoints of `spec` which carry a released weapon model.
+fn released_mounts(spec: &FleetShipAssetSpec) -> impl Iterator<Item = &FleetHardpointMount> {
+    spec.hardpoints
         .iter()
-        .find_map(|&(id, path)| (id == weapon_id).then_some(path))
+        .filter(|hp| RELEASED_WEAPON_GLBS.contains(&hp.weapon_glb))
+}
+
+/// Whether the viewer has a released GLB for a catalog entry.
+pub(crate) fn has_released_model(entry: &ModelCatalogEntry) -> bool {
+    match entry.category {
+        ModelCategory::Ship => fleet_ship_asset(entry.id).is_some(),
+        ModelCategory::Weapon => weapon_asset_glb(entry.id).is_some(),
+    }
 }
 
 /// Map an active simulation `ShipClassId` to its canonical released ship asset ID.
@@ -38,6 +117,10 @@ pub(crate) const fn ship_asset_id_for_class(class_id: ShipClassId) -> &'static s
         ShipClassId::Standard => "ship.m2.standard",
         ShipClassId::Miner => "ship.concept.11.schuerfer",
         ShipClassId::Hauler => "ship.m2.hauler",
+        _ => match model_of(class_id) {
+            Some(model) => model.asset_id,
+            None => "ship.m2.scout",
+        },
     }
 }
 
@@ -91,11 +174,7 @@ pub(crate) struct FleetAssetCache {
 }
 
 /// Request a released ship GLB for `owner`.  Idempotent per entity.
-///
-/// Without an `AssetServer` (headless tests), this is a no-op so procedural
-/// test fixtures stay intact.  When an `AssetServer` IS present, procedural
-/// hull/capsule meshes on `owner` are hidden immediately so no procedural ship
-/// placeholder ever appears in-game.
+/// Without an `AssetServer` (headless tests) this is a no-op.
 pub(crate) fn request_ship_model(
     world: &mut World,
     owner: Entity,
@@ -113,15 +192,13 @@ pub(crate) fn request_ship_model(
     {
         return;
     }
-    crate::models::hide_procedural_scout_visuals(world, owner);
     world
         .entity_mut(owner)
         .insert(FleetShipModelRequest { asset_id, use_lods });
 }
 
-/// Hide all procedural [`CatalogGeometryPart`] descendants of `root` and queue
-/// the real GLB ship + weapon hardpoint mounts (or standalone weapon GLB) when
-/// an `AssetServer` is present.  No-op in headless tests without `AssetServer`.
+/// Queue the GLB ship + weapon hardpoint mounts (or standalone weapon GLB) of a
+/// viewer root when an `AssetServer` is present.
 pub(crate) fn attach_catalog_runtime_assets(
     world: &mut World,
     root: Entity,
@@ -130,65 +207,49 @@ pub(crate) fn attach_catalog_runtime_assets(
     if world.get_resource::<AssetServer>().is_none() {
         return;
     }
-
-    hide_procedural_catalog_parts(world, root);
-
     match entry.category {
         ModelCategory::Ship => {
-            let Some(spec) = fleet_ship_asset(entry.id) else {
-                bevy::log::warn!(
-                    target: "navpoint::viewer",
-                    asset_id = entry.id,
-                    "No released ship GLB manifest entry found"
-                );
-                return;
-            };
-            world.entity_mut(root).insert(FleetShipModelRequest {
-                asset_id: spec.asset_id,
-                use_lods: false,
-            });
-            for hp in spec.hardpoints {
-                world.spawn((
-                    Name::new(hp.id),
-                    ChildOf(root),
-                    Transform::from_translation(hp.local_position).with_rotation(hp.local_rotation),
-                    Visibility::Inherited,
-                    FleetWeaponMountRequest {
-                        weapon_glb: hp.weapon_glb,
-                    },
-                ));
+            if let Some(spec) = fleet_ship_asset(entry.id) {
+                attach_viewer_ship(world, root, spec);
             }
         }
         ModelCategory::Weapon => {
-            let Some(weapon_glb) = weapon_asset_glb(entry.id) else {
-                bevy::log::warn!(
-                    target: "navpoint::viewer",
-                    asset_id = entry.id,
-                    "No released weapon GLB manifest entry found"
-                );
-                return;
-            };
-            world
-                .entity_mut(root)
-                .insert(FleetWeaponMountRequest { weapon_glb });
+            if let Some(weapon_glb) = weapon_asset_glb(entry.id) {
+                world
+                    .entity_mut(root)
+                    .insert(FleetWeaponMountRequest { weapon_glb });
+            }
         }
     }
 }
 
-fn hide_procedural_catalog_parts(world: &mut World, root: Entity) {
-    let mut stack = vec![root];
-    let mut to_hide = Vec::new();
-    while let Some(entity) = stack.pop() {
-        if world.get::<CatalogGeometryPart>(entity).is_some() {
-            to_hide.push(entity);
-        }
-        if let Some(children) = world.get::<Children>(entity) {
-            stack.extend(children.iter());
-        }
+/// Queue the hull of `spec` and the turrets on its sockets for a viewer root.
+pub(crate) fn attach_viewer_ship(world: &mut World, root: Entity, spec: &FleetShipAssetSpec) {
+    world.entity_mut(root).insert(FleetShipModelRequest {
+        asset_id: spec.asset_id,
+        use_lods: false,
+    });
+    for hp in released_mounts(spec) {
+        world.spawn((
+            Name::new(hp.id),
+            ChildOf(root),
+            Transform::from_translation(hp.local_position).with_rotation(hp.local_rotation),
+            Visibility::Inherited,
+            FleetWeaponMountRequest {
+                weapon_glb: shown_weapon(hp),
+            },
+        ));
     }
-    for entity in to_hide {
-        world.entity_mut(entity).insert(Visibility::Hidden);
-    }
+}
+
+/// Whether `path` is the `LOD0` model of a ship or weapon in the catalog.
+#[cfg(test)]
+pub(crate) fn is_catalog_model(path: &str) -> bool {
+    V3_SHIP_ASSETS
+        .iter()
+        .chain(FLEET_SHIP_ASSETS)
+        .any(|spec| spec.lod0_glb == path)
+        || WEAPON_ASSET_GLBS.iter().any(|&(_, glb)| glb == path)
 }
 
 /// Present every [`ShowroomShip`] in the 4th Fleet Showroom sector with its
@@ -232,18 +293,32 @@ pub(crate) fn present_showroom_ships(world: &mut World) {
             asset_id: spec.asset_id,
             use_lods: true,
         });
-        for hp in spec.hardpoints {
+        for hp in released_mounts(spec) {
             world.spawn((
                 Name::new(hp.id),
                 ChildOf(entity),
                 Transform::from_translation(hp.local_position).with_rotation(hp.local_rotation),
                 Visibility::Inherited,
                 FleetWeaponMountRequest {
-                    weapon_glb: hp.weapon_glb,
+                    weapon_glb: shown_weapon(hp),
                 },
             ));
         }
     }
+}
+
+/// Headless tests: treat every released ship model as already loaded.
+#[cfg(test)]
+pub(crate) fn preload_ship_scenes(world: &mut World) {
+    let mut cache = FleetAssetCache::default();
+    for spec in V3_SHIP_ASSETS.iter().chain(FLEET_SHIP_ASSETS) {
+        for path in [spec.lod0_glb, spec.lod1_glb, spec.lod2_glb] {
+            cache
+                .entries
+                .insert(path, GltfAssetState::Ready(Handle::default()));
+        }
+    }
+    world.insert_resource(cache);
 }
 
 fn ensure_glb_requested(world: &mut World, path: &'static str) {
@@ -425,7 +500,6 @@ pub(crate) fn sync_fleet_assets(world: &mut World) {
                 FleetGltfVisual,
             ))
             .id();
-        crate::models::hide_procedural_scout_visuals(world, owner);
         if let Ok(mut entity_mut) = world.get_entity_mut(owner) {
             entity_mut.remove::<FleetShipModelRequest>();
             entity_mut.insert(FleetShipLodState {
@@ -534,26 +608,23 @@ mod tests {
     }
 
     #[test]
-    fn every_ship_and_weapon_catalog_entry_maps_to_valid_released_glbs() {
+    fn every_released_catalog_entry_maps_to_valid_glbs() {
         assert_eq!(FLEET_SHIP_ASSETS.len(), 33);
         assert_eq!(WEAPON_ASSET_GLBS.len(), 28);
 
+        let (mut ships, mut weapons) = (0, 0);
         for entry in catalog_entries() {
+            if !has_released_model(entry) {
+                continue;
+            }
             match entry.category {
                 ModelCategory::Ship => {
-                    let spec = fleet_ship_asset(entry.id).unwrap_or_else(|| {
-                        panic!("catalog ship {} missing from FLEET_SHIP_ASSETS", entry.id)
-                    });
+                    ships += 1;
+                    let spec = fleet_ship_asset(entry.id).unwrap();
                     assert_valid_glb(spec.lod0_glb);
                     assert_valid_glb(spec.lod1_glb);
                     assert_valid_glb(spec.lod2_glb);
-                    assert_eq!(
-                        spec.hardpoints.len(),
-                        entry.hardpoints.len(),
-                        "hardpoint count mismatch for {}",
-                        entry.id
-                    );
-                    for hp in spec.hardpoints {
+                    for hp in released_mounts(spec) {
                         assert_valid_glb(hp.weapon_glb);
                         assert!(
                             (hp.local_rotation.length() - 1.0).abs() < 1e-3,
@@ -562,14 +633,102 @@ mod tests {
                             hp.id
                         );
                     }
+                    // Rebuilt v3 models only mount turrets, all of them
+                    // released.
+                    if let Some(v3) = V3_SHIP_ASSETS.iter().find(|v3| v3.asset_id == entry.id) {
+                        assert_eq!(
+                            released_mounts(spec).count(),
+                            v3.hardpoints.len(),
+                            "hardpoint count mismatch for {}",
+                            entry.id
+                        );
+                    }
                 }
                 ModelCategory::Weapon => {
-                    let rel = weapon_asset_glb(entry.id).unwrap_or_else(|| {
-                        panic!("catalog weapon {} missing from WEAPON_ASSET_GLBS", entry.id)
-                    });
-                    assert_valid_glb(rel);
+                    weapons += 1;
+                    assert_valid_glb(weapon_asset_glb(entry.id).unwrap());
                 }
             }
+        }
+        assert_eq!((ships, weapons), (17, 3));
+    }
+
+    #[test]
+    fn every_class_has_the_model_of_its_ship() {
+        let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        for class in navpoint_simulation::SHIP_CLASSES {
+            let asset_id = ship_asset_id_for_class(class.id);
+            let stats = navpoint_simulation::ship_stats(asset_id).expect(asset_id);
+            assert_eq!(stats.class, Some(class.id), "{asset_id}");
+            // The Scout and the Miner load their models on their own.
+            if matches!(class.id, ShipClassId::Scout | ShipClassId::Miner) {
+                continue;
+            }
+            let spec = fleet_ship_asset(asset_id).expect(asset_id);
+            for glb in [spec.lod0_glb, spec.lod1_glb, spec.lod2_glb] {
+                assert!(runtime.join(glb).is_file(), "{glb}");
+            }
+        }
+    }
+
+    #[test]
+    fn large_ships_show_large_weapons_where_their_class_takes_them() {
+        use navpoint_simulation::{ModuleSize, SHIP_STATS, ShipSize, ship_class_by_id};
+        let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        // The Holk has its own mounts, the Polier only point defence.
+        let large = SHIP_STATS.iter().filter(|stats| {
+            !["ship.m2.hauler", "ship.concept.39.polier"].contains(&stats.asset_id)
+                && matches!(
+                    stats.size,
+                    ShipSize::Large | ShipSize::ExtraLarge | ShipSize::Huge
+                )
+        });
+        let mut entries = 0;
+        for stats in large {
+            let spec = fleet_ship_asset(stats.asset_id).expect(stats.asset_id);
+            let shown = released_mounts(spec)
+                .filter(|mount| shown_weapon(mount) != mount.weapon_glb)
+                .inspect(|mount| assert!(runtime.join(shown_weapon(mount)).is_file()))
+                .count();
+            assert!(shown > 0, "{} shows no large weapon", stats.asset_id);
+            let takes_large = ship_class_by_id(stats.class.expect("class"))
+                .hardpoint_definitions
+                .iter()
+                .filter(|mount| mount.accepted_sizes.contains(&ModuleSize::Large))
+                .count();
+            assert_eq!(shown, takes_large, "{}", stats.asset_id);
+            entries += shown;
+        }
+        // No entry names a socket of another ship or one that does not exist.
+        assert_eq!(entries, SHOWN_LARGE_WEAPONS.len());
+    }
+
+    /// The hand-written lists name exactly the files of the tables that exist.
+    #[test]
+    fn released_lists_match_the_files_on_disk() {
+        let runtime = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/runtime");
+        let exists = |path: &str| runtime.join(path).is_file();
+        for spec in FLEET_SHIP_ASSETS {
+            let v3 = V3_SHIP_ASSETS.iter().any(|v3| v3.asset_id == spec.asset_id);
+            if !v3 {
+                assert_eq!(
+                    fleet_ship_asset(spec.asset_id).is_some(),
+                    exists(spec.lod0_glb),
+                    "{}",
+                    spec.asset_id
+                );
+            }
+            for hp in spec.hardpoints {
+                assert_eq!(
+                    RELEASED_WEAPON_GLBS.contains(&hp.weapon_glb),
+                    exists(hp.weapon_glb),
+                    "{}",
+                    hp.weapon_glb
+                );
+            }
+        }
+        for &(id, path) in WEAPON_ASSET_GLBS {
+            assert_eq!(weapon_asset_glb(id).is_some(), exists(path), "{id}");
         }
     }
 

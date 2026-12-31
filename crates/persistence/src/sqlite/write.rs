@@ -21,6 +21,45 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "weapon_runtime",
         "station_modules",
         "ship_modules",
+        "freight_terminal_state",
+        "terminal_stock",
+        "build_sites",
+        "industry_clock",
+        "industry_lines",
+        "flight_boards",
+        "flight_orders",
+        "flight_haulers",
+        "flight_hauler_orders",
+        "flight_hauler_moves",
+        "flight_ships",
+        "flight_traders",
+        "gas_clock",
+        "gas_clouds",
+        "gas_scoops",
+        "moored_ships",
+        "save_rules",
+        "installation_grievance",
+        "installation_state",
+        "freight_container_cargo",
+        "freight_containers",
+        "ship_motion_state",
+        "ship_container_state",
+        "ship_salvage_state",
+        "ship_roll_state",
+        "ship_dock_state",
+        "ship_coupling_state",
+        "ship_equipment_state",
+        "ship_turret_mode",
+        "ship_attackers",
+        "combat_effects",
+        "projectile_counter",
+        "projectiles",
+        "decoys",
+        "projectile_luck",
+        "hit_random",
+        "sustained_beam_luck",
+        "sustained_beams",
+        "weapon_runtime_progress",
         "control_state",
         "npc_motion_state",
         "ship_state",
@@ -28,6 +67,11 @@ pub(super) fn clear_runtime(connection: &Connection) -> Result<()> {
         "cargo_stacks",
         "cargo_holds",
         "energy_states",
+        "fleet_state",
+        "ship_fleet_orders",
+        "inactive_fleet_orders",
+        "ship_shields",
+        "inactive_ship_shields",
         "command_queue",
         "rng_streams",
         "legacy_id_mappings",
@@ -135,6 +179,29 @@ pub(super) fn write_snapshot(
             }
         }
     }
+    for container in &snapshot.freight {
+        container.write(connection)?;
+    }
+    for site in &snapshot.construction {
+        site.write(connection)?;
+    }
+    for mooring in &snapshot.moorings {
+        mooring.write(connection)?;
+    }
+    for stack in &snapshot.terminal_stock {
+        stack.write(connection)?;
+    }
+    snapshot.industry.write(connection)?;
+    snapshot.flights.write(connection)?;
+    snapshot.gas.write(connection)?;
+    for station in &snapshot.installations {
+        station.write(connection)?;
+    }
+    snapshot.combat.write(connection)?;
+    snapshot.ordnance.write(connection)?;
+    snapshot.fleet.write(connection)?;
+    snapshot.shields.write(connection)?;
+    crate::revision::write(connection, snapshot.rules_revision)?;
     write_commands(connection, snapshot)?;
     write_legacy_mappings(connection, snapshot)?;
     write_rng_streams(connection, snapshot)?;
@@ -217,6 +284,19 @@ fn write_ship(
     ship: &ShipSnapshot,
 ) -> Result<()> {
     let state = &ship.state;
+    ship.motion.write(connection, &saved.entity_id)?;
+    if let Some(salvage) = &ship.salvage {
+        salvage.write(connection, &saved.entity_id)?;
+    }
+    if let Some(equipment) = &ship.equipment {
+        equipment.write(connection, &saved.entity_id)?;
+    }
+    if let Some(docks) = &ship.docks {
+        docks.write(connection, &saved.entity_id)?;
+    }
+    if let Some(coupling) = &ship.coupling {
+        coupling.write(connection, &saved.entity_id)?;
+    }
     connection.execute(
         "INSERT INTO ship_state(ship_id, hull, hull_max, mass_dry, reference_mass, module_mass, cargo_mass, total_mass, mass_factor, propulsion_supply_ratio, last_propulsion_demand) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
         rusqlite::params![
@@ -486,7 +566,7 @@ fn write_weapon(
             weapon.energy_demand.map(blob)
         ],
     )?;
-    Ok(())
+    weapon.progress.write(connection, &weapon.runtime_id)
 }
 
 fn write_cargo(
@@ -660,6 +740,29 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
                 columns.definition = Some(definition_id.clone());
                 set_slot(&mut columns, slot);
             }
+            CommandState::SwapWeapon {
+                ship_id,
+                definition_id,
+                slot,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = definition_id.clone();
+                set_slot(&mut columns, slot);
+            }
+            CommandState::SwapReactor {
+                ship_id,
+                definition_id,
+                slot,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = Some(definition_id.clone());
+                set_slot(&mut columns, slot);
+            }
+            CommandState::SetTurretMode { ship_id, mode } => {
+                columns.ship = Some(ship_id.clone());
+                // The mode takes the column of the definition.
+                columns.definition = Some(mode.clone());
+            }
             CommandState::UnmountModule { ship_id, module } => {
                 columns.ship = Some(ship_id.clone());
                 columns.module = Some(module.stable_id.clone());
@@ -763,6 +866,88 @@ fn write_commands(connection: &Connection, snapshot: &M2Snapshot) -> Result<()> 
                 columns.station = Some(station_id.clone());
                 columns.module = Some(module.stable_id.clone());
                 columns.flag = Some(*enabled);
+            }
+            CommandState::Couple {
+                ship_id,
+                partner_id,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.target = Some(partner_id.clone());
+            }
+            CommandState::BoardShip {
+                ship_id,
+                partner_id,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.target = Some(partner_id.clone());
+            }
+            CommandState::Uncouple { ship_id } => {
+                columns.ship = Some(ship_id.clone());
+            }
+            CommandState::Fleet {
+                ship_id,
+                action,
+                target_id,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = Some(action.clone());
+                columns.target = target_id.clone();
+            }
+            CommandState::OrderBuild {
+                ship_id,
+                builder,
+                product,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = Some(builder.to_string());
+                columns.resource = Some(product.clone());
+            }
+            CommandState::DeliverBuildMaterial {
+                ship_id,
+                builder,
+                slot,
+                from_stock,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = Some(builder.to_string());
+                columns.slot_ordinal = Some(*slot as usize);
+                columns.flag = Some(*from_stock);
+            }
+            CommandState::CancelBuild {
+                ship_id,
+                builder,
+                slot,
+            }
+            | CommandState::TakeOverShip {
+                ship_id,
+                builder,
+                slot,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.definition = Some(builder.to_string());
+                columns.slot_ordinal = Some(*slot as usize);
+            }
+            CommandState::AcceptOrder { ship_id, order }
+            | CommandState::ReturnOrder { ship_id, order } => {
+                columns.ship = Some(ship_id.clone());
+                columns.slot_ordinal = Some(*order as usize);
+            }
+            CommandState::HandOutContainer { ship_id, container } => {
+                columns.ship = Some(ship_id.clone());
+                columns.slot_ordinal = Some(*container as usize);
+            }
+            CommandState::ContainerTransfer {
+                ship_id,
+                container,
+                resource_id,
+                quantity,
+                direction,
+            } => {
+                columns.ship = Some(ship_id.clone());
+                columns.slot_ordinal = Some(*container as usize);
+                columns.resource = Some(resource_id.clone());
+                columns.quantity = Some(*quantity);
+                columns.direction = Some(*direction);
             }
         }
         let payload = encode_command(&command.command);

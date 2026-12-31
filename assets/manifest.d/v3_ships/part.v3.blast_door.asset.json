@@ -1,0 +1,116 @@
+{
+  "asset_id": "part.v3.blast_door",
+  "category": "part",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/construction_ships/part.v3.blast_door.blend",
+    "sha256": "08b3e00304f6cdc5ab0def026474283a7a36eb5343443eddb607a370db8a2157"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 144,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -4.5,
+          -0.3499999940395355,
+          -35.20000076293945
+        ],
+        "max": [
+          4.5,
+          0.6100000143051147,
+          35.20000076293945
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 96,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -4.5,
+          -0.3499999940395355,
+          -35.20000076293945
+        ],
+        "max": [
+          4.5,
+          0.5400000214576721,
+          35.20000076293945
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 12,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -4.5,
+          -0.3499999940395355,
+          -35.20000076293945
+        ],
+        "max": [
+          4.5,
+          0.3499999940395355,
+          35.20000076293945
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/construction_ships/part.v3.blast_door.lod0.glb",
+      "bytes": 24188,
+      "sha256": "9b6eae94065a63f06c14c553e6340de72d1f355e0f9952392f8031db96aebfe4"
+    },
+    {
+      "path": "assets/runtime/construction_ships/part.v3.blast_door.lod1.glb",
+      "bytes": 17560,
+      "sha256": "4be8f5eb6045a57e157323e747f03a7b8f90226cd30a492946325f2362a12d8d"
+    },
+    {
+      "path": "assets/runtime/construction_ships/part.v3.blast_door.lod2.glb",
+      "bytes": 5952,
+      "sha256": "61a944beac69828a6a07354f39c2d8fae05858d8426772a612fafbe743f0cd7f"
+    },
+    {
+      "path": "assets/runtime/construction_ships/part.v3.blast_door_collision.glb",
+      "bytes": 184,
+      "sha256": "5574b632404264ec40f4d4016308a5eee31011642e929df7c3c5ddb6ce3cbcab"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/construction_ships/part.v3.blast_door.three_quarter.png",
+      "sha256": "5606ce9aae61cec5fcb86c9498d997327c29de8b8cd2fcbf46b317e4ab7f2a2e"
+    },
+    {
+      "path": "assets/previews/construction_ships/part.v3.blast_door.chase.png",
+      "sha256": "bc7571abb8ebce7683207e9e2cc1a48e418a9b860c0914cd2e1ff74daf769e24"
+    },
+    {
+      "path": "assets/previews/construction_ships/part.v3.blast_door.top.png",
+      "sha256": "1ac05de0f7fff88922e6ec87f42b226ed1524bdb872215d71d032a40e8e18d14"
+    },
+    {
+      "path": "assets/previews/construction_ships/part.v3.blast_door.side.png",
+      "sha256": "9816644b3913b9ea55e65b1e99e47197b6fd38e75d06b70e8c8c6cc007b234c2"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

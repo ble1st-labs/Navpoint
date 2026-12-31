@@ -14,7 +14,7 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 
 ## Sichtbare Elemente
 
-- **Scout-Runtime-GLB:** alle Schiffe (Spieler und NPCs) verwenden das freigegebene `ship.m2.scout.lod0.glb`; prozedurale Meshes bleiben Fallback
+- **Scout-Runtime-GLB:** alle Schiffe (Spieler und NPCs) verwenden das freigegebene `ship.m2.scout.lod0.glb`; ohne Asset bleibt das Schiff unsichtbar (kein Platzhalter mehr)
 - **Lila Raute (Jumpgate):** je Sektor ein Gate-Platzhalter; das Beispiel verbindet Startsektor und Blausektor
 - **Zweiter Sektor:** Blausektor mit genau einer blauen Station; beim Sprung wird der alte Sektor entladen und der neue geladen und simuliert
 - **Cyanes Low-poly-Schiff:** freies Spielerschiff
@@ -33,11 +33,17 @@ Unter Linux wird derzeit der X11-Pfad verwendet. Wayland ist nicht direkt aktivi
 
 | Eingabe | Wirkung |
 | --- | --- |
-| Slider oben / `W` oder Pfeil hoch | Vorwärtsschub |
+| Slider oben / `W` | Vorwärtsschub |
 | Slider Mitte | Automatische Bremsung |
-| Slider unten / `S` oder Pfeil runter | Verstärkte Bremsung, kein Rückwärtsgang |
+| Slider unten / `S` | Verstärkte Bremsung, kein Rückwärtsgang |
 | `Joystick horizontal` oder `A`/`D` | Gier nach links/rechts |
 | `Joystick vertikal` oder `R`/`F` | Nick nach oben/unten und damit Höhenkurs |
+| `,` / `.` | Rollen nach links/rechts |
+| Pfeil links/rechts | Kamera um das Schiff schwenken |
+| Pfeil hoch/runter | Kamera heben/senken (auch unter das Schiff) |
+| `Pos1` | Kamera zurück hinter das Schiff |
+| `Tab` | Zwischen Holk (Start) und Scout wechseln; Amboss- und Stationsbuchten sind nur für den Scout, der Dockarm nur für den Holk |
+| `E` nahe am Amboss oder an der Bergungsstation (links vom Start) | Andocken anfragen, abbrechen, ablegen (Leitführung, `design.md` §4.14 und §4.15) |
 | `DOCKEN`/`UNDOCKEN` oder `E` | Nächste Station im vollen 3D-Radius anfliegen beziehungsweise verlassen |
 | `MENU` | Einstellungsfenster und Log-Export öffnen |
 | `Esc` | Einstellungsfenster schließen beziehungsweise Anwendung beenden |

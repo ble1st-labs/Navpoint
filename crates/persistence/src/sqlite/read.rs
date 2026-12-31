@@ -8,8 +8,8 @@ use crate::codec::{
 };
 use crate::command::{CommandState, encode_command, parse_direction};
 use crate::content::{
-    CommandMetadata, ContentRef, RngStreamState, SaveMetadata, validate_content_reference,
-    validate_row_content,
+    CommandMetadata, ContentRef, RngStreamState, SaveMetadata, validate_row_content,
+    validate_saved_content,
 };
 use crate::schema::SCHEMA_VERSION;
 use crate::snapshot::{
@@ -66,7 +66,7 @@ pub(super) fn read_snapshot(
             "save does not use the required 60 Hz fixed delta".to_string(),
         ));
     }
-    let manifest = validate_content_reference(content, &metadata)?;
+    let manifest = validate_saved_content(content, &metadata)?;
     let pinned_manifest = required_one(
         save,
         "SELECT * FROM content_package_manifest ORDER BY content_package_id, content_version",
@@ -87,7 +87,7 @@ pub(super) fn read_snapshot(
     if pinned_manifest.0 != manifest.content_package_id
         || pinned_manifest.1 != manifest.content_version
         || pinned_manifest.2 != manifest.content_id
-        || pinned_manifest.3 != manifest.content_hash
+        || pinned_manifest.3 != metadata.content.content_hash
         || pinned_manifest.4 != manifest.schema_scope
         || pinned_manifest.5 != manifest.implementation_status
         || pinned_manifest.6 != "pinned"
@@ -173,6 +173,19 @@ pub(super) fn read_snapshot(
         entities: entity_rows,
         commands,
         asteroids,
+        freight: crate::motion::FreightSnapshot::read_all(save)?,
+        terminal_stock: crate::motion::StockSnapshot::read_all(save)?,
+        construction: crate::construction::BuildSiteSnapshot::read_all(save)?,
+        industry: crate::industry::IndustrySnapshot::read(save)?,
+        flights: crate::flights::FlightSnapshot::read(save)?,
+        gas: crate::gas::GasSnapshot::read(save)?,
+        moorings: crate::moorings::MooringSnapshot::read_all(save)?,
+        fleet: crate::fleet_orders::FleetSnapshot::read(save)?,
+        shields: crate::shields::ShieldSnapshot::read(save)?,
+        installations: crate::installations::InstallationSnapshot::read_all(save)?,
+        combat: crate::combat::CombatSnapshot::read(save)?,
+        ordnance: crate::ordnance::OrdnanceSnapshot::read(save)?,
+        rules_revision: crate::revision::read(save)?,
         inactive_sectors,
     };
     crate::snapshot::validate_snapshot_identifiers(&snapshot)?;
@@ -399,6 +412,11 @@ fn read_ship(
         modules,
         cargo,
         energy,
+        motion: crate::motion::MotionSnapshot::read(save, entity_id)?,
+        salvage: crate::motion::SalvageSnapshot::read(save, entity_id)?,
+        docks: crate::motion::DockSnapshot::read(save, entity_id)?,
+        coupling: crate::motion::CouplingSnapshot::read(save, entity_id)?,
+        equipment: crate::equipment::EquipmentSnapshot::read(save, entity_id)?,
     })
 }
 
@@ -466,7 +484,7 @@ fn read_ship_modules(
         save,
         "SELECT * FROM weapon_runtime WHERE owner_entity_id = ?1 ORDER BY state_scope, slot_ordinal, weapon_runtime_id",
         rusqlite::params![entity_id],
-        |row| read_weapon(row, metadata, mappings, ModuleOwner::Ship),
+        |row| read_weapon(save, row, metadata, mappings, ModuleOwner::Ship),
     )?;
     let mut current = weapon_rows
         .iter()
@@ -517,6 +535,7 @@ enum ModuleOwner {
 }
 
 fn read_weapon(
+    save: &Connection,
     row: &Row<'_>,
     metadata: &SaveMetadata,
     mappings: &LegacyMappings,
@@ -537,8 +556,10 @@ fn read_weapon(
             })
         })
         .transpose()?;
+    let runtime_id = row.get::<_, String>("weapon_runtime_id")?;
     Ok(WeaponRuntimeSnapshot {
-        runtime_id: row.get("weapon_runtime_id")?,
+        progress: crate::combat::WeaponProgress::read(save, &runtime_id)?,
+        runtime_id,
         owner_id,
         scope: WeaponScope::parse(&row.get::<_, String>("state_scope")?)?,
         slot_id: row.get("slot_id")?,
@@ -599,7 +620,7 @@ fn read_station(
         save,
         "SELECT * FROM weapon_runtime WHERE owner_entity_id = ?1 ORDER BY weapon_runtime_id",
         rusqlite::params![entity_id],
-        |row| read_weapon(row, metadata, mappings, ModuleOwner::Station),
+        |row| read_weapon(save, row, metadata, mappings, ModuleOwner::Station),
     )?;
     if weapons.len() != 1 || weapons[0].scope != WeaponScope::Current {
         return Err(PersistenceError::InvalidState(
@@ -1045,6 +1066,26 @@ fn decode_command(
 ) -> Result<CommandState> {
     let ship = || required(columns.ship.clone(), "command ship");
     let station = || required(columns.station.clone(), "command station");
+    // The number of a container is its stable ID; it shares the ordinal column.
+    let container = || -> Result<u32> {
+        u32::try_from(required(columns.slot_ordinal, "command container")?)
+            .map_err(|_| PersistenceError::InvalidState("command container".to_string()))
+    };
+    // The number of a freight order shares it as well.
+    let order_number = || -> Result<u32> {
+        u32::try_from(required(columns.slot_ordinal, "command order")?)
+            .map_err(|_| PersistenceError::InvalidState("command order".to_string()))
+    };
+    // The dock of a building site shares the ordinal column too.
+    let dock = || -> Result<u32> {
+        u32::try_from(required(columns.slot_ordinal, "command dock")?)
+            .map_err(|_| PersistenceError::InvalidState("command dock".to_string()))
+    };
+    let builder = || -> Result<u32> {
+        required(columns.definition.clone(), "command builder")?
+            .parse()
+            .map_err(|_| PersistenceError::InvalidState("command builder".to_string()))
+    };
     let module = |owner: &str, stable: Option<String>, kind: ModuleOwner| -> Result<ModuleRef> {
         let stable = required(stable, "command module")?;
         let local_id = match kind {
@@ -1084,6 +1125,20 @@ fn decode_command(
                 ship_id,
             })
         }
+        "swap_weapon" => Ok(CommandState::SwapWeapon {
+            ship_id: ship()?,
+            definition_id: columns.definition.clone(),
+            slot: slot()?,
+        }),
+        "swap_reactor" => Ok(CommandState::SwapReactor {
+            ship_id: ship()?,
+            definition_id: required(columns.definition.clone(), "command definition")?,
+            slot: slot()?,
+        }),
+        "set_turret_mode" => Ok(CommandState::SetTurretMode {
+            ship_id: ship()?,
+            mode: required(columns.definition.clone(), "command turret mode")?,
+        }),
         "set_module_active" => {
             let ship_id = ship()?;
             Ok(CommandState::SetModuleActive {
@@ -1180,6 +1235,60 @@ fn decode_command(
                 enabled: required(columns.flag, "command flag")?,
             })
         }
+        "couple" => Ok(CommandState::Couple {
+            ship_id: ship()?,
+            partner_id: required(columns.target.clone(), "command partner")?,
+        }),
+        "uncouple" => Ok(CommandState::Uncouple { ship_id: ship()? }),
+        "order_build" => Ok(CommandState::OrderBuild {
+            ship_id: ship()?,
+            builder: builder()?,
+            product: required(columns.resource.clone(), "command product")?,
+        }),
+        "deliver_build_material" => Ok(CommandState::DeliverBuildMaterial {
+            ship_id: ship()?,
+            builder: builder()?,
+            slot: dock()?,
+            from_stock: required(columns.flag, "command flag")?,
+        }),
+        "cancel_build" => Ok(CommandState::CancelBuild {
+            ship_id: ship()?,
+            builder: builder()?,
+            slot: dock()?,
+        }),
+        "fleet" => Ok(CommandState::Fleet {
+            ship_id: ship()?,
+            action: required(columns.definition.clone(), "command action")?,
+            target_id: columns.target.clone(),
+        }),
+        "take_over_ship" => Ok(CommandState::TakeOverShip {
+            ship_id: ship()?,
+            builder: builder()?,
+            slot: dock()?,
+        }),
+        "board_ship" => Ok(CommandState::BoardShip {
+            ship_id: ship()?,
+            partner_id: required(columns.target.clone(), "command partner")?,
+        }),
+        "hand_out_container" => Ok(CommandState::HandOutContainer {
+            ship_id: ship()?,
+            container: container()?,
+        }),
+        "accept_order" => Ok(CommandState::AcceptOrder {
+            ship_id: ship()?,
+            order: order_number()?,
+        }),
+        "return_order" => Ok(CommandState::ReturnOrder {
+            ship_id: ship()?,
+            order: order_number()?,
+        }),
+        "container_transfer" => Ok(CommandState::ContainerTransfer {
+            ship_id: ship()?,
+            container: container()?,
+            resource_id: required(columns.resource.clone(), "command resource")?,
+            quantity: required(columns.quantity, "command quantity")?,
+            direction: required(columns.direction, "command direction")?,
+        }),
         other => Err(PersistenceError::UnsupportedCommand(other.to_string())),
     }
 }

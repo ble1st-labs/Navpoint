@@ -15,7 +15,8 @@ fn all_ship_classes_have_scaled_360_shields_and_360_turrets() {
     assert!(MINER_SHIP_CLASS.shield.max_shield < HAULER_SHIP_CLASS.shield.max_shield);
 
     // Stepped turret curve for the M2 classes:
-    // Scout: 1T, Standard: 1T, Miner: 2T, Hauler: 3T; all 360° with non-negative deck min_pitch.
+    // Scout: 1T, Standard: 1T, Miner: 2T, Hauler: 4T (with the heavy deck turret); all 360° with
+    // ten degrees of depression below their mounting plane.
     let rotating_count = |class: &ShipClassDefinition| {
         class
             .hardpoint_definitions
@@ -26,7 +27,7 @@ fn all_ship_classes_have_scaled_360_shields_and_360_turrets() {
     assert_eq!(rotating_count(&SCOUT_SHIP_CLASS), 1);
     assert_eq!(rotating_count(&STANDARD_SHIP_CLASS), 1);
     assert_eq!(rotating_count(&MINER_SHIP_CLASS), 2);
-    assert_eq!(rotating_count(&HAULER_SHIP_CLASS), 3);
+    assert_eq!(rotating_count(&HAULER_SHIP_CLASS), 4);
 
     for class in SHIP_CLASSES {
         for hp in class.hardpoint_definitions {
@@ -38,8 +39,8 @@ fn all_ship_classes_have_scaled_360_shields_and_360_turrets() {
                     hp.id
                 );
                 assert!(
-                    hp.firing_arc.lower_pitch_bound() >= 0.0,
-                    "{} dorsal turret {} must not depress below deck",
+                    (hp.firing_arc.lower_pitch_bound() + 10f32.to_radians()).abs() < 1e-6,
+                    "{} turret {} must depress by ten degrees",
                     class.name,
                     hp.id
                 );
@@ -68,6 +69,7 @@ fn shield_absorbs_damage_overflows_to_hull_and_delays_regen_longer_on_collapse()
         hardpoint_index: 0,
         target,
         weapon_id: "fixed_pulse",
+        weapon: &navpoint_simulation::WeaponDefinition::PLAIN,
         damage: 60.0,
         muzzle_position: Vec3::ZERO,
         direction: Vec3::NEG_Z,
@@ -176,7 +178,7 @@ fn dorsal_turret_wraps_360_across_rear_seam_without_depressing_below_deck() {
         "360° turret must take the short wrap path across the rear seam"
     );
 
-    // Aiming below the deck (negative pitch) clamps cleanly to deck-safe min_pitch >= 0.
+    // Aiming further below the deck than the limit clamps cleanly to it.
     let below_deck = direction_from_local_yaw_pitch(1.0, -0.6);
     let clamped = clamp_direction_to_arc(below_deck, &arc);
     let (_, pitch) = local_yaw_pitch(clamped);
@@ -280,49 +282,59 @@ fn miner_dual_turrets_never_shoot_through_own_bridge_while_clear_turret_fires() 
 }
 
 #[test]
-fn standard_dorsal_turret_is_blocked_by_own_stern_fins_and_bridge_but_clear_above() {
-    let turret_def = &STANDARD_HARDPOINTS[2]; // (0, 1.55, 6.0)
+fn scout_and_standard_turrets_fire_flat_ahead_and_abeam() {
     let owner = Entity::from_bits(10);
     let target = Entity::from_bits(11);
-
-    let make_ctx = |target_pos: Vec3| WeaponContext {
-        source: WeaponSource::Ship,
-        owner,
-        hardpoint_index: 2,
-        owner_position: Vec3::ZERO,
-        heading: Heading::new(0.0, 0.0),
-        definition: turret_def,
-        weapon: &TURRET_PULSE_WEAPON,
-        module_active: true,
-        owner_docked: false,
-        target_position: Some(target_pos),
-        target_damageable: true,
-        self_occlusion_boxes: STANDARD_SHIP_CLASS.self_occlusion_boxes,
-        fixed_delta_seconds: FIXED_DELTA_SECONDS,
-    };
-
-    // Aiming right through the starboard stern fin (X=4.3, Y=2.4, Z=12.4) -> blocked!
-    let through_fin = Vec3::new(43.0, 10.0, 70.0);
-    let mut state = HardpointInstance::new(2, turret_def);
-    state.enabled = true;
-    state.triggered = true;
-    state.target = Some(target);
-    state.ammo = TURRET_PULSE_WEAPON.ammo_capacity;
-    state.charge = TURRET_PULSE_WEAPON.required_charge_energy();
-    state.aim_direction = (through_fin - turret_def.local_position).normalize();
-    assert_eq!(
-        solve_weapon(&mut state, &make_ctx(through_fin)).blocked,
-        Some(FireBlockReason::SelfOccluded)
-    );
-
-    // Aiming forward-elevated over the bridge crest -> clear shot!
-    let over_bridge = Vec3::new(0.0, 30.0, -94.0);
-    state.aim_direction = (over_bridge - turret_def.local_position).normalize();
-    assert!(
-        solve_weapon(&mut state, &make_ctx(over_bridge))
-            .shot
-            .is_some()
-    );
+    for (class, hardpoints, index) in [
+        (&SCOUT_SHIP_CLASS, SCOUT_HARDPOINTS, 1),
+        (&STANDARD_SHIP_CLASS, STANDARD_HARDPOINTS, 2),
+    ] {
+        let definition = &hardpoints[index];
+        let mount = definition.local_position;
+        for weapon in [&TURRET_PULSE_WEAPON, &TURRET_PULSE_M_WEAPON] {
+            // Level with the mount: ahead, to port, to starboard and astern
+            // past the side.
+            for offset in [
+                Vec3::new(0.0, 0.0, -150.0),
+                Vec3::new(-150.0, 0.0, 0.0),
+                Vec3::new(150.0, 0.0, 0.0),
+                Vec3::new(-110.0, 0.0, -110.0),
+                Vec3::new(110.0, 0.0, 110.0),
+            ] {
+                let point = mount + offset;
+                let mut state = HardpointInstance::new(index, definition);
+                state.enabled = true;
+                state.triggered = true;
+                state.target = Some(target);
+                state.ammo = weapon.ammo_capacity;
+                state.charge = weapon.required_charge_energy();
+                state.aim_direction = offset.normalize();
+                let context = WeaponContext {
+                    source: WeaponSource::Ship,
+                    owner,
+                    hardpoint_index: index,
+                    owner_position: Vec3::ZERO,
+                    heading: Heading::new(0.0, 0.0),
+                    definition,
+                    weapon,
+                    module_active: true,
+                    owner_docked: false,
+                    target_position: Some(point),
+                    target_damageable: true,
+                    self_occlusion_boxes: class.self_occlusion_boxes,
+                    fixed_delta_seconds: FIXED_DELTA_SECONDS,
+                };
+                let result = solve_weapon(&mut state, &context);
+                assert!(
+                    result.shot.is_some(),
+                    "{:?} {} towards {offset}: {:?}",
+                    class.id,
+                    weapon.id,
+                    result.blocked
+                );
+            }
+        }
+    }
 }
 
 #[test]

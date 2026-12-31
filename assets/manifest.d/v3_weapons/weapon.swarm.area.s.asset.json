@@ -1,0 +1,205 @@
+{
+  "asset_id": "weapon.swarm.area.s",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.swarm.area.s.blend",
+    "sha256": "fdceeba8c15b0f89273394397a4e4149eb4532ec6dce1e167d5d1ce7ad17081b"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.swarm.area.s"
+  ],
+  "family": "swarm",
+  "variant": "area",
+  "size": "s",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 484,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.0,
+          -0.0,
+          -1.0
+        ],
+        "max": [
+          1.0,
+          1.81,
+          1.0
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 244,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.0,
+          -0.0,
+          -1.0
+        ],
+        "max": [
+          1.0,
+          1.81,
+          1.0
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 144,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.9,
+          0.0,
+          -0.948
+        ],
+        "max": [
+          0.9,
+          1.81,
+          0.9
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.swarm.area.s.lod0.glb",
+      "bytes": 73868,
+      "sha256": "406f65936bb5d68f50eb2d6122d068258590b38aa852854cde52169586d9b42b"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.swarm.area.s.lod1.glb",
+      "bytes": 40748,
+      "sha256": "d0ee5a0d4c0d8e80e35e3203bc6222c4db1b9916f708d8f325dbc74f0c8a5d73"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.swarm.area.s.lod2.glb",
+      "bytes": 26980,
+      "sha256": "512c2dd6d677224a2c70da19aa77931972b837798d9adb55e8263fd6938d88c0"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.swarm.area.s_collision.glb",
+      "bytes": 1496,
+      "sha256": "84b88fa9639bc35e4ead091578dec88cb58236f0451a8995ac34ee1823242660"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.swarm.s.png",
+      "sha256": "8bae25e7844d78bc0d9f250dc7c1387bc9002956c60a965f6b481f865a1e94cb",
+      "column": 2
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "launcher",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.swarm.area.s_0",
+      "position": [
+        -0.38,
+        1.02,
+        -0.948
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.s_1",
+      "position": [
+        -0.38,
+        1.38,
+        -0.948
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.s_2",
+      "position": [
+        0.0,
+        1.02,
+        -0.948
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.s_3",
+      "position": [
+        0.0,
+        1.38,
+        -0.948
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.s_4",
+      "position": [
+        0.38,
+        1.02,
+        -0.948
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.swarm.area.s_5",
+      "position": [
+        0.38,
+        1.38,
+        -0.948
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

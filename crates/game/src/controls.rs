@@ -16,7 +16,10 @@ use bevy::{
         SliderStep, SliderThumb, SliderValue, TrackClick, observe, slider_self_update,
     },
 };
-use navpoint_simulation::{ControlInput, DockedTo, PlayerShip};
+use navpoint_simulation::{
+    ControlInput, DockedTo, FreightContainer, MainDriveOff, PlayerShip, ShipState, TerminalAction,
+    ThrusterInput,
+};
 
 const PANEL: Color = Color::srgb(0.025, 0.055, 0.09);
 const TRACK: Color = Color::srgb(0.12, 0.2, 0.28);
@@ -42,6 +45,7 @@ const THROTTLE_TRACK_TOP: f32 = THROTTLE_THUMB_HEIGHT;
 const THROTTLE_THUMB_INSET: f32 = 8.0;
 const DOCK_BUTTON_WIDTH: f32 = 132.0;
 const DOCK_BUTTON_HEIGHT: f32 = 52.0;
+const TERMINAL_BUTTON_WIDTH: f32 = 84.0;
 const CONTROL_BORDER: f32 = 2.0;
 const CONTROL_RADIUS: f32 = 12.0;
 const CONTROLS_PADDING: f32 = 16.0;
@@ -73,6 +77,33 @@ struct ActionButton;
 
 #[derive(Component)]
 struct DockButton;
+
+#[derive(Component)]
+struct DriveButton;
+
+/// Full-width button below the throttle slider.
+#[derive(Component)]
+struct PanelButton;
+
+#[derive(Component)]
+struct CargoButton;
+
+#[derive(Component)]
+struct PickupButton;
+
+#[derive(Component)]
+struct SalvageButton;
+
+/// The buttons of a freight terminal, shown only next to one.
+#[derive(Component)]
+struct TerminalRow;
+
+#[derive(Component, Clone, Copy)]
+struct TerminalButton(TerminalAction);
+
+/// A button of the terminal row, scaled with it.
+#[derive(Component)]
+struct TerminalSized;
 
 #[derive(Component)]
 struct ControlsRoot;
@@ -107,6 +138,8 @@ type ControlNodeData = (
     Has<FlightJoystick>,
     Has<JoystickThumb>,
     Has<DockButton>,
+    Has<PanelButton>,
+    Has<TerminalSized>,
 );
 
 pub(crate) struct ControlPlugin;
@@ -128,6 +161,10 @@ impl Plugin for ControlPlugin {
                     update_joystick,
                     update_buttons,
                     update_dock_label,
+                    update_drive_label,
+                    update_cargo_label,
+                    update_salvage_label,
+                    update_terminal_row,
                 )
                     .chain()
                     .run_if(crate::screens::in_sector),
@@ -174,6 +211,10 @@ fn spawn_controls(mut commands: Commands, user: Res<UserSettings>) {
                     text("GAS / BREMSE", 18.0, scale),
                     (ThrottleLabel, text("0 %", 24.0, scale)),
                     throttle_slider(scale),
+                    drive_button(scale),
+                    cargo_button(scale),
+                    pickup_button(scale),
+                    salvage_button(scale),
                 ],
             ),
             (
@@ -186,6 +227,7 @@ fn spawn_controls(mut commands: Commands, user: Res<UserSettings>) {
                 },
                 children![
                     (JoystickLabel, text("GIER / NICK", 18.0, scale)),
+                    terminal_row(scale),
                     dock_button(scale),
                     flight_joystick(scale),
                 ],
@@ -240,6 +282,296 @@ fn action_button(label: &str, scale: f32) -> impl Bundle {
         BackgroundColor(BUTTON),
         children![text(label, 22.0, scale)],
     )
+}
+
+fn drive_button(scale: f32) -> impl Bundle {
+    (
+        DriveButton,
+        PanelButton,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        observe(drive_on_activate),
+        Node {
+            width: px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("ANTRIEB AN", 16.0, scale)],
+    )
+}
+
+fn cargo_button(scale: f32) -> impl Bundle {
+    (
+        CargoButton,
+        PanelButton,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        observe(cargo_on_activate),
+        Node {
+            width: px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("CONTAINER ABDOCKEN", 14.0, scale)],
+    )
+}
+
+/// Only shown while the ship holds containers and has places left.
+fn pickup_button(scale: f32) -> impl Bundle {
+    (
+        PickupButton,
+        PanelButton,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        observe(pickup_on_activate),
+        Node {
+            display: Display::None,
+            width: px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("CONTAINER DAZUHOLEN", 13.0, scale)],
+    )
+}
+
+fn pickup_on_activate(_: On<Activate>, mut commands: Commands) {
+    commands.queue(crate::cargo_containers::pick_up_player_containers);
+}
+
+fn terminal_row(scale: f32) -> impl Bundle {
+    (
+        TerminalRow,
+        // The board button in a row of its own keeps the whole narrow enough
+        // to stay clear of the panels in the middle.
+        Node {
+            display: Display::None,
+            flex_direction: FlexDirection::Column,
+            align_items: AlignItems::Center,
+            row_gap: px(4.0),
+            ..default()
+        },
+        children![
+            board_button(scale),
+            (
+                Node {
+                    column_gap: px(4.0),
+                    ..default()
+                },
+                children![
+                    terminal_button(TerminalAction::HandOut, "AUSGEBEN", scale),
+                    terminal_button(TerminalAction::Fill, "FUELLEN", scale),
+                    terminal_button(TerminalAction::Empty, "LEEREN", scale),
+                ],
+            ),
+        ],
+    )
+}
+
+fn terminal_button(action: TerminalAction, label: &str, scale: f32) -> impl Bundle {
+    (
+        TerminalButton(action),
+        TerminalSized,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        observe(terminal_on_activate),
+        Node {
+            width: px(TERMINAL_BUTTON_WIDTH * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text(label, 13.0, scale)],
+    )
+}
+
+/// Opens the order board; the button carries the action of its key.
+fn board_button(scale: f32) -> impl Bundle {
+    (
+        crate::actions::M2Action::BoardToggle,
+        TerminalSized,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        Node {
+            width: px(TERMINAL_BUTTON_WIDTH * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("BRETT F1", 13.0, scale)],
+    )
+}
+
+fn terminal_on_activate(
+    activate: On<Activate>,
+    buttons: Query<&TerminalButton>,
+    mut commands: Commands,
+) {
+    if let Ok(&TerminalButton(action)) = buttons.get(activate.entity) {
+        commands.queue(move |world: &mut World| {
+            crate::freight_terminal::request_terminal(world, action);
+        });
+    }
+}
+
+fn update_terminal_row(
+    view: Option<Res<crate::freight_terminal::TerminalView>>,
+    mut rows: Query<&mut Node, With<TerminalRow>>,
+) {
+    let shown = view.is_some_and(|view| view.0.is_some());
+    let display = if shown { Display::Flex } else { Display::None };
+    for mut node in &mut rows {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+}
+
+fn salvage_button(scale: f32) -> impl Bundle {
+    (
+        SalvageButton,
+        PanelButton,
+        ActionButton,
+        Button,
+        Hovered::default(),
+        observe(salvage_on_activate),
+        Node {
+            width: px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale),
+            height: px(DOCK_BUTTON_HEIGHT * scale),
+            border: UiRect::all(px(CONTROL_BORDER * scale)),
+            border_radius: BorderRadius::all(px(CONTROL_RADIUS * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![text("KAPSEL BERGEN", 14.0, scale)],
+    )
+}
+
+fn cargo_on_activate(_: On<Activate>, mut commands: Commands) {
+    commands.queue(crate::cargo_containers::toggle_player_containers);
+}
+
+fn toggle_main_drive(commands: &mut Commands, player: Entity, off: bool) {
+    if off {
+        commands.entity(player).remove::<MainDriveOff>();
+    } else {
+        commands.entity(player).insert(MainDriveOff);
+    }
+}
+
+fn drive_on_activate(
+    _: On<Activate>,
+    mut commands: Commands,
+    players: Query<(Entity, Has<MainDriveOff>), With<PlayerShip>>,
+) {
+    for (player, off) in &players {
+        toggle_main_drive(&mut commands, player, off);
+    }
+}
+
+fn salvage_on_activate(_: On<Activate>, mut commands: Commands) {
+    commands.queue(crate::salvage_pod::toggle_player_salvage);
+}
+
+fn update_salvage_label(
+    players: Query<Option<&navpoint_simulation::SalvagePod>, With<PlayerShip>>,
+    buttons: Query<&Children, With<SalvageButton>>,
+    mut texts: Query<&mut Text>,
+) {
+    let pod = players.iter().next().flatten();
+    let label = crate::salvage_pod::action_label(pod).to_uppercase();
+    for children in &buttons {
+        for &child in children {
+            if let Ok(mut text) = texts.get_mut(child)
+                && text.as_str() != label
+            {
+                **text = label.clone();
+            }
+        }
+    }
+}
+
+fn update_cargo_label(
+    players: Query<(Entity, &ShipState), With<PlayerShip>>,
+    containers: Query<&FreightContainer>,
+    buttons: Query<&Children, With<CargoButton>>,
+    mut pickups: Query<&mut Node, With<PickupButton>>,
+    mut texts: Query<&mut Text>,
+) {
+    let Some((player, state)) = players.iter().next() else {
+        return;
+    };
+    let held = crate::cargo_containers::action_state(player, containers.iter());
+    let label = crate::cargo_containers::action_label(held).to_uppercase();
+    for children in &buttons {
+        for &child in children {
+            if let Ok(mut text) = texts.get_mut(child)
+                && text.as_str() != label
+            {
+                **text = label.clone();
+            }
+        }
+    }
+    let more = crate::cargo_containers::can_pick_up(player, state.class.id, containers.iter());
+    let display = if more { Display::Flex } else { Display::None };
+    for mut node in &mut pickups {
+        if node.display != display {
+            node.display = display;
+        }
+    }
+}
+
+fn update_drive_label(
+    players: Query<Has<MainDriveOff>, With<PlayerShip>>,
+    buttons: Query<&Children, With<DriveButton>>,
+    mut texts: Query<&mut Text>,
+) {
+    let off = players.iter().next().unwrap_or(false);
+    let label = if off { "NUR DUESEN" } else { "ANTRIEB AN" };
+    for children in &buttons {
+        for &child in children {
+            if let Ok(mut text) = texts.get_mut(child)
+                && text.as_str() != label
+            {
+                **text = label.to_string();
+            }
+        }
+    }
 }
 
 fn dock_button(scale: f32) -> impl Bundle {
@@ -512,8 +844,10 @@ pub(crate) fn read_input(
         return;
     }
 
-    let forward = keys.pressed(KeyCode::KeyW) || keys.pressed(KeyCode::ArrowUp);
-    let brake = keys.pressed(KeyCode::KeyS) || keys.pressed(KeyCode::ArrowDown);
+    // With Shift held the flight keys command the manoeuvring thrusters.
+    let shift = keys.pressed(KeyCode::ShiftLeft) || keys.pressed(KeyCode::ShiftRight);
+    let forward = keys.pressed(KeyCode::KeyW);
+    let brake = keys.pressed(KeyCode::KeyS);
     let keyboard_throttle = match (forward, brake) {
         (true, false) => 1.0,
         (false, true) => -1.0,
@@ -521,8 +855,8 @@ pub(crate) fn read_input(
     };
     let slider_throttle = sliders.iter().next().map_or(0.0, |value| value.0);
 
-    let left = keys.pressed(KeyCode::KeyA) || keys.pressed(KeyCode::ArrowLeft);
-    let right = keys.pressed(KeyCode::KeyD) || keys.pressed(KeyCode::ArrowRight);
+    let left = keys.pressed(KeyCode::KeyA);
+    let right = keys.pressed(KeyCode::KeyD);
     let keyboard_turn = match (left, right) {
         (true, false) => 1.0,
         (false, true) => -1.0,
@@ -541,6 +875,11 @@ pub(crate) fn read_input(
         .next()
         .map_or((0.0, 0.0), |state| joystick_control(state.value));
 
+    let (keyboard_throttle, keyboard_turn, keyboard_pitch) = if shift {
+        (0.0, 0.0, 0.0)
+    } else {
+        (keyboard_throttle, keyboard_turn, keyboard_pitch)
+    };
     let (throttle, turn, pitch) = merge_control(
         keyboard_throttle,
         slider_throttle,
@@ -553,10 +892,17 @@ pub(crate) fn read_input(
     control.throttle = throttle;
     control.turn = turn;
     control.pitch = pitch;
+    // `,` rolls to port, `.` to starboard.
+    control.roll = if shift {
+        0.0
+    } else {
+        f32::from(i8::from(keys.pressed(KeyCode::Comma)) - i8::from(keys.pressed(KeyCode::Period)))
+    };
     control.dock_requested |= keys.just_pressed(KeyCode::KeyE);
     if previous.throttle != control.throttle
         || previous.turn != control.turn
         || previous.pitch != control.pitch
+        || previous.roll != control.roll
         || previous.dock_requested != control.dock_requested
     {
         bevy::log::trace!(
@@ -567,6 +913,33 @@ pub(crate) fn read_input(
             dock_requested = control.dock_requested,
             "Control input changed"
         );
+    }
+}
+
+/// Shift + W/S, A/D, R/F: thrust forwards/back, left/right, up/down.
+pub(crate) fn read_thruster_keys(
+    mut commands: Commands,
+    keys: Res<ButtonInput<KeyCode>>,
+    screen: Option<Res<AppScreen>>,
+    players: Query<(Entity, Has<MainDriveOff>), With<PlayerShip>>,
+) {
+    let in_sector = screen.is_none_or(|screen| *screen == AppScreen::Sector);
+    let shift =
+        in_sector && (keys.pressed(KeyCode::ShiftLeft) || keys.pressed(KeyCode::ShiftRight));
+    let axis = |positive: KeyCode, negative: KeyCode| {
+        let held = |key| shift && keys.pressed(key);
+        f32::from(i8::from(held(positive)) - i8::from(held(negative)))
+    };
+    let input = ThrusterInput {
+        surge: axis(KeyCode::KeyW, KeyCode::KeyS),
+        strafe: axis(KeyCode::KeyD, KeyCode::KeyA),
+        lift: axis(KeyCode::KeyR, KeyCode::KeyF),
+    };
+    for (player, off) in &players {
+        commands.entity(player).insert(input);
+        if in_sector && keys.just_pressed(KeyCode::KeyV) {
+            toggle_main_drive(&mut commands, player, off);
+        }
     }
 }
 
@@ -637,8 +1010,22 @@ fn apply_control_scale(
         is_joystick,
         is_joystick_thumb,
         is_dock_button,
+        is_panel_button,
+        is_terminal_button,
     ) in &mut nodes
     {
+        if is_terminal_button {
+            node.width = px(TERMINAL_BUTTON_WIDTH * scale);
+            node.height = px(DOCK_BUTTON_HEIGHT * scale);
+            node.border = UiRect::all(px(CONTROL_BORDER * scale));
+            node.border_radius = BorderRadius::all(px(CONTROL_RADIUS * scale));
+        }
+        if is_panel_button {
+            node.width = px((THROTTLE_PANEL_WIDTH - 2.0 * PANEL_PADDING) * scale);
+            node.height = px(DOCK_BUTTON_HEIGHT * scale);
+            node.border = UiRect::all(px(CONTROL_BORDER * scale));
+            node.border_radius = BorderRadius::all(px(CONTROL_RADIUS * scale));
+        }
         if is_root {
             node.padding = UiRect::axes(
                 px(CONTROLS_PADDING * scale),

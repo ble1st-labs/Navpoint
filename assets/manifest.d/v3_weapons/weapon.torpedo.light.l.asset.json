@@ -1,0 +1,178 @@
+{
+  "asset_id": "weapon.torpedo.light.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.torpedo.light.l.blend",
+    "sha256": "cd20f9679cbf596071045327a1d50f27f68b686dbef7a425c949f87233a637c5"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.torpedo.light.l"
+  ],
+  "family": "torpedo",
+  "variant": "light",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 708,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.96,
+          -0.0,
+          -2.59
+        ],
+        "max": [
+          1.96,
+          3.45,
+          1.75
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 338,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.96,
+          -0.0,
+          -2.59
+        ],
+        "max": [
+          1.96,
+          3.45,
+          1.75
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 138,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.9,
+          0.0,
+          -2.56
+        ],
+        "max": [
+          1.9,
+          3.4,
+          1.575
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.torpedo.light.l.lod0.glb",
+      "bytes": 104512,
+      "sha256": "6650aad279b69c328663ed671bccab15d00dcf2276408fe653da50df90060ba7"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.torpedo.light.l.lod1.glb",
+      "bytes": 53428,
+      "sha256": "4a98c835a40b2fd205c2608d6b23ca3387c4c90c1a5cdac9b61db9e304441127"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.torpedo.light.l.lod2.glb",
+      "bytes": 25836,
+      "sha256": "aa2281a33f2a4b5392a297ddf70884289ebf62dd5a3323c55b62872adf978e3a"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.torpedo.light.l_collision.glb",
+      "bytes": 1564,
+      "sha256": "8417b17d127c7f2ec70378a548bb8bdf2ca23ed7db1300fb851a7c4c39a3603b"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.torpedo.l.png",
+      "sha256": "e5510a8056f672cbb43c7ebf236ef567d65fc129fb1426cbde2e68108cf63368",
+      "column": 3
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "launcher",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        2.35,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.torpedo.light.l_0",
+      "position": [
+        -0.72,
+        2.12,
+        -2.55
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.torpedo.light.l_1",
+      "position": [
+        0.72,
+        2.12,
+        -2.55
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.torpedo.light.l_2",
+      "position": [
+        0.0,
+        2.95,
+        -2.55
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

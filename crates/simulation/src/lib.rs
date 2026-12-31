@@ -1,42 +1,139 @@
+pub mod accuracy;
+mod beams;
+pub mod build_costs;
 pub mod cargo;
+pub mod collision;
+mod combat_orders;
 pub mod commands;
+pub mod commands_fleet;
+pub mod construction;
+mod container_rig_data;
+pub mod containers;
+pub mod coupling;
 pub mod definitions;
+pub mod docking;
+pub mod economy;
+pub mod effects;
 pub mod energy;
+pub mod equipment;
 pub mod escape_pods;
+pub mod fire_control;
+pub mod fleet;
 pub mod flight;
+pub mod freight;
+pub mod gas;
+pub mod goods;
 pub mod hardpoints;
+pub mod haul_plan;
+pub mod haulers;
+pub mod industry;
+pub mod installation;
 pub mod mining;
 pub mod modules;
+pub mod moorings;
+pub mod orders;
+pub mod ordnance;
+pub mod player_orders;
+mod pod_beam;
+pub mod projectiles;
+pub mod reactor;
+pub mod salvage;
 pub mod sectors;
 pub mod shields;
+mod ship_model_data;
+pub mod ship_stats;
 pub mod showroom;
 mod showroom_data;
 pub mod state;
+mod station_data;
+pub mod station_layout;
 pub mod station_modules;
+pub mod station_recipes;
+pub mod station_turrets;
+pub mod terminal;
+pub mod tractor;
+mod traffic_control;
 pub mod turrets;
+pub mod weapon_catalog;
 pub mod weapon_geometry;
+pub mod weapons;
+pub mod yard;
 
+pub use accuracy::*;
+pub use beams::{BEAM_PULSE_TICKS, SustainedBeam, SustainedBeams};
+pub use build_costs::*;
 pub use cargo::*;
+pub use collision::hull_spheres;
+pub use combat_orders::{
+    DETECTION_RANGE, ENGAGE_LEASH, ESCORT_LEASH, GUARD_LEASH, PATROL_LEASH, REFUGE_RADIUS,
+    RETREAT_HULL, STANDOFF_FACTOR, STANDOFF_LIMITS,
+};
 pub use commands::*;
+pub use commands_fleet::*;
+pub use construction::*;
+pub use containers::*;
+pub use coupling::{
+    BowPort, Bridge, COUPLING_BRIDGE_SECONDS, COUPLING_GAP, COUPLING_HATCH, COUPLING_MAX_SPEED,
+    COUPLING_RANGE, COUPLING_STANDOFF, COUPLING_TIMEOUT, Coupling, CouplingError, CouplingPhase,
+    CouplingPort, PortFrame, airlocks, bow_port, coupled_pose, coupling_box, coupling_bridge,
+    coupling_candidate, coupling_half_beam, port_frame, release_coupling, request_coupling,
+};
 pub use definitions::*;
+pub use docking::{
+    BAY_Z, Berth, DockKind, DockPhase, DockSite, Docks, GUIDE_CAPTURE_RANGE, GUIDE_REQUEST_RANGE,
+    MAX_DOORS, spawn_dock,
+};
+pub use economy::*;
+pub use effects::*;
 pub use energy::*;
+pub use equipment::*;
 pub use escape_pods::*;
+pub use fire_control::*;
+pub use fleet::{Capsule, ShipModel, Socket, SocketKind, model_of};
 pub use flight::*;
+pub use freight::*;
+pub use gas::*;
+pub use goods::*;
 pub use hardpoints::*;
+pub use haul_plan::*;
+pub use haulers::*;
+pub use industry::*;
+pub use installation::*;
 pub use mining::*;
 pub use modules::*;
+pub use moorings::{Moored, ShipChangeError, boardable, sync_moorings};
+pub use orders::*;
+pub use ordnance::*;
+pub use player_orders::*;
+pub use pod_beam::{POD_BEAM_RANGE, POD_DOOR, POD_MOUTH, POD_MOUTH_SIZE, POD_SLOTS};
+pub use projectiles::*;
+pub use reactor::*;
+pub use salvage::{SalvagePod, SalvageRequestQueue, queue_salvage_toggle, spawn_salvage_pod};
 pub use sectors::*;
 pub use shields::*;
+pub use ship_stats::*;
 pub use showroom::*;
 pub use state::*;
+pub use station_layout::*;
 pub use station_modules::*;
+pub use station_recipes::*;
+pub use station_turrets::*;
+pub use terminal::*;
+pub use tractor::*;
+pub use traffic_control::{HOLDING_SLOTS, StationRef, control_point, holding_points, station_ref};
 pub use turrets::*;
+pub use weapon_catalog::*;
 pub use weapon_geometry::*;
+pub use weapons::*;
+pub use yard::{TOW_LEGS, TOW_SPEED, berth_takes, ship_bounds};
 
+use bevy_ecs::entity_disabling::Disabled;
 use bevy_ecs::prelude::*;
-use bevy_math::Vec3;
+use bevy_math::{EulerRot, Quat, Vec3};
 
 pub const FIXED_DELTA_SECONDS: f32 = 1.0 / 60.0;
+/// Hull radius of the Standard NPCs.
+pub(crate) const NPC_HULL_RADIUS: f32 = 8.0;
 
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct Position(pub Vec3);
@@ -48,11 +145,47 @@ pub struct Velocity(pub Vec3);
 pub struct Heading {
     pub yaw: f32,
     pub pitch: f32,
+    /// Bank around the nose axis; positive lifts the starboard side.
+    pub roll: f32,
 }
 
 impl Heading {
     pub const fn new(yaw: f32, pitch: f32) -> Self {
-        Self { yaw, pitch }
+        Self {
+            yaw,
+            pitch,
+            roll: 0.0,
+        }
+    }
+
+    pub fn rotation(self) -> Quat {
+        Quat::from_rotation_y(self.yaw)
+            * Quat::from_rotation_x(self.pitch)
+            * Quat::from_rotation_z(self.roll)
+    }
+
+    /// Turn around the ship's own axes by the given angles (radians).
+    pub fn rotate(&mut self, turn: f32, pitch: f32, roll: f32) {
+        use core::f32::consts::{PI, TAU};
+        // Pure nose up/down, and pure turning while level, stay plain angle sums.
+        if roll == 0.0 && self.roll == 0.0 && (turn == 0.0 || (pitch == 0.0 && self.pitch == 0.0)) {
+            self.yaw = (self.yaw + turn).rem_euclid(TAU);
+            if pitch != 0.0 {
+                self.pitch = (self.pitch + pitch + PI).rem_euclid(TAU) - PI;
+            }
+            return;
+        }
+        let rotation = (self.rotation()
+            * Quat::from_rotation_y(turn)
+            * Quat::from_rotation_x(pitch)
+            * Quat::from_rotation_z(roll))
+        .normalize();
+        let (yaw, pitch, roll) = rotation.to_euler(EulerRot::YXZ);
+        *self = Self {
+            yaw: yaw.rem_euclid(TAU),
+            pitch,
+            roll,
+        };
     }
 
     pub fn forward(self) -> Vec3 {
@@ -156,6 +289,8 @@ pub struct ControlInput {
     pub throttle: f32,
     pub turn: f32,
     pub pitch: f32,
+    /// Positive rolls to port.
+    pub roll: f32,
     pub dock_requested: bool,
 }
 
@@ -199,6 +334,21 @@ pub enum SimulationEvent {
     EscapePodEjected {
         ship: Entity,
     },
+    /// The player left `from`, which stays moored, and flies `to`.
+    ShipChanged {
+        from: Entity,
+        to: Entity,
+    },
+    /// The airlocks of `ship` and `partner` are mated.
+    Coupled {
+        ship: Entity,
+        partner: Entity,
+    },
+    /// The coupling of the two ended, mated or not.
+    Uncoupled {
+        ship: Entity,
+        partner: Entity,
+    },
     EscapePodEjectionFailed {
         ship: Entity,
         error: EscapePodError,
@@ -207,6 +357,17 @@ pub enum SimulationEvent {
     SectorTransition {
         from: u32,
         to: u32,
+    },
+    /// A bay was refused or given up: `ship` still carries or fetches freight
+    /// containers, which do not fit through.
+    DockingRefusedContainers {
+        ship: Entity,
+    },
+    /// The goods of an order the player carried are booked at its receiver.
+    OrderDelivered {
+        order: u32,
+        good: &'static str,
+        units: u32,
     },
     /// An NPC trader bought (`bought == true`) or sold (`bought == false`)
     /// cargo at a station in `sector`.
@@ -222,6 +383,18 @@ pub enum SimulationEvent {
     NpcSectorTransition {
         from: u32,
         to: u32,
+    },
+    /// A ship is built in the deck bay the pilot asked for.
+    DockingRefusedConstruction {
+        ship: Entity,
+    },
+    /// A builder finished `product` in its dock `slot`.  A station then stands
+    /// on its own, a ship stays in the dock.
+    ConstructionFinished {
+        builder: DockKind,
+        sector: u32,
+        slot: u8,
+        product: BuildProduct,
     },
     /// An NPC miner extracted whole Ore units from an asteroid.
     OreMined {
@@ -311,11 +484,17 @@ pub fn spawn_test_sector(world: &mut World) {
     world.init_resource::<ControlInput>();
     world.init_resource::<SimulationEvents>();
     world.init_resource::<EscapePodRequestQueue>();
+    world.init_resource::<TractorHolds>();
     world.init_resource::<CombatEvents>();
     world.init_resource::<CommandQueue>();
     world.init_resource::<CommandResults>();
     world.insert_resource(GameStockMode(false));
     world.insert_resource(SectorStore::default());
+    world.insert_resource(Construction::default());
+    world.remove_resource::<GasClouds>();
+    world.remove_resource::<GasRequestQueue>();
+    reset_ordnance(world);
+    world.init_resource::<sectors::OffscreenWorld>();
 
     let player = world
         .spawn((
@@ -363,6 +542,29 @@ pub fn spawn_game_sector(world: &mut World) {
     );
     let miner = spawn_mining_ship(world, HOME_MINER_POSITION, 0);
     world.resource_mut::<TestSector>().npcs.push(miner);
+    world.insert_resource(GasClouds::game());
+    // Two free containers within tractor range of the start.
+    let start = world
+        .get::<Position>(sector.player)
+        .map_or(Vec3::ZERO, |position| position.0);
+    for (size, offset, class, quantity) in [
+        (
+            FreightSize::Small,
+            Vec3::new(-55.0, -12.0, -30.0),
+            &FOOD_CARGO,
+            30.0,
+        ),
+        (
+            FreightSize::Large,
+            Vec3::new(55.0, -14.0, -50.0),
+            &ORE_CARGO,
+            40.0,
+        ),
+    ] {
+        let load = CargoStack::new(class, quantity);
+        let spawned = spawn_freight_container(world, size, start + offset, Some(load));
+        debug_assert!(spawned.is_some(), "the start load fits its container");
+    }
 }
 
 /// Deterministic per-ship PRNG state for NPCs that continuously navigate to
@@ -555,6 +757,9 @@ pub fn step(world: &mut World) {
     // Processing them first also rejects any older commands for that NPC in
     // the same tick through the central ejected-entity command barrier.
     process_escape_pod_requests(world);
+    freight::process_container_requests(world);
+    salvage::process_salvage_requests(world);
+    gas::process_gas_requests(world);
     let sector = world.resource::<TestSector>().clone();
     let config = *world.resource::<SimulationConfig>();
     let legacy_input = *world.resource::<ControlInput>();
@@ -570,7 +775,13 @@ pub fn step(world: &mut World) {
     for &npc in &sector.npcs {
         SectorRegistry::push_unique(&mut registry.npcs, npc);
     }
-    let ships = player_ship_entities(&sector, &registry);
+    // Freighters of other sectors are out of the world, too.
+    registry
+        .npcs
+        .retain(|&npc| world.get::<Disabled>(npc).is_none());
+    let mut ships = player_ship_entities(&sector, &registry);
+    // Moored ships of other sectors are out of the world until it is loaded.
+    ships.retain(|&ship| world.get::<Disabled>(ship).is_none());
     // A dual-registered NPC must not re-enter player flight or docking after
     // ejection. Keep the full list only for the one-shot input reset below.
     let flight_ships = ships
@@ -580,6 +791,7 @@ pub fn step(world: &mut World) {
         .collect::<Vec<_>>();
     let modular_ships = all_modular_ship_entities(&sector, &registry)
         .into_iter()
+        .filter(|ship| world.get::<Disabled>(*ship).is_none())
         .filter(|ship| world.get::<EscapePodEjected>(*ship).is_none())
         .collect::<Vec<_>>();
     let stations = station_entities(&sector, &registry);
@@ -588,9 +800,31 @@ pub fn step(world: &mut World) {
     // queued with a dock request therefore sees the newly docked state.  Every
     // ship uses its own input: the legacy resource only for `sector.player`,
     // the per-ship `ControlInput` component for dynamic ships.
+    coupling::check_couplings(world);
     for ship in &flight_ships {
         let input = control_input_for(world, sector.player, *ship, legacy_input);
-        toggle_docking(world, *ship, &stations, config, input.dock_requested);
+        // `E` ends a coupling first.  Otherwise it belongs to a dock or
+        // station near by, and only away from those does it ask the nearest
+        // ship.
+        if input.dock_requested && coupling::release_coupling(world, *ship) {
+            continue;
+        }
+        // A ship of one's own right at hand goes before a dock further off.
+        if input.dock_requested
+            && coupling::coupling_candidate(world, *ship)
+                .is_some_and(|other| world.get::<Moored>(other).is_some())
+        {
+            coupling::couple_nearest(world, *ship);
+            continue;
+        }
+        if input.dock_requested && docking::request_dock(world, *ship) {
+            continue;
+        }
+        if !toggle_docking(world, *ship, &stations, config, input.dock_requested)
+            && input.dock_requested
+        {
+            coupling::couple_nearest(world, *ship);
+        }
     }
     for ship in &modular_ships {
         recompute_ship_derived(world, *ship);
@@ -610,13 +844,22 @@ pub fn step(world: &mut World) {
     for ship in &modular_ships {
         advance_ship_weapon_timers(world, *ship, config.fixed_delta_seconds);
         advance_ship_shield_timers(world, *ship, config.fixed_delta_seconds);
+        equipment::advance_equipment(world, *ship, config.fixed_delta_seconds);
+        equipment::advance_ammo_fabrication(world, *ship, config.fixed_delta_seconds);
     }
+    effects::advance_effects(world, config.fixed_delta_seconds);
+    fire_control::advance_attackers(world, config.fixed_delta_seconds);
+    beams::fade_mining_beams(world, config.fixed_delta_seconds);
     for station in &stations {
         advance_station_weapon_timers(world, *station, config.fixed_delta_seconds);
     }
 
     // 3. Targets/requests and prioritized energy.  Propulsion remains the
     // first request/tier; weapon charge is transferred exactly once here.
+    // Turrets, point defense and mining beams choose their targets first.
+    for ship in &modular_ships {
+        fire_control::select_targets(world, *ship);
+    }
     for ship in &modular_ships {
         let input = control_input_for(world, sector.player, *ship, legacy_input);
         advance_ship_energy(world, *ship, input, config.fixed_delta_seconds);
@@ -630,6 +873,10 @@ pub fn step(world: &mut World) {
     // too, so their pod drift is integrated exactly once in phase 8. Then 5.
     // target validation/rotation and a stable volley for every modular ship.
     for ship in &flight_ships {
+        // Moored ships under orders are flown by `commands_fleet` in phase 8.
+        if *ship != sector.player && commands_fleet::under_orders(world, *ship) {
+            continue;
+        }
         let input = control_input_for(world, sector.player, *ship, legacy_input);
         update_player(world, *ship, config, input, bounds);
     }
@@ -640,13 +887,20 @@ pub fn step(world: &mut World) {
     for station in &stations {
         solve_station_weapons(world, *station, config.fixed_delta_seconds, &mut shots);
     }
-    apply_volley(world, &shots);
+    step_station_turrets(world, sector.id, config.fixed_delta_seconds, &mut shots);
+    resolve_volley(world, &shots);
+    projectiles::advance_projectiles(world, config.fixed_delta_seconds);
+    beams::advance_beams(world);
 
-    // 6. Station modules, then 7. atomic cargo/mass refresh.  Production
-    // output is committed by the station transaction before this refresh.
+    // 6. Station modules, then building and the station economy of every
+    // sector, then 7. atomic cargo/mass refresh.  Production output is
+    // committed by the station transaction before this refresh.
     for station in &stations {
         advance_station_modules(world, *station, config.fixed_delta_seconds);
     }
+    construction::advance_construction(world);
+    industry::advance_industry(world);
+    gas::advance_gas(world);
     // Station production/delivery is committed before the post-station cargo
     // phase.  Only post-station (`CargoTransfer`) commands run here, in their
     // original FIFO order; explicit before-station cargo already ran with the
@@ -658,11 +912,34 @@ pub fn step(world: &mut World) {
     }
 
     // 8. Legacy activity/NPC motion remains unchanged and follows combat.
-    update_activity(world, &sector, config, &registry.npcs);
-    update_npcs(world, config, bounds, &registry.npcs);
+    // Freighters fly their own ways, see [`haulers`].
+    let walkers = registry
+        .npcs
+        .iter()
+        .copied()
+        .filter(|&npc| world.get::<Freighter>(npc).is_none())
+        .collect::<Vec<_>>();
+    update_activity(world, &sector, config, &walkers);
+    update_npcs(world, config, bounds, &walkers);
     update_escape_pods(world, config, bounds, &registry.npcs);
+    if !registry.npcs.contains(&sector.player) {
+        update_escape_pods(world, config, bounds, &[sector.player]);
+    }
     advance_npc_traders_and_inactive_sectors(world, config, bounds);
+    commands_fleet::advance_fleet(world, config);
     resolve_asteroid_collisions(world, bounds);
+    collision::resolve_ship_collisions(world, &registry.npcs);
+    collision::resolve_station_collisions(world, config);
+    // Tractor beams: every system below adds the grips of this tick.
+    world.get_resource_or_init::<TractorHolds>().0.clear();
+    haulers::advance_haulers(world, config.fixed_delta_seconds);
+    commands_fleet::economy::advance_exchanges(world, config.fixed_delta_seconds);
+    salvage::update_salvage(world, config);
+    pod_beam::update_pod_beam(world, config.fixed_delta_seconds);
+    freight::update_containers(world, config);
+    terminal::update_terminals(world, config);
+    yard::advance_yard(world, config.fixed_delta_seconds);
+    collision::resolve_drifter_collisions(world, config);
 
     // 9. One-shot input reset, independently per ship and on the legacy
     // resource.  Explicit weapon triggers are persistent until their own FIFO
@@ -762,9 +1039,9 @@ fn toggle_docking(
     stations: &[Entity],
     config: SimulationConfig,
     requested: bool,
-) {
+) -> bool {
     if !requested {
-        return;
+        return false;
     }
 
     if let Some(docked) = world.get::<DockedTo>(ship).copied() {
@@ -784,7 +1061,7 @@ fn toggle_docking(
             .push(SimulationEvent::Undocked {
                 station: docked.station,
             });
-        return;
+        return true;
     }
 
     let player_position = position(world, ship);
@@ -815,6 +1092,7 @@ fn toggle_docking(
                 station: station_entity,
             });
     }
+    nearest.is_some()
 }
 
 fn update_player(
@@ -860,16 +1138,27 @@ fn update_activity(
 }
 
 fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: &[Entity]) {
+    let stations = match world.get_resource::<TestSector>().map(|sector| sector.id) {
+        Some(sector) => stations_in(world, sector),
+        None => Vec::new(),
+    };
     for entity in npcs.iter().copied() {
         if world.get::<EscapePodEjected>(entity).is_some()
+            // A coupling partner holds still.
+            || world.get::<Coupling>(entity).is_some()
             || world.get::<NpcTrader>(entity).is_some()
             || world.get::<NpcMiner>(entity).is_some()
+            || commands_fleet::under_orders(world, entity)
             || world
                 .get::<NpcRandomNav>(entity)
                 .is_some_and(|nav| nav.pending_jump_target.is_some())
         {
             continue;
         }
+        if effects::drift_without_drive(world, entity, config.fixed_delta_seconds, bounds) {
+            continue;
+        }
+        let npc_speed = config.npc_speed * effects::speed_factor(world, entity);
         let current_position = position(world, entity);
         let current_velocity = velocity(world, entity);
         let activity = *world
@@ -889,7 +1178,13 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
 
         let mut npc = *world.get::<NpcShip>(entity).expect("NPC component missing");
         let target = npc.waypoints[npc.target_index];
-        if current_position.distance_squared(target) <= npc.arrival_radius * npc.arrival_radius {
+        // A waypoint inside a station can never be reached: go on.
+        let blocked = stations
+            .iter()
+            .any(|station| station.covers(target, NPC_HULL_RADIUS));
+        if blocked
+            || current_position.distance_squared(target) <= npc.arrival_radius * npc.arrival_radius
+        {
             let current_sector = world
                 .get_resource::<TestSector>()
                 .map_or(HOME_SECTOR, |s| s.id);
@@ -916,7 +1211,8 @@ fn update_npcs(world: &mut World, config: SimulationConfig, bounds: Vec3, npcs: 
         }
 
         let target = npc.waypoints[npc.target_index];
-        let desired_velocity = (target - current_position).normalize_or_zero() * config.npc_speed;
+        let aim = way_around(&stations, current_position, target, NPC_HULL_RADIUS);
+        let desired_velocity = (aim - current_position).normalize_or_zero() * npc_speed;
         let blend = (config.fixed_delta_seconds * 3.0).clamp(0.0, 1.0);
         let next_velocity = current_velocity.lerp(desired_velocity, blend);
         let next_position = current_position + next_velocity * config.fixed_delta_seconds;

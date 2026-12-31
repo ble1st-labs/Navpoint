@@ -2,7 +2,7 @@
 
 - **Status:** Designvorlage. Ein erster Prototyp-Slice ist implementiert und getestet: zwei Sektoren (Startsektor und Blausektor mit einer blauen Station), deterministische Gatepaare als lila Raute, atomarer Ein-Sektor-Wechsel mit vollständigem Spielerzustandserhalt und Headless-Tests. Laden, Abklingzeit, Kapazität, Maut, Zoll, Richtlinien, Warteschlangen und Offscreen-Transits sind weiterhin nicht implementiert.
 - **Zweck:** Nachvollziehbare Verbindungen zwischen Sektoren für Handel, Passagiere, Patrouillen und militärische Logistik.
-- **Zugehörige Dokumente:** [Handels- und Produktionskonzept](trade-concept.md) und [Stationskatalog mit 20 Rollen](station-catalog.md).
+- **Zugehörige Dokumente:** [Handels- und Produktionskonzept](trade-concept.md) und [Stationskatalog mit 22 Rollen](station-catalog.md).
 
 Jumpgates sind **eigene sektorübergreifende Infrastruktur und keine 21. Stationsrolle**. Ein Gate kann einen Passagier- oder Zolldienst besitzen, ohne dass daraus ein eigenes Passagierterminal oder eine neue Stationsklasse entsteht.
 

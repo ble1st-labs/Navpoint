@@ -1,0 +1,111 @@
+{
+  "asset_id": "projectile.missile_hardened",
+  "category": "projectile",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/projectiles/projectile.missile_hardened.blend",
+    "sha256": "950b15b468a65089bd0bcee1948165be12b869b178cdd00702d34ebc0f2231da"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapons.rs:missile_hardened"
+  ],
+  "ammunition": "missile_hardened",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 156,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.5474,
+          -0.5474,
+          -1.45
+        ],
+        "max": [
+          0.5474,
+          0.5474,
+          1.51
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 128,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.5474,
+          -0.5474,
+          -1.45
+        ],
+        "max": [
+          0.5474,
+          0.5474,
+          1.51
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 74,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.5474,
+          -0.5474,
+          -1.45
+        ],
+        "max": [
+          0.5474,
+          0.5474,
+          1.51
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_hardened.lod0.glb",
+      "bytes": 26092,
+      "sha256": "5ee1cbacbb7b2810ddf22208121e6e26a59c06161df4bc6c9342ebde663f89d5"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_hardened.lod1.glb",
+      "bytes": 22656,
+      "sha256": "e8de3e87a2102557cfe3e3f80faeaaa8502f5d55a933bec76fc2ec6d2f9f29d9"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_hardened.lod2.glb",
+      "bytes": 15692,
+      "sha256": "25d547cc38d4b1a6059121b5d6b1db82a1f11e292ad0f2ee664393622b88c6ff"
+    },
+    {
+      "path": "assets/runtime/projectiles/projectile.missile_hardened_collision.glb",
+      "bytes": 1588,
+      "sha256": "c3a5eedc3ff948ac5508e4d1290785de4d8b33aac67707d496c90e31769b93a7"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/projectiles/projectile.missile.png",
+      "sha256": "780b10b3ab09d0a47936de62f4e93f1840f34432323b124e6039b6b2206228b1",
+      "column": 3
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

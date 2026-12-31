@@ -14,12 +14,45 @@
 use bevy_math::Vec3;
 use core::ops::Deref;
 
+use crate::goods::GOODS;
+use crate::reactor::{
+    HAULER_GENERATOR_LEVEL, MINER_GENERATOR_LEVEL, ReactorVariant, SCOUT_GENERATOR_LEVEL,
+    STANDARD_GENERATOR_LEVEL, reactor_definition,
+};
+use crate::weapons::{
+    AmmoDefinition, DamageModifiers, DamageType, Delivery, WeaponEffect, WeaponFamily,
+    WeaponVariant,
+};
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ShipClassId {
     Standard,
     Scout,
     Hauler,
     Miner,
+    // Built from their models, see `crate::fleet`.
+    Meridian,
+    Passat,
+    Horizont,
+    Depesche,
+    Kogge,
+    Galeone,
+    Maulwurf,
+    Sperber,
+    Hornisse,
+    Seeadler,
+    Horst,
+    Amboss,
+    Zisterne,
+    Schwalbe,
+    Kranich,
+    Albatros,
+    Storch,
+    Biber,
+    Habicht,
+    Pelikan,
+    Libelle,
+    Polier,
 }
 
 impl ShipClassId {
@@ -29,6 +62,28 @@ impl ShipClassId {
             Self::Scout => "scout",
             Self::Hauler => "hauler",
             Self::Miner => "miner",
+            Self::Meridian => "meridian",
+            Self::Passat => "passat",
+            Self::Horizont => "horizont",
+            Self::Depesche => "depesche",
+            Self::Kogge => "kogge",
+            Self::Galeone => "galeone",
+            Self::Maulwurf => "maulwurf",
+            Self::Sperber => "sperber",
+            Self::Hornisse => "hornisse",
+            Self::Seeadler => "seeadler",
+            Self::Horst => "horst",
+            Self::Amboss => "amboss",
+            Self::Zisterne => "zisterne",
+            Self::Schwalbe => "schwalbe",
+            Self::Kranich => "kranich",
+            Self::Albatros => "albatros",
+            Self::Storch => "storch",
+            Self::Biber => "biber",
+            Self::Habicht => "habicht",
+            Self::Pelikan => "pelikan",
+            Self::Libelle => "libelle",
+            Self::Polier => "polier",
         }
     }
 }
@@ -269,6 +324,10 @@ impl LocalAabb {
     }
 }
 
+/// How far a ship turret looks below the plane it is mounted on, 10 degrees.
+/// Its own hull still covers what lies behind it.
+pub const SHIP_TURRET_DEPRESSION: f32 = core::f32::consts::PI / 18.0;
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct FiringArc {
     pub min_range: f32,
@@ -276,8 +335,8 @@ pub struct FiringArc {
     pub yaw_half_angle: f32,
     pub pitch_half_angle: f32,
     /// Optional explicit lower pitch limit (radians). When `None`, the arc is
-    /// symmetric `[-pitch_half_angle, +pitch_half_angle]`. Dorsal turrets set
-    /// `Some(0.0)` (or positive) so barrels never depress into the own hull or wings.
+    /// symmetric `[-pitch_half_angle, +pitch_half_angle]`.  Ship turrets set
+    /// `Some(-SHIP_TURRET_DEPRESSION)`, measured from their mounting plane.
     pub min_pitch: Option<f32>,
 }
 
@@ -420,12 +479,36 @@ pub fn direction_from_local_yaw_pitch(yaw: f32, pitch: f32) -> Vec3 {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct WeaponDefinition {
     pub id: &'static str,
+    pub family: WeaponFamily,
+    pub variant: WeaponVariant,
+    pub size: ModuleSize,
     pub charge_time_seconds: f32,
     pub cooldown_seconds: f32,
+    /// Rounds in a full magazine; `0` for a weapon without ammunition, which
+    /// never runs out.  Positive exactly when `ammo` is set.
     pub ammo_capacity: u32,
+    /// What the magazine is filled with; `None` for energy weapons.
+    pub ammo: Option<&'static AmmoDefinition>,
+    /// Damage of one shot, before the factors of damage type and variant.  A
+    /// burst or salvo counts as one shot.
     pub damage: f32,
+    /// `None` only for mining beams: no factor against shield or hull.
+    pub damage_type: Option<DamageType>,
+    pub modifiers: DamageModifiers,
+    /// Reach from the muzzle; replaces the `max_range` of the mount's arc.
+    /// For mine layers it is the trigger radius of the mine.
+    pub range: f32,
+    pub delivery: Delivery,
+    /// Rockets per salvo or pulses per burst, for behaviour and drawing.
+    pub projectiles: u8,
+    /// Radius of the explosion; `0` for a direct hit only.
+    pub blast_radius: f32,
+    pub effect: Option<WeaponEffect>,
+    /// Mined units per second of a mining beam, `0` otherwise.
+    pub mining_rate: f32,
     /// Whether this weapon requires a rotating external/turret mount.  Fixed
-    /// weapons use false and always fire along ship forward.
+    /// weapons use false and always fire along ship forward.  Launchers also
+    /// fit fixed mounts, see [`WeaponDefinition::fits_mount`].
     pub rotating: bool,
     /// Energy removed from the capacitor by the *charging* operation through
     /// the prioritized `EnergyState` allocation.  It is not drawn again at
@@ -436,9 +519,37 @@ pub struct WeaponDefinition {
     /// again.  The solver folds a nonzero value into the same prioritized
     /// stored-charge ledger rather than bypassing allocation at firing.
     pub shot_energy: f32,
+    /// Energy units per second the mounted weapon needs while active, on top
+    /// of charging.
+    pub idle_demand: f32,
 }
 
 impl WeaponDefinition {
+    /// Neutral values to build on; it reaches nowhere until `range` is set.
+    pub const PLAIN: Self = Self {
+        id: "",
+        family: WeaponFamily::PulseLaser,
+        variant: WeaponVariant::Base,
+        size: ModuleSize::Small,
+        charge_time_seconds: 0.0,
+        cooldown_seconds: 0.0,
+        ammo_capacity: 0,
+        ammo: None,
+        damage: 0.0,
+        damage_type: None,
+        modifiers: DamageModifiers::NEUTRAL,
+        range: 0.0,
+        delivery: Delivery::Instant,
+        projectiles: 1,
+        blast_radius: 0.0,
+        effect: None,
+        mining_rate: 0.0,
+        rotating: false,
+        charge_energy: 0.0,
+        shot_energy: 0.0,
+        idle_demand: 0.0,
+    };
+
     pub const fn charge_time(&self) -> f32 {
         self.charge_time_seconds
     }
@@ -458,8 +569,38 @@ impl WeaponDefinition {
         self.ammo_capacity
     }
 
+    /// Whether firing uses up a magazine.
+    pub const fn uses_ammo(&self) -> bool {
+        self.ammo_capacity > 0
+    }
+
     pub const fn is_rotating(&self) -> bool {
         self.rotating
+    }
+
+    /// Missile, torpedo and mine launchers go on every weapon mount, all other
+    /// weapons only on the kind they were built for.
+    pub const fn fits_mount(&self, rotating_mount: bool) -> bool {
+        self.family.is_launcher() || self.rotating == rotating_mount
+    }
+
+    /// Point defense only shoots projectiles, mines and drones; mining beams
+    /// only work on asteroids.
+    pub const fn targets_ships(&self) -> bool {
+        !matches!(
+            self.family,
+            WeaponFamily::PointDefense | WeaponFamily::MiningBeam
+        )
+    }
+
+    /// Factor on damage that reaches a shield.
+    pub fn shield_multiplier(&self) -> f32 {
+        self.damage_type.map_or(1.0, DamageType::shield_factor) * self.modifiers.shield
+    }
+
+    /// Factor on damage that reaches a hull.
+    pub fn hull_multiplier(&self) -> f32 {
+        self.damage_type.map_or(1.0, DamageType::hull_factor) * self.modifiers.hull
     }
 }
 
@@ -499,9 +640,34 @@ impl Deref for HardpointDefinition {
     }
 }
 
+/// Slowest speed in rad/s of a turning point defense.
+pub const POINT_DEFENSE_TURN_RATE: f32 = 6.0;
+
 impl HardpointDefinition {
     pub const fn arc(&self) -> &FiringArc {
         &self.firing_arc
+    }
+
+    /// The arc this mount has with `weapon`: the angles and the minimum range
+    /// are the mount's, the reach is the weapon's.
+    pub const fn arc_for(&self, weapon: &WeaponDefinition) -> FiringArc {
+        FiringArc {
+            max_range: weapon.range,
+            ..self.firing_arc
+        }
+    }
+
+    /// The speed in rad/s this mount turns at with `weapon`: point defense
+    /// turns at least at [`POINT_DEFENSE_TURN_RATE`] on any rotating mount.
+    pub const fn turn_rate(&self, weapon: &WeaponDefinition) -> f32 {
+        if matches!(weapon.family, WeaponFamily::PointDefense)
+            && self.rotation_speed > 0.0
+            && self.rotation_speed < POINT_DEFENSE_TURN_RATE
+        {
+            POINT_DEFENSE_TURN_RATE
+        } else {
+            self.rotation_speed
+        }
     }
 
     pub fn accepts(&self, module: &ModuleDefinition) -> bool {
@@ -518,7 +684,7 @@ impl HardpointDefinition {
             }
             && module
                 .weapon
-                .is_none_or(|weapon| weapon.rotating == self.is_rotating())
+                .is_none_or(|weapon| weapon.fits_mount(self.is_rotating()))
     }
 
     pub const fn is_rotating(&self) -> bool {
@@ -766,6 +932,8 @@ pub static GENERATOR_TYPES: &[ModuleType] = &[ModuleType::Generator];
 pub static CAPACITOR_TYPES: &[ModuleType] = &[ModuleType::Capacitor];
 pub static CARGO_TYPES: &[ModuleType] = &[ModuleType::Cargo];
 pub static WEAPON_TYPES: &[ModuleType] = &[ModuleType::Weapon];
+/// Turrets and defense mounts: point defense and defense pulse are `Defense`.
+pub static WEAPON_OR_DEFENSE_TYPES: &[ModuleType] = &[ModuleType::Weapon, ModuleType::Defense];
 pub static DEFENSE_TYPES: &[ModuleType] = &[ModuleType::Defense];
 pub static REPAIR_TYPES: &[ModuleType] = &[ModuleType::Repair];
 pub static PRODUCTION_TYPES: &[ModuleType] = &[ModuleType::Production];
@@ -788,24 +956,59 @@ pub static ALL_PULSE_WEAPON_IDS: &[&str] = &["fixed_pulse", "turret_pulse"];
 
 pub static FIXED_PULSE_WEAPON: WeaponDefinition = WeaponDefinition {
     id: "fixed_pulse",
+    size: ModuleSize::Small,
     charge_time_seconds: 0.75,
     cooldown_seconds: 0.35,
-    ammo_capacity: 120,
     damage: 12.0,
+    damage_type: Some(DamageType::Energy),
+    range: 500.0,
+    projectiles: 3,
     rotating: false,
     charge_energy: 8.0,
-    shot_energy: 0.0,
+    ..WeaponDefinition::PLAIN
 };
 
 pub static TURRET_PULSE_WEAPON: WeaponDefinition = WeaponDefinition {
     id: "turret_pulse",
+    size: ModuleSize::Small,
     charge_time_seconds: 1.1,
     cooldown_seconds: 0.55,
-    ammo_capacity: 80,
     damage: 18.0,
+    damage_type: Some(DamageType::Energy),
+    range: 500.0,
+    projectiles: 3,
     rotating: true,
     charge_energy: 12.0,
-    shot_energy: 0.0,
+    ..WeaponDefinition::PLAIN
+};
+
+/// Turret Pulse 1 in M and L, values from `docs/universal-loadouts.md`.
+pub static TURRET_PULSE_M_WEAPON: WeaponDefinition = WeaponDefinition {
+    id: "turret_pulse_m",
+    size: ModuleSize::Medium,
+    charge_time_seconds: 1.25,
+    cooldown_seconds: 0.6,
+    damage: 32.0,
+    damage_type: Some(DamageType::Energy),
+    range: 650.0,
+    projectiles: 3,
+    rotating: true,
+    charge_energy: 22.0,
+    ..WeaponDefinition::PLAIN
+};
+
+pub static TURRET_PULSE_L_WEAPON: WeaponDefinition = WeaponDefinition {
+    id: "turret_pulse_l",
+    size: ModuleSize::Large,
+    charge_time_seconds: 1.45,
+    cooldown_seconds: 0.7,
+    damage: 52.0,
+    damage_type: Some(DamageType::Energy),
+    range: 800.0,
+    projectiles: 3,
+    rotating: true,
+    charge_energy: 36.0,
+    ..WeaponDefinition::PLAIN
 };
 
 pub static ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
@@ -826,23 +1029,14 @@ pub static ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: None,
 };
 
-pub static GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
-    id: "standard_generator",
-    module_type: ModuleType::Generator,
-    size: ModuleSize::Medium,
-    mass: 80.0,
-    hull_max: 40.0,
-    energy_demand: 0.0,
-    energy_production: 60.0,
-    capacitor_capacity: 0.0,
-    cargo_volume_capacity: 0.0,
-    cargo_mass_capacity: 0.0,
-    priority: EnergyPriority::Other,
-    definition_order: 1,
-    compatible_hardpoint_types: NO_MOUNTS,
-    activation_rules: ActivationRules::ACTIVE,
-    weapon: None,
-};
+/// The standard reactors of the four flyable ships ([`crate::reactor`]),
+/// under the IDs saves already know.
+pub static GENERATOR_MODULE: ModuleDefinition = reactor_definition(
+    "standard_generator",
+    ReactorVariant::Standard,
+    STANDARD_GENERATOR_LEVEL,
+    1,
+);
 
 pub static CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
     id: "standard_capacitor",
@@ -936,23 +1130,12 @@ pub static SCOUT_ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: None,
 };
 
-pub static SCOUT_GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
-    id: "scout_generator",
-    module_type: ModuleType::Generator,
-    size: ModuleSize::Small,
-    mass: 60.0,
-    hull_max: 30.0,
-    energy_demand: 0.0,
-    energy_production: 50.0,
-    capacitor_capacity: 0.0,
-    cargo_volume_capacity: 0.0,
-    cargo_mass_capacity: 0.0,
-    priority: EnergyPriority::Other,
-    definition_order: 11,
-    compatible_hardpoint_types: NO_MOUNTS,
-    activation_rules: ActivationRules::ACTIVE,
-    weapon: None,
-};
+pub static SCOUT_GENERATOR_MODULE: ModuleDefinition = reactor_definition(
+    "scout_generator",
+    ReactorVariant::Standard,
+    SCOUT_GENERATOR_LEVEL,
+    11,
+);
 
 pub static SCOUT_CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
     id: "scout_capacitor",
@@ -1026,23 +1209,12 @@ pub static HAULER_ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: None,
 };
 
-pub static HAULER_GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
-    id: "hauler_generator",
-    module_type: ModuleType::Generator,
-    size: ModuleSize::Large,
-    mass: 120.0,
-    hull_max: 80.0,
-    energy_demand: 0.0,
-    energy_production: 80.0,
-    capacitor_capacity: 0.0,
-    cargo_volume_capacity: 0.0,
-    cargo_mass_capacity: 0.0,
-    priority: EnergyPriority::Other,
-    definition_order: 21,
-    compatible_hardpoint_types: NO_MOUNTS,
-    activation_rules: ActivationRules::ACTIVE,
-    weapon: None,
-};
+pub static HAULER_GENERATOR_MODULE: ModuleDefinition = reactor_definition(
+    "hauler_generator",
+    ReactorVariant::Standard,
+    HAULER_GENERATOR_LEVEL,
+    21,
+);
 
 pub static HAULER_CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
     id: "hauler_capacitor",
@@ -1154,23 +1326,12 @@ pub static MINER_ENGINE_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: None,
 };
 
-pub static MINER_GENERATOR_MODULE: ModuleDefinition = ModuleDefinition {
-    id: "miner_generator",
-    module_type: ModuleType::Generator,
-    size: ModuleSize::Large,
-    mass: 110.0,
-    hull_max: 70.0,
-    energy_demand: 0.0,
-    energy_production: 90.0,
-    capacitor_capacity: 0.0,
-    cargo_volume_capacity: 0.0,
-    cargo_mass_capacity: 0.0,
-    priority: EnergyPriority::Other,
-    definition_order: 41,
-    compatible_hardpoint_types: NO_MOUNTS,
-    activation_rules: ActivationRules::ACTIVE,
-    weapon: None,
-};
+pub static MINER_GENERATOR_MODULE: ModuleDefinition = reactor_definition(
+    "miner_generator",
+    ReactorVariant::Standard,
+    MINER_GENERATOR_LEVEL,
+    41,
+);
 
 pub static MINER_CAPACITOR_MODULE: ModuleDefinition = ModuleDefinition {
     id: "miner_capacitor",
@@ -1226,7 +1387,8 @@ pub static MINING_LASER_MODULE: ModuleDefinition = ModuleDefinition {
     weapon: None,
 };
 
-pub static MODULE_DEFINITIONS: &[&ModuleDefinition] = &[
+/// The hand written modules; [`MODULE_DEFINITIONS`] adds the weapon catalog.
+pub(crate) const BASE_MODULE_DEFINITIONS: &[&ModuleDefinition] = &[
     &ENGINE_MODULE,
     &GENERATOR_MODULE,
     &CAPACITOR_MODULE,
@@ -1252,6 +1414,11 @@ pub static MODULE_DEFINITIONS: &[&ModuleDefinition] = &[
     &MINING_LASER_MODULE,
 ];
 
+static ALL_MODULE_DEFINITIONS: [&ModuleDefinition; crate::weapon_catalog::MODULE_COUNT] =
+    crate::weapon_catalog::all_modules();
+/// Every module of the game.
+pub static MODULE_DEFINITIONS: &[&ModuleDefinition] = &ALL_MODULE_DEFINITIONS;
+
 pub static STANDARD_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     ModuleSlotDefinition {
         id: "standard_engine_bay",
@@ -1261,7 +1428,7 @@ pub static STANDARD_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     ModuleSlotDefinition {
         id: "standard_generator_bay",
         accepted_module_types: GENERATOR_TYPES,
-        accepted_sizes: SMALL_MEDIUM,
+        accepted_sizes: SMALL_ONLY,
     },
     ModuleSlotDefinition {
         id: "standard_capacitor_bay",
@@ -1289,7 +1456,7 @@ pub static SCOUT_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     ModuleSlotDefinition {
         id: "scout_generator_bay",
         accepted_module_types: GENERATOR_TYPES,
-        accepted_sizes: SMALL_MEDIUM,
+        accepted_sizes: SMALL_ONLY,
     },
     ModuleSlotDefinition {
         id: "scout_capacitor_bay",
@@ -1312,7 +1479,7 @@ pub static HAULER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     ModuleSlotDefinition {
         id: "hauler_generator_bay",
         accepted_module_types: GENERATOR_TYPES,
-        accepted_sizes: MEDIUM_LARGE,
+        accepted_sizes: ALL_SIZES,
     },
     ModuleSlotDefinition {
         id: "hauler_capacitor_bay",
@@ -1345,7 +1512,7 @@ pub static MINER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     ModuleSlotDefinition {
         id: "miner_generator_bay",
         accepted_module_types: GENERATOR_TYPES,
-        accepted_sizes: MEDIUM_LARGE,
+        accepted_sizes: SMALL_MEDIUM,
     },
     ModuleSlotDefinition {
         id: "miner_capacitor_bay",
@@ -1359,24 +1526,26 @@ pub static MINER_INTERNAL_SLOTS: &[ModuleSlotDefinition] = &[
     },
 ];
 
+pub static SMALL_ONLY: &[ModuleSize] = &[ModuleSize::Small];
+pub static MEDIUM_ONLY: &[ModuleSize] = &[ModuleSize::Medium];
 pub static LARGE_ONLY: &[ModuleSize] = &[ModuleSize::Large];
 
 pub static STANDARD_SELF_OCCLUSION: &[LocalAabb] = &[
-    // Core fuselage below dorsal turret deck (Y <= 1.35)
+    // Core fuselage below the dorsal turret deck
     LocalAabb::new(Vec3::new(-5.2, -1.2, -13.5), Vec3::new(5.2, 1.35, 15.5)),
-    // Integrated forward command bridge crest ahead of dorsal turret
-    LocalAabb::new(Vec3::new(-3.2, 1.0, -7.8), Vec3::new(3.2, 2.55, -0.4)),
+    // Canopy and hood on the foredeck, ahead of the dorsal turret
+    LocalAabb::new(Vec3::new(-2.3, 1.8, -11.2), Vec3::new(2.3, 4.15, -1.6)),
     // Swept wings (leaving wingtip F1 at X=13.5 clear forward)
     LocalAabb::new(Vec3::new(-12.6, -0.55, -2.5), Vec3::new(-4.5, 0.55, 10.5)),
     LocalAabb::new(Vec3::new(4.5, -0.55, -2.5), Vec3::new(12.6, 0.55, 10.5)),
-    // Twin stern stabilizer fins
-    LocalAabb::new(Vec3::new(-4.9, 1.0, 9.5), Vec3::new(-3.8, 3.65, 15.3)),
-    LocalAabb::new(Vec3::new(3.8, 1.0, 9.5), Vec3::new(4.9, 3.65, 15.3)),
+    // Stern fins on the two engine pods
+    LocalAabb::new(Vec3::new(-11.0, 1.2, 9.0), Vec3::new(-10.6, 3.6, 14.4)),
+    LocalAabb::new(Vec3::new(10.6, 1.2, 9.0), Vec3::new(11.0, 3.6, 14.4)),
 ];
 
 pub static SCOUT_SELF_OCCLUSION: &[LocalAabb] = &[
     // Core fuselage below dorsal turret deck
-    LocalAabb::new(Vec3::new(-3.4, -1.4, -13.5), Vec3::new(3.4, 1.25, 12.5)),
+    LocalAabb::new(Vec3::new(-4.1, -1.65, -13.5), Vec3::new(4.1, 1.25, 12.5)),
     // Forward cockpit canopy ahead of dorsal turret
     LocalAabb::new(Vec3::new(-1.8, 0.9, -6.5), Vec3::new(1.8, 2.30, -0.8)),
     // Swept crescent wings
@@ -1387,13 +1556,24 @@ pub static SCOUT_SELF_OCCLUSION: &[LocalAabb] = &[
 ];
 
 pub static HAULER_SELF_OCCLUSION: &[LocalAabb] = &[
-    // Core spine hull below dorsal turret deck (Y <= 12.6)
-    LocalAabb::new(Vec3::new(-17.4, -8.8, -68.0), Vec3::new(17.4, 12.6, 86.0)),
-    // Elevated forward command brow & escape-pod deck ahead of fwd turret
-    LocalAabb::new(Vec3::new(-15.5, 8.0, -66.0), Vec3::new(15.5, 15.2, -39.0)),
-    // Port & starboard cargo pod banks
-    LocalAabb::new(Vec3::new(-28.6, -5.0, -36.0), Vec3::new(-16.4, 7.3, 44.0)),
-    LocalAabb::new(Vec3::new(16.4, -5.0, -36.0), Vec3::new(28.6, 7.3, 44.0)),
+    // Forward command block (carries the side turrets on its walls)
+    LocalAabb::new(Vec3::new(-15.0, -10.0, -86.0), Vec3::new(15.0, 12.4, -38.0)),
+    // Brow, bridge and the two escape capsules ahead of the dorsal turret
+    LocalAabb::new(Vec3::new(-13.9, 12.4, -64.0), Vec3::new(13.9, 15.2, -42.0)),
+    // Spine below the dorsal turret deck (Y <= 12.6)
+    LocalAabb::new(Vec3::new(-8.1, -6.0, -40.0), Vec3::new(8.1, 12.6, 50.0)),
+    // Engine block and the two outboard nacelles
+    LocalAabb::new(Vec3::new(-14.1, -8.8, 48.0), Vec3::new(14.1, 11.0, 86.0)),
+    LocalAabb::new(Vec3::new(-25.8, 5.2, 48.0), Vec3::new(-16.2, 14.8, 84.0)),
+    LocalAabb::new(Vec3::new(16.2, 5.2, 48.0), Vec3::new(25.8, 14.8, 84.0)),
+    // Broad cargo hull around the container niches
+    LocalAabb::new(Vec3::new(-18.4, -8.5, -37.5), Vec3::new(18.4, 10.6, 44.0)),
+    // Port & starboard cargo containers
+    LocalAabb::new(Vec3::new(-22.4, -5.0, -36.0), Vec3::new(-10.4, 7.6, 42.0)),
+    LocalAabb::new(Vec3::new(10.4, -5.0, -36.0), Vec3::new(22.4, 7.6, 42.0)),
+    // The two sponsons under the bow guns, on the shoulders of the command block
+    LocalAabb::new(Vec3::new(-19.0, 3.8, -67.0), Vec3::new(-12.0, 5.8, -55.5)),
+    LocalAabb::new(Vec3::new(12.0, 3.8, -67.0), Vec3::new(19.0, 5.8, -55.5)),
 ];
 
 pub static MINER_SELF_OCCLUSION: &[LocalAabb] = &[
@@ -1402,8 +1582,9 @@ pub static MINER_SELF_OCCLUSION: &[LocalAabb] = &[
     // Compact fixed industrial bridge crest separating bow turret (T1) and stern turret (T0)
     LocalAabb::new(Vec3::new(-5.0, 5.2, -16.5), Vec3::new(5.0, 10.6, -5.0)),
     // Twin catamaran mining prongs (behind bow mining emitters U0/U1)
-    LocalAabb::new(Vec3::new(-16.0, -2.5, -46.0), Vec3::new(-7.5, 4.2, 42.0)),
-    LocalAabb::new(Vec3::new(7.5, -2.5, -46.0), Vec3::new(16.0, 4.2, 42.0)),
+    // They end below the rear projectors on the silo caps.
+    LocalAabb::new(Vec3::new(-16.0, -2.5, -46.0), Vec3::new(-7.5, 4.2, 40.0)),
+    LocalAabb::new(Vec3::new(7.5, -2.5, -46.0), Vec3::new(16.0, 4.2, 40.0)),
     // Twin aft ore silos flanking stern dorsal deck
     LocalAabb::new(Vec3::new(-15.6, 0.5, 13.0), Vec3::new(-7.5, 8.4, 39.0)),
     LocalAabb::new(Vec3::new(7.5, 0.5, 13.0), Vec3::new(15.6, 8.4, 39.0)),
@@ -1418,7 +1599,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
         local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: FIXED_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 0.0,
             max_range: 500.0,
@@ -1438,7 +1619,7 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
         local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: FIXED_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
             max_range: 450.0,
@@ -1453,18 +1634,19 @@ pub static STANDARD_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "standard_rotating_turret",
         hardpoint_type: HardpointType::RotatingTurret,
-        local_position: Vec3::new(0.0, 1.55, 6.0),
+        // On the deck of the model (ship_layout_data, turret socket 0).
+        local_position: Vec3::new(0.0, 3.0, 1.4),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
-        accepted_module_types: WEAPON_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 400.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 1.0,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.5,
         aim_tolerance: 0.035,
@@ -1481,7 +1663,7 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
         local_up: Vec3::Y,
         accepted_module_types: WEAPON_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: FIXED_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 0.0,
             max_range: 550.0,
@@ -1499,15 +1681,15 @@ pub static SCOUT_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(0.0, 1.55, 6.0),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
-        accepted_module_types: WEAPON_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 425.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 0.9,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 2.0,
         aim_tolerance: 0.03,
@@ -1522,15 +1704,15 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(0.0, 13.13, 23.4),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
-        accepted_module_types: DEFENSE_TYPES,
-        accepted_sizes: MEDIUM_LARGE,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
+        accepted_sizes: MEDIUM_ONLY,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
             max_range: 350.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 0.9,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.0,
         aim_tolerance: 0.05,
@@ -1539,18 +1721,18 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "hauler_defense_port",
         hardpoint_type: HardpointType::External,
-        local_position: Vec3::new(-29.12, 2.6, 3.9),
+        local_position: Vec3::new(-15.5, 2.6, -52.0),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::NEG_X,
-        accepted_module_types: DEFENSE_TYPES,
-        accepted_sizes: MEDIUM_LARGE,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
+        accepted_sizes: MEDIUM_ONLY,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
             max_range: 350.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 0.9,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.0,
         aim_tolerance: 0.05,
@@ -1559,22 +1741,85 @@ pub static HAULER_HARDPOINTS: &[HardpointDefinition] = &[
     HardpointDefinition {
         id: "hauler_defense_stbd",
         hardpoint_type: HardpointType::External,
-        local_position: Vec3::new(29.12, 2.6, 3.9),
+        local_position: Vec3::new(15.5, 2.6, -52.0),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::X,
-        accepted_module_types: DEFENSE_TYPES,
-        accepted_sizes: MEDIUM_LARGE,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
+        accepted_sizes: MEDIUM_ONLY,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 5.0,
             max_range: 350.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 0.9,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.0,
         aim_tolerance: 0.05,
         weapon: Some(&TURRET_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "hauler_bow_port",
+        hardpoint_type: HardpointType::FixedForward,
+        // On the sponson of the model, outboard of the command block.
+        local_position: Vec3::new(-18.0, 7.0, -62.0),
+        local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+        accepted_weapon_ids: NO_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 5.0,
+            max_range: 500.0,
+            yaw_half_angle: 0.1,
+            pitch_half_angle: 0.1,
+            min_pitch: None,
+        },
+        rotation_speed: 0.0,
+        aim_tolerance: 0.0,
+        weapon: Some(&FIXED_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "hauler_bow_stbd",
+        hardpoint_type: HardpointType::FixedForward,
+        // On the sponson of the model, outboard of the command block.
+        local_position: Vec3::new(18.0, 7.0, -62.0),
+        local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
+        accepted_module_types: WEAPON_TYPES,
+        accepted_sizes: MEDIUM_LARGE,
+        accepted_weapon_ids: NO_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 5.0,
+            max_range: 500.0,
+            yaw_half_angle: 0.1,
+            pitch_half_angle: 0.1,
+            min_pitch: None,
+        },
+        rotation_speed: 0.0,
+        aim_tolerance: 0.0,
+        weapon: Some(&FIXED_PULSE_WEAPON),
+    },
+    HardpointDefinition {
+        id: "hauler_deck_heavy",
+        hardpoint_type: HardpointType::RotatingTurret,
+        // On the deck plate of the spine, ahead of the dorsal turret.
+        local_position: Vec3::new(0.0, 13.13, 2.0),
+        local_direction: Vec3::NEG_Z,
+        local_up: Vec3::Y,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
+        accepted_sizes: LARGE_ONLY,
+        accepted_weapon_ids: NO_WEAPON_IDS,
+        firing_arc: FiringArc {
+            min_range: 5.0,
+            max_range: 500.0,
+            yaw_half_angle: core::f32::consts::PI,
+            pitch_half_angle: 0.9,
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
+        },
+        rotation_speed: 0.7,
+        aim_tolerance: 0.035,
+        weapon: Some(&TURRET_PULSE_L_WEAPON),
     },
 ];
 
@@ -1587,15 +1832,15 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(0.0, 8.25, 20.9),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
-        accepted_module_types: WEAPON_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 400.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 1.1,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.5,
         aim_tolerance: 0.035,
@@ -1667,15 +1912,15 @@ pub static MINER_HARDPOINTS: &[HardpointDefinition] = &[
         local_position: Vec3::new(0.0, 6.27, -23.1),
         local_direction: Vec3::NEG_Z,
         local_up: Vec3::Y,
-        accepted_module_types: WEAPON_TYPES,
+        accepted_module_types: WEAPON_OR_DEFENSE_TYPES,
         accepted_sizes: SMALL_MEDIUM,
-        accepted_weapon_ids: TURRET_WEAPON_IDS,
+        accepted_weapon_ids: NO_WEAPON_IDS,
         firing_arc: FiringArc {
             min_range: 2.0,
             max_range: 400.0,
             yaw_half_angle: core::f32::consts::PI,
             pitch_half_angle: 1.1,
-            min_pitch: Some(0.0),
+            min_pitch: Some(-SHIP_TURRET_DEPRESSION),
         },
         rotation_speed: 1.5,
         aim_tolerance: 0.035,
@@ -1823,8 +2068,8 @@ pub static MINER_LOADOUT: &[StandardLoadoutEntry] = &[
 pub static STANDARD_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     id: ShipClassId::Standard,
     name: "Standard",
-    hull_max: 500.0,
-    mass_dry: 1_000.0,
+    hull_max: 700.0,
+    mass_dry: 1_010.0,
     reference_mass: 1_420.0,
     cargo_capacity: CargoCapacity {
         volume: 160.0,
@@ -1844,8 +2089,8 @@ pub static STANDARD_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
 pub static SCOUT_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     id: ShipClassId::Scout,
     name: "Scout",
-    hull_max: 320.0,
-    mass_dry: 700.0,
+    hull_max: 450.0,
+    mass_dry: 690.0,
     reference_mass: 1_020.0,
     cargo_capacity: CargoCapacity {
         volume: 80.0,
@@ -1865,8 +2110,8 @@ pub static SCOUT_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
 pub static HAULER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     id: ShipClassId::Hauler,
     name: "Hauler",
-    hull_max: 900.0,
-    mass_dry: 1_800.0,
+    hull_max: 1_260.0,
+    mass_dry: 1_820.0,
     reference_mass: 2_320.0,
     cargo_capacity: CargoCapacity {
         volume: 500.0,
@@ -1883,14 +2128,15 @@ pub static HAULER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     standard_loadout: HAULER_LOADOUT,
 };
 
-// Module mass = 130 + 110 + 80 + 100 + 2 * 70 (turrets) + 3 * 40 (mining lasers) = 680.
+// Module mass = 130 + 110 (reactor) + 80 + 100 + 2 * 70 (turrets)
+// + 3 * 40 (mining lasers) = 680.
 // reference_mass = mass_dry (1200) + 680 = 1880.
 // Total cargo capacity = class (40 vol / 80 mass) + MINER_CARGO_MODULE (20 vol / 40 mass)
 // = 60 vol / 120 mass = 30 units of Ore (unit_volume = 2, unit_mass = 4).
 pub static MINER_SHIP_CLASS: ShipClassDefinition = ShipClassDefinition {
     id: ShipClassId::Miner,
     name: "Schürfer",
-    hull_max: 620.0,
+    hull_max: 870.0,
     mass_dry: 1_200.0,
     reference_mass: 1_880.0,
     cargo_capacity: CargoCapacity {
@@ -1913,6 +2159,28 @@ pub static SHIP_CLASSES: &[&ShipClassDefinition] = &[
     &SCOUT_SHIP_CLASS,
     &HAULER_SHIP_CLASS,
     &MINER_SHIP_CLASS,
+    &crate::fleet::meridian::CLASS,
+    &crate::fleet::passat::CLASS,
+    &crate::fleet::horizont::CLASS,
+    &crate::fleet::depesche::CLASS,
+    &crate::fleet::kogge::CLASS,
+    &crate::fleet::galeone::CLASS,
+    &crate::fleet::maulwurf::CLASS,
+    &crate::fleet::sperber::CLASS,
+    &crate::fleet::hornisse::CLASS,
+    &crate::fleet::seeadler::CLASS,
+    &crate::fleet::horst::CLASS,
+    &crate::fleet::amboss::CLASS,
+    &crate::fleet::zisterne::CLASS,
+    &crate::fleet::schwalbe::CLASS,
+    &crate::fleet::kranich::CLASS,
+    &crate::fleet::albatros::CLASS,
+    &crate::fleet::storch::CLASS,
+    &crate::fleet::biber::CLASS,
+    &crate::fleet::habicht::CLASS,
+    &crate::fleet::pelikan::CLASS,
+    &crate::fleet::libelle::CLASS,
+    &crate::fleet::polier::CLASS,
 ];
 
 pub static STANDARD_CLASS: &ShipClassDefinition = &STANDARD_SHIP_CLASS;
@@ -1926,6 +2194,28 @@ pub const fn ship_class_by_id(id: ShipClassId) -> &'static ShipClassDefinition {
         ShipClassId::Scout => &SCOUT_SHIP_CLASS,
         ShipClassId::Hauler => &HAULER_SHIP_CLASS,
         ShipClassId::Miner => &MINER_SHIP_CLASS,
+        ShipClassId::Meridian => &crate::fleet::meridian::CLASS,
+        ShipClassId::Passat => &crate::fleet::passat::CLASS,
+        ShipClassId::Horizont => &crate::fleet::horizont::CLASS,
+        ShipClassId::Depesche => &crate::fleet::depesche::CLASS,
+        ShipClassId::Kogge => &crate::fleet::kogge::CLASS,
+        ShipClassId::Galeone => &crate::fleet::galeone::CLASS,
+        ShipClassId::Maulwurf => &crate::fleet::maulwurf::CLASS,
+        ShipClassId::Sperber => &crate::fleet::sperber::CLASS,
+        ShipClassId::Hornisse => &crate::fleet::hornisse::CLASS,
+        ShipClassId::Seeadler => &crate::fleet::seeadler::CLASS,
+        ShipClassId::Horst => &crate::fleet::horst::CLASS,
+        ShipClassId::Amboss => &crate::fleet::amboss::CLASS,
+        ShipClassId::Zisterne => &crate::fleet::zisterne::CLASS,
+        ShipClassId::Schwalbe => &crate::fleet::schwalbe::CLASS,
+        ShipClassId::Kranich => &crate::fleet::kranich::CLASS,
+        ShipClassId::Albatros => &crate::fleet::albatros::CLASS,
+        ShipClassId::Storch => &crate::fleet::storch::CLASS,
+        ShipClassId::Biber => &crate::fleet::biber::CLASS,
+        ShipClassId::Habicht => &crate::fleet::habicht::CLASS,
+        ShipClassId::Pelikan => &crate::fleet::pelikan::CLASS,
+        ShipClassId::Libelle => &crate::fleet::libelle::CLASS,
+        ShipClassId::Polier => &crate::fleet::polier::CLASS,
     }
 }
 
@@ -1953,7 +2243,129 @@ pub static ALLOY_CARGO: CargoClassDefinition = CargoClassDefinition {
     mass_factor: 1.0,
 };
 
-pub static CARGO_CLASSES: &[&CargoClassDefinition] = &[&ORE_CARGO, &FOOD_CARGO, &ALLOY_CARGO];
+/// The four goods everything is built from (`docs/trade-concept.md` §3.2),
+/// with the volumes and masses of [`crate::GOODS`].
+pub static HULL_SECTION_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "hull_section",
+    name: "Hull section",
+    unit_volume: 12.0,
+    unit_mass: 24.0,
+    mass_factor: 1.0,
+};
+
+pub static STRUCTURE_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "structure",
+    name: "Structure",
+    unit_volume: 3.0,
+    unit_mass: 6.0,
+    mass_factor: 1.0,
+};
+
+pub static ELECTRONICS_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "electronics",
+    name: "Electronics",
+    unit_volume: 1.0,
+    unit_mass: 1.0,
+    mass_factor: 1.0,
+};
+
+pub static POWER_CELL_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "power_cell",
+    name: "Power cell",
+    unit_volume: 1.0,
+    unit_mass: 2.0,
+    mass_factor: 1.0,
+};
+
+/// The classes written out above.
+static NAMED_CARGO: [&CargoClassDefinition; 7] = [
+    &ORE_CARGO,
+    &FOOD_CARGO,
+    &ALLOY_CARGO,
+    &HULL_SECTION_CARGO,
+    &STRUCTURE_CARGO,
+    &ELECTRONICS_CARGO,
+    &POWER_CELL_CARGO,
+];
+
+/// Every other good of [`crate::GOODS`], with its German name.
+static GOOD_CARGO: [CargoClassDefinition; GOODS.len() - NAMED_CARGO.len()] = good_cargo();
+
+const fn same_text(a: &str, b: &str) -> bool {
+    let (a, b) = (a.as_bytes(), b.as_bytes());
+    if a.len() != b.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < a.len() {
+        if a[i] != b[i] {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+const fn is_named(id: &str) -> bool {
+    let mut i = 0;
+    while i < NAMED_CARGO.len() {
+        if same_text(NAMED_CARGO[i].id, id) {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+const fn good_cargo() -> [CargoClassDefinition; GOODS.len() - NAMED_CARGO.len()] {
+    let mut classes = [EMPTY_CARGO; GOODS.len() - NAMED_CARGO.len()];
+    let (mut good, mut class) = (0, 0);
+    while good < GOODS.len() {
+        let from = &GOODS[good];
+        if !is_named(from.id) {
+            classes[class] = CargoClassDefinition {
+                id: from.id,
+                name: from.name,
+                unit_volume: from.unit_volume,
+                unit_mass: from.unit_mass,
+                mass_factor: 1.0,
+            };
+            class += 1;
+        }
+        good += 1;
+    }
+    assert!(class == classes.len(), "every named class is a good");
+    classes
+}
+
+/// Filler of the array before it is filled.
+const EMPTY_CARGO: CargoClassDefinition = CargoClassDefinition {
+    id: "",
+    name: "",
+    unit_volume: 1.0,
+    unit_mass: 1.0,
+    mass_factor: 1.0,
+};
+
+static ALL_CARGO: [&CargoClassDefinition; GOODS.len()] = all_cargo();
+
+const fn all_cargo() -> [&'static CargoClassDefinition; GOODS.len()] {
+    let mut all = [NAMED_CARGO[0]; GOODS.len()];
+    let mut i = 0;
+    while i < all.len() {
+        all[i] = if i < NAMED_CARGO.len() {
+            NAMED_CARGO[i]
+        } else {
+            &GOOD_CARGO[i - NAMED_CARGO.len()]
+        };
+        i += 1;
+    }
+    all
+}
+
+/// One class per good.  New classes are appended: the content seed lists them
+/// in this order.
+pub static CARGO_CLASSES: &[&CargoClassDefinition] = &ALL_CARGO;
 pub static STANDARD_CARGO_CLASS: &CargoClassDefinition = &FOOD_CARGO;
 pub const STANDARD_EMPTY_CARGO_MASS_FACTOR: f32 = 1.0;
 

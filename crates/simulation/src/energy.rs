@@ -427,7 +427,11 @@ fn sanitize_rate(value: f32) -> f32 {
 }
 
 pub const STATION_ENERGY_CAPACITY: f32 = 100.0;
-pub const STATION_ENERGY_PRODUCTION: f32 = 20.0;
+/// The reactor of a prototype station.
+pub const STATION_ENERGY_PRODUCTION: f32 = crate::reactor::reactor_energy(
+    crate::reactor::ReactorVariant::Standard,
+    crate::reactor::PROTOTYPE_STATION_REACTOR_LEVEL,
+);
 
 /// Build the deterministic ship request list without advancing time.  This
 /// compatibility wrapper uses the standard fixed delta; the step uses the
@@ -454,7 +458,21 @@ pub fn ship_consumer_requests_with_delta(
         return Vec::new();
     };
     let docked = world.get::<DockedTo>(ship).is_some();
-    let demand = propulsion_demand(&state.class.engine_definition, control, docked);
+    let drive_off = world.get::<crate::MainDriveOff>(ship).is_some();
+    let mut main = control;
+    let mut thruster_load = world
+        .get::<crate::ThrusterInput>(ship)
+        .map_or(0.0, |input| input.magnitude());
+    if drive_off {
+        main.throttle = 0.0;
+        if control.throttle.is_finite() {
+            thruster_load += control.throttle.abs().min(1.0);
+        }
+    }
+    let mut demand = propulsion_demand(&state.class.engine_definition, main, docked);
+    if !docked {
+        demand += thruster_load * state.class.engine_definition.maneuver_demand;
+    }
     let mut requests = vec![EnergyConsumerRequest::new(
         ConsumerId::Propulsion,
         EnergyPriority::Propulsion,
@@ -465,17 +483,22 @@ pub fn ship_consumer_requests_with_delta(
         for module in &inventory.modules {
             // Ship weapons/defense use the same charge-only policy as station
             // defense.  Their nameplate continuous demand must not be added a
-            // second time alongside a hardpoint charge request (or become an
-            // inconsistent idle draw when no target is present).
-            if module.active
-                && !module.definition.is_weapon()
-                && module.definition.energy_demand > 0.0
-            {
+            // second time alongside a hardpoint charge request; only the idle
+            // demand a weapon declares (point defense, defense pulse, mining
+            // beams) is drawn on top.
+            let demand = match module.definition.weapon {
+                // Turrets switched off draw nothing.
+                Some(weapon) if turret_is_off(world, ship, module.instance_id, weapon) => 0.0,
+                Some(weapon) => weapon.idle_demand,
+                None if module.definition.is_weapon() => 0.0,
+                None => module.definition.energy_demand,
+            };
+            if module.active && demand > 0.0 {
                 requests.push(EnergyConsumerRequest::new(
                     ConsumerId::Module(module.instance_id),
                     module.definition.priority(),
                     module.definition.definition_order,
-                    module.definition.energy_demand,
+                    demand,
                 ));
             }
         }
@@ -485,12 +508,31 @@ pub fn ship_consumer_requests_with_delta(
         ship,
         fixed_delta_seconds,
     ));
-    if let Some(shield_request) =
-        crate::shields::ship_shield_energy_request(world, ship, fixed_delta_seconds)
+    if !crate::effects::shield_is_off(world, ship)
+        && let Some(shield_request) =
+            crate::shields::ship_shield_energy_request(world, ship, fixed_delta_seconds)
     {
         requests.push(shield_request);
     }
     requests
+}
+
+/// Whether the module sits in a turret whose ship has its turrets off.
+fn turret_is_off(world: &World, ship: Entity, instance_id: u64, weapon: &WeaponDefinition) -> bool {
+    use crate::fire_control::{FireControl, TurretMode, fire_control, turret_mode};
+    if turret_mode(world, ship) != TurretMode::Off {
+        return false;
+    }
+    let Some(class) = world.get::<crate::state::ShipState>(ship).map(|s| s.class) else {
+        return false;
+    };
+    world
+        .get::<crate::ModuleInventory>(ship)
+        .into_iter()
+        .flat_map(|inventory| &inventory.hardpoints)
+        .filter(|hardpoint| hardpoint.module_instance_id == Some(instance_id))
+        .filter_map(|hardpoint| class.hardpoint_definitions.get(hardpoint.definition_index))
+        .any(|definition| fire_control(world, ship, definition, weapon) == FireControl::Turret)
 }
 
 /// Compatibility wrapper for callers that do not need a custom delta.

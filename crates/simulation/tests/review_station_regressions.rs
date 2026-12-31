@@ -502,8 +502,8 @@ fn two_repair_bays_share_need_and_leave_production_a_balanced_brownout_share() {
         ProductionStartCommand::new(station, production_id, &HIGH_RATE_RECIPE),
     )
     .unwrap();
-    // Base 20/s + 10/s generator = 0.5 energy this tick.  The first bay needs
-    // 0.4, leaving 0.1 for production instead of a stale second-bay refund.
+    // Base 30/s + 10/s generator = 0.67 energy this tick.  The first bay needs
+    // 0.4, leaving the rest for production instead of a stale second-bay refund.
     world
         .get_mut::<StationModuleInventory>(station)
         .unwrap()

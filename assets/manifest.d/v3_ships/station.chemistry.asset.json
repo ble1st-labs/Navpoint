@@ -1,0 +1,122 @@
+{
+  "asset_id": "station.chemistry",
+  "category": "station",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/stations/station.chemistry.blend",
+    "sha256": "25a03427da479925b2c303726bcbfa7a14b6a56adad8037bbbdf6c943003ea6e"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 10122,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -342.92999267578125,
+          -77.125,
+          -167.52000427246094
+        ],
+        "max": [
+          357.7300109863281,
+          66.375,
+          156.8699951171875
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 6956,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -342.92999267578125,
+          -77.125,
+          -167.52000427246094
+        ],
+        "max": [
+          357.7300109863281,
+          66.375,
+          156.8699951171875
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 2018,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -342.9599914550781,
+          -76.42500305175781,
+          -167.52000427246094
+        ],
+        "max": [
+          357.760009765625,
+          65.67500305175781,
+          156.90000915527344
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/stations/station.chemistry.lod0.glb",
+      "bytes": 1380140,
+      "sha256": "d31c99c7d75b692591cfa3270204d88f76527d7b05e98c10db596fdecdc81a6c"
+    },
+    {
+      "path": "assets/runtime/stations/station.chemistry.lod1.glb",
+      "bytes": 954980,
+      "sha256": "876a0ba2526333116397e465204133954f8ba47e2234bea3fe21f04379c67bbd"
+    },
+    {
+      "path": "assets/runtime/stations/station.chemistry.lod2.glb",
+      "bytes": 273940,
+      "sha256": "e781418627ea30e0c544c1dbe1058fcbb7f4694cf76951790e0254623c79bb52"
+    },
+    {
+      "path": "assets/runtime/stations/station.chemistry_collision.glb",
+      "bytes": 126700,
+      "sha256": "d09cc1b3771e313e0825005d4bed41299bc94bbca0e2e6f4c667c741b8f32971"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/stations/station.chemistry.chase.png",
+      "sha256": "a6aa9a7e1e90aa3b0f3f00d9af26c276219b13ddff025a0c05249e7d22181354"
+    },
+    {
+      "path": "assets/previews/stations/station.chemistry.side.png",
+      "sha256": "7a713d5050a709101a00a194e581a1ba207d79011a5696317380cfd18e5975db"
+    },
+    {
+      "path": "assets/previews/stations/station.chemistry.three_quarter.png",
+      "sha256": "e11aab2c5f0bd0ad14adcbeaafe551b120920826230ff69397f601f6425d4019"
+    },
+    {
+      "path": "assets/previews/stations/station.chemistry.top.png",
+      "sha256": "9858a3f0421a7e2b51b61594091043c38307043000c3f4ea7b71f128b8cfeee5"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

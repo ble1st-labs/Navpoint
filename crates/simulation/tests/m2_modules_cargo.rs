@@ -102,12 +102,12 @@ fn mount_and_unmount_are_docked_only_and_refresh_mass_immediately() {
     dock(&mut world, sector.clone());
     let id = mount_internal_module(&mut world, player, &TEST_UTILITY_MODULE, 4).unwrap();
     let state = world.get::<ShipState>(player).unwrap();
-    assert_eq!(state.module_mass, 445.0);
+    assert_eq!(state.module_mass, 435.0);
     assert_eq!(state.total_mass, 1_445.0);
     assert_eq!(state.mass_factor, 1_420.0 / 1_445.0);
-    assert_eq!(state.hull_max, 740.0);
+    assert_eq!(state.hull_max, 930.0);
     // Mounting does not silently repair existing hull damage.
-    assert_eq!(state.hull, 730.0);
+    assert_eq!(state.hull, 920.0);
     assert_eq!(
         mount_internal_module(&mut world, player, &TEST_UTILITY_MODULE, 4),
         Err(ModuleError::Occupied)
@@ -167,9 +167,11 @@ fn hardpoint_type_size_weapon_compatibility_and_occupancy_are_checked() {
         Err(ModuleError::Occupied)
     );
     unmount_module(&mut world, player, id).unwrap();
+    // Ship mounts take every weapon of their kind: a turret weapon fails on
+    // the fixed mount because of the mount, not because of a weapon list.
     assert_eq!(
         mount_module_at(&mut world, player, &TURRET_WEAPON_MODULE, 1),
-        Err(ModuleError::IncompatibleWeapon)
+        Err(ModuleError::IncompatibleHardpoint)
     );
 
     let turret_id = module_id(&world, player, "turret_pulse_module");
@@ -364,11 +366,12 @@ fn cargo_module_cannot_be_unmounted_if_it_would_overfill_the_hold() {
 
     unload_cargo(&mut world, player, station, &FOOD_CARGO, 200.0).unwrap();
     unmount_module(&mut world, player, cargo_module).unwrap();
+    // The two containers take 60 of the 160 left: 100 remain in the hull.
     assert_eq!(
         world.get::<CargoHold>(player).unwrap().volume_capacity,
-        160.0
+        100.0
     );
-    assert_eq!(world.get::<CargoHold>(player).unwrap().mass_capacity, 160.0);
+    assert_eq!(world.get::<CargoHold>(player).unwrap().mass_capacity, 100.0);
     assert_eq!(ship_mass(&world, player), 1_380.0);
     assert_eq!(
         world.get::<ShipState>(player).unwrap().mass_factor,
@@ -412,8 +415,11 @@ fn fifo_commands_keep_order_and_continue_after_atomic_failure() {
         results[1].result,
         Ok(CommandSuccess::CargoTransferred(_))
     ));
+    // 25 units fill the hull by mass, the rest goes into a container.
     assert_eq!(
-        world.get::<CargoHold>(player).unwrap().quantity(&ORE_CARGO),
+        cargo_aboard(&mut world, player)
+            .unwrap()
+            .quantity(&ORE_CARGO),
         30.0
     );
     assert_eq!(
@@ -459,7 +465,9 @@ fn fifo_commands_keep_order_and_continue_after_atomic_failure() {
         Ok(CommandSuccess::CargoTransferred(_))
     ));
     assert_eq!(
-        world.get::<CargoHold>(player).unwrap().quantity(&ORE_CARGO),
+        cargo_aboard(&mut world, player)
+            .unwrap()
+            .quantity(&ORE_CARGO),
         35.0
     );
     assert_eq!(
@@ -541,6 +549,7 @@ fn mounted_mass_changes_the_next_flight_tick_immediately() {
         turn: 0.0,
         pitch: 0.0,
         dock_requested: false,
+        roll: 0.0,
     };
 
     step(&mut world);

@@ -1,0 +1,163 @@
+{
+  "asset_id": "weapon.pulse_turret.rapid.s",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.pulse_turret.rapid.s.blend",
+    "sha256": "cd9eb2c9711e97cabd78ef4385206b6e028c952bf77f6c7cc14a0f099af082f5"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.pulse_turret.rapid.s"
+  ],
+  "family": "pulse_turret",
+  "variant": "rapid",
+  "size": "s",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 444,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.0,
+          -0.0,
+          -2.15
+        ],
+        "max": [
+          1.0,
+          1.18,
+          1.0
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 190,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.0,
+          -0.0,
+          -2.15
+        ],
+        "max": [
+          1.0,
+          1.18,
+          1.0
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 102,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -0.9,
+          0.0,
+          -2.15
+        ],
+        "max": [
+          0.9,
+          1.12,
+          0.9
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.pulse_turret.rapid.s.lod0.glb",
+      "bytes": 66856,
+      "sha256": "2ecdea31d5f3060a5b85d1a87ed7e3c8bf255177b0a83a124b6af41fb9032fb2"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.pulse_turret.rapid.s.lod1.glb",
+      "bytes": 33732,
+      "sha256": "daf3f6531c1dc43d606d9e9873b6643764de6cfbaa7e40ed8357a5139286b47a"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.pulse_turret.rapid.s.lod2.glb",
+      "bytes": 21588,
+      "sha256": "3886b5ef6bf21f3c23d3d0885626958964a9e141ba8b88c4cc12daafeda3d7e6"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.pulse_turret.rapid.s_collision.glb",
+      "bytes": 1520,
+      "sha256": "6a7c13908a53c771325e7cfa06abc31aeaec76a76f9690ef8baf7e880863aba7"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.pulse_turret.s.png",
+      "sha256": "7635711b745601615e58f6569536196b7d60e2cff04ce7363f512d6707e11da6",
+      "column": 1
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "turret",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        0.78,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.pulse_turret.rapid.s_0",
+      "position": [
+        0.0,
+        0.78,
+        -2.14
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

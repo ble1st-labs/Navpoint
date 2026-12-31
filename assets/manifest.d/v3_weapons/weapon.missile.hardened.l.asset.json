@@ -1,0 +1,205 @@
+{
+  "asset_id": "weapon.missile.hardened.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.missile.hardened.l.blend",
+    "sha256": "bc142788d63954dc21bc09a603853272b8d83fa5100b0cdfdb869173891bd8b5"
+  },
+  "simulation_refs": [
+    "crates/simulation/src/weapon_catalog.rs:weapon.missile.hardened.l"
+  ],
+  "family": "missile",
+  "variant": "hardened",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 732,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.09,
+          -0.0,
+          -1.75
+        ],
+        "max": [
+          2.09,
+          4.55,
+          1.87
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 398,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.04,
+          -0.0,
+          -1.75
+        ],
+        "max": [
+          2.04,
+          4.55,
+          1.85
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 144,
+      "materials": [
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -2.04,
+          0.0,
+          -1.575
+        ],
+        "max": [
+          2.04,
+          4.355,
+          1.85
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.missile.hardened.l.lod0.glb",
+      "bytes": 108156,
+      "sha256": "d1a17861aa903bc5be38789d52275a6119253048cc860bee54eccac1fdcfd6e1"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.missile.hardened.l.lod1.glb",
+      "bytes": 62048,
+      "sha256": "3dc26dc0f50d8e885da8ae7a807ba7e1c8b9d03983d6d3c05a2c6750a9166885"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.missile.hardened.l.lod2.glb",
+      "bytes": 27020,
+      "sha256": "1f5f3a4b5bab32c67398ae2ee568d116eb45561b70ab8bd6808d748b069dd008"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.missile.hardened.l_collision.glb",
+      "bytes": 1552,
+      "sha256": "2ee705d23874a2d92e0bca6a11650aaed2caf2ac9ec6dd998caf0033a965ec17"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.missile.l.png",
+      "sha256": "7a72b80c94b60cac2d98442a63e415ace092c59f1dbb7183f8c69aa4d7565161",
+      "column": 3
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "launcher",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        2.4,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.missile.hardened.l_0",
+      "position": [
+        -1.6,
+        2.7,
+        -1.57
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.hardened.l_1",
+      "position": [
+        -1.0,
+        2.7,
+        -1.57
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.hardened.l_2",
+      "position": [
+        -1.3,
+        2.07,
+        -1.57
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.hardened.l_3",
+      "position": [
+        1.0,
+        2.7,
+        -1.57
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.hardened.l_4",
+      "position": [
+        1.6,
+        2.7,
+        -1.57
+      ],
+      "direction": "-Z"
+    },
+    {
+      "name": "MUZZLE_weapon.missile.hardened.l_5",
+      "position": [
+        1.3,
+        2.07,
+        -1.57
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

@@ -1,10 +1,30 @@
 mod actions;
+mod armory;
+mod build_anim;
+mod build_crew;
+mod build_panel;
+mod build_plan;
+#[cfg(test)]
+mod build_tests;
+mod build_view;
+mod cargo_containers;
+mod cargo_panel;
 mod combat_beams;
+mod construction_view;
 mod controls;
+mod coupling;
+mod decoys;
+mod docks;
+mod drones;
+mod escape_capsules;
 mod fleet_assets;
 mod fleet_manifest_data;
+mod freight_terminal;
+mod hangar;
 mod hardpoint_view;
 mod hud;
+mod landing_gear;
+mod lod;
 mod logging;
 mod menu;
 mod miner_asset;
@@ -12,6 +32,11 @@ mod mining_view;
 pub mod model_catalog;
 pub mod model_viewer;
 mod models;
+mod order_panel;
+mod ordnance;
+mod projectors;
+mod rcs;
+mod salvage_pod;
 mod save_load;
 mod scout_asset;
 #[cfg(test)]
@@ -20,8 +45,17 @@ mod screens;
 mod settings;
 mod settings_store;
 mod shield_view;
+mod ship_layout_data;
+mod ship_layouts;
+#[cfg(test)]
+mod ship_presentation_tests;
+mod ship_switch;
 mod skybox;
+mod station_turrets;
+mod thrusters;
+mod viewer_exhibits;
 mod weapon_assets;
+mod yard_view;
 mod zoom;
 
 pub use screens::AppScreen;
@@ -63,7 +97,17 @@ impl Plugin for InputPipelinePlugin {
                 screens::apply_screen_request,
                 actions::read_action_keyboard,
                 actions::process_action_requests,
+                actions::arm_automatic_mounts,
                 controls::read_input,
+                controls::read_thruster_keys,
+                cargo_containers::read_cargo_key,
+                freight_terminal::read_terminal_keys,
+                (
+                    salvage_pod::read_salvage_key,
+                    decoys::read_decoy_key,
+                    ship_switch::read_switch_key,
+                )
+                    .chain(),
                 model_viewer::read_keyboard_input,
                 model_viewer::sync_viewer_camera,
             )
@@ -147,8 +191,26 @@ pub fn main() {
         .add_plugins(zoom::CameraZoomPlugin)
         .add_plugins(InputPipelinePlugin)
         .add_plugins(hud::HudPlugin)
+        .add_plugins(cargo_panel::CargoPanelPlugin)
+        .add_systems(
+            Startup,
+            (
+                docks::spawn_guidance_panel,
+                station_turrets::spawn_warning_panel,
+            ),
+        )
         .add_plugins(hardpoint_view::HardpointViewPlugin)
+        .add_systems(
+            Update,
+            (
+                coupling::update_coupling_hint,
+                coupling::update_coupling_tubes,
+            )
+                .run_if(screens::in_sector)
+                .before(docks::update_guidance_panel),
+        )
         .init_resource::<combat_beams::PendingWeaponBeams>()
+        .init_resource::<ordnance::PendingOrdnanceEvents>()
         .init_resource::<combat_beams::ActiveCombatBeams>()
         .init_resource::<shield_view::PendingShieldHits>()
         .insert_resource(Time::<Fixed>::from_seconds(f64::from(FIXED_DELTA_SECONDS)))
@@ -161,19 +223,73 @@ pub fn main() {
                     logging::log_fps,
                     models::sync_lighting_mode,
                     present_sector.run_if(screens::in_sector),
-                    follow_player.run_if(screens::in_sector),
+                    (zoom::read_orbit_keys, follow_player)
+                        .chain()
+                        .run_if(screens::in_sector),
                     skybox::sync_sector_skybox.run_if(screens::in_sector),
                     models::sync_models.run_if(screens::in_sector),
                     fleet_assets::sync_fleet_assets.run_if(screens::in_sector_or_viewer),
+                    (
+                        cargo_containers::attach_cargo_containers
+                            .run_if(screens::in_sector_or_viewer),
+                        cargo_containers::sync_sim_containers,
+                        cargo_containers::remove_orphan_models.run_if(screens::in_sector_or_viewer),
+                        cargo_containers::animate_viewer_containers
+                            .run_if(screens::in_sector_or_viewer),
+                        cargo_containers::animate_berthed_containers
+                            .run_if(screens::in_sector_or_viewer),
+                        cargo_containers::emit_container_puffs.run_if(screens::in_sector_or_viewer),
+                        projectors::attach_projectors.run_if(screens::in_sector_or_viewer),
+                        projectors::sync_station_projectors.run_if(screens::in_sector_or_viewer),
+                        projectors::animate_projectors.run_if(screens::in_sector_or_viewer),
+                        projectors::draw_tractor_beams.run_if(screens::in_sector_or_viewer),
+                        docks::sync_docks,
+                        yard_view::sync_yard_ships,
+                        construction_view::sync_construction,
+                        docks::draw_approach_point.run_if(screens::in_sector),
+                        docks::update_guidance_panel,
+                        station_turrets::sync_station_turrets,
+                        station_turrets::rig_station_turrets,
+                        station_turrets::update_warning_panel,
+                        salvage_pod::sync_salvage_pod.run_if(screens::in_sector),
+                        salvage_pod::emit_salvage_puffs.run_if(screens::in_sector),
+                    ),
                     scout_asset::sync_scout_model.run_if(screens::in_sector),
                     scout_asset::sync_scout_lods.run_if(screens::in_sector),
                     miner_asset::sync_miner_model.run_if(screens::in_sector),
+                    lod::update_lods.run_if(screens::in_sector),
                     mining_view::sync_mining_beams.run_if(screens::in_sector),
                     hardpoint_view::reconcile_hardpoint_views.run_if(screens::in_sector),
                     weapon_assets::sync_weapon_models.run_if(screens::in_sector),
                     hardpoint_view::sync_aim_pivots.run_if(screens::in_sector),
-                    weapon_assets::sync_articulated_turrets.run_if(screens::in_sector),
+                    (
+                        weapon_assets::sync_articulated_turrets,
+                        weapon_assets::sync_muzzle_nodes,
+                    )
+                        .run_if(screens::in_sector),
                     models::sync_escape_pod_visuals.run_if(screens::in_sector),
+                    (
+                        escape_capsules::attach_escape_capsules
+                            .run_if(screens::in_sector_or_viewer),
+                        escape_capsules::launch_ejected_capsules.run_if(screens::in_sector),
+                        escape_capsules::animate_capsules.run_if(screens::in_sector_or_viewer),
+                        hangar::attach_hangars.run_if(screens::in_sector_or_viewer),
+                        hangar::animate_hangars.run_if(screens::in_sector_or_viewer),
+                        (
+                            drones::attach_drone_bays,
+                            drones::animate_drones,
+                            landing_gear::attach_landing_gear,
+                            landing_gear::follow_dock_gear.run_if(screens::in_sector),
+                            landing_gear::animate_landing_gear,
+                        )
+                            .chain()
+                            .run_if(screens::in_sector_or_viewer),
+                        thrusters::emit_puffs.run_if(screens::in_sector_or_viewer),
+                        rcs::attach_nozzles.run_if(screens::in_sector_or_viewer),
+                        rcs::emit_rcs_puffs.run_if(screens::in_sector_or_viewer),
+                        thrusters::animate_puffs.run_if(screens::in_sector_or_viewer),
+                    )
+                        .chain(),
                 )
                     .chain(),
                 (
@@ -182,7 +298,12 @@ pub fn main() {
                     hardpoint_view::draw_hardpoint_arcs.run_if(screens::in_sector),
                     actions::reapply_target_after_mount.run_if(screens::in_sector),
                     logging::drain_m2_events.run_if(screens::in_sector),
-                    combat_beams::sync_combat_beams.run_if(screens::in_sector),
+                    (
+                        combat_beams::sync_combat_beams,
+                        ordnance::sync_ordnance,
+                        ordnance::draw_ordnance,
+                    )
+                        .run_if(screens::in_sector),
                     shield_view::sync_shield_bubbles.run_if(screens::in_sector),
                     // Ejection feedback is applied after older command results so
                     // they cannot overwrite the newest EJECT outcome in the HUD.
@@ -282,12 +403,15 @@ fn present_sector(world: &mut World) {
     let presented = world
         .get_resource::<PresentedSectorGeneration>()
         .map_or(0, |presented| presented.0);
-    let has_unpresented_npc = {
-        let mut query =
-            world.query_filtered::<Entity, (With<NpcShip>, Without<models::PrimaryMaterial>)>();
+    let changed = models::strip_changed_ships(world);
+    let has_unpresented_ship = {
+        let mut query = world.query_filtered::<Entity, (
+            With<navpoint_simulation::ShipState>,
+            Without<models::Presented>,
+        )>();
         query.iter(world).next().is_some()
     };
-    if generation == presented && !has_unpresented_npc {
+    if generation == presented && !changed && !has_unpresented_ship {
         return;
     }
     models::spawn_models(world);
@@ -301,20 +425,35 @@ fn present_sector(world: &mut World) {
 pub(crate) struct PresentedSectorGeneration(pub(crate) u64);
 
 fn follow_player(
-    players: Query<(&Position, &Heading), With<PlayerShip>>,
+    sector: Option<Res<navpoint_simulation::TestSector>>,
+    players: Query<
+        (&Position, &Heading, Option<&navpoint_simulation::ShipState>),
+        With<PlayerShip>,
+    >,
     zoom: Res<zoom::SectorCameraZoom>,
+    orbit: Res<zoom::CameraOrbit>,
     mut cameras: Query<&mut Transform, With<screens::AppCamera>>,
 ) {
-    let Some((position, heading)) = players.iter().next() else {
+    // Ships set by code carry the marker too: the sector names the flown one.
+    let flown = sector.and_then(|sector| players.get(sector.player).ok());
+    let Some((position, heading, state)) = flown.or_else(|| players.iter().next()) else {
         return;
     };
     let Some(mut transform) = cameras.iter_mut().next() else {
         return;
     };
-    *transform = screens::camera_transform(position.0, *heading, zoom.factor());
+    // Long ships need the camera further out.
+    let size = match state.map(|state| state.class.id) {
+        Some(navpoint_simulation::ShipClassId::Hauler) => 1.8,
+        Some(class) => navpoint_simulation::model_of(class)
+            .map_or(1.0, |model| ((model.max.z - model.min.z) / 96.0).max(1.0)),
+        None => 1.0,
+    };
+    let chase = screens::camera_transform(position.0, *heading, zoom.factor() * size);
+    *transform = orbit.apply(chase, position.0, heading.rotation());
 }
 
-#[allow(clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
 fn draw_sector(
     mut gizmos: Gizmos,
     bounds: Res<SectorBounds>,
@@ -329,7 +468,11 @@ fn draw_sector(
             &NpcShip,
             Has<navpoint_simulation::NpcMiner>,
         ),
-        Without<EscapePodEjected>,
+        // Freighters have no patrol route to show.
+        (
+            Without<EscapePodEjected>,
+            Without<navpoint_simulation::Freighter>,
+        ),
     >,
     mining_beams: Query<&navpoint_simulation::MiningBeams>,
 ) {
@@ -438,11 +581,25 @@ fn log_events(world: &mut World) {
     let events = std::mem::take(&mut world.resource_mut::<SimulationEvents>().items);
     for event in events {
         match event {
+            navpoint_simulation::SimulationEvent::Coupled { ship, partner } => {
+                info!("Coupled {ship:?} to {partner:?}");
+            }
+            navpoint_simulation::SimulationEvent::Uncoupled { ship, partner } => {
+                info!("Uncoupled {ship:?} from {partner:?}");
+            }
             navpoint_simulation::SimulationEvent::Docked { station } => {
                 info!("Docked at {station:?}");
             }
             navpoint_simulation::SimulationEvent::Undocked { station } => {
                 info!("Undocked from {station:?}");
+            }
+            navpoint_simulation::SimulationEvent::ShipChanged { from, to } => {
+                info!("Left {from:?} for {to:?}");
+                if let Some(mut targets) = world.get_resource_mut::<actions::TargetControlState>() {
+                    targets.selected = None;
+                }
+                // Throttle and stick of the ship left behind do not carry over.
+                controls::neutralize_controls(world);
             }
             navpoint_simulation::SimulationEvent::EscapePodEjected { ship } => {
                 info!(
@@ -457,10 +614,18 @@ fn log_events(world: &mut World) {
                 {
                     targets.selected = None;
                 }
+                let player = world.get::<PlayerShip>(ship).is_some();
                 world.init_resource::<actions::CommandFeedback>();
                 let mut feedback = world.resource_mut::<actions::CommandFeedback>();
                 feedback.last_error = None;
-                feedback.last_result = Some("EJECT OK - NPC commands disabled".to_string());
+                feedback.last_result = Some(
+                    if player {
+                        "SCHIFF VERLOREN - in der Rettungskapsel (F9 laedt)"
+                    } else {
+                        "EJECT OK - NPC commands disabled"
+                    }
+                    .to_string(),
+                );
             }
             navpoint_simulation::SimulationEvent::EscapePodEjectionFailed { ship, error } => {
                 bevy::log::error!(
@@ -474,6 +639,23 @@ fn log_events(world: &mut World) {
                 feedback.last_result = None;
                 feedback.last_error = Some(format!("EJECT: {error:?}"));
             }
+            navpoint_simulation::SimulationEvent::DockingRefusedContainers { ship } => {
+                if world.get::<PlayerShip>(ship).is_some() {
+                    world.init_resource::<actions::CommandFeedback>();
+                    let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                    feedback.last_result = None;
+                    feedback.last_error =
+                        Some("DOCK: erst Frachtcontainer abwerfen (C)".to_string());
+                }
+            }
+            navpoint_simulation::SimulationEvent::DockingRefusedConstruction { ship } => {
+                if world.get::<PlayerShip>(ship).is_some() {
+                    world.init_resource::<actions::CommandFeedback>();
+                    let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                    feedback.last_result = None;
+                    feedback.last_error = Some("DOCK: Bucht belegt, hier wird gebaut".to_string());
+                }
+            }
             navpoint_simulation::SimulationEvent::SectorTransition { from, to } => {
                 info!(
                     target: "navpoint::simulation",
@@ -486,6 +668,14 @@ fn log_events(world: &mut World) {
                 if let Some(mut targets) = world.get_resource_mut::<actions::TargetControlState>() {
                     targets.selected = None;
                 }
+            }
+            navpoint_simulation::SimulationEvent::OrderDelivered { order, good, units } => {
+                let name = navpoint_simulation::good_by_id(good).map_or(good, |good| good.name);
+                info!(target: "navpoint::simulation", order, good, units, "Order delivered");
+                world.init_resource::<actions::CommandFeedback>();
+                let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                feedback.last_error = None;
+                feedback.last_result = Some(format!("AUFTRAG #{order} geliefert: {units} {name}"));
             }
             navpoint_simulation::SimulationEvent::NpcTrade {
                 npc,
@@ -506,6 +696,25 @@ fn log_events(world: &mut World) {
                     action,
                     "NPC trader completed cargo trade"
                 );
+            }
+            navpoint_simulation::SimulationEvent::ConstructionFinished {
+                builder,
+                sector,
+                slot,
+                product,
+            } => {
+                info!(
+                    target: "navpoint::simulation",
+                    ?builder,
+                    sector,
+                    slot,
+                    ?product,
+                    "Construction finished"
+                );
+                world.init_resource::<actions::CommandFeedback>();
+                let mut feedback = world.resource_mut::<actions::CommandFeedback>();
+                feedback.last_error = None;
+                feedback.last_result = Some(format!("BAU: {} fertig", product.name()));
             }
             navpoint_simulation::SimulationEvent::NpcSectorTransition { from, to } => {
                 info!(
@@ -589,13 +798,10 @@ mod tests {
             .clone()
             .player;
         let count_player_children = |world: &mut World| {
-            let mut query = world.query::<(
-                &bevy::ecs::hierarchy::ChildOf,
-                Has<crate::models::HullVisual>,
-            )>();
+            let mut query = world.query::<&bevy::ecs::hierarchy::ChildOf>();
             query
                 .iter(world)
-                .filter(|(child, _)| child.parent() == player)
+                .filter(|child| child.parent() == player)
                 .count()
         };
         let player_children_before = count_player_children(&mut world);
@@ -619,7 +825,7 @@ mod tests {
         assert_eq!(sector.stations.len(), 1);
         assert!(
             world
-                .get::<crate::models::PrimaryMaterial>(sector.stations[0])
+                .get::<crate::models::Presented>(sector.stations[0])
                 .is_some()
         );
         assert_eq!(sector.gates.len(), 2);
@@ -809,8 +1015,12 @@ mod tests {
             .resource::<navpoint_simulation::TestSector>()
             .clone();
         let inventory = app.world().get::<ModuleInventory>(sector.player).unwrap();
-        assert_eq!(inventory.hardpoints[0].ammo, 119);
-        assert_eq!(app.world().get::<ShipState>(target).unwrap().hull, 88.0);
+        assert!(inventory.hardpoints[0].cooldown_remaining > 0.0);
+        // Energy damage does 80 % against a bare hull.
+        assert_eq!(
+            app.world().get::<ShipState>(target).unwrap().hull,
+            100.0 - 12.0 * navpoint_simulation::DamageType::Energy.hull_factor()
+        );
     }
 
     /// Regression: on the MENU-opening frame the Disarm request and the modal
@@ -843,12 +1053,6 @@ mod tests {
         }
         let position_before = position(app.world(), player);
         let heading_before = *app.world().get::<Heading>(player).unwrap();
-        let ammo_before = app
-            .world()
-            .get::<ModuleInventory>(player)
-            .unwrap()
-            .hardpoints[0]
-            .ammo;
         let hull_before = app.world().get::<ShipState>(target).unwrap().hull;
 
         // Frame 2: release clicks the MENU button open; two fixed steps
@@ -859,10 +1063,10 @@ mod tests {
         assert!(app.world().resource::<SettingsState>().open);
         assert_eq!(app.world().resource::<FixedStepCount>().0, 2);
         // The disarm commands executed before the weapons solved: no shot, no
-        // damage, ammunition untouched (CombatEvents are drained every
-        // Update, so ammo/hull are the persistent proof).
+        // damage, no cooldown (CombatEvents are drained every Update, so
+        // cooldown/hull are the persistent proof).
         let inventory = app.world().get::<ModuleInventory>(player).unwrap();
-        assert_eq!(inventory.hardpoints[0].ammo, ammo_before);
+        assert_eq!(inventory.hardpoints[0].cooldown_remaining, 0.0);
         assert_eq!(
             app.world().get::<ShipState>(target).unwrap().hull,
             hull_before
@@ -950,13 +1154,14 @@ mod tests {
             assert!(module.active);
             assert!(fixed.enabled);
             assert!(fixed.triggered);
+            // The turret has no trigger: the chain switches it on by itself.
             let turret = &inventory.hardpoints[1];
             let turret_module = inventory
                 .module(turret.module_instance_id.unwrap())
                 .unwrap();
             assert!(turret_module.active);
             assert!(turret.enabled);
-            assert!(turret.triggered);
+            assert!(!turret.triggered);
         }
 
         press_pointer(&mut app, target_button, camera);

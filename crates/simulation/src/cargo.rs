@@ -435,7 +435,6 @@ pub fn transfer_cargo(
     direction: CargoTransferDirection,
 ) -> Result<CargoTransferReceipt, CargoError> {
     use crate::DockedTo;
-    use crate::state::recompute_ship_derived;
 
     let docked = world
         .get::<DockedTo>(ship)
@@ -444,10 +443,8 @@ pub fn transfer_cargo(
     if docked.station != station || ship == station {
         return Err(CargoError::WrongStation);
     }
-    let ship_hold = world
-        .get::<CargoHold>(ship)
-        .cloned()
-        .ok_or(CargoError::MissingInventory)?;
+    let ship_hold =
+        crate::freight::cargo_aboard(world, ship).ok_or(CargoError::MissingInventory)?;
     let station_inventory = world
         .get::<StationInventory>(station)
         .cloned()
@@ -483,9 +480,8 @@ pub fn transfer_cargo(
 
     // Both replacements are infallible after the complete validation above;
     // no source mutation happens before the destination has passed its checks.
-    world.entity_mut(ship).insert(new_ship);
+    crate::freight::stow_cargo(world, ship, &new_ship);
     world.entity_mut(station).insert(new_station);
-    recompute_ship_derived(world, ship);
     Ok(receipt)
 }
 

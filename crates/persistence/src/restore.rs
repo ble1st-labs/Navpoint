@@ -3,12 +3,13 @@ use std::collections::{BTreeSet, VecDeque};
 use bevy_ecs::prelude::{Entity, World};
 use navpoint_simulation::{
     ActiveSector, CargoHold, CombatEvents, CommandQueue, CommandResults, ConsumerId, ConsumerState,
-    DockedTo, EnergyState, FIXED_DELTA_SECONDS, GameStockMode, Heading, IsPlanetSector,
-    ModuleInstance, ModuleInventory, NpcShip, PlayerShip, Position, ProductionRuntime,
-    RepairRuntime, RepairTarget, SectorBounds, SectorGeneration, SectorRegistry, ShipControlInput,
-    SimulationEvents, Station, StationBufferCapacity, StationDefense, StationHull,
-    StationInventory, StationModuleInstance, StationModuleInventory, StationPermissions,
-    StationTrade, TestSector, Velocity, spawn_gates_for_sector,
+    DockedTo, EnergyState, FIXED_DELTA_SECONDS, FreightLink, GameStockMode, Heading,
+    IsPlanetSector, ModuleInstance, ModuleInventory, NpcShip, PlayerShip, Position,
+    ProductionRuntime, RepairRuntime, RepairTarget, SectorBounds, SectorGeneration, SectorRegistry,
+    SectorStore, ShipControlInput, SimulationEvents, Station, StationBufferCapacity,
+    StationDefense, StationHull, StationInventory, StationModuleInstance, StationModuleInventory,
+    StationPermissions, StationTrade, TestSector, Velocity, ensure_installations,
+    spawn_gates_for_sector,
 };
 
 use crate::codec::{
@@ -17,11 +18,12 @@ use crate::codec::{
 use crate::command::restore_command;
 use crate::content::validate_identifier;
 use crate::ids::StableIdRegistry;
+use crate::motion::{FreightHolder, FreightSnapshot};
 use crate::snapshot::{
     CargoHoldSnapshot, ConsumerIdSnapshot, ConsumerSnapshot, EntityKindSnapshot, EntitySnapshot,
     LegacyRole, M2Snapshot, ModuleInstanceSnapshot, ModuleInventorySnapshot, ModuleRef,
     RepairSnapshot, SlotKind, SlotSnapshot, StationModuleInventorySnapshot, StationSnapshot,
-    WeaponRuntimeSnapshot, WeaponScope, consumer_key, validate_ship_derived,
+    WeaponRuntimeSnapshot, WeaponScope, carried_cargo_mass, consumer_key, validate_ship_derived,
     validate_snapshot_identifiers,
 };
 use crate::{PersistenceError, Result};
@@ -51,6 +53,8 @@ pub(crate) fn restore_m2_snapshot(
                 Heading {
                     yaw: saved.heading_yaw.get(),
                     pitch: saved.heading_pitch.get(),
+                    // Kept in its own table, see `motion.rs`.
+                    roll: 0.0,
                 },
                 saved.activity.restore(),
             ))
@@ -65,13 +69,168 @@ pub(crate) fn restore_m2_snapshot(
     for saved in &snapshot.entities {
         let entity = resolve_entity(ids, &saved.entity_id)?;
         match &saved.kind {
-            EntityKindSnapshot::Ship(ship) => restore_ship(world, ids, entity, saved, ship)?,
+            EntityKindSnapshot::Ship(ship) => {
+                let carried = carried_mass_of(&snapshot.freight, &saved.entity_id)?;
+                let old = crate::revision::is_old(snapshot.rules_revision);
+                restore_ship(world, ids, entity, saved, ship, carried, old)?
+            }
             EntityKindSnapshot::Station(station) => {
-                restore_station(world, ids, entity, saved, station)?
+                restore_station(world, ids, entity, saved, station)?;
+                if crate::revision::is_old(snapshot.rules_revision) {
+                    upgrade_station(world, entity)?;
+                }
             }
         }
     }
     restore_resources(world, ids, snapshot)?;
+    restore_freight(world, ids, &snapshot.freight)?;
+    crate::motion::StockSnapshot::restore_all(world, &snapshot.terminal_stock)?;
+    crate::construction::BuildSiteSnapshot::restore_all(world, &snapshot.construction)?;
+    snapshot.industry.restore(world)?;
+    snapshot.gas.restore(world, ids)?;
+    // Stations are not saved themselves; every one has a dock on a ship.
+    ensure_installations(world);
+    crate::installations::InstallationSnapshot::restore_all(
+        world,
+        ids,
+        &snapshot.installations,
+        crate::revision::is_old(snapshot.rules_revision),
+    )?;
+    restore_station_targets(world, ids, snapshot)?;
+    snapshot.combat.restore(world, ids)?;
+    snapshot.ordnance.restore(world, ids)?;
+    snapshot.flights.restore(world, ids)?;
+    // Last: hides what belongs to other sectors, freighters among it.
+    crate::moorings::MooringSnapshot::restore_all(world, ids, &snapshot.moorings)?;
+    snapshot.fleet.restore(world, ids)?;
+    snapshot.shields.restore(world, ids)?;
+    Ok(())
+}
+
+/// Targets on modelled stations, once those are placed.
+fn restore_station_targets(
+    world: &mut World,
+    ids: &StableIdRegistry,
+    snapshot: &M2Snapshot,
+) -> Result<()> {
+    for saved in &snapshot.entities {
+        let EntityKindSnapshot::Ship(ship) = &saved.kind else {
+            continue;
+        };
+        let owner = resolve_entity(ids, &saved.entity_id)?;
+        let stowed = ship
+            .modules
+            .stowed_modules
+            .iter()
+            .enumerate()
+            .filter_map(|(index, stowed)| Some((Some(index), stowed.hardpoint.as_ref()?)));
+        let mounts = ship
+            .modules
+            .hardpoints
+            .iter()
+            .map(|hardpoint| (None, hardpoint));
+        for (stowed, hardpoint) in mounts.chain(stowed) {
+            let Some(reference) = &hardpoint.progress.station_target else {
+                continue;
+            };
+            let target = crate::combat::resolve_ref(world, ids, reference)?;
+            let mut inventory = world
+                .get_mut::<ModuleInventory>(owner)
+                .ok_or_else(|| PersistenceError::MissingComponent("ModuleInventory".to_string()))?;
+            let mount = match stowed {
+                Some(index) => inventory.stowed_modules[index].hardpoint.as_mut(),
+                None => inventory.hardpoints.get_mut(hardpoint.slot_ordinal),
+            };
+            // A weapon taken off a narrowed mount leaves no target behind.
+            if let Some(mount) = mount
+                && (stowed.is_some() || mount.module_instance_id.is_some())
+                    == (stowed.is_some() || hardpoint.module.is_some())
+            {
+                mount.target = Some(target);
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Hull and reactor of a station of the prototype from an old save.
+fn upgrade_station(world: &mut World, station: Entity) -> Result<()> {
+    let missing = |component: &str| PersistenceError::MissingComponent(component.to_string());
+    let mut hull = world
+        .get_mut::<StationHull>(station)
+        .ok_or_else(|| missing("StationHull"))?;
+    (hull.hull, hull.hull_max) = crate::revision::station_hull(hull.hull, hull.hull_max);
+    let mut energy = world
+        .get_mut::<EnergyState>(station)
+        .ok_or_else(|| missing("EnergyState"))?;
+    energy.generation_rate = crate::revision::station_production(energy.generation_rate);
+    Ok(())
+}
+
+fn carried_mass_of(freight: &[FreightSnapshot], ship: &str) -> Result<f32> {
+    let mounted = freight
+        .iter()
+        .filter(|saved| {
+            matches!(&saved.holder, FreightHolder::Ship { id, mounted: true } if id == ship)
+        })
+        .map(FreightSnapshot::component)
+        .collect::<Result<Vec<_>>>()?;
+    Ok(carried_cargo_mass(mounted.iter()))
+}
+
+/// Containers go back to their ships, or into the stored sector's NPC.
+fn restore_freight(
+    world: &mut World,
+    ids: &StableIdRegistry,
+    freight: &[FreightSnapshot],
+) -> Result<()> {
+    for saved in freight {
+        let mut container = saved.component()?;
+        match &saved.holder {
+            FreightHolder::None => {
+                world.spawn(container);
+            }
+            FreightHolder::Terminal { link, to } => {
+                container.link = match (*link, to) {
+                    (FreightLink::HandingOut { slot, .. }, Some(id)) => FreightLink::HandingOut {
+                        slot,
+                        to: Some(resolve_entity(ids, id)?),
+                    },
+                    (link, _) => link,
+                };
+                world.spawn(container);
+            }
+            FreightHolder::Ship { id, mounted } => {
+                let ship = resolve_entity(ids, id)?;
+                container.link = if *mounted {
+                    FreightLink::Mounted(ship)
+                } else {
+                    FreightLink::Fetching(ship)
+                };
+                world.spawn(container);
+            }
+            FreightHolder::Stored { sector, npc } => {
+                let missing = || {
+                    PersistenceError::InvalidState(format!(
+                        "container {} belongs to a missing stored NPC",
+                        saved.id
+                    ))
+                };
+                let mut store = world
+                    .get_resource_mut::<SectorStore>()
+                    .ok_or_else(missing)?;
+                let stored = store
+                    .sectors
+                    .get_mut(sector)
+                    .and_then(|state| state.npcs.get_mut(*npc as usize))
+                    .ok_or_else(missing)?;
+                stored.containers.push(container);
+                stored
+                    .containers
+                    .sort_by_key(|container| (container.unit.berth, container.id));
+            }
+        }
+    }
     Ok(())
 }
 
@@ -110,17 +269,63 @@ fn restore_ship(
     entity: Entity,
     saved: &EntitySnapshot,
     snapshot: &crate::snapshot::ShipSnapshot,
+    carried: f32,
+    old_rules: bool,
 ) -> Result<()> {
     let class = ship_class(&snapshot.class_id)?;
-    let modules = restore_ship_modules(ids, entity, &saved.entity_id, class, &snapshot.modules)?;
+    let (modules, old) = restore_ship_modules(
+        ids,
+        entity,
+        &saved.entity_id,
+        class,
+        &snapshot.modules,
+        old_rules,
+    )?;
     let cargo = restore_cargo(&snapshot.cargo)?;
-    let energy = restore_energy(ids, entity, &saved.entity_id, &snapshot.energy)?;
-    let state = snapshot.state.restore(class);
-    validate_ship_derived(&state, &modules, &cargo, &snapshot.energy)?;
+    let mut energy = restore_energy(ids, entity, &saved.entity_id, &snapshot.energy)?;
+    let mut state = snapshot.state.restore(class);
+    match old {
+        None => validate_ship_derived(&state, &modules, &cargo, &snapshot.energy, carried)?,
+        Some(old) => {
+            let current = navpoint_simulation::with_carried_mass(
+                class,
+                navpoint_simulation::derive_ship_state(class, &modules, &cargo),
+                carried,
+            );
+            old.check(class, &current, &snapshot.state, &snapshot.energy)?;
+            crate::revision::upgrade_state(&mut state, &old, &current);
+            energy.generation_rate = current.energy_production;
+        }
+    }
     let shield = navpoint_simulation::ShieldState::full(class.shield);
     world
         .entity_mut(entity)
         .insert((state, shield, modules, cargo, energy));
+
+    let equipment = snapshot
+        .equipment
+        .as_ref()
+        .ok_or_else(|| PersistenceError::InvalidState("equipment is missing".to_string()))?
+        .component()?;
+    if !equipment.is_valid_for(class.id) {
+        return Err(PersistenceError::InvalidState(
+            "equipment does not fit the ship class".to_string(),
+        ));
+    }
+    navpoint_simulation::equip(world, entity, equipment);
+    if let Some(mut shield) = world.get_mut::<navpoint_simulation::ShieldState>(entity) {
+        shield.current = shield.max;
+    }
+    snapshot.motion.restore(world, entity);
+    if let Some(salvage) = &snapshot.salvage {
+        world.entity_mut(entity).insert(salvage.component()?);
+    }
+    if let Some(docks) = &snapshot.docks {
+        world.entity_mut(entity).insert(docks.component()?);
+    }
+    if let Some(coupling) = &snapshot.coupling {
+        world.entity_mut(entity).insert(coupling.component(ids)?);
+    }
 
     if let Some(input) = snapshot.control.component {
         world
@@ -163,13 +368,14 @@ fn restore_ship_modules(
     owner_id: &str,
     class: &'static navpoint_simulation::ShipClassDefinition,
     snapshot: &ModuleInventorySnapshot,
-) -> Result<ModuleInventory> {
-    let modules = snapshot
+    old_rules: bool,
+) -> Result<(ModuleInventory, Option<crate::revision::OldShip>)> {
+    let mut modules = snapshot
         .modules
         .iter()
         .map(|module| restore_module_instance(class, module))
         .collect::<Result<Vec<_>>>()?;
-    let hardpoints = snapshot
+    let mut hardpoints = snapshot
         .hardpoints
         .iter()
         .map(|hardpoint| {
@@ -184,7 +390,7 @@ fn restore_ship_modules(
             )
         })
         .collect::<Result<Vec<_>>>()?;
-    let stowed_modules = snapshot
+    let mut stowed_modules = snapshot
         .stowed_modules
         .iter()
         .map(|stowed| {
@@ -210,14 +416,30 @@ fn restore_ship_modules(
             })
         })
         .collect::<Result<Vec<_>>>()?;
-    ModuleInventory::from_runtime_parts(
+    let old = old_rules.then(|| crate::revision::OldShip::new(class, &modules));
+    if old_rules {
+        modules
+            .iter_mut()
+            .chain(stowed_modules.iter_mut().map(|stowed| &mut stowed.module))
+            .for_each(crate::revision::clamp_module_hull);
+        ModuleInventory::retire_oversized_weapons(
+            class,
+            &mut modules,
+            &mut stowed_modules,
+            &mut hardpoints,
+        );
+    }
+    let inventory = ModuleInventory::from_runtime_parts(
         class,
         modules,
         stowed_modules,
         hardpoints,
         snapshot.next_instance_id,
     )
-    .map_err(|error| PersistenceError::InvalidState(format!("invalid restored modules: {error:?}")))
+    .map_err(|error| {
+        PersistenceError::InvalidState(format!("invalid restored modules: {error:?}"))
+    })?;
+    Ok((inventory, old))
 }
 
 fn restore_module_instance(
@@ -303,6 +525,10 @@ fn restore_ship_hardpoint(
         charge: snapshot.charge.get(),
         cooldown_remaining: snapshot.cooldown_remaining.get(),
         ammo: snapshot.ammo,
+        reload_progress: snapshot.progress.reload_progress.get(),
+        // Chosen again in the next step.
+        auto_target: None,
+        mining_buffer: snapshot.progress.mining_buffer.get(),
     })
 }
 
@@ -701,7 +927,10 @@ fn restore_resources(
     });
     world.insert_resource(snapshot.sector.config.restore());
     world.insert_resource(legacy_input.restore());
-    let sector_store = crate::inactive::restore_inactive_sectors(&snapshot.inactive_sectors)?;
+    let sector_store = crate::inactive::restore_inactive_sectors(
+        &snapshot.inactive_sectors,
+        crate::revision::is_old(snapshot.rules_revision),
+    )?;
     for ast in &snapshot.asteroids {
         let entity = navpoint_simulation::spawn_asteroid(
             world,

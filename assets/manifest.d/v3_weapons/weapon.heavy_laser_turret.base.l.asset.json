@@ -1,0 +1,163 @@
+{
+  "asset_id": "weapon.heavy_laser_turret.base.l",
+  "category": "weapon",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_weapons.py",
+  "source": {
+    "path": "assets/blender/weapons/weapon.heavy_laser_turret.base.l.blend",
+    "sha256": "4e1281b43f6027f899969bc024c32addf708ca78b3a30527bebc876f06eef013"
+  },
+  "simulation_refs": [
+    "crates/game/src/station_turrets.rs"
+  ],
+  "family": "heavy_laser_turret",
+  "variant": "base",
+  "size": "l",
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 792,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.75,
+          -0.0,
+          -3.86
+        ],
+        "max": [
+          1.75,
+          3.8203,
+          1.75
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 386,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.75,
+          -0.0,
+          -3.89
+        ],
+        "max": [
+          1.75,
+          3.8203,
+          1.75
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 134,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -1.59,
+          0.0,
+          -3.86
+        ],
+        "max": [
+          1.59,
+          3.8203,
+          1.575
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser_turret.base.l.lod0.glb",
+      "bytes": 115332,
+      "sha256": "dd87dc6472cb403df8e2e61a1448928448f53872b81f9743a3b3c45c6116469a"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser_turret.base.l.lod1.glb",
+      "bytes": 60360,
+      "sha256": "15b7c0384f2ba43f859e03b1158a4aebc8925afa40d0c01193656f5259e41225"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser_turret.base.l.lod2.glb",
+      "bytes": 26164,
+      "sha256": "de3fdd2a03a886097d62b60cafd768f12402858435474f87bba3c4d24b367ff3"
+    },
+    {
+      "path": "assets/runtime/weapons/weapon.heavy_laser_turret.base.l_collision.glb",
+      "bytes": 1548,
+      "sha256": "bfa7a0a6b1ad5defeccd73d6b479adae76d2831cd5b37caedfa4048e0d601876"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/weapons/weapon.heavy_laser_turret.l.png",
+      "sha256": "b557e4e87f4cef1fc216c2f228cb438824ded6af3284d289be577b72db26458e",
+      "column": 0
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  },
+  "mount": "turret",
+  "pivots": [
+    {
+      "name": "Mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIVOT_YAW",
+      "position": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "axis": "+Y",
+      "limits_rad": [
+        -3.1416,
+        3.1416
+      ],
+      "rest": 0.0
+    },
+    {
+      "name": "PIVOT_PITCH",
+      "position": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "axis": "+X",
+      "limits_rad": [
+        0.0,
+        1.0
+      ],
+      "rest": 0.0
+    }
+  ],
+  "muzzles": [
+    {
+      "name": "MUZZLE_weapon.heavy_laser_turret.base.l_0",
+      "position": [
+        0.0,
+        2.5,
+        -3.85
+      ],
+      "direction": "-Z"
+    }
+  ]
+}

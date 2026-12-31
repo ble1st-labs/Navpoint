@@ -1,0 +1,121 @@
+{
+  "asset_id": "ship.concept.28.sturmgeleit",
+  "category": "ship",
+  "status": "graybox",
+  "design": "v3",
+  "generator": "scripts/blender/v3/build_ships.py",
+  "source": {
+    "path": "assets/blender/fleet_v3/ship.concept.28.sturmgeleit.blend",
+    "sha256": "c8d5e47cd19e28551d01321d52beea32a7712a6d120b90455e48a598365c8360"
+  },
+  "simulation_refs": [],
+  "license": {
+    "status": "project_internal_original_procedural",
+    "third_party_assets": []
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 8600,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -40.36000061035156,
+          -18.200000762939453,
+          -122.23999786376953
+        ],
+        "max": [
+          40.36000061035156,
+          25.227996826171875,
+          119.10000610351562
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles": 6748,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull",
+        "NP3_Window"
+      ],
+      "bounds": {
+        "min": [
+          -40.25,
+          -18.200000762939453,
+          -122.23999786376953
+        ],
+        "max": [
+          40.25,
+          22.600000381469727,
+          119.10000610351562
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 2416,
+      "materials": [
+        "NP3_Engine",
+        "NP3_Hull"
+      ],
+      "bounds": {
+        "min": [
+          -40.25,
+          -18.200000762939453,
+          -122.23999786376953
+        ],
+        "max": [
+          40.25,
+          22.600000381469727,
+          119.10000610351562
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.28.sturmgeleit.lod0.glb",
+      "bytes": 1138352,
+      "sha256": "4e6c0b8d74854dd597c3cc5357e4a215ef13629e704fba9e5d1b35c4d8e1a10b"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.28.sturmgeleit.lod1.glb",
+      "bytes": 894820,
+      "sha256": "9902f963e5311abfc65b8ba5b341f3c0c264446208599d67e0e511c6b7cba6f1"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.28.sturmgeleit.lod2.glb",
+      "bytes": 335444,
+      "sha256": "3cb19273dc5977a998028c67d6096140634c67dea1b144923529c79a005e1646"
+    },
+    {
+      "path": "assets/runtime/fleet_v3/ship.concept.28.sturmgeleit_collision.glb",
+      "bytes": 13784,
+      "sha256": "1a7db6e86692a21b97f32d8784877787f037359adcae99b9b23f2d9ca1b3e231"
+    }
+  ],
+  "previews": [
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.28.sturmgeleit.chase.png",
+      "sha256": "d271f48bab17d3ec05c400820470d47686bbd159d7c49756e840ae12e62913d2"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.28.sturmgeleit.side.png",
+      "sha256": "649e97381876a1e9447ddfe0b1c3b06f40abcd8765f7cee7c229f072b2d5f2f9"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.28.sturmgeleit.three_quarter.png",
+      "sha256": "5f0f0d7552377e1687a4b4bfe4007fa7e61218612424bea6180d242c992585fa"
+    },
+    {
+      "path": "assets/previews/fleet_v3/ship.concept.28.sturmgeleit.top.png",
+      "sha256": "316d4a8b95d544e5a63e07b7604bf36dfd22aafa7ddf77144578f4bd5ebb8119"
+    }
+  ],
+  "verification": {
+    "viewer": "not_checked",
+    "device": "not_checked"
+  }
+}

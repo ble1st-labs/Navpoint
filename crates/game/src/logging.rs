@@ -604,6 +604,33 @@ pub(crate) fn log_simulation_state(
 fn drain_command_results(results: &mut CommandResults, feedback: &mut CommandFeedback) {
     for result in results.items.drain(..) {
         let command = result.command;
+        // Building, changing ships and orders speak for themselves.
+        if let Some(line) = crate::build_panel::message(&command, &result.result)
+            .or_else(|| crate::order_panel::message(&command, &result.result))
+        {
+            match line {
+                Ok(line) => {
+                    feedback.last_error = None;
+                    feedback.last_result = Some(line);
+                    bevy::log::info!(
+                        target: "navpoint::commands",
+                        command = ?command,
+                        "Command succeeded"
+                    );
+                }
+                Err(line) => {
+                    feedback.last_error = Some(line.clone());
+                    feedback.last_result = Some(line);
+                    bevy::log::error!(
+                        target: "navpoint::commands",
+                        command = ?command,
+                        error = ?result.result,
+                        "Command failed"
+                    );
+                }
+            }
+            continue;
+        }
         match result.result {
             Ok(success) => {
                 feedback.last_error = None;
@@ -644,6 +671,20 @@ fn log_combat_event(event: CombatEvent) {
                 "Weapon fired"
             );
         }
+        CombatEvent::ShotMissed {
+            owner,
+            target,
+            weapon,
+            ..
+        } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?owner,
+                ?target,
+                weapon_id = weapon.id,
+                "Shot missed"
+            );
+        }
         CombatEvent::ShieldDamaged {
             target,
             requested_damage,
@@ -659,6 +700,14 @@ fn log_combat_event(event: CombatEvent) {
                 shield_remaining,
                 collapsed,
                 "Shield damaged"
+            );
+        }
+        CombatEvent::StationHostile { station, ship } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?station,
+                ?ship,
+                "Station turns hostile"
             );
         }
         CombatEvent::HullDamaged {
@@ -743,6 +792,64 @@ fn log_combat_event(event: CombatEvent) {
                 "Production output delivered"
             );
         }
+        CombatEvent::MineLaid { owner, weapon, .. } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?owner,
+                weapon_id = weapon.id,
+                "Mine laid"
+            );
+        }
+        CombatEvent::ProjectileImpact {
+            weapon,
+            owner,
+            target,
+            ..
+        } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?owner,
+                ?target,
+                weapon_id = weapon.id,
+                "Projectile impact"
+            );
+        }
+        CombatEvent::ProjectileIntercepted { weapon, by, .. } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?by,
+                weapon_id = weapon.id,
+                "Projectile intercepted"
+            );
+        }
+        CombatEvent::ProjectileDecoyed { weapon, .. } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                weapon_id = weapon.id,
+                "Projectile drawn off by a decoy"
+            );
+        }
+        CombatEvent::PointDefenseFired { owner, weapon, .. } => {
+            bevy::log::debug!(
+                target: "navpoint::combat",
+                ?owner,
+                weapon_id = weapon.id,
+                "Point defense fired"
+            );
+        }
+        CombatEvent::EffectApplied {
+            target,
+            effect,
+            seconds,
+        } => {
+            bevy::log::info!(
+                target: "navpoint::combat",
+                ?target,
+                ?effect,
+                seconds,
+                "Weapon effect started"
+            );
+        }
     }
 }
 
@@ -754,13 +861,30 @@ pub(crate) fn drain_m2_events(
     mut feedback: ResMut<CommandFeedback>,
     mut beams: Option<ResMut<crate::combat_beams::PendingWeaponBeams>>,
     mut shield_hits: Option<ResMut<crate::shield_view::PendingShieldHits>>,
+    mut ordnance: Option<ResMut<crate::ordnance::PendingOrdnanceEvents>>,
 ) {
     drain_command_results(&mut results, &mut feedback);
     for event in events.items.drain(..) {
         if let CombatEvent::WeaponFired { shot } = &event
+            && crate::combat_beams::draws_pulse(shot.weapon)
             && let Some(queue) = beams.as_deref_mut()
         {
-            queue.shots.push(*shot);
+            queue.shots.push((*shot, None));
+        }
+        if let CombatEvent::ShotMissed {
+            owner,
+            hardpoint_index,
+            end,
+            ..
+        } = &event
+            && let Some(queue) = beams.as_deref_mut()
+        {
+            queue.miss(*owner, *hardpoint_index, *end);
+        }
+        if let Some(queue) = ordnance.as_deref_mut()
+            && crate::ordnance::has_visual(&event)
+        {
+            queue.0.push(event.clone());
         }
         if let CombatEvent::ShieldDamaged {
             target, collapsed, ..

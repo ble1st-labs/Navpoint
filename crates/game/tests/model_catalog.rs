@@ -1,7 +1,7 @@
 use bevy::{ecs::resource::IsResource, prelude::*};
 use navpoint::model_catalog::{
-    CatalogGeometryPart, CatalogGeometryRole, CatalogHardpoint, CatalogModelRoot, CatalogMuzzle,
-    CatalogWeaponMount, DOCUMENTED_CONCEPT_CLASS_COUNT, DOCUMENTED_CONCEPT_SHIP_COUNT,
+    CatalogHardpoint, CatalogModelRoot, CatalogMuzzle, CatalogWeaponMount,
+    DOCUMENTED_CONCEPT_CLASS_COUNT, DOCUMENTED_CONCEPT_SHIP_COUNT,
     DOCUMENTED_WEAPON_FAMILY_SIZE_COUNT, GeometryParameters, HardpointCounts, HardpointKind,
     HardpointTransformSource, ModelCatalogError, ModelCategory, ModelStatus, ShipRole,
     WeaponFamily, WeaponHousing, WeaponSize, catalog_entries, catalog_entry, despawn_catalog_model,
@@ -55,7 +55,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         5,
         "jaeger",
         "Jäger",
-        HardpointCounts::ftmu(2, 0, 0, 0),
+        HardpointCounts::ftmu(2, 0, 0, 1),
     ),
     (
         "ship.concept.06.spaehpfeil",
@@ -183,7 +183,7 @@ const EXPECTED_CONCEPT_SHIPS: &[(&str, &str, u8, &str, &str, HardpointCounts)] =
         21,
         "kanonenboot",
         "Kanonenboot",
-        HardpointCounts::ftmu(4, 1, 2, 0),
+        HardpointCounts::ftmu(4, 1, 2, 1),
     ),
     (
         "ship.concept.22.salve",
@@ -329,38 +329,12 @@ fn entities_with<T: Component>(world: &World, entities: &[Entity]) -> Vec<Entity
         .collect()
 }
 
-fn geometry_roles(world: &World, entities: &[Entity]) -> Vec<CatalogGeometryRole> {
-    entities
-        .iter()
-        .filter_map(|entity| world.get::<CatalogGeometryPart>(*entity))
-        .map(|part| part.role)
-        .collect()
-}
-
-fn assert_real_low_poly_meshes(world: &World, entities: &[Entity], entry_id: &str) {
-    let meshes = world.resource::<Assets<Mesh>>();
-    let mut mesh_count = 0;
-    for entity in entities {
-        let Some(mesh) = world.get::<Mesh3d>(*entity) else {
-            continue;
-        };
-        let asset = meshes
-            .get(&mesh.0)
-            .unwrap_or_else(|| panic!("missing mesh asset for {} on {entity}", entry_id));
-        let vertices = asset.count_vertices();
-        assert!(
-            (3..=128).contains(&vertices),
-            "{} has non-low-poly/empty mesh with {vertices} vertices",
-            entry_id
-        );
-        assert!(
-            asset.indices().is_some_and(|indices| !indices.is_empty()),
-            "{} has a mesh without indices",
-            entry_id
-        );
-        mesh_count += 1;
-    }
-    assert!(mesh_count > 0, "{} spawned no real meshes", entry_id);
+/// The catalog builds frames only, never meshes.
+fn assert_no_meshes(world: &World, entities: &[Entity], entry_id: &str) {
+    assert!(
+        entities_with::<Mesh3d>(world, entities).is_empty(),
+        "{entry_id} spawned code-built meshes"
+    );
 }
 
 fn expected_weapon_mount(family: WeaponFamily) -> HardpointKind {
@@ -518,7 +492,7 @@ fn m2_ship_entries_reference_exact_simulation_hardpoints() {
             "ship.m2.hauler",
             "HAULER_HARDPOINTS",
             HAULER_HARDPOINTS,
-            HardpointCounts::ftmu(0, 3, 0, 0),
+            HardpointCounts::ftmu(2, 4, 0, 0),
             ShipRole::M2Hauler,
         ),
     ];
@@ -845,7 +819,7 @@ fn canonical_ids_aliases_hardpoint_ids_and_entry_invariants_are_unique() {
 }
 
 #[test]
-fn every_entry_spawns_real_geometry_and_ships_have_only_visible_hardpoint_markers() {
+fn every_entry_spawns_its_frames_without_code_built_meshes() {
     let mut world = World::new();
     for entry in catalog_entries() {
         let root = spawn_catalog_model(&mut world, entry.id, Transform::default())
@@ -855,26 +829,10 @@ fn every_entry_spawns_real_geometry_and_ships_have_only_visible_hardpoint_marker
             entry
         ));
         let entities = descendants(&world, root);
-        assert_real_low_poly_meshes(&world, &entities, entry.id);
-        let roles = geometry_roles(&world, &entities);
+        assert_no_meshes(&world, &entities, entry.id);
 
         match entry.category {
             ModelCategory::Ship => {
-                assert!(
-                    roles.contains(&CatalogGeometryRole::ShipHull),
-                    "{}",
-                    entry.id
-                );
-                assert!(
-                    !roles.contains(&CatalogGeometryRole::WeaponBody),
-                    "{}",
-                    entry.id
-                );
-                assert!(
-                    !roles.contains(&CatalogGeometryRole::WeaponDetail),
-                    "{}",
-                    entry.id
-                );
                 assert!(entities_with::<CatalogWeaponMount>(&world, &entities).is_empty());
                 assert!(entities_with::<CatalogMuzzle>(&world, &entities).is_empty());
                 let spawned_hardpoints = entities_with::<CatalogHardpoint>(&world, &entities);
@@ -900,29 +858,13 @@ fn every_entry_spawns_real_geometry_and_ships_have_only_visible_hardpoint_marker
                     assert_eq!(transform.translation, expected.local_position);
                     let direction = transform.rotation * Vec3::NEG_Z;
                     assert!(direction.distance(expected.local_direction.normalize()) < 1e-5);
-                    let marker = hardpoint.marker;
-                    assert!(entities.contains(&marker));
-                    assert_eq!(
-                        world.get::<ChildOf>(marker).unwrap().parent(),
-                        hardpoint_entity
-                    );
-                    assert_eq!(world.get::<Visibility>(marker), Some(&Visibility::Visible));
-                    assert!(world.get::<Mesh3d>(marker).is_some());
-                    assert_eq!(
-                        world.get::<CatalogGeometryPart>(marker).unwrap().role,
-                        CatalogGeometryRole::HardpointMarker
-                    );
                 }
             }
             ModelCategory::Weapon => {
-                assert!(
-                    roles.contains(&CatalogGeometryRole::WeaponBody),
-                    "{}",
-                    entry.id
+                assert_eq!(
+                    entities_with::<CatalogWeaponMount>(&world, &entities).len(),
+                    1
                 );
-                assert!(!roles.contains(&CatalogGeometryRole::ShipHull));
-                assert!(!roles.contains(&CatalogGeometryRole::ShipDetail));
-                assert!(!roles.contains(&CatalogGeometryRole::HardpointMarker));
                 assert!(entities_with::<CatalogHardpoint>(&world, &entities).is_empty());
             }
         }
@@ -971,13 +913,9 @@ fn spawned_m2_hardpoint_transforms_match_simulation_and_ignore_default_weapons()
             let transform = world.get::<Transform>(hardpoint_entity).unwrap();
             assert_eq!(transform.translation, definition.local_position);
             assert!((transform.rotation * Vec3::NEG_Z).distance(definition.local_direction) < 1e-6);
-            assert_eq!(
-                world.get::<Visibility>(hardpoint.marker),
-                Some(&Visibility::Visible)
-            );
         }
-        assert!(!geometry_roles(&world, &entities).contains(&CatalogGeometryRole::WeaponBody));
-        assert!(!geometry_roles(&world, &entities).contains(&CatalogGeometryRole::WeaponDetail));
+        assert!(entities_with::<CatalogWeaponMount>(&world, &entities).is_empty());
+        assert_no_meshes(&world, &entities, id);
         despawn_catalog_model(&mut world, root).unwrap();
     }
 }
