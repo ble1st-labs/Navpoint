@@ -1,6 +1,6 @@
 # Schiffsmodelle: die v3-Schiffe
 
-- **Status:** Als v3-Graybox gebaut (`scripts/blender/v3/ships/`, Modelle unter `assets/runtime/fleet_v3/`) und im Modellviewer zu sehen. Waffen, Rollen und Funktionen bleiben Designvorschlag ohne Regeln in der Simulation. Lotse, Dachs, Holk und Amboss wurden früher gebaut; hier stehen nur ihre Drohnen, U-Plätze, Werfer und das Fahrwerk des Lotsen.
+- **Status:** Als v3-Graybox gebaut (`scripts/blender/v3/ships/`, Modelle unter `assets/runtime/fleet_v3/`) und im Modellviewer zu sehen. Waffen, Rollen und Funktionen sind Designvorschlag, **sofern sie nicht ausdrücklich als implementiert bezeichnet sind**. Zu den implementierten Ausnahmen gehören Simulationsklassen, der Polier als Erbauer und Weltinstallation sowie die Gas-Scoops; Code, Tests und `STATUS.md` sind dafür maßgeblich. Lotse, Dachs, Holk und Amboss wurden früher gebaut; hier stehen nur ihre Drohnen, U-Plätze, Werfer und das Fahrwerk des Lotsen.
 - **Grundlage:** Schiffsliste `design.md` §3.1, Längen aus [Schiffskonzepte](ship-concepts.md), Bewaffnung aus [universelle Loadouts](universal-loadouts.md), Docks und Türme wie im [Stationsdesign](station-design.md).
 
 ## Regeln
@@ -123,7 +123,7 @@ Die Simulation führt die U-Plätze aller Schiffe (`SHIP_FITS`). Der Modellkatal
 
 ## Bauschiff Polier
 
-`ship.concept.39.polier`, Modul `ships/polier.py`, Klasse XL, `260 u`, Akzent Baugelb `#D9A521`. Er baut Stationen, Plattformen und Satelliten. Er hat eine Simulationsklasse und Zeilen in den Layouttabellen, der Modellviewer zeigt ihn; einen Katalog- oder Showroom-Eintrag hat er wie die Schiffe 31–38 nicht. Als Erbauer (`DockKind::Polier`) folgt er dem [Stationsdesign](station-design.md) §11.7; aufgestellt ist er noch in keinem Sektor.
+`ship.concept.39.polier`, Modul `ships/polier.py`, Klasse XL, `260 u`, Akzent Baugelb `#D9A521`. Er baut Stationen, Plattformen und Satelliten. Er hat eine Simulationsklasse und Zeilen in den Layouttabellen; der Modellviewer zeigt ihn als **Modell 29** ohne zusätzlichen Katalogeintrag. Als Erbauer (`DockKind::Polier`) folgt er dem [Stationsdesign](station-design.md) §11.7. Ein fester Welt-Polier steht im **BLUE**-Sektor bei `(250, 0, -150)`. Im Viewer baut er auf Knopf oder **B** eine `DockKind::Guard`-Wachstation. Die Bauanimation dauert nach erfolgreichem Laden 20 Sekunden, zuzüglich Lade-/Settling-Phase mit eigenem 30-Sekunden-Timeout, und erzeugt weder Materialverbrauch noch Persistenz.
 
 ```text
           ╔═╗              ╔═╗
@@ -136,14 +136,14 @@ Die Simulation führt die U-Plätze aller Schiffe (`SHIP_FITS`). Der Modellkatal
 - **Form:** Gegabelter spitzer Bug aus zwei Auslegern um den offenen Bauschlitz (`26 u` breit, rund `98 u` tief), darüber zwei nach achtern geneigte Portalkräne mit Laufkatze und zwei Greifarmen. Dahinter ein langer flacher Rumpf mit Trägerstapeln an Deck, Ladeluken, kleiner Brücke achtern, zwei Heckflossen und sechs Triebwerken in einer Reihe.
 - **Werte (Vorgabe):** Hülle `3000`, Schild `3000` (Regen `80`), Tempo `130`, Drehen `0,5`, Rumpfladeraum `1600`, Reaktoren `3 × 7` ([Fixwerte](ship-stats.md)).
 - **Container:** 8 × 100 in den Flanken, `(±25,2, −5,2, z)` mit `z = −4, 22,5, 49, 75,5`.
-- **Baudrohnen:** 16 in vier Buchten zu je vier Klappen: innen an den Auslegern zum Schlitz `(±13, −2, z)` mit `z = −88, −77,5, −67, −56,5`; außen über den Containern `(±29, 4,6, z)` mit `z = 30, 40,5, 51, 61,5`.
+- **Drohnenplätze:** Insgesamt **18**: 16 kleine `Mend`-Drohnen in vier Buchten zu je vier Klappen, innen an den Auslegern `(±13, −2, z)` mit `z = −88, −77,5, −67, −56,5` und außen über den Containern `(±29, 4,6, z)` mit `z = 30, 40,5, 51, 61,5`; dazu **2 große `Carry`-Baudrohnen** bei `(±6,9, −2, −32)`. Das Baudock verwendet für einen Stationsbau **5 davon: 3 kleine + 2 große**.
 - **Punktverteidigung (2 Sockel):** `(0, 9, −11)` und `(0, 9, 106)`.
 - **Luftschleusen (3 je Flanke):** `(±29, −2, z)` mit `z = −26, 94, 107`.
 - **Traktorprojektoren:** 20, davon 5 in den Bauschlitz.
 - **Rettung:** 6 große Kapseln an Deck, `(±22, 7,65, z)` mit `z = 72, 85, 98`.
 - **U-Plätze:** 6, `(±22, 9, z)` mit `z = −6, 8, 22`. **Täuschkörperwerfer:** 4, `(±29, −1, −66)` und `(±29, −1, 100,5)`.
 - **Kein Fahrwerk, keine Schiffsbucht.**
-- **Maße des Modells:** Breite `61,6`, Höhe `36,5` (mit Kränen), Länge `260`; LOD0/1/2 `10806 / 5638 / 2024` Dreiecke (Budget XL).
+- **Maße des Modells:** Breite `61,6`, Höhe `36,5` (mit Kränen), Länge `260`; LOD0/1/2 `11118 / 5758 / 2024` Dreiecke (Budget XL).
 
 ## Generalisten
 
@@ -241,7 +241,7 @@ Die Simulation führt die U-Plätze aller Schiffe (`SHIP_FITS`). Der Modellkatal
 
 ## Gas
 
-Gas, Gaswolken und das Sammeln gibt es im Spiel noch nicht; beide Schiffe sind Modelle mit Werten und freiem U-Platz.
+Gaswolken und das Sammeln sind in der Simulation implementiert: **Pelikan** und **Libelle** haben feste Scoops und liefern Gas an Terminals. Die übrige Darstellung, Bedienung und Geräteabnahme ist separat zu prüfen; ein freier U-Platz allein aktiviert keinen Scoop.
 
 ### Pelikan (`ship.concept.12.gassammler`)
 

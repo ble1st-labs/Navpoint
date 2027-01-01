@@ -5,7 +5,7 @@
 //! hinter der ganz geschlossenen Klappe.  Nur Darstellung, keine Regeln in der
 //! Simulation.
 
-use bevy::{asset::AssetServer, gltf::GltfAssetLabel, prelude::*};
+use bevy::{asset::AssetServer, ecs::system::SystemParam, gltf::GltfAssetLabel, prelude::*};
 use navpoint_simulation::{BuildHatch, DockKind, EscapePodEjected};
 
 use crate::fleet_assets::FleetShipLodState;
@@ -255,20 +255,49 @@ pub(crate) fn is_deployed(world: &World, ship: Entity) -> Option<bool> {
     world.get::<DroneBays>(ship).map(|bays| bays.deployed)
 }
 
+#[derive(SystemParam)]
+pub(crate) struct DroneContext<'w> {
+    time: Res<'w, Time>,
+    server: Option<Res<'w, AssetServer>>,
+    station_builds: Option<Res<'w, crate::build_anim::StationBuildState>>,
+}
+
 pub(crate) fn animate_drones(
     mut commands: Commands,
-    time: Res<Time>,
-    server: Option<Res<AssetServer>>,
-    ships: Query<(&DroneBays, &Children), Without<EscapePodEjected>>,
+    context: DroneContext,
+    ships: Query<(Entity, &DroneBays, &Children), Without<EscapePodEjected>>,
     mut stations: Query<(&mut DroneStation, &Children)>,
     mut covers: Query<(&HatchCover, &mut Transform), Without<Drone>>,
     mut drones: Query<&mut Transform, (With<Drone>, Without<HatchCover>)>,
 ) {
-    for (bays, children) in &ships {
+    let DroneContext {
+        time,
+        server,
+        station_builds,
+    } = context;
+    for (ship, bays, children) in &ships {
         for &child in children {
             let Ok((mut station, parts)) = stations.get_mut(child) else {
                 continue;
             };
+            // A station preview owns these hatches and their drones. Suppress
+            // the ordinary deployment so that no second drone or cover driver
+            // fights the build time line.
+            if let Some(open) = station_builds
+                .as_ref()
+                .and_then(|builds| builds.cover_open(ship, station.hatch.at))
+            {
+                station.time = 0.0;
+                if let Some(drone) = station.drone.take() {
+                    commands.entity(drone).despawn();
+                }
+                for &part in parts {
+                    if let Ok((leaf, mut transform)) = covers.get_mut(part) {
+                        transform.set_if_neq(leaf_transform(&station.hatch, leaf.0, open));
+                    }
+                }
+                continue;
+            }
             let step = if bays.deployed { 1.0 } else { -1.0 } * time.delta_secs();
             station.time = (station.time + step).clamp(0.0, TOTAL_SECONDS);
             let (open, flight) = pose(station.time);

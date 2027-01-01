@@ -1,6 +1,6 @@
 # Navpoint
 
-Ein sektorbasierter 3D-Space-Sandbox-Prototyp in Rust mit Bevy. Der aktuelle Stand ist **M2: modulare Schiffe und Stationen mit direkter Massen-/Energiewirkung, Fracht, sichtbaren Hardpoints sowie fester und drehbarer Feuerlogik**. Der reale Game-Sektor startet jetzt mit dem **Scout** als Spielerschiff und enthält eine headless getestete Prototyp-Ejection für Rettungskapseln. Das M1-Flugverhalten bleibt als Regression erhalten; dies ist keine vollständige Neuimplementierung von Interstellar Pilot. Der Gerätetest der neuen Scout-/Ejection-Version steht noch aus.
+Ein sektorbasierter 3D-Space-Sandbox-Prototyp in Rust mit Bevy. Der aktuelle Stand umfasst **modulare Schiffe und Stationen mit direkter Massen-/Energiewirkung, sichtbaren Hardpoints, fester und drehbarer Feuerlogik, Fracht- und Flottenregeln, Stationswirtschaft sowie SQLite-Save/Load**. Der reale Game-Sektor startet mit dem **Holk** (`HAULER_SHIP_CLASS`). Das M1-Flugverhalten bleibt als Regression erhalten; dies ist keine vollständige Neuimplementierung von Interstellar Pilot. Für die jüngsten Änderungen steht ein Android-Gerätetest noch aus.
 
 ## Schnellstart
 
@@ -32,11 +32,11 @@ Steuerung über Touch-UI oder Hardware-Tastatur:
 
 Android verwendet `sensorLandscape`: Porträt ist gesperrt, die Drehung zwischen beiden Querformaten bleibt erlaubt.
 
-## Scout und Prototyp-Ejection
+## Kapsel-Ejection und -Bergung
 
 Mit **T** ein NPC auswählen und anschließend **X** oder den Touch-Button **EJECT X** drücken. Der Request wird erst im festen 60-Hz-Simulationsschritt verarbeitet. Bei Erfolg bleibt die bisherige NPC-Entität als inerte Sektor-Referenz erhalten: Hull wird null, Module und Hardpoints werden deaktiviert und alle bisherigen Simulationskommandos für dieses NPC einschließlich neuer Zielzuweisungen werden zentral abgelehnt. Spieler und andere Schiffe bleiben steuerbar.
 
-Die App blendet Rumpf und Hardpoints sofort aus; die Kapsel-GLBs bleiben sichtbar und driften mit 6 World Units/s nach `+Y`, begrenzt durch die Sektorgrenzen. Alle vorhandenen Schiffs- und Stationswaffen-Ziele auf das NPC werden im selben Simulationsschritt entfernt; die App leert zusätzlich ihre eigene Zielauswahl. Der Eingriff ist derzeit ein Debug-/Prototyp ohne Reichweiten-, Berechtigungs- oder Cooldown-Prüfung. Bergung, die vollständige Zustandsmaschine `attached → separating → free → recovered`, Save/Load des Kapselzustands und die Integration der Blender-GLB-Assets sind nicht implementiert; ein Geräte-Laufzeitnachweis steht noch aus.
+Die App blendet Rumpf und Hardpoints sofort aus; die Kapsel-GLBs bleiben sichtbar und driften mit 6 World Units/s nach `+Y`, begrenzt durch die Sektorgrenzen. Alle vorhandenen Schiffs- und Stationswaffen-Ziele auf das NPC werden im selben Simulationsschritt entfernt; die App leert zusätzlich ihre eigene Zielauswahl. Der Eingriff ist derzeit ein Debug-/Prototyp ohne Reichweiten-, Berechtigungs- oder Cooldown-Prüfung. Die Bergung mit dem Scout über **B**/Touch, die Mitnahme montierter Kapseln an Jumpgates und SQLite-Kapselzustände sind vorhanden. Offen bleiben die allgemeine Bergung, die vollständige Zustandsmaschine `attached → separating → free → recovered`, NPC-Kapseln über Sektorwechsel hinweg und ein aktueller Android-Gerätenachweis.
 
 ## Startmenü und Modellviewer
 
@@ -46,16 +46,19 @@ Beim Anwendungsstart öffnet jetzt zunächst das **Hauptmenü**, nicht sofort de
 
 - **< / > an den Bildschirmrändern:** vorheriges/nächstes Modell, jeweils mit Wrap am Katalogende
 - **<< / >> oder Bild auf/ab:** zur vorigen oder nächsten Gruppe (zum Beispiel je Waffenfamilie)
-- **Maus oder Touch ziehen:** Orbit um den fixierten Weltursprung
+- **Maus oder Touch ziehen:** Orbit um das ausgewählte Modell; beim Stationsbau um Polier und Wachstation gemeinsam
 - **Pinch, +/- Buttons oder Tastatur +/-:** Zoom
 - **WASD oder Pfeiltasten:** Orbit über die Tastatur
 - **HAUPTMENUE oder Esc:** zurück zum Hauptmenü
+- **X / G / B / T:** Drohnen, Fahrwerk, Bauanimation und Täuschkörper; kontextabhängige Touch-Knöpfe steuern zusätzlich Container, Kapseln, Schiffsbucht und Düsen
 
-Die kanonischen Katalognamen bleiben unverändert; nur die Viewer-Anzeige transliteriert nicht darstellbare Unicode-Zeichen der Standardschrift zu ASCII. Startmenü, Einstellungen und Viewer wurden auf dem Desktop visuell geprüft. Touch/Pinch ist implementiert, aber noch nicht auf einem Android-Gerät laufzeit-verifiziert.
+Der **Polier** ist **Modell 29** mit der Asset-ID `ship.concept.39.polier`. Sein Knopf **„Wachstation bauen“** oder **B** lässt ihn eine **`DockKind::Guard`-Wachstation** vor dem Bug bauen. Nach erfolgreichem Laden dauert die Bauanimation 20 Sekunden; Lade- und Settling-Phase kommen hinzu; fehlerhafte oder leere Assets werden währenddessen gemeldet, und nur ein hängender Ladevorgang läuft in den 30-Sekunden-Timeout. Die Animation verwendet drei kleine und zwei große Baudrohnen an den echten Klappen und verbraucht keine Materialien; sie erzeugt keinen Simulationsauftrag und keine Persistenz. Andere Schiffe behalten ihre bestehende Selbstbau-Animation.
+
+Die kanonischen Katalognamen bleiben unverändert; nur die Viewer-Anzeige transliteriert nicht darstellbare Unicode-Zeichen der Standardschrift zu ASCII. Startmenü, Einstellungen und die grundlegende Viewer-Navigation wurden in früheren Ständen auf dem Desktop visuell geprüft. Die neue Polier-Wachstationsdemo, ihre fünf Baudrohnen, die Knopflayouts bei 75–125 % und die übrigen Schiffsfunktionen sind noch nicht manuell abgenommen; der offene Umfang steht in `STATUS.md`. Touch/Pinch ist implementiert, aber noch nicht auf einem Android-Gerät laufzeit-verifiziert.
 
 ## Logging und Export
 
-`MENU` öffnet das modale Einstellungsfenster. **LOG EXPORTIEREN** schreibt die aktuell gespeicherten Ereignisse in eine `.log`-Datei mit Zeitstempel. Navpoint-eigene Ereignisse werden mit `TRACE` erfasst. Externe Ziele verwenden standardmäßig `INFO` sowie die spezifischen Ausnahmen aus Bevys `DEFAULT_FILTER`, damit wgpu/Naga nicht den Puffer und die Laufzeit dominieren. Die Konsole zeigt `INFO`, der Export enthält auch die erfassten detaillierteren Ereignisse. Der Ringpuffer ist auf 50.000 Einträge beziehungsweise 16 MiB begrenzt und weist verworfene Einträge im Exportkopf aus. Im Einstellungsfenster skaliert **UI GROESSE** Joystick, Gas/Bremse, Docking-Button sowie das M2-HUD und die Aktionsbuttons einschließlich Schrift und Abständen zur Laufzeit zwischen 75 % und 125 %; das Einstellungsfenster selbst und Bevys globales `UiScale` bleiben unverändert. MENU und FPS bleiben bis 100 % links/rechts und rücken bei größeren Controls in die freie obere Mitte. **FPS: AUS/AN** schaltet die Einblendung oben rechts um; unabhängig davon werden aktuelle FPS, geglättete FPS und Framezeit höchstens einmal pro Sekunde unter `navpoint::performance` protokolliert.
+`MENU` öffnet das modale Einstellungsfenster. **LOG EXPORTIEREN** schreibt die aktuell gespeicherten Ereignisse in eine `.log`-Datei mit Zeitstempel. Navpoint-eigene Ereignisse werden mit `TRACE` erfasst. Externe Ziele verwenden standardmäßig `INFO` sowie die spezifischen Ausnahmen aus Bevys `DEFAULT_FILTER`, damit wgpu/Naga nicht den Puffer und die Laufzeit dominieren. Die Konsole zeigt `INFO`, der Export enthält auch die erfassten detaillierteren Ereignisse. Der Ringpuffer ist auf 50.000 Einträge beziehungsweise 16 MiB begrenzt und weist verworfene Einträge im Exportkopf aus. Im Einstellungsfenster skaliert **UI GROESSE** Joystick, Gas/Bremse, Docking-Button sowie das M2-HUD, die Aktionsbuttons und den Modellviewer einschließlich Schrift und absoluter Abstände zur Laufzeit zwischen 75 % und 125 %; das Einstellungsfenster selbst und Bevys globales `UiScale` bleiben unverändert. MENU und FPS bleiben bis 100 % links/rechts und rücken bei größeren Controls in die freie obere Mitte. **FPS: AUS/AN** schaltet die Einblendung oben rechts um; unabhängig davon werden aktuelle FPS, geglättete FPS und Framezeit höchstens einmal pro Sekunde unter `navpoint::performance` protokolliert.
 
 Unter Android liegt der Export in `Android/data/dev.navpoint.prototype/files/logs`, auf Linux unter `$XDG_STATE_HOME/navpoint/logs` oder `~/.local/state/navpoint/logs`. `NAVPOINT_LOG_DIR` überschreibt das Verzeichnis für Tests und Diagnose.
 
@@ -67,9 +70,9 @@ UI-Größe und FPS-Anzeige werden 0,5 Sekunden nach der letzten Änderung sowie 
 
 ## SQLite-Persistenzfoundation
 
-`navpoint-persistence` besitzt reale lokale SQLite-Dateien für Content, Save-Slots und Infrastruktur sowie einen headless mit temporären Dateien geprüften M2-Save/Load-Roundtrip. Das Schema legt die 98 Fachtabellen des ER-Modells an; nur die ausdrücklich dokumentierten M2-Tabellen enthalten reale Daten, übrige Funktionen bleiben Foundation oder leer. PostgreSQL ist ausschließlich ein optionales, standardmäßig deaktiviertes Cargo-Feature; Server und Multiplayer sind nicht implementiert.
+`navpoint-persistence` besitzt reale lokale SQLite-Dateien für Content, Save-Slots und Infrastruktur sowie headless mit temporären Dateien geprüfte Save/Load-Roundtrips. Das Schema legt die 98 Fachtabellen des ER-Modells an; dazu kommen die in der Persistenzdokumentation aufgeführten Zusatztabellen für inzwischen integrierte Systeme. Nicht nachgewiesene Funktionen bleiben Foundation oder leer. PostgreSQL ist ausschließlich ein optionales, standardmäßig deaktiviertes Cargo-Feature; Server und Multiplayer sind nicht implementiert.
 
-Die Game-UI ist noch nicht mit Save/Load-Aufrufen verdrahtet und erhält keine SQL-Verbindung. Die Crate registriert kein Simulationssystem und schreibt nicht pro 60-Hz-Tick. Umsetzungsstand, Grenzen und Integrationsregeln stehen in [SQLite-Persistenzfoundation](docs/persistence.md).
+**F5 speichert und F9 lädt** über `game/src/save_load.rs`; die Game-Crate ist damit mit Save/Load und SQL verbunden. Die Persistenz-Crate registriert kein Simulationssystem und schreibt nicht pro 60-Hz-Tick. **Achtung:** Bei `PersistenceError::Migration` löscht der derzeitige F5-Pfad Content-, Save- und Infrastruktur-Datenbanken samt Sidecars, bevor er neu öffnet. Vor dem Speichern ist daher ein externes Backup nötig; eine datenerhaltende Migration ist offen. Umsetzungsstand, Grenzen und Integrationsregeln stehen in [SQLite-Persistenzfoundation](docs/persistence.md).
 
 ## Dokumentation
 

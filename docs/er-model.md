@@ -1,18 +1,18 @@
 # ER-Modell und Persistenzarchitektur für Navpoint
 
-- **Status:** Architektur- und Konzeptdokument für das erweiterbare Zielmodell. Der davon abweichend jetzt implementierte, ausdrücklich abgegrenzte SQLite-M2-Slice ist ausschließlich in [SQLite-Persistenzfoundation](persistence.md) nachgewiesen; alle übrigen Tabellen und Funktionen behalten ihren Konzeptstatus.
+- **Status:** Architektur- und Konzeptdokument für das erweiterbare Zielmodell. Die I-Bewertungen beziehen sich auf den unten genannten Snapshot; ausdrücklich markierte spätere Nachträge und der jeweils nachgewiesene Implementierungsumfang stehen in [SQLite-Persistenzfoundation](persistence.md). Nicht nachgewiesene Tabellen und Funktionen behalten ihren Konzeptstatus.
 - **Codebasis für die mit `I` markierten Werte:** `origin/main` `7ea99d5f29ff74a1e15bd24b5aa773d8729b7d13`.
 - **Zugehörige Dokumente:** [Architektur und Simulationsgrenze](architecture.md), [MVP und Meilensteine](../mvp.MD), [Schiffskonzepte](ship-concepts.md), [universelle Module, Waffen und Loadouts](universal-loadouts.md), [Handels- und Produktionskonzept](trade-concept.md), [Stationskatalog](station-catalog.md) und [Jumpgates](jumpgates.md).
 - **Rust- und Server-Empfehlung:** [Rust-, Server- und Multiplayer-Empfehlung](rust-server-recommendation.md).
 
-Die aktuellen Navpoint-Daten sind statische Rust-Definitionen und veränderliche Bevy-ECS-Komponenten. Vor der Persistenzfoundation gab es keine externe Spieledatenbank und kein Savegame-System. Der jetzt vorhandene Umfang ist ausschließlich der in [SQLite-Persistenzfoundation](persistence.md) aufgelistete M2-Slice; Game-Server, Multiplayer und eine Simulations-Zufallsquelle bleiben nicht implementiert. Eine Tabelle in diesem Dokument ist deshalb ohne den dortigen ausdrücklichen Implementierungsnachweis kein Nachweis für eine implementierte Funktion.
+Die mit `I` markierten Werte sind an den oben genannten Code-Snapshot `7ea99d5` gebunden und nicht pauschal auf den aktuellen Arbeitsbaum übertragbar. Dasselbe gilt für alle nicht ausdrücklich als später markierten Formulierungen mit „aktuell“ oder „derzeit“ in diesem Dokument. Navpoint-Daten sind statische Rust-Definitionen und veränderliche Bevy-ECS-Komponenten. Der jeweils nachgewiesene Persistenzumfang einschließlich späterer Zusatztabellen steht in [SQLite-Persistenzfoundation](persistence.md). Game-Server und Multiplayer bleiben nicht implementiert; kontrollierter Simulationszufall für Treffer und `NpcRandomNav` existiert inzwischen und ist in [Architektur](architecture.md) beschrieben. Eine Tabelle in diesem Dokument ist deshalb ohne ausdrücklichen Implementierungsnachweis kein Nachweis für eine implementierte Funktion.
 
 ## 1. Statusbegriffe und verbindliche Grenzen
 
 | Kürzel | Bedeutung |
 |---|---|
-| **I** | Im aktuellen Rust-/ECS-Code als Definition, Komponente, Ressource oder Regel vorhanden. Eine relationale Tabelle oder ein Save existiert dadurch nicht automatisch. |
-| **I-abgeleitet** | Aus implementierten Werten nach einer im Code vorhandenen Formel ableitbar. |
+| **I** | Im referenzierten Snapshot `7ea99d5` als Definition, Komponente, Ressource oder Regel vorhanden; spätere Änderungen nur durch einen ausdrücklichen Nachtrag. Eine relationale Tabelle oder ein Save existiert dadurch nicht automatisch. |
+| **I-abgeleitet** | Aus Werten des referenzierten Snapshots nach einer dort vorhandenen Formel ableitbar. |
 | **P-M3 bis P-M6** | In der Roadmap geplant, aber nicht implementiert. Konkrete Tabellen und Felder sind Modellvorschläge, sofern nicht anders markiert. |
 | **P-Ziel** | Ursprüngliches PostgreSQL-/Server-Zielbild. Die aktuelle Default-Entscheidung ist SQLite; PostgreSQL ist nur ein optionales, default-ausgeschaltetes Adapterfeature. Server und Multiplayer bleiben nicht implementiert. |
 | **K** | Nur Konzept oder Designdokument. Niemals als vorhandenes Feature darstellen. |
@@ -189,10 +189,10 @@ Die Statusangabe bezieht sich auf die fachlichen Daten und Regeln. Eine mit `I-W
 
 | Tabelle [DB] | Zweck und PK | Wichtige Attribute | FKs und Kardinalität | Status | Migration |
 |---|---|---|---|---|---|
-| `save_meta` [S] | Save-Identität; PK `save_id` | `world_id`, Schema-/Content-/Seed-Version, `content_package_id`, `content_hash`, Tick, Fixed Delta, Spielversion, Prüfsumme | 1:N Sektoren, Migrationen, RNG-Streams | **P-M6/P-Ziel**; aktuell kein Save | R3/R8; Settings-Version ist kein Save-Schema |
+| `save_meta` [S] | Save-Identität; PK `save_id` | `world_id`, Schema-/Content-/Seed-Version, `content_package_id`, `content_hash`, Tick, Fixed Delta, Spielversion, Prüfsumme | 1:N Sektoren, Migrationen, RNG-Streams | **P-M6/P-Ziel** im Snapshot; **später implementiert:** lokale SQLite-Saves mit F5/F9 | R3/R8; Settings-Version ist kein Save-Schema |
 | `schema_migrations` [S] | Save-Migrationen; PK `migration_id` | From/To-Schema und Content, Status, Tick, Transform-Hash, Fehler | N:1 Save; 1:N ID-Mappings | **P-M6/P-Ziel** | R3/R4 |
 | `legacy_id_mappings` [S] | Alte ECS-/Index-IDs auf Text-IDs; PK `(save_id, owner_id, legacy_kind, legacy_id)` | Neue stabile ID, Migrationsreferenz | N:1 Migration; Owner für lokal eindeutige IDs | **P-M6** | R1/R3/R7 |
-| `rng_streams` [S] | Benannter Zufallsstrom; PK `(world_id, shard_id, rng_stream_id)` | Algorithmusversion, State Words, Counter, Draw Count, Tick | N:1 Save/Welt | Aktuell nicht vorhanden; **P-M6/K** | R3/R7 |
+| `rng_streams` [S] | Benannter Zufallsstrom; PK `(world_id, shard_id, rng_stream_id)` | Algorithmusversion, State Words, Counter, Draw Count, Tick | N:1 Save/Welt | Im Snapshot nicht vorhanden; **später als `foundation_only` für Snapshot-Metadaten implementiert**, Trefferzufall zusätzlich in eigenen Tabellen; **P-M6/K** für das volle Ziel | R3/R7 |
 | `sectors` [S] | Sektor; PK `sector_id` | Halbachsen, Registry; später Text-ID/Save-FK, Policy und Gates | N:1 Save; 1:N Entities/Endpunkte; 1:1 aktuelle Policy | **I-Kern/P-M6/K** | R3/R5/R8 |
 | `entities` [S] | Räumlicher Supertype; PK `entity_id` | Position, Velocity, Heading, Activity, Artmarker; später stabile Text-ID/Sektor-FK | N:1 Sektor; 0..1 Ship/Station/Deposit/Gate-Endpunkt | **I-Kern/P-M6** | R3/R6/R8 |
 | `ships` [S] | Schiff und Kontrolle; PK `ship_id = entity_id` | Klasse, Fraktion; Ziel: `is_player_controlled`, `is_sector_player`, `control_mode`, NPC/Presence | 1:1 Entity; N:1 Klasse/Fraktion; N:M Flotten | **I-Kern/P-M4/M6** | R3/R6/R7; Unique-Sektor-Spieler |
@@ -410,7 +410,7 @@ Reichweiten- und Winkelgrenzen sind einschließlich und verwenden den vollen 3D-
 | Scout | 0 `scout_engine`; 1 `scout_generator`; 2 `scout_capacitor`; 3 `scout_cargo` | HP0 `scout_fixed_pulse_module=false` | HP1 |
 | Hauler | 0 `hauler_engine`; 1 `hauler_generator`; 2 `hauler_capacitor`; 3 `hauler_cargo` | keine | HP0 sowie interne Repair-/Production-Bays 4/5 |
 
-| Wert | Aktueller Stand |
+| Wert | Stand im Snapshot `7ea99d5` |
 |---|---|
 | Rezept-ID | `alloy_from_ore` |
 | Input | 2 `ore` |
@@ -445,7 +445,7 @@ Reichweiten- und Winkelgrenzen sind einschließlich und verwenden den vollen 3D-
 
 ### 6.8 Übrige Sektor- und Runtime-Defaults
 
-| Wert | Aktueller Stand |
+| Wert | Stand im Snapshot `7ea99d5` |
 |---|---|
 | Fixed Delta | `1/60 s` |
 | Sektor-Halbachsen | `(600,250,600)` |
@@ -459,6 +459,8 @@ Reichweiten- und Winkelgrenzen sind einschließlich und verwenden den vollen 3D-
 | Neues Schiff | Hull voll, Energie voll, Cargo leer, `mass_factor=1`, Propulsion Supply Ratio=1 |
 | Neue leere Hardpoint-Runtime | Rest-Aim, kein Ziel, Auto Acquire/Enable/Trigger=false, Charge/Cooldown/Ammo=0 |
 | Frisch installierte Waffe | Ammo = Waffenkapazität; Charge/Cooldown=0; Trigger=false; Enable folgt Modulaktivierung |
+
+**Späterer Nachtrag:** Die Tabelle beschreibt den Snapshot. Die App ersetzt die Runtime des Spielerschiffs in `screens::initialize_sector` inzwischen durch den **Holk**; das ist keine Änderung der hier dokumentierten Snapshot-Defaults.
 
 ## 7. Konzept-Seeds und offene Werte
 
@@ -528,7 +530,7 @@ Für neue Ressourcen, universelle Module und Waffen, Mining, Depot-Kapazitäten,
 
 ### 8.1 Schiffskontrolle
 
-| Feld | Aktueller Code | Zielbedeutung |
+| Feld | Code im Snapshot `7ea99d5` | Zielbedeutung / ausdrücklicher späterer Nachtrag |
 |---|---|---|
 | `is_sector_player` | Genau ein `TestSector.player`; die Legacy-`ControlInput`-Ressource wirkt nur auf dieses Schiff. Ein gleichnamiges persistentes Feld existiert nicht. | **P-M4/M6:** pro Sektor genau ein als Sektor-Spieler markiertes Schiff; Unique-Constraint auf `(world_id, shard_id, sector_id)` mit Filter `is_sector_player=true`. |
 | `is_player_controlled` | Kein äquivalentes persistentes Feld. `PlayerShip` ist kein sicherer Ersatz für direkte menschliche Kontrolle. | **P-M4:** direkte menschliche Kontrolle; beim Flottenkommando kann sie false sein, während Orders weiterlaufen. |
@@ -536,7 +538,7 @@ Für neue Ressourcen, universelle Module und Waffen, Mining, Depot-Kapazitäten,
 
 Direkte Kontrolle verlangt einen Controller und einen Direct-Modus. Der Wechsel des Sektor-Spielerschiffs ändert Markierungen und Kontrolle atomar; Schiffszustand und persistente Orders bleiben erhalten.
 
-### 8.2 Aktuell implementierte Cargo-/Produktionsbuchungen
+### 8.2 Cargo-/Produktionsbuchungen im Snapshot `7ea99d5`
 
 1. Cargo-Transfers erfordern korrektes Docking an genau der Zielstation und ausreichende Permissions.
 2. Bestand, Volumen, Masse, Kapazitäten und Vorzeichen werden vor der ersten Mutation auf beiden Seiten geprüft.
@@ -596,13 +598,13 @@ Ein künftiger Save wird an einer vollständigen Fixed-Tick-Grenze erstellt und 
 
 Masse, Kapazitäten und andere Ableitungen werden nach dem Laden neu berechnet und gegen optional gespeicherte Prüfwerte validiert. Aktuelle `f32`-Werte müssen entweder bit-erhaltend serialisiert oder durch eine ausdrücklich versionierte Fixed-Point-Migration ersetzt werden. Eine plattformübergreifende Bit-Identität wird nicht zugesagt.
 
-| Aspekt | Aktuell | Ziel |
+| Aspekt | Snapshot `7ea99d5` | Ziel / ausdrücklicher späterer Nachtrag |
 |---|---|---|
 | Ordnung | `VecDeque`; FIFO innerhalb der ausdrücklichen Pre-/Post-Station-Phasen | `(enqueued_tick, queue_sequence)` und Phase persistieren |
 | Ergebnisse | `CommandResults`; Sequenz zur Wiederherstellung der ursprünglichen Ergebnisreihenfolge eines Batches | Dauerhafte `command_id`, Ergebnis und Drain Offset speichern |
 | Idempotenz | Nicht vorhanden | Unique `(world_id, shard_id, issuer_id, idempotency_key)` plus Payload Hash |
 | Wirkung | Direkte ECS-Mutationen | Effekt-Ledger mit Unique `command_id`; Retry erzeugt keine zweite Buchung |
-| Determinismus | Stabile Vektoren/Sortierung, derzeit keine Zufallsquelle | Zusätzlich RNG-Streams und persistente Orders versionieren |
+| Determinismus | Stabile Vektoren/Sortierung, im Snapshot keine Zufallsquelle | **Später:** kontrollierter SplitMix64-Trefferzufall und `NpcRandomNav`; zusätzlich RNG-Streams und persistente Orders versionieren |
 
 ## 9. Migrationspfad lokale Save-DB → Server-World-DB
 

@@ -1,13 +1,13 @@
 # Handels- und Produktionskonzept für Navpoint
 
-- **Status:** Designvorlage. Handel ist nicht implementiert. **Umgesetzt:** Güter und Stationsrezepte als Daten (8.1) sowie Lager, Produktion, Rohstoffzufluss, Verbrauch und das Handelszentrum als Endknoten (8.2, Schritte 2 und 3). **Freigegeben, noch nicht umgesetzt:** Auftragsbrett, sichtbare Frachter und Anzeige (8.2, Schritte 4 bis 6). Credits, Preise und Kaufen sind **später**.
+- **Status:** Designvorlage mit teilweise umgesetztem Umfang. **Umgesetzt:** Güter und Stationsrezepte als Daten (8.1), Lager, Produktion, Rohstoffzufluss, Verbrauch und Handelszentrum als Endknoten (8.2, Schritte 2 und 3) sowie Auftragsbrett, sichtbare Frachter, Spieleranzeige und eigene Frachtaufträge (Schritte 4 bis 6). Credits, Preise sowie Kaufen und Verkaufen sind **später**. `ice`, `silicate` und `crystal_raw` haben derzeit noch einen festen quelllosen Zufluss; `ore` und `gas` fließen nur unter ihrer Nachbestellgrenze zu.
 - **Umfang:** Güterkatalog, Rezepte, Stationen, Versorgung, Aufträge und Frachter, Preise, Handel, Containerlieferung und Umsetzungsschritte.
 - **Rechnung:** [`scripts/trade_balance.py`](../scripts/trade_balance.py) enthält alle Werte als Daten, führt die Prüfungen aus und erzeugt die Tabellen zwischen den `gen`-Markierungen. Werte dort ändern, dann `python3 scripts/trade_balance.py --write-doc`; `--check-doc` meldet Abweichungen.
 - **Verbindliche Werkzeugentscheidung:** Mining-Laser zuerst, Bohrer später als kontaktbasiertes Spezialmodul und Gas über ein eigenes Scoop-System (Abschnitt 3.3).
 - **Ergänzende Dokumente:** [Stationskatalog mit 22 Rollen](station-catalog.md), [Stationsdesign](station-design.md), [Jumpgates](jumpgates.md), [Schiffskonzepte](ship-concepts.md), [universelle Loadouts](universal-loadouts.md), [Fixwerte der Schiffe](ship-stats.md), [Reaktoren](reactors.md).
 - **Zahlen:** Mengen, Preise, Zeiten und Nachfrage sind Balance-Hypothesen. Rechnerisch geprüft sind Quelle und Senke je Gut, Herstellbarkeit aus Rohstoffen, Margen, Arbitragefreiheit, Linienauslastung, Versorgungsverhältnisse und die Übereinstimmung mit Munitionswerten und Schiffsbaukosten im Code; im Spiel erprobt ist nichts.
 
-Der Entwurf beschreibt einen möglichen Wirtschaftsraum. Er ist keine Beschreibung des aktuellen Spiels und übernimmt keine Interstellar-Pilot-Mechaniken.
+Der Entwurf beschreibt einen möglichen Wirtschaftsraum. Soweit Abschnitte nicht ausdrücklich als umgesetzt markiert sind, ist er Zielbild und keine Beschreibung des aktuellen Spiels; er übernimmt keine Interstellar-Pilot-Mechaniken.
 
 ## 1. Ziel und Grundprinzipien
 
@@ -45,7 +45,7 @@ Alle Zeilen sind **angenommen, änderbar**.
 
 ## 2. Vorhandene Grundlage
 
-Im Code gibt es die Frachtgüter `ore` (2 Volumen / 4 Masse), `food` (1 / 1) und `alloy` (1,5 / 3), das Rezept `2 ore + 2 s + 16 E/s -> 1 alloy` mit Reservierung und Pending-Output, atomare Frachttransfers beim Andocken und NPC-Schürfer, die `ore` mit Mining-Strahlen abbauen und abliefern. Die 24 Munitionssorten stehen mit Paketgröße, Volumen, Masse und Preis als `AmmoDefinition` in `crates/simulation/src/weapons.rs` und in der Content-Datenbank; Schiffe füllen angedockt ihre Magazine aus `alloy` und `ore`. Die Baukosten der Schiffe stehen in `crates/simulation/src/build_costs.rs`, gebaut wird noch nichts. Güter und Stationsrezepte stehen als Daten in der Simulation und der Content-Datenbank (8.1); jedes Gut ist eine Frachtklasse, und die Stationen produzieren und verbrauchen nach 5.8 und 5.10 (8.2). Noch trägt nichts Waren zwischen den Stationen. Es gibt **keine** Credits und keine Preise für Käufe. Container lassen sich an den Frachtterminals abgeben, lagern, abholen, füllen und leeren; die Projektoren der Stationen ziehen sie ein ([Stationsdesign](station-design.md) §12.4). Alle Stationen dieses Konzepts sind als Modelle gebaut und im Spiel aufgestellt.
+Die ursprüngliche M2-Grundlage umfasste `ore`, `food` und `alloy`, das Legierungsrezept mit Reservierung und Pending-Output, atomare Frachttransfers beim Andocken und NPC-Schürfer. Inzwischen stehen 62 Güter und die Stationsrezepte als Daten in Simulation und Content-Datenbank (8.1); Stationen produzieren und verbrauchen nach 5.8 und 5.10 (8.2). Schürfer liefern `ore`, Gassammler `gas`; `ice`, `silicate` und `crystal_raw` behalten vorerst ihren festen quelllosen Zufluss. Die 24 Munitionssorten stehen als `AmmoDefinition` in Simulation und Content-Datenbank, Schiffe fertigen angedockt Munition aus `alloy` und `ore`. Schiffe und Stationen können über Bauaufträge mit Material und Bauzeit entstehen. Auftragsbrett und sichtbare Frachter transportieren Container zwischen Frachtterminals, auch eigene Spieleraufträge vom Annehmen bis zur Lieferung. Es gibt weiter **keine** Credits und keine Preise für Käufe. Container lassen sich an den Terminals abgeben, lagern, abholen, füllen und leeren; die Projektoren ziehen sie ein ([Stationsdesign](station-design.md) §12.4).
 
 ## 3. Güterkatalog
 
@@ -205,7 +205,7 @@ Eine Einheit ist ein Paket mit der genannten Menge. Alle Sorten liegen in `secur
 - Asteroiden und Wolken sind endlich; Neubelegung ist ein eigenes deterministisches Ereignis.
 - `Mining 1` (Utility) und `Mining Beam 1-F/T` (Waffe) bleiben getrennte Varianten. Primär ist der Mining Beam bzw. die Werkzeugfassung des Dachs, wie heute im Code (**angenommen, änderbar**).
 - `crystal_raw` liegt in wenigen Kristalladern und ist der knappe Rohstoff hinter Optik und Schmuck.
-- Vor der Umsetzung festzulegen: Beam-Dauer, Energiebedarf und Cargo-Aufnahme (Sammler-/Traktor-Modul oder direkte Strecke). Eine Wärme-/Coolant-Mechanik ist damit nicht freigegeben.
+- Pulsdauer, Energiebedarf, Ertrag und Cargo-Grenzen sind implementiert. Offen ist nur ihre Balance und Feinabstimmung, einschließlich Beam-Dauer und Cargo-Aufnahme. Eine Wärme-/Coolant-Mechanik ist damit nicht freigegeben.
 
 ### 3.4 Nachladen (später)
 
@@ -665,7 +665,7 @@ Eine Station braucht rund `1 000` Volumen Material, ein Horst rund `1 540`: zwei
 
 „Verbrauch“ ist der Verbrauch im Spiel (5.10). Güter, die im Spiel niemand laufend braucht (Panzerplatten, Rumpfsektionen), werden bis zum Ziel gefertigt und bleiben liegen, bis jemand baut. Der **Startbestand** jedes Postens liegt fest gestreut zwischen `1 h` und dem Ziel; so steht am Anfang keine Station, und die Aufträge entstehen nach und nach.
 
-**Rohstoffe.** Schürfer liefern Erz an die Raffinerie. Alles Übrige kommt als **fester Zufluss** direkt in den Bestand des Abnehmers, bis zu dessen Ziel; Erz nur, wenn weniger als `1 h` da ist. Das ersetzt vorerst Förderschiffe, Gas-Scoop und Börse (5.5) und widerspricht bewusst Prinzip 2. Menge im Spiel:
+**Rohstoffe.** Schürfer liefern Erz, die vorhandenen Gas-Scoops von Pelikan und Libelle liefern Gas. Erz und Gas erhalten zusätzlich nur unter ihrer Nachbestellgrenze von `1 h` einen **festen Zufluss**. `ice`, `silicate` und `crystal_raw` kommen vorerst ohne eigene Quelle bis zum Ziel des Abnehmers herein; dafür fehlen noch Förderschiffe und Börse (5.5). Diese festen Zuflüsse widersprechen bewusst Prinzip 2, ersetzen aber nicht das bereits implementierte Gas-Sammeln. Menge im Spiel:
 
 <!-- gen:inflow -->
 | ID | Rohstoff | an | je Stunde |
@@ -1001,7 +1001,7 @@ Nicht beauftragt.
 
 | Nr. | Inhalt (später) | Umsetzung | Nachweis durch Tests |
 |---|---|---|---|
-| 7 | Rohstoffförderung | `ice`, `silicate`, `crystal_raw` an Asteroiden, Gas-Scoop, Börse als Ziel der Schürfer; ersetzt den festen Zufluss | Depletion, Cargo-Grenzen, Nachschub deckt eine Referenzstunde |
+| 7 | Rohstoffförderung | `ice`, `silicate`, `crystal_raw` an Asteroiden und Börse als Ziel der Schürfer; ersetzt deren festen Zufluss. Der Gas-Scoop ist bereits implementiert und nicht Teil dieses offenen Restschritts | Depletion, Cargo-Grenzen, Nachschub deckt eine Referenzstunde |
 | 8 | Nachladen aus Paketen (3.4) | Eigenfertigung aus `alloy`/`ore` ersetzen, Täuschkörper ebenso | Paketverbrauch, leeres Lager, angebrochene Pakete |
 | 9 | Credits und Preisfunktion | 6.1 und 6.3 | Hin-und-Rück, geteilte Bestellung, leere Kasse, Atomarität, Obergrenze `2 M0` |
 | 10 | Kaufen und Verkaufen | Marktrollen 6.2, Zahlung je Lieferung 6.4 | Stundenlauf ohne Verhungern und ohne Geldwachstum |
@@ -1028,7 +1028,7 @@ Der Bau von Schiffen und Stationen arbeitet schon mit den Güter-IDs dieses Doku
 **Offen:**
 
 - Aufträge und Frachter (5.8 bis 5.10): Planetverbrauch, Frachterzahl und Zielbestände; ob der feste Zufluss auch für Erz bleibt; ob der Unterhalt, wenn er fehlt, die Produktion drosselt (vorerst nicht); Frachter zwischen Sektoren und ein zweites Handelszentrum in `AMBER`, das heute niemand beliefert.
-- Energiepriorität und Cargo-Aufnahme beim Schürfen, Beam-Dauer und Gas-Scoop.
+- Balance von Energiepriorität, Cargo-Aufnahme und Beam-Dauer beim Schürfen sowie Feinabstimmung des bereits vorhandenen Gas-Scoops; die technischen Grundfunktionen sind vorhanden.
 - `salvage` ist im Referenzsektor nicht eingerechnet: Wie viel die Gefechte als Wracks zurückbringen, ist nicht festgelegt.
 - Die Linien der Station sind zum großen Teil schwach ausgelastet (Module, Kühlmittel, Bio-Extrakt); das ist die Untergrenze von einer Linie je Gruppe.
 - Verkaufspreise für fertige Schiffe und Stationen.

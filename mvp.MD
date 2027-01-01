@@ -1,5 +1,7 @@
 # Navpoint MVP
 
+> **Historischer Planungsstand:** Meilenstein-Zielbild und damalige Statusangaben bleiben zur Nachverfolgung erhalten. Testzahlen, APK-Stände und die frühere Aussage zu externen Assets beschreiben nicht den aktuellen Runtime-Umfang. Verbindlich für den aktuellen Stand sind `AGENTS.md`, `README.md` und `STATUS.md`.
+
 ## Zielbild
 
 Navpoint wird ein sektorbasierter Space-Sandbox mit drei verbundenen Ebenen:
@@ -13,7 +15,7 @@ Die Mechaniken aus Interstellar Pilot bilden die Grundlage: modulare Schiffe und
 ## Verbindliche Entscheidungen
 
 - Der aktiv gespielte Sektor verwendet echte 3D-Positionen. **Y ist die Höhe.**
-- Der derzeit implementierte Sektor stellt Schiffe und Stationen als prozedurale Low-poly-3D-Meshes ohne externe Assets dar. Die separate Blender-/GLB-Pipeline und ihr Zielbild stehen in `design.md`; daraus folgt keine nachträgliche Runtime-Integration. Reichweitenkugeln und Höhenlinien bleiben Gizmos.
+- **Historische M1-Entscheidung, inzwischen überholt:** Der damalige Sektor stellte Schiffe und Stationen als prozedurale Low-poly-3D-Meshes ohne externe Assets dar. Inzwischen lädt die Runtime freigegebene GLB-Modelle aus `assets/runtime/`; Code-Meshes bleiben für Tests und Fallbacks erhalten. Reichweitenkugeln und Höhenlinien bleiben Gizmos. Die aktuelle Architektur steht in `docs/architecture.md`.
 - Die Spielerbewegung erfolgt ausschließlich entlang der Schiffsnase. Es gibt keine Seitwärtsbewegung und keinen Rückwärtsgang.
 - Die Geschwindigkeit ist ein nichtnegativer Skalar. Ohne Schub bremst das Schiff automatisch bis zum Stillstand. Ein negativer Slider-Wert aktiviert eine stärkere Bremse.
 - Links/Rechts verändert den Gierwinkel, Steigen/Sinken den Nickwinkel. Dadurch sind Kurven und Höhenwechsel möglich, ohne seitlich zu driften.

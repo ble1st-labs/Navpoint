@@ -1,10 +1,11 @@
-//! Viewer for the released models with a fixed-target orbit camera and touch,
-//! mouse and keyboard orbit controls.
+//! Viewer for the released models with an orbit camera and touch, mouse and
+//! keyboard orbit controls.
 //!
-//! Model switches replace exactly one catalog hierarchy.  The orbit target is
-//! always the world origin.  Yaw/pitch are preserved on a model switch, while
+//! Model switches replace exactly one catalog hierarchy. The orbit target
+//! defaults to the world origin; a builder preview can frame the builder and
+//! its product together. Yaw/pitch are preserved on a model switch, while
 //! distance is recomputed from the new entry's geometry so both ships and the
-//! much smaller independent weapons remain usable.  Leaving and re-entering
+//! much smaller independent weapons remain usable. Leaving and re-entering
 //! the viewer resets selection and the complete orbit to their defaults.
 
 use crate::viewer_exhibits::{self, EXHIBITS, Exhibit, ExhibitRoot};
@@ -28,6 +29,7 @@ use bevy::{
     ui::Pressed,
     ui_widgets::{Activate, Button},
 };
+use navpoint_simulation::DockKind;
 use std::{
     collections::{HashMap, VecDeque},
     sync::OnceLock,
@@ -35,7 +37,7 @@ use std::{
 
 pub const VIEWER_TARGET: Vec3 = Vec3::ZERO;
 pub const MIN_ORBIT_DISTANCE: f32 = 3.0;
-pub const MAX_ORBIT_DISTANCE: f32 = 850.0;
+pub const MAX_ORBIT_DISTANCE: f32 = 1_600.0;
 pub const MIN_ORBIT_PITCH: f32 = -1.35;
 pub const MAX_ORBIT_PITCH: f32 = 1.35;
 const DEFAULT_ORBIT_DISTANCE: f32 = 64.0;
@@ -55,8 +57,9 @@ const TEXT: Color = Color::srgb(0.85, 0.95, 1.0);
 const CONCEPT: Color = Color::srgb(1.0, 0.72, 0.30);
 const IMPLEMENTED: Color = Color::srgb(0.35, 0.95, 0.65);
 const ERROR: Color = Color::srgb(1.0, 0.45, 0.35);
+const POLIER_ID: &str = "ship.concept.39.polier";
 
-/// Finite, clamped orbit parameters around an immutable target.
+/// Finite, clamped orbit parameters around a target.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct OrbitCamera {
     target: Vec3,
@@ -79,6 +82,14 @@ impl Default for OrbitCamera {
 impl OrbitCamera {
     pub fn target(&self) -> Vec3 {
         self.target
+    }
+
+    pub(crate) fn set_target(&mut self, target: Vec3) {
+        self.target = if target.is_finite() {
+            target
+        } else {
+            VIEWER_TARGET
+        };
     }
 
     pub fn yaw(&self) -> f32 {
@@ -213,6 +224,9 @@ pub struct ModelViewerState {
     root: Option<Entity>,
     camera: OrbitCamera,
     last_error: Option<String>,
+    /// Last builder/product frame applied to the camera. The source changes
+    /// when a preview is replaced, not when its animation finishes.
+    station_camera: Option<(Entity, Entity)>,
 }
 
 impl ModelViewerState {
@@ -258,6 +272,21 @@ impl ModelViewerState {
 
     pub fn last_error(&self) -> Option<&str> {
         self.last_error.as_deref()
+    }
+
+    pub(crate) fn set_last_error(&mut self, error: Option<String>) {
+        self.last_error = error;
+    }
+
+    /// Forget a removed builder/product scene and frame the selected model.
+    pub(crate) fn reset_station_camera(&mut self) {
+        self.station_camera = None;
+        self.camera.set_target(VIEWER_TARGET);
+        let distance = match self.selected_exhibit() {
+            Some(exhibit) => exhibit.camera_distance(),
+            None => recommended_distance(self.selected_entry()),
+        };
+        self.camera.set_distance(distance);
     }
 }
 
@@ -376,6 +405,10 @@ struct ViewerBuildButton;
 #[derive(Component)]
 struct ViewerBuildLabel;
 
+/// Last UI scale applied to this node's absolute offsets and margins.
+#[derive(Component)]
+struct ViewerScaledOffsets(f32);
+
 #[derive(Component)]
 struct ViewerScaledText(f32);
 
@@ -393,6 +426,7 @@ impl Plugin for ModelViewerPlugin {
         app.init_resource::<ModelViewerState>()
             .init_resource::<ViewerRequests>()
             .init_resource::<crate::build_anim::BuildState>()
+            .init_resource::<crate::build_anim::StationBuildState>()
             .add_systems(Update, crate::build_anim::animate_build)
             .add_systems(
                 Update,
@@ -411,6 +445,7 @@ impl Plugin for ModelViewerPlugin {
                 Update,
                 (
                     apply_viewer_scale,
+                    apply_viewer_offsets,
                     sync_viewer_visibility,
                     update_viewer_metadata,
                     update_viewer_buttons,
@@ -421,6 +456,7 @@ impl Plugin for ModelViewerPlugin {
                     update_drone_button,
                     update_gear_button,
                     update_build_button,
+                    update_station_camera,
                     update_decoy_button,
                 )
                     .chain(),
@@ -511,6 +547,7 @@ fn edge_button(request: ViewerRequest, label: &str, left: bool, scale: f32) -> i
         Button,
         Hovered::default(),
         Pickable::default(),
+        ViewerScaledOffsets(scale),
         scaled_node(72.0, Some(96.0), false),
         Node {
             position_type: PositionType::Absolute,
@@ -540,6 +577,7 @@ fn group_button(request: ViewerRequest, label: &str, left: bool, scale: f32) -> 
         Button,
         Hovered::default(),
         Pickable::default(),
+        ViewerScaledOffsets(scale),
         scaled_node(72.0, Some(56.0), false),
         Node {
             position_type: PositionType::Absolute,
@@ -569,6 +607,7 @@ fn container_button(scale: f32) -> impl Bundle {
         Button,
         Hovered::default(),
         Pickable::default(),
+        ViewerScaledOffsets(scale),
         scaled_node(260.0, Some(64.0), false),
         Node {
             display: Display::None,
@@ -600,6 +639,7 @@ fn capsule_button(scale: f32) -> impl Bundle {
         Button,
         Hovered::default(),
         Pickable::default(),
+        ViewerScaledOffsets(scale),
         scaled_node(260.0, Some(64.0), false),
         Node {
             display: Display::None,
@@ -631,6 +671,7 @@ fn hangar_button(scale: f32) -> impl Bundle {
         Button,
         Hovered::default(),
         Pickable::default(),
+        ViewerScaledOffsets(scale),
         scaled_node(260.0, Some(64.0), false),
         Node {
             display: Display::None,
@@ -662,6 +703,7 @@ fn thruster_button(scale: f32) -> impl Bundle {
         Button,
         Hovered::default(),
         Pickable::default(),
+        ViewerScaledOffsets(scale),
         scaled_node(260.0, Some(64.0), false),
         Node {
             display: Display::None,
@@ -703,6 +745,7 @@ fn toggle_button<M: Component, L: Component>(
         Button,
         Hovered::default(),
         Pickable::default(),
+        ViewerScaledOffsets(scale),
         scaled_node(260.0, Some(64.0), false),
         Node {
             display: Display::None,
@@ -722,6 +765,40 @@ fn toggle_button<M: Component, L: Component>(
         children![(
             label_marker,
             text(label, 18.0, scale, TEXT, Justify::Center)
+        )],
+    )
+}
+
+/// Build button beside the left category button and clear of the right-hand
+/// ship controls. Its bottom anchor also keeps it above the help panel.
+fn build_button(scale: f32) -> impl Bundle {
+    (
+        ViewerBuildButton,
+        ViewerButton,
+        ViewerAction(ViewerRequest::ToggleBuild),
+        Button,
+        Hovered::default(),
+        Pickable::default(),
+        ViewerScaledOffsets(scale),
+        scaled_node(260.0, Some(64.0), false),
+        Node {
+            display: Display::None,
+            position_type: PositionType::Absolute,
+            left: px(104.0 * scale),
+            bottom: px(108.0 * scale),
+            width: px(260.0 * scale),
+            height: px(64.0 * scale),
+            border: UiRect::all(px(2.0 * scale)),
+            border_radius: BorderRadius::all(px(12.0 * scale)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(BORDER),
+        BackgroundColor(BUTTON),
+        children![(
+            ViewerBuildLabel,
+            text("Bauen", 18.0, scale, TEXT, Justify::Center)
         )],
     )
 }
@@ -806,7 +883,46 @@ fn update_build_button(world: &mut World) {
         return;
     };
     let building = buildable(state).then(|| crate::build_anim::is_building(world, root));
-    show_toggle::<ViewerBuildButton, ViewerBuildLabel>(world, building, ["Bauen", "Bau abbrechen"]);
+    let labels = if state.selected_ship() == Some(POLIER_ID) {
+        ["Wachstation bauen", "Bau abbrechen"]
+    } else {
+        ["Bauen", "Bau abbrechen"]
+    };
+    show_toggle::<ViewerBuildButton, ViewerBuildLabel>(world, building, labels);
+}
+
+/// Frame a builder and its station when the preview scene changes. Keeping
+/// the last signature lets the player zoom and orbit freely between changes.
+fn update_station_camera(world: &mut World) {
+    if world
+        .get_resource::<AppScreen>()
+        .is_none_or(|screen| *screen != AppScreen::ModelViewer)
+    {
+        return;
+    }
+    let Some(root) = world.resource::<ModelViewerState>().root else {
+        return;
+    };
+    let Some((source, target, distance)) = crate::build_anim::station_camera(world, root) else {
+        if world
+            .resource::<ModelViewerState>()
+            .station_camera
+            .is_some()
+        {
+            world
+                .resource_mut::<ModelViewerState>()
+                .reset_station_camera();
+        }
+        return;
+    };
+    let signature = (root, source);
+    if world.resource::<ModelViewerState>().station_camera == Some(signature) {
+        return;
+    }
+    let mut state = world.resource_mut::<ModelViewerState>();
+    state.station_camera = Some(signature);
+    state.camera.set_target(target);
+    state.camera.set_distance(distance);
 }
 
 fn update_thruster_button(
@@ -963,6 +1079,7 @@ fn back_button(scale: f32) -> impl Bundle {
         Button,
         Hovered::default(),
         Pickable::default(),
+        ViewerScaledOffsets(scale),
         scaled_node(180.0, Some(64.0), false),
         Node {
             position_type: PositionType::Absolute,
@@ -991,6 +1108,7 @@ fn decoy_button(scale: f32) -> impl Bundle {
         Button,
         Hovered::default(),
         Pickable::default(),
+        ViewerScaledOffsets(scale),
         scaled_node(260.0, Some(64.0), false),
         Node {
             display: Display::None,
@@ -1049,6 +1167,7 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
         children![
             (
                 ViewerPanel,
+                ViewerScaledOffsets(scale),
                 scaled_node(460.0, Some(268.0), true),
                 Node {
                     position_type: PositionType::Absolute,
@@ -1123,19 +1242,14 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
                 "Fahrwerk ausfahren",
                 scale
             ),
-            toggle_button(
-                (ViewerBuildButton, ViewerBuildLabel),
-                ViewerRequest::ToggleBuild,
-                528.0,
-                "Bauen",
-                scale
-            ),
+            build_button(scale),
             edge_button(ViewerRequest::Previous, "<", true, scale),
             edge_button(ViewerRequest::Next, ">", false, scale),
             group_button(ViewerRequest::PreviousGroup, "<<", true, scale),
             group_button(ViewerRequest::NextGroup, ">>", false, scale),
             (
                 ViewerPanel,
+                ViewerScaledOffsets(scale),
                 scaled_node(440.0, Some(72.0), true),
                 Node {
                     position_type: PositionType::Absolute,
@@ -1164,6 +1278,7 @@ fn spawn_viewer_ui(mut commands: Commands, user: Res<UserSettings>) {
                 )],
             ),
             (
+                ViewerScaledOffsets(scale),
                 Node {
                     position_type: PositionType::Absolute,
                     right: px(16.0 * scale),
@@ -1282,8 +1397,13 @@ pub(crate) fn process_viewer_requests(world: &mut World) {
                 if let Some(root) = state.root
                     && buildable(state)
                 {
-                    let ship = state.selected_ship().is_some();
-                    crate::build_anim::toggle_build(world, root, ship);
+                    let selected = state.selected_ship();
+                    let ship = selected.is_some();
+                    if selected == Some(POLIER_ID) {
+                        crate::build_anim::toggle_polier_build(world, root, DockKind::Guard);
+                    } else {
+                        crate::build_anim::toggle_build(world, root, ship);
+                    }
                 }
                 Ok(())
             }
@@ -1318,7 +1438,11 @@ pub(crate) fn leave_viewer(world: &mut World) {
     crate::build_anim::finish_build(world);
     let root = world
         .get_resource_mut::<ModelViewerState>()
-        .and_then(|mut state| state.root.take());
+        .and_then(|mut state| {
+            state.station_camera = None;
+            state.camera.set_target(VIEWER_TARGET);
+            state.root.take()
+        });
     if let Some(root) = root
         && let Err(error) = despawn_model(world, root)
     {
@@ -1414,6 +1538,11 @@ fn replace_model(
         if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
             state.root = None;
         }
+    }
+
+    if let Some(mut state) = world.get_resource_mut::<ModelViewerState>() {
+        state.station_camera = None;
+        state.camera.set_target(VIEWER_TARGET);
     }
 
     let Some(&entry) = viewer_entries().get(index) else {
@@ -1697,6 +1826,41 @@ fn apply_viewer_scale(
     }
 }
 
+fn scale_offset(value: &mut Val, factor: f32) {
+    if let Val::Px(pixels) = value {
+        *pixels *= factor;
+    }
+}
+
+fn scale_margin(margin: &mut UiRect, factor: f32) {
+    scale_offset(&mut margin.left, factor);
+    scale_offset(&mut margin.right, factor);
+    scale_offset(&mut margin.top, factor);
+    scale_offset(&mut margin.bottom, factor);
+}
+
+/// Keep absolute anchors and margins in sync when the settings change after
+/// Startup. Percentages and automatic anchors need no adjustment.
+fn apply_viewer_offsets(
+    user: Res<UserSettings>,
+    mut nodes: Query<(&mut ViewerScaledOffsets, &mut Node)>,
+) {
+    let scale = scaled(user.ui_scale);
+    for (mut previous, mut node) in &mut nodes {
+        let factor = scale / previous.0;
+        if factor == 1.0 {
+            continue;
+        }
+        scale_offset(&mut node.left, factor);
+        scale_offset(&mut node.right, factor);
+        scale_offset(&mut node.top, factor);
+        scale_offset(&mut node.bottom, factor);
+        scale_offset(&mut node.column_gap, factor);
+        scale_margin(&mut node.margin, factor);
+        previous.0 = scale;
+    }
+}
+
 type ViewerVisibilityFilter = Or<(With<ViewerRoot>, With<ViewerDragSurface>)>;
 
 fn sync_viewer_visibility(
@@ -1742,10 +1906,14 @@ fn update_viewer_metadata(
         ModelStatus::Implemented => "Implemented",
         ModelStatus::Concept => "Concept",
     };
+    let target = state.camera.target();
     let position = format!(
-        "Modell {}/{} - Ziel (0, 0, 0)",
+        "Modell {}/{} - Ziel ({:.1}, {:.1}, {:.1})",
         state.selected_index + 1,
-        model_count()
+        model_count(),
+        target.x,
+        target.y,
+        target.z
     );
     let exhibit = state.selected_exhibit();
     for (mut text, mut color, name, id, category_flag, status_flag, position_flag, error) in
@@ -1807,6 +1975,70 @@ fn update_viewer_buttons(
 mod tests {
     use super::*;
     use crate::ship_layouts::SHIP_LAYOUTS;
+
+    #[derive(Debug, Clone, Copy)]
+    struct TestRect {
+        left: f32,
+        top: f32,
+        right: f32,
+        bottom: f32,
+    }
+
+    impl TestRect {
+        fn overlaps(self, other: Self) -> bool {
+            self.left < other.right
+                && self.right > other.left
+                && self.top < other.bottom
+                && self.bottom > other.top
+        }
+    }
+
+    fn pixels(value: &Val) -> f32 {
+        match value {
+            Val::Px(value) => *value,
+            Val::Auto => 0.0,
+            other => panic!("expected pixel value, got {other:?}"),
+        }
+    }
+
+    fn axis(start: &Val, end: &Val, extent: f32, size: f32, margin: f32) -> (f32, f32) {
+        let start = match start {
+            Val::Px(value) => *value,
+            Val::Percent(value) => extent * value / 100.0,
+            Val::Auto => match end {
+                Val::Px(value) => extent - value - size,
+                Val::Percent(value) => extent * (1.0 - value / 100.0) - size,
+                other => panic!("missing absolute anchor: {other:?}"),
+            },
+            other => panic!("unsupported absolute anchor: {other:?}"),
+        } + margin;
+        (start, start + size)
+    }
+
+    fn node_rect(node: &Node, width: f32, height: f32) -> TestRect {
+        let node_width = pixels(&node.width);
+        let node_height = pixels(&node.height);
+        let (left, right) = axis(
+            &node.left,
+            &node.right,
+            width,
+            node_width,
+            pixels(&node.margin.left),
+        );
+        let (top, bottom) = axis(
+            &node.top,
+            &node.bottom,
+            height,
+            node_height,
+            pixels(&node.margin.top),
+        );
+        TestRect {
+            left,
+            top,
+            right,
+            bottom,
+        }
+    }
 
     /// Every model of the viewer in turn: the new controls appear exactly on
     /// the ships that have hatches, gear or bays.
@@ -1930,6 +2162,290 @@ mod tests {
         assert_eq!(count(ModelCategory::Ship), 17);
         assert_eq!(count(ModelCategory::Weapon), 3);
         assert_eq!(model_count(), 20 + EXHIBITS.len());
+    }
+
+    #[test]
+    fn polier_button_builds_guard_and_keeps_the_other_ship_functions() {
+        let mut world = World::new();
+        world.init_resource::<ModelViewerState>();
+        world.init_resource::<ViewerRequests>();
+        world.init_resource::<SettingsState>();
+        world.init_resource::<Time>();
+        world.init_resource::<crate::build_anim::BuildState>();
+        world.init_resource::<crate::build_anim::StationBuildState>();
+        world.init_resource::<Assets<Mesh>>();
+        world.init_resource::<Assets<StandardMaterial>>();
+        world.insert_resource(AppScreen::ModelViewer);
+        world.insert_resource(UserSettings {
+            ui_scale: 1.25,
+            show_fps: false,
+        });
+        let ui = world.register_system(spawn_viewer_ui);
+        world.run_system(ui).unwrap();
+
+        let polier = viewer_entries().len()
+            + EXHIBITS
+                .iter()
+                .position(|exhibit| exhibit.id == POLIER_ID)
+                .unwrap();
+        let root = replace_model(&mut world, polier, false).unwrap();
+        let layout = crate::ship_layouts::layout(POLIER_ID).unwrap();
+        assert_eq!(layout.containers.len(), 8);
+        assert_eq!(layout.drones.len(), 18);
+        assert_eq!(layout.decoys.len(), 4);
+        assert_eq!(crate::escape_capsules::capsule_slots(POLIER_ID).len(), 6);
+        assert_eq!(crate::rcs::nozzles(POLIER_ID).len(), 22);
+        assert!(layout.gear.is_empty());
+        assert!(layout.bays.is_empty());
+
+        update_build_button(&mut world);
+        let label = world
+            .query_filtered::<&Text, With<ViewerBuildLabel>>()
+            .iter(&world)
+            .next()
+            .unwrap()
+            .0
+            .clone();
+        assert_eq!(label, "Wachstation bauen");
+        let build = world
+            .query_filtered::<Entity, With<ViewerBuildButton>>()
+            .iter(&world)
+            .next()
+            .unwrap();
+        let build_node = world.get::<Node>(build).unwrap().clone();
+        assert_eq!(build_node.display, Display::Flex);
+        assert_eq!(build_node.position_type, PositionType::Absolute);
+        assert_eq!(build_node.left, px(130.0));
+        assert_eq!(build_node.bottom, px(135.0));
+        assert_eq!(build_node.height, px(80.0));
+        // Check the build button against every absolute viewer button, even
+        // currently hidden ones, and against both information panels.
+        for window_height in [700.0, 600.0] {
+            let build_rect = node_rect(&build_node, 1100.0, window_height);
+            let mut buttons = world.query_filtered::<(Entity, &Node), With<ViewerButton>>();
+            for (entity, node) in buttons.iter(&world) {
+                if entity == build || node.position_type != PositionType::Absolute {
+                    continue;
+                }
+                let other = node_rect(node, 1100.0, window_height);
+                assert!(
+                    !build_rect.overlaps(other),
+                    "build {build_rect:?} overlaps button {entity:?} {other:?} at height {window_height}"
+                );
+            }
+            let mut panels = world.query_filtered::<&Node, With<ViewerPanel>>();
+            for node in panels.iter(&world) {
+                let other = node_rect(node, 1100.0, window_height);
+                assert!(
+                    !build_rect.overlaps(other),
+                    "build {build_rect:?} overlaps panel {other:?} at height {window_height}"
+                );
+            }
+        }
+
+        world
+            .resource_mut::<ViewerRequests>()
+            .items
+            .push_back(ViewerRequest::ToggleBuild);
+        process_viewer_requests(&mut world);
+        assert!(crate::build_anim::is_building(&world, root));
+        assert_eq!(world.get::<Visibility>(root), Some(&Visibility::Visible));
+        assert!(crate::build_anim::station_camera(&mut world, root).is_some());
+        update_station_camera(&mut world);
+        let framed = world.resource::<ModelViewerState>().camera.distance();
+        assert!(framed > 64.0);
+        assert_ne!(
+            world.resource::<ModelViewerState>().camera.target(),
+            VIEWER_TARGET
+        );
+        let target = world.resource::<ModelViewerState>().camera.target();
+        let metadata = world.register_system(update_viewer_metadata);
+        world.run_system(metadata).unwrap();
+        let position = world
+            .query_filtered::<&Text, With<ViewerPositionText>>()
+            .iter(&world)
+            .next()
+            .unwrap()
+            .0
+            .clone();
+        assert_eq!(
+            position,
+            format!(
+                "Modell {}/{} - Ziel ({:.1}, {:.1}, {:.1})",
+                polier + 1,
+                model_count(),
+                target.x,
+                target.y,
+                target.z
+            )
+        );
+
+        // An unchanged scene signature must not undo the player's zoom.
+        world.resource_mut::<ModelViewerState>().camera.zoom(0.5);
+        let zoomed = world.resource::<ModelViewerState>().camera.distance();
+        update_station_camera(&mut world);
+        assert_eq!(
+            world.resource::<ModelViewerState>().camera.distance(),
+            zoomed
+        );
+        update_build_button(&mut world);
+        let label = world
+            .query_filtered::<&Text, With<ViewerBuildLabel>>()
+            .iter(&world)
+            .next()
+            .unwrap()
+            .0
+            .clone();
+        assert_eq!(label, "Bau abbrechen");
+
+        // A second press finishes the station preview without hiding the Polier.
+        world
+            .resource_mut::<ViewerRequests>()
+            .items
+            .push_back(ViewerRequest::ToggleBuild);
+        process_viewer_requests(&mut world);
+        assert!(!crate::build_anim::is_building(&world, root));
+        assert_eq!(world.get::<Visibility>(root), Some(&Visibility::Visible));
+        update_station_camera(&mut world);
+        assert_eq!(
+            world.resource::<ModelViewerState>().camera.distance(),
+            zoomed,
+            "finishing the same scene must not reset manual zoom"
+        );
+
+        // Other ships keep the original self-build behaviour.
+        let other = replace_model(&mut world, viewer_entries().len(), false).unwrap();
+        let material = world
+            .resource_mut::<Assets<StandardMaterial>>()
+            .add(StandardMaterial::default());
+        let mut mesh = Mesh::from(Cuboid::new(20.0, 4.0, 40.0));
+        for x in [-10.5, 10.5] {
+            let small = Mesh::from(Cuboid::from_length(2.0)).translated_by(Vec3::new(x, 0.0, 0.0));
+            mesh.merge(&small).unwrap();
+        }
+        let mesh = world.resource_mut::<Assets<Mesh>>().add(mesh);
+        world.entity_mut(other).with_child((
+            Mesh3d(mesh),
+            MeshMaterial3d(material),
+            Transform::default(),
+            Visibility::Inherited,
+        ));
+        world
+            .resource_mut::<ViewerRequests>()
+            .items
+            .push_back(ViewerRequest::ToggleBuild);
+        process_viewer_requests(&mut world);
+        assert!(crate::build_anim::is_building(&world, other));
+        assert_eq!(world.get::<Visibility>(other), Some(&Visibility::Hidden));
+    }
+
+    #[test]
+    fn failed_station_restores_the_selected_model_camera() {
+        let mut world = World::new();
+        world.init_resource::<ModelViewerState>();
+        world.init_resource::<Time>();
+        world.init_resource::<crate::build_anim::BuildState>();
+        world.init_resource::<crate::build_anim::StationBuildState>();
+        world.init_resource::<Assets<Mesh>>();
+        world.init_resource::<Assets<StandardMaterial>>();
+        world.insert_resource(AppScreen::ModelViewer);
+        let polier = viewer_entries().len()
+            + EXHIBITS
+                .iter()
+                .position(|exhibit| exhibit.id == POLIER_ID)
+                .unwrap();
+        let root = replace_model(&mut world, polier, false).unwrap();
+        crate::build_anim::toggle_polier_build(&mut world, root, DockKind::Guard);
+        update_station_camera(&mut world);
+        assert!(
+            world
+                .resource::<ModelViewerState>()
+                .station_camera
+                .is_some()
+        );
+        assert_ne!(
+            world.resource::<ModelViewerState>().camera.target(),
+            VIEWER_TARGET
+        );
+
+        let animate = world.register_system(crate::build_anim::animate_build);
+        for _ in 0..=crate::construction_view::SETTLED {
+            world.run_system(animate).unwrap();
+        }
+
+        let state = world.resource::<ModelViewerState>();
+        assert!(state.last_error().is_some());
+        assert!(state.station_camera.is_none());
+        assert_eq!(state.camera.target(), VIEWER_TARGET);
+        let expected = EXHIBITS[polier - viewer_entries().len()]
+            .camera_distance()
+            .clamp(MIN_ORBIT_DISTANCE, MAX_ORBIT_DISTANCE);
+        assert_eq!(state.camera.distance(), expected);
+    }
+
+    #[test]
+    fn viewer_offsets_follow_live_scale_changes() {
+        let mut world = World::new();
+        world.insert_resource(UserSettings {
+            ui_scale: 0.75,
+            show_fps: false,
+        });
+        let ui = world.register_system(spawn_viewer_ui);
+        let scale = world.register_system(apply_viewer_scale);
+        let offsets = world.register_system(apply_viewer_offsets);
+        world.run_system(ui).unwrap();
+        world.run_system(scale).unwrap();
+        world.run_system(offsets).unwrap();
+
+        world.resource_mut::<UserSettings>().ui_scale = 1.25;
+        world.run_system(scale).unwrap();
+        world.run_system(offsets).unwrap();
+        let build = world
+            .query_filtered::<&Node, With<ViewerBuildButton>>()
+            .iter(&world)
+            .next()
+            .unwrap()
+            .clone();
+        assert_eq!(build.left, px(130.0));
+        assert_eq!(build.bottom, px(135.0));
+        assert_eq!(build.width, px(325.0));
+        assert_eq!(build.height, px(80.0));
+        let mut actions = world.query::<(&ViewerAction, &Node)>();
+        let group = actions
+            .iter(&world)
+            .find(|(action, _)| action.0 == ViewerRequest::PreviousGroup)
+            .unwrap()
+            .1;
+        assert_eq!(group.left, px(20.0));
+        assert_eq!(group.margin.top, px(70.0));
+        let mut panels = world.query_filtered::<&Node, With<ViewerPanel>>();
+        let help = panels
+            .iter(&world)
+            .find(|node| node.bottom == px(20.0))
+            .unwrap();
+        assert_eq!(help.margin.left, px(-275.0));
+
+        world.resource_mut::<UserSettings>().ui_scale = 1.0;
+        world.run_system(scale).unwrap();
+        world.run_system(offsets).unwrap();
+        let build = world
+            .query_filtered::<&Node, With<ViewerBuildButton>>()
+            .iter(&world)
+            .next()
+            .unwrap()
+            .clone();
+        assert_eq!(build.left, px(104.0));
+        assert_eq!(build.bottom, px(108.0));
+        assert_eq!(build.width, px(260.0));
+        assert_eq!(build.height, px(64.0));
+        let mut actions = world.query::<(&ViewerAction, &Node)>();
+        let group = actions
+            .iter(&world)
+            .find(|(action, _)| action.0 == ViewerRequest::PreviousGroup)
+            .unwrap()
+            .1;
+        assert_eq!(group.left, px(16.0));
+        assert_eq!(group.margin.top, px(56.0));
     }
 
     #[test]

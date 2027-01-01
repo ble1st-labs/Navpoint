@@ -27,7 +27,7 @@ pub(crate) struct SiteSource;
 
 /// Frames the source keeps its meshes unchanged before it is read, so that
 /// everything which is fitted to it is there.
-const SETTLED: u8 = 3;
+pub(crate) const SETTLED: u8 = 3;
 
 enum Stage {
     Loading {
@@ -152,7 +152,7 @@ pub(crate) fn surroundings(site: &BuildSite, others: &[(DockKind, Vec3, f32)]) -
 }
 
 /// The finished model of `product`, hidden, at the origin.
-fn spawn_source(world: &mut World, product: BuildProduct) -> Entity {
+pub(crate) fn spawn_source(world: &mut World, product: BuildProduct) -> Entity {
     let source = world
         .spawn((SiteSource, Transform::default(), Visibility::Hidden))
         .id();
@@ -192,7 +192,7 @@ fn spawn_source(world: &mut World, product: BuildProduct) -> Entity {
 
 /// The number of meshes below `entity`, or `None` while something is still
 /// being loaded.
-fn loaded(world: &World, entity: Entity) -> Option<usize> {
+pub(crate) fn loaded(world: &World, entity: Entity) -> Option<usize> {
     if world.get::<FleetShipModelRequest>(entity).is_some() {
         return None;
     }
@@ -212,18 +212,30 @@ fn loaded(world: &World, entity: Entity) -> Option<usize> {
     Some(meshes)
 }
 
-/// Read the source of `site` and set up its rig.
+/// Read the source of `site` and set up its rig with the simulation's build time.
 fn build(
     world: &mut World,
     source: Entity,
     site: &BuildSite,
     others: &[(DockKind, Vec3, f32)],
 ) -> Option<Rig> {
+    let seconds = site.total_ticks() as f32 / BUILD_TICKS_PER_SECOND as f32;
+    build_with_seconds(world, source, site, others, seconds)
+}
+
+/// Read a source and set up its rig with an explicit time line. The model
+/// viewer uses the same construction geometry with its shorter demo duration.
+pub(crate) fn build_with_seconds(
+    world: &mut World,
+    source: Entity,
+    site: &BuildSite,
+    others: &[(DockKind, Vec3, f32)],
+    seconds: f32,
+) -> Option<Rig> {
     let collected = collect(world, source);
     let ship = matches!(site.product, BuildProduct::Ship(_));
     let plan = Plan::new(&collected.sources, ship)?;
     let around = surroundings(site, others);
-    let seconds = site.total_ticks() as f32 / BUILD_TICKS_PER_SECOND as f32;
     let crew = Crew::new(&plan, &around, seconds);
     let place = Transform::from_translation(site.model_origin())
         .with_rotation(Quat::from_rotation_y(site.yaw));

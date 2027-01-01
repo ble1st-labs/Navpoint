@@ -4,6 +4,8 @@
 - **Verbindliches Zielmodell:** [ER-Modell](er-model.md). Dessen I-/P-/K-Bewertungen bleiben unverändert; nur die hier ausdrücklich aufgelisteten Tabellen haben einen Implementierungsnachweis.
 - **Architektur:** [Architektur und Simulationsgrenze](architecture.md), [Rust-/Server-Empfehlung](rust-server-recommendation.md).
 
+> **Lesarten:** Die Branches, Commits und Testzahlen in Abschnitten 4 und 7 sind historische Nachweise für genau diese Stände, keine aktuelle Workspace-Testzahl. Die Zusatztabellen und die F5/F9-Integration beschreiben den späteren Stand.
+
 ## 1. Physische Trennung und Content-Modus
 
 `navpoint-persistence` ist eine eigene Workspace-Crate außerhalb von `simulation` und `game`. SQLite mit `rusqlite` und gebündeltem SQLite ist der Default. PostgreSQL ist ausschließlich über das default-aus-Feature `postgresql` verfügbar.
@@ -60,7 +62,7 @@ Die Seeds stammen direkt aus den aktuellen statischen Simulationsdefinitionen: 3
 
 `save_meta`, `legacy_id_mappings`, `sectors`, `entities`, `ships`, `ship_state`, `control_state`, `npc_motion_state`, `ship_modules`, `station_modules`, `weapon_runtime`, `production_runtime`, `production_reservations`, `pending_outputs`, `cargo_holds`, `cargo_stacks`, `energy_states`, `energy_allocations`, `stations`, `station_hull`, `station_inventories`, `command_queue`.
 
-Dazu kommt `rng_streams` ausschließlich als **`foundation_only`**: Die Rows bilden ausdrücklich übergebene Snapshot-Metadaten ab. Die Simulation besitzt weiterhin keine Zufallsquelle; ein RNG-Algorithmus oder eine RNG-Nutzung im `step` ist nicht implementiert.
+Dazu kommt `rng_streams` im ursprünglichen M2-Snapshot als **`foundation_only`**: Diese Zeilen bilden ausdrücklich übergebene Snapshot-Metadaten ab. Später kamen kontrollierte Zufallsquellen für SplitMix64-Trefferwürfe und `NpcRandomNav` hinzu; die Trefferzufallzustände stehen in den unter 3.8 genannten Zusatztabellen `hit_random`, `projectile_luck` und `sustained_beam_luck`.
 
 `content_package_manifest` ist **`implemented_metadata`**, aber kein M2-Spielinhalt.
 
@@ -171,7 +173,7 @@ Belegt durch `crates/persistence/tests/reactors.rs` und `weapon_state.rs`.
 | `station_recipes` | `recipe_id` (Schlüssel), `station`, `line_group`, `output_kind` (`good`, `module`, `reactor`), `output_id` (Gut, Modulfamilie oder Reaktor-Modul-ID), `output_size` (`s`, `m`, `l`, nur bei `module`), `quantity`, `seconds`, `energy_per_second`; 159 Rezepte |
 | `station_recipe_inputs` | `recipe_id`, `good_id`, `quantity`; Schlüssel aus den ersten beiden, mit Fremdschlüsseln auf die zwei Tabellen oben |
 
-Die Lagerbestände und die Produktion stehen im Spielstand (3.13); Handel ist nicht implementiert. Die gehashten Tabellen `resources`, `recipes` und `recipe_stacks` gehören nicht dazu.
+Die Lagerbestände und die Produktion stehen im Spielstand (3.13). Auftragsbrett und Frachter sind in 3.14 beschrieben; Credits, Preise sowie Kaufen und Verkaufen sind weiterhin nicht implementiert. Die gehashten Tabellen `resources`, `recipes` und `recipe_stacks` gehören nicht dazu.
 
 Belegt durch `crates/persistence/tests/trade.rs`; die Werte selbst prüft `crates/simulation/tests/trade_data.rs` gegen die Tabellen des Dokuments.
 
@@ -238,22 +240,23 @@ Stabile Text-IDs sind Pflicht. Fehlende Mappings führen zum Abbruch; es gibt ke
 1. **Zukunftstabellen:** Alle in Abschnitt 3.3–3.5 genannten Tabellen haben kein Seed- oder Runtime-Repository und bleiben leer. Strukturierte Konzeptwerte sind dort nur typisierte BLOB-/Text-Felder; ihre fachlichen Regeln und sämtlichen künftigen Constraints sind nicht implementiert.
 2. **Migrationen:** Nur Baseline Version 1 ist implementiert. `schema_migrations` für Save-/Content-Transformationen, Aliase, Datenmigrationen und Export-/Import-Cutover bleiben leer beziehungsweise offen. `persistence_migrations` belegt nur die angewendete Datenbank-Baseline.
 3. **Content-Modi:** Nur Referenzmodus mit genau einem Paket pro Content-Datei. Snapshot-Modus, mehrere aktive Versionen pro Datei und Konzeptpakete sind nicht implementiert.
-4. **RNG:** Nur Metadatenpersistierung. Algorithmus, Zufallsquelle, Draw-Integration und deterministisches Replay sind nicht implementiert.
+4. **RNG:** Der ursprüngliche M2-Snapshot persistiert nur Metadaten. SplitMix64-Trefferzufall und `NpcRandomNav` sind später mit kontrolliertem Zustand ergänzt worden; ein universelles deterministisches Replay über alle Systeme und Plattformen wird nicht zugesagt.
 5. **Commands:** FIFO und Payload-Hashes sind persistiert; eine Unique-Idempotency-Constraint existiert. Exactly-once-Ausführung, Retry-Results, Receipts und Drain-Offsets der Simulation sind nicht implementiert. `CommandResults`, `SimulationEvents` und `CombatEvents` müssen vor dem Speichern leer/gedrained sein und werden nicht persistiert.
 6. **Tick-Integration:** Der Tick wird von `SaveMetadata` übergeben und zurückgegeben. Die Simulation besitzt keinen persistenten Tick-Zähler; die Crate registriert kein System und schreibt niemals pro Tick. Command-Metadaten müssen vom Aufrufer in derselben Reihenfolge wie die Queue gepflegt werden.
-7. **Sektorform:** Der Adapter erwartet die aktuelle Legacy-Form mit genau einem Spieler, drei Stationen und zwei NPCs; zusätzliche dynamische Registry-Einträge sind vorgesehen. Der komplexe Laufzeittest deckt Standard-Schiffe ab. Scout/Hauler sind als Content geseedet, aber nicht durch einen eigenen komplexen Roundtrip-Test belegt.
-8. **Handel und Konzeptsysteme:** Prices, Credits, Verträge, Flotten, M3–M6, Stationsrollen/-policies, Mining und Jumpgates haben keine Runtime-Implementierung. Abgeleitete preisfreie Offers werden nicht in `station_trade_offers` dupliziert.
+7. **Sektorform:** Der ursprüngliche komplexe M2-Roundtrip verwendet die Legacy-Form mit einem Spieler, drei Stationen und zwei NPCs. Der Snapshot erfasst dynamische Registry-Einträge und validiert deren zusammenhängende Ordinale, nicht eine feste Stations- oder NPC-Zahl. Weitere Roundtrips decken dynamische Schiffe, Sektoren und Flottenzustand ab; die historischen Testumfänge sind in Abschnitten 4 und 7 von ihren späteren Ergänzungen zu unterscheiden.
+8. **Handel und Konzeptsysteme:** Die vollständigen M3–M6-Meilensteine sind nicht implementiert; einzelne Flottenbefehle und ihre Persistenz existieren bereits. Prices, Credits und das Vertragssystem fehlen weiterhin. Auftragsbrett, Frachter, Mining, Gas und Jumpgates sind integrierte Systeme mit eigenen Nachweisen und teils eigenen Zusatztabellen. Abgeleitete preisfreie Offers werden nicht in `station_trade_offers` dupliziert.
 9. **PostgreSQL:** Feature und Migrationsdateien sind compile-geprüft. `connect_explicit` ist die einzige Netzwerkmethode; es gibt keinen Pool, Server oder normalen Verbindungsaufruf. Es gab keinen PostgreSQL-Laufzeittest, keine TLS-/Produktionshärtung und keinen Multiplayer-Test.
 10. **Android:** Gebündeltes SQLite vermeidet eine externe SQLite-Systemabhängigkeit. Ein Android-Build oder Gerätetest ist durch diese Headless-Nachweise nicht erbracht.
-11. **UI:** `game` ist nicht auf die Crate verdrahtet und gibt kein SQL aus. Save/Load-Bedienelemente und ein App-Persistenzsystem sind nicht implementiert.
+11. **UI:** `game` ist über `save_load.rs` auf die Crate verdrahtet; **F5** speichert und **F9** lädt. UI-Systeme erhalten keine eigene SQL-Verbindung, und es gibt weiterhin keine Datenbankschreibzugriffe pro 60-Hz-Tick.
+12. **Datenverlust bei Migrationsfehlern:** Trifft `save_game_to` beim Öffnen auf `PersistenceError::Migration`, löscht der aktuelle Pfad die Content-, Save- und Infrastruktur-Datenbank einschließlich `-wal`-, `-shm`- und `-journal`-Sidecars und öffnet sie anschließend neu. Das ist Ersatz, keine datenerhaltende Migration. Vor F5 ist ein externes Backup erforderlich; ein sicherer Migrations-/Wiederherstellungspfad bleibt offen.
 
-## 6. Integrationshinweise für eine spätere App-Anbindung
+## 6. Integrationshinweise für die App-Anbindung
 
-1. Für eine spätere App-Anbindung `navpoint-persistence` nur in der Backend-/App-Schicht referenzieren, nicht in `simulation`; keine SQL-Verbindung an UI-Systeme reichen.
+1. `navpoint-persistence` nur in der Backend-/App-Schicht referenzieren, nicht in `simulation`; keine SQL-Verbindung an UI-Systeme reichen.
 2. Vor dem ersten Speichern für jede Entity und Modulinstanz dauerhafte Text-IDs registrieren. Niemals `Entity::to_bits`, Stations-`id` oder Modul-`u64` als neue öffentliche ID verwenden.
 3. Save/Lade-Aufrufe ausdrücklich an einer vollständigen 60-Hz-Tickgrenze und außerhalb von `FixedUpdate`-Datenbankschreibern aufrufen. Vorher `CommandResults`, `SimulationEvents` und `CombatEvents` drainen.
 4. `SaveMetadata.tick` selbst fortschreiben. `command_metadata` beim Enqueue/Dequeue synchron mit `CommandQueue` führen; nach einem Simulationsschritt mit geleerter Queue auch die Metadaten leeren. `LoadedM2.metadata` nach dem Laden behalten.
-5. Content-Datei und Save-Datei gemeinsam versionieren und backuppen. Bei `ContentVersionMismatch`, `ContentHashMismatch` oder `ChecksumMismatch` nicht Still auf einen anderen Content-Stand laden.
+5. Content-, Save- und Infrastruktur-Dateien gemeinsam versionieren und **extern backuppen**, besonders vor F5 wegen des destruktiven Migrationsfehlerpfads in 5.12. Bei `ContentVersionMismatch`, `ContentHashMismatch` oder `ChecksumMismatch` nicht still auf einen anderen Content-Stand laden.
 6. PostgreSQL nicht als stillen Fallback aktivieren. Ein späterer Server benötigt eigene Autorisations-, TLS-, Backup-, Recovery- und Laufzeittests.
 
 ## 7. Verifikation

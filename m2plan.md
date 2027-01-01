@@ -1,6 +1,6 @@
 # M2-Plan – Modulare Schiffe und Stationen
 
-**Status:** M2.1–M2.6 sind implementiert. Der gemeinsame Stand ist mit 160 Workspace-Tests, Desktop-Laufzeittests und einem geprüften APK-Build verifiziert; M2.7 (finaler Galaxy-A15-Lauf und Performance-Vergleich) bleibt für die Nutzerabnahme offen. Die tatsächlichen Werte und Grenzen stehen in [docs/m2.md](docs/m2.md).
+**Historischer M2-Abnahmestand:** M2.1–M2.6 waren mit 160 Workspace-Tests, Desktop-Laufzeittests und einem geprüften APK-Build verifiziert; M2.7 blieb für die Nutzerabnahme offen. Diese Zahlen und APK-Aussagen sind an diesen M2-Stand gebunden, nicht an das aktuelle Workspace. Der aktuelle Stand steht in `STATUS.md` und `README.md`; die damaligen M2-Werte und Grenzen sind in [docs/m2.md](docs/m2.md) dokumentiert.
 
 **Grundlage:** `mvp.MD`, `docs/roadmap.md`, die Komponentenantalyse und die aktuellen Simulations- und Rendering-Grenzen.
 

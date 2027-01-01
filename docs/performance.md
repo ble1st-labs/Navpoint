@@ -1,5 +1,7 @@
 # Performance-Messungen
 
+> **Historische Messung:** Die folgende A15-Baseline gehört zu Commit `02ac3e9` und Version 13. Sie ist keine Performance- oder Geräteabnahme des aktuellen Stands.
+
 ## A15-Baseline mit Version 13
 
 Am 25.12.2026 wurde auf einem Samsung Galaxy A15 eine reproduzierbare Baseline für spätere Render-Vergleiche gemessen. Grundlage ist der Stand `0.1.0-local-settings-track` (versionCode 13, Commit `02ac3e9`). Es wurden keine Quellcodeänderungen für die Messung vorgenommen.

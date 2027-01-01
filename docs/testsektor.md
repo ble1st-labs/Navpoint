@@ -1,6 +1,8 @@
 # Erster 3D-Testsektor
 
-Der Gesamtplan und die späteren Ausbaustufen stehen in [mvp.MD](../mvp.MD). Dieser Sektor entspricht M1 und verwendet echte 3D-Positionen statt einer flachen 2D-Simulation.
+> **Historische Sektorbaseline:** Dieses Dokument beschreibt die M1-/frühen M2-Stände einschließlich ihrer damaligen Scout- und Stationskonfiguration, nicht die aktuelle Sektorbelegung. Der aktuelle Stand steht in [`STATUS.md`](../STATUS.md) und [`README.md`](../README.md).
+
+Der Gesamtplan und die späteren Ausbaustufen stehen in [mvp.MD](../mvp.MD). Der beschriebene Sektor entspricht M1 und verwendet echte 3D-Positionen statt einer flachen 2D-Simulation.
 
 **Historischer M1-Abschnitt:** Die folgenden M1-Regeln, 30 Tests und Geräte-Nachweise bleiben als Baseline erhalten. Der aktuelle modulare Stand mit Waffen, Energie, Fracht und Stationen ist in [M2](m2.md) dokumentiert; dessen finale A15-Abnahme ist separat und noch offen.
 
