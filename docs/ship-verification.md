@@ -1,6 +1,6 @@
 # Funktionsprüfung je Schiff (Phase B)
 
-Stand: Branch `devel`. Geprüft wurde jede der 26 fliegbaren Klassen in Schleifen über alle Klassen, ohne Stichproben.
+Stand: Branch `devel`. Alle 26 fliegbaren Klassen werden in Schleifen vollständig erfasst. Die kombinierte Turret-Messung verwendet das unten definierte endliche Richtungsraster.
 
 ## Legende
 
@@ -23,7 +23,7 @@ Die Tests:
 
 ## Waffen
 
-| Schiff | Turm montieren und feuern | Turm drehen | Freier Feuerbogen (schwächster Turm) | Feste Waffen und Werfer | Punktverteidigung | Bewaffnungsfeld |
+| Schiff | Turm montieren und feuern | Turm drehen | Freie Eigenschiff-Sicht (schwächster Turm, alte Metrik) | Feste Waffen und Werfer | Punktverteidigung | Bewaffnungsfeld |
 |---|---|---|---|---|---|---|
 | Lotse | TS (1) | T | T (95 %) | T (1) | T¹ | T |
 | Kompass | TS (1) | T | T (100 %) | T (2) | T | T |
@@ -54,9 +54,66 @@ Die Tests:
 
 - **Montieren und feuern:** Jede Waffe, die eine Fassung annimmt, wird montiert und wieder abgenommen. Geschossen wird aus jeder Fassung mit je einer Waffe pro Familie, Größe und Drehbarkeit; beim Bergbaulaser zählt das abgebaute Erz.
 - **Drehen:** Ziel vorn, hinten und auf beiden Seiten, soweit der eigene Rumpf die Richtung frei lässt (Erhöhung 25°, mindestens zwei Seiten je Turm).
-- **Freier Feuerbogen:** Anteil der Richtungen (36 Gierwinkel, Erhöhung 0/10/25/45/60°), die die Verdeckungsboxen des eigenen Rumpfs nicht versperren. Das ist eine Stichprobe von Richtungen auf groben Boxen, nicht auf dem Mesh. Keine feste Waffe ist nach vorn verdeckt.
+- **Alte Einzel-Turm-Metrik („Freie Eigenschiff-Sicht“):** Anteil der mount-lokalen Richtungen (36 Gierwinkel, Erhöhung 0/10/25/45/60°), die die Verdeckungsboxen des eigenen Rumpfs auf einem 400-u-Strahl nicht versperren. Sie prüft weder die Arc-Grenzen noch eine Union über Türme und ist deshalb nicht mit der folgenden kombinierten Metrik vergleichbar. Das ist eine Stichprobe auf groben Boxen, nicht auf dem Mesh. Keine feste Waffe ist nach vorn verdeckt.
 - ⁶ Die Türme des Polier sind reine Punktverteidigung; gedreht haben sie nur auf anfliegende Raketen, nicht gezielt nach allen vier Seiten.
 - ¹ Das Schiff nimmt nur kleine Punktverteidigung. Sie zerstört eine Standard-Lenkrakete (7 Rumpf) mit einem Treffer, bevor sie einschlägt (Bedingungen unten).
+
+### Kombinierte Turret-Coverage: Union aller drehbaren Fassungen
+
+Die folgenden Ist-Werte stammen aus dem Arbeitsbaum auf Basis `cd514c5`. Turmpositionen, Feuerbögen und übrige Produktiv-Turmregeln wurden dafür nicht geändert.
+
+**Metrikdefinition.** Die Messung erfolgt in schiffslokalen Koordinaten (`-Z` vorn, `+Y` oben, `+X` rechts):
+
+1. **Festes Richtungsraster:** 72 Azimute `0°, 5°, …, 355°` (0° = `-Z`, positiv nach `+X`) auf jeder nicht polaren Elevation. Die Elevationen laufen von `-90°` bis `+90°` in 5°-Schritten. Auf `-85°` bis `+85°` gibt es jeweils alle 72 Azimute; Nadir (`-90°`, exakt `-Y`) und Zenit (`+90°`, exakt `+Y`) werden jeweils nur einmal statt 72-fach gezählt. Das ergibt `35 × 72 + 2 = 2.522` gleich gewichtete Stichproben in der Reihenfolge Elevation, dann Azimut. Die Prozentwerte sind Anteile dieses diskreten Rasters, **keine raumwinkelgewichteten Flächenanteile**.
+2. **Arc-Prüfung je Fassung:** Für jede schiffslokale Richtung werden alle Fassungen mit `is_rotating()` in Definitionsreihenfolge geprüft; feste Fassungen zählen nicht. `ship_to_hardpoint_direction` berücksichtigt `local_direction` und `local_up` einschließlich der 90°-Seitenfassungen. Danach entscheidet `FiringArc::contains_direction` mit den jeweiligen Gier- und Pitch-Grenzen. Range wird dabei bewusst nicht geprüft.
+3. **Eigenschiff-Verdeckung und Union:** Für eine Richtung innerhalb des Arcs startet der vorhandene Okklusionsstrahl an `occlusion_origin_local` und prüft die statischen `self_occlusion_boxes` der Klasse mit denselben 0,35 u Startfreigabe und 0,25 u Inflation wie der Weapon-Solver. Die aus den AABB-Ecken berechnete Strahlänge ist eine konservative obere Schranke für jeden möglichen Schnitt nach der Startfreigabe, nicht eine minimal erforderliche Länge; eine Waffen- oder Zielreichweite geht nicht ein. **Abgedeckt** ist die Richtung, wenn mindestens eine drehbare Fassung sowohl im Arc liegt als auch frei sieht. `OutsideAllArcs` bedeutet: keine drehbare Fassung enthält die Richtung im Arc. `SelfOccluded` bedeutet: mindestens eine Fassung enthält sie im Arc, aber alle diese Fassungen sind durch eigene Bauteile blockiert; außerhalb liegende Fassungen ändern daran nichts. Pro Klasse gilt `abgedeckt + OutsideAllArcs + SelfOccluded = 2.522`.
+
+**Grenzen.** Range, installierte Waffe, Munition, Energie, Drehdynamik und Zielverfolgung sowie andere Schiffe und Stationen sind nicht Teil dieser statischen Eigenschiff-Metrik. Geprüft werden grobe lokale AABBs, nicht das Mesh: Boxen können reale Freiräume versperren oder meshspezifische Hindurchwege übersehen. Das 5°-Raster kann schmale Lücken zwischen seinen Stützstellen übersehen; zusätzliche Samples genau auf jeder Arc-Grenze werden nicht eingefügt. Es ist weder ein Mesh-Test noch ein Laufzeittest und keine Aussage über Treffwahrscheinlichkeit.
+
+Reproduktion einschließlich der horizontalen Union und der nach Elevation aufgeschlüsselten Rasterlücken:
+
+```bash
+cargo test -p navpoint-simulation --locked --test ship_verification combined_turret_coverage_measures_every_ship_deterministically -- --nocapture
+```
+
+**Fett gedruckte Schiffsnamen sind die großen Klassen L/XL/XXL.** Die Spalte `0°-Union` ist eine separate Auswertung derselben Richtungsstatus auf genau 72 Azimuten bei Elevation `0°`; `A/S` bedeutet dort `OutsideAllArcs`/`SelfOccluded`. Sie ist weder eine kontinuierliche 360°-Flächenmessung noch ein Laufzeittest.
+
+| Schiff | Gr. | Drehbare Fassungen | Vollkugel abgedeckt | `OutsideAllArcs` | `SelfOccluded` | 0°-Union (abgedeckt/72; A/S) |
+|---|---|---:|---:|---:|---:|---:|
+| Lotse | S | 1 | T (33,70 %; 850/2522) | 1586 | 86 | T (65/72; 0/7) |
+| Kompass | S | 1 | T (37,99 %; 958/2522) | 1514 | 50 | T (72/72; 0/0) |
+| Meridian | M | 2 | T (41,71 %; 1052/2522) | 1442 | 28 | T (72/72; 0/0) |
+| Passat | M | 2 | T (42,23 %; 1065/2522) | 1442 | 15 | T (72/72; 0/0) |
+| **Horizont** | L | 5 | T (42,55 %; 1073/2522) | 1442 | 7 | T (72/72; 0/0) |
+| Depesche | S | 1 | T (42,47 %; 1071/2522) | 1442 | 9 | T (72/72; 0/0) |
+| Kogge | M | 2 | T (40,72 %; 1027/2522) | 1442 | 53 | T (72/72; 0/0) |
+| **Holk** | L | 4 | T (93,30 %; 2353/2522) | 118 | 51 | T (70/72; 0/2) |
+| **Galeone** | L | 4 | T (41,63 %; 1050/2522) | 1442 | 30 | T (72/72; 0/0) |
+| Maulwurf | S | 1 | T (41,48 %; 1046/2522) | 1442 | 34 | T (72/72; 0/0) |
+| Dachs | M | 2 | T (41,20 %; 1039/2522) | 1442 | 41 | T (72/72; 0/0) |
+| Sperber | S | 0 | T (0,00 %; 0/2522) | 2522 | 0 | T (0/72; 72/0) |
+| Hornisse | M | 1 | T (41,91 %; 1057/2522) | 1442 | 23 | T (72/72; 0/0) |
+| **Seeadler** | XL | 8 | T (38,94 %; 982/2522) | 1442 | 98 | T (72/72; 0/0) |
+| **Horst** | XXL | 8 | T (40,60 %; 1024/2522) | 1442 | 56 | T (72/72; 0/0) |
+| Amboss | M | 2 | T (40,76 %; 1028/2522) | 1442 | 52 | T (72/72; 0/0) |
+| **Zisterne** | L | 4 | T (41,91 %; 1057/2522) | 1442 | 23 | T (72/72; 0/0) |
+| Schwalbe | S | 1 | T (42,39 %; 1069/2522) | 1442 | 11 | T (72/72; 0/0) |
+| Kranich | M | 2 | T (41,24 %; 1040/2522) | 1442 | 40 | T (72/72; 0/0) |
+| **Albatros** | L | 4 | T (41,44 %; 1045/2522) | 1442 | 35 | T (72/72; 0/0) |
+| Storch | S | 1 | T (41,75 %; 1053/2522) | 1442 | 27 | T (72/72; 0/0) |
+| Biber | M | 2 | T (41,79 %; 1054/2522) | 1442 | 26 | T (72/72; 0/0) |
+| Habicht | S | 1 | T (42,11 %; 1062/2522) | 1442 | 18 | T (72/72; 0/0) |
+| Pelikan | M | 2 | T (39,73 %; 1002/2522) | 1442 | 78 | T (72/72; 0/0) |
+| Libelle | S | 1 | T (41,48 %; 1046/2522) | 1442 | 34 | T (72/72; 0/0) |
+| **Polier** | XL | 2 | T (37,03 %; 934/2522) | 1442 | 146 | T (68/72; 0/4) |
+
+**Offene Rasterlücken im statischen AABB-Modell; bewusst keine Balance- oder Positionskorrektur:**
+
+- **Sperber:** keine drehbare Fassung; alle 2.522 Richtungen sind `OutsideAllArcs`. Die zwei festen Bugwaffen sind in dieser Metrik ausdrücklich ausgeschlossen.
+- **Dorsal-Arcs:** Bei den Klassen mit ausschließlich Dorsalfassungen und 1,1 rad oberer Pitch-Grenze (alle außer Lotse, Kompass, Holk und Sperber) liegen 1.442 `OutsideAllArcs`-Punkte in den Raster-Elevationen `-90°` bis `-15°` sowie `+65°` bis `+90°`. Lotse (0,9 rad) und Kompass (1,0 rad) haben mit 1.586 beziehungsweise 1.514 entsprechend größere obere Arc-Lücken. Ein 360°-Gierwinkel bedeutet also keine kugelförmige Abdeckung.
+- **Große Klassen, Vollkugel:** **Holk (L)** erreicht mit seinen beiden 90°-Seitenfassungen 93,30 %; Zenit und Nadir sind abgedeckt, aber 169 Rasterpunkte zwischen `-35°` und `0°` bleiben offen (118 Arc-, 51 Verdeckungsfälle). **Horizont (L)**, **Galeone (L)**, **Zisterne (L)** und **Albatros (L)** liegen bei 42,55 %, 41,63 %, 41,91 % beziehungsweise 41,44 %; **Seeadler (XL)**, **Horst (XXL)** und **Polier (XL)** bei 38,94 %, 40,60 % beziehungsweise 37,03 %.
+- **Große Klassen, horizontale 0°-Union:** **Horizont, Galeone, Seeadler, Horst, Zisterne und Albatros** decken alle 72 abgetasteten Azimute ab. **Holk** hat 70/72 (zwei `SelfOccluded`), **Polier** 68/72 (vier `SelfOccluded`). Das ist eine diskrete Momentaufnahme der statischen Richtungsunion, kein Nachweis lückenloser kontinuierlicher 360°-Abdeckung und keine Aussage über Drehdynamik oder installierte Waffen.
+- **SelfOccluded bleibt ebenfalls offen:** Besonders betroffen sind **Polier** mit 146 Punkten (69 bei `-10°`, 57 bei `-5°`, weitere 20 bei `0°` bis `+15°`), **Seeadler** mit 98 (alle 72 bei `-10°`, 26 bei `-5°`) und **Horst** mit 56 (38 bei `-10°`, 18 bei `-5°`). Auch die übrigen Werte in der Tabelle sind Rasterlücken im statischen AABB-Modell, keine auf 100 % normalisierten Ergebnisse und keine für sich allein bewiesenen Laufzeitschusslücken.
 
 ## Fracht, Rettung, Täuschkörper, Drohnen
 
@@ -155,7 +212,7 @@ Freigegeben und geprüft (Test):
 
 Nicht geändert, weil es Balance- oder Entwurfsentscheidungen sind.
 
-- Türme treffen nichts über rund 63° (Erhöhung bis 1,1 rad).
+- **Obere Feuerbögen:** Die statischen Dorsal-Arcs enden je nach Fassung bei 0,9 rad (rund 51,6°), 1,0 rad (57,3°) oder 1,1 rad (63,0°). Die kombinierte Messung weist die resulterenden Lücken einschließlich Zenit aus; 90°-Seitenfassungen sind wegen ihrer lokalen Achsen getrennt zu betrachten. Ein neuer Laufzeittest des Treffverhaltens oberhalb dieser Grenzen wurde nicht durchgeführt.
 - Amboss: Der Nahwächter reicht halb so weit. Am Heckturm (S) trifft eine Rakete von vorn und am Bugturm (S und M) eine von achtern das andere Rumpfende, bevor sie in Reichweite ist.
 - Der Dichtschwarm (8 Rumpf) ist nur noch für die kleine Punktverteidigung schwerer abzufangen; M und L zerstören ihn mit einem Schuss, L auch den Torpedo (14).
 - Die Turmmodelle senken jetzt das Rohr bis 10°; ob es dabei in den Rumpf ragt, ist nicht im Bild geprüft.

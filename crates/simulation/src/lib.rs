@@ -53,6 +53,8 @@ pub mod station_turrets;
 pub mod terminal;
 pub mod tractor;
 mod traffic_control;
+/// Static direction-coverage metrics for headless verification, not runtime firing.
+pub mod turret_coverage;
 pub mod turrets;
 pub mod weapon_catalog;
 pub mod weapon_geometry;

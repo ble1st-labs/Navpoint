@@ -1,10 +1,15 @@
 //! Every function of every one of the 26 ships (`docs/ship-verification.md`).
 //! Each test is a loop over all classes and reports every failing ship at once.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use bevy_ecs::prelude::*;
 use bevy_math::Vec3;
+use navpoint_simulation::turret_coverage::{
+    TURRET_COVERAGE_AZIMUTH_STEPS, TURRET_COVERAGE_SAMPLE_COUNT, TurretDirectionStatus,
+    combined_turret_direction_status, measure_combined_turret_coverage,
+    turret_coverage_direction_grid,
+};
 use navpoint_simulation::*;
 
 /// The test sector with the player in a ship of `class`, alone in open space.
@@ -236,6 +241,310 @@ fn every_mount_of_every_ship_has_a_usable_arc() {
         }
     }
     assert!(poor.is_empty(), "{poor:?}");
+}
+
+#[test]
+fn combined_coverage_grid_is_fixed_and_includes_both_poles() {
+    let grid = turret_coverage_direction_grid();
+    assert_eq!(grid.len(), TURRET_COVERAGE_SAMPLE_COUNT);
+    assert_eq!(grid.len(), 2_522);
+    assert_eq!(grid.first().unwrap().direction, Vec3::NEG_Y);
+    assert_eq!(grid.first().unwrap().elevation_degrees, -90);
+    assert_eq!(grid.last().unwrap().direction, Vec3::Y);
+    assert_eq!(grid.last().unwrap().elevation_degrees, 90);
+    assert_eq!(
+        grid.iter()
+            .filter(|sample| sample.elevation_degrees == -90)
+            .count(),
+        1
+    );
+    assert_eq!(
+        grid.iter()
+            .filter(|sample| sample.elevation_degrees == 90)
+            .count(),
+        1
+    );
+
+    let mut labels = BTreeSet::new();
+    let mut quantized_directions = BTreeSet::new();
+    for sample in &grid {
+        assert!(sample.direction.is_finite());
+        assert!((sample.direction.length() - 1.0).abs() < 1e-5);
+        assert!(labels.insert((sample.elevation_degrees, sample.azimuth_degrees)));
+        let quantized = sample.direction.to_array().map(|value| {
+            if value == 0.0 {
+                0
+            } else {
+                (value * 1_000_000.0).round() as i32
+            }
+        });
+        assert!(quantized_directions.insert(quantized));
+    }
+    assert_eq!(labels.len(), grid.len());
+    assert_eq!(quantized_directions.len(), grid.len());
+
+    for elevation in (-85..=85).step_by(5) {
+        let row = grid
+            .iter()
+            .filter(|sample| sample.elevation_degrees == elevation)
+            .collect::<Vec<_>>();
+        assert_eq!(row.len(), TURRET_COVERAGE_AZIMUTH_STEPS);
+        for (index, sample) in row.iter().enumerate() {
+            assert_eq!(sample.azimuth_degrees, index as i32 * 5);
+        }
+    }
+    for (azimuth, expected) in [
+        (0, Vec3::NEG_Z),
+        (90, Vec3::X),
+        (180, Vec3::Z),
+        (270, Vec3::NEG_X),
+    ] {
+        let sample = grid
+            .iter()
+            .find(|sample| sample.elevation_degrees == 0 && sample.azimuth_degrees == azimuth)
+            .unwrap();
+        assert!(sample.direction.distance(expected) < 1e-5);
+    }
+    assert_eq!(grid, turret_coverage_direction_grid());
+}
+
+#[test]
+fn combined_coverage_unions_a_free_turret_with_an_occluded_turret() {
+    let boxes = MINER_SHIP_CLASS.self_occlusion_boxes;
+    assert_eq!(
+        combined_turret_direction_status(&MINER_HARDPOINTS[0..1], Vec3::NEG_Z, boxes),
+        TurretDirectionStatus::SelfOccluded
+    );
+    assert_eq!(
+        combined_turret_direction_status(&MINER_HARDPOINTS[4..5], Vec3::NEG_Z, boxes),
+        TurretDirectionStatus::Covered(0)
+    );
+    assert_eq!(
+        combined_turret_direction_status(MINER_HARDPOINTS, Vec3::NEG_Z, boxes),
+        TurretDirectionStatus::Covered(4),
+        "the clear bow turret must cover a direction blocked at the stern turret"
+    );
+}
+
+#[test]
+fn combined_coverage_rejects_directions_occluded_at_every_turret() {
+    let mounts = [STANDARD_HARDPOINTS[2], STANDARD_HARDPOINTS[2]];
+    let boxes = [LocalAabb::new(
+        Vec3::new(-2.0, 3.5, -20.0),
+        Vec3::new(2.0, 5.5, 0.0),
+    )];
+    assert_eq!(
+        combined_turret_direction_status(&mounts, Vec3::NEG_Z, &boxes),
+        TurretDirectionStatus::SelfOccluded
+    );
+}
+
+#[test]
+fn combined_coverage_rejects_directions_outside_every_arc() {
+    let mounts = [MINER_HARDPOINTS[0], MINER_HARDPOINTS[4]];
+    assert_eq!(
+        combined_turret_direction_status(&mounts, Vec3::NEG_Y, &[]),
+        TurretDirectionStatus::OutsideAllArcs
+    );
+}
+
+#[test]
+fn combined_coverage_honors_side_mount_axes_at_both_poles() {
+    let port = &HAULER_HARDPOINTS[1];
+    let starboard = &HAULER_HARDPOINTS[2];
+    for (mount, expected_up, expected_down) in [
+        (port, Vec3::X, Vec3::NEG_X),
+        (starboard, Vec3::NEG_X, Vec3::X),
+    ] {
+        assert!(ship_to_hardpoint_direction(Vec3::Y, mount).distance(expected_up) < 1e-5);
+        assert!(ship_to_hardpoint_direction(Vec3::NEG_Y, mount).distance(expected_down) < 1e-5);
+        for direction in [Vec3::Y, Vec3::NEG_Y] {
+            assert_eq!(
+                combined_turret_direction_status(std::slice::from_ref(mount), direction, &[]),
+                TurretDirectionStatus::Covered(0),
+                "{} must reach {direction} through its local yaw arc",
+                mount.id
+            );
+        }
+        for direction in [Vec3::X, Vec3::NEG_X] {
+            assert_eq!(
+                combined_turret_direction_status(std::slice::from_ref(mount), direction, &[]),
+                TurretDirectionStatus::OutsideAllArcs,
+                "{} must apply its local pitch limits to {direction}",
+                mount.id
+            );
+        }
+    }
+    for direction in [Vec3::Y, Vec3::NEG_Y] {
+        assert_eq!(
+            combined_turret_direction_status(HAULER_HARDPOINTS, direction, &[]),
+            TurretDirectionStatus::Covered(1),
+            "the port 90° side mount must be the first clear mount for {direction}"
+        );
+    }
+}
+
+#[test]
+fn combined_coverage_uses_each_mounts_own_pitch_limits() {
+    let direction = direction_from_local_yaw_pitch(0.0, 60f32.to_radians());
+    let standard = [STANDARD_HARDPOINTS[2]];
+    let miner = [MINER_HARDPOINTS[0]];
+    assert_eq!(
+        combined_turret_direction_status(&standard, direction, &[]),
+        TurretDirectionStatus::OutsideAllArcs,
+        "60° exceeds the Standard turret's 1.0 rad upper pitch bound"
+    );
+    assert_eq!(
+        combined_turret_direction_status(&miner, direction, &[]),
+        TurretDirectionStatus::Covered(0),
+        "60° is inside the Miner turret's 1.1 rad upper pitch bound"
+    );
+}
+
+/// Golden snapshot of the documented static model: rotating mounts, covered,
+/// outside-all-arcs, self-occluded, and the same three counts at elevation 0°.
+/// Update this only together with an intentional geometry change and the docs.
+fn expected_combined_coverage(id: ShipClassId) -> (usize, usize, usize, usize, [usize; 3]) {
+    match id {
+        ShipClassId::Standard => (1, 958, 1514, 50, [72, 0, 0]),
+        ShipClassId::Scout => (1, 850, 1586, 86, [65, 0, 7]),
+        ShipClassId::Hauler => (4, 2353, 118, 51, [70, 0, 2]),
+        ShipClassId::Miner => (2, 1039, 1442, 41, [72, 0, 0]),
+        ShipClassId::Meridian => (2, 1052, 1442, 28, [72, 0, 0]),
+        ShipClassId::Passat => (2, 1065, 1442, 15, [72, 0, 0]),
+        ShipClassId::Horizont => (5, 1073, 1442, 7, [72, 0, 0]),
+        ShipClassId::Depesche => (1, 1071, 1442, 9, [72, 0, 0]),
+        ShipClassId::Kogge => (2, 1027, 1442, 53, [72, 0, 0]),
+        ShipClassId::Galeone => (4, 1050, 1442, 30, [72, 0, 0]),
+        ShipClassId::Maulwurf => (1, 1046, 1442, 34, [72, 0, 0]),
+        ShipClassId::Sperber => (0, 0, 2522, 0, [0, 72, 0]),
+        ShipClassId::Hornisse => (1, 1057, 1442, 23, [72, 0, 0]),
+        ShipClassId::Seeadler => (8, 982, 1442, 98, [72, 0, 0]),
+        ShipClassId::Horst => (8, 1024, 1442, 56, [72, 0, 0]),
+        ShipClassId::Amboss => (2, 1028, 1442, 52, [72, 0, 0]),
+        ShipClassId::Zisterne => (4, 1057, 1442, 23, [72, 0, 0]),
+        ShipClassId::Schwalbe => (1, 1069, 1442, 11, [72, 0, 0]),
+        ShipClassId::Kranich => (2, 1040, 1442, 40, [72, 0, 0]),
+        ShipClassId::Albatros => (4, 1045, 1442, 35, [72, 0, 0]),
+        ShipClassId::Storch => (1, 1053, 1442, 27, [72, 0, 0]),
+        ShipClassId::Biber => (2, 1054, 1442, 26, [72, 0, 0]),
+        ShipClassId::Habicht => (1, 1062, 1442, 18, [72, 0, 0]),
+        ShipClassId::Pelikan => (2, 1002, 1442, 78, [72, 0, 0]),
+        ShipClassId::Libelle => (1, 1046, 1442, 34, [72, 0, 0]),
+        ShipClassId::Polier => (2, 934, 1442, 146, [68, 0, 4]),
+    }
+}
+
+#[test]
+fn combined_turret_coverage_measures_every_ship_deterministically() {
+    let mut measured_classes = 0;
+    for class in SHIP_CLASSES {
+        let report = measure_combined_turret_coverage(class);
+        let repeated = measure_combined_turret_coverage(class);
+        assert_eq!(report, repeated, "{} is not deterministic", class.name);
+
+        let total = report.total_directions();
+        let covered = report.covered_directions();
+        let outside = report.outside_all_arcs_directions();
+        let occluded = report.self_occluded_directions();
+        assert_eq!(total, TURRET_COVERAGE_SAMPLE_COUNT);
+        assert_eq!(covered + outside + occluded, total, "{}", class.name);
+        assert_eq!(report.uncovered_directions(), outside + occluded);
+        if report.rotating_mounts == 0 {
+            assert_eq!(covered, 0, "{}", class.name);
+            assert_eq!(outside, total, "{}", class.name);
+        }
+
+        let stats = SHIP_STATS
+            .iter()
+            .find(|stats| stats.class == Some(class.id))
+            .expect("flyable ship stats");
+        let (
+            expected_rotating,
+            expected_covered,
+            expected_outside,
+            expected_occluded,
+            expected_horizontal,
+        ) = expected_combined_coverage(class.id);
+        assert_eq!(
+            (report.rotating_mounts, covered, outside, occluded),
+            (
+                expected_rotating,
+                expected_covered,
+                expected_outside,
+                expected_occluded
+            ),
+            "unexpected combined coverage for {}",
+            class.name
+        );
+        let expected_percent = 100.0 * expected_covered as f32 / total as f32;
+        assert_eq!(
+            format!("{:.2}", report.coverage_percent()),
+            format!("{expected_percent:.2}"),
+            "unexpected coverage percentage for {}",
+            class.name
+        );
+        println!(
+            "COVERAGE|{}|{}|{}|{}|{}|{}|{}|{:.2}",
+            stats.name,
+            stats.size.as_str(),
+            report.rotating_mounts,
+            covered,
+            total,
+            outside,
+            occluded,
+            report.coverage_percent()
+        );
+
+        let mut by_elevation = BTreeMap::<i32, [usize; 3]>::new();
+        for result in &report.samples {
+            let counts = by_elevation
+                .entry(result.sample.elevation_degrees)
+                .or_insert([0; 3]);
+            match result.status {
+                TurretDirectionStatus::Covered(_) => counts[0] += 1,
+                TurretDirectionStatus::OutsideAllArcs => counts[1] += 1,
+                TurretDirectionStatus::SelfOccluded => counts[2] += 1,
+            }
+        }
+        let horizontal = by_elevation.get(&0).copied().unwrap_or([0; 3]);
+        assert_eq!(
+            horizontal.iter().sum::<usize>(),
+            TURRET_COVERAGE_AZIMUTH_STEPS,
+            "{} has an incomplete horizontal row",
+            class.name
+        );
+        assert_eq!(
+            horizontal, expected_horizontal,
+            "unexpected horizontal coverage for {}",
+            class.name
+        );
+        println!(
+            "HORIZONTAL|{}|{}|{}|{}|{}|{:.2}",
+            stats.name,
+            horizontal[0],
+            TURRET_COVERAGE_AZIMUTH_STEPS,
+            horizontal[1],
+            horizontal[2],
+            100.0 * horizontal[0] as f32 / TURRET_COVERAGE_AZIMUTH_STEPS as f32
+        );
+
+        let mut gaps = Vec::new();
+        for (elevation, counts) in &by_elevation {
+            let elevation_total = counts[0] + counts[1] + counts[2];
+            if counts[0] < elevation_total {
+                gaps.push(format!(
+                    "{elevation}:{}/{};a{};s{}",
+                    counts[0], elevation_total, counts[1], counts[2]
+                ));
+            }
+        }
+        if !gaps.is_empty() {
+            println!("GAPS|{}|{}", stats.name, gaps.join(","));
+        }
+        measured_classes += 1;
+    }
+    assert_eq!(measured_classes, 26);
 }
 
 /// Every turret turns onto a target on either side, ahead and astern, wherever

@@ -101,6 +101,37 @@ pub fn direction_occluded_by_self(
     })
 }
 
+/// Own-ship occlusion without a target or weapon range. The greatest distance
+/// to an inflated box corner is a conservative bound: every possible ray/box
+/// intersection is no farther from the muzzle than that corner distance. The
+/// additional clearance keeps the segment long enough for all post-clearance
+/// intersections. This is intended for static direction metrics; runtime fire
+/// continues to use [`direction_occluded_by_self`] with the actual distance.
+pub(crate) fn direction_occluded_by_self_without_range(
+    muzzle_local: Vec3,
+    direction_local: Vec3,
+    boxes: &[LocalAabb],
+) -> bool {
+    let mut max_distance: f32 = SELF_OCCLUSION_MIN_T;
+    for &aabb in boxes {
+        let min = aabb.min - Vec3::splat(SELF_OCCLUSION_INFLATION);
+        let max = aabb.max + Vec3::splat(SELF_OCCLUSION_INFLATION);
+        for x in [min.x, max.x] {
+            for y in [min.y, max.y] {
+                for z in [min.z, max.z] {
+                    max_distance = max_distance.max(muzzle_local.distance(Vec3::new(x, y, z)));
+                }
+            }
+        }
+    }
+    direction_occluded_by_self(
+        muzzle_local,
+        direction_local,
+        max_distance + SELF_OCCLUSION_MIN_T,
+        boxes,
+    )
+}
+
 /// Angle between two directions in radians, including a deterministic PI
 /// result for antipodal directions.
 pub fn angle_between(first: Vec3, second: Vec3) -> f32 {
