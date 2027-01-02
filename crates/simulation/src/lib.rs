@@ -32,6 +32,7 @@ pub mod mining;
 pub mod modules;
 pub mod moorings;
 pub mod muzzle_contract_v0;
+pub mod muzzle_ray_v0;
 pub mod orders;
 pub mod ordnance;
 pub mod player_orders;
